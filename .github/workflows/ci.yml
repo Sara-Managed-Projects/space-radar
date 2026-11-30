@@ -1277,6 +1277,8 @@ jobs:
         run: node tests/test_shader_anchors_src.mjs
       - name: "stored at Brotli 11: one rule in deploy.sh, verify-deploy.sh and the edge function; copies decode byte for byte; a same-size content change is still uploaded (internal #514, #576)"
         run: node tests/test_precompress.mjs
+      - name: "the star map: turns keep distances, the pole is up, labels do not collide (internal #668)"
+        run: node tests/test_starmap.mjs
       # 0077 W3-e: begin
       - name: "How we know: the confidence filter, on the app's four honesty classes, in What to show (internal i#886)"
         run: node tests/test_confidence.mjs

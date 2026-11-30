@@ -518,6 +518,7 @@ sky sphere uses (§3).
 |---|---|---|---|---|
 | Star positions, magnitudes, colours (repacked) | `stars3d.bin` | CC BY-SA 4.0 | Star data from the HYG Stellar Database v4.4, © David Nash | <https://codeberg.org/astronexus/hyg> |
 | Star names and spectral types (extracted) | `stars3d.names.json` | CC BY-SA 4.0 | as above | as above |
+| The 28 nearest rows on `/star-map/` (distance, direction turned to galactic axes) | built page | CC BY-SA 4.0 | as above, on the page | as above |
 
 **ShareAlike.** The two files are derivative works and are themselves offered under CC BY-SA 4.0
 (§6). Nothing else in the repository is affected: the licence attaches to the data files, not to the
