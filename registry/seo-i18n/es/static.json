@@ -1660,5 +1660,22 @@
  "e4f03f507b": "Distancia (años luz)",
  "203e50cd1b": "Altura sobre el plano (años luz)",
  "ae0799aa75": "<1>Medido.</1> Las distancias y direcciones son las del catálogo, y algunas son más antiguas que las mejores conocidas hoy. La lista no está completa: faltan las enanas marrones y varias vecinas débiles. El tamaño de las estrellas en el dibujo no está a escala, y el plano pasa por el Sol.",
- "92a1d4a424": "Datos estelares: HYG Stellar Database v4.4 de David Nash, <1>CC BY-SA {n1}</1>, <2>fuente</2>. La tabla de esta página se ofrece con la misma licencia."
+ "92a1d4a424": "Datos estelares: HYG Stellar Database v4.4 de David Nash, <1>CC BY-SA {n1}</1>, <2>fuente</2>. La tabla de esta página se ofrece con la misma licencia.",
+ "0c07c95f8b": "Cámaras en vivo en observatorios",
+ "f267cfab1d": "Mira cómo están ahora las montañas de los grandes telescopios: cámaras del Observatorio Europeo Austral, cargadas solo cuando lo pides.",
+ "d3daff3a43": "Cámaras",
+ "511ec51278": "Lo que ve la montaña ahora",
+ "c62102a553": "Cámaras en observatorios de Chile. La imagen llega directamente del observatorio, y solo cuando la pides.",
+ "a1d6bf8918": "Cámaras en la Estación Espacial",
+ "281e362211": "La montaña del Extremely Large Telescope",
+ "7581e6eeaf": "Un panorama del Cerro Armazones, en Chile, donde se construye el telescopio.",
+ "8faa9e14cc": "Mostrar la última imagen",
+ "8f59747fd1": "Esta cámara no respondió.",
+ "ad441bd543": "Crédito: <1><2/></1>, <3>CC BY {n1}</3>",
+ "5e8b9e9901": "La misma montaña desde el sur",
+ "9eb2c6d287": "La segunda cámara panorámica del Cerro Armazones.",
+ "0ff537c2ab": "El observatorio ALMA",
+ "e26ffef965": "La cámara panorámica de ESO en ALMA, en el desierto chileno.",
+ "6bb4fe9cf2": "Al pulsar el botón, tu navegador pide la imagen al observatorio, que ve así tu dirección de internet. Una imagen puede tener minutos o días. Space Radar no está vinculado con el observatorio.",
+ "6b0c27a905": "Las imágenes necesitan JavaScript. Cada línea de crédito enlaza con la página del observatorio."
 }

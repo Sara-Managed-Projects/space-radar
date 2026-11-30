@@ -1660,5 +1660,22 @@
  "e4f03f507b": "Distance (light-years)",
  "203e50cd1b": "Height above the plane (light-years)",
  "ae0799aa75": "<1>Measured.</1> Distances and directions are the catalogue's, and some are older than the best ones known today. The list is not complete: brown dwarfs and several faint neighbours are not in it. Star sizes on the drawing are not to scale, and the plane is drawn through the Sun.",
- "92a1d4a424": "Star data: HYG Stellar Database v4.4 by David Nash, <1>CC BY-SA {n1}</1>, <2>source</2>. The table on this page is offered under the same licence."
+ "92a1d4a424": "Star data: HYG Stellar Database v4.4 by David Nash, <1>CC BY-SA {n1}</1>, <2>source</2>. The table on this page is offered under the same licence.",
+ "0c07c95f8b": "Live cameras at observatories",
+ "f267cfab1d": "See what the mountains of great telescopes look like now: cameras of the European Southern Observatory, loaded only when you ask.",
+ "d3daff3a43": "Cameras",
+ "511ec51278": "What the mountain sees now",
+ "c62102a553": "Cameras at observatories in Chile. A picture comes straight from the observatory, and only when you ask for it.",
+ "a1d6bf8918": "Cameras on the Space Station",
+ "281e362211": "The mountain of the Extremely Large Telescope",
+ "7581e6eeaf": "A panorama of Cerro Armazones in Chile, where the telescope is being built.",
+ "8faa9e14cc": "Show the latest picture",
+ "8f59747fd1": "This camera did not answer.",
+ "ad441bd543": "Credit: <1><2/></1>, <3>CC BY {n1}</3>",
+ "5e8b9e9901": "The same mountain from the south",
+ "9eb2c6d287": "The second panorama camera on Cerro Armazones.",
+ "0ff537c2ab": "The ALMA observatory",
+ "e26ffef965": "ESO's panorama camera at ALMA, in the Chilean desert.",
+ "6bb4fe9cf2": "When you press the button, your browser asks the observatory for the picture, so it sees your internet address. A picture can be minutes or days old. Space Radar is not connected with the observatory.",
+ "6b0c27a905": "The pictures need JavaScript. Each credit line links to the observatory's own page."
 }

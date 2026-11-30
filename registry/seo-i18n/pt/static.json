@@ -1660,5 +1660,22 @@
  "e4f03f507b": "Distância (anos-luz)",
  "203e50cd1b": "Altura acima do plano (anos-luz)",
  "ae0799aa75": "<1>Medido.</1> Distâncias e direções são as do catálogo, e algumas são mais antigas que as melhores conhecidas hoje. A lista não está completa: faltam as anãs marrons e várias vizinhas fracas. O tamanho das estrelas no desenho não está em escala, e o plano passa pelo Sol.",
- "92a1d4a424": "Dados estelares: HYG Stellar Database v4.4 de David Nash, <1>CC BY-SA {n1}</1>, <2>fonte</2>. A tabela desta página é oferecida com a mesma licença."
+ "92a1d4a424": "Dados estelares: HYG Stellar Database v4.4 de David Nash, <1>CC BY-SA {n1}</1>, <2>fonte</2>. A tabela desta página é oferecida com a mesma licença.",
+ "0c07c95f8b": "Câmeras ao vivo em observatórios",
+ "f267cfab1d": "Veja como estão agora as montanhas dos grandes telescópios: câmeras do Observatório Europeu do Sul, carregadas só quando você pede.",
+ "d3daff3a43": "Câmeras",
+ "511ec51278": "O que a montanha vê agora",
+ "c62102a553": "Câmeras em observatórios do Chile. A imagem vem direto do observatório, e só quando você pede.",
+ "a1d6bf8918": "Câmeras na Estação Espacial",
+ "281e362211": "A montanha do Extremely Large Telescope",
+ "7581e6eeaf": "Um panorama do Cerro Armazones, no Chile, onde o telescópio está sendo construído.",
+ "8faa9e14cc": "Mostrar a imagem mais recente",
+ "8f59747fd1": "Esta câmera não respondeu.",
+ "ad441bd543": "Crédito: <1><2/></1>, <3>CC BY {n1}</3>",
+ "5e8b9e9901": "A mesma montanha vista do sul",
+ "9eb2c6d287": "A segunda câmera panorâmica do Cerro Armazones.",
+ "0ff537c2ab": "O observatório ALMA",
+ "e26ffef965": "A câmera panorâmica do ESO no ALMA, no deserto chileno.",
+ "6bb4fe9cf2": "Quando você aperta o botão, seu navegador pede a imagem ao observatório, que assim vê seu endereço de internet. Uma imagem pode ter minutos ou dias. O Space Radar não tem ligação com o observatório.",
+ "6b0c27a905": "As imagens precisam de JavaScript. Cada linha de crédito leva à página do observatório."
 }
