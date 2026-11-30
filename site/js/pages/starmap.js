@@ -18,7 +18,7 @@ export function boot(doc = document) {
   const draw = () => {
     const k = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
     cv.width = W * k; cv.height = H * k; const x = cv.getContext('2d'); x.scale(k, k); x.clearRect(0, 0, W, H);
-    const t = Number(turn.value) * Math.PI / 180, e = Number(tilt.value) * Math.PI / 180, S = Math.min(W, H) / 30;
+    const t = Number(turn.value) * Math.PI / 180, e = Number(tilt.value) * Math.PI / 180, S = Math.min(W, H) / 25;
     const at = (p) => { const [a, b, d] = project(p, t, e); return [W / 2 + a * S, H / 2 - b * S, d]; };
     x.strokeStyle = C.line; x.lineWidth = 1;
     for (const r of [5, 10]) { x.beginPath(); for (let i = 0; i <= 96; i++) { const q = at([r * Math.cos(i * Math.PI / 48), r * Math.sin(i * Math.PI / 48), 0]); if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); } x.stroke(); }
