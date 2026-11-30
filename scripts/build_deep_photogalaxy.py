@@ -140,7 +140,8 @@ def read_photo(P, refs, np):
     n = math.radians(P["north"]); X = dx * math.cos(n) - dy * math.sin(n); Y = dx * math.sin(n) + dy * math.cos(n)
     a = np.asarray(im).astype("float32"); raw = a
     if P["stars"]:
-        a, _ = remove_stars(a, *P["stars"])
+        kept = refs / (P["file"] + ".%d.npy" % (hash(P["stars"]) & 0xffffff)); a = np.load(kept) if kept.exists() else remove_stars(a, *P["stars"])[0]
+        np.save(kept, a)
         if P.get("keep"):           # the galaxy's own bright knots are its own: stars are taken out only outside this ellipse
             e = ellipse(X, Y, *P["keep"], np); k = np.clip((1.12 - e) / 0.2, 0, 1)[..., None]; a = raw * k + a * (1 - k)
     for (cx, cy, r) in P.get("spots", ()):      # single foreground stars and far galaxies, filled from round them

@@ -85,6 +85,10 @@ def main(argv) -> int:
     check = "--check" in argv
     dso = ROOT / "site" / "data" / "dso.json"
     records = {f"dso-{r['id']}" for r in json.loads(dso.read_text(encoding="utf-8")).get("objects", [])} if dso.exists() and dso.stat().st_size else set()
+    # a cluster of galaxies far past the deep-sky rows is an exotic's record, of the compact file (site/js/data/a45.js farRows)
+    far = ROOT / "site" / "data" / "a45" / "beyond.json"
+    if records and far.exists():
+        records |= {f"exotic-{r['id']}" for r in json.loads(far.read_text(encoding="utf-8")).get("far", [])}
     bad, stale = [], []
     names = sorted(p.stem for p in SRC.glob("*.yaml"))
     for name in names:

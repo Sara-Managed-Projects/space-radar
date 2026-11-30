@@ -14,9 +14,9 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 |---|---:|---:|
 | worlds | 31 | 31 |
 | rings | 1 | 1 |
-| dso | 215 | 215 |
+| dso | 217 | 217 |
 | photographs | 30 | 30 |
-| heroes | 43 | 43 |
+| heroes | 48 | 48 |
 | exotics | 27 | 27 |
 | systems | 51 | 51 |
 | planets | 134 | 134 |
@@ -33,7 +33,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | oddities | 8 | 8 |
 | weather | 23 | 23 |
 | layers | 40 | 40 |
-| **all** | **1216** | **111 403** |
+| **all** | **1223** | **111 410** |
 
 | class | records | renderer | honesty (default) | heroes |
 |---|---:|---|---|---|
@@ -65,14 +65,14 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | [DARK_NEBULA](#dark_nebula) | 5 | `dsoglow.js`, `dustsheet.js` | measured | coalsack, horsehead |
 | [REFLECTION_NEBULA](#reflection_nebula) | 10 | `dsoglow.js`, `dustsheet.js`, `reflection.js`, `homunculus.js`, `v838.js`, `softpoints.js` | illustrative | homunculus, iris, m45, m78, v838 |
 | [SUPERNOVA_REMNANT](#supernova_remnant) | 12 | `nebulae.js`, `dsoglow.js`, `remnant.js`, `casa.js`, `crab.js`, `sn1987a.js`, `vela.js`, `softpoints.js` | measured | casa, crab, sn1987a, veil, vela |
-| [GALAXY_SPIRAL](#galaxy_spiral) | 56 | `galaxy.js`, `spiral.js`, `dsoglow.js` | illustrative | m101, m104, m31, m33, m51, m81, m83, ngc1300 |
+| [GALAXY_SPIRAL](#galaxy_spiral) | 62 | `galaxy.js`, `spiral.js`, `photogalaxy.js`, `dsoglow.js` | illustrative | cartwheel, hoag, m101, m104, m31, m33, m51, m81, m82, m83, ngc1300, ngc4565 |
 | [GALAXY_IRREGULAR](#galaxy_irregular) | 19 | `lmc.js`, `smc.js`, `magellanic.js`, `dsoglow.js` | illustrative | lmc, smc |
 | [GALAXY_ELLIPTICAL](#galaxy_elliptical) | 42 | `dsoglow.js`, `spiral.js` | illustrative | cena |
 | [GALAXY_INTERACTION](#galaxy_interaction) | 2 | `spiral.js`, `dsoglow.js` | illustrative | antennae |
 | [AGN_QUASAR](#agn_quasar) | 3 | `glyphs.js`, `stage.js`, `galclusters.js` | illustrative | - |
 | [GALAXY_GROUP](#galaxy_group) | 1 | `localvolume.js` | measured | - |
-| [GALAXY_CLUSTER](#galaxy_cluster) | 0 | `galclusters.js` | modelled | - |
-| [LOCAL_DUST](#local_dust) *house* | 1 | `localdust.js` | modelled | - |
+| [GALAXY_CLUSTER](#galaxy_cluster) | 0 | `galclusters.js`, `photogalaxy.js` | modelled | bullet-cluster |
+| [LOCAL_DUST](#local_dust) *house* | 2 | `localdust.js` | modelled | - |
 | [COSMIC_WEB](#cosmic_web) | 0 | none yet (1.3+ (internal #826, #828; spec 0075 tasks 23 and 24): the DESI DR1 wedge with its footprint) | illustrative | - |
 | [CMB_AND_HORIZON](#cmb_and_horizon) | 2 | `shells.js`, `cmb.js` | measured | - |
 | [HELIOSPHERE](#heliosphere) *house* | 1 | `heliosphere.js` | modelled | - |
@@ -84,7 +84,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 
 **Unresolved records: 0.** Every record has one class.
 
-Honesty over the 1216 records: 382 measured, 463 modelled, 371 illustrative.
+Honesty over the 1223 records: 387 measured, 463 modelled, 373 illustrative.
 
 ## The classes
 
@@ -553,19 +553,19 @@ Honesty over the 1216 records: 382 measured, 463 modelled, 371 illustrative.
 
 **Spiral galaxies, the Milky Way among them**
 
-- **Drawn by:** `site/js/scene/galaxy.js`, `site/js/scene/deep/spiral.js`, `site/js/scene/dsoglow.js`
+- **Drawn by:** `site/js/scene/galaxy.js`, `site/js/scene/deep/spiral.js`, `site/js/scene/deep/photogalaxy.js`, `site/js/scene/dsoglow.js`
 - **Default honesty:** illustrative
 - **On a weak device (T0, or after the frame latch):** The glow ellipse with its holder; M31 and M33 as their far copies until near; the Milky Way's points thinned on tier 0.
-- **Hero overrides:** `m31` (registry/deepsky-heroes/m31.yaml), `m33` (registry/deepsky-heroes/m33.yaml), `m51` (registry/deepsky-heroes/m51.yaml), `m81` (registry/deepsky-heroes/m81.yaml), `m101` (registry/deepsky-heroes/m101.yaml), `m104` (registry/deepsky-heroes/m104.yaml), `m83` (registry/deepsky-heroes/m83.yaml), `ngc1300` (registry/deepsky-heroes/ngc1300.yaml)
+- **Hero overrides:** `m31` (registry/deepsky-heroes/m31.yaml), `m33` (registry/deepsky-heroes/m33.yaml), `m51` (registry/deepsky-heroes/m51.yaml), `m81` (registry/deepsky-heroes/m81.yaml), `m101` (registry/deepsky-heroes/m101.yaml), `m104` (registry/deepsky-heroes/m104.yaml), `m83` (registry/deepsky-heroes/m83.yaml), `ngc1300` (registry/deepsky-heroes/ngc1300.yaml), `m82` (registry/deepsky-heroes/m82.yaml), `cartwheel` (registry/deepsky-heroes/cartwheel.yaml), `hoag` (registry/deepsky-heroes/hoag.yaml), `ngc4565` (registry/deepsky-heroes/ngc4565.yaml)
 - **Source:** The Milky Way from Reid et al. 2019 (arms) with the bar and disc from Wikipedia; M31 from Courteau et al. 2011, Gordon et al. 2006, Block et al. 2006, Draine et al. 2014; M33 after Zaritsky et al. 1989 and Regan & Vogel 1994; photographs of M51, M81, M83, M101, M104, NGC 1300.
 - **Dates and filters:** Papers at their own epochs; photographs as their rows.
 - **Measured, modelled or reconstructed:** Measured: the photographs, orientations, profiles. Modelled: M31's and M33's arms, knots and thickness (parametric, labelled). Illustrative: the Milky Way's look and every other spiral's glow.
 - **Rights:** Papers cited; photographs CC BY 4.0; OpenNGC CC BY-SA 4.0.
 - **What is missing is tracked in:** #873 (0077 W3-f: M51, M81, M101 and M104 from their own numbers; NGC 1300, NGC 253, NGC 891, M83 and NGC 2403 still glow and holder)
-- **Records (56):**
-  - dso (38): `m31`, `m33`, `m51`, `m58`, `m61`, `m63`, `m64`, `m65`, `m66`, `m74`, `m77`, `m81`, `m82`, `m83`, `m88`, `m90`, `m91`, `m94`, `m95`, `m96`, `m98`, `m99`, `m100`, `m101`, `m104`, `m106`, `m108`, `m109`, `ngc-253`, `ngc-891`, `ngc-7331`, `needle-galaxy`, `whale-galaxy`, `ngc-2403`, `fireworks-galaxy`, `ngc-300`, `ngc-1300`, `hamburger-galaxy`
+- **Records (62):**
+  - dso (40): `m31`, `m33`, `m51`, `m58`, `m61`, `m63`, `m64`, `m65`, `m66`, `m74`, `m77`, `m81`, `m82`, `m83`, `m88`, `m90`, `m91`, `m94`, `m95`, `m96`, `m98`, `m99`, `m100`, `m101`, `m104`, `m106`, `m108`, `m109`, `ngc-253`, `ngc-891`, `ngc-7331`, `needle-galaxy`, `cartwheel-galaxy`, `hoags-object`, `whale-galaxy`, `ngc-2403`, `fireworks-galaxy`, `ngc-300`, `ngc-1300`, `hamburger-galaxy`
   - photographs (8): `m31`, `m33`, `m83`, `m104`, `m51`, `m101`, `m81`, `ngc-1300`
-  - heroes (8): `m101`, `m104`, `m31`, `m33`, `m51`, `m81`, `m83`, `ngc1300`
+  - heroes (12): `cartwheel`, `hoag`, `m101`, `m104`, `m31`, `m33`, `m51`, `m81`, `m82`, `m83`, `ngc1300`, `ngc4565`
   - model_kinds (1): `galaxy-model`
   - layers (1): `galaxy`
 
@@ -656,9 +656,10 @@ Honesty over the 1216 records: 382 measured, 463 modelled, 371 illustrative.
 
 **Galaxy clusters**
 
-- **Drawn by:** `site/js/scene/deep/galclusters.js`
+- **Drawn by:** `site/js/scene/deep/galclusters.js`, `site/js/scene/deep/photogalaxy.js`
 - **Default honesty:** modelled
 - **On a weak device (T0, or after the frame latch):** The same instanced galaxies on every tier (one draw call a cluster; 3 596 quads in all); the members the map draws as records keep their glows.
+- **Hero overrides:** `bullet-cluster` (registry/deepsky-heroes/bullet-cluster.yaml)
 - **Source:** Virgo: Kim and others 2014 (EVCC) with Mei and others 2007 (SBF distances); Coma and Perseus: Kang and others 2025 and 2024, with SDSS DR17 photometry; Fornax: Ferguson 1989 with Blakeslee and others 2009. Through VizieR and SkyServer; registry/galaxy-clusters.yaml.
 - **Dates and filters:** Read 2026-10-20.
 - **Measured, modelled or reconstructed:** Measured: each galaxy's direction, and its size and light in the catalogue's band. Measured or inferred: its distance (its own by SBF for 71 Virgo galaxies, its cluster's by SBF or by the members' mean redshift otherwise). Modelled: its depth inside the cluster where it has no distance of its own. Illustrative: the round, centrally peaked shape.
@@ -678,8 +679,9 @@ Honesty over the 1216 records: 382 measured, 463 modelled, 371 illustrative.
 - **Measured, modelled or reconstructed:** Measured: where the dust is and how dense (the posterior mean of the extinction density from Gaia starlight) in 8 pc cells within 640 pc of the Sun, in the map's own Galactic axes; its resolution is the map's (about 14 arcminutes on the sky), and its far field is less certain. Modelled: the points, a seeded random sample of 40 000 drawn in proportion to the density (capped at its 99.7th percentile so the densest clouds do not take them all), each at a random place in its cell and quantised to 5 pc: a point is not a dust grain and their number is not a mass. Illustrative: the soft warm colour (real dust is dark against the stars and glows only in the infrared), the brightness law. Not drawn: the dust dimming the stars behind it, the standard deviation of the map, anything beyond 640 pc.
 - **Rights:** Edenhofer et al. 2024 data: CC BY 4.0 (the Zenodo record's licence field); built from Gaia DR3, CC BY-NC 3.0 IGO (ESA), so site/data/deep/localdust.bin keeps the non-commercial term. Space Radar is free and non-commercial.
 - **What is missing is tracked in:** internal #423 (the dust dimming the stars behind it: later; the record and its card are in)
-- **Records (1):**
+- **Records (2):**
   - dso (1): `local-bubble`
+  - heroes (1): `bullet-cluster`
 
 ### COSMIC_WEB
 

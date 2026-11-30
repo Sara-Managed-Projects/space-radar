@@ -24,16 +24,22 @@ await import(join(JS, 'copy/en.later.js'));
 await import(join(JS, 'copy/en.deepheroes.js')); // the words of 1.3.0's heroes, which their modules import
 await import(join(JS, 'copy/en.nebheroes.js')); // 0078 r14-neb-a: the emission nebulae's words
 await import(join(JS, 'copy/en.deepdata.js')); // the Homunculus's and Cassiopeia A's words (2026-11-16)
+await import(join(JS, 'copy/en.deepgalaxies.js'));
 const C = await import(join(JS, 'ui/cardfacts.js'));
 const problems = [];
 const check = (ok, msg) => { if (!ok) problems.push(msg); };
 
 const records = new Map(parseDso(JSON.parse(readFileSync(join(ROOT, 'site/data/dso.json'), 'utf8'))).map((r) => [r.id, r]));
+// a cluster of galaxies is not a deep-sky row: its record is an exotic's (data/a45.js farRows)
+const { exoticRecordsFrom } = await import(join(JS, 'data/layers.js'));
+const { farRows } = await import(join(JS, 'data/a45.js'));
+for (const r of exoticRecordsFrom(farRows(JSON.parse(readFileSync(join(ROOT, 'site/data/a45/beyond.json'), 'utf8')).far))) records.set(r.id, r);
 const F = COPY.deepFacts;
 const MODULES = { helix: 'helix', lmc: 'lmc', m31: 'spiral', m33: 'spiral', orion: 'orion', m57: 'ring', crab: 'remnant', veil: 'remnant', horsehead: 'dustsheet', coalsack: 'dustsheet', m78: 'dustsheet', iris: 'dustsheet', carina: 'carina', smc: 'smc', m51: 'spiral', m81: 'spiral', m101: 'spiral', m104: 'spiral', antennae: 'spiral' }; // 0077 W3-f: the spirals and the Antennae
 Object.assign(MODULES, { m8: 'emission', m20: 'emission', m16: 'emission', m17: 'emission', rosette: 'emission', california: 'emission', 'north-america': 'emission', 'cats-paw': 'emission' }); // 0078 r14-neb-a
 Object.assign(MODULES, { homunculus: 'homunculus', casa: 'casa', sn1987a: 'sn1987a', vela: 'vela', catseye: 'catseye', v838: 'v838', butterfly: 'kinematicpn', 'saturn-nebula': 'kinematicpn', eskimo: 'kinematicpn', 'thors-helmet': 'kinematicpn' }); // the objects drawn from published 3D data, 2026-11-16 and 2026-11-30
 Object.assign(MODULES, { m27: 'ring', 'southern-ring': 'ring', m45: 'reflection', m83: 'spiral', ngc1300: 'spiral', cena: 'spiral' }); // 0078 r14-neb-b
+Object.assign(MODULES, { 'm82': 'photogalaxy', 'cartwheel': 'photogalaxy', 'hoag': 'photogalaxy', 'ngc4565': 'photogalaxy', 'bullet-cluster': 'photogalaxy' }); // read off their photographs, 2026-11-30
 const fresh = (rec) => ({ ...rec, meta: { ...(rec.meta || {}) } });
 let sampled = 0, shipped = 0;
 for (const def of HEROES) {

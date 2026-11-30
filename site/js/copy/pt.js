@@ -8021,3 +8021,117 @@ Object.assign(COPY, {
     "how": "Mapas de rádio na linha de 21 cm e a cinemática de linhas de emissão ópticas ao redor da estrela Wolf-Rayet WR 7 traçam tanto a bolha esférica de vento expandindo-se a 26 km/s quanto o gradiente de densidade onde a concha freia contra uma nuvem molecular de um lado enquanto escapa em dois chifres curvos do outro (Cappa e outros, 1999; Toalá e outros, 2015)."
   }
 });
+
+// batch b: begin (the galaxies and the Bullet Cluster read off their photographs, 2026-11-30; machine-drafted)
+Object.assign(COPY, {
+  "deepPhotoGalaxies": {
+    "card": {
+      "m82": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
+      "cartwheel": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
+      "hoag": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
+      "ngc4565": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
+      "bullet-cluster": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo."
+    },
+    "rows": {
+      "dso-m82": [
+        [
+          "A luz",
+          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+        ],
+        [
+          "A profundidade",
+          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+        ],
+        [
+          "A fotografia",
+          "NASA, ESA and the Hubble Heritage Team (STScI/AURA) · public domain"
+        ],
+        [
+          "Revisão",
+          "Este desenho ainda não foi revisado por um astrônomo."
+        ]
+      ],
+      "dso-cartwheel-galaxy": [
+        [
+          "A luz",
+          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+        ],
+        [
+          "A profundidade",
+          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+        ],
+        [
+          "A fotografia",
+          "NASA, ESA, CSA, STScI · public domain"
+        ],
+        [
+          "Revisão",
+          "Este desenho ainda não foi revisado por um astrônomo."
+        ]
+      ],
+      "dso-hoags-object": [
+        [
+          "A luz",
+          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+        ],
+        [
+          "A profundidade",
+          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+        ],
+        [
+          "A fotografia",
+          "NASA and The Hubble Heritage Team (STScI/AURA) · public domain"
+        ],
+        [
+          "Revisão",
+          "Este desenho ainda não foi revisado por um astrônomo."
+        ]
+      ],
+      "dso-needle-galaxy": [
+        [
+          "A luz",
+          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+        ],
+        [
+          "A profundidade",
+          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+        ],
+        [
+          "A fotografia",
+          "KPNO/NOIRLab/NSF/AURA/Bruce Hugo and Leslie Gaul/Adam Block · CC BY 4.0"
+        ],
+        [
+          "Revisão",
+          "Este desenho ainda não foi revisado por um astrônomo."
+        ]
+      ],
+      "exotic-cl-bullet-cluster": [
+        [
+          "A luz",
+          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+        ],
+        [
+          "A profundidade",
+          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+        ],
+        [
+          "O gás",
+          "Da imagem de raios X do Chandra. Os raios X não têm cor para o olho: o rosa é uma cor falsa."
+        ],
+        [
+          "Matéria escura",
+          "Não desenhada. Ela não emite luz: os astrônomos a deduzem de como desvia a luz das galáxias que estão atrás."
+        ],
+        [
+          "A fotografia",
+          "NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner · CC BY 4.0; NASA/CXC/CfA/M. Markevitch et al."
+        ],
+        [
+          "Revisão",
+          "Este desenho ainda não foi revisado por um astrônomo."
+        ]
+      ]
+    }
+  }
+});
+// batch b: end

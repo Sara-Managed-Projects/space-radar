@@ -287,6 +287,15 @@ export function createDeepSky(THREE, env = {}) {
       levels.set(r.id, lv);
       if (rp >= HOLD_FROM * 0.8 && g && !(r.meta && r.meta.home === true)) big.push({ r, rp });
     }
+    // A hero of a record that is not a deep-sky row (the Bullet Cluster, an exotic): its size is the hero list's (`stub.sizeLy`).
+    for (const h of heroes.values()) {
+      const size = h.def.stub && h.def.stub.sizeLy;
+      const r = size && env.recordById ? env.recordById(h.def.record) : null;
+      if (!r || !centreOf(r, _v)) continue;
+      const rp = projRadius((size * 9460730472580.8) / 2 / stage.unitKm, _v.distanceTo(camera.position), fovY, viewH);
+      px.set(r.id, rp);
+      levels.set(r.id, levelFor(Math.min(rp, 1e6), levels.get(r.id) || 0, 'cluster'));
+    }
     big.sort((a, b) => b.rp - a.rp);
 
     // A shipped hero's drawn classes go on its record once, for the card and the tag (data/deepsky.js drawnOf).

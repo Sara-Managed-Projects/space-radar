@@ -1926,7 +1926,7 @@ export async function boot({ setStatus } = {}) {
       // world, which is right for a satellite and here would show a nebula's photograph from
       // behind, mirrored -- and scene/nebulae.js rightly draws no picture off the line it was
       // taken along. Pi less a few degrees: the same framing, turned around.
-      const fromHere = record.klass === 'dso' && isLadderStage(stage.worldId) ? Math.PI - 0.1 : undefined;
+      const fromHere = (record.klass === 'dso' || (record.meta && record.meta.front)) && isLadderStage(stage.worldId) ? Math.PI - 0.1 : undefined;
       // A world is met on its lit face (issue #419): the rig's default is the far side from the
       // stage's world, which for everything beyond the Earth is the night side.
       let lit = record.klass === 'world' ? litOffset(worlds.sunDirOf(record.id), camera.up, undefined, worlds.faceDirOf(record.id)) : null;

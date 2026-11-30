@@ -1542,14 +1542,14 @@ objects:
     pos_ang_deg: 123
     con: Sculptor
     source: "https://en.wikipedia.org/wiki/Cartwheel_Galaxy (infobox, read 2026-11-30)"
-    why: "A smaller galaxy fell almost straight through this one 200 to 300 million years ago, and the ripple it left is a ring of newborn stars wider than the Milky Way."
+    why: "A smaller galaxy fell through this one 200 to 300 million years ago: the ripple it left is a ring of young stars."
 
   - id: hoags-object
     name: Hoag's Object
     designation: PGC 54559
     type: G
     what: ring galaxy
-    hubble: "(RP)SA0/a"
+    hubble: "(R')SA0/a"          # the infobox's (RP)SA0/a: an outer pseudoring
     ra_deg: 229.310029      # 15h 17m 14.407s
     dec_deg: 21.585516      # +21 deg 35 min 07.856 s
     # The infobox's comoving distance, from its redshift 0.042423.
@@ -1557,9 +1557,11 @@ objects:
                source: "https://en.wikipedia.org/wiki/Hoag%27s_Object (infobox, comoving, from NED)", read: 2026-11-30}
     vmag: 15.1
     maj_ax_arcmin: 0.75     # the ring's outer edge, 45 arcsec (O'Connell, Scargle & Sargent 1974, as the page gives it)
+    min_ax_arcmin: 0.70     # the infobox's axis ratio, 0.31757 / 0.342357, on that width
+    pos_ang_deg: 43         # the ring's line of nodes (Finkelman et al. 2011, arXiv:1108.3079: 43 +/- 3)
     con: Serpens
     source: "https://en.wikipedia.org/wiki/Hoag%27s_Object (infobox, read 2026-11-30)"
-    why: "A round ball of old yellow stars inside a nearly perfect ring of young blue ones, with almost nothing between. How it came to be is still argued over."
+    why: "A round ball of old yellow stars inside a nearly perfect ring of young blue ones, with almost nothing between them."
 
   - id: whale-galaxy
     name: Whale Galaxy

@@ -439,6 +439,7 @@ export function exoticRecordsFrom(rows) {
         // file because that is the licence's bargain, and ui/cards.js prints them under it.
         image: x.image || null,
         ...(x.spect ? { spect: x.spect } : {}),
+        ...(x.front ? { front: true } : {}), // it has a hero read off a photograph: the camera arrives from our side (main.js)
         ...(x.jmag != null ? { jmag: x.jmag } : {}),
         ...(x.flags ? { flags: x.flags } : {}),
       },
@@ -593,7 +594,7 @@ export const LAYERS = [
     // said "the Messier objects and the Magellanic Clouds" (2026-09-22). And since scene/dsoglow.js
     // each is drawn as wide as it measures. 213 since the Vela pulsar wind nebula joined (212 since SN 1987A, 211 since thirty-one famous non-Messier objects joined
     // the hand rows the same day (the Heart and Soul, the Antennae, Thor's Helmet...)).
-    sentence: 'The Messier objects and 105 more, from the Local Group\'s dwarf galaxies to the Carina Nebula, at their measured distances and drawn as wide as they measure. Every other NGC and IC object, Harris\'s globular clusters, Green\'s supernova remnants and the open clusters Gaia found are drawn too, as a mark for their kind at a distance the catalogue gives or that is worked out from it; one with no distance says so.', // 0079 a2: was "has no distances written down, so it is not drawn as places"
+    sentence: 'The Messier objects and 107 more, from the Local Group\'s dwarf galaxies to the Carina Nebula, at their measured distances and drawn as wide as they measure. Every other NGC and IC object, Harris\'s globular clusters, Green\'s supernova remnants and the open clusters Gaia found are drawn too, as a mark for their kind at a distance the catalogue gives or that is worked out from it; one with no distance says so.', // 0079 a2: was "has no distances written down, so it is not drawn as places"
   },
   {
     // The Milky Way as a place (spec 0028 step 6). Mirrors registry/layers.yaml `galaxy`. One record --

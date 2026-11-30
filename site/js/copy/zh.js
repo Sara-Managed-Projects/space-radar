@@ -7937,3 +7937,117 @@ Object.assign(COPY, {
     "how": "围绕沃尔夫–拉叶星 WR 7 的 21 厘米射电谱线图和光学发射线运动学同时描绘了以 26 km/s 膨胀的球形星风泡，以及壳层一侧受分子云阻挡、另一侧吹出两只弯角的密度梯度（Cappa and others, 1999; Toalá and others, 2015）。"
   }
 });
+
+// batch b: begin (the galaxies and the Bullet Cluster read off their photographs, 2026-11-30; machine-drafted)
+Object.assign(COPY, {
+  "deepPhotoGalaxies": {
+    "card": {
+      "m82": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。",
+      "cartwheel": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。",
+      "hoag": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。",
+      "ngc4565": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。",
+      "bullet-cluster": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。"
+    },
+    "rows": {
+      "dso-m82": [
+        [
+          "光",
+          "来自去除恒星后的照片：每个点在天空中的位置、颜色和亮度。"
+        ],
+        [
+          "深度",
+          "模型。照片没有深度：Space Radar 按已发表研究所提示的形状放置这些点。侧面的样子是我们最好的描绘，而不是测量。"
+        ],
+        [
+          "照片",
+          "NASA, ESA and the Hubble Heritage Team (STScI/AURA) · public domain"
+        ],
+        [
+          "审阅",
+          "此绘制尚未经天文学家审阅。"
+        ]
+      ],
+      "dso-cartwheel-galaxy": [
+        [
+          "光",
+          "来自去除恒星后的照片：每个点在天空中的位置、颜色和亮度。"
+        ],
+        [
+          "深度",
+          "模型。照片没有深度：Space Radar 按已发表研究所提示的形状放置这些点。侧面的样子是我们最好的描绘，而不是测量。"
+        ],
+        [
+          "照片",
+          "NASA, ESA, CSA, STScI · public domain"
+        ],
+        [
+          "审阅",
+          "此绘制尚未经天文学家审阅。"
+        ]
+      ],
+      "dso-hoags-object": [
+        [
+          "光",
+          "来自去除恒星后的照片：每个点在天空中的位置、颜色和亮度。"
+        ],
+        [
+          "深度",
+          "模型。照片没有深度：Space Radar 按已发表研究所提示的形状放置这些点。侧面的样子是我们最好的描绘，而不是测量。"
+        ],
+        [
+          "照片",
+          "NASA and The Hubble Heritage Team (STScI/AURA) · public domain"
+        ],
+        [
+          "审阅",
+          "此绘制尚未经天文学家审阅。"
+        ]
+      ],
+      "dso-needle-galaxy": [
+        [
+          "光",
+          "来自去除恒星后的照片：每个点在天空中的位置、颜色和亮度。"
+        ],
+        [
+          "深度",
+          "模型。照片没有深度：Space Radar 按已发表研究所提示的形状放置这些点。侧面的样子是我们最好的描绘，而不是测量。"
+        ],
+        [
+          "照片",
+          "KPNO/NOIRLab/NSF/AURA/Bruce Hugo and Leslie Gaul/Adam Block · CC BY 4.0"
+        ],
+        [
+          "审阅",
+          "此绘制尚未经天文学家审阅。"
+        ]
+      ],
+      "exotic-cl-bullet-cluster": [
+        [
+          "光",
+          "来自去除恒星后的照片：每个点在天空中的位置、颜色和亮度。"
+        ],
+        [
+          "深度",
+          "模型。照片没有深度：Space Radar 按已发表研究所提示的形状放置这些点。侧面的样子是我们最好的描绘，而不是测量。"
+        ],
+        [
+          "气体",
+          "取自钱德拉的 X 射线图像。X 射线对人眼没有颜色：粉色是伪彩色。"
+        ],
+        [
+          "暗物质",
+          "没有画出。它不发光：天文学家根据它如何弯折背后星系的光来推断它的存在。"
+        ],
+        [
+          "照片",
+          "NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner · CC BY 4.0; NASA/CXC/CfA/M. Markevitch et al."
+        ],
+        [
+          "审阅",
+          "此绘制尚未经天文学家审阅。"
+        ]
+      ]
+    }
+  }
+});
+// batch b: end
