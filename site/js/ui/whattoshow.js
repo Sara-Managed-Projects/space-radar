@@ -44,6 +44,7 @@
 
 import { COPY, t, fmt } from '../copy/en.js';
 import '../copy/en.later.js';
+import { icon } from './icons.js';
 import { tierLine } from '../scene/quality.js';
 import { createColorKey } from './colorkey.js';
 import { COLOR_KEYS } from '../data/colorkeys.js';
@@ -335,7 +336,17 @@ export function createWhatToShow(ctx, opts = {}) {
   const root = el('div', 'sr-show');
 
   // --- the layers ---------------------------------------------------------------------------------
-  root.appendChild(el('h2', 'sr-micro', COPY.controls.layersTitle));
+  // The panel's head stays while the rest scrolls: its name, and the one close button (the rail's button gets the focus).
+  const bar = el('div', 'ui-pop__head sr-show__bar');
+  bar.appendChild(el('h2', 'ui-pop__title', COPY.controls.layersTitle));
+  const shut = el('button', 'ui-close');
+  shut.type = 'button';
+  shut.setAttribute('aria-label', COPY.share.close);
+  shut.title = COPY.share.close;
+  shut.appendChild(icon('x'));
+  shut.addEventListener('click', () => { if (ctx && ctx.rail && typeof ctx.rail.closeShow === 'function') ctx.rail.closeShow(true); });
+  bar.appendChild(shut);
+  root.appendChild(bar);
   // Said only while "Colour by" has taken the dots over (keyedBy).
   const keyedNote = el('p', 'sr-show__note sr-show__keyed');
   keyedNote.hidden = true;

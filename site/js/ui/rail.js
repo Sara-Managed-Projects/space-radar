@@ -401,7 +401,7 @@ export function createRail(ctx, host) {
     else toggleShare();
   }, true);
 
-  const api = { root, openShow, closeShow: () => closeShow(false), closeMore: () => closeMore(false), toggleShow, ready: () => load() };
+  const api = { root, openShow, closeShow: (focus) => closeShow(focus === true), closeMore: () => closeMore(false), toggleShow, ready: () => load() };
   if (ctx) ctx.rail = api;
   return api;
 }
