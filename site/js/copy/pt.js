@@ -7913,3 +7913,111 @@ COPY.exoExplorer = {
 // research train (catalogues): exoplanets: end
 
 // research train (catalogues): end
+
+// Morpho-kinematic planetary nebulae and Wolf-Rayet bubbles (2026-11-30)
+Object.assign(COPY, {
+  "deepButterfly": {
+    "card": {
+      "butterfly": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo."
+    },
+    "rows": {
+      "dso-butterfly-nebula": [
+        [
+          "A luz",
+          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+        ],
+        [
+          "A profundidade",
+          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+        ],
+        [
+          "A fotografia",
+          "NASA, ESA and the Hubble SM4 ERO Team · public domain"
+        ],
+        [
+          "Revisão",
+          "Este desenho ainda não foi revisado por um astrônomo."
+        ]
+      ]
+    },
+    "how": "Comparar imagens do Hubble tiradas com uma década de diferença com espectros echelle de alta resolução mostra cada nó nas asas da Borboleta voando em linha reta para fora a uma velocidade proporcional à sua distância da cintura central, fixando tanto sua distância de 3 400 anos-luz quanto sua inclinação em 3D (Szyszka e outros, 2011; Meaburn e outros, 2005)."
+  },
+  "deepSaturnNebula": {
+    "card": {
+      "saturn-nebula": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo."
+    },
+    "rows": {
+      "dso-saturn-nebula": [
+        [
+          "A luz",
+          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+        ],
+        [
+          "A profundidade",
+          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+        ],
+        [
+          "A fotografia",
+          "NASA/ESA Hubble data, processed by Judy Schmidt · CC BY 2.0"
+        ],
+        [
+          "Revisão",
+          "Este desenho ainda não foi revisado por um astrônomo."
+        ]
+      ]
+    },
+    "how": "A espectroscopia echelle de fenda longa em doze ângulos de posição mapeou a velocidade Doppler de cada íon em NGC 7009, permitindo aos astrônomos fatiar a nebulosa tomograficamente em sua borda interna alongada, barril externo e ansas polares (Sabbadin e outros, 2004; Steffen e outros, 2009)."
+  },
+  "deepEskimo": {
+    "card": {
+      "eskimo": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo."
+    },
+    "rows": {
+      "dso-eskimo-nebula": [
+        [
+          "A luz",
+          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+        ],
+        [
+          "A profundidade",
+          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+        ],
+        [
+          "A fotografia",
+          "NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF) · public domain"
+        ],
+        [
+          "Revisão",
+          "Este desenho ainda não foi revisado por um astrônomo."
+        ]
+      ]
+    },
+    "how": "Como a Nebulosa do Esquimó é vista quase diretamente ao longo de seu eixo polar, sua verdadeira forma 3D ficou oculta até que fatias de velocidade Doppler separaram o rápido elipsoide interno de 115 km/s visto pelo polo do lento anel equatorial de 24 km/s de filamentos radiais ao seu redor (García-Díaz e outros, 2012)."
+  },
+  "deepThorsHelmet": {
+    "card": {
+      "thors-helmet": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo."
+    },
+    "rows": {
+      "dso-thors-helmet": [
+        [
+          "A luz",
+          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+        ],
+        [
+          "A profundidade",
+          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+        ],
+        [
+          "A fotografia",
+          "SSRO/PROMPT/CTIO and NOIRLab/NSF/AURA · CC BY 4.0"
+        ],
+        [
+          "Revisão",
+          "Este desenho ainda não foi revisado por um astrônomo."
+        ]
+      ]
+    },
+    "how": "Mapas de rádio na linha de 21 cm e a cinemática de linhas de emissão ópticas ao redor da estrela Wolf-Rayet WR 7 traçam tanto a bolha esférica de vento expandindo-se a 26 km/s quanto o gradiente de densidade onde a concha freia contra uma nuvem molecular de um lado enquanto escapa em dois chifres curvos do outro (Cappa e outros, 1999; Toalá e outros, 2015)."
+  }
+});

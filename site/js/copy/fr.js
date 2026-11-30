@@ -7927,3 +7927,111 @@ COPY.exoExplorer = {
 // research train (catalogues): exoplanets: end
 
 // research train (catalogues): end
+
+// Morpho-kinematic planetary nebulae and Wolf-Rayet bubbles (2026-11-30)
+Object.assign(COPY, {
+  "deepButterfly": {
+    "card": {
+      "butterfly": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome."
+    },
+    "rows": {
+      "dso-butterfly-nebula": [
+        [
+          "La lumière",
+          "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
+        ],
+        [
+          "La profondeur",
+          "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
+        ],
+        [
+          "La photographie",
+          "NASA, ESA and the Hubble SM4 ERO Team · public domain"
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ]
+    },
+    "how": "La comparaison d’images de Hubble prises à dix ans d’intervalle avec des spectres échelle à haute résolution montre que chaque nœud des ailes du Papillon vole tout droit vers l’extérieur à une vitesse proportionnelle à sa distance à la taille centrale, fixant à la fois sa distance de 3 400 années-lumière et son inclinaison 3D (Szyszka et autres, 2011; Meaburn et autres, 2005)."
+  },
+  "deepSaturnNebula": {
+    "card": {
+      "saturn-nebula": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome."
+    },
+    "rows": {
+      "dso-saturn-nebula": [
+        [
+          "La lumière",
+          "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
+        ],
+        [
+          "La profondeur",
+          "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
+        ],
+        [
+          "La photographie",
+          "NASA/ESA Hubble data, processed by Judy Schmidt · CC BY 2.0"
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ]
+    },
+    "how": "La spectroscopie échelle à fente longue sur douze angles de position a cartographié la vitesse Doppler de chaque ion dans NGC 7009, permettant aux astronomes de découper la nébuleuse par tomographie en son bord intérieur allongé, son tonneau extérieur et ses anses polaires (Sabbadin et autres, 2004; Steffen et autres, 2009)."
+  },
+  "deepEskimo": {
+    "card": {
+      "eskimo": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome."
+    },
+    "rows": {
+      "dso-eskimo-nebula": [
+        [
+          "La lumière",
+          "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
+        ],
+        [
+          "La profondeur",
+          "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
+        ],
+        [
+          "La photographie",
+          "NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF) · public domain"
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ]
+    },
+    "how": "Comme la nébuleuse de l’Esquimau est vue presque directement le long de son axe polaire, sa véritable forme 3D est restée cachée jusqu’à ce que des coupes de vitesse Doppler séparent l’ellipsoïde intérieur rapide à 115 km/s vu par le pôle de l’anneau équatorial lent à 24 km/s de filaments radiaux qui l’entoure (García-Díaz et autres, 2012)."
+  },
+  "deepThorsHelmet": {
+    "card": {
+      "thors-helmet": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome."
+    },
+    "rows": {
+      "dso-thors-helmet": [
+        [
+          "La lumière",
+          "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
+        ],
+        [
+          "La profondeur",
+          "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
+        ],
+        [
+          "La photographie",
+          "SSRO/PROMPT/CTIO and NOIRLab/NSF/AURA · CC BY 4.0"
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ]
+    },
+    "how": "Les cartes radio de la raie à 21 cm et la cinématique des raies d’émission optiques autour de l’étoile Wolf-Rayet WR 7 tracent à la fois la bulle sphérique de vent en expansion à 26 km/s et le gradient de densité où la coquille bute contre un nuage moléculaire d’un côté tout en s’échappant en deux cornes courbes de l’autre (Cappa et autres, 1999; Toalá et autres, 2015)."
+  }
+});

@@ -2886,6 +2886,16 @@ dust), where a ring is lit and how brightly are **modelled**; the brightness win
 is held as of mid-2008 for later dates, because the modelled dust ends there. The card carries the sources and says no
 astronomer has reviewed the drawing.
 
+### Planetary nebulae and a wind bubble from photographs (2026-11-30)
+
+Drawn by `site/js/scene/deep/kinematicpn.js` from points read off these photographs by `scripts/build_deep_photopn.py`:
+stars removed, sampled and given a modelled depth (changes made by Space Radar).
+
+- The photograph the light is read from: NASA, ESA and the Hubble SM4 ERO Team (public domain), https://esahubble.org/images/heic0910h/; stars removed and depth modelled by Space Radar
+- The photograph the light is read from: NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF) (public domain), https://esahubble.org/images/heic9910a/; stars removed and depth modelled by Space Radar
+- The photograph the light is read from: NASA/ESA Hubble data, processed by Judy Schmidt (CC BY 2.0), https://commons.wikimedia.org/wiki/File:NGC_7009_%22Saturn_Nebula%22.jpg; stars removed and depth modelled by Space Radar
+- The photograph the light is read from: SSRO/PROMPT/CTIO and NOIRLab/NSF/AURA (CC BY 4.0), https://noirlab.edu/public/images/noaoann10014a/; stars removed and depth modelled by Space Radar
+
 ### Cassiopeia A from its published 3D reconstruction (2026-11-16)
 
 Cassiopeia A (`site/js/scene/deep/casa.js`, `registry/deepsky-heroes/casa.yaml`) is drawn from the three-dimensional

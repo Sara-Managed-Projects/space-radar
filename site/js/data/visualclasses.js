@@ -1275,7 +1275,8 @@ export const VISUAL_CLASSES = [
 "dso-m8",
 "dso-north-america-nebula",
 "dso-m42",
-"dso-rosette-nebula"
+"dso-rosette-nebula",
+"dso-thors-helmet"
 ]
 }
 },
@@ -1308,10 +1309,13 @@ export const VISUAL_CLASSES = [
 "dso-southern-ring-nebula"
 ],
 "heroes": [
+"dso-butterfly-nebula",
 "dso-cats-eye-nebula",
+"dso-eskimo-nebula",
 "dso-helix-nebula",
 "dso-m27",
 "dso-m57",
+"dso-saturn-nebula",
 "dso-southern-ring-nebula"
 ]
 }

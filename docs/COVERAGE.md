@@ -16,7 +16,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | rings | 1 | 1 |
 | dso | 215 | 215 |
 | photographs | 30 | 30 |
-| heroes | 39 | 39 |
+| heroes | 43 | 43 |
 | exotics | 27 | 27 |
 | systems | 51 | 51 |
 | planets | 134 | 134 |
@@ -33,7 +33,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | oddities | 8 | 8 |
 | weather | 23 | 23 |
 | layers | 40 | 40 |
-| **all** | **1212** | **111 399** |
+| **all** | **1216** | **111 403** |
 
 | class | records | renderer | honesty (default) | heroes |
 |---|---:|---|---|---|
@@ -60,8 +60,8 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | [BLACK_HOLE](#black_hole) | 8 | `portraits.js`, `glyphs.js` | illustrative | - |
 | [OPEN_CLUSTER](#open_cluster) | 38 | `clusters.js`, `dsoglow.js`, `globular.js` | illustrative | - |
 | [GLOBULAR_CLUSTER](#globular_cluster) | 33 | `dsoglow.js`, `globular.js` | illustrative | - |
-| [EMISSION_NEBULA](#emission_nebula) | 44 | `dsoglow.js`, `gasmat.js`, `orion.js`, `carina.js` | measured | carina, orion |
-| [PLANETARY_NEBULA](#planetary_nebula) | 24 | `dsoglow.js`, `helix.js`, `ring.js`, `shellneb.js`, `gasmat.js`, `catseye.js`, `softpoints.js` | measured | catseye, helix, m27, m57, southern-ring |
+| [EMISSION_NEBULA](#emission_nebula) | 45 | `dsoglow.js`, `gasmat.js`, `orion.js`, `carina.js`, `kinematicpn.js`, `softpoints.js` | measured | carina, orion, thors-helmet |
+| [PLANETARY_NEBULA](#planetary_nebula) | 27 | `dsoglow.js`, `helix.js`, `ring.js`, `shellneb.js`, `gasmat.js`, `catseye.js`, `kinematicpn.js`, `softpoints.js` | measured | butterfly, catseye, eskimo, helix, m27, m57, saturn-nebula, southern-ring |
 | [DARK_NEBULA](#dark_nebula) | 5 | `dsoglow.js`, `dustsheet.js` | measured | coalsack, horsehead |
 | [REFLECTION_NEBULA](#reflection_nebula) | 10 | `dsoglow.js`, `dustsheet.js`, `reflection.js`, `homunculus.js`, `v838.js`, `softpoints.js` | illustrative | homunculus, iris, m45, m78, v838 |
 | [SUPERNOVA_REMNANT](#supernova_remnant) | 12 | `nebulae.js`, `dsoglow.js`, `remnant.js`, `casa.js`, `crab.js`, `sn1987a.js`, `vela.js`, `softpoints.js` | measured | casa, crab, sn1987a, veil, vela |
@@ -84,7 +84,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 
 **Unresolved records: 0.** Every record has one class.
 
-Honesty over the 1212 records: 378 measured, 463 modelled, 371 illustrative.
+Honesty over the 1216 records: 382 measured, 463 modelled, 371 illustrative.
 
 ## The classes
 
@@ -463,37 +463,37 @@ Honesty over the 1212 records: 378 measured, 463 modelled, 371 illustrative.
 
 **Emission nebulae (H II regions)**
 
-- **Drawn by:** `site/js/scene/dsoglow.js`, `site/js/scene/deep/gasmat.js`, `site/js/scene/deep/orion.js`, `site/js/scene/deep/carina.js`
+- **Drawn by:** `site/js/scene/dsoglow.js`, `site/js/scene/deep/gasmat.js`, `site/js/scene/deep/orion.js`, `site/js/scene/deep/carina.js`, `site/js/scene/deep/kinematicpn.js`, `site/js/scene/deep/softpoints.js`
 - **Default honesty:** measured
 - **On a weak device (T0, or after the frame latch):** The soft glow of its size where it has no hero (no photograph since 1.4.0); the gas is not marched on tier 0 or after the latch.
-- **Hero overrides:** `orion` (registry/deepsky-heroes/orion.yaml), `carina` (registry/deepsky-heroes/carina.yaml)
+- **Hero overrides:** `orion` (registry/deepsky-heroes/orion.yaml), `carina` (registry/deepsky-heroes/carina.yaml), `thors-helmet` (registry/deepsky-heroes/thors-helmet.yaml)
 - **Source:** Photographs from ESO, ESA/Hubble, ESA/Webb and NOIRLab, each plate-solved against its archive's coordinates; the Orion hero from Wen & O'Dell 1995, O'Dell 2001 and O'Dell et al. 2009.
 - **Dates and filters:** Each photograph's release date and filters in registry/nebulae.yaml (M42: VST OmegaCAM, g r i with H-alpha, 2017).
 - **Measured, modelled or reconstructed:** Measured: the photographs (colours declared per picture). Reconstructed: the Orion blister's depth, labelled. Illustrative: the glow of a nebula with no photograph.
 - **Rights:** ESO, ESA/Hubble, ESA/Webb and NOIRLab CC BY 4.0, credited per picture.
 - **What is missing is tracked in:** internal #782 (Orion, W1-a; Carina, 0077 W2-e)
-- **Records (44):**
+- **Records (45):**
   - dso (23): `m8`, `m16`, `m17`, `m20`, `m42`, `m43`, `carina-nebula`, `rosette-nebula`, `north-america-nebula`, `tarantula-nebula`, `bubble-nebula`, `flame-nebula`, `thors-helmet`, `christmas-tree-cluster`, `heart-nebula`, `soul-nebula`, `cocoon-nebula`, `cats-paw-nebula`, `war-and-peace-nebula`, `wizard-nebula`, `pacman-nebula`, `crescent-nebula`, `california-nebula`
   - photographs (11): `m42`, `california-nebula`, `rosette-nebula`, `m8`, `m20`, `m16`, `m17`, `cats-paw-nebula`, `carina-nebula`, `north-america-nebula`, `tarantula-nebula`
-  - heroes (10): `california`, `carina`, `cats-paw`, `m16`, `m17`, `m20`, `m8`, `north-america`, `orion`, `rosette`
+  - heroes (11): `california`, `carina`, `cats-paw`, `m16`, `m17`, `m20`, `m8`, `north-america`, `orion`, `rosette`, `thors-helmet`
 
 ### PLANETARY_NEBULA
 
 **Planetary nebulae**
 
-- **Drawn by:** `site/js/scene/dsoglow.js`, `site/js/scene/deep/helix.js`, `site/js/scene/deep/ring.js`, `site/js/scene/deep/shellneb.js`, `site/js/scene/deep/gasmat.js`, `site/js/scene/deep/catseye.js`, `site/js/scene/deep/softpoints.js`
+- **Drawn by:** `site/js/scene/dsoglow.js`, `site/js/scene/deep/helix.js`, `site/js/scene/deep/ring.js`, `site/js/scene/deep/shellneb.js`, `site/js/scene/deep/gasmat.js`, `site/js/scene/deep/catseye.js`, `site/js/scene/deep/kinematicpn.js`, `site/js/scene/deep/softpoints.js`
 - **Default honesty:** measured
 - **On a weak device (T0, or after the frame latch):** The glow; the Helix's rings and the Ring's, the Dumbbell's and the Southern Ring's layers unmarched after the latch.
-- **Hero overrides:** `helix` (registry/deepsky-heroes/helix.yaml), `m57` (registry/deepsky-heroes/m57.yaml), `m27` (registry/deepsky-heroes/m27.yaml), `southern-ring` (registry/deepsky-heroes/southern-ring.yaml), `catseye` (registry/deepsky-heroes/catseye.yaml)
+- **Hero overrides:** `helix` (registry/deepsky-heroes/helix.yaml), `m57` (registry/deepsky-heroes/m57.yaml), `m27` (registry/deepsky-heroes/m27.yaml), `southern-ring` (registry/deepsky-heroes/southern-ring.yaml), `catseye` (registry/deepsky-heroes/catseye.yaml), `butterfly` (registry/deepsky-heroes/butterfly.yaml), `saturn-nebula` (registry/deepsky-heroes/saturn-nebula.yaml), `eskimo` (registry/deepsky-heroes/eskimo.yaml)
 - **Source:** Photographs of M27, M57, the Helix and the Southern Ring; the Helix hero from O'Dell, McCullough & Meixner 2004 (two rings) and the knots of Meixner et al. 2005 and Matsuura et al. 2009.
 - **Dates and filters:** Photographs as registry/nebulae.yaml dates them; the Helix's light from eso0907a.
 - **Measured, modelled or reconstructed:** Measured: the photographs, the rings' sizes and tilts. Reconstructed: which ring each point's light belongs to, the slabs' thickness. Illustrative: the knots' places (seeded).
 - **Rights:** ESO, ESA/Hubble, ESA/Webb CC BY 4.0; papers cited.
 - **What is missing is tracked in:** #872 (M57 as a shell, W3-b)
-- **Records (24):**
+- **Records (27):**
   - dso (15): `m27`, `m57`, `m76`, `m97`, `helix-nebula`, `cats-eye-nebula`, `eskimo-nebula`, `saturn-nebula`, `butterfly-nebula`, `ghost-of-jupiter`, `blue-snowball`, `skull-nebula`, `blinking-planetary`, `southern-ring-nebula`, `ngc-7027`
   - photographs (4): `helix-nebula`, `m27`, `m57`, `southern-ring-nebula`
-  - heroes (5): `catseye`, `helix`, `m27`, `m57`, `southern-ring`
+  - heroes (8): `butterfly`, `catseye`, `eskimo`, `helix`, `m27`, `m57`, `saturn-nebula`, `southern-ring`
 
 ### DARK_NEBULA
 

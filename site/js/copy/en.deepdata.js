@@ -120,6 +120,110 @@ Object.assign(COPY, {
       ],
     },
   },
+  deepButterfly: {
+    "card": {
+      "butterfly": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer."
+    },
+    "rows": {
+      "dso-butterfly-nebula": [
+        [
+          "The light",
+          "From the photograph, with its stars taken out: every point’s place on the sky, colour and brightness."
+        ],
+        [
+          "The depth",
+          "Modelled. A photograph has no depth: Space Radar placed the points on a shape suggested by published studies. Turned away from Earth’s view, it is our best picture, not a measurement."
+        ],
+        [
+          "The photograph",
+          "NASA, ESA and the Hubble SM4 ERO Team · public domain"
+        ],
+        [
+          "Review",
+          "This drawing has not yet been reviewed by an astronomer."
+        ]
+      ]
+    },
+    "how": "Comparing Hubble images taken a decade apart with high-resolution echelle spectra shows every knot in the Butterfly’s wings flying straight out at a speed proportional to its distance from the central waist, fixing both its 3 400-light-year distance and its 3D tilt (Szyszka and others, 2011; Meaburn and others, 2005)."
+  },
+  deepSaturnNebula: {
+    "card": {
+      "saturn-nebula": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer."
+    },
+    "rows": {
+      "dso-saturn-nebula": [
+        [
+          "The light",
+          "From the photograph, with its stars taken out: every point’s place on the sky, colour and brightness."
+        ],
+        [
+          "The depth",
+          "Modelled. A photograph has no depth: Space Radar placed the points on a shape suggested by published studies. Turned away from Earth’s view, it is our best picture, not a measurement."
+        ],
+        [
+          "The photograph",
+          "NASA/ESA Hubble data, processed by Judy Schmidt · CC BY 2.0"
+        ],
+        [
+          "Review",
+          "This drawing has not yet been reviewed by an astronomer."
+        ]
+      ]
+    },
+    "how": "Long-slit echelle spectroscopy across twelve position angles mapped the Doppler speed of every ion in NGC 7009, allowing astronomers to slice the nebula tomographically into its inner prolate rim, outer barrel and polar ansae (Sabbadin and others, 2004; Steffen and others, 2009)."
+  },
+  deepEskimo: {
+    "card": {
+      "eskimo": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer."
+    },
+    "rows": {
+      "dso-eskimo-nebula": [
+        [
+          "The light",
+          "From the photograph, with its stars taken out: every point’s place on the sky, colour and brightness."
+        ],
+        [
+          "The depth",
+          "Modelled. A photograph has no depth: Space Radar placed the points on a shape suggested by published studies. Turned away from Earth’s view, it is our best picture, not a measurement."
+        ],
+        [
+          "The photograph",
+          "NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF) · public domain"
+        ],
+        [
+          "Review",
+          "This drawing has not yet been reviewed by an astronomer."
+        ]
+      ]
+    },
+    "how": "Because the Eskimo Nebula is seen almost straight down its polar axis, its true 3D shape was hidden until Doppler velocity slices separated the fast 115 km/s pole-on inner ellipsoid from the slow 24 km/s equatorial ring of radial streamers around it (García-Díaz and others, 2012)."
+  },
+  deepThorsHelmet: {
+    "card": {
+      "thors-helmet": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer."
+    },
+    "rows": {
+      "dso-thors-helmet": [
+        [
+          "The light",
+          "From the photograph, with its stars taken out: every point’s place on the sky, colour and brightness."
+        ],
+        [
+          "The depth",
+          "Modelled. A photograph has no depth: Space Radar placed the points on a shape suggested by published studies. Turned away from Earth’s view, it is our best picture, not a measurement."
+        ],
+        [
+          "The photograph",
+          "SSRO/PROMPT/CTIO and NOIRLab/NSF/AURA · CC BY 4.0"
+        ],
+        [
+          "Review",
+          "This drawing has not yet been reviewed by an astronomer."
+        ]
+      ]
+    },
+    "how": "Radio 21-cm line maps and optical emission-line kinematics around Wolf-Rayet star WR 7 trace both the 26 km/s expanding spherical wind bubble and the density gradient where the shell stalls against a molecular cloud on one side while blowing out into two curved horns on the other (Cappa and others, 1999; Toalá and others, 2015)."
+  },
 });
 
 // The sections this file added, in the visitor's language when a translation has them (copy/lang.js, as en.later.js does).
