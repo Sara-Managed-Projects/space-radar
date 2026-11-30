@@ -518,6 +518,7 @@ sky sphere uses (§3).
 |---|---|---|---|---|
 | Star positions, magnitudes, colours (repacked) | `stars3d.bin` | CC BY-SA 4.0 | Star data from the HYG Stellar Database v4.4, © David Nash | <https://codeberg.org/astronexus/hyg> |
 | Star names and spectral types (extracted) | `stars3d.names.json` | CC BY-SA 4.0 | as above | as above |
+| Observatory camera pictures on `/cameras/`, shown from ESO's own address on a press, not stored | none kept | CC BY 4.0 | ESO | <https://www.eso.org/public/outreach/webcams/> |
 | The 28 nearest rows on `/star-map/` (distance, direction turned to galactic axes) | built page | CC BY-SA 4.0 | as above, on the page | as above |
 
 **ShareAlike.** The two files are derivative works and are themselves offered under CC BY-SA 4.0

@@ -1,0 +1,7 @@
+# Cameras whose own page allows embedding. One row per stream: the rights page, its words, the day they were read. scripts/seo_cameras.py
+# refuses a row without them. Not here: cameras that show workers or private places, and any stream whose terms were not read.
+enabled: true
+cameras:
+  - {id: armazones, credit: ESO, host: www.eso.org, image: "https://www.eso.org/public/archive_webcams/armazonespano/public/pano_PV_960x.jpg", rights_url: "https://www.eso.org/public/outreach/webcams/", rights_words: "Feel free to embed these webcam images on other web pages", licence: "CC BY 4.0", read: "2026-12-01"}
+  - {id: armazones-south, credit: ESO, host: www.eso.org, image: "https://www.eso.org/public/archive_webcams/armazonespanosouth/public/pano_PV_960x.jpg", rights_url: "https://www.eso.org/public/outreach/webcams/", rights_words: "Feel free to embed these webcam images on other web pages", licence: "CC BY 4.0", read: "2026-12-01"}
+  - {id: alma, credit: ESO, host: www.eso.org, image: "https://www.eso.org/public/archives/static/almapano/latest/pano_PV_960x.jpg", rights_url: "https://www.eso.org/public/outreach/webcams/", rights_words: "Feel free to embed these webcam images on other web pages", licence: "CC BY 4.0", read: "2026-12-01"}

@@ -1279,6 +1279,8 @@ jobs:
         run: node tests/test_precompress.mjs
       - name: "the star map: turns keep distances, the pole is up, labels do not collide (internal #668)"
         run: node tests/test_starmap.mjs
+      - name: "cameras: rights on every row, nothing third-party before a press (internal #670)"
+        run: python3 tests/test_cameras.py
       # 0077 W3-e: begin
       - name: "How we know: the confidence filter, on the app's four honesty classes, in What to show (internal i#886)"
         run: node tests/test_confidence.mjs
