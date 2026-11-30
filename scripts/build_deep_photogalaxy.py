@@ -27,14 +27,14 @@ CART = [_c(712, 367, 40), _c(168, 378, 16), _c(478, 423, 10), _c(310, 215, 13), 
 HOAG = [(0.5745, 0.3358, 26), (0.752, 0.405, 13), (0.262, 0.603, 22), (0.80, 0.422, 8)]
 M82 = [(1595 / 1920, 728 / 1496, 46)]
 PHOTOS = {
-    "m82": dict(near=1047.0, file="m82/1.jpg", width_arcmin=7.91, north=-50.1, n=72000, floor=13, stars=(41, 7, 20, 46),
-        pa=65, incl=80, side=-1, reach=420, keep=(0, 0, 215, 62, 65), spots=M82, dim=(0, 0, 300, 250, 65),
+    "m82": dict(near=785.0, file="m82/1.jpg", width_arcmin=7.91, north=-50.1, n=72000, floor=20, stars=(41, 5, 70, 120),
+        pa=65, incl=80, side=-1, reach=420, keep=(0, 0, 215, 62, 65), spots=M82, dim=(0, 0, 255, 200, 65),
         page="https://esahubble.org/images/heic0604a/", credit="NASA, ESA and the Hubble Heritage Team (STScI/AURA)", licence="public domain"),
-    "cartwheel": dict(near=104.9, file="cartwheel/1.jpg", width_arcmin=2.34, north=-28.0, n=72000, floor=20, stars=(41, 7, 60, 110),
+    "cartwheel": dict(near=104.9, file="cartwheel/1.jpg", width_arcmin=2.34, north=-28.0, n=72000, floor=20, stars=None,
         pa=123, incl=41, side=-1, reach=70, dim=(9.8, -0.3, 45, 32, 123), spots=CART, page="https://esawebb.org/images/weic2211a/", credit="NASA, ESA, CSA, STScI", licence="public domain"),
     "hoag": dict(near=71.5, file="hoag/1.jpg", width_arcmin=1.26, north=-19.3, n=72000, floor=13, stars=None,
         pa=43, incl=18, side=1, reach=40, dim=(0, 0, 27, 27, 0), spots=HOAG, page="https://esahubble.org/images/opo0221a/", credit="NASA and The Hubble Heritage Team (STScI/AURA)", licence="public domain"),
-    "ngc4565": dict(near=1516.0, file="ngc4565/3.jpg", width_arcmin=12.42, north=-107.7, n=72000, floor=17, stars=(31, 7, 16, 40),
+    "ngc4565": dict(near=1213.0, file="ngc4565/3.jpg", width_arcmin=12.42, north=-107.7, n=72000, floor=17, stars=(31, 7, 16, 40),
         pa=135, incl=87.5, side=-1, reach=560, page="https://noirlab.edu/public/images/noao-n4565hugo/",
         credit="KPNO/NOIRLab/NSF/AURA/Bruce Hugo and Leslie Gaul/Adam Block", licence="CC BY 4.0"),
 }
@@ -63,7 +63,7 @@ def density(name, a, b, h, red, np):
         bulge = 9 * np.exp(-np.sqrt((a / 2.2) ** 2 + (b / 1.6) ** 2 + (h / 1.0) ** 2) / 11.0)
         return d + bulge
     if name == "m82":
-        disc = np.exp(-r / 62) * (sech2(h / 15, np) + 0.10 * sech2(h / 55, np)) / (1 + np.exp((r - 290) / 12))
+        disc = np.exp(-r / 62) * (sech2(h / 15, np) + 0.05 * sech2(h / 50, np)) / (1 + np.exp((r - 290) / 12))
         # the wind: a hollow double cone off the disc's poles, 150 pc wide at its foot (18"), opening 20 degrees and more
         H = np.abs(h); R = 26 + 0.42 * H; w = 0.30 * R
         wall = (np.exp(-((r - R) / w) ** 2) + 0.16 * np.exp(-(r / R) ** 2)) / R
@@ -186,8 +186,8 @@ def write(name, ux, uy, z, size, light, np, preview, pic, near):
 
 
 # site/js/scene/deep/photogalaxy.js LOOK: how much wider the footprints grow square to our line, and the light they then keep
-FAT = {"m82": 2.0, "cartwheel": 1.2, "hoag": 1.2, "ngc4565": 2.4, "bullet-cluster": 1.0}
-GAIN = {"m82": 1.0, "cartwheel": 0.5, "hoag": 0.45, "ngc4565": 2.0, "bullet-cluster": 1.0}
+FAT = {"m82": 1.8, "cartwheel": 1.2, "hoag": 1.2, "ngc4565": 2.8, "bullet-cluster": 1.0}
+GAIN = {"m82": 1.5, "cartwheel": 0.5, "hoag": 0.45, "ngc4565": 3.5, "bullet-cluster": 1.0}
 
 
 def bake(name, refs, preview):
@@ -217,7 +217,7 @@ def bake(name, refs, preview):
 def components(mask, np):
     """Connected patches of a mask, by flooding the smallest label through it: an int label a pixel, 0 outside."""
     lab = np.where(mask, np.arange(1, mask.size + 1).reshape(mask.shape), 0)
-    for _ in range(400):
+    for _ in range(1500):
         p = np.pad(lab, 1); m = np.maximum.reduce([p[1:-1, 1:-1], p[:-2, 1:-1], p[2:, 1:-1], p[1:-1, :-2], p[1:-1, 2:]]) * mask
         if (m == lab).all(): break
         lab = m
@@ -239,8 +239,14 @@ def bake_bullet(refs, preview):
     iy = np.clip(cy, 0, h - 1).astype(int); ix = np.clip(cx, 0, w - 1).astype(int); gx, gy = X[iy, ix].astype("float64"), Y[iy, ix].astype("float64")
     ids, inv, cnt = np.unique(lab[iy, ix], return_inverse=True, return_counts=True)
     area = np.array([0 if i == 0 else (flat == i).sum() if c > 400 else c for i, c in zip(ids, cnt)], "float64")
+    # what is long and thin is a star's spike, not a galaxy
+    spike = np.zeros(len(ids), bool)
+    for q in np.nonzero(cnt > 4)[0]:
+        if ids[q] == 0: continue
+        g = inv == q; e = np.linalg.eigvalsh(np.cov(np.stack([gx[g], gy[g]]))); spike[q] = 4 * math.sqrt(max(e[1], 0)) > 4.5 and e[1] > 22 * max(e[0], 0.01)
+    col = np.where(spike[inv][:, None], 0, col)
     gz0 = rnd.normal(size=len(ids)); xs = np.array([gx[inv == k].mean() for k in range(len(ids))]) if len(ids) < 20000 else np.zeros(len(ids))
-    wid = np.where(xs > 60, 30.0, 62.0); z = (gz0 * wid)[inv] + rnd.normal(size=len(gx)) * np.sqrt(area)[inv] * px * 0.30
+    wid = np.where(xs > 60, 30.0, 62.0); z = (gz0 * wid)[inv] + rnd.normal(size=len(gx)) * np.minimum(np.sqrt(area)[inv] * px * 0.30, 9)
     loose = ids[inv] == 0; z[loose] = (rnd.normal(size=len(gx)) * np.where(gx > 60, 20, 38))[loose]
     size = 1.75 * cell * px; light = col / 255 * ((cell * px) ** 2 / (size ** 2 * KERNEL))[:, None] * 1.0
     # the gas
@@ -257,7 +263,7 @@ def bake_bullet(refs, preview):
         d += 0.10 * np.exp(-((x / 120) ** 2 + (y / 115) ** 2 + (zz / 100) ** 2)); c = np.cumsum(d, 1)
         tz[s:s + 6000] = zz[np.arange(n), np.minimum((c < rnd.random((n, 1)) * c[:, -1:]).sum(1), N - 1)]
     tint_ = np.array(G["tint"]); gc = col.mean(1, keepdims=True) * tint_
-    ts = 2.4 * cell * qx; tl = gc / 255 * ((cell * qx) ** 2 / (ts ** 2 * KERNEL))[:, None] * 0.5 * G["share"]
+    ts = 3.2 * cell * qx; tl = gc / 255 * ((cell * qx) ** 2 / (ts ** 2 * KERNEL))[:, None] * 0.5 * G["share"]
     ux, uy, z, size, light = [np.concatenate(q) for q in ((gx, tx), (gy, ty), (z, tz), (size, ts), (light, tl))]
     k = 1 - z / B["near"]; o = rnd.permutation(len(ux)); pic = Image.fromarray(np.clip(a, 0, 255).astype("uint8"))
     print("galaxy points", len(gx), "gas points", len(tx), "patches", len(ids), flush=True)
@@ -271,7 +277,7 @@ PHOTOS["bullet-cluster"] = dict(near=267.4, file="bullet/4.jpg", width_arcmin=5.
              (1403, 262, 20), (1677, 208, 22), (1867, 98, 22), (1073, 709, 44), (1502, 551, 22), (1890, 628, 34), (43, 681, 28), (641, 128, 10), (15, 665, 18), (828, 447, 10),
              (672, 253, 10), (790, 735, 8), (655, 663, 8), (818, 705, 10), (615, 515, 12), (1708, 103, 10), (1638, 410, 10), (1303, 555, 12), (1685, 665, 10), (1410, 738, 10),
              (1360, 370, 10), (1402, 332, 10), (1520, 212, 10), (62, 335, 10), (232, 484, 9), (266, 152, 10), (447, 140, 10), (420, 103, 8), (990, 415, 66), (308, 428, 24)),
-    gas=dict(file="bullet/3.jpg", width_arcmin=406 / 60, north=0.2, star=(0.4695, 0.490), n=22000, floor=10, stars=(31, 9, 30, 60), tint=(1.9, 0.42, 1.25), share=0.62,
+    gas=dict(file="bullet/3.jpg", width_arcmin=406 / 60, north=0.2, star=(0.4695, 0.490), n=22000, floor=10, stars=(31, 9, 30, 60), tint=(1.75, 0.6, 1.2), share=0.34,
              page="https://chandra.si.edu/photo/2008/bullet/more.html", credit="NASA/CXC/CfA/M. Markevitch et al.", licence="public domain"))
 
 for _n, _v in {"m82": dict(star=(0.5297, 0.490)), "cartwheel": dict(star=(0.576, 0.549)), "hoag": dict(star=(0.5265, 0.491)),

@@ -16,7 +16,7 @@ export const UNDER_MEASURED = { shells: 'same', colour: 'hidden' };
 export const COPY_KEY = 'deepPhotoGalaxies';
 // How much wider a point's footprint grows square to our line of sight, and the light the object then keeps: a disc we see edge on
 // spreads its light over a far larger face, so it is given more.
-export const LOOK = { m82: { fat: 2, light: 1 }, cartwheel: { fat: 1.2, light: 0.5 }, hoag: { fat: 1.2, light: 0.45 }, ngc4565: { fat: 2.4, light: 2 }, 'bullet-cluster': { fat: 1, light: 1 } };
+export const LOOK = { m82: { fat: 1.8, light: 1.5 }, cartwheel: { fat: 1.2, light: 0.5 }, hoag: { fat: 1.2, light: 0.45 }, ngc4565: { fat: 2.8, light: 3.5 }, 'bullet-cluster': { fat: 1, light: 1 } };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const urlOf = (id) => new URL(`../../../data/deep/pn-${id}.bin`, import.meta.url);
 
