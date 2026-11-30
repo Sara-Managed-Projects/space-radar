@@ -7927,3 +7927,127 @@ COPY.exoExplorer = {
 // research train (catalogues): exoplanets: end
 
 // research train (catalogues): end
+
+// Morpho-kinematic planetary nebulae and Wolf-Rayet bubbles (2026-11-30)
+Object.assign(COPY, {
+  "deepButterfly": {
+    "card": {
+      "butterfly": "Ses ailes bipolaires, son tore équatorial sombre et ses jets rapides aux coins sont dessinés d’après des études morpho-cinématiques 3D et de parallaxe d’expansion publiées (Szyszka, Zijlstra et Walsh, 2011; Meaburn et autres, 2005; Peretto et autres, 2007). Les couleurs sont illustratives. Pas encore relu par un astronome."
+    },
+    "rows": {
+      "dso-butterfly-nebula": [
+        [
+          "Les ailes bipolaires",
+          "Mesuré. Deux larges lobes en flot de Hubble s’étendant sur environ 3 minutes d’arc le long de l’angle de position 295°, inclinés de 12.8° sur le plan du ciel avec l’aile nord-ouest penchée vers nous (Meaburn et autres, 2005; Szyszka et autres, 2011)."
+        ],
+        [
+          "Vitesses et âge",
+          "Mesuré. Expansion balistique depuis une éruption il y a environ 2 200 ans : 263 km/s dans les ailes principales et plus de 500 à 600 km/s aux pointes extérieures nord-ouest, donnant une distance d’expansion de 1.04 ± 0.16 kiloparsec, soit environ 3 400 années-lumière (Szyszka et autres, 2011)."
+        ],
+        [
+          "Tore de poussière équatorial",
+          "Mesuré. Une ceinture dense de gaz moléculaire et de poussière d’environ 9 secondes d’arc de rayon s’étendant à 8 km/s pince la taille et cache l’une des naines blanches les plus chaudes de la galaxie, à plus de 220 000 K (Peretto et autres, 2007)."
+        ],
+        [
+          "Elle grandit",
+          "Chaque partie s’étend en proportion de sa distance à l’étoile cachée selon la date de l’horloge, et s’arrête lorsque le mouvement réduit est demandé."
+        ],
+        [
+          "Couleur",
+          "Illustrative. Fausse couleur de Hubble pour l’azote, l’hydrogène et le fer ionisé ; l’aspect Mesuré affiche du gris."
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ]
+    },
+    "how": "La comparaison d’images de Hubble prises à dix ans d’intervalle avec des spectres échelle à haute résolution montre que chaque nœud des ailes du Papillon vole tout droit vers l’extérieur à une vitesse proportionnelle à sa distance à la taille centrale, fixant à la fois sa distance de 3 400 années-lumière et son inclinaison 3D (Szyszka et autres, 2011; Meaburn et autres, 2005)."
+  },
+  "deepSaturnNebula": {
+    "card": {
+      "saturn-nebula": "Son bord intérieur allongé, sa coquille extérieure en tonneau, son anneau équatorial, ses jets polaires et ses anses terminales proviennent de reconstructions tomographiques et morpho-cinématiques 3D (Sabbadin et autres, 2004; Steffen et autres, 2009). Les couleurs sont illustratives. Pas encore relu par un astronome."
+    },
+    "rows": {
+      "dso-saturn-nebula": [
+        [
+          "Coquilles et inclinaison",
+          "Mesuré. Une coquille intérieure allongée (13.5 par 6 secondes d’arc) nichée dans une enveloppe extérieure en tonneau et un anneau équatorial, avec le grand axe à l’angle de position 79° et incliné de 64° par rapport à notre ligne de visée (Sabbadin et autres, 2004; Steffen et autres, 2009)."
+        ],
+        [
+          "Jets polaires et anses",
+          "Mesuré. Deux flux polaires collimatés se terminent par des nœuds brillants à faible ionisation (les poignées, ou anses) à 23.5 secondes d’arc de chaque côté de l’étoile, s’éloignant à environ 55 à 60 km/s (Steffen et autres, 2009)."
+        ],
+        [
+          "Elle grandit",
+          "Les coquilles et les anses s’étendent de façon homologue sur l’horloge de l’application à partir de l’âge cinématique de 1 800 ans."
+        ],
+        [
+          "Couleur",
+          "Illustrative. Oxygène doublement ionisé en bleu-vert et azote faiblement ionisé en orange chaud aux anses ; l’aspect Mesuré affiche du gris."
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ]
+    },
+    "how": "La spectroscopie échelle à fente longue sur douze angles de position a cartographié la vitesse Doppler de chaque ion dans NGC 7009, permettant aux astronomes de découper la nébuleuse par tomographie en son bord intérieur allongé, son tonneau extérieur et ses anses polaires (Sabbadin et autres, 2004; Steffen et autres, 2009)."
+  },
+  "deepEskimo": {
+    "card": {
+      "eskimo": "Sa bulle intérieure allongée vue presque par le pôle, son anneau équatorial de filaments radiaux semblables à des comètes et ses jets bipolaires rapides sont dessinés d’après le modèle morpho-cinématique 3D publié (García-Díaz, López, Steffen et Richer, 2012). Les couleurs sont illustratives. Pas encore relu par un astronome."
+    },
+    "rows": {
+      "dso-eskimo-nebula": [
+        [
+          "Vue presque par le pôle",
+          "Mesuré. Ce qui ressemble en 2D à un visage dans une capuche bordée de fourrure est en 3D un ellipsoïde intérieur allongé incliné de seulement 9° par rapport à notre ligne de visée le long de l’angle de position 20°, s’étendant à 115 km/s vers nous et à l’opposé (García-Díaz et autres, 2012)."
+        ],
+        [
+          "L’anneau de la capuche",
+          "Mesuré. Un disque équatorial de 10.5 à 24 secondes d’arc de rayon formé de nœuds denses et de queues radiales semblables à des comètes s’étendant à 24 km/s dans le plan de symétrie (O’Dell et autres, 2002; García-Díaz et autres, 2012)."
+        ],
+        [
+          "Jets bipolaires",
+          "Mesuré. Des jets polaires collimatés se déplaçant à 190 km/s le long d’un axe incliné d’environ 4° par rapport à la bulle principale allongée (García-Díaz et autres, 2012)."
+        ],
+        [
+          "Couleur",
+          "Illustrative. Gaz intérieur de haute excitation en bleu cyan et filaments radiaux à faible ionisation en ambre doré ; l’aspect Mesuré affiche du gris."
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ]
+    },
+    "how": "Comme la nébuleuse de l’Esquimau est vue presque directement le long de son axe polaire, sa véritable forme 3D est restée cachée jusqu’à ce que des coupes de vitesse Doppler séparent l’ellipsoïde intérieur rapide à 115 km/s vu par le pôle de l’anneau équatorial lent à 24 km/s de filaments radiaux qui l’entoure (García-Díaz et autres, 2012)."
+  },
+  "deepThorsHelmet": {
+    "card": {
+      "thors-helmet": "Sa bulle soufflée par le vent d’une étoile Wolf-Rayet, son bord de choc comprimé au sud-est et ses cornes courbes d’échappement sont dessinés d’après des études cinématiques radio, optiques et infrarouges autour de WR 7 (Cappa et autres, 1999; Toalá et autres, 2015). Les couleurs sont illustratives. Pas encore relu par un astronome."
+    },
+    "rows": {
+      "dso-thors-helmet": [
+        [
+          "Bulle soufflée par le vent",
+          "Mesuré. Une coquille sphérique de 2.2 minutes d’arc de rayon balayée par le vent stellaire de 1 600 km/s de l’étoile centrale Wolf-Rayet WR 7 (HD 56925) et s’étendant à environ 26 km/s (Cappa et autres, 1999)."
+        ],
+        [
+          "Bord de choc et cornes",
+          "Mesuré. Du côté sud-est, la bulle se comprime contre un nuage moléculaire dense ; vers les cavités moins denses du nord-est et du nord-ouest, la bulle chaude s’échappe en deux cornes courbes semblables à des ailes atteignant 4.5 minutes d’arc (Cappa et autres, 1999; Toalá et autres, 2015)."
+        ],
+        [
+          "Couleur",
+          "Illustrative. Émission d’oxygène doublement ionisé en bleu-vert ; l’aspect Mesuré affiche du gris."
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ]
+    },
+    "how": "Les cartes radio de la raie à 21 cm et la cinématique des raies d’émission optiques autour de l’étoile Wolf-Rayet WR 7 tracent à la fois la bulle sphérique de vent en expansion à 26 km/s et le gradient de densité où la coquille bute contre un nuage moléculaire d’un côté tout en s’échappant en deux cornes courbes de l’autre (Cappa et autres, 1999; Toalá et autres, 2015)."
+  }
+});

@@ -46,13 +46,13 @@
  * there is of it (the card's word); `src`: whose numbers.
  */
 export const DWARF_LOOKS = {
-  'dwarf-eris': { albedo: 0.96, bv: 0.78, vr: 0.45, axes: null, round: 'measured', spinHours: 381.6, known: 'point', src: 'albedo Sicardy et al. 2011; colour Snodgrass et al. 2010; round from the 2010 occultation; spin Szakats et al. 2023 (15.9 d synchronous with Dysnomia)' },
-  'dwarf-haumea': { albedo: 0.51, bv: 0.64, vr: 0.33, axes: [2122, 1688, 1036], ring: { radiusKm: 2287, widthKm: 70, opacity: 0.5 }, spinHours: 3.915341, known: 'point', src: 'albedo and ring Ortiz et al. 2017; colour Snodgrass et al. 2010; shape Proudfoot et al. 2026; spin Lacerda et al. 2008' },
-  'dwarf-makemake': { albedo: 0.82, bv: 0.868, vr: 0.449, axes: [1434, 1434, 1420], spinHours: 22.8266, known: 'point', src: 'albedo Hromakina et al. 2019; colour Alvarez-Candal et al. 2020; shape Brown 2013; spin Hromakina et al. 2019' },
-  'dwarf-sedna': { albedo: 0.41, bv: 1.24, vr: 0.78, axes: null, round: 'unknown', spinHours: 10.273, known: 'point', src: 'albedo Lellouch et al. 2013; colour Tegler 2006; spin Gaudi et al. 2005' },
-  'dwarf-gonggong': { albedo: 0.14, bv: 1.38, vr: 0.86, axes: null, round: 'unknown', spinHours: 22.4, known: 'point', src: 'albedo Kiss et al. 2019; colour Boehnhardt et al. 2014; spin Pal et al. 2016' },
-  'dwarf-quaoar': { albedo: 0.124, bv: 0.94, vr: 0.64, axes: [1166.6, 1110.6, 1020], faintRings: 2, spinHours: 17.6788, known: 'point', src: 'albedo and rings Pereira et al. 2023; colour Tegler 2007; shape Proudfoot et al. 2025; spin Ortiz et al. 2003' },
-  'dwarf-orcus': { albedo: 0.231, bv: 0.68, vr: 0.37, axes: null, round: 'unknown', spinHours: 13.188, known: 'point', src: 'albedo Fornasier et al. 2013; colour de Bergh et al. 2005; spin Ortiz et al. 2011' },
+  'dwarf-eris': { albedo: 0.96, bv: 0.78, vr: 0.45, axes: null, round: 'measured', spinHours: 381.6, spinSrc: 'Szakats et al. 2023 (15.9 d synchronous with Dysnomia)', known: 'point', src: 'albedo Sicardy et al. 2011; colour Snodgrass et al. 2010; round from the 2010 occultation' },
+  'dwarf-haumea': { albedo: 0.51, bv: 0.64, vr: 0.33, axes: [2122, 1688, 1036], ring: { radiusKm: 2287, widthKm: 70, opacity: 0.5 }, spinHours: 3.915341, spinSrc: 'Lacerda et al. 2008', known: 'point', src: 'albedo and ring Ortiz et al. 2017; colour Snodgrass et al. 2010; shape Proudfoot et al. 2026' },
+  'dwarf-makemake': { albedo: 0.82, bv: 0.868, vr: 0.449, axes: [1434, 1434, 1420], spinHours: 22.8266, spinSrc: 'Hromakina et al. 2019', known: 'point', src: 'albedo Hromakina et al. 2019; colour Alvarez-Candal et al. 2020; shape Brown 2013' },
+  'dwarf-sedna': { albedo: 0.41, bv: 1.24, vr: 0.78, axes: null, round: 'unknown', spinHours: 10.273, spinSrc: 'Gaudi et al. 2005', known: 'point', src: 'albedo Lellouch et al. 2013; colour Tegler 2006' },
+  'dwarf-gonggong': { albedo: 0.14, bv: 1.38, vr: 0.86, axes: null, round: 'unknown', spinHours: 22.4, spinSrc: 'Pal et al. 2016', known: 'point', src: 'albedo Kiss et al. 2019; colour Boehnhardt et al. 2014' },
+  'dwarf-quaoar': { albedo: 0.124, bv: 0.94, vr: 0.64, axes: [1166.6, 1110.6, 1020], faintRings: 2, spinHours: 17.6788, spinSrc: 'Ortiz et al. 2003', known: 'point', src: 'albedo and rings Pereira et al. 2023; colour Tegler 2007; shape Proudfoot et al. 2025' },
+  'dwarf-orcus': { albedo: 0.231, bv: 0.68, vr: 0.37, axes: null, round: 'unknown', spinHours: 13.188, spinSrc: 'Ortiz et al. 2011', known: 'point', src: 'albedo Fornasier et al. 2013; colour de Bergh et al. 2005' },
 };
 
 /**

@@ -7700,3 +7700,127 @@ COPY.exoExplorer = {
 // research train (catalogues): exoplanets: end
 
 // research train (catalogues): end
+
+// Morpho-kinematic planetary nebulae and Wolf-Rayet bubbles (2026-11-30)
+Object.assign(COPY, {
+  "deepButterfly": {
+    "card": {
+      "butterfly": "Sus alas bipolares, su toro ecuatorial oscuro y sus rápidos chorros en las esquinas se dibujan a partir de estudios morfocinemáticos en 3D y de paralaje de expansión publicados (Szyszka, Zijlstra y Walsh, 2011; Meaburn y otros, 2005; Peretto y otros, 2007). Los colores son ilustrativos. Aún no revisado por un astrónomo."
+    },
+    "rows": {
+      "dso-butterfly-nebula": [
+        [
+          "Las alas bipolares",
+          "Medido. Dos lóbulos anchos en flujo de Hubble que abarcan unos 3 minutos de arco a lo largo del ángulo de posición 295°, inclinados 12.8° respecto al plano del cielo con el ala noroeste inclinada hacia nosotros (Meaburn y otros, 2005; Szyszka y otros, 2011)."
+        ],
+        [
+          "Velocidades y edad",
+          "Medido. Expansión balística desde una erupción hace unos 2 200 años: 263 km/s en las alas principales y más de 500 a 600 km/s en las puntas exteriores del noroeste, lo que da una distancia por expansión de 1.04 ± 0.16 kilopársecs, unos 3 400 años luz (Szyszka y otros, 2011)."
+        ],
+        [
+          "Toro de polvo ecuatorial",
+          "Medido. Un cinturón denso de gas molecular y polvo de unos 9 segundos de arco de radio que se expande a 8 km/s estrecha la cintura y oculta una de las enanas blancas más calientes de la galaxia, a más de 220 000 K (Peretto y otros, 2007)."
+        ],
+        [
+          "Crece",
+          "Cada parte se expande en proporción a su distancia a la estrella oculta según la fecha del reloj, y se detiene cuando se pide movimiento reducido."
+        ],
+        [
+          "Color",
+          "Ilustrativo. Falso color de Hubble para nitrógeno, hidrógeno y hierro ionizado; el aspecto Medido muestra gris."
+        ],
+        [
+          "Revisión",
+          "Este dibujo aún no ha sido revisado por un astrónomo."
+        ]
+      ]
+    },
+    "how": "Comparar imágenes de Hubble tomadas con una década de diferencia con espectros echelle de alta resolución muestra que cada nudo de las alas de la Mariposa vuela hacia fuera en línea recta a una velocidad proporcional a su distancia a la cintura central, lo que fija tanto su distancia de 3 400 años luz como su inclinación en 3D (Szyszka y otros, 2011; Meaburn y otros, 2005)."
+  },
+  "deepSaturnNebula": {
+    "card": {
+      "saturn-nebula": "Su borde interior alargado, su envoltura exterior en forma de barril, su anillo ecuatorial, sus chorros polares y sus ansas terminales proceden de reconstrucciones tomográficas y morfocinemáticas en 3D (Sabbadin y otros, 2004; Steffen y otros, 2009). Los colores son ilustrativos. Aún no revisado por un astrónomo."
+    },
+    "rows": {
+      "dso-saturn-nebula": [
+        [
+          "Capas e inclinación",
+          "Medido. Una capa interior alargada (13.5 por 6 segundos de arco) dentro de una envoltura exterior en forma de barril y un anillo ecuatorial, con el eje mayor en el ángulo de posición 79° e inclinado 64° respecto a nuestra línea de visión (Sabbadin y otros, 2004; Steffen y otros, 2009)."
+        ],
+        [
+          "Chorros polares y ansas",
+          "Medido. Dos corrientes polares colimadas terminan en nudos brillantes de baja ionización (las asas o ansas) a 23.5 segundos de arco a cada lado de la estrella, alejándose a unos 55 a 60 km/s (Steffen y otros, 2009)."
+        ],
+        [
+          "Crece",
+          "Las capas y las ansas se expanden de forma homóloga con el reloj de la aplicación a partir de su edad cinemática de 1 800 años."
+        ],
+        [
+          "Color",
+          "Ilustrativo. Oxígeno doblemente ionizado en verde azulado y nitrógeno de baja ionización en naranja cálido en las ansas; el aspecto Medido muestra gris."
+        ],
+        [
+          "Revisión",
+          "Este dibujo aún no ha sido revisado por un astrónomo."
+        ]
+      ]
+    },
+    "how": "La espectroscopia echelle de rendija larga en doce ángulos de posición cartografió la velocidad Doppler de cada ion en NGC 7009, permitiendo a los astrónomos cortar la nebulosa tomográficamente en su borde interior alargado, su barril exterior y sus ansas polares (Sabbadin y otros, 2004; Steffen y otros, 2009)."
+  },
+  "deepEskimo": {
+    "card": {
+      "eskimo": "Su burbuja interior alargada vista casi desde el polo, su anillo ecuatorial de filamentos radiales como cometas y sus rápidos chorros bipolares se dibujan a partir del modelo morfocinemático en 3D publicado (García-Díaz, López, Steffen y Richer, 2012). Los colores son ilustrativos. Aún no revisado por un astrónomo."
+    },
+    "rows": {
+      "dso-eskimo-nebula": [
+        [
+          "Vista casi desde el polo",
+          "Medido. Lo que en 2D parece una cara dentro de una capucha de piel es en 3D un elipsoide interior alargado inclinado solo 9° respecto a nuestra línea de visión a lo largo del ángulo de posición 20°, que se expande a 115 km/s hacia nosotros y alejándose (García-Díaz y otros, 2012)."
+        ],
+        [
+          "El anillo de la capucha",
+          "Medido. Un disco ecuatorial de 10.5 a 24 segundos de arco de radio formado por nudos densos y colas radiales como cometas que se expanden a 24 km/s en el plano de simetría (O’Dell y otros, 2002; García-Díaz y otros, 2012)."
+        ],
+        [
+          "Chorros bipolares",
+          "Medido. Chorros polares colimados que se mueven a 190 km/s a lo largo de un eje inclinado unos 4° respecto a la burbuja principal alargada (García-Díaz y otros, 2012)."
+        ],
+        [
+          "Color",
+          "Ilustrativo. Gas interior de alta excitación en azul cian y filamentos radiales de baja ionización en ámbar dorado; el aspecto Medido muestra gris."
+        ],
+        [
+          "Revisión",
+          "Este dibujo aún no ha sido revisado por un astrónomo."
+        ]
+      ]
+    },
+    "how": "Como la Nebulosa Esquimal se ve casi directamente a lo largo de su eje polar, su verdadera forma en 3D permaneció oculta hasta que los cortes de velocidad Doppler separaron el rápido elipsoide interior de 115 km/s visto desde el polo del lento anillo ecuatorial de 24 km/s de filamentos radiales que lo rodea (García-Díaz y otros, 2012)."
+  },
+  "deepThorsHelmet": {
+    "card": {
+      "thors-helmet": "Su burbuja empujada por el viento de una estrella Wolf-Rayet, su borde de choque comprimido al sureste y sus cuernos curvos de escape se dibujan a partir de estudios cinemáticos en radio, óptico e infrarrojo alrededor de WR 7 (Cappa y otros, 1999; Toalá y otros, 2015). Los colores son ilustrativos. Aún no revisado por un astrónomo."
+    },
+    "rows": {
+      "dso-thors-helmet": [
+        [
+          "Burbuja empujada por el viento",
+          "Medido. Una cáscara esférica de 2.2 minutos de arco de radio barrida por el viento estelar de 1 600 km/s de la estrella central Wolf-Rayet WR 7 (HD 56925) y que se expande a unos 26 km/s (Cappa y otros, 1999)."
+        ],
+        [
+          "Borde de choque y cuernos",
+          "Medido. En el lado sureste la burbuja se comprime contra una nube molecular densa; hacia las cavidades menos densas del noreste y noroeste la burbuja caliente escapa formando dos cuernos curvos como alas que alcanzan 4.5 minutos de arco (Cappa y otros, 1999; Toalá y otros, 2015)."
+        ],
+        [
+          "Color",
+          "Ilustrativo. Emisión de oxígeno doblemente ionizado en azul verdoso; el aspecto Medido muestra gris."
+        ],
+        [
+          "Revisión",
+          "Este dibujo aún no ha sido revisado por un astrónomo."
+        ]
+      ]
+    },
+    "how": "Los mapas de radio en la línea de 21 cm y la cinemática de líneas de emisión ópticas alrededor de la estrella Wolf-Rayet WR 7 trazan tanto la burbuja esférica de viento que se expande a 26 km/s como el gradiente de densidad donde la cáscara se frena contra una nube molecular por un lado mientras escapa en dos cuernos curvos por el otro (Cappa y otros, 1999; Toalá y otros, 2015)."
+  }
+});

@@ -7924,3 +7924,127 @@ COPY.exoExplorer = {
 // research train (catalogues): exoplanets: end
 
 // research train (catalogues): end
+
+// Morpho-kinematic planetary nebulae and Wolf-Rayet bubbles (2026-11-30)
+Object.assign(COPY, {
+  "deepButterfly": {
+    "card": {
+      "butterfly": "Seine bipolaren Flügel, der dunkle äquatoriale Torus und die schnellen Eckjets sind nach veröffentlichten morpho-kinematischen 3D- und Expansionsparallaxen-Studien gezeichnet (Szyszka, Zijlstra und Walsh, 2011; Meaburn und andere, 2005; Peretto und andere, 2007). Die Farben sind illustrativ. Noch nicht von einem Astronomen geprüft."
+    },
+    "rows": {
+      "dso-butterfly-nebula": [
+        [
+          "Die bipolaren Flügel",
+          "Gemessen. Zwei breite Hubble-Fluss-Loben über rund 3 Bogenminuten entlang des Positionswinkels 295°, um 12.8° zur Himmelsebene geneigt, wobei der nordwestliche Flügel zu uns kippt (Meaburn und andere, 2005; Szyszka und andere, 2011)."
+        ],
+        [
+          "Geschwindigkeiten und Alter",
+          "Gemessen. Ballistische Ausdehnung seit einem Ausbruch vor rund 2 200 Jahren: 263 km/s in den Hauptflügeln und über 500 bis 600 km/s an den äußeren Nordwestspitzen, was eine Expansionsentfernung von 1.04 ± 0.16 Kiloparsec ergibt, rund 3 400 Lichtjahre (Szyszka und andere, 2011)."
+        ],
+        [
+          "Äquatorialer Staubtorus",
+          "Gemessen. Ein dichter Molekül- und Staubgürtel von rund 9 Bogensekunden Radius, der sich mit 8 km/s ausdehnt, schnürt die Taille ein und verbirgt einen der heißesten Weißen Zwerge der Galaxis mit über 220 000 K (Peretto und andere, 2007)."
+        ],
+        [
+          "Er wächst",
+          "Jeder Teil dehnt sich auf der Uhr proportional zu seinem Abstand vom verborgenen Stern aus und hält an, wenn reduzierte Bewegung gewählt ist."
+        ],
+        [
+          "Farbe",
+          "Illustrativ. Hubbles Falschfarben für Stickstoff, Wasserstoff und ionisiertes Eisen; die Ansicht Gemessen zeigt Grau."
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ]
+    },
+    "how": "Der Vergleich von Hubble-Aufnahmen im Abstand eines Jahrzehnts mit hochauflösenden Echelle-Spektren zeigt, dass jeder Knoten in den Flügeln des Schmetterlingsnebels geradlinig mit einer Geschwindigkeit proportional zum Abstand von der Taille nach außen fliegt, was sowohl seine Entfernung von 3 400 Lichtjahren als auch seine 3D-Neigung festlegt (Szyszka und andere, 2011; Meaburn und andere, 2005)."
+  },
+  "deepSaturnNebula": {
+    "card": {
+      "saturn-nebula": "Sein innerer länglicher Rand, die äußere tonnenförmige Schale, der äquatoriale Ring, die polaren Jets und die endständigen Ansae stammen aus tomographischen und morpho-kinematischen 3D-Rekonstruktionen (Sabbadin und andere, 2004; Steffen und andere, 2009). Die Farben sind illustrativ. Noch nicht von einem Astronomen geprüft."
+    },
+    "rows": {
+      "dso-saturn-nebula": [
+        [
+          "Schalen und Neigung",
+          "Gemessen. Eine längliche innere Schale (13.5 mal 6 Bogensekunden) in einer äußeren tonnenförmigen Hülle und einem äquatorialen Ring, mit der Hauptachse bei Positionswinkel 79° und um 64° gegen unsere Sichtlinie geneigt (Sabbadin und andere, 2004; Steffen und andere, 2009)."
+        ],
+        [
+          "Polare Jets und Ansae",
+          "Gemessen. Zwei gebündelte polare Ströme enden in hellen niedrigionisierten Knoten (den Henkeln oder Ansae) 23.5 Bogensekunden beiderseits des Sterns, die sich mit rund 55 bis 60 km/s nach außen bewegen (Steffen und andere, 2009)."
+        ],
+        [
+          "Er wächst",
+          "Die Schalen und Ansae dehnen sich auf der Uhr der App homolog aus ihrem kinematischen Alter von 1 800 Jahren aus."
+        ],
+        [
+          "Farbe",
+          "Illustrativ. Zweifach ionisierter Sauerstoff in Blaugrün und niedrigionisierter Stickstoff in warmem Orange an den Ansae; die Ansicht Gemessen zeigt Grau."
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ]
+    },
+    "how": "Langspalt-Echelle-Spektroskopie über zwölf Positionswinkel kartierte die Dopplergeschwindigkeit jedes Ions in NGC 7009, sodass Astronomen den Nebel tomographisch in seinen inneren länglichen Rand, die äußere Tonne und die polaren Ansae zerlegen konnten (Sabbadin und andere, 2004; Steffen und andere, 2009)."
+  },
+  "deepEskimo": {
+    "card": {
+      "eskimo": "Seine fast vom Pol her gesehene längliche innere Blase, der äquatoriale Ring radialer kometenartiger Streifen und die schnellen bipolaren Jets sind nach dem veröffentlichten morpho-kinematischen 3D-Modell gezeichnet (García-Díaz, López, Steffen und Richer, 2012). Die Farben sind illustrativ. Noch nicht von einem Astronomen geprüft."
+    },
+    "rows": {
+      "dso-eskimo-nebula": [
+        [
+          "Fast vom Pol gesehen",
+          "Gemessen. Was in 2D wie ein Gesicht in einer Pelzkapuze aussieht, ist in 3D ein längliches inneres Ellipsoid, das entlang des Positionswinkels 20° nur um 9° gegen unsere Sichtlinie geneigt ist und sich mit 115 km/s auf uns zu und von uns weg ausdehnt (García-Díaz und andere, 2012)."
+        ],
+        [
+          "Der Kapuzenring",
+          "Gemessen. Eine äquatoriale Scheibe von 10.5 bis 24 Bogensekunden Radius aus dichten Knoten und radial ausströmenden kometenartigen Schweifen, die sich mit 24 km/s in der Symmetrieebene ausdehnen (O’Dell und andere, 2002; García-Díaz und andere, 2012)."
+        ],
+        [
+          "Bipolare Jets",
+          "Gemessen. Gebündelte polare Jets, die sich mit 190 km/s entlang einer um rund 4° gegen die längliche Hauptblase geneigten Achse bewegen (García-Díaz und andere, 2012)."
+        ],
+        [
+          "Farbe",
+          "Illustrativ. Hochangekegtes inneres Gas in Cyanblau und niedrigionisierte radiale Streifen in Bernsteingold; die Ansicht Gemessen zeigt Grau."
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ]
+    },
+    "how": "Da der Eskimonebel fast genau entlang seiner Polachse gesehen wird, blieb seine wahre 3D-Form verborgen, bis Doppler-Geschwindigkeitsschnitte das schnelle, mit 115 km/s vom Pol gesehene innere Ellipsoid vom langsamen, mit 24 km/s rotierenden äquatorialen Ring radialer Streifen trennten (García-Díaz und andere, 2012)."
+  },
+  "deepThorsHelmet": {
+    "card": {
+      "thors-helmet": "Seine vom Wind eines Wolf-Rayet-Sterns aufgeblasene Blase, der komprimierte südöstliche Stoßrand und die geschwungenen Ausblashörner sind nach kinematischen Radio-, optischen und Infrarotstudien um WR 7 gezeichnet (Cappa und andere, 1999; Toalá und andere, 2015). Die Farben sind illustrativ. Noch nicht von einem Astronomen geprüft."
+    },
+    "rows": {
+      "dso-thors-helmet": [
+        [
+          "Vom Wind geblasene Blase",
+          "Gemessen. Eine kugelförmige Schale von 2.2 Bogenminuten Radius, aufgeschoben vom 1 600 km/s schnellen Sternwind des zentralen Wolf-Rayet-Sterns WR 7 (HD 56925), die sich mit rund 26 km/s ausdehnt (Cappa und andere, 1999)."
+        ],
+        [
+          "Stoßrand und Hörner",
+          "Gemessen. Auf der Südostseite wird die Blase gegen eine dichte Molekülwolke gedrückt; zu den dünneren Hohlräumen im Nordosten und Nordwesten entweicht die heiße Blase in zwei geschwungene flügelartige Hörner bis in 4.5 Bogenminuten Abstand (Cappa und andere, 1999; Toalá und andere, 2015)."
+        ],
+        [
+          "Farbe",
+          "Illustrativ. Zweifach ionisierte Sauerstoffemission in Blaugrün; die Ansicht Gemessen zeigt Grau."
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ]
+    },
+    "how": "Radio-21-cm-Karten und optische Emissionslinien-Kinematik um den Wolf-Rayet-Stern WR 7 zeigen sowohl die sich mit 26 km/s ausdehnende kugelförmige Windblase als auch das Dichtegefälle, an dem die Schale auf einer Seite an einer Molekülwolke abgebremst wird und auf der anderen in zwei geschwungene Hörner ausbricht (Cappa und andere, 1999; Toalá und andere, 2015)."
+  }
+});

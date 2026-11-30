@@ -6,7 +6,7 @@
 //   5. Far dwarf planets (Haumea, Quaoar, Makemake, Eris, Sedna, Gonggong, Orcus) animated 3D axial spin
 import * as THREE from '../site/vendor/three.module.min.js';
 import { heroForRecord, heroShipped } from '../site/js/scene/deep/heroes.js';
-import { buildModel, setOf, frameOf, growthOf, yearOf, lookFor } from '../site/js/scene/deep/kinematicpn.js';
+import { buildModel, setOf, frameOf, lookFor } from '../site/js/scene/deep/kinematicpn.js';
 import { HERO as BUTTERFLY } from '../site/js/data/hero-butterfly.js';
 import { HERO as SATURN_NEB } from '../site/js/data/hero-saturn-nebula.js';
 import { HERO as ESKIMO } from '../site/js/data/hero-eskimo.js';

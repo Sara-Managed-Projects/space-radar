@@ -32,7 +32,7 @@ const records = new Map(parseDso(JSON.parse(readFileSync(join(ROOT, 'site/data/d
 const F = COPY.deepFacts;
 const MODULES = { helix: 'helix', lmc: 'lmc', m31: 'spiral', m33: 'spiral', orion: 'orion', m57: 'ring', crab: 'remnant', veil: 'remnant', horsehead: 'dustsheet', coalsack: 'dustsheet', m78: 'dustsheet', iris: 'dustsheet', carina: 'carina', smc: 'smc', m51: 'spiral', m81: 'spiral', m101: 'spiral', m104: 'spiral', antennae: 'spiral' }; // 0077 W3-f: the spirals and the Antennae
 Object.assign(MODULES, { m8: 'emission', m20: 'emission', m16: 'emission', m17: 'emission', rosette: 'emission', california: 'emission', 'north-america': 'emission', 'cats-paw': 'emission' }); // 0078 r14-neb-a
-Object.assign(MODULES, { homunculus: 'homunculus', casa: 'casa', sn1987a: 'sn1987a', vela: 'vela', catseye: 'catseye', v838: 'v838' }); // the objects drawn from published 3D data, 2026-11-16
+Object.assign(MODULES, { homunculus: 'homunculus', casa: 'casa', sn1987a: 'sn1987a', vela: 'vela', catseye: 'catseye', v838: 'v838', butterfly: 'kinematicpn', 'saturn-nebula': 'kinematicpn', eskimo: 'kinematicpn', 'thors-helmet': 'kinematicpn' }); // the objects drawn from published 3D data, 2026-11-16 and 2026-11-30
 Object.assign(MODULES, { m27: 'ring', 'southern-ring': 'ring', m45: 'reflection', m83: 'spiral', ngc1300: 'spiral', cena: 'spiral' }); // 0078 r14-neb-b
 const fresh = (rec) => ({ ...rec, meta: { ...(rec.meta || {}) } });
 let sampled = 0, shipped = 0;
@@ -51,7 +51,7 @@ for (const def of HEROES) {
   shipped += 1;
   // Stamped as scene/deep/deepsky.js stamps a drawn hero: its classes and id on its record; its words block (the hero's
   // `card.copy`, the module's COPY_BLOCK) and its children's classes once it first draws.
-  const block = mod.COPY_BLOCK || null;
+  const block = (full.card && full.card.copy) || mod.COPY_BLOCK || null;
   const targets = [{ id: def.record, drawn: shown.drawn, heroId: def.id }];
   // a child gets the hero's classes only where the hero's `card.drawn` names it (scene/deep/deepsky.js); M32 and M110 stay
   // the glows they were (spiral.js has no card), and their cards say so without a hero
