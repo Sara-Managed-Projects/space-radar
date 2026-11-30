@@ -120,6 +120,66 @@ Object.assign(COPY, {
       ],
     },
   },
+  deepButterfly: {
+    card: {
+      butterfly: 'Its bipolar wings, dark equatorial torus and fast corner jets are drawn from published 3D morpho-kinematic and expansion-parallax studies (Szyszka, Zijlstra and Walsh, 2011; Meaburn and others, 2005; Peretto and others, 2007). The colours are illustrative. Not yet reviewed by an astronomer.',
+    },
+    rows: {
+      'dso-butterfly-nebula': [
+        ['The bipolar wings', 'Measured. Two wide Hubble-flow lobes spanning about 3 arcminutes along position angle 295°, tilted 12.8° to the plane of the sky with the north-west wing tipped toward us (Meaburn and others, 2005; Szyszka and others, 2011).'],
+        ['Speeds and age', 'Measured. Ballistic expansion from an eruption about 2 200 years ago: 263 km/s in the main wings and over 500 to 600 km/s at the outer north-west tips, giving an expansion distance of 1.04 ± 0.16 kiloparsecs, about 3 400 light-years (Szyszka and others, 2011).'],
+        ['Equatorial dust torus', 'Measured. A dense molecular and dust belt about 9 arcseconds in radius expanding at 8 km/s pinches the waist and hides one of the galaxy’s hottest white dwarfs, above 220 000 K (Peretto and others, 2007).'],
+        ['It grows', 'Every part expands in proportion to its distance from the hidden star on the clock’s date, pausing when reduced motion is requested.'],
+        ['Colour', 'Illustrative. Hubble’s false colour for nitrogen, hydrogen and ionized iron; the Measured look shows grey.'],
+        ['Review', 'This drawing has not yet been reviewed by an astronomer.'],
+      ],
+    },
+    how: 'Comparing Hubble images taken a decade apart with high-resolution echelle spectra shows every knot in the Butterfly’s wings flying straight out at a speed proportional to its distance from the central waist, fixing both its 3 400-light-year distance and its 3D tilt (Szyszka and others, 2011; Meaburn and others, 2005).',
+  },
+  deepSaturnNebula: {
+    card: {
+      'saturn-nebula': 'Its inner prolate rim, outer barrel shell, equatorial ring, polar jets and terminal ansae come from 3D tomographic and morpho-kinematic reconstructions (Sabbadin and others, 2004; Steffen and others, 2009). The colours are illustrative. Not yet reviewed by an astronomer.',
+    },
+    rows: {
+      'dso-saturn-nebula': [
+        ['Shells and tilt', 'Measured. A prolate inner shell (13.5 by 6 arcseconds) nested inside an outer barrel envelope and an equatorial ring, with the major axis at position angle 79° and tilted 64° from our line of sight (Sabbadin and others, 2004; Steffen and others, 2009).'],
+        ['Polar jets and ansae', 'Measured. Two collimated polar streams end in bright low-ionization knots (the handles, or ansae) 23.5 arcseconds each side of the star, moving out at about 55 to 60 km/s (Steffen and others, 2009).'],
+        ['It grows', 'The shells and ansae expand homologously on the app clock from the 1 800-year kinematic age.'],
+        ['Colour', 'Illustrative. Doubly ionized oxygen in teal-green and low-ionization nitrogen in warm orange at the ansae; the Measured look shows grey.'],
+        ['Review', 'This drawing has not yet been reviewed by an astronomer.'],
+      ],
+    },
+    how: 'Long-slit echelle spectroscopy across twelve position angles mapped the Doppler speed of every ion in NGC 7009, allowing astronomers to slice the nebula tomographically into its inner prolate rim, outer barrel and polar ansae (Sabbadin and others, 2004; Steffen and others, 2009).',
+  },
+  deepEskimo: {
+    card: {
+      eskimo: 'Its pole-on inner prolate bubble, equatorial ring of radial comet-like streamers and fast bipolar jets are drawn from the published 3D morpho-kinematic model (García-Díaz, López, Steffen and Richer, 2012). The colours are illustrative. Not yet reviewed by an astronomer.',
+    },
+    rows: {
+      'dso-eskimo-nebula': [
+        ['Seen nearly pole-on', 'Measured. What looks like a face in a fur hood in 2D is in 3D a prolate inner ellipsoid tilted only 9° from our line of sight along position angle 20°, expanding at 115 km/s toward and away from us (García-Díaz and others, 2012).'],
+        ['The parka hood ring', 'Measured. An equatorial disk from 10.5 to 24 arcseconds in radius made of dense knots and radially streaming comet-like tails expanding at 24 km/s in the symmetry plane (O’Dell and others, 2002; García-Díaz and others, 2012).'],
+        ['Bipolar jets', 'Measured. Collimated polar jets moving at 190 km/s along an axis tilted by about 4° from the main prolate bubble (García-Díaz and others, 2012).'],
+        ['Colour', 'Illustrative. High-excitation inner gas in cyan-blue and low-ionization radial streamers in amber-gold; the Measured look shows grey.'],
+        ['Review', 'This drawing has not yet been reviewed by an astronomer.'],
+      ],
+    },
+    how: 'Because the Eskimo Nebula is seen almost straight down its polar axis, its true 3D shape was hidden until Doppler velocity slices separated the fast 115 km/s pole-on inner ellipsoid from the slow 24 km/s equatorial ring of radial streamers around it (García-Díaz and others, 2012).',
+  },
+  deepThorsHelmet: {
+    card: {
+      'thors-helmet': 'Its Wolf-Rayet wind-blown bubble, compressed south-east shock rim and curved blowout horns are drawn from kinematic radio, optical and infrared studies around WR 7 (Cappa and others, 1999; Toalá and others, 2015). The colours are illustrative. Not yet reviewed by an astronomer.',
+    },
+    rows: {
+      'dso-thors-helmet': [
+        ['Wind-blown bubble', 'Measured. A spherical shell 2.2 arcminutes in radius swept up by the 1 600 km/s stellar wind of the central Wolf-Rayet star WR 7 (HD 56925) and expanding at about 26 km/s (Cappa and others, 1999).'],
+        ['Shock rim and horns', 'Measured. On the south-east side the bubble compresses against a dense molecular cloud; toward the lower-density north-east and north-west cavities the hot bubble vents into two curved wing-like horns reaching 4.5 arcminutes out (Cappa and others, 1999; Toalá and others, 2015).'],
+        ['Colour', 'Illustrative. Doubly ionized oxygen emission in blue-teal; the Measured look shows grey.'],
+        ['Review', 'This drawing has not yet been reviewed by an astronomer.'],
+      ],
+    },
+    how: 'Radio 21-cm line maps and optical emission-line kinematics around Wolf-Rayet star WR 7 trace both the 26 km/s expanding spherical wind bubble and the density gradient where the shell stalls against a molecular cloud on one side while blowing out into two curved horns on the other (Cappa and others, 1999; Toalá and others, 2015).',
+  },
 });
 
 // The sections this file added, in the visitor's language when a translation has them (copy/lang.js, as en.later.js does).

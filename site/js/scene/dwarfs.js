@@ -2,6 +2,7 @@
 // spec 0077 W1-f).
 //
 // Contract: DWARF_LOOKS, dwarfLook(id), dwarfColour(look) -> '#rrggbb', dwarfBrightness(albedo),
+//           dwarfSpinAngle(look, tMs) -> radians,
 //           buildDwarf(look, { THREE, mesh, record }) -> THREE.Group  (scene/models.js buildAsteroid
 //           calls it for a record that has a row here), dwarfFacts(id) -> the card's words' inputs
 //
@@ -33,10 +34,6 @@
 //   SURFACE. Nothing: a smooth ball in one colour, no craters, no spots, no ice caps. Haumea's dark
 //     red spot (Lacerda 2009) is left out too: one team's light curve, never seen again.
 //
-// What is NOT drawn and the card says: their spins (Haumea's day is 3.9 hours; the model holds
-// still, as every asteroid here does), the tilt of Haumea's ring on the sky, and Sedna's size, known
-// only to +314 / -258 km (its row's own range, sample.js).
-//
 // Sources (every number below, read 2026-10-20): the Wikipedia article of each, its infobox and the
 // papers it cites by name in the row: https://en.wikipedia.org/wiki/Eris_(dwarf_planet), /Haumea,
 // /Makemake, /90377_Sedna, /225088_Gonggong, /50000_Quaoar, /90482_Orcus.
@@ -45,17 +42,30 @@
  * One row per far dwarf planet (data/sample.js FAR_BODIES ids). Lengths in km. `bv`, `vr`: colour
  * indices; `albedo`: geometric albedo; `axes`: the measured shape's three diameters (a >= b >= c, c
  * the spin axis), or null for round; `ring`: radius, width (km), opacity; `faintRings`: rings not
- * drawn; `known`: what kind of picture there is of it (the card's word); `src`: whose numbers.
+ * drawn; `spinHours`: measured photometric rotation period in hours; `known`: what kind of picture
+ * there is of it (the card's word); `src`: whose numbers.
  */
 export const DWARF_LOOKS = {
-  'dwarf-eris': { albedo: 0.96, bv: 0.78, vr: 0.45, axes: null, round: 'measured', known: 'point', src: 'albedo Sicardy et al. 2011; colour Snodgrass et al. 2010; round from the 2010 occultation' },
-  'dwarf-haumea': { albedo: 0.51, bv: 0.64, vr: 0.33, axes: [2122, 1688, 1036], ring: { radiusKm: 2287, widthKm: 70, opacity: 0.5 }, known: 'point', src: 'albedo and ring Ortiz et al. 2017; colour Snodgrass et al. 2010; shape Proudfoot et al. 2026' },
-  'dwarf-makemake': { albedo: 0.82, bv: 0.868, vr: 0.449, axes: [1434, 1434, 1420], known: 'point', src: 'albedo Hromakina et al. 2019; colour Alvarez-Candal et al. 2020; shape Brown 2013' },
-  'dwarf-sedna': { albedo: 0.41, bv: 1.24, vr: 0.78, axes: null, round: 'unknown', known: 'point', src: 'albedo Lellouch et al. 2013; colour Tegler 2006' },
-  'dwarf-gonggong': { albedo: 0.14, bv: 1.38, vr: 0.86, axes: null, round: 'unknown', known: 'point', src: 'albedo Kiss et al. 2019; colour Boehnhardt et al. 2014' },
-  'dwarf-quaoar': { albedo: 0.124, bv: 0.94, vr: 0.64, axes: [1166.6, 1110.6, 1020], faintRings: 2, known: 'point', src: 'albedo and rings Pereira et al. 2023; colour Tegler 2007; shape Proudfoot et al. 2025' },
-  'dwarf-orcus': { albedo: 0.231, bv: 0.68, vr: 0.37, axes: null, round: 'unknown', known: 'point', src: 'albedo Fornasier et al. 2013; colour de Bergh et al. 2005' },
+  'dwarf-eris': { albedo: 0.96, bv: 0.78, vr: 0.45, axes: null, round: 'measured', spinHours: 381.6, known: 'point', src: 'albedo Sicardy et al. 2011; colour Snodgrass et al. 2010; round from the 2010 occultation; spin Szakats et al. 2023 (15.9 d synchronous with Dysnomia)' },
+  'dwarf-haumea': { albedo: 0.51, bv: 0.64, vr: 0.33, axes: [2122, 1688, 1036], ring: { radiusKm: 2287, widthKm: 70, opacity: 0.5 }, spinHours: 3.915341, known: 'point', src: 'albedo and ring Ortiz et al. 2017; colour Snodgrass et al. 2010; shape Proudfoot et al. 2026; spin Lacerda et al. 2008' },
+  'dwarf-makemake': { albedo: 0.82, bv: 0.868, vr: 0.449, axes: [1434, 1434, 1420], spinHours: 22.8266, known: 'point', src: 'albedo Hromakina et al. 2019; colour Alvarez-Candal et al. 2020; shape Brown 2013; spin Hromakina et al. 2019' },
+  'dwarf-sedna': { albedo: 0.41, bv: 1.24, vr: 0.78, axes: null, round: 'unknown', spinHours: 10.273, known: 'point', src: 'albedo Lellouch et al. 2013; colour Tegler 2006; spin Gaudi et al. 2005' },
+  'dwarf-gonggong': { albedo: 0.14, bv: 1.38, vr: 0.86, axes: null, round: 'unknown', spinHours: 22.4, known: 'point', src: 'albedo Kiss et al. 2019; colour Boehnhardt et al. 2014; spin Pal et al. 2016' },
+  'dwarf-quaoar': { albedo: 0.124, bv: 0.94, vr: 0.64, axes: [1166.6, 1110.6, 1020], faintRings: 2, spinHours: 17.6788, known: 'point', src: 'albedo and rings Pereira et al. 2023; colour Tegler 2007; shape Proudfoot et al. 2025; spin Ortiz et al. 2003' },
+  'dwarf-orcus': { albedo: 0.231, bv: 0.68, vr: 0.37, axes: null, round: 'unknown', spinHours: 13.188, known: 'point', src: 'albedo Fornasier et al. 2013; colour de Bergh et al. 2005; spin Ortiz et al. 2011' },
 };
+
+/**
+ * Axial spin angle (radians around +Y) of a far dwarf planet at timestamp `tMs`, from its measured
+ * photometric rotation period `look.spinHours`. Returns 0 when `tMs` is not finite. Pure.
+ */
+export function dwarfSpinAngle(look, tMs) {
+  const hours = look && Number(look.spinHours);
+  if (!(hours > 0) || !Number.isFinite(tMs)) return 0;
+  const periodMs = hours * 3600000;
+  const rem = ((tMs % periodMs) + periodMs) % periodMs;
+  return (rem / periodMs) * Math.PI * 2;
+}
 
 /** The Sun's own colour indices (Hainaut and Delsanti 2002). */
 export const SUN_BV = 0.67;
@@ -111,6 +121,7 @@ export function dwarfFacts(id) {
     shape: L.axes && L.axes[0] / L.axes[2] > 1.3 ? 'egg' : L.axes || L.round === 'measured' ? 'measured' : 'unknown',
     ring: !!L.ring,
     faintRings: L.faintRings || 0,
+    spinHours: L.spinHours || null,
     red: relativeReflectance(L.bv, L.vr)[0] > 1.4,
     albedo: L.albedo,
     src: L.src,
@@ -149,5 +160,6 @@ export function buildDwarf(look, { THREE, mesh, record }) {
   }
   g.userData.realSizeM = span * 1000;
   g.userData.dwarf = true;
+  if (look.spinHours > 0) g.userData.spinHours = look.spinHours;
   return g;
 }

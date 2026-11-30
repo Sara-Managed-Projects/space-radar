@@ -2886,6 +2886,19 @@ dust), where a ring is lit and how brightly are **modelled**; the brightness win
 is held as of mid-2008 for later dates, because the modelled dust ends there. The card carries the sources and says no
 astronomer has reviewed the drawing.
 
+### Morpho-kinematic planetary nebulae and Wolf-Rayet bubbles (2026-11-30)
+
+The Butterfly Nebula (`registry/deepsky-heroes/butterfly.yaml`), the Saturn Nebula (`registry/deepsky-heroes/saturn-nebula.yaml`),
+the Eskimo Nebula (`registry/deepsky-heroes/eskimo.yaml`) and Thor's Helmet (`registry/deepsky-heroes/thors-helmet.yaml`) are drawn
+by `site/js/scene/deep/kinematicpn.js` from published 3D morpho-kinematic, tomographic and expansion-parallax models, as soft points
+(`site/js/scene/deep/softpoints.js`). No picture, mesh or data file of anyone's is shipped: the numbers are facts, cited, and each
+dot is generated.
+
+- The Butterfly Nebula's bipolar wings, torus and expansion speeds: Szyszka, Zijlstra & Walsh 2011 (MNRAS 416, 715), Meaburn et al. 2005 (AJ 130, 2303) and Peretto et al. 2007 (A&A 473, 207); drawn by Space Radar
+- The Saturn Nebula's 3D shells, jets and ansae: Sabbadin et al. 2004 (A&A 416, 955) and Steffen et al. 2009 (RMxAA 45, 143); drawn by Space Radar
+- The Eskimo Nebula's pole-on 3D model, equatorial streamer ring and bipolar jets: Garcia-Diaz, Lopez, Steffen & Richer 2012 (ApJ 761, 172) and O'Dell et al. 2002 (AJ 123, 3329); drawn by Space Radar
+- Thor's Helmet (NGC 2359) Wolf-Rayet wind bubble, shock rim and blowout horns: Cappa, Goss, Niemela & Ostrov 1999 (AJ 118, 948) and Toala et al. 2015 (A&A 578, A66); drawn by Space Radar
+
 ### Cassiopeia A from its published 3D reconstruction (2026-11-16)
 
 Cassiopeia A (`site/js/scene/deep/casa.js`, `registry/deepsky-heroes/casa.yaml`) is drawn from the three-dimensional
