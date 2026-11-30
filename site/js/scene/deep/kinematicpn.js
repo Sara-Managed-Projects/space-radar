@@ -50,7 +50,7 @@ export function setOf(P, distanceLy, detail = 1) {
 export const lookFor = (look) => ({ mono: drawnUnder(look || 'film', UNDER_MEASURED.colour) ? 0 : 1 });
 
 /** How far off our line of sight the camera is (0 on it, 1 square to it): the footprint's width and the light. Pure. */
-export const turned = (x, y, z) => { const l = Math.hypot(x, y, z) || 1, off = Math.sqrt(Math.max(0, 1 - (z / l) ** 2)); return { fat: 1 + 1.6 * off, light: 1 - 0.45 * off }; };
+export const turned = (x, y, z) => { const l = Math.hypot(x, y, z) || 1, off = Math.sqrt(Math.max(0, 1 - (z / l) ** 2)); return { fat: 1 + 2.4 * off, light: 1 - 0.58 * off }; };
 
 export function createHero(THREE, env = {}) {
   const profile = env.profile || {}, stage = env.stage || appStage;
