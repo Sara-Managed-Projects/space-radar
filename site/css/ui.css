@@ -4912,7 +4912,9 @@ html:is(.sr-clean, .sr-hud, .sr-filming, .sr-trip-mode) .coffee :is(.coffee__cup
 /* The Earth's maps: the select, its legend and line, then any tool (Timelapse) as a row of the same width. */
 .sr-show__section.sr-overlay { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
 .sr-show__section.sr-overlay > * { margin: 0; }
+.sr-show__section.sr-tools:not([hidden]) { display: grid; }
 .sr-show__section .sr-tools:not([hidden]) { display: grid; gap: var(--sp-2); }
+.sr-show__section.sr-tools > .ui-btn,
 .sr-show__section .sr-tools > .ui-btn { width: 100%; min-height: var(--ui-h); }
 /* Other light (ui/otherlight.js): the band, then the slider between two words, and the survey's credit as a link that is
    underlined so colour alone does not say so. */
