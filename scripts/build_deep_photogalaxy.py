@@ -21,7 +21,7 @@ from build_deep_photopn import KERNEL, SIZE_MAX  # noqa: E402
 # (north through east); side: +1 when the side 90 degrees from pa toward east of it is the near one.
 # single foreground stars and far galaxies, (x, y) as fractions of the picture and a radius in its pixels
 _c = lambda x, y, r: ((350 + x * .7222) / 1000, (150 + y * .7222) / 920, r)
-CART = [_c(712, 367, 40), _c(168, 378, 16), _c(478, 423, 10), _c(310, 215, 13), _c(283, 203, 12), _c(480, 313, 14), _c(296, 763, 18), _c(290, 745, 12),
+CART = [_c(712, 367, 26), _c(736, 367, 12), _c(700, 340, 8), _c(727, 340, 8), _c(727, 395, 8), _c(698, 392, 8), _c(690, 367, 9), _c(168, 378, 16), _c(478, 423, 10), _c(310, 215, 13), _c(283, 203, 12), _c(480, 313, 14), _c(296, 763, 18), _c(290, 745, 12),
         _c(195, 600, 10), _c(195, 617, 10), _c(192, 632, 10), _c(213, 633, 10), _c(154, 590, 9), _c(522, 573, 11), _c(565, 375, 10), _c(170, 622, 8),
         _c(58, 210, 18), _c(150, 165, 18), _c(735, 187, 14), _c(713, 645, 12), _c(545, 448, 9), _c(258, 160, 8), _c(340, 100, 8), _c(708, 530, 8)]
 HOAG = [(0.5745, 0.3358, 26), (0.752, 0.405, 13), (0.262, 0.603, 22), (0.80, 0.422, 8)]
@@ -59,11 +59,13 @@ def density(name, a, b, h, red, np):
         # the thin disc of Wu et al. 2002 (8.05 kpc at 14.5 Mpc: 114"; z0 half of 1.17 kpc, thinner outside the photograph's halo),
         # two arms (ours), and the box of the bar: 0.65 kpc high
         th = np.arctan2(b, a); arm = 1 + 0.85 * np.cos(2 * (th - np.log(np.maximum(r, 1) / 40) / math.tan(math.radians(16))))
-        d = np.exp(-r / 114) * (0.12 + 0.88 * arm) * (sech2(h / 8.5, np) + 0.10 * sech2(h / 34, np)) / (1 + np.exp((r - 480) / 18))
+        d = np.exp(-r / 114) * (0.12 + 0.88 * arm) * (sech2(h / 8.5, np) + 0.05 * sech2(h / 34, np)) / (1 + np.exp((r - 480) / 18))
         bulge = 9 * np.exp(-np.sqrt((a / 2.2) ** 2 + (b / 1.6) ** 2 + (h / 1.0) ** 2) / 11.0)
         return d + bulge
     if name == "m82":
-        disc = np.exp(-r / 62) * (sech2(h / 15, np) + 0.05 * sech2(h / 50, np)) / (1 + np.exp((r - 290) / 12))
+        # (two arms of pitch 14 degrees: Mayya, Carrasco & Luna 2005; their phase is ours)
+        th = np.arctan2(b, a); arm = 1 + 0.5 * np.cos(2 * (th - np.log(np.maximum(r, 8) / 30) / math.tan(math.radians(14)))) * np.clip(r / 60 - 0.5, 0, 1)
+        disc = arm * np.exp(-r / 62) * (sech2(h / 15, np) + 0.05 * sech2(h / 50, np)) / (1 + np.exp((r - 250) / 9))
         # the wind: a hollow double cone off the disc's poles, 150 pc wide at its foot (18"), opening 20 degrees and more
         H = np.abs(h); R = 26 + 0.42 * H; w = 0.30 * R
         wall = (np.exp(-((r - R) / w) ** 2) + 0.16 * np.exp(-(r / R) ** 2)) / R
@@ -146,8 +148,12 @@ def read_photo(P, refs, np):
             e = ellipse(X, Y, *P["keep"], np); k = np.clip((1.12 - e) / 0.2, 0, 1)[..., None]; a = raw * k + a * (1 - k)
     for (cx, cy, r) in P.get("spots", ()):      # single foreground stars and far galaxies, filled from round them
         d = np.hypot(xx - cx * w, yy - cy * h); rim = (d > r) & (d < r * 1.5); ins = d <= r * 1.15
-        fill = np.median(a[rim], axis=0); grain = a[rim][np.random.default_rng(7).integers(0, rim.sum(), int(ins.sum()))]
-        k = np.clip((r * 1.15 - d[ins]) / (0.15 * r), 0, 1)[:, None]; a[ins] = a[ins] * (1 - k) + (0.6 * fill + 0.4 * grain) * k
+        y0, y1, x0, x1 = [int(v) for v in (max(cy * h - 1.3 * r, 0), min(cy * h + 1.3 * r, h), max(cx * w - 1.3 * r, 0), min(cx * w + 1.3 * r, w))]
+        box = a[y0:y1, x0:x1].copy(); hole = ins[y0:y1, x0:x1]; box[hole] = np.median(a[rim], axis=0)
+        for _ in range(int(40 + r * r)):                # harmonic: what is round the hole runs smoothly across it
+            p = np.pad(box, ((1, 1), (1, 1), (0, 0)), mode="edge"); box[hole] = ((p[:-2, 1:-1] + p[2:, 1:-1] + p[1:-1, :-2] + p[1:-1, 2:]) / 4)[hole]
+        fill = box[hole]; grain = a[rim][np.random.default_rng(7).integers(0, rim.sum(), int(ins.sum()))]
+        k = np.clip((r * 1.15 - d[ins]) / (0.15 * r), 0, 1)[:, None]; a[ins] = a[ins] * (1 - k) + (0.82 * fill + 0.18 * grain) * k
     floor = P["floor"]; lum0 = a.max(axis=2, keepdims=True)
     a = np.clip(a * (np.clip((lum0 - floor) / (255 - floor), 0, 1) / np.maximum(lum0 / 255, 1e-3)), 0, 255)
     fx = np.minimum(xx, w - xx) / (0.05 * w); fy = np.minimum(yy, h - yy) / (0.05 * h)
@@ -186,8 +192,8 @@ def write(name, ux, uy, z, size, light, np, preview, pic, near):
 
 
 # site/js/scene/deep/photogalaxy.js LOOK: how much wider the footprints grow square to our line, and the light they then keep
-FAT = {"m82": 1.8, "cartwheel": 1.2, "hoag": 1.2, "ngc4565": 2.8, "bullet-cluster": 1.0}
-GAIN = {"m82": 1.5, "cartwheel": 0.5, "hoag": 0.45, "ngc4565": 3.5, "bullet-cluster": 1.0}
+FAT = {"m82": 2.6, "cartwheel": 1.2, "hoag": 1.2, "ngc4565": 2.8, "bullet-cluster": 1.0}
+GAIN = {"m82": 1.8, "cartwheel": 0.5, "hoag": 0.45, "ngc4565": 2.2, "bullet-cluster": 1.0}
 
 
 def bake(name, refs, preview):
@@ -234,7 +240,8 @@ def bake_bullet(refs, preview):
     soft = np.asarray(Image.fromarray(a.astype("uint8")).filter(ImageFilter.GaussianBlur(2))).astype("float32"); sm = np.maximum(soft.max(2), 6)
     tint = (soft[..., 0] - soft[..., 2]) / sm
     keep = np.clip((tint + 0.10) / 0.06, 0, 1) * np.clip((0.34 - tint) / 0.08, 0, 1); a = a * keep[..., None]
-    lum = a.mean(2) / 255; lab = components(lum > 0.10, np); flat = lab.ravel()
+    lum = a.mean(2) / 255; broad = np.asarray(Image.fromarray((lum * 255).clip(0, 255).astype("uint8")).filter(ImageFilter.GaussianBlur(14))) / 255.0
+    lab = components(lum - broad > 0.07, np); flat = lab.ravel()
     cx, cy, cell, col = cells_of(lum, a, B["n"], np, 0.012)
     iy = np.clip(cy, 0, h - 1).astype(int); ix = np.clip(cx, 0, w - 1).astype(int); gx, gy = X[iy, ix].astype("float64"), Y[iy, ix].astype("float64")
     ids, inv, cnt = np.unique(lab[iy, ix], return_inverse=True, return_counts=True)
@@ -246,8 +253,8 @@ def bake_bullet(refs, preview):
         g = inv == q; e = np.linalg.eigvalsh(np.cov(np.stack([gx[g], gy[g]]))); spike[q] = 4 * math.sqrt(max(e[1], 0)) > 4.5 and e[1] > 22 * max(e[0], 0.01)
     col = np.where(spike[inv][:, None], 0, col)
     gz0 = rnd.normal(size=len(ids)); xs = np.array([gx[inv == k].mean() for k in range(len(ids))]) if len(ids) < 20000 else np.zeros(len(ids))
-    wid = np.where(xs > 60, 30.0, 62.0); z = (gz0 * wid)[inv] + rnd.normal(size=len(gx)) * np.minimum(np.sqrt(area)[inv] * px * 0.30, 9)
-    loose = ids[inv] == 0; z[loose] = (rnd.normal(size=len(gx)) * np.where(gx > 60, 20, 38))[loose]
+    wid = np.where(xs > 60, 30.0, 62.0); wid = np.where(area > 350, 0.35, 1.0) * wid; z = (gz0 * wid)[inv] + rnd.normal(size=len(gx)) * np.minimum(np.sqrt(area)[inv] * px * 0.30, 9)
+    loose = ids[inv] == 0; z[loose] = (rnd.normal(size=len(gx)) * np.where(gx > 60, 14, 22))[loose]
     size = 1.75 * cell * px; light = col / 255 * ((cell * px) ** 2 / (size ** 2 * KERNEL))[:, None] * 1.0
     # the gas
     G = B["gas"]; b, XX, YY, qx = read_photo(G, refs, np); hh, ww = b.shape[:2]
@@ -277,7 +284,7 @@ PHOTOS["bullet-cluster"] = dict(near=267.4, file="bullet/4.jpg", width_arcmin=5.
              (1403, 262, 20), (1677, 208, 22), (1867, 98, 22), (1073, 709, 44), (1502, 551, 22), (1890, 628, 34), (43, 681, 28), (641, 128, 10), (15, 665, 18), (828, 447, 10),
              (672, 253, 10), (790, 735, 8), (655, 663, 8), (818, 705, 10), (615, 515, 12), (1708, 103, 10), (1638, 410, 10), (1303, 555, 12), (1685, 665, 10), (1410, 738, 10),
              (1360, 370, 10), (1402, 332, 10), (1520, 212, 10), (62, 335, 10), (232, 484, 9), (266, 152, 10), (447, 140, 10), (420, 103, 8), (990, 415, 66), (308, 428, 24)),
-    gas=dict(file="bullet/3.jpg", width_arcmin=406 / 60, north=0.2, star=(0.4695, 0.490), n=22000, floor=10, stars=(31, 9, 30, 60), tint=(1.75, 0.6, 1.2), share=0.34,
+    gas=dict(file="bullet/3.jpg", width_arcmin=406 / 60, north=0.2, star=(0.4695, 0.490), n=22000, floor=10, stars=(31, 9, 30, 60), tint=(1.75, 0.6, 1.2), share=0.48,
              page="https://chandra.si.edu/photo/2008/bullet/more.html", credit="NASA/CXC/CfA/M. Markevitch et al.", licence="public domain"))
 
 for _n, _v in {"m82": dict(star=(0.5297, 0.490)), "cartwheel": dict(star=(0.576, 0.549)), "hoag": dict(star=(0.5265, 0.491)),

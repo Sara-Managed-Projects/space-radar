@@ -25,9 +25,11 @@ layers:
   - part: depth
     kind: model
     what: 'Modelled by Space Radar, not measured: a thick disc at the 80 degrees the papers adopt, its line of nodes at
-      65 degrees, the north-west side near; the red filaments off it on a hollow double cone along its poles'
+      65 degrees, the north-west side near; the red filaments off it on a hollow double cone along its poles; two spiral
+      arms of pitch 14 degrees, their phase ours'
     source: Leroy, A. K. et al. 2015, The Multi-Phase Cold Fountain in M82 Revealed by a Wide, Sensitive Map of the Molecular
-      Interstellar Medium, ApJ 814, 83 (https://arxiv.org/abs/1509.02932)
+      Interstellar Medium, ApJ 814, 83 (https://arxiv.org/abs/1509.02932); Mayya, Y. D., Carrasco, L. & Luna, A. 2005, The
+      Discovery of Spiral Arms in the Starburst Galaxy M82, ApJ 628, L33 (https://arxiv.org/abs/astro-ph/0506275)
 colours:
   mode: enhanced
   lines: {}
@@ -38,12 +40,14 @@ drawn:
 sources:
   - Leroy, A. K. et al. 2015, The Multi-Phase Cold Fountain in M82 Revealed by a Wide, Sensitive Map of the Molecular Interstellar
     Medium, ApJ 814, 83 (https://arxiv.org/abs/1509.02932)
+  - Mayya, Y. D., Carrasco, L. & Luna, A. 2005, The Discovery of Spiral Arms in the Starburst Galaxy M82, ApJ 628, L33 (https://arxiv.org/abs/astro-ph/0506275)
 review:
   data_vs_model: 'From the photograph: places on the sky, colours, light. Modelled: every depth (a thick disc at the 80
     degrees the papers adopt, its line of nodes at 65 degrees, the north-west side near; the red filaments off it on a hollow
-    double cone along its poles)'
+    double cone along its poles; two spiral arms of pitch 14 degrees, their phase ours)'
   geometry: 'Modelled: a thick disc at the 80 degrees the papers adopt, its line of nodes at 65 degrees, the north-west
-    side near; the red filaments off it on a hollow double cone along its poles'
+    side near; the red filaments off it on a hollow double cone along its poles; two spiral arms of pitch 14 degrees, their
+    phase ours'
   colours: The photograph's own colours, its makers' choice. The Measured look shows grey
   distance: 11.5 million ly, the record's (the Messier table)
   credits: CREDITS.md, Galaxies and the Bullet Cluster from photographs (2026-11-30)
