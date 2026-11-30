@@ -7918,29 +7918,21 @@ COPY.exoExplorer = {
 Object.assign(COPY, {
   "deepButterfly": {
     "card": {
-      "butterfly": "Suas asas bipolares, o toro equatorial escuro e os jatos rápidos nos cantos são desenhados a partir de estudos morfocinemáticos 3D e de paralaxe de expansão publicados (Szyszka, Zijlstra e Walsh, 2011; Meaburn e outros, 2005; Peretto e outros, 2007). As cores são ilustrativas. Ainda não revisado por um astrônomo."
+      "butterfly": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo."
     },
     "rows": {
       "dso-butterfly-nebula": [
         [
-          "As asas bipolares",
-          "Medido. Dois lóbulos largos em fluxo de Hubble abrangendo cerca de 3 minutos de arco ao longo do ângulo de posição 295°, inclinados 12.8° em relação ao plano do céu com a asa noroeste inclinada em nossa direção (Meaburn e outros, 2005; Szyszka e outros, 2011)."
+          "A luz",
+          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
         ],
         [
-          "Velocidades e idade",
-          "Medido. Expansão balística desde uma erupção há cerca de 2 200 anos: 263 km/s nas asas principais e mais de 500 a 600 km/s nas pontas externas a noroeste, dando uma distância de expansão de 1.04 ± 0.16 quiloparsecs, cerca de 3 400 anos-luz (Szyszka e outros, 2011)."
+          "A profundidade",
+          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
         ],
         [
-          "Toro de poeira equatorial",
-          "Medido. Um cinturão denso de gás molecular e poeira com cerca de 9 segundos de arco de raio expandindo-se a 8 km/s aperta a cintura e esconde uma das anãs brancas mais quentes da galáxia, acima de 220 000 K (Peretto e outros, 2007)."
-        ],
-        [
-          "Ela cresce",
-          "Cada parte se expande em proporção à sua distância da estrela oculta conforme a data do relógio, pausando quando o movimento reduzido é solicitado."
-        ],
-        [
-          "Cor",
-          "Ilustrativa. Falsa cor do Hubble para nitrogênio, hidrogênio e ferro ionizado; o visual Medido mostra cinza."
+          "A fotografia",
+          "NASA, ESA and the Hubble SM4 ERO Team · public domain"
         ],
         [
           "Revisão",
@@ -7952,25 +7944,21 @@ Object.assign(COPY, {
   },
   "deepSaturnNebula": {
     "card": {
-      "saturn-nebula": "Sua borda interna alongada, a concha externa em barril, o anel equatorial, os jatos polares e as ansas terminais vêm de reconstruções tomográficas e morfocinemáticas em 3D (Sabbadin e outros, 2004; Steffen e outros, 2009). As cores são ilustrativas. Ainda não revisado por um astrônomo."
+      "saturn-nebula": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo."
     },
     "rows": {
       "dso-saturn-nebula": [
         [
-          "Conchas e inclinação",
-          "Medido. Uma concha interna alongada (13.5 por 6 segundos de arco) aninhada dentro de um envelope externo em barril e um anel equatorial, com o eixo maior no ângulo de posição 79° e inclinado 64° em relação à nossa linha de visada (Sabbadin e outros, 2004; Steffen e outros, 2009)."
+          "A luz",
+          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
         ],
         [
-          "Jatos polares e ansas",
-          "Medido. Duas correntes polares colimadas terminam em nós brilhantes de baixa ionização (as alças, ou ansas) a 23.5 segundos de arco de cada lado da estrela, afastando-se a cerca de 55 a 60 km/s (Steffen e outros, 2009)."
+          "A profundidade",
+          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
         ],
         [
-          "Ela cresce",
-          "As conchas e ansas expandem-se de forma homóloga no relógio do aplicativo a partir da idade cinemática de 1 800 anos."
-        ],
-        [
-          "Cor",
-          "Ilustrativa. Oxigênio duplamente ionizado em verde-azulado e nitrogênio de baixa ionização em laranja quente nas ansas; o visual Medido mostra cinza."
+          "A fotografia",
+          "NASA/ESA Hubble data, processed by Judy Schmidt · CC BY 2.0"
         ],
         [
           "Revisão",
@@ -7982,25 +7970,21 @@ Object.assign(COPY, {
   },
   "deepEskimo": {
     "card": {
-      "eskimo": "Sua bolha interna alongada vista quase pelo polo, o anel equatorial de filamentos radiais semelhantes a cometas e os jatos bipolares rápidos são desenhados a partir do modelo morfocinemático 3D publicado (García-Díaz, López, Steffen e Richer, 2012). As cores são ilustrativas. Ainda não revisado por um astrônomo."
+      "eskimo": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo."
     },
     "rows": {
       "dso-eskimo-nebula": [
         [
-          "Vista quase pelo polo",
-          "Medido. O que parece um rosto em um capuz de pele em 2D é em 3D um elipsoide interno alongado inclinado apenas 9° em relação à nossa linha de visada ao longo do ângulo de posição 20°, expandindo-se a 115 km/s em nossa direção e para longe (García-Díaz e outros, 2012)."
+          "A luz",
+          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
         ],
         [
-          "O anel do capuz",
-          "Medido. Um disco equatorial de 10.5 a 24 segundos de arco de raio feito de nós densos e caudas radiais semelhantes a cometas expandindo-se a 24 km/s no plano de simetria (O’Dell e outros, 2002; García-Díaz e outros, 2012)."
+          "A profundidade",
+          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
         ],
         [
-          "Jatos bipolares",
-          "Medido. Jatos polares colimados movendo-se a 190 km/s ao longo de um eixo inclinado em cerca de 4° em relação à bolha principal alongada (García-Díaz e outros, 2012)."
-        ],
-        [
-          "Cor",
-          "Ilustrativa. Gás interno de alta excitação em azul-ciano e filamentos radiais de baixa ionização em âmbar-dourado; o visual Medido mostra cinza."
+          "A fotografia",
+          "NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF) · public domain"
         ],
         [
           "Revisão",
@@ -8012,21 +7996,21 @@ Object.assign(COPY, {
   },
   "deepThorsHelmet": {
     "card": {
-      "thors-helmet": "Sua bolha soprada pelo vento de uma estrela Wolf-Rayet, a borda de choque comprimida a sudeste e os chifres curvos de escape são desenhados a partir de estudos cinemáticos em rádio, óptico e infravermelho ao redor de WR 7 (Cappa e outros, 1999; Toalá e outros, 2015). As cores são ilustrativas. Ainda não revisado por um astrônomo."
+      "thors-helmet": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo."
     },
     "rows": {
       "dso-thors-helmet": [
         [
-          "Bolha soprada pelo vento",
-          "Medido. Uma concha esférica de 2.2 minutos de arco de raio varrida pelo vento estelar de 1 600 km/s da estrela central Wolf-Rayet WR 7 (HD 56925) e expandindo-se a cerca de 26 km/s (Cappa e outros, 1999)."
+          "A luz",
+          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
         ],
         [
-          "Borda de choque e chifres",
-          "Medido. No lado sudeste a bolha se comprime contra uma nuvem molecular densa; em direção às cavidades menos densas a nordeste e noroeste a bolha quente escapa em dois chifres curvos semelhantes a asas que alcançam 4.5 minutos de arco (Cappa e outros, 1999; Toalá e outros, 2015)."
+          "A profundidade",
+          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
         ],
         [
-          "Cor",
-          "Ilustrativa. Emissão de oxigênio duplamente ionizado em azul-petróleo; o visual Medido mostra cinza."
+          "A fotografia",
+          "SSRO/PROMPT/CTIO and NOIRLab/NSF/AURA · CC BY 4.0"
         ],
         [
           "Revisão",

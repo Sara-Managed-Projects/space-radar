@@ -2,7 +2,6 @@
 // spec 0077 W1-f).
 //
 // Contract: DWARF_LOOKS, dwarfLook(id), dwarfColour(look) -> '#rrggbb', dwarfBrightness(albedo),
-//           dwarfSpinAngle(look, tMs) -> radians,
 //           buildDwarf(look, { THREE, mesh, record }) -> THREE.Group  (scene/models.js buildAsteroid
 //           calls it for a record that has a row here), dwarfFacts(id) -> the card's words' inputs
 //
@@ -34,6 +33,10 @@
 //   SURFACE. Nothing: a smooth ball in one colour, no craters, no spots, no ice caps. Haumea's dark
 //     red spot (Lacerda 2009) is left out too: one team's light curve, never seen again.
 //
+// What is NOT known and not drawn as known: the direction of a spin's pole and the face it starts from (each turns about
+// its short axis at its measured period, from an arbitrary face), the tilt of Haumea's ring on the sky, and Sedna's size,
+// known only to +314 / -258 km (its row's own range, sample.js).
+//
 // Sources (every number below, read 2026-10-20): the Wikipedia article of each, its infobox and the
 // papers it cites by name in the row: https://en.wikipedia.org/wiki/Eris_(dwarf_planet), /Haumea,
 // /Makemake, /90377_Sedna, /225088_Gonggong, /50000_Quaoar, /90482_Orcus.
@@ -54,18 +57,6 @@ export const DWARF_LOOKS = {
   'dwarf-quaoar': { albedo: 0.124, bv: 0.94, vr: 0.64, axes: [1166.6, 1110.6, 1020], faintRings: 2, spinHours: 17.6788, spinSrc: 'Ortiz et al. 2003', known: 'point', src: 'albedo and rings Pereira et al. 2023; colour Tegler 2007; shape Proudfoot et al. 2025' },
   'dwarf-orcus': { albedo: 0.231, bv: 0.68, vr: 0.37, axes: null, round: 'unknown', spinHours: 13.188, spinSrc: 'Ortiz et al. 2011', known: 'point', src: 'albedo Fornasier et al. 2013; colour de Bergh et al. 2005' },
 };
-
-/**
- * Axial spin angle (radians around +Y) of a far dwarf planet at timestamp `tMs`, from its measured
- * photometric rotation period `look.spinHours`. Returns 0 when `tMs` is not finite. Pure.
- */
-export function dwarfSpinAngle(look, tMs) {
-  const hours = look && Number(look.spinHours);
-  if (!(hours > 0) || !Number.isFinite(tMs)) return 0;
-  const periodMs = hours * 3600000;
-  const rem = ((tMs % periodMs) + periodMs) % periodMs;
-  return (rem / periodMs) * Math.PI * 2;
-}
 
 /** The Sun's own colour indices (Hainaut and Delsanti 2002). */
 export const SUN_BV = 0.67;

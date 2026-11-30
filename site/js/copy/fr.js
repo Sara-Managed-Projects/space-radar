@@ -7932,29 +7932,21 @@ COPY.exoExplorer = {
 Object.assign(COPY, {
   "deepButterfly": {
     "card": {
-      "butterfly": "Ses ailes bipolaires, son tore équatorial sombre et ses jets rapides aux coins sont dessinés d’après des études morpho-cinématiques 3D et de parallaxe d’expansion publiées (Szyszka, Zijlstra et Walsh, 2011; Meaburn et autres, 2005; Peretto et autres, 2007). Les couleurs sont illustratives. Pas encore relu par un astronome."
+      "butterfly": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome."
     },
     "rows": {
       "dso-butterfly-nebula": [
         [
-          "Les ailes bipolaires",
-          "Mesuré. Deux larges lobes en flot de Hubble s’étendant sur environ 3 minutes d’arc le long de l’angle de position 295°, inclinés de 12.8° sur le plan du ciel avec l’aile nord-ouest penchée vers nous (Meaburn et autres, 2005; Szyszka et autres, 2011)."
+          "La lumière",
+          "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
         ],
         [
-          "Vitesses et âge",
-          "Mesuré. Expansion balistique depuis une éruption il y a environ 2 200 ans : 263 km/s dans les ailes principales et plus de 500 à 600 km/s aux pointes extérieures nord-ouest, donnant une distance d’expansion de 1.04 ± 0.16 kiloparsec, soit environ 3 400 années-lumière (Szyszka et autres, 2011)."
+          "La profondeur",
+          "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
         ],
         [
-          "Tore de poussière équatorial",
-          "Mesuré. Une ceinture dense de gaz moléculaire et de poussière d’environ 9 secondes d’arc de rayon s’étendant à 8 km/s pince la taille et cache l’une des naines blanches les plus chaudes de la galaxie, à plus de 220 000 K (Peretto et autres, 2007)."
-        ],
-        [
-          "Elle grandit",
-          "Chaque partie s’étend en proportion de sa distance à l’étoile cachée selon la date de l’horloge, et s’arrête lorsque le mouvement réduit est demandé."
-        ],
-        [
-          "Couleur",
-          "Illustrative. Fausse couleur de Hubble pour l’azote, l’hydrogène et le fer ionisé ; l’aspect Mesuré affiche du gris."
+          "La photographie",
+          "NASA, ESA and the Hubble SM4 ERO Team · public domain"
         ],
         [
           "Relecture",
@@ -7966,25 +7958,21 @@ Object.assign(COPY, {
   },
   "deepSaturnNebula": {
     "card": {
-      "saturn-nebula": "Son bord intérieur allongé, sa coquille extérieure en tonneau, son anneau équatorial, ses jets polaires et ses anses terminales proviennent de reconstructions tomographiques et morpho-cinématiques 3D (Sabbadin et autres, 2004; Steffen et autres, 2009). Les couleurs sont illustratives. Pas encore relu par un astronome."
+      "saturn-nebula": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome."
     },
     "rows": {
       "dso-saturn-nebula": [
         [
-          "Coquilles et inclinaison",
-          "Mesuré. Une coquille intérieure allongée (13.5 par 6 secondes d’arc) nichée dans une enveloppe extérieure en tonneau et un anneau équatorial, avec le grand axe à l’angle de position 79° et incliné de 64° par rapport à notre ligne de visée (Sabbadin et autres, 2004; Steffen et autres, 2009)."
+          "La lumière",
+          "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
         ],
         [
-          "Jets polaires et anses",
-          "Mesuré. Deux flux polaires collimatés se terminent par des nœuds brillants à faible ionisation (les poignées, ou anses) à 23.5 secondes d’arc de chaque côté de l’étoile, s’éloignant à environ 55 à 60 km/s (Steffen et autres, 2009)."
+          "La profondeur",
+          "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
         ],
         [
-          "Elle grandit",
-          "Les coquilles et les anses s’étendent de façon homologue sur l’horloge de l’application à partir de l’âge cinématique de 1 800 ans."
-        ],
-        [
-          "Couleur",
-          "Illustrative. Oxygène doublement ionisé en bleu-vert et azote faiblement ionisé en orange chaud aux anses ; l’aspect Mesuré affiche du gris."
+          "La photographie",
+          "NASA/ESA Hubble data, processed by Judy Schmidt · CC BY 2.0"
         ],
         [
           "Relecture",
@@ -7996,25 +7984,21 @@ Object.assign(COPY, {
   },
   "deepEskimo": {
     "card": {
-      "eskimo": "Sa bulle intérieure allongée vue presque par le pôle, son anneau équatorial de filaments radiaux semblables à des comètes et ses jets bipolaires rapides sont dessinés d’après le modèle morpho-cinématique 3D publié (García-Díaz, López, Steffen et Richer, 2012). Les couleurs sont illustratives. Pas encore relu par un astronome."
+      "eskimo": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome."
     },
     "rows": {
       "dso-eskimo-nebula": [
         [
-          "Vue presque par le pôle",
-          "Mesuré. Ce qui ressemble en 2D à un visage dans une capuche bordée de fourrure est en 3D un ellipsoïde intérieur allongé incliné de seulement 9° par rapport à notre ligne de visée le long de l’angle de position 20°, s’étendant à 115 km/s vers nous et à l’opposé (García-Díaz et autres, 2012)."
+          "La lumière",
+          "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
         ],
         [
-          "L’anneau de la capuche",
-          "Mesuré. Un disque équatorial de 10.5 à 24 secondes d’arc de rayon formé de nœuds denses et de queues radiales semblables à des comètes s’étendant à 24 km/s dans le plan de symétrie (O’Dell et autres, 2002; García-Díaz et autres, 2012)."
+          "La profondeur",
+          "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
         ],
         [
-          "Jets bipolaires",
-          "Mesuré. Des jets polaires collimatés se déplaçant à 190 km/s le long d’un axe incliné d’environ 4° par rapport à la bulle principale allongée (García-Díaz et autres, 2012)."
-        ],
-        [
-          "Couleur",
-          "Illustrative. Gaz intérieur de haute excitation en bleu cyan et filaments radiaux à faible ionisation en ambre doré ; l’aspect Mesuré affiche du gris."
+          "La photographie",
+          "NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF) · public domain"
         ],
         [
           "Relecture",
@@ -8026,21 +8010,21 @@ Object.assign(COPY, {
   },
   "deepThorsHelmet": {
     "card": {
-      "thors-helmet": "Sa bulle soufflée par le vent d’une étoile Wolf-Rayet, son bord de choc comprimé au sud-est et ses cornes courbes d’échappement sont dessinés d’après des études cinématiques radio, optiques et infrarouges autour de WR 7 (Cappa et autres, 1999; Toalá et autres, 2015). Les couleurs sont illustratives. Pas encore relu par un astronome."
+      "thors-helmet": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome."
     },
     "rows": {
       "dso-thors-helmet": [
         [
-          "Bulle soufflée par le vent",
-          "Mesuré. Une coquille sphérique de 2.2 minutes d’arc de rayon balayée par le vent stellaire de 1 600 km/s de l’étoile centrale Wolf-Rayet WR 7 (HD 56925) et s’étendant à environ 26 km/s (Cappa et autres, 1999)."
+          "La lumière",
+          "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
         ],
         [
-          "Bord de choc et cornes",
-          "Mesuré. Du côté sud-est, la bulle se comprime contre un nuage moléculaire dense ; vers les cavités moins denses du nord-est et du nord-ouest, la bulle chaude s’échappe en deux cornes courbes semblables à des ailes atteignant 4.5 minutes d’arc (Cappa et autres, 1999; Toalá et autres, 2015)."
+          "La profondeur",
+          "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
         ],
         [
-          "Couleur",
-          "Illustrative. Émission d’oxygène doublement ionisé en bleu-vert ; l’aspect Mesuré affiche du gris."
+          "La photographie",
+          "SSRO/PROMPT/CTIO and NOIRLab/NSF/AURA · CC BY 4.0"
         ],
         [
           "Relecture",

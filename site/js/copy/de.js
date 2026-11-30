@@ -7929,29 +7929,21 @@ COPY.exoExplorer = {
 Object.assign(COPY, {
   "deepButterfly": {
     "card": {
-      "butterfly": "Seine bipolaren Flügel, der dunkle äquatoriale Torus und die schnellen Eckjets sind nach veröffentlichten morpho-kinematischen 3D- und Expansionsparallaxen-Studien gezeichnet (Szyszka, Zijlstra und Walsh, 2011; Meaburn und andere, 2005; Peretto und andere, 2007). Die Farben sind illustrativ. Noch nicht von einem Astronomen geprüft."
+      "butterfly": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft."
     },
     "rows": {
       "dso-butterfly-nebula": [
         [
-          "Die bipolaren Flügel",
-          "Gemessen. Zwei breite Hubble-Fluss-Loben über rund 3 Bogenminuten entlang des Positionswinkels 295°, um 12.8° zur Himmelsebene geneigt, wobei der nordwestliche Flügel zu uns kippt (Meaburn und andere, 2005; Szyszka und andere, 2011)."
+          "Das Licht",
+          "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
         ],
         [
-          "Geschwindigkeiten und Alter",
-          "Gemessen. Ballistische Ausdehnung seit einem Ausbruch vor rund 2 200 Jahren: 263 km/s in den Hauptflügeln und über 500 bis 600 km/s an den äußeren Nordwestspitzen, was eine Expansionsentfernung von 1.04 ± 0.16 Kiloparsec ergibt, rund 3 400 Lichtjahre (Szyszka und andere, 2011)."
+          "Die Tiefe",
+          "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
         ],
         [
-          "Äquatorialer Staubtorus",
-          "Gemessen. Ein dichter Molekül- und Staubgürtel von rund 9 Bogensekunden Radius, der sich mit 8 km/s ausdehnt, schnürt die Taille ein und verbirgt einen der heißesten Weißen Zwerge der Galaxis mit über 220 000 K (Peretto und andere, 2007)."
-        ],
-        [
-          "Er wächst",
-          "Jeder Teil dehnt sich auf der Uhr proportional zu seinem Abstand vom verborgenen Stern aus und hält an, wenn reduzierte Bewegung gewählt ist."
-        ],
-        [
-          "Farbe",
-          "Illustrativ. Hubbles Falschfarben für Stickstoff, Wasserstoff und ionisiertes Eisen; die Ansicht Gemessen zeigt Grau."
+          "Das Foto",
+          "NASA, ESA and the Hubble SM4 ERO Team · public domain"
         ],
         [
           "Prüfung",
@@ -7963,25 +7955,21 @@ Object.assign(COPY, {
   },
   "deepSaturnNebula": {
     "card": {
-      "saturn-nebula": "Sein innerer länglicher Rand, die äußere tonnenförmige Schale, der äquatoriale Ring, die polaren Jets und die endständigen Ansae stammen aus tomographischen und morpho-kinematischen 3D-Rekonstruktionen (Sabbadin und andere, 2004; Steffen und andere, 2009). Die Farben sind illustrativ. Noch nicht von einem Astronomen geprüft."
+      "saturn-nebula": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft."
     },
     "rows": {
       "dso-saturn-nebula": [
         [
-          "Schalen und Neigung",
-          "Gemessen. Eine längliche innere Schale (13.5 mal 6 Bogensekunden) in einer äußeren tonnenförmigen Hülle und einem äquatorialen Ring, mit der Hauptachse bei Positionswinkel 79° und um 64° gegen unsere Sichtlinie geneigt (Sabbadin und andere, 2004; Steffen und andere, 2009)."
+          "Das Licht",
+          "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
         ],
         [
-          "Polare Jets und Ansae",
-          "Gemessen. Zwei gebündelte polare Ströme enden in hellen niedrigionisierten Knoten (den Henkeln oder Ansae) 23.5 Bogensekunden beiderseits des Sterns, die sich mit rund 55 bis 60 km/s nach außen bewegen (Steffen und andere, 2009)."
+          "Die Tiefe",
+          "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
         ],
         [
-          "Er wächst",
-          "Die Schalen und Ansae dehnen sich auf der Uhr der App homolog aus ihrem kinematischen Alter von 1 800 Jahren aus."
-        ],
-        [
-          "Farbe",
-          "Illustrativ. Zweifach ionisierter Sauerstoff in Blaugrün und niedrigionisierter Stickstoff in warmem Orange an den Ansae; die Ansicht Gemessen zeigt Grau."
+          "Das Foto",
+          "NASA/ESA Hubble data, processed by Judy Schmidt · CC BY 2.0"
         ],
         [
           "Prüfung",
@@ -7993,25 +7981,21 @@ Object.assign(COPY, {
   },
   "deepEskimo": {
     "card": {
-      "eskimo": "Seine fast vom Pol her gesehene längliche innere Blase, der äquatoriale Ring radialer kometenartiger Streifen und die schnellen bipolaren Jets sind nach dem veröffentlichten morpho-kinematischen 3D-Modell gezeichnet (García-Díaz, López, Steffen und Richer, 2012). Die Farben sind illustrativ. Noch nicht von einem Astronomen geprüft."
+      "eskimo": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft."
     },
     "rows": {
       "dso-eskimo-nebula": [
         [
-          "Fast vom Pol gesehen",
-          "Gemessen. Was in 2D wie ein Gesicht in einer Pelzkapuze aussieht, ist in 3D ein längliches inneres Ellipsoid, das entlang des Positionswinkels 20° nur um 9° gegen unsere Sichtlinie geneigt ist und sich mit 115 km/s auf uns zu und von uns weg ausdehnt (García-Díaz und andere, 2012)."
+          "Das Licht",
+          "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
         ],
         [
-          "Der Kapuzenring",
-          "Gemessen. Eine äquatoriale Scheibe von 10.5 bis 24 Bogensekunden Radius aus dichten Knoten und radial ausströmenden kometenartigen Schweifen, die sich mit 24 km/s in der Symmetrieebene ausdehnen (O’Dell und andere, 2002; García-Díaz und andere, 2012)."
+          "Die Tiefe",
+          "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
         ],
         [
-          "Bipolare Jets",
-          "Gemessen. Gebündelte polare Jets, die sich mit 190 km/s entlang einer um rund 4° gegen die längliche Hauptblase geneigten Achse bewegen (García-Díaz und andere, 2012)."
-        ],
-        [
-          "Farbe",
-          "Illustrativ. Hochangekegtes inneres Gas in Cyanblau und niedrigionisierte radiale Streifen in Bernsteingold; die Ansicht Gemessen zeigt Grau."
+          "Das Foto",
+          "NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF) · public domain"
         ],
         [
           "Prüfung",
@@ -8023,21 +8007,21 @@ Object.assign(COPY, {
   },
   "deepThorsHelmet": {
     "card": {
-      "thors-helmet": "Seine vom Wind eines Wolf-Rayet-Sterns aufgeblasene Blase, der komprimierte südöstliche Stoßrand und die geschwungenen Ausblashörner sind nach kinematischen Radio-, optischen und Infrarotstudien um WR 7 gezeichnet (Cappa und andere, 1999; Toalá und andere, 2015). Die Farben sind illustrativ. Noch nicht von einem Astronomen geprüft."
+      "thors-helmet": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft."
     },
     "rows": {
       "dso-thors-helmet": [
         [
-          "Vom Wind geblasene Blase",
-          "Gemessen. Eine kugelförmige Schale von 2.2 Bogenminuten Radius, aufgeschoben vom 1 600 km/s schnellen Sternwind des zentralen Wolf-Rayet-Sterns WR 7 (HD 56925), die sich mit rund 26 km/s ausdehnt (Cappa und andere, 1999)."
+          "Das Licht",
+          "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
         ],
         [
-          "Stoßrand und Hörner",
-          "Gemessen. Auf der Südostseite wird die Blase gegen eine dichte Molekülwolke gedrückt; zu den dünneren Hohlräumen im Nordosten und Nordwesten entweicht die heiße Blase in zwei geschwungene flügelartige Hörner bis in 4.5 Bogenminuten Abstand (Cappa und andere, 1999; Toalá und andere, 2015)."
+          "Die Tiefe",
+          "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
         ],
         [
-          "Farbe",
-          "Illustrativ. Zweifach ionisierte Sauerstoffemission in Blaugrün; die Ansicht Gemessen zeigt Grau."
+          "Das Foto",
+          "SSRO/PROMPT/CTIO and NOIRLab/NSF/AURA · CC BY 4.0"
         ],
         [
           "Prüfung",
