@@ -99,6 +99,10 @@ domains:
       ngc1300: {credit: "### No photographs in the scene: six more objects in 3D (0078 r14-neb-b)"}
       cena: {credit: "### No photographs in the scene: six more objects in 3D (0078 r14-neb-b)"}
       # 0078 r14-neb-b: end
+      butterfly: {credit: "### Planetary nebulae and a wind bubble from photographs (2026-11-30)"}
+      saturn-nebula: {credit: "### Planetary nebulae and a wind bubble from photographs (2026-11-30)"}
+      eskimo: {credit: "### Planetary nebulae and a wind bubble from photographs (2026-11-30)"}
+      thors-helmet: {credit: "### Planetary nebulae and a wind bubble from photographs (2026-11-30)"}
   - id: exotics
     from: "registry/exotics.yaml"
     credit: "each read from the Wikipedia article's infobox"
@@ -540,10 +544,10 @@ classes:
 
   - id: EMISSION_NEBULA
     title: Emission nebulae (H II regions)
-    renderer: [site/js/scene/dsoglow.js, site/js/scene/deep/gasmat.js, site/js/scene/deep/orion.js, site/js/scene/deep/carina.js]  # 0077 W2-e; 0078 r14-neb-b: no photograph layer
+    renderer: [site/js/scene/dsoglow.js, site/js/scene/deep/gasmat.js, site/js/scene/deep/orion.js, site/js/scene/deep/carina.js, site/js/scene/deep/kinematicpn.js, site/js/scene/deep/softpoints.js]  # 0077 W2-e; 0078 r14-neb-b: no photograph layer
     honesty: measured
     fallback: The soft glow of its size where it has no hero (no photograph since 1.4.0); the gas is not marched on tier 0 or after the latch.  # 0078 r14-neb-b
-    heroes: {orion: registry/deepsky-heroes/orion.yaml, carina: registry/deepsky-heroes/carina.yaml}  # 0077 W2-e
+    heroes: {orion: registry/deepsky-heroes/orion.yaml, carina: registry/deepsky-heroes/carina.yaml, thors-helmet: registry/deepsky-heroes/thors-helmet.yaml}  # 0077 W2-e
     issue: "internal #782 (Orion, W1-a; Carina, 0077 W2-e)"  # 0077 W2-e
     note:
       source: "Photographs from ESO, ESA/Hubble, ESA/Webb and NOIRLab, each plate-solved against its archive's coordinates; the Orion hero from Wen & O'Dell 1995, O'Dell 2001 and O'Dell et al. 2009."
@@ -553,15 +557,15 @@ classes:
     records:
       - {domain: dso, where: {typeCode: [HII, Neb, Cl+N]}}
       - {domain: photographs, ids: [m42, california-nebula, rosette-nebula, m8, m20, m16, m17, cats-paw-nebula, carina-nebula, north-america-nebula, tarantula-nebula]}
-      - {domain: heroes, ids: [orion, carina]}  # 0077 W2-e
+      - {domain: heroes, ids: [orion, carina, thors-helmet]}  # 0077 W2-e
       - {domain: heroes, ids: [m8, m20, m16, m17, rosette, california, north-america, cats-paw]}  # 0078 r14-neb-a: scene/deep/emission.js
 
   - id: PLANETARY_NEBULA
     title: Planetary nebulae
-    renderer: [site/js/scene/dsoglow.js, site/js/scene/deep/helix.js, site/js/scene/deep/ring.js, site/js/scene/deep/shellneb.js, site/js/scene/deep/gasmat.js, site/js/scene/deep/catseye.js, site/js/scene/deep/softpoints.js]  # 0078 r14-neb-b; the Cat's Eye, 2026-11-17
+    renderer: [site/js/scene/dsoglow.js, site/js/scene/deep/helix.js, site/js/scene/deep/ring.js, site/js/scene/deep/shellneb.js, site/js/scene/deep/gasmat.js, site/js/scene/deep/catseye.js, site/js/scene/deep/kinematicpn.js, site/js/scene/deep/softpoints.js]  # 0078 r14-neb-b; the Cat's Eye, 2026-11-17
     honesty: measured
     fallback: The glow; the Helix's rings and the Ring's, the Dumbbell's and the Southern Ring's layers unmarched after the latch.  # 0078 r14-neb-b
-    heroes: {helix: registry/deepsky-heroes/helix.yaml, m57: registry/deepsky-heroes/m57.yaml, m27: registry/deepsky-heroes/m27.yaml, southern-ring: registry/deepsky-heroes/southern-ring.yaml, catseye: registry/deepsky-heroes/catseye.yaml}  # 0078 r14-neb-b; the Cat's Eye
+    heroes: {helix: registry/deepsky-heroes/helix.yaml, m57: registry/deepsky-heroes/m57.yaml, m27: registry/deepsky-heroes/m27.yaml, southern-ring: registry/deepsky-heroes/southern-ring.yaml, catseye: registry/deepsky-heroes/catseye.yaml, butterfly: registry/deepsky-heroes/butterfly.yaml, saturn-nebula: registry/deepsky-heroes/saturn-nebula.yaml, eskimo: registry/deepsky-heroes/eskimo.yaml}  # 0078 r14-neb-b; the Cat's Eye
     issue: "#872 (M57 as a shell, W3-b)"
     note:
       source: "Photographs of M27, M57, the Helix and the Southern Ring; the Helix hero from O'Dell, McCullough & Meixner 2004 (two rings) and the knots of Meixner et al. 2005 and Matsuura et al. 2009."
@@ -571,7 +575,7 @@ classes:
     records:
       - {domain: dso, where: {typeCode: PN}}
       - {domain: photographs, ids: [helix-nebula, m27, m57, southern-ring-nebula]}
-      - {domain: heroes, ids: [helix, m57, m27, southern-ring, catseye]}  # 0078 r14-neb-b; the Cat's Eye
+      - {domain: heroes, ids: [helix, m57, m27, southern-ring, catseye, butterfly, saturn-nebula, eskimo]}  # 0078 r14-neb-b; the Cat's Eye
 
   - id: DARK_NEBULA
     title: Dark nebulae

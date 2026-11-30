@@ -7829,3 +7829,111 @@ COPY.exoExplorer = {
 // research train (catalogues): exoplanets: end
 
 // research train (catalogues): end
+
+// Morpho-kinematic planetary nebulae and Wolf-Rayet bubbles (2026-11-30)
+Object.assign(COPY, {
+  "deepButterfly": {
+    "card": {
+      "butterfly": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。"
+    },
+    "rows": {
+      "dso-butterfly-nebula": [
+        [
+          "光",
+          "来自去除恒星后的照片：每个点在天空中的位置、颜色和亮度。"
+        ],
+        [
+          "深度",
+          "模型。照片没有深度：Space Radar 按已发表研究所提示的形状放置这些点。侧面的样子是我们最好的描绘，而不是测量。"
+        ],
+        [
+          "照片",
+          "NASA, ESA and the Hubble SM4 ERO Team · public domain"
+        ],
+        [
+          "审阅",
+          "此绘制尚未经天文学家审阅。"
+        ]
+      ]
+    },
+    "how": "将相隔十年的哈勃图像与高分辨率阶梯光栅光谱对比，可见蝴蝶星云双翼中的每个结块都以与中心腰部距离成正比的速度直线外飞，从而同时确定了它 3 400 光年的距离和三维倾角（Szyszka and others, 2011; Meaburn and others, 2005）。"
+  },
+  "deepSaturnNebula": {
+    "card": {
+      "saturn-nebula": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。"
+    },
+    "rows": {
+      "dso-saturn-nebula": [
+        [
+          "光",
+          "来自去除恒星后的照片：每个点在天空中的位置、颜色和亮度。"
+        ],
+        [
+          "深度",
+          "模型。照片没有深度：Space Radar 按已发表研究所提示的形状放置这些点。侧面的样子是我们最好的描绘，而不是测量。"
+        ],
+        [
+          "照片",
+          "NASA/ESA Hubble data, processed by Judy Schmidt · CC BY 2.0"
+        ],
+        [
+          "审阅",
+          "此绘制尚未经天文学家审阅。"
+        ]
+      ]
+    },
+    "how": "横跨十二个方位角的长缝阶梯光栅光谱测出了 NGC 7009 中每种离子的多普勒速度，使天文学家得以像断层扫描一样将星云分解为内层长椭球边缘、外层桶状壳和极向耳状结（Sabbadin and others, 2004; Steffen and others, 2009）。"
+  },
+  "deepEskimo": {
+    "card": {
+      "eskimo": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。"
+    },
+    "rows": {
+      "dso-eskimo-nebula": [
+        [
+          "光",
+          "来自去除恒星后的照片：每个点在天空中的位置、颜色和亮度。"
+        ],
+        [
+          "深度",
+          "模型。照片没有深度：Space Radar 按已发表研究所提示的形状放置这些点。侧面的样子是我们最好的描绘，而不是测量。"
+        ],
+        [
+          "照片",
+          "NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF) · public domain"
+        ],
+        [
+          "审阅",
+          "此绘制尚未经天文学家审阅。"
+        ]
+      ]
+    },
+    "how": "由于爱斯基摩星云几乎是顺着极轴方向被我们看到，它的真实三维形状一直被掩盖，直到多普勒速度切片将 115 km/s 的顺极向高速内层长椭球与周围 24 km/s 的低速赤道径向条纹环区分开来（García-Díaz and others, 2012）。"
+  },
+  "deepThorsHelmet": {
+    "card": {
+      "thors-helmet": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。"
+    },
+    "rows": {
+      "dso-thors-helmet": [
+        [
+          "光",
+          "来自去除恒星后的照片：每个点在天空中的位置、颜色和亮度。"
+        ],
+        [
+          "深度",
+          "模型。照片没有深度：Space Radar 按已发表研究所提示的形状放置这些点。侧面的样子是我们最好的描绘，而不是测量。"
+        ],
+        [
+          "照片",
+          "SSRO/PROMPT/CTIO and NOIRLab/NSF/AURA · CC BY 4.0"
+        ],
+        [
+          "审阅",
+          "此绘制尚未经天文学家审阅。"
+        ]
+      ]
+    },
+    "how": "围绕沃尔夫–拉叶星 WR 7 的 21 厘米射电谱线图和光学发射线运动学同时描绘了以 26 km/s 膨胀的球形星风泡，以及壳层一侧受分子云阻挡、另一侧吹出两只弯角的密度梯度（Cappa and others, 1999; Toalá and others, 2015）。"
+  }
+});

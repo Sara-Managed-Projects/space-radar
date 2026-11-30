@@ -7924,3 +7924,111 @@ COPY.exoExplorer = {
 // research train (catalogues): exoplanets: end
 
 // research train (catalogues): end
+
+// Morpho-kinematic planetary nebulae and Wolf-Rayet bubbles (2026-11-30)
+Object.assign(COPY, {
+  "deepButterfly": {
+    "card": {
+      "butterfly": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft."
+    },
+    "rows": {
+      "dso-butterfly-nebula": [
+        [
+          "Das Licht",
+          "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
+        ],
+        [
+          "Die Tiefe",
+          "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
+        ],
+        [
+          "Das Foto",
+          "NASA, ESA and the Hubble SM4 ERO Team · public domain"
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ]
+    },
+    "how": "Der Vergleich von Hubble-Aufnahmen im Abstand eines Jahrzehnts mit hochauflösenden Echelle-Spektren zeigt, dass jeder Knoten in den Flügeln des Schmetterlingsnebels geradlinig mit einer Geschwindigkeit proportional zum Abstand von der Taille nach außen fliegt, was sowohl seine Entfernung von 3 400 Lichtjahren als auch seine 3D-Neigung festlegt (Szyszka und andere, 2011; Meaburn und andere, 2005)."
+  },
+  "deepSaturnNebula": {
+    "card": {
+      "saturn-nebula": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft."
+    },
+    "rows": {
+      "dso-saturn-nebula": [
+        [
+          "Das Licht",
+          "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
+        ],
+        [
+          "Die Tiefe",
+          "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
+        ],
+        [
+          "Das Foto",
+          "NASA/ESA Hubble data, processed by Judy Schmidt · CC BY 2.0"
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ]
+    },
+    "how": "Langspalt-Echelle-Spektroskopie über zwölf Positionswinkel kartierte die Dopplergeschwindigkeit jedes Ions in NGC 7009, sodass Astronomen den Nebel tomographisch in seinen inneren länglichen Rand, die äußere Tonne und die polaren Ansae zerlegen konnten (Sabbadin und andere, 2004; Steffen und andere, 2009)."
+  },
+  "deepEskimo": {
+    "card": {
+      "eskimo": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft."
+    },
+    "rows": {
+      "dso-eskimo-nebula": [
+        [
+          "Das Licht",
+          "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
+        ],
+        [
+          "Die Tiefe",
+          "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
+        ],
+        [
+          "Das Foto",
+          "NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF) · public domain"
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ]
+    },
+    "how": "Da der Eskimonebel fast genau entlang seiner Polachse gesehen wird, blieb seine wahre 3D-Form verborgen, bis Doppler-Geschwindigkeitsschnitte das schnelle, mit 115 km/s vom Pol gesehene innere Ellipsoid vom langsamen, mit 24 km/s rotierenden äquatorialen Ring radialer Streifen trennten (García-Díaz und andere, 2012)."
+  },
+  "deepThorsHelmet": {
+    "card": {
+      "thors-helmet": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft."
+    },
+    "rows": {
+      "dso-thors-helmet": [
+        [
+          "Das Licht",
+          "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
+        ],
+        [
+          "Die Tiefe",
+          "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
+        ],
+        [
+          "Das Foto",
+          "SSRO/PROMPT/CTIO and NOIRLab/NSF/AURA · CC BY 4.0"
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ]
+    },
+    "how": "Radio-21-cm-Karten und optische Emissionslinien-Kinematik um den Wolf-Rayet-Stern WR 7 zeigen sowohl die sich mit 26 km/s ausdehnende kugelförmige Windblase als auch das Dichtegefälle, an dem die Schale auf einer Seite an einer Molekülwolke abgebremst wird und auf der anderen in zwei geschwungene Hörner ausbricht (Cappa und andere, 1999; Toalá und andere, 2015)."
+  }
+});

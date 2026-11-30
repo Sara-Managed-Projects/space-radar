@@ -4469,6 +4469,18 @@ export function updateModelAttitude(obj, record, sunDirScene, nadirScene, tMs) {
         obj.userData.fixedQuat = _q.clone();
       }
       obj.quaternion.copy(obj.userData.fixedQuat);
+      // Far dwarf planets with a measured photometric rotation period (scene/dwarfs.js `spinHours`, e.g. Haumea's
+      // 3.915341 h Jacobi ellipsoid) spin about their local +Y short axis on the app clock when motion is permitted.
+      if (obj.userData.dwarf && obj.userData.spinHours > 0 && Number.isFinite(tMs) && !lessMotion()) {
+        const periodMs = obj.userData.spinHours * 3600000;
+        const spin = tumblePhase(
+          obj.userData.dwarfSpin || (obj.userData.dwarfSpin = {}),
+          tMs,
+          typeof performance !== 'undefined' ? performance.now() : NaN,
+          periodMs
+        );
+        obj.quaternion.multiply(_q.setFromAxisAngle(_fallback, spin));
+      }
       break;
     }
   }
