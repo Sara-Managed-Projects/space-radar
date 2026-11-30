@@ -10,10 +10,12 @@ export function clockText(s) {
   return y < 1e6 ? `${Math.round(y / 1000) * 1000} years` : y < 1e9 ? `${Math.round(y / 1e6)} million years` : `${(y / 1e9).toFixed(1)} billion years`;
 }
 /** The stop before, the stop after, and how far between, for a position measured in stops. */
+/** How much of the dots may show: none while the opening text is on the screen, all once it has left. */
+export function dotsShown(openingBottom, height) { return Math.max(0, Math.min(1, 1 - openingBottom / (height * 0.35))); }
 export function lerpStops(x, n) { const i = Math.max(0, Math.min(n - 1, Math.floor(x))); return { a: i, b: Math.min(n - 1, i + 1), f: Math.max(0, Math.min(1, x - i)) }; }
 
 if (typeof document !== 'undefined') {
-  const cv = document.getElementById('sky'), stops = [...document.querySelectorAll('#stops li')], clock = document.getElementById('clock');
+  const cv = document.getElementById('sky'), stops = [...document.querySelectorAll('#stops li')], clock = document.getElementById('clock'), opening = document.querySelector('.ll-open');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, N = innerWidth < 700 ? 160 : 320;
   const st = stops.map((e) => ({ t: Number(e.dataset.t), hue: Number(e.dataset.hue), e }));
   let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -28,7 +30,8 @@ if (typeof document !== 'undefined') {
     const g = x.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.hypot(W, H) * (0.75 - 0.2 * age)); const lum = Math.max(6, 34 - 32 * Math.min(1, age * 1.7));
     g.addColorStop(0, `hsl(${hue} 80% ${lum}%)`); g.addColorStop(0.55, `hsl(${hue} 60% ${lum * 0.25}%)`); g.addColorStop(1, '#05070A'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.globalCompositeOperation = 'lighter';
-    for (const p of P) { const r = R * p.r, w = still ? 0 : pos * 0.22 * (0.3 + p.s); const px = W / 2 + Math.cos(p.a + w) * r, py = H / 2 + Math.sin(p.a + w) * r * 0.82; x.fillStyle = `hsla(${hue + p.s * 40} 90% 75% / ${0.2 + 0.6 * p.s})`; x.beginPath(); x.arc(px, py, 0.6 + p.s * (1.2 + 1.8 * age), 0, 7); x.fill(); }
+    const show = dotsShown(opening.getBoundingClientRect().bottom, H);
+    if (show > 0) for (const p of P) { const r = R * p.r, w = still ? 0 : pos * 0.22 * (0.3 + p.s); const px = W / 2 + Math.cos(p.a + w) * r, py = H / 2 + Math.sin(p.a + w) * r * 0.82; x.fillStyle = `hsla(${hue + p.s * 40} 90% 75% / ${(0.2 + 0.6 * p.s) * show})`; x.beginPath(); x.arc(px, py, 0.6 + p.s * (1.2 + 1.8 * age), 0, 7); x.fill(); }
     if (pos !== want && document.visibilityState === 'visible') raf = requestAnimationFrame(frame);
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
