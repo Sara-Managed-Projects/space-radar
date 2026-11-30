@@ -99,10 +99,10 @@ domains:
       ngc1300: {credit: "### No photographs in the scene: six more objects in 3D (0078 r14-neb-b)"}
       cena: {credit: "### No photographs in the scene: six more objects in 3D (0078 r14-neb-b)"}
       # 0078 r14-neb-b: end
-      butterfly: {credit: "### Morpho-kinematic planetary nebulae and Wolf-Rayet bubbles (2026-11-30)"}
-      saturn-nebula: {credit: "### Morpho-kinematic planetary nebulae and Wolf-Rayet bubbles (2026-11-30)"}
-      eskimo: {credit: "### Morpho-kinematic planetary nebulae and Wolf-Rayet bubbles (2026-11-30)"}
-      thors-helmet: {credit: "### Morpho-kinematic planetary nebulae and Wolf-Rayet bubbles (2026-11-30)"}
+      butterfly: {credit: "### Planetary nebulae and a wind bubble from photographs (2026-11-30)"}
+      saturn-nebula: {credit: "### Planetary nebulae and a wind bubble from photographs (2026-11-30)"}
+      eskimo: {credit: "### Planetary nebulae and a wind bubble from photographs (2026-11-30)"}
+      thors-helmet: {credit: "### Planetary nebulae and a wind bubble from photographs (2026-11-30)"}
   - id: exotics
     from: "registry/exotics.yaml"
     credit: "each read from the Wikipedia article's infobox"

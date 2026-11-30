@@ -115,9 +115,11 @@ def bake(name, refs, preview):
     ux = ddx * WE[0] + ddy * WE[1]; uy = ddx * N[0] + ddy * N[1]
     col = np.array([levels[v][2][y, x] for v, y, x in cells]); ix = np.clip(cxp.astype(int), 0, w - 1); iy = np.clip(cyp.astype(int), 0, h - 1); idx = iy * w + ix
     f = lambda c, k: smooth_noise((h, w), max(3, w // c), k, np).ravel()[idx]
-    sgn = np.tanh(2.4 * f(13, 7) + 0.7 * f(40, 8))                # a folded wall, never torn
-    j = 0.55 * f(14, 11) + 0.22 * f(46, 12) + 0.05 * rnd.normal(size=len(idx))
-    pick = 0.5 + 0.5 * np.tanh(1.6 * f(16, 13))
+    R1 = rnd.normal(size=len(idx))
+    thick = rnd.random(len(idx)) ** 0.22                           # a shell with a thickness, denser at its skin
+    sgn = np.where(0.8 * f(26, 7) + 0.8 * R1 > 0, 1.0, -1.0) * thick   # a near wall and a far one
+    j = 0.45 * f(60, 11) + 0.75 * rnd.normal(size=len(idx))
+    pick = np.clip(0.5 + 0.16 * f(40, 13) + 0.25 * rnd.normal(size=len(idx)), 0, 1)
     z = depth(name, ux, uy, P["pa"], sgn, rnd, np, j, pick)
     # along the sight lines of the camera the app arrives with (P["near"] arcsec off), so that view IS the photograph
     persp = 1 - z / P["near"]; ux, uy = ux * persp, uy * persp
