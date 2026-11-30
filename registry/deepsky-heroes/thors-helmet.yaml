@@ -17,32 +17,32 @@ frame:
   dec_deg: -13.23
   axes: x west, y north, z toward the Sun; Wolf-Rayet star WR 7 at the origin
 layers:
-- part: light
-  kind: points
-  what: each point's place on the sky, colour and light, read off the photograph with its stars taken out
-  file: site/data/deep/pn-thors-helmet.bin
-  made_by: scripts/build_deep_photopn.py
-  source: https://noirlab.edu/public/images/noaoann10014a/
-- part: depth
-  kind: model
-  what: 'Modelled by Space Radar, not fitted to spectra: a round bubble, with the wings and the cloud as a curved
-    sheet about it'
-  axis_pa_deg: 345.0
-  source: Cappa, C. E., Goss, W. M., Niemela, V. S. & Ostrov, P. G. 1999, A Study of Neutral and Ionized Gas in
-    the Environment of the Wolf-Rayet Bubble NGC 2359, AJ 118, 948; Toala, J. A., Guerrero, M. A., Ramos-Larios,
-    G. & Guzman, V. 2015, WISE observations of Wolf-Rayet nebulae, A&A 578, A66 (https://arxiv.org/abs/1504.01518)
+  - part: light
+    kind: points
+    what: each point's place on the sky, colour and light, read off the photograph with its stars taken out
+    file: site/data/deep/pn-thors-helmet.bin
+    made_by: scripts/build_deep_photopn.py
+    source: https://noirlab.edu/public/images/noaoann10014a/
+  - part: depth
+    kind: model
+    what: 'Modelled by Space Radar, not fitted to spectra: a round bubble, with the wings and the cloud as a curved
+      sheet about it'
+    axis_pa_deg: 345.0
+    source: Cappa, C. E., Goss, W. M., Niemela, V. S. & Ostrov, P. G. 1999, A Study of Neutral and Ionized Gas in
+      the Environment of the Wolf-Rayet Bubble NGC 2359, AJ 118, 948; Toala, J. A., Guerrero, M. A., Ramos-Larios,
+      G. & Guzman, V. 2015, WISE observations of Wolf-Rayet nebulae, A&A 578, A66 (https://arxiv.org/abs/1504.01518)
 colours:
   mode: enhanced
   lines: {}
   note: The photograph's own colours, its makers' choice. The Measured look shows grey
 drawn:
-- photograph
-- reconstruction
+  - photograph
+  - reconstruction
 sources:
-- Cappa, C. E., Goss, W. M., Niemela, V. S. & Ostrov, P. G. 1999, A Study of Neutral and Ionized Gas in the Environment
-  of the Wolf-Rayet Bubble NGC 2359, AJ 118, 948
-- Toala, J. A., Guerrero, M. A., Ramos-Larios, G. & Guzman, V. 2015, WISE observations of Wolf-Rayet nebulae, A&A
-  578, A66 (https://arxiv.org/abs/1504.01518)
+  - Cappa, C. E., Goss, W. M., Niemela, V. S. & Ostrov, P. G. 1999, A Study of Neutral and Ionized Gas in the Environment
+    of the Wolf-Rayet Bubble NGC 2359, AJ 118, 948
+  - Toala, J. A., Guerrero, M. A., Ramos-Larios, G. & Guzman, V. 2015, WISE observations of Wolf-Rayet nebulae,
+    A&A 578, A66 (https://arxiv.org/abs/1504.01518)
 review:
   data_vs_model: 'From the photograph: places on the sky, colours, light. Modelled: every depth (a round bubble,
     with the wings and the cloud as a curved sheet about it)'
@@ -54,5 +54,5 @@ review:
   date: 2026-11-30
   astronomer: not yet; the card says so
 credits:
-- 'The photograph the light is read from: SSRO/PROMPT/CTIO and NOIRLab/NSF/AURA (CC BY 4.0), https://noirlab.edu/public/images/noaoann10014a/;
-  stars removed and depth modelled by Space Radar'
+  - 'The photograph the light is read from: SSRO/PROMPT/CTIO and NOIRLab/NSF/AURA (CC BY 4.0), https://noirlab.edu/public/images/noaoann10014a/;
+    stars removed and depth modelled by Space Radar'

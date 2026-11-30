@@ -17,34 +17,34 @@ frame:
   dec_deg: 20.9118
   axes: x west, y north, z toward the Sun; the central star at the origin
 layers:
-- part: light
-  kind: points
-  what: each point's place on the sky, colour and light, read off the photograph with its stars taken out
-  file: site/data/deep/pn-eskimo.bin
-  made_by: scripts/build_deep_photopn.py
-  source: https://esahubble.org/images/heic9910a/
-- part: depth
-  kind: model
-  what: 'Modelled by Space Radar, not fitted to spectra: a long bubble seen almost along its axis, inside a thick
-    disc of streamers'
-  axis_pa_deg: 20.0
-  source: 'Garcia-Diaz, Ma. T., Lopez, J. A., Steffen, W. & Richer, M. G. 2012, A Detailed Morpho-Kinematic Model
-    of the Eskimo, NGC 2392: Unraveling the Structure of a Double-Shell Planetary Nebula Seen Nearly Pole-On, ApJ
-    761, 172 (https://arxiv.org/abs/1211.0332); O''Dell, C. R., Balick, B., Hajian, A. R., Henney, W. J. & Burkert,
-    A. 2002, Knots in Nearby Planetary Nebulae, AJ 123, 3329'
+  - part: light
+    kind: points
+    what: each point's place on the sky, colour and light, read off the photograph with its stars taken out
+    file: site/data/deep/pn-eskimo.bin
+    made_by: scripts/build_deep_photopn.py
+    source: https://esahubble.org/images/heic9910a/
+  - part: depth
+    kind: model
+    what: 'Modelled by Space Radar, not fitted to spectra: a long bubble seen almost along its axis, inside a thick
+      disc of streamers'
+    axis_pa_deg: 20.0
+    source: 'Garcia-Diaz, Ma. T., Lopez, J. A., Steffen, W. & Richer, M. G. 2012, A Detailed Morpho-Kinematic Model
+      of the Eskimo, NGC 2392: Unraveling the Structure of a Double-Shell Planetary Nebula Seen Nearly Pole-On,
+      ApJ 761, 172 (https://arxiv.org/abs/1211.0332); O''Dell, C. R., Balick, B., Hajian, A. R., Henney, W. J. &
+      Burkert, A. 2002, Knots in Nearby Planetary Nebulae, AJ 123, 3329'
 colours:
   mode: enhanced
   lines: {}
   note: The photograph's own colours, its makers' choice. The Measured look shows grey
 drawn:
-- photograph
-- reconstruction
+  - photograph
+  - reconstruction
 sources:
-- 'Garcia-Diaz, Ma. T., Lopez, J. A., Steffen, W. & Richer, M. G. 2012, A Detailed Morpho-Kinematic Model of the
-  Eskimo, NGC 2392: Unraveling the Structure of a Double-Shell Planetary Nebula Seen Nearly Pole-On, ApJ 761, 172
-  (https://arxiv.org/abs/1211.0332)'
-- O'Dell, C. R., Balick, B., Hajian, A. R., Henney, W. J. & Burkert, A. 2002, Knots in Nearby Planetary Nebulae,
-  AJ 123, 3329
+  - 'Garcia-Diaz, Ma. T., Lopez, J. A., Steffen, W. & Richer, M. G. 2012, A Detailed Morpho-Kinematic Model of the
+    Eskimo, NGC 2392: Unraveling the Structure of a Double-Shell Planetary Nebula Seen Nearly Pole-On, ApJ 761,
+    172 (https://arxiv.org/abs/1211.0332)'
+  - O'Dell, C. R., Balick, B., Hajian, A. R., Henney, W. J. & Burkert, A. 2002, Knots in Nearby Planetary Nebulae,
+    AJ 123, 3329
 review:
   data_vs_model: 'From the photograph: places on the sky, colours, light. Modelled: every depth (a long bubble seen
     almost along its axis, inside a thick disc of streamers)'
@@ -56,5 +56,5 @@ review:
   date: 2026-11-30
   astronomer: not yet; the card says so
 credits:
-- 'The photograph the light is read from: NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF)
-  (public domain), https://esahubble.org/images/heic9910a/; stars removed and depth modelled by Space Radar'
+  - 'The photograph the light is read from: NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF)
+    (public domain), https://esahubble.org/images/heic9910a/; stars removed and depth modelled by Space Radar'

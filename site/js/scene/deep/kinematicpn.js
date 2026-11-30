@@ -3,7 +3,8 @@
 //   createHero(THREE, env) -> what scene/deep/helix.js says a hero answers
 //   readPoints(buffer), setOf(points, distanceLy, detail), lookFor(look) are pure, for tests/test_batch1_deep_solar.mjs
 // FROM THE PHOTOGRAPH: every point's place on the sky, colour and light, its stars taken out. MODELLED: every point's
-// depth (the build script names each shape), so from our side the cloud is the photograph and, turned, it is that light
+// depth (the build script names each shape), laid along the sight lines
+// of the camera the app arrives with, so that arriving view is the photograph and, turned, it is that light
 // on the modelled shape. It stands still: no expansion is drawn. One draw call; one file a nebula, 10 bytes a point.
 // OFF OUR LINE OF SIGHT the points stand further apart than on it, so their footprints widen and keep their light.
 import { stage as appStage } from '../stage.js';
@@ -84,7 +85,7 @@ export function createHero(THREE, env = {}) {
       const t = info.camera ? turned(cam.x, cam.y, cam.z) : { fat: 1, light: 1 };
       u.uShare.value = share;
       u.uFat.value = t.fat;
-      u.uGain.value = clamp(Number.isFinite(info.gain) ? info.gain : 1, 0.6, 1.6) * t.light;
+      u.uGain.value = clamp(Number.isFinite(info.gain) ? info.gain : 1, 0.6, 1) * t.light;
       u.uViewH.value = viewH();
       u.uMono.value = info.measured ? 1 : lookFor(info.look).mono;
       pts.mesh.visible = share > 0.002;

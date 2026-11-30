@@ -21,13 +21,13 @@ KERNEL = math.pi / 4.5          # the footprint exp(-4.5 r^2), integrated
 
 # star: the origin's place in the picture (fractions); north: degrees the picture's north is turned clockwise from up.
 PHOTOS = {
-    "butterfly": dict(file="butterfly/1.jpg", width_arcmin=2.35, north=128.4, star=(0.545, 0.460), n=68000, floor=20, stars=(41, 7, 26, 60),
+    "butterfly": dict(near=289.3, file="butterfly/1.jpg", width_arcmin=2.35, north=128.4, star=(0.545, 0.460), n=68000, floor=20, stars=(41, 7, 26, 60),
         page="https://esahubble.org/images/heic0910h/", credit="NASA, ESA and the Hubble SM4 ERO Team", licence="public domain"),
-    "eskimo": dict(file="eskimo/1.jpg", width_arcmin=None, north=None, star=(0.478, 0.492), n=56000, floor=8, stars=None,
+    "eskimo": dict(near=75.4, file="eskimo/1.jpg", width_arcmin=None, north=None, star=(0.478, 0.492), n=56000, floor=8, stars=None,
         page="https://esahubble.org/images/heic9910a/", credit="NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF)", licence="public domain"),
-    "saturn-nebula": dict(file="saturn/1.jpg", width_arcmin=None, north=None, star=(0.489, 0.545), n=56000, floor=34, stars=None,
+    "saturn-nebula": dict(near=68.8, file="saturn/1.jpg", width_arcmin=None, north=None, star=(0.489, 0.545), n=56000, floor=34, stars=None,
         page="https://commons.wikimedia.org/wiki/File:NGC_7009_%22Saturn_Nebula%22.jpg", credit="NASA/ESA Hubble data, processed by Judy Schmidt", licence="CC BY 2.0"),
-    "thors-helmet": dict(file="thor/full.jpg", width_arcmin=19.16, north=-90.0, star=(0.478, 0.470), n=72000, floor=38, stars=(61, 9, 18, 46),
+    "thors-helmet": dict(near=858.1, file="thor/full.jpg", width_arcmin=19.16, north=-90.0, star=(0.478, 0.470), n=72000, floor=38, stars=(61, 9, 18, 46),
         page="https://noirlab.edu/public/images/noaoann10014a/", credit="SSRO/PROMPT/CTIO and NOIRLab/NSF/AURA", licence="CC BY 4.0"),
 }
 
@@ -59,15 +59,15 @@ def depth(name, X, Y, pa, sgn, rnd, np, j, pick):
         bend = 0.0; inner = np.hypot((s - bend) / 13.8, t / 6.4); outer = np.hypot(s / 16.5, t / 13.0)
         zi = sgn * 6.4 * np.sqrt(np.maximum(1 - np.minimum(inner, 1) ** 2, 0)) + j * 0.9
         zo = sgn * 13.0 * np.sqrt(np.maximum(1 - np.minimum(outer, 1) ** 2, 0)) + j * 1.6
-        w = (inner < 1.0) & (pick < 0.80)
+        w = np.clip((1.06 - inner) / 0.12, 0, 1) * np.clip((0.92 - pick) / 0.5, 0, 1)
         za = j * 1.3
-        z = np.where(w, zi, np.where(outer < 1, zo, za))
+        z = w * zi + (1 - w) * np.where(outer < 1, zo, 0) + (1 - w) * np.clip((outer - 0.9) / 0.2, 0, 1) * za
         return z + s * math.tan(math.radians(26.0)) * np.where(outer < 1, 0.8, 1.0)
     # Thor's Helmet: a round bubble; outside it the wings and the cloud as a curved sheet behind and beside it
     R = 132.0; inb = r < R
     zb = sgn * np.sqrt(np.maximum(R * R - r * r, 0)) + j * 14
     zs = -0.16 * (r - R) + 48 * np.sin(X / 95.0) * np.cos(Y / 120.0) + j * (22 + 0.09 * r)
-    return np.where(inb & (pick < 0.85), zb, np.where(inb, -R * 0.5 + j * 14, zs))
+    return np.where(inb, zb * np.clip(1.3 - 0.6 * pick, 0.3, 1), 0) + np.clip((r / R - 0.8) / 0.5, 0, 1) * zs
 
 def bake(name, refs, preview):
     import numpy as np
@@ -114,13 +114,15 @@ def bake(name, refs, preview):
     ddx = (cxp - P["star"][0] * w) * px; ddy = -(cyp - P["star"][1] * h) * px
     ux = ddx * WE[0] + ddy * WE[1]; uy = ddx * N[0] + ddy * N[1]
     col = np.array([levels[v][2][y, x] for v, y, x in cells]); ix = np.clip(cxp.astype(int), 0, w - 1); iy = np.clip(cyp.astype(int), 0, h - 1); idx = iy * w + ix
-    sgn = np.where(smooth_noise((h, w), max(8, w // 22), 7, np).ravel()[idx] + 0.35 * rnd.normal(size=len(idx)) > 0, 1.0, -1.0)
     f = lambda c, k: smooth_noise((h, w), max(3, w // c), k, np).ravel()[idx]
-    j = 0.75 * f(60, 11) + 0.45 * f(170, 12) + 0.28 * rnd.normal(size=len(idx))
-    pick = 0.5 + 0.5 * np.tanh(1.2 * f(40, 13) + 0.5 * rnd.normal(size=len(idx)))
+    sgn = np.tanh(2.4 * f(13, 7) + 0.7 * f(40, 8))                # a folded wall, never torn
+    j = 0.55 * f(14, 11) + 0.22 * f(46, 12) + 0.05 * rnd.normal(size=len(idx))
+    pick = 0.5 + 0.5 * np.tanh(1.6 * f(16, 13))
     z = depth(name, ux, uy, P["pa"], sgn, rnd, np, j, pick)
-    area = (cell * px) ** 2
-    size = np.clip(1.75 * cell * px, 0, SIZE_MAX)
+    # along the sight lines of the camera the app arrives with (P["near"] arcsec off), so that view IS the photograph
+    persp = 1 - z / P["near"]; ux, uy = ux * persp, uy * persp
+    area = (cell * px) ** 2 * persp ** 2
+    size = np.clip(1.75 * cell * px * persp, 0, SIZE_MAX)
     light = col / 255 * (area / (size ** 2 * KERNEL))[:, None]
     unit = float(max(np.abs(ux).max(), np.abs(uy).max(), np.abs(z).max()) / 32000)
     sz = np.clip(np.round(np.sqrt(size / SIZE_MAX) * 255), 1, 255)
