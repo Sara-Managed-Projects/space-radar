@@ -10,13 +10,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: "22"}
       - run: |
-          set -uo pipefail
+          set +e -uo pipefail
           mkdir -p out && pip install -q pyyaml pillow fonttools brotli
           python3 scripts/build_seo.py --out /tmp/seo --no-share > out/build.txt 2>&1; echo "build exit $?" >> out/log.txt
-          python3 scripts/seo_i18n.py extract --built /tmp/seo > out/extract.txt 2>&1; echo "extract exit $?" >> out/log.txt
-          cp -r registry/seo-i18n/en out/en; git diff --stat -- registry >> out/log.txt
           t() { if timeout 1500 "$@" > /tmp/o 2>&1 < /dev/null; then echo "GREEN $*" >> out/log.txt; else echo "RED $*" >> out/log.txt; tail -12 /tmp/o | cut -c1-300 >> out/log.txt; fi; }
-          t git diff --exit-code --stat -- registry/seo-i18n/en
+          t python3 scripts/seo_i18n.py extract --built /tmp/seo --check
           for l in es fr de pt ru uk zh hi he ar; do t python3 scripts/seo_i18n.py check $l; done
           t python3 scripts/seo_i18n.py coverage --built /tmp/seo --require-full
           t python3 scripts/check_seo.py --out /tmp/seo
