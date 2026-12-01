@@ -1,14 +1,23 @@
-// pages/cameras.js -- /cameras/ (scripts/seo_cameras.py): a camera's picture, from its publisher's own address, when the visitor asks. No words here.
+// pages/cameras.js -- /cameras/ (scripts/seo_cameras.py): a camera's picture from its publisher's own address when the visitor asks, and the time, the light
+// and the Sun's path at that place, worked out here. No words; nothing is fetched before a press. The sky drawn before a picture is an illustration.
 export const address = (src, ms) => `${src}?t=${Math.floor(ms / 60000)}`; // one ask a minute at most
+const D = Math.PI / 180;
+/** The Sun's height in degrees (no refraction), from its mean elements: good to a fraction of a degree, enough for day or night. */
+export function sunHeight(ms, lat, lon) { const d = ms / 864e5 + 2440587.5 - 2451545, g = (357.529 + 0.98560028 * d) * D, L = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * D, e = (23.439 - 3.6e-7 * d) * D; const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)), de = Math.asin(Math.sin(e) * Math.sin(L)), H = (280.46061837 + 360.98564736629 * d + lon) * D - ra; return Math.asin(Math.sin(lat * D) * Math.sin(de) + Math.cos(lat * D) * Math.cos(de) * Math.cos(H)) / D; }
+export const light = (h) => (h > -0.83 ? 'day' : h > -18 ? 'dusk' : 'night');
 export function boot(doc = document) {
-  for (const b of doc.querySelectorAll('[data-show]')) {
-    const card = b.closest('section'), box = card.querySelector('[data-cam]'), failed = card.querySelector('[data-failed]');
-    b.hidden = false;
-    b.addEventListener('click', () => {
-      const i = doc.createElement('img'); i.referrerPolicy = 'no-referrer'; i.alt = card.querySelector('h2').textContent; failed.hidden = true;
-      i.onerror = () => { box.replaceChildren(); failed.hidden = false; };
-      i.src = address(box.dataset.cam, Date.now()); box.replaceChildren(i);
-    });
+  const tok = (n) => getComputedStyle(doc.documentElement).getPropertyValue(n).trim(), lang = doc.documentElement.lang || 'en';
+  for (const s of doc.querySelectorAll('section.cam')) {
+    const lat = Number(s.dataset.lat), lon = Number(s.dataset.lon), zone = s.dataset.zone, q = (x) => s.querySelector(x), box = q('[data-cam]'), failed = q('[data-failed]'), b = q('[data-show]'), sky = doc.createElement('canvas'); q('.cam__sky').append(sky);
+    const clock = new Intl.DateTimeFormat(lang, { timeZone: zone, hour: '2-digit', minute: '2-digit' }), hm = new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    const tick = () => { const now = Date.now(), h = sunHeight(now, lat, lon), l = light(h); q('[data-now]').hidden = false; q('[data-time]').textContent = clock.format(now); for (const k of ['day', 'dusk', 'night']) q(`[data-${k}]`).hidden = k !== l;
+      const [hh, mm] = hm.format(now).split(':').map(Number), t0 = now - (hh * 60 + mm) * 6e4; const c = q('[data-arc]'), k = Math.min(2, devicePixelRatio || 1), W = c.clientWidth, H = c.clientHeight; c.width = W * k; c.height = H * k; const x = c.getContext('2d'); x.scale(k, k); const Y = (a) => H * 0.54 - a / 90 * H * 0.5, X = (f) => f * W;
+      for (let i = 0; i < 96; i++) { const a = sunHeight(t0 + (i + 0.5) / 96 * 864e5, lat, lon); x.fillStyle = a > -0.83 ? 'hsla(212 70% 50% / .34)' : a > -18 ? 'hsla(250 45% 40% / .30)' : 'hsla(225 50% 12% / .55)'; x.fillRect(X(i / 96), 0, W / 96 + 1, H); } x.strokeStyle = tok('--dim'); x.beginPath(); x.moveTo(0, Y(0)); x.lineTo(W, Y(0)); x.stroke(); x.strokeStyle = tok('--tx'); x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= 96; i++) { const a = sunHeight(t0 + i / 96 * 864e5, lat, lon); if (i) x.lineTo(X(i / 96), Y(a)); else x.moveTo(X(0), Y(a)); } x.stroke(); const f = (now - t0) / 864e5; x.fillStyle = tok('--ember'); x.beginPath(); x.arc(X(f), Y(h), 6, 0, 7); x.fill(); paint(h); };
+    const paint = (h) => { if (box.querySelector('img')) return; const W = sky.clientWidth, H = sky.clientHeight; if (!W) return; sky.width = W; sky.height = H; const x = sky.getContext('2d'), n = Math.max(0, Math.min(1, (6 - h) / 24)), du = Math.max(0, 1 - Math.abs(h + 3) / 14); const g = x.createLinearGradient(0, 0, 0, H * 0.8); g.addColorStop(0, `hsl(${214 + 12 * n} ${70 - 15 * n}% ${42 - 38 * n}%)`); g.addColorStop(1, `hsl(${205 + 170 * du} ${60 + 15 * du}% ${72 - 62 * n + 18 * du}%)`); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      let sd = 5 + Math.round(Math.abs(lon) * 10); const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647; if (n > 0.4) for (let i = 0; i < W / 3; i++) { const m = r(); x.fillStyle = `hsla(${210 + 30 * r()} 50% 92% / ${(n - 0.4) * m * 1.4})`; x.beginPath(); x.arc(r() * W, r() * r() * H * 0.85, 0.5 + 1.2 * m * m, 0, 7); x.fill(); }
+      for (let L = 0; L < 4; L++) { const p1 = r() * 6, p2 = r() * 6, base = H * (0.58 + 0.11 * L), hgt = H * (0.10 - 0.012 * L); x.fillStyle = `hsl(${18 + L * 3} ${34 - 12 * n}% ${(30 - 5.5 * L) * (1 - 0.86 * n)}%)`; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= W; i += 3) { const u = i / W * (3 + L); x.lineTo(i, base - hgt * (0.55 * Math.sin(u * 1.7 + p1) + 0.3 * Math.sin(u * 4.3 + p2) + 0.1 * Math.sin(u * 11 + p1 * 3))); } x.lineTo(W, H); x.fill(); } };
+    b.hidden = false; b.addEventListener('click', () => { const i = doc.createElement('img'); i.referrerPolicy = 'no-referrer'; i.alt = q('h2').textContent; failed.hidden = true; const old = box.querySelector('img'); i.onload = () => { if (old) old.remove(); }; i.onerror = () => { i.remove(); failed.hidden = false; tick(); }; i.src = address(box.dataset.cam, Date.now()); box.insertBefore(i, b); });
+    tick(); setInterval(tick, 30000); addEventListener('resize', tick);
   }
 }
 if (typeof document !== 'undefined') boot();

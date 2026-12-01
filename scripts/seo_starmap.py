@@ -51,10 +51,13 @@ def pages(host: str) -> list[Page]:
         '<p class="eyebrow">Stars</p>\n<h1>The nearest stars in three dimensions</h1>\n'
         '<p class="lead">On a sky chart the stars look equally far. Here each one stands at its real distance, on a stalk from the flat plane of the Milky Way.</p>\n'
         '<div class="cta"><a class="btn btn--map" href="../#stage=stellar">Fly there on the map</a><p>Free, with no account and no advertising.</p></div>\n'
-        '<figure><canvas id="starmap" style="display:block;width:100%;aspect-ratio:4/3;touch-action:pan-y" role="img" aria-label="The stars of the table below on stalks above and below the plane of the Milky Way, with the Sun in the middle"></canvas>'
-        '<figcaption>A stalk going up is a star above the plane, a stalk going down is one below it. The rings are 5 and 10 light-years from the Sun.</figcaption></figure>\n'
-        '<p><label>Turn the map <input class="ui-range" id="starmap-turn" type="range" min="0" max="360" step="1" value="30"></label></p>\n'
-        '<p><label>Look from above or from the side <input class="ui-range" id="starmap-tilt" type="range" min="0" max="90" step="1" value="24"></label></p>\n'
+        '<div class="wide near" data-near>\n<canvas id="starmap" class="near__sky" role="img" aria-label="The stars of the table below on stalks above and below the plane of the Milky Way, with the Sun in the middle"></canvas>\n'
+        '<div class="near__card" aria-live="polite"><p class="near__name" id="near-name" translate="no"></p><dl id="near-facts" translate="no"></dl>\n'
+        '<div class="near__step"><button type="button" class="ui-btn ui-btn--secondary" id="near-prev">Nearer</button><button type="button" class="ui-btn ui-btn--secondary" id="near-next">Farther</button></div></div>\n'
+        '<div class="near__ctl"><label>Turn the map <input class="ui-range" id="starmap-turn" type="range" min="0" max="360" step="1" value="30"></label>\n'
+        '<label>Look from above or from the side <input class="ui-range" id="starmap-tilt" type="range" min="0" max="90" step="1" value="22"></label>\n'
+        '<label>Come closer <input class="ui-range" id="starmap-zoom" type="range" min="0" max="100" step="1" value="0"></label></div>\n</div>\n'
+        '<p>Drag the map to turn it, or press a star. A stalk going up is a star above the plane, a stalk going down is one below it. The rings are 5 and 10 light-years from the Sun, and the glow on the far rim is the direction of the centre of the Milky Way. The faint sky behind them is drawn, not measured.</p>\n'
         '<h2>The stars on the map</h2>\n<div class="tbl__s"><table id="starmap-table"><thead><tr><th>Star</th><th>Distance (light-years)</th>'
         f'<th>Height above the plane (light-years)</th><th>Type</th></tr></thead><tbody>{body_rows}</tbody></table></div>\n'
         '<div class="callout callout--note"><p><strong>Measured.</strong> Distances and directions are the catalogue\'s, and some are older than the best '
@@ -62,7 +65,7 @@ def pages(host: str) -> list[Page]:
     page = Page(path="star-map/index.html", title=title, description=desc, body=body, og_title=title,
                 foot='<p>Star data: HYG Stellar Database v4.4 by David Nash, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, '
                      '<a href="https://codeberg.org/astronexus/hyg">source</a>. The table on this page is offered under the same licence.</p>\n',
-                extra_script='<link rel="stylesheet" href="../css/controls.css">\n<script type="module" src="../js/pages/starmap.js"></script>\n')
+                extra_script='<link rel="stylesheet" href="../css/controls.css">\n<link rel="stylesheet" href="../css/near.css">\n<script type="module" src="../js/pages/starmap.js"></script>\n')
     page.jsonld = [webpage(host, page, [(title, "")])]
     page.share = Spec(key="star-map/index", name="The nearest stars", number="in three dimensions", caption="Star map", kind="plain",
                       colour="#ffd166", alt="Rings and a dot, captioned The nearest stars.")
