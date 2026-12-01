@@ -40,19 +40,22 @@ export const CLOUDS_IMPORT_MS = 3000;
  * @param {() => Promise<Object>} load  fetches the module and makes the real object
  * @param {string[]} keep     members that set something: the last call of each is replayed when it lands
  * @param {Object} before     members that answer something: the function that answers until it lands
- * @returns {{api: Object, want: () => Promise<Object|null>}}  want() never rejects: null is "not now"
+ * @returns {{api: Object, want: () => Promise<Object|null>, first: Function}}  want() never rejects: null is "not now"
  */
 export function createLate(load, keep, before, later = setTimeout) {
   const kept = new Map();
   let real = null;
   let asked = null;
   let wait = RETRY_MS;
+  let landed;
+  const here = new Promise((r) => { landed = r; });
   function want() {
     if (!asked) {
       asked = Promise.resolve().then(load).then((made) => {
         for (const [name, args] of kept) made[name](...args);
         kept.clear();
         real = made;
+        landed(made);
         return made;
       }).catch((e) => {
         console.warn('a module of the scene did not load', e && e.message);
@@ -66,7 +69,14 @@ export function createLate(load, keep, before, later = setTimeout) {
   const api = {};
   for (const name of keep) api[name] = (...args) => { if (real) return real[name](...args); kept.delete(name); kept.set(name, args); if (before[name]) before[name](...args); return undefined; };
   for (const name of Object.keys(before)) if (!api[name]) api[name] = (...args) => (real ? real[name](...args) : before[name](...args));
-  return { api, want };
+  // For whoever imports the same file (scene/deep/deepsky.js, the extra stars): never before it is here, or a miss would be theirs for good.
+  // first(run, again): `run` once it is here. A miss rejects, and calls `again` when it has landed.
+  const first = (run, again) => want().then((made) => {
+    if (made) return run();
+    here.then(again);
+    throw new Error('what it draws with did not load');
+  });
+  return { api, want, first };
 }
 
 /**
@@ -113,11 +123,12 @@ export function createLateStars3d(scene, { load = bring(['stars3d.js', 'pickinde
     }, later);
   late.api.group = group;
   late.api.warm = late.want;
+  late.api.first = late.first;
   return late.api;
 }
 
 /** The Milky Way's model (scene/galaxy.js), which is drawn on a rung of the ladder and fetched for one. */
-export function createLateGalaxy(scene, { load = bring(['galaxy.js', 'spread.js'], () => import('./galaxy.js')), later } = {}) {
+export function createLateGalaxy(scene, { load = bring(['galaxy.js', 'spread.js', 'clusters.js'], () => import('./galaxy.js')), later } = {}) {
   const nothing = () => null;
   const late = createLate(() => load().then((m) => m.createGalaxy(scene)),
     ['setExposure', 'setVisible', 'setOpacity', 'setAndromedaShare'], {
@@ -134,6 +145,7 @@ export function createLateGalaxy(scene, { load = bring(['galaxy.js', 'spread.js'
       mode: () => 'hidden',
     }, later);
   late.api.warm = late.want;
+  late.api.first = late.first;
   return late.api;
 }
 
@@ -153,6 +165,7 @@ export function createLateDsoGlow(scene, { load = bring(['dsoglow.js', 'clusters
       dispose: () => {},
     }, later);
   late.api.warm = late.want;
+  late.api.first = late.first;
   return late.api;
 }
 

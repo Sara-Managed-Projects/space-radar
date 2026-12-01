@@ -352,8 +352,7 @@ export async function boot({ setStatus } = {}) {
   // AT-HYG's stars by octree node round the camera (scene/stars3dtiles.js, forge #140). They are drawn on a rung alone,
   // so the module comes with the first one, or with What to show, which hands over the line it writes its own under (ctx.tierNoteEl).
   let tiers = null;
-  const wantTiers = () => tiers || (tiers = import('./scene/stars3dtiles.js').then((m) => { ctx.starTiers = m.attachStarTiers(ctx); }).catch((e) => { console.warn('stars3d tiers', e); tiers = null; })); // b200-f10-stars3d: the octree's stars
-  ctx.wantTiers = wantTiers;
+  const wantTiers = () => tiers || (tiers = stars3d.first(() => import('./scene/stars3dtiles.js'), () => wantTiers()).then((m) => { ctx.starTiers = m.attachStarTiers(ctx); }).catch((e) => { console.warn('stars3d tiers', e); tiers = null; })); // b200-f10-stars3d: the octree's stars
   window.addEventListener('sr:stage', () => { if (isLadderStage(stage.worldId)) wantTiers(); });
   let tierNoteEl = null;
   Object.defineProperty(ctx, 'tierNoteEl', { get: () => tierNoteEl, set(node) { tierNoteEl = node; if (node) wantTiers(); } });
@@ -400,7 +399,8 @@ export async function boot({ setStatus } = {}) {
   // holders and heroes. Fetched the first time a rung of the ladder is entered (sr:stage below), never
   // at boot; ticked once a frame beside the nebulae. `?deepdebug=1` is for tools, not a visitor's key.
   let deepImport = null;
-  ctx.wantDeep = () => deepImport || (deepImport = import('./scene/deep/deepsky.js').then((m) => {
+  const onRung = () => { if (isLadderStage(stage.worldId)) ctx.wantDeep(); }; // the glows or the Milky Way were refused, and are here now (scene/late.js)
+  ctx.wantDeep = () => deepImport || (deepImport = dsoGlow.first(() => galaxy.first(() => import('./scene/deep/deepsky.js'), onRung), onRung).then((m) => {
     const reduced = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     ctx.deep = m.createDeepSky(THREE, {
       scene, records: () => ctx.recordsFor('deep-sky') || [], recordById: (id) => ctx.recordById(id),
@@ -507,7 +507,7 @@ export async function boot({ setStatus } = {}) {
   let unplacedImport = null;
   let unplacedK = 0;
   let unplacedOn = true;
-  const wantUnplaced = () => unplacedImport || (unplacedImport = import('./scene/unplaced.js')
+  const wantUnplaced = () => unplacedImport || (unplacedImport = stars3d.first(() => import('./scene/unplaced.js'), () => { if (unplacedK > 0) wantUnplaced(); })
     .then((m) => {
       ctx.unplaced = m.createUnplaced(scene);
       ctx.unplaced.setMagLimit(exposure.look().starLimit);
@@ -515,7 +515,7 @@ export async function boot({ setStatus } = {}) {
       ctx.unplaced.setOpacity(unplacedK);
       return ctx.unplaced;
     })
-    .catch((e) => { console.warn('the stars with no distance did not load', e); return null; }));
+    .catch((e) => { console.warn('the stars with no distance did not load', e); unplacedImport = null; return null; }));
   ctx.wantUnplaced = wantUnplaced;
   const unplacedOpacity = (k) => { unplacedK = k; if (ctx.unplaced) ctx.unplaced.setOpacity(k); else if (k > 0) wantUnplaced(); };
   // 0079 r15-a45: end
