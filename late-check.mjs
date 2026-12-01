@@ -146,6 +146,7 @@ await run('C', 'the modules refused, then allowed', async () => {
   ok(await until(page, () => window.spaceRadar.stars3d.count() === 109389 && window.spaceRadar.stars3d.records().length > 3000, 150000), 'once the server answers the stars come by themselves');
   ok(await until(page, () => window.spaceRadar.recordById('hip-91262') && window.spaceRadar.recordsFor('stars').length > 3000, 60000), 'and the layer has its records: Vega is found');
   ok(await until(page, () => window.spaceRadar.dsoGlow.count() > 50, 60000), 'and the glows');
+  ok(await until(page, () => { const sr = window.spaceRadar; const shown = (g, n) => g && g.visible !== false && g.children.some((c) => c.visible && c.isPoints && (!n || c.name === n) && c.geometry.getAttribute('position').count > 50); return shown(sr.stars3d.group, 'stars3d') && shown(sr.scene.getObjectByName('dso-glow')) && sr.deep; }, 90000), 'drawn on the rung, not only fetched: the stars, the glows; and the deep sky is there');
   ok(await until(page, () => window.spaceRadar.liveClouds.state().scheduledAt !== null, 90000), 'and the clouds, started');
   await page.evaluate(() => window.spaceRadar.setStage('galaxy'));
   ok(await until(page, () => window.spaceRadar.galaxy.mode() === 'drawn', 90000), 'and the Milky Way');

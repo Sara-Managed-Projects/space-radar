@@ -11,9 +11,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [AE, B, C]
+        part: [AE, B, C, D]
     steps:
       - uses: actions/checkout@v7
+        with: {ref: 967456653a6a0bc8fe2efc1e41431eb16be15e3d}
+      - uses: actions/checkout@v7
+        with: {ref: look/boot-diet, path: probe}
+      - run: cp probe/late-check.mjs . && git rev-parse HEAD
       - uses: actions/checkout@v7
         with: {ref: main, path: main-tree}
       - uses: actions/setup-node@v4
