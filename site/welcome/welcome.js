@@ -30,7 +30,10 @@ export function film(sec, { reduced }) {
   // the film is asked for at the first scroll: a visitor who only looks at the top never pays for it
   if (scrollY > 0) pull(); else addEventListener('scroll', pull, { once: true, passive: true });
 }
+/** A picture that did not come is taken away, so the words stand on the drawn sky. */
+export const drop = (img) => { const p = img.closest('picture'); (p || img).hidden = true; };
 export function boot() {
+  document.querySelectorAll('img').forEach((im) => { im.addEventListener('error', () => drop(im)); if (im.complete && !im.naturalWidth && im.src) drop(im); });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; document.documentElement.classList.remove('nojs');
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 }); document.querySelectorAll('.rise:not([data-from])').forEach((el) => io.observe(el));
   const top = document.querySelector('.top'); if (top) { const back = () => top.classList.toggle('on', scrollY > 40); addEventListener('scroll', back, { passive: true }); back(); }
