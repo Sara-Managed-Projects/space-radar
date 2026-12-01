@@ -10,3 +10,4 @@
 .tool .tool__t tbody td:nth-child(2){font-size:1.25rem;font-weight:600;color:var(--tx)}
 .tool .cta .btn{white-space:normal;max-width:100%;text-align:center}
 @media(max-width:760px){.tool .tool__t :is(th,td){padding-inline:8px}.tool .tool__t thead th{letter-spacing:.02em;hyphens:auto}}
+.tool .tool__t tbody td{vertical-align:middle}[dir=rtl] [data-tool="age-on-other-planets"] td:nth-child(3){direction:rtl}
