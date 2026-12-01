@@ -6027,7 +6027,7 @@ COPY.truth.exoPacked = "nuestra copia comprimida del {date}"; // forge #88: whic
 COPY.truth.exoLive = "la lista del Archivo, leída el {date}";
 // The deep-sky catalogue's type phrases (data/dso.json `typeText`), lowercased, in this language: the card's lead and its
 // "What it is" row read them through RULES.typeWords; a phrase not here stays English, which is data.
-const S1_TYPES = {"pre-planetary nebula": "nebulosa preplanetaria", "two-lobed nebula of dust and gas": "nebulosa bilobulada de polvo y gas", "globular cluster": "cúmulo globular", "open cluster": "cúmulo abierto", "dwarf spheroidal galaxy": "galaxia esferoidal enana", "ring galaxy": "galaxia anular", "spiral galaxy": "galaxia espiral", "emission nebula": "nebulosa de emisión", "planetary nebula": "nebulosa planetaria", "dwarf irregular galaxy": "galaxia irregular enana", "barred spiral galaxy": "galaxia espiral barrada", "elliptical galaxy": "galaxia elíptica", "lenticular galaxy": "galaxia lenticular", "h ii region nebula with cluster": "región H II con cúmulo", "dwarf elliptical galaxy": "galaxia elíptica enana", "h ii region nebula": "región H II", "barred irregular galaxy": "galaxia irregular barrada", "ultra-faint dwarf galaxy": "galaxia enana ultradébil", "dark nebula": "nebulosa oscura", "young open cluster in an emission nebula": "cúmulo abierto joven dentro de una nebulosa de emisión", "supernova remnant": "remanente de supernova", "pulsar wind nebula": "nebulosa de viento de púlsar", "nebula with cluster": "nebulosa con cúmulo", "milky way star cloud": "nube estelar de la Vía Láctea", "optical double": "doble óptica", "asterism": "asterismo", "diffuse nebula": "nebulosa difusa", "starburst galaxy": "galaxia con brote estelar", "dwarf irregular starburst galaxy": "galaxia irregular enana con brote estelar", "transition dwarf galaxy, part irregular, part spheroidal": "galaxia enana de transición, en parte irregular, en parte esferoidal", "barred irregular galaxy, seen edge-on": "galaxia irregular barrada, vista de canto", "ultra-faint dwarf galaxy, or perhaps a star cluster": "galaxia enana ultradébil, o quizá un cúmulo estelar", "transition dwarf galaxy, part spheroidal, part irregular": "galaxia enana de transición, en parte esferoidal, en parte irregular", "spiral galaxy, seen nearly edge-on and bursting with new stars": "galaxia espiral, vista casi de canto y llena de estrellas nuevas", "peculiar galaxy with a giant black hole firing radio jets": "galaxia peculiar con un agujero negro gigante que lanza chorros de radio", "pair of open clusters": "par de cúmulos abiertos", "spiral galaxy seen exactly edge-on": "galaxia espiral vista exactamente de canto", "reflection nebula": "nebulosa de reflexión", "reflection and emission nebula": "nebulosa de reflexión y de emisión", "spiral galaxy seen edge-on": "galaxia espiral vista de canto", "barred spiral galaxy seen edge-on": "galaxia espiral barrada vista de canto", "spiral galaxy seen face-on": "galaxia espiral vista de frente", "barred spiral galaxy seen nearly edge-on": "galaxia espiral barrada vista casi de canto", "pair of colliding galaxies": "par de galaxias en colisión", "cavity in the interstellar medium": "cavidad en el medio interestelar", "light echo round an erupted star": "eco de luz alrededor de una estrella en erupción"};
+const S1_TYPES = {"pre-planetary nebula": "nebulosa preplanetaria", "two-lobed nebula of dust and gas": "nebulosa bilobulada de polvo y gas", "globular cluster": "cúmulo globular", "open cluster": "cúmulo abierto", "dwarf spheroidal galaxy": "galaxia esferoidal enana", "wave of gas clouds in the Milky Way": "onda de nubes de gas en la Vía Láctea", "ring galaxy": "galaxia anular", "spiral galaxy": "galaxia espiral", "emission nebula": "nebulosa de emisión", "planetary nebula": "nebulosa planetaria", "dwarf irregular galaxy": "galaxia irregular enana", "barred spiral galaxy": "galaxia espiral barrada", "elliptical galaxy": "galaxia elíptica", "lenticular galaxy": "galaxia lenticular", "h ii region nebula with cluster": "región H II con cúmulo", "dwarf elliptical galaxy": "galaxia elíptica enana", "h ii region nebula": "región H II", "barred irregular galaxy": "galaxia irregular barrada", "ultra-faint dwarf galaxy": "galaxia enana ultradébil", "dark nebula": "nebulosa oscura", "young open cluster in an emission nebula": "cúmulo abierto joven dentro de una nebulosa de emisión", "supernova remnant": "remanente de supernova", "pulsar wind nebula": "nebulosa de viento de púlsar", "nebula with cluster": "nebulosa con cúmulo", "milky way star cloud": "nube estelar de la Vía Láctea", "optical double": "doble óptica", "asterism": "asterismo", "diffuse nebula": "nebulosa difusa", "starburst galaxy": "galaxia con brote estelar", "dwarf irregular starburst galaxy": "galaxia irregular enana con brote estelar", "transition dwarf galaxy, part irregular, part spheroidal": "galaxia enana de transición, en parte irregular, en parte esferoidal", "barred irregular galaxy, seen edge-on": "galaxia irregular barrada, vista de canto", "ultra-faint dwarf galaxy, or perhaps a star cluster": "galaxia enana ultradébil, o quizá un cúmulo estelar", "transition dwarf galaxy, part spheroidal, part irregular": "galaxia enana de transición, en parte esferoidal, en parte irregular", "spiral galaxy, seen nearly edge-on and bursting with new stars": "galaxia espiral, vista casi de canto y llena de estrellas nuevas", "peculiar galaxy with a giant black hole firing radio jets": "galaxia peculiar con un agujero negro gigante que lanza chorros de radio", "pair of open clusters": "par de cúmulos abiertos", "spiral galaxy seen exactly edge-on": "galaxia espiral vista exactamente de canto", "reflection nebula": "nebulosa de reflexión", "reflection and emission nebula": "nebulosa de reflexión y de emisión", "spiral galaxy seen edge-on": "galaxia espiral vista de canto", "barred spiral galaxy seen edge-on": "galaxia espiral barrada vista de canto", "spiral galaxy seen face-on": "galaxia espiral vista de frente", "barred spiral galaxy seen nearly edge-on": "galaxia espiral barrada vista casi de canto", "pair of colliding galaxies": "par de galaxias en colisión", "cavity in the interstellar medium": "cavidad en el medio interestelar", "light echo round an erupted star": "eco de luz alrededor de una estrella en erupción"};
 const S1_PLACES = [[" in the large magellanic cloud", " en la Gran Nube de Magallanes"], [" in the small magellanic cloud", " en la Pequeña Nube de Magallanes"], [" in the milky way", " en la Vía Láctea"], [" in the local group", " en el Grupo Local"]];
 RULES.typeWords = (text) => {
   let base = String(text || '').trim();
@@ -7816,7 +7816,10 @@ Object.assign(COPY, {
       "cartwheel": "Dibujada a partir de una fotografía real: su luz, sus colores y sus lugares en el cielo son los de la foto. Su profundidad es un modelo de Space Radar. Aún no revisado por un astrónomo.",
       "hoag": "Dibujada a partir de una fotografía real: su luz, sus colores y sus lugares en el cielo son los de la foto. Su profundidad es un modelo de Space Radar. Aún no revisado por un astrónomo.",
       "ngc4565": "Dibujada a partir de una fotografía real: su luz, sus colores y sus lugares en el cielo son los de la foto. Su profundidad es un modelo de Space Radar. Aún no revisado por un astrónomo.",
-      "bullet-cluster": "Dibujada a partir de una fotografía real: su luz, sus colores y sus lugares en el cielo son los de la foto. Su profundidad es un modelo de Space Radar. Aún no revisado por un astrónomo."
+      "bullet-cluster": "Dibujada a partir de una fotografía real: su luz, sus colores y sus lugares en el cielo son los de la foto. Su profundidad es un modelo de Space Radar. Aún no revisado por un astrónomo.",
+      "m82": "Dibujada a partir de dos fotografías reales, del Hubble y del Webb. Fuera de la vista desde la Tierra, el disco y la profundidad del viento son un modelo de Space Radar. Aún no revisado por un astrónomo.",
+      "el-gordo": "Dibujado a partir de la foto del Webb de sus galaxias y de la imagen de rayos X del Chandra de su gas. Su profundidad es un modelo de Space Radar. Aún no revisado por un astrónomo.",
+      "radcliffe-wave": "Dibujada a partir de lugares medidos de nubes y cúmulos jóvenes. El gas entre ellos y los colores son una ilustración de Space Radar. Aún no revisado por un astrónomo."
     },
     "rows": {
       "dso-cartwheel-galaxy": [
@@ -7893,6 +7896,76 @@ Object.assign(COPY, {
         [
           "La fotografía",
           "NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner · CC BY 4.0; NASA/CXC/CfA/M. Markevitch et al."
+        ],
+        [
+          "Revisión",
+          "Este dibujo aún no ha sido revisado por un astrónomo."
+        ]
+      ],
+      "dso-m82": [
+        [
+          "La luz",
+          "Medido: en la línea de visión desde la Tierra, el lugar, el color y el brillo de cada punto son los de las fotos, sin las estrellas brillantes."
+        ],
+        [
+          "El viento",
+          "Gas y polvo expulsados del núcleo. La luz del hidrógeno vista por el Hubble y el brillo infrarrojo del polvo visto por el Webb, dibujados juntos en rojo: un color falso."
+        ],
+        [
+          "La profundidad",
+          "Modelada. Los hilos del viento están sobre un doble cono hueco y, fuera de la vista desde la Tierra, el disco es un modelo con la inclinación, la barra y los brazos publicados. Sus bandas de polvo y sus nudos son nuestros, según la imagen del Hubble."
+        ],
+        [
+          "La fotografía",
+          "NASA, ESA and The Hubble Heritage Team (STScI/AURA) · public domain; NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester), A. Pagan (STScI) · CC BY 4.0"
+        ],
+        [
+          "Revisión",
+          "Este dibujo aún no ha sido revisado por un astrónomo."
+        ]
+      ],
+      "exotic-cl-el-gordo": [
+        [
+          "La luz",
+          "Medido: el lugar, el color y el brillo de las galaxias, de la imagen del Webb, un poco más cálidos. Cuáles pertenecen al cúmulo se juzga por el color y la forma, no por el corrimiento al rojo de cada una."
+        ],
+        [
+          "La profundidad",
+          "Modelada: cada galaxia está a una profundidad al azar dentro de su cúmulo, y el gas es tan profundo como ancho."
+        ],
+        [
+          "El gas",
+          "De la imagen de rayos X del Chandra, con forma de cometa. Los rayos X no tienen color para el ojo: el azul es un color falso."
+        ],
+        [
+          "No se dibuja",
+          "Los arcos rojos de la imagen del Webb son galaxias muy lejanas, detrás, deformadas por la gravedad del cúmulo. Se omiten, igual que las estrellas y galaxias de delante. Tampoco se dibuja la materia oscura: no da luz."
+        ],
+        [
+          "La fotografía",
+          "NASA, ESA, CSA, J. Diego, B. Frye, P. Kamieneski, T. Carleton, R. Windhorst, A. Pagan, J. Summers, J. D’Silva, A. Koekemoer, A. Robotham · CC BY 4.0; NASA/CXC/Rutgers/J. Hughes et al."
+        ],
+        [
+          "Revisión",
+          "Este dibujo aún no ha sido revisado por un astrónomo."
+        ]
+      ],
+      "dso-radcliffe-wave": [
+        [
+          "Medido",
+          "128 líneas de visión hacia nubes, 54 hacia el gas tenue entre ellas y 89 cúmulos jóvenes, cada uno a la distancia que dan sus estrellas (Zucker y otros 2020; Alves y otros 2020; Konietzka y otros 2024)."
+        ],
+        [
+          "Modelado",
+          "La curva que sigue el gas es el mejor ajuste publicado: unos 9 000 años luz de largo, subiendo y bajando unos 500 años luz a través del plano de la Vía Láctea."
+        ],
+        [
+          "Ilustración",
+          "Cada hilo de gas a lo largo de esa curva, su grosor aparente y los colores: cálido para las nubes, azul para el gas tenue. No es una fotografía, y el ojo apenas vería nada."
+        ],
+        [
+          "A su lado",
+          "El polvo alrededor del Sol viene de otro mapa de las mismas nubes (Edenhofer y otros 2024), en los mismos ejes."
         ],
         [
           "Revisión",

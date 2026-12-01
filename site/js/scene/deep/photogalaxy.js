@@ -1,4 +1,4 @@
-// scene/deep/photogalaxy.js -- the Cartwheel, Hoag's Object, the Needle and the Bullet Cluster, each a cloud
+// scene/deep/photogalaxy.js -- the Cartwheel, Hoag's Object, the Needle, the Bullet Cluster, M82 and El Gordo, each a cloud
 // of soft points read off its photograph (scripts/build_deep_photogalaxy.py -> data/deep/pn-<id>.bin). Fetched when one is near.
 //   createHero(THREE, env) -> what scene/deep/helix.js says a hero answers
 //   facing(x, y, z, look) is pure, for tests/test_photogalaxy.mjs; the file is scene/deep/kinematicpn.js's (readPoints, setOf)
@@ -11,13 +11,18 @@ import { placeSky } from './skyplace.js';
 import { pointsMesh, cameraIn } from './softpoints.js';
 import { readPoints, setOf, lookFor } from './kinematicpn.js';
 import '../../copy/en.deepgalaxies.js';
+import { createVolume, softOf } from './deepvolume.js';
 
 export const UNDER_MEASURED = { shells: 'same', colour: 'hidden' };
 export const COPY_KEY = 'deepPhotoGalaxies';
 // How much wider a point's footprint grows square to our line of sight, and the light the object then keeps: a disc we see edge on
 // spreads its light over a far larger face, so it is given more; one we see from above piles it up edge on, so it is given less, by
 // how far its pole (west, north, toward; the build script's axes) leans from the camera.
-export const LOOK = { cartwheel: { fat: 1.2, light: 0.7, pole: [-0.357, 0.55, -0.755] }, hoag: { fat: 1.2, light: 1, pole: [-0.226, -0.211, -0.951] }, ngc4565: { fat: 2.8, light: 2.2 }, 'bullet-cluster': { fat: 1, light: 1 } };
+export const LOOK = { cartwheel: { fat: 1.2, light: 0.7, pole: [-0.357, 0.55, -0.755] }, hoag: { fat: 1.2, light: 1, pole: [-0.226, -0.211, -0.951] }, ngc4565: { fat: 2.8, light: 2.2 }, 'bullet-cluster': { fat: 1, light: 1 },
+  // M82 (scripts/build_deep_photo_c.py): off our line its disc is a volume (deepvolume.js), its wind stays points, no smaller than `soft` arcsec
+  m82: { fat: 0, light: 1.5, soft: 11, volume: 'disc' },
+  // El Gordo: the gas is a volume from every side, the galaxies points
+  'el-gordo': { fat: 0, light: 1, soft: 3, volume: 'gas' } };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const urlOf = (id) => new URL(`../../../data/deep/pn-${id}.bin`, import.meta.url);
 
@@ -41,13 +46,18 @@ export function createHero(THREE, env = {}) {
   const cam = new THREE.Vector3(), inv = new THREE.Matrix4(), one = new THREE.Matrix4();
   let pts = null, gone = false, level = 0, share = 0, basisFor = null, failed = null;
   // Every point on every machine: half of them, each twice the area, shades as many pixels and leaves gaps between.
+  const arcsec = (profile.frame.distance_ly / profile.frame.units_ly) * Math.PI / 648000;
+  const vol = look.volume ? createVolume(THREE, look.volume, id, arcsec) : null;
   const build = (buffer) => {
     if (gone) return;
-    pts = pointsMesh(THREE, setOf(readPoints(buffer), profile.frame.distance_ly / profile.frame.units_ly), { name: id, minPx: 1.5 });
+    const set = setOf(readPoints(buffer), profile.frame.distance_ly / profile.frame.units_ly);
+    if (look.soft) set.soft = softOf(set, look.volume);
+    pts = pointsMesh(THREE, set, { name: id, minPx: 1.5 });
     sky.add(pts.mesh);
   };
   if (env.points) build(env.points);
   else fetch(urlOf(id)).then((r) => { if (!r.ok) throw new Error(`pn-${id}: ${r.status}`); return r.arrayBuffer(); }).then(build).catch((e) => { failed = e; });
+  if (vol) sky.add(vol.mesh);
   // The drawn height, which the quality governor lowers: the least footprint is counted in drawn pixels.
   const viewH = (r) => (r && r.domElement && r.domElement.height) || (globalThis.innerHeight || 800) * Math.min(2, globalThis.devicePixelRatio || 1);
   return {
@@ -65,10 +75,16 @@ export function createHero(THREE, env = {}) {
       u.uGain.value = clamp(Number.isFinite(info.gain) ? info.gain : 1, 0.6, 1) * t.light;
       u.uViewH.value = viewH(info.renderer);
       u.uMono.value = info.measured ? 1 : lookFor(info.look).mono;
+      if (look.soft) {
+        const l = cam.length() || 1, off = Math.sqrt(Math.max(0, 1 - (cam.z / l) ** 2)), turn = clamp((off - 0.03) / 0.19, 0, 1);
+        u.uSoft.value = look.soft * arcsec * Math.min(1, 4 * off);
+        u.uTurn.value = look.volume === 'disc' ? turn : 0;
+        vol.frame({ cam, share: share * (look.volume === 'disc' ? turn : 1), gain: u.uGain.value, mono: u.uMono.value, tier: info.tier, rPx: info.rPx });
+      }
       pts.mesh.visible = share > 0.002;
     },
     ready: () => !!pts || !!failed,
-    stats: () => ({ level, share, meshes: pts ? 1 : 0, textures: 0, points: pts ? pts.count : 0, bytes: pts ? pts.bytes : 0 }),
-    dispose() { gone = true; if (pts) { pts.geometry.dispose(); pts.material.dispose(); } if (group.parent) group.parent.remove(group); },
+    stats: () => ({ level, share, meshes: (pts ? 1 : 0) + (vol && vol.mesh.visible ? 1 : 0), textures: vol ? 1 : 0, points: pts ? pts.count : 0, bytes: pts ? pts.bytes : 0 }),
+    dispose() { gone = true; if (pts) { pts.geometry.dispose(); pts.material.dispose(); } if (vol) vol.dispose(); if (group.parent) group.parent.remove(group); },
   };
 }

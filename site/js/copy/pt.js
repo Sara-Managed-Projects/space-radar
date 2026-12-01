@@ -77,7 +77,7 @@ const TYPES = {
   'h ii region nebula': 'região H II',
   'milky way star cloud': 'nuvem estelar da Via Láctea',
   'planetary nebula': 'nebulosa planetária',
-  'ring galaxy': 'galáxia em anel', 'spiral galaxy': 'galáxia espiral',
+  'wave of gas clouds in the Milky Way': 'onda de nuvens de gás na Via Láctea', 'ring galaxy': 'galáxia em anel', 'spiral galaxy': 'galáxia espiral',
   'dwarf elliptical galaxy': 'galáxia elíptica anã',
   'optical double': 'dupla óptica',
   'elliptical galaxy': 'galáxia elíptica',
@@ -8030,7 +8030,10 @@ Object.assign(COPY, {
       "cartwheel": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
       "hoag": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
       "ngc4565": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
-      "bullet-cluster": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo."
+      "bullet-cluster": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
+      "m82": "Desenhada a partir de duas fotografias reais, do Hubble e do Webb. Fora da vista da Terra, o disco e a profundidade do vento são um modelo do Space Radar. Ainda não revisado por um astrônomo.",
+      "el-gordo": "Desenhado a partir da foto do Webb das suas galáxias e da imagem de raios X do Chandra do seu gás. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
+      "radcliffe-wave": "Desenhada a partir de lugares medidos de nuvens e aglomerados jovens. O gás entre eles e as cores são uma ilustração do Space Radar. Ainda não revisado por um astrônomo."
     },
     "rows": {
       "dso-cartwheel-galaxy": [
@@ -8107,6 +8110,76 @@ Object.assign(COPY, {
         [
           "A fotografia",
           "NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner · CC BY 4.0; NASA/CXC/CfA/M. Markevitch et al."
+        ],
+        [
+          "Revisão",
+          "Este desenho ainda não foi revisado por um astrônomo."
+        ]
+      ],
+      "dso-m82": [
+        [
+          "A luz",
+          "Medida: na linha de visão da Terra, o lugar, a cor e o brilho de cada ponto são os das fotos, sem as estrelas brilhantes."
+        ],
+        [
+          "O vento",
+          "Gás e poeira soprados para fora do núcleo. A luz do hidrogênio vista pelo Hubble e o brilho infravermelho da poeira visto pelo Webb, desenhados juntos em vermelho: uma cor falsa."
+        ],
+        [
+          "A profundidade",
+          "Modelada. Os fios do vento estão sobre um cone duplo e oco e, fora da vista da Terra, o disco é um modelo com a inclinação, a barra e os braços publicados. As faixas de poeira e os nós são nossos, segundo a imagem do Hubble."
+        ],
+        [
+          "A fotografia",
+          "NASA, ESA and The Hubble Heritage Team (STScI/AURA) · public domain; NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester), A. Pagan (STScI) · CC BY 4.0"
+        ],
+        [
+          "Revisão",
+          "Este desenho ainda não foi revisado por um astrônomo."
+        ]
+      ],
+      "exotic-cl-el-gordo": [
+        [
+          "A luz",
+          "Medida: o lugar, a cor e o brilho das galáxias, da imagem do Webb, um pouco mais quentes. Quais pertencem ao aglomerado é julgado pela cor e pela forma, não pelo desvio para o vermelho de cada uma."
+        ],
+        [
+          "A profundidade",
+          "Modelada: cada galáxia está a uma profundidade sorteada dentro do seu aglomerado, e o gás é tão profundo quanto largo."
+        ],
+        [
+          "O gás",
+          "Da imagem de raios X do Chandra, com forma de cometa. Os raios X não têm cor para o olho: o azul é uma cor falsa."
+        ],
+        [
+          "Não desenhados",
+          "Os arcos vermelhos da imagem do Webb são galáxias muito distantes, atrás, deformadas pela gravidade do aglomerado. Ficam de fora, assim como as estrelas e galáxias da frente. A matéria escura também não é desenhada: não emite luz."
+        ],
+        [
+          "A fotografia",
+          "NASA, ESA, CSA, J. Diego, B. Frye, P. Kamieneski, T. Carleton, R. Windhorst, A. Pagan, J. Summers, J. D’Silva, A. Koekemoer, A. Robotham · CC BY 4.0; NASA/CXC/Rutgers/J. Hughes et al."
+        ],
+        [
+          "Revisão",
+          "Este desenho ainda não foi revisado por um astrônomo."
+        ]
+      ],
+      "dso-radcliffe-wave": [
+        [
+          "Medido",
+          "128 linhas de visão para nuvens, 54 para o gás tênue entre elas e 89 aglomerados jovens, cada um à distância que suas estrelas dão (Zucker e outros 2020; Alves e outros 2020; Konietzka e outros 2024)."
+        ],
+        [
+          "Modelado",
+          "A curva que o gás segue é o melhor ajuste publicado: cerca de 9 000 anos-luz de comprimento, subindo e descendo uns 500 anos-luz através do plano da Via Láctea."
+        ],
+        [
+          "Ilustração",
+          "Cada fio de gás ao longo dessa curva, sua espessura aparente e as cores: quentes para as nuvens, azul para o gás tênue. Não é uma fotografia, e o olho quase nada veria."
+        ],
+        [
+          "Ao lado",
+          "A poeira ao redor do Sol vem de outro mapa das mesmas nuvens (Edenhofer e outros 2024), nos mesmos eixos."
         ],
         [
           "Revisão",

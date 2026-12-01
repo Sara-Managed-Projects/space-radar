@@ -13,12 +13,14 @@
 export const SOFT_VERT = /* glsl */ `
 attribute vec3 iPos;
 attribute vec3 iVel;
-attribute vec4 iLook;     // x: size, ly; y: the flow's speed (of light's); z: brightness; w: unused
+attribute vec4 iLook;     // x: size, ly; y: the flow's speed (of light's); z: brightness; w: how far uSoft and uTurn take it (0: not at all)
 attribute vec3 iCol;
 uniform vec3 uCam;
 uniform float uViewH;
 uniform float uMinPx;
 uniform float uFat;      // a wider footprint, the same light (1: as given)
+uniform float uSoft;     // a least footprint, ly, the same light (0: none)
+uniform float uTurn;     // 1: the points with w 1 are gone (a volume stands in for them)
 uniform float uIndex;     // 1 + the photon index
 uniform float uMono;      // 1: every colour to its own grey (the Measured look, where the colours are illustrative)
 varying vec2 vQ;
@@ -28,14 +30,15 @@ void main() {
   float unit = length( ( modelViewMatrix * vec4( 1.0, 0.0, 0.0, 0.0 ) ).xyz );
   float pxPerRad = projectionMatrix[ 1 ][ 1 ] * uViewH * 0.5;
   float dist = max( length( mv.xyz ), 1e-20 );
-  float px = iLook.x * uFat * unit * pxPerRad / dist;
+  float wide = max( iLook.x * uFat, uSoft * iLook.w );
+  float px = wide * unit * pxPerRad / dist;
   float usePx = max( px, uMinPx );
   float kept = clamp( ( px * px ) / ( uMinPx * uMinPx ), 0.0, 1.0 );
   mv.xy += position.xy * usePx * dist / pxPerRad;
   gl_Position = projectionMatrix * mv;
   float dop = 1.0;
   if ( iLook.y > 0.0 ) dop = pow( max( 1.0 - dot( normalize( uCam - iPos ), iVel ) * iLook.y, 0.05 ), -uIndex );
-  vCol = mix( iCol, vec3( dot( iCol, vec3( 0.3333 ) ) * 1.15 ), uMono ) * iLook.z * dop * kept / ( uFat * uFat );
+  vCol = mix( iCol, vec3( dot( iCol, vec3( 0.3333 ) ) * 1.15 ), uMono ) * iLook.z * dop * kept * ( iLook.x * iLook.x ) / max( wide * wide, 1e-30 ) * ( 1.0 - uTurn * step( 0.75, iLook.w ) );
   vQ = position.xy;
 }
 `;
@@ -71,7 +74,7 @@ export function pointsMesh(THREE, set, { name = 'points', minPx = 1.6 } = {}) {
   geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]), 3));
   geometry.setIndex([0, 1, 2, 2, 1, 3]);
   const look = new Float32Array(set.count * 4);
-  for (let i = 0; i < set.count; i++) { look[i * 4] = set.size[i]; look[i * 4 + 1] = set.beta[i]; look[i * 4 + 2] = set.amp[i]; }
+  for (let i = 0; i < set.count; i++) { look[i * 4] = set.size[i]; look[i * 4 + 1] = set.beta[i]; look[i * 4 + 2] = set.amp[i]; look[i * 4 + 3] = set.soft ? set.soft[i] : 0; }
   geometry.setAttribute('iPos', new THREE.InstancedBufferAttribute(set.pos, 3));
   geometry.setAttribute('iVel', new THREE.InstancedBufferAttribute(set.vel, 3));
   geometry.setAttribute('iLook', new THREE.InstancedBufferAttribute(look, 4));
@@ -80,7 +83,7 @@ export function pointsMesh(THREE, set, { name = 'points', minPx = 1.6 } = {}) {
   const material = new THREE.ShaderMaterial({
     vertexShader: SOFT_VERT, fragmentShader: SOFT_FRAG, side: THREE.DoubleSide,
     transparent: false, depthTest: false, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending,
-    uniforms: { uCam: { value: new THREE.Vector3(0, 0, 50) }, uViewH: { value: 800 }, uMinPx: { value: minPx }, uIndex: { value: 2.5 }, uMono: { value: 0 }, uFat: { value: 1 }, uShare: { value: 0 }, uGain: { value: 1 } },
+    uniforms: { uCam: { value: new THREE.Vector3(0, 0, 50) }, uViewH: { value: 800 }, uMinPx: { value: minPx }, uIndex: { value: 2.5 }, uMono: { value: 0 }, uFat: { value: 1 }, uSoft: { value: 0 }, uTurn: { value: 0 }, uShare: { value: 0 }, uGain: { value: 1 } },
   });
   material.name = `deep-${name}`;
   const mesh = new THREE.Mesh(geometry, material);

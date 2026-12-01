@@ -108,7 +108,7 @@ const TYPES = {
   'globular cluster': 'Kugelsternhaufen',
   'open cluster': 'offener Sternhaufen',
   'dwarf spheroidal galaxy': 'sphäroidale Zwerggalaxie',
-  'ring galaxy': 'Ringgalaxie', 'spiral galaxy': 'Spiralgalaxie',
+  'wave of gas clouds in the Milky Way': 'Welle aus Gaswolken in der Milchstraße', 'ring galaxy': 'Ringgalaxie', 'spiral galaxy': 'Spiralgalaxie',
   'emission nebula': 'Emissionsnebel',
   'planetary nebula': 'planetarischer Nebel',
   'dwarf irregular galaxy': 'irreguläre Zwerggalaxie',
@@ -8041,7 +8041,10 @@ Object.assign(COPY, {
       "cartwheel": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
       "hoag": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
       "ngc4565": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
-      "bullet-cluster": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft."
+      "bullet-cluster": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
+      "m82": "Nach zwei echten Fotos gezeichnet, von Hubble und Webb. Abseits der Sicht von der Erde sind die Scheibe und die Tiefe des Windes ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
+      "el-gordo": "Nach Webbs Foto der Galaxien und Chandras Röntgenbild des Gases gezeichnet. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
+      "radcliffe-wave": "Nach gemessenen Orten von Wolken und jungen Sternhaufen gezeichnet. Das Gas dazwischen und die Farben sind eine Illustration von Space Radar. Noch nicht von einem Astronomen geprüft."
     },
     "rows": {
       "dso-cartwheel-galaxy": [
@@ -8118,6 +8121,76 @@ Object.assign(COPY, {
         [
           "Das Foto",
           "NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner · CC BY 4.0; NASA/CXC/CfA/M. Markevitch et al."
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ],
+      "dso-m82": [
+        [
+          "Das Licht",
+          "Gemessen: Auf der Sichtlinie von der Erde stammen Ort, Farbe und Helligkeit jedes Punktes von den Fotos, ohne die hellen Sterne."
+        ],
+        [
+          "Der Wind",
+          "Gas und Staub, aus dem Kern geblasen. Hubbles Wasserstofflicht und Webbs Infrarotleuchten des Staubs, zusammen in Rot gezeichnet: eine Falschfarbe."
+        ],
+        [
+          "Die Tiefe",
+          "Modelliert. Die Fäden des Windes liegen auf einem hohlen Doppelkegel, und abseits der Sicht von der Erde ist die Scheibe ein Modell mit veröffentlichter Neigung, Balken und Armen. Staubbänder und Knoten sind von uns, nach Hubbles Bild."
+        ],
+        [
+          "Das Foto",
+          "NASA, ESA and The Hubble Heritage Team (STScI/AURA) · public domain; NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester), A. Pagan (STScI) · CC BY 4.0"
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ],
+      "exotic-cl-el-gordo": [
+        [
+          "Das Licht",
+          "Gemessen: Ort, Farbe und Helligkeit der Galaxien, aus Webbs Bild, etwas wärmer gemacht. Welche zum Haufen gehören, wurde nach Farbe und Form beurteilt, nicht nach einzelnen Rotverschiebungen."
+        ],
+        [
+          "Die Tiefe",
+          "Modelliert: Jede Galaxie steht in einer zufällig gewählten Tiefe in ihrem Haufen, und das Gas ist so tief wie breit."
+        ],
+        [
+          "Das Gas",
+          "Aus Chandras Röntgenbild, geformt wie ein Komet. Röntgenlicht hat für das Auge keine Farbe: Das Blau ist eine Falschfarbe."
+        ],
+        [
+          "Nicht gezeichnet",
+          "Die roten Bögen in Webbs Bild sind weit entfernte Galaxien dahinter, verzerrt von der Schwerkraft des Haufens. Sie fehlen hier, ebenso die Sterne und Galaxien davor. Auch die Dunkle Materie ist nicht gezeichnet: Sie leuchtet nicht."
+        ],
+        [
+          "Das Foto",
+          "NASA, ESA, CSA, J. Diego, B. Frye, P. Kamieneski, T. Carleton, R. Windhorst, A. Pagan, J. Summers, J. D’Silva, A. Koekemoer, A. Robotham · CC BY 4.0; NASA/CXC/Rutgers/J. Hughes et al."
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ],
+      "dso-radcliffe-wave": [
+        [
+          "Gemessen",
+          "128 Sichtlinien zu Wolken, 54 zum dünnen Gas dazwischen und 89 junge Sternhaufen, jeweils in der Entfernung, die ihre Sterne ergeben (Zucker u. a. 2020; Alves u. a. 2020; Konietzka u. a. 2024)."
+        ],
+        [
+          "Modelliert",
+          "Die Kurve, der das Gas folgt, ist die veröffentlichte beste Anpassung: etwa 9 000 Lichtjahre lang, rund 500 Lichtjahre über und unter der Ebene der Milchstraße."
+        ],
+        [
+          "Illustration",
+          "Jeder Gasfaden entlang der Kurve, wie dick er wirkt, und die Farben: warm für die Wolken, blau für dünnes Gas. Es ist kein Foto, und das Auge sähe fast nichts davon."
+        ],
+        [
+          "Daneben",
+          "Der Staub um die Sonne stammt aus einer anderen Karte derselben Wolken (Edenhofer u. a. 2024), auf denselben Achsen."
         ],
         [
           "Prüfung",

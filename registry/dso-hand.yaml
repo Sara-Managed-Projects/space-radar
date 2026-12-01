@@ -1194,6 +1194,23 @@ objects:
     source: "O'Neill, Zucker, Goodman & Edenhofer 2024, ApJ 973, 138 (arXiv:2403.04961, abstract read 2026-11-16): the wall at 170 pc on average, 35 pc thick; the dust: Edenhofer et al. 2024, A&A 685, A82 (Zenodo 10.5281/zenodo.8187943, CC BY 4.0); the middle: found from that map's points by tests/test_localbubble_record.mjs"
     why: "A hollow of very thin gas, about 1 100 light-years across, in which the Sun sits: its wall is a shell of dust, mapped from the light of Gaia's stars."
 
+  # THE RADCLIFFE WAVE. Its row stands at the middle of the published best fit's extents (Konietzka et al. 2024, Nature 628, 62;
+  # Harvard Dataverse 10.7910/DVN/F98QHY, CC0): x -995 to 321, y -930 to 1465, z -185 to 62 pc in heliocentric Galactic axes, so
+  # (-337, 267, -61) pc: RA 42.70, Dec +50.42, 434 pc = 1 417 ly. Its ends stand 2.73 kpc = 8 900 ly apart, seen from
+  # here at 2 x atan(4 450 / 1 417) = 144.7 deg = 8 680 arcmin.
+  - id: radcliffe-wave
+    name: Radcliffe Wave
+    designation: the Sun's wave of clouds
+    type: Other
+    what: wave of gas clouds in the Milky Way
+    ra_deg: 42.7026
+    dec_deg: 50.4168
+    dist_kly: 1.417
+    maj_ax_arcmin: 8680
+    con: Perseus
+    source: "Konietzka et al. 2024, Nature 628, 62, the best fit model of the wave (Harvard Dataverse 10.7910/DVN/F98QHY, CC0 1.0, read 2026-12-01); Alves et al. 2020, Nature 578, 237"
+    why: "Clouds where stars are born, strung along 9 000 light-years and rising and dipping through the Milky Way's plane. Orion is one of them."
+
   # V838 MONOCEROTIS AND ITS LIGHT ECHO (internal #428, the review of 2026-11-16, idea 12). The star brightened about ten
   # thousand times in early 2002 and swelled to a cool supergiant (Bond et al. 2003, Nature 422, 405, abstract); its light has been
   # running out through dust it shed in earlier eruptions ever since, and what we see is that light scattered by dust on the

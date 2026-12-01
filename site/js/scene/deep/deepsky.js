@@ -289,9 +289,15 @@ export function createDeepSky(THREE, env = {}) {
     }
     // A hero of a record that is not a deep-sky row (the Bullet Cluster, an exotic): its size is the hero list's (`stub.sizeLy`).
     for (const h of heroes.values()) {
-      const size = h.def.stub && h.def.stub.sizeLy;
-      const r = size && env.recordById ? env.recordById(h.def.record) : null;
+      const size = h.def.stub && h.def.stub.sizeLy, span = h.def.stub && h.def.stub.span;
+      const r = (size || span) && env.recordById ? env.recordById(h.def.record) : null;
       if (!r || !centreOf(r, _v)) continue;
+      if (span) { // one we stand inside of (the Radcliffe Wave): drawn from this far to that far from its middle, light-years, never as a costly one
+        const ly = _v.distanceTo(camera.position) * stage.unitKm / 9460730472580.8, on = ly > span[0] && ly < span[1];
+        px.set(r.id, on ? 200 : 0);
+        levels.set(r.id, on ? 2 : 0);
+        continue;
+      }
       const rp = projRadius((size * 9460730472580.8) / 2 / stage.unitKm, _v.distanceTo(camera.position), fovY, viewH);
       px.set(r.id, rp);
       levels.set(r.id, levelFor(Math.min(rp, 1e6), levels.get(r.id) || 0, 'cluster'));

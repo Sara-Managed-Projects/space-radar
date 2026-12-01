@@ -248,6 +248,11 @@ const DEFERRED = {
   'js/data/hero-hoag.js': 'a hero\'s profile: with the coordinator',
   'js/data/hero-ngc4565.js': 'a hero\'s profile: with the coordinator',
   'js/data/hero-bullet-cluster.js': 'a hero\'s profile: with the coordinator',
+  'js/scene/deep/deepvolume.js': 'M82\'s disc and El Gordo\'s gas: with photogalaxy.js, when one is near',
+  'js/scene/deep/radcliffe.js': 'the Radcliffe Wave: the coordinator fetches it when its record is near',
+  'js/data/hero-m82.js': 'a hero\'s profile: with the coordinator',
+  'js/data/hero-el-gordo.js': 'a hero\'s profile: with the coordinator',
+  'js/data/hero-radcliffe-wave.js': 'a hero\'s profile: with the coordinator',
   'js/copy/en.deepdata.js': 'the words of the objects built from published 3D data: with their modules',
   // the S-stars round Sagittarius A* (internal #419): fetched by scene/portraits.js when the hole's picture is drawn for it
   'js/scene/sstars.js': 'the S-stars on their measured orbits: scene/portraits.js fetches it with the Sagittarius A* picture',

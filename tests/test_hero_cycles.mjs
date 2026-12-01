@@ -56,7 +56,7 @@ const records = parseDso(JSON.parse(readFileSync(join(ROOT, 'site/data/dso.json'
 // a cluster of galaxies is an exotic's record (data/a45.js farRows), not a deep-sky row
 const { exoticRecordsFrom } = await import(join(JS, 'data/layers.js'));
 const { farRows } = await import(join(JS, 'data/a45.js'));
-records.push(...exoticRecordsFrom(farRows(JSON.parse(readFileSync(join(ROOT, 'site/data/a45/beyond.json'), 'utf8')).far)).filter((r) => r.id === 'exotic-cl-bullet-cluster'));
+records.push(...exoticRecordsFrom(farRows(JSON.parse(readFileSync(join(ROOT, 'site/data/a45/beyond.json'), 'utf8')).far)).filter((r) => ['exotic-cl-bullet-cluster', 'exotic-cl-el-gordo'].includes(r.id)));
 const byId = new Map(records.map((r) => [r.id, r]));
 
 // The renderer's books, as three's WebGLGeometries / WebGLMaterials / WebGLTextures keep them.
