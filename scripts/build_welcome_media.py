@@ -26,7 +26,7 @@ def main():
         d, pat, keep = kind.split('=')[0], kind.split('=')[1], int(kind.split('=')[2]); fs = sorted(glob.glob(os.path.join(SRC, pat))); n = min(keep, len(fs)); os.makedirs(os.path.join(OUT, d), exist_ok=True)
         for i in range(n):
             im = Image.open(fs[round(i * (len(fs) - 1) / max(1, n - 1))]).convert('RGB')
-            for pre, w, q in (('l', 2560, 70), ('s', 1080, 72)): im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(os.path.join(OUT, d, f'{pre}{i:03d}.webp'), quality=q, method=4)
+            for pre, w, q in (('l', 1920 if i < 6 else 2560, 56 if i < 6 else 70), ('s', 1080, 72)):  # the opening's six frames are light im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(os.path.join(OUT, d, f'{pre}{i:03d}.webp'), quality=q, method=4)
         b = os.path.join(os.path.dirname(fs[0]), 'beats.json')
         if os.path.exists(b): open(os.path.join(OUT, d, 'beats.json'), 'w').write(open(b).read())
         print(d, n, 'frames')
