@@ -439,7 +439,7 @@ export function exoticRecordsFrom(rows) {
         // file because that is the licence's bargain, and ui/cards.js prints them under it.
         image: x.image || null,
         ...(x.spect ? { spect: x.spect } : {}),
-        ...(x.front ? { front: true } : {}), // it has a hero read off a photograph: the camera arrives from our side (main.js)
+        ...(x.front ? { front: x.front } : {}), // it has a hero read off a photograph: the camera arrives from our side, this many times its usual distance off (main.js)
         ...(x.jmag != null ? { jmag: x.jmag } : {}),
         ...(x.flags ? { flags: x.flags } : {}),
       },

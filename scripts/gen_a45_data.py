@@ -715,7 +715,7 @@ def part_beyond(exo):
                "aliases": pick.get("aliases", []) + [x for x in (name, alt, other) if x and x not in pick.get("aliases", [])],
                "source": f"MCXC meta-catalogue of X-ray clusters (Piffaretti and others 2011, A&A 534, A109), {name}: position, redshift, M500 and R500 through HEASARC, read 2026-10-28" + (f"; page {pick['page']}" if pick.get("page") else "")}
         if pick.get("front"):  # it has a hero read off a photograph: the camera arrives from our side (site/js/main.js), after its place
-            row = {k: v for a in row for k, v in (((a, row[a]), ("front", True)) if a == "decDeg" else ((a, row[a]),))}
+            row = {k: v for a in row for k, v in (((a, row[a]), ("front", pick["front"])) if a == "decDeg" else ((a, row[a]),))}
         why = pick.get("why")
         if not why:
             mass = f"{m500 / 1e15:.1f} quadrillion" if m500 and m500 >= 1e15 else (f"{m500 / 1e12:.0f} trillion" if m500 else None)

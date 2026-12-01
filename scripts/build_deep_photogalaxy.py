@@ -30,7 +30,7 @@ PHOTOS = {
     "m82": dict(near=785.0, file="m82/1.jpg", width_arcmin=7.91, north=-50.1, n=72000, floor=20, stars=(41, 5, 70, 120),
         pa=65, incl=80, side=-1, reach=420, keep=(0, 0, 215, 62, 65), spots=M82, dim=(0, 0, 255, 200, 65),
         page="https://esahubble.org/images/heic0604a/", credit="NASA, ESA and the Hubble Heritage Team (STScI/AURA)", licence="public domain"),
-    "cartwheel": dict(near=104.9, file="cartwheel/1.jpg", width_arcmin=2.34, north=-28.0, n=72000, floor=20, stars=None,
+    "cartwheel": dict(near=141.6, file="cartwheel/1.jpg", width_arcmin=2.34, north=-28.0, n=72000, floor=20, stars=None,
         pa=123, incl=41, side=-1, reach=70, dim=(9.8, -0.3, 45, 32, 123), spots=CART, page="https://esawebb.org/images/weic2211a/", credit="NASA, ESA, CSA, STScI", licence="public domain"),
     "hoag": dict(near=71.5, file="hoag/1.jpg", width_arcmin=1.26, north=-19.3, n=72000, floor=13, stars=None,
         pa=43, incl=18, side=1, reach=40, dim=(0, 0, 27, 27, 0), spots=HOAG, page="https://esahubble.org/images/opo0221a/", credit="NASA and The Hubble Heritage Team (STScI/AURA)", licence="public domain"),
@@ -64,8 +64,8 @@ def density(name, a, b, h, red, np):
         return d + bulge
     if name == "m82":
         # (two arms of pitch 14 degrees: Mayya, Carrasco & Luna 2005; their phase is ours)
-        th = np.arctan2(b, a); arm = 1 + 0.5 * np.cos(2 * (th - np.log(np.maximum(r, 8) / 30) / math.tan(math.radians(14)))) * np.clip(r / 60 - 0.5, 0, 1)
-        disc = arm * np.exp(-r / 62) * (sech2(h / 15, np) + 0.05 * sech2(h / 50, np)) / (1 + np.exp((r - 250) / 9))
+        th = np.arctan2(b, a); arm = 1 + 0.8 * np.cos(2 * (th - np.log(np.maximum(r, 8) / 30) / math.tan(math.radians(14)))) * np.clip(r / 60 - 0.5, 0, 1)
+        disc = (arm * np.exp(-r / 62) + 1.6 * np.exp(-(np.abs(a * 0.94 + b * 0.34) / 34) ** 4 - ((b * 0.94 - a * 0.34) / 11) ** 2)) * (sech2(h / 15, np) + 0.05 * sech2(h / 50, np)) / (1 + np.exp((r - 250) / 9))
         # the wind: a hollow double cone off the disc's poles, 150 pc wide at its foot (18"), opening 20 degrees and more
         H = np.abs(h); R = 26 + 0.42 * H; w = 0.30 * R
         wall = (np.exp(-((r - R) / w) ** 2) + 0.16 * np.exp(-(r / R) ** 2)) / R
@@ -100,8 +100,9 @@ def sample_depth(name, P, X, Y, red, rnd, np):
     return out
 
 
-def cells_of(lum, col, n, np, floor=0.003):
-    """An adaptive grid: cells are split where the light in them varies most, until there are n of them."""
+def cells_of(lum, col, n, np, floor=0.003, least=1):
+    """An adaptive grid: cells are split where the light in them varies most, until there are n of them, none under 2^least pixels
+    (a point under half a screen pixel is so faint that a screen's 8 bits round it to nothing)."""
     h, w = lum.shape; side = 1 << (max(w, h) - 1).bit_length(); L = np.zeros((side, side), "float32"); L[:h, :w] = lum
     C = np.zeros((side, side, 3), "float32"); C[:h, :w] = col
     levels = [(L, L * L, C)]
@@ -116,7 +117,7 @@ def cells_of(lum, col, n, np, floor=0.003):
     heapq.heapify(heap); done = []
     while heap and len(heap) + len(done) < n:
         _, v, y, x = heapq.heappop(heap)
-        if v == 0: done.append((v, y, x)); continue
+        if v <= least: done.append((v, y, x)); continue
         A = levels[v - 1][0]
         for y2 in (2 * y, 2 * y + 1):
             for x2 in (2 * x, 2 * x + 1):
@@ -192,7 +193,7 @@ def write(name, ux, uy, z, size, light, np, preview, pic, near):
 
 
 # site/js/scene/deep/photogalaxy.js LOOK: how much wider the footprints grow square to our line, and the light they then keep
-FAT = {"m82": 2.6, "cartwheel": 1.2, "hoag": 1.2, "ngc4565": 2.8, "bullet-cluster": 1.0}
+FAT = {"m82": 2.2, "cartwheel": 1.2, "hoag": 1.2, "ngc4565": 2.8, "bullet-cluster": 1.0}
 GAIN = {"m82": 1.8, "cartwheel": 0.5, "hoag": 0.45, "ngc4565": 2.2, "bullet-cluster": 1.0}
 
 
@@ -207,7 +208,7 @@ def bake(name, refs, preview):
     wt = col.mean(1) * cell ** 2; lo, hi = 1e-6, float(wt.max())
     for _ in range(50):
         t = math.sqrt(lo * hi); lo, hi = (t, hi) if np.clip(np.ceil(wt / t), 1, 8).sum() > P["n"] else (lo, t)
-    rep = np.clip(np.ceil(wt / hi), 1, 8).astype(int); cx, cy, cell, col = [np.repeat(v, rep, 0) for v in (cx, cy, cell, col / rep[:, None])]
+    rep = np.clip(np.ceil(wt / hi), 1, np.clip(np.floor(col.mean(1) * 0.468 / 4), 1, 8)).astype(int); cx, cy, cell, col = [np.repeat(v, rep, 0) for v in (cx, cy, cell, col / rep[:, None])]
     o = rnd.permutation(len(cx)); cx, cy, cell, col = cx[o], cy[o], cell[o], col[o]
     iy = np.clip(cy, 0, h - 1).astype(int); ix = np.clip(cx, 0, w - 1).astype(int); ux, uy = X[iy, ix].astype("float64"), Y[iy, ix].astype("float64")
     red = np.zeros(len(ux))
@@ -258,7 +259,8 @@ def bake_bullet(refs, preview):
     size = 1.75 * cell * px; light = col / 255 * ((cell * px) ** 2 / (size ** 2 * KERNEL))[:, None] * 1.0
     # the gas
     G = B["gas"]; b, XX, YY, qx = read_photo(G, refs, np); hh, ww = b.shape[:2]
-    cx, cy, cell, col = cells_of(b.mean(2) / 255, b, G["n"] // 2, np, 0.006); cx, cy, cell, col = [np.repeat(q, 2, 0) for q in (cx, cy, cell, col)]
+    b = np.asarray(Image.fromarray(b.clip(0, 255).astype("uint8")).filter(ImageFilter.GaussianBlur(5))).astype("float32")
+    cx, cy, cell, col = cells_of(b.mean(2) / 255, b, G["n"] // 2, np, 0.006, 3); cx, cy, cell, col = [np.repeat(q, 2, 0) for q in (cx, cy, cell, col)]
     iy = np.clip(cy, 0, hh - 1).astype(int); ix = np.clip(cx, 0, ww - 1).astype(int); tx, ty = XX[iy, ix].astype("float64"), YY[iy, ix].astype("float64")
     K = 190.0; N = 220; tz = np.empty(len(tx))
     for s in range(0, len(tx), 6000):
@@ -278,7 +280,7 @@ def bake_bullet(refs, preview):
 
 
 _w = lambda *q: [(x / 1920, y / 806, r) for x, y, r in q]
-PHOTOS["bullet-cluster"] = dict(near=267.4, file="bullet/4.jpg", width_arcmin=5.85, north=16.3, star=(807.4 / 1920, 328.6 / 806), n=50000, floor=26, stars=None,
+PHOTOS["bullet-cluster"] = dict(near=387.7, file="bullet/4.jpg", width_arcmin=5.85, north=16.3, star=(807.4 / 1920, 328.6 / 806), n=50000, floor=26, stars=None,
     page="https://esawebb.org/images/bullet-cluster/", credit="NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner", licence="CC BY 4.0",
     spots=_w((98, 193, 34), (40, 268, 20), (138, 415, 24), (438, 237, 26), (575, 222, 22), (558, 128, 24), (676, 462, 26), (1243, 88, 48), (923, 348, 14), (935, 370, 14),
              (1403, 262, 20), (1677, 208, 22), (1867, 98, 22), (1073, 709, 44), (1502, 551, 22), (1890, 628, 34), (43, 681, 28), (641, 128, 10), (15, 665, 18), (828, 447, 10),

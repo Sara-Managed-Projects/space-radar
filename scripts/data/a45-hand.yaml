@@ -138,7 +138,7 @@ cluster_picks:
   - {name: Norma Cluster,       mcxc: A3627,                       aliases: [Abell 3627, Great Attractor cluster]}
   - {name: Hercules Cluster,    mcxc: A2151a,                      aliases: [Abell 2151],  page: Hercules_Cluster, why: "About 200 galaxies some 500 million light-years away, rich in spirals and in galaxies caught colliding."}
   - {name: Ophiuchus Cluster,   mcxc: Ophiuchus,                   aliases: [RXC J1712.4-2321]}
-  - {name: Bullet Cluster,      mcxc: 1ES0657, front: true,        aliases: [1E 0657-56, 1E 0657-558, Abell 1E 0657], page: Bullet_Cluster, why: "Two clusters of galaxies in collision. Astrophysicists prize it because studies of how it bends light are claimed to give direct evidence for dark matter."}
+  - {name: Bullet Cluster,      mcxc: 1ES0657, front: 1.45,        aliases: [1E 0657-56, 1E 0657-558, Abell 1E 0657], page: Bullet_Cluster, why: "Two clusters of galaxies in collision. Astrophysicists prize it because studies of how it bends light are claimed to give direct evidence for dark matter."}
   - {name: Pandora's Cluster,   mcxc: A2744,                       aliases: [Abell 2744, Pandora Cluster], page: Abell_2744, why: "At least four smaller clusters piling into one over 350 million years, about 4 billion light-years away. The galaxies are under five per cent of its mass; most of the rest is dark matter."}
   - {name: Abell 1689,          mcxc: A1689,                       aliases: [A1689],       page: Abell_1689, why: "A cluster of galaxies in the sky of Virgo, over 2.3 billion light-years away."}
   - {name: Abell 85,            mcxc: A0085,                       aliases: [A85]}

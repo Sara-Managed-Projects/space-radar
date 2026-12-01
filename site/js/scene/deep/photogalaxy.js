@@ -15,15 +15,17 @@ import '../../copy/en.deepgalaxies.js';
 export const UNDER_MEASURED = { shells: 'same', colour: 'hidden' };
 export const COPY_KEY = 'deepPhotoGalaxies';
 // How much wider a point's footprint grows square to our line of sight, and the light the object then keeps: a disc we see edge on
-// spreads its light over a far larger face, so it is given more.
-export const LOOK = { m82: { fat: 2.6, light: 1.8 }, cartwheel: { fat: 1.2, light: 0.5 }, hoag: { fat: 1.2, light: 0.45 }, ngc4565: { fat: 2.8, light: 2.2 }, 'bullet-cluster': { fat: 1, light: 1 } };
+// spreads its light over a far larger face, so it is given more; one we see from above piles it up edge on, so it is given less, by
+// how far its pole (west, north, toward; the build script's axes) leans from the camera.
+export const LOOK = { m82: { fat: 2.2, light: 1.8 }, cartwheel: { fat: 1.2, light: 1, pole: [-0.357, 0.55, -0.755] }, hoag: { fat: 1.2, light: 1, pole: [-0.226, -0.211, -0.951] }, ngc4565: { fat: 2.8, light: 2.2 }, 'bullet-cluster': { fat: 1, light: 1 } };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const urlOf = (id) => new URL(`../../../data/deep/pn-${id}.bin`, import.meta.url);
 
 /** The footprint's width and the light for a camera at (x, y, z), z along our line of sight. Pure. */
 export function facing(x, y, z, look) {
   const l = Math.hypot(x, y, z) || 1, off = Math.sqrt(Math.max(0, 1 - (z / l) ** 2));
-  return { fat: 1 + look.fat * off, light: 1 + (look.light - 1) * off };
+  const p = look.pole, face = p ? Math.abs((x * p[0] + y * p[1] + z * p[2]) / l / p[2]) : 1;
+  return { fat: 1 + look.fat * off, light: (1 + (look.light - 1) * off) * clamp(face, 0.16, 1) };
 }
 
 export function createHero(THREE, env = {}) {

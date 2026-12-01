@@ -45,7 +45,7 @@ for (const id of ids) {
   check(rows.some((r) => profile.credits[0].includes(r[1].split(' · ')[0])), `${id}: the photograph is credited on the card`);
   check(/Modelled/.test(said) && honestyClause(record).includes('Not yet reviewed by an astronomer'), `${id}: says its depth is modelled and that it is not reviewed`);
   check(record.meta.heroCopy === COPY_KEY && /^(public domain|CC BY 4\.0)$/.test(/\((public domain|CC BY 4\.0)\)/.exec(profile.credits[0])?.[1] || ''), `${id}: a licence it may ship under`);
-  check(facing(0, 0, 1, LOOK[id]).light === 1 && Math.abs(facing(1, 0, 0, LOOK[id]).light - LOOK[id].light) < 1e-9, `${id}: the photograph's own light on our line`);
+  check(facing(0, 0, 1, LOOK[id]).light === 1 && facing(1, 0, 0, LOOK[id]).light <= LOOK[id].light, `${id}: the photograph's own light on our line`);
   hero.dispose();
 }
 if (LOOK['bullet-cluster']) {
