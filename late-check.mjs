@@ -21,7 +21,7 @@ async function open(url, { context, before } = {}) {
   page.on('pageerror', (e) => page.errs.push(e.message));
   page.on('console', (m) => { if (m.type() === 'warning') page.warns.push(m.text()); });
   await page.route(/celestrak\.org|thespacedevs\.com/, (r) => r.abort());
-  await page.addInitScript(() => { localStorage.setItem('sr:keyhint', '1'); window.addEventListener('sr:layers-ready', () => { window.__readyAt = performance.now(); }); });
+  await page.addInitScript(() => { performance.setResourceTimingBufferSize(5000); localStorage.setItem('sr:keyhint', '1'); window.addEventListener('sr:layers-ready', () => { window.__readyAt = performance.now(); }); });
   if (before) await before(page);
   await page.goto(url, { waitUntil: 'commit' });
   await page.waitForFunction(() => window.__srLayersReady && window.spaceRadar, null, { timeout: 400000 });
@@ -109,7 +109,7 @@ await run('A', 'the features', async () => {
   const phase = () => page.evaluate(() => window.__d.state().phase);
   ok(await until(page, () => ['dwell', 'flight'].includes(window.__d.state().phase), 60000), `the drift plays (${await phase()})`);
   const field = (make) => page.evaluate((make) => {
-    const h = document.createElement('div'); h.style.cssText = 'position:fixed;left:400px;top:200px;z-index:99999;background:#fff;display:block;visibility:visible'; document.body.append(h);
+    const h = document.createElement('div'); h.style.cssText = 'position:fixed;left:400px;top:200px;z-index:99999;background:#fff;display:block;visibility:visible'; document.documentElement.append(h);
     if (make === 'shadow') { const s = h.attachShadow({ mode: 'open' }); s.innerHTML = '<input>'; window.__in = s.firstChild; } else { h.contentEditable = 'true'; h.textContent = '.'; window.__in = h; }
     window.__keys = []; window.addEventListener('keydown', (e) => window.__keys.push([e.composedPath()[0].tagName, e.defaultPrevented]), { once: true });
     window.__in.focus(); window.__read = () => ('value' in window.__in ? window.__in.value : window.__in.textContent);
