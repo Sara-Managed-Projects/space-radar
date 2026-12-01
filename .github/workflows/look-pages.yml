@@ -15,7 +15,7 @@ jobs:
           t() { echo "== $*"; timeout 900 "$@" > /tmp/o 2>&1 && echo "GREEN $*" >> out/log.txt || { echo "RED $*" >> out/log.txt; tail -4 /tmp/o | cut -c1-300 >> out/log.txt; }; }
           t python3 scripts/seo_i18n.py extract --built /tmp/seo --check; t python3 scripts/seo_i18n.py check; t python3 scripts/seo_i18n.py coverage --built /tmp/seo --require-full; t python3 scripts/check_seo.py --out /tmp/seo
           for c in test_seo_pages test_seo_i18n test_seo test_cameras; do t python3 tests/$c.py; done
-          grep -oE 'node tests/test_[a-z0-9_]+\.mjs$' .github/workflows/ci.yml | sort -u > /tmp/n; while read -r a b; do t $a $b < /dev/null; done < /tmp/n
+          grep -oE 'node tests/test_[a-z0-9_]+\.mjs$' .github/workflows/ci.yml | sort -u | grep -vE "minify_real" > /tmp/n; while read -r a b; do t $a $b < /dev/null; done < /tmp/n
           grep -c GREEN out/log.txt; grep -A4 RED out/log.txt || true
           cp -r site /tmp/www; cp -r /tmp/seo/* /tmp/www/ ; (cd /tmp/www && nohup python3 -m http.server 8177 --bind 127.0.0.1 >/dev/null 2>&1 &)
           sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
