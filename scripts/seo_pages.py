@@ -1461,6 +1461,8 @@ def build_pages(host: str, objects: list[dict], today: str, snapshot_index: dict
     pages += seo_starmap.pages(host)
     import seo_tools  # noqa: E402  (the question pages: weight, age, distance, internal #676)
     pages += seo_tools.pages(host)
+    import seo_audience  # noqa: E402  (families, the curious and the worksheets, internal #666, #667)
+    pages += seo_audience.pages(host)
     return pages
 
 

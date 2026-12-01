@@ -1,0 +1,7 @@
+/* audience.css -- /families/, /curious/, /worksheets/ (scripts/seo_audience.py). Layout only. */
+.ph h1{line-height:1.1}
+.cards--pic>li{padding:0 0 20px;overflow:hidden}
+.cards--pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--bg2)}
+.cards--pic>li>:is(h3,p){padding-inline:20px}
+@media(min-width:800px){.cards--pic{grid-template-columns:repeat(6,1fr)}.cards--pic>li{grid-column:span 2}.cards--pic>li:nth-child(-n+2){grid-column:span 3}}
+.ph .cta .btn{white-space:normal;max-width:100%;text-align:center}
