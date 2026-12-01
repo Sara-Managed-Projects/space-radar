@@ -45,3 +45,5 @@
 @media(max-width:760px){.pair figure:first-child{height:44svh}.pair figure:nth-child(2){height:88svh}.pair figure:nth-child(2) img{object-position:40% 50%;transform:translateY(-16%) scale(1.02)}.pair::after{inset:66% 0 0}.ground img{object-position:62% 50%}.fig .ridges{height:62%}.h0 .lead{white-space:normal;max-width:30ch;inset-block-start:76svh}.h0 .go{bottom:8svh}.clock{inset:13vh auto auto 20px;inset-inline:20px auto}}
 .list li a{max-width:none;padding-inline-end:54%}.list li .list__pic{inset-inline-start:50%}.scene.dawn>div{bottom:37svh}
 @media(max-width:760px){.list li a{max-width:none;padding-inline-end:0;align-content:end;min-height:44svh;padding-block:24px}.list li .list__pic{inset:0 0 38%;opacity:.95}.list li .list__pic::after{background:linear-gradient(transparent 55%,black)}}
+.list span{font-size:clamp(1.1rem,1.15vw,1.9rem)}
+@media(max-width:760px) and (max-height:720px){.cue{display:none}.h0 .lead{inset-block-start:73svh}.h0 .go{bottom:6svh}}
