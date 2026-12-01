@@ -1,0 +1,49 @@
+/* welcome/sky.css -- "The whole sky, live" (internal #663). Every section is one picture and few words; none is a card. */
+.sky section{position:relative}
+.sky h2{font-size:clamp(2.6rem,6.4vw,7.4rem);line-height:.92}
+.hero{height:100svh;min-height:560px;overflow:clip}
+.hero picture,.film picture,.film canvas,.tonight picture,.walk picture,.wall picture,.last picture,.ask picture{position:absolute;inset:0;display:block}
+.hero__say{position:absolute;inset:auto max(20px,4vw) clamp(40px,8vh,96px);display:grid;justify-items:start;gap:22px}
+.hero h1{font-size:clamp(4rem,13.2vw,15.5rem);line-height:.8;max-width:8ch}
+.film{height:950vh}
+.film__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:black}
+.film canvas{width:100%;height:100%}
+.beat{position:absolute;inset-inline:max(20px,4vw);opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.beat.in{opacity:1;transform:none}
+.beat h2{max-width:12ch}
+.b1{bottom:12vh}.b2{bottom:12vh}.b2 .num{font-size:clamp(4.4rem,17vw,20rem)}.b2 .lead{margin-top:20px}
+.b3{top:16vh}.b4{bottom:12vh;text-align:end;display:grid;justify-items:end}.b5{top:16vh}.b6{bottom:12vh;display:grid;gap:20px}
+.tonight,.walk,.last{height:118svh;min-height:680px;overflow:clip}
+.tonight>div{position:absolute;inset:18vh max(20px,4vw) auto;display:grid;gap:22px;justify-items:start}
+.tonight h2{max-width:9ch}
+.walk__say{position:absolute;inset:auto max(20px,4vw) 9vh;display:grid;gap:26px;justify-items:start}
+.walk h2{max-width:10ch}
+.walk__sites{font-size:clamp(1.1rem,1.9vw,2rem);line-height:1.35;max-width:38ch}
+.walk__sites span{white-space:nowrap;margin-inline-end:.5em}
+.craft{min-height:125svh;overflow:clip;display:grid;align-content:end;padding:0 max(20px,4vw) 10vh}
+.craft__n{position:absolute;inset:8vh 0 auto;text-align:center;font-size:clamp(13rem,47vw,56rem);color:color-mix(in srgb,var(--tx) 15%,black)}
+.craft picture{position:absolute;inset:10vh 0 24vh;mix-blend-mode:screen}
+.craft picture img{object-fit:contain}
+.craft>div{position:relative;display:grid;gap:20px;justify-items:start}
+.craft h2{max-width:13ch}
+.trips{padding-block:14vh 0}
+.trips__head{padding-inline:max(20px,4vw)}
+.trips__row{display:flex;gap:4px;margin-top:6vh!important;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.trips__row li{flex:0 0 min(78vw,36vw);min-width:280px;height:82svh;position:relative;scroll-snap-align:start;overflow:clip}
+.trips__row a{position:absolute;inset:0;display:block;text-decoration:none}
+.trips__row b{position:absolute;inset:auto 24px 24px;font:600 clamp(1.7rem,2.6vw,3rem)/1 var(--head)}
+.trips__row a::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,black);opacity:.8}
+.trips__row b{z-index:1}
+.lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6vw;align-items:center;padding:22vh 0 16vh max(20px,4vw)}
+.lab>div{display:grid;gap:22px;justify-items:start}
+.lab picture img{width:100%;height:auto;display:block}
+.ask{min-height:110svh;overflow:clip}
+.ask>div{position:absolute;inset:auto max(20px,4vw) 10vh auto;max-width:44rem;display:grid;gap:22px;justify-items:start}
+.wall{height:120svh;overflow:clip}
+.wall>div{position:absolute;inset:auto max(20px,4vw) 10vh;display:grid;gap:22px;justify-items:start}
+.apps{padding:0 max(20px,4vw) 18vh;display:grid;gap:22px}
+.apps h2{font-size:clamp(2rem,3.6vw,4rem);max-width:18ch}
+.last>div{position:absolute;inset:auto max(20px,4vw) 12vh;display:grid;gap:32px;justify-items:start}
+.last h2{font-size:clamp(3.4rem,9vw,10.5rem);max-width:8ch}
+@media(max-width:760px){.film{height:720vh}.lab{grid-template-columns:1fr;padding-inline:20px;gap:48px}.lab picture{margin-inline:-20px}.trips__row li{height:70svh}.craft picture{inset:14vh 0 34vh}}
+@media(prefers-reduced-motion:reduce){.film{height:auto}.film__stage{position:relative;height:auto;display:grid;gap:18vh;padding-block:20vh}.film canvas{display:none}.film picture{position:absolute}.beat{position:relative;inset:auto;opacity:1;transform:none;margin-inline:max(20px,4vw)}}
