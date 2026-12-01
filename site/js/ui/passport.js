@@ -10,6 +10,7 @@
 //   forgetPassport(storage), safeStorage(win)
 //   recordVisit(p, id, nowMs), recordStop(p, tripId, index, count, nowMs),
 //   recordComplete(p, tripId, nowMs), continuable(p, tripId, nowMs) -> index | null
+//   isPlace(record) -> boolean         (ui/platformtrack.js) may this record earn a stamp?
 //   SEEN_CAP, recordSeen(p, id, nowMs, on), seenList(p) -> [[id, ms]] newest first
 //   tripsDone(p), placesSeen(p), stampLine(p, total, nowMs), stampPlacesLine(p), notableVisited(p, recordById, max)
 //   wonderOfTheDay({events, famous, dayNumber, prev}) -> {id, kind, item} | null
@@ -34,9 +35,11 @@ import { COPY, t, fmt, timeText } from '../copy/en.js';
 import '../copy/en.later.js';
 // 0077 W2-d: begin (the passport's kinds and notes, internal i#911)
 import { FAMILIES, ACHIEVEMENTS, familyOfKlass, noteAchievements, kindsSections } from './passportkinds.js';
+import { isPlace } from './platformtrack.js';
 import { bridgeSeen } from './platform-bridge.js'; // internal #549: the platform's Tonight checklist ticks through this passport
 // 0077 W2-d: end
 
+export { isPlace };
 export const KEY = 'sr:passport';
 export const VISITED_CAP = 300;
 export const TRIPS_CAP = 60;
@@ -355,7 +358,7 @@ export function createPassport(ctx, opts = {}) {
   // --- the writers: a place opened, a stop reached, an end card ----------------------------------
   const onSelect = (e) => {
     const rec = e && e.detail;
-    if (!rec || !okId(rec.id) || p.visited[rec.id]) return;
+    if (!isPlace(rec) || p.visited[rec.id]) return;
     p = recordVisit(p, rec.id, now(), familyOfKlass(rec.klass)); // 0077 W2-d: the kind
     changed();
     // A new place in the passport, said on the page: ui/platformtrack.js passes it on where the platform runs.
