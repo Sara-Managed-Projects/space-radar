@@ -1454,6 +1454,8 @@ def build_pages(host: str, objects: list[dict], today: str, snapshot_index: dict
     pages += seo_skyphoto.pages(host)
     import seo_comets  # noqa: E402  (comets by brightness, internal #668)
     pages += seo_comets.pages(host)
+    import seo_starmap  # noqa: E402  (the nearest stars on stalks, internal #668)
+    pages += seo_starmap.pages(host)
     return pages
 
 

@@ -1279,6 +1279,8 @@ jobs:
         run: node tests/test_precompress.mjs
       - name: "comets by brightness: the law, what is left out, the dates and the plain warning (internal #668)"
         run: node tests/test_comets_page.mjs
+      - name: "the star map: turns keep distances, the pole is up, labels do not collide (internal #668)"
+        run: node tests/test_starmap.mjs
       - name: "the long light: nine stops, each with its source; no dot over the opening text (internal #662)"
         run: node tests/test_long_light.mjs
       # 0077 W3-e: begin
