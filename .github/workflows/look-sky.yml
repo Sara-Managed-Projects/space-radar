@@ -7,7 +7,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      matrix: { set: [saturn] }
+      matrix: { set: [saturn, eskimo, m82] }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v4

@@ -25,7 +25,7 @@ if (PLANET) {
   if (leg === 'earth') { sats = sr.records().filter((r) => /^sat-/.test(r.id)); out.push({ catalogue: sats.length }); }
   const w = worldRecords().find((r) => r.id === leg), R0 = w.meta.radiusKm / sr.stage.unitKm, up = cam.up.clone().normalize();
   const K = leg === 'earth' ? { ph: [46, 64], el: [2, 5], ax: [0.75, 0.95], ay: [-0.2, 0] } : { ph: [4, -2], el: [22, 18], ax: [0.1, 0], ay: [0, 0.05] };
-  const D = leg === 'earth' ? [2.05, 3.1] : [7.4, 4.9];
+  const D = leg === 'earth' ? [2.05, 3.1] : [5.6, 4.7];
   for (const i of ONLY) { const u = ease(i / (N - 1)), m = (a) => a[0] + (a[1] - a[0]) * u, dist = D[0] * Math.pow(D[1] / D[0], u); if (leg === 'earth') sr.clock.goTo(T0 + i * 20000);
     const sn = sr.worlds.sunDirOf(leg), S = up.clone().set(sn.x, sn.y, sn.z).normalize(); let off; const e = m(K.el) * Math.PI / 180;
     if (leg === 'saturn') { const me = sr.worlds.meshFor(leg); me.updateMatrixWorld(); const q = me.matrixWorld.elements, n = up.clone().set(q[4], q[5], q[6]).normalize(); if (n.dot(S) < 0) n.negate(); if (i === 0) out.push({ sunOverRings: Math.asin(n.dot(S)) * 180 / Math.PI }); const fl = S.clone().addScaledVector(n, -n.dot(S)).normalize().applyAxisAngle(n, m(K.ph) * Math.PI / 180); off = fl.multiplyScalar(Math.cos(e)).addScaledVector(n, Math.sin(e)); }
@@ -37,7 +37,7 @@ if (PLANET) {
   sr.select(r, { fly: true, undo: false }); await sleep(90000);
   const p = sr.positionOfRecord(r), P = cam.position.clone().set(p.x, p.y, p.z), dd = P.distanceTo(cam.position);
   sr.scene.traverse((o) => { if (o.name === `deep-hero-${leg}`) roots.add(o); }); out.push({ roots: [...roots].map((o) => o.name) }); if (!roots.size) throw new Error('the hero is not in the scene');
-  const st = { d: sr.cameraRig.state.distance, a: sr.cameraRig.state.azimuth, p: sr.cameraRig.state.polar }, K = { eskimo: [1, 1, 0, 0, 0.62, 1], m82: [0.85, 0.85, 0, 40, 1, 1], cartwheel: [0.7, 0.7, 0, 0, 0.84, 0.36] }[leg];
+  const st = { d: sr.cameraRig.state.distance, a: sr.cameraRig.state.azimuth, p: sr.cameraRig.state.polar }, K = { eskimo: [1, 1, 0, 0, 0.87, 1.12], m82: [0.85, 0.85, 3, 43, 1, 1], cartwheel: [0.7, 0.7, 0, 0, 0.84, 0.36] }[leg];
   for (const i of ONLY) { const u = ease(i / (N - 1)); sr.cameraRig.flyTo({ distance: st.d * K[0] * Math.pow(K[1] / K[0], u), azimuth: st.a + (K[2] + (K[3] - K[2]) * u) * Math.PI / 180, polar: st.p, ms: 0 }); await sleep(i ? 2500 : 40000); cam.zoom = K[4] * Math.pow(K[5] / K[4], u); cam.updateProjectionMatrix(); await frame(i, { zoom: cam.zoom }); cam.zoom = 1; cam.updateProjectionMatrix(); }
 }
 out.push({ hidden: Object.keys(hid) });
