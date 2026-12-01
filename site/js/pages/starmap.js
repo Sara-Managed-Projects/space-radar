@@ -1,37 +1,41 @@
-// pages/starmap.js -- draws /star-map/ from the page's own table (scripts/seo_starmap.py). No words, no fetch, no library.
-// Pure (tests/test_starmap.mjs): project(p, turn, tilt) -> [x, y, depth], in light-years. turn and tilt in radians; tilt 0 is from the side.
-export function project([x, y, z], turn, tilt) {
-  const a = x * Math.cos(turn) - y * Math.sin(turn), b = x * Math.sin(turn) + y * Math.cos(turn);
-  return [a, z * Math.cos(tilt) + b * Math.sin(tilt), b * Math.cos(tilt) - z * Math.sin(tilt)];
-}
-/** Labels that do not collide: the first asked for (the nearest star) wins its place. boxes: [x, y, w, h]. */
-export function place(boxes) {
-  const kept = [];
-  return boxes.map((b) => { const ok = kept.every((k) => b[0] + b[2] < k[0] || k[0] + k[2] < b[0] || b[1] + b[3] < k[1] || k[1] + k[3] < b[1]); if (ok) kept.push(b); return ok; });
-}
+// pages/starmap.js -- draws /star-map/ from the page's own table (scripts/seo_starmap.py), so it holds no words; 2D canvas, no library, no fetch.
+// It draws when something changes and rests otherwise. The dim far background and the rim's glow are drawn, not measured; every named star is the table's.
+// Pure (tests/test_starmap.mjs): project(p, turn, tilt) -> [x, y, depth] in light-years; persp(q, eye) -> [x, y, k]; place(boxes); colourOf(type).
+export function project([x, y, z], turn, tilt) { const a = x * Math.cos(turn) - y * Math.sin(turn), b = x * Math.sin(turn) + y * Math.cos(turn); return [a, z * Math.cos(tilt) + b * Math.sin(tilt), b * Math.cos(tilt) - z * Math.sin(tilt)]; }
+/** A point before the eye: k is how much larger than at the Sun it looks; null at or behind the eye. */
+export function persp([x, y, d], eye) { const z = eye + d; if (z < eye * 0.08) return null; const k = eye / z; return [x * k, y * k, k]; }
+export function place(boxes) { const kept = []; return boxes.map((b) => { const ok = kept.every((k) => b[0] + b[2] < k[0] || k[0] + k[2] < b[0] || b[1] + b[3] < k[1] || k[1] + k[3] < b[1]); if (ok) kept.push(b); return ok; }); }
+/** A hue for a spectral type's letter (after 'sd', 'd' or 'D' forms): red dwarfs red, the Sun yellow, Sirius blue-white, a white dwarf white. */
+export function colourOf(type) { const t = String(type || ''); if (/^D[A-Z]/.test(t)) return [215, 30, 92]; const c = (/[OBAFGKM]/.exec(t) || ['G'])[0]; return { O: [225, 95, 80], B: [220, 90, 82], A: [214, 75, 86], F: [48, 45, 90], G: [46, 92, 76], K: [32, 95, 68], M: [14, 92, 62] }[c]; }
 export function boot(doc = document) {
-  const cv = doc.getElementById('starmap'), table = doc.getElementById('starmap-table'), turn = doc.getElementById('starmap-turn'), tilt = doc.getElementById('starmap-tilt');
-  if (!cv || !table || !turn || !tilt) return;
-  const css = getComputedStyle(doc.documentElement), tok = (n) => css.getPropertyValue(n).trim();
-  const C = { tx: tok('--tx'), dim: tok('--dim'), line: tok('--line'), ember: tok('--ember'), atm: tok('--atm') };
-  const stars = [...table.tBodies[0].rows].map((r) => ({ p: ['x', 'y', 'z'].map((k) => Number(r.dataset[k])), name: r.cells[0].textContent }));
+  const $ = (i) => doc.getElementById(i), cv = $('starmap'), table = $('starmap-table'), turn = $('starmap-turn'), tilt = $('starmap-tilt'), zoom = $('starmap-zoom'); if (!cv || !table) return;
+  const css = getComputedStyle(doc.documentElement), tok = (n) => css.getPropertyValue(n).trim(), rows = [...table.tBodies[0].rows], heads = [...table.tHead.rows[0].cells].map((c) => c.textContent);
+  const stars = rows.map((r) => ({ p: ['x', 'y', 'z'].map((k) => Number(r.dataset[k])), name: r.cells[0].textContent, type: r.cells[3].textContent, row: r })); let sel = 1, hits = [];
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const far = Array.from({ length: 900 }, () => { const band = rnd() < 0.62, a = rnd() * 6.2832, e = band ? (rnd() + rnd() + rnd() - 1.5) * 0.34 : Math.asin(rnd() * 2 - 1); return [Math.cos(a) * Math.cos(e), Math.sin(a) * Math.cos(e), Math.sin(e), rnd()]; });
+  const pick = (i) => { sel = (i + stars.length) % stars.length; const s = stars[sel]; $('near-name').textContent = s.name; const dl = $('near-facts'); dl.replaceChildren(...[1, 2, 3].map((c) => { const d = doc.createElement('div'), t = doc.createElement('dt'), v = doc.createElement('dd'); t.textContent = heads[c]; v.textContent = s.row.cells[c].textContent; d.append(t, v); return d; })); rows.forEach((r, j) => (j === sel ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current'))); draw(); };
   const draw = () => {
-    const k = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (!W) return;
-    cv.width = W * k; cv.height = H * k; const x = cv.getContext('2d'); x.scale(k, k); x.clearRect(0, 0, W, H);
-    const t = Number(turn.value) * Math.PI / 180, e = Number(tilt.value) * Math.PI / 180, S = Math.min(W, H) / 25;
-    const at = (p) => { const [a, b, d] = project(p, t, e); return [W / 2 + a * S, H / 2 - b * S, d]; };
-    x.strokeStyle = C.line; x.lineWidth = 1;
-    for (const r of [5, 10]) { x.beginPath(); for (let i = 0; i <= 96; i++) { const q = at([r * Math.cos(i * Math.PI / 48), r * Math.sin(i * Math.PI / 48), 0]); if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); } x.stroke(); }
-    const dots = stars.map((s) => ({ ...s, q: at(s.p), f: at([s.p[0], s.p[1], 0]) }));
-    for (const s of [...dots].sort((a, b) => b.q[2] - a.q[2])) {
-      x.strokeStyle = s.p[2] < 0 ? C.dim : C.atm; x.globalAlpha = 0.7; x.beginPath(); x.moveTo(s.f[0], s.f[1]); x.lineTo(s.q[0], s.q[1]); x.stroke(); x.globalAlpha = 1;
-      const sun = s === dots[0] || !s.p.some(Boolean); x.fillStyle = sun ? C.ember : C.tx; x.beginPath(); x.arc(s.q[0], s.q[1], sun ? 6 : 4, 0, 7); x.fill();
-    }
-    x.font = `13px ${tok('--sans') || 'sans-serif'}`; x.direction = 'ltr'; x.textAlign = 'left'; x.fillStyle = C.tx;
-    const boxes = dots.map((s) => [Math.min(W - x.measureText(s.name).width - 4, Math.max(4, s.q[0] + 8)), s.q[1] - 8, x.measureText(s.name).width, 16]);
-    place(boxes).forEach((ok, i) => { if (ok) x.fillText(dots[i].name, boxes[i][0], boxes[i][1] + 12); });
+    const k = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (!W) return; cv.width = W * k; cv.height = H * k; const x = cv.getContext('2d'); x.scale(k, k); x.fillStyle = tok('--bg2'); x.fillRect(0, 0, W, H);
+    const t = Number(turn.value) * Math.PI / 180, e = Number(tilt.value) * Math.PI / 180, z = Number(zoom.value) / 100, eye = 34 - 20 * z, S = Math.min(W * 0.052, H * 0.036) * (1 + z * 0.6), wide = W > 760, cx = W * (wide ? 0.56 : 0.5), cy = H * 0.52;
+    const at = (p) => { const q = project(p, t, e), r = persp(q, eye); return r && [cx + r[0] * S, cy - r[1] * S, r[2], q[2]]; };
+    // the far sky: directions only, a band along the plane
+    for (const f of far) { const q = project(f, t, e); if (q[2] <= 0.05) continue; const X = cx + q[0] / q[2] * W * 0.5, Y = cy - q[1] / q[2] * W * 0.5; if (X < 0 || X > W || Y < 0 || Y > H) continue; x.fillStyle = `hsla(${215 + f[3] * 40} 40% 85% / ${0.08 + 0.3 * f[3] * f[3]})`; x.fillRect(X, Y, 1 + f[3], 1 + f[3]); }
+    const gc = project([1, 0, 0], t, e); if (gc[2] > 0.05) { const X = cx + gc[0] / gc[2] * W * 0.5, Y = cy - gc[1] / gc[2] * W * 0.5, g = x.createRadialGradient(X, Y, 0, X, Y, W * 0.34); g.addColorStop(0, 'hsla(32 80% 62% / .26)'); g.addColorStop(0.4, 'hsla(20 60% 45% / .10)'); g.addColorStop(1, 'transparent'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+    // the plane: a floor that fades with distance
+    const floor = x.createRadialGradient(cx, cy, 0, cx, cy, 14 * S); floor.addColorStop(0, 'hsla(212 80% 60% / .13)'); floor.addColorStop(1, 'transparent'); const ring = (r) => { const pts = []; for (let i = 0; i <= 120; i++) { const q = at([r * Math.cos(i * Math.PI / 60), r * Math.sin(i * Math.PI / 60), 0]); pts.push(q); } return pts; };
+    const path = (pts) => { x.beginPath(); let on = false; for (const q of pts) { if (!q) { on = false; continue; } if (on) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); on = true; } };
+    path(ring(14)); x.fillStyle = floor; x.fill(); for (const r of [5, 10, 14]) { const pts = ring(r); for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i]; if (!a || !b) continue; x.strokeStyle = `hsla(212 80% 72% / ${Math.min(0.6, 0.06 + 0.2 * b[2] ** 2.2) * (r === 14 ? 0.5 : 1)})`; x.lineWidth = Math.max(0.6, b[2]); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); } if (pts[90]) { x.fillStyle = tok('--dim'); x.font = `12px ${tok('--mono')}`; if (r < 14) x.fillText(String(r), pts[96][0] + 4, pts[96][1] - 4); } }
+    for (let i = 0; i < 24; i++) { const a = at([14 * Math.cos(i * Math.PI / 12), 14 * Math.sin(i * Math.PI / 12), 0]), b = at([0, 0, 0]); if (!a || !b) continue; const g = x.createLinearGradient(b[0], b[1], a[0], a[1]); g.addColorStop(0, 'hsla(212 80% 72% / .10)'); g.addColorStop(1, 'transparent'); x.strokeStyle = g; x.beginPath(); x.moveTo(b[0], b[1]); x.lineTo(a[0], a[1]); x.stroke(); }
+    const dots = stars.map((s, i) => ({ s, i, q: at(s.p), f: at([s.p[0], s.p[1], 0]) })).filter((d) => d.q && d.f).sort((a, b) => a.q[2] - b.q[2]); hits = [];
+    for (const d of dots) { const [h, sat, l] = colourOf(d.s.type), kk = d.q[2], fade = Math.max(0.25, Math.min(1, 0.22 + 0.62 * kk)), on = d.i === sel; const g = x.createLinearGradient(d.f[0], d.f[1], d.q[0], d.q[1]); g.addColorStop(0, `hsla(${h} ${sat}% ${l}% / .04)`); g.addColorStop(1, `hsla(${h} ${sat}% ${l}% / ${on ? 0.95 : 0.6 * fade})`); x.strokeStyle = g; x.lineWidth = Math.max(0.7, (on ? 2.2 : 1.2) * kk); x.beginPath(); x.moveTo(d.f[0], d.f[1]); x.lineTo(d.q[0], d.q[1]); x.stroke();
+      x.fillStyle = `hsla(${h} ${sat}% ${l}% / ${0.22 * fade})`; x.beginPath(); x.ellipse(d.f[0], d.f[1], 5 * kk, 5 * kk * Math.max(0.12, Math.sin(e)), 0, 0, 7); x.fill();
+      const big = /^[A-F]/.test(d.s.type) ? 1.5 : /^G/.test(d.s.type) ? 1.25 : /^K/.test(d.s.type) ? 1.05 : 0.85, r = 4.2 * big * kk, R = r * (on ? 9 : 6), gl = x.createRadialGradient(d.q[0], d.q[1], 0, d.q[0], d.q[1], R); gl.addColorStop(0, `hsla(${h} ${sat}% ${l}% / ${0.75 * fade})`); gl.addColorStop(0.25, `hsla(${h} ${sat}% ${l}% / ${0.22 * fade})`); gl.addColorStop(1, 'transparent'); x.globalCompositeOperation = 'lighter'; x.fillStyle = gl; x.fillRect(d.q[0] - R, d.q[1] - R, 2 * R, 2 * R); x.globalCompositeOperation = 'source-over'; x.fillStyle = `hsla(${h} ${sat}% ${Math.min(97, l + 22)}% / ${fade})`; x.beginPath(); x.arc(d.q[0], d.q[1], r, 0, 7); x.fill(); if (on) { x.strokeStyle = tok('--tx'); x.lineWidth = 1.5; x.beginPath(); x.arc(d.q[0], d.q[1], r + 7, 0, 7); x.stroke(); } hits.push([d.q[0], d.q[1], Math.max(22, r + 8), d.i]); }
+    const order = [...dots].sort((a, b) => (b.i === sel) - (a.i === sel) || (b.i === 0) - (a.i === 0) || b.q[2] - a.q[2]); x.direction = 'ltr'; x.textAlign = 'left'; const L = order.map((d) => { const fs = d.i === sel ? 18 : Math.round(Math.max(12, Math.min(16, 12.5 * d.q[2]))); x.font = `${d.i === sel ? 600 : 400} ${fs}px ${tok('--sans') || 'sans-serif'}`; const w = x.measureText(d.s.name).width; return { d, fs, box: [Math.min(W - w - 6, d.q[0] + 10 * d.q[2] + 4), d.q[1] - fs * 0.6, w + 4, fs * 1.25] }; });
+    place(L.map((l) => l.box)).forEach((ok, i) => { if (!ok) return; const { d, fs, box } = L[i]; x.font = `${d.i === sel ? 600 : 400} ${fs}px ${tok('--sans') || 'sans-serif'}`; x.fillStyle = tok('--tx'); x.globalAlpha = d.i === sel ? 1 : Math.max(0.62, Math.min(1, 0.35 + 0.55 * d.q[2])); x.fillText(d.s.name, box[0], box[1] + fs); x.globalAlpha = 1; });
   };
-  turn.addEventListener('input', draw); tilt.addEventListener('input', draw); new ResizeObserver(draw).observe(cv);
-  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(draw); draw();
+  for (const r of [turn, tilt, zoom]) r.addEventListener('input', draw); $('near-prev').addEventListener('click', () => pick(sel - 1)); $('near-next').addEventListener('click', () => pick(sel + 1)); rows.forEach((r, i) => r.addEventListener('click', () => pick(i)));
+  let from = null; cv.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY, Number(turn.value), Number(tilt.value), false]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', (e) => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; if (Math.hypot(dx, dy) > 5) from[4] = true; if (from[4]) { turn.value = ((from[2] - dx * 0.35) % 360 + 360) % 360; if (e.pointerType === 'mouse') tilt.value = Math.max(0, Math.min(90, from[3] + dy * 0.25)); draw(); } });
+  cv.addEventListener('pointerup', (e) => { if (from && !from[4]) { const b = cv.getBoundingClientRect(), X = e.clientX - b.left, Y = e.clientY - b.top; const h = hits.filter((q) => Math.hypot(q[0] - X, q[1] - Y) < q[2]).sort((p, q) => Math.hypot(p[0] - X, p[1] - Y) - Math.hypot(q[0] - X, q[1] - Y))[0]; if (h) pick(h[3]); } from = null; }); cv.addEventListener('pointercancel', () => { from = null; });
+  new ResizeObserver(draw).observe(cv); if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(draw); pick(stars.findIndex((s) => s.name === 'Sirius') > 0 ? stars.findIndex((s) => s.name === 'Sirius') : 1);
 }
 if (typeof document !== 'undefined') boot();

@@ -1,0 +1,11 @@
+/* near.css -- the star map, /star-map/ (internal #668). Layout only: the kit's tokens, the control set's own buttons and sliders. */
+.near{position:relative;width:100vw;margin-inline:calc(50% - 50vw);background:var(--bg2);display:grid}
+.near__sky{display:block;width:100%;height:min(86svh,820px);touch-action:pan-y;cursor:grab}
+.near__card{position:absolute;inset:24px auto auto max(24px,calc(50vw - 600px));max-width:22rem;padding:20px;border-radius:20px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:12px}
+.near__name{margin:0;font:600 clamp(1.8rem,3.4vw,2.8rem)/1.05 var(--head)}
+.near__card dl{margin:0;display:grid;gap:8px}.near__card dl div{display:grid;grid-template-columns:1fr auto;gap:16px}.near__card dt{color:var(--dim)}.near__card dd{margin:0;font-family:var(--mono)}
+.near__step{display:flex;gap:8px}
+.near__ctl{display:grid;gap:8px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));padding:12px max(24px,calc(50vw - 600px)) 24px}
+.near__ctl label{display:grid;gap:4px}.near__ctl .ui-range{width:100%}
+#starmap-table tbody tr{cursor:pointer}#starmap-table tbody tr[aria-current]{background:var(--panel2)}
+@media(max-width:760px){.near__sky{height:66svh}.near__card{position:static;max-width:none;margin:0 16px 12px;order:2}.near__ctl{order:3;padding-inline:16px}.near__card dl{gap:4px}}
