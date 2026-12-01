@@ -49,9 +49,10 @@ check(old.seconds === 0, 'and plain no-cache, the header of before, gave the edg
 const uses = [...code.matchAll(/"s3:\/\/\$BUCKET\/([\w/-]+)"[^\n]*(?:\\\n[^\n]*)*?--cache-control "\$(\w+)"/g)].map((m) => [m[1], m[2]]);
 const revalidated = [...new Set(uses.filter(([, v]) => v === 'REVALIDATE').map(([p]) => p))].sort();
 // long-light/ since 2026-12-01 (internal #662): its page, style and script, three uploads, twenty-nine to thirty-two.
+// welcome/ since 2026-12-01 (internal #663): its page, style and script, three uploads, thirty-two to thirty-five.
 // print/ since 2.0.0 (forge #161, b200-f6-learn): the paper models' page and its PDFs, synced by a block of its own.
 // audio/ since 2.0.1: only its indexes (*.json); the clips stay long-lived (LONG), and the indexes are invalidated by name.
-check(JSON.stringify(revalidated) === JSON.stringify(['_gz/css', '_gz/js', 'audio', 'css', 'embed', 'events', 'js', 'lab', 'long-light', 'model', 'o', 'press', 'print', 'share', 't', 'vendor']), `the folders stored for revalidation are the app's and the pages' (${revalidated})`);
+check(JSON.stringify(revalidated) === JSON.stringify(['_gz/css', '_gz/js', 'audio', 'css', 'embed', 'events', 'js', 'lab', 'long-light', 'model', 'o', 'press', 'print', 'share', 't', 'vendor', 'welcome']), `the folders stored for revalidation are the app's and the pages' (${revalidated})`);
 // The growth pages (scripts/seo_pages.py) are synced by a loop over pages-dirs.txt, share/ among them: the same list is invalidated.
 check(/"s3:\/\/\$BUCKET\/\$dir" --cache-control "\$REVALIDATE"/.test(code) && /PATHS\+=\("\/\$dir\/\*"\)/.test(code), 'every directory in pages-dirs.txt carries it and is invalidated by the same list');
 // Seventeen until 2.0.0, then twenty-two: print/'s page and PDFs (b200-f6-learn), and assets/ and creators/ as HTML,
@@ -61,7 +62,7 @@ check(/"s3:\/\/\$BUCKET\/\$dir" --cache-control "\$REVALIDATE"/.test(code) && /P
 // codes, each folder and each language sitemap invalidated by the loop beside PATHS (checked just below).
 // Twenty-eight with the sky events' calendar files (events/*.ics as text/calendar, internal #105).
 // A new upload changes the count here on purpose.
-check(!/--cache-control "no-cache"/.test(code) && (code.match(/--cache-control "\$REVALIDATE"/g) || []).length === 32, 'no upload still says a literal no-cache: all thirty-two read $REVALIDATE');
+check(!/--cache-control "no-cache"/.test(code) && (code.match(/--cache-control "\$REVALIDATE"/g) || []).length === 35, 'no upload still says a literal no-cache: all thirty-five read $REVALIDATE');
 const langLoops = [...code.matchAll(/for code in ([a-z ]+); do/g)].map((m) => m[1].trim());
 check(langLoops.length === 3 && langLoops.every((l) => l === 'es fr de pt ru uk zh hi he ar'), `the language folders are synced, their sitemaps uploaded and both invalidated, for the same ten codes (${langLoops})`);
 check(/"s3:\/\/\$BUCKET\/\$code" --cache-control "\$REVALIDATE"/.test(code) && /PATHS\+=\("\/\$code\/\*" "\/sitemap-pages-\$code\.xml"\)/.test(code), 'each language folder is stored for revalidation and invalidated with its sitemap');

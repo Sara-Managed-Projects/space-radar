@@ -1279,6 +1279,10 @@ jobs:
         run: node tests/test_precompress.mjs
       - name: "the star map: turns keep distances, the pole is up, labels do not collide (internal #668)"
         run: node tests/test_starmap.mjs
+      - name: "the landing page: the film's sums, the light path, true prices (internal #663)"
+        run: node tests/test_landing_pages.mjs
+      - name: "the landing page's media: the list, the refusals, and that no step of the deploy can remove it (internal #663)"
+        run: python3 tests/test_welcome_media.py
       - name: "the long light: nine stops, each with its source; no dot over the opening text (internal #662)"
         run: node tests/test_long_light.mjs
       # 0077 W3-e: begin
