@@ -232,7 +232,7 @@ const wrk = (id, path) => ({ id, type: 'worker', url: BASE + path });
   const inline = /<script>\nif \('serviceWorker'[\s\S]*?<\/script>/.exec(html);
   check(inline && /serviceWorker\.controller && self === top/.test(inline[0]) && /__srTouched = true/.test(inline[0]), 'index.html asks for ui/fresh.js only where a worker answers, and never in a frame');
   const off = readFileSync(join(ROOT, 'site/js/ui/offline.js'), 'utf8');
-  check(/if \(!asked\) \{ moved\(\); return; \}/.test(off) && /asked = true; waiting\.postMessage\(\{ type: 'sr-skip-waiting' \}\)/.test(off), 'ui/offline.js reloads the tab whose Reload was pressed, and no other');
+  check(/if \(!asked\) \{ moved\(\); return; \}/.test(off) && /asked = true; waiting\.postMessage\(TAKE_OVER\)/.test(off), 'ui/offline.js reloads the tab whose Reload was pressed, and no other');
 }
 
 if (problems.length) { for (const p of problems) console.error(`::error::${p}`); process.exit(1); }

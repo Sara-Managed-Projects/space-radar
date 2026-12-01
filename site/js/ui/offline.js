@@ -27,6 +27,8 @@ import { toast } from './share.js';
 /** How often an open page asks whether a newer build exists (the browser also asks on every visit). */
 export const UPDATE_CHECK_MS = 60 * 60 * 1000;
 const TOAST_MS = 4000;
+/** What a waiting worker is told when the person presses Reload (site/sw.js). */
+const TAKE_OVER = { type: 'sr-skip-waiting' };
 
 /**
  * Whether this page should have a worker, and why not. Pure.
@@ -135,7 +137,7 @@ export async function createOffline(ctx) {
     if (!waiting || !sw.controller) return;
     // ...and is never asked: the newer build takes over between two trips (spec 0036).
     if (ctx && ctx.autopilot && ctx.autopilot.engaged) { ctx.autopilot.updateWaiting(waiting); return; }
-    offerReload(() => { asked = true; waiting.postMessage({ type: 'sr-skip-waiting' }); });
+    offerReload(() => { asked = true; waiting.postMessage(TAKE_OVER); });
   };
   function offerReload(press) {
     const node = toast(COPY.offline.updateReady, TOAST_MS);
