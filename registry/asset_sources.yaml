@@ -555,7 +555,7 @@ sources:
     offline: shipped
     checked: 2026-10-28
     pins:
-      - {file: site/data/deep/catalogue.bin, sha256: 435ccefb48a8a960975962efdd125f63014421e3447badd775da65f42da71487}
+      - {file: site/data/deep/catalogue.bin, sha256: 59b27eb97d399bf0532a675aa111b942c8c6f2aab24dcff8a7fa4da4603ee0ab}
       - {file: site/data/deep/catalogue-oc.bin, sha256: f0f86d58ae1e49fecb2f629748aa6a9047c439eecc531947a9f71ca7b0c77388}
   - id: harris-mwgc
     name: Harris, Catalog of Parameters for Milky Way Globular Clusters (1996, 2010 edition), mwgc.dat

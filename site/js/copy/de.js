@@ -147,6 +147,7 @@ const TYPES = {
   'barred spiral galaxy seen nearly edge-on': 'Balkenspiralgalaxie, fast von der Kante gesehen',
   'pair of colliding galaxies': 'Paar kollidierender Galaxien',
   'cavity in the interstellar medium': 'Hohlraum im interstellaren Medium',
+  'pre-planetary nebula': 'präplanetarischer Nebel',
   'light echo round an erupted star': 'Lichtecho um einen ausgebrochenen Stern',
 };
 
@@ -8127,3 +8128,129 @@ Object.assign(COPY, {
   }
 });
 // batch b: end
+
+// Batch A of objects read off photographs (2026-11-30): IC 443, Tycho, SN 1006, the Boomerang and the Bubble
+Object.assign(COPY, {
+ "deepPhotoA": {
+  "card": {
+   "ic443": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
+   "tycho": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
+   "sn1006": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
+   "boomerang": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
+   "bubble": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft."
+  },
+  "rows": {
+   "dso-ic-443": [
+    [
+     "Das Licht",
+     "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
+    ],
+    [
+     "Die Farben",
+     "Das Leuchten verschiedener Gase, dem die Urheber des Fotos je eine Farbe gegeben haben. Ein Auge sähe es anders."
+    ],
+    [
+     "Die Tiefe",
+     "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
+    ],
+    [
+     "Das Foto",
+     "Carsten Frenzl · CC BY 2.0"
+    ],
+    [
+     "Prüfung",
+     "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+    ]
+   ],
+   "dso-tycho-remnant": [
+    [
+     "Das Licht",
+     "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
+    ],
+    [
+     "Die Farben",
+     "Röntgenstrahlung, die kein Auge sieht, als Farben gezeigt: Rot für die energieärmste, Blau für die energiereichste."
+    ],
+    [
+     "Die Tiefe",
+     "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
+    ],
+    [
+     "Das Foto",
+     "NASA/CXC/Chinese Academy of Sciences/F. Lu et al. · public domain"
+    ],
+    [
+     "Prüfung",
+     "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+    ]
+   ],
+   "dso-sn-1006": [
+    [
+     "Das Licht",
+     "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
+    ],
+    [
+     "Die Farben",
+     "Röntgenstrahlung, die kein Auge sieht, als Farben gezeigt: Rot für die energieärmste, Blau für die energiereichste."
+    ],
+    [
+     "Die Tiefe",
+     "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
+    ],
+    [
+     "Das Foto",
+     "NASA/CXC/Middlebury College/F. Winkler · public domain"
+    ],
+    [
+     "Prüfung",
+     "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+    ]
+   ],
+   "dso-boomerang-nebula": [
+    [
+     "Das Licht",
+     "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
+    ],
+    [
+     "Die Farben",
+     "Das Licht eines einzigen Filters, von den Urhebern des Fotos blau gefärbt. Ein Auge sähe es anders."
+    ],
+    [
+     "Die Tiefe",
+     "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
+    ],
+    [
+     "Das Foto",
+     "European Space Agency, NASA · public domain"
+    ],
+    [
+     "Prüfung",
+     "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+    ]
+   ],
+   "dso-bubble-nebula": [
+    [
+     "Das Licht",
+     "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
+    ],
+    [
+     "Die Farben",
+     "Das Leuchten verschiedener Gase, dem die Urheber des Fotos je eine Farbe gegeben haben. Ein Auge sähe es anders."
+    ],
+    [
+     "Die Tiefe",
+     "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
+    ],
+    [
+     "Das Foto",
+     "NASA, ESA, Hubble Heritage Team · public domain"
+    ],
+    [
+     "Prüfung",
+     "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+    ]
+   ]
+  }
+ }
+});
+// batch A: end
