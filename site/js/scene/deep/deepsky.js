@@ -223,7 +223,7 @@ export function createDeepSky(THREE, env = {}) {
       h.mod = mod;
       const rec = env.recordById ? env.recordById(h.def.record) : null;
       // (stage c) quality, selectedId and pictureShare as functions: the LMC reads the Tarantula's photograph and the selection.
-      h.hero = mod.createHero(THREE, { profile: h.profile, record: rec, gas, quality: env.quality, selectedId: env.selectedId, pictureShare: env.pictureShare, recordById: env.recordById }); // 0076 W4-a: recordById, for M31's companions
+      h.hero = mod.createHero(THREE, { profile: h.profile, record: rec, gas, quality: env.quality, selectedId: env.selectedId, subjectId: env.subjectId, pictureShare: env.pictureShare, recordById: env.recordById }); // 0076 W4-a: recordById, for M31's companions
       group.add(h.hero.group);
       placeHero(h);
     }).catch((e) => console.warn('deep: hero', h.def.id, 'did not load', e)).finally(() => { pending.delete(h.loading); h.loading = null; });
@@ -292,8 +292,8 @@ export function createDeepSky(THREE, env = {}) {
       const size = h.def.stub && h.def.stub.sizeLy, span = h.def.stub && h.def.stub.span;
       const r = (size || span) && env.recordById ? env.recordById(h.def.record) : null;
       if (!r || !centreOf(r, _v)) continue;
-      if (span) { // one we stand inside of (the Radcliffe Wave): drawn from this far to that far from its middle, light-years, never as a costly one
-        const ly = _v.distanceTo(camera.position) * stage.unitKm / 9460730472580.8, on = ly > span[0] && ly < span[1];
+      if (span) { // one we stand inside of (the Radcliffe Wave): only while it is chosen or a stop's subject, from this far to that far from its middle (ly), never as a costly one
+        const ly = _v.distanceTo(camera.position) * stage.unitKm / 9460730472580.8, on = ly > span[0] && ly < span[1] && [selectedId, env.subjectId ? env.subjectId() : null].includes(r.id);
         px.set(r.id, on ? 200 : 0);
         levels.set(r.id, on ? 2 : 0);
         continue;
@@ -356,7 +356,7 @@ export function createDeepSky(THREE, env = {}) {
           }
           h.idleSince = 0;
         } else if (!h.idleSince) h.idleSince = now;
-        else if (now - h.idleSince > HERO_KEEP_MS && lv === 0 && now > (h.keepUntil || 0)) dropHero(h);
+        else if (now - h.idleSince > (h.def.stub && h.def.stub.span ? 0 : HERO_KEEP_MS) && lv === 0 && now > (h.keepUntil || 0)) dropHero(h);
         h.steps = steps;
       }
       h.level = lv;

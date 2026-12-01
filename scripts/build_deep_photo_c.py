@@ -18,7 +18,7 @@ from build_deep_photogalaxy import axes, cells_of, relight, ellipse, sech2, comp
 
 SIZE_MAX = 64.0
 M82 = dict(near=785.0, width_arcmin=7.91, north=-50.1, star=(0.5297, 0.490), pa=65, incl=80, side=-1, work=1280,
-    optical="m82/1.jpg", infrared="m82/15.jpg", n_disc=34000, n_wind=38000)
+    optical="m82/1.jpg", infrared="m82/15.jpg", n_disc=32000, n_wind=33000)
 
 
 def write(name, ux, uy, z, size, light, np, rnd):
