@@ -43,5 +43,5 @@
 .film.stills .hour{position:relative;inset:auto;opacity:1;transition:none;height:100svh;min-height:560px;overflow:clip;pointer-events:auto}
 .film.stills .still{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.film.stills .hour>:not(.still){z-index:1}.film.stills .h0>:not(.still){position:relative}
 @media(max-width:760px){.pair figure:first-child{height:44svh}.pair figure:nth-child(2){height:88svh}.pair figure:nth-child(2) img{object-position:40% 50%;transform:translateY(-16%) scale(1.02)}.pair::after{inset:66% 0 0}.ground img{object-position:62% 50%}.fig .ridges{height:62%}.h0 .lead{white-space:normal;max-width:30ch;inset-block-start:76svh}.h0 .go{bottom:8svh}.clock{inset:13vh auto auto 20px;inset-inline:20px auto}}
-.list li a{max-width:56%}
-@media(max-width:760px){.list li a{max-width:none;align-content:end;min-height:44svh;padding-block:24px}.list li .list__pic{inset:0 0 38%;opacity:.95}.list li .list__pic::after{background:linear-gradient(transparent 55%,black)}}
+.list li a{max-width:none;padding-inline-end:54%}.list li .list__pic{inset-inline-start:50%}.scene.dawn>div{bottom:37svh}
+@media(max-width:760px){.list li a{max-width:none;padding-inline-end:0;align-content:end;min-height:44svh;padding-block:24px}.list li .list__pic{inset:0 0 38%;opacity:.95}.list li .list__pic::after{background:linear-gradient(transparent 55%,black)}}
