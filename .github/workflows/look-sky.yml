@@ -7,7 +7,7 @@ jobs:
     timeout-minutes: 100
     strategy:
       fail-fast: false
-      matrix: { set: [earth, saturn, deep, far] }
+      matrix: { set: [earth, deep, deep2, far, gal] }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
