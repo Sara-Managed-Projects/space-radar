@@ -1,0 +1,26 @@
+name: look-pages
+# A never-merged branch's own run: the guard tests of a branch that has no pull request, and pictures of its pages.
+on: {push: {branches: [look/star]}}
+permissions: {contents: read}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: |
+          pip install -q pyyaml pillow fonttools brotli; mkdir -p out; python3 scripts/build_seo.py --out /tmp/seo --no-share > out/build.txt 2>&1 || true
+          t() { echo "== $*"; timeout 900 "$@" > /tmp/o 2>&1 && echo "GREEN $*" >> out/log.txt || { echo "RED $*" >> out/log.txt; tail -4 /tmp/o | cut -c1-300 >> out/log.txt; }; }
+          t python3 scripts/seo_i18n.py extract --built /tmp/seo --check; t python3 scripts/seo_i18n.py check; t python3 scripts/seo_i18n.py coverage --built /tmp/seo --require-full; t python3 scripts/check_seo.py --out /tmp/seo
+          for c in test_seo_pages test_seo_i18n test_seo; do t python3 tests/$c.py; done
+          grep -oE 'node tests/test_[a-z0-9_]+\.mjs$' .github/workflows/ci.yml | sort -u | grep -vE "minify_real" > /tmp/n; while read -r a b; do t $a $b < /dev/null; done < /tmp/n
+          grep -c GREEN out/log.txt; grep -A4 RED out/log.txt || true
+          cp -r site /tmp/www; cp -r /tmp/seo/* /tmp/www/ ; (cd /tmp/www && nohup python3 -m http.server 8177 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
+          [ -f look.mjs ] && docker run --rm --network host -u "$(id -u):$(id -g)" -e HOME=/tmp -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 -v "$PWD:/work" -w /work mcr.microsoft.com/playwright:v1.49.1-jammy bash -c 'npm install --no-save --no-audit --no-fund playwright@1.49.1 >/dev/null && node look.mjs' || true
+          for p in star; do ls out/$p-*.png >/dev/null 2>&1 && montage -label '%t' out/$p-*.png -tile 4x -geometry 480x480+6+6 -background '#111' -fill white out/sheet-$p.jpg; done; cat out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: pages, path: out}
