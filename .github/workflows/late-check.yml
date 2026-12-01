@@ -1,0 +1,50 @@
+name: late-check
+on:
+  push:
+    branches: ["look/boot-diet"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [A, B, C, D]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with: {ref: main, path: main-tree}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Build both trees as a deploy does, with the live site's small saved files
+        run: |
+          set -euo pipefail
+          python3 scripts/minify_site.py --out "$RUNNER_TEMP/b" --tree --esbuild auto --node node
+          cp -RL "$RUNNER_TEMP/b" served
+          (cd main-tree && python3 scripts/minify_site.py --out "$RUNNER_TEMP/m" --tree --esbuild auto --node node)
+          cp -RL "$RUNNER_TEMP/m" served-main
+          node scripts/check_built_tree.mjs --built "$RUNNER_TEMP/b"
+          mkdir -p served/data/v1
+          python3 - <<'PY'
+          import json, urllib.request
+          base = "https://dus32w6mqcntr.cloudfront.net/data/v1/"
+          get = lambda n: urllib.request.urlopen(urllib.request.Request(base + n, headers={"User-Agent": "space-radar look workflow"}), timeout=90).read()
+          raw = get("index.json"); idx = json.loads(raw)
+          open("served/data/v1/index.json", "wb").write(raw)
+          for sid, row in idx.get("snapshots", {}).items():
+              if isinstance(row, dict) and isinstance(row.get("bytes"), int) and (row["bytes"] <= 1_200_000 or sid == "gibs-clouds"):
+                  try: open(f"served/data/v1/{sid}.json", "wb").write(get(sid + ".json"))
+                  except Exception as e: print("no", sid, e)
+          PY
+          cp -R served/data/v1 served-main/data/
+          python3 scripts/stamp_sw.py --site served --out "$RUNNER_TEMP/sw.js" && cp "$RUNNER_TEMP/sw.js" served/sw.js
+      - name: The browser
+        run: |
+          mkdir -p out
+          docker run --rm --network host --init -v "$PWD:/work" -w /work -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 mcr.microsoft.com/playwright:v1.49.1-jammy \
+            bash -c 'npm install --no-save --no-audit --no-fund playwright@1.49.1 >/dev/null && timeout 2100 node late-check.mjs ${{ matrix.part }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "late-${{ matrix.part }}", path: out, retention-days: 14}
