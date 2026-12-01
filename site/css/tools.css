@@ -1,0 +1,26 @@
+/* tools.css -- the question pages (internal #676). Layout only: tokens and the shared controls. */
+.ph h1{line-height:1.1}
+.tool>p,.tool>h2,.tool>.callout,.tool>.tool__in{max-width:var(--measure)}
+.tool__in{display:grid;gap:8px;max-width:26rem;margin:24px 0}.tool__in label{font-weight:600}.tool__in p{margin:0}
+.tool__in .ui-field__in{color-scheme:dark;padding-inline-start:8px}
+.tool__now{font:600 clamp(1.5rem,3vw,2.25rem)/1.2 var(--head);margin:24px 0 8px}
+.tool__t{width:100%}.tool__t tbody th{text-align:start;font-weight:600}.tool__t td{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr}
+[dir=rtl] .tool__t td{text-align:right}
+.tool__t tbody tr{--v:0%;background:linear-gradient(var(--tint-sky),var(--tint-sky)) left bottom/var(--v) 2px no-repeat}
+[dir=rtl] .tool__t tbody tr{background-position:right bottom}
+.tool .tool__t thead th{white-space:normal;vertical-align:bottom;min-width:0}.tool .tool__t tbody th{font:600 1rem/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--tx);background:none;vertical-align:middle}
+.tool .tool__t tbody td:nth-child(2){font-size:1.25rem;font-weight:600;color:var(--tx)}
+.tool .cta .btn{white-space:normal;max-width:100%;text-align:center}
+@media(max-width:760px){.tool .tool__t :is(th,td){padding-inline:8px}.tool .tool__t thead th{letter-spacing:.02em;hyphens:auto}}
+.tool .tool__t tbody td{vertical-align:middle}[dir=rtl] [data-tool="age-on-other-planets"] td:nth-child(3){direction:rtl}
+.tool__fig{margin:24px 0}.tool__cv{display:block;width:100%;height:420px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
+.tool__fig figcaption{color:var(--dim);margin:12px 0;max-width:var(--measure)}
+[data-tool="age-on-other-planets"] .tool__cv{aspect-ratio:2;height:auto}
+@media(max-width:760px){[data-tool="age-on-other-planets"] .tool__cv{aspect-ratio:4/9}}
+.tool__yr{display:none}.tool__yr summary{cursor:pointer;min-height:44px;align-content:center}.tool__yr p{margin:0;font-weight:400;color:var(--dim)}
+[data-tool="age-on-other-planets"] td:nth-child(3){white-space:nowrap}
+@media(max-width:400px){[data-tool="age-on-other-planets"].tool .tool__t :is(th,td){padding-inline:6px}[data-tool="age-on-other-planets"].tool .tool__t tbody td:nth-child(2){font-size:1rem}[data-tool="age-on-other-planets"] .tool__t tbody td{font-size:.8125rem;letter-spacing:-.03em}}
+@media(max-width:360px){[data-tool="age-on-other-planets"] :is(th,td):nth-child(4){display:none}[data-tool="age-on-other-planets"] .tool__n{display:none}.tool__yr{display:block}}
+[data-tool="how-far-are-the-planets"] .tool__cv{height:360px}
+.tool .tool__yr :is(p,summary){white-space:normal}.tool__yr{width:6.2rem}.tool__yr p{font-size:.8125rem;line-height:1.3}@media(max-width:360px){[data-tool="age-on-other-planets"].tool .tool__t :is(th,td){padding-inline:4px}}
+.tool .tool__yr[open] summary{margin-block-end:12px}
