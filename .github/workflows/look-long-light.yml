@@ -1,0 +1,18 @@
+name: look-long-light
+# A never-merged branch's own look: pictures of /long-light/ at three sizes, and a contact sheet.
+on: {push: {branches: [look/long-light]}}
+permissions: {contents: read}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          nohup python3 -m http.server 8177 --directory site --bind 127.0.0.1 >/dev/null 2>&1 &
+          mkdir -p out; sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
+          docker run --rm --network host -u "$(id -u):$(id -g)" -e HOME=/tmp -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 -v "$PWD:/work" -w /work mcr.microsoft.com/playwright:v1.49.1-jammy bash -c 'npm install --no-save --no-audit --no-fund playwright@1.49.1 >/dev/null && node look.mjs'
+          for s in 1440 390 320; do montage -label '%t' out/$s-*.png -tile $([ $s = 1440 ] && echo 3x || echo 5x) -geometry $([ $s = 1440 ] && echo 560x || echo 300x)+6+6 -background '#111' -fill white out/sheet-$s.jpg; done; cat out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: look, path: out}
