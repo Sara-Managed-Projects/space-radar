@@ -37,7 +37,6 @@ import {
   GEO_SATELLITES, IMAGE_W, IMAGE_H, REFRESH_MS, START_DELAY_MS, BLANK_MAX_BYTES, RETRY_MISSING_MS, MISSING_RETRIES,
   domainsUrl, mapUrl, parseDomains, candidateSlots, cloudMode,
 } from '../data/gibs.js';
-import { satelliteClouds, composeClouds, isBlank } from './cloudcompose.js';
 import { setLiveClouds, setLiveCloudsShown } from './earth.js';
 import { COPY, t, ageInWords, timeText } from '../copy/en.js';
 import { decide, readSaved, savedUrl } from '../data/readorder.js';
@@ -54,6 +53,7 @@ function blobOf(pic) {
 
 /** Main-thread stand-in for scene/cloudworker.js, for a browser without module workers or OffscreenCanvas. */
 function mainThreadComposer() {
+  const kit = () => import('./cloudcompose.js'); // the worker's own arithmetic: fetched here only where there is no worker
   const held = new Map();
   return {
     async picture(id, subLonDeg, blob) {
@@ -65,12 +65,13 @@ function mainThreadComposer() {
       ctx.drawImage(bitmap, 0, 0, IMAGE_W, IMAGE_H);
       if (bitmap.close) bitmap.close();
       const rgba = ctx.getImageData(0, 0, IMAGE_W, IMAGE_H).data;
+      const { isBlank, satelliteClouds } = await kit();
       if (isBlank(rgba)) return { ok: false, blank: true };
       held.set(id, { ...satelliteClouds(rgba, IMAGE_W, IMAGE_H, subLonDeg), subLonDeg });
       return { ok: true, blank: false };
     },
     async compose() {
-      return { data: composeClouds([...held.values()], IMAGE_W, IMAGE_H, 4) };
+      return { data: (await kit()).composeClouds([...held.values()], IMAGE_W, IMAGE_H, 4) };
     },
     kind: 'main-thread',
   };

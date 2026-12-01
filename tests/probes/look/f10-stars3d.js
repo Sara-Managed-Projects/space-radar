@@ -37,6 +37,7 @@ const snap = async (name, note, settleMs = 6000) => {
 };
 
 try {
+  if (sr.wantTiers) sr.wantTiers(); // since 2026-12-01 it comes with the first rung
   await until(() => !!sr.starTiers, 120000, 500);
   if (!sr.starTiers) out.problems.push('scene/stars3dtiles.js never attached (ctx.starTiers)');
   sr.setLayerOn('stars', true);

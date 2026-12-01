@@ -35,7 +35,7 @@ import { loadCss } from './latercss.js';
 import { write as writeUrl } from './urlstate.js';
 import { SIDE_FIGURES } from '../data/sideviews.js';
 import { stage, SUN_INERTIAL } from '../scene/stage.js';
-import { LY_KM } from '../scene/stars3d.js';
+import { LY_KM } from '../scene/starnames.js';
 import { eqToEcl, dirOf } from '../sky/figures.js';
 
 /** The slider's far end, and where "Fly out" stops: past 70 degrees every figure here is streaks. */
