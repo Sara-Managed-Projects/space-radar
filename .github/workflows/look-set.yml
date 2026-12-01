@@ -2,19 +2,22 @@ name: look-set
 on: { push: { branches: ['look/b5set'] } }
 permissions: { contents: read }
 jobs:
-  set:
+  two:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [4fea185d, feat/welcome-night]
+        test: [test_refusals, test_seo_growth]
     steps:
       - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: |
-          grep -hoE 'pip install [^|&]*' .github/workflows/ci.yml | sort -u | head -20; pip install -q pyyaml pillow fonttools brotli numpy scipy jsonschema 2>/dev/null || true; mkdir -p out; npm ci --silent 2>/dev/null || true
-          grep -oE '^ +run: (node|python3) [^|&]*$' .github/workflows/ci.yml | sed 's/^ *run: //' | sort -u > out/list.txt; wc -l out/list.txt
-          while read -r l; do timeout 900 bash -c "$l" < /dev/null > /tmp/o 2>&1 && echo "GREEN $l" >> out/log.txt || { echo "RED $l" >> out/log.txt; tail -4 /tmp/o | cut -c1-260 >> out/log.txt; }; done < out/list.txt
-          grep -c '^GREEN' out/log.txt; grep -A4 '^RED' out/log.txt || true
+          git checkout -q "$(git rev-parse --verify -q 'origin/${{ matrix.ref }}' || git rev-parse '${{ matrix.ref }}')"; git log --oneline -1; pip install -q pyyaml pillow fonttools brotli numpy scipy jsonschema; mkdir -p out
+          set +e; S=$(date +%s); timeout 6000 python3 tests/${{ matrix.test }}.py > out/full.txt 2>&1 < /dev/null; echo "exit $? after $(( $(date +%s) - S )) s" | tee -a out/full.txt; grep -E "^FAIL|failure|Traceback|Error:" out/full.txt | head -20 || true; tail -3 out/full.txt
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: set, path: out, retention-days: 7 }
+        with: { name: "two-${{ strategy.job-index }}", path: out, retention-days: 7 }
