@@ -1,7 +1,9 @@
 # Cameras whose own page allows embedding. One row per stream: the rights page, its words, the day they were read. scripts/seo_cameras.py
 # refuses a row without them. lat and lon say only whether it is day there: the Paranal and Llano de Chajnantor rows of
 # site/data/lists/observatories.json (Wikidata, CC0, joined to the Minor Planet Center's codes); Armazones takes Paranal's, its neighbour. Not here: cameras that show workers or private places, and any stream whose terms were not read.
-enabled: true
+# OFF since 2026-12-01: the rights are clear and the pictures are not live. Last-Modified that day: armazones 2026-08-12, armazones-south 2026-11-27,
+# alma 2020-03-21. Do not switch on without a check of the picture's own date, shown beside it.
+enabled: false
 cameras:
   - {id: armazones, lat: -24.6272, lon: -70.4042, zone: America/Santiago, credit: ESO, host: www.eso.org, image: "https://www.eso.org/public/archive_webcams/armazonespano/public/pano_PV_960x.jpg", rights_url: "https://www.eso.org/public/outreach/webcams/", rights_words: "Feel free to embed these webcam images on other web pages", licence: "CC BY 4.0", read: "2026-12-01"}
   - {id: armazones-south, lat: -24.6272, lon: -70.4042, zone: America/Santiago, credit: ESO, host: www.eso.org, image: "https://www.eso.org/public/archive_webcams/armazonespanosouth/public/pano_PV_960x.jpg", rights_url: "https://www.eso.org/public/outreach/webcams/", rights_words: "Feel free to embed these webcam images on other web pages", licence: "CC BY 4.0", read: "2026-12-01"}

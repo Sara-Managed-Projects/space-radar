@@ -14,6 +14,8 @@ for key, val in (("rights_url", ""), ("rights_words", ""), ("read", ""), ("image
     d = copy.deepcopy(doc)
     d["cameras"][0][key] = val
     assert s.check(d), key
+assert doc["enabled"] is False and s.pages("https://www.spaceradar.ai") == [], "off: the pictures are months or years old (registry/cameras.yaml)"
+s.load = lambda: {**doc, "enabled": True}
 body = s.pages("https://www.spaceradar.ai")[0].body
 assert "<img" not in body and "<iframe" not in body and ' src="http' not in body
 assert body.count("Credit:") == len(doc["cameras"])

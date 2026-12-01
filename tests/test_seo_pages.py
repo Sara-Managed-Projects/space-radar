@@ -531,7 +531,7 @@ ok(not re.search(r"\{\{|\bTODO\b|\blorem\b", "".join(f.read_text(encoding="utf-8
 import seo_reach  # noqa: E402
 ok((BUILT / "pages-dirs.txt").read_text(encoding="utf-8").split() == sorted({"about", "accuracy", "country", "events", "first-pull-request", "iss", "launches", "links", "moon-phases-tides-orbits", "nasa-eyes-alternative", "planets-tonight", "print", "privacy", "read", "satellites", "sky-photo", "sources", "starlink", "teachers", "state-of-space", "close-calls"}
                                                                              | {"assets", "creators", *seo_reach.COMPARISONS}
-                                                                             | {"cameras", "near-earth-asteroids", "star-map"}),  # research train (catalogues): asteroids (scripts/seo_neo.py)
+                                                                             | {"near-earth-asteroids", "star-map"}),  # research train (catalogues): asteroids (scripts/seo_neo.py)
    "pages-dirs.txt lists the directories deploy.sh must ship")
 
 # --- the share pictures ----------------------------------------------------------------------------------
