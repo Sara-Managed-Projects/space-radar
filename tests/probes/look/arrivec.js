@@ -22,4 +22,8 @@ for (const [az, po, k] of [[5, 0, 1], [20, 0, 1], [45, 0, 1], [85, 0, 1], [0, -4
   await sleep(4500);
   await snap(`${String(i++).padStart(2, '0')}-az${az}-po${po}-x${k}`, `turned ${az}, ${po} at ${k}`);
 }
+rig.flyTo({ azimuth: a0, polar: p0, distance: d0, ms: 0 });
+sr.deselect(); await sleep(6000); await snap('10-let-go', 'deselected');
+await go(ID, null, 15000); await stage('earth', 9000); await snap('11-earth', 'from the wave straight to the Earth');
+out.labels = document.getElementById('labels').style.opacity;
 return finish(out);
