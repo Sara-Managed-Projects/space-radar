@@ -258,7 +258,7 @@ function state() {
   if (!stateAsked) {
     stateAsked = (async () => {
       try {
-        const hit = await (await caches.open(STATE_CACHE)).match(stateKey());
+        const hit = await caches.match(stateKey(), { cacheName: STATE_CACHE }); // and makes no cache by asking
         const got = hit ? await hit.json() : null;
         if (got && got.pins && typeof got.pins === 'object') return got;
       } catch { /* unreadable: none */ }
@@ -269,6 +269,7 @@ function state() {
 }
 async function saveState() {
   const now = JSON.stringify(await state());
+  if (off) return;
   try { await (await caches.open(STATE_CACHE)).put(stateKey(), new Response(now)); } catch { /* see above */ }
 }
 
@@ -343,7 +344,10 @@ async function otherMaps(id) {
   return (await everyone('window')).filter((c) => c.id !== id && (isMap(c.url, base) || killAsked(c.url))).length;
 }
 
+// Switched off: the page that asked for it is still this worker's client, and what it loads is the network's and is not kept.
+let off = false;
 async function unregisterAndForget() {
+  off = true;
   try {
     const names = await caches.keys();
     await Promise.all(names.filter((n) => n.startsWith(PREFIX)).map((n) => caches.delete(n)));
@@ -537,7 +541,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(unregisterAndForget().then(() => fetch(request)));
     return;
   }
-  if (BUILD.kill) return;
+  if (BUILD.kill || off) return;
   const route = routeFor({
     url: request.url, method: request.method, mode: request.mode, range: request.headers.has('range'),
   }, scope());

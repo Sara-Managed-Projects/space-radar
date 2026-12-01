@@ -29,7 +29,7 @@ function world({ version = 'two', shells = {}, clients = [], net = {}, full = fa
     registration: { scope: BASE, active: active ? {} : null, unregister: async () => { w.gone = true; } },
     clients: { matchAll: async ({ type }) => w.clients.filter((c) => type === 'all' || c.type === type), get: async (id) => w.clients.find((c) => c.id === id), claim: async () => { w.claimed = true; } },
   };
-  const caches = { open: async (n) => cacheOf(n), keys: async () => [...store.keys()], delete: async (n) => store.delete(n) };
+  const caches = { open: async (n) => cacheOf(n), keys: async () => [...store.keys()], delete: async (n) => store.delete(n), match: async (k, { cacheName }) => (store.has(cacheName) ? cacheOf(cacheName).match(k) : undefined) };
   const fetch = async (r) => {
     const url = typeof r === 'string' ? r : r.url;
     w.log.push(url);
@@ -172,6 +172,9 @@ const wrk = (id, path) => ({ id, type: 'worker', url: BASE + path });
   check(pair.skipped === 0, 'never while another map is open, a frame included');
   await pair.say({ type: 'sr-skip-waiting' }, me);
   check(pair.skipped === 1, 'the person\'s own Reload still moves it');
+  const offw = world({ shells: { two: { 'index.html': 'h' } }, net: { '': 'the server', 'js/a.js': 'a' }, clients: [me] });
+  await offw.get('?sw=0', '', { mode: 'navigate', destination: 'document' });
+  check(await offw.get('js/a.js', 'me') === 'PASS' && offw.store.size === 0 && offw.gone, '?sw=0: nothing is answered from here any more, and nothing is kept again');
   const dead = world({ version: 'kill', shells: { one: {} }, clients: [me] });
   dead.store.set('sr-sw-state-v1', new Map());
   await dead.install(); await dead.activate();
