@@ -18,8 +18,8 @@ for page, slots in P.items():
     if not os.path.exists(f'{T}/{page}.html'): continue
     os.makedirs(f'{W}/{page}', exist_ok=True)
     s = open(f'{T}/{page}.html', encoding='utf-8').read()
-    for k, v in slots.items(): s = s.replace(f'<!--{k}-->', v)
     s = s.replace('<!--trips-->', ''.join(f'<li><a href="/t/{t}.html"><picture>{pic(n, "", sizes="36vw", pos=POS.get(n) or NONE)}</picture><b>{label}</b></a></li>' for n, t, label in TRIPS)).replace('<!--plans-->', part('plans')).replace('<!--foot-->', part('foot')).replace('<!--credits-->', part('credits')).replace('<!--morecredits-->', MORE.get(page, ''))
+    for k, v in slots.items(): s = s.replace(f'<!--{k}-->', v)
     bf = f"{M}/{'flight' if page == 'sky' else 'night'}/beats.json"
     if os.path.exists(bf):
         film = os.path.dirname(bf); count = len([f for f in os.listdir(film) if f.startswith('l')])

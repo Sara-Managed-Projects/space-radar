@@ -10,7 +10,7 @@ PICS = {'dusk': 'night/n01', 'plansky': 'night/n30', 'dawn': 'night/n68', 'figur
 def save(im, name, w):
     if im.width < w: return None
     r = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-    for ext, q in (('avif', 54), ('webp', 74)):
+    for ext, q in (('avif', 62), ('webp', 80)):
         p = os.path.join(OUT, f'{name}-{w}.{ext}')
         r.save(p, quality=q, **({'speed': 5} if ext == 'avif' else {'method': 5}))
     return w
@@ -26,7 +26,7 @@ def main():
         d, pat, keep = kind.split('=')[0], kind.split('=')[1], int(kind.split('=')[2]); fs = sorted(glob.glob(os.path.join(SRC, pat))); n = min(keep, len(fs)); os.makedirs(os.path.join(OUT, d), exist_ok=True)
         for i in range(n):
             im = Image.open(fs[round(i * (len(fs) - 1) / max(1, n - 1))]).convert('RGB')
-            for pre, w, q in (('l', 1600, 66), ('s', 780, 58)): im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(os.path.join(OUT, d, f'{pre}{i:03d}.webp'), quality=q, method=4)
+            for pre, w, q in (('l', 1920, 80), ('s', 1080, 74)): im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(os.path.join(OUT, d, f'{pre}{i:03d}.webp'), quality=q, method=4)
         b = os.path.join(os.path.dirname(fs[0]), 'beats.json')
         if os.path.exists(b): open(os.path.join(OUT, d, 'beats.json'), 'w').write(open(b).read())
         print(d, n, 'frames')
