@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import * as A from '../site/vendor/astronomy.js';
-import { weightOn, ageOn, readDay, readWeight, lightMinutes, kmFromEarth, AU_KM, DAY, jump, laps, ecliptic, onStrip, lightAu, orbitFrame, layoutLabels, lineCutsBox, jumpLabel, BAND } from '../site/js/pages/tools.js';
+import { weightOn, ageOn, readDay, readWeight, lightMinutes, kmFromEarth, AU_KM, DAY, jump, laps, ecliptic, onStrip, lightAu, orbitFrame, layoutLabels, lineCutsBox, jumpLabel } from '../site/js/pages/tools.js';
 const near = (a, b, e, m) => assert.ok(Math.abs(a - b) <= e, `${m || ''} ${a} is not ${b} within ${e}`);
 // the Moon pulls about a sixth as hard, Mars 0.38, Jupiter (at 1 bar) about 2.6
 near(weightOn(60, 1.62, 9.82), 10, 0.2, 'Moon'); near(weightOn(100, 3.73, 9.82), 38, 0.2, 'Mars'); near(weightOn(1, 25.92, 9.82), 2.64, 0.01, 'Jupiter');
