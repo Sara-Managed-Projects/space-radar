@@ -16,10 +16,11 @@
 .tool__fig{margin:24px 0}.tool__cv{display:block;width:100%;height:420px;border:1px solid var(--line);border-radius:16px;background:var(--bg2)}
 .tool__fig figcaption{color:var(--dim);margin:12px 0;max-width:var(--measure)}
 [data-tool="age-on-other-planets"] .tool__cv{aspect-ratio:2;height:auto}
-@media(max-width:760px){[data-tool="age-on-other-planets"] .tool__cv{aspect-ratio:1/2}}
+@media(max-width:760px){[data-tool="age-on-other-planets"] .tool__cv{aspect-ratio:4/9}}
 .tool__yr{display:none}.tool__yr summary{cursor:pointer;min-height:44px;align-content:center}.tool__yr p{margin:0;font-weight:400;color:var(--dim)}
 [data-tool="age-on-other-planets"] td:nth-child(3){white-space:nowrap}
 @media(max-width:400px){[data-tool="age-on-other-planets"].tool .tool__t :is(th,td){padding-inline:6px}[data-tool="age-on-other-planets"].tool .tool__t tbody td:nth-child(2){font-size:1rem}[data-tool="age-on-other-planets"] .tool__t tbody td{font-size:.8125rem;letter-spacing:-.03em}}
 @media(max-width:360px){[data-tool="age-on-other-planets"] :is(th,td):nth-child(4){display:none}[data-tool="age-on-other-planets"] .tool__n{display:none}.tool__yr{display:block}}
 [data-tool="how-far-are-the-planets"] .tool__cv{height:360px}
 .tool .tool__yr :is(p,summary){white-space:normal}.tool__yr{width:6.2rem}.tool__yr p{font-size:.8125rem;line-height:1.3}@media(max-width:360px){[data-tool="age-on-other-planets"].tool .tool__t :is(th,td){padding-inline:4px}}
+.tool .tool__yr[open] summary{margin-block-end:12px}
