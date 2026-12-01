@@ -18,7 +18,7 @@ from build_deep_photogalaxy import axes, cells_of, relight, ellipse, sech2, comp
 
 SIZE_MAX = 64.0
 M82 = dict(near=785.0, width_arcmin=7.91, north=-50.1, star=(0.5297, 0.490), pa=65, incl=80, side=-1, work=1280,
-    optical="m82/1.jpg", infrared="m82/15.jpg", n_disc=30000, n_wind=41000)
+    optical="m82/1.jpg", infrared="m82/15.jpg", n_disc=34000, n_wind=38000)
 
 
 def write(name, ux, uy, z, size, light, np, rnd):
@@ -65,9 +65,9 @@ def draw(density, x, y, near, K, rnd, np, N=240):
     return out
 
 
-def points(a, X, Y, px, n, np, rnd, floor=0.004, least=1, soft=1.75, most=8, jitter=0.35):
+def points(a, X, Y, px, n, np, rnd, floor=0.004, least=1, soft=1.75, most=8, jitter=0.35, share=0.72):
     """The light of one layer as points: (west, north, size, light). Bright cells are laid down several times."""
-    h, w = a.shape[:2]; cx, cy, cell, col = cells_of(a.mean(2) / 255, a, int(n * 0.72), np, floor, least)
+    h, w = a.shape[:2]; cx, cy, cell, col = cells_of(a.mean(2) / 255, a, int(n * share), np, floor, least)
     col = relight(cx, cy, cell, col, a, soft, np); wt = col.mean(1) * cell ** 2; lo, hi = 1e-6, float(wt.max())
     cap = np.clip(np.floor(col.mean(1) * 0.6 / 4), 1, most)
     for _ in range(50):
@@ -133,6 +133,7 @@ def m82_light(refs, np):
     g = a.copy(); g[..., 0] = np.minimum(a[..., 0], np.maximum(a[..., 1], a[..., 2]) * (1.02 + 1.0 * (1 - off)) + 3 * (1 - off))
     lum = g.max(2, keepdims=True); fl = 17 + 10 * off[..., None]; g = g * np.clip((lum - fl) / (255 - fl), 0, 1) / np.maximum(lum / 255, 1e-3)
     g *= (np.clip((1.16 - ellipse(X, Y, 0, 0, 250, 100, P["pa"], np)) / 0.4, 0, 1) * edge)[..., None]
+    g = 0.45 * g + 0.55 * blur(g, 0.9, np)                       # single stars at the picture's grain are not what is drawn
     return np.clip(g, 0, 255), np.clip(wind, 0, 255), X, Y, px
 
 
@@ -162,8 +163,8 @@ def m82(refs, dbg):
         wall = np.exp(-((r - 1) / 0.26) ** 2) + 0.12 * np.exp(-(r / 0.9) ** 2) + 0.03 * np.exp(-(r / 1.9) ** 2)
         return wall * (0.012 + strand ** 1.5) / R
 
-    ax, ay, asz, al = points(g, X, Y, px, P["n_disc"], np, rnd)
-    bx, by, bsz, bl = points(wind, X, Y, px, P["n_wind"], np, rnd, most=4, jitter=1.0)
+    ax, ay, asz, al = points(g, X, Y, px, P["n_disc"], np, rnd, most=1, jitter=0.0, share=1.0)
+    bx, by, bsz, bl = points(wind, X, Y, px, P["n_wind"], np, rnd, most=3, jitter=0.45)
     az = draw(disc, ax, ay, P["near"], 280, rnd, np); bz = draw(cone, bx, by, P["near"], 260, rnd, np, 320)
     x, y, z, s, l = [np.concatenate(q) for q in ((ax, bx), (ay, by), (az, bz), (asz, bsz), (al, bl))]
     k = 1 - z / P["near"]; s = np.clip(s * k, 0, SIZE_MAX)

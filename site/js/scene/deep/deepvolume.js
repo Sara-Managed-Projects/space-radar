@@ -12,7 +12,7 @@ const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 // M82's disc: position angle 65, inclination 80, the north-west side near (scripts/build_deep_photo_c.py M82)
 const P = 65 * D, I = 80 * D;
 export const DISC_AXES = [[-Math.sin(P), Math.cos(P), 0], [Math.cos(P) * Math.cos(I), Math.sin(P) * Math.cos(I), Math.sin(I)], [Math.cos(P) * Math.sin(I), Math.sin(P) * Math.sin(I), -Math.cos(I)]];
-const BOX = { disc: [264, 264, 60], gas: [150, 150, 130] };
+const BOX = { disc: [264, 264, 44], gas: [150, 150, 130] };
 
 /** A point's w: the wind's red points stay (0.45), the galaxy's go (1); El Gordo's galaxies are softened a little. Pure. */
 export function softOf(set, kind) {
@@ -59,21 +59,24 @@ vec4 dens( vec3 p ) {
   vec2 q2 = p.xy + 20.0 * w;
   float n = n3( vec3( q2 / 17.0 + vec2( 3.0, 9.0 ), h / 13.0 + 2.0 ) );
   float m = n3( vec3( q2 / 7.0 + vec2( 13.0, 5.0 ), h / 6.0 + 8.0 ) );
-  float q = n3( vec3( q2 / 3.1 + vec2( 1.0, 21.0 ), h / 3.0 + 4.0 ) );
+  float q = n3( vec3( q2 / 4.6 + vec2( 1.0, 21.0 ), h / 5.0 + 4.0 ) );
   float edge = 1.0 / ( 1.0 + exp( ( r - 222.0 ) / 13.0 ) ), z0 = 8.0 + 0.028 * r;
   float d = 1.25 * exp( -r / 92.0 ) * ( 1.0 + 0.55 * arm ) * edge;
   float core = 2.4 * exp( -pow( p.x / 46.0, 2.0 ) - pow( p.y / 30.0, 2.0 ) );
   float mq = m * q * 1.6;
-  float e = ( d * 1.5 + core ) * ( 0.35 + 2.0 * n * m + 3.2 * mq * mq * mq * mq ) * ( sech2( h / z0 ) + 0.05 * sech2( h / ( 3.0 * z0 ) ) );
-  float cn = exp( -r * r / 4900.0 ), qm = 2.0 * q * m;
-  vec3 col = e * vec3( 0.60 + 0.42 * cn, 0.78 + 0.14 * cn, 1.04 - 0.28 * cn ) + vec3( 1.0, 0.75, 0.62 ) * core * qm * qm * qm * sech2( h / 6.0 ) * 2.2;
+  float e = ( d * 1.5 + core ) * ( 0.35 + 2.0 * n * m + 2.4 * mq * mq * mq * mq ) * ( sech2( h / z0 ) + 0.05 * sech2( h / ( 3.0 * z0 ) ) );
+  float cn = exp( -r * r / 2600.0 ), qm = 2.0 * q * m;
+  vec3 col = e * vec3( 0.60 + 0.36 * cn, 0.78 + 0.12 * cn, 1.04 - 0.20 * cn ) + vec3( 1.0, 0.75, 0.62 ) * core * qm * qm * qm * sech2( h / 6.0 ) * 2.2;
   float a = 1.0 - abs( 2.0 * n - 1.0 ), b = 1.0 - abs( 2.0 * m - 1.0 ), v = h / ( 6.0 + 0.02 * r );
   float a3 = a * a * a;
   float dust = ( 1.7 * a3 * a3 * a * ( 0.35 + 1.1 * b * b ) + 0.05 ) * exp( -r / 105.0 ) * edge * exp( -v * v ) * ( 1.0 + 0.8 * arm );
   float t = 1.0 - abs( 2.0 * n3( vec3( p.xy / 11.0 + vec2( 40.0, 17.0 ), h / 34.0 + 9.0 ) ) - 1.0 );
   t = t * t * t;
-  dust = 1.35 * dust + 0.6 * t * t * exp( -r * r / 3600.0 - h * h / 676.0 );
-  return vec4( col, dust );
+  float lw = 1.0 - abs( 2.0 * n3( vec3( q2 / 34.0 + vec2( 2.0, 17.0 ), h / 30.0 + 6.0 ) ) - 1.0 );
+  lw *= lw;
+  dust = 1.6 * dust * ( 0.35 + 2.6 * lw * lw ) + 0.8 * t * t * exp( -r * r / 3600.0 - h * h / 676.0 );
+  float fade = 1.0 - smoothstep( 32.0, 44.0, abs( h ) );
+  return vec4( col, dust ) * fade;
 }
 void main() {
   vec3 dir = normalize( vP - uCam );
@@ -86,7 +89,7 @@ void main() {
     vec3 p = uCam + dir * t;
     if ( dot( p.xy, p.xy ) < 68600.0 ) {
       vec4 e = dens( p );
-      vec3 f = exp( -e.w * 0.085 * ds * vec3( 0.72, 1.0, 1.45 ) );
+      vec3 f = exp( -e.w * 0.085 * ds * vec3( 0.62, 1.0, 1.60 ) );
       L += T * e.rgb * 0.030 * ds * ( 0.5 + 0.5 * f );
       T *= f;
     }
