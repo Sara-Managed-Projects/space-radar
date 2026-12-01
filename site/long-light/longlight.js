@@ -7,7 +7,7 @@ export function clockText(s) {
   if (s < 3600) return `${Math.round(s / 60)} minutes`;
   if (s < 3.156e7) return `${Math.round(s / 86400)} days`;
   const y = s / 3.156e7;
-  return y < 1000 ? `${Math.round(y)} years` : y < 1e6 ? `${Math.round(y / 1000)} 000 years` : y < 1e9 ? `${Math.round(y / 1e6)} million years` : `${(y / 1e9).toFixed(1)} billion years`;
+  return y < 1000 ? `${Math.round(y)} year${Math.round(y) === 1 ? '' : 's'}` : y < 1e6 ? `${Math.round(y / 1000)} 000 years` : y < 1e9 ? `${Math.round(y / 1e6)} million years` : `${(y / 1e9).toFixed(1)} billion years`;
 }
 export function sceneAt(y, a) { if (y <= a[0]) return 0; for (let i = 1; i < a.length; i++) if (y < a[i]) return i - 1 + (y - a[i - 1]) / (a[i] - a[i - 1]); return a.length - 1; }
 const D = Math.PI / 180;
