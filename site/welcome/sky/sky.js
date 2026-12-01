@@ -33,13 +33,15 @@ function legs(sec, reduced) {
   const LEAD = 0.04, moved = () => { words(); const p = share(); if (p <= 0.0005 && opening) return; opening = 0; want = LEAD + p * (1 - LEAD); if (!raf) raf = requestAnimationFrame(tick); };
   const get = (k, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${dir}/${LEGS[k].id}/${small ? 's' : 'l'}${String(i).padStart(3, '0')}.webp`; return im.decode().then(() => { pics[k][i] = im; }).catch(() => {}); };
   // first one picture of every leg (a few kB each), so no leg is ever black for want of a frame; then the legs in order
-  const keys = LEGS.map((l, k) => [k, l.n >> 1]), queue = LEGS.flatMap((l, k) => loadOrder(l.n).filter((i) => !small || i % 2 === 0 || i === l.n - 1).map((i) => [k, i])); let busy = 0;
-  const pull = () => { while (busy < 6 && queue.length) { const here = legAt(at).k, j = Math.max(0, queue.findIndex((q) => q[0] >= here)), [k, i] = queue.splice(j, 1)[0]; if (pics[k][i]) continue; busy++; get(k, i).then(() => { last = ''; paint(); }).finally(() => { busy--; pull(); }); } };
-  const pullKeys = () => keys.forEach(([k, i]) => { if (!pics[k][i]) get(k, i).then(() => { last = ''; paint(); }); });
+  const keys = LEGS.map((l, k) => [k, l.n >> 1]), queue = keys.slice(1).concat(LEGS.flatMap((l, k) => loadOrder(l.n).filter((i) => !small || i % 2 === 0 || i === l.n - 1).map((i) => [k, i]))); let busy = 0;
+  let all = false; const isKey = (q) => keys.some((y) => y[0] === q[0] && y[1] === q[1]);
+  const pull = () => { while (busy < 6 && queue.length) { const here = legAt(at).k, j = Math.max(0, queue.findIndex((q) => q[0] >= here)); if (!all && !isKey(queue[j])) { const kj = queue.findIndex(isKey); if (kj < 0) return; queue.push(...queue.splice(kj, 1)); } const [k, i] = queue.splice(all ? j : queue.length - 1, 1)[0]; if (pics[k][i]) continue; busy++; get(k, i).then(() => { last = ''; paint(); }).finally(() => { busy--; pull(); }); } };
+  // the five come before anything else on the line: on a slow one they are what keeps every leg from being black
+  const pullKeys = () => pull();
   addEventListener('scroll', moved, { passive: true }); addEventListener('resize', () => { last = ''; paint(); moved(); }); words();
   // the film is asked for at the first scroll; a visitor who only looks at the top pays for the opening alone
   // the film is asked for at the first sign of a visitor going on (a wheel, a touch, a key, a scroll); one who only looks at the top pays for the opening and five small pictures
-  const startAll = () => { pullKeys(); pull(); }; if (scrollY > 0) { moved(); startAll(); return; } for (const ev of ['wheel', 'touchstart', 'keydown', 'scroll']) addEventListener(ev, startAll, { once: true, passive: true });
+  const startAll = () => { all = true; pull(); }; if (scrollY > 0) { moved(); startAll(); return; } for (const ev of ['wheel', 'touchstart', 'keydown', 'scroll']) addEventListener(ev, startAll, { once: true, passive: true });
   const first = Math.floor(frameOf(LEGS[0], legAt(LEAD).u)) + 1;
   const open = () => Promise.all(Array.from({ length: first + 1 }, (_, i) => get(0, i))).then(() => { if (scrollY > 0 || !pics[0][0]) return; opening = 1; const t0 = performance.now(), go = (t) => { if (!opening) return; at = want = LEAD * ease(t - t0, 4200); want = LEAD; paint(); if (t - t0 < 4200) requestAnimationFrame(go); }; requestAnimationFrame(go); });
   const ready = () => { open(); setTimeout(pullKeys, 400); };
