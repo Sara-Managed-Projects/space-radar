@@ -11,4 +11,4 @@
 .comets .near__card p{margin:0}.comets__reach{font-weight:600}.comets__sun{color:var(--dim);font-size:.93rem}
 .comets__bar{position:relative;height:28px;border-radius:8px;background:linear-gradient(90deg,var(--panel2),var(--bg2))}.comets__bar i{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--line)}.comets__bar b{position:absolute;top:0;bottom:0;width:4px;border-radius:4px;background:var(--tint-mint)}
 #comets-table tbody tr{cursor:pointer}#comets-table tbody tr[aria-current]{background:var(--panel2)}
-@media(max-width:760px){.comets .near__sky{height:56svh}}
+@media(max-width:760px){.comets .near__sky{height:48svh}}
