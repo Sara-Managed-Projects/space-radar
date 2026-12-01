@@ -163,6 +163,20 @@ for (const [what, make, module, set] of [
   check(tries === 2 && timers[1] && timers[1][1] === 2 * L.RETRY_MS, 'a second miss waits twice as long');
   timers[1][0](); await turn();
   check(tries === 3 && galaxy.count() === 9 && timers.length === 2, 'and then it is there');
+  // first(): what imports the same file waits for it, and is told when a refused one has landed.
+  {
+    let ok = false; const at = []; const runs = [];
+    const g = L.createLateGalaxy(null, { load: async () => { if (!ok) throw new Error('offline'); return { createGalaxy: () => ({}) }; }, later: (fn) => at.push(fn) });
+    let threw = false; let again = 0;
+    await g.first(() => runs.push(1), () => { again += 1; }).catch(() => { threw = true; });
+    check(threw && runs.length === 0 && again === 0, 'nothing imports a file the server has refused');
+    ok = true; at[0](); await turn();
+    check(again === 1, 'and it is told when the file is here');
+    await g.first(() => runs.push(2), () => {});
+    check(runs.join() === '2', 'then it goes ahead');
+    const main = readFileSync(join(JS, 'main.js'), 'utf8');
+    for (const f of ['deep/deepsky', 'stars3dtiles', 'unplaced']) check(new RegExp(`first\\(\\(\\) => import\\('\\./scene/${f}\\.js'\\)`).test(main), `main.js imports scene/${f}.js behind first()`);
+  }
   // import() alone would be refused for the life of the page: the files are fetched first.
   const src = readFileSync(join(JS, 'scene/late.js'), 'utf8');
   check((src.match(/load = bring\(\[/g) || []).length === 4 && !/load = \(\) => import\(/.test(src), 'every module is brought by bring(), never by import() alone');
