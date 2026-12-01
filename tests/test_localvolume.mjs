@@ -257,8 +257,8 @@ for (const [ly, name] of [[1e9, '1 billion'], [5e10, '50 billion']]) {
 // ---- 3b. (0076 W4-a, spec 0075 task 64) the steady stand-off is for any far place, not only the exotics' -----
 {
   const main = readFileSync(join(JS, 'main.js'), 'utf8');
-  check(/farOff\(record\) && pos \? Math\.max\(framing, steadyDistance\(Math\.hypot\(pos\.x, pos\.y, pos\.z\)\)\) : framing/.test(main), 'a galaxy past a billion light-years is met from a steady distance too, as an exotic is');
-  check(/record\.klass === 'exotic'\) return farOff\(record\) && pos \? Math\.max\(0\.4, steadyDistance/.test(main), 'and the exotics still are');
+  check(/steady = farOff\(record\) && pos \? steadyDistance\(Math\.hypot\(pos\.x, pos\.y, pos\.z\)\) : 0;/.test(main) && /return Math\.max\(framing, steady\);/.test(main), 'a galaxy past a billion light-years is met from a steady distance too, as an exotic is');
+  check(/record\.klass === 'exotic'\) return Math\.max\(0\.4, steady /.test(main), 'and the exotics still are');
   check(/ctx\.wantDeep\(\)\.then\(\(d\) => \{ if \(d && typeof d\.prefetch === 'function'\) d\.prefetch\(ids,/.test(main), 'a trip\'s intro asks the deep sky to prefetch its heroes (0076 W4-a)');
 }
 

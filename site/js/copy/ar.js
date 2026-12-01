@@ -6156,7 +6156,7 @@ COPY.truth.exoPacked = "نسختنا المضغوطة بتاريخ {date}"; // f
 COPY.truth.exoLive = "قائمة الأرشيف، قُرئت في {date}";
 // The deep-sky catalogue's type phrases (data/dso.json `typeText`), lowercased, in this language: the card's lead and its
 // "What it is" row read them through RULES.typeWords; a phrase not here stays English, which is data.
-const S1_TYPES = {"pre-planetary nebula": "سديم ما قبل كوكبي", "two-lobed nebula of dust and gas": "سديم ثنائي الفصّ من الغبار والغاز", "globular cluster": "عنقود كروي", "open cluster": "عنقود مفتوح", "dwarf spheroidal galaxy": "مجرة قزمة شبه كروية", "spiral galaxy": "مجرة حلزونية", "emission nebula": "سديم انبعاث", "planetary nebula": "سديم كوكبي", "dwarf irregular galaxy": "مجرة قزمة غير منتظمة", "barred spiral galaxy": "مجرة حلزونية ذات قضيب", "elliptical galaxy": "مجرة إهليلجية", "lenticular galaxy": "مجرة عدسية", "h ii region nebula with cluster": "منطقة هيدروجين متأين مع عنقود", "dwarf elliptical galaxy": "مجرة قزمة إهليلجية", "h ii region nebula": "منطقة هيدروجين متأين", "barred irregular galaxy": "مجرة غير منتظمة ذات قضيب", "ultra-faint dwarf galaxy": "مجرة قزمة شديدة الخفوت", "dark nebula": "سديم مظلم", "young open cluster in an emission nebula": "عنقود مفتوح فتي داخل سديم انبعاث", "supernova remnant": "بقايا مستعر أعظم", "pulsar wind nebula": "سديم رياح نجم نابض", "nebula with cluster": "سديم مع عنقود", "milky way star cloud": "سحابة نجمية في درب التبانة", "optical double": "نجم مزدوج بصري", "asterism": "كوكبة نجمية صغيرة", "diffuse nebula": "سديم منتشر", "starburst galaxy": "مجرة انفجار نجمي", "dwarf irregular starburst galaxy": "مجرة قزمة غير منتظمة بانفجار نجمي", "transition dwarf galaxy, part irregular, part spheroidal": "مجرة قزمة انتقالية، غير منتظمة جزئيًا وشبه كروية جزئيًا", "barred irregular galaxy, seen edge-on": "مجرة غير منتظمة ذات قضيب، تُرى من الحافة", "ultra-faint dwarf galaxy, or perhaps a star cluster": "مجرة قزمة شديدة الخفوت، أو ربما عنقود نجمي", "transition dwarf galaxy, part spheroidal, part irregular": "مجرة قزمة انتقالية، شبه كروية جزئيًا وغير منتظمة جزئيًا", "spiral galaxy, seen nearly edge-on and bursting with new stars": "مجرة حلزونية تُرى من الحافة تقريبًا وتعج بنجوم جديدة", "peculiar galaxy with a giant black hole firing radio jets": "مجرة شاذة فيها ثقب أسود عملاق يطلق نفاثات راديوية", "pair of open clusters": "زوج من العناقيد المفتوحة", "spiral galaxy seen exactly edge-on": "مجرة حلزونية تُرى من الحافة تمامًا", "reflection nebula": "سديم انعكاس", "reflection and emission nebula": "سديم انعكاس وانبعاث", "spiral galaxy seen edge-on": "مجرة حلزونية تُرى من الحافة", "barred spiral galaxy seen edge-on": "مجرة حلزونية ذات قضيب تُرى من الحافة", "spiral galaxy seen face-on": "مجرة حلزونية تُرى من الأمام", "barred spiral galaxy seen nearly edge-on": "مجرة حلزونية ذات قضيب تُرى من الحافة تقريبًا", "pair of colliding galaxies": "زوج من المجرات المتصادمة", "cavity in the interstellar medium": "تجويف في الوسط بين النجمي", "light echo round an erupted star": "صدى ضوئي حول نجم متفجّر"};
+const S1_TYPES = {"pre-planetary nebula": "سديم ما قبل كوكبي", "two-lobed nebula of dust and gas": "سديم ثنائي الفصّ من الغبار والغاز", "globular cluster": "عنقود كروي", "open cluster": "عنقود مفتوح", "dwarf spheroidal galaxy": "مجرة قزمة شبه كروية", "ring galaxy": "مجرة حلقية", "spiral galaxy": "مجرة حلزونية", "emission nebula": "سديم انبعاث", "planetary nebula": "سديم كوكبي", "dwarf irregular galaxy": "مجرة قزمة غير منتظمة", "barred spiral galaxy": "مجرة حلزونية ذات قضيب", "elliptical galaxy": "مجرة إهليلجية", "lenticular galaxy": "مجرة عدسية", "h ii region nebula with cluster": "منطقة هيدروجين متأين مع عنقود", "dwarf elliptical galaxy": "مجرة قزمة إهليلجية", "h ii region nebula": "منطقة هيدروجين متأين", "barred irregular galaxy": "مجرة غير منتظمة ذات قضيب", "ultra-faint dwarf galaxy": "مجرة قزمة شديدة الخفوت", "dark nebula": "سديم مظلم", "young open cluster in an emission nebula": "عنقود مفتوح فتي داخل سديم انبعاث", "supernova remnant": "بقايا مستعر أعظم", "pulsar wind nebula": "سديم رياح نجم نابض", "nebula with cluster": "سديم مع عنقود", "milky way star cloud": "سحابة نجمية في درب التبانة", "optical double": "نجم مزدوج بصري", "asterism": "كوكبة نجمية صغيرة", "diffuse nebula": "سديم منتشر", "starburst galaxy": "مجرة انفجار نجمي", "dwarf irregular starburst galaxy": "مجرة قزمة غير منتظمة بانفجار نجمي", "transition dwarf galaxy, part irregular, part spheroidal": "مجرة قزمة انتقالية، غير منتظمة جزئيًا وشبه كروية جزئيًا", "barred irregular galaxy, seen edge-on": "مجرة غير منتظمة ذات قضيب، تُرى من الحافة", "ultra-faint dwarf galaxy, or perhaps a star cluster": "مجرة قزمة شديدة الخفوت، أو ربما عنقود نجمي", "transition dwarf galaxy, part spheroidal, part irregular": "مجرة قزمة انتقالية، شبه كروية جزئيًا وغير منتظمة جزئيًا", "spiral galaxy, seen nearly edge-on and bursting with new stars": "مجرة حلزونية تُرى من الحافة تقريبًا وتعج بنجوم جديدة", "peculiar galaxy with a giant black hole firing radio jets": "مجرة شاذة فيها ثقب أسود عملاق يطلق نفاثات راديوية", "pair of open clusters": "زوج من العناقيد المفتوحة", "spiral galaxy seen exactly edge-on": "مجرة حلزونية تُرى من الحافة تمامًا", "reflection nebula": "سديم انعكاس", "reflection and emission nebula": "سديم انعكاس وانبعاث", "spiral galaxy seen edge-on": "مجرة حلزونية تُرى من الحافة", "barred spiral galaxy seen edge-on": "مجرة حلزونية ذات قضيب تُرى من الحافة", "spiral galaxy seen face-on": "مجرة حلزونية تُرى من الأمام", "barred spiral galaxy seen nearly edge-on": "مجرة حلزونية ذات قضيب تُرى من الحافة تقريبًا", "pair of colliding galaxies": "زوج من المجرات المتصادمة", "cavity in the interstellar medium": "تجويف في الوسط بين النجمي", "light echo round an erupted star": "صدى ضوئي حول نجم متفجّر"};
 const S1_PLACES = [[" in the large magellanic cloud", " في سحابة ماجلان الكبرى"], [" in the small magellanic cloud", " في سحابة ماجلان الصغرى"], [" in the milky way", " في درب التبانة"], [" in the local group", " في المجموعة المحلية"]];
 RULES.typeWords = (text) => {
   let base = String(text || '').trim();
@@ -7937,6 +7937,101 @@ Object.assign(COPY, {
     "how": "تتتبع خرائط الراديو عند خط 21 سم وحركية خطوط الانبعاث البصرية حول نجم وولف-رايت WR 7 كلاً من فقاعة الرياح الكروية المتمددة بسرعة 26 كم/ث وتدرج الكثافة حيث تتباطأ القشرة أمام سحابة جزيئية من جهة بينما تنفث قرنين منحنيين من الجهة الأخرى (Cappa and others, 1999; Toalá and others, 2015)."
   }
 });
+
+// batch b: begin (the galaxies and the Bullet Cluster read off their photographs, 2026-11-30; machine-drafted)
+Object.assign(COPY, {
+  "deepPhotoGalaxies": {
+    "card": {
+      "cartwheel": "مرسوم من صورة حقيقية: ضوؤه وألوانه ومواضعه في السماء من الصورة. أما عمقه فنموذج من Space Radar. لم يراجعه فلكي بعد.",
+      "hoag": "مرسوم من صورة حقيقية: ضوؤه وألوانه ومواضعه في السماء من الصورة. أما عمقه فنموذج من Space Radar. لم يراجعه فلكي بعد.",
+      "ngc4565": "مرسوم من صورة حقيقية: ضوؤه وألوانه ومواضعه في السماء من الصورة. أما عمقه فنموذج من Space Radar. لم يراجعه فلكي بعد.",
+      "bullet-cluster": "مرسوم من صورة حقيقية: ضوؤه وألوانه ومواضعه في السماء من الصورة. أما عمقه فنموذج من Space Radar. لم يراجعه فلكي بعد."
+    },
+    "rows": {
+      "dso-cartwheel-galaxy": [
+        [
+          "الضوء",
+          "من الصورة بعد إزالة نجومها: موضع كل نقطة في السماء ولونها وسطوعها."
+        ],
+        [
+          "العمق",
+          "منمذج. الصورة بلا عمق: وضع Space Radar النقاط على شكل تقترحه دراسات منشورة. المنظر من الجانب أفضل تصور لدينا وليس قياسًا."
+        ],
+        [
+          "الصورة",
+          "NASA, ESA, CSA, STScI · public domain"
+        ],
+        [
+          "المراجعة",
+          "لم يراجع هذا الرسمَ فلكيٌّ بعد."
+        ]
+      ],
+      "dso-hoags-object": [
+        [
+          "الضوء",
+          "من الصورة بعد إزالة نجومها: موضع كل نقطة في السماء ولونها وسطوعها."
+        ],
+        [
+          "العمق",
+          "منمذج. الصورة بلا عمق: وضع Space Radar النقاط على شكل تقترحه دراسات منشورة. المنظر من الجانب أفضل تصور لدينا وليس قياسًا."
+        ],
+        [
+          "الصورة",
+          "NASA and The Hubble Heritage Team (STScI/AURA) · public domain"
+        ],
+        [
+          "المراجعة",
+          "لم يراجع هذا الرسمَ فلكيٌّ بعد."
+        ]
+      ],
+      "dso-needle-galaxy": [
+        [
+          "الضوء",
+          "من الصورة بعد إزالة نجومها: موضع كل نقطة في السماء ولونها وسطوعها."
+        ],
+        [
+          "العمق",
+          "منمذج. الصورة بلا عمق: وضع Space Radar النقاط على شكل تقترحه دراسات منشورة. المنظر من الجانب أفضل تصور لدينا وليس قياسًا."
+        ],
+        [
+          "الصورة",
+          "KPNO/NOIRLab/NSF/AURA/Bruce Hugo and Leslie Gaul/Adam Block · CC BY 4.0"
+        ],
+        [
+          "المراجعة",
+          "لم يراجع هذا الرسمَ فلكيٌّ بعد."
+        ]
+      ],
+      "exotic-cl-bullet-cluster": [
+        [
+          "الضوء",
+          "من الصورة بعد إزالة نجومها: موضع كل نقطة في السماء ولونها وسطوعها."
+        ],
+        [
+          "العمق",
+          "منمذج. الصورة بلا عمق: وضع Space Radar النقاط على شكل تقترحه دراسات منشورة. المنظر من الجانب أفضل تصور لدينا وليس قياسًا."
+        ],
+        [
+          "الغاز",
+          "من صورة تشاندرا بالأشعة السينية. ليس للأشعة السينية لون تراه العين: الوردي لون زائف."
+        ],
+        [
+          "المادة المظلمة",
+          "غير مرسومة. لا تصدر ضوءًا: يستدل عليها الفلكيون من طريقة حنيها لضوء المجرات التي خلفها."
+        ],
+        [
+          "الصورة",
+          "NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner · CC BY 4.0; NASA/CXC/CfA/M. Markevitch et al."
+        ],
+        [
+          "المراجعة",
+          "لم يراجع هذا الرسمَ فلكيٌّ بعد."
+        ]
+      ]
+    }
+  }
+});
+// batch b: end
 
 // Batch A of objects read off photographs (2026-11-30): IC 443, Tycho, SN 1006, the Boomerang and the Bubble
 Object.assign(COPY, {

@@ -108,6 +108,12 @@ domains:
       sn1006: {credit: "### Supernova remnants, a bubble and a cold outflow from photographs (2026-11-30)"}
       boomerang: {credit: "### Supernova remnants, a bubble and a cold outflow from photographs (2026-11-30)"}
       bubble: {credit: "### Supernova remnants, a bubble and a cold outflow from photographs (2026-11-30)"}
+      # batch b: begin
+      cartwheel: {credit: "### Galaxies and the Bullet Cluster from photographs (2026-11-30)"}
+      hoag: {credit: "### Galaxies and the Bullet Cluster from photographs (2026-11-30)"}
+      ngc4565: {credit: "### Galaxies and the Bullet Cluster from photographs (2026-11-30)"}
+      bullet-cluster: {credit: "### Galaxies and the Bullet Cluster from photographs (2026-11-30)"}
+      # batch b: end
   - id: exotics
     from: "registry/exotics.yaml"
     credit: "each read from the Wikipedia article's infobox"
@@ -636,10 +642,10 @@ classes:
   # --- galaxies and beyond -----------------------------------------------------------------------------
   - id: GALAXY_SPIRAL
     title: Spiral galaxies, the Milky Way among them
-    renderer: [site/js/scene/galaxy.js, site/js/scene/deep/spiral.js, site/js/scene/dsoglow.js]  # 0078 r14-neb-b
+    renderer: [site/js/scene/galaxy.js, site/js/scene/deep/spiral.js, site/js/scene/deep/photogalaxy.js, site/js/scene/dsoglow.js]  # 0078 r14-neb-b
     honesty: illustrative
     fallback: The glow ellipse with its holder; M31 and M33 as their far copies until near; the Milky Way's points thinned on tier 0.  # 0078 r14-neb-b
-    heroes: {m31: registry/deepsky-heroes/m31.yaml, m33: registry/deepsky-heroes/m33.yaml, m51: registry/deepsky-heroes/m51.yaml, m81: registry/deepsky-heroes/m81.yaml, m101: registry/deepsky-heroes/m101.yaml, m104: registry/deepsky-heroes/m104.yaml, m83: registry/deepsky-heroes/m83.yaml, ngc1300: registry/deepsky-heroes/ngc1300.yaml}  # 0078 r14-neb-b  # 0077 W3-f
+    heroes: {m31: registry/deepsky-heroes/m31.yaml, m33: registry/deepsky-heroes/m33.yaml, m51: registry/deepsky-heroes/m51.yaml, m81: registry/deepsky-heroes/m81.yaml, m101: registry/deepsky-heroes/m101.yaml, m104: registry/deepsky-heroes/m104.yaml, m83: registry/deepsky-heroes/m83.yaml, ngc1300: registry/deepsky-heroes/ngc1300.yaml, cartwheel: registry/deepsky-heroes/cartwheel.yaml, hoag: registry/deepsky-heroes/hoag.yaml, ngc4565: registry/deepsky-heroes/ngc4565.yaml}  # 0078 r14-neb-b  # 0077 W3-f
     issue: "#873 (0077 W3-f: M51, M81, M101 and M104 from their own numbers; NGC 1300, NGC 253, NGC 891, M83 and NGC 2403 still glow and holder)"  # 0077 W3-f
     note:
       source: "The Milky Way from Reid et al. 2019 (arms) with the bar and disc from Wikipedia; M31 from Courteau et al. 2011, Gordon et al. 2006, Block et al. 2006, Draine et al. 2014; M33 after Zaritsky et al. 1989 and Regan & Vogel 1994; photographs of M51, M81, M83, M101, M104, NGC 1300."
@@ -649,7 +655,7 @@ classes:
     records:
       - {domain: dso, where: {typeCode: G, hubble: ["^S(?!0)(?!(?:A|AB|B)?(?:\\([rs]+\\))?m(?![a-z]))", "^\\(R'?\\)(?!S(?:A|AB|B)?(?:\\([rs]+\\))?m(?![a-z]))"]}}
       - {domain: photographs, ids: [m31, m33, m83, m104, m51, m101, m81, ngc-1300]}
-      - {domain: heroes, ids: [m31, m33, m51, m81, m101, m104, m83, ngc1300]}  # 0077 W3-f; 0078 r14-neb-b
+      - {domain: heroes, ids: [m31, m33, m51, m81, m101, m104, m83, ngc1300, cartwheel, hoag, ngc4565]}  # 0077 W3-f; 0078 r14-neb-b
       - {domain: model_kinds, ids: [galaxy-model]}
       - {domain: layers, ids: [galaxy]}
 
@@ -733,10 +739,11 @@ classes:
 
   - id: GALAXY_CLUSTER
     title: Galaxy clusters
-    renderer: [site/js/scene/deep/galclusters.js]
+    renderer: [site/js/scene/deep/galclusters.js, site/js/scene/deep/photogalaxy.js]
     honesty: modelled
     # 0077 W3-f: the same layer draws a deep field (the Hubble Ultra Deep Field from JADES, at its redshifts): registry/galaxy-clusters.yaml `fields:`
     fallback: The same instanced galaxies on every tier (one draw call a cluster; 3 596 quads in all); the members the map draws as records keep their glows.
+    heroes: {bullet-cluster: registry/deepsky-heroes/bullet-cluster.yaml}
     issue: "internal #784 (clusters as searchable records with a card: 1.3+; they are drawn, not yet records)"
     note:
       source: "Virgo: Kim and others 2014 (EVCC) with Mei and others 2007 (SBF distances); Coma and Perseus: Kang and others 2025 and 2024, with SDSS DR17 photometry; Fornax: Ferguson 1989 with Blakeslee and others 2009. Through VizieR and SkyServer; registry/galaxy-clusters.yaml."
@@ -758,6 +765,7 @@ classes:
       drawn: "Measured: where the dust is and how dense (the posterior mean of the extinction density from Gaia starlight) in 8 pc cells within 640 pc of the Sun, in the map's own Galactic axes; its resolution is the map's (about 14 arcminutes on the sky), and its far field is less certain. Modelled: the points, a seeded random sample of 40 000 drawn in proportion to the density (capped at its 99.7th percentile so the densest clouds do not take them all), each at a random place in its cell and quantised to 5 pc: a point is not a dust grain and their number is not a mass. Illustrative: the soft warm colour (real dust is dark against the stars and glows only in the infrared), the brightness law. Not drawn: the dust dimming the stars behind it, the standard deviation of the map, anything beyond 640 pc."
       rights: "Edenhofer et al. 2024 data: CC BY 4.0 (the Zenodo record's licence field); built from Gaia DR3, CC BY-NC 3.0 IGO (ESA), so site/data/deep/localdust.bin keeps the non-commercial term. Space Radar is free and non-commercial."
     records:
+      - {domain: heroes, ids: [bullet-cluster]}
       - {domain: dso, ids: [local-bubble]}
 
   - id: COSMIC_WEB

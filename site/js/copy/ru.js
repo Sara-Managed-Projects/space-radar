@@ -6171,7 +6171,7 @@ COPY.truth.exoPacked = "наша сжатая копия от {date}"; // forge 
 COPY.truth.exoLive = "список Архива, прочитанный {date}";
 // The deep-sky catalogue's type phrases (data/dso.json `typeText`), lowercased, in this language: the card's lead and its
 // "What it is" row read them through RULES.typeWords; a phrase not here stays English, which is data.
-const S1_TYPES = {"pre-planetary nebula": "протопланетарная туманность", "two-lobed nebula of dust and gas": "двухлопастная туманность из пыли и газа", "globular cluster": "шаровое скопление", "open cluster": "рассеянное скопление", "dwarf spheroidal galaxy": "карликовая сфероидальная галактика", "spiral galaxy": "спиральная галактика", "emission nebula": "эмиссионная туманность", "planetary nebula": "планетарная туманность", "dwarf irregular galaxy": "карликовая неправильная галактика", "barred spiral galaxy": "спиральная галактика с перемычкой", "elliptical galaxy": "эллиптическая галактика", "lenticular galaxy": "линзовидная галактика", "h ii region nebula with cluster": "область H II со скоплением", "dwarf elliptical galaxy": "карликовая эллиптическая галактика", "h ii region nebula": "область H II", "barred irregular galaxy": "неправильная галактика с перемычкой", "ultra-faint dwarf galaxy": "сверхтусклая карликовая галактика", "dark nebula": "тёмная туманность", "young open cluster in an emission nebula": "молодое рассеянное скопление в эмиссионной туманности", "supernova remnant": "остаток сверхновой", "pulsar wind nebula": "туманность пульсарного ветра", "nebula with cluster": "туманность со скоплением", "milky way star cloud": "звёздное облако Млечного Пути", "optical double": "оптическая двойная", "asterism": "астеризм", "diffuse nebula": "диффузная туманность", "starburst galaxy": "галактика со вспышкой звездообразования", "dwarf irregular starburst galaxy": "карликовая неправильная галактика со вспышкой звездообразования", "transition dwarf galaxy, part irregular, part spheroidal": "переходная карликовая галактика, отчасти неправильная, отчасти сфероидальная", "barred irregular galaxy, seen edge-on": "неправильная галактика с перемычкой, видимая с ребра", "ultra-faint dwarf galaxy, or perhaps a star cluster": "сверхтусклая карликовая галактика или, возможно, звёздное скопление", "transition dwarf galaxy, part spheroidal, part irregular": "переходная карликовая галактика, отчасти сфероидальная, отчасти неправильная", "spiral galaxy, seen nearly edge-on and bursting with new stars": "спиральная галактика, видимая почти с ребра, полная новых звёзд", "peculiar galaxy with a giant black hole firing radio jets": "пекулярная галактика с гигантской чёрной дырой, выбрасывающей радиоджеты", "pair of open clusters": "пара рассеянных скоплений", "spiral galaxy seen exactly edge-on": "спиральная галактика, видимая точно с ребра", "reflection nebula": "отражательная туманность", "reflection and emission nebula": "отражательная и эмиссионная туманность", "spiral galaxy seen edge-on": "спиральная галактика, видимая с ребра", "barred spiral galaxy seen edge-on": "спиральная галактика с перемычкой, видимая с ребра", "spiral galaxy seen face-on": "спиральная галактика, видимая плашмя", "barred spiral galaxy seen nearly edge-on": "спиральная галактика с перемычкой, видимая почти с ребра", "pair of colliding galaxies": "пара сталкивающихся галактик", "cavity in the interstellar medium": "полость в межзвёздной среде", "light echo round an erupted star": "световое эхо вокруг вспыхнувшей звезды"};
+const S1_TYPES = {"pre-planetary nebula": "протопланетарная туманность", "two-lobed nebula of dust and gas": "двухлопастная туманность из пыли и газа", "globular cluster": "шаровое скопление", "open cluster": "рассеянное скопление", "dwarf spheroidal galaxy": "карликовая сфероидальная галактика", "ring galaxy": "кольцевая галактика", "spiral galaxy": "спиральная галактика", "emission nebula": "эмиссионная туманность", "planetary nebula": "планетарная туманность", "dwarf irregular galaxy": "карликовая неправильная галактика", "barred spiral galaxy": "спиральная галактика с перемычкой", "elliptical galaxy": "эллиптическая галактика", "lenticular galaxy": "линзовидная галактика", "h ii region nebula with cluster": "область H II со скоплением", "dwarf elliptical galaxy": "карликовая эллиптическая галактика", "h ii region nebula": "область H II", "barred irregular galaxy": "неправильная галактика с перемычкой", "ultra-faint dwarf galaxy": "сверхтусклая карликовая галактика", "dark nebula": "тёмная туманность", "young open cluster in an emission nebula": "молодое рассеянное скопление в эмиссионной туманности", "supernova remnant": "остаток сверхновой", "pulsar wind nebula": "туманность пульсарного ветра", "nebula with cluster": "туманность со скоплением", "milky way star cloud": "звёздное облако Млечного Пути", "optical double": "оптическая двойная", "asterism": "астеризм", "diffuse nebula": "диффузная туманность", "starburst galaxy": "галактика со вспышкой звездообразования", "dwarf irregular starburst galaxy": "карликовая неправильная галактика со вспышкой звездообразования", "transition dwarf galaxy, part irregular, part spheroidal": "переходная карликовая галактика, отчасти неправильная, отчасти сфероидальная", "barred irregular galaxy, seen edge-on": "неправильная галактика с перемычкой, видимая с ребра", "ultra-faint dwarf galaxy, or perhaps a star cluster": "сверхтусклая карликовая галактика или, возможно, звёздное скопление", "transition dwarf galaxy, part spheroidal, part irregular": "переходная карликовая галактика, отчасти сфероидальная, отчасти неправильная", "spiral galaxy, seen nearly edge-on and bursting with new stars": "спиральная галактика, видимая почти с ребра, полная новых звёзд", "peculiar galaxy with a giant black hole firing radio jets": "пекулярная галактика с гигантской чёрной дырой, выбрасывающей радиоджеты", "pair of open clusters": "пара рассеянных скоплений", "spiral galaxy seen exactly edge-on": "спиральная галактика, видимая точно с ребра", "reflection nebula": "отражательная туманность", "reflection and emission nebula": "отражательная и эмиссионная туманность", "spiral galaxy seen edge-on": "спиральная галактика, видимая с ребра", "barred spiral galaxy seen edge-on": "спиральная галактика с перемычкой, видимая с ребра", "spiral galaxy seen face-on": "спиральная галактика, видимая плашмя", "barred spiral galaxy seen nearly edge-on": "спиральная галактика с перемычкой, видимая почти с ребра", "pair of colliding galaxies": "пара сталкивающихся галактик", "cavity in the interstellar medium": "полость в межзвёздной среде", "light echo round an erupted star": "световое эхо вокруг вспыхнувшей звезды"};
 const S1_PLACES = [[" in the large magellanic cloud", " в Большом Магеллановом Облаке"], [" in the small magellanic cloud", " в Малом Магеллановом Облаке"], [" in the milky way", " в Млечном Пути"], [" in the local group", " в Местной группе"]];
 RULES.typeWords = (text) => {
   let base = String(text || '').trim();
@@ -7952,6 +7952,101 @@ Object.assign(COPY, {
     "how": "Радиокарты в линии 21 см и кинематика оптических эмиссионных линий вокруг звезды Вольфа — Райе WR 7 прослеживают как расширяющийся со скоростью 26 км/с сферический ветровой пузырь, так и перепад плотности, где оболочка тормозится о молекулярное облако с одной стороны и прорывается двумя изогнутыми рогами с другой (Cappa and others, 1999; Toalá and others, 2015)."
   }
 });
+
+// batch b: begin (the galaxies and the Bullet Cluster read off their photographs, 2026-11-30; machine-drafted)
+Object.assign(COPY, {
+  "deepPhotoGalaxies": {
+    "card": {
+      "cartwheel": "Нарисовано по настоящей фотографии: свет, цвета и места на небе взяты с неё. Глубина — модель Space Radar. Ещё не проверено астрономом.",
+      "hoag": "Нарисовано по настоящей фотографии: свет, цвета и места на небе взяты с неё. Глубина — модель Space Radar. Ещё не проверено астрономом.",
+      "ngc4565": "Нарисовано по настоящей фотографии: свет, цвета и места на небе взяты с неё. Глубина — модель Space Radar. Ещё не проверено астрономом.",
+      "bullet-cluster": "Нарисовано по настоящей фотографии: свет, цвета и места на небе взяты с неё. Глубина — модель Space Radar. Ещё не проверено астрономом."
+    },
+    "rows": {
+      "dso-cartwheel-galaxy": [
+        [
+          "Свет",
+          "С фотографии, без звёзд: место на небе, цвет и яркость каждой точки."
+        ],
+        [
+          "Глубина",
+          "Смоделирована. У фотографии нет глубины: Space Radar разместил точки на форме, подсказанной опубликованными исследованиями. Вид сбоку — наше лучшее представление, а не измерение."
+        ],
+        [
+          "Фотография",
+          "NASA, ESA, CSA, STScI · public domain"
+        ],
+        [
+          "Проверка",
+          "Этот рисунок ещё не проверен астрономом."
+        ]
+      ],
+      "dso-hoags-object": [
+        [
+          "Свет",
+          "С фотографии, без звёзд: место на небе, цвет и яркость каждой точки."
+        ],
+        [
+          "Глубина",
+          "Смоделирована. У фотографии нет глубины: Space Radar разместил точки на форме, подсказанной опубликованными исследованиями. Вид сбоку — наше лучшее представление, а не измерение."
+        ],
+        [
+          "Фотография",
+          "NASA and The Hubble Heritage Team (STScI/AURA) · public domain"
+        ],
+        [
+          "Проверка",
+          "Этот рисунок ещё не проверен астрономом."
+        ]
+      ],
+      "dso-needle-galaxy": [
+        [
+          "Свет",
+          "С фотографии, без звёзд: место на небе, цвет и яркость каждой точки."
+        ],
+        [
+          "Глубина",
+          "Смоделирована. У фотографии нет глубины: Space Radar разместил точки на форме, подсказанной опубликованными исследованиями. Вид сбоку — наше лучшее представление, а не измерение."
+        ],
+        [
+          "Фотография",
+          "KPNO/NOIRLab/NSF/AURA/Bruce Hugo and Leslie Gaul/Adam Block · CC BY 4.0"
+        ],
+        [
+          "Проверка",
+          "Этот рисунок ещё не проверен астрономом."
+        ]
+      ],
+      "exotic-cl-bullet-cluster": [
+        [
+          "Свет",
+          "С фотографии, без звёзд: место на небе, цвет и яркость каждой точки."
+        ],
+        [
+          "Глубина",
+          "Смоделирована. У фотографии нет глубины: Space Radar разместил точки на форме, подсказанной опубликованными исследованиями. Вид сбоку — наше лучшее представление, а не измерение."
+        ],
+        [
+          "Газ",
+          "С рентгеновского снимка «Чандры». У рентгеновских лучей нет цвета для глаза: розовый — условный цвет."
+        ],
+        [
+          "Тёмная материя",
+          "Не нарисована. Она не светит: астрономы судят о ней по тому, как она искривляет свет галактик за ней."
+        ],
+        [
+          "Фотография",
+          "NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner · CC BY 4.0; NASA/CXC/CfA/M. Markevitch et al."
+        ],
+        [
+          "Проверка",
+          "Этот рисунок ещё не проверен астрономом."
+        ]
+      ]
+    }
+  }
+});
+// batch b: end
 
 // Batch A of objects read off photographs (2026-11-30): IC 443, Tycho, SN 1006, the Boomerang and the Bubble
 Object.assign(COPY, {

@@ -741,6 +741,9 @@ export function rightNowRows(record, m, passInfo) {
     }
     const note = pick(md, 'distanceNote');
     if (note) rows.push([R.distanceNote, String(note)]);
+    // a drawn hero's rows, as a deep-sky object's (the Bullet Cluster)
+    const heroRows = md.heroCopy && COPY[md.heroCopy] && COPY[md.heroCopy].rows ? COPY[md.heroCopy].rows[record.id] : null;
+    if (Array.isArray(heroRows)) for (const [k, v] of heroRows) rows.push([k, v]);
     const mass = pickNumber(md, 'massMsun');
     const mLo = pickNumber(md, 'massMsunLow');
     const mHi = pickNumber(md, 'massMsunHigh');
@@ -1322,7 +1325,7 @@ export function honestyClause(record, m) {
 
   // A deep-sky object: its place is measured (the class line), and what is DRAWN for it is said here,
   // the most three-dimensional thing first (spec 0075 task 6, data/deepsky.js drawnOf).
-  if (klassOf(record) === 'dso') {
+  if (klassOf(record) === 'dso' || (klassOf(record) === 'exotic' && Array.isArray(md.heroDrawn))) {
     const F = COPY.deepFacts;
     // A record with its own words (the Milky Way, internal #918): what is drawn, then what of it is
     // measured and what inferred (internal spec 0076 W1-c).
@@ -1335,7 +1338,7 @@ export function honestyClause(record, m) {
     // new hero's source sentence shows without a line here; and a record a hero draws as its child (the Tarantula, M43)
     // by its own id, `card[recordId]`; the blocks below as well, so a hero's sentence shows before it first draws (its
     // id is stamped at once). r13Deep holds the sentences of release 1.3.0 for records another block lacks.
-    const blocks = [md.heroCopy, 'deepHelix', 'deepLmc', 'deepGalaxy', 'deepOrion', 'deepRing', 'r12Dust', 'deepCarina', 'deepSmc', 'r13Deep', 'deepNebulae', 'deepHomunculus', 'deepCasA', 'deepSn1987a', 'deepVela', 'deepCatsEye', 'deepV838', 'deepButterfly', 'deepSaturnNebula', 'deepEskimo', 'deepThorsHelmet', 'deepPhotoA']; // 0078 r14-neb-a: deepNebulae; 2026-11-16: the two objects drawn from published 3D data; 2026-11-30: morpho-kinematic PN and WR bubbles
+    const blocks = [md.heroCopy, 'deepHelix', 'deepLmc', 'deepGalaxy', 'deepOrion', 'deepRing', 'r12Dust', 'deepCarina', 'deepSmc', 'r13Deep', 'deepNebulae', 'deepHomunculus', 'deepCasA', 'deepSn1987a', 'deepVela', 'deepCatsEye', 'deepV838', 'deepButterfly', 'deepSaturnNebula', 'deepEskimo', 'deepThorsHelmet', 'deepPhotoA', 'deepPhotoGalaxies']; // 0078 r14-neb-a: deepNebulae; 2026-11-16: the two objects drawn from published 3D data; 2026-11-30: morpho-kinematic PN and WR bubbles
     const own = (md.heroId || md.heroCopy) && Array.isArray(md.heroDrawn) ? blocks.map((b) => b && COPY[b] && COPY[b].card && ((md.heroId && COPY[b].card[md.heroId]) || COPY[b].card[record.id])).find(Boolean) : null;
     // 0077 W2-e: end
     return words.length ? t(F.drawnLine, { drawn: words.join(F.drawnJoin) }) + (own ? ` ${own}` : '') : null;

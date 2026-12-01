@@ -6153,7 +6153,7 @@ COPY.truth.exoPacked = "{date} की हमारी संक्षिप्�
 COPY.truth.exoLive = "संग्रह की सूची, {date} को पढ़ी गई";
 // The deep-sky catalogue's type phrases (data/dso.json `typeText`), lowercased, in this language: the card's lead and its
 // "What it is" row read them through RULES.typeWords; a phrase not here stays English, which is data.
-const S1_TYPES = {"pre-planetary nebula": "पूर्व-ग्रहीय नीहारिका", "two-lobed nebula of dust and gas": "धूल और गैस की दो-पालियों वाली नेबुला", "globular cluster": "गोलाकार तारागुच्छ", "open cluster": "खुला तारागुच्छ", "dwarf spheroidal galaxy": "बौनी गोलाभ आकाशगंगा", "spiral galaxy": "सर्पिल आकाशगंगा", "emission nebula": "उत्सर्जन नीहारिका", "planetary nebula": "ग्रहीय नीहारिका", "dwarf irregular galaxy": "बौनी अनियमित आकाशगंगा", "barred spiral galaxy": "दंडयुक्त सर्पिल आकाशगंगा", "elliptical galaxy": "दीर्घवृत्ताकार आकाशगंगा", "lenticular galaxy": "लेंसाकार आकाशगंगा", "h ii region nebula with cluster": "तारागुच्छ सहित H II क्षेत्र", "dwarf elliptical galaxy": "बौनी दीर्घवृत्ताकार आकाशगंगा", "h ii region nebula": "H II क्षेत्र", "barred irregular galaxy": "दंडयुक्त अनियमित आकाशगंगा", "ultra-faint dwarf galaxy": "अत्यंत धुंधली बौनी आकाशगंगा", "dark nebula": "काली नीहारिका", "young open cluster in an emission nebula": "उत्सर्जन नीहारिका में युवा खुला तारागुच्छ", "supernova remnant": "सुपरनोवा अवशेष", "pulsar wind nebula": "पल्सर पवन नीहारिका", "nebula with cluster": "तारागुच्छ सहित नीहारिका", "milky way star cloud": "आकाशगंगा (मिल्की वे) का तारा-बादल", "optical double": "प्रकाशीय युग्म", "asterism": "तारामंडल-आकृति (एस्टरिज़्म)", "diffuse nebula": "विसरित नीहारिका", "starburst galaxy": "तारा-विस्फोट आकाशगंगा", "dwarf irregular starburst galaxy": "तारा-विस्फोट वाली बौनी अनियमित आकाशगंगा", "transition dwarf galaxy, part irregular, part spheroidal": "संक्रमणशील बौनी आकाशगंगा, कुछ अनियमित, कुछ गोलाभ", "barred irregular galaxy, seen edge-on": "दंडयुक्त अनियमित आकाशगंगा, किनारे से दिखती", "ultra-faint dwarf galaxy, or perhaps a star cluster": "अत्यंत धुंधली बौनी आकाशगंगा, या शायद एक तारागुच्छ", "transition dwarf galaxy, part spheroidal, part irregular": "संक्रमणशील बौनी आकाशगंगा, कुछ गोलाभ, कुछ अनियमित", "spiral galaxy, seen nearly edge-on and bursting with new stars": "सर्पिल आकाशगंगा, लगभग किनारे से दिखती और नए तारों से भरी", "peculiar galaxy with a giant black hole firing radio jets": "विचित्र आकाशगंगा, जिसका विशाल ब्लैक होल रेडियो जेट छोड़ता है", "pair of open clusters": "खुले तारागुच्छों की जोड़ी", "spiral galaxy seen exactly edge-on": "ठीक किनारे से दिखती सर्पिल आकाशगंगा", "reflection nebula": "परावर्तन नीहारिका", "reflection and emission nebula": "परावर्तन और उत्सर्जन नीहारिका", "spiral galaxy seen edge-on": "किनारे से दिखती सर्पिल आकाशगंगा", "barred spiral galaxy seen edge-on": "किनारे से दिखती दंडयुक्त सर्पिल आकाशगंगा", "spiral galaxy seen face-on": "सामने से दिखती सर्पिल आकाशगंगा", "barred spiral galaxy seen nearly edge-on": "लगभग किनारे से दिखती दंडयुक्त सर्पिल आकाशगंगा", "pair of colliding galaxies": "टकराती आकाशगंगाओं की जोड़ी", "cavity in the interstellar medium": "अंतरतारकीय माध्यम में खोखला", "light echo round an erupted star": "विस्फोट वाले तारे के चारों ओर प्रकाश-प्रतिध्वनि"};
+const S1_TYPES = {"pre-planetary nebula": "पूर्व-ग्रहीय नीहारिका", "two-lobed nebula of dust and gas": "धूल और गैस की दो-पालियों वाली नेबुला", "globular cluster": "गोलाकार तारागुच्छ", "open cluster": "खुला तारागुच्छ", "dwarf spheroidal galaxy": "बौनी गोलाभ आकाशगंगा", "ring galaxy": "वलय आकाशगंगा", "spiral galaxy": "सर्पिल आकाशगंगा", "emission nebula": "उत्सर्जन नीहारिका", "planetary nebula": "ग्रहीय नीहारिका", "dwarf irregular galaxy": "बौनी अनियमित आकाशगंगा", "barred spiral galaxy": "दंडयुक्त सर्पिल आकाशगंगा", "elliptical galaxy": "दीर्घवृत्ताकार आकाशगंगा", "lenticular galaxy": "लेंसाकार आकाशगंगा", "h ii region nebula with cluster": "तारागुच्छ सहित H II क्षेत्र", "dwarf elliptical galaxy": "बौनी दीर्घवृत्ताकार आकाशगंगा", "h ii region nebula": "H II क्षेत्र", "barred irregular galaxy": "दंडयुक्त अनियमित आकाशगंगा", "ultra-faint dwarf galaxy": "अत्यंत धुंधली बौनी आकाशगंगा", "dark nebula": "काली नीहारिका", "young open cluster in an emission nebula": "उत्सर्जन नीहारिका में युवा खुला तारागुच्छ", "supernova remnant": "सुपरनोवा अवशेष", "pulsar wind nebula": "पल्सर पवन नीहारिका", "nebula with cluster": "तारागुच्छ सहित नीहारिका", "milky way star cloud": "आकाशगंगा (मिल्की वे) का तारा-बादल", "optical double": "प्रकाशीय युग्म", "asterism": "तारामंडल-आकृति (एस्टरिज़्म)", "diffuse nebula": "विसरित नीहारिका", "starburst galaxy": "तारा-विस्फोट आकाशगंगा", "dwarf irregular starburst galaxy": "तारा-विस्फोट वाली बौनी अनियमित आकाशगंगा", "transition dwarf galaxy, part irregular, part spheroidal": "संक्रमणशील बौनी आकाशगंगा, कुछ अनियमित, कुछ गोलाभ", "barred irregular galaxy, seen edge-on": "दंडयुक्त अनियमित आकाशगंगा, किनारे से दिखती", "ultra-faint dwarf galaxy, or perhaps a star cluster": "अत्यंत धुंधली बौनी आकाशगंगा, या शायद एक तारागुच्छ", "transition dwarf galaxy, part spheroidal, part irregular": "संक्रमणशील बौनी आकाशगंगा, कुछ गोलाभ, कुछ अनियमित", "spiral galaxy, seen nearly edge-on and bursting with new stars": "सर्पिल आकाशगंगा, लगभग किनारे से दिखती और नए तारों से भरी", "peculiar galaxy with a giant black hole firing radio jets": "विचित्र आकाशगंगा, जिसका विशाल ब्लैक होल रेडियो जेट छोड़ता है", "pair of open clusters": "खुले तारागुच्छों की जोड़ी", "spiral galaxy seen exactly edge-on": "ठीक किनारे से दिखती सर्पिल आकाशगंगा", "reflection nebula": "परावर्तन नीहारिका", "reflection and emission nebula": "परावर्तन और उत्सर्जन नीहारिका", "spiral galaxy seen edge-on": "किनारे से दिखती सर्पिल आकाशगंगा", "barred spiral galaxy seen edge-on": "किनारे से दिखती दंडयुक्त सर्पिल आकाशगंगा", "spiral galaxy seen face-on": "सामने से दिखती सर्पिल आकाशगंगा", "barred spiral galaxy seen nearly edge-on": "लगभग किनारे से दिखती दंडयुक्त सर्पिल आकाशगंगा", "pair of colliding galaxies": "टकराती आकाशगंगाओं की जोड़ी", "cavity in the interstellar medium": "अंतरतारकीय माध्यम में खोखला", "light echo round an erupted star": "विस्फोट वाले तारे के चारों ओर प्रकाश-प्रतिध्वनि"};
 const S1_PLACES = [[" in the large magellanic cloud", " बड़े मैगेलैनिक बादल में"], [" in the small magellanic cloud", " छोटे मैगेलैनिक बादल में"], [" in the milky way", " आकाशगंगा (मिल्की वे) में"], [" in the local group", " स्थानीय समूह में"]];
 RULES.typeWords = (text) => {
   let base = String(text || '').trim();
@@ -7934,6 +7934,101 @@ Object.assign(COPY, {
     "how": "वुल्फ-रेएट तारे WR 7 के चारों ओर रेडियो 21-सेमी रेखा मानचित्र और प्रकाशीय उत्सर्जन-रेखा गतिकी 26 km/s से फैलते गोलाकार पवन बुलबुले और उस घनत्व प्रवणता दोनों को दर्शाते हैं जहाँ खोल एक तरफ आणविक बादल से रुकता है और दूसरी तरफ दो मुड़े हुए सींगों में बाहर निकलता है (Cappa and others, 1999; Toalá and others, 2015)।"
   }
 });
+
+// batch b: begin (the galaxies and the Bullet Cluster read off their photographs, 2026-11-30; machine-drafted)
+Object.assign(COPY, {
+  "deepPhotoGalaxies": {
+    "card": {
+      "cartwheel": "एक असली तस्वीर से बनाया गया: रोशनी, रंग और आकाश में जगहें तस्वीर की हैं। गहराई Space Radar का मॉडल है। अभी किसी खगोलशास्त्री द्वारा समीक्षित नहीं।",
+      "hoag": "एक असली तस्वीर से बनाया गया: रोशनी, रंग और आकाश में जगहें तस्वीर की हैं। गहराई Space Radar का मॉडल है। अभी किसी खगोलशास्त्री द्वारा समीक्षित नहीं।",
+      "ngc4565": "एक असली तस्वीर से बनाया गया: रोशनी, रंग और आकाश में जगहें तस्वीर की हैं। गहराई Space Radar का मॉडल है। अभी किसी खगोलशास्त्री द्वारा समीक्षित नहीं।",
+      "bullet-cluster": "एक असली तस्वीर से बनाया गया: रोशनी, रंग और आकाश में जगहें तस्वीर की हैं। गहराई Space Radar का मॉडल है। अभी किसी खगोलशास्त्री द्वारा समीक्षित नहीं।"
+    },
+    "rows": {
+      "dso-cartwheel-galaxy": [
+        [
+          "रोशनी",
+          "तस्वीर से, उसके तारे हटाकर: हर बिंदु की आकाश में जगह, रंग और चमक।"
+        ],
+        [
+          "गहराई",
+          "मॉडल। तस्वीर में गहराई नहीं होती: Space Radar ने बिंदुओं को प्रकाशित अध्ययनों से सुझाए गए आकार पर रखा है। बगल से दिखने वाला रूप हमारी सबसे अच्छी तस्वीर है, माप नहीं।"
+        ],
+        [
+          "तस्वीर",
+          "NASA, ESA, CSA, STScI · public domain"
+        ],
+        [
+          "समीक्षा",
+          "इस चित्र की अभी किसी खगोलशास्त्री ने समीक्षा नहीं की है।"
+        ]
+      ],
+      "dso-hoags-object": [
+        [
+          "रोशनी",
+          "तस्वीर से, उसके तारे हटाकर: हर बिंदु की आकाश में जगह, रंग और चमक।"
+        ],
+        [
+          "गहराई",
+          "मॉडल। तस्वीर में गहराई नहीं होती: Space Radar ने बिंदुओं को प्रकाशित अध्ययनों से सुझाए गए आकार पर रखा है। बगल से दिखने वाला रूप हमारी सबसे अच्छी तस्वीर है, माप नहीं।"
+        ],
+        [
+          "तस्वीर",
+          "NASA and The Hubble Heritage Team (STScI/AURA) · public domain"
+        ],
+        [
+          "समीक्षा",
+          "इस चित्र की अभी किसी खगोलशास्त्री ने समीक्षा नहीं की है।"
+        ]
+      ],
+      "dso-needle-galaxy": [
+        [
+          "रोशनी",
+          "तस्वीर से, उसके तारे हटाकर: हर बिंदु की आकाश में जगह, रंग और चमक।"
+        ],
+        [
+          "गहराई",
+          "मॉडल। तस्वीर में गहराई नहीं होती: Space Radar ने बिंदुओं को प्रकाशित अध्ययनों से सुझाए गए आकार पर रखा है। बगल से दिखने वाला रूप हमारी सबसे अच्छी तस्वीर है, माप नहीं।"
+        ],
+        [
+          "तस्वीर",
+          "KPNO/NOIRLab/NSF/AURA/Bruce Hugo and Leslie Gaul/Adam Block · CC BY 4.0"
+        ],
+        [
+          "समीक्षा",
+          "इस चित्र की अभी किसी खगोलशास्त्री ने समीक्षा नहीं की है।"
+        ]
+      ],
+      "exotic-cl-bullet-cluster": [
+        [
+          "रोशनी",
+          "तस्वीर से, उसके तारे हटाकर: हर बिंदु की आकाश में जगह, रंग और चमक।"
+        ],
+        [
+          "गहराई",
+          "मॉडल। तस्वीर में गहराई नहीं होती: Space Radar ने बिंदुओं को प्रकाशित अध्ययनों से सुझाए गए आकार पर रखा है। बगल से दिखने वाला रूप हमारी सबसे अच्छी तस्वीर है, माप नहीं।"
+        ],
+        [
+          "गैस",
+          "चंद्रा के एक्स-रे चित्र से। एक्स-रे का आँख के लिए कोई रंग नहीं होता: गुलाबी एक कृत्रिम रंग है।"
+        ],
+        [
+          "डार्क मैटर",
+          "नहीं बनाया गया। यह प्रकाश नहीं देता: खगोलविद इसे इस बात से आँकते हैं कि यह पीछे की आकाशगंगाओं के प्रकाश को कैसे मोड़ता है।"
+        ],
+        [
+          "तस्वीर",
+          "NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner · CC BY 4.0; NASA/CXC/CfA/M. Markevitch et al."
+        ],
+        [
+          "समीक्षा",
+          "इस चित्र की अभी किसी खगोलशास्त्री ने समीक्षा नहीं की है।"
+        ]
+      ]
+    }
+  }
+});
+// batch b: end
 
 // Batch A of objects read off photographs (2026-11-30): IC 443, Tycho, SN 1006, the Boomerang and the Bubble
 Object.assign(COPY, {

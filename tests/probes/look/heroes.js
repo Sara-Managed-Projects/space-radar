@@ -303,6 +303,12 @@ const HEROES = {
   'sn1006': async () => { await onLadderNebA(); await w2e.hero('sn1006', 'dso-sn-1006', 'SN 1006', [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
   'boomerang': async () => { await onLadderNebA(); await w2e.hero('boomerang', 'dso-boomerang-nebula', 'the Boomerang Nebula', [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
   'bubble': async () => { await onLadderNebA(); await w2e.hero('bubble', 'dso-bubble-nebula', 'the Bubble Nebula', [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
+  // batch b: begin
+  'cartwheel': async () => { await onLadderNebA(); await w2e.hero('cartwheel', 'dso-cartwheel-galaxy', "the Cartwheel Galaxy", [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
+  'hoag': async () => { await onLadderNebA(); await w2e.hero('hoag', 'dso-hoags-object', "Hoag's Object", [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
+  'ngc4565': async () => { await onLadderNebA(); await w2e.hero('ngc4565', 'dso-needle-galaxy', "the Needle Galaxy (NGC 4565)", [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
+  'bullet-cluster': async () => { await onLadderNebA(); await w2e.hero('bullet-cluster', 'exotic-cl-bullet-cluster', "the Bullet Cluster", [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
+  // batch b: end
   helix: async () => { if (!onLadder()) { sr.deselect(); await stage('stellar', 9000); } await record('helix', 'dso-helix-nebula', 'the Helix Nebula')(); },
   m42: async () => { if (!onLadder()) { sr.deselect(); await stage('stellar', 9000); } await record('m42', 'dso-m42', 'M42, the Orion Nebula')(); },
   lmc: async () => { if (!onLadder()) { sr.deselect(); await stage('stellar', 9000); } await record('lmc', 'dso-lmc', 'the Large Magellanic Cloud')(); },

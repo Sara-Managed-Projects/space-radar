@@ -1433,6 +1433,8 @@ export const VISUAL_CLASSES = [
 "dso-ngc-891",
 "dso-ngc-7331",
 "dso-needle-galaxy",
+"dso-cartwheel-galaxy",
+"dso-hoags-object",
 "dso-whale-galaxy",
 "dso-ngc-2403",
 "dso-fireworks-galaxy",
@@ -1451,6 +1453,8 @@ export const VISUAL_CLASSES = [
 "dso-ngc-1300"
 ],
 "heroes": [
+"dso-cartwheel-galaxy",
+"dso-hoags-object",
 "dso-m101",
 "dso-m104",
 "dso-m31",
@@ -1458,7 +1462,8 @@ export const VISUAL_CLASSES = [
 "dso-m51",
 "dso-m81",
 "dso-m83",
-"dso-ngc-1300"
+"dso-ngc-1300",
+"dso-needle-galaxy"
 ],
 "model_kinds": [
 "galaxy-model"
@@ -1604,6 +1609,9 @@ export const VISUAL_CLASSES = [
 "members": {
 "dso": [
 "dso-local-bubble"
+],
+"heroes": [
+"exotic-cl-bullet-cluster"
 ]
 }
 },

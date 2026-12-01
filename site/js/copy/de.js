@@ -108,7 +108,7 @@ const TYPES = {
   'globular cluster': 'Kugelsternhaufen',
   'open cluster': 'offener Sternhaufen',
   'dwarf spheroidal galaxy': 'sphäroidale Zwerggalaxie',
-  'spiral galaxy': 'Spiralgalaxie',
+  'ring galaxy': 'Ringgalaxie', 'spiral galaxy': 'Spiralgalaxie',
   'emission nebula': 'Emissionsnebel',
   'planetary nebula': 'planetarischer Nebel',
   'dwarf irregular galaxy': 'irreguläre Zwerggalaxie',
@@ -8033,6 +8033,101 @@ Object.assign(COPY, {
     "how": "Radio-21-cm-Karten und optische Emissionslinien-Kinematik um den Wolf-Rayet-Stern WR 7 zeigen sowohl die sich mit 26 km/s ausdehnende kugelförmige Windblase als auch das Dichtegefälle, an dem die Schale auf einer Seite an einer Molekülwolke abgebremst wird und auf der anderen in zwei geschwungene Hörner ausbricht (Cappa und andere, 1999; Toalá und andere, 2015)."
   }
 });
+
+// batch b: begin (the galaxies and the Bullet Cluster read off their photographs, 2026-11-30; machine-drafted)
+Object.assign(COPY, {
+  "deepPhotoGalaxies": {
+    "card": {
+      "cartwheel": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
+      "hoag": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
+      "ngc4565": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
+      "bullet-cluster": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft."
+    },
+    "rows": {
+      "dso-cartwheel-galaxy": [
+        [
+          "Das Licht",
+          "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
+        ],
+        [
+          "Die Tiefe",
+          "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
+        ],
+        [
+          "Das Foto",
+          "NASA, ESA, CSA, STScI · public domain"
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ],
+      "dso-hoags-object": [
+        [
+          "Das Licht",
+          "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
+        ],
+        [
+          "Die Tiefe",
+          "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
+        ],
+        [
+          "Das Foto",
+          "NASA and The Hubble Heritage Team (STScI/AURA) · public domain"
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ],
+      "dso-needle-galaxy": [
+        [
+          "Das Licht",
+          "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
+        ],
+        [
+          "Die Tiefe",
+          "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
+        ],
+        [
+          "Das Foto",
+          "KPNO/NOIRLab/NSF/AURA/Bruce Hugo and Leslie Gaul/Adam Block · CC BY 4.0"
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ],
+      "exotic-cl-bullet-cluster": [
+        [
+          "Das Licht",
+          "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
+        ],
+        [
+          "Die Tiefe",
+          "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
+        ],
+        [
+          "Das Gas",
+          "Aus Chandras Röntgenbild. Röntgenlicht hat für das Auge keine Farbe: Das Rosa ist eine Falschfarbe."
+        ],
+        [
+          "Dunkle Materie",
+          "Nicht gezeichnet. Sie leuchtet nicht: Astronomen erschließen sie daraus, wie sie das Licht der Galaxien dahinter ablenkt."
+        ],
+        [
+          "Das Foto",
+          "NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner · CC BY 4.0; NASA/CXC/CfA/M. Markevitch et al."
+        ],
+        [
+          "Prüfung",
+          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
+        ]
+      ]
+    }
+  }
+});
+// batch b: end
 
 // Batch A of objects read off photographs (2026-11-30): IC 443, Tycho, SN 1006, the Boomerang and the Bubble
 Object.assign(COPY, {
