@@ -10,23 +10,15 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - name: Media and page
+      - name: The committed page over its kept media
         run: |
-          pip install -q "pillow>=11.3"; mkdir -p r/f r/art r/clean r/day r/stills-b r/heroes r/shots out /tmp/media
-          . landing/runs.env; for i in 0 1 2 3 4 5; do gh run download $FILM -n stills-$i -D r/t$i; done; for i in 0 1 2 3 4; do cp r/t$i/*.webp r/f/; done; cp r/t5/*.webp r/day/; gh run download 46644139843 -n stills-0 -D r/x; rm -f r/f/art-*; cp r/x/art-*.webp r/f/; cp r/f/art-*.webp r/art/; ls r/f | grep -c art
-          for i in 0 1 2; do gh run download 46618641918 -n stills-$i -D r/c$i; cp r/c$i/*.webp r/clean/; gh run download 46619518283 -n stills-$i -D r/d$i; cp -n r/d$i/*.webp r/day/; done
-          npm i --no-save --silent playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null 2>&1; (cd site && nohup python3 -m http.server 8178 --bind 127.0.0.1 >/dev/null 2>&1 &); sleep 2; node landing/lab.mjs
-          for i in 1 2; do gh run download 46586151458 -n stills-$i -D r/b$i; cp r/b$i/*.webp r/stills-b/; done
-          gh run download 46586751097 -n stills-2 -D r/h2; cp r/h2/*.webp r/heroes/; python3 -c "from PIL import Image; Image.open('r/shots/lab.png').convert('RGB').save('r/shots/lab.webp', quality=95)"; cp r/shots/lab.png out/
-          python3 landing/cutnight.py; python3 scripts/build_welcome_media.py r 'night=nf/*.webp=72'; rm -f /tmp/media/night/beats.json.bak
-          python3 scripts/assemble_welcome.py; python3 scripts/welcome_media.py manifest /tmp/media; python3 scripts/assemble_welcome.py; cp site/welcome/media.json out/; cp site/welcome/night/index.html out/night-index.html
-          node tests/test_landing_pages.mjs || echo "RED test_landing_pages" | tee -a out/log.txt; python3 tests/test_welcome_media.py | tail -1 | tee -a out/log.txt; python3 scripts/welcome_media.py upload /tmp/media --bucket EXAMPLE --dry-run | tail -2
+          mkdir -p out /tmp/media; gh run download 46650560121 -n media -D /tmp/media; pip install -q "pillow>=11.3"; npm i --no-save --silent playwright@1.49.1 && npx playwright install --with-deps chromium >/dev/null 2>&1; node tests/test_landing_pages.mjs || echo "RED test_landing_pages" | tee -a out/log.txt
       - name: Pictures
         run: |
           K=$(python3 -c "import json;print(json.load(open('site/welcome/media.json'))['key'])"); mkdir -p site/data/v1 site/welcome-media; cp -r /tmp/media site/welcome-media/$K; curl -sSf -o site/data/v1/index.json https://www.spaceradar.ai/data/v1/index.json
           (cd site && nohup python3 -m http.server 8177 --bind 127.0.0.1 >/dev/null 2>&1 &); sleep 2; sudo apt-get install -y -qq imagemagick >/dev/null; sudo apt-get install -y -qq ffmpeg >/dev/null
           node landing/film.mjs; for n in desktop phone; do ffmpeg -v error -y -i out/rec-$n/*.webm -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart -t 12.5 out/one-night-$n.mp4; rm -rf out/rec-$n; done; ls -la out/*.mp4
-          node landing/shots.mjs; node landing/lines.mjs; python3 landing/contrast.py; cd out; for v in 1440 1920 2560 1440still; do montage night-$v-*.jpg -tile 4x -geometry 640x+6+6 -background '#111' -quality 82 sheet-night-$v.jpg; done; for v in 390 320 390rtl; do montage night-$v-*.jpg -tile 8x -geometry 300x+6+6 -background '#111' -quality 82 sheet-night-$v.jpg; done; montage nomedia-*.jpg -tile 4x -geometry 640x+6+6 sheet-nomedia.jpg; rm -f bg-*.png
+          node landing/shots.mjs; node landing/lines.mjs; python3 landing/contrast.py; cd out; for v in 2560; do montage night-$v-*.jpg -tile 4x -geometry 640x+6+6 -background '#111' -quality 82 sheet-night-$v.jpg; done; for v in 390 320; do montage night-$v-*.jpg -tile 8x -geometry 300x+6+6 -background '#111' -quality 82 sheet-night-$v.jpg; done; montage nomedia-*.jpg -tile 4x -geometry 640x+6+6 sheet-nomedia.jpg; rm -f bg-*.png
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: welcome, path: out, retention-days: 14 }
