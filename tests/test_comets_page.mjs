@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { tmag, reach, rank, planet, eclToEq, MAX_EPOCH_DAYS } from '../site/js/pages/comets-core.js';
-import { old, SPREAD, reachAu } from '../site/js/pages/comets.js';
+import { old, SPREAD, reachAu, extent } from '../site/js/pages/comets.js';
 const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} ${b}`);
 near(tmag(8, 10, 1, 1), 8, 1e-12); near(tmag(8, 10, 10, 1), 13, 1e-12); near(tmag(8, 10, 1, 10), 18, 1e-12);
 assert.deepEqual([4, 8, 12, 16].map(reach), ['eye', 'binoculars', 'telescope', 'big']);
@@ -13,5 +13,5 @@ const R = rank(body, ms); assert.deepEqual(R.rows.map((r) => r.name), ['C/2026 A
 assert.equal(old(ms - 8 * 864e5, ms), true); assert.equal(old(ms - 864e5, ms), false); assert.equal(old(NaN, ms), true, 'a date that cannot be read is old'); assert.equal(SPREAD, 2); assert.ok(reachAu(R.rows) <= 5.6); assert.equal(reachAu([{ r: 5.2 }]), 5.2, 'a comet at 5.2 au is inside the frame'); assert.equal(reachAu([{ r: 9 }]), 5.6);
 const py = readFileSync(new URL('../scripts/seo_comets.py', import.meta.url), 'utf8'), js = readFileSync(new URL('../site/js/pages/comets.js', import.meta.url), 'utf8');
 for (const w of ['wrong by whole magnitudes', 'the real error can be larger', 'a bright comet can be absent', 'comet-fetched', 'more than a week old']) assert.ok(py.includes(w), w);
-assert.equal(js.split('fetch(').length, 2, 'one file is read'); assert.match(js, /fetch\(new URL\('\.\.\/\.\.\/data\/v1\/jpl-sbdb-comets\.json', import\.meta\.url\)\)/, 'found from the script, so a translated page reads it too');
+assert.equal(js.split('fetch(').length, 2, 'one file is read'); { const [X, Y] = extent([[5, 0, 1], [0, 2, -3]], 0.9, 19); for (const p of [[5, 0, 1], [0, 2, -3]]) { const [a, b] = extent([p], 0.9, 19); assert.ok(a <= X && b <= Y); } assert.ok(X >= 5 && X < 7.2 && Y > 3, 'the frame holds every turn'); } assert.match(js, /new URL\('\.\.\/\.\.\/', import\.meta\.url\)/, 'found from the script, so a translated page reads it too');
 console.log('comets page: ok');
