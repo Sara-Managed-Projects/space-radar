@@ -11,7 +11,7 @@ const snap = async (name, row, w = 3200, h = 1800) => { strip(); if (sr.viewShif
 
 const N = group === 'm82' ? 48 : 36, leg = group, cam = sr.camera, ease = (u) => u * u * (3 - 2 * u), T0 = Date.parse('2026-12-01T17:00:00Z');
 sr.clock.goTo(T0); if (sr.clock.setPaused) sr.clock.setPaused(true); await sleep(6000);
-sr.isLayerDrawable = () => false; sr.marksStale = true;
+if (group === 'earth' || group === 'saturn') { sr.isLayerDrawable = () => false; sr.marksStale = true; }
 let sats = [], roots = new Set(), hid = {};
 const PLANET = leg === 'earth' || leg === 'saturn';
 const clear = () => { strip(); if (sr.scene.background && sr.scene.background.set) sr.scene.background.set(0x000000); sr.renderer.setClearColor(0x000000, 1);
@@ -24,8 +24,8 @@ if (PLANET) {
   sr.setStage(leg); sr.worlds.preload(leg); await sleep(20000);
   if (leg === 'earth') { sats = sr.records().filter((r) => /^sat-/.test(r.id)); out.push({ catalogue: sats.length }); }
   const w = worldRecords().find((r) => r.id === leg), R0 = w.meta.radiusKm / sr.stage.unitKm, up = cam.up.clone().normalize();
-  const K = leg === 'earth' ? { ph: [46, 64], el: [2, 5], ax: [0.75, 0.95], ay: [-0.2, 0] } : { ph: [58, 40], el: [19, 15], ax: [0.15, 0], ay: [0, 0.05] };
-  const D = leg === 'earth' ? [2.05, 3.1] : [6.6, 4.1];
+  const K = leg === 'earth' ? { ph: [46, 64], el: [2, 5], ax: [0.75, 0.95], ay: [-0.2, 0] } : { ph: [26, 14], el: [22, 17], ax: [0.15, 0], ay: [0, 0.05] };
+  const D = leg === 'earth' ? [2.05, 3.1] : [5.8, 3.7];
   for (const i of ONLY) { const u = ease(i / (N - 1)), m = (a) => a[0] + (a[1] - a[0]) * u, dist = D[0] * Math.pow(D[1] / D[0], u); if (leg === 'earth') sr.clock.goTo(T0 + i * 20000);
     const o = litOffset(sr.worlds.sunDirOf(leg), up, m(K.ph) * Math.PI / 180), v = up.clone().set(o.x, o.y, o.z).normalize(), flat = v.clone().addScaledVector(up, -v.dot(up)).normalize(), e = m(K.el) * Math.PI / 180, off = flat.multiplyScalar(Math.cos(e)).addScaledVector(up, Math.sin(e)), right = up.clone().cross(off).normalize(), c = sr.worlds.meshFor(leg).matrixWorld.elements, t = up.clone().set(c[12], c[13], c[14]).addScaledVector(right, -m(K.ax) * R0).addScaledVector(up, m(K.ay) * R0);
     sr.cameraRig.flyTo({ targetScene: { x: t.x, y: t.y, z: t.z }, distance: dist * R0, offset: { x: off.x, y: off.y, z: off.z }, ms: 0 }); await sleep(i ? 2500 : 15000); await frame(i, {}); }
