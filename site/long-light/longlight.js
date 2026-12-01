@@ -48,7 +48,7 @@ async function boot() {
   const b = $('sound'), AC = window.AudioContext || window.webkitAudioContext;
   if (AC) { b.hidden = false; b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.querySelector('[data-off]').hidden = on; b.querySelector('[data-on]').hidden = !on; if (on && !sound) sound = makeSound(new AC()); if (sound) { sound.on(on); sound.at(Math.max(0, pos)); } }); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(size); size();
-  window.srLongLight = { go: (s) => { measure(); const i = Math.floor(s), f = s - i; scrollTo(0, (anchors[i] * (1 - f) + anchors[Math.min(8, i + 1)] * f) - innerHeight * 0.5); pos = s; if (g) g.draw(s); kick(); }, ready: () => !g || g.mapReady, sky: () => !!(sky && sky.stars), at: () => pos };
+  window.srLongLight = { go: (s) => { measure(); const i = Math.floor(s), f = s - i; scrollTo({ top: (anchors[i] * (1 - f) + anchors[Math.min(8, i + 1)] * f) - innerHeight * 0.5, behavior: 'instant' }); pos = s; if (g) g.draw(s); kick(); }, ready: () => !g || g.mapReady, sky: () => !!(sky && sky.stars), at: () => pos };
 }
 /** The sound, made here and silent until the button: a breath of noise that thins out when the fog clears, and an open chord that comes in with the stars. */
 function makeSound(ac) {
