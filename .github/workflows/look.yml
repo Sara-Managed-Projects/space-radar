@@ -77,7 +77,7 @@ permissions:
 # `deepspace` was cancelled within seconds by the 390 x 844 look dispatched right after it, because the
 # two shared one group and a pending run is replaced by the next.
 concurrency:
-  group: look-${{ github.event_name }}-${{ github.ref }}-${{ inputs.probe }}-${{ inputs.browser }}-${{ inputs.ref }}-${{ inputs.width }}x${{ inputs.height }}-${{ inputs.mobile }}
+  group: look-${{ github.event_name }}-${{ github.ref }}-${{ inputs.probe }}-${{ inputs.browser }}-${{ inputs.ref }}-${{ inputs.width }}x${{ inputs.height }}-${{ inputs.mobile }}-${{ inputs.subject }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -285,6 +285,7 @@ jobs:
           [ "$HOLD" = "true" ] && url="$url&look=1"
           # A probe's subject rides in the query under a name the app does not read (ui/urlstate.js KEYS).
           [ -n "$SUBJECT" ] && url="$url&lookSubject=$SUBJECT"
+          if [ "$PROBE" = "arrivec" ]; then T=${SUBJECT##*.t}; url="$url&tier=$T#at=${SUBJECT%%.t*}"; fi
           # 0077 W1-e: the `language` probe looks at the Spanish page (js/copy/lang.js reads ?lang=).
           [ "$PROBE" = "language" ] && url="$url&lang=es"
           flags="--width=$WIDTH --height=$HEIGHT --block=celestrak.org,ll.thespacedevs.com --shot-dir=look-out"
