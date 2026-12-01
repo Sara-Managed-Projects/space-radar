@@ -35,7 +35,7 @@ jobs:
       # The last release whose worker gave every page the old css: where the upgrade starts from, and the control.
       - uses: actions/checkout@v7
         with:
-          ref: 32e145a9
+          ref: 32e145a9283d3aab1b0160a5beafe6f8949af173
           path: before
       - uses: actions/setup-node@v4
         with:
