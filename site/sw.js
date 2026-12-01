@@ -21,6 +21,12 @@
 //           server for all of them. It now looks in the previous build's shell cache first and
 //           takes a file from there when its SHA-256 is the one THIS build was stamped with: the
 //           same check a download gets, so a copy can never be a stale file under a new build.
+//           ONLY THE MAP KEEPS ITS ONE BUILD (2026-12-01). A static page (comets/, o/, t/) has its HTML from the server, so
+//           its css and js are asked of the server too, with the kept copy when there is no answer, and nothing it
+//           is sent is written into the shell: which page asks is the client's own address (readerOf), not the referrer.
+//           AND AN OPEN MAP KEEPS ITS OWN (pins, below): a tab of the last build that is still open when a newer one
+//           takes over is answered from the last build's shell until it has gone, so a module it has not asked for
+//           yet is never the new build's.
 //           UNSTAMPED (a git clone, a dev server): network first, the cache only when the server
 //           does not answer, so an edit is never hidden behind this file.
 //   asset   textures/, models/, audio/, images/, og/ and the bundled data/ files (stars, the galaxy,
@@ -50,6 +56,7 @@ const PREFIX = 'sr-sw-';
 const SHELL_CACHE = PREFIX + 'shell-' + BUILD.version;
 const ASSET_CACHE = PREFIX + 'assets-v1';
 const DATA_CACHE = PREFIX + 'data-v1';
+const STATE_CACHE = PREFIX + 'state-v1';
 const DATA_TIMEOUT_MS = 3000;
 const WARM_AT_ONCE = 4;
 
@@ -242,6 +249,100 @@ async function precache() {
   await Promise.all(entries.map(([url, response]) => cache.put(url, response)));
 }
 
+// WHICH BUILD AN OPEN PAGE IS OF. `current` is the build that last took over, `pins` the build of each page (and each of its
+// workers) that was open when a newer one did. Kept in a cache because a worker is stopped after half a minute; when it
+// cannot be written (storage full, a private window) it holds for as long as this worker lives.
+let stateAsked = null;
+const stateKey = () => scope() + '__sr-state';
+function state() {
+  if (!stateAsked) {
+    stateAsked = (async () => {
+      try {
+        const hit = await (await caches.open(STATE_CACHE)).match(stateKey());
+        const got = hit ? await hit.json() : null;
+        if (got && got.pins && typeof got.pins === 'object') return got;
+      } catch { /* unreadable: none */ }
+      return { current: null, pins: {} };
+    })();
+  }
+  return stateAsked;
+}
+async function saveState() {
+  const now = JSON.stringify(await state());
+  try { await (await caches.open(STATE_CACHE)).put(stateKey(), new Response(now)); } catch { /* see above */ }
+}
+
+/** The build whose pages are open now, when `current` was never written (the worker before this rule): the one shell there is. Pure. */
+function lastBuild(st, names, own) {
+  if (st.current && st.current !== own) return st.current;
+  const olds = donorCaches(names, PREFIX + 'shell-' + own);
+  return olds.length === 1 ? olds[0].slice((PREFIX + 'shell-').length) : null;
+}
+
+/** The pins after `own` takes over: a page already pinned keeps its build, any other open one was of `last`. Pure. */
+function pinsAfter(pins, openIds, last) {
+  const out = {};
+  for (const id of openIds) { const v = pins[id] || last; if (v) out[id] = v; }
+  return out;
+}
+
+const everyone = (type) => self.clients.matchAll({ type, includeUncontrolled: true });
+
+/** Forget the builds none of whose pages is open any more. Only builds named by a pin: a newer one may be installing. */
+async function prune() {
+  const st = await state();
+  const pinned = new Set(Object.values(st.pins));
+  if (!pinned.size) return;
+  const open = new Set((await everyone('all')).map((c) => c.id));
+  const alive = new Set(Object.keys(st.pins).filter((id) => open.has(id)).map((id) => st.pins[id]));
+  let gone = false;
+  for (const version of pinned) {
+    if (alive.has(version)) continue;
+    gone = true;
+    for (const id of Object.keys(st.pins)) if (st.pins[id] === version) delete st.pins[id];
+    if (version !== BUILD.version) await caches.delete(PREFIX + 'shell-' + version);
+  }
+  if (gone) await saveState();
+}
+
+/** Is this the address of the map itself (the page the shell is the build of)? Pure. */
+function isMap(href, base) {
+  const route = routeFor({ url: href, mode: 'navigate' }, base);
+  return route.kind === 'shell' && route.key === base + 'index.html';
+}
+
+// A worker's own id, when the browser told us it at its script's request: it reads as the page that started it does.
+const started = new Map();
+
+/**
+ * Who asks: {page: true} a static page; {version} a map of an earlier build; {} the map, and anyone we cannot name.
+ * The page is found by its id: a module's referrer is the module that imported it.
+ */
+async function readerOf(event) {
+  if (event.request.mode === 'navigate') return {};
+  const id = event.clientId;
+  if (!id) return {};
+  const st = await state();
+  let who = st.pins[id] ? { version: st.pins[id] } : started.get(id);
+  if (!who) {
+    const client = await self.clients.get(id).catch(() => null);
+    const base = scope();
+    who = client && client.type !== 'worker' && client.type !== 'sharedworker' && client.url.startsWith(base)
+      && !isMap(client.url, base) && !/\.js$/.test(client.url.split(/[?#]/)[0]) ? { page: true } : {};
+  }
+  if (/worker$/.test(event.request.destination) && event.resultingClientId) {
+    started.set(event.resultingClientId, who);
+    if (who.version) { st.pins[event.resultingClientId] = who.version; event.waitUntil(saveState()); }
+  }
+  return who;
+}
+
+/** The maps open now, but for one client. */
+async function otherMaps(id) {
+  const base = scope();
+  return (await everyone('window')).filter((c) => c.id !== id && (isMap(c.url, base) || killAsked(c.url))).length;
+}
+
 async function unregisterAndForget() {
   try {
     const names = await caches.keys();
@@ -261,7 +362,8 @@ self.addEventListener('install', (event) => {
     self.skipWaiting();
     return;
   }
-  if (stamped(BUILD)) event.waitUntil(precache());
+  // No map open: there is nobody to ask, and the next one to open starts on this build.
+  if (stamped(BUILD)) event.waitUntil(precache().then(async () => { if (self.registration.active && await otherMaps('') === 0) self.skipWaiting(); }));
   // An unstamped worker keeps nothing a second copy could disagree with, so it never waits.
   else self.skipWaiting();
 });
@@ -275,7 +377,13 @@ self.addEventListener('activate', (event) => {
       return;
     }
     const names = await caches.keys();
-    await Promise.all(staleCaches(names, [SHELL_CACHE, ASSET_CACHE, DATA_CACHE]).map((n) => caches.delete(n)));
+    const st = await state();
+    const last = lastBuild(st, names, BUILD.version);
+    st.pins = stamped(BUILD) ? pinsAfter(st.pins, (await everyone('all')).filter((c) => c.type !== 'window' || isMap(c.url, scope())).map((c) => c.id), last) : {};
+    st.current = BUILD.version;
+    const keep = [SHELL_CACHE, ASSET_CACHE, DATA_CACHE, STATE_CACHE, ...Object.values(st.pins).map((v) => PREFIX + 'shell-' + v)];
+    await saveState();
+    await Promise.all(staleCaches(names, keep).map((n) => caches.delete(n)));
     // Take the page that registered us, so what it loads from here on is kept as it is used.
     await self.clients.claim();
   })());
@@ -285,6 +393,14 @@ self.addEventListener('message', (event) => {
   const data = event.data || {};
   // The page's Reload: let the waiting build take over now.
   if (data.type === 'sr-skip-waiting') self.skipWaiting();
+  // A map that has just opened (ui/fresh.js) asks this waiting build whether it may be taken now: only when no other map is open.
+  if ((data.type === 'sr-take-ask' || data.type === 'sr-take') && event.source && stamped(BUILD)) {
+    event.waitUntil(otherMaps(event.source.id).then((others) => {
+      event.source.postMessage({ type: 'sr-take', version: BUILD.version, others });
+      if (data.type === 'sr-take' && others === 0) return self.skipWaiting();
+      return null;
+    }));
+  }
   // What the first visit loaded before this worker existed: keep it too.
   if (data.type === 'sr-warm' && Array.isArray(data.urls)) event.waitUntil(warm(data.urls));
   if (data.type === 'sr-version' && event.source) {
@@ -391,6 +507,29 @@ async function cacheFirst(event, route, cacheName, refresh) {
   }
 }
 
+/** A file of the app, for whoever asks (the head of this file). */
+async function shell(event, route) {
+  const who = await readerOf(event).catch(() => ({}));
+  if (who.page) {
+    try {
+      const live = await fetch(event.request);
+      sawNetwork(true);
+      if (live.status < 500) return live;
+      return (await fromCache(SHELL_CACHE, route.key)) || live;
+    } catch (e) {
+      sawNetwork(false);
+      const kept = await fromCache(SHELL_CACHE, route.key);
+      if (kept) return kept;
+      throw e;
+    }
+  }
+  if (who.version) {
+    const own = await fromCache(PREFIX + 'shell-' + who.version, route.key);
+    if (own) return own;
+  }
+  return cacheFirst(event, route, SHELL_CACHE, false);
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.mode === 'navigate' && killAsked(request.url)) {
@@ -408,7 +547,8 @@ self.addEventListener('fetch', (event) => {
   } else if (route.kind === 'asset') {
     event.respondWith(cacheFirst(event, route, ASSET_CACHE, true));
   } else if (stamped(BUILD)) {
-    event.respondWith(cacheFirst(event, route, SHELL_CACHE, false));
+    event.respondWith(shell(event, route));
+    if (request.mode === 'navigate') event.waitUntil(prune().catch(() => {}));
   } else {
     event.respondWith(networkFirst(event, route, SHELL_CACHE, 0));
   }
@@ -417,5 +557,5 @@ self.addEventListener('fetch', (event) => {
 // For tests/test_sw_routes.mjs, which evaluates this file with a stand-in `self`.
 self.__srServiceWorker = {
   BUILD, PREFIX, SHELL_CACHE, ASSET_CACHE, DATA_CACHE, DATA_TIMEOUT_MS,
-  routeFor, killAsked, stamped, staleCaches, keepable, gatherShell, donorCaches,
+  routeFor, killAsked, stamped, staleCaches, keepable, gatherShell, donorCaches, STATE_CACHE, lastBuild, pinsAfter, isMap, readerOf, shell, state, prune, otherMaps,
 };

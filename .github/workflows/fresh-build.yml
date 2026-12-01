@@ -1,0 +1,56 @@
+name: fresh-build
+
+# A deploy as a returning visitor meets it (site/sw.js, site/js/ui/fresh.js): two builds from one address, in Chromium and
+# Firefox, on the tree a deploy uploads. When a file that decides it changes.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "site/sw.js"
+      - "site/index.html"
+      - "site/js/ui/fresh.js"
+      - "site/js/ui/offline.js"
+      - "scripts/stamp_sw.py"
+      - "scripts/check-fresh-build.mjs"
+      - ".github/workflows/fresh-build.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fresh-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox]
+    name: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v7
+      # The last release whose worker gave every page the old css: where the upgrade starts from, and the control.
+      - uses: actions/checkout@v7
+        with:
+          ref: 32e145a9
+          path: before
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Build what a deploy uploads
+        run: |
+          set -euo pipefail
+          python3 scripts/minify_site.py --out "$RUNNER_TEMP/b" --tree --esbuild auto --node node
+          (cd before && python3 scripts/minify_site.py --out "$RUNNER_TEMP/a" --tree --esbuild auto --node node)
+          mkdir -p built && rsync -rL --exclude=/textures --exclude=/models --exclude=/audio --exclude=/og "$RUNNER_TEMP/b/" built/b/
+          rsync -rL --exclude=/textures --exclude=/models --exclude=/audio --exclude=/og "$RUNNER_TEMP/a/" built/a/
+      - name: The browser
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps ${{ matrix.browser }} >/dev/null
+      - name: Two builds, one address
+        run: timeout 1800 xvfb-run -a node scripts/check-fresh-build.mjs --site=built/b --before=built/a --browser=${{ matrix.browser }}
