@@ -64,7 +64,7 @@ def density(name, a, b, h, np):
         return core * np.clip((15.5 - r) / 3, 0, 1) + ring + 0.02 * sech2(h / 0.55, np)
     # the Cartwheel: a thin disc, and a small round heart
     s = np.sqrt(r * r + (h * 1.2) ** 2)
-    return sech2(h / (0.45 + 0.012 * r), np) + 5 * np.exp(-s / 1.1)
+    return sech2(h / (0.45 + 0.012 * r), np) + 1.2 * np.exp(-s / 0.7)
 
 
 def sample_depth(name, P, X, Y, rnd, np):
