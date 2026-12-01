@@ -136,7 +136,8 @@ await run('a static page alone brings the new build in', async (c) => {
   const took = await until(async () => { const r = await regs(s); return r && !r.waiting && !r.installing && r.active === 'activated'; }, 60000);
   if (BROWSER === 'firefox') note(`taken over at once: ${took} (Firefox goes on naming a map that was just closed, and the new build then waits as it always did)`);
   else ok(took, 'with no map open it takes over at once');
-  if (!ok(await until(async () => { await s.reload(); await sleep(3000); return await shells(s) === 1; }, 45000) || BROWSER === 'firefox', 'and the old shell goes')) note(JSON.stringify(await regs(s)));
+  const tidy = await until(async () => { await s.reload(); await sleep(3000); return await shells(s) === 1; }, 45000);
+  if (tidy || BROWSER !== 'firefox') ok(tidy, 'and the old shell goes');
   note(`shells ${await shells(s)}, registration ${JSON.stringify(await regs(s))}, pins ${await pins(s)}`);
   await offline(c, 2, 'after it');
 });
@@ -151,17 +152,32 @@ await run('a map that opens while a newer build waits', async (c) => {
   await p.reload({ waitUntil: 'domcontentloaded' });
   ok(await on(p, 2), 'opened again, it is build 2: css and module');
   await sleep(4000);
-  ok(p.loads - before === 2 || (BROWSER === 'firefox' && p.loads - before === 1), `with one reload of its own (${p.loads - before - 1})`);
+  if (BROWSER === 'firefox') { note(`reloads of its own: ${p.loads - before - 1} (0: Firefox let the new worker in between the two pages)`); ok(p.loads - before <= 2, 'with one reload of its own at most'); } else ok(p.loads - before === 2, `with one reload of its own (${p.loads - before - 1})`);
   ok(p.url() === MAP, `the query and the hash are as they were (${p.url()})`);
   ok(await late(p) === 2 && await only(p, 1) === 'none', 'and everything after it is build 2\'s');
   const again = p.loads;
   for (let i = 0; i < 3; i++) { await p.reload({ waitUntil: 'domcontentloaded' }); await sleep(2500); }
   ok(p.loads - again === 3, 'three more loads, not one more reload of its own');
   const left = await until(async () => { await p.reload({ waitUntil: 'domcontentloaded' }); await sleep(2500); return await shells(p) === 1; }, 40000);
-  ok(left || BROWSER === 'firefox', 'one shell is left');
+  if (left || BROWSER !== 'firefox') ok(left, 'one shell is left');
   if (!left) note(`shells ${await shells(p)}, pins ${await pins(p)}`);
   await p.close();
   await offline(c, 2, 'after it');
+});
+
+await run('a map that opens while a newer build waits, beside a static page', async (c) => {
+  root = B[1];
+  const p = await arrive(c, 1);
+  const s = await tab(c, `${URL0}fresh/`);
+  await touch(p); await deploy(p, B[2]);
+  ok(await landed(p), 'build 2 waits, and the static page keeps the browser from letting it in by itself');
+  const n = p.loads;
+  await p.goto('about:blank'); await p.goto(MAP, { waitUntil: 'domcontentloaded' });
+  const took = await on(p, 2, 15000);
+  await sleep(3000);
+  if (took || BROWSER !== 'firefox') { ok(took && p.loads - n === 2, `ui/fresh.js takes it, with one reload (${p.loads - n - 1})`); ok(await css(s) === 1 && s.loads === 1, 'and the static page is not reloaded'); }
+  else { note('not taken (Firefox still names the map that was there before): the line with Reload'); ok(p.loads - n === 1 && await js(p) === 1 && await css(p) === 1 && await late(p) === 1, 'and the page is build 1 throughout, not reloaded'); }
+  await p.close(); await s.close();
 });
 
 await run('a map that opens first thing after a deploy', async (c) => {
@@ -179,6 +195,8 @@ await run('a map that opens first thing after a deploy', async (c) => {
 await run('a map that must not be reloaded', async (c) => {
   root = B[1];
   let p = await arrive(c, 1);
+  // A static page keeps the old worker in place while the tab is elsewhere: otherwise the browser itself lets the new one in.
+  const hold = await tab(c, `${URL0}fresh/`);
   await touch(p); await deploy(p, B[2]);
   ok(await landed(p), 'build 2 waits');
   await p.addInitScript(() => { try { if (sessionStorage.getItem('press')) { const t = setInterval(() => { if (document.documentElement) { clearInterval(t); window.__srTouched = true; } }, 0); window.__srTouched = true; } } catch { /* about:blank */ } });
@@ -187,8 +205,6 @@ await run('a map that must not be reloaded', async (c) => {
   await p.reload({ waitUntil: 'domcontentloaded' }); await sleep(5000);
   ok(p.loads - n === 1 && await js(p) === 1 && (await regs(p)).waiting, 'touched at the start: build 1, and the newer one goes on waiting');
   await p.evaluate(() => sessionStorage.removeItem('press'));
-  // A static page keeps the old worker in place while the tab is elsewhere: otherwise the browser itself lets the new one in.
-  const hold = await tab(c, `${URL0}fresh/`);
   for (const extra of ['#drift=any', '#ambient=1', '#trip=moon-landings&present=1']) {
     n = p.loads;
     await p.goto('about:blank'); await p.goto(`${URL0}?sw=1${extra}`, { waitUntil: 'domcontentloaded' }); await sleep(4000);
@@ -237,7 +253,7 @@ await run('two maps', async (c) => {
   await up();
   await b.close();
   const went = await until(async () => { await a.reload({ waitUntil: 'domcontentloaded' }); await sleep(2500); return await shells(a) === 1; }, 40000);
-  ok(went || BROWSER === 'firefox', 'when the old map has gone its shell goes');
+  if (went || BROWSER !== 'firefox') ok(went, 'when the old map has gone its shell goes');
   if (!went) note(`shells ${await shells(a)}, pins ${await pins(a)}`);
   ok(await on(a, 2), 'and the map is build 2');
   await touch(a);
@@ -282,7 +298,7 @@ await run('the kill switch', async (c) => {
   await touch(p); await deploy(p, kill);
   ok(await until(() => p.evaluate(() => Promise.all([navigator.serviceWorker.getRegistration(), caches.keys()]).then(([r, k]) => !r && k.every((n) => !n.startsWith('sr-sw-')))), 60000), 'every cache is gone, the pins too, and no worker is left');
   const srv = await until(async () => await js(p) === 2, 30000);
-  ok(srv || BROWSER === 'firefox', 'and the page is the server\'s');
+  if (srv || BROWSER !== 'firefox') ok(srv, 'and the page is the server\'s');
   if (!srv) { await p.reload(); ok(await on(p, 2), 'not loaded again by the worker (the control below says whether it ever was in this browser); its next load is the server\'s'); }
   await p.close();
 });
