@@ -1,0 +1,13 @@
+/* tools.css -- the question pages (internal #676). Layout only: tokens and the shared controls. */
+.tool__in{display:grid;gap:8px;max-width:26rem;margin:24px 0}.tool__in label{font-weight:600}.tool__in p{margin:0}
+.tool__in .ui-field__in{color-scheme:dark;padding-inline-start:8px}
+.tool__now{font:600 clamp(1.5rem,3vw,2.25rem)/1.2 var(--head);margin:24px 0 8px}
+.tool__t{width:100%}.tool__t tbody th{text-align:start;font-weight:600}.tool__t td{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr}
+[dir=rtl] .tool__t td{text-align:right}
+.tool__t tbody tr{--v:0%;background:linear-gradient(var(--tint-sky),var(--tint-sky)) left bottom/var(--v) 2px no-repeat}
+[dir=rtl] .tool__t tbody tr{background-position:right bottom}
+.tool .tool__t thead th{white-space:normal;vertical-align:bottom;min-width:0}.tool .tool__t tbody th{font:600 1rem/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--tx);background:none;vertical-align:middle}
+.tool .tool__t tbody td:nth-child(2){font-size:1.25rem;font-weight:600;color:var(--tx)}
+.tool .cta .btn{white-space:normal;max-width:100%;text-align:center}
+@media(max-width:760px){.tool .tool__t :is(th,td){padding-inline:8px}.tool .tool__t thead th{letter-spacing:.02em;hyphens:auto}}
+.tool .tool__t tbody td{vertical-align:middle}[dir=rtl] [data-tool="age-on-other-planets"] td:nth-child(3){direction:rtl}
