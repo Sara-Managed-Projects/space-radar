@@ -226,5 +226,131 @@ Object.assign(COPY, {
   },
 });
 
+// Batch A of objects read off photographs (2026-11-30): IC 443, Tycho, SN 1006, the Boomerang and the Bubble
+Object.assign(COPY, {
+ "deepPhotoA": {
+  "card": {
+   "ic443": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer.",
+   "tycho": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer.",
+   "sn1006": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer.",
+   "boomerang": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer.",
+   "bubble": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer."
+  },
+  "rows": {
+   "dso-ic-443": [
+    [
+     "The light",
+     "From the photograph, with its stars taken out: every point’s place on the sky, colour and brightness."
+    ],
+    [
+     "The colours",
+     "The glow of different gases, each given its own colour by the photograph’s makers. An eye would see it differently."
+    ],
+    [
+     "The depth",
+     "Modelled. A photograph has no depth: Space Radar placed the points on a shape suggested by published studies. Turned away from Earth’s view, it is our best picture, not a measurement."
+    ],
+    [
+     "The photograph",
+     "Carsten Frenzl · CC BY 2.0"
+    ],
+    [
+     "Review",
+     "This drawing has not yet been reviewed by an astronomer."
+    ]
+   ],
+   "dso-tycho-remnant": [
+    [
+     "The light",
+     "From the photograph, with its stars taken out: every point’s place on the sky, colour and brightness."
+    ],
+    [
+     "The colours",
+     "X-rays, which no eye can see, shown as colours: red for the least energetic, blue for the most."
+    ],
+    [
+     "The depth",
+     "Modelled. A photograph has no depth: Space Radar placed the points on a shape suggested by published studies. Turned away from Earth’s view, it is our best picture, not a measurement."
+    ],
+    [
+     "The photograph",
+     "NASA/CXC/Chinese Academy of Sciences/F. Lu et al. · public domain"
+    ],
+    [
+     "Review",
+     "This drawing has not yet been reviewed by an astronomer."
+    ]
+   ],
+   "dso-sn-1006": [
+    [
+     "The light",
+     "From the photograph, with its stars taken out: every point’s place on the sky, colour and brightness."
+    ],
+    [
+     "The colours",
+     "X-rays, which no eye can see, shown as colours: red for the least energetic, blue for the most."
+    ],
+    [
+     "The depth",
+     "Modelled. A photograph has no depth: Space Radar placed the points on a shape suggested by published studies. Turned away from Earth’s view, it is our best picture, not a measurement."
+    ],
+    [
+     "The photograph",
+     "NASA/CXC/Middlebury College/F. Winkler · public domain"
+    ],
+    [
+     "Review",
+     "This drawing has not yet been reviewed by an astronomer."
+    ]
+   ],
+   "dso-boomerang-nebula": [
+    [
+     "The light",
+     "From the photograph, with its stars taken out: every point’s place on the sky, colour and brightness."
+    ],
+    [
+     "The colours",
+     "One filter’s light, tinted blue by the photograph’s makers. An eye would see it differently."
+    ],
+    [
+     "The depth",
+     "Modelled. A photograph has no depth: Space Radar placed the points on a shape suggested by published studies. Turned away from Earth’s view, it is our best picture, not a measurement."
+    ],
+    [
+     "The photograph",
+     "European Space Agency, NASA · public domain"
+    ],
+    [
+     "Review",
+     "This drawing has not yet been reviewed by an astronomer."
+    ]
+   ],
+   "dso-bubble-nebula": [
+    [
+     "The light",
+     "From the photograph, with its stars taken out: every point’s place on the sky, colour and brightness."
+    ],
+    [
+     "The colours",
+     "The glow of different gases, each given its own colour by the photograph’s makers. An eye would see it differently."
+    ],
+    [
+     "The depth",
+     "Modelled. A photograph has no depth: Space Radar placed the points on a shape suggested by published studies. Turned away from Earth’s view, it is our best picture, not a measurement."
+    ],
+    [
+     "The photograph",
+     "NASA, ESA, Hubble Heritage Team · public domain"
+    ],
+    [
+     "Review",
+     "This drawing has not yet been reviewed by an astronomer."
+    ]
+   ]
+  }
+ }
+});
+// batch A: end
+
 // The sections this file added, in the visitor's language when a translation has them (copy/lang.js, as en.later.js does).
 if (HOOK.localise) HOOK.localise({ COPY }, Object.keys(COPY).filter((k) => !KEYS_BEFORE.has(k)));

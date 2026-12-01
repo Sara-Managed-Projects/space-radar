@@ -298,6 +298,11 @@ const HEROES = {
   'saturn-nebula': async () => { await onLadderNebA(); await w2e.hero('saturn-nebula', 'dso-saturn-nebula', 'the Saturn Nebula', [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
   'eskimo': async () => { await onLadderNebA(); await w2e.hero('eskimo', 'dso-eskimo-nebula', 'the Eskimo Nebula', [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
   'thors-helmet': async () => { await onLadderNebA(); await w2e.hero('thors-helmet', 'dso-thors-helmet', 'Thor\'s Helmet', [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
+  'ic443': async () => { await onLadderNebA(); await w2e.hero('ic443', 'dso-ic-443', 'the Jellyfish Nebula', [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
+  'tycho': async () => { await onLadderNebA(); await w2e.hero('tycho', 'dso-tycho-remnant', 'Tycho\'s remnant', [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
+  'sn1006': async () => { await onLadderNebA(); await w2e.hero('sn1006', 'dso-sn-1006', 'SN 1006', [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
+  'boomerang': async () => { await onLadderNebA(); await w2e.hero('boomerang', 'dso-boomerang-nebula', 'the Boomerang Nebula', [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
+  'bubble': async () => { await onLadderNebA(); await w2e.hero('bubble', 'dso-bubble-nebula', 'the Bubble Nebula', [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
   // batch b: begin
   'cartwheel': async () => { await onLadderNebA(); await w2e.hero('cartwheel', 'dso-cartwheel-galaxy', "the Cartwheel Galaxy", [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
   'hoag': async () => { await onLadderNebA(); await w2e.hero('hoag', 'dso-hoags-object', "Hoag's Object", [[0, 1], [45, 1], [85, 1], [30, 0.45]]); },
