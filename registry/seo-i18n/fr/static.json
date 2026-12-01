@@ -1660,7 +1660,10 @@
  "203e50cd1b": "Hauteur au-dessus du plan (années-lumière)",
  "ae0799aa75": "<1>Mesuré.</1> Distances et directions sont celles du catalogue, et certaines sont plus anciennes que les meilleures connues aujourd’hui. La liste n’est pas complète : les naines brunes et plusieurs voisines faibles n’y sont pas. La taille des étoiles dessinées n’est pas à l’échelle, et le plan passe par le Soleil.",
  "92a1d4a424": "Données : HYG Stellar Database v4.4 de David Nash, <1>CC BY-SA {n1}</1>, <2>source</2>. Le tableau de cette page est proposé sous la même licence.",
-<<<<<<< HEAD
+ "a2dbf65f75": "Plus près",
+ "ff9e407542": "Plus loin",
+ "03286b89f3": "S’approcher",
+ "2b2aa84231": "Faites glisser la carte pour la tourner, ou touchez une étoile. Une tige vers le haut : une étoile au-dessus du plan ; vers le bas, une étoile au-dessous. Les anneaux sont à {n1} et {n2} années-lumière du Soleil, et la lueur au bord lointain est la direction du centre de la Voie lactée. Le ciel pâle derrière est dessiné, non mesuré.",
  "0c07c95f8b": "Caméras en direct d’observatoires",
  "f267cfab1d": "Voyez à quoi ressemblent les montagnes des grands télescopes : caméras de l’Observatoire européen austral, chargées à votre demande.",
  "d3daff3a43": "Caméras",
@@ -1677,11 +1680,9 @@
  "0ff537c2ab": "L’observatoire ALMA",
  "e26ffef965": "La caméra panoramique de l’ESO à ALMA, dans le désert chilien.",
  "6bb4fe9cf2": "Quand vous appuyez sur le bouton, votre navigateur demande l’image à l’observatoire, qui voit alors votre adresse internet. Une image peut dater de quelques minutes ou de plusieurs jours. Space Radar n’est pas lié à l’observatoire.",
- "6b0c27a905": "Les images ont besoin de JavaScript. Chaque ligne de crédit mène à la page de l’observatoire."
-=======
- "a2dbf65f75": "Plus près",
- "ff9e407542": "Plus loin",
- "03286b89f3": "S’approcher",
- "2b2aa84231": "Faites glisser la carte pour la tourner, ou touchez une étoile. Une tige vers le haut : une étoile au-dessus du plan ; vers le bas, une étoile au-dessous. Les anneaux sont à {n1} et {n2} années-lumière du Soleil, et la lueur au bord lointain est la direction du centre de la Voie lactée. Le ciel pâle derrière est dessiné, non mesuré."
->>>>>>> feat/upgrade-star-map
+ "6b0c27a905": "Les images ont besoin de JavaScript. Chaque ligne de crédit mène à la page de l’observatoire.",
+ "9f278ae381": "Heure locale là-bas",
+ "f8e2fd3971": "<1>Il fait jour là-bas</1><2>C’est le crépuscule là-bas</2><3>Il fait nuit là-bas, et les télescopes peuvent travailler si le ciel est dégagé</3>",
+ "0cbd304cb1": "Le Soleil au fil du jour là-bas",
+ "515fc78f0f": "La hauteur du Soleil au fil du jour là-bas, avec un repère à cet instant"
 }

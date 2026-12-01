@@ -1660,7 +1660,10 @@
  "203e50cd1b": "Height above the plane (light-years)",
  "ae0799aa75": "<1>Measured.</1> Distances and directions are the catalogue's, and some are older than the best ones known today. The list is not complete: brown dwarfs and several faint neighbours are not in it. Star sizes on the drawing are not to scale, and the plane is drawn through the Sun.",
  "92a1d4a424": "Star data: HYG Stellar Database v4.4 by David Nash, <1>CC BY-SA {n1}</1>, <2>source</2>. The table on this page is offered under the same licence.",
-<<<<<<< HEAD
+ "a2dbf65f75": "Nearer",
+ "ff9e407542": "Farther",
+ "03286b89f3": "Come closer",
+ "2b2aa84231": "Drag the map to turn it, or press a star. A stalk going up is a star above the plane, a stalk going down is one below it. The rings are {n1} and {n2} light-years from the Sun, and the glow on the far rim is the direction of the centre of the Milky Way. The faint sky behind them is drawn, not measured.",
  "0c07c95f8b": "Live cameras at observatories",
  "f267cfab1d": "See what the mountains of great telescopes look like now: cameras of the European Southern Observatory, loaded only when you ask.",
  "d3daff3a43": "Cameras",
@@ -1677,11 +1680,9 @@
  "0ff537c2ab": "The ALMA observatory",
  "e26ffef965": "ESO's panorama camera at ALMA, in the Chilean desert.",
  "6bb4fe9cf2": "When you press the button, your browser asks the observatory for the picture, so it sees your internet address. A picture can be minutes or days old. Space Radar is not connected with the observatory.",
- "6b0c27a905": "The pictures need JavaScript. Each credit line links to the observatory's own page."
-=======
- "a2dbf65f75": "Nearer",
- "ff9e407542": "Farther",
- "03286b89f3": "Come closer",
- "2b2aa84231": "Drag the map to turn it, or press a star. A stalk going up is a star above the plane, a stalk going down is one below it. The rings are {n1} and {n2} light-years from the Sun, and the glow on the far rim is the direction of the centre of the Milky Way. The faint sky behind them is drawn, not measured."
->>>>>>> feat/upgrade-star-map
+ "6b0c27a905": "The pictures need JavaScript. Each credit line links to the observatory's own page.",
+ "9f278ae381": "Local time there",
+ "f8e2fd3971": "<1>Daylight there</1><2>Twilight there</2><3>Night there, and the telescopes can work if the sky is clear</3>",
+ "0cbd304cb1": "The Sun through the day there",
+ "515fc78f0f": "The height of the Sun through the day there, with a mark at this moment"
 }
