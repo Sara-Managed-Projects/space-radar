@@ -45,3 +45,4 @@
 /* the Earth is never mirrored, so its words stay on the dark side of it in every direction of writing */
 @media(min-aspect-ratio:6/5){[dir=rtl] .hero,[dir=rtl] .s-earth .cap{left:max(20px,4vw);right:auto}}
 @media(max-aspect-ratio:6/5){:is(.nojs .legs,.stills) .s-earth .still{inset:62.5svh auto auto 50%;width:175vw;max-width:none;height:98.44vw;transform:translate(-71.4%,-50%);object-fit:fill;-webkit-mask-image:linear-gradient(transparent,black 20%,black 80%,transparent);mask-image:linear-gradient(transparent,black 20%,black 80%,transparent)}:is(.nojs .legs,.stills) .say:not(.s-earth) .still{inset:43svh auto auto 50%;width:100vw;height:56.25vw;transform:translate(-50%,-50%) scale(1.28)}}
+@media(max-aspect-ratio:6/5){.count picture,.walk picture{-webkit-mask-image:linear-gradient(black 62%,transparent);mask-image:linear-gradient(black 62%,transparent)}}
