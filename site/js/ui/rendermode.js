@@ -253,6 +253,7 @@ html.sr-render #boot { display: none !important; }
 #sr-render .rm-url { font-family: var(--sr-font-mono, 'JetBrains Mono', ui-monospace, Menlo, monospace); font-size: 3.6vh; margin: 3.4vh 0 0; color: var(--sr-ember, #ff9f43); }
 #sr-render .rm-credits { font-size: 2vh; line-height: 1.5; max-width: 60vw; margin: 5vh 0 0; color: var(--sr-text-dim, #9aa4b2); border-top: 1px solid var(--sr-line-strong, rgba(232,236,242,.22)); padding-top: 2.2vh; }
 #sr-render .rm-scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 30vh; opacity: 0; background: linear-gradient(180deg, rgba(11,14,20,0) 0%, rgba(11,14,20,.62) 100%); }
+html.sr-render #sr-render, html.sr-render #labels, html.sr-render #sr-hud { visibility: hidden !important; }
 #sr-render .rm-third { position: absolute; left: 5vw; bottom: 9vh; max-width: 60vw; opacity: 0; text-shadow: 0 0 1.2vh rgba(11,14,20,.9), 0 0 0.4vh rgba(11,14,20,.9); }
 #sr-render .rm-third .rm-micro { font-size: 1.9vh; margin-bottom: 0.8vh; color: var(--sr-text, #e8ecf2); opacity: .82; }
 #sr-render .rm-stop { font-size: 5.6vh; line-height: 1.05; }

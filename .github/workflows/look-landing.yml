@@ -1,0 +1,52 @@
+name: look-landing
+on: { push: { branches: ['look/landing'] } }
+permissions: { contents: read }
+concurrency: { group: look-landing-${{ github.sha }}, cancel-in-progress: false }
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        trips: ["roof-to-the-edge,tonight-from-your-street,a-dark-sky", "people-in-space,satellites-and-junk,the-living-earth", "outer-solar-system,planets-tonight,skies-of-other-worlds", "through-a-telescope,black-holes,life-of-a-star,into-the-helix,across-the-local-group", "walk-the-landing-sites,moon-landings,mars-where-we-have-driven,the-constellations"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          mkdir -p site/data/v1 out; cd site/data/v1; curl -sSf -O https://www.spaceradar.ai/data/v1/index.json
+          python3 -c "
+          import json,subprocess
+          for k,v in json.load(open('index.json'))['snapshots'].items():
+              for n in [k+'.json']+([v['columns']['path']] if v.get('columns') else []): subprocess.run(['curl','-sSf','-O','https://www.spaceradar.ai/data/v1/'+n])" || true
+          cd ../../..; nohup python3 tools/serve.py site 8450 >/dev/null 2>&1 & sleep 4
+          CHROME=/usr/bin/google-chrome timeout 6300 node tools/cdp.mjs "http://127.0.0.1:8450/index.html?look=1&trips=${{ matrix.trips }}" landing/stills.probe.js --width=960 --height=540 --dpr=3 --net=4g --timeout=6000000 --shot-dir=out --block=celestrak.org,ll.thespacedevs.com > out/log.json 2> out/err.txt || true
+          tail -c 3000 out/log.json; tail -5 out/err.txt; ls out | wc -l
+      - if: always()
+        run: for f in out/*.png; do [ -f "$f" ] && python3 -c "print()" ; done; sudo apt-get install -y -qq webp >/dev/null; for f in out/*.png; do [ -f "$f" ] && cwebp -quiet -q 92 "$f" -o "${f%.png}.webp" && rm "$f"; done; ls -la out | head -60
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "stills-${{ strategy.job-index }}", path: out, retention-days: 7 }
+  flight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          mkdir -p site/data/v1 out; cd site/data/v1; curl -sSf -O https://www.spaceradar.ai/data/v1/index.json
+          python3 -c "
+          import json,subprocess
+          for k,v in json.load(open('index.json'))['snapshots'].items():
+              for n in [k+'.json']+([v['columns']['path']] if v.get('columns') else []): subprocess.run(['curl','-sSf','-O','https://www.spaceradar.ai/data/v1/'+n])" || true
+          cd ../../..
+          CHROME=/usr/bin/google-chrome timeout 19800 node tools/render-trip.mjs roof-to-the-edge --res=1920x1080 --fps=6 --gl=swiftshader --frames-only --format=jpeg --out=out > out/log.txt 2>&1 || true
+          tail -30 out/log.txt; find out -name '*.jpg' | wc -l; ls -la out out/.cache | head -20
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: flight, path: out, retention-days: 7, include-hidden-files: true }
