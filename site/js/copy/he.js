@@ -6163,7 +6163,7 @@ COPY.truth.exoPacked = "העותק הדחוס שלנו מ־{date}"; // forge #88
 COPY.truth.exoLive = "הרשימה של הארכיון, נקראה ב־{date}";
 // The deep-sky catalogue's type phrases (data/dso.json `typeText`), lowercased, in this language: the card's lead and its
 // "What it is" row read them through RULES.typeWords; a phrase not here stays English, which is data.
-const S1_TYPES = {"two-lobed nebula of dust and gas": "ערפילית דו־אונית של אבק וגז", "globular cluster": "צביר כדורי", "open cluster": "צביר פתוח", "dwarf spheroidal galaxy": "גלקסיה ננסית ספרואידלית", "ring galaxy": "גלקסיית טבעת", "spiral galaxy": "גלקסיה ספירלית", "emission nebula": "ערפילית פליטה", "planetary nebula": "ערפילית פלנטרית", "dwarf irregular galaxy": "גלקסיה ננסית אי־סדירה", "barred spiral galaxy": "גלקסיה ספירלית מוטה", "elliptical galaxy": "גלקסיה אליפטית", "lenticular galaxy": "גלקסיה עדשתית", "h ii region nebula with cluster": "אזור H II עם צביר", "dwarf elliptical galaxy": "גלקסיה ננסית אליפטית", "h ii region nebula": "אזור H II", "barred irregular galaxy": "גלקסיה אי־סדירה מוטה", "ultra-faint dwarf galaxy": "גלקסיה ננסית חיוורת במיוחד", "dark nebula": "ערפילית אפלה", "young open cluster in an emission nebula": "צביר פתוח צעיר בתוך ערפילית פליטה", "supernova remnant": "שארית סופרנובה", "pulsar wind nebula": "ערפילית רוח פולסר", "nebula with cluster": "ערפילית עם צביר", "milky way star cloud": "ענן כוכבים של שביל החלב", "optical double": "כפולה אופטית", "asterism": "אסטריזם", "diffuse nebula": "ערפילית מפוזרת", "starburst galaxy": "גלקסיית התפרצות כוכבים", "dwarf irregular starburst galaxy": "גלקסיה ננסית אי־סדירה עם התפרצות כוכבים", "transition dwarf galaxy, part irregular, part spheroidal": "גלקסיה ננסית מעבר, חלקה אי־סדירה וחלקה ספרואידלית", "barred irregular galaxy, seen edge-on": "גלקסיה אי־סדירה מוטה, נראית מהצד", "ultra-faint dwarf galaxy, or perhaps a star cluster": "גלקסיה ננסית חיוורת במיוחד, ואולי צביר כוכבים", "transition dwarf galaxy, part spheroidal, part irregular": "גלקסיה ננסית מעבר, חלקה ספרואידלית וחלקה אי־סדירה", "spiral galaxy, seen nearly edge-on and bursting with new stars": "גלקסיה ספירלית, נראית כמעט מהצד ומלאה בכוכבים חדשים", "peculiar galaxy with a giant black hole firing radio jets": "גלקסיה חריגה עם חור שחור ענק שיורה סילוני רדיו", "pair of open clusters": "זוג צבירים פתוחים", "spiral galaxy seen exactly edge-on": "גלקסיה ספירלית הנראית בדיוק מהצד", "reflection nebula": "ערפילית החזרה", "reflection and emission nebula": "ערפילית החזרה ופליטה", "spiral galaxy seen edge-on": "גלקסיה ספירלית הנראית מהצד", "barred spiral galaxy seen edge-on": "גלקסיה ספירלית מוטה הנראית מהצד", "spiral galaxy seen face-on": "גלקסיה ספירלית הנראית מלפנים", "barred spiral galaxy seen nearly edge-on": "גלקסיה ספירלית מוטה הנראית כמעט מהצד", "pair of colliding galaxies": "זוג גלקסיות מתנגשות", "cavity in the interstellar medium": "חלל חלול במדיום הבין-כוכבי", "light echo round an erupted star": "הד אור סביב כוכב שהתפרץ"};
+const S1_TYPES = {"pre-planetary nebula": "ערפילית קדם־פלנטרית", "two-lobed nebula of dust and gas": "ערפילית דו־אונית של אבק וגז", "globular cluster": "צביר כדורי", "open cluster": "צביר פתוח", "dwarf spheroidal galaxy": "גלקסיה ננסית ספרואידלית", "ring galaxy": "גלקסיית טבעת", "spiral galaxy": "גלקסיה ספירלית", "emission nebula": "ערפילית פליטה", "planetary nebula": "ערפילית פלנטרית", "dwarf irregular galaxy": "גלקסיה ננסית אי־סדירה", "barred spiral galaxy": "גלקסיה ספירלית מוטה", "elliptical galaxy": "גלקסיה אליפטית", "lenticular galaxy": "גלקסיה עדשתית", "h ii region nebula with cluster": "אזור H II עם צביר", "dwarf elliptical galaxy": "גלקסיה ננסית אליפטית", "h ii region nebula": "אזור H II", "barred irregular galaxy": "גלקסיה אי־סדירה מוטה", "ultra-faint dwarf galaxy": "גלקסיה ננסית חיוורת במיוחד", "dark nebula": "ערפילית אפלה", "young open cluster in an emission nebula": "צביר פתוח צעיר בתוך ערפילית פליטה", "supernova remnant": "שארית סופרנובה", "pulsar wind nebula": "ערפילית רוח פולסר", "nebula with cluster": "ערפילית עם צביר", "milky way star cloud": "ענן כוכבים של שביל החלב", "optical double": "כפולה אופטית", "asterism": "אסטריזם", "diffuse nebula": "ערפילית מפוזרת", "starburst galaxy": "גלקסיית התפרצות כוכבים", "dwarf irregular starburst galaxy": "גלקסיה ננסית אי־סדירה עם התפרצות כוכבים", "transition dwarf galaxy, part irregular, part spheroidal": "גלקסיה ננסית מעבר, חלקה אי־סדירה וחלקה ספרואידלית", "barred irregular galaxy, seen edge-on": "גלקסיה אי־סדירה מוטה, נראית מהצד", "ultra-faint dwarf galaxy, or perhaps a star cluster": "גלקסיה ננסית חיוורת במיוחד, ואולי צביר כוכבים", "transition dwarf galaxy, part spheroidal, part irregular": "גלקסיה ננסית מעבר, חלקה ספרואידלית וחלקה אי־סדירה", "spiral galaxy, seen nearly edge-on and bursting with new stars": "גלקסיה ספירלית, נראית כמעט מהצד ומלאה בכוכבים חדשים", "peculiar galaxy with a giant black hole firing radio jets": "גלקסיה חריגה עם חור שחור ענק שיורה סילוני רדיו", "pair of open clusters": "זוג צבירים פתוחים", "spiral galaxy seen exactly edge-on": "גלקסיה ספירלית הנראית בדיוק מהצד", "reflection nebula": "ערפילית החזרה", "reflection and emission nebula": "ערפילית החזרה ופליטה", "spiral galaxy seen edge-on": "גלקסיה ספירלית הנראית מהצד", "barred spiral galaxy seen edge-on": "גלקסיה ספירלית מוטה הנראית מהצד", "spiral galaxy seen face-on": "גלקסיה ספירלית הנראית מלפנים", "barred spiral galaxy seen nearly edge-on": "גלקסיה ספירלית מוטה הנראית כמעט מהצד", "pair of colliding galaxies": "זוג גלקסיות מתנגשות", "cavity in the interstellar medium": "חלל חלול במדיום הבין-כוכבי", "light echo round an erupted star": "הד אור סביב כוכב שהתפרץ"};
 const S1_PLACES = [[" in the large magellanic cloud", " בענן מגלן הגדול"], [" in the small magellanic cloud", " בענן מגלן הקטן"], [" in the milky way", " בשביל החלב"], [" in the local group", " בקבוצה המקומית"]];
 RULES.typeWords = (text) => {
   let base = String(text || '').trim();
@@ -8039,3 +8039,129 @@ Object.assign(COPY, {
   }
 });
 // batch b: end
+
+// Batch A of objects read off photographs (2026-11-30): IC 443, Tycho, SN 1006, the Boomerang and the Bubble
+Object.assign(COPY, {
+ "deepPhotoA": {
+  "card": {
+   "ic443": "מצויר לפי תצלום אמיתי: האור, הצבעים והמקומות בשמיים הם של התצלום. העומק הוא מודל של Space Radar. טרם נבדק בידי אסטרונום.",
+   "tycho": "מצויר לפי תצלום אמיתי: האור, הצבעים והמקומות בשמיים הם של התצלום. העומק הוא מודל של Space Radar. טרם נבדק בידי אסטרונום.",
+   "sn1006": "מצויר לפי תצלום אמיתי: האור, הצבעים והמקומות בשמיים הם של התצלום. העומק הוא מודל של Space Radar. טרם נבדק בידי אסטרונום.",
+   "boomerang": "מצויר לפי תצלום אמיתי: האור, הצבעים והמקומות בשמיים הם של התצלום. העומק הוא מודל של Space Radar. טרם נבדק בידי אסטרונום.",
+   "bubble": "מצויר לפי תצלום אמיתי: האור, הצבעים והמקומות בשמיים הם של התצלום. העומק הוא מודל של Space Radar. טרם נבדק בידי אסטרונום."
+  },
+  "rows": {
+   "dso-ic-443": [
+    [
+     "האור",
+     "מהתצלום, ללא הכוכבים שבו: המקום בשמיים, הצבע והבהירות של כל נקודה."
+    ],
+    [
+     "הצבעים",
+     "הזוהר של גזים שונים, שיוצרי התצלום נתנו לכל אחד מהם צבע. עין הייתה רואה אותו אחרת."
+    ],
+    [
+     "העומק",
+     "מודל. לתצלום אין עומק: Space Radar הניח את הנקודות על צורה שמציעים מחקרים שפורסמו. המבט מהצד הוא התמונה הטובה ביותר שלנו, לא מדידה."
+    ],
+    [
+     "התצלום",
+     "Carsten Frenzl · CC BY 2.0"
+    ],
+    [
+     "בדיקה",
+     "ציור זה טרם נבדק בידי אסטרונום."
+    ]
+   ],
+   "dso-tycho-remnant": [
+    [
+     "האור",
+     "מהתצלום, ללא הכוכבים שבו: המקום בשמיים, הצבע והבהירות של כל נקודה."
+    ],
+    [
+     "הצבעים",
+     "קרני רנטגן, שאף עין אינה רואה, מוצגות כצבעים: אדום לחלשות ביותר וכחול לחזקות ביותר."
+    ],
+    [
+     "העומק",
+     "מודל. לתצלום אין עומק: Space Radar הניח את הנקודות על צורה שמציעים מחקרים שפורסמו. המבט מהצד הוא התמונה הטובה ביותר שלנו, לא מדידה."
+    ],
+    [
+     "התצלום",
+     "NASA/CXC/Chinese Academy of Sciences/F. Lu et al. · public domain"
+    ],
+    [
+     "בדיקה",
+     "ציור זה טרם נבדק בידי אסטרונום."
+    ]
+   ],
+   "dso-sn-1006": [
+    [
+     "האור",
+     "מהתצלום, ללא הכוכבים שבו: המקום בשמיים, הצבע והבהירות של כל נקודה."
+    ],
+    [
+     "הצבעים",
+     "קרני רנטגן, שאף עין אינה רואה, מוצגות כצבעים: אדום לחלשות ביותר וכחול לחזקות ביותר."
+    ],
+    [
+     "העומק",
+     "מודל. לתצלום אין עומק: Space Radar הניח את הנקודות על צורה שמציעים מחקרים שפורסמו. המבט מהצד הוא התמונה הטובה ביותר שלנו, לא מדידה."
+    ],
+    [
+     "התצלום",
+     "NASA/CXC/Middlebury College/F. Winkler · public domain"
+    ],
+    [
+     "בדיקה",
+     "ציור זה טרם נבדק בידי אסטרונום."
+    ]
+   ],
+   "dso-boomerang-nebula": [
+    [
+     "האור",
+     "מהתצלום, ללא הכוכבים שבו: המקום בשמיים, הצבע והבהירות של כל נקודה."
+    ],
+    [
+     "הצבעים",
+     "אור של מסנן אחד, שיוצרי התצלום צבעו בכחול. עין הייתה רואה אותו אחרת."
+    ],
+    [
+     "העומק",
+     "מודל. לתצלום אין עומק: Space Radar הניח את הנקודות על צורה שמציעים מחקרים שפורסמו. המבט מהצד הוא התמונה הטובה ביותר שלנו, לא מדידה."
+    ],
+    [
+     "התצלום",
+     "European Space Agency, NASA · public domain"
+    ],
+    [
+     "בדיקה",
+     "ציור זה טרם נבדק בידי אסטרונום."
+    ]
+   ],
+   "dso-bubble-nebula": [
+    [
+     "האור",
+     "מהתצלום, ללא הכוכבים שבו: המקום בשמיים, הצבע והבהירות של כל נקודה."
+    ],
+    [
+     "הצבעים",
+     "הזוהר של גזים שונים, שיוצרי התצלום נתנו לכל אחד מהם צבע. עין הייתה רואה אותו אחרת."
+    ],
+    [
+     "העומק",
+     "מודל. לתצלום אין עומק: Space Radar הניח את הנקודות על צורה שמציעים מחקרים שפורסמו. המבט מהצד הוא התמונה הטובה ביותר שלנו, לא מדידה."
+    ],
+    [
+     "התצלום",
+     "NASA, ESA, Hubble Heritage Team · public domain"
+    ],
+    [
+     "בדיקה",
+     "ציור זה טרם נבדק בידי אסטרונום."
+    ]
+   ]
+  }
+ }
+});
+// batch A: end

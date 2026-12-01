@@ -15,6 +15,8 @@ import '../../copy/en.deepdata.js';
 
 export const UNDER_MEASURED = { shells: 'same', colour: 'hidden' };
 export const COPY_KEYS = { butterfly: 'deepButterfly', 'saturn-nebula': 'deepSaturnNebula', eskimo: 'deepEskimo', 'thors-helmet': 'deepThorsHelmet' };
+// batch A (scripts/build_deep_photo_a.py): three supernova remnants, the Boomerang and the Bubble, in one words block
+for (const id of ['ic443', 'tycho', 'sn1006', 'boomerang', 'bubble']) COPY_KEYS[id] = 'deepPhotoA';
 const ARCSEC = Math.PI / 648000;
 const SIZE_MAX = 64;
 const urlOf = (id) => new URL(`../../../data/deep/pn-${id}.bin`, import.meta.url);
@@ -26,7 +28,7 @@ export function readPoints(buffer) {
   if (buffer.byteLength < 20 || v.getUint32(0, false) !== 0x5352504e) throw new Error('pn: not a point file');
   const count = v.getUint32(8, true);
   if (buffer.byteLength !== 20 + count * 10) throw new Error('pn: unexpected size');
-  return { v, count, unit: v.getFloat32(12, true), gain: v.getFloat32(16, true) };
+  return { v, count, sizeMax: v.getUint16(6, true) || SIZE_MAX, unit: v.getFloat32(12, true), gain: v.getFloat32(16, true) };
 }
 
 /** The points as scene/deep/softpoints.js takes them, light-years about the star. Half detail: every other, wider. Pure. */
@@ -39,7 +41,7 @@ export function setOf(P, distanceLy, detail = 1) {
       col[i * 3 + c] = (P.v.getUint8(o + 6 + c) / 255) * P.gain;
     }
     const q = P.v.getUint8(o + 9) / 255;
-    size[i] = q * q * SIZE_MAX * k * wide;
+    size[i] = q * q * P.sizeMax * k * wide;
     amp[i] = 1;
     vel[i * 3 + 2] = 1;
   }

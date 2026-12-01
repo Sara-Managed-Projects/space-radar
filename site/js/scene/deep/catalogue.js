@@ -11,7 +11,7 @@
 //
 // WHAT IS IN THEM (scripts/build_deep_catalogue.py says how, and from what):
 //   catalogue.bin  OpenNGC (13 372 objects less the 323 this map already draws as records or in the local volume), 46 of Harris's
-//                  157 globular clusters (the rest are OpenNGC's own rows, with Harris's distance), 299 of Green's 310 supernova
+//                  157 globular clusters (the rest are OpenNGC's own rows, with Harris's distance), 295 of Green's 310 supernova
 //                  remnants (the rest are OpenNGC's own), and the Caldwell numbers of all 109.
 //   catalogue-oc.bin  Hunt & Reffert's open clusters from Gaia DR3 that nothing else lists (6 072), and, in its manifest, the
 //                  Gaia distance of 543 that OpenNGC lists too. A separate file because the Gaia term is non-commercial.
