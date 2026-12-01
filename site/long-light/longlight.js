@@ -13,15 +13,20 @@ export function sceneAt(y, a) { if (y <= a[0]) return 0; for (let i = 1; i < a.l
 const D = Math.PI / 180;
 export const lst = (ms, lon) => (((280.46061837 + 360.98564736629 * (ms / 864e5 + 2440587.5 - 2451545) + lon) % 360) + 360) % 360;
 export function horizon(ra, dec, lat, st) { const H = (st - ra) * D, d = dec * D, f = lat * D; const alt = Math.asin(Math.sin(f) * Math.sin(d) + Math.cos(f) * Math.cos(d) * Math.cos(H)); const az = Math.atan2(-Math.cos(d) * Math.sin(H), Math.sin(d) * Math.cos(f) - Math.cos(d) * Math.cos(H) * Math.sin(f)); return [alt, (az + 2 * Math.PI) % (2 * Math.PI)]; }
+/** The path for a frame cost in ms at full size: {low, scale}. The worst moment (between two scenes) must fit in BUDGET; the light shader is taken as 0.6 of the full one. */
+export const BUDGET = 11;
+export function pathFor(ms, phone) { const low = phone || ms > BUDGET, want = low && !phone ? ms * 0.6 : ms; return { low, scale: Math.max(phone ? 0.35 : 0.5, Math.min(phone ? 0.75 : 1, Math.sqrt(BUDGET / Math.max(want, 0.1)))) }; }
 /** Stereographic, looking at azimuth az0 and 28 degrees up; null behind the viewer. Units: the half angle's tangent. */
 export function project(alt, az, az0) { const c = 28 * D, l = az - az0, k = 1 + Math.sin(c) * Math.sin(alt) + Math.cos(c) * Math.cos(alt) * Math.cos(l); if (k < 0.3) return null; return [2 * Math.cos(alt) * Math.sin(l) / k, 2 * (Math.cos(c) * Math.sin(alt) - Math.sin(c) * Math.cos(alt) * Math.cos(l)) / k]; }
 
 async function boot() {
   const $ = (id) => document.getElementById(id), cv = $('sky'), st = $('stars'), lis = [...document.querySelectorAll('#stops>li')], says = lis.map((l) => l.querySelector('.ll-say')), T = lis.map((l) => Number(l.dataset.t)), rail = [...document.querySelectorAll('.ll-rail a')];
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = Math.min(innerWidth, innerHeight) < 700, low = phone || (navigator.hardwareConcurrency || 4) <= 4;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = Math.min(innerWidth, innerHeight) < 700;
+  let low = phone;
   let g = null; try { const { createScenes } = await import('./scenes.js'); g = createScenes(cv, { low }); } catch (e) { console.warn('the long light: no picture', e.message); }
   if (!g) document.body.classList.add('ll-flat');
-  let scale = low ? 0.75 : 1, pos = -1, raf = 0, last = 0, slow = 0, anchors = [], sky = null, sound = null;
+  let scale = low ? 0.75 : 1; if (g) try { const k = Math.min(low ? 1 : 1.25, devicePixelRatio || 1); cv.width = Math.round(innerWidth * k * 0.4); cv.height = Math.round(innerHeight * k * 0.4); const p = pathFor(g.cost(5.5, 6) / 0.16, phone); scale = p.scale; if (p.low !== low) { low = p.low; g = (await import('./scenes.js')).createScenes(cv, { low }); } } catch (e) { console.warn('the long light: not timed', e.message); }
+  let pos = -1, raf = 0, last = 0, slow = 0, anchors = [], sky = null, sound = null;
   const measure = () => { anchors = says.map((e) => e.getBoundingClientRect().top + scrollY + e.offsetHeight - innerHeight * 0.5); };
   const size = () => { const k = Math.min(low ? 1 : 1.25, devicePixelRatio || 1) * scale; cv.width = Math.max(2, Math.round(innerWidth * k)); cv.height = Math.max(2, Math.round(innerHeight * k)); measure(); if (g && pos >= 0) g.draw(pos); kick(); };
   const want = () => { const s = sceneAt(scrollY + innerHeight * 0.5, anchors); return still ? Math.round(s) : s; };
@@ -31,7 +36,7 @@ async function boot() {
     const i = Math.floor(pos), f = pos - i, t = Math.exp(Math.log(T[i]) * (1 - f) + Math.log(T[Math.min(i + 1, 8)]) * f); $('clock').textContent = clockText(t);
     const cur = Math.round(pos); rail.forEach((a, j) => (j === cur ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
     if (pos > 6.6 && !sky) sky = loadSky(kick); drawSky(pos); if (sound) sound.at(pos);
-    if (last && moving && ms - last > 22) { if (++slow > 14 && scale > 0.5) { scale *= 0.75; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
+    if (last && moving && ms - last > 22) { if (++slow > 14 && scale > 0.35) { scale *= 0.75; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
     last = moving ? ms : 0; if (moving && document.visibilityState === 'visible') raf = requestAnimationFrame(frame);
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
@@ -48,7 +53,7 @@ async function boot() {
   const b = $('sound'), AC = window.AudioContext || window.webkitAudioContext;
   if (AC) { b.hidden = false; b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.querySelector('[data-off]').hidden = on; b.querySelector('[data-on]').hidden = !on; if (on && !sound) sound = makeSound(new AC()); if (sound) { sound.on(on); sound.at(Math.max(0, pos)); } }); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(size); size();
-  window.srLongLight = { go: (s) => { measure(); const i = Math.floor(s), f = s - i; scrollTo({ top: (anchors[i] * (1 - f) + anchors[Math.min(8, i + 1)] * f) - innerHeight * 0.5, behavior: 'instant' }); pos = s; if (g) g.draw(s); kick(); }, ready: () => !g || g.mapReady, sky: () => !!(sky && sky.stars), at: () => pos };
+  window.srLongLight = { go: (s) => { measure(); const i = Math.floor(s), f = s - i; scrollTo({ top: (anchors[i] * (1 - f) + anchors[Math.min(8, i + 1)] * f) - innerHeight * 0.5, behavior: 'instant' }); pos = s; if (g) g.draw(s); kick(); }, ready: () => !g || g.mapReady, sky: () => !!(sky && sky.stars), at: () => pos, path: () => ({ low, scale: +scale.toFixed(2) }) };
 }
 /** The sound, made here and silent until the button: a breath of noise that thins out when the fog clears, and an open chord that comes in with the stars. */
 function makeSound(ac) {

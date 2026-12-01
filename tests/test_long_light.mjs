@@ -1,7 +1,7 @@
 // node tests/test_long_light.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { clockText, sceneAt, lst, horizon, project } from '../site/long-light/longlight.js';
+import { clockText, sceneAt, lst, horizon, project, pathFor, BUDGET } from '../site/long-light/longlight.js';
 import { FRAG, SCENES } from '../site/long-light/scenes.js';
 assert.equal(clockText(1e-32), 'first instants'); assert.equal(clockText(1), '1 second'); assert.equal(clockText(300), '5 minutes'); assert.equal(clockText(1.2e13), '380 000 years'); assert.equal(clockText(4.35e17), '13.8 billion years');
 assert.equal(sceneAt(0, [10, 20, 40]), 0); assert.equal(sceneAt(30, [10, 20, 40]), 1.5); assert.equal(sceneAt(99, [10, 20, 40]), 2);
@@ -17,4 +17,5 @@ assert.match(li[3], /WMAP Science Team/); assert.match(html, /name="robots" cont
 assert.match(html, /id="sound" aria-pressed="false"/, 'sound is off until asked'); assert.equal((FRAG.match(/\{/g) || []).length, (FRAG.match(/\}/g) || []).length);
 const js = readFileSync(new URL('../site/long-light/longlight.js', import.meta.url), 'utf8'); assert.equal(js.split('new AC()').length, 2); assert.ok(js.indexOf('new AC()') > js.indexOf("addEventListener('click'"));
 assert.match(html, /Turn sound on/); assert.match(li[7], /not to scale/);
+assert.deepEqual(pathFor(5, false), { low: false, scale: 1 }); assert.equal(pathFor(72, false).low, true); assert.ok(72 * 0.6 * pathFor(72, false).scale ** 2 <= BUDGET + 0.01); assert.equal(pathFor(500, false).scale, 0.5); assert.deepEqual(pathFor(5, true), { low: true, scale: 0.75 }); assert.equal(pathFor(9999, true).scale, 0.35);
 console.log('long light: ok');
