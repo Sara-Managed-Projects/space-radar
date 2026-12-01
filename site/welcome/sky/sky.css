@@ -47,3 +47,4 @@
 @media(max-aspect-ratio:6/5){:is(.nojs .legs,.stills) .s-earth .still{inset:62.5svh auto auto 50%;width:175vw;max-width:none;height:98.44vw;transform:translate(-71.4%,-50%);object-fit:fill;-webkit-mask-image:linear-gradient(transparent,black 20%,black 80%,transparent);mask-image:linear-gradient(transparent,black 20%,black 80%,transparent)}:is(.nojs .legs,.stills) .say:not(.s-earth) .still{inset:48.5svh auto auto 50%;width:100vw;height:56.25vw;transform:translate(-50%,-50%) scale(1.28)}}
 @media(max-aspect-ratio:6/5){.count picture,.walk picture{-webkit-mask-image:linear-gradient(black 62%,transparent);mask-image:linear-gradient(black 62%,transparent)}}
 .legs__first img{max-width:none}
+@media(max-aspect-ratio:6/5) and (max-height:700px){.sky .count picture,.sky[class] .count picture{inset:0 0 67%}.sky .walk picture{inset:0 0 57%}}
