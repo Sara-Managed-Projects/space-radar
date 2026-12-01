@@ -1,0 +1,14 @@
+/* comets.css -- comets by brightness, /comets/ (internal #668). Layout only: tokens and the shared controls. */
+.near{position:relative;width:100vw;margin-inline:calc(50% - 50vw);background:var(--bg2);display:grid}
+.near__sky{display:block;width:100%;height:min(86svh,820px);touch-action:pan-y;cursor:grab}
+.near__card{position:absolute;inset:24px auto auto max(24px,calc(50vw - 600px));max-width:22rem;padding:20px;border-radius:20px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:12px}
+.near__name{margin:0;font:600 clamp(1.8rem,3.4vw,2.8rem)/1.05 var(--head)}
+.near .near__card dl{margin:0;padding:0;background:none;box-shadow:none;border:0;border-radius:0;display:grid;gap:8px}.near__card dl div{display:grid;grid-template-columns:1fr auto;gap:16px}.near__card dt{color:var(--dim)}.near__card dd{direction:ltr;margin:0;font-family:var(--mono)}
+.near__step{display:flex;gap:8px}
+.near__ctl{display:grid;gap:8px 24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));padding:12px max(24px,calc(50vw - 600px)) 24px}
+.near__ctl label{display:grid;gap:4px}.near__ctl .ui-range{width:100%}
+@media(max-width:760px){.near__sky{height:66svh}.near__card{position:static;max-width:none;margin:0 16px 12px;order:2}.near__ctl{order:3;padding-inline:16px}.near__card dl{gap:4px}}
+.comets .near__card p{margin:0}.comets__reach{font-weight:600}.comets__sun{color:var(--dim);font-size:.93rem}
+.comets__bar{position:relative;height:28px;border-radius:8px;background:linear-gradient(90deg,var(--panel2),var(--bg2))}.comets__bar i{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--line)}.comets__bar b{position:absolute;top:0;bottom:0;width:4px;border-radius:4px;background:var(--tint-mint)}
+#comets-table tbody tr{cursor:pointer}#comets-table tbody tr[aria-current]{background:var(--panel2)}
+@media(max-width:760px){.comets .near__sky{height:60svh}}
