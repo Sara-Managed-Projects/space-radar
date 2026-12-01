@@ -23,7 +23,7 @@ async function boot() {
   if (!g) document.body.classList.add('ll-flat');
   let scale = low ? 0.75 : 1, pos = -1, raf = 0, last = 0, slow = 0, anchors = [], sky = null, sound = null;
   const measure = () => { anchors = says.map((e) => e.getBoundingClientRect().top + scrollY + e.offsetHeight - innerHeight * 0.5); };
-  const size = () => { const k = Math.min(low ? 1 : 1.25, devicePixelRatio || 1) * scale; cv.width = Math.max(2, Math.round(innerWidth * k)); cv.height = Math.max(2, Math.round(innerHeight * k)); measure(); kick(); };
+  const size = () => { const k = Math.min(low ? 1 : 1.25, devicePixelRatio || 1) * scale; cv.width = Math.max(2, Math.round(innerWidth * k)); cv.height = Math.max(2, Math.round(innerHeight * k)); measure(); if (g && pos >= 0) g.draw(pos); kick(); };
   const want = () => { const s = sceneAt(scrollY + innerHeight * 0.5, anchors); return still ? Math.round(s) : s; };
   function frame(ms) {
     raf = 0; const w = want(), d = pos < 0 || still ? w : pos + (w - pos) * Math.min(1, 0.16); const moving = Math.abs(d - w) > 0.002; pos = moving ? d : w;
@@ -31,7 +31,7 @@ async function boot() {
     const i = Math.floor(pos), f = pos - i, t = Math.exp(Math.log(T[i]) * (1 - f) + Math.log(T[Math.min(i + 1, 8)]) * f); $('clock').textContent = clockText(t);
     const cur = Math.round(pos); rail.forEach((a, j) => (j === cur ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
     if (pos > 6.6 && !sky) sky = loadSky(kick); drawSky(pos); if (sound) sound.at(pos);
-    if (last && moving && ms - last > 22) { if (++slow > 14 && scale > 0.35) { scale *= 0.75; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
+    if (last && moving && ms - last > 22) { if (++slow > 14 && scale > 0.5) { scale *= 0.75; slow = 0; size(); } } else slow = Math.max(0, slow - 1);
     last = moving ? ms : 0; if (moving && document.visibilityState === 'visible') raf = requestAnimationFrame(frame);
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
