@@ -46,9 +46,10 @@ SECTIONS = [
 OPTIONAL = [
     ("The Space Radar journal", "https://blog.spaceradar.ai/", "stories about space and how the map knows what it shows (its own llms.txt is at https://blog.spaceradar.ai/llms.txt)"),
     ("Space Radar games", "https://games.spaceradar.ai/", "the team's space games"),
+    ("Space Radar for any AI (MCP server)", "https://mcp.spaceradar.ai/", "a free, read-only MCP server and JSON API over these pages, with sources; the address is https://mcp.spaceradar.ai/mcp and its own llms.txt is at https://mcp.spaceradar.ai/llms.txt"),
     ("Source code", "https://github.com/Sara-Managed-Projects/space-radar", "the map, these pages and every data source, MIT licence"),
     ("Sitemap", "{host}/sitemap-pages.xml", "every page listed here, with its date"),
-    ("Sitemap index", "{host}/sitemap.xml", "the sitemaps of every Space Radar site: the map, the journal, games, models and video"),
+    ("Sitemap index", "{host}/sitemap.xml", "the sitemaps of every Space Radar site: the map, the journal, games, models, video and the MCP server"),
 ]
 
 

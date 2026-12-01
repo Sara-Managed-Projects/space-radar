@@ -136,6 +136,10 @@ check(P.KEY === 'sr:passport', 'one key, sr:passport');
   }
 }
 
+// --- what may earn a stamp (2026-11-30) --------------------------------------------------------------
+check(P.isPlace({ id: 'moon', name: 'The Moon', klass: 'world' }) && P.isPlace({ id: 'cat-5', name: '#5', klass: 'debris' }), 'a named place, or a catalogue object, is kept');
+check(!P.isPlace(null) && !P.isPlace({ id: 'x', name: '', klass: 'site' }) && !P.isPlace({ id: 'x', name: 'x', klass: 'site' }) && !P.isPlace({ id: 'x', name: 'X', klass: 'unknown' }) && !P.isPlace({ id: 'x', name: 'X' }), 'a marker with no name or no class is not');
+
 // --- the places the view links ---------------------------------------------------------------------
 {
   const records = { moon: { id: 'moon', name: 'The Moon', klass: 'world' }, 'sat-25544': { id: 'sat-25544', name: 'ISS (ZARYA)', klass: 'station' }, 'sat-9': { id: 'sat-9', name: 'STARLINK-1', klass: 'satellite' }, 'sat-8': { id: 'sat-8', name: 'STARLINK-2', klass: 'satellite' } };

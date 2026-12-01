@@ -200,7 +200,7 @@ langmaps = [f"https://www.spaceradar.ai/sitemap-pages-{c}.xml" for c in ("es", "
 ok([u for u, _ in idx] == ["https://www.spaceradar.ai/sitemap-pages.xml", *langmaps, "https://www.spaceradar.ai/sitemap-images.xml",
                          "https://blog.spaceradar.ai/sitemap.xml", "https://games.spaceradar.ai/sitemap.xml",
                          "https://models.spaceradar.ai/sitemap.xml", "https://video.spaceradar.ai/sitemap.xml",
-                         "https://video.spaceradar.ai/sitemap-video.xml"],
+                         "https://video.spaceradar.ai/sitemap-video.xml", "https://mcp.spaceradar.ai/sitemap.xml"],
    f"it lists the main site's pages, its language sitemaps and pictures, then the journal's, games', models' and video's sitemaps ({[u for u, _ in idx]})")
 ok(all(re.match(r"^\d{4}-\d{2}-\d{2}$", d) for u, d in idx if u.startswith("https://www.")) and not any(d for u, d in idx if not u.startswith("https://www.")),
    "the main site's two carry the build's date; the other sites' carry none (theirs to say)")
