@@ -1,0 +1,8 @@
+/* tools.css -- the question pages (internal #676). Layout only: tokens and the shared controls. */
+.tool__in{display:grid;gap:8px;max-width:26rem;margin:24px 0}.tool__in label{font-weight:600}.tool__in p{margin:0}
+.tool__in .ui-field__in{color-scheme:dark;padding-inline-start:8px}
+.tool__now{font:600 clamp(1.5rem,3vw,2.25rem)/1.2 var(--head);margin:24px 0 8px}
+.tool__t{width:100%}.tool__t tbody th{text-align:start;font-weight:600}.tool__t td{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr}
+[dir=rtl] .tool__t td{text-align:right}
+.tool__t tbody tr{--v:0%;background:linear-gradient(var(--tint-sky),var(--tint-sky)) left bottom/var(--v) 2px no-repeat}
+[dir=rtl] .tool__t tbody tr{background-position:right bottom}
