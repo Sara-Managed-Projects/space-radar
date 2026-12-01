@@ -2,7 +2,7 @@
 // It draws while the reader moves and rests when they rest. Reduced motion: nine still frames, changed with the scene, no easing.
 // Pure (tests/test_long_light.mjs): clockText, sceneAt(y, anchors), horizon(raDeg, decDeg, latDeg, lstDeg), lst(ms, lonDeg), project(alt, az).
 export function clockText(s) {
-  if (s < 1e-3) return 'in the first instants';
+  if (s < 1e-3) return 'first instants';
   if (s < 60) return `${Math.round(s)} second${Math.round(s) === 1 ? '' : 's'}`;
   if (s < 3600) return `${Math.round(s / 60)} minutes`;
   if (s < 3.156e7) return `${Math.round(s / 86400)} days`;
@@ -41,7 +41,7 @@ async function boot() {
   const ridge = (x) => 0.018 * Math.sin(x * 3.1 + 1) + 0.011 * Math.sin(x * 7.7) + 0.006 * Math.sin(x * 17.3 + 2);
   function drawSky(s) { const al = Math.max(0, Math.min(1, (s - 7.35) / 0.5)); st.style.opacity = al; if (!al || !sky || !sky.stars) return; const k = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; if (st._w === `${W}x${H}`) return; st._w = `${W}x${H}`; st.width = W * k; st.height = H * k; const x = st.getContext('2d'); x.scale(k, k);
     const S = Math.max(H * 0.72, W * 0.42), cy = H * 0.5, hy = cy + S * 2 * Math.tan(14 * D) ; x.globalCompositeOperation = 'lighter';
-    for (const [px, py, m, bv] of sky.stars) { const X = W / 2 + px * S, Y = cy - py * S; if (X < 0 || X > W || Y < 0) continue; const r = Math.max(0.45, 2.9 - 0.45 * m), hue = bv < 0.2 ? 214 : bv < 0.7 ? 44 : 28; x.fillStyle = `hsla(${hue} ${bv < 0.7 ? 45 : 70}% 86% / ${Math.max(0.25, Math.min(1, 1.25 - m * 0.16))})`; x.beginPath(); x.arc(X, Y, r, 0, 7); x.fill(); if (m < 1.6) { const q = x.createRadialGradient(X, Y, 0, X, Y, r * 7); q.addColorStop(0, `hsla(${hue} 70% 80% / .35)`); q.addColorStop(1, 'transparent'); x.fillStyle = q; x.fillRect(X - r * 7, Y - r * 7, r * 14, r * 14); } }
+    for (const [px, py, m, bv] of sky.stars) { const X = W / 2 + px * S, Y = cy - py * S; if (X < 0 || X > W || Y < 0) continue; const r = Math.max(0.6, 3.5 - 0.5 * m), hue = bv < 0.2 ? 214 : bv < 0.7 ? 44 : 28; x.fillStyle = `hsla(${hue} ${bv < 0.7 ? 45 : 70}% 86% / ${Math.max(0.25, Math.min(1, 1.25 - m * 0.16))})`; x.beginPath(); x.arc(X, Y, r, 0, 7); x.fill(); if (m < 2.4) { const q = x.createRadialGradient(X, Y, 0, X, Y, r * 7); q.addColorStop(0, `hsla(${hue} 70% 80% / .35)`); q.addColorStop(1, 'transparent'); x.fillStyle = q; x.fillRect(X - r * 7, Y - r * 7, r * 14, r * 14); } }
     x.globalCompositeOperation = 'source-over'; x.fillStyle = '#020306'; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= W; i += 4) x.lineTo(i, hy - ridge(i / 260) * H); x.lineTo(W, H); x.fill(); }
   addEventListener('resize', size); addEventListener('scroll', kick, { passive: true }); document.addEventListener('visibilitychange', kick); if (g) g.onmap = kick;
   addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey || !['ArrowRight', 'ArrowLeft'].includes(e.key) || /INPUT|BUTTON/.test(e.target.tagName)) return; const n = Math.max(0, Math.min(8, Math.round(want()) + (e.key === 'ArrowRight' ? 1 : -1))); scrollTo({ top: anchors[n] - innerHeight * 0.5, behavior: still ? 'auto' : 'smooth' }); lis[n].querySelector('h2').focus({ preventScroll: true }); e.preventDefault(); });

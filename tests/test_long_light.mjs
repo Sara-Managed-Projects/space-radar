@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { clockText, sceneAt, lst, horizon, project } from '../site/long-light/longlight.js';
 import { FRAG, SCENES } from '../site/long-light/scenes.js';
-assert.equal(clockText(1e-32), 'in the first instants'); assert.equal(clockText(1), '1 second'); assert.equal(clockText(300), '5 minutes'); assert.equal(clockText(1.2e13), '380 000 years'); assert.equal(clockText(4.35e17), '13.8 billion years');
+assert.equal(clockText(1e-32), 'first instants'); assert.equal(clockText(1), '1 second'); assert.equal(clockText(300), '5 minutes'); assert.equal(clockText(1.2e13), '380 000 years'); assert.equal(clockText(4.35e17), '13.8 billion years');
 assert.equal(sceneAt(0, [10, 20, 40]), 0); assert.equal(sceneAt(30, [10, 20, 40]), 1.5); assert.equal(sceneAt(99, [10, 20, 40]), 2);
 const near = (a, b, e) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`);
 near(lst(Date.UTC(2000, 0, 1, 12), 0), 280.46, 0.01); // Greenwich sidereal time at J2000
