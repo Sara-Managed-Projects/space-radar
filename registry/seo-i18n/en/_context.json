@@ -5283,7 +5283,6 @@
  "7003246413": "star-map/index.html",
  "9b86544748": "star-map/index.html",
  "a55563a372": "star-map/index.html",
- "04291e630b": "star-map/index.html",
  "bb253ee64e": "star-map/index.html",
  "631883cb0f": "star-map/index.html",
  "878de869ce": "star-map/index.html",
@@ -5291,6 +5290,7 @@
  "203e50cd1b": "star-map/index.html",
  "ae0799aa75": "star-map/index.html",
  "92a1d4a424": "star-map/index.html",
+<<<<<<< HEAD
  "0c07c95f8b": "cameras/index.html",
  "f267cfab1d": "cameras/index.html",
  "d3daff3a43": "cameras/index.html",
@@ -5308,4 +5308,10 @@
  "e26ffef965": "cameras/index.html",
  "6bb4fe9cf2": "cameras/index.html",
  "6b0c27a905": "cameras/index.html"
+=======
+ "a2dbf65f75": "star-map/index.html",
+ "ff9e407542": "star-map/index.html",
+ "03286b89f3": "star-map/index.html",
+ "2b2aa84231": "star-map/index.html"
+>>>>>>> feat/upgrade-star-map
 }

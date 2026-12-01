@@ -1653,7 +1653,6 @@
  "7003246413": "Numa carta do céu todas as estrelas parecem igualmente distantes. Aqui cada uma está na sua distância real, numa haste a partir do plano da Via Láctea.",
  "9b86544748": "Voar até lá no mapa",
  "a55563a372": "As estrelas da tabela em hastes acima e abaixo do plano da Via Láctea, com o Sol no centro",
- "04291e630b": "Uma haste para cima é uma estrela acima do plano; para baixo, uma abaixo dele. Os anéis estão a {n1} e {n2} anos-luz do Sol.",
  "bb253ee64e": "Gire o mapa",
  "631883cb0f": "Olhe de cima ou de lado",
  "878de869ce": "As estrelas do mapa",
@@ -1661,6 +1660,7 @@
  "203e50cd1b": "Altura acima do plano (anos-luz)",
  "ae0799aa75": "<1>Medido.</1> Distâncias e direções são as do catálogo, e algumas são mais antigas que as melhores conhecidas hoje. A lista não está completa: faltam as anãs marrons e várias vizinhas fracas. O tamanho das estrelas no desenho não está em escala, e o plano passa pelo Sol.",
  "92a1d4a424": "Dados estelares: HYG Stellar Database v4.4 de David Nash, <1>CC BY-SA {n1}</1>, <2>fonte</2>. A tabela desta página é oferecida com a mesma licença.",
+<<<<<<< HEAD
  "0c07c95f8b": "Câmeras ao vivo em observatórios",
  "f267cfab1d": "Veja como estão agora as montanhas dos grandes telescópios: câmeras do Observatório Europeu do Sul, carregadas só quando você pede.",
  "d3daff3a43": "Câmeras",
@@ -1678,4 +1678,10 @@
  "e26ffef965": "A câmera panorâmica do ESO no ALMA, no deserto chileno.",
  "6bb4fe9cf2": "Quando você aperta o botão, seu navegador pede a imagem ao observatório, que assim vê seu endereço de internet. Uma imagem pode ter minutos ou dias. O Space Radar não tem ligação com o observatório.",
  "6b0c27a905": "As imagens precisam de JavaScript. Cada linha de crédito leva à página do observatório."
+=======
+ "a2dbf65f75": "Mais perto",
+ "ff9e407542": "Mais longe",
+ "03286b89f3": "Aproxime-se",
+ "2b2aa84231": "Arraste o mapa para girá-lo ou toque em uma estrela. Uma haste para cima é uma estrela acima do plano; para baixo, uma abaixo dele. Os anéis estão a {n1} e {n2} anos-luz do Sol, e o brilho na borda distante é a direção do centro da Via Láctea. O céu fraco ao fundo é desenhado, não medido."
+>>>>>>> feat/upgrade-star-map
 }
