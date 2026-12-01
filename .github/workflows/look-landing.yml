@@ -10,9 +10,9 @@ jobs:
     timeout-minutes: 110
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 6
       matrix:
-        set: [a, b, c]
+        set: [e, n1, n2, n3, n4, c]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
@@ -25,7 +25,7 @@ jobs:
           for k,v in json.load(open('index.json'))['snapshots'].items():
               for n in [k+'.json']+([v['columns']['path']] if v.get('columns') else []): subprocess.run(['curl','-sSf','-O','https://www.spaceradar.ai/data/v1/'+n])" || true
           cd ../../..; nohup python3 tools/serve.py site 8450 >/dev/null 2>&1 & sleep 4
-          CHROME=/usr/bin/google-chrome timeout 6300 node tools/cdp.mjs "http://127.0.0.1:8450/index.html?look=1&set=${{ matrix.set }}" landing/heroes.probe.js --width=960 --height=540 --dpr=3 --net=4g --timeout=6000000 --shot-dir=out --block=celestrak.org,ll.thespacedevs.com > out/log.json 2> out/err.txt || true
+          CHROME=/usr/bin/google-chrome timeout 6300 node tools/cdp.mjs "http://127.0.0.1:8450/index.html?look=1&set=${{ matrix.set }}" landing/${{ matrix.set == 'c' && 'heroes' || 'night' }}.probe.js --width=960 --height=540 --dpr=3 --net=4g --timeout=6000000 --shot-dir=out --block=celestrak.org,ll.thespacedevs.com > out/log.json 2> out/err.txt || true
           tail -c 3000 out/log.json; tail -5 out/err.txt; ls out/*.png
       - if: always()
         run: sudo apt-get install -y -qq webp >/dev/null; for f in out/*.png; do [ -f "$f" ] && cwebp -quiet -mt -q 92 "$f" -o "${f%.png}.webp" && rm "$f"; done; ls -la out | head -60
