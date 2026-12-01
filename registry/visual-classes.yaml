@@ -104,7 +104,6 @@ domains:
       eskimo: {credit: "### Planetary nebulae and a wind bubble from photographs (2026-11-30)"}
       thors-helmet: {credit: "### Planetary nebulae and a wind bubble from photographs (2026-11-30)"}
       # batch b: begin
-      m82: {credit: "### Galaxies and the Bullet Cluster from photographs (2026-11-30)"}
       cartwheel: {credit: "### Galaxies and the Bullet Cluster from photographs (2026-11-30)"}
       hoag: {credit: "### Galaxies and the Bullet Cluster from photographs (2026-11-30)"}
       ngc4565: {credit: "### Galaxies and the Bullet Cluster from photographs (2026-11-30)"}
@@ -641,7 +640,7 @@ classes:
     renderer: [site/js/scene/galaxy.js, site/js/scene/deep/spiral.js, site/js/scene/deep/photogalaxy.js, site/js/scene/dsoglow.js]  # 0078 r14-neb-b
     honesty: illustrative
     fallback: The glow ellipse with its holder; M31 and M33 as their far copies until near; the Milky Way's points thinned on tier 0.  # 0078 r14-neb-b
-    heroes: {m31: registry/deepsky-heroes/m31.yaml, m33: registry/deepsky-heroes/m33.yaml, m51: registry/deepsky-heroes/m51.yaml, m81: registry/deepsky-heroes/m81.yaml, m101: registry/deepsky-heroes/m101.yaml, m104: registry/deepsky-heroes/m104.yaml, m83: registry/deepsky-heroes/m83.yaml, ngc1300: registry/deepsky-heroes/ngc1300.yaml, m82: registry/deepsky-heroes/m82.yaml, cartwheel: registry/deepsky-heroes/cartwheel.yaml, hoag: registry/deepsky-heroes/hoag.yaml, ngc4565: registry/deepsky-heroes/ngc4565.yaml}  # 0078 r14-neb-b  # 0077 W3-f
+    heroes: {m31: registry/deepsky-heroes/m31.yaml, m33: registry/deepsky-heroes/m33.yaml, m51: registry/deepsky-heroes/m51.yaml, m81: registry/deepsky-heroes/m81.yaml, m101: registry/deepsky-heroes/m101.yaml, m104: registry/deepsky-heroes/m104.yaml, m83: registry/deepsky-heroes/m83.yaml, ngc1300: registry/deepsky-heroes/ngc1300.yaml, cartwheel: registry/deepsky-heroes/cartwheel.yaml, hoag: registry/deepsky-heroes/hoag.yaml, ngc4565: registry/deepsky-heroes/ngc4565.yaml}  # 0078 r14-neb-b  # 0077 W3-f
     issue: "#873 (0077 W3-f: M51, M81, M101 and M104 from their own numbers; NGC 1300, NGC 253, NGC 891, M83 and NGC 2403 still glow and holder)"  # 0077 W3-f
     note:
       source: "The Milky Way from Reid et al. 2019 (arms) with the bar and disc from Wikipedia; M31 from Courteau et al. 2011, Gordon et al. 2006, Block et al. 2006, Draine et al. 2014; M33 after Zaritsky et al. 1989 and Regan & Vogel 1994; photographs of M51, M81, M83, M101, M104, NGC 1300."
@@ -651,7 +650,7 @@ classes:
     records:
       - {domain: dso, where: {typeCode: G, hubble: ["^S(?!0)(?!(?:A|AB|B)?(?:\\([rs]+\\))?m(?![a-z]))", "^\\(R'?\\)(?!S(?:A|AB|B)?(?:\\([rs]+\\))?m(?![a-z]))"]}}
       - {domain: photographs, ids: [m31, m33, m83, m104, m51, m101, m81, ngc-1300]}
-      - {domain: heroes, ids: [m31, m33, m51, m81, m101, m104, m83, ngc1300, m82, cartwheel, hoag, ngc4565]}  # 0077 W3-f; 0078 r14-neb-b
+      - {domain: heroes, ids: [m31, m33, m51, m81, m101, m104, m83, ngc1300, cartwheel, hoag, ngc4565]}  # 0077 W3-f; 0078 r14-neb-b
       - {domain: model_kinds, ids: [galaxy-model]}
       - {domain: layers, ids: [galaxy]}
 

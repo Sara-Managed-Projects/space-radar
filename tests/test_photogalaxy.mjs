@@ -14,7 +14,7 @@ const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const ids = Object.keys(LOOK), credits = read('CREDITS.md');
 const D = Math.PI / 180;
 // the discs: position angle, inclination, which side of the line of nodes is near (+1: pa + 90), as the build script has them
-const DISC = { cartwheel: [123, 41, -1], hoag: [43, 18, 1], ngc4565: [135, 87.5, -1], m82: [65, 80, -1] };
+const DISC = { cartwheel: [123, 41, -1], hoag: [43, 18, 1], ngc4565: [135, 87.5, -1] };
 for (const id of ids) {
   const { HERO: profile } = await import(`../site/js/data/hero-${id}.js`);
   const row = heroForRecord(profile.record);
@@ -32,7 +32,7 @@ for (const id of ids) {
     for (let i = 0; i < S.count; i++) { const [x, y, z] = [0, 1, 2].map((c) => S.pos[i * 3 + c]); h.push(Math.abs(x * n[0] + y * n[1] + z * n[2])); r.push(Math.hypot(x, y, z)); }
     const med = (a) => a.sort((u, v) => u - v)[a.length >> 1];
     const t = med(h) / med(r);
-    check(t < (id === 'm82' ? 0.6 : 0.12), `${id}: a thin disc, half its points within ${t.toFixed(3)} of its radius of the plane`);
+    check(t < 0.12, `${id}: a thin disc, half its points within ${t.toFixed(3)} of its radius of the plane`);
   }
   const record = { id: profile.record, klass: profile.record.startsWith('dso-') ? 'dso' : 'exotic', meta: { heroId: id, heroDrawn: profile.drawn } };
   const hero = createHero(THREE, { record, stage: { worldId: 'earth' }, profile, points: buf, quality: () => ({ tier: 2 }) });

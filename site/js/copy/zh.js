@@ -7942,31 +7942,12 @@ Object.assign(COPY, {
 Object.assign(COPY, {
   "deepPhotoGalaxies": {
     "card": {
-      "m82": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。",
       "cartwheel": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。",
       "hoag": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。",
       "ngc4565": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。",
       "bullet-cluster": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。"
     },
     "rows": {
-      "dso-m82": [
-        [
-          "光",
-          "来自去除恒星后的照片：每个点在天空中的位置、颜色和亮度。"
-        ],
-        [
-          "深度",
-          "模型。照片没有深度：Space Radar 按已发表研究所提示的形状放置这些点。侧面的样子是我们最好的描绘，而不是测量。"
-        ],
-        [
-          "照片",
-          "NASA, ESA and the Hubble Heritage Team (STScI/AURA) · public domain"
-        ],
-        [
-          "审阅",
-          "此绘制尚未经天文学家审阅。"
-        ]
-      ],
       "dso-cartwheel-galaxy": [
         [
           "光",

@@ -8026,31 +8026,12 @@ Object.assign(COPY, {
 Object.assign(COPY, {
   "deepPhotoGalaxies": {
     "card": {
-      "m82": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
       "cartwheel": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
       "hoag": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
       "ngc4565": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
       "bullet-cluster": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo."
     },
     "rows": {
-      "dso-m82": [
-        [
-          "A luz",
-          "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
-        ],
-        [
-          "A profundidade",
-          "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
-        ],
-        [
-          "A fotografia",
-          "NASA, ESA and the Hubble Heritage Team (STScI/AURA) · public domain"
-        ],
-        [
-          "Revisão",
-          "Este desenho ainda não foi revisado por um astrônomo."
-        ]
-      ],
       "dso-cartwheel-galaxy": [
         [
           "A luz",

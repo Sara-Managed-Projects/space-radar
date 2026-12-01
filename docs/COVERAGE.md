@@ -16,7 +16,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | rings | 1 | 1 |
 | dso | 217 | 217 |
 | photographs | 30 | 30 |
-| heroes | 48 | 48 |
+| heroes | 47 | 47 |
 | exotics | 27 | 27 |
 | systems | 51 | 51 |
 | planets | 134 | 134 |
@@ -33,7 +33,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | oddities | 8 | 8 |
 | weather | 23 | 23 |
 | layers | 40 | 40 |
-| **all** | **1223** | **111 410** |
+| **all** | **1222** | **111 409** |
 
 | class | records | renderer | honesty (default) | heroes |
 |---|---:|---|---|---|
@@ -65,7 +65,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | [DARK_NEBULA](#dark_nebula) | 5 | `dsoglow.js`, `dustsheet.js` | measured | coalsack, horsehead |
 | [REFLECTION_NEBULA](#reflection_nebula) | 10 | `dsoglow.js`, `dustsheet.js`, `reflection.js`, `homunculus.js`, `v838.js`, `softpoints.js` | illustrative | homunculus, iris, m45, m78, v838 |
 | [SUPERNOVA_REMNANT](#supernova_remnant) | 12 | `nebulae.js`, `dsoglow.js`, `remnant.js`, `casa.js`, `crab.js`, `sn1987a.js`, `vela.js`, `softpoints.js` | measured | casa, crab, sn1987a, veil, vela |
-| [GALAXY_SPIRAL](#galaxy_spiral) | 62 | `galaxy.js`, `spiral.js`, `photogalaxy.js`, `dsoglow.js` | illustrative | cartwheel, hoag, m101, m104, m31, m33, m51, m81, m82, m83, ngc1300, ngc4565 |
+| [GALAXY_SPIRAL](#galaxy_spiral) | 61 | `galaxy.js`, `spiral.js`, `photogalaxy.js`, `dsoglow.js` | illustrative | cartwheel, hoag, m101, m104, m31, m33, m51, m81, m83, ngc1300, ngc4565 |
 | [GALAXY_IRREGULAR](#galaxy_irregular) | 19 | `lmc.js`, `smc.js`, `magellanic.js`, `dsoglow.js` | illustrative | lmc, smc |
 | [GALAXY_ELLIPTICAL](#galaxy_elliptical) | 42 | `dsoglow.js`, `spiral.js` | illustrative | cena |
 | [GALAXY_INTERACTION](#galaxy_interaction) | 2 | `spiral.js`, `dsoglow.js` | illustrative | antennae |
@@ -84,7 +84,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 
 **Unresolved records: 0.** Every record has one class.
 
-Honesty over the 1223 records: 387 measured, 463 modelled, 373 illustrative.
+Honesty over the 1222 records: 386 measured, 463 modelled, 373 illustrative.
 
 ## The classes
 
@@ -556,16 +556,16 @@ Honesty over the 1223 records: 387 measured, 463 modelled, 373 illustrative.
 - **Drawn by:** `site/js/scene/galaxy.js`, `site/js/scene/deep/spiral.js`, `site/js/scene/deep/photogalaxy.js`, `site/js/scene/dsoglow.js`
 - **Default honesty:** illustrative
 - **On a weak device (T0, or after the frame latch):** The glow ellipse with its holder; M31 and M33 as their far copies until near; the Milky Way's points thinned on tier 0.
-- **Hero overrides:** `m31` (registry/deepsky-heroes/m31.yaml), `m33` (registry/deepsky-heroes/m33.yaml), `m51` (registry/deepsky-heroes/m51.yaml), `m81` (registry/deepsky-heroes/m81.yaml), `m101` (registry/deepsky-heroes/m101.yaml), `m104` (registry/deepsky-heroes/m104.yaml), `m83` (registry/deepsky-heroes/m83.yaml), `ngc1300` (registry/deepsky-heroes/ngc1300.yaml), `m82` (registry/deepsky-heroes/m82.yaml), `cartwheel` (registry/deepsky-heroes/cartwheel.yaml), `hoag` (registry/deepsky-heroes/hoag.yaml), `ngc4565` (registry/deepsky-heroes/ngc4565.yaml)
+- **Hero overrides:** `m31` (registry/deepsky-heroes/m31.yaml), `m33` (registry/deepsky-heroes/m33.yaml), `m51` (registry/deepsky-heroes/m51.yaml), `m81` (registry/deepsky-heroes/m81.yaml), `m101` (registry/deepsky-heroes/m101.yaml), `m104` (registry/deepsky-heroes/m104.yaml), `m83` (registry/deepsky-heroes/m83.yaml), `ngc1300` (registry/deepsky-heroes/ngc1300.yaml), `cartwheel` (registry/deepsky-heroes/cartwheel.yaml), `hoag` (registry/deepsky-heroes/hoag.yaml), `ngc4565` (registry/deepsky-heroes/ngc4565.yaml)
 - **Source:** The Milky Way from Reid et al. 2019 (arms) with the bar and disc from Wikipedia; M31 from Courteau et al. 2011, Gordon et al. 2006, Block et al. 2006, Draine et al. 2014; M33 after Zaritsky et al. 1989 and Regan & Vogel 1994; photographs of M51, M81, M83, M101, M104, NGC 1300.
 - **Dates and filters:** Papers at their own epochs; photographs as their rows.
 - **Measured, modelled or reconstructed:** Measured: the photographs, orientations, profiles. Modelled: M31's and M33's arms, knots and thickness (parametric, labelled). Illustrative: the Milky Way's look and every other spiral's glow.
 - **Rights:** Papers cited; photographs CC BY 4.0; OpenNGC CC BY-SA 4.0.
 - **What is missing is tracked in:** #873 (0077 W3-f: M51, M81, M101 and M104 from their own numbers; NGC 1300, NGC 253, NGC 891, M83 and NGC 2403 still glow and holder)
-- **Records (62):**
+- **Records (61):**
   - dso (40): `m31`, `m33`, `m51`, `m58`, `m61`, `m63`, `m64`, `m65`, `m66`, `m74`, `m77`, `m81`, `m82`, `m83`, `m88`, `m90`, `m91`, `m94`, `m95`, `m96`, `m98`, `m99`, `m100`, `m101`, `m104`, `m106`, `m108`, `m109`, `ngc-253`, `ngc-891`, `ngc-7331`, `needle-galaxy`, `cartwheel-galaxy`, `hoags-object`, `whale-galaxy`, `ngc-2403`, `fireworks-galaxy`, `ngc-300`, `ngc-1300`, `hamburger-galaxy`
   - photographs (8): `m31`, `m33`, `m83`, `m104`, `m51`, `m101`, `m81`, `ngc-1300`
-  - heroes (12): `cartwheel`, `hoag`, `m101`, `m104`, `m31`, `m33`, `m51`, `m81`, `m82`, `m83`, `ngc1300`, `ngc4565`
+  - heroes (11): `cartwheel`, `hoag`, `m101`, `m104`, `m31`, `m33`, `m51`, `m81`, `m83`, `ngc1300`, `ngc4565`
   - model_kinds (1): `galaxy-model`
   - layers (1): `galaxy`
 

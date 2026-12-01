@@ -7,31 +7,12 @@ const KEYS_BEFORE = HOOK.localise ? new Set(Object.keys(COPY)) : null;
 Object.assign(COPY, {
   "deepPhotoGalaxies": {
     "card": {
-      "m82": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer.",
       "cartwheel": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer.",
       "hoag": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer.",
       "ngc4565": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer.",
       "bullet-cluster": "Drawn from a real photograph: its light, its colours and its places on the sky are the photograph’s. How deep it goes is Space Radar’s model. Not yet reviewed by an astronomer."
     },
     "rows": {
-      "dso-m82": [
-        [
-          "The light",
-          "From the photograph, with its stars taken out: every point’s place on the sky, colour and brightness."
-        ],
-        [
-          "The depth",
-          "Modelled. A photograph has no depth: Space Radar placed the points on a shape suggested by published studies. Turned away from Earth’s view, it is our best picture, not a measurement."
-        ],
-        [
-          "The photograph",
-          "NASA, ESA and the Hubble Heritage Team (STScI/AURA) · public domain"
-        ],
-        [
-          "Review",
-          "This drawing has not yet been reviewed by an astronomer."
-        ]
-      ],
       "dso-cartwheel-galaxy": [
         [
           "The light",

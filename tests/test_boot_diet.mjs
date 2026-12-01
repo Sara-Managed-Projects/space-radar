@@ -230,7 +230,6 @@ const DEFERRED = {
   'js/data/hero-thors-helmet.js': 'a hero\'s profile: with the coordinator',
   'js/scene/deep/photogalaxy.js': 'galaxies and the Bullet Cluster read off their photographs: the coordinator fetches it when one is near',
   'js/copy/en.deepgalaxies.js': 'their words: with the module',
-  'js/data/hero-m82.js': 'a hero\'s profile: with the coordinator',
   'js/data/hero-cartwheel.js': 'a hero\'s profile: with the coordinator',
   'js/data/hero-hoag.js': 'a hero\'s profile: with the coordinator',
   'js/data/hero-ngc4565.js': 'a hero\'s profile: with the coordinator',

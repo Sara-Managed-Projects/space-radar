@@ -5,7 +5,7 @@
 
 As scripts/build_deep_photopn.py (its file format, its adaptive grid, its points laid along the arriving camera's sight
 lines), but the DEPTH is drawn, point by point, from a 3D distribution of light: along each sight line a point falls where
-the modelled galaxy (a disc with its published inclination and position angle, a round bulge, a hollow double cone) has
+the modelled galaxy (a disc with its published inclination and position angle, a round bulge) has
 its light. So from our side it IS the photograph, and turned it is a disc, thin edge on, and not a folded sheet.
 Needs Pillow and numpy; the photographs are not in git (PHOTOS names each).
 """
@@ -25,11 +25,7 @@ CART = [_c(712, 367, 26), _c(736, 367, 12), _c(700, 340, 8), _c(727, 340, 8), _c
         _c(195, 600, 10), _c(195, 617, 10), _c(192, 632, 10), _c(213, 633, 10), _c(154, 590, 9), _c(522, 573, 11), _c(565, 375, 10), _c(170, 622, 8),
         _c(58, 210, 18), _c(150, 165, 18), _c(735, 187, 14), _c(713, 645, 12), _c(545, 448, 9), _c(258, 160, 8), _c(340, 100, 8), _c(708, 530, 8)]
 HOAG = [(0.5745, 0.3358, 26), (0.752, 0.405, 13), (0.262, 0.603, 22), (0.80, 0.422, 8)]
-M82 = [(1595 / 1920, 728 / 1496, 46)]
 PHOTOS = {
-    "m82": dict(near=785.0, file="m82/1.jpg", width_arcmin=7.91, north=-50.1, n=72000, floor=20, stars=(41, 5, 70, 120),
-        pa=65, incl=80, side=-1, reach=420, keep=(0, 0, 215, 62, 65), spots=M82, dim=(0, 0, 255, 200, 65),
-        page="https://esahubble.org/images/heic0604a/", credit="NASA, ESA and the Hubble Heritage Team (STScI/AURA)", licence="public domain"),
     "cartwheel": dict(near=141.6, file="cartwheel/1.jpg", width_arcmin=2.34, north=-28.0, n=72000, floor=20, stars=None,
         pa=123, incl=41, side=-1, reach=70, dim=(9.8, -0.3, 45, 32, 123), spots=CART, page="https://esawebb.org/images/weic2211a/", credit="NASA, ESA, CSA, STScI", licence="public domain"),
     "hoag": dict(near=96.5, file="hoag/1.jpg", width_arcmin=1.26, north=-19.3, n=72000, floor=13, stars=None,
@@ -52,7 +48,7 @@ def sech2(x, np):
     return 1 / np.cosh(np.clip(x, -30, 30)) ** 2
 
 
-def density(name, a, b, h, red, np):
+def density(name, a, b, h, np):
     """The modelled light at (a, b) in the disc's plane and h above it, arcsec. Relative."""
     r = np.hypot(a, b)
     if name == "ngc4565":
@@ -62,14 +58,6 @@ def density(name, a, b, h, red, np):
         d = np.exp(-r / 114) * (0.12 + 0.88 * arm) * (sech2(h / 8.5, np) + 0.05 * sech2(h / 34, np)) / (1 + np.exp((r - 480) / 18))
         bulge = 9 * np.exp(-np.sqrt((a / 2.2) ** 2 + (b / 1.6) ** 2 + (h / 1.0) ** 2) / 11.0)
         return d + bulge
-    if name == "m82":
-        # (two arms of pitch 14 degrees: Mayya, Carrasco & Luna 2005; their phase is ours)
-        th = np.arctan2(b, a); arm = 1 + 0.8 * np.cos(2 * (th - np.log(np.maximum(r, 8) / 30) / math.tan(math.radians(14)))) * np.clip(r / 60 - 0.5, 0, 1)
-        disc = (arm * np.exp(-r / 62) + 1.6 * np.exp(-(np.abs(a * 0.94 + b * 0.34) / 34) ** 4 - ((b * 0.94 - a * 0.34) / 11) ** 2)) * (sech2(h / 15, np) + 0.05 * sech2(h / 50, np)) / (1 + np.exp((r - 250) / 9))
-        # the wind: a hollow double cone off the disc's poles, 150 pc wide at its foot (18"), opening 20 degrees and more
-        H = np.abs(h); R = 26 + 0.42 * H; w = 0.30 * R
-        wall = (np.exp(-((r - R) / w) ** 2) + 0.16 * np.exp(-(r / R) ** 2)) / R
-        return disc * (1 - red) + red * wall * (1 - np.exp(-(H / 20) ** 2))
     if name == "hoag":
         core = 60.0 * np.exp(-(r * r + h * h) / 110) / ((np.sqrt(r * r + h * h) / 2.2 + 0.12) * (np.sqrt(r * r + h * h) / 2.2 + 1) ** 3)
         ring = np.exp(-((r - 20.5) / 6.5) ** 2) * sech2(h / 0.55, np) * 6
@@ -79,12 +67,11 @@ def density(name, a, b, h, red, np):
     return sech2(h / (0.45 + 0.012 * r), np) + 5 * np.exp(-s / 1.1)
 
 
-def sample_depth(name, P, X, Y, red, rnd, np):
+def sample_depth(name, P, X, Y, rnd, np):
     """z (arcsec, toward the Sun) for points seen from our side at X west, Y north: drawn along the arriving sight line."""
     m, u, pole = axes(P["pa"], P["incl"], P["side"]); K = P["reach"]; out = np.empty(len(X)); N = 260
-    ci = max(math.cos(math.radians(P["incl"])), 0.02); q0 = P.get("plane", True)
     for s in range(0, len(X), 6000):
-        x = X[s:s + 6000, None]; y = Y[s:s + 6000, None]; rr = red[s:s + 6000, None]; n = len(x)
+        x = X[s:s + 6000, None]; y = Y[s:s + 6000, None]; n = len(x)
         z = (np.arange(N)[None, :] + rnd.random((n, N))) / N * 2 * K - K
         w0 = np.ones_like(z)
         if P["incl"] < 60:                       # a tilted thin disc: half of the trials stand about its plane
@@ -94,7 +81,7 @@ def sample_depth(name, P, X, Y, red, rnd, np):
             z = np.concatenate([z, z2], 1); w0 = 1 / (1 / (2 * K) + g(z))
         k = 1 - z / P["near"]; px, py = x * k, y * k
         a = px * m[0] + py * m[1]; b = px * u[0] + py * u[1] + z * u[2]; h = px * pole[0] + py * pole[1] + z * pole[2]
-        d = density(name, a, b, h, rr, np) * w0 + 1e-12
+        d = density(name, a, b, h, np) * w0 + 1e-12
         c = np.cumsum(d, 1); pick = rnd.random((n, 1)) * c[:, -1:]
         out[s:s + 6000] = z[np.arange(n), np.minimum((c < pick).sum(1), z.shape[1] - 1)]
     return out
@@ -130,11 +117,13 @@ def cells_of(lum, col, n, np, floor=0.003, least=1):
 
 def relight(cx, cy, cell, col, a, wide, np):
     """Where small cells meet large ones their footprints leave a dark seam: draw the points flat, compare, and correct each one's light."""
-    h, w = a.shape[:2]; want = a.mean(2); col = col.astype("float64"); ix, iy = np.clip(np.round(cx).astype(int), 0, w - 1), np.clip(np.round(cy).astype(int), 0, h - 1)
+    h, w = a.shape[:2]; want = a.mean(2); col = col.astype("float64"); ix, iy = np.clip(np.floor(cx).astype(int), 0, w - 2), np.clip(np.floor(cy).astype(int), 0, h - 2)   # between two pixels
     for _ in range(4):
         img = np.zeros((h, w), "float32")
         for c in np.unique(cell):
-            g = cell == c; t = np.zeros((h, w), "float32"); np.add.at(t, (iy[g], ix[g]), (col[g].mean(1) * c * c).astype("float32")); sd = wide * c / 3; m = int(math.ceil(sd * 3))
+            g = cell == c; t = np.zeros((h, w), "float32"); q = (col[g].mean(1) * c * c / 4).astype("float32")
+            for dy, dx in ((0, 0), (0, 1), (1, 0), (1, 1)): np.add.at(t, (iy[g] + dy, ix[g] + dx), q)
+            sd = wide * c / 3; m = int(math.ceil(sd * 3))
             k = np.exp(-0.5 * (np.arange(-m, m + 1) / sd) ** 2); k /= k.sum()
             for ax in (0, 1):
                 o = np.zeros_like(t)
@@ -144,10 +133,10 @@ def relight(cx, cy, cell, col, a, wide, np):
         r = np.ones(len(cx))
         for c in np.unique(cell):           # the cell's own patch, wanted over drawn, from a mean over it
             g = cell == c; n = max(1, int(c) // 2); A = np.zeros(g.sum()); B = np.zeros(g.sum())
-            for dy in range(-n, n + 1, max(1, n // 2)):
-                for dx in range(-n, n + 1, max(1, n // 2)):
+            for dy in range(1 - n, n + 1):
+                for dx in range(1 - n, n + 1):
                     y, x = np.clip(iy[g] + dy, 0, h - 1), np.clip(ix[g] + dx, 0, w - 1); A += want[y, x]; B += img[y, x]
-            r[g] = np.clip((A + 2) / (B + 2), 0.7, 1.4)
+            r[g] = np.clip(((A + 2) / (B + 2)) ** 0.8, 0.75, 1.33)
         col = np.minimum(col * r[:, None], 400)
     return col
 
@@ -169,8 +158,6 @@ def read_photo(P, refs, np):
     if P["stars"]:
         kept = refs / (P["file"] + ".%d.npy" % (hash(P["stars"]) & 0xffffff)); a = np.load(kept) if kept.exists() else remove_stars(a, *P["stars"])[0]
         np.save(kept, a)
-        if P.get("keep"):           # the galaxy's own bright knots are its own: stars are taken out only outside this ellipse
-            e = ellipse(X, Y, *P["keep"], np); k = np.clip((1.12 - e) / 0.2, 0, 1)[..., None]; a = raw * k + a * (1 - k)
     for (cx, cy, r) in P.get("spots", ()):      # single foreground stars and far galaxies, filled from round them
         d = np.hypot(xx - cx * w, yy - cy * h); rim = (d > r) & (d < r * 1.5); ins = d <= r * 1.15
         y0, y1, x0, x1 = [int(v) for v in (max(cy * h - 1.3 * r, 0), min(cy * h + 1.3 * r, h), max(cx * w - 1.3 * r, 0), min(cx * w + 1.3 * r, w))]
@@ -217,8 +204,8 @@ def write(name, ux, uy, z, size, light, np, preview, pic, near):
 
 
 # site/js/scene/deep/photogalaxy.js LOOK: how much wider the footprints grow square to our line, and the light they then keep
-FAT = {"m82": 2.2, "cartwheel": 1.2, "hoag": 1.2, "ngc4565": 2.8, "bullet-cluster": 1.0}
-GAIN = {"m82": 1.8, "cartwheel": 0.5, "hoag": 0.45, "ngc4565": 2.2, "bullet-cluster": 1.0}
+FAT = {"cartwheel": 1.2, "hoag": 1.2, "ngc4565": 2.8, "bullet-cluster": 1.0}
+GAIN = {"cartwheel": 0.5, "hoag": 0.45, "ngc4565": 2.2, "bullet-cluster": 1.0}
 
 
 def bake(name, refs, preview):
@@ -236,11 +223,7 @@ def bake(name, refs, preview):
     rep = np.clip(np.ceil(wt / hi), 1, np.clip(np.floor(col.mean(1) * 0.468 / 4), 1, 8)).astype(int); cx, cy, cell, col = [np.repeat(v, rep, 0) for v in (cx, cy, cell, col / rep[:, None])]
     o = rnd.permutation(len(cx)); cx, cy, cell, col = cx[o], cy[o], cell[o], col[o]
     iy = np.clip(cy, 0, h - 1).astype(int); ix = np.clip(cx, 0, w - 1).astype(int); ux, uy = X[iy, ix].astype("float64"), Y[iy, ix].astype("float64")
-    red = np.zeros(len(ux))
-    if name == "m82":               # what is red and off the disc is the wind's hydrogen light
-        ex = col[:, 0] - 0.5 * (col[:, 1] + col[:, 2]); t = ellipse(ux, uy, 0, 0, 1e9, 1, P["pa"], np)
-        red = np.clip((ex / np.maximum(col.max(1), 4) - 0.10) / 0.22, 0, 1) * np.clip((t - 22) / 22, 0, 1)
-    z = sample_depth(name, P, ux, uy, red, rnd, np)
+    z = sample_depth(name, P, ux, uy, rnd, np)
     k = 1 - z / P["near"]; ux, uy = ux * k, uy * k
     size = np.clip(1.75 * cell * px * k, 0, SIZE_MAX); light = col / 255 * ((cell * px * k) ** 2 / (size ** 2 * KERNEL))[:, None]
     write(name, ux, uy, z, size, light, np, preview, Image.fromarray(np.clip(a, 0, 255).astype("uint8")), P["near"])
@@ -281,7 +264,7 @@ def bake_bullet(refs, preview):
     gz0 = rnd.normal(size=len(ids)); xs = np.array([gx[inv == k].mean() for k in range(len(ids))]) if len(ids) < 20000 else np.zeros(len(ids))
     wid = np.where(xs > 60, 30.0, 62.0); wid = np.where(area > 350, 0.35, 1.0) * wid; z = (gz0 * wid)[inv] + rnd.normal(size=len(gx)) * np.minimum(np.sqrt(area)[inv] * px * 0.30, 9)
     loose = ids[inv] == 0; z[loose] = (rnd.normal(size=len(gx)) * np.where(gx > 60, 14, 22))[loose]
-    col = relight(cx, cy, cell, col, a * np.ones(1), 1.75, np) * np.where(spike[inv][:, None], 0, 1)
+    col = relight(cx, cy, cell, col, a, 1.75, np) * np.where(spike[inv][:, None], 0, 1)
     size = 1.75 * cell * px; light = col / 255 * ((cell * px) ** 2 / (size ** 2 * KERNEL))[:, None] * 1.0
     # the gas
     G = B["gas"]; b, XX, YY, qx = read_photo(G, refs, np); hh, ww = b.shape[:2]
@@ -315,7 +298,7 @@ PHOTOS["bullet-cluster"] = dict(near=387.7, file="bullet/4.jpg", width_arcmin=5.
     gas=dict(file="bullet/3.jpg", width_arcmin=406 / 60, north=0.2, star=(0.4695, 0.490), n=22000, floor=10, stars=(31, 9, 30, 60), tint=(1.75, 0.6, 1.2), share=0.48,
              page="https://chandra.si.edu/photo/2008/bullet/more.html", credit="NASA/CXC/CfA/M. Markevitch et al.", licence="public domain"))
 
-for _n, _v in {"m82": dict(star=(0.5297, 0.490)), "cartwheel": dict(star=(0.576, 0.549)), "hoag": dict(star=(0.5265, 0.491)),
+for _n, _v in {"cartwheel": dict(star=(0.576, 0.549)), "hoag": dict(star=(0.5265, 0.491)),
                "ngc4565": dict(star=(1060 / 1920, 737 / 1294))}.items():
     PHOTOS[_n].update(_v)
 

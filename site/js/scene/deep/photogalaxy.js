@@ -1,9 +1,9 @@
-// scene/deep/photogalaxy.js -- M82 with its wind, the Cartwheel, Hoag's Object, the Needle and the Bullet Cluster, each a cloud
+// scene/deep/photogalaxy.js -- the Cartwheel, Hoag's Object, the Needle and the Bullet Cluster, each a cloud
 // of soft points read off its photograph (scripts/build_deep_photogalaxy.py -> data/deep/pn-<id>.bin). Fetched when one is near.
 //   createHero(THREE, env) -> what scene/deep/helix.js says a hero answers
 //   facing(x, y, z, look) is pure, for tests/test_photogalaxy.mjs; the file is scene/deep/kinematicpn.js's (readPoints, setOf)
 // FROM THE PHOTOGRAPH: every point's place on the sky, colour and light, foreground stars taken out. MODELLED: every depth, drawn
-// along the arriving camera's sight line from a disc at its published tilt, a round bulge, a hollow double cone or a ball of gas
+// along the arriving camera's sight line from a disc at its published tilt, a round bulge or a ball of gas
 // (the build script names each), so that arriving view is the photograph and, turned, it is that light on the modelled shape.
 // The Bullet Cluster's dark matter is inferred, not seen: it is not drawn. One draw call; one file an object, 10 bytes a point.
 import { stage as appStage } from '../stage.js';
@@ -17,7 +17,7 @@ export const COPY_KEY = 'deepPhotoGalaxies';
 // How much wider a point's footprint grows square to our line of sight, and the light the object then keeps: a disc we see edge on
 // spreads its light over a far larger face, so it is given more; one we see from above piles it up edge on, so it is given less, by
 // how far its pole (west, north, toward; the build script's axes) leans from the camera.
-export const LOOK = { m82: { fat: 2.2, light: 1.8 }, cartwheel: { fat: 1.2, light: 0.7, pole: [-0.357, 0.55, -0.755] }, hoag: { fat: 1.2, light: 1, pole: [-0.226, -0.211, -0.951] }, ngc4565: { fat: 2.8, light: 2.2 }, 'bullet-cluster': { fat: 1, light: 1 } };
+export const LOOK = { cartwheel: { fat: 1.2, light: 0.7, pole: [-0.357, 0.55, -0.755] }, hoag: { fat: 1.2, light: 1, pole: [-0.226, -0.211, -0.951] }, ngc4565: { fat: 2.8, light: 2.2 }, 'bullet-cluster': { fat: 1, light: 1 } };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const urlOf = (id) => new URL(`../../../data/deep/pn-${id}.bin`, import.meta.url);
 

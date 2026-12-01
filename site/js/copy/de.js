@@ -8037,31 +8037,12 @@ Object.assign(COPY, {
 Object.assign(COPY, {
   "deepPhotoGalaxies": {
     "card": {
-      "m82": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
       "cartwheel": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
       "hoag": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
       "ngc4565": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft.",
       "bullet-cluster": "Nach einem echten Foto gezeichnet: Licht, Farben und Orte am Himmel stammen vom Foto. Die Tiefe ist ein Modell von Space Radar. Noch nicht von einem Astronomen geprüft."
     },
     "rows": {
-      "dso-m82": [
-        [
-          "Das Licht",
-          "Vom Foto, ohne seine Sterne: Ort am Himmel, Farbe und Helligkeit jedes Punktes."
-        ],
-        [
-          "Die Tiefe",
-          "Modelliert. Ein Foto hat keine Tiefe: Space Radar hat die Punkte auf eine Form gelegt, die veröffentlichte Studien nahelegen. Von der Seite gesehen ist es unser bestes Bild, keine Messung."
-        ],
-        [
-          "Das Foto",
-          "NASA, ESA and the Hubble Heritage Team (STScI/AURA) · public domain"
-        ],
-        [
-          "Prüfung",
-          "Diese Zeichnung wurde noch nicht von einem Astronomen geprüft."
-        ]
-      ],
       "dso-cartwheel-galaxy": [
         [
           "Das Licht",
