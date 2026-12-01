@@ -87,7 +87,7 @@ const TYPES = {
   'globular cluster': 'amas globulaire',
   'open cluster': 'amas ouvert',
   'dwarf spheroidal galaxy': 'galaxie naine sphéroïdale',
-  'spiral galaxy': 'galaxie spirale',
+  'ring galaxy': 'galaxie en anneau', 'spiral galaxy': 'galaxie spirale',
   'emission nebula': 'nébuleuse en émission',
   'planetary nebula': 'nébuleuse planétaire',
   'dwarf irregular galaxy': 'galaxie naine irrégulière',

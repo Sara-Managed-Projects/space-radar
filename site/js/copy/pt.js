@@ -77,7 +77,7 @@ const TYPES = {
   'h ii region nebula': 'região H II',
   'milky way star cloud': 'nuvem estelar da Via Láctea',
   'planetary nebula': 'nebulosa planetária',
-  'spiral galaxy': 'galáxia espiral',
+  'ring galaxy': 'galáxia em anel', 'spiral galaxy': 'galáxia espiral',
   'dwarf elliptical galaxy': 'galáxia elíptica anã',
   'optical double': 'dupla óptica',
   'elliptical galaxy': 'galáxia elíptica',

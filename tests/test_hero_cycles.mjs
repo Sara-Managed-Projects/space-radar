@@ -53,6 +53,10 @@ const CYCLES = 10;
 const BUDGET_MIB = 0.01;
 
 const records = parseDso(JSON.parse(readFileSync(join(ROOT, 'site/data/dso.json'), 'utf8')));
+// a cluster of galaxies is an exotic's record (data/a45.js farRows), not a deep-sky row
+const { exoticRecordsFrom } = await import(join(JS, 'data/layers.js'));
+const { farRows } = await import(join(JS, 'data/a45.js'));
+records.push(...exoticRecordsFrom(farRows(JSON.parse(readFileSync(join(ROOT, 'site/data/a45/beyond.json'), 'utf8')).far)).filter((r) => r.id === 'exotic-cl-bullet-cluster'));
 const byId = new Map(records.map((r) => [r.id, r]));
 
 // The renderer's books, as three's WebGLGeometries / WebGLMaterials / WebGLTextures keep them.
@@ -108,7 +112,7 @@ for (const def of HEROES) {
   if (!rec) { check(false, `${def.id}: its record ${def.record} is not in site/data/dso.json`); continue; }
   const stub = def.stub || (await def.profile()).HERO;
   if (!stub || stub.shipped !== true) continue; // held heroes draw what main draws
-  const sizeLy = Math.max(1, rec.meta && rec.meta.sizeLy > 0 ? rec.meta.sizeLy : 10);
+  const sizeLy = stub.sizeLy || Math.max(1, rec.meta && rec.meta.sizeLy > 0 ? rec.meta.sizeLy : 10);
   const leave = async () => {
     place(rec, Math.max(5e4, sizeLy * 400)); // far enough that it is a point whatever its size: the level is by size on screen
     for (let i = 0; i < 10; i += 1) frame();

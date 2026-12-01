@@ -108,7 +108,7 @@ const TYPES = {
   'globular cluster': 'Kugelsternhaufen',
   'open cluster': 'offener Sternhaufen',
   'dwarf spheroidal galaxy': 'sphäroidale Zwerggalaxie',
-  'spiral galaxy': 'Spiralgalaxie',
+  'ring galaxy': 'Ringgalaxie', 'spiral galaxy': 'Spiralgalaxie',
   'emission nebula': 'Emissionsnebel',
   'planetary nebula': 'planetarischer Nebel',
   'dwarf irregular galaxy': 'irreguläre Zwerggalaxie',
