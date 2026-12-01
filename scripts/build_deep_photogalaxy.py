@@ -128,6 +128,30 @@ def cells_of(lum, col, n, np, floor=0.003, least=1):
             np.array([levels[v][2][y, x] for v, y, x in cells]))
 
 
+def relight(cx, cy, cell, col, a, wide, np):
+    """Where small cells meet large ones their footprints leave a dark seam: draw the points flat, compare, and correct each one's light."""
+    h, w = a.shape[:2]; want = a.mean(2); col = col.astype("float64"); ix, iy = np.clip(np.round(cx).astype(int), 0, w - 1), np.clip(np.round(cy).astype(int), 0, h - 1)
+    for _ in range(4):
+        img = np.zeros((h, w), "float32")
+        for c in np.unique(cell):
+            g = cell == c; t = np.zeros((h, w), "float32"); np.add.at(t, (iy[g], ix[g]), (col[g].mean(1) * c * c).astype("float32")); sd = wide * c / 3; m = int(math.ceil(sd * 3))
+            k = np.exp(-0.5 * (np.arange(-m, m + 1) / sd) ** 2); k /= k.sum()
+            for ax in (0, 1):
+                o = np.zeros_like(t)
+                for d, v in zip(range(-m, m + 1), k): o += np.roll(t, d, ax) * v
+                t = o
+            img += t
+        r = np.ones(len(cx))
+        for c in np.unique(cell):           # the cell's own patch, wanted over drawn, from a mean over it
+            g = cell == c; n = max(1, int(c) // 2); A = np.zeros(g.sum()); B = np.zeros(g.sum())
+            for dy in range(-n, n + 1, max(1, n // 2)):
+                for dx in range(-n, n + 1, max(1, n // 2)):
+                    y, x = np.clip(iy[g] + dy, 0, h - 1), np.clip(ix[g] + dx, 0, w - 1); A += want[y, x]; B += img[y, x]
+            r[g] = np.clip((A + 2) / (B + 2), 0.7, 1.4)
+        col = np.minimum(col * r[:, None], 400)
+    return col
+
+
 def ellipse(xw, yn, cx, cy, A, B, pa, np):
     p = math.radians(pa); dx, dy = xw - cx, yn - cy
     s = -dx * math.sin(p) + dy * math.cos(p); t = dx * math.cos(p) + dy * math.sin(p)
@@ -203,6 +227,7 @@ def bake(name, refs, preview):
     P = PHOTOS[name]; rnd = np.random.default_rng(1487)
     a, X, Y, px = read_photo(P, refs, np); h, w = a.shape[:2]
     cx, cy, cell, col = cells_of(a.mean(axis=2) / 255, a, int(P["n"] * 0.66), np)
+    col = relight(cx, cy, cell, col, a, 1.75, np)
     # the rest of the points: the cells with the most light are laid down several times, each share at a depth of its own, so that a
     # smooth bulge is smooth from the side too
     wt = col.mean(1) * cell ** 2; lo, hi = 1e-6, float(wt.max())
@@ -256,11 +281,12 @@ def bake_bullet(refs, preview):
     gz0 = rnd.normal(size=len(ids)); xs = np.array([gx[inv == k].mean() for k in range(len(ids))]) if len(ids) < 20000 else np.zeros(len(ids))
     wid = np.where(xs > 60, 30.0, 62.0); wid = np.where(area > 350, 0.35, 1.0) * wid; z = (gz0 * wid)[inv] + rnd.normal(size=len(gx)) * np.minimum(np.sqrt(area)[inv] * px * 0.30, 9)
     loose = ids[inv] == 0; z[loose] = (rnd.normal(size=len(gx)) * np.where(gx > 60, 14, 22))[loose]
+    col = relight(cx, cy, cell, col, a * np.ones(1), 1.75, np) * np.where(spike[inv][:, None], 0, 1)
     size = 1.75 * cell * px; light = col / 255 * ((cell * px) ** 2 / (size ** 2 * KERNEL))[:, None] * 1.0
     # the gas
     G = B["gas"]; b, XX, YY, qx = read_photo(G, refs, np); hh, ww = b.shape[:2]
     b = np.asarray(Image.fromarray(b.clip(0, 255).astype("uint8")).filter(ImageFilter.GaussianBlur(5))).astype("float32")
-    cx, cy, cell, col = cells_of(b.mean(2) / 255, b, G["n"] // 2, np, 0.006, 3); cx, cy, cell, col = [np.repeat(q, 2, 0) for q in (cx, cy, cell, col)]
+    cx, cy, cell, col = cells_of(b.mean(2) / 255, b, G["n"] // 2, np, 0.006, 3); col = relight(cx, cy, cell, col, b, 3.2, np); cx, cy, cell, col = [np.repeat(q, 2, 0) for q in (cx, cy, cell, col)]
     iy = np.clip(cy, 0, hh - 1).astype(int); ix = np.clip(cx, 0, ww - 1).astype(int); tx, ty = XX[iy, ix].astype("float64"), YY[iy, ix].astype("float64")
     K = 190.0; N = 220; tz = np.empty(len(tx))
     for s in range(0, len(tx), 6000):
