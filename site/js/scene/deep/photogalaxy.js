@@ -20,9 +20,9 @@ export const COPY_KEY = 'deepPhotoGalaxies';
 // how far its pole (west, north, toward; the build script's axes) leans from the camera.
 export const LOOK = { cartwheel: { fat: 1.2, light: 0.7, pole: [-0.357, 0.55, -0.755] }, hoag: { fat: 1.2, light: 1, pole: [-0.226, -0.211, -0.951] }, ngc4565: { fat: 2.8, light: 2.2 }, 'bullet-cluster': { fat: 1, light: 1 },
   // M82 (scripts/build_deep_photo_c.py): off our line its disc is a volume (deepvolume.js), its wind stays points, no smaller than `soft` arcsec
-  m82: { fat: 0, light: 1.5, soft: 11, volume: 'disc' },
+  m82: { fat: 0, light: 1.5, soft: 11, near: 785, volume: 'disc' },
   // El Gordo: the gas is a volume from every side, the galaxies points
-  'el-gordo': { fat: 0, light: 1, soft: 3, volume: 'gas' } };
+  'el-gordo': { fat: 0, light: 1, soft: 4, near: 385.7, volume: 'gas' } };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const urlOf = (id) => new URL(`../../../data/deep/pn-${id}.bin`, import.meta.url);
 
@@ -76,8 +76,10 @@ export function createHero(THREE, env = {}) {
       u.uViewH.value = viewH(info.renderer);
       u.uMono.value = info.measured ? 1 : lookFor(info.look).mono;
       if (look.soft) {
-        const l = cam.length() || 1, off = Math.sqrt(Math.max(0, 1 - (cam.z / l) ** 2)), turn = clamp((off - 0.03) / 0.19, 0, 1);
-        u.uSoft.value = look.soft * arcsec * Math.min(1, 4 * off);
+        const l = cam.length() || 1, side = Math.sqrt(Math.max(0, 1 - (cam.z / l) ** 2));
+        // nearer or farther than the arriving camera the sight lines do not meet either: as if it had turned
+        const off = side + 0.25 * Math.abs(look.near * arcsec / l - 1), turn = clamp((off - 0.014) / 0.05, 0, 1);
+        u.uSoft.value = look.soft * arcsec * Math.min(1, 8 * off);
         u.uTurn.value = look.volume === 'disc' ? turn : 0;
         vol.frame({ cam, share: share * (look.volume === 'disc' ? turn : 1), gain: u.uGain.value, mono: u.uMono.value, tier: info.tier, rPx: info.rPx });
       }

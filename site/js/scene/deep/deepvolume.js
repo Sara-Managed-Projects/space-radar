@@ -176,14 +176,14 @@ export function createVolume(THREE, kind, id, k) {
   mesh.visible = false;
   return {
     mesh,
-    frame({ cam, share, gain, mono, tier }) {
+    frame({ cam, share, gain, mono, tier, rPx }) {
       mesh.visible = share > 0.004;
       uniforms.uCam.value.set(cam.x / k, cam.y / k, cam.z / k);
       if (disc) { const c = uniforms.uCam.value, v = DISC_AXES.map((q) => q[0] * c.x + q[1] * c.y + q[2] * c.z); c.set(...v); }
       uniforms.uShare.value = share;
       uniforms.uGain.value = disc ? Math.min(1, gain) : gain;
       uniforms.uMono.value = mono;
-      uniforms.uSteps.value = (disc ? [26, 34, 44] : [18, 22, 26])[clamp(Number.isFinite(tier) ? tier | 0 : 1, 0, 2)];
+      uniforms.uSteps.value = (disc ? [26, 34, 44] : [18, 22, 26])[clamp(Number.isFinite(tier) ? tier | 0 : 1, 0, 2)] * (rPx > 900 ? 0.7 : 1);   // the whole screen of it: fewer
     },
     dispose() { geometry.dispose(); material.dispose(); tex.dispose(); },
   };

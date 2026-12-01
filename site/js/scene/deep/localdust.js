@@ -25,6 +25,8 @@ import { exposureLook, EXPOSURES } from '../exposure.js';
 export const UNDER_MEASURED = { dust: 'same' };
 const PC_KM = 30856775814913.67;
 const SUN_INERTIAL = 'sun-inertial';
+/** How much of the Radcliffe Wave is drawn, chosen (radcliffe.js): the dust steps back for it. */
+export const DUST_LINK = { wave: 0 };
 export const FILES = { json: 'localdust.json', bin: 'localdust.bin' };
 export const SHAPE = {
   in: [300, 1500],        // ly of the camera from the Sun: it fades in over these (a flight out of the neighbourhood)
@@ -179,7 +181,7 @@ export function createLayer(THREE, env = {}) {
       state.on = !!(info.camera && info.visible !== false && !info.before && state.loaded && look.on && info.stage && place(info.stage));
       if (state.on) {
         const ly = info.camera.position.distanceTo(sunAt) * info.stage.unitKm / 9460730472580.8;
-        state.fade = fadeFor(ly);
+        state.fade = fadeFor(ly) * (1 - 0.8 * DUST_LINK.wave);
         state.on = state.fade > 0.005;
       }
       group.visible = state.on;
