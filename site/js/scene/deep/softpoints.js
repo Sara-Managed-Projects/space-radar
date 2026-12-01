@@ -2,7 +2,7 @@
 // objects built from published geometry that are made of light more than of surface: the Vela pulsar wind nebula
 // (scene/deep/vela.js) and the Cat's Eye (scene/deep/catseye.js). Fetched with them; never at boot.
 //
-//   pointsMesh(THREE, set, { name, minPx }) -> { mesh, material, geometry, count }
+//   pointsMesh(THREE, set, { name, minPx, tri }) -> { mesh, material, geometry, count }
 //     set: { pos[3n] (light-years about the object), vel[3n] (the flow's direction, unit), size[n] (ly), beta[n] (the flow's
 //            speed in units of c, 0 = no boost), amp[n], col[3n] (display colour) }
 //   uniforms the caller sets each frame: uShare, uGain, uViewH, uCam (the camera in the points' own frame), uIndex
@@ -69,10 +69,11 @@ export function packPoints(list) {
   return { pos, vel, size, beta, amp, col, count: n };
 }
 
-export function pointsMesh(THREE, set, { name = 'points', minPx = 1.6 } = {}) {
+export function pointsMesh(THREE, set, { name = 'points', minPx = 1.6, tri = false } = {}) {
   const geometry = new THREE.InstancedBufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]), 3));
-  geometry.setIndex([0, 1, 2, 2, 1, 3]);
+  // `tri`: one triangle round the footprint's circle in place of the square's two (half the triangles, the same picture)
+  geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(tri ? [-1.7320508, -1, 0, 1.7320508, -1, 0, 0, 2, 0] : [-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]), 3));
+  geometry.setIndex(tri ? [0, 1, 2] : [0, 1, 2, 2, 1, 3]);
   const look = new Float32Array(set.count * 4);
   for (let i = 0; i < set.count; i++) { look[i * 4] = set.size[i]; look[i * 4 + 1] = set.beta[i]; look[i * 4 + 2] = set.amp[i]; look[i * 4 + 3] = set.soft ? set.soft[i] : 0; }
   geometry.setAttribute('iPos', new THREE.InstancedBufferAttribute(set.pos, 3));

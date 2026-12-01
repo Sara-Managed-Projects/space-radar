@@ -1,5 +1,5 @@
 // scene/deep/radcliffe.js -- the Radcliffe Wave: the long line of star-forming clouds near the Sun that rises and dips through the
-// Milky Way's plane. Fetched when its record is near; never at boot.
+// Milky Way's plane. Fetched when its record is chosen (or is a trip stop's own subject) and dropped when it is let go; never at boot.
 //   createHero(THREE, env) -> what scene/deep/helix.js says a hero answers
 //   wavePoints(data, seed) -> { pos (pc, Galactic), size (pc), col, count }   pure, for tests/test_radcliffe.mjs
 // MEASURED (scripts/build_deep_radcliffe.py, CC0): the places of the clouds, the thin connections and the young clusters, from the
@@ -21,8 +21,8 @@ export const UNDER_MEASURED = { gas: 'same' };
 export const COPY_KEY = 'deepPhotoGalaxies';
 export const PC_LY = 3.261563777;
 export const SHAPE = {
-  strands: 300, along: 170, width: 32,     // gas strands, points in each, how far (pc, one sigma) they lie off the curve
-  cloud: 130, bridge: 60,                  // points a measured cloud and a measured connection
+  strands: 220, along: 120, width: 32,     // gas strands, points in each, how far (pc, one sigma) they lie off the curve
+  cloud: 70, bridge: 30,                   // points a measured cloud and a measured connection
   gas: [0.34, 0.52, 0.74], gasWarm: [0.66, 0.46, 0.50], core: [1.0, 0.66, 0.46], young: [0.80, 0.90, 1.0],
 };
 export const VEIL_FRAG = /* glsl */ `
@@ -37,7 +37,7 @@ void main() {
   gl_FragColor = vec4( c, min( 1.0, 0.7 * max( c.r, c.b ) ) );
 }
 `;
-export const FOCUS_MS = 600, DIM = 0.84;
+export const FOCUS_MS = 600, GO_MS = 300, DIM = 0.84;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
 /** The points, in pc on the Galactic axes about the Sun: the measured places, and the gas between them. Pure. */
@@ -61,7 +61,7 @@ export function wavePoints(data, seed = 2020) {
       const f = i / S.along, on = u + span * f, out = Math.max(0, -on, on - n), p = at(clamp(on, 0, n - 1e-6));
       for (let j = 0; j < 3; j++) { v[j] = v[j] * 0.97 + g() * 0.24; o[j] = o[j] * 0.995 + v[j] * 1.1; }
       const r = w * (1 + 1.6 * rnd() ** 3), end = Math.sin(Math.PI * clamp(f * 0.92 + 0.04, 0, 1));
-      put(p[0] + o[0] + g() * w, p[1] + o[1] + g() * w, p[2] + o[2] + g() * w * 0.8, r * 2.2, c, 0.085 * light * end * (out > 0 ? 0 : 1) * (40 / (r * 2.2 + 18)));
+      put(p[0] + o[0] + g() * w, p[1] + o[1] + g() * w, p[2] + o[2] + g() * w * 0.8, r * 2.6, c, 0.135 * light * end * (out > 0 ? 0 : 1) * (40 / (r * 2.6 + 18)));
     }
   }
   const knot = (P, m, w, c, a) => {
@@ -74,8 +74,8 @@ export function wavePoints(data, seed = 2020) {
       }
     }
   };
-  knot(data.clouds, S.cloud, 15, S.core, 0.036);
-  knot(data.bridges, S.bridge, 15, S.gasWarm, 0.06);
+  knot(data.clouds, S.cloud, 15, S.core, 0.062);
+  knot(data.bridges, S.bridge, 15, S.gasWarm, 0.11);
   for (const p of data.clusters) put(p[0], p[1], p[2], 9, S.young, 0.7);
   return { pos, size, col, count: k };
 }
@@ -86,7 +86,7 @@ export function createHero(THREE, env = {}) {
   const sky = new THREE.Group(); sky.name = `${group.name}-sky`; sky.matrixAutoUpdate = false; group.add(sky);
   if (record) (record.meta = record.meta || {}).heroCopy = COPY_KEY;
   let pts = null, gone = false, level = 0, share = 0, basisFor = null, failed = null;
-  const veil = new THREE.Mesh(new THREE.SphereGeometry(90000, 24, 16), new THREE.MeshBasicMaterial({ color: 0x0b0e14, side: THREE.BackSide, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false, fog: false }));
+  const veil = new THREE.Mesh(new THREE.SphereGeometry(90000, 8, 6), new THREE.MeshBasicMaterial({ color: 0x0b0e14, side: THREE.BackSide, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false, fog: false }));
   veil.name = 'deep-hero-radcliffe-wave-veil-shells'; veil.frustumCulled = false; veil.renderOrder = 98; veil.visible = false;
   let focus = 0;
   const names = () => (typeof document !== 'undefined' && document.getElementById ? document.getElementById('labels') : null);
@@ -109,7 +109,7 @@ export function createHero(THREE, env = {}) {
       for (let j = 0; j < 3; j++) set.pos[i * 3 + j] = e[0] * axes[j][0] + e[1] * axes[j][1] + e[2] * axes[j][2];
       set.size[i] *= PC_LY;
     }
-    pts = pointsMesh(THREE, set, { name: 'radcliffe-wave', minPx: 1.5 });
+    pts = pointsMesh(THREE, set, { name: 'radcliffe-wave', minPx: 1.5, tri: true });
     // Drawn after the stars, and taking a little of their light where the gas is thick (as its dust does), or a hundred
     // thousand points of light stand over it: our choice, as much for the stars in front as for those behind.
     const m = pts.material;
@@ -128,11 +128,12 @@ export function createHero(THREE, env = {}) {
       if (basisFor !== stage.worldId && typeof stage.toSceneInto === 'function') { basisFor = stage.worldId; placeSky(THREE, sky, record, stage); }
       if (!pts) return;
       const u = pts.material.uniforms, look = lookFor(Number.isFinite(info.gain) ? info.gain : 1), r = info.renderer;
-      // As the local dust: the eye would see none of it. Softer until it is the one chosen.
-      const chosen = !env.selectedId || env.selectedId() === profile.record;
-      const to = chosen && look.on ? share : 0, step = info.reduced || info.frozen ? 1 : (info.dtMs || 16) / FOCUS_MS;
-      setFocus(clamp(to, focus - step, focus + step));
-      u.uShare.value = look.on ? share * (0.5 + 0.5 * focus) : 0;
+      // As the local dust: the eye would see none of it. It is here only while it is the one chosen (heroes.js `span`).
+      const chosen = !env.selectedId || env.selectedId() === profile.record || (!!env.subjectId && env.subjectId() === profile.record);
+      const to = chosen && look.on ? 1 : 0, step = clamp(info.dtMs || 16, 1, 60);
+      // in over FOCUS_MS from the moment it is here, out within the coordinator's own fade (scene/deep/lodsize.js FADE_MS)
+      setFocus(info.reduced || info.frozen ? to : clamp(to, focus - step / GO_MS, focus + step / FOCUS_MS));
+      u.uShare.value = look.on ? share * focus : 0;
       u.uGain.value = look.gain;
       u.uViewH.value = (r && r.domElement && r.domElement.height) || (globalThis.innerHeight || 800);
       u.uMono.value = info.measured || info.look === 'measured' ? 1 : 0;

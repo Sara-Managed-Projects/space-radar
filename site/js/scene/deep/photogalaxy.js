@@ -52,7 +52,7 @@ export function createHero(THREE, env = {}) {
     if (gone) return;
     const set = setOf(readPoints(buffer), profile.frame.distance_ly / profile.frame.units_ly);
     if (look.soft) set.soft = softOf(set, look.volume);
-    pts = pointsMesh(THREE, set, { name: id, minPx: 1.5 });
+    pts = pointsMesh(THREE, set, { name: id, minPx: 1.5, tri: !!look.volume });
     sky.add(pts.mesh);
   };
   if (env.points) build(env.points);
