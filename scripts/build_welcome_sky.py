@@ -12,6 +12,18 @@ TRIPS = [('roof-to-the-edge', 'saturn', 'From your roof to the edge'), ('into-th
 CRED = '<li>The Eskimo: NASA, ESA, Andrew Fruchter (STScI) and the ERO team. M82: NASA, ESA and The Hubble Heritage Team (STScI/AURA); its wind also NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester), image processing A. Pagan (STScI) (CC BY 4.0). The Cartwheel: NASA, ESA, CSA, STScI. Stars removed, depth modelled by Space Radar</li>'
 
 
+# THE ONE SWITCH of this page's plans: False while nothing can be bought. True takes the note away.
+PLANS_ON_SALE = False
+NOT_YET = '<p class="plans__note"><b>Plans are not on sale yet.</b> Want Pro or Ultra? Write to <a href="mailto:support@spaceradar.ai">support@spaceradar.ai</a> and we will help you get set up.</p>'
+
+
+def plans(html, on_sale=None):
+    """The shared plans part with this page's own note in place of the one it carries, or with none when plans are on sale."""
+    out, n = re.subn(r'<p class="plans__note">.*?</p>\n?', '' if (PLANS_ON_SALE if on_sale is None else on_sale) else NOT_YET + '\n', html, flags=re.S)
+    if n > 1: sys.exit('more than one note in the plans part')
+    return out
+
+
 def film(src, out):
     from PIL import Image
     for leg, n in LEGS.items():
@@ -42,7 +54,7 @@ def page(sats):
         s = lambda e: ', '.join(f'{base}/{name}-{w}.{e} {w}w' for w in ws)
         return f'<source type="image/avif" srcset="{s("avif")}" sizes="{sizes}"><img class="full" src="{base}/{name}-{ws[min(1, len(ws) - 1)]}.webp" srcset="{s("webp")}" sizes="{sizes}" alt="{alt}" width="1920" height="1080" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async">'
     s = open(f'{T}/sky.html', encoding='utf-8').read()
-    for k, v in {'plans': part('plans'), 'foot': part('foot')}.items(): s = s.replace(f'<!--{k}-->', v)
+    for k, v in {'plans': plans(part('plans')), 'foot': part('foot')}.items(): s = s.replace(f'<!--{k}-->', v)
     slots = {'credits': part('credits'), 'base': B, 'sats': str(sats), 'first': pic('first', ALT['earth'], base=B, files=own['files'], eager=True), 'station': pic('station', 'The Tiangong space station over the Earth'), 'rover': pic('rover', 'A rover on Mars, on ground drawn from elevation and pictures taken there'), 'blue': pic('blue'), 'last': pic('saturn', 'Saturn and its rings'), 'plansky': pic('plansky'), 'ask': f'<img class="full" src="{B}/cartwheel/l006.webp" alt="{ALT["cartwheel"]}" width="1920" height="1080" loading="lazy" decoding="async">',
              'trips': ''.join(f'<li><a href="/t/{t}.html"><picture>{pic(p, sizes="24vw")}</picture><b>{w}</b></a></li>' for t, p, w in TRIPS),
              **{f'still-{l}': f'<img class="still" src="{B}/{l}/l{(0 if l == "earth" else n // 2):03d}.webp" alt="{ALT[l]}" loading="lazy" width="1920" height="1080">' for l, n in LEGS.items()}}

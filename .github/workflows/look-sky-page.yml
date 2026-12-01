@@ -37,10 +37,24 @@ jobs:
           (cd site && nohup python3 -m http.server 8177 --bind 127.0.0.1 >/dev/null 2>&1 &); sleep 2
           npm i --no-save --silent playwright@1.49.1; npx playwright install --with-deps chromium >/dev/null 2>&1; node landing/shots.mjs
       - if: always()
+        name: Contrast
+        run: |
+          python3 - <<'P'
+          import glob,sys
+          from PIL import Image
+          L=lambda c:(lambda v:v/12.92 if v<=.03928 else ((v+.055)/1.055)**2.4)(c/255)
+          lum=lambda p:.2126*L(p[0])+.7152*L(p[1])+.0722*L(p[2])
+          T=lum((232,236,242)); bad=0; out=open('out/contrast.txt','w')
+          for f in sorted(glob.glob('out/contrast/*.png')):
+              need=float(f[:-4].split('-')[-1]); im=Image.open(f).convert('RGB'); im.thumbnail((400,400)); v=sorted(map(lum,im.getdata())); w=v[min(len(v)-1,int(len(v)*.99))]; r=(T+.05)/(w+.05); ok=r>=need; bad+=not ok
+              out.write(f"{'ok ' if ok else 'LOW'} {r:.2f} need {need} {f[13:]}\n")
+          out.close(); print(open('out/contrast.txt').read()); sys.exit(bad>0)
+          P
+      - if: always()
         run: |
           sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq imagemagick ffmpeg >/dev/null; cd out
           for v in 1440 1920 390 320 rtl 390rtl still 390still; do case $v in 390*|320) G=8x; W=300x;; *) G=4x; W=560x;; esac; montage $v-*.jpg -tile $G -geometry $W+5+5 -background '#222' -quality 82 sheet-$v.jpg; done
-          for v in 1440 390; do ffmpeg -loglevel error -y -sseof -13 -i video-$v/*.webm -c:v libx264 -crf 24 -pix_fmt yuv420p scroll-$v.mp4; done; rm -rf video-*; ls sheet* *.mp4
+          for v in 1440 390; do ffmpeg -loglevel error -y -i video-$v/*.webm -vf setpts=PTS -c:v libx264 -crf 26 -pix_fmt yuv420p scroll-$v.mp4; ffmpeg -loglevel error -y -ss 16 -i scroll-$v.mp4 -vf 'fps=1,scale=-2:300' frame-$v-%03d.jpg; montage frame-$v-*.jpg -tile 8x -geometry +4+4 -background '#222' frames-$v.jpg; rm frame-$v-*.jpg; done; rm -rf video-* contrast; ls sheet* *.mp4
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: page, path: "out\n!out/media", retention-days: 7 }
