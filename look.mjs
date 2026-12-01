@@ -11,7 +11,7 @@ for (const [w, h] of [[1440, 900], [390, 844], [320, 640]]) {
   await shot('00-open'); { const o = await p.evaluate(() => { const r = document.getElementById('sound').getBoundingClientRect(); return [r.right, r.height, innerWidth]; }); log(`${w} sound button right ${o[0]} of ${o[2]}, ${o[1]} tall`); }
   for (let s = 0; s <= 8; s++) { await p.evaluate((x) => window.srLongLight.go(x), s); if (s === 8) await p.waitForFunction(() => window.srLongLight.sky(), null, { timeout: 60000 }).catch(() => log(w + ' no sky')); await shot(`${s + 1}0`); if (w !== 320 && s < 8) { await p.evaluate((x) => window.srLongLight.go(x + 0.5), s); await shot(`${s + 1}5`); } }
   if (w === 390) { await p.evaluate(() => document.querySelectorAll('.ll-know')[3].scrollIntoView()); await shot('95-know'); }
-  if (w === 1440) for (let i = 0; i < 4; i++) { await p.evaluate(() => window.srLongLight.go(6)); await shot('zz-again' + i); await p.evaluate(() => window.srLongLight.go(2)); await p.waitForTimeout(300); }
+  if (false) for (let i = 0; i < 4; i++) { await p.evaluate(() => window.srLongLight.go(6)); await shot('zz-again' + i); await p.evaluate(() => window.srLongLight.go(2)); await p.waitForTimeout(300); }
   await p.close();
 }
 const r = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); await r.goto('http://127.0.0.1:8177/long-light/'); await r.waitForTimeout(3000); await r.evaluate(() => window.srLongLight.go(2.6)); await r.waitForTimeout(1500); log('reduced motion at 2.6 draws ' + await r.evaluate(() => window.srLongLight.at()));
