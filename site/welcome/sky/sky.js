@@ -1,7 +1,7 @@
 // welcome/sky/sky.js -- "The whole sky, live" (internal #663): five filmed legs the scroll turns, and an orbit to throw. Words, header and the live count are ../welcome.js.
 import { clamp, readShare, filmAllowed, loadOrder, ease } from '../welcome.js';
 /** Where a leg sits in the film: name, frames, and, for a tall screen, how many picture widths fill the screen's and which point of the picture is in its middle. */
-export const LEGS = [{ id: 'earth', n: 36, tall: 2, cx: 0.72 }, { id: 'saturn', n: 36, tall: 1.28, cx: 0.5 }, { id: 'eskimo', n: 36, tall: 2, cx: 0.5 }, { id: 'm82', n: 48, tall: 1.5, cx: 0.5 }, { id: 'cartwheel', n: 36, tall: 2.1, cx: 0.5 }];
+export const LEGS = [{ id: 'earth', n: 36, tall: 1.75, cx: 0.72, cy: 0.625, soft: 0.2 }, { id: 'saturn', n: 36, tall: 1.28, cx: 0.5 }, { id: 'eskimo', n: 36, tall: 2, cx: 0.5 }, { id: 'm82', n: 48, tall: 2, cx: 0.5 }, { id: 'cartwheel', n: 36, tall: 2.1, cx: 0.5 }];
 export const TOTAL = LEGS.reduce((s, l) => s + l.n, 0);
 /** The share of a leg that is spent fading on black, at each end. */
 export const FADE = 0.09;
@@ -12,7 +12,7 @@ export const startOf = (k) => LEGS.slice(0, k).reduce((s, l) => s + l.n, 0) / TO
 /** The frame of a leg at its share, with its fraction: the fades hold its ends still. */
 export const frameOf = (leg, u) => clamp((u - FADE / 2) / (1 - FADE), 0, 1) * (leg.n - 1);
 /** The picture's place on a screen: a wide screen is covered, a tall one gets the whole object on black. */
-export function place(leg, W, H, w, h) { const tall = W / H < 1.2, k = tall ? (W / w) * leg.tall : Math.max(W / w, H / h); return { x: tall ? W / 2 - leg.cx * w * k : (W - w * k) / 2, y: (tall ? H * 0.43 : H / 2) - (h * k) / 2, w: w * k, h: h * k }; }
+export function place(leg, W, H, w, h) { const tall = W / H < 1.2, k = tall ? (W / w) * leg.tall : Math.max(W / w, H / h); return { x: tall ? W / 2 - leg.cx * w * k : (W - w * k) / 2, y: (tall ? H * (leg.cy || 0.43) : H / 2) - (h * k) / 2, w: w * k, h: h * k, tall }; }
 /** A thrown planet, one step of a leapfrog: the star is at 0, 0 and its pull is 1. */
 export function step(b, dt) { const pull = (x, y) => { const d = Math.hypot(x, y) ** 3; return [-x / d, -y / d]; }; let [ax, ay] = pull(b.x, b.y); const vx = b.vx + ax * dt / 2, vy = b.vy + ay * dt / 2, x = b.x + vx * dt, y = b.y + vy * dt; [ax, ay] = pull(x, y); return { x, y, vx: vx + ax * dt / 2, vy: vy + ay * dt / 2 }; }
 export const energy = (b) => (b.vx ** 2 + b.vy ** 2) / 2 - 1 / Math.hypot(b.x, b.y);
@@ -21,9 +21,9 @@ function legs(sec, reduced) {
   const cv = sec.querySelector('canvas'), x = cv.getContext('2d'), small = innerWidth < 700, dir = sec.dataset.dir, says = [...sec.querySelectorAll('.say')], cue = sec.querySelector('.cue');
   const pics = LEGS.map((l) => new Array(l.n)); let at = 0, want = 0, raf = 0, last = '', opening = 0;
   const near = (k, i) => { const a = pics[k]; for (let d = 0; d < a.length; d++) { if (a[i - d]) return i - d; if (a[i + d]) return i + d; } return -1; };
-  const paint = () => { const { k, u, light } = legAt(at), f = frameOf(LEGS[k], u), i = Math.floor(f), got = near(k, i), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr), next = got === i && pics[k][i + 1] ? f - i : 0, key = `${k} ${got} ${next.toFixed(2)} ${light.toFixed(2)} ${W} ${H}`; if (got < 0 || key === last) return; last = key; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } x.globalAlpha = 1; x.fillStyle = 'black'; x.fillRect(0, 0, W, H); const put = (im, al) => { const r = place(LEGS[k], W, H, im.width, im.height); x.globalAlpha = al; x.drawImage(im, r.x, r.y, r.w, r.h); }; put(pics[k][got], light); if (next > 0.01) put(pics[k][got + 1], light * next); cv.dataset.on = `${LEGS[k].id} ${got}`; };
+  const paint = () => { const { k, u, light } = legAt(at), f = frameOf(LEGS[k], u), i = Math.floor(f), got = near(k, i), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr), next = got === i && pics[k][i + 1] ? f - i : 0, key = `${k} ${got} ${next.toFixed(2)} ${light.toFixed(2)} ${W} ${H}`; if (got < 0 || key === last) return; last = key; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } x.globalAlpha = 1; x.fillStyle = 'black'; x.fillRect(0, 0, W, H); const put = (im, al) => { const r = place(LEGS[k], W, H, im.width, im.height); x.globalAlpha = al; x.drawImage(im, r.x, r.y, r.w, r.h); }; put(pics[k][got], light); if (next > 0.01) put(pics[k][got + 1], light * next); const r0 = place(LEGS[k], W, H, pics[k][got].width, pics[k][got].height), soft = LEGS[k].soft; if (soft && r0.tall) { x.globalAlpha = 1; for (const [from, to] of [[r0.y - 1, r0.y + r0.h * soft], [r0.y + r0.h + 1, r0.y + r0.h * (1 - soft)]]) { const g = x.createLinearGradient(0, from, 0, to); g.addColorStop(0, 'black'); g.addColorStop(1, 'transparent'); x.fillStyle = g; x.fillRect(0, Math.min(from, to), W, Math.abs(to - from)); } } cv.dataset.on = `${LEGS[k].id} ${got}`; };
   const share = () => { const r = sec.getBoundingClientRect(); return readShare(r.top, r.height, innerHeight); };
-  const words = () => { const p = share(), { k, u } = legAt(p); says.forEach((el, i) => el.classList.toggle('in', i === k && (u > FADE || !k) && (u < 1 - FADE || k === LEGS.length - 1))); if (cue) cue.classList.toggle('gone', p > 0.004); };
+  const words = () => { const p = share(), { k, u } = legAt(p); says.forEach((el, i) => el.classList.toggle('in', i === k && (u > FADE || !k) && (u < 1 - FADE || k === LEGS.length - 1))); if (cue) cue.classList.toggle('gone', p > 0.004); document.body.classList.toggle('infilm', sec.getBoundingClientRect().bottom > innerHeight * 0.98); };
   const tick = () => { raf = 0; at += (want - at) * 0.12; if (Math.abs(want - at) < 0.0002) at = want; paint(); if (at !== want) raf = requestAnimationFrame(tick); };
   const LEAD = 0.04, moved = () => { words(); const p = share(); if (p <= 0.0005 && opening) return; opening = 0; want = LEAD + p * (1 - LEAD); if (!raf) raf = requestAnimationFrame(tick); };
   const get = (k, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${dir}/${LEGS[k].id}/${small ? 's' : 'l'}${String(i).padStart(3, '0')}.webp`; return im.decode().then(() => { pics[k][i] = im; }).catch(() => {}); };
@@ -48,7 +48,7 @@ function lab(box, reduced) {
   const stop = () => { run = false; b = { x: 1, y: 0, vx: 0, vy: 1 }; trail = []; };
   const go = () => { if (reduced) { trail = path(b, 900); draw(); return; } run = true; if (!raf) raf = requestAnimationFrame(tick); };
   const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) * dpr - W / 2) / S, y: (H / 2 - (e.clientY - r.top) * dpr) / S }; };
-  cv.addEventListener('pointerdown', (e) => { const p = pos(e); if (Math.hypot(p.x - b.x, p.y - b.y) > 0.5) return; run = false; trail = []; b = { x: 1, y: 0, vx: 0, vy: 0 }; drag = p; cv.setPointerCapture(e.pointerId); cv.classList.add('held'); draw(); });
+  cv.addEventListener('pointerdown', (e) => { const p = pos(e); if (Math.hypot(p.x - b.x, p.y - b.y) > 0.5 && Math.hypot(p.x - 1, p.y) > 0.5) return; run = false; trail = []; b = { x: 1, y: 0, vx: 0, vy: 0 }; drag = p; cv.setPointerCapture(e.pointerId); cv.classList.add('held'); draw(); });
   cv.addEventListener('pointermove', (e) => { if (!drag) return; const p = pos(e); b.vx = clamp((p.x - b.x) * 2, -2, 2); b.vy = clamp((p.y - b.y) * 2, -2, 2); draw(); });
   const up = () => { if (!drag) return; drag = null; cv.classList.remove('held'); if (Math.hypot(b.vx, b.vy) < 0.05) b = { x: 1, y: 0, vx: 0, vy: 1 }; go(); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
@@ -56,4 +56,6 @@ function lab(box, reduced) {
   new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && run && !raf) raf = requestAnimationFrame(tick); }, { threshold: 0.2 }).observe(cv); addEventListener('resize', size); size();
 }
 export function start() { const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; document.querySelectorAll('[data-legs]').forEach((s) => legs(s, reduced)); document.querySelectorAll('[data-orbit]').forEach((s) => lab(s, reduced)); }
-if (typeof document !== 'undefined') start();
+// the platform (accounts, the guide's character, the cookie notice) comes as on every other page, by its own guarded door, after the first paint
+const platform = () => import('../../js/platform-boot.js').catch((e) => console.warn('the platform bridge did not load', e.message));
+if (typeof document !== 'undefined') { start(); const later = () => ('requestIdleCallback' in window ? requestIdleCallback(platform, { timeout: 3000 }) : setTimeout(platform, 600)); if (document.readyState === 'complete') later(); else addEventListener('load', later); }

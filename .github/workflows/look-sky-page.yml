@@ -20,7 +20,7 @@ jobs:
       - name: Tests
         run: |
           set -euo pipefail
-          { node tests/test_landing_sky.mjs; node tests/test_landing_pages.mjs; python3 tests/test_welcome_media.py; } 2>&1 | tee out/tests.txt
+          { node tests/test_landing_sky.mjs; node tests/test_landing_pages.mjs; python3 tests/test_welcome_media.py; node tests/test_edge_cache.mjs; node tests/test_tokens.mjs; node tests/test_controls.mjs; node tests/test_a11y_static.mjs; node tests/test_touch_targets.mjs; bash -n scripts/deploy.sh; } 2>&1 | tee out/tests.txt
       - name: Pictures
         run: |
           set -euo pipefail

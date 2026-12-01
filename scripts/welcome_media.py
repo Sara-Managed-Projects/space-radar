@@ -71,16 +71,16 @@ def missing(files, have):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('what', choices=['manifest', 'upload', 'check']); ap.add_argument('folder', nargs='?')
-    ap.add_argument('--bucket'); ap.add_argument('--region', default='eu-north-1'); ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--bucket'); ap.add_argument('--region', default='eu-north-1'); ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--list', default=None, help='another page\'s list (site/welcome/sky/media.json)')
     a = ap.parse_args(argv)
     if a.what != 'check' and not a.folder: ap.error('a folder is needed')
     if a.what != 'manifest' and not a.bucket: ap.error('--bucket is needed')
     if a.what == 'manifest':
         files = scan(a.folder); bad = faults(files)
         if bad: sys.exit('; '.join(bad))
-        with open(LIST, 'w', encoding='utf-8') as f: f.write(json.dumps({'key': key_of(files), 'files': files}, indent=1, sort_keys=True) + '\n')
+        with open(a.list or LIST, 'w', encoding='utf-8') as f: f.write(json.dumps({'key': key_of(files), 'files': files}, indent=1, sort_keys=True) + '\n')
         print(key_of(files), len(files), 'files', sum(v['bytes'] for v in files.values()), 'bytes, phone', phone_bytes(files)); return
-    doc = read_list()
+    doc = read_list(a.list) if a.list else read_list()
     if a.what == 'check':
         have = stored(a.bucket, doc['key'], a.region); gone = None if have is None else missing(doc['files'], have)
         if have is None: sys.exit('welcome-media: the bucket could not be listed')
