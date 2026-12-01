@@ -290,6 +290,8 @@ def messier_table(hand: dict) -> dict:
 
 
 def write(doc: dict, check: bool) -> int:
+    # an empty model field says nothing a missing one does not, and 12 kB of them came with every first visit
+    doc = {**doc, "objects": [{k: v for k, v in o.items() if v is not None or k not in ("parent", "distance", "orientation", "morphology")} for o in doc["objects"]]}
     text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
     if check:
         same = OUT.exists() and OUT.read_text(encoding="utf-8") == text
