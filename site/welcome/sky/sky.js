@@ -53,9 +53,11 @@ function lab(box, reduced) {
   const stop = () => { run = false; b = { x: 1, y: 0, vx: 0, vy: 1 }; trail = []; };
   const go = () => { if (reduced) { trail = path(b, 900); draw(); return; } run = true; if (!raf) raf = requestAnimationFrame(tick); };
   const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) * dpr - W / 2) / S, y: (H / 2 - (e.clientY - r.top) * dpr) / S }; };
-  cv.addEventListener('pointerdown', (e) => { const p = pos(e); if (Math.hypot(p.x - b.x, p.y - b.y) > 0.5 && Math.hypot(p.x - 1, p.y) > 0.5) return; run = false; trail = []; b = { x: 1, y: 0, vx: 0, vy: 0 }; drag = p; cv.setPointerCapture(e.pointerId); cv.classList.add('held'); draw(); });
+  cv.addEventListener('pointerdown', (e) => { const p = pos(e); if (Math.hypot(p.x - b.x, p.y - b.y) > 0.5 && Math.hypot(p.x - 1, p.y) > 0.5) return; run = false; trail = []; b = { x: 1, y: 0, vx: 0, vy: 0 }; drag = p; cv.dataset.throws = Number(cv.dataset.throws || 0); cv.setPointerCapture(e.pointerId); cv.classList.add('held'); draw(); });
   cv.addEventListener('pointermove', (e) => { if (!drag) return; const p = pos(e); b.vx = clamp((p.x - b.x) * 2, -2, 2); b.vy = clamp((p.y - b.y) * 2, -2, 2); draw(); });
-  const up = () => { if (!drag) return; drag = null; cv.classList.remove('held'); if (Math.hypot(b.vx, b.vy) < 0.05) b = { x: 1, y: 0, vx: 0, vy: 1 }; go(); };
+  // a finger on the planet throws it, whichever way it moves; anywhere else it scrolls the page
+  cv.addEventListener('touchstart', (e) => { const p = pos(e.touches[0]); if (e.touches.length === 1 && (Math.hypot(p.x - b.x, p.y - b.y) <= 0.5 || Math.hypot(p.x - 1, p.y) <= 0.5)) e.preventDefault(); }, { passive: false });
+  const up = () => { if (!drag) return; drag = null; cv.classList.remove('held'); if (Math.hypot(b.vx, b.vy) < 0.05) b = { x: 1, y: 0, vx: 0, vy: 1 }; cv.dataset.throws = Number(cv.dataset.throws || 0) + 1; go(); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   box.querySelectorAll('[data-throw]').forEach((el) => el.addEventListener('click', () => { run = false; trail = []; b = { x: 1, y: 0, vx: 0, vy: Number(el.dataset.throw) }; go(); }));
   new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && run && !raf) raf = requestAnimationFrame(tick); }, { threshold: 0.2 }).observe(cv); addEventListener('resize', size); size();
