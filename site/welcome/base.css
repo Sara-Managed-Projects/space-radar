@@ -42,3 +42,4 @@ body.w{margin:0;background:black;color:var(--tx);font-family:var(--sans);overflo
 @media(max-width:620px){.tiers{grid-template-columns:1fr}.top{gap:4px 18px;padding-block:2px}.top .wide{display:none}}
 @media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
 .cred{flex-basis:100%;max-width:92ch;line-height:1.6}.cred summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.cred li{padding-block:6px}.foot .cred a{display:inline;min-height:0}
+@media(min-width:1800px){.tier,.plans__note,.fine,.foot,.more{font-size:clamp(1.06rem,1vw,1.6rem)}.tier h3{font-size:1.2em}.top{font-size:clamp(.94rem,.9vw,1.4rem)}.go{font-size:clamp(1.06rem,.95vw,1.5rem);min-height:clamp(56px,2.8vw,76px)}}
