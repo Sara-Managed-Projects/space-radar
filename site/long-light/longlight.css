@@ -1,18 +1,30 @@
-.ll{background:var(--bg2);min-height:100vh}
-.ll-sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.ll>header,.ll>main{position:relative;z-index:1}
-.ll-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px var(--g)}
+.ll{background:var(--bg2);color:var(--tx);overflow-x:clip}
+.ll-sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;background:var(--bg2)}
+.ll-stars{background:none;pointer-events:none}
+.ll>header,.ll>main,.ll>nav{position:relative;z-index:1}
+.ll>.ll-top{position:fixed;inset:0 0 auto;z-index:3;display:flex;gap:16px;align-items:center;padding:8px var(--g);background:#05070ab3}
 .ll-top a{color:var(--tx);text-decoration:none;font:600 1rem/44px var(--head)}
-.ll-clock{margin:0;font:400 .93rem/1.4 var(--mono);color:var(--tx);font-variant-numeric:tabular-nums}
-.ll main{max-width:44rem;margin:0 auto;padding:0 var(--g) 96px}
-.ll-open{min-height:70vh;display:grid;align-content:center;gap:16px}
-.ll-open h1{margin:0;font:600 clamp(3rem,10vw,6.5rem)/1 var(--head);text-wrap:balance}
-.ll-open p{margin:0;max-width:36ch;font-size:1.25rem;line-height:1.5}
-.ll-note{color:var(--tx);font-size:.93rem!important;line-height:1.5}
-.ll-stops{list-style:none;margin:0;padding:0;display:grid;gap:40vh}
-.ll-stops li{padding:24px;border-radius:20px;background:#05070ac7;box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:12px}
-.ll-stops p{margin:0;line-height:1.55}.ll-stops h2{margin:0;font:600 clamp(1.8rem,5vw,2.6rem)/1.1 var(--head)}
-.ll-when{font:400 .93rem/1.4 var(--mono);color:var(--dim)}
-.ll-how b{display:block;font-size:.86rem;color:var(--atm);font-weight:600}
-.ll-src{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.93rem}.ll-src a{min-height:24px}
-@media(prefers-reduced-motion:reduce){.ll-stops{gap:24px}}
+.ll-clock{margin:0 0 0 auto;font:400 .93rem/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.ll-open,.ll-say,.ll-know{display:grid;min-height:100svh;padding:88px var(--g) 64px;box-sizing:border-box}
+.ll-open{align-content:center}.ll-open>div,.ll-say,.ll-know>div{min-width:0}
+.ll-open>div{max-width:46rem;padding:32px;border-radius:24px;background:#05070aa6}
+.ll h1,.ll-say h2{margin:0;font:600 clamp(3.1rem,12vw,10rem)/.92 var(--head);letter-spacing:-.025em;text-wrap:balance}
+.ll-open p{margin:24px 0 0;max-width:36ch;font-size:1.35rem;line-height:1.45}.ll-open .ll-note{font-size:1rem;max-width:52ch}
+.ll-stops{list-style:none;margin:0;padding:0}
+.ll-say{align-content:end;justify-items:start;gap:8px;min-height:170svh}
+.ll-say>*{background:#05070ab8;padding:4px 16px;border-radius:12px;box-decoration-break:clone;max-width:100%;box-sizing:border-box}
+.ll-say h2{padding:8px 20px 16px;border-radius:20px}.ll-say h2:focus{outline:none}
+.ll-when{margin:0;font:400 1.05rem/1.6 var(--mono)}
+.ll-big{margin:0;font:600 clamp(1.35rem,3.4vw,2.6rem)/1.2 var(--head);max-width:26ch;text-wrap:balance}
+.ll-know{align-content:center;justify-items:end}
+.ll-know>div{max-width:32rem;padding:28px;border-radius:20px;background:#05070ae0;display:grid;gap:14px}
+.ll-know p{margin:0;line-height:1.55;font-size:1.1rem}.ll-how b{display:block;color:var(--atm);font-size:.93rem}
+.ll-know .ll-kind{font:400 .93rem/1.5 var(--mono)}.ll-src{display:flex;flex-wrap:wrap;gap:4px 16px}.ll-know .ll-src{font-size:.95rem}.ll-src a{min-height:24px}
+.ll>.ll-rail{position:fixed;inset:72px 12px 24px auto;z-index:2;display:none;flex-direction:column;justify-content:space-evenly;width:44px}
+.ll-rail a{display:grid;place-items:center;min-height:24px;flex:1;max-height:56px}.ll-rail a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dim);box-shadow:0 0 0 4px #05070a80}
+.ll-rail a[aria-current]::before{width:8px;height:28px;border-radius:8px;background:var(--tx)}
+.ll-rail span{position:absolute;inset-inline-end:48px;padding:4px 12px;border-radius:8px;background:#05070ae0;white-space:nowrap;opacity:0;pointer-events:none;color:var(--tx);font-size:.93rem}.ll-rail a:is(:hover,:focus-visible) span{opacity:1}
+@media(min-width:900px){.ll>.ll-rail{display:flex}.ll-open,.ll-say,.ll-know{padding-inline:max(var(--g),6vw) max(80px,6vw)}}
+.ll main>.ll-note{position:relative;background:#05070ae0;margin:0;padding:24px var(--g)}
+.ll-flat .ll-sky{background:linear-gradient(var(--panel2),var(--bg2))}
+@media(prefers-reduced-motion:reduce){.ll-say{min-height:100svh}}
