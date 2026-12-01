@@ -1,0 +1,16 @@
+// The two landing pages (internal #663): the film's sums, the light path, true prices, no invented words.
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { frameAt, readShare, filmAllowed, beatAt, loadOrder, liveCount, clockAt, frameFor, ease } from '../site/welcome/welcome.js';
+assert.deepEqual([0, 0.5, 1, 2, -1].map((p) => frameAt(p, 11)), [0, 5, 10, 10, 0]);
+assert.equal(readShare(0, 1000, 500), 0); assert.equal(readShare(-250, 1000, 500), 0.5); assert.equal(readShare(-900, 1000, 500), 1); assert.equal(readShare(0, 400, 500), 0);
+assert.equal(filmAllowed({}, true), false); assert.equal(filmAllowed({}, false), true); assert.equal(filmAllowed({ connection: { saveData: true } }, false), false); for (const t of ['2g', 'slow-2g', '3g']) assert.equal(filmAllowed({ connection: { effectiveType: t } }, false), false, t); assert.equal(filmAllowed({ connection: { effectiveType: '4g' } }, false), true);
+assert.equal(beatAt([{ from: 0, to: 0.2 }, { from: 0.3, to: 0.5 }], 0.25), -1); assert.equal(beatAt([{ from: 0, to: 0.2 }, { from: 0.3, to: 0.5 }], 0.4), 1);
+assert.equal(clockAt('17:55', 865, 0, 72), '17:55'); assert.equal(clockAt('17:55', 865, 71, 72), '08:20'); assert.equal(clockAt('17:55', 865, 17, 72), '21:22');
+assert.equal(frameFor(0, 72, 5), 5); assert.equal(frameFor(1, 72, 5), 71); assert.equal(ease(0, 5200), 0); assert.equal(ease(5200, 5200), 1); assert.equal(ease(9999, 5200), 1); assert.equal(ease(2600, 5200), 0.5); assert.equal(clockAt('21:05', 605, 0.5, 72), '21:09');
+const o = loadOrder(50); assert.equal(o.length, 50); assert.equal(new Set(o).size, 50); assert.deepEqual(o.slice(0, 2), [0, 49]);
+assert.equal(await liveCount(async () => ({ ok: false })), null); assert.equal((await liveCount(async () => ({ ok: true, json: async () => ({ snapshots: { 'celestrak-active': { items: 5, fetched_at: '2026-12-01T00:00:00Z' } } }) }))).items, 5); assert.equal(await liveCount(async () => ({ ok: true, json: async () => ({ snapshots: {} }) })), null);
+const listed = existsSync(new URL('../site/welcome/media.json', import.meta.url)) ? JSON.parse(readFileSync(new URL('../site/welcome/media.json', import.meta.url), 'utf8')) : null;
+for (const d of ['sky', 'night']) { const f = new URL(`../site/welcome/${d}/index.html`, import.meta.url); if (!existsSync(f)) continue; assert.ok(listed, 'a built page has its list of media'); const h = readFileSync(f, 'utf8'); for (const m of h.matchAll(/\/welcome-media\/(\w+)\/([\w./-]+\.(?:avif|webp))/g)) { assert.equal(m[1], listed.key); assert.ok(listed.files[m[2]], `${d}: ${m[2]} is in the list`); } assert.ok(!/<!--[\w-]+-->|\.\.\/media/.test(h), `${d}: no slot is empty`); }
+for (const d of ['sky', 'night']) { const f = new URL(`../site/welcome/${d}/index.html`, import.meta.url); if (!existsSync(f)) continue; const h = readFileSync(f, 'utf8'); for (const w of ['noindex', '$0', '$3', '$24', '$8', '$64', '$9', 'support@spaceradar.ai', 'Payments are not working', 'Planned', 'no account', 'Picture credits', 'Solar System Scope', 'CC BY 4.0', 'HiRISE', 'eso0907a', 'NOIRLab', 'Scientific Visualization Studio', ...(d === 'night' ? ['Johan Meuris', 'Free Art License'] : [])]) assert.ok(h.includes(w), `${d}: ${w}`); assert.ok(!/testimonial|trusted by|award-winning|\d+ (reviews|users)/i.test(h)); }
+console.log('welcome: ok');
