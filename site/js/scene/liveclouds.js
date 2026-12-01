@@ -316,10 +316,11 @@ export function createLiveClouds({ earth, now = () => Date.now(), fetchImpl = (u
   }
 
   const api = {
-    start() {
+    /** `elapsedMs`: how long ago it was asked for, when the module came after the asking (scene/late.js). */
+    start({ elapsedMs = 0 } = {}) {
       if (started || saveData) return;
       started = true;
-      schedule(START_DELAY_MS);
+      schedule(Math.max(0, START_DELAY_MS - elapsedMs));
       if (typeof document !== 'undefined') {
         // Back to a tab that has been hidden past a refresh: look now rather than at the next tick.
         document.addEventListener('visibilitychange', () => {

@@ -570,6 +570,15 @@ const places = (options) => P.buildPlaces(RECORDS, options, look, facts);
   check([...on].sort().join() === layersBefore, `and the visitor's layers are what they were (${[...on].sort().join()})`);
   check(fire === null, 'nothing is left ticking');
 
+  // A key typed in a field is the field's, wherever the field is.
+  const el = (tagName, more = {}) => ({ tagName, isContentEditable: false, getAttribute: () => null, ...more });
+  const key = (target, inner) => ({ key: ' ', target, composedPath: () => [inner || target, target] });
+  for (const tag of ['INPUT', 'TEXTAREA', 'SELECT']) check(D.typedInField(key(el(tag))), `a space in a ${tag} is its own`);
+  check(D.typedInField(key(el('DIV', { isContentEditable: true }))), 'and in a contenteditable');
+  check(D.typedInField(key(el('SR-ASK'), el('INPUT'))), 'and in a field inside a shadow root, where the target is the host');
+  check(!D.typedInField(key(el('SR-ASK'), el('BUTTON'))) && !D.typedInField(key(el('CANVAS'))) && !D.typedInField({ key: ' ', target: null }), 'a button, the map or nothing is not a field');
+  check(/function onKey\(e\) \{\n[^\n]*\n\s*if \(typedInField\(e\)\) return;/.test(read('site/js/ui/drift.js')), 'onKey asks it before anything else');
+
   // The bar: a button with a name, pressed or not, among the options.
   const made = [];
   const node = (tag) => {

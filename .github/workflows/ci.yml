@@ -1168,6 +1168,9 @@ jobs:
       - run: pip install --disable-pip-version-check pyyaml
       - name: "what must stay out of the first visit stays out, and its stand-ins hold the door (internal #405)"
         run: node tests/test_boot_diet.mjs
+
+      - name: What stands where a late module will be (scene/late.js)
+        run: node tests/test_late.mjs
       # Spec 0056 req 4 and 9 (internal #157): what the maps can hold on the GPU per tier against
       # registry/budgets.yaml, watched to fail three ways; the rule that makes it true (a world that
       # has been a dot the longest gives its map back) in a real createWorlds; the repository row.

@@ -46,9 +46,8 @@ import { AUDIO } from './data/audio.js';
 import { decide, reachFor, labelAt, withLabel, LABEL_PAD, LONG_PRESS_MS, TAP_SLOP_PX } from './scene/pickrank.js';
 import { isPrimaryPress, followIsNear, orbiterArrival, pointerKind } from './scene/gestures.js';
 import { createLod } from './scene/lod.js';
-import { createStars3d, NAMED_STARS, SUN_RADIUS_KM, SUN_TEFF_K } from './scene/stars3d.js';
+import { createLateStars3d, createLateDsoGlow, createLateClouds, NAMED_STARS, SUN_RADIUS_KM, SUN_TEFF_K } from './scene/late.js';
 import { createGalaxy } from './scene/galaxy.js';
-import { createDsoGlow } from './scene/dsoglow.js';
 import { createExposure, DEFAULT_EXPOSURE, createDrawn, DEFAULT_DRAWN } from './scene/exposure.js';
 import { isLadderStage, isSystemStage, detailLayerHidden } from './scene/stage.js';
 import { createSystems, loadIndex as loadSystemIndex } from './scene/systems.js';
@@ -62,7 +61,6 @@ import { createTrackLabels } from './ui/tracklabels.js';
 import { createOrbitRings, periodMsOfWorld, MARKER_PX } from './scene/orbitrings.js';
 import { tripOwnsCard } from './ui/tripstate.js';
 import { createFrameLatch, createScaleGovernor, shouldSaveData, chooseTier, createTierPromoter, createIdleGate, idleCapWanted, lookHeld, movingReasons, qualityPlan, qualityAfterLatch, readQualityChoice, writeQualityChoice, offeredQualities } from './scene/quality.js';
-import { createLiveClouds } from './scene/liveclouds.js';
 import { createTextureTiers, gpuMiB, variantFor, LIVE_CLOUDS_MIB } from './scene/texturetiers.js';
 import { TEXTURES } from './data/textures.js';
 import { setEarthMap, earthMapsSettled, setEarthAirQuality, setEarthCloudHeight } from './scene/earth.js';
@@ -332,7 +330,7 @@ export async function boot({ setStatus } = {}) {
     const before = parsePlaceValue(readUrlKeys().p) || keptPlace(browserStorage());
     if (before) observer = before;
   } catch { /* no place from before */ }
-  const stars3d = createStars3d(scene);
+  const stars3d = createLateStars3d(scene, { again: () => { const l = layerRec('stars'); l.deferred = true; ctx.loadLayerNow(l); } });
   ctx.stars3d = stars3d;
   // The naked-eye sky, on ctx for one reader: ui/trip.js stretches both star draws on a ladder
   // flight (spec 0034), and the two must never disagree during the lod crossfade between them.
@@ -355,7 +353,7 @@ export async function boot({ setStatus } = {}) {
   const galaxy = createGalaxy(scene);
   ctx.galaxy = galaxy;
   // Deep-sky objects as big as they are, when that is bigger than their dot (scene/dsoglow.js).
-  const dsoGlow = createDsoGlow(scene);
+  const dsoGlow = createLateDsoGlow(scene);
   ctx.dsoGlow = dsoGlow;
   window.addEventListener('sr:layer', (e) => {
     if (!e.detail || e.detail.id !== 'deep-sky') return;
@@ -910,16 +908,16 @@ export async function boot({ setStatus } = {}) {
   };
 
   // TODAY'S CLOUDS (2026-09-28, scene/liveclouds.js): NASA GIBS's geostationary pictures, composed
-  // in a worker and cross-faded onto the Earth. Created now so the card and the Sources panel can
-  // ask it what the clouds are; it fetches nothing until START_DELAY_MS after the layers are ready, and
+  // in a worker and cross-faded onto the Earth. Stood in for now (scene/late.js) so the card and the Sources panel
+  // can ask it what the clouds are; it fetches no picture until START_DELAY_MS after the layers are ready, and
   // nothing at all on a connection that saves data.
-  ctx.liveClouds = createLiveClouds({
+  ctx.liveClouds = createLateClouds({
     earth: () => worlds.meshFor('earth'),
     saveData: typeof navigator !== 'undefined' && shouldSaveData(navigator.connection),
     // An open Earth card rewrites its clouds line on this (ui/cards.js): the card repaints on the
     // clock, and at 1x nothing else would tell it the pictures arrived.
     onChange: () => window.dispatchEvent(new CustomEvent('sr:clouds')),
-  });
+  }, afterFirstVisit);
   // Started once the catalogues have landed, not from here (below, on sr:layers-ready): a fixed
   // delay from boot let the ~600 kB of GIBS pictures fall inside a slow first visit. MEASURED
   // 2026-10-01 on CI with the new shell: 758 kB from other hosts, 594 kB of it GIBS, which took the
@@ -3535,7 +3533,7 @@ async function loadAllLayers(ctx, layerRecords, glyphLayers, scene) {
     return laterLoad;
   };
   // The Stars layer's number before its names have landed: the count the names file holds, shipped
-  // in scene/stars3d.js (NAMED_STARS, which tests/test_stars3d.mjs holds to the file), so What to
+  // in scene/late.js (NAMED_STARS, which tests/test_stars3d.mjs holds to the file), so What to
   // show says "3 390" from the first frame rather than "loading" for a layer that is there.
   for (const layer of later) if (layer.draw === 'stars3d') layer.count = () => ctx.stars3d.count() ?? NAMED_STARS;
 

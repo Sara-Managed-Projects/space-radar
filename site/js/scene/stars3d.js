@@ -36,6 +36,7 @@ import { EXOTICS } from '../data/exotics.js';
 import { drawnPositions } from './clusters.js';
 import { HOLES_GLSL_HEAD, holeUniforms, setHoles as setHoleUniforms } from './starholes.js';
 import { createPickIndex } from './pickindex.js';
+import { NAMED_STARS, SUN_RADIUS_KM, SUN_TEFF_K } from './late.js';
 import { STRETCH_PX, STRETCH_VERT_HEAD, STRETCH_VERT, STRETCH_FRAG_HEAD, STRETCH_FRAG, STAR_LIGHT_GLSL, stretchUniforms, writeStretch } from './stretch.js';
 
 // Spec 0034: the star-stretch's length lives in scene/stretch.js (both star draws read it) and is
@@ -43,12 +44,8 @@ import { STRETCH_PX, STRETCH_VERT_HEAD, STRETCH_VERT, STRETCH_FRAG_HEAD, STRETCH
 export { STRETCH_PX };
 
 export const LY_KM = 9460730472580.8;
-/**
- * How many named stars data/stars3d.names.json holds (scripts/build-stars3d.py), shipped here so the
- * Stars layer can state its number before the file has loaded (main.js OFF THE FIRST VISIT).
- * tests/test_stars3d.mjs holds it to the file: rebuild one, update the other.
- */
-export const NAMED_STARS = 3390;
+// Read by main.js before this module is here, so they live in scene/late.js, which stands in for it.
+export { NAMED_STARS, SUN_RADIUS_KM, SUN_TEFF_K };
 // The Sun's absolute visual magnitude (IAU 2015 B3's V-band value, 4.83), and its B-V (0.65).
 export const SUN_ABS_MAG = 4.83;
 const SUN_BV = 0.65;
@@ -257,8 +254,6 @@ export function recordsFromNames(rows) {
 const PC_LY_MAS = 3261.5637769;
 
 // The Sun's nominal radius, effective temperature and absolute bolometric magnitude (IAU 2015 B3, B2).
-export const SUN_RADIUS_KM = 695700;
-export const SUN_TEFF_K = 5772;
 const SUN_ABS_BOL = 4.74;
 
 /**
@@ -314,10 +309,11 @@ export function createStars3d(scene, opts = {}) {
     bin: opts.bin ?? (here ? new URL('../../data/stars3d.bin', here) : 'data/stars3d.bin'),
     names: opts.names ?? (here ? new URL('../../data/stars3d.names.json', here) : 'data/stars3d.names.json'),
   };
-  const group = new THREE.Group();
+  // scene/late.js put the group in the scene at boot: what was read of it before this module came stays true.
+  const group = opts.group || new THREE.Group();
   group.name = 'stars3d';
   group.renderOrder = -1; // after the sky sphere (-2), before every world
-  if (scene) scene.add(group);
+  if (scene && !opts.group) scene.add(group);
 
   let data = null; // parseStars3d result
   let namedRows = null;
