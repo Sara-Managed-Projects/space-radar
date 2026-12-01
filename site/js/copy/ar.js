@@ -6156,7 +6156,7 @@ COPY.truth.exoPacked = "نسختنا المضغوطة بتاريخ {date}"; // f
 COPY.truth.exoLive = "قائمة الأرشيف، قُرئت في {date}";
 // The deep-sky catalogue's type phrases (data/dso.json `typeText`), lowercased, in this language: the card's lead and its
 // "What it is" row read them through RULES.typeWords; a phrase not here stays English, which is data.
-const S1_TYPES = {"pre-planetary nebula": "سديم ما قبل كوكبي", "two-lobed nebula of dust and gas": "سديم ثنائي الفصّ من الغبار والغاز", "globular cluster": "عنقود كروي", "open cluster": "عنقود مفتوح", "dwarf spheroidal galaxy": "مجرة قزمة شبه كروية", "ring galaxy": "مجرة حلقية", "spiral galaxy": "مجرة حلزونية", "emission nebula": "سديم انبعاث", "planetary nebula": "سديم كوكبي", "dwarf irregular galaxy": "مجرة قزمة غير منتظمة", "barred spiral galaxy": "مجرة حلزونية ذات قضيب", "elliptical galaxy": "مجرة إهليلجية", "lenticular galaxy": "مجرة عدسية", "h ii region nebula with cluster": "منطقة هيدروجين متأين مع عنقود", "dwarf elliptical galaxy": "مجرة قزمة إهليلجية", "h ii region nebula": "منطقة هيدروجين متأين", "barred irregular galaxy": "مجرة غير منتظمة ذات قضيب", "ultra-faint dwarf galaxy": "مجرة قزمة شديدة الخفوت", "dark nebula": "سديم مظلم", "young open cluster in an emission nebula": "عنقود مفتوح فتي داخل سديم انبعاث", "supernova remnant": "بقايا مستعر أعظم", "pulsar wind nebula": "سديم رياح نجم نابض", "nebula with cluster": "سديم مع عنقود", "milky way star cloud": "سحابة نجمية في درب التبانة", "optical double": "نجم مزدوج بصري", "asterism": "كوكبة نجمية صغيرة", "diffuse nebula": "سديم منتشر", "starburst galaxy": "مجرة انفجار نجمي", "dwarf irregular starburst galaxy": "مجرة قزمة غير منتظمة بانفجار نجمي", "transition dwarf galaxy, part irregular, part spheroidal": "مجرة قزمة انتقالية، غير منتظمة جزئيًا وشبه كروية جزئيًا", "barred irregular galaxy, seen edge-on": "مجرة غير منتظمة ذات قضيب، تُرى من الحافة", "ultra-faint dwarf galaxy, or perhaps a star cluster": "مجرة قزمة شديدة الخفوت، أو ربما عنقود نجمي", "transition dwarf galaxy, part spheroidal, part irregular": "مجرة قزمة انتقالية، شبه كروية جزئيًا وغير منتظمة جزئيًا", "spiral galaxy, seen nearly edge-on and bursting with new stars": "مجرة حلزونية تُرى من الحافة تقريبًا وتعج بنجوم جديدة", "peculiar galaxy with a giant black hole firing radio jets": "مجرة شاذة فيها ثقب أسود عملاق يطلق نفاثات راديوية", "pair of open clusters": "زوج من العناقيد المفتوحة", "spiral galaxy seen exactly edge-on": "مجرة حلزونية تُرى من الحافة تمامًا", "reflection nebula": "سديم انعكاس", "reflection and emission nebula": "سديم انعكاس وانبعاث", "spiral galaxy seen edge-on": "مجرة حلزونية تُرى من الحافة", "barred spiral galaxy seen edge-on": "مجرة حلزونية ذات قضيب تُرى من الحافة", "spiral galaxy seen face-on": "مجرة حلزونية تُرى من الأمام", "barred spiral galaxy seen nearly edge-on": "مجرة حلزونية ذات قضيب تُرى من الحافة تقريبًا", "pair of colliding galaxies": "زوج من المجرات المتصادمة", "cavity in the interstellar medium": "تجويف في الوسط بين النجمي", "light echo round an erupted star": "صدى ضوئي حول نجم متفجّر"};
+const S1_TYPES = {"pre-planetary nebula": "سديم ما قبل كوكبي", "two-lobed nebula of dust and gas": "سديم ثنائي الفصّ من الغبار والغاز", "globular cluster": "عنقود كروي", "open cluster": "عنقود مفتوح", "dwarf spheroidal galaxy": "مجرة قزمة شبه كروية", "wave of gas clouds in our galaxy": "موجة من سحب الغاز في درب التبانة", "ring galaxy": "مجرة حلقية", "spiral galaxy": "مجرة حلزونية", "emission nebula": "سديم انبعاث", "planetary nebula": "سديم كوكبي", "dwarf irregular galaxy": "مجرة قزمة غير منتظمة", "barred spiral galaxy": "مجرة حلزونية ذات قضيب", "elliptical galaxy": "مجرة إهليلجية", "lenticular galaxy": "مجرة عدسية", "h ii region nebula with cluster": "منطقة هيدروجين متأين مع عنقود", "dwarf elliptical galaxy": "مجرة قزمة إهليلجية", "h ii region nebula": "منطقة هيدروجين متأين", "barred irregular galaxy": "مجرة غير منتظمة ذات قضيب", "ultra-faint dwarf galaxy": "مجرة قزمة شديدة الخفوت", "dark nebula": "سديم مظلم", "young open cluster in an emission nebula": "عنقود مفتوح فتي داخل سديم انبعاث", "supernova remnant": "بقايا مستعر أعظم", "pulsar wind nebula": "سديم رياح نجم نابض", "nebula with cluster": "سديم مع عنقود", "milky way star cloud": "سحابة نجمية في درب التبانة", "optical double": "نجم مزدوج بصري", "asterism": "كوكبة نجمية صغيرة", "diffuse nebula": "سديم منتشر", "starburst galaxy": "مجرة انفجار نجمي", "dwarf irregular starburst galaxy": "مجرة قزمة غير منتظمة بانفجار نجمي", "transition dwarf galaxy, part irregular, part spheroidal": "مجرة قزمة انتقالية، غير منتظمة جزئيًا وشبه كروية جزئيًا", "barred irregular galaxy, seen edge-on": "مجرة غير منتظمة ذات قضيب، تُرى من الحافة", "ultra-faint dwarf galaxy, or perhaps a star cluster": "مجرة قزمة شديدة الخفوت، أو ربما عنقود نجمي", "transition dwarf galaxy, part spheroidal, part irregular": "مجرة قزمة انتقالية، شبه كروية جزئيًا وغير منتظمة جزئيًا", "spiral galaxy, seen nearly edge-on and bursting with new stars": "مجرة حلزونية تُرى من الحافة تقريبًا وتعج بنجوم جديدة", "peculiar galaxy with a giant black hole firing radio jets": "مجرة شاذة فيها ثقب أسود عملاق يطلق نفاثات راديوية", "pair of open clusters": "زوج من العناقيد المفتوحة", "spiral galaxy seen exactly edge-on": "مجرة حلزونية تُرى من الحافة تمامًا", "reflection nebula": "سديم انعكاس", "reflection and emission nebula": "سديم انعكاس وانبعاث", "spiral galaxy seen edge-on": "مجرة حلزونية تُرى من الحافة", "barred spiral galaxy seen edge-on": "مجرة حلزونية ذات قضيب تُرى من الحافة", "spiral galaxy seen face-on": "مجرة حلزونية تُرى من الأمام", "barred spiral galaxy seen nearly edge-on": "مجرة حلزونية ذات قضيب تُرى من الحافة تقريبًا", "pair of colliding galaxies": "زوج من المجرات المتصادمة", "cavity in the interstellar medium": "تجويف في الوسط بين النجمي", "light echo round an erupted star": "صدى ضوئي حول نجم متفجّر"};
 const S1_PLACES = [[" in the large magellanic cloud", " في سحابة ماجلان الكبرى"], [" in the small magellanic cloud", " في سحابة ماجلان الصغرى"], [" in the milky way", " في درب التبانة"], [" in the local group", " في المجموعة المحلية"]];
 RULES.typeWords = (text) => {
   let base = String(text || '').trim();
@@ -7945,7 +7945,10 @@ Object.assign(COPY, {
       "cartwheel": "مرسوم من صورة حقيقية: ضوؤه وألوانه ومواضعه في السماء من الصورة. أما عمقه فنموذج من Space Radar. لم يراجعه فلكي بعد.",
       "hoag": "مرسوم من صورة حقيقية: ضوؤه وألوانه ومواضعه في السماء من الصورة. أما عمقه فنموذج من Space Radar. لم يراجعه فلكي بعد.",
       "ngc4565": "مرسوم من صورة حقيقية: ضوؤه وألوانه ومواضعه في السماء من الصورة. أما عمقه فنموذج من Space Radar. لم يراجعه فلكي بعد.",
-      "bullet-cluster": "مرسوم من صورة حقيقية: ضوؤه وألوانه ومواضعه في السماء من الصورة. أما عمقه فنموذج من Space Radar. لم يراجعه فلكي بعد."
+      "bullet-cluster": "مرسوم من صورة حقيقية: ضوؤه وألوانه ومواضعه في السماء من الصورة. أما عمقه فنموذج من Space Radar. لم يراجعه فلكي بعد.",
+      "m82": "مرسومة من صورتين حقيقيتين، لهابل وويب. بعيدًا عن المنظر من الأرض، القرص وعمق الريح نموذج من Space Radar. لم يراجعه فلكي بعد.",
+      "el-gordo": "مرسوم من صورة ويب لمجراته وصورة تشاندرا بالأشعة السينية لغازه. أما عمقه فنموذج من Space Radar. لم يراجعه فلكي بعد.",
+      "radcliffe-wave": "مرسومة من مواضع مقيسة لسحب وعناقيد فتية. الغاز بينها والألوان رسم توضيحي من Space Radar. لم يراجعه فلكي بعد."
     },
     "rows": {
       "dso-cartwheel-galaxy": [
@@ -8022,6 +8025,76 @@ Object.assign(COPY, {
         [
           "الصورة",
           "NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner · CC BY 4.0; NASA/CXC/CfA/M. Markevitch et al."
+        ],
+        [
+          "المراجعة",
+          "لم يراجع هذا الرسمَ فلكيٌّ بعد."
+        ]
+      ],
+      "dso-m82": [
+        [
+          "الضوء",
+          "مقيس: على خط النظر من الأرض، موضع كل نقطة ولونها وسطوعها من الصورتين، بعد إزالة النجوم الساطعة."
+        ],
+        [
+          "الريح",
+          "غاز وغبار مدفوعان من القلب. ضوء الهيدروجين من هابل وتوهج الغبار بالأشعة تحت الحمراء من ويب، مرسومان معًا بالأحمر: لون زائف."
+        ],
+        [
+          "العمق",
+          "منمذج. خيوط الريح على مخروط مزدوج أجوف، وبعيدًا عن المنظر من الأرض القرص نموذج بالميل والقضيب والأذرع المنشورة. أشرطة الغبار والعقد من عندنا، على غرار صورة هابل."
+        ],
+        [
+          "الصورة",
+          "NASA, ESA and The Hubble Heritage Team (STScI/AURA) · public domain; NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester), A. Pagan (STScI) · CC BY 4.0"
+        ],
+        [
+          "المراجعة",
+          "لم يراجع هذا الرسمَ فلكيٌّ بعد."
+        ]
+      ],
+      "exotic-cl-el-gordo": [
+        [
+          "الضوء",
+          "مقيس: مواضع المجرات وألوانها وسطوعها من صورة ويب، مع دفء أكثر قليلًا. انتماؤها إلى العنقود مقدّر باللون والشكل، لا بانزياح أحمر لكل منها."
+        ],
+        [
+          "العمق",
+          "منمذج: كل مجرة على عمق عشوائي داخل عنقودها، والغاز عميق بقدر عرضه."
+        ],
+        [
+          "الغاز",
+          "من صورة تشاندرا بالأشعة السينية، على شكل مذنب. ليس للأشعة السينية لون تراه العين: الأزرق لون زائف."
+        ],
+        [
+          "غير مرسوم",
+          "الأقواس الحمراء في صورة ويب مجرات بعيدة في الخلف، حنتها جاذبية العنقود. تُركت هنا، وكذلك النجوم والمجرات التي في الأمام. ولم تُرسم المادة المظلمة: فهي لا تصدر ضوءًا."
+        ],
+        [
+          "الصورة",
+          "NASA, ESA, CSA, J. Diego, B. Frye, P. Kamieneski, T. Carleton, R. Windhorst, A. Pagan, J. Summers, J. D’Silva, A. Koekemoer, A. Robotham · CC BY 4.0; NASA/CXC/Rutgers/J. Hughes et al."
+        ],
+        [
+          "المراجعة",
+          "لم يراجع هذا الرسمَ فلكيٌّ بعد."
+        ]
+      ],
+      "dso-radcliffe-wave": [
+        [
+          "مقيس",
+          "128 خط نظر إلى السحب، و54 إلى الغاز الرقيق بينها، و89 عنقودًا فتيًا، كل منها على المسافة التي تعطيها نجومه (Zucker وآخرون 2020؛ Alves وآخرون 2020؛ Konietzka وآخرون 2024)."
+        ],
+        [
+          "منمذج",
+          "المنحنى الذي يتبعه الغاز هو أفضل مواءمة منشورة: طوله نحو 9 000 سنة ضوئية، يعلو ويهبط نحو 500 سنة ضوئية عبر مستوى درب التبانة."
+        ],
+        [
+          "توضيحي",
+          "كل خيط من الغاز على ذلك المنحنى، وسماكته الظاهرة، والألوان: الدافئة للسحب والأزرق للغاز الرقيق. ليست صورة فوتوغرافية، ولا تكاد العين ترى منها شيئًا."
+        ],
+        [
+          "بجانبها",
+          "الغبار حول الشمس من خريطة أخرى للسحب نفسها (Edenhofer وآخرون 2024)، على المحاور نفسها."
         ],
         [
           "المراجعة",

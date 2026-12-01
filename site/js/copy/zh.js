@@ -6156,7 +6156,7 @@ COPY.truth.exoPacked = "我们 {date} 的压缩副本"; // forge #88: which list
 COPY.truth.exoLive = "档案馆的列表，读取于 {date}";
 // The deep-sky catalogue's type phrases (data/dso.json `typeText`), lowercased, in this language: the card's lead and its
 // "What it is" row read them through RULES.typeWords; a phrase not here stays English, which is data.
-const S1_TYPES = {"pre-planetary nebula": "前行星状星云", "two-lobed nebula of dust and gas": "由尘埃和气体构成的双叶星云", "globular cluster": "球状星团", "open cluster": "疏散星团", "dwarf spheroidal galaxy": "矮椭球星系", "ring galaxy": "环状星系", "spiral galaxy": "旋涡星系", "emission nebula": "发射星云", "planetary nebula": "行星状星云", "dwarf irregular galaxy": "矮不规则星系", "barred spiral galaxy": "棒旋星系", "elliptical galaxy": "椭圆星系", "lenticular galaxy": "透镜状星系", "h ii region nebula with cluster": "带星团的电离氢区", "dwarf elliptical galaxy": "矮椭圆星系", "h ii region nebula": "电离氢区", "barred irregular galaxy": "棒状不规则星系", "ultra-faint dwarf galaxy": "超暗弱矮星系", "dark nebula": "暗星云", "young open cluster in an emission nebula": "发射星云中的年轻疏散星团", "supernova remnant": "超新星遗迹", "pulsar wind nebula": "脉冲星风云", "nebula with cluster": "带星团的星云", "milky way star cloud": "银河星云", "optical double": "光学双星", "asterism": "星群", "diffuse nebula": "弥漫星云", "starburst galaxy": "星暴星系", "dwarf irregular starburst galaxy": "矮不规则星暴星系", "transition dwarf galaxy, part irregular, part spheroidal": "过渡型矮星系，部分不规则、部分椭球", "barred irregular galaxy, seen edge-on": "棒状不规则星系，侧向可见", "ultra-faint dwarf galaxy, or perhaps a star cluster": "超暗弱矮星系，也可能是星团", "transition dwarf galaxy, part spheroidal, part irregular": "过渡型矮星系，部分椭球、部分不规则", "spiral galaxy, seen nearly edge-on and bursting with new stars": "旋涡星系，近乎侧向可见，充满新生恒星", "peculiar galaxy with a giant black hole firing radio jets": "特殊星系，中心巨型黑洞喷出射电喷流", "pair of open clusters": "一对疏散星团", "spiral galaxy seen exactly edge-on": "完全侧向的旋涡星系", "reflection nebula": "反射星云", "reflection and emission nebula": "反射兼发射星云", "spiral galaxy seen edge-on": "侧向的旋涡星系", "barred spiral galaxy seen edge-on": "侧向的棒旋星系", "spiral galaxy seen face-on": "正向的旋涡星系", "barred spiral galaxy seen nearly edge-on": "近乎侧向的棒旋星系", "pair of colliding galaxies": "一对正在碰撞的星系", "cavity in the interstellar medium": "星际介质中的空洞", "light echo round an erupted star": "爆发恒星周围的光回波"};
+const S1_TYPES = {"pre-planetary nebula": "前行星状星云", "two-lobed nebula of dust and gas": "由尘埃和气体构成的双叶星云", "globular cluster": "球状星团", "open cluster": "疏散星团", "dwarf spheroidal galaxy": "矮椭球星系", "wave of gas clouds in our galaxy": "银河系中的气体云波浪", "ring galaxy": "环状星系", "spiral galaxy": "旋涡星系", "emission nebula": "发射星云", "planetary nebula": "行星状星云", "dwarf irregular galaxy": "矮不规则星系", "barred spiral galaxy": "棒旋星系", "elliptical galaxy": "椭圆星系", "lenticular galaxy": "透镜状星系", "h ii region nebula with cluster": "带星团的电离氢区", "dwarf elliptical galaxy": "矮椭圆星系", "h ii region nebula": "电离氢区", "barred irregular galaxy": "棒状不规则星系", "ultra-faint dwarf galaxy": "超暗弱矮星系", "dark nebula": "暗星云", "young open cluster in an emission nebula": "发射星云中的年轻疏散星团", "supernova remnant": "超新星遗迹", "pulsar wind nebula": "脉冲星风云", "nebula with cluster": "带星团的星云", "milky way star cloud": "银河星云", "optical double": "光学双星", "asterism": "星群", "diffuse nebula": "弥漫星云", "starburst galaxy": "星暴星系", "dwarf irregular starburst galaxy": "矮不规则星暴星系", "transition dwarf galaxy, part irregular, part spheroidal": "过渡型矮星系，部分不规则、部分椭球", "barred irregular galaxy, seen edge-on": "棒状不规则星系，侧向可见", "ultra-faint dwarf galaxy, or perhaps a star cluster": "超暗弱矮星系，也可能是星团", "transition dwarf galaxy, part spheroidal, part irregular": "过渡型矮星系，部分椭球、部分不规则", "spiral galaxy, seen nearly edge-on and bursting with new stars": "旋涡星系，近乎侧向可见，充满新生恒星", "peculiar galaxy with a giant black hole firing radio jets": "特殊星系，中心巨型黑洞喷出射电喷流", "pair of open clusters": "一对疏散星团", "spiral galaxy seen exactly edge-on": "完全侧向的旋涡星系", "reflection nebula": "反射星云", "reflection and emission nebula": "反射兼发射星云", "spiral galaxy seen edge-on": "侧向的旋涡星系", "barred spiral galaxy seen edge-on": "侧向的棒旋星系", "spiral galaxy seen face-on": "正向的旋涡星系", "barred spiral galaxy seen nearly edge-on": "近乎侧向的棒旋星系", "pair of colliding galaxies": "一对正在碰撞的星系", "cavity in the interstellar medium": "星际介质中的空洞", "light echo round an erupted star": "爆发恒星周围的光回波"};
 const S1_PLACES = [[" in the large magellanic cloud", "（位于大麦哲伦云）"], [" in the small magellanic cloud", "（位于小麦哲伦云）"], [" in the milky way", "（位于银河系）"], [" in the local group", "（位于本星系群）"]];
 RULES.typeWords = (text) => {
   let base = String(text || '').trim();
@@ -7945,7 +7945,10 @@ Object.assign(COPY, {
       "cartwheel": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。",
       "hoag": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。",
       "ngc4565": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。",
-      "bullet-cluster": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。"
+      "bullet-cluster": "根据真实照片绘制：光、颜色和天空中的位置都来自照片。深度是 Space Radar 的模型。尚未经天文学家审阅。",
+      "m82": "根据哈勃和韦布的两张真实照片绘制。离开地球视角时，星系盘和风的深度是 Space Radar 的模型。尚未经天文学家审阅。",
+      "el-gordo": "根据韦布拍摄的星系照片和钱德拉拍摄的气体 X 射线图像绘制。深度是 Space Radar 的模型。尚未经天文学家审阅。",
+      "radcliffe-wave": "根据测得的云团和年轻星团的位置绘制。它们之间的气体和颜色是 Space Radar 的示意。尚未经天文学家审阅。"
     },
     "rows": {
       "dso-cartwheel-galaxy": [
@@ -8022,6 +8025,76 @@ Object.assign(COPY, {
         [
           "照片",
           "NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner · CC BY 4.0; NASA/CXC/CfA/M. Markevitch et al."
+        ],
+        [
+          "审阅",
+          "此绘制尚未经天文学家审阅。"
+        ]
+      ],
+      "dso-m82": [
+        [
+          "光",
+          "测量：在地球的视线上，每个点的位置、颜色和亮度都来自照片，亮星已去除。"
+        ],
+        [
+          "星系风",
+          "从核心吹出的气体和尘埃。哈勃拍到的氢光和韦布拍到的尘埃红外辉光一起画成红色：这是伪彩色。"
+        ],
+        [
+          "深度",
+          "模型。风的丝缕位于中空的双锥面上；离开地球视角时，星系盘是按已发表的倾角、棒和旋臂建立的模型。尘埃带和亮结是我们参照哈勃图像画的。"
+        ],
+        [
+          "照片",
+          "NASA, ESA and The Hubble Heritage Team (STScI/AURA) · public domain; NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester), A. Pagan (STScI) · CC BY 4.0"
+        ],
+        [
+          "审阅",
+          "此绘制尚未经天文学家审阅。"
+        ]
+      ],
+      "exotic-cl-el-gordo": [
+        [
+          "光",
+          "测量：星系的位置、颜色和亮度来自韦布图像，颜色略微调暖。哪些属于该星系团是按颜色和形状判断的，并非逐个依据红移。"
+        ],
+        [
+          "深度",
+          "模型：每个星系在所属星系团内的深度是随机取的，气体的深度与宽度相当。"
+        ],
+        [
+          "气体",
+          "取自钱德拉的 X 射线图像，形状像彗星。X 射线对人眼没有颜色：蓝色是伪彩色。"
+        ],
+        [
+          "未画出",
+          "韦布图像中的红色弧线是远在后方的星系，被星系团的引力弯曲。这里没有画出它们，也没有画前景的恒星和星系。暗物质也没有画出：它不发光。"
+        ],
+        [
+          "照片",
+          "NASA, ESA, CSA, J. Diego, B. Frye, P. Kamieneski, T. Carleton, R. Windhorst, A. Pagan, J. Summers, J. D’Silva, A. Koekemoer, A. Robotham · CC BY 4.0; NASA/CXC/Rutgers/J. Hughes et al."
+        ],
+        [
+          "审阅",
+          "此绘制尚未经天文学家审阅。"
+        ]
+      ],
+      "dso-radcliffe-wave": [
+        [
+          "测量",
+          "通向云团的 128 条视线、通向其间稀薄气体的 54 条视线和 89 个年轻星团，距离都由各自的恒星得出（Zucker 等 2020；Alves 等 2020；Konietzka 等 2024）。"
+        ],
+        [
+          "模型",
+          "气体所沿的曲线是已发表的最佳拟合：长约 9 000 光年，在银河系盘面上下起伏约 500 光年。"
+        ],
+        [
+          "示意",
+          "沿曲线的每一缕气体、它看上去的粗细以及颜色：暖色是云团，蓝色是稀薄气体。这不是照片，肉眼几乎看不到它。"
+        ],
+        [
+          "旁边",
+          "太阳周围的尘埃来自同一批云团的另一张地图（Edenhofer 等 2024），坐标轴相同。"
         ],
         [
           "审阅",

@@ -1461,6 +1461,7 @@ export const VISUAL_CLASSES = [
 "dso-m33",
 "dso-m51",
 "dso-m81",
+"dso-m82",
 "dso-m83",
 "dso-ngc-1300",
 "dso-needle-galaxy"
@@ -1608,10 +1609,13 @@ export const VISUAL_CLASSES = [
 "house": true,
 "members": {
 "dso": [
-"dso-local-bubble"
+"dso-local-bubble",
+"dso-radcliffe-wave"
 ],
 "heroes": [
-"exotic-cl-bullet-cluster"
+"exotic-cl-bullet-cluster",
+"exotic-cl-el-gordo",
+"dso-radcliffe-wave"
 ]
 }
 },
