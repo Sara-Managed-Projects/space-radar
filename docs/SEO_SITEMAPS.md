@@ -19,6 +19,7 @@ Written by `scripts/build_seo.py` at deploy time, from `scripts/seo_sitemaps.py`
 <sitemap><loc>https://models.spaceradar.ai/sitemap.xml</loc></sitemap>
 <sitemap><loc>https://video.spaceradar.ai/sitemap.xml</loc></sitemap>
 <sitemap><loc>https://video.spaceradar.ai/sitemap-video.xml</loc></sitemap>
+<sitemap><loc>https://mcp.spaceradar.ai/sitemap.xml</loc></sitemap>
 </sitemapindex>
 ```
 

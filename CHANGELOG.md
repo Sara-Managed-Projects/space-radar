@@ -13,6 +13,10 @@ tagged, and their dates are the day the last change in each landed.
 
 ### Added
 
+- **Space Radar for any AI.** https://mcp.spaceradar.ai is a free, read-only MCP server and JSON API over the published pages:
+  any assistant that speaks MCP or calls functions can use them, with sources and no account. The map's `llms.txt` and the
+  sitemap index name it.
+
 - **Gaia DR4's day, 2 December 2026.** From 24 November the top bar's chip counts to it in days ("Gaia DR4 · in 8 days"; ESA
   gives the day and no hour) when no launch is inside a day, and opens Gaia's card, where a section says what DR4 is, that
   nothing on the map changes on the day, what we will look at after, and where Gaia itself is now. Coming up has its row and a
