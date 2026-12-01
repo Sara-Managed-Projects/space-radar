@@ -1094,6 +1094,61 @@ objects:
     source: "Ng & Romani 2004, ApJ 601, 479 (arXiv:astro-ph/0310155, Table 1, read 2026-11-17): the torus' size; registry/exotics.yaml vela-pulsar: the place and the distance"
     why: "The cloud of charged particles the Vela pulsar blows around itself, which Chandra shows as two glowing rings and a pair of jets along its spin axis."
 
+  # Batch A of 2026-11-30: three supernova remnants and the Boomerang, drawn from photographs (scripts/build_deep_photo_a.py).
+  # IC 443's place is the middle of its outline on that photograph, plate-solved on Eta and Mu Geminorum; Green's
+  # 06 17 00 +22 34 is 7 arcminutes off it, inside the remnant.
+  - id: ic-443
+    name: Jellyfish Nebula
+    designation: IC 443
+    type: SNR
+    what: supernova remnant
+    ra_deg: 94.1974
+    dec_deg: 22.4636
+    dist_kly: [4.57, 6.2]   # 1.4 to 1.9 kpc
+    maj_ax_arcmin: 45
+    con: Gemini
+    source: "Li, Jiang & Zhao 2022, ApJ (arXiv:2202.05174, read 2026-11-30): the dust of IC 443 stands between 1.4 and 1.9 kpc; Green's catalogue G189.1+3.0 (site/data/deep/catalogue.json's source): 45 arcminutes; the place: the middle of the outline on the photograph (CREDITS.md)"
+    why: "A star's explosion running into a cloud of gas: a glowing bell with trailing threads, wider on the sky than the full Moon."
+
+  - id: tycho-remnant
+    name: Tycho's Supernova Remnant
+    designation: SN 1572
+    type: SNR
+    what: supernova remnant
+    ra_deg: 6.3280          # 00h 25m 18.725s
+    dec_deg: 64.1340        # +64 deg 08 min 02.5 s
+    dist_kly: [8.0, 9.8]
+    maj_ax_arcmin: 8
+    con: Cassiopeia
+    source: "Millard et al. 2022 (arXiv:2209.01632, the abstract, read 2026-11-30): the place, the centre its debris flies out from; Green's catalogue G120.1+1.4: 8 arcminutes; https://en.wikipedia.org/wiki/SN_1572 (infobox, read 2026-11-30): the distance"
+    why: "What is left of the new star Tycho Brahe watched in 1572: a white dwarf blown to pieces, its debris still flying outward."
+
+  - id: sn-1006
+    name: SN 1006
+    designation: SN 1006
+    type: SNR
+    what: supernova remnant
+    ra_deg: 225.7083        # 15h 02m 50s
+    dec_deg: -41.9333       # -41 deg 56 min
+    dist_kly: [6.82, 7.34]  # 2.17 +/- 0.08 kpc
+    maj_ax_arcmin: 30
+    con: Lupus
+    source: "Winkler, Gupta & Long 2003, ApJ 585, 324 (arXiv:astro-ph/0208415, the abstract, read 2026-11-30): 2.17 +/- 0.08 kpc; Green's catalogue G327.6+14.6: the place and 30 arcminutes"
+    why: "The remains of the brightest star ever recorded, the supernova of the year 1006, seen by people from Europe to China."
+
+  - id: boomerang-nebula
+    name: Boomerang Nebula
+    designation: ESO 172-7
+    type: PN
+    what: pre-planetary nebula
+    ra_deg: 191.1920        # 12h 44m 46.09s
+    dec_deg: -54.5200       # -54 deg 31 min 12.0 s
+    dist_kly: 5.0           # 5 000 ly
+    maj_ax_arcmin: 1.445    # 1.445 x 0.724 arcmin
+    con: Centaurus
+    source: "https://en.wikipedia.org/wiki/Boomerang_Nebula (infobox, read 2026-11-30)"
+    why: "The coldest natural place known: gas thrown off so fast that it has cooled to about one degree above absolute zero."
+
   - id: coalsack
     name: Coalsack Nebula
     designation: Caldwell 99
@@ -1171,8 +1226,10 @@ objects:
     designation: NGC 7635
     type: HII
     what: emission nebula
-    ra_deg: 350.2013        # 23h 20m 48.3s
-    dec_deg: 61.2017        # +61 deg 12 min 06 s
+    # the middle of the bubble on ESA/Hubble heic1608a (its page's centre, scale and north, checked on BD+60 2522); the
+    # infobox's 23h 20m 48.3s, +61 deg 12 min 06 s is 1.9 arcminutes off it, in the wider nebula
+    ra_deg: 350.1723
+    dec_deg: 61.1804
     dist_kly: [7.1,11.0]    # 7 100 to 11 000 ly
     vmag: 10
     maj_ax_arcmin: 15

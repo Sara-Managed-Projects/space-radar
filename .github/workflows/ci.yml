@@ -1465,6 +1465,8 @@ jobs:
         run: node tests/test_pointheroes.mjs
       - name: "the Butterfly, Saturn and Eskimo nebulae, Thor's Helmet and the seven far dwarf planets' spins: the papers' numbers, the records, the Measured look, the card's words and the credit"
         run: node tests/test_batch1_deep_solar.mjs
+      - name: "IC 443, Tycho's remnant, SN 1006, the Boomerang and the Bubble: points read off photographs, their depth modelled, the card and the credit"
+        run: node tests/test_batch_a_deep.mjs
       - name: "V838 Monocerotis' light echo: the paraboloid r - z = ct, the clock's date at the papers' epochs, 6.1 kpc, the modelled dust, lit on a skin only, held after mid-2008, the card in eleven languages with Hubble credited (internal #428)"
         run: node tests/test_v838.mjs
       # 0076 W3-d

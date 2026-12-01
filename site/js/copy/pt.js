@@ -110,6 +110,7 @@ const TYPES = {
   'barred spiral galaxy seen nearly edge-on': 'galáxia espiral barrada vista quase de perfil',
   'pair of colliding galaxies': 'par de galáxias em colisão',
   'cavity in the interstellar medium': 'cavidade no meio interestelar',
+  'pre-planetary nebula': 'nebulosa pré-planetária',
   'light echo round an erupted star': 'eco de luz em torno de uma estrela em erupção',
   'barred spiral galaxy — the one we live in': 'galáxia espiral barrada — a nossa',
 };
@@ -8021,3 +8022,129 @@ Object.assign(COPY, {
     "how": "Mapas de rádio na linha de 21 cm e a cinemática de linhas de emissão ópticas ao redor da estrela Wolf-Rayet WR 7 traçam tanto a bolha esférica de vento expandindo-se a 26 km/s quanto o gradiente de densidade onde a concha freia contra uma nuvem molecular de um lado enquanto escapa em dois chifres curvos do outro (Cappa e outros, 1999; Toalá e outros, 2015)."
   }
 });
+
+// Batch A of objects read off photographs (2026-11-30): IC 443, Tycho, SN 1006, the Boomerang and the Bubble
+Object.assign(COPY, {
+ "deepPhotoA": {
+  "card": {
+   "ic443": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
+   "tycho": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
+   "sn1006": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
+   "boomerang": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo.",
+   "bubble": "Desenhada a partir de uma fotografia real: a luz, as cores e os lugares no céu são os da foto. A profundidade é um modelo do Space Radar. Ainda não revisado por um astrônomo."
+  },
+  "rows": {
+   "dso-ic-443": [
+    [
+     "A luz",
+     "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+    ],
+    [
+     "As cores",
+     "O brilho de gases diferentes, cada um com a cor dada pelos autores da foto. Um olho veria de outro modo."
+    ],
+    [
+     "A profundidade",
+     "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+    ],
+    [
+     "A fotografia",
+     "Carsten Frenzl · CC BY 2.0"
+    ],
+    [
+     "Revisão",
+     "Este desenho ainda não foi revisado por um astrônomo."
+    ]
+   ],
+   "dso-tycho-remnant": [
+    [
+     "A luz",
+     "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+    ],
+    [
+     "As cores",
+     "Raios X, que nenhum olho vê, mostrados como cores: vermelho para os menos energéticos, azul para os mais."
+    ],
+    [
+     "A profundidade",
+     "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+    ],
+    [
+     "A fotografia",
+     "NASA/CXC/Chinese Academy of Sciences/F. Lu et al. · public domain"
+    ],
+    [
+     "Revisão",
+     "Este desenho ainda não foi revisado por um astrônomo."
+    ]
+   ],
+   "dso-sn-1006": [
+    [
+     "A luz",
+     "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+    ],
+    [
+     "As cores",
+     "Raios X, que nenhum olho vê, mostrados como cores: vermelho para os menos energéticos, azul para os mais."
+    ],
+    [
+     "A profundidade",
+     "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+    ],
+    [
+     "A fotografia",
+     "NASA/CXC/Middlebury College/F. Winkler · public domain"
+    ],
+    [
+     "Revisão",
+     "Este desenho ainda não foi revisado por um astrônomo."
+    ]
+   ],
+   "dso-boomerang-nebula": [
+    [
+     "A luz",
+     "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+    ],
+    [
+     "As cores",
+     "A luz de um só filtro, tingida de azul pelos autores da foto. Um olho veria de outro modo."
+    ],
+    [
+     "A profundidade",
+     "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+    ],
+    [
+     "A fotografia",
+     "European Space Agency, NASA · public domain"
+    ],
+    [
+     "Revisão",
+     "Este desenho ainda não foi revisado por um astrônomo."
+    ]
+   ],
+   "dso-bubble-nebula": [
+    [
+     "A luz",
+     "Da fotografia, sem as suas estrelas: o lugar no céu, a cor e o brilho de cada ponto."
+    ],
+    [
+     "As cores",
+     "O brilho de gases diferentes, cada um com a cor dada pelos autores da foto. Um olho veria de outro modo."
+    ],
+    [
+     "A profundidade",
+     "Modelada. Uma foto não tem profundidade: o Space Radar colocou os pontos numa forma sugerida por estudos publicados. Vista de lado, é a nossa melhor imagem, não uma medida."
+    ],
+    [
+     "A fotografia",
+     "NASA, ESA, Hubble Heritage Team · public domain"
+    ],
+    [
+     "Revisão",
+     "Este desenho ainda não foi revisado por um astrônomo."
+    ]
+   ]
+  }
+ }
+});
+// batch A: end

@@ -126,6 +126,7 @@ const TYPES = {
   'barred spiral galaxy seen nearly edge-on': 'galaxie spirale barrée vue presque par la tranche',
   'pair of colliding galaxies': 'paire de galaxies en collision',
   'cavity in the interstellar medium': 'cavité dans le milieu interstellaire',
+  'pre-planetary nebula': 'nébuleuse pré-planétaire',
   'light echo round an erupted star': 'écho de lumière autour d’une étoile en éruption',
   'barred spiral galaxy — the one we live in': 'galaxie spirale barrée — celle où nous vivons',
 };
@@ -8035,3 +8036,129 @@ Object.assign(COPY, {
     "how": "Les cartes radio de la raie à 21 cm et la cinématique des raies d’émission optiques autour de l’étoile Wolf-Rayet WR 7 tracent à la fois la bulle sphérique de vent en expansion à 26 km/s et le gradient de densité où la coquille bute contre un nuage moléculaire d’un côté tout en s’échappant en deux cornes courbes de l’autre (Cappa et autres, 1999; Toalá et autres, 2015)."
   }
 });
+
+// Batch A of objects read off photographs (2026-11-30): IC 443, Tycho, SN 1006, the Boomerang and the Bubble
+Object.assign(COPY, {
+ "deepPhotoA": {
+  "card": {
+   "ic443": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome.",
+   "tycho": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome.",
+   "sn1006": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome.",
+   "boomerang": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome.",
+   "bubble": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome."
+  },
+  "rows": {
+   "dso-ic-443": [
+    [
+     "La lumière",
+     "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
+    ],
+    [
+     "Les couleurs",
+     "La lueur de différents gaz, chacun avec la couleur choisie par les auteurs de la photo. Un œil la verrait autrement."
+    ],
+    [
+     "La profondeur",
+     "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
+    ],
+    [
+     "La photographie",
+     "Carsten Frenzl · CC BY 2.0"
+    ],
+    [
+     "Relecture",
+     "Ce dessin n’a pas encore été relu par un astronome."
+    ]
+   ],
+   "dso-tycho-remnant": [
+    [
+     "La lumière",
+     "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
+    ],
+    [
+     "Les couleurs",
+     "Des rayons X, qu’aucun œil ne voit, montrés en couleurs : rouge pour les moins énergétiques, bleu pour les plus."
+    ],
+    [
+     "La profondeur",
+     "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
+    ],
+    [
+     "La photographie",
+     "NASA/CXC/Chinese Academy of Sciences/F. Lu et al. · public domain"
+    ],
+    [
+     "Relecture",
+     "Ce dessin n’a pas encore été relu par un astronome."
+    ]
+   ],
+   "dso-sn-1006": [
+    [
+     "La lumière",
+     "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
+    ],
+    [
+     "Les couleurs",
+     "Des rayons X, qu’aucun œil ne voit, montrés en couleurs : rouge pour les moins énergétiques, bleu pour les plus."
+    ],
+    [
+     "La profondeur",
+     "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
+    ],
+    [
+     "La photographie",
+     "NASA/CXC/Middlebury College/F. Winkler · public domain"
+    ],
+    [
+     "Relecture",
+     "Ce dessin n’a pas encore été relu par un astronome."
+    ]
+   ],
+   "dso-boomerang-nebula": [
+    [
+     "La lumière",
+     "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
+    ],
+    [
+     "Les couleurs",
+     "La lumière d’un seul filtre, teintée en bleu par les auteurs de la photo. Un œil la verrait autrement."
+    ],
+    [
+     "La profondeur",
+     "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
+    ],
+    [
+     "La photographie",
+     "European Space Agency, NASA · public domain"
+    ],
+    [
+     "Relecture",
+     "Ce dessin n’a pas encore été relu par un astronome."
+    ]
+   ],
+   "dso-bubble-nebula": [
+    [
+     "La lumière",
+     "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
+    ],
+    [
+     "Les couleurs",
+     "La lueur de différents gaz, chacun avec la couleur choisie par les auteurs de la photo. Un œil la verrait autrement."
+    ],
+    [
+     "La profondeur",
+     "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
+    ],
+    [
+     "La photographie",
+     "NASA, ESA, Hubble Heritage Team · public domain"
+    ],
+    [
+     "Relecture",
+     "Ce dessin n’a pas encore été relu par un astronome."
+    ]
+   ]
+  }
+ }
+});
+// batch A: end

@@ -1266,6 +1266,7 @@ export const VISUAL_CLASSES = [
 "dso-tarantula-nebula"
 ],
 "heroes": [
+"dso-bubble-nebula",
 "dso-california-nebula",
 "dso-carina-nebula",
 "dso-cats-paw-nebula",
@@ -1292,6 +1293,7 @@ export const VISUAL_CLASSES = [
 "dso-m97",
 "dso-helix-nebula",
 "dso-cats-eye-nebula",
+"dso-boomerang-nebula",
 "dso-eskimo-nebula",
 "dso-saturn-nebula",
 "dso-butterfly-nebula",
@@ -1309,6 +1311,7 @@ export const VISUAL_CLASSES = [
 "dso-southern-ring-nebula"
 ],
 "heroes": [
+"dso-boomerang-nebula",
 "dso-butterfly-nebula",
 "dso-cats-eye-nebula",
 "dso-eskimo-nebula",
@@ -1371,7 +1374,10 @@ export const VISUAL_CLASSES = [
 "dso-veil-nebula",
 "dso-cassiopeia-a",
 "dso-sn-1987a",
-"dso-vela-pulsar-wind-nebula"
+"dso-vela-pulsar-wind-nebula",
+"dso-ic-443",
+"dso-tycho-remnant",
+"dso-sn-1006"
 ],
 "photographs": [
 "dso-m1",
@@ -1380,7 +1386,10 @@ export const VISUAL_CLASSES = [
 "heroes": [
 "dso-cassiopeia-a",
 "dso-m1",
+"dso-ic-443",
+"dso-sn-1006",
 "dso-sn-1987a",
+"dso-tycho-remnant",
 "dso-veil-nebula",
 "dso-vela-pulsar-wind-nebula"
 ]
