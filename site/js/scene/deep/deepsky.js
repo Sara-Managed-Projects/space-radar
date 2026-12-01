@@ -332,7 +332,7 @@ export function createDeepSky(THREE, env = {}) {
         h.hero.setLevel(share > 0 ? Math.max(2, lv) : lv, share);
         if (share > 0) {
           // photo: its photograph's share now (a hero gives way to it on its line); tier and gain: the device's tier, the exposure.
-          h.hero.frame({ camera, rPx: rp, steps, look, reduced, frozen: isFrozen(), dtMs: info.dtMs || 0, before: debugState.before, pxOf: (id) => px.get(id) || 0, photo: env.pictureShare ? env.pictureShare(h.def.record) || 0 : 0, tier: q.tier, gain });
+          h.hero.frame({ camera, renderer: info.renderer, rPx: rp, steps, look, reduced, frozen: isFrozen(), dtMs: info.dtMs || 0, before: debugState.before, pxOf: (id) => px.get(id) || 0, photo: env.pictureShare ? env.pictureShare(h.def.record) || 0 : 0, tier: q.tier, gain });
           drawnHeroes += 1;
           heroIds.add(h.def.record);
           // (stage c) Its children are drawn by it (the Tarantula by the LMC): no holder of their own, and

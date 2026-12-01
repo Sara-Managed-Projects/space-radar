@@ -66,15 +66,16 @@ export function createHero(THREE, env = {}) {
   if (env.record) (env.record.meta = env.record.meta || {}).heroCopy = COPY_KEYS[id];
   const cam = new THREE.Vector3(), inv = new THREE.Matrix4(), one = new THREE.Matrix4();
   let pts = null, gone = false, level = 0, share = 0, basisFor = null, failed = null;
-  const q = (typeof env.quality === 'function' && env.quality()) || {};
+  // Every point on every machine: half of them, each twice the area, shades as many pixels and leaves gaps between.
   const build = (buffer) => {
     if (gone) return;
-    pts = pointsMesh(THREE, setOf(readPoints(buffer), profile.frame.distance_ly, q.tier >= 1 && !q.latched ? 1 : 0.5), { name: id, minPx: 1.5 });
+    pts = pointsMesh(THREE, setOf(readPoints(buffer), profile.frame.distance_ly), { name: id, minPx: 1.5 });
     sky.add(pts.mesh);
   };
   if (env.points) build(env.points);
   else fetch(urlOf(id)).then((r) => { if (!r.ok) throw new Error(`pn-${id}: ${r.status}`); return r.arrayBuffer(); }).then(build).catch((e) => { failed = e; });
-  const viewH = () => (globalThis.innerHeight || 800) * Math.min(2, globalThis.devicePixelRatio || 1);
+  // The drawn height, which the quality governor lowers: the least footprint is counted in drawn pixels.
+  const viewH = (r) => (r && r.domElement && r.domElement.height) || (globalThis.innerHeight || 800) * Math.min(2, globalThis.devicePixelRatio || 1);
   return {
     group, root: group, levels: [2, 3], latchSafe: true,
     card: { copy: COPY_KEYS[id], drawn: { [record]: profile.drawn } },
@@ -88,7 +89,7 @@ export function createHero(THREE, env = {}) {
       u.uShare.value = share;
       u.uFat.value = t.fat;
       u.uGain.value = clamp(Number.isFinite(info.gain) ? info.gain : 1, 0.6, 1) * t.light;
-      u.uViewH.value = viewH();
+      u.uViewH.value = viewH(info.renderer);
       u.uMono.value = info.measured ? 1 : lookFor(info.look).mono;
       pts.mesh.visible = share > 0.002;
     },

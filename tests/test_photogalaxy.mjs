@@ -57,5 +57,11 @@ for (const code of ['ar', 'de', 'es', 'fr', 'he', 'hi', 'pt', 'ru', 'uk', 'zh'])
   const s = read(`site/js/copy/${code}.js`);
   check(s.includes('"deepPhotoGalaxies"') && ids.every((id) => s.includes(`"${id}": "`)), `${code}: the cards' words`);
 }
+{ // a link flies before heroes.js has loaded: the small table main.js reads holds what heroes.js says
+  const { ON_SIGHT, arriveOff } = await import('../site/js/scene/deep/onsight.js');
+  const rows = [...readFileSync(new URL('../site/js/scene/deep/heroes.js', import.meta.url), 'utf8').split('\n')].filter((l) => l.includes("drawn: ['photograph', 'reconstruction']"));
+  check(JSON.stringify(ON_SIGHT) === JSON.stringify(Object.fromEntries(rows.map((l) => [/record: '([^']+)'/.exec(l)[1], Number((/arrive: ([\d.]+)/.exec(l) || [0, 1])[1])]))), 'onsight.js holds what heroes.js says');
+  check(rows.length === 13 && arriveOff('dso-ic-443') === 0.002 && arriveOff('dso-m1') === 0.1, 'met on their line of sight, and only these');
+}
 if (problems.length) { for (const p of problems) console.error(`FAIL: ${p}`); process.exit(1); }
 console.log(`galaxies read off their photographs ok: ${ids.join(', ')}`);
