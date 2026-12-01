@@ -11,7 +11,7 @@
 import { stage as appStage } from '../stage.js';
 import { placeSky, skyFrame } from './skyplace.js';
 import { pointsMesh, seeded } from './softpoints.js';
-import { galToEcl, lookFor } from './localdust.js';
+import { galToEcl, lookFor, DUST_LINK } from './localdust.js';
 import '../../copy/en.deepgalaxies.js';
 
 export const UNDER_MEASURED = { gas: 'same' };
@@ -20,7 +20,7 @@ export const PC_LY = 3.261563777;
 export const SHAPE = {
   strands: 300, along: 170, width: 32,     // gas strands, points in each, how far (pc, one sigma) they lie off the curve
   cloud: 130, bridge: 60,                  // points a measured cloud and a measured connection
-  gas: [0.30, 0.46, 0.74], gasWarm: [0.62, 0.44, 0.50], core: [1.0, 0.66, 0.46], young: [0.80, 0.90, 1.0],
+  gas: [0.34, 0.47, 0.70], gasWarm: [0.66, 0.46, 0.50], core: [1.0, 0.66, 0.46], young: [0.80, 0.90, 1.0],
 };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
@@ -42,10 +42,10 @@ export function wavePoints(data, seed = 2020) {
     const span = (4 + 11 * rnd()) * (rnd() < 0.5 ? -1 : 1), o = [g() * S.width, g() * S.width, g() * S.width * 0.8], v = [g(), g(), g()];
     const w = 4 + 9 * rnd() ** 2, light = 0.35 + 0.65 * rnd(), warm = clamp(dense[Math.round(u)] / top * 1.4 + 0.15 * g(), 0, 1), c = S.gas.map((q, j) => q * (1 - warm) + S.gasWarm[j] * warm);
     for (let i = 0; i < S.along; i++) {
-      const f = i / S.along, p = at(clamp(u + span * f, 0, n - 1e-6));
+      const f = i / S.along, on = u + span * f, out = Math.max(0, -on, on - n), p = at(clamp(on, 0, n - 1e-6));
       for (let j = 0; j < 3; j++) { v[j] = v[j] * 0.97 + g() * 0.24; o[j] = o[j] * 0.995 + v[j] * 1.1; }
       const r = w * (1 + 1.6 * rnd() ** 3), end = Math.sin(Math.PI * clamp(f * 0.92 + 0.04, 0, 1));
-      put(p[0] + o[0] + g() * w, p[1] + o[1] + g() * w, p[2] + o[2] + g() * w * 0.8, r * 2.2, c, 0.030 * light * end * (40 / (r * 2.2 + 18)));
+      put(p[0] + o[0] + g() * w, p[1] + o[1] + g() * w, p[2] + o[2] + g() * w * 0.8, r * 2.2, c, 0.021 * light * end * (out > 0 ? 0 : 1) * (40 / (r * 2.2 + 18)));
     }
   }
   const knot = (P, m, w, c, a) => {
@@ -58,8 +58,8 @@ export function wavePoints(data, seed = 2020) {
       }
     }
   };
-  knot(data.clouds, S.cloud, 15, S.core, 0.018);
-  knot(data.bridges, S.bridge, 15, S.gasWarm, 0.028);
+  knot(data.clouds, S.cloud, 15, S.core, 0.0085);
+  knot(data.bridges, S.bridge, 15, S.gasWarm, 0.016);
   for (const p of data.clusters) put(p[0], p[1], p[2], 9, S.young, 0.42);
   return { pos, size, col, count: k };
 }
@@ -87,12 +87,15 @@ export function createHero(THREE, env = {}) {
   return {
     group, root: group, levels: [2, 3], latchSafe: true,
     card: { copy: COPY_KEY, drawn: { [profile.record]: profile.drawn } },
-    setLevel(n, s = 1) { level = n; share = n >= 2 ? clamp(s, 0, 1) : 0; group.visible = share > 0; },
+    setLevel(n, s = 1) { level = n; share = n >= 2 ? clamp(s, 0, 1) : 0; group.visible = share > 0; if (!group.visible) DUST_LINK.wave = 0; },
     frame(info = {}) {
       if (basisFor !== stage.worldId && typeof stage.toSceneInto === 'function') { basisFor = stage.worldId; placeSky(THREE, sky, record, stage); }
       if (!pts) return;
       const u = pts.material.uniforms, look = lookFor(Number.isFinite(info.gain) ? info.gain : 1), r = info.renderer;
-      u.uShare.value = look.on ? share : 0;      // as the local dust: the eye would see none of it
+      // As the local dust: the eye would see none of it. Softer until it is the one chosen, and then the dust round the Sun steps back.
+      const chosen = !env.selectedId || env.selectedId() === profile.record;
+      DUST_LINK.wave = chosen ? share : 0;
+      u.uShare.value = look.on ? share * (chosen ? 1 : 0.5) : 0;
       u.uGain.value = look.gain;
       u.uViewH.value = (r && r.domElement && r.domElement.height) || (globalThis.innerHeight || 800);
       u.uMono.value = info.measured || info.look === 'measured' ? 1 : 0;
@@ -100,6 +103,6 @@ export function createHero(THREE, env = {}) {
     },
     ready: () => !!pts || !!failed,
     stats: () => ({ level, share, meshes: pts ? 1 : 0, textures: 0, points: pts ? pts.count : 0, bytes: pts ? pts.bytes : 0 }),
-    dispose() { gone = true; if (pts) { pts.geometry.dispose(); pts.material.dispose(); } if (group.parent) group.parent.remove(group); },
+    dispose() { gone = true; DUST_LINK.wave = 0; if (pts) { pts.geometry.dispose(); pts.material.dispose(); } if (group.parent) group.parent.remove(group); },
   };
 }
