@@ -38,7 +38,7 @@ jobs:
           npm i --no-save --silent playwright@1.49.1; npx playwright install --with-deps chromium >/dev/null 2>&1; node landing/shots.mjs
       - if: always()
         run: |
-          sudo apt-get install -y -qq imagemagick ffmpeg >/dev/null; cd out
+          sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq imagemagick ffmpeg >/dev/null; cd out
           for v in 1440 1920 390 320 rtl 390rtl still 390still; do case $v in 390*|320) G=8x; W=300x;; *) G=4x; W=560x;; esac; montage $v-*.jpg -tile $G -geometry $W+5+5 -background '#222' -quality 82 sheet-$v.jpg; done
           for v in 1440 390; do ffmpeg -loglevel error -y -sseof -13 -i video-$v/*.webm -c:v libx264 -crf 24 -pix_fmt yuv420p scroll-$v.mp4; done; rm -rf video-*; ls sheet* *.mp4
       - if: always()

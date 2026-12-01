@@ -82,7 +82,10 @@ check(audioSyncs.some((l) => /--cache-control "\$REVALIDATE"/.test(l) && /--incl
 check(code.indexOf('--include "*.json" --content-type "application/json; charset=utf-8" --delete') > code.indexOf('echo "==> the app"'), "and in the app's block, so an --assets-only deploy still stores nothing with s-maxage");
 check(/find "\$SITE\/audio" -name "\*\.json"/.test(code) && /PATHS\+=\("\/audio\/\$\{f#"\$SITE\/audio\/"\}"\)/.test(code), 'every audio index is invalidated by its own name');
 for (const f of ['cards/en/index.json', 'moments/fengyun-1c/index.json']) check(existsSync(join(ROOT, 'site/audio', f)), `site/audio/${f} exists (wikicard.js and the Fengyun-1C Moment read it)`);
-for (const p of revalidated.filter((x) => !x.startsWith('_gz/') && x !== 'share' && x !== 'audio' && x !== 'events')) check(invalidated.includes(`/${p}/*`) || (pageDirs.has(p) && byPagesDirs), `/${p}/* is invalidated on every deploy`);
+// CloudFront's /a/* reaches every file below /a/, so a listed folder covers the folders in it (welcome/ covers welcome/sky/), and nothing else does.
+const covered = (p, list = invalidated) => p.split('/').some((_, i, parts) => list.includes(`/${parts.slice(0, i + 1).join('/')}/*`));
+check(covered('a/b', ['/a/*']) && covered('a', ['/a/*']) && !covered('a/b', ['/b/*', '/a/b']) && !covered('ab', ['/a/*']) && !covered('a', ['/a/b/*']), 'a folder is covered by itself or a folder above it, and by nothing else');
+for (const p of revalidated.filter((x) => !x.startsWith('_gz/') && x !== 'share' && x !== 'audio' && x !== 'events')) check(covered(p) || (pageDirs.has(p) && byPagesDirs), `/${p}/* is invalidated on every deploy`);
 // events/ is an ordinary page directory (its HTML is in the loop over pages-dirs.txt, invalidated with the rest); its calendar files have a sync of their own.
 check(byPagesDirs && /--include "\*\.ics" --content-type "text\/calendar; charset=utf-8"/.test(code) && /path="events\/index\.html"/.test(readFileSync(join(ROOT, 'scripts/seo_pages.py'), 'utf8')), 'events/ is invalidated with pages-dirs.txt, and its .ics files are sent as text/calendar');
 check(pageDirs.has('print') && /path="print\/index\.html"/.test(readFileSync(join(ROOT, 'scripts/seo_print.py'), 'utf8')), 'print/ is a page of pages-dirs.txt (scripts/seo_print.py), which is why it is invalidated with them');
