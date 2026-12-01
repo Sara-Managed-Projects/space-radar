@@ -93,7 +93,7 @@ def pages(host: str) -> list[Page]:
         "<p>Pull depends on how much matter a world holds and on how far you stand from its middle. Saturn has the mass of about 95 Earths, but its surface is more than nine times "
         "farther from its middle, so you would weigh only about a seventh more there than at home.</p>\n"
         '<p><a href="../lab/orbit-and-escape-on-other-worlds/index.html">Try it in the Lab: how fast must you go to circle a world, or to leave it?</a></p>\n'
-        + cta("See these worlds on the map"),
+        + cta("See them on the map"),
         f"<p>Gravity: {sheets}</p>\n", "Your weight on other worlds", "Moon, Mars, Jupiter", "#F5C451")
 
     years = [r for r in rows if r["year_d"]]
@@ -101,7 +101,7 @@ def pages(host: str) -> list[Page]:
     age_page = make(
         host, "age-on-other-planets", "How old are you on other planets?",
         "Give a birth date and see your age in the years of Mercury, Mars, Jupiter or Pluto, and the day of your next birthday on each planet.",
-        '<p class="eyebrow">Time</p>\n<h1>How old are you on other planets?</h1>\n'
+        '<p class="eyebrow">Birthdays</p>\n<h1>How old are you on other planets?</h1>\n'
         '<p class="lead">A year is one trip round the Sun. Mercury needs 88 days for it and Neptune 165 of our years, so your age depends on where you count.</p>\n'
         '<div class="tool__in"><label for="tool-birth">Your birth date</label>\n'
         '<div class="ui-field"><input class="ui-field__in" id="tool-birth" type="date" min="1900-01-01" autocomplete="off" translate="no"></div>\n'
@@ -116,11 +116,11 @@ def pages(host: str) -> list[Page]:
         "<p>A planet farther from the Sun has a longer way to go and moves more slowly along it. Johannes Kepler found the rule in 1618: "
         "the square of the year grows as the cube of the distance.</p>\n"
         '<p><a href="../lab/keplers-third-law-race/index.html">Try it in the Lab: race the planets under Kepler\'s third law</a></p>\n'
-        + cta("Watch the planets go round on the map"),
+        + cta("See them on the map"),
         f"<p>Lengths of the years: {sheets}</p>\n", "Your age on other planets", "and your next birthday", "#63E0A4")
 
     far = [r for r in rows if r["sun_mkm"] and r["world"] not in ("earth", "moon")]
-    f_rows = [(r["world"], {}, [f'{r["sun_mkm"]:,.0f}'.replace(",", " "), f'{r["sun_mkm"] / by["earth"]["sun_mkm"]:.2f}', f'{light_minutes(r["sun_mkm"]):.1f}', "–", "–"]) for r in far]
+    f_rows = [(r["world"], {}, ["–", "–", f'{r["sun_mkm"]:.0f}', f'{light_minutes(r["sun_mkm"]):.1f}']) for r in far]
     far_page = make(
         host, "how-far-are-the-planets", "How far away are the planets right now?",
         "The distance of every planet from the Earth this minute, worked out in your browser, with the minutes light needs to cross it.",
@@ -130,15 +130,15 @@ def pages(host: str) -> list[Page]:
         '<p class="dim" id="tool-when" hidden>Worked out for <time id="tool-time" translate="no"></time>, UTC.</p>\n'
         '<p class="dim" id="tool-failed" hidden>The distances could not be worked out in this browser. The table still shows the mean distances from the Sun.</p>\n'
         "<noscript><p>The distances from the Earth are worked out in your browser, so they need JavaScript. The mean distances from the Sun do not.</p></noscript>\n"
-        + table("tool-table", ["World", "Mean distance from the Sun (million km)", "The same in Earth distances", "Light from the Sun takes (minutes)",
-                               "From the Earth now (million km)", "Its light takes (minutes)"], f_rows)
+        + table("tool-table", ["World", "From the Earth now (million km)", "Its light takes (minutes)", "Mean distance from the Sun (million km)",
+                               "Light from the Sun takes (minutes)"], f_rows)
         + '<div class="callout callout--note"><p><strong>Modelled.</strong> The places now are computed from a model of the orbits (Astronomy Engine), not measured by us, and nothing is fetched. '
         "They are the straight-line distances between the middles of the two worlds at this moment. Light set out earlier, when the planet stood a little elsewhere; the minutes leave that out. "
         "Pluto is a dwarf planet.</p></div>\n"
         "<h2>Which planet is nearest to the Earth?</h2>\n"
         "<p>Venus comes closest of all, but it does not stay. On average over the years, Mercury is the nearest planet, because it never goes far from the Sun, while Venus and Mars spend much of their time on its far side.</p>\n"
         '<p><a href="../lab/light-speed-road-trip/index.html">Try it in the Lab: ride with the light from the Sun to Neptune</a></p>\n'
-        + cta("See where the planets are on the map"),
+        + cta("See them on the map"),
         f"<p>Mean distances: {sheets} Places now: Astronomy Engine (MIT). Speed of light: 299 792.458 km/s, exact by definition.</p>\n",
         "How far are the planets now?", "and how long light takes", "#6EC3FF")
     return [weight_page, age_page, far_page]
