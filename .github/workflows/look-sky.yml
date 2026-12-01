@@ -1,18 +1,38 @@
 name: look-sky
 on: { push: { branches: ['look/sky-film'] } }
-permissions: { contents: read, actions: read }
+permissions: { contents: read }
 jobs:
-  strip:
+  stills:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env: { GH_TOKEN: '${{ github.token }}' }
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: { set: [saturn] }
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
       - run: |
           set -euo pipefail
-          mkdir -p in out; gh run download 46741869449 -D in
-          pip install -q pillow; python3 landing/strip.py
-          ls -la out; test -s out/strip-390.jpg
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          mkdir -p site/data/v1 out; cd site/data/v1; curl -sSf -O https://www.spaceradar.ai/data/v1/index.json
+          python3 -c "
+          import json,subprocess
+          bad=0
+          for k,v in json.load(open('index.json'))['snapshots'].items():
+              for n in [k+'.json']+([v['columns']['path']] if v.get('columns') else []): bad+=subprocess.run(['curl','-sSf','-O','https://www.spaceradar.ai/data/v1/'+n]).returncode!=0
+          print('files not fetched', bad)"
+          cd ../../..; nohup python3 tools/serve.py site 8450 >/dev/null 2>&1 & sleep 4
+          CHROME=/usr/bin/google-chrome timeout 5400 node tools/cdp.mjs "http://127.0.0.1:8450/index.html?look=1&set=${{ matrix.set }}" landing/film2.probe.js --width=960 --height=540 --dpr=2 --net=4g --shot-dir=out --block=celestrak.org,ll.thespacedevs.com --timeout=5000000 | tee out/log.json
+          N=$(find out -name '*.png' | wc -l); echo "pictures $N"; test "$N" -eq $([ ${{ matrix.set }} = m82 ] && echo 48 || echo 36)
+          pip install -q pillow
+          python3 -c "
+          import glob,sys
+          from PIL import Image
+          bad=0
+          for p in sorted(glob.glob('out/*.png')):
+              d=Image.open(p).convert('L').resize((192,108)); m=sum(d.getdata())/(192*108); lit=sum(v>60 for v in d.getdata())/(192*108); print(p,round(m,1),round(lit,4)); bad+=lit<0.02
+          sys.exit(bad>0)"
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: strip, path: out, retention-days: 7 }
+        with: { name: "legs-${{ matrix.set }}", path: out, retention-days: 7 }

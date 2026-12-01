@@ -24,7 +24,7 @@ if (PLANET) {
   sr.setStage(leg); sr.worlds.preload(leg); await sleep(20000);
   if (leg === 'earth') { sats = sr.records().filter((r) => /^sat-/.test(r.id)); out.push({ catalogue: sats.length }); }
   const w = worldRecords().find((r) => r.id === leg), R0 = w.meta.radiusKm / sr.stage.unitKm, up = cam.up.clone().normalize();
-  const K = leg === 'earth' ? { ph: [46, 64], el: [2, 5], ax: [0.75, 0.95], ay: [-0.2, 0] } : { ph: [14, 9], el: [22, 16], ax: [0.1, 0], ay: [0, 0.05] };
+  const K = leg === 'earth' ? { ph: [46, 64], el: [2, 5], ax: [0.75, 0.95], ay: [-0.2, 0] } : { ph: [4, -2], el: [22, 18], ax: [0.1, 0], ay: [0, 0.05] };
   const D = leg === 'earth' ? [2.05, 3.1] : [7.4, 4.9];
   for (const i of ONLY) { const u = ease(i / (N - 1)), m = (a) => a[0] + (a[1] - a[0]) * u, dist = D[0] * Math.pow(D[1] / D[0], u); if (leg === 'earth') sr.clock.goTo(T0 + i * 20000);
     const sn = sr.worlds.sunDirOf(leg), S = up.clone().set(sn.x, sn.y, sn.z).normalize(); let off; const e = m(K.el) * Math.PI / 180;
