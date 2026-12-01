@@ -56,6 +56,38 @@
 .foot p{color:var(--dim);font-size:.93rem;max-width:30rem}.foot__n{font-size:.85rem!important}.foot nav a{color:#c5cdda;text-decoration:none;padding:.4rem 0;font-size:.95rem}.foot nav a:hover{color:var(--atm)}.foot__h{margin:0 0 .6rem!important;color:var(--dim)!important}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 
+/* filters: begin (the one filter row of every site: the journal's and the games' orbit pills, 2026-11-30. Byte for byte the public
+   repo's site/css/static.css block; web-kit/tests/test_webkit.mjs --public holds both equal. A pill is a link, or a <button
+   aria-pressed> where the page filters in place.) */
+.orbits{width:min(100% - 2*var(--g),var(--wrap));margin:0 auto}
+.orbits ul{list-style:none;margin:0;padding:.6rem 0 1.2rem;display:flex;gap:.7rem;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+@media(min-width:900px){.orbits ul{flex-wrap:wrap;overflow:visible}}
+@media(max-width:899px){.orbits ul{mask:linear-gradient(90deg,var(--bg) calc(100% - 2.5rem),transparent)}.orbits ul:dir(rtl){mask:linear-gradient(-90deg,var(--bg) calc(100% - 2.5rem),transparent)}.orbits ul::after{content:"";flex:0 0 1.75rem}}
+.orbits .ui-orbit{scroll-snap-align:start}
+.orbits :is(a,button):not(.ui-orbit){display:inline-flex;align-items:center;gap:.6rem;margin:0;padding:.4rem 1rem .4rem .4rem;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--tx);text-decoration:none;white-space:nowrap;font:600 .8rem/1 var(--cap);letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--a) 42%,transparent);transition:background .3s,box-shadow .3s;scroll-snap-align:start;cursor:pointer}
+.orbits :is(a,button):not(.ui-orbit):dir(rtl){padding:.4rem .4rem .4rem 1rem}
+.orbits :is(a,button):not(.ui-orbit):hover,.orbits :is(a,button):not(.ui-orbit):is([aria-current],[aria-pressed=true]){background:color-mix(in oklab,var(--a) 16%,transparent);box-shadow:inset 0 0 0 1px var(--a)}
+.orbits small{color:var(--dim);font:inherit;letter-spacing:0}
+.orb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--a);background:color-mix(in oklab,var(--a) 14%,var(--bg))}
+.orb svg{width:18px;height:18px}
+.orb::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px dashed color-mix(in oklab,var(--a) 60%,transparent)}
+@media(prefers-reduced-motion:no-preference){.orb::after{animation:spin 18s linear infinite}.orbits :is(a,button):hover .orb::after{animation-duration:4s}@keyframes spin{to{rotate:1turn}}}
+.filters{display:grid;gap:.2rem;margin-top:1.4rem}.filters .orbits{width:auto;margin:0;min-width:0}.filters .orbits ul{padding:.35rem 0 .5rem}
+.filters__r{display:grid;align-items:center;gap:0 1rem}.filters__k{margin:0;font:600 .72rem/1 var(--cap);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+@media(min-width:760px){.filters__r{grid-template-columns:6.5rem minmax(0,1fr)}}
+@media(max-width:759px){.filters__k{margin-top:.6rem}}
+.filters__f{min-width:0;padding:.35rem 0 .5rem}.filters__f>.find__i{display:block;width:100%;max-width:40rem}
+.find__i{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:48px;margin:0;padding:0 1.1rem;border:0;border-radius:999px;background:var(--panel);color:var(--tx);font:400 1rem var(--sans);box-shadow:inset 0 0 0 1px var(--line)}
+.find__i::placeholder{color:var(--dim)}.find__i:focus-visible{outline:2px solid var(--atm);outline-offset:2px}
+select.find__i{padding-right:2.6rem;text-overflow:ellipsis;cursor:pointer;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239AA4B2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1rem center/16px 16px}
+select.find__i:dir(rtl){padding:0 1.1rem 0 2.6rem;background-position:left 1rem center}
+/* filters: end */
+.orbits small{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.74rem}
+/* phones: the header's right-hand group stays on the logo's line at every width (2026-11-30). Subscribe and the map's button become
+   44 px icons that keep their words for a reader; the name gives way, then goes (the mark is the link, and has its own label). */
+@media(max-width:719px){.top .brand{min-width:0;min-height:60px}.top .brand .sr{display:none}.top__r{flex:none;gap:.4rem}.top .brand__t{max-width:calc(100vw - 14.7rem);overflow:hidden;text-overflow:ellipsis;line-height:1.3}.top__in:has(.srch:not([hidden])) .brand__t{max-width:calc(100vw - 17.9rem)}.top .btn--sub{position:relative;width:44px;height:44px;min-height:44px;padding:0;gap:0;justify-content:center;font-size:0}.top .btn--sub svg{width:20px;height:20px}}
+@media(max-width:520px){.top__r>.btn:is(.btn--map,.btn--ghost):not(.btn--sub){width:44px;height:44px;min-height:44px;padding:0;gap:0;justify-content:center;font-size:0}.top__r>.btn:is(.btn--map,.btn--ghost):not(.btn--sub) span{font-size:0}.top__r>.btn:is(.btn--map,.btn--ghost):not(.btn--sub)::before{content:"";width:22px;height:22px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18'/%3E%3Cpath d='M12 3a14 14 0 0 1 4 9 14 14 0 0 1-4 9 14 14 0 0 1-4-9 14 14 0 0 1 4-9Z'/%3E%3C/svg%3E") center/contain no-repeat}}
+@media(max-width:359px){.top .brand__t{display:none}}
 /* --- the kit's subscribe form (web-kit/css/subscribe.css; the markup is scripts/seo_subscribe.py) --------------- */
 /* subscribe: begin (the same rules as css/subscribe.css, which the map's popover loads; tests/test_subscribe_form.mjs holds the two equal) */
 .sub{--sc:var(--a,var(--atm));display:grid;gap:1rem 2rem;align-items:start}
@@ -85,7 +117,7 @@
 
 /* --- these pages' own rules, on the kit's tokens --------------------------------------------------------------- */
 /* The header: the map's own button says "Open the 3D map"; on a narrow phone only "3D map", and Subscribe is its envelope. */
-@media(max-width:520px){.top .btn--sub span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.btn--sub{padding:.6rem}}
+@media(max-width:719px){.top .btn--sub span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:400px){.top .btn--map .xs,.top .btn--ghost .xs{display:none}}
 /* The page head (the journal's listing head, .ch): the eyebrow, the h1 at the page-title scale, the lead, the one action. */
 main{display:block}
