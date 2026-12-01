@@ -1,0 +1,41 @@
+/* welcome/sky/sky.css -- "The whole sky, live" (internal #663): the objects are alone on black, the words stand beside them. */
+.sky section{position:relative}
+.sky h2{font-size:clamp(2.6rem,6vw,7rem);line-height:.98;max-width:13ch}
+.legs{height:1500vh}
+.legs__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:black}
+.legs__first,.legs canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.say{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}
+.say.in{opacity:1}.say.in a{pointer-events:auto}
+.cap{position:absolute;inset:auto auto 4.5svh max(20px,4vw);inset-inline:max(20px,4vw) auto;max-width:46ch;font-size:clamp(1rem,1.2vw,1.6rem);line-height:1.4;color:var(--tx)}
+.hero{position:absolute;inset:auto auto 17svh max(20px,4vw);inset-inline:max(20px,4vw) auto;display:grid;gap:22px;justify-items:start;width:min(38vw,44rem)}
+.hero h1{font-size:clamp(3.6rem,8.6vw,11rem);line-height:.88;max-width:6ch}
+.hero .lead{max-width:24ch;color:var(--tx)}
+.cue{position:absolute;bottom:2svh;inset-inline:0;text-align:center;z-index:2;font-size:.94rem;transition:opacity .4s}.cue.gone{opacity:0}
+.scene{height:100svh;min-height:640px;overflow:clip}
+.scene picture{position:absolute;inset:0;display:block}
+.scene>div{position:absolute;inset:auto max(20px,4vw) 8svh;display:grid;gap:20px;justify-items:start;z-index:1}
+.scene::after{content:"";position:absolute;inset:34% 0 0;background:linear-gradient(transparent,black);opacity:.82;pointer-events:none}
+.scene .lead{color:var(--tx)}
+.count .num{font-size:clamp(4.4rem,16vw,18rem)}
+.trips{padding-block:16svh 0}.trips h2{padding-inline:max(20px,4vw)}
+.trips__row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6svh!important}
+.trips__row li{position:relative;height:72svh;overflow:clip}
+.trips__row a{position:absolute;inset:0;text-decoration:none}.trips__row picture{position:absolute;inset:0;display:block}
+.trips__row a::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,black);opacity:.88}
+.trips__row b{position:absolute;inset:auto 20px 24px;z-index:1;font:600 clamp(1.3rem,1.9vw,2.4rem)/1.05 var(--head)}
+.lab{height:100svh;min-height:720px;overflow:clip;background:radial-gradient(circle at 66% 50%,color-mix(in srgb,var(--atm) 9%,black),black 62%)}
+.lab__sky{position:absolute;inset:0;inset-inline-start:34%;width:66%;height:100%;touch-action:pan-y;cursor:grab}.lab__sky.held{cursor:grabbing;touch-action:none}
+.lab__say{position:absolute;inset:auto auto 10svh max(20px,4vw);inset-inline:max(20px,4vw) auto;display:grid;gap:22px;justify-items:start;width:min(36vw,34rem)}
+.lab__do{display:flex;flex-wrap:wrap;gap:8px}.lab__do .ui-btn{min-height:44px}
+.lab .lead{color:var(--tx)}
+.last h2{font-size:clamp(3.2rem,8.4vw,10rem);max-width:9ch}
+.still{display:none}
+:is(.nojs .legs,.legs.stills){height:auto}:is(.nojs .legs,.stills) .legs__stage{position:static;height:auto;overflow:visible}
+:is(.nojs .legs,.stills) :is(canvas,.legs__first,.cue){display:none}
+:is(.nojs .legs,.stills) .say{position:relative;inset:auto;opacity:1;height:100svh;min-height:560px;overflow:clip;pointer-events:auto;transition:none}
+:is(.nojs .legs,.stills) .still{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+:is(.nojs .legs,.stills) .s-earth .still{object-fit:cover;object-position:70% 50%}
+@media(max-aspect-ratio:6/5){.hero{inset:11svh 20px auto;width:auto;gap:14px}.hero h1{font-size:clamp(3.2rem,16vw,7rem);max-width:none}.hero .go{position:fixed;inset:auto}
+.hero .go{position:static}.hero .lead{max-width:30ch}.legs__first img{object-position:72% 50%}.cap{inset:auto 20px 6svh;max-width:none}.legs{height:1150vh}
+.lab__sky{inset:0 0 auto;width:100%;height:56%}.lab__say{inset:auto 20px 5svh;width:auto;gap:16px}.trips__row{grid-template-columns:1fr 1fr}.trips__row li{height:44svh}.trips__row li:first-child{grid-column:1/-1}.walk img{object-position:62% 50%}}
+@media(prefers-reduced-motion:reduce){.say,.cue{transition:none}}

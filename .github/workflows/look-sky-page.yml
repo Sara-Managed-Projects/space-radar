@@ -1,0 +1,49 @@
+name: look-sky-page
+on: { push: { branches: ['look/sky-page'] } }
+permissions: { contents: read, actions: read }
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Build
+        run: |
+          set -euo pipefail
+          mkdir -p a b frames out; gh run download 46741869449 -D a; gh run download 46749391836 -D b
+          for l in earth cartwheel; do cp -r a/legs-$l frames/$l; done; for l in saturn eskimo m82; do cp -r b/legs-$l frames/$l; done
+          pip install -q pillow; python3 scripts/build_welcome_sky.py frames out/media | tee out/build.txt
+          cp site/welcome/sky/media.json site/welcome/sky/index.html out/
+      - name: Tests
+        run: |
+          set -euo pipefail
+          { node tests/test_landing_sky.mjs; node tests/test_landing_pages.mjs; python3 tests/test_welcome_media.py; } 2>&1 | tee out/tests.txt
+      - name: Pictures
+        run: |
+          set -euo pipefail
+          O=$(python3 -c "import json;print(json.load(open('site/welcome/sky/media.json'))['key'])"); mkdir -p site/welcome-media; cp -r out/media site/welcome-media/$O
+          python3 - <<'P'
+          import json,os,urllib.request
+          d=json.load(open('site/welcome/media.json')); n=0
+          for f in d['files']:
+              if '/' in f: continue
+              p=f"site/welcome-media/{d['key']}/{f}"; os.makedirs(os.path.dirname(p),exist_ok=True); urllib.request.urlretrieve(f"https://www.spaceradar.ai/welcome-media/{d['key']}/{f}",p); n+=1
+          print('night files',n)
+          P
+          mkdir -p site/data/v1; curl -sSf -o site/data/v1/index.json https://www.spaceradar.ai/data/v1/index.json
+          (cd site && nohup python3 -m http.server 8177 --bind 127.0.0.1 >/dev/null 2>&1 &); sleep 2
+          npm i --no-save --silent playwright@1.49.1; npx playwright install --with-deps chromium >/dev/null 2>&1; node landing/shots.mjs
+      - if: always()
+        run: |
+          sudo apt-get install -y -qq imagemagick ffmpeg >/dev/null; cd out
+          for v in 1440 1920 390 320 rtl 390rtl still 390still; do case $v in 390*|320) G=8x; W=300x;; *) G=4x; W=560x;; esac; montage $v-*.jpg -tile $G -geometry $W+5+5 -background '#222' -quality 82 sheet-$v.jpg; done
+          for v in 1440 390; do ffmpeg -loglevel error -y -sseof -13 -i video-$v/*.webm -c:v libx264 -crf 24 -pix_fmt yuv420p scroll-$v.mp4; done; rm -rf video-*; ls sheet* *.mp4
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: page, path: "out\n!out/media", retention-days: 7 }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: media, path: out/media, retention-days: 7 }

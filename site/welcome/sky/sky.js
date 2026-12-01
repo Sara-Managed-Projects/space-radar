@@ -1,0 +1,59 @@
+// welcome/sky/sky.js -- "The whole sky, live" (internal #663): five filmed legs the scroll turns, and an orbit to throw. Words, header and the live count are ../welcome.js.
+import { clamp, readShare, filmAllowed, loadOrder, ease } from '../welcome.js';
+/** Where a leg sits in the film: name, frames, and, for a tall screen, how many picture widths fill the screen's and which point of the picture is in its middle. */
+export const LEGS = [{ id: 'earth', n: 36, tall: 2, cx: 0.72 }, { id: 'saturn', n: 36, tall: 1.28, cx: 0.5 }, { id: 'eskimo', n: 36, tall: 2, cx: 0.5 }, { id: 'm82', n: 48, tall: 1.5, cx: 0.5 }, { id: 'cartwheel', n: 36, tall: 2.1, cx: 0.5 }];
+export const TOTAL = LEGS.reduce((s, l) => s + l.n, 0);
+/** The share of a leg that is spent fading on black, at each end. */
+export const FADE = 0.09;
+/** The leg at share `p`, its own share `u`, and how lit it is: the first leg has no fade in, the last none out. */
+export function legAt(p) { let x = clamp(p, 0, 1) * TOTAL, k = 0; while (k < LEGS.length - 1 && x >= LEGS[k].n) x -= LEGS[k++].n; const u = clamp(x / LEGS[k].n, 0, 1); const a = k === 0 ? 1 : clamp(u / FADE, 0, 1), b = k === LEGS.length - 1 ? 1 : clamp((1 - u) / FADE, 0, 1); return { k, u, light: Math.min(a, b) }; }
+/** The film's share where leg `k` begins. */
+export const startOf = (k) => LEGS.slice(0, k).reduce((s, l) => s + l.n, 0) / TOTAL;
+/** The frame of a leg at its share, with its fraction: the fades hold its ends still. */
+export const frameOf = (leg, u) => clamp((u - FADE / 2) / (1 - FADE), 0, 1) * (leg.n - 1);
+/** The picture's place on a screen: a wide screen is covered, a tall one gets the whole object on black. */
+export function place(leg, W, H, w, h) { const tall = W / H < 1.2, k = tall ? (W / w) * leg.tall : Math.max(W / w, H / h); return { x: tall ? W / 2 - leg.cx * w * k : (W - w * k) / 2, y: (tall ? H * 0.43 : H / 2) - (h * k) / 2, w: w * k, h: h * k }; }
+/** A thrown planet, one step of a leapfrog: the star is at 0, 0 and its pull is 1. */
+export function step(b, dt) { const pull = (x, y) => { const d = Math.hypot(x, y) ** 3; return [-x / d, -y / d]; }; let [ax, ay] = pull(b.x, b.y); const vx = b.vx + ax * dt / 2, vy = b.vy + ay * dt / 2, x = b.x + vx * dt, y = b.y + vy * dt; [ax, ay] = pull(x, y); return { x, y, vx: vx + ax * dt / 2, vy: vy + ay * dt / 2 }; }
+export const energy = (b) => (b.vx ** 2 + b.vy ** 2) / 2 - 1 / Math.hypot(b.x, b.y);
+function legs(sec, reduced) {
+  if (reduced || !filmAllowed(navigator, reduced)) { sec.classList.add('stills'); return; }
+  const cv = sec.querySelector('canvas'), x = cv.getContext('2d'), small = innerWidth < 700, dir = sec.dataset.dir, says = [...sec.querySelectorAll('.say')], cue = sec.querySelector('.cue');
+  const pics = LEGS.map((l) => new Array(l.n)); let at = 0, want = 0, raf = 0, last = '', opening = 0;
+  const near = (k, i) => { const a = pics[k]; for (let d = 0; d < a.length; d++) { if (a[i - d]) return i - d; if (a[i + d]) return i + d; } return -1; };
+  const paint = () => { const { k, u, light } = legAt(at), f = frameOf(LEGS[k], u), i = Math.floor(f), got = near(k, i), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr), next = got === i && pics[k][i + 1] ? f - i : 0, key = `${k} ${got} ${next.toFixed(2)} ${light.toFixed(2)} ${W} ${H}`; if (got < 0 || key === last) return; last = key; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } x.globalAlpha = 1; x.fillStyle = 'black'; x.fillRect(0, 0, W, H); const put = (im, al) => { const r = place(LEGS[k], W, H, im.width, im.height); x.globalAlpha = al; x.drawImage(im, r.x, r.y, r.w, r.h); }; put(pics[k][got], light); if (next > 0.01) put(pics[k][got + 1], light * next); cv.dataset.on = `${LEGS[k].id} ${got}`; };
+  const share = () => { const r = sec.getBoundingClientRect(); return readShare(r.top, r.height, innerHeight); };
+  const words = () => { const p = share(), { k, u } = legAt(p); says.forEach((el, i) => el.classList.toggle('in', i === k && (u > FADE || !k) && (u < 1 - FADE || k === LEGS.length - 1))); if (cue) cue.classList.toggle('gone', p > 0.004); };
+  const tick = () => { raf = 0; at += (want - at) * 0.12; if (Math.abs(want - at) < 0.0002) at = want; paint(); if (at !== want) raf = requestAnimationFrame(tick); };
+  const LEAD = 0.04, moved = () => { words(); const p = share(); if (p <= 0.0005 && opening) return; opening = 0; want = LEAD + p * (1 - LEAD); if (!raf) raf = requestAnimationFrame(tick); };
+  const get = (k, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${dir}/${LEGS[k].id}/${small ? 's' : 'l'}${String(i).padStart(3, '0')}.webp`; return im.decode().then(() => { pics[k][i] = im; }).catch(() => {}); };
+  const queue = LEGS.flatMap((l, k) => loadOrder(l.n).filter((i) => !small || i % 2 === 0 || i === l.n - 1).map((i) => [k, i])); let busy = 0;
+  const pull = () => { while (busy < 6 && queue.length) { const here = legAt(at).k, j = Math.max(0, queue.findIndex((q) => q[0] >= here)), [k, i] = queue.splice(j, 1)[0]; if (pics[k][i]) continue; busy++; get(k, i).then(() => { last = ''; paint(); }).finally(() => { busy--; pull(); }); } };
+  addEventListener('scroll', moved, { passive: true }); addEventListener('resize', () => { last = ''; paint(); moved(); }); words();
+  // the film is asked for at the first scroll; a visitor who only looks at the top pays for the opening alone
+  if (scrollY > 0) { moved(); pull(); return; } addEventListener('scroll', pull, { once: true, passive: true });
+  const first = Math.floor(frameOf(LEGS[0], legAt(LEAD).u)) + 1;
+  const open = () => Promise.all(Array.from({ length: first + 1 }, (_, i) => get(0, i))).then(() => { if (scrollY > 0 || !pics[0][0]) return; opening = 1; const t0 = performance.now(), go = (t) => { if (!opening) return; at = LEAD * ease(t - t0, 4200); paint(); if (t - t0 < 4200) requestAnimationFrame(go); }; requestAnimationFrame(go); });
+  if (document.readyState === 'complete') open(); else addEventListener('load', open);
+}
+/** The orbit you throw: drag from the planet and let go. Still until it is thrown; it rests when it leaves, falls in or is off the screen. */
+function lab(box, reduced) {
+  const cv = box.querySelector('canvas'), x = cv.getContext('2d'); let b = { x: 1, y: 0, vx: 0, vy: 1 }, trail = [], run = false, drag = null, vis = false, raf = 0, dpr = 1, W = 0, H = 0, S = 1;
+  const css = getComputedStyle(box), ember = css.getPropertyValue('--ember').trim() || 'orange', atm = css.getPropertyValue('--atm').trim() || 'white';
+  const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.width = Math.round(cv.clientWidth * dpr); H = cv.height = Math.round(cv.clientHeight * dpr); S = Math.min(W, H) / 4.2; draw(); };
+  const path = (o, n) => { const pts = []; let q = { ...o }; for (let i = 0; i < n; i++) { q = step(q, 0.012); pts.push(q); if (Math.hypot(q.x, q.y) < 0.09 || Math.hypot(q.x, q.y) > 9) break; } return pts; };
+  const line = (pts, colour, w, al) => { x.globalAlpha = al; x.strokeStyle = colour; x.lineWidth = w * dpr; x.beginPath(); pts.forEach((q, i) => (i ? x.lineTo(W / 2 + q.x * S, H / 2 - q.y * S) : x.moveTo(W / 2 + q.x * S, H / 2 - q.y * S))); x.stroke(); x.globalAlpha = 1; };
+  const draw = () => { x.clearRect(0, 0, W, H); line(path(b, 900), atm, 1.2, 0.5); if (trail.length > 1) line(trail, 'white', 2.4, 0.9); const g = x.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, S * 0.55); g.addColorStop(0, 'white'); g.addColorStop(0.14, ember); g.addColorStop(1, 'transparent'); x.fillStyle = g; x.beginPath(); x.arc(W / 2, H / 2, S * 0.55, 0, 7); x.fill(); const px = W / 2 + b.x * S, py = H / 2 - b.y * S; if (!run) { x.strokeStyle = 'white'; x.globalAlpha = 0.8; x.lineWidth = 2 * dpr; x.beginPath(); x.moveTo(px, py); x.lineTo(px + b.vx * S * 0.5, py - b.vy * S * 0.5); x.stroke(); x.globalAlpha = 1; } x.fillStyle = atm; x.beginPath(); x.arc(px, py, 11 * dpr, 0, 7); x.fill(); };
+  const tick = () => { raf = 0; if (!run || !vis) return; for (let i = 0; i < 3; i++) b = step(b, 0.006); trail.push({ x: b.x, y: b.y }); if (trail.length > 260) trail.shift(); const d = Math.hypot(b.x, b.y); if (d < 0.09 || d > 9) stop(); draw(); if (run) raf = requestAnimationFrame(tick); };
+  const stop = () => { run = false; b = { x: 1, y: 0, vx: 0, vy: 1 }; trail = []; };
+  const go = () => { if (reduced) { trail = path(b, 900); draw(); return; } run = true; if (!raf) raf = requestAnimationFrame(tick); };
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: ((e.clientX - r.left) * dpr - W / 2) / S, y: (H / 2 - (e.clientY - r.top) * dpr) / S }; };
+  cv.addEventListener('pointerdown', (e) => { const p = pos(e); if (Math.hypot(p.x - b.x, p.y - b.y) > 0.5) return; run = false; trail = []; b = { x: 1, y: 0, vx: 0, vy: 0 }; drag = p; cv.setPointerCapture(e.pointerId); cv.classList.add('held'); draw(); });
+  cv.addEventListener('pointermove', (e) => { if (!drag) return; const p = pos(e); b.vx = clamp((p.x - b.x) * 2, -2, 2); b.vy = clamp((p.y - b.y) * 2, -2, 2); draw(); });
+  const up = () => { if (!drag) return; drag = null; cv.classList.remove('held'); if (Math.hypot(b.vx, b.vy) < 0.05) b = { x: 1, y: 0, vx: 0, vy: 1 }; go(); };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  box.querySelectorAll('[data-throw]').forEach((el) => el.addEventListener('click', () => { run = false; trail = []; b = { x: 1, y: 0, vx: 0, vy: Number(el.dataset.throw) }; go(); }));
+  new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && run && !raf) raf = requestAnimationFrame(tick); }, { threshold: 0.2 }).observe(cv); addEventListener('resize', size); size();
+}
+export function start() { const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; document.querySelectorAll('[data-legs]').forEach((s) => legs(s, reduced)); document.querySelectorAll('[data-orbit]').forEach((s) => lab(s, reduced)); }
+if (typeof document !== 'undefined') start();
