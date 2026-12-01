@@ -6,6 +6,7 @@
 // lanes, the knots of young stars and the dust lifted off the core are noise of ours, shaped by eye after Hubble's picture.
 // THE GAS: Chandra's picture on the sky (data/deep/pn-el-gordo-gas.bin, a grid of 160 x 160), its depth a model: as deep as it is wide,
 // narrow at the head and opening behind it. One draw call; drawn over its bounding box only; 18 to 44 steps a pixel.
+export const UNDER_MEASURED = { light: 'same' };   // its colours go to grey with the points' (photogalaxy.js)
 const D = Math.PI / 180;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 // M82's disc: position angle 65, inclination 80, the north-west side near (scripts/build_deep_photo_c.py M82)

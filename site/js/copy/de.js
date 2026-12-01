@@ -108,7 +108,7 @@ const TYPES = {
   'globular cluster': 'Kugelsternhaufen',
   'open cluster': 'offener Sternhaufen',
   'dwarf spheroidal galaxy': 'sphäroidale Zwerggalaxie',
-  'wave of gas clouds in the Milky Way': 'Welle aus Gaswolken in der Milchstraße', 'ring galaxy': 'Ringgalaxie', 'spiral galaxy': 'Spiralgalaxie',
+  'wave of gas clouds in our galaxy': 'Welle aus Gaswolken in der Milchstraße', 'ring galaxy': 'Ringgalaxie', 'spiral galaxy': 'Spiralgalaxie',
   'emission nebula': 'Emissionsnebel',
   'planetary nebula': 'planetarischer Nebel',
   'dwarf irregular galaxy': 'irreguläre Zwerggalaxie',

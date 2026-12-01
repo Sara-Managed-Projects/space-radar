@@ -87,7 +87,7 @@ const TYPES = {
   'globular cluster': 'amas globulaire',
   'open cluster': 'amas ouvert',
   'dwarf spheroidal galaxy': 'galaxie naine sphéroïdale',
-  'wave of gas clouds in the Milky Way': 'vague de nuages de gaz dans la Voie lactée', 'ring galaxy': 'galaxie en anneau', 'spiral galaxy': 'galaxie spirale',
+  'wave of gas clouds in our galaxy': 'vague de nuages de gaz dans la Voie lactée', 'ring galaxy': 'galaxie en anneau', 'spiral galaxy': 'galaxie spirale',
   'emission nebula': 'nébuleuse en émission',
   'planetary nebula': 'nébuleuse planétaire',
   'dwarf irregular galaxy': 'galaxie naine irrégulière',
