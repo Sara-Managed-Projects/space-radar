@@ -3,7 +3,8 @@ import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
 import { mkdirSync, writeFileSync, readFileSync, statSync } from 'node:fs';
 mkdirSync('out', { recursive: true });
-const LATE = ['js/scene/stars3d.js', 'js/scene/dsoglow.js', 'js/scene/liveclouds.js', 'js/data/starsnotable.js'];
+const LATE = ['js/scene/stars3d.js', 'js/scene/dsoglow.js', 'js/scene/galaxy.js', 'js/scene/liveclouds.js', 'js/scene/stars3dtiles.js', 'js/scene/clusters.js', 'js/scene/pickindex.js', 'js/data/gibs.js'];
+const got = (page) => page.evaluate((L) => [...new Set(performance.getEntriesByType('resource').map((e) => L.find((l) => e.name.endsWith(l))).filter(Boolean))], LATE);
 const res = {}; let bad = 0;
 const ok = (c, what) => { console.log(`${c ? 'ok  ' : 'FAIL'} ${what}`); if (!c) bad++; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -33,7 +34,7 @@ const toStars = async (page) => page.evaluate(async () => {
   while (!(sr.stars3d.count() > 0 && sr.stars3d.records().length > 0) && performance.now() - t < 180000) await new Promise((r) => setTimeout(r, 50));
   return { ms: Math.round(performance.now() - t), count: sr.stars3d.count(), names: sr.stars3d.records().length };
 });
-const only = (process.argv[2] || 'ABCD');
+const only = (process.argv[2] || 'ABCDE');
 const run = async (id, name, fn) => { if (!only.includes(id)) return; console.log(`\n== ${name}`); try { await fn(); } catch (e) { ok(false, `${name} threw: ${String(e && e.stack || e).slice(0, 700)}`); } };
 
 await run('B', 'a rung straight after the catalogues, branch and main', async () => {
@@ -51,10 +52,15 @@ await run('A', 'the features', async () => {
   const page = await open('http://127.0.0.1:8178/?sw=0&look=1');
   const early = await page.evaluate((LATE) => performance.getEntriesByType('resource').filter((e) => LATE.some((l) => e.name.endsWith(l)) && e.startTime < (window.__readyAt || Infinity)).map((e) => e.name), LATE);
   ok(early.length === 0, `none of the late modules before sr:layers-ready (${early})`);
-  ok(await until(page, () => window.spaceRadar.stars3d.records().length > 3000 && window.spaceRadar.dsoGlow.count() > 50, 120000), 'the stars and the glows come by themselves after the first visit, with no rung asked for');
-  const t = await page.evaluate((LATE) => performance.getEntriesByType('resource').filter((e) => LATE.some((l) => e.name.endsWith(l))).map((e) => [e.name.split('/').pop(), Math.round(e.startTime - window.__readyAt)]), LATE);
-  console.log('ms after layers-ready:', JSON.stringify(t));
-  ok(t.length === 4 && t.every(([, ms]) => ms >= 2900), 'each about three seconds or more after it, once each');
+  ok(await until(page, () => window.spaceRadar.stars3d.records().length > 3000 && !!window.spaceRadar.recordById('hip-91262'), 120000), 'the named stars come after the first visit');
+  await sleep(12000);
+  const still = await got(page);
+  ok(still.join() === ['js/scene/liveclouds.js', 'js/data/gibs.js'].join() || (still.length === 2 && still.every((f) => /liveclouds|gibs/.test(f))), `a page nobody touches has fetched the clouds' module and nothing else of them (${still})`);
+  await page.mouse.move(300, 300); await page.mouse.move(500, 400);
+  await sleep(6000);
+  const moved = await got(page);
+  ok(['stars3d', 'dsoglow', 'galaxy', 'clusters', 'pickindex'].every((f) => moved.some((m) => m.endsWith(f + '.js'))) && !moved.some((m) => /tiles/.test(m)), `and at the first move of the mouse, what the rungs need (${moved.length})`);
+  ok(await page.evaluate(() => window.spaceRadar.stars3d.mode() === null && window.spaceRadar.galaxy.mode() === 'hidden' && !performance.getEntriesByType('resource').some((e) => /stars3d\.bin|galaxy\.bin/.test(e.name))), 'their files of points wait for the rung');
   const clouds = await until(page, () => { const s = window.spaceRadar.liveClouds.state(); return s.phase === 'live' || s.phase === 'failed'; }, 120000);
   res.clouds = await page.evaluate(() => ({ ...window.spaceRadar.liveClouds.state(), line: window.spaceRadar.liveClouds.line(Date.now()) }));
   ok(clouds && res.clouds.phase === 'live' && res.clouds.satellites.length > 0, `today's clouds: ${res.clouds.phase}, ${res.clouds.satellites.map((s) => s.name)}`);
@@ -65,7 +71,8 @@ await run('A', 'the features', async () => {
   ok(r.count === 109389, `the stellar rung: ${r.count} stars in ${r.ms} ms`);
   await sleep(9000);
   ok(await page.evaluate(() => { const g = window.spaceRadar.scene.getObjectByName('dso-glow'); return !!g && g.children.length === 1 && g.children[0].visible; }), 'the glows are drawn on the rung');
-  ok(await page.evaluate(() => window.spaceRadar.scene.children.filter((c) => c.name === 'stars3d').length === 1), 'one stars group in the scene');
+  ok(await page.evaluate(() => ['stars3d', 'galaxy', 'dso-glow'].every((n) => window.spaceRadar.scene.children.filter((c) => c.name === n).length === 1)), 'one group of each in the scene');
+  ok(await until(page, () => !!window.spaceRadar.starTiers, 30000), 'the extra stars\' module came with the rung');
   const pick = await page.evaluate(() => {
     const sr = window.spaceRadar; const rec = sr.recordById('hip-91262');
     const p = sr.positionOfRecord(rec); const v = sr.camera.position.clone().set(p.x, p.y, p.z).project(sr.camera);
@@ -79,7 +86,8 @@ await run('A', 'the features', async () => {
   await sleep(6000); await page.screenshot({ path: 'out/a2-vega.png' });
   await page.evaluate(() => window.spaceRadar.exposure.setMode && window.spaceRadar.exposure.setMode('deep'));
   ok(await page.evaluate(() => document.querySelector('canvas') !== null), 'the shutter moves');
-  await page.evaluate(() => window.spaceRadar.setStage('galaxy')); await sleep(8000); await page.screenshot({ path: 'out/a3-galaxy.png' });
+  await page.evaluate(() => window.spaceRadar.setStage('galaxy')); await sleep(8000);
+  ok(await until(page, () => window.spaceRadar.galaxy.mode() === 'drawn' && window.spaceRadar.galaxy.count() > 100000, 60000), 'the Milky Way is drawn on its rung'); await page.screenshot({ path: 'out/a3-galaxy.png' });
   await page.evaluate(() => window.spaceRadar.setStage('earth')); await sleep(6000);
   // the keys
   await page.evaluate(() => document.activeElement && document.activeElement.blur());
@@ -100,14 +108,20 @@ await run('A', 'the features', async () => {
   await page.evaluate(async () => { window.__d = await window.spaceRadar.wantDrift({ drift: 'worlds,brisk' }, 'link'); });
   const phase = () => page.evaluate(() => window.__d.state().phase);
   ok(await until(page, () => ['dwell', 'flight'].includes(window.__d.state().phase), 60000), `the drift plays (${await phase()})`);
-  await page.evaluate(() => {
-    const h = document.createElement('div'); document.body.append(h); const s = h.attachShadow({ mode: 'open' }); s.innerHTML = '<input>'; s.firstChild.focus(); window.__in = s.firstChild;
-  });
-  await page.keyboard.press('Space'); await sleep(300);
-  ok(await phase() !== 'paused' && await page.evaluate(() => window.__in.value === ' '), 'a space typed in a shadow-root field is the field\'s');
-  await page.evaluate(() => { const d = document.createElement('div'); d.contentEditable = 'true'; document.body.append(d); d.focus(); });
-  await page.keyboard.press('Space'); await sleep(300);
-  ok(await phase() !== 'paused', 'and in a contenteditable');
+  const field = (make) => page.evaluate((make) => {
+    const h = document.createElement('div'); h.style.cssText = 'position:fixed;left:400px;top:200px;z-index:99999;background:#fff;display:block;visibility:visible'; document.body.append(h);
+    if (make === 'shadow') { const s = h.attachShadow({ mode: 'open' }); s.innerHTML = '<input>'; window.__in = s.firstChild; } else { h.contentEditable = 'true'; h.textContent = '.'; window.__in = h; }
+    window.__keys = []; window.addEventListener('keydown', (e) => window.__keys.push([e.composedPath()[0].tagName, e.defaultPrevented]), { once: true });
+    window.__in.focus(); window.__read = () => ('value' in window.__in ? window.__in.value : window.__in.textContent);
+    return [document.activeElement.tagName, window.__read()];
+  }, make);
+  for (const make of ['shadow', 'contenteditable']) {
+    const was = await field(make);
+    await page.keyboard.press('Space'); await sleep(1500);
+    const now = await page.evaluate(() => [window.__read(), window.__keys, window.__d.state().phase]);
+    ok(now[0].length === was[1].length + 1 && now[2] !== 'paused', `a space typed in a ${make} field during the drift is the field's (${JSON.stringify([was, now])})`);
+    await page.evaluate(() => { window.__in.blur(); });
+  }
   await page.evaluate(() => document.activeElement.blur());
   await page.keyboard.press('Space'); await sleep(500);
   ok(await phase() === 'paused', `and on the map it pauses the drift (${await phase()})`);
@@ -119,11 +133,11 @@ await run('A', 'the features', async () => {
 
 await run('C', 'the modules refused, then allowed', async () => {
   let refuse = true; let refused = 0;
-  const page = await open('http://127.0.0.1:8178/?sw=0&look=1', { before: (p) => p.route((u) => LATE.slice(0, 3).some((l) => u.pathname.endsWith(l)), (r) => { if (refuse) { refused++; return r.abort(); } return r.continue(); }) });
+  const page = await open('http://127.0.0.1:8178/?sw=0&look=1', { before: (p) => p.route((u) => LATE.slice(0, 4).some((l) => u.pathname.endsWith(l)), (r) => { if (refuse) { refused++; return r.abort(); } return r.continue(); }) });
   ok(await until(page, () => window.spaceRadar.laterLayersLoaded(), 120000), 'the later layers finish trying');
   await page.evaluate(() => window.spaceRadar.setStage('stellar')); await sleep(8000);
-  ok(refused >= 3 && refused < 40, `refused ${refused} requests, no hammering`);
-  ok(await page.evaluate(() => window.spaceRadar.stars3d.count() === null && window.spaceRadar.dsoGlow.count() === 0 && window.spaceRadar.liveClouds.state().phase === 'waiting'), 'the stand-ins answer');
+  ok(refused >= 4 && refused < 40, `refused ${refused} requests, no hammering`);
+  ok(await page.evaluate(() => window.spaceRadar.stars3d.count() === null && window.spaceRadar.dsoGlow.count() === 0 && window.spaceRadar.galaxy.count() === null && !!window.spaceRadar.recordById('hip-91262') && window.spaceRadar.liveClouds.state().phase === 'waiting'), 'the stand-ins answer');
   ok(page.errs.length === 0, `no page errors while refused (${page.errs.slice(0, 3)})`);
   const f0 = await page.evaluate(() => window.spaceRadar.renderer.info.render.frame); await sleep(3000);
   ok(await page.evaluate((f) => window.spaceRadar.renderer.info.render.frame > f, f0), 'the map goes on drawing');
@@ -133,16 +147,30 @@ await run('C', 'the modules refused, then allowed', async () => {
   ok(await until(page, () => window.spaceRadar.recordById('hip-91262') && window.spaceRadar.recordsFor('stars').length > 3000, 60000), 'and the layer has its records: Vega is found');
   ok(await until(page, () => window.spaceRadar.dsoGlow.count() > 50, 60000), 'and the glows');
   ok(await until(page, () => window.spaceRadar.liveClouds.state().scheduledAt !== null, 90000), 'and the clouds, started');
+  await page.evaluate(() => window.spaceRadar.setStage('galaxy'));
+  ok(await until(page, () => window.spaceRadar.galaxy.mode() === 'drawn', 90000), 'and the Milky Way');
+  ok(await until(page, () => window.spaceRadar.deep && window.spaceRadar.starTiers, 60000), 'and what imports the same files: the deep sky\'s coordinator, the extra stars');
   ok(page.errs.length === 0, `no page errors after (${page.errs.slice(0, 3)})`);
   await page.screenshot({ path: 'out/c2-allowed.png' });
   await page.context().close();
 });
 
+await run('E', 'What to show brings the extra stars\' line with no rung', async () => {
+  const page = await open('http://127.0.0.1:8178/?sw=0&look=1');
+  await sleep(8000);
+  ok(await page.evaluate(() => !window.spaceRadar.starTiers), 'not there before');
+  await page.keyboard.press('l'); await sleep(4000);
+  ok(await until(page, () => { const n = document.querySelector('[data-sr-startiers]'); return n && n.textContent.length > 10; }, 30000), 'the line under the tier in What to show');
+  await page.screenshot({ path: 'out/e1-show.png' });
+  ok(page.errs.length === 0, `no page errors (${page.errs.slice(0, 3)})`);
+  await page.context().close();
+});
+
 await run('D', 'offline after the first load', async () => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-  const url = 'http://127.0.0.1:8178/?look=1';
+  const url = 'http://127.0.0.1:8178/?look=1&sw=1';
   const page = await open(url, { context });
-  ok(await until(page, () => navigator.serviceWorker.controller || navigator.serviceWorker.getRegistration().then((r) => r && r.active), 180000), 'the worker is installed');
+  ok(await until(page, () => !!(navigator.serviceWorker.controller && navigator.serviceWorker.controller.state === 'activated'), 180000), 'the worker is installed');
   await toStars(page); // the binary is kept as a visitor uses it
   await page.reload({ waitUntil: 'commit' });
   await until(page, () => window.__srLayersReady && window.spaceRadar, 400000);
