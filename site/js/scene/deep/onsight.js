@@ -19,5 +19,6 @@ export const ON_SIGHT = {
   'exotic-cl-el-gordo': 1,
   'dso-radcliffe-wave': 0.95,
 };
-/** Radians off that line on arrival: next to none for these, the few degrees of everything else. Pure. */
-export const arriveOff = (id) => (Object.hasOwn(ON_SIGHT, id) ? 0.002 : 0.1);
+/** Radians off that line on arrival: next to none for these, the few degrees of everything else; the Radcliffe Wave, which is no
+ * photograph, is met from beyond it and above, broadside, with the Sun behind. Pure. */
+export const arriveOff = (id) => (id === 'dso-radcliffe-wave' ? 2.5 : Object.hasOwn(ON_SIGHT, id) ? 0.002 : 0.1);
