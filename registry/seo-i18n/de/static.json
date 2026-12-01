@@ -1653,12 +1653,15 @@
  "7003246413": "Auf einer Sternkarte wirken alle Sterne gleich weit weg. Hier steht jeder in seiner wahren Entfernung, auf einem Stiel von der Ebene der Milchstraße.",
  "9b86544748": "Auf der Karte hinfliegen",
  "a55563a372": "Die Sterne der Tabelle auf Stielen über und unter der Ebene der Milchstraße, mit der Sonne in der Mitte",
- "04291e630b": "Ein Stiel nach oben ist ein Stern über der Ebene, nach unten einer darunter. Die Ringe liegen {n1} und {n2} Lichtjahre von der Sonne entfernt.",
  "bb253ee64e": "Karte drehen",
  "631883cb0f": "Von oben oder von der Seite sehen",
  "878de869ce": "Die Sterne auf der Karte",
  "e4f03f507b": "Entfernung (Lichtjahre)",
  "203e50cd1b": "Höhe über der Ebene (Lichtjahre)",
  "ae0799aa75": "<1>Gemessen.</1> Entfernungen und Richtungen stammen aus dem Katalog, manche sind älter als die besten heute bekannten. Die Liste ist nicht vollständig: Braune Zwerge und mehrere schwache Nachbarn fehlen. Die Sterngrößen der Zeichnung sind nicht maßstäblich, und die Ebene ist durch die Sonne gezeichnet.",
- "92a1d4a424": "Sterndaten: HYG Stellar Database v4.4 von David Nash, <1>CC BY-SA {n1}</1>, <2>Quelle</2>. Die Tabelle auf dieser Seite steht unter derselben Lizenz."
+ "92a1d4a424": "Sterndaten: HYG Stellar Database v4.4 von David Nash, <1>CC BY-SA {n1}</1>, <2>Quelle</2>. Die Tabelle auf dieser Seite steht unter derselben Lizenz.",
+ "a2dbf65f75": "Näher",
+ "ff9e407542": "Weiter",
+ "03286b89f3": "Näher herangehen",
+ "2b2aa84231": "Ziehe die Karte, um sie zu drehen, oder drücke auf einen Stern. Ein Stiel nach oben ist ein Stern über der Ebene, nach unten einer darunter. Die Ringe liegen {n1} und {n2} Lichtjahre von der Sonne entfernt, und das Leuchten am fernen Rand ist die Richtung zum Zentrum der Milchstraße. Der schwache Himmel dahinter ist gezeichnet, nicht gemessen."
 }

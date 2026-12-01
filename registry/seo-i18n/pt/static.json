@@ -1653,12 +1653,15 @@
  "7003246413": "Numa carta do céu todas as estrelas parecem igualmente distantes. Aqui cada uma está na sua distância real, numa haste a partir do plano da Via Láctea.",
  "9b86544748": "Voar até lá no mapa",
  "a55563a372": "As estrelas da tabela em hastes acima e abaixo do plano da Via Láctea, com o Sol no centro",
- "04291e630b": "Uma haste para cima é uma estrela acima do plano; para baixo, uma abaixo dele. Os anéis estão a {n1} e {n2} anos-luz do Sol.",
  "bb253ee64e": "Gire o mapa",
  "631883cb0f": "Olhe de cima ou de lado",
  "878de869ce": "As estrelas do mapa",
  "e4f03f507b": "Distância (anos-luz)",
  "203e50cd1b": "Altura acima do plano (anos-luz)",
  "ae0799aa75": "<1>Medido.</1> Distâncias e direções são as do catálogo, e algumas são mais antigas que as melhores conhecidas hoje. A lista não está completa: faltam as anãs marrons e várias vizinhas fracas. O tamanho das estrelas no desenho não está em escala, e o plano passa pelo Sol.",
- "92a1d4a424": "Dados estelares: HYG Stellar Database v4.4 de David Nash, <1>CC BY-SA {n1}</1>, <2>fonte</2>. A tabela desta página é oferecida com a mesma licença."
+ "92a1d4a424": "Dados estelares: HYG Stellar Database v4.4 de David Nash, <1>CC BY-SA {n1}</1>, <2>fonte</2>. A tabela desta página é oferecida com a mesma licença.",
+ "a2dbf65f75": "Mais perto",
+ "ff9e407542": "Mais longe",
+ "03286b89f3": "Aproxime-se",
+ "2b2aa84231": "Arraste o mapa para girá-lo ou toque em uma estrela. Uma haste para cima é uma estrela acima do plano; para baixo, uma abaixo dele. Os anéis estão a {n1} e {n2} anos-luz do Sol, e o brilho na borda distante é a direção do centro da Via Láctea. O céu fraco ao fundo é desenhado, não medido."
 }

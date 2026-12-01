@@ -1653,12 +1653,15 @@
  "7003246413": "Sur une carte du ciel, les étoiles semblent toutes aussi lointaines. Ici, chacune est à sa vraie distance, sur une tige partant du plan de la Voie lactée.",
  "9b86544748": "Y voler sur la carte",
  "a55563a372": "Les étoiles du tableau, sur des tiges au-dessus et au-dessous du plan de la Voie lactée, avec le Soleil au centre",
- "04291e630b": "Une tige vers le haut : une étoile au-dessus du plan ; vers le bas, une étoile au-dessous. Les anneaux sont à {n1} et {n2} années-lumière du Soleil.",
  "bb253ee64e": "Tourner la carte",
  "631883cb0f": "Regarder d’en haut ou de côté",
  "878de869ce": "Les étoiles de la carte",
  "e4f03f507b": "Distance (années-lumière)",
  "203e50cd1b": "Hauteur au-dessus du plan (années-lumière)",
  "ae0799aa75": "<1>Mesuré.</1> Distances et directions sont celles du catalogue, et certaines sont plus anciennes que les meilleures connues aujourd’hui. La liste n’est pas complète : les naines brunes et plusieurs voisines faibles n’y sont pas. La taille des étoiles dessinées n’est pas à l’échelle, et le plan passe par le Soleil.",
- "92a1d4a424": "Données : HYG Stellar Database v4.4 de David Nash, <1>CC BY-SA {n1}</1>, <2>source</2>. Le tableau de cette page est proposé sous la même licence."
+ "92a1d4a424": "Données : HYG Stellar Database v4.4 de David Nash, <1>CC BY-SA {n1}</1>, <2>source</2>. Le tableau de cette page est proposé sous la même licence.",
+ "a2dbf65f75": "Plus près",
+ "ff9e407542": "Plus loin",
+ "03286b89f3": "S’approcher",
+ "2b2aa84231": "Faites glisser la carte pour la tourner, ou touchez une étoile. Une tige vers le haut : une étoile au-dessus du plan ; vers le bas, une étoile au-dessous. Les anneaux sont à {n1} et {n2} années-lumière du Soleil, et la lueur au bord lointain est la direction du centre de la Voie lactée. Le ciel pâle derrière est dessiné, non mesuré."
 }
