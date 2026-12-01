@@ -139,7 +139,7 @@ SYNC=(aws s3 sync --region "$REGION")
 # hypothetical: `site/models/` was added for the NASA spacecraft and this script did not know about
 # it, so the first deploy after that shipped an app whose models 403'd. The app degraded correctly
 # and nobody would have noticed for a while, which is exactly what makes it worth a check.
-KNOWN="textures data vendor js css models images t og audio fonts lab model"
+KNOWN="textures data vendor js css models images t og audio fonts lab model long-light"
 MISSING=""
 for d in "$SITE"/*/; do
   name=$(basename "$d")
@@ -408,6 +408,13 @@ if [ "$WHAT" != "assets" ]; then
     --exclude "*" --include "*.js" --content-type "text/javascript; charset=utf-8"
   "${SYNC[@]}" "$SITE/model" "s3://$BUCKET/model" --cache-control "$REVALIDATE" \
     --exclude "*" --include "*.json" --content-type "application/json; charset=utf-8"
+  # THE LONG LIGHT (site/long-light/): one noindex page, its style and its script. Revalidated; its style and script are its own.
+  "${SYNC[@]}" "$SITE/long-light" "s3://$BUCKET/long-light" --cache-control "$REVALIDATE" \
+    --exclude "*" --include "*.html" --content-type "text/html; charset=utf-8" --delete
+  "${SYNC[@]}" "$SITE/long-light" "s3://$BUCKET/long-light" --cache-control "$REVALIDATE" \
+    --exclude "*" --include "*.js" --content-type "text/javascript; charset=utf-8"
+  "${SYNC[@]}" "$SITE/long-light" "s3://$BUCKET/long-light" --cache-control "$REVALIDATE" \
+    --exclude "*" --include "*.css" --content-type "text/css; charset=utf-8"
   # The pages a search engine reads that are not kept in git (spec 0061 task 9): one per notable
   # object, the sitemap and the 404 page, built here from the records and the card's own words
   # (scripts/build_seo.py; it needs Node, as the card's words are JavaScript). o/ is synced like
@@ -605,7 +612,7 @@ if [ "$WHAT" != "assets" ]; then
 fi
 
 if [ -n "$DISTRIBUTION" ] && [ "$DRY_RUN" != "1" ]; then
-  PATHS=("/" "/index.html" "/js/*" "/css/*" "/vendor/*" "/t/*" "/model/*" "/lab/*" "/o/*" "/press/*" "/embed/*" "/robots.txt" "/sitemap.xml" "/sitemap-pages.xml" "/sitemap-images.xml" "/llms.txt" "/llms-full.txt" "/404.html" "/object-pages.json" "/manifest.webmanifest" "/favicon.ico" "/build.json" "/sw.js")
+  PATHS=("/" "/index.html" "/js/*" "/css/*" "/vendor/*" "/t/*" "/model/*" "/long-light/*" "/lab/*" "/o/*" "/press/*" "/embed/*" "/robots.txt" "/sitemap.xml" "/sitemap-pages.xml" "/sitemap-images.xml" "/llms.txt" "/llms-full.txt" "/404.html" "/object-pages.json" "/manifest.webmanifest" "/favicon.ico" "/build.json" "/sw.js")
   # Every language's folder and sitemap, whether it has pages this time or lost them (scripts/seo_i18n.py).
   for code in es fr de pt ru uk zh hi he ar; do PATHS+=("/$code/*" "/sitemap-pages-$code.xml"); done
   # The gzip copies keep their names too.

@@ -5085,3 +5085,10 @@ The catalogue "Near-Earth asteroids" (`site/js/ui/neobrowser.js`, forge #560) an
   columns of the same row; the explorer says so.
 - The explorer's habitable-zone band is Kopparapu et al. 2014 (ApJ Letters 787, L29), the coefficients §4.7 already
   lists for the star systems, drawn as starlight against the star's temperature.
+
+## Added by the December upgrade
+
+| What | Source | Terms | Use |
+|---|---|---|---|
+| `.claude/skills/space-radar-polish` | unslop by Damir Sokolovsky (@heydamir), <https://github.com/heydamir/unslop> | CC BY 4.0 | The order of the passes and several checks, rewritten for this project. No code, file or image copied |
+| `site/long-light` | NASA, The Universe's History, <https://science.nasa.gov/universe/overview/>; NASA, Sun facts; Planck 2018 results VI (arXiv:1807.06209); SKA cosmic dawn (arXiv:1505.07568); JADES (arXiv:2306.02465) | read 2026-12-01 | Facts, in our own words; no picture |
