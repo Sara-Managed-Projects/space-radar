@@ -164,20 +164,26 @@ def stamp_app_link(text: str, app: str | None) -> str:
     return APP_LINK.sub(want, text, count=1)
 
 
-# THE FILTER ROWS ARE THE MODELS CATALOG'S (2026-11-24): a key in the condensed caps on the left, orbit pills on the right
-# (css/controls.css .ui-orbit, the kit's .orbits pill), each family in its own tint (tokens.css --tint-*), the count a plain
-# number. The age is a row of pills with a dot (the models' Size row); the curriculum, 52 codes, is the kit's capsule field
-# round a select; the words the same capsule round a search, led by a magnifier; the topics a row of pills with an icon each.
+# THE FILTER ROWS ARE EVERY SITE'S (2026-11-30): static.css `.filters` and `.orbits`, byte for byte the kit's block (the
+# journal's, the games', the models' and the video rows), so nothing here restyles a pill. A pill has an icon, its words and
+# a count; the curriculum and the words are the same capsule field (.find__i) on the same left edge.
 # Every word stays in the HTML, so the ten other languages translate it (registry/seo-i18n); the script writes numbers only.
 def _svg(body: str) -> str:
     """A Lucide-style icon, the guide's way: the 24 box, stroke 1.75, round caps and joins, hidden from a screen reader."""
-    return ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" '
+    return ('<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{body}</svg>')
 
 
-DOT = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>'
-SEARCH = _svg('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>')
-BOOK = _svg('<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>')
+_BOOK = '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'
+# One icon and one tint an age, Lucide's drawings: people, a smile, a backpack, an open book, a mortarboard, one person.
+AGE_LOOK = {
+    "": ("grey", '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
+    "7-11": ("gold", '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/>'),
+    "11-14": ("mint", '<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M8 10h8"/>'),
+    "14-16": ("sky", _BOOK),
+    "16-18": ("violet", '<path d="m2 9 10-5 10 5-10 5z"/><path d="M22 9v6"/><path d="M6 11.5V16a6 3 0 0 0 12 0v-4.5"/>'),
+    "18+": ("rose", '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
+}
 # One icon and one tint a topic. Lucide's own drawings (lucide.dev, ISC: CREDITS.md) where it has the thing: orbit, ruler,
 # clock, rocket, star, eye, sun-moon; a ringed planet, a black hole's disc and a two-armed galaxy drawn in the same hand.
 TOPIC_LOOK = {
@@ -195,36 +201,44 @@ TOPIC_LOOK = {
 
 
 def orbit_pill(tag: str, attrs: str, tint: str, icon: str, label: str, count: int | None = None) -> str:
-    """One .ui-orbit: the disc, the label, the count. `attrs` are the element's own (href, data-band, aria-pressed). Pure."""
-    n = f'<span class="ui-orbit__n">{count}</span>' if count is not None else ""
-    return (f'<{tag} class="ui-orbit" {attrs} style="--a:var(--tint-{tint})"><span class="ui-orbit__disc">{icon}</span>'
+    """One pill of the filter row (static.css .orbits): the disc, the label, the count. `attrs` are the element's own (href, data-band, aria-pressed). Pure."""
+    n = f'<small>{count}</small>' if count is not None else ""
+    return (f'<{tag} {attrs} style="--a:var(--tint-{tint})"><span class="orb">{icon}</span>'
             f'<span>{esc(label)}</span>{n}</{tag}>')
 
 
-def filter_form(codes: dict, topics: str = "") -> str:
+def filter_row(key: str, inner: str, rid: str, cls: str = "") -> str:
+    """One labelled row of pills (static.css .filters__r and .orbits)."""
+    return (f'<div class="filters__r"><p class="filters__k" id="{rid}">{key}</p><div class="orbits{cls}" role="group" aria-labelledby="{rid}">'
+            f'<ul>{inner}</ul></div></div>')
+
+
+def age_pills(tags: list[str]) -> str:
+    """The age row's pills, each with how many of `tags` (one space-separated string of bands a thing) carry it."""
+    return "".join("<li>" + orbit_pill("button", f'type="button" data-band="{esc(b)}" aria-pressed="{"false" if b else "true"}"',
+                                       AGE_LOOK[b][0], _svg(AGE_LOOK[b][1]), f"Ages {b}" if b else "All ages",
+                                       sum(1 for t in tags if not b or b in t.split())) + "</li>" for b in ["", *BANDS])
+
+
+def filter_form(codes: dict, topics: str = "", tags: list[str] | None = None) -> str:
     """The filter above the cards: the age, the curriculum and the words, the topics under them, and a count, each row
-    labelled for a screen reader. `topics` is the row of topic pills (build() counts them)."""
-    band_chips = orbit_pill("button", 'type="button" data-band="" aria-pressed="true"', "grey", DOT, "All ages") + "".join(
-        orbit_pill("button", f'type="button" data-band="{b}" aria-pressed="false"', "grey", DOT, f"Ages {b}") for b in BANDS)
+    labelled for a screen reader. `topics` is the row of topic pills (build() counts them); `tags` each card's bands."""
     groups = "".join(
         f'<optgroup label="{esc(label)}">' + "".join(f'<option value="{fw}:{esc(str(c))}">{esc(str(c))}: {esc(str(t))[:70]}</option>'
                                                      for c, t in (codes.get(fw) or {}).items()) + "</optgroup>" for fw, label in FRAMEWORKS)
-    return ('<form class="lfilter" id="lfilter" role="search" aria-label="Filter the simulators">'
-            '<div class="lfilter__r"><p class="lfilter__k" id="lf-band">Age</p><div class="lfilter__v" role="group" aria-labelledby="lf-band">'
-            + band_chips + '<input type="hidden" name="band" value=""></div></div>'
-            '<div class="lfilter__r"><label class="lfilter__k" for="lf-code">Curriculum</label><div class="lfilter__f">'
-            f'<span class="ui-field" style="--a:var(--tint-violet)"><span class="ui-orbit__disc">{BOOK}</span>'
-            '<select class="ui-field__in" id="lf-code" name="code"><option value="">Any curriculum</option>' + groups + "</select></span></div></div>"
-            '<div class="lfilter__r"><label class="lfilter__k" for="lf-q">Words</label><div class="lfilter__f">'
-            f'<span class="ui-field"><span class="ui-orbit__disc">{SEARCH}</span>'
-            '<input class="ui-field__in" id="lf-q" type="search" name="q" placeholder="gravity, Moon, light" autocomplete="off" spellcheck="false" enterkeyhint="search"></span></div></div>'
+    return ('<form class="filters" id="lfilter" role="search" aria-label="Filter the simulators">'
+            + filter_row("Age", age_pills(tags or []), "lf-band") + '<input type="hidden" name="band" value="">'
+            '<div class="filters__r"><label class="filters__k" for="lf-code">Curriculum</label><div class="filters__f">'
+            '<select class="find__i" id="lf-code" name="code"><option value="">Any curriculum</option>' + groups + "</select></div></div>"
+            '<div class="filters__r"><label class="filters__k" for="lf-q">Words</label><div class="filters__f">'
+            '<input class="find__i" id="lf-q" type="search" name="q" placeholder="gravity, Moon, light" autocomplete="off" spellcheck="false" enterkeyhint="search"></div></div>'
             + topics + '<p class="lcount" id="lcount" role="status" aria-live="polite"></p></form>')
 
 
 def topic_row(chips: list[str]) -> str:
     """The fourth row: a pill a topic, a link to its shelf below with how many simulators it holds."""
-    return ('<div class="lfilter__r"><p class="lfilter__k" id="lf-topic">Topic</p><nav aria-labelledby="lf-topic">'
-            f'<ul class="lfilter__v topics">{"".join(chips)}</ul></nav></div>')
+    return ('<div class="filters__r"><p class="filters__k" id="lf-topic">Topic</p><nav class="orbits topics" aria-labelledby="lf-topic">'
+            f'<ul>{"".join(chips)}</ul></nav></div>')
 
 
 # One small script, no library: hides the cards (and the empty topics) that do not match, counts the topic pills again (the number only), and keeps the choice in the
@@ -235,7 +249,7 @@ function read(){var h={};location.hash.slice(1).split('&').forEach(function(p){v
 function pills(){var v=f.elements.band.value;[].forEach.call(f.querySelectorAll('[data-band]'),function(c){c.setAttribute('aria-pressed',c.dataset.band===v?'true':'false')})}
 function run(write){var b=f.elements.band.value,c=f.elements.code.value,q=f.elements.q.value.trim().toLowerCase(),n=0;
 cards.forEach(function(li){var a=li.firstElementChild,ok=(!b||(' '+a.dataset.band+' ').indexOf(' '+b+' ')>=0)&&(!c||(' '+a.dataset.code+' ').indexOf(' '+c+' ')>=0)&&(!q||a.textContent.toLowerCase().indexOf(q)>=0);li.hidden=!ok;if(ok)n++});
-[].forEach.call(document.querySelectorAll('h2.cat'),function(h){var ul=h.nextElementSibling,k=[].filter.call(ul.children,function(li){return!li.hidden}).length,chip=document.querySelector('.topics a[href="#'+h.id+'"]');h.hidden=ul.hidden=!k;if(chip){chip.querySelector('.ui-orbit__n').textContent=k;chip.parentNode.hidden=!k}});
+[].forEach.call(document.querySelectorAll('h2.cat'),function(h){var ul=h.nextElementSibling,k=[].filter.call(ul.children,function(li){return!li.hidden}).length,chip=document.querySelector('.topics a[href="#'+h.id+'"]');h.hidden=ul.hidden=!k;if(chip){chip.querySelector('small').textContent=k;chip.parentNode.hidden=!k}});
 var all=!b&&!c&&!q;document.getElementById('lcount').textContent=all?'':(n===1?'1 simulator matches':n+' simulators match');
 if(write){var p=[];if(b)p.push('band='+encodeURIComponent(b));if(c)p.push('code='+encodeURIComponent(c));if(q)p.push('q='+encodeURIComponent(q));history.replaceState(null,'',p.length?'#'+p.join('&'):location.pathname)}}
 f.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('button[data-band]');if(!c)return;f.elements.band.value=c.dataset.band;pills();run(true)});f.addEventListener('input',function(){run(true)});f.addEventListener('submit',function(e){e.preventDefault()});read();run(false)})();"""
@@ -243,17 +257,7 @@ f.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest(
 
 
 LAB_CSS = """
-.lfilter{display:grid;gap:.2rem;margin:0 0 1.4rem}
-.lfilter__r{display:grid;align-items:center;gap:0 1rem;min-width:0}
-.lfilter__k{margin:0;font:600 .72rem/1 var(--cap);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
-.lfilter__v{display:flex;gap:12px;min-width:0;margin:0;padding:8px 4px 12px;list-style:none;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
-.lfilter__v::-webkit-scrollbar{display:none}
-.lfilter__v>*,.lfilter__v>li>.ui-orbit{scroll-snap-align:start;flex:none}
-.lfilter__f{min-width:0;padding:8px 4px 12px}
-.lfilter__f>.ui-field{max-width:36rem}
-@media(min-width:900px){.lfilter__v{flex-wrap:wrap;overflow:visible}}
-@media(min-width:760px){.lfilter__r{grid-template-columns:6.5rem minmax(0,1fr);align-items:start}.lfilter__k{padding-top:25px}}
-@media(max-width:759px){.lfilter__k{margin-top:.6rem}}
+#lfilter,#pfilter{margin:0 0 1.4rem}
 .lcount{flex-basis:100%;margin:0;font-size:.9rem;color:var(--dim);min-height:1.3rem}
 .lab h2.cat{font:600 clamp(1.6rem,2.8vw,2.2rem)/1.08 var(--head);letter-spacing:-.012em;margin:2.8rem 0 1.1rem;scroll-margin-top:5.5rem}
 .lab ul.grid{list-style:none;margin:0;padding:0}
@@ -331,7 +335,7 @@ def build() -> str:
 <ul class="tagcloud"><li><a href="paths/index.html">Learning paths: the Lab in course order</a></li></ul>
 </div></header>
 <div class="wrap">
-{filter_form(lv["codes"], topic_row(chips))}
+{filter_form(lv["codes"], topic_row(chips), [card_tags(lv["labs"].get(x["slug"]))[0] for x in sims])}
 {chr(10).join(sections)}
 <section class="add" aria-labelledby="add-h">
 <h2 id="add-h">Add your own simulator</h2>

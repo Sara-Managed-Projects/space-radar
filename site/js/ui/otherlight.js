@@ -34,26 +34,28 @@ export function otherLightPanel(ctx) {
   title.className = 'sr-panel__title';
   title.textContent = C.panelTitle;
   wrap.appendChild(title);
-  const row = document.createElement('div');
-  row.className = 'ui-seg ui-seg--block';
-  row.setAttribute('role', 'group');
-  row.setAttribute('aria-label', C.panelTitle);
-  const buttons = new Map();
-  for (const id of ['visible', ...OTHER_LIGHT.map((b) => b.id)]) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'ui-seg__btn';
-    b.textContent = C.bands[id] || id;
-    b.title = C.colours[id] || C.notes[id] || '';
-    b.dataset.band = id;
-    b.addEventListener('click', () => {
-      const was = ol.band;
-      ol.set(id === 'visible' ? null : id, id === 'visible' ? ol.mix : (ol.mix > 0.05 ? ol.mix : 1));
-      if (ol.band !== was) sr('track', 'layer_toggle', { layer: `otherlight-${ol.band || was}`, on: !!ol.band });
-    });
-    buttons.set(id, b);
-    row.appendChild(b);
-  }
+  // Five names, the longest of them two words: a select, as Earth data under it, not a box of pills three lines deep.
+  const bandSelect = (label, data) => {
+    const s = document.createElement('select');
+    s.className = 'ui-select ui-select--block';
+    s.setAttribute('aria-label', label);
+    s.dataset[data] = '';
+    for (const id of ['visible', ...OTHER_LIGHT.map((b) => b.id)]) {
+      const o = document.createElement('option');
+      o.value = id;
+      o.textContent = C.bands[id] || id;
+      o.title = C.colours[id] || C.notes[id] || '';
+      s.appendChild(o);
+    }
+    return s;
+  };
+  const row = bandSelect(C.panelTitle, 'band');
+  row.addEventListener('change', () => {
+    const id = row.value;
+    const was = ol.band;
+    ol.set(id === 'visible' ? null : id, id === 'visible' ? ol.mix : (ol.mix > 0.05 ? ol.mix : 1));
+    if (ol.band !== was) sr('track', 'layer_toggle', { layer: `otherlight-${ol.band || was}`, on: !!ol.band });
+  });
   wrap.appendChild(row);
 
   const mixRow = document.createElement('label');
@@ -79,22 +81,9 @@ export function otherLightPanel(ctx) {
   const fromWord = document.createElement('span');
   fromWord.className = 'sr-otherlight__end';
   fromWord.textContent = C.fromLabel;
-  const fromSeg = document.createElement('div');
-  fromSeg.className = 'ui-seg';
-  fromSeg.setAttribute('role', 'group');
-  fromSeg.setAttribute('aria-label', C.fromGroup);
-  const fromButtons = new Map();
-  for (const id of ['visible', ...OTHER_LIGHT.map((b) => b.id)]) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'ui-seg__btn';
-    b.textContent = C.bands[id] || id;
-    b.dataset.under = id;
-    b.addEventListener('click', () => ol.set(ol.band, ol.mix, id === 'visible' ? null : id));
-    fromButtons.set(id, b);
-    fromSeg.appendChild(b);
-  }
-  fromRow.append(fromWord, fromSeg);
+  const fromSelect = bandSelect(C.fromGroup, 'under');
+  fromSelect.addEventListener('change', () => ol.set(ol.band, ol.mix, fromSelect.value === 'visible' ? null : fromSelect.value));
+  fromRow.append(fromWord, fromSelect);
   wrap.appendChild(fromRow);
   const blink = document.createElement('button');
   blink.type = 'button';
@@ -125,17 +114,14 @@ export function otherLightPanel(ctx) {
   const paint = () => {
     const id = ol.band || 'visible';
     const band = OTHER_LIGHT.find((b) => b.id === ol.band) || null;
-    for (const [k, b] of buttons) {
-      b.setAttribute('aria-pressed', k === id ? 'true' : 'false');
-    }
+    if (row.value !== id) row.value = id;
     mixRow.hidden = !band;
     fromRow.hidden = !band;
     credit.hidden = !band;
     const under = band && ol.under ? OTHER_LIGHT.find((b) => b.id === ol.under) || null : null;
-    for (const [k, b] of fromButtons) {
-      b.hidden = !!band && k === band.id;
-      b.setAttribute('aria-pressed', k === (under ? under.id : 'visible') ? 'true' : 'false');
-    }
+    for (const o of fromSelect.options) { o.hidden = !!band && o.value === band.id; o.disabled = o.hidden; }
+    const below = under ? under.id : 'visible';
+    if (fromSelect.value !== below) fromSelect.value = below;
     if (band) {
       const pct = Math.round(ol.mix * 100);
       if (Number(slider.value) !== pct) slider.value = String(pct);

@@ -26,10 +26,10 @@ try {
   const panel = document.querySelector('.sr-otherlight');
   if (panel) panel.scrollIntoView({ block: 'center' });
   await sleep(1500);
-  out.fromRow = !!panel && [...panel.querySelectorAll('[data-under]')].some((b) => b.getAttribute('aria-pressed') === 'true' && b.dataset.under === 'infrared');
+  out.fromRow = !!panel && (panel.querySelector('[data-under]') || {}).value === 'infrared';
   out.blink = !!panel && [...panel.querySelectorAll('.ui-btn')].some((b) => b.getClientRects().length > 0);
   out.note = panel ? (panel.querySelector('.sr-density__note') || {}).textContent : null;
-  if (!out.fromRow) out.problems.push('the From row does not show Mid infrared pressed');
+  if (!out.fromRow) out.problems.push('the From row does not show Mid infrared');
   if (!out.blink) out.problems.push('no Blink button in view');
   await shot('ir-panel', 'What to show at Other light: Near infrared on top, From Mid infrared, the slider at half and Blink', 1500);
 } catch (e) {
