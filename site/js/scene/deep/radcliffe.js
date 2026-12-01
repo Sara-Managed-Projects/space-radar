@@ -6,7 +6,7 @@
 // distances of the stars in front of and behind them (Zucker et al. 2020; Alves et al. 2020; Konietzka et al. 2024).
 // MODELLED: the curve through them is the paper's own best fit. OURS: the gas between the clouds is laid along that curve in
 // strands, as wide as the paper's scatter; every strand's path, the number of points and the colours are illustration.
-// CHOSEN, IT IS LEFT ALONE: an inverted sphere of black, drawn after the stars and before the gas, dims all that is drawn so far
+// CHOSEN, IT IS LEFT ALONE: an inverted sphere of the sky's own colour, drawn after the stars and before the gas, dims all that is drawn so far
 // (stars, pulsars, clusters, dust) to a sixth, and the names with it, over FOCUS_MS; let go, all of it comes back. One more draw
 // call, only while it is chosen; nothing of the other layers is touched.
 // ITS NEIGHBOURS: scene/deep/localdust.js draws the dust within 640 pc from another map, on the same axes and
@@ -61,7 +61,7 @@ export function wavePoints(data, seed = 2020) {
       const f = i / S.along, on = u + span * f, out = Math.max(0, -on, on - n), p = at(clamp(on, 0, n - 1e-6));
       for (let j = 0; j < 3; j++) { v[j] = v[j] * 0.97 + g() * 0.24; o[j] = o[j] * 0.995 + v[j] * 1.1; }
       const r = w * (1 + 1.6 * rnd() ** 3), end = Math.sin(Math.PI * clamp(f * 0.92 + 0.04, 0, 1));
-      put(p[0] + o[0] + g() * w, p[1] + o[1] + g() * w, p[2] + o[2] + g() * w * 0.8, r * 2.2, c, 0.1 * light * end * (out > 0 ? 0 : 1) * (40 / (r * 2.2 + 18)));
+      put(p[0] + o[0] + g() * w, p[1] + o[1] + g() * w, p[2] + o[2] + g() * w * 0.8, r * 2.2, c, 0.085 * light * end * (out > 0 ? 0 : 1) * (40 / (r * 2.2 + 18)));
     }
   }
   const knot = (P, m, w, c, a) => {
@@ -86,8 +86,8 @@ export function createHero(THREE, env = {}) {
   const sky = new THREE.Group(); sky.name = `${group.name}-sky`; sky.matrixAutoUpdate = false; group.add(sky);
   if (record) (record.meta = record.meta || {}).heroCopy = COPY_KEY;
   let pts = null, gone = false, level = 0, share = 0, basisFor = null, failed = null;
-  const veil = new THREE.Mesh(new THREE.SphereGeometry(90000, 24, 16), new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.BackSide, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false, fog: false }));
-  veil.name = 'deep-hero-radcliffe-wave-veil-shells'; veil.frustumCulled = false; veil.renderOrder = 3.5; veil.visible = false;
+  const veil = new THREE.Mesh(new THREE.SphereGeometry(90000, 24, 16), new THREE.MeshBasicMaterial({ color: 0x0b0e14, side: THREE.BackSide, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false, fog: false }));
+  veil.name = 'deep-hero-radcliffe-wave-veil-shells'; veil.frustumCulled = false; veil.renderOrder = 98; veil.visible = false;
   let focus = 0;
   const names = () => (typeof document !== 'undefined' && document.getElementById ? document.getElementById('labels') : null);
   const setFocus = (k) => {
@@ -114,7 +114,7 @@ export function createHero(THREE, env = {}) {
     // thousand points of light stand over it: our choice, as much for the stars in front as for those behind.
     const m = pts.material;
     Object.assign(m, { transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, fragmentShader: VEIL_FRAG });
-    pts.mesh.renderOrder = 4;
+    pts.mesh.renderOrder = 99;
     sky.add(pts.mesh);
     group.add(veil);
   };
