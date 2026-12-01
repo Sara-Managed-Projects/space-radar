@@ -119,6 +119,7 @@ select.find__i:dir(rtl){padding:0 1.1rem 0 2.6rem;background-position:left 1rem 
 /* The header: the map's own button says "Open the 3D map"; on a narrow phone only "3D map", and Subscribe is its envelope. */
 @media(max-width:719px){.top .btn--sub span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:400px){.top .btn--map .xs,.top .btn--ghost .xs{display:none}}
+@media(min-width:720px) and (max-width:1139px){.top--x .top__in{gap:.6rem}.top--x .btn .xs{display:none}.top--x .xnav{min-width:0;overflow-x:auto;scrollbar-width:none}.top--x .top__r{flex:none}}@media(min-width:720px) and (max-width:979px){.top--x .btn--sub{position:relative;width:44px;padding:0;gap:0;justify-content:center}.top--x .btn--sub span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* The page head (the journal's listing head, .ch): the eyebrow, the h1 at the page-title scale, the lead, the one action. */
 main{display:block}
 .ph{position:relative;padding:clamp(2.5rem,7vw,5rem) 0 1.5rem;background:radial-gradient(70% 120% at 85% 0,color-mix(in oklab,var(--a) 26%,transparent),transparent 70%)}

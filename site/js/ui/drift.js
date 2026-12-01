@@ -56,6 +56,7 @@ import { parseFrame } from '../propagate/frames.js';
 import { inEarthShadow } from '../scene/shadow.js';
 import { propagate } from '../propagate/index.js';
 import { icon } from './icons.js';
+import { isTypingIn } from './explore.js';
 import { lookRandom } from '../scene/lookrandom.js';
 import {
   CATEGORIES, PACES, URL_KEY, buildPlaces, createWalk, flightMs, planFlight, dwellFor, readOptions, writeOptions, seededRandom,
@@ -286,6 +287,17 @@ export function createBar(doc, handlers = {}) {
     focus: () => { try { pause.focus({ preventScroll: true }); } catch { /* not focusable here */ } },
     setIdle: (idle) => host.classList.toggle('is-idle', !!idle),
   };
+}
+
+/**
+ * A key pressed in a field, which is that field's and not the drift's. A field inside a shadow root is not `e.target`
+ * out here, and a contenteditable has no tag to go by: the same question ui/explore.js wantsSearch asks. Pure.
+ */
+export function typedInField(e) {
+  const tag = e.target && e.target.tagName ? String(e.target.tagName).toUpperCase() : '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || isTypingIn(e.target)) return true;
+  const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+  return isTypingIn(path && path[0]);
 }
 
 export function createDrift(ctx, env = {}) {
@@ -726,8 +738,8 @@ export function createDrift(ctx, env = {}) {
 
   function onKey(e) {
     if (!active || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (typedInField(e)) return;
     const tag = e.target && e.target.tagName ? String(e.target.tagName).toUpperCase() : '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     showBar();
     const onButton = tag === 'BUTTON';
     if (e.key === ' ' && !onButton) { e.preventDefault(); e.stopPropagation(); if (phase === 'paused') resume(); else pause(); }

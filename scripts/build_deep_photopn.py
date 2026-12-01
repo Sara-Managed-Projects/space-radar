@@ -124,8 +124,10 @@ def bake(name, refs, preview):
     # along the sight lines of the camera the app arrives with (P["near"] arcsec off), so that view IS the photograph
     persp = 1 - z / P["near"]; ux, uy = ux * persp, uy * persp
     area = (cell * px) ** 2 * persp ** 2
-    size = np.clip(1.75 * cell * px * persp, 0, SIZE_MAX)
-    light = col / 255 * (area / (size ** 2 * KERNEL))[:, None]
+    # no footprint under 3.2 picture pixels (about the app's least on screen), and the points' light evened against the photograph
+    from build_deep_photo_a import even
+    foot = np.minimum(np.maximum(1.75 * cell, 3.2), SIZE_MAX / px / 1.1); size = np.clip(foot * px * persp, 0, SIZE_MAX)
+    light = col / 255 * ((cell / foot) ** 2 / KERNEL * even(levels, cells, V, foot, side, np))[:, None]
     unit = float(max(np.abs(ux).max(), np.abs(uy).max(), np.abs(z).max()) / 32000)
     sz = np.clip(np.round(np.sqrt(size / SIZE_MAX) * 255), 1, 255)
     gain = float(light.max()); rec = np.empty(len(idx), dtype=[("p", "<i2", 3), ("c", "u1", 3), ("s", "u1")])
