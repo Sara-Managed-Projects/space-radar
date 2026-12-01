@@ -8,6 +8,7 @@
 
 import * as THREE from '../vendor/three.module.min.js';
 import { clock } from './clock.js';
+import { ON_SIGHT, arriveOff } from './scene/deep/onsight.js';
 import { createRenderer } from './scene/renderer.js';
 import { stage } from './scene/stage.js';
 import { propagate } from './propagate/index.js';
@@ -1935,7 +1936,7 @@ export async function boot({ setStatus } = {}) {
       // world, which is right for a satellite and here would show a nebula's photograph from
       // behind, mirrored -- and scene/nebulae.js rightly draws no picture off the line it was
       // taken along. Pi less a few degrees: the same framing, turned around.
-      const fromHere = (record.klass === 'dso' || record.meta?.front) && isLadderStage(stage.worldId) ? Math.PI - 0.1 : undefined;
+      const fromHere = (record.klass === 'dso' || record.meta?.front) && isLadderStage(stage.worldId) ? Math.PI - arriveOff(record.id) : undefined;
       // A world is met on its lit face (issue #419): the rig's default is the far side from the
       // stage's world, which for everything beyond the Earth is the night side.
       let lit = record.klass === 'world' ? litOffset(worlds.sunDirOf(record.id), camera.up, undefined, worlds.faceDirOf(record.id)) : null;
@@ -2196,7 +2197,7 @@ export async function boot({ setStatus } = {}) {
       const vw = cv && cv.clientWidth > 0 ? cv.clientWidth : window.innerWidth;
       const vh = cv && cv.clientHeight > 0 ? cv.clientHeight : window.innerHeight;
       const fitted = discDistance((sizeLy * lyKm) / 2 / stage.unitKm, { fovDeg: camera.fov, aspect: vw / vh });
-      const framing = Math.max(lyKm / stage.unitKm, Math.min(fitted, (sizeLy * lyKm * 2.5) / stage.unitKm)) * (ctx.deep && ctx.deep.arriveScale ? ctx.deep.arriveScale(record.id) : 1); // 0078 r14-neb-b: a hero's own framing
+      const framing = Math.max(lyKm / stage.unitKm, Math.min(fitted, (sizeLy * lyKm * 2.5) / stage.unitKm)) * (ctx.deep && ctx.deep.arriveScale ? ctx.deep.arriveScale(record.id) : ON_SIGHT[record.id] || 1); // 0078 r14-neb-b: a hero's own framing
       // 0076 W4-a (spec 0075 task 64): the steady stand-off is for any place past the stellar rung's far plane, not only the exotics'
       return Math.max(framing, steady);
     }
