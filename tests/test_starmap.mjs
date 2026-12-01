@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { project, place, persp, colourOf } from '../site/js/pages/starmap.js';
+import { project, place, persp, colourOf, fit } from '../site/js/pages/starmap.js';
 const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} ${b}`);
 const up = project([0, 0, 3], 1, 0); near(up[1], 3); const top = project([0, 0, 3], 1, Math.PI / 2); near(top[1], 0);
 near(Math.hypot(...project([1, 2, 3], 0.7, 0.4)), Math.hypot(1, 2, 3)); // a turn keeps distances
@@ -14,4 +14,5 @@ for (const r of M) near(r.reduce((a, b) => a + b * b, 0), 1, 1e-9); near(M[0].re
 // the north galactic pole the map uses (site/js/scene/starfield.js: 192.85948, 27.12825) must come out straight up
 const D = Math.PI / 180, ra = 192.85948 * D, de = 27.12825 * D, pole = [Math.cos(de) * Math.cos(ra), Math.cos(de) * Math.sin(ra), Math.sin(de)];
 near(M[2].reduce((a, b, i) => a + b * pole[i], 0), 1, 1e-8);
+for (const tilt of [0, 22, 45, 90].map((d) => d * D)) for (const [w, h] of [[260, 360], [330, 500], [830, 715]]) { const P = st.map((q) => q.g), f = fit(P, tilt, 34, w, h); for (let i = 0; i < 360; i += 5) for (const p of P) { const q = persp(project(p, i * D, tilt), 34); assert.ok(q && Math.abs(q[0] * f.scale) <= w / 2 * 1.01 && Math.abs((q[1] - f.lift) * f.scale) <= h / 2 * 1.02, 'no star is cut off at any turn'); } }
 console.log(`star map: ok (${st.length} stars)`);
