@@ -1277,6 +1277,8 @@ jobs:
         run: node tests/test_shader_anchors_src.mjs
       - name: "stored at Brotli 11: one rule in deploy.sh, verify-deploy.sh and the edge function; copies decode byte for byte; a same-size content change is still uploaded (internal #514, #576)"
         run: node tests/test_precompress.mjs
+      - name: "the long light: nine stops, each with its source; no dot over the opening text (internal #662)"
+        run: node tests/test_long_light.mjs
       # 0077 W3-e: begin
       - name: "How we know: the confidence filter, on the app's four honesty classes, in What to show (internal i#886)"
         run: node tests/test_confidence.mjs
