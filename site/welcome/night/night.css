@@ -9,7 +9,7 @@
 .hour.in{opacity:1}.hour.in a{pointer-events:auto}
 .clock{position:absolute;inset:auto max(20px,4vw) 5vh auto;inset-inline:auto max(20px,4vw);font-size:clamp(3.4rem,11vw,13rem);color:var(--tx)}
 .hour .lead{position:absolute;inset:auto auto 6vh max(20px,4vw);inset-inline:max(20px,4vw) auto;max-width:44ch;font-size:clamp(1.15rem,1.75vw,2.3rem);line-height:1.3}
-.ridges{position:absolute;inset:auto 0 0;width:100%;height:42%}.apps>div,.dawn>div{z-index:2}.ridges .r1{fill:color-mix(in srgb,var(--atm) 16%,black)}.ridges .r2{fill:color-mix(in srgb,var(--atm) 8%,black)}.ridges .r3{fill:black}
+.ridges{position:absolute;inset:auto 0 0;width:100%;height:42%}.apps>div,.dawn>div{z-index:2}.apps .ridges{height:74%}.dawn>div{bottom:37svh}.ridges .r1{fill:color-mix(in srgb,var(--atm) 16%,black)}.ridges .r2{fill:color-mix(in srgb,var(--atm) 8%,black)}.ridges .r3{fill:black}
 .film__stage{background:linear-gradient(color-mix(in srgb,var(--atm) 14%,black),black 70%)}.scene,.craft2,.pair figure,.apps,.plans{background:linear-gradient(color-mix(in srgb,var(--atm) 24%,black),black)}
 .scene .lead,.hour .lead,.craft2 .lead{color:var(--tx)}
 .h0 h1{position:absolute;inset-inline:max(20px,4vw);bottom:36.5svh}.h0 .lead{position:absolute;inset:79svh auto auto;inset-inline:max(20px,4vw) auto;white-space:nowrap;max-width:none}.h0 .go{position:absolute;bottom:5svh;inset-inline-start:max(20px,4vw)}.cue{position:absolute;bottom:2.4svh;inset-inline:0;text-align:center;color:var(--tx);font-size:.94rem;transition:opacity .4s}.cue::after{content:"";display:block;width:1px;height:18px;margin:6px auto 0;background:var(--tx)}.cue.gone{opacity:0}
@@ -21,7 +21,7 @@
 .scene>div,.craft2>div{z-index:1}
 .orbit .num{font-size:clamp(4.4rem,17vw,20rem)}
 .pair{display:grid;grid-template-columns:7fr 5fr;gap:4px;padding-block:4px}
-.pair figure{margin:0;height:96svh;overflow:clip}
+.pair figure{margin:0;height:calc(100svh - 8px);overflow:clip}
 .pair picture{display:block;height:100%}
 .pair{position:relative}.pair::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,black 88%);pointer-events:none}.pair>div{position:absolute;inset:auto max(20px,4vw) 8vh;z-index:1;display:grid;gap:20px;justify-items:start}.pair .lead{color:var(--tx)}
 .craft2{height:100svh;min-height:640px;overflow:clip}
@@ -29,17 +29,17 @@
 .craft2 h2{font-size:clamp(4rem,12vw,14rem);line-height:.9;padding-bottom:.06em}
 .list{padding:18vh max(20px,4vw) 6vh}
 .list ul{margin-top:7vh!important}
-.list li{position:relative;overflow:clip}.list__pic{position:absolute;inset:0;opacity:.85;transition:opacity .5s}.list__pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/.94) 18%,rgb(0 0 0/.62) 62%,transparent)}.list li:is(:hover,:focus-within) .list__pic{opacity:.8}.list b,.list span{position:relative}
+.list li{position:relative;overflow:clip}.list__pic{position:absolute;inset:0;inset-inline-start:44%;opacity:.95;transition:opacity .5s}.list__pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,black,transparent 34%)}[dir=rtl] .list__pic::after{background:linear-gradient(270deg,black,transparent 34%)}.list li:is(:hover,:focus-within) .list__pic{opacity:.8}.list b,.list span{position:relative}
 @media(hover:none){.list__pic{opacity:.6}}
-.list a{min-height:32svh;align-content:center;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px 32px;align-items:baseline;padding-block:26px;border-top:1px solid var(--line);text-decoration:none}
+.list a{min-height:32svh;align-content:center;position:relative;display:grid;grid-template-columns:minmax(0,1fr);max-width:42%;gap:8px 32px;align-items:baseline;padding-block:26px;border-top:1px solid var(--line);text-decoration:none}
 .list b{font:600 clamp(2rem,4.6vw,5.2rem)/1 var(--head)}
 .list span{color:var(--tx);font-size:1.1rem;line-height:1.5}
 .list a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:10px}
 .apps{position:relative;min-height:100svh;overflow:clip;display:grid;align-content:end;padding:0 max(20px,4vw) 10vh}.apps picture{position:absolute;inset:0}.apps>div{position:relative;display:grid;gap:20px}
 .apps h2{font-size:clamp(2rem,3.4vw,3.8rem)}
-@media(max-width:760px){.film{height:760vh}.pair{grid-template-columns:1fr}.pair figure{height:64svh}.list a{grid-template-columns:1fr}}
+@media(max-width:760px){.film{height:760vh}.pair{grid-template-columns:1fr}.pair figure{height:64svh}.list a{grid-template-columns:1fr;max-width:none}}
 .still{display:none}
 .film.stills{height:auto}.film.stills .film__stage{position:static;height:auto}.film.stills :is(canvas,.clock,.film__stage>picture){display:none}
 .film.stills .hour{position:relative;inset:auto;opacity:1;transition:none;height:100svh;min-height:560px;overflow:clip;pointer-events:auto}
 .film.stills .still{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.film.stills .hour>:not(.still){z-index:1}.film.stills .h0>:not(.still){position:relative}
-@media(max-width:760px){.pair figure:first-child{height:44svh}.pair figure:nth-child(2){height:88svh}.pair figure:nth-child(2) img{object-position:40% 50%;transform:translateY(-16%) scale(1.02)}.pair::after{inset:66% 0 0}.ground img{object-position:76% 50%}.fig .ridges{height:62%}.h0 .lead{white-space:normal;max-width:30ch;inset-block-start:76svh}.h0 .go{bottom:8svh}.clock{inset:13vh auto auto 20px;inset-inline:20px auto}}
+@media(max-width:760px){.pair figure:first-child{height:44svh}.pair figure:nth-child(2){height:88svh}.pair figure:nth-child(2) img{object-position:40% 50%;transform:translateY(-16%) scale(1.02)}.pair::after{inset:66% 0 0}.ground img{object-position:62% 50%}.list__pic{inset-inline-start:0!important;opacity:.6!important}.fig .ridges{height:62%}.h0 .lead{white-space:normal;max-width:30ch;inset-block-start:76svh}.h0 .go{bottom:8svh}.clock{inset:13vh auto auto 20px;inset-inline:20px auto}}
