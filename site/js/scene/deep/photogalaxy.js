@@ -46,8 +46,8 @@ export function createHero(THREE, env = {}) {
   const cam = new THREE.Vector3(), inv = new THREE.Matrix4(), one = new THREE.Matrix4();
   let pts = null, gone = false, level = 0, share = 0, basisFor = null, failed = null;
   // Every point on every machine: half of them, each twice the area, shades as many pixels and leaves gaps between.
-  const arcsec = (profile.frame.distance_ly / profile.frame.units_ly) * Math.PI / 648000;
-  const vol = look.volume ? createVolume(THREE, look.volume, id, arcsec) : null;
+  const arcsec = profile.frame ? (profile.frame.distance_ly / profile.frame.units_ly) * Math.PI / 648000 : 1;
+  const vol = look && look.volume ? createVolume(THREE, look.volume, id, arcsec) : null;
   const build = (buffer) => {
     if (gone) return;
     const set = setOf(readPoints(buffer), profile.frame.distance_ly / profile.frame.units_ly);
