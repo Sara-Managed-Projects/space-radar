@@ -1,7 +1,7 @@
 // welcome/sky/sky.js -- "The whole sky, live" (internal #663): five filmed legs the scroll turns, and an orbit to throw. Words, header and the live count are ../welcome.js.
 import { clamp, readShare, filmAllowed, loadOrder, ease } from '../welcome.js';
 /** Where a leg sits in the film: name, frames, and, for a tall screen, how many picture widths fill the screen's and which point of the picture is in its middle. */
-export const LEGS = [{ id: 'earth', n: 36, tall: 1.75, cx: 0.72, cy: 0.625, soft: 0.2 }, { id: 'saturn', n: 36, tall: 1.28, cx: 0.5 }, { id: 'eskimo', n: 36, tall: 2, cx: 0.5 }, { id: 'm82', n: 48, tall: 2, cx: 0.5 }, { id: 'cartwheel', n: 36, tall: 2.1, cx: 0.5 }];
+export const LEGS = [{ id: 'earth', n: 36, tall: 1.75, cx: 0.714, cy: 0.625, soft: 0.2 }, { id: 'saturn', n: 36, tall: 1.28, cx: 0.5 }, { id: 'eskimo', n: 36, tall: 2, cx: 0.5 }, { id: 'm82', n: 48, tall: 2, cx: 0.5 }, { id: 'cartwheel', n: 36, tall: 2.1, cx: 0.5 }];
 export const TOTAL = LEGS.reduce((s, l) => s + l.n, 0);
 /** The share of a leg that is spent fading on black, at each end. */
 export const FADE = 0.09;
@@ -11,6 +11,8 @@ export function legAt(p) { let x = clamp(p, 0, 1) * TOTAL, k = 0; while (k < LEG
 export const startOf = (k) => LEGS.slice(0, k).reduce((s, l) => s + l.n, 0) / TOTAL;
 /** The frame of a leg at its share, with its fraction: the fades hold its ends still. */
 export const frameOf = (leg, u) => clamp((u - FADE / 2) / (1 - FADE), 0, 1) * (leg.n - 1);
+/** Where a frame's fraction ends up: a film in motion blends two frames, and one at rest, `left` frames from where it is going, is on a whole one. */
+export const settle = (f, left) => { const r = Math.round(f), k = clamp(left / 1.5, 0, 1); return r + (f - r) * k; };
 /** The picture's place on a screen: a wide screen is covered, a tall one gets the whole object on black. */
 export function place(leg, W, H, w, h) { const tall = W / H < 1.2, k = tall ? (W / w) * leg.tall : Math.max(W / w, H / h); return { x: tall ? W / 2 - leg.cx * w * k : (W - w * k) / 2, y: (tall ? H * (leg.cy || 0.43) : H / 2) - (h * k) / 2, w: w * k, h: h * k, tall }; }
 /** A thrown planet, one step of a leapfrog: the star is at 0, 0 and its pull is 1. */
@@ -21,7 +23,7 @@ function legs(sec, reduced) {
   const cv = sec.querySelector('canvas'), x = cv.getContext('2d'), small = innerWidth < 700, dir = sec.dataset.dir, says = [...sec.querySelectorAll('.say')], cue = sec.querySelector('.cue');
   const pics = LEGS.map((l) => new Array(l.n)); let at = 0, want = 0, raf = 0, last = '', opening = 0;
   const near = (k, i) => { const a = pics[k]; for (let d = 0; d < a.length; d++) { if (a[i - d]) return i - d; if (a[i + d]) return i + d; } return -1; };
-  const paint = () => { const { k, u, light } = legAt(at), f = frameOf(LEGS[k], u), i = Math.floor(f), got = near(k, i), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr), next = got === i && pics[k][i + 1] ? f - i : 0, key = `${k} ${got} ${next.toFixed(2)} ${light.toFixed(2)} ${W} ${H}`; if (got < 0 || key === last) return; last = key; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } x.globalAlpha = 1; x.fillStyle = 'black'; x.fillRect(0, 0, W, H); const put = (im, al) => { const r = place(LEGS[k], W, H, im.width, im.height); x.globalAlpha = al; x.drawImage(im, r.x, r.y, r.w, r.h); }; put(pics[k][got], light); if (next > 0.01) put(pics[k][got + 1], light * next); const r0 = place(LEGS[k], W, H, pics[k][got].width, pics[k][got].height), soft = LEGS[k].soft; if (soft && r0.tall) { x.globalAlpha = 1; for (const [from, to] of [[r0.y - 1, r0.y + r0.h * soft], [r0.y + r0.h + 1, r0.y + r0.h * (1 - soft)]]) { const g = x.createLinearGradient(0, from, 0, to); g.addColorStop(0, 'black'); g.addColorStop(1, 'transparent'); x.fillStyle = g; x.fillRect(0, Math.min(from, to), W, Math.abs(to - from)); } } cv.dataset.on = `${LEGS[k].id} ${got}`; };
+  const paint = () => { const { k, u, light } = legAt(at), f = settle(frameOf(LEGS[k], u), Math.abs(want - at) * TOTAL), i = Math.floor(f), got = near(k, i), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr), next = got === i && pics[k][i + 1] ? f - i : 0, key = `${k} ${got} ${next.toFixed(2)} ${light.toFixed(2)} ${W} ${H}`; if (got < 0 || key === last) return; last = key; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } x.globalAlpha = 1; x.fillStyle = 'black'; x.fillRect(0, 0, W, H); const put = (im, al) => { const r = place(LEGS[k], W, H, im.width, im.height); x.globalAlpha = al; x.drawImage(im, r.x, r.y, r.w, r.h); }; put(pics[k][got], light); if (next > 0.01) put(pics[k][got + 1], light * next); const r0 = place(LEGS[k], W, H, pics[k][got].width, pics[k][got].height), soft = LEGS[k].soft; if (soft && r0.tall) { x.globalAlpha = 1; for (const [from, to] of [[r0.y - 1, r0.y + r0.h * soft], [r0.y + r0.h + 1, r0.y + r0.h * (1 - soft)]]) { const g = x.createLinearGradient(0, from, 0, to); g.addColorStop(0, 'black'); g.addColorStop(1, 'transparent'); x.fillStyle = g; x.fillRect(0, Math.min(from, to), W, Math.abs(to - from)); } } cv.dataset.on = `${LEGS[k].id} ${got}`; };
   const share = () => { const r = sec.getBoundingClientRect(); return readShare(r.top, r.height, innerHeight); };
   const words = () => { const p = share(), { k, u } = legAt(p); says.forEach((el, i) => el.classList.toggle('in', i === k && (u > FADE || !k) && (u < 1 - FADE || k === LEGS.length - 1))); if (cue) cue.classList.toggle('gone', p > 0.004); document.body.classList.toggle('infilm', sec.getBoundingClientRect().bottom > innerHeight * 0.98); };
   const tick = () => { raf = 0; at += (want - at) * 0.12; if (Math.abs(want - at) < 0.0002) at = want; paint(); if (at !== want) raf = requestAnimationFrame(tick); };
@@ -33,7 +35,7 @@ function legs(sec, reduced) {
   // the film is asked for at the first scroll; a visitor who only looks at the top pays for the opening alone
   if (scrollY > 0) { moved(); pull(); return; } addEventListener('scroll', pull, { once: true, passive: true });
   const first = Math.floor(frameOf(LEGS[0], legAt(LEAD).u)) + 1;
-  const open = () => Promise.all(Array.from({ length: first + 1 }, (_, i) => get(0, i))).then(() => { if (scrollY > 0 || !pics[0][0]) return; opening = 1; const t0 = performance.now(), go = (t) => { if (!opening) return; at = LEAD * ease(t - t0, 4200); paint(); if (t - t0 < 4200) requestAnimationFrame(go); }; requestAnimationFrame(go); });
+  const open = () => Promise.all(Array.from({ length: first + 1 }, (_, i) => get(0, i))).then(() => { if (scrollY > 0 || !pics[0][0]) return; opening = 1; const t0 = performance.now(), go = (t) => { if (!opening) return; at = want = LEAD * ease(t - t0, 4200); want = LEAD; paint(); if (t - t0 < 4200) requestAnimationFrame(go); }; requestAnimationFrame(go); });
   if (document.readyState === 'complete') open(); else addEventListener('load', open);
 }
 /** The orbit you throw: drag from the planet and let go. Still until it is thrown; it rests when it leaves, falls in or is off the screen. */

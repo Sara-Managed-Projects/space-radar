@@ -1,12 +1,13 @@
 // The second landing page (internal #663): the legs' sums, the orbit, its own list of media, true words.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LEGS, TOTAL, FADE, legAt, startOf, frameOf, place, step, energy } from '../site/welcome/sky/sky.js';
+import { LEGS, TOTAL, FADE, legAt, startOf, frameOf, place, settle, step, energy } from '../site/welcome/sky/sky.js';
 assert.equal(TOTAL, 192); assert.deepEqual(LEGS.map((l) => l.n), [36, 36, 36, 48, 36]);
 assert.deepEqual([legAt(0).k, legAt(1).k, legAt(0).light, legAt(1).light], [0, 4, 1, 1]);
 for (let k = 1; k < 5; k++) { const a = legAt(startOf(k) - 1e-6), b = legAt(startOf(k) + 1e-6); assert.equal(a.k, k - 1); assert.equal(b.k, k); assert.ok(a.light < 0.01 && b.light < 0.01, 'legs meet on black'); }
 for (const l of LEGS) { let was = -1; for (let u = 0; u <= 1; u += 0.01) { const f = frameOf(l, u); assert.ok(f >= was && f <= l.n - 1); was = f; } assert.equal(frameOf(l, 0), 0); assert.equal(frameOf(l, 1), l.n - 1); }
 for (const l of LEGS) { const w = place(l, 1440, 900, 1920, 1080); assert.ok(w.x <= 0 && w.y <= 0 && w.x + w.w >= 1440 && w.y + w.h >= 900, 'a wide screen is covered'); const t = place(l, 390, 844, 1920, 1080); assert.ok(Math.abs(t.x + l.cx * t.w - 195) < 1e-6, 'the object is in the middle of a phone'); assert.ok(Math.abs(t.w - 390 * l.tall) < 1e-6); }
+assert.equal(settle(3.4, 0), 3); assert.equal(settle(3.4, 9), 3.4); assert.ok(settle(3.4, 0.5) > 3 && settle(3.4, 0.5) < 3.4); for (let x = 0; x < 6; x += 0.1) assert.ok(Math.abs(settle(x, 0.7) - x) <= 0.5);
 // Saturn's last frame spans 12 to 83.5 per cent of its width: the whole ring is on the phone
 { const t = place(LEGS[1], 390, 844, 1920, 1080); assert.ok(t.x + 0.108 * t.w >= -4 && t.x + 0.834 * t.w <= 394, 'the ring is whole'); }
 // a circle stays one, energy is kept, 1.45 is faster than escape (the root of 2)
