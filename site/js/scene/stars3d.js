@@ -31,24 +31,18 @@ import * as THREE from '../../vendor/three.module.min.js';
 import { stage, isLadderStage } from './stage.js';
 import { bvToKelvin, kelvinToRgb, starTint } from './starfield.js';
 import { COPY, t } from '../copy/en.js';
-import { STARS_NOTABLE } from '../data/starsnotable.js';
-import { EXOTICS } from '../data/exotics.js';
 import { drawnPositions } from './clusters.js';
 import { HOLES_GLSL_HEAD, holeUniforms, setHoles as setHoleUniforms } from './starholes.js';
 import { createPickIndex } from './pickindex.js';
+import { createStarNames, recordsFromNames, starRecord, LY_KM, NAMED_STARS, SUN_RADIUS_KM, SUN_TEFF_K } from './starnames.js';
 import { STRETCH_PX, STRETCH_VERT_HEAD, STRETCH_VERT, STRETCH_FRAG_HEAD, STRETCH_FRAG, STAR_LIGHT_GLSL, stretchUniforms, writeStretch } from './stretch.js';
 
 // Spec 0034: the star-stretch's length lives in scene/stretch.js (both star draws read it) and is
 // re-exported here, where docs/design-language.md's table says to look for it.
 export { STRETCH_PX };
 
-export const LY_KM = 9460730472580.8;
-/**
- * How many named stars data/stars3d.names.json holds (scripts/build-stars3d.py), shipped here so the
- * Stars layer can state its number before the file has loaded (main.js OFF THE FIRST VISIT).
- * tests/test_stars3d.mjs holds it to the file: rebuild one, update the other.
- */
-export const NAMED_STARS = 3390;
+// Read before this module is here, so they live in scene/starnames.js.
+export { LY_KM, NAMED_STARS, SUN_RADIUS_KM, SUN_TEFF_K, recordsFromNames };
 // The Sun's absolute visual magnitude (IAU 2015 B3's V-band value, 4.83), and its B-V (0.65).
 export const SUN_ABS_MAG = 4.83;
 const SUN_BV = 0.65;
@@ -188,77 +182,7 @@ export function parseStars3d(buffer) {
   return { version, count, unplaced, posLy, absMag, appMag, ci, nameRef };
 }
 
-// FAMOUS STARS (registry/stars-notable.yaml, 2026-09-22). No star record carried `meta.why`, so
-// ui/labels.js named a star on the ladder only once it was selected, and a card for Vega said what
-// any star's card says. A row keys on the HIP number the record id is built from; the one star with
-// no HIP number (Wolf 359) keys on its exact proper name, which check_registry.py proves is unique.
-const FAMOUS_BY_HIP = new Map(STARS_NOTABLE.filter((s) => s.hip).map((s) => [s.hip, s]));
-const FAMOUS_BY_PROPER = new Map(STARS_NOTABLE.filter((s) => !s.hip && s.proper).map((s) => [s.proper, s]));
-
-// A fact sheet of registry/exotics.yaml that is a star with a `hip:` (Betelgeuse): its distance range and note replace HYG's one
-// Hipparcos distance on the star's own record, so a search for the name and the exotics layer's marker say the same thing (internal #267).
-const EXOTIC_STAR_BY_HIP = new Map(EXOTICS.filter((x) => x.kind === 'star' && x.hip).map((x) => [x.hip, x]));
-
-/** The registry row for a names-file row, or null. */
-function famousRow(proper, hip) {
-  if (hip) return FAMOUS_BY_HIP.get(hip) || null;
-  return proper ? FAMOUS_BY_PROPER.get(proper) || null : null;
-}
-
-/** One record per named star, from the names file. Exported for the test and for search. */
-export function recordsFromNames(rows) {
-  const out = [];
-  for (const r of Array.isArray(rows) ? rows : []) {
-    const [idx, proper, bayer, flam, hip, spect, distLy, mag, lum, x, y, z, iau] = r; // 0079 r15-a45: the IAU's name, joined in by data/a45.js withIauNames
-    if (!Number.isFinite(x)) continue;
-    const catalogueName = proper || (iau && iau.name) || bayer || flam || (hip ? `HIP ${hip}` : null); // 0079 r15-a45
-    if (!catalogueName) continue;
-    const famous = famousRow(proper, hip);
-    // The name a person uses wins over the names file's (Tau Ceti over "τ Cet", Alpha Centauri A
-    // over Rigil Kentaurus): search lists record.name and the label and card print it. The file's
-    // own name stays first among the aliases, so "rigil kentaurus" and "ran" still find their star.
-    const name = famous && famous.name ? famous.name : catalogueName;
-    const aliases = [...new Set([catalogueName, bayer, flam, hip ? `HIP ${hip}` : null, iau ? iau.name : null, iau ? iau.designation : null])].filter((a) => a && a !== name); // 0079 r15-a45: + the IAU's name and designation
-    const meta = { hip, spect, distLy, mag, lum, aliases, named: true };
-    if (iau) meta.iau = iau; // 0079 r15-a45
-    const exotic = hip ? EXOTIC_STAR_BY_HIP.get(hip) : null;
-    if (exotic) {
-      meta.distLy = exotic.distLy;
-      if (exotic.distLyLow != null && exotic.distLyHigh != null) { meta.distLyLow = exotic.distLyLow; meta.distLyHigh = exotic.distLyHigh; }
-      if (exotic.distance_note) meta.distanceNote = exotic.distance_note;
-      meta.distSource = exotic.source;
-      // A star that varies by a magnitude and a half has no three-digit magnitude: the card says "about 0.5, varies".
-      if (Array.isArray(exotic.vmag_range) && exotic.vmag != null) { meta.mag = exotic.vmag; meta.magVaries = exotic.vmag_range; }
-    }
-    if (famous) {
-      meta.why = famous.why; meta.whySource = famous.source;
-      if (famous.mag != null) meta.mag = famous.mag; // a value the registry corrects (Sirius, internal #311)
-      if (famous.spect) meta.spect = famous.spect;
-      if (Array.isArray(famous.mag_range)) meta.magVaries = famous.mag_range; // a long-period variable (Mira): no one brightness, no light output from it
-      // A width read off an interferometer, with its source (registry/stars-notable.yaml): the card then says "measured".
-      if (famous.radius_suns > 0) { meta.measuredRadiusSuns = famous.radius_suns; meta.measuredTeffK = famous.teff_k; meta.widthSource = famous.physical_source; }
-    }
-    let pos = { x, y, z };
-    // Gaia DR3 parallax (registry/stars-notable.yaml, internal #383): HYG's distance for a few near stars is older than DR3. The record takes
-    // DR3's, and its position moves along HYG's direction to it, so the card, the page and the selected star agree.
-    if (famous && famous.plx_mas > 0) {
-      const old = Math.hypot(x, y, z);
-      const ly = Math.round(PC_LY_MAS / famous.plx_mas * 100) / 100;
-      if (old > 0) pos = { x: x * ly / old, y: y * ly / old, z: z * ly / old };
-      meta.distLy = ly;
-      meta.distSource = `Gaia DR3 ${famous.gaia_dr3}, parallax ${famous.plx_mas} ± ${famous.plx_err_mas} mas`;
-    }
-    out.push(starRecord(idx, name, pos, meta));
-  }
-  return out;
-}
-
-// Light-years per parsec times a parallax in milliarcseconds: distance_ly = 3261.5638 / plx_mas (1 pc = 3.26156378 ly).
-const PC_LY_MAS = 3261.5637769;
-
 // The Sun's nominal radius, effective temperature and absolute bolometric magnitude (IAU 2015 B3, B2).
-export const SUN_RADIUS_KM = 695700;
-export const SUN_TEFF_K = 5772;
 const SUN_ABS_BOL = 4.74;
 
 /**
@@ -294,35 +218,20 @@ export function starPhysical(absMag, bv) {
   return { radiusKm: SUN_RADIUS_KM * Math.sqrt(lum) * (SUN_TEFF_K / teffK) ** 2, teffK, how: 'estimated' };
 }
 
-function starRecord(idx, name, ly, meta) {
-  return {
-    id: meta.hip ? `hip-${meta.hip}` : `hyg-${idx}`,
-    name,
-    klass: 'star',
-    layer: 'stars',
-    propagator: 'static',
-    frame: SUN_INERTIAL,
-    pos: { x: ly.x * LY_KM, y: ly.y * LY_KM, z: ly.z * LY_KM },
-    cls: 'measured',
-    meta: { starIndex: idx, cite: 'HYG Stellar Database v4.4 (CC BY-SA 4.0), Gaia and Hipparcos distances', ...meta },
-  };
-}
-
 export function createStars3d(scene, opts = {}) {
   const here = typeof import.meta !== 'undefined' ? import.meta.url : undefined;
   const src = {
     bin: opts.bin ?? (here ? new URL('../../data/stars3d.bin', here) : 'data/stars3d.bin'),
-    names: opts.names ?? (here ? new URL('../../data/stars3d.names.json', here) : 'data/stars3d.names.json'),
   };
-  const group = new THREE.Group();
+  // The named stars' records: scene/late.js had them before this module was here.
+  const names = opts.store || createStarNames(opts);
+  // scene/late.js put the group in the scene at boot: what was read of it before this module came stays true.
+  const group = opts.group || new THREE.Group();
   group.name = 'stars3d';
   group.renderOrder = -1; // after the sky sphere (-2), before every world
-  if (scene) scene.add(group);
+  if (scene && !opts.group) scene.add(group);
 
   let data = null; // parseStars3d result
-  let namedRows = null;
-  let byIndex = new Map(); // 0079 r15-a45: named records by star index (the IAU names a star the binary's name column does not)
-  let records = [];
   let points = null;
   let geometry = null;
   // THE SUN, AS A STAR. HYG's row for the Sun has no distance and is not in the binary, and on a
@@ -349,30 +258,13 @@ export function createStars3d(scene, opts = {}) {
 
   // `no-cache` = revalidate against the server (a 304 when unchanged): the files keep their names
   // when a rebuild changes them, so a plain cached copy could be a month stale.
-  async function fetchJson(u) { const r = await fetch(String(u), { cache: 'no-cache' }); if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return r.json(); }
-  async function fetchBin(u) { const r = await fetch(String(u), { cache: 'no-cache' }); if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return r.arrayBuffer(); }
+  // `opts.early`: the answers scene/late.js asked for beside this module; each is used once, and a miss is asked for again.
+  const again = (u) => fetch(String(u), { cache: 'no-cache' });
+  function ask(u) { const p = opts.early && opts.early.get(String(u)); if (opts.early) opts.early.delete(String(u)); return p ? p.catch(() => again(u)) : again(u); }
+  async function fetchBin(u) { const r = await ask(u); if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return r.arrayBuffer(); }
 
-  /** The named stars, as records: what the layer, search and the card work from. Small file. */
-  async function load() {
-    if (namedRows) return records;
-    const doc = opts.namesDoc || await fetchJson(src.names);
-    namedRows = Array.isArray(doc && doc.rows) ? doc.rows : [];
-    // 0079 r15-a45: begin -- the IAU Working Group on Star Names' list, joined to the names (data/a45.js); a miss leaves the names as they were
-    let noDistance = [];
-    try {
-      const a45 = await import('../data/a45.js');
-      const iauDoc = opts.iauDoc || (opts.namesDoc ? null : await a45.loadIau());
-      if (iauDoc) namedRows = a45.withIauNames(namedRows, iauDoc);
-      // the 63 named stars HYG has a direction for and no distance (scene/unplaced.js draws the rest): searchable, with no place in space
-      const unplacedDoc = opts.unplacedNames || (opts.namesDoc ? null : await a45.loadUnplacedNames());
-      if (unplacedDoc) noDistance = a45.unplacedNamedRecords(unplacedDoc);
-    } catch (e) { console.warn('stars3d: the IAU names did not load', e); }
-    // 0079 r15-a45: end
-    records = recordsFromNames(namedRows).concat(noDistance); // 0079 r15-a45
-    byIndex = new Map(records.filter((r) => r.meta.starIndex >= 0).map((r) => [r.meta.starIndex, r])); // 0079 r15-a45
-    regroupRecords();
-    return records;
-  }
+  // The names may land after the catalogue: their members of a regrouped cluster move then.
+  names.onLoad(() => regroupRecords());
 
   /** The binary, once, the first time a star could be seen. */
   function ensureGeometry() {
@@ -396,7 +288,7 @@ export function createStars3d(scene, opts = {}) {
   /** A named member of a regrouped cluster is marked where it is drawn; its card keeps the catalogue's distance. */
   function regroupRecords() {
     if (!data || !data.moved || !data.moved.size) return;
-    for (const rec of records) {
+    for (const rec of names.records()) {
       const i = rec && rec.meta ? rec.meta.starIndex : -1;
       if (!data.moved.has(i) || rec.meta.drawnIn) continue;
       rec.pos = { x: data.drawLy[i * 3] * LY_KM, y: data.drawLy[i * 3 + 1] * LY_KM, z: data.drawLy[i * 3 + 2] * LY_KM };
@@ -574,10 +466,12 @@ export function createStars3d(scene, opts = {}) {
 
   /** The record for star `i` of the binary: the named one if it has a name, a plain one if not. */
   function recordAt(i) {
-    if (byIndex.has(i)) return byIndex.get(i); // 0079 r15-a45
+    const known = names.byIndex(i); // 0079 r15-a45
+    if (known) return known;
     const ref = data.nameRef[i];
+    const namedRows = names.rows();
     if (ref > 0 && namedRows && namedRows[ref - 1]) {
-      const rec = records.find((r) => r.meta.starIndex === namedRows[ref - 1][0]);
+      const rec = names.records().find((r) => r.meta.starIndex === namedRows[ref - 1][0]);
       if (rec) return rec;
     }
     const x = data.posLy[i * 3], y = data.posLy[i * 3 + 1], z = data.posLy[i * 3 + 2];
@@ -630,12 +524,12 @@ export function createStars3d(scene, opts = {}) {
   }
 
   return {
-    load,
+    load: names.load,
     ensureGeometry,
     hidePoint,
     physicalOf,
-    records: () => records,
-    count: () => (data ? data.count : namedRows ? null : null),
+    records: () => names.records(),
+    count: () => (data ? data.count : null),
     unplaced: () => (data ? data.unplaced : null),
     setVisible,
     setOpacity,

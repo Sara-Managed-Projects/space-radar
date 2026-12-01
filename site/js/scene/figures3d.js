@@ -36,7 +36,7 @@
 
 import * as THREE from '../../vendor/three.module.min.js';
 import { stage, isLadderStage, SUN_INERTIAL } from './stage.js';
-import { LY_KM } from './stars3d.js';
+import { LY_KM } from './starnames.js';
 import {
   parseFigures, placeFigure, brightIndex, figureProgress, eclipticRing, eqToEcl, dirOf, DRAW_MS, STAGGER_MS,
 } from '../sky/figures.js';

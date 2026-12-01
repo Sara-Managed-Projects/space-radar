@@ -243,7 +243,7 @@ check(/addEventListener\('sr:layers-ready'[\s\S]{0,700}ctx\.liveClouds\.start\(\
   check(/onChange:\s*\(\)\s*=>\s*window\.dispatchEvent\(new CustomEvent\('sr:clouds'\)\)/.test(main), 'main.js announces every live-clouds change as sr:clouds');
   check(/addEventListener\('sr:clouds'[\s\S]{0,400}sr-card__clouds[\s\S]{0,300}liveClouds\.line\(/.test(cards), 'an open Earth card rewrites its clouds line on sr:clouds');
 }
-check(/schedule\(START_DELAY_MS\)/.test(lc) && !/look\(\)\s*;?\s*\n\s*\}\s*,?\s*\n\s*\/\*\* Force/.test(lc), 'start() only schedules; nothing is fetched on the boot path');
+check(/schedule\(Math\.max\(0, START_DELAY_MS - elapsedMs\)\)/.test(lc) && !/look\(\)\s*;?\s*\n\s*\}\s*,?\s*\n\s*\/\*\* Force/.test(lc), 'start() only schedules; nothing is fetched on the boot path');
 check(/if \(started \|\| saveData\) return;/.test(lc), 'saveData: never starts');
 
 if (problems.length) {
