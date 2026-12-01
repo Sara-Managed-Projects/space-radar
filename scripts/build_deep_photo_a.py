@@ -21,8 +21,8 @@ PHOTOS = {
     "bubble": dict(clump=11, file="bubble/1full.jpg", at=(2243, 2189), px=5.19 * 60 / 3840, north=-33.6, crop=None, work=1600, n=70000, floor=14, gain=1.12,
         stars=(41, 9, 22, 60), near=400.7, soft=1.9, rb=97.0, mask=(6, 46, 178, 160, 20, 0.34), size=60, fade=0.09,
         page="https://esahubble.org/images/heic1608a/", credit="NASA, ESA, Hubble Heritage Team", licence="public domain"),
-    "boomerang": dict(clump=3.4, file="boomerang/2.jpg", at=(790, 793), px=1.32 * 60 / 1590, north=-59.6, crop=None, work=1590, n=52000, floor=34, gain=0.92,
-        stars=(41, 9, 22, 60), near=137.8, soft=3.0, least=13.0, size=16, fade=0.10, pa=-10.0,
+    "boomerang": dict(clump=3.4, file="boomerang/2.jpg", at=(790, 793), px=1.32 * 60 / 1590, north=-59.6, crop=None, work=1590, n=60000, floor=34, gain=0.92,
+        stars=(41, 9, 22, 60), near=137.8, soft=2.4, size=16, fade=0.10, pa=-10.0,
         page="https://esahubble.org/images/heic0301a/", credit="European Space Agency, NASA", licence="public domain"),
     "tycho": dict(clump=24, file="tycho/2011_lg.jpg", at=(1860, 1870), px=0.165, north=0.0, crop=None, work=1500, n=71000, floor=10, gain=1.1,
         stars=None, near=915.0, soft=1.9, tilt=0.0022, size=64, fade=0.02,
@@ -30,7 +30,7 @@ PHOTOS = {
     "sn1006": dict(clump=85, file="sn1006/2013_lg.jpg", at=(1788, 1785), px=0.561, north=0.0, crop=None, work=1500, n=71000, floor=22, gain=1.15,
         stars=None, near=3434.0, soft=1.9, size=200, fade=0.02,
         page="https://chandra.harvard.edu/photo/2013/sn1006/", credit="NASA/CXC/Middlebury College/F. Winkler", licence="public domain"),
-    "ic443": dict(clump=80, file="ic443/2full.jpg", at=(4141, 2601), px=1.4748, north=1.7, crop=(2900, 1150, 5400, 3850), work=1600, n=71000, floor=14, gain=1.2,
+    "ic443": dict(clump=80, smear=0.015, sway=0.03, deep=0.20, file="ic443/2full.jpg", at=(4141, 2601), px=1.4748, north=1.7, crop=(2900, 1150, 5400, 3850), work=1600, n=71000, floor=14, gain=1.2,
         stars=(41, 7, 24, 110), near=5150.0, soft=1.9, size=255, fade=0.06, mask=(-40, -60, 1640, 1440, 20, 0.10), back=(16, 18, 22),
         page="https://commons.wikimedia.org/wiki/File:IC_443_(51138147265).jpg", credit="Carsten Frenzl", licence="CC BY 2.0"),
 }
@@ -168,11 +168,11 @@ def bake(name, refs, preview):
                 kx, ky = np.clip(np.floor(gx).astype(int) + ox, 0, 159), np.clip(np.floor(gy).astype(int) + oy, 0, 159); sd = seeds[kx, ky]
                 d = np.hypot(kx + sd[:, 0] - gx, ky + sd[:, 1] - gy); t = d < best; best[t] = d[t]; uu[t] = sd[t, 2]
         u[m] = uu
-    u = np.clip(u + 0.015 * rnd.normal(size=len(idx)) + 0.03 * f(40, 11) + P.get("tilt", 0.0) * uy * 0.4, 0.004, 0.996)
+    u = np.clip(u + P.get("smear", 0.05) * rnd.normal(size=len(idx)) + P.get("sway", 0.06) * f(40, 11) + P.get("tilt", 0.0) * uy * 0.4, 0.004, 0.996)
     j = 0.6 * f(60, 13) + 0.7 * rnd.normal(size=len(idx))
     R = outline(X, Y, lum ** 0.7, P.get("share", 0.965), np) if name != "bubble" else (lambda x, y: np.full_like(x, P["rb"]))
     z = depth(name, P, ux, uy, u, j, R, col, np)
-    z = z + 0.20 * clump * rnd.normal(size=len(idx)) * np.clip(1.2 - np.hypot(ux, uy) / np.percentile(np.hypot(ux, uy), 99.5), 0.25, 1)
+    z = z + P.get("deep", 0.30) * clump * rnd.normal(size=len(idx)) * np.clip(1.2 - np.hypot(ux, uy) / np.percentile(np.hypot(ux, uy), 99.5), 0.25, 1)
     persp = 1 - z / P["near"]; ux, uy = ux * persp, uy * persp
     foot = np.maximum(P.get("soft", 1.75) * cell, P.get("least", 3.2)); foot = np.minimum(foot, P["size"] / px / 1.1)
     size = np.clip(foot * px * persp, 0, P["size"]); light = col / 255 * ((cell / foot) ** 2 / KERNEL)[:, None]
