@@ -266,6 +266,7 @@ export function createDeepSky(THREE, env = {}) {
     const ladder = isLadderStage(stage.worldId);
     group.visible = ladder && info.visible !== false && debugState.gas;
     px.clear();
+    if (!ladder) for (const h of heroes.values()) if (h.hero && h.def.stub && h.def.stub.span) dropHero(h); // off the rungs it is not there at all
     if (!camera || !ladder) { lastCalls = 0; return; }
     if (builtFor !== stage.worldId) rebuild();
     const viewH = info.renderer && info.renderer.domElement ? info.renderer.domElement.clientHeight || 800 : 800;
