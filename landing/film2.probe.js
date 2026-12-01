@@ -24,18 +24,21 @@ if (PLANET) {
   sr.setStage(leg); sr.worlds.preload(leg); await sleep(20000);
   if (leg === 'earth') { sats = sr.records().filter((r) => /^sat-/.test(r.id)); out.push({ catalogue: sats.length }); }
   const w = worldRecords().find((r) => r.id === leg), R0 = w.meta.radiusKm / sr.stage.unitKm, up = cam.up.clone().normalize();
-  const K = leg === 'earth' ? { ph: [46, 64], el: [2, 5], ax: [0.75, 0.95], ay: [-0.2, 0] } : { ph: [26, 14], el: [22, 17], ax: [0.15, 0], ay: [0, 0.05] };
+  const K = leg === 'earth' ? { ph: [46, 64], el: [2, 5], ax: [0.75, 0.95], ay: [-0.2, 0] } : { ph: [30, 12], el: [24, 17], ax: [0.15, 0], ay: [0, 0.05] };
   const D = leg === 'earth' ? [2.05, 3.1] : [5.8, 3.7];
   for (const i of ONLY) { const u = ease(i / (N - 1)), m = (a) => a[0] + (a[1] - a[0]) * u, dist = D[0] * Math.pow(D[1] / D[0], u); if (leg === 'earth') sr.clock.goTo(T0 + i * 20000);
-    const o = litOffset(sr.worlds.sunDirOf(leg), up, m(K.ph) * Math.PI / 180), v = up.clone().set(o.x, o.y, o.z).normalize(), flat = v.clone().addScaledVector(up, -v.dot(up)).normalize(), e = m(K.el) * Math.PI / 180, off = flat.multiplyScalar(Math.cos(e)).addScaledVector(up, Math.sin(e)), right = up.clone().cross(off).normalize(), c = sr.worlds.meshFor(leg).matrixWorld.elements, t = up.clone().set(c[12], c[13], c[14]).addScaledVector(right, -m(K.ax) * R0).addScaledVector(up, m(K.ay) * R0);
+    const sn = sr.worlds.sunDirOf(leg), S = up.clone().set(sn.x, sn.y, sn.z).normalize(); let off; const e = m(K.el) * Math.PI / 180;
+    if (leg === 'saturn') { const me = sr.worlds.meshFor(leg); me.updateMatrixWorld(); const q = me.matrixWorld.elements, n = up.clone().set(q[4], q[5], q[6]).normalize(); if (n.dot(S) < 0) n.negate(); if (i === 0) out.push({ sunOverRings: Math.asin(n.dot(S)) * 180 / Math.PI }); const fl = S.clone().addScaledVector(n, -n.dot(S)).normalize().applyAxisAngle(n, m(K.ph) * Math.PI / 180); off = fl.multiplyScalar(Math.cos(e)).addScaledVector(n, Math.sin(e)); }
+    else { const o = litOffset(sn, up, m(K.ph) * Math.PI / 180), v = up.clone().set(o.x, o.y, o.z).normalize(), flat = v.clone().addScaledVector(up, -v.dot(up)).normalize(); off = flat.multiplyScalar(Math.cos(e)).addScaledVector(up, Math.sin(e)); }
+    const right = up.clone().cross(off).normalize(), c = sr.worlds.meshFor(leg).matrixWorld.elements, t = up.clone().set(c[12], c[13], c[14]).addScaledVector(right, -m(K.ax) * R0).addScaledVector(up, m(K.ay) * R0);
     sr.cameraRig.flyTo({ targetScene: { x: t.x, y: t.y, z: t.z }, distance: dist * R0, offset: { x: off.x, y: off.y, z: off.z }, ms: 0 }); await sleep(i ? 2500 : 15000); await frame(i, {}); }
 } else {
   const id = { eskimo: 'dso-eskimo-nebula', m82: 'dso-m82', cartwheel: 'dso-cartwheel-galaxy' }[leg], r = sr.recordById(id); if (!r) throw new Error('not on the map');
   sr.select(r, { fly: true, undo: false }); await sleep(90000);
   const p = sr.positionOfRecord(r), P = cam.position.clone().set(p.x, p.y, p.z), dd = P.distanceTo(cam.position);
   sr.scene.traverse((o) => { if (o.name === `deep-hero-${leg}`) roots.add(o); }); out.push({ roots: [...roots].map((o) => o.name) }); if (!roots.size) throw new Error('the hero is not in the scene');
-  const st = { d: sr.cameraRig.state.distance, a: sr.cameraRig.state.azimuth, p: sr.cameraRig.state.polar }, K = { eskimo: [1.6, 1.0, 0, 0], m82: [0.85, 0.85, 0, 80], cartwheel: [1.0, 1.4, 0, 0] }[leg];
-  for (const i of ONLY) { const u = ease(i / (N - 1)); sr.cameraRig.flyTo({ distance: st.d * K[0] * Math.pow(K[1] / K[0], u), azimuth: st.a + (K[2] + (K[3] - K[2]) * u) * Math.PI / 180, polar: st.p, ms: 0 }); await sleep(i ? 2500 : 15000); await frame(i, {}); }
+  const st = { d: sr.cameraRig.state.distance, a: sr.cameraRig.state.azimuth, p: sr.cameraRig.state.polar }, K = { eskimo: [1, 1, 0, 0, 0.62, 1], m82: [0.85, 0.85, 0, 60, 1, 1], cartwheel: [0.7, 0.7, 0, 0, 1, 0.5] }[leg];
+  for (const i of ONLY) { const u = ease(i / (N - 1)); sr.cameraRig.flyTo({ distance: st.d * K[0] * Math.pow(K[1] / K[0], u), azimuth: st.a + (K[2] + (K[3] - K[2]) * u) * Math.PI / 180, polar: st.p, ms: 0 }); await sleep(i ? 2500 : 40000); cam.zoom = K[4] * Math.pow(K[5] / K[4], u); cam.updateProjectionMatrix(); await frame(i, { zoom: cam.zoom }); cam.zoom = 1; cam.updateProjectionMatrix(); }
 }
 out.push({ hidden: Object.keys(hid) });
 return out;
