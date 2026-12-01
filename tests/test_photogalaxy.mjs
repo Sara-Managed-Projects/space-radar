@@ -27,7 +27,7 @@ for (const id of ids) {
   check(Math.abs(light(H) / light(S) - 1) < 0.06, `${id}: half the points carry the same light (${(light(H) / light(S)).toFixed(3)})`);
   if (DISC[id]) {      // a disc seen edge on is thin: half the light lies near its plane, and it reaches far along it
     const [pa, inc, side] = DISC[id].map((v, i) => (i < 2 ? v * D : v));
-    const q = [-Math.cos(pa) * side, -Math.sin(pa) * side], n = [q[0] * Math.sin(inc), q[1] * Math.sin(inc), -Math.cos(inc)], m = [-Math.sin(pa), Math.cos(pa), 0];
+    const q = [-Math.cos(pa) * side, -Math.sin(pa) * side], n = [q[0] * Math.sin(inc), q[1] * Math.sin(inc), -Math.cos(inc)];
     const h = [], r = [];
     for (let i = 0; i < S.count; i++) { const [x, y, z] = [0, 1, 2].map((c) => S.pos[i * 3 + c]); h.push(Math.abs(x * n[0] + y * n[1] + z * n[2])); r.push(Math.hypot(x, y, z)); }
     const med = (a) => a.sort((u, v) => u - v)[a.length >> 1];
