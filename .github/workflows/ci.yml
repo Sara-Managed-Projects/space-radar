@@ -1143,6 +1143,8 @@ jobs:
       # they claim. The committed sw.js stays unstamped.
       - name: the service worker routes shell, assets and saved data as documented, and the stamp names the app and only the app
         run: node tests/test_sw_routes.mjs
+      - name: Who is answered from which build, and when a map takes a newer one
+        run: node tests/test_fresh_build.mjs
       - name: nothing under site/ asks for a path from the root of the host, so a copy in a subfolder works
         run: node tests/test_relative_urls.mjs
       - name: the manifest is installable, its icons are the sizes they claim, and the deploy carries it and the worker no-cache

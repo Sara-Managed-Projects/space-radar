@@ -27,6 +27,8 @@ import { toast } from './share.js';
 /** How often an open page asks whether a newer build exists (the browser also asks on every visit). */
 export const UPDATE_CHECK_MS = 60 * 60 * 1000;
 const TOAST_MS = 4000;
+/** What a waiting worker is told when the person presses Reload (site/sw.js). */
+const TAKE_OVER = { type: 'sr-skip-waiting' };
 
 /**
  * Whether this page should have a worker, and why not. Pure.
@@ -107,13 +109,17 @@ export async function createOffline(ctx) {
       settle();
     }
   });
-  // A newer build took over because somebody pressed Reload (here or in another tab): this page's
-  // code is the old build's, so it reloads too. The first worker claiming a first visit is not that.
+  // A newer build took over because somebody pressed Reload: here, and this page's code is the old build's, so it
+  // reloads; or in another tab. The first worker claiming a first visit is neither.
   let reloading = false;
+  let asked = false;
+  const moved = () => offerReload(() => { reloading = true; location.reload(); });
   sw.addEventListener('controllerchange', () => {
     if (!controlledAtStart || reloading) return;
     // A screen playing on its own never reloads mid-trip: ui/autopilot.js does it between two.
     if (ctx && ctx.autopilot && ctx.autopilot.engaged) { ctx.autopilot.controllerChanged(); return; }
+    // Not this tab's doing: it is not reloaded under anybody's hands. The worker goes on answering it with its own build.
+    if (!asked) { moved(); return; }
     reloading = true;
     location.reload();
   });
@@ -131,15 +137,19 @@ export async function createOffline(ctx) {
     if (!waiting || !sw.controller) return;
     // ...and is never asked: the newer build takes over between two trips (spec 0036).
     if (ctx && ctx.autopilot && ctx.autopilot.engaged) { ctx.autopilot.updateWaiting(waiting); return; }
+    offerReload(() => { asked = true; waiting.postMessage(TAKE_OVER); });
+  };
+  function offerReload(press) {
     const node = toast(COPY.offline.updateReady, TOAST_MS);
     if (!node) return;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'ui-btn ui-btn--sm ui-btn--secondary';
     button.textContent = COPY.offline.reload;
-    button.addEventListener('click', () => waiting.postMessage({ type: 'sr-skip-waiting' }));
+    button.addEventListener('click', press);
     node.appendChild(button);
-  };
+  }
+  if (window.__srBuildMoved) moved(); // it moved before this module came (ui/fresh.js)
   if (registration.waiting) offer(registration.waiting);
   registration.addEventListener('updatefound', () => {
     const coming = registration.installing;
