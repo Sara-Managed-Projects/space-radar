@@ -123,6 +123,10 @@ const wrk = (id, path) => ({ id, type: 'worker', url: BASE + path });
   same(api.lastBuild({ current: null }, ['sr-sw-shell-one', 'sr-sw-shell-two', 'sr-sw-assets-v1'], 'two'), 'one', 'a worker from before this rule wrote nothing: the one other shell');
   same(api.lastBuild({ current: null }, ['sr-sw-shell-a', 'sr-sw-shell-b', 'sr-sw-shell-two'], 'two'), null, 'two other shells: not guessed');
   same(api.pinsAfter({ a: 'one', gone: 'one' }, ['a', 'b'], 'two'), { a: 'one', b: 'two' }, 'pins');
+  same(api.keptBuilds(['one'], { a: 'one', b: 'two' }, 'two'), ['one', 'two'], 'two builds are kept for the pages open on them');
+  same(api.keptBuilds(['one', 'two'], { a: 'one', b: 'two', c: 'three' }, 'three'), ['two', 'three'], 'and never a third');
+  same(api.keptBuilds(['one', 'two'], { c: 'three' }, 'three'), ['three'], 'nor one with nobody on it');
+  same(api.keptBuilds(undefined, {}, null), [], 'and none at first');
 }
 {
   // Nothing open: nothing kept, as before. A first install pins nobody (its page has no shell of its own).

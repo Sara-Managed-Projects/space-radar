@@ -287,6 +287,13 @@ function pinsAfter(pins, openIds, last) {
   return out;
 }
 
+/** The last KEEP_BUILDS builds that still have an open page, oldest first; a page of an older one is let go. Pure. */
+const KEEP_BUILDS = 2;
+function keptBuilds(builds, pins, last) {
+  const pinned = new Set(Object.values(pins));
+  return [...(builds || []).filter((v) => v !== last), last].filter((v) => v && pinned.has(v)).slice(-KEEP_BUILDS);
+}
+
 const everyone = (type) => self.clients.matchAll({ type, includeUncontrolled: true });
 
 /** Forget the builds none of whose pages is open any more. Only builds named by a pin: a newer one may be installing. */
@@ -384,6 +391,9 @@ self.addEventListener('activate', (event) => {
     const st = await state();
     const last = lastBuild(st, names, BUILD.version);
     st.pins = stamped(BUILD) ? pinsAfter(st.pins, (await everyone('all')).filter((c) => c.type !== 'window' || isMap(c.url, scope())).map((c) => c.id), last) : {};
+    // Firefox goes on naming pages that were closed a while ago (seen 2026-12-01, Firefox 132), so a build is not kept for as long as one is named.
+    st.builds = keptBuilds(st.builds, st.pins, last);
+    for (const id of Object.keys(st.pins)) if (!st.builds.includes(st.pins[id])) delete st.pins[id];
     st.current = BUILD.version;
     const keep = [SHELL_CACHE, ASSET_CACHE, DATA_CACHE, STATE_CACHE, ...Object.values(st.pins).map((v) => PREFIX + 'shell-' + v)];
     await saveState();
@@ -561,5 +571,5 @@ self.addEventListener('fetch', (event) => {
 // For tests/test_sw_routes.mjs, which evaluates this file with a stand-in `self`.
 self.__srServiceWorker = {
   BUILD, PREFIX, SHELL_CACHE, ASSET_CACHE, DATA_CACHE, DATA_TIMEOUT_MS,
-  routeFor, killAsked, stamped, staleCaches, keepable, gatherShell, donorCaches, STATE_CACHE, lastBuild, pinsAfter, isMap, readerOf, shell, state, prune, otherMaps,
+  routeFor, killAsked, stamped, staleCaches, keepable, gatherShell, donorCaches, STATE_CACHE, lastBuild, pinsAfter, keptBuilds, isMap, readerOf, shell, state, prune, otherMaps,
 };
