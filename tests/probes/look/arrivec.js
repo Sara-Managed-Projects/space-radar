@@ -25,5 +25,6 @@ for (const [az, po, k] of [[5, 0, 1], [20, 0, 1], [45, 0, 1], [85, 0, 1], [0, -4
 rig.flyTo({ azimuth: a0, polar: p0, distance: d0, ms: 0 });
 sr.deselect(); await sleep(6000); await snap('10-let-go', 'deselected');
 await go(ID, null, 15000); await stage('earth', 9000); await snap('11-earth', 'from the wave straight to the Earth');
+out.inScene = []; sr.scene.traverse((o) => { if (/radcliffe/.test(o.name)) out.inScene.push(o.name); });
 out.labels = document.getElementById('labels').style.opacity;
 return finish(out);
