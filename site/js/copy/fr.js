@@ -87,7 +87,7 @@ const TYPES = {
   'globular cluster': 'amas globulaire',
   'open cluster': 'amas ouvert',
   'dwarf spheroidal galaxy': 'galaxie naine sphéroïdale',
-  'ring galaxy': 'galaxie en anneau', 'spiral galaxy': 'galaxie spirale',
+  'wave of gas clouds in our galaxy': 'vague de nuages de gaz dans la Voie lactée', 'ring galaxy': 'galaxie en anneau', 'spiral galaxy': 'galaxie spirale',
   'emission nebula': 'nébuleuse en émission',
   'planetary nebula': 'nébuleuse planétaire',
   'dwarf irregular galaxy': 'galaxie naine irrégulière',
@@ -8044,7 +8044,10 @@ Object.assign(COPY, {
       "cartwheel": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome.",
       "hoag": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome.",
       "ngc4565": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome.",
-      "bullet-cluster": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome."
+      "bullet-cluster": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome.",
+      "m82": "Dessinée d’après deux vraies photographies, de Hubble et de Webb. Hors de la vue depuis la Terre, le disque et la profondeur du vent sont un modèle de Space Radar. Pas encore relu par un astronome.",
+      "el-gordo": "Dessiné d’après la photo de ses galaxies par Webb et l’image en rayons X de son gaz par Chandra. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome.",
+      "radcliffe-wave": "Dessinée d’après les places mesurées de nuages et de jeunes amas. Le gaz entre eux et les couleurs sont une illustration de Space Radar. Pas encore relu par un astronome."
     },
     "rows": {
       "dso-cartwheel-galaxy": [
@@ -8121,6 +8124,76 @@ Object.assign(COPY, {
         [
           "La photographie",
           "NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner · CC BY 4.0; NASA/CXC/CfA/M. Markevitch et al."
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ],
+      "dso-m82": [
+        [
+          "La lumière",
+          "Mesurée : dans l’axe de la vue depuis la Terre, la place, la couleur et l’éclat de chaque point sont ceux des photos, sans les étoiles brillantes."
+        ],
+        [
+          "Le vent",
+          "Du gaz et de la poussière soufflés hors du cœur. La lumière de l’hydrogène vue par Hubble et la lueur infrarouge de la poussière vue par Webb, dessinées ensemble en rouge : une fausse couleur."
+        ],
+        [
+          "La profondeur",
+          "Modélisée. Les filets du vent sont posés sur un double cône creux et, hors de la vue depuis la Terre, le disque est un modèle avec l’inclinaison, la barre et les bras publiés. Ses bandes de poussière et ses nœuds sont de nous, d’après l’image de Hubble."
+        ],
+        [
+          "La photographie",
+          "NASA, ESA and The Hubble Heritage Team (STScI/AURA) · public domain; NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester), A. Pagan (STScI) · CC BY 4.0"
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ],
+      "exotic-cl-el-gordo": [
+        [
+          "La lumière",
+          "Mesurée : la place, la couleur et l’éclat des galaxies, d’après l’image de Webb, un peu réchauffées. Leur appartenance à l’amas est jugée à la couleur et à la forme, pas au décalage vers le rouge de chacune."
+        ],
+        [
+          "La profondeur",
+          "Modélisée : chaque galaxie est à une profondeur tirée au hasard dans son amas, et le gaz est aussi profond que large."
+        ],
+        [
+          "Le gaz",
+          "De l’image en rayons X de Chandra, en forme de comète. Les rayons X n’ont pas de couleur pour l’œil : le bleu est une fausse couleur."
+        ],
+        [
+          "Non dessinés",
+          "Les arcs rouges de l’image de Webb sont des galaxies lointaines, derrière, déformées par la gravité de l’amas. Ils sont laissés de côté, comme les étoiles et les galaxies de devant. La matière noire non plus n’est pas dessinée : elle n’émet pas de lumière."
+        ],
+        [
+          "La photographie",
+          "NASA, ESA, CSA, J. Diego, B. Frye, P. Kamieneski, T. Carleton, R. Windhorst, A. Pagan, J. Summers, J. D’Silva, A. Koekemoer, A. Robotham · CC BY 4.0; NASA/CXC/Rutgers/J. Hughes et al."
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ],
+      "dso-radcliffe-wave": [
+        [
+          "Mesuré",
+          "128 lignes de visée vers des nuages, 54 vers le gaz ténu entre eux et 89 jeunes amas, chacun à la distance que donnent ses étoiles (Zucker et al. 2020 ; Alves et al. 2020 ; Konietzka et al. 2024)."
+        ],
+        [
+          "Modélisé",
+          "La courbe que suit le gaz est le meilleur ajustement publié : environ 9 000 années-lumière de long, montant et descendant d’environ 500 années-lumière à travers le plan de la Voie lactée."
+        ],
+        [
+          "Illustration",
+          "Chaque filet de gaz le long de cette courbe, son épaisseur apparente et les couleurs : chaudes pour les nuages, bleu pour le gaz ténu. Ce n’est pas une photographie, et l’œil n’en verrait presque rien."
+        ],
+        [
+          "À côté",
+          "La poussière autour du Soleil vient d’une autre carte des mêmes nuages (Edenhofer et al. 2024), sur les mêmes axes."
         ],
         [
           "Relecture",

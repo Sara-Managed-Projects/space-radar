@@ -1939,7 +1939,7 @@ export async function boot({ setStatus } = {}) {
       const fromHere = (record.klass === 'dso' || record.meta?.front) && isLadderStage(stage.worldId) ? Math.PI - arriveOff(record.id) : undefined;
       // A world is met on its lit face (issue #419): the rig's default is the far side from the
       // stage's world, which for everything beyond the Earth is the night side.
-      let lit = record.klass === 'world' ? litOffset(worlds.sunDirOf(record.id), camera.up, undefined, worlds.faceDirOf(record.id)) : null;
+      let lit = record.klass === 'world' ? litOffset(worlds.sunDirOf(record.id), camera.up, undefined, worlds.faceDirOf(record.id)) : record.meta?.from || null;
       // A small body is met on its sunlit side too (internal #436): Ceres and Vesta were met from
       // wherever the camera was, which is the night half as often as not.
       if (!lit && record.klass === 'asteroid') {

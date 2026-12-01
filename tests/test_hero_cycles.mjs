@@ -56,7 +56,7 @@ const records = parseDso(JSON.parse(readFileSync(join(ROOT, 'site/data/dso.json'
 // a cluster of galaxies is an exotic's record (data/a45.js farRows), not a deep-sky row
 const { exoticRecordsFrom } = await import(join(JS, 'data/layers.js'));
 const { farRows } = await import(join(JS, 'data/a45.js'));
-records.push(...exoticRecordsFrom(farRows(JSON.parse(readFileSync(join(ROOT, 'site/data/a45/beyond.json'), 'utf8')).far)).filter((r) => r.id === 'exotic-cl-bullet-cluster'));
+records.push(...exoticRecordsFrom(farRows(JSON.parse(readFileSync(join(ROOT, 'site/data/a45/beyond.json'), 'utf8')).far)).filter((r) => ['exotic-cl-bullet-cluster', 'exotic-cl-el-gordo'].includes(r.id)));
 const byId = new Map(records.map((r) => [r.id, r]));
 
 // The renderer's books, as three's WebGLGeometries / WebGLMaterials / WebGLTextures keep them.
@@ -97,11 +97,12 @@ const place = (rec, distLy) => {
 };
 const q = { tier: 1, top: false, latched: false, scaleStep: 0 };
 let now = 0;
+let chosen = null; // a hero drawn only while it is chosen (heroes.js `span`: the Radcliffe Wave) is chosen for its visits
 
 // One coordinator for all of them, as the app has: the layers (the star catalogue, the Magellanic Bridge) are loaded once.
 const deep = createDeepSky(THREE, {
   scene, heroes: HEROES, records: () => records, recordById: (id) => byId.get(id), pictureShare: () => 0, picturesBusy: () => false,
-  selectedId: () => null, subjectId: () => null, quality: () => q, look: () => 'film', reduced: () => false, frozen: true,
+  selectedId: () => chosen, subjectId: () => null, quality: () => q, look: () => 'film', reduced: () => false, frozen: true,
 });
 await deep.whenReady(5000);
 const frame = (ms = 100) => { now += ms; deep.frame({ camera, renderer, nowMs: now, visible: true }); };
@@ -122,12 +123,21 @@ for (const def of HEROES) {
   };
   const row = { id: def.id, visits: 0, after: [], mib: [] };
   for (let c = 0; c < CYCLES; c += 1) {
+    chosen = stub.span ? def.record : null;
     place(rec, sizeLy * 1.5);
     for (let i = 0; i < 6; i += 1) { frame(); await deep.whenReady(3000); }
     for (let i = 0; i < 4; i += 1) frame();
     draw(scene);
     const h = deep.stats().heroes.find((x) => x.id === def.id);
     if (h && h.loaded && h.level >= 2) row.visits += 1;
+    if (stub.span) { // let go while still near: it goes by itself, mesh and all
+      chosen = null;
+      for (let i = 0; i < 8; i += 1) frame();
+      const h2 = deep.stats().heroes.find((x) => x.id === def.id);
+      let left = 0;
+      scene.traverse((o) => { if (o.name.startsWith(`deep-hero-${def.id}`)) left += 1; });
+      check(h2 && !h2.loaded && left === 0, `${def.id}: let go, it is out of the scene within a second (${left} objects left)`);
+    }
     await leave();
     const gone = deep.stats().heroes.find((x) => x.id === def.id);
     check(gone && !gone.loaded, `${def.id}, cycle ${c + 1}: the hero is still loaded after twelve seconds at level 0`);

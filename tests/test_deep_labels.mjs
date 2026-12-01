@@ -40,7 +40,7 @@ Object.assign(MODULES, { m8: 'emission', m20: 'emission', m16: 'emission', m17: 
 Object.assign(MODULES, { homunculus: 'homunculus', casa: 'casa', sn1987a: 'sn1987a', vela: 'vela', catseye: 'catseye', v838: 'v838', butterfly: 'kinematicpn', 'saturn-nebula': 'kinematicpn', eskimo: 'kinematicpn', 'thors-helmet': 'kinematicpn' }); // the objects drawn from published 3D data, 2026-11-16 and 2026-11-30
 Object.assign(MODULES, { m27: 'ring', 'southern-ring': 'ring', m45: 'reflection', m83: 'spiral', ngc1300: 'spiral', cena: 'spiral' }); // 0078 r14-neb-b
 Object.assign(MODULES, { ic443: 'kinematicpn', tycho: 'kinematicpn', sn1006: 'kinematicpn', boomerang: 'kinematicpn', bubble: 'kinematicpn' }); // batch A, 2026-11-30
-Object.assign(MODULES, { 'cartwheel': 'photogalaxy', 'hoag': 'photogalaxy', 'ngc4565': 'photogalaxy', 'bullet-cluster': 'photogalaxy' }); // read off their photographs, 2026-11-30
+Object.assign(MODULES, { 'cartwheel': 'photogalaxy', 'hoag': 'photogalaxy', 'ngc4565': 'photogalaxy', 'bullet-cluster': 'photogalaxy', m82: 'photogalaxy', 'el-gordo': 'photogalaxy', 'radcliffe-wave': 'radcliffe' }); // read off their photographs, 2026-11-30
 const fresh = (rec) => ({ ...rec, meta: { ...(rec.meta || {}) } });
 let sampled = 0, shipped = 0;
 for (const def of HEROES) {
