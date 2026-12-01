@@ -108,6 +108,16 @@ export function paintAccount(doc, detail) {
   return b;
 }
 
+/**
+ * Is a selected record a place the passport may keep? It has an id, a class the map knows and a name of its own: a marker
+ * with none of those earned stamps nobody could read. A catalogue object may be a bare number (the bulk kinds gather it).
+ */
+export function isPlace(rec) {
+  if (!rec || typeof rec.id !== 'string' || !rec.id || rec.id.length > 80 || !rec.klass || rec.klass === 'unknown') return false;
+  const name = typeof rec.name === 'string' ? rec.name.trim() : '';
+  return /^(cat|sat|int)-[0-9]/.test(rec.id) || (!!name && name !== rec.id);
+}
+
 export function trackMap(ctx, env = {}) {
   const win = env.window || (typeof window !== 'undefined' ? window : null);
   const doc = env.document || (typeof document !== 'undefined' ? document : null);
@@ -120,7 +130,7 @@ export function trackMap(ctx, env = {}) {
     if (!r || typeof r.id !== 'string' || !r.id) return;
     // The record's own name rides along as a hint for the stamp passport (platform contract, 2026-11-24 note): the
     // account's book is drawn where no map runs, and an id ("cat-39676") is not a name. Never a word somebody typed.
-    sr('visit', r.id, r.klass || '', nameHint(r));
+    if (isPlace(r)) sr('visit', r.id, r.klass || '', nameHint(r));
     sr('track', 'select_object', { object_class: r.klass || '', object_id: r.id });
   });
   on(win, 'sr:stamp', (e) => sr('track', 'passport_stamp', { object_class: (e && e.detail && e.detail.cls) || '' }));

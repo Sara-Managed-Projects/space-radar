@@ -4773,10 +4773,6 @@ html:is(.sr-clean, .sr-hud, .sr-filming, .sr-trip-mode) .coffee :is(.coffee__cup
 }
 
 /* "Keys": the last row, a quiet button with a chevron, as a settings list ends (issue #321). */
-.sr-show__keys {
-  padding-top: var(--sp-2);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .sr-show__chev { transition: none; }
 }
@@ -4886,62 +4882,52 @@ html:is(.sr-clean, .sr-hud, .sr-filming, .sr-trip-mode) .coffee :is(.coffee__cup
 
 .sr-show__note[hidden] { display: none; }
 
-.sr-show__section {
-  margin-top: 16px;
-  padding-top: var(--sp-3);
-  border-top: 1px solid var(--sr-line);
-}
-
-.sr-show__section .sr-panel__title {
-  margin: 0 0 8px;
+/* THE PANEL (2026-11-30): a head that stays, then sections 24 px apart, each the same: one heading, one control the row's
+   whole width, one muted line. No line between them: the space is the division. The panel ends above the phone's tab bar. */
+#sr-show { padding: 0 20px 20px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.sr-show__bar { position: sticky; top: 0; z-index: 1; margin: 0 -20px; padding: var(--sp-2) var(--sp-2) var(--sp-2) 20px; background: var(--sr-panel-solid); }
+.sr-show__bar:dir(rtl) { padding: var(--sp-2) 20px var(--sp-2) var(--sp-2); }
+.sr-show__section { margin-top: var(--sp-5); }
+.sr-show__section :is(.sr-micro, .sr-panel__title) {
+  margin: 0 0 var(--sp-2);
   font: 600 var(--sr-fs-sm)/1.2 var(--sr-font-hud);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--sr-text-dim);
 }
-
-.sr-show__setting {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.sr-show__setting > .sr-micro,
-.sr-show__setting > .sr-panel__title {
+.sr-show__setting { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+.sr-show__setting > :is(.sr-micro, .sr-panel__title) { margin: 0; }
+.sr-show__setting > .ui-seg { width: 100%; }
+.sr-show__setting > .ui-seg > .ui-seg__btn { flex: 1 1 0; min-width: 0; }
+.sr-show__setting[hidden] { display: none; }
+/* Help text is one muted style, whichever module wrote it. */
+.sr-show__section :is(.sr-density__note, .sr-quality__note, .sr-colourkey__why, .sr-colourkey__scope, .sr-sound__note) {
   margin: 0;
+  font: 400 var(--sr-fs-sm)/1.4 var(--sr-font);
+  color: var(--sr-text-dim);
 }
-
-
-.sr-show__setting .sr-density__note { flex-basis: 100%; margin: 0; font-size: var(--sr-fs-sm); color: var(--sr-text-dim); }
-/* Quality (ui/qualitypanel.js, spec 0073 req 6): the title and a mono note of what Auto wears now on
-   one line, then up to five choices across the row's whole width, one line, never wrapped. */
-.sr-quality .ui-seg { flex-basis: 100%; }
+.sr-show__section :is(.sr-density__note, .sr-quality__note):is([hidden], :empty) { display: none; }
+.sr-show__section .sr-quality__note { font-variant-numeric: tabular-nums; }
 .sr-quality .ui-seg__btn { padding: 0 var(--sp-1); }
-.sr-quality__note {
-  margin: 0;
-  font: 400 var(--sr-fs-sm)/1.2 var(--sr-font-mono);
-  font-variant-numeric: tabular-nums;
-  color: var(--sr-text-dim);
-}
-.sr-quality__note[hidden] { display: none; }
-/* Other light (ui/otherlight.js): four choices take the row's whole width, under the title; then
-   the one slider in the app, a native range between two words, and the survey's credit as a link
-   that is underlined so colour alone does not say so. */
-.sr-otherlight .ui-seg { flex-basis: 100%; flex-wrap: wrap; border-radius: var(--ui-r); }
-.sr-otherlight .ui-seg > .ui-seg__btn { flex: 1 1 40%; }
-.sr-otherlight__mix {
-  flex-basis: 100%;
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  font-size: var(--sr-fs-sm);
-  color: var(--sr-text-dim);
-}
+/* The Earth's maps: the select, its legend and line, then any tool (Timelapse) as a row of the same width. */
+.sr-show__section.sr-overlay { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+.sr-show__section.sr-overlay > * { margin: 0; }
+.sr-show__section.sr-tools:not([hidden]) { display: grid; }
+.sr-show__section .sr-tools:not([hidden]) { display: grid; gap: var(--sp-2); }
+.sr-show__section.sr-tools > .ui-btn,
+.sr-show__section .sr-tools > .ui-btn { width: 100%; min-height: var(--ui-h); }
+/* Other light (ui/otherlight.js): the band, then the slider between two words, and the survey's credit as a link that is
+   underlined so colour alone does not say so. */
+.sr-otherlight__mix { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--sr-fs-sm); color: var(--sr-text-dim); }
 .sr-otherlight__mix[hidden], .sr-otherlight__credit[hidden] { display: none; }
-.sr-otherlight__mix .ui-range { flex: 1 1 auto; }
+.sr-otherlight__mix > :is(.ui-range, .ui-select) { flex: 1 1 auto; min-width: 0; }
 .sr-otherlight__credit a { color: var(--sr-text-soft); text-decoration: underline; }
+html.sr-phone #sr-show {
+  max-height: calc(100dvh - var(--sr-top-y) - var(--sr-top-bar) - var(--sp-2) - var(--sr-show-foot, var(--sr-sheet-h, 96px)) - var(--sp-3) - env(safe-area-inset-bottom, 0px));
+  padding: 0 var(--sp-4) var(--sp-4);
+}
+html.sr-phone .sr-show__bar { margin: 0 calc(-1 * var(--sp-4)); padding-inline: var(--sp-4) var(--sp-2); }
+html.sr-phone:not([data-sheet='peek']) #sr-show { --sr-show-foot: 96px; }
 
 /* --- the time pill -------------------------------------------------------------------- */
 

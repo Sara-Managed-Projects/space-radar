@@ -36,6 +36,7 @@ OTHER_SITEMAPS = (
     "https://models.spaceradar.ai/sitemap.xml",
     "https://video.spaceradar.ai/sitemap.xml",
     "https://video.spaceradar.ai/sitemap-video.xml",
+    "https://mcp.spaceradar.ai/sitemap.xml",
 )
 
 

@@ -16,4 +16,5 @@ for (const t of li) { assert.match(t, /class="ll-src"><a href="https:\/\//); ass
 assert.match(li[3], /WMAP Science Team/); assert.match(html, /name="robots" content="noindex"/); assert.doesNotMatch(html, /<script(?![^>]*src=)/);
 assert.match(html, /id="sound" aria-pressed="false"/, 'sound is off until asked'); assert.equal((FRAG.match(/\{/g) || []).length, (FRAG.match(/\}/g) || []).length);
 const js = readFileSync(new URL('../site/long-light/longlight.js', import.meta.url), 'utf8'); assert.equal(js.split('new AC()').length, 2); assert.ok(js.indexOf('new AC()') > js.indexOf("addEventListener('click'"));
+assert.match(html, /Turn sound on/); assert.match(li[7], /not to scale/);
 console.log('long light: ok');

@@ -232,18 +232,15 @@ def path_section(p: dict, names: dict, sims: dict, labs: dict) -> str:
             f'</section>')
 
 
-def filter_form(codes: dict) -> str:
+def filter_form(codes: dict, tags: list[str] | None = None) -> str:
     """/lab/'s age pills and curriculum list (gen_lab_index.filter_form), without its words field."""
-    band_chips = '<button type="button" class="ui-chip" data-band="" aria-pressed="true">All ages</button>' + "".join(
-        f'<button type="button" class="ui-chip" data-band="{b}" aria-pressed="false">Ages {b}</button>' for b in gen_lab_index.BANDS)
     groups = "".join(
         f'<optgroup label="{esc(label)}">' + "".join(f'<option value="{fw}:{esc(str(c))}">{esc(str(c))}: {esc(str(t))[:70]}</option>'
                                                      for c, t in (codes.get(fw) or {}).items()) + "</optgroup>" for fw, label in gen_lab_index.FRAMEWORKS)
-    return ('<form class="lfilter" id="pfilter" role="search" aria-label="Filter the paths">'
-            '<div class="lfilter__r"><p class="lfilter__k" id="pf-band">Age</p><div class="lfilter__v" role="group" aria-labelledby="pf-band">'
-            + band_chips + '<input type="hidden" name="band" value=""></div></div>'
-            '<div class="lfilter__r"><label class="lfilter__k" for="pf-code">Curriculum</label><div class="lfilter__v">'
-            '<select class="ui-select ui-select--block" id="pf-code" name="code"><option value="">Any curriculum</option>' + groups + "</select></div></div>"
+    return ('<form class="filters" id="pfilter" role="search" aria-label="Filter the paths">'
+            + gen_lab_index.filter_row("Age", gen_lab_index.age_pills(tags or []), "pf-band") + '<input type="hidden" name="band" value="">'
+            '<div class="filters__r"><label class="filters__k" for="pf-code">Curriculum</label><div class="filters__f">'
+            '<select class="find__i" id="pf-code" name="code"><option value="">Any curriculum</option>' + groups + "</select></div></div>"
             "</form>")
 
 
@@ -309,7 +306,7 @@ def page(paths: list[dict], sims: dict, labs: dict, codes: dict, host: str) -> s
 <p class="lead">{len(paths)} short paths through the Lab, each a few simulators in an order where every one builds on the last. Tick them off as you go: the ticks stay in this browser and are sent nowhere.</p>
 </div></header>
 <div class="wrap">
-{filter_form(codes)}
+{filter_form(codes, [" ".join(bands_of(p, labs)) for p in paths])}
 <p id="pnone" hidden>No path holds a simulator for that age and curriculum. Try another, or see all the simulators.</p>
 {sections}
 <p id="lp-done" hidden>Ticked as done</p>
