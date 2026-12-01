@@ -1,7 +1,9 @@
 name: look-landing
 on: { push: { branches: ['look/landing'] } }
 permissions: { contents: read }
-concurrency: { group: look-landing-${{ github.sha }}, cancel-in-progress: false }
+concurrency:
+  group: look-landing-${{ github.sha }}
+  cancel-in-progress: false
 jobs:
   stills:
     runs-on: ubuntu-latest
@@ -26,10 +28,13 @@ jobs:
           CHROME=/usr/bin/google-chrome timeout 6300 node tools/cdp.mjs "http://127.0.0.1:8450/index.html?look=1&trips=${{ matrix.trips }}" landing/stills.probe.js --width=960 --height=540 --dpr=3 --net=4g --timeout=6000000 --shot-dir=out --block=celestrak.org,ll.thespacedevs.com > out/log.json 2> out/err.txt || true
           tail -c 3000 out/log.json; tail -5 out/err.txt; ls out | wc -l
       - if: always()
-        run: for f in out/*.png; do [ -f "$f" ] && python3 -c "print()" ; done; sudo apt-get install -y -qq webp >/dev/null; for f in out/*.png; do [ -f "$f" ] && cwebp -quiet -q 92 "$f" -o "${f%.png}.webp" && rm "$f"; done; ls -la out | head -60
+        run: sudo apt-get install -y -qq webp >/dev/null; for f in out/*.png; do [ -f "$f" ] && cwebp -quiet -q 92 "$f" -o "${f%.png}.webp" && rm "$f"; done; ls -la out | head -60
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "stills-${{ strategy.job-index }}", path: out, retention-days: 7 }
+        with:
+          name: stills-${{ strategy.job-index }}
+          path: out
+          retention-days: 7
   flight:
     runs-on: ubuntu-latest
     timeout-minutes: 355
