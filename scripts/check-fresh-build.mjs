@@ -27,7 +27,7 @@ const until = async (f, ms = 30000) => { const t = Date.now(); for (;;) { try { 
 // A deploy touches what it changes and nothing else. Only the first build is a copy of the tree; a later one is the files on top of it.
 function build(n, { from = SITE, broken = false } = {}) {
   const dir = join(WORK, String(n));
-  cpSync(from, dir, { recursive: true, dereference: true, filter: (p) => !/\/(textures|models|audio|og|press|data\/deep|data\/v1|data\/stars3d-athyg|data\/tiles)(\/|$)/.test(p.slice(from.length)) });
+  cpSync(from, dir, { recursive: true, dereference: true, filter: (p) => !/^\/(textures|models|audio|og|press|data\/deep|data\/v1|data\/stars3d-athyg|data\/tiles)(\/|$)/.test(p.slice(from.length)) });
   appendFileSync(join(dir, 'css/ui.css'), `\n:root{--sr-build:${n}}\n`);
   appendFileSync(join(dir, 'js/clock.js'), `\nglobalThis.__build=${n};\n`);
   writeFileSync(join(dir, 'js/late.js'), `export const build=${n};\n`);
@@ -172,7 +172,7 @@ await run('a map that must not be reloaded', async (c) => {
   let p = await arrive(c, 1);
   await touch(p); await deploy(p, B[2]);
   ok(await landed(p), 'build 2 waits');
-  await p.addInitScript(() => { if (sessionStorage.getItem('press')) { const t = setInterval(() => { if (document.documentElement) { clearInterval(t); window.__srTouched = true; } }, 0); window.__srTouched = true; } });
+  await p.addInitScript(() => { try { if (sessionStorage.getItem('press')) { const t = setInterval(() => { if (document.documentElement) { clearInterval(t); window.__srTouched = true; } }, 0); window.__srTouched = true; } } catch { /* about:blank */ } });
   await p.evaluate(() => sessionStorage.setItem('press', '1'));
   let n = p.loads;
   await p.reload({ waitUntil: 'domcontentloaded' }); await sleep(5000);

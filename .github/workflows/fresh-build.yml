@@ -51,6 +51,6 @@ jobs:
         timeout-minutes: 8
         run: |
           npm install --no-save --no-audit --no-fund playwright@1.49.1 >/dev/null
-          npx playwright install --with-deps ${{ matrix.browser }} >/dev/null
+          for i in 1 2 3; do npx playwright install --with-deps ${{ matrix.browser }} >/dev/null && exit 0; sleep 15; done; exit 1
       - name: Two builds, one address
         run: timeout 1800 xvfb-run -a node scripts/check-fresh-build.mjs --site=built/b --before=built/a --browser=${{ matrix.browser }}
