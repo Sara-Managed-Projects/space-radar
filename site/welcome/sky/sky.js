@@ -22,7 +22,7 @@ export function step(b, dt) { const pull = (x, y) => { const d = Math.hypot(x, y
 export const energy = (b) => (b.vx ** 2 + b.vy ** 2) / 2 - 1 / Math.hypot(b.x, b.y);
 function legs(sec, reduced) {
   if (reduced || !filmAllowed(navigator, reduced)) { sec.classList.add('stills'); return; }
-  const cv = sec.querySelector('canvas'), x = cv.getContext('2d'), small = innerWidth < 700, dir = sec.dataset.dir, says = [...sec.querySelectorAll('.say')], cue = sec.querySelector('.cue');
+  const slow = !!(navigator.connection && navigator.connection.downlink && navigator.connection.downlink < 5), cv = sec.querySelector('canvas'), x = cv.getContext('2d'), small = innerWidth < 700 || slow, dir = sec.dataset.dir, says = [...sec.querySelectorAll('.say')], cue = sec.querySelector('.cue');
   const pics = LEGS.map((l) => new Array(l.n)); let at = 0, want = 0, raf = 0, last = '', opening = 0;
   const tell = (k, o) => says.forEach((el, i) => { const v = i === k ? o : 0; el.style.opacity = v; el.classList.toggle('in', v > 0.5); });
   const near = (k, i) => { const a = pics[k]; for (let d = 0; d < a.length; d++) { if (a[i - d]) return i - d; if (a[i + d]) return i + d; } return -1; };
@@ -32,14 +32,18 @@ function legs(sec, reduced) {
   const tick = () => { raf = 0; at += (want - at) * 0.12; if (Math.abs(want - at) < 0.0002) at = want; paint(); if (at !== want) raf = requestAnimationFrame(tick); };
   const LEAD = 0.04, moved = () => { words(); const p = share(); if (p <= 0.0005 && opening) return; opening = 0; want = LEAD + p * (1 - LEAD); if (!raf) raf = requestAnimationFrame(tick); };
   const get = (k, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${dir}/${LEGS[k].id}/${small ? 's' : 'l'}${String(i).padStart(3, '0')}.webp`; return im.decode().then(() => { pics[k][i] = im; }).catch(() => {}); };
-  const queue = LEGS.flatMap((l, k) => loadOrder(l.n).filter((i) => !small || i % 2 === 0 || i === l.n - 1).map((i) => [k, i])); let busy = 0;
+  // first one picture of every leg (a few kB each), so no leg is ever black for want of a frame; then the legs in order
+  const keys = LEGS.map((l, k) => [k, l.n >> 1]), queue = LEGS.flatMap((l, k) => loadOrder(l.n).filter((i) => !small || i % 2 === 0 || i === l.n - 1).map((i) => [k, i])); let busy = 0;
   const pull = () => { while (busy < 6 && queue.length) { const here = legAt(at).k, j = Math.max(0, queue.findIndex((q) => q[0] >= here)), [k, i] = queue.splice(j, 1)[0]; if (pics[k][i]) continue; busy++; get(k, i).then(() => { last = ''; paint(); }).finally(() => { busy--; pull(); }); } };
+  const pullKeys = () => keys.forEach(([k, i]) => { if (!pics[k][i]) get(k, i).then(() => { last = ''; paint(); }); });
   addEventListener('scroll', moved, { passive: true }); addEventListener('resize', () => { last = ''; paint(); moved(); }); words();
   // the film is asked for at the first scroll; a visitor who only looks at the top pays for the opening alone
-  if (scrollY > 0) { moved(); pull(); return; } addEventListener('scroll', pull, { once: true, passive: true });
+  // the film is asked for at the first sign of a visitor going on (a wheel, a touch, a key, a scroll); one who only looks at the top pays for the opening and five small pictures
+  const startAll = () => { pullKeys(); pull(); }; if (scrollY > 0) { moved(); startAll(); return; } for (const ev of ['wheel', 'touchstart', 'keydown', 'scroll']) addEventListener(ev, startAll, { once: true, passive: true });
   const first = Math.floor(frameOf(LEGS[0], legAt(LEAD).u)) + 1;
   const open = () => Promise.all(Array.from({ length: first + 1 }, (_, i) => get(0, i))).then(() => { if (scrollY > 0 || !pics[0][0]) return; opening = 1; const t0 = performance.now(), go = (t) => { if (!opening) return; at = want = LEAD * ease(t - t0, 4200); want = LEAD; paint(); if (t - t0 < 4200) requestAnimationFrame(go); }; requestAnimationFrame(go); });
-  if (document.readyState === 'complete') open(); else addEventListener('load', open);
+  const ready = () => { open(); setTimeout(pullKeys, 400); };
+  if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
 }
 /** The orbit you throw: drag from the planet and let go. Still until it is thrown; it rests when it leaves, falls in or is off the screen. */
 function lab(box, reduced) {
