@@ -420,13 +420,27 @@ if [ "$WHAT" != "assets" ]; then
   # the page is not sent, loudly, and the rest of the deploy goes on.
   if [ -f "$SITE/welcome/media.json" ] && python3 "$HERE/welcome_media.py" check --bucket "$BUCKET" --region "$REGION"; then
     "${SYNC[@]}" "$SITE/welcome" "s3://$BUCKET/welcome" --cache-control "$REVALIDATE" \
-      --exclude "*" --include "*.html" --content-type "text/html; charset=utf-8" --delete
+      --exclude "*" --include "*.html" --exclude "sky/*" --content-type "text/html; charset=utf-8" --delete
     "${SYNC[@]}" "$SITE/welcome" "s3://$BUCKET/welcome" --cache-control "$REVALIDATE" \
-      --exclude "*" --include "*.js" --content-type "text/javascript; charset=utf-8"
+      --exclude "*" --include "*.js" --exclude "sky/*" --content-type "text/javascript; charset=utf-8"
     "${SYNC[@]}" "$SITE/welcome" "s3://$BUCKET/welcome" --cache-control "$REVALIDATE" \
-      --exclude "*" --include "*.css" --content-type "text/css; charset=utf-8"
+      --exclude "*" --include "*.css" --exclude "sky/*" --content-type "text/css; charset=utf-8"
   else
     echo "!!! SKIPPED: welcome/ was NOT uploaded: its pictures are not all in the bucket (see the line above). Everything else goes on." >&2
+  fi
+  # THE SECOND ONE (welcome/sky/): its own list, its own check. Neither page waits for the other's pictures, and neither sync
+  # touches the other's files (the lines above leave sky/ out, --delete included).
+  if [ -f "$SITE/welcome/sky/media.json" ]; then
+    if python3 "$HERE/welcome_media.py" check --list "$SITE/welcome/sky/media.json" --bucket "$BUCKET" --region "$REGION"; then
+      "${SYNC[@]}" "$SITE/welcome/sky" "s3://$BUCKET/welcome/sky" --cache-control "$REVALIDATE" \
+        --exclude "*" --include "*.html" --content-type "text/html; charset=utf-8" --delete
+      "${SYNC[@]}" "$SITE/welcome/sky" "s3://$BUCKET/welcome/sky" --cache-control "$REVALIDATE" \
+        --exclude "*" --include "*.js" --content-type "text/javascript; charset=utf-8"
+      "${SYNC[@]}" "$SITE/welcome/sky" "s3://$BUCKET/welcome/sky" --cache-control "$REVALIDATE" \
+        --exclude "*" --include "*.css" --content-type "text/css; charset=utf-8"
+    else
+      echo "!!! SKIPPED: welcome/sky/ was NOT uploaded: its pictures are not all in the bucket (see the line above). Everything else goes on." >&2
+    fi
   fi
   # END OF THE LANDING PAGE
   # The pages a search engine reads that are not kept in git (spec 0061 task 9): one per notable
