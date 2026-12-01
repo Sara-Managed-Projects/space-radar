@@ -21,3 +21,4 @@
 [data-tool="age-on-other-planets"] td:nth-child(3){white-space:nowrap}
 @media(max-width:400px){[data-tool="age-on-other-planets"].tool .tool__t :is(th,td){padding-inline:6px}[data-tool="age-on-other-planets"].tool .tool__t tbody td:nth-child(2){font-size:1rem}[data-tool="age-on-other-planets"] .tool__t tbody td{font-size:.8125rem;letter-spacing:-.03em}}
 @media(max-width:360px){[data-tool="age-on-other-planets"] :is(th,td):nth-child(4){display:none}[data-tool="age-on-other-planets"] .tool__n{display:none}.tool__yr{display:block}}
+[data-tool="how-far-are-the-planets"] .tool__cv{height:360px}
