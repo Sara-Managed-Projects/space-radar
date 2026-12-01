@@ -170,6 +170,7 @@ clusters_hand:
     ra: "01 02 52.50"
     dec: "-49 14 58.0"
     z: 0.870
+    front: 1.0              # it has a hero read off a photograph: the camera arrives from our side
     aliases: [ACT-CL J0102-4915, SPT-CL J0102-4915]
     why: "'The Fat One': two clusters merging, about 2.1 quadrillion Suns in all. When it was found in 2011 it was the largest cluster known at its distance."
     source: "https://en.wikipedia.org/wiki/El_Gordo_(galaxy_cluster) (infobox: position, redshift 0.87; text: the largest distant cluster, mass reduced to about 2.1e15 solar masses; read 2026-10-28); Menanteau and others 2012, ApJ 748, 7, arXiv:1109.0953"

@@ -728,7 +728,7 @@ def part_beyond(exo):
             row["distanceNote"] = f"the mean of distances found from surface-brightness fluctuations, {sbf[sid]:g} megaparsecs (registry/galaxy-clusters.yaml)"
         far.append(row)
     for c in h["clusters_hand"]:
-        far.append({"id": f"cl-{c['id']}", "name": c["name"], "kind": "cluster", "raDeg": round(sexa(c["ra"], True), 4), "decDeg": round(sexa(c["dec"]), 4), "redshift": c["z"],
+        far.append({"id": f"cl-{c['id']}", "name": c["name"], "kind": "cluster", "raDeg": round(sexa(c["ra"], True), 4), "decDeg": round(sexa(c["dec"]), 4), **({"front": c["front"]} if c.get("front") else {}), "redshift": c["z"],
                     "why": c["why"], "source": c["source"], "aliases": c.get("aliases", [])})
     if miss:
         print("  NOT FOUND in MCXC:", miss, file=sys.stderr)

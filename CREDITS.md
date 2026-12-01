@@ -2909,6 +2909,17 @@ pictures are X-rays shown as colours; the Chandra site asserts no copyright on i
 - The photograph the light is read from: European Space Agency, NASA (public domain), https://esahubble.org/images/heic0301a/; stars removed and depth modelled by Space Radar
 - The photograph the light is read from: NASA, ESA, Hubble Heritage Team (public domain), https://esahubble.org/images/heic1608a/; stars removed and depth modelled by Space Radar
 
+### M82, El Gordo and the Radcliffe Wave (2026-12-01)
+
+Drawn by `site/js/scene/deep/photogalaxy.js`, `deepvolume.js` and `radcliffe.js` from files made by `scripts/build_deep_photo_c.py`
+and `scripts/build_deep_radcliffe.py` (changes made by Space Radar, as each line says).
+
+- The photograph the light is read from: NASA, ESA and The Hubble Heritage Team (STScI/AURA) (public domain), https://esahubble.org/images/heic0604a/; bright stars removed and depth modelled by Space Radar
+- The picture the wind is also read from: NASA, ESA, CSA, A. Smercina (STScI), T. Williams (University of Manchester), image processing A. Pagan (STScI) (CC BY 4.0), https://esawebb.org/images/weic2612e/; recoloured and depth modelled by Space Radar
+- The photograph the light is read from: NASA, ESA, CSA, J. Diego, B. Frye, P. Kamieneski, T. Carleton, R. Windhorst, A. Pagan, J. Summers, J. D’Silva, A. Koekemoer, A. Robotham (CC BY 4.0), https://esawebb.org/images/elgordo1/; the stars, arcs and other galaxies removed, warmed and depth modelled by Space Radar
+- The X-ray picture the gas is read from: NASA/CXC/Rutgers/J. Hughes et al. (NASA/SAO: no copyright claimed), https://chandra.si.edu/photo/2012/elgordo/more.html; recoloured and depth modelled by Space Radar
+- The Radcliffe Wave: places from Konietzka et al. 2024, Alves et al. 2020 and Zucker et al. 2020 (Harvard Dataverse, CC0 1.0); the gas between them drawn by Space Radar
+
 ### Galaxies and the Bullet Cluster from photographs (2026-11-30)
 
 Drawn by `site/js/scene/deep/photogalaxy.js` from points read off these photographs by `scripts/build_deep_photogalaxy.py`:
