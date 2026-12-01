@@ -1,7 +1,7 @@
 // The Radcliffe Wave (scene/deep/radcliffe.js, scripts/build_deep_radcliffe.py) and the two marched volumes (scene/deep/deepvolume.js).
 import * as THREE from '../site/vendor/three.module.min.js';
 import { readFileSync } from 'node:fs';
-import { wavePoints, createHero, COPY_KEY } from '../site/js/scene/deep/radcliffe.js';
+import { wavePoints, createHero, COPY_KEY, DIM } from '../site/js/scene/deep/radcliffe.js';
 import { createVolume, softOf, DISC_AXES } from '../site/js/scene/deep/deepvolume.js';
 import { galToEcl } from '../site/js/scene/deep/localdust.js';
 import { parseDso } from '../site/js/data/parsers.js';
@@ -33,6 +33,11 @@ check(!!rec && rec.meta.sizeLy > 3000, 'its record is found, with a size');
   check(Math.abs(d - e) < 1, `the last young cluster stands ${e.toFixed(0)} ly from the record, drawn at ${d.toFixed(0)}`);
   hero.setLevel(2, 1); hero.frame({ gain: 1, look: 'film' });
   check(mesh.name.endsWith('-shells') && mesh.visible, 'drawn');
+  const veil = hero.group.children.find((o) => /veil/.test(o.name));
+  hero.frame({ gain: 1, look: 'film', dtMs: 200 }); const part = veil.material.opacity;
+  for (let i = 0; i < 9; i++) hero.frame({ gain: 1, look: 'film', dtMs: 200 });
+  check(part > 0 && part < 0.8 && Math.abs(veil.material.opacity - DIM) < 1e-6, 'chosen, what is round it dims, over a moment');
+  hero.setLevel(0, 0); check(!veil.visible && veil.material.opacity === 0, 'and comes back');
   hero.dispose();
 }
 const stub = HEROES.find((h) => h.id === 'radcliffe-wave').stub;

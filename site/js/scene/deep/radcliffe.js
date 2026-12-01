@@ -6,12 +6,15 @@
 // distances of the stars in front of and behind them (Zucker et al. 2020; Alves et al. 2020; Konietzka et al. 2024).
 // MODELLED: the curve through them is the paper's own best fit. OURS: the gas between the clouds is laid along that curve in
 // strands, as wide as the paper's scatter; every strand's path, the number of points and the colours are illustration.
+// CHOSEN, IT IS LEFT ALONE: an inverted sphere of black, drawn after the stars and before the gas, dims all that is drawn so far
+// (stars, pulsars, clusters, dust) to a sixth, and the names with it, over FOCUS_MS; let go, all of it comes back. One more draw
+// call, only while it is chosen; nothing of the other layers is touched.
 // ITS NEIGHBOURS: scene/deep/localdust.js draws the dust within 640 pc from another map, on the same axes and
 // through the same rotation (galToEcl), so Orion, Taurus and Perseus fall on the same clouds. One draw call.
 import { stage as appStage } from '../stage.js';
 import { placeSky, skyFrame } from './skyplace.js';
 import { pointsMesh, seeded } from './softpoints.js';
-import { galToEcl, lookFor, DUST_LINK } from './localdust.js';
+import { galToEcl, lookFor } from './localdust.js';
 import '../../copy/en.deepgalaxies.js';
 
 export const UNDER_MEASURED = { gas: 'same' };
@@ -31,9 +34,10 @@ void main() {
   float r2 = dot( vQ, vQ );
   if ( uShare <= 0.0 || r2 > 1.0 ) discard;
   vec3 c = vCol * exp( -4.5 * r2 ) * uShare * uGain;
-  gl_FragColor = vec4( c, min( 1.0, 1.2 * max( c.r, c.b ) ) );
+  gl_FragColor = vec4( c, min( 1.0, 0.7 * max( c.r, c.b ) ) );
 }
 `;
+export const FOCUS_MS = 600, DIM = 0.84;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
 /** The points, in pc on the Galactic axes about the Sun: the measured places, and the gas between them. Pure. */
@@ -57,7 +61,7 @@ export function wavePoints(data, seed = 2020) {
       const f = i / S.along, on = u + span * f, out = Math.max(0, -on, on - n), p = at(clamp(on, 0, n - 1e-6));
       for (let j = 0; j < 3; j++) { v[j] = v[j] * 0.97 + g() * 0.24; o[j] = o[j] * 0.995 + v[j] * 1.1; }
       const r = w * (1 + 1.6 * rnd() ** 3), end = Math.sin(Math.PI * clamp(f * 0.92 + 0.04, 0, 1));
-      put(p[0] + o[0] + g() * w, p[1] + o[1] + g() * w, p[2] + o[2] + g() * w * 0.8, r * 2.2, c, 0.068 * light * end * (out > 0 ? 0 : 1) * (40 / (r * 2.2 + 18)));
+      put(p[0] + o[0] + g() * w, p[1] + o[1] + g() * w, p[2] + o[2] + g() * w * 0.8, r * 2.2, c, 0.1 * light * end * (out > 0 ? 0 : 1) * (40 / (r * 2.2 + 18)));
     }
   }
   const knot = (P, m, w, c, a) => {
@@ -70,8 +74,8 @@ export function wavePoints(data, seed = 2020) {
       }
     }
   };
-  knot(data.clouds, S.cloud, 15, S.core, 0.026);
-  knot(data.bridges, S.bridge, 15, S.gasWarm, 0.05);
+  knot(data.clouds, S.cloud, 15, S.core, 0.036);
+  knot(data.bridges, S.bridge, 15, S.gasWarm, 0.06);
   for (const p of data.clusters) put(p[0], p[1], p[2], 9, S.young, 0.7);
   return { pos, size, col, count: k };
 }
@@ -82,6 +86,20 @@ export function createHero(THREE, env = {}) {
   const sky = new THREE.Group(); sky.name = `${group.name}-sky`; sky.matrixAutoUpdate = false; group.add(sky);
   if (record) (record.meta = record.meta || {}).heroCopy = COPY_KEY;
   let pts = null, gone = false, level = 0, share = 0, basisFor = null, failed = null;
+  const veil = new THREE.Mesh(new THREE.SphereGeometry(90000, 24, 16), new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.BackSide, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false, fog: false }));
+  veil.name = 'deep-hero-radcliffe-wave-veil-shells'; veil.frustumCulled = false; veil.renderOrder = 3.5; veil.visible = false;
+  let focus = 0;
+  const names = () => (typeof document !== 'undefined' && document.getElementById ? document.getElementById('labels') : null);
+  const setFocus = (k) => {
+    if (k === focus) return;
+    focus = k;
+    veil.visible = k > 0.004;
+    veil.material.opacity = DIM * k;
+    const n = names();
+    if (n) n.style.opacity = k > 0.004 ? String(1 - DIM * k) : '';
+  };
+  const letGo = () => setFocus(0);      // another stage: no frame comes here to ease it back
+  if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('sr:stage', letGo);
   const build = (data) => {
     if (gone) return;
     const W = wavePoints(data), f = skyFrame(record.pos), axes = [f.west, f.north, f.toward], R = [record.pos.x, record.pos.y, record.pos.z].map((v) => v / 9460730472580.8);
@@ -98,21 +116,23 @@ export function createHero(THREE, env = {}) {
     Object.assign(m, { transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, fragmentShader: VEIL_FRAG });
     pts.mesh.renderOrder = 4;
     sky.add(pts.mesh);
+    group.add(veil);
   };
   if (env.data) build(env.data);
   else fetch(new URL('../../../data/deep/radcliffe.json', import.meta.url)).then((r) => { if (!r.ok) throw new Error(`radcliffe: ${r.status}`); return r.json(); }).then(build).catch((e) => { failed = e; });
   return {
     group, root: group, levels: [2, 3], latchSafe: true,
     card: { copy: COPY_KEY, drawn: { [profile.record]: profile.drawn } },
-    setLevel(n, s = 1) { level = n; share = n >= 2 ? clamp(s, 0, 1) : 0; group.visible = share > 0; if (!group.visible) DUST_LINK.wave = 0; },
+    setLevel(n, s = 1) { level = n; share = n >= 2 ? clamp(s, 0, 1) : 0; group.visible = share > 0; if (!group.visible) letGo(); },
     frame(info = {}) {
       if (basisFor !== stage.worldId && typeof stage.toSceneInto === 'function') { basisFor = stage.worldId; placeSky(THREE, sky, record, stage); }
       if (!pts) return;
       const u = pts.material.uniforms, look = lookFor(Number.isFinite(info.gain) ? info.gain : 1), r = info.renderer;
-      // As the local dust: the eye would see none of it. Softer until it is the one chosen, and then the dust round the Sun steps back.
+      // As the local dust: the eye would see none of it. Softer until it is the one chosen.
       const chosen = !env.selectedId || env.selectedId() === profile.record;
-      DUST_LINK.wave = chosen ? share : 0;
-      u.uShare.value = look.on ? share * (chosen ? 1 : 0.5) : 0;
+      const to = chosen && look.on ? share : 0, step = info.reduced || info.frozen ? 1 : (info.dtMs || 16) / FOCUS_MS;
+      setFocus(clamp(to, focus - step, focus + step));
+      u.uShare.value = look.on ? share * (0.5 + 0.5 * focus) : 0;
       u.uGain.value = look.gain;
       u.uViewH.value = (r && r.domElement && r.domElement.height) || (globalThis.innerHeight || 800);
       u.uMono.value = info.measured || info.look === 'measured' ? 1 : 0;
@@ -120,6 +140,6 @@ export function createHero(THREE, env = {}) {
     },
     ready: () => !!pts || !!failed,
     stats: () => ({ level, share, meshes: pts ? 1 : 0, textures: 0, points: pts ? pts.count : 0, bytes: pts ? pts.bytes : 0 }),
-    dispose() { gone = true; DUST_LINK.wave = 0; if (pts) { pts.geometry.dispose(); pts.material.dispose(); } if (group.parent) group.parent.remove(group); },
+    dispose() { gone = true; letGo(); if (typeof window !== 'undefined' && window.removeEventListener) window.removeEventListener('sr:stage', letGo); veil.geometry.dispose(); veil.material.dispose(); if (pts) { pts.geometry.dispose(); pts.material.dispose(); } if (group.parent) group.parent.remove(group); },
   };
 }
