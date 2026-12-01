@@ -7,7 +7,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      matrix: { set: [eskimo, m82, cartwheel, hoag, boomerang] }
+      matrix: { set: [earth, saturn, eskimo, m82, cartwheel] }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
@@ -23,8 +23,8 @@ jobs:
               for n in [k+'.json']+([v['columns']['path']] if v.get('columns') else []): bad+=subprocess.run(['curl','-sSf','-O','https://www.spaceradar.ai/data/v1/'+n]).returncode!=0
           print('files not fetched', bad)"
           cd ../../..; nohup python3 tools/serve.py site 8450 >/dev/null 2>&1 & sleep 4
-          CHROME=/usr/bin/google-chrome timeout 5400 node tools/cdp.mjs "http://127.0.0.1:8450/index.html?look=1&set=${{ matrix.set }}" landing/heroes2.probe.js --width=960 --height=540 --dpr=2 --net=4g --shot-dir=out --block=celestrak.org,ll.thespacedevs.com --timeout=5000000 | tee out/log.json
-          N=$(find out -name '*.png' | wc -l); echo "pictures $N"; test "$N" -ge 3
+          CHROME=/usr/bin/google-chrome timeout 5400 node tools/cdp.mjs "http://127.0.0.1:8450/index.html?look=1&test=1&set=${{ matrix.set }}" landing/film2.probe.js --width=960 --height=540 --dpr=2 --net=4g --shot-dir=out --block=celestrak.org,ll.thespacedevs.com --timeout=5000000 | tee out/log.json
+          N=$(find out -name '*.png' | wc -l); echo "pictures $N"; test "$N" -eq 3
           pip install -q pillow
           python3 -c "
           import glob,sys
