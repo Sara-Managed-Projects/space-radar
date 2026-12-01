@@ -86,7 +86,7 @@ export function createHero(THREE, env = {}) {
   const sky = new THREE.Group(); sky.name = `${group.name}-sky`; sky.matrixAutoUpdate = false; group.add(sky);
   if (record) (record.meta = record.meta || {}).heroCopy = COPY_KEY;
   let pts = null, gone = false, level = 0, share = 0, basisFor = null, failed = null;
-  const veil = new THREE.Mesh(new THREE.SphereGeometry(90000, 24, 16), new THREE.MeshBasicMaterial({ color: 0x0a0d16, side: THREE.BackSide, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false, fog: false }));
+  const veil = new THREE.Mesh(new THREE.SphereGeometry(90000, 24, 16), new THREE.MeshBasicMaterial({ color: 0x0b0e14, side: THREE.BackSide, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false, fog: false }));
   veil.name = 'deep-hero-radcliffe-wave-veil-shells'; veil.frustumCulled = false; veil.renderOrder = 98; veil.visible = false;
   let focus = 0;
   const names = () => (typeof document !== 'undefined' && document.getElementById ? document.getElementById('labels') : null);
