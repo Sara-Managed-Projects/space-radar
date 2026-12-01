@@ -1547,7 +1547,8 @@ const DSO_DRAWN = {
   // The Beehive and the Southern Pleiades, the same way (public #424).
   m44: { departure: GATHERED },
   'ic-2602': { departure: GATHERED },
-  'radcliffe-wave': { sizeLy: 8900 }, // end to end: we stand beside it, so its angle says little
+  // end to end: we stand beside it, so its angle says little; met broadside from beyond it, just above its plane (scene axes)
+  'radcliffe-wave': { sizeLy: 8900, from: { x: 0.16, y: 0.567, z: -0.808 } },
 };
 
 /** Minor over major, for a galaxy the catalogue measures as clearly longer than wide (under 0.8) with its angle; else null. */
