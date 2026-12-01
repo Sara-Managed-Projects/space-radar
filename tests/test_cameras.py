@@ -17,6 +17,7 @@ for key, val in (("rights_url", ""), ("rights_words", ""), ("read", ""), ("image
 body = s.pages("https://www.spaceradar.ai")[0].body
 assert "<img" not in body and "<iframe" not in body and ' src="http' not in body
 assert body.count("Credit:") == len(doc["cameras"])
+assert all(-90 < c["lat"] < 90 and c["zone"] for c in doc["cameras"])
 js = (ROOT / "site/js/pages/cameras.js").read_text()
 assert "no-referrer" in js and "fetch(" not in js and "localStorage" not in js
 print(f"cameras: ok ({len(doc['cameras'])})")

@@ -1281,6 +1281,8 @@ jobs:
         run: node tests/test_starmap.mjs
       - name: "cameras: rights on every row, nothing third-party before a press (internal #670)"
         run: python3 tests/test_cameras.py
+      - name: "cameras: the Sun over each place against the solstice noon, the equinox and midnight (internal #670)"
+        run: node tests/test_cameras_sun.mjs
       # 0077 W3-e: begin
       - name: "How we know: the confidence filter, on the app's four honesty classes, in What to show (internal i#886)"
         run: node tests/test_confidence.mjs

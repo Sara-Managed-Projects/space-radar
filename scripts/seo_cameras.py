@@ -44,9 +44,14 @@ def pages(host: str) -> list[Page]:
     if not doc["enabled"]:
         return []
     cards = "".join(
-        f'<section><h2>{esc(WORDS[c["id"]][0])}</h2>\n<p>{esc(WORDS[c["id"]][1])}</p>\n<div data-cam="{esc(c["image"])}"></div>\n'
-        '<p><button type="button" class="ui-btn ui-btn--secondary" data-show hidden>Show the latest picture</button></p>\n<p data-failed hidden>This camera did not answer.</p>\n'
-        f'<p>Credit: <a href="{esc(c["rights_url"])}" rel="noopener"><span translate="no">{esc(c["credit"])}</span></a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></section>\n'
+        f'<section class="wide cam" data-lat="{c["lat"]}" data-lon="{c["lon"]}" data-zone="{esc(c["zone"])}">\n'
+        f'<div class="cam__view" data-cam="{esc(c["image"])}"><div class="cam__sky" aria-hidden="true"></div>'
+        '<button type="button" class="ui-btn ui-btn--secondary cam__show" data-show hidden>Show the latest picture</button><p class="cam__failed" data-failed hidden>This camera did not answer.</p></div>\n'
+        f'<div class="cam__place"><div><h2>{esc(WORDS[c["id"]][0])}</h2>\n<p>{esc(WORDS[c["id"]][1])}</p>\n'
+        f'<p class="cam__credit">Credit: <a href="{esc(c["rights_url"])}" rel="noopener"><span translate="no">{esc(c["credit"])}</span></a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div>\n'
+        '<div class="cam__now" data-now hidden><p class="cam__k">Local time there</p><p class="cam__time" data-time translate="no"></p>'
+        '<p class="cam__state"><span data-day>Daylight there</span><span data-dusk hidden>Twilight there</span><span data-night hidden>Night there, and the telescopes can work if the sky is clear</span></p>'
+        '<p class="cam__k">The Sun through the day there</p><canvas class="cam__arc" data-arc role="img" aria-label="The height of the Sun through the day there, with a mark at this moment"></canvas></div></div></section>\n'
         for c in doc["cameras"])
     title = "Live cameras at observatories"
     desc = "See what the mountains of great telescopes look like now: cameras of the European Southern Observatory, loaded only when you ask."
@@ -56,7 +61,7 @@ def pages(host: str) -> list[Page]:
             'A picture can be minutes or days old. Space Radar is not connected with the observatory.</p></div>\n'
             '<noscript><p>The pictures need JavaScript. Each credit line links to the observatory\'s own page.</p></noscript>\n')
     page = Page(path="cameras/index.html", title=title, description=desc, body=body, og_title=title,
-                extra_script='<link rel="stylesheet" href="../css/controls.css">\n<script type="module" src="../js/pages/cameras.js"></script>\n')
+                extra_script='<link rel="stylesheet" href="../css/controls.css">\n<link rel="stylesheet" href="../css/cams.css">\n<script type="module" src="../js/pages/cameras.js"></script>\n')
     page.jsonld = [webpage(host, page, [(title, "")])]
     page.share = Spec(key="cameras/index", name="Observatory cameras", number="what the mountain sees", caption="Cameras", kind="plain",
                       colour="#ffd166", alt="Rings and a dot, captioned Observatory cameras.")
