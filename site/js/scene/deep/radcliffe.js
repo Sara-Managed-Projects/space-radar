@@ -57,7 +57,7 @@ export function wavePoints(data, seed = 2020) {
       const f = i / S.along, on = u + span * f, out = Math.max(0, -on, on - n), p = at(clamp(on, 0, n - 1e-6));
       for (let j = 0; j < 3; j++) { v[j] = v[j] * 0.97 + g() * 0.24; o[j] = o[j] * 0.995 + v[j] * 1.1; }
       const r = w * (1 + 1.6 * rnd() ** 3), end = Math.sin(Math.PI * clamp(f * 0.92 + 0.04, 0, 1));
-      put(p[0] + o[0] + g() * w, p[1] + o[1] + g() * w, p[2] + o[2] + g() * w * 0.8, r * 2.2, c, 0.085 * light * end * (out > 0 ? 0 : 1) * (40 / (r * 2.2 + 18)));
+      put(p[0] + o[0] + g() * w, p[1] + o[1] + g() * w, p[2] + o[2] + g() * w * 0.8, r * 2.2, c, 0.068 * light * end * (out > 0 ? 0 : 1) * (40 / (r * 2.2 + 18)));
     }
   }
   const knot = (P, m, w, c, a) => {
