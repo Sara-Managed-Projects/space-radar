@@ -13,3 +13,7 @@ for i in range(72):
     a = grain(a, 5); a.save(f'r/nf/n{i:02d}.webp', quality=94)
     if i in (1, 14, 30, 68): a.save(f'r/night/n{i:02d}.webp', quality=95)
 json.dump({'dusk': [0, .10], 'stars': [.13, .28], 'figures': [.31, .47], 'turned': [.5, .65], 'street': [.68, .8], 'dawn': [.86, 1.01]}, open('r/nf/beats.json', 'w')); print(len(os.listdir('r/nf')), [f for f in os.listdir('r/f') if f.startswith('east')].__len__(), 'east')
+from PIL import ImageStat
+q = {i: Image.open(f'r/nf/n{i:02d}.webp').convert('L').resize((320, 180)) for i in range(72)}; D = lambda a, b: ImageStat.Stat(ImageChops.difference(q[a], q[b])).mean[0]
+open('out/log.txt', 'a').write('flicker frames: ' + str([i for i in range(70) if D(i, i + 1) > 1.15 * D(i, i + 2) and D(i, i + 1) > 1.2]) + '
+')
