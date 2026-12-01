@@ -12,7 +12,8 @@
 .ll h1,.ll-say h2{margin:0;font:600 clamp(3.3rem,16vw,11rem)/.9 var(--head);letter-spacing:-.025em;text-wrap:balance}
 .ll-open p{margin:24px 0 0;max-width:36ch;font-size:1.35rem;line-height:1.45}.ll-open .ll-note{font-size:1rem;max-width:52ch}
 .ll-stops{list-style:none;margin:0;padding:0}
-.ll-say{align-content:end;justify-items:start;gap:12px;min-height:170svh;background:linear-gradient(to top,transparent 0,#05070ad9 6svh,#05070ad1 34svh,#05070a8c 56svh,transparent 84svh)}
+.ll-say{align-content:end;justify-items:start;gap:12px;min-height:170svh;position:relative;background:linear-gradient(to top,#05070ae0 0,#05070ac4 22svh,#05070a66 40svh,transparent 58svh)}
+.ll-say::after{content:"";position:absolute;inset:100% 0 auto;height:22svh;background:linear-gradient(#05070ae0,transparent);padding:0;pointer-events:none}
 .ll-say>*{max-width:100%;box-sizing:border-box}.ll-say h2:focus{outline:none}
 .ll-when{margin:0;font:400 1.1rem/1.6 var(--mono)}
 .ll-big{margin:0;font:600 clamp(1.5rem,3.4vw,2.8rem)/1.18 var(--head);max-width:24ch;text-wrap:balance}
