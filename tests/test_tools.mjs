@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import * as A from '../site/vendor/astronomy.js';
-import { weightOn, ageOn, readDay, readWeight, lightMinutes, kmFromEarth, AU_KM, DAY, jump, laps, ecliptic, onStrip, lightAu } from '../site/js/pages/tools.js';
+import { weightOn, ageOn, readDay, readWeight, lightMinutes, kmFromEarth, AU_KM, DAY, jump, laps, ecliptic, onStrip, lightAu, orbitFrame, layoutLabels, lineCutsBox, jumpLabel } from '../site/js/pages/tools.js';
 const near = (a, b, e, m) => assert.ok(Math.abs(a - b) <= e, `${m || ''} ${a} is not ${b} within ${e}`);
 // the Moon pulls about a sixth as hard, Mars 0.38, Jupiter (at 1 bar) about 2.6
 near(weightOn(60, 1.62, 9.82), 10, 0.2, 'Moon'); near(weightOn(100, 3.73, 9.82), 38, 0.2, 'Mars'); near(weightOn(1, 25.92, 9.82), 2.64, 0.01, 'Jupiter');
@@ -27,6 +27,17 @@ near(lightAu(499.004784 / 60), 1, 1e-9); near(30.07 / lightAu(60), 4.168, 0.002)
 { for (let i = 0; i < 12; i++) { const t = now + i * 30.4 * DAY, p = ecliptic(A.HelioVector('Earth', new Date(t))), q = ecliptic(A.HelioVector('Earth', new Date(t + DAY))), m = ecliptic(A.HelioVector('Mars', new Date(t))); assert.ok(Math.abs(p[2]) < 0.001); assert.ok(p[0] * q[1] - p[1] * q[0] > 0); assert.ok(Math.abs(Math.asin(m[2] / Math.hypot(...m))) * 180 / Math.PI < 1.86); } }
 // Jupiter: 25.92 is GM over the mean radius squared, 24.79 over the equatorial (GM 126.687e6 km3/s2, 69 911 and 71 492 km, NASA's sheet)
 near(126.687e6 / 69911 ** 2 * 1000, 25.92, 0.005); near(126.687e6 / 71492 ** 2 * 1000, 24.79, 0.005);
+// the age picture's names: for many dates, both phone widths (358 and 288 px of canvas, 4:9) and the desktop's (992 x 496), three widths of name up to the widest allowed: no name on a name, a ball,
+// a birth ring or an orbit, none outside its panel, and no leader through another name
+{ const Y = { Mercury: 87.969, Venus: 224.7, Earth: 365.256, Mars: 686.98, Jupiter: 4332.589, Saturn: 10755.7, Uranus: 30685.4, Neptune: 60189, Pluto: 90560 }, sets = [Object.keys(Y).slice(0, 4), Object.keys(Y).slice(4)]; let n = 0;
+  const at = (b, t) => ecliptic(A.HelioVector(b, new Date(t))), paths = Object.fromEntries(Object.keys(Y).map((b) => [b, Array.from({ length: 49 }, (_, i) => at(b, now - Y[b] * DAY * i / 48))])), hit = (a, b) => Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < (a.h + b.h) / 2;
+  for (const [W, H] of [[358, 805 / 2], [288, 324], [496, 496]]) for (const k of [0, 1]) for (let j = 0; j < 40; j++) { const t = now + j * 211 * DAY, birth = t - (11 + j * 1.7) * 365.25 * DAY, set = sets[k], b = { x: 0, y: H * k, w: W, h: H }, F = orbitFrame(set.map((q) => paths[q]), b), xy = (p) => ({ x: F.x + p[0] * F.s, y: F.y - p[1] * F.s }), r = k ? 6 : 8.5;
+    for (const wide of [70, 98, 118]) { const balls = set.map((q) => ({ ...xy(at(q, t)), r, w: wide })), L = layoutLabels(balls, b), m = `${W} ${set[0]} ${j} ${wide}`; assert.equal(L.length, set.length, m);
+      for (const l of L) { assert.ok(l.x - l.w / 2 >= b.x && l.x + l.w / 2 <= b.x + W && l.y - 9 >= b.y && l.y + 9 <= b.y + H, `${m} inside`); for (const o of L) if (o !== l) assert.ok(!hit(l, o), `${m} name on name`); for (const q of balls) assert.ok(!hit(l, { ...q, w: 2 * r, h: 2 * r }), `${m} name on ball`);
+        for (const q of set) { assert.ok(!hit(l, { ...xy(at(q, birth)), w: 13, h: 13 }), `${m} name on ring`); for (const p of paths[q]) assert.ok(!hit(l, { ...xy(p), w: 2, h: 2 }), `${m} name on orbit`); } for (const o of L) if (o !== l) assert.ok(!lineCutsBox([balls[l.i].x, balls[l.i].y], l.end, o), `${m} leader through a name`); n++; } } }
+  assert.ok(n >= 3000, `${n} names checked`); console.log(`names checked: ${n}`); }
+// the jumps' numbers: four figures and a point at 11 px mono (6.7 px each) fit their column at 358 and 288, neighbours stand at two heights, and the unit is left to the scale
+for (const w of [358, 288]) { const cw = (w - 34) / 6, a = jumpLabel(0, cw), b = jumpLabel(1, cw); assert.ok(4 * 6.7 < cw - 4); assert.equal(a.unit, false); assert.ok(Math.abs(a.up - b.up) >= 11); } assert.equal(jumpLabel(1, 159).unit, true);
 const py = JSON.parse(execFileSync('python3', ['-c', 'import sys,json;sys.path.insert(0,"scripts");import seo_tools as t;print(json.dumps({"w":t.weight(70,1.62,9.82),"a":t.age(30,686.98,365.256),"l":t.light_minutes(149.5978707),"rows":t.doc()["bodies"],"pages":[[p.path,p.title,p.description,p.body,p.extra_script] for p in t.pages("https://x")]}))'], { encoding: 'utf8', maxBuffer: 1e7 }));
 near(py.w, 11.55, 0.01); near(py.a, 15.95, 0.01); near(py.l, 499.004784 / 60, 1e-5);
 // Kepler's third law holds between every year and distance in the registry, to 2 per cent: the sheets' distances and years are different averages (Saturn 1.15, Pluto 1.8 per cent off); a slipped digit would show here

@@ -389,7 +389,10 @@ def planets_page(host: str, today: str) -> Page:
         "0 is a bright star, −2 is brighter than any star. Planets do not twinkle much and shine with a steady light.</p>\n"
         '<div class="callout callout--note"><p><strong>Measured or computed?</strong> The positions are computed from the planets\' own orbits (Astronomy Engine) for the instant and the place; '
         "nothing is fetched. Brightness is a model of the planet's phase and distance.</p></div>\n"
-        '<p><a href="../t/tonight-from-your-street.html">Tonight from your street</a> · <a href="../t/moon-phases.html">Why the Moon changes shape</a></p>\n')
+        '<p><a href="../t/tonight-from-your-street.html">Tonight from your street</a> · <a href="../t/moon-phases.html">Why the Moon changes shape</a></p>\n'
+        '<ul class="tagcloud"><li><a href="../how-far-are-the-planets/index.html">How far away are the planets right now?</a></li>'
+        '<li><a href="../weight-on-other-worlds/index.html">What would you weigh on other worlds?</a></li>'
+        '<li><a href="../age-on-other-planets/index.html">How old are you on other planets?</a></li></ul>\n')
     foot = f"<p>The sentence at the top was computed on {esc(night)} for {esc(place)}. It is rebuilt at every deploy; the live list is computed when you open the page.</p>\n"
     page = Page(path="planets-tonight/index.html", title=short, description=desc, body=body, foot=foot, live="planets", og_title=short, lastmod=today)
     page.jsonld = [webpage(host, page, [("Planets tonight", "")], extra={"about": {"@type": "Thing", "name": "Planets of the Solar System"}, "dateModified": today})]
