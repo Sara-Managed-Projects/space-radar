@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        set: [n1, n2, n3]
+        set: [n3, n4]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
