@@ -46,8 +46,8 @@ import { AUDIO } from './data/audio.js';
 import { decide, reachFor, labelAt, withLabel, LABEL_PAD, LONG_PRESS_MS, TAP_SLOP_PX } from './scene/pickrank.js';
 import { isPrimaryPress, followIsNear, orbiterArrival, pointerKind } from './scene/gestures.js';
 import { createLod } from './scene/lod.js';
-import { createLateStars3d, createLateDsoGlow, createLateClouds, NAMED_STARS, SUN_RADIUS_KM, SUN_TEFF_K } from './scene/late.js';
-import { createGalaxy } from './scene/galaxy.js';
+import { createLateStars3d, createLateGalaxy, createLateDsoGlow, createLateClouds, warmOnFirstMove } from './scene/late.js';
+import { NAMED_STARS, SUN_RADIUS_KM, SUN_TEFF_K } from './scene/starnames.js';
 import { createExposure, DEFAULT_EXPOSURE, createDrawn, DEFAULT_DRAWN } from './scene/exposure.js';
 import { isLadderStage, isSystemStage, detailLayerHidden } from './scene/stage.js';
 import { createSystems, loadIndex as loadSystemIndex } from './scene/systems.js';
@@ -330,7 +330,7 @@ export async function boot({ setStatus } = {}) {
     const before = parsePlaceValue(readUrlKeys().p) || keptPlace(browserStorage());
     if (before) observer = before;
   } catch { /* no place from before */ }
-  const stars3d = createLateStars3d(scene, { again: () => { const l = layerRec('stars'); l.deferred = true; ctx.loadLayerNow(l); } });
+  const stars3d = createLateStars3d(scene);
   ctx.stars3d = stars3d;
   // The naked-eye sky, on ctx for one reader: ui/trip.js stretches both star draws on a ladder
   // flight (spec 0034), and the two must never disagree during the lod crossfade between them.
@@ -347,10 +347,21 @@ export async function boot({ setStatus } = {}) {
   window.addEventListener('sr:layers-ready', () => afterFirstVisit(WORLDLIGHTS_IMPORT_MS, () => {
     starDeep();
     depthNote();
-    import('./scene/stars3dtiles.js').then((m) => { ctx.starTiers = m.attachStarTiers(ctx); }).catch((e) => console.warn('stars3d tiers', e)); // b200-f10-stars3d: AT-HYG's stars by octree node round the camera (scene/stars3dtiles.js, forge #140)
   }), { once: true });
   // b200-s5-ci: end
-  const galaxy = createGalaxy(scene);
+  // AT-HYG's stars by octree node round the camera (scene/stars3dtiles.js, forge #140). They are drawn on a rung alone,
+  // so the module comes with the first one, or with What to show, which hands over the line it writes its own under (ctx.tierNoteEl).
+  let tiers = null;
+  const wantTiers = () => tiers || (tiers = import('./scene/stars3dtiles.js').then((m) => { ctx.starTiers = m.attachStarTiers(ctx); }).catch((e) => { console.warn('stars3d tiers', e); tiers = null; })); // b200-f10-stars3d: the octree's stars
+  ctx.wantTiers = wantTiers;
+  window.addEventListener('sr:stage', () => { if (isLadderStage(stage.worldId)) wantTiers(); });
+  let tierNoteEl = null;
+  Object.defineProperty(ctx, 'tierNoteEl', { get: () => tierNoteEl, set(node) { tierNoteEl = node; if (node) wantTiers(); } });
+  // The modules of the 3D stars, the glows and the Milky Way, at the first move after the catalogues (scene/late.js). A connection that saves data waits for the rung.
+  if (!shouldSaveData(typeof navigator !== 'undefined' ? navigator.connection : null)) {
+    window.addEventListener('sr:layers-ready', () => warmOnFirstMove(() => { stars3d.warm(); dsoGlow.warm(); galaxy.warm(); }), { once: true });
+  }
+  const galaxy = createLateGalaxy(scene);
   ctx.galaxy = galaxy;
   // Deep-sky objects as big as they are, when that is bigger than their dot (scene/dsoglow.js).
   const dsoGlow = createLateDsoGlow(scene);
@@ -3533,7 +3544,7 @@ async function loadAllLayers(ctx, layerRecords, glyphLayers, scene) {
     return laterLoad;
   };
   // The Stars layer's number before its names have landed: the count the names file holds, shipped
-  // in scene/late.js (NAMED_STARS, which tests/test_stars3d.mjs holds to the file), so What to
+  // in scene/starnames.js (NAMED_STARS, which tests/test_stars3d.mjs holds to the file), so What to
   // show says "3 390" from the first frame rather than "loading" for a layer that is there.
   for (const layer of later) if (layer.draw === 'stars3d') layer.count = () => ctx.stars3d.count() ?? NAMED_STARS;
 
