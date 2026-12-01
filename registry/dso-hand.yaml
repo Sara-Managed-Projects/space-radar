@@ -1336,7 +1336,6 @@ objects:
   #   NGC 1365                         74 Mly light-travel in the infobox, unreferenced, against 56 Mly in the lead
   #   the Pelican Nebula (IC 5070)     an unreferenced 1 800 ly, for a cloud the North America row above
   #                                    puts at 2 590 ly (both are part of one H II region, W80)
-  #   the Cartwheel Galaxy             500 Mly, six times farther than anything else this file places
   #   the Spirograph Nebula (IC 418)   four apparent sizes and no way to say which one the glow should use
 
   - id: thors-helmet
@@ -1525,6 +1524,44 @@ objects:
     con: Coma Berenices
     source: "https://en.wikipedia.org/wiki/NGC_4565 (infobox, read 2026-09-22)"
     why: "A giant spiral more luminous than Andromeda, seen edge-on as a thin needle of light; the edge of its disc is slightly warped."
+
+  # Two ring galaxies (2026-11-30), each with a model of its own read off its photograph (registry/deepsky-heroes/).
+  - id: cartwheel-galaxy
+    name: Cartwheel Galaxy
+    designation: ESO 350-40
+    type: G
+    what: ring galaxy
+    hubble: "S pec (Ring)"
+    ra_deg: 9.421403        # 00h 37m 41.1368s
+    dec_deg: -33.716309     # -33 deg 42 min 58.712 s
+    dist_kly: 500000        # about 500 million ly (150 Mpc)
+    vmag: 15.18
+    maj_ax_arcmin: 1.1      # 1.1 x 0.9 arcmin
+    min_ax_arcmin: 0.9
+    # The ring on the Webb picture (weic2211a): its long axis at 123 degrees, read off it 2026-11-30
+    pos_ang_deg: 123
+    con: Sculptor
+    source: "https://en.wikipedia.org/wiki/Cartwheel_Galaxy (infobox, read 2026-11-30)"
+    why: "A smaller galaxy fell through this one 200 to 300 million years ago: the ripple it left is a ring of young stars."
+
+  - id: hoags-object
+    name: Hoag's Object
+    designation: PGC 54559
+    type: G
+    what: ring galaxy
+    hubble: "(R')SA0/a"          # the infobox's (RP)SA0/a: an outer pseudoring
+    ra_deg: 229.310029      # 15h 17m 14.407s
+    dec_deg: 21.585516      # +21 deg 35 min 07.856 s
+    # The infobox's comoving distance, from its redshift 0.042423.
+    distance: {method: redshift, value_ly: 594300000, low: 552550000, high: 636050000,
+               source: "https://en.wikipedia.org/wiki/Hoag%27s_Object (infobox, comoving, from NED)", read: 2026-11-30}
+    vmag: 15.1
+    maj_ax_arcmin: 0.75     # the ring's outer edge, 45 arcsec (O'Connell, Scargle & Sargent 1974, as the page gives it)
+    min_ax_arcmin: 0.70     # the infobox's axis ratio, 0.31757 / 0.342357, on that width
+    pos_ang_deg: 43         # the ring's line of nodes (Finkelman et al. 2011, arXiv:1108.3079: 43 +/- 3)
+    con: Serpens
+    source: "https://en.wikipedia.org/wiki/Hoag%27s_Object (infobox, read 2026-11-30)"
+    why: "A round ball of old yellow stars inside a nearly perfect ring of young blue ones, with almost nothing between them."
 
   - id: whale-galaxy
     name: Whale Galaxy

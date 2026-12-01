@@ -87,7 +87,7 @@ const TYPES = {
   'globular cluster': 'amas globulaire',
   'open cluster': 'amas ouvert',
   'dwarf spheroidal galaxy': 'galaxie naine sphéroïdale',
-  'spiral galaxy': 'galaxie spirale',
+  'ring galaxy': 'galaxie en anneau', 'spiral galaxy': 'galaxie spirale',
   'emission nebula': 'nébuleuse en émission',
   'planetary nebula': 'nébuleuse planétaire',
   'dwarf irregular galaxy': 'galaxie naine irrégulière',
@@ -8035,3 +8035,98 @@ Object.assign(COPY, {
     "how": "Les cartes radio de la raie à 21 cm et la cinématique des raies d’émission optiques autour de l’étoile Wolf-Rayet WR 7 tracent à la fois la bulle sphérique de vent en expansion à 26 km/s et le gradient de densité où la coquille bute contre un nuage moléculaire d’un côté tout en s’échappant en deux cornes courbes de l’autre (Cappa et autres, 1999; Toalá et autres, 2015)."
   }
 });
+
+// batch b: begin (the galaxies and the Bullet Cluster read off their photographs, 2026-11-30; machine-drafted)
+Object.assign(COPY, {
+  "deepPhotoGalaxies": {
+    "card": {
+      "cartwheel": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome.",
+      "hoag": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome.",
+      "ngc4565": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome.",
+      "bullet-cluster": "Dessinée d’après une vraie photographie : sa lumière, ses couleurs et ses places dans le ciel sont celles de la photo. Sa profondeur est un modèle de Space Radar. Pas encore relu par un astronome."
+    },
+    "rows": {
+      "dso-cartwheel-galaxy": [
+        [
+          "La lumière",
+          "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
+        ],
+        [
+          "La profondeur",
+          "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
+        ],
+        [
+          "La photographie",
+          "NASA, ESA, CSA, STScI · public domain"
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ],
+      "dso-hoags-object": [
+        [
+          "La lumière",
+          "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
+        ],
+        [
+          "La profondeur",
+          "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
+        ],
+        [
+          "La photographie",
+          "NASA and The Hubble Heritage Team (STScI/AURA) · public domain"
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ],
+      "dso-needle-galaxy": [
+        [
+          "La lumière",
+          "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
+        ],
+        [
+          "La profondeur",
+          "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
+        ],
+        [
+          "La photographie",
+          "KPNO/NOIRLab/NSF/AURA/Bruce Hugo and Leslie Gaul/Adam Block · CC BY 4.0"
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ],
+      "exotic-cl-bullet-cluster": [
+        [
+          "La lumière",
+          "De la photographie, sans ses étoiles : la place dans le ciel, la couleur et l’éclat de chaque point."
+        ],
+        [
+          "La profondeur",
+          "Modélisée. Une photo n’a pas de profondeur : Space Radar a posé les points sur une forme suggérée par des études publiées. Vue de côté, c’est notre meilleure image, pas une mesure."
+        ],
+        [
+          "Le gaz",
+          "De l’image en rayons X de Chandra. Les rayons X n’ont pas de couleur pour l’œil : le rose est une fausse couleur."
+        ],
+        [
+          "Matière noire",
+          "Non dessinée. Elle n’émet pas de lumière : les astronomes la déduisent de la façon dont elle dévie la lumière des galaxies situées derrière."
+        ],
+        [
+          "La photographie",
+          "NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner · CC BY 4.0; NASA/CXC/CfA/M. Markevitch et al."
+        ],
+        [
+          "Relecture",
+          "Ce dessin n’a pas encore été relu par un astronome."
+        ]
+      ]
+    }
+  }
+});
+// batch b: end

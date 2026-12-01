@@ -2897,6 +2897,17 @@ stars removed, sampled and given a modelled depth (changes made by Space Radar).
 - The photograph the light is read from: NASA/ESA Hubble data, processed by Judy Schmidt (CC BY 2.0), https://commons.wikimedia.org/wiki/File:NGC_7009_%22Saturn_Nebula%22.jpg; stars removed and depth modelled by Space Radar
 - The photograph the light is read from: SSRO/PROMPT/CTIO and NOIRLab/NSF/AURA (CC BY 4.0), https://noirlab.edu/public/images/noaoann10014a/; stars removed and depth modelled by Space Radar
 
+### Galaxies and the Bullet Cluster from photographs (2026-11-30)
+
+Drawn by `site/js/scene/deep/photogalaxy.js` from points read off these photographs by `scripts/build_deep_photogalaxy.py`:
+foreground stars removed, sampled and given a modelled depth (changes made by Space Radar).
+
+- The photograph the light is read from: NASA, ESA, CSA, STScI (public domain), https://esawebb.org/images/weic2211a/; stars removed and depth modelled by Space Radar
+- The photograph the light is read from: NASA and The Hubble Heritage Team (STScI/AURA) (public domain), https://esahubble.org/images/opo0221a/; stars removed and depth modelled by Space Radar
+- The photograph the light is read from: KPNO/NOIRLab/NSF/AURA/Bruce Hugo and Leslie Gaul/Adam Block (CC BY 4.0), https://noirlab.edu/public/images/noao-n4565hugo/; stars removed and depth modelled by Space Radar
+- The photograph the light is read from: NASA, ESA, CSA, STScI, J. Jee, S. Cha, K. Finner (CC BY 4.0), https://esawebb.org/images/bullet-cluster/; stars removed and depth modelled by Space Radar
+- The X-ray picture the gas is read from: NASA/CXC/CfA/M. Markevitch et al. (NASA/SAO: no copyright claimed), https://chandra.si.edu/photo/2008/bullet/more.html; recoloured, point sources removed and depth modelled by Space Radar
+
 ### Cassiopeia A from its published 3D reconstruction (2026-11-16)
 
 Cassiopeia A (`site/js/scene/deep/casa.js`, `registry/deepsky-heroes/casa.yaml`) is drawn from the three-dimensional

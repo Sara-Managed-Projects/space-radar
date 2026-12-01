@@ -1926,7 +1926,7 @@ export async function boot({ setStatus } = {}) {
       // world, which is right for a satellite and here would show a nebula's photograph from
       // behind, mirrored -- and scene/nebulae.js rightly draws no picture off the line it was
       // taken along. Pi less a few degrees: the same framing, turned around.
-      const fromHere = record.klass === 'dso' && isLadderStage(stage.worldId) ? Math.PI - 0.1 : undefined;
+      const fromHere = (record.klass === 'dso' || record.meta?.front) && isLadderStage(stage.worldId) ? Math.PI - 0.1 : undefined;
       // A world is met on its lit face (issue #419): the rig's default is the far side from the
       // stage's world, which for everything beyond the Earth is the night side.
       let lit = record.klass === 'world' ? litOffset(worlds.sunDirOf(record.id), camera.up, undefined, worlds.faceDirOf(record.id)) : null;
@@ -2170,14 +2170,14 @@ export async function boot({ setStatus } = {}) {
     // is a point of light: close, but not inside it.
     const phys = stage.worldId === 'stellar' ? starPhysicalOf(record) : null;
     if (phys) return Math.max(1e-9, (phys.radiusKm * STAR_ARRIVAL_RADII) / stage.unitKm);
-    if (record && record.klass === 'star') return 0.4;
-    if (record && record.klass === 'exoplanet') return 0.4;
+    if (['star', 'exoplanet'].includes(record?.klass)) return 0.4;
     // Past a billion light-years, no nearer than float32 holds it steady (scene/camera.js, DS-D10).
-    if (record && record.klass === 'exotic') return farOff(record) && pos ? Math.max(0.4, steadyDistance(Math.hypot(pos.x, pos.y, pos.z))) : 0.4;
+    const steady = farOff(record) && pos ? steadyDistance(Math.hypot(pos.x, pos.y, pos.z)) : 0;
+    if (record && record.klass === 'exotic') return Math.max(0.4, steady * (record.meta.front || 1));
     if (record && record.klass === 'dso') {
       // Frame the object by its own size: a galaxy 200 000 ly across wants the camera well back.
       // 0076 W4-a: a galaxy of the local volume with no catalogued diameter is framed by its distance (a thousandth of it), not as a 20 ly nebula
-      const sizeLy = record.meta && Number.isFinite(record.meta.sizeLy) ? record.meta.sizeLy : record.meta && record.meta.distLy > 1e6 ? record.meta.distLy / 1000 : 20;
+      const sizeLy = Number.isFinite(record.meta?.sizeLy) ? record.meta.sizeLy : record.meta?.distLy > 1e6 ? record.meta.distLy / 1000 : 20;
       // Internal #264, #266: framed to fill the screen's narrower side (discDistance), which puts a galaxy or a nebula past the
       // radius at which its model is drawn (scene/deep/lodsize.js THRESHOLDS); the old 2.5 widths stopped short of it. The floor is
       // ONE LIGHT-YEAR in the stage's unit, not one unit: a unit is a million light-years on the Local Group's rung, and the floor
@@ -2189,7 +2189,7 @@ export async function boot({ setStatus } = {}) {
       const fitted = discDistance((sizeLy * lyKm) / 2 / stage.unitKm, { fovDeg: camera.fov, aspect: vw / vh });
       const framing = Math.max(lyKm / stage.unitKm, Math.min(fitted, (sizeLy * lyKm * 2.5) / stage.unitKm)) * (ctx.deep && ctx.deep.arriveScale ? ctx.deep.arriveScale(record.id) : 1); // 0078 r14-neb-b: a hero's own framing
       // 0076 W4-a (spec 0075 task 64): the steady stand-off is for any place past the stellar rung's far plane, not only the exotics'
-      return farOff(record) && pos ? Math.max(framing, steadyDistance(Math.hypot(pos.x, pos.y, pos.z))) : framing;
+      return Math.max(framing, steady);
     }
     // A point on the Earth's own ground (a storm, a launch pad, a site) is met from no nearer than
     // the map can bear (internal #420, scene/framing.js groundDistanceKm).

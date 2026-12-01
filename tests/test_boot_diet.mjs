@@ -228,6 +228,12 @@ const DEFERRED = {
   'js/data/hero-saturn-nebula.js': 'a hero\'s profile: with the coordinator',
   'js/data/hero-eskimo.js': 'a hero\'s profile: with the coordinator',
   'js/data/hero-thors-helmet.js': 'a hero\'s profile: with the coordinator',
+  'js/scene/deep/photogalaxy.js': 'galaxies and the Bullet Cluster read off their photographs: the coordinator fetches it when one is near',
+  'js/copy/en.deepgalaxies.js': 'their words: with the module',
+  'js/data/hero-cartwheel.js': 'a hero\'s profile: with the coordinator',
+  'js/data/hero-hoag.js': 'a hero\'s profile: with the coordinator',
+  'js/data/hero-ngc4565.js': 'a hero\'s profile: with the coordinator',
+  'js/data/hero-bullet-cluster.js': 'a hero\'s profile: with the coordinator',
   'js/copy/en.deepdata.js': 'the words of the objects built from published 3D data: with their modules',
   // the S-stars round Sagittarius A* (internal #419): fetched by scene/portraits.js when the hole's picture is drawn for it
   'js/scene/sstars.js': 'the S-stars on their measured orbits: scene/portraits.js fetches it with the Sagittarius A* picture',
