@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { tmag, reach, rank, planet, eclToEq, MAX_EPOCH_DAYS } from '../site/js/pages/comets-core.js';
+import { old, SPREAD, reachAu } from '../site/js/pages/comets.js';
+const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} ${b}`);
+near(tmag(8, 10, 1, 1), 8, 1e-12); near(tmag(8, 10, 10, 1), 13, 1e-12); near(tmag(8, 10, 1, 10), 18, 1e-12);
+assert.deepEqual([4, 8, 12, 16].map(reach), ['eye', 'binoculars', 'telescope', 'big']);
+const e = planet('Earth', Date.UTC(2026, 2, 20, 14, 46)); near(e[2], 0, 2e-4); near(e[1], 0, 0.01); assert.ok(e[0] < -0.99, 'the Earth is opposite the equinox point in March'); near(eclToEq([0, 1, 0])[2], 0.39778, 1e-4);
+const ms = Date.UTC(2026, 11, 1), jd = (t) => t / 864e5 + 2440587.5, F = ['full_name', 'e', 'a', 'q', 'i', 'om', 'w', 'ma', 'tp', 'epoch', 'M1', 'K1'];
+const row = (name, o = {}) => F.map((f) => ({ full_name: name, e: '0.5', q: '2', i: '10', om: '20', w: '30', tp: String(jd(ms)), epoch: String(jd(ms)), M1: '8', K1: '10', ...o })[f] ?? null);
+const body = { fields: F, data: [row('C/2026 A1 (Good)'), row('C/2026 A2 (Fainter)', { M1: '11' }), row('C/2026 A3 (No numbers)', { M1: null }), row('C/2026 A4 (No slope)', { K1: null }), row('D/1993 F2 (Gone)'), row('C/2026 A5 (Grazer)', { q: '0.005' }), row('C/2020 A6 (Old orbit)', { epoch: String(jd(ms) - MAX_EPOCH_DAYS - 5) })] };
+const R = rank(body, ms); assert.deepEqual(R.rows.map((r) => r.name), ['C/2026 A1 (Good)', 'C/2026 A2 (Fainter)']); assert.equal(R.considered, 2); near(R.rows[0].r, 2, 1e-6); near(R.rows[0].mag, tmag(8, 10, R.rows[0].delta, 2), 1e-6); near(R.rows[1].mag - R.rows[0].mag, 3, 1e-9);
+assert.equal(old(ms - 8 * 864e5, ms), true); assert.equal(old(ms - 864e5, ms), false); assert.equal(old(NaN, ms), true, 'a date that cannot be read is old'); assert.equal(SPREAD, 2); assert.ok(reachAu(R.rows) <= 5.6);
+const py = readFileSync(new URL('../scripts/seo_comets.py', import.meta.url), 'utf8'), js = readFileSync(new URL('../site/js/pages/comets.js', import.meta.url), 'utf8');
+for (const w of ['wrong by whole magnitudes', 'the real error can be larger', 'a bright comet can be absent', 'comet-fetched', 'more than a week old']) assert.ok(py.includes(w), w);
+assert.equal(js.split('fetch(').length, 2, 'one file is read'); assert.match(js, /fetch\('\.\.\/data\/v1\/jpl-sbdb-comets\.json'\)/);
+console.log('comets page: ok');
