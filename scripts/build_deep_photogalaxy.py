@@ -32,7 +32,7 @@ PHOTOS = {
         page="https://esahubble.org/images/heic0604a/", credit="NASA, ESA and the Hubble Heritage Team (STScI/AURA)", licence="public domain"),
     "cartwheel": dict(near=141.6, file="cartwheel/1.jpg", width_arcmin=2.34, north=-28.0, n=72000, floor=20, stars=None,
         pa=123, incl=41, side=-1, reach=70, dim=(9.8, -0.3, 45, 32, 123), spots=CART, page="https://esawebb.org/images/weic2211a/", credit="NASA, ESA, CSA, STScI", licence="public domain"),
-    "hoag": dict(near=71.5, file="hoag/1.jpg", width_arcmin=1.26, north=-19.3, n=72000, floor=13, stars=None,
+    "hoag": dict(near=96.5, file="hoag/1.jpg", width_arcmin=1.26, north=-19.3, n=72000, floor=13, stars=None,
         pa=43, incl=18, side=1, reach=40, dim=(0, 0, 27, 27, 0), spots=HOAG, page="https://esahubble.org/images/opo0221a/", credit="NASA and The Hubble Heritage Team (STScI/AURA)", licence="public domain"),
     "ngc4565": dict(near=1213.0, file="ngc4565/3.jpg", width_arcmin=12.42, north=-107.7, n=72000, floor=17, stars=(31, 7, 16, 40),
         pa=135, incl=87.5, side=-1, reach=560, page="https://noirlab.edu/public/images/noao-n4565hugo/",
