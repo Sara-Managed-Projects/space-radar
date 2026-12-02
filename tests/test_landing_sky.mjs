@@ -20,6 +20,6 @@ assert.notEqual(own.key, night.key); for (const m of h.matchAll(/\/welcome-media
 assert.deepEqual([0, 0.3, 0.5, 0.75, 1].map(wordsAt), [0, 0, 0, 0.5, 1]);
 assert.ok(!/Payments are not working/.test(h)); assert.equal((h.match(/Plans are not on sale yet/g) || []).length, 1);
 { const out = JSON.parse(execFileSync('python3', ['-c', 'import sys,json;sys.path.insert(0,"scripts");import build_welcome_sky as b;p=open("templates/welcome/plans.part.html").read();print(json.dumps([b.plans(p,True),b.plans(p,False)]))'], { cwd: new URL('..', import.meta.url), encoding: 'utf8' })); assert.ok(!/plans__note/.test(out[0]) && /class="tiers"/.test(out[0])); assert.equal((out[1].match(/plans__note/g) || []).length, 1); }
-for (const w of ['noindex', 'Tiangong', '$5', '$40', '$10', '$80', '$9', '843 tracked satellites', 'modelled', 'Planned', 'Picture credits', 'A. Smercina', 'CC BY 4.0']) assert.ok(h.includes(w), w);
+for (const w of ['noindex', 'Tiangong', '$5', '$40', '$10', '$80', '$9', '843 of the tracked satellites', 'modelled', 'Planned', 'Picture credits', 'A. Smercina', 'CC BY 4.0']) assert.ok(h.includes(w), w);
 assert.ok(!/<!--[\w-]+-->/.test(h)); assert.ok(!/flew|every satellite|account\.spaceradar\.ai\/v1|testimonial|trusted by/i.test(h)); assert.equal((h.match(/<h1/g) || []).length, 1);
 console.log('landing sky: ok');
