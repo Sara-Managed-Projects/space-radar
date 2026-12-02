@@ -36,8 +36,12 @@ REDUCED HERE.
     it, not just the drawn share) has at least FOOT_SHARE of its median count per occupied cell there: DR1's first year laid
     its tiles over the whole planned footprint with gaps between them, so a cell with a few galaxies at a tile's rim is
     not counted as covered. A lone empty cell with all four neighbours in is filled (a bright star's mask), and a lone full
-    cell with none is dropped. It ships as one bit per cell (scene/deep/desi.js draws its edge), with its area in square
-    degrees beside the catalogues' own (the `#area is` line of each *_nz.txt).
+    cell with none is dropped. One mask per sample (the bright galaxies were observed in bright time, the red ones in dark
+    time, on different tiles), each one bit per cell; scene/deep/desi.js draws each one's edge at its sample's far end.
+    With FOOT_SHARE at 0.25 the bright mask is 9 745 and the red 9 401 square degrees, against the 9 739 (bright) and 9 528
+    (dark) DESI's release page gives for DR1's Main Survey (a sweep on a runner, 2026-12-02: 0.1 gives 10 251 and 9 886,
+    0.5 gives 8 938 and 8 411); their union is about 12 150. The catalogues' own `#area is` lines (*_nz.txt, an effective
+    area weighted by completeness) are kept beside them.
 """
 from __future__ import annotations
 
@@ -266,17 +270,8 @@ def bake(cache: Path):
     cat = {k: tuple(np.concatenate([p[i] for p in v]) for i in range(3)) for k, v in data.items()}
     full = {k: len(v[0]) for k, v in cat.items()}
     zr = {k: [round(float(v[2].min()), 4), round(float(v[2].max()), 4)] for k, v in cat.items()}
-    import os
-    if os.environ.get("DESI_SWEEP"):
-        global FOOT_SHARE
-        keep = FOOT_SHARE
-        for sh in (0.1, 0.25, 0.4, 0.5, 0.6, 0.75):
-            FOOT_SHARE = sh
-            for kinds in (("bgs",), ("lrg",), ("bgs", "lrg")):
-                f = footprint([(cat[k][0], cat[k][1]) for k in kinds])
-                print(f"sweep share {sh} {'+'.join(kinds)}: {f['area']:.0f} sq deg, floors {f['floors']}", flush=True)
-        FOOT_SHARE = keep
-    foot = footprint([(cat["bgs"][0], cat["bgs"][1]), (cat["lrg"][0], cat["lrg"][1])])
+    feet = {k: footprint([(cat[k][0], cat[k][1])]) for k in ("bgs", "lrg")}
+    foot = footprint([(cat[k][0], cat[k][1]) for k in ("bgs", "lrg")])
     rng = np.random.default_rng(SEED)
     picks = {}
     for k, share in (("bgs", BGS_SHARE), ("lrg", LRG_SHARE)):
@@ -302,7 +297,7 @@ def bake(cache: Path):
         tiles.append({"file": f"desi-{t}.bin", "count": int(len(part)), "bytes": len(binary), "sha256": hashlib.sha256(binary).hexdigest(), "red": int((part["z"] >> 15).sum()), "_bin": binary})
     areas = {n: nz_area((cache / n).read_text()) for n in NZ}
     import base64
-    mask = base64.b64encode(np.packbits(foot["on"].astype(np.uint8), bitorder="little").tobytes()).decode()
+    bits = lambda f: base64.b64encode(np.packbits(f["on"].astype(np.uint8), bitorder="little").tobytes()).decode()
     man = {
         "version": VERSION,
         "built": READ_ON,
@@ -317,14 +312,15 @@ def bake(cache: Path):
         },
         "seed": SEED,
         "footprint": {
-            "grid": f"equal-area: {FOOT_DEG} deg bands in Dec from -90, round(360 cos(dec) / {FOOT_DEG}) cells each, RA from 0; {foot['cells']} cells, {foot['onCells']} in",
+            "grid": f"equal-area: {FOOT_DEG} deg bands in Dec from -90, round(360 cos(dec) / {FOOT_DEG}) cells each, RA from 0; {foot['cells']} cells",
             "deg": FOOT_DEG,
-            "rule": f"a cell is in when the bright or the red sample (all of its catalogue, not the drawn share) has at least {int(FOOT_SHARE * 100)} % of its median count per occupied cell there (floors {foot['floors']} galaxies); {foot['filled']} lone holes filled, {foot['dropped']} lone cells dropped",
-            "mask": "base64 of one bit per cell, band by band from the south, little-endian bit order",
+            "rule": f"one mask per sample: a cell is in when that sample's whole catalogue (not the drawn share) has at least {int(FOOT_SHARE * 100)} % of its median count per occupied cell there (floors: bright {feet['bgs']['floors'][0]}, red {feet['lrg']['floors'][0]} galaxies); a lone hole with all four neighbours in is filled, a lone cell with none dropped",
+            "mask": "bySample.*.bits: base64 of one bit per cell, band by band from the south, cells from RA 0, little-endian bit order",
             "squareDegrees": round(foot["area"], 1),
             "skyShare": round(foot["area"] / foot["sky"], 4),
+            "bySample": {k: {"squareDegrees": round(f["area"], 1), "cells": f["onCells"], "bits": bits(f)} for k, f in feet.items()},
+            "published": "DESI DR1 release page (read 2026-12-02), approximate area of the Main Survey: bright 9 739, dark 9 528 square degrees",
             "catalogueAreas": {n: areas[n] for n in NZ},
-            "bits": mask,
         },
         "cosmology": "none baked: scene/deep/desi.js reads each z through data/cosmology.js comovingLy (Planck 2018)",
         "source": {
