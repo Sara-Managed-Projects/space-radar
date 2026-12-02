@@ -8249,3 +8249,16 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "Ещё не загружено: подсвети {name}, чтобы искать среди его спутников.",
+  "light": "Подсветить {name}",
+  "lightTitle": "Подсветить {name} на глобусе и искать снова",
+  "lighting": "Загружается {name}…",
+  "deferred": "«{q}» нет среди того, что уже загружено.",
+  "loadRest": "Загрузить остальное",
+  "loadRestTitle": "Загрузить слои, которые ждут включения, и искать снова",
+  "loadingRest": "Загружается остальное…",
+  "loading": "«{q}» нет среди того, что уже пришло. Ещё загружается.",
+  "unread": "«{q}» нет среди загруженного. Некоторые слои не удалось прочитать."
+};

@@ -105,3 +105,28 @@ html.sr-phone .sr-search__only {
 .sr-search__only {
   flex: 0 0 auto;
 }
+
+/* A miss while the answer may be in a layer not loaded yet (ui/searchwait.js): the line says so, whole (it wraps, unlike
+   the one-line miss it stands in for), and the one button under it lights the network or loads the rest. */
+.sr-search__wait {
+  padding: var(--sp-3) 0 0;
+}
+
+.sr-search__wait[hidden],
+.sr-search__waitbtn[hidden] {
+  display: none;
+}
+
+.sr-search__waitline {
+  margin: 0;
+  font: 400 var(--sr-fs-body)/20px var(--sr-font);
+  color: var(--sr-text);
+}
+
+.sr-search__waitbtn {
+  margin-top: var(--sp-2);
+}
+
+html.sr-phone .sr-top .sr-search__wait {
+  padding: var(--sp-2) 0;
+}

@@ -8241,3 +8241,16 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "עוד לא נטען: האירו את {name} כדי לחפש בין הלוויינים שלו.",
+  "light": "להאיר את {name}",
+  "lightTitle": "להאיר את {name} על הגלובוס ולחפש שוב",
+  "lighting": "{name} נטען…",
+  "deferred": "“{q}” לא נמצא במה שנטען עד עכשיו.",
+  "loadRest": "לטעון את השאר",
+  "loadRestTitle": "לטעון את השכבות שמחכות להפעלה ולחפש שוב",
+  "loadingRest": "השאר נטען…",
+  "loading": "“{q}” לא נמצא במה שהגיע עד עכשיו. עוד בדרך.",
+  "unread": "“{q}” לא נמצא במה שנטען. חלק מהשכבות לא נקראו."
+};

@@ -1725,6 +1725,8 @@ jobs:
         run: node tests/test_embedtab.mjs
       - name: "network chips with live counts and a question in plain words: what was understood, a Find link, read in the page, eleven languages (forge internal #555)"
         run: node tests/test_ask.mjs
+      - name: "a search miss never says nothing while the answer may be in a layer not loaded yet: the network to light or the rest to load (live 2026-12-02, STARLINK-31529)"
+        run: node tests/test_search_wait.mjs
       # b200-f2-worlds: end
       # b200-m2-buses: begin
       - name: "registry/geo-buses.yaml and registry/cubesats.yaml and the browser's mirrors of their drawn families agree (forge #117, #118)"

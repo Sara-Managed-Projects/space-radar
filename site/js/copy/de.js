@@ -8330,3 +8330,16 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "Noch nicht geladen: Hebe {name} hervor, um seine Satelliten zu durchsuchen.",
+  "light": "{name} hervorheben",
+  "lightTitle": "{name} auf dem Globus hervorheben und neu suchen",
+  "lighting": "{name} wird geladen …",
+  "deferred": "„{q}“ ist nicht in dem, was bisher geladen ist.",
+  "loadRest": "Den Rest laden",
+  "loadRestTitle": "Die Ebenen laden, die aufs Einschalten warten, und neu suchen",
+  "loadingRest": "Der Rest wird geladen …",
+  "loading": "„{q}“ ist nicht in dem, was schon da ist. Mehr kommt noch.",
+  "unread": "„{q}“ ist nicht in dem, was geladen wurde. Einige Ebenen ließen sich nicht lesen."
+};

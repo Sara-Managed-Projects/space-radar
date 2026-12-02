@@ -8234,3 +8234,16 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "还没有加载：点亮 {name} 后即可搜索它的卫星。",
+  "light": "点亮 {name}",
+  "lightTitle": "在地球上点亮 {name}，然后重新搜索",
+  "lighting": "正在加载 {name}…",
+  "deferred": "目前已加载的内容里没有“{q}”。",
+  "loadRest": "加载其余部分",
+  "loadRestTitle": "加载等待打开的图层，然后重新搜索",
+  "loadingRest": "正在加载其余部分…",
+  "loading": "已到达的内容里没有“{q}”。更多内容正在加载。",
+  "unread": "已加载的内容里没有“{q}”。有些图层无法读取。"
+};
