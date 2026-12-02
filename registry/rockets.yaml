@@ -748,7 +748,7 @@ rockets:
   - id: gravity-1
     display: "Gravity-1"
     match: {full_name: ["Gravity-1"]}
-    not_in_feed: "the feed carries Gravity-2, which is a different and larger vehicle this registry cannot size."
+    not_in_feed: "the feed carries Gravity-2, a different and larger vehicle with a row of its own (gravity-2)."
     stands_for: variant
     height_m: 29.4
     core_dia_m: 2.65
@@ -760,6 +760,21 @@ rockets:
     class: inferred
     source: "Wikipedia Gravity-1: 29.4 m, 2.65 m core, four ground-lit solid strap-ons, 4.2 m fairing, sea-launched from the Yellow Sea"
     note: "the strap-on diameter is not published; 1.4 m is inferred from the 2.65 m core inside the 4.2 m fairing envelope, which is why the row is inferred."
+
+  - id: gravity-2
+    display: "Gravity-2"
+    match: {full_name: ["Gravity-2"]}
+    stands_for: variant
+    height_m: 70
+    core_dia_m: 4.2
+    taper: hammerhead
+    top: {kind: fairing, dia_m: 5.2}
+    boosters: {shape: none, count: 0}
+    engines: {count: 9, pattern: unknown}
+    livery: unknown
+    class: measured
+    source: "Orienspace, the operator's Gravity rockets page, https://www.orienspace.com/productPage, read 2026-12-02, Gravity-2 (引力二号) 参数概览: 高度 70 米, 芯直径 4.2 米, 整流罩直径 5.2 米, 起飞重量 715 吨, 起飞推力 990 吨; '芯一级可实现回收复用，采用9台公司自研的原力-110液氧煤油发动机，芯二级采用1台原力-110真空版液氧煤油发动机' (a reusable first core stage with nine Yuanli-110 kerolox engines and a second core stage with one vacuum Yuanli-110: two stages, no strap-ons named)"
+    note: "the 5.2 m fairing on the 4.2 m core is the hammerhead. The page names no strap-on boosters for Gravity-2 (it gives Gravity-1 four), so none are drawn; other sites that describe solid strap-ons are not the operator's figures. The arrangement of the nine engines, the first stage's length, the fairing's length and the landing gear are not on the page, so pattern is unknown and the rest are left out. Not flown when read."
 
   - id: kinetica-1
     display: "Kinetica-1"
@@ -979,7 +994,7 @@ rockets:
     livery: unknown
     class: inferred
     source: "class-typical dimensions for a small commercial orbital launcher. NOT this vehicle: no source was read for SL1 or ZERO"
-    note: "the card says this is a family shape, so a reader is told the drawing is a class and not the rocket. Providers whose vehicles are not small -- Stoke Space, i-Space, Orienspace, Relativity, MaiaSpace -- are deliberately absent and fall to the generic rocket, except for the vehicles that have a row of their own (Maia)."
+    note: "the card says this is a family shape, so a reader is told the drawing is a class and not the rocket. Providers whose vehicles are not small -- Stoke Space, i-Space, Orienspace, Relativity, MaiaSpace -- are deliberately absent and fall to the generic rocket, except for the vehicles that have a row of their own (Maia, Gravity-2)."
 
 # Every distinct value the live LL2 2.3.0 upcoming feed returned on 2026-09-07, with the number
 # of launches carrying it. All 359 launches were read, in four pages of 100. This is the evidence

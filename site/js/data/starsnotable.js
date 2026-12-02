@@ -232,7 +232,12 @@ export const STARS_NOTABLE = [
     "hip": 80763,
     "name": "Antares",
     "why": "A red supergiant so big that, put in the Sun's place, it would reach into the asteroid belt. Its name means rival to Ares, for its Mars-red colour.",
-    "source": "https://en.wikipedia.org/wiki/Antares (read 2026-09-22)"
+    "source": "https://en.wikipedia.org/wiki/Antares (read 2026-09-22)",
+    "radius_suns": 682,
+    "radius_err_suns": 116,
+    "teff_k": 3660,
+    "teff_err_k": 120,
+    "physical_source": "https://arxiv.org/abs/1304.4800 (read 2026-12-02)"
   },
   {
     "hip": 37826,
@@ -312,6 +317,15 @@ export const STARS_NOTABLE = [
     "radius_suns": 4.93,
     "radius_err_suns": 0.04,
     "physical_source": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II/345/jmdc (read 2026-11-15)"
+  },
+  {
+    "hip": 105199,
+    "name": "Alderamin",
+    "why": "The brightest star in Cepheus, due to be the North Star around 7500 AD. It spins so fast that it is flattened, wider at the equator than pole to pole.",
+    "source": "https://en.wikipedia.org/wiki/Alpha_Cephei (read 2026-12-02)",
+    "radius_suns": 2.74,
+    "radius_err_suns": 0.044,
+    "physical_source": "https://arxiv.org/abs/0906.2241 (read 2026-12-02)"
   },
   {
     "hip": 10826,
@@ -487,6 +501,15 @@ export const STARS_NOTABLE = [
     "radius_suns": 2.871,
     "radius_err_suns": 0.02,
     "physical_source": "https://arxiv.org/abs/0906.2241 (read 2026-11-15)"
+  },
+  {
+    "hip": 746,
+    "name": "Caph",
+    "why": "One of the five stars of Cassiopeia's W. It turns at about 92% of the speed that would break it up, and its light pulses every 2.5 hours.",
+    "source": "https://en.wikipedia.org/wiki/Beta_Cassiopeiae (read 2026-12-02)",
+    "radius_suns": 3.79,
+    "radius_err_suns": 0.1,
+    "physical_source": "https://arxiv.org/abs/1105.0740 (read 2026-12-02)"
   },
   {
     "hip": 62956,

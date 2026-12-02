@@ -13,6 +13,12 @@ tagged, and their dates are the day the last change in each landed.
 
 ### Added
 
+- **Antares measured; Alderamin and Caph drawn flattened; Gravity-2 drawn.** Antares's card and disc take a measured width,
+  682 +/- 116 solar radii and 3 660 K, from its VLTI/AMBER angular diameter (Ohnaka et al. 2013) and the Hipparcos parallax.
+  Alderamin and Caph join the famous stars as fast spinners drawn as flattened, gravity-darkened discs, from the CHARA
+  imaging papers (Zhao et al. 2009, Che et al. 2011). Orienspace's Gravity-2 has a rocket row from the operator's own figures
+  (70 m, 4.2 m core, 5.2 m fairing). Forge internal #51 and #53, and part of #276 (Achernar still waits for an arXiv source).
+
 - **The cosmic web, as DESI saw it.** Out past 150 million light-years on the Local Group's stage, 479 408 galaxies of DESI Data
   Release 1 (CC BY 4.0), a random sample of its bright and luminous red galaxies that is denser near us (up to 43 % within 1.4 billion
   light-years, about 3 % far out), each at the comoving distance of its redshift in the map's one cosmology, out to 12 billion
