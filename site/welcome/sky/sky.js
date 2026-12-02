@@ -41,7 +41,9 @@ function legs(sec, reduced) {
   addEventListener('scroll', moved, { passive: true }); addEventListener('resize', () => { last = ''; paint(); moved(); }); words();
   // the film is asked for at the first scroll; a visitor who only looks at the top pays for the opening alone
   // the film is asked for at the first sign of a visitor going on (a wheel, a touch, a key, a scroll); one who only looks at the top pays for the opening and five small pictures
-  const startAll = () => { all = true; pull(); }; if (scrollY > 0) { moved(); startAll(); return; } for (const ev of ['wheel', 'touchstart', 'keydown', 'scroll']) addEventListener(ev, startAll, { once: true, passive: true });
+  const startAll = () => { if (all) return; all = true; pull(); }; if (scrollY > 2) { moved(); startAll(); return; }
+  // a page fires scroll on its own as it loads: only a scroll that moved it counts
+  for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, startAll, { once: true, passive: true }); const went = () => { if (scrollY > 2) { removeEventListener('scroll', went); startAll(); } }; addEventListener('scroll', went, { passive: true });
   const first = Math.floor(frameOf(LEGS[0], legAt(LEAD).u)) + 1;
   const open = () => Promise.all(Array.from({ length: first + 1 }, (_, i) => get(0, i))).then(() => { if (scrollY > 0 || !pics[0][0]) return; opening = 1; const t0 = performance.now(), go = (t) => { if (!opening) return; at = want = LEAD * ease(t - t0, 4200); want = LEAD; paint(); if (t - t0 < 4200) requestAnimationFrame(go); }; requestAnimationFrame(go); });
   const ready = () => { open(); setTimeout(pullKeys, 400); };
