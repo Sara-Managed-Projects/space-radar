@@ -860,6 +860,75 @@ class FrozenContent(unittest.TestCase):
         self.assertIsNone(frozen_reason(parsers.load("ll2_crew"), {"results": [{"name": "x", "last_flight": "not a date"}]}, self.crew_source(), late))
 
 
+class ListParams(unittest.TestCase):
+    """Forge #112: from 17 Nov to 2 Dec 2026 harvest/lists/horizons-ids.yaml had lost its `params:` block, every
+    Horizons request carried no COMMAND, and every run was refused "parsed to zero items" for 15 days."""
+
+    ROW = dict(id="list-source", url="https://example.test/api", auth="none", refresh="24h",
+               freshness_max="168h", parser="horizons", outputs=["x.json"])
+
+    def test_a_list_row_without_params_is_refused_at_load(self):
+        for params in (None, {}, {"COMMAND": "'{id}'"}):
+            lst = {"ids": ["-170"]}
+            if params is not None:
+                lst["params"] = params
+            with self.subTest(params=params), self.assertRaises(registry.RegistryError):
+                registry._source_of(dict(self.ROW, list=lst), Path("sources.json"))
+
+    def test_a_full_list_row_loads(self):
+        lst = {"ids": ["-170"], "params": {"COMMAND": "'{id}'", "START_TIME": "'{start}'", "STOP_TIME": "'{stop}'"}}
+        self.assertEqual(registry._source_of(dict(self.ROW, list=lst), Path("sources.json")).list, lst)
+
+    def test_the_shipped_deep_space_list_asks_for_vectors_of_each_id(self):
+        src = registry.by_id(registry.load())["horizons-deep-space"]
+        p = src.list["params"]
+        self.assertEqual(p["COMMAND"], "'{id}'")
+        self.assertEqual(p["EPHEM_TYPE"], "VECTORS")
+        self.assertEqual(p["CENTER"], "'500@10'")
+        self.assertEqual(p["STEP_SIZE"], "'1 d'")
+
+
+class LoudRefusal(unittest.TestCase):
+    """Forge #112 / #97: a zero-item parse is refused (the old copy stays) and must reach the run summary as
+    numbers the stack's metric filters alarm on, not only as a string in `errors`."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.store = RecordingStore(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_zero_item_horizons_run_is_counted_as_refused(self):
+        from harvest.lambda_handler import summarise
+        lst = {"params": {"COMMAND": "'{id}'", "START_TIME": "'{start}'", "STOP_TIME": "'{stop}'"},
+               "ids": ["-170", "-144"], "pause_s": 0}
+        src = source(id="horizons-deep-space", parser="horizons", list=lst, refresh="24h", freshness_max="168h")
+        # What Horizons answers a request with no COMMAND: a help text, no $$SOE block.
+        empty = json.dumps({"signature": {"version": "1.2"}, "result": "API usage: COMMAND is required\n"})
+        f = Fetcher(lambda url, h, e, s: response(url, text=empty))
+        now = datetime(2026, 11, 18, tzinfo=timezone.utc)
+        doc = run(self.store, [src], now=now, fetcher=f, sleep=lambda s: None, log=lambda s: None)
+        self.assertEqual(doc["snapshots"]["horizons-deep-space"]["status"], "refused")
+        out = summarise(doc, [src], now)
+        self.assertEqual(out["refused"], ["horizons-deep-space"])
+        self.assertEqual(out["refused_count"], 1)
+        self.assertIn("zero items", out["errors"]["horizons-deep-space"])
+
+    def test_a_copy_older_than_freshness_max_is_stale(self):
+        from harvest.lambda_handler import summarise
+        src = source(id="horizons-deep-space", parser="horizons", refresh="24h", freshness_max="168h")
+        off = source(id="switched-off", parser="horizons", refresh="24h", freshness_max="1h", enabled=False)
+        doc = {"generated_at": "2026-12-02T05:38:04Z", "run": {"duration_ms": 1}, "snapshots": {
+            "horizons-deep-space": {"status": "ok", "fetched_at": "2026-11-17T01:38:04Z"},
+            "switched-off": {"status": "skipped", "fetched_at": "2026-10-01T00:00:00Z"}}}
+        out = summarise(doc, [src, off])
+        self.assertEqual(out["stale"], {"horizons-deep-space": "2026-11-17T01:38:04Z"})
+        self.assertEqual(out["stale_count"], 1)
+        doc["snapshots"]["horizons-deep-space"]["fetched_at"] = "2026-12-01T05:38:04Z"
+        self.assertEqual(summarise(doc, [src, off])["stale_count"], 0)
+
+
 class HorizonsClamp(unittest.TestCase):
     """MEASURED 2026-09-08: MRO's predicted file ended 28 Sep and a 30-day window lost the object."""
 

@@ -117,6 +117,15 @@ def _source_of(row: dict, where: Path) -> Source:
     lst = row.get("list")
     if lst is not None and (not isinstance(lst, dict) or not isinstance(lst.get("ids"), list)):
         raise RegistryError(f"{where}[{sid}]: `list` must be an object with an `ids` list")
+    if lst is not None:
+        # 17 Nov 2026 to 2 Dec 2026: the list file lost its `params:` block in a merge, every request went out
+        # with no COMMAND, and every run was refused "parsed to zero items" (forge #112). Refuse that at load.
+        params = lst.get("params")
+        text = " ".join(str(v) for v in params.values()) if isinstance(params, dict) else ""
+        lacking = [k for k in ("{id}", "{start}", "{stop}") if k not in text]
+        if lacking:
+            raise RegistryError(f"{where}[{sid}]: `list.params` must carry {', '.join(lacking)} "
+                                f"(one request per id over the window)")
     return Source(
         id=sid,
         url=str(row["url"]),

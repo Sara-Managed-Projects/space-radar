@@ -68,6 +68,10 @@
 # craft vanished (internal #397). Now it is 120 days either side of the run, and sampled.js answers NOTHING outside the
 # table (the card says the map has no path for that date). The span moves with the daily run.
 #
+# 2026-12-02 (forge #112, #97): the `params:` block below went missing in the 17 Nov merge train, so every
+# request carried no COMMAND and every run since was refused "parsed to zero items" (the live copy froze at
+# 17 Nov 01:38Z). harvest/registry.py now refuses a list row without `{id}`, `{start}` and `{stop}` in its params.
+#
 # STEP, measured 2026-11-16: Horizons' own hourly vectors for 2026-07-18..2027-03-16 against a cubic Hermite through
 # every 24th and every 6th row of them (the app's propagate/sampled.js), worst error over the 241 days:
 #   daily is enough (0.0 to 2 km): JWST 1.8, Voyager 1 and 2, New Horizons, Pioneer 10 and 11, Lucy, Gaia, Spitzer,
@@ -78,6 +82,19 @@
 #   km at most, on a map where the craft is a dot millions of km from anything. Everything else is under 100 km.
 # The craft round another world keep six hours and a window of 45 days either side: propagate/orbiter.js carries them
 # between the states by the world's pull, and data/parsers.js refuses a coarser step.
+params:
+  format: json
+  EPHEM_TYPE: VECTORS
+  CENTER: "'500@10'"        # heliocentric, the frame the deep-space layer draws in
+  STEP_SIZE: "'1 d'"        # daily (see STEP above); a row's own `step:` replaces it
+  VEC_TABLE: "'2'"          # position and velocity, which cubic Hermite needs
+  TIME_TYPE: "'UT'"
+  OUT_UNITS: "'KM-S'"
+  CSV_FORMAT: "'YES'"
+  COMMAND: "'{id}'"
+  START_TIME: "'{start}'"
+  STOP_TIME: "'{stop}'"
+
 window: {before: 120d, after: 120d}
 pause_s: 0.5
 
