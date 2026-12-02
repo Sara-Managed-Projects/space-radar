@@ -79,5 +79,14 @@
  "902c91d94e": "Rechtliches",
  "9e0cba87ad": "Cookie-Einstellungen",
  "081ef17923": "Die Karte braucht kein Konto. Analyse nur, wenn du Ja sagst; nie Werbung. MIT-Lizenz, <1>Quellcode auf GitHub</1>.",
- "65de2e2a3b": "Partiell"
+ "65de2e2a3b": "Partiell",
+ "f2d25f9648": "Amazon-Kuiper-Satelliten",
+ "6b47f97577": "Iridium-Satelliten",
+ "01c06a7012": "Globalstar-Satelliten",
+ "b453ff19fd": "Qianfan-Satelliten",
+ "dbec44f975": "GPS-Satelliten",
+ "3f8ec95d6e": "Galileo-Satelliten",
+ "f7ac954e66": "GLONASS-Satelliten",
+ "879d97ed5e": "BeiDou-Satelliten",
+ "686d7a1f83": "OneWeb-Satelliten"
 }

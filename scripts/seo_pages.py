@@ -13,6 +13,7 @@
     /sky-photo/index.html                                   name the stars in your own photo (scripts/seo_skyphoto.py)
     /support/index.html                                     where money for the project goes (only once registry/support.yaml names the fund)
     /o/<system>.html                                        the 40 star systems (scripts/seo_systems.py)
+    /o/<family>-satellites.html                             OneWeb, Kuiper, GPS ... (scripts/seo_families.py, internal #110)
 
 THE RULE OF EVERY PAGE HERE. The static HTML already answers: the question is the H1 (or the first
 sentence), the answer is a sentence, and a number that depends on the moment is either a DATED number
@@ -62,6 +63,7 @@ import seo_reach  # noqa: E402
 # b200-f9-reach: end
 import seo_ops  # noqa: E402  (research train "ops": /state-of-space/ and /close-calls/, forge #558 #561)
 import seo_skyphoto  # noqa: E402  (/sky-photo/, name the stars in your photo: forge #572)
+import seo_families  # noqa: E402  (the big satellite families, /o/<family>-satellites.html: internal #110)
 from seo_common import (ACCOUNTS, ACCURACY_FORM, CLASSROOM_FORM, GITHUB, ON_GITHUB, ROOT, Ctx, Page, esc, footer_nav,  # noqa: E402
                         make_ctx, place_picker, render, url_of, webpage)
 from seo_share import Spec  # noqa: E402
@@ -314,6 +316,10 @@ def satellites_page(host: str, counts: dict, slugs: set) -> Page:
         + link("james-webb-space-telescope", "James Webb Space Telescope")
         + '<li><a href="../starlink/index.html">Starlink train tonight</a></li>'
         '<li><a href="../iss/index.html">Where is the ISS right now?</a></li></ul>\n'
+        # internal #110: the other big families, each a page of its own (scripts/seo_families.py)
+        "<h2>The big satellite families</h2>\n"
+        '<ul class="tagcloud">' + "".join(f'<li><a href="../o/{esc(f["slug"])}.html">{esc(f["name"])} satellites</a></li>' for f in seo_families.families())
+        + "</ul>\n"
         "<h2>What the map shows, and how</h2>\n"
         "<p>Each satellite's orbital elements are published by CelesTrak, and the page of the map works out where the satellite is at the instant on its clock "
         "(a model called SGP4), so the clock can be moved to the past or the future and the satellites move with it. Satellites are drawn larger than life: "
@@ -1535,6 +1541,7 @@ def build_pages(host: str, objects: list[dict], today: str, snapshot_index: dict
     pages += support_page(host)
     sysl = seo_systems.pages(host, by_slug, today)
     pages += sysl
+    pages += seo_families.pages(host)
     pages += seo_read.pages(host)
     # b200-f1-find: begin
     pages += seo_countries.pages(host)

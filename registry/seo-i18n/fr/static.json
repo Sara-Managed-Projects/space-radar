@@ -1558,6 +1558,7 @@
  "bda23450e8": "Les sources : CelesTrak ({n1} flux), The Space Devs ({n2} flux), NASA JPL ({n3} flux), NASA Exoplanet Archive ({n4} flux), NASA Deep Space Network ({n5} flux), NOAA SWPC ({n6} flux), NASA EONET ({n7} flux), NASA DONKI ({n8} flux), NASA SDO ({n9} flux), NASA GIBS ({n10} flux), NOAA nowCOAST ({n11} flux), PacIOOS ({n12} flux), NOAA CoastWatch ({n13} flux), GDACS ({n14} flux), Wikidata ({n15} flux), GCAT ({n16} flux).",
  "bd3bd25dfd": "<1>gcat-launches</1><2/><3>Lancements: GCAT (CC BY {n1}), J. McDowell, planet4589.org/space/gcat</3><4/><5>Source : GCAT</5>",
  "3c2eb0aab5": "CC BY {n1}: libre d’utilisation avec une citation (McDowell, Jonathan C., {n2}. General Catalog of Artificial Space Objects, Release 1.8.9, https://planet4589.org/space/gcat)",
+ "1da29ee382": "<1>jpl-cad-decade</1><2/><3>Passages rapprochés : NASA/JPL CNEOS</3><4/><5>Source : NASA JPL</5>",
  "d791801d7b": "Tous les lancements orbitaux depuis {n1} : l’archive",
  "8ed075a06b": "Les {n1} tentatives de lancement orbital depuis Spoutnik {n2}, année par année : fusée, site de lancement, charge utile et résultat, d’après GCAT. Rejoue-les sur un globe 3D.",
  "d005aeef90": "Archive des lancements",
@@ -1627,7 +1628,6 @@
  "5cdd2d75fb": "Une taille dite estimée est tirée de l’éclat, pour une roche aussi claire qu’un astéroïde pierreux ou aussi sombre qu’un astéroïde carboné.",
  "69537ac3e3": "D’où viennent les chiffres",
  "74b6f4fcb2": "Les orbites, les tailles et les classes viennent de la base de données des petits corps du NASA/JPL, les passages des données de rapprochement du NASA/JPL CNEOS, lues le {d1}. Les deux sont publiques. La carte lit chaque semaine une copie enregistrée des passages.",
- "1da29ee382": "<1>jpl-cad-decade</1><2/><3>Passages rapprochés : NASA/JPL CNEOS</3><4/><5>Source : NASA JPL</5>",
  "0ade1cbebb": "Nommer les étoiles de ta photo du ciel nocturne",
  "38383c27a7": "Choisis une photo du ciel nocturne : ses constellations, étoiles brillantes et planètes y sont nommées. Gratuit, dans le navigateur ; la photo reste chez toi.",
  "d7188600fa": "Nommer les étoiles de ta photo",
@@ -1776,5 +1776,8 @@
  "235fb5afa9": "<1>Le ciel aujourd’hui</1> est calculé lui aussi : quelle part de la Lune est éclairée, et lesquelles des cinq planètes brillantes sont à plus de {n1}° du Soleil, dans le ciel du matin ou du soir.",
  "c730b33f7b": "<1>Mesuré ou calculé ?</1> L’événement est un fait mesuré et daté, tiré de la page de sa mission. Le Soleil, la Lune et les planètes sont calculés à partir de leurs orbites (Astronomy Engine), ici et dans ton navigateur ; rien n’est téléchargé ailleurs.",
  "cf2b45d6b5": "Plus pour ce soir",
- "7917aa7e60": "La phrase du haut a été calculée pour le {d1} (UTC). Elle est reconstruite à chaque déploiement ; les fiches sont recalculées quand tu ouvres la page."
+ "7917aa7e60": "La phrase du haut a été calculée pour le {d1} (UTC). Elle est reconstruite à chaque déploiement ; les fiches sont recalculées quand tu ouvres la page.",
+ "9c43a6f95c": "Starlink V2 Mini",
+ "d6864d31a7": "Modèle 3D : construit par Space Radar d’après les dimensions publiées par SpaceX ; disposition relevée sur des images de SpaceX et une image de HEO Robotics",
+ "07ea9f7942": "Les grandes familles de satellites"
 }

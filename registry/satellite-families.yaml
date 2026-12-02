@@ -1,0 +1,134 @@
+# THE BIG SATELLITE FAMILIES WITH A PAGE OF THEIR OWN: /o/<slug>.html (scripts/seo_families.py, forge internal #110).
+#
+# A page states two kinds of thing, and says which is which:
+#   counted  how many of the family the saved catalogues hold, their typical height and tilt, and the launch day of the
+#            longest-serving working one. Never typed here: scripts/seo_counts.py --write counts them from the harvester's
+#            saved copies by the map's own rules (scripts/seo_family_counts.mjs) into registry/seo-facts.yaml `family_counts`.
+#   said     what the operator or its agency says about the family: who runs it, what for, how many it plans, when it began.
+#            Each `facts` row is one sentence of the page with the page it was read on (`words`, an https `url`, `read`).
+#            A fact nobody official states is not here, and the page is shorter for it (Qianfan, BeiDou and Globalstar,
+#            whose official pages could not be read or give no numbers: the pull request says which).
+#
+# `map` is the address the page's button opens: a constellation of site/js/data/clouds.js (`constellation=<id>`, Find's
+# own link, ui/find.js) or an operator of site/js/data/owners.js (`operator=<id>`). `id` is the family's key in
+# family_counts. `kind` picks the page's eyebrow: internet, navigation or phone.
+#
+# NOT HERE: Starlink (its own page, /starlink/) and Guowang (China SatNet): the map has no rule for its satellites (the
+# catalogue names them HULIANWANG, mixed with test craft named HULIANWANG JISHU SHIYAN), so a page could neither count
+# them honestly nor light them on the map.
+version: 1
+families:
+  - id: oneweb
+    slug: oneweb-satellites
+    name: OneWeb
+    kind: internet
+    map: constellation=oneweb
+    facts:
+      - text: "OneWeb was designed as a constellation of 648 satellites in low Earth orbit, to bring connectivity to governments, businesses and communities."
+        sources:
+          - {words: "Eutelsat, press release of 26 July 2022 on combining with OneWeb", url: "https://www.mynewsdesk.com/eutelsat/pressreleases/eutelsat-and-oneweb-to-combine-a-leap-forward-in-satellite-connectivity-3195697", read: 2026-12-02}
+      - text: "In July 2022 Eutelsat announced that it would combine with OneWeb."
+        sources:
+          - {words: "Eutelsat, press release of 26 July 2022 on combining with OneWeb", url: "https://www.mynewsdesk.com/eutelsat/pressreleases/eutelsat-and-oneweb-to-combine-a-leap-forward-in-satellite-connectivity-3195697", read: 2026-12-02}
+
+  - id: kuiper
+    slug: amazon-kuiper-satellites
+    name: Amazon Kuiper
+    kind: internet
+    map: constellation=kuiper
+    facts:
+      - text: "Amazon's network of satellites in low Earth orbit, called Project Kuiper until Amazon renamed it Amazon Leo, is built to bring fast, reliable internet to customers and communities."
+        sources:
+          - {words: "Amazon, Amazon Leo (formerly Project Kuiper)", url: "https://www.aboutamazon.com/what-we-do/devices-services/project-kuiper", read: 2026-12-02}
+      - text: "Amazon says its satellites will orbit between 590 and 630 km up, and that the first design of the constellation has more than 3 000 satellites."
+        sources:
+          - {words: "Amazon, What is Amazon Leo", url: "https://www.aboutamazon.com/news/innovation-at-amazon/what-is-amazon-project-kuiper", read: 2026-12-02}
+      - text: "Its first full mission, KA-01, was launched on 28 April 2025, when Amazon began deploying the constellation in earnest."
+        sources:
+          - {words: "Amazon, launch progress updates", url: "https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates", read: 2026-12-02}
+
+  - id: iridium
+    slug: iridium-satellites
+    name: Iridium
+    kind: phone
+    map: constellation=iridium
+    facts:
+      - text: "Iridium's network carries voice and data through 66 working satellites, with spares in orbit and on the ground."
+        sources:
+          - {words: "Iridium Communications, annual report on Form 10-K for 2018 (SEC)", url: "https://www.sec.gov/Archives/edgar/data/1418819/000141881919000005/irdm_12312018x10k.htm", read: 2026-12-02}
+      - text: "The 66 fly about 778 km up, in six orbital planes of eleven satellites each."
+        sources:
+          - {words: "Iridium Communications, annual report on Form 10-K for 2018 (SEC)", url: "https://www.sec.gov/Archives/edgar/data/1418819/000141881919000005/irdm_12312018x10k.htm", read: 2026-12-02}
+      - text: "In February 2019 the last of the first-generation satellites was replaced by the new generation, Iridium NEXT."
+        sources:
+          - {words: "Iridium Communications, annual report on Form 10-K for 2018 (SEC)", url: "https://www.sec.gov/Archives/edgar/data/1418819/000141881919000005/irdm_12312018x10k.htm", read: 2026-12-02}
+
+  - id: globalstar
+    slug: globalstar-satellites
+    name: Globalstar
+    kind: phone
+    map: operator=globalstar
+    facts:
+      - text: "Globalstar sells commercial satellite services, carried by a constellation of satellites in low Earth orbit."
+        sources:
+          - {words: "Globalstar, Our technology", url: "https://www.globalstar.com/en-us/about/our-technology", read: 2026-12-02}
+
+  - id: qianfan
+    slug: qianfan-satellites
+    name: Qianfan
+    kind: internet
+    map: constellation=qianfan
+    facts: []
+
+  - id: gps
+    slug: gps-satellites
+    name: GPS
+    kind: navigation
+    map: constellation=gps
+    facts:
+      - text: "GPS is operated and maintained by the U.S. Space Force."
+        sources:
+          - {words: "GPS.gov, Space Segment (official U.S. government information about GPS)", url: "https://archive.gps.gov/systems/gps/space/", read: 2026-12-02}
+      - text: "Its satellites fly about 20 200 km up, in six equally spaced orbital planes of four slots each: 24 slots, so that at least four satellites can be seen from almost anywhere on Earth."
+        sources:
+          - {words: "GPS.gov, Space Segment (official U.S. government information about GPS)", url: "https://archive.gps.gov/systems/gps/space/", read: 2026-12-02}
+
+  - id: galileo
+    slug: galileo-satellites
+    name: Galileo
+    kind: navigation
+    map: constellation=galileo
+    facts:
+      - text: "Galileo is Europe's own global navigation satellite system, managed and funded by the European Commission."
+        sources:
+          - {words: "ESA, What is Galileo?", url: "https://www.esa.int/Applications/Satellite_navigation/Galileo/What_is_Galileo", read: 2026-12-02}
+      - text: "Its first experimental satellite, GIOVE-A, was launched in 2005, and the first working satellites in 2011."
+        sources:
+          - {words: "ESA, What is Galileo?", url: "https://www.esa.int/Applications/Satellite_navigation/Galileo/What_is_Galileo", read: 2026-12-02}
+      - text: "The design is 24 satellites in three orbital planes, 23 222 km up and tilted 56° to the equator."
+        sources:
+          - {words: "ESA, What is Galileo?", url: "https://www.esa.int/Applications/Satellite_navigation/Galileo/What_is_Galileo", read: 2026-12-02}
+          - {words: "European GNSS Service Centre, Galileo system", url: "https://www.gsc-europa.eu/galileo/system", read: 2026-12-02}
+
+  - id: glonass
+    slug: glonass-satellites
+    name: GLONASS
+    kind: navigation
+    map: constellation=glonass
+    facts:
+      - text: "GLONASS is the Russian satellite navigation system; its flight tests began in October 1982 with the launch of Kosmos-1413."
+        sources:
+          - {words: "Information and Analysis Center for Positioning, Navigation and Timing (Roscosmos), About GLONASS", url: "https://glonass-iac.ru/en/about_glonass/", read: 2026-12-02}
+      - text: "The design is 24 satellites in three orbital planes, 19 100 km up and tilted 64.8° to the equator."
+        sources:
+          - {words: "Information and Analysis Center for Positioning, Navigation and Timing (Roscosmos), About GLONASS", url: "https://glonass-iac.ru/en/about_glonass/", read: 2026-12-02}
+
+  - id: beidou
+    slug: beidou-satellites
+    name: BeiDou
+    kind: navigation
+    map: constellation=beidou
+    facts:
+      - text: "BeiDou is China's navigation satellite system, the subject of a white paper the State Council Information Office published on 4 November 2022."
+        sources:
+          - {words: "The State Council of the People's Republic of China, white paper: China's BeiDou Navigation Satellite System in the New Era", url: "https://english.www.gov.cn/archive/whitepaper/202211/04/content_WS63647de9c6d0a757729e249d.html", read: 2026-12-02}

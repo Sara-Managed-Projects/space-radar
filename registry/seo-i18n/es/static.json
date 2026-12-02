@@ -1558,6 +1558,7 @@
  "bda23450e8": "Las fuentes: CelesTrak ({n1} fuentes de datos), The Space Devs ({n2} fuentes de datos), NASA JPL ({n3} fuentes de datos), NASA Exoplanet Archive ({n4} fuente de datos), NASA Deep Space Network ({n5} fuente de datos), NOAA SWPC ({n6} fuentes de datos), NASA EONET ({n7} fuentes de datos), NASA DONKI ({n8} fuente de datos), NASA SDO ({n9} fuente de datos), NASA GIBS ({n10} fuente de datos), NOAA nowCOAST ({n11} fuente de datos), PacIOOS ({n12} fuente de datos), NOAA CoastWatch ({n13} fuentes de datos), GDACS ({n14} fuente de datos), Wikidata ({n15} fuente de datos), GCAT ({n16} fuente de datos).",
  "bd3bd25dfd": "<1>gcat-launches</1><2/><3>Lanzamientos: GCAT (CC BY {n1}), J. McDowell, planet4589.org/space/gcat</3><4/><5>Fuente: GCAT</5>",
  "3c2eb0aab5": "CC BY {n1}: uso libre con una cita (McDowell, Jonathan C., {n2}. General Catalog of Artificial Space Objects, Release 1.8.9, https://planet4589.org/space/gcat)",
+ "1da29ee382": "<1>jpl-cad-decade</1><2/><3>Acercamientos: NASA/JPL CNEOS</3><4/><5>Fuente: NASA JPL</5>",
  "d791801d7b": "Todos los lanzamientos orbitales desde {n1}: el archivo",
  "8ed075a06b": "Los {n1} intentos de lanzamiento orbital desde el Sputnik {n2}, año por año: cohete, sitio de lanzamiento, carga y resultado, según GCAT. Repítelos en un globo 3D.",
  "d005aeef90": "Archivo de lanzamientos",
@@ -1627,7 +1628,6 @@
  "5cdd2d75fb": "Un tamaño marcado como estimado se calcula a partir del brillo, para una roca tan clara como un asteroide rocoso o tan oscura como uno rico en carbono.",
  "69537ac3e3": "De dónde salen los números",
  "74b6f4fcb2": "Las órbitas, los tamaños y las clases son de la base de datos de cuerpos menores del NASA/JPL; los pasos, de los datos de acercamientos del NASA/JPL CNEOS, leídos el {d1}. Ambos son públicos. El mapa lee una copia guardada de los pasos cada semana.",
- "1da29ee382": "<1>jpl-cad-decade</1><2/><3>Acercamientos: NASA/JPL CNEOS</3><4/><5>Fuente: NASA JPL</5>",
  "0ade1cbebb": "Nombra las estrellas de tu foto del cielo nocturno",
  "38383c27a7": "Elige una foto del cielo nocturno y verás sus constelaciones, estrellas brillantes y planetas con nombre. Gratis, en el navegador; la foto se queda contigo.",
  "d7188600fa": "Nombra las estrellas de tu foto",
@@ -1776,5 +1776,8 @@
  "235fb5afa9": "<1>El cielo hoy</1> también se calcula: cuánto de la Luna está iluminado, y cuáles de los cinco planetas brillantes están a más de {n1}° del Sol, en el cielo de la mañana o de la tarde.",
  "c730b33f7b": "<1>¿Medido o calculado?</1> El suceso es un registro medido y con fecha, de la página de su misión. El Sol, la Luna y los planetas se calculan a partir de sus órbitas (Astronomy Engine), aquí y en tu navegador; no se descarga nada de nadie más.",
  "cf2b45d6b5": "Más para esta noche",
- "7917aa7e60": "La frase de arriba se calculó para el {d1} (UTC). Se reconstruye en cada despliegue; las tarjetas se vuelven a calcular cuando abres la página."
+ "7917aa7e60": "La frase de arriba se calculó para el {d1} (UTC). Se reconstruye en cada despliegue; las tarjetas se vuelven a calcular cuando abres la página.",
+ "9c43a6f95c": "Starlink V2 Mini",
+ "d6864d31a7": "Modelo 3D: construido por Space Radar a partir de las dimensiones publicadas por SpaceX; disposición tomada de imágenes de SpaceX y de una imagen de HEO Robotics",
+ "07ea9f7942": "Las grandes familias de satélites"
 }

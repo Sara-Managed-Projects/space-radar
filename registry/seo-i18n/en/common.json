@@ -79,5 +79,14 @@
  "902c91d94e": "Legal",
  "9e0cba87ad": "Cookie settings",
  "081ef17923": "The map needs no account. Analytics only if you say yes; no advertising, ever. MIT licence, <1>source on GitHub</1>.",
- "65de2e2a3b": "Partial"
+ "65de2e2a3b": "Partial",
+ "f2d25f9648": "Amazon Kuiper satellites",
+ "6b47f97577": "Iridium satellites",
+ "01c06a7012": "Globalstar satellites",
+ "b453ff19fd": "Qianfan satellites",
+ "dbec44f975": "GPS satellites",
+ "3f8ec95d6e": "Galileo satellites",
+ "f7ac954e66": "GLONASS satellites",
+ "879d97ed5e": "BeiDou satellites",
+ "686d7a1f83": "OneWeb satellites"
 }
