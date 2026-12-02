@@ -332,6 +332,12 @@ const DEFERRED = {
 {
   const lite = new Set([...graph(join(JS, 'embedlite.js'))].map(rel));
   for (const path of ['js/scene/systems.js', 'js/data/systems-index.js', 'js/data/systems-table.js']) check(!lite.has(path), `${path} is in the light embed's graph: an embed of the Moon would fetch the star systems`);
+  // 2026-12-02 (internal #112): the four deep-space craft's rows load with their layer, which the light embed never
+  // loads. A static import of them would put the embed over embed_first_visit_bytes (registry/budgets.yaml).
+  check(!lite.has('js/data/deepcraft.later.js'), "js/data/deepcraft.later.js is in the light embed's graph: TGO, Chandrayaan-2, Danuri and MMX load with the deep-space layer");
+  check(!boot.has('js/data/deepcraft.later.js'), 'js/data/deepcraft.later.js is in the boot graph: it loads with the deep-space layer (data/layers.js prepare)');
+  check(/prepare:\s*\(\)\s*=>\s*import\('\.\/deepcraft\.later\.js'\)/.test(readFileSync(join(JS, 'data/layers.js'), 'utf8')), 'data/layers.js loads data/deepcraft.later.js with import() in the deep-space layer\'s prepare');
+  check(!/deepcraft\.later/.test(readFileSync(join(JS, 'embedlite.js'), 'utf8')), 'js/embedlite.js never asks for data/deepcraft.later.js');
 }
 for (const [path, why] of Object.entries(DEFERRED)) {
   check(!boot.has(path), `${path} is in the boot graph again (a static import reaches it from main.js). ${why}`);

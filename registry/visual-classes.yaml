@@ -155,7 +155,7 @@ domains:
     arrays: {ASTEROIDS: jpl-sbdb-neo, FAR_BODIES: jpl-sbdb-neo, NAMED_COMETS: horizons-deep-space}
   - id: probes
     from: "site/js/data/sample.js, the deep-space craft (sampleDeepSpace())"
-    arrays: {ANCHORED_CRAFT: horizons-deep-space, PLANET_ORBITERS: horizons-deep-space, CRUISING_CRAFT: horizons-deep-space, LOST_ORBITERS: horizons-deep-space, PAST_CRAFT: horizons-deep-space, ELLIPTIC_CRAFT: horizons-deep-space, OSCULATING_CRAFT: horizons-deep-space}
+    arrays: {ANCHORED_CRAFT: horizons-deep-space, PLANET_ORBITERS: horizons-deep-space, CRUISING_CRAFT: horizons-deep-space, LOST_ORBITERS: horizons-deep-space, PAST_CRAFT: horizons-deep-space, ELLIPTIC_CRAFT: horizons-deep-space, OSCULATING_CRAFT: horizons-deep-space, PLANET_ORBITERS_LATER: horizons-deep-space, OSCULATING_CRAFT_LATER: horizons-deep-space}
   - id: reentries
     from: "site/js/data/sample.js REENTRIES (sampleReentries())"
     arrays: {REENTRIES: space-track-tip}

@@ -587,6 +587,7 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
 // circle, propagate/orbiter.js) and are generic on the same terms.
 {
   const { sampleDeepSpace } = await import(join(ROOT, 'site/js/data/sample.js'));
+  await import(join(ROOT, 'site/js/data/deepcraft.later.js')); // the four rows that load with the layer (2026-12-02)
   const rows = sampleDeepSpace();
   // 2026-12-02 (internal #112): TGO, Chandrayaan-2, Danuri and MMX made it 44.
   check(rows.length === 44, `the deep-space layer holds forty-four records (found ${rows.length})`);

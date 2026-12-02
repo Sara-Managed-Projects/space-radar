@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const JS = join(ROOT, 'site/js');
 const { sampleDeepSpace } = await import(join(JS, 'data/sample.js'));
+// TGO, Chandrayaan-2, Danuri and MMX load with their layer (data/layers.js `prepare`), as the app does it.
+await import(join(JS, 'data/deepcraft.later.js'));
 const { parseHorizonsVectors } = await import(join(JS, 'data/parsers.js'));
 const { propagate } = await import(join(JS, 'propagate/index.js'));
 const { LAYERS } = await import(join(JS, 'data/layers.js'));
@@ -71,6 +73,15 @@ check(JSON.stringify(ended.map((r) => r.id)) === JSON.stringify(['deep-cassini',
 // 2026-12-02 (internal #112): TGO, Chandrayaan-2, Danuri and MMX made it 34.
 check(records.length === 34, `the deep-space layer holds thirty-four craft that are somewhere today (found ${records.length})`);
 check(byId.size === records.length, 'record ids are unique');
+// The four rows of data/deepcraft.later.js (2026-12-02): the layer imports that module before it builds its records,
+// and its item budget keeps every record (at 40 it cut the last four).
+{
+  const layer = LAYERS.find((l) => l.id === 'deep-space');
+  check(layer && typeof layer.prepare === 'function', 'the deep-space layer has a prepare() that loads data/deepcraft.later.js');
+  check(layer && layer.budget && layer.budget.maxItems >= everyRecord.length, `the deep-space layer's maxItems (${layer && layer.budget && layer.budget.maxItems}) keeps all ${everyRecord.length} records`);
+  for (const id of ['deep-tgo', 'deep-chandrayaan-2', 'deep-danuri', 'deep-mmx']) check(byId.has(id), `${id} is a record once data/deepcraft.later.js is imported`);
+  check(!/deep-tgo|deep-mmx|ShadowCam/.test(readFileSync(join(JS, 'data/sample.js'), 'utf8').replace(/\/\/.*$/gm, '')), 'the four rows are not in data/sample.js, which the light embed fetches');
+}
 
 // Every id the harvester fetches has a record under the app id the list names, with the same name.
 for (const r of rows) {
