@@ -126,7 +126,7 @@ SHEETS = [
 
 # Answer room on paper: ruled lines 7.5 mm apart, LINES_WORK for a question that asks for working, LINES_SHORT for the rest. The counts are
 # chosen so the longest sheet fits US Letter with a margin (the runner measures each sheet in print against the page).
-LINES_SHORT, LINES_WORK = 3, 4
+LINES_SHORT, LINES_WORK = 2, 3
 WORK = ("work out", "check both", "use the rule", "how far", "how long", "how wide", "how many")
 
 

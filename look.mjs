@@ -21,7 +21,7 @@ for (const fmt of ['A4', 'Letter']) for (const pre of ['', 'he/']) {
   await g.pdf({ path: `out/pdf-all-${n}-${fmt}.pdf`, format: fmt }); want(count(`out/pdf-all-${n}-${fmt}.pdf`) === 5, `all ${n} ${fmt}: ${count(`out/pdf-all-${n}-${fmt}.pdf`)} pages`);
   await g.emulateMedia({ media: 'print' }); await g.setViewportSize({ width: fmt === 'A4' ? 748 : 768, height: 1000 }); await g.waitForTimeout(300);
   for (const id of ids) { const mm = await g.evaluate((i) => document.getElementById(i).getBoundingClientRect().height * 25.4 / 96, id), room = (fmt === 'A4' ? 297 : 279.4) - 24 - 8; want(mm <= room, `${n} ${fmt} ${id} height ${mm.toFixed(1)} mm of ${room.toFixed(1)}`); }
-  await g.emulateMedia({ media: 'screen' });
+  await g.emulateMedia({ media: 'screen' }); await g.setViewportSize({ width: 1280, height: 720 });
   if (!pre) for (const id of ids) { await g.evaluate((i) => document.querySelectorAll('.sheet').forEach((e) => { e.style.display = e.id === i ? '' : 'none'; e.style.breakAfter = 'auto'; }), id); const f = `out/pdf-${id}-${fmt}.pdf`; await g.pdf({ path: f, format: fmt }); want(count(f) === 1, `${id} ${fmt}: ${count(f)} page`); }
 }
 await b.close(); process.exit(bad ? 1 : 0);
