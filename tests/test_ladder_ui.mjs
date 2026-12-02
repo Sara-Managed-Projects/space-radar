@@ -25,7 +25,8 @@ for (const l of LAYERS) if (typeof l.sample === 'function' && (l.id === 'exotics
 
 // Nine since 0076 W1-b: the edge rung (spec 0075 task 65), a place rather than a record.
 // Ten since b200-c1-culture (forge #148): the heliosphere, a place between Neptune and Proxima.
-check(LADDER_RUNGS.length === 10, `ten rungs (${LADDER_RUNGS.length})`);
+// Eleven since forge internal #21 (round 4 of the DESI DR1 look): the cosmic web, a place between M87 and the horizon.
+check(LADDER_RUNGS.length === 11, `eleven rungs (${LADDER_RUNGS.length})`);
 let prev = 0;
 for (const rung of LADDER_RUNGS) {
   // b200-c1-culture-helio: begin -- the heliosphere's distance is where Voyager 1 crossed the heliopause
@@ -42,6 +43,20 @@ for (const rung of LADDER_RUNGS) {
     continue;
   }
   // b200-c1-culture-helio: end
+  // forge internal #21: the cosmic web's distance is DESI DR1's farthest galaxies drawn (the red ones to z 1.1), and the flight
+  // stands outside the survey's northern wedge, a few billion light-years out (ui/webrung.js, scene/deep/desi.js arrivalPose).
+  if (rung.target.place === 'cosmic-web') {
+    const { comovingLy } = await import(join(JS, 'data/cosmology.js'));
+    const { webPose } = await import(join(JS, 'ui/webrung.js'));
+    const man = JSON.parse(readFileSync(join(ROOT, 'site/data/deep/desi.json'), 'utf8'));
+    const km = comovingLy(man.samples.lrg.z[1]) * 9460730472580.8;
+    check(km > prev, `the cosmic web is farther than the rung before it (${km} km)`);
+    check(rung.distance === `out to ${Math.round(comovingLy(man.samples.lrg.z[1]) / 1e9)} billion light-years`, `its distance is DESI's farthest galaxies drawn (${rung.distance})`);
+    const p = webPose(16 / 9, 45);
+    check(p.distanceKm > 2.5e9 * 9460730472580.8 && p.distanceKm < 5.5e9 * 9460730472580.8, 'a wide screen arrives 2.5 to 5.5 billion light-years from the survey');
+    prev = km;
+    continue;
+  }
   if (rung.target.place) {
     const { horizonLy } = await import(join(JS, 'data/cosmology.js'));
     check(rung.target.place === 'horizon' && rung === LADDER_RUNGS[LADDER_RUNGS.length - 1], `the place rung is the horizon, and the last (${rung.id})`);
@@ -73,4 +88,4 @@ check(trip.stops[trip.stops.length - 1].card.body.includes('109 389') && trip.st
 check(trip.blurb.includes('back to Earth'), 'the blurb says leaving returns to Earth');
 
 if (problems.length) { console.error('ladder ui FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
-console.log('ladder ui ok: ten rungs, each farther than the last, each a real record, the heliosphere or the horizon; the edge trip has eight resolvable stops on the stellar rung');
+console.log('ladder ui ok: eleven rungs, each farther than the last, each a real record, the heliosphere, the cosmic web or the horizon; the edge trip has eight resolvable stops on the stellar rung');
