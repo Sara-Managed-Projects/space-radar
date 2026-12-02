@@ -1202,12 +1202,17 @@ export const LAYERS = [
     source: 'horizons-deep-space',
     parse: 'horizons-vectors',
     sample: sampleDeepSpace,
+    // Four craft (TGO, Chandrayaan-2, Danuri, MMX; internal #112) are rows of data/deepcraft.later.js, which adds
+    // them to sampleDeepSpace() when imported: here, before the layer builds its records, and never in the light
+    // embed, which does not load this layer (registry/budgets.yaml embed_first_visit_bytes).
+    prepare: () => import('./deepcraft.later.js'),
     propagator: 'kepler', // records also carry `sampled`; the propagator is per record
     frame: 'sun-inertial',
     moments: { wonder: true, now: false, next: false },
     defaultOn: false,
     select: all,
-    budget: { maxItems: 40 },
+    // 44 records since 2026-12-02 (internal #112); at 40 the last four of sampleDeepSpace() were cut.
+    budget: { maxItems: 48 },
     colour: C.probe,
     glyph: 'probe',
     nearKm: 1000000,
@@ -1513,6 +1518,8 @@ export async function loadLayerDetailed(layer, nowMs) {
   let result = null;
 
   try {
+    // A layer whose rows come partly from a module of their own loads it first (deep-space: data/deepcraft.later.js).
+    if (typeof layer.prepare === 'function') await layer.prepare();
     // `bundled` is the registry's reserved literal for records that live in this repository; it is
     // not a source to fetch, so it is not an id here and the bundledText path below is what runs.
     const ids = (Array.isArray(layer.sources) ? layer.sources : layer.source ? [layer.source] : []).filter((id) => id !== 'bundled');

@@ -57,6 +57,11 @@ export const WIKI_TITLES = {
   'deep-hope': 'Emirates_Mars_Mission',
   'deep-juno': 'Juno_(spacecraft)',
   'deep-lro': 'Lunar_Reconnaissance_Orbiter',
+  // 2026-12-02 (internal #112): each checked against the REST summary that day (type "standard", the craft).
+  'deep-tgo': 'Trace_Gas_Orbiter',
+  'deep-chandrayaan-2': 'Chandrayaan-2',
+  'deep-danuri': 'Danuri',
+  'deep-mmx': 'Martian_Moons_eXploration',
   'deep-voyager-1': 'Voyager_1',
   'deep-voyager-2': 'Voyager_2',
   'deep-new-horizons': 'New_Horizons',
