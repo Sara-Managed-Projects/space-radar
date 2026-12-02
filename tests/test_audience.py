@@ -49,6 +49,7 @@ for slug, needs in {"earths-in-jupiter": ["RR=10.973", "RAT=1321.33"], "inverse-
     for n in needs:
         ok(n in src[slug], f"{slug}: {n}")
 ok(len(A.SHEETS) == len(src) == 5 and all(len(s[4]) == 5 for s in A.SHEETS), "five sheets of five questions")
+ok(all(A.lines(q) in (A.LINES_SHORT, A.LINES_WORK) for s in A.SHEETS for q in s[4]) and A.lines(A.SHEETS[0][4][1]) == A.LINES_WORK and A.lines(A.SHEETS[0][4][0]) == A.LINES_SHORT, "answer room by question")
 ok(pages[2].body.count('lang="en" dir="ltr" translate="no"') == 5, "the sheets are marked as English")
 
 # the sums. Jupiter's volume is 1321.3 Earths (NASA fact sheet ratio)

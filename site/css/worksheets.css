@@ -2,7 +2,7 @@
 .sheet{margin:0 0 32px;padding:24px;border:1px solid var(--line);border-radius:20px;overflow-wrap:anywhere;text-align:left}
 .doc .sheet h2{margin:8px 0 16px}
 .sheet__name{display:flex;gap:8px;align-items:baseline;white-space:nowrap}.sheet__blank{flex:1;min-width:0;border-bottom:1px solid currentColor}.sheet__blank:last-child{flex:.6}
-.sheet__line{height:40px;border-bottom:1px solid var(--line)}
+.sheet__lines{display:block}.sheet__lines i{display:none}.sheet__lines i:first-child{display:block;height:40px;border-bottom:1px solid var(--line)}
 .sheet__go a{display:inline-block;min-height:44px;align-content:center}
 .sheet__fig{display:block;width:100%;height:auto;margin:16px 0;fill:none;stroke:currentColor;stroke-width:1.5}
 .sheet__fig .on{fill:currentColor}.sheet__fig text{fill:currentColor;stroke:none;font:16px var(--sans)}
@@ -21,11 +21,12 @@
   .doc .sheet h2{font-size:18pt;margin:2mm 0}.doc .sheet p{margin:0 0 2mm}.doc .sheet li{margin:0}.doc .sheet ol{margin:2mm 0 0}
   .sheet__fig{max-height:44mm;margin:2mm 0;color:CanvasText}.sheet__fig text{font-size:16px}
   .sheet__go a{min-height:0}
-  /* The page is filled: the sheet is one page tall and the answers share what is left, ruled every 7.5 mm (A4 and Letter alike). */
-  .sheet{display:flex;flex-direction:column;height:calc(100vh - 2mm);overflow:hidden;padding:1.5mm 1mm 0!important;counter-reset:q}
-  .doc .sheet li:last-child{padding-bottom:1mm}
-  .doc .sheet ol{flex:1;display:flex;flex-direction:column;min-height:0;list-style:none;padding:0}
-  .doc .sheet li{flex:var(--w,1) 0 auto;display:flex;flex-direction:column;counter-increment:q}.doc .sheet li>p{flex:none}
-  .doc .sheet li>p::before{content:counter(q) ". ";font-weight:600}
-  .sheet__line{flex:1;height:auto;min-height:12mm;border:0;background-image:linear-gradient(to bottom,#0000 calc(7.5mm - .6pt),#8c8c8c calc(7.5mm - .6pt));background-size:100% 7.5mm;background-repeat:repeat-y;background-position:left top;padding-top:1mm;background-clip:content-box;background-origin:content-box;box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  /* Fixed answer room (scripts/seo_audience.py LINES_*): plain ruled lines 7.5 mm apart; some white at the foot of A4 is expected. */
+  .sheet{padding:1.5mm 1mm 0!important}
+  .doc .sheet table{margin:1mm 0 2mm}.doc .sheet :is(th,td){padding-block:.6mm!important;line-height:1.25}
+  .sheet__fig{max-height:32mm}
+  .doc .sheet ol{list-style:none;padding:0;counter-reset:q}.doc .sheet li{counter-increment:q;break-inside:avoid}
+  .doc .sheet li>p{margin:0}.doc .sheet li>p::before{content:counter(q) ". ";font-weight:600}
+  .sheet__lines{display:block!important;margin:0 0 3mm}
+  .sheet__lines i{display:block!important;height:7.5mm;border-bottom:.6pt solid #8c8c8c;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }

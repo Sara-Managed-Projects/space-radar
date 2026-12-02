@@ -124,15 +124,23 @@ SHEETS = [
 ]
 
 
+# Answer room on paper: ruled lines 7.5 mm apart, LINES_WORK for a question that asks for working, LINES_SHORT for the rest. The counts are
+# chosen so the longest sheet fits US Letter with a margin (the runner measures each sheet in print against the page).
+LINES_SHORT, LINES_WORK = 3, 4
+WORK = ("work out", "check both", "use the rule", "how far", "how long", "how wide", "how many")
+
+
+def lines(question: str) -> int:
+    return LINES_WORK if any(w in question.lower() for w in WORK) else LINES_SHORT
+
+
 def sheet(n: int, slug: str, q: str, do: str, given, asks) -> str:
     if not (ROOT / "site" / "lab" / slug / "index.html").exists():
         raise SystemExit(f"seo_audience: no simulator {slug}")
     heads, rows = given
     th = "".join(f'<th scope="col">{esc(h)}</th>' for h in heads)
     tr = "".join(f'<tr><th scope="row">{esc(r[0])}</th>' + "".join(f"<td>{esc(c)}</td>" for c in r[1:]) + "</tr>" for r in rows)
-    # in print the answer space fills the page; a question that asks for working gets twice the room (worksheets.css --w)
-    work = ("work out", "check both", "use the rule", "how far", "how long", "how wide", "how many")
-    ol = "".join(f'<li style="--w:{2 if any(w in a.lower() for w in work) else 1}"><p>{esc(a)}</p><div class="sheet__line" aria-hidden="true"></div></li>' for a in asks)
+    ol = "".join(f'<li><p>{esc(a)}</p><div class="sheet__lines" aria-hidden="true">{"<i></i>" * lines(a)}</div></li>' for a in asks)
     return (f'<section class="sheet" id="{slug}" lang="en" dir="ltr" translate="no">\n<p class="sheet__name"><span>Name:</span> <span class="sheet__blank"></span> <span>Date:</span> <span class="sheet__blank"></span></p>\n'
             f'<h2>{n}. {esc(q)}</h2>\n<p>{esc(do)}</p>\n{drawing(slug)}<p class="sheet__go">Simulator: <a href="../lab/{slug}/index.html">spaceradar.ai/lab/{slug}/</a></p>\n'
             f'<table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>\n<ol>{ol}</ol>\n</section>\n')
