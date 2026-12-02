@@ -1558,6 +1558,7 @@
  "bda23450e8": "来源：CelesTrak（{n1} 个数据源）、The Space Devs（{n2} 个）、NASA JPL（{n3} 个）、NASA Exoplanet Archive（{n4} 个）、NASA Deep Space Network（{n5} 个）、NOAA SWPC（{n6} 个）、NASA EONET（{n7} 个）、NASA DONKI（{n8} 个）、NASA SDO（{n9} 个）、NASA GIBS（{n10} 个）、NOAA nowCOAST（{n11} 个）、PacIOOS（{n12} 个）、NOAA CoastWatch（{n13} 个）、GDACS（{n14} 个）、Wikidata（{n15} 个）、GCAT（{n16} 个）。",
  "bd3bd25dfd": "<1>gcat-launches</1><2/><3>发射：GCAT (CC BY {n1}), J. McDowell, planet4589.org/space/gcat</3><4/><5>来源：GCAT</5>",
  "3c2eb0aab5": "CC BY {n1}: 注明出处即可自由使用 (McDowell, Jonathan C., {n2}. General Catalog of Artificial Space Objects, Release 1.8.9, https://planet4589.org/space/gcat)",
+ "1da29ee382": "<1>jpl-cad-decade</1><2/><3>近距离飞掠：NASA/JPL CNEOS</3><4/><5>来源：NASA JPL</5>",
  "d791801d7b": "{n1} 年以来的每一次轨道发射：发射档案",
  "8ed075a06b": "自 Sputnik {n2} 号以来全部 {n1} 次轨道发射尝试，逐年列出：火箭、发射场、有效载荷和结果，数据来自 GCAT。在 3D 地球仪上重放。",
  "d005aeef90": "发射档案",
@@ -1627,7 +1628,6 @@
  "5cdd2d75fb": "标注为估计的大小是根据亮度推算的：岩石可能像石质小行星一样亮，也可能像富碳小行星一样暗。",
  "69537ac3e3": "这些数字从哪里来",
  "74b6f4fcb2": "轨道、大小和类别来自 NASA/JPL 小天体数据库，经过数据来自 NASA/JPL CNEOS 的近距离接近数据，读取于 {d1}。两者都是公开的。地图每周读取一次保存的经过数据副本。",
- "1da29ee382": "<1>jpl-cad-decade</1><2/><3>近距离飞掠：NASA/JPL CNEOS</3><4/><5>来源：NASA JPL</5>",
  "0ade1cbebb": "给你的夜空照片标出星星",
  "38383c27a7": "选一张夜空照片，看它上面的星座、亮星和行星都标上名字。免费，在浏览器里完成；照片不会离开你的设备。",
  "d7188600fa": "给你的照片标出星星",
@@ -1778,5 +1778,6 @@
  "cf2b45d6b5": "今晚的更多内容",
  "7917aa7e60": "顶部的句子是按 {d1}（UTC）计算的。每次部署都会重新构建；你打开页面时，卡片会重新计算。",
  "9c43a6f95c": "Starlink V2 Mini",
- "d6864d31a7": "三维模型：由 Space Radar 根据 SpaceX 公布的尺寸制作；布局取自 SpaceX 的图片和 HEO Robotics 的一张图像"
+ "d6864d31a7": "三维模型：由 Space Radar 根据 SpaceX 公布的尺寸制作；布局取自 SpaceX 的图片和 HEO Robotics 的一张图像",
+ "07ea9f7942": "几大卫星家族"
 }
