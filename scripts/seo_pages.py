@@ -4,6 +4,7 @@
     /o/international-space-station.html + /iss/index.html   Where is the ISS right now?
     /starlink/index.html, /satellites/index.html            Starlink tonight; the live satellite map
     /planets-tonight/index.html                             Which planets tonight, and from your place
+    /today/index.html                                       Today in space: this day's event, the Earth and the sky (forge #546)
     /events/index.html and /events/<id>.html                dated sky events (registry/sky-events.yaml)
     /about/, /sources/, /accuracy/                          the trust pages, from the registries
     /teachers/index.html                                    for the classroom
@@ -399,6 +400,105 @@ def planets_page(host: str, today: str) -> Page:
     names = ", ".join(p["name"] for p in ups[:3]) or "the Moon and stars"
     page.share = Spec(key="planets-tonight/index", name="Planets visible tonight", number=names, caption=f"From {place}, {night}", kind="plain",
                       colour="#ffc28a", alt="Rings and a dot, captioned Planets visible tonight.")
+    return page
+
+
+# --- today in space (forge #546) ----------------------------------------------------------------------------
+
+SEASON_WORDS = {"march": "March equinox", "june": "June solstice", "september": "September equinox", "december": "December solstice"}
+# What each part's link does in the map, in the page's words (site/js/pages/live.js todayHref makes the link itself).
+TODAY_ACTS = {"this-day": "Fly to the craft, on that day", "earth": "Go to the Earth", "sky": "See tonight's sky from the ground"}
+
+
+def _and_list(names: list[str]) -> str:
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def today_sentence(facts: dict) -> str:
+    """The build's day in one paragraph of English, from what scripts/seo_facts.mjs `today` worked out (the day card's maths)."""
+    day = date_words(facts["date"])
+    bits = []
+    earth, sky = facts.get("earth"), facts.get("sky")
+    if earth:
+        lat = f"{abs(earth['latDeg']):.1f}° {'N' if earth['latDeg'] >= 0 else 'S'}"
+        season = SEASON_WORDS.get(earth["season"], "next solstice or equinox")
+        turn = (f"on the day of the {season}" if earth["days"] == 0 else f"a day before the {season}" if earth["days"] == 1
+                else f"{earth['days']} days before the {season}")
+        bits.append(f"the Sun is overhead at {lat}, {turn}")
+    if sky:
+        bits.append(f"the Moon is {MOON_PHASE_WORDS.get(sky['phase'], 'in a phase not named here')}, {sky['pct']} percent lit")
+    out = f"On {day} (UTC) " + "; ".join(bits) + "." if bits else f"On {day} (UTC)."
+    if sky:
+        names = {"mercury": "Mercury", "venus": "Venus", "mars": "Mars", "jupiter": "Jupiter", "saturn": "Saturn"}
+        morning = [names[p["id"]] for p in sky["planets"] if p["when"] == "morning"]
+        evening = [names[p["id"]] for p in sky["planets"] if p["when"] == "evening"]
+        if morning or evening:
+            sides = ([f"{_and_list(morning)} before dawn"] if morning else []) + ([f"{_and_list(evening)} after dusk"] if evening else [])
+            out += " Clear of the Sun's glare: " + " and ".join(sides) + "."
+        else:
+            out += " No bright planet is clear of the Sun's glare."
+    ev = facts.get("event")
+    if ev:
+        when = date_words(ev["date"][:10])
+        out += f" {'On this day' if ev['exact'] else 'Near this day'} in space: {ev['mission']}, {ev['title'].rstrip('.')} ({when})."
+    return out
+
+
+def today_page(host: str, today: str) -> Page:
+    facts = node_json("today", {"date": today})
+    day = date_words(today)
+    sentence = today_sentence(facts)
+    parts = {p["id"]: p for p in facts["parts"]}
+    en = ' lang="en" dir="ltr" translate="no"'
+    cards = []
+    for pid in ("this-day", "earth", "sky"):
+        p = parts.get(pid)
+        v = p or {"kicker": "", "title": "", "line": "", "source": "", "sourceUrl": "", "href": "../"}
+        src = (f'<a data-f="source"{en} href="{esc(v["sourceUrl"])}">{esc(v["source"])}</a>' if pid == "this-day"
+               else f'<span data-f="source"{en}>{esc(v["source"])}</span>')
+        cards.append(
+            f'<li data-part="{pid}"{"" if p else " hidden"}>'
+            f'<p class="meta" data-f="kicker"{en}>{esc(v["kicker"])}</p>'
+            f'<h3><a data-f="title"{en} href="{esc(v["href"])}">{esc(v["title"])}</a></h3>'
+            f'<p data-f="line"{en}>{esc(v["line"])}</p>'
+            f'<p class="dim">Source: {src}</p>'
+            f'<p class="dim">{esc(TODAY_ACTS[pid])}</p></li>')
+    short = "Today in space: the day, the Earth and the sky"
+    desc = ("What happened on this day in space, where the Sun is overhead, the Moon's phase and the planets clear of the Sun, "
+            "each a way into the 3D map.")
+    body = (
+        '<p class="eyebrow"><span class="dot" style="background:#ffd166"></span>Today</p>\n'
+        "<h1>Today in space</h1>\n"
+        # Like the planets page: the day's own sentence changes with every build, so it stays English on every language's page
+        # (lang="en", translate="no") and the paragraph under it says so; the rest of the page is in the catalog.
+        f'<p class="lead"{en}>{esc(sentence)}</p>\n'
+        '<div class="cta"><a class="btn btn--map" href="../">Open today in the map</a>'
+        "<p>The same three cards open the map's Today panel, each a way in.</p></div>\n"
+        f'<p class="dim">The sentence above and the three cards were worked out when this page was built, for {esc(day)} in UTC. '
+        "On the English page your browser works the cards out again for your own day. "
+        "The sentence and the cards are written in English on every language's page.</p>\n"
+        f'<h2 data-slot="today-when">Today in space, {esc(day)}</h2>\n'
+        f'<ul class="cards today-parts" data-slot="today-parts">{"".join(cards)}</ul>\n'
+        "<h2>Where each card comes from</h2>\n"
+        "<ul>\n"
+        "<li><strong>This day in space</strong> is a dated event of a mission the map follows, read on the page of that mission named under it. "
+        "An event on today's date comes first; with none, the nearest within a fortnight, with its own date. A plan still in the future is never used.</li>\n"
+        "<li><strong>The Earth today</strong> is worked out, not looked up: the latitude where the Sun stands overhead at noon UTC, and the days to the next solstice or equinox.</li>\n"
+        "<li><strong>The sky today</strong> is worked out too: how much of the Moon is lit, and which of the five bright planets stand more than 18° from the Sun, "
+        "in the morning or the evening sky.</li>\n"
+        "</ul>\n"
+        '<div class="callout callout--note"><p><strong>Measured or computed?</strong> The event is a measured, dated record from its mission\'s page. '
+        "The Sun, the Moon and the planets are computed from their orbits (Astronomy Engine), here and in your browser; nothing is fetched from anyone else.</p></div>\n"
+        "<h2>More for tonight</h2>\n"
+        '<ul class="tagcloud"><li><a href="../planets-tonight/index.html">Which planets can you see tonight?</a></li>'
+        '<li><a href="../events/index.html">Sky events: meteor showers, eclipses and solstices</a></li>'
+        '<li><a href="../how-far-are-the-planets/index.html">How far away are the planets right now?</a></li></ul>\n')
+    foot = f"<p>The sentence at the top was worked out for {esc(day)} (UTC). It is rebuilt at every deploy; the cards are worked out again when you open the page.</p>\n"
+    page = Page(path="today/index.html", title=short, description=desc, body=body, foot=foot, live="today", og_title=short, lastmod=today)
+    page.jsonld = [webpage(host, page, [("Today in space", "")], extra={"about": {"@type": "Thing", "name": "The sky and space missions today"}, "dateModified": today})]
+    sky = parts.get("sky")
+    page.share = Spec(key="today/index", name="Today in space", number=sky["title"] if sky else day, caption=day, kind="plain",
+                      colour="#ffd166", alt="Rings and a dot, captioned Today in space.")
     return page
 
 
@@ -1425,7 +1525,7 @@ def build_pages(host: str, objects: list[dict], today: str, snapshot_index: dict
     events = sky_events()
     pages: list[Page] = []
     pages += iss_pages(iss, host, counts, snapshot_index)
-    pages += [starlink_page(host, counts, slugs, today), satellites_page(host, counts, slugs), planets_page(host, today)]
+    pages += [starlink_page(host, counts, slugs, today), satellites_page(host, counts, slugs), planets_page(host, today), today_page(host, today)]
     pages += [events_index(events, host)] + [event_page(e, host, tours) for e in events]
     pages += [links_page(host)]
     pages += [leo_triplet_page(host, by_slug)]

@@ -167,6 +167,7 @@ figcaption{font-size:.86rem;line-height:1.5;color:var(--dim);margin-top:.7rem}.c
 .doc .cards p{margin:0;color:#b9c2d0;font-size:.95rem;line-height:1.55}
 .cards p a{position:relative;z-index:2}
 .cards .meta{margin-top:auto;padding-top:.3rem}
+@media(prefers-reduced-motion:reduce){.cards>li{transition:none}.cards>li:hover,.cards>li:focus-within{translate:none}}
 .fromblog{margin-top:2rem}
 .doc .tagcloud{margin:0 0 1.8rem}.doc .tagcloud li{margin:0}
 .tagcloud>li:not(:has(a)){display:inline-flex;align-items:center;min-height:40px;padding:.3rem .9rem;border-radius:999px;background:#ffffff0a;font-size:.92rem;color:#c5cdda}
