@@ -1262,5 +1262,11 @@
  "76d19cc7d1": "Fuentes oficiales: <1/>, consultado el {d1}; <2/>, consultado el {d2}.",
  "cc6ef51048": "{name} es el sistema ruso de navegación por satélite; sus pruebas de vuelo empezaron en {d1} con el lanzamiento del Kosmos-{n1}.",
  "7c59f2da27": "{name} es el sistema de navegación por satélite de China, tema de un libro blanco que la Oficina de Información del Consejo de Estado publicó el {d1}.",
- "315495fc1d": "El más antiguo de los que siguen en servicio se lanzó el {d1}."
+ "315495fc1d": "El más antiguo de los que siguen en servicio se lanzó el {d1}.",
+ "f81323aeaf": "El orbitador de la India cartografía la Luna desde una órbita polar desde {n1}, aunque el módulo de aterrizaje Vikram que llevó hasta allí se perdió al aterrizar.",
+ "1471eb726d": "Dibujado como una sonda genérica — el tipo de objeto, no este en concreto.",
+ "c464b179f2": "Primera misión de Corea del Sur a la Luna, lleva la ShadowCam de la NASA para mirar dentro de los cráteres cerca de los polos donde nunca da el Sol.",
+ "dd6e3bb784": "El orbitador de la ESA olfatea el aire de Marte en busca de metano y otros gases traza, y retransmite lo que envían a casa los rovers de la NASA.",
+ "1b6361fc3f": "{name} es una nave espacial que viaja por el sistema solar, rumbo a Fobos, la luna de Marte.",
+ "f55fc5e98c": "La nave de la JAXA salió de la Tierra en {d1} rumbo a Marte, donde se posará en la luna Fobos y traerá a casa al menos {n1} gramos de ella en {n2}."
 }

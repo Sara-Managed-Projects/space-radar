@@ -17,6 +17,7 @@ import { readFileSync, readdirSync, existsSync, mkdtempSync, rmSync } from 'node
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DEPLOY, deployText, skip } from './helpers/deploy_script.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
@@ -75,9 +76,9 @@ check(v.status === 1 && new RegExp(`DIFFERS {2}lab/${labDirs[0]}/index\\.html`).
 
 // 4. The verifier builds with the deploy's own code.
 const verifier = readFileSync(join(ROOT, 'scripts/verify-deploy.sh'), 'utf8');
-const deploy = readFileSync(join(ROOT, 'scripts/deploy.sh'), 'utf8');
+const deploy = deployText();
 check(/seo_lab\.build\(Path\(sys\.argv\[1\]\), build_seo\.DEFAULT_HOST\)/.test(verifier) && /seo_lab_paths\.build\(Path\(sys\.argv\[1\]\), build_seo\.DEFAULT_HOST\)/.test(verifier) && /stamp_sw\.py --site site/.test(verifier), 'verify-deploy.sh builds the Lab and the worker with seo_lab.py and stamp_sw.py');
-check(/build_seo\.py" --out "\$BUILT"/.test(deploy) && /stamp_sw\.py" --site "\$SITE" \$\{OVERLAY/.test(deploy), 'deploy.sh builds them the same way (host default, overlay of the stripped tree)');
+(DEPLOY ? check : (_ok, what) => skip(what))(/build_seo\.py" --out "\$BUILT"/.test(deploy) && /stamp_sw\.py" --site "\$SITE" \$\{OVERLAY/.test(deploy), 'deploy.sh builds them the same way (host default, overlay of the stripped tree)');
 
 server.close();
 rmSync(BUILT, { recursive: true, force: true });

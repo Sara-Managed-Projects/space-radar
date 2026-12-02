@@ -715,7 +715,11 @@ export const VISUAL_CLASSES = [
 "deep-stereo-a",
 "deep-gaia",
 "deep-spitzer",
-"deep-kepler"
+"deep-kepler",
+"deep-tgo",
+"deep-chandrayaan-2",
+"deep-danuri",
+"deep-mmx"
 ],
 "layers": [
 "deep-space"

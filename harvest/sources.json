@@ -413,6 +413,48 @@
             "name": "Solar Orbiter",
             "app_id": "deep-solar-orbiter",
             "step": "'6 h'"
+          },
+          {
+            "id": "-143",
+            "name": "ExoMars Trace Gas Orbiter",
+            "app_id": "deep-tgo",
+            "center": "'500@499'",
+            "step": "'6 h'",
+            "window": {
+              "before": "45d",
+              "after": "45d"
+            }
+          },
+          {
+            "id": "-152",
+            "name": "Chandrayaan-2 orbiter",
+            "app_id": "deep-chandrayaan-2",
+            "center": "'500@301'",
+            "step": "'6 h'",
+            "window": {
+              "before": "45d",
+              "after": "45d"
+            }
+          },
+          {
+            "id": "-155",
+            "name": "Danuri (KPLO)",
+            "app_id": "deep-danuri",
+            "center": "'500@301'",
+            "step": "'6 h'",
+            "window": {
+              "before": "45d",
+              "after": "45d"
+            }
+          },
+          {
+            "id": "-239",
+            "name": "MMX (Martian Moons eXploration)",
+            "app_id": "deep-mmx",
+            "window": {
+              "before": "30d",
+              "after": "120d"
+            }
           }
         ]
       }

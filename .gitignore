@@ -23,3 +23,4 @@ out/
 .ci-screens/
 *.orig
 *.rej
+.local-build/

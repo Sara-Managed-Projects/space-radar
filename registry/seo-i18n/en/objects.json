@@ -1262,5 +1262,11 @@
  "76d19cc7d1": "Official sources: <1/>, read {d1}; <2/>, read {d2}.",
  "cc6ef51048": "{name} is the Russian satellite navigation system; its flight tests began in {d1} with the launch of Kosmos-{n1}.",
  "7c59f2da27": "{name} is China's navigation satellite system, the subject of a white paper the State Council Information Office published on {d1}.",
- "315495fc1d": "The longest-serving working one was launched on {d1}."
+ "315495fc1d": "The longest-serving working one was launched on {d1}.",
+ "f81323aeaf": "India’s orbiter has mapped the Moon from a polar orbit since {n1}, though the Vikram lander it carried there was lost on landing.",
+ "1471eb726d": "Drawn as a generic probe — the kind of thing, not this exact one.",
+ "c464b179f2": "South Korea’s first Moon mission, it carries NASA’s ShadowCam to look into the craters near the poles where the Sun never shines.",
+ "dd6e3bb784": "ESA’s orbiter sniffs the air of Mars for methane and other trace gases, and relays what NASA’s rovers send home.",
+ "1b6361fc3f": "{name} is a spacecraft out in the solar system, on its way to Mars’s moon Phobos.",
+ "f55fc5e98c": "JAXA’s craft left Earth in {d1} for Mars, where it will land on the moon Phobos and bring at least {n1} grams of it home in {n2}."
 }

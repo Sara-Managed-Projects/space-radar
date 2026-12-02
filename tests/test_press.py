@@ -15,6 +15,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent / "helpers"))
+from deploy_script import DEPLOY, deploy_text, skip  # noqa: E402  (the deploy script is in the internal repo, forge #345)
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_press  # noqa: E402
 import count_facts  # noqa: E402
@@ -58,9 +60,9 @@ with tempfile.TemporaryDirectory() as tmp:
     check("CITATION.cff" in page and (ROOT / "CITATION.cff").is_file(), "the page must point at CITATION.cff, which must exist")
     check((press / "social-preview.png").is_file(), "the social preview is not in the kit")
     # Every file type the kit holds has a sync in deploy.sh that names it (internal #474: the PNG had none, so it was never uploaded).
-    deploy = (ROOT / "scripts" / "deploy.sh").read_text(encoding="utf-8")
+    deploy = deploy_text()
     for ext in sorted({p.suffix for p in press.iterdir() if p.is_file()}):
-        check(re.search(rf'press" "s3://\$BUCKET/press"[^\n]*\\\n\s*--exclude "\*" --include "\*{re.escape(ext)}"', deploy) is not None,
+        (check if DEPLOY else (lambda _c, msg: skip(msg)))(re.search(rf'press" "s3://\$BUCKET/press"[^\n]*\\\n\s*--exclude "\*" --include "\*{re.escape(ext)}"', deploy) is not None,
               f"scripts/deploy.sh has no sync for the press kit's {ext} files")
     for name, _label, _k in build_press.MARKS:
         svg = (press / name).read_text(encoding="utf-8") if (press / name).is_file() else ""
@@ -88,8 +90,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check("{{" not in page and not re.search(r"\b(TODO|TBD|lorem)\b", page, re.I), "no placeholder left")
     check(not re.search(r"!|stunning|amazing|seamless|unlock", re.sub(r"<!--.*?-->|<!doctype[^>]*>|<style>.*?</style>", "", page, flags=re.S | re.I)), "no gush and no exclamation mark")
 
-deploy = (ROOT / "scripts" / "deploy.sh").read_text(encoding="utf-8")
-check("build_press.py" in deploy and '"$BUILT/press"' in deploy and '"/press/*"' in deploy, "scripts/deploy.sh builds, syncs and invalidates /press/")
+deploy = deploy_text()
+(check if DEPLOY else (lambda _c, msg: skip(msg)))("build_press.py" in deploy and '"$BUILT/press"' in deploy and '"/press/*"' in deploy, "scripts/deploy.sh builds, syncs and invalidates /press/")
 inside = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_press.py"), "--out", str(ROOT / "site" / "press")], capture_output=True, text=True)
 check(inside.returncode == 2 and not (ROOT / "site" / "press").exists(), "build_press.py refuses to write under site/")
 
