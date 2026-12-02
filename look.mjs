@@ -19,6 +19,7 @@ for (const fmt of ['A4', 'Letter']) for (const pre of ['', 'he/']) {
   const g = await (await b.newContext()).newPage(); await g.goto(`${B}${pre}worksheets/index.html`); await g.waitForTimeout(500);
   const ids = await g.evaluate(() => [...document.querySelectorAll('.sheet')].map((e) => e.id)), n = pre ? 'he' : 'en';
   await g.pdf({ path: `out/pdf-all-${n}-${fmt}.pdf`, format: fmt }); want(count(`out/pdf-all-${n}-${fmt}.pdf`) === 5, `all ${n} ${fmt}: ${count(`out/pdf-all-${n}-${fmt}.pdf`)} pages`);
+  for (const id of ids) log(`${n} ${fmt} ${id} fill ${await g.evaluate((i) => { const e = document.getElementById(i), q = [...e.querySelectorAll('.sheet__line')].map((x) => Math.round(x.getBoundingClientRect().height)); return q.join(',') + ' sheet ' + Math.round(e.getBoundingClientRect().height); }, id)}`);
   if (!pre) for (const id of ids) { await g.evaluate((i) => document.querySelectorAll('.sheet').forEach((e) => { e.style.display = e.id === i ? '' : 'none'; e.style.breakAfter = 'auto'; }), id); const f = `out/pdf-${id}-${fmt}.pdf`; await g.pdf({ path: f, format: fmt }); want(count(f) === 1, `${id} ${fmt}: ${count(f)} page`); }
 }
 await b.close(); process.exit(bad ? 1 : 0);

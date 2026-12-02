@@ -2,17 +2,33 @@ name: look-audience
 on: {push: {branches: [look/audience]}}
 permissions: {contents: read}
 jobs:
-  growth:
+  look:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy: {fail-fast: false, matrix: {ref: [branch, main]}}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
-        with: {fetch-depth: 0}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
       - run: |
-          set -uo pipefail
-          pip install -q pyyaml pillow fonttools brotli
-          if [ "${{ matrix.ref }}" = main ]; then git checkout -q origin/main; fi
-          git log -1 --oneline
-          time python3 tests/test_seo_growth.py < /dev/null > growth.txt 2>&1; echo "exit $?" | tee -a growth.txt
-          grep -nE "FAIL|Error|Traceback|assert|not ok|NOT" growth.txt | head -40; tail -40 growth.txt
+          set +e -uo pipefail
+          mkdir -p out && pip install -q pyyaml pillow fonttools brotli
+          python3 scripts/build_seo.py --out /tmp/seo --no-share > out/build.txt 2>&1; echo "build exit $?" >> out/log.txt
+          t() { if timeout 1500 "$@" > /tmp/o 2>&1 < /dev/null; then echo "GREEN $*" >> out/log.txt; else echo "RED $*" >> out/log.txt; tail -12 /tmp/o | cut -c1-300 >> out/log.txt; fi; }
+          t python3 scripts/seo_i18n.py extract --built /tmp/seo --check
+          cp -r registry/seo-i18n /tmp/keep; python3 scripts/seo_i18n.py extract --built /tmp/seo > out/extract.txt 2>&1; cp -r registry/seo-i18n/en out/en; git diff --stat -- registry >> out/extract.txt; rm -rf registry/seo-i18n; mv /tmp/keep registry/seo-i18n
+          t python3 tests/test_audience.py; cat /tmp/o >> out/log.txt
+          tail -3 out/build.txt >> out/log.txt; grep -q "build exit 0" out/log.txt || echo "RED build" >> out/log.txt
+          for l in es fr de pt ru uk zh hi he ar; do t python3 scripts/seo_i18n.py check $l; done
+          t python3 scripts/seo_i18n.py coverage --built /tmp/seo --require-full
+          t python3 scripts/check_seo.py --out /tmp/seo
+          for c in test_seo_pages test_seo_i18n test_seo test_seo_growth; do t python3 tests/$c.py; done
+          for p in families curious worksheets; do for l in es fr de pt ru uk zh hi he ar; do t test -s /tmp/seo/$l/$p/index.html; done; done
+          grep -oE 'node tests/test_[a-z0-9_]+\.mjs$' .github/workflows/ci.yml | sort -u | grep -v minify_real > /tmp/n; while read -r a b; do t $a $b; done < /tmp/n
+          cp -r site /tmp/www && cp -r /tmp/seo/* /tmp/www/ && (cd /tmp/www && nohup python3 -m http.server 8177 --bind 127.0.0.1 >/dev/null 2>&1 &)
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick >/dev/null
+          sleep 2; docker run --rm --network host -u "$(id -u):$(id -g)" -e HOME=/tmp -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 -v "$PWD:/work" -w /work mcr.microsoft.com/playwright:v1.49.1-jammy bash -c 'npm install --no-save --no-audit --no-fund playwright@1.49.1 >/dev/null && node look.mjs'; echo "look exit $?" >> out/log.txt
+          sudo apt-get install -y -qq poppler-utils >/dev/null; for f in out/pdf-*.pdf; do pdftoppm -r 110 -png $f ${f%.pdf}; echo "$f pdfinfo $(pdfinfo $f | grep Pages)" >> out/log.txt; done
+          cat out/log.txt; echo "GREEN $(grep -c ^GREEN out/log.txt) RED $(grep -c ^RED out/log.txt)"; test "$(grep -c ^RED out/log.txt)" -eq 0 && test "$(grep -c ^GREEN out/log.txt)" -ge 500 && grep -q "look exit 0" out/log.txt && ! grep -q pageerror out/log.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: audience, path: out, if-no-files-found: error}

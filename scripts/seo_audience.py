@@ -67,10 +67,11 @@ def drawing(slug: str) -> str:
             f'<path d="M60 {y}h{d * k:.1f}"/><circle class="on" cx="60" cy="{y}" r="6"/><circle cx="{60 + d * k:.1f}" cy="{y}" r="4"/>' + txt(60 + d * k + 10, y - 10, f"Mars, {d} million km", "start" if d < 100 else "end")
             for y, d in ((40, 54.6), (95, 401.4))) + txt(50, 45, "Earth", "end") + txt(50, 100, "Earth", "end"))
     if slug == "keplers-third-law-race":
-        k = 540 / 30.07
-        return svg(90, "Distances from the Sun to one scale", '<path d="M40 40h560"/><circle class="on" cx="40" cy="40" r="10"/>' + "".join(
-            f'<circle cx="{40 + a * k:.1f}" cy="40" r="4"/>' + (txt(40 + a * k, y, w) if w else "") for a, y, w in ((1.0, 22, ""), (1.52, 70, "Earth, Mars"), (5.2, 70, "Jupiter"), (30.07, 70, "Neptune"))).replace(
-                txt(40 + 1.52 * k, 70, "Earth, Mars"), txt(40 + 1.26 * k, 22, "Earth and Mars", "start") + txt(40, 70, "Sun")))
+        # two scales on one line, said on the drawing: 0 to 2 au over 200 px, then 2 to 31 au over 330 px
+        X = lambda a: 40 + a * 100 if a <= 2 else 270 + (a - 2) * 330 / 29
+        dots = "".join(f'<circle cx="{X(a):.1f}" cy="48" r="4"/>' + txt(X(a), 80, w) for a, w in ((1.0, "Earth"), (1.52, "Mars"), (5.2, "Jupiter"), (30.07, "Neptune")))
+        return svg(120, "Distances from the Sun: the first part, to 2 au, drawn larger than the rest", '<path d="M40 48h200M300 48h300M240 40l12 16M288 40l12 16"/><circle class="on" cx="40" cy="48" r="9"/>'
+                   + txt(40, 80, "Sun") + dots + txt(140, 22, "0 to 2 au, drawn larger") + txt(450, 22, "2 to 31 au"))
     k = 560 / 105
     return svg(90, "An empty pitch, from the Sun to Neptune, to mark", f'<path d="M40 40h560M40 30v20M600 30v20"/>' + "".join(f'<path d="M{40 + m * k:.1f} 35v10"/>' for m in range(5, 105, 5))
                + txt(40, 75, "Sun, 0 m", "start") + txt(600, 75, "Neptune, 105 m", "end"))
@@ -129,7 +130,9 @@ def sheet(n: int, slug: str, q: str, do: str, given, asks) -> str:
     heads, rows = given
     th = "".join(f'<th scope="col">{esc(h)}</th>' for h in heads)
     tr = "".join(f'<tr><th scope="row">{esc(r[0])}</th>' + "".join(f"<td>{esc(c)}</td>" for c in r[1:]) + "</tr>" for r in rows)
-    ol = "".join(f'<li><p>{esc(a)}</p><div class="sheet__line" aria-hidden="true"></div></li>' for a in asks)
+    # in print the answer space fills the page; a question that asks for working gets twice the room (worksheets.css --w)
+    work = ("work out", "check both", "use the rule", "how far", "how long", "how wide", "how many")
+    ol = "".join(f'<li style="--w:{2 if any(w in a.lower() for w in work) else 1}"><p>{esc(a)}</p><div class="sheet__line" aria-hidden="true"></div></li>' for a in asks)
     return (f'<section class="sheet" id="{slug}" lang="en" dir="ltr" translate="no">\n<p class="sheet__name"><span>Name:</span> <span class="sheet__blank"></span> <span>Date:</span> <span class="sheet__blank"></span></p>\n'
             f'<h2>{n}. {esc(q)}</h2>\n<p>{esc(do)}</p>\n{drawing(slug)}<p class="sheet__go">Simulator: <a href="../lab/{slug}/index.html">spaceradar.ai/lab/{slug}/</a></p>\n'
             f'<table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>\n<ol>{ol}</ol>\n</section>\n')

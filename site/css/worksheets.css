@@ -21,5 +21,9 @@
   .doc .sheet h2{font-size:18pt;margin:2mm 0}.doc .sheet p{margin:0 0 2mm}.doc .sheet li{margin:0}.doc .sheet ol{margin:2mm 0 0}
   .sheet__fig{max-height:44mm;margin:2mm 0;color:CanvasText}.sheet__fig text{font-size:16px}
   .sheet__go a{min-height:0}
-  .sheet__line{height:11mm;border-color:CanvasText}
+  /* The page is filled: the sheet is one page tall and the answers share what is left, ruled every 7.5 mm (A4 and Letter alike). */
+  .sheet{display:flex;flex-direction:column;height:calc(100vh - 2mm);overflow:hidden}
+  .doc .sheet ol{flex:1;display:flex;flex-direction:column;min-height:0}
+  .doc .sheet li{flex:var(--w,1) 1 0;display:flex;flex-direction:column;min-height:0}
+  .sheet__line{flex:1;height:auto;min-height:15mm;border:0;background:repeating-linear-gradient(to top,#0000 0 calc(7.5mm - .3pt),#999 calc(7.5mm - .3pt) 7.5mm);background-position:bottom;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
