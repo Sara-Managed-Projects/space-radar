@@ -1776,5 +1776,7 @@
  "235fb5afa9": "<1>Le ciel aujourd’hui</1> est calculé lui aussi : quelle part de la Lune est éclairée, et lesquelles des cinq planètes brillantes sont à plus de {n1}° du Soleil, dans le ciel du matin ou du soir.",
  "c730b33f7b": "<1>Mesuré ou calculé ?</1> L’événement est un fait mesuré et daté, tiré de la page de sa mission. Le Soleil, la Lune et les planètes sont calculés à partir de leurs orbites (Astronomy Engine), ici et dans ton navigateur ; rien n’est téléchargé ailleurs.",
  "cf2b45d6b5": "Plus pour ce soir",
- "7917aa7e60": "La phrase du haut a été calculée pour le {d1} (UTC). Elle est reconstruite à chaque déploiement ; les fiches sont recalculées quand tu ouvres la page."
+ "7917aa7e60": "La phrase du haut a été calculée pour le {d1} (UTC). Elle est reconstruite à chaque déploiement ; les fiches sont recalculées quand tu ouvres la page.",
+ "9c43a6f95c": "Starlink V2 Mini",
+ "d6864d31a7": "Modèle 3D : construit par Space Radar d’après les dimensions publiées par SpaceX ; disposition relevée sur des images de SpaceX et une image de HEO Robotics"
 }
