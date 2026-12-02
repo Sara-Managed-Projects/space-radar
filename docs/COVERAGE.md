@@ -73,7 +73,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | [GALAXY_GROUP](#galaxy_group) | 1 | `localvolume.js` | measured | - |
 | [GALAXY_CLUSTER](#galaxy_cluster) | 0 | `galclusters.js`, `photogalaxy.js`, `deepvolume.js` | modelled | bullet-cluster, el-gordo |
 | [LOCAL_DUST](#local_dust) *house* | 5 | `localdust.js`, `radcliffe.js` | modelled | radcliffe-wave |
-| [COSMIC_WEB](#cosmic_web) | 0 | none yet (1.3+ (internal #826, #828; spec 0075 tasks 23 and 24): the DESI DR1 wedge with its footprint) | illustrative | - |
+| [COSMIC_WEB](#cosmic_web) | 0 | `desi.js`, `surveyline.js` | measured | - |
 | [CMB_AND_HORIZON](#cmb_and_horizon) | 2 | `shells.js`, `cmb.js` | measured | - |
 | [HELIOSPHERE](#heliosphere) *house* | 1 | `heliosphere.js` | modelled | - |
 | [SPECTRAL_SKY](#spectral_sky) | 4 | `otherlight.js` | measured | - |
@@ -688,13 +688,14 @@ Honesty over the 1235 records: 394 measured, 463 modelled, 378 illustrative.
 
 **The cosmic web**
 
-- **Drawn by:** nothing yet; planned in 1.3+ (internal #826, #828; spec 0075 tasks 23 and 24): the DESI DR1 wedge with its footprint
-- **Default honesty:** illustrative
-- **On a weak device (T0, or after the frame latch):** Nothing is drawn.
-- **Source:** None yet; DESI DR1 (CC BY 4.0) is the candidate.
-- **Dates and filters:** Not applicable.
-- **Measured, modelled or reconstructed:** Nothing drawn.
-- **Rights:** Not applicable.
+- **Drawn by:** `site/js/scene/deep/desi.js`, `site/js/ui/surveyline.js`
+- **Default honesty:** measured
+- **On a weak device (T0, or after the frame latch):** Nothing is drawn nearer than 250 million light-years from the Sun, or on any stage but the Local Group's; the tiles are fetched only from 150 million light-years out. A phone's tier draws two of the four tiles, the same picture at half the density. If the files do not come, nothing is drawn and no line is shown.
+- **Source:** DESI DR1: DESI Collaboration et al. 2026, Data Release 1 of the Dark Energy Spectroscopic Instrument, AJ 171, 285 (arXiv:2503.14745); its large-scale-structure clustering catalogues LSScats v1.5, BGS_BRIGHT and LRG (DESI 2024 II, arXiv:2411.12020; Ross et al. 2025, JCAP 01, 125), https://data.desi.lbl.gov/public/dr1/, read 2026-12-02 and pinned by DESI's own SHA-256.
+- **Dates and filters:** Main Survey observations from May 2021 to June 2022, released 2025; read 2026-12-02.
+- **Measured, modelled or reconstructed:** Observed (catalogue style): 274 342 points, a seeded random 4.5 % of DESI DR1's bright galaxies (z 0.01 to 0.5) and luminous red galaxies (z 0.4 to 1.1) with good redshifts, each at its measured direction and at the comoving distance of its redshift in Planck 2018 (data/cosmology.js); one size and one brightness for all (where, not how bright); blue-white the bright sample, orange the red one (the colour marks the sample). The redshift includes each galaxy's own motion, so clusters are stretched along the line of sight; not corrected. The survey is flux-limited, so it thins with distance: selection, not emptiness. The footprint: each sample's edge drawn at its far end, about 12 130 square degrees, 29 % of the sky; outside the footprint the sky was not observed, so a gap is not an empty place, and nothing is extrapolated to the whole sky. The simulated style (a dashed, labelled illustration) is not drawn yet (internal #828); when it is, the legend line in the corner names both and keeps simulated apart from observed. Today that legend line names only the observed survey: its credit, licence, sky share and colours.
+- **Rights:** DESI DR1 data: CC BY 4.0 (https://data.desi.lbl.gov/doc/releases/dr1/, read 2026-12-02), cited and acknowledged as DESI asks in CREDITS.md 3l-2; changed here (sampled, quantised, a footprint derived), and said so.
+- **What is missing is tracked in:** forge internal #21 (DS-D05; was internal #826); internal #828 (the simulated web) open
 - **Records:** none on the map today.
 
 ### CMB_AND_HORIZON

@@ -3805,7 +3805,11 @@ export const COPY = {
     "cmbMid": "média de {t} K",
     "cmbWarm": "+{n} µK",
     "cmbSay": "Escala de cor: azul até {n} milionésimos de grau mais frio que {t} kelvin, laranja até {n} mais quente",
-    "cmbSource": "Mapa de nove anos do WMAP, NASA"
+    "cmbSource": "Mapa de nove anos do WMAP, NASA",
+    "desiTitle": "Galáxias do DESI DR1, 1 em cada {k} · CC BY 4.0",
+    "desiSky": "Só {p} % do céu, dentro do contorno; o resto não observado",
+    "desiKey": "Azul: galáxias brilhantes · laranja: vermelhas, mais longe",
+    "desiSay": "Galáxias do Data Release 1 do DESI (o Instrumento Espectroscópico de Energia Escura), CC BY 4.0: {n} pontos, 1 em cada {k} de suas galáxias brilhantes e vermelhas luminosas com bom desvio para o vermelho, cada uma à sua distância comóvel em Planck 2018. Os pontos branco-azulados são as galáxias brilhantes; os laranja, as vermelhas luminosas, mais distantes: a cor indica a amostra, não a galáxia. O DESI observou cerca de {sq} graus quadrados, {p} % do céu, dentro do contorno desenhado. Fora dele nada foi observado, o que não quer dizer vazio."
   },
   "deepOrion": {
     "card": {

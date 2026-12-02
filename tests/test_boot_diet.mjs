@@ -200,6 +200,9 @@ const DEFERRED = {
   'js/scene/deep/globular.js': 'star clusters as stars: the deep-sky coordinator fetches it on the first rung of the ladder (release 1.2.0, internal #819, #871)',
   // internal #423 (localdust.js)
   'js/scene/deep/localdust.js': 'the Sun\'s neighbourhood in dust: the deep-sky coordinator fetches it when the stellar rung is entered (internal #423)',
+  // forge internal #21 (desi.js, surveyline.js)
+  'js/scene/deep/desi.js': 'DESI DR1\'s galaxies: the deep-sky coordinator builds it on the Local Group\'s stage; its tiles come from 150 million light-years out (forge internal #21)',
+  'js/ui/surveyline.js': 'the survey\'s credit line: with scene/deep/desi.js, the first time its points are drawn',
   // 0076 W3-b (ring.js, shellneb.js)
   'js/scene/deep/ring.js': 'the Ring Nebula hero: the coordinator fetches it when M57 is near (release 1.2.0, internal #872)',
   'js/scene/deep/shellneb.js': 'the planetary nebulae\'s shared part: with the Helix or the Ring',

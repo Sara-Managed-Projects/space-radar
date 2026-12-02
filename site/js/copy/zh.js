@@ -3751,7 +3751,11 @@ export const COPY = {
     "cmbMid": "平均 {t} K",
     "cmbWarm": "+{n} µK",
     "cmbSay": "颜色标尺：蓝色表示比 {t} 开尔文最多低百万分之 {n} 度，橙色表示最多高 {n}",
-    "cmbSource": "WMAP 九年数据图，NASA"
+    "cmbSource": "WMAP 九年数据图，NASA",
+    "desiTitle": "DESI DR1 星系，每 {k} 个画 1 个 · CC BY 4.0",
+    "desiSky": "仅占天空的 {p} %，在轮廓内；其余未观测",
+    "desiKey": "蓝：亮星系 · 橙：红星系，更远",
+    "desiSay": "星系来自 DESI（暗能量光谱仪）第一次数据发布，CC BY 4.0：{n} 个点，取其红移可靠的亮星系和明亮红星系中每 {k} 个之一，各自位于 Planck 2018 宇宙学下的共动距离。蓝白色的点是亮星系，橙色的是更远的明亮红星系：颜色表示样本，而不是星系的颜色。DESI 在画出的轮廓内观测了约 {sq} 平方度，即天空的 {p} %。轮廓外没有观测，这并不意味着那里是空的。"
   },
   "deepOrion": {
     "card": {
