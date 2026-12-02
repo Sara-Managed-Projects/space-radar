@@ -330,6 +330,7 @@ export const VISUAL_CLASSES = [
 "ixpe",
 "pace",
 "starlink-v1",
+"starlink-v2mini",
 "umbra",
 "iceye",
 "gps-iir",
@@ -714,7 +715,11 @@ export const VISUAL_CLASSES = [
 "deep-stereo-a",
 "deep-gaia",
 "deep-spitzer",
-"deep-kepler"
+"deep-kepler",
+"deep-tgo",
+"deep-chandrayaan-2",
+"deep-danuri",
+"deep-mmx"
 ],
 "layers": [
 "deep-space"
@@ -1622,8 +1627,12 @@ export const VISUAL_CLASSES = [
 {
 "id": "COSMIC_WEB",
 "title": "The cosmic web",
-"honesty": "illustrative",
-"members": {}
+"honesty": "measured",
+"members": {
+"catalogues": [
+"cosmic-web"
+]
+}
 },
 {
 "id": "CMB_AND_HORIZON",

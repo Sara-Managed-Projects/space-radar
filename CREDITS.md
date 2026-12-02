@@ -26,6 +26,7 @@ source, 3D model, texture, picture, tile set, sound or font that ships without i
 | Fainter stars, which constellation, meteor activity | AT-HYG v4.0; CDS VI/42; the IMO's 2027 calendar | CC BY-SA 4.0; a catalogue; facts, cited | [3j](#3j-the-sky-from-the-ground-round-three--at-hyg-cds-vi42-the-imos-working-list-and-a-model-of-the-air) |
 | Magnetic declination, for "Point your phone" | World Magnetic Model 2025 (NOAA NCEI, BGS) | public domain (US government) | [3k](#3k-point-your-phone--the-world-magnetic-model-2025-noaa-ncei-and-the-british-geological-survey-public-domain) |
 | Deep-sky objects | OpenNGC; Wikipedia for distances | CC BY-SA 4.0; facts, cited per row | [3d](#3d-deep-sky-objects--openngc-cc-by-sa-40-and-the-distances-wikipedias-editors-collected) |
+| The cosmic web: 274 342 galaxies and the survey's footprint | DESI Data Release 1 (DESI Collaboration et al. 2026) | CC BY 4.0 | [3l-2](#3l-2-the-cosmic-web--desi-data-release-1-cc-by-40-read-2026-12-02) |
 | Stars with names and with no distance, pulsars, magnetars, black holes, white and brown dwarfs, the Local Group, clusters, quasars | IAU WGSN; HYG; ATNF; McGill; BlackCAT; Local Volume Database; MCXC; Million Quasars | CC BY; CC BY-SA 4.0; cited catalogues; CC0 | [3n](#3n-stars-and-beyond-the-milky-way-the-compact-catalogues-of-release-150-stages-a4-and-a5) | <!-- 0079 r15-a45 -->
 | The Milky Way | our illustration, from Reid et al. 2019 | measurements, cited | [3e](#3e-the-milky-way-model--an-illustration-built-from-published-measurements) |
 | 3D spacecraft models | NASA 3D Resources | public domain (NASA media guidelines) | [3b](#3b-3d-models--nasa-public-domain) |
@@ -68,6 +69,7 @@ source, 3D model, texture, picture, tile set, sound or font that ships without i
 | The shapes of Thuraya-2 and -3, Inmarsat-4, ViaSat-3, O3b, Globalstar second generation, O3b mPOWER | built by us in code from published dimensions | published numbers (McDowell's GCAT, CC BY 4.0, and the makers' and operators' own pages) and artists' renders looked at only; CC0 where a photograph of a model was used; ours | numbers are facts; no picture is in the file; no logo or lettering |
 <!-- 0078 r14-m2: end -->
 | The shape of OneWeb (first generation) | built by us in code from published dimensions | published numbers (eoPortal) and pictures looked at only; ours | [3b-b190-comms](#3b-b190-comms-release-190-onewebs-first-generation-built-from-dimensions-2026-11-05) | <!-- 0080 b190-comms -->
+| The shape of the Starlink V2 Mini | built by us in code from SpaceX's published dimensions | numbers from a public FCC filing; SpaceX's and HEO Robotics' pictures looked at only; ours | [3b-v2mini](#3b-v2mini-the-starlink-v2-mini-built-from-spacexs-published-dimensions-2026-12-02) |
 
 <!-- 0078 r14-m8: begin -->
 | The shapes of Luna 16's descent stage, Mars Pathfinder with Sojourner, Phoenix and the Mars 3 capsule | built by us in code from published dimensions | CC0, CC BY 2.0 or CC BY 4.0 or public domain where a picture was compared; ours | [3b-r14-m8](#3b-r14-m8-four-landers-built-from-dimensions--luna-16-mars-pathfinder-and-sojourner-phoenix-mars-3-2026-10-27) |
@@ -4732,6 +4734,24 @@ no page prints are ours, and the row says which.
 
 No logo, lettering, flag or insignia is on it. OneWeb, Eutelsat and Airbus do not endorse Space Radar, and none of them made or approved this shape.
 <!-- 0080 b190-comms: end -->
+## 3b-v2mini. The Starlink V2 Mini, built from SpaceX's published dimensions (2026-12-02)
+
+Forge internal #129 (public #999). SpaceX publishes no model of the craft and NASA's 3D Resources has none, so the file is built in code by this
+project (`tools/comms-builder/starlink_v2mini.py`, on the part library of `tools/stage-builder`). Every metre is SpaceX's own, from Exhibit B of its
+letter to the FCC of 4 October 2022; the layout is read off SpaceX's renders, its photograph of the first stack, its deployment video and HEO
+Robotics' image from orbit. **The pictures were LOOKED AT ONLY**: no mesh, no texture and no picture of anyone else's is in the file.
+`registry/models.yaml` row `starlink-v2mini` has every number, the sentence it was read from, and what is ours. Its card says "shape built from
+published dimensions and pictures; details simplified".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `starlink-v2mini.glb` (85 KB) | Starlink V2 Mini (SpaceX, Gen2 'F9-2'): a black 4.1 x 2.7 m bus with two mirror-film panels and a spine on its sky face, phased arrays, four gateway dishes, two E-band dishes and three laser terminals on its Earth face, two argon Hall thrusters, and two wings of fifteen panels, 12.8 x 4.1 m each, on V struts off the long edges | SpaceX, letter to the FCC of 4 October 2022, IBFS SAT-LOA-20200526-00055, Exhibit B (<https://planet4589.org/astro/starsim/papers/StarGen2.pdf>): bus 4.1 x 2.7 m, two arrays 12.8 x 4.1 m, 800 kg. Spaceflight Now, 2023-02-26 (<https://spaceflightnow.com/2023/02/26/spacex-unveils-first-batch-of-larger-upgraded-starlink-satellites/>): a span of about 30 m, argon Hall thrusters. The layout: SpaceX's renders of the V2 Mini and its direct-to-cell variant on eoPortal (<https://www.eoportal.org/satellite-missions/starlink>), SpaceX's 'Second generation Starlink satellites' (<https://starlink.com/public-files/Gen2StarlinkSatellites.pdf>), SpaceX's deployment video of 2023-02-28, HEO Robotics' image of STARLINK-30058 (<https://universemagazine.com/en/starlink-v2-mini-satellite-poses-for-an-orbital-image/>), all read 2026-12-02 and looked at only. The bus's thickness, the struts' length, the panel and cell counts and the Earth face's layout are ours | numbers are facts; the pictures are looked at only and are not in the file; no logo or lettering |
+
+**Credit line:**
+`3D model: built by Space Radar from SpaceX's published dimensions; layout read from SpaceX's pictures and HEO Robotics' image`
+
+No logo, lettering, flag or insignia is on it. Starlink is SpaceX's trademark; SpaceX and HEO Robotics do not endorse Space Radar, and neither made
+or approved this shape.
 ## 3aa. Three Earth-science and astronomy satellites built from dimensions and pictures — AstroSat, GOSAT and MicroCarb (release 1.9.0)
 
 NORAD 40930 (AstroSat, ISRO), 33492 (GOSAT / Ibuki, JAXA) and 64899 (MicroCarb, CNES), read in the live saved catalogue of 2026-11-05 (public #970, #959 and #961). No agency publishes a 3D model of them that this project may use (ISRO, JAXA and CNES publish pictures and dimensions; NASA's 3D Resources path list, 1 583 paths, read by name on 2026-11-05: none of the three). Each is built here in code, offline, from published numbers and from pictures; no picture or mesh is in a file, no image-to-3D model was used, and the shape is this project's, under this repository's licence. GOSAT-2 (43672) and GOSAT-GW (64694) are other buses and do not wear the GOSAT file. CFOSAT (public #960), FLEX (public #962) and Capella's Acadia craft (public #982) were not built: see the changelog's `Not yet`.
@@ -5108,6 +5128,44 @@ The catalogue "Near-Earth asteroids" (`site/js/ui/neobrowser.js`, forge #560) an
   the published formulas; the test checks six of Benner's published values. The idea of ranking asteroids by it is Asterank's;
   none of its data or code is used (its repository is MIT-licensed; its catalogue states no licence).
 
+
+## 3l-2. The cosmic web — DESI Data Release 1, CC BY 4.0 (read 2026-12-02)
+
+DESI DR1 galaxies (forge internal #21, was internal #826; `scene/deep/desi.js`, `scripts/build_deep_desi.py`, read 2026-12-02 into
+`site/data/deep/desi.json` and `desi-0.bin` to `desi-3.bin`). Licence CC BY 4.0: "The DR1 data are released under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0)" (<https://data.desi.lbl.gov/doc/releases/dr1/>, read 2026-12-02).
+
+- **Data:** the large-scale-structure clustering catalogues of DESI Data Release 1, LSScats v1.5,
+  <https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/>: `BGS_BRIGHT_NGC`, `BGS_BRIGHT_SGC`, `LRG_NGC`
+  and `LRG_SGC` `_clustering.dat.fits`, each checked against the SHA-256 DESI publishes beside them, and their `_nz.txt`. Only RA,
+  DEC and Z are read.
+- **Citation (required):** DESI Collaboration et al. 2026, *Data Release 1 of the Dark Energy Spectroscopic Instrument*, AJ 171,
+  285 (arXiv:2503.14745). The catalogues: DESI Collaboration et al. 2025, *DESI 2024 II: sample definitions, characteristics, and
+  two-point clustering statistics* (arXiv:2411.12020); Ross A.J. et al. 2025, JCAP 01, 125.
+- **What was changed (CC BY 4.0 asks us to say):** a seeded random sample, denser near us, in four levels of detail (up to 43 % of
+  the bright galaxies within z 0.1, about 3 % past z 0.3, 2.6 % of the red ones; 423 605 of 3 957 865 bright galaxies,
+  55 803 of 2 138 627 luminous red galaxies), its RA, Dec and redshift rounded to 20 arcseconds and 0.00004 in z,
+  one tile per level; each galaxy placed at the comoving distance of its redshift in the map's own cosmology (Planck 2018,
+  `data/cosmology.js`). The footprint is measured from the catalogues themselves on a 0.5 degree grid (9 745 square degrees for
+  the bright galaxies and 9 401 for the red, about 12 130 together, 29 % of the sky) and drawn as a smoothed outline of that
+  coverage (the gaps between tiles closed, holes under 150 square degrees filled); outside it nothing was observed. The colours
+  mark the two samples, not the galaxies' colours.
+- **Acknowledgement (as DESI asks, <https://data.desi.lbl.gov/doc/acknowledgments/>, read 2026-12-02):** This research used data
+  obtained with the Dark Energy Spectroscopic Instrument (DESI). DESI construction and operations is managed by the Lawrence
+  Berkeley National Laboratory. This material is based upon work supported by the U.S. Department of Energy, Office of Science,
+  Office of High-Energy Physics, under Contract No. DE–AC02–05CH11231, and by the National Energy Research Scientific Computing
+  Center, a DOE Office of Science User Facility under the same contract. Additional support for DESI was provided by the U.S.
+  National Science Foundation (NSF), Division of Astronomical Sciences under Contract No. AST-0950945 to the NSF’s National
+  Optical-Infrared Astronomy Research Laboratory; the Science and Technology Facilities Council of the United Kingdom; the Gordon
+  and Betty Moore Foundation; the Heising-Simons Foundation; the French Alternative Energies and Atomic Energy Commission (CEA);
+  the National Council of Humanities, Science and Technology of Mexico (CONAHCYT); the Ministry of Science and Innovation of
+  Spain (MICINN), and by the DESI Member Institutions: www.desi.lbl.gov/collaborating-institutions. The DESI collaboration is
+  honored to be permitted to conduct scientific research on I’oligam Du’ag (Kitt Peak), a mountain with particular significance
+  to the Tohono O’odham Nation. Any opinions, findings, and conclusions or recommendations expressed in this material are those
+  of the author(s) and do not necessarily reflect the views of the U.S. National Science Foundation, the U.S. Department of
+  Energy, or any of the listed funding agencies.
+- **On the map:** while the points are drawn, a line at the corner of the view names DESI DR1 and CC BY 4.0, says how much of
+  the sky it covers and that the rest was not observed (`ui/surveyline.js`).
 
 ## 4.7b The exoplanet explorer's extra columns — NASA Exoplanet Archive, read 2026-11-24
 

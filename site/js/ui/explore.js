@@ -687,9 +687,11 @@ export function createExplore(ctx, host) {
   for (const rung of LADDER_RUNGS) {
     // b200-c1-culture-helio (forge #148): the heliosphere is a place, a flight fetched on the press (ui/heliorung.js).
     const helio = !!rung.target && rung.target.place === 'heliosphere';
-    if (!rung.target || !(rung.target.record || helio)) continue; // the worlds are the Planets tab's
+    const web = !!rung.target && rung.target.place === 'cosmic-web'; // forge internal #21: outside DESI DR1's wedge (ui/webrung.js)
+    if (!rung.target || !(rung.target.record || helio || web)) continue; // the worlds are the Planets tab's
     const r = rowButton(rung.label, rung.distance, () => {
       if (helio) { import('./heliorung.js').then((m) => m.goHeliosphere(ctx)).catch(() => {}); return; }
+      if (web) { import('./webrung.js').then((m) => m.goCosmicWeb(ctx)).catch(() => {}); return; }
       const rec = ctx.recordById(rung.target.record);
       if (!rec) return;
       if (rec.layer && typeof ctx.isLayerOn === 'function' && !ctx.isLayerOn(rec.layer) && typeof ctx.setLayerOn === 'function') ctx.setLayerOn(rec.layer, true);

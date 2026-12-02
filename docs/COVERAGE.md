@@ -21,19 +21,19 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | systems | 51 | 51 |
 | planets | 134 | 134 |
 | stars_notable | 55 | 55 |
-| catalogues | 5 | 110 192 |
+| catalogues | 6 | 110 193 |
 | other_light | 4 | 4 |
 | sites | 62 | 62 |
-| real_models | 311 | 311 |
+| real_models | 312 | 312 |
 | model_kinds | 52 | 52 |
 | small_bodies | 22 | 22 |
-| probes | 40 | 40 |
+| probes | 44 | 44 |
 | reentries | 3 | 3 |
 | rockets | 59 | 59 |
 | oddities | 8 | 8 |
 | weather | 23 | 23 |
 | layers | 40 | 40 |
-| **all** | **1235** | **111 422** |
+| **all** | **1241** | **111 428** |
 
 | class | records | renderer | honesty (default) | heroes |
 |---|---:|---|---|---|
@@ -49,9 +49,9 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | [DWARF_PLANET](#dwarf_planet) | 9 | `worlds.js`, `glyphs.js`, `models.js`, `dwarfs.js` | measured | - |
 | [ASTEROID](#asteroid) | 31 | `models.js`, `realmodels.js`, `glyphs.js`, `kepler.js`, `moonshape.js` | modelled | - |
 | [COMET](#comet) | 5 | `models.js`, `glyphs.js`, `kepler.js` | modelled | - |
-| [ARTIFICIAL_SATELLITE](#artificial_satellite) | 255 | `sgp4.js`, `glyphs.js`, `realmodels.js`, `models.js` | measured | - |
+| [ARTIFICIAL_SATELLITE](#artificial_satellite) | 256 | `sgp4.js`, `glyphs.js`, `realmodels.js`, `models.js` | measured | - |
 | [LAUNCH_AND_ROCKET](#launch_and_rocket) | 85 | `models.js`, `ascent.js`, `realmodels.js` | illustrative | - |
-| [SPACE_PROBE](#space_probe) | 75 | `sampled.js`, `realmodels.js`, `models.js`, `glyphs.js` | measured | - |
+| [SPACE_PROBE](#space_probe) | 79 | `sampled.js`, `realmodels.js`, `models.js`, `glyphs.js` | measured | - |
 | [LANDING_SITE](#landing_site) | 76 | `models.js`, `realmodels.js`, `shadow.js` | measured | - |
 | [EXOPLANET](#exoplanet) | 185 | `systems.js`, `systemextras.js`, `exoface.js`, `exostage.js` | modelled | - |
 | [STAR](#star) | 64 | `stars3d.js`, `starfield.js`, `stardisc.js` | measured | - |
@@ -73,7 +73,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | [GALAXY_GROUP](#galaxy_group) | 1 | `localvolume.js` | measured | - |
 | [GALAXY_CLUSTER](#galaxy_cluster) | 0 | `galclusters.js`, `photogalaxy.js`, `deepvolume.js` | modelled | bullet-cluster, el-gordo |
 | [LOCAL_DUST](#local_dust) *house* | 5 | `localdust.js`, `radcliffe.js` | modelled | radcliffe-wave |
-| [COSMIC_WEB](#cosmic_web) | 0 | none yet (1.3+ (internal #826, #828; spec 0075 tasks 23 and 24): the DESI DR1 wedge with its footprint) | illustrative | - |
+| [COSMIC_WEB](#cosmic_web) | 1 | `desi.js`, `surveyline.js` | measured | - |
 | [CMB_AND_HORIZON](#cmb_and_horizon) | 2 | `shells.js`, `cmb.js` | measured | - |
 | [HELIOSPHERE](#heliosphere) *house* | 1 | `heliosphere.js` | modelled | - |
 | [SPECTRAL_SKY](#spectral_sky) | 4 | `otherlight.js` | measured | - |
@@ -84,7 +84,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 
 **Unresolved records: 0.** Every record has one class.
 
-Honesty over the 1235 records: 394 measured, 463 modelled, 378 illustrative.
+Honesty over the 1241 records: 398 measured, 465 modelled, 378 illustrative.
 
 ## The classes
 
@@ -291,8 +291,8 @@ Honesty over the 1235 records: 394 measured, 463 modelled, 378 illustrative.
 - **Measured, modelled or reconstructed:** Measured: orbits and positions. Models: NASA's own meshes are the craft; built-from-dimensions shapes are simplified and say so; a procedural stand-in says it is the kind of thing, not this one.
 - **Rights:** CelesTrak data with its usage policy; NASA models free and without copyright; built shapes MIT (this project).
 - **What is missing is tracked in:** public #267 (the art pass)
-- **Records (255):**
-  - real_models (206): `poes`, `sentinel6`, `icesat2`, `jason`, `oco2`, `cloudsat`, `calipso`, `tselina2`, `seastar`, `cygnss`, `icon`, `hinode`, `gpm`, `fermi`, `tdrs`, `soho`, `iss`, `landsat`, `bus-ssl1300`, `dscovr`, `mms`, `sdo`, `suomi`, `tess`, `hubble`, `chandra`, `swift`, `goes`, `terra`, `aqua`, `aura`, `grace`, `jwst`, `landsat8`, `spitzer`, `kepler`, `roman`, `hubble-sts31`, `msl-entry`, `msl-descent-stage`, `radarsat1`, `cygnus`, `nustar`, `xrism`, `noaa21`, `seasat`, `hitomi`, `lageos`, `ajisai`, `soyuz-ms`, `progress-ms`, `dragon-crew`, `dragon-cargo`, `shenzhou`, `tianzhou`, `starlette`, `lares`, `lares2`, `etalon`, `westpac`, `swot`, `nisar`, `ixpe`, `pace`, `starlink-v1`, `umbra`, `iceye`, `gps-iir`, `gps-iif`, `gps-iii`, `galileo-foc`, `galileo-iov`, `michibiki`, `qzs-1r`, `qzs-3`, `qzs-7`, `irnss`, `saocom`, `strix`, `terrasar-x`, `xmm-newton`, `metop`, `envisat`, `ers-1`, `sentinel-1`, `sentinel-2`, `sentinel-3`, `sentinel-5p`, `cryosat-2`, `smos`, `alos-2`, `glonass-m`, `glonass-k`, `fengyun-3`, `himawari`, `gcom-w`, `gcom-c`, `dampe`, `cses`, `scisat`, `proba-3-csc`, `proba-3-osc`, `proba-v`, `formosat-7`, `oao-2`, `oao-3`, `smap`, `jason-3`, `sorce`, `themis`, `tiangong`, `wentian`, `mengtian`, `shenzhou-orbital`, `gaia`, `earthcare`, `biomass`, `swarm`, `metop-sg-a`, `iris`, `timed`, `sert-2`, `isis-1`, `tracers`, `thuraya`, `inmarsat-4`, `viasat-3`, `o3b`, `globalstar-2`, `oneweb`, `o3b-mpower`, `wgs`, `aehf`, `muos`, `sbirs-geo`, `ao-7`, `swas`, `meteosat-msg`, `fengyun-2`, `mtg-i`, `mtg-s`, `insat-3d`, `gk2a`, `gk2b`, `meteor-m2`, `midori-2`, `resurs-dk1`, `worldview-3`, `blacksky-gen2`, `satellogic-newsat`, `planet-pelican`, `hawkeye360-block1`, `ghgsat-c`, `gaofen-1`, `cbers-4`, `cbers-4a`, `amazonia-1`, `kompsat-3`, `kompsat-5`, `cartosat-2`, `resourcesat-2`, `eos-06`, `kanopus-v`, `resurs-p`, `vostok-3ka`, `vostok-seat`, `vostok-chutes`, `voskhod-3kd`, `leonov-eva`, `sputnik-1`, `pleiades`, `spot-6-7`, `skysat`, `beidou-3-meo`, `beidou-3-igso`, `cheops`, `hxmt`, `svom`, `einstein-probe`, `radarsat-2`, `rcm`, `cosmo-skymed`, `csg`, `elektro-l`, `astrosat`, `gosat`, `microcarb`, `cubesat-1u`, `cubesat-2u`, `cubesat-3u`, `cubesat-3u-wings`, `cubesat-6u`, `cubesat-6u-wings`, `cubesat-12u`, `cubesat-12u-wings`, `kineis`, `qps-sar`, `bus-eurostar-e3000`, `bus-boeing-702`, `bus-boeing-702sp`, `bus-a2100ax`, `bus-spacebus-4000b`, `bus-geostar-2`, `bus-dfh-4`, `bus-i-3k`, `bus-i-2k`
+- **Records (256):**
+  - real_models (207): `poes`, `sentinel6`, `icesat2`, `jason`, `oco2`, `cloudsat`, `calipso`, `tselina2`, `seastar`, `cygnss`, `icon`, `hinode`, `gpm`, `fermi`, `tdrs`, `soho`, `iss`, `landsat`, `bus-ssl1300`, `dscovr`, `mms`, `sdo`, `suomi`, `tess`, `hubble`, `chandra`, `swift`, `goes`, `terra`, `aqua`, `aura`, `grace`, `jwst`, `landsat8`, `spitzer`, `kepler`, `roman`, `hubble-sts31`, `msl-entry`, `msl-descent-stage`, `radarsat1`, `cygnus`, `nustar`, `xrism`, `noaa21`, `seasat`, `hitomi`, `lageos`, `ajisai`, `soyuz-ms`, `progress-ms`, `dragon-crew`, `dragon-cargo`, `shenzhou`, `tianzhou`, `starlette`, `lares`, `lares2`, `etalon`, `westpac`, `swot`, `nisar`, `ixpe`, `pace`, `starlink-v1`, `starlink-v2mini`, `umbra`, `iceye`, `gps-iir`, `gps-iif`, `gps-iii`, `galileo-foc`, `galileo-iov`, `michibiki`, `qzs-1r`, `qzs-3`, `qzs-7`, `irnss`, `saocom`, `strix`, `terrasar-x`, `xmm-newton`, `metop`, `envisat`, `ers-1`, `sentinel-1`, `sentinel-2`, `sentinel-3`, `sentinel-5p`, `cryosat-2`, `smos`, `alos-2`, `glonass-m`, `glonass-k`, `fengyun-3`, `himawari`, `gcom-w`, `gcom-c`, `dampe`, `cses`, `scisat`, `proba-3-csc`, `proba-3-osc`, `proba-v`, `formosat-7`, `oao-2`, `oao-3`, `smap`, `jason-3`, `sorce`, `themis`, `tiangong`, `wentian`, `mengtian`, `shenzhou-orbital`, `gaia`, `earthcare`, `biomass`, `swarm`, `metop-sg-a`, `iris`, `timed`, `sert-2`, `isis-1`, `tracers`, `thuraya`, `inmarsat-4`, `viasat-3`, `o3b`, `globalstar-2`, `oneweb`, `o3b-mpower`, `wgs`, `aehf`, `muos`, `sbirs-geo`, `ao-7`, `swas`, `meteosat-msg`, `fengyun-2`, `mtg-i`, `mtg-s`, `insat-3d`, `gk2a`, `gk2b`, `meteor-m2`, `midori-2`, `resurs-dk1`, `worldview-3`, `blacksky-gen2`, `satellogic-newsat`, `planet-pelican`, `hawkeye360-block1`, `ghgsat-c`, `gaofen-1`, `cbers-4`, `cbers-4a`, `amazonia-1`, `kompsat-3`, `kompsat-5`, `cartosat-2`, `resourcesat-2`, `eos-06`, `kanopus-v`, `resurs-p`, `vostok-3ka`, `vostok-seat`, `vostok-chutes`, `voskhod-3kd`, `leonov-eva`, `sputnik-1`, `pleiades`, `spot-6-7`, `skysat`, `beidou-3-meo`, `beidou-3-igso`, `cheops`, `hxmt`, `svom`, `einstein-probe`, `radarsat-2`, `rcm`, `cosmo-skymed`, `csg`, `elektro-l`, `astrosat`, `gosat`, `microcarb`, `cubesat-1u`, `cubesat-2u`, `cubesat-3u`, `cubesat-3u-wings`, `cubesat-6u`, `cubesat-6u-wings`, `cubesat-12u`, `cubesat-12u-wings`, `kineis`, `qps-sar`, `bus-eurostar-e3000`, `bus-boeing-702`, `bus-boeing-702sp`, `bus-a2100ax`, `bus-spacebus-4000b`, `bus-geostar-2`, `bus-dfh-4`, `bus-i-3k`, `bus-i-2k`
   - model_kinds (36): `satellite-iridium`, `satellite-spacemobile`, `satellite-solarsail`, `satellite-sphere`, `satellite-navigation`, `satellite-cubesat`, `satellite-cubesat-6u`, `satellite-cubesat-1u`, `satellite-cubesat-2u`, `satellite-navigation-gps-iif`, `satellite-navigation-gps-iii`, `satellite-navigation-glonass-m`, `satellite-navigation-glonass-k`, `satellite-navigation-beidou-meo`, `satellite-oneweb`, `satellite-starlink-v1`, `satellite-starlink-v2`, `satellite-radar`, `satellite-radar-mesh`, `satellite-generic`, `satellite-comms`, `station-soyuz`, `station-progress`, `station-cygnus`, `station-tiangong`, `station-tiangong-module`, `station-shenzhou`, `station-tianzhou`, `station-dragon`, `station-dragon-cargo`, `station-generic`, `debris-shard`, `telescope-gaia`, `telescope-generic`, `telescope-jwst`, `satellite-space-telescope`
   - reentries (3): `reentry-tiangong-1`, `reentry-cz-5b-y2`, `reentry-skylab`
   - layers (10): `stations`, `notable`, `starlink-trains`, `just-launched`, `active`, `geo-ring`, `debris-notable`, `debris-field`, `visual`, `reentries`
@@ -327,10 +327,10 @@ Honesty over the 1235 records: 394 measured, 463 modelled, 378 illustrative.
 - **Dates and filters:** Horizons windows per craft (ephemerides.yaml); events dated to the minute where the mission page gives one.
 - **Measured, modelled or reconstructed:** Measured: the paths. A stand-in (sample.js, dashed halo) where Horizons cannot be read from a browser, said on the card.
 - **Rights:** Horizons data courtesy NASA/JPL-Caltech; NASA models free and without copyright.
-- **Records (75):**
+- **Records (79):**
   - real_models (30): `mro`, `parker`, `juno`, `voyager`, `cassini`, `galileo`, `pioneer`, `lro`, `osiris-rex`, `stereo`, `dawn`, `odyssey`, `rosetta`, `near`, `stardust`, `deep-impact`, `maven`, `new-horizons`, `europa-clipper`, `psyche`, `juice`, `bepicolombo`, `hera`, `lucy`, `mars-express`, `hayabusa2`, `hope`, `orion-esm`, `mariner-2`, `galileo-probe`
   - model_kinds (4): `probe-generic`, `probe-new-horizons`, `probe-mars-2020-cruise`, `probe-solar-orbiter`
-  - probes (40): `deep-jwst`, `deep-soho`, `deep-roman`, `deep-euclid`, `deep-mro`, `deep-mars-express`, `deep-mars-odyssey`, `deep-hope`, `deep-juno`, `deep-lro`, `deep-voyager-1`, `deep-voyager-2`, `deep-new-horizons`, `deep-pioneer-10`, `deep-pioneer-11`, `deep-maven`, `deep-cassini`, `deep-galileo`, `deep-mars-2020`, `deep-dawn`, `deep-rosetta`, `deep-near`, `deep-stardust`, `deep-deep-impact`, `deep-mariner-2`, `deep-galileo-probe`, `deep-parker`, `deep-solar-orbiter`, `deep-psyche`, `deep-lucy`, `deep-europa-clipper`, `deep-juice`, `deep-bepicolombo`, `deep-hera`, `deep-osiris-apex`, `deep-hayabusa2`, `deep-stereo-a`, `deep-gaia`, `deep-spitzer`, `deep-kepler`
+  - probes (44): `deep-jwst`, `deep-soho`, `deep-roman`, `deep-euclid`, `deep-mro`, `deep-mars-express`, `deep-mars-odyssey`, `deep-hope`, `deep-juno`, `deep-lro`, `deep-voyager-1`, `deep-voyager-2`, `deep-new-horizons`, `deep-pioneer-10`, `deep-pioneer-11`, `deep-maven`, `deep-cassini`, `deep-galileo`, `deep-mars-2020`, `deep-dawn`, `deep-rosetta`, `deep-near`, `deep-stardust`, `deep-deep-impact`, `deep-mariner-2`, `deep-galileo-probe`, `deep-parker`, `deep-solar-orbiter`, `deep-psyche`, `deep-lucy`, `deep-europa-clipper`, `deep-juice`, `deep-bepicolombo`, `deep-hera`, `deep-osiris-apex`, `deep-hayabusa2`, `deep-stereo-a`, `deep-gaia`, `deep-spitzer`, `deep-kepler`, `deep-tgo`, `deep-chandrayaan-2`, `deep-danuri`, `deep-mmx`
   - layers (1): `deep-space`
 
 ### LANDING_SITE
@@ -688,14 +688,16 @@ Honesty over the 1235 records: 394 measured, 463 modelled, 378 illustrative.
 
 **The cosmic web**
 
-- **Drawn by:** nothing yet; planned in 1.3+ (internal #826, #828; spec 0075 tasks 23 and 24): the DESI DR1 wedge with its footprint
-- **Default honesty:** illustrative
-- **On a weak device (T0, or after the frame latch):** Nothing is drawn.
-- **Source:** None yet; DESI DR1 (CC BY 4.0) is the candidate.
-- **Dates and filters:** Not applicable.
-- **Measured, modelled or reconstructed:** Nothing drawn.
-- **Rights:** Not applicable.
-- **Records:** none on the map today.
+- **Drawn by:** `site/js/scene/deep/desi.js`, `site/js/ui/surveyline.js`
+- **Default honesty:** measured
+- **On a weak device (T0, or after the frame latch):** Nothing is drawn nearer than 150 million light-years from the Sun (the cosmic-web rung, where the tiles are fetched; faded in by 400 million), or on any stage but the Local Group's. A phone's tier draws two of the four levels of detail (the coarse survey and the first near detail), a laptop's three; the densest near detail comes to a desktop, and the near levels only while the camera is within a few billion light-years of them. If the files do not come, nothing is drawn and no line is shown.
+- **Source:** DESI DR1: DESI Collaboration et al. 2026, Data Release 1 of the Dark Energy Spectroscopic Instrument, AJ 171, 285 (arXiv:2503.14745); its large-scale-structure clustering catalogues LSScats v1.5, BGS_BRIGHT and LRG (DESI 2024 II, arXiv:2411.12020; Ross et al. 2025, JCAP 01, 125), https://data.desi.lbl.gov/public/dr1/, read 2026-12-02 and pinned by DESI's own SHA-256.
+- **Dates and filters:** Main Survey observations from May 2021 to June 2022, released 2025; read 2026-12-02.
+- **Measured, modelled or reconstructed:** Observed (catalogue style): up to 479 408 points, a seeded random sample of DESI DR1's bright galaxies (z 0.01 to 0.5) and luminous red galaxies (z 0.4 to 1.1) with good redshifts, denser near us in four levels of detail (up to 43 % of the bright galaxies within z 0.1, about 3 % past z 0.3, 2.6 % of the red ones; the survey line's '1 in k' is the share of the two catalogues drawn now), each at its measured direction and at the comoving distance of its redshift in Planck 2018 (data/cosmology.js); each a soft point with a faint skirt laid over its neighbours, so where galaxies crowd (filaments, walls) the light builds up and where they are few (voids) it stays dark; a pile of points tends to 80 % of its colour and never passes it, so the dense survey never adds up to white; a point is larger and brighter the nearer it is to the CAMERA and its light falls with its distance from the camera (a fog, so the near side reads in front of the far one; a depth cue, not the galaxy's size or brightness), and dimmer within 1.5 billion light-years of the Sun (down to 30 % at the Sun): display choices (where, not how bright or big); blue-white the bright sample, orange the red one (the colour marks the sample). The redshift includes each galaxy's own motion, so clusters are stretched along the line of sight; not corrected. The survey is flux-limited, so it thins with distance: selection, not emptiness. The footprint: each sample's outline drawn as a thin faint line at its far end, one smoothed ring per galactic cap traced from the survey's own coverage (the gaps between its tiles closed, holes under 150 square degrees filled, the larger ones kept); DESI observed about 12 130 square degrees, 29 % of the sky, all inside the outlines; outside them the sky was not observed, so a gap is not an empty place, and nothing is extrapolated to the whole sky. The simulated style (a dashed, labelled illustration) is not drawn yet (internal #828); when it is, the legend line in the corner names both and keeps simulated apart from observed. Today that legend line names only the observed survey: its credit, licence, sky share and colours.
+- **Rights:** DESI DR1 data: CC BY 4.0 (https://data.desi.lbl.gov/doc/releases/dr1/, read 2026-12-02), cited and acknowledged as DESI asks in CREDITS.md 3l-2; changed here (sampled, denser near us, quantised, a footprint derived), and said so.
+- **What is missing is tracked in:** forge internal #21 (DS-D05; was internal #826); internal #828 (the simulated web) open
+- **Records (1):**
+  - catalogues (1): `cosmic-web`
 
 ### CMB_AND_HORIZON
 

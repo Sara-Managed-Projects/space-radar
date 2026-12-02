@@ -200,6 +200,9 @@ const DEFERRED = {
   'js/scene/deep/globular.js': 'star clusters as stars: the deep-sky coordinator fetches it on the first rung of the ladder (release 1.2.0, internal #819, #871)',
   // internal #423 (localdust.js)
   'js/scene/deep/localdust.js': 'the Sun\'s neighbourhood in dust: the deep-sky coordinator fetches it when the stellar rung is entered (internal #423)',
+  // forge internal #21 (desi.js, surveyline.js)
+  'js/scene/deep/desi.js': 'DESI DR1\'s galaxies: the deep-sky coordinator builds it on the Local Group\'s stage; its tiles come from 150 million light-years out (forge internal #21)',
+  'js/ui/surveyline.js': 'the survey\'s credit line: with scene/deep/desi.js, the first time its points are drawn',
   // 0076 W3-b (ring.js, shellneb.js)
   'js/scene/deep/ring.js': 'the Ring Nebula hero: the coordinator fetches it when M57 is near (release 1.2.0, internal #872)',
   'js/scene/deep/shellneb.js': 'the planetary nebulae\'s shared part: with the Helix or the Ring',
@@ -332,6 +335,12 @@ const DEFERRED = {
 {
   const lite = new Set([...graph(join(JS, 'embedlite.js'))].map(rel));
   for (const path of ['js/scene/systems.js', 'js/data/systems-index.js', 'js/data/systems-table.js']) check(!lite.has(path), `${path} is in the light embed's graph: an embed of the Moon would fetch the star systems`);
+  // 2026-12-02 (internal #112): the four deep-space craft's rows load with their layer, which the light embed never
+  // loads. A static import of them would put the embed over embed_first_visit_bytes (registry/budgets.yaml).
+  check(!lite.has('js/data/deepcraft.later.js'), "js/data/deepcraft.later.js is in the light embed's graph: TGO, Chandrayaan-2, Danuri and MMX load with the deep-space layer");
+  check(!boot.has('js/data/deepcraft.later.js'), 'js/data/deepcraft.later.js is in the boot graph: it loads with the deep-space layer (data/layers.js prepare)');
+  check(/prepare:\s*\(\)\s*=>\s*import\('\.\/deepcraft\.later\.js'\)/.test(readFileSync(join(JS, 'data/layers.js'), 'utf8')), 'data/layers.js loads data/deepcraft.later.js with import() in the deep-space layer\'s prepare');
+  check(!/deepcraft\.later/.test(readFileSync(join(JS, 'embedlite.js'), 'utf8')), 'js/embedlite.js never asks for data/deepcraft.later.js');
 }
 for (const [path, why] of Object.entries(DEFERRED)) {
   check(!boot.has(path), `${path} is in the boot graph again (a static import reaches it from main.js). ${why}`);

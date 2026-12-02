@@ -10,6 +10,8 @@ fails when the thing it guards is broken (tests/test_seo_pages.py was shown red 
 
   the ISS answer     the static HTML (no script) has the question as H1 and an answer sentence; the title is under 60;
                      WebPage and SoftwareApplication in the JSON-LD; /iss/ is an alias of the same page, not in the sitemap
+  families           /o/<family>-satellites.html (internal #110): the count is registry/seo-facts.yaml family_counts' with its day,
+                     each official sentence with its source and read day, the map link Find opens, sitemap, canonical, hreflang
   starlink, hub      each links the other, the ISS, and the footer's pages; a dated source line; a count with its date;
                      the index's number and day win over the registry's fallback when a build is given an index
   planets tonight    names tonight's planets with the date in the static HTML; lastmod is the build's day;
@@ -210,6 +212,45 @@ ok(c["starlink"] == 12345 and c["active"] == 18001 and c["date"] == "2026-10-01"
 pg = seo_pages.satellites_page(HOST, c, set())
 ok("about 18\u202f000" in pg.title and "1 October 2026" in pg.body, "and the page follows them")
 ok(seo_pages.satellite_counts({"snapshots": {"celestrak-active": {"items": 0}}})["from"] == "registry", "an index without the counts falls back to the registry's, with its date")
+
+# --- the satellite families (internal #110) ----------------------------------------------------------
+import seo_families  # noqa: E402
+fam_reg = yml("satellite-families.yaml")["families"]
+fam_counts = yml("seo-facts.yaml")["family_counts"]
+fam_day = _sp.date_words(str(fam_counts["as_of"]))
+clouds_js = (ROOT / "site" / "js" / "data" / "clouds.js").read_text(encoding="utf-8")
+owners_js = (ROOT / "site" / "js" / "data" / "owners.js").read_text(encoding="utf-8")
+ok(len(fam_reg) >= 8 and not any(f["id"] == "starlink" for f in fam_reg), f"eight or more families have a page, Starlink keeps its own ({len(fam_reg)})")
+for f in fam_reg:
+    fp = BUILT / "o" / f"{f['slug']}.html"
+    ok(fp.is_file(), f"o/{f['slug']}.html is built")
+    if not fp.is_file():
+        continue
+    fh = fp.read_text(encoding="utf-8")
+    ft = parse(fp)
+    n = fam_counts["families"][f["id"]]["satellites"]
+    title = re.search(r"<title>(.*?)</title>", fh).group(1)
+    ok(title.startswith(f"{f['name']} satellites") and len(title) <= 60, f"{f['id']}: the title names the family and fits a result ({title!r})")
+    ok(f"Where are the {f['name']} satellites right now?" in re.search(r"<h1>(.*?)</h1>", fh).group(1), f"{f['id']}: the H1 is the question")
+    ok(f"{n:,}".replace(",", " ") + f" " in ft.plain and fam_day in ft.plain,
+       f"{f['id']}: the count is family_counts' ({n}), with the day the catalogue was saved ({fam_day})")
+    kind, key = f["map"].split("=")
+    ok(f"../?from=family-{f['id']}#{f['map']}" in ft.hrefs and ((kind == "constellation" and f"id: '{key}'" in clouds_js) or (kind == "operator" and f"id: '{key}'" in owners_js)),
+       f"{f['id']}: the button opens the map on the family with a link Find knows (#{f['map']})")
+    for fact in f.get("facts") or []:
+        ok(re.sub(r"\s+", " ", seo_families.tidy(fact["text"])) in ft.plain and all(s["url"] in fh and _sp.date_words(str(s["read"])) in ft.plain for s in fact["sources"]),
+           f"{f['id']}: each official sentence is on the page with its source and the day it was read")
+    if not f.get("facts"):
+        ok("No official page with numbers" in ft.plain, f"{f['id']}: a family with no official numbers says so")
+    ok("Measured or computed?" in ft.plain and "Typical height" in ft.plain, f"{f['id']}: the orbit is labelled as computed from the catalogue")
+    ok(in_map(f"o/{f['slug']}.html"), f"{f['id']}: in the sitemap")
+    ok(f'<link rel="canonical" href="{HOST}/o/{f["slug"]}.html">' in fh, f"{f['id']}: canonical is its own address")
+    ok(all(f'hreflang="{h}"' in fh for h in ("en", "es", "fr", "de", "pt-BR", "ru", "uk", "zh-Hans", "hi", "he", "ar", "x-default")),
+       f"{f['id']}: hreflang names every language")
+    ok("Thing" in ld_types(fh) and "WebPage" in ld_types(fh), f"{f['id']}: WebPage and Thing JSON-LD")
+    ok(all(f"{o['slug']}.html" in ft.hrefs for o in fam_reg if o["id"] != f["id"]) and "../starlink/index.html" in ft.hrefs and "../satellites/index.html" in ft.hrefs,
+       f"{f['id']}: links every other family, Starlink and the satellite map")
+ok(all(f"../o/{f['slug']}.html" in sat.hrefs for f in fam_reg), "the satellite hub links every family page")
 
 # --- planets tonight --------------------------------------------------------------------------------
 pt_html = (BUILT / "planets-tonight" / "index.html").read_text(encoding="utf-8")

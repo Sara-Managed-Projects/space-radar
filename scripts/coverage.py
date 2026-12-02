@@ -286,6 +286,9 @@ def load_model_kinds(_d):
 
 
 _SAMPLE = ROOT / "site" / "js" / "data" / "sample.js"
+# Rows of sample.js's tables kept in a module of their own so the light embed does not fetch them (2026-12-02,
+# internal #112): read as one text with sample.js, their arrays named *_LATER in registry/visual-classes.yaml.
+_SAMPLE_LATER = (ROOT / "site" / "js" / "data" / "deepcraft.later.js",)
 
 
 _ARRAYS: dict = {}
@@ -300,7 +303,7 @@ def _sample_arrays() -> dict:
 def _read_sample_arrays() -> dict:
     """site/js/data/sample.js's hand-kept arrays, each as a list of {id, fields...}: read as text
     (the file is a module for the browser), one object per `id:` line at the array's own indent."""
-    text = _SAMPLE.read_text(encoding="utf-8")
+    text = "\n".join(p.read_text(encoding="utf-8") for p in (_SAMPLE, *_SAMPLE_LATER))
     starts = sorted((m.start(), m.group(1)) for m in re.finditer(r"^(?:export )?const ([A-Z_]+) = \[", text, re.M))
     arrays = {}
     for i, (pos, name) in enumerate(starts):

@@ -1948,6 +1948,20 @@ const OSCULATING_CRAFT = [
   },
 ];
 
+/**
+ * Rows that live in a module of their own and join the tables above when it is imported
+ * (data/deepcraft.later.js: TGO, Chandrayaan-2, Danuri and MMX, 2026-12-02, internal #112). The light
+ * embed (js/embedlite.js) reads this file through data/layers.js but never loads the deep-space layer,
+ * so their words stay out of its first visit; the deep-space layer imports that module before it
+ * builds its records (data/layers.js `prepare`). A second call with the same ids adds nothing.
+ * @param {{orbiters?: Array<Object>, osculating?: Array<Object>}} rows
+ */
+export function addDeepSpaceRows({ orbiters = [], osculating = [] } = {}) {
+  for (const [table, rows] of [[PLANET_ORBITERS, orbiters], [OSCULATING_CRAFT, osculating]]) {
+    for (const r of rows) if (!table.some((t) => t.id === r.id)) table.push(r);
+  }
+}
+
 /** @returns {Array<Object>} */
 export function sampleDeepSpace() {
   const out = [];
@@ -2031,7 +2045,9 @@ export function sampleDeepSpace() {
         // six-hourly states, and the parser refuses a coarser snapshot rather than overclaim.
         snapshotKnown: 'it ' + c.orbit + '; JPL Horizons gives its place relative to ' + world +
           ' every six hours, and between those it is carried round ' + world + ' by ' + worlds +
-          ' pull alone, which keeps it ' + c.arc,
+          ' pull alone, which keeps it ' + c.arc +
+          // A row whose JPL file is itself a forecast says so (TGO, 2026-12-02).
+          (c.forecast ? '. ' + c.forecast.replace(/\.$/, '') : ''),
         approx: true,
         approxFields: ['position along the orbit after ' + ORBITER_EPOCH_WORDS],
         // Not NO_CORS alone: for these the server's copy existing is not enough. Every snapshot
@@ -2041,7 +2057,7 @@ export function sampleDeepSpace() {
           'relative to ' + world + ', which our own server’s copy does not have at the moment. ' +
           'Until it does, this is data shipped with the app. It ' + c.orbit + '. The dot starts ' +
           'from JPL Horizons’ position for it relative to ' + world + ' on ' + ORBITER_EPOCH_WORDS +
-          ' and is carried round ' + world + ' by ' + worlds + ' pull alone. ' + c.drift,
+          ' and is carried round ' + world + ' by ' + worlds + ' pull alone. ' + c.drift + (c.forecast ? ' ' + c.forecast : ''),
       },
     });
   }

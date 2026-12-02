@@ -60,7 +60,7 @@ const CONTRACT = {
   // Spec 0061 req 9: an arrival with the world's limb in view, and the Planets tab fitted to its band.
   'scene/framing.js': ['limbFraming', 'limbAt', 'fitDistance', 'MIN_RADII', 'MIN_UP_ANGLE'],
   // Spec 0061 req 10: eight names, ranked, no rocket bodies by default (tests/test_labels_rank.mjs).
-  'ui/labels.js': ['createLabels', 'chooseLabels', 'labelTier', 'isDerelict', 'mayNameHere', 'layerNamedFrom', 'capKept', 'keepClearOf', 'LABEL_CAP', 'LABEL_POOL', 'HYSTERESIS'],
+  'ui/labels.js': ['createLabels', 'chooseLabels', 'labelTier', 'isDerelict', 'mayNameHere', 'layerNamedFrom', 'capKept', 'keepClearOf', 'farViewLabels', 'LABEL_CAP', 'LABEL_POOL', 'HYSTERESIS', 'FAR_VIEW_MLY', 'FAR_LABEL_CAP'],
   // Spec 0048 task 4: the followed object's track on the globe, and its minute marks.
   'scene/groundtrack.js': ['createGroundTrack', 'trackTimes', 'tickTimes', 'trackPoints', 'wantsTrack'],
   'ui/tracklabels.js': ['createTrackLabels'],
@@ -184,6 +184,8 @@ const CONTRACT = {
   // 0076 W3-a (globular.js): star clusters as stars; its King profile, its luminosity function and its members' file are pure for tests/test_globular.mjs.
   // internal #423 (localdust.js): the Sun's neighbourhood in dust; the coordinator fetches it on the stellar rung
   'scene/deep/localdust.js': ['createLayer', 'parseDust', 'pointsOf', 'galToEcl', 'lookFor', 'fadeFor', 'UNDER_MEASURED', 'SHAPE', 'FILES', 'SHADERS'],
+  // forge internal #21 (desi.js): DESI DR1's galaxies, their footprint and their credit; the coordinator builds it on the Local Group's stage
+  'scene/deep/desi.js': ['createLayer', 'parseTile', 'rowOf', 'distanceTable', 'mlyAt', 'pointsOf', 'ringsOf', 'outlinePositions', 'fadeFor', 'tilesFor', 'wantTile', 'fogMlyFor', 'fogAt', 'overCap', 'arrivalPose', 'lineWords', 'UNDER_MEASURED', 'SHAPE', 'ARRIVAL', 'FILES', 'SHADERS'],
   'scene/deep/globular.js': ['createLayer', 'kingDensity', 'kingSurface', 'kingTable', 'sampleRadius', 'giantCount', 'sampleGlobular', 'visibleLight', 'parseMembers', 'membersOf', 'fadeFor', 'seedOf', 'mulberry32', 'POINTS', 'MAX_DRAWN', 'FROM_PX', 'FULL_PX', 'LIMIT_MAG', 'limitFor', 'OPEN_MEMBERS', 'FLOOR', 'LF', 'UNDER_MEASURED', 'COPY_BLOCK', 'DRAWN', 'DRAWN_REAL', 'GM_FILES'],
   // 0076 W2-a (traverse.js): the Apollo 15 and 17 rover traverses, fetched by scene/tiles.js close to the Moon; pure parts for tests/test_traverse.mjs.
   'scene/traverse.js': ['createTraverses', 'parsePath', 'pathLengthKm', 'traverseFade', 'ribbonArrays', 'TRAVERSE_LOOK', 'DEPTH_PULL'],

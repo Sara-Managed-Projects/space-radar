@@ -584,8 +584,8 @@ WORDS = {"million": 1e6, "billion": 1e9}
 
 
 def distance_m(text: str) -> float:
-    """'384 400 km', '4.5 billion km', 'about 425 light-years' -> metres."""
-    t = text.replace("about", "").strip()
+    """'384 400 km', '4.5 billion km', 'about 425 light-years', 'out to 12 billion light-years' -> metres (the far end, for a range)."""
+    t = text.replace("about", "").replace("out to", "").strip()
     m = re.match(r"^([\d .]+?)\s*(million|billion)?\s*(km|light-years?)$", t)
     if not m:
         raise ValueError(f"paper_models: cannot read the distance {text!r}")

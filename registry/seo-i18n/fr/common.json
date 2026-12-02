@@ -79,5 +79,14 @@
  "902c91d94e": "Mentions légales",
  "9e0cba87ad": "Réglages des cookies",
  "081ef17923": "La carte n’exige aucun compte. Mesure d’audience seulement si tu dis oui ; jamais de publicité. Licence MIT, <1>code source sur GitHub</1>.",
- "65de2e2a3b": "Partielle"
+ "65de2e2a3b": "Partielle",
+ "f2d25f9648": "Satellites Amazon Kuiper",
+ "6b47f97577": "Satellites Iridium",
+ "01c06a7012": "Satellites Globalstar",
+ "b453ff19fd": "Satellites Qianfan",
+ "dbec44f975": "Satellites GPS",
+ "3f8ec95d6e": "Satellites Galileo",
+ "f7ac954e66": "Satellites GLONASS",
+ "879d97ed5e": "Satellites BeiDou",
+ "686d7a1f83": "Satellites OneWeb"
 }

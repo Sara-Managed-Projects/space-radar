@@ -300,6 +300,17 @@ check(rail.backWords({ selected: null, stage: 'earth' }).label === 'Back to Eart
 
 // Keyboard: Back and the chain's parents are real buttons, in the order they read.
 const railSrc = readFileSync(join(JS, 'ui/scalerail.js'), 'utf8');
+// Live 2026-12-02: at 800 px at M82 the line read "… Milky Way › Past the Local G". The earliest rungs fold, never the marked one.
+{
+  const f = rail.foldRungs;
+  check(JSON.stringify(f([60, 80, 90, 160], 3, 400, 12)) === '[]', 'foldRungs: a line that fits folds nothing');
+  check(JSON.stringify(f([60, 80, 90, 160], 3, 300, 12)) === '[0,1]', 'foldRungs: the earliest rungs fold first, with room for the "…"');
+  check(JSON.stringify(f([60, 80, 90, 160], 3, 100, 12)) === '[0,1,2]', 'foldRungs: everything but the marked rung, when it is that narrow');
+  check(!f([60, 80, 90, 160], 1, 120, 12).includes(1), 'foldRungs: the marked rung is never folded, wherever it stands');
+  check(/fit\(\);/.test(railSrc) && /sr-scalerail__more/.test(railSrc), 'the rail folds after every refresh and shows "…" for what it folded');
+  const css = readFileSync(join(JS, '..', 'css', 'finishers.css'), 'utf8');
+  check(/\.sr-scalerail__rung\[aria-current\] \{ flex: none; \}/.test(css) && /\[data-folded\]\[data-folded\] \{ display: none; \}/.test(css), 'the marked rung never shrinks, a folded one is hidden even on a phone');
+}
 const cardSrc = readFileSync(join(JS, 'ui/cards.js'), 'utf8');
 check(/el\(doc, 'button', 'sr-scalerail__back'\)/.test(railSrc) && /back\.type = 'button'/.test(railSrc), 'Back is a <button>, reachable by Tab, pressed by Enter or Space');
 check(/el\('button', 'sr-card__crumb'/.test(cardSrc) && /aria-current', 'location'/.test(cardSrc), 'a parent in the chain is a <button>; the thing itself is marked aria-current');
