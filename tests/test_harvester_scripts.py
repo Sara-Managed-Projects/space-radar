@@ -35,6 +35,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent / "helpers"))
+from deploy_script import DEPLOY, deploy_text, skip  # noqa: E402  (the deploy script is in the internal repo, forge #345)
 FIXTURES = ROOT / "tests" / "fixtures"
 
 # The only thing a dry run may do to an account is ask it questions.
@@ -337,8 +339,11 @@ def test_deploy_dry_run(tmp: Path) -> int:
 
 
 def test_site_deploy_keeps_snapshots(tmp: Path) -> int:
+    if DEPLOY is None:
+        skip("the site deploy's data/ syncs keep the harvester's data/v1/*")
+        return 0
     fake = Fake(tmp, "present")
-    proc = fake.run("scripts/deploy.sh", "--bucket", "example-bucket", "--assets-only", "--dry-run")
+    proc = fake.run(str(DEPLOY), "--bucket", "example-bucket", "--assets-only", "--dry-run")
     if proc.returncode != 0:
         return fail("deploy.sh --dry-run exited non-zero", proc)
     # Two since 2026-10-09 (internal #514): the pictures as they are, the catalogues stored as Brotli.
@@ -364,9 +369,12 @@ def test_site_deploy_says_what_it_is(tmp: Path) -> int:
     which are most of a dry run's minutes and are held by their own tests.
     Run with --profile, --region and --distribution on purpose: none of them may reach the file.
     """
+    if DEPLOY is None:
+        skip("a dry run of the site deploy prints build.json and uploads nothing")
+        return 0
     fake = Fake(tmp, "present")
     private = ("example-bucket", "example-profile", "eu-example-9", "EEXAMPLE123", "123456789012", "cloudfront", "s3://")
-    proc = fake.run("scripts/deploy.sh", "--bucket", "example-bucket", "--profile", "example-profile", "--region", "eu-example-9",
+    proc = fake.run(str(DEPLOY), "--bucket", "example-bucket", "--profile", "example-profile", "--region", "eu-example-9",
                     "--distribution", "EEXAMPLE123", "--app-only", "--strip-only", "--no-precompress", "--dry-run",
                     more_env={"SR_SHARE": "off"})
     if proc.returncode != 0:
@@ -397,7 +405,7 @@ def test_site_deploy_says_what_it_is(tmp: Path) -> int:
     for call in fake.calls():
         if call.startswith("s3 cp") or "create-invalidation" in call or ("s3 sync" in call and "--dryrun" not in call):
             return fail(f"a dry run wrote: {call}", proc)
-    text = (ROOT / "scripts" / "deploy.sh").read_text(encoding="utf-8")
+    text = deploy_text()
     if '"/build.json"' not in text:
         return fail("deploy.sh does not invalidate /build.json, and the edge keeps the app's files for a year")
     print(f"PASS: deploy.sh --dry-run prints build.json (commit {info['commit_short']}, build {info['build']}, {info['files']} files), "

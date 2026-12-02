@@ -49,6 +49,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent / "helpers"))
+from deploy_script import DEPLOY, deploy_text, skip  # noqa: E402  (the deploy script is in the internal repo, forge #345)
 sys.path.insert(0, str(ROOT / "scripts"))
 failures: list[str] = []
 HOST = "https://www.spaceradar.ai"
@@ -531,8 +533,8 @@ ics = (BUILT / "events" / "sky-events.ics").read_bytes().decode("utf-8")  # byte
 ok(ics.count("BEGIN:VEVENT") == len(evs) and ics.count("URL:https://www.spaceradar.ai/events/") == len(evs) and "\r\n" in ics,
    "the all-events feed holds every event, each with its page as URL")
 ok(all((BUILT / "events" / f).is_file() for f in ("showers.ics", "eclipses.ics", "moons.ics", "sky.ics")), "the four kind feeds exist")
-body = (ROOT / "scripts" / "deploy.sh").read_text(encoding="utf-8")
-ok('--include "*.ics" --content-type "text/calendar' in body and '--exclude "*.ics"' in body, "deploy.sh sends the calendar files as text/calendar, apart from the HTML")
+body = deploy_text()
+(ok if DEPLOY else (lambda _c, msg: skip(msg)))('--include "*.ics" --content-type "text/calendar' in body and '--exclude "*.ics"' in body, "deploy.sh sends the calendar files as text/calendar, apart from the HTML")
 
 # --- internal #106: the link-in-bio page ------------------------------------------------------------------------------------
 lk = BUILT / "links" / "index.html"
@@ -636,26 +638,29 @@ else:
     print("note: Pillow, fontTools or brotli missing here: the drawing cases are not exercised (CI installs them and runs --require-share)")
 
 # --- deploy.sh ships it ---------------------------------------------------------------------------------
-with tempfile.TemporaryDirectory() as tmp:
-    bindir = Path(tmp) / "bin"
-    bindir.mkdir()
-    log = Path(tmp) / "aws.log"
-    fake = bindir / "aws"
-    fake.write_text(f'#!/bin/sh\necho "$*" >> "{log}"\nexit 0\n', encoding="utf-8")
-    fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
-    env = dict(os.environ, PATH=f"{bindir}{os.pathsep}{os.environ.get('PATH', '')}", SR_SHARE="off")
-    r = run("bash", "scripts/deploy.sh", "--bucket", "example-bucket", "--app-only", "--dry-run", env=env)
-    calls = log.read_text(encoding="utf-8").splitlines() if log.is_file() else []
-    ok(r.returncode == 0, f"deploy.sh --app-only --dry-run: {(r.stderr or r.stdout).strip().splitlines()[-1:]}")
-    for d in ("about", "accuracy", "events", "first-pull-request", "iss", "moon-phases-tides-orbits", "nasa-eyes-alternative", "planets-tonight", "read", "satellites", "sources", "starlink", "teachers", "today"):
-        s = [c for c in calls if c.startswith("s3 sync") and f"s3://example-bucket/{d} " in c + " " and "text/calendar" not in c]  # events/'s .ics sync is held below
-        ok(len(s) == 1 and "text/html" in s[0] and "max-age=0, must-revalidate" in s[0] and "--content-encoding" not in s[0] and "--delete" in s[0],
-           f"{d}/ is synced as written, as HTML a browser revalidates on every load, with --delete")
-    cal = [c for c in calls if c.startswith("s3 sync") and "s3://example-bucket/events " in c + " " and "text/calendar" in c]
-    ok(len(cal) == 1 and re.search(r"--include \W?\*\.ics", cal[0]) is not None and "--delete" in cal[0] and "max-age=0, must-revalidate" in cal[0], "events/'s calendar files are synced once, as text/calendar, revalidated, with --delete")
-    ok(re.search(r"would upload sitemap-images\.xml \(application/xml", r.stdout) is not None, "sitemap-images.xml is uploaded as XML")
-    body = (ROOT / "scripts" / "deploy.sh").read_text(encoding="utf-8")
-    ok('"/sitemap-images.xml"' in body and 'PATHS+=("/$dir/*")' in body and "share" in body, "the invalidation names the new directories and the image sitemap; share/ has its own PNG sync")
+if DEPLOY is None:
+    skip('what the deploy script uploads of the growth pages')
+else:
+    with tempfile.TemporaryDirectory() as tmp:
+        bindir = Path(tmp) / "bin"
+        bindir.mkdir()
+        log = Path(tmp) / "aws.log"
+        fake = bindir / "aws"
+        fake.write_text(f'#!/bin/sh\necho "$*" >> "{log}"\nexit 0\n', encoding="utf-8")
+        fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+        env = dict(os.environ, PATH=f"{bindir}{os.pathsep}{os.environ.get('PATH', '')}", SR_SHARE="off")
+        r = run("bash", str(DEPLOY), "--bucket", "example-bucket", "--app-only", "--dry-run", env=env)
+        calls = log.read_text(encoding="utf-8").splitlines() if log.is_file() else []
+        ok(r.returncode == 0, f"deploy.sh --app-only --dry-run: {(r.stderr or r.stdout).strip().splitlines()[-1:]}")
+        for d in ("about", "accuracy", "events", "first-pull-request", "iss", "moon-phases-tides-orbits", "nasa-eyes-alternative", "planets-tonight", "read", "satellites", "sources", "starlink", "teachers", "today"):
+            s = [c for c in calls if c.startswith("s3 sync") and f"s3://example-bucket/{d} " in c + " " and "text/calendar" not in c]  # events/'s .ics sync is held below
+            ok(len(s) == 1 and "text/html" in s[0] and "max-age=0, must-revalidate" in s[0] and "--content-encoding" not in s[0] and "--delete" in s[0],
+               f"{d}/ is synced as written, as HTML a browser revalidates on every load, with --delete")
+        cal = [c for c in calls if c.startswith("s3 sync") and "s3://example-bucket/events " in c + " " and "text/calendar" in c]
+        ok(len(cal) == 1 and re.search(r"--include \W?\*\.ics", cal[0]) is not None and "--delete" in cal[0] and "max-age=0, must-revalidate" in cal[0], "events/'s calendar files are synced once, as text/calendar, revalidated, with --delete")
+        ok(re.search(r"would upload sitemap-images\.xml \(application/xml", r.stdout) is not None, "sitemap-images.xml is uploaded as XML")
+        body = deploy_text()
+        ok('"/sitemap-images.xml"' in body and 'PATHS+=("/$dir/*")' in body and "share" in body, "the invalidation names the new directories and the image sitemap; share/ has its own PNG sync")
 robots = (ROOT / "site" / "robots.txt").read_text(encoding="utf-8")
 ok(f"Sitemap: {HOST}/sitemap-images.xml" in robots, "robots.txt names the image sitemap")
 

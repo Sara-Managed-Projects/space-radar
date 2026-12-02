@@ -28,6 +28,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent / "helpers"))
+from deploy_script import DEPLOY, deploy_text, skip  # noqa: E402  (the deploy script is in the internal repo, forge #345)
 failures: list[str] = []
 
 
@@ -153,47 +155,50 @@ ok(seo_i18n.strip_alternates((BUILT / "lab" / "index.html").read_text(encoding="
 ok(not (BUILT / "lab" / "_template").exists(), "the contributor's starter is not built, so not uploaded")
 
 # --- 4: deploy.sh ships it ------------------------------------------------------------------
-with tempfile.TemporaryDirectory() as tmp:
-    bindir = Path(tmp) / "bin"
-    bindir.mkdir()
-    log = Path(tmp) / "aws.log"
-    fake = bindir / "aws"
-    fake.write_text(f'#!/bin/sh\necho "$*" >> "{log}"\nexit 0\n', encoding="utf-8")
-    fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
-    env = dict(os.environ, PATH=f"{bindir}{os.pathsep}{os.environ.get('PATH', '')}", SR_SHARE="off")
-    r = run("bash", "scripts/deploy.sh", "--bucket", "example-bucket", "--app-only", "--dry-run", env=env)
-    calls = log.read_text(encoding="utf-8").splitlines() if log.is_file() else []
-    o_sync = [c for c in calls if c.startswith("s3 sync") and "s3://example-bucket/o" in c]
-    ok(r.returncode == 0, f"deploy.sh --app-only --dry-run runs against a fake aws\n{r.stdout if r.returncode else ''}\n{r.stderr if r.returncode else ''}")
-    ok(len(o_sync) == 1 and "text/html" in o_sync[0] and "--delete" in o_sync[0] and "max-age=0, must-revalidate" in o_sync[0],
-       f"the built o/ is synced as HTML a browser revalidates on every load, with --delete ({o_sync})")
-    # Stored compressed or negotiated (internal #514): the code goes up as Brotli with a gzip copy
-    # under _gz/, and every page a crawler reads goes up as written.
-    def sync(prefix):
-        # The source maps go to js/ and vendor/ too, as JSON and as written (internal #515): not code.
-        return [c for c in calls if c.startswith("s3 sync") and f" s3://example-bucket/{prefix} " in c and "--include *.map" not in c]
-    maps = [c for c in calls if c.startswith("s3 sync") and "--include *.map" in c]
-    ok(len(maps) == 2 and all("application/json" in c and "--content-encoding" not in c and "--delete" in c for c in maps),
-       f"the source maps of js/ and vendor/ go up as JSON beside the code ({len(maps)})")
-    ok(all(sync(d) and all("--content-encoding br" in c for c in sync(d)) for d in ("css", "js", "vendor")),
-       "css/, js/ and vendor/ are stored as Brotli")
-    ok(all(sync(f"_gz/{d}") and all("--content-encoding gzip" in c for c in sync(f"_gz/{d}")) for d in ("css", "js", "vendor")),
-       "their gzip copies go under _gz/")
-    lab_sync = [c for c in calls if c.startswith("s3 sync") and " s3://example-bucket/lab " in c]
-    ok(len(lab_sync) == 1 and "/site/lab " not in lab_sync[0] and "text/html" in lab_sync[0] and "--delete" in lab_sync[0],
-       f"lab/ is uploaded from the build, with its head tags, not from site/lab/ ({lab_sync})")
-    ok(all(sync(d) and not any("--content-encoding" in c for c in sync(d)) for d in ("o", "t", "press")),
-       "the pages a crawler reads (o/, t/, press/) are uploaded as written")
-    ok("SEO ok" in r.stdout, "deploy.sh builds the pages and holds them to check_seo.py before it uploads")
-    smap = (BUILT / "sitemap-pages.xml").read_text(encoding="utf-8") if (BUILT / "sitemap-pages.xml").is_file() else ""
-    ok("/press/index.html</loc>" in smap, "the sitemap names the press page (internal #398)")
-    for name, typ in (("robots.txt", "text/plain"), ("sitemap.xml", "application/xml"), ("sitemap-pages.xml", "application/xml"),
-                      ("404.html", "text/html"), ("index.html", "text/html")):
-        ok(re.search(rf"would upload {re.escape(name)} \({re.escape(typ)}", r.stdout) is not None,
-           f"{name} is uploaded as {typ}")
-    body = (ROOT / "scripts" / "deploy.sh").read_text(encoding="utf-8")
-    ok(all(p in body for p in ('"/o/*"', '"/robots.txt"', '"/sitemap.xml"', '"/sitemap-pages.xml"', '"/404.html"')),
-       "the invalidation names /o/*, /robots.txt, /sitemap.xml, /sitemap-pages.xml and /404.html")
+if DEPLOY is None:
+    skip('4: what the deploy script uploads of the pages')
+else:
+    with tempfile.TemporaryDirectory() as tmp:
+        bindir = Path(tmp) / "bin"
+        bindir.mkdir()
+        log = Path(tmp) / "aws.log"
+        fake = bindir / "aws"
+        fake.write_text(f'#!/bin/sh\necho "$*" >> "{log}"\nexit 0\n', encoding="utf-8")
+        fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+        env = dict(os.environ, PATH=f"{bindir}{os.pathsep}{os.environ.get('PATH', '')}", SR_SHARE="off")
+        r = run("bash", str(DEPLOY), "--bucket", "example-bucket", "--app-only", "--dry-run", env=env)
+        calls = log.read_text(encoding="utf-8").splitlines() if log.is_file() else []
+        o_sync = [c for c in calls if c.startswith("s3 sync") and "s3://example-bucket/o" in c]
+        ok(r.returncode == 0, f"deploy.sh --app-only --dry-run runs against a fake aws\n{r.stdout if r.returncode else ''}\n{r.stderr if r.returncode else ''}")
+        ok(len(o_sync) == 1 and "text/html" in o_sync[0] and "--delete" in o_sync[0] and "max-age=0, must-revalidate" in o_sync[0],
+           f"the built o/ is synced as HTML a browser revalidates on every load, with --delete ({o_sync})")
+        # Stored compressed or negotiated (internal #514): the code goes up as Brotli with a gzip copy
+        # under _gz/, and every page a crawler reads goes up as written.
+        def sync(prefix):
+            # The source maps go to js/ and vendor/ too, as JSON and as written (internal #515): not code.
+            return [c for c in calls if c.startswith("s3 sync") and f" s3://example-bucket/{prefix} " in c and "--include *.map" not in c]
+        maps = [c for c in calls if c.startswith("s3 sync") and "--include *.map" in c]
+        ok(len(maps) == 2 and all("application/json" in c and "--content-encoding" not in c and "--delete" in c for c in maps),
+           f"the source maps of js/ and vendor/ go up as JSON beside the code ({len(maps)})")
+        ok(all(sync(d) and all("--content-encoding br" in c for c in sync(d)) for d in ("css", "js", "vendor")),
+           "css/, js/ and vendor/ are stored as Brotli")
+        ok(all(sync(f"_gz/{d}") and all("--content-encoding gzip" in c for c in sync(f"_gz/{d}")) for d in ("css", "js", "vendor")),
+           "their gzip copies go under _gz/")
+        lab_sync = [c for c in calls if c.startswith("s3 sync") and " s3://example-bucket/lab " in c]
+        ok(len(lab_sync) == 1 and "/site/lab " not in lab_sync[0] and "text/html" in lab_sync[0] and "--delete" in lab_sync[0],
+           f"lab/ is uploaded from the build, with its head tags, not from site/lab/ ({lab_sync})")
+        ok(all(sync(d) and not any("--content-encoding" in c for c in sync(d)) for d in ("o", "t", "press")),
+           "the pages a crawler reads (o/, t/, press/) are uploaded as written")
+        ok("SEO ok" in r.stdout, "deploy.sh builds the pages and holds them to check_seo.py before it uploads")
+        smap = (BUILT / "sitemap-pages.xml").read_text(encoding="utf-8") if (BUILT / "sitemap-pages.xml").is_file() else ""
+        ok("/press/index.html</loc>" in smap, "the sitemap names the press page (internal #398)")
+        for name, typ in (("robots.txt", "text/plain"), ("sitemap.xml", "application/xml"), ("sitemap-pages.xml", "application/xml"),
+                          ("404.html", "text/html"), ("index.html", "text/html")):
+            ok(re.search(rf"would upload {re.escape(name)} \({re.escape(typ)}", r.stdout) is not None,
+               f"{name} is uploaded as {typ}")
+        body = deploy_text()
+        ok(all(p in body for p in ('"/o/*"', '"/robots.txt"', '"/sitemap.xml"', '"/sitemap-pages.xml"', '"/404.html"')),
+           "the invalidation names /o/*, /robots.txt, /sitemap.xml, /sitemap-pages.xml and /404.html")
 
 shutil.rmtree(BUILT, ignore_errors=True)
 if failures:

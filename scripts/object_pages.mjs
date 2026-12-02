@@ -37,6 +37,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const JS = join(ROOT, 'site/js');
 const L = await import(join(JS, 'data/layers.js'));
+// The hand-kept layers' rows (data/sample.js) load with their layers' prepare() (forge internal #737): load them here as the app does.
+await L.prepareSamples();
+// The four deep-space craft whose rows load with their layer (data/deepcraft.later.js): the app imports it in
+// loadLayer; this script calls the layer's sample() directly, so it imports it here.
+await import(join(JS, 'data/deepcraft.later.js'));
 const P = await import(join(JS, 'data/parsers.js'));
 const C = await import(join(JS, 'ui/cards.js'));
 const SRC = await import(join(JS, 'data/sources.js'));

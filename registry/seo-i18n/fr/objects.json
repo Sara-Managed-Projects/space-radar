@@ -1262,5 +1262,11 @@
  "76d19cc7d1": "Sources officielles : <1/>, consulté le {d1} ; <2/>, consulté le {d2}.",
  "cc6ef51048": "{name} est le système russe de navigation par satellite ; ses essais en vol ont commencé en {d1} avec le lancement de Kosmos-{n1}.",
  "7c59f2da27": "{name} est le système de navigation par satellite de la Chine, sujet d’un livre blanc publié le {d1} par le Bureau d’information du Conseil des affaires d’État.",
- "315495fc1d": "Le plus ancien encore en service a été lancé le {d1}."
+ "315495fc1d": "Le plus ancien encore en service a été lancé le {d1}.",
+ "f81323aeaf": "L’orbiteur indien cartographie la Lune depuis une orbite polaire depuis {n1}, même si l’atterrisseur Vikram qu’il y a emmené a été perdu à l’atterrissage.",
+ "1471eb726d": "La carte dessine une sonde générique — le type d’objet, pas cet objet précis.",
+ "c464b179f2": "Première mission de la Corée du Sud vers la Lune, elle emporte la ShadowCam de la NASA pour regarder au fond des cratères proches des pôles où le Soleil ne brille jamais.",
+ "dd6e3bb784": "L’orbiteur de l’ESA renifle l’air de Mars à la recherche de méthane et d’autres gaz à l’état de traces, et relaie ce que les rovers de la NASA envoient sur Terre.",
+ "1b6361fc3f": "{name} est un engin spatial dans le Système solaire, en route vers Phobos, la lune de Mars.",
+ "f55fc5e98c": "L’engin de la JAXA a quitté la Terre en {d1} pour Mars, où il se posera sur la lune Phobos et en rapportera au moins {n1} grammes sur Terre en {n2}."
 }

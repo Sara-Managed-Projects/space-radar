@@ -18,16 +18,29 @@
 
 import { load } from './sources.js';
 import { parseCelestrakGP, parseLaunches, parseComets, parseHorizonsVectors, parseNeoApproaches, parseExoplanets, parseDso, parseGdacsCyclones, isGeostationary, skyToSunInertialKm } from './parsers.js';
-import {
-  sampleAsteroids,
-  namedAsteroids,
-  namedComets,
-  sampleDeepSpace,
-  sampleReentries,
-  handKeptSites,
-  sampleOddities,
-  farBodies,
-} from './sample.js';
+// data/sample.js (with data/sites.js and data/oddities.js, about 85 kB minified) holds the rows of seven layers the
+// light embed never loads (forge internal #737). It is fetched by those layers' prepare(), here in loadLayer, and
+// never by js/embedlite.js, which loads the worlds and the stations only (registry/budgets.yaml
+// embed_first_visit_bytes). main.js imports it statically, so the full map's boot graph and its preloads are as
+// before and this import() answers from the module map. A layer's `sample`/`always` below reads it only after its
+// prepare() has run; called before that, it throws, and loadLayer's catch reports the layer as not loaded.
+let SAMPLE = null;
+/** Load data/sample.js once; what every layer whose rows live there awaits first. Scripts that call a row's `sample()` directly await it too. */
+export function prepareSamples() {
+  return SAMPLE ? Promise.resolve(SAMPLE) : import('./sample.js').then((m) => (SAMPLE = m));
+}
+const fromSample = (name) => (...args) => {
+  if (!SAMPLE) throw new Error(`data/sample.js is not loaded yet (${name}): await the layer's prepare() first`);
+  return SAMPLE[name](...args);
+};
+const handKeptSites = fromSample('handKeptSites');
+const sampleOddities = fromSample('sampleOddities');
+const farBodies = fromSample('farBodies');
+const namedComets = fromSample('namedComets');
+const sampleAsteroids = fromSample('sampleAsteroids');
+const namedAsteroids = fromSample('namedAsteroids');
+const sampleDeepSpace = fromSample('sampleDeepSpace');
+const sampleReentries = fromSample('sampleReentries');
 import { worldRecords } from '../scene/worlds.js';
 import { EXOTICS } from './exotics.js';
 import { COPY, t, fmt } from '../copy/en.js';
@@ -991,6 +1004,7 @@ export const LAYERS = [
     // kept in registry/sites.yaml and mirrored into data/sites.js by scripts/gen_sites_js.py.
     source: null,
     sample: handKeptSites,
+    prepare: prepareSamples,
     propagator: 'fixed',
     frame: 'earth-fixed',
     moments: { wonder: true, now: true, next: false },
@@ -1015,6 +1029,7 @@ export const LAYERS = [
     // the registry copy. Not `sample`: they are not standing in for a feed, they are the thing.
     source: null,
     sample: sampleOddities,
+    prepare: prepareSamples,
     // Per RECORD, not per layer: a heliocentric car is `kepler`, a lunar photograph is `fixed` in
     // moon-fixed, a museum case is `fixed` in earth-fixed, and one row has no propagator at all.
     // These two fields are what the app falls back to and neither is ever reached, because every
@@ -1056,6 +1071,7 @@ export const LAYERS = [
     // Borisov is a comet: its glyph follows its klass already, and its colour does here, because
     // a layer colour outranks the class colour in scene/glyphs.js colourOf.
     sample: () => farBodies().map((r) => (r.klass === 'comet' ? { ...r, colour: C.comet } : r)),
+    prepare: prepareSamples,
     propagator: 'kepler',
     frame: 'sun-inertial',
     moments: { wonder: true, now: false, next: false },
@@ -1162,6 +1178,7 @@ export const LAYERS = [
     defaultOn: false,
     // Halley, where it is today, whatever the snapshot holds (and when there is none at all).
     always: namedComets,
+    prepare: prepareSamples,
     select: cometsWorthDrawing,
     budget: { maxItems: 60, rank: byBrightNow },
     colour: C.comet,
@@ -1180,6 +1197,7 @@ export const LAYERS = [
     sources: ['jpl-cad', 'jpl-sbdb-neo'],
     parse: 'neo-approaches',
     sample: sampleAsteroids,
+    prepare: prepareSamples,
     // The five a visitor asks for by name (Apophis, Bennu, Didymos, Vesta, Phaethon), each on JPL's
     // orbit with its phase: rows of this layer whatever the week's close-approach table holds.
     always: namedAsteroids,
@@ -1202,12 +1220,18 @@ export const LAYERS = [
     source: 'horizons-deep-space',
     parse: 'horizons-vectors',
     sample: sampleDeepSpace,
+    // Four craft (TGO, Chandrayaan-2, Danuri, MMX; internal #112) are rows of data/deepcraft.later.js, which adds
+    // them to sampleDeepSpace() when imported: here, before the layer builds its records, and never in the light
+    // embed, which does not load this layer (registry/budgets.yaml embed_first_visit_bytes).
+    // Both after data/sample.js itself (prepareSamples above), which deepcraft.later.js adds its rows to.
+    prepare: () => prepareSamples().then(() => import('./deepcraft.later.js')),
     propagator: 'kepler', // records also carry `sampled`; the propagator is per record
     frame: 'sun-inertial',
     moments: { wonder: true, now: false, next: false },
     defaultOn: false,
     select: all,
-    budget: { maxItems: 40 },
+    // 44 records since 2026-12-02 (internal #112); at 40 the last four of sampleDeepSpace() were cut.
+    budget: { maxItems: 48 },
     colour: C.probe,
     glyph: 'probe',
     nearKm: 1000000,
@@ -1326,6 +1350,7 @@ export const LAYERS = [
     klass: 'debris',
     source: 'space-track-tip',
     sample: sampleReentries,
+    prepare: prepareSamples,
     propagator: 'fixed',
     frame: 'earth-fixed',
     moments: { wonder: false, now: false, next: true },
@@ -1513,6 +1538,8 @@ export async function loadLayerDetailed(layer, nowMs) {
   let result = null;
 
   try {
+    // A layer whose rows come partly from a module of their own loads it first (deep-space: data/deepcraft.later.js).
+    if (typeof layer.prepare === 'function') await layer.prepare();
     // `bundled` is the registry's reserved literal for records that live in this repository; it is
     // not a source to fetch, so it is not an id here and the bundledText path below is what runs.
     const ids = (Array.isArray(layer.sources) ? layer.sources : layer.source ? [layer.source] : []).filter((id) => id !== 'bundled');
