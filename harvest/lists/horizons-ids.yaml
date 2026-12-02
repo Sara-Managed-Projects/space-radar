@@ -122,3 +122,37 @@ ids:
   # Added 2026-11-16 (internal #112, review of positions): Solar Orbiter was drawn from a year-old orbit, 97.6 million km
   # from where it is (the dot at the perihelion of 1 Jan 2026). Horizons -144 is current; six hours for its flybys.
   - {id: "-144", name: "Solar Orbiter",              app_id: deep-solar-orbiter, step: "'6 h'"}
+  # Added 2026-12-02 (internal #112): four craft at work beyond Earth. Each id was checked live on 2026-12-02: the
+  # object header (COMMAND='<id>', OBJ_DATA=YES, MAKE_EPHEM=NO) names the craft, and a VECTORS request with exactly
+  # this list's params and the row's own center/step/window (the harvester's own code, harvest/run.py _fetch_list, run
+  # once by hand for these four rows on 2026-12-02 at 08:54 UTC, with the `params:` block of
+  # PR #1507, which puts back the one the 17 Nov merge dropped) returned the rows below. What the header said:
+  #   id    header revised  what the trajectory is                                    file ends     rows
+  #   -143  2026-01-13      ESA's: "data-fit through 2025-Jun-21, short-term predicts,  2039-Jan-04   361 (6 h, 45 d each side)
+  #                         then reference trajectory after 2025-Oct-21", so today is
+  #                         a LONG-TERM FORECAST; the card says so (data/sample.js)
+  #   -152  2026-11-20      ISRO's, fit to tracking through 2026-Nov-18, prediction    2026-Dec-29   290 (clamped)
+  #                         after. The header's table says 2026-Dec-11 21:00, but the
+  #                         refusal says "No ephemeris ... after A.D. 2026-DEC-29
+  #                         11:00 UT", and the clamped request ran to 12-29 06:00
+  #   -155  2026-11-20      KARI's, "Tag-up w/data through November 19, prediction     2027-Jun-03   361
+  #                         thereafter"
+  #   -239  2026-11-10      JAXA's, tracking through 2026-11-09, prediction after;     2026-Dec-21   49 (1 d, clamped)
+  #                         launched 2026-10-19, so its window starts 30 days back
+  #                         (120 would ask for a time before launch, which Horizons
+  #                         refuses, and the harvester clamps only one side)
+  # TGO, Chandrayaan-2 and Danuri circle a world, so they take `center:` and six hours over 45 days like the rows
+  # above. The two at the Moon lap it in under two hours, as LRO does, so they are asked for relative to the Moon
+  # (500@301): their six-hourly states joined by the Moon's pull stay within 26 km (Chandrayaan-2) and 6 km (Danuri)
+  # of Horizons' own 10-minute states over 2026-09-22..10-22, and TGO's (500@499) within 68 km.
+  # MMX is NOT round Mars yet: it arrives in August 2027, and until then it is on its own path round the Sun, so it
+  # is heliocentric and daily. Hermite through every 24th of Horizons' hourly vectors is within 4.2 km of them from
+  # 2026-10-25 on (4 639 km on 2026-10-20, the day after launch, in Earth's pull: outside the window now). WHEN IT
+  # REACHES MARS (August 2027) its row needs `center: "'500@499'"`, six hours and 45 days, and its record in
+  # data/sample.js needs to move to PLANET_ORBITERS.
+  # LEFT OUT that day: none of the four. (Danuri's orbit dips to 47 km above the Moon; tests/test_deep_space.mjs
+  # holds it above 30 km, not the 50 the older rows meet.)
+  - {id: "-143", name: "ExoMars Trace Gas Orbiter",  app_id: deep-tgo, center: "'500@499'", step: "'6 h'", window: {before: 45d, after: 45d}}
+  - {id: "-152", name: "Chandrayaan-2 orbiter",      app_id: deep-chandrayaan-2, center: "'500@301'", step: "'6 h'", window: {before: 45d, after: 45d}}
+  - {id: "-155", name: "Danuri (KPLO)",              app_id: deep-danuri, center: "'500@301'", step: "'6 h'", window: {before: 45d, after: 45d}}
+  - {id: "-239", name: "MMX (Martian Moons eXploration)", app_id: deep-mmx, window: {before: 30d, after: 120d}}

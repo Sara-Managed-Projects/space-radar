@@ -68,7 +68,8 @@ check(JSON.stringify(ended.map((r) => r.id)) === JSON.stringify(['deep-cassini',
     check(rows.every((r) => r.id !== String(md.horizonsId)), `${rec.id}: the harvester must not ask Horizons for it today (its trajectory has ended)`);
   }
 }
-check(records.length === 30, `the deep-space layer holds thirty craft that are somewhere today (found ${records.length})`);
+// 2026-12-02 (internal #112): TGO, Chandrayaan-2, Danuri and MMX made it 34.
+check(records.length === 34, `the deep-space layer holds thirty-four craft that are somewhere today (found ${records.length})`);
 check(byId.size === records.length, 'record ids are unique');
 
 // Every id the harvester fetches has a record under the app id the list names, with the same name.
@@ -159,6 +160,10 @@ const HORIZONS = {
     claims: [['2026-12-21', 0, 1000, 'within 1 000 km for three months'], ['2027-03-21', 5000, 8000, '7 000 km for six']] },
   'deep-kepler': { epoch: '2026-09-22', at: { '2026-09-22': [-76820248, -136181611, 1221120], '2026-12-21': [122189358, -94795044, 249860], '2027-03-21': [94467965, 112870596, -1117433] },
     claims: [['2026-12-21', 0, 3000, 'within 3 000 km for three months'], ['2027-03-21', 12000, 17000, '16 000 km for six']] },
+  // MMX joined on 2026-12-02 (internal #112), cruising to Mars. Same query, COMMAND='-239', fetched that day; its
+  // elements are for 1 December (it launched on 19 October) and JPL's file ends 21 December.
+  'deep-mmx': { epoch: '2026-12-01', at: { '2026-12-01': [46713214, 144779118, 1054902], '2026-12-21': [-6177032, 158821247, 1394147] },
+    claims: [['2026-12-21', 3000, 5000, 'within 5 000 km to 21 December 2026']] },
 };
 const TELESCOPES = new Set(['deep-gaia', 'deep-spitzer', 'deep-kepler']);
 const ADDED = [...Object.keys(HORIZONS).filter((id) => id !== 'deep-spitzer' && id !== 'deep-kepler'), 'deep-hope'];
@@ -194,7 +199,10 @@ for (const [id, h] of Object.entries(HORIZONS)) {
 //   6. a snapshot that cannot place them (heliocentric, or coarser than six hours) is refused.
 const ROUND = {
   'deep-mro': 'mars', 'deep-mars-express': 'mars', 'deep-hope': 'mars', 'deep-juno': 'jupiter', 'deep-lro': 'moon',
+  // 2026-12-02 (internal #112); their answers are in a second fixture, horizons-round-a-world-2.json.
+  'deep-tgo': 'mars', 'deep-chandrayaan-2': 'moon', 'deep-danuri': 'moon',
 };
+const ADDED_ROUND = ['deep-tgo', 'deep-chandrayaan-2', 'deep-danuri'];
 // JPL Horizons, EPHEM_TYPE=VECTORS, CENTER='500@499' (Mars; 599 Jupiter, 301 the Moon), VEC_TABLE=2,
 // OUT_UNITS=KM-S, 00:00 TDB on the date, fetched 2026-09-22, to 0.1 km. The first date is the
 // stand-in's own epoch; the others are where its `drift` sentence makes a claim, with the range of
@@ -210,6 +218,13 @@ const ROUND_HORIZONS = {
     claims: [['2026-10-11', 0, 6000, 'within 6 000 km until its close pass of 11 October 2026'], ['2026-10-13', 20000, Infinity, 'wrong after it']] },
   'deep-lro': { at: { '2026-09-22': [-1673.3, -729.4, 131.4], '2026-10-06': [1629.2, 728.2, 323.2], '2026-10-22': [-464.8, 55.8, 1760.7] },
     claims: [['2026-10-06', 0, 100, 'within 100 km of it for two weeks'], ['2026-10-22', 400, 800, 'about 600 km off after a month']] },
+  // Same queries, fetched 2026-12-02 (COMMAND='-143' from Mars, '-152' and '-155' from the Moon).
+  'deep-tgo': { at: { '2026-09-22': [1021.1, -3337.4, -1456.6], '2026-09-23': [-809.3, 380.6, -3648], '2026-10-06': [-891.6, -3679.3, -51.3] },
+    claims: [['2026-09-23', 300, 600, 'about 500 km from it after a day'], ['2026-10-06', 3800, 8000, 'after two weeks where it is on that ring is not known']] },
+  'deep-chandrayaan-2': { at: { '2026-09-22': [290.8, -926.6, -1544.3], '2026-09-23': [459.9, -1650.9, 643.7], '2026-10-06': [201.5, -577.9, -1733.6] },
+    claims: [['2026-09-23', 0, 100, 'within 100 km of it for a day'], ['2026-10-06', 1000, 1600, 'about 1 300 km off after two weeks']] },
+  'deep-danuri': { at: { '2026-09-22': [38, -92.7, -1788.6], '2026-09-23': [-521, 624, -1603.8], '2026-10-06': [-534, 653.2, -1595.5] },
+    claims: [['2026-09-23', 0, 100, 'within 100 km of it for a day'], ['2026-10-06', 1000, 1600, 'about 1 300 km off after two weeks']] },
 };
 // The UTC instant of 00:00 TDB on a date: the orbiters are on the UTC clock (data/parsers.js).
 const atTdb = (iso) => at(iso) - TDB_MINUS_UTC_MS;
@@ -246,12 +261,22 @@ const radius = (p) => Math.hypot(p.x, p.y, p.z);
 // The snapshot as the harvester writes it once horizons-ids.yaml asks for these relative to their
 // world, cut from real answers: tests/fixtures/snapshots/horizons-round-a-world.json says which.
 const ROUND_FX = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/snapshots/horizons-round-a-world.json'), 'utf8'));
+// The three added 2026-12-02 come from a second file of the same shape (fetched that day, TIME_TYPE=UT); merged here.
+{
+  const more = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/snapshots/horizons-round-a-world-2.json'), 'utf8'));
+  Object.assign(ROUND_FX.body, more.body);
+  Object.assign(ROUND_FX.truth, more.truth);
+}
 const ROUND_FX_TRUTH_JUNO = () => ROUND_FX.truth['-61'];
 const roundLive = new Map(parseHorizonsVectors(ROUND_FX.body, sampleDeepSpace()).map((r) => [r.id, r]));
 // The worst distance from JPL's finer-step truth each card allows ("within about 160 km" and so
 // on), measured over 2026-09-22..10-22 in data/sample.js; Juno's is at its perijove, 2026-10-11
 // 22:59 TDB, which the fixture straddles.
-const ARC_KM = { 'deep-mro': 165, 'deep-mars-express': 92, 'deep-hope': 1, 'deep-juno': 950, 'deep-lro': 7 };
+const ARC_KM = { 'deep-mro': 165, 'deep-mars-express': 92, 'deep-hope': 1, 'deep-juno': 950, 'deep-lro': 7,
+  'deep-tgo': 70, 'deep-chandrayaan-2': 30, 'deep-danuri': 7 };
+// How low each may be drawn. Danuri's own orbit dips to 47 km above the Moon (Horizons -155, 2026-09-22..10-22), so
+// 50 km, which every other craft here clears, would fail the real orbit; 30 still catches a craft drawn into the ground.
+const FLOOR_KM = { 'deep-danuri': 30 };
 
 for (const [id, world] of Object.entries(ROUND)) {
   const rec = byId.get(id);
@@ -307,8 +332,9 @@ for (const [id, world] of Object.entries(ROUND)) {
     const p = propagate(rec, t);
     lowest = Math.min(lowest, p ? radius(p) : -Infinity);
   }
-  check(lowest > R + 50, `${id}: the stand-in comes within ${Math.round(lowest - R)} km of ${world}'s surface`);
-  check(lowestLive > R + 50, `${id}: the snapshot comes within ${Math.round(lowestLive - R)} km of ${world}'s surface`);
+  const floor = FLOOR_KM[id] || 50;
+  check(lowest > R + floor, `${id}: the stand-in comes within ${Math.round(lowest - R)} km of ${world}'s surface`);
+  check(lowestLive > R + floor, `${id}: the snapshot comes within ${Math.round(lowestLive - R)} km of ${world}'s surface`);
 
   // 3. The snapshot's arcs against JPL's own finer steps.
   const truth = ROUND_FX.truth[String(md.horizonsId)];
@@ -405,7 +431,7 @@ for (const [id, world] of Object.entries(ROUND)) {
   check(spaced > WORLD_RADIUS_KM.jupiter + 5000, `Juno's orbit line comes within ${Math.round(spaced - WORLD_RADIUS_KM.jupiter)} km of Jupiter`);
 }
 // One sentence each, sourced in the comment beside it; the older rows' notes predate that rule.
-for (const id of ADDED) {
+for (const id of [...ADDED, ...ADDED_ROUND]) {
   const note = byId.get(id) && byId.get(id).meta.note;
   check(typeof note === 'string' && note.endsWith('.') && !/\.\s+[A-Z]/.test(note.slice(0, -1)), `${id}: the note is one sentence: "${note}"`);
 }
@@ -459,7 +485,10 @@ function horizonsText(t0Ms, r, v) {
     ['lucy', 'deep-lucy'], ['juice', 'deep-juice'], ['jupiter icy moons', 'deep-juice'], ['bepicolombo', 'deep-bepicolombo'],
     ['hera', 'deep-hera'], ['osiris-apex', 'deep-osiris-apex'], ['osiris-rex', 'deep-osiris-apex'], ['apex', 'deep-osiris-apex'],
     ['hayabusa', 'deep-hayabusa2'], ['hope', 'deep-hope'], ['emirates', 'deep-hope'], ['stereo', 'deep-stereo-a'],
-    ['mars express', 'deep-mars-express'], ['lro', 'deep-lro'], ['lunar reconnaissance', 'deep-lro'], ['gaia', 'deep-gaia']]) {
+    ['mars express', 'deep-mars-express'], ['lro', 'deep-lro'], ['lunar reconnaissance', 'deep-lro'], ['gaia', 'deep-gaia'],
+    // 2026-12-02 (internal #112)
+    ['tgo', 'deep-tgo'], ['trace gas', 'deep-tgo'], ['exomars', 'deep-tgo'], ['chandrayaan-2', 'deep-chandrayaan-2'],
+    ['danuri', 'deep-danuri'], ['kplo', 'deep-danuri'], ['mmx', 'deep-mmx'], ['martian moons', 'deep-mmx']]) {
     const hit = findMatches(index, q).hits[0];
     check(hit && hit.record.id === id, `search "${q}" finds ${id} first (got ${hit && hit.record.id})`);
   }
@@ -507,7 +536,7 @@ for (const [id, [file, name]] of Object.entries(MADE_HERE)) {
     `deep-gaia: the card says it is drawn as Gaia, built from published dimensions: ${line}`);
 }
 // 0077 W1-b: end
-for (const id of [...ADDED.filter((x) => x !== 'deep-gaia'), 'deep-mars-express', 'deep-lro'].filter((x) => !OWN_MODEL[x] && !MADE_HERE[x])) {
+for (const id of [...ADDED.filter((x) => x !== 'deep-gaia'), 'deep-mars-express', 'deep-lro', ...ADDED_ROUND].filter((x) => !OWN_MODEL[x] && !MADE_HERE[x])) {
   const rec = byId.get(id);
   // No model of its own in the repository, so the generic probe -- and the card says so. (Gaia,
   // in the osculating table since 2026-09-22, keeps the one scene/models.js builds for it.)

@@ -685,6 +685,9 @@ export const VISUAL_CLASSES = [
 "deep-hope",
 "deep-juno",
 "deep-lro",
+"deep-tgo",
+"deep-chandrayaan-2",
+"deep-danuri",
 "deep-voyager-1",
 "deep-voyager-2",
 "deep-new-horizons",
@@ -714,7 +717,8 @@ export const VISUAL_CLASSES = [
 "deep-stereo-a",
 "deep-gaia",
 "deep-spitzer",
-"deep-kepler"
+"deep-kepler",
+"deep-mmx"
 ],
 "layers": [
 "deep-space"
