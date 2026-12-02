@@ -21,6 +21,9 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "helpers"))
+from pages_dir import PAGES, skip  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -1573,7 +1576,10 @@ SEO_CASES: list[tuple[str, str, str, str, str]] = [
 def check_seo_refusals() -> int:
     """Break each rule scripts/check_seo.py holds; assert it refuses and names the file. The object
     pages are built at deploy time and not kept in git, so the cases start from a fresh build (which
-    needs Node: the card's words are JavaScript)."""
+    needs Node: the card's words are JavaScript). Both scripts are the internal repo's pages/ since forge #345 (SR_PAGES)."""
+    if PAGES is None:
+        skip(f"the {len(SEO_CASES)} refusals of check_seo.py on built pages (pages/scripts/build_seo.py, check_seo.py)")
+        return 0
     with tempfile.TemporaryDirectory() as tmp:
         clean_tree = Path(tmp) / "clean"
         site = clean_tree / "site"
@@ -1582,7 +1588,7 @@ def check_seo_refusals() -> int:
             link(ROOT / "site" / name, site / name)
         for d in ("t", "og", "images", "lab"):
             shutil.copytree(ROOT / "site" / d, site / d, copy_function=link)
-        build = subprocess.run([sys.executable, str(ROOT / "scripts/build_seo.py"), "--out", str(clean_tree / "built"), "--no-share"],
+        build = subprocess.run([sys.executable, str(PAGES / "scripts/build_seo.py"), "--out", str(clean_tree / "built"), "--no-share"],
                                capture_output=True, text=True)
         if build.returncode != 0:
             print("  ** scripts/build_seo.py could not build the pages the SEO cases start from")
@@ -1590,7 +1596,7 @@ def check_seo_refusals() -> int:
             return 1
 
         def run_check(tree: Path) -> subprocess.CompletedProcess:
-            return subprocess.run([sys.executable, str(ROOT / "scripts/check_seo.py"), "--root", str(tree),
+            return subprocess.run([sys.executable, str(PAGES / "scripts/check_seo.py"), "--root", str(tree),
                                    "--out", str(tree / "built")], capture_output=True, text=True)
 
         clean = run_check(clean_tree)
@@ -2018,7 +2024,7 @@ def main() -> int:
         print(f"\n{failures} guard(s) do not do what they claim")
         return 1
     refusals = (len(CASES) + len(COPY_CASES) + len(TOUR_CASES) + 1
-                + sum(1 for c in BUDGET_CASES if c[3]) + len(SEO_CASES) + 4
+                + sum(1 for c in BUDGET_CASES if c[3]) + (len(SEO_CASES) if PAGES is not None else 0) + 4
                 + len(SENTENCE_CAP_ROWS))
     print(f"\nall {refusals} refusals fire and each names its file, and registry/tours.yaml "
           f"and a site/models that matches the registry are both accepted")

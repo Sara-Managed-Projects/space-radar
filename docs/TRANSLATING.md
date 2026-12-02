@@ -43,8 +43,8 @@ is not wasted: the loader reads exactly the file you write.
    a separate piece of work.
 3. **The trips** (`registry/tours.yaml`): 33 trips, about 11 000 words of titles, blurbs and cards.
    Each stop's words are what the voice reads. Do these after 1 and 2, one trip at a time.
-4. **The pages a search engine reads** (the home page, the static pages, the trips, the Lab, the object, country and event pages): a
-   catalog of their own, `registry/seo-i18n/`, and its own section below, ["The pages a search engine reads"](#the-pages-a-search-engine-reads).
+4. **The pages a search engine reads** (the home page, the static pages, the trips, the Lab, the object, country and event pages):
+   built and translated in the project's internal repo (forge #345); see ["The pages a search engine reads"](#the-pages-a-search-engine-reads).
 
 ## Start
 
@@ -120,11 +120,11 @@ the stage and the camera ride in the address, and the page loads again. The choi
   layer id, the English beside it in `copy/en.js` (the same words as `registry/layers.yaml`). They share a row with a
   count, so keep them near the length of the English.
 - **Objects** (the Moon, the Andromeda Galaxy, the International Space Station): not in the language's file. They are
-  the names the search pages already use, `registry/seo-i18n/<code>/names.json` (below, "The pages a search engine
-  reads"); `python3 scripts/gen_names_i18n.py` writes them to `site/data/names/<code>.json`, which the map fetches for
-  that language only (`site/js/ui/localnames.js`). A card's title, a label and a search row then use the name, the
-  search finds it with or without its article and accents, and the English name still finds it. Change a name in the
-  catalog, run the script, and commit both; CI runs it with `--check`.
+  the names the search pages already use, kept in the search pages' catalog in the project's internal repo (forge #345)
+  and written from it to `site/data/names/<code>.json`, which the map fetches for that language only
+  (`site/js/ui/localnames.js`). A card's title, a label and a search row then use the name, the search finds it with or
+  without its article and accents, and the English name still finds it. A wrong name: open an issue, or change the
+  language's file in `site/data/names/` and say so in the pull request, and the catalog is corrected to match.
 
 ## Review
 
@@ -173,86 +173,10 @@ classroom meets first. The rule, as the checker holds it:
 
 ## The pages a search engine reads
 
-Every page in `sitemap-pages.xml` (about 900: the home page, the static pages, the 33 trips, the 106 Lab pages, the 572 object
-pages, the 102 country pages and the 58 events) can be published again under `/<code>/` (`/es/`, `/es/iss/index.html`,
-`/es/o/jupiter.html`, `/es/t/a-dark-sky.html`, `/es/lab/orbit-painter/index.html`), with `<html lang dir>`, a canonical of its
-own, hreflang both ways and its own sitemap, `sitemap-pages-<code>.xml`, in the index. `scripts/seo_i18n.py` does it at every
-deploy, from **one catalog of the English the pages say**:
-
-- `registry/seo-i18n/en/<area>.json`: `{key: English}`, written by `python3 scripts/seo_i18n.py extract --built DIR --also DIR2,DIR3`
-  from builds (`python3 scripts/build_seo.py --out DIR --no-share`), never by hand. A few sentences differ between a deploy's build
-  and CI's: give `--also` a build made with `--snapshot-index` (the saved copies' sources and days) and one made without numpy (CI
-  draws no paper globes), so the catalog holds both. Areas: `common` (on pages of several kinds: the header, the
-  footer, the subscribe card), `home`, `static`, `trips`, `lab`, `objects`, `countries`, `events`, `names` (the names of the pages'
-  subjects). `_context.json` says where each string is first seen. CI rebuilds the pages and runs `extract --check`: a sentence the
-  pages say and the catalog lacks fails the build, so the catalog is never behind the pages.
-- `registry/seo-i18n/<code>/<area>.json`: `{key: translation}`, the same keys, only the ones done. `<code>/_meta.json`: how the
-  language writes numbers and dates, and the one line every translated page opens with.
-
-**What a string looks like.** A string is one block of a page (a paragraph, a heading, a list item, a title, a description, an
-alt text, a JSON-LD name) with its markup and its data taken out:
-
-```json
-"3f9a2c81d0": "It is <1>about {n1} km/h</1> on {d1}, {n2}° up.",
-"77b10e4f2a": "{name} is a world in the solar system, about {n1} km across."
-```
-
-- `<1>…</1>` is a link or an emphasis around words; `<2/>` is a picture or a piece of code, which is never translated. Keep every
-  one, move them where your sentence needs them.
-- `{n1}`, `{n2}` are numbers and times, `{d1}` a date: code writes them in your language's style (`_meta.json`: `numbers` group and
-  decimal marks, `groupMin` the shortest number that is grouped; `months`, `date`, `monthYear`, `dayMonth`; `monthsStandalone`
-  where a month alone takes another form). Never type a number in.
-- `{name}` is the page's own subject (Jupiter, France, an eclipse), translated once in `names.json`. Most spacecraft, stars and
-  catalogue names keep their name (copy them); the Sun, the Moon, the planets and the big moons take your language's
-  ("Júpiter", "Ío"); countries and events are translated. A `{name}` that opens a sentence is given a capital by code.
-- The key is a hash of the English. When the English of a sentence changes, it is a new key: the old translation is no longer used.
-
-**The rule of publishing.** A page is built in a language only when **every** string of its own text is translated (its head
-and everything outside the header, nav and footer). Then it is in that language's sitemap and in every version's hreflang. One
-missing sentence and the page is not built in that language at all; a missing footer string shows in English. The trips (which
-send a browser on to the app) are built only where the home page is. A page can be kept in English whole (`ENGLISH_ONLY` in
-`scripts/seo_i18n.py`, each with its reason here); none is today. `planets-tonight/` was one, because its sentences are worked
-out for the night of each build: now those sentences and the night's list are marked `lang="en" translate="no"` (so they stay English
-on every language's page, and the page says so), and the rest of the page, which does not change, is translated.
-
-**A shortfall is a failure.** `python3 scripts/seo_i18n.py coverage --built DIR --require-full` exits 1 when a language publishes fewer
-pages than the English sitemap holds less the pages above; CI runs it on the build it makes and on a second build made the way
-the deploy script (the internal repo's `infra/site/deploy.sh`) makes it (`--snapshot-index`, here a committed copy of the saved copies' index,
-`tests/fixtures/seo-snapshot-index.json`). Before 2026-11-15 `coverage` only printed numbers, and the deploy's variant of the ISS page said a
-sentence the catalog lacked, so that page was missing in every language while CI was green. `extract --also` is how a variant's sentences
-join the catalog: give it a build made without numpy (CI's, which draws no paper globes) and one made with `--snapshot-index`.
-
-A translated page opens with one line in its language saying it was machine-translated, linking the English original
-(`_meta.json` `notice`). Its share picture is the English one, and so is that picture's alt text. It does not run
-`js/pages/live.js` yet (that script writes its live sentences in English), so the place picker of the ISS, Starlink and event
-pages is hidden there and the page keeps its dated sentences.
-
-**Limits a translation must keep** (`scripts/check_seo.py` refuses the build otherwise): a title, with its ` | Space Radar`, of at
-most 60 characters; a meta description of 70 to 160. The checker tells you which page.
-
-### A translator's work, one language
-
-You touch only `registry/seo-i18n/<code>/` (and, once it is reviewed, one line each in `site/js/copy/lang.js` and this file).
-Nothing else, so ten translators can work at once.
-
-```bash
-python3 scripts/seo_i18n.py flat --out /tmp/fr --missing fr      # what French lacks, in pieces of about 12 000 characters:
-                                                               # NNN-<area>.json (translate the values) and NNN-<area>.context.json
-python3 scripts/seo_i18n.py merge fr /tmp/fr                     # back into registry/seo-i18n/fr/*.json; a lost {slot} or <tag> is refused
-python3 scripts/seo_i18n.py check fr                             # lost or extra slots and tags, keys the English no longer has, _meta.json
-python3 scripts/build_seo.py --out /tmp/seo --no-share && python3 scripts/check_seo.py --out /tmp/seo
-python3 scripts/seo_i18n.py coverage --built /tmp/seo            # pages published per language; /tmp/seo/i18n-report.json lists what each page lacks
-```
-
-1. Fill `_meta.json`: `numbers`, `months`, the date patterns, `notice` (its link as `<1>…</1>`). They are drafted for every language.
-2. Translate every piece, in context: `_context.json` names the page where each string is first seen. Keep names, numbers and
-   the honesty words (measured, computed, modelled, illustrative, an artist's impression) as strong as the English.
-3. `merge`, then `check`, then the build and `check_seo.py`; fix what they name (titles over 60 characters, most often).
-4. The review pass, a fresh read against the English, string by string: terms, numbers, units, proper names, slots, and for `he`
-   and `ar` a look at a page at 390 px, right to left. Then set `_meta.json` `status` to `machine-translated, agent-reviewed`.
-5. Once reviewed, the language is shown from the browser's language: `reviewed: true` for it in `site/js/copy/lang.js`,
-   `META.review.status: 'agent-reviewed'` in `site/js/copy/<code>.js`, and `node scripts/check-translation.mjs --write-doc`, which
-   says "machine-translated, agent-reviewed (not native-reviewed)" in the table above.
+The pages a search engine reads (the home page's other languages under `/<code>/`, the static pages, the trips, the Lab, the
+object, country and event pages) are built and translated in the project's internal repo since December 2026 (forge #345),
+from that repo's own catalog of what the pages say. The facts they print still come from this repo's registry. To help
+translate them, say so in an issue: a maintainer hands out a language's pieces and merges them back.
 
 ## The narration (205 clips)
 

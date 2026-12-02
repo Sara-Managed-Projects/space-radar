@@ -24,7 +24,8 @@ site/sw.js           the service worker: offline after one visit
 tests/               plain node and python scripts, no framework. Each prints what it checked.
 harvest/             the hourly job that saves each public data source on our own storage for the site to read
 tools/               run by hand: a threaded server, headless Chrome, the trip video renderer
-templates/           the HTML of the crawlable pages that scripts/build_seo.py builds
+templates/           the header, footer and site links the Lab, the trip pages and the home page share (the search
+                     pages themselves are built in the project's internal repo since forge #345)
 docs/                running, embedding, translating, releasing, reviewing
 ```
 

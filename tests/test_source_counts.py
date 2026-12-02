@@ -26,9 +26,13 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-import build_press  # noqa: E402
 import count_facts  # noqa: E402
-import seo_pages  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent / "helpers"))
+from pages_dir import PAGES, skip, use_scripts  # noqa: E402
+if PAGES is not None:
+    use_scripts()
+    import build_press  # noqa: E402
+    import seo_pages  # noqa: E402
 
 failed = 0
 
@@ -53,8 +57,11 @@ ok(off and not ({r["publisher"] for r in off} & set(n["publishers"])) or not off
    "today no switched-off row shares a publisher with a row in use, so switching one on would add a source")
 facts = count_facts.facts()
 ok(facts["sources"] == n["sources"] and facts["feeds"] == n["feeds"], "count_facts.facts() carries the same two numbers")
-ok(seo_pages.counts_of_registries()["sources"] == n["sources"] and seo_pages.counts_of_registries()["feeds"] == n["feeds"]
-   and build_press.counts()["sources"] == n["sources"] and build_press.counts()["feeds"] == n["feeds"], "the page builders read the function")
+if PAGES is None:
+    skip("the page builders read count_facts.source_counts() (pages/scripts/seo_pages.py, build_press.py)")
+else:
+    ok(seo_pages.counts_of_registries()["sources"] == n["sources"] and seo_pages.counts_of_registries()["feeds"] == n["feeds"]
+       and build_press.counts()["sources"] == n["sources"] and build_press.counts()["feeds"] == n["feeds"], "the page builders read the function")
 
 # A switched-off row moves neither number: count again with one more row off.
 real = count_facts._yaml
@@ -78,35 +85,41 @@ def said(html: str) -> set[tuple[int, str]]:
     return {(int(a), b.lower().rstrip("s")) for a, b in COUNTED.findall(plain)}
 
 
-host = "https://www.spaceradar.ai"
-about = seo_pages.about_page(host)
-sources = seo_pages.sources_page(host, None)
-press = " ".join(build_press.facts(build_press.counts())) + " | " + " | ".join(f"{a}: {b}" for a, b in build_press.glance(facts))
-ok(said(about.body) == {(n["feeds"], "feed"), (n["sources"], "source")}, f"/about/ states the two numbers and no other ({sorted(said(about.body))})")
-ok(f"reads {n['feeds']} feeds from {n['sources']} public sources" in about.body, "in the sentence a reader meets")
-allowed = {(n["feeds"], "feed"), (n["sources"], "source")} | {(k, "feed") for k in n["publishers"].values()}
-ok(said(sources.body) <= allowed and {(n["feeds"], "feed"), (n["sources"], "source")} <= said(sources.body),
-   f"/sources/ states the two numbers, and each source's own feeds, and no other ({sorted(said(sources.body) - allowed)})")
-ok(said(sources.description) == {(n["feeds"], "feed"), (n["sources"], "source")}, f"and so does its description ({sources.description})")
-ok(about.share.number.endswith(f"{n['sources']} sources") and sources.share.number == f"{n['sources']} public sources", "the two share pictures print the number of sources")
-ok(said(press) == {(n["feeds"], "feed"), (n["sources"], "source"), (n["sources"], "publisher")}, f"the press kit states the two numbers and no other ({sorted(said(press))})")
-total = len(rows)
-if total not in (n["feeds"], n["sources"]):
-    for name, text in (("/about/", about.body), ("/sources/", sources.body + sources.description), ("the press kit", press)):
-        ok(not re.search(rf"\b{total} (public |data )?sources", text), f"{name} still prints the registry's {total} rows as a number of sources")
+if PAGES is None:
+    skip("/about/, /sources/ and the press kit state the two numbers and no other (the search pages' builders)")
+else:
+    host = "https://www.spaceradar.ai"
+    about = seo_pages.about_page(host)
+    sources = seo_pages.sources_page(host, None)
+    press = " ".join(build_press.facts(build_press.counts())) + " | " + " | ".join(f"{a}: {b}" for a, b in build_press.glance(facts))
+    ok(said(about.body) == {(n["feeds"], "feed"), (n["sources"], "source")}, f"/about/ states the two numbers and no other ({sorted(said(about.body))})")
+    ok(f"reads {n['feeds']} feeds from {n['sources']} public sources" in about.body, "in the sentence a reader meets")
+    allowed = {(n["feeds"], "feed"), (n["sources"], "source")} | {(k, "feed") for k in n["publishers"].values()}
+    ok(said(sources.body) <= allowed and {(n["feeds"], "feed"), (n["sources"], "source")} <= said(sources.body),
+       f"/sources/ states the two numbers, and each source's own feeds, and no other ({sorted(said(sources.body) - allowed)})")
+    ok(said(sources.description) == {(n["feeds"], "feed"), (n["sources"], "source")}, f"and so does its description ({sources.description})")
+    ok(about.share.number.endswith(f"{n['sources']} sources") and sources.share.number == f"{n['sources']} public sources", "the two share pictures print the number of sources")
+    ok(said(press) == {(n["feeds"], "feed"), (n["sources"], "source"), (n["sources"], "publisher")}, f"the press kit states the two numbers and no other ({sorted(said(press))})")
+    total = len(rows)
+    if total not in (n["feeds"], n["sources"]):
+        for name, text in (("/about/", about.body), ("/sources/", sources.body + sources.description), ("the press kit", press)):
+            ok(not re.search(rf"\b{total} (public |data )?sources", text), f"{name} still prints the registry's {total} rows as a number of sources")
 
-# The switched-off rows: on the page, named as not in use, outside the first table.
-first, _, rest = sources.body.partition("<h2>Not in use</h2>")
-ok(bool(off) == bool(rest) and all(f'<tr id="{r["id"]}"' in rest and f'<tr id="{r["id"]}"' not in first for r in off)
-   and all(f'<tr id="{r["id"]}"' in first for r in on), "the rows in use are in the first table and the switched-off ones under Not in use")
+    # The switched-off rows: on the page, named as not in use, outside the first table.
+    first, _, rest = sources.body.partition("<h2>Not in use</h2>")
+    ok(bool(off) == bool(rest) and all(f'<tr id="{r["id"]}"' in rest and f'<tr id="{r["id"]}"' not in first for r in off)
+       and all(f'<tr id="{r["id"]}"' in first for r in on), "the rows in use are in the first table and the switched-off ones under Not in use")
 
 # --- nobody types one ------------------------------------------------------------------------------
 # A written number in front of sources, feeds or publishers, in any file a page's words come from. The
 # builders say {n['sources']}; the app says {n}.
 WRITTEN = re.compile(r"(?<![{\w.$%-])\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|twenty(?:-[a-z]+)?|thirty(?:-[a-z]+)?|dozens? of|hundreds? of)\s+"
                      r"(?:(?:public|open|data|live|named|upstream|free|scientific|different)\s+){0,2}(sources|feeds|publishers)\b", re.I)
-FILES = sorted({*ROOT.glob("templates/**/*.html"), *ROOT.glob("templates/**/*.txt"), *ROOT.glob("scripts/seo_*.py"), ROOT / "scripts/build_seo.py",
-                ROOT / "scripts/build_press.py", ROOT / "scripts/gen_home_seo.py", ROOT / "scripts/gen_trip_pages.py", ROOT / "registry/seo-facts.yaml",
+# The templates and builders of the search pages are the internal repo's pages/ (forge #345): read there when SR_PAGES names it.
+PAGE_FILES = ({*PAGES.glob("templates/**/*.html"), *PAGES.glob("templates/**/*.txt"), *PAGES.glob("scripts/seo_*.py"), PAGES / "scripts/build_seo.py",
+               PAGES / "scripts/build_press.py"} if PAGES is not None else set())
+FILES = sorted({*PAGE_FILES, *ROOT.glob("templates/**/*.html"), *ROOT.glob("templates/**/*.txt"), *ROOT.glob("scripts/seo_*.py"),
+                ROOT / "scripts/gen_home_seo.py", ROOT / "scripts/gen_trip_pages.py", ROOT / "registry/seo-facts.yaml",
                 ROOT / "README.md", ROOT / "CITATION.cff", ROOT / "site/index.html", ROOT / "site/manifest.webmanifest",
                 *ROOT.glob("site/js/copy/*.js"), *ROOT.glob("site/js/pages/*.js"), ROOT / "site/js/ui/status.js",
                 ROOT / "site/js/ui/explore.js", ROOT / "docs/RUN_LOCALLY.md"})
@@ -118,7 +131,7 @@ def typed(text: str) -> list[str]:
 
 ok(len(FILES) > 20 and all(f.is_file() for f in FILES), f"the files a page's words come from are there ({len(FILES)})")
 for f in FILES:
-    rel = f.relative_to(ROOT).as_posix()
+    rel = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else "pages/" + f.relative_to(PAGES).as_posix()
     hits = typed(f.read_text(encoding="utf-8"))
     ok(not hits, f"{rel} writes a number of sources by hand ({hits[:3]}): read scripts/count_facts.py source_counts() instead")
 # The rule can fail.

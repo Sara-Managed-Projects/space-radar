@@ -18,17 +18,20 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEPLOY, deployText, skip } from './helpers/deploy_script.mjs';
+import { PAGES, skip as skipPages } from './helpers/pages_dir.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
 let fails = 0;
 const check = (ok, what) => { if (!ok) { fails++; console.error(`FAIL ${what}`); } };
 
-// What a clean deploy uploads, built the way deploy.sh builds it.
+// What a clean deploy uploads, built the way deploy.sh builds it. The Lab's builders are the search pages' (the internal
+// repo's pages/ since forge #345): without SR_PAGES there is no Lab to compare, so nothing here can run.
+if (!PAGES) { skipPages('verify-deploy.sh against a server that answers as a clean deploy (the Lab is built by pages/scripts/seo_lab.py)'); process.exit(0); }
 const BUILT = mkdtempSync(join(tmpdir(), 'verify-deploy-test-'));
 const py = spawnSync('python3', ['-c', [
-  'import sys', 'from pathlib import Path', 'sys.path.insert(0, "scripts")', 'import build_seo, seo_lab, seo_lab_paths',
-  'seo_lab.build(Path(sys.argv[1]), build_seo.DEFAULT_HOST)', 'seo_lab_paths.build(Path(sys.argv[1]), build_seo.DEFAULT_HOST)'].join('\n'), join(BUILT, 'built')], { cwd: ROOT, encoding: 'utf8' });
+  'import sys', 'from pathlib import Path', 'sys.path.insert(0, sys.argv[2])', 'import build_seo, seo_lab, seo_lab_paths',
+  'seo_lab.build(Path(sys.argv[1]), build_seo.DEFAULT_HOST)', 'seo_lab_paths.build(Path(sys.argv[1]), build_seo.DEFAULT_HOST)'].join('\n'), join(BUILT, 'built'), join(PAGES, 'scripts')], { cwd: ROOT, encoding: 'utf8' });
 check(py.status === 0, `the Lab builds (${py.stderr})`);
 const sw = spawnSync('python3', ['scripts/stamp_sw.py', '--site', 'site', '--out', join(BUILT, 'sw.js')], { cwd: ROOT, encoding: 'utf8' });
 check(sw.status === 0, `the worker stamps (${sw.stderr})`);

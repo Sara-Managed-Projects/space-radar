@@ -74,9 +74,16 @@ files += sorted((ROOT / "site/lab").glob("*/index.html"))
 # the scripts that write a page; the checks that talk to a maintainer are not read
 files += [ROOT / "scripts/object_pages.mjs"] + sorted((ROOT / "scripts").glob("seo_*.py")) + sorted((ROOT / "scripts").glob("build_*.py"))
 files += sorted((ROOT / "templates").glob("*"))
+# The search pages' builders and templates are the internal repo's pages/ since forge #345: read there when SR_PAGES names it.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "helpers"))
+from pages_dir import PAGES, skip  # noqa: E402
+if PAGES is None:
+    skip("the search pages' builders and templates write AU (pages/scripts/seo_*.py, build_*.py, pages/templates)")
+else:
+    files += sorted((PAGES / "scripts").glob("seo_*.py")) + sorted((PAGES / "scripts").glob("build_*.py")) + sorted((PAGES / "templates").glob("*"))
 seen = set()
 for f in files:
-    rel = f.relative_to(ROOT).as_posix()
+    rel = f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else "pages/" + f.relative_to(PAGES).as_posix()
     if f in seen or not f.is_file() or f.suffix not in (".js", ".mjs", ".py", ".html"):
         continue
     seen.add(f)
