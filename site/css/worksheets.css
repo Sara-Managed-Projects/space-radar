@@ -22,9 +22,10 @@
   .sheet__fig{max-height:44mm;margin:2mm 0;color:CanvasText}.sheet__fig text{font-size:16px}
   .sheet__go a{min-height:0}
   /* The page is filled: the sheet is one page tall and the answers share what is left, ruled every 7.5 mm (A4 and Letter alike). */
-  .sheet{display:flex;flex-direction:column;height:calc(100vh - 2mm);overflow:hidden;padding:0 1mm!important;counter-reset:q}
+  .sheet{display:flex;flex-direction:column;height:calc(100vh - 2mm);overflow:hidden;padding:1.5mm 1mm 0!important;counter-reset:q}
+  .doc .sheet li:last-child{padding-bottom:1mm}
   .doc .sheet ol{flex:1;display:flex;flex-direction:column;min-height:0;list-style:none;padding:0}
   .doc .sheet li{flex:var(--w,1) 1 0;display:flex;flex-direction:column;min-height:0;counter-increment:q}
   .doc .sheet li>p::before{content:counter(q) ". ";font-weight:600}
-  .sheet__line{flex:1;height:auto;min-height:15mm;border:0;background-image:linear-gradient(to top,#8c8c8c .6pt,#0000 .6pt);background-size:100% 7.5mm;background-repeat:repeat-y;background-position:left bottom;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .sheet__line{flex:1;height:auto;min-height:15mm;border:0;background-image:linear-gradient(to top,#8c8c8c .6pt,#0000 .6pt);background-size:100% 7.5mm;background-repeat:repeat-y;background-position:left bottom;padding-top:4mm;background-clip:content-box;background-origin:content-box;box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
