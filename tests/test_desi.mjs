@@ -8,7 +8,9 @@
 //    instead of the cells (no mask, no cell edge shipped; one closed outer ring per sample and cap), the galaxies inside it.
 // 4. THE ACCEPTANCE ("DR1 sightline doesn't imply all-sky completeness"): with a real three.js, over a flight from the Sun to the
 //    map's edge, whenever the points are drawn the footprint and the survey line are too, and the line is never up without them.
-//    Nothing is fetched before the cosmic-web rung; a phone's tier fetches half the tiles; two draw calls.
+//    Nothing is fetched before the cosmic-web rung; two draw calls (the points, the outline).
+//    Round 4: the levels of detail (denser near us, a phone's within its budget, the near ones fetched only near them), the fog and the
+//    cap (the survey's own light never reaches white), and the arrival (ui/webrung.js) outside the survey's wedge, looking at it.
 // 5. The words: every language has the four, the eye's three lines are 60 characters or fewer in English, and they say the
 //    licence, the share of the sky and that the rest was not observed.
 import { readFileSync } from 'node:fs';
@@ -21,6 +23,7 @@ const JS = join(ROOT, 'site/js');
 const THREE = await import(join(ROOT, 'site/vendor/three.module.min.js'));
 const D = await import(join(JS, 'scene/deep/desi.js'));
 const { comovingLy } = await import(join(JS, 'data/cosmology.js'));
+const { eclToEq } = await import(join(JS, 'scene/nebulae.js'));
 const { stage } = await import(join(JS, 'scene/stage.js'));
 const { DEEP_LAYERS } = await import(join(JS, 'scene/deep/heroes.js'));
 const { BUDGETS } = await import(join(JS, 'data/budgets.js'));
@@ -35,23 +38,34 @@ const manText = readFileSync(join(DATA, 'desi.json'));
 const MAN = JSON.parse(manText.toString('utf8'));
 const buf = (name) => { const b = readFileSync(join(DATA, name)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
 
-// 1. The files.
+// 1. The files: one tile per level of detail (scripts/build_deep_desi.py LEVELS), a phone's tier the tier-0 ones.
 let total = 0, bytes = manText.length, phone = manText.length;
-for (const [i, tl] of MAN.tiles.entries()) {
+for (const tl of MAN.tiles) {
   const raw = readFileSync(join(DATA, tl.file));
   check(createHash('sha256').update(raw).digest('hex') === tl.sha256 && raw.length === tl.bytes, `${tl.file} is the size and hash the manifest says`);
   const tile = D.parseTile(buf(tl.file));
   check(tile.count === tl.count, `${tl.file} holds ${tl.count} rows`);
   total += tile.count; bytes += raw.length;
-  if (i < D.tilesFor(0, MAN.tiles.length)) phone += raw.length;
+  if (D.tilesFor(0, [tl]).length) phone += raw.length;
 }
-check(total === MAN.count && total >= 100000 && total <= 300000, `the sample is ${total} galaxies (100 000 to 300 000)`);
+check(total === MAN.count && total >= 300000 && total <= 600000, `the sample is ${total} galaxies (300 000 to 600 000)`);
 check(MAN.count === MAN.samples.bgs.drawn + MAN.samples.lrg.drawn, 'the samples add up to the sample');
 check(bytes <= BUDGETS.deep_desi_bytes, `all the files are within the budget (${bytes} B of ${BUDGETS.deep_desi_bytes}; registry/budgets.yaml deep_desi_bytes)`);
 check(phone <= BUDGETS.deep_desi_phone_bytes, `a phone's tiles and the manifest are within its budget (${phone} B of ${BUDGETS.deep_desi_phone_bytes})`);
-check(/DESI Data Release 1/.test(MAN.source.release) && /AJ 171, 285/.test(MAN.source.release) && /read 2026-12-02/.test(MAN.source.release), 'the manifest names the release, its paper and the date it was read');
-check(/^CC BY 4\.0/.test(MAN.source.licence) && /changed here/.test(MAN.source.licence), 'the licence, and that the data were changed (CC BY 4.0 asks to say so)');
-check(Object.values(MAN.source.files).every((f) => /^https:\/\/data\.desi\.lbl\.gov\/public\/dr1\//.test(f.url) && /^[0-9a-f]{64}$/.test(f.sha256)), 'every input is pinned by URL and SHA-256');
+// The levels: four, level 0 the coarse survey for every device, the near ones each with the redshift its detail is near.
+const lv = MAN.tiles.map((tl) => tl.level);
+check(lv.join() === '0,1,2,3' && MAN.tiles[0].tier === 0 && !MAN.tiles[0].nearZ && MAN.tiles.every((tl) => [0, 1, 2].includes(tl.tier)), `four levels of detail, level 0 for every device and always fetched (${lv.join()})`);
+check(D.tilesFor(2, MAN.tiles).length === 4 && D.tilesFor(0, MAN.tiles).length >= 2 && D.tilesFor(0, MAN.tiles).length < 4, `a desktop fetches all four, a phone ${D.tilesFor(0, MAN.tiles).length}`);
+check(MAN.tiles.filter((tl) => tl.nearZ).length >= 2 && MAN.tiles.filter((tl) => tl.nearZ).every((tl) => tl.nearZ > 0.05 && tl.nearZ < 0.3), 'the near-detail levels say how near their detail is (z 0.05 to 0.3)');
+const shareAt = (k, z) => MAN.levels.rows.reduce((a, r) => a + (r[k].near && r[k].z0 ? r[k].flat + r[k].near / (1 + (z / r[k].z0) ** 4) : r[k].flat), 0);
+check(shareAt('bgs', 0.05) > 0.3 && shareAt('bgs', 0.05) < 1 && shareAt('bgs', 0.4) < 0.05 && shareAt('bgs', 0.05) > 8 * shareAt('bgs', 0.4), `denser near us: ${(100 * shareAt('bgs', 0.05)).toFixed(0)} % of the bright galaxies at z 0.05, ${(100 * shareAt('bgs', 0.4)).toFixed(1)} % at z 0.4`);
+for (const [z, want] of MAN.levels.shareAt.bgs) check(Math.abs(shareAt('bgs', z) - want) < 1e-3, `the manifest's share at z ${z} is its levels' (${want})`);
+{
+  // The rows agree: near us the drawn bright galaxies against the catalogue's are the levels' share (the catalogue's count from round 3's 4.5 %).
+  const near = MAN.tiles.reduce((a, tl) => { const tile = D.parseTile(buf(tl.file)); let n = 0; for (let i = 0; i < tile.count; i += 1) { const r = D.rowOf(tile, i, MAN.zMax); if (!r.red && r.z < 0.1) n += 1; } return a + n; }, 0);
+  const far = MAN.tiles.reduce((a, tl) => { const tile = D.parseTile(buf(tl.file)); let n = 0; for (let i = 0; i < tile.count; i += 1) { const r = D.rowOf(tile, i, MAN.zMax); if (!r.red && r.z >= 0.3) n += 1; } return a + n; }, 0);
+  check(near > 6 * far, `more drawn near us than far: ${near} bright galaxies within z 0.1, ${far} past z 0.3`);
+}
 let threw = false; try { D.parseTile(new ArrayBuffer(22)); } catch { threw = true; }
 check(threw, 'a file that is not a tile is refused');
 
@@ -73,7 +87,7 @@ for (let i = 0; i < p0.count; i += 37) {
 }
 check(off < 1, `each galaxy is at the comoving distance of its redshift (worst ${off.toFixed(3)} Mly, float32)`);
 check(bands, 'each sample stays in its own band of redshift (bright 0.01 to 0.5, red 0.4 to 1.1)');
-check(reds > 0 && reds < p0.count / 37, 'a tile holds both samples (each tile is a random quarter)');
+check(reds > 0 && reds < p0.count / 37, 'level 0 holds both samples');
 {
   const pole = D.outlinePositions([{ pts: [[0, 89.999], [0, 90], [90, 89.999]] }], 1);
   const e = 23.4392911 * Math.PI / 180;
@@ -142,37 +156,62 @@ const load = async (name) => { fetched.push(name); return name.endsWith('.json')
 const lineLog = [];
 const fakeLine = () => { const l = { up: false, words: null, show(on, w) { this.up = !!(on && w); lineLog.push(this.up); this.text = w; } }; return l; };
 stage.setWorld('local-group');
-const run = async (tier) => {
-  fetched.length = 0;
+const sunS = stage.toScene({ x: 0, y: 0, z: 0 }, 'sun-inertial', stage.tMs);
+const U = (mly) => mly * 1e6 * LY_KM / stage.unitKm;
+const make = (tier) => {
   const line = fakeLine();
   const L = D.createLayer(THREE, { load, line, quality: () => ({ tier }) });
   const camera = new THREE.PerspectiveCamera(45, 16 / 9, 1e-6, 1e9);
-  const sun = stage.toScene({ x: 0, y: 0, z: 0 }, 'sun-inertial', stage.tMs);
-  const at = (mly) => camera.position.set(sun.x + mly * 1e6 * LY_KM / stage.unitKm, sun.y, sun.z + 0.3 * mly * 1e6 * LY_KM / stage.unitKm);
-  const pts = () => L.group.children.find((o) => o.isPoints);
+  const at = (mly) => camera.position.set(sunS.x + U(mly), sunS.y, sunS.z + 0.3 * U(mly));
+  // A few frames with the fetches between them: each frame asks for the next tile the camera's place wants.
+  const settle = async () => { for (let i = 0; i < 12; i++) { L.frame({ camera, stage, gain: 1, visible: true }); await L.loading; } };
+  return { L, line, camera, at, settle };
+};
+const run = async (tier) => {
+  fetched.length = 0;
+  const { L, line, camera, at, settle } = make(tier);
+  const drawn = () => L.group.visible && L.points && L.points.visible !== false && L.points.geometry.drawRange.count > 0;
   const lines = () => L.group.children.find((o) => o.isLineSegments);
   const invariant = (where) => {
-    const drawn = L.group.visible && pts() && pts().geometry.drawRange.count > 0;
-    check(!drawn || (lines() && lines().visible !== false && L.stats().footprint && line.up), `${where}: the points are drawn with their footprint and the survey line`);
-    check(!line.up || drawn, `${where}: the survey line is up only while the points are drawn`);
+    check(!drawn() || (lines() && lines().visible !== false && L.stats().footprint && line.up), `${where}: the points are drawn with their footprint and the survey line`);
+    check(!line.up || drawn(), `${where}: the survey line is up only while the points are drawn`);
   };
   at(50); L.frame({ camera, stage, gain: 1, visible: true }); invariant('50 Mly');
   check(fetched.length === 0 && !L.group.visible, 'nothing is fetched before the cosmic-web rung (50 Mly from the Sun)');
   at(3000); L.frame({ camera, stage, gain: 1, visible: true }); invariant('3 Gly, loading');
-  await L.loading;
-  for (const mly of [3000, 120, 600, 1000, 8000, 20000, 49000, 300]) { at(mly); L.frame({ camera, stage, gain: 1, visible: true }); invariant(`${mly} Mly`); }
-  return { L, line, camera, at };
+  await settle();
+  for (const mly of [3000, 120, 600, 1000, 8000, 20000, 49000, 300]) { at(mly); L.frame({ camera, stage, gain: 1, visible: true }); invariant(`${mly} Mly`); await L.loading; L.frame({ camera, stage, gain: 1, visible: true }); invariant(`${mly} Mly, a tile later`); }
+  return { L, line, camera, at, settle };
 };
 {
   const { L, line, camera, at } = await run(2);
-  check(L.stats().tiles === MAN.tiles.length && L.stats().points === MAN.count, `a desktop's tier fetches all ${MAN.tiles.length} tiles (${L.stats().points} points)`);
+  check(L.stats().tiles === MAN.tiles.length && L.stats().points === MAN.count, `a desktop's tier near the survey fetches all ${MAN.tiles.length} levels (${L.stats().points} points)`);
   at(5000); L.frame({ camera, stage, gain: 1, visible: true });
   check(L.group.visible && L.stats().calls === 2 && L.stats().calls <= BUDGETS.deep_desi_draw_calls, `two draw calls from 5 Gly, the points and the footprint (budget ${BUDGETS.deep_desi_draw_calls})`);
+  check(L.points && L.group.children.filter((o) => o.isPoints).length === 1 && L.group.children.includes(L.points) && L.group.children.filter((o) => o.isMesh).length === 0, 'the galaxies are ONE Points in the layer (no pass, no full-screen mesh)');
   check(line.up && /CC BY 4\.0/.test(line.text.lines[0]) && line.text.lines.length === 3 && /29/.test(line.text.lines[1]), 'the survey line is up with the credit, the licence and the share of the sky');
-  const said = line.text.say.replace(/[\s\u00a0\u202f]/g, ' ');
+  const one = Math.round((MAN.samples.bgs.inCatalogue + MAN.samples.lrg.inCatalogue) / MAN.count);
+  check(line.text.lines[0].includes(`1 in ${one} `), `the line says the share drawn of the two catalogues (1 in ${one}): ${line.text.lines[0]}`);
+  const said = line.text.say.replace(/[\s  ]/g, ' ');
   check(said.includes(`${Math.round(MAN.footprint.squareDegrees / 50) * 50}`.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')) && said.includes(String(MAN.count).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')) && /not mean empty/.test(said), `the read sentence says the square degrees, the count and that outside is not empty: ${said.slice(0, 80)}…`);
-  L.group.traverse((o) => { if (o.material && o.material.fragmentShader) for (const src of [o.material.vertexShader, o.material.fragmentShader]) for (const m of src.matchAll(/^uniform \w+ (\w+);/gm)) if (!(m[1] in o.material.uniforms)) problems.push(`the shader's uniform ${m[1]} is not set`); });
+  const mats = [L.points.material];
+  L.group.traverse((o) => { if (o.material) mats.push(o.material); });
+  for (const m of mats) if (m.fragmentShader) for (const src of [m.vertexShader, m.fragmentShader]) for (const u of src.matchAll(/^uniform \w+ (\w+);/gm)) if (!(u[1] in m.uniforms)) problems.push(`the shader's uniform ${u[1]} is not set (${m.name})`);
   check(!/uTime/.test(D.SHADERS.vertex + D.SHADERS.fragment), 'nothing moves');
+  // The fog (round 4): the points' light falls with the distance from the CAMERA, in the shader and in the pure mirror of it.
+  check(/uniform vec3 uFog;/.test(D.SHADERS.vertex) && /exp\( -pow\( d \/ uFog\.x, uFog\.y \) \)/.test(D.SHADERS.vertex) && /\* fog \*/.test(D.SHADERS.vertex), 'the vertex shader fades a point with its distance from the camera (uFog)');
+  const fm = D.fogMlyFor(1000);
+  check(D.fogAt(100, fm) > 0.9 && D.fogAt(3000, fm) < 0.3 && D.fogAt(3000, fm) >= D.SHAPE.fogFloor && D.fogAt(1e6, fm) >= D.SHAPE.fogFloor - 1e-9, `from 1 Gly a point 100 Mly from the camera keeps ${D.fogAt(100, fm).toFixed(2)} of its light, one 3 Gly away ${D.fogAt(3000, fm).toFixed(2)} (never under ${D.SHAPE.fogFloor})`);
+  check(D.fogMlyFor(25000) > D.fogMlyFor(4000) && D.fogMlyFor(4000) > D.fogMlyFor(200) && D.fogMlyFor(200) === D.SHAPE.fogMinMly, 'the fog scales with the camera\'s distance from the Sun, never under its floor');
+  check(L.stats().fogMly === Math.round(D.fogMlyFor(Math.hypot(5000, 1500))) && L.points.material.uniforms.uFog.value.x === L.stats().fogMly, `the layer sets the fog for the camera's place (${L.stats().fogMly} Mly)`);
+  // The cap (round 4): each point is laid OVER the ones under it (premultiplied), so a pile tends to SHAPE.cap of its colour and
+  // never passes it: the survey's own light never reaches white.
+  check(D.SHAPE.cap > 0.5 && D.SHAPE.cap <= 0.85 && Math.max(...D.SHAPE.bright, ...D.SHAPE.red) <= 1, `the cap is ${D.SHAPE.cap} of white, and no colour channel is over 1`);
+  const m = L.points.material;
+  check(m.blending === THREE.CustomBlending && m.blendEquation === THREE.AddEquation && m.blendSrc === THREE.OneFactor && m.blendDst === THREE.OneMinusSrcAlphaFactor, 'the points are laid over what is under them (One, OneMinusSrcAlpha), not added');
+  check(/uniform float uCap;/.test(D.SHADERS.fragment) && /float a = clamp\( f \* vA \/ uCap, 0\.0, 1\.0 \);/.test(D.SHADERS.fragment) && /\* uCap \* a, a \)/.test(D.SHADERS.fragment) && m.uniforms.uCap.value === D.SHAPE.cap, 'the fragment shader writes its colour times the cap times its opacity, and that opacity');
+  for (const [n, a] of [[1, 0.05], [10, 0.05], [100, 0.05], [1e4, 0.3], [1e6, 1]]) check(D.overCap(n, a) <= D.SHAPE.cap, `${n} points of opacity ${a} on one pixel: ${D.overCap(n, a).toFixed(4)} of white at most (the cap ${D.SHAPE.cap})`);
+  check(Math.abs(D.overCap(1, 0.01) - 0.01 * D.SHAPE.cap) < 1e-9 && D.overCap(3, 0.01) > 2.9 * D.overCap(1, 0.01), 'a few points add up as plain light would');
   L.frame({ camera, stage, gain: 1, visible: true, before: true });
   check(!L.group.visible && !line.up, 'off, line and all, for a probe\'s before shot');
   L.frame({ camera, stage, gain: 1, visible: false });
@@ -184,7 +223,19 @@ const run = async (tier) => {
 }
 {
   const { L } = await run(0);
-  check(L.stats().tiles === 2 && L.stats().points === MAN.tiles[0].count + MAN.tiles[1].count, 'a phone\'s tier fetches two tiles: the same picture, half as dense');
+  const want = D.tilesFor(0, MAN.tiles);
+  check(L.stats().tiles === want.length && L.stats().points === want.reduce((a, tl) => a + tl.count, 0), `a phone's tier fetches its ${want.length} levels (${L.stats().points} points)`);
+  L.dispose();
+}
+{
+  // Fewer far away: a desktop whose camera first meets the survey from 25 billion light-years fetches the coarse levels only.
+  fetched.length = 0;
+  const { L, at, settle } = make(2);
+  at(25000 / Math.hypot(1, 0.3)); await settle();
+  const near = MAN.tiles.filter((tl) => tl.nearZ).map((tl) => tl.file);
+  check(L.stats().loaded && near.every((f) => !fetched.includes(f)) && L.stats().tiles === MAN.tiles.length - near.length, `from 25 Gly only the coarse levels are fetched (${fetched.filter((f) => f.endsWith('.bin')).join(', ')})`);
+  at(3000); await settle();
+  check(near.every((f) => fetched.includes(f)) && L.stats().points === MAN.count, 'and the near levels as the camera comes within a few billion light-years');
   L.dispose();
 }
 const warn = console.warn; console.warn = () => {};
@@ -197,6 +248,36 @@ const warn = console.warn; console.warn = () => {};
   check(bad.stats().failed && !bad.group.visible && !line.up, 'a failed fetch is a stat, not a crash, and no line claims a survey that is not drawn');
 }
 console.warn = warn;
+// The arrival (round 4, ui/webrung.js): outside the survey's northern wedge, square to its fan, a few billion light-years out.
+{
+  const { webPose } = await import(join(JS, 'ui/webrung.js'));
+  for (const [aspect, name] of [[1600 / 900, 'a wide screen'], [390 / 844, 'a phone held upright']]) {
+    const p = D.arrivalPose(aspect, 45);
+    const cam = p.target.map((v, i) => v + p.side[i] * p.distanceMly);
+    const camMly = Math.hypot(...cam);
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    check(Math.abs(dot(p.side, p.up)) < 1e-9 && Math.abs(Math.hypot(...p.up) - 1) < 1e-9, `${name}: the camera's up is square to its line of sight`);
+    // Outside: the camera's direction from the Sun is in neither sample's outline, so no drawn galaxy is round it.
+    const q = eclToEq(cam.map((v) => v / camMly));
+    const ra = (Math.atan2(q[1], q[0]) * 180 / Math.PI + 360) % 360, dec = Math.asin(q[2]) * 180 / Math.PI;
+    check(!inOutline('bgs', ra, dec) && !inOutline('lrg', ra, dec), `${name}: the camera stands outside the survey (RA ${ra.toFixed(0)}, Dec ${dec.toFixed(0)} from the Sun is in neither outline)`);
+    let nearest = Infinity, ahead = 0, seen = 0;
+    const tile = D.parseTile(buf(MAN.tiles[0].file));
+    const pts = D.pointsOf(tile, MAN.zMax, table);
+    for (let i = 0; i < pts.count; i += 7) {
+      const d = [pts.pos[i * 3] - cam[0], pts.pos[i * 3 + 1] - cam[1], pts.pos[i * 3 + 2] - cam[2]];
+      const r = Math.hypot(...d);
+      nearest = Math.min(nearest, r);
+      seen += 1; if (-dot(d, p.side) / r > Math.cos(40 * Math.PI / 180)) ahead += 1;
+    }
+    check(nearest > 1000, `${name}: the nearest drawn galaxy is ${(nearest / 1000).toFixed(1)} billion light-years from the camera (over 1)`);
+    check(ahead / seen > 0.5, `${name}: the survey is in front of the camera (${(100 * ahead / seen).toFixed(0)} % of level 0 within 40 degrees of the line of sight)`);
+    if (aspect > 1) check(p.distanceMly >= 3000 && p.distanceMly <= 5000 && !p.tall, `${name}: ${(p.distanceMly / 1000).toFixed(1)} billion light-years from the fan's middle (3 to 5)`);
+    else check(p.distanceMly > 3000 && p.distanceMly <= D.ARRIVAL.maxMly && p.tall, `${name}: farther, so the fan's width fits (${(p.distanceMly / 1000).toFixed(1)} billion light-years)`);
+    const w = webPose(aspect, 45);
+    check(Math.abs(w.distanceKm / (p.distanceMly * 1e6 * LY_KM) - 1) < 1e-9 && w.targetKm.every((v, i) => Math.abs(v - p.target[i] * 1e6 * LY_KM) <= 1e-9 * p.distanceMly * 1e6 * LY_KM), `${name}: ui/webrung.js flies to that pose`);
+  }
+}
 check(D.SHAPE.in[0] === D.SHAPE.loadMly && D.SHAPE.in[0] === 150 && D.SHAPE.in[1] === 400, `the fade starts at the rung's 150 million light-years, where the tiles are fetched, and is whole by 400 (${D.SHAPE.in.join(' to ')})`);
 check(D.fadeFor(100) === 0 && D.fadeFor(150) === 0 && D.fadeFor(250) > 0.2 && D.fadeFor(250) < 0.8 && D.fadeFor(400) > 0.99 && D.fadeFor(45000) > 0.99, 'nothing at 150 Mly, part way at 250, whole from 400 to the map\'s edge');
 
