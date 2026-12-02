@@ -242,6 +242,8 @@ export const COPY = {
     "menuGitHub": "Код на GitHub",
     "blog": "Блог",
     "blogHref": "https://blog.spaceradar.ai/",
+    "wiki": "Довідка і вікі",
+    "wikiHref": "https://wiki.spaceradar.ai/",
     "models": "Моделі",
     "modelsHref": "https://models.spaceradar.ai/",
     "video": "Відео",
