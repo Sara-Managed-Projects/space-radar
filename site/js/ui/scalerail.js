@@ -121,6 +121,24 @@ export function backWords(entry, C = COPY.r12Navigate) {
 }
 
 /** Is there anything to say? Off the Earth's own stage, or with a path to walk back; never when blocked. Pure. */
+/**
+ * Which rungs to fold so the line fits (live 2026-12-02: at 800 px, at M82, "… Milky Way › Past the Local G" lost the end of
+ * the bold rung). The earliest rungs go first, never the marked one; a folded start shows as "…". `widths` are the rungs'
+ * own widths in order (each with its separator), `here` the marked one's index, `room` the list's width, `more` the "…"
+ * marker's. Returns the indices to fold, in order. Pure.
+ */
+export function foldRungs(widths, here, room, more = 0) {
+  const folded = [];
+  let total = widths.reduce((a, w) => a + w, 0);
+  for (let i = 0; i < widths.length && total > room + 0.5; i++) {
+    if (i === here) continue;
+    if (!folded.length) total += more;
+    total -= widths[i];
+    folded.push(i);
+  }
+  return folded;
+}
+
 export function railShown({ stageId, steps = 0, blocked = false } = {}) {
   if (blocked) return false;
   const rung = rungOf(stageId);
@@ -161,6 +179,11 @@ export function wireRail(ctx, opts = {}) {
   line.appendChild(back);
   const list = el(doc, 'ol', 'sr-scalerail__rungs');
   list.title = C.title;
+  // The start of the line, folded away when it does not fit (foldRungs): "…".
+  const more = el(doc, 'li', 'sr-scalerail__more', C.more || '\u2026');
+  more.setAttribute('aria-hidden', 'true');
+  more.hidden = true;
+  list.appendChild(more);
   const items = new Map();
   CHAIN.forEach((id, i) => {
     const li = el(doc, 'li', 'sr-scalerail__rung', C.rungs[id] || id);
@@ -235,11 +258,29 @@ export function wireRail(ctx, opts = {}) {
       if (words && words.nodeType === 3 && words.nodeValue !== r.word) words.nodeValue = r.word;
     }
     back.hidden = size === 0;
+    fit();
     const words = backWords(top, C);
     if (backText.textContent !== words.text) backText.textContent = words.text;
     back.setAttribute('aria-label', words.label);
     back.title = words.label;
     place();
+  }
+
+  // Fold the earliest rungs until the line fits, never the marked one (foldRungs). Measured on the drawn line.
+  function fit() {
+    for (const li of items.values()) delete li.dataset.folded;
+    more.hidden = true;
+    if (root.hidden || !list.clientWidth || list.scrollWidth <= list.clientWidth + 1) return;
+    const shown = CHAIN.map((id) => items.get(id)).filter((li) => li && li.getClientRects().length);
+    const here = shown.findIndex((li) => li.hasAttribute('aria-current'));
+    more.hidden = false;
+    const moreW = more.getBoundingClientRect().width;
+    more.hidden = true;
+    const gap = parseFloat(win.getComputedStyle(list).columnGap) || 0;
+    const widths = shown.map((li) => li.getBoundingClientRect().width + gap);
+    const folds = foldRungs(widths, here, list.clientWidth, moreW + gap);
+    for (const i of folds) shown[i].dataset.folded = '1';
+    more.hidden = folds.length === 0;
   }
 
   function say(text) {
