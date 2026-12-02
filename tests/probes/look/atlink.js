@@ -69,7 +69,18 @@ if (booted) {
     await sleep(1000);
   }
 }
-await sleep(4000);
+// The hero's share, a second at a time, from the arrival on: is the object drawn, and how long after the link it is.
+const heroTrace = [];
+if (booted) {
+  for (let i = 0; i < 40; i++) {
+    const s = w.spaceRadar;
+    const share = s.deep && s.deep.heroShareOf ? s.deep.heroShareOf(id) : null;
+    heroTrace.push({ s: Math.round((Date.now() - t0) / 1000), share, flying: !!s.cameraRig.state.flying, latched: s.latch ? s.latch.latched : null, tier: s.quality ? s.quality.describe().tier : null });
+    if (share >= 0.99 && i > 3) break;
+    await sleep(1000);
+  }
+}
+await sleep(2000);
 const end = booted ? seen() : null;
 const arrivedLink = booted ? camLy() : null;
 await shot(`atlink-${subject}-link`, `${hash}: as the link leaves it`);
@@ -105,4 +116,4 @@ if (rec && pointerRun) {
 if (!end || end.selected !== id) bad.push(`${hash}: not opened (selected ${end && end.selected})`);
 else if (!/at=/.test(end.hash)) bad.push(`${hash}: at= left the address (${end.hash})`);
 else if (arrivedLink && arrivedFly && arrivedFly.camToRecordLy > 0 && Math.abs(arrivedLink.camToRecordLy / arrivedFly.camToRecordLy - 1) > 0.25) bad.push(`${hash}: arrived ${Math.round(arrivedLink.camToRecordLy)} ly from it, Fly to it ${Math.round(arrivedFly.camToRecordLy)}`);
-return finish({ hash, booted, trace, end, arrivedLink, arrivedFly, flights, stagesSeen, pointer, ...(bad.length ? { fail: bad.join('; ') } : {}) });
+return finish({ hash, booted, trace, heroTrace, end, arrivedLink, arrivedFly, flights, stagesSeen, pointer, ...(bad.length ? { fail: bad.join('; ') } : {}) });
