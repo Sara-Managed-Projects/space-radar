@@ -33,7 +33,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | oddities | 8 | 8 |
 | weather | 23 | 23 |
 | layers | 40 | 40 |
-| **all** | **1236** | **111 423** |
+| **all** | **1237** | **111 424** |
 
 | class | records | renderer | honesty (default) | heroes |
 |---|---:|---|---|---|
@@ -84,7 +84,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 
 **Unresolved records: 0.** Every record has one class.
 
-Honesty over the 1236 records: 394 measured, 464 modelled, 378 illustrative.
+Honesty over the 1237 records: 394 measured, 465 modelled, 378 illustrative.
 
 ## The classes
 
