@@ -49,8 +49,19 @@ const arrived = async () => {
   await until(() => !(rig.state && rig.state.flying), 30000);
   await sleep(2500);
 };
-const readWhite = () => {
+// The canvas read back in the task that drew it (the drawing buffer is not kept): pixels at white (all three channels 250 or
+// more), and the brightest channel. `only`: the survey's group alone (everything else hidden for that one draw, the background
+// black), `without`: everything but the survey's group, or the whole view.
+const readWhite = (mode = 'all') => {
+  const desi = sr.scene.getObjectByName('deep-desi');
+  const hidden = [];
+  const bg = sr.scene.background;
   try {
+    if (mode === 'without' && desi) { hidden.push([desi, desi.visible]); desi.visible = false; }
+    if (mode === 'only' && desi) {
+      sr.scene.background = null;
+      for (let o = desi; o && o.parent; o = o.parent) for (const sib of o.parent.children) if (sib !== o) { hidden.push([sib, sib.visible]); sib.visible = false; }
+    }
     sr.renderer.render(sr.scene, sr.camera);
     const gl = sr.renderer.getContext();
     const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
@@ -59,15 +70,16 @@ const readWhite = () => {
     let white = 0, max = 0;
     for (let i = 0; i < px.length; i += 4) { const m = Math.min(px[i], px[i + 1], px[i + 2]); if (m >= 250) white += 1; const b = Math.max(px[i], px[i + 1], px[i + 2]); if (b > max) max = b; }
     return { white, share: Math.round((white / (w * h)) * 1e6) / 1e6, max, w, h };
-  } catch (e) { return { error: String(e) }; }
+  } catch (e) { return { error: String(e) }; } finally {
+    for (const [o, v] of hidden) o.visible = v;
+    sr.scene.background = bg;
+  }
 };
+// THE CAP's check: the survey drawn ALONE must have no white pixel; beside it, the whole view and the view without the survey,
+// so a white core that is another layer's is named as such.
 const whiteCheck = async (name) => {
-  const on = readWhite();
-  sr.deep.debug({ before: true }); await sleep(400);
-  const off = readWhite();
-  sr.deep.debug({ before: false }); await sleep(400);
-  const row = { on, off, added: on.white != null && off.white != null ? on.white - off.white : null };
-  if (row.added != null && row.added > Math.max(20, 0.0002 * on.w * on.h)) out.problems.push(`${name}: the survey adds ${row.added} white pixels (the cap)`);
+  const row = { all: readWhite('all'), only: readWhite('only'), without: readWhite('without') };
+  if (row.only.white > 0) out.problems.push(`${name}: the survey alone has ${row.only.white} white pixels (the cap)`);
   return row;
 };
 
@@ -82,7 +94,7 @@ const snap = async (name, note, settleMs = 3000) => {
   if (drawn && !(d.footprint && row.line && row.line.shown)) out.problems.push(`${name}: the points are drawn without the footprint or the line`);
   if (row.line && row.line.shown && !drawn) out.problems.push(`${name}: the survey line is up without the points`);
   if (drawn) row.white = await whiteCheck(name);
-  await shot(name, `${note} | ${row.fromSunGly} Gly from the Sun; DESI ${d ? `${d.on ? 'drawn' : 'off'}, fade ${d.fade}, ${d.points} points in ${d.tiles} tiles, footprint ${d.footprint}, fog ${d.fogMly} Mly` : 'not built'}; line ${row.line && row.line.shown ? 'up' : 'down'}; ${row.cost ? row.cost.calls : '?'} calls; white added ${row.white ? row.white.added : '-'}; p50 ${f.p50Ms} ms`);
+  await shot(name, `${note} | ${row.fromSunGly} Gly from the Sun; DESI ${d ? `${d.on ? 'drawn' : 'off'}, fade ${d.fade}, ${d.points} points in ${d.tiles} tiles, footprint ${d.footprint}, fog ${d.fogMly} Mly` : 'not built'}; line ${row.line && row.line.shown ? 'up' : 'down'}; ${row.cost ? row.cost.calls : '?'} calls; survey alone: white ${row.white ? row.white.only.white : '-'}, brightest ${row.white ? row.white.only.max : '-'}; white without it ${row.white ? row.white.without.white : '-'}; p50 ${f.p50Ms} ms`);
   return row;
 };
 
@@ -153,8 +165,8 @@ try {
     const D = await import(new URL('js/scene/deep/desi.js', location.href).href);
     const base = JSON.parse(JSON.stringify(D.SHAPE));
     const variants = [
-      ['base', {}], ['glow0', { glow: 0, sharp: 1.0 }], ['glow2-k02', { glow: 2.0, knee: 0.2 }], ['px6-g16-k06', { glowPx: 6, glow: 1.6, knee: 0.6 }],
-      ['l15', { light: 1.5 }], ['l40', { light: 4.0 }], ['fog-soft', { fogK: 1.8, fogFloor: 0.25 }], ['fog-hard', { fogK: 0.7, fogFloor: 0.06 }],
+      ['base', {}], ['halo1', { halo: [1, 0] }], ['halo3', { halo: [3, 0.05] }], ['halo3-s', { halo: [3, 0.12] }],
+      ['l20', { light: 2.0 }], ['l45', { light: 4.5 }], ['cap65', { cap: 0.65 }], ['near1', { nearFloor: 1.0 }],
     ];
     const arrive = async () => { (await import(new URL('js/ui/webrung.js', location.href).href)).goCosmicWeb(sr); await arrived(); };
     for (const [view, go] of [['arr', arrive], ['w1', web1]]) {

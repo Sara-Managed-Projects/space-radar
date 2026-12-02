@@ -56,7 +56,7 @@ export const SHAPE = {
   refMly: 1500,           // the camera distance at which a point is `size` across
   grow: [0.9, 1.4],       // a point's size against the camera's distance, sqrt(refMly / d), held in this range (a mild depth cue)
   minPx: 1.5,             // never drawn smaller: a smaller one keeps its share of light in a dimmer sprite
-  light: 2.5,             // a point's peak light before the crowd and the exposure
+  light: 3.0,             // a point's peak light before the crowd and the exposure (round 4: 3.0, from the round 3 sweeps' 2.5 and the round 4 sweep)
   floor: 0.12,            // the crowd never takes a point below this share
   bright: [0.66, 0.8, 1.0],
   red: [1.0, 0.58, 0.3],
