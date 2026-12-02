@@ -611,6 +611,7 @@ export const VISUAL_CLASSES = [
 "angara-a5",
 "zhuque-2e",
 "gravity-1",
+"gravity-2",
 "kinetica-1",
 "kuaizhou-1a",
 "minotaur-i",
@@ -1059,6 +1060,7 @@ export const VISUAL_CLASSES = [
 "hip-11767",
 "hip-68756",
 "hip-116727",
+"hip-105199",
 "hip-10826",
 "hip-14576",
 "hip-110991",
@@ -1082,6 +1084,7 @@ export const VISUAL_CLASSES = [
 "hip-15863",
 "hip-72607",
 "hip-86032",
+"hip-746",
 "hip-62956"
 ],
 "catalogues": [
