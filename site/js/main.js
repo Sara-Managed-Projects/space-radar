@@ -1406,6 +1406,17 @@ export async function boot({ setStatus } = {}) {
   // for the selection's position through ctx.positionOfRecord, the same function follow() reads,
   // so the brackets and the camera can never be on two different answers.
   ctx.positionOfRecord = (record) => positionOfRecord(record);
+  // THE DISTANCE SAID IN WORDS (the off-screen chip, ui/hud.js): from the camera to where the record TRULY is, km. Not
+  // from the drawn position: a planet's disc is drawn nearer than it is on a world's stage (scene/worlds.js PLANET_VIEW),
+  // and the Planets tab squeezes the Solar System, so the chip for Mars said a few million km. NaN when it has no place.
+  ctx.trueDistanceKm = (record) => {
+    if (!record || (record.meta && record.meta.noDistance)) return NaN;
+    if (ctx.systems && ctx.systems.drawnPositionOf(record.id)) { const d = ctx.systems.drawnPositionOf(record.id); return d.distanceTo(camera.position) * stage.unitKm; }
+    const tMs = clock.mode === 'live' && Number.isFinite(ctx.frameT) ? ctx.frameT : clock.now();
+    const p = record.klass === 'world' ? positionOf(record.id, tMs) : propagate(record, tMs);
+    const at = p ? stage.toSceneTrue(p, p.frame, null, tMs) : null;
+    return at ? at.distanceTo(camera.position) * stage.unitKm : NaN;
+  };
   ctx.hud = createHud(ctx, document.body);
   // One lap of the selection's orbit (spec 0026 req 13), from the same elements as the dot.
   const orbitLine = createOrbitLine(scene, ctx);
@@ -2584,6 +2595,7 @@ export async function boot({ setStatus } = {}) {
     setMoment(readMomentFromHash(), { silent: true });
     // The last link's line ("That object is not on this map") does not stand over this one's view (ui/scenenote.js).
     if (ctx.sceneNote && ctx.sceneNote.clearLink) ctx.sceneNote.clearLink();
+    linkWaitSeq += 1; // and a record the last link was still waiting for is no longer wanted (openAt)
     // THE WHOLE VIEW, not only at boot and not only `at` (public #331): Back, Forward or an address
     // pasted over this one is a link opened in a tab that is already running, and the clock, the
     // stage, the trip and its stop are as much the view as what is selected. ui/urlstate.js
@@ -3764,17 +3776,50 @@ function openTrip(ctx, st) {
  * `andromeda-galaxy`) fetches the resolver, which takes an exact id, designation, name or slug before
  * anything a person might have typed, and never lets `m1` run on into M10.
  */
+let linkWaitSeq = 0;
 function openAt(ctx, id, how = null) {
   const text = String(id || '').trim();
+  // A link that names a deep-sky object or a far one: the deep sky's module comes beside its layers, not after them.
+  if (!how && /^(dso|exotic)-/.test(text) && typeof ctx.wantDeep === 'function') ctx.wantDeep();
   let record = text ? ctx.recordById(text) : null;
   if (!record && text && !how) {
     import('./ui/resolveid.js').then((m) => openAt(ctx, id, m), () => openAt(ctx, id, { resolveId: () => null }));
     return;
   }
-  if (!record && text) record = how.resolveId(text, { records: typeof ctx.records === 'function' ? ctx.records() : [], layers: ctx.layers || [], recordById: ctx.recordById });
-  // A star or an exoplanet before its layer has landed (OFF THE FIRST VISIT): load it, then look again.
-  if (!record && ctx.loadAfterFirstVisit && !ctx.laterLayersLoaded()) {
-    ctx.loadAfterFirstVisit().then(() => ctx.loadMoreCatalogues()).then(() => openAt(ctx, id, how), () => openAt(ctx, id, how)); // 0079 r15-a45: a link may name a pulsar or a cluster
+  const lookUp = (exactOnly) => ctx.recordById(text) || how.resolveId(text, { records: typeof ctx.records === 'function' ? ctx.records() : [], layers: ctx.layers || [], recordById: ctx.recordById, exactOnly });
+  if (!record && text) record = lookUp(!!(ctx.loadAfterFirstVisit && !ctx.laterLayersLoaded()));
+  // A record in a layer that has not landed (OFF THE FIRST VISIT: the deep sky, the stars, the extra catalogues): it is
+  // looked for again AS EACH LAYER LANDS, not only once every one has (ui/resolveid.js waitForRecord says why: one slow
+  // file and M82's link waited for ever, with no card and no word). The scene says it is looking meanwhile; the link
+  // stays in the address; a newer link (`linkWaitSeq`) or a visitor's own choice ends the wait.
+  if (!record && text && ctx.loadAfterFirstVisit && !ctx.laterLayersLoaded() && how.waitForRecord) {
+    const mine = ++linkWaitSeq;
+    const chosenBefore = typeof ctx.selected === 'function' ? ctx.selected() : null;
+    if (ctx.sceneNote && typeof ctx.sceneNote.say === 'function') ctx.sceneNote.say(COPY.link.finding, { link: true, hold: true });
+    const subscribe = (fn) => {
+      window.addEventListener('sr:layer', fn);
+      window.addEventListener('sr:later-layers', fn);
+      return () => { window.removeEventListener('sr:layer', fn); window.removeEventListener('sr:later-layers', fn); };
+    };
+    // 0079 r15-a45: a link may name a pulsar or a cluster, so the extra catalogues come too.
+    const load = () => ctx.loadAfterFirstVisit().then(() => ctx.loadMoreCatalogues());
+    how.waitForRecord(() => lookUp(true), { subscribe, load }).then(({ record: found, why }) => {
+      if (mine !== linkWaitSeq) return;
+      const chosenNow = typeof ctx.selected === 'function' ? ctx.selected() : null;
+      if (chosenNow !== chosenBefore) { if (ctx.sceneNote && ctx.sceneNote.clearLink) ctx.sceneNote.clearLink(); return; } // the visitor chose something meanwhile
+      if (found) { if (ctx.sceneNote && ctx.sceneNote.clearLink) ctx.sceneNote.clearLink(); arriveAt(ctx, found); return; }
+      // Ran out of time: not "not on this map". The link stays in the address, to be tried again.
+      if (why === 'timeout') { linkNote(ctx, COPY.link.notLoaded); return; }
+      // Everything is in: now a near name may answer (`m31` is M31) before the link is called unknown.
+      const near = lookUp(false);
+      if (near) { if (ctx.sceneNote && ctx.sceneNote.clearLink) ctx.sceneNote.clearLink(); arriveAt(ctx, near); return; }
+      openAt(ctx, id, { ...how, waitForRecord: null });
+    });
+    return;
+  }
+  // The old wait, for a resolver without waitForRecord (it failed to load): everything, then once more.
+  if (!record && text && ctx.loadAfterFirstVisit && !ctx.laterLayersLoaded()) {
+    ctx.loadAfterFirstVisit().then(() => ctx.loadMoreCatalogues()).then(() => openAt(ctx, id, how), () => openAt(ctx, id, how));
     return;
   }
   if (!record) {
@@ -3784,6 +3829,19 @@ function openAt(ctx, id, how = null) {
     if (typeof ctx.selected === 'function' && ctx.selected() && typeof ctx.deselect === 'function') ctx.deselect();
     if (ctx.embed && typeof ctx.embed.note === 'function') ctx.embed.note(COPY.link.unknownAt);
     return;
+  }
+  arriveAt(ctx, record);
+}
+
+/** A link's record found: its layer on, the card open, the camera flown there (select below). */
+function arriveAt(ctx, record) {
+  linkWaitSeq += 1; // a wait still running for an older link is over
+  // A deep-sky object's model is fetched and built NOW, as a trip's intro has it done (scene/deep/deepsky.js prefetch), and
+  // not when the first frames after the flight find it near. MEASURED on a runner, 2 Dec 2026: `#at=dso-m82` stood exactly
+  // where "Fly to it" stands (43 829 light-years out, both ways), and M82's 3.4 MB of points landed some 20 s after the
+  // flight: until then the link showed a dot on black, and "Fly to it", pressed later, the galaxy.
+  if (['dso', 'exotic'].includes(record.klass) && typeof ctx.wantDeep === 'function') {
+    ctx.wantDeep().then((d) => { if (d && typeof d.prefetch === 'function') d.prefetch([record.id], { renderer: ctx.renderer, camera: ctx.camera }); }).catch(() => {});
   }
   // Spec 0021's rule, as ui/search.js: a record whose layer is off has no mark and no model, so
   // flying to it arrives at empty sky. The layer goes on first, and the panel is told (it paints

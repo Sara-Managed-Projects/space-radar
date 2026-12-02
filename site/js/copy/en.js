@@ -983,6 +983,10 @@ export const COPY = {
     unknownVersion: 'This link is from a newer map. Showing the default view.',
     unknownTrip: 'That trip is gone from this map. Showing the default view.',
     unknownAt: 'That object is not on this map; showing the default view.',
+    // A link whose record is in a catalogue still on its way (main.js openAt): the line while it is waited for, and
+    // the one when the wait ran out (the link stays in the address, so it can be tried again).
+    finding: 'Finding that object while its catalogue loads…',
+    notLoaded: 'Its catalogue did not load in time. Try the link again.',
     // A link's date outside the years the map answers for (ui/urlstate.js linkInstant): held to the nearest it does.
     tOutOfRange: 'That date is outside 1700 to 2200. Showing the nearest.',
     unknownStage: 'This map cannot centre on that place. Showing the default.',

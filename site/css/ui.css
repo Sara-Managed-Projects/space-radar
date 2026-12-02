@@ -3243,6 +3243,14 @@ html.sr-trip-mode .sr-scenenote { display: none; }
   white-space: nowrap;
 }
 
+/* `display: inline-block` above beats the user-agent's `[hidden] { display: none }`, and this page has no global
+   `[hidden]` rule: a slot ui/hud.js hid for a record with fewer readings kept showing the last record's (seen on the
+   live site, 2 Dec 2026: a launch on its pad tagged "10 700 000 to 12 300 000 light-years · reconstructed", M82's). */
+.sr-tag__readout[hidden],
+.sr-tag__behind[hidden] {
+  display: none;
+}
+
 .sr-tag__readout + .sr-tag__readout::before,
 .sr-tag__behind::before {
   content: '\00B7';

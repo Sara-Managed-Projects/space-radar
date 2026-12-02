@@ -3,7 +3,8 @@
 // Contract, pure (tests/test_resolveid.mjs holds a table of ids):
 //   idKey(text)                      the text as a key: lower case, accents folded, only letters and digits
 //   keysOf(record)                   every key a record answers to, strongest first: [{key, tier}]
-//   resolveId(text, { records, layers, recordById }) -> record | null
+//   resolveId(text, { records, layers, recordById, exactOnly }) -> record | null
+//   waitForRecord(find, { subscribe, load, timeoutMs }) -> Promise<{ record, why: 'found'|'absent'|'timeout' }>
 //
 // WHY ONE RESOLVER (review of 16 Nov 2026). main.js looked a link's id up as a record id, then handed it to
 // the search box's ranking and took the first row above a score. Two faults came of that: a catalogue
@@ -152,7 +153,10 @@ export function resolveId(text, have = {}) {
     if (best) return best.record;
   }
 
-  // 3. As a person would type it. A bare number that named no catalogue entry is not a name.
+  // 3. As a person would type it. A bare number that named no catalogue entry is not a name. Not while the catalogues are
+  // still landing (`exactOnly`, waitForRecord): a near name among the layers that are in must not win over the exact one
+  // in a layer that is not yet.
+  if (have.exactOnly) return null;
   if (/^[0-9]+$/.test(key)) return null;
   const typed = raw.replace(/[-_+]+/g, ' ');
   const found = findMatches(buildIndex(records, have.layers || []), typed, 8);
@@ -167,4 +171,41 @@ export function resolveId(text, have = {}) {
     return hit.record;
   }
   return null;
+}
+
+/** How long a link waits for the catalogues that may hold its record, ms: a slow laptop's later layers land in 10 to 30 s. */
+export const LINK_WAIT_MS = 60000;
+
+/**
+ * A link's record that may be in a layer still on its way (OFF THE FIRST VISIT, main.js: the deep sky, the stars, the
+ * extra catalogues). It used to be looked for again only once EVERY later layer and catalogue had landed: one slow file
+ * anywhere and a link to M82, whose layer was in, waited for ever, with no card and no word (live, 2 Dec 2026, a slow
+ * laptop: "8 layers not yet" in the search). So `find` is asked again each time a layer lands (`subscribe(fn)` calls
+ * `fn` then, and returns the unsubscribe), and once when `load()` settles. Bounded: after `timeoutMs` the answer is
+ * `timeout`, which is not "not on this map". `absent` is only said when everything has landed and nothing matched.
+ *
+ * @param {() => (Object|null)} find
+ * @param {{subscribe: function(Function): Function, load: function(): Promise, timeoutMs?: number, later?: Function, cancel?: Function}} how
+ * @returns {Promise<{record: Object|null, why: 'found'|'absent'|'timeout'}>}
+ */
+export function waitForRecord(find, { subscribe, load, timeoutMs = LINK_WAIT_MS, later = setTimeout, cancel = clearTimeout } = {}) {
+  const ask = () => { try { return find() || null; } catch { return null; } };
+  const now = ask();
+  if (now) return Promise.resolve({ record: now, why: 'found' });
+  return new Promise((resolve) => {
+    let done = false;
+    let off = null;
+    let timer = null;
+    const finish = (record, why) => {
+      if (done) return;
+      done = true;
+      if (typeof off === 'function') off();
+      if (timer !== null) cancel(timer);
+      resolve({ record, why: record ? 'found' : why });
+    };
+    off = typeof subscribe === 'function' ? subscribe(() => { const r = ask(); if (r) finish(r, 'found'); }) : null;
+    timer = later(() => finish(ask(), 'timeout'), timeoutMs);
+    const all = typeof load === 'function' ? load() : null;
+    Promise.resolve(all).then(() => finish(ask(), 'absent'), () => finish(ask(), 'timeout'));
+  });
 }
