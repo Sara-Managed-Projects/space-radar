@@ -1757,7 +1757,7 @@ export const REAL_MODELS = {
     // 800 kg) and laid out from SpaceX's renders, its photograph of the first stack, its deployment video and HEO Robotics' image
     // (registry/models.yaml row `starlink-v2mini`): the black bus with its two mirror-film panels and spine, the Earth face's
     // phased arrays, gateway and E-band dishes and laser terminals, two argon Hall thrusters, and the two wings of fifteen panels
-    // on V struts off the LONG edges. 9 916 triangles and one file for every V2 Mini on screen: the pool (heroes.js, at most
+    // on V struts off the LONG edges. 10 340 triangles and one file for every V2 Mini on screen: the pool (heroes.js, at most
     // sixteen models at once) clones ONE cached parse, so a train is never more than sixteen clones; the rest stay glyphs.
     // The direct-to-cell craft (`[DTC]`, 636 on 2026-12-02) wear it too: their extra antenna is not drawn.
     // `made` and `axes` are on the answers with a file; the build has neither.

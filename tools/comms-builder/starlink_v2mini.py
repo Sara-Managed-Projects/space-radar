@@ -47,7 +47,8 @@ DISH = "#C9CED6"       # the reflectors' faces
 WHITE = "#E3E7EC"      # the Hall thrusters' ceramic channels
 CELL = "#22355E"
 CELL_2 = "#2A4072"     # a second blue, half-panel by half-panel: cells are never one flat slab
-BACK = "#3F444E"       # the wings' dark backsheet
+BACK = "#474D58"       # the wings' dark backsheet
+RIB = "#69707C"        # the back's frame lines: where the cell rows and the panel edges are bonded
 HINGE = "#A4ABB6"      # the hinge lines across a wing
 
 BX, BY, BZ = 2.7, 4.1, 0.22          # the filing's 2.7 x 4.1 m; the thickness is ours
@@ -159,12 +160,12 @@ def _wing(m, sx):
     # fifteen panels, each two cells across (a line down the wing's middle), between bright hinge lines
     pl = ARRAY_L / PANELS
     th = 0.025
-    cells_a, cells_b, hinges, mid = [], [], [], []
+    cells_a, cells_b, hinges, mid, ribs = [], [], [], [], []
     for k in range(PANELS):
         xc = xr + sx * (0.04 + pl * (k + 0.5))
         m.add("panel", "body", BACK, box((xc, 0, 0), (pl - 0.012, th, ARRAY_W)))
         if k:
-            hinges.append(box((xc - sx * pl / 2, th / 2 + 0.004, 0), (0.035, 0.008, ARRAY_W)))
+            hinges.append(box((xc - sx * pl / 2, 0, 0), (0.035, th + 0.016, ARRAY_W)))   # through the panel: a hinge line on both faces
         for half in (-1, 1):
             zc = half * ARRAY_W / 4
             nu, nv = 3, 6
@@ -177,11 +178,22 @@ def _wing(m, sx):
                     z = zc - hw / 2 + bd + cv / 2 + j * (cv + g)
                     t = grid((x, th / 2 + 0.003, z), (0, 0, 1), (1, 0, 0), cv, cu)
                     ((cells_a if (k + (half > 0)) % 2 == 0 else cells_b)).append(t)
-        mid.append(box((xc, th / 2 + 0.003, 0), (pl - 0.03, 0.006, 0.05)))
+        mid.append(box((xc, 0, 0), (pl - 0.03, th + 0.012, 0.05)))
+        # THE BACK (-Y), what the app's framing often shows first: not a blank slab but the panel's frame, a line where each
+        # row of cells is bonded and one along each panel edge (one-sided strips, 2 triangles each)
+        yb = -th / 2 - 0.003
+        hw = ARRAY_W / 2 - 0.04
+        for half in (-1, 1):
+            for j in range(1, 6):
+                z = half * ARRAY_W / 4 - hw / 2 + hw * j / 6
+                ribs.append(grid((xc, yb, z), (1, 0, 0), (0, 0, 1), pl - 0.05, 0.022))
+        for e in (-1, 1):
+            ribs.append(grid((xc + e * (pl / 2 - 0.03), yb, 0), (1, 0, 0), (0, 0, 1), 0.03, ARRAY_W - 0.04))
     m.add("cells", "solar-panel", CELL, merge(cells_a))
     m.add("cells", "solar-panel", CELL_2, merge(cells_b))
     m.add("hinge", "body", HINGE, merge(hinges))
     m.add("mid-line", "body", HINGE, merge(mid))
+    m.add("back-ribs", "body", RIB, merge(ribs))
     # the tip bar
     xt = xr + sx * (0.04 + ARRAY_L)
     m.add("tip-bar", "body", RAIL, box((xt, 0, 0), (0.05, 0.05, ARRAY_W + 0.04)))
