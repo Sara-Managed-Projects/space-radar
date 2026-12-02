@@ -92,6 +92,18 @@ rungs:
     distance_source: "registry/exotics.yaml, Wikipedia infobox"
     why: "The first black hole ever photographed. A few places on the map are farther still."
 
+  # forge internal #21 (round 4 of the DESI DR1 look): the cosmic web, a `place` like the heliosphere. The camera flies out to the
+  # Local Group's stage and stands OUTSIDE DESI DR1's northern wedge, square to its fan, about 5 billion light-years from it on a
+  # wide screen (ui/webrung.js goCosmicWeb, scene/deep/desi.js arrivalPose), where scene/deep/desi.js draws the survey whole with
+  # its footprint and its survey line. The DISTANCE is the survey's, not the camera's: its farthest galaxies drawn, the luminous
+  # red ones at z 1.1, at their comoving distance in the map's cosmology.
+  - id: cosmic-web
+    label: The cosmic web
+    target: {place: cosmic-web}
+    distance: "out to 12 billion light-years"
+    distance_source: "DESI DR1 (DESI Collaboration et al. 2026, AJ 171, 285), its luminous red galaxies to z 1.1 (site/data/deep/desi.json samples.lrg.z); site/js/data/cosmology.js comovingLy(1.1) = 11.9 billion light-years (Planck 2018)"
+    why: "DESI's first year of galaxies: walls and filaments round empty voids, in the 29 % of the sky it observed."
+
   # 0076 W1-b (internal spec 0075 task 65): the edge rung. Not a record or a world: a `place` the
   # camera flies to without a cut (scene/climb.js toEdge(), the Stars tab's "The edge of the map" row).
   # Its sphere is scene/shells.js, with the microwave map of scene/deep/cmb.js just inside it.

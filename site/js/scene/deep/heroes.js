@@ -141,6 +141,9 @@ export const DEEP_LAYERS = [
   // 0077 W3-f: end
   // Stellar streams round the Milky Way (internal #420, 2026-11-17): four tracks of the galstreams library, scene/deep/streams.js.
   { id: 'streams', stage: 'ds4', stages: ['stellar', 'galaxy', 'local-group'], build: () => import('./streams.js') },
+  // DESI DR1's galaxies, their footprint and their credit (forge internal #21, DS-D05; scene/deep/desi.js): built on the Local Group's
+  // stage, but its tiles are fetched only from 150 million light-years out, the cosmic-web rung; it asks for the tier (how many tiles).
+  { id: 'desi', stage: 'ds-d05', stages: ['local-group'], build: () => import('./desi.js'), ask: (env) => ({ quality: env.quality }) },
 ];
 
 // 0077 W2-e: begin

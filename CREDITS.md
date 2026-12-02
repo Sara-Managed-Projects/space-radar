@@ -26,6 +26,7 @@ source, 3D model, texture, picture, tile set, sound or font that ships without i
 | Fainter stars, which constellation, meteor activity | AT-HYG v4.0; CDS VI/42; the IMO's 2027 calendar | CC BY-SA 4.0; a catalogue; facts, cited | [3j](#3j-the-sky-from-the-ground-round-three--at-hyg-cds-vi42-the-imos-working-list-and-a-model-of-the-air) |
 | Magnetic declination, for "Point your phone" | World Magnetic Model 2025 (NOAA NCEI, BGS) | public domain (US government) | [3k](#3k-point-your-phone--the-world-magnetic-model-2025-noaa-ncei-and-the-british-geological-survey-public-domain) |
 | Deep-sky objects | OpenNGC; Wikipedia for distances | CC BY-SA 4.0; facts, cited per row | [3d](#3d-deep-sky-objects--openngc-cc-by-sa-40-and-the-distances-wikipedias-editors-collected) |
+| The cosmic web: 274 342 galaxies and the survey's footprint | DESI Data Release 1 (DESI Collaboration et al. 2026) | CC BY 4.0 | [3l-2](#3l-2-the-cosmic-web--desi-data-release-1-cc-by-40-read-2026-12-02) |
 | Stars with names and with no distance, pulsars, magnetars, black holes, white and brown dwarfs, the Local Group, clusters, quasars | IAU WGSN; HYG; ATNF; McGill; BlackCAT; Local Volume Database; MCXC; Million Quasars | CC BY; CC BY-SA 4.0; cited catalogues; CC0 | [3n](#3n-stars-and-beyond-the-milky-way-the-compact-catalogues-of-release-150-stages-a4-and-a5) | <!-- 0079 r15-a45 -->
 | The Milky Way | our illustration, from Reid et al. 2019 | measurements, cited | [3e](#3e-the-milky-way-model--an-illustration-built-from-published-measurements) |
 | 3D spacecraft models | NASA 3D Resources | public domain (NASA media guidelines) | [3b](#3b-3d-models--nasa-public-domain) |
@@ -5127,6 +5128,44 @@ The catalogue "Near-Earth asteroids" (`site/js/ui/neobrowser.js`, forge #560) an
   the published formulas; the test checks six of Benner's published values. The idea of ranking asteroids by it is Asterank's;
   none of its data or code is used (its repository is MIT-licensed; its catalogue states no licence).
 
+
+## 3l-2. The cosmic web — DESI Data Release 1, CC BY 4.0 (read 2026-12-02)
+
+DESI DR1 galaxies (forge internal #21, was internal #826; `scene/deep/desi.js`, `scripts/build_deep_desi.py`, read 2026-12-02 into
+`site/data/deep/desi.json` and `desi-0.bin` to `desi-3.bin`). Licence CC BY 4.0: "The DR1 data are released under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0)" (<https://data.desi.lbl.gov/doc/releases/dr1/>, read 2026-12-02).
+
+- **Data:** the large-scale-structure clustering catalogues of DESI Data Release 1, LSScats v1.5,
+  <https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/>: `BGS_BRIGHT_NGC`, `BGS_BRIGHT_SGC`, `LRG_NGC`
+  and `LRG_SGC` `_clustering.dat.fits`, each checked against the SHA-256 DESI publishes beside them, and their `_nz.txt`. Only RA,
+  DEC and Z are read.
+- **Citation (required):** DESI Collaboration et al. 2026, *Data Release 1 of the Dark Energy Spectroscopic Instrument*, AJ 171,
+  285 (arXiv:2503.14745). The catalogues: DESI Collaboration et al. 2025, *DESI 2024 II: sample definitions, characteristics, and
+  two-point clustering statistics* (arXiv:2411.12020); Ross A.J. et al. 2025, JCAP 01, 125.
+- **What was changed (CC BY 4.0 asks us to say):** a seeded random sample, denser near us, in four levels of detail (up to 43 % of
+  the bright galaxies within z 0.1, about 3 % past z 0.3, 2.6 % of the red ones; 423 605 of 3 957 865 bright galaxies,
+  55 803 of 2 138 627 luminous red galaxies), its RA, Dec and redshift rounded to 20 arcseconds and 0.00004 in z,
+  one tile per level; each galaxy placed at the comoving distance of its redshift in the map's own cosmology (Planck 2018,
+  `data/cosmology.js`). The footprint is measured from the catalogues themselves on a 0.5 degree grid (9 745 square degrees for
+  the bright galaxies and 9 401 for the red, about 12 130 together, 29 % of the sky) and drawn as a smoothed outline of that
+  coverage (the gaps between tiles closed, holes under 150 square degrees filled); outside it nothing was observed. The colours
+  mark the two samples, not the galaxies' colours.
+- **Acknowledgement (as DESI asks, <https://data.desi.lbl.gov/doc/acknowledgments/>, read 2026-12-02):** This research used data
+  obtained with the Dark Energy Spectroscopic Instrument (DESI). DESI construction and operations is managed by the Lawrence
+  Berkeley National Laboratory. This material is based upon work supported by the U.S. Department of Energy, Office of Science,
+  Office of High-Energy Physics, under Contract No. DE–AC02–05CH11231, and by the National Energy Research Scientific Computing
+  Center, a DOE Office of Science User Facility under the same contract. Additional support for DESI was provided by the U.S.
+  National Science Foundation (NSF), Division of Astronomical Sciences under Contract No. AST-0950945 to the NSF’s National
+  Optical-Infrared Astronomy Research Laboratory; the Science and Technology Facilities Council of the United Kingdom; the Gordon
+  and Betty Moore Foundation; the Heising-Simons Foundation; the French Alternative Energies and Atomic Energy Commission (CEA);
+  the National Council of Humanities, Science and Technology of Mexico (CONAHCYT); the Ministry of Science and Innovation of
+  Spain (MICINN), and by the DESI Member Institutions: www.desi.lbl.gov/collaborating-institutions. The DESI collaboration is
+  honored to be permitted to conduct scientific research on I’oligam Du’ag (Kitt Peak), a mountain with particular significance
+  to the Tohono O’odham Nation. Any opinions, findings, and conclusions or recommendations expressed in this material are those
+  of the author(s) and do not necessarily reflect the views of the U.S. National Science Foundation, the U.S. Department of
+  Energy, or any of the listed funding agencies.
+- **On the map:** while the points are drawn, a line at the corner of the view names DESI DR1 and CC BY 4.0, says how much of
+  the sky it covers and that the rest was not observed (`ui/surveyline.js`).
 
 ## 4.7b The exoplanet explorer's extra columns — NASA Exoplanet Archive, read 2026-11-24
 

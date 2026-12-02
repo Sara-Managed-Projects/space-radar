@@ -2895,6 +2895,9 @@ LADDER_PLACES = {"horizon"}
 # the Sun on its stage, where scene/heliosphere.js draws the bubble whole.
 LADDER_PLACES.add("heliosphere")
 # b200-c1-culture-helio: end
+# forge internal #21 (round 4 of the DESI DR1 look): and the cosmic web, which ui/webrung.js flies to: outside DESI DR1's northern
+# wedge on the Local Group's stage, where scene/deep/desi.js draws the survey whole.
+LADDER_PLACES.add("cosmic-web")
 
 
 def check_ladder(world_ids: set, layer_ids: set) -> list:

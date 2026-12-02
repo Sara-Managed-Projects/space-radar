@@ -1627,8 +1627,12 @@ export const VISUAL_CLASSES = [
 {
 "id": "COSMIC_WEB",
 "title": "The cosmic web",
-"honesty": "illustrative",
-"members": {}
+"honesty": "measured",
+"members": {
+"catalogues": [
+"cosmic-web"
+]
+}
 },
 {
 "id": "CMB_AND_HORIZON",

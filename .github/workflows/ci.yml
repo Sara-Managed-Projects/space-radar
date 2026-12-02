@@ -1505,6 +1505,11 @@ jobs:
         run: node tests/test_localdust.mjs
       - name: "the dust points are the size and hash their manifest says (internal #423)"
         run: python3 scripts/build_deep_localdust.py --check
+      # forge internal #21 (DS-D05)
+      - name: "DESI DR1's galaxies: the tiles as their manifest says, the map's cosmology, the footprint never all-sky, and the footprint and the credit line up whenever the points are (forge internal #21)"
+        run: node tests/test_desi.mjs
+      - name: "DESI DR1's tiles are the size and hash their manifest says (forge internal #21)"
+        run: python3 scripts/build_deep_desi.py --check
       - name: "the Local Bubble is a searchable record, placed at the middle the dust points show, sized by its wall, with its words in eleven languages (internal #423)"
         run: node tests/test_localbubble_record.mjs
       - name: "Depth modelled: the caption beyond 20 degrees off the Sun's line, for the heroes whose depth is a reconstruction, in eleven languages (internal #431)"
