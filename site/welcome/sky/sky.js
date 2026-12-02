@@ -31,7 +31,7 @@ function legs(sec, reduced) {
   const words = () => { const p = share(); if (cue) cue.classList.toggle('gone', p > 0.004); document.body.classList.toggle('infilm', sec.getBoundingClientRect().bottom > innerHeight * 0.98); };
   const tick = () => { raf = 0; at += (want - at) * 0.12; if (Math.abs(want - at) < 0.0002) at = want; paint(); if (at !== want) raf = requestAnimationFrame(tick); };
   const LEAD = 0.04, moved = () => { words(); const p = share(); if (p <= 0.0005 && opening) return; opening = 0; want = LEAD + p * (1 - LEAD); if (!raf) raf = requestAnimationFrame(tick); };
-  const get = (k, i) => { if (!window.__why && !keys.some((y) => y[0] === k && y[1] === i) && !(k === 0 && i < 9)) window.__why = { k, i, all, stack: new Error().stack, at: performance.now(), scrollY }; const im = new Image(); im.decoding = 'async'; im.src = `${dir}/${LEGS[k].id}/${small ? 's' : 'l'}${String(i).padStart(3, '0')}.webp`; return im.decode().then(() => { pics[k][i] = im; }).catch(() => {}); };
+  const get = (k, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${dir}/${LEGS[k].id}/${small ? 's' : 'l'}${String(i).padStart(3, '0')}.webp`; return im.decode().then(() => { pics[k][i] = im; }).catch(() => {}); };
   // first one picture of every leg (a few kB each), so no leg is ever black for want of a frame; then the legs in order
   const keys = LEGS.map((l, k) => [k, l.n >> 1]), queue = keys.slice(1).concat(LEGS.flatMap((l, k) => loadOrder(l.n).filter((i) => !small || i % 2 === 0 || i === l.n - 1).map((i) => [k, i]))); let busy = 0;
   let all = false; const isKey = (q) => keys.some((y) => y[0] === q[0] && y[1] === q[1]);
@@ -46,7 +46,7 @@ function legs(sec, reduced) {
   for (const ev of ['wheel', 'touchstart', 'keydown']) addEventListener(ev, startAll, { once: true, passive: true }); const went = () => { if (scrollY > 2) { removeEventListener('scroll', went); startAll(); } }; addEventListener('scroll', went, { passive: true });
   const first = Math.floor(frameOf(LEGS[0], legAt(LEAD).u)) + 1;
   const open = () => Promise.all(Array.from({ length: first + 1 }, (_, i) => get(0, i))).then(() => { if (scrollY > 0 || !pics[0][0]) return; opening = 1; const t0 = performance.now(), go = (t) => { if (!opening) return; at = want = LEAD * ease(t - t0, 4200); want = LEAD; paint(); if (t - t0 < 4200) requestAnimationFrame(go); }; requestAnimationFrame(go); });
-  const ready = () => { open(); setTimeout(pullKeys, 400); };
+  const ready = () => { pullKeys(); open(); };
   if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
 }
 /** The orbit you throw: drag from the planet and let go. Still until it is thrown; it rests when it leaves, falls in or is off the screen. */
