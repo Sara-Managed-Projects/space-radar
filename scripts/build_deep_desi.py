@@ -612,7 +612,9 @@ def bake(cache: Path):
         part = np.zeros(len(z), dtype=[("ra", "<u2"), ("dec", "<i2"), ("z", "<u2")])
         part["ra"], part["dec"], part["z"] = qra.astype(np.uint16), qdec, qz
         binary = MAGIC + struct.pack("<III", VERSION, len(part), STRIDE) + part.tobytes()
-        z0 = max([lv[k]["z0"] for k in ("bgs", "lrg") if lv[k]["z0"] and lv[k]["near"] > 0] or [0]) or None
+        # nearZ: a level that adds only near detail (no flat share anywhere) is fetched only while the camera is near it.
+        near_only = all(lv[k]["flat"] == 0 for k in ("bgs", "lrg"))
+        z0 = max([lv[k]["z0"] for k in ("bgs", "lrg") if lv[k]["z0"] and lv[k]["near"] > 0] or [0]) if near_only else None
         tiles.append({"file": f"desi-{lv['level']}.bin", "level": lv["level"], "tier": lv["tier"], "nearZ": z0, "count": int(len(part)), "bytes": len(binary), "sha256": hashlib.sha256(binary).hexdigest(), "red": int(red.sum()), "_bin": binary})
     rows = sum(t["count"] for t in tiles)
     areas = {n: nz_area((cache / n).read_text()) for n in NZ}
