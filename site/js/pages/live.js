@@ -1,5 +1,5 @@
 // pages/live.js -- the browser half of the crawlable pages under /iss/, /starlink/, /satellites/,
-// /planets-tonight/, /events/ and /sources/ (scripts/seo_pages.py builds them).
+// /planets-tonight/, /today/, /events/ and /sources/ (scripts/seo_pages.py builds them).
 //
 // WHAT A PAGE IS. Static HTML that already answers the question in a dated sentence (a crawler, a
 // no-script reader and a link preview see only that), plus this module, which replaces the numbers
@@ -171,6 +171,28 @@ export function launchRowWords(row, timeZone) {
       : `${row.precision === 'Month' ? '' : 'no earlier than '}${fmt({ month: 'long', year: 'numeric' })}`;
   const status = { Go: 'go for launch', TBD: 'date not confirmed', TBC: 'date to be confirmed', Hold: 'on hold' }[row.status] || row.status;
   return `${row.mission}: ${when}${row.pad ? `, from ${row.pad}` : ''}${status ? ` (${status})` : ''}`;
+}
+
+// --- today in space (/today/, forge #546) ------------------------------------------------------------------
+
+/** Where each of the day card's parts goes in the map, as a link from a page one level below the root. The day card's
+ *  own press does the same in the app (ui/daycard.js open()): the event's link, the Earth, and the sky tonight (the
+ *  map has no link that opens its Tonight tab, so the sky's is the trip that ends there, planets-tonight). */
+export function todayHref(part) {
+  if (!part) return '../';
+  if (part.act === 'event' && part.eventId) return `../#event=${encodeURIComponent(part.eventId)}`;
+  if (part.act === 'earth') return '../#go=earth';
+  if (part.act === 'tonight') return '../#trip=planets-tonight';
+  return '../';
+}
+
+/** The day card's parts (ui/daycard.js dayParts) as the /today/ page shows them: the same words, a link into the map
+ *  and the source line. scripts/seo_facts.mjs `today` writes the build's day with this; bootToday() the visitor's. */
+export function todayView(parts) {
+  return (Array.isArray(parts) ? parts : []).map((p) => ({
+    id: p.id, kicker: p.kicker || '', title: p.title || '', line: p.line || '', source: p.source || '',
+    sourceUrl: p.sourceUrl || '', act: p.act, href: todayHref(p),
+  }));
 }
 
 // --- planets and events ------------------------------------------------------------------------------
@@ -405,6 +427,26 @@ async function bootEvent() {
   draw(await placePicker(draw));
 }
 
+async function bootToday() {
+  const D = await import('../ui/daycard.js');
+  const { COPY, t, timeText } = await import('../copy/en.js');
+  const now = Date.now();
+  const view = todayView(D.dayParts(now, await D.loadMonth(now)));
+  if (!view.length) return;
+  for (const li of document.querySelectorAll('[data-slot="today-parts"] > [data-part]')) {
+    const v = view.find((x) => x.id === li.dataset.part);
+    li.hidden = !v;
+    if (!v) continue;
+    const field = (name) => li.querySelector(`[data-f="${name}"]`);
+    for (const name of ['kicker', 'title', 'line', 'source']) { const el = field(name); if (el) el.textContent = v[name]; }
+    const go = field('title');
+    if (go && go.tagName === 'A') go.setAttribute('href', v.href);
+    const src = field('source');
+    if (src && src.tagName === 'A' && v.sourceUrl) src.setAttribute('href', v.sourceUrl);
+  }
+  say('today-when', t(COPY.dayCard.shareName, { date: timeText.utcLong(now) }));
+}
+
 async function bootSources() {
   const index = await getJson(`${SNAPSHOT_BASE}index.json`).catch(() => null);
   for (const el of slot('source-read')) {
@@ -418,7 +460,7 @@ export function boot() {
   const host = document.querySelector('[data-live]');
   if (!host) return;
   const kind = host.dataset.live;
-  const run = { iss: [bootIss, bootCounts], counts: [bootCounts], starlink: [bootCounts, bootStarlink], planets: [bootPlanets], event: [bootEvent], sources: [bootSources] }[kind] || [];
+  const run = { iss: [bootIss, bootCounts], counts: [bootCounts], starlink: [bootCounts, bootStarlink], planets: [bootPlanets], today: [bootToday], event: [bootEvent], sources: [bootSources] }[kind] || [];
   for (const fn of run) fn().catch(() => { /* the static answer stands */ });
 }
 

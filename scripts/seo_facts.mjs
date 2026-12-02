@@ -2,12 +2,15 @@
 //
 //   echo '{"events": [...registry/sky-events.yaml rows...]}'            | node scripts/seo_facts.mjs events
 //   echo '{"date":"2026-10-09","place":{"name":"London","latDeg":51.5,"lonDeg":-0.13}}' | node scripts/seo_facts.mjs planets
+//   echo '{"date":"2026-12-02"}'                                          | node scripts/seo_facts.mjs today
 //
 // The Node half of scripts/seo_pages.py, like scripts/object_pages.mjs is of scripts/build_seo.py: the
 // maths is the app's own (Astronomy Engine in site/vendor/, sky/tonightbest.js, sky/radiants.js), run
 // once at build time. NOTHING HERE READS A CLOCK. `events` is a function of the registry's rows;
 // `planets` is a function of the date it is given (the build's date, passed in), and the page that
-// prints it prints that date beside it. tests/test_sky_events.mjs recomputes `events` from the
+// prints it prints that date beside it. `today` is the home's day card (site/js/ui/daycard.js dayParts) for noon UTC
+// of the date it is given, read from that month's site/data/thisday/<MM>.json as the browser reads it, and shaped by
+// site/js/pages/live.js todayView, so the /today/ page's build and its visitor's browser say the same thing. tests/test_sky_events.mjs recomputes `events` from the
 // registry and fails when a typed date has moved off the computed one.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -248,13 +251,34 @@ async function planets(req) {
   };
 }
 
+/** The day card's three parts for `date` (noon UTC), as the /today/ page prints them. */
+async function today(req) {
+  const D = await import(join(JS, 'ui/daycard.js'));
+  const { todayView } = await import(join(JS, 'pages/live.js'));
+  const nowMs = Date.parse(`${req.date}T12:00:00Z`);
+  if (!Number.isFinite(nowMs)) throw new Error(`today: not a date: ${req.date}`);
+  const mm = req.date.slice(5, 7);
+  const missions = D.missionsFromMonth(JSON.parse(readFileSync(join(ROOT, `site/data/thisday/${mm}.json`), 'utf8')));
+  const day = D.thisDay(nowMs, missions);
+  const earth = D.earthToday(nowMs);
+  const sky = D.skyToday(nowMs);
+  return {
+    date: req.date,
+    parts: todayView(D.dayParts(nowMs, missions)),
+    event: day ? { id: day.id, exact: day.exact, date: iso(day.tMs), mission: day.mission.display, title: day.event.title } : null,
+    earth: earth ? { latDeg: round1(earth.latDeg), season: earth.season, days: earth.days } : null,
+    sky: sky ? { phase: sky.phase, pct: sky.pct, planets: sky.planets.map((p) => ({ id: p.id, when: p.when })) } : null,
+  };
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const input = JSON.parse(readFileSync(0, 'utf8') || '{}');
   const cmd = process.argv[2];
   let out;
   if (cmd === 'events') out = { events: events(input.events) };
   else if (cmd === 'planets') out = await planets(input);
-  else { console.error('usage: node scripts/seo_facts.mjs events|planets  < json'); process.exit(2); }
+  else if (cmd === 'today') out = await today(input);
+  else { console.error('usage: node scripts/seo_facts.mjs events|planets|today  < json'); process.exit(2); }
   process.stdout.write(JSON.stringify(out));
 }
-export { events, planets };
+export { events, planets, today };
