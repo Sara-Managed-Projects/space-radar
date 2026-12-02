@@ -1,0 +1,12 @@
+# registry/sources.yaml[eonet-fires] points here. One request per EONET category (harvest/parsers/eonet.py says why:
+# /api/v3/events has answered HTTP 500 to every query since 28 Nov 2026; /api/v3/categories/<id> answers the same
+# event shape, one category at a time). merge() makes the one body the page reads. All or nothing: a category that
+# does not answer fails the fetch and the previous copy stays. Measured 2 Dec 2026: wildfires 26 open, severeStorms 0,
+# floods 0. The row's own url stays the browser's fallback address (data/eonet.js EONET_URLS).
+url: https://eonet.gsfc.nasa.gov/api/v3/categories/{id}
+params:
+  status: open
+  days: '30'
+pause_s: 0.5
+ids:
+  - wildfires
