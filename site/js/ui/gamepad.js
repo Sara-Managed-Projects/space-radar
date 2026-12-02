@@ -151,6 +151,7 @@ export function goRung(ctx, index) {
   const tg = rung.target || {};
   if (tg.place === 'horizon') climb('toEdge');
   else if (tg.place === 'heliosphere') import('./heliorung.js').then((m) => m.goHeliosphere(ctx)).catch(() => {}); // b200-c1-culture-helio (forge #148)
+  else if (tg.place === 'cosmic-web') import('./webrung.js').then((m) => m.goCosmicWeb(ctx)).catch(() => {}); // forge internal #21: outside DESI DR1's wedge
   else {
     const rec = typeof ctx.recordById === 'function' ? ctx.recordById(tg.world || tg.record) : null;
     if (rec) {

@@ -92,6 +92,15 @@ export const LADDER_RUNGS = [
     "why": "The first black hole ever photographed. A few places on the map are farther still."
   },
   {
+    "id": "cosmic-web",
+    "label": "The cosmic web",
+    "target": {
+      "place": "cosmic-web"
+    },
+    "distance": "out to 12 billion light-years",
+    "why": "DESI's first year of galaxies: walls and filaments round empty voids, in the 29 % of the sky it observed."
+  },
+  {
     "id": "edge",
     "label": "The edge of the observable universe",
     "target": {

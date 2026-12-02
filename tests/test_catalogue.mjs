@@ -185,6 +185,24 @@ check(layer.stats().culled === 'frustum' && !layer.group.visible, `from outside 
 look([0, 0, 5000000], [0, 0, 0]);
 layer.frame({ camera: cam, renderer, stage, gain: 1 });
 check(layer.stats().culled === 'size' && layer.stats().calls === 0, `from 5 trillion light-years it is a speck and is not drawn (${layer.stats().culled}, ${layer.stats().radiusPx} px)`);
+// forge internal #21: from the cosmic web's scale (DESI's wedge, billions of light-years) the catalogue is one white clump at the Sun,
+// so past FAR_WIN it steps out; a selected object keeps its mark.
+{
+  check(C.FAR_WIN[0] >= 200 && C.FAR_WIN[0] < C.FAR_WIN[1] && C.FAR_WIN[1] <= 1000, `it fades out between ${C.FAR_WIN.join(' and ')} million light-years from the Sun`);
+  check(C.farFade(100) === 1 && C.farFade(C.FAR_WIN[0]) === 1 && C.farFade(C.FAR_WIN[1]) === 0 && C.farFade(4700) === 0 && C.farFade(500) > 0 && C.farFade(500) < 1, 'whole at the rungs, part way between, gone at the survey\'s arrival (4.7 billion)');
+  look([0, 300, 4700], [0, 0, 0]);
+  layer.frame({ camera: cam, renderer, stage, gain: 1 });
+  check(layer.stats().culled === 'far' && !layer.group.visible && layer.stats().calls === 0, `from 4.7 billion light-years, looking at the Sun, nothing of it is drawn (${layer.stats().culled})`);
+  check(layer.pickAll(0, 0, cam, { w: W, h: HPX }, 6).length === 0, 'and nothing of it can be tapped there');
+  look([0, 40, 550], [0, 0, 0]);
+  layer.frame({ camera: cam, renderer, stage, gain: 1 });
+  const pts = layer.group.children.find((o) => o.isPoints);
+  check(layer.group.visible && pts.material.uniforms.uFade.value < C.tileFade(layer.stats().radiusPx) && layer.stats().far > 0 && layer.stats().far < 1, `at 550 million light-years it is part way out (${layer.stats().far})`);
+  look([0, 300, 4700], [0, 0, 0]);
+  layer.frame({ camera: cam, renderer, stage, gain: 1, selectedId: `dso-${T.ids[7]}` });
+  check(layer.group.visible && layer.stats().far === 1, 'a selected object keeps the catalogue drawn from there');
+  layer.frame({ camera: cam, renderer, stage, gain: 1, selectedId: null });
+}
 {
   let mono = true;
   for (let r = C.CULL_PX; r < C.FADE_PX + 5; r += 0.5) if (C.tileFade(r + 0.5) < C.tileFade(r)) mono = false;

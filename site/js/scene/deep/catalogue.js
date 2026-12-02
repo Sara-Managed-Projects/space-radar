@@ -63,6 +63,11 @@ export const SELECTED_PX = 24;
 export const VIEW_WIN = [3, 8];
 export const MW_WIN = [0.12, 0.5];
 export const GALACTIC_MAX_PX = 30;
+// forge internal #21 (the cosmic web's arrival, DESI DR1): every object in these files is within a few hundred million light-years
+// of the Sun, so from the survey's scale (billions) the whole catalogue is one bright clump at the Sun, white where hundreds of marks
+// overlap, on the apex of DESI's wedge. Once the camera is farther from the Sun than FAR_WIN[0] million light-years the marks fade,
+// gone at FAR_WIN[1] (farFade); a selected object keeps its mark.
+export const FAR_WIN = [300, 800];
 export const GALACTIC_LIGHT = 0.6;
 export const PICK_MIN_PX = 12;
 export const PICK_BEHIND_PX = 6;
@@ -230,6 +235,9 @@ export function galacticFade(dMly, viewMly) {
   if (!(viewMly > 0) || !(dMly >= 0)) return 0;
   return (1 - smooth(VIEW_WIN[0], VIEW_WIN[1], dMly / viewMly)) * (1 - smooth(MW_WIN[0], MW_WIN[1], viewMly));
 }
+
+/** How much of the catalogue is drawn with the camera `viewMly` million light-years from the Sun: 1 to 0 over FAR_WIN. Pure. */
+export function farFade(viewMly) { return 1 - smooth(FAR_WIN[0], FAR_WIN[1], viewMly); }
 
 /** The tile's light as its radius on the screen shrinks from FADE_PX to CULL_PX: 1 to 0, smooth. Pure. */
 export function tileFade(radiusPx) {
@@ -683,7 +691,11 @@ export function createLayer(THREE, env = {}) {
     state.radiusPx = tileRadiusPx(R, camera.position.distanceTo(_c), fovY, viewH);
     if (!frustum.intersectsSphere(sphere)) { group.visible = false; state.culled = 'frustum'; return; }
     if (state.radiusPx < CULL_PX) { group.visible = false; state.culled = 'size'; return; }
-    uniforms.uFade.value = tileFade(state.radiusPx);
+    // forge internal #21: past FAR_WIN from the Sun (the cosmic web's scale) the catalogue steps out, unless one of its objects is selected.
+    const far = selectedRow >= 0 ? 1 : farFade(uniforms.uView.value);
+    state.far = Math.round(far * 100) / 100;
+    if (far < 0.01) { group.visible = false; state.culled = 'far'; return; }
+    uniforms.uFade.value = tileFade(state.radiusPx) * far;
     group.visible = true;
     state.culled = null;
     state.calls = 1 + (lines && lines.visible ? 1 : 0);
@@ -748,7 +760,7 @@ export function createLayer(THREE, env = {}) {
     stats: () => ({
       id: 'catalogue', loaded: state.loaded, failed: state.failed,
       objects: state.T ? state.T.n : 0, inferred: state.arrays ? state.arrays.nInferred : 0, rangeShown,
-      fade: Math.round(uniforms.uFade.value * 100) / 100,
+      fade: Math.round(uniforms.uFade.value * 100) / 100, far: state.far,
       bytes: state.bytes, fileBytes: state.fileBytes, calls: state.calls, culled: state.culled,
       radiusPx: Number.isFinite(state.radiusPx) ? Math.round(state.radiusPx) : 'inside',
     }),
