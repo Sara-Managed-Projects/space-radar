@@ -1281,8 +1281,8 @@ export const TOURS = [
 "key_light_deg": 45,
 "chapter": "Epilogue: the whole Moon",
 "card": {
-"title": "Twenty-eight landings, twenty-six on this map",
-"body": "NASA's table of what lies on the Moon, last updated in August 2025, lists 28 landings, six of them with people aboard. This map marks 26 of them, two by where their rovers stopped, and Chang'e 3's rover Yutu beside its lander. Luna 9, the first of all, is not one: nobody knows exactly where it is."
+"title": "Twenty-eight landings, twenty-seven on this map",
+"body": "NASA's table of what lies on the Moon, last updated in August 2025, lists 28 landings, six of them with people aboard. This map marks 27 of them, two by where their rovers stopped, and Chang'e 3's rover Yutu beside its lander. Luna 9, the first of all, is not one: nobody knows exactly where it is."
 },
 "drift_rate_deg_s": 6,
 "drift": "toward-light",

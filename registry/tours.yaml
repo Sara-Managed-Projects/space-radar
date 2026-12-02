@@ -1303,7 +1303,7 @@ tours:
         # Last Updated: 13 August 2025, DRW [table header]; the page states no total, it lists 6 rows typed "Crewed Landing" and 32 landing rows
         # (card figure = page figure: last updated August 2025 = "Last Updated: 13 August 2025" ; six with people aboard = 6 rows typed "Crewed Landing" (Apollo 11, 12, 14, 15, 16, 17) ; 28 landings = my count of the table: 18 "Soft Landing" + 6 "Lander" + 6 "Crewed Landing" = 30, minus the two rover rows typed as soft landings (Yutu Rover, Yutu 2) = 28 landers; the two "Rover" rows (Lunokhod 1, 2) are separate from those 30 ; 26 on this map = site-computed (19 until 2026-11-05, before seven landing rows were added), held by tests/test_moon_trip.mjs ; "Luna 9 ... nobody knows exactly where it is" = note f: "lander site is probably at least 10 km away, direction unknown")
         card:
-          title: "Twenty-eight landings, twenty-six on this map"
+          title: "Twenty-eight landings, twenty-seven on this map"
           # The NSSDCA table, "Last Updated: 13 August 2025", counted 2026-09-22: 28 rows typed
           # Soft Landing, Crewed Landing or Lander, leaving out the two Yutu rovers it also types
           # Soft Landing; 6 of them Crewed Landing. The 19 is registry/sites.yaml's lunar rows
@@ -1317,7 +1317,7 @@ tours:
           # 6 "Lander" + 6 "Crewed Landing" less the two Yutu rows = 28, 6 of them crewed.
           body: >-
             NASA's table of what lies on the Moon, last updated in August 2025, lists 28 landings,
-            six of them with people aboard. This map marks 26 of them, two by where their rovers
+            six of them with people aboard. This map marks 27 of them, two by where their rovers
             stopped, and Chang'e 3's rover Yutu beside its lander. Luna 9, the first of all, is not
             one: nobody knows exactly where it is.
 
