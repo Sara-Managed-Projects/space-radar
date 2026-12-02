@@ -267,7 +267,8 @@ export function createDeepSky(THREE, env = {}) {
     group.visible = ladder && info.visible !== false && debugState.gas;
     px.clear();
     if (!ladder) for (const h of heroes.values()) if (h.hero && h.def.stub && h.def.stub.span) dropHero(h); // off the rungs it is not there at all
-    if (!camera || !ladder) { lastCalls = 0; return; }
+    // forge internal #21: a layer with words of its own on the page (scene/deep/desi.js's survey line) takes them down off the rungs.
+    if (!camera || !ladder) { lastCalls = 0; for (const l of layers.values()) if (l.layer && l.layer.hide) l.layer.hide(); return; }
     if (builtFor !== stage.worldId) rebuild();
     const viewH = info.renderer && info.renderer.domElement ? info.renderer.domElement.clientHeight || 800 : 800;
     const fovY = (camera.fov * Math.PI) / 180 / (camera.zoom || 1);
@@ -401,7 +402,7 @@ export function createDeepSky(THREE, env = {}) {
     for (const l of layers.values()) {
       const on = l.def.stages.includes(stage.worldId);
       if (on) wantLayer(l);
-      if (l.layer) { l.layer.frame({ camera, renderer: info.renderer, stage, gain, visible: on, selectedId, before: debugState.before }); /* (0076 W4-a) selectedId: the local volume lights the selected galaxy */ lastCalls += l.layer.stats().calls; }
+      if (l.layer) { l.layer.frame({ camera, renderer: info.renderer, stage, gain, visible: on && (!l.layer.hide || group.visible), selectedId, before: debugState.before }); /* forge internal #21: a layer with words on the page is told when the deep sky is off */ /* (0076 W4-a) selectedId: the local volume lights the selected galaxy */ lastCalls += l.layer.stats().calls; }
     }
     lastCpuMs = typeof performance !== 'undefined' ? performance.now() - t0 : 0;
   }

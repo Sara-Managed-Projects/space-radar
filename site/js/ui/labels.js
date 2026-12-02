@@ -57,6 +57,28 @@ const RING_REACH = new Map(WORLDS.filter((w) => w.look && w.look.ring).map((w) =
 
 /** Names on screen at once, desktop and phone (spec 0061 req 10). */
 export const LABEL_CAP = 8;
+/**
+ * THE COSMIC WEB'S VIEW (forge internal #21, DESI DR1's arrival). On the Local Group's stage with the camera farther than
+ * FAR_VIEW_MLY million light-years from the Sun, the view is the survey's wedge, billions of light-years across: a foreground
+ * star (Sadr, at the Sun's pixel) names nothing there, and the eight notable names (Abell clusters) crowd the fan. So there a star
+ * is not named, and of the rest at most FAR_LABEL_CAP, those nearest the middle of the frame; the selection and its train always.
+ */
+export const FAR_VIEW_MLY = 300;
+export const FAR_LABEL_CAP = 3;
+
+/**
+ * The far view's names (FAR_VIEW_MLY above), from what chooseLabels chose: the selection and its train as they are, no star, and
+ * at most `cap` others, nearest the frame's middle (`w` x `h` px) first. Pure.
+ */
+export function farViewLabels(chosen, w, h, cap = FAR_LABEL_CAP) {
+  const list = Array.isArray(chosen) ? chosen : [];
+  const kept = list.filter((c) => c && (c.kind === 'selection' || c.kind === 'train'));
+  const off = (c) => Math.hypot(c.x - w / 2, c.y - h / 2);
+  const rest = list.filter((c) => c && c.kind !== 'selection' && c.kind !== 'train' && c.record && c.record.klass !== 'star' && c.record.layer !== 'stars')
+    .sort((a, b) => off(a) - off(b)).slice(0, Math.max(0, cap));
+  return [...kept, ...rest];
+}
+
 /** Candidates measured per tick, so a name that yields its box can be replaced by the next one. */
 export const LABEL_POOL = 12;
 /** Members of the selection's train named beside it: enough to say which is which, not the line. */
@@ -839,6 +861,16 @@ export function createLabels(ctx, host) {
    * readable, and a label wider than the whole screen still starts at the left edge rather than
    * being centred on nothing.
    */
+  /** Is the camera on the Local Group's stage, farther than FAR_VIEW_MLY from the Sun? */
+  function farView() {
+    const camera = ctx.camera;
+    if (!camera || stage.worldId !== 'local-group' || !(stage.unitKm > 0)) return false;
+    const sun = stage.toScene({ x: 0, y: 0, z: 0 }, 'sun-inertial', stage.tMs);
+    if (!sun) return false;
+    const d = Math.hypot(camera.position.x - sun.x, camera.position.y - sun.y, camera.position.z - sun.z);
+    return d * stage.unitKm > FAR_VIEW_MLY * 9460730472580.8e6;
+  }
+
   function update(tMs) {
     if (host.hidden) { lastBoxes = []; return; }
     const inTrip = document.documentElement.classList.contains('sr-trip-mode');
@@ -856,6 +888,8 @@ export function createLabels(ctx, host) {
     // CAUDA" (internal #393). There this layer names only what was asked for, the selection and its
     // train, and the crewed stations; the ground sky reads boxes() and keeps its own names clear.
     if (ctx.skyView && ctx.skyView.ownsSky) chosen = chosen.filter((c) => labelTier(c) <= TIER.station).slice(0, SKY_VIEW_CAP);
+    // The cosmic web's view (FAR_VIEW_MLY): no star, and at most FAR_LABEL_CAP other names, those nearest the middle.
+    if (farView()) chosen = farViewLabels(chosen, host.clientWidth || window.innerWidth, host.clientHeight || window.innerHeight);
     // Two things with one name read as a bug (internal #372): each says what tells it apart, or the second goes.
     const names = distinctNames(chosen.map((c) => c.record));
     chosen = chosen.filter((c, i) => names[i] !== null);

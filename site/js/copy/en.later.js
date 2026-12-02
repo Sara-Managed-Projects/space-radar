@@ -1925,6 +1925,13 @@ Object.assign(COPY, {
     cmbWarm: '+{n} µK',
     cmbSay: 'Colour scale: blue up to {n} millionths of a degree colder than {t} kelvin, orange up to {n} warmer',
     cmbSource: 'WMAP nine-year map, NASA',
+    // forge internal #21 (DS-D05): DESI DR1's galaxies, the survey line (ui/surveyline.js, filled by scene/deep/desi.js lineWords).
+    // {k}: one galaxy drawn in k; {p}: the share of the sky inside the drawn footprint; {n}: points drawn; {sq}: square degrees.
+    // The first three are what the eye reads (each 60 characters or fewer); desiSay is the one sentence a screen reader is given.
+    desiTitle: 'DESI DR1 galaxies, 1 in {k} drawn · CC BY 4.0',
+    desiSky: 'Only {p} % of the sky, in the outline; the rest not observed',
+    desiKey: 'Blue: bright galaxies · orange: red ones, farther out',
+    desiSay: 'Galaxies from DESI Data Release 1 (the Dark Energy Spectroscopic Instrument), CC BY 4.0: {n} points, 1 in {k} of its bright and luminous red galaxies with good redshifts, each at its comoving distance in Planck 2018. Blue-white points are the bright galaxies, orange the luminous red ones farther out: the colour marks the sample, not the galaxy. DESI observed about {sq} square degrees, {p} % of the sky, inside the drawn outline. Outside it nothing was observed, which does not mean empty.',
   },
 
   // RELEASE 1.2.0 wave 1 (internal spec 0076, design section 6): one empty block per stage, created by the lead

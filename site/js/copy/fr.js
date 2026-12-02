@@ -3821,7 +3821,11 @@ export const COPY = {
     "cmbMid": "moyenne {t} K",
     "cmbWarm": "+{n} µK",
     "cmbSay": "Échelle de couleurs : bleu jusqu’à {n} millionièmes de degré de moins que {t} kelvins, orange jusqu’à {n} de plus",
-    "cmbSource": "Carte WMAP sur neuf ans, NASA"
+    "cmbSource": "Carte WMAP sur neuf ans, NASA",
+    "desiTitle": "Galaxies de DESI DR1, 1 sur {k} · CC BY 4.0",
+    "desiSky": "Seulement {p} % du ciel, dans le contour ; reste non observé",
+    "desiKey": "Bleu : galaxies brillantes · orange : rouges, plus loin",
+    "desiSay": "Galaxies de la Data Release 1 de DESI (le Dark Energy Spectroscopic Instrument), CC BY 4.0 : {n} points, 1 sur {k} de ses galaxies brillantes et rouges lumineuses au décalage vers le rouge sûr, chacune à sa distance comobile dans Planck 2018. Les points blanc bleuté sont les galaxies brillantes, les orange les rouges lumineuses, plus lointaines : la couleur indique l’échantillon, pas la galaxie. DESI a observé environ {sq} degrés carrés, {p} % du ciel, dans le contour dessiné. Au-dehors rien n’a été observé, ce qui ne veut pas dire vide."
   },
   "deepOrion": {
     "card": {

@@ -82,6 +82,57 @@ html.sr-phone[data-sheet='full'] .sr-scalebadge {
   display: none;
 }
 
+/* THE SURVEY LINE (ui/surveyline.js, forge internal #21): whose galaxies these are, under which licence, and that the sky outside
+   the survey's footprint was not observed. Shown by scene/deep/desi.js exactly while DESI DR1's points are drawn, in the scale
+   badge's place (that badge is on the Sun's stage only, this line on the Local Group's). Level 2 glass, like the badge; not a
+   control, so no hover and no pointer: the scene under it stays draggable. */
+.sr-surveyline {
+  position: fixed;
+  top: calc(var(--sr-inset) + env(safe-area-inset-top, 0px));
+  left: calc(var(--sr-scene-left) + var(--sr-inset));
+  z-index: var(--sr-z-controls);
+  max-width: min(420px, calc(100vw - var(--sr-scene-left) - 2 * var(--sr-inset) - 64px));
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--sr-text);
+  pointer-events: none;
+  background: var(--sr-glass-strong);
+  border-radius: var(--sr-radius);
+}
+
+.sr-surveyline[hidden] { display: none; }
+
+.sr-surveyline__lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.sr-surveyline__head {
+  font: 400 var(--sr-fs-label)/20px var(--sr-font);
+}
+
+.sr-surveyline__sub {
+  font: 400 var(--sr-fs-sm)/16px var(--sr-font);
+  color: var(--sr-text-soft);
+}
+
+html.sr-phone .sr-surveyline {
+  top: calc(var(--sr-top-y) + var(--sr-top-bar) + var(--sp-2));
+  left: max(var(--sp-4), env(safe-area-inset-left, 0px));
+  max-width: calc(100vw - 2 * var(--sp-4));
+}
+
+html.sr-phone.sr-card-open:not([data-sheet='full']) .sr-surveyline,
+html.sr-phone.sr-launchday:not([data-sheet='full']) .sr-surveyline {
+  top: calc(var(--sr-top-y) + var(--sr-top-bar) + var(--sp-2) + 44px + var(--sp-2));
+}
+
+html.sr-phone[data-sheet='full'] .sr-surveyline {
+  display: none;
+}
+
 /* THE LAUNCH CHIP (ui/launchchip.js): a launch inside a day, counting down beside the wordmark;
    on a phone in the line under the search. Mono, tabular, as every ticking number. */
 .sr-launchchip {
