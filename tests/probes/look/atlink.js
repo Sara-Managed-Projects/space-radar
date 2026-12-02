@@ -119,4 +119,6 @@ if (rec && pointerRun) {
 if (!end || end.selected !== id) bad.push(`${hash}: not opened (selected ${end && end.selected})`);
 else if (!/at=/.test(end.hash)) bad.push(`${hash}: at= left the address (${end.hash})`);
 else if (arrivedLink && arrivedFly && arrivedFly.camToRecordLy > 0 && Math.abs(arrivedLink.camToRecordLy / arrivedFly.camToRecordLy - 1) > 0.25) bad.push(`${hash}: arrived ${Math.round(arrivedLink.camToRecordLy)} ly from it, Fly to it ${Math.round(arrivedFly.camToRecordLy)}`);
-return finish({ hash, booted, trace, heroTrace, end, arrivedLink, arrivedFly, flights, stagesSeen, pointer, ...(bad.length ? { fail: bad.join('; ') } : {}) });
+const found = { hash, booted, trace, heroTrace, end, arrivedLink, arrivedFly, flights, stagesSeen, pointer };
+if (bad.length) found.fail = bad.join('; ');
+return finish(found);
