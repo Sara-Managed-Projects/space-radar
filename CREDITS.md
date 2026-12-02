@@ -5123,9 +5123,10 @@ Commons Attribution 4.0 International License (CC BY 4.0)" (<https://data.desi.l
 - **Citation (required):** DESI Collaboration et al. 2026, *Data Release 1 of the Dark Energy Spectroscopic Instrument*, AJ 171,
   285 (arXiv:2503.14745). The catalogues: DESI Collaboration et al. 2025, *DESI 2024 II: sample definitions, characteristics, and
   two-point clustering statistics* (arXiv:2411.12020); Ross A.J. et al. 2025, JCAP 01, 125.
-- **What was changed (CC BY 4.0 asks us to say):** a seeded random 4.5 % of each catalogue (178 104 of 3 957 865 bright galaxies,
-  96 238 of 2 138 627 luminous red galaxies), its RA, Dec and redshift rounded to 20 arcseconds and 0.00004 in z, dealt into four
-  tiles; each galaxy placed at the comoving distance of its redshift in the map's own cosmology (Planck 2018,
+- **What was changed (CC BY 4.0 asks us to say):** a seeded random sample, denser near us, in four levels of detail (up to 43 % of
+  the bright galaxies within z 0.1, about 3 % past z 0.3, 2.6 % of the red ones; 423 605 of 3 957 865 bright galaxies,
+  55 803 of 2 138 627 luminous red galaxies), its RA, Dec and redshift rounded to 20 arcseconds and 0.00004 in z,
+  one tile per level; each galaxy placed at the comoving distance of its redshift in the map's own cosmology (Planck 2018,
   `data/cosmology.js`). The footprint is measured from the catalogues themselves on a 0.5 degree grid (9 745 square degrees for
   the bright galaxies and 9 401 for the red, about 12 130 together, 29 % of the sky) and drawn as a smoothed outline of that
   coverage (the gaps between tiles closed, holes under 150 square degrees filled); outside it nothing was observed. The colours

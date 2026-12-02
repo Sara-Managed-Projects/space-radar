@@ -13,13 +13,14 @@ tagged, and their dates are the day the last change in each landed.
 
 ### Added
 
-- **The cosmic web, as DESI saw it.** Out past 150 million light-years on the Local Group's stage, 274 342 galaxies of DESI Data
-  Release 1 (CC BY 4.0), a random 4.5 % of its bright and luminous red galaxies, each at the comoving distance of its redshift in
-  the map's one cosmology, out to 12 billion light-years, as soft points that add up where galaxies crowd, so the filaments and
-  voids show. The survey's outline is a thin line at its far edge, and a line at the corner
-  says whose the galaxies are, that they cover 29 % of the sky, and that the rest was not observed; the three are always drawn
-  together (`tests/test_desi.mjs`). Fetched only out there: four tiles on a desktop (1.7 MB), two on a phone (0.9 MB). Forge
-  internal #21.
+- **The cosmic web, as DESI saw it.** Out past 150 million light-years on the Local Group's stage, 479 408 galaxies of DESI Data
+  Release 1 (CC BY 4.0), a random sample of its bright and luminous red galaxies that is denser near us (up to 43 % within 1.4 billion
+  light-years, about 3 % far out), each at the comoving distance of its redshift in the map's one cosmology, out to 12 billion
+  light-years, as soft points that build up where galaxies crowd, fade with their distance from the camera, and never add up to
+  white. The survey's outline is a thin line at its far edge, and a line at the corner says whose the galaxies are, that they
+  cover 29 % of the sky, and that the rest was not observed; the three are always drawn together (`tests/test_desi.mjs`). A new
+  far place, "The cosmic web", flies out to see the survey's northern wedge from outside. Fetched only out there, the near detail
+  only near it: up to 2.9 MB on a desktop, 1.5 MB on a phone. Forge internal #21.
 
 - **Space Radar for any AI.** https://mcp.spaceradar.ai is a free, read-only MCP server and JSON API over the published pages:
   any assistant that speaks MCP or calls functions can use them, with sources and no account. The map's `llms.txt` and the
