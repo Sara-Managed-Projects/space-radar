@@ -93,7 +93,7 @@ rungs:
     why: "The first black hole ever photographed. A few places on the map are farther still."
 
   # forge internal #21 (round 4 of the DESI DR1 look): the cosmic web, a `place` like the heliosphere. The camera flies out to the
-  # Local Group's stage and stands OUTSIDE DESI DR1's northern wedge, square to its fan, about 4.7 billion light-years from it on a
+  # Local Group's stage and stands OUTSIDE DESI DR1's northern wedge, square to its fan, about 5 billion light-years from it on a
   # wide screen (ui/webrung.js goCosmicWeb, scene/deep/desi.js arrivalPose), where scene/deep/desi.js draws the survey whole with
   # its footprint and its survey line. The DISTANCE is the survey's, not the camera's: its farthest galaxies drawn, the luminous
   # red ones at z 1.1, at their comoving distance in the map's cosmology.

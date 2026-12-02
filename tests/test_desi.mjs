@@ -272,11 +272,23 @@ console.warn = warn;
     }
     check(nearest > 1000, `${name}: the nearest drawn galaxy is ${(nearest / 1000).toFixed(1)} billion light-years from the camera (over 1)`);
     check(ahead / seen > 0.5, `${name}: the survey is in front of the camera (${(100 * ahead / seen).toFixed(0)} % of level 0 within 40 degrees of the line of sight)`);
-    if (aspect > 1) check(p.distanceMly >= 3000 && p.distanceMly <= 5000 && !p.tall, `${name}: ${(p.distanceMly / 1000).toFixed(1)} billion light-years from the fan's middle (3 to 5)`);
+    // Round 4b: the fan inside the part of the screen the chrome leaves clear (the panel, the timeline bar, the survey line's box).
+    check(p.box.x0 >= p.safe.x0 - 1e-9 && p.box.x1 <= p.safe.x1 + 1e-9 && p.box.y0 >= p.safe.y0 - 1e-9 && p.box.y1 <= p.safe.y1 + 1e-9, `${name}: the fan falls inside the clear part of the screen (fan x ${p.box.x0.toFixed(2)}..${p.box.x1.toFixed(2)}, y ${p.box.y0.toFixed(2)}..${p.box.y1.toFixed(2)}; clear x ${p.safe.x0.toFixed(2)}..${p.safe.x1.toFixed(2)}, y ${p.safe.y0.toFixed(2)}..${p.safe.y1.toFixed(2)})`);
+    if (aspect > 1) check(p.distanceMly >= 3000 && p.distanceMly <= 5500 && !p.tall, `${name}: ${(p.distanceMly / 1000).toFixed(1)} billion light-years from the fan's middle (3 to 5.5)`);
     else check(p.distanceMly > 3000 && p.distanceMly <= D.ARRIVAL.maxMly && p.tall, `${name}: farther, so the fan's width fits (${(p.distanceMly / 1000).toFixed(1)} billion light-years)`);
-    const w = webPose(aspect, 45);
+    const w = webPose(aspect, 45, null);
     check(Math.abs(w.distanceKm / (p.distanceMly * 1e6 * LY_KM) - 1) < 1e-9 && w.targetKm.every((v, i) => Math.abs(v - p.target[i] * 1e6 * LY_KM) <= 1e-9 * p.distanceMly * 1e6 * LY_KM), `${name}: ui/webrung.js flies to that pose`);
   }
+  // The clear part from the page's chrome (ui/webrung.js measures it on the press): a desktop's side panel, rail and timeline bar,
+  // and room for the survey line under the top; a phone's top chips, its survey line and its sheet.
+  const { safeFromRects } = await import(join(JS, 'ui/webrung.js'));
+  const desk = safeFromRects([{ left: 20, right: 380, top: 20, bottom: 880 }, { left: 1530, right: 1580, top: 20, bottom: 500 }, { left: 710, right: 1270, top: 778, bottom: 876 }], 1600, 900, 96);
+  check(Math.abs(desk.left - 388 / 1600) < 1e-9 && Math.abs(desk.right - 78 / 1600) < 1e-9 && Math.abs(desk.bottom - 130 / 900) < 1e-9 && Math.abs(desk.top - 104 / 900) < 1e-9, `a desktop's clear part: ${JSON.stringify(desk)}`);
+  const phone = safeFromRects([{ left: 16, right: 374, top: 8, bottom: 104 }, { left: 0, right: 390, top: 700, bottom: 844 }, { left: 16, right: 374, top: 592, bottom: 690 }], 390, 844, 110);
+  check(phone.top > 0.25 && phone.bottom > 0.3 && phone.left < 0.05, `a phone's clear part: ${JSON.stringify(phone)}`);
+  const pp = D.arrivalPose(390 / 844, 45, phone);
+  check(pp.tall && pp.box.y1 <= pp.safe.y1 + 1e-9 && pp.box.y0 >= pp.safe.y0 - 1e-9 && pp.distanceMly <= D.ARRIVAL.maxMly, `a phone's fan clears its top and its foot (${(pp.distanceMly / 1000).toFixed(1)} billion light-years)`);
+
 }
 check(D.SHAPE.in[0] === D.SHAPE.loadMly && D.SHAPE.in[0] === 150 && D.SHAPE.in[1] === 400, `the fade starts at the rung's 150 million light-years, where the tiles are fetched, and is whole by 400 (${D.SHAPE.in.join(' to ')})`);
 check(D.fadeFor(100) === 0 && D.fadeFor(150) === 0 && D.fadeFor(250) > 0.2 && D.fadeFor(250) < 0.8 && D.fadeFor(400) > 0.99 && D.fadeFor(45000) > 0.99, 'nothing at 150 Mly, part way at 250, whole from 400 to the map\'s edge');

@@ -88,18 +88,26 @@ export const SHAPE = {
 /**
  * THE ARRIVAL (round 4): the first view of the survey, from OUTSIDE its northern wedge, where its fan and its walls read (the Stars
  * tab's far place "The cosmic web", ui/webrung.js). The camera stands square to the plane the northern cap's bright fan opens in
- * (the cap's middle direction and its east-west line), looking at a point `along` of the way out to `radiusMly`; it stands back
- * so the fan's `radiusMly` either side and its depth fit the screen, never nearer than minMly nor farther than maxMly. A wide
- * screen has the fan opening upwards from the Sun at the foot; a tall one (aspect under 1) on its side, the Sun at the left.
+ * (the cap's middle direction and its east-west line). The fan (`openDeg` either side of the cap's middle, `radiusMly` long, and
+ * `back` of that behind the Sun) is framed inside the part of the screen the chrome leaves clear (`safe`, shares of the width and
+ * height: round 4b, so the panel, the timeline bar and the survey line's box never cover it), as much of it as `fill` of that part,
+ * never nearer than minMly nor farther than maxMly. A wide clear part has the fan opening upwards from the Sun; a tall one (a phone)
+ * has it on its side, shorter (radiusTallMly), so it is not a speck.
  */
 export const ARRIVAL = {
   ra: 185, dec: 32,       // the northern cap's middle (degrees)
-  radiusMly: 3000,        // the bright galaxies' dense fan, to about z 0.22
-  along: 0.4,             // the look-at point, this share of radiusMly out from the Sun along the cap's middle
-  back: 0.2,              // and the frame holds this share of radiusMly behind the Sun
-  fill: 0.92,             // of the screen the fan takes (the corners of a fan are empty)
+  openDeg: 80,            // the fan opens this far either side of it (the bright galaxies' cap, about 160 degrees of right ascension)
+  radiusMly: 2500,        // a wide screen frames the fan this far out: the bright galaxies' dense part, to about z 0.19
+  radiusTallMly: 1600,    // a tall one this far (a phone's clear part is about 370 x 360 px between its survey line and its sheet)
+  back: 0.05,             // and this share of it behind the Sun
+  fill: 0.95,             // of the clear part the fan takes
   minMly: 3000,
-  maxMly: 9000,
+  maxMly: 10000,
+  // The clear part by default (shares of the width and height), when the caller does not measure the page: a desktop's panel on the
+  // left, the rail on the right, the survey line at the top, the timeline bar at the foot; a phone's top chips and survey line, and its
+  // timeline and sheet at the foot. ui/webrung.js measures the live page instead.
+  safeWide: { left: 0.25, right: 0.05, top: 0.12, bottom: 0.16 },
+  safeTall: { left: 0.03, right: 0.03, top: 0.27, bottom: 0.27 },
 };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const smooth = (x, a, b) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
@@ -228,29 +236,53 @@ export function lineWords(manifest, drawn) {
 }
 
 /**
- * The arrival's pose (ARRIVAL above) for a screen `aspect` wide to tall and a vertical field of view `fovDeg`: on the sun-inertial
- * (ecliptic) axes, `target` the look-at point in Mly from the Sun, `side` the unit vector from it to the camera, `up` the camera's
- * up, and `distanceMly` how far back it stands. Pure.
+ * The arrival's pose (ARRIVAL above) for a screen `aspect` wide to tall, a vertical field of view `fovDeg`, and the clear part of the
+ * screen `safe` ({left, right, top, bottom}, shares; ARRIVAL.safeWide or safeTall by default): on the sun-inertial (ecliptic) axes,
+ * `target` the look-at point in Mly from the Sun, `side` the unit vector from it to the camera, `up` the camera's up, and
+ * `distanceMly` how far back it stands; `box` is where the fan falls on the screen, in NDC (x right, y up). Pure.
  */
-export function arrivalPose(aspect = 16 / 9, fovDeg = 45) {
+export function arrivalPose(aspect = 16 / 9, fovDeg = 45, safe = null) {
   const A = ARRIVAL;
   const a = unitOf(A.ra, A.dec);
   const r = A.ra * Math.PI / 180;
   const w = eqToEcl([-Math.sin(r), Math.cos(r), 0]); // the cap's east-west line at its middle
-  const n = [a[1] * w[2] - a[2] * w[1], a[2] * w[0] - a[0] * w[2], a[0] * w[1] - a[1] * w[0]];
-  const nl = Math.hypot(n[0], n[1], n[2]) || 1;
-  const side = [n[0] / nl, n[1] / nl, n[2] / nl];
-  const R = A.radiusMly;
-  const tv = Math.tan((fovDeg * Math.PI) / 360);
+  const cross = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+  const dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+  const norm = (p) => { const l = Math.hypot(p[0], p[1], p[2]) || 1; return [p[0] / l, p[1] / l, p[2] / l]; };
+  const side = norm(cross(a, w));
   const asp = aspect > 0 ? aspect : 16 / 9;
+  const tv = Math.tan((fovDeg * Math.PI) / 360);
   const th = tv * asp;
-  const half = Math.max(1 - A.along, A.along + A.back) * R; // the farther of the fan's two ends from the look-at point
-  const tall = asp < 1;
-  // Wide: the depth runs up the screen and the fan's width across it. Tall: the other way round.
-  const need = tall ? Math.max(half / th, R / tv) : Math.max(half / tv, R / th);
-  const distanceMly = clamp(need / A.fill, A.minMly, A.maxMly);
-  const target = [a[0] * A.along * R, a[1] * A.along * R, a[2] * A.along * R];
-  return { target, side, up: tall ? w : a, distanceMly, tall };
+  const S0 = safe || (asp >= 1 ? A.safeWide : A.safeTall);
+  // The clear part in NDC.
+  const x0 = -1 + 2 * S0.left, x1 = 1 - 2 * S0.right, y0 = -1 + 2 * S0.bottom, y1 = 1 - 2 * S0.top;
+  const open = (A.openDeg * Math.PI) / 180;
+  // Both ways round (the fan's axis up, or on its side, shorter). The fan's outline: the
+  // Sun, a little behind it, and its rim, in the screen's own axes (u right, v up).
+  const frame = (tall) => {
+    const R = tall ? A.radiusTallMly : A.radiusMly;
+    const up = tall ? w : a;
+    const right = norm(cross([-side[0], -side[1], -side[2]], up));
+    const pts = [[0, 0, 0], a.map((v) => -v * A.back * R)];
+    for (let k = 0; k <= 16; k++) { const t = -open + (2 * open * k) / 16; pts.push([0, 1, 2].map((i) => R * (a[i] * Math.cos(t) + w[i] * Math.sin(t)))); }
+    const us = pts.map((p) => dot(p, right)), vs = pts.map((p) => dot(p, up));
+    const u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
+    // Far enough back that the fan fits the clear part (the fan is in one plane square to the line of sight, all at that depth).
+    const need = Math.max((u1 - u0) / (th * (x1 - x0)), (v1 - v0) / (tv * (y1 - y0))) / A.fill;
+    return { tall, up, right, u0, u1, v0, v1, need };
+  };
+  // The fan's axis up (the longer fan) when it fits within maxMly; else whichever stands nearer.
+  const wide = frame(false), onSide = frame(true);
+  const f = wide.need <= A.maxMly ? wide : (onSide.need < wide.need ? onSide : wide);
+  const { tall, up, right, u0, u1, v0, v1 } = f;
+  const distanceMly = clamp(Math.max((u1 - u0) / (th * (x1 - x0)), (v1 - v0) / (tv * (y1 - y0))) / A.fill, A.minMly, A.maxMly);
+  // And the look-at point moved so the fan's middle falls on the clear part's middle.
+  const cu = (u0 + u1) / 2 - ((x0 + x1) / 2) * distanceMly * th;
+  const cv = (v0 + v1) / 2 - ((y0 + y1) / 2) * distanceMly * tv;
+  const target = [0, 1, 2].map((i) => right[i] * cu + up[i] * cv);
+  const ndc = (u, v) => [(u - cu) / (distanceMly * th), (v - cv) / (distanceMly * tv)];
+  const lo = ndc(u0, v0), hi = ndc(u1, v1);
+  return { target, side, up, right, distanceMly, tall, box: { x0: lo[0], x1: hi[0], y0: lo[1], y1: hi[1] }, safe: { x0, x1, y0, y1 } };
 }
 
 const VERT = /* glsl */ `
