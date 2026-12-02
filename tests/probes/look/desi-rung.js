@@ -83,8 +83,11 @@ const whiteCheck = async (name) => {
   if (row.without.white > 0) {
     row.byOwner = {};
     const owners = [];
-    sr.scene.traverse((o) => { if (o.name && o.parent && (o.parent === sr.scene || o.parent.name === 'deep-sky') && o.name !== 'deep-desi') owners.push(o); });
-    for (const o of owners.slice(0, 40)) { const v = o.visible; if (!v) continue; o.visible = false; const r = readWhite('all'); o.visible = v; if (r.white < row.all.white) row.byOwner[o.name] = row.all.white - r.white; }
+    // Every child of the scene, and of any group holding the survey's (the deep sky's), named or not.
+    const holders = new Set([sr.scene]);
+    for (let o = sr.scene.getObjectByName('deep-desi'); o && o.parent; o = o.parent) holders.add(o.parent);
+    for (const h of holders) for (const [i, o] of h.children.entries()) if (o.name !== 'deep-desi' && !holders.has(o)) owners.push([o.name || `${h.name || 'scene'}[${i}] ${o.type}`, o]);
+    for (const [label, o] of owners.slice(0, 80)) { const v = o.visible; if (!v) continue; o.visible = false; const r = readWhite('all'); o.visible = v; if (r.white < row.all.white) row.byOwner[label] = row.all.white - r.white; }
   }
   if (row.only.white > 0) out.problems.push(`${name}: the survey alone has ${row.only.white} white pixels (the cap)`);
   return row;
