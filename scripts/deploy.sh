@@ -139,7 +139,7 @@ SYNC=(aws s3 sync --region "$REGION")
 # hypothetical: `site/models/` was added for the NASA spacecraft and this script did not know about
 # it, so the first deploy after that shipped an app whose models 403'd. The app degraded correctly
 # and nobody would have noticed for a while, which is exactly what makes it worth a check.
-KNOWN="textures data vendor js css models images t og audio fonts lab model long-light welcome"
+KNOWN="textures data vendor js css models images t og audio fonts lab model long-light"
 MISSING=""
 for d in "$SITE"/*/; do
   name=$(basename "$d")
@@ -415,20 +415,8 @@ if [ "$WHAT" != "assets" ]; then
     --exclude "*" --include "*.js" --content-type "text/javascript; charset=utf-8"
   "${SYNC[@]}" "$SITE/long-light" "s3://$BUCKET/long-light" --cache-control "$REVALIDATE" \
     --exclude "*" --include "*.css" --content-type "text/css; charset=utf-8"
-  # THE LANDING PAGE (site/welcome/, internal #663): noindex, not linked. Its pictures are not in git: they are in the
-  # bucket under welcome-media/<hash>/ (scripts/welcome_media.py), which no step here syncs or deletes. If one is missing
-  # the page is not sent, loudly, and the rest of the deploy goes on.
-  if [ -f "$SITE/welcome/media.json" ] && python3 "$HERE/welcome_media.py" check --bucket "$BUCKET" --region "$REGION"; then
-    "${SYNC[@]}" "$SITE/welcome" "s3://$BUCKET/welcome" --cache-control "$REVALIDATE" \
-      --exclude "*" --include "*.html" --content-type "text/html; charset=utf-8" --delete
-    "${SYNC[@]}" "$SITE/welcome" "s3://$BUCKET/welcome" --cache-control "$REVALIDATE" \
-      --exclude "*" --include "*.js" --content-type "text/javascript; charset=utf-8"
-    "${SYNC[@]}" "$SITE/welcome" "s3://$BUCKET/welcome" --cache-control "$REVALIDATE" \
-      --exclude "*" --include "*.css" --content-type "text/css; charset=utf-8"
-  else
-    echo "!!! SKIPPED: welcome/ was NOT uploaded: its pictures are not all in the bucket (see the line above). Everything else goes on." >&2
-  fi
-  # END OF THE LANDING PAGE
+  # THE LANDING PAGES (welcome/) moved to hello.spaceradar.ai on 2026-12-02 (internal repo, hello/); www's /welcome/* answers
+  # 301 there (the hosting stack's viewer-request function). Nothing here sends or removes welcome/ or welcome-media/.
   # The pages a search engine reads that are not kept in git (spec 0061 task 9): one per notable
   # object, the sitemap and the 404 page, built here from the records and the card's own words
   # (scripts/build_seo.py; it needs Node, as the card's words are JavaScript). o/ is synced like
@@ -626,7 +614,7 @@ if [ "$WHAT" != "assets" ]; then
 fi
 
 if [ -n "$DISTRIBUTION" ] && [ "$DRY_RUN" != "1" ]; then
-  PATHS=("/" "/index.html" "/js/*" "/css/*" "/vendor/*" "/t/*" "/model/*" "/long-light/*" "/welcome/*" "/lab/*" "/o/*" "/press/*" "/embed/*" "/robots.txt" "/sitemap.xml" "/sitemap-pages.xml" "/sitemap-images.xml" "/llms.txt" "/llms-full.txt" "/404.html" "/object-pages.json" "/manifest.webmanifest" "/favicon.ico" "/build.json" "/sw.js")
+  PATHS=("/" "/index.html" "/js/*" "/css/*" "/vendor/*" "/t/*" "/model/*" "/long-light/*" "/lab/*" "/o/*" "/press/*" "/embed/*" "/robots.txt" "/sitemap.xml" "/sitemap-pages.xml" "/sitemap-images.xml" "/llms.txt" "/llms-full.txt" "/404.html" "/object-pages.json" "/manifest.webmanifest" "/favicon.ico" "/build.json" "/sw.js")
   # Every language's folder and sitemap, whether it has pages this time or lost them (scripts/seo_i18n.py).
   for code in es fr de pt ru uk zh hi he ar; do PATHS+=("/$code/*" "/sitemap-pages-$code.xml"); done
   # The gzip copies keep their names too.
