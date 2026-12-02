@@ -81,7 +81,7 @@ export const SHAPE = {
   cap: 0.8,
   // THE HALO: each sprite is `halo[0]` times wider than its core, with a faint skirt of `halo[1]` of the core's light; where points
   // crowd (a wall, a filament) the skirts add into a glow, where they are few it stays a faint haze. A phone's fill rate gets haloT0.
-  halo: [2.2, 0.06],
+  halo: [3, 0.12],         // round 4's sweep: at 1 Gly the skirts add into clumps and walls where [1, 0] and [2.2, 0.06] were a sprinkle
   haloT0: [1.4, 0.06],
   stepDeg: 2,             // an outline side is cut into pieces this long, so it follows the sphere
 };
