@@ -24,7 +24,7 @@ import json
 import os
 import time
 
-from . import publish, registry
+from . import fetch, publish, registry, report
 from . import snapshot as snap
 from .run import run
 
@@ -83,17 +83,40 @@ def invalidate(distribution: str | None, path: str, *, client=None, now: float |
         return None
 
 
-def summarise(doc: dict) -> dict:
+def summarise(doc: dict, sources=None, now=None) -> dict:
+    """The one JSON line each run prints. The stack's metric filters read `refused_count` and `stale_count`.
+
+    LOUD ON PURPOSE (forge #112, #97): from 17 Nov to 2 Dec 2026 horizons-deep-space was refused "parsed to zero
+    items" every day; the never-worse guard kept the old copy (right) and the Lambda ended cleanly (also right), so
+    the Errors alarm, which counts failed invocations, said nothing for 15 days. `stale` names every enabled source
+    whose last good copy is older than its row's `freshness_max`, `refused` every source refused this run, and
+    their counts are numbers a CloudWatch metric filter can alarm on.
+    """
     counts: dict[str, int] = {}
     for e in doc["snapshots"].values():
         counts[e["status"]] = counts.get(e["status"], 0) + 1
+    errors = {k: v["last_error"] for k, v in doc["snapshots"].items() if v["status"] in ("error", "refused")}
+    refused = sorted(k for k, v in doc["snapshots"].items() if v["status"] == "refused")
+    stale: dict[str, str] = {}
+    when = now or snap.parse_iso(doc["generated_at"])
+    for src in sources or ():
+        e = doc["snapshots"].get(src.id)
+        if not src.enabled or not e or not e.get("fetched_at"):
+            continue
+        age = (when - snap.parse_iso(e["fetched_at"])).total_seconds()
+        if age > registry.parse_duration(src.freshness_max):
+            stale[src.id] = e["fetched_at"]
     return {
         "generated_at": doc["generated_at"],
         "duration_ms": doc["run"]["duration_ms"],
         "statuses": counts,
         # What failed this run and is published as the last good copy, and what has no copy at all.
         "kept": {k: v["kept_after"] for k, v in doc["snapshots"].items() if v.get("kept_after")},
-        "errors": {k: v["last_error"] for k, v in doc["snapshots"].items() if v["status"] in ("error", "refused")},
+        "errors": errors,
+        "refused": refused,
+        "refused_count": len(refused),
+        "stale": stale,
+        "stale_count": len(stale),
     }
 
 
@@ -114,14 +137,31 @@ def handler(event, context):
 
     store = S3Store(boto3.client("s3"), bucket, prefix)
     previous = snap.read_index(store)
-    doc = run(store, registry.load(), now=now, only=event.get("only"), runner="lambda",
+    sources = registry.load()
+    doc = run(store, sources, now=now, only=event.get("only"), runner="lambda",
               slack_s=SLACK_S, force_due=publish.force_due(previous, now or snap.utcnow(), SLACK_S),
               finish=lambda *a: publish.finish_and_queue(*a, deadline=deadline), deadline=deadline)
 
     # The manifest is written (last, by run); only now is the edge told. One path, never the snapshot files:
     # their s-maxage is five minutes (harvest/snapshot.py), so the edge catches up by itself.
     path = os.environ.get("HARVEST_INVALIDATE") or f"/{prefix.strip('/')}/index.json"
-    out = summarise(doc)
+    out = summarise(doc, sources, now)
     out["invalidation"] = invalidate(os.environ.get("HARVEST_DISTRIBUTION"), path)
+    # Forge #97: once a day, a short report to the ops topic (harvest/report.py). Never on a one-source run.
+    topic = os.environ.get("HARVEST_REPORT_TOPIC")
+    when = now or snap.utcnow()
+    if topic and not event.get("only") and report.due(when, int(os.environ.get("HARVEST_REPORT_HOUR", report.REPORT_HOUR))):
+        out["report"] = send_report(boto3.client("sns"), topic, out, doc, sources, when)
     print(json.dumps(out, sort_keys=True), flush=True)
     return out
+
+
+def send_report(sns, topic: str, out: dict, doc: dict, sources, now, fetcher=None) -> str | None:
+    """Publish the daily report. Returns the message id, or None: a report that cannot go out is said, not raised."""
+    try:
+        probed = report.probe_all(now, fetcher or (lambda u: fetch.get(u, timeout=15, retries=0)))
+        subject, text = report.daily(out, doc, sources, now, probed)
+        return sns.publish(TopicArn=topic, Subject=subject, Message=text)["MessageId"]
+    except Exception as e:  # noqa: BLE001 - see the docstring
+        print(f"the daily report did not go out: {type(e).__name__}: {e}", flush=True)
+        return None
