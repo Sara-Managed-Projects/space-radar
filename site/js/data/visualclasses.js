@@ -330,6 +330,7 @@ export const VISUAL_CLASSES = [
 "ixpe",
 "pace",
 "starlink-v1",
+"starlink-v2mini",
 "umbra",
 "iceye",
 "gps-iir",

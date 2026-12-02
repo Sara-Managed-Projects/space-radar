@@ -1776,5 +1776,7 @@
  "235fb5afa9": "<1>Der Himmel heute</1> wird ebenfalls berechnet: wie viel vom Mond beleuchtet ist und welche der fünf hellen Planeten mehr als {n1}° von der Sonne entfernt stehen, am Morgen- oder am Abendhimmel.",
  "c730b33f7b": "<1>Gemessen oder berechnet?</1> Das Ereignis ist ein gemessener, datierter Eintrag von der Seite seiner Mission. Sonne, Mond und Planeten werden aus ihren Bahnen berechnet (Astronomy Engine), hier und in deinem Browser; nichts wird von anderen geladen.",
  "cf2b45d6b5": "Mehr für heute Nacht",
- "7917aa7e60": "Der Satz oben wurde für den {d1} (UTC) berechnet. Er wird bei jedem Deploy neu gebaut; die Kacheln werden neu berechnet, wenn du die Seite öffnest."
+ "7917aa7e60": "Der Satz oben wurde für den {d1} (UTC) berechnet. Er wird bei jedem Deploy neu gebaut; die Kacheln werden neu berechnet, wenn du die Seite öffnest.",
+ "9c43a6f95c": "Starlink V2 Mini",
+ "d6864d31a7": "3D-Modell: von Space Radar gebaut nach den von SpaceX veröffentlichten Maßen; Aufbau abgelesen an Bildern von SpaceX und einer Aufnahme von HEO Robotics"
 }
