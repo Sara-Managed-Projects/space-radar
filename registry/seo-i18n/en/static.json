@@ -1776,5 +1776,6 @@
  "235fb5afa9": "<1>The sky today</1> is worked out too: how much of the Moon is lit, and which of the five bright planets stand more than {n1}° from the Sun, in the morning or the evening sky.",
  "c730b33f7b": "<1>Measured or computed?</1> The event is a measured, dated record from its mission's page. The Sun, the Moon and the planets are computed from their orbits (Astronomy Engine), here and in your browser; nothing is fetched from anyone else.",
  "cf2b45d6b5": "More for tonight",
- "7917aa7e60": "The sentence at the top was worked out for {d1} (UTC). It is rebuilt at every deploy; the cards are worked out again when you open the page."
+ "7917aa7e60": "The sentence at the top was worked out for {d1} (UTC). It is rebuilt at every deploy; the cards are worked out again when you open the page.",
+ "07ea9f7942": "The big satellite families"
 }

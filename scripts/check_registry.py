@@ -3144,6 +3144,41 @@ def check_sky_events(world_ids: set, tour_ids: set) -> list:
             fail("seo-facts.yaml", "`as_of:` must be a date, not in the future -- a count without its day is a live number")
         if not str(facts.get("source") or "").strip():
             fail("seo-facts.yaml", "no `source:` line")
+    # internal #110: the satellite families' pages (scripts/seo_families.py). Every official sentence names the page it was
+    # read on and the day; every family has a count written from the saved catalogues; the map link is one Find reads.
+    fam_path = REG / "satellite-families.yaml"
+    if fam_path.exists():
+        try:
+            fam_doc = yaml_load(fam_path.read_text(encoding="utf-8")) or {}
+            counted = ((yaml_load(sf.read_text(encoding="utf-8")) or {}).get("family_counts") or {}).get("families") or {}
+        except yaml.YAMLError as exc:
+            fail("satellite-families.yaml", f"will not parse: {exc}")
+            fam_doc, counted = {}, {}
+        slugs_seen = set()
+        for row in fam_doc.get("families") or []:
+            where = f"satellite-families.yaml:{row.get('id')}"
+            for k in ("id", "slug", "name", "kind", "map"):
+                if not str(row.get(k) or "").strip():
+                    fail(where, f"no `{k}:`")
+            if row.get("kind") not in ("internet", "navigation", "phone"):
+                fail(where, f"`kind: {row.get('kind')}` is not internet, navigation or phone")
+            if not re.fullmatch(r"(constellation|operator)=[a-z0-9]+", str(row.get("map") or "")):
+                fail(where, "`map:` must be constellation=<id> or operator=<id>, a link Find opens (ui/find.js)")
+            if not re.fullmatch(r"[a-z0-9-]+-satellites", str(row.get("slug") or "")) or row.get("slug") in slugs_seen:
+                fail(where, "`slug:` must be <name>-satellites, once")
+            slugs_seen.add(row.get("slug"))
+            if not (isinstance(counted.get(row.get("id")), dict) and isinstance(counted[row["id"]].get("satellites"), int)):
+                fail(where, "no count in seo-facts.yaml family_counts: run scripts/seo_counts.py --write with --active and --satcat")
+            for fact in row.get("facts") or []:
+                if not str((fact or {}).get("text") or "").strip():
+                    fail(where, "a fact with no `text:`")
+                    continue
+                if not fact.get("sources"):
+                    fail(where, f"no `sources:` for {fact['text'][:40]!r}: an official sentence names the page it was read on")
+                for src in fact.get("sources") or []:
+                    if not (isinstance(src, dict) and str(src.get("url") or "").startswith("https://") and src.get("words")
+                            and isinstance(src.get("read"), datetime.date)):
+                        fail(where, f"a source needs words, an https url and the day it was read: {src!r}")
     return evs
 
 

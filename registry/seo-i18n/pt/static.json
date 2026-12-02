@@ -1558,6 +1558,7 @@
  "bda23450e8": "As fontes: CelesTrak ({n1} feeds), The Space Devs ({n2} feeds), NASA JPL ({n3} feeds), NASA Exoplanet Archive ({n4} feed), NASA Deep Space Network ({n5} feed), NOAA SWPC ({n6} feeds), NASA EONET ({n7} feeds), NASA DONKI ({n8} feed), NASA SDO ({n9} feed), NASA GIBS ({n10} feed), NOAA nowCOAST ({n11} feed), PacIOOS ({n12} feed), NOAA CoastWatch ({n13} feeds), GDACS ({n14} feed), Wikidata ({n15} feed), GCAT ({n16} feed).",
  "bd3bd25dfd": "<1>gcat-launches</1><2/><3>Lançamentos: GCAT (CC BY {n1}), J. McDowell, planet4589.org/space/gcat</3><4/><5>Fonte: GCAT</5>",
  "3c2eb0aab5": "CC BY {n1}: uso livre com uma citação (McDowell, Jonathan C., {n2}. General Catalog of Artificial Space Objects, Release 1.8.9, https://planet4589.org/space/gcat)",
+ "1da29ee382": "<1>jpl-cad-decade</1><2/><3>Aproximações: NASA/JPL CNEOS</3><4/><5>Fonte: NASA JPL</5>",
  "d791801d7b": "Todos os lançamentos orbitais desde {n1}: o arquivo",
  "8ed075a06b": "Todas as {n1} tentativas de lançamento orbital desde o Sputnik {n2}, ano a ano: foguete, local de lançamento, carga e resultado, segundo o GCAT. Reveja-as num globo 3D.",
  "d005aeef90": "Arquivo de lançamentos",
@@ -1627,7 +1628,6 @@
  "5cdd2d75fb": "Um tamanho marcado como estimado é calculado pelo brilho, para uma rocha tão clara quanto um asteroide rochoso ou tão escura quanto um rico em carbono.",
  "69537ac3e3": "De onde vêm os números",
  "74b6f4fcb2": "As órbitas, os tamanhos e as classes são do banco de dados de pequenos corpos do NASA/JPL; as passagens, dos dados de aproximação do NASA/JPL CNEOS, lidos em {d1}. Ambos são públicos. O mapa lê toda semana uma cópia salva das passagens.",
- "1da29ee382": "<1>jpl-cad-decade</1><2/><3>Aproximações: NASA/JPL CNEOS</3><4/><5>Fonte: NASA JPL</5>",
  "0ade1cbebb": "Nomeie as estrelas da sua foto do céu noturno",
  "38383c27a7": "Escolha uma foto do céu noturno e veja nela constelações, estrelas brilhantes e planetas com nome. Grátis, no navegador; a foto não sai do seu aparelho.",
  "d7188600fa": "Nomeie as estrelas da sua foto",
@@ -1776,5 +1776,6 @@
  "235fb5afa9": "<1>O céu hoje</1> também é calculado: quanto da Lua está iluminado, e quais dos cinco planetas brilhantes estão a mais de {n1}° do Sol, no céu da manhã ou da noite.",
  "c730b33f7b": "<1>Medido ou calculado?</1> O evento é um registro medido e datado, da página da sua missão. O Sol, a Lua e os planetas são calculados a partir das suas órbitas (Astronomy Engine), aqui e no seu navegador; nada é baixado de mais ninguém.",
  "cf2b45d6b5": "Mais para esta noite",
- "7917aa7e60": "A frase do topo foi calculada para {d1} (UTC). Ela é reconstruída a cada publicação; os cartões são calculados de novo quando você abre a página."
+ "7917aa7e60": "A frase do topo foi calculada para {d1} (UTC). Ela é reconstruída a cada publicação; os cartões são calculados de novo quando você abre a página.",
+ "07ea9f7942": "As grandes famílias de satélites"
 }
