@@ -68,6 +68,7 @@ source, 3D model, texture, picture, tile set, sound or font that ships without i
 | The shapes of Thuraya-2 and -3, Inmarsat-4, ViaSat-3, O3b, Globalstar second generation, O3b mPOWER | built by us in code from published dimensions | published numbers (McDowell's GCAT, CC BY 4.0, and the makers' and operators' own pages) and artists' renders looked at only; CC0 where a photograph of a model was used; ours | numbers are facts; no picture is in the file; no logo or lettering |
 <!-- 0078 r14-m2: end -->
 | The shape of OneWeb (first generation) | built by us in code from published dimensions | published numbers (eoPortal) and pictures looked at only; ours | [3b-b190-comms](#3b-b190-comms-release-190-onewebs-first-generation-built-from-dimensions-2026-11-05) | <!-- 0080 b190-comms -->
+| The shape of the Starlink V2 Mini | built by us in code from SpaceX's published dimensions | numbers from a public FCC filing; SpaceX's and HEO Robotics' pictures looked at only; ours | [3b-v2mini](#3b-v2mini-the-starlink-v2-mini-built-from-spacexs-published-dimensions-2026-12-02) |
 
 <!-- 0078 r14-m8: begin -->
 | The shapes of Luna 16's descent stage, Mars Pathfinder with Sojourner, Phoenix and the Mars 3 capsule | built by us in code from published dimensions | CC0, CC BY 2.0 or CC BY 4.0 or public domain where a picture was compared; ours | [3b-r14-m8](#3b-r14-m8-four-landers-built-from-dimensions--luna-16-mars-pathfinder-and-sojourner-phoenix-mars-3-2026-10-27) |
@@ -4732,6 +4733,24 @@ no page prints are ours, and the row says which.
 
 No logo, lettering, flag or insignia is on it. OneWeb, Eutelsat and Airbus do not endorse Space Radar, and none of them made or approved this shape.
 <!-- 0080 b190-comms: end -->
+## 3b-v2mini. The Starlink V2 Mini, built from SpaceX's published dimensions (2026-12-02)
+
+Forge internal #129 (public #999). SpaceX publishes no model of the craft and NASA's 3D Resources has none, so the file is built in code by this
+project (`tools/comms-builder/starlink_v2mini.py`, on the part library of `tools/stage-builder`). Every metre is SpaceX's own, from Exhibit B of its
+letter to the FCC of 4 October 2022; the layout is read off SpaceX's renders, its photograph of the first stack, its deployment video and HEO
+Robotics' image from orbit. **The pictures were LOOKED AT ONLY**: no mesh, no texture and no picture of anyone else's is in the file.
+`registry/models.yaml` row `starlink-v2mini` has every number, the sentence it was read from, and what is ours. Its card says "shape built from
+published dimensions and pictures; details simplified".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `starlink-v2mini.glb` (79 KB) | Starlink V2 Mini (SpaceX, Gen2 'F9-2'): a black 4.1 x 2.7 m bus with two mirror-film panels and a spine on its sky face, phased arrays, four gateway dishes, two E-band dishes and three laser terminals on its Earth face, two argon Hall thrusters, and two wings of fifteen panels, 12.8 x 4.1 m each, on V struts off the long edges | SpaceX, letter to the FCC of 4 October 2022, IBFS SAT-LOA-20200526-00055, Exhibit B (<https://planet4589.org/astro/starsim/papers/StarGen2.pdf>): bus 4.1 x 2.7 m, two arrays 12.8 x 4.1 m, 800 kg. Spaceflight Now, 2023-02-26 (<https://spaceflightnow.com/2023/02/26/spacex-unveils-first-batch-of-larger-upgraded-starlink-satellites/>): a span of about 30 m, argon Hall thrusters. The layout: SpaceX's renders of the V2 Mini and its direct-to-cell variant on eoPortal (<https://www.eoportal.org/satellite-missions/starlink>), SpaceX's 'Second generation Starlink satellites' (<https://starlink.com/public-files/Gen2StarlinkSatellites.pdf>), SpaceX's deployment video of 2023-02-28, HEO Robotics' image of STARLINK-30058 (<https://universemagazine.com/en/starlink-v2-mini-satellite-poses-for-an-orbital-image/>), all read 2026-12-02 and looked at only. The bus's thickness, the struts' length, the panel and cell counts and the Earth face's layout are ours | numbers are facts; the pictures are looked at only and are not in the file; no logo or lettering |
+
+**Credit line:**
+`3D model: built by Space Radar from SpaceX's published dimensions; layout read from SpaceX's pictures and HEO Robotics' image`
+
+No logo, lettering, flag or insignia is on it. Starlink is SpaceX's trademark; SpaceX and HEO Robotics do not endorse Space Radar, and neither made
+or approved this shape.
 ## 3aa. Three Earth-science and astronomy satellites built from dimensions and pictures — AstroSat, GOSAT and MicroCarb (release 1.9.0)
 
 NORAD 40930 (AstroSat, ISRO), 33492 (GOSAT / Ibuki, JAXA) and 64899 (MicroCarb, CNES), read in the live saved catalogue of 2026-11-05 (public #970, #959 and #961). No agency publishes a 3D model of them that this project may use (ISRO, JAXA and CNES publish pictures and dimensions; NASA's 3D Resources path list, 1 583 paths, read by name on 2026-11-05: none of the three). Each is built here in code, offline, from published numbers and from pictures; no picture or mesh is in a file, no image-to-3D model was used, and the shape is this project's, under this repository's licence. GOSAT-2 (43672) and GOSAT-GW (64694) are other buses and do not wear the GOSAT file. CFOSAT (public #960), FLEX (public #962) and Capella's Acadia craft (public #982) were not built: see the changelog's `Not yet`.
