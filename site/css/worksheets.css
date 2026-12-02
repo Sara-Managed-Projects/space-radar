@@ -27,5 +27,5 @@
   .doc .sheet ol{flex:1;display:flex;flex-direction:column;min-height:0;list-style:none;padding:0}
   .doc .sheet li{flex:var(--w,1) 0 auto;display:flex;flex-direction:column;counter-increment:q}.doc .sheet li>p{flex:none}
   .doc .sheet li>p::before{content:counter(q) ". ";font-weight:600}
-  .sheet__line{flex:1;height:auto;min-height:12mm;border:0;background-image:linear-gradient(to top,#8c8c8c .6pt,#0000 .6pt);background-size:100% 7.5mm;background-repeat:repeat-y;background-position:left bottom;padding-top:4mm;background-clip:content-box;background-origin:content-box;box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .sheet__line{flex:1;height:auto;min-height:12mm;border:0;background-image:linear-gradient(to bottom,#0000 calc(7.5mm - .6pt),#8c8c8c calc(7.5mm - .6pt));background-size:100% 7.5mm;background-repeat:repeat-y;background-position:left top;padding-top:1mm;background-clip:content-box;background-origin:content-box;box-sizing:border-box;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
