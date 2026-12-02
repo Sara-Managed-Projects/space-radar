@@ -17,7 +17,7 @@
 //     COLOUR SAYS WHICH SAMPLE, not the galaxy's colour: blue-white the bright galaxies, orange the luminous red ones. Each point is a
 //     soft sprite ADDED to its neighbours, so where galaxies crowd (a filament, a wall) the light adds up and a void stays dark. A
 //     point is larger and brighter the nearer it is to the CAMERA (a depth cue), and dimmer within 1.5 billion light-years of the
-//     Sun (down to a quarter, so the dense near survey does not wash out): display choices. This is where galaxies are, not how
+//     Sun (down to 30 %, so the dense near survey does not wash out): display choices. This is where galaxies are, not how
 //     bright or big. The survey is flux-limited, so it thins with distance;
 //     that thinning is the survey's selection, not the universe emptying.
 //   - THE FOOTPRINT (one line draw call): each sample's OUTLINE, a thin faint line at that sample's far end (the bright ones' at
@@ -46,18 +46,19 @@ const SUN_INERTIAL = 'sun-inertial';
 export const SHAPE = {
   loadMly: 150,           // the camera's distance from the Sun past which the tiles are fetched (the cosmic-web rung)
   in: [150, 400],         // Mly: faded in over these, from the rung's edge (whole by 400, so the web is there at the rung's scale)
-  size: 2.6,              // CSS px: a point's soft sprite at refMly from the CAMERA
+  size: 3.0,              // CSS px: a point's soft sprite at refMly from the CAMERA (chosen from two look sweeps on 2026-12-02)
+  phoneSize: 0.8,         // T0 draws its points this much smaller: a phone's fill rate (two tiles, so the crowd raises their light)
   refMly: 1500,           // the camera distance at which a point is `size` across
-  grow: [0.6, 2.0],       // a point's size against the camera's distance, sqrt(refMly / d), held in this range (a depth cue)
+  grow: [0.9, 1.4],       // a point's size against the camera's distance, sqrt(refMly / d), held in this range (a mild depth cue)
   minPx: 1.5,             // never drawn smaller: a smaller one keeps its share of light in a dimmer sprite
-  light: 1.0,             // a point's peak light before the crowd and the exposure
+  light: 2.5,             // a point's peak light before the crowd and the exposure
   floor: 0.12,            // the crowd never takes a point below this share
   bright: [0.66, 0.8, 1.0],
   red: [1.0, 0.58, 0.3],
   edge: [0.55, 0.63, 0.75],
   edgeLight: 0.22,        // the outline: a thin, faint line
   nearMly: 1500,          // Mly from the Sun inside which points are drawn dimmer (the dense near survey)
-  nearFloor: 0.25,        // the dimmest share, at the Sun
+  nearFloor: 0.3,         // the dimmest share, at the Sun
   stepDeg: 2,             // an outline side is cut into pieces this long, so it follows the sphere
 };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -187,7 +188,7 @@ void main() {
   float px = uSize * clamp( sqrt( uRef / max( length( position - uCam ), 1.0 ) ), uGrow.x, uGrow.y );
   float drawn = max( px, uMinPx );
   gl_PointSize = drawn * uPixelRatio;
-  // The survey is densest near us (flux-limited): points within NEAR_MLY of the Sun are drawn dimmer, down to a quarter, so the
+  // The survey is densest near us (flux-limited): points within NEAR_MLY of the Sun are drawn dimmer, down to 30 %, so the
   // near core does not add up to a white blob (uNear: SHAPE.nearFloor, SHAPE.nearMly). A display choice, said in registry/visual-classes.yaml COSMIC_WEB.
   float near = mix( uNear.x, 1.0, smoothstep( 0.0, uNear.y, length( position ) ) );
   vA = uLight * near * ( px * px ) / ( drawn * drawn );
@@ -234,7 +235,7 @@ export function createLayer(THREE, env = {}) {
   mat.name = 'deep-desi';
   const edgeMat = new THREE.LineBasicMaterial({ color: new THREE.Color(...SHAPE.edge), transparent: true, opacity: SHAPE.edgeLight, depthTest: false, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending });
   edgeMat.name = 'deep-desi-footprint';
-  let points = null, edges = null, manifest = null, words = null, outerMly = 1;
+  let points = null, edges = null, manifest = null, words = null, outerMly = 1, tierNow = 1;
   let line = env.line || null;
   const sunAt = new THREE.Vector3();
   const _m = new THREE.Matrix4();
@@ -342,7 +343,7 @@ export function createLayer(THREE, env = {}) {
       let mly = 0;
       if (on) {
         mly = info.camera.position.distanceTo(sunAt) * info.stage.unitKm / MLY_KM;
-        if (!state.started && mly >= SHAPE.loadMly) start(env.quality ? (env.quality().tier | 0) : 1);
+        if (!state.started && mly >= SHAPE.loadMly) { tierNow = env.quality ? (env.quality().tier | 0) : 1; start(tierNow); }
         state.fade = fadeFor(mly);
         on = state.fade > 0.005 && !!edges && state.points > 0;
       }
@@ -357,11 +358,12 @@ export function createLayer(THREE, env = {}) {
       const fov = (info.camera.fov || 45) * Math.PI / 180;
       const viewH = r && r.domElement ? (r.domElement.clientHeight || r.domElement.height || 900) : 900;
       const rPx = mly > outerMly ? Math.asin(outerMly / mly) / (fov / 2) * (viewH / 2) : viewH;
-      const crowd = clamp(Math.sqrt((Math.PI * rPx * rPx * 0.3) / Math.max(1, state.points * SHAPE.size * SHAPE.size)), SHAPE.floor, 1);
+      const size = SHAPE.size * (tierNow === 0 ? SHAPE.phoneSize : 1);
+      const crowd = clamp(Math.sqrt((Math.PI * rPx * rPx * 0.3) / Math.max(1, state.points * size * size)), SHAPE.floor, 1);
       const gain = Number.isFinite(info.gain) ? info.gain : 1;
       // SHAPE is read every frame (a look probe may set it to compare looks on one page).
       uniforms.uLight.value = SHAPE.light * crowd * state.fade * gain;
-      uniforms.uSize.value = SHAPE.size; uniforms.uRef.value = SHAPE.refMly; uniforms.uMinPx.value = SHAPE.minPx;
+      uniforms.uSize.value = size; uniforms.uRef.value = SHAPE.refMly; uniforms.uMinPx.value = SHAPE.minPx;
       uniforms.uGrow.value.set(SHAPE.grow[0], SHAPE.grow[1]);
       uniforms.uNear.value.set(SHAPE.nearFloor, SHAPE.nearMly);
       uniforms.uCam.value.copy(info.camera.position).applyMatrix4(_inv.copy(group.matrix).invert());
