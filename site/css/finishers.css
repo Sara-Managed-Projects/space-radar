@@ -124,7 +124,8 @@ html.sr-phone .sr-surveyline {
   max-width: calc(100vw - 2 * var(--sp-4));
 }
 
-html.sr-phone.sr-card-open:not([data-sheet='full']) .sr-surveyline {
+html.sr-phone.sr-card-open:not([data-sheet='full']) .sr-surveyline,
+html.sr-phone.sr-launchday:not([data-sheet='full']) .sr-surveyline {
   top: calc(var(--sr-top-y) + var(--sr-top-bar) + var(--sp-2) + 44px + var(--sp-2));
 }
 

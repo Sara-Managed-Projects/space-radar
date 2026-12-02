@@ -15,7 +15,8 @@
 //     Planck 2018), read here from the redshift, never baked, so the file and the map cannot disagree. A redshift carries a galaxy's
 //     own motion too, so clusters are drawn a little stretched along our line of sight (the "fingers of God"); not corrected.
 //     COLOUR SAYS WHICH SAMPLE, not the galaxy's colour: blue-white the bright galaxies, orange the luminous red ones. All points are one
-//     size and brightness: this is where galaxies are, not how bright or big. The survey is flux-limited, so it thins with distance;
+//     size, and one brightness past 1.5 billion light-years (nearer, dimmer, down to a quarter, so the dense near survey does not
+//     wash out: a display choice): this is where galaxies are, not how bright or big. The survey is flux-limited, so it thins with distance;
 //     that thinning is the survey's selection, not the universe emptying.
 //   - THE FOOTPRINT (one line draw call): the edge of the sky each sample covers, drawn at that sample's far end (the bright ones' at
 //     z 0.5, the red ones' at z 1.1), from DESI's own catalogues on a 0.5 degree grid. About 12 130 square degrees, 29 % of the sky.
@@ -48,7 +49,9 @@ export const SHAPE = {
   bright: [0.66, 0.8, 1.0],
   red: [1.0, 0.58, 0.3],
   edge: [0.6, 0.68, 0.78],
-  edgeLight: 0.55,
+  edgeLight: 0.4,
+  nearMly: 1500,          // Mly from the Sun inside which points are drawn dimmer (the dense near survey)
+  nearFloor: 0.25,        // the dimmest share, at the Sun
   stepDeg: 2,             // a footprint edge along a parallel is cut into pieces this long, so it follows the sphere
 };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -187,7 +190,9 @@ void main() {
   vec4 mv = modelViewMatrix * vec4( position, 1.0 );
   gl_Position = projectionMatrix * mv;
   gl_PointSize = ${SHAPE.px.toFixed(2)} * uPixelRatio;
-  vA = uLight;
+  // The survey is densest near us (flux-limited): points within NEAR_MLY of the Sun are drawn dimmer, down to a quarter, so the
+  // near core does not add up to a white blob. A display choice, said in registry/visual-classes.yaml COSMIC_WEB.
+  vA = uLight * mix( ${SHAPE.nearFloor.toFixed(2)}, 1.0, smoothstep( 0.0, ${SHAPE.nearMly.toFixed(1)}, length( position ) ) );
   vRed = aRed;
 }
 `;
