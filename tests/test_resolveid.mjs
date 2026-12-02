@@ -150,7 +150,7 @@ check(/at=m31/.test(docs) && !/any of the 26/.test(docs), 'docs/EMBEDDING.md nam
     check(resolveId('dso-m82', { records, exactOnly: true }) === m82, 'exactOnly still answers the exact id');
   }
   // main.js: openAt waits through it, says it is looking, and keeps the link in the address when the wait runs out.
-  check(/how\.waitForRecord\(\(\) => lookUp\(true\), \{ subscribe, load \}\)/.test(openAt), 'main.js openAt asks again as each layer lands (waitForRecord), not only when all have');
+  check(/how\.waitForRecord\(\(\) => lookUp\(true\), \{ subscribe, load: loadLater \}\)/.test(openAt), 'main.js openAt asks again as each layer lands (waitForRecord), not only when all have');
   check(/'sr:layer'/.test(openAt) && /COPY\.link\.finding, \{ link: true, hold: true \}/.test(openAt), 'and says it is finding it while it waits');
   check(/why === 'timeout'\) \{ linkNote\(ctx, COPY\.link\.notLoaded\); return; \}/.test(openAt), 'a wait that runs out says so and leaves `at` in the address');
   // The arrival: a deep-sky object's model is asked for when the link names it, not when the frames after the flight find it near.

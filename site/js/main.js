@@ -3781,6 +3781,8 @@ function openAt(ctx, id, how = null) {
   const text = String(id || '').trim();
   // A link that names a deep-sky object or a far one: the deep sky's module comes beside its layers, not after them.
   if (!how && /^(dso|exotic)-/.test(text) && typeof ctx.wantDeep === 'function') ctx.wantDeep();
+  // Everything a link's record may be in that is not here at boot (OFF THE FIRST VISIT; 0079 r15-a45: a pulsar or a cluster too).
+  const loadLater = () => ctx.loadAfterFirstVisit().then(() => ctx.loadMoreCatalogues());
   let record = text ? ctx.recordById(text) : null;
   if (!record && text && !how) {
     import('./ui/resolveid.js').then((m) => openAt(ctx, id, m), () => openAt(ctx, id, { resolveId: () => null }));
@@ -3801,9 +3803,7 @@ function openAt(ctx, id, how = null) {
       window.addEventListener('sr:later-layers', fn);
       return () => { window.removeEventListener('sr:layer', fn); window.removeEventListener('sr:later-layers', fn); };
     };
-    // 0079 r15-a45: a link may name a pulsar or a cluster, so the extra catalogues come too.
-    const load = () => ctx.loadAfterFirstVisit().then(() => ctx.loadMoreCatalogues());
-    how.waitForRecord(() => lookUp(true), { subscribe, load }).then(({ record: found, why }) => {
+    how.waitForRecord(() => lookUp(true), { subscribe, load: loadLater }).then(({ record: found, why }) => {
       if (mine !== linkWaitSeq) return;
       const chosenNow = typeof ctx.selected === 'function' ? ctx.selected() : null;
       if (chosenNow !== chosenBefore) { if (ctx.sceneNote && ctx.sceneNote.clearLink) ctx.sceneNote.clearLink(); return; } // the visitor chose something meanwhile
@@ -3819,7 +3819,7 @@ function openAt(ctx, id, how = null) {
   }
   // The old wait, for a resolver without waitForRecord (it failed to load): everything, then once more.
   if (!record && text && ctx.loadAfterFirstVisit && !ctx.laterLayersLoaded()) {
-    ctx.loadAfterFirstVisit().then(() => ctx.loadMoreCatalogues()).then(() => openAt(ctx, id, how), () => openAt(ctx, id, how));
+    loadLater().then(() => openAt(ctx, id, how), () => openAt(ctx, id, how));
     return;
   }
   if (!record) {
