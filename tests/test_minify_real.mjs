@@ -26,6 +26,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } 
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DEPLOY, deployText, skip } from './helpers/deploy_script.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
@@ -169,13 +170,14 @@ const differ = rels(built).filter((p) => !existsSync(join(again, p)) || !readFil
 check(differ.length === 0, `two builds are the same bytes, maps included (${differ.slice(0, 3)})`);
 
 // --- 6. the wiring --------------------------------------------------------------------------------
-const deploy = readFileSync(join(ROOT, 'scripts/deploy.sh'), 'utf8');
-check(/REAL=\(--esbuild auto\)/.test(deploy) && /--strip-only\)\s+REAL=\(\)/.test(deploy), 'deploy.sh minifies by default, and --strip-only is the way back');
-check(/check_built_tree\.mjs" --built "\$BUILT\/min" \$\{TESTS/.test(deploy) && deploy.indexOf('check_built_tree.mjs" --built') < deploy.indexOf('"$APP/css" "s3://$BUCKET/css"'), 'the built tree is checked, with the node tests, BEFORE anything is uploaded');
-check(/TESTS=\(--tests\); \[ "\$DRY_RUN" = "1" \] && TESTS=\(\)/.test(deploy), 'only a dry run skips the node tests');
-check((deploy.match(/--exclude "\*" --include "\*\.map" --delete/g) || []).length === 2 && /"\$MAPS\/js"\s+"s3:\/\/\$BUCKET\/js"/.test(deploy) && /application\/json; charset=utf-8" \\\n\s+--exclude "\*" --include "\*\.map"/.test(deploy),
+const deploy = deployText();
+const dcheck = DEPLOY ? check : (_ok, what) => skip(what);
+dcheck(/REAL=\(--esbuild auto\)/.test(deploy) && /--strip-only\)\s+REAL=\(\)/.test(deploy), 'deploy.sh minifies by default, and --strip-only is the way back');
+dcheck(/check_built_tree\.mjs" --built "\$BUILT\/min" \$\{TESTS/.test(deploy) && deploy.indexOf('check_built_tree.mjs" --built') < deploy.indexOf('"$APP/css" "s3://$BUCKET/css"'), 'the built tree is checked, with the node tests, BEFORE anything is uploaded');
+dcheck(/TESTS=\(--tests\); \[ "\$DRY_RUN" = "1" \] && TESTS=\(\)/.test(deploy), 'only a dry run skips the node tests');
+dcheck((deploy.match(/--exclude "\*" --include "\*\.map" --delete/g) || []).length === 2 && /"\$MAPS\/js"\s+"s3:\/\/\$BUCKET\/js"/.test(deploy) && /application\/json; charset=utf-8" \\\n\s+--exclude "\*" --include "\*\.map"/.test(deploy),
   'the maps of js/ and vendor/ go up as JSON, with --delete so a deploy without the pass removes the old ones');
-check((deploy.match(/--exclude "\*\.map"/g) || []).length >= 2, 'and a map is never uploaded as JavaScript');
+dcheck((deploy.match(/--exclude "\*\.map"/g) || []).length >= 2, 'and a map is never uploaded as JavaScript');
 const verify = readFileSync(join(ROOT, 'scripts/verify-deploy.sh'), 'utf8');
 check(/minify_site\.py --out "\$MIN\/min" --quiet \$\{REAL/.test(verify) && /REAL=\(--esbuild auto\)/.test(verify) && /--strip-only\) REAL=\(\)/.test(verify), 'verify-deploy.sh builds the same tree to compare with');
 const screens = readFileSync(join(ROOT, '.github/workflows/screens.yml'), 'utf8');

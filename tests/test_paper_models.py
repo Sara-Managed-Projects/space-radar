@@ -24,6 +24,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent / "helpers"))
+from deploy_script import DEPLOY, deploy_text, skip  # noqa: E402  (the deploy script is in the internal repo, forge #345)
 sys.path.insert(0, str(ROOT / "scripts"))
 import paper_models as pm  # noqa: E402
 import qr_encode as qr  # noqa: E402
@@ -231,9 +233,10 @@ check("record: deep-jwst" in missions, "deep-jwst is the app's record of Webb (r
 # b200-c3-learn: end
 
 # --- the deploy ships them -------------------------------------------------------------------------------------
-deploy = (ROOT / "scripts/deploy.sh").read_text(encoding="utf-8")
-check('export SR_PRINT=1' in deploy and '[ "$dir" = "print" ] && continue' in deploy, "deploy.sh builds the PDFs and keeps print/ out of the HTML-only loop")
-check(re.search(r'"\$BUILT/print" "s3://\$BUCKET/print"[^\n]*\\\n[^\n]*--include "\*\.pdf" --content-type "application/pdf"', deploy) is not None,
+deploy = deploy_text()
+dcheck = check if DEPLOY else (lambda _c, msg: skip(msg))
+dcheck('export SR_PRINT=1' in deploy and '[ "$dir" = "print" ] && continue' in deploy, "deploy.sh builds the PDFs and keeps print/ out of the HTML-only loop")
+dcheck(re.search(r'"\$BUILT/print" "s3://\$BUCKET/print"[^\n]*\\\n[^\n]*--include "\*\.pdf" --content-type "application/pdf"', deploy) is not None,
       "deploy.sh uploads print/*.pdf as application/pdf")
 
 if problems:

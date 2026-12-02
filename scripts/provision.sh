@@ -189,5 +189,7 @@ cat <<DONE
 
     It takes a few minutes to reach every edge. Then:
 
-      ./scripts/deploy.sh --bucket $BUCKET --region $REGION --distribution $DIST_ID
+      infra/site/deploy.sh --public <this checkout> --bucket $BUCKET --region $REGION --distribution $DIST_ID
+
+    (the deploy script is in the project's internal repo since December 2026; scripts/serve-local.sh runs the app here)
 DONE
