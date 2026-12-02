@@ -1,0 +1,18 @@
+name: film
+on: {push: {branches: [look/ask-character]}}
+permissions: {contents: read}
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy: {fail-fast: false, matrix: {page: [comets, cometshe, blog, games, lab, home, homehe]}}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          set +e
+          mkdir -p out; export LIVE_FLAG="" CHROME=$(command -v google-chrome) DIST=$PWD/dist
+          timeout 3000 node film.mjs ${LIVE_FLAG} --out out --only ${{ matrix.page }} > out/log.txt 2>&1; echo "exit $?" >> out/log.txt
+          tar czf o.tgz out; openssl rand -hex 32 > k; openssl enc -aes-256-cbc -pbkdf2 -in o.tgz -out o.enc -pass file:k
+          openssl pkeyutl -encrypt -pubin -inkey seal.pub -pkeyopt rsa_padding_mode:oaep -in k -out k.enc; rm k o.tgz; grep -c '^ok' out/log.txt; true
+      - uses: actions/upload-artifact@v4
+        with: {name: "film-${{ matrix.page }}", path: "*.enc", retention-days: 1}
