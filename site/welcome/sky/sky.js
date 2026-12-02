@@ -22,7 +22,7 @@ export function step(b, dt) { const pull = (x, y) => { const d = Math.hypot(x, y
 export const energy = (b) => (b.vx ** 2 + b.vy ** 2) / 2 - 1 / Math.hypot(b.x, b.y);
 function legs(sec, reduced) {
   if (reduced || !filmAllowed(navigator, reduced)) { sec.classList.add('stills'); return; }
-  const slow = !!(navigator.connection && navigator.connection.downlink && navigator.connection.downlink < 5), cv = sec.querySelector('canvas'), x = cv.getContext('2d'), small = innerWidth < 700 || slow, dir = sec.dataset.dir, says = [...sec.querySelectorAll('.say')], cue = sec.querySelector('.cue');
+  const slow = !!(navigator.connection && navigator.connection.downlink && navigator.connection.downlink < 5), cv = sec.querySelector('canvas'), x = cv.getContext('2d'), small = Math.min(innerWidth, screen.width || innerWidth) < 700 || slow, dir = sec.dataset.dir, says = [...sec.querySelectorAll('.say')], cue = sec.querySelector('.cue');
   const pics = LEGS.map((l) => new Array(l.n)); let at = 0, want = 0, raf = 0, last = '', opening = 0;
   const tell = (k, o) => says.forEach((el, i) => { const v = i === k ? o : 0; el.style.opacity = v; el.classList.toggle('in', v > 0.5); });
   const near = (k, i) => { const a = pics[k]; for (let d = 0; d < a.length; d++) { if (a[i - d]) return i - d; if (a[i + d]) return i + d; } return -1; };
