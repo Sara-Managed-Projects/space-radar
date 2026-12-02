@@ -331,6 +331,36 @@ const F = await import(join(JS, 'ui/favs.js'));
   delete globalThis.window;
 }
 
+// --- 7b. field errors (forge #132): what broke, never where the visitor was -------------------------------------
+{
+  const T = await import(join(JS, 'ui/platformtrack.js'));
+  const doc = makeDoc();
+  const L = {}, SWL = {};
+  const add = (bag) => (t, f) => (bag[t] = bag[t] || []).push(f);
+  const asked = [];
+  const sw = { addEventListener: add(SWL), removeEventListener: () => {}, controller: { postMessage: (m) => asked.push(m.type) } };
+  const win = { addEventListener: add(L), removeEventListener: (t, f) => { L[t] = (L[t] || []).filter((x) => x !== f); },
+    location: { origin: 'https://www.spaceradar.ai' }, navigator: { serviceWorker: sw } };
+  globalThis.window = {};
+  const stop = T.trackMap({}, { window: win, document: doc });
+  check(asked.includes('sr-version'), 'field errors: the worker is asked for the build');
+  for (const f of SWL.message || []) f({ data: { type: 'sr-version', version: 'a568ada700d32a5f' } });
+  for (const f of L.error || []) f({ message: 'TypeError: x is undefined', filename: 'https://www.spaceradar.ai/js/main.js?v=2#k', lineno: 12, colno: 5 });
+  for (const f of L.error || []) f({ message: 'Script error.', filename: '', lineno: 0, colno: 0 });
+  for (const f of L.error || []) f({ message: 'boom', filename: 'https://cdn.example/lib.js', lineno: 1, colno: 1 });
+  const err = new Error('feed failed'); err.stack = 'Error: feed failed\n    at load (https://www.spaceradar.ai/js/data/sources.js:40:9)';
+  for (const f of L.unhandledrejection || []) f({ reason: err });
+  const sent = window.srq.filter((c) => c[0] === 'error').map((c) => c[1]);
+  check(JSON.stringify(sent) === JSON.stringify([
+    { kind: 'error', msg: 'TypeError: x is undefined', file: '/js/main.js', line: 12, col: 5, build: 'a568ada700d32a5f' },
+    { kind: 'error', msg: 'boom', file: 'other', line: 1, col: 1, build: 'a568ada700d32a5f' },
+    { kind: 'rejection', msg: 'Error: feed failed', file: '/js/data/sources.js', line: 40, col: 9, build: 'a568ada700d32a5f' },
+  ]), `field errors: our path, the line and the build; another host is 'other'; "Script error." is dropped:\n      ${JSON.stringify(sent)}`);
+  check(!JSON.stringify(window.srq).includes('?v=2') && !JSON.stringify(window.srq).includes('#k'), 'field errors: no query string, no fragment');
+  stop();
+  delete globalThis.window;
+}
+
 // --- 8. with no platform the map is the map ---------------------------------------------------------------
 {
   const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
