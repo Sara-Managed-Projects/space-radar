@@ -1,10 +1,11 @@
-// family-page: one crawlable satellite-family page (internal #110), /o/amazon-kuiper-satellites.html and its Hebrew copy,
+// family-page: two crawlable satellite-family pages (internal #110), /o/amazon-kuiper-satellites.html (and its Hebrew copy)
+// and /o/gps-satellites.html,
 // served from this look branch's site/o/ (built by scripts/seo_families.py), shown in a frame over the whole window so
 // the runner's browser draws it at the window's width. Shots down the page; checks: no sideways scroll, the map button
 // is a #constellation= link, the count and the sources are there, nothing animates, and no error from the page.
 look.probe = 'family-page';
 const problems = [];
-const pages = [['en', '/o/amazon-kuiper-satellites.html'], ['he', '/he/o/amazon-kuiper-satellites.html']];
+const pages = [['en', '/o/amazon-kuiper-satellites.html'], ['gps', '/o/gps-satellites.html'], ['he', '/he/o/amazon-kuiper-satellites.html']];
 const report = {};
 for (const [code, src] of pages) {
   for (const old of document.querySelectorAll('iframe[data-look]')) old.remove();
@@ -23,7 +24,7 @@ for (const [code, src] of pages) {
   const wide = d.documentElement.scrollWidth - w.innerWidth;
   report[code] = { wide, anim, button: btn && btn.getAttribute('href'), h: d.documentElement.scrollHeight, sources: d.querySelectorAll('.pagenote a[rel="nofollow"]').length };
   if (wide > 1) problems.push(code + ': the page scrolls sideways by ' + wide + ' px');
-  if (!btn || !/#constellation=kuiper$/.test(btn.getAttribute('href'))) problems.push(code + ': the map button is not a #constellation= link');
+  if (!btn || !/#(constellation|operator)=[a-z0-9]+$/.test(btn.getAttribute('href'))) problems.push(code + ': the map button is not a #constellation= link');
   if (report[code].sources < 1) problems.push(code + ': no official source line');
   const H = w.innerHeight;
   const total = d.documentElement.scrollHeight;
