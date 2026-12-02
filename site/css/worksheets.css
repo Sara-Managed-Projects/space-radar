@@ -8,6 +8,9 @@
 .sheet__fig .on{fill:currentColor}.sheet__fig text{fill:currentColor;stroke:none;font:16px var(--sans)}
 @media(max-width:520px){.sheet{padding:16px}.sheet__fig text{font-size:24px}}
 [dir=rtl] .sheet :is(th,td){text-align:left}
+.doc .sheet ol{padding-left:1.4rem;padding-right:0}.sheet li::marker{color:currentColor}
+.sheet table{width:100%;table-layout:fixed}.sheet :is(th,td){white-space:normal;overflow-wrap:anywhere;padding-inline:8px}
+.sheet thead th{font-size:.72rem}
 @media print{
   @page{margin:12mm}
   body>:not(main),.ph,.noprint,.pagenote,.fromblog,.i18n-note{display:none!important}

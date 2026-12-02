@@ -70,7 +70,7 @@ def drawing(slug: str) -> str:
         k = 540 / 30.07
         return svg(90, "Distances from the Sun to one scale", '<path d="M40 40h560"/><circle class="on" cx="40" cy="40" r="10"/>' + "".join(
             f'<circle cx="{40 + a * k:.1f}" cy="40" r="4"/>' + (txt(40 + a * k, y, w) if w else "") for a, y, w in ((1.0, 22, ""), (1.52, 70, "Earth, Mars"), (5.2, 70, "Jupiter"), (30.07, 70, "Neptune"))).replace(
-                txt(40 + 1.52 * k, 70, "Earth, Mars"), txt(40 + 1.26 * k, 22, "Earth, Mars", "start")))
+                txt(40 + 1.52 * k, 70, "Earth, Mars"), txt(40 + 1.26 * k, 22, "Earth and Mars", "start") + txt(40, 70, "Sun")))
     k = 560 / 105
     return svg(90, "An empty pitch, from the Sun to Neptune, to mark", f'<path d="M40 40h560M40 30v20M600 30v20"/>' + "".join(f'<path d="M{40 + m * k:.1f} 35v10"/>' for m in range(5, 105, 5))
                + txt(40, 75, "Sun, 0 m", "start") + txt(600, 75, "Neptune, 105 m", "end"))
