@@ -102,11 +102,12 @@ def family_page(f: dict, every: list[dict], host: str) -> Page:
     if c["counted_by"] == "operator":
         count = (f'<p><strong>{grouped(n)} working {esc(name)} satellites</strong> are in CelesTrak\'s satellite catalogue as this site saved it '
                  f"on {esc(day)}, counted by their owner, the way the map's list of operators counts them.</p>\n")
-        button = f"Show the {name} satellites on the map"
     else:
         count = (f'<p><strong>{grouped(n)} {esc(name)} satellites</strong> are in CelesTrak\'s catalogue of active satellites as this site saved it '
                  f"on {esc(day)}, counted by their names with the same rule as the map's {esc(name)} button.</p>\n")
-        button = f"Light the {name} satellites on the map"
+    # Short, and the same on every page: a button does not wrap, and "Light the Amazon Kuiper satellites on the map" ran
+    # 27 px past a 390 px phone (look run of 2 Dec 2026).
+    button = "See them on the map"
     rows = []
     if c.get("height_km"):
         rows.append(("Typical height", f"{grouped(c['height_km'])} km"))
