@@ -25,6 +25,10 @@ import { dropFrom, readMoment, writeMoment, bootLink, laterLink, linkChange, rea
 import { guessObserver, roundPlace, isRoughGuess } from './sky/guessplace.js';
 import { COPY, CITIES, t as fill } from './copy/en.js';
 import { LAYERS, loadLayer, addSystemRows, addPlanetAliases } from './data/layers.js';
+// The rows of the hand-kept layers (sites, oddities, asteroids, comets, probes, reentries). data/layers.js asks for them
+// with import() so the light embed (js/embedlite.js) never fetches them (forge internal #737); the map keeps them in its
+// boot graph and its preloads, as before, so that import() answers at once.
+import './data/sample.js';
 import * as sources from './data/sources.js';
 import { createSkyView } from './sky/skyview.js';
 import { showCard, hideCard, wantCards } from './ui/cardgate.js';

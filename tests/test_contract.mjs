@@ -2485,7 +2485,8 @@ for (const file of allFiles) {
   try {
     const { TOURS } = await import(join(JS, 'data/tours.js'));
     const { sampleOddities, sampleDeepSpace, handKeptSites } = await import(join(JS, 'data/sample.js'));
-    const { LAYERS } = await import(join(JS, 'data/layers.js'));
+    const { LAYERS, prepareSamples } = await import(join(JS, 'data/layers.js'));
+    await prepareSamples(); // the hand-kept layers' rows load with their prepare() (forge internal #737)
     const { WORLDS } = await import(join(JS, 'scene/worlds.js'));
     const { CAMERA_EASES } = await import(join(JS, 'scene/camera.js'));
 

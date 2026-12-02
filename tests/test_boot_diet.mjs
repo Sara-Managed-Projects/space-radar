@@ -339,8 +339,24 @@ const DEFERRED = {
   // loads. A static import of them would put the embed over embed_first_visit_bytes (registry/budgets.yaml).
   check(!lite.has('js/data/deepcraft.later.js'), "js/data/deepcraft.later.js is in the light embed's graph: TGO, Chandrayaan-2, Danuri and MMX load with the deep-space layer");
   check(!boot.has('js/data/deepcraft.later.js'), 'js/data/deepcraft.later.js is in the boot graph: it loads with the deep-space layer (data/layers.js prepare)');
-  check(/prepare:\s*\(\)\s*=>\s*import\('\.\/deepcraft\.later\.js'\)/.test(readFileSync(join(JS, 'data/layers.js'), 'utf8')), 'data/layers.js loads data/deepcraft.later.js with import() in the deep-space layer\'s prepare');
+  const layersSrc = readFileSync(join(JS, 'data/layers.js'), 'utf8');
+  check(/prepare:\s*\(\)\s*=>\s*prepareSamples\(\)\.then\(\(\)\s*=>\s*import\('\.\/deepcraft\.later\.js'\)\)/.test(layersSrc), 'data/layers.js loads data/deepcraft.later.js with import() in the deep-space layer\'s prepare, after data/sample.js');
   check(!/deepcraft\.later/.test(readFileSync(join(JS, 'embedlite.js'), 'utf8')), 'js/embedlite.js never asks for data/deepcraft.later.js');
+  // 2026-12-02 (forge internal #737): the hand-kept layers' rows (data/sample.js, and with it data/sites.js,
+  // data/oddities.js and data/attached.js, about 85 kB minified) load with those layers' prepare(). The light embed
+  // loads the worlds and the stations only, so it never fetches them; a static import from a module it reaches would
+  // put them back in its first visit (registry/budgets.yaml embed_first_visit_bytes).
+  for (const path of ['js/data/sample.js', 'js/data/sites.js', 'js/data/oddities.js', 'js/data/attached.js']) {
+    check(!lite.has(path), `${path} is in the light embed's graph: the hand-kept layers' rows load with their layers (data/layers.js prepareSamples)`);
+  }
+  check(!/^import[^;]*'\.\/sample\.js'/m.test(layersSrc) && /import\('\.\/sample\.js'\)/.test(layersSrc), 'data/layers.js asks for data/sample.js with import() only');
+  check(!/sample\.js/.test(readFileSync(join(JS, 'embedlite.js'), 'utf8')), 'js/embedlite.js never asks for data/sample.js');
+  // The full map keeps them in its boot graph and its preloads (main.js imports data/sample.js), so it is unchanged.
+  check(boot.has('js/data/sample.js'), 'js/data/sample.js is not in the boot graph: main.js imports it so the map preloads it as before');
+  // Every row that reads data/sample.js loads it first.
+  const rowsReading = [...layersSrc.matchAll(/\n  \{\n([\s\S]*?)\n  \},/g)].map((m) => m[1]).filter((row) => /\b(?:sample|always):\s*(?:handKeptSites|sampleOddities|sampleAsteroids|namedAsteroids|namedComets|sampleDeepSpace|sampleReentries|\(\)\s*=>\s*farBodies)\b/.test(row));
+  check(rowsReading.length === 7, `seven layer rows read data/sample.js (found ${rowsReading.length})`);
+  for (const row of rowsReading) check(/\n    prepare:\s*(?:prepareSamples\b|\(\)\s*=>\s*prepareSamples\(\))/.test(row), `a layer row reads data/sample.js without loading it in prepare(): ${(/id: '([^']+)'/.exec(row) || [])[1]}`);
 }
 for (const [path, why] of Object.entries(DEFERRED)) {
   check(!boot.has(path), `${path} is in the boot graph again (a static import reaches it from main.js). ${why}`);
