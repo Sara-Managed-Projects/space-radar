@@ -1220,5 +1220,11 @@
  "241f99ddc0": "El primer róver marciano de China, que aterrizó en {n1}. Está en el mapa 3D en vivo, en el lugar donde está de verdad.",
  "5a7fea6fc2": "El primer róver marciano de China, que aterrizó en {n1}.",
  "1072746da5": "Dibujado como Zhurong · forma construida a partir de medidas e imágenes publicadas; detalles simplificados.",
- "425bb491c5": "La {name} está a unos {n1} km sobre la Tierra y le da una vuelta cada {n2} minutos a unos {n3} km/h, entre {n4}° norte y {n5}° sur del ecuador. Tu navegador calcula el punto exacto en el momento en que se abre esta página, a partir de elementos orbitales guardados el {d1}."
+ "425bb491c5": "La {name} está a unos {n1} km sobre la Tierra y le da una vuelta cada {n2} minutos a unos {n3} km/h, entre {n4}° norte y {n5}° sur del ecuador. Tu navegador calcula el punto exacto en el momento en que se abre esta página, a partir de elementos orbitales guardados el {d1}.",
+ "f81323aeaf": "El orbitador de la India cartografía la Luna desde una órbita polar desde {n1}, aunque el módulo de aterrizaje Vikram que llevó hasta allí se perdió al aterrizar.",
+ "1471eb726d": "Dibujado como una sonda genérica — el tipo de objeto, no este en concreto.",
+ "c464b179f2": "Primera misión de Corea del Sur a la Luna, lleva la ShadowCam de la NASA para mirar dentro de los cráteres cerca de los polos donde nunca da el Sol.",
+ "dd6e3bb784": "El orbitador de la ESA olfatea el aire de Marte en busca de metano y otros gases traza, y retransmite lo que envían a casa los rovers de la NASA.",
+ "1b6361fc3f": "{name} es una nave espacial que viaja por el sistema solar, rumbo a Fobos, la luna de Marte.",
+ "f55fc5e98c": "La nave de la JAXA salió de la Tierra en {d1} rumbo a Marte, donde se posará en la luna Fobos y traerá a casa al menos {n1} gramos de ella en {n2}."
 }

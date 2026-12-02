@@ -1220,5 +1220,11 @@
  "241f99ddc0": "O primeiro rover da China em Marte, que pousou em {n1}. Está no mapa 3D ao vivo, no lugar onde realmente fica.",
  "5a7fea6fc2": "O primeiro rover da China em Marte, que pousou em {n1}.",
  "1072746da5": "Desenho: o Zhurong · forma construída a partir de dimensões e imagens publicadas; detalhes simplificados.",
- "425bb491c5": "{name} fica a cerca de {n1} km acima da Terra, dando uma volta a cada {n2} minutos a cerca de {n3} km/h, em algum ponto entre {n4}° norte e {n5}° sul do equador. Seu navegador calcula o ponto exato assim que esta página abre, a partir de elementos orbitais salvos em {d1}."
+ "425bb491c5": "{name} fica a cerca de {n1} km acima da Terra, dando uma volta a cada {n2} minutos a cerca de {n3} km/h, em algum ponto entre {n4}° norte e {n5}° sul do equador. Seu navegador calcula o ponto exato assim que esta página abre, a partir de elementos orbitais salvos em {d1}.",
+ "f81323aeaf": "O orbitador da Índia mapeia a Lua a partir de uma órbita polar desde {n1}, embora o módulo de pouso Vikram que levou até lá tenha se perdido no pouso.",
+ "1471eb726d": "Aparece como uma sonda genérica — o tipo de coisa, não este exemplar exato.",
+ "c464b179f2": "Primeira missão da Coreia do Sul à Lua, leva a ShadowCam da NASA para olhar dentro das crateras perto dos polos onde o Sol nunca bate.",
+ "dd6e3bb784": "O orbitador da ESA fareja o ar de Marte em busca de metano e outros gases-traço, e retransmite o que os rovers da NASA mandam para casa.",
+ "1b6361fc3f": "{name} é uma espaçonave lá fora no sistema solar, a caminho de Fobos, a lua de Marte.",
+ "f55fc5e98c": "A nave da JAXA deixou a Terra em {d1} rumo a Marte, onde vai pousar na lua Fobos e trazer pelo menos {n1} gramas dela para casa em {n2}."
 }

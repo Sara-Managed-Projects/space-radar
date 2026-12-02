@@ -1220,5 +1220,11 @@
  "241f99ddc0": "China's first Mars rover, landed in {n1}. It is on the live 3D map, where it really is.",
  "5a7fea6fc2": "China's first Mars rover, landed in {n1}.",
  "1072746da5": "Drawn as Zhurong · shape built from published dimensions and pictures; details simplified.",
- "425bb491c5": "The {name} is about {n1} km above the Earth, going once round it every {n2} minutes at about {n3} km/h, somewhere between {n4}° north and {n5}° south of the equator. Your browser works out the exact spot the moment this page opens, from orbital elements saved on {d1}."
+ "425bb491c5": "The {name} is about {n1} km above the Earth, going once round it every {n2} minutes at about {n3} km/h, somewhere between {n4}° north and {n5}° south of the equator. Your browser works out the exact spot the moment this page opens, from orbital elements saved on {d1}.",
+ "f81323aeaf": "India’s orbiter has mapped the Moon from a polar orbit since {n1}, though the Vikram lander it carried there was lost on landing.",
+ "1471eb726d": "Drawn as a generic probe — the kind of thing, not this exact one.",
+ "c464b179f2": "South Korea’s first Moon mission, it carries NASA’s ShadowCam to look into the craters near the poles where the Sun never shines.",
+ "dd6e3bb784": "ESA’s orbiter sniffs the air of Mars for methane and other trace gases, and relays what NASA’s rovers send home.",
+ "1b6361fc3f": "{name} is a spacecraft out in the solar system, on its way to Mars’s moon Phobos.",
+ "f55fc5e98c": "JAXA’s craft left Earth in {d1} for Mars, where it will land on the moon Phobos and bring at least {n1} grams of it home in {n2}."
 }

@@ -1220,5 +1220,11 @@
  "241f99ddc0": "Le premier rover martien de la Chine, posé en {n1}. Sur la carte 3D en direct, à sa position réelle.",
  "5a7fea6fc2": "Le premier rover martien de la Chine, posé en {n1}.",
  "1072746da5": "Le dessin représente Zhurong · forme construite d’après des dimensions et des photos publiées ; détails simplifiés.",
- "425bb491c5": "{name} est à environ {n1} km au-dessus de la Terre et en fait le tour toutes les {n2} minutes, à environ {n3} km/h, entre {n4}° nord et {n5}° sud de l’équateur. Ton navigateur calcule l’endroit exact à l’ouverture de cette page, à partir d’éléments orbitaux enregistrés le {d1}."
+ "425bb491c5": "{name} est à environ {n1} km au-dessus de la Terre et en fait le tour toutes les {n2} minutes, à environ {n3} km/h, entre {n4}° nord et {n5}° sud de l’équateur. Ton navigateur calcule l’endroit exact à l’ouverture de cette page, à partir d’éléments orbitaux enregistrés le {d1}.",
+ "f81323aeaf": "L’orbiteur indien cartographie la Lune depuis une orbite polaire depuis {n1}, même si l’atterrisseur Vikram qu’il y a emmené a été perdu à l’atterrissage.",
+ "1471eb726d": "La carte dessine une sonde générique — le type d’objet, pas cet objet précis.",
+ "c464b179f2": "Première mission de la Corée du Sud vers la Lune, elle emporte la ShadowCam de la NASA pour regarder au fond des cratères proches des pôles où le Soleil ne brille jamais.",
+ "dd6e3bb784": "L’orbiteur de l’ESA renifle l’air de Mars à la recherche de méthane et d’autres gaz à l’état de traces, et relaie ce que les rovers de la NASA envoient sur Terre.",
+ "1b6361fc3f": "{name} est un engin spatial dans le Système solaire, en route vers Phobos, la lune de Mars.",
+ "f55fc5e98c": "L’engin de la JAXA a quitté la Terre en {d1} pour Mars, où il se posera sur la lune Phobos et en rapportera au moins {n1} grammes sur Terre en {n2}."
 }

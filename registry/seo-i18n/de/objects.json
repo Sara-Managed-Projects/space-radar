@@ -1220,5 +1220,11 @@
  "241f99ddc0": "Chinas erster Marsrover, {n1} gelandet. Auf der Live-Karte in 3D steht das Objekt dort, wo es wirklich ist.",
  "5a7fea6fc2": "Chinas erster Marsrover, {n1} gelandet.",
  "1072746da5": "Gezeichnet als Zhurong · Form aus veröffentlichten Maßen und Bildern gebaut; Einzelheiten vereinfacht.",
- "425bb491c5": "{name} fliegt etwa {n1} km über der Erde, umrundet sie alle {n2} Minuten mit etwa {n3} km/h und bleibt dabei zwischen {n4}° nördlicher und {n5}° südlicher Breite. Dein Browser berechnet die genaue Position in dem Moment, in dem sich diese Seite öffnet, aus Bahnelementen, gespeichert am {d1}."
+ "425bb491c5": "{name} fliegt etwa {n1} km über der Erde, umrundet sie alle {n2} Minuten mit etwa {n3} km/h und bleibt dabei zwischen {n4}° nördlicher und {n5}° südlicher Breite. Dein Browser berechnet die genaue Position in dem Moment, in dem sich diese Seite öffnet, aus Bahnelementen, gespeichert am {d1}.",
+ "f81323aeaf": "Indiens Orbiter kartiert den Mond seit {n1} aus einer polaren Umlaufbahn, auch wenn der Lander Vikram, den er dorthin brachte, bei der Landung verloren ging.",
+ "1471eb726d": "Gezeichnet als allgemeine Raumsonde – die Art von Objekt, nicht genau dieses.",
+ "c464b179f2": "Südkoreas erste Mondmission trägt die ShadowCam der NASA, um in die Krater nahe den Polen zu blicken, in die nie die Sonne scheint.",
+ "dd6e3bb784": "Der Orbiter der ESA erschnüffelt in der Marsluft Methan und andere Spurengase und leitet weiter, was die Rover der NASA nach Hause schicken.",
+ "1b6361fc3f": "{name} ist ein Raumfahrzeug draußen im Sonnensystem, unterwegs zum Marsmond Phobos.",
+ "f55fc5e98c": "Das Raumfahrzeug der JAXA verließ die Erde im {d1} in Richtung Mars, wo es auf dem Mond Phobos landen und {n2} mindestens {n1} Gramm davon zur Erde bringen soll."
 }
