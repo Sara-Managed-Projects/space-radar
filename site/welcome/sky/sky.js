@@ -35,7 +35,7 @@ function legs(sec, reduced) {
   // first one picture of every leg (a few kB each), so no leg is ever black for want of a frame; then the legs in order
   const keys = LEGS.map((l, k) => [k, l.n >> 1]), queue = keys.slice(1).concat(LEGS.flatMap((l, k) => loadOrder(l.n).filter((i) => !small || i % 2 === 0 || i === l.n - 1).map((i) => [k, i]))); let busy = 0;
   let all = false; const isKey = (q) => keys.some((y) => y[0] === q[0] && y[1] === q[1]);
-  const pull = () => { while (busy < 6 && queue.length) { const here = legAt(at).k, j = Math.max(0, queue.findIndex((q) => q[0] >= here)); if (!all && !isKey(queue[j])) { const kj = queue.findIndex(isKey); if (kj < 0) return; queue.push(...queue.splice(kj, 1)); } const [k, i] = queue.splice(all ? j : queue.length - 1, 1)[0]; if (pics[k][i]) continue; busy++; get(k, i).then(() => { last = ''; paint(); }).finally(() => { busy--; pull(); }); } };
+  const pull = () => { while (busy < 6 && queue.length) { const here = legAt(at).k, j = all ? Math.max(0, queue.findIndex((q) => q[0] >= here)) : queue.findIndex(isKey); if (j < 0) return; const [k, i] = queue.splice(j, 1)[0]; if (pics[k][i]) continue; busy++; get(k, i).then(() => { last = ''; paint(); }).finally(() => { busy--; pull(); }); } };
   // the five come before anything else on the line: on a slow one they are what keeps every leg from being black
   const pullKeys = () => pull();
   addEventListener('scroll', moved, { passive: true }); addEventListener('resize', () => { last = ''; paint(); moved(); }); words();
