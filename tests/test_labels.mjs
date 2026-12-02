@@ -430,5 +430,28 @@ check(!isOwnPlaceOnLadder(null), 'nothing is not a place');
   // (That ui/labels.js calls it for the notable names is read as text in tests/test_bulk3_a.mjs: this test runs on the built tree too.)
 }
 
+// forge internal #21: the cosmic web's view (on the Local Group's stage, past FAR_VIEW_MLY from the Sun) names no star and at most
+// FAR_LABEL_CAP others, those nearest the middle of the frame; the selection and its train always.
+{
+  const { farViewLabels, FAR_VIEW_MLY, FAR_LABEL_CAP } = await import(join(JS, 'ui/labels.js'));
+  check(FAR_VIEW_MLY >= 200 && FAR_VIEW_MLY <= 500 && FAR_LABEL_CAP >= 3 && FAR_LABEL_CAP <= 4, `the far view starts at ${FAR_VIEW_MLY} Mly and keeps ${FAR_LABEL_CAP} names`);
+  const W = 1600, H = 900;
+  const at = (id, x, y, kind = 'notable', klass = 'dso', layer = 'beyond') => ({ record: { id, name: id, klass, layer, meta: { why: 'x' } }, kind, x, y, dist: 1 });
+  const crowd = [at('sadr', 800, 460, 'notable', 'star', 'stars')];
+  for (let i = 0; i < 8; i++) crowd.push(at(`abell-${i}`, 200 + i * 160, 100 + (i % 3) * 300));
+  const sel2 = at('picked', 30, 30, 'selection');
+  const got = farViewLabels([...crowd, sel2], W, H);
+  const off = (c) => Math.hypot(c.x - W / 2, c.y - H / 2);
+  const others = got.filter((c) => c.kind === 'notable');
+  check(got.some((c) => c.record.id === 'picked'), 'the selection keeps its name in the far view');
+  check(!got.some((c) => c.record.klass === 'star'), 'no foreground star is named there (Sadr sat on the apex of the survey)');
+  check(others.length === FAR_LABEL_CAP, `${others.length} other names, the cap ${FAR_LABEL_CAP}`);
+  const nearest = crowd.filter((c) => c.record.klass !== 'star').sort((a, b) => off(a) - off(b)).slice(0, FAR_LABEL_CAP).map((c) => c.record.id).sort().join();
+  check(others.map((c) => c.record.id).sort().join() === nearest, `they are the ones nearest the middle of the frame (${others.map((c) => c.record.id).join(', ')})`);
+  check(farViewLabels([], W, H).length === 0 && farViewLabels(null, W, H).length === 0, 'nothing in, nothing out');
+  const src = readFileSync(join(JS, 'ui/labels.js'), 'utf8');
+  check(/if \(farView\(\)\) chosen = farViewLabels\(chosen,/.test(src) && /stage\.worldId !== 'local-group'/.test(src), 'the live labels apply it on the Local Group\'s stage only');
+}
+
 if (problems.length) { console.error('labels FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
 console.log(`labels ok: selection, then its train, then the ranked rest, at most ${LABEL_CAP}; 24 px dedupe; never the catalogue; the box stays on screen; no two boxes overprint, and a moon never takes the name a planet should have had`);

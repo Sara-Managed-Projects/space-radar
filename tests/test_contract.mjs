@@ -60,7 +60,7 @@ const CONTRACT = {
   // Spec 0061 req 9: an arrival with the world's limb in view, and the Planets tab fitted to its band.
   'scene/framing.js': ['limbFraming', 'limbAt', 'fitDistance', 'MIN_RADII', 'MIN_UP_ANGLE'],
   // Spec 0061 req 10: eight names, ranked, no rocket bodies by default (tests/test_labels_rank.mjs).
-  'ui/labels.js': ['createLabels', 'chooseLabels', 'labelTier', 'isDerelict', 'mayNameHere', 'layerNamedFrom', 'capKept', 'keepClearOf', 'LABEL_CAP', 'LABEL_POOL', 'HYSTERESIS'],
+  'ui/labels.js': ['createLabels', 'chooseLabels', 'labelTier', 'isDerelict', 'mayNameHere', 'layerNamedFrom', 'capKept', 'keepClearOf', 'farViewLabels', 'LABEL_CAP', 'LABEL_POOL', 'HYSTERESIS', 'FAR_VIEW_MLY', 'FAR_LABEL_CAP'],
   // Spec 0048 task 4: the followed object's track on the globe, and its minute marks.
   'scene/groundtrack.js': ['createGroundTrack', 'trackTimes', 'tickTimes', 'trackPoints', 'wantsTrack'],
   'ui/tracklabels.js': ['createTrackLabels'],
