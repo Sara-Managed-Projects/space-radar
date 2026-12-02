@@ -59,6 +59,8 @@ export const SHAPE = {
   edgeLight: 0.22,        // the outline: a thin, faint line
   nearMly: 1500,          // Mly from the Sun inside which points are drawn dimmer (the dense near survey)
   nearFloor: 0.3,         // the dimmest share, at the Sun
+  farMly: 5000,           // past this camera distance from the Sun the whole survey is in view: its light falls as (farMly / d)^0.7
+  farFloor: 0.3,          // ... to no less than this share (25 Gly: the near bright cone stays a cone, not a white wedge)
   stepDeg: 2,             // an outline side is cut into pieces this long, so it follows the sphere
 };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -362,7 +364,8 @@ export function createLayer(THREE, env = {}) {
       const crowd = clamp(Math.sqrt((Math.PI * rPx * rPx * 0.3) / Math.max(1, state.points * size * size)), SHAPE.floor, 1);
       const gain = Number.isFinite(info.gain) ? info.gain : 1;
       // SHAPE is read every frame (a look probe may set it to compare looks on one page).
-      uniforms.uLight.value = SHAPE.light * crowd * state.fade * gain;
+      const far = mly > SHAPE.farMly ? Math.max(SHAPE.farFloor, Math.pow(SHAPE.farMly / mly, 0.7)) : 1;
+      uniforms.uLight.value = SHAPE.light * crowd * far * state.fade * gain;
       uniforms.uSize.value = size; uniforms.uRef.value = SHAPE.refMly; uniforms.uMinPx.value = SHAPE.minPx;
       uniforms.uGrow.value.set(SHAPE.grow[0], SHAPE.grow[1]);
       uniforms.uNear.value.set(SHAPE.nearFloor, SHAPE.nearMly);
