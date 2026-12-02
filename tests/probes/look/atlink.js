@@ -72,10 +72,12 @@ if (booted) {
 // The hero's share, a second at a time, from the arrival on: is the object drawn, and how long after the link it is.
 const heroTrace = [];
 if (booted) {
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 12; i++) {
     const s = w.spaceRadar;
-    const share = s.deep && s.deep.heroShareOf ? s.deep.heroShareOf(id) : null;
-    heroTrace.push({ s: Math.round((Date.now() - t0) / 1000), share, flying: !!s.cameraRig.state.flying, latched: s.latch ? s.latch.latched : null, tier: s.quality ? s.quality.describe().tier : null });
+    const st = s.deep && s.deep.stats ? s.deep.stats() : null;
+    const hero = st ? st.heroes.find((h) => h.id === id.replace(/^(dso|exotic-cl)-/, '')) : null;
+    const share = hero ? hero.share : null;
+    heroTrace.push({ s: Math.round((Date.now() - t0) / 1000), hero, rPx: s.deep ? s.deep.radiusPx(id) : null, level: s.deep ? s.deep.level(id) : null, pending: st ? st.pending : null, drawable: s.isLayerDrawable(s.layers.find((l) => l.id === 'deep-sky')), flying: !!s.cameraRig.state.flying });
     if (share >= 0.99 && i > 3) break;
     await sleep(1000);
   }
@@ -92,7 +94,8 @@ if (rec && !pointerRun) {
   const before = flights.length;
   w.spaceRadar.flyToRecord(rec, 800);
   await sleep(8000);
-  arrivedFly = { ...camLy(), flights: flights.slice(before) };
+  const st = w.spaceRadar.deep && w.spaceRadar.deep.stats ? w.spaceRadar.deep.stats() : null;
+  arrivedFly = { ...camLy(), flights: flights.slice(before), hero: st ? st.heroes.find((h) => h.id === id.replace(/^(dso|exotic-cl)-/, '')) : null, rPx: w.spaceRadar.deep ? w.spaceRadar.deep.radiusPx(id) : null, level: w.spaceRadar.deep ? w.spaceRadar.deep.level(id) : null };
   await shot(`atlink-${subject}-fly`, `${hash}: then Fly to it`);
 }
 if (rec && pointerRun) {
