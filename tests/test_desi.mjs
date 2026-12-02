@@ -146,6 +146,8 @@ const run = async (tier) => {
   check(!L.group.visible && !line.up, 'off, line and all, for a probe\'s before shot');
   L.frame({ camera, stage, gain: 1, visible: false });
   check(!L.group.visible && !line.up, 'off, line and all, on another stage');
+  L.frame({ camera, stage, gain: 1, visible: true }); L.hide();
+  check(!L.group.visible && !line.up && !L.stats().on, 'hide() (the coordinator off the rungs) takes the points and the line down together');
   L.dispose();
   check(L.group.children.length === 0 && !line.up, 'dispose gives the buffers back and takes the line down');
 }

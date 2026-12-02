@@ -2,7 +2,7 @@
 // was internal #826; spec 0075 task 23, DS-D05). A deep layer (scene/deep/heroes.js DEEP_LAYERS) on the Local Group's stage, the
 // rung the map's far universe is drawn on. It fetches nothing until the camera is LOAD_MLY from the Sun (the COSMIC-WEB RUNG: the
 // scale of the Great Wall and the survey wedges, design table DS-11 to DS-14), and is drawn from SHAPE.in on, out to the map's edge.
-//   createLayer(THREE, env) -> { group, loading, frame(info), ready(), stats(), dispose() }
+//   createLayer(THREE, env) -> { group, loading, frame(info), hide(), ready(), stats(), dispose() }
 //     env  = { quality?(): {tier}, load?(name): Promise<ArrayBuffer|object>, line?: {show(on, words)}, base?: URL }   (load, line: tests)
 //     info = { camera, renderer, stage, gain, visible, before }
 // Pure, for tests/test_desi.mjs: parseTile, rowOf, distanceTable, mlyAt, pointsOf, maskOf, cellsOf, edgesOf, footprintPositions,
@@ -352,6 +352,8 @@ export function createLayer(THREE, env = {}) {
       edgeMat.opacity = SHAPE.edgeLight * state.fade;
       state.calls = 2;
     },
+    /** Off the rungs the coordinator frames no layer: the points go with its group, and this takes the line down with them. */
+    hide() { group.visible = false; state.on = false; state.footprint = false; state.calls = 0; showLine(false); },
     ready: () => !state.loading,
     stats: () => ({ id: 'desi', loaded: state.loaded, started: state.started, failed: state.failed, on: state.on, fade: Math.round(state.fade * 100) / 100, calls: state.calls, points: state.points, tiles: state.tiles, want: state.want, footprint: state.footprint, line: state.line, bytes: state.bytes, fileBytes: state.fileBytes }),
     dispose() {
