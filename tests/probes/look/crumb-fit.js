@@ -3,10 +3,18 @@
 // line and that whatever does not fit is folded from the start. Run at width=800 height=600 and mobile=true (390).
 look.probe = 'crumb-fit';
 const out = {};
-const r = sr.recordById && sr.recordById('dso-m82');
-if (!r) { look.missing.push('dso-m82'); return finish({ fail: 'no M82 record' }); }
-sr.select(r, { fly: true, undo: false });
-await until(() => { const c = document.querySelector('.sr-scalerail__rung[aria-current]'); return c && /Local Group/.test(c.textContent) && !document.querySelector('.sr-scalerail[hidden]'); }, 60000);
+// The way a shared link arrives (#at=, which waits for the deep-sky layer to land: the record is not there at boot).
+location.hash = '#at=dso-m82';
+const visible = () => {
+  const root = document.querySelector('.sr-scalerail');
+  const c = document.querySelector('.sr-scalerail__rung[aria-current]');
+  return root && !root.hidden && root.getBoundingClientRect().width > 0 && c && /Local Group/.test(c.textContent) ? c : null;
+};
+const ok = await until(visible, 120000);
+if (!ok) {
+  await shot('crumb-fit-m82', 'the rail never showed a Local Group rung');
+  return finish({ fail: 'the breadcrumb did not show a Local Group rung within 120 s of #at=dso-m82' });
+}
 await sleep(4000);
 const list = document.querySelector('.sr-scalerail__rungs');
 const cur = document.querySelector('.sr-scalerail__rung[aria-current]');
@@ -19,6 +27,7 @@ out.folded = [...document.querySelectorAll('.sr-scalerail__rung[data-folded]')].
 out.more = !document.querySelector('.sr-scalerail__more').hidden;
 out.overflow = list.scrollWidth - list.clientWidth;
 await shot('crumb-fit-m82', `at M82: "${out.word}", folded ${out.folded.join(', ') || 'nothing'}`);
-if (C.right > L.right + 0.5 || C.left < L.left - 0.5) out.fail = `the marked rung is cut: ${out.current} outside ${out.list}`;
+if (!(L.width > 0)) out.fail = 'the breadcrumb line has no width';
+else if (C.right > L.right + 0.5 || C.left < L.left - 0.5) out.fail = `the marked rung is cut: ${out.current} outside ${out.list}`;
 else if (out.overflow > 1) out.fail = `the line still overflows by ${out.overflow} px`;
 return finish(out);
