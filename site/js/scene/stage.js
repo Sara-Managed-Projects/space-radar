@@ -318,6 +318,19 @@ export const stage = {
   },
 
   /**
+   * Where a position TRULY is in the scene: toSceneInto() without the view's adjustment (a planet's disc drawn nearer than
+   * it is, a moon round it, the Planets tab's squeeze). For a distance that is said in words (ui/hud.js, the off-screen
+   * chip): what is drawn may be moved, what is said must not be.
+   */
+  toSceneTrue(posKm, frame, out, tMs) {
+    const t = tMs === undefined ? this.tMs : tMs;
+    const v = compose(read(posKm, _a), frame || this.frame, t, this);
+    if (!v) return null;
+    const u = this.unitKm;
+    return (out || new THREE.Vector3()).set((v.x - this.originKm.x) / u, (v.z - this.originKm.z) / u, -(v.y - this.originKm.y) / u);
+  },
+
+  /**
    * The conversion of many far points at once (internal #549). toSceneInto() is exact and costs a
    * frame composition per call -- on the Earth's stage that is the Earth's position from the
    * ephemeris, 0.7 to 1.7 s for the 109 000 stars (measured 2026-10-09: VsopFormula 612 ms of 1.5 s in

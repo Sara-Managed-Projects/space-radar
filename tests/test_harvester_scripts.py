@@ -467,6 +467,8 @@ def test_package(tmp: Path) -> int:
     with zipfile.ZipFile(tmp / "real.zip") as z:
         # The real package carries its data too: the id list and the SPARQL query are read at runtime.
         if z.namelist() != ["harvest/__init__.py", "harvest/lambda_handler.py",
+                            "harvest/lists/eonet-fires.yaml", "harvest/lists/eonet-storms-floods.yaml",
+                            "harvest/lists/eonet-volcanoes-ice.yaml",
                             "harvest/lists/horizons-ids.yaml", "harvest/queries/observatories.rq",
                             "harvest/sources.json"]:
             return fail(f"real zip holds {z.namelist()}")

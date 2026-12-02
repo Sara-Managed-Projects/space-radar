@@ -637,6 +637,9 @@ class WholeRun(unittest.TestCase):
                 return gibs_answer(url)
             if url.startswith("https://nowcoast.noaa.gov/"):  # 0078 r14-data: the capabilities, then a picture
                 return lightning_answer(url)
+            if url.startswith("https://eonet.gsfc.nasa.gov/api/v3/categories/"):  # 2 Dec 2026: one request per category
+                body, text, ct = fixture("eonet")
+                return response(url, text=text, content_type=ct)
             base = url.split("?")[0]
             src = by_url.get(url) or next((v for k, v in by_url.items() if k.split("?")[0] == base), None)
             if src is None:
@@ -858,6 +861,222 @@ class FrozenContent(unittest.TestCase):
         from harvest.run import frozen_reason
         self.assertIsNone(frozen_reason(parsers.load("ll2_crew"), {"results": [{"name": "x", "last_flight": None}]}, self.crew_source(), late))
         self.assertIsNone(frozen_reason(parsers.load("ll2_crew"), {"results": [{"name": "x", "last_flight": "not a date"}]}, self.crew_source(), late))
+
+
+class ListParams(unittest.TestCase):
+    """Forge #112: from 17 Nov to 2 Dec 2026 harvest/lists/horizons-ids.yaml had lost its `params:` block, every
+    Horizons request carried no COMMAND, and every run was refused "parsed to zero items" for 15 days."""
+
+    ROW = dict(id="list-source", url="https://example.test/api", auth="none", refresh="24h",
+               freshness_max="168h", parser="horizons", outputs=["x.json"])
+
+    def test_a_list_row_without_params_is_refused_at_load(self):
+        for params in (None, {}, {"COMMAND": "'{id}'"}):
+            lst = {"ids": ["-170"]}
+            if params is not None:
+                lst["params"] = params
+            with self.subTest(params=params), self.assertRaises(registry.RegistryError):
+                registry._source_of(dict(self.ROW, list=lst), Path("sources.json"))
+
+    def test_a_full_list_row_loads(self):
+        lst = {"ids": ["-170"], "params": {"COMMAND": "'{id}'", "START_TIME": "'{start}'", "STOP_TIME": "'{stop}'"}}
+        self.assertEqual(registry._source_of(dict(self.ROW, list=lst), Path("sources.json")).list, lst)
+
+    def test_the_shipped_deep_space_list_asks_for_vectors_of_each_id(self):
+        src = registry.by_id(registry.load())["horizons-deep-space"]
+        p = src.list["params"]
+        self.assertEqual(p["COMMAND"], "'{id}'")
+        self.assertEqual(p["EPHEM_TYPE"], "VECTORS")
+        self.assertEqual(p["CENTER"], "'500@10'")
+        self.assertEqual(p["STEP_SIZE"], "'1 d'")
+
+
+class LoudRefusal(unittest.TestCase):
+    """Forge #112 / #97: a zero-item parse is refused (the old copy stays) and must reach the run summary as
+    numbers the stack's metric filters alarm on, not only as a string in `errors`."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.store = RecordingStore(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_zero_item_horizons_run_is_counted_as_refused(self):
+        from harvest.lambda_handler import summarise
+        lst = {"params": {"COMMAND": "'{id}'", "START_TIME": "'{start}'", "STOP_TIME": "'{stop}'"},
+               "ids": ["-170", "-144"], "pause_s": 0}
+        src = source(id="horizons-deep-space", parser="horizons", list=lst, refresh="24h", freshness_max="168h")
+        # What Horizons answers a request with no COMMAND: a help text, no $$SOE block.
+        empty = json.dumps({"signature": {"version": "1.2"}, "result": "API usage: COMMAND is required\n"})
+        f = Fetcher(lambda url, h, e, s: response(url, text=empty))
+        now = datetime(2026, 11, 18, tzinfo=timezone.utc)
+        doc = run(self.store, [src], now=now, fetcher=f, sleep=lambda s: None, log=lambda s: None)
+        self.assertEqual(doc["snapshots"]["horizons-deep-space"]["status"], "refused")
+        out = summarise(doc, [src], now)
+        self.assertEqual(out["refused"], ["horizons-deep-space"])
+        self.assertEqual(out["refused_count"], 1)
+        self.assertIn("zero items", out["errors"]["horizons-deep-space"])
+
+    def test_a_copy_older_than_freshness_max_is_stale(self):
+        from harvest.lambda_handler import summarise
+        src = source(id="horizons-deep-space", parser="horizons", refresh="24h", freshness_max="168h")
+        off = source(id="switched-off", parser="horizons", refresh="24h", freshness_max="1h", enabled=False)
+        doc = {"generated_at": "2026-12-02T05:38:04Z", "run": {"duration_ms": 1}, "snapshots": {
+            "horizons-deep-space": {"status": "ok", "fetched_at": "2026-11-17T01:38:04Z"},
+            "switched-off": {"status": "skipped", "fetched_at": "2026-10-01T00:00:00Z"}}}
+        out = summarise(doc, [src, off])
+        self.assertEqual(out["stale"], {"horizons-deep-space": "2026-11-17T01:38:04Z"})
+        self.assertEqual(out["stale_count"], 1)
+        doc["snapshots"]["horizons-deep-space"]["fetched_at"] = "2026-12-01T05:38:04Z"
+        self.assertEqual(summarise(doc, [src, off])["stale_count"], 0)
+
+
+class DailyReport(unittest.TestCase):
+    """Forge #97: once a day the harvester tells the ops topic what is fresh, what is not, and whether the three
+    services the browser reads directly answer."""
+
+    SOURCES = None
+
+    def setUp(self):
+        self.src = [source(id="horizons-deep-space", parser="horizons", refresh="24h", freshness_max="168h"),
+                    source(id="eonet-storms-floods", parser="eonet", refresh="1h", freshness_max="48h"),
+                    source(id="celestrak-stations", parser="celestrak_gp"),
+                    source(id="space-track-tip", parser="space_track_tip", enabled=False)]
+        self.doc = {"generated_at": "2026-12-02T07:38:04Z", "run": {"duration_ms": 1}, "snapshots": {
+            "horizons-deep-space": {"status": "ok", "fetched_at": "2026-11-17T01:38:04Z"},
+            "eonet-storms-floods": {"status": "error", "fetched_at": "2026-11-28T09:38:04Z", "last_error": "upstream answered HTTP 500"},
+            "celestrak-stations": {"status": "ok", "fetched_at": "2026-12-02T07:38:04Z"},
+            "space-track-tip": {"status": "skipped", "fetched_at": None}}}
+        self.now = datetime(2026, 12, 2, 7, 38, 4, tzinfo=timezone.utc)
+
+    def test_the_report_names_what_is_stale_and_what_failed(self):
+        from harvest import report
+        from harvest.lambda_handler import summarise
+        out = summarise(self.doc, self.src, self.now)
+        probed = [("NASA Trek (Moon tiles)", "ok"), ("CDS alasky (other-light skies)", "ok"), ("NASA GIBS (Earth imagery)", "HTTP 503")]
+        subject, text = report.daily(out, self.doc, self.src, self.now, probed)
+        self.assertEqual(subject, "Space Radar harvester 02 Dec: 2 stale, 1 with errors, 1 outside service(s) down")
+        self.assertIn("1 of 3 enabled sources fresh", text)
+        self.assertIn("horizons-deep-space: 2026-11-17T01:38:04Z, 15 days old (limit 168h)", text)
+        self.assertIn("eonet-storms-floods: upstream answered HTTP 500", text)
+        self.assertIn("NASA GIBS (Earth imagery): HTTP 503", text)
+        self.assertNotIn("space-track-tip", text, "a source switched off is counted, not listed")
+
+    def test_a_good_day_is_one_line_of_subject(self):
+        from harvest import report
+        from harvest.lambda_handler import summarise
+        for k in ("horizons-deep-space", "eonet-storms-floods"):
+            self.doc["snapshots"][k] = {"status": "ok", "fetched_at": "2026-12-02T07:00:00Z"}
+        out = summarise(self.doc, self.src, self.now)
+        subject, _ = report.daily(out, self.doc, self.src, self.now, [("x", "ok")])
+        self.assertEqual(subject, "Space Radar harvester 02 Dec: all 3 sources fresh")
+
+    def test_probes_never_raise_and_gibs_asks_for_yesterday(self):
+        from harvest import report
+        def fetcher(url):
+            if "trek" in url:
+                raise OSError("down")
+            return response(url, status=200 if "alasky" in url else 404)
+        got = dict(report.probe_all(self.now, fetcher))
+        self.assertEqual(got["NASA Trek (Moon tiles)"], "unreachable (OSError)")
+        self.assertEqual(got["CDS alasky (other-light skies)"], "ok")
+        self.assertEqual(got["NASA GIBS (Earth imagery)"], "HTTP 404")
+        self.assertIn("/2026-12-01/", report.probes(self.now)[2][1])
+
+    def test_only_the_report_hour_sends_and_a_failure_is_not_raised(self):
+        from harvest import report
+        from harvest.lambda_handler import send_report, summarise
+        self.assertTrue(report.due(self.now)); self.assertFalse(report.due(self.now.replace(hour=8)))
+        sent = []
+        class SNS:
+            def publish(self, **kw):
+                sent.append(kw); return {"MessageId": "m-1"}
+        out = summarise(self.doc, self.src, self.now)
+        mid = send_report(SNS(), "arn:aws:sns:eu-north-1:1:space-radar-ops-alarms", out, self.doc, self.src, self.now,
+                          fetcher=lambda u: response(u))
+        self.assertEqual(mid, "m-1")
+        self.assertEqual(sent[0]["TopicArn"], "arn:aws:sns:eu-north-1:1:space-radar-ops-alarms")
+        self.assertLessEqual(len(sent[0]["Subject"]), 100)
+        class Broken:
+            def publish(self, **kw):
+                raise RuntimeError("no permission")
+        self.assertIsNone(send_report(Broken(), "t", out, self.doc, self.src, self.now, fetcher=lambda u: response(u)))
+
+
+class EonetPerCategory(unittest.TestCase):
+    """2 Dec 2026: EONET's /events answered 500 for days; the rows now ask /categories/{id} once per category and merge.
+    A complete merge is the truth even when it is empty (no open storm today); one category failing keeps the old copy."""
+
+    LIST = {"url": "https://eonet.example/api/v3/categories/{id}", "params": {"status": "open", "days": "30"},
+            "pause_s": 0, "ids": ["severeStorms", "floods"]}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.store = RecordingStore(self.tmp.name)
+        self.src = source(id="eonet-storms-floods", url="https://eonet.example/api/v3/events?category=severeStorms,floods",
+                          parser="eonet", list=self.LIST, refresh="1h", freshness_max="12h")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    @staticmethod
+    def cat(n, prefix):
+        return json.dumps({"title": "c", "events": [{"id": f"EONET_{prefix}{i}", "title": "e", "geometry": [{"coordinates": [0, 0]}],
+                                                      "categories": [{"id": prefix}]} for i in range(n)]})
+
+    def go(self, answers, hour):
+        def reply(url, h, e, s):
+            for cid, (status, text) in answers.items():
+                if f"/categories/{cid}?" in url:
+                    return response(url, status=status, text=text)
+            raise AssertionError(url)
+        f = Fetcher(reply)
+        doc = run(self.store, [self.src], now=datetime(2026, 12, 2, hour, tzinfo=timezone.utc), fetcher=f,
+                  sleep=lambda s: None, log=lambda s: None)
+        return doc["snapshots"]["eonet-storms-floods"], f
+
+    def test_each_category_is_asked_once_and_merged(self):
+        entry, f = self.go({"severeStorms": (200, self.cat(3, "s")), "floods": (200, self.cat(2, "f"))}, 1)
+        self.assertEqual((entry["status"], entry["items"]), ("ok", 5))
+        self.assertEqual(len(f.calls), 2)
+        self.assertTrue(all("status=open" in c["url"] and "days=30" in c["url"] for c in f.calls))
+        body = json.loads((Path(self.tmp.name) / "eonet-storms-floods.json").read_text())["body"]
+        self.assertEqual(body["categories_answered"], ["severeStorms", "floods"])
+        self.assertEqual([e["id"] for e in body["events"]][:1], ["EONET_s0"])
+
+    def test_an_honest_zero_is_published_dated_not_refused(self):
+        self.go({"severeStorms": (200, self.cat(3, "s")), "floods": (200, self.cat(2, "f"))}, 1)
+        entry, _ = self.go({"severeStorms": (200, self.cat(0, "s")), "floods": (200, self.cat(0, "f"))}, 3)
+        self.assertEqual((entry["status"], entry["items"]), ("ok", 0))
+        self.assertTrue(entry["fetched_at"].startswith("2026-12-02T03"), "a fresh, dated empty copy")
+
+    def test_one_category_failing_keeps_the_previous_copy(self):
+        self.go({"severeStorms": (200, self.cat(3, "s")), "floods": (200, self.cat(2, "f"))}, 1)
+        entry, _ = self.go({"severeStorms": (200, self.cat(0, "s")), "floods": (500, "<html>down</html>")}, 3)
+        self.assertEqual((entry["status"], entry["items"]), ("error", 5))
+        self.assertIn("1 of 2 ids failed, nothing merged", entry["last_error"])
+        self.assertTrue(entry["fetched_at"].startswith("2026-12-02T01"))
+
+    def test_every_category_failing_is_an_error_too(self):
+        self.go({"severeStorms": (200, self.cat(1, "s")), "floods": (200, self.cat(1, "f"))}, 1)
+        entry, _ = self.go({"severeStorms": (500, "x"), "floods": (500, "x")}, 3)
+        self.assertEqual((entry["status"], entry["items"]), ("error", 2))
+
+    def test_a_single_url_eonet_body_keeps_the_never_worse_guard(self):
+        from harvest.parsers import eonet
+        self.assertFalse(eonet.complete({"events": []}))
+        self.assertTrue(eonet.complete(eonet.merge({"a": {"events": []}}, ["a"])))
+
+    def test_the_registry_wants_id_in_the_list_url_or_params(self):
+        row = dict(id="e", url="https://x.test/events", auth="none", refresh="1h", freshness_max="12h", parser="eonet",
+                   outputs=["e.json"])
+        with self.assertRaises(registry.RegistryError):
+            registry._source_of(dict(row, list={"ids": ["a"], "params": {"status": "open"}}), Path("s.json"))
+        ok = registry._source_of(dict(row, list={"ids": ["a"], "url": "https://x.test/categories/{id}", "params": {}}), Path("s.json"))
+        self.assertEqual(ok.list["ids"], ["a"])
+        for sid in ("eonet-fires", "eonet-volcanoes-ice", "eonet-storms-floods"):
+            self.assertIn("/categories/{id}", registry.by_id(registry.load())[sid].list["url"])
 
 
 class HorizonsClamp(unittest.TestCase):

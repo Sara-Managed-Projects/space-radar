@@ -504,6 +504,8 @@ export const COPY = {
     "unknownVersion": "Dieser Link stammt von einer neueren Karte. Es wird die Standardansicht gezeigt.",
     "unknownTrip": "Diese Reise gibt es auf dieser Karte nicht mehr. Es wird die Standardansicht gezeigt.",
     "unknownAt": "Dieses Objekt ist nicht auf dieser Karte. Es wird die Standardansicht gezeigt.",
+    "finding": "Das Objekt wird gesucht, während sein Katalog lädt …",
+    "notLoaded": "Sein Katalog lud nicht rechtzeitig. Link erneut öffnen.",
     "tOutOfRange": "Datum außerhalb von 1700 bis 2200. Gezeigt wird das nächste.",
     "unknownStage": "Diese Karte kann nicht auf diesen Ort zentrieren. Es wird die Standardansicht gezeigt."
   },
@@ -4119,6 +4121,7 @@ export const COPY = {
       "galaxy": "Milchstraße",
       "local-group": "Lokale Gruppe"
     },
+    "beyond": "Jenseits der Lokalen Gruppe",
     "notes": {
       "sun": "Beschleunigt: Die Sonne ist {distance} entfernt",
       "stellar": "Beschleunigt: Der nächste Stern ist {distance} entfernt",

@@ -2,8 +2,8 @@
 // 0076 W3-d; internal #881 and #883, the package's SR-PLAN-080, -115 and -118).
 //
 // Contract: wireRail(ctx) -> the rail's handle { root, refresh(), destroy() }, built once whoever calls
-// Pure, for tests/test_navigate.mjs: rungOf(stageId), railRungs(stageId), joinNote(from, to, shown),
-//   noteWords(key), backWords(entry), railShown({ stageId, steps, blocked })
+// Pure, for tests/test_navigate.mjs: rungOf(stageId), rungAt(stageId, distKm), railRungs(stageId, C, distKm),
+//   joinNote(from, to, shown), noteWords(key), backWords(entry), railShown({ stageId, steps, blocked })
 //
 // WHERE IT LIVES. Not a panel of its own (docs/ui-guide.md principle 2): the scale badge's place at the
 // top left of the scene area (§3.22), one line of glass, and the badge, on the Sun's stage, steps down
@@ -28,7 +28,7 @@ import { COPY, t } from '../copy/en.js';
 import '../copy/en.later.js';
 import { loadCss } from './latercss.js';
 import { icon } from './icons.js';
-import { CHAIN } from '../scene/handoff.js';
+import { CHAIN, JOINS } from '../scene/handoff.js';
 import { isLadderStage, isSystemStage } from '../scene/stage.js';
 import { LADDER_RUNGS } from '../data/ladder.js';
 import { wireTrail, goBack, trailState } from './camundo.js';
@@ -49,10 +49,38 @@ export function rungOf(stageId) {
   return 'sun';
 }
 
-/** The five rungs with this one marked: [{ id, word, here }]. Pure. */
-export function railRungs(stageId, C = COPY.r12Navigate) {
-  const here = rungOf(stageId);
-  return CHAIN.map((id) => ({ id, word: C.rungs[id] || id, here: id === here }));
+const LY_KM = 9460730472580.8;
+/**
+ * How far from the Sun the Local Group reaches, km: 5 million light-years. The Local Volume Database's local field, which
+ * data/a45/beyond.json reads its members from, takes galaxies within 1 200 kpc (3.9 million light-years) of the Group's
+ * centre; the farthest of them on this map (Sextans A, NGC 3109, Antlia) are 4.3 to 4.6 million light-years from the Sun.
+ * M82 at 11.5 million and the M81 group are past it, and so is every cluster of galaxies.
+ */
+export const LOCAL_GROUP_REACH_KM = 5e6 * LY_KM;
+
+/**
+ * The rung a place belongs to BY ITS DISTANCE FROM THE SUN, when the stage is a rung of the ladder: the stage alone
+ * is the scale the camera is drawn at, not where it is. M82 is met on the stellar rung (main.js select: a galaxy
+ * that small is drawn there), and the rail said "Nearby stars" 11.5 million light-years out; El Gordo's 10 billion
+ * said "Local Group". The joins of registry/stages.yaml decide (scene/handoff.js JOINS, each `out_km`: past it a
+ * place belongs to the next rung). Past the Local Group there is no rung: the last one, the Local Group's, is the
+ * stage everything farther is drawn on, and `beyond` says the place is past the Group itself. Anywhere else
+ * (a world's stage, a star system's) the stage decides, as before. Pure: { rung, beyond }.
+ */
+export function rungAt(stageId, distKm) {
+  if (!isLadderStage(stageId) || !(distKm > 0) || !Number.isFinite(distKm)) return { rung: rungOf(stageId), beyond: false };
+  let rung = CHAIN[0];
+  for (const j of JOINS) if (distKm > j.out_km) rung = j.to;
+  return { rung, beyond: rung === CHAIN[CHAIN.length - 1] && distKm > LOCAL_GROUP_REACH_KM };
+}
+
+/**
+ * The five rungs with this one marked: [{ id, word, here }]. `distKm`, on a rung of the ladder: how far from the Sun
+ * the place shown is (rungAt). Past the Local Group the last rung is marked and says so (`C.beyond`). Pure.
+ */
+export function railRungs(stageId, C = COPY.r12Navigate, distKm = NaN) {
+  const { rung, beyond } = rungAt(stageId, distKm);
+  return CHAIN.map((id) => ({ id, word: beyond && id === rung && C.beyond ? C.beyond : C.rungs[id] || id, here: id === rung }));
 }
 
 /** The ladder's distance for a join's far side, as registry/ladder.yaml writes it. */
@@ -182,15 +210,29 @@ export function wireRail(ctx, opts = {}) {
     if (html.classList.contains('sr-rail-on') === root.hidden) html.classList.toggle('sr-rail-on', !root.hidden);
   }
 
+  // How far from the Sun the place shown is, km, on a rung of the ladder (the Sun is the origin there, registry/stages.yaml
+  // `centre: sun`): the selection's, else the camera's own. NaN anywhere else: the stage decides (rungAt).
+  function placeKm() {
+    const st = ctx.stage;
+    if (!st || !isLadderStage(st.worldId) || !(st.unitKm > 0)) return NaN;
+    const sel = typeof ctx.selected === 'function' ? ctx.selected() : null;
+    const p = sel && typeof ctx.positionOfRecord === 'function' ? ctx.positionOfRecord(sel) : null;
+    const at = p && Number.isFinite(p.x) ? p : ctx.camera ? ctx.camera.position : null;
+    return at ? Math.hypot(at.x, at.y, at.z) * st.unitKm : NaN;
+  }
+
   function refresh() {
     const stageId = ctx.stage ? ctx.stage.worldId : null;
     const { size, top } = trailState();
     const on = styled && railShown({ stageId, steps: size, blocked: blocked() });
     if (root.hidden === on) root.hidden = !on;
-    const here = rungOf(stageId);
-    for (const [id, li] of items) {
-      if (id === here) li.setAttribute('aria-current', 'location');
+    for (const r of railRungs(stageId, C, placeKm())) {
+      const li = items.get(r.id);
+      if (!li) continue;
+      if (r.here) li.setAttribute('aria-current', 'location');
       else li.removeAttribute('aria-current');
+      const words = li.lastChild;
+      if (words && words.nodeType === 3 && words.nodeValue !== r.word) words.nodeValue = r.word;
     }
     back.hidden = size === 0;
     const words = backWords(top, C);
