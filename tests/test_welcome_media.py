@@ -59,4 +59,15 @@ for rc, want in ((0, True), (1, False)):
         s = Path(t2) / 'S/welcome'; s.mkdir(parents=True); (s / 'media.json').write_text('{}')
         r = subprocess.run(['bash', '-c', fn.replace('SITE=S', f'SITE={t2}/S') + block + '\necho REST'], capture_output=True, text=True, env={**os.environ, 'PATH': f"{t2}{os.pathsep}{os.environ['PATH']}"})
         ok(r.returncode == 0 and 'REST' in r.stdout and ('SYNC' in r.stdout) == want and (want or 'SKIPPED' in r.stdout + r.stderr), f'check exit {rc}: welcome/ is {"sent" if want else "skipped out loud"} and the rest goes on ({r.stderr[:80]})')
+# two pages, four cases: each is sent or skipped by its own list, and what one sends leaves the other's files alone
+for night_ok, sky_ok in ((1, 1), (1, 0), (0, 1), (0, 0)):
+    with tempfile.TemporaryDirectory() as t3:
+        p = Path(t3) / 'python3'; p.write_text(f'#!/bin/sh\ncase "$*" in *sky/media.json*) exit {1 - sky_ok};; esac\nexit {1 - night_ok}\n'); p.chmod(0o755)
+        s = Path(t3) / 'S/welcome/sky'; s.mkdir(parents=True); (s / 'media.json').write_text('{}'); (s.parent / 'media.json').write_text('{}')
+        r = subprocess.run(['bash', '-c', fn.replace('SITE=S', f'SITE={t3}/S') + block + '\necho REST'], capture_output=True, text=True, env={**os.environ, 'PATH': f"{t3}{os.pathsep}{os.environ['PATH']}"})
+        sent = [l for l in r.stdout.splitlines() if l.startswith('SYNC')]; sky = [l for l in sent if 's3://b/welcome/sky ' in l + ' ']; night = [l for l in sent if l not in sky]
+        ok(r.returncode == 0 and 'REST' in r.stdout and len(night) == 3 * night_ok and len(sky) == 3 * sky_ok, f'night {night_ok} sky {sky_ok}: {len(night)} and {len(sky)} uploads')
+        ok(all(l.split().index('sky/*') > l.split().index('--include') and 'S/welcome s3://b/welcome ' in l for l in night), 'one night leaves sky/ out, last of its filters, --delete included')
+        ok(all('S/welcome/sky s3://b/welcome/sky ' in l for l in sky), 'the second page sends its own folder alone')
+        ok(('welcome/ was NOT' in r.stderr) == (not night_ok) and ('welcome/sky/ was NOT' in r.stderr) == (not sky_ok), 'what is skipped is said')
 print('welcome media:', 'ok' if not bad else f'{bad} failure(s)'); sys.exit(1 if bad else 0)
