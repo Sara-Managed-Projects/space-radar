@@ -17,6 +17,7 @@ import { dirname, join, relative } from 'node:path';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { DEPLOY, deployText, skip } from './helpers/deploy_script.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
@@ -81,8 +82,8 @@ for (const name of have) bytes += readFileSync(join(BASIS, name)).length;
   check(!/basis|ktx2/i.test(readFileSync(join(SITE, 'index.html'), 'utf8')), 'index.html preloads none of it');
   const shell = execFileSync('python3', ['-c', 'import sys; sys.path.insert(0, "scripts"); import stamp_sw, pathlib; print("\\n".join(stamp_sw.shell_files(pathlib.Path("site"))))'], { cwd: ROOT, encoding: 'utf8' }).split('\n');
   check(shell.includes('vendor/three.module.min.js') && !shell.some((f) => f.startsWith('vendor/basis/')), 'the offline shell precaches three and not the transcoder');
-  const deploy = readFileSync(join(ROOT, 'scripts/deploy.sh'), 'utf8');
-  check(/--include "\*\.wasm"[\s\\]+--cache-control "\$LONG" --content-type "application\/wasm"/.test(deploy) && /--exclude "\*\.wasm"/.test(deploy), 'deploy.sh sends the .wasm as application/wasm, apart from the JavaScript');
+  const deploy = deployText();
+  (DEPLOY ? check : (_ok, what) => skip(what))(/--include "\*\.wasm"[\s\\]+--cache-control "\$LONG" --content-type "application\/wasm"/.test(deploy) && /--exclude "\*\.wasm"/.test(deploy), 'deploy.sh sends the .wasm as application/wasm, apart from the JavaScript');
   const credits = readFileSync(join(ROOT, 'CREDITS.md'), 'utf8');
   for (const word of ['Basis Universal transcoder', 'ktx-parse', 'zstddec', 'Apache License', 'Binomial LLC', 'Don McCurdy']) check(credits.includes(word), `CREDITS.md does not name ${word}`);
 }

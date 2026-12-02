@@ -10,6 +10,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DEPLOY, deployText, skip } from './helpers/deploy_script.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LAB = join(ROOT, 'site', 'lab');
@@ -198,10 +199,11 @@ for (const f of app) {
   const text = f.endsWith(join('site', 'index.html')) ? readFileSync(f, 'utf8').replace(FOOTER_LINK, '<a>') : readFileSync(f, 'utf8');
   if (/["'`(]\.{0,2}\/?lab\/(?:index\.html|[a-z0-9-]+\/)/.test(text)) bad(relative(ROOT, f), 'refers to the Lab: nothing in site/lab/ is loaded by the app');
 }
-const deploy = readFileSync(join(ROOT, 'scripts', 'deploy.sh'), 'utf8');
-if (!/KNOWN="[^"]*\blab\b/.test(deploy)) bad('scripts/deploy.sh', 'KNOWN does not list lab, so a deploy refuses site/lab/');
-if (!/"\$BUILT\/lab" "s3:\/\/\$BUCKET\/lab"[^\n]*\\?\n?[^\n]*--delete/.test(deploy)) bad('scripts/deploy.sh', 'does not sync the built lab (site/lab/ run through seo_lab.py, _template/ never built) to the bucket');
-if (!/"\/lab\/\*"/.test(deploy)) bad('scripts/deploy.sh', 'does not invalidate /lab/*');
+const deploy = deployText();
+if (!DEPLOY) skip('the deploy script lists, syncs and invalidates the Lab');
+else if (!/KNOWN="[^"]*\blab\b/.test(deploy)) bad('infra/site/deploy.sh', 'KNOWN does not list lab, so a deploy refuses site/lab/');
+if (DEPLOY && !/"\$BUILT\/lab" "s3:\/\/\$BUCKET\/lab"[^\n]*\\?\n?[^\n]*--delete/.test(deploy)) bad('infra/site/deploy.sh', 'does not sync the built lab (site/lab/ run through seo_lab.py, _template/ never built) to the bucket');
+if (DEPLOY && !/"\/lab\/\*"/.test(deploy)) bad('infra/site/deploy.sh', 'does not invalidate /lab/*');
 const seo = readFileSync(join(ROOT, 'scripts', 'build_seo.py'), 'utf8');
 if (!/def lab_pages\(/.test(seo) || !/\+ lab_pages\(\)/.test(seo)) bad('scripts/build_seo.py', 'does not put the Lab into the sitemap');
 const sw = readFileSync(join(ROOT, 'site', 'sw.js'), 'utf8');

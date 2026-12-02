@@ -217,7 +217,7 @@ on every language's page, and the page says so), and the rest of the page, which
 
 **A shortfall is a failure.** `python3 scripts/seo_i18n.py coverage --built DIR --require-full` exits 1 when a language publishes fewer
 pages than the English sitemap holds less the pages above; CI runs it on the build it makes and on a second build made the way
-`scripts/deploy.sh` makes it (`--snapshot-index`, here a committed copy of the saved copies' index,
+the deploy script (the internal repo's `infra/site/deploy.sh`) makes it (`--snapshot-index`, here a committed copy of the saved copies' index,
 `tests/fixtures/seo-snapshot-index.json`). Before 2026-11-15 `coverage` only printed numbers, and the deploy's variant of the ISS page said a
 sentence the catalog lacked, so that page was missing in every language while CI was green. `extract --also` is how a variant's sentences
 join the catalog: give it a build made without numpy (CI's, which draws no paper globes) and one made with `--snapshot-index`.
