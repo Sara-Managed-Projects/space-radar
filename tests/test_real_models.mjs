@@ -216,10 +216,15 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     const got = realModelFor({ id: `b5-${name}`, name, klass: 'satellite', layer: 'active', meta: { noradId: 99100, launchYear: year } });
     check(got && got.file === file && got.build === build && got.generic === true && got.made === 'dimensions' && got.axes === 'app', `${name} (launched ${year}) wears ${file} over the build ${build}, as the kind of thing: ${JSON.stringify(got)}`);
   }
-  // The V2 Mini keeps its build and wears NO file (public #999 stays open: its file was not clearly better).
-  for (const [name, year] of [['STARLINK-5001', 2023], ['STARLINK-33001', 2026], ['STARLINK-9999', undefined]]) {
+  // The V2 Mini wears its own file since 2026-12-02 (forge internal #129, public #999), over the same build and behind the same
+  // launch-year gate: from 2023, and when the year is unknown. The direct-to-cell craft wear it too.
+  for (const [name, year] of [['STARLINK-5001', 2023], ['STARLINK-33001', 2026], ['STARLINK-11290 [DTC]', 2024], ['STARLINK-9999', undefined]]) {
     const got = realModelFor({ id: `b5v2-${name}`, name, klass: 'satellite', layer: 'active', meta: { noradId: 99102, launchYear: year } });
-    check(got && got.build === 'starlink-v2' && !got.file && !got.made && !got.axes && got.generic === true, `${name} (launched ${year}) keeps the procedural V2 Mini: ${JSON.stringify(got)}`);
+    check(got && got.build === 'starlink-v2' && got.file === 'starlink-v2mini.glb' && got.made === 'dimensions' && got.axes === 'app' && got.generic === true, `${name} (launched ${year}) wears starlink-v2mini.glb over the procedural V2 Mini: ${JSON.stringify(got)}`);
+  }
+  for (const [name, klass] of [['STARLINK-30058 DEB', 'debris'], ['ONEWEB-0612', 'satellite'], ['KUIPER-00012', 'satellite']]) {
+    const got = realModelFor({ id: `b5v2n-${name}`, name, klass, layer: 'active', meta: { noradId: 99103, launchYear: 2025 } });
+    check(!got || got.file !== 'starlink-v2mini.glb', `${name} (klass ${klass}) does not wear starlink-v2mini.glb`);
   }
   for (const [name, klass, file] of [['STARLINK-1007 DEB', 'debris', 'starlink-v1.glb'], ['UMBRA-07 DEB', 'debris', 'umbra.glb'], ['ICEYE-X2 DEB', 'debris', 'iceye.glb'],
     ['CAPELLA-11 (ACADIA-1)', 'satellite', 'umbra.glb'],          // Capella's dish is offset-fed on a boom: not Umbra's plan

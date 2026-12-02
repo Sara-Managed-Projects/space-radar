@@ -9,9 +9,27 @@
 # more than 45 days old (forge #89).
 #
 # check_registry.py holds the shape: positive whole numbers, a date, a source line.
+#
+# `family_counts` (internal #110) is the same kind of block for the satellite families' pages (scripts/seo_families.py,
+# registry/satellite-families.yaml): how many of each family the saved catalogues hold, their median height and tilt,
+# and the launch day of the longest-serving working one, counted by the map's own rules (scripts/seo_family_counts.mjs).
+# Written by scripts/seo_counts.py --write --active ... --satcat ...; --check refuses it typed or over 45 days old.
 version: 1
 satellite_counts:
-  as_of: 2026-11-07
-  source: "CelesTrak's active catalogue and Starlink supplemental file as the harvester saved them, written by scripts/seo_counts.py from the harvester's index of 2026-11-07"
-  active_objects: 16872
-  starlink_objects: 11204
+  as_of: 2026-12-02
+  source: "CelesTrak's active catalogue and Starlink supplemental file as the harvester saved them, written by scripts/seo_counts.py from the harvester's index of 2026-12-02"
+  active_objects: 16925
+  starlink_objects: 11181
+family_counts:
+  as_of: 2026-12-01
+  source: "CelesTrak's active catalogue and SATCAT as the harvester saved them, counted by the map's own rules (scripts/seo_family_counts.mjs), written by scripts/seo_counts.py from the harvester's saved catalogues of 2026-12-01"
+  families:
+    oneweb: {satellites: 651, counted_by: constellation, height_km: 1202, inclination_deg: 87.9, oldest_working_launch: 2019-02-27}
+    kuiper: {satellites: 427, counted_by: constellation, height_km: 630, inclination_deg: 51.9, oldest_working_launch: 2025-04-28}
+    qianfan: {satellites: 275, counted_by: constellation, height_km: 1069, inclination_deg: 89, oldest_working_launch: 2024-08-06}
+    gps: {satellites: 40, counted_by: constellation, height_km: 20183, inclination_deg: 54.9, oldest_working_launch: 1997-07-23}
+    glonass: {satellites: 28, counted_by: constellation, height_km: 19130, inclination_deg: 64.9, oldest_working_launch: 2007-10-26}
+    galileo: {satellites: 32, counted_by: constellation, height_km: 23222, inclination_deg: 55.6, oldest_working_launch: 2011-10-21}
+    beidou: {satellites: 39, counted_by: constellation, height_km: 21529, inclination_deg: 54.2, oldest_working_launch: 2010-01-16}
+    iridium: {satellites: 80, counted_by: constellation, height_km: 778, inclination_deg: 86.4, oldest_working_launch: 2017-01-14}
+    globalstar: {satellites: 27, counted_by: operator, height_km: 1414, inclination_deg: 52, oldest_working_launch: 2007-05-29}

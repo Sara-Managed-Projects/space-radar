@@ -404,6 +404,12 @@ html.sr-phone .sr-overlaykey__top:not([hidden]) {
   color: var(--sr-text);
 }
 
+/* Too long for its line: the earliest rungs fold behind "…" and the marked one is never cut (ui/scalerail.js foldRungs).
+   Written to outrank the phone's "show the rung inside this one" rule below. */
+.sr-scalerail__more[hidden] { display: none; }
+.sr-scalerail .sr-scalerail__rungs > .sr-scalerail__rung[data-folded][data-folded] { display: none; }
+.sr-scalerail__rung[aria-current] { flex: none; }
+
 .sr-scalerail__note {
   margin: 0;
   padding: 0 0 var(--sp-2);

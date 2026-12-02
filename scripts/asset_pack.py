@@ -72,7 +72,7 @@ NAMES = {
     "hubble": "Hubble Space Telescope", "hubble-sts31": "Hubble at release (STS-31, 1990)", "shuttle-rms": "Space Shuttle robot arm",
     "msl-entry": "Curiosity's entry capsule", "msl-descent-stage": "Curiosity's descent stage", "nustar": "NuSTAR", "noaa21": "NOAA-21",
     "soyuz-ms": "Soyuz MS", "progress-ms": "Progress MS", "dragon-crew": "Crew Dragon", "dragon-cargo": "Cargo Dragon",
-    "lares2": "LARES 2", "westpac": "WESTPAC", "nisar": "NISAR", "ixpe": "IXPE", "pace": "PACE", "starlink-v1": "Starlink (first generation)",
+    "lares2": "LARES 2", "westpac": "WESTPAC", "nisar": "NISAR", "ixpe": "IXPE", "pace": "PACE", "starlink-v1": "Starlink (first generation)", "starlink-v2mini": "Starlink V2 Mini",
     "iceye": "ICEYE", "gps-iir": "GPS Block IIR", "gps-iif": "GPS Block IIF", "gps-iii": "GPS III", "galileo-foc": "Galileo FOC",
     "galileo-iov": "Galileo IOV", "qzs-1r": "QZS-1R", "qzs-3": "QZS-3", "qzs-7": "QZS-7", "irnss": "NavIC (IRNSS)", "saocom": "SAOCOM",
     "strix": "StriX", "terrasar-x": "TerraSAR-X", "xmm-newton": "XMM-Newton", "metop": "MetOp", "ers-1": "ERS-1", "cryosat-2": "CryoSat-2",

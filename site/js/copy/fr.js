@@ -507,6 +507,8 @@ export const COPY = {
     "unknownVersion": "Lien d’une carte plus récente : vue par défaut.",
     "unknownTrip": "Ce voyage n’existe plus ici : vue par défaut.",
     "unknownAt": "Cet objet n’est pas sur la carte : vue par défaut.",
+    "finding": "Recherche de l’objet, son catalogue se charge…",
+    "notLoaded": "Son catalogue n’a pas chargé à temps. Réessayez le lien.",
     "tOutOfRange": "Date hors de 1700 à 2200. Voici la plus proche.",
     "unknownStage": "Impossible de centrer la carte sur ce lieu : vue par défaut."
   },
@@ -4126,6 +4128,7 @@ export const COPY = {
       "galaxy": "Voie lactée",
       "local-group": "Groupe local"
     },
+    "beyond": "Au-delà du Groupe local",
     "notes": {
       "sun": "Accéléré : le Soleil est à {distance}",
       "stellar": "Accéléré : l’étoile la plus proche est à {distance}",

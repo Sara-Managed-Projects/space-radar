@@ -7,6 +7,7 @@
 //                                            the map draws its own rail cell; platform.js leaves a `host` slot to its page
 //           nameHint(record) -> string       the record's name for sr('visit', id, cls, name), '' for none
 //           EVENTS                           the analytics names this file can push (the platform contract's schema)
+//           errorReport(e, kind, origin, build) -> payload or null   what sr('error') carries (forge #132)
 //
 // WHAT IS SAID. The contract's names, with ids, classes, layer and tab names and on/off: `visit` and `select_object`
 // when a card opens (`sr:select`), `passport_stamp` with only its class when the passport keeps a new place (`sr:stamp`,
@@ -112,6 +113,30 @@ export function paintAccount(doc, detail) {
  * Is a selected record a place the passport may keep? It has an id, a class the map knows and a name of its own: a marker
  * with none of those earned stamps nobody could read. A catalogue object may be a bare number (the bulk kinds gather it).
  */
+// FIELD ERRORS (forge #132). window.onerror and unhandledrejection become sr('error', {kind, msg, file, line, col, build}):
+// the message, our own script's path (another host's script is 'other'), the line, and the build the service worker
+// answers. Never the page address, a query string, or anything about the device; platform.js samples and caps them and
+// sends them without a cookie. Like everything here it runs only where the platform does (spaceradar.ai, not an embed).
+export function errorReport(e, kind, origin, build) {
+  if (!e) return null;
+  let msg = '', file = '', line = 0, col = 0;
+  if (kind === 'rejection') {
+    const r = e.reason;
+    msg = r && (r.message || r.name) ? `${r.name || 'Error'}: ${r.message || ''}` : String(r);
+    const st = r && typeof r.stack === 'string' ? r.stack : '';
+    const m = /(https?:\/\/[^\s)]+?):(\d+):(\d+)/.exec(st);
+    if (m) { file = m[1]; line = +m[2]; col = +m[3]; }
+  } else {
+    msg = String(e.message || '');
+    file = String(e.filename || '');
+    line = e.lineno | 0; col = e.colno | 0;
+  }
+  msg = msg.slice(0, 400).trim();
+  if (!msg || msg === 'Script error.') return null; // a cross-origin script's error says nothing more
+  if (file) file = origin && file.startsWith(origin + '/') ? file.slice(origin.length).split(/[?#]/)[0] : 'other';
+  return { kind, msg, file, line, col, build: build || '' };
+}
+
 export function isPlace(rec) {
   if (!rec || typeof rec.id !== 'string' || !rec.id || rec.id.length > 80 || !rec.klass || rec.klass === 'unknown') return false;
   const name = typeof rec.name === 'string' ? rec.name.trim() : '';
@@ -124,6 +149,17 @@ export function trackMap(ctx, env = {}) {
   if (!win || !doc) return () => {};
   const offs = [];
   const on = (target, name, fn) => { target.addEventListener(name, fn); offs.push(() => target.removeEventListener(name, fn)); };
+
+  // Field errors: the build is the service worker's answer to main.js's `sr-version` question, when there is one.
+  let build = '';
+  const sw = win.navigator && win.navigator.serviceWorker;
+  if (sw && typeof sw.addEventListener === 'function') {
+    on(sw, 'message', (e) => { const d = e && e.data; if (d && d.type === 'sr-version' && typeof d.version === 'string') build = d.version.slice(0, 40); });
+    try { if (sw.controller) sw.controller.postMessage({ type: 'sr-version' }); } catch { /* no answer: no build */ }
+  }
+  const origin = win.location && win.location.origin;
+  on(win, 'error', (e) => { const p = errorReport(e, 'error', origin, build); if (p) sr('error', p); });
+  on(win, 'unhandledrejection', (e) => { const p = errorReport(e, 'rejection', origin, build); if (p) sr('error', p); });
 
   on(win, 'sr:select', (e) => {
     const r = e && e.detail;

@@ -384,6 +384,8 @@ export const COPY = {
     unknownVersion: "Enlace de un mapa más nuevo. Se muestra la vista inicial.",
     unknownTrip: "Ese viaje ya no está en el mapa. Se muestra la vista inicial.",
     unknownAt: "Ese objeto no está en el mapa; se muestra la vista inicial.",
+    finding: "Buscando ese objeto mientras carga su catálogo…",
+    notLoaded: "Su catálogo no cargó a tiempo. Prueba el enlace otra vez.",
     tOutOfRange: "Fecha fuera de 1700 a 2200. Se muestra la más cercana.",
     unknownStage: "No se puede centrar ahí. Se muestra la vista inicial."
   },
@@ -3910,6 +3912,7 @@ export const COPY = {
       galaxy: "Vía Láctea",
       "local-group": "Grupo Local"
     },
+    beyond: "Más allá del Grupo Local",
     notes: {
       sun: "Acelerado: el Sol está a {distance}",
       stellar: "Acelerado: la estrella más cercana está a {distance}",

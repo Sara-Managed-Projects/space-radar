@@ -1743,10 +1743,8 @@ export const REAL_MODELS = {
     //   WHAT THE FILE CHANGES: the wing STANDS ON THE CHASSIS, square to it, away from the Earth
     //   ("the chassis points directly nadir and the solar array is perpendicular to the chassis",
     //   AJ 166:59): the open L a Starlink flies in. The build laid it flat.
-    // THE V2 MINI KEEPS ITS BUILD (public #999 stays open). A file was made from the same filing's
-    // 4.1 x 2.7 m bus and two 4.1 x 12.8 m arrays, photographed in the app and NOT shipped: no page
-    // opened says how its two wings sit in flight, and drawn flat it was a grey plank that told a
-    // visitor less than the build's blue wings do. A file must be clearly better than the build.
+    // THE V2 MINI KEPT ITS BUILD until 2026-12-02 (public #999): the file of batch five, drawn flat, was a grey plank. Its own
+    // file now, below, with the wings standing as the first generation's does.
     // No logo and no lettering. `generic` stays: the 2023 launches are still a guess.
     // THE POOL, COUNTED (heroes.js POOL 8, POOL_MAX 16): at most sixteen craft are drawn as models at
     // once, the nearest first, and a file is fetched once and cloned (loadRealModel's cache), so a
@@ -1754,7 +1752,15 @@ export const REAL_MODELS = {
     // 83 000 at the very worst. The other forty-four stay glyphs.
     // In the live saved data on 2026-10-12: 11 129 records named STARLINK-n, of them 2 180 launched
     // to 2022 (the first generation, which wears the file), 1 792 in 2023, 7 157 from 2024.
-    // `made` and `axes` are on the first generation's answer only: the build has neither.
+    // A FILE FOR THE V2 MINI since 2026-12-02 (forge internal #129): starlink-v2mini.glb, built in code (tools/comms-builder/
+    // starlink_v2mini.py) from SpaceX's own Exhibit B to its FCC letter of 4 October 2022 (bus 4.1 x 2.7 m, two arrays 12.8 x 4.1 m,
+    // 800 kg) and laid out from SpaceX's renders, its photograph of the first stack, its deployment video and HEO Robotics' image
+    // (registry/models.yaml row `starlink-v2mini`): the black bus with its two mirror-film panels and spine, the Earth face's
+    // phased arrays, gateway and E-band dishes and laser terminals, two argon Hall thrusters, and the two wings of fifteen panels
+    // on V struts off the LONG edges. 10 340 triangles and one file for every V2 Mini on screen: the pool (heroes.js, at most
+    // sixteen models at once) clones ONE cached parse, so a train is never more than sixteen clones; the rest stay glyphs.
+    // The direct-to-cell craft (`[DTC]`, 636 on 2026-12-02) wear it too: their extra antenna is not drawn.
+    // `made` and `axes` are on the answers with a file; the build has neither.
     starlink: {
       colour: 'satellite',
       klass: ['satellite'],
@@ -1765,7 +1771,7 @@ export const REAL_MODELS = {
         const year = record && record.meta ? record.meta.launchYear : null;
         return Number.isFinite(year) && year <= 2022
           ? { build: 'starlink-v1', file: 'starlink-v1.glb', made: 'dimensions', axes: 'app', name: 'a first-generation Starlink' }
-          : { build: 'starlink-v2', name: 'a Starlink V2 Mini' };
+          : { build: 'starlink-v2', file: 'starlink-v2mini.glb', made: 'dimensions', axes: 'app', name: 'a Starlink V2 Mini' };
       },
     },
     flock: { build: 'cubesat', colour: 'satellite', name: 'a Dove, a 3U CubeSat', klass: ['satellite'], generic: true, resolve: cubeResolve }, // b200-m2-buses: resolve

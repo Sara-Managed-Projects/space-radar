@@ -93,7 +93,9 @@ export function createSceneNote(ctx) {
     clearTimeout(linkTimer);
     said = line ? String(line) : null;
     saidByLink = !!(said && opts && opts.link);
-    if (saidByLink) linkTimer = setTimeout(clearLink, LINK_NOTE_MS);
+    // `hold`: a line that stands while something is waited for (a link's record still loading, main.js openAt); whoever
+    // said it takes it down (clearLink) or replaces it.
+    if (saidByLink && !(opts && opts.hold)) linkTimer = setTimeout(clearLink, LINK_NOTE_MS);
     check();
   }
   /** Take a link's line down (the next link is being applied, or its time is up). Any other line stays. */

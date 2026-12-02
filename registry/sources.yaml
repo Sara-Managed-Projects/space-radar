@@ -454,6 +454,8 @@ sources:
     cadence: 1h
     freshness_max: 12h
     parser: eonet
+    # The harvester asks one category at a time (harvest/lists/eonet-fires.yaml, from 2 Dec 2026); `url` above is the browser's.
+    list: harvest/lists/eonet-fires.yaml
     outputs: [eonet-fires.json]
     attribution: "Fires, volcanoes and sea ice: NASA EONET"
     licence: "NASA content, generally not subject to copyright in the United States (read 2026-10-09)"
@@ -468,6 +470,8 @@ sources:
     cadence: 1h
     freshness_max: 12h
     parser: eonet
+    # The harvester asks one category at a time (harvest/lists/eonet-volcanoes-ice.yaml, from 2 Dec 2026); `url` above is the browser's.
+    list: harvest/lists/eonet-volcanoes-ice.yaml
     outputs: [eonet-volcanoes-ice.json]
     attribution: "Fires, volcanoes and sea ice: NASA EONET"
     licence: "NASA content, generally not subject to copyright in the United States (read 2026-10-09)"
@@ -487,6 +491,8 @@ sources:
     cadence: 1h
     freshness_max: 12h
     parser: eonet
+    # The harvester asks one category at a time (harvest/lists/eonet-storms-floods.yaml, from 2 Dec 2026); `url` above is the browser's.
+    list: harvest/lists/eonet-storms-floods.yaml
     outputs: [eonet-storms-floods.json]
     attribution: "Storms and floods: NASA EONET"
     licence: "NASA content, generally not subject to copyright in the United States (read 2026-10-09)"

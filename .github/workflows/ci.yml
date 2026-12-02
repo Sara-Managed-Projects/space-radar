@@ -1187,6 +1187,9 @@ jobs:
       # 320 and 390 px): each rule fails on a broken measurement, and the check cannot pass having looked at nothing.
       - name: "The phone menu check: each rule fails on a broken measurement, and the real run is clean"
         run: node tests/test_phone_menu_gate.mjs
+      # 2 Dec 2026: the half of the deep-sky link check that node holds (screens.yml `ui` opens the links in a browser).
+      - name: "The deep-sky link check: each rule fails on a broken measurement, and it cannot pass having opened nothing"
+        run: node tests/test_at_links_gate.mjs
       # Spec 0049 task 1 (public #285): 1 000 element sets through propagate/worker.js in a real worker
       # thread, every number compared with the in-thread path by Object.is; the pool's one question
       # in flight; the fallback when there is no Worker.

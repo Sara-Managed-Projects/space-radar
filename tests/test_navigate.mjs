@@ -238,6 +238,30 @@ for (const id of CHAIN) {
   const rows = rail.railRungs(id);
   check(rows.length === 5 && rows.filter((r) => r.here).length === 1 && rows.find((r) => r.here).id === id, `on ${id} exactly one rung is marked, and it is ${id}`);
 }
+// The rung is the place's own scale on the ladder, not the stage it is drawn on (live, 2 Dec 2026: at M82, met on the
+// stellar rung, the rail marked "Nearby stars"; at El Gordo, 10 billion light-years out, "Local Group").
+{
+  const LY = 9460730472580.8;
+  const here = (stage, ly) => rail.railRungs(stage, COPY.r12Navigate, ly * LY).find((r) => r.here);
+  const cases = [
+    ['stellar', 4.25, 'stellar', 'Proxima Centauri'], ['stellar', 2600, 'stellar', 'the Ring Nebula'],
+    ['stellar', 26000, 'galaxy', 'the galaxy\'s centre'], ['stellar', 160000, 'galaxy', 'the Large Magellanic Cloud'],
+    ['local-group', 2.5e6, 'local-group', 'Andromeda'], ['stellar', 4.4e6, 'local-group', 'NGC 3109, at the Group\'s edge'],
+    ['stellar', 11.5e6, 'local-group', 'M82'], ['local-group', 1.0e10, 'local-group', 'El Gordo'],
+  ];
+  for (const [stage, ly, rung, what] of cases) {
+    const h = here(stage, ly);
+    check(h && h.id === rung, `${what} (${ly} light-years, drawn on the ${stage} stage) marks ${rung}, not ${h && h.id}`);
+  }
+  for (const [stage, ly, beyond, what] of [['local-group', 2.5e6, false, 'Andromeda'], ['stellar', 4.4e6, false, 'NGC 3109'], ['stellar', 11.5e6, true, 'M82'], ['local-group', 1e10, true, 'El Gordo']]) {
+    const h = here(stage, ly);
+    check(h && (h.word === COPY.r12Navigate.beyond) === beyond, `${what}: the last rung ${beyond ? 'says it is past the Local Group' : 'is the Local Group'} ("${h && h.word}")`);
+  }
+  check(here('jupiter', 11.5e6).id === 'sun' && here('system-trappist-1', 40).id === 'stellar', 'off the ladder the stage decides, as before');
+  check(rail.railRungs('stellar').find((r) => r.here).id === 'stellar', 'with no distance the stage decides');
+  const src = readFileSync(join(JS, 'ui/scalerail.js'), 'utf8');
+  check(/railRungs\(stageId, C, placeKm\(\)\)/.test(src) && /ctx\.positionOfRecord\(sel\)/.test(src), 'the rail is marked by the selection\'s distance from the Sun, else the camera\'s');
+}
 check(!rail.railShown({ stageId: 'earth', steps: 0 }), 'at home with no path the rail has nothing to say and is not there');
 check(rail.railShown({ stageId: 'earth', steps: 1 }), 'at home with a path to walk back the rail is there, with Back');
 check(rail.railShown({ stageId: 'stellar', steps: 0 }) && rail.railShown({ stageId: 'jupiter', steps: 0 }), 'off the Earth the rail says where you are');
@@ -276,6 +300,17 @@ check(rail.backWords({ selected: null, stage: 'earth' }).label === 'Back to Eart
 
 // Keyboard: Back and the chain's parents are real buttons, in the order they read.
 const railSrc = readFileSync(join(JS, 'ui/scalerail.js'), 'utf8');
+// Live 2026-12-02: at 800 px at M82 the line read "… Milky Way › Past the Local G". The earliest rungs fold, never the marked one.
+{
+  const f = rail.foldRungs;
+  check(JSON.stringify(f([60, 80, 90, 160], 3, 400, 12)) === '[]', 'foldRungs: a line that fits folds nothing');
+  check(JSON.stringify(f([60, 80, 90, 160], 3, 300, 12)) === '[0,1]', 'foldRungs: the earliest rungs fold first, with room for the "…"');
+  check(JSON.stringify(f([60, 80, 90, 160], 3, 100, 12)) === '[0,1,2]', 'foldRungs: everything but the marked rung, when it is that narrow');
+  check(!f([60, 80, 90, 160], 1, 120, 12).includes(1), 'foldRungs: the marked rung is never folded, wherever it stands');
+  check(/fit\(\);/.test(railSrc) && /sr-scalerail__more/.test(railSrc), 'the rail folds after every refresh and shows "…" for what it folded');
+  const css = readFileSync(join(JS, '..', 'css', 'finishers.css'), 'utf8');
+  check(/\.sr-scalerail__rung\[aria-current\] \{ flex: none; \}/.test(css) && /\[data-folded\]\[data-folded\] \{ display: none; \}/.test(css), 'the marked rung never shrinks, a folded one is hidden even on a phone');
+}
 const cardSrc = readFileSync(join(JS, 'ui/cards.js'), 'utf8');
 check(/el\(doc, 'button', 'sr-scalerail__back'\)/.test(railSrc) && /back\.type = 'button'/.test(railSrc), 'Back is a <button>, reachable by Tab, pressed by Enter or Space');
 check(/el\('button', 'sr-card__crumb'/.test(cardSrc) && /aria-current', 'location'/.test(cardSrc), 'a parent in the chain is a <button>; the thing itself is marked aria-current');

@@ -3243,6 +3243,14 @@ html.sr-trip-mode .sr-scenenote { display: none; }
   white-space: nowrap;
 }
 
+/* `display: inline-block` above beats the user-agent's `[hidden] { display: none }`, and this page has no global
+   `[hidden]` rule: a slot ui/hud.js hid for a record with fewer readings kept showing the last record's (seen on the
+   live site, 2 Dec 2026: a launch on its pad tagged "10 700 000 to 12 300 000 light-years · reconstructed", M82's). */
+.sr-tag__readout[hidden],
+.sr-tag__behind[hidden] {
+  display: none;
+}
+
 .sr-tag__readout + .sr-tag__readout::before,
 .sr-tag__behind::before {
   content: '\00B7';
@@ -6833,11 +6841,16 @@ html.sr-phone .sr-trip__vol { width: 56px; }
    passport's row and view, and the stamp on a trip's end card.
    --------------------------------------------------------------------------------------------- */
 
-/* One true sentence (ui/sentence.js): one line under the wordmark, faded in when it is made. */
+/* One true sentence (ui/sentence.js): one line under the wordmark, faded in when it is made.
+   Its height is one number (--sr-sentence-h) so the head can hold the line's place before it comes: ui/today.js makes the
+   line a moment after the search box is placed, and the search box used to jump down by the line and the head's gap,
+   so a click aimed at the box opened the line's launch card (2 Dec 2026). */
+.sr-explore__head { --sr-sentence-h: 24px; }
 .sr-sentence {
   display: block;
   width: 100%;
-  min-height: 24px;
+  min-height: var(--sr-sentence-h, 24px);
+  height: var(--sr-sentence-h, 24px);
   margin: 0;
   padding: 0;
   font: inherit;
@@ -6864,6 +6877,7 @@ html.sr-phone .sr-trip__vol { width: 56px; }
 }
 
 html.sr-phone .sr-sentence {
+  height: auto;
   min-height: 44px;
   padding: 0 var(--sp-4);
 }
@@ -6874,7 +6888,13 @@ html.sr-phone .sr-passport {
 }
 
 @media (pointer: coarse) {
-  .sr-sentence { min-height: 44px; }
+  .sr-explore__head { --sr-sentence-h: 44px; }
+}
+
+/* Its place, held from the first paint on a desktop: until a shown line follows the wordmark row, the row keeps the line's
+   height and the head's gap under it, so nothing below moves when the line arrives (tests/probes/look/sentence-shift.js). */
+html:not(.sr-phone) .sr-explore__brand:not(:has(+ .sr-sentence:not([hidden]))) {
+  margin-bottom: calc(var(--sr-sentence-h) + var(--sp-3));
 }
 
 /* The wonder of the day: a dated card, the shelf's full width, over the shelf. */

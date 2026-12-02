@@ -389,6 +389,8 @@ export const COPY = {
     "unknownVersion": "这个链接来自更新版本的地图。现在显示默认视图。",
     "unknownTrip": "这张地图里已经没有那个旅程了。现在显示默认视图。",
     "unknownAt": "这张地图上没有那个天体，现在显示默认视图。",
+    "finding": "正在载入目录并寻找那个天体……",
+    "notLoaded": "目录没能及时载入。请再打开一次链接。",
     "tOutOfRange": "那个日期超出 1700 到 2200 年。现在显示最接近的日期。",
     "unknownStage": "这张地图无法对准那个地方。现在显示默认视图。"
   },
@@ -4120,6 +4122,7 @@ export const COPY = {
       "galaxy": "银河系",
       "local-group": "本星系群"
     },
+    "beyond": "本星系群之外",
     "notes": {
       "sun": "已加速：太阳在 {distance} 之外",
       "stellar": "已加速：最近的恒星在 {distance} 之外",

@@ -188,6 +188,40 @@ check(/\.sr-tag\s*\{[^}]*background: var\(--sr-glass-thin\)/.test(css) && /\.sr-
 check(/\.sr-reticle\.is-occluded\s*\{[^}]*opacity: 0\.5/.test(css) && /repeating-linear-gradient/.test(css), 'occluded: dashed, at half');
 check(/\.sr-tick\s*\{[^}]*width: 20px[^}]*opacity: 0\.6/.test(css), 'the tick is 20 px of ember at 60 %');
 
+// A part of the tag hud.js hides with `hidden` stays hidden: the map has no global `[hidden]` rule (css/tokens.css,
+// which has one, is not loaded on it), so a part with a display of its own needs its own. Seen live on 2 Dec 2026:
+// a launch on its pad, chosen after M82, was tagged "10 700 000 to 12 300 000 light-years · reconstructed".
+const hudCode = readFileSync(join(JS, 'ui/hud.js'), 'utf8');
+for (const cls of ['sr-tag__readout', 'sr-tag__behind']) {
+  const own = [...css.matchAll(new RegExp(`(^|[},])\\s*\\.${cls}\\s*\\{([^}]*)\\}`, 'g'))].some((m) => /display:\s*(?!none)/.test(m[2]));
+  const hiddenRule = new RegExp(`\\.${cls}\\[hidden\\][^{]*\\{[^}]*display:\\s*none`).test(css) || new RegExp(`\\.${cls}\\[hidden\\]\\s*,[^{]*\\{[^}]*display:\\s*none`).test(css);
+  check(!own || hiddenRule, `.${cls} has a display of its own, so .${cls}[hidden] must say display: none (a hidden reading showed the last record's)`);
+}
+check(/if \(!r\) \{[^\n]*textContent = ''/.test(hudCode), 'a reading slot the record has no reading for is emptied as well as hidden');
+
+// The off-screen chip's distance is from the camera to where the record TRULY is (live, 2 Dec 2026: at M82 the chip said
+// "El Gordo, 5 653 563 light-years away"; it is ten billion). It was the camera's distance from the DRAWN position, and a
+// drawn position may be moved: a planet's disc nearer than it is (scene/worlds.js), the Planets tab's squeeze.
+{
+  const { stage: st } = await import(join(JS, 'scene/stage.js'));
+  check(typeof st.toSceneTrue === 'function', 'scene/stage.js converts a position without the view\'s adjustment (toSceneTrue)');
+  if (typeof st.toSceneTrue === 'function') {
+    const before = st.viewAdjust;
+    st.setViewAdjust((v) => v.multiplyScalar(0.001)); // a squeeze as worlds.js and the orrery make
+    const km = { x: 2.28e8, y: 1.0e7, z: -3.0e6, frame: 'sun-inertial' };
+    const drawn = st.toScene(km, 'sun-inertial', 0);
+    const truly = st.toSceneTrue(km, 'sun-inertial', null, 0);
+    st.setViewAdjust(before);
+    const plain = st.toScene(km, 'sun-inertial', 0);
+    check(drawn && truly && plain && Math.abs(truly.x - plain.x) < 1e-6 * Math.abs(plain.x || 1) && Math.abs(truly.z - plain.z) < 1e-6 * Math.abs(plain.z || 1), 'toSceneTrue is toScene with no adjustment');
+    check(drawn && truly && Math.abs(drawn.length() - truly.length()) > 0.5 * truly.length(), 'and differs from the drawn position where the view moves it');
+  }
+  const step = hudCode.slice(hudCode.indexOf('if (!onScreen) {'), hudCode.indexOf("mode = 'chevron'"));
+  check(/ctx\.trueDistanceKm\(sel\)/.test(step) && /distanceWords\(Number\.isFinite\(trueKm\)/.test(step), 'the chip says the true distance from the camera (main.js ctx.trueDistanceKm), the drawn one only as a fallback');
+  const main = readFileSync(join(JS, 'main.js'), 'utf8');
+  check(/ctx\.trueDistanceKm = \(record\) =>[\s\S]{0,900}stage\.toSceneTrue\(p, p\.frame, null, tMs\)[\s\S]{0,120}distanceTo\(camera\.position\) \* stage\.unitKm/.test(main), 'main.js measures it from the camera to the record\'s true place, in km');
+}
+
 // --- 10. no DOM, no HUD, no throw ----------------------------------------------------------------------
 const none = createHud({});
 check(typeof none.frame === 'function' && none.namesSelection() === false, 'without a document createHud() is inert');

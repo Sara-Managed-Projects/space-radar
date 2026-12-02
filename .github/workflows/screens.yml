@@ -56,6 +56,7 @@ on:
       # The UI gate and the trips walk (internal #374 and #123): each runs when what it reads changes.
       - "scripts/check-ui.mjs"
       - "scripts/check-phone-menu.mjs"
+      - "scripts/check-at-links.mjs"
       - "tests/probes/ui_probe.js"
       - "tests/probes/ui_probe.known.json"
       - "scripts/check-trips.mjs"
@@ -277,7 +278,7 @@ jobs:
   # listed, with the issue, in tests/probes/ui_probe.known.json; an entry that matches nothing fails.
   ui:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45 # 30, and four fresh boots for the deep-sky links (scripts/check-at-links.mjs)
     steps:
       - uses: actions/checkout@v7
       - name: Serve site/
@@ -316,6 +317,21 @@ jobs:
             bash -c 'set -euo pipefail
               npm install --no-save --no-audit --no-fund playwright@1.49.1
               node scripts/check-phone-menu.mjs --base=http://127.0.0.1:8177 --out=.ci-screens/phone-menu.json'
+      # 2 Dec 2026: a fresh `/#at=dso-m82` showed the Earth and no card on the live site. Records of the layers that load after the
+      # first visit (the deep sky, the extra catalogues), each opened by a link in a page of its own: the card, `at=` kept, and the
+      # camera where "Fly to it" puts it; an id on no layer says so (tests/test_at_links_gate.mjs holds the rules).
+      - name: A link to a deep-sky object opens it in a fresh page, and arrives as Fly to it does
+        run: |
+          set -euo pipefail
+          mkdir -p .ci-screens
+          docker run --rm --network host \
+            -u "$(id -u):$(id -g)" -e HOME=/tmp \
+            -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \
+            -v "$PWD:/work" -w /work \
+            mcr.microsoft.com/playwright:v1.49.1-jammy \
+            bash -c 'set -euo pipefail
+              npm install --no-save --no-audit --no-fund playwright@1.49.1
+              node scripts/check-at-links.mjs --base=http://127.0.0.1:8177 --out=.ci-screens/at-links.json'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -324,6 +340,7 @@ jobs:
           path: |
             .ci-screens/ui.json
             .ci-screens/phone-menu.json
+            .ci-screens/at-links.json
           if-no-files-found: warn
 
   # THE TRIPS WALK (internal #123, spec 0044 task 3). Every stop of every trip, as a desktop and as a

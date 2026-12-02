@@ -514,7 +514,9 @@ export function createHud(ctx, host) {
     for (let i = 0; i < slots.length; i++) {
       const s = slots[i];
       const r = L.readouts[i];
-      if (!r) { if (!s.wrap.hidden) { s.wrap.hidden = true; measureTag = true; } continue; }
+      // A slot this record has no reading for is hidden AND emptied: hidden alone left the last record's words in it, and
+      // they showed wherever a rule gave the slot a display of its own (M82's distance on a launch's tag, 2 Dec 2026).
+      if (!r) { if (!s.wrap.hidden) { s.wrap.hidden = true; measureTag = true; } for (const n of [s.num, s.unit, s.suffix]) if (n.textContent) n.textContent = ''; continue; }
       if (s.wrap.hidden) { s.wrap.hidden = false; measureTag = true; }
       if (s.num.textContent !== r.num) {
         // Same digit count, same width: the digits are tabular, so only a new count re-measures.
@@ -582,7 +584,10 @@ export function createHud(ctx, host) {
       if (!shown.get(chevron)) measureChip = true;
       show(chevron, true);
       const at = chevronAt(_ndc, vw, vh, CHEVRON_INSET_PX, behind, area);
-      const words = distanceWords(dist * stage.unitKm);
+      // From the camera to where it truly is (main.js ctx.trueDistanceKm), not to where it is drawn: a planet's disc is
+      // drawn nearer than it is. The drawn distance only when the true one cannot be had.
+      const trueKm = typeof ctx.trueDistanceKm === 'function' ? ctx.trueDistanceKm(sel) : NaN;
+      const words = distanceWords(Number.isFinite(trueKm) && trueKm >= 0 ? trueKm : dist * stage.unitKm);
       if (chevDist.textContent !== words) { chevDist.textContent = words; measureChip = true; }
       const name = lines ? lines.name : '';
       if (chevName.textContent !== name) { chevName.textContent = name; measureChip = true; }

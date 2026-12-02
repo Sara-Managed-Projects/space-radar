@@ -1558,6 +1558,7 @@
  "bda23450e8": "Die Quellen: CelesTrak ({n1} Datenquellen), The Space Devs ({n2} Datenquellen), NASA JPL ({n3} Datenquellen), NASA Exoplanet Archive ({n4} Datenquelle), NASA Deep Space Network ({n5} Datenquelle), NOAA SWPC ({n6} Datenquellen), NASA EONET ({n7} Datenquellen), NASA DONKI ({n8} Datenquelle), NASA SDO ({n9} Datenquelle), NASA GIBS ({n10} Datenquelle), NOAA nowCOAST ({n11} Datenquelle), PacIOOS ({n12} Datenquelle), NOAA CoastWatch ({n13} Datenquellen), GDACS ({n14} Datenquelle), Wikidata ({n15} Datenquelle), GCAT ({n16} Datenquelle).",
  "bd3bd25dfd": "<1>gcat-launches</1><2/><3>Starts: GCAT (CC BY {n1}), J. McDowell, planet4589.org/space/gcat</3><4/><5>Quelle: GCAT</5>",
  "3c2eb0aab5": "CC BY {n1}: frei nutzbar mit Quellenangabe (McDowell, Jonathan C., {n2}. General Catalog of Artificial Space Objects, Release 1.8.9, https://planet4589.org/space/gcat)",
+ "1da29ee382": "<1>jpl-cad-decade</1><2/><3>Nahe Vorbeiflüge: NASA/JPL CNEOS</3><4/><5>Quelle: NASA JPL</5>",
  "d791801d7b": "Jeder Orbitalstart seit {n1}: das Archiv",
  "8ed075a06b": "Alle {n1} Orbitalstartversuche seit Sputnik {n2}, Jahr für Jahr: Rakete, Startplatz, Nutzlast und Ergebnis, nach GCAT. Spiel sie auf einem 3D-Globus ab.",
  "d005aeef90": "Archiv der Starts",
@@ -1627,7 +1628,6 @@
  "5cdd2d75fb": "Eine als geschätzt markierte Größe wird aus der Helligkeit berechnet, für einen Brocken so hell wie ein Steinasteroid oder so dunkel wie ein kohlenstoffreicher.",
  "69537ac3e3": "Woher die Zahlen kommen",
  "74b6f4fcb2": "Bahnen, Größen und Klassen stammen aus der Small-Body Database des NASA/JPL, die Vorbeiflüge aus den Annäherungsdaten von NASA/JPL CNEOS, gelesen am {d1}. Beide sind öffentlich. Die Karte liest jede Woche eine gespeicherte Kopie der Vorbeiflüge.",
- "1da29ee382": "<1>jpl-cad-decade</1><2/><3>Nahe Vorbeiflüge: NASA/JPL CNEOS</3><4/><5>Quelle: NASA JPL</5>",
  "0ade1cbebb": "Benenne die Sterne auf deinem Nachthimmelfoto",
  "38383c27a7": "Wähle ein Foto des Nachthimmels und sieh seine Sternbilder, hellen Sterne und Planeten benannt. Kostenlos im Browser; das Foto verlässt dein Gerät nie.",
  "d7188600fa": "Benenne die Sterne auf deinem Foto",
@@ -1776,5 +1776,8 @@
  "235fb5afa9": "<1>Der Himmel heute</1> wird ebenfalls berechnet: wie viel vom Mond beleuchtet ist und welche der fünf hellen Planeten mehr als {n1}° von der Sonne entfernt stehen, am Morgen- oder am Abendhimmel.",
  "c730b33f7b": "<1>Gemessen oder berechnet?</1> Das Ereignis ist ein gemessener, datierter Eintrag von der Seite seiner Mission. Sonne, Mond und Planeten werden aus ihren Bahnen berechnet (Astronomy Engine), hier und in deinem Browser; nichts wird von anderen geladen.",
  "cf2b45d6b5": "Mehr für heute Nacht",
- "7917aa7e60": "Der Satz oben wurde für den {d1} (UTC) berechnet. Er wird bei jedem Deploy neu gebaut; die Kacheln werden neu berechnet, wenn du die Seite öffnest."
+ "7917aa7e60": "Der Satz oben wurde für den {d1} (UTC) berechnet. Er wird bei jedem Deploy neu gebaut; die Kacheln werden neu berechnet, wenn du die Seite öffnest.",
+ "9c43a6f95c": "Starlink V2 Mini",
+ "d6864d31a7": "3D-Modell: von Space Radar gebaut nach den von SpaceX veröffentlichten Maßen; Aufbau abgelesen an Bildern von SpaceX und einer Aufnahme von HEO Robotics",
+ "07ea9f7942": "Die großen Satellitenfamilien"
 }
