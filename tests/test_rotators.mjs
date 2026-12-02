@@ -27,8 +27,6 @@ const PAPERS = [
   [97649, 'Altair', 2.008, 1.565, 8621, 6780, 50.65, 301.13, null],   // Bouchaud et al. 2019 (arXiv:1912.03138) Table 5, "This work"
   [49669, 'Regulus', 4.21, 3.22, 14520, 11010, 86.3, 258, 0.188],     // Che et al. 2011 (arXiv:1105.0740) Table 4, beta-free
   [86032, 'Rasalhague', 2.871, 2.390, 9300, 7460, 87.70, -53.88, 0.25], // Zhao et al. 2009 (arXiv:0906.2241) Table 4, standard
-  [105199, 'Alderamin', 2.740, 2.162, 8588, 6574, 55.70, -178.84, 0.216], // Zhao et al. 2009 (arXiv:0906.2241) Table 3, beta-free (adopted)
-  [746, 'Caph', 3.79, 3.06, 7208, 6167, 19.9, -7.09, 0.146],        // Che et al. 2011 (arXiv:1105.0740) Table 3, beta-free
 ];
 
 const rows = new Map(STARS_NOTABLE.map((r) => [r.hip, r]));

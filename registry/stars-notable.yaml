@@ -399,29 +399,6 @@ stars:
     physical_source: "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II/345/jmdc (read 2026-11-15)"
     physical_note: "JMMC Measured stellar Diameters Catalogue (VizieR II/345/jmdc, row HD222404, opened 2026-11-15): limb-darkened diameter 3.254 +/- 0.02 mas, 550..850nm, measured in 2018AJ....155...30B; parallax 70.91 +/- 0.4 mas (Hipparcos new reduction, VizieR I/311/hip2, HIP 116727, opened 2026-11-15); radius = half the diameter x the distance = 4.93 +/- 0.04 solar radii (the two relative errors added in quadrature; 4 diameter row(s) in the catalogue, the most precise taken)"
 
-  - hip: 105199
-    name: Alderamin
-    why: "The brightest star in Cepheus, due to be the North Star around 7500 AD. It spins so fast that it is flattened, wider at the equator than pole to pole."
-    source: "https://en.wikipedia.org/wiki/Alpha_Cephei (read 2026-12-02)"
-    radius_suns: 2.740
-    radius_err_suns: 0.044
-    physical_source: "https://arxiv.org/abs/0906.2241 (read 2026-12-02)"
-    physical_note: "Zhao et al. 2009, \"Imaging and Modeling Rapidly Rotating Stars: Alpha Cephei and Alpha Ophiuchi\" (ApJ 701, 209), Table 3, Non-standard (beta-free) model, which the table's footnote says \"is adopted as the final model\": Req 2.740 +/- 0.044 Rsun and Rpol 2.162 +/- 0.036 Rsun (the equatorial radius is the width; the standard beta = 0.25 column has Req 2.739 +/- 0.040, Rpol 2.199 +/- 0.035)"
-    rotator:
-      polar_radius_suns: 2.162
-      polar_radius_err_suns: 0.036
-      teff_pole_k: 8588
-      teff_pole_err_k: 300
-      teff_eq_k: 6574
-      teff_eq_err_k: 200
-      inclination_deg: 55.70
-      inclination_err_deg: 6.23
-      pole_pa_deg: -178.84
-      pole_pa_err_deg: 4.28
-      beta: 0.216
-      model: "Roche model with a modified von Zeipel law (free gravity-darkening exponent), fitted to CHARA/MIRC interferometry"
-      note: "Zhao et al. 2009, arXiv:0906.2241 (read 2026-12-02), Table 3, Non-standard (beta-free) model, the paper's adopted final model for alpha Cep: Inclination 55.70 +/- 6.23 deg, Position Angle -178.84 +/- 4.28 deg, Tpol 8588 +/- 300 K, Rpol 2.162 +/- 0.036 Rsun, Teq 6574 +/- 200 K, Req 2.740 +/- 0.044 Rsun, beta 0.216 +/- 0.021"
-
   # --- stars that change, and stars that are several ----------------------------------------------
   - hip: 10826
     name: Mira
@@ -601,29 +578,6 @@ stars:
       beta: 0.25
       model: "Roche model with the standard von Zeipel law (exponent 0.25 fixed), fitted to CHARA/MIRC interferometry"
       note: "Zhao et al. 2009, arXiv:0906.2241 (read 2026-11-15), Table 4, Standard (beta = 0.25) model: Inclination 87.70 +/- 0.43 deg, Position Angle -53.88 +/- 1.23 deg, Tpol 9300 +/- 150 K, Rpol 2.390 +/- 0.014 Rsun, Teq 7460 +/- 100 K, Req 2.871 +/- 0.020 Rsun"
-
-  - hip: 746
-    name: Caph
-    why: "One of the five stars of Cassiopeia's W. It turns at about 92% of the speed that would break it up, and its light pulses every 2.5 hours."
-    source: "https://en.wikipedia.org/wiki/Beta_Cassiopeiae (read 2026-12-02)"
-    radius_suns: 3.79
-    radius_err_suns: 0.10
-    physical_source: "https://arxiv.org/abs/1105.0740 (read 2026-12-02)"
-    physical_note: "Che et al. 2011, \"Colder and Hotter: Interferometric imaging of beta Cassiopeiae and alpha Leonis\" (ApJ 732, 68), Table 3, Modified von Zeipel model (beta-free), derived physical parameters: Req 3.79 (+0.10/-0.09) Rsun and Rpol 3.06 (+0.08/-0.07) Rsun (the equatorial radius is the width; the larger of each pair of errors is kept)"
-    rotator:
-      polar_radius_suns: 3.06
-      polar_radius_err_suns: 0.08
-      teff_pole_k: 7208
-      teff_pole_err_k: 42
-      teff_eq_k: 6167
-      teff_eq_err_k: 36
-      inclination_deg: 19.9
-      inclination_err_deg: 1.9
-      pole_pa_deg: -7.09
-      pole_pa_err_deg: 2.40
-      beta: 0.146
-      model: "Roche model with a modified von Zeipel law (free gravity-darkening exponent), fitted to CHARA/MIRC interferometry"
-      note: "Che et al. 2011, arXiv:1105.0740 (read 2026-12-02), Table 3, Modified von Zeipel model (beta-free), which the paper prefers over its Lucy model (beta = 0.08): Inclination 19.9 (+1.9/-1.9) deg, Position Angle -7.09 (+2.24/-2.40) deg, Tpol 7208 (+42/-24) K, Rpol 0.849 (+0.023/-0.020) mas, omega/omega_crit 0.920 (+0.024/-0.034), beta 0.146 (+0.013/-0.007), and the derived Teq 6167 (+36/-21) K, Req 3.79 (+0.10/-0.09) Rsun, Rpol 3.06 (+0.08/-0.07) Rsun (the larger of each pair of errors is kept)"
 
   - hip: 62956
     name: Alioth
