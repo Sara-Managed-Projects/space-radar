@@ -1,0 +1,23 @@
+name: desi-prep
+# One-off, never merged (forge internal #21): stream DESI DR1's four LSS clustering catalogues on a runner,
+# keep RA, Dec and z, and bake site/data/deep/desi.json and its tiles. The result is an artefact; nothing is committed.
+on:
+  push:
+    branches: [look/desi-prep]
+permissions:
+  contents: read
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet numpy
+      - run: python3 scripts/build_deep_desi.py --fetch --cache "$RUNNER_TEMP/desi"
+      - run: python3 scripts/build_deep_desi.py --bake --cache "$RUNNER_TEMP/desi" && python3 scripts/build_deep_desi.py --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desi-data
+          path: |
+            site/data/deep/desi.json
+            site/data/deep/desi-*.bin
