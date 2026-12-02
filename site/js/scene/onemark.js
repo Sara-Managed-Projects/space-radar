@@ -73,10 +73,13 @@ export function crowdFactor(share, floor) {
 // with their names on top. So, as the deep catalogue does (scene/deep/catalogue.js FAR_WIN, farFade), the layer fades
 // out with the camera's distance from the Sun, whole below SUN_FAR_WIN[id][0] million light-years and gone at [1], with
 // the same smooth ramp; while one of its objects is selected the whole layer stays, as the catalogue's does.
+// The hand-placed deep-sky marks (layer `deep-sky`: the Local Group, Hoag's Object, the Cartwheel, a few hundred million
+// light-years at most) step out on the same window: from the arrival they were a lilac clump on the fan's apex and two
+// names over it (the round-1 look of #731). DESI's own points are not a glyph layer (scene/deep/desi.js) and are untouched.
 // The layer is not hidden or switched off: it comes back as the camera comes in, and What to show still lists it on.
 
 /** Layers that step out with the camera's distance from the Sun: [whole to, gone at] million light-years. */
-export const SUN_FAR_WIN = { 'beyond-more': [800, 1600] };
+export const SUN_FAR_WIN = { 'beyond-more': [800, 1600], 'deep-sky': [800, 1600] };
 
 /**
  * How much of layer `id` is drawn with the camera `viewMly` million light-years from the Sun, 0..1 (1 for a layer with no

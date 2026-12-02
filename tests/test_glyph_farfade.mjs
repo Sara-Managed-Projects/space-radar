@@ -53,6 +53,7 @@ check(sel.far > 0.95, `the selection is never thinned: ${JSON.stringify(sel)}`);
     check(Math.abs(a - b) < 1e-9, `the same ramp as the catalogue's at ${f} of the way (${a.toFixed(3)} and ${b.toFixed(3)})`);
   }
   check(sunFarFade('beyond-more', 6000, true) === 1, 'held whole while one of its objects is selected');
+  check(String(SUN_FAR_WIN['deep-sky']) === String(win), 'the hand-placed deep-sky marks (the Local Group, Hoag\'s Object, the Cartwheel) step out on the same window');
   check(sunFarFade('exoplanets', 6000) === 1 && sunFarFade('quasars', 6000) === 1 && sunFarFade('beyond-more', NaN) === 1, 'no other layer has the rule; no distance, no fade');
 
   // The live layer on the Local Group's stage (a unit is a million light-years there): clusters 300 Mly to 3 billion out.
