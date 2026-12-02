@@ -266,6 +266,16 @@ def bake(cache: Path):
     cat = {k: tuple(np.concatenate([p[i] for p in v]) for i in range(3)) for k, v in data.items()}
     full = {k: len(v[0]) for k, v in cat.items()}
     zr = {k: [round(float(v[2].min()), 4), round(float(v[2].max()), 4)] for k, v in cat.items()}
+    import os
+    if os.environ.get("DESI_SWEEP"):
+        global FOOT_SHARE
+        keep = FOOT_SHARE
+        for sh in (0.1, 0.25, 0.4, 0.5, 0.6, 0.75):
+            FOOT_SHARE = sh
+            for kinds in (("bgs",), ("lrg",), ("bgs", "lrg")):
+                f = footprint([(cat[k][0], cat[k][1]) for k in kinds])
+                print(f"sweep share {sh} {'+'.join(kinds)}: {f['area']:.0f} sq deg, floors {f['floors']}", flush=True)
+        FOOT_SHARE = keep
     foot = footprint([(cat["bgs"][0], cat["bgs"][1]), (cat["lrg"][0], cat["lrg"][1])])
     rng = np.random.default_rng(SEED)
     picks = {}
