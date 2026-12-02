@@ -637,6 +637,9 @@ class WholeRun(unittest.TestCase):
                 return gibs_answer(url)
             if url.startswith("https://nowcoast.noaa.gov/"):  # 0078 r14-data: the capabilities, then a picture
                 return lightning_answer(url)
+            if url.startswith("https://eonet.gsfc.nasa.gov/api/v3/categories/"):  # 2 Dec 2026: one request per category
+                body, text, ct = fixture("eonet")
+                return response(url, text=text, content_type=ct)
             base = url.split("?")[0]
             src = by_url.get(url) or next((v for k, v in by_url.items() if k.split("?")[0] == base), None)
             if src is None:
