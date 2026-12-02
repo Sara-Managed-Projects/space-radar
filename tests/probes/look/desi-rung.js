@@ -151,6 +151,15 @@ try {
     await arrived();
     await until(() => { const d = desiStats(); return d && (d.loaded || d.failed); }, 90000);
     out.arrival = { stage: sr.stage.worldId, distanceGly: Math.round(rig.state.distance * sr.stage.unitKm / LY_KM / 1e7) / 100, fromSunGly: fromSunGly() };
+    // Round 4b: no catalogue clump at the apex, and at most a few names (ui/labels.js FAR_LABEL_CAP), none of them a star.
+    await sleep(1500);
+    const layerStats = (id) => { const s = sr.deep && sr.deep.stats ? sr.deep.stats() : null; return s ? (s.layers || []).find((l) => l.id === id) || null : null; };
+    const cat = layerStats('catalogue');
+    const names = [...document.querySelectorAll('#labels > *')].filter((n) => !n.hidden).map((n) => ({ text: n.textContent.trim(), klass: n.dataset.klass || '', layer: n.dataset.layer || '' }));
+    out.arrival.catalogue = cat ? { culled: cat.culled, far: cat.far } : null;
+    out.arrival.names = names;
+    if (cat && cat.culled !== 'far') out.problems.push(`the arrival: the deep catalogue is drawn (${cat.culled}, far ${cat.far})`);
+    if (names.length > 4 || names.some((n) => n.klass === 'star' || n.layer === 'stars')) out.problems.push(`the arrival names ${names.length}: ${names.map((n) => n.text).join(', ')}`);
     await snap('a-arrival', `the arrival: the far place "The cosmic web" (${out.arrivalBy}), the camera ${out.arrival.distanceGly} billion light-years from its look-at point, outside the northern wedge`, 3000);
     sr.camera.up.copy(up0); // the views after it are round 3's cameras, with round 3's up
   }
