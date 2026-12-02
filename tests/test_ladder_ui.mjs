@@ -53,7 +53,7 @@ for (const rung of LADDER_RUNGS) {
     check(km > prev, `the cosmic web is farther than the rung before it (${km} km)`);
     check(rung.distance === `out to ${Math.round(comovingLy(man.samples.lrg.z[1]) / 1e9)} billion light-years`, `its distance is DESI's farthest galaxies drawn (${rung.distance})`);
     const p = webPose(16 / 9, 45);
-    check(p.distanceKm > 2.5e9 * 9460730472580.8 && p.distanceKm < 5.5e9 * 9460730472580.8, 'a wide screen arrives 2.5 to 5.5 billion light-years from the survey');
+    check(p.distanceKm > 2.5e9 * 9460730472580.8 && p.distanceKm < 7.5e9 * 9460730472580.8, 'a wide screen arrives 2.5 to 7.5 billion light-years from the survey (both caps framed, issue #731)');
     prev = km;
     continue;
   }
