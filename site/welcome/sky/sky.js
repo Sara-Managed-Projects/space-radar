@@ -31,7 +31,7 @@ function legs(sec, reduced) {
   const words = () => { const p = share(); if (cue) cue.classList.toggle('gone', p > 0.004); document.body.classList.toggle('infilm', sec.getBoundingClientRect().bottom > innerHeight * 0.98); };
   const tick = () => { raf = 0; at += (want - at) * 0.12; if (Math.abs(want - at) < 0.0002) at = want; paint(); if (at !== want) raf = requestAnimationFrame(tick); };
   const LEAD = 0.04, moved = () => { words(); const p = share(); if (p <= 0.0005 && opening) return; opening = 0; want = LEAD + p * (1 - LEAD); if (!raf) raf = requestAnimationFrame(tick); };
-  const get = (k, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${dir}/${LEGS[k].id}/${small ? 's' : 'l'}${String(i).padStart(3, '0')}.webp`; return im.decode().then(() => { pics[k][i] = im; }).catch(() => {}); };
+  const get = (k, i) => { if (!window.__why && !keys.some((y) => y[0] === k && y[1] === i) && !(k === 0 && i < 9)) window.__why = { k, i, all, stack: new Error().stack, at: performance.now(), scrollY }; const im = new Image(); im.decoding = 'async'; im.src = `${dir}/${LEGS[k].id}/${small ? 's' : 'l'}${String(i).padStart(3, '0')}.webp`; return im.decode().then(() => { pics[k][i] = im; }).catch(() => {}); };
   // first one picture of every leg (a few kB each), so no leg is ever black for want of a frame; then the legs in order
   const keys = LEGS.map((l, k) => [k, l.n >> 1]), queue = keys.slice(1).concat(LEGS.flatMap((l, k) => loadOrder(l.n).filter((i) => !small || i % 2 === 0 || i === l.n - 1).map((i) => [k, i]))); let busy = 0;
   let all = false; const isKey = (q) => keys.some((y) => y[0] === q[0] && y[1] === q[1]);
