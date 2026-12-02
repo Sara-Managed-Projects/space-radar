@@ -24,6 +24,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent / "helpers"))
+from deploy_script import DEPLOY, deploy_text, skip  # noqa: E402  (the deploy script is in the internal repo, forge #345)
 sys.path.insert(0, str(ROOT / "scripts"))
 import models_catalog as mc  # noqa: E402
 
@@ -173,10 +175,11 @@ check("prefers-reduced-motion" in js and "localStorage" not in js and "serviceWo
 check('name="robots" content="noindex"' in page, "the viewer page is noindex (the models site is what search reads)")
 
 # --- the deploy and the docs -------------------------------------------------------------------------------------
-deploy = (ROOT / "scripts" / "deploy.sh").read_text(encoding="utf-8")
-check(re.search(r'KNOWN="[^"]*\bmodel\b', deploy) is not None and '"$SITE/model"' in deploy and '"/model/*"' in deploy,
+deploy = deploy_text()
+dcheck = check if DEPLOY else (lambda _c, msg: skip(msg))
+dcheck(re.search(r'KNOWN="[^"]*\bmodel\b', deploy) is not None and '"$SITE/model"' in deploy and '"/model/*"' in deploy,
       "deploy.sh syncs site/model/ and invalidates /model/*")
-check("models_catalog.py\" --out" in deploy and "data/models-catalog.json" in deploy and "head-bucket" in deploy,
+dcheck("models_catalog.py\" --out" in deploy and "data/models-catalog.json" in deploy and "head-bucket" in deploy,
       "deploy.sh sends the catalog to the models bucket's data/ when the bucket is there")
 emb = (ROOT / "docs" / "EMBEDDING.md").read_text(encoding="utf-8")
 check("/model/?id=" in emb and "models.spaceradar.ai" in emb, "docs/EMBEDDING.md documents the one-model viewer")

@@ -63,7 +63,6 @@ docs/ADD_A_SIMULATOR.md|tests/test_lab.mjs
 scripts/check_registry.py|scripts/check_registry.py tests/test_refusals.py
 scripts/check_copy.py|scripts/check_copy.py tests/test_refusals.py
 scripts/stamp_sw.py|tests/test_sw_routes.mjs tests/test_manifest.mjs
-scripts/deploy.sh|tests/test_manifest.mjs tests/test_harvester_scripts.py
 scripts/build_seo.py|tests/test_seo.py tests/test_refusals.py
 scripts/check_seo.py|tests/test_seo.py tests/test_refusals.py
 harvest/|tests/test_harvest.py tests/test_harvester_scripts.py scripts/check_registry.py

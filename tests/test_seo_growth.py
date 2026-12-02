@@ -33,6 +33,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent / "helpers"))
+from deploy_script import DEPLOY, deploy_text, skip  # noqa: E402  (the deploy script is in the internal repo, forge #345)
 sys.path.insert(0, str(ROOT / "scripts"))
 failures: list[str] = []
 
@@ -237,28 +239,31 @@ finally:
     urllib.request.urlopen = real_open
 
 # --- 4: deploy.sh ------------------------------------------------------------------------------------------
-bindir = tmp / "bin"
-bindir.mkdir()
-log = tmp / "aws.log"
-fake = bindir / "aws"
-fake.write_text(f'#!/bin/sh\necho "$*" >> "{log}"\nexit 0\n')
-fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
-base_env = dict(os.environ, PATH=f"{bindir}{os.pathsep}{os.environ.get('PATH', '')}")
-base_env.pop("INDEXNOW", None)
-off = run("bash", "scripts/deploy.sh", "--bucket", "example-bucket", "--app-only", "--dry-run", env=base_env)
-calls_text = log.read_text() if log.is_file() else ""
-ok(off.returncode == 0, f"deploy.sh --dry-run runs ({off.stderr.strip()[:200]})")
-ok(re.search(rf"would upload {indexnow.KEY}\.txt \(text/plain", off.stdout) is not None, "the IndexNow key file is uploaded as text/plain")
-ok("IndexNow" not in off.stdout and "indexnow" not in off.stdout.lower(), "without INDEXNOW=1 the ping is not even mentioned")
-ok("s3://example-bucket/embed" in calls_text and calls_text.count("s3://example-bucket/embed") == 2, "the embed page and its generator are synced")
-on = run("bash", "scripts/deploy.sh", "--bucket", "example-bucket", "--app-only", "--dry-run", env=dict(base_env, INDEXNOW="1"))
-ok(on.returncode == 0 and "would ping IndexNow" in on.stdout, "with INDEXNOW=1 a dry run says it would ping, and sends nothing")
-ok(on.stdout.rindex("would ping IndexNow") > on.stdout.rindex("would upload sw.js"), "the ping comes after the last upload")
-sh = (ROOT / "scripts" / "deploy.sh").read_text(encoding="utf-8")
-ping_lines = [l for l in sh.splitlines() if "indexnow.py" in l and ("ping" in l or "fetch" in l)]
-joined = sh[sh.index('INDEXNOW=1 ./scripts/deploy.sh'):]
-ok(all("||" in sh.splitlines()[sh.splitlines().index(l) + 1] or "||" in l for l in ping_lines) and len(ping_lines) == 2, "both IndexNow calls in deploy.sh end in `|| echo`: they cannot fail the deploy")
-ok(re.search(r'if \[ "\$WHAT" != "assets" \] && \[ "\$\{INDEXNOW:-\}" = "1" \]', sh) is not None, "the ping is guarded by INDEXNOW=1")
+if DEPLOY is None:
+    skip('4: the deploy uploads the key file and the embed page; the IndexNow ping cannot fail it')
+else:
+    bindir = tmp / "bin"
+    bindir.mkdir()
+    log = tmp / "aws.log"
+    fake = bindir / "aws"
+    fake.write_text(f'#!/bin/sh\necho "$*" >> "{log}"\nexit 0\n')
+    fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+    base_env = dict(os.environ, PATH=f"{bindir}{os.pathsep}{os.environ.get('PATH', '')}")
+    base_env.pop("INDEXNOW", None)
+    off = run("bash", str(DEPLOY), "--bucket", "example-bucket", "--app-only", "--dry-run", env=base_env)
+    calls_text = log.read_text() if log.is_file() else ""
+    ok(off.returncode == 0, f"deploy.sh --dry-run runs ({off.stderr.strip()[:200]})")
+    ok(re.search(rf"would upload {indexnow.KEY}\.txt \(text/plain", off.stdout) is not None, "the IndexNow key file is uploaded as text/plain")
+    ok("IndexNow" not in off.stdout and "indexnow" not in off.stdout.lower(), "without INDEXNOW=1 the ping is not even mentioned")
+    ok("s3://example-bucket/embed" in calls_text and calls_text.count("s3://example-bucket/embed") == 2, "the embed page and its generator are synced")
+    on = run("bash", str(DEPLOY), "--bucket", "example-bucket", "--app-only", "--dry-run", env=dict(base_env, INDEXNOW="1"))
+    ok(on.returncode == 0 and "would ping IndexNow" in on.stdout, "with INDEXNOW=1 a dry run says it would ping, and sends nothing")
+    ok(on.stdout.rindex("would ping IndexNow") > on.stdout.rindex("would upload sw.js"), "the ping comes after the last upload")
+    sh = deploy_text()
+    ping_lines = [l for l in sh.splitlines() if "indexnow.py" in l and ("ping" in l or "fetch" in l)]
+    joined = sh[sh.index('INDEXNOW=1 ./scripts/deploy.sh'):]
+    ok(all("||" in sh.splitlines()[sh.splitlines().index(l) + 1] or "||" in l for l in ping_lines) and len(ping_lines) == 2, "both IndexNow calls in deploy.sh end in `|| echo`: they cannot fail the deploy")
+    ok(re.search(r'if \[ "\$WHAT" != "assets" \] && \[ "\$\{INDEXNOW:-\}" = "1" \]', sh) is not None, "the ping is guarded by INDEXNOW=1")
 
 shutil.rmtree(tmp, ignore_errors=True)
 print(f"\n{len(failures)} failure(s)" if failures else "\nall SEO growth checks pass")
