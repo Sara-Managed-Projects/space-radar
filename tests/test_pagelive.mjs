@@ -4,7 +4,7 @@
 // without a browser is held here: the station's position from the saved elements (against what an
 // orbit of 51.6 degrees and 420 km must give), the words for where it is, the saved-count readers,
 // the planets and the dated events from a place (against the same maths scripts/seo_facts.mjs runs
-// at build time), and the two promises the page makes about itself: it asks for no location until a
+// at build time), the /today/ page's parts (each with a source line and a link into the map), and the two promises the page makes about itself: it asks for no location until a
 // button is pressed, and it asks no outside host for anything.
 //   node tests/test_pagelive.mjs
 import { readFileSync } from 'node:fs';
@@ -118,6 +118,24 @@ const w1 = L.launchRowWords(sl[1], 'UTC');
 check(/10 Nov/.test(w1) && !/\d\d:\d\d/.test(w1) && /date not confirmed/.test(w1), `a launch known to the day says no time (${w1})`);
 const w2 = L.launchRowWords(sl[2], 'UTC');
 check(/December 2026/.test(w2) && !/\d\d:\d\d/.test(w2) && !/from/.test(w2), `a launch known to the month says only the month (${w2})`);
+
+// --- today in space (/today/, forge #546): the day card's parts, each with a source line and a way into the map
+const Dc = await import(join(ROOT, 'site/js/ui/daycard.js'));
+for (const iso of ['2026-12-02T12:00:00Z', '2026-07-16T13:00:00Z', '2027-03-20T08:00:00Z']) {
+  const ms = Date.parse(iso);
+  const missions = Dc.missionsFromMonth(JSON.parse(readFileSync(join(ROOT, `site/data/thisday/${iso.slice(5, 7)}.json`), 'utf8')));
+  const view = L.todayView(Dc.dayParts(ms, missions));
+  check(view.map((v) => v.id).join(',') === 'this-day,earth,sky', `${iso}: the page's three parts (${view.map((v) => v.id)})`);
+  for (const v of view) {
+    check(typeof v.source === 'string' && v.source.length > 3, `${iso} ${v.id}: every part has a source line (${v.source})`);
+    check(v.href.startsWith('../#') && v.href !== '../#', `${iso} ${v.id}: every part deep-links into the map (${v.href})`);
+    check(v.title && v.kicker, `${iso} ${v.id}: a kicker and a title`);
+  }
+  const ev = view.find((v) => v.id === 'this-day');
+  check(ev && ev.href === `../#event=${encodeURIComponent(Dc.thisDay(ms, missions).id)}` && /^https:\/\//.test(ev.sourceUrl), `${iso}: the event's link is its own #event= and its source names the mission's page`);
+}
+check(L.todayHref({ act: 'earth' }) === '../#go=earth' && L.todayHref({ act: 'tonight' }) === '../#trip=planets-tonight' && L.todayHref(null) === '../', 'the Earth opens the Earth, the sky the trip that ends at Tonight');
+check(L.todayView(null).length === 0, 'no parts, no cards');
 
 // --- what the page promises about itself
 const src = readFileSync(join(ROOT, 'site/js/pages/live.js'), 'utf8');
