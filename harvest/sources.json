@@ -459,7 +459,18 @@
       "parser": "eonet",
       "outputs": [
         "eonet-fires.json"
-      ]
+      ],
+      "list": {
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/categories/{id}",
+        "params": {
+          "status": "open",
+          "days": "30"
+        },
+        "pause_s": 0.5,
+        "ids": [
+          "wildfires"
+        ]
+      }
     },
     {
       "id": "eonet-volcanoes-ice",
@@ -470,7 +481,18 @@
       "parser": "eonet",
       "outputs": [
         "eonet-volcanoes-ice.json"
-      ]
+      ],
+      "list": {
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/categories/{id}",
+        "params": {
+          "status": "open"
+        },
+        "pause_s": 0.5,
+        "ids": [
+          "volcanoes",
+          "seaLakeIce"
+        ]
+      }
     },
     {
       "id": "eonet-storms-floods",
@@ -481,7 +503,19 @@
       "parser": "eonet",
       "outputs": [
         "eonet-storms-floods.json"
-      ]
+      ],
+      "list": {
+        "url": "https://eonet.gsfc.nasa.gov/api/v3/categories/{id}",
+        "params": {
+          "status": "open",
+          "days": "30"
+        },
+        "pause_s": 0.5,
+        "ids": [
+          "severeStorms",
+          "floods"
+        ]
+      }
     },
     {
       "id": "swpc-solar-regions",

@@ -1001,6 +1001,81 @@ class DailyReport(unittest.TestCase):
         self.assertIsNone(send_report(Broken(), "t", out, self.doc, self.src, self.now, fetcher=lambda u: response(u)))
 
 
+class EonetPerCategory(unittest.TestCase):
+    """2 Dec 2026: EONET's /events answered 500 for days; the rows now ask /categories/{id} once per category and merge.
+    A complete merge is the truth even when it is empty (no open storm today); one category failing keeps the old copy."""
+
+    LIST = {"url": "https://eonet.example/api/v3/categories/{id}", "params": {"status": "open", "days": "30"},
+            "pause_s": 0, "ids": ["severeStorms", "floods"]}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.store = RecordingStore(self.tmp.name)
+        self.src = source(id="eonet-storms-floods", url="https://eonet.example/api/v3/events?category=severeStorms,floods",
+                          parser="eonet", list=self.LIST, refresh="1h", freshness_max="12h")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    @staticmethod
+    def cat(n, prefix):
+        return json.dumps({"title": "c", "events": [{"id": f"EONET_{prefix}{i}", "title": "e", "geometry": [{"coordinates": [0, 0]}],
+                                                      "categories": [{"id": prefix}]} for i in range(n)]})
+
+    def go(self, answers, hour):
+        def reply(url, h, e, s):
+            for cid, (status, text) in answers.items():
+                if f"/categories/{cid}?" in url:
+                    return response(url, status=status, text=text)
+            raise AssertionError(url)
+        f = Fetcher(reply)
+        doc = run(self.store, [self.src], now=datetime(2026, 12, 2, hour, tzinfo=timezone.utc), fetcher=f,
+                  sleep=lambda s: None, log=lambda s: None)
+        return doc["snapshots"]["eonet-storms-floods"], f
+
+    def test_each_category_is_asked_once_and_merged(self):
+        entry, f = self.go({"severeStorms": (200, self.cat(3, "s")), "floods": (200, self.cat(2, "f"))}, 1)
+        self.assertEqual((entry["status"], entry["items"]), ("ok", 5))
+        self.assertEqual(len(f.calls), 2)
+        self.assertTrue(all("status=open" in c["url"] and "days=30" in c["url"] for c in f.calls))
+        body = json.loads((Path(self.tmp.name) / "eonet-storms-floods.json").read_text())["body"]
+        self.assertEqual(body["categories_answered"], ["severeStorms", "floods"])
+        self.assertEqual([e["id"] for e in body["events"]][:1], ["EONET_s0"])
+
+    def test_an_honest_zero_is_published_dated_not_refused(self):
+        self.go({"severeStorms": (200, self.cat(3, "s")), "floods": (200, self.cat(2, "f"))}, 1)
+        entry, _ = self.go({"severeStorms": (200, self.cat(0, "s")), "floods": (200, self.cat(0, "f"))}, 3)
+        self.assertEqual((entry["status"], entry["items"]), ("ok", 0))
+        self.assertTrue(entry["fetched_at"].startswith("2026-12-02T03"), "a fresh, dated empty copy")
+
+    def test_one_category_failing_keeps_the_previous_copy(self):
+        self.go({"severeStorms": (200, self.cat(3, "s")), "floods": (200, self.cat(2, "f"))}, 1)
+        entry, _ = self.go({"severeStorms": (200, self.cat(0, "s")), "floods": (500, "<html>down</html>")}, 3)
+        self.assertEqual((entry["status"], entry["items"]), ("error", 5))
+        self.assertIn("1 of 2 ids failed, nothing merged", entry["last_error"])
+        self.assertTrue(entry["fetched_at"].startswith("2026-12-02T01"))
+
+    def test_every_category_failing_is_an_error_too(self):
+        self.go({"severeStorms": (200, self.cat(1, "s")), "floods": (200, self.cat(1, "f"))}, 1)
+        entry, _ = self.go({"severeStorms": (500, "x"), "floods": (500, "x")}, 3)
+        self.assertEqual((entry["status"], entry["items"]), ("error", 2))
+
+    def test_a_single_url_eonet_body_keeps_the_never_worse_guard(self):
+        from harvest.parsers import eonet
+        self.assertFalse(eonet.complete({"events": []}))
+        self.assertTrue(eonet.complete(eonet.merge({"a": {"events": []}}, ["a"])))
+
+    def test_the_registry_wants_id_in_the_list_url_or_params(self):
+        row = dict(id="e", url="https://x.test/events", auth="none", refresh="1h", freshness_max="12h", parser="eonet",
+                   outputs=["e.json"])
+        with self.assertRaises(registry.RegistryError):
+            registry._source_of(dict(row, list={"ids": ["a"], "params": {"status": "open"}}), Path("s.json"))
+        ok = registry._source_of(dict(row, list={"ids": ["a"], "url": "https://x.test/categories/{id}", "params": {}}), Path("s.json"))
+        self.assertEqual(ok.list["ids"], ["a"])
+        for sid in ("eonet-fires", "eonet-volcanoes-ice", "eonet-storms-floods"):
+            self.assertIn("/categories/{id}", registry.by_id(registry.load())[sid].list["url"])
+
+
 class HorizonsClamp(unittest.TestCase):
     """MEASURED 2026-09-08: MRO's predicted file ended 28 Sep and a 30-day window lost the object."""
 

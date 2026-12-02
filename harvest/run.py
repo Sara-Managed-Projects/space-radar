@@ -18,6 +18,7 @@ good copy with an honest age. Degrade, never dark; recover unattended on the nex
 from __future__ import annotations
 
 import json
+from urllib.parse import quote
 import re
 import os
 import time
@@ -162,7 +163,7 @@ def run_source(store, source: Source, prev: snap.Entry, *, now: datetime, dry_ru
         if callable(getattr(parser, "fetch", None)):
             fetched = Fetched(content_type="application/json", **parser.fetch(source, prev, now=now, fetcher=fetcher))
         elif source.list:
-            fetched = _fetch_list(source, now=now, fetcher=fetcher, sleep=sleep)
+            fetched = _fetch_list(source, now=now, fetcher=fetcher, sleep=sleep, parser=parser)
         elif source.query:
             fetched = _fetch_query(source, prev, fetcher=fetcher)
         else:
@@ -192,7 +193,14 @@ def run_source(store, source: Source, prev: snap.Entry, *, now: datetime, dry_ru
     except Exception as e:  # a parser that raises is a refusal with a reason, never a crash
         return done(_carry(prev, status="error", error=f"parser {source.parser}: {type(e).__name__}: {e}"))
 
-    ok, reason = snap.accept(items, prev.items if prev.holds_snapshot() else None)
+    # A body its parser vouches for as complete (every part answered: parser.complete(body)) is the truth even when it
+    # is empty or much smaller than the last copy: zero open storms is a quiet day, not a fault. Everything else keeps
+    # the never-worse guard.
+    complete = getattr(parser, "complete", None)
+    if callable(complete) and complete(body):
+        ok, reason = True, None
+    else:
+        ok, reason = snap.accept(items, prev.items if prev.holds_snapshot() else None)
     if not ok:
         return done(_carry(prev, status="refused", error=reason))
 
@@ -348,7 +356,7 @@ def _horizons_text(r) -> str:
     return text
 
 
-def _fetch_list(source: Source, *, now: datetime, fetcher, sleep) -> Fetched:
+def _fetch_list(source: Source, *, now: datetime, fetcher, sleep, parser=None) -> Fetched:
     """One request per id; sequential, with a pause. Never conditional: the body is ours."""
     spec = source.list
     params_t = spec.get("params") or {}
@@ -363,6 +371,11 @@ def _fetch_list(source: Source, *, now: datetime, fetcher, sleep) -> Fetched:
     failures: list[str] = []
     clamps: list[str] = []
     total = 0
+    # A parser with merge(parts, ids) (EONET, one request per category: forge #97 follow-up, 2 Dec 2026) gets every
+    # answer decoded and makes ONE body of them. All or nothing: one failed id fails the fetch, so a category that did
+    # not answer can never look like a category with nothing in it, and the previous copy stays.
+    merge = getattr(parser, "merge", None) if parser is not None else None
+    parts: dict[str, object] = {}
     for i, row in enumerate(spec["ids"]):
         sid = str(row["id"] if isinstance(row, dict) else row)
         # A row may carry its own `window:` (before/after) and `step:` (Horizons' STEP_SIZE, quoted): a craft that
@@ -376,7 +389,9 @@ def _fetch_list(source: Source, *, now: datetime, fetcher, sleep) -> Fetched:
         # because that is the one parameter such a row changes; the rest stay the list's.
         if isinstance(row, dict) and row.get("center"):
             params["CENTER"] = str(row["center"])
-        url = _fetch.with_params(source.url, params)
+        # A list may name its own `url:` (EONET: the row's url is the browser's fallback address, the list asks
+        # /api/v3/categories/{id}); `{id}` may sit in its path. Horizons keeps the row's url and the id in the query.
+        url = _fetch.with_params(str(spec.get("url") or source.url).replace("{id}", quote(sid, safe="")), params)
         if i:
             sleep(pause)
         try:
@@ -387,6 +402,12 @@ def _fetch_list(source: Source, *, now: datetime, fetcher, sleep) -> Fetched:
         total += len(r.body)
         if r.status != 200:
             failures.append(f"{sid}: HTTP {r.status}")
+            continue
+        if merge:
+            try:
+                parts[sid] = json.loads(r.text)
+            except ValueError:
+                failures.append(f"{sid}: not JSON")
             continue
         text = _horizons_text(r)
         limit = horizons_limit(text)
@@ -406,6 +427,12 @@ def _fetch_list(source: Source, *, now: datetime, fetcher, sleep) -> Fetched:
                 failures.append(f"{sid}: {e}")
                 continue
         body[sid] = text
+    if merge:
+        if failures:
+            raise _fetch.FetchError(f"{len(failures)} of {len(spec['ids'])} ids failed, nothing merged: " + "; ".join(failures))
+        ids = [str(row["id"] if isinstance(row, dict) else row) for row in spec["ids"]]
+        return Fetched(status=200, text="", content_type="application/json", bytes=total, etag=None,
+                       body=merge(parts, ids), partial=None)
     if not body and failures:
         raise _fetch.FetchError("every id failed: " + "; ".join(failures))
     notes = []

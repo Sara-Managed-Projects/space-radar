@@ -122,7 +122,8 @@ def _source_of(row: dict, where: Path) -> Source:
         # with no COMMAND, and every run was refused "parsed to zero items" (forge #112). Refuse that at load.
         params = lst.get("params")
         text = " ".join(str(v) for v in params.values()) if isinstance(params, dict) else ""
-        lacking = [k for k in ("{id}", "{start}", "{stop}") if k not in text]
+        need = ("{id}", "{start}", "{stop}") if row.get("parser") == "horizons" else ("{id}",)
+        lacking = [k for k in need if k not in text and not (k == "{id}" and "{id}" in str(lst.get("url") or row.get("url", "")))]
         if lacking:
             raise RegistryError(f"{where}[{sid}]: `list.params` must carry {', '.join(lacking)} "
                                 f"(one request per id over the window)")
