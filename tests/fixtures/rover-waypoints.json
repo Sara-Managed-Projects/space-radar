@@ -4,12 +4,12 @@
   "gale": {
    "rover": "Curiosity",
    "url": "https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_waypoints_current.json",
-   "read": "2026-11-16",
-   "sol": 5073,
-   "lat": -4.82602331,
-   "lon": 137.388886,
-   "dist_total_m": 38638.02,
-   "as_of": "2026-11-13"
+   "read": "2026-12-02",
+   "sol": 5089,
+   "lat": -4.8267492,
+   "lon": 137.3886184,
+   "dist_total_m": 38690.08,
+   "as_of": "2026-11-29"
   },
   "jezero": {
    "rover": "Perseverance",

@@ -509,11 +509,11 @@ export const SITES = [
     "display": "Curiosity, Gale crater",
     "class": "surface",
     "world": "mars",
-    "lat": -4.82602331,
-    "lon": 137.388886,
+    "lat": -4.8267492,
+    "lon": 137.3886184,
     "shape": "rover",
-    "as_of_sol": 5073,
-    "as_of": "2026-11-13",
+    "as_of_sol": 5089,
+    "as_of": "2026-11-29",
     "doing": "Driving up a mountain of layered rock since 2012."
   },
   {

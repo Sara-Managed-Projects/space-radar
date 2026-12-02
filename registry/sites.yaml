@@ -158,7 +158,7 @@ references:
            last point it repeats. The row's lat and lon are that point's coordinates, digit for digit."
   msl-rover-waypoints-current:
     url: "https://mars.nasa.gov/mmgis-maps/MSL/Layers/json/MSL_waypoints_current.json"
-    read: 2026-11-16
+    read: 2026-12-02
     says: "NASA/JPL-Caltech, the current-position layer of the Mars Science Laboratory mission map ('Where is
            Curiosity?'): one point, the rover's latest position, with its `sol`, `lon`, `lat` and `dist_total_m`. The
            frame is the one of the row `bradbury-landing`: the first point of the mission's waypoints layer
@@ -625,7 +625,7 @@ sites:
   # waypoint file for the helicopter, flight 72 on 18 January 2024, at Airfield Chi. NASA named
   # the place Valinor Hills. 7.4 km west of the rover's landing site on this map.
   - {id: ingenuity, display: "Ingenuity, Valinor Hills", class: surface, world: mars, lat: 18.4973, lon: 77.3225, landed: 2024-01-18, shape: lander, source: m20-heli-waypoints, aliases: ["Mars Helicopter", "Airfield Chi"], doing: "The first aircraft to fly on another world: 72 flights from 2021 to 2024. It stands where the last one ended."}
-  - {id: gale, display: "Curiosity, Gale crater", class: surface, world: mars, lat: -4.82602331, lon: 137.388886, landed: 2012-08-06, shape: rover, source: msl-rover-waypoints-current, as_of_sol: 5073, as_of: 2026-11-13, dist_total_m: 38638.02, doing: "Driving up a mountain of layered rock since 2012."}
+  - {id: gale, display: "Curiosity, Gale crater", class: surface, world: mars, lat: -4.8267492, lon: 137.3886184, landed: 2012-08-06, shape: rover, source: msl-rover-waypoints-current, as_of_sol: 5089, as_of: 2026-11-29, dist_total_m: 38690.08, doing: "Driving up a mountain of layered rock since 2012."}
   - {id: bradbury-landing, display: "Bradbury Landing, Gale crater", class: feature, world: mars, lat: -4.5895, lon: 137.4417, source: pds-msl, aliases: ["Curiosity landing site"], doing: "Where Curiosity landed on 6 August 2012. The rover has driven on, and has a marker of its own."}
   - {id: elysium, display: "InSight, Elysium Planitia", class: surface, world: mars, lat: 4.5024, lon: 135.6234, landed: 2018-11-26, shape: lander, source: golombek-2020, doing: "Listened to marsquakes until its solar panels were covered in dust in 2022."}
   # Uncited: Wikipedia gives 25.066 N, 109.925 E, a thousandth of a degree from this row, citing
