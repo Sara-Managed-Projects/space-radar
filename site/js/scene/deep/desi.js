@@ -176,6 +176,7 @@ uniform float uRef;
 uniform vec2 uGrow;
 uniform float uMinPx;
 uniform vec3 uCam;
+uniform vec2 uNear;
 varying float vA;
 varying float vRed;
 void main() {
@@ -187,8 +188,8 @@ void main() {
   float drawn = max( px, uMinPx );
   gl_PointSize = drawn * uPixelRatio;
   // The survey is densest near us (flux-limited): points within NEAR_MLY of the Sun are drawn dimmer, down to a quarter, so the
-  // near core does not add up to a white blob. A display choice, said in registry/visual-classes.yaml COSMIC_WEB.
-  float near = mix( ${SHAPE.nearFloor.toFixed(2)}, 1.0, smoothstep( 0.0, ${SHAPE.nearMly.toFixed(1)}, length( position ) ) );
+  // near core does not add up to a white blob (uNear: SHAPE.nearFloor, SHAPE.nearMly). A display choice, said in registry/visual-classes.yaml COSMIC_WEB.
+  float near = mix( uNear.x, 1.0, smoothstep( 0.0, uNear.y, length( position ) ) );
   vA = uLight * near * ( px * px ) / ( drawn * drawn );
   vRed = aRed;
 }
@@ -226,7 +227,7 @@ export function createLayer(THREE, env = {}) {
   const state = { started: false, loaded: false, failed: null, loading: false, calls: 0, on: false, fade: 0, placedFor: null, points: 0, tiles: 0, want: 0, bytes: 0, fileBytes: 0, footprint: false, line: false, sunAt: null };
   const uniforms = {
     uPixelRatio: { value: 1 }, uLight: { value: SHAPE.light }, uSize: { value: SHAPE.size }, uRef: { value: SHAPE.refMly },
-    uGrow: { value: new THREE.Vector2(...SHAPE.grow) }, uMinPx: { value: SHAPE.minPx }, uCam: { value: new THREE.Vector3() },
+    uGrow: { value: new THREE.Vector2(...SHAPE.grow) }, uMinPx: { value: SHAPE.minPx }, uCam: { value: new THREE.Vector3() }, uNear: { value: new THREE.Vector2(SHAPE.nearFloor, SHAPE.nearMly) },
     uBright: { value: new THREE.Vector3(...SHAPE.bright) }, uRed: { value: new THREE.Vector3(...SHAPE.red) },
   };
   const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, transparent: false, depthTest: false, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending });
@@ -362,6 +363,7 @@ export function createLayer(THREE, env = {}) {
       uniforms.uLight.value = SHAPE.light * crowd * state.fade * gain;
       uniforms.uSize.value = SHAPE.size; uniforms.uRef.value = SHAPE.refMly; uniforms.uMinPx.value = SHAPE.minPx;
       uniforms.uGrow.value.set(SHAPE.grow[0], SHAPE.grow[1]);
+      uniforms.uNear.value.set(SHAPE.nearFloor, SHAPE.nearMly);
       uniforms.uCam.value.copy(info.camera.position).applyMatrix4(_inv.copy(group.matrix).invert());
       edgeMat.opacity = SHAPE.edgeLight * state.fade;
       state.calls = 2;

@@ -105,9 +105,10 @@ try {
     const D = await import(new URL('js/scene/deep/desi.js', location.href).href);
     const base = JSON.parse(JSON.stringify(D.SHAPE));
     const variants = [
-      ['s20-l10', { size: 2.0, light: 1.0 }], ['s35-l08', { size: 3.5, light: 0.8 }], ['s26-l20', { size: 2.6, light: 2.0 }],
-      ['s26-l05', { size: 2.6, light: 0.5 }], ['flat', { grow: [1, 1] }], ['ref800', { refMly: 800 }], ['floor25', { floor: 0.25, light: 1.5 }],
-      ['s45-l06', { size: 4.5, light: 0.6, minPx: 2 }],
+      ['flat-l20-n50', { grow: [1, 1], light: 2.0, nearFloor: 0.5 }], ['flat-l30-s20', { grow: [1, 1], light: 3.0, size: 2.0, nearFloor: 0.5 }],
+      ['g816-l20-n40', { grow: [0.8, 1.6], light: 2.0, nearFloor: 0.4 }], ['s40-l12-n50', { size: 4.0, light: 1.2, grow: [0.8, 1.5], nearFloor: 0.5, floor: 0.06 }],
+      ['s60-l08-n50', { size: 6.0, light: 0.8, grow: [0.8, 1.4], nearFloor: 0.5, floor: 0.04 }], ['s60-l05-flat', { size: 6.0, light: 0.5, grow: [1, 1], nearFloor: 0.5, floor: 0.04 }],
+      ['flat-l40-n100', { grow: [1, 1], light: 4.0, nearFloor: 1.0 }], ['s30-l25-n30', { size: 3.0, light: 2.5, grow: [0.9, 1.4], nearFloor: 0.3 }],
     ];
     for (const [view, go] of [['w1', web1], ['w3', web3]]) {
       go();
