@@ -929,6 +929,78 @@ class LoudRefusal(unittest.TestCase):
         self.assertEqual(summarise(doc, [src, off])["stale_count"], 0)
 
 
+class DailyReport(unittest.TestCase):
+    """Forge #97: once a day the harvester tells the ops topic what is fresh, what is not, and whether the three
+    services the browser reads directly answer."""
+
+    SOURCES = None
+
+    def setUp(self):
+        self.src = [source(id="horizons-deep-space", parser="horizons", refresh="24h", freshness_max="168h"),
+                    source(id="eonet-storms-floods", parser="eonet", refresh="1h", freshness_max="48h"),
+                    source(id="celestrak-stations", parser="celestrak_gp"),
+                    source(id="space-track-tip", parser="space_track_tip", enabled=False)]
+        self.doc = {"generated_at": "2026-12-02T07:38:04Z", "run": {"duration_ms": 1}, "snapshots": {
+            "horizons-deep-space": {"status": "ok", "fetched_at": "2026-11-17T01:38:04Z"},
+            "eonet-storms-floods": {"status": "error", "fetched_at": "2026-11-28T09:38:04Z", "last_error": "upstream answered HTTP 500"},
+            "celestrak-stations": {"status": "ok", "fetched_at": "2026-12-02T07:38:04Z"},
+            "space-track-tip": {"status": "skipped", "fetched_at": None}}}
+        self.now = datetime(2026, 12, 2, 7, 38, 4, tzinfo=timezone.utc)
+
+    def test_the_report_names_what_is_stale_and_what_failed(self):
+        from harvest import report
+        from harvest.lambda_handler import summarise
+        out = summarise(self.doc, self.src, self.now)
+        probed = [("NASA Trek (Moon tiles)", "ok"), ("CDS alasky (other-light skies)", "ok"), ("NASA GIBS (Earth imagery)", "HTTP 503")]
+        subject, text = report.daily(out, self.doc, self.src, self.now, probed)
+        self.assertEqual(subject, "Space Radar harvester 02 Dec: 2 stale, 1 with errors, 1 outside service(s) down")
+        self.assertIn("1 of 3 enabled sources fresh", text)
+        self.assertIn("horizons-deep-space: 2026-11-17T01:38:04Z, 15 days old (limit 168h)", text)
+        self.assertIn("eonet-storms-floods: upstream answered HTTP 500", text)
+        self.assertIn("NASA GIBS (Earth imagery): HTTP 503", text)
+        self.assertNotIn("space-track-tip", text, "a source switched off is counted, not listed")
+
+    def test_a_good_day_is_one_line_of_subject(self):
+        from harvest import report
+        from harvest.lambda_handler import summarise
+        for k in ("horizons-deep-space", "eonet-storms-floods"):
+            self.doc["snapshots"][k] = {"status": "ok", "fetched_at": "2026-12-02T07:00:00Z"}
+        out = summarise(self.doc, self.src, self.now)
+        subject, _ = report.daily(out, self.doc, self.src, self.now, [("x", "ok")])
+        self.assertEqual(subject, "Space Radar harvester 02 Dec: all 3 sources fresh")
+
+    def test_probes_never_raise_and_gibs_asks_for_yesterday(self):
+        from harvest import report
+        def fetcher(url):
+            if "trek" in url:
+                raise OSError("down")
+            return response(url, status=200 if "alasky" in url else 404)
+        got = dict(report.probe_all(self.now, fetcher))
+        self.assertEqual(got["NASA Trek (Moon tiles)"], "unreachable (OSError)")
+        self.assertEqual(got["CDS alasky (other-light skies)"], "ok")
+        self.assertEqual(got["NASA GIBS (Earth imagery)"], "HTTP 404")
+        self.assertIn("/2026-12-01/", report.probes(self.now)[2][1])
+
+    def test_only_the_report_hour_sends_and_a_failure_is_not_raised(self):
+        from harvest import report
+        from harvest.lambda_handler import send_report, summarise
+        self.assertTrue(report.due(self.now)); self.assertFalse(report.due(self.now.replace(hour=8)))
+        sent = []
+        class SNS:
+            def publish(self, **kw):
+                sent.append(kw); return {"MessageId": "m-1"}
+        out = summarise(self.doc, self.src, self.now)
+        mid = send_report(SNS(), "arn:aws:sns:eu-north-1:1:space-radar-ops-alarms", out, self.doc, self.src, self.now,
+                          fetcher=lambda u: response(u))
+        self.assertEqual(mid, "m-1")
+        self.assertEqual(sent[0]["TopicArn"], "arn:aws:sns:eu-north-1:1:space-radar-ops-alarms")
+        self.assertLessEqual(len(sent[0]["Subject"]), 100)
+        class Broken:
+            def publish(self, **kw):
+                raise RuntimeError("no permission")
+        self.assertIsNone(send_report(Broken(), "t", out, self.doc, self.src, self.now, fetcher=lambda u: response(u)))
+
+
 class HorizonsClamp(unittest.TestCase):
     """MEASURED 2026-09-08: MRO's predicted file ended 28 Sep and a 30-day window lost the object."""
 

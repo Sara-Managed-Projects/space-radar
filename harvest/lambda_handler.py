@@ -24,7 +24,7 @@ import json
 import os
 import time
 
-from . import publish, registry
+from . import fetch, publish, registry, report
 from . import snapshot as snap
 from .run import run
 
@@ -147,5 +147,21 @@ def handler(event, context):
     path = os.environ.get("HARVEST_INVALIDATE") or f"/{prefix.strip('/')}/index.json"
     out = summarise(doc, sources, now)
     out["invalidation"] = invalidate(os.environ.get("HARVEST_DISTRIBUTION"), path)
+    # Forge #97: once a day, a short report to the ops topic (harvest/report.py). Never on a one-source run.
+    topic = os.environ.get("HARVEST_REPORT_TOPIC")
+    when = now or snap.utcnow()
+    if topic and not event.get("only") and report.due(when, int(os.environ.get("HARVEST_REPORT_HOUR", report.REPORT_HOUR))):
+        out["report"] = send_report(boto3.client("sns"), topic, out, doc, sources, when)
     print(json.dumps(out, sort_keys=True), flush=True)
     return out
+
+
+def send_report(sns, topic: str, out: dict, doc: dict, sources, now, fetcher=None) -> str | None:
+    """Publish the daily report. Returns the message id, or None: a report that cannot go out is said, not raised."""
+    try:
+        probed = report.probe_all(now, fetcher or (lambda u: fetch.get(u, timeout=15, retries=0)))
+        subject, text = report.daily(out, doc, sources, now, probed)
+        return sns.publish(TopicArn=topic, Subject=subject, Message=text)["MessageId"]
+    except Exception as e:  # noqa: BLE001 - see the docstring
+        print(f"the daily report did not go out: {type(e).__name__}: {e}", flush=True)
+        return None
