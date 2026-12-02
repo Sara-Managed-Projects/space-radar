@@ -85,9 +85,15 @@ export const SUN_FAR_WIN = { 'beyond-more': [800, 1600], 'deep-sky': [800, 1600]
  * How much of layer `id` is drawn with the camera `viewMly` million light-years from the Sun, 0..1 (1 for a layer with no
  * rule, or while `held`: one of its objects is selected). The catalogue's ramp: 1 - smoothstep. Pure.
  */
-export function sunFarFade(id, viewMly, held = false) {
+export function sunFarFade(id, viewMly, held) {
   const w = SUN_FAR_WIN[id];
-  if (!w || held || !Number.isFinite(viewMly)) return 1;
+  if (!w || held || !(viewMly >= 0)) return 1;
   const k = Math.min(1, Math.max(0, (viewMly - w[0]) / (w[1] - w[0])));
   return 1 - k * k * (3 - 2 * k);
+}
+
+/** The point `p` (scene units)'s distance from the Sun on `stage` at `tMs`, million light-years; NaN when the stage cannot say. */
+export function sunMly(stage, p, tMs) {
+  const s = stage && stage.unitKm > 0 && p && stage.toScene({ x: 0, y: 0, z: 0 }, 'sun-inertial', tMs);
+  return s ? (Math.hypot(p.x - s.x, p.y - s.y, p.z - s.z) * stage.unitKm) / 9460730472580.8e6 : NaN;
 }

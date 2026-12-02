@@ -450,7 +450,7 @@ check(!isOwnPlaceOnLadder(null), 'nothing is not a place');
   check(others.map((c) => c.record.id).sort().join() === nearest, `they are the ones nearest the middle of the frame (${others.map((c) => c.record.id).join(', ')})`);
   check(farViewLabels([], W, H).length === 0 && farViewLabels(null, W, H).length === 0, 'nothing in, nothing out');
   const src = readFileSync(join(JS, 'ui/labels.js'), 'utf8');
-  check(/if \(farView\(\)\) chosen = farViewLabels\(chosen,/.test(src) && /stage\.worldId !== 'local-group'/.test(src), 'the live labels apply it on the Local Group\'s stage only');
+  check(/if \(farView\(\)\) chosen = farViewLabels\(chosen,/.test(src) && /stage\.worldId === 'local-group' && camSunMly\(\) > FAR_VIEW_MLY/.test(src), 'the live labels apply it on the Local Group\'s stage only');
 }
 // Issue #731: a layer that steps out with the camera's distance from the Sun (the galaxy clusters, scene/onemark.js SUN_FAR_WIN) names
 // nothing once its marks are faint, unless one of its objects is selected: no "Abell 1795" over DESI's fan with no mark under it.
@@ -459,7 +459,7 @@ check(!isOwnPlaceOnLadder(null), 'nothing is not a place');
   const { sunFarFade, SUN_FAR_WIN } = await import(join(JS, 'scene/onemark.js'));
   const src = readFileSync(join(JS, 'ui/labels.js'), 'utf8');
   check(NAME_FAR_SHARE > 0 && NAME_FAR_SHARE < 1 && sunFarFade('beyond-more', 6000) < NAME_FAR_SHARE && sunFarFade('beyond-more', 300) >= NAME_FAR_SHARE, `the clusters are named near the Sun and not from the arrival (named above ${NAME_FAR_SHARE} of their light)`);
-  check(/if \(SUN_FAR_WIN\[layer\.id\] && namesFaded\(layer\.id, selected\)\) continue;/.test(src) && /sunFarFade\(id, cameraFromSunMly\(\), !!\(selected && selected\.layer === id\)\)/.test(src), 'the live labels skip a faded layer\'s names, and keep them while one of its objects is selected');
+  check(/const gl = ctx\.glyphLayers && ctx\.glyphLayers\.get\(layer\.id\);\s*if \(gl && gl\.farShare && gl\.farShare\(\) < NAME_FAR_SHARE\) continue;/.test(src), 'the live labels skip a faded layer\'s names (the glyph layer\'s farShare, which is whole while one of its objects is selected)');
   check(Object.keys(SUN_FAR_WIN).includes('beyond-more'), 'the clusters\' layer has the rule');
 }
 

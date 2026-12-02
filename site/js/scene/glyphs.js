@@ -18,7 +18,7 @@ import * as propagateMod from '../propagate/index.js';
 import * as stageMod from './stage.js';
 import { earthShadowLit, sunAndEarthScene, orbitsEarth, standsOn, groundLit, worldCentreScene } from './shadow.js';
 import { GLSL_AIR } from '../sky/skymath.js';
-import { dotOpacity, CROWD_LAYERS, CROWD_FLOOR, crowdShare, crowdFactor, SUN_FAR_WIN, sunFarFade } from './onemark.js';
+import { dotOpacity, CROWD_LAYERS, CROWD_FLOOR, crowdShare, crowdFactor, SUN_FAR_WIN, sunFarFade, sunMly } from './onemark.js';
 import {
   getGlyphAtlas,
   glyphCell,
@@ -560,13 +560,7 @@ export function createGlyphLayer(scene, layer = {}) {
     const crowdFocal = crowdCam ? 0.5 * lastCamera.projectionMatrix.elements[5] * Math.max(1, viewport.h) : 0;
     // Issue #731: a layer that steps out with the camera's distance from the Sun (onemark.js SUN_FAR_WIN, the galaxy clusters
     // over DESI's fan), whole while one of its objects is selected.
-    let sunFar = 1;
-    if (SUN_FAR_WIN[layer.id] && lastCamera && stage && typeof stage.toScene === 'function') {
-      const sun = stage.toScene({ x: 0, y: 0, z: 0 }, 'sun-inertial', tMs);
-      const c = lastCamera.position;
-      const held = selectedId !== null && records.some((r) => r.id === selectedId);
-      if (sun && stage.unitKm > 0) sunFar = sunFarFade(layer.id, (Math.hypot(c.x - sun.x, c.y - sun.y, c.z - sun.z) * stage.unitKm) / (LY_KM_FADE * 1e6), held);
-    }
+    const sunFar = SUN_FAR_WIN[layer.id] && lastCamera ? sunFarFade(layer.id, sunMly(stage, lastCamera.position, tMs), selectedId !== null && records.some((r) => r.id === selectedId)) : 1;
     lastSunFar = sunFar;
     for (let i = 0; i < records.length; i++) {
       const rec = records[i];
