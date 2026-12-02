@@ -16,6 +16,11 @@
 // the fan opens upwards from the Sun, inside the part of the screen the chrome leaves clear. A phone has the fan on its side,
 // shorter, and stands farther back (at most 10 billion) so it fits between the survey line and the sheet (desi.js ARRIVAL, arrivalPose).
 //
+// BOTH CAPS (issue #731). The survey's second wedge, the southern galactic cap, opens on the other side of the Sun; round 4b framed
+// the north alone and at 1600 x 900 the south ran under the timeline bar. desi.js arrivalPose now frames both caps' outlines in the
+// clear part, in perspective, the camera on the face of the north's fan the south leans away from and raised 35 degrees towards
+// the north's axis, so the north stays the hero (larger, nearer) and the south sits whole below it (on a phone, to its left).
+//
 // THE CLEAR PART (round 4b). The fan is framed inside what the page's chrome leaves clear, measured on the press: the side panel
 // and the rail, the top bar, the timeline bar and a phone's sheet, and the room the survey line will take once the points are
 // drawn (it is not up yet when the flight starts). At 1600 x 900 round 4's arrival had the fan's lower half under the timeline

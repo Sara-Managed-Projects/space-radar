@@ -452,6 +452,16 @@ check(!isOwnPlaceOnLadder(null), 'nothing is not a place');
   const src = readFileSync(join(JS, 'ui/labels.js'), 'utf8');
   check(/if \(farView\(\)\) chosen = farViewLabels\(chosen,/.test(src) && /stage\.worldId !== 'local-group'/.test(src), 'the live labels apply it on the Local Group\'s stage only');
 }
+// Issue #731: a layer that steps out with the camera's distance from the Sun (the galaxy clusters, scene/onemark.js SUN_FAR_WIN) names
+// nothing once its marks are faint, unless one of its objects is selected: no "Abell 1795" over DESI's fan with no mark under it.
+{
+  const { NAME_FAR_SHARE } = await import(join(JS, 'ui/labels.js'));
+  const { sunFarFade, SUN_FAR_WIN } = await import(join(JS, 'scene/onemark.js'));
+  const src = readFileSync(join(JS, 'ui/labels.js'), 'utf8');
+  check(NAME_FAR_SHARE > 0 && NAME_FAR_SHARE < 1 && sunFarFade('beyond-more', 6000) < NAME_FAR_SHARE && sunFarFade('beyond-more', 300) >= NAME_FAR_SHARE, `the clusters are named near the Sun and not from the arrival (named above ${NAME_FAR_SHARE} of their light)`);
+  check(/if \(SUN_FAR_WIN\[layer\.id\] && namesFaded\(layer\.id, selected\)\) continue;/.test(src) && /sunFarFade\(id, cameraFromSunMly\(\), !!\(selected && selected\.layer === id\)\)/.test(src), 'the live labels skip a faded layer\'s names, and keep them while one of its objects is selected');
+  check(Object.keys(SUN_FAR_WIN).includes('beyond-more'), 'the clusters\' layer has the rule');
+}
 
 if (problems.length) { console.error('labels FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
 console.log(`labels ok: selection, then its train, then the ranked rest, at most ${LABEL_CAP}; 24 px dedupe; never the catalogue; the box stays on screen; no two boxes overprint, and a moon never takes the name a planet should have had`);

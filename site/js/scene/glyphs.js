@@ -18,7 +18,7 @@ import * as propagateMod from '../propagate/index.js';
 import * as stageMod from './stage.js';
 import { earthShadowLit, sunAndEarthScene, orbitsEarth, standsOn, groundLit, worldCentreScene } from './shadow.js';
 import { GLSL_AIR } from '../sky/skymath.js';
-import { dotOpacity, CROWD_LAYERS, CROWD_FLOOR, crowdShare, crowdFactor } from './onemark.js';
+import { dotOpacity, CROWD_LAYERS, CROWD_FLOOR, crowdShare, crowdFactor, SUN_FAR_WIN, sunFarFade } from './onemark.js';
 import {
   getGlyphAtlas,
   glyphCell,
@@ -348,6 +348,7 @@ export function createGlyphLayer(scene, layer = {}) {
   const _axis = new THREE.Vector3();
 
   let selectedId = null;
+  let lastSunFar = 1; // the share of the layer drawn at the last update (onemark.js sunFarFade): for the names and the probes
   // Where the selection sits in the live arrays after the last update(), or -1: updateSelected().
   let selectedAt = -1;
   let selectedRec = null;
@@ -557,6 +558,16 @@ export function createGlyphLayer(scene, layer = {}) {
     // the Sun (scene/onemark.js crowdShare, internal #441). The Sun is that stage's origin.
     const crowdCam = CROWD_LAYERS.has(layer.id) && lastCamera && lastCamera.isPerspectiveCamera && stage && stage.worldId === 'sun' ? lastCamera.position : null;
     const crowdFocal = crowdCam ? 0.5 * lastCamera.projectionMatrix.elements[5] * Math.max(1, viewport.h) : 0;
+    // Issue #731: a layer that steps out with the camera's distance from the Sun (onemark.js SUN_FAR_WIN, the galaxy clusters
+    // over DESI's fan), whole while one of its objects is selected.
+    let sunFar = 1;
+    if (SUN_FAR_WIN[layer.id] && lastCamera && stage && typeof stage.toScene === 'function') {
+      const sun = stage.toScene({ x: 0, y: 0, z: 0 }, 'sun-inertial', tMs);
+      const c = lastCamera.position;
+      const held = selectedId !== null && records.some((r) => r.id === selectedId);
+      if (sun && stage.unitKm > 0) sunFar = sunFarFade(layer.id, (Math.hypot(c.x - sun.x, c.y - sun.y, c.z - sun.z) * stage.unitKm) / (LY_KM_FADE * 1e6), held);
+    }
+    lastSunFar = sunFar;
     for (let i = 0; i < records.length; i++) {
       const rec = records[i];
       // 0077 W3-e: begin (internal i#886: the confidence filter). A record the filter leaves out is not drawn and not tappable, like
@@ -649,6 +660,7 @@ export function createGlyphLayer(scene, layer = {}) {
         own *= 1 - (1 - fadeRule[2]) * u * u * (3 - 2 * u);
       }
       if (crowd < 1) own *= crowdFactor(crowd, CROWD_FLOOR.opacity);
+      if (sunFar < 1) own *= sunFar;
       const opacity = Math.fround(dotOpacity(own, yieldTo));
       if (aOpacity[k] !== opacity) { aOpacity[k] = opacity; dOpacity = true; }
       // The sample halo does NOT yield: see the note in the fragment shader. It is drawn at the
@@ -822,6 +834,8 @@ export function createGlyphLayer(scene, layer = {}) {
   return {
     setRecords,
     updateSelected,
+    /** The share of the layer drawn at the last update with the camera's distance from the Sun (onemark.js sunFarFade), 0..1. */
+    farShare() { return lastSunFar; },
     /** Where the selection's dot is drawn, as the GPU holds it ([x, y, z], scene units), or null: for tests and probes. */
     selectedOffset() {
       if (selectedAt < 0 || !geometry || selectedAt >= geometry.instanceCount || live[selectedAt] !== selectedRec) return null;

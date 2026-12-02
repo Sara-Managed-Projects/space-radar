@@ -63,3 +63,28 @@ export function crowdShare(sunUnits, camUnits, focalPx) {
 export function crowdFactor(share, floor) {
   return floor + (1 - floor) * Math.min(1, Math.max(0, share));
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// THE FAR VIEW STEPS OUT (issue #731, after forge internal #21's DESI arrival).
+//
+// The named galaxy clusters (layer `beyond-more`, Virgo to El Gordo) are a few hundred to a few thousand million
+// light-years out, each a 7 px purple mark whatever the distance. From the cosmic web's arrival (the camera billions of
+// light-years from the Sun, looking at DESI DR1's fan) they were a scatter of purple dots over the survey's galaxies,
+// with their names on top. So, as the deep catalogue does (scene/deep/catalogue.js FAR_WIN, farFade), the layer fades
+// out with the camera's distance from the Sun, whole below SUN_FAR_WIN[id][0] million light-years and gone at [1], with
+// the same smooth ramp; while one of its objects is selected the whole layer stays, as the catalogue's does.
+// The layer is not hidden or switched off: it comes back as the camera comes in, and What to show still lists it on.
+
+/** Layers that step out with the camera's distance from the Sun: [whole to, gone at] million light-years. */
+export const SUN_FAR_WIN = { 'beyond-more': [800, 1600] };
+
+/**
+ * How much of layer `id` is drawn with the camera `viewMly` million light-years from the Sun, 0..1 (1 for a layer with no
+ * rule, or while `held`: one of its objects is selected). The catalogue's ramp: 1 - smoothstep. Pure.
+ */
+export function sunFarFade(id, viewMly, held = false) {
+  const w = SUN_FAR_WIN[id];
+  if (!w || held || !Number.isFinite(viewMly)) return 1;
+  const k = Math.min(1, Math.max(0, (viewMly - w[0]) / (w[1] - w[0])));
+  return 1 - k * k * (3 - 2 * k);
+}

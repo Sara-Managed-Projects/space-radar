@@ -46,7 +46,7 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { propagate } from '../propagate/index.js';
 import { stage, isLadderStage } from '../scene/stage.js';
-import { CROWD_LAYERS, CROWD_NAMED_FROM, crowdShare } from '../scene/onemark.js';
+import { CROWD_LAYERS, CROWD_NAMED_FROM, crowdShare, SUN_FAR_WIN, sunFarFade } from '../scene/onemark.js';
 import { realModelFor, routeTitle } from '../scene/realmodels.js';
 import { WORLDS, systemOf } from '../scene/worlds.js';
 import { rankAll } from '../scene/pickrank.js';
@@ -65,6 +65,8 @@ export const LABEL_CAP = 8;
  */
 export const FAR_VIEW_MLY = 300;
 export const FAR_LABEL_CAP = 3;
+/** Issue #731: a layer that steps out with the camera's distance from the Sun (onemark.js SUN_FAR_WIN) is named only above this share. */
+export const NAME_FAR_SHARE = 0.5;
 
 /**
  * The far view's names (FAR_VIEW_MLY above), from what chooseLabels chose: the selection and its train as they are, no star, and
@@ -820,6 +822,9 @@ export function createLabels(ctx, host) {
     for (const layer of ctx.layers || []) {
       if (!drawable(layer)) continue;
       if (!layerNamedFrom(layer, stage.worldId)) continue;
+      // Issue #731: a layer stepping out with the camera's distance from the Sun (the galaxy clusters over DESI's fan,
+      // onemark.js SUN_FAR_WIN) names nothing once its marks are faint; while one of its objects is selected it stays.
+      if (SUN_FAR_WIN[layer.id] && namesFaded(layer.id, selected)) continue;
       const records = ctx.recordsFor(layer.id) || [];
       const crowdFocal = stage.worldId === 'sun' && CROWD_LAYERS.has(layer.id) && camera.isPerspectiveCamera ? (h / 2) / Math.tan((camera.fov * Math.PI) / 360) : 0;
       // a layer that is small enough to name entirely, or the hand-kept rows of a big one
@@ -861,6 +866,19 @@ export function createLabels(ctx, host) {
    * readable, and a label wider than the whole screen still starts at the left edge rather than
    * being centred on nothing.
    */
+  /** The camera's distance from the Sun, million light-years, on a stage that knows where the Sun is; else null. */
+  function cameraFromSunMly() {
+    const camera = ctx.camera;
+    if (!camera || !(stage.unitKm > 0)) return null;
+    const sun = stage.toScene({ x: 0, y: 0, z: 0 }, 'sun-inertial', stage.tMs);
+    if (!sun) return null;
+    return (Math.hypot(camera.position.x - sun.x, camera.position.y - sun.y, camera.position.z - sun.z) * stage.unitKm) / (9460730472580.8 * 1e6);
+  }
+  /** Are layer `id`'s marks too faint to name (onemark.js sunFarFade under NAME_FAR_SHARE), with `selected` the selection? */
+  function namesFaded(id, selected) {
+    return sunFarFade(id, cameraFromSunMly(), !!(selected && selected.layer === id)) < NAME_FAR_SHARE;
+  }
+
   /** Is the camera on the Local Group's stage, farther than FAR_VIEW_MLY from the Sun? */
   function farView() {
     const camera = ctx.camera;
