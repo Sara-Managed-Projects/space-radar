@@ -23,11 +23,19 @@ A clustering catalogue holds only targets with a GOOD redshift (no redshift warn
 the sky the survey covered well enough to measure clustering, so the quality flag is the catalogue's own cut; nothing is
 fitted here. Only RA, DEC and Z are read: each file is streamed once (never stored), its hash checked as it passes.
 REDUCED HERE.
-  - THE SAMPLE: a seeded uniform random BGS_SHARE of the bright galaxies and LRG_SHARE of the red ones. Uniform, so the
-    picture keeps the survey's real selection: dense near us, thinner with distance as the faint galaxies drop out of a
-    flux-limited sample, and the red galaxies' own band farther out. The counts are in the manifest.
-  - FOUR TILES, each a random quarter of the sample (the rows are shuffled, then dealt), so any number of tiles is the
-    same picture at a lower density: a phone loads two, a desktop four (scene/deep/desi.js TILES_BY_TIER).
+  - THE SAMPLE, DENSER NEAR US, IN LEVELS OF DETAIL (round 4 of the look). Each galaxy draws one seeded uniform number u, and
+    LEVELS says, as a share of the catalogue at its redshift, how many each level of detail takes: level L holds the galaxies
+    whose u falls between the sum of the shares below it and that sum plus its own, so the levels never share a galaxy and
+    any first few of them are a random sample of the catalogue, a denser one near us. A level's share is `flat + near * s(z)`
+    with s(z) = 1 / (1 + (z / z0)^4): near us (z < 0.1, 1.4 billion light-years) up to 43 % of the bright galaxies are kept,
+    past z 0.3 about 3 %, and of the red ones (z 0.4 to 1.1) 2.6 %. Smooth in z, so no shell edge is drawn into the
+    picture. The share at every z is in the manifest (`levels`), and so is how many each level holds. Within a flux-limited
+    survey that is already dense near us and thin far away, so the picture keeps the survey's own selection, more of it near.
+  - FOUR TILES, ONE PER LEVEL (scene/deep/desi.js loads them by the camera's place and the device's tier): level 0 is the
+    whole survey, coarse, for every device; level 1 the near detail a phone gets too; level 2 more of the far survey for a
+    laptop (T1 and up); level 3 the densest near detail for a desktop (T2). A level whose detail is near (its z0) is fetched
+    only while the camera is within the layer's reach of it, so from 25 billion light-years a desktop draws the coarse
+    survey and from 1 to 5 billion the dense one. Each tile's rows are shuffled.
   - A ROW is 6 bytes: RA as uint16 (360/65536 deg, 20 arcsec), Dec as int16 (90/32767 deg), and a uint16 with the
     sample in its top bit (0 bright, 1 red) and z/Z_MAX in the other 15 (Z_MAX/32767 = 3.7e-5 in z, half a million
     light-years at most). The DISTANCE is not baked: scene/deep/desi.js reads each z through data/cosmology.js, the map's
@@ -60,7 +68,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "site" / "data" / "deep"
 OUT_JSON = OUT_DIR / "desi.json"
-TILES = 4
+TILES = 4  # one per level of detail (LEVELS)
 DEFAULT_CACHE = Path.home() / "space-radar-handoff" / "desi-cache"
 BASE = "https://data.desi.lbl.gov/public/dr1/survey/catalogs/dr1/LSS/iron/LSScats/v1.5/"
 SUMS = "dr1_survey_catalogs_dr1_LSS_iron_LSScats_v1.5.sha256sum"
@@ -75,8 +83,24 @@ FILES = [
 ]
 NZ = ["BGS_BRIGHT_NGC_nz.txt", "BGS_BRIGHT_SGC_nz.txt", "LRG_NGC_nz.txt", "LRG_SGC_nz.txt"]
 COLUMNS = ("RA", "DEC", "Z")
-BGS_SHARE = 0.045
-LRG_SHARE = 0.045
+# The levels of detail (see THE SAMPLE above): per sample, per level, the share of the catalogue `flat + near / (1 + (z / z0)^4)`,
+# and the lowest device tier that fetches it. Chosen on 2026-12-02 against the round 3 sample's redshifts so a desktop's four
+# levels are about 2.9 MB and a phone's two about 1.47 MB (registry/budgets.yaml deep_desi_bytes, deep_desi_phone_bytes).
+LEVELS = [
+    {"level": 0, "tier": 0, "bgs": {"flat": 0.012, "near": 0.100, "z0": 0.10}, "lrg": {"flat": 0.014, "near": 0.0, "z0": None}},
+    {"level": 1, "tier": 0, "bgs": {"flat": 0.0, "near": 0.085, "z0": 0.12}, "lrg": {"flat": 0.0, "near": 0.0, "z0": None}},
+    {"level": 2, "tier": 1, "bgs": {"flat": 0.008, "near": 0.028, "z0": 0.16}, "lrg": {"flat": 0.012, "near": 0.0, "z0": None}},
+    {"level": 3, "tier": 2, "bgs": {"flat": 0.0, "near": 0.160, "z0": 0.11}, "lrg": {"flat": 0.0, "near": 0.0, "z0": None}},
+]
+DESKTOP_BYTES = 3000000   # registry/budgets.yaml deep_desi_bytes
+PHONE_BYTES = 1500000     # registry/budgets.yaml deep_desi_phone_bytes
+
+
+def level_share(c: dict, z):
+    """A level's share of one sample's catalogue at redshift z (a float or a numpy array)."""
+    if not c["near"] or not c["z0"]:
+        return c["flat"] + 0 * z
+    return c["flat"] + c["near"] / (1 + (z / c["z0"]) ** 4)
 SEED = 826
 Z_MAX = 1.2
 FOOT_DEG = 0.5
@@ -557,28 +581,42 @@ def bake(cache: Path):
     feet = {k: footprint([(cat[k][0], cat[k][1])]) for k in ("bgs", "lrg")}
     foot = union_of(feet)
     rng = np.random.default_rng(SEED)
-    picks = {}
-    for k, share in (("bgs", BGS_SHARE), ("lrg", LRG_SHARE)):
-        n = full[k]
-        picks[k] = np.sort(rng.choice(n, size=int(round(n * share)), replace=False))
-    ra = np.concatenate([cat[k][0][picks[k]] for k in ("bgs", "lrg")])
-    dec = np.concatenate([cat[k][1][picks[k]] for k in ("bgs", "lrg")])
-    z = np.concatenate([cat[k][2][picks[k]] for k in ("bgs", "lrg")])
-    red = np.concatenate([np.zeros(len(picks["bgs"]), bool), np.ones(len(picks["lrg"]), bool)])
-    if z.max() >= Z_MAX or z.min() < 0:
-        raise SystemExit(f"desi: z {z.min()}..{z.max()} outside 0..{Z_MAX}")
-    order = rng.permutation(len(z))
-    ra, dec, z, red = ra[order], dec[order], z[order], red[order]
-    qra = np.round(ra % 360 / 360 * 65536).astype(np.int64) % 65536
-    qdec = np.clip(np.round(dec / 90 * 32767), -32767, 32767).astype(np.int16)
-    qz = np.clip(np.round(z / Z_MAX * 32767), 0, 32767).astype(np.uint16) | (red.astype(np.uint16) << 15)
-    rows = np.zeros(len(z), dtype=[("ra", "<u2"), ("dec", "<i2"), ("z", "<u2")])
-    rows["ra"], rows["dec"], rows["z"] = qra.astype(np.uint16), qdec, qz
+    # Each galaxy's one number u; level L takes it when u lies between the shares of the levels below and that plus its own.
+    rows_of, counts = [], {k: [0] * len(LEVELS) for k in ("bgs", "lrg")}
+    for lv in LEVELS:
+        rows_of.append([])
+    for k in ("bgs", "lrg"):
+        ra_k, dec_k, z_k = cat[k]
+        u = rng.random(len(z_k))
+        lo = np.zeros(len(z_k))
+        for lv in LEVELS:
+            hi = lo + level_share(lv[k], z_k)
+            pick = np.nonzero((u >= lo) & (u < hi))[0]
+            counts[k][lv["level"]] = int(len(pick))
+            rows_of[lv["level"]].append((ra_k[pick], dec_k[pick], z_k[pick], np.full(len(pick), k == "lrg")))
+            lo = hi
+        if lo.max() > 1:
+            raise SystemExit(f"desi: the {k} levels take more than the whole catalogue somewhere ({lo.max():.3f})")
     tiles = []
-    for t in range(TILES):
-        part = rows[t::TILES]
+    for lv in LEVELS:
+        parts = rows_of[lv["level"]]
+        ra = np.concatenate([p[0] for p in parts]); dec = np.concatenate([p[1] for p in parts])
+        z = np.concatenate([p[2] for p in parts]); red = np.concatenate([p[3] for p in parts])
+        if len(z) and (z.max() >= Z_MAX or z.min() < 0):
+            raise SystemExit(f"desi: z {z.min()}..{z.max()} outside 0..{Z_MAX}")
+        order = rng.permutation(len(z))
+        ra, dec, z, red = ra[order], dec[order], z[order], red[order]
+        qra = np.round(ra % 360 / 360 * 65536).astype(np.int64) % 65536
+        qdec = np.clip(np.round(dec / 90 * 32767), -32767, 32767).astype(np.int16)
+        qz = np.clip(np.round(z / Z_MAX * 32767), 0, 32767).astype(np.uint16) | (red.astype(np.uint16) << 15)
+        part = np.zeros(len(z), dtype=[("ra", "<u2"), ("dec", "<i2"), ("z", "<u2")])
+        part["ra"], part["dec"], part["z"] = qra.astype(np.uint16), qdec, qz
         binary = MAGIC + struct.pack("<III", VERSION, len(part), STRIDE) + part.tobytes()
-        tiles.append({"file": f"desi-{t}.bin", "count": int(len(part)), "bytes": len(binary), "sha256": hashlib.sha256(binary).hexdigest(), "red": int((part["z"] >> 15).sum()), "_bin": binary})
+        # nearZ: a level that adds only near detail (no flat share anywhere) is fetched only while the camera is near it.
+        near_only = all(lv[k]["flat"] == 0 for k in ("bgs", "lrg"))
+        z0 = max([lv[k]["z0"] for k in ("bgs", "lrg") if lv[k]["z0"] and lv[k]["near"] > 0] or [0]) if near_only else None
+        tiles.append({"file": f"desi-{lv['level']}.bin", "level": lv["level"], "tier": lv["tier"], "nearZ": z0, "count": int(len(part)), "bytes": len(binary), "sha256": hashlib.sha256(binary).hexdigest(), "red": int(red.sum()), "_bin": binary})
+    rows = sum(t["count"] for t in tiles)
     areas = {n: nz_area((cache / n).read_text()) for n in NZ}
     import base64
     bits = lambda f: base64.b64encode(np.packbits(f["on"].astype(np.uint8), bitorder="little").tobytes()).decode()
@@ -600,22 +638,27 @@ def bake(cache: Path):
         "version": VERSION,
         "built": READ_ON,
         "stride": STRIDE,
-        "count": int(len(rows)),
+        "count": int(rows),
         "tiles": [{k: v for k, v in t.items() if k != "_bin"} for t in tiles],
         "row": "uint16 RA (x 360/65536 deg), int16 Dec (x 90/32767 deg), uint16: bit 15 the sample (0 BGS, 1 LRG), bits 0-14 z (x zMax/32767); little-endian, after a 16-byte head SRDS, version, count, stride",
         "zMax": Z_MAX,
         "samples": {
-            "bgs": {"name": "Bright Galaxy Survey (BGS_BRIGHT, r < 19.5)", "inCatalogue": full["bgs"], "drawn": int(len(picks["bgs"])), "share": BGS_SHARE, "z": zr["bgs"]},
-            "lrg": {"name": "Luminous red galaxies (LRG)", "inCatalogue": full["lrg"], "drawn": int(len(picks["lrg"])), "share": LRG_SHARE, "z": zr["lrg"]},
+            "bgs": {"name": "Bright Galaxy Survey (BGS_BRIGHT, r < 19.5)", "inCatalogue": full["bgs"], "drawn": sum(counts["bgs"]), "byLevel": counts["bgs"], "z": zr["bgs"]},
+            "lrg": {"name": "Luminous red galaxies (LRG)", "inCatalogue": full["lrg"], "drawn": sum(counts["lrg"]), "byLevel": counts["lrg"], "z": zr["lrg"]},
         },
         "seed": SEED,
+        "levels": {
+            "about": "the share of each sample's catalogue each level takes at redshift z: flat + near / (1 + (z / z0)^4); a level is one tile, fetched from the tier `tier` up (scene/deep/desi.js)",
+            "rows": [{k: v for k, v in lv.items()} for lv in LEVELS],
+            "shareAt": {k: [[zz, round(float(sum(level_share(lv[k], zz) for lv in LEVELS)), 4)] for zz in (0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.45, 0.7, 1.0)] for k in ("bgs", "lrg")},
+        },
         "footprint": footprint_block(masks),
         "cosmology": "none baked: scene/deep/desi.js reads each z through data/cosmology.js comovingLy (Planck 2018)",
         "source": {
             "release": "DESI Data Release 1 (DESI Collaboration et al. 2026, AJ 171, 285; arXiv:2503.14745), https://data.desi.lbl.gov/doc/releases/dr1/ (read 2026-12-02)",
             "files": {name: {"url": BASE + name, "sha256": sums[name]} for name in [f[0] for f in FILES] + NZ},
             "catalogues": "LSS clustering catalogues v1.5: DESI Collaboration et al. 2025, DESI 2024 II (arXiv:2411.12020); Ross et al. 2025, JCAP 01, 125",
-            "licence": "CC BY 4.0 (https://data.desi.lbl.gov/doc/acknowledgments/, read 2026-12-02); changed here: a random sample, quantised, with a footprint drawn from it",
+            "licence": "CC BY 4.0 (https://data.desi.lbl.gov/doc/acknowledgments/, read 2026-12-02); changed here: a random sample, denser near us (levels of detail), quantised, with a footprint drawn from it",
         },
     }
     return man, tiles
@@ -675,6 +718,12 @@ def main(argv=None) -> int:
         fetch(a.cache)
     if a.bake:
         man, tiles = bake(a.cache)
+        man_bytes = len(json.dumps(man, indent=1, ensure_ascii=False)) + 1
+        desk = man_bytes + sum(t["bytes"] for t in tiles)
+        phone = man_bytes + sum(t["bytes"] for t in tiles if t["tier"] == 0)
+        print(f"desi: levels {[t['count'] for t in tiles]} rows; a desktop {desk} B, a phone {phone} B")
+        if desk > DESKTOP_BYTES or phone > PHONE_BYTES:
+            raise SystemExit(f"desi: over the budget (desktop {desk} of {DESKTOP_BYTES}, phone {phone} of {PHONE_BYTES})")
         for t in tiles:
             (OUT_DIR / t["file"]).write_bytes(t["_bin"])
         OUT_JSON.write_text(json.dumps(man, indent=1, ensure_ascii=False) + "\n")

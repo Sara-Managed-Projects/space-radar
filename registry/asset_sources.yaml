@@ -477,18 +477,18 @@ sources:
     licence: "CC BY 4.0 (DESI Collaboration et al. 2026, Data Release 1 of the Dark Energy Spectroscopic Instrument, AJ 171, 285; arXiv:2503.14745), with DESI's acknowledgement text (CREDITS.md 3l-2)"
     licence_read: "\"The DR1 data are released under the Creative Commons Attribution 4.0 International License (CC BY 4.0). Use of DESI data requires including the citation and acknowledgment text given on the Data License and Acknowledgments page.\" (https://data.desi.lbl.gov/doc/releases/dr1/, read 2026-12-02); the acknowledgement text and \"Indicate if any changes are made\" (https://data.desi.lbl.gov/doc/acknowledgments/, read 2026-12-02)"
     licence_url: https://data.desi.lbl.gov/doc/acknowledgments/
-    licence_note: "Changed here, as CC BY 4.0 asks to say: a seeded random 4.5 % sample, quantised (20 arcseconds, 0.00004 in z), split into four tiles, and a footprint mask drawn from the catalogues on a 0.5 degree grid (kept in registry/desi/footprint-masks.json), shipped as its smoothed outline; nothing is fitted. The catalogues: DESI Collaboration et al. 2025, DESI 2024 II (arXiv:2411.12020); Ross et al. 2025, JCAP 01, 125."
+    licence_note: "Changed here, as CC BY 4.0 asks to say: a seeded random sample, denser near us (four levels of detail, scripts/build_deep_desi.py LEVELS: up to 43 % of the bright galaxies within z 0.1, about 3 % past z 0.3, 2.6 % of the red ones), quantised (20 arcseconds, 0.00004 in z), one tile per level, and a footprint mask drawn from the catalogues on a 0.5 degree grid (kept in registry/desi/footprint-masks.json), shipped as its smoothed outline; nothing is fitted. The catalogues: DESI Collaboration et al. 2025, DESI 2024 II (arXiv:2411.12020); Ross et al. 2025, JCAP 01, 125."
     account: none
     cost: none
     offline: shipped
     checked: 2026-12-02
     pins:
-      - {file: site/data/deep/desi.json, sha256: 354ecd1edf02fdb25e48c7ccbdb9d1f13c38d6459d59f17e4d80b925c7363ccb}
+      - {file: site/data/deep/desi.json, sha256: fb0595d36b1d1c3046a2e2f3b1aa0f0f007a4d8af1f026245915ac2d80393691}
       - {file: registry/desi/footprint-masks.json, sha256: a11ea518b25d892924b418e9b6f6f742700a0ad4ddbacc8731237478a11f437a}
-      - {file: site/data/deep/desi-0.bin, sha256: b3c7ad234538b7d59812a75214c8d027c26818cd6c3d13a8dce72bd0ffeba02f}
-      - {file: site/data/deep/desi-1.bin, sha256: 57a03d934b9a69ed7d38fc037394f736e4b2f6be6cf65d60aa18d3ebf2f4517c}
-      - {file: site/data/deep/desi-2.bin, sha256: 790d151d436119d5340d43d6d5f1beed7bcb39223e8c8a9ee9936d3586d76570}
-      - {file: site/data/deep/desi-3.bin, sha256: 865464ad81008250226d941c799dcaf4b615a99aa171f4c882699a6cc384ea6b}
+      - {file: site/data/deep/desi-0.bin, sha256: c5e8e8a097298b2c1b8c5e1e2379be5c59549ab7d5f811d97047f0afd276c0ae}
+      - {file: site/data/deep/desi-1.bin, sha256: 4aa25c4d3a4077800a1be25f245e57e39709ed4911cfea50d143296d5e0fdfcf}
+      - {file: site/data/deep/desi-2.bin, sha256: ac710545f950583b201f64267aaa5d9456d3e40954257d95d622752e601642c2}
+      - {file: site/data/deep/desi-3.bin, sha256: 4a795dfb10be6487722f090c455df9ebadf6df511fd471c1fe5ca0320844048c}
   # 0076 W3-b
   # The Ring Nebula hero's light (internal spec 0076 W3-b, #872): scripts/build_deep_ring.py takes the stars out of the
   # ESA/Hubble photograph already shipped (heic1310a, the esa-hubble row above) and nothing is fetched. A row of its

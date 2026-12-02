@@ -2,35 +2,47 @@
  "version": 1,
  "built": "2026-12-02",
  "stride": 6,
- "count": 274342,
+ "count": 479408,
  "tiles": [
   {
    "file": "desi-0.bin",
-   "count": 68586,
-   "bytes": 411532,
-   "sha256": "b3c7ad234538b7d59812a75214c8d027c26818cd6c3d13a8dce72bd0ffeba02f",
-   "red": 23925
+   "level": 0,
+   "tier": 0,
+   "nearZ": null,
+   "count": 152272,
+   "bytes": 913648,
+   "sha256": "c5e8e8a097298b2c1b8c5e1e2379be5c59549ab7d5f811d97047f0afd276c0ae",
+   "red": 29968
   },
   {
    "file": "desi-1.bin",
-   "count": 68586,
-   "bytes": 411532,
-   "sha256": "57a03d934b9a69ed7d38fc037394f736e4b2f6be6cf65d60aa18d3ebf2f4517c",
-   "red": 24125
+   "level": 1,
+   "tier": 0,
+   "nearZ": 0.12,
+   "count": 85819,
+   "bytes": 514930,
+   "sha256": "4aa25c4d3a4077800a1be25f245e57e39709ed4911cfea50d143296d5e0fdfcf",
+   "red": 0
   },
   {
    "file": "desi-2.bin",
-   "count": 68585,
-   "bytes": 411526,
-   "sha256": "790d151d436119d5340d43d6d5f1beed7bcb39223e8c8a9ee9936d3586d76570",
-   "red": 24132
+   "level": 2,
+   "tier": 1,
+   "nearZ": null,
+   "count": 100230,
+   "bytes": 601396,
+   "sha256": "ac710545f950583b201f64267aaa5d9456d3e40954257d95d622752e601642c2",
+   "red": 25835
   },
   {
    "file": "desi-3.bin",
-   "count": 68585,
-   "bytes": 411526,
-   "sha256": "865464ad81008250226d941c799dcaf4b615a99aa171f4c882699a6cc384ea6b",
-   "red": 24056
+   "level": 3,
+   "tier": 2,
+   "nearZ": 0.11,
+   "count": 141087,
+   "bytes": 846538,
+   "sha256": "4a795dfb10be6487722f090c455df9ebadf6df511fd471c1fe5ca0320844048c",
+   "red": 0
   }
  ],
  "row": "uint16 RA (x 360/65536 deg), int16 Dec (x 90/32767 deg), uint16: bit 15 the sample (0 BGS, 1 LRG), bits 0-14 z (x zMax/32767); little-endian, after a 16-byte head SRDS, version, count, stride",
@@ -39,8 +51,13 @@
   "bgs": {
    "name": "Bright Galaxy Survey (BGS_BRIGHT, r < 19.5)",
    "inCatalogue": 3957865,
-   "drawn": 178104,
-   "share": 0.045,
+   "drawn": 423605,
+   "byLevel": [
+    122304,
+    85819,
+    74395,
+    141087
+   ],
    "z": [
     0.01,
     0.5
@@ -49,8 +66,13 @@
   "lrg": {
    "name": "Luminous red galaxies (LRG)",
    "inCatalogue": 2138627,
-   "drawn": 96238,
-   "share": 0.045,
+   "drawn": 55803,
+   "byLevel": [
+    29968,
+    0,
+    25835,
+    0
+   ],
    "z": [
     0.4,
     1.1
@@ -58,6 +80,145 @@
   }
  },
  "seed": 826,
+ "levels": {
+  "about": "the share of each sample's catalogue each level takes at redshift z: flat + near / (1 + (z / z0)^4); a level is one tile, fetched from the tier `tier` up (scene/deep/desi.js)",
+  "rows": [
+   {
+    "level": 0,
+    "tier": 0,
+    "bgs": {
+     "flat": 0.012,
+     "near": 0.1,
+     "z0": 0.1
+    },
+    "lrg": {
+     "flat": 0.014,
+     "near": 0.0,
+     "z0": null
+    }
+   },
+   {
+    "level": 1,
+    "tier": 0,
+    "bgs": {
+     "flat": 0.0,
+     "near": 0.085,
+     "z0": 0.12
+    },
+    "lrg": {
+     "flat": 0.0,
+     "near": 0.0,
+     "z0": null
+    }
+   },
+   {
+    "level": 2,
+    "tier": 1,
+    "bgs": {
+     "flat": 0.008,
+     "near": 0.028,
+     "z0": 0.16
+    },
+    "lrg": {
+     "flat": 0.012,
+     "near": 0.0,
+     "z0": null
+    }
+   },
+   {
+    "level": 3,
+    "tier": 2,
+    "bgs": {
+     "flat": 0.0,
+     "near": 0.16,
+     "z0": 0.11
+    },
+    "lrg": {
+     "flat": 0.0,
+     "near": 0.0,
+     "z0": null
+    }
+   }
+  ],
+  "shareAt": {
+   "bgs": [
+    [
+     0.02,
+     0.3926
+    ],
+    [
+     0.05,
+     0.3778
+    ],
+    [
+     0.1,
+     0.2467
+    ],
+    [
+     0.15,
+     0.1129
+    ],
+    [
+     0.2,
+     0.0572
+    ],
+    [
+     0.3,
+     0.0283
+    ],
+    [
+     0.45,
+     0.0217
+    ],
+    [
+     0.7,
+     0.0203
+    ],
+    [
+     1.0,
+     0.0201
+    ]
+   ],
+   "lrg": [
+    [
+     0.02,
+     0.026
+    ],
+    [
+     0.05,
+     0.026
+    ],
+    [
+     0.1,
+     0.026
+    ],
+    [
+     0.15,
+     0.026
+    ],
+    [
+     0.2,
+     0.026
+    ],
+    [
+     0.3,
+     0.026
+    ],
+    [
+     0.45,
+     0.026
+    ],
+    [
+     0.7,
+     0.026
+    ],
+    [
+     1.0,
+     0.026
+    ]
+   ]
+  }
+ },
  "footprint": {
   "grid": "equal-area: 0.5 deg bands in Dec from -90, round(360 cos(dec) / 0.5) cells each, RA from 0; 165016 cells",
   "deg": 0.5,
@@ -2557,6 +2718,6 @@
    }
   },
   "catalogues": "LSS clustering catalogues v1.5: DESI Collaboration et al. 2025, DESI 2024 II (arXiv:2411.12020); Ross et al. 2025, JCAP 01, 125",
-  "licence": "CC BY 4.0 (https://data.desi.lbl.gov/doc/acknowledgments/, read 2026-12-02); changed here: a random sample, quantised, with a footprint drawn from it"
+  "licence": "CC BY 4.0 (https://data.desi.lbl.gov/doc/acknowledgments/, read 2026-12-02); changed here: a random sample, denser near us (levels of detail), quantised, with a footprint drawn from it"
  }
 }
