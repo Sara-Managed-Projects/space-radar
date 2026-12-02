@@ -274,7 +274,7 @@ console.warn = warn;
     check(ahead / seen > 0.5, `${name}: the survey is in front of the camera (${(100 * ahead / seen).toFixed(0)} % of level 0 within 40 degrees of the line of sight)`);
     // Round 4b: the fan inside the part of the screen the chrome leaves clear (the panel, the timeline bar, the survey line's box).
     check(p.box.x0 >= p.safe.x0 - 1e-9 && p.box.x1 <= p.safe.x1 + 1e-9 && p.box.y0 >= p.safe.y0 - 1e-9 && p.box.y1 <= p.safe.y1 + 1e-9, `${name}: the fan falls inside the clear part of the screen (fan x ${p.box.x0.toFixed(2)}..${p.box.x1.toFixed(2)}, y ${p.box.y0.toFixed(2)}..${p.box.y1.toFixed(2)}; clear x ${p.safe.x0.toFixed(2)}..${p.safe.x1.toFixed(2)}, y ${p.safe.y0.toFixed(2)}..${p.safe.y1.toFixed(2)})`);
-    if (aspect > 1) check(p.distanceMly >= 3000 && p.distanceMly <= 7500 && !p.tall, `${name}: ${(p.distanceMly / 1000).toFixed(1)} billion light-years from the fan's middle (3 to 7.5)`);
+    if (aspect > 1) check(p.distanceMly >= 3000 && p.distanceMly <= 5500 && !p.tall, `${name}: ${(p.distanceMly / 1000).toFixed(1)} billion light-years from the fan's middle (3 to 5.5)`);
     else check(p.distanceMly > 3000 && p.distanceMly <= D.ARRIVAL.maxMly && p.tall, `${name}: farther, so the fan's width fits (${(p.distanceMly / 1000).toFixed(1)} billion light-years)`);
     const w = webPose(aspect, 45, null);
     check(Math.abs(w.distanceKm / (p.distanceMly * 1e6 * LY_KM) - 1) < 1e-9 && w.targetKm.every((v, i) => Math.abs(v - p.target[i] * 1e6 * LY_KM) <= 1e-9 * p.distanceMly * 1e6 * LY_KM), `${name}: ui/webrung.js flies to that pose`);
@@ -288,9 +288,9 @@ console.warn = warn;
   check(phone.top > 0.25 && phone.bottom > 0.3 && phone.left < 0.05, `a phone's clear part: ${JSON.stringify(phone)}`);
   const pp = D.arrivalPose(390 / 844, 45, phone);
   check(pp.tall && pp.box.y1 <= pp.safe.y1 + 1e-9 && pp.box.y0 >= pp.safe.y0 - 1e-9 && pp.distanceMly <= D.ARRIVAL.maxMly, `a phone's fan clears its top and its foot (${(pp.distanceMly / 1000).toFixed(1)} billion light-years)`);
-  // Issue #731: BOTH caps inside the clear part. Round 4b framed the north alone and the southern cap ran under the timeline bar.
-  // Every corner of the bright galaxies' outer rings (the manifest's, not the arrival's coarse copy), the north's at the framed radius
-  // and the south's at `south` of it, falls inside the clear part, in perspective, on a desktop and on a phone, measured or not.
+  // Issue #731: the southern wedge. Round 4b's framing stays (square to the north's fan, about 5 billion light-years back on a
+  // desktop); a wide screen turns the view half round its line of sight so the fan opens DOWN from the Sun and the southern wedge
+  // goes up and off the top, never under the timeline bar. The camera is never tilted off the north fan's axis.
   {
     const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
     const d2r = Math.PI / 180;
@@ -299,34 +299,48 @@ console.warn = warn;
       const c = Math.cos(dec * d2r), q = [c * Math.cos(ra * d2r), c * Math.sin(ra * d2r), Math.sin(dec * d2r)];
       return [q[0], q[1] * Math.cos(OBL) + q[2] * Math.sin(OBL), -q[1] * Math.sin(OBL) + q[2] * Math.cos(OBL)];
     };
-    // The bright galaxies' rings: the fan framed is theirs (the red ones start past z 0.4, far beyond the framed radius).
-    const outer = rings.filter((r) => !r.hole && r.sample === 'bgs');
-    // The arrival's coarse rings are the manifest's own corners.
-    for (const [cap, mine] of [['ngc', D.ARRIVAL.caps.north], ['sgc', D.ARRIVAL.caps.south]]) {
-      const full = rings.filter((r) => r.sample === 'bgs' && r.cap === cap && !r.hole).flatMap((r) => r.pts);
-      const far = mine.filter(([ra, dec]) => !full.some(([fr, fd]) => Math.abs(((fr - ra + 540) % 360) - 180) <= 0.5 && Math.abs(fd - dec) <= 0.5));
-      check(mine.length >= 16 && far.length === 0, `the arrival's ${cap} ring is the manifest's corners (${far.length} of ${mine.length} not)`);
+    const axis = unitOf(D.ARRIVAL.ra, D.ARRIVAL.dec);
+    const ew = [-Math.sin(D.ARRIVAL.ra * d2r), Math.cos(D.ARRIVAL.ra * d2r), 0];
+    const ewEcl = [ew[0], ew[1] * Math.cos(OBL) + ew[2] * Math.sin(OBL), -ew[1] * Math.sin(OBL) + ew[2] * Math.cos(OBL)];
+    // The arrival's coarse southern ring is the manifest's own corners.
+    const sgcPts = rings.filter((r) => r.sample === 'bgs' && r.cap === 'sgc' && !r.hole).flatMap((r) => r.pts);
+    const stray = D.ARRIVAL.south.filter(([ra, dec]) => !sgcPts.some(([fr, fd]) => Math.abs(((fr - ra + 540) % 360) - 180) <= 0.5 && Math.abs(fd - dec) <= 0.5));
+    check(D.ARRIVAL.south.length >= 16 && stray.length === 0, `the arrival's southern ring is the manifest's corners (${stray.length} of ${D.ARRIVAL.south.length} not)`);
+    // The south's galaxies drawn (level 0, every one in the southern cap's bright or red outline).
+    const sgcRings = rings.filter((r) => r.cap === 'sgc');
+    const inSouth = (ra, dec) => sgcRings.some((r) => !r.hole && inside(r, ra, dec)) && !sgcRings.some((r) => r.hole && inside(r, ra, dec));
+    const pts0 = D.pointsOf(D.parseTile(buf(MAN.tiles[0].file)), MAN.zMax, table);
+    const south = [];
+    for (let i = 0; i < pts0.count; i++) {
+      const v = [pts0.pos[i * 3], pts0.pos[i * 3 + 1], pts0.pos[i * 3 + 2]];
+      const r = Math.hypot(...v);
+      if (r < D.SHAPE.in[0]) continue;
+      const q = eclToEq(v.map((x) => x / r));
+      const ra = (Math.atan2(q[1], q[0]) * 180 / Math.PI + 360) % 360, dec = Math.asin(q[2]) * 180 / Math.PI;
+      if (inSouth(ra, dec)) south.push(v);
     }
-    for (const [name, aspect, safe] of [['a desktop, measured', 1600 / 900, desk], ['a wide screen', 1600 / 900, null], ['a phone, measured', 390 / 844, phone], ['a phone', 390 / 844, null]]) {
+    check(south.length > 1000, `the southern cap's drawn galaxies at level 0: ${south.length}`);
+    // Each sample's outline as drawn, at its far end.
+    const farOf = { bgs: comovingLy(MAN.samples.bgs.z[1]) / 1e6, lrg: comovingLy(MAN.samples.lrg.z[1]) / 1e6 };
+    const onScreen = (q) => q && q[0] >= -1 && q[0] <= 1 && q[1] >= -1 && q[1] <= 1;
+    for (const [name, aspect, safe] of [['a desktop, measured', 1600 / 900, desk], ['a wide screen', 1600 / 900, null], ['a 4:3 screen', 4 / 3, null], ['a phone, measured', 390 / 844, phone], ['a phone', 390 / 844, null]]) {
       const p = D.arrivalPose(aspect, 45, safe);
-      const R = p.tall ? D.ARRIVAL.radiusTallMly : D.ARRIVAL.radiusMly;
-      let out = 0, n = 0;
-      const span = { ngc: [Infinity, -Infinity, Infinity, -Infinity], sgc: [Infinity, -Infinity, Infinity, -Infinity] };
-      for (const r of outer) {
-        const k = r.cap === 'sgc' ? D.ARRIVAL.south : 1;
-        for (const [ra, dec] of r.pts) {
-          const q = p.project(unitOf(ra, dec).map((v) => v * R * k));
-          n += 1;
-          if (!q || q[0] < p.safe.x0 - 1e-9 || q[0] > p.safe.x1 + 1e-9 || q[1] < p.safe.y0 - 1e-9 || q[1] > p.safe.y1 + 1e-9) { out += 1; continue; }
-          const s = span[r.cap]; s[0] = Math.min(s[0], q[0]); s[1] = Math.max(s[1], q[0]); s[2] = Math.min(s[2], q[1]); s[3] = Math.max(s[3], q[1]);
-        }
+      check(Math.abs(dot(p.side, axis)) < 1e-9 && Math.abs(dot(p.side, ewEcl)) < 1e-9, `${name}: the camera is square to the north's fan, on its axis (never tilted)`);
+      check(p.box.x0 >= p.safe.x0 - 1e-9 && p.box.x1 <= p.safe.x1 + 1e-9 && p.box.y0 >= p.safe.y0 - 1e-9 && p.box.y1 <= p.safe.y1 + 1e-9, `${name}: the north fan's outline is inside the clear part`);
+      let shown = 0, n = 0;
+      for (const r of sgcRings.filter((r) => !r.hole)) for (const [ra, dec] of r.pts) { n += 1; if (onScreen(p.project(unitOf(ra, dec).map((v) => v * farOf[r.sample])))) shown += 1; }
+      check(n > 100 && shown === 0, `${name}: the southern cap's outline as drawn is wholly off screen (${shown} of ${n} corners on it)`);
+      let foot = 0;
+      for (const v of south) { const q = p.project(v); if (onScreen(q) && q[1] < p.safe.y0) foot += 1; }
+      const sun = p.project([0, 0, 0]);
+      if (!p.tall) {
+        check(p.turned && !p.foot && foot === 0, `${name}: the fan opens down from the Sun and no southern galaxy shows under the foot's chrome (${foot} of ${south.length}), ${(p.distanceMly / 1000).toFixed(1)} billion light-years back`);
+      } else {
+        // A phone keeps round 4b's way: the fan on its side, the southern wedge off the screen's side.
+        const mid = south.reduce((acc, v) => acc.map((x, i) => x + v[i] / south.length), [0, 0, 0]);
+        const m = p.project(mid);
+        check(!p.turned && m && Math.abs(m[0] - sun[0]) > 2 * Math.abs(m[1] - sun[1]), `${name}: the southern wedge runs off the side of the screen, as round 4b (${foot} of ${south.length} under the foot, at the far corner)`);
       }
-      check(n > 300 && out === 0, `${name}: both caps' outlines (${n} corners, the south at ${D.ARRIVAL.south} of the north's ${R} Mly) fall inside the clear part (${out} outside)`);
-      // The north stays the hero: its outline takes more of the screen than the south's, and the south leans away from the camera.
-      const area = (s) => (s[1] - s[0]) * (s[3] - s[2]);
-      check(area(span.ngc) > 1.2 * area(span.sgc), `${name}: the north cap is the hero (${area(span.ngc).toFixed(2)} of the screen's NDC against the south's ${area(span.sgc).toFixed(2)})`);
-      const sMid = D.ARRIVAL.caps.south.reduce((acc, [ra, dec]) => acc.map((v, i) => v + unitOf(ra, dec)[i]), [0, 0, 0]);
-      check(dot(sMid, p.side) < 0, `${name}: the southern cap leans away from the camera`);
     }
   }
 
