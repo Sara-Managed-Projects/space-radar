@@ -79,6 +79,13 @@ const readWhite = (mode = 'all') => {
 // so a white core that is another layer's is named as such.
 const whiteCheck = async (name) => {
   const row = { all: readWhite('all'), only: readWhite('only'), without: readWhite('without') };
+  // Whose white is it, when not the survey's: the view's white pixels with each other top-level thing hidden in turn.
+  if (row.without.white > 0) {
+    row.byOwner = {};
+    const owners = [];
+    sr.scene.traverse((o) => { if (o.name && o.parent && (o.parent === sr.scene || o.parent.name === 'deep-sky') && o.name !== 'deep-desi') owners.push(o); });
+    for (const o of owners.slice(0, 40)) { const v = o.visible; if (!v) continue; o.visible = false; const r = readWhite('all'); o.visible = v; if (r.white < row.all.white) row.byOwner[o.name] = row.all.white - r.white; }
+  }
   if (row.only.white > 0) out.problems.push(`${name}: the survey alone has ${row.only.white} white pixels (the cap)`);
   return row;
 };
@@ -94,7 +101,7 @@ const snap = async (name, note, settleMs = 3000) => {
   if (drawn && !(d.footprint && row.line && row.line.shown)) out.problems.push(`${name}: the points are drawn without the footprint or the line`);
   if (row.line && row.line.shown && !drawn) out.problems.push(`${name}: the survey line is up without the points`);
   if (drawn) row.white = await whiteCheck(name);
-  await shot(name, `${note} | ${row.fromSunGly} Gly from the Sun; DESI ${d ? `${d.on ? 'drawn' : 'off'}, fade ${d.fade}, ${d.points} points in ${d.tiles} tiles, footprint ${d.footprint}, fog ${d.fogMly} Mly` : 'not built'}; line ${row.line && row.line.shown ? 'up' : 'down'}; ${row.cost ? row.cost.calls : '?'} calls; survey alone: white ${row.white ? row.white.only.white : '-'}, brightest ${row.white ? row.white.only.max : '-'}; white without it ${row.white ? row.white.without.white : '-'}; p50 ${f.p50Ms} ms`);
+  await shot(name, `${note} | ${row.fromSunGly} Gly from the Sun; DESI ${d ? `${d.on ? 'drawn' : 'off'}, fade ${d.fade}, ${d.points} points in ${d.tiles} tiles, footprint ${d.footprint}, fog ${d.fogMly} Mly` : 'not built'}; line ${row.line && row.line.shown ? 'up' : 'down'}; ${row.cost ? row.cost.calls : '?'} calls; survey alone: white ${row.white ? row.white.only.white : '-'}, brightest ${row.white ? row.white.only.max : '-'}; white without it ${row.white ? row.white.without.white : '-'}${row.white && row.white.byOwner ? ` (${Object.entries(row.white.byOwner).map(([k, v]) => `${k} ${v}`).join(', ')})` : ''}; p50 ${f.p50Ms} ms`);
   return row;
 };
 
