@@ -288,61 +288,6 @@ console.warn = warn;
   check(phone.top > 0.25 && phone.bottom > 0.3 && phone.left < 0.05, `a phone's clear part: ${JSON.stringify(phone)}`);
   const pp = D.arrivalPose(390 / 844, 45, phone);
   check(pp.tall && pp.box.y1 <= pp.safe.y1 + 1e-9 && pp.box.y0 >= pp.safe.y0 - 1e-9 && pp.distanceMly <= D.ARRIVAL.maxMly, `a phone's fan clears its top and its foot (${(pp.distanceMly / 1000).toFixed(1)} billion light-years)`);
-  // Issue #731: the southern wedge. Round 4b's framing stays (square to the north's fan, about 5 billion light-years back on a
-  // desktop); a wide screen turns the view half round its line of sight so the fan opens DOWN from the Sun and the southern wedge
-  // goes up and off the top, never under the timeline bar. The camera is never tilted off the north fan's axis.
-  {
-    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-    const d2r = Math.PI / 180;
-    const OBL = 23.4392911 * d2r;
-    const unitOf = (ra, dec) => {
-      const c = Math.cos(dec * d2r), q = [c * Math.cos(ra * d2r), c * Math.sin(ra * d2r), Math.sin(dec * d2r)];
-      return [q[0], q[1] * Math.cos(OBL) + q[2] * Math.sin(OBL), -q[1] * Math.sin(OBL) + q[2] * Math.cos(OBL)];
-    };
-    const axis = unitOf(D.ARRIVAL.ra, D.ARRIVAL.dec);
-    const ew = [-Math.sin(D.ARRIVAL.ra * d2r), Math.cos(D.ARRIVAL.ra * d2r), 0];
-    const ewEcl = [ew[0], ew[1] * Math.cos(OBL) + ew[2] * Math.sin(OBL), -ew[1] * Math.sin(OBL) + ew[2] * Math.cos(OBL)];
-    // The arrival's coarse southern ring is the manifest's own corners.
-    const sgcPts = rings.filter((r) => r.sample === 'bgs' && r.cap === 'sgc' && !r.hole).flatMap((r) => r.pts);
-    const stray = D.ARRIVAL.south.filter(([ra, dec]) => !sgcPts.some(([fr, fd]) => Math.abs(((fr - ra + 540) % 360) - 180) <= 0.5 && Math.abs(fd - dec) <= 0.5));
-    check(D.ARRIVAL.south.length >= 16 && stray.length === 0, `the arrival's southern ring is the manifest's corners (${stray.length} of ${D.ARRIVAL.south.length} not)`);
-    // The south's galaxies drawn (level 0, every one in the southern cap's bright or red outline).
-    const sgcRings = rings.filter((r) => r.cap === 'sgc');
-    const inSouth = (ra, dec) => sgcRings.some((r) => !r.hole && inside(r, ra, dec)) && !sgcRings.some((r) => r.hole && inside(r, ra, dec));
-    const pts0 = D.pointsOf(D.parseTile(buf(MAN.tiles[0].file)), MAN.zMax, table);
-    const south = [];
-    for (let i = 0; i < pts0.count; i++) {
-      const v = [pts0.pos[i * 3], pts0.pos[i * 3 + 1], pts0.pos[i * 3 + 2]];
-      const r = Math.hypot(...v);
-      if (r < D.SHAPE.in[0]) continue;
-      const q = eclToEq(v.map((x) => x / r));
-      const ra = (Math.atan2(q[1], q[0]) * 180 / Math.PI + 360) % 360, dec = Math.asin(q[2]) * 180 / Math.PI;
-      if (inSouth(ra, dec)) south.push(v);
-    }
-    check(south.length > 1000, `the southern cap's drawn galaxies at level 0: ${south.length}`);
-    // Each sample's outline as drawn, at its far end.
-    const farOf = { bgs: comovingLy(MAN.samples.bgs.z[1]) / 1e6, lrg: comovingLy(MAN.samples.lrg.z[1]) / 1e6 };
-    const onScreen = (q) => q && q[0] >= -1 && q[0] <= 1 && q[1] >= -1 && q[1] <= 1;
-    for (const [name, aspect, safe] of [['a desktop, measured', 1600 / 900, desk], ['a wide screen', 1600 / 900, null], ['a 4:3 screen', 4 / 3, null], ['a phone, measured', 390 / 844, phone], ['a phone', 390 / 844, null]]) {
-      const p = D.arrivalPose(aspect, 45, safe);
-      check(Math.abs(dot(p.side, axis)) < 1e-9 && Math.abs(dot(p.side, ewEcl)) < 1e-9, `${name}: the camera is square to the north's fan, on its axis (never tilted)`);
-      check(p.box.x0 >= p.safe.x0 - 1e-9 && p.box.x1 <= p.safe.x1 + 1e-9 && p.box.y0 >= p.safe.y0 - 1e-9 && p.box.y1 <= p.safe.y1 + 1e-9, `${name}: the north fan's outline is inside the clear part`);
-      let shown = 0, n = 0;
-      for (const r of sgcRings.filter((r) => !r.hole)) for (const [ra, dec] of r.pts) { n += 1; if (onScreen(p.project(unitOf(ra, dec).map((v) => v * farOf[r.sample])))) shown += 1; }
-      check(n > 100 && shown === 0, `${name}: the southern cap's outline as drawn is wholly off screen (${shown} of ${n} corners on it)`);
-      let foot = 0;
-      for (const v of south) { const q = p.project(v); if (onScreen(q) && q[1] < p.safe.y0) foot += 1; }
-      const sun = p.project([0, 0, 0]);
-      if (!p.tall) {
-        check(p.turned && !p.foot && foot === 0, `${name}: the fan opens down from the Sun and no southern galaxy shows under the foot's chrome (${foot} of ${south.length}), ${(p.distanceMly / 1000).toFixed(1)} billion light-years back`);
-      } else {
-        // A phone keeps round 4b's way: the fan on its side, the southern wedge off the screen's side.
-        const mid = south.reduce((acc, v) => acc.map((x, i) => x + v[i] / south.length), [0, 0, 0]);
-        const m = p.project(mid);
-        check(!p.turned && m && Math.abs(m[0] - sun[0]) > 2 * Math.abs(m[1] - sun[1]), `${name}: the southern wedge runs off the side of the screen, as round 4b (${foot} of ${south.length} under the foot, at the far corner)`);
-      }
-    }
-  }
 
 }
 check(D.SHAPE.in[0] === D.SHAPE.loadMly && D.SHAPE.in[0] === 150 && D.SHAPE.in[1] === 400, `the fade starts at the rung's 150 million light-years, where the tiles are fetched, and is whole by 400 (${D.SHAPE.in.join(' to ')})`);

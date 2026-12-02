@@ -16,12 +16,6 @@
 // the fan opens upwards from the Sun, inside the part of the screen the chrome leaves clear. A phone has the fan on its side,
 // shorter, and stands farther back (at most 10 billion) so it fits between the survey line and the sheet (desi.js ARRIVAL, arrivalPose).
 //
-// THE SOUTHERN WEDGE (issue #731). The survey's second wedge opens from the Sun on the far side of the north's axis, so seen square
-// it falls down the screen from the Sun, and at 1600 x 900 its near part ran under the timeline bar. Its apex is the Sun, so no aim
-// keeps it off screen; the view stays square and as far back, and a wide screen turns it half round its line of sight: the fan
-// opens DOWN from the Sun and the wedge goes up and off the top, clear of the bar. The camera's up comes from the pose, so the
-// rig's flyTo below needs nothing new. A phone keeps round 4b's way, its wedge off the side.
-//
 // THE CLEAR PART (round 4b). The fan is framed inside what the page's chrome leaves clear, measured on the press: the side panel
 // and the rail, the top bar, the timeline bar and a phone's sheet, and the room the survey line will take once the points are
 // drawn (it is not up yet when the flight starts). At 1600 x 900 round 4's arrival had the fan's lower half under the timeline

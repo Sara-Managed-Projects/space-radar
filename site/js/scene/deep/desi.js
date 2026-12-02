@@ -93,14 +93,6 @@ export const SHAPE = {
  * height: round 4b, so the panel, the timeline bar and the survey line's box never cover it), as much of it as `fill` of that part,
  * never nearer than minMly nor farther than maxMly. A wide clear part has the fan opening upwards from the Sun; a tall one (a phone)
  * has it on its side, shorter (radiusTallMly), so it is not a speck.
- * THE SOUTHERN WEDGE (issue #731). The survey's second, smaller wedge (the southern galactic cap, `south`: every eighth corner of
- * the bright galaxies' outer ring there, tests/test_desi.mjs holds them to the manifest's) opens from the Sun on the far side of
- * the north's axis, so it falls DOWN the screen from the Sun, and at 1600 x 900 its near part ran under the timeline bar. Its
- * apex is the Sun, which the fan's framing keeps on screen, so no aim or offset of a square view puts the wedge wholly off
- * screen; and seen square it always crosses the screen's foot. So the camera stays square to the north's fan, the same distance
- * back, and only turns the view round its line of sight: the fan opens DOWN from the Sun when the wedge would cross the chrome
- * at the foot (`foot`), and the wedge goes up and off the top, its outline off screen. Never tilted off the fan's axis (round
- * 731's 35 degree tilt blew the fan into a cloud). A phone's fan is on its side, and its wedge goes off the side, clear of the foot.
  */
 export const ARRIVAL = {
   ra: 185, dec: 32,       // the northern cap's middle (degrees)
@@ -116,11 +108,6 @@ export const ARRIVAL = {
   // timeline and sheet at the foot. ui/webrung.js measures the live page instead.
   safeWide: { left: 0.25, right: 0.05, top: 0.12, bottom: 0.16 },
   safeTall: { left: 0.03, right: 0.03, top: 0.27, bottom: 0.27 },
-  // The southern wedge (RA, Dec in degrees): every eighth corner of the bright galaxies' outer ring in the southern cap, to half a
-  // degree (scripts/build_deep_desi.py outline_of), and the distances it is checked at, Mly: from the survey's fade to well past
-  // where it leaves the screen.
-  south: [[63, -19.5], [70, -11], [71.5, 1], [57.5, -1], [37.5, 9], [39, 25.5], [28.5, 33], [5, 32], [336, 32], [317, 16], [307, -5], [316.5, -12.5], [327, -14], [338.5, -9.5], [347, -11], [0, -9.5], [11.5, -3.5], [19.5, -12.5], [24, -17.5], [23.5, -7.5], [28.5, -11.5], [33, -10.5], [43, -12], [52, -18]],
-  southMly: [150, 12000],
 };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const smooth = (x, a, b) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
@@ -252,9 +239,7 @@ export function lineWords(manifest, drawn) {
  * The arrival's pose (ARRIVAL above) for a screen `aspect` wide to tall, a vertical field of view `fovDeg`, and the clear part of the
  * screen `safe` ({left, right, top, bottom}, shares; ARRIVAL.safeWide or safeTall by default): on the sun-inertial (ecliptic) axes,
  * `target` the look-at point in Mly from the Sun, `side` the unit vector from it to the camera, `up` the camera's up, and
- * `distanceMly` how far back it stands; `box` is where the fan falls on the screen, in NDC (x right, y up), `project(p)` puts any
- * point (Mly about the Sun) there, in perspective, `turned` whether the fan opens down, and `foot` whether the southern wedge still
- * shows under the clear part's foot. Pure.
+ * `distanceMly` how far back it stands; `box` is where the fan falls on the screen, in NDC (x right, y up). Pure.
  */
 export function arrivalPose(aspect = 16 / 9, fovDeg = 45, safe = null) {
   const A = ARRIVAL;
@@ -272,11 +257,11 @@ export function arrivalPose(aspect = 16 / 9, fovDeg = 45, safe = null) {
   // The clear part in NDC.
   const x0 = -1 + 2 * S0.left, x1 = 1 - 2 * S0.right, y0 = -1 + 2 * S0.bottom, y1 = 1 - 2 * S0.top;
   const open = (A.openDeg * Math.PI) / 180;
-  // Both ways round (the fan's axis up, or on its side, shorter), and either way up (`sg`: -1 turns the view half round its line
-  // of sight). The fan's outline: the Sun, a little behind it, and its rim, in the screen's own axes (u right, v up).
-  const frame = (tall, sg) => {
+  // Both ways round (the fan's axis up, or on its side, shorter). The fan's outline: the
+  // Sun, a little behind it, and its rim, in the screen's own axes (u right, v up).
+  const frame = (tall) => {
     const R = tall ? A.radiusTallMly : A.radiusMly;
-    const up = (tall ? w : a).map((v) => v * sg);
+    const up = tall ? w : a;
     const right = norm(cross([-side[0], -side[1], -side[2]], up));
     const pts = [[0, 0, 0], a.map((v) => -v * A.back * R)];
     for (let k = 0; k <= 16; k++) { const t = -open + (2 * open * k) / 16; pts.push([0, 1, 2].map((i) => R * (a[i] * Math.cos(t) + w[i] * Math.sin(t)))); }
@@ -284,35 +269,20 @@ export function arrivalPose(aspect = 16 / 9, fovDeg = 45, safe = null) {
     const u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
     // Far enough back that the fan fits the clear part (the fan is in one plane square to the line of sight, all at that depth).
     const need = Math.max((u1 - u0) / (th * (x1 - x0)), (v1 - v0) / (tv * (y1 - y0))) / A.fill;
-    const distanceMly = clamp(need, A.minMly, A.maxMly);
-    // And the look-at point moved so the fan's middle falls on the clear part's middle.
-    const cu = (u0 + u1) / 2 - ((x0 + x1) / 2) * distanceMly * th;
-    const cv = (v0 + v1) / 2 - ((y0 + y1) / 2) * distanceMly * tv;
-    const ndc = (u, v) => [(u - cu) / (distanceMly * th), (v - cv) / (distanceMly * tv)];
-    const project = (p) => {
-      const dep = distanceMly - dot(p, side);
-      return dep > 0 ? [(dot(p, right) - cu) / (dep * th), (dot(p, up) - cv) / (dep * tv)] : null;
-    };
-    // Whether the southern wedge shows in the chrome at the screen's foot (on screen and under the clear part).
-    let foot = false;
-    for (let r = A.southMly[0]; r <= A.southMly[1] && !foot; r *= 1.15) {
-      for (const [ra, dec] of A.south) {
-        const q = project(unitOf(ra, dec).map((v) => v * r));
-        if (q && q[1] < y0 && q[1] >= -1 && q[0] >= -1 && q[0] <= 1) { foot = true; break; }
-      }
-    }
-    return { tall, up, right, need, distanceMly, cu, cv, lo: ndc(u0, v0), hi: ndc(u1, v1), project, foot };
+    return { tall, up, right, u0, u1, v0, v1, need };
   };
-  // The fan's axis up (the longer fan) when it fits within maxMly; else whichever stands nearer. A fan with its axis up is turned
-  // to open downwards when that keeps the southern wedge out of the foot's chrome (round 4b's look otherwise). A fan on its side
-  // (a phone) keeps round 4b's way: its wedge runs off the side of the screen.
-  const pick = (sg) => { const wd = frame(false, sg), os = frame(true, sg); return wd.need <= A.maxMly ? wd : (os.need < wd.need ? os : wd); };
-  const first = pick(1);
-  const turned = first.tall || !first.foot ? null : pick(-1);
-  const f = turned && !turned.tall && !turned.foot ? turned : first;
-  const { tall, up, right, distanceMly, cu, cv, lo, hi, project, foot } = f;
+  // The fan's axis up (the longer fan) when it fits within maxMly; else whichever stands nearer.
+  const wide = frame(false), onSide = frame(true);
+  const f = wide.need <= A.maxMly ? wide : (onSide.need < wide.need ? onSide : wide);
+  const { tall, up, right, u0, u1, v0, v1 } = f;
+  const distanceMly = clamp(Math.max((u1 - u0) / (th * (x1 - x0)), (v1 - v0) / (tv * (y1 - y0))) / A.fill, A.minMly, A.maxMly);
+  // And the look-at point moved so the fan's middle falls on the clear part's middle.
+  const cu = (u0 + u1) / 2 - ((x0 + x1) / 2) * distanceMly * th;
+  const cv = (v0 + v1) / 2 - ((y0 + y1) / 2) * distanceMly * tv;
   const target = [0, 1, 2].map((i) => right[i] * cu + up[i] * cv);
-  return { target, side, up, right, distanceMly, tall, turned: f === turned, foot, project, box: { x0: lo[0], x1: hi[0], y0: lo[1], y1: hi[1] }, safe: { x0, x1, y0, y1 } };
+  const ndc = (u, v) => [(u - cu) / (distanceMly * th), (v - cv) / (distanceMly * tv)];
+  const lo = ndc(u0, v0), hi = ndc(u1, v1);
+  return { target, side, up, right, distanceMly, tall, box: { x0: lo[0], x1: hi[0], y0: lo[1], y1: hi[1] }, safe: { x0, x1, y0, y1 } };
 }
 
 const VERT = /* glsl */ `
