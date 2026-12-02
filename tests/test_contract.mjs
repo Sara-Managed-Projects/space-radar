@@ -185,7 +185,7 @@ const CONTRACT = {
   // internal #423 (localdust.js): the Sun's neighbourhood in dust; the coordinator fetches it on the stellar rung
   'scene/deep/localdust.js': ['createLayer', 'parseDust', 'pointsOf', 'galToEcl', 'lookFor', 'fadeFor', 'UNDER_MEASURED', 'SHAPE', 'FILES', 'SHADERS'],
   // forge internal #21 (desi.js): DESI DR1's galaxies, their footprint and their credit; the coordinator builds it on the Local Group's stage
-  'scene/deep/desi.js': ['createLayer', 'parseTile', 'rowOf', 'distanceTable', 'mlyAt', 'pointsOf', 'cellsOf', 'maskOf', 'edgesOf', 'footprintPositions', 'fadeFor', 'tilesFor', 'lineWords', 'UNDER_MEASURED', 'SHAPE', 'FILES', 'SHADERS', 'TILES_BY_TIER'],
+  'scene/deep/desi.js': ['createLayer', 'parseTile', 'rowOf', 'distanceTable', 'mlyAt', 'pointsOf', 'ringsOf', 'outlinePositions', 'fadeFor', 'tilesFor', 'lineWords', 'UNDER_MEASURED', 'SHAPE', 'FILES', 'SHADERS', 'TILES_BY_TIER'],
   'scene/deep/globular.js': ['createLayer', 'kingDensity', 'kingSurface', 'kingTable', 'sampleRadius', 'giantCount', 'sampleGlobular', 'visibleLight', 'parseMembers', 'membersOf', 'fadeFor', 'seedOf', 'mulberry32', 'POINTS', 'MAX_DRAWN', 'FROM_PX', 'FULL_PX', 'LIMIT_MAG', 'limitFor', 'OPEN_MEMBERS', 'FLOOR', 'LF', 'UNDER_MEASURED', 'COPY_BLOCK', 'DRAWN', 'DRAWN_REAL', 'GM_FILES'],
   // 0076 W2-a (traverse.js): the Apollo 15 and 17 rover traverses, fetched by scene/tiles.js close to the Moon; pure parts for tests/test_traverse.mjs.
   'scene/traverse.js': ['createTraverses', 'parsePath', 'pathLengthKm', 'traverseFade', 'ribbonArrays', 'TRAVERSE_LOOK', 'DEPTH_PULL'],

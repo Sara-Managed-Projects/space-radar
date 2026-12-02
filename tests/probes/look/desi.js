@@ -51,6 +51,9 @@ const pair = async (name, note) => {
 try {
   sr.deselect();
   await stage('local-group', 9000);
+  // The tier pinned as desi-rung does: High (T2, four tiles) on a desktop-sized window, the phone's own pick otherwise.
+  if (innerWidth >= 768 && sr.quality && sr.quality.setChoice && sr.quality.offered().includes('high')) sr.quality.setChoice('high', { keep: false });
+  out.tierNow = sr.quality ? sr.quality.describe() : null;
   const glyU = (n) => (n * 1e9 * LY_KM) / sr.stage.unitKm;
   // A sky direction (RA, Dec in degrees) as a unit vector in the scene's axes.
   const dirOf = (ra, dec) => {

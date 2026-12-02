@@ -13,9 +13,10 @@ tagged, and their dates are the day the last change in each landed.
 
 ### Added
 
-- **The cosmic web, as DESI saw it.** Out past 250 million light-years on the Local Group's stage, 274 342 galaxies of DESI Data
+- **The cosmic web, as DESI saw it.** Out past 150 million light-years on the Local Group's stage, 274 342 galaxies of DESI Data
   Release 1 (CC BY 4.0), a random 4.5 % of its bright and luminous red galaxies, each at the comoving distance of its redshift in
-  the map's one cosmology, out to 12 billion light-years. The survey's footprint is drawn at its far edge and a line at the corner
+  the map's one cosmology, out to 12 billion light-years, as soft points that add up where galaxies crowd, so the filaments and
+  voids show. The survey's outline is a thin line at its far edge, and a line at the corner
   says whose the galaxies are, that they cover 29 % of the sky, and that the rest was not observed; the three are always drawn
   together (`tests/test_desi.mjs`). Fetched only out there: four tiles on a desktop (1.7 MB), two on a phone (0.9 MB). Forge
   internal #21.

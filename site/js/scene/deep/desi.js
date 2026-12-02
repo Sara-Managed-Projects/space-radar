@@ -1,12 +1,12 @@
 // scene/deep/desi.js -- DESI DR1's galaxies at the cosmic-web scale, with the survey's footprint and its credit (forge internal #21,
 // was internal #826; spec 0075 task 23, DS-D05). A deep layer (scene/deep/heroes.js DEEP_LAYERS) on the Local Group's stage, the
 // rung the map's far universe is drawn on. It fetches nothing until the camera is LOAD_MLY from the Sun (the COSMIC-WEB RUNG: the
-// scale of the Great Wall and the survey wedges, design table DS-11 to DS-14), and is drawn from SHAPE.in on, out to the map's edge.
+// scale of the Great Wall and the survey wedges, design table DS-11 to DS-14), and is faded in over SHAPE.in (150 to 400 Mly), out to the map's edge.
 //   createLayer(THREE, env) -> { group, loading, frame(info), hide(), ready(), stats(), dispose() }
 //     env  = { quality?(): {tier}, load?(name): Promise<ArrayBuffer|object>, line?: {show(on, words)}, base?: URL }   (load, line: tests)
 //     info = { camera, renderer, stage, gain, visible, before }
-// Pure, for tests/test_desi.mjs: parseTile, rowOf, distanceTable, mlyAt, pointsOf, maskOf, cellsOf, edgesOf, footprintPositions,
-// fadeFor, tilesFor, lineWords.
+// Pure, for tests/test_desi.mjs: parseTile, rowOf, distanceTable, mlyAt, pointsOf, ringsOf, outlinePositions, fadeFor, tilesFor,
+// lineWords.
 //
 // WHAT IS DRAWN, AND WHAT IS NOT (registry/visual-classes.yaml COSMIC_WEB says the same in its note).
 //   - THE GALAXIES (one Points draw call): a seeded random 4.5 % of DESI DR1's two clustering catalogues with good redshifts,
@@ -14,12 +14,15 @@
 //     1.1). Each at its MEASURED direction and at the COMOVING distance of its redshift in the map's one cosmology (data/cosmology.js,
 //     Planck 2018), read here from the redshift, never baked, so the file and the map cannot disagree. A redshift carries a galaxy's
 //     own motion too, so clusters are drawn a little stretched along our line of sight (the "fingers of God"); not corrected.
-//     COLOUR SAYS WHICH SAMPLE, not the galaxy's colour: blue-white the bright galaxies, orange the luminous red ones. All points are one
-//     size, and one brightness past 1.5 billion light-years (nearer, dimmer, down to a quarter, so the dense near survey does not
-//     wash out: a display choice): this is where galaxies are, not how bright or big. The survey is flux-limited, so it thins with distance;
+//     COLOUR SAYS WHICH SAMPLE, not the galaxy's colour: blue-white the bright galaxies, orange the luminous red ones. Each point is a
+//     soft sprite ADDED to its neighbours, so where galaxies crowd (a filament, a wall) the light adds up and a void stays dark. A
+//     point is larger and brighter the nearer it is to the CAMERA (a depth cue), and dimmer within 1.5 billion light-years of the
+//     Sun (down to a quarter, so the dense near survey does not wash out): display choices. This is where galaxies are, not how
+//     bright or big. The survey is flux-limited, so it thins with distance;
 //     that thinning is the survey's selection, not the universe emptying.
-//   - THE FOOTPRINT (one line draw call): the edge of the sky each sample covers, drawn at that sample's far end (the bright ones' at
-//     z 0.5, the red ones' at z 1.1), from DESI's own catalogues on a 0.5 degree grid. About 12 130 square degrees, 29 % of the sky.
+//   - THE FOOTPRINT (one line draw call): each sample's OUTLINE, a thin faint line at that sample's far end (the bright ones' at
+//     z 0.5, the red ones' at z 1.1): one smoothed ring per galactic cap and the large holes, traced by scripts/build_deep_desi.py
+//     from DESI's own coverage (never the cells of its mask). DESI observed about 12 130 square degrees, 29 % of the sky, inside it.
 //     OUTSIDE IT NOTHING WAS OBSERVED, and a gap is not an empty place: nothing here fills it or extrapolates it.
 //   - THE CREDIT AND THE SELECTION (ui/surveyline.js, a line at the corner of the view): shown exactly while the points are drawn.
 //     The footprint and the line are drawn whenever the points are, never the points alone (tests/test_desi.mjs).
@@ -42,17 +45,20 @@ const MLY_KM = LY_KM * 1e6;
 const SUN_INERTIAL = 'sun-inertial';
 export const SHAPE = {
   loadMly: 150,           // the camera's distance from the Sun past which the tiles are fetched (the cosmic-web rung)
-  in: [250, 1000],        // Mly: faded in over these
-  px: 1.6,                // CSS px: every galaxy one small point
-  light: 0.55,            // a point's light before the crowd and the exposure
-  floor: 0.16,            // the crowd never takes a point below this share
+  in: [150, 400],         // Mly: faded in over these, from the rung's edge (whole by 400, so the web is there at the rung's scale)
+  size: 2.6,              // CSS px: a point's soft sprite at refMly from the CAMERA
+  refMly: 1500,           // the camera distance at which a point is `size` across
+  grow: [0.6, 2.0],       // a point's size against the camera's distance, sqrt(refMly / d), held in this range (a depth cue)
+  minPx: 1.5,             // never drawn smaller: a smaller one keeps its share of light in a dimmer sprite
+  light: 1.0,             // a point's peak light before the crowd and the exposure
+  floor: 0.12,            // the crowd never takes a point below this share
   bright: [0.66, 0.8, 1.0],
   red: [1.0, 0.58, 0.3],
-  edge: [0.6, 0.68, 0.78],
-  edgeLight: 0.4,
+  edge: [0.55, 0.63, 0.75],
+  edgeLight: 0.22,        // the outline: a thin, faint line
   nearMly: 1500,          // Mly from the Sun inside which points are drawn dimmer (the dense near survey)
   nearFloor: 0.25,        // the dimmest share, at the Sun
-  stepDeg: 2,             // a footprint edge along a parallel is cut into pieces this long, so it follows the sphere
+  stepDeg: 2,             // an outline side is cut into pieces this long, so it follows the sphere
 };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const smooth = (x, a, b) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
@@ -101,59 +107,40 @@ export function pointsOf(tile, zMax, table) {
 }
 
 // ------------------------------------------------------------------------------------------------- the footprint
-/** The grid's bands: [{lo, n, start}] from the south, as scripts/build_deep_desi.py bands() makes them. Pure. */
-export function cellsOf(deg) {
+/**
+ * The manifest's outline as rings: [{sample, cap, hole, pts: [[ra, dec], ...]}] in degrees, each closed from its last point to
+ * its first. scripts/build_deep_desi.py outline_of makes them from the masks (one outer ring per galactic cap and the large
+ * holes; never a cell edge). Pure.
+ */
+export function ringsOf(outline) {
   const out = [];
-  let start = 0;
-  for (let b = 0; b < Math.round(180 / deg); b++) {
-    const lo = -90 + b * deg;
-    const n = Math.max(1, Math.round(360 * Math.cos((lo + deg / 2) * Math.PI / 180) / deg));
-    out.push({ lo, n, start });
-    start += n;
+  for (const sample of ['bgs', 'lrg']) {
+    for (const r of (outline && outline.bySample && outline.bySample[sample]) || []) {
+      const pts = [];
+      for (let i = 0; i + 1 < r.radec.length; i += 2) pts.push([r.radec[i] / 100, r.radec[i + 1] / 100]);
+      out.push({ sample, cap: r.cap, hole: !!r.hole, pts });
+    }
   }
   return out;
 }
-/** A base64 mask (one bit a cell, little-endian bit order) as a test: cell index -> in or not. Pure. */
-export function maskOf(b64) {
-  const s = typeof atob === 'function' ? atob(b64) : Buffer.from(b64, 'base64').toString('binary');
-  const bytes = new Uint8Array(s.length);
-  for (let i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
-  return (k) => ((bytes[k >> 3] >> (k & 7)) & 1) === 1;
-}
-/** The footprint's edge as segments [ra0, dec0, ra1, dec1] in degrees: between unlike neighbours in a band, and between bands. Pure. */
-export function edgesOf(on, deg) {
-  const B = cellsOf(deg);
-  const cell = (b, x) => B[b].start + (Math.floor((((x % 360) + 360) % 360) / 360 * B[b].n) % B[b].n);
-  const segs = [];
-  for (const { lo, n, start } of B) {
-    for (let c = 0; c < n; c++) if (on(start + c) !== on(start + ((c + 1) % n))) segs.push([(c + 1) * 360 / n, lo, (c + 1) * 360 / n, lo + deg]);
-  }
-  for (let b = 0; b < B.length - 1; b++) {
-    const lat = B[b].lo + deg;
-    const cuts = new Set();
-    for (let i = 0; i <= B[b].n; i++) cuts.add(i * 360 / B[b].n);
-    for (let i = 0; i <= B[b + 1].n; i++) cuts.add(i * 360 / B[b + 1].n);
-    const xs = [...cuts].sort((p, q) => p - q);
-    let run = null;
-    for (let i = 0; i < xs.length - 1; i++) {
-      const m = (xs[i] + xs[i + 1]) / 2;
-      const edge = on(cell(b, m)) !== on(cell(b + 1, m));
-      if (edge && run === null) run = xs[i];
-      if (!edge && run !== null) { segs.push([run, lat, xs[i], lat]); run = null; }
-    }
-    if (run !== null) segs.push([run, lat, 360, lat]);
-  }
-  return segs;
-}
-/** The edge segments at `mly` from the Sun, as LineSegments positions (a parallel cut into SHAPE.stepDeg pieces). Pure. */
-export function footprintPositions(segs, mly) {
+/** Rings at `mly` from the Sun as LineSegments positions, each side cut into pieces of at most SHAPE.stepDeg on the sphere. Pure. */
+export function outlinePositions(rings, mly) {
   const out = [];
-  for (const [ra0, d0, ra1, d1] of segs) {
-    const pieces = d0 === d1 ? Math.max(1, Math.ceil(Math.abs(ra1 - ra0) / SHAPE.stepDeg)) : 1;
-    for (let k = 0; k < pieces; k++) {
-      const a = unitOf(ra0 + (ra1 - ra0) * k / pieces, d0 + (d1 - d0) * k / pieces);
-      const b = unitOf(ra0 + (ra1 - ra0) * (k + 1) / pieces, d0 + (d1 - d0) * (k + 1) / pieces);
-      out.push(a[0] * mly, a[1] * mly, a[2] * mly, b[0] * mly, b[1] * mly, b[2] * mly);
+  for (const { pts } of rings) {
+    for (let i = 0; i < pts.length; i++) {
+      const a = unitOf(pts[i][0], pts[i][1]);
+      const b = unitOf(pts[(i + 1) % pts.length][0], pts[(i + 1) % pts.length][1]);
+      const ang = Math.acos(clamp(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1)) * 180 / Math.PI;
+      const pieces = Math.max(1, Math.ceil(ang / SHAPE.stepDeg));
+      let p = a;
+      for (let k = 1; k <= pieces; k++) {
+        const f = k / pieces;
+        const q = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+        const n = Math.hypot(q[0], q[1], q[2]) || 1;
+        q[0] /= n; q[1] /= n; q[2] /= n;
+        out.push(p[0] * mly, p[1] * mly, p[2] * mly, q[0] * mly, q[1] * mly, q[2] * mly);
+        p = q;
+      }
     }
   }
   return new Float32Array(out);
@@ -184,15 +171,25 @@ const VERT = /* glsl */ `
 attribute float aRed;
 uniform float uPixelRatio;
 uniform float uLight;
+uniform float uSize;
+uniform float uRef;
+uniform vec2 uGrow;
+uniform float uMinPx;
+uniform vec3 uCam;
 varying float vA;
 varying float vRed;
 void main() {
   vec4 mv = modelViewMatrix * vec4( position, 1.0 );
   gl_Position = projectionMatrix * mv;
-  gl_PointSize = ${SHAPE.px.toFixed(2)} * uPixelRatio;
+  // A depth cue, not a galaxy's size: nearer the CAMERA a point is larger, and its light grows with its area, so the
+  // filaments in front read over the ones behind. A point held at uMinPx keeps its own share of light, dimmer.
+  float px = uSize * clamp( sqrt( uRef / max( length( position - uCam ), 1.0 ) ), uGrow.x, uGrow.y );
+  float drawn = max( px, uMinPx );
+  gl_PointSize = drawn * uPixelRatio;
   // The survey is densest near us (flux-limited): points within NEAR_MLY of the Sun are drawn dimmer, down to a quarter, so the
   // near core does not add up to a white blob. A display choice, said in registry/visual-classes.yaml COSMIC_WEB.
-  vA = uLight * mix( ${SHAPE.nearFloor.toFixed(2)}, 1.0, smoothstep( 0.0, ${SHAPE.nearMly.toFixed(1)}, length( position ) ) );
+  float near = mix( ${SHAPE.nearFloor.toFixed(2)}, 1.0, smoothstep( 0.0, ${SHAPE.nearMly.toFixed(1)}, length( position ) ) );
+  vA = uLight * near * ( px * px ) / ( drawn * drawn );
   vRed = aRed;
 }
 `;
@@ -202,8 +199,11 @@ uniform vec3 uRed;
 varying float vA;
 varying float vRed;
 void main() {
-  float d = length( gl_PointCoord - vec2( 0.5 ) ) * 2.0;
-  float f = 1.0 - smoothstep( 0.6, 1.0, d );
+  // A soft sprite, added: where galaxies crowd (a filament, a wall) the light adds up; where they are few (a void) it stays dark.
+  vec2 q = gl_PointCoord * 2.0 - 1.0;
+  float r2 = dot( q, q );
+  if ( r2 >= 1.0 ) discard;
+  float f = exp( -3.5 * r2 ) * ( 1.0 - r2 );
   gl_FragColor = vec4( mix( uBright, uRed, vRed ) * f * vA, 1.0 );
 }
 `;
@@ -224,7 +224,11 @@ export function createLayer(THREE, env = {}) {
   const base = env.base || (typeof import.meta !== 'undefined' ? new URL('../../../', import.meta.url) : null);
   const load = env.load || ((name) => fetchFile(base, name));
   const state = { started: false, loaded: false, failed: null, loading: false, calls: 0, on: false, fade: 0, placedFor: null, points: 0, tiles: 0, want: 0, bytes: 0, fileBytes: 0, footprint: false, line: false, sunAt: null };
-  const uniforms = { uPixelRatio: { value: 1 }, uLight: { value: SHAPE.light }, uBright: { value: new THREE.Vector3(...SHAPE.bright) }, uRed: { value: new THREE.Vector3(...SHAPE.red) } };
+  const uniforms = {
+    uPixelRatio: { value: 1 }, uLight: { value: SHAPE.light }, uSize: { value: SHAPE.size }, uRef: { value: SHAPE.refMly },
+    uGrow: { value: new THREE.Vector2(...SHAPE.grow) }, uMinPx: { value: SHAPE.minPx }, uCam: { value: new THREE.Vector3() },
+    uBright: { value: new THREE.Vector3(...SHAPE.bright) }, uRed: { value: new THREE.Vector3(...SHAPE.red) },
+  };
   const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, transparent: false, depthTest: false, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending });
   mat.name = 'deep-desi';
   const edgeMat = new THREE.LineBasicMaterial({ color: new THREE.Color(...SHAPE.edge), transparent: true, opacity: SHAPE.edgeLight, depthTest: false, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending });
@@ -233,6 +237,7 @@ export function createLayer(THREE, env = {}) {
   let line = env.line || null;
   const sunAt = new THREE.Vector3();
   const _m = new THREE.Matrix4();
+  const _inv = new THREE.Matrix4();
   let loading = Promise.resolve();
 
   function start(tier) {
@@ -243,13 +248,13 @@ export function createLayer(THREE, env = {}) {
         manifest = man;
         state.fileBytes += JSON.stringify(man).length;
         const table = distanceTable(man.zMax);
-        // The footprint first: no galaxy is ever drawn without it.
+        // The footprint first: no galaxy is ever drawn without it. Each sample's outline at its far end.
         const pos = [];
+        const rings = ringsOf(man.footprint.outline);
         for (const k of ['bgs', 'lrg']) {
-          const s = man.footprint.bySample[k];
           const far = mlyAt(table, man.samples[k].z[1]);
           outerMly = Math.max(outerMly, far);
-          pos.push(footprintPositions(edgesOf(maskOf(s.bits), man.footprint.deg), far));
+          pos.push(outlinePositions(rings.filter((r) => r.sample === k), far));
         }
         const all = new Float32Array(pos.reduce((a, p) => a + p.length, 0));
         let at = 0;
@@ -351,9 +356,13 @@ export function createLayer(THREE, env = {}) {
       const fov = (info.camera.fov || 45) * Math.PI / 180;
       const viewH = r && r.domElement ? (r.domElement.clientHeight || r.domElement.height || 900) : 900;
       const rPx = mly > outerMly ? Math.asin(outerMly / mly) / (fov / 2) * (viewH / 2) : viewH;
-      const crowd = clamp(Math.sqrt((Math.PI * rPx * rPx * 0.3) / Math.max(1, state.points * SHAPE.px * SHAPE.px)), SHAPE.floor, 1);
+      const crowd = clamp(Math.sqrt((Math.PI * rPx * rPx * 0.3) / Math.max(1, state.points * SHAPE.size * SHAPE.size)), SHAPE.floor, 1);
       const gain = Number.isFinite(info.gain) ? info.gain : 1;
+      // SHAPE is read every frame (a look probe may set it to compare looks on one page).
       uniforms.uLight.value = SHAPE.light * crowd * state.fade * gain;
+      uniforms.uSize.value = SHAPE.size; uniforms.uRef.value = SHAPE.refMly; uniforms.uMinPx.value = SHAPE.minPx;
+      uniforms.uGrow.value.set(SHAPE.grow[0], SHAPE.grow[1]);
+      uniforms.uCam.value.copy(info.camera.position).applyMatrix4(_inv.copy(group.matrix).invert());
       edgeMat.opacity = SHAPE.edgeLight * state.fade;
       state.calls = 2;
     },

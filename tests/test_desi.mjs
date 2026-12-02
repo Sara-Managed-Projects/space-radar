@@ -4,8 +4,8 @@
 //
 // 1. The files: the tiles as the manifest says (count, bytes, SHA-256), the budgets, the source, the licence and its read date.
 // 2. The distances are the map's one cosmology: every galaxy at data/cosmology.js comovingLy of its redshift, the samples in their bands.
-// 3. The footprint: the same grid as the bake, its area as the manifest says and about a third of the sky (never all of it), the
-//    drawn galaxies inside their own sample's footprint, the edge closed into segments.
+// 3. The footprint: the masks' grid and area as the manifest says, about a third of the sky (never all of it); the outline drawn
+//    instead of the cells (no mask, no cell edge shipped; one closed outer ring per sample and cap), the galaxies inside it.
 // 4. THE ACCEPTANCE ("DR1 sightline doesn't imply all-sky completeness"): with a real three.js, over a flight from the Sun to the
 //    map's edge, whenever the points are drawn the footprint and the survey line are too, and the line is never up without them.
 //    Nothing is fetched before the cosmic-web rung; a phone's tier fetches half the tiles; two draw calls.
@@ -60,11 +60,11 @@ const table = D.distanceTable(MAN.zMax);
 let worst = 0;
 for (let z = 0.0137; z < MAN.zMax; z += 0.0731) worst = Math.max(worst, Math.abs(D.mlyAt(table, z) - comovingLy(z) / 1e6));
 check(worst < 0.05, `the table is data/cosmology.js to ${worst.toFixed(4)} Mly (under 0.05)`);
-const tile0 = D.parseTile(buf(MAN.tiles[0].file));
-const p0 = D.pointsOf(tile0, MAN.zMax, table);
+const tileA = D.parseTile(buf(MAN.tiles[0].file));
+const p0 = D.pointsOf(tileA, MAN.zMax, table);
 let off = 0, bands = true, reds = 0;
 for (let i = 0; i < p0.count; i += 37) {
-  const r = D.rowOf(tile0, i, MAN.zMax);
+  const r = D.rowOf(tileA, i, MAN.zMax);
   const d = Math.hypot(p0.pos[i * 3], p0.pos[i * 3 + 1], p0.pos[i * 3 + 2]);
   off = Math.max(off, Math.abs(d - comovingLy(r.z) / 1e6));
   const band = MAN.samples[r.red ? 'lrg' : 'bgs'].z;
@@ -75,33 +75,64 @@ check(off < 1, `each galaxy is at the comoving distance of its redshift (worst $
 check(bands, 'each sample stays in its own band of redshift (bright 0.01 to 0.5, red 0.4 to 1.1)');
 check(reds > 0 && reds < p0.count / 37, 'a tile holds both samples (each tile is a random quarter)');
 {
-  const pole = D.footprintPositions([[0, 89.999, 0, 90]], 1);
+  const pole = D.outlinePositions([{ pts: [[0, 89.999], [0, 90], [90, 89.999]] }], 1);
   const e = 23.4392911 * Math.PI / 180;
   check(Math.abs(pole[5] - Math.cos(e)) < 1e-4 && Math.abs(pole[4] - Math.sin(e)) < 1e-4, 'Dec +90 is the celestial pole on the ecliptic axes');
+  const quarter = D.outlinePositions([{ pts: [[0, 0], [90, 0]] }], 1);
+  check(quarter.length / 6 >= 2 * 90 / D.SHAPE.stepDeg && quarter.every(Number.isFinite), 'a long side is cut into pieces that follow the sphere, both ways round the ring');
 }
 
-// 3. The footprint.
-const B = D.cellsOf(MAN.footprint.deg);
+// 3. The footprint. What is OBSERVED is the masks' (registry/desi/footprint-masks.json, built from the catalogues, not served): its
+// area and its share of the sky are the manifest's. What is DRAWN is the outline (scripts/build_deep_desi.py outline_of): no mask
+// and no cell edge is shipped, and each sample has one closed outer ring per galactic cap, with only its large holes.
+const MASKS = JSON.parse(readFileSync(join(ROOT, MAN.footprint.outline.masks.file), 'utf8'));
+check(createHash('sha256').update(readFileSync(join(ROOT, MAN.footprint.outline.masks.file))).digest('hex') === MAN.footprint.outline.masks.sha256, 'the masks are the ones the outline was built from');
+check(!/"bits"/.test(manText.toString('utf8')) && Object.values(MAN.footprint.bySample).every((v) => !('bits' in v)), 'the manifest ships no mask: the page gets the outline');
+const B = (() => { const out = []; let start = 0; for (let b = 0; b < Math.round(180 / MASKS.deg); b++) { const lo = -90 + b * MASKS.deg; const n = Math.max(1, Math.round(360 * Math.cos((lo + MASKS.deg / 2) * Math.PI / 180) / MASKS.deg)); out.push({ lo, n, start }); start += n; } return out; })();
 const cells = B.reduce((a, b) => a + b.n, 0);
 check(new RegExp(`${cells} cells`).test(MAN.footprint.grid), `the grid is the bake's (${cells} cells)`);
+const maskOf = (b64) => { const raw = Buffer.from(b64, 'base64'); return (k) => ((raw[k >> 3] >> (k & 7)) & 1) === 1; };
 const sq = (180 / Math.PI) ** 2;
-const areaOf = (on) => B.reduce((a, b) => { let k = 0; for (let c = 0; c < b.n; c++) if (on(b.start + c)) k += 1; return a + k * 2 * Math.PI * (Math.sin((b.lo + MAN.footprint.deg) * Math.PI / 180) - Math.sin(b.lo * Math.PI / 180)) / b.n * sq; }, 0);
+const areaOf = (on) => B.reduce((a, b) => { let k = 0; for (let c = 0; c < b.n; c++) if (on(b.start + c)) k += 1; return a + k * 2 * Math.PI * (Math.sin((b.lo + MASKS.deg) * Math.PI / 180) - Math.sin(b.lo * Math.PI / 180)) / b.n * sq; }, 0);
 const masks = {};
 for (const k of ['bgs', 'lrg']) {
-  masks[k] = D.maskOf(MAN.footprint.bySample[k].bits);
+  masks[k] = maskOf(MASKS.bySample[k].bits);
   const a = areaOf(masks[k]);
-  check(Math.abs(a - MAN.footprint.bySample[k].squareDegrees) < 1, `the ${k} footprint is ${a.toFixed(0)} square degrees, as the manifest says`);
+  check(Math.abs(a - MAN.footprint.bySample[k].squareDegrees) < 1, `the ${k} footprint is ${a.toFixed(0)} square degrees observed, as the manifest says`);
   check(a > 8000 && a < 11000, `and near DESI's own figure for DR1's Main Survey (bright 9 739, dark 9 528 square degrees): ${a.toFixed(0)}`);
 }
 const union = areaOf((i) => masks.bgs(i) || masks.lrg(i));
 check(Math.abs(union - MAN.footprint.squareDegrees) < 1 && MAN.footprint.skyShare < 0.5 && MAN.footprint.skyShare > 0.2, `the union is ${union.toFixed(0)} square degrees, ${(MAN.footprint.skyShare * 100).toFixed(1)} % of the sky: never all of it`);
-const cellOf = (ra, dec) => { const b = Math.min(B.length - 1, Math.floor((dec + 90) / MAN.footprint.deg)); return B[b].start + (Math.floor(ra / 360 * B[b].n) % B[b].n); };
-let inside = 0, seen = 0;
-for (let i = 0; i < tile0.count; i += 11) { const r = D.rowOf(tile0, i, MAN.zMax); seen += 1; if (masks[r.red ? 'lrg' : 'bgs'](cellOf(r.ra, r.dec))) inside += 1; }
-check(inside / seen > 0.95, `the drawn galaxies lie inside their own sample's footprint (${(100 * inside / seen).toFixed(1)} %)`);
-const edges = D.edgesOf(masks.bgs, MAN.footprint.deg);
-check(edges.length > 100 && edges.every((s) => s.length === 4 && s.every(Number.isFinite)), `the bright footprint's edge is ${edges.length} segments`);
-check(D.edgesOf(() => true, 2).length === 0 && D.edgesOf(() => false, 2).length === 0, 'a sky all in or all out has no edge');
+// The outline.
+const rings = D.ringsOf(MAN.footprint.outline);
+const CAPS = ['ngc', 'sgc'];
+// RA unwrapped about a ring's own first point (a southern ring crosses RA 0), then the even-odd rule.
+const unwrap = (ra, ref) => ra - 360 * Math.round((ra - ref) / 360);
+const inside = (ring, ra, dec) => { const ref = ring.pts[0][0]; const x = unwrap(ra, ref); let c = false; for (let i = 0, j = ring.pts.length - 1; i < ring.pts.length; j = i++) { const [xi, yi] = [unwrap(ring.pts[i][0], ref), ring.pts[i][1]]; const [xj, yj] = [unwrap(ring.pts[j][0], ref), ring.pts[j][1]]; if ((yi > dec) !== (yj > dec) && x < (xj - xi) * (dec - yi) / (yj - yi) + xi) c = !c; } return c; };
+const inOutline = (k, ra, dec) => { const mine = rings.filter((r) => r.sample === k); return mine.some((r) => !r.hole && inside(r, ra, dec)) && !mine.some((r) => r.hole && inside(r, ra, dec)); };
+for (const k of ['bgs', 'lrg']) {
+  const mine = rings.filter((r) => r.sample === k);
+  for (const cap of CAPS) check(mine.filter((r) => r.cap === cap && !r.hole).length === 1, `the ${k} outline has ONE closed outer ring in the ${cap} cap (${mine.filter((r) => r.cap === cap && !r.hole).length})`);
+  check(mine.length <= 6 && mine.every((r) => r.pts.length >= 12 && r.pts.every((p) => Number.isFinite(p[0]) && Number.isFinite(p[1]))), `the ${k} outline is ${mine.length} rings (its outer two and at most four large holes), each a closed line of points`);
+  const holes = MAN.footprint.outline.bySample[k].filter((r) => r.hole);
+  check(holes.every((r) => r.squareDegrees >= 150), `the ${k} holes kept are each 150 square degrees or more (smaller ones are filled): ${holes.map((r) => r.squareDegrees).join(', ') || 'none'}`);
+  for (const h of mine.filter((r) => r.hole)) check(mine.some((r) => !r.hole && r.cap === h.cap && inside(r, h.pts[0][0], h.pts[0][1])), `a ${k} hole in the ${h.cap} cap lies inside that cap's outer ring`);
+  // No cell edge: a mask's edge runs along parallels and meridians, a step of 0.5 degree at a time; the outline's sides do not.
+  let sides = 0, square = 0;
+  for (const r of mine) for (let i = 0; i < r.pts.length; i++) { const [a, b] = [r.pts[i], r.pts[(i + 1) % r.pts.length]]; sides += 1; if (Math.abs(a[0] - b[0]) < 1e-9 || Math.abs(a[1] - b[1]) < 1e-9) square += 1; }
+  check(square / sides < 0.05, `the ${k} outline is not a cell edge: ${(100 * square / sides).toFixed(1)} % of its ${sides} sides run along a parallel or a meridian`);
+  check(sides < 2000, `the ${k} outline is ${sides} sides, simplified (the mask's cell edges were tens of thousands of segments)`);
+  const enclosed = MAN.footprint.outline.enclosedSquareDegrees[k];
+  check(enclosed >= MAN.footprint.bySample[k].squareDegrees && enclosed < 1.5 * MAN.footprint.bySample[k].squareDegrees, `the ${k} outline encloses ${enclosed} square degrees: the observed ${MAN.footprint.bySample[k].squareDegrees} and the gaps between tiles, not more than half again`);
+}
+const tile0 = D.parseTile(buf(MAN.tiles[0].file));
+let inn = 0, seen = 0;
+for (let i = 0; i < tile0.count; i += 11) { const r = D.rowOf(tile0, i, MAN.zMax); seen += 1; if (inOutline(r.red ? 'lrg' : 'bgs', r.ra, r.dec)) inn += 1; }
+check(inn / seen > 0.97, `the drawn galaxies lie inside their own sample's outline (${(100 * inn / seen).toFixed(1)} %)`);
+{
+  const pos = D.outlinePositions(rings.filter((r) => r.sample === 'bgs'), 1);
+  check(pos.length > 0 && pos.length / 6 < 6000 && pos.every(Number.isFinite), `the bright outline is ${pos.length / 6} line pieces on the sphere`);
+}
 
 // 4. The layer, and the acceptance.
 const listed = DEEP_LAYERS.find((l) => l.id === 'desi');
@@ -166,7 +197,8 @@ const warn = console.warn; console.warn = () => {};
   check(bad.stats().failed && !bad.group.visible && !line.up, 'a failed fetch is a stat, not a crash, and no line claims a survey that is not drawn');
 }
 console.warn = warn;
-check(D.fadeFor(100) === 0 && D.fadeFor(1000) > 0.99 && D.fadeFor(45000) > 0.99, 'faded in on the way out to the cosmic web, whole to the map\'s edge');
+check(D.SHAPE.in[0] === D.SHAPE.loadMly && D.SHAPE.in[0] === 150 && D.SHAPE.in[1] === 400, `the fade starts at the rung's 150 million light-years, where the tiles are fetched, and is whole by 400 (${D.SHAPE.in.join(' to ')})`);
+check(D.fadeFor(100) === 0 && D.fadeFor(150) === 0 && D.fadeFor(250) > 0.2 && D.fadeFor(250) < 0.8 && D.fadeFor(400) > 0.99 && D.fadeFor(45000) > 0.99, 'nothing at 150 Mly, part way at 250, whole from 400 to the map\'s edge');
 
 // 5. The words.
 const W = COPY.deepCosmos;

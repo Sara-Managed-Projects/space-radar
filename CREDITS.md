@@ -5126,8 +5126,9 @@ Commons Attribution 4.0 International License (CC BY 4.0)" (<https://data.desi.l
 - **What was changed (CC BY 4.0 asks us to say):** a seeded random 4.5 % of each catalogue (178 104 of 3 957 865 bright galaxies,
   96 238 of 2 138 627 luminous red galaxies), its RA, Dec and redshift rounded to 20 arcseconds and 0.00004 in z, dealt into four
   tiles; each galaxy placed at the comoving distance of its redshift in the map's own cosmology (Planck 2018,
-  `data/cosmology.js`). The footprint is drawn from the catalogues themselves on a 0.5 degree grid (9 745 square degrees for the
-  bright galaxies and 9 401 for the red, about 12 130 together, 29 % of the sky); outside it nothing was observed. The colours
+  `data/cosmology.js`). The footprint is measured from the catalogues themselves on a 0.5 degree grid (9 745 square degrees for
+  the bright galaxies and 9 401 for the red, about 12 130 together, 29 % of the sky) and drawn as a smoothed outline of that
+  coverage (the gaps between tiles closed, holes under 150 square degrees filled); outside it nothing was observed. The colours
   mark the two samples, not the galaxies' colours.
 - **Acknowledgement (as DESI asks, <https://data.desi.lbl.gov/doc/acknowledgments/>, read 2026-12-02):** This research used data
   obtained with the Dark Energy Spectroscopic Instrument (DESI). DESI construction and operations is managed by the Lawrence
