@@ -32,10 +32,12 @@ REDUCED HERE.
     light-years at most). The DISTANCE is not baked: scene/deep/desi.js reads each z through data/cosmology.js, the map's
     one cosmology (Planck 2018), so this file and the map can never disagree about it.
   - THE FOOTPRINT: the sky the drawn catalogues cover, on an equal-area grid of FOOT_DEG bands in declination, each band
-    cut into round(360 cos(dec) / FOOT_DEG) cells. A cell is in the footprint when at least FOOT_MIN of all the clustering
-    catalogues' galaxies (not just the sample's) fall in it; a lone empty cell with all four neighbours in is filled (a
-    bright star's mask), and a lone full cell with none is dropped. Its edge is written as segments of RA and Dec, and its
-    area in square degrees beside the catalogues' own (the `#area is` line of each *_nz.txt).
+    cut into round(360 cos(dec) / FOOT_DEG) cells. A cell is in the footprint when the bright or the red catalogue (all of
+    it, not just the drawn share) has at least FOOT_SHARE of its median count per occupied cell there: DR1's first year laid
+    its tiles over the whole planned footprint with gaps between them, so a cell with a few galaxies at a tile's rim is
+    not counted as covered. A lone empty cell with all four neighbours in is filled (a bright star's mask), and a lone full
+    cell with none is dropped. It ships as one bit per cell (scene/deep/desi.js draws its edge), with its area in square
+    degrees beside the catalogues' own (the `#area is` line of each *_nz.txt).
 """
 from __future__ import annotations
 
@@ -71,8 +73,9 @@ BGS_SHARE = 0.045
 LRG_SHARE = 0.045
 SEED = 826
 Z_MAX = 1.2
-FOOT_DEG = 1.0
+FOOT_DEG = 0.5
 FOOT_MIN = 3
+FOOT_SHARE = 0.25
 MAGIC = b"SRDS"
 VERSION = 1
 STRIDE = 6
@@ -193,15 +196,21 @@ def bands():
     return out
 
 
-def footprint(ra, dec):
+def footprint(parts):
+    """`parts`: [(ra, dec)] per sample. A cell is in when one sample has at least FOOT_SHARE of its usual count there."""
     import numpy as np
     B = bands()
     starts = np.cumsum([0] + [c for _, c in B])
-    b = np.clip(((dec + 90) / FOOT_DEG).astype(np.int64), 0, len(B) - 1)
-    ncell = np.array([c for _, c in B])[b]
-    c = np.clip((ra % 360 / 360 * ncell).astype(np.int64), 0, ncell - 1)
-    counts = np.bincount(starts[b] + c, minlength=int(starts[-1]))
-    on = counts >= FOOT_MIN
+    on = np.zeros(int(starts[-1]), bool)
+    floors = []
+    for kind_ra, kind_dec in parts:
+        b = np.clip(((kind_dec + 90) / FOOT_DEG).astype(np.int64), 0, len(B) - 1)
+        ncell = np.array([c for _, c in B])[b]
+        c = np.clip((kind_ra % 360 / 360 * ncell).astype(np.int64), 0, ncell - 1)
+        counts = np.bincount(starts[b] + c, minlength=int(starts[-1]))
+        floor = max(FOOT_MIN, FOOT_SHARE * float(np.median(counts[counts > 0])))
+        floors.append(round(floor, 1))
+        on |= counts >= floor
 
     def cell(bi, x):  # the cell of band bi under RA x (deg)
         n = B[bi][1]
@@ -236,31 +245,8 @@ def footprint(ra, dec):
     for bi, (lo, n) in enumerate(B):
         band_sr = 2 * math.pi * (math.sin(math.radians(lo + FOOT_DEG)) - math.sin(math.radians(lo)))
         area += on[starts[bi]:starts[bi] + n].sum() * band_sr / n * sq
-    # edges: between neighbours in a band (a meridian piece), and between bands (a parallel piece, merged into runs)
-    segs = []
-    for bi, (lo, n) in enumerate(B):
-        row = on[starts[bi]:starts[bi] + n]
-        for ci in range(n):
-            if row[ci] != row[(ci + 1) % n]:
-                x = (ci + 1) * 360 / n
-                segs.append((x, lo, x, lo + FOOT_DEG))
-    for bi in range(len(B) - 1):
-        lo = B[bi][0] + FOOT_DEG
-        # the parallel at `lo` is split at every cell edge of both bands; each piece is an edge when the two sides differ
-        cuts = sorted(set([i * 360 / B[bi][1] for i in range(B[bi][1] + 1)] + [i * 360 / B[bi + 1][1] for i in range(B[bi + 1][1] + 1)]))
-        run = None
-        for a0, a1 in zip(cuts[:-1], cuts[1:]):
-            m = (a0 + a1) / 2
-            edge = on[cell(bi, m)] != on[cell(bi + 1, m)]
-            if edge and run is None:
-                run = a0
-            if not edge and run is not None:
-                segs.append((run, lo, a0, lo))
-                run = None
-        if run is not None:
-            segs.append((run, lo, 360.0, lo))
     total = 4 * math.pi * sq
-    return {"on": on, "area": area, "sky": total, "segs": segs, "filled": filled, "dropped": dropped, "cells": int(starts[-1]), "onCells": int(on.sum())}
+    return {"on": on, "area": area, "sky": total, "floors": floors, "filled": filled, "dropped": dropped, "cells": int(starts[-1]), "onCells": int(on.sum())}
 
 
 def nz_area(text: str) -> float:
@@ -280,9 +266,7 @@ def bake(cache: Path):
     cat = {k: tuple(np.concatenate([p[i] for p in v]) for i in range(3)) for k, v in data.items()}
     full = {k: len(v[0]) for k, v in cat.items()}
     zr = {k: [round(float(v[2].min()), 4), round(float(v[2].max()), 4)] for k, v in cat.items()}
-    allra = np.concatenate([cat["bgs"][0], cat["lrg"][0]])
-    alldec = np.concatenate([cat["bgs"][1], cat["lrg"][1]])
-    foot = footprint(allra, alldec)
+    foot = footprint([(cat["bgs"][0], cat["bgs"][1]), (cat["lrg"][0], cat["lrg"][1])])
     rng = np.random.default_rng(SEED)
     picks = {}
     for k, share in (("bgs", BGS_SHARE), ("lrg", LRG_SHARE)):
@@ -307,7 +291,8 @@ def bake(cache: Path):
         binary = MAGIC + struct.pack("<III", VERSION, len(part), STRIDE) + part.tobytes()
         tiles.append({"file": f"desi-{t}.bin", "count": int(len(part)), "bytes": len(binary), "sha256": hashlib.sha256(binary).hexdigest(), "red": int((part["z"] >> 15).sum()), "_bin": binary})
     areas = {n: nz_area((cache / n).read_text()) for n in NZ}
-    segs = [[round(a, 3), round(b, 3), round(c, 3), round(d, 3)] for a, b, c, d in foot["segs"]]
+    import base64
+    mask = base64.b64encode(np.packbits(foot["on"].astype(np.uint8), bitorder="little").tobytes()).decode()
     man = {
         "version": VERSION,
         "built": READ_ON,
@@ -322,12 +307,14 @@ def bake(cache: Path):
         },
         "seed": SEED,
         "footprint": {
-            "grid": f"equal-area: {FOOT_DEG} deg bands in Dec, round(360 cos(dec) / {FOOT_DEG}) cells each; {foot['cells']} cells, {foot['onCells']} in",
-            "rule": f"a cell is in when at least {FOOT_MIN} galaxies of the four clustering catalogues fall in it; {foot['filled']} lone holes filled, {foot['dropped']} lone cells dropped",
+            "grid": f"equal-area: {FOOT_DEG} deg bands in Dec from -90, round(360 cos(dec) / {FOOT_DEG}) cells each, RA from 0; {foot['cells']} cells, {foot['onCells']} in",
+            "deg": FOOT_DEG,
+            "rule": f"a cell is in when the bright or the red sample (all of its catalogue, not the drawn share) has at least {int(FOOT_SHARE * 100)} % of its median count per occupied cell there (floors {foot['floors']} galaxies); {foot['filled']} lone holes filled, {foot['dropped']} lone cells dropped",
+            "mask": "base64 of one bit per cell, band by band from the south, little-endian bit order",
             "squareDegrees": round(foot["area"], 1),
             "skyShare": round(foot["area"] / foot["sky"], 4),
             "catalogueAreas": {n: areas[n] for n in NZ},
-            "edges": segs,
+            "bits": mask,
         },
         "cosmology": "none baked: scene/deep/desi.js reads each z through data/cosmology.js comovingLy (Planck 2018)",
         "source": {
