@@ -12,13 +12,18 @@ const STOPS = [
   { target: 'mars', stage: 'mars', azimuthDeg: 59.4, polarDeg: 91.4, distanceKm: 11863.2 },
   { target: 'pluto', stage: 'pluto', azimuthDeg: 180, polarDeg: 86.4, distanceKm: 4159.05 },
 ];
-for (const s of STOPS) {
+// The player's window fit (platform/tools/play.js fitOf): a narrower window than the author's 16:10 stands back by
+// the aspect, so a phone held upright sees the same width of sky.
+const fit = Math.min(4, Math.max(1, 1.6 / (innerWidth / innerHeight)));
+out.fit = +fit.toFixed(2);
+for (const s0 of STOPS) {
   if (!out.api) break;
+  const s = { ...s0, distanceKm: s0.distanceKm * fit };
   await window.srMap.camera.fly(s, { ms: 3000 });
   await shot(`stop-${s.target}`, `${s.target} at ${s.distanceKm} km, as the tour plays it`, 4000);
   const cam = window.srMap.camera.get();
   const rKm = sr.worlds && sr.worlds.drawnRadiusUnits ? sr.worlds.drawnRadiusUnits(s.target) * (sr.stage ? sr.stage.unitKm : 1000) : null;
-  out.stops.push({ target: s.target, stage: cam.stage, distanceKm: Math.round(cam.distanceKm), drawnRadiusKm: rKm && Math.round(rKm), radii: rKm ? +(cam.distanceKm / rKm).toFixed(2) : null });
+  out.stops.push({ target: s.target, savedKm: s0.distanceKm, stage: cam.stage, distanceKm: Math.round(cam.distanceKm), drawnRadiusKm: rKm && Math.round(rKm), radii: rKm ? +(cam.distanceKm / rKm).toFixed(2) : null });
 }
 if (!out.api) out.fail = 'window.srMap never came';
 return finish(out);
