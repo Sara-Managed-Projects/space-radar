@@ -14,6 +14,9 @@ fails when the thing it guards is broken (tests/test_seo_pages.py was shown red 
                      the index's number and day win over the registry's fallback when a build is given an index
   planets tonight    names tonight's planets with the date in the static HTML; lastmod is the build's day;
                      the page asks for no position (the one call is in site/js/pages/live.js, behind a button: tests/test_pagelive.mjs)
+  today in space     /today/ (forge #546): the dated sentence for the build's day; three parts, each with a source line and a
+                     deep link into the map (the event's #event=, the Earth, the sky's trip), in a slot the browser refills;
+                     WebPage JSON-LD, in the sitemap with the build's day, links to planets-tonight and events
   40 systems         forty pages, 99 planet sections, the first sentence of Kepler-186 f as the issue words it, "The picture is
                      an artist's impression" and measured/computed/imagined on every one, a #go= link per planet, all in the sitemap
   trust pages        /sources/ equals registry/sources.yaml row for row (licence, terms, date); /accuracy/ has the three words,
@@ -228,6 +231,29 @@ other = Path(tempfile.mkdtemp(prefix="seo-pt-"))
 pg2 = seo_pages.planets_page(HOST, "2026-12-14")
 ok("14 December 2026" in pg2.body and pg2.lastmod == "2026-12-14" and pg2.body != seo_pages.planets_page(HOST, "2026-10-09").body, "the sentence is made from the date it is given")
 shutil.rmtree(other, ignore_errors=True)
+
+# --- today in space (forge #546) ---------------------------------------------------------------------
+td_html = (BUILT / "today" / "index.html").read_text(encoding="utf-8")
+td = parse(BUILT / "today" / "index.html")
+td_lead = htmllib.unescape(re.search(r'<p class="lead"[^>]*>(.*?)</p>', td_html).group(1))
+ok(td_lead.startswith("On 9 October 2026 (UTC) the Sun is overhead at 6.4° S, 73 days before the December solstice") and "Moon is" in td_lead
+   and "On this day in space: Juno" in td_lead, f"the static lead is the build's day: the event, the Sun overhead and the next turn, the Moon ({td_lead[:100]!r})")
+ok(re.search(r"<h1>Today in space</h1>", td_html) is not None and len(re.search(r"<title>(.*?)</title>", td_html).group(1)) <= 60, "the H1 and a title under 60")
+td_parts = re.findall(r'<li data-part="([a-z-]+)"( hidden)?>(.*?)</li>', td_html)
+ok([p[0] for p in td_parts] == ["this-day", "earth", "sky"] and not any(p[1] for p in td_parts), f"three parts ({[p[0] for p in td_parts]})")
+for pid, _, inner in td_parts:
+    src = re.search(r'Source: <(?:a|span) data-f="source"[^>]*>([^<]+)<', inner)
+    ok(src is not None and len(src.group(1)) > 3, f"{pid}: has a source line ({src.group(1) if src else None})")
+    href = re.search(r'<h3><a data-f="title"[^>]*href="([^"]+)"', inner)
+    ok(href is not None and href.group(1).startswith("../#"), f"{pid}: deep-links into the map ({href.group(1) if href else None})")
+ok("../#event=juno.earth-flyby" in td.hrefs and "../#go=earth" in td.hrefs and "../#trip=planets-tonight" in td.hrefs and "planets-tonight" in tours,
+   "the event's own link, the Earth and the sky's trip, which exists")
+ok('data-live="today"' in td_html and 'data-slot="today-parts"' in td_html and 'data-slot="today-when"' in td_html, "the parts and the day are slots the browser fills")
+ok(all(h in td.hrefs for h in ("../planets-tonight/index.html", "../events/index.html", "../")), "links planets tonight, the events and the map")
+ok("WebPage" in ld_types(td_html) and re.search(r"<url><loc>https://www.spaceradar.ai/today/index.html</loc><lastmod>2026-10-09</lastmod>", sitemap) is not None,
+   "WebPage JSON-LD, and in the sitemap with the build's day as lastmod")
+td2 = seo_pages.today_page(HOST, "2026-12-02")
+ok("2 December 2026" in td2.body and td2.lastmod == "2026-12-02" and "Pioneer 11" in td2.body, "the sentence is made from the date it is given")
 
 # --- the 40 systems -----------------------------------------------------------------------------------
 import seo_systems  # noqa: E402
@@ -528,8 +554,9 @@ ok(not re.search(r"\{\{|\bTODO\b|\blorem\b", "".join(f.read_text(encoding="utf-8
 # 2026-11-10: "privacy" is /privacy/; since 2026-11-24 a short page pointing to the legal hub's /legal/privacy/ (scripts/seo_pages.py privacy_page)
 # 2026-11-24: "sky-photo" is /sky-photo/, name the stars in your photo (scripts/seo_skyphoto.py, forge #572)
 # research train (catalogues): "launches" is /launches/, the launch archive (scripts/seo_launches.py, forge #551)
+# 2026-12-02: "today" is /today/, today in space (scripts/seo_pages.py today_page, forge #546)
 import seo_reach  # noqa: E402
-ok((BUILT / "pages-dirs.txt").read_text(encoding="utf-8").split() == sorted({"about", "accuracy", "country", "events", "first-pull-request", "iss", "launches", "links", "moon-phases-tides-orbits", "nasa-eyes-alternative", "planets-tonight", "print", "privacy", "read", "satellites", "sky-photo", "sources", "starlink", "teachers", "state-of-space", "close-calls"}
+ok((BUILT / "pages-dirs.txt").read_text(encoding="utf-8").split() == sorted({"about", "accuracy", "country", "events", "first-pull-request", "iss", "launches", "links", "moon-phases-tides-orbits", "nasa-eyes-alternative", "planets-tonight", "print", "privacy", "read", "satellites", "sky-photo", "sources", "starlink", "teachers", "state-of-space", "close-calls", "today"}
                                                                              | {"assets", "creators", *seo_reach.COMPARISONS}
                                                                              | {"comets", "near-earth-asteroids", "star-map"} | {"weight-on-other-worlds", "age-on-other-planets", "how-far-are-the-planets"}),  # research train (catalogues): asteroids (scripts/seo_neo.py)
    "pages-dirs.txt lists the directories deploy.sh must ship")
@@ -579,7 +606,7 @@ with tempfile.TemporaryDirectory() as tmp:
     r = run("bash", "scripts/deploy.sh", "--bucket", "example-bucket", "--app-only", "--dry-run", env=env)
     calls = log.read_text(encoding="utf-8").splitlines() if log.is_file() else []
     ok(r.returncode == 0, f"deploy.sh --app-only --dry-run: {(r.stderr or r.stdout).strip().splitlines()[-1:]}")
-    for d in ("about", "accuracy", "events", "first-pull-request", "iss", "moon-phases-tides-orbits", "nasa-eyes-alternative", "planets-tonight", "read", "satellites", "sources", "starlink", "teachers"):
+    for d in ("about", "accuracy", "events", "first-pull-request", "iss", "moon-phases-tides-orbits", "nasa-eyes-alternative", "planets-tonight", "read", "satellites", "sources", "starlink", "teachers", "today"):
         s = [c for c in calls if c.startswith("s3 sync") and f"s3://example-bucket/{d} " in c + " " and "text/calendar" not in c]  # events/'s .ics sync is held below
         ok(len(s) == 1 and "text/html" in s[0] and "max-age=0, must-revalidate" in s[0] and "--content-encoding" not in s[0] and "--delete" in s[0],
            f"{d}/ is synced as written, as HTML a browser revalidates on every load, with --delete")
