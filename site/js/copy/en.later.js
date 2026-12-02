@@ -2251,6 +2251,9 @@ Object.assign(COPY, {
     backTo: 'Back to {name}',
     sep: '›',
     rungs: { earth: 'Earth', sun: 'Solar System', stellar: 'Nearby stars', galaxy: 'Milky Way', 'local-group': 'Local Group' },
+    // The last rung's word when the place shown is past the Local Group itself (M82, a cluster of galaxies): the map has no
+    // rung beyond it, and "Local Group" alone there said a place 11.5 million light-years out was in it (ui/scalerail.js rungAt).
+    beyond: 'Past the Local Group',
     notes: {
       sun: 'Sped up: the Sun is {distance} away',
       stellar: 'Sped up: the nearest star is {distance} away',

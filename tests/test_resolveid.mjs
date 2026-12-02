@@ -94,6 +94,72 @@ check(!/^import [^\n]*resolveid/m.test(main), 'the resolver is not in the boot g
 const docs = readFileSync(join(ROOT, 'docs/EMBEDDING.md'), 'utf8');
 check(/at=m31/.test(docs) && !/any of the 26/.test(docs), 'docs/EMBEDDING.md names a catalogue designation for at=, and no longer counts the trips by hand');
 
+// --- A LINK WHOSE LAYER IS STILL ON ITS WAY (live, 2 Dec 2026: a fresh `#at=dso-m82` on a slow laptop opened nothing, and
+// said nothing, while one of the later layers had not landed; openAt waited for every layer and catalogue at once). ------
+{
+  const mod = await import(join(JS, 'ui/resolveid.js'));
+  check(typeof mod.waitForRecord === 'function' && mod.LINK_WAIT_MS >= 20000 && mod.LINK_WAIT_MS <= 120000, 'ui/resolveid.js has a bounded wait for a link\'s record (LINK_WAIT_MS between 20 s and 2 min)');
+  if (typeof mod.waitForRecord === 'function') {
+    const dsoRows = records.filter((r) => r.layer === 'deep-sky');
+    const m82 = dsoRows.find((r) => r.id === 'dso-m82');
+    check(!!m82, 'M82 is a record of the deep-sky file');
+    // A fake page: layers land one by one; `sr:layer` is the subscriber's call. One layer (the stars) never lands.
+    const mkPage = () => {
+      const have = [];
+      const fns = new Set();
+      const timers = [];
+      return {
+        have, find: (exact) => resolveId('dso-m82', { records: have, exactOnly: exact }),
+        subscribe: (fn) => { fns.add(fn); return () => fns.delete(fn); },
+        land: (rows) => { have.push(...rows); for (const fn of [...fns]) fn(); },
+        listeners: () => fns.size,
+        later: (fn, ms) => { timers.push({ fn, ms }); return timers.length; }, cancel: (i) => { if (timers[i - 1]) timers[i - 1].fn = null; },
+        fire: () => { for (const t of timers) if (t.fn) { const f = t.fn; t.fn = null; f(); } },
+        timers,
+      };
+    };
+    // 1. Deep sky lands while another later layer hangs for ever: the record is found when ITS layer lands.
+    {
+      const pg = mkPage();
+      const never = new Promise(() => {});
+      const p = mod.waitForRecord(() => pg.find(true), { subscribe: pg.subscribe, load: () => never, later: pg.later, cancel: pg.cancel });
+      pg.land(records.filter((r) => r.layer === 'worlds'));
+      pg.land(dsoRows);
+      const out = await Promise.race([p, new Promise((r) => setTimeout(() => r('still waiting'), 200))]);
+      check(out && out.record && out.record.id === 'dso-m82' && out.why === 'found', `#at=dso-m82 opens when the deep sky lands, though another layer never does (${JSON.stringify(out && out.why || out)})`);
+      check(pg.listeners() === 0 && pg.timers.every((t) => t.fn === null), 'and stops listening, and its timer is cancelled');
+    }
+    // 2. Nothing ever lands: bounded, and the answer is "timeout", never "not on this map".
+    {
+      const pg = mkPage();
+      const p = mod.waitForRecord(() => pg.find(true), { subscribe: pg.subscribe, load: () => new Promise(() => {}), later: pg.later, cancel: pg.cancel });
+      check(pg.timers.length === 1 && pg.timers[0].ms === mod.LINK_WAIT_MS, 'the wait has one timer, LINK_WAIT_MS long');
+      pg.fire();
+      const out = await p;
+      check(out.record === null && out.why === 'timeout', `a wait that runs out says timeout (${out.why})`);
+    }
+    // 3. Everything lands and the id is not there: absent.
+    {
+      const pg = mkPage();
+      const p = mod.waitForRecord(() => resolveId('dso-no-such-thing', { records: pg.have, exactOnly: true }), { subscribe: pg.subscribe, load: () => { pg.land(dsoRows); return Promise.resolve(); }, later: pg.later, cancel: pg.cancel });
+      const out = await p;
+      check(out.record === null && out.why === 'absent', `an id that is truly not on the map is absent once all is in (${out.why})`);
+    }
+    // 4. While layers are still landing, only an exact answer counts: a near name in what is in must not win.
+    check(resolveId('m1', { records: records.filter((r) => r.id !== 'dso-m1'), exactOnly: true }) === null, 'exactOnly: no near match while the catalogues land');
+    check(resolveId('dso-m82', { records, exactOnly: true }) === m82, 'exactOnly still answers the exact id');
+  }
+  // main.js: openAt waits through it, says it is looking, and keeps the link in the address when the wait runs out.
+  check(/how\.waitForRecord\(\(\) => lookUp\(true\), \{ subscribe, load: loadLater \}\)/.test(openAt), 'main.js openAt asks again as each layer lands (waitForRecord), not only when all have');
+  check(/'sr:layer'/.test(openAt) && /COPY\.link\.finding, \{ link: true, hold: true \}/.test(openAt), 'and says it is finding it while it waits');
+  check(/why === 'timeout'\) \{ linkNote\(ctx, COPY\.link\.notLoaded\); return; \}/.test(openAt), 'a wait that runs out says so and leaves `at` in the address');
+  // The arrival: a deep-sky object's model is asked for when the link names it, not when the frames after the flight find it near.
+  check(/function arriveAt\(ctx, record\) \{[\s\S]{0,900}d\.prefetch\(\[record\.id\]/.test(openAt), 'a link\'s deep-sky object has its model fetched as it is opened (deepsky.js prefetch)');
+  check(/\/\^\(dso\|exotic\)-\/\.test\(text\) && typeof ctx\.wantDeep === 'function'\) ctx\.wantDeep\(\)/.test(openAt), 'and the deep sky\'s module is asked for as the link is read');
+  const { COPY } = await import(join(JS, 'copy/en.js'));
+  check(COPY.link && COPY.link.finding && COPY.link.notLoaded, 'the two lines are in the copy');
+}
+
 if (problems.length) {
   console.error(`resolveid FAILED (${problems.length}):\n  ${problems.join('\n  ')}`);
   process.exit(1);

@@ -145,7 +145,7 @@ const W = await import(join(JS, 'ui/whenparse.js'));
   check(/if \(plan\.clock\.clamped\) linkNote\(ctx, COPY\.link\.tOutOfRange\);/.test(main) && /if \(st\.tOutOfRange\) linkNote\(ctx, COPY\.link\.tOutOfRange\);/.test(main) && /1700 to 2200/.test(COPY.link.tOutOfRange), 'and the scene says the date was outside 1700 to 2200');
   // the link's note
   const note = read('site/js/ui/scenenote.js');
-  check(/export const LINK_NOTE_MS = \d+;/.test(note) && /if \(saidByLink\) linkTimer = setTimeout\(clearLink, LINK_NOTE_MS\);/.test(note) && /function clearLink\(\)/.test(note), 'a link\'s note goes by itself after a few seconds');
+  check(/export const LINK_NOTE_MS = \d+;/.test(note) && /if \(saidByLink && !\(opts && opts\.hold\)\) linkTimer = setTimeout\(clearLink, LINK_NOTE_MS\);/.test(note) && /function clearLink\(\)/.test(note), 'a link\'s note goes by itself after a few seconds (all but the one that stands while a link\'s record is waited for, main.js openAt)');
   check(/window\.addEventListener\('hashchange', \(\) => \{\s*setMoment\([^\n]*\n\s*\/\/[^\n]*\n\s*if \(ctx\.sceneNote && ctx\.sceneNote\.clearLink\) ctx\.sceneNote\.clearLink\(\);/.test(main) && /ctx\.sceneNote\.say\(line, \{ link: true \}\)/.test(main), 'and at once when the next link is applied');
   check(/if \(!readUrlKeys\(\)\.play && ctx\.play && ctx\.play\.isOpen && ctx\.play\.isOpen\(\)\) ctx\.play\.close\(\); else playLink\(\);/.test(main) && /isOpen: \(\) => card\.isConnected/.test(read('site/js/ui/play.js')), 'the daily challenge closes when a later link has no play=');
 }
