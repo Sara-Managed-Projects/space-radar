@@ -150,6 +150,53 @@ await ok('camera.fly: selects the target, then the pose in the rig units', async
   assert.equal(await api.camera.fly({ azimuthDeg: 1 }), false);
   assert.deepEqual(api.camera.get(), { mode: 'ground' });
 });
+await ok('cleanPose keeps a stage; cleanOrbit', () => {
+  assert.deepEqual(M.cleanPose({ target: 'mars', stage: 'mars', distanceKm: 11863.2 }), { target: 'mars', distanceKm: 11863.2, stage: 'mars' });
+  assert.equal(M.cleanPose({ stage: 'no stage' }), null);
+  assert.deepEqual(M.cleanOrbit({ degPerS: 4, dir: -1 }), { deg: -18000, degPerSec: 4 });
+  assert.deepEqual(M.cleanOrbit({}), { deg: 18000, degPerSec: 6 });
+  assert.equal(M.cleanOrbit({ degPerS: 500 }), null);
+  assert.ok(M.EASES.includes('ui') && M.EASES.includes('linear'));
+});
+// A SHARED TOUR'S STOP ON ANOTHER STAGE (the 2 Dec bug): Mars 11 863 km out was taken with Mars as the map's centre
+// (unit 1000 km, Mars at its true 3 390 km). Played from the Earth's stage, where Mars is drawn enlarged on a compressed
+// shell, the same kilometres put the camera inside the disc. With the stop's stage the map moves there first.
+await ok('camera.fly: a pose with a stage changes stage after meeting the target, then flies in that stage\'s units', async () => {
+  const { ctx, flights } = fakeCtx();
+  const UNITS = { earth: 1000, mars: 1000, jupiter: 10000 };
+  const stages = [];
+  ctx.recordById = (id) => ({ moon: { id: 'moon' }, mars: { id: 'mars' }, io: { id: 'io' } })[id] || null;
+  const selects = [];
+  ctx.select = (rec, o) => { selects.push([rec && rec.id, o && o.flyMs]); ctx._sel = rec; };
+  ctx.selected = () => ctx._sel || null;
+  ctx.setStage = (id) => { if (!UNITS[id] || ctx.stage.worldId === id) return false; stages.push(id); ctx.stage = { worldId: id, unitKm: UNITS[id] }; return true; };
+  const api = M.createMapApi(ctx, globalThis);
+  assert.equal(await api.camera.fly({ target: 'mars', stage: 'mars', azimuthDeg: 59.4, polarDeg: 91.4, distanceKm: 11863.2 }, { ms: 3000, travelMs: 2000, ease: 'cruise' }), true);
+  assert.deepEqual(stages, ['mars']);
+  assert.deepEqual(selects, [['mars', 2000]], 'the world its own stage is centred on is not looked for again');
+  assert.equal(flights.at(-1).distance, 11.8632);
+  assert.equal(flights.at(-1).ease, 'cruise');
+  // Io on Jupiter's stage: met where the map is, then found again on the new stage at once, in its units.
+  assert.equal(await api.camera.fly({ target: 'io', stage: 'jupiter', distanceKm: 10000 }, { ms: 0 }), true);
+  assert.deepEqual(stages, ['mars', 'jupiter']);
+  assert.deepEqual(selects.slice(1), [['io', undefined], ['io', 0]]);
+  assert.equal(flights.at(-1).distance, 1);
+  // An unknown stage is no stage: the pose still flies, on the stage the map is on.
+  assert.equal(await api.camera.fly({ target: 'io', stage: 'nowhere', distanceKm: 20000 }, { ms: 0, ease: 'wobble' }), true);
+  assert.equal(flights.at(-1).distance, 2);
+  assert.equal('ease' in flights.at(-1), false);
+});
+await ok('camera.orbit hands the rig a clean turn, and stops it', () => {
+  const { ctx } = fakeCtx();
+  const runs = [];
+  ctx.cameraRig.orbit = (o) => { runs.push(o); return true; };
+  ctx.cameraRig.stopOrbit = (why) => runs.push(why);
+  const api = M.createMapApi(ctx, globalThis);
+  assert.equal(api.camera.orbit({ degPerS: 3, dir: 1 }), true);
+  assert.equal(api.camera.orbit({ degPerS: 0 }), false);
+  api.camera.stopOrbit();
+  assert.deepEqual(runs, [{ deg: 18000, degPerSec: 3 }, 'cancelled']);
+});
 await ok('clock: get, set, onChange fans out and stops', () => {
   const { ctx } = fakeCtx();
   const api = M.createMapApi(ctx, globalThis);

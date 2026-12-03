@@ -215,6 +215,11 @@ for (const id of ['extremes-more', 'pulsars', 'beyond-more', 'quasars']) {
 }
 check(LAYERS.find((x) => x.id === 'pulsars').moments.wonder === false && LAYERS.find((x) => x.id === 'quasars').moments.wonder === false, 'the two thousands-strong layers start off, as the exoplanets do');
 check(LAYERS.find((x) => x.id === 'extremes-more').moments.wonder === true && LAYERS.find((x) => x.id === 'beyond-more').moments.wonder === true, 'the two small ones start on');
+// Issue #731: the galaxy clusters step out with the camera's distance from the Sun (scene/onemark.js; tests/test_glyph_farfade.mjs).
+{
+  const { SUN_FAR_WIN, sunFarFade } = await import(join(JS, 'scene/onemark.js'));
+  check(Array.isArray(SUN_FAR_WIN['beyond-more']) && sunFarFade('beyond-more', 500) === 1 && sunFarFade('beyond-more', 6000) === 0 && sunFarFade('beyond-more', 6000, true) === 1, 'the beyond layer is whole near the Sun, gone from the cosmic web\'s arrival, and kept while one of it is selected');
+}
 check(EXOTICS.length === 27, 'registry/exotics.yaml holds the same 27 fact sheets as test_exotics.mjs');
 
 if (problems.length) { console.error('a45 FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
