@@ -8,8 +8,8 @@
 // WHAT IT SHOWS. The event's place, a box about 445 km across (data/gibs.js placeBox), in NASA GIBS's daily true-colour
 // photograph (VIIRS on NOAA-20) on two days: opened on the day before NASA's first report and the newest whole day
 // (data/gibs.js compareDays), each changeable within the layer's range with a date field. Between them the map's one
-// compare slider (ui/swipe.js, the deep-sky card's "Compare with the photograph" too): the second day is laid over the
-// first from the left edge up to the slider's share. Each side carries its date over the picture and a line under it with
+// compare slider (ui/swipe.js, the deep-sky card's "Compare with the photograph" too): the first day is at the LEFT of
+// the line and the second at the right, as the two fields read, and the line stands where the slider's thumb is. Each side carries its date over the picture and a line under it with
 // its date and credit; the honest lines say the photographs are real, clouds and gaps included, and a day with no picture
 // of the place (GIBS's black blank) is said in words, never drawn as a black square.
 //
@@ -25,14 +25,36 @@ import { icon } from './icons.js';
 import { swipe } from './swipe.js';
 import { loadCss } from './latercss.js';
 
+let panels = 0;
 const dateWords = (day) => timeText.utcDate(dayStartMs(day));
 
-/** What a screen reader hears for the slider: which day covers how much of the picture. Pure. */
+/** What a screen reader hears for the slider: the line is at `v` %, the first day left of it. Pure. */
 export function swipeText(v, first, second) {
   const C = COPY.ops.events.compare;
-  if (v <= 0) return t(C.only, { date: dateWords(first) });
-  if (v >= 100) return t(C.only, { date: dateWords(second) });
-  return t(C.split, { date: dateWords(second), n: v });
+  if (v <= 0) return t(C.only, { date: dateWords(second) });
+  if (v >= 100) return t(C.only, { date: dateWords(first) });
+  return t(C.split, { date: dateWords(first), n: v });
+}
+
+/**
+ * Scroll the panel so its heading is at the top of what can be read: into view, then down past whatever sticky head of
+ * the scroller (the view's title and tabs, a sheet's crumb) still covers it. No smooth scroll: nothing moves by itself.
+ */
+export function reveal(wrap, title) {
+  try {
+    if (typeof wrap.scrollIntoView !== 'function' || typeof document.elementFromPoint !== 'function') return;
+    wrap.scrollIntoView({ block: 'start', inline: 'nearest' });
+    let sc = wrap.parentElement;
+    while (sc && sc !== document.body && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+    for (let i = 0; i < 3 && sc; i++) {
+      const r = title.getBoundingClientRect();
+      const hit = document.elementFromPoint(r.left + 4, r.top + 2);
+      if (!hit || wrap.contains(hit)) return;
+      const cover = hit.getBoundingClientRect().bottom - r.top;
+      if (!(cover > 0)) return;
+      sc.scrollTop -= Math.ceil(cover) + 8;
+    }
+  } catch { /* a panel left where it was is still a panel */ }
 }
 
 export function mountEventCompare(host, record, opts = {}) {
@@ -47,10 +69,11 @@ export function mountEventCompare(host, record, opts = {}) {
   const days = { first: start.before, second: start.after };
 
   const wrap = el('section', 'sr-evcmp');
-  wrap.setAttribute('aria-labelledby', 'sr-evcmp-title');
+  const titleId = `sr-evcmp-title-${++panels}`; // the pane's and the card's can both be open
+  wrap.setAttribute('aria-labelledby', titleId);
   const head = el('div', 'sr-evcmp__head');
   const title = el('h3', 'sr-evcmp__title', C.title);
-  title.id = 'sr-evcmp-title';
+  title.id = titleId;
   const close = button('ui-close', '', C.close);
   close.setAttribute('aria-label', C.close);
   close.appendChild(icon('x'));
@@ -79,7 +102,7 @@ export function mountEventCompare(host, record, opts = {}) {
   wrap.appendChild(fields);
   wrap.appendChild(el('p', 'sr-evcmp__note', t(C.range, { min: dateWords(start.min), max: dateWords(start.max) })));
 
-  // The picture: the first day whole, the second over it from the left edge to the slider's share. Left to right in
+  // The picture: the second day whole, the first over it from the left edge to the line (the slider's thumb). Left to right in
   // every language, as the slider under it is (a right-to-left page would otherwise turn the slider and not the picture).
   const stage = el('div', 'sr-evcmp__stage');
   stage.setAttribute('dir', 'ltr');
@@ -93,8 +116,8 @@ export function mountEventCompare(host, record, opts = {}) {
   const sayB = el('p', 'sr-evcmp__said');
   sideA.append(imgA, sayA);
   sideB.append(imgB, sayB);
-  const tagB = el('span', 'sr-evcmp__tag sr-evcmp__tag--left');
-  const tagA = el('span', 'sr-evcmp__tag sr-evcmp__tag--right');
+  const tagA = el('span', 'sr-evcmp__tag sr-evcmp__tag--left');
+  const tagB = el('span', 'sr-evcmp__tag sr-evcmp__tag--right');
   tagA.setAttribute('aria-hidden', 'true');
   tagB.setAttribute('aria-hidden', 'true');
   const line = el('span', 'sr-evcmp__line');
@@ -103,11 +126,11 @@ export function mountEventCompare(host, record, opts = {}) {
   ring.setAttribute('aria-hidden', 'true');
   ring.style.left = `${(box.x * 100).toFixed(2)}%`;
   ring.style.top = `${(box.y * 100).toFixed(2)}%`;
-  pic.append(sideA, sideB, line, ring, tagB, tagA);
+  pic.append(sideB, sideA, line, ring, tagA, tagB);
   stage.appendChild(pic);
 
   const show = (v) => {
-    sideB.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+    sideA.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
     line.style.left = `${v}%`;
   };
   const cmp = swipe({ label: C.swipe, ends: ['', ''], value: 50, valueText: (v) => swipeText(v, days.first, days.second), onInput: show });
@@ -120,7 +143,7 @@ export function mountEventCompare(host, record, opts = {}) {
   const capB = el('p', 'sr-evcmp__cap');
   const status = el('p', 'sr-evcmp__note');
   status.setAttribute('role', 'status');
-  wrap.append(capB, capA, status);
+  wrap.append(capA, capB, status);
   wrap.appendChild(el('p', 'sr-evcmp__note', start.early ? `${C.defaults} ${C.early}` : C.defaults));
   wrap.appendChild(el('p', 'sr-evcmp__note', C.mark));
   wrap.appendChild(el('p', 'sr-card__note sr-evcmp__honest', C.honest));
@@ -159,8 +182,8 @@ export function mountEventCompare(host, record, opts = {}) {
     const b = dateWords(days.second);
     tagA.textContent = a;
     tagB.textContent = b;
-    capB.textContent = t(C.side, { side: C.left, date: b, credit: C.credit });
-    capA.textContent = t(C.side, { side: C.right, date: a, credit: C.credit });
+    capA.textContent = t(C.side, { side: C.left, date: a, credit: C.credit });
+    capB.textContent = t(C.side, { side: C.right, date: b, credit: C.credit });
     cmp.setEnds(a, b);
     status.textContent = C.loading;
     wrap.setAttribute('aria-busy', 'true');
@@ -192,5 +215,6 @@ export function mountEventCompare(host, record, opts = {}) {
   close.addEventListener('click', () => { destroy(); if (typeof opts.onClose === 'function') opts.onClose(); });
 
   const ready = paint();
+  if (opts.reveal !== false) reveal(wrap, title);
   return { destroy, days: () => ({ ...days }), ready, el: wrap };
 }

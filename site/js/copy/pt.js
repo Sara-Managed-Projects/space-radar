@@ -8351,4 +8351,5 @@ COPY.ops.events.compare = {
   "blank": "A NASA não tem foto deste lugar em {date}.",
   "failed": "O NASA GIBS não respondeu para {date}. Tente outro dia."
 };
+COPY.eventCompareCard = {"open": "Comparar datas", "openTitle": "Este lugar nas fotos diárias da NASA em dois dias"};
 // research train (ops), Compare dates: end

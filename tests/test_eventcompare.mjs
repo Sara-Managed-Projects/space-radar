@@ -87,24 +87,26 @@ const range = inputs.find((i) => i.attrs.type === 'range');
 check(!!range && range.classList.contains('ui-range') && range.classList.contains('sr-photocmp__field'), 'the slider is the map\'s one compare slider (ui/swipe.js)');
 eq(range.attrs['aria-label'], C.swipe, 'it has a name');
 eq(range.value, '50', 'it opens halfway');
-eq(range.attrs['aria-valuetext'], `${words('2026-12-02')} over 50% of the picture`, 'and says in words where it stands');
+eq(range.attrs['aria-valuetext'], `${words('2026-11-19')} over 50% of the picture`, 'and says in words where it stands');
 eq(host.querySelector('.sr-photocmp__ends').textContent, `${words('2026-11-19')}${words('2026-12-02')}`, 'its two ends are the two days');
 eq(asked.length, 2, 'two pictures asked for');
 check(asked.every((a) => a.url.startsWith(G.WMS_BASE) && a.init.credentials === 'omit'), 'of GIBS, with no cookies');
 eq(asked.map((a) => /TIME=([^&]+)/.exec(a.url)[1]).sort(), ['2026-11-19', '2026-12-02'], 'one for each day');
-const second = host.querySelector('.sr-evcmp__side--second');
-eq(second.style.clipPath, 'inset(0 50% 0 0)', 'the second day covers the left half');
+const first = host.querySelector('.sr-evcmp__side--first');
+eq(first.style.clipPath, 'inset(0 50% 0 0)', 'the FIRST day is the left half, as the fields read (lead review of #1529)');
+const pic = host.querySelector('.sr-evcmp__pic');
+check(pic.children.indexOf(first) > pic.children.indexOf(host.querySelector('.sr-evcmp__side--second')), 'laid over the second');
 range.value = '80'; fire(range, 'input');
-eq(second.style.clipPath, 'inset(0 20% 0 0)', 'and follows the slider');
+eq(first.style.clipPath, 'inset(0 20% 0 0)', 'and reaches to the slider\'s thumb');
 eq(host.querySelector('.sr-evcmp__line').style.left, '80%', 'with the line where the days meet');
 range.value = '0'; fire(range, 'input');
-eq(range.attrs['aria-valuetext'], `Only ${words('2026-11-19')}`, 'at the left end only the first day');
+eq(range.attrs['aria-valuetext'], `Only ${words('2026-12-02')}`, 'thumb at the left: the line is at the left edge, only the second day');
 range.value = '100'; fire(range, 'input');
-eq(range.attrs['aria-valuetext'], `Only ${words('2026-12-02')}`, 'at the right only the second');
+eq(range.attrs['aria-valuetext'], `Only ${words('2026-11-19')}`, 'thumb at the right: only the first');
 const caps = host.querySelectorAll('.sr-evcmp__cap').map((c) => c.textContent);
-eq(caps, [`Left of the line: ${words('2026-12-02')}, ${C.credit}`, `Right of the line: ${words('2026-11-19')}, ${C.credit}`], 'each side dated and credited in words');
-eq(host.querySelector('.sr-evcmp__tag--left').textContent, words('2026-12-02'), 'and dated on the picture, the second day at the left');
-eq(host.querySelector('.sr-evcmp__tag--right').textContent, words('2026-11-19'), 'the first at the right');
+eq(caps, [`Left of the line: ${words('2026-11-19')}, ${C.credit}`, `Right of the line: ${words('2026-12-02')}, ${C.credit}`], 'each side dated and credited in words, the first day left');
+eq(host.querySelector('.sr-evcmp__tag--left').textContent, words('2026-11-19'), 'and dated on the picture, the first day at the left');
+eq(host.querySelector('.sr-evcmp__tag--right').textContent, words('2026-12-02'), 'the second at the right');
 check(C.credit.includes('NASA GIBS') && C.credit.includes('VIIRS'), 'the credit names GIBS and the instrument');
 check(host.textContent.includes(C.honest) && /clouds are real/.test(C.honest), 'the honest line: the clouds are real');
 check(host.textContent.includes(C.defaults) && !host.textContent.includes(C.early), 'it says which days it opened on');
@@ -159,8 +161,20 @@ check(!/localStorage|sessionStorage|location|history\.|sendBeacon|writeLink|trac
 check(!/requestAnimationFrame|setInterval|animate\(|transition/.test(src), 'nothing moves by itself');
 check(!/['"`]https?:/.test(src), 'it builds no address itself: data/gibs.js does');
 const css = readFileSync(join(ROOT, 'site/css/compare.css'), 'utf8');
+function evcssOf() { return css.slice(css.indexOf('.sr-evcmp {'), css.indexOf('/* Reduced motion')); }
 const evcss = css.slice(css.indexOf('.sr-evcmp {'), css.indexOf('/* Reduced motion'));
 check(evcss.length > 0 && !/transition|animation/.test(evcss), 'its rules have no transition or animation');
+
+// the two panels (pane and card) can be open at once: their headings have their own ids
+{
+  const h4 = document.createElement('div');
+  const a = EC.mountEventCompare(h4, record, { nowMs: NOW, fetchImpl });
+  const b = EC.mountEventCompare(h4, record, { nowMs: NOW, fetchImpl });
+  await a.ready; await b.ready;
+  const ids = h4.querySelectorAll('h3').map((x) => x.id);
+  check(ids.length === 2 && ids[0] !== ids[1] && a.el.attrs['aria-labelledby'] === ids[0], 'each panel is named by its own heading');
+  check(/min-height:\s*320px/.test(evcssOf()), 'the picture is never under 320 px tall (a phone)');
+}
 
 // --- 4. the loading --------------------------------------------------------------------------------------------------------
 const pane = readFileSync(join(JS, 'ui/opsevents.js'), 'utf8');
@@ -178,6 +192,41 @@ while (todo.length) {
   for (const mm of text.matchAll(STATIC)) todo.push(join(dirname(p), mm[1]));
 }
 for (const f of ['ui/eventcompare.js', 'ui/swipe.js', 'ui/opsevents.js']) check(!seen.has(join(JS, f)), `${f} is not in the boot graph`);
+
+// --- 5. the card's entry (lead review of #1529): a tile of the Earth event card's quiet row, the module fetched on the press only
+const cards = readFileSync(join(JS, 'ui/cards.js'), 'utf8');
+check(/import\('\.\/eventcompare\.js'\)/.test(cards) && !/from '\.\/eventcompare\.js'/.test(cards), 'the card fetches it by dynamic import only');
+const tile = cards.slice(cards.indexOf('function eventCompareTile'), cards.indexOf('const TEMPLATES = {'));
+check(/go\.addEventListener\('click', \(\) => \{[\s\S]*import\('\.\/eventcompare\.js'\)/.test(tile) && (tile.match(/import\(/g) || []).length === 1, 'and only inside the press');
+check(/klassOf\(record\) !== 'earthevent'/.test(tile) && /aria-expanded/.test(tile) && /aria-controls/.test(tile), 'on an Earth event card only, with its state as an attribute');
+check(/const evBox = eventCompareTile\(record, lead\);/.test(cards) && /if \(evBox\) body\.appendChild\(evBox\);/.test(cards), 'the tile in the quiet row, the panel under it');
+const later = (await import(join(JS, 'copy/en.later.js')), COPY.eventCompareCard);
+check(later && later.open === 'Compare dates' && later.openTitle, 'its words are copy/en.later.js\'s (the card\'s, not the boot\'s)');
+const facts = readFileSync(join(JS, 'copy/en.js'), 'utf8') + readFileSync(join(JS, 'copy/en.facts.js'), 'utf8');
+check(!/eventCompareCard/.test(facts), 'and not a boot file\'s');
+for (const lang of ['es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar']) {
+  const L = (await import(join(JS, `copy/${lang}.js`))).COPY.eventCompareCard || {};
+  check(L.open && L.openTitle && L.open !== later.open, `${lang}: the card's Compare dates is translated`);
+}
+// the card tile, built: a fake Earth event card's lead row
+{
+  const src = tile.replace(/^function eventCompareTile/, 'return function eventCompareTile');
+  const imports = [];
+  const make = new Function('klassOf', 'COPY', 'el', 'document', 'importer', `let evCmp = null; function closeEvCmp() { if (evCmp && evCmp.panel) evCmp.panel.destroy(); evCmp = null; }\n${src.replace(/let evCmp = null;[^\n]*\n/, '').replace(/function closeEvCmp\(\)[^\n]*\n/, '').replace("import('./eventcompare.js')", 'importer()')}`);
+  const elx = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  document.querySelectorAll = () => []; document.querySelector = () => null; document.getElementById = () => null;
+  const fn = make((r) => r.klass, COPY, elx, document, () => { imports.push(1); return Promise.resolve({ mountEventCompare: (h) => ({ el: h, destroy() {} }) }); });
+  const lead = [];
+  const box = fn({ id: 'event-eonet-1', klass: 'earthevent', meta: { latDeg: 34, lonDeg: -120 } }, lead);
+  check(!!box && lead.length === 1 && lead[0].textContent === 'Compare dates' && lead[0].classList.contains('ui-btn') && !lead[0].classList.contains('ui-btn--primary'), 'an Earth event card gets one quiet tile, not a second ember');
+  eq(imports.length, 0, 'painting the card fetches nothing');
+  fire(lead[0], 'click');
+  await Promise.resolve(); await Promise.resolve();
+  eq(imports.length, 1, 'the press fetches the module');
+  eq(lead[0].attrs['aria-expanded'], 'true', 'and the tile says it is open');
+  const lead2 = [];
+  eq(fn({ id: 'sat-25544', klass: 'satellite', meta: {} }, lead2), null, 'another kind of card gets no tile');
+}
 
 if (problems.length) {
   console.error(`event compare FAILED:\n  ${problems.join('\n  ')}`);

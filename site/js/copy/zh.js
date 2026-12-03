@@ -8266,4 +8266,5 @@ COPY.ops.events.compare = {
   "blank": "NASA 没有这个地方 {date} 的照片。",
   "failed": "NASA GIBS 没有返回 {date} 的照片。换一天试试。"
 };
+COPY.eventCompareCard = {"open": "比较日期", "openTitle": "NASA 每日照片中这个地方的两天"};
 // research train (ops), Compare dates: end

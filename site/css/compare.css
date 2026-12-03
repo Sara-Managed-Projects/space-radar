@@ -284,8 +284,8 @@
 
 
 /* "Compare dates" in the Earth events pane (ui/eventcompare.js, forge #563): one event's place on two days, the slider above
-   between them. The picture is square; the second day is laid over the first from the left edge, clipped by the script to the
-   slider's share. Nothing here has a transition: the picture follows the slider and nothing else. */
+   between them. The picture is square and never under 320 px tall; the first day is laid over the second from the left
+   edge, clipped by the script to the slider's thumb, so the first day is left of the line as the fields read. Nothing here has a transition: the picture follows the slider and nothing else. */
 .sr-evcmp {
   display: flex;
   flex-direction: column;
@@ -338,11 +338,12 @@
 }
 
 .sr-evcmp__day .ui-field { min-width: 0; }
-.sr-evcmp__day .ui-field__in { min-width: 0; width: 100%; }
+.sr-evcmp__day .ui-field__in { min-width: 0; width: 100%; white-space: nowrap; }
 
 .sr-evcmp__pic {
   position: relative;
   aspect-ratio: 1 / 1;
+  min-height: 320px;
   overflow: hidden;
   background: var(--sr-space);
   border-radius: var(--sr-radius-sm);
@@ -356,7 +357,7 @@
   justify-content: center;
 }
 
-.sr-evcmp__side--second { background: var(--sr-space); }
+.sr-evcmp__side--first { background: var(--sr-space); }
 
 .sr-evcmp__img {
   position: absolute;
@@ -378,8 +379,8 @@
   text-align: center;
 }
 
-.sr-evcmp__side--first .sr-evcmp__said { margin-left: auto; margin-right: var(--sp-3); }
-.sr-evcmp__side--second .sr-evcmp__said { margin-right: auto; margin-left: var(--sp-3); }
+.sr-evcmp__side--first .sr-evcmp__said { margin-right: auto; margin-left: var(--sp-3); }
+.sr-evcmp__side--second .sr-evcmp__said { margin-left: auto; margin-right: var(--sp-3); }
 
 /* The line where the two days meet, and the ring on the event's last reported place (selection is blue). */
 .sr-evcmp__line {
