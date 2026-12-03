@@ -611,6 +611,7 @@ export const VISUAL_CLASSES = [
 "angara-a5",
 "zhuque-2e",
 "gravity-1",
+"gravity-2",
 "kinetica-1",
 "kuaizhou-1a",
 "minotaur-i",
