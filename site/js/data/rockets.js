@@ -1384,6 +1384,33 @@ export const ROCKETS = [
     "class": "inferred"
   },
   {
+    "id": "gravity-2",
+    "display": "Gravity-2",
+    "match": {
+      "full_name": [
+        "Gravity-2"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 70,
+    "core_dia_m": 4.2,
+    "taper": "hammerhead",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 5.2
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 9,
+      "pattern": "unknown"
+    },
+    "livery": "unknown",
+    "class": "measured"
+  },
+  {
     "id": "kinetica-1",
     "display": "Kinetica-1",
     "match": {

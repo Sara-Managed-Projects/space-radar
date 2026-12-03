@@ -14,6 +14,10 @@
 // GIBS map of the event's own stuff exists in registry/overlays.yaml it is laid on the globe with it: rain for a storm or a
 // flood. A fire or a volcano has no daily map there (the aerosol map is a month's mean, months old), and the list says so
 // rather than laying a wrong one. The map stays until its button takes it off, as an overlay chosen in What to show does.
+//
+// COMPARE DATES. Under the map line, the row flown to has a "Compare dates" button: the event's place in NASA GIBS's daily
+// true-colour photograph on two days with the map's one compare slider between them (ui/eventcompare.js, fetched with
+// import() on the first press, never with the pane or at boot). Another row, or the button again, closes it.
 
 import { COPY, t, timeText } from '../copy/en.js';
 import '../copy/en.ops.js';
@@ -47,16 +51,47 @@ export function mountEvents(pane, ctx, api) {
   root.appendChild(el('p', 'sr-ops__lead', E.lead));
   const chipsHost = el('div');
   const mapLine = el('div', 'sr-ops__mapline');
+  const cmpLine = el('div', 'sr-ops__mapline');
+  const cmpHost = el('div', 'sr-ops__compare');
+  cmpHost.id = 'sr-ops-compare';
   const list = el('div', 'sr-ops__body');
   list.appendChild(waitLine());
   const foot = el('div', 'sr-ops__foot');
-  root.append(chipsHost, mapLine, list, foot);
+  root.append(chipsHost, mapLine, cmpLine, cmpHost, list, foot);
   pane.appendChild(root);
 
   let rows = [];
   let fetchedAt = null;
   let kind = 'all';
   let ourOverlay = null;
+  let compare = null; // the open "Compare dates" panel, or null
+  let compareAsk = 0;
+
+  function closeCompare() {
+    compareAsk += 1;
+    if (compare) { compare.destroy(); compare = null; }
+    const b = cmpLine.querySelector('button');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  }
+
+  function paintCompare(record) {
+    closeCompare();
+    cmpLine.textContent = '';
+    if (!record || !record.meta || !Number.isFinite(record.meta.latDeg)) return;
+    const b = button('ui-btn ui-btn--sm sr-ops__comparebtn', E.compare.open);
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-controls', 'sr-ops-compare');
+    b.addEventListener('click', () => {
+      if (compare || b.getAttribute('aria-expanded') === 'true') { closeCompare(); return; }
+      b.setAttribute('aria-expanded', 'true');
+      const ask = ++compareAsk;
+      import('./eventcompare.js').then((m) => {
+        if (ask !== compareAsk) return;
+        compare = m.mountEventCompare(cmpHost, record, { onClose: () => { compare = null; b.setAttribute('aria-expanded', 'false'); b.focus(); } });
+      }).catch(() => { if (ask === compareAsk) b.setAttribute('aria-expanded', 'false'); });
+    });
+    cmpLine.appendChild(b);
+  }
 
   function paintMap(planned, k) {
     mapLine.textContent = '';
@@ -81,6 +116,7 @@ export function mountEvents(pane, ctx, api) {
       if (plan.overlay) { ctx.setOverlay(plan.overlay); ourOverlay = plan.overlay; } else if (ourOverlay) { ctx.setOverlay(null); ourOverlay = null; }
     }
     paintMap(plan.overlay, record.meta.kind);
+    paintCompare(record);
     ctx.select(plan.record);
   }
 

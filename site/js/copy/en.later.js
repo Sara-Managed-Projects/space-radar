@@ -2468,6 +2468,11 @@ Object.assign(COPY, {
     flying: 'Moving to where the photograph was taken from.',
     note: 'The map draws a 3D model. The photograph is shown only here: flat and facing the Sun, so turn away and it fades.', // 0078 r14-neb-b
   },
+  // ui/cards.js (forge #563): an Earth event's card opens the events pane's "Compare dates" (ui/eventcompare.js) in place.
+  eventCompareCard: {
+    open: 'Compare dates',
+    openTitle: 'This place in NASA’s daily photographs on two days',
+  },
 });
 // 0077 W2-d: end
 

@@ -1808,6 +1808,8 @@ jobs:
         run: node tests/test_moment_iridium.mjs
       - name: "Live operations: every State of Space number with its source and date, CelesTrak's close approaches as CelesTrak's, the DSN's contacts and light time, Earth events flown to, nothing at boot"
         run: node tests/test_research_ops.mjs
+      - name: "Earth events, Compare dates: the day before the first report against the newest whole day, the GIBS GetMap URL, the one slider with words, each side dated and credited, the blank said, never at boot (forge #563)"
+        run: node tests/test_eventcompare.mjs
       # research train (ops): end
       # b200-c2-deep: begin
       - name: "The 3D and orbital stars over deep time on the GPU: the patched shaders, Barnard's Star by the same formula as the ground sky's (forge #141, #142)"
