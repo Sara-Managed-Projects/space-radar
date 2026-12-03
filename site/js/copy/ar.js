@@ -7841,7 +7841,6 @@ COPY.exoExplorer = {
     "tableLabel": "كواكب نشرها الأرشيف في آخر 30 يومًا",
     "colPlanet": "الكوكب",
     "colReleased": "تاريخ النشر",
-    "colStar": "النجم",
     "releasedTitle": "اليوم الذي نشر فيه NASA Exoplanet Archive أرقام ورقة اكتشاف {name}",
     "empty": "لا كواكب جديدة في آخر 30 يومًا.",
     "emptyRead": "لا كواكب جديدة في آخر 30 يومًا. قُرئت نسختنا من الأرشيف في {date}.",

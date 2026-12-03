@@ -7841,7 +7841,6 @@ COPY.exoExplorer = {
     "tableLabel": "档案馆最近 30 天发布的行星",
     "colPlanet": "行星",
     "colReleased": "发布日期",
-    "colStar": "恒星",
     "releasedTitle": "NASA 系外行星档案馆公布 {name} 发现论文中数据的日期",
     "empty": "最近 30 天没有新行星。",
     "emptyRead": "最近 30 天没有新行星。我们的档案馆副本读取于 {date}。",

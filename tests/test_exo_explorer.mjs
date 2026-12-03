@@ -131,6 +131,9 @@ check(X.releasedRows(readFileSync(join(ROOT, 'site/data/exoplanets.csv'), 'utf8'
 check(X.releasedRows(null) === null && X.releasedRows('') === null, 'no copy, no dates');
 const recs = parseExoplanets(saved);
 check(fresh.every((r) => recs.some((rec) => rec.id === r.id)), 'a row\'s id is the layer record\'s (data/parsers.js parseExoplanets), so a row flies to its system as a dot does');
+check(X.keepLastWord('HD 112987 b') === 'HD 112987\u00a0b' && X.keepLastWord('KMT-2026-BLG-0083L c') === 'KMT-2026-BLG-0083L\u00a0c' && X.keepLastWord('Kepler-1b') === 'Kepler-1b' && X.keepLastWord('a b c') === 'a b\u00a0c', 'a planet\'s last letter keeps its line (a no-break space before the last word only)');
+check(/text: \(r\) => keepLastWord\(r\.name\)/.test(src) && fresh.every((r) => !r.name.includes('\u00a0')), 'the list draws the name with it; the rows keep the Archive\'s spelling');
+check(!/colStar|key: 'host'/.test(src) && !('colStar' in COPY.exoExplorer.fresh), 'no star column: the planet\'s name carries its star');
 check(X.parseArg('new').view === 'new' && X.argOf(X.parseArg('new')) === 'new' && X.parseArg('period,radius').view === 'plot', 'the list has its own link, #cat=exoplanets:new');
 check(COPY.exoExplorer.fresh && /30 days/.test(COPY.exoExplorer.fresh.empty) && /\{date\}/.test(COPY.exoExplorer.fresh.emptyRead) && /discovery paper/.test(COPY.exoExplorer.fresh.meaning), 'the words say the window, the date of our copy and what the date means');
 check(/load\('nasa-exoplanet-archive'\)/.test(src) && !/disc_releasedate/.test(readFileSync(join(JS, 'data/parsers.js'), 'utf8')), 'the dates are read by the explorer from the copy the layer holds; the layer\'s parser (at boot) is unchanged');

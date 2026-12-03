@@ -85,7 +85,6 @@ Object.assign(COPY, {
       tableLabel: 'Planets the Archive released in the last 30 days',
       colPlanet: 'Planet',
       colReleased: 'Released',
-      colStar: 'Star',
       releasedTitle: 'The day the NASA Exoplanet Archive released the numbers from the discovery paper of {name}',
       empty: 'No new planets in the last 30 days.',
       emptyRead: 'No new planets in the last 30 days. Our copy of the Archive was read {date}.',

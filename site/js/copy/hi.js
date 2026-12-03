@@ -7838,7 +7838,6 @@ COPY.exoExplorer = {
     "tableLabel": "पिछले 30 दिनों में आर्काइव द्वारा जारी ग्रह",
     "colPlanet": "ग्रह",
     "colReleased": "जारी",
-    "colStar": "तारा",
     "releasedTitle": "वह दिन जब NASA Exoplanet Archive ने {name} की खोज वाले शोध-पत्र के आँकड़े जारी किए",
     "empty": "पिछले 30 दिनों में कोई नया ग्रह नहीं।",
     "emptyRead": "पिछले 30 दिनों में कोई नया ग्रह नहीं। आर्काइव की हमारी प्रति {date} को पढ़ी गई।",

@@ -1,4 +1,4 @@
-"""python3 -m harvest --dest DIR [--only ID] [--dry-run] [--now ISO]
+"""python3 -m harvest --dest DIR [--only ID] [--force ID ...] [--dry-run] [--now ISO]
 
 The whole job, locally, with no AWS: the same code the Lambda runs, writing to a directory
 instead of the bucket. A contributor proves a parser change here; CI packages the zip.
@@ -13,13 +13,16 @@ import sys
 from . import publish
 from . import registry
 from . import snapshot as snap
-from .run import run
+from .run import ForceError, check_force, run
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m harvest", description=__doc__.strip().splitlines()[0])
     ap.add_argument("--dest", required=True, help="directory that stands in for the bucket prefix")
     ap.add_argument("--only", metavar="ID", help="run one source; the others keep their manifest entries")
+    ap.add_argument("--force", metavar="ID", action="append",
+                    help="fetch this source now whatever its due time, stamped with the real clock (repeatable; the "
+                         "Lambda's event {\"force\": [...]})")
     ap.add_argument("--dry-run", action="store_true", help="decide what is due; fetch nothing, write nothing")
     ap.add_argument("--now", metavar="ISO", help="pretend it is this UTC time (tests and rehearsals)")
     ap.add_argument("--slack", metavar="SECONDS", type=int, default=0,
@@ -65,7 +68,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     # One line per source, flushed as it lands: a run redirected to a file (or CloudWatch) should
     # show a source the moment it is done, not fifteen of them when the last one times out.
-    doc = run(store, sources, now=now, only=args.only, dry_run=args.dry_run, runner="local",
+    try:
+        check_force(args.force, sources, args.only)
+    except ForceError as e:
+        print(str(e), file=sys.stderr)
+        return 2
+    doc = run(store, sources, now=now, only=args.only, force=args.force, dry_run=args.dry_run, runner="local",
               log=lambda line: print(line, flush=True), slack_s=args.slack,
               force_due=publish.force_due(snap.read_index(store), now or snap.utcnow(), args.slack),
               finish=publish.finish_and_queue if args.with_slow_jobs else publish.finish)

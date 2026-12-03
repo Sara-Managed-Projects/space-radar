@@ -7940,7 +7940,6 @@ COPY.exoExplorer = {
     "tableLabel": "Planètes publiées par l’Archive ces 30 derniers jours",
     "colPlanet": "Planète",
     "colReleased": "Publiée",
-    "colStar": "Étoile",
     "releasedTitle": "Le jour où le NASA Exoplanet Archive a publié les valeurs de l’article de découverte de {name}",
     "empty": "Aucune nouvelle planète ces 30 derniers jours.",
     "emptyRead": "Aucune nouvelle planète ces 30 derniers jours. Notre copie de l’Archive a été lue le {date}.",

@@ -224,6 +224,14 @@ export function releasedRows(text) {
   return out;
 }
 
+/**
+ * A planet's name with a no-break space before its last word, so "HD 112987 b" never leaves its "b" alone on the next
+ * line (review of #1533). Only where the list draws the name: the data and the record keep the Archive's spelling. Pure.
+ */
+export function keepLastWord(name) {
+  return String(name ?? '').replace(/ (\S+)$/, '\u00a0$1');
+}
+
 /** The window's first day, 'YYYY-MM-DD': `days` days counting today (UTC), so 30 days on 3 December start on 4 November. Pure. */
 export function windowStart(nowMs, days = NEW_DAYS) {
   return new Date((Math.floor(nowMs / DAY_MS) - (days - 1)) * DAY_MS).toISOString().slice(0, 10);
@@ -279,7 +287,7 @@ export function mountExoExplorer(pane, ctx, api) {
   }
   // "New this month" is a view of the same row: a list, not a plot (forge #564).
   const newBtn = button('ui-chip', X.fresh.chip);
-  newBtn.addEventListener('click', () => { st.view = 'new'; changed(); });
+  newBtn.addEventListener('click', () => { st.view = 'new'; changed(); reveal(newBtn); });
   presetRow.appendChild(newBtn);
   presetBox.append(presetHead, presetRow);
   pane.appendChild(presetBox);
@@ -414,9 +422,8 @@ export function mountExoExplorer(pane, ctx, api) {
     sortKey: 'released',
     desc: true,
     columns: [
-      { key: 'name', label: F.colPlanet, head: true, get: (r) => r.name },
+      { key: 'name', label: F.colPlanet, head: true, get: (r) => r.name, text: (r) => keepLastWord(r.name) },
       { key: 'released', label: F.colReleased, descFirst: true, get: (r) => r.released, text: (r) => timeText.utcLong(r.releasedMs), title: (r) => t(F.releasedTitle, { name: r.name }) },
-      { key: 'host', label: F.colStar, get: (r) => r.host },
       { key: 'method', label: X.methods, get: (r) => X.method[methodGroup(r.method)] },
     ],
     onRow: (r) => go({ r }),
@@ -451,6 +458,24 @@ export function mountExoExplorer(pane, ctx, api) {
       }
     });
     return newReady;
+  }
+
+  /**
+   * The pressed chip in full view, below the catalogue's sticky heading (css/catalogue.css .sr-cat__head): on a phone the
+   * list's lead used to scroll up under the heading with the Views row, and the chip was cut in half (review of #1533).
+   */
+  function reveal(btn) {
+    try {
+      let sc = pane.parentElement;
+      while (sc && sc !== document.body && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+      if (!sc || sc === document.body) return;
+      const head = pane.parentElement && pane.parentElement.querySelector('.sr-cat__head');
+      const top = Math.max(sc.getBoundingClientRect().top, head ? head.getBoundingClientRect().bottom : -Infinity) + 8;
+      const r = btn.getBoundingClientRect();
+      const bottom = sc.getBoundingClientRect().bottom - 8;
+      if (r.top < top) sc.scrollTop -= top - r.top;
+      else if (r.bottom > bottom) sc.scrollTop += Math.min(r.bottom - bottom, r.top - top);
+    } catch { /* a layout this cannot read keeps its place */ }
   }
 
   function applyView() {
@@ -713,7 +738,7 @@ export function mountExoExplorer(pane, ctx, api) {
       if (ro) ro.observe(figure);
       plotBox.hidden = st.view === 'new';
       newBox.hidden = st.view !== 'new';
-      if (st.view === 'new') showNew(); else ready.then(() => draw());
+      if (st.view === 'new') { showNew(); requestAnimationFrame(() => reveal(newBtn)); } else ready.then(() => draw());
     },
     hide() { if (ro) ro.disconnect(); },
   };

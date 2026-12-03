@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT))
 
 from harvest import fetch, parsers, registry  # noqa: E402
 from harvest import snapshot as snap  # noqa: E402
-from harvest.run import expand_url, run  # noqa: E402
+from harvest.run import ForceError, check_force, expand_url, run  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures" / "harvest"
 NOW = snap.parse_iso("2026-09-08T00:00:00Z")
@@ -722,6 +722,76 @@ class ExoplanetReleaseDates(unittest.TestCase):
             doc = run(snap.DirStore(tmp), [row], now=NOW, fetcher=f, env={}, sleep=lambda s: None, log=lambda s: None)
         self.assertEqual(doc["snapshots"][row.id]["status"], "error")
         self.assertEqual(len(f.calls), 1)
+
+
+class Force(unittest.TestCase):
+    """{"force": [ids]} on the Lambda (run(force=...)): fetched now, stamped with the real clock; unknown ids refused."""
+
+    def two_rows(self):
+        return [source(id="row-a", outputs=("a.json",)), source(id="row-b", outputs=("b.json",))]
+
+    def seeded(self, tmp, rows):
+        """A store whose copies of both rows were fetched at NOW and are good for 3 h: neither is due at NOW + 1 h."""
+        store = snap.DirStore(tmp)
+        run(store, rows, now=NOW, fetcher=Fetcher(lambda url, h, e, s: response(url, text=GP3)), env={},
+            sleep=lambda s: None, log=lambda s: None)
+        return store
+
+    def test_a_forced_row_is_fetched_though_not_due_and_stamped_with_the_real_now(self):
+        rows = self.two_rows()
+        with tempfile.TemporaryDirectory() as tmp:
+            store = self.seeded(tmp, rows)
+            f = Fetcher(lambda url, h, e, s: response(url, text=GP3))
+            later = NOW + timedelta(hours=1)
+            before = snap.utcnow().replace(microsecond=0)
+            doc = run(store, rows, now=later, force=["row-a"], fetcher=f, env={}, sleep=lambda s: None, log=lambda s: None)
+            after = snap.utcnow()
+            a, b = doc["snapshots"]["row-a"], doc["snapshots"]["row-b"]
+            self.assertEqual(a["status"], "ok")
+            stamped = snap.parse_iso(a["fetched_at"])
+            self.assertTrue(before <= stamped <= after, f"{a['fetched_at']} is the wall clock at the fetch, not the run's {snap.iso(later)}")
+            self.assertEqual(snap.parse_iso(a["valid_until"]) - stamped, timedelta(hours=3))
+            self.assertEqual(snap.read_snapshot(store, "row-a")["fetched_at"], a["fetched_at"], "the saved copy carries the same true stamp")
+            self.assertEqual(b["status"], "not-due", "a row not forced keeps its cadence")
+            self.assertEqual(b["fetched_at"], snap.iso(NOW))
+            self.assertEqual(len(f.calls), 1)
+
+    def test_an_unknown_id_is_refused_before_anything_is_fetched(self):
+        rows = self.two_rows()
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Fetcher(lambda url, h, e, s: response(url, text=GP3))
+            with self.assertRaises(ForceError) as cm:
+                run(snap.DirStore(tmp), rows, now=NOW, force=["row-a", "no-such-row"], fetcher=f, env={},
+                    sleep=lambda s: None, log=lambda s: None)
+            self.assertIn("no-such-row", str(cm.exception))
+            self.assertEqual(f.calls, [])
+            self.assertFalse((Path(tmp) / "index.json").exists())
+        for bad in ({"a": 1}, [""], [3]):
+            with self.subTest(bad=bad), self.assertRaises(ForceError):
+                check_force(bad, rows)
+
+    def test_with_only_force_applies_to_that_row(self):
+        rows = self.two_rows()
+        with tempfile.TemporaryDirectory() as tmp:
+            store = self.seeded(tmp, rows)
+            f = Fetcher(lambda url, h, e, s: response(url, text=GP3))
+            doc = run(store, rows, now=NOW + timedelta(hours=1), only="row-b", force=["row-b"], fetcher=f, env={},
+                      sleep=lambda s: None, log=lambda s: None)
+            self.assertEqual(doc["snapshots"]["row-b"]["status"], "ok")
+            self.assertEqual(doc["snapshots"]["row-a"]["fetched_at"], snap.iso(NOW))
+            self.assertEqual(len(f.calls), 1)
+            with self.assertRaises(ForceError):
+                run(store, rows, now=NOW, only="row-b", force=["row-a"], fetcher=f, env={}, sleep=lambda s: None, log=lambda s: None)
+
+    def test_the_lambda_passes_the_events_force_and_the_cli_has_it(self):
+        handler = (ROOT / "harvest" / "lambda_handler.py").read_text(encoding="utf-8")
+        self.assertIn('force=event.get("force")', handler)
+        with tempfile.TemporaryDirectory() as tmp:
+            cli = subprocess.run([sys.executable, "-m", "harvest", "--dest", tmp, "--force", "nope", "--dry-run"],
+                                 cwd=ROOT, capture_output=True, text=True, timeout=60)
+            self.assertEqual(cli.returncode, 2)
+            self.assertIn("no such source 'nope'", cli.stderr)
+            self.assertIn("nasa-exoplanet-archive", cli.stderr)
 # forge #564: end
 
 
