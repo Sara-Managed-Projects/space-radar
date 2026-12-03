@@ -635,7 +635,10 @@ export function createSearch(ctx, host) {
     group: null, // {id, q}: a constellation's row the visitor pressed, listed while the query stands
     only: false, // the "3D models" toggle under the results (spec 0076 W3-e)
     pickedId: null, // the record this field last flew to: a different selection later makes its text stale
+    why: null, // a miss's reason (ui/searchwait.js missKind): an answer may be in a layer not loaded yet
   };
+  let waiter = null; // ui/searchwait.js's line and button, fetched with the search rows
+  let waitAsked = null;
   let only = null; // the toggle, built once the search rows have landed (its words are theirs)
 
   // WHAT A ROW SAYS, AND TRIPS, MISSIONS AND EVENTS (public #312): fetched on the first focus, never
@@ -647,6 +650,11 @@ export function createSearch(ctx, host) {
   };
   function wantMore() {
     if (moreImport) return moreImport;
+    // A miss is never "nothing" while the answer may be in a layer not loaded yet (live 2026-12-02, "STARLINK-31529").
+    if (!waitAsked) waitAsked = import('./searchwait.js').then((w) => {
+      waiter = w.mountWait(ctx, pop, empty, () => { rebuild(); if (!state.open) run(input.value); input.focus({ preventScroll: true }); }, state.reported);
+      if (state.missed) run(input.value);
+    }, () => {});
     moreImport = import('./searchrows.js').then((m) => {
       state.more = m;
       refreshEnv();
@@ -881,9 +889,13 @@ export function createSearch(ctx, host) {
     // The miss: the query quoted back (cut, so a pasted paragraph stays one line), and whether
     // anything is near it. With an empty index the line says that instead: nothing was searched.
     empty.hidden = !state.missed;
+    if (!state.missed && waiter) waiter.paint(null);
     if (state.missed) {
       const shown = state.missed.length > MISS_QUOTE ? `${state.missed.slice(0, MISS_QUOTE)}${COPY.punctuation.ellipsis}` : state.missed;
-      emptyLine.textContent = state.index.n === 0 ? COPY.search.empty : t(COPY.search.noMatch, { q: shown });
+      // Not "nothing" while a layer is not loaded (ui/searchwait.js); blank for the moment before that module lands.
+      const told = !!waiter && waiter.paint(state.index.n > 0 ? state.why : null, shown);
+      emptyLine.hidden = told;
+      emptyLine.textContent = state.index.n === 0 ? COPY.search.empty : waiter ? t(COPY.search.noMatch, { q: shown }) : missingLayers().all.length ? '' : t(COPY.search.noMatch, { q: shown });
       emptyHint.textContent = state.hits.length ? COPY.search.closest : '';
       emptyHint.hidden = !state.hits.length;
     }
@@ -1017,6 +1029,9 @@ export function createSearch(ctx, host) {
       state.hits = rows.slice(0, MAX_RESULTS - Math.min(extras.length, rows.length ? extras.length : 0)).concat(state.missed ? [] : extras);
       state.total += state.missed ? 0 : extras.length;
     }
+    state.why = state.missed && waiter ? waiter.decide(state.missed) : null;
+    // A network's satellites named and not loaded: the button is the answer, not names that merely look alike.
+    if (state.why && state.why.kind === 'network') { state.hits = []; state.total = 0; }
     paintList();
     // Always open on a real query, even with nothing to show: the footer's "nothing matches" is
     // an answer, and a dropdown that simply does not appear is indistinguishable from a bug.

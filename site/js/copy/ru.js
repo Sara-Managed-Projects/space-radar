@@ -8255,3 +8255,44 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "Ещё не загружено: подсвети {name}, чтобы искать среди его спутников.",
+  "light": "Подсветить {name}",
+  "lightTitle": "Подсветить {name} на глобусе и искать снова",
+  "lighting": "Загружается {name}…",
+  "deferred": "«{q}» нет среди того, что уже загружено.",
+  "loadRest": "Загрузить остальное",
+  "loadRestTitle": "Загрузить слои, которые ждут включения, и искать снова",
+  "loadingRest": "Загружается остальное…",
+  "loading": "«{q}» нет среди того, что уже пришло. Ещё загружается.",
+  "unread": "«{q}» нет среди загруженного. Некоторые слои не удалось прочитать."
+};
+
+// research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
+// The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
+COPY.ops.events.compare = {
+  "open": "Сравнить даты",
+  "title": "Это место в два дня",
+  "close": "Закрыть сравнение дат",
+  "lead": "Ежедневный спутниковый снимок NASA: {name}, около {km} км в поперечнике.",
+  "first": "Первый день",
+  "second": "Второй день",
+  "range": "Любой день с {min} по {max}.",
+  "swipe": "Сдвиг между двумя днями",
+  "only": "Только {date}",
+  "split": "{date} на {n}% снимка",
+  "side": "{side}: {date}, {credit}",
+  "left": "Слева от линии",
+  "right": "Справа от линии",
+  "credit": "NASA GIBS, VIIRS на NOAA-20, естественные цвета",
+  "defaults": "Открыто на дне перед первым сообщением NASA и на последнем полном дне.",
+  "early": "Первое сообщение NASA старше этих снимков, поэтому первый день — их первый день.",
+  "mark": "Кольцо — последнее сообщённое место события.",
+  "honest": "Настоящие снимки, один пролёт в день: облака настоящие и могут закрывать землю; чёрные полосы — промежутки между пролётами.",
+  "loading": "Запрашиваем два снимка у NASA…",
+  "blank": "У NASA нет снимка этого места за {date}.",
+  "failed": "NASA GIBS не ответил за {date}. Попробуйте другой день."
+};
+COPY.eventCompareCard = {"open": "Сравнить даты", "openTitle": "Это место на ежедневных снимках NASA в два дня"};
+// research train (ops), Compare dates: end
