@@ -1,6 +1,7 @@
 // events-compare: "Compare dates" in the Earth events pane (ui/eventcompare.js, forge #563). Opens the live operations view's
 // Earth tab, flies to one real event (a fire if NASA's list has one, the first row otherwise), presses Compare dates, waits for
 // NASA GIBS's two photographs and takes the pane with the swipe open: halfway, then moved to 30 % with the focus on the slider.
+// The row flown to opens the event's card; the probe steps back to the pane with the card's crumb, as a visitor does.
 // Run after the prelude: `cat _prelude.js events-compare.js > /tmp/p.js; node tools/cdp.mjs <url> /tmp/p.js --shot-dir=<dir>
 // [--mobile --width=390 --height=844]`, or `gh workflow run look.yml -f probe=events-compare -f ref=<branch>`.
 look.probe = 'events-compare';
@@ -28,6 +29,12 @@ const rows = [...document.querySelectorAll('.sr-ops__eventlist .ui-row')];
 const fire = rows.find((r) => /Fire|fire/.test(r.textContent)) || rows[0];
 if (fire) { out.event = fire.textContent.replace(/\s+/g, ' ').slice(0, 100); fire.click(); }
 await settle(9000);
+
+// The row opens the event's card over the view (as it does for its map line); its crumb steps back to the pane.
+const back = [...document.querySelectorAll('button')].find((b) => /Live operations/.test(b.textContent) && b.getClientRects().length > 0);
+out.seen.back = !!back;
+if (back) back.click();
+await settle(2000);
 
 // Compare dates.
 out.seen.button = await until(() => visible('.sr-ops__comparebtn'), 20000);
