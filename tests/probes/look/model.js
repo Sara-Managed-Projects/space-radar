@@ -85,12 +85,6 @@ if (asked) {
     try { if (!sr.isLayerOn('active')) { sr.setLayerOn('active', true); out.layerTurnedOn = 'active'; } } catch { /* an older ref has no such layer */ }
     await until(there, 180000, 500);
   }
-  // A LANDING SITE OFF BY DEFAULT (3 Dec 2026, internal #76): Venera 9 and 10 are rows of the landing-sites layer, which a
-  // visitor turns on from the layer list. The probe does the same, after the catalogue above, and says so the same way.
-  if (!there()) {
-    try { if (!sr.isLayerOn('landing-sites')) { sr.setLayerOn('landing-sites', true); out.layerTurnedOn = 'landing-sites'; } } catch { /* an older ref has no such layer */ }
-    await until(there, 60000, 500);
-  }
 }
 let record = asked ? (sr.recordById(asked) || byName(asked)) : stations.find((r) => wordIn(r.name, 'cygnus') && RM.realModelFor(r)) || null;
 if (asked && !record) return ({ ...out, fail: 'no record with the id or the name ' + asked + ' on this page; the stations layer has ' + stations.map((r) => r.id + ' ' + r.name).join(', ') });
