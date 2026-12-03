@@ -55,12 +55,10 @@ export function reveal(wrap) {
     }
     wrap.style.scrollMarginTop = `${Math.ceil(above) + 8}px`;
     wrap.scrollIntoView({ block: 'start', inline: 'nearest' });
-    // Then anything else still over its top edge, measured.
-    // The scroller is the nearest ancestor that really scrolls (a phone's sheet nests boxes that only say they could).
-    let sc = wrap.parentElement;
-    while (sc && sc !== document.body && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight + 1 && sc.scrollTop > 0)) sc = sc.parentElement;
-    if (sc === document.body) sc = document.scrollingElement || null;
-    for (let i = 0; i < 3 && sc; i++) {
+    // Measured over its top edge at three points; each time something is, the margin grows by it and it scrolls again
+    // (whichever box scrolls: scrollIntoView finds it).
+    let margin = Math.ceil(above) + 8;
+    for (let i = 0; i < 3; i++) {
       const r = wrap.getBoundingClientRect();
       let cover = 0;
       for (const x of [r.left + 4, (r.left + r.right) / 2, r.right - 4]) {
@@ -68,7 +66,9 @@ export function reveal(wrap) {
         if (hit && !wrap.contains(hit) && !hit.contains(wrap)) cover = Math.max(cover, hit.getBoundingClientRect().bottom - r.top);
       }
       if (!(cover > 0)) return;
-      sc.scrollTop -= Math.ceil(cover) + 8;
+      margin += Math.ceil(cover) + 8;
+      wrap.style.scrollMarginTop = `${margin}px`;
+      wrap.scrollIntoView({ block: 'start', inline: 'nearest' });
     }
   } catch { /* a panel left where it was is still a panel */ }
 }
