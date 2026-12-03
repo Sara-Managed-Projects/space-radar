@@ -31,6 +31,7 @@
 // guard, because the rig can bound the stack and cannot invent the caller's pacing. orbit()'s
 // onDone is always deferred to a later update() and can never be synchronous at all.
 
+import { spinStep } from './frame.js';
 import * as THREE from '../../vendor/three.module.min.js';
 import { stage as theStage } from './stage.js';
 import { dragStarted, wheelLogDelta, keysBelongToMap, zoomPanFraction, twistDelta } from './gestures.js';
@@ -256,6 +257,7 @@ export function createCameraRig(camera, domElement, options = {}) {
     dollySpeed: options.dollySpeed ?? 1,
     panSpeed: options.panSpeed ?? 1,
     following: false,
+    frame: 'inertial',
     riding: false,
     flying: false,
     orbiting: false,
@@ -268,6 +270,11 @@ export function createCameraRig(camera, domElement, options = {}) {
 
   let followFn = null;
   const followPos = new THREE.Vector3();
+  // The frame kept round a followed world (scene/frame.js, internal #668): 'inertial' holds still against the stars;
+  // 'body' turns the offset with the world, read from spinFn (its orientation, a quaternion) once a frame.
+  let spinFn = null;
+  let spinBefore = null;
+  let frame = 'inertial';
   let flight = null;
   let orbitRun = null;
   // orbit()'s completions are drained here by update(), never called from orbit() itself: a
@@ -1015,15 +1022,47 @@ export function createCameraRig(camera, domElement, options = {}) {
 
   // ---------------------------------------------------------------- follow
 
-  function follow(getPosFn) {
+  function follow(getPosFn, getSpinFn) {
     followFn = typeof getPosFn === 'function' ? getPosFn : null;
+    spinFn = followFn && typeof getSpinFn === 'function' ? getSpinFn : null;
+    spinBefore = null;
     state.following = followFn !== null;
   }
 
   function stopFollow() {
     if (ride) { ride.resume = null; stopRide('stopped'); }
     followFn = null;
+    spinFn = null;
+    spinBefore = null;
     state.following = false;
+  }
+
+  /** 'inertial' (the default) or 'body': see scene/frame.js. */
+  function setFrame(f) {
+    frame = f === 'body' ? 'body' : 'inertial';
+    spinBefore = null;
+    state.frame = frame;
+  }
+
+  const _spinOff = new THREE.Vector3();
+  /** Turn the camera's offset with the followed world since the last frame, in the body frame only. */
+  function applySpin() {
+    if (frame !== 'body' || !spinFn || flight || ride) { spinBefore = null; return; }
+    let q;
+    try { q = spinFn(); } catch { q = null; }
+    if (!q || !Number.isFinite(q.w)) { spinBefore = null; return; }
+    const now = { x: q.x, y: q.y, z: q.z, w: q.w };
+    if (spinBefore) {
+      offsetDirection(_spinOff);
+      const o = spinStep(spinBefore, now, { x: _spinOff.x, y: _spinOff.y, z: _spinOff.z });
+      _spinOff.set(o.x, o.y, o.z).applyQuaternion(upQuat);
+      const len = _spinOff.length();
+      if (len > 1e-12) {
+        azimuth = Math.atan2(_spinOff.x, _spinOff.z);
+        polar = Math.acos(THREE.MathUtils.clamp(_spinOff.y / len, -1, 1));
+      }
+    }
+    spinBefore = now;
   }
 
   function applyFollow() {
@@ -1037,9 +1076,11 @@ export function createCameraRig(camera, domElement, options = {}) {
     if (flight) {
       // A flight to a moving object: keep re-aiming its destination.
       flight.toTarget.copy(followPos);
+      spinBefore = null;
       return;
     }
     target.copy(followPos);
+    applySpin();
   }
 
   /**
@@ -1385,6 +1426,7 @@ export function createCameraRig(camera, domElement, options = {}) {
     onUserInput,
     state,
     // beyond the contract, and additive: the integrator needs these to wire the rig up.
+    setFrame,
     rideAlong,
     stopRide,
     finishFlight,
