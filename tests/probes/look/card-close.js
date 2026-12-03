@@ -18,7 +18,15 @@ const snap = async (name, note) => { await shot(name, note); out.took.push(name)
 const R = (r) => r && { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };
 const who = (n) => n ? `${n.tagName.toLowerCase()}.${String(n.className || '').trim().split(/\s+/).slice(0, 2).join('.')}${n.getAttribute('aria-label') ? `[${n.getAttribute('aria-label').slice(0, 24)}]` : n.dataset && n.dataset.action ? `[${n.dataset.action}]` : ''}` : 'none';
 const sheet = () => (sr.shell && sr.shell.sheet && sr.shell.sheet()) || null;
-const toDetent = async (d) => { const s = sheet(); if (phone && s && s.set) { s.set(d); await sleep(900); } };
+// Set the sheet's height and wait for it to land: the side's data-detent says it, and the handle stops moving.
+const toDetent = async (d) => {
+  const s = sheet(); if (!(phone && s && s.set)) return;
+  s.set(d);
+  const side = document.getElementById('sr-side'); const handle = document.querySelector('.sr-sheet__handle');
+  let last = NaN;
+  await until(() => { const y = handle ? Math.round(handle.getBoundingClientRect().top) : 0; const still = y === last; last = y; return (!side || side.dataset.detent === d) && still; }, 8000, 300);
+  await sleep(300);
+};
 
 const CONTROLS = 'button, a[href], input, select, textarea, summary, [role="button"], [role="tab"], [role="slider"], [role="switch"], [tabindex]:not([tabindex="-1"])';
 /** The part of `n` a visitor can see: its box cut by every ancestor that clips. */
