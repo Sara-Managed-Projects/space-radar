@@ -44,6 +44,8 @@ distance, metres on a landing site's ground, milliseconds since 1970 UTC for the
 | `camera.get()` | `{mode: 'orbit', target, stage, azimuthDeg, polarDeg, distanceKm, fovDeg}`; on the ground or in the sky view only `{mode}` |
 | `camera.fly(pose, {ms = 1500})` | Promise of `true` when it arrived. `pose = {target?, azimuthDeg?, polarDeg?, distanceKm?}`: a `target` (an object id, as in `#at=`) is selected and flown to first, then the camera turns round it |
 | `camera.set(pose)` | the same with no flight |
+| `camera.fly(pose, {ms, travelMs, ease})` | (2026-12-02) `pose.stage` (as `camera.get()` gave it): the target is met where the map is, then the map moves to that stage and the distance is read in its units. Keep it with any saved pose: a planet seen from another world's stage is drawn enlarged on a compressed shell, so the same kilometres are a different view. `travelMs` is the flight to a new target (the map's own when left out), `ease` one of `ui` (default), `inout`, `cruise`, `linear` |
+| `camera.orbit({degPerS = 6, dir = 1, deg?})`, `camera.stopOrbit()` | (2026-12-02) a slow constant turn round the target, east (`dir: 1`) or west (`-1`), until stopped or `deg` degrees; `false` under reduced motion or with no orbit view |
 | `camera.earthPoint(x?, y?)` | `{latDeg, lonDeg}` of the Earth under a screen point (the middle by default), or null |
 | `camera.earthView()` | `{latDeg, lonDeg, spanKm}`: the Earth in the middle of the view and how wide the view is across it |
 
