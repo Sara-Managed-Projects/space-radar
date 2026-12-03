@@ -2,9 +2,9 @@
 // internal #565, #566, #569). One section each, each in its own try so one that breaks does not take the
 // rest with it; every picture says what it is a picture of.
 //
-//   1. A SUNSPOT PAIR CLOSE UP from the Earth's side (#565): the largest spot of the day, the camera aimed at
-//      it through the Sun mesh's matrix (the spot's place is in the Sun's own frame), at 0.35, 0.15 and 0.06 of
-//      a radius from it.
+//   1. A SUNSPOT PAIR CLOSE UP from the Earth's side (#565): the pair of the day with the most area (the largest spot
+//      alone when there is none), the camera aimed at its middle through the Sun mesh's matrix (the spots' places are
+//      in the Sun's own frame), at 0.6, 0.25 and 0.08 of a radius from it (the rig stops a camera 0.02 above).
 //   2. THE 'FOLLOWING SATURN' LINE (#565): the Tonight tab opened first (the line is in the telescope's row,
 //      which the tab holds), the dome up, Saturn pointed at, the telescope on; the line's box against the
 //      window (it must fit, not cut) and the page's width.
@@ -46,21 +46,39 @@ await section('spots', async () => {
   const o = { count: U && U.uSpotCount ? U.uSpotCount.value : null, state: sr.sunDetail ? sr.sunDetail.state() : null };
   o.state = o.state ? { groups: o.state.spots, circles: o.state.circles, pairs: o.state.pairs, regions: o.state.regions } : null;
   if (!(U && U.uSpots && o.count)) { look.missing.push('the Sun has no spot today (uSpotCount ' + o.count + ')'); return o; }
+  // THE PAIR, NOT THE LARGEST SPOT (3 Dec 2026): the largest group of the day is often one round spot. The two circles of a
+  // pair are the nearest two in uSpots (data/sunregions.js draws them a few radii apart): the pair with the most area is aimed
+  // at, through its middle.
+  const S = U.uSpots.value.slice(0, o.count);
+  const ang = (a, b) => Math.acos(Math.max(-1, Math.min(1, a.x * b.x + a.y * b.y + a.z * b.z)));
+  let pair = null;
+  for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) {
+    const d = ang(S[i], S[j]);
+    if (d < 6 * Math.max(S[i].w, S[j].w) && (!pair || S[i].w + S[j].w > pair.area)) pair = { i, j, d, area: S[i].w + S[j].w };
+  }
   let best = 0;
-  for (let i = 1; i < o.count; i++) if (U.uSpots.value[i].w > U.uSpots.value[best].w) best = i;
-  const sp = U.uSpots.value[best];
-  o.largest = { x: +sp.x.toFixed(3), y: +sp.y.toFixed(3), z: +sp.z.toFixed(3), radius: +sp.w.toFixed(4) };
+  for (let i = 1; i < o.count; i++) if (S[i].w > S[best].w) best = i;
+  const aim = pair ? unit({ x: S[pair.i].x + S[pair.j].x, y: S[pair.i].y + S[pair.j].y, z: S[pair.i].z + S[pair.j].z }) : S[best];
+  o.pair = pair ? { radii: [+S[pair.i].w.toFixed(4), +S[pair.j].w.toFixed(4)], apartRad: +pair.d.toFixed(4) } : null;
+  if (!pair) look.missing.push('no two spots close enough to be a pair today: the largest spot is photographed alone');
   sunMesh.updateMatrixWorld();
   const m = sunMesh.matrixWorld.elements;
-  const w = { x: m[0] * sp.x + m[4] * sp.y + m[8] * sp.z + m[12], y: m[1] * sp.x + m[5] * sp.y + m[9] * sp.z + m[13], z: m[2] * sp.x + m[6] * sp.y + m[10] * sp.z + m[14] };
+  const w = { x: m[0] * aim.x + m[4] * aim.y + m[8] * aim.z + m[12], y: m[1] * aim.x + m[5] * aim.y + m[9] * aim.z + m[13], z: m[2] * aim.x + m[6] * aim.y + m[10] * aim.z + m[14] };
   const c = { x: m[12], y: m[13], z: m[14] };
   const outward = unit({ x: w.x - c.x, y: w.y - c.y, z: w.z - c.z });
   const R = sr.worlds.drawnRadiusUnits('sun');
   o.facingEarth = +(outward.x * toEarth.x + outward.y * toEarth.y + outward.z * toEarth.z).toFixed(2);
-  for (const k of [0.35, 0.15, 0.06]) {
+  // The rig keeps a camera 1.02 radii from the Sun's centre at the nearest (the first run asked for 0.35, 0.15 and 0.06 of a radius
+  // above the surface and got three pictures from 0.02, the same one): the heights are above that, and each picture says where it was.
+  const what = pair ? `the pair of the day with the most area (radii ${o.pair.radii.join(' and ')} rad, ${o.pair.apartRad} rad apart)` : `the largest spot (radius ${+S[best].w.toFixed(4)} rad)`;
+  o.heights = [];
+  for (const k of [0.6, 0.25, 0.08]) {
     rig.flyTo({ targetScene: w, offset: outward, distance: R * k, ms: 0 });
     await sleep(5000);
-    await shot('spots-' + String(k).replace('.', '_'), `the largest spot of the day (radius ${o.largest.radius} rad, ${o.facingEarth} of the way toward the Earth) from ${k} of a Sun radius above it; spots drawn: ${o.state.circles} circles in ${o.state.groups} groups, ${o.state.pairs} pairs`, 1500);
+    const cam = sr.camera.position;
+    const above = Math.hypot(cam.x - c.x, cam.y - c.y, cam.z - c.z) / R - 1;
+    o.heights.push(+above.toFixed(3));
+    await shot('spots-' + String(k).replace('.', '_'), `${what}, ${o.facingEarth} of the way toward the Earth, from ${above.toFixed(2)} of a Sun radius above the surface (asked ${k}); spots drawn: ${o.state.circles} circles in ${o.state.groups} groups, ${o.state.pairs} pairs`, 1500);
   }
   return o;
 });
