@@ -1,211 +1,211 @@
 {
  "atlas": {
-  "file": "moon-atlas.glb",
-  "bytes": 76128,
-  "tris": 16000,
-  "verts": 8002,
-  "source_tris": 26990,
-  "volume_km3": 13945.329887573325,
-  "source_volume_km3": 13948.4253520039,
+  "bytes": 148748,
   "extent_km": [
-   47.539,
-   41.286,
-   19.471
+   47.5386,
+   41.2864,
+   19.4719
   ],
+  "file": "moon-atlas.glb",
   "source_extent_km": [
-   47.539,
-   41.286,
-   19.471
-  ]
+   47.5386,
+   41.2864,
+   19.4714
+  ],
+  "source_tris": 26990,
+  "source_volume_km3": 13948.425352003891,
+  "tris": 16000,
+  "verts": 8607,
+  "volume_km3": 13947.483450804479
  },
  "calypso": {
-  "file": "moon-calypso.glb",
-  "bytes": 78380,
-  "tris": 16000,
-  "verts": 8002,
-  "source_tris": 28276,
-  "volume_km3": 3618.216531205135,
-  "source_volume_km3": 3618.9988725521653,
+  "bytes": 151828,
   "extent_km": [
-   30.635,
-   19.353,
-   13.707
+   30.6346,
+   19.3537,
+   13.7071
   ],
+  "file": "moon-calypso.glb",
   "source_extent_km": [
-   30.635,
-   19.354,
-   13.707
-  ]
+   30.6346,
+   19.3544,
+   13.7071
+  ],
+  "source_tris": 28276,
+  "source_volume_km3": 3618.998872552155,
+  "tris": 16000,
+  "verts": 8513,
+  "volume_km3": 3618.7439986793543
  },
  "daphnis": {
-  "file": "moon-daphnis.glb",
-  "bytes": 76344,
-  "tris": 16000,
-  "verts": 8002,
-  "source_tris": 26926,
-  "volume_km3": 247.15778111036857,
-  "source_volume_km3": 247.21270177448318,
+  "bytes": 144236,
   "extent_km": [
-   11.179,
-   9.71,
+   11.1794,
+   9.7096,
+   5.885
+  ],
+  "file": "moon-daphnis.glb",
+  "source_extent_km": [
+   11.1794,
+   9.7096,
    5.884
   ],
-  "source_extent_km": [
-   11.179,
-   9.71,
-   5.884
-  ]
+  "source_tris": 26926,
+  "source_volume_km3": 247.2127017744837,
+  "tris": 16000,
+  "verts": 8461,
+  "volume_km3": 247.19826763694414
  },
  "epimetheus": {
-  "file": "moon-epimetheus.glb",
-  "bytes": 79132,
-  "tris": 16000,
-  "verts": 8002,
-  "source_tris": 27826,
-  "volume_km3": 842232.148769651,
-  "source_volume_km3": 842349.6502456517,
+  "bytes": 158904,
   "extent_km": [
-   146.138,
-   112.81,
-   107.845
+   146.1385,
+   112.8232,
+   107.8564
   ],
+  "file": "moon-epimetheus.glb",
   "source_extent_km": [
-   146.138,
-   112.81,
-   107.845
-  ]
+   146.1385,
+   112.8102,
+   107.8448
+  ],
+  "source_tris": 27826,
+  "source_volume_km3": 842349.6502456549,
+  "tris": 16000,
+  "verts": 8581,
+  "volume_km3": 842315.980163263
  },
  "helene": {
-  "file": "moon-helene.glb",
-  "bytes": 80960,
-  "tris": 16000,
-  "verts": 8002,
-  "source_tris": 26986,
-  "volume_km3": 24729.396525231525,
-  "source_volume_km3": 24731.72284930108,
+  "bytes": 164948,
   "extent_km": [
-   40.974,
-   39.654,
-   31.514
+   40.9741,
+   39.6543,
+   31.5135
   ],
+  "file": "moon-helene.glb",
   "source_extent_km": [
-   40.974,
-   39.654,
-   31.514
-  ]
+   40.9741,
+   39.6543,
+   31.5135
+  ],
+  "source_tris": 26986,
+  "source_volume_km3": 24731.722849300993,
+  "tris": 16000,
+  "verts": 8614,
+  "volume_km3": 24730.914849342193
  },
  "hyperion": {
-  "file": "moon-hyperion.glb",
-  "bytes": 80596,
-  "tris": 16000,
-  "verts": 8002,
-  "source_tris": 29268,
-  "volume_km3": 10594438.837212604,
-  "source_volume_km3": 10595577.264134144,
+  "bytes": 164992,
   "extent_km": [
-   252.478,
-   267.113,
-   341.264
+   252.4777,
+   267.1268,
+   341.2503
   ],
+  "file": "moon-hyperion.glb",
   "source_extent_km": [
-   252.478,
-   267.113,
-   341.264
-  ]
+   252.4777,
+   267.1128,
+   341.2637
+  ],
+  "source_tris": 29268,
+  "source_volume_km3": 10595577.2641342,
+  "tris": 16000,
+  "verts": 8653,
+  "volume_km3": 10595200.488281598
  },
  "janus": {
-  "file": "moon-janus.glb",
-  "bytes": 80140,
-  "tris": 16000,
-  "verts": 8002,
-  "source_tris": 26758,
-  "volume_km3": 2950774.072359711,
-  "source_volume_km3": 2951168.779145775,
+  "bytes": 162580,
   "extent_km": [
-   206.705,
-   189.81,
-   153.238
+   206.7047,
+   189.8103,
+   153.237
   ],
+  "file": "moon-janus.glb",
   "source_extent_km": [
-   206.705,
-   189.81,
-   153.238
-  ]
+   206.7047,
+   189.8103,
+   153.2379
+  ],
+  "source_tris": 26758,
+  "source_volume_km3": 2951168.7791457768,
+  "tris": 16000,
+  "verts": 8638,
+  "volume_km3": 2951071.848128313
  },
  "pan": {
-  "file": "moon-pan.glb",
-  "bytes": 77980,
-  "tris": 16000,
-  "verts": 8002,
-  "source_tris": 27468,
-  "volume_km3": 10757.989168873279,
-  "source_volume_km3": 10760.39956321686,
+  "bytes": 152292,
   "extent_km": [
-   40.576,
-   31.461,
-   21.552
+   40.5765,
+   31.4613,
+   21.55
   ],
+  "file": "moon-pan.glb",
   "source_extent_km": [
-   40.576,
-   31.461,
-   21.552
-  ]
+   40.5765,
+   31.4613,
+   21.5515
+  ],
+  "source_tris": 27468,
+  "source_volume_km3": 10760.399563216839,
+  "tris": 16000,
+  "verts": 8658,
+  "volume_km3": 10759.760742221393
  },
  "pandora": {
-  "file": "moon-pandora.glb",
-  "bytes": 78272,
-  "tris": 16000,
-  "verts": 8002,
-  "source_tris": 27124,
-  "volume_km3": 268747.83850153803,
-  "source_volume_km3": 268786.0484979951,
+  "bytes": 151396,
   "extent_km": [
    112.365,
-   82.697,
-   66.047
+   82.7303,
+   66.0399
   ],
+  "file": "moon-pandora.glb",
   "source_extent_km": [
    112.365,
-   82.721,
-   66.047
-  ]
+   82.7206,
+   66.0467
+  ],
+  "source_tris": 27124,
+  "source_volume_km3": 268786.0484979968,
+  "tris": 16000,
+  "verts": 8519,
+  "volume_km3": 268775.931683625
  },
  "prometheus": {
-  "file": "moon-prometheus.glb",
-  "bytes": 77896,
-  "tris": 16000,
-  "verts": 8002,
-  "source_tris": 28362,
-  "volume_km3": 327532.62433998473,
-  "source_volume_km3": 327583.7202238467,
+  "bytes": 159248,
   "extent_km": [
-   142.708,
-   83.446,
-   58.88
+   142.7076,
+   83.4401,
+   58.8938
   ],
+  "file": "moon-prometheus.glb",
   "source_extent_km": [
-   142.708,
-   83.446,
-   58.89
-  ]
+   142.7076,
+   83.4461,
+   58.8903
+  ],
+  "source_tris": 28362,
+  "source_volume_km3": 327583.72022384877,
+  "tris": 16000,
+  "verts": 8686,
+  "volume_km3": 327568.2357914454
  },
  "telesto": {
-  "file": "moon-telesto.glb",
-  "bytes": 79252,
-  "tris": 16000,
-  "verts": 8002,
-  "source_tris": 27604,
-  "volume_km3": 7768.16654386263,
-  "source_volume_km3": 7769.408564584169,
+  "bytes": 158916,
   "extent_km": [
-   32.579,
-   23.765,
-   19.527
+   32.5813,
+   23.7613,
+   19.524
   ],
+  "file": "moon-telesto.glb",
   "source_extent_km": [
-   32.583,
-   23.765,
-   19.527
-  ]
+   32.5831,
+   23.7654,
+   19.5274
+  ],
+  "source_tris": 27604,
+  "source_volume_km3": 7769.408564584258,
+  "tris": 16000,
+  "verts": 8600,
+  "volume_km3": 7769.03458868199
  }
 }

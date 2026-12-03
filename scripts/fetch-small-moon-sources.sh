@@ -1,5 +1,6 @@
 #!/bin/bash
-# 0079 B2 (internal #1066): the published shape models scripts/gen_smallmoon_shapes.mjs reads, fetched into
+# 0079 B2 (internal #1066): the published shape models scripts/gen_smallbody_shapes.py reads for the moons (forge internal #77; it
+# replaced scripts/gen_smallmoon_shapes.mjs, which baked no normal map), fetched into
 # ~/.cache/spaceradar-src/b2/raw/<name>/ (one directory per download, never run, never imported from).
 #
 #   bash scripts/fetch-small-moon-sources.sh [--help]
@@ -12,7 +13,7 @@
 # Thebe, Deimos, Proteus and Larissa, all on sbnarchive.psi.edu, which answers every request from this machine with a Cloudflare bot
 # challenge (HTTP 403, `cf-mitigated: challenge`). That is bot detection and it was not worked around. The SBN's own OBJ copies of the
 # eleven above sit on sbn.psi.edu, which answers plainly.
-if [ "$1" = "--help" ] || [ "$1" = "-h" ]; then sed -n 2,14p "$0"; exit 0; fi
+if [ "$1" = "--help" ] || [ "$1" = "-h" ]; then sed -n 2,15p "$0"; exit 0; fi
 set -e
 R=${SPACERADAR_SRC:-$HOME/.cache/spaceradar-src/b2/raw}
 U=https://sbn.psi.edu/pds/shape-models/files/SATURN_SMALL_MOONS

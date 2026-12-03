@@ -199,6 +199,12 @@ tagged, and their dates are the day the last change in each landed.
 
 ### Changed
 
+- **Saturn's eleven small moons show their relief close up.** Pan, Daphnis, Atlas, Prometheus, Pandora, Epimetheus, Janus,
+  Telesto, Calypso, Helene and Hyperion now carry a normal map baked from their own 30 000-plate Cassini shape models, the way the
+  1.5.0 small bodies do, so the craters and ridges the thinning took off the triangles are back on the surface under a low Sun.
+  Nothing is added that the shape model does not have. Each file is 141 to 161 kB, fetched only when that moon is approached;
+  `scripts/gen_smallbody_shapes.py` makes them now and `scripts/gen_smallmoon_shapes.mjs` is gone. Forge internal #77.
+
 - **Lab filters now match the models site.** The Lab's list filters by age, curriculum and words, and jumps to a topic, in
   the models catalog's rows: a key on the left, orbit pills on the right (a round icon disc with a dashed ring, the label in
   the condensed caps, the count a plain number), each topic in its own tint with its own icon, the ages with a dot, the
