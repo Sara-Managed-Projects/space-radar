@@ -3222,9 +3222,9 @@ function render(record, ctx, opts = {}) {
   // row of equal tiles in the actions' own wash: the flood light (internal #272), a reminder for
   // its next dated event and the visitor's own "seen it" tick (public #395). The lamp's note sits
   // under the row for as long as the lamp is on.
+  const evBox = eventCompareTile(record, lead); // forge #563: before the lamp, as the moment's and Look inside's tiles are
   const [lamp, lampNote] = floodControls(record, ctx);
   if (lamp) lead.push(lamp);
-  const evBox = eventCompareTile(record, lead); // forge #563
   for (const n of skyControls(record, ctx, lead)) body.appendChild(n);
   if (lampNote) body.appendChild(lampNote);
   if (evBox) body.appendChild(evBox);
