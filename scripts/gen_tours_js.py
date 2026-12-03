@@ -74,6 +74,8 @@ STOP_FIELDS = (
     "drift_rate_deg_s",
     "drift",
     "key_light_deg",
+    # Forge #13: a ground stop seen from steeply above (ui/trip.js GROUND_POLARS_STEEP).
+    "look_down",
     "ease",
     # Internal #288: how this stop is joined to the one before it: `fly` (the default), `cut` (no
     # flight) or `black` (through ui/veil.js). Passed through as written; check_registry.py holds it.
