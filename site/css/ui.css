@@ -4437,9 +4437,15 @@ html.sr-phone .sr-field { font-size: var(--sr-fs-input); }
 
 .sr-card.is-docked .sr-card__close {
   position: absolute;
-  top: var(--sp-2);
+  top: calc(var(--sp-1) / 2);
   right: var(--sp-2);
   margin: 0;
+}
+
+/* The bar keeps the close's place free, so a long crumb ends before it (the close is 44 px on touch). The 32 px close
+   sits 2 px under the 36 px bar's top: at 8 px it hung 4 px below the bar, over the card scrolling under it. */
+.sr-side__card > .sr-side__bar {
+  padding-inline-end: calc(var(--sp-2) + 44px);
 }
 
 .sr-card.is-docked .sr-card__name {
@@ -7331,6 +7337,7 @@ html.sr-phone-land #sr-side > .sr-side__open {
 }
 
 html.sr-phone-land #sr-side > .sr-side__open .sr-side__unselect { display: inline-grid; }
+html.sr-phone-land #sr-side > .sr-side__card > .sr-side__bar { padding-inline-end: calc(var(--sp-2) + 44px); }
 
 html.sr-phone-land #sr-side :is(.sr-explore__body, .sr-side__cardslot, .sr-side__sourceshost, .sr-side__trip) {
   overflow-y: auto;

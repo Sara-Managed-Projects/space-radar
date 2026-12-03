@@ -35,9 +35,14 @@ function seen(n) {
   const cs = getComputedStyle(n);
   if (cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) === 0) return null;
   let { left, top, right, bottom } = n.getBoundingClientRect();
+  // A box clips only what it contains: an absolutely placed thing is clipped by its containing block and the boxes round
+  // that, not by a scrolling box it sits in the markup of (the docked card's close is placed against the view, outside
+  // the card's scrolling slot). One level of that is enough here.
+  const cb = cs.position === 'absolute' ? n.offsetParent : cs.position === 'fixed' ? document.documentElement : null;
   for (let p = n.parentElement; p && p !== document.documentElement; p = p.parentElement) {
     const ps = getComputedStyle(p);
     if (Number(ps.opacity) === 0 || ps.visibility === 'hidden') return null;
+    if (cb && p !== cb && cb.contains(p)) continue;
     if (ps.overflowX !== 'visible' || ps.overflowY !== 'visible') {
       const q = p.getBoundingClientRect();
       left = Math.max(left, q.left); top = Math.max(top, q.top); right = Math.min(right, q.right); bottom = Math.min(bottom, q.bottom);
