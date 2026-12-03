@@ -18,14 +18,16 @@ const snap = async (name, note) => { await shot(name, note); out.took.push(name)
 const R = (r) => r && { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) };
 const who = (n) => n ? `${n.tagName.toLowerCase()}.${String(n.className || '').trim().split(/\s+/).slice(0, 2).join('.')}${n.getAttribute('aria-label') ? `[${n.getAttribute('aria-label').slice(0, 24)}]` : n.dataset && n.dataset.action ? `[${n.dataset.action}]` : ''}` : 'none';
 const sheet = () => (sr.shell && sr.shell.sheet && sr.shell.sheet()) || null;
-// Set the sheet's height and wait for it to land: the side's data-detent says it, and the handle stops moving.
+// Set the sheet's height and wait until the handle is where that height puts it (the card's flight can hold the sheet
+// back for some seconds: a fixed wait measured the event card one height behind its picture), then until it is still.
 const toDetent = async (d) => {
   const s = sheet(); if (!(phone && s && s.set)) return;
-  s.set(d);
-  await sleep(1200); // the sheet's slide (a transform on #sr-side) starts a frame or two late on a software renderer
-  const side = document.getElementById('sr-side'); const handle = document.querySelector('.sr-sheet__handle');
+  const handle = document.querySelector('.sr-sheet__handle');
+  const there = () => { const y = handle.getBoundingClientRect().top; return d === 'full' ? y < 140 : d === 'half' ? y > 200 && y < innerHeight - 160 : y >= innerHeight - 160; };
+  for (let k = 0; k < 4 && !(handle && there()); k++) { s.set(d); await until(() => !handle || there(), 6000, 250); }
   let last = NaN;
-  await until(() => { const c = document.querySelector('.sr-card__close'); const y = Math.round((handle ? handle.getBoundingClientRect().top : 0) + (c ? c.getBoundingClientRect().top * 1000 : 0)); const still = y === last; last = y; return (!side || side.dataset.detent === d) && still; }, 8000, 300);
+  await until(() => { const c = document.querySelector('.sr-card__close'); const y = Math.round((handle ? handle.getBoundingClientRect().top : 0) + (c ? c.getBoundingClientRect().top * 1000 : 0)); const still = y === last; last = y; return still; }, 6000, 300);
+  out.detents = (out.detents || []).concat(`${d}: handle at ${handle ? Math.round(handle.getBoundingClientRect().top) : '-'}`);
   await sleep(300);
 };
 
