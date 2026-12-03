@@ -1701,6 +1701,16 @@ html.sr-trip-mode[data-trip-phase='paused'] #labels {
   opacity: 1;
 }
 
+/* A flight outside a trip (internal #669): every name but the selection's drops to a whisper while the camera moves,
+   and comes back when it stops. */
+html[data-sr-moving]:not(.sr-trip-mode) #labels .label:not([data-kind='selection']) {
+  opacity: 0.25;
+}
+
+html:not(.sr-trip-mode) #labels .label {
+  transition: opacity var(--sr-slow) var(--sr-ease);
+}
+
 html.sr-trip-mode[data-trip-phase='dwell'] #labels .label:not([data-kind='selection']),
 html.sr-trip-mode[data-trip-phase='paused'] #labels .label:not([data-kind='selection']) {
   opacity: 0.6;

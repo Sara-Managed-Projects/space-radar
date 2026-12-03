@@ -1833,6 +1833,7 @@ export async function boot({ setStatus } = {}) {
   let viewBefore = null;
   let viewStamp = -Infinity;
   const inTrip = () => document.documentElement.classList.contains('sr-trip-mode');
+  let namesQuiet = false;
   function viewNow() {
     return {
       rig: cameraRig.saveState(), stage: stage.worldId, moment, selected,
@@ -3212,6 +3213,8 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
     // A followed WORLD has only now been placed for this frame: the camera aims at it again
     // (scene/camera.js refollow says what a frame's lag looked like).
     cameraRig.refollow();
+    // Names quiet while the camera flies (internal #669), as a trip already makes them: the selection keeps its own.
+    { const moving = !!cameraRig.state.flying && !inTrip(); if (moving !== namesQuiet) { namesQuiet = moving; document.documentElement.toggleAttribute('data-sr-moving', moving); } }
     // After the worlds and the camera: each light sits on this frame's disc (scene/worldlights.js).
     // Not from the ground: the ground sky draws the Moon and the planets itself, and this light on top of them was a blazing glare
     // on a thin daytime Moon (internal #273: the lights are added at the Moon's magnitude whatever the sky behind them).
