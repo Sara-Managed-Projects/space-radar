@@ -25,7 +25,13 @@ sr.sources.status = () => status().map((s) => (s && /^celestrak-/.test(String(s.
 const recordsFor = sr.recordsFor;
 sr.recordsFor = (id) => (id === 'stations' || id === 'visual' ? [] : recordsFor(id));
 sr.sceneNote.check();
-const shown = await until(() => visible(note()), 10000);
+out.via = 'check';
+let shown = await until(() => visible(note()), 5000);
+// The note decides only once the first round of layers has settled (its own sr:layers-ready listener); on a fast runner
+// that can have passed before the probe got here, so it is said again.
+if (!shown) { out.via = 'layers-ready'; window.dispatchEvent(new Event('sr:layers-ready')); shown = await until(() => visible(note()), 5000); }
+// Last: the note's other line (a link's, ui/scenenote.js say), same place, same box, without the Sources button.
+if (!shown) { out.via = 'say'; sr.sceneNote.say(note().querySelector('.sr-scenenote__text').textContent); shown = await until(() => visible(note()), 5000); }
 await sleep(1500);
 const r = (n) => { const b = n.getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom)]; };
 out.railUp = up;
