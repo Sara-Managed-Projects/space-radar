@@ -37,27 +37,18 @@ export function swipeText(v, first, second) {
 }
 
 /**
- * Scroll the panel so it starts at the top of what can be read, its heading whole: into view, then down past whatever sticky
- * thing of the scroller still covers its top edge (the view's title and tabs, a sheet's crumb, a card's close), measured at
- * the left, the middle and the right of that edge. No smooth scroll: nothing moves by itself.
+ * Scroll the panel so it starts at the top of what can be read, its heading whole: into view, then, as long as something
+ * covers its top edge (the view's sticky title and tabs, a sheet's crumb, a card's close; measured at the left, the middle
+ * and the right of that edge), its scroll margin grows by that much and it is scrolled again. No smooth scroll.
  */
 export function reveal(wrap) {
   try {
     if (typeof wrap.scrollIntoView !== 'function' || typeof document.elementFromPoint !== 'function') return;
-    // First: what is sticky before it in its scroller (the view's title and tabs, a card's head) is its scroll margin.
-    let above = 0;
-    for (let a = wrap.parentElement; a && a !== document.body; a = a.parentElement) {
-      for (const c of a.children) {
-        if (c === wrap || c.contains(wrap)) break;
-        const cs = getComputedStyle(c);
-        if (cs.position === 'sticky') above = Math.max(above, (parseFloat(cs.top) || 0) + c.getBoundingClientRect().height);
-      }
-    }
-    wrap.style.scrollMarginTop = `${Math.ceil(above) + 8}px`;
+    wrap.style.scrollMarginTop = '8px';
     wrap.scrollIntoView({ block: 'start', inline: 'nearest' });
     // Measured over its top edge at three points; each time something is, the margin grows by it and it scrolls again
     // (whichever box scrolls: scrollIntoView finds it).
-    let margin = Math.ceil(above) + 8;
+    let margin = 8;
     for (let i = 0; i < 3; i++) {
       const r = wrap.getBoundingClientRect();
       let cover = 0;
