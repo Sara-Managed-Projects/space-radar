@@ -22,9 +22,10 @@ const sheet = () => (sr.shell && sr.shell.sheet && sr.shell.sheet()) || null;
 const toDetent = async (d) => {
   const s = sheet(); if (!(phone && s && s.set)) return;
   s.set(d);
+  await sleep(1200); // the sheet's slide (a transform on #sr-side) starts a frame or two late on a software renderer
   const side = document.getElementById('sr-side'); const handle = document.querySelector('.sr-sheet__handle');
   let last = NaN;
-  await until(() => { const y = handle ? Math.round(handle.getBoundingClientRect().top) : 0; const still = y === last; last = y; return (!side || side.dataset.detent === d) && still; }, 8000, 300);
+  await until(() => { const c = document.querySelector('.sr-card__close'); const y = Math.round((handle ? handle.getBoundingClientRect().top : 0) + (c ? c.getBoundingClientRect().top * 1000 : 0)); const still = y === last; last = y; return (!side || side.dataset.detent === d) && still; }, 8000, 300);
   await sleep(300);
 };
 
