@@ -289,6 +289,8 @@ jobs:
           [ "$PROBE" = "language" ] && url="$url&lang=es"
           flags="--width=$WIDTH --height=$HEIGHT --block=celestrak.org,ll.thespacedevs.com --shot-dir=look-out"
           [ "$MOBILE" = "true" ] && flags="$flags --mobile"
+          # forge #14: `boot-profile` is the boot under the CPU profiler; the file is kept with the pictures.
+          [ "$PROBE" = "boot-profile" ] && flags="$flags --cpuprofile=look-out/boot.cpuprofile"
           echo "$url  $flags"
           if [ "$BROWSER" = "chromium" ]; then
             export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
@@ -323,5 +325,6 @@ jobs:
             look-out/out.json
             look-out/err.txt
             look-out/summary.md
+            look-out/*.cpuprofile
           retention-days: 14
           if-no-files-found: warn

@@ -895,6 +895,7 @@ export async function boot({ setStatus } = {}) {
     if (!cameraRig.state.flying && !ctx.selected()) runOpening(plan);
   };
   render();
+  try { performance.mark('sr:first-frame'); } catch { /* old browser: tools read null */ } // forge #14: tests/probes/look/boot-tasks.js
   revealUI();
 
   // The layer switches, BEFORE the panel that presses them (createRail, whose What to show paints
