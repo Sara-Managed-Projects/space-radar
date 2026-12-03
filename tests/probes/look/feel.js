@@ -1,40 +1,34 @@
-// feel: the feel of space (internal #669). Four distances, each pictured with today's black (#0b0e14) and the deeper one
-// asked for with ?space=deep (#05070a, the palette's --sr-space-edge), set in place so the two pictures differ in
-// nothing else. Then a flight outside a trip: the names other than the selection's must drop while the camera moves and
-// come back when it stops (data-sr-moving on <html>, site/css/ui.css).
+// feel: the feel of space (internal #669). Names quiet in a flight outside a trip: from the Earth, where the satellites'
+// names are up, to the Moon; every name but the selection's must drop while the camera moves (<html data-sr-moving>,
+// site/css/ui.css) and come back when it stops. The sky's black is pictured at four distances (it measured (0,0,0) to
+// (3,3,3) on 3 December, darker than the palette's own #0b0e14, which the sky sphere covers).
 look.probe = 'feel';
-const out = { shots: [] };
-const R = sr.renderer && typeof sr.renderer.setClearColor === 'function' ? sr.renderer : (sr.rendererApi && sr.rendererApi.renderer) || null;
-const black = async (hex) => { if (sr.scene && sr.scene.background && sr.scene.background.setHex) sr.scene.background.setHex(hex); if (R) R.setClearColor(hex, 1); if (sr.requestRender) sr.requestRender(); await sleep(1500); };
-const pair = async (name, note) => {
-  await black(0x0b0e14); await shot(name + '-a-today', note + ', today’s black #0b0e14');
-  await black(0x05070a); await shot(name + '-b-deep', note + ', the deeper black #05070a');
-  await black(0x0b0e14);
-};
-out.canSetBlack = !!R && !!(sr.scene && sr.scene.background);
+const out = {};
+await go('earth', '1-earth', 9000, 'the Earth, close: the black of space');
+rig.flyTo({ distance: rig.state.distance * 30, ms: 0 }); await shot('2-earth-far', 'thirty times as far', 5000);
 await go('earth', null, 9000);
-await pair('1-earth', 'the Earth, close');
-rig.flyTo({ distance: rig.state.distance * 30, ms: 0 }); await sleep(5000);
-await pair('2-earth-far', 'the Earth from thirty times as far');
-await go('jupiter', null, 9000);
-await pair('3-jupiter', 'Jupiter');
-rig.flyTo({ distance: rig.state.distance * 40, ms: 0 }); await sleep(5000);
-await pair('4-outer', 'pulled back forty times from Jupiter');
-// names in a flight, outside a trip
 const html = document.documentElement;
-const quietNow = () => { const ls = [...document.querySelectorAll('#labels .label:not([data-kind="selection"])')].filter((l) => l.offsetParent !== null); return ls.length ? Math.max(...ls.map((l) => Number(getComputedStyle(l).opacity))) : null; };
-await go('saturn', null, 0);
-await sleep(1200);
-out.flight = { moving: html.hasAttribute('data-sr-moving'), flying: !!rig.state.flying, loudestOther: quietNow() };
-await shot('5-in-flight', 'flying to Saturn: the other names at a whisper');
+const others = () => [...document.querySelectorAll('#labels .label:not([data-kind="selection"])')].filter((l) => l.offsetParent !== null);
+const loudest = () => { const ls = others(); return ls.length ? Math.max(...ls.map((l) => Number(getComputedStyle(l).opacity))) : null; };
+out.before = { names: others().length, loudest: loudest() };
+const moon = sr.recordById('moon');
+sr.select(moon, { fly: true, undo: false });
+await sleep(900);
+out.flight = { flying: !!rig.state.flying, moving: html.hasAttribute('data-sr-moving'), names: others().length, loudest: loudest() };
+await shot('3-in-flight', 'flying to the Moon: the other names at a whisper');
 await until(() => !rig.state.flying, 30000); await sleep(1500);
-out.arrived = { moving: html.hasAttribute('data-sr-moving'), loudestOther: quietNow() };
-await shot('6-arrived', 'arrived: the names back');
+out.arrived = { moving: html.hasAttribute('data-sr-moving'), names: others().length, loudest: loudest() };
+await shot('4-arrived', 'at the Moon: the names back');
+await go('jupiter', '5-jupiter', 9000, 'Jupiter');
+rig.flyTo({ distance: rig.state.distance * 40, ms: 0 }); await shot('6-outer', 'forty times as far from Jupiter', 5000);
 const bad = [];
-if (!out.canSetBlack) bad.push('the probe could not set the black');
-if (out.flight.flying && !out.flight.moving) bad.push('a flight did not mark <html data-sr-moving>');
-if (out.flight.flying && out.flight.loudestOther !== null && out.flight.loudestOther > 0.3) bad.push(`in flight a name stayed at ${out.flight.loudestOther}`);
+if (!out.flight.flying) look.missing.push('the flight had ended before it was measured');
+else {
+  if (!out.flight.moving) bad.push('a flight did not mark <html data-sr-moving>');
+  if (out.flight.names === 0) look.missing.push('no other name was on screen in the flight');
+  else if (out.flight.loudest > 0.3) bad.push(`in flight a name stayed at ${out.flight.loudest}`);
+}
 if (out.arrived.moving) bad.push('data-sr-moving stayed after the flight');
-if (!out.flight.flying) look.missing.push('the flight to Saturn had ended before it was measured');
+if (out.arrived.names && out.arrived.loudest < 0.9) bad.push(`after the flight the names stayed at ${out.arrived.loudest}`);
 if (bad.length) out.fail = bad.join('; ');
 return finish(out);

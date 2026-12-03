@@ -16,10 +16,6 @@ import * as THREE from '../../vendor/three.module.min.js';
 
 /** Background. docs/design-language.md: near-black with blue in it, never #000. */
 export const SPACE = 0x0b0e14;
-// A deeper black, for comparison only (internal #669): the palette's own --sr-space-edge, asked for with ?space=deep in
-// the address. Not the default: the first impression is the owner's call, made on the pictures in the pull request.
-export const SPACE_DEEP = 0x05070a;
-export const spaceColour = (search = '') => (/[?&]space=deep(?:&|$)/.test(String(search)) ? SPACE_DEEP : SPACE);
 
 /** Device pixel ratio ceiling. Above 2 the phone burns fill rate for nothing anyone can see. */
 export const MAX_DPR = 2;
@@ -115,12 +111,11 @@ export function createRenderer(canvas) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.autoClear = true;
-  const space = spaceColour(globalThis.location ? globalThis.location.search : '');
-  renderer.setClearColor(space, 1);
+  renderer.setClearColor(SPACE, 1);
   renderer.shadowMap.enabled = false; // spec 0006: shadowing is analytic, not shadow maps.
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(space);
+  scene.background = new THREE.Color(SPACE);
 
   const camera = new THREE.PerspectiveCamera(
     CAMERA_FOV_DEG,
