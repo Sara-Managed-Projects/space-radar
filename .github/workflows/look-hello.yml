@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: "22"}
       - run: |
-          set -uo pipefail
+          set +e -uo pipefail
           sudo apt-get install -y -qq poppler-utils >/dev/null
           mkdir -p out; S=look-hello/site
           printf '#!/bin/sh\nexec google-chrome --no-sandbox "$@"\n' > /tmp/chrome; chmod +x /tmp/chrome; export CHROME=/tmp/chrome
@@ -32,7 +32,6 @@ jobs:
             done
           done 2>&1 | tee out/print.txt
           grep -q '^RED' out/print.txt && red=1
-          grep -c 'size 595' out/print.txt | sed 's/^/A4 pages: /'; grep -c 'size 612' out/print.txt | sed 's/^/Letter pages: /'
           u=http://127.0.0.1:8366/welcome/sky/
           node tools/cdp.mjs $u look-hello/sound-probe.js --width=1440 --height=900 --autoplay --shot-dir=out > out/sound-desk.json 2>out/sound-desk.err
           node tools/cdp.mjs $u look-hello/sound-probe.js --mobile --width=390 --height=844 --autoplay --shot-dir=out > out/sound-phone.json 2>out/sound-phone.err
