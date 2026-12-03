@@ -145,6 +145,10 @@ jobs:
       # The star-system builders pick a star's planets by host name; this pins which rows that matches.
       - name: "the exoplanet rows for a host: spaces around the name ignored, rows with no host skipped (scripts/_exo_ids.py)"
         run: python3 tests/test_exo_ids.py
+      # Forge #94: the two report-only checks the internal data-jobs runner runs (links monthly, releases yearly).
+      # No network here: a fake opener answers.
+      - name: "The link and release checks: dead, moved and refused addresses; newer catalogue releases (scripts/check_links.py, check_releases.py)"
+        run: python3 tests/test_check_links.py
       # Spec 0044: the gates themselves. A stale mirror is a test holding the previous number.
       - name: The budgets mirror matches the registry (spec 0044)
         run: python3 scripts/gen_budgets_js.py --check
