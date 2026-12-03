@@ -63,3 +63,37 @@ export function crowdShare(sunUnits, camUnits, focalPx) {
 export function crowdFactor(share, floor) {
   return floor + (1 - floor) * Math.min(1, Math.max(0, share));
 }
+
+// ---------------------------------------------------------------------------------------------------------------
+// THE FAR VIEW STEPS OUT (issue #731, after forge internal #21's DESI arrival).
+//
+// The named galaxy clusters (layer `beyond-more`, Virgo to El Gordo) are a few hundred to a few thousand million
+// light-years out, each a 7 px purple mark whatever the distance. From the cosmic web's arrival (the camera billions of
+// light-years from the Sun, looking at DESI DR1's fan) they were a scatter of purple dots over the survey's galaxies,
+// with their names on top. So, as the deep catalogue does (scene/deep/catalogue.js FAR_WIN, farFade), the layer fades
+// out with the camera's distance from the Sun, whole below SUN_FAR_WIN[id][0] million light-years and gone at [1], with
+// the same smooth ramp; while one of its objects is selected the whole layer stays, as the catalogue's does.
+// The hand-placed deep-sky marks (layer `deep-sky`: the Local Group, Hoag's Object, the Cartwheel, a few hundred million
+// light-years at most) step out on the same window: from the arrival they were a lilac clump on the fan's apex and two
+// names over it (the round-1 look of #731). DESI's own points are not a glyph layer (scene/deep/desi.js) and are untouched.
+// The layer is not hidden or switched off: it comes back as the camera comes in, and What to show still lists it on.
+
+/** Layers that step out with the camera's distance from the Sun: [whole to, gone at] million light-years. */
+export const SUN_FAR_WIN = { 'beyond-more': [800, 1600], 'deep-sky': [800, 1600] };
+
+/**
+ * How much of layer `id` is drawn with the camera `viewMly` million light-years from the Sun, 0..1 (1 for a layer with no
+ * rule, or while `held`: one of its objects is selected). The catalogue's ramp: 1 - smoothstep. Pure.
+ */
+export function sunFarFade(id, viewMly, held) {
+  const w = SUN_FAR_WIN[id];
+  if (!w || held || !(viewMly >= 0)) return 1;
+  const k = Math.min(1, Math.max(0, (viewMly - w[0]) / (w[1] - w[0])));
+  return 1 - k * k * (3 - 2 * k);
+}
+
+/** The point `p` (scene units)'s distance from the Sun on `stage` at `tMs`, million light-years; NaN when the stage cannot say. */
+export function sunMly(stage, p, tMs) {
+  const s = stage && stage.unitKm > 0 && p && stage.toScene({ x: 0, y: 0, z: 0 }, 'sun-inertial', tMs);
+  return s ? (Math.hypot(p.x - s.x, p.y - s.y, p.z - s.z) * stage.unitKm) / 9460730472580.8e6 : NaN;
+}
