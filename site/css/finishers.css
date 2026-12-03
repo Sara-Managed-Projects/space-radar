@@ -479,6 +479,17 @@ html.sr-phone.sr-card-open .sr-scenenote {
 }
 /* b200-s1-fixes: end */
 
+/* ...and on a desktop, under the breadcrumb while it is up (--sr-rail-h: its height and 8 px), as the lit network's
+   chip is (css/find.css). Live 2026-12-03 at 1440 x 900, on Pluto: both sat at the inset, the crumb starting at the
+   sidebar's edge and the note centred on the scene, so "… › Local Group" ran into "Satellites could not be read." and
+   hid its first words. With the size badge also up (it steps under the rail, above), the note goes under that too. */
+html.sr-rail-on:not(.sr-phone) .sr-scenenote {
+  top: calc(var(--sr-inset, 20px) + env(safe-area-inset-top, 0px) + var(--sr-rail-h, 0px));
+}
+html.sr-rail-on:not(.sr-phone):has(.sr-scalebadge:not([hidden])) .sr-scenenote {
+  top: calc(var(--sr-inset, 20px) + env(safe-area-inset-top, 0px) + var(--sr-rail-h, 0px) + max(32px, var(--sr-badge-h, 32px)) + var(--sp-2));
+}
+
 /* The badge, on the Sun's stage, one step down under the rail while it is up (--sr-rail-h: its height and 8 px). */
 html.sr-rail-on .sr-scalebadge {
   top: calc(var(--sr-inset) + env(safe-area-inset-top, 0px) + var(--sr-rail-h, 0px));
