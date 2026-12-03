@@ -808,7 +808,9 @@ export function createHeroes(scene, ctx) {
     const out = [];
     const seen = new Set();
 
-    const consider = (record, forced) => {
+    // `layer`: the record's own layer, passed in by the loop that walks it (forge #14: it was looked up
+    // twice per record with ctx.layers.find, every frame, over every record of every small layer).
+    const consider = (record, forced, layer) => {
       if (!record || seen.has(record.id)) return;
       // A LAYER MAY DECLINE TO HAVE GEOMETRY, and this is the only honest way to say so.
       // modelFor() falls back to a comms satellite for a class it has never heard of and sets
@@ -819,7 +821,7 @@ export function createHeroes(scene, ctx) {
       // NO LAYER SETS IT TODAY: `oddities`, which it was written for, now has a builder per row.
       // It stays because the next layer to arrive without geometry needs it on the day it lands,
       // and the alternative -- a satellite bus drawn on the Moon -- is what it prevented once.
-      const own = ctx.layers.find((l) => l.id === record.layer);
+      const own = layer;
       // 1.9.0: but a record that carries a model of its own (data/smalllists.js `drawn`: the Venera 9 and 10 landers) is drawn.
       if (own && own.noModel && !(record.meta && record.meta.drawn)) return;
       // 0077 W3-d: and a named place on a world's ground (registry/sites.yaml `class: feature`) has nothing standing on it.
@@ -829,7 +831,6 @@ export function createHeroes(scene, ctx) {
       const pos = stage.toScene(p, p.frame, tMs);
       if (!pos) return; // stage.js could not express this frame: no model, no glyph, no guess
       const d = pos.distanceTo(_camPos);
-      const layer = ctx.layers.find((l) => l.id === record.layer);
       const nearUnits = ((layer && layer.nearKm) || 2000) / stage.unitKm;
       if (!forced && d > nearUnits) return;
       // nearKm alone let the home view, parked 22 000 km out, draw whatever MEO/GEO satellite or
@@ -841,14 +842,14 @@ export function createHeroes(scene, ctx) {
       out.push({ record, pos, d, forced, p });
     };
 
-    if (selected) consider(selected, true);
+    if (selected) consider(selected, true, ctx.layers.find((l) => l.id === selected.layer));
     for (const layer of ctx.layers) {
       if (!ctx.isLayerOn(layer.id)) continue;
       // A layer with thousands of members is not worth scanning for proximity every frame; the
       // glyph is the right drawing at that density anyway.
       const recs = ctx.recordsFor(layer.id);
       if (recs.length > 600) continue;
-      for (const r of recs) consider(r, false);
+      for (const r of recs) consider(r, false, r.layer === layer.id ? layer : ctx.layers.find((l) => l.id === r.layer));
       if (out.length > POOL * 3) break;
     }
 

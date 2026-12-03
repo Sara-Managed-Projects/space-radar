@@ -618,7 +618,17 @@ export function createNext(ctx, opts = {}) {
       .catch(() => {});
   }
 
-  const onLayer = () => refresh();
+  // LAYERS LAND IN BURSTS (forge #14): a dozen in one boot frame, and each rebuilt the whole list (every
+  // event type over every record) when the next frame shows only the last. So a landing asks for ONE
+  // rebuild before the next frame is drawn: the list on screen at every frame is what it was.
+  let soon = 0;
+  const onLayer = () => {
+    if (soon) return;
+    soon = 1;
+    const run = () => { soon = 0; refresh(); };
+    if (typeof requestAnimationFrame === 'function' && !document.hidden) requestAnimationFrame(run);
+    else setTimeout(run, 0);
+  };
   const onObserver = () => refresh();
   // The day of passes is worked out in a worker (internal #562); the list is rebuilt when it arrives.
   usePassRunner((msg) => import('../sky/passclient.js').then((m) => m.runPasses(msg))); // lazy: not in the boot graph
