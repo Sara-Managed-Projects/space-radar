@@ -118,6 +118,11 @@
 .sr-findpill[hidden] { display: none; }
 .sr-findpill__words { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html.sr-phone .sr-findpill { top: calc(var(--sr-top-end, 88px) + 8px); left: 50%; }
+/* Under the breadcrumb while it is up (ui/scalerail.js writes --sr-rail-h: its height and 8 px), never over it. Live
+   2026-12-02 at 960 px: "Starlink: 11 181 lit" lay across "Solar System › … › Local Group", both at the inset. The
+   crumb starts at the sidebar's edge and the pill is centred on the scene, so on a narrow desktop they share a band. */
+html.sr-rail-on:not(.sr-phone) .sr-findpill { top: calc(var(--sr-inset, 20px) + env(safe-area-inset-top, 0px) + var(--sr-rail-h, 0px)); }
+html.sr-phone.sr-rail-on .sr-findpill { top: calc(var(--sr-top-y) + var(--sr-top-bar) + var(--sp-2) + var(--sr-rail-h, 0px)); }
 
 /* The date field (ui/datejump.js): over the time pill on a desktop, a bottom panel on a phone. */
 .sr-datejump {
@@ -189,5 +194,9 @@ html.sr-phone .sr-datejump {
 html.sr-phone[data-sheet='full'] .sr-findpill { visibility: hidden; pointer-events: none; }
 html.sr-phone:is(.sr-launchday, .sr-card-open):not([data-sheet='full']) .sr-findpill {
   top: calc(var(--sr-top-y) + var(--sr-top-bar) + var(--sp-2) + 44px + var(--sp-2));
+}
+/* ...and under the breadcrumb too, which steps down there by the same line (css/finishers.css). */
+html.sr-phone.sr-rail-on:is(.sr-launchday, .sr-card-open):not([data-sheet='full']) .sr-findpill {
+  top: calc(var(--sr-top-y) + var(--sr-top-bar) + var(--sp-2) + 44px + var(--sp-2) + var(--sr-rail-h, 0px));
 }
 /* b200-s4b-look: end */

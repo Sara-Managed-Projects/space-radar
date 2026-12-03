@@ -8343,3 +8343,44 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "Pas encore chargé : allume {name} pour chercher parmi ses satellites.",
+  "light": "Allumer {name}",
+  "lightTitle": "Allume {name} sur le globe, puis relance la recherche",
+  "lighting": "Chargement de {name}…",
+  "deferred": "« {q} » n’est pas dans ce qui est chargé pour l’instant.",
+  "loadRest": "Charger le reste",
+  "loadRestTitle": "Charge les couches qui attendent d’être activées, puis relance la recherche",
+  "loadingRest": "Chargement du reste…",
+  "loading": "« {q} » n’est pas dans ce qui est arrivé. La suite arrive.",
+  "unread": "« {q} » n’est pas dans ce qui a chargé. Certaines couches n’ont pas pu être lues."
+};
+
+// research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
+// The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
+COPY.ops.events.compare = {
+  "open": "Comparer deux dates",
+  "title": "Ce lieu à deux jours d’écart",
+  "close": "Fermer la comparaison de dates",
+  "lead": "La photo satellite quotidienne de la NASA de {name}, environ {km} km de côté.",
+  "first": "Premier jour",
+  "second": "Second jour",
+  "range": "N’importe quel jour du {min} au {max}.",
+  "swipe": "Glisse entre les deux jours",
+  "only": "Seulement le {date}",
+  "split": "Le {date} sur {n} % de l’image",
+  "side": "{side} : {date}, {credit}",
+  "left": "À gauche du trait",
+  "right": "À droite du trait",
+  "credit": "NASA GIBS, VIIRS sur NOAA-20, couleurs réelles",
+  "defaults": "Ouvert sur la veille du premier signalement de la NASA et sur le dernier jour complet.",
+  "early": "Le premier signalement de la NASA est plus ancien que ces photos : le premier jour est donc leur premier.",
+  "mark": "L’anneau marque le dernier lieu signalé de l’événement.",
+  "honest": "De vraies photos, un passage par jour : les nuages sont réels et peuvent cacher le sol ; les bandes noires sont des trous entre deux passages.",
+  "loading": "Demande des deux photos à la NASA…",
+  "blank": "La NASA n’a pas de photo de ce lieu le {date}.",
+  "failed": "NASA GIBS n’a pas répondu pour le {date}. Essaie un autre jour."
+};
+COPY.eventCompareCard = {"open": "Comparer deux dates", "openTitle": "Ce lieu sur les photos quotidiennes de la NASA, à deux jours d’écart"};
+// research train (ops), Compare dates: end

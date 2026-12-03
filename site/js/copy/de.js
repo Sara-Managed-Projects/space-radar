@@ -8340,3 +8340,44 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "Noch nicht geladen: Hebe {name} hervor, um seine Satelliten zu durchsuchen.",
+  "light": "{name} hervorheben",
+  "lightTitle": "{name} auf dem Globus hervorheben und neu suchen",
+  "lighting": "{name} wird geladen …",
+  "deferred": "„{q}“ ist nicht in dem, was bisher geladen ist.",
+  "loadRest": "Den Rest laden",
+  "loadRestTitle": "Die Ebenen laden, die aufs Einschalten warten, und neu suchen",
+  "loadingRest": "Der Rest wird geladen …",
+  "loading": "„{q}“ ist nicht in dem, was schon da ist. Mehr kommt noch.",
+  "unread": "„{q}“ ist nicht in dem, was geladen wurde. Einige Ebenen ließen sich nicht lesen."
+};
+
+// research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
+// The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
+COPY.ops.events.compare = {
+  "open": "Daten vergleichen",
+  "title": "Dieser Ort an zwei Tagen",
+  "close": "Datumsvergleich schließen",
+  "lead": "Das tägliche Satellitenfoto der NASA von {name}, etwa {km} km breit.",
+  "first": "Erster Tag",
+  "second": "Zweiter Tag",
+  "range": "Jeder Tag vom {min} bis zum {max}.",
+  "swipe": "Zwischen den beiden Tagen wischen",
+  "only": "Nur {date}",
+  "split": "{date} über {n} % des Bildes",
+  "side": "{side}: {date}, {credit}",
+  "left": "Links der Linie",
+  "right": "Rechts der Linie",
+  "credit": "NASA GIBS, VIIRS auf NOAA-20, Echtfarben",
+  "defaults": "Geöffnet mit dem Tag vor der ersten Meldung der NASA und dem neuesten vollständigen Tag.",
+  "early": "Die erste Meldung der NASA ist älter als diese Fotos, deshalb ist der erste Tag ihr erster.",
+  "mark": "Der Ring ist der zuletzt gemeldete Ort des Ereignisses.",
+  "honest": "Echte Fotos von einem Überflug am Tag: Die Wolken sind echt und können den Boden verdecken; schwarze Streifen sind Lücken zwischen den Überflügen.",
+  "loading": "Die beiden Fotos werden bei der NASA abgefragt …",
+  "blank": "Die NASA hat kein Foto dieses Ortes vom {date}.",
+  "failed": "NASA GIBS hat für den {date} nicht geantwortet. Versuch einen anderen Tag."
+};
+COPY.eventCompareCard = {"open": "Daten vergleichen", "openTitle": "Dieser Ort auf den täglichen Fotos der NASA an zwei Tagen"};
+// research train (ops), Compare dates: end
