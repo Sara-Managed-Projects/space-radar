@@ -8249,3 +8249,31 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+
+// research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
+// The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
+COPY.ops.events.compare = {
+  "open": "Порівняти дати",
+  "title": "Це місце у два дні",
+  "close": "Закрити порівняння дат",
+  "lead": "Щоденний супутниковий знімок NASA: {name}, близько {km} км упоперек.",
+  "first": "Перший день",
+  "second": "Другий день",
+  "range": "Будь-який день з {min} по {max}.",
+  "swipe": "Зсув між двома днями",
+  "only": "Лише {date}",
+  "split": "{date} на {n}% знімка",
+  "side": "{side}: {date}, {credit}",
+  "left": "Ліворуч від лінії",
+  "right": "Праворуч від лінії",
+  "credit": "NASA GIBS, VIIRS на NOAA-20, природні кольори",
+  "defaults": "Відкрито на дні перед першим повідомленням NASA і на останньому повному дні.",
+  "early": "Перше повідомлення NASA старше за ці знімки, тож перший день — їхній перший.",
+  "mark": "Кільце — останнє повідомлене місце події.",
+  "honest": "Справжні знімки, один проліт на день: хмари справжні й можуть закривати землю; чорні смуги — проміжки між прольотами.",
+  "loading": "Запитуємо два знімки в NASA…",
+  "blank": "NASA не має знімка цього місця за {date}.",
+  "failed": "NASA GIBS не відповів за {date}. Спробуйте інший день."
+};
+COPY.eventCompareCard = {"open": "Порівняти дати", "openTitle": "Це місце на щоденних знімках NASA у два дні"};
+// research train (ops), Compare dates: end

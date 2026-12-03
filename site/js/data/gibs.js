@@ -177,3 +177,108 @@ export function cloudMode({ capturedMs, clockMs, windowMs = LIVE_WINDOW_MS }) {
   if (!Number.isFinite(capturedMs) || !Number.isFinite(clockMs)) return 'illustrative';
   return Math.abs(clockMs - capturedMs) <= windowMs ? 'live' : 'illustrative';
 }
+
+// --- "Compare dates" in the Earth events pane (ui/eventcompare.js, forge #563) -------------------------------------
+//
+// One event's place in NASA's daily true-colour photograph on two days, a swipe between them. MEASURED ON 2026-12-03 with
+// curl and `Origin: https://www.spaceradar.ai`, a 512 x 512 JPEG of a 4 x 4 degree box at the WMS above:
+//  * VIIRS on NOAA-20 had 2026-12-02 (yesterday, UTC) whole: 70 211 B, 0.8 s, `access-control-allow-origin: *`,
+//    `cache-control: max-age=0, no-store`. MODIS on Terra and Aqua and VIIRS on Suomi NPP answered 1 820 B, an all-black
+//    blank, for the same box and days (Suomi NPP for 2026-11-20 too), so they are not the one used.
+//  * Its DescribeDomains (250m set) lists 2018-01-05 to today with a few one-day gaps; today is listed while the day's
+//    passes are still arriving, so the newest day offered is yesterday (TRUE_COLOUR.lagDays).
+//  * A day with no picture of the box (a gap, the polar night) is the black blank, not an error: a JPEG under
+//    PLACE_BLANK_BYTES is said to be "no photograph", never shown as a black square.
+//  * A cloudy day is a real photograph of clouds (19 362 B for 2026-12-01 over southern California): it is shown, and the
+//    caption says the clouds are real.
+
+/** The layer of the swipe: corrected reflectance, true colour, VIIRS on NOAA-20 (NASA LANCE / GIBS). */
+export const TRUE_COLOUR = {
+  layer: 'VIIRS_NOAA20_CorrectedReflectance_TrueColor',
+  firstDay: '2018-01-05',
+  lagDays: 1,
+};
+export const DAY_MS = 24 * 3600 * 1000;
+/** Half the box's height in degrees of latitude: 4 degrees is about 445 km. Its width is the same on the ground. */
+export const PLACE_HALF_DEG = 2;
+/** The picture's side in pixels: 0.0078 degrees a pixel, under a kilometre, near VIIRS's own 375 m to 750 m. */
+export const PLACE_PX = 512;
+/** Under this a JPEG of PLACE_PX is the black blank (1 820 B measured; the smallest real picture 13 859 B). */
+export const PLACE_BLANK_BYTES = 6000;
+
+/** 'YYYY-MM-DD' of a moment, UTC. */
+export function isoDay(ms) {
+  const d = new Date(ms);
+  return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
+}
+
+/** The moment a 'YYYY-MM-DD' day starts, UTC; NaN for anything else. */
+export function dayStartMs(day) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(day || '')) ? Date.parse(`${day}T00:00:00Z`) : NaN;
+}
+
+/** The newest whole day GIBS has: `lagDays` before today, UTC. */
+export function latestDay(nowMs, lagDays = TRUE_COLOUR.lagDays) {
+  return isoDay(Math.floor(nowMs / DAY_MS) * DAY_MS - lagDays * DAY_MS);
+}
+
+/** A day held inside [min, max]; a day that is not one is `fallback`. */
+export function clampDay(day, min, max, fallback = max) {
+  const t = dayStartMs(day);
+  if (!Number.isFinite(t)) return fallback;
+  if (t < dayStartMs(min)) return min;
+  if (t > dayStartMs(max)) return max;
+  return day;
+}
+
+/**
+ * The two days the swipe opens on. Pure. `before` is the day before NASA's first report of the event (its `firstMs`),
+ * `after` the newest whole day; both inside GIBS's range, and `before` always earlier than `after` (an event first
+ * reported yesterday or today is compared with the day before the newest).
+ * `early` is true when the day before the first report is older than the layer, and `before` is its first day instead.
+ * @returns {{before:string, after:string, min:string, max:string, early:boolean}}
+ */
+export function compareDays(firstMs, nowMs, { firstDay = TRUE_COLOUR.firstDay, lagDays = TRUE_COLOUR.lagDays } = {}) {
+  const max = latestDay(nowMs, lagDays);
+  const min = firstDay;
+  const after = max;
+  const dayBefore = Number.isFinite(firstMs) ? isoDay(Math.floor(firstMs / DAY_MS) * DAY_MS - DAY_MS) : null;
+  const early = dayBefore !== null && dayStartMs(dayBefore) < dayStartMs(min);
+  let before = clampDay(dayBefore, min, max, isoDay(dayStartMs(max) - DAY_MS));
+  if (dayStartMs(before) >= dayStartMs(after)) before = isoDay(dayStartMs(after) - DAY_MS);
+  if (dayStartMs(before) < dayStartMs(min)) before = min;
+  return { before, after, min, max, early };
+}
+
+/**
+ * The box round a place: PLACE_HALF_DEG of latitude either side, and as many kilometres east and west (wider in degrees
+ * away from the equator, at most 30 degrees either side). Kept inside the map: near a pole or the date line the box is
+ * moved in rather than cut, and `x`, `y` (0..1 from the west and from the north) say where the place is in it.
+ */
+export function placeBox(latDeg, lonDeg, halfDeg = PLACE_HALF_DEG) {
+  const lat = Math.max(-90 + halfDeg, Math.min(90 - halfDeg, Number(latDeg) || 0));
+  const halfLon = Math.min(30, halfDeg / Math.max(0.05, Math.cos((lat * Math.PI) / 180)));
+  const lon = Math.max(-180 + halfLon, Math.min(180 - halfLon, Number(lonDeg) || 0));
+  const box = { south: lat - halfDeg, north: lat + halfDeg, west: lon - halfLon, east: lon + halfLon };
+  const r = (v) => Math.round(v * 1e4) / 1e4;
+  for (const k of Object.keys(box)) box[k] = r(box[k]);
+  box.x = r((Number(lonDeg) - box.west) / (box.east - box.west));
+  box.y = r((box.north - Number(latDeg)) / (box.north - box.south));
+  return box;
+}
+
+/** The box's height on the ground, in kilometres (a degree of latitude is 111.2 km). */
+export const placeKm = (halfDeg = PLACE_HALF_DEG) => Math.round((2 * halfDeg * 111.2) / 5) * 5;
+
+/** The WMS GetMap URL of one day's true-colour picture of a box: square, JPEG, TIME the day. */
+export function placeUrl(box, day, { layer = TRUE_COLOUR.layer, px = PLACE_PX } = {}) {
+  const q = [
+    'SERVICE=WMS', 'REQUEST=GetMap', 'VERSION=1.3.0',
+    `LAYERS=${layer}`, 'STYLES=', 'CRS=EPSG:4326',
+    // WMS 1.3.0 with EPSG:4326 takes the box as lat,lon: south, west, north, east.
+    `BBOX=${box.south},${box.west},${box.north},${box.east}`,
+    `WIDTH=${px}`, `HEIGHT=${px}`, 'FORMAT=image/jpeg',
+    `TIME=${day}`,
+  ];
+  return `${WMS_BASE}?${q.join('&')}`;
+}

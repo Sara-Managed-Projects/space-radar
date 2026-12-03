@@ -17,6 +17,11 @@ tagged, and their dates are the day the last change in each landed.
   from its VLTI/AMBER angular diameter (Ohnaka et al. 2013) and the Hipparcos parallax. Orienspace's Gravity-2 has a rocket
   row from the operator's own figures (70 m, 4.2 m core, 5.2 m fairing). Forge internal #51 and #53.
 
+- **Compare dates on an Earth event.** The event's card and the Earth events pane have a "Compare dates" button: the event's place, about 445 km
+  across, in NASA GIBS's daily true-colour photograph (VIIRS on NOAA-20) on the day before NASA's first report and on the newest
+  whole day, either day changeable from 2018-01-05 on, with the map's one compare slider between them, the first day on the left (the deep-sky card's
+  photograph slider, now `ui/swipe.js`). Each side is dated and credited; clouds are real and said to be; a day with no
+  photograph is said in words. Fetched on the first press, never at boot (forge #563).
 - **The cosmic web, as DESI saw it.** Out past 150 million light-years on the Local Group's stage, 479 408 galaxies of DESI Data
   Release 1 (CC BY 4.0), a random sample of its bright and luminous red galaxies that is denser near us (up to 43 % within 1.4 billion
   light-years, about 3 % far out), each at the comoving distance of its redshift in the map's one cosmology, out to 12 billion

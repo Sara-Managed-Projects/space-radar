@@ -8237,3 +8237,31 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+
+// research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
+// The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
+COPY.ops.events.compare = {
+  "open": "तारीख़ें मिलाएँ",
+  "title": "यह जगह दो दिनों में",
+  "close": "तारीख़ों की तुलना बंद करें",
+  "lead": "NASA की रोज़ की उपग्रह तस्वीर में {name}, लगभग {km} किमी चौड़ा इलाका।",
+  "first": "पहला दिन",
+  "second": "दूसरा दिन",
+  "range": "{min} से {max} तक का कोई भी दिन।",
+  "swipe": "दोनों दिनों के बीच खिसकाएँ",
+  "only": "सिर्फ़ {date}",
+  "split": "तस्वीर के {n}% पर {date}",
+  "side": "{side}: {date}, {credit}",
+  "left": "रेखा के बाएँ",
+  "right": "रेखा के दाएँ",
+  "credit": "NASA GIBS, NOAA-20 पर VIIRS, असली रंग",
+  "defaults": "NASA की पहली रिपोर्ट से एक दिन पहले और सबसे नए पूरे दिन पर खुला है।",
+  "early": "NASA की पहली रिपोर्ट इन तस्वीरों से पुरानी है, इसलिए पहला दिन इनका पहला दिन है।",
+  "mark": "छल्ला घटना की आख़िरी बताई गई जगह है।",
+  "honest": "असली तस्वीरें, दिन में एक बार गुज़रने से: बादल असली हैं और ज़मीन को ढक सकते हैं; काली पट्टियाँ दो चक्करों के बीच की ख़ाली जगह हैं।",
+  "loading": "NASA से दोनों तस्वीरें मँगाई जा रही हैं…",
+  "blank": "NASA के पास {date} की इस जगह की तस्वीर नहीं है।",
+  "failed": "NASA GIBS ने {date} के लिए जवाब नहीं दिया। कोई और दिन आज़माएँ।"
+};
+COPY.eventCompareCard = {"open": "तारीख़ें मिलाएँ", "openTitle": "NASA की रोज़ की तस्वीरों में यह जगह, दो दिनों में"};
+// research train (ops), Compare dates: end
