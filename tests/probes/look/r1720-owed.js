@@ -96,7 +96,8 @@ await section('saturn', async () => {
   const pointed = sr.skyView.pointAt({ body: 'saturn' }, { instant: true });
   await sleep(2500);
   const handle = doc.querySelector('.sr-sheet__handle');
-  if (handle) { handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); await sleep(900); }
+  // The sheet full (3 Dec 2026: half open, the line was laid out 23 px below the window's foot and the picture missed it).
+  for (let i = 0; i < 3 && handle; i++) { handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); await sleep(700); }
   // The telescope's row and its line sit behind "More sky settings" since internal #305 (3 Dec 2026: the first run of this
   // section found the line with a box of 0 x 0): open the fold as a visitor does.
   const fold = doc.getElementById('sr-tonight-settings-btn');
@@ -108,7 +109,8 @@ await section('saturn', async () => {
   if (note && note.scrollIntoView) note.scrollIntoView({ block: 'center' });
   const o = {
     pointed: !!pointed, fold: !!fold, telescopeButton: !!btn, following: sr.skyView.following,
-    note: note ? { text: text(note), hidden: note.hidden, box: box(note), fits: note.scrollWidth <= note.clientWidth + 1, inside: note.getBoundingClientRect().right <= innerWidth } : null,
+    note: note ? { text: text(note), hidden: note.hidden, box: box(note), fits: note.scrollWidth <= note.clientWidth + 1, inside: note.getBoundingClientRect().right <= innerWidth, inWindow: note.getBoundingClientRect().bottom <= innerHeight } : null,
+    sheet: doc.documentElement.dataset.sheet || null,
     pageOverflow: doc.documentElement.scrollWidth > innerWidth + 1,
   };
   if (!btn) look.missing.push('no Telescope button in .sr-skybar with the Tonight tab open');
