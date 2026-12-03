@@ -762,6 +762,7 @@ export const VISUAL_CLASSES = [
 "chandrayaan-3",
 "slim",
 "im-1",
+"im-2",
 "change-6",
 "blue-ghost-1",
 "jezero",
