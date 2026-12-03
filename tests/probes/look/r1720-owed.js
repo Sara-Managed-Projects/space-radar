@@ -79,13 +79,17 @@ await section('saturn', async () => {
   await sleep(2500);
   const handle = doc.querySelector('.sr-sheet__handle');
   if (handle) { handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true })); await sleep(900); }
+  // The telescope's row and its line sit behind "More sky settings" since internal #305 (3 Dec 2026: the first run of this
+  // section found the line with a box of 0 x 0): open the fold as a visitor does.
+  const fold = doc.getElementById('sr-tonight-settings-btn');
+  if (fold && fold.getAttribute('aria-expanded') !== 'true') { fold.click(); await sleep(900); }
   const btn = [...doc.querySelectorAll('.sr-skybar button')].find((b) => /^\s*telescope\s*$/i.test(b.textContent || ''));
   if (btn) { if (btn.scrollIntoView) btn.scrollIntoView({ block: 'center' }); btn.click(); }
   await sleep(3000);
   const note = [...doc.querySelectorAll('.sr-skybar .sr-density__note')].find((n) => /Following/.test(n.textContent || ''));
   if (note && note.scrollIntoView) note.scrollIntoView({ block: 'center' });
   const o = {
-    pointed: !!pointed, telescopeButton: !!btn, following: sr.skyView.following,
+    pointed: !!pointed, fold: !!fold, telescopeButton: !!btn, following: sr.skyView.following,
     note: note ? { text: text(note), hidden: note.hidden, box: box(note), fits: note.scrollWidth <= note.clientWidth + 1, inside: note.getBoundingClientRect().right <= innerWidth } : null,
     pageOverflow: doc.documentElement.scrollWidth > innerWidth + 1,
   };
@@ -97,12 +101,15 @@ await section('saturn', async () => {
 
 await section('events', async () => {
   sr.clock.live();
+  try { sr.deselect(); } catch { /* nothing selected */ }
   await stage('earth', 6000);
   if (!sr.isLayerOn('earth-events')) sr.setLayerOn('earth-events', true);
   await sleep(6000);
   const records = sr.recordsFor ? sr.recordsFor('earth-events') : [];
   const o = { records: records.length, kinds: {} };
   for (const r of records) { const k = (r.meta && (r.meta.category || r.meta.kind)) || r.klass || '?'; o.kinds[k] = (o.kinds[k] || 0) + 1; }
+  // An event's place is its record's `fixed` point (data/eonet.js), in radians; `lat`/`lon` in degrees are read from it.
+  for (const r of records) { const f = r.fixed; if (f && Number.isFinite(f.latRad) && Number.isFinite(f.lonRad)) { r.lat = f.latRad * 180 / Math.PI; r.lon = f.lonRad * 180 / Math.PI; } }
   const fix = records.filter((r) => Number.isFinite(r.lat) && Number.isFinite(r.lon));
   o.placed = fix.length;
   await shot('events-1-whole-earth', `the Earth with the events layer on: ${records.length} records, ${fix.length} with a place`, 1500);
@@ -133,12 +140,14 @@ await section('darksky', async () => {
   await arrive();
   // The stop is held (paused) so the trip does not move on in the minute the maps take: its dwell is 17 s.
   try { sr.trip.pause(); } catch (e) { look.warns.push('probe: the trip would not pause: ' + e); }
+  // Which night map the Earth wears at each picture: the 4k one (tier 1 and up) comes by idle fetch after the 2k one.
+  const nightPx = () => { try { const t = sr.worlds.meshFor('earth').material.uniforms.uNight.value; const i = t && (t.image || (t.source && t.source.data)); return i ? [i.width, i.height] : null; } catch { return null; } };
   const o = { stop: sr.trip.state.stopTitle, phase: sr.trip.state.phase, at: [] };
   const t0 = Date.now();
   for (const s of [3, 15, 45]) {
     await sleep(Math.max(0, s * 1000 - (Date.now() - t0)));
     await shot('darksky-stop2-' + s + 's', `"${sr.trip.state.stopTitle}" (stop ${sr.trip.state.index + 1}, ${sr.trip.state.phase}) ${s} s after arriving, held: is the night-lights map sharp?`, 0);
-    o.at.push({ seconds: s, stop: sr.trip.state.index + 1, phase: sr.trip.state.phase });
+    o.at.push({ seconds: s, stop: sr.trip.state.index + 1, phase: sr.trip.state.phase, nightMapPx: nightPx(), tier: sr.quality ? sr.quality.tier : null });
   }
   sr.trip.stop();
   return o;

@@ -85,6 +85,12 @@ if (asked) {
     try { if (!sr.isLayerOn('active')) { sr.setLayerOn('active', true); out.layerTurnedOn = 'active'; } } catch { /* an older ref has no such layer */ }
     await until(there, 180000, 500);
   }
+  // A LANDING SITE OFF BY DEFAULT (3 Dec 2026, internal #76): Venera 9 and 10 are rows of the landing-sites layer, which a
+  // visitor turns on from the layer list. The probe does the same, after the catalogue above, and says so the same way.
+  if (!there()) {
+    try { if (!sr.isLayerOn('landing-sites')) { sr.setLayerOn('landing-sites', true); out.layerTurnedOn = 'landing-sites'; } } catch { /* an older ref has no such layer */ }
+    await until(there, 60000, 500);
+  }
 }
 let record = asked ? (sr.recordById(asked) || byName(asked)) : stations.find((r) => wordIn(r.name, 'cygnus') && RM.realModelFor(r)) || null;
 if (asked && !record) return ({ ...out, fail: 'no record with the id or the name ' + asked + ' on this page; the stations layer has ' + stations.map((r) => r.id + ' ' + r.name).join(', ') });
@@ -245,6 +251,11 @@ if (out.light.litAtFirst === false && !onGround) {
   out.light.clock = new Date(sr.clock.now()).toISOString();
   if (!out.light.lit) look.warns.push('probe: the craft was still in the Earth\'s shadow after seventy minutes of stepping; the pictures are of its night side');
 }
+// THE CLOCK IS HELD FROM HERE TO THE LAST PICTURE (3 Dec 2026, internal #17). A walk is twenty pictures and more at four seconds
+// each, and a low craft crosses into the Earth's shadow in that time: StriX-1 did, before the pictures of the shape it replaces
+// were taken. Held, every picture of a subject is of one instant, the lit one found above; the loop below lets it go again.
+sr.clock.setPaused(true);
+out.light.heldAt = new Date(sr.clock.now()).toISOString();
 
 /** Where the model is in the window and how wide its circle is, for whoever crops the picture. */
 const onScreen = () => {
@@ -520,6 +531,7 @@ for (const subject of subjects) {
   // A layer this subject needed is put back as it was: sixteen thousand dots do not belong in the
   // next craft's pictures (the third run of batch two photographed Ajisai through them).
   const last = done[done.length - 1];
+  try { sr.clock.setPaused(false); } catch { /* the next subject finds its own light */ }
   // The card's lamp is put out again: the next subject is photographed in the Sun's light.
   if (last && last.light && last.light.flood) { try { (await import(urlOf('./js/scene/models.js'))).setFloodLight(false); } catch { /* an older ref */ } }
   if (last && last.layerTurnedOn) { try { sr.setLayerOn(last.layerTurnedOn, false); await sleep(1500); } catch { /* it stays on, and the pictures show it */ } }
