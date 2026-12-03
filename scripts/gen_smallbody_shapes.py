@@ -2,10 +2,11 @@
 """0079 B1 (internal #1065): the shapes of imaged small bodies, as small .glb files with a baked relief.
 
     python3 -m venv V && V/bin/pip install "numpy<2" "scipy<1.13" fast_simplification==0.1.7 xatlas pillow meshoptimizer spiceypy
-    V/bin/python -I scripts/gen_smallbody_shapes.py [--only NAME ...] [--src DIR] [--out DIR]
+    V/bin/python -I scripts/gen_smallbody_shapes.py [--only NAME ...] [--src DIR] [--src-moons DIR] [--out DIR]
 
 Reads the published shape models from SRC (default ~/.cache/spaceradar-src/b1/raw/<name>/, each download in a directory of its own;
-scripts/fetch-small-body-sources.sh in the PR body lists the URLs), writes for each body
+scripts/fetch-small-body-sources.sh in the PR body lists the URLs) and, for Saturn's eleven small moons (forge internal #77), from
+SRC_MOONS (default ~/.cache/spaceradar-src/b2/raw/<name>/, scripts/fetch-small-moon-sources.sh), writes for each body
 
     site/models/<file>.glb            the shape, simplified by quadric error to a sensible count of triangles, in the body's own
                                       axes (kilometres, +z the pole where the source says so), positions as normalised 16-bit
@@ -16,7 +17,12 @@ scripts/fetch-small-body-sources.sh in the PR body lists the URLs), writes for e
                                       surface and only the outline is thinned. Nothing is invented: every normal is the source's.
     (inside the same .glb)            Arrokoth only: New Horizons' albedo map (Porter et al. 2024) on the model's own texture coordinates.
 
-and prints each body's counts, volume and extent against the source's. No random numbers; the same inputs give the same files.
+and prints each body's counts, volume and extent against the source's, into scripts/data/smallbody-shapes.json (the moons:
+scripts/data/smallmoon-shapes.json). No random numbers; the same inputs give the same files.
+
+The moons (1.9.0 shipped them from scripts/gen_smallmoon_shapes.mjs, thinned with no relief map because xatlas was not at hand there)
+go through the same bake as Donaldjohanson: the 30 000-plate source is the only resolution the PDS publishes, so it is both what is
+thinned and what the normals are read from (`hires="self"`); the OBJ is welded to a metre first, as that script did.
 """
 from __future__ import annotations
 
@@ -31,6 +37,7 @@ import numpy as np
 
 HOME = Path.home()
 SRC = HOME / ".cache/spaceradar-src/b1/raw"
+SRC_MOONS = HOME / ".cache/spaceradar-src/b2/raw"
 REPO = Path(__file__).resolve().parent.parent
 
 
@@ -102,6 +109,21 @@ def tidy(v, f):
     remap = -np.ones(len(v), dtype=np.int64)
     remap[used] = np.arange(len(used))
     return v[used], remap[f]
+
+
+def weld(v, f, decimals=3):
+    """Vertices that coincide to `decimals` places (a metre, in km) are one: an OBJ written from a grid repeats its seam and poles."""
+    key = np.round(v, decimals)
+    uniq, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+    return tidy(v[first], inv.reshape(-1)[f])
+
+
+def inward_count(v, f):
+    """Triangles whose geometric normal points toward the centre: none, on a star-shaped body wound outward."""
+    c = v.mean(0)
+    a, b, d = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
+    n = np.cross(b - a, d - a)
+    return int(((n * ((a + b + d) / 3 - c)).sum(1) < 0).sum())
 
 
 def volume(v, f):
@@ -361,9 +383,16 @@ BODIES = {
     "hw1": dict(out="asteroid-1996hw1", dir="nasa-asteroid-8567-1996-hw1", file="Asteroid 8567 1996 HW1.stl", tris=None),
 }
 
+# Saturn's small moons (forge internal #77): the PDS Small Bodies Node's OBJ copies of Thomas, Joseph and Ansty's plate models (Saturn
+# Small Moon Shape Models V1.0, doi:10.26033/ewy3-jy61), 26 758 to 29 268 plates each and no finer one published, thinned to the 16 000
+# triangles 1.9.0 shipped them at, with the 30 000-plate model's own normals baked on (`hires="self"`). Their source root is SRC_MOONS.
+MOONS = ("atlas", "calypso", "daphnis", "epimetheus", "helene", "hyperion", "janus", "pan", "pandora", "prometheus", "telesto")
+for _m in MOONS:
+    BODIES[_m] = dict(out=f"moon-{_m}", dir=_m, file=f"{_m}_30k_plt.tab.obj", hires="self", tris=16000, tex=1024, moon=True)
 
-def load(spec_dir: str, fname: str):
-    p = SRC / spec_dir / fname
+
+def load(spec_dir: str, fname: str, root: Path | None = None):
+    p = (root or SRC) / spec_dir / fname
     if fname.endswith(".wrl"):
         return read_wrl(p)
     if fname.endswith(".obj"):
@@ -376,16 +405,17 @@ def load(spec_dir: str, fname: str):
 
 
 def main(argv):
-    global SRC
+    global SRC, SRC_MOONS
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--out", type=Path, default=REPO / "site")
     ap.add_argument("--src", type=Path, default=SRC)
+    ap.add_argument("--src-moons", type=Path, default=SRC_MOONS)
     args = ap.parse_args(argv)
-    SRC = args.src
+    SRC, SRC_MOONS = args.src, args.src_moons
     (args.out / "models").mkdir(exist_ok=True)
     from PIL import Image
-    report = {}
+    report, moon_report = {}, {}
     for key, spec in BODIES.items():
         if args.only and key not in args.only:
             continue
@@ -401,8 +431,8 @@ def main(argv):
             uv = np.stack([vt[:, 0], 1.0 - vt[:, 1]], axis=1)
             n1 = smooth_normals(v1, f1)
         else:
-            v0, f0 = load(spec["dir"], spec["file"])
-            v0, f0 = tidy(v0, f0)
+            v0, f0 = load(spec["dir"], spec["file"], SRC_MOONS if spec.get("moon") else None)
+            v0, f0 = weld(v0, f0) if spec.get("moon") else tidy(v0, f0)
             f0 = outward(v0, f0)
             vol0, ext0 = volume(v0, f0), v0.max(0) - v0.min(0)
         if spec.get("own_uv"):
@@ -431,21 +461,28 @@ def main(argv):
             v1, f1 = v0, f0
             n1 = smooth_normals(v1, f1)
         vol1, ext1 = volume(v1, f1), v1.max(0) - v1.min(0)
-        if abs(vol1 / vol0 - 1) > 0.02:
+        if abs(vol1 / vol0 - 1) > (0.01 if spec.get("moon") else 0.02):
             raise SystemExit(f"{key}: volume {vol0:.5g} -> {vol1:.5g}")
+        if spec.get("moon"):
+            # each moon is near enough star-shaped from its centre that a triangle facing it is suspect (the guard the .mjs kept);
+            # counted and printed, and tests/test_contract.mjs holds the normals against the winding
+            print(f"  {key}: {inward_count(v0, f0)} source and {inward_count(v1, f1)} thinned triangles face the centre")
         if spec.get("albedo"):
             col_webp = albedo_map(SRC / spec["albedo"][0] / spec["albedo"][1], spec["albedo"][2])
         size = write_glb(args.out / "models" / f"{spec['out']}.glb", spec["out"], v1, n1, f1, uv, nrm_webp, col_webp)
-        report[key] = dict(file=f"{spec['out']}.glb", bytes=size, tris=int(len(f1)), verts=int(len(v1)), source_tris=int(len(f0)),
+        (moon_report if spec.get("moon") else report)[key] = dict(file=f"{spec['out']}.glb", bytes=size, tris=int(len(f1)), verts=int(len(v1)), source_tris=int(len(f0)),
                            volume_km3=vol1, source_volume_km3=vol0, extent_km=[round(float(x), 4) for x in ext1],
                            source_extent_km=[round(float(x), 4) for x in ext0])
         print(f"{key}: {len(f0)} -> {len(f1)} triangles, {len(v1)} vertices, volume {vol0:.5g} -> {vol1:.5g} km3 ({100 * (vol1 / vol0 - 1):+.2f} %), "
               f"extent {' x '.join(f'{x:.3f}' for x in ext1)} km (source {' x '.join(f'{x:.3f}' for x in ext0)}), {size} bytes")
     (args.out.parent / "scripts" / "data").mkdir(exist_ok=True)
-    out = args.out.parent / "scripts" / "data" / "smallbody-shapes.json"
-    old = json.loads(out.read_text()) if out.exists() else {}
-    old.update(report)
-    out.write_text(json.dumps(old, indent=1, sort_keys=True) + "\n")
+    for name, rep in (("smallbody-shapes.json", report), ("smallmoon-shapes.json", moon_report)):
+        if not rep:
+            continue
+        out = args.out.parent / "scripts" / "data" / name
+        old = json.loads(out.read_text()) if out.exists() else {}
+        old.update(rep)
+        out.write_text(json.dumps(old, indent=1, sort_keys=True) + "\n")
     return 0
 
 
