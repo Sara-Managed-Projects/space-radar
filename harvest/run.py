@@ -158,10 +158,11 @@ def run_source(store, source: Source, prev: snap.Entry, *, now: datetime, dry_ru
         return done(_carry(prev, status="error", error=str(e)))
 
     try:
-        # A parser that fetches for itself (one does: sdo_aia, a folder listing and then a picture,
-        # internal spec 0076 W1-d) answers with Fetched's own fields; the rest of the run is the same.
+        # A parser that fetches for itself (sdo_aia, a folder listing and then a picture, internal spec 0076 W1-d;
+        # nasa_exoplanet_archive, the planets and then their release dates, forge #564) answers with Fetched's own fields,
+        # its content type among them when it has one; the rest of the run is the same.
         if callable(getattr(parser, "fetch", None)):
-            fetched = Fetched(content_type="application/json", **parser.fetch(source, prev, now=now, fetcher=fetcher))
+            fetched = Fetched(**{"content_type": "application/json", **parser.fetch(source, prev, now=now, fetcher=fetcher)})
         elif source.list:
             fetched = _fetch_list(source, now=now, fetcher=fetcher, sleep=sleep, parser=parser)
         elif source.query:

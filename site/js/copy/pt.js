@@ -7918,7 +7918,21 @@ COPY.exoExplorer = {
   "honesty": "Valores medidos da tabela combinada do Arquivo; tamanho da órbita, luz, temperatura do planeta e massa da estrela são do próprio Arquivo, que calculou alguns a partir dos outros. Massas e tamanhos dados só como limites ficam de fora.",
   "extraMissing": "Não foi possível ler as colunas extras: tamanho da órbita, luz, temperatura do planeta e massa da estrela estão sem valores.",
   "source": "NASA Exoplanet Archive, tabela combinada (DOI 10.26133/NEA13)",
-  "licence": "Público; o Arquivo pede reconhecimento"
+  "licence": "Público; o Arquivo pede reconhecimento",
+  "fresh": {
+    "chip": "Novos este mês",
+    "lead": "Planetas que o NASA Exoplanet Archive publicou de {from} a {to}, os mais recentes primeiro. Toque num para ir até lá.",
+    "meaning": "Publicado: o dia em que o Arquivo publicou os números do artigo de descoberta do planeta. O artigo em si costuma ter saído semanas ou meses antes.",
+    "tableLabel": "Planetas que o Arquivo publicou nos últimos 30 dias",
+    "colPlanet": "Planeta",
+    "colReleased": "Publicado",
+    "colStar": "Estrela",
+    "releasedTitle": "O dia em que o NASA Exoplanet Archive publicou os números do artigo de descoberta de {name}",
+    "empty": "Nenhum planeta novo nos últimos 30 dias.",
+    "emptyRead": "Nenhum planeta novo nos últimos 30 dias. Nossa cópia do Arquivo foi lida em {date}.",
+    "noDates": "Não há datas de publicação para mostrar: elas vêm com a nossa cópia semanal do Arquivo, e esta não as tem.",
+    "source": "NASA Exoplanet Archive, tabela de sistemas planetários (DOI 10.26133/NEA12)"
+  }
 };
 // research train (catalogues): exoplanets: end
 

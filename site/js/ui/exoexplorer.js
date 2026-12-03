@@ -9,6 +9,8 @@
 //   plotRows(rows, x, y, opts)          -> {points, missing, nonPositive, hidden, lo/hi per axis}
 //   hzInsolation(teffK)                 -> {inner, outer, wideInner, wideOuter} in Earth's starlight, or null
 //   joinExtra(records, extra)           -> rows: the layer's planets with the side file's four columns
+//   releasedRows(csvText)               -> [{id, name, host, method, released}] | null (a copy with no release dates)
+//   windowStart(nowMs, days) / newPlanets(rows, nowMs, days)   "New this month": the last 30 days, newest first
 //
 // THE DATA IS THE MAP'S. The planets are the exoplanet layer's own records (data/parsers.js parseExoplanets: our weekly copy
 // of the NASA Exoplanet Archive's composite table first, the bundled copy without it), so a dot and the planet's card are
@@ -25,13 +27,23 @@
 // With starlight on one axis and the star's temperature on the other the band is drawn for every temperature; with
 // starlight against anything else it is the band for a star like the Sun, and the note says so.
 //
+// NEW THIS MONTH (forge #564, the issue's feed). A view of its own (`#cat=exoplanets:new`): the planets the NASA Exoplanet
+// Archive RELEASED in the last 30 days (today and the 29 before it, UTC), newest first. The date is the Archive's: the day it
+// released the numbers from the planet's discovery paper (harvest/parsers/nasa_exoplanet_archive.py says why that date and not
+// the paper's month or another release), carried by our weekly saved copy as `disc_releasedate`. The bundled copy has no such
+// column, and a copy without it says it has no dates, never "no new planets". The column is read here, from the copy the layer
+// already holds (data/sources.js load(): its in-memory copy, no second download), and only when the view is opened: the
+// layer's parser and the boot graph are unchanged.
+//
 // ONE DRAW. Six thousand dots are one pass over a canvas, redrawn only when a choice changes; the pointer and the arrow keys
 // find the nearest dot by a scan, no per-dot element. Nothing moves, so reduced motion has nothing to stop.
 
-import { COPY, t, fmt } from '../copy/en.js';
+import { COPY, t, fmt, timeText } from '../copy/en.js';
 import '../copy/en.exoexplorer.js';
-import { el, button, readJsonCopy, sourceLine } from './catalogkit.js';
+import { el, button, buildTable, readJsonCopy, sourceLine } from './catalogkit.js';
 import { habitableZone } from './findcore.js';
+import { splitCsvLine } from '../data/parsers.js';
+import { load } from '../data/sources.js';
 
 const EARTH_TEFF = 5780;
 const DOT = 2.5;
@@ -75,19 +87,22 @@ export function methodGroup(method) {
   return 'other';
 }
 
-/** `insol,starTeff` or `insol,starTeff,ln` (x log, y linear) -> state; anything unknown falls back to the first view. Pure. */
+/** `insol,starTeff` or `insol,starTeff,ln` (x log, y linear) -> state; `new` -> the "New this month" list (the plot's axes
+ *  are the first view's, for when the visitor goes back to it); anything unknown falls back to the first view. Pure. */
 export function parseArg(arg) {
+  if (String(arg || '') === 'new') return { ...parseArg(''), view: 'new' };
   const [x, y, s] = String(arg || '').split(',');
   const p = PRESETS[0];
   const ok = (a) => AXIS_IDS.includes(a);
   const X = ok(x) ? x : p.x;
   const Y = ok(y) && y !== X ? y : (X === p.y ? p.x : p.y);
   const flag = (c, axis) => (c === 'l' ? !AXES[axis].noLog : c === 'n' ? false : AXES[axis].log);
-  return { x: X, y: Y, xLog: flag(s && s[0], X), yLog: flag(s && s[1], Y) };
+  return { x: X, y: Y, xLog: flag(s && s[0], X), yLog: flag(s && s[1], Y), view: 'plot' };
 }
 
 /** The state as the link's value: the two axes, and the scales only when they differ from the columns' own. Pure. */
 export function argOf(st) {
+  if (st.view === 'new') return 'new';
   const base = `${st.x},${st.y}`;
   if (st.xLog === AXES[st.x].log && st.yLog === AXES[st.y].log) return base;
   return `${base},${st.xLog ? 'l' : 'n'}${st.yLog ? 'l' : 'n'}`;
@@ -174,6 +189,53 @@ export function joinExtra(records, extra) {
   });
 }
 
+// --- new this month ---------------------------------------------------------------------------------------------------
+export const NEW_DAYS = 30;
+const DAY_MS = 86400e3;
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** The layer's record id for a planet's name: data/parsers.js parseExoplanets' own rule, so a row opens that record. Pure. */
+export function exoId(name) {
+  return 'exo-' + String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+/**
+ * Our saved copy of the Archive (CSV text) -> one row per planet that has a release date, or null when the copy has no
+ * `disc_releasedate` column at all (the copy bundled with the map, or a harvest that could not read the dates). A planet with
+ * a blank date (the Archive holds no numbers from its discovery paper) is not a row: no date is ever guessed. Pure.
+ */
+export function releasedRows(text) {
+  if (typeof text !== 'string') return null;
+  const lines = text.split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#'));
+  if (!lines.length) return null;
+  const head = splitCsvLine(lines[0]).map((h) => h.trim());
+  const iRel = head.indexOf('disc_releasedate'), iName = head.indexOf('pl_name');
+  const iHost = head.indexOf('hostname'), iMethod = head.indexOf('discoverymethod');
+  if (iRel < 0 || iName < 0) return null;
+  const cell = (f, i) => (i < 0 ? '' : (f[i] || '').trim());
+  const out = [];
+  for (let k = 1; k < lines.length; k++) {
+    const f = splitCsvLine(lines[k]);
+    const name = cell(f, iName), released = cell(f, iRel);
+    const ms = DAY_RE.test(released) ? Date.parse(`${released}T00:00:00Z`) : NaN;
+    if (!name || !Number.isFinite(ms)) continue;
+    out.push({ id: exoId(name), name, host: cell(f, iHost) || null, method: cell(f, iMethod) || null, released, releasedMs: ms });
+  }
+  return out;
+}
+
+/** The window's first day, 'YYYY-MM-DD': `days` days counting today (UTC), so 30 days on 3 December start on 4 November. Pure. */
+export function windowStart(nowMs, days = NEW_DAYS) {
+  return new Date((Math.floor(nowMs / DAY_MS) - (days - 1)) * DAY_MS).toISOString().slice(0, 10);
+}
+
+/** The rows released on or after windowStart(), newest first, then by name. Pure. */
+export function newPlanets(rows, nowMs, days = NEW_DAYS) {
+  const from = windowStart(nowMs, days);
+  return (rows || []).filter((r) => r.released >= from)
+    .sort((a, b) => (a.released === b.released ? a.name.localeCompare(b.name) : a.released < b.released ? 1 : -1));
+}
+
 function valueText(axis, v) {
   if (!Number.isFinite(v)) return COPY.catalogue.unknown;
   if (axis === 'year') return String(Math.round(v));
@@ -211,12 +273,19 @@ export function mountExoExplorer(pane, ctx, api) {
   const presetBtns = new Map();
   for (const p of PRESETS) {
     const b = button('ui-chip', X.presets[p.id]);
-    b.addEventListener('click', () => { st.x = p.x; st.y = p.y; st.xLog = AXES[p.x].log; st.yLog = AXES[p.y].log; changed(); });
+    b.addEventListener('click', () => { st.view = 'plot'; st.x = p.x; st.y = p.y; st.xLog = AXES[p.x].log; st.yLog = AXES[p.y].log; changed(); });
     presetRow.appendChild(b);
     presetBtns.set(p.id, b);
   }
+  // "New this month" is a view of the same row: a list, not a plot (forge #564).
+  const newBtn = button('ui-chip', X.fresh.chip);
+  newBtn.addEventListener('click', () => { st.view = 'new'; changed(); });
+  presetRow.appendChild(newBtn);
   presetBox.append(presetHead, presetRow);
   pane.appendChild(presetBox);
+  // Everything of the plot, in one box the list view hides.
+  const plotBox = el('div', 'sr-exo__plotview');
+  pane.appendChild(plotBox);
 
   const axesBox = el('div', 'sr-exo__axes');
   const axisCtl = {};
@@ -250,7 +319,7 @@ export function mountExoExplorer(pane, ctx, api) {
     axesBox.appendChild(row);
     axisCtl[which] = { sel, seg, lin, log };
   }
-  pane.appendChild(axesBox);
+  plotBox.appendChild(axesBox);
 
   // --- the plot ----------------------------------------------------------------------------------------------------------
   const figure = el('div', 'sr-exo__figure');
@@ -258,7 +327,7 @@ export function mountExoExplorer(pane, ctx, api) {
   canvas.tabIndex = 0;
   canvas.setAttribute('aria-describedby', 'sr-exo-read');
   figure.appendChild(canvas);
-  pane.appendChild(figure);
+  plotBox.appendChild(figure);
   const readout = el('div', 'sr-exo__readout');
   const readText = el('p', 'sr-exo__readtext', X.readoutHint);
   readText.id = 'sr-exo-read';
@@ -266,10 +335,10 @@ export function mountExoExplorer(pane, ctx, api) {
   const openBtn = button('ui-btn ui-btn--sm ui-btn--secondary sr-exo__open');
   openBtn.hidden = true;
   readout.append(readText, openBtn);
-  pane.appendChild(readout);
+  plotBox.appendChild(readout);
   const count = el('p', 'sr-cat__count sr-exo__count');
   count.setAttribute('role', 'status');
-  pane.appendChild(count);
+  plotBox.appendChild(count);
 
   // --- found by ----------------------------------------------------------------------------------------------------------
   const methodBox = el('div', 'sr-cat__filter');
@@ -289,20 +358,20 @@ export function mountExoExplorer(pane, ctx, api) {
     methodBtns.set(g, b);
   }
   methodBox.append(methodHead, methodRow);
-  pane.appendChild(methodBox);
+  plotBox.appendChild(methodBox);
 
   // --- the zone's note, the Lab, the honesty and the source ------------------------------------------------------------
   const zoneNote = el('p', 'sr-sect__note sr-exo__zone');
-  pane.appendChild(zoneNote);
+  plotBox.appendChild(zoneNote);
   const lab = el('a', 'sr-mission__link sr-exo__lab', X.zoneLab);
   lab.href = new URL('../../lab/habitable-zone-slider/', import.meta.url).href;
   lab.target = '_blank';
   lab.rel = 'noopener';
   const labP = el('p', 'sr-exo__labline');
   labP.appendChild(lab);
-  pane.appendChild(labP);
+  plotBox.appendChild(labP);
   const honesty = el('p', 'sr-sect__note sr-exo__honesty', X.honesty);
-  pane.appendChild(honesty);
+  plotBox.appendChild(honesty);
   let srcLine = null;
 
   function paintChips() {
@@ -318,15 +387,77 @@ export function mountExoExplorer(pane, ctx, api) {
       c.log.disabled = !!AXES[st[which]].noLog;
       c.seg.setAttribute('aria-label', t(X.scaleLabel, { axis: X.axes[st[which]] }));
     }
-    for (const p of PRESETS) presetBtns.get(p.id).setAttribute('aria-pressed', p.x === st.x && p.y === st.y ? 'true' : 'false');
+    for (const p of PRESETS) presetBtns.get(p.id).setAttribute('aria-pressed', st.view !== 'new' && p.x === st.x && p.y === st.y ? 'true' : 'false');
+    newBtn.setAttribute('aria-pressed', st.view === 'new' ? 'true' : 'false');
     paintChips();
   }
 
   function changed() {
     focusIdx = -1;
     paintControls();
-    draw();
+    applyView();
     api.writeLink(argOf(st));
+  }
+
+  // --- new this month: the list view -------------------------------------------------------------------------------------
+  const F = X.fresh;
+  const newBox = el('div', 'sr-exo__newview');
+  newBox.hidden = true;
+  const newLead = el('p', 'sr-cat__lead sr-exo__newlead');
+  const newMeaning = el('p', 'sr-sect__note sr-exo__meaning', F.meaning);
+  const newWait = el('p', 'sr-cat__wait', C.loading);
+  const newEmpty = el('p', 'sr-cat__count sr-exo__newempty');
+  newEmpty.setAttribute('role', 'status');
+  newEmpty.hidden = true;
+  const newTable = buildTable({
+    label: F.tableLabel,
+    sortKey: 'released',
+    desc: true,
+    columns: [
+      { key: 'name', label: F.colPlanet, head: true, get: (r) => r.name },
+      { key: 'released', label: F.colReleased, descFirst: true, get: (r) => r.released, text: (r) => timeText.utcLong(r.releasedMs), title: (r) => t(F.releasedTitle, { name: r.name }) },
+      { key: 'host', label: F.colStar, get: (r) => r.host },
+      { key: 'method', label: X.methods, get: (r) => X.method[methodGroup(r.method)] },
+    ],
+    onRow: (r) => go({ r }),
+  });
+  newTable.el.hidden = true;
+  newBox.append(newLead, newMeaning, newWait, newEmpty, newTable.el);
+  pane.appendChild(newBox);
+  let newReady = null;
+
+  /** Read the dates once, from the copy the layer holds, the first time the list is shown. */
+  function showNew() {
+    if (newReady) return newReady;
+    newReady = load('nasa-exoplanet-archive').catch(() => null).then((saved) => {
+      newWait.remove();
+      const all = saved && saved.data ? releasedRows(saved.data) : null;
+      const readMs = saved && Number.isFinite(saved.fetchedAt) ? saved.fetchedAt : NaN;
+      const nowMs = Date.now();
+      if (!all) {
+        newLead.textContent = F.noDates;
+        newMeaning.hidden = true;
+      } else {
+        const list = newPlanets(all, nowMs);
+        newLead.textContent = t(F.lead, { from: timeText.utcLong(Date.parse(`${windowStart(nowMs)}T00:00:00Z`)), to: timeText.utcLong(nowMs) });
+        if (list.length) {
+          newTable.set(list);
+          newTable.el.hidden = false;
+        } else {
+          newEmpty.hidden = false;
+          newEmpty.textContent = Number.isFinite(readMs) ? t(F.emptyRead, { date: timeText.utcLong(readMs) }) : F.empty;
+        }
+        newBox.appendChild(sourceLine({ source: F.source, url: 'https://exoplanetarchive.ipac.caltech.edu/', licence: X.licence, readMs, via: 'snapshot' }));
+      }
+    });
+    return newReady;
+  }
+
+  function applyView() {
+    const isNew = st.view === 'new';
+    plotBox.hidden = isNew;
+    newBox.hidden = !isNew;
+    if (isNew) showNew(); else draw();
   }
 
   // --- drawing -----------------------------------------------------------------------------------------------------------
@@ -566,12 +697,12 @@ export function mountExoExplorer(pane, ctx, api) {
     const live = typeof meta.liveAsOf === 'number' ? meta.liveAsOf : typeof meta.liveAsOf === 'string' ? Date.parse(meta.liveAsOf) : NaN;
     const readMs = Number.isFinite(live) ? live : meta.asOf ? Date.parse(`${meta.asOf}T00:00:00Z`) : NaN;
     srcLine = sourceLine({ source: X.source, url: 'https://exoplanetarchive.ipac.caltech.edu/', licence: X.licence, readMs, via: Number.isFinite(live) ? 'snapshot' : 'bundled' });
-    pane.appendChild(srcLine);
-    draw();
+    plotBox.appendChild(srcLine);
+    if (st.view !== 'new') draw();
   });
 
   let ro = null;
-  if (typeof ResizeObserver === 'function') ro = new ResizeObserver(() => { if (plot && !pane.hidden) draw(); });
+  if (typeof ResizeObserver === 'function') ro = new ResizeObserver(() => { if (plot && !pane.hidden && st.view !== 'new') draw(); });
 
   paintControls();
   return {
@@ -580,7 +711,9 @@ export function mountExoExplorer(pane, ctx, api) {
       Object.assign(st, s);
       paintControls();
       if (ro) ro.observe(figure);
-      ready.then(() => draw());
+      plotBox.hidden = st.view === 'new';
+      newBox.hidden = st.view !== 'new';
+      if (st.view === 'new') showNew(); else ready.then(() => draw());
     },
     hide() { if (ro) ro.disconnect(); },
   };

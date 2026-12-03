@@ -76,6 +76,22 @@ Object.assign(COPY, {
     extraMissing: 'The extra columns could not be read: orbit size, starlight, planet temperature and star mass have no values.',
     source: 'NASA Exoplanet Archive, composite table (DOI 10.26133/NEA13)',
     licence: 'Public; the Archive asks to be acknowledged',
+    // "New this month" (forge #564): the planets the Archive released in the last 30 days. "Released" is the Archive's own
+    // word (its `releasedate`); never "discovered" or "confirmed", which are other dates.
+    fresh: {
+      chip: 'New this month',
+      lead: 'Planets the NASA Exoplanet Archive released from {from} to {to}, newest first. Tap one to go there.',
+      meaning: 'Released: the day the Archive published the numbers from the planet’s discovery paper. The paper itself often came out weeks or months before.',
+      tableLabel: 'Planets the Archive released in the last 30 days',
+      colPlanet: 'Planet',
+      colReleased: 'Released',
+      colStar: 'Star',
+      releasedTitle: 'The day the NASA Exoplanet Archive released the numbers from the discovery paper of {name}',
+      empty: 'No new planets in the last 30 days.',
+      emptyRead: 'No new planets in the last 30 days. Our copy of the Archive was read {date}.',
+      noDates: 'No release dates to show: they come with our weekly saved copy of the Archive, and this one has none.',
+      source: 'NASA Exoplanet Archive, planetary systems table (DOI 10.26133/NEA12)',
+    },
   },
 });
 
