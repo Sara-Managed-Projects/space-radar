@@ -37,20 +37,23 @@ export function swipeText(v, first, second) {
 }
 
 /**
- * Scroll the panel so its heading is at the top of what can be read: into view, then down past whatever sticky head of
- * the scroller (the view's title and tabs, a sheet's crumb) still covers it. No smooth scroll: nothing moves by itself.
+ * Scroll the panel so it starts at the top of what can be read, its heading whole: into view, then down past whatever sticky
+ * thing of the scroller still covers its top edge (the view's title and tabs, a sheet's crumb, a card's close), measured at
+ * the left, the middle and the right of that edge. No smooth scroll: nothing moves by itself.
  */
-export function reveal(wrap, title) {
+export function reveal(wrap) {
   try {
     if (typeof wrap.scrollIntoView !== 'function' || typeof document.elementFromPoint !== 'function') return;
     wrap.scrollIntoView({ block: 'start', inline: 'nearest' });
     let sc = wrap.parentElement;
     while (sc && sc !== document.body && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
     for (let i = 0; i < 3 && sc; i++) {
-      const r = title.getBoundingClientRect();
-      const hit = document.elementFromPoint(r.left + 4, r.top + 2);
-      if (!hit || wrap.contains(hit)) return;
-      const cover = hit.getBoundingClientRect().bottom - r.top;
+      const r = wrap.getBoundingClientRect();
+      let cover = 0;
+      for (const x of [r.left + 4, (r.left + r.right) / 2, r.right - 4]) {
+        const hit = document.elementFromPoint(x, r.top + 1);
+        if (hit && !wrap.contains(hit) && !hit.contains(wrap)) cover = Math.max(cover, hit.getBoundingClientRect().bottom - r.top);
+      }
       if (!(cover > 0)) return;
       sc.scrollTop -= Math.ceil(cover) + 8;
     }
@@ -215,6 +218,6 @@ export function mountEventCompare(host, record, opts = {}) {
   close.addEventListener('click', () => { destroy(); if (typeof opts.onClose === 'function') opts.onClose(); });
 
   const ready = paint();
-  if (opts.reveal !== false) reveal(wrap, title);
+  if (opts.reveal !== false) reveal(wrap);
   return { destroy, days: () => ({ ...days }), ready, el: wrap };
 }

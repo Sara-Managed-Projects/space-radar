@@ -25,15 +25,20 @@ function hold(where, panel) {
   const r = title.getBoundingClientRect();
   const hit = document.elementFromPoint(r.left + 4, r.top + 2);
   const headingSeen = !!hit && title.contains(hit) || hit === title || (panel.contains(hit) && !!hit.closest('.sr-evcmp__head'));
+  const w = panel.getBoundingClientRect();
+  const topCovered = [w.left + 4, (w.left + w.right) / 2, w.right - 4].map((x) => document.elementFromPoint(x, w.top + 1)).filter((h) => h && !panel.contains(h) && !h.contains(panel)).map((h) => `${h.tagName}.${String(h.className).slice(0, 40)}`);
   const pic = panel.querySelector('.sr-evcmp__pic').getBoundingClientRect();
+  const inside = pic.left >= w.left - 1 && pic.right <= w.right + 1;
   const days = [...panel.querySelectorAll('.sr-evcmp__day')].map((d) => d.getBoundingClientRect());
   const oneRow = days.length === 2 && Math.abs(days[0].top - days[1].top) < 2 && days.every((d) => d.height < 100);
   const fieldsOneLine = [...panel.querySelectorAll('.sr-evcmp__day .ui-field')].every((f) => f.getBoundingClientRect().height <= 48);
   const firstLeft = (panel.querySelector('.sr-evcmp__tag--left').textContent || '') !== '' && panel.querySelector('.sr-evcmp__cap').textContent.includes(panel.querySelector('.sr-evcmp__tag--left').textContent);
-  const c = { headingSeen, headingTop: Math.round(r.top), coveredBy: hit && !headingSeen ? `${hit.tagName}.${String(hit.className).slice(0, 60)}` : '', picW: Math.round(pic.width), picH: Math.round(pic.height), oneRow, fieldsOneLine, firstLeft,
+  const c = { topCovered, inside, headingSeen, headingTop: Math.round(r.top), coveredBy: hit && !headingSeen ? `${hit.tagName}.${String(hit.className).slice(0, 60)}` : '', picW: Math.round(pic.width), picH: Math.round(pic.height), oneRow, fieldsOneLine, firstLeft,
     days: [...panel.querySelectorAll('input[type=date]')].map((i) => i.value), caps: [...panel.querySelectorAll('.sr-evcmp__cap')].map((x) => x.textContent), said: [...panel.querySelectorAll('.sr-evcmp__said')].map((x) => x.textContent) };
   out.checks[where] = c;
   if (!headingSeen) fails.push(`${where}: the heading is covered (${c.coveredBy})`);
+  if (topCovered.length) fails.push(`${where}: the panel's top edge is under ${topCovered.join(', ')}`);
+  if (!inside) fails.push(`${where}: the picture is wider than its panel`);
   if (c.picH < 320) fails.push(`${where}: the picture is ${c.picH} px tall, under 320`);
   if (!oneRow || !fieldsOneLine) fails.push(`${where}: the two date fields wrap`);
   if (!firstLeft) fails.push(`${where}: the first day is not the left side`);

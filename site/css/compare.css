@@ -342,6 +342,7 @@
 
 .sr-evcmp__pic {
   position: relative;
+  width: 100%;
   aspect-ratio: 1 / 1;
   min-height: 320px;
   overflow: hidden;
