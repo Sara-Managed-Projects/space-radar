@@ -204,8 +204,6 @@ listen:
   # Betelgeuse: an American says "BEE-tl-jooss" and the recogniser writes the film's title.
   names: [Betelgeuse]
   accept:
-    # 0077 W3-c
-    moon-landings/whole-moon: "small.en writes 'Chang-3's rover U-2' for 'Chang'e 3's rover Yutu' and 'rover stopped' for 'rovers stopped': two names it has no word for (Yutu is said as the lexicon's 'jˈutu') and a plural s before a stop. Every other word is heard. To be judged by a person."
     black-holes/sun: "small.en and medium.en both write 'if you swap the Sun' for 'if you swapped the Sun': the t of 'swapped' is not released before 'the', as in fluent speech. Every other word is heard. To be judged by a person."
 # trip/stop -> a sentence of this many words or fewer is said in one pass with its neighbour, for
 # this stop only (timing.join.words is 0: the titles). Found by the listening check: "It will
@@ -262,7 +260,7 @@ clips:
   - {trip: "to-the-edge", stop: "centre", hash: "843e0ab159ffc221", seconds: 16.75, words: 44, lufs: -16.4, opus: 66824, m4a: 86775, vtt: 336, wer: 0.0, heard: "4f70b05cac229896", voice: 0}
   - {trip: "to-the-edge", stop: "galaxy", hash: "0251a97379db8f61", seconds: 13.85, words: 33, lufs: -16.4, opus: 54311, m4a: 71996, vtt: 283, wer: 0.0, heard: "447ea895ff498710", voice: 0}
   - {trip: "to-the-edge", stop: "andromeda", hash: "41d250748640e957", seconds: 10.65, words: 28, lufs: -16.4, opus: 41587, m4a: 55696, vtt: 242, wer: 0.0, heard: "5717f5a75731e777", voice: 0}
-  - {trip: "to-the-edge", stop: "edge", hash: "5272145313e8b681", seconds: 28.89, words: 76, lufs: -16.4, opus: 115687, m4a: 148715, vtt: 596}
+  - {trip: "to-the-edge", stop: "edge", hash: "5272145313e8b681", seconds: 28.89, words: 76, lufs: -16.4, opus: 115687, m4a: 148715, vtt: 596, wer: 0.0, heard: "171db65a41ae37b6", voice: 0}
   - {trip: "roof-to-the-edge", stop: "roof", hash: "2a071e2beca5cb04", seconds: 15.26, words: 47, lufs: -16.4, opus: 59751, m4a: 79168, vtt: 346, wer: 0.0, heard: "877cbd0d20aa60ab", voice: 0}
   - {trip: "roof-to-the-edge", stop: "earth", hash: "43aacee9aed59205", seconds: 13.5, words: 39, lufs: -16.5, opus: 52399, m4a: 70258, vtt: 290, wer: 0.0, heard: "ed25319239a08a19", voice: 0}
   - {trip: "roof-to-the-edge", stop: "moon-orbit", hash: "569015e3fdaedeb8", seconds: 18.16, words: 49, lufs: -16.3, opus: 73684, m4a: 93947, vtt: 321, wer: 0.0, heard: "a70debeeb9c1d173", voice: 0}
@@ -293,7 +291,7 @@ clips:
   - {trip: "moon-landings", stop: "chandrayaan-3", hash: "4c6538969d2bbf49", seconds: 21.14, words: 56, lufs: -16.4, opus: 85379, m4a: 109160, vtt: 340, wer: 0.0, heard: "dd81cb77e3e11ed5", voice: 0}
   - {trip: "moon-landings", stop: "im-1", hash: "7ce514adab7eed0d", seconds: 21.15, words: 55, lufs: -16.6, opus: 85036, m4a: 109160, vtt: 368, wer: 0.0192, heard: "f4b11ca0062162c1", voice: 0}
   - {trip: "moon-landings", stop: "blue-ghost-1", hash: "03768a6e5f828383", seconds: 20.04, words: 56, lufs: -16.3, opus: 80252, m4a: 103510, vtt: 380, wer: 0.0, heard: "0fe799513ce26e24", voice: 0}
-  - {trip: "moon-landings", stop: "whole-moon", hash: "886a2d83ab5f55ec", seconds: 27.16, words: 71, lufs: -16.5, opus: 109662, m4a: 139804, vtt: 482}
+  - {trip: "moon-landings", stop: "whole-moon", hash: "886a2d83ab5f55ec", seconds: 27.16, words: 71, lufs: -16.5, opus: 109662, m4a: 139804, vtt: 482, wer: 0.0143, heard: "67c9e142641aa3ab", voice: 0}
   - {trip: "outer-solar-system", stop: "io", hash: "3314fdf8fa4c80d3", seconds: 16.85, words: 47, lufs: -16.4, opus: 66954, m4a: 87210, vtt: 326, wer: 0.0213, heard: "c1e087a42d08499f", voice: 0}
   - {trip: "outer-solar-system", stop: "europa", hash: "585f60fa42b8ad0d", seconds: 20.83, words: 56, lufs: -16.5, opus: 85554, m4a: 107639, vtt: 379, wer: 0.0, heard: "5d2ada4d7455abd4", voice: 0}
   - {trip: "outer-solar-system", stop: "saturn", hash: "fff31889c54b6cc5", seconds: 19.05, words: 50, lufs: -16.5, opus: 75534, m4a: 98511, vtt: 386, wer: 0.0, heard: "a30900ba3c89d6aa", voice: 0}
