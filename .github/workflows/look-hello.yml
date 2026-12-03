@@ -1,0 +1,44 @@
+name: look-hello
+# Never merged. hello.spaceradar.ai pages (internal repo, copied under look-hello/site) printed to PDF at A4 and Letter,
+# and the sky page's Sound button probed in Chrome at three sizes. Pictures and logs in the artefact.
+on: {push: {branches: [look/hello-r1]}}
+permissions: {contents: read}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: |
+          set -uo pipefail
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          mkdir -p out; S=look-hello/site
+          printf '#!/bin/sh\nexec google-chrome --no-sandbox "$@"\n' > /tmp/chrome; chmod +x /tmp/chrome; export CHROME=/tmp/chrome
+          (cd $S && nohup python3 ../../tools/serve.py . 8366 >/dev/null 2>&1 &); sleep 2
+          red=0
+          for size in A4 Letter; do
+            printf '@page{size:%s}\n' $size > $S/audience/size-$size.css
+            for p in worksheets $(cd $S && ls -d worksheets/*/ | sed 's:/$::') families curious; do
+              n=$(echo $p | tr / -); f=$S/$p/index.html; cp $f /tmp/keep.html
+              sed -i "s#</head>#<link rel=\"stylesheet\" href=\"/audience/size-$size.css\"></head>#" $f
+              timeout 120 google-chrome --no-sandbox --headless=new --disable-gpu --no-pdf-header-footer --user-data-dir=/tmp/prof-$size-$n --print-to-pdf=out/$n-$size.pdf "http://127.0.0.1:8366/$p/" >/dev/null 2>&1
+              cp /tmp/keep.html $f
+              pages=$(pdfinfo out/$n-$size.pdf | awk '/^Pages/{print $2}'); box=$(pdfinfo out/$n-$size.pdf | awk '/^Page size/{print $3"x"$5}')
+              want=1; [ $p = worksheets ] && want=$(ls -d $S/worksheets/*/ | wc -l); case $p in families|curious) want=$pages;; esac
+              if [ "$pages" = "$want" ]; then echo "GREEN $n $size pages $pages size $box"; else echo "RED $n $size pages $pages want $want"; red=1; fi
+              pdftoppm -r 60 -png out/$n-$size.pdf out/$n-$size
+            done
+          done 2>&1 | tee out/print.txt
+          grep -q '^RED' out/print.txt && red=1
+          grep -c 'size 595' out/print.txt | sed 's/^/A4 pages: /'; grep -c 'size 612' out/print.txt | sed 's/^/Letter pages: /'
+          u=http://127.0.0.1:8366/welcome/sky/
+          node tools/cdp.mjs $u look-hello/sound-probe.js --width=1440 --height=900 --autoplay --shot-dir=out > out/sound-desk.json 2>out/sound-desk.err
+          node tools/cdp.mjs $u look-hello/sound-probe.js --mobile --width=390 --height=844 --autoplay --shot-dir=out > out/sound-phone.json 2>out/sound-phone.err
+          node tools/cdp.mjs $u look-hello/sound-probe.js --width=1440 --height=900 --reduced-motion --autoplay --shot-dir=out > out/sound-reduced.json 2>out/sound-reduced.err
+          cat out/sound-*.json; node look-hello/check-sound.mjs out/sound-desk.json out/sound-phone.json out/sound-reduced.json | tee out/sound.txt || red=1
+          exit $red
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: hello, path: out, if-no-files-found: error}

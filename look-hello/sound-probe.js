@@ -1,0 +1,13 @@
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const loaded = () => performance.getEntriesByType('resource').some((e) => e.name.endsWith('/sound.js'));
+await wait(1500); scrollTo(0, 600); dispatchEvent(new WheelEvent('wheel')); await wait(1500);
+const btn = document.querySelector('[data-sound]'), out = { visible: !!btn && !btn.hidden && btn.getBoundingClientRect().width > 0, before: { loaded: loaded(), pressed: btn && btn.getAttribute('aria-pressed') } };
+const A = window.AudioContext; let made = 0, osc = 0, last = null;
+window.AudioContext = class extends A { constructor(...a) { super(...a); made++; last = this; } createOscillator() { osc++; return super.createOscillator(); } };
+btn.click(); await wait(1500);
+if (window.cdpShot) await window.cdpShot('sound-on-' + innerWidth + (matchMedia('(prefers-reduced-motion: reduce)').matches ? '-reduced' : ''));
+out.after = { loaded: loaded(), pressed: btn.getAttribute('aria-pressed'), made, state: last && last.state, oscillators: osc };
+const o1 = osc; document.dispatchEvent(new CustomEvent('sky:leg', { detail: 3 })); await wait(200); out.bell = osc - o1;
+btn.click(); await wait(800); out.off = { pressed: btn.getAttribute('aria-pressed'), state: last && last.state };
+const r = btn.getBoundingClientRect(); out.box = [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)];
+return out;
