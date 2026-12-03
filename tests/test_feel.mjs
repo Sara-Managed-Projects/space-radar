@@ -21,5 +21,5 @@ const css = src('site/css/ui.css');
 ok(/html\[data-sr-moving\]:not\(\.sr-trip-mode\) #labels \.label:not\(\[data-kind='selection'\]\) \{\s*opacity: 0\.25;/.test(css), 'in a flight the other names whisper, the selection’s does not');
 ok(/html:not\(\.sr-trip-mode\) #labels \.label \{\s*transition: opacity var\(--sr-slow\) var\(--sr-ease\);/.test(css), 'they fade on the shared tokens');
 const main = src('site/js/main.js');
-ok(/const moving = !!cameraRig\.state\.flying && !inTrip\(\);/.test(main) && /toggleAttribute\('data-sr-moving', moving\)/.test(main), 'the loop marks a flight, not a trip');
+ok(/const moving = !!cameraRig\.state\.flying && !document\.documentElement\.classList\.contains\('sr-trip-mode'\);/.test(main) && /toggleAttribute\('data-sr-moving', moving\)/.test(main), 'the loop marks a flight, not a trip');
 console.log(`feel: ${n} checks ok`);
