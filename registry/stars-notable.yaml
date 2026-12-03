@@ -300,6 +300,12 @@ stars:
     name: Antares
     why: "A red supergiant so big that, put in the Sun's place, it would reach into the asteroid belt. Its name means rival to Ares, for its Mars-red colour."
     source: "https://en.wikipedia.org/wiki/Antares (read 2026-09-22)"
+    radius_suns: 682
+    radius_err_suns: 116
+    teff_k: 3660
+    teff_err_k: 120
+    physical_source: "https://arxiv.org/abs/1304.4800 (read 2026-12-02)"
+    physical_note: "Ohnaka et al. 2013, A&A 555, A24 (doi:10.1051/0004-6361/201321063), \"High spectral resolution imaging of the dynamical atmosphere of the red supergiant Antares in the CO first overtone lines with VLTI/AMBER\": \"We derive a limb-darkened disk diameter of 37.38+/-0.06 mas\" (2009; 37.31 +/- 0.09 mas in 2010) and \"We also obtain Teff = 3660+/-120 K\"; parallax 5.89 +/- 1.00 mas (Hipparcos new reduction, VizieR I/311/hip2, HIP 80763, opened 2026-12-02); radius = half the diameter x the distance = 682 +/- 116 solar radii from the more precise 2009 diameter (the two relative errors added in quadrature: the parallax's 17 % is nearly all of it; the paper gives no radius, and the JMMC catalogue has no AMBER row for this star)"
 
   - hip: 37826
     name: Pollux
