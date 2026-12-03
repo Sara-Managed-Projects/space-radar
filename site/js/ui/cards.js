@@ -3199,10 +3199,10 @@ function render(record, ctx, opts = {}) {
   // row of equal tiles in the actions' own wash: the flood light (internal #272), a reminder for
   // its next dated event and the visitor's own "seen it" tick (public #395). The lamp's note sits
   // under the row for as long as the lamp is on.
-  const [lamp, lampNote] = floodControls(record, ctx);
-  if (lamp) lead.push(lamp);
   const turn = frameControl(record, ctx, COPY.frame.label);
   if (turn) lead.push(turn);
+  const [lamp, lampNote] = floodControls(record, ctx);
+  if (lamp) lead.push(lamp);
   for (const n of skyControls(record, ctx, lead)) body.appendChild(n);
   if (lampNote) body.appendChild(lampNote);
   if (MOON_ROVERS.includes(site)) body.appendChild(el('p', 'sr-card__note', COPY.groundDoor.noDrive));
