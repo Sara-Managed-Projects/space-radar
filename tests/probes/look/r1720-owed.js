@@ -4,7 +4,7 @@
 //
 //   1. A SUNSPOT PAIR CLOSE UP from the Earth's side (#565): the pair of the day with the most area (the largest spot
 //      alone when there is none), the camera aimed at its middle through the Sun mesh's matrix (the spots' places are
-//      in the Sun's own frame), at 0.6, 0.25 and 0.08 of a radius from it (the rig stops a camera 0.02 above).
+//      in the Sun's own frame), from 0.6, 0.25 and 0.08 of a radius above the surface over it.
 //   2. THE 'FOLLOWING SATURN' LINE (#565): the Tonight tab opened first (the line is in the telescope's row,
 //      which the tab holds), the dome up, Saturn pointed at, the telescope on; the line's box against the
 //      window (it must fit, not cut) and the page's width.
@@ -68,12 +68,13 @@ await section('spots', async () => {
   const outward = unit({ x: w.x - c.x, y: w.y - c.y, z: w.z - c.z });
   const R = sr.worlds.drawnRadiusUnits('sun');
   o.facingEarth = +(outward.x * toEarth.x + outward.y * toEarth.y + outward.z * toEarth.z).toFixed(2);
-  // The rig keeps a camera 1.02 radii from the Sun's centre at the nearest (the first run asked for 0.35, 0.15 and 0.06 of a radius
-  // above the surface and got three pictures from 0.02, the same one): the heights are above that, and each picture says where it was.
+  // With the Sun selected the rig's target is the Sun's CENTRE, not the spot (targetScene is not taken), and it keeps a camera at
+  // least 1.02 radii from it: the first run asked for 0.35, 0.15 and 0.06 radii and got three pictures from 0.02 above the
+  // surface, the same one. So the distance is from the centre, one radius plus the height; each picture says the height it got.
   const what = pair ? `the pair of the day with the most area (radii ${o.pair.radii.join(' and ')} rad, ${o.pair.apartRad} rad apart)` : `the largest spot (radius ${+S[best].w.toFixed(4)} rad)`;
   o.heights = [];
   for (const k of [0.6, 0.25, 0.08]) {
-    rig.flyTo({ targetScene: w, offset: outward, distance: R * k, ms: 0 });
+    rig.flyTo({ targetScene: w, offset: outward, distance: R * (1 + k), ms: 0 });
     await sleep(5000);
     const cam = sr.camera.position;
     const above = Math.hypot(cam.x - c.x, cam.y - c.y, cam.z - c.z) / R - 1;
