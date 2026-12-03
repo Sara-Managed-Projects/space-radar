@@ -21,6 +21,7 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import { APP_EXT, DATA_EXT, compress, decode, precompressed, run } from '../scripts/precompress.mjs';
+import { DEPLOY, deployText, skip } from './helpers/deploy_script.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
@@ -107,7 +108,7 @@ check(readdirSync(join(tmp, 'cache')).length === 10, 'the cache holds one Brotli
   check(Date.now() - mt(same[0]) < 60000, `${same[0]}: a Brotli copy as big as its file gets a new time, or sync skips it and it stays stored raw`);
   check(Math.abs(mt('0.bin') - old.getTime()) < 2000, '0.bin: a smaller copy keeps its file\'s time, so an unchanged file is not sent again');
   // And deploy.sh still hands the built copies to sync (the time is only read there).
-  check(/precompress "\$SITE" data/.test(readFileSync(join(ROOT, 'scripts/deploy.sh'), 'utf8')) && !/--size-only/.test(readFileSync(join(ROOT, 'scripts/deploy.sh'), 'utf8')), 'deploy.sh syncs the built copies by size and time, never --size-only');
+  (DEPLOY ? check : (_ok, what) => skip(what))(/precompress "\$SITE" data/.test(deployText()) && !/--size-only/.test(deployText()), 'deploy.sh syncs the built copies by size and time, never --size-only');
 }
 // A same-size content change is still uploaded (#576). The block above never changes a file.
 // Flipping 174.bin and leaving its time at "now" would pass even with the equal-length exception
@@ -158,42 +159,45 @@ rmSync(join(src, 'js/shader.glsl'));
 check(decode(await compress(Buffer.from('abc'), 'gz'), 'gzip').toString() === 'abc' && decode(Buffer.from('abc'), '-').toString() === 'abc', 'decode() reads gzip and passes an unencoded body through');
 
 // --- 1b. deploy.sh's plan, dry, against a fake aws ----------------------------------------------
-const bin = join(tmp, 'bin');
-mkdirSync(bin);
-const log = join(tmp, 'aws.log');
-writeFileSync(join(bin, 'aws'), `#!/bin/sh\necho "$*" >> "${log}"\nexit 0\n`);
-chmodSync(join(bin, 'aws'), 0o755);
-const env = { ...process.env, PATH: `${bin}:${process.env.PATH}` };
-const plan = (...flags) => {
-  writeFileSync(log, '');
-  const r = spawnSync('bash', [join(ROOT, 'scripts/deploy.sh'), '--bucket', 'example-bucket', '--assets-only', '--dry-run', ...flags], { env, encoding: 'utf8' });
-  check(r.status === 0, `deploy.sh --assets-only --dry-run ${flags.join(' ')} runs (${(r.stderr || '').slice(-300)})`);
-  return readFileSync(log, 'utf8').split('\n').filter((l) => l.startsWith('s3 sync'));
-};
-const syncs = plan();
-const to = (prefix) => syncs.filter((l) => l.includes(` s3://example-bucket/${prefix} `));
-const data = to('data');
-check(data.length === 2, `two syncs to data/: the pictures as they are, the catalogues compressed (${data.length})`);
-const plain = data.find((l) => !l.includes('--content-encoding'));
-const packed = data.find((l) => l.includes('--content-encoding br'));
-check(plain && DATA_EXT.every((e) => plain.includes(`--exclude *.${e}`)) && plain.includes('--exclude v1/*'), 'the plain data sync leaves out every compressed type, and data/v1');
-check(packed && packed.includes('--exclude * ') && DATA_EXT.every((e) => packed.includes(`--include *.${e}`)) && / --exclude v1\/\*$/.test(packed.trim()),
-  'the compressed data sync takes exactly the rule\'s types, and `--exclude "v1/*"` is its LAST filter (a later filter wins)');
-check(data.every((l) => !l.includes('--delete') || l.includes('--exclude v1/*')), 'no data sync with --delete can reach the harvester\'s data/v1');
-const filterTypes = (plain.match(/--exclude \*\.(\w+)/g) || []).map((m) => m.split('.')[1]).sort();
-check(JSON.stringify(filterTypes) === JSON.stringify([...DATA_EXT].sort()), `deploy.sh's data filters are DATA_EXT (${filterTypes})`);
-check(to('models').length === 1 && to('models')[0].includes('--content-encoding br') && to('models')[0].includes('model/gltf-binary'), 'the models are stored as Brotli, with their own type');
-for (const p of ['_gz/data', '_gz/models']) check(to(p).length >= 1 && to(p).every((l) => l.includes('--content-encoding gzip')), `${p} holds the gzip copies`);
-for (const p of ['textures', 'images', 'og', 'audio', 'fonts']) check(to(p).length >= 1 && to(p).every((l) => !l.includes('--content-encoding')), `${p}/ is uploaded as it is`);
-const off = plan('--no-precompress');
-check(off.length > 5 && off.every((l) => !l.includes('--content-encoding') && !l.includes('/_gz/')) && off.filter((l) => l.includes(' s3://example-bucket/data ')).length === 1,
-  '--no-precompress is the deploy of before: no encoding, no _gz/, one data sync');
-// The app block is read, not run (tests/test_seo.py runs it): each code sync carries the encoding.
-const deploy = readFileSync(join(ROOT, 'scripts/deploy.sh'), 'utf8');
-check(/precompress "\$APP" css,js,vendor --strict\n\s+APP="\$BUILT\/br"/.test(deploy), 'the app block compresses whichever tree it uploads, strictly');
-check(deploy.indexOf('precompress "$APP" css,js,vendor') > deploy.indexOf('OVERLAY=(--overlay "$BUILT/min")'), 'the worker is stamped from the UNcompressed files: the overlay is set before the tree is swapped');
-check(/"\/_gz\/\*"/.test(deploy), 'the gzip copies are invalidated with the app');
-check(JSON.stringify(APP_EXT) === JSON.stringify(['js', 'css', 'wasm']), 'APP_EXT is what the three code syncs upload');
+if (!DEPLOY) skip("1b: the deploy script's plan, dry, against a fake aws");
+else {
+  const bin = join(tmp, 'bin');
+  mkdirSync(bin);
+  const log = join(tmp, 'aws.log');
+  writeFileSync(join(bin, 'aws'), `#!/bin/sh\necho "$*" >> "${log}"\nexit 0\n`);
+  chmodSync(join(bin, 'aws'), 0o755);
+  const env = { ...process.env, PATH: `${bin}:${process.env.PATH}` };
+  const plan = (...flags) => {
+    writeFileSync(log, '');
+    const r = spawnSync('bash', [DEPLOY, '--bucket', 'example-bucket', '--assets-only', '--dry-run', ...flags], { env, encoding: 'utf8' });
+    check(r.status === 0, `deploy.sh --assets-only --dry-run ${flags.join(' ')} runs (${(r.stderr || '').slice(-300)})`);
+    return readFileSync(log, 'utf8').split('\n').filter((l) => l.startsWith('s3 sync'));
+  };
+  const syncs = plan();
+  const to = (prefix) => syncs.filter((l) => l.includes(` s3://example-bucket/${prefix} `));
+  const data = to('data');
+  check(data.length === 2, `two syncs to data/: the pictures as they are, the catalogues compressed (${data.length})`);
+  const plain = data.find((l) => !l.includes('--content-encoding'));
+  const packed = data.find((l) => l.includes('--content-encoding br'));
+  check(plain && DATA_EXT.every((e) => plain.includes(`--exclude *.${e}`)) && plain.includes('--exclude v1/*'), 'the plain data sync leaves out every compressed type, and data/v1');
+  check(packed && packed.includes('--exclude * ') && DATA_EXT.every((e) => packed.includes(`--include *.${e}`)) && / --exclude v1\/\*$/.test(packed.trim()),
+    'the compressed data sync takes exactly the rule\'s types, and `--exclude "v1/*"` is its LAST filter (a later filter wins)');
+  check(data.every((l) => !l.includes('--delete') || l.includes('--exclude v1/*')), 'no data sync with --delete can reach the harvester\'s data/v1');
+  const filterTypes = (plain.match(/--exclude \*\.(\w+)/g) || []).map((m) => m.split('.')[1]).sort();
+  check(JSON.stringify(filterTypes) === JSON.stringify([...DATA_EXT].sort()), `deploy.sh's data filters are DATA_EXT (${filterTypes})`);
+  check(to('models').length === 1 && to('models')[0].includes('--content-encoding br') && to('models')[0].includes('model/gltf-binary'), 'the models are stored as Brotli, with their own type');
+  for (const p of ['_gz/data', '_gz/models']) check(to(p).length >= 1 && to(p).every((l) => l.includes('--content-encoding gzip')), `${p} holds the gzip copies`);
+  for (const p of ['textures', 'images', 'og', 'audio', 'fonts']) check(to(p).length >= 1 && to(p).every((l) => !l.includes('--content-encoding')), `${p}/ is uploaded as it is`);
+  const off = plan('--no-precompress');
+  check(off.length > 5 && off.every((l) => !l.includes('--content-encoding') && !l.includes('/_gz/')) && off.filter((l) => l.includes(' s3://example-bucket/data ')).length === 1,
+    '--no-precompress is the deploy of before: no encoding, no _gz/, one data sync');
+  // The app block is read, not run (tests/test_seo.py runs it): each code sync carries the encoding.
+  const deploy = deployText();
+  check(/precompress "\$APP" css,js,vendor --strict\n\s+APP="\$BUILT\/br"/.test(deploy), 'the app block compresses whichever tree it uploads, strictly');
+  check(deploy.indexOf('precompress "$APP" css,js,vendor') > deploy.indexOf('OVERLAY=(--overlay "$BUILT/min")'), 'the worker is stamped from the UNcompressed files: the overlay is set before the tree is swapped');
+  check(/"\/_gz\/\*"/.test(deploy), 'the gzip copies are invalidated with the app');
+  check(JSON.stringify(APP_EXT) === JSON.stringify(['js', 'css', 'wasm']), 'APP_EXT is what the three code syncs upload');
+}
 
 // --- 4. verify-deploy.sh against a server that answers as the edge will --------------------------
 const files = ['js/main.js', 'data/stars.bin', 'index.html', 'css/ui.css'];

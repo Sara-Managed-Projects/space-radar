@@ -15,6 +15,7 @@ import { dirname, join } from 'node:path';
 import { readFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { DEPLOY, deployText, skip } from './helpers/deploy_script.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const JS = join(ROOT, 'site/js');
@@ -122,8 +123,8 @@ check(objectPageUrl({ id: 'mars' }, index, 'http://127.0.0.1:8416/site/') === 'h
     rmSync(out, { recursive: true, force: true });
   }
 }
-const deploy = readFileSync(join(ROOT, 'scripts/deploy.sh'), 'utf8');
-check(/"\$BUILT\/object-pages\.json:application\/json; charset=utf-8"/.test(deploy) && /"\/object-pages\.json"/.test(deploy), 'deploy.sh uploads object-pages.json as JSON and invalidates it');
+const deploy = deployText();
+(DEPLOY ? check : (_ok, what) => skip(what))(/"\$BUILT\/object-pages\.json:application\/json; charset=utf-8"/.test(deploy) && /"\/object-pages\.json"/.test(deploy), 'deploy.sh uploads object-pages.json as JSON and invalidates it');
 
 // ------------------------------------------------------------------------------ the networks
 const parts = { ...ISS };

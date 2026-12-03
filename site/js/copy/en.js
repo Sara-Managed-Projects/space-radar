@@ -766,6 +766,9 @@ export const COPY = {
     // The journal (ui/rail.js): the word is the same in every language we ship.
     blog: 'Blog',
     blogHref: 'https://blog.spaceradar.ai/',
+    // The wiki (wiki.spaceradar.ai): how every feature works; a rail link and a row of More on a phone (ui/rail.js).
+    wiki: 'Help and wiki',
+    wikiHref: 'https://wiki.spaceradar.ai/',
     models: 'Models',
     modelsHref: 'https://models.spaceradar.ai/',
     video: 'Video',

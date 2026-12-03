@@ -9,6 +9,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { DEPLOY, deployText, skip } from './helpers/deploy_script.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
@@ -54,20 +55,21 @@ if (touch && existsSync(join(SITE, touch))) {
 }
 
 // The deploy and the release carry them.
-const deploy = readFileSync(join(ROOT, 'scripts/deploy.sh'), 'utf8');
-check(/stamp_sw\.py" --site "\$SITE" [^\n]*--out "\$BUILT\/sw\.js"/.test(deploy), 'deploy.sh must stamp a COPY of sw.js (never the tree)');
+const deploy = deployText();
+const dcheck = DEPLOY ? check : (_ok, what) => skip(what);
+dcheck(/stamp_sw\.py" --site "\$SITE" [^\n]*--out "\$BUILT\/sw\.js"/.test(deploy), 'deploy.sh must stamp a COPY of sw.js (never the tree)');
 // ...with the hashes of the files it uploads: js/ and css/ go up without their comments (internal #405).
-check(/OVERLAY=\(--overlay "\$BUILT\/min"\)/.test(deploy) && /stamp_sw\.py" --site "\$SITE" \$\{OVERLAY\[@\]\+"\$\{OVERLAY\[@\]\}"\} --out/.test(deploy), 'deploy.sh must stamp the worker with the hashes of the stripped js/ and css/ it uploads');
-check(/"\$BUILT\/sw\.js:text\/javascript; charset=utf-8"/.test(deploy), 'deploy.sh must upload the stamped sw.js as JavaScript');
-check(/"\$SITE\/manifest\.webmanifest:application\/manifest\+json; charset=utf-8"/.test(deploy), 'deploy.sh must upload the manifest with its own type');
+dcheck(/OVERLAY=\(--overlay "\$BUILT\/min"\)/.test(deploy) && /stamp_sw\.py" --site "\$SITE" \$\{OVERLAY\[@\]\+"\$\{OVERLAY\[@\]\}"\} --out/.test(deploy), 'deploy.sh must stamp the worker with the hashes of the stripped js/ and css/ it uploads');
+dcheck(/"\$BUILT\/sw\.js:text\/javascript; charset=utf-8"/.test(deploy), 'deploy.sh must upload the stamped sw.js as JavaScript');
+dcheck(/"\$SITE\/manifest\.webmanifest:application\/manifest\+json; charset=utf-8"/.test(deploy), 'deploy.sh must upload the manifest with its own type');
 // index.html is the build's copy since the pages in other languages (scripts/seo_i18n.py gives it its hreflang).
 const rootLoop = deploy.slice(deploy.indexOf('for f in "$BUILT/index.html'));
-check(/--cache-control "\$REVALIDATE" --content-type "\$type"/.test(rootLoop.slice(0, rootLoop.indexOf('\n  done')))
+dcheck(/--cache-control "\$REVALIDATE" --content-type "\$type"/.test(rootLoop.slice(0, rootLoop.indexOf('\n  done')))
   && /REVALIDATE="public, max-age=0, must-revalidate, s-maxage=\d+"/.test(deploy) && /\|\| REVALIDATE="no-cache"/.test(deploy),
-  'the root files, sw.js among them, are uploaded so that a browser revalidates them on every load (max-age=0, must-revalidate; tests/test_edge_cache.mjs): a worker a browser cannot re-read cannot be replaced');
-check(rootLoop.indexOf('sw.js') > rootLoop.indexOf('index.html') && deploy.indexOf('"$SITE/js"') < deploy.indexOf('stamp_sw.py'),
+  'the root files, sw.js among them, are uploaded so that a browser revalidates them on every load (max-age=0, must-revalidate; infra/site/tests in the internal repo): a worker a browser cannot re-read cannot be replaced');
+dcheck(rootLoop.indexOf('sw.js') > rootLoop.indexOf('index.html') && deploy.indexOf('"$SITE/js"') < deploy.indexOf('stamp_sw.py'),
   'sw.js is uploaded after the files it names');
-check(/"\/sw\.js"/.test(deploy) && /"\/manifest\.webmanifest"/.test(deploy), 'deploy.sh must invalidate /sw.js and /manifest.webmanifest');
+dcheck(/"\/sw\.js"/.test(deploy) && /"\/manifest\.webmanifest"/.test(deploy), 'deploy.sh must invalidate /sw.js and /manifest.webmanifest');
 // /favicon.ico (live check 2026-11-25): a page with no icon link of its own (the Lab's simulators) made the browser ask for
 // it and log a 404. An ICO holding the 192 px app icon, uploaded with the root files as image/x-icon and invalidated.
 {
@@ -75,7 +77,7 @@ check(/"\/sw\.js"/.test(deploy) && /"\/manifest\.webmanifest"/.test(deploy), 'de
   const png = ico.subarray(ico.readUInt32LE(18));
   check(ico.readUInt16LE(0) === 0 && ico.readUInt16LE(2) === 1 && ico.readUInt16LE(4) === 1 && ico.readUInt32LE(14) === png.length
     && png.subarray(1, 4).toString() === 'PNG', 'site/favicon.ico is an icon file holding one PNG');
-  check(/"\$SITE\/favicon\.ico:image\/x-icon"/.test(rootLoop) && /"\/favicon\.ico"/.test(deploy), 'deploy.sh uploads /favicon.ico as image/x-icon and invalidates it');
+  dcheck(/"\$SITE\/favicon\.ico:image\/x-icon"/.test(rootLoop) && /"\/favicon\.ico"/.test(deploy), 'deploy.sh uploads /favicon.ico as image/x-icon and invalidates it');
 }
 const release = readFileSync(join(ROOT, '.github/workflows/release.yml'), 'utf8');
 // The zip is built by scripts/build_release.py since public #471 (tests/test_release_zip.py unpacks

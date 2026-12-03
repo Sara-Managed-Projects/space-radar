@@ -53,6 +53,7 @@
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { DEPLOY, deployText, skip } from './helpers/deploy_script.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { BUDGETS } = await import(join(ROOT, 'site/js/data/budgets.js'));
@@ -353,8 +354,8 @@ if (BASE || FROM) {
   check(/test_first_visit_bytes\.mjs --base=http:\/\/127\.0\.0\.1:8177 --info --out=\.ci-screens\/first-visit-source\.json/.test(screens), 'and the source is booted for information');
   check(verdict(t, { ...BUDGETS, first_visit_bytes: 1000000 }, { info: true }).length === 0, 'with --info the total is not held to the budget');
   check(verdict(tally([...visit, { url: `${O}/audio/bed-earth.opus`, bytes: 1 }], O), BUDGETS, { info: true }).some((p) => /\/audio\//.test(p)), 'and a sound at boot still fails');
-  const deploy = readFileSync(join(ROOT, 'scripts/deploy.sh'), 'utf8');
-  check(/minify_site\.py" --site "\$SITE" --out "\$BUILT\/min" --node node/.test(deploy) && /"\$APP\/js"\s+"s3:\/\/\$BUCKET\/js"/.test(deploy) && /"\$APP\/css" "s3:\/\/\$BUCKET\/css"/.test(deploy),
+  const deploy = deployText();
+  (DEPLOY ? check : (_ok, what) => skip(what))(/minify_site\.py" --site "\$SITE" --out "\$BUILT\/min" --node node/.test(deploy) && /"\$APP\/js"\s+"s3:\/\/\$BUCKET\/js"/.test(deploy) && /"\$APP\/css" "s3:\/\/\$BUCKET\/css"/.test(deploy),
     'scripts/deploy.sh uploads the stripped js/ and css/: the tree this test gates is the tree that is served');
   check(BUDGETS.audio_at_boot_bytes === 0 && BUDGETS.og_at_boot_bytes === 0, 'nothing under /audio/ or /og/ at boot, by budget');
   // The light embed's own rules (internal #396).
