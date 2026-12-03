@@ -44,7 +44,18 @@ export function swipeText(v, first, second) {
 export function reveal(wrap) {
   try {
     if (typeof wrap.scrollIntoView !== 'function' || typeof document.elementFromPoint !== 'function') return;
+    // First: what is sticky before it in its scroller (the view's title and tabs, a card's head) is its scroll margin.
+    let above = 0;
+    for (let a = wrap.parentElement; a && a !== document.body; a = a.parentElement) {
+      for (const c of a.children) {
+        if (c === wrap || c.contains(wrap)) break;
+        const cs = getComputedStyle(c);
+        if (cs.position === 'sticky') above = Math.max(above, (parseFloat(cs.top) || 0) + c.getBoundingClientRect().height);
+      }
+    }
+    wrap.style.scrollMarginTop = `${Math.ceil(above) + 8}px`;
     wrap.scrollIntoView({ block: 'start', inline: 'nearest' });
+    // Then anything else still over its top edge, measured.
     // The scroller is the nearest ancestor that really scrolls (a phone's sheet nests boxes that only say they could).
     let sc = wrap.parentElement;
     while (sc && sc !== document.body && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight + 1 && sc.scrollTop > 0)) sc = sc.parentElement;
