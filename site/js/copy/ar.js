@@ -8253,3 +8253,31 @@ COPY.searchWait = {
   "loading": "«{q}» ليس في ما وصل بعد. المزيد في الطريق.",
   "unread": "«{q}» ليس في ما حُمِّل. تعذّرت قراءة بعض الطبقات."
 };
+
+// research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
+// The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
+COPY.ops.events.compare = {
+  "open": "قارن بين تاريخين",
+  "title": "هذا المكان في يومين",
+  "close": "أغلق مقارنة التاريخين",
+  "lead": "صورة ناسا اليومية بالقمر الصناعي لـ{name}، بعرض {km} كم تقريبًا.",
+  "first": "اليوم الأول",
+  "second": "اليوم الثاني",
+  "range": "أي يوم من {min} إلى {max}.",
+  "swipe": "اسحب بين اليومين",
+  "only": "{date} فقط",
+  "split": "{date} على {n}% من الصورة",
+  "side": "{side}: {date}، {credit}",
+  "left": "يسار الخط",
+  "right": "يمين الخط",
+  "credit": "NASA GIBS، جهاز VIIRS على NOAA-20، ألوان حقيقية",
+  "defaults": "يُفتح على اليوم السابق لأول بلاغ من ناسا وعلى أحدث يوم كامل.",
+  "early": "أول بلاغ من ناسا أقدم من هذه الصور، لذا فاليوم الأول هو أول يوم فيها.",
+  "mark": "الحلقة هي آخر مكان أُبلغ عنه للحدث.",
+  "honest": "صور حقيقية من مرور واحد في اليوم: السحب حقيقية وقد تخفي الأرض؛ والشرائط السوداء فجوات بين مرّتين.",
+  "loading": "نطلب الصورتين من ناسا…",
+  "blank": "ليس لدى ناسا صورة لهذا المكان في {date}.",
+  "failed": "لم تُجب NASA GIBS عن {date}. جرّب يومًا آخر."
+};
+COPY.eventCompareCard = {"open": "قارن بين تاريخين", "openTitle": "هذا المكان في صور ناسا اليومية في يومين"};
+// research train (ops), Compare dates: end

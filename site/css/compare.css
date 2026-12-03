@@ -1,6 +1,7 @@
-/* compare.css -- the rules of what arrives with a card's Compare row, the passport's second page and a deep-sky card's
-   photograph slider (internal i#885, i#909, i#911, i#776; release 1.3.0, stage W2-d). Fetched by ui/compare.js,
-   ui/passportkinds.js and ui/photocompare.js through ui/latercss.js, never at boot: a first visit does not carry it. */
+/* compare.css -- the rules of what arrives with a card's Compare row, the passport's second page, a deep-sky card's
+   photograph slider and the Earth events pane's "Compare dates" (internal i#885, i#909, i#911, i#776; release 1.3.0, stage
+   W2-d; forge #563). Fetched by ui/compare.js, ui/passportkinds.js, ui/photocompare.js and ui/eventcompare.js through
+   ui/latercss.js, never at boot: a first visit does not carry it. */
 
 
 /* Compare: a world card's disclosure row opens this in place (docs/ui-guide.md §3.10 item 7). Its choices are the
@@ -280,6 +281,145 @@
   font: 400 var(--sr-fs-sm)/16px var(--sr-font);
   color: var(--sr-text-dim);
 }
+
+
+/* "Compare dates" in the Earth events pane (ui/eventcompare.js, forge #563): one event's place on two days, the slider above
+   between them. The picture is square and never under 320 px tall; the first day is laid over the second from the left
+   edge, clipped by the script to the slider's thumb, so the first day is left of the line as the fields read. Nothing here has a transition: the picture follows the slider and nothing else. */
+.sr-evcmp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0 var(--sp-4);
+  padding: var(--sp-3);
+  background: var(--sr-wash);
+  border-radius: var(--sr-radius);
+}
+
+.sr-evcmp__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.sr-evcmp__title {
+  margin: 0;
+  font: 600 var(--sr-fs-body)/20px var(--sr-font);
+  color: var(--sr-text);
+}
+
+.sr-evcmp__lead,
+.sr-evcmp__cap {
+  margin: 0;
+  font: 400 var(--sr-fs-sm)/18px var(--sr-font);
+  color: var(--sr-text);
+}
+
+.sr-evcmp__note {
+  margin: 0;
+  font: 400 var(--sr-fs-sm)/16px var(--sr-font);
+  color: var(--sr-text-dim);
+}
+
+.sr-evcmp__note:empty { display: none; }
+
+.sr-evcmp__days {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-2);
+}
+
+.sr-evcmp__day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.sr-evcmp__day .ui-field { min-width: 0; }
+.sr-evcmp__day .ui-field__in { min-width: 0; width: 100%; white-space: nowrap; }
+
+.sr-evcmp__pic {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 320px;
+  overflow: hidden;
+  background: var(--sr-space);
+  border-radius: var(--sr-radius-sm);
+}
+
+.sr-evcmp__side {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sr-evcmp__side--first { background: var(--sr-space); }
+
+.sr-evcmp__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sr-evcmp__img[hidden] { display: none; }
+
+.sr-evcmp__said {
+  position: relative;
+  max-width: 70%;
+  margin: 0;
+  font: 400 var(--sr-fs-sm)/16px var(--sr-font);
+  color: var(--sr-text-dim);
+  text-align: center;
+}
+
+.sr-evcmp__side--first .sr-evcmp__said { margin-right: auto; margin-left: var(--sp-3); }
+.sr-evcmp__side--second .sr-evcmp__said { margin-left: auto; margin-right: var(--sp-3); }
+
+/* The line where the two days meet, and the ring on the event's last reported place (selection is blue). */
+.sr-evcmp__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--sr-text);
+  pointer-events: none;
+}
+
+.sr-evcmp__ring {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid var(--sr-atmosphere);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sr-evcmp__tag {
+  position: absolute;
+  top: var(--sp-2);
+  padding: 0 var(--sp-2);
+  font: 600 var(--sr-fs-sm)/20px var(--sr-font);
+  color: var(--sr-text);
+  background: var(--sr-panel-solid);
+  border-radius: var(--sr-radius-sm);
+  pointer-events: none;
+}
+
+.sr-evcmp__tag:empty { display: none; }
+.sr-evcmp__tag--left { left: var(--sp-2); }
+.sr-evcmp__tag--right { right: var(--sp-2); }
+
+.sr-evcmp .sr-photocmp__swipe { margin-top: var(--sp-1); }
 
 
 /* Reduced motion: nothing here moves; the one colour change is a 120 ms fade (docs/ui-guide.md section 2.5). */

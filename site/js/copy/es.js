@@ -8124,3 +8124,31 @@ COPY.searchWait = {
   "loading": "«{q}» no está en lo que ha llegado. Viene más.",
   "unread": "«{q}» no está en lo cargado. Algunas capas no se pudieron leer."
 };
+
+// research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
+// The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
+COPY.ops.events.compare = {
+  "open": "Comparar fechas",
+  "title": "Este lugar en dos días",
+  "close": "Cerrar la comparación de fechas",
+  "lead": "La foto diaria por satélite de la NASA de {name}, de unos {km} km de lado.",
+  "first": "Primer día",
+  "second": "Segundo día",
+  "range": "Cualquier día del {min} al {max}.",
+  "swipe": "Desliza entre los dos días",
+  "only": "Solo {date}",
+  "split": "{date} sobre el {n}% de la imagen",
+  "side": "{side}: {date}, {credit}",
+  "left": "A la izquierda de la línea",
+  "right": "A la derecha de la línea",
+  "credit": "NASA GIBS, VIIRS en NOAA-20, color real",
+  "defaults": "Se abre en el día anterior al primer aviso de la NASA y en el último día completo.",
+  "early": "El primer aviso de la NASA es anterior a estas fotos, así que el primer día es el primero que hay.",
+  "mark": "El anillo marca el último lugar comunicado del suceso.",
+  "honest": "Fotos reales de un paso al día: las nubes son reales y pueden tapar el suelo; las franjas negras son huecos entre pasos.",
+  "loading": "Pidiendo las dos fotos a la NASA…",
+  "blank": "La NASA no tiene foto de este lugar el {date}.",
+  "failed": "NASA GIBS no respondió para el {date}. Prueba otro día."
+};
+COPY.eventCompareCard = {"open": "Comparar fechas", "openTitle": "Este lugar en las fotos diarias de la NASA en dos días"};
+// research train (ops), Compare dates: end

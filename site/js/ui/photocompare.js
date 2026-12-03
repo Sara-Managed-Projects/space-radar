@@ -23,6 +23,7 @@ import { COPY, t, fmt } from '../copy/en.js';
 import '../copy/en.later.js';
 import { heroShipped } from '../scene/deep/heroes.js';
 import { loadCss } from './latercss.js';
+import { swipe } from './swipe.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -54,38 +55,23 @@ export function mountPhotoCompare(box, record, ctx) {
       const wrap = el('section', 'sr-panel sr-density sr-exposure sr-photocmp');
       wrap.dataset.record = id;
       wrap.appendChild(el('h2', 'sr-panel__title', P.title));
-      const track = el('div', 'sr-photocmp__track');
-      const fill = el('span', 'sr-photocmp__fill');
-      const field = document.createElement('input');
-      field.className = 'ui-range sr-photocmp__field';
-      field.setAttribute('type', 'range');
-      field.setAttribute('min', '0');
-      field.setAttribute('max', '100');
-      field.setAttribute('step', '1');
-      field.setAttribute('aria-label', P.title);
-      track.append(fill, field);
-      wrap.appendChild(track);
-      const ends = el('div', 'sr-photocmp__ends');
-      ends.append(el('span', '', P.reconstruction), el('span', '', P.photograph));
-      wrap.appendChild(ends);
+      // The slider is ui/swipe.js, the map's one compare slider (the Earth events pane's "Compare dates" is the same control).
+      const cmp = swipe({ label: P.title, ends: [P.reconstruction, P.photograph], valueText });
+      const field = cmp.field;
+      wrap.appendChild(cmp.el);
       const note = el('p', 'sr-density__note', P.note);
       wrap.appendChild(note);
       const said = el('p', 'sr-density__note');
       said.setAttribute('role', 'status');
       wrap.appendChild(said);
-      const paint = (v) => {
-        field.value = String(v);
-        fill.style.width = `${v}%`;
-        field.setAttribute('aria-valuetext', valueText(v));
-      };
+      const paint = (v) => cmp.set(v);
       // Where it stands: the slider's own value if it has been set, else the share the picture is drawn at now.
       const set = typeof neb.compareK === 'function' ? neb.compareK(id) : null;
       const natural = typeof neb.drawn === 'function' ? neb.drawn(id) : 0;
       paint(Math.round(100 * (typeof set === 'number' ? set : natural || 0)));
       let flew = false;
       field.addEventListener('input', () => {
-        const v = Math.max(0, Math.min(100, Number(field.value) || 0));
-        paint(v);
+        const v = cmp.value(); // ui/swipe.js has clamped and painted it
         // Off the line it was taken along, the first press flies there: round the object to the Sun's side, at the
         // distance it is at, which is where its photograph was taken from. Without a rig, the card's own arrival.
         if (v > 0 && !flew && typeof neb.lineShare === 'function' && offTheLine(neb.lineShare(id))) {

@@ -232,7 +232,12 @@ export const STARS_NOTABLE = [
     "hip": 80763,
     "name": "Antares",
     "why": "A red supergiant so big that, put in the Sun's place, it would reach into the asteroid belt. Its name means rival to Ares, for its Mars-red colour.",
-    "source": "https://en.wikipedia.org/wiki/Antares (read 2026-09-22)"
+    "source": "https://en.wikipedia.org/wiki/Antares (read 2026-09-22)",
+    "radius_suns": 682,
+    "radius_err_suns": 116,
+    "teff_k": 3660,
+    "teff_err_k": 120,
+    "physical_source": "https://arxiv.org/abs/1304.4800 (read 2026-12-02)"
   },
   {
     "hip": 37826,
