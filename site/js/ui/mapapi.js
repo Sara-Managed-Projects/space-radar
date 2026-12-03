@@ -2,10 +2,11 @@
 //
 // Contract: installMapApi(ctx, win?) -> api   sets window.srMap (once), then `document` event `sr:map {version}`
 //           createMapApi(ctx, win?) -> api    the same object without installing it (tests)
-// Pure, for tests/test_mapapi.mjs: VERSION, cleanPose(p), clockOf(clock), poseToRig(pose, unitKm), binsFrom(deg),
+// Pure, for tests/test_mapapi.mjs: VERSION, EASES, cleanPose(p), cleanOrbit(o), clockOf(clock), poseToRig(pose, unitKm), binsFrom(deg),
 //   sampleBins(fn, n), crossKm(a, b), boxAround(lat, lon, spanKm), cleanDrift(o), driftWords(o), offlineRoute(url, base),
 //   cleanVoice(res, tripId), SW_CACHES
 //
+// Added 2026-12-02 (v1 adds): a pose's `stage`, camera.fly's `travelMs` and `ease`, camera.orbit and camera.stopOrbit.
 // Added 2026-11-26 (v1 adds, nothing renamed): picture(), drift, layers, trips, offline, voice, record.start's `corner` and
 // `sharp`, and the tool places 'drift' and 'device'. All generic: the platform's Pro and Ultra extras are built on them.
 //
@@ -66,7 +67,27 @@ export function cleanPose(p) {
   if (p.azimuthDeg !== undefined) { if (!fin(p.azimuthDeg)) return null; out.azimuthDeg = ((p.azimuthDeg % 360) + 360) % 360; }
   if (p.polarDeg !== undefined) { if (!fin(p.polarDeg)) return null; out.polarDeg = Math.min(179.9, Math.max(0.1, p.polarDeg)); }
   if (p.distanceKm !== undefined) { if (!fin(p.distanceKm) || !(p.distanceKm > 0)) return null; out.distanceKm = p.distanceKm; }
+  // The stage the pose was taken on (camera.get's `stage`): a kilometre is only the same view on the same stage, because a
+  // planet seen from another world's stage is drawn enlarged on a compressed shell (scene/worlds.js PLANET_VIEW).
+  if (p.stage !== undefined && p.stage !== null) {
+    if (typeof p.stage !== 'string' || !ID_RE.test(p.stage)) return null;
+    out.stage = p.stage;
+  }
   return out;
+}
+
+/** The rig's named curves a caller may ask a flight for (scene/camera.js EASES). */
+export const EASES = ['ui', 'inout', 'cruise', 'linear'];
+
+/** A turn round the target as asked for: {deg, degPerSec}, or null. `degPerS` 0.5 to 60, `dir` 1 (east) or -1, `deg` at most 50 turns (default: until stopped). Pure. */
+export function cleanOrbit(o) {
+  if (!o || typeof o !== 'object') return null;
+  const speed = fin(o.degPerS) ? Math.abs(o.degPerS) : 6;
+  if (!(speed >= 0.5 && speed <= 60)) return null;
+  const dir = o.dir === -1 || o.dir === 'ccw' ? -1 : 1;
+  const deg = fin(o.deg) ? o.deg : 360 * 50;
+  if (!(Math.abs(deg) > 0) || Math.abs(deg) > 360 * 50) return null;
+  return { deg: deg * dir, degPerSec: speed };
 }
 
 /** The rig's own units for a checked pose: radians and scene units. Pure. */
@@ -257,24 +278,51 @@ export function createMapApi(ctx, win = typeof window !== 'undefined' ? window :
       raf(look);
     });
   }
-  async function cameraFly(poseIn, { ms = 1500 } = {}) {
+  const stageNow = () => (ctx.stage ? ctx.stage.worldId : null);
+  /** Put the map on `id` if it is another stage and a known one; true when it moved. */
+  const toStage = (id) => !!(id && id !== stageNow() && typeof ctx.setStage === 'function' && safe(() => ctx.setStage(id), false));
+  /**
+   * Fly to a pose. Options: `ms` the last leg (the angles and distance round the target), `travelMs` the flight to a new
+   * target (the map's own when not given), `ease` one of EASES. A pose with `stage` is flown on that stage: the target
+   * is met where the map is first, then the map changes stage there (a cut, as the card's "Make centre" is), so the
+   * distance means what it meant to whoever took the pose.
+   */
+  async function cameraFly(poseIn, { ms = 1500, travelMs, ease } = {}) {
     const pose = cleanPose(poseIn);
     const r = rig();
     if (!pose || !r || typeof r.flyTo !== 'function' || groundUp() || skyUp()) return false;
     const sel = typeof ctx.selected === 'function' ? ctx.selected() : null;
-    if (pose.target && (!sel || sel.id !== pose.target)) {
-      const rec = ctx.recordById(pose.target);
+    const how = { from: 'plugin', undo: false };
+    if (fin(travelMs)) how.flyMs = Math.max(0, Math.min(60000, travelMs));
+    let rec = null;
+    if (pose.target) {
+      rec = sel && sel.id === pose.target ? sel : ctx.recordById(pose.target);
       if (!rec) return false;
-      safe(() => ctx.select(rec, { from: 'plugin', undo: false }));
+    }
+    if (rec && rec !== sel) {
+      safe(() => ctx.select(rec, how));
       await landed();
+    }
+    if (pose.stage && toStage(pose.stage)) {
+      // The new stage is centred on its own world. Another target is found again there; the world itself already is.
+      if (rec && rec.id !== pose.stage) { safe(() => ctx.select(rec, { ...how, flyMs: 0 })); await landed(); }
     }
     const rigPose = poseToRig(pose, ctx.stage.unitKm);
     if (!Object.keys(rigPose).length) return true;
     const time = fin(ms) ? Math.max(0, Math.min(60000, ms)) : 1500;
+    const curve = EASES.includes(ease) ? { ease } : {};
     return new Promise((resolve) => {
-      try { r.flyTo({ ...rigPose, ms: time, onArrive: (why) => resolve(why === 'done' || why === 'skipped'), onCancel: () => resolve(false) }); } catch { resolve(false); }
+      try { r.flyTo({ ...rigPose, ...curve, ms: time, onArrive: (why) => resolve(why === 'done' || why === 'skipped'), onCancel: () => resolve(false) }); } catch { resolve(false); }
     });
   }
+  /** A slow turn round the target (scene/camera.js orbit): {degPerS, dir: 1 | -1, deg?}. False under reduced motion. */
+  function cameraOrbit(o) {
+    const run = cleanOrbit(o);
+    const r = rig();
+    if (!run || !r || typeof r.orbit !== 'function' || groundUp() || skyUp()) return false;
+    return safe(() => r.orbit(run), false);
+  }
+  function cameraStill() { const r = rig(); if (r && typeof r.stopOrbit === 'function') safe(() => r.stopOrbit('cancelled')); }
 
   /**
    * The point of the Earth under a screen point (the middle of the view by default), {latDeg, lonDeg}, or null when the
@@ -749,7 +797,7 @@ export function createMapApi(ctx, win = typeof window !== 'undefined' ? window :
     version: VERSION,
     lang: (doc && doc.documentElement.getAttribute('lang')) || 'en',
     view, on,
-    camera: { get: cameraGet, fly: cameraFly, set: (p) => cameraFly(p, { ms: 0 }), earthPoint, earthView },
+    camera: { get: cameraGet, fly: cameraFly, set: (p) => cameraFly(p, { ms: 0 }), orbit: cameraOrbit, stopOrbit: cameraStill, earthPoint, earthView },
     clock: { get: () => safe(() => clockOf(ctx.clock)), set: clockSet, onChange: (fn) => on('clock', fn) },
     record, picture, terrain, horizon, place, gibs, drift, layers, trips, offline, voice,
     ui: { panel, tool, toast },

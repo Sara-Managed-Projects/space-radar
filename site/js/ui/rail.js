@@ -63,6 +63,9 @@ const HIDE_PATH = [
 // Lucide `circle-question-mark` (Feather's `help-circle`, MIT): the mark every app starts its help with. The circle as one path.
 const TOUR_PATH = ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z', 'M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3', 'M12 17h.01'];
 
+// Lucide `book-open` (ISC): the wiki, how every feature works (the tour already has the question mark).
+const WIKI_PATH = ['M12 7v14', 'M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'];
+
 // Lucide `newspaper` (ISC): the mark for the journal.
 // Lucide `mail` (ISC), the rectangle as a path: the envelope of the email updates.
 const MAIL_PATH = ['M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z', 'm22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'];
@@ -214,6 +217,17 @@ export function createRail(ctx, host) {
   const toggleTour = () => { closeShow(false); if (ctx && typeof ctx.wantOnboarding === 'function') ctx.wantOnboarding('rail'); };
   tourBtn.addEventListener('click', toggleTour);
 
+  // --- The wiki: how every feature works, step by step (wiki.spaceradar.ai); a plain link, beside the tour ---
+  const wikiLink = document.createElement('a');
+  wikiLink.className = 'sr-rail__btn sr-rail__btn--wiki';
+  wikiLink.href = COPY.rail.wikiHref;
+  wikiLink.target = '_blank';
+  wikiLink.rel = 'noopener';
+  wikiLink.setAttribute('aria-label', COPY.rail.wiki);
+  wikiLink.title = COPY.rail.wiki;
+  wikiLink.appendChild(icon(WIKI_PATH));
+  root.appendChild(wikiLink);
+
   // --- The journal: a plain link, it leaves the map ------------------------------------------------
   const blogLink = document.createElement('a');
   blogLink.className = 'sr-rail__btn sr-rail__btn--blog';
@@ -323,6 +337,7 @@ export function createRail(ctx, host) {
   menuRow('button', icon(SHARE_PATH), COPY.rail.menuShare, () => share.open({ opener: moreBtn }));
   menuRow('button', icon(HIDE_PATH), COPY.rail.menuHide, () => { if (ctx && ctx.cleanView) ctx.cleanView.set(true); });
   menuRow('button', icon(TOUR_PATH), COPY.rail.menuTour, toggleTour);
+  { const row = menuRow('a', icon(WIKI_PATH), COPY.rail.wiki, () => {}); row.href = COPY.rail.wikiHref; row.target = '_blank'; row.rel = 'noopener'; }
   menuRow('button', icon(MAIL_PATH), COPY.rail.subscribe, () => subscribe().then((s) => s && s.open(moreBtn)));
   menuRow('button', icon(LANG_PATH), COPY.rail.language, () => language().then((s) => s && s.open(moreBtn)));
   for (const [glyph, words, href] of [[BLOG_PATH, COPY.rail.blog, COPY.rail.blogHref], [GAMEPAD_PATH, COPY.games.label, COPY.games.href],
