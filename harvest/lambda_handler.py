@@ -6,6 +6,9 @@
       env HARVEST_DISTRIBUTION  optional: a CloudFront distribution to invalidate HARVEST_INVALIDATE on
       env HARVEST_INVALIDATE    the one path invalidated after the index is written, default `/<prefix>/index.json`
       event.only                optional: run one source id
+      event.force               optional: a list of source ids fetched NOW whatever their due time, stamped with the real
+                                clock at the fetch (run.check_force: an unknown id fails the invocation, nothing fetched;
+                                with `only`, force can name only that row). {"force": ["nasa-exoplanet-archive"]}
       event.now                 optional: ISO time to pretend it is
 
 What one invocation does (infra: the internal repo's infra/harvester/harvester-stack.yaml, hourly):
@@ -138,7 +141,7 @@ def handler(event, context):
     store = S3Store(boto3.client("s3"), bucket, prefix)
     previous = snap.read_index(store)
     sources = registry.load()
-    doc = run(store, sources, now=now, only=event.get("only"), runner="lambda",
+    doc = run(store, sources, now=now, only=event.get("only"), force=event.get("force"), runner="lambda",
               slack_s=SLACK_S, force_due=publish.force_due(previous, now or snap.utcnow(), SLACK_S),
               finish=lambda *a: publish.finish_and_queue(*a, deadline=deadline), deadline=deadline)
 

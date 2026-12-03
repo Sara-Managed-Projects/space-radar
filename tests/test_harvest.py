@@ -38,7 +38,7 @@ sys.path.insert(0, str(ROOT))
 
 from harvest import fetch, parsers, registry  # noqa: E402
 from harvest import snapshot as snap  # noqa: E402
-from harvest.run import expand_url, run  # noqa: E402
+from harvest.run import ForceError, check_force, expand_url, run  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures" / "harvest"
 NOW = snap.parse_iso("2026-09-08T00:00:00Z")
@@ -623,6 +623,178 @@ def lightning_answer(url):
 # 0078 r14-data: end
 
 
+# forge #564: begin
+exo = parsers.load("nasa_exoplanet_archive")
+EXO_DATES = (FIXTURES / "nasa_exoplanet_archive_dates.csv").read_text(encoding="utf-8")
+
+
+class ExoplanetReleaseDates(unittest.TestCase):
+    """The day the Archive released each planet's discovery numbers, asked of `ps` and joined onto `pscomppars`."""
+
+    def planets(self):
+        return fixture("nasa_exoplanet_archive")[1]
+
+    def test_the_dates_are_read_from_the_captured_answer(self):
+        d = exo.release_dates(EXO_DATES)
+        self.assertEqual(len(d), 12)
+        self.assertEqual(d["Kepler-1753 b"], "2021-12-05")
+        self.assertEqual(d["HD 2039 b"], "2014-08-21")
+
+    def test_a_date_that_is_not_a_day_is_left_out_never_guessed(self):
+        body = 'pl_name,disc_releasedate\n"A b","2026-11-05"\n"B b",""\n"C b","2026-13-40"\n"D b","soon"\n'
+        self.assertEqual(exo.release_dates(body), {"A b": "2026-11-05"})
+
+    def test_an_answer_that_is_not_the_dates_is_refused(self):
+        for bad in (self.planets(), "<?xml version='1.0'?><VOTABLE/>", 42):
+            with self.assertRaises(ValueError):
+                exo.release_dates(bad)
+
+    def test_the_join_adds_one_last_column_and_keeps_every_planet(self):
+        dates = exo.release_dates(EXO_DATES)
+        dates.pop("K2-85 b")  # a planet with no set from its discovery paper
+        text, dated = exo.join_dates(self.planets(), dates)
+        self.assertEqual(dated, 11)
+        self.assertEqual(exo.count(text), exo.count(self.planets()))
+        import csv as _csv
+        import io as _io
+        rows = list(_csv.reader(_io.StringIO(text)))
+        self.assertEqual(rows[0][-1], "disc_releasedate")
+        by = {r[0]: r for r in rows[1:]}
+        self.assertEqual(by["HD 2039 b"][-1], "2014-08-21")
+        self.assertEqual(by["K2-85 b"][-1], "", "no date where the Archive has none")
+        self.assertEqual(by["HD 2039 b"][9], "Radial Velocity", "a quoted field survives the re-write")
+        self.assertNotIn('"', text, "minimal quoting: nothing in the fixture needs a quote")
+        with self.assertRaises(ValueError):
+            exo.join_dates(text, dates)
+
+    def test_the_second_question_goes_to_the_same_service(self):
+        row = next(s for s in registry.load() if s.id == "nasa-exoplanet-archive")
+        url = exo.dates_url(row.url)
+        self.assertTrue(url.startswith("https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query="))
+        self.assertIn("from%20ps%20", url)
+        self.assertIn("format=csv", url)
+        self.assertNotIn("releasedate", row.url, "pscomppars has no release date: the row's own query is unchanged")
+
+    def run_once(self, dates_answer, prev=None):
+        row = next(s for s in registry.load() if s.id == "nasa-exoplanet-archive")
+        planets = self.planets()
+
+        def answer(url, h, e, s):
+            if url == exo.dates_url(row.url):
+                return dates_answer(url)
+            return response(url, text=planets, content_type="text/csv; charset=UTF-8", etag='"p1"')
+
+        f = Fetcher(answer)
+        with tempfile.TemporaryDirectory() as tmp:
+            store = snap.DirStore(tmp)
+            doc = run(store, [row], now=NOW, fetcher=f, env={}, sleep=lambda s: None, log=lambda s: None)
+            saved = snap.read_snapshot(store, row.id)
+        return doc["snapshots"][row.id], saved, f
+
+    def test_a_run_saves_the_planets_with_their_dates(self):
+        e, saved, f = self.run_once(lambda url: response(url, text=EXO_DATES, content_type="text/csv"))
+        self.assertEqual(e["status"], "ok")
+        self.assertEqual(e["items"], 12)
+        self.assertFalse(e.get("last_error"))
+        self.assertEqual(len(f.calls), 2)
+        self.assertEqual(saved["content_type"], "text/csv; charset=UTF-8", "the planets' own content type, not JSON")
+        self.assertIsInstance(saved["body"], str)
+        self.assertIn("disc_releasedate", saved["body"].splitlines()[0])
+        self.assertIn("2021-12-05", saved["body"])
+
+    def test_without_dates_the_planets_are_saved_as_sent_and_the_row_says_why(self):
+        for broken in (
+            lambda url: response(url, status=504, text="error code: 504", content_type="text/plain"),
+            lambda url: response(url, text="<?xml version='1.0'?><VOTABLE/>", content_type="text/xml"),
+            lambda url: response(url, text='pl_name,disc_releasedate\n"HD 2039 b","2014-08-21"\n', content_type="text/csv"),
+        ):
+            with self.subTest():
+                e, saved, _ = self.run_once(broken)
+                self.assertEqual(e["status"], "ok")
+                self.assertEqual(e["items"], 12)
+                self.assertIn("release dates not read", e["last_error"])
+                self.assertEqual(saved["body"], self.planets(), "verbatim, with no date column at all")
+
+    def test_a_refused_planets_answer_asks_no_second_question(self):
+        row = next(s for s in registry.load() if s.id == "nasa-exoplanet-archive")
+        f = Fetcher(lambda url, h, e, s: response(url, text="<?xml version='1.0'?><VOTABLE/>", content_type="text/xml"))
+        with tempfile.TemporaryDirectory() as tmp:
+            doc = run(snap.DirStore(tmp), [row], now=NOW, fetcher=f, env={}, sleep=lambda s: None, log=lambda s: None)
+        self.assertEqual(doc["snapshots"][row.id]["status"], "error")
+        self.assertEqual(len(f.calls), 1)
+
+
+class Force(unittest.TestCase):
+    """{"force": [ids]} on the Lambda (run(force=...)): fetched now, stamped with the real clock; unknown ids refused."""
+
+    def two_rows(self):
+        return [source(id="row-a", outputs=("a.json",)), source(id="row-b", outputs=("b.json",))]
+
+    def seeded(self, tmp, rows):
+        """A store whose copies of both rows were fetched at NOW and are good for 3 h: neither is due at NOW + 1 h."""
+        store = snap.DirStore(tmp)
+        run(store, rows, now=NOW, fetcher=Fetcher(lambda url, h, e, s: response(url, text=GP3)), env={},
+            sleep=lambda s: None, log=lambda s: None)
+        return store
+
+    def test_a_forced_row_is_fetched_though_not_due_and_stamped_with_the_real_now(self):
+        rows = self.two_rows()
+        with tempfile.TemporaryDirectory() as tmp:
+            store = self.seeded(tmp, rows)
+            f = Fetcher(lambda url, h, e, s: response(url, text=GP3))
+            later = NOW + timedelta(hours=1)
+            before = snap.utcnow().replace(microsecond=0)
+            doc = run(store, rows, now=later, force=["row-a"], fetcher=f, env={}, sleep=lambda s: None, log=lambda s: None)
+            after = snap.utcnow()
+            a, b = doc["snapshots"]["row-a"], doc["snapshots"]["row-b"]
+            self.assertEqual(a["status"], "ok")
+            stamped = snap.parse_iso(a["fetched_at"])
+            self.assertTrue(before <= stamped <= after, f"{a['fetched_at']} is the wall clock at the fetch, not the run's {snap.iso(later)}")
+            self.assertEqual(snap.parse_iso(a["valid_until"]) - stamped, timedelta(hours=3))
+            self.assertEqual(snap.read_snapshot(store, "row-a")["fetched_at"], a["fetched_at"], "the saved copy carries the same true stamp")
+            self.assertEqual(b["status"], "not-due", "a row not forced keeps its cadence")
+            self.assertEqual(b["fetched_at"], snap.iso(NOW))
+            self.assertEqual(len(f.calls), 1)
+
+    def test_an_unknown_id_is_refused_before_anything_is_fetched(self):
+        rows = self.two_rows()
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Fetcher(lambda url, h, e, s: response(url, text=GP3))
+            with self.assertRaises(ForceError) as cm:
+                run(snap.DirStore(tmp), rows, now=NOW, force=["row-a", "no-such-row"], fetcher=f, env={},
+                    sleep=lambda s: None, log=lambda s: None)
+            self.assertIn("no-such-row", str(cm.exception))
+            self.assertEqual(f.calls, [])
+            self.assertFalse((Path(tmp) / "index.json").exists())
+        for bad in ({"a": 1}, [""], [3]):
+            with self.subTest(bad=bad), self.assertRaises(ForceError):
+                check_force(bad, rows)
+
+    def test_with_only_force_applies_to_that_row(self):
+        rows = self.two_rows()
+        with tempfile.TemporaryDirectory() as tmp:
+            store = self.seeded(tmp, rows)
+            f = Fetcher(lambda url, h, e, s: response(url, text=GP3))
+            doc = run(store, rows, now=NOW + timedelta(hours=1), only="row-b", force=["row-b"], fetcher=f, env={},
+                      sleep=lambda s: None, log=lambda s: None)
+            self.assertEqual(doc["snapshots"]["row-b"]["status"], "ok")
+            self.assertEqual(doc["snapshots"]["row-a"]["fetched_at"], snap.iso(NOW))
+            self.assertEqual(len(f.calls), 1)
+            with self.assertRaises(ForceError):
+                run(store, rows, now=NOW, only="row-b", force=["row-a"], fetcher=f, env={}, sleep=lambda s: None, log=lambda s: None)
+
+    def test_the_lambda_passes_the_events_force_and_the_cli_has_it(self):
+        handler = (ROOT / "harvest" / "lambda_handler.py").read_text(encoding="utf-8")
+        self.assertIn('force=event.get("force")', handler)
+        with tempfile.TemporaryDirectory() as tmp:
+            cli = subprocess.run([sys.executable, "-m", "harvest", "--dest", tmp, "--force", "nope", "--dry-run"],
+                                 cwd=ROOT, capture_output=True, text=True, timeout=60)
+            self.assertEqual(cli.returncode, 2)
+            self.assertIn("no such source 'nope'", cli.stderr)
+            self.assertIn("nasa-exoplanet-archive", cli.stderr)
+# forge #564: end
+
+
 class WholeRun(unittest.TestCase):
     def test_a_dest_run_through_the_real_mirror_yields_a_valid_index(self):
         sources = registry.load()
@@ -640,6 +812,8 @@ class WholeRun(unittest.TestCase):
             if url.startswith("https://eonet.gsfc.nasa.gov/api/v3/categories/"):  # 2 Dec 2026: one request per category
                 body, text, ct = fixture("eonet")
                 return response(url, text=text, content_type=ct)
+            if url == exo.dates_url(url):  # forge #564: the planets, then their release dates (the `ps` table)
+                return response(url, text=EXO_DATES, content_type="text/csv")
             base = url.split("?")[0]
             src = by_url.get(url) or next((v for k, v in by_url.items() if k.split("?")[0] == base), None)
             if src is None:
