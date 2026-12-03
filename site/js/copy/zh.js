@@ -8240,3 +8240,30 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+
+// research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
+// The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
+COPY.ops.events.compare = {
+  "open": "比较日期",
+  "title": "这个地方的两天",
+  "close": "关闭日期比较",
+  "lead": "NASA 每日卫星照片中的{name}，约 {km} 公里见方。",
+  "first": "第一天",
+  "second": "第二天",
+  "range": "可选 {min} 至 {max} 之间的任意一天。",
+  "swipe": "在两天之间滑动",
+  "only": "只有 {date}",
+  "split": "{date} 占画面的 {n}%",
+  "side": "{side}：{date}，{credit}",
+  "left": "分界线左侧",
+  "right": "分界线右侧",
+  "credit": "NASA GIBS，NOAA-20 上的 VIIRS，真彩色",
+  "defaults": "默认打开 NASA 首次报告前一天和最新的完整一天。",
+  "early": "NASA 的首次报告早于这些照片，所以第一天是照片的第一天。",
+  "mark": "圆环是这次事件最后报告的位置。",
+  "honest": "真实照片，每天过境一次：云是真的，可能遮住地面；黑色条带是两次过境之间的空缺。",
+  "loading": "正在向 NASA 请求两张照片…",
+  "blank": "NASA 没有这个地方 {date} 的照片。",
+  "failed": "NASA GIBS 没有返回 {date} 的照片。换一天试试。"
+};
+// research train (ops), Compare dates: end

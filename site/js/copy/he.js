@@ -8247,3 +8247,30 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+
+// research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
+// The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
+COPY.ops.events.compare = {
+  "open": "השוואת תאריכים",
+  "title": "המקום הזה בשני ימים",
+  "close": "סגירת השוואת התאריכים",
+  "lead": "תצלום הלוויין היומי של נאס״א של {name}, כ-{km} ק״מ לרוחב.",
+  "first": "היום הראשון",
+  "second": "היום השני",
+  "range": "כל יום מ-{min} עד {max}.",
+  "swipe": "החלקה בין שני הימים",
+  "only": "רק {date}",
+  "split": "{date} על {n}% מהתמונה",
+  "side": "{side}: {date}, {credit}",
+  "left": "משמאל לקו",
+  "right": "מימין לקו",
+  "credit": "NASA GIBS, ‏VIIRS על NOAA-20, צבע אמיתי",
+  "defaults": "נפתח על היום שלפני הדיווח הראשון של נאס״א ועל היום השלם האחרון.",
+  "early": "הדיווח הראשון של נאס״א ישן מהתצלומים האלה, ולכן היום הראשון הוא היום הראשון שלהם.",
+  "mark": "הטבעת היא המקום האחרון שדווח לאירוע.",
+  "honest": "תצלומים אמיתיים, מעבר אחד ביום: העננים אמיתיים ויכולים להסתיר את הקרקע; פסים שחורים הם רווחים בין מעברים.",
+  "loading": "מבקשים מנאס״א את שני התצלומים…",
+  "blank": "אין לנאס״א תצלום של המקום הזה ב-{date}.",
+  "failed": "NASA GIBS לא ענה עבור {date}. כדאי לנסות יום אחר."
+};
+// research train (ops), Compare dates: end
