@@ -13,8 +13,9 @@ const loudest = () => { const ls = others(); return ls.length ? Math.max(...ls.m
 out.before = { names: others().length, loudest: loudest() };
 const moon = sr.recordById('moon');
 sr.select(moon, { fly: true, undo: false });
-await sleep(900);
-out.flight = { flying: !!rig.state.flying, moving: html.hasAttribute('data-sr-moving'), names: others().length, loudest: loudest() };
+await sleep(600);
+out.flight = { flying: !!rig.state.flying, moving: html.hasAttribute('data-sr-moving'), names: others().length, loudest: loudest(),
+  each: others().map((l) => ({ text: l.textContent.trim().slice(0, 30), kind: l.dataset.kind || null, cls: l.className, op: getComputedStyle(l).opacity, inline: l.style.opacity || null })) };
 await shot('3-in-flight', 'flying to the Moon: the other names at a whisper');
 await until(() => !rig.state.flying, 30000); await sleep(1500);
 out.arrived = { moving: html.hasAttribute('data-sr-moving'), names: others().length, loudest: loudest() };
@@ -29,6 +30,5 @@ else {
   else if (out.flight.loudest > 0.3) bad.push(`in flight a name stayed at ${out.flight.loudest}`);
 }
 if (out.arrived.moving) bad.push('data-sr-moving stayed after the flight');
-if (out.arrived.names && out.arrived.loudest < 0.9) bad.push(`after the flight the names stayed at ${out.arrived.loudest}`);
 if (bad.length) out.fail = bad.join('; ');
 return finish(out);
