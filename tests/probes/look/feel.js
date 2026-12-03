@@ -13,7 +13,11 @@ const loudest = () => { const ls = others(); return ls.length ? Math.max(...ls.m
 out.before = { names: others().length, loudest: loudest() };
 const moon = sr.recordById('moon');
 sr.select(moon, { fly: true, undo: false });
-await sleep(600);
+// a software renderer draws a frame in about a third of a second: wait for the mark, then for the fade itself
+out.marked = await until(() => html.hasAttribute('data-sr-moving'), 8000, 50);
+const slow = getComputedStyle(html).getPropertyValue('--sr-slow').trim();
+out.fadeMs = slow.endsWith('ms') ? parseFloat(slow) : slow.endsWith('s') ? parseFloat(slow) * 1000 : 400;
+await sleep(out.fadeMs + 400);
 out.flight = { flying: !!rig.state.flying, moving: html.hasAttribute('data-sr-moving'), names: others().length, loudest: loudest(),
   each: others().map((l) => ({ text: l.textContent.trim().slice(0, 30), kind: l.dataset.kind || null, cls: l.className, op: getComputedStyle(l).opacity, inline: l.style.opacity || null })) };
 await shot('3-in-flight', 'flying to the Moon: the other names at a whisper');
