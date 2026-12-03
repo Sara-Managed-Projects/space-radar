@@ -8325,6 +8325,19 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "Ainda não carregado: destaque {name} para pesquisar os seus satélites.",
+  "light": "Destacar {name}",
+  "lightTitle": "Destaca {name} no globo e pesquisa de novo",
+  "lighting": "A carregar {name}…",
+  "deferred": "“{q}” não está no que foi carregado até agora.",
+  "loadRest": "Carregar o resto",
+  "loadRestTitle": "Carrega as camadas que esperam ser ligadas e pesquisa de novo",
+  "loadingRest": "A carregar o resto…",
+  "loading": "“{q}” não está no que já chegou. Vem mais a caminho.",
+  "unread": "“{q}” não está no que carregou. Algumas camadas não puderam ser lidas."
+};
 
 // research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
 // The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
