@@ -45,8 +45,10 @@ export function reveal(wrap) {
   try {
     if (typeof wrap.scrollIntoView !== 'function' || typeof document.elementFromPoint !== 'function') return;
     wrap.scrollIntoView({ block: 'start', inline: 'nearest' });
+    // The scroller is the nearest ancestor that really scrolls (a phone's sheet nests boxes that only say they could).
     let sc = wrap.parentElement;
-    while (sc && sc !== document.body && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+    while (sc && sc !== document.body && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight + 1 && sc.scrollTop > 0)) sc = sc.parentElement;
+    if (sc === document.body) sc = document.scrollingElement || null;
     for (let i = 0; i < 3 && sc; i++) {
       const r = wrap.getBoundingClientRect();
       let cover = 0;
