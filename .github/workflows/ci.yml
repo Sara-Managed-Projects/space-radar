@@ -473,6 +473,13 @@ jobs:
       # from the real snapshots of 2026-09-08, so the frame and the join are checked, not assumed.
       - name: Snapshots become records, and a missing one keeps its stand-in
         run: node tests/test_snapshot_parsers.mjs
+      # forge #14: the boot's long tasks. parseUtc tests by character code what two regexes tested (answer for
+      # answer), and the launches and pads layers share one parse of the LL2 body, each half handed out once.
+      - name: The boot's parsers answer as before, with one LL2 parse for two layers
+        run: node tests/test_boot_parse.mjs
+      # forge #14: a 4k map goes to the GPU a band of rows per idle moment, whole when handed over, with a fallback.
+      - name: The sharper maps are uploaded in bands, the same texture as the whole map
+        run: node tests/test_stripupload.mjs
       # The Horizons list and the deep-space records agree both ways, and the ten craft added on
       # 2026-09-22 sit on JPL's own positions at their element dates and drift as their cards say.
       - name: Every Horizons id has a craft, every craft is fetched, and each stand-in is where JPL says

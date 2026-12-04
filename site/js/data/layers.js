@@ -17,7 +17,7 @@
 // says out loud what it selects. Adding a layer is a row here plus, at most, one predicate.
 
 import { load } from './sources.js';
-import { parseCelestrakGP, parseLaunches, parseComets, parseHorizonsVectors, parseNeoApproaches, parseExoplanets, parseDso, parseGdacsCyclones, isGeostationary, skyToSunInertialKm } from './parsers.js';
+import { parseCelestrakGP, launchesPart, parseComets, parseHorizonsVectors, parseNeoApproaches, parseExoplanets, parseDso, parseGdacsCyclones, isGeostationary, skyToSunInertialKm } from './parsers.js';
 // data/sample.js (with data/sites.js and data/oddities.js, about 85 kB minified) holds the rows of seven layers the
 // light embed never loads (forge internal #737). It is fetched by those layers' prepare(), here in loadLayer, and
 // never by js/embedlite.js, which loads the worlds and the stations only (registry/budgets.yaml
@@ -1662,9 +1662,9 @@ function parseFor(layer, data) {
         klass: layer.forceKlass,
       });
     case 'launches':
-      return parseLaunches(data).launches;
+      return launchesPart(data, 'launches');
     case 'pads':
-      return parseLaunches(data).pads;
+      return launchesPart(data, 'pads');
     case 'comets':
       return parseComets(data);
     case 'horizons-vectors':
