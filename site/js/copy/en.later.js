@@ -183,6 +183,12 @@ Object.assign(COPY, {
     note: 'Our lamp, not the real light.',
   },
 
+  // The frame kept round a followed world (scene/frame.js, internal #668): pressed, the camera turns with the ground.
+  frame: {
+    label: 'Turn with it',
+    title: 'Pressed, the camera turns with this world, so the same ground stays in view. Not pressed, the camera holds still against the stars.',
+  },
+
   // A craft drawn from its own path file (propagate/ephemeris.js, ui/missions.js; internal #277).
   // {km} is the bound tests/test_ephemerides.mjs holds the file to against JPL's positions.
   ephemeris: {
