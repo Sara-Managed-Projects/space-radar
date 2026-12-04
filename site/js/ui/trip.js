@@ -268,6 +268,10 @@ const BACKDROP_IN_FRAME_BONUS = 0.2;
  */
 const GROUND_MIN_ELEVATION = 10 * DEG;
 const GROUND_POLARS = [Math.PI * 0.2, Math.PI * 0.27, Math.PI * 0.33, Math.PI * 0.42];
+// `look_down: true` on a ground stop (forge #13): only the two steepest, 36 and 49 degrees off the vertical. The night
+// lights are 10 km texels (Black Marble 4k); at the 76-degree graze the light search picks after dark, from 900 km, each
+// was a block 20 to 40 px across.
+const GROUND_POLARS_STEEP = GROUND_POLARS.slice(0, 2);
 const GROUND_ARC_SAMPLES = 5;
 // A subject is on the ground when it is this close to its world's surface: from 0.9 of the radius
 // (a site is at 1.0, and nothing flies below it) up to the key light's own clearance. The world's
@@ -1062,7 +1066,8 @@ export function createTrip(ctx) {
    *   is not placed exactly behind it and hidden by it.
    */
   function keyLightAngles(targetScene, d, worldCentre, radius, sunPos, wantDeg, driftRad, groundUp,
-    backdrop, subjectRad, arriveUp) {
+    backdrop, subjectRad, arriveUp, steep = false) {
+    const groundPolars = steep ? GROUND_POLARS_STEEP : GROUND_POLARS;
     if (!sunPos) return null;
     // A ground stop is chosen in the frame of the site's own vertical, which is the up the camera
     // will have when it arrives. Borrowed for the search and put back: the rig reads camera.up
@@ -1130,7 +1135,7 @@ export function createTrip(ctx) {
       const againstSun = !!backdrop && backdrop.isTheSun === true;
       const yielded = !!best && !againstSun && best.sunward < Math.cos(Math.max(BACKDROP_MAX_PHASE_DEG, (wantDeg ?? 125) + 25) * DEG);
       if (yielded) best = null;
-      if (!best) best = pick(gridCandidates(ground ? GROUND_POLARS : KEY_LIGHT_POLARS), yielded ? backdrop : null);
+      if (!best) best = pick(gridCandidates(ground ? groundPolars : KEY_LIGHT_POLARS), yielded ? backdrop : null);
       // Every candidate blocked is a real case -- low over the night side, with the planet on
       // every side of you. Fall back to the rig's own framingAngles, which is occlusion-free by
       // construction, and accept flat light. This is a CAMERA choice and never goes on the card.
@@ -1329,6 +1334,7 @@ export function createTrip(ctx) {
       isNum(subject.radiusKm) && d1 > 0 ? Math.asin(clamp(subject.radiusKm / stage.unitKm / d1, 0, 1)) : 0,
       // The up this flight lands with off the ground (upFor): the visitor's own.
       (run && run.savedUp) || null,
+      entry.stop.look_down === true,
     );
     // `over: [lat, lon]` on a stop about the Earth: the camera goes above that place, whatever the
     // light is doing there, because the stop is about what is on the ground under it.

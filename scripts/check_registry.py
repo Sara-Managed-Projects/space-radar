@@ -1069,6 +1069,14 @@ def check_stop_extras(tour: dict, stop: dict, n: int, where: str, kind: str, val
     sky = kind == "sky"
     check_sunrise(tour, stop, where, kind, value)
     check_true_size(tour, stop, where)
+    # Forge #13: `look_down: true` narrows the camera to the steep angles of a stop ON the ground (ui/trip.js
+    # GROUND_POLARS_STEEP); anywhere else there are no such angles and the key would silently do nothing.
+    if "look_down" in stop:
+        if stop["look_down"] is not True:
+            fail(where, "`look_down:` is only ever written as `look_down: true`")
+        if kind not in ("observer", "site"):
+            fail(where, f"`look_down: true` on a `{kind}:` stop: it only narrows the angles of a stop on the ground "
+                        f"(the visitor's place or a site)")
     figures = stop.get("figures")
     if figures is not None:
         if not isinstance(figures, list) or not figures:

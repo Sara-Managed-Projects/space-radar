@@ -4149,8 +4149,9 @@ export const TOURS = [
 "target": {
 "observer": true
 },
-"distance_km": 900,
+"distance_km": 1800,
 "drift_deg": 16,
+"look_down": true,
 "time": "tonight",
 "chapter": "The light we make",
 "card": {
