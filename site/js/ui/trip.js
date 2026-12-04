@@ -866,6 +866,8 @@ export function createTrip(ctx) {
   async function plan(id) {
     const tour = tourById(id);
     if (!tour) return null;
+    // explore.js plans every trip in one loop at boot: each starts on a turn of its own (forge #798).
+    await nextTask();
     // A trip from the visitor's own ground with no place at all -- none set, and no time zone to
     // guess one from -- is greyed with THAT reason, first, rather than with the count its dropped
     // ground stops would leave (spec 0038 req 3).
