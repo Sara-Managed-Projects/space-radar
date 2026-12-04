@@ -7936,7 +7936,20 @@ COPY.exoExplorer = {
   "honesty": "Valeurs mesurées de la table composite de l’Archive ; la taille de l’orbite, la lumière, la température de la planète et la masse de l’étoile sont celles de l’Archive, qui en a calculé certaines à partir des autres. Les masses et tailles données seulement comme limites sont écartées.",
   "extraMissing": "Les colonnes supplémentaires n’ont pas pu être lues : taille de l’orbite, lumière, température de la planète et masse de l’étoile n’ont pas de valeur.",
   "source": "NASA Exoplanet Archive, table composite (DOI 10.26133/NEA13)",
-  "licence": "Public ; l’Archive demande à être citée"
+  "licence": "Public ; l’Archive demande à être citée",
+  "fresh": {
+    "chip": "Nouvelles ce mois-ci",
+    "lead": "Les planètes publiées par le NASA Exoplanet Archive du {from} au {to}, les plus récentes d’abord. Touches-en une pour y aller.",
+    "meaning": "Publiée : le jour où l’Archive a publié les valeurs de l’article de découverte de la planète. L’article lui-même est souvent paru des semaines ou des mois plus tôt.",
+    "tableLabel": "Planètes publiées par l’Archive ces 30 derniers jours",
+    "colPlanet": "Planète",
+    "colReleased": "Publiée",
+    "releasedTitle": "Le jour où le NASA Exoplanet Archive a publié les valeurs de l’article de découverte de {name}",
+    "empty": "Aucune nouvelle planète ces 30 derniers jours.",
+    "emptyRead": "Aucune nouvelle planète ces 30 derniers jours. Notre copie de l’Archive a été lue le {date}.",
+    "noDates": "Aucune date de publication à montrer : elles viennent avec notre copie hebdomadaire de l’Archive, et celle-ci n’en a pas.",
+    "source": "NASA Exoplanet Archive, table des systèmes planétaires (DOI 10.26133/NEA12)"
+  }
 };
 // research train (catalogues): exoplanets: end
 
