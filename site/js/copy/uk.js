@@ -7842,7 +7842,20 @@ COPY.exoExplorer = {
   "honesty": "Виміряні значення зі зведеної таблиці Архіву; розмір орбіти, світло, температура планети й маса зорі — власні значення Архіву, і частину з них він обчислив з інших стовпців. Маси й розміри, задані лише як межі, не показано.",
   "extraMissing": "Не вдалося прочитати додаткові стовпці: розмір орбіти, світло, температура планети й маса зорі не мають значень.",
   "source": "NASA Exoplanet Archive, зведена таблиця (DOI 10.26133/NEA13)",
-  "licence": "Загальнодоступно; Архів просить зазначати його"
+  "licence": "Загальнодоступно; Архів просить зазначати його",
+  "fresh": {
+    "chip": "Нові за місяць",
+    "lead": "Планети, які NASA Exoplanet Archive опублікував з {from} по {to}, спершу найновіші. Торкнися планети, щоб полетіти туди.",
+    "meaning": "Опубліковано: день, коли Архів оприлюднив дані зі статті про відкриття планети. Сама стаття часто виходила на тижні чи місяці раніше.",
+    "tableLabel": "Планети, опубліковані Архівом за останні 30 днів",
+    "colPlanet": "Планета",
+    "colReleased": "Опубліковано",
+    "releasedTitle": "День, коли NASA Exoplanet Archive оприлюднив дані зі статті про відкриття {name}",
+    "empty": "За останні 30 днів нових планет немає.",
+    "emptyRead": "За останні 30 днів нових планет немає. Нашу копію Архіву прочитано {date}.",
+    "noDates": "Дат публікації немає: вони приходять з нашою щотижневою збереженою копією Архіву, а в цій їх немає.",
+    "source": "NASA Exoplanet Archive, таблиця планетних систем (DOI 10.26133/NEA12)"
+  }
 };
 // research train (catalogues): exoplanets: end
 
@@ -8249,6 +8262,19 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "Ще не завантажено: підсвіти {name}, щоб шукати серед його супутників.",
+  "light": "Підсвітити {name}",
+  "lightTitle": "Підсвітити {name} на глобусі й шукати знову",
+  "lighting": "Завантажується {name}…",
+  "deferred": "«{q}» немає серед того, що вже завантажено.",
+  "loadRest": "Завантажити решту",
+  "loadRestTitle": "Завантажити шари, які чекають увімкнення, і шукати знову",
+  "loadingRest": "Завантажується решта…",
+  "loading": "«{q}» немає серед того, що вже надійшло. Ще завантажується.",
+  "unread": "«{q}» немає серед завантаженого. Деякі шари не вдалося прочитати."
+};
 
 // research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
 // The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).

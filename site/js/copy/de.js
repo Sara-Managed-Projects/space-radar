@@ -7929,7 +7929,20 @@ COPY.exoExplorer = {
   "honesty": "Gemessene Werte aus der zusammengeführten Tabelle des Archivs; Bahngröße, Licht, Planetentemperatur und Sternmasse sind die eigenen Werte des Archivs, manche davon hat es aus den anderen berechnet. Massen und Größen, die nur als Grenzen angegeben sind, bleiben weg.",
   "extraMissing": "Die zusätzlichen Spalten ließen sich nicht lesen: Bahngröße, Licht, Planetentemperatur und Sternmasse haben keine Werte.",
   "source": "NASA Exoplanet Archive, zusammengeführte Tabelle (DOI 10.26133/NEA13)",
-  "licence": "Öffentlich; das Archiv bittet um Nennung"
+  "licence": "Öffentlich; das Archiv bittet um Nennung",
+  "fresh": {
+    "chip": "Neu in diesem Monat",
+    "lead": "Planeten, die das NASA Exoplanet Archive vom {from} bis {to} veröffentlicht hat, die neuesten zuerst. Tippe auf einen, um hinzufliegen.",
+    "meaning": "Veröffentlicht: der Tag, an dem das Archiv die Werte aus dem Entdeckungsartikel des Planeten herausgab. Der Artikel selbst erschien oft Wochen oder Monate früher.",
+    "tableLabel": "Planeten, die das Archiv in den letzten 30 Tagen veröffentlicht hat",
+    "colPlanet": "Planet",
+    "colReleased": "Veröffentlicht",
+    "releasedTitle": "Der Tag, an dem das NASA Exoplanet Archive die Werte aus dem Entdeckungsartikel von {name} veröffentlicht hat",
+    "empty": "Keine neuen Planeten in den letzten 30 Tagen.",
+    "emptyRead": "Keine neuen Planeten in den letzten 30 Tagen. Unsere Kopie des Archivs wurde am {date} gelesen.",
+    "noDates": "Keine Veröffentlichungsdaten: Sie kommen mit unserer wöchentlich gespeicherten Kopie des Archivs, und diese hat keine.",
+    "source": "NASA Exoplanet Archive, Tabelle der Planetensysteme (DOI 10.26133/NEA12)"
+  }
 };
 // research train (catalogues): exoplanets: end
 
@@ -8336,6 +8349,19 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "Noch nicht geladen: Hebe {name} hervor, um seine Satelliten zu durchsuchen.",
+  "light": "{name} hervorheben",
+  "lightTitle": "{name} auf dem Globus hervorheben und neu suchen",
+  "lighting": "{name} wird geladen …",
+  "deferred": "„{q}“ ist nicht in dem, was bisher geladen ist.",
+  "loadRest": "Den Rest laden",
+  "loadRestTitle": "Die Ebenen laden, die aufs Einschalten warten, und neu suchen",
+  "loadingRest": "Der Rest wird geladen …",
+  "loading": "„{q}“ ist nicht in dem, was schon da ist. Mehr kommt noch.",
+  "unread": "„{q}“ ist nicht in dem, was geladen wurde. Einige Ebenen ließen sich nicht lesen."
+};
 
 // research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
 // The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
