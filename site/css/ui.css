@@ -4449,9 +4449,15 @@ html.sr-phone .sr-field { font-size: var(--sr-fs-input); }
 
 .sr-card.is-docked .sr-card__close {
   position: absolute;
-  top: var(--sp-2);
+  top: calc(var(--sp-1) / 2);
   right: var(--sp-2);
   margin: 0;
+}
+
+/* The bar keeps the close's place free, so a long crumb ends before it (the close is 44 px on touch). The 32 px close
+   sits 2 px under the 36 px bar's top: at 8 px it hung 4 px below the bar, over the card scrolling under it. */
+.sr-side__card > .sr-side__bar {
+  padding-inline-end: calc(var(--sp-2) + 44px);
 }
 
 .sr-card.is-docked .sr-card__name {
@@ -5780,6 +5786,22 @@ html.sr-phone .sr-card.is-docked .sr-card__header {
 html.sr-phone .sr-card.is-docked .sr-card__close {
   top: 0;
   right: var(--sp-2);
+}
+
+/* THE CARD'S CLOSE IS IN THE HANDLE'S ROW, across from "‹ Live operations" (2026-12-03). It is placed against the card
+   view, which on a phone starts under the handle: at `top: 0` it was pinned to the top of the scrolling slot while the
+   card scrolled under it, and it sat on the heart's corner once the action row came up. One handle's height up, as the
+   crumb is, it has a place of its own that nothing scrolls into, and it is there at every height of the sheet. The row
+   is 48 px; the close is 44, so 2 px over and under. Sideways there is no handle's row, and the crumb's row is in the
+   flow: there `top: 0` is already that row. */
+html.sr-phone:not(.sr-phone-land) #sr-side > .sr-side__card .sr-card.is-docked .sr-card__close {
+  top: calc(var(--sp-1) / 2 - var(--sr-sheet-handle));
+  z-index: 1;
+}
+
+/* With the close out of the card's head, the head's 44 px reserved for it goes back to the name. */
+html.sr-phone:not(.sr-phone-land) #sr-side > .sr-side__card .sr-card.is-docked .sr-card__header {
+  padding-right: 0;
 }
 
 html.sr-phone .sr-card.is-docked .sr-card__name,
@@ -7327,6 +7349,7 @@ html.sr-phone-land #sr-side > .sr-side__open {
 }
 
 html.sr-phone-land #sr-side > .sr-side__open .sr-side__unselect { display: inline-grid; }
+html.sr-phone-land #sr-side > .sr-side__card > .sr-side__bar { padding-inline-end: calc(var(--sp-2) + 44px); }
 
 html.sr-phone-land #sr-side :is(.sr-explore__body, .sr-side__cardslot, .sr-side__sourceshost, .sr-side__trip) {
   overflow-y: auto;

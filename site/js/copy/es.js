@@ -1865,6 +1865,10 @@ export const COPY = {
     title: "Iluminar el modelo de forma uniforme, para poder verlo en la sombra. No es la luz real.",
     note: "Nuestra lámpara, no la luz real."
   },
+  "frame": {
+    "label": "Girar con él",
+    "title": "Pulsado, la cámara gira con este mundo y el mismo suelo sigue a la vista. Sin pulsar, la cámara se queda quieta respecto a las estrellas."
+  },
   ephemeris: {
     drawn: "Dibujado a partir de JPL Horizons, interpolado: con un margen de unos {km} km respecto a la trayectoria del propio JPL.",
     note: "El mapa guarda su trayectoria de ese día, de JPL Horizons, con una precisión de unos {km} km.",
@@ -7704,7 +7708,20 @@ COPY.exoExplorer = {
   "honesty": "Valores medidos de la tabla combinada del Archivo; el tamaño de la órbita, la luz, la temperatura del planeta y la masa de la estrella son del propio Archivo, y algunos los calculó a partir de los demás. Las masas y tamaños dados solo como límites se dejan fuera.",
   "extraMissing": "No se pudieron leer las columnas extra: tamaño de la órbita, luz, temperatura del planeta y masa de la estrella no tienen valores.",
   "source": "NASA Exoplanet Archive, tabla combinada (DOI 10.26133/NEA13)",
-  "licence": "Público; el Archivo pide que se le reconozca"
+  "licence": "Público; el Archivo pide que se le reconozca",
+  "fresh": {
+    "chip": "Nuevos este mes",
+    "lead": "Planetas que el NASA Exoplanet Archive publicó del {from} al {to}, los más recientes primero. Toca uno para ir allí.",
+    "meaning": "Publicado: el día en que el Archivo publicó los datos del artículo de descubrimiento del planeta. El artículo suele haber salido semanas o meses antes.",
+    "tableLabel": "Planetas que el Archivo publicó en los últimos 30 días",
+    "colPlanet": "Planeta",
+    "colReleased": "Publicado",
+    "releasedTitle": "El día en que el NASA Exoplanet Archive publicó los datos del artículo de descubrimiento de {name}",
+    "empty": "No hay planetas nuevos en los últimos 30 días.",
+    "emptyRead": "No hay planetas nuevos en los últimos 30 días. Nuestra copia del Archivo se leyó el {date}.",
+    "noDates": "No hay fechas de publicación que mostrar: llegan con nuestra copia semanal del Archivo, y esta no las tiene.",
+    "source": "NASA Exoplanet Archive, tabla de sistemas planetarios (DOI 10.26133/NEA12)"
+  }
 };
 // research train (catalogues): exoplanets: end
 
@@ -8111,6 +8128,19 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "Aún no está cargado: ilumina {name} para buscar entre sus satélites.",
+  "light": "Iluminar {name}",
+  "lightTitle": "Ilumina {name} en el globo y vuelve a buscar",
+  "lighting": "Cargando {name}…",
+  "deferred": "«{q}» no está en lo cargado hasta ahora.",
+  "loadRest": "Cargar el resto",
+  "loadRestTitle": "Carga las capas que esperan a que las actives y vuelve a buscar",
+  "loadingRest": "Cargando el resto…",
+  "loading": "«{q}» no está en lo que ha llegado. Viene más.",
+  "unread": "«{q}» no está en lo cargado. Algunas capas no se pudieron leer."
+};
 
 // research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
 // The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).

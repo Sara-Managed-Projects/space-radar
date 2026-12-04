@@ -1862,6 +1862,27 @@ function applyFlood(on, ctx) {
   return set.then(() => { if (ctx && typeof ctx.requestRender === 'function') ctx.requestRender(); }).catch(() => { /* no lamp: the real light stays */ });
 }
 
+/**
+ * "Turn with it" on a world's card (internal #668, scene/frame.js): pressed, the camera keeps the same ground in view as
+ * the world turns; not pressed (the default), it holds still against the stars. One choice for every world, kept on
+ * this device. Not on the Sun, whose turning cannot be seen. Exported for the test.
+ */
+export function frameControl(record, ctx, label = COPY.frame.label) {
+  if (!record || klassOf(record) !== 'world' || record.id === 'sun' || !ctx || typeof ctx.setFrame !== 'function') return null;
+  const F = COPY.frame;
+  const b = el('button', 'ui-btn', label);
+  b.type = 'button';
+  b.title = F.title;
+  b.setAttribute('data-action', 'frame');
+  b.setAttribute('aria-pressed', ctx.frame && ctx.frame() === 'body' ? 'true' : 'false');
+  b.addEventListener('click', () => {
+    const next = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', next ? 'true' : 'false');
+    ctx.setFrame(next ? 'body' : 'inertial');
+  });
+  return b;
+}
+
 /** The switch and its note, or nothing. Exported for the test. */
 export function floodControls(record, ctx) {
   if (!offersFlood(record)) return [];
@@ -3222,6 +3243,8 @@ function render(record, ctx, opts = {}) {
   // row of equal tiles in the actions' own wash: the flood light (internal #272), a reminder for
   // its next dated event and the visitor's own "seen it" tick (public #395). The lamp's note sits
   // under the row for as long as the lamp is on.
+  const turn = frameControl(record, ctx, COPY.frame.label);
+  if (turn) lead.push(turn);
   const evBox = eventCompareTile(record, lead); // forge #563: before the lamp, as the moment's and Look inside's tiles are
   const [lamp, lampNote] = floodControls(record, ctx);
   if (lamp) lead.push(lamp);

@@ -2016,6 +2016,10 @@ export const COPY = {
     "title": "Éclairer le modèle uniformément, pour le voir dans l’ombre. Ce n’est pas la vraie lumière.",
     "note": "Notre lampe, pas la vraie lumière."
   },
+  "frame": {
+    "label": "Tourner avec",
+    "title": "Activé, la caméra tourne avec ce monde : le même sol reste en vue. Désactivé, elle reste fixe par rapport aux étoiles."
+  },
   "ephemeris": {
     "drawn": "Dessiné d’après JPL Horizons, interpolé : à environ {km} km de la trajectoire de JPL.",
     "note": "La carte garde sa trajectoire pour ce jour-là, d’après JPL Horizons, précise à environ {km} km.",
@@ -7932,7 +7936,20 @@ COPY.exoExplorer = {
   "honesty": "Valeurs mesurées de la table composite de l’Archive ; la taille de l’orbite, la lumière, la température de la planète et la masse de l’étoile sont celles de l’Archive, qui en a calculé certaines à partir des autres. Les masses et tailles données seulement comme limites sont écartées.",
   "extraMissing": "Les colonnes supplémentaires n’ont pas pu être lues : taille de l’orbite, lumière, température de la planète et masse de l’étoile n’ont pas de valeur.",
   "source": "NASA Exoplanet Archive, table composite (DOI 10.26133/NEA13)",
-  "licence": "Public ; l’Archive demande à être citée"
+  "licence": "Public ; l’Archive demande à être citée",
+  "fresh": {
+    "chip": "Nouvelles ce mois-ci",
+    "lead": "Les planètes publiées par le NASA Exoplanet Archive du {from} au {to}, les plus récentes d’abord. Touches-en une pour y aller.",
+    "meaning": "Publiée : le jour où l’Archive a publié les valeurs de l’article de découverte de la planète. L’article lui-même est souvent paru des semaines ou des mois plus tôt.",
+    "tableLabel": "Planètes publiées par l’Archive ces 30 derniers jours",
+    "colPlanet": "Planète",
+    "colReleased": "Publiée",
+    "releasedTitle": "Le jour où le NASA Exoplanet Archive a publié les valeurs de l’article de découverte de {name}",
+    "empty": "Aucune nouvelle planète ces 30 derniers jours.",
+    "emptyRead": "Aucune nouvelle planète ces 30 derniers jours. Notre copie de l’Archive a été lue le {date}.",
+    "noDates": "Aucune date de publication à montrer : elles viennent avec notre copie hebdomadaire de l’Archive, et celle-ci n’en a pas.",
+    "source": "NASA Exoplanet Archive, table des systèmes planétaires (DOI 10.26133/NEA12)"
+  }
 };
 // research train (catalogues): exoplanets: end
 
@@ -8339,6 +8356,19 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "Pas encore chargé : allume {name} pour chercher parmi ses satellites.",
+  "light": "Allumer {name}",
+  "lightTitle": "Allume {name} sur le globe, puis relance la recherche",
+  "lighting": "Chargement de {name}…",
+  "deferred": "« {q} » n’est pas dans ce qui est chargé pour l’instant.",
+  "loadRest": "Charger le reste",
+  "loadRestTitle": "Charge les couches qui attendent d’être activées, puis relance la recherche",
+  "loadingRest": "Chargement du reste…",
+  "loading": "« {q} » n’est pas dans ce qui est arrivé. La suite arrive.",
+  "unread": "« {q} » n’est pas dans ce qui a chargé. Certaines couches n’ont pas pu être lues."
+};
 
 // research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
 // The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).

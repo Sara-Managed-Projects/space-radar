@@ -1926,6 +1926,10 @@ export const COPY = {
     "title": "把模型均匀地照亮，这样在阴影里也能看清。这不是真实的光照。",
     "note": "这是我们的灯，不是真实的光照。"
   },
+  "frame": {
+    "label": "随它转动",
+    "title": "按下时，镜头随这个世界一起转动，同一片地面始终在视野中。未按下时，镜头相对恒星保持不动。"
+  },
   "ephemeris": {
     "drawn": "取自 JPL Horizons 并做了插值：与 JPL 自己的轨迹相差在大约 {km} 公里以内。",
     "note": "地图里有它那一天的轨迹，取自 JPL Horizons，误差大约 {km} 公里以内。",
@@ -7833,7 +7837,20 @@ COPY.exoExplorer = {
   "honesty": "数值取自档案馆的综合表；轨道大小、星光、行星温度和恒星质量是档案馆自己的数值，其中一些由其他列推算而来。只给出上下限的质量和大小不画出。",
   "extraMissing": "无法读取附加列：轨道大小、星光、行星温度和恒星质量没有数值。",
   "source": "NASA 系外行星档案馆，综合表（DOI 10.26133/NEA13）",
-  "licence": "公开；档案馆请求注明出处"
+  "licence": "公开；档案馆请求注明出处",
+  "fresh": {
+    "chip": "本月新增",
+    "lead": "NASA 系外行星档案馆在 {from} 至 {to} 期间发布的行星，最新的在前。点一颗就飞过去。",
+    "meaning": "发布：档案馆公布这颗行星发现论文中数据的日期。论文本身往往早几周甚至几个月就已发表。",
+    "tableLabel": "档案馆最近 30 天发布的行星",
+    "colPlanet": "行星",
+    "colReleased": "发布日期",
+    "releasedTitle": "NASA 系外行星档案馆公布 {name} 发现论文中数据的日期",
+    "empty": "最近 30 天没有新行星。",
+    "emptyRead": "最近 30 天没有新行星。我们的档案馆副本读取于 {date}。",
+    "noDates": "没有可显示的发布日期：日期随我们每周保存的档案馆副本而来，而这份副本没有。",
+    "source": "NASA 系外行星档案馆，行星系统表（DOI 10.26133/NEA12）"
+  }
 };
 // research train (catalogues): exoplanets: end
 
@@ -8240,6 +8257,19 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "还没有加载：点亮 {name} 后即可搜索它的卫星。",
+  "light": "点亮 {name}",
+  "lightTitle": "在地球上点亮 {name}，然后重新搜索",
+  "lighting": "正在加载 {name}…",
+  "deferred": "目前已加载的内容里没有“{q}”。",
+  "loadRest": "加载其余部分",
+  "loadRestTitle": "加载等待打开的图层，然后重新搜索",
+  "loadingRest": "正在加载其余部分…",
+  "loading": "已到达的内容里没有“{q}”。更多内容正在加载。",
+  "unread": "已加载的内容里没有“{q}”。有些图层无法读取。"
+};
 
 // research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
 // The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
