@@ -1933,6 +1933,10 @@ export const COPY = {
     "title": "להאיר את המודל באופן אחיד, כדי שאפשר יהיה לראות אותו בצל. לא האור האמיתי.",
     "note": "המנורה שלנו, לא האור האמיתי."
   },
+  "frame": {
+    "label": "להסתובב איתו",
+    "title": "כשהמתג לחוץ, המצלמה מסתובבת עם העולם הזה, כך שאותה קרקע נשארת בתמונה. כשאינו לחוץ, המצלמה נשארת במקומה ביחס לכוכבים."
+  },
   "ephemeris": {
     "drawn": "מצויר מ-JPL Horizons, באינטרפולציה: בטווח של כ-{km} ק״מ מהמסלול של JPL עצמו.",
     "note": "במפה יש את המסלול שלו לאותו יום, מ-JPL Horizons, בדיוק של כ-{km} ק״מ.",
@@ -7840,7 +7844,20 @@ COPY.exoExplorer = {
   "honesty": "ערכים מדודים מהטבלה המשולבת של הארכיון; גודל המסלול, האור, טמפרטורת כוכב הלכת ומסת הכוכב הם ערכי הארכיון עצמו, וחלקם הוא חישב מהעמודות האחרות. מסות וגדלים שניתנו רק כגבולות לא מוצגים.",
   "extraMissing": "לא הצלחנו לקרוא את העמודות הנוספות: לגודל המסלול, לאור, לטמפרטורת כוכב הלכת ולמסת הכוכב אין ערכים.",
   "source": "NASA Exoplanet Archive, הטבלה המשולבת (DOI 10.26133/NEA13)",
-  "licence": "ציבורי; הארכיון מבקש קרדיט"
+  "licence": "ציבורי; הארכיון מבקש קרדיט",
+  "fresh": {
+    "chip": "חדשים החודש",
+    "lead": "כוכבי לכת שה־NASA Exoplanet Archive פרסם מ־{from} עד {to}, החדשים ראשונים. געו באחד כדי לטוס אליו.",
+    "meaning": "פורסם: היום שבו הארכיון פרסם את הנתונים ממאמר הגילוי של כוכב הלכת. המאמר עצמו יצא לעיתים קרובות שבועות או חודשים קודם.",
+    "tableLabel": "כוכבי לכת שהארכיון פרסם ב־30 הימים האחרונים",
+    "colPlanet": "כוכב לכת",
+    "colReleased": "פורסם",
+    "releasedTitle": "היום שבו ה־NASA Exoplanet Archive פרסם את הנתונים ממאמר הגילוי של {name}",
+    "empty": "אין כוכבי לכת חדשים ב־30 הימים האחרונים.",
+    "emptyRead": "אין כוכבי לכת חדשים ב־30 הימים האחרונים. העותק שלנו של הארכיון נקרא ב־{date}.",
+    "noDates": "אין תאריכי פרסום להציג: הם מגיעים עם העותק השבועי השמור שלנו של הארכיון, ובעותק הזה אין כאלה.",
+    "source": "NASA Exoplanet Archive, טבלת המערכות הפלנטריות (DOI 10.26133/NEA12)"
+  }
 };
 // research train (catalogues): exoplanets: end
 
@@ -8247,3 +8264,44 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "עוד לא נטען: האירו את {name} כדי לחפש בין הלוויינים שלו.",
+  "light": "להאיר את {name}",
+  "lightTitle": "להאיר את {name} על הגלובוס ולחפש שוב",
+  "lighting": "{name} נטען…",
+  "deferred": "“{q}” לא נמצא במה שנטען עד עכשיו.",
+  "loadRest": "לטעון את השאר",
+  "loadRestTitle": "לטעון את השכבות שמחכות להפעלה ולחפש שוב",
+  "loadingRest": "השאר נטען…",
+  "loading": "“{q}” לא נמצא במה שהגיע עד עכשיו. עוד בדרך.",
+  "unread": "“{q}” לא נמצא במה שנטען. חלק מהשכבות לא נקראו."
+};
+
+// research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
+// The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
+COPY.ops.events.compare = {
+  "open": "השוואת תאריכים",
+  "title": "המקום הזה בשני ימים",
+  "close": "סגירת השוואת התאריכים",
+  "lead": "תצלום הלוויין היומי של נאס״א של {name}, כ-{km} ק״מ לרוחב.",
+  "first": "היום הראשון",
+  "second": "היום השני",
+  "range": "כל יום מ-{min} עד {max}.",
+  "swipe": "החלקה בין שני הימים",
+  "only": "רק {date}",
+  "split": "{date} על {n}% מהתמונה",
+  "side": "{side}: {date}, {credit}",
+  "left": "משמאל לקו",
+  "right": "מימין לקו",
+  "credit": "NASA GIBS, ‏VIIRS על NOAA-20, צבע אמיתי",
+  "defaults": "נפתח על היום שלפני הדיווח הראשון של נאס״א ועל היום השלם האחרון.",
+  "early": "הדיווח הראשון של נאס״א ישן מהתצלומים האלה, ולכן היום הראשון הוא היום הראשון שלהם.",
+  "mark": "הטבעת היא המקום האחרון שדווח לאירוע.",
+  "honest": "תצלומים אמיתיים, מעבר אחד ביום: העננים אמיתיים ויכולים להסתיר את הקרקע; פסים שחורים הם רווחים בין מעברים.",
+  "loading": "מבקשים מנאס״א את שני התצלומים…",
+  "blank": "אין לנאס״א תצלום של המקום הזה ב-{date}.",
+  "failed": "NASA GIBS לא ענה עבור {date}. כדאי לנסות יום אחר."
+};
+COPY.eventCompareCard = {"open": "השוואת תאריכים", "openTitle": "המקום הזה בתצלומים היומיים של נאס״א בשני ימים"};
+// research train (ops), Compare dates: end

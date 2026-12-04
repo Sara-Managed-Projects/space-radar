@@ -114,4 +114,6 @@
 .sr-exo__method[aria-pressed='false'] .sr-exo__sw { opacity: 0.3; }
 .sr-exo__zone { margin-top: var(--sp-3); }
 .sr-exo__labline { margin: var(--sp-2) 0 0; font-size: var(--sr-fs-sm); }
+/* "New this month" (forge #564): a list view beside the plot; one of the two boxes is shown. */
+.sr-exo__plotview[hidden], .sr-exo__newview[hidden], .sr-exo__newview [hidden] { display: none; }
 /* research train (catalogues): exoplanets: end */

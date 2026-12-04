@@ -303,6 +303,50 @@ function farLead(record, m, T) {
   return null;
 }
 
+// forge #563: an Earth event's card has "Compare dates", a tile of the quiet row that opens the events pane's swipe between two
+// days of NASA GIBS's true-colour photograph (ui/eventcompare.js) in a box under the row. The module is fetched on the press
+// only, never with the card. The open panel is kept across the card's repaints (moved into the new box, not fetched again)
+// and closed when another record's card is painted.
+let evCmp = null; // { id, panel } while a card's compare is open
+function closeEvCmp() { if (evCmp && evCmp.panel) evCmp.panel.destroy(); evCmp = null; }
+function eventCompareTile(record, lead) {
+  const md = record && record.meta;
+  if (klassOf(record) !== 'earthevent' || !md || !Number.isFinite(md.latDeg) || !Number.isFinite(md.lonDeg)) {
+    if (evCmp && (!record || evCmp.id !== record.id)) closeEvCmp();
+    return null;
+  }
+  if (evCmp && evCmp.id !== record.id) closeEvCmp();
+  const W = COPY.eventCompareCard;
+  const box = el('div', 'sr-card__evcmp');
+  box.id = 'sr-card-evcmp';
+  const go = el('button', 'ui-btn', W.open);
+  go.type = 'button';
+  go.dataset.focus = 'event-compare';
+  go.title = W.openTitle;
+  go.setAttribute('aria-controls', box.id);
+  go.setAttribute('aria-expanded', evCmp ? 'true' : 'false');
+  if (evCmp && evCmp.panel) box.appendChild(evCmp.panel.el);
+  const shut = () => { for (const b of document.querySelectorAll('[data-focus="event-compare"]')) b.setAttribute('aria-expanded', 'false'); };
+  go.addEventListener('click', () => {
+    if (evCmp) { closeEvCmp(); shut(); return; }
+    const mine = { id: record.id, panel: null };
+    evCmp = mine;
+    go.setAttribute('aria-expanded', 'true');
+    import('./eventcompare.js').then((mod) => {
+      if (evCmp !== mine) return;
+      const host = document.getElementById('sr-card-evcmp') || box; // the card may have been painted again meanwhile
+      mine.panel = mod.mountEventCompare(host, record, { onClose: () => {
+        if (evCmp === mine) evCmp = null;
+        shut();
+        const b = document.querySelector('[data-focus="event-compare"]');
+        if (b) b.focus();
+      } });
+    }).catch(() => { if (evCmp === mine) evCmp = null; shut(); });
+  });
+  lead.push(go);
+  return box;
+}
+
 const TEMPLATES = {
   earthevent(record, ctx, m, passInfo, T) {
     const md = meta(record);
@@ -1818,6 +1862,27 @@ function applyFlood(on, ctx) {
   return set.then(() => { if (ctx && typeof ctx.requestRender === 'function') ctx.requestRender(); }).catch(() => { /* no lamp: the real light stays */ });
 }
 
+/**
+ * "Turn with it" on a world's card (internal #668, scene/frame.js): pressed, the camera keeps the same ground in view as
+ * the world turns; not pressed (the default), it holds still against the stars. One choice for every world, kept on
+ * this device. Not on the Sun, whose turning cannot be seen. Exported for the test.
+ */
+export function frameControl(record, ctx, label = COPY.frame.label) {
+  if (!record || klassOf(record) !== 'world' || record.id === 'sun' || !ctx || typeof ctx.setFrame !== 'function') return null;
+  const F = COPY.frame;
+  const b = el('button', 'ui-btn', label);
+  b.type = 'button';
+  b.title = F.title;
+  b.setAttribute('data-action', 'frame');
+  b.setAttribute('aria-pressed', ctx.frame && ctx.frame() === 'body' ? 'true' : 'false');
+  b.addEventListener('click', () => {
+    const next = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', next ? 'true' : 'false');
+    ctx.setFrame(next ? 'body' : 'inertial');
+  });
+  return b;
+}
+
 /** The switch and its note, or nothing. Exported for the test. */
 export function floodControls(record, ctx) {
   if (!offersFlood(record)) return [];
@@ -3178,10 +3243,14 @@ function render(record, ctx, opts = {}) {
   // row of equal tiles in the actions' own wash: the flood light (internal #272), a reminder for
   // its next dated event and the visitor's own "seen it" tick (public #395). The lamp's note sits
   // under the row for as long as the lamp is on.
+  const turn = frameControl(record, ctx, COPY.frame.label);
+  if (turn) lead.push(turn);
+  const evBox = eventCompareTile(record, lead); // forge #563: before the lamp, as the moment's and Look inside's tiles are
   const [lamp, lampNote] = floodControls(record, ctx);
   if (lamp) lead.push(lamp);
   for (const n of skyControls(record, ctx, lead)) body.appendChild(n);
   if (lampNote) body.appendChild(lampNote);
+  if (evBox) body.appendChild(evBox);
   if (MOON_ROVERS.includes(site)) body.appendChild(el('p', 'sr-card__note', COPY.groundDoor.noDrive));
 
   // 3a'. where it is, under the quiet row (which stays straight under the actions, docs/ui-guide.md

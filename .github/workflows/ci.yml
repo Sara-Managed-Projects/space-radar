@@ -1314,6 +1314,10 @@ jobs:
         run: node tests/test_glyph_uploads.mjs
       - name: "a selected object stands still: its dot, the camera that follows it and its brackets are one instant a frame, a followed world is aimed at after it is placed, and the ground is on the Earth's stage (the maintainer, 2026-10-14)"
         run: node tests/test_follow_steady.mjs
+      - name: The frame kept round a followed world (internal #668)
+        run: node tests/test_frame.mjs
+      - name: The feel of space, quiet names in a flight outside a trip (internal #669)
+        run: node tests/test_feel.mjs
       - name: "a saved catalogue published as columns decodes to the verbatim rows, and the browser falls back to the verbatim file on any doubt (internal #523)"
         run: node tests/test_columnar.mjs
       - name: "a publisher who forbids redistribution (ESA NEOCC) is not fetched, published, saved or zipped, and JPL's APIs are never called from a browser (internal #370)"
@@ -1733,6 +1737,8 @@ jobs:
         run: node tests/test_embedtab.mjs
       - name: "network chips with live counts and a question in plain words: what was understood, a Find link, read in the page, eleven languages (forge internal #555)"
         run: node tests/test_ask.mjs
+      - name: "a search miss never says nothing while the answer may be in a layer not loaded yet: the network to light or the rest to load (live 2026-12-02, STARLINK-31529)"
+        run: node tests/test_search_wait.mjs
       # b200-f2-worlds: end
       # b200-m2-buses: begin
       - name: "registry/geo-buses.yaml and registry/cubesats.yaml and the browser's mirrors of their drawn families agree (forge #117, #118)"
@@ -1815,6 +1821,8 @@ jobs:
         run: node tests/test_moment_iridium.mjs
       - name: "Live operations: every State of Space number with its source and date, CelesTrak's close approaches as CelesTrak's, the DSN's contacts and light time, Earth events flown to, nothing at boot"
         run: node tests/test_research_ops.mjs
+      - name: "Earth events, Compare dates: the day before the first report against the newest whole day, the GIBS GetMap URL, the one slider with words, each side dated and credited, the blank said, never at boot (forge #563)"
+        run: node tests/test_eventcompare.mjs
       # research train (ops): end
       # b200-c2-deep: begin
       - name: "The 3D and orbital stars over deep time on the GPU: the patched shaders, Barnard's Star by the same formula as the ground sky's (forge #141, #142)"

@@ -19,6 +19,7 @@ import { createGlyphLayer } from './scene/glyphs.js';
 import { createHeroes, closeUpDistance, SELECTED_PX, MODEL_SPAN, warmModels } from './scene/heroes.js';
 import { limbFraming, fitDistance, discDistance, litOffset, groundDistanceKm, nightGroundPose, openingPlan, OPENING_KEY } from './scene/framing.js';
 import { createCameraRig, worldFramingDistance, steadyDistance } from './scene/camera.js';
+import { readFrame, writeFrame } from './scene/frame.js';
 import { createViewShift, MAX_SHIFT_FRACTION, PILL_GAP_PX } from './scene/viewshift.js';
 import { parsePlaceValue, keptPlace, browserStorage } from './sky/placelink.js';
 import { dropFrom, readMoment, writeMoment, bootLink, laterLink, linkChange, read as readUrlKeys, write as writeUrlState, clear as clearUrlState, stopIndex, parseCam } from './ui/urlstate.js'; // 0077 W3-e
@@ -275,6 +276,12 @@ export async function boot({ setStatus } = {}) {
   // The camera is how worlds.js decides a planet is near enough to be worth its map; without it the
   // eight planets, the Moon and the Sun would stay in their mean colours for good.
   const worlds = createWorlds(scene, { camera });
+  // The frame kept round a followed world (scene/frame.js, internal #668): still against the stars, or turning with it.
+  const frameStore = (() => { try { return globalThis.localStorage || null; } catch { return null; } })();
+  cameraRig.setFrame(readFrame(frameStore, globalThis.location ? location.search : ''));
+  const _spinQ = new THREE.Quaternion();
+  /** The spin of the world a followed record turns with: its own, if it is a world; the ground's, if it stands on one. */
+  const spinOf = (worldId) => (worldId ? () => { const m = worlds.meshFor(worldId); return m ? m.getWorldQuaternion(_spinQ) : null; } : undefined);
   const starfield = createStarfield(scene, {
     starsBin: 'data/stars.bin',
     linesJson: 'data/constellations.lines.json',
@@ -307,6 +314,8 @@ export async function boot({ setStatus } = {}) {
   for (const l of LAYERS) { const n = COPY.controls.layerName[l.id]; if (n && n !== l.display) { l.displayEn = l.display; l.display = n; } }
   const ctx = {
     clock, stage, scene, camera, cameraRig, viewShift, worlds, renderer, rendererApi, sources,
+    frame: () => cameraRig.state.frame,
+    setFrame: (f) => { writeFrame(frameStore, f); cameraRig.setFrame(f); },
     layers: LAYERS,
     records: () => [...layerRecords.values()].flat(),
     recordsFor: (id) => layerRecords.get(id) || [],
@@ -1826,7 +1835,7 @@ export async function boot({ setStatus } = {}) {
     const pos = positionOfRecord(record);
     const t = cameraRig.saveState().target;
     const dist = pos && t ? Math.hypot(pos.x - t.x, pos.y - t.y, pos.z - t.z) : NaN;
-    if (inTrip() || followIsNear(dist, cameraRig.state.distance)) cameraRig.follow(() => positionOfRecord(record));
+    if (inTrip() || followIsNear(dist, cameraRig.state.distance)) cameraRig.follow(() => positionOfRecord(record), spinOf(record && record.klass === 'world' ? record.id : null));
     else cameraRig.stopFollow();
   }
 
@@ -2031,7 +2040,7 @@ export async function boot({ setStatus } = {}) {
         if (c) { cameraRig.setWorldCentre(c); cameraRig.setWorldRadius(worlds.drawnRadiusUnits(on)); }
         return positionOfRecord(record);
       }
-      : () => positionOfRecord(record));
+      : () => positionOfRecord(record), spinOf(on || (record.klass === 'world' ? record.id : null)));
     return !!pos;
   }
 
@@ -3160,6 +3169,7 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
     return changed;
   }
 
+  let namesQuiet = false; // internal #669: <html data-sr-moving> while the camera flies outside a trip
   function frame(nowReal) {
     requestAnimationFrame(frame);
     if (idle.skip(nowReal)) return;
@@ -3219,6 +3229,8 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
     // A followed WORLD has only now been placed for this frame: the camera aims at it again
     // (scene/camera.js refollow says what a frame's lag looked like).
     cameraRig.refollow();
+    // Names quiet while the camera flies (internal #669), as a trip already makes them: the selection keeps its own.
+    { const moving = !!cameraRig.state.flying && !document.documentElement.classList.contains('sr-trip-mode'); if (moving !== namesQuiet) { namesQuiet = moving; document.documentElement.toggleAttribute('data-sr-moving', moving); } }
     // After the worlds and the camera: each light sits on this frame's disc (scene/worldlights.js).
     // Not from the ground: the ground sky draws the Moon and the planets itself, and this light on top of them was a blazing glare
     // on a thin daytime Moon (internal #273: the lights are added at the Moon's magnitude whatever the sky behind them).

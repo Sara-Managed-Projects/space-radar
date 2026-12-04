@@ -183,6 +183,12 @@ Object.assign(COPY, {
     note: 'Our lamp, not the real light.',
   },
 
+  // The frame kept round a followed world (scene/frame.js, internal #668): pressed, the camera turns with the ground.
+  frame: {
+    label: 'Turn with it',
+    title: 'Pressed, the camera turns with this world, so the same ground stays in view. Not pressed, the camera holds still against the stars.',
+  },
+
   // A craft drawn from its own path file (propagate/ephemeris.js, ui/missions.js; internal #277).
   // {km} is the bound tests/test_ephemerides.mjs holds the file to against JPL's positions.
   ephemeris: {
@@ -2467,6 +2473,11 @@ Object.assign(COPY, {
     valueText: '{n}% photograph',
     flying: 'Moving to where the photograph was taken from.',
     note: 'The map draws a 3D model. The photograph is shown only here: flat and facing the Sun, so turn away and it fades.', // 0078 r14-neb-b
+  },
+  // ui/cards.js (forge #563): an Earth event's card opens the events pane's "Compare dates" (ui/eventcompare.js) in place.
+  eventCompareCard: {
+    open: 'Compare dates',
+    openTitle: 'This place in NASA’s daily photographs on two days',
   },
 });
 // 0077 W2-d: end

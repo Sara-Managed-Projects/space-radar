@@ -2002,6 +2002,10 @@ export const COPY = {
     "title": "Iluminar o modelo por igual, para que dê para vê-lo na sombra. Não é a luz real.",
     "note": "Nossa lâmpada, não a luz real."
   },
+  "frame": {
+    "label": "Girar junto",
+    "title": "Ativado, a câmera gira com este mundo e o mesmo chão continua à vista. Desativado, a câmera fica parada em relação às estrelas."
+  },
   "ephemeris": {
     "drawn": "Desenhado a partir do JPL Horizons, interpolado: a cerca de {km} km da própria trajetória do JPL.",
     "note": "O mapa guarda a trajetória dele para aquele dia, do JPL Horizons, com precisão de cerca de {km} km.",
@@ -7918,7 +7922,20 @@ COPY.exoExplorer = {
   "honesty": "Valores medidos da tabela combinada do Arquivo; tamanho da órbita, luz, temperatura do planeta e massa da estrela são do próprio Arquivo, que calculou alguns a partir dos outros. Massas e tamanhos dados só como limites ficam de fora.",
   "extraMissing": "Não foi possível ler as colunas extras: tamanho da órbita, luz, temperatura do planeta e massa da estrela estão sem valores.",
   "source": "NASA Exoplanet Archive, tabela combinada (DOI 10.26133/NEA13)",
-  "licence": "Público; o Arquivo pede reconhecimento"
+  "licence": "Público; o Arquivo pede reconhecimento",
+  "fresh": {
+    "chip": "Novos este mês",
+    "lead": "Planetas que o NASA Exoplanet Archive publicou de {from} a {to}, os mais recentes primeiro. Toque num para ir até lá.",
+    "meaning": "Publicado: o dia em que o Arquivo publicou os números do artigo de descoberta do planeta. O artigo em si costuma ter saído semanas ou meses antes.",
+    "tableLabel": "Planetas que o Arquivo publicou nos últimos 30 dias",
+    "colPlanet": "Planeta",
+    "colReleased": "Publicado",
+    "releasedTitle": "O dia em que o NASA Exoplanet Archive publicou os números do artigo de descoberta de {name}",
+    "empty": "Nenhum planeta novo nos últimos 30 dias.",
+    "emptyRead": "Nenhum planeta novo nos últimos 30 dias. Nossa cópia do Arquivo foi lida em {date}.",
+    "noDates": "Não há datas de publicação para mostrar: elas vêm com a nossa cópia semanal do Arquivo, e esta não as tem.",
+    "source": "NASA Exoplanet Archive, tabela de sistemas planetários (DOI 10.26133/NEA12)"
+  }
 };
 // research train (catalogues): exoplanets: end
 
@@ -8325,3 +8342,44 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "Ainda não carregado: destaque {name} para pesquisar os seus satélites.",
+  "light": "Destacar {name}",
+  "lightTitle": "Destaca {name} no globo e pesquisa de novo",
+  "lighting": "A carregar {name}…",
+  "deferred": "“{q}” não está no que foi carregado até agora.",
+  "loadRest": "Carregar o resto",
+  "loadRestTitle": "Carrega as camadas que esperam ser ligadas e pesquisa de novo",
+  "loadingRest": "A carregar o resto…",
+  "loading": "“{q}” não está no que já chegou. Vem mais a caminho.",
+  "unread": "“{q}” não está no que carregou. Algumas camadas não puderam ser lidas."
+};
+
+// research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
+// The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
+COPY.ops.events.compare = {
+  "open": "Comparar datas",
+  "title": "Este lugar em dois dias",
+  "close": "Fechar a comparação de datas",
+  "lead": "A foto diária de satélite da NASA de {name}, com cerca de {km} km de lado.",
+  "first": "Primeiro dia",
+  "second": "Segundo dia",
+  "range": "Qualquer dia de {min} a {max}.",
+  "swipe": "Deslize entre os dois dias",
+  "only": "Só {date}",
+  "split": "{date} sobre {n}% da imagem",
+  "side": "{side}: {date}, {credit}",
+  "left": "À esquerda da linha",
+  "right": "À direita da linha",
+  "credit": "NASA GIBS, VIIRS no NOAA-20, cor real",
+  "defaults": "Abre no dia anterior ao primeiro aviso da NASA e no dia completo mais recente.",
+  "early": "O primeiro aviso da NASA é mais antigo que estas fotos, então o primeiro dia é o primeiro delas.",
+  "mark": "O anel marca o último local informado do evento.",
+  "honest": "Fotos reais de uma passagem por dia: as nuvens são reais e podem esconder o chão; faixas pretas são vãos entre passagens.",
+  "loading": "Pedindo as duas fotos à NASA…",
+  "blank": "A NASA não tem foto deste lugar em {date}.",
+  "failed": "O NASA GIBS não respondeu para {date}. Tente outro dia."
+};
+COPY.eventCompareCard = {"open": "Comparar datas", "openTitle": "Este lugar nas fotos diárias da NASA em dois dias"};
+// research train (ops), Compare dates: end

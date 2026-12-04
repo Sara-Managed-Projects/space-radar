@@ -1926,6 +1926,10 @@ export const COPY = {
     "title": "أضئ النموذج بالتساوي ليُرى في الظل. وهذا ليس الضوء الحقيقي.",
     "note": "مصباحنا، وليس الضوء الحقيقي."
   },
+  "frame": {
+    "label": "الدوران معه",
+    "title": "عند الضغط، تدور الكاميرا مع هذا العالم فتبقى الأرض نفسها في المشهد. ومن دون ضغط، تبقى الكاميرا ثابتة بالنسبة إلى النجوم."
+  },
   "ephemeris": {
     "drawn": "مرسوم من JPL Horizons بالاستكمال: ضمن نحو {km} كم من مسار JPL نفسه.",
     "note": "تحتفظ الخريطة بمساره في ذلك اليوم، من JPL Horizons، بدقة نحو {km} كم.",
@@ -7833,7 +7837,20 @@ COPY.exoExplorer = {
   "honesty": "قيم مقيسة من الجدول المجمّع للأرشيف؛ حجم المدار والضوء وحرارة الكوكب وكتلة النجم هي قيم الأرشيف نفسه، وبعضها حسبه من الأعمدة الأخرى. الكتل والأحجام المعطاة حدودًا فقط مستبعدة.",
   "extraMissing": "تعذّرت قراءة الأعمدة الإضافية: حجم المدار والضوء وحرارة الكوكب وكتلة النجم بلا قيم.",
   "source": "NASA Exoplanet Archive، الجدول المجمّع (DOI 10.26133/NEA13)",
-  "licence": "عام؛ يطلب الأرشيف ذكره"
+  "licence": "عام؛ يطلب الأرشيف ذكره",
+  "fresh": {
+    "chip": "جديد هذا الشهر",
+    "lead": "كواكب نشرها NASA Exoplanet Archive من {from} إلى {to}، الأحدث أولًا. انقر كوكبًا لتنتقل إليه.",
+    "meaning": "تاريخ النشر: اليوم الذي نشر فيه الأرشيف أرقام ورقة اكتشاف الكوكب. كثيرًا ما صدرت الورقة نفسها قبل ذلك بأسابيع أو أشهر.",
+    "tableLabel": "كواكب نشرها الأرشيف في آخر 30 يومًا",
+    "colPlanet": "الكوكب",
+    "colReleased": "تاريخ النشر",
+    "releasedTitle": "اليوم الذي نشر فيه NASA Exoplanet Archive أرقام ورقة اكتشاف {name}",
+    "empty": "لا كواكب جديدة في آخر 30 يومًا.",
+    "emptyRead": "لا كواكب جديدة في آخر 30 يومًا. قُرئت نسختنا من الأرشيف في {date}.",
+    "noDates": "لا تواريخ نشر لعرضها: تأتي مع نسختنا الأسبوعية المحفوظة من الأرشيف، وهذه النسخة بلا تواريخ.",
+    "source": "NASA Exoplanet Archive، جدول الأنظمة الكوكبية (DOI 10.26133/NEA12)"
+  }
 };
 // research train (catalogues): exoplanets: end
 
@@ -8240,3 +8257,44 @@ Object.assign(COPY, {
  }
 });
 // batch A: end
+// The search's miss while a layer is not loaded (copy/en.searchwait.js, live fault of 2026-12-02), machine-drafted, agent-reviewed
+COPY.searchWait = {
+  "network": "لم يُحمَّل بعد: أضئ {name} لتبحث بين أقماره الصناعية.",
+  "light": "أضئ {name}",
+  "lightTitle": "أضئ {name} على الكرة الأرضية ثم ابحث من جديد",
+  "lighting": "جارٍ تحميل {name}…",
+  "deferred": "«{q}» ليس في ما حُمِّل حتى الآن.",
+  "loadRest": "حمِّل الباقي",
+  "loadRestTitle": "حمِّل الطبقات التي تنتظر تشغيلها ثم ابحث من جديد",
+  "loadingRest": "جارٍ تحميل الباقي…",
+  "loading": "«{q}» ليس في ما وصل بعد. المزيد في الطريق.",
+  "unread": "«{q}» ليس في ما حُمِّل. تعذّرت قراءة بعض الطبقات."
+};
+
+// research train (ops), Compare dates (forge #563): begin -- machine-translated, agent-reviewed 2026-12-03 (not native-reviewed).
+// The Earth events pane's swipe between two days of NASA GIBS's true-colour photograph (copy/en.ops.js ops.events.compare).
+COPY.ops.events.compare = {
+  "open": "قارن بين تاريخين",
+  "title": "هذا المكان في يومين",
+  "close": "أغلق مقارنة التاريخين",
+  "lead": "صورة ناسا اليومية بالقمر الصناعي لـ{name}، بعرض {km} كم تقريبًا.",
+  "first": "اليوم الأول",
+  "second": "اليوم الثاني",
+  "range": "أي يوم من {min} إلى {max}.",
+  "swipe": "اسحب بين اليومين",
+  "only": "{date} فقط",
+  "split": "{date} على {n}% من الصورة",
+  "side": "{side}: {date}، {credit}",
+  "left": "يسار الخط",
+  "right": "يمين الخط",
+  "credit": "NASA GIBS، جهاز VIIRS على NOAA-20، ألوان حقيقية",
+  "defaults": "يُفتح على اليوم السابق لأول بلاغ من ناسا وعلى أحدث يوم كامل.",
+  "early": "أول بلاغ من ناسا أقدم من هذه الصور، لذا فاليوم الأول هو أول يوم فيها.",
+  "mark": "الحلقة هي آخر مكان أُبلغ عنه للحدث.",
+  "honest": "صور حقيقية من مرور واحد في اليوم: السحب حقيقية وقد تخفي الأرض؛ والشرائط السوداء فجوات بين مرّتين.",
+  "loading": "نطلب الصورتين من ناسا…",
+  "blank": "ليس لدى ناسا صورة لهذا المكان في {date}.",
+  "failed": "لم تُجب NASA GIBS عن {date}. جرّب يومًا آخر."
+};
+COPY.eventCompareCard = {"open": "قارن بين تاريخين", "openTitle": "هذا المكان في صور ناسا اليومية في يومين"};
+// research train (ops), Compare dates: end

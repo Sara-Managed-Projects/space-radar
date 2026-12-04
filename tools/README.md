@@ -311,6 +311,7 @@ by `harvest/`, so the same files come out on a laptop:
 ```sh
 python3 -m harvest --dest /tmp/v1                  # what is due, written to a folder (no AWS)
 python3 -m harvest --dest /tmp/v1 --only wind      # one source
+python3 -m harvest --dest /tmp/v1 --force wind     # fetch it now whatever its due time, stamped with the real clock
 python3 -m harvest --dest /tmp/v1 --finish-only    # fetch nothing; make the cuts, twins and kept-copy rows for what is there
 scripts/refresh-snapshots.sh --profile life-hub    # the same, seeded from the bucket, uploaded, manifest last, edge invalidated
 scripts/refresh-snapshots.sh --dry-run             # says what is due and where it would publish; fetches and publishes nothing
@@ -320,6 +321,11 @@ scripts/package-harvester.sh --out /tmp/h.zip      # the Lambda's zip (the inter
 Use `refresh-snapshots.sh` when a publisher refuses the Lambda (CelesTrak answers some clouds with 403), to try a parser
 change against the live files, or if the Lambda is down. A source that fails keeps its previous file whichever way it is
 run. The page reads the saved copy first and the publisher only behind it (`site/js/data/readorder.js`).
+
+To refresh one row on the live Lambda before its cadence comes round, invoke it with `{"force": ["<row id>"]}` (several
+ids allowed; add `"only": "<row id>"` to run that row alone). A forced row is fetched whatever its due time and its copy
+is stamped with the real time of the fetch; an id that is not a row of `registry/sources.yaml` fails the invocation
+before anything is fetched (`harvest/run.py` check_force).
 
 ## Rendering trip videos (spec 0070)
 
