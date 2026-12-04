@@ -27,8 +27,8 @@ body.aud{margin:0;background:var(--bg,black);color:var(--tx);font-family:var(--s
 .sheet__fig .on{fill:currentColor}.sheet__fig text{fill:currentColor;stroke:none;font:14px var(--sans)}
 .sheet table{border-collapse:collapse;margin:8px 0 12px;width:100%}.sheet :is(th,td){text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);font-weight:400}.sheet td{overflow-wrap:normal}
 .sheet thead th{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-/* Arabic letters join and Devanagari hangs from one line: spacing them apart breaks both words. */
-:is(:lang(ar),:lang(hi)) :is(.aud__eyebrow,.sheet thead th){letter-spacing:0;text-transform:none}
+/* Arabic letters join and Devanagari hangs from one line: a monospaced face or spacing pulls them apart. */
+:is(:lang(ar),:lang(hi)) :is(.aud__eyebrow,.sheet thead th){letter-spacing:0;text-transform:none;font-family:var(--sans)}
 .sheet ol{margin:8px 0 0;padding-inline-start:1.4em}.sheet li p{margin:10px 0 2px}
 .sheet__lines hr{border:0;border-bottom:1px solid var(--line);height:2.2em;margin:0}
 @media print{
