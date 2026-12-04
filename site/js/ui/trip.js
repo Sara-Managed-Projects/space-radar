@@ -59,7 +59,7 @@ import { stage, isLadderStage, isSystemStage } from '../scene/stage.js';
 import { WORLDS, positionOf, compressesFrom } from '../scene/worlds.js';
 import { showCard, hideCard, seeItLine, refreshLeadNote } from './cards.js';
 import { write as writeUrl, clear as clearUrl } from './urlstate.js';
-import { nextEvent } from '../data/events.js';
+import { nextEvent, eventSearchable, COSTLY_EVENT_TYPES } from '../data/events.js';
 import { guessObserver } from '../sky/guessplace.js';
 import { SELECTED_PX } from '../scene/heroes.js';
 import { lookTarget, tonightMs, deepNightMs, midnightMs, planetTonight, showerMoon } from '../sky/lookfor.js';
@@ -668,10 +668,16 @@ export function createTrip(ctx) {
    * does not carry it, and a shared link opens the trip at the recipient's own place.
    * `ctx.guessPlace` exists so a test, or a browser check, can stub the guess.
    */
+  // The guess from the clock is the same for a minute (sky/guessplace.js), and a trip asks for the place at nearly
+  // every stop: kept for the minute it was made in (forge #798).
+  let guessKept = { minute: NaN, place: null };
   function placeOf() {
     if (ctx.observer) return ctx.observer;
     try {
-      return typeof ctx.guessPlace === 'function' ? ctx.guessPlace() : guessObserver(CITIES);
+      if (typeof ctx.guessPlace === 'function') return ctx.guessPlace();
+      const minute = Math.floor(Date.now() / 60000);
+      if (guessKept.minute !== minute) guessKept = { minute, place: guessObserver(CITIES) };
+      return guessKept.place && { ...guessKept.place };
     } catch {
       return null;
     }
@@ -797,7 +803,7 @@ export function createTrip(ctx) {
    * Resolve every stop BEFORE anything is shown, so "5 stops, about two minutes" is a statement
    * rather than a hope. A stop that cannot resolve is dropped here and the count is taken after.
    */
-  async function resolveTour(tour) {
+  async function resolveTour(tour, { searchEvents = true } = {}) {
     const needed = new Set();
     for (const id of tour.requires || []) needed.add(id);
     for (const stop of tour.stops) {
@@ -817,10 +823,20 @@ export function createTrip(ctx) {
     const stops = [];
     const dropped = [];
     for (const stop of tour.stops) {
+      // A card's plan gives the page a turn between stops: every trip is planned at once at boot, and the stops'
+      // targets, the place and the loaded records together were still one 70-100 ms task on a runner (forge #798).
+      if (!searchEvents) await nextTask();
       // An `{event:}` stop is resolved HERE as well as at its turn, so the count on the intro card
       // is honest: an event nobody can find is a stop nobody can show. ISO and `now` always
       // resolve and are not asked. data/events.js answers null for one it cannot find in 400 days.
-      const eventLost = isEventTime(stop.time) && resolveStopTime(stop.time, ctx.clock.now(), tour.stops) === null;
+      // A plan for the trip's card (plan() below, at boot for every trip) does not run the costly searches: an
+      // eclipse or the station's passes is a long task each (forge #798, 450-660 ms at boot), so it asks only whether
+      // the event can be searched at all. The trip searches when it is started, and each stop's time is found at its
+      // turn as ever. A launch, a shower or a turn of the year is cheap and is asked as before.
+      const costly = !searchEvents && isEventTime(stop.time) && COSTLY_EVENT_TYPES.has(String(stop.time.event).split('.')[0]);
+      const eventLost = isEventTime(stop.time) && (costly
+        ? !eventCanResolve(stop.time)
+        : resolveStopTime(stop.time, ctx.clock.now(), tour.stops) === null);
       const subject = eventLost ? null : resolveTarget(stop.target, stop.stage || tour.stage || null);
       if (subject) {
         stops.push({ stop, subject, held: false });
@@ -854,6 +870,8 @@ export function createTrip(ctx) {
   async function plan(id) {
     const tour = tourById(id);
     if (!tour) return null;
+    // explore.js plans every trip in one loop at boot: each starts on a turn of its own (forge #798).
+    await nextTask();
     // A trip from the visitor's own ground with no place at all -- none set, and no time zone to
     // guess one from -- is greyed with THAT reason, first, rather than with the count its dropped
     // ground stops would leave (spec 0038 req 3).
@@ -869,7 +887,7 @@ export function createTrip(ctx) {
         reason: COPY.trip.needsPlace,
       };
     }
-    const resolved = await resolveTour(tour);
+    const resolved = await resolveTour(tour, { searchEvents: false });
     const count = resolved.stops.length;
     const enough = count >= (tour.min_stops || 3);
     // Asked again after the wait: the place can be cleared while the layers land, and then the
@@ -1989,8 +2007,25 @@ export function createTrip(ctx) {
   // pass stop's card describes that pass (noteFor).
   let lastEvent = null;
 
+  /** The page's turn, then on: `scheduler.yield()` where the browser has it, else a timer; at once outside one. */
+  function nextTask() {
+    if (typeof document === 'undefined') return Promise.resolve();
+    const sch = globalThis.scheduler;
+    if (sch && typeof sch.yield === 'function') return sch.yield();
+    return new Promise((resolve) => setTimeout(resolve, 0));
+  }
+
   function isEventTime(time) {
     return !!time && typeof time === 'object' && time.event !== undefined;
+  }
+
+  /** resolveStopTime() for an event, without the search: false only where it would answer null whatever the sky. */
+  function eventCanResolve(time) {
+    const [type, which] = String(time.event).split('.');
+    if (which !== 'next') return false;
+    if (type !== 'station-pass') return eventSearchable(type, null, [], { kind: time.kind || null });
+    const records = typeof ctx.recordsFor === 'function' ? ctx.recordsFor('stations') : typeof ctx.records === 'function' ? ctx.records() : [];
+    return eventSearchable(type, placeOf(), records, { kind: time.kind || null });
   }
 
   /**

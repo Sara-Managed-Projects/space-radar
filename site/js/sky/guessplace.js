@@ -35,10 +35,28 @@ export function observerFrom(city, how) {
 
 // A formatter costs far more than a format; one per zone, kept.
 const formatters = new Map();
+// And a format costs too: the offset path below asks it of every bundled city, and a trip asks for the place once a
+// stop (forge #798: 47-74 ms of the boot's trip planning on a runner). A zone's offset changes only at a transition,
+// and transitions fall on a whole minute, so the answer for a zone and a minute is kept. Cleared each new minute.
+const offsets = new Map();
+let offsetsMinute = NaN;
 
 /** Minutes east of UTC that `zone` keeps at `date`, or null when the engine cannot say. */
 export function zoneOffsetMinutes(zone, date) {
   if (typeof zone !== 'string' || !zone) return null;
+  const ms = date instanceof Date ? date.getTime() : NaN;
+  const minute = Number.isFinite(ms) ? Math.floor(ms / 60000) : NaN;
+  if (Number.isFinite(minute)) {
+    if (minute !== offsetsMinute) { offsets.clear(); offsetsMinute = minute; }
+    if (offsets.has(zone)) return offsets.get(zone);
+    const v = zoneOffsetUncached(zone, date);
+    offsets.set(zone, v);
+    return v;
+  }
+  return zoneOffsetUncached(zone, date);
+}
+
+function zoneOffsetUncached(zone, date) {
   try {
     let fmt = formatters.get(zone);
     if (!fmt) {

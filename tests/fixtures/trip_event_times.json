@@ -1,0 +1,2777 @@
+{
+"note": "What the trip's event stops and the place guess answered on main before forge #798 (origin/main b67ceacb, 2026-12-04), for tests/test_trip_event_times.mjs's own questions. The code must answer the same.",
+"rows": {
+"equinox|null|2026-12-04T00:00:00Z|auckland": {
+"kind": "march",
+"local": null,
+"t": 1805574283453
+},
+"equinox|null|2026-12-04T00:00:00Z|cairo": {
+"kind": "march",
+"local": null,
+"t": 1805574283453
+},
+"equinox|null|2026-12-04T00:00:00Z|lima": {
+"kind": "march",
+"local": null,
+"t": 1805574283453
+},
+"equinox|null|2026-12-04T00:00:00Z|madrid": {
+"kind": "march",
+"local": null,
+"t": 1805574283453
+},
+"equinox|null|2026-12-04T00:00:00Z|none": {
+"kind": "march",
+"local": null,
+"t": 1805574283453
+},
+"equinox|null|2026-12-04T00:00:00Z|reykjavik": {
+"kind": "march",
+"local": null,
+"t": 1805574283453
+},
+"equinox|null|2027-07-30T12:00:00Z|auckland": {
+"kind": "september",
+"local": null,
+"t": 1821679278345
+},
+"equinox|null|2027-07-30T12:00:00Z|cairo": {
+"kind": "september",
+"local": null,
+"t": 1821679278345
+},
+"equinox|null|2027-07-30T12:00:00Z|lima": {
+"kind": "september",
+"local": null,
+"t": 1821679278345
+},
+"equinox|null|2027-07-30T12:00:00Z|madrid": {
+"kind": "september",
+"local": null,
+"t": 1821679278345
+},
+"equinox|null|2027-07-30T12:00:00Z|none": {
+"kind": "september",
+"local": null,
+"t": 1821679278345
+},
+"equinox|null|2027-07-30T12:00:00Z|reykjavik": {
+"kind": "september",
+"local": null,
+"t": 1821679278345
+},
+"equinox|null|2027-08-02T11:00:00Z|auckland": {
+"kind": "september",
+"local": null,
+"t": 1821679278345
+},
+"equinox|null|2027-08-02T11:00:00Z|cairo": {
+"kind": "september",
+"local": null,
+"t": 1821679278345
+},
+"equinox|null|2027-08-02T11:00:00Z|lima": {
+"kind": "september",
+"local": null,
+"t": 1821679278345
+},
+"equinox|null|2027-08-02T11:00:00Z|madrid": {
+"kind": "september",
+"local": null,
+"t": 1821679278345
+},
+"equinox|null|2027-08-02T11:00:00Z|none": {
+"kind": "september",
+"local": null,
+"t": 1821679278345
+},
+"equinox|null|2027-08-02T11:00:00Z|reykjavik": {
+"kind": "september",
+"local": null,
+"t": 1821679278345
+},
+"equinox|null|2028-01-20T00:00:00Z|auckland": {
+"kind": "march",
+"local": null,
+"t": 1837131421018
+},
+"equinox|null|2028-01-20T00:00:00Z|cairo": {
+"kind": "march",
+"local": null,
+"t": 1837131421018
+},
+"equinox|null|2028-01-20T00:00:00Z|lima": {
+"kind": "march",
+"local": null,
+"t": 1837131421018
+},
+"equinox|null|2028-01-20T00:00:00Z|madrid": {
+"kind": "march",
+"local": null,
+"t": 1837131421018
+},
+"equinox|null|2028-01-20T00:00:00Z|none": {
+"kind": "march",
+"local": null,
+"t": 1837131421018
+},
+"equinox|null|2028-01-20T00:00:00Z|reykjavik": {
+"kind": "march",
+"local": null,
+"t": 1837131421018
+},
+"equinox|null|2028-07-15T00:00:00Z|auckland": {
+"kind": "september",
+"local": null,
+"t": 1853235924683
+},
+"equinox|null|2028-07-15T00:00:00Z|cairo": {
+"kind": "september",
+"local": null,
+"t": 1853235924683
+},
+"equinox|null|2028-07-15T00:00:00Z|lima": {
+"kind": "september",
+"local": null,
+"t": 1853235924683
+},
+"equinox|null|2028-07-15T00:00:00Z|madrid": {
+"kind": "september",
+"local": null,
+"t": 1853235924683
+},
+"equinox|null|2028-07-15T00:00:00Z|none": {
+"kind": "september",
+"local": null,
+"t": 1853235924683
+},
+"equinox|null|2028-07-15T00:00:00Z|reykjavik": {
+"kind": "september",
+"local": null,
+"t": 1853235924683
+},
+"equinox|null|2030-11-20T00:00:00Z|auckland": {
+"kind": "march",
+"local": null,
+"t": 1931802051296
+},
+"equinox|null|2030-11-20T00:00:00Z|cairo": {
+"kind": "march",
+"local": null,
+"t": 1931802051296
+},
+"equinox|null|2030-11-20T00:00:00Z|lima": {
+"kind": "march",
+"local": null,
+"t": 1931802051296
+},
+"equinox|null|2030-11-20T00:00:00Z|madrid": {
+"kind": "march",
+"local": null,
+"t": 1931802051296
+},
+"equinox|null|2030-11-20T00:00:00Z|none": {
+"kind": "march",
+"local": null,
+"t": 1931802051296
+},
+"equinox|null|2030-11-20T00:00:00Z|reykjavik": {
+"kind": "march",
+"local": null,
+"t": 1931802051296
+},
+"guess|Africa/Casablanca|2026-03-29T00:59:00Z": {
+"how": "offset",
+"latDeg": 6.5244,
+"lonDeg": 3.3792,
+"name": "Lagos"
+},
+"guess|Africa/Casablanca|2026-03-29T01:00:00Z": {
+"how": "offset",
+"latDeg": 6.5244,
+"lonDeg": 3.3792,
+"name": "Lagos"
+},
+"guess|Africa/Casablanca|2026-03-29T01:01:00Z": {
+"how": "offset",
+"latDeg": 6.5244,
+"lonDeg": 3.3792,
+"name": "Lagos"
+},
+"guess|Africa/Casablanca|2026-10-25T00:59:30Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"guess|Africa/Casablanca|2026-10-25T01:00:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Africa/Casablanca|2026-11-01T05:59:59Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Africa/Casablanca|2026-11-01T06:00:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Africa/Casablanca|2026-12-04T12:00:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Africa/Casablanca|2027-04-04T15:00:00Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"guess|America/New_York|2026-03-29T00:59:00Z": {
+"how": "timezone",
+"latDeg": 40.7128,
+"lonDeg": -74.006,
+"name": "New York"
+},
+"guess|America/New_York|2026-03-29T01:00:00Z": {
+"how": "timezone",
+"latDeg": 40.7128,
+"lonDeg": -74.006,
+"name": "New York"
+},
+"guess|America/New_York|2026-03-29T01:01:00Z": {
+"how": "timezone",
+"latDeg": 40.7128,
+"lonDeg": -74.006,
+"name": "New York"
+},
+"guess|America/New_York|2026-10-25T00:59:30Z": {
+"how": "timezone",
+"latDeg": 40.7128,
+"lonDeg": -74.006,
+"name": "New York"
+},
+"guess|America/New_York|2026-10-25T01:00:00Z": {
+"how": "timezone",
+"latDeg": 40.7128,
+"lonDeg": -74.006,
+"name": "New York"
+},
+"guess|America/New_York|2026-11-01T05:59:59Z": {
+"how": "timezone",
+"latDeg": 40.7128,
+"lonDeg": -74.006,
+"name": "New York"
+},
+"guess|America/New_York|2026-11-01T06:00:00Z": {
+"how": "timezone",
+"latDeg": 40.7128,
+"lonDeg": -74.006,
+"name": "New York"
+},
+"guess|America/New_York|2026-12-04T12:00:00Z": {
+"how": "timezone",
+"latDeg": 40.7128,
+"lonDeg": -74.006,
+"name": "New York"
+},
+"guess|America/New_York|2027-04-04T15:00:00Z": {
+"how": "timezone",
+"latDeg": 40.7128,
+"lonDeg": -74.006,
+"name": "New York"
+},
+"guess|America/Sao_Paulo|2026-03-29T00:59:00Z": {
+"how": "timezone",
+"latDeg": -23.5505,
+"lonDeg": -46.6333,
+"name": "Sao Paulo"
+},
+"guess|America/Sao_Paulo|2026-03-29T01:00:00Z": {
+"how": "timezone",
+"latDeg": -23.5505,
+"lonDeg": -46.6333,
+"name": "Sao Paulo"
+},
+"guess|America/Sao_Paulo|2026-03-29T01:01:00Z": {
+"how": "timezone",
+"latDeg": -23.5505,
+"lonDeg": -46.6333,
+"name": "Sao Paulo"
+},
+"guess|America/Sao_Paulo|2026-10-25T00:59:30Z": {
+"how": "timezone",
+"latDeg": -23.5505,
+"lonDeg": -46.6333,
+"name": "Sao Paulo"
+},
+"guess|America/Sao_Paulo|2026-10-25T01:00:00Z": {
+"how": "timezone",
+"latDeg": -23.5505,
+"lonDeg": -46.6333,
+"name": "Sao Paulo"
+},
+"guess|America/Sao_Paulo|2026-11-01T05:59:59Z": {
+"how": "timezone",
+"latDeg": -23.5505,
+"lonDeg": -46.6333,
+"name": "Sao Paulo"
+},
+"guess|America/Sao_Paulo|2026-11-01T06:00:00Z": {
+"how": "timezone",
+"latDeg": -23.5505,
+"lonDeg": -46.6333,
+"name": "Sao Paulo"
+},
+"guess|America/Sao_Paulo|2026-12-04T12:00:00Z": {
+"how": "timezone",
+"latDeg": -23.5505,
+"lonDeg": -46.6333,
+"name": "Sao Paulo"
+},
+"guess|America/Sao_Paulo|2027-04-04T15:00:00Z": {
+"how": "timezone",
+"latDeg": -23.5505,
+"lonDeg": -46.6333,
+"name": "Sao Paulo"
+},
+"guess|America/St_Johns|2026-03-29T00:59:00Z": {
+"how": "zone-city",
+"latDeg": 47.5615,
+"lonDeg": -52.7126,
+"name": "St. John's"
+},
+"guess|America/St_Johns|2026-03-29T01:00:00Z": {
+"how": "zone-city",
+"latDeg": 47.5615,
+"lonDeg": -52.7126,
+"name": "St. John's"
+},
+"guess|America/St_Johns|2026-03-29T01:01:00Z": {
+"how": "zone-city",
+"latDeg": 47.5615,
+"lonDeg": -52.7126,
+"name": "St. John's"
+},
+"guess|America/St_Johns|2026-10-25T00:59:30Z": {
+"how": "zone-city",
+"latDeg": 47.5615,
+"lonDeg": -52.7126,
+"name": "St. John's"
+},
+"guess|America/St_Johns|2026-10-25T01:00:00Z": {
+"how": "zone-city",
+"latDeg": 47.5615,
+"lonDeg": -52.7126,
+"name": "St. John's"
+},
+"guess|America/St_Johns|2026-11-01T05:59:59Z": {
+"how": "zone-city",
+"latDeg": 47.5615,
+"lonDeg": -52.7126,
+"name": "St. John's"
+},
+"guess|America/St_Johns|2026-11-01T06:00:00Z": {
+"how": "zone-city",
+"latDeg": 47.5615,
+"lonDeg": -52.7126,
+"name": "St. John's"
+},
+"guess|America/St_Johns|2026-12-04T12:00:00Z": {
+"how": "zone-city",
+"latDeg": 47.5615,
+"lonDeg": -52.7126,
+"name": "St. John's"
+},
+"guess|America/St_Johns|2027-04-04T15:00:00Z": {
+"how": "zone-city",
+"latDeg": 47.5615,
+"lonDeg": -52.7126,
+"name": "St. John's"
+},
+"guess|Asia/Kathmandu|2026-03-29T00:59:00Z": {
+"how": "timezone",
+"latDeg": 27.7172,
+"lonDeg": 85.324,
+"name": "Kathmandu"
+},
+"guess|Asia/Kathmandu|2026-03-29T01:00:00Z": {
+"how": "timezone",
+"latDeg": 27.7172,
+"lonDeg": 85.324,
+"name": "Kathmandu"
+},
+"guess|Asia/Kathmandu|2026-03-29T01:01:00Z": {
+"how": "timezone",
+"latDeg": 27.7172,
+"lonDeg": 85.324,
+"name": "Kathmandu"
+},
+"guess|Asia/Kathmandu|2026-10-25T00:59:30Z": {
+"how": "timezone",
+"latDeg": 27.7172,
+"lonDeg": 85.324,
+"name": "Kathmandu"
+},
+"guess|Asia/Kathmandu|2026-10-25T01:00:00Z": {
+"how": "timezone",
+"latDeg": 27.7172,
+"lonDeg": 85.324,
+"name": "Kathmandu"
+},
+"guess|Asia/Kathmandu|2026-11-01T05:59:59Z": {
+"how": "timezone",
+"latDeg": 27.7172,
+"lonDeg": 85.324,
+"name": "Kathmandu"
+},
+"guess|Asia/Kathmandu|2026-11-01T06:00:00Z": {
+"how": "timezone",
+"latDeg": 27.7172,
+"lonDeg": 85.324,
+"name": "Kathmandu"
+},
+"guess|Asia/Kathmandu|2026-12-04T12:00:00Z": {
+"how": "timezone",
+"latDeg": 27.7172,
+"lonDeg": 85.324,
+"name": "Kathmandu"
+},
+"guess|Asia/Kathmandu|2027-04-04T15:00:00Z": {
+"how": "timezone",
+"latDeg": 27.7172,
+"lonDeg": 85.324,
+"name": "Kathmandu"
+},
+"guess|Asia/Kolkata|2026-03-29T00:59:00Z": {
+"how": "timezone",
+"latDeg": 22.5726,
+"lonDeg": 88.3639,
+"name": "Kolkata"
+},
+"guess|Asia/Kolkata|2026-03-29T01:00:00Z": {
+"how": "timezone",
+"latDeg": 22.5726,
+"lonDeg": 88.3639,
+"name": "Kolkata"
+},
+"guess|Asia/Kolkata|2026-03-29T01:01:00Z": {
+"how": "timezone",
+"latDeg": 22.5726,
+"lonDeg": 88.3639,
+"name": "Kolkata"
+},
+"guess|Asia/Kolkata|2026-10-25T00:59:30Z": {
+"how": "timezone",
+"latDeg": 22.5726,
+"lonDeg": 88.3639,
+"name": "Kolkata"
+},
+"guess|Asia/Kolkata|2026-10-25T01:00:00Z": {
+"how": "timezone",
+"latDeg": 22.5726,
+"lonDeg": 88.3639,
+"name": "Kolkata"
+},
+"guess|Asia/Kolkata|2026-11-01T05:59:59Z": {
+"how": "timezone",
+"latDeg": 22.5726,
+"lonDeg": 88.3639,
+"name": "Kolkata"
+},
+"guess|Asia/Kolkata|2026-11-01T06:00:00Z": {
+"how": "timezone",
+"latDeg": 22.5726,
+"lonDeg": 88.3639,
+"name": "Kolkata"
+},
+"guess|Asia/Kolkata|2026-12-04T12:00:00Z": {
+"how": "timezone",
+"latDeg": 22.5726,
+"lonDeg": 88.3639,
+"name": "Kolkata"
+},
+"guess|Asia/Kolkata|2027-04-04T15:00:00Z": {
+"how": "timezone",
+"latDeg": 22.5726,
+"lonDeg": 88.3639,
+"name": "Kolkata"
+},
+"guess|Asia/Shanghai|2026-03-29T00:59:00Z": {
+"how": "timezone",
+"latDeg": 31.2304,
+"lonDeg": 121.4737,
+"name": "Shanghai"
+},
+"guess|Asia/Shanghai|2026-03-29T01:00:00Z": {
+"how": "timezone",
+"latDeg": 31.2304,
+"lonDeg": 121.4737,
+"name": "Shanghai"
+},
+"guess|Asia/Shanghai|2026-03-29T01:01:00Z": {
+"how": "timezone",
+"latDeg": 31.2304,
+"lonDeg": 121.4737,
+"name": "Shanghai"
+},
+"guess|Asia/Shanghai|2026-10-25T00:59:30Z": {
+"how": "timezone",
+"latDeg": 31.2304,
+"lonDeg": 121.4737,
+"name": "Shanghai"
+},
+"guess|Asia/Shanghai|2026-10-25T01:00:00Z": {
+"how": "timezone",
+"latDeg": 31.2304,
+"lonDeg": 121.4737,
+"name": "Shanghai"
+},
+"guess|Asia/Shanghai|2026-11-01T05:59:59Z": {
+"how": "timezone",
+"latDeg": 31.2304,
+"lonDeg": 121.4737,
+"name": "Shanghai"
+},
+"guess|Asia/Shanghai|2026-11-01T06:00:00Z": {
+"how": "timezone",
+"latDeg": 31.2304,
+"lonDeg": 121.4737,
+"name": "Shanghai"
+},
+"guess|Asia/Shanghai|2026-12-04T12:00:00Z": {
+"how": "timezone",
+"latDeg": 31.2304,
+"lonDeg": 121.4737,
+"name": "Shanghai"
+},
+"guess|Asia/Shanghai|2027-04-04T15:00:00Z": {
+"how": "timezone",
+"latDeg": 31.2304,
+"lonDeg": 121.4737,
+"name": "Shanghai"
+},
+"guess|Australia/Lord_Howe|2026-03-29T00:59:00Z": {
+"how": "zone-city",
+"latDeg": -31.5553,
+"lonDeg": 159.0821,
+"name": "Lord Howe Island"
+},
+"guess|Australia/Lord_Howe|2026-03-29T01:00:00Z": {
+"how": "zone-city",
+"latDeg": -31.5553,
+"lonDeg": 159.0821,
+"name": "Lord Howe Island"
+},
+"guess|Australia/Lord_Howe|2026-03-29T01:01:00Z": {
+"how": "zone-city",
+"latDeg": -31.5553,
+"lonDeg": 159.0821,
+"name": "Lord Howe Island"
+},
+"guess|Australia/Lord_Howe|2026-10-25T00:59:30Z": {
+"how": "zone-city",
+"latDeg": -31.5553,
+"lonDeg": 159.0821,
+"name": "Lord Howe Island"
+},
+"guess|Australia/Lord_Howe|2026-10-25T01:00:00Z": {
+"how": "zone-city",
+"latDeg": -31.5553,
+"lonDeg": 159.0821,
+"name": "Lord Howe Island"
+},
+"guess|Australia/Lord_Howe|2026-11-01T05:59:59Z": {
+"how": "zone-city",
+"latDeg": -31.5553,
+"lonDeg": 159.0821,
+"name": "Lord Howe Island"
+},
+"guess|Australia/Lord_Howe|2026-11-01T06:00:00Z": {
+"how": "zone-city",
+"latDeg": -31.5553,
+"lonDeg": 159.0821,
+"name": "Lord Howe Island"
+},
+"guess|Australia/Lord_Howe|2026-12-04T12:00:00Z": {
+"how": "zone-city",
+"latDeg": -31.5553,
+"lonDeg": 159.0821,
+"name": "Lord Howe Island"
+},
+"guess|Australia/Lord_Howe|2027-04-04T15:00:00Z": {
+"how": "zone-city",
+"latDeg": -31.5553,
+"lonDeg": 159.0821,
+"name": "Lord Howe Island"
+},
+"guess|Etc/UTC|2026-03-29T00:59:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Etc/UTC|2026-03-29T01:00:00Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"guess|Etc/UTC|2026-03-29T01:01:00Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"guess|Etc/UTC|2026-10-25T00:59:30Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"guess|Etc/UTC|2026-10-25T01:00:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Etc/UTC|2026-11-01T05:59:59Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Etc/UTC|2026-11-01T06:00:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Etc/UTC|2026-12-04T12:00:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Etc/UTC|2027-04-04T15:00:00Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"guess|Europe/London|2026-03-29T00:59:00Z": {
+"how": "timezone",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Europe/London|2026-03-29T01:00:00Z": {
+"how": "timezone",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Europe/London|2026-03-29T01:01:00Z": {
+"how": "timezone",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Europe/London|2026-10-25T00:59:30Z": {
+"how": "timezone",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Europe/London|2026-10-25T01:00:00Z": {
+"how": "timezone",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Europe/London|2026-11-01T05:59:59Z": {
+"how": "timezone",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Europe/London|2026-11-01T06:00:00Z": {
+"how": "timezone",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Europe/London|2026-12-04T12:00:00Z": {
+"how": "timezone",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Europe/London|2027-04-04T15:00:00Z": {
+"how": "timezone",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|Europe/Madrid|2026-03-29T00:59:00Z": {
+"how": "timezone",
+"latDeg": 40.4168,
+"lonDeg": -3.7038,
+"name": "Madrid"
+},
+"guess|Europe/Madrid|2026-03-29T01:00:00Z": {
+"how": "timezone",
+"latDeg": 40.4168,
+"lonDeg": -3.7038,
+"name": "Madrid"
+},
+"guess|Europe/Madrid|2026-03-29T01:01:00Z": {
+"how": "timezone",
+"latDeg": 40.4168,
+"lonDeg": -3.7038,
+"name": "Madrid"
+},
+"guess|Europe/Madrid|2026-10-25T00:59:30Z": {
+"how": "timezone",
+"latDeg": 40.4168,
+"lonDeg": -3.7038,
+"name": "Madrid"
+},
+"guess|Europe/Madrid|2026-10-25T01:00:00Z": {
+"how": "timezone",
+"latDeg": 40.4168,
+"lonDeg": -3.7038,
+"name": "Madrid"
+},
+"guess|Europe/Madrid|2026-11-01T05:59:59Z": {
+"how": "timezone",
+"latDeg": 40.4168,
+"lonDeg": -3.7038,
+"name": "Madrid"
+},
+"guess|Europe/Madrid|2026-11-01T06:00:00Z": {
+"how": "timezone",
+"latDeg": 40.4168,
+"lonDeg": -3.7038,
+"name": "Madrid"
+},
+"guess|Europe/Madrid|2026-12-04T12:00:00Z": {
+"how": "timezone",
+"latDeg": 40.4168,
+"lonDeg": -3.7038,
+"name": "Madrid"
+},
+"guess|Europe/Madrid|2027-04-04T15:00:00Z": {
+"how": "timezone",
+"latDeg": 40.4168,
+"lonDeg": -3.7038,
+"name": "Madrid"
+},
+"guess|Pacific/Chatham|2026-03-29T00:59:00Z": {
+"how": "zone-city",
+"latDeg": -43.9535,
+"lonDeg": -176.5597,
+"name": "Waitangi"
+},
+"guess|Pacific/Chatham|2026-03-29T01:00:00Z": {
+"how": "zone-city",
+"latDeg": -43.9535,
+"lonDeg": -176.5597,
+"name": "Waitangi"
+},
+"guess|Pacific/Chatham|2026-03-29T01:01:00Z": {
+"how": "zone-city",
+"latDeg": -43.9535,
+"lonDeg": -176.5597,
+"name": "Waitangi"
+},
+"guess|Pacific/Chatham|2026-10-25T00:59:30Z": {
+"how": "zone-city",
+"latDeg": -43.9535,
+"lonDeg": -176.5597,
+"name": "Waitangi"
+},
+"guess|Pacific/Chatham|2026-10-25T01:00:00Z": {
+"how": "zone-city",
+"latDeg": -43.9535,
+"lonDeg": -176.5597,
+"name": "Waitangi"
+},
+"guess|Pacific/Chatham|2026-11-01T05:59:59Z": {
+"how": "zone-city",
+"latDeg": -43.9535,
+"lonDeg": -176.5597,
+"name": "Waitangi"
+},
+"guess|Pacific/Chatham|2026-11-01T06:00:00Z": {
+"how": "zone-city",
+"latDeg": -43.9535,
+"lonDeg": -176.5597,
+"name": "Waitangi"
+},
+"guess|Pacific/Chatham|2026-12-04T12:00:00Z": {
+"how": "zone-city",
+"latDeg": -43.9535,
+"lonDeg": -176.5597,
+"name": "Waitangi"
+},
+"guess|Pacific/Chatham|2027-04-04T15:00:00Z": {
+"how": "zone-city",
+"latDeg": -43.9535,
+"lonDeg": -176.5597,
+"name": "Waitangi"
+},
+"guess|UTC|2026-03-29T00:59:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|UTC|2026-03-29T01:00:00Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"guess|UTC|2026-03-29T01:01:00Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"guess|UTC|2026-10-25T00:59:30Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"guess|UTC|2026-10-25T01:00:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|UTC|2026-11-01T05:59:59Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|UTC|2026-11-01T06:00:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|UTC|2026-12-04T12:00:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|UTC|2027-04-04T15:00:00Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"guess|null|2026-03-29T00:59:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|null|2026-03-29T01:00:00Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"guess|null|2026-03-29T01:01:00Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"guess|null|2026-10-25T00:59:30Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"guess|null|2026-10-25T01:00:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|null|2026-11-01T05:59:59Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|null|2026-11-01T06:00:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|null|2026-12-04T12:00:00Z": {
+"how": "offset",
+"latDeg": 51.5074,
+"lonDeg": -0.1278,
+"name": "London"
+},
+"guess|null|2027-04-04T15:00:00Z": {
+"how": "offset",
+"latDeg": 64.1466,
+"lonDeg": -21.9426,
+"name": "Reykjavik"
+},
+"lunar-eclipse|null|2026-12-04T00:00:00Z|auckland": {
+"kind": "penumbral",
+"local": null,
+"t": 1803165164142
+},
+"lunar-eclipse|null|2026-12-04T00:00:00Z|cairo": {
+"kind": "penumbral",
+"local": null,
+"t": 1803165164142
+},
+"lunar-eclipse|null|2026-12-04T00:00:00Z|lima": {
+"kind": "penumbral",
+"local": null,
+"t": 1803165164142
+},
+"lunar-eclipse|null|2026-12-04T00:00:00Z|madrid": {
+"kind": "penumbral",
+"local": null,
+"t": 1803165164142
+},
+"lunar-eclipse|null|2026-12-04T00:00:00Z|none": {
+"kind": "penumbral",
+"local": null,
+"t": 1803165164142
+},
+"lunar-eclipse|null|2026-12-04T00:00:00Z|reykjavik": {
+"kind": "penumbral",
+"local": null,
+"t": 1803165164142
+},
+"lunar-eclipse|null|2027-07-30T12:00:00Z|auckland": {
+"kind": "penumbral",
+"local": null,
+"t": 1818486824931
+},
+"lunar-eclipse|null|2027-07-30T12:00:00Z|cairo": {
+"kind": "penumbral",
+"local": null,
+"t": 1818486824931
+},
+"lunar-eclipse|null|2027-07-30T12:00:00Z|lima": {
+"kind": "penumbral",
+"local": null,
+"t": 1818486824931
+},
+"lunar-eclipse|null|2027-07-30T12:00:00Z|madrid": {
+"kind": "penumbral",
+"local": null,
+"t": 1818486824931
+},
+"lunar-eclipse|null|2027-07-30T12:00:00Z|none": {
+"kind": "penumbral",
+"local": null,
+"t": 1818486824931
+},
+"lunar-eclipse|null|2027-07-30T12:00:00Z|reykjavik": {
+"kind": "penumbral",
+"local": null,
+"t": 1818486824931
+},
+"lunar-eclipse|null|2027-08-02T11:00:00Z|auckland": {
+"kind": "penumbral",
+"local": null,
+"t": 1818486824931
+},
+"lunar-eclipse|null|2027-08-02T11:00:00Z|cairo": {
+"kind": "penumbral",
+"local": null,
+"t": 1818486824931
+},
+"lunar-eclipse|null|2027-08-02T11:00:00Z|lima": {
+"kind": "penumbral",
+"local": null,
+"t": 1818486824931
+},
+"lunar-eclipse|null|2027-08-02T11:00:00Z|madrid": {
+"kind": "penumbral",
+"local": null,
+"t": 1818486824931
+},
+"lunar-eclipse|null|2027-08-02T11:00:00Z|none": {
+"kind": "penumbral",
+"local": null,
+"t": 1818486824931
+},
+"lunar-eclipse|null|2027-08-02T11:00:00Z|reykjavik": {
+"kind": "penumbral",
+"local": null,
+"t": 1818486824931
+},
+"lunar-eclipse|null|2028-01-20T00:00:00Z|auckland": {
+"kind": "partial",
+"local": null,
+"t": 1846520378379
+},
+"lunar-eclipse|null|2028-01-20T00:00:00Z|cairo": {
+"kind": "partial",
+"local": null,
+"t": 1846520378379
+},
+"lunar-eclipse|null|2028-01-20T00:00:00Z|lima": {
+"kind": "partial",
+"local": null,
+"t": 1846520378379
+},
+"lunar-eclipse|null|2028-01-20T00:00:00Z|madrid": {
+"kind": "partial",
+"local": null,
+"t": 1846520378379
+},
+"lunar-eclipse|null|2028-01-20T00:00:00Z|none": {
+"kind": "partial",
+"local": null,
+"t": 1846520378379
+},
+"lunar-eclipse|null|2028-01-20T00:00:00Z|reykjavik": {
+"kind": "partial",
+"local": null,
+"t": 1846520378379
+},
+"lunar-eclipse|null|2028-07-15T00:00:00Z|auckland": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|null|2028-07-15T00:00:00Z|cairo": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|null|2028-07-15T00:00:00Z|lima": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|null|2028-07-15T00:00:00Z|madrid": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|null|2028-07-15T00:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|null|2028-07-15T00:00:00Z|reykjavik": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|null|2030-11-20T00:00:00Z|auckland": {
+"kind": "penumbral",
+"local": null,
+"t": 1923085652805
+},
+"lunar-eclipse|null|2030-11-20T00:00:00Z|cairo": {
+"kind": "penumbral",
+"local": null,
+"t": 1923085652805
+},
+"lunar-eclipse|null|2030-11-20T00:00:00Z|lima": {
+"kind": "penumbral",
+"local": null,
+"t": 1923085652805
+},
+"lunar-eclipse|null|2030-11-20T00:00:00Z|madrid": {
+"kind": "penumbral",
+"local": null,
+"t": 1923085652805
+},
+"lunar-eclipse|null|2030-11-20T00:00:00Z|none": {
+"kind": "penumbral",
+"local": null,
+"t": 1923085652805
+},
+"lunar-eclipse|null|2030-11-20T00:00:00Z|reykjavik": {
+"kind": "penumbral",
+"local": null,
+"t": 1923085652805
+},
+"lunar-eclipse|total|2026-12-04T00:00:00Z|auckland": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2026-12-04T00:00:00Z|cairo": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2026-12-04T00:00:00Z|lima": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2026-12-04T00:00:00Z|madrid": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2026-12-04T00:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2026-12-04T00:00:00Z|reykjavik": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2027-07-30T12:00:00Z|auckland": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2027-07-30T12:00:00Z|cairo": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2027-07-30T12:00:00Z|lima": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2027-07-30T12:00:00Z|madrid": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2027-07-30T12:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2027-07-30T12:00:00Z|reykjavik": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2027-08-02T11:00:00Z|auckland": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2027-08-02T11:00:00Z|cairo": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2027-08-02T11:00:00Z|lima": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2027-08-02T11:00:00Z|madrid": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2027-08-02T11:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2027-08-02T11:00:00Z|reykjavik": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2028-01-20T00:00:00Z|auckland": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2028-01-20T00:00:00Z|cairo": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2028-01-20T00:00:00Z|lima": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2028-01-20T00:00:00Z|madrid": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2028-01-20T00:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2028-01-20T00:00:00Z|reykjavik": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2028-07-15T00:00:00Z|auckland": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2028-07-15T00:00:00Z|cairo": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2028-07-15T00:00:00Z|lima": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2028-07-15T00:00:00Z|madrid": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2028-07-15T00:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2028-07-15T00:00:00Z|reykjavik": {
+"kind": "total",
+"local": null,
+"t": 1861894314549
+},
+"lunar-eclipse|total|2030-11-20T00:00:00Z|auckland": {
+"kind": "total",
+"local": null,
+"t": 1966518809907
+},
+"lunar-eclipse|total|2030-11-20T00:00:00Z|cairo": {
+"kind": "total",
+"local": null,
+"t": 1966518809907
+},
+"lunar-eclipse|total|2030-11-20T00:00:00Z|lima": {
+"kind": "total",
+"local": null,
+"t": 1966518809907
+},
+"lunar-eclipse|total|2030-11-20T00:00:00Z|madrid": {
+"kind": "total",
+"local": null,
+"t": 1966518809907
+},
+"lunar-eclipse|total|2030-11-20T00:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1966518809907
+},
+"lunar-eclipse|total|2030-11-20T00:00:00Z|reykjavik": {
+"kind": "total",
+"local": null,
+"t": 1966518809907
+},
+"solar-eclipse|annular|2026-12-04T00:00:00Z|auckland": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1801929572957
+},
+"solar-eclipse|annular|2026-12-04T00:00:00Z|cairo": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1801929572957
+},
+"solar-eclipse|annular|2026-12-04T00:00:00Z|lima": {
+"kind": "annular",
+"local": {
+"beginMs": 1801924342307,
+"beginsBelow": false,
+"endMs": 1801929844343,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.019564866109964538,
+"peakMs": 1801927041709,
+"visible": true
+},
+"t": 1801929572957
+},
+"solar-eclipse|annular|2026-12-04T00:00:00Z|madrid": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1801929572957
+},
+"solar-eclipse|annular|2026-12-04T00:00:00Z|none": {
+"kind": "annular",
+"local": null,
+"t": 1801929572957
+},
+"solar-eclipse|annular|2026-12-04T00:00:00Z|reykjavik": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1801929572957
+},
+"solar-eclipse|annular|2027-07-30T12:00:00Z|auckland": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2027-07-30T12:00:00Z|cairo": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2027-07-30T12:00:00Z|lima": {
+"kind": "annular",
+"local": {
+"beginMs": 1832501498902,
+"beginsBelow": false,
+"endMs": 1832512929728,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.6492754581890311,
+"peakMs": 1832506637900,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2027-07-30T12:00:00Z|madrid": {
+"kind": "annular",
+"local": {
+"beginMs": 1832513768409,
+"beginsBelow": false,
+"endMs": 1832522772009,
+"endsBelow": true,
+"kind": "partial",
+"obscuration": 0.822991371672608,
+"peakMs": 1832518533560,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2027-07-30T12:00:00Z|none": {
+"kind": "annular",
+"local": null,
+"t": 1832512062381
+},
+"solar-eclipse|annular|2027-07-30T12:00:00Z|reykjavik": {
+"kind": "annular",
+"local": {
+"beginMs": 1832513298779,
+"beginsBelow": false,
+"endMs": 1832519919291,
+"endsBelow": true,
+"kind": "partial",
+"obscuration": 0.1590873362653058,
+"peakMs": 1832516681506,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2027-08-02T11:00:00Z|auckland": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2027-08-02T11:00:00Z|cairo": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2027-08-02T11:00:00Z|lima": {
+"kind": "annular",
+"local": {
+"beginMs": 1832501498902,
+"beginsBelow": false,
+"endMs": 1832512929728,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.6492754581890311,
+"peakMs": 1832506637900,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2027-08-02T11:00:00Z|madrid": {
+"kind": "annular",
+"local": {
+"beginMs": 1832513768409,
+"beginsBelow": false,
+"endMs": 1832522772009,
+"endsBelow": true,
+"kind": "partial",
+"obscuration": 0.822991371672608,
+"peakMs": 1832518533560,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2027-08-02T11:00:00Z|none": {
+"kind": "annular",
+"local": null,
+"t": 1832512062381
+},
+"solar-eclipse|annular|2027-08-02T11:00:00Z|reykjavik": {
+"kind": "annular",
+"local": {
+"beginMs": 1832513298779,
+"beginsBelow": false,
+"endMs": 1832519919291,
+"endsBelow": true,
+"kind": "partial",
+"obscuration": 0.1590873362653058,
+"peakMs": 1832516681506,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2028-01-20T00:00:00Z|auckland": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2028-01-20T00:00:00Z|cairo": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2028-01-20T00:00:00Z|lima": {
+"kind": "annular",
+"local": {
+"beginMs": 1832501498902,
+"beginsBelow": false,
+"endMs": 1832512929728,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.6492754581890311,
+"peakMs": 1832506637900,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2028-01-20T00:00:00Z|madrid": {
+"kind": "annular",
+"local": {
+"beginMs": 1832513768409,
+"beginsBelow": false,
+"endMs": 1832522772009,
+"endsBelow": true,
+"kind": "partial",
+"obscuration": 0.822991371672608,
+"peakMs": 1832518533560,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2028-01-20T00:00:00Z|none": {
+"kind": "annular",
+"local": null,
+"t": 1832512062381
+},
+"solar-eclipse|annular|2028-01-20T00:00:00Z|reykjavik": {
+"kind": "annular",
+"local": {
+"beginMs": 1832513298779,
+"beginsBelow": false,
+"endMs": 1832519919291,
+"endsBelow": true,
+"kind": "partial",
+"obscuration": 0.1590873362653058,
+"peakMs": 1832516681506,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|annular|2028-07-15T00:00:00Z|auckland": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1906525678051
+},
+"solar-eclipse|annular|2028-07-15T00:00:00Z|cairo": {
+"kind": "annular",
+"local": {
+"beginMs": 1906515660906,
+"beginsBelow": false,
+"endMs": 1906524170684,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.6337658486082165,
+"peakMs": 1906519613472,
+"visible": true
+},
+"t": 1906525678051
+},
+"solar-eclipse|annular|2028-07-15T00:00:00Z|lima": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1906525678051
+},
+"solar-eclipse|annular|2028-07-15T00:00:00Z|madrid": {
+"kind": "annular",
+"local": {
+"beginMs": 1906517469989,
+"beginsBelow": true,
+"endMs": 1906524422925,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.6256851706920491,
+"peakMs": 1906520809568,
+"visible": true
+},
+"t": 1906525678051
+},
+"solar-eclipse|annular|2028-07-15T00:00:00Z|none": {
+"kind": "annular",
+"local": null,
+"t": 1906525678051
+},
+"solar-eclipse|annular|2028-07-15T00:00:00Z|reykjavik": {
+"kind": "annular",
+"local": {
+"beginMs": 1906520457241,
+"beginsBelow": false,
+"endMs": 1906526205840,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.24331154040802885,
+"peakMs": 1906523280278,
+"visible": true
+},
+"t": 1906525678051
+},
+"solar-eclipse|annular|2030-11-20T00:00:00Z|auckland": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1937114089744
+},
+"solar-eclipse|annular|2030-11-20T00:00:00Z|cairo": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1937114089744
+},
+"solar-eclipse|annular|2030-11-20T00:00:00Z|lima": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1937114089744
+},
+"solar-eclipse|annular|2030-11-20T00:00:00Z|madrid": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1937114089744
+},
+"solar-eclipse|annular|2030-11-20T00:00:00Z|none": {
+"kind": "annular",
+"local": null,
+"t": 1937114089744
+},
+"solar-eclipse|annular|2030-11-20T00:00:00Z|reykjavik": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1937114089744
+},
+"solar-eclipse|null|2026-12-04T00:00:00Z|auckland": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1801929572957
+},
+"solar-eclipse|null|2026-12-04T00:00:00Z|cairo": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1801929572957
+},
+"solar-eclipse|null|2026-12-04T00:00:00Z|lima": {
+"kind": "annular",
+"local": {
+"beginMs": 1801924342307,
+"beginsBelow": false,
+"endMs": 1801929844343,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.019564866109964538,
+"peakMs": 1801927041709,
+"visible": true
+},
+"t": 1801929572957
+},
+"solar-eclipse|null|2026-12-04T00:00:00Z|madrid": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1801929572957
+},
+"solar-eclipse|null|2026-12-04T00:00:00Z|none": {
+"kind": "annular",
+"local": null,
+"t": 1801929572957
+},
+"solar-eclipse|null|2026-12-04T00:00:00Z|reykjavik": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1801929572957
+},
+"solar-eclipse|null|2027-07-30T12:00:00Z|auckland": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1817201194636
+},
+"solar-eclipse|null|2027-07-30T12:00:00Z|cairo": {
+"kind": "total",
+"local": {
+"beginMs": 1817195584297,
+"beginsBelow": false,
+"endMs": 1817205364494,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.9476944024497628,
+"peakMs": 1817200544119,
+"visible": true
+},
+"t": 1817201194636
+},
+"solar-eclipse|null|2027-07-30T12:00:00Z|lima": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1817201194636
+},
+"solar-eclipse|null|2027-07-30T12:00:00Z|madrid": {
+"kind": "total",
+"local": {
+"beginMs": 1817192724371,
+"beginsBelow": false,
+"endMs": 1817200955081,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.8621770700098558,
+"peakMs": 1817196668532,
+"visible": true
+},
+"t": 1817201194636
+},
+"solar-eclipse|null|2027-07-30T12:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1817201194636
+},
+"solar-eclipse|null|2027-07-30T12:00:00Z|reykjavik": {
+"kind": "total",
+"local": {
+"beginMs": 1817195446718,
+"beginsBelow": false,
+"endMs": 1817198869856,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.05585481440954118,
+"peakMs": 1817197142576,
+"visible": true
+},
+"t": 1817201194636
+},
+"solar-eclipse|null|2027-08-02T11:00:00Z|auckland": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1832512062381
+},
+"solar-eclipse|null|2027-08-02T11:00:00Z|cairo": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1832512062381
+},
+"solar-eclipse|null|2027-08-02T11:00:00Z|lima": {
+"kind": "annular",
+"local": {
+"beginMs": 1832501498902,
+"beginsBelow": false,
+"endMs": 1832512929728,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.6492754581890311,
+"peakMs": 1832506637900,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|null|2027-08-02T11:00:00Z|madrid": {
+"kind": "annular",
+"local": {
+"beginMs": 1832513768409,
+"beginsBelow": false,
+"endMs": 1832522772009,
+"endsBelow": true,
+"kind": "partial",
+"obscuration": 0.822991371672608,
+"peakMs": 1832518533560,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|null|2027-08-02T11:00:00Z|none": {
+"kind": "annular",
+"local": null,
+"t": 1832512062381
+},
+"solar-eclipse|null|2027-08-02T11:00:00Z|reykjavik": {
+"kind": "annular",
+"local": {
+"beginMs": 1832513298779,
+"beginsBelow": false,
+"endMs": 1832519919291,
+"endsBelow": true,
+"kind": "partial",
+"obscuration": 0.1590873362653058,
+"peakMs": 1832516681506,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|null|2028-01-20T00:00:00Z|auckland": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1832512062381
+},
+"solar-eclipse|null|2028-01-20T00:00:00Z|cairo": {
+"kind": "annular",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1832512062381
+},
+"solar-eclipse|null|2028-01-20T00:00:00Z|lima": {
+"kind": "annular",
+"local": {
+"beginMs": 1832501498902,
+"beginsBelow": false,
+"endMs": 1832512929728,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.6492754581890311,
+"peakMs": 1832506637900,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|null|2028-01-20T00:00:00Z|madrid": {
+"kind": "annular",
+"local": {
+"beginMs": 1832513768409,
+"beginsBelow": false,
+"endMs": 1832522772009,
+"endsBelow": true,
+"kind": "partial",
+"obscuration": 0.822991371672608,
+"peakMs": 1832518533560,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|null|2028-01-20T00:00:00Z|none": {
+"kind": "annular",
+"local": null,
+"t": 1832512062381
+},
+"solar-eclipse|null|2028-01-20T00:00:00Z|reykjavik": {
+"kind": "annular",
+"local": {
+"beginMs": 1832513298779,
+"beginsBelow": false,
+"endMs": 1832519919291,
+"endsBelow": true,
+"kind": "partial",
+"obscuration": 0.1590873362653058,
+"peakMs": 1832516681506,
+"visible": true
+},
+"t": 1832512062381
+},
+"solar-eclipse|null|2028-07-15T00:00:00Z|auckland": {
+"kind": "total",
+"local": {
+"beginMs": 1847848701991,
+"beginsBelow": false,
+"endMs": 1847856179437,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.6767984196377915,
+"peakMs": 1847852612270,
+"visible": true
+},
+"t": 1847847324627
+},
+"solar-eclipse|null|2028-07-15T00:00:00Z|cairo": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|null|2028-07-15T00:00:00Z|lima": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|null|2028-07-15T00:00:00Z|madrid": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|null|2028-07-15T00:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1847847324627
+},
+"solar-eclipse|null|2028-07-15T00:00:00Z|reykjavik": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|null|2030-11-20T00:00:00Z|auckland": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1921819819626
+},
+"solar-eclipse|null|2030-11-20T00:00:00Z|cairo": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1921819819626
+},
+"solar-eclipse|null|2030-11-20T00:00:00Z|lima": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1921819819626
+},
+"solar-eclipse|null|2030-11-20T00:00:00Z|madrid": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1921819819626
+},
+"solar-eclipse|null|2030-11-20T00:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1921819819626
+},
+"solar-eclipse|null|2030-11-20T00:00:00Z|reykjavik": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1921819819626
+},
+"solar-eclipse|total|2026-12-04T00:00:00Z|auckland": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1817201194636
+},
+"solar-eclipse|total|2026-12-04T00:00:00Z|cairo": {
+"kind": "total",
+"local": {
+"beginMs": 1817195584297,
+"beginsBelow": false,
+"endMs": 1817205364494,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.9476944024497628,
+"peakMs": 1817200544119,
+"visible": true
+},
+"t": 1817201194636
+},
+"solar-eclipse|total|2026-12-04T00:00:00Z|lima": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1817201194636
+},
+"solar-eclipse|total|2026-12-04T00:00:00Z|madrid": {
+"kind": "total",
+"local": {
+"beginMs": 1817192724371,
+"beginsBelow": false,
+"endMs": 1817200955081,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.8621770700098558,
+"peakMs": 1817196668532,
+"visible": true
+},
+"t": 1817201194636
+},
+"solar-eclipse|total|2026-12-04T00:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1817201194636
+},
+"solar-eclipse|total|2026-12-04T00:00:00Z|reykjavik": {
+"kind": "total",
+"local": {
+"beginMs": 1817195446718,
+"beginsBelow": false,
+"endMs": 1817198869856,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.05585481440954118,
+"peakMs": 1817197142576,
+"visible": true
+},
+"t": 1817201194636
+},
+"solar-eclipse|total|2027-07-30T12:00:00Z|auckland": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1817201194636
+},
+"solar-eclipse|total|2027-07-30T12:00:00Z|cairo": {
+"kind": "total",
+"local": {
+"beginMs": 1817195584297,
+"beginsBelow": false,
+"endMs": 1817205364494,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.9476944024497628,
+"peakMs": 1817200544119,
+"visible": true
+},
+"t": 1817201194636
+},
+"solar-eclipse|total|2027-07-30T12:00:00Z|lima": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1817201194636
+},
+"solar-eclipse|total|2027-07-30T12:00:00Z|madrid": {
+"kind": "total",
+"local": {
+"beginMs": 1817192724371,
+"beginsBelow": false,
+"endMs": 1817200955081,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.8621770700098558,
+"peakMs": 1817196668532,
+"visible": true
+},
+"t": 1817201194636
+},
+"solar-eclipse|total|2027-07-30T12:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1817201194636
+},
+"solar-eclipse|total|2027-07-30T12:00:00Z|reykjavik": {
+"kind": "total",
+"local": {
+"beginMs": 1817195446718,
+"beginsBelow": false,
+"endMs": 1817198869856,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.05585481440954118,
+"peakMs": 1817197142576,
+"visible": true
+},
+"t": 1817201194636
+},
+"solar-eclipse|total|2027-08-02T11:00:00Z|auckland": {
+"kind": "total",
+"local": {
+"beginMs": 1847848701991,
+"beginsBelow": false,
+"endMs": 1847856179437,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.6767984196377915,
+"peakMs": 1847852612270,
+"visible": true
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2027-08-02T11:00:00Z|cairo": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2027-08-02T11:00:00Z|lima": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2027-08-02T11:00:00Z|madrid": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2027-08-02T11:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1847847324627
+},
+"solar-eclipse|total|2027-08-02T11:00:00Z|reykjavik": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2028-01-20T00:00:00Z|auckland": {
+"kind": "total",
+"local": {
+"beginMs": 1847848701991,
+"beginsBelow": false,
+"endMs": 1847856179437,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.6767984196377915,
+"peakMs": 1847852612270,
+"visible": true
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2028-01-20T00:00:00Z|cairo": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2028-01-20T00:00:00Z|lima": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2028-01-20T00:00:00Z|madrid": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2028-01-20T00:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1847847324627
+},
+"solar-eclipse|total|2028-01-20T00:00:00Z|reykjavik": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2028-07-15T00:00:00Z|auckland": {
+"kind": "total",
+"local": {
+"beginMs": 1847848701991,
+"beginsBelow": false,
+"endMs": 1847856179437,
+"endsBelow": false,
+"kind": "partial",
+"obscuration": 0.6767984196377915,
+"peakMs": 1847852612270,
+"visible": true
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2028-07-15T00:00:00Z|cairo": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2028-07-15T00:00:00Z|lima": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2028-07-15T00:00:00Z|madrid": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2028-07-15T00:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1847847324627
+},
+"solar-eclipse|total|2028-07-15T00:00:00Z|reykjavik": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1847847324627
+},
+"solar-eclipse|total|2030-11-20T00:00:00Z|auckland": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1921819819626
+},
+"solar-eclipse|total|2030-11-20T00:00:00Z|cairo": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1921819819626
+},
+"solar-eclipse|total|2030-11-20T00:00:00Z|lima": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1921819819626
+},
+"solar-eclipse|total|2030-11-20T00:00:00Z|madrid": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1921819819626
+},
+"solar-eclipse|total|2030-11-20T00:00:00Z|none": {
+"kind": "total",
+"local": null,
+"t": 1921819819626
+},
+"solar-eclipse|total|2030-11-20T00:00:00Z|reykjavik": {
+"kind": "total",
+"local": {
+"reason": "outside",
+"visible": false
+},
+"t": 1921819819626
+},
+"solstice|december|2026-12-04T00:00:00Z|auckland": {
+"kind": "december",
+"local": null,
+"t": 1797886222187
+},
+"solstice|december|2026-12-04T00:00:00Z|cairo": {
+"kind": "december",
+"local": null,
+"t": 1797886222187
+},
+"solstice|december|2026-12-04T00:00:00Z|lima": {
+"kind": "december",
+"local": null,
+"t": 1797886222187
+},
+"solstice|december|2026-12-04T00:00:00Z|madrid": {
+"kind": "december",
+"local": null,
+"t": 1797886222187
+},
+"solstice|december|2026-12-04T00:00:00Z|none": {
+"kind": "december",
+"local": null,
+"t": 1797886222187
+},
+"solstice|december|2026-12-04T00:00:00Z|reykjavik": {
+"kind": "december",
+"local": null,
+"t": 1797886222187
+},
+"solstice|december|2027-07-30T12:00:00Z|auckland": {
+"kind": "december",
+"local": null,
+"t": 1829443338622
+},
+"solstice|december|2027-07-30T12:00:00Z|cairo": {
+"kind": "december",
+"local": null,
+"t": 1829443338622
+},
+"solstice|december|2027-07-30T12:00:00Z|lima": {
+"kind": "december",
+"local": null,
+"t": 1829443338622
+},
+"solstice|december|2027-07-30T12:00:00Z|madrid": {
+"kind": "december",
+"local": null,
+"t": 1829443338622
+},
+"solstice|december|2027-07-30T12:00:00Z|none": {
+"kind": "december",
+"local": null,
+"t": 1829443338622
+},
+"solstice|december|2027-07-30T12:00:00Z|reykjavik": {
+"kind": "december",
+"local": null,
+"t": 1829443338622
+},
+"solstice|december|2027-08-02T11:00:00Z|auckland": {
+"kind": "december",
+"local": null,
+"t": 1829443338622
+},
+"solstice|december|2027-08-02T11:00:00Z|cairo": {
+"kind": "december",
+"local": null,
+"t": 1829443338622
+},
+"solstice|december|2027-08-02T11:00:00Z|lima": {
+"kind": "december",
+"local": null,
+"t": 1829443338622
+},
+"solstice|december|2027-08-02T11:00:00Z|madrid": {
+"kind": "december",
+"local": null,
+"t": 1829443338622
+},
+"solstice|december|2027-08-02T11:00:00Z|none": {
+"kind": "december",
+"local": null,
+"t": 1829443338622
+},
+"solstice|december|2027-08-02T11:00:00Z|reykjavik": {
+"kind": "december",
+"local": null,
+"t": 1829443338622
+},
+"solstice|december|2028-01-20T00:00:00Z|auckland": {
+"kind": "december",
+"local": null,
+"t": 1860999605734
+},
+"solstice|december|2028-01-20T00:00:00Z|cairo": {
+"kind": "december",
+"local": null,
+"t": 1860999605734
+},
+"solstice|december|2028-01-20T00:00:00Z|lima": {
+"kind": "december",
+"local": null,
+"t": 1860999605734
+},
+"solstice|december|2028-01-20T00:00:00Z|madrid": {
+"kind": "december",
+"local": null,
+"t": 1860999605734
+},
+"solstice|december|2028-01-20T00:00:00Z|none": {
+"kind": "december",
+"local": null,
+"t": 1860999605734
+},
+"solstice|december|2028-01-20T00:00:00Z|reykjavik": {
+"kind": "december",
+"local": null,
+"t": 1860999605734
+},
+"solstice|december|2028-07-15T00:00:00Z|auckland": {
+"kind": "december",
+"local": null,
+"t": 1860999605734
+},
+"solstice|december|2028-07-15T00:00:00Z|cairo": {
+"kind": "december",
+"local": null,
+"t": 1860999605734
+},
+"solstice|december|2028-07-15T00:00:00Z|lima": {
+"kind": "december",
+"local": null,
+"t": 1860999605734
+},
+"solstice|december|2028-07-15T00:00:00Z|madrid": {
+"kind": "december",
+"local": null,
+"t": 1860999605734
+},
+"solstice|december|2028-07-15T00:00:00Z|none": {
+"kind": "december",
+"local": null,
+"t": 1860999605734
+},
+"solstice|december|2028-07-15T00:00:00Z|reykjavik": {
+"kind": "december",
+"local": null,
+"t": 1860999605734
+},
+"solstice|december|2030-11-20T00:00:00Z|auckland": {
+"kind": "december",
+"local": null,
+"t": 1924114175689
+},
+"solstice|december|2030-11-20T00:00:00Z|cairo": {
+"kind": "december",
+"local": null,
+"t": 1924114175689
+},
+"solstice|december|2030-11-20T00:00:00Z|lima": {
+"kind": "december",
+"local": null,
+"t": 1924114175689
+},
+"solstice|december|2030-11-20T00:00:00Z|madrid": {
+"kind": "december",
+"local": null,
+"t": 1924114175689
+},
+"solstice|december|2030-11-20T00:00:00Z|none": {
+"kind": "december",
+"local": null,
+"t": 1924114175689
+},
+"solstice|december|2030-11-20T00:00:00Z|reykjavik": {
+"kind": "december",
+"local": null,
+"t": 1924114175689
+},
+"solstice|june|2026-12-04T00:00:00Z|auckland": {
+"kind": "june",
+"local": null,
+"t": 1813587033792
+},
+"solstice|june|2026-12-04T00:00:00Z|cairo": {
+"kind": "june",
+"local": null,
+"t": 1813587033792
+},
+"solstice|june|2026-12-04T00:00:00Z|lima": {
+"kind": "june",
+"local": null,
+"t": 1813587033792
+},
+"solstice|june|2026-12-04T00:00:00Z|madrid": {
+"kind": "june",
+"local": null,
+"t": 1813587033792
+},
+"solstice|june|2026-12-04T00:00:00Z|none": {
+"kind": "june",
+"local": null,
+"t": 1813587033792
+},
+"solstice|june|2026-12-04T00:00:00Z|reykjavik": {
+"kind": "june",
+"local": null,
+"t": 1813587033792
+},
+"solstice|june|2027-07-30T12:00:00Z|auckland": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2027-07-30T12:00:00Z|cairo": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2027-07-30T12:00:00Z|lima": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2027-07-30T12:00:00Z|madrid": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2027-07-30T12:00:00Z|none": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2027-07-30T12:00:00Z|reykjavik": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2027-08-02T11:00:00Z|auckland": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2027-08-02T11:00:00Z|cairo": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2027-08-02T11:00:00Z|lima": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2027-08-02T11:00:00Z|madrid": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2027-08-02T11:00:00Z|none": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2027-08-02T11:00:00Z|reykjavik": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2028-01-20T00:00:00Z|auckland": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2028-01-20T00:00:00Z|cairo": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2028-01-20T00:00:00Z|lima": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2028-01-20T00:00:00Z|madrid": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2028-01-20T00:00:00Z|none": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2028-01-20T00:00:00Z|reykjavik": {
+"kind": "june",
+"local": null,
+"t": 1845144102742
+},
+"solstice|june|2028-07-15T00:00:00Z|auckland": {
+"kind": "june",
+"local": null,
+"t": 1876700897389
+},
+"solstice|june|2028-07-15T00:00:00Z|cairo": {
+"kind": "june",
+"local": null,
+"t": 1876700897389
+},
+"solstice|june|2028-07-15T00:00:00Z|lima": {
+"kind": "june",
+"local": null,
+"t": 1876700897389
+},
+"solstice|june|2028-07-15T00:00:00Z|madrid": {
+"kind": "june",
+"local": null,
+"t": 1876700897389
+},
+"solstice|june|2028-07-15T00:00:00Z|none": {
+"kind": "june",
+"local": null,
+"t": 1876700897389
+},
+"solstice|june|2028-07-15T00:00:00Z|reykjavik": {
+"kind": "june",
+"local": null,
+"t": 1876700897389
+},
+"solstice|june|2030-11-20T00:00:00Z|auckland": {
+"kind": "june",
+"local": null,
+"t": 1939814220322
+},
+"solstice|june|2030-11-20T00:00:00Z|cairo": {
+"kind": "june",
+"local": null,
+"t": 1939814220322
+},
+"solstice|june|2030-11-20T00:00:00Z|lima": {
+"kind": "june",
+"local": null,
+"t": 1939814220322
+},
+"solstice|june|2030-11-20T00:00:00Z|madrid": {
+"kind": "june",
+"local": null,
+"t": 1939814220322
+},
+"solstice|june|2030-11-20T00:00:00Z|none": {
+"kind": "june",
+"local": null,
+"t": 1939814220322
+},
+"solstice|june|2030-11-20T00:00:00Z|reykjavik": {
+"kind": "june",
+"local": null,
+"t": 1939814220322
+},
+"station-pass|2026-09-08T00:00:00Z|auckland": {
+"t": 1788831366958.2568,
+"window": [
+1788831262031.25,
+1788831472031.25
+]
+},
+"station-pass|2026-09-08T00:00:00Z|cairo": {
+"t": 1788834724906.4136,
+"window": [
+1788834583593.75,
+1788834865781.25
+]
+},
+"station-pass|2026-09-08T00:00:00Z|lima": {
+"t": 1788863231728.1082,
+"window": [
+1788863077968.75,
+1788863386406.25
+]
+},
+"station-pass|2026-09-08T00:00:00Z|madrid": {
+"t": 1788894456930.2324,
+"window": [
+1788894311718.75,
+1788894602343.75
+]
+},
+"station-pass|2026-09-08T00:00:00Z|none": null,
+"station-pass|2026-09-08T00:00:00Z|reykjavik": {
+"t": 1788828223699.806,
+"window": [
+1788828195468.75,
+1788828252656.25
+]
+},
+"station-pass|2026-09-10T06:00:00Z|auckland": {
+"t": 1789147963289.1973,
+"window": [
+1789147858593.75,
+1789148069531.25
+]
+},
+"station-pass|2026-09-10T06:00:00Z|cairo": {
+"t": 1789061797227.646,
+"window": [
+1789061715468.75,
+1789061878593.75
+]
+},
+"station-pass|2026-09-10T06:00:00Z|lima": {
+"t": 1789036132893.415,
+"window": [
+1789035933281.25,
+1789036334531.25
+]
+},
+"station-pass|2026-09-10T06:00:00Z|madrid": {
+"t": 1789067352575.2026,
+"window": [
+1789067154843.75,
+1789067550468.75
+]
+},
+"station-pass|2026-09-10T06:00:00Z|none": null,
+"station-pass|2026-09-10T06:00:00Z|reykjavik": {
+"t": 1789084668035.797,
+"window": [
+1789084635468.75,
+1789084700156.25
+]
+},
+"station-pass|2026-09-13T16:00:00Z|auckland": {
+"t": 1789320851443.3525,
+"window": [
+1789320656718.75,
+1789321048593.75
+]
+},
+"station-pass|2026-09-13T16:00:00Z|cairo": {
+"t": 1789336017462.5762,
+"window": [
+1789335977343.75,
+1789336057031.25
+]
+},
+"station-pass|2026-09-13T16:00:00Z|lima": {
+"t": 1789328258284.771,
+"window": [
+1789328054531.25,
+1789328459531.25
+]
+},
+"station-pass|2026-09-13T16:00:00Z|madrid": {
+"t": 1789329639783.829,
+"window": [
+1789329493593.75,
+1789329786093.75
+]
+},
+"station-pass|2026-09-13T16:00:00Z|none": null,
+"station-pass|2026-09-13T16:00:00Z|reykjavik": {
+"t": 1789424671167.2695,
+"window": [
+1789424637656.25,
+1789424704218.75
+]
+}
+}
+}
