@@ -20,18 +20,22 @@ jobs:
           red=0
           for size in A4 Letter; do
             printf '@page{size:%s}\n' $size > $S/audience/size-$size.css
-            for p in worksheets $(cd $S && ls -d worksheets/*/ | sed 's:/$::') families curious; do
+            for p in $(cd $S && for L in "" $(ls -d ??/ 2>/dev/null | sed 's:/$::'); do pre=${L:+$L/}; [ -d "$pre"worksheets ] || continue; echo "$pre"worksheets; ls -d "$pre"worksheets/*/ | sed 's:/$::'; echo "$pre"families "$pre"curious; done); do
               n=$(echo $p | tr / -); f=$S/$p/index.html; cp $f /tmp/keep.html
               sed -i "s#</head>#<link rel=\"stylesheet\" href=\"/audience/size-$size.css\"></head>#" $f
               timeout 120 google-chrome --no-sandbox --headless=new --disable-gpu --no-pdf-header-footer --user-data-dir=/tmp/prof-$size-$n --print-to-pdf=out/$n-$size.pdf "http://127.0.0.1:8366/$p/" >/dev/null 2>&1
               cp /tmp/keep.html $f
               pages=$(pdfinfo out/$n-$size.pdf | awk '/^Pages/{print $2}'); box=$(pdfinfo out/$n-$size.pdf | awk '/^Page size/{print $3"x"$5}')
-              want=1; [ $p = worksheets ] && want=$(ls -d $S/worksheets/*/ | wc -l); case $p in families|curious) want=$pages;; esac
+              want=1; case $p in worksheets|??/worksheets) want=$(ls -d $S/$p/*/ | wc -l);; *families|*curious) want=$pages;; esac
               if [ "$pages" = "$want" ]; then echo "GREEN $n $size pages $pages size $box"; else echo "RED $n $size pages $pages want $want"; red=1; fi
               pdftoppm -r 60 -png out/$n-$size.pdf out/$n-$size
             done
           done 2>&1 | tee out/print.txt
           grep -q '^RED' out/print.txt && red=1
+          for L in he ar; do [ -d $S/$L/worksheets ] || continue; for pg in families worksheets; do
+            timeout 120 google-chrome --no-sandbox --headless=new --disable-gpu --hide-scrollbars --window-size=1440,1800 --screenshot=out/rtl-$L-$pg-1440.png "http://127.0.0.1:8366/$L/$pg/" >/dev/null 2>&1
+            timeout 120 google-chrome --no-sandbox --headless=new --disable-gpu --hide-scrollbars --window-size=390,1600 --force-device-scale-factor=2 --screenshot=out/rtl-$L-$pg-390.png "http://127.0.0.1:8366/$L/$pg/" >/dev/null 2>&1
+          done; done
           u=http://127.0.0.1:8366/welcome/sky/
           node tools/cdp.mjs $u look-hello/sound-probe.js --width=1440 --height=900 --autoplay --shot-dir=out > out/sound-desk.json 2>out/sound-desk.err
           node tools/cdp.mjs $u look-hello/sound-probe.js --mobile --width=390 --height=844 --autoplay --shot-dir=out > out/sound-phone.json 2>out/sound-phone.err
