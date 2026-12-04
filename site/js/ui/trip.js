@@ -664,10 +664,16 @@ export function createTrip(ctx) {
    * does not carry it, and a shared link opens the trip at the recipient's own place.
    * `ctx.guessPlace` exists so a test, or a browser check, can stub the guess.
    */
+  // The guess from the clock is the same for a minute (sky/guessplace.js), and a trip asks for the place at nearly
+  // every stop: kept for the minute it was made in (forge #798).
+  let guessKept = { minute: NaN, place: null };
   function placeOf() {
     if (ctx.observer) return ctx.observer;
     try {
-      return typeof ctx.guessPlace === 'function' ? ctx.guessPlace() : guessObserver(CITIES);
+      if (typeof ctx.guessPlace === 'function') return ctx.guessPlace();
+      const minute = Math.floor(Date.now() / 60000);
+      if (guessKept.minute !== minute) guessKept = { minute, place: guessObserver(CITIES) };
+      return guessKept.place && { ...guessKept.place };
     } catch {
       return null;
     }
@@ -813,6 +819,9 @@ export function createTrip(ctx) {
     const stops = [];
     const dropped = [];
     for (const stop of tour.stops) {
+      // A card's plan gives the page a turn between stops: every trip is planned at once at boot, and the stops'
+      // targets, the place and the loaded records together were still one 70-100 ms task on a runner (forge #798).
+      if (!searchEvents) await nextTask();
       // An `{event:}` stop is resolved HERE as well as at its turn, so the count on the intro card
       // is honest: an event nobody can find is a stop nobody can show. ISO and `now` always
       // resolve and are not asked. data/events.js answers null for one it cannot find in 400 days.
@@ -1990,6 +1999,14 @@ export function createTrip(ctx) {
   // pass stop's card describes that pass (noteFor).
   let lastEvent = null;
 
+  /** The page's turn, then on: `scheduler.yield()` where the browser has it, else a timer; at once outside one. */
+  function nextTask() {
+    if (typeof document === 'undefined') return Promise.resolve();
+    const sch = globalThis.scheduler;
+    if (sch && typeof sch.yield === 'function') return sch.yield();
+    return new Promise((resolve) => setTimeout(resolve, 0));
+  }
+
   function isEventTime(time) {
     return !!time && typeof time === 'object' && time.event !== undefined;
   }
@@ -1998,8 +2015,9 @@ export function createTrip(ctx) {
   function eventCanResolve(time) {
     const [type, which] = String(time.event).split('.');
     if (which !== 'next') return false;
-    const records = typeof ctx.records === 'function' ? ctx.records() : [];
-    return eventSearchable(type, type === 'station-pass' ? placeOf() : null, records, { kind: time.kind || null });
+    if (type !== 'station-pass') return eventSearchable(type, null, [], { kind: time.kind || null });
+    const records = typeof ctx.recordsFor === 'function' ? ctx.recordsFor('stations') : typeof ctx.records === 'function' ? ctx.records() : [];
+    return eventSearchable(type, placeOf(), records, { kind: time.kind || null });
   }
 
   /**
