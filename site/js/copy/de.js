@@ -2013,6 +2013,10 @@ export const COPY = {
     "title": "Das Modell gleichmäßig beleuchten, damit man es im Schatten sehen kann. Nicht das echte Licht.",
     "note": "Unsere Lampe, nicht das echte Licht."
   },
+  "frame": {
+    "label": "Mitdrehen",
+    "title": "Gedrückt dreht sich die Kamera mit dieser Welt, sodass derselbe Boden im Blick bleibt. Nicht gedrückt bleibt sie gegenüber den Sternen stehen."
+  },
   "ephemeris": {
     "drawn": "Nach JPL Horizons gezeichnet, interpoliert: auf etwa {km} km genau an der eigenen Bahn des JPL.",
     "note": "Die Karte kennt den Weg für diesen Tag, von JPL Horizons, auf etwa {km} km genau.",

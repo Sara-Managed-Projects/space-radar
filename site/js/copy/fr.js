@@ -2016,6 +2016,10 @@ export const COPY = {
     "title": "Éclairer le modèle uniformément, pour le voir dans l’ombre. Ce n’est pas la vraie lumière.",
     "note": "Notre lampe, pas la vraie lumière."
   },
+  "frame": {
+    "label": "Tourner avec",
+    "title": "Activé, la caméra tourne avec ce monde : le même sol reste en vue. Désactivé, elle reste fixe par rapport aux étoiles."
+  },
   "ephemeris": {
     "drawn": "Dessiné d’après JPL Horizons, interpolé : à environ {km} km de la trajectoire de JPL.",
     "note": "La carte garde sa trajectoire pour ce jour-là, d’après JPL Horizons, précise à environ {km} km.",

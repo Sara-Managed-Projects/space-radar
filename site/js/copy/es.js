@@ -1865,6 +1865,10 @@ export const COPY = {
     title: "Iluminar el modelo de forma uniforme, para poder verlo en la sombra. No es la luz real.",
     note: "Nuestra lámpara, no la luz real."
   },
+  "frame": {
+    "label": "Girar con él",
+    "title": "Pulsado, la cámara gira con este mundo y el mismo suelo sigue a la vista. Sin pulsar, la cámara se queda quieta respecto a las estrellas."
+  },
   ephemeris: {
     drawn: "Dibujado a partir de JPL Horizons, interpolado: con un margen de unos {km} km respecto a la trayectoria del propio JPL.",
     note: "El mapa guarda su trayectoria de ese día, de JPL Horizons, con una precisión de unos {km} km.",
