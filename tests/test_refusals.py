@@ -1350,7 +1350,7 @@ TOUR_CASES: list[tuple[str, str, str]] = [
     ("a kind of sky the ground view does not have",
      "        darkness: town\n", "        darkness: village\n"),
     ("a kind of sky on a stop that is not seen from the ground",
-     "        distance_km: 900\n        time: tonight\n", "        distance_km: 900\n        darkness: dark\n        time: tonight\n"),
+     "        distance_km: 1800\n        look_down: true\n        time: tonight\n", "        distance_km: 1800\n        look_down: true\n        darkness: dark\n        time: tonight\n"),
     ("a shower the card picked, when which one is next depends on the visitor's date",
      "        look: {shower: next}", "        look: {shower: perseids}"),
     ("a count from a catalogue the trip never loads",
