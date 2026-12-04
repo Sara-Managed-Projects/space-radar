@@ -59,6 +59,23 @@ check(log.slice(0, -1).every((b) => !b.mips) && log[7].mips === true, 'the mip c
 check(tex.image && tex.image.width === 4096 && tex.source.dataReady && tex.mipmaps.length === 0 && tex.generateMipmaps === true, 'whole: the texture wears its bitmap, so a restored context uploads it again');
 check(tex.flipY === false && tex.minFilter === 'LinearMipmapLinear' && tex.magFilter === 'Linear' && tex.anisotropy === 8 && tex.colorSpace === 'srgb' && tex.format === 'RGBA', 'the same filters, anisotropy, colour space and format as the whole-map path');
 
+// Paced by fences: a band is sent only once the GPU has signalled the one before; every fence is deleted.
+const glLog = [];
+let polls = 0;
+const fakeGl = {
+  SYNC_GPU_COMMANDS_COMPLETE: 1, SYNC_STATUS: 2, SIGNALED: 3, UNSIGNALED: 4,
+  fenceSync() { const f = { n: glLog.length, polled: 0 }; glLog.push('fence'); return f; },
+  flush() { glLog.push('flush'); },
+  getSyncParameter(f) { polls += 1; f.polled += 1; return f.polled >= 3 ? 3 : 4; }, // the GPU takes three asks
+  deleteSync() { glLog.push('delete'); },
+  isContextLost() { return false; },
+};
+const paced = { ...makeRenderer([]), getContext: () => fakeGl, copyTextureToTexture() { glLog.push('band'); } };
+await loadInStrips(THREE, paced, 'textures/4k/earth_day_12.webp', { idle });
+const seq = glLog.join(' ');
+check(seq === Array.from({ length: 8 }, () => 'band fence flush delete').join(' '), `each band, then its fence sent, and the next band only after the fence signalled and was deleted: ${seq.slice(0, 80)}`);
+check(polls === 24, `the fence is asked at idle moments until it signals (${polls} asks for 8 fences)`);
+
 const logM = [];
 const mono = await loadInStrips(THREE, makeRenderer(logM), 'textures/4k/earth_water.webp', { mono: true, idle });
 check(made.opts.colorSpaceConversion === 'none' && mono.format === 'Red' && mono.colorSpace === '', 'a one-channel map: no colour conversion, R8, no colour space (as main.js sets it)');

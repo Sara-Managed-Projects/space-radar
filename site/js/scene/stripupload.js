@@ -7,8 +7,8 @@
 // WHY. The 4k maps of scene/texturetiers.js went up whole: one texSubImage2D of 4096 x 2048 inside a frame,
 // 745 ms on a loaded laptop's CPU profile and 1.4 s on a runner's software GPU, one long task each. Here the
 // file is decoded off the main thread (createImageBitmap) and copied into a texture that already has its
-// storage, ROWS rows per idle moment (renderer.copyTextureToTexture with a source region), and the mip chain
-// is made once, after the last band. The texture is handed over only when it is whole, as before, so what is
+// storage, ROWS rows per idle moment (renderer.copyTextureToTexture with a source region), each band only once
+// the GPU has taken the one before (a fence), and the mip chain is made once, after the last band. The texture is handed over only when it is whole, as before, so what is
 // drawn is the same picture: the same file, turned over the same way (the bitmap is decoded upside down, which
 // is what UNPACK_FLIP_Y did to the image), unpremultiplied, with the colour conversion three asks for an
 // sRGB map (none for a one-channel one), the same format, filters and anisotropy, the same mips.
@@ -35,6 +35,27 @@ export function mipLevels(width, height) {
 }
 
 const defaultIdle = (fn) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 1000 }) : setTimeout(fn, 16));
+
+/** A fence after the commands so far, sent on its way; null without WebGL 2 syncs. */
+function makeFence(gl) {
+  if (!gl || typeof gl.fenceSync !== 'function') return null;
+  const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  gl.flush();
+  return f;
+}
+
+/** Until the GPU has done everything before `fence`, asked again at each idle moment; at most FENCE_WAIT_MS. */
+export const FENCE_WAIT_MS = 5000;
+async function waitForFence(gl, fence, idle) {
+  const t0 = Date.now();
+  try {
+    while (gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED && Date.now() - t0 < FENCE_WAIT_MS && !(gl.isContextLost && gl.isContextLost())) {
+      await new Promise((resolve) => idle(resolve));
+    }
+  } finally {
+    gl.deleteSync(fence);
+  }
+}
 
 export async function loadInStrips(THREE, renderer, url, { mono = false, anisotropy = 1, rows = STRIP_ROWS, idle = defaultIdle } = {}) {
   if (typeof createImageBitmap !== 'function' || typeof fetch !== 'function') throw new Error('no createImageBitmap');
@@ -66,15 +87,24 @@ export async function loadInStrips(THREE, renderer, url, { mono = false, anisotr
   const plan = stripPlan(width, height, rows);
   const box = new THREE.Box2(new THREE.Vector2(), new THREE.Vector2());
   const at = new THREE.Vector2();
+  const gl = typeof renderer.getContext === 'function' ? renderer.getContext() : null;
+  let fence = null;
   try {
     for (let i = 0; i < plan.length; i += 1) {
       await new Promise((resolve) => idle(resolve));
+      // The GPU has taken the band before (its fence has signalled), or a band waits: measured on a runner
+      // (tests/probes/look/upload-log.js), seven bands sent a second apart each cost 3 to 11 ms and the eighth
+      // 720 ms, the browser waiting for room to hand over bytes the GPU had not consumed yet.
+      if (fence) { await waitForFence(gl, fence, idle); fence = null; }
       const { y, h } = plan[i];
       box.min.set(0, y); box.max.set(width, y + h); at.set(0, y);
       dst.generateMipmaps = i === plan.length - 1; // the chain once, after the last band
       renderer.copyTextureToTexture(src, dst, box, at);
+      fence = makeFence(gl);
     }
+    if (fence) { await waitForFence(gl, fence, idle); fence = null; }
   } catch (e) {
+    if (fence && gl) gl.deleteSync(fence);
     dst.dispose();
     if (bitmap.close) bitmap.close();
     throw e;
