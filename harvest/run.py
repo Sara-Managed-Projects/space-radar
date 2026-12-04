@@ -58,6 +58,7 @@ def run(
     log=print,
     slack_s: int = 0,
     force_due: set[str] | None = None,
+    force=None,
     finish=None,
     deadline: float | None = None,
 ) -> dict:
@@ -71,6 +72,10 @@ def run(
     seconds either side of the hour, and a one-hour source whose copy is 59 min 58 s old would otherwise
     wait for the next run and be two hours old. The Lambda passes 300.
     `force_due`: source ids fetched this run whatever their cadence (publish.force_due says which).
+    `force`: source ids a PERSON asked for now (the Lambda event's `"force": [...]`, the CLI's `--force`): each is fetched
+    whatever its due time, and its copy is stamped with the real clock at its fetch -- `fetched_at` and `valid_until` are
+    when it was really read, even under `now` (a rehearsal clock moves the others, never a forced row). An id that is no
+    row is refused (ForceError) before anything is fetched; with `only`, force can name only that row.
     `finish(store, manifest, previous, sources, now, log)`: runs after the last source and BEFORE the index
     is written (publish.finish: the keep-last-good rule, the cuts and the column twins).
     `deadline`: a time.monotonic() value. A source not yet started when it has passed is not started: its
@@ -87,7 +92,8 @@ def run(
     previous = snap.read_index(store)
     manifest = snap.Manifest()
 
-    force_due = force_due or set()
+    forced = check_force(force, sources, only)
+    force_due = set(force_due or set()) | forced
     # The most overdue source goes first, so that when the deadline cuts a run short it is the freshest
     # copies that wait, never the same stale ones twice. The manifest keeps the registry's order.
     def overdue_first(s: Source):
@@ -107,7 +113,9 @@ def run(
                                                    error="the run ran out of time before this source; it goes first next run")
             log(_line(source, manifest.snapshots[source.id]))
             continue
-        outcome = run_source(store, source, prev, now=now, dry_run=dry_run, env=env, fetcher=fetcher, sleep=sleep,
+        # A forced row is stamped with the wall clock read at its own fetch, never the run's (possibly rehearsed) clock.
+        when = snap.utcnow() if source.id in forced else now
+        outcome = run_source(store, source, prev, now=when, dry_run=dry_run, env=env, fetcher=fetcher, sleep=sleep,
                              slack_s=slack_s, force=source.id in force_due)
         manifest.snapshots[source.id] = outcome.entry
         log(_line(source, outcome.entry))
@@ -122,6 +130,29 @@ def run(
         snap.write_index(store, manifest, generated_at=generated_at, started_at=started,
                          duration_ms=duration_ms, runner=runner)
     return doc
+
+
+class ForceError(ValueError):
+    """A `force` that names no row, or a row `only` does not run: refused before anything is fetched."""
+
+
+def check_force(force, sources: list[Source], only: str | None = None) -> set[str]:
+    """The ids of a `force` request, checked: a list of row ids (a single id as a string is taken as one). Pure."""
+    if force is None or force == []:
+        return set()
+    if isinstance(force, str):
+        force = [force]
+    if not isinstance(force, (list, tuple, set)) or not all(isinstance(x, str) and x for x in force):
+        raise ForceError(f"force must be a list of source ids, got {force!r}")
+    known = {s.id for s in sources}
+    unknown = sorted(set(force) - known)
+    if unknown:
+        raise ForceError(f"force: no such source {', '.join(repr(u) for u in unknown)}. Sources: {', '.join(sorted(known))}")
+    if only:
+        other = sorted(set(force) - {only})
+        if other:
+            raise ForceError(f"force names {', '.join(other)}, but only {only!r} runs: force applies to the `only` row")
+    return set(force)
 
 
 def _overridden(now: datetime) -> bool:
@@ -158,10 +189,11 @@ def run_source(store, source: Source, prev: snap.Entry, *, now: datetime, dry_ru
         return done(_carry(prev, status="error", error=str(e)))
 
     try:
-        # A parser that fetches for itself (one does: sdo_aia, a folder listing and then a picture,
-        # internal spec 0076 W1-d) answers with Fetched's own fields; the rest of the run is the same.
+        # A parser that fetches for itself (sdo_aia, a folder listing and then a picture, internal spec 0076 W1-d;
+        # nasa_exoplanet_archive, the planets and then their release dates, forge #564) answers with Fetched's own fields,
+        # its content type among them when it has one; the rest of the run is the same.
         if callable(getattr(parser, "fetch", None)):
-            fetched = Fetched(content_type="application/json", **parser.fetch(source, prev, now=now, fetcher=fetcher))
+            fetched = Fetched(**{"content_type": "application/json", **parser.fetch(source, prev, now=now, fetcher=fetcher)})
         elif source.list:
             fetched = _fetch_list(source, now=now, fetcher=fetcher, sleep=sleep, parser=parser)
         elif source.query:

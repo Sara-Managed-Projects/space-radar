@@ -102,10 +102,48 @@ const earthLike = joined.find((r) => r.name === 'Kepler-452 b');
 check(earthLike && near(earthLike.insol, 1.1, 0.2) && near(earthLike.periodDays, 384.8, 1), 'Kepler-452 b, about the Earth\'s year and the Earth\'s light, has both');
 check(X.joinExtra(records.slice(0, 3), null).every((r) => r.insol === null), 'without the side file the four columns are blank, never guessed');
 
+// --- new this month (forge #564) ---------------------------------------------------------------------------------------
+// The harvester's join (harvest/parsers/nasa_exoplanet_archive.py join_dates) writes the column last, blank where the Archive
+// has no set from the planet's discovery paper. A copy with the column, a copy without it, and the window's edges.
+const NOW = Date.parse('2026-12-03T15:00:00Z');
+check(X.windowStart(NOW) === '2026-11-04' && X.windowStart(Date.parse('2026-12-03T00:00:00Z')) === '2026-11-04', `30 days counting today, in UTC: 3 December starts on 4 November (${X.windowStart(NOW)})`);
+check(X.windowStart(Date.parse('2026-03-01T12:00:00Z'), 30) === '2026-01-31', 'the window crosses a short month');
+const saved = [
+  'pl_name,hostname,ra,dec,sy_dist,disc_year,discoverymethod,disc_releasedate',
+  'TOI-7176 b,TOI-7176,10,10,50,2026,Transit,2026-11-05',
+  'HD 112987 b,HD 112987,10,10,30,2026,Radial Velocity,2026-12-03',
+  'HIP 88962 b,HIP 88962,10,10,40,2026,Radial Velocity,2026-12-03',
+  'TOI-6981 b,TOI-6981,10,10,60,2026,Transit,2026-11-04',
+  'Old b,Old,10,10,60,2010,Transit,2026-11-03',
+  'pi Men c,pi Men,10,10,18,2018,Transit,2018-11-15',
+  'No paper b,No paper,10,10,20,2020,Imaging,',
+  '"Comma, b","Comma",10,10,20,2026,Transit,2026-11-20',
+  'Bad b,Bad,10,10,20,2026,Transit,2026-13-45',
+].join('\n');
+const all = X.releasedRows(saved);
+check(Array.isArray(all) && all.length === 7, `a planet with no date, or a date that is not a day, is not a row (${all && all.length})`);
+const fresh = X.newPlanets(all, NOW);
+check(JSON.stringify(fresh.map((r) => r.name)) === JSON.stringify(['HD 112987 b', 'HIP 88962 b', 'Comma, b', 'TOI-7176 b', 'TOI-6981 b']), `newest first, by name within a day; the window's first day in, the day before out: ${fresh.map((r) => r.name).join(' | ')}`);
+check(fresh[0].released === '2026-12-03' && fresh[0].releasedMs === Date.parse('2026-12-03T00:00:00Z') && fresh[0].host === 'HD 112987' && fresh[0].method === 'Radial Velocity', 'each row has its date, its star and how it was found');
+check(X.newPlanets(all, Date.parse('2027-02-01T00:00:00Z')).length === 0, 'two months on, nothing is new (the view then says "No new planets in the last 30 days")');
+check(X.releasedRows(saved.replace(',disc_releasedate', '').replace(/,[^,\n]*$/gm, '')) === null, 'a copy with no date column says it has no dates (null), never an empty list');
+check(X.releasedRows(readFileSync(join(ROOT, 'site/data/exoplanets.csv'), 'utf8')) === null, 'the copy bundled with the map has no release dates: no date where none was fetched');
+check(X.releasedRows(null) === null && X.releasedRows('') === null, 'no copy, no dates');
+const recs = parseExoplanets(saved);
+check(fresh.every((r) => recs.some((rec) => rec.id === r.id)), 'a row\'s id is the layer record\'s (data/parsers.js parseExoplanets), so a row flies to its system as a dot does');
+check(X.keepLastWord('HD 112987 b') === 'HD 112987\u00a0b' && X.keepLastWord('KMT-2026-BLG-0083L c') === 'KMT-2026-BLG-0083L\u00a0c' && X.keepLastWord('Kepler-1b') === 'Kepler-1b' && X.keepLastWord('a b c') === 'a b\u00a0c', 'a planet\'s last letter keeps its line (a no-break space before the last word only)');
+check(/text: \(r\) => keepLastWord\(r\.name\)/.test(src) && fresh.every((r) => !r.name.includes('\u00a0')), 'the list draws the name with it; the rows keep the Archive\'s spelling');
+check(!/colStar|key: 'host'/.test(src) && !('colStar' in COPY.exoExplorer.fresh), 'no star column: the planet\'s name carries its star');
+check(X.parseArg('new').view === 'new' && X.argOf(X.parseArg('new')) === 'new' && X.parseArg('period,radius').view === 'plot', 'the list has its own link, #cat=exoplanets:new');
+check(COPY.exoExplorer.fresh && /30 days/.test(COPY.exoExplorer.fresh.empty) && /\{date\}/.test(COPY.exoExplorer.fresh.emptyRead) && /discovery paper/.test(COPY.exoExplorer.fresh.meaning), 'the words say the window, the date of our copy and what the date means');
+check(/load\('nasa-exoplanet-archive'\)/.test(src) && !/disc_releasedate/.test(readFileSync(join(JS, 'data/parsers.js'), 'utf8')), 'the dates are read by the explorer from the copy the layer holds; the layer\'s parser (at boot) is unchanged');
+const harvestParser = readFileSync(join(ROOT, 'harvest/parsers/nasa_exoplanet_archive.py'), 'utf8');
+check(/DATE_COLUMN = "disc_releasedate"/.test(harvestParser), 'the harvester writes the column this view reads');
+
 // --- fetched on first use ---------------------------------------------------------------------------------------------
 const diet = readFileSync(join(ROOT, 'tests/test_boot_diet.mjs'), 'utf8');
 check(/'js\/ui\/exoexplorer\.js'/.test(diet) && /'js\/copy\/en\.exoexplorer\.js'/.test(diet), 'the boot diet holds the module and its words out of the first visit');
 check(/fetched when the explorer opens|readJsonCopy\(\[\{ url: new URL\('\.\.\/\.\.\/data\/exoplanets-explorer\.json'/.test(src), 'the side file is read by the explorer, not at boot');
 
 if (problems.length) { console.error(`exo explorer FAILED (${problems.length}):\n  ` + problems.join('\n  ')); process.exit(1); }
-console.log(`exo explorer ok: log scales place only positive values and every planet is counted, Kopparapu's limits for the Sun (1.776, 1.107, 0.356, 0.320), five distinct class colours, the link round-trips, ${withInsol} of ${joined.length} planets joined to the side file's starlight (${size} B of ${cap})`);
+console.log(`exo explorer ok: ${fresh.length} of ${all.length} dated rows new in the 30 days to 3 Dec in a made-up copy, log scales place only positive values and every planet is counted, Kopparapu's limits for the Sun (1.776, 1.107, 0.356, 0.320), five distinct class colours, the link round-trips, ${withInsol} of ${joined.length} planets joined to the side file's starlight (${size} B of ${cap})`);
