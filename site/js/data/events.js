@@ -591,6 +591,13 @@ function lunarEclipses(records, nowMs, { eclipseHorizonMs, type }) {
   return out;
 }
 
+// The same eclipse from the same place is asked again and again (the Next list each minute, and every trip with an
+// eclipse stop), and an eclipse the place misses is the dearest answer: the library walks on, new moon by new moon,
+// to the next one it does see (forge #798). Kept on exactly what it is computed from; a few entries, the observer in
+// the key as long as the page lives and nowhere else.
+const localMemo = new Map();
+const LOCAL_MEMO_MAX = 32;
+
 /**
  * A solar eclipse from one place (spec 0031 req 6): when it begins, peaks and ends there, and how
  * much of the Sun is covered; or `{visible: false}` with the reason. Null for anything but a solar
@@ -606,6 +613,15 @@ export function localCircumstances(ev, observer) {
   const latDeg = Number.isFinite(observer.latDeg) ? observer.latDeg : Number.isFinite(observer.latRad) ? observer.latRad / DEG : NaN;
   const lonDeg = Number.isFinite(observer.lonDeg) ? observer.lonDeg : Number.isFinite(observer.lonRad) ? observer.lonRad / DEG : NaN;
   if (!Number.isFinite(latDeg) || !Number.isFinite(lonDeg)) return null;
+  const key = `${ev.t}|${latDeg}|${lonDeg}|${Number(observer.altKm) || 0}`;
+  if (localMemo.has(key)) { const m = localMemo.get(key); return m && { ...m }; }
+  const out = localUncached(ev, latDeg, lonDeg, observer);
+  if (localMemo.size >= LOCAL_MEMO_MAX) localMemo.delete(localMemo.keys().next().value);
+  localMemo.set(key, out);
+  return out && { ...out };
+}
+
+function localUncached(ev, latDeg, lonDeg, observer) {
   let local;
   try {
     const obs = new Astronomy.Observer(latDeg, lonDeg, (Number(observer.altKm) || 0) * 1000);
@@ -795,6 +811,27 @@ export function buildEvents(records, nowMs, {
  * kind: total}` -- and looks 1 200 days ahead instead of 400, because a kind is rarer than its
  * type. A kind the type does not have is null, the same as an event nobody can find.
  */
+/**
+ * The event types whose search is a long task of its own (forge #798, runner profiles: an eclipse's searches 227-402
+ * ms at boot, the station's week of passes 70-140 ms). The rest are a filter over what is loaded, or a formula.
+ */
+export const COSTLY_EVENT_TYPES = new Set(['solar-eclipse', 'lunar-eclipse', 'station-pass']);
+
+/**
+ * Whether nextEvent() could answer `type` at all, without searching: a type that is on and built, a kind it has, and
+ * for the station's pass a place and the station loaded. False exactly where nextEvent() answers null before it looks.
+ * A trip's card counts its COSTLY_EVENT_TYPES stops with this at boot (forge #798); the trip itself still asks
+ * nextEvent() when it starts. An eclipse of a kind is always inside its 1 200 days; a pass can still be missing (no
+ * crossing above 10 degrees in a week, far north), and then the trip says so when it starts, as it does for a target.
+ */
+export function eventSearchable(type, observer = null, records = [], { kind = null } = {}) {
+  const ty = EVENT_TYPES.find((x) => x.id === type);
+  if (!ty || !ty.enabled || !BUILDERS[type]) return false;
+  if (kind !== null && kind !== undefined && !(EVENT_KINDS[type] || []).includes(kind)) return false;
+  if (type === 'station-pass') return validObserver(observer) && (Array.isArray(records) ? records : []).some(isStation);
+  return true;
+}
+
 export function nextEvent(type, fromMs, observer = null, records = [], { kind = null } = {}) {
   const ty = EVENT_TYPES.find((x) => x.id === type);
   if (!ty || !ty.enabled || !BUILDERS[type] || !Number.isFinite(fromMs)) return null;
@@ -805,8 +842,13 @@ export function nextEvent(type, fromMs, observer = null, records = [], { kind = 
   if (type === 'station-pass') return fromPasses(records, fromMs, { observer: obs, type: ty })[0] || null;
   // A kind of eclipse is rarer than its type; a turn of the year comes round every year.
   const horizon = kind && ECLIPSE_KINDS[type] ? ECLIPSE_KIND_HORIZON_MS : ECLIPSE_HORIZON_MS;
+  // A solar eclipse's view from the place is worked out for the one eclipse answered, not for every one in the window
+  // (forge #798: up to seven in 1 200 days, each a local search). The rows are otherwise the builder's own.
+  const solar = type === 'solar-eclipse';
   const found = BUILDERS[type](records, fromMs, {
-    observer: obs, horizonMs: horizon, eclipseHorizonMs: horizon, showers: SHOWERS, spaceWeather: null, type: ty,
+    observer: solar ? null : obs, horizonMs: horizon, eclipseHorizonMs: horizon, showers: SHOWERS, spaceWeather: null, type: ty,
   }).filter((e) => e.t > fromMs && (!kind || e.kind === kind)).sort((a, b) => a.t - b.t);
-  return found[0] || null;
+  const first = found[0] || null;
+  if (first && solar && obs) first.local = localCircumstances(first, obs);
+  return first;
 }

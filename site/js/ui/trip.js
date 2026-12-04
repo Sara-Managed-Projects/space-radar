@@ -59,7 +59,7 @@ import { stage, isLadderStage, isSystemStage } from '../scene/stage.js';
 import { WORLDS, positionOf, compressesFrom } from '../scene/worlds.js';
 import { showCard, hideCard, seeItLine, refreshLeadNote } from './cards.js';
 import { write as writeUrl, clear as clearUrl } from './urlstate.js';
-import { nextEvent } from '../data/events.js';
+import { nextEvent, eventSearchable, COSTLY_EVENT_TYPES } from '../data/events.js';
 import { guessObserver } from '../sky/guessplace.js';
 import { SELECTED_PX } from '../scene/heroes.js';
 import { lookTarget, tonightMs, deepNightMs, midnightMs, planetTonight, showerMoon } from '../sky/lookfor.js';
@@ -793,7 +793,7 @@ export function createTrip(ctx) {
    * Resolve every stop BEFORE anything is shown, so "5 stops, about two minutes" is a statement
    * rather than a hope. A stop that cannot resolve is dropped here and the count is taken after.
    */
-  async function resolveTour(tour) {
+  async function resolveTour(tour, { searchEvents = true } = {}) {
     const needed = new Set();
     for (const id of tour.requires || []) needed.add(id);
     for (const stop of tour.stops) {
@@ -816,7 +816,14 @@ export function createTrip(ctx) {
       // An `{event:}` stop is resolved HERE as well as at its turn, so the count on the intro card
       // is honest: an event nobody can find is a stop nobody can show. ISO and `now` always
       // resolve and are not asked. data/events.js answers null for one it cannot find in 400 days.
-      const eventLost = isEventTime(stop.time) && resolveStopTime(stop.time, ctx.clock.now(), tour.stops) === null;
+      // A plan for the trip's card (plan() below, at boot for every trip) does not run the costly searches: an
+      // eclipse or the station's passes is a long task each (forge #798, 450-660 ms at boot), so it asks only whether
+      // the event can be searched at all. The trip searches when it is started, and each stop's time is found at its
+      // turn as ever. A launch, a shower or a turn of the year is cheap and is asked as before.
+      const costly = !searchEvents && isEventTime(stop.time) && COSTLY_EVENT_TYPES.has(String(stop.time.event).split('.')[0]);
+      const eventLost = isEventTime(stop.time) && (costly
+        ? !eventCanResolve(stop.time)
+        : resolveStopTime(stop.time, ctx.clock.now(), tour.stops) === null);
       const subject = eventLost ? null : resolveTarget(stop.target, stop.stage || tour.stage || null);
       if (subject) {
         stops.push({ stop, subject, held: false });
@@ -865,7 +872,7 @@ export function createTrip(ctx) {
         reason: COPY.trip.needsPlace,
       };
     }
-    const resolved = await resolveTour(tour);
+    const resolved = await resolveTour(tour, { searchEvents: false });
     const count = resolved.stops.length;
     const enough = count >= (tour.min_stops || 3);
     // Asked again after the wait: the place can be cleared while the layers land, and then the
@@ -1985,6 +1992,14 @@ export function createTrip(ctx) {
 
   function isEventTime(time) {
     return !!time && typeof time === 'object' && time.event !== undefined;
+  }
+
+  /** resolveStopTime() for an event, without the search: false only where it would answer null whatever the sky. */
+  function eventCanResolve(time) {
+    const [type, which] = String(time.event).split('.');
+    if (which !== 'next') return false;
+    const records = typeof ctx.records === 'function' ? ctx.records() : [];
+    return eventSearchable(type, type === 'station-pass' ? placeOf() : null, records, { kind: time.kind || null });
   }
 
   /**
