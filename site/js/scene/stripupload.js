@@ -36,6 +36,9 @@ export function mipLevels(width, height) {
 
 const defaultIdle = (fn) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 1000 }) : setTimeout(fn, 16));
 
+/** The unpack settings copyTextureToTexture reads and restores; 0 is each one's rest (WebGL's default). */
+export const UNPACK_AT_REST = ['UNPACK_ROW_LENGTH', 'UNPACK_IMAGE_HEIGHT', 'UNPACK_SKIP_PIXELS', 'UNPACK_SKIP_ROWS', 'UNPACK_SKIP_IMAGES'];
+
 /** A fence after the commands so far, sent on its way; null without WebGL 2 syncs. */
 function makeFence(gl) {
   if (!gl || typeof gl.fenceSync !== 'function') return null;
@@ -89,6 +92,13 @@ export async function loadInStrips(THREE, renderer, url, { mono = false, anisotr
   const at = new THREE.Vector2();
   const gl = typeof renderer.getContext === 'function' ? renderer.getContext() : null;
   let fence = null;
+  // three's copyTextureToTexture reads five unpack settings to put them back afterwards, through its state's cache,
+  // and the first read of each goes to the GPU and waits for it: 2.0 and 2.3 s on a runner's profile (forge #14),
+  // the whole of the band's cost. They are at rest at 0 (three always puts them back), so the cache is told so.
+  const st = renderer.state;
+  if (gl && st && typeof st.pixelStorei === 'function') {
+    for (const k of UNPACK_AT_REST) if (gl[k] !== undefined) st.pixelStorei(gl[k], 0);
+  }
   try {
     for (let i = 0; i < plan.length; i += 1) {
       await new Promise((resolve) => idle(resolve));

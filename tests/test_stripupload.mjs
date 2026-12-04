@@ -70,8 +70,12 @@ const fakeGl = {
   deleteSync() { glLog.push('delete'); },
   isContextLost() { return false; },
 };
-const paced = { ...makeRenderer([]), getContext: () => fakeGl, copyTextureToTexture() { glLog.push('band'); } };
+Object.assign(fakeGl, { UNPACK_ROW_LENGTH: 0x0CF2, UNPACK_IMAGE_HEIGHT: 0x806E, UNPACK_SKIP_PIXELS: 0x0CF4, UNPACK_SKIP_ROWS: 0x0CF3, UNPACK_SKIP_IMAGES: 0x806D });
+const stored = [];
+const paced = { ...makeRenderer([]), getContext: () => fakeGl, state: { pixelStorei: (k, v) => { stored.push([k, v]); glLog.length || glLog.push('primed'); } }, copyTextureToTexture() { glLog.push('band'); } };
 await loadInStrips(THREE, paced, 'textures/4k/earth_day_12.webp', { idle });
+check(stored.length === 5 && stored.every(([k, v]) => v === 0 && k > 0) && glLog[0] === 'primed', 'the five unpack settings three reads back are put in its state cache at 0 before the first band, so no read waits on the GPU');
+glLog.shift();
 const seq = glLog.join(' ');
 check(seq === Array.from({ length: 8 }, () => 'band fence flush delete').join(' '), `each band, then its fence sent, and the next band only after the fence signalled and was deleted: ${seq.slice(0, 80)}`);
 check(polls === 24, `the fence is asked at idle moments until it signals (${polls} asks for 8 fences)`);
