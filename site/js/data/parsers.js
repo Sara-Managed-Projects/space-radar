@@ -510,6 +510,25 @@ export function parseLaunches(json) {
   return { launches, pads, events };
 }
 
+// ONE PARSE FOR TWO LAYERS (forge #14). The launches layer and the pads layer read the same LL2 answer
+// (data/sources.js hands both the one in-flight result), and each parsed all of it for its own half: the
+// boot paid parseLaunches twice. The second layer to ask for the same body now gets the other half of the
+// first parse. Each half is handed out ONCE (a layer that asks again parses afresh, so no record object is
+// ever shared between two loads), and the body is let go when both halves are taken.
+let launchesHeld = null; // { json, out, taken: Set }
+/** `part` ('launches' | 'pads' | 'events') of parseLaunches(json), parsing at most once for two callers. */
+export function launchesPart(json, part) {
+  const held = launchesHeld;
+  if (held && held.json === json && !held.taken.has(part)) {
+    held.taken.add(part);
+    if (held.taken.size >= 2) launchesHeld = null;
+    return held.out[part];
+  }
+  const out = parseLaunches(json);
+  launchesHeld = { json, out, taken: new Set([part]) };
+  return out[part];
+}
+
 function padDisplayName(pad) {
   const loc = pad && pad.location && pad.location.name ? String(pad.location.name) : null;
   const name = pad && pad.name ? String(pad.name) : null;
@@ -1013,16 +1032,47 @@ function asObject(v) {
  * date-time string is LOCAL time to Date.parse, so parsing it raw shifts every satellite by the
  * visitor's timezone. That is hours of along-track error and it is silent. Hence this.
  */
-function parseUtc(s) {
+//
+// NO REGULAR EXPRESSION (forge #14). The two tests below were regexes, and on the boot's CPU profile they
+// were most of parseLaunches (172 ms on a loaded laptop: the LL2 rows carry three dates each, and the
+// catalogues thousands). The same tests by character code, answer for answer: tests/test_boot_parse.mjs
+// holds them to the regexes on every shape the feeds send and on the odd ones.
+export function parseUtc(s) {
   if (s == null) return null;
   if (typeof s === 'number') return Number.isFinite(s) ? s : null;
   let t = String(s).trim();
   if (!t) return null;
-  if (/^\d{4}-\d{2}-\d{2}[T ]/.test(t) && !/(Z|[+-]\d{2}:?\d{2})$/.test(t)) {
+  const dated = startsWithDateTime(t);
+  if (dated && !endsWithOffset(t)) {
     t = t.replace(' ', 'T') + 'Z';
   }
   const ms = Date.parse(t);
   return Number.isFinite(ms) ? ms : null;
+}
+
+const isDigit = (c) => c >= 48 && c <= 57; // '0'..'9'
+
+/** `/^\d{4}-\d{2}-\d{2}[T ]/`: YYYY-MM-DD and then a T or a space. */
+export function startsWithDateTime(t) {
+  if (t.length < 11) return false;
+  for (let i = 0; i < 10; i += 1) {
+    const c = t.charCodeAt(i);
+    if (i === 4 || i === 7 ? c !== 45 : !isDigit(c)) return false; // '-' at 4 and 7, digits elsewhere
+  }
+  const sep = t.charCodeAt(10);
+  return sep === 84 || sep === 32; // 'T' or ' '
+}
+
+/** `/(Z|[+-]\d{2}:?\d{2})$/`: a Z, or +hh:mm, +hhmm, -hh:mm, -hhmm, at the very end. */
+export function endsWithOffset(t) {
+  const n = t.length;
+  if (n && t.charCodeAt(n - 1) === 90) return true; // 'Z'
+  if (n < 5 || !isDigit(t.charCodeAt(n - 1)) || !isDigit(t.charCodeAt(n - 2))) return false;
+  const sign = (c) => c === 43 || c === 45; // '+' or '-'
+  // +hhmm
+  if (isDigit(t.charCodeAt(n - 3)) && isDigit(t.charCodeAt(n - 4)) && sign(t.charCodeAt(n - 5))) return true;
+  // +hh:mm
+  return n >= 6 && t.charCodeAt(n - 3) === 58 && isDigit(t.charCodeAt(n - 4)) && isDigit(t.charCodeAt(n - 5)) && sign(t.charCodeAt(n - 6));
 }
 
 function num(v) {

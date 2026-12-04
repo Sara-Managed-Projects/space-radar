@@ -904,6 +904,7 @@ export async function boot({ setStatus } = {}) {
     if (!cameraRig.state.flying && !ctx.selected()) runOpening(plan);
   };
   render();
+  try { performance.mark('sr:first-frame'); } catch { /* old browser: tools read null */ } // forge #14: tests/probes/look/boot-tasks.js
   revealUI();
 
   // The layer switches, BEFORE the panel that presses them (createRail, whose What to show paints
@@ -2761,28 +2762,34 @@ function createQuality(ctx, renderer, starfield, worlds) {
   const loader = new THREE.TextureLoader();
   const earthMesh = () => worlds.meshFor('earth');
   const deviceOffline = () => typeof navigator !== 'undefined' && navigator.onLine === false;
+  // The whole map at once, as before forge #14. decode() before the texture is handed over: Chrome otherwise
+  // decodes a 4k image on the main thread inside the upload, in the middle of a frame.
+  const loadWhole = (url, file) => loader.loadAsync(url).then((tex) => {
+    const img = tex.image;
+    return img && typeof img.decode === 'function' ? img.decode().then(() => tex, () => tex) : tex;
+  }).then((tex) => {
+    // One grey channel (the water mask, the night lights) goes up as R8: a quarter of RGBA's GPU
+    // memory. Its bytes stay as encoded; earth.js decodes the night map itself.
+    if (file.format === 'mono') {
+      tex.format = THREE.RedFormat;
+      tex.colorSpace = THREE.NoColorSpace;
+    } else {
+      tex.colorSpace = THREE.SRGBColorSpace;
+    }
+    tex.anisotropy = aniso;
+    tex.needsUpdate = true;
+    return tex;
+  });
   const tiers = createTextureTiers({
     tier: plan.tier,
     offline: deviceOffline,
     month: () => new Date(clock.now()).getUTCMonth() + 1,
-    // decode() before the texture is handed over: Chrome otherwise decodes a 4k image on the main
-    // thread inside the upload, in the middle of a frame.
-    load: (url, file) => loader.loadAsync(url).then((tex) => {
-      const img = tex.image;
-      return img && typeof img.decode === 'function' ? img.decode().then(() => tex, () => tex) : tex;
-    }).then((tex) => {
-      // One grey channel (the water mask, the night lights) goes up as R8: a quarter of RGBA's GPU
-      // memory. Its bytes stay as encoded; earth.js decodes the night map itself.
-      if (file.format === 'mono') {
-        tex.format = THREE.RedFormat;
-        tex.colorSpace = THREE.NoColorSpace;
-      } else {
-        tex.colorSpace = THREE.SRGBColorSpace;
-      }
-      tex.anisotropy = aniso;
-      tex.needsUpdate = true;
-      return tex;
-    }),
+    // forge #14: decoded off the main thread and handed to the GPU a band of rows per idle moment
+    // (scene/stripupload.js), not one 4k upload inside a frame; the same picture, whole when handed over.
+    // Fetched with the first sharper map, never at boot. Anything it cannot do: the way below, as always.
+    load: (url, file) => import('./scene/stripupload.js')
+      .then((m) => m.loadInStrips(THREE, renderer, url, { mono: file.format === 'mono', anisotropy: aniso }))
+      .catch(() => loadWhole(url, file)),
     targets: {
       earth: {
         ready: () => !!earthMesh() && earthMapsSettled(earthMesh()),
@@ -3162,6 +3169,7 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
     return changed;
   }
 
+  let namesQuiet = false; // internal #669: <html data-sr-moving> while the camera flies outside a trip
   function frame(nowReal) {
     requestAnimationFrame(frame);
     if (idle.skip(nowReal)) return;
@@ -3221,6 +3229,8 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
     // A followed WORLD has only now been placed for this frame: the camera aims at it again
     // (scene/camera.js refollow says what a frame's lag looked like).
     cameraRig.refollow();
+    // Names quiet while the camera flies (internal #669), as a trip already makes them: the selection keeps its own.
+    { const moving = !!cameraRig.state.flying && !document.documentElement.classList.contains('sr-trip-mode'); if (moving !== namesQuiet) { namesQuiet = moving; document.documentElement.toggleAttribute('data-sr-moving', moving); } }
     // After the worlds and the camera: each light sits on this frame's disc (scene/worldlights.js).
     // Not from the ground: the ground sky draws the Moon and the planets itself, and this light on top of them was a blazing glare
     // on a thin daytime Moon (internal #273: the lights are added at the Moon's magnitude whatever the sky behind them).
