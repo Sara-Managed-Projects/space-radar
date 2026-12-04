@@ -1707,7 +1707,9 @@ html[data-sr-moving]:not(.sr-trip-mode) #labels .label:not([data-kind='selection
   opacity: 0.25;
 }
 
-html:not(.sr-trip-mode) #labels .label {
+/* Quiet at once (the names are reused as the camera moves, and a fade restarted on each would leave them half-lit),
+   back on a fade when the camera stops. */
+html:not(.sr-trip-mode):not([data-sr-moving]) #labels .label {
   transition: opacity var(--sr-slow) var(--sr-ease);
 }
 
