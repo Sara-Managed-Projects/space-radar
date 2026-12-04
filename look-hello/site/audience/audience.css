@@ -25,7 +25,7 @@ body.aud{margin:0;background:var(--bg,black);color:var(--tx);font-family:var(--s
 .sheet__name{display:flex;gap:8px;align-items:end;margin:0}.sheet__blank{flex:1;border-bottom:1px solid var(--line);min-height:1.4em}
 .sheet__fig{display:block;width:100%;max-width:560px;height:auto;margin:12px auto;fill:none;stroke:currentColor;stroke-width:2}
 .sheet__fig .on{fill:currentColor}.sheet__fig text{fill:currentColor;stroke:none;font:14px var(--sans)}
-.sheet table{border-collapse:collapse;margin:8px 0 12px;width:100%}.sheet :is(th,td){text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);font-weight:400}
+.sheet table{border-collapse:collapse;margin:8px 0 12px;width:100%}.sheet :is(th,td){text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);font-weight:400}.sheet td{overflow-wrap:normal}
 .sheet thead th{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
 .sheet ol{margin:8px 0 0;padding-inline-start:1.4em}.sheet li p{margin:10px 0 2px}
 .sheet__lines hr{border:0;border-bottom:1px solid var(--line);height:2.2em;margin:0}
