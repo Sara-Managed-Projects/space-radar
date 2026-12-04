@@ -1309,6 +1309,8 @@ jobs:
         run: node tests/test_follow_steady.mjs
       - name: The frame kept round a followed world (internal #668)
         run: node tests/test_frame.mjs
+      - name: The feel of space, quiet names in a flight outside a trip (internal #669)
+        run: node tests/test_feel.mjs
       - name: "a saved catalogue published as columns decodes to the verbatim rows, and the browser falls back to the verbatim file on any doubt (internal #523)"
         run: node tests/test_columnar.mjs
       - name: "a publisher who forbids redistribution (ESA NEOCC) is not fetched, published, saved or zipped, and JPL's APIs are never called from a browser (internal #370)"

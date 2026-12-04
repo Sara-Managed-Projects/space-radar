@@ -1701,6 +1701,18 @@ html.sr-trip-mode[data-trip-phase='paused'] #labels {
   opacity: 1;
 }
 
+/* A flight outside a trip (internal #669): every name but the selection's drops to a whisper while the camera moves,
+   and comes back when it stops. */
+html[data-sr-moving]:not(.sr-trip-mode) #labels .label:not([data-kind='selection']) {
+  opacity: 0.25;
+}
+
+/* Quiet at once (the names are reused as the camera moves, and a fade restarted on each would leave them half-lit),
+   back on a fade when the camera stops. */
+html:not(.sr-trip-mode):not([data-sr-moving]) #labels .label {
+  transition: opacity var(--sr-slow) var(--sr-ease);
+}
+
 html.sr-trip-mode[data-trip-phase='dwell'] #labels .label:not([data-kind='selection']),
 html.sr-trip-mode[data-trip-phase='paused'] #labels .label:not([data-kind='selection']) {
   opacity: 0.6;
