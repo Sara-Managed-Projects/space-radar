@@ -134,6 +134,9 @@
 #                 Refused below 1.02, which is inside the camera's own world-clearance floor:
 #                 the rig would push the camera back out and the framing would be silently
 #                 ignored.
+#   look_down     `true` on a stop on the ground (a site or the visitor's place): the camera only from the two steepest
+#                 of the four angles off the vertical the light search tries (36 and 49 degrees), for a view of what
+#                 is ON the ground rather than of its horizon. Forge #13, the night lights from above.
 #   drift_deg     ONE arc, never a lap. A lap slow enough to read is sixty seconds, at which
 #                 point the turn has stopped being a camera move and become a wait. Refused if it
 #                 cannot finish inside its own dwell with the 0.4 s lead and the 1.5 s tail --
@@ -3790,7 +3793,10 @@ tours:
 
       - id: above
         target: {observer: true}
-        distance_km: 900
+        # Forge #13: from 900 km at the graze the light search picks after dark, each 10 km texel of the night lights
+        # (Black Marble 4k) was a block 20 to 40 px wide. Higher and steeper, the same lights are a few pixels each.
+        distance_km: 1800
+        look_down: true
         time: tonight
         drift_deg: 16
         chapter: "The light we make"
