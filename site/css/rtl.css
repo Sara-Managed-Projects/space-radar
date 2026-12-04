@@ -27,6 +27,7 @@ html[dir='rtl'] .sr-card.sr-float,
 html[dir='rtl']:not(.sr-phone) .sr-card:not(.is-docked) { right: auto; left: 16px; }
 html[dir='rtl'] .sr-card.is-docked .sr-card__close { right: auto; left: var(--sp-2); }
 html[dir='rtl'].sr-phone .sr-card.is-docked .sr-card__header { padding-right: 0; padding-left: 44px; }
+html[dir='rtl'].sr-phone:not(.sr-phone-land) #sr-side > .sr-side__card .sr-card.is-docked .sr-card__header { padding-left: 0; }
 html[dir='rtl'] .sr-ambient__mark { right: auto; left: var(--sp-6); }
 html[dir='rtl'] .sr-imagine__card { left: auto; right: var(--sp-5); }
 html[dir='rtl'].sr-trip-collapsed:not(.sr-phone) #sr-side { transform: translateX(110%); }
