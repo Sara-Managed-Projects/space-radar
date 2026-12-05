@@ -13,9 +13,11 @@ tagged, and their dates are the day the last change in each landed.
 
 ### Added
 
-- **Antares measured; Gravity-2 drawn.** Antares's card and disc take a measured width, 682 +/- 116 solar radii and 3 660 K,
-  from its VLTI/AMBER angular diameter (Ohnaka et al. 2013) and the Hipparcos parallax. Orienspace's Gravity-2 has a rocket
-  row from the operator's own figures (70 m, 4.2 m core, 5.2 m fairing). Forge internal #51 and #53.
+- **Antares measured; Alderamin and Caph drawn flattened; Gravity-2 drawn.** Antares's card and disc take a measured width,
+  682 +/- 116 solar radii and 3 660 K, from its VLTI/AMBER angular diameter (Ohnaka et al. 2013) and the Hipparcos parallax.
+  Alderamin and Caph join the famous stars as fast spinners drawn as flattened, gravity-darkened discs, from the CHARA
+  imaging papers (Zhao et al. 2009, Che et al. 2011). Orienspace's Gravity-2 has a rocket row from the operator's own figures
+  (70 m, 4.2 m core, 5.2 m fairing). Forge internal #51, #53 and #276.
 
 - **Compare dates on an Earth event.** The event's card and the Earth events pane have a "Compare dates" button: the event's place, about 445 km
   across, in NASA GIBS's daily true-colour photograph (VIIRS on NOAA-20) on the day before NASA's first report and on the newest
