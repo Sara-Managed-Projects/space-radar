@@ -584,7 +584,10 @@ export function addContactShadow(obj, reach = 0.5) {
   disc.name = SHADOW_NAME;
   disc.userData.reach = reach;
   disc.userData.noReach = true; // unitReachOf: a shadow is not part of how far the model reaches
-  disc.renderOrder = -1;        // under its own model
+  // AFTER THE MAP'S TILES (forge #823): a close world's tiles are drawn in the transparent pass at 0.5 and up, writing no depth
+  // (scene/tiles.js DEPTH), so a shadow drawn before them was painted over. Over its patch (0.8), under the air (1) and the
+  // marks (5+); its model, opaque, still hides it where it should.
+  disc.renderOrder = 0.85;
   disc.scale.setScalar(Math.max(0.3, reach) * 1.15);
   disc.position.y = SHADOW_LIFT;
   obj.add(disc);
@@ -619,12 +622,22 @@ export function addGroundPatch(obj, record, reach = 0.5) {
   if (!obj || !record || !record.meta || record.meta.world !== 'moon' || obj.getObjectByName(GROUND_NAME)) return null;
   const patch = M.modelFor('site', 'ground-moon');
   patch.name = GROUND_NAME;
-  patch.traverse((n) => { n.userData.noReach = true; n.renderOrder = -3 + (n.userData.layer || 0); });
+  // After the map's tiles and before the shadow (see addContactShadow, forge #823): at -3 the tiles painted over it.
+  patch.traverse((n) => { n.userData.noReach = true; n.renderOrder = 0.8 + 0.01 * (n.userData.layer || 0); });
   patch.scale.setScalar(Math.max(0.3, reach) * 1.9); // just past the footpads
   patch.position.y = SHADOW_LIFT * 0.3;
   obj.userData.groundPatch = patch; // fadeGroundPatch (models.js) fades it with the camera's distance
   obj.add(patch);
   return patch;
+}
+
+/** Is the world's map drawn from tiles here now (scene/tiles.js, through ctx.quality.tiles)? Then the tiles are the ground. */
+export function tilesShowing(ctx, worldId) {
+  try {
+    const st = ctx && ctx.quality && typeof ctx.quality.tiles === 'function' ? ctx.quality.tiles() : null;
+    const sets = st && st.sets ? st.sets : null; // scene/tiles.js state(): the layers are under `sets`
+    return !!sets && Object.values(sets).some((l) => l && l.world === worldId && l.showing && l.drawn > 0);
+  } catch { return false; }
 }
 
 /** A landing site's vehicle, standing on a world: the things that get a contact shadow. */
@@ -1124,7 +1137,14 @@ export function createHeroes(scene, ctx) {
 
       // The patch under a lander fades out as the camera pulls away (models.js groundPatchFade).
       const groundPatch = obj.userData.groundPatch;
-      if (groundPatch) M.fadeGroundPatch(groundPatch, c.d, (ctx.layers.find((l) => l.id === c.record.layer) || {}).nearKm / stage.unitKm, entry.fadeStart == null);
+      if (groundPatch) {
+        M.fadeGroundPatch(groundPatch, c.d, (ctx.layers.find((l) => l.id === c.record.layer) || {}).nearKm / stage.unitKm, entry.fadeStart == null);
+        // WHERE THE MAP'S TILES ARE THE GROUND, THEY ARE (forge #823 review): the patch is for a ground the map cannot show
+        // up close (Low, tier 0, draws no tiles); over the tiles it read as a pale plate on real craters. Asked twice a second.
+        const nowT = lastTMs || 0;
+        if (!(entry.tilesAskedAt > nowT - 500 && entry.tilesAskedAt <= nowT)) { entry.tilesAskedAt = nowT; entry.overTiles = tilesShowing(ctx, c.record.meta && c.record.meta.world); }
+        if (entry.overTiles) groundPatch.visible = false;
+      }
       // Each frame while the lamp is on, and once as it goes out: the look of a tier can swap the patch's materials (scene/pbr.js).
       if (entry.lampSpill) { const lit = M.floodLightOn(); if (lit || entry.spilt) { spillLamp(entry.obj, lit); entry.spilt = lit; } }
 
