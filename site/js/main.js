@@ -3195,7 +3195,7 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
     // b200-s1-fixes (forge #14): boot's own long frames (the layers landing, the first uploads) are not the device's pace;
     // they stepped a loaded laptop down the ladder and tripped the latch for good. Fed from 5 s after the layers land.
     quietUntil ||= window.__srLayersReady && nowReal + 5000;
-    if (!looking && quietUntil && nowReal > quietUntil && !document.hidden && !ctx.renderMode && !capped && !latch.latched && !latch.settling(nowReal)) {
+    if (!looking && quietUntil && nowReal > quietUntil && !document.hidden && !latch.settling(nowReal) && !ctx.renderMode && !capped && !latch.latched) {
       const st = ctx.trip && ctx.trip.state;
       const shown = !!(st && st.phase !== 'idle') || !!(ctx.autopilot && ctx.autopilot.engaged) || !!(ctx.climb && ctx.climb.state && (ctx.climb.state.active || ctx.climb.state.fading));
       const calm = !shown && !cameraMovedLast;
