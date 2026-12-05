@@ -502,7 +502,7 @@ export function layOver(obj, lie) {
  * For a lander whose route asks for our lamp, its patch is drawn without the depth test, on its own copies of the shared
  * materials so no other lander's patch changes. The lander is drawn after it and over it, as before.
  */
-function patchOverTerrain(patch) {
+function patchOverTerrain(patch, lander) {
   const mats = [];
   patch.traverse((n) => {
     if (!n.material) return;
@@ -510,12 +510,20 @@ function patchOverTerrain(patch) {
     const m = m0.clone();
     m.onBeforeCompile = m0.onBeforeCompile;
     m.customProgramCacheKey = m0.customProgramCacheKey;
-    m.userData = { ...m0.userData };
+    m.userData = { ...m0.userData, alwaysTransparent: false };
+    // Opaque, so it is drawn in the same pass as the terrain and the lander, after the one and before the other (the order
+    // below); its ragged edge is cut by its alpha instead of blended. No depth test, and no depth written.
+    m.transparent = false;
+    m.alphaTest = 0.35;
     m.depthTest = false;
+    m.depthWrite = false;
     n.material = m;
+    n.renderOrder = 1;
     mats.push(m);
   });
   patch.userData.mats = mats; // fadeGroundPatch writes these
+  // The lander after its patch, with its own depth test as ever.
+  if (lander) lander.traverse((n) => { if (n.isMesh && !n.userData.noReach) n.renderOrder = Math.max(n.renderOrder || 0, 2); });
   return patch;
 }
 
@@ -809,7 +817,7 @@ export function createHeroes(scene, ctx) {
         if (standsOnBareGround(record, clone)) addContactShadow(clone, entry.reach);
         if (standsOnBareGround(record, clone)) {
           const patch = addGroundPatch(clone, record, entry.reach);
-          if (patch && real.flood) { entry.lampSpill = true; patchOverTerrain(patch); }
+          if (patch && real.flood) { entry.lampSpill = true; patchOverTerrain(patch, clone.children[0]); }
         }
         clone.position.copy(entry.obj.position);
         clone.scale.copy(entry.obj.scale);
