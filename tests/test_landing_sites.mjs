@@ -35,7 +35,7 @@ const { buildIndex, findMatches } = await import(join(JS, 'ui/search.js'));
 const { LAYERS } = await import(join(JS, 'data/layers.js'));
 const { worldRecords, positionOf } = await import(join(JS, 'scene/worlds.js'));
 const { groundPatchFade, PATCH_FADE_FROM, PATCH_FADE_TO } = await import(join(JS, 'scene/models.js'));
-const { nadirOf, standOnGround, layOver, LAMP_GROUND_REACHES, LAMP_GROUND_LEVEL, altitudeCapApplies, addContactShadow, groundShadowPose, addGroundPatch, warmModels } = await import(join(JS, 'scene/heroes.js'));
+const { nadirOf, standOnGround, layOver, tilesShowing, LAMP_GROUND_REACHES, LAMP_GROUND_LEVEL, altitudeCapApplies, addContactShadow, groundShadowPose, addGroundPatch, warmModels } = await import(join(JS, 'scene/heroes.js'));
 const { stage } = await import(join(JS, 'scene/stage.js'));
 
 const problems = [];
@@ -395,6 +395,21 @@ for (const r of records) {
   const soft = patch.userData.mats.filter((m) => m.userData.alwaysTransparent);
   check(soft.length === 2 && soft.every((m) => m.transparent && m.vertexColors && m.depthWrite === false), 'PATCH    the two soft plates stay transparent whatever the fade-in does to the rest of the model');
   check(patch.userData.mats.every((m) => m.userData.perModel === true), 'PATCH    its materials are the model\'s own, so one lander\'s fade is not another\'s');
+  // AFTER THE MAP'S TILES (forge #823): a tile is drawn at 0.5 + 0.01 per level in the transparent pass and writes no depth
+  // (scene/tiles.js), so a patch or a shadow drawn before it was painted over. Both now come after any level up to 20, and
+  // before the air (1); the shadow over the patch.
+  const orders = []; patch.traverse((n) => { if (n.isMesh) orders.push(n.renderOrder); });
+  const shadow = addContactShadow(obj, 0.5);
+  check(orders.length > 0 && orders.every((o) => o > 0.5 + 0.01 * 20 && o < 1), `PATCH    drawn after the map's tiles and before the air (${orders.join(', ')})`);
+  check(shadow && shadow.renderOrder > Math.max(...orders) && shadow.renderOrder < 1, `PATCH    the contact shadow over the patch, after the tiles (${shadow && shadow.renderOrder})`);
+  const tilesSrc = readFileSync(join(JS, 'scene/tiles.js'), 'utf8');
+  check(/mesh\.renderOrder = 0\.5 \+ t\.z \* 0\.01;/.test(tilesSrc), 'PATCH    the tiles\' order is still 0.5 + 0.01 a level (scene/tiles.js), which the patch is placed after');
+  // tiles.js state() keeps its layers under `sets` (the first try read the top level and never matched)
+  const st = (sets) => ({ quality: { tiles: () => ({ tier: 2, latched: false, inFlight: 0, sets }) } });
+  check(tilesShowing(st({ 'moon-lro-wac': { world: 'moon', showing: true, drawn: 4 } }), 'moon') === true, 'PATCH    the Moon\'s tiles on screen are seen as the ground');
+  check(tilesShowing(st({ 'moon-lro-wac': { world: 'moon', showing: false, drawn: 4 } }), 'moon') === false && tilesShowing(st({ 'mars-themis': { world: 'mars', showing: true, drawn: 4 } }), 'moon') === false && tilesShowing({}, 'moon') === false,
+    'PATCH    and not when they are not showing, not another world\'s, nor with no tiles at all');
+  check(/entry\.overTiles\) groundPatch\.visible = false/.test(readFileSync(join(JS, 'scene/heroes.js'), 'utf8')), 'PATCH    where the map\'s tiles are the ground, the patch is not drawn');
   const heroSrc = readFileSync(join(JS, 'scene/heroes.js'), 'utf8');
   // OUR LAMP ON THE GROUND (forge #823): the world shader lifts the ground round the lamp's spot, never darkens it; the
   // uniforms are every world's (off unless set), and the spot is a few lander widths.
