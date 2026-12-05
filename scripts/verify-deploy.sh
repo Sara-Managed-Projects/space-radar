@@ -84,14 +84,22 @@ fi
 # What deploy.sh uploads that is not site/'s file as it stands: the Lab from the build (seo_lab.py and seo_lab_paths.py, with the
 # host build_seo.py defaults to, as deploy.sh runs it) and the worker stamped over the same js/ and css/ that
 # are compared above (no overlay with --source: that deploy stamps site/ as written).
-python3 - "$WORK/built" <<'PY'
+# Those builders are the search pages' and live in the project's internal repo since forge #345: SR_PAGES names its
+# pages/ folder. Without it the Lab's pages cannot be rebuilt here, so they are left out of the comparison (counted below).
+NOLAB=0
+if [ -n "${SR_PAGES:-}" ]; then
+  SPACE_RADAR_REPO="$PWD" python3 - "$WORK/built" "$SR_PAGES/scripts" <<'PY'
 import sys
 from pathlib import Path
-sys.path.insert(0, "scripts")
+sys.path.insert(0, sys.argv[2])
 import build_seo, seo_lab, seo_lab_paths
 seo_lab.build(Path(sys.argv[1]), build_seo.DEFAULT_HOST)
 seo_lab_paths.build(Path(sys.argv[1]), build_seo.DEFAULT_HOST)  # forge #566: the path boxes, and lab/paths/
 PY
+else
+  NOLAB=1
+  echo "verify-deploy: SR_PAGES is not set (the internal repo's pages/): the Lab's pages are not compared"
+fi
 OVERLAY=(); [ -n "$MIN" ] && OVERLAY=(--overlay "$MIN/min")
 python3 scripts/stamp_sw.py --site site ${OVERLAY[@]+"${OVERLAY[@]}"} --out "$WORK/sw.js" >/dev/null
 
@@ -109,6 +117,7 @@ while IFS=$'\t' read -r got encoding status p <&3 && IFS= read -r want_encoding 
   local_file="site/$p"
   [ -f "$local_file" ] || { echo "MISSING LOCALLY  $p"; bad=$((bad + 1)); continue; }
   case "$p" in lab/_template/*) notdeployed=$((notdeployed + 1)); continue ;; esac
+  case "$p" in lab/*) [ "$NOLAB" = 1 ] && { skipped=$((skipped + 1)); continue; } ;; esac
   if [ "$SKIP_LARGE" = 1 ] && [ "$(wc -c < "$local_file")" -gt 1048576 ]; then skipped=$((skipped + 1)); continue; fi
   served_file="$local_file"
   case "$p" in
@@ -160,6 +169,6 @@ if [ -n "$EXPECT" ]; then
   esac
 fi
 
-echo "verify-deploy: $ok match ($br of them stored as Brotli, $pages trip pages and $sounds sound files among them), $bad differ, $skipped skipped (over 1 MB), $notdeployed not deployed (the Lab's starter) -- $BASE"
+echo "verify-deploy: $ok match ($br of them stored as Brotli, $pages trip pages and $sounds sound files among them), $bad differ, $skipped skipped (over 1 MB, or the Lab without SR_PAGES), $notdeployed not deployed (the Lab's starter) -- $BASE"
 echo "verify-deploy: $note"
 [ "$bad" = 0 ]

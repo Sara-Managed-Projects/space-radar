@@ -1,6 +1,7 @@
 // The question pages' arithmetic (internal #676), against numbers known apart from our files, and the same sums in the page's own Python.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { PAGES, skip } from './helpers/pages_dir.mjs';
 import { readFileSync } from 'node:fs';
 import * as A from '../site/vendor/astronomy.js';
 import { weightOn, ageOn, readDay, readWeight, lightMinutes, kmFromEarth, AU_KM, DAY, jump, laps, ecliptic, onStrip, lightAu, orbitFrame, layoutLabels, lineCutsBox, jumpLabel } from '../site/js/pages/tools.js';
@@ -38,7 +39,9 @@ near(126.687e6 / 69911 ** 2 * 1000, 25.92, 0.005); near(126.687e6 / 71492 ** 2 *
   assert.ok(n >= 3000, `${n} names checked`); console.log(`names checked: ${n}`); }
 // the jumps' numbers: four figures and a point at 11 px mono (6.7 px each) fit their column at 358 and 288, neighbours stand at two heights, and the unit is left to the scale
 for (const w of [358, 288]) { const cw = (w - 34) / 6, a = jumpLabel(0, cw), b = jumpLabel(1, cw); assert.ok(4 * 6.7 < cw - 4); assert.equal(a.unit, false); assert.ok(Math.abs(a.up - b.up) >= 11); } assert.equal(jumpLabel(1, 159).unit, true);
-const py = JSON.parse(execFileSync('python3', ['-c', 'import sys,json;sys.path.insert(0,"scripts");import seo_tools as t;print(json.dumps({"w":t.weight(70,1.62,9.82),"a":t.age(30,686.98,365.256),"l":t.light_minutes(149.5978707),"rows":t.doc()["bodies"],"pages":[[p.path,p.title,p.description,p.body,p.extra_script] for p in t.pages("https://x")]}))'], { encoding: 'utf8', maxBuffer: 1e7 }));
+if (!PAGES) skip("the tools pages' numbers, the registry's years and distances, and the three pages (pages/scripts/seo_tools.py)");
+else {
+const py = JSON.parse(execFileSync('python3', ['-c', 'import sys,json;sys.path.insert(0,sys.argv[1]);import seo_tools as t;print(json.dumps({"w":t.weight(70,1.62,9.82),"a":t.age(30,686.98,365.256),"l":t.light_minutes(149.5978707),"rows":t.doc()["bodies"],"pages":[[p.path,p.title,p.description,p.body,p.extra_script] for p in t.pages("https://x")]}))', PAGES + '/scripts'], { encoding: 'utf8', maxBuffer: 1e7 }));
 near(py.w, 11.55, 0.01); near(py.a, 15.95, 0.01); near(py.l, 499.004784 / 60, 1e-5);
 // Kepler's third law holds between every year and distance in the registry, to 2 per cent: the sheets' distances and years are different averages (Saturn 1.15, Pluto 1.8 per cent off); a slipped digit would show here
 for (const r of py.rows) if (r.year_d && r.sun_mkm) near((r.year_d / 365.256) ** 2 / (r.sun_mkm / 149.598) ** 3, 1, 0.02, r.world);
@@ -48,5 +51,6 @@ for (const r of py.rows) if (r.year_d && r.sun_mkm) near((r.year_d / 365.256) **
 { const mean = (b) => { let s = 0; for (let i = 0; i < 600; i++) s += kmFromEarth(A, b, new Date(now + i * 30 * DAY)); return s / 600; }; const m = mean('Mercury'); assert.ok(m < mean('Venus') && m < mean('Mars'), 'Mercury is nearest on average'); }
 assert.deepEqual(py.pages.map((p) => p[0]), ['weight-on-other-worlds/index.html', 'age-on-other-planets/index.html', 'how-far-are-the-planets/index.html']);
 for (const [path, title, desc, body] of py.pages) { assert.ok(title.endsWith('?') && title.length <= 60, path); assert.ok(desc.length >= 70 && desc.length <= 160, `${path} ${desc.length}`); assert.equal((body.match(/<h1/g) || []).length, 1); assert.equal((body.match(/btn--map/g) || []).length, 1, 'one ember action'); assert.ok(/<noscript>/.test(body)); for (const m of body.matchAll(/href="\.\.\/(lab\/[^"]+)"/g)) assert.ok(readFileSync(new URL(`../site/${m[1]}`, import.meta.url)).length, m[1]); }
+}
 const src = readFileSync(new URL('../site/js/pages/tools.js', import.meta.url), 'utf8'); assert.ok(!/fetch\(|localStorage|sendBeacon|XMLHttpRequest|document\.cookie/.test(src), 'nothing typed leaves the page or is kept');
 console.log('tools: ok');

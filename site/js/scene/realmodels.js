@@ -2034,6 +2034,19 @@ export const REAL_MODELS = {
     // the generic lander it was. SLIM (#1134) was built and not shipped: it did not read as SLIM.
     'chandrayaan-3': { build: 'lander', file: 'vikram.glb', colour: 'site', name: 'the Vikram lander, its ramp down', displayName: 'Chandrayaan-3 Vikram lander', made: 'dimensions' },
     'im-1': { build: 'lander', file: 'odysseus.glb', colour: 'site', name: 'Odysseus, as it came to rest on its side', displayName: 'Odysseus (IM-1), near Malapert A', made: 'dimensions' },
+    // ATHENA (IM-2, forge #126) is the same Nova-C design, so it wears Odysseus's file, laid on over: Odysseus rests with its long
+    // axis about 30 degrees above the ground (registry/models.yaml `odysseus`, measured in the file: 27), and Athena is reported
+    // flat on its side in a crater about 20 m across, two of its legs up in the sunlight (LROC, "IM-2 Athena Seen Obliquely",
+    // 10 March 2025; Spaceflight Now, 7 March 2025). No angle is published: the turn of 27 degrees about the hinge the file was
+    // tipped on (heroes.js layOver) lays the axis level, which is OURS. Which legs broke is not published either; the file's
+    // stubs are Odysseus's.
+    'im-2': { build: 'lander', file: 'odysseus.glb', colour: 'site', name: 'a Nova-C lander like Odysseus, laid flat on its side as Athena was found', displayName: 'Athena (IM-2), near Mons Mouton', made: 'dimensions', lie: [{ hingeDeg: -59.4, deg: -27 }, { hingeDeg: 30.6, deg: 7 }],
+      // MET LOW AND LIT (forge #126 review): 84.8 degrees south the Sun is never high and the arrival framed the lander against
+      // the sky. `arrive` is a second move once the file is drawn (main.js lowArrival, heroes.js arrivalOf): 19 degrees over its
+      // ground, looking along the hinge so the long body lies across the picture, its ground's up as the screen's. `flood` opens
+      // its card with the lamp on (ui/cards.js floodControls), which says it is our lamp; a choice of the visitor's still wins.
+      // The second turn of `lie` (7 degrees, ours) leans it down the wall of its crater, toward the camera.
+      arrive: { elevationDeg: 19, fromDeg: 120.6, distanceK: 0.78 }, flood: true },
     'blue-ghost-1': { build: 'lander', file: 'blue-ghost.glb', colour: 'site', name: 'the Blue Ghost lander', displayName: 'Blue Ghost 1, Mare Crisium', made: 'dimensions' },
     // 0077 W1-c: end
     // 0077 W2-pbr: begin

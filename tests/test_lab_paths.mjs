@@ -6,9 +6,11 @@ import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { PAGES, skip } from './helpers/pages_dir.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const js = execFileSync('python3', ['-c', 'import sys; sys.path.insert(0, "scripts"); import seo_lab_paths; sys.stdout.write(seo_lab_paths.CLIENT_JS)'], { cwd: ROOT, encoding: 'utf8' });
+if (!PAGES) { skip("the learning paths' one script (pages/scripts/seo_lab_paths.py CLIENT_JS)"); process.exit(0); }
+const js = execFileSync('python3', ['-c', 'import sys; sys.path.insert(0, sys.argv[1]); import seo_lab_paths; sys.stdout.write(seo_lab_paths.CLIENT_JS)', join(PAGES, 'scripts')], { cwd: ROOT, encoding: 'utf8' });
 const fails = [];
 const check = (ok, msg) => { if (!ok) fails.push(msg); };
 

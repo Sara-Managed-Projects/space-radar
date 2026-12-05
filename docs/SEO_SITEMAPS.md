@@ -1,5 +1,9 @@
 # Sitemaps: one index for every Space Radar site
 
+> Since December 2026 (forge #345) the builder and checker this page describes (`build_seo.py`, `check_seo.py`, `seo_i18n.py`,
+> `indexnow.py` and their tests) are in the project's internal repo, `pages/`, which builds against this repo. The rules below are
+> what it holds the pages to.
+
 `https://www.spaceradar.ai/sitemap.xml` is a **sitemap index**. From that one address a crawler finds every page of
 every Space Radar site: the map and its static pages, the journal, games, models and video. Before 2026-11-12 it was the
 main site's own list of pages. That list is now `sitemap-pages.xml`.

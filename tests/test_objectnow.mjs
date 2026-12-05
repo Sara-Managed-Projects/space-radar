@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PAGES, skip } from './helpers/pages_dir.mjs';
 import * as A from '../site/vendor/astronomy.js';
 import { BODIES, nowSentence, distanceWords } from '../site/js/objectnow.js';
 
@@ -30,8 +31,11 @@ if (distanceWords('Jupiter', 5.2) !== '5.20 AU (778.0 million km)' && distanceWo
 const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
 if (/objectnow/.test(main)) problems.push('main.js imports objectnow.js: it belongs to the static object pages only');
 // And the template carries the hook with a fallback.
-const tpl = readFileSync(join(ROOT, 'templates/object.html'), 'utf8');
-if (!tpl.includes('{{now_attrs}}') || !tpl.includes('{{now_script}}')) problems.push('templates/object.html lost the now hooks');
+if (!PAGES) skip("the object page's template carries the now hooks (pages/templates/object.html)");
+else {
+  const tpl = readFileSync(join(PAGES, 'templates/object.html'), 'utf8');
+  if (!tpl.includes('{{now_attrs}}') || !tpl.includes('{{now_script}}')) problems.push('templates/object.html lost the now hooks');
+}
 
 if (problems.length) { console.error('objectnow FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
 console.log(`objectnow ok: ${BODIES.length} bodies worked out from the given date (${sun.split(' from')[0]}; ${moon.split(' from')[0]}), nothing else invented`);

@@ -9,8 +9,8 @@
 # There is no build step: site/ is the app. --built writes the tree the live site serves into .local-build/
 # (ignored by git) and serves that instead, which is what to look at when a change only breaks after minifying.
 #
-# The search pages (o/, the question pages, the other languages) are built at deploy time and are not served
-# here; `python3 scripts/build_seo.py --out DIR` writes them to a folder of their own.
+# The search pages (o/, the question pages, the other languages) are built at deploy time in the project's
+# internal repo (forge #345) and are not served here.
 #
 # Uploading the site is not done from this repository: the project's deploy script lives in its internal repo
 # (forge #345). A fork that hosts its own copy can upload site/, or the --built tree, to any static host.

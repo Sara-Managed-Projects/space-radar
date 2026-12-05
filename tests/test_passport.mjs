@@ -11,6 +11,7 @@
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readFileSync, readdirSync } from 'node:fs';
+import { PAGES, skip } from './helpers/pages_dir.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const JS = join(ROOT, 'site/js');
@@ -77,9 +78,13 @@ check(P.KEY === 'sr:passport', 'one key, sr:passport');
     check(P.forgetPassport(st) === true && [...kept.keys()].join() === 'sr:side,sr:show,sr:lang', `Forget me clears the passport, the three sound keys, the hearts, the badges, the names, the learning-path ticks and the quiz scores, and leaves the layout and settings (${[...kept.keys()]})`);
     const favs = readFileSync(join(JS, 'ui/favs.js'), 'utf8');
     const quiz = readFileSync(join(JS, 'ui/tripquiz.js'), 'utf8');
-    const paths = readFileSync(join(ROOT, 'scripts/seo_lab_paths.py'), 'utf8');
-    check(P.OWN_KEYS.join() === 'sr:favs,sr:badges,sr:names,sr:paths,sr:quiz' && favs.includes("FAVS_KEY = 'sr:favs'") && quiz.includes("QKEY = 'sr:quiz'") && paths.includes('KEY = "sr:paths"') && paths.includes("var K='sr:paths'"),
+    check(P.OWN_KEYS.join() === 'sr:favs,sr:badges,sr:names,sr:paths,sr:quiz' && favs.includes("FAVS_KEY = 'sr:favs'") && quiz.includes("QKEY = 'sr:quiz'"),
       'the keys Forget me clears are ui/favs.js\'s, ui/tripquiz.js\'s and the learning paths\' own, and sr:badges and sr:names are the platform contract\'s');
+    if (!PAGES) skip("sr:paths is the learning paths' own key (pages/scripts/seo_lab_paths.py)");
+    else {
+      const paths = readFileSync(join(PAGES, 'scripts/seo_lab_paths.py'), 'utf8');
+      check(paths.includes('KEY = "sr:paths"') && paths.includes("var K='sr:paths'"), 'sr:paths is the learning paths\' own key (seo_lab_paths.py)');
+    }
     // The forget button is live when only a quiz score or a path tick is kept: that is something to forget too.
     check(/OWN_KEYS\.some\(\(k\) => !!storage\.getItem\(k\)\)/.test(readFileSync(join(JS, 'ui/passport.js'), 'utf8')), 'the forget button counts every key it clears beside the passport');
     const engine = readFileSync(join(JS, 'audio/engine.js'), 'utf8');

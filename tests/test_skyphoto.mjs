@@ -13,6 +13,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { PAGES, skip } from './helpers/pages_dir.mjs';
 import * as core from '../site/js/pages/skyphoto-core.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -154,8 +155,8 @@ const star = (n) => { const r = names.find((x) => x[0] === n); return { name: n,
   ok(/createObjectURL/.test(ui) && /revokeObjectURL/.test(ui), 'the photo is a blob: URL on this device, revoked when replaced');
   const srCalls = [...ui.matchAll(/sr\(([^)]*)\)/g)].map((m) => m[1]);
   ok(srCalls.every((c) => /^'track', 'share', \{ method: 'download', content_type: 'sky_photo' \}$/.test(c.trim())), `the one event is share{download, sky_photo}, nothing of the photo: ${srCalls.join(' | ')}`);
-  const page = readFileSync(join(ROOT, 'scripts/seo_skyphoto.py'), 'utf8');
-  ok(!/<form[^>]*action/i.test(page), 'the page has no form that posts');
+  if (!PAGES) skip('the sky photo page has no form that posts (pages/scripts/seo_skyphoto.py)');
+  else ok(!/<form[^>]*action/i.test(readFileSync(join(PAGES, 'scripts/seo_skyphoto.py'), 'utf8')), 'the page has no form that posts');
 }
 
 if (failed) { console.error(`test_skyphoto: ${failed} failed`); process.exit(1); }

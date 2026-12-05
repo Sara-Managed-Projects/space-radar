@@ -126,17 +126,23 @@ from _exo_ids import exo_id  # noqa: E402
 flagged_ids = {exo_id(n) for n in flagged}
 wrong = [p["id"] for s in gen["systems"] for p in s["planets"] if p["id"] in flagged_ids and p.get("mass_from") != "limit"]
 ok(not wrong, f"every flagged planet of a drawn system is `mass_from: limit`, never measured: {wrong}")
-import seo_systems  # noqa: E402
-for s in seo_systems.systems():
-    for p in s["planets"]:
-        if p.get("mass_from") != "limit":
-            continue
-        words, how = seo_systems.mass_words(p)
-        ok(words.startswith("less than ") and "measured" not in how.split(":")[0], f"{p['name']}: the page says \"{words}\" ({how.split(':')[0]}), never a measured mass")
-        if p.get("radius_earths") is None:
-            ok("less than" in seo_systems.width_clause(p), f"{p['name']}: its opening sentence words the limit as a limit")
-ok('"KOI-351' not in json.dumps([p["name"] for s in seo_systems.systems() if s["display"] == "Kepler-90" for p in s["planets"]]),
-   "Kepler-90's planets are named Kepler-90 b to i on its page, not KOI-351")
+sys.path.insert(0, str(Path(__file__).resolve().parent / "helpers"))
+from pages_dir import PAGES, skip, use_scripts  # noqa: E402
+if PAGES is None:
+    skip("the star-system pages word an upper limit as a limit (pages/scripts/seo_systems.py)")
+else:
+    use_scripts()
+    import seo_systems  # noqa: E402
+    for s in seo_systems.systems():
+        for p in s["planets"]:
+            if p.get("mass_from") != "limit":
+                continue
+            words, how = seo_systems.mass_words(p)
+            ok(words.startswith("less than ") and "measured" not in how.split(":")[0], f"{p['name']}: the page says \"{words}\" ({how.split(':')[0]}), never a measured mass")
+            if p.get("radius_earths") is None:
+                ok("less than" in seo_systems.width_clause(p), f"{p['name']}: its opening sentence words the limit as a limit")
+    ok('"KOI-351' not in json.dumps([p["name"] for s in seo_systems.systems() if s["display"] == "Kepler-90" for p in s["planets"]]),
+       "Kepler-90's planets are named Kepler-90 b to i on its page, not KOI-351")
 
 if failed:
     print(f"\n{failed} of {checks} checks failed")

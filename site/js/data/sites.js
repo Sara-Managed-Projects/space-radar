@@ -439,6 +439,20 @@ export const SITES = [
     "doing": "The first private spacecraft to land on the Moon and the first American one since 1972, in February 2024. It tipped over as it landed."
   },
   {
+    "id": "im-2",
+    "display": "Athena (IM-2), near Mons Mouton",
+    "class": "surface",
+    "world": "moon",
+    "lat": -84.7906,
+    "lon": 29.1957,
+    "shape": "lander",
+    "aliases": [
+      "Intuitive Machines 2",
+      "IM-2 Athena"
+    ],
+    "doing": "Landed near the Moon's south pole in March 2025, farther south than any other, and tipped onto its side in a small crater."
+  },
+  {
     "id": "change-6",
     "display": "Chang'e 6, Apollo basin",
     "class": "surface",

@@ -7,6 +7,7 @@ import { readFileSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
+import { PAGES, skip } from './helpers/pages_dir.mjs';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,11 +50,13 @@ for (const cat of C.CATEGORIES) {
 check(C.feedUrl('showers.ics', 'http://127.0.0.1:8190') === 'https://www.spaceradar.ai/events/showers.ics', 'a page on a laptop subscribes to the live site\'s file');
 check(C.feedUrl('showers.ics', 'https://www.spaceradar.ai', true) === 'webcal://www.spaceradar.ai/events/showers.ics', 'and as webcal, the scheme a calendar app opens');
 const out = mkdtempSync(join(tmpdir(), 'skycal-'));
-const py = spawnSync('python3', ['-c', `import sys; sys.path.insert(0, 'scripts'); import seo_pages as P, seo_calendar as C
+// The events' entries are the search pages' (pages/scripts/seo_pages.py, the internal repo since forge #345); the writer stays here.
+const py = PAGES ? spawnSync('python3', ['-c', `import sys; sys.path.insert(0, sys.argv[2]); sys.path.insert(1, 'scripts'); import seo_pages as P, seo_calendar as C
 from pathlib import Path
-ev = P.sky_events(); C.write(Path(sys.argv[1]), P.calendar_entries(ev, 'https://www.spaceradar.ai'), str(ev[0]['checked_on']) + 'T00:00:00Z')`, out], { cwd: ROOT, encoding: 'utf8' });
-check(py.status === 0, `scripts/seo_calendar.py builds the feeds (${(py.stderr || '').slice(-300)})`);
-if (py.status === 0) {
+ev = P.sky_events(); C.write(Path(sys.argv[1]), P.calendar_entries(ev, 'https://www.spaceradar.ai'), str(ev[0]['checked_on']) + 'T00:00:00Z')`, out, join(PAGES, 'scripts')], { cwd: ROOT, encoding: 'utf8' }) : null;
+if (!py) skip('scripts/seo_calendar.py builds the feeds from the events (pages/scripts/seo_pages.py)');
+else check(py.status === 0, `scripts/seo_calendar.py builds the feeds (${(py.stderr || '').slice(-300)})`);
+if (py && py.status === 0) {
   const built = new Set(readdirSync(join(out, 'events')));
   for (const cat of C.CATEGORIES) { const f = C.feedFor(cat); if (f) check(built.has(f), `${f} is built`); }
   const planets = readFileSync(join(out, 'events', 'planets.ics'), 'utf8');

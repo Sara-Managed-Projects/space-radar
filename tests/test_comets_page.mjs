@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { tmag, reach, rank, planet, eclToEq, MAX_EPOCH_DAYS } from '../site/js/pages/comets-core.js';
 import { old, SPREAD, reachAu, extent } from '../site/js/pages/comets.js';
+import { PAGES, skip } from './helpers/pages_dir.mjs';
 const near = (a, b, e) => assert.ok(Math.abs(a - b) <= e, `${a} ${b}`);
 near(tmag(8, 10, 1, 1), 8, 1e-12); near(tmag(8, 10, 10, 1), 13, 1e-12); near(tmag(8, 10, 1, 10), 18, 1e-12);
 assert.deepEqual([4, 8, 12, 16].map(reach), ['eye', 'binoculars', 'telescope', 'big']);
@@ -11,7 +13,9 @@ const row = (name, o = {}) => F.map((f) => ({ full_name: name, e: '0.5', q: '2',
 const body = { fields: F, data: [row('C/2026 A1 (Good)'), row('C/2026 A2 (Fainter)', { M1: '11' }), row('C/2026 A3 (No numbers)', { M1: null }), row('C/2026 A4 (No slope)', { K1: null }), row('D/1993 F2 (Gone)'), row('C/2026 A5 (Grazer)', { q: '0.005' }), row('C/2020 A6 (Old orbit)', { epoch: String(jd(ms) - MAX_EPOCH_DAYS - 5) })] };
 const R = rank(body, ms); assert.deepEqual(R.rows.map((r) => r.name), ['C/2026 A1 (Good)', 'C/2026 A2 (Fainter)']); assert.equal(R.considered, 2); near(R.rows[0].r, 2, 1e-6); near(R.rows[0].mag, tmag(8, 10, R.rows[0].delta, 2), 1e-6); near(R.rows[1].mag - R.rows[0].mag, 3, 1e-9);
 assert.equal(old(ms - 8 * 864e5, ms), true); assert.equal(old(ms - 864e5, ms), false); assert.equal(old(NaN, ms), true, 'a date that cannot be read is old'); assert.equal(SPREAD, 2); assert.ok(reachAu(R.rows) <= 5.6); assert.equal(reachAu([{ r: 5.2 }]), 5.2, 'a comet at 5.2 au is inside the frame'); assert.equal(reachAu([{ r: 9 }]), 5.6);
-const py = readFileSync(new URL('../scripts/seo_comets.py', import.meta.url), 'utf8'), js = readFileSync(new URL('../site/js/pages/comets.js', import.meta.url), 'utf8');
-for (const w of ['wrong by whole magnitudes', 'the real error can be larger', 'a bright comet can be absent', 'comet-fetched', 'more than a week old']) assert.ok(py.includes(w), w);
+const js = readFileSync(new URL('../site/js/pages/comets.js', import.meta.url), 'utf8');
+if (!PAGES) skip("the comets page says how wrong its magnitudes can be (pages/scripts/seo_comets.py)");
+else { const py = readFileSync(join(PAGES, 'scripts/seo_comets.py'), 'utf8');
+  for (const w of ['wrong by whole magnitudes', 'the real error can be larger', 'a bright comet can be absent', 'comet-fetched', 'more than a week old']) assert.ok(py.includes(w), w); }
 assert.equal(js.split('fetch(').length, 2, 'one file is read'); { const [X, Y] = extent([[5, 0, 1], [0, 2, -3]], 0.9, 19); for (const p of [[5, 0, 1], [0, 2, -3]]) { const [a, b] = extent([p], 0.9, 19); assert.ok(a <= X && b <= Y); } assert.ok(X >= 5 && X < 7.2 && Y > 3, 'the frame holds every turn'); } assert.match(js, /new URL\('\.\.\/\.\.\/', import\.meta\.url\)/, 'found from the script, so a translated page reads it too');
 console.log('comets page: ok');

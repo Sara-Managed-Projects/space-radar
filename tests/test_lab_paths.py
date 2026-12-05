@@ -21,6 +21,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "helpers"))
+from pages_dir import PAGES, skip, use_scripts  # noqa: E402
+if PAGES is None:
+    skip("the Lab's learning paths: registry/lab-paths.yaml, /lab/paths/ and the boxes (pages/scripts/seo_lab_paths.py)")
+    sys.exit(0)
+use_scripts()
 import gen_lab_index  # noqa: E402
 import seo_lab  # noqa: E402
 import seo_lab_paths as sp  # noqa: E402
