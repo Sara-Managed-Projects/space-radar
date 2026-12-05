@@ -244,7 +244,7 @@ for (const [shape, id] of [['lander', 'lander-generic'], ['rover', 'rover-generi
   const athena = realModelFor({ id: 'im-2', layer: 'landing-sites', meta: { siteShape: 'lander' } }) || {};
   const turns = Array.isArray(athena.lie) ? athena.lie : [athena.lie];
   check(athena.file === 'odysseus.glb' && turns[0] && turns[0].deg === -27 && Number.isFinite(turns[0].hingeDeg), `LIE      Athena (im-2) wears Odysseus's file laid flat: ${JSON.stringify(athena)}`);
-  check(athena.arrive && athena.flood === true && athena.crater && athena.crater.radiusK > 0, 'LIE      Athena is met low, lit, in its crater');
+  check(athena.arrive && athena.arrive.elevationDeg > 0 && athena.flood === true && !athena.crater, 'LIE      Athena is met low and lit');
   const odysseus = realModelFor({ id: 'im-1', layer: 'landing-sites', meta: { siteShape: 'lander' } }) || {};
   check(odysseus.file === 'odysseus.glb' && !odysseus.lie, 'LIE      Odysseus (im-1) is drawn as its file was built');
 }

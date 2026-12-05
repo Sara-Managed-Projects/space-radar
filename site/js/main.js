@@ -2122,7 +2122,10 @@ export async function boot({ setStatus } = {}) {
         if (!at) { said('no position'); return; }
         if (!siteUp) siteUp = camera.up.clone();
         camera.up.set(a.up.x, a.up.y, a.up.z);
-        cameraRig.flyTo({ targetScene: at, distance: used * a.distanceK, offset: a.offset, ms: 900, targetDelay: 0 });
+        // A narrow window stands back (as a shared tour does: the internal player's fitOf): the whole lander and some ground between
+        // a phone's top bar and its sheet. The square root of how much narrower than 16:10 it is.
+        const fit = Math.sqrt(Math.min(4, Math.max(1, 1.6 / (camera.aspect || 1.6))));
+        cameraRig.flyTo({ targetScene: at, distance: used * a.distanceK * fit, offset: a.offset, ms: 900, targetDelay: 0 });
         said('low');
       };
       requestAnimationFrame(step);

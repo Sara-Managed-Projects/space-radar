@@ -497,20 +497,26 @@ export function layOver(obj, lie) {
 }
 
 /**
- * THE CRATER A ROUTE SAYS ITS LANDER LIES IN (realmodels.js `crater`, forge #126): M.craterRim round the patch, its centre
- * `towardDeg` from the model's +X (toward +Z) and `offsetK` of its radius away, so the lander lies inside near the far wall.
- * Sizes in the model's reach. Illustrative, as the patch is.
+ * THE PATCH DRAWN OVER THE WORLD'S OWN GROUND (forge #126 review). Seen low, the detailed Moon's terrain at the site stands a
+ * little over the flat patch and hides it, so only its stones showed under Athena on desktop (tier 0's plain sphere did not).
+ * For a lander whose route asks for our lamp, its patch is drawn without the depth test, on its own copies of the shared
+ * materials so no other lander's patch changes. The lander is drawn after it and over it, as before.
  */
-export function addCrater(obj, reach, crater) {
-  if (!obj || !crater || obj.getObjectByName('crater-rim')) return null;
-  const r = Math.max(0.3, reach);
-  const rim = M.craterRim(r * (Number(crater.radiusK) || 4), r * (Number(crater.heightK) || 0.35));
-  const a = ((Number(crater.towardDeg) || 0) * Math.PI) / 180;
-  const off = r * (Number(crater.radiusK) || 4) * (Number(crater.offsetK) || 0.5);
-  rim.position.set(Math.cos(a) * off, 0, Math.sin(a) * off);
-  rim.traverse((n) => { n.renderOrder = -3; });
-  obj.add(rim);
-  return rim;
+function patchOverTerrain(patch) {
+  const mats = [];
+  patch.traverse((n) => {
+    if (!n.material) return;
+    const m0 = n.material;
+    const m = m0.clone();
+    m.onBeforeCompile = m0.onBeforeCompile;
+    m.customProgramCacheKey = m0.customProgramCacheKey;
+    m.userData = { ...m0.userData };
+    m.depthTest = false;
+    n.material = m;
+    mats.push(m);
+  });
+  patch.userData.mats = mats; // fadeGroundPatch writes these
+  return patch;
 }
 
 /** Our lamp on the ground round a lander that asks for it (realmodels.js `flood`): the patch and crater, lit as the model is. */
@@ -802,9 +808,8 @@ export function createHeroes(scene, ctx) {
         entry.reach = unitReachOf(clone);
         if (standsOnBareGround(record, clone)) addContactShadow(clone, entry.reach);
         if (standsOnBareGround(record, clone)) {
-          addGroundPatch(clone, record, entry.reach);
-          if (real.crater) addCrater(clone, entry.reach, real.crater);
-          if (real.flood) entry.lampSpill = true;
+          const patch = addGroundPatch(clone, record, entry.reach);
+          if (patch && real.flood) { entry.lampSpill = true; patchOverTerrain(patch); }
         }
         clone.position.copy(entry.obj.position);
         clone.scale.copy(entry.obj.scale);

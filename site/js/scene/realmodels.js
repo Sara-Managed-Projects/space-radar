@@ -2042,13 +2042,11 @@ export const REAL_MODELS = {
     // stubs are Odysseus's.
     'im-2': { build: 'lander', file: 'odysseus.glb', colour: 'site', name: 'a Nova-C lander like Odysseus, laid flat on its side as Athena was found', displayName: 'Athena (IM-2), near Mons Mouton', made: 'dimensions', lie: [{ hingeDeg: -59.4, deg: -27 }, { hingeDeg: 30.6, deg: 7 }],
       // MET LOW AND LIT (forge #126 review): 84.8 degrees south the Sun is never high and the arrival framed the lander against
-      // the sky. `arrive` is a second move once the file is drawn (main.js lowArrival, heroes.js arrivalOf): 12 degrees over its
+      // the sky. `arrive` is a second move once the file is drawn (main.js lowArrival, heroes.js arrivalOf): 19 degrees over its
       // ground, looking along the hinge so the long body lies across the picture, its ground's up as the screen's. `flood` opens
       // its card with the lamp on (ui/cards.js floodControls), which says it is our lamp; a choice of the visitor's still wins.
-      // `crater` rings it with an illustrative crater about 20 m across (LROC) with Athena inside near its far wall, and the second
-      // turn of `lie` (7 degrees, ours) leans it down that wall toward the crater's middle, which faces the camera.
-      arrive: { elevationDeg: 12, fromDeg: 120.6, distanceK: 0.78 }, flood: true,
-      crater: { radiusK: 3, heightK: 0.3, towardDeg: 120.6, offsetK: 0.5 } },
+      // The second turn of `lie` (7 degrees, ours) leans it down the wall of its crater, toward the camera.
+      arrive: { elevationDeg: 19, fromDeg: 120.6, distanceK: 0.78 }, flood: true },
     'blue-ghost-1': { build: 'lander', file: 'blue-ghost.glb', colour: 'site', name: 'the Blue Ghost lander', displayName: 'Blue Ghost 1, Mare Crisium', made: 'dimensions' },
     // 0077 W1-c: end
     // 0077 W2-pbr: begin
