@@ -84,7 +84,7 @@ to Pluto, Voyager 1 or the edge of the heliosphere.
 <td valign="top">
 <img src="assets/screenshots/moon-ground.webp" width="49%" alt="Standing on the measured ground at Apollo 17's landing site in the Taurus-Littrow valley, the lunar module on the grey plain and the massifs behind it"> <img src="assets/screenshots/mars-jezero.webp" width="49%" alt="Perseverance on the floor of Jezero crater under Mars's hazy sky, the Sun low in the dust">
 <h3>The ground where we landed</h3>
-31 places on the Moon and twelve on Mars that spacecraft reached, each on its own card with its
+32 places on the Moon and twelve on Mars that spacecraft reached, each on its own card with its
 sources. At eight of them you can stand and walk on the ground as orbiters measured it, Apollo 11,
 15 and 17, Chang'e 4, Gale, Jezero, Utopia and Opportunity's rim, and drive four rovers.
 </td>

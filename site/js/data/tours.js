@@ -555,7 +555,7 @@ export const TOURS = [
 "distance_km": 47303652362904000000,
 "card": {
 "title": "As far as this trip goes",
-"body": "Fifty-three million light-years: the black hole in M87, the first one ever photographed. The map goes further, to a quasar's black hole 18.3 billion light-years out, whose light left 10.8 billion years ago. It shows 109 389 stars of the 1.8 billion Gaia has measured, 222 nebulae, clusters and galaxies (110 of them from OpenNGC's 13 372), and every confirmed planet around another star whose distance has been measured. The rest is out there; we have not drawn what we cannot place."
+"body": "About fifty-five million light-years: the black hole in M87, the first one ever photographed. The map goes further, to a quasar's black hole 18.3 billion light-years out, whose light left 10.8 billion years ago. It shows 109 389 stars of the 1.8 billion Gaia has measured, 222 nebulae, clusters and galaxies (110 of them from OpenNGC's 13 372), and every confirmed planet around another star whose distance has been measured. The rest is out there; we have not drawn what we cannot place."
 },
 "frame_radii": 5.0,
 "drift_deg": 34,
@@ -1281,8 +1281,8 @@ export const TOURS = [
 "key_light_deg": 45,
 "chapter": "Epilogue: the whole Moon",
 "card": {
-"title": "Twenty-eight landings, twenty-six on this map",
-"body": "NASA's table of what lies on the Moon, last updated in August 2025, lists 28 landings, six of them with people aboard. This map marks 26 of them, two by where their rovers stopped, and Chang'e 3's rover Yutu beside its lander. Luna 9, the first of all, is not one: nobody knows exactly where it is."
+"title": "Twenty-eight landings, twenty-seven on this map",
+"body": "NASA's table of what lies on the Moon, last updated in August 2025, lists 28 landings, six of them with people aboard. This map marks 27 of them, two by where their rovers stopped, and Chang'e 3's rover Yutu beside its lander. Luna 9, the first of all, is not one: nobody knows exactly where it is."
 },
 "drift_rate_deg_s": 6,
 "drift": "toward-light",
