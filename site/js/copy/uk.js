@@ -244,6 +244,8 @@ export const COPY = {
     "blogHref": "https://blog.spaceradar.ai/",
     "wiki": "Довідка і вікі",
     "wikiHref": "https://wiki.spaceradar.ai/",
+    "tree": "Космічна ялинка",
+    "treeHref": "https://tree.spaceradar.ai/uk/",
     "models": "Моделі",
     "modelsHref": "https://models.spaceradar.ai/",
     "video": "Відео",

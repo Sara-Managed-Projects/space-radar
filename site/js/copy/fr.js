@@ -353,6 +353,8 @@ export const COPY = {
     "blogHref": "https://blog.spaceradar.ai/",
     "wiki": "Aide et wiki",
     "wikiHref": "https://wiki.spaceradar.ai/",
+    "tree": "Sapin de Noël spatial",
+    "treeHref": "https://tree.spaceradar.ai/fr/",
     "models": "Modèles",
     "modelsHref": "https://models.spaceradar.ai/",
     "video": "Vidéo",

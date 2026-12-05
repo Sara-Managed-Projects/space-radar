@@ -230,6 +230,11 @@ features:
     files: [site/js/ui/rail.js]
     surfaces: ["rail:wiki"]
     not: "A link out of the app to wiki.spaceradar.ai, where every feature is explained; the tour itself is the help of a first visit."
+  - id: tree
+    name: Space Christmas Tree (the rail's pine, 12 Dec to 7 Jan, 2026-12-05)
+    files: [site/js/ui/rail.js]
+    surfaces: ["rail:tree"]
+    not: "A seasonal link out of the app to tree.spaceradar.ai, shown only from 12 December to 7 January; not a feature of the map."
   - id: email-updates
     name: Free email updates (the rail's envelope, 2026-11-10)
     files: [site/js/ui/rail.js, site/js/ui/subscribepop.js]

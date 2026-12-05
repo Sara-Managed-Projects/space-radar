@@ -769,6 +769,9 @@ export const COPY = {
     // The wiki (wiki.spaceradar.ai): how every feature works; a rail link and a row of More on a phone (ui/rail.js).
     wiki: 'Help and wiki',
     wikiHref: 'https://wiki.spaceradar.ai/',
+    // The Space Christmas Tree (tree.spaceradar.ai): a rail link and a row of More, 1 Dec to 7 Jan only (ui/rail.js inTreeSeason).
+    tree: 'Space Christmas tree',
+    treeHref: 'https://tree.spaceradar.ai/',
     models: 'Models',
     modelsHref: 'https://models.spaceradar.ai/',
     video: 'Video',
