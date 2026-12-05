@@ -11,6 +11,7 @@ import vm from 'node:vm';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEPLOY, deployText, skip } from './helpers/deploy_script.mjs';
+import { PAGES, skip as skipPages } from './helpers/pages_dir.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LAB = join(ROOT, 'site', 'lab');
@@ -204,8 +205,11 @@ if (!DEPLOY) skip('the deploy script lists, syncs and invalidates the Lab');
 else if (!/KNOWN="[^"]*\blab\b/.test(deploy)) bad('infra/site/deploy.sh', 'KNOWN does not list lab, so a deploy refuses site/lab/');
 if (DEPLOY && !/"\$BUILT\/lab" "s3:\/\/\$BUCKET\/lab"[^\n]*\\?\n?[^\n]*--delete/.test(deploy)) bad('infra/site/deploy.sh', 'does not sync the built lab (site/lab/ run through seo_lab.py, _template/ never built) to the bucket');
 if (DEPLOY && !/"\/lab\/\*"/.test(deploy)) bad('infra/site/deploy.sh', 'does not invalidate /lab/*');
-const seo = readFileSync(join(ROOT, 'scripts', 'build_seo.py'), 'utf8');
-if (!/def lab_pages\(/.test(seo) || !/\+ lab_pages\(\)/.test(seo)) bad('scripts/build_seo.py', 'does not put the Lab into the sitemap');
+if (!PAGES) skipPages('build_seo.py puts the Lab into the sitemap (pages/scripts/build_seo.py)');
+else {
+  const seo = readFileSync(join(PAGES, 'scripts', 'build_seo.py'), 'utf8');
+  if (!/def lab_pages\(/.test(seo) || !/\+ lab_pages\(\)/.test(seo)) bad('pages/scripts/build_seo.py', 'does not put the Lab into the sitemap');
+}
 const sw = readFileSync(join(ROOT, 'site', 'sw.js'), 'utf8');
 if (!/req\.mode === 'navigate'\) return \{ kind: 'pass'/.test(sw)) bad('site/sw.js', "a navigation must pass through the worker untouched (the Lab's pages are navigations)");
 

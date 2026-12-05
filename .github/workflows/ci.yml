@@ -298,9 +298,10 @@ jobs:
         run: python3 tests/test_freshness.py
 
 
-  # Spec 0061 task 9: what a search engine reads. The object pages, the sitemap and the 404 page are
-  # built at deploy time and never kept in git, so CI builds them into a temporary directory and
-  # holds that build to check_seo.py. Node, because the pages carry the card's own words.
+  # What the static pages share with the app: the home page's search tags, the Lab's list and paths, the share sheet, the
+  # embed, the pages' live half, the calendars, the counts and the translations of the map. The search pages themselves
+  # (the object pages, the sitemaps, 404, the question pages, the other languages) are built and held in the project's
+  # internal repo since forge #345, against this repo's main.
   seo:
     runs-on: ubuntu-latest
     steps:
@@ -322,23 +323,6 @@ jobs:
       # Forge #566: the learning paths, their page and the path box on each simulator, and the one small script they share.
       - name: The Lab's learning paths hold to the Lab, and their page and boxes build (forge #566)
         run: python3 tests/test_lab_paths.py && node tests/test_lab_paths.mjs
-      - name: The pages build, with one share picture each, and titles, descriptions, canonicals, pictures, JSON-LD, robots.txt, the sitemap and the image sitemap hold
-        run: python3 scripts/build_seo.py --out "$RUNNER_TEMP/seo" --require-share && python3 scripts/check_seo.py --out "$RUNNER_TEMP/seo" --require-share
-      # The pages in other languages (scripts/seo_i18n.py, docs/TRANSLATING.md "The pages a search engine reads"): the catalog of what
-      # the English pages say is never behind them, and every translation keeps its slots and tags.
-      - name: "registry/seo-i18n/en/ holds every sentence the pages just built say, and every language's strings keep their {slots} and <tags>"
-        run: python3 scripts/seo_i18n.py extract --built "$RUNNER_TEMP/seo" --check && python3 scripts/seo_i18n.py check && python3 scripts/seo_i18n.py coverage --built "$RUNNER_TEMP/seo" --require-full
-      # The deploy's build differs from the one above in the sentences that name the saved copies' days (scripts/deploy.sh passes
-      # --snapshot-index). In 2026-11 that variant said one sentence the catalog lacked, and the ISS page was missing in every language
-      # while this job was green. Build it here from a committed copy of the index and hold it to the same two rules.
-      - name: "The deploy's variant of the pages (with the saved copies' index) is whole in every language too"
-        run: |
-          python3 scripts/build_seo.py --out "$RUNNER_TEMP/seo-deploy" --no-share --snapshot-index tests/fixtures/seo-snapshot-index.json
-          python3 scripts/seo_i18n.py extract --built "$RUNNER_TEMP/seo-deploy" --check && python3 scripts/seo_i18n.py coverage --built "$RUNNER_TEMP/seo-deploy" --require-full
-      - name: "The pages in other languages: segments and slots, a page only when its own text is whole, hreflang both ways, the sitemaps, the translator's tools"
-        run: python3 tests/test_seo_i18n.py
-      - name: The SEO build carries the card's words and no live number, and deploy.sh ships it
-        run: python3 tests/test_seo.py
       # Spec 0061 task 8: the share sheet links an object to the page built above, by the map
       # build_seo.py writes (object-pages.json); its post fits each network with the link last.
       - name: "The share sheet: the post per network (X 280, link 23), the excerpt with its attribution, the object page's link, nothing fetched before it opens"
@@ -347,19 +331,6 @@ jobs:
       # boot and no service worker in a frame; photo mode's frame.
       - name: "The embed and photo mode: ?embed=1 through a whitelist, the snippet, nothing at boot, the frame centred"
         run: node tests/test_embed.mjs
-      # The growth pages: the ISS answer, Starlink and the satellite hub, planets tonight, the 40 star systems, the trust pages,
-      # the teachers' page and the events; the pictures; deploy.sh shipping every directory.
-      - name: "The question pages, the 40 star systems, /sources/ equal to the registry, /teachers/ with the app's own parameters, /events/, the share pictures, deploy.sh"
-        run: python3 tests/test_seo_pages.py
-      # Public #1271: the trip pages carry the trip's own words, which only helps search if each trip is its own URL in
-      # sitemap.xml. The trips of registry/tours.yaml are diffed against the sitemap both ways (check_seo.py only sees
-      # the pages that exist), and each page has an H1 and a description of its own.
-      - name: "Every trip is its own URL in sitemap-pages.xml, once, with a page of its own words"
-        run: python3 tests/test_sitemap_trips.py
-      # The long reads (registry/articles.yaml, registry/articles/*.md): built, in the sitemap, 600 to 1 000 words, a "Measured" heading,
-      # a link into the map, every picture with alt text and a caption and under 300 kB, nothing unused.
-      - name: "The long reads: /read/ and each article built, in the sitemap, every picture with alt text, a caption and under 300 kB"
-        run: python3 tests/test_seo_read.py
       # Mars's height map against the laser altimeter's own grid (spec 0073 requirement 5). Here, in the
       # job that installs Pillow: the map is a WebP and node cannot decode one. Olympus Mons's summit,
       # Hellas's floor, Coprates Chasma's floor and the north polar cap within 400 m of MOLA's numbers;
@@ -381,9 +352,6 @@ jobs:
       # registry/sky-events.yaml types a calendar's facts; every instant, phase and elongation is computed and held against what the page says.
       - name: "The dated events recomputed: stated dates inside the computed ones, the Moon's words, and each #t= link read by the app's own parser"
         run: node tests/test_sky_events.mjs
-      # Public #293: the press page builds from the registry's own counts, with no personal data.
-      - name: "The press page: five counted facts, the README's pictures, every link resolving"
-        run: python3 tests/test_press.py
       # Growth decision D-75: the money link is ONE value in registry/support.yaml; empty draws nothing anywhere.
       - name: "The support link: nothing points at a fund until registry/support.yaml names one, then the footer, /support/, /teachers/, README and FUNDING.yml all do"
         run: python3 tests/test_support.py
@@ -441,10 +409,6 @@ jobs:
       # is run for every object and trip against the app's own Embed snippet; ?from= is read once.
       - name: "Structured data: the home page's WebApplication, Organization and sameAs, every trip's LearningResource, no FAQPage or SearchAction"
         run: python3 tests/test_structured_data.py
-      - name: "The footer on every built page, lastmod per page from git, the IndexNow key file and a ping that cannot fail a deploy"
-        run: python3 tests/test_seo_growth.py
-      - name: "The embed page: the generator writes the app's own snippet for every object and trip, and the list of embedders starts empty and honest"
-        run: python3 tests/test_seo_embed.py
       # The email updates (2026-11-10): the static pages' form works with no script and posts what the subscription
       # service reads, with an empty honeypot and no list ticked; the pages, their script and the map's popover name
       # one service and say the same sentences; the two stylesheets carry the same form rules.
@@ -982,8 +946,6 @@ jobs:
       # Internal #310 (review of 16 Nov 2026): a language menu in the app, and the names of things in each language.
       - name: the language menu lists eleven languages by their own names, each a link to the same view, and keeps the choice
         run: node tests/test_language_menu.mjs
-      - name: the names of things per language are what the translated catalogs give (scripts/gen_names_i18n.py)
-        run: python3 scripts/gen_names_i18n.py --check
       - name: in every language the Moon, Mars, the Sun, the Earth, the Milky Way and the station are found by its own words, and every layer has a name
         run: node tests/test_local_names.mjs
       # Review of 16 Nov 2026: What to show forgot its choices on a reload; Tonight's guessed place could be a continent off.
@@ -1723,8 +1685,6 @@ jobs:
         run: node tests/test_clouds.mjs
       - name: "The date field's free-text forms, the 1700-2200 range and the eclipses (forge #154)"
         run: node tests/test_whenparse.mjs
-      - name: "The /country/<iso>/ pages (forge #152)"
-        run: python3 tests/test_seo_countries.py
       # b200-f1-find: end
       # b200-f2-worlds: begin
       - name: "the Size and Distance sliders: x1 to x2 000, true to logarithmic, moons outside their planets, the badge pinned at three positions (forge #145)"
@@ -1795,10 +1755,6 @@ jobs:
         run: node tests/test_gamepad.mjs
       - name: "Headset: the level anchor, the scale, the frame shim and the session against a mocked navigator.xr; imported only when immersive-vr is supported (forge #158)"
         run: node tests/test_headset.mjs
-      # b200-f8-xr: end
-      # b200-f9-reach: begin
-      - name: "The asset pack, the creators' page and five fair comparisons: licences from the inputs, exceptions from the registries, no ranking word (forge #165, #166, #168)"
-        run: python3 tests/test_seo_reach.py
       - name: "The score of the climb and the real recordings: six rooms from four beds, fetched only when pressed, off the first visit (forge #163)"
         run: node tests/test_score.mjs
       - name: "The real recordings' mirror matches the registry (forge #163)"
@@ -1843,10 +1799,6 @@ jobs:
         run: node tests/test_cardvoice.mjs
       - name: "The map on a far clock: Pluto only inside its ephemeris's table, every other world answers at AD 50 000 at once (forge #141)"
         run: node tests/test_farclock.mjs
-      # b200-c2-deep: end
-      # b200-s1-fixes: begin
-      - name: "The satellite pages' fallback counts are written from the harvester's index, never typed, and refused past 45 days (forge #89)"
-        run: python3 tests/test_seo_counts.py
       - name: "Every deep-sky type phrase of the catalogue is translated in ten languages, and the card's row uses it (2.0.0 polish)"
         run: node tests/test_type_words_langs.mjs
       # b200-s1-fixes: end

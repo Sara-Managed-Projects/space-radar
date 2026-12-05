@@ -13,6 +13,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { PAGES, skip } from './helpers/pages_dir.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const JS = join(ROOT, 'site/js');
@@ -32,8 +33,8 @@ const c = S.embedCode(st, { size: 'large', title: 'The ISS, live on Space Radar'
 check(c.kind === 'object' && c.src === `${B}?embed=1&at=sat-25544`, `an object's frame (${c.src})`);
 check(c.html.startsWith(E.embedSnippet(st, { base: B, title: 'The ISS, live on Space Radar', width: 800, height: 500 })), 'the frame is ui/embed.js\'s own, at the size chosen');
 check(c.html.endsWith('\n<p>Live view by <a href="https://www.spaceradar.ai/?from=embed">Space Radar</a></p>'), `the credit line is the /embed/ page's (${c.html.split('\n')[1]})`);
-const gen = readFileSync(join(ROOT, 'templates/embed/generate.js'), 'utf8');
-check(gen.includes('<p>Live view by <a href="${CREDIT_HREF}">Space Radar</a></p>'), 'the /embed/ page writes the same credit line');
+if (!PAGES) skip("the /embed/ page writes the same credit line (pages/templates/embed/generate.js)");
+else check(readFileSync(join(PAGES, 'templates/embed/generate.js'), 'utf8').includes('<p>Live view by <a href="${CREDIT_HREF}">Space Radar</a></p>'), 'the /embed/ page writes the same credit line');
 check(!S.embedCode(st, { credit: false, base: B }).html.includes('<p>'), 'unticked, the frame alone');
 check(S.embedCode({ trip: 'moon-landings' }, { base: B }).kind === 'trip' && S.embedCode({}, { base: B }).kind === 'map', 'a trip and the whole map name their kind');
 check(S.embedCredit('Vista en vivo de {link}', B) === '<p>Vista en vivo de <a href="https://www.spaceradar.ai/?from=embed">Space Radar</a></p>', 'the credit\'s words are the language\'s, the link is the same');
