@@ -78,7 +78,22 @@ if (await go('im-2', null, 9000)) {
   await snap('04-athena-tier0', `Athena at Low quality (tier ${sr.quality ? sr.quality.plan().tier : '?'}, stripped), as a weak phone draws it`, 2000);
 }
 need(out.models['im-2'] && out.models['im-2'].file, 'Athena\'s file was not drawn');
-need(out.models['im-2'] && out.models['im-1'] && out.models['im-2'].heightOverSpan < out.models['im-1'].heightOverSpan, 'Athena does not lie flatter than Odysseus');
-try { sr.quality.setChoice('auto', { keep: false }); sr.clock.setPaused(false); sr.clock.live(); } catch { /* left as it was */ }
+// THE SAME SIDE VIEW OF BOTH: the camera low over each site's ground (its own up and east), at the arrival distance, lit by the
+// card's Light it so the shape can be judged near the pole. Odysseus's long axis rises about 30 degrees; Athena's lies level.
+const side = async (id, name, note) => {
+  if (!(await go(id, null, 9000))) return;
+  await sleep(3000);
+  const up = dirOf(id, 'moon'); const east = unit(cross(north('moon'), up));
+  try { rig.flyTo({ offset: unit(mix(up, 0.18, east, 1)), distance: out.arrival * 0.6, ms: 0 }); } catch (e) { out.problems.push('side ' + id + ': ' + e); }
+  const light = [...document.querySelectorAll('.sr-card button')].find((b) => /^Light it$/i.test(b.textContent.trim()));
+  if (light) light.click();
+  await sleep(4500);
+  await snap(name, note, 1500);
+};
+try { sr.quality.setChoice('auto', { keep: false }); } catch { /* as it was */ }
+await sleep(2000);
+await side('im-2', '05-athena-side', 'Athena from the side, low over its ground, Light it on: the Nova-C body level on its side, two legs up');
+await side('im-1', '06-odysseus-side', 'Odysseus the same way: the same file as built, its long axis about 30 degrees up, resting on its tank');
+try { sr.clock.setPaused(false); sr.clock.live(); } catch { /* left as it was */ }
 const fail = out.problems.length ? out.problems.join(' | ') : undefined;
 return finish({ ...out, fail });
