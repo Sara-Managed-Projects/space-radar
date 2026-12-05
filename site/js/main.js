@@ -3233,13 +3233,16 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
     // b200-s1-fixes (forge #14): boot's own long frames (the layers landing, the first uploads) are not the device's pace;
     // they stepped a loaded laptop down the ladder and tripped the latch for good. Fed from 5 s after the layers land.
     quietUntil ||= window.__srLayersReady && nowReal + 5000;
-    if (!looking && quietUntil && nowReal > quietUntil && !document.hidden && !latch.settling(nowReal) && !ctx.renderMode && !capped && !latch.latched) {
+    if (!looking && quietUntil && nowReal > quietUntil && !document.hidden && !ctx.renderMode && !capped && !latch.latched) {
       const st = ctx.trip && ctx.trip.state;
       const shown = !!(st && st.phase !== 'idle') || !!(ctx.autopilot && ctx.autopilot.engaged) || !!(ctx.climb && ctx.climb.state && (ctx.climb.state.active || ctx.climb.state.fading));
       const calm = !shown && !cameraMovedLast;
       // Ultra: the ladder is held, so its own guard runs the latch's test and ends Ultra, not the visit's picture.
-      if (ultraGuard && ultraGuard.push(frameMs, nowReal)) { ultraGuard = null; if (ctx.quality && ctx.quality.fellBack()) sayFellBack(); }
-      if (scaler.push(frameMs, nowReal, calm, !shown)) {
+      // Internal #265: inside the settle after a stage change or a tab shown again nothing here counts a frame (latch.push
+      // ignores them itself; the governor and Ultra's guard are told here).
+      const settling = latch.settling(nowReal);
+      if (!settling && ultraGuard && ultraGuard.push(frameMs, nowReal)) { ultraGuard = null; if (ctx.quality && ctx.quality.fellBack()) sayFellBack(); }
+      if (!settling && scaler.push(frameMs, nowReal, calm, !shown)) {
         if (ctx.rendererApi && ctx.rendererApi.setScale) ctx.rendererApi.setScale(scaler.scale);
         window.dispatchEvent(new CustomEvent('sr:scale', { detail: { ratio: scaler.scale, step: scaler.step } }));
       }

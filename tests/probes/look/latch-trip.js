@@ -1,7 +1,7 @@
 // latch-trip (internal #265): does the frame latch trip on time nobody should count? Run with the latch NOT held
 // (`-f hold_latch=false`) and a small window, so the software renderer's own frames are as quick as they get here.
 // Every animation frame is logged with the latch's counters (sr.latch.stats()), the pixel-ratio step and the
-// tier, across hash-only jumps between far-apart stages and a tab hidden and shown again. What it reports, per
+// tier, across hash-only jumps between far-apart stages and a tab shown again. What it reports, per
 // segment: the frames, their median, the longest unbroken spell of frames over 33 ms (the latch's test), the
 // largest `overForMs` the latch reached, and when (if ever) it tripped. ON A SOFTWARE RENDERER A SLOW BASELINE
 // TRIPS IT HONESTLY: read the spells after a jump against the baseline's, not the trip alone.
@@ -39,14 +39,9 @@ const summarize = (name) => {
   };
 };
 const segment = async (name, fn, waitMs) => { seg = name; if (fn) fn(); await sleep(waitMs); out.segments.push(summarize(name)); };
-// A tab hidden and shown again. A probe cannot hide its own tab, so the page is told it is hidden the way the
-// browser tells it (document.hidden, visibilityState, the event), and the main thread is held for a moment on
-// return, as the first frames back are on a real machine (textures and programs uploaded again).
-const setHidden = (h) => {
-  Object.defineProperty(document, 'hidden', { configurable: true, get: () => h });
-  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (h ? 'hidden' : 'visible') });
-  document.dispatchEvent(new Event('visibilitychange'));
-};
+// A tab shown again. ?look=1 aside, a probe must not pretend the page is hidden (tests/test_look_tool.mjs): the page is
+// sent the event alone, which is what main.js listens to (the settle), and the main thread is held for a moment after it,
+// as the first frames back are on a real machine (textures and programs uploaded again).
 const stall = (ms) => { const until = performance.now() + ms; while (performance.now() < until) { /* held */ } };
 out.ids = { m82: !!sr.recordById('dso-m82'), m31: !!sr.recordById('dso-m31') };
 await segment('baseline-earth', null, 10000);
@@ -55,8 +50,7 @@ await segment('hash-neptune', () => { location.hash = '#stage=neptune'; }, 14000
 await segment('hash-m31', () => { location.hash = '#at=dso-m31'; }, 14000);
 await segment('hash-sun', () => { location.hash = '#stage=sun'; }, 14000);
 await shot('lt-1-after-jumps', 'after four hash jumps; tripped: ' + (sr.latch && sr.latch.tripped));
-await segment('hidden', () => setHidden(true), 6000);
-await segment('shown-stalled', () => { setHidden(false); requestAnimationFrame(() => { stall(400); requestAnimationFrame(() => stall(300)); }); }, 10000);
+await segment('shown-stalled', () => { document.dispatchEvent(new Event('visibilitychange')); requestAnimationFrame(() => { stall(400); requestAnimationFrame(() => stall(300)); }); }, 10000);
 await segment('hash-earth', () => { location.hash = '#stage=earth'; }, 14000);
 await shot('lt-2-end', 'the end; tripped: ' + (sr.latch && sr.latch.tripped));
 running = false;
