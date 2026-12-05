@@ -1928,6 +1928,7 @@ export async function boot({ setStatus } = {}) {
    */
   function flyToRecord(record, ms = 900, flight = null) {
     if (!record) return false;
+    restoreSiteUp();
     // `flight`: the rig's own `ease`, `apex` and `targetDelay`, for a caller whose move is a shot
     // and not a tap (ui/drift.js). Where to stand is still decided here, for every caller.
     // `apexFor(pos, distance)` is asked once the destination is known, on the stage it is on.
@@ -2028,7 +2029,11 @@ export async function boot({ setStatus } = {}) {
       // A child chosen from afar is flown to THROUGH its parent (spec 0075 task 3): the LMC fills the
       // view, then the Tarantula, never a lone dot (scene/deep/deepsky.js pathFor).
       const via = !flight && record.klass === 'dso' && ctx.deep && ms > 0 ? ctx.deep.pathFor(record, cameraRig.state.target, camera) : null;
-      cameraRig.flyTo({ ...shotTo(pos, limb ? limb.distance : distance), ...(via ? { path: via } : {}), targetScene: pos, distance: limb ? limb.distance : distance, tilt: limb ? limb.tilt : fromHere, polar: hostPolar, offset: lit || undefined, ms, onArrive: settle });
+      // A SITE MET LOW, FROM ITS OWN SIDE (forge #126, scene/realmodels.js `arrive`): the usual arrival first, then, once its
+      // file is drawn, a short move to a camera a few degrees over its ground with that ground's up as the screen's, so a
+      // lander on its side near the pole is seen lying on it rather than against the sky with its ground above it.
+      const met = !flight ? lowArrival(record) : null;
+      cameraRig.flyTo({ ...shotTo(pos, limb ? limb.distance : distance), ...(via ? { path: via } : {}), targetScene: pos, distance: limb ? limb.distance : distance, tilt: limb ? limb.tilt : fromHere, polar: hostPolar, offset: lit || undefined, ms, onArrive: met ? (reason) => met(reason, limb ? limb.distance : distance) : settle });
     }
     // Following something standing on the Moon is following the Moon, which crosses its own
     // radius in about half an hour, so its centre is re-taught with every tick of the target.
@@ -2091,7 +2096,40 @@ export async function boot({ setStatus } = {}) {
    *   a stop's subject as the flight away from it starts, and the old card stays up until the next
    *   stop's title replaces it.
    */
+  // The screen's up a low arrival turned to its ground's (lowArrival): put back for the next thing chosen, and on leaving.
+  let siteUp = null;
+  function restoreSiteUp() {
+    if (!siteUp) return;
+    camera.up.copy(siteUp);
+    siteUp = null;
+  }
+  /**
+   * The second move of a site whose route says `arrive` (heroes.arrivalOf), or null for every other record. Waits up to
+   * about three seconds for the file to be drawn; a site whose file never arrives keeps the usual arrival.
+   */
+  function lowArrival(record) {
+    if (!heroes || typeof heroes.arrivalOf !== 'function' || typeof heroes.wantsLowArrival !== 'function' || !heroes.wantsLowArrival(record)) return null;
+    const said = (what) => { ctx.lowArrivalLast = { id: record.id, what }; }; // a browser check reads where it stopped
+    said('flying');
+    return (reason, used) => {
+      if (reason !== 'done' || typeof requestAnimationFrame !== 'function') { said('arrived: ' + reason); return; }
+      let tries = 0;
+      const step = () => {
+        if (selected !== record) { said('left'); return; }
+        const a = heroes.arrivalOf(record.id);
+        if (!a || cameraRig.state.flying) { if (++tries < 600) requestAnimationFrame(step); else said('no file'); return; }
+        const at = positionOfRecord(record);
+        if (!at) { said('no position'); return; }
+        if (!siteUp) siteUp = camera.up.clone();
+        camera.up.set(a.up.x, a.up.y, a.up.z);
+        cameraRig.flyTo({ targetScene: at, distance: used * a.distanceK, offset: a.offset, ms: 900, targetDelay: 0 });
+        said('low');
+      };
+      requestAnimationFrame(step);
+    };
+  }
   function deselect(opts = {}) {
+    restoreSiteUp();
     // Leaving a place on the Earth's ground gives the whole Earth back (internal #420): the camera
     // was a few thousand kilometres over a storm or a pad, or turned to the night side, and that
     // is not a home view. Not for a trip's own stops, nor from the ground's sky.

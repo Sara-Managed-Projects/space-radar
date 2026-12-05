@@ -1883,11 +1883,33 @@ export function frameControl(record, ctx, label = COPY.frame.label) {
   return b;
 }
 
+/** Has the visitor chosen the lamp this session, on or off? Then a route's own wish for it does not count. */
+function floodChosen() {
+  if (floodWanted !== null && floodClicked) return true;
+  try { return !!(globalThis.sessionStorage && globalThis.sessionStorage.getItem(FLOOD_KEY) !== null); } catch { return false; }
+}
+let floodClicked = false;
+// The lamp a route lit (realmodels.js `flood`, forge #126), so that the next card, which does not ask for it, puts it out.
+let floodByRoute = false;
+
+/** Does this record's route open its card with the lamp on (a site that is never well lit)? Exported for the test. */
+export function routeWantsFlood(record) {
+  let entry = null;
+  try { entry = realModelFor(record); } catch { entry = null; }
+  return !!(entry && entry.flood === true);
+}
+
 /** The switch and its note, or nothing. Exported for the test. */
 export function floodControls(record, ctx) {
-  if (!offersFlood(record)) return [];
+  if (!offersFlood(record)) {
+    if (floodByRoute) { floodByRoute = false; applyFlood(false, ctx); }
+    return [];
+  }
   const F = COPY.flood;
-  const on = floodWantedNow();
+  const byRoute = !floodChosen() && routeWantsFlood(record);
+  const on = byRoute || floodWantedNow();
+  if (!on && floodByRoute) applyFlood(false, ctx);
+  floodByRoute = byRoute;
   const toggle = el('button', 'ui-btn', on ? F.off : F.on);
   toggle.type = 'button';
   toggle.title = F.title;
@@ -1898,6 +1920,8 @@ export function floodControls(record, ctx) {
   toggle.addEventListener('click', () => {
     const next = toggle.getAttribute('aria-pressed') !== 'true';
     floodWanted = next;
+    floodClicked = true;
+    floodByRoute = false;
     try { if (globalThis.sessionStorage) globalThis.sessionStorage.setItem(FLOOD_KEY, next ? '1' : '0'); } catch { /* private window: this page only */ }
     toggle.setAttribute('aria-pressed', next ? 'true' : 'false');
     toggle.textContent = next ? F.off : F.on;
