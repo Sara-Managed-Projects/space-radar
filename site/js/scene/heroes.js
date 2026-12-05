@@ -627,6 +627,9 @@ export function addGroundPatch(obj, record, reach = 0.5) {
   return patch;
 }
 
+/** How far our lamp lights the ground round a lander, in its drawn reaches (half its size): about three lander widths across. */
+export const LAMP_GROUND_REACHES = 3;
+
 /** A landing site's vehicle, standing on a world: the things that get a contact shadow. */
 function standsOnBareGround(record, obj) {
   return !!(record && record.meta && record.meta.siteShape && obj && obj.userData.attitude === 'up');
@@ -1044,6 +1047,7 @@ export function createHeroes(scene, ctx) {
     const f = camera.projectionMatrix.elements[5];
     const h = (ctx.renderer && ctx.renderer.domElement && ctx.renderer.domElement.clientHeight) || 800;
     const selectedId = ctx.selected() ? ctx.selected().id : null;
+    let lampAt = null; // the selected lander on a world's ground, for our lamp on that ground (groundLamp below)
 
     for (const c of want) {
       const entry = acquire(c.record);
@@ -1124,6 +1128,7 @@ export function createHeroes(scene, ctx) {
 
       // The patch under a lander fades out as the camera pulls away (models.js groundPatchFade).
       const groundPatch = obj.userData.groundPatch;
+      if (groundPatch && c.record.id === selectedId && c.record.meta && c.record.meta.world) lampAt = { world: c.record.meta.world, obj, reach: entry.reach };
       if (groundPatch) M.fadeGroundPatch(groundPatch, c.d, (ctx.layers.find((l) => l.id === c.record.layer) || {}).nearKm / stage.unitKm, entry.fadeStart == null);
       // Each frame while the lamp is on, and once as it goes out: the look of a tier can swap the patch's materials (scene/pbr.js).
       if (entry.lampSpill) { const lit = M.floodLightOn(); if (lit || entry.spilt) { spillLamp(entry.obj, lit); entry.spilt = lit; } }
@@ -1153,6 +1158,30 @@ export function createHeroes(scene, ctx) {
         if (k >= 1) entry.fadeStart = null;
       }
     }
+    groundLamp(lampAt);
+  }
+
+  // OUR LAMP ON THE GROUND (forge #823): with the card's lamp on, the selected lander's world lights the ground round it
+  // (scene/worlds.js WORLD_FRAG `uLamp`, shared by its tiles). The spot is the lander's place on the body, in the world mesh's own
+  // frame; its radius LAMP_GROUND_REACHES of the lander's drawn reach. Put out on the world that had it when nothing asks.
+  let lampWorld = null;
+  const _lampAt = new THREE.Vector3();
+  function groundLamp(at) {
+    const on = !!at && M.floodLightOn();
+    const mesh = on && ctx.worlds && ctx.worlds.meshFor ? ctx.worlds.meshFor(at.world) : null;
+    const u = mesh && mesh.material && mesh.material.uniforms && mesh.material.uniforms.uLamp ? mesh.material.uniforms : null;
+    if (lampWorld && lampWorld !== u) { lampWorld.uLamp.value.w = 0; lampWorld = null; }
+    if (!u) return;
+    at.obj.getWorldPosition(_lampAt);
+    mesh.worldToLocal(_lampAt);
+    const r = _lampAt.length();
+    const drawnReach = (at.reach || 0.5) * at.obj.scale.x;
+    const worldR = ctx.worlds.drawnRadiusUnits ? ctx.worlds.drawnRadiusUnits(at.world) : 0;
+    if (!(r > 0) || !(worldR > 0)) return;
+    _lampAt.divideScalar(r);
+    u.uLamp.value.set(_lampAt.x, _lampAt.y, _lampAt.z, M.FLOOD_LEVEL);
+    u.uLampCos.value = Math.cos(Math.min(0.5, (drawnReach * LAMP_GROUND_REACHES) / worldR));
+    lampWorld = u;
   }
 
   return {

@@ -35,7 +35,7 @@ const { buildIndex, findMatches } = await import(join(JS, 'ui/search.js'));
 const { LAYERS } = await import(join(JS, 'data/layers.js'));
 const { worldRecords, positionOf } = await import(join(JS, 'scene/worlds.js'));
 const { groundPatchFade, PATCH_FADE_FROM, PATCH_FADE_TO } = await import(join(JS, 'scene/models.js'));
-const { nadirOf, standOnGround, layOver, altitudeCapApplies, addContactShadow, groundShadowPose, addGroundPatch, warmModels } = await import(join(JS, 'scene/heroes.js'));
+const { nadirOf, standOnGround, layOver, LAMP_GROUND_REACHES, altitudeCapApplies, addContactShadow, groundShadowPose, addGroundPatch, warmModels } = await import(join(JS, 'scene/heroes.js'));
 const { stage } = await import(join(JS, 'scene/stage.js'));
 
 const problems = [];
@@ -396,6 +396,13 @@ for (const r of records) {
   check(soft.length === 2 && soft.every((m) => m.transparent && m.vertexColors && m.depthWrite === false), 'PATCH    the two soft plates stay transparent whatever the fade-in does to the rest of the model');
   check(patch.userData.mats.every((m) => m.userData.perModel === true), 'PATCH    its materials are the model\'s own, so one lander\'s fade is not another\'s');
   const heroSrc = readFileSync(join(JS, 'scene/heroes.js'), 'utf8');
+  // OUR LAMP ON THE GROUND (forge #823): the world shader lifts the ground round the lamp's spot, never darkens it; the
+  // uniforms are every world's (off unless set), and the spot is a few lander widths.
+  const W = await import(join(JS, 'scene/worlds.js'));
+  check(W.WORLD_FRAG.includes('uniform vec4 uLamp;') && /colour = max\( colour, base \* uLamp\.w \* lampNear \)/.test(W.WORLD_FRAG), 'LAMP     the world shader lifts the ground under our lamp, never darkens it');
+  const wm = W.worldMaterial(null, 0xffffff);
+  check(wm.uniforms.uLamp && wm.uniforms.uLamp.value.w === 0 && wm.uniforms.uLampCos.value === 1, 'LAMP     every world has the lamp, off');
+  check(LAMP_GROUND_REACHES >= 2 && LAMP_GROUND_REACHES <= 5 && /groundLamp\(lampAt\)/.test(heroSrc), `LAMP     the selected lander's ground is lit ${LAMP_GROUND_REACHES} reaches round it`);
   check(/userData\.alwaysTransparent/.test(heroSrc) && /M\.fadeGroundPatch\(groundPatch, c\.d,/.test(heroSrc), 'PATCH    heroes.js keeps the soft edge transparent through the fade-in and fades the patch by the camera\'s distance');
   disposeModels();
 }
