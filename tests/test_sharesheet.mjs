@@ -16,6 +16,7 @@ import { readFileSync, mkdtempSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { DEPLOY, deployText, skip } from './helpers/deploy_script.mjs';
+import { PAGES, skip as skipPages } from './helpers/pages_dir.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const JS = join(ROOT, 'site/js');
@@ -112,10 +113,11 @@ check(objectPageUrl({ id: 'sat-44713' }, index, BASE) === `${BASE}#at=sat-44713`
 check(objectPageUrl({ id: 'mars' }, null, BASE) === `${BASE}#at=mars`, 'no index (a local server, offline): #at=<id>, never a guessed page');
 check(objectPageUrl({ id: 'x' }, { x: '../evil' }, BASE) === `${BASE}#at=x`, 'a slug that is not a safe path segment is refused');
 check(objectPageUrl({ id: 'mars' }, index, 'http://127.0.0.1:8416/site/') === 'http://127.0.0.1:8416/site/o/mars.html', 'relative to where the app lives');
-{
+if (!PAGES) skipPages('build_seo.py writes object-pages.json, the same id-to-slug map (pages/scripts/build_seo.py)');
+else {
   const out = mkdtempSync(join(tmpdir(), 'sr-share-seo-'));
   try {
-    execFileSync('python3', [join(ROOT, 'scripts/build_seo.py'), '--out', out, '--no-share'], { cwd: ROOT, stdio: 'pipe' });
+    execFileSync('python3', [join(PAGES, 'scripts/build_seo.py'), '--out', out, '--no-share'], { cwd: ROOT, stdio: 'pipe' });
     const built = JSON.parse(readFileSync(join(out, 'object-pages.json'), 'utf8'));
     check(JSON.stringify(Object.entries(built).sort()) === JSON.stringify(Object.entries(index).sort()), 'build_seo.py writes object-pages.json, the same id-to-slug map');
     for (const [id, slug] of Object.entries(built).slice(0, 400)) check(existsSync(join(out, 'o', `${slug}.html`)), `object-pages.json names o/${slug}.html (${id}), which was built`);

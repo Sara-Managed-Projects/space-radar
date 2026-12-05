@@ -473,6 +473,38 @@ export function nadirOf(record, pos, centreOf, out, movingFrame) {
  * @param {THREE.Object3D} obj a realmodels.js wrapper (wrapper > inner > file), not yet scaled
  * @returns {THREE.Object3D} obj
  */
+/**
+ * A FILE LAID FURTHER OVER THAN IT WAS BUILT (realmodels.js `lie`, forge #126). One Nova-C file is two landers: Odysseus came
+ * to rest with its long axis about 30 degrees above the ground, and Athena on its side. `lie` is {hingeDeg, deg}: a turn of
+ * `deg` degrees about the horizontal line at `hingeDeg` (from the file's +X toward +Z), given to the file inside the wrapper
+ * before standOnGround() puts its lowest point on the ground.
+ *
+ * @param {THREE.Object3D} obj a realmodels.js wrapper, not yet stood
+ * @param {{hingeDeg: number, deg: number}} lie
+ * @returns {THREE.Object3D} obj
+ */
+export function layOver(obj, lie) {
+  const inner = obj.children[0];
+  if (!inner || !lie) return obj;
+  for (const turn of Array.isArray(lie) ? lie : [lie]) {
+    if (!turn || !Number.isFinite(turn.hingeDeg) || !Number.isFinite(turn.deg)) continue;
+    const a = (turn.hingeDeg * Math.PI) / 180;
+    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(Math.cos(a), 0, Math.sin(a)), (turn.deg * Math.PI) / 180);
+    inner.quaternion.premultiply(q);
+    inner.position.applyQuaternion(q);
+  }
+  return obj;
+}
+
+/** Our lamp on the ground round a lander that asks for it (realmodels.js `flood`): the patch and crater, lit as the model is. */
+function spillLamp(obj, on) {
+  obj.traverse((n) => {
+    if (!n.material || !(n.parent && (n.parent.name === 'ground' || n.parent.name === 'ground-patch'))) return;
+    const m = n.material;
+    if (m.emissive) m.emissive.setRGB(on ? 0.2 : 0, on ? 0.2 : 0, on ? 0.19 : 0);
+  });
+}
+
 export function standOnGround(obj) {
   obj.userData.attitude = 'up';
   const inner = obj.children[0];
@@ -719,7 +751,7 @@ export function createHeroes(scene, ctx) {
         // A thing on the ground stays on it through the swap (standOnGround). Anything else keeps
         // the seeded constant attitude it has always had: a file's axes say nothing about which way
         // a spacecraft points.
-        if (entry.obj.userData.attitude === 'up') standOnGround(clone);
+        if (entry.obj.userData.attitude === 'up') { if (real.lie) layOver(clone, real.lie); standOnGround(clone); }
         // 2026-10-13: A FILE BUILT TO THE APP'S AXES KEEPS THE ATTITUDE ITS BUILD HAD. A route that
         // says `axes: 'app'` (realmodels.js) is a mesh made here with +Z as the Earth face, +X the
         // panel axis and the cells toward +Y, the convention scene/models.js builds to. Its axes DO
@@ -752,7 +784,10 @@ export function createHeroes(scene, ctx) {
         // the clearance cap would then be computed from a number in the wrong units entirely.
         entry.reach = unitReachOf(clone);
         if (standsOnBareGround(record, clone)) addContactShadow(clone, entry.reach);
-        if (standsOnBareGround(record, clone)) addGroundPatch(clone, record, entry.reach);
+        if (standsOnBareGround(record, clone)) {
+          const patch = addGroundPatch(clone, record, entry.reach);
+          if (patch && real.flood) entry.lampSpill = true;
+        }
         clone.position.copy(entry.obj.position);
         clone.scale.copy(entry.obj.scale);
         clone.quaternion.copy(entry.obj.quaternion);
@@ -776,6 +811,7 @@ export function createHeroes(scene, ctx) {
         root.add(clone);
         entry.obj = clone;
         entry.upgraded = true;
+        if (real.arrive) entry.arrive = real.arrive; // a site met from its own side, low (realmodels.js `arrive`, forge #126)
         // Again, on the new object. The children went with the old one -- root.remove and
         // disposeModels take the whole subtree -- and `loaded` is the CACHED parse that every
         // Voyager clone comes from, so attaching to it instead would put the Golden Record on
@@ -1089,6 +1125,8 @@ export function createHeroes(scene, ctx) {
       // The patch under a lander fades out as the camera pulls away (models.js groundPatchFade).
       const groundPatch = obj.userData.groundPatch;
       if (groundPatch) M.fadeGroundPatch(groundPatch, c.d, (ctx.layers.find((l) => l.id === c.record.layer) || {}).nearKm / stage.unitKm, entry.fadeStart == null);
+      // Each frame while the lamp is on, and once as it goes out: the look of a tier can swap the patch's materials (scene/pbr.js).
+      if (entry.lampSpill) { const lit = M.floodLightOn(); if (lit || entry.spilt) { spillLamp(entry.obj, lit); entry.spilt = lit; } }
 
       // A rocket on a hand-kept pad is drawn only around its listed liftoffs (realmodels.js padVehicleShown).
       if (!padVehicleShown(c.record, tMs)) { obj.visible = false; continue; }
@@ -1133,6 +1171,29 @@ export function createHeroes(scene, ctx) {
      * The maintainer, 2026-09-20: "we shouldn't repeat the dot with 3d object if 3d object rendered on
      * screen, if not - dot".
      */
+    /**
+     * WHERE TO MEET A SITE WHOSE ROUTE SAYS HOW (realmodels.js `arrive`, forge #126), from its drawn file's own frame:
+     * `offset`, the direction from the model to the camera, and `up`, its ground's up, both in scene axes; `distanceK`, the
+     * share of the arrival distance to stand at. Null until the file is drawn, and for every route without `arrive`.
+     * @param {string} id
+     * @returns {{offset: {x:number,y:number,z:number}, up: {x:number,y:number,z:number}, distanceK: number}|null}
+     */
+    /** Does this record's route ask to be met low (realmodels.js `arrive`)? Asked before the flight, so nothing else waits. */
+    wantsLowArrival(record) {
+      try { const r = realModelFor(record); return !!(r && r.arrive); } catch { return false; }
+    },
+    arrivalOf(id) {
+      const entry = live.get(id);
+      if (!entry || !entry.upgraded || !entry.arrive || !entry.obj) return null;
+      const a = entry.arrive;
+      const el = (Number(a.elevationDeg) || 12) * Math.PI / 180;
+      const az = (Number(a.fromDeg) || 0) * Math.PI / 180;
+      entry.obj.updateMatrixWorld(true);
+      const q = entry.obj.getWorldQuaternion(new THREE.Quaternion());
+      const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q).normalize();
+      const offset = new THREE.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)).applyQuaternion(q).normalize();
+      return { offset: { x: offset.x, y: offset.y, z: offset.z }, up: { x: up.x, y: up.y, z: up.z }, distanceK: Number(a.distanceK) || 0.6 };
+    },
     drawnOpacity(id) {
       const entry = live.get(id);
       const shown = modelOpacity(entry, root.visible, lastTMs, FADE_MS);

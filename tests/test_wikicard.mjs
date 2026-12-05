@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PAGES, skip } from './helpers/pages_dir.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const core = await import(join(ROOT, 'site/js/ui/wikicardcore.js'));
@@ -171,8 +172,11 @@ for (const lang of Object.keys(core.WIKI_LANGS).filter((l) => l !== 'en')) {
 }
 
 // --- the sources page says what the browser asks, and when
-const seo = readFileSync(join(ROOT, 'scripts/seo_pages.py'), 'utf8');
-assert.match(seo, /Asked by your browser when you open a card/);
-assert.match(seo, /no cookie in either direction and no referrer/);
+if (!PAGES) skip('the sources page says what the browser asks, and when (pages/scripts/seo_pages.py)');
+else {
+  const seo = readFileSync(join(PAGES, 'scripts/seo_pages.py'), 'utf8');
+  assert.match(seo, /Asked by your browser when you open a card/);
+  assert.match(seo, /no cookie in either direction and no referrer/);
+}
 
 console.log('test_wikicard: ok');

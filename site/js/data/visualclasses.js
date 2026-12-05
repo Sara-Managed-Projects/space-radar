@@ -762,6 +762,7 @@ export const VISUAL_CLASSES = [
 "chandrayaan-3",
 "slim",
 "im-1",
+"im-2",
 "change-6",
 "blue-ghost-1",
 "jezero",
@@ -1060,6 +1061,7 @@ export const VISUAL_CLASSES = [
 "hip-11767",
 "hip-68756",
 "hip-116727",
+"hip-105199",
 "hip-10826",
 "hip-14576",
 "hip-110991",
@@ -1083,6 +1085,7 @@ export const VISUAL_CLASSES = [
 "hip-15863",
 "hip-72607",
 "hip-86032",
+"hip-746",
 "hip-62956"
 ],
 "catalogues": [

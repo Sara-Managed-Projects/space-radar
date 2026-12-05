@@ -57,14 +57,12 @@ site/textures/|scripts/check_registry.py tests/test_refusals.py
 site/models/|scripts/check_registry.py tests/test_refusals.py
 site/audio/|scripts/check_registry.py scripts/narrate.py tests/test_listen_check.py
 site/fonts/|scripts/build-fonts.py
-site/t/|scripts/gen_trip_pages.py tests/test_seo.py
-site/lab/|scripts/gen_lab_index.py tests/test_lab.mjs tests/test_seo.py
+site/t/|scripts/gen_trip_pages.py
+site/lab/|scripts/gen_lab_index.py tests/test_lab.mjs
 docs/ADD_A_SIMULATOR.md|tests/test_lab.mjs
 scripts/check_registry.py|scripts/check_registry.py tests/test_refusals.py
 scripts/check_copy.py|scripts/check_copy.py tests/test_refusals.py
 scripts/stamp_sw.py|tests/test_sw_routes.mjs tests/test_manifest.mjs
-scripts/build_seo.py|tests/test_seo.py tests/test_refusals.py
-scripts/check_seo.py|tests/test_seo.py tests/test_refusals.py
 harvest/|tests/test_harvest.py tests/test_harvester_scripts.py scripts/check_registry.py
 .github/workflows/release.yml|tests/test_manifest.mjs
 CREDITS.md|tests/test_credits.py scripts/check_registry.py

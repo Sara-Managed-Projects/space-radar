@@ -3179,7 +3179,7 @@ def check_sky_events(world_ids: set, tour_ids: set) -> list:
                 fail(where, "`slug:` must be <name>-satellites, once")
             slugs_seen.add(row.get("slug"))
             if not (isinstance(counted.get(row.get("id")), dict) and isinstance(counted[row["id"]].get("satellites"), int)):
-                fail(where, "no count in seo-facts.yaml family_counts: run scripts/seo_counts.py --write with --active and --satcat")
+                fail(where, "no count in seo-facts.yaml family_counts: run pages/scripts/seo_counts.py --write with --active and --satcat (internal repo, forge #345)")
             for fact in row.get("facts") or []:
                 if not str((fact or {}).get("text") or "").strip():
                     fail(where, "a fact with no `text:`")
