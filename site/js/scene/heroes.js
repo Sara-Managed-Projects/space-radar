@@ -645,6 +645,11 @@ export function addGroundPatch(obj, record, reach = 0.5) {
   return patch;
 }
 
+/** How far our lamp lights the ground round a lander, in its drawn reaches: about three lander widths across as drawn (3 reaches lit the whole frame round Athena, look run 47522419638). */
+export const LAMP_GROUND_REACHES = 1.2;
+/** And how bright, as a share of the lamp on the model: lamp light on grey regolith, not a white floor (at 1 it read white). */
+export const LAMP_GROUND_LEVEL = 0.45;
+
 /** Is the world's map drawn from tiles here now (scene/tiles.js, through ctx.quality.tiles)? Then the tiles are the ground. */
 export function tilesShowing(ctx, worldId) {
   try {
@@ -1073,6 +1078,7 @@ export function createHeroes(scene, ctx) {
     const f = camera.projectionMatrix.elements[5];
     const h = (ctx.renderer && ctx.renderer.domElement && ctx.renderer.domElement.clientHeight) || 800;
     const selectedId = ctx.selected() ? ctx.selected().id : null;
+    let lampAt = null; // the selected lander on a world's ground, for our lamp on that ground (groundLamp below)
 
     for (const c of want) {
       const entry = acquire(c.record);
@@ -1153,6 +1159,7 @@ export function createHeroes(scene, ctx) {
 
       // The patch under a lander fades out as the camera pulls away (models.js groundPatchFade).
       const groundPatch = obj.userData.groundPatch;
+      if (groundPatch && c.record.id === selectedId && c.record.meta && c.record.meta.world) lampAt = { world: c.record.meta.world, obj, reach: entry.reach, entry };
       if (groundPatch) {
         M.fadeGroundPatch(groundPatch, c.d, (ctx.layers.find((l) => l.id === c.record.layer) || {}).nearKm / stage.unitKm, entry.fadeStart == null);
         // WHERE THE MAP'S TILES ARE THE GROUND, THEY ARE (forge #823 review): the patch is for a ground the map cannot show
@@ -1189,6 +1196,39 @@ export function createHeroes(scene, ctx) {
         if (k >= 1) entry.fadeStart = null;
       }
     }
+    groundLamp(lampAt);
+  }
+
+  // OUR LAMP ON THE GROUND (forge #823): with the card's lamp on, the selected lander's world lights the ground round it
+  // (scene/worlds.js WORLD_FRAG `uLamp`, shared by its tiles). The spot is the lander's place on the body, in the world mesh's own
+  // frame; its radius LAMP_GROUND_REACHES of the lander's drawn reach. Put out on the world that had it when nothing asks.
+  let lampWorld = null;
+  const _lampAt = new THREE.Vector3();
+  function groundLamp(at) {
+    const on = !!at && M.floodLightOn();
+    const mesh = on && ctx.worlds && ctx.worlds.meshFor ? ctx.worlds.meshFor(at.world) : null;
+    const u = mesh && mesh.material && mesh.material.uniforms && mesh.material.uniforms.uLamp ? mesh.material.uniforms : null;
+    if (lampWorld && lampWorld !== u) { lampWorld.uLamp.value.w = 0; lampWorld = null; }
+    if (!u) return;
+    // Centred on the lander itself, not on its wrapper's origin: a file laid over (Athena) lies beside its origin, and the
+    // pool sat off to one side (review of 2026-12-05). The centre of what is drawn, kept in the wrapper's frame once.
+    if (!at.entry.lampCentre || at.entry.lampCentreOf !== at.obj) {
+      const box = new THREE.Box3();
+      at.obj.updateMatrixWorld(true);
+      at.obj.traverse((n) => { if (n.isMesh && !n.userData.noReach && !(n.parent && n.parent.userData && n.parent.userData.noReach)) box.expandByObject(n); });
+      at.entry.lampCentre = box.isEmpty() ? new THREE.Vector3() : at.obj.worldToLocal(box.getCenter(new THREE.Vector3()));
+      at.entry.lampCentreOf = at.obj;
+    }
+    at.obj.localToWorld(_lampAt.copy(at.entry.lampCentre));
+    mesh.worldToLocal(_lampAt);
+    const r = _lampAt.length();
+    const drawnReach = (at.reach || 0.5) * at.obj.scale.x;
+    const worldR = ctx.worlds.drawnRadiusUnits ? ctx.worlds.drawnRadiusUnits(at.world) : 0;
+    if (!(r > 0) || !(worldR > 0)) return;
+    _lampAt.divideScalar(r);
+    u.uLamp.value.set(_lampAt.x, _lampAt.y, _lampAt.z, M.FLOOD_LEVEL * LAMP_GROUND_LEVEL);
+    u.uLampCos.value = Math.cos(Math.min(0.5, (drawnReach * LAMP_GROUND_REACHES) / worldR));
+    lampWorld = u;
   }
 
   return {
