@@ -26,7 +26,7 @@ const read = (id) => {
       upDotGround: +(up.x * ground.x + up.y * ground.y + up.z * ground.z).toFixed(3),
       distance: +Math.hypot(cam.x - s.x, cam.y - s.y, cam.z - s.z).toFixed(4),
       patch: patch ? { visible: patch.visible, orders: [...new Set(orders)] } : null,
-      tiles: (() => { try { const st = sr.quality.tiles(); return st ? Object.fromEntries(Object.entries(st).map(([k, l]) => [k, { world: l.world, on: l.on, showing: l.showing, drawn: l.drawn, level: l.level }])) : null; } catch { return 'n/a'; } })(),
+      tiles: (() => { try { const st = sr.quality.tiles(); return st && st.sets ? Object.fromEntries(Object.entries(st.sets).map(([k, l]) => [k, { world: l.world, on: l.on, showing: l.showing, drawn: l.drawn, level: l.level }])) : null; } catch { return 'n/a'; } })(),
       lamp: (document.querySelector('.sr-card button[data-action="flood"]') || { getAttribute: () => null }).getAttribute('aria-pressed'),
     };
   } catch (e) { return { error: String(e) }; }

@@ -632,10 +632,11 @@ export function addGroundPatch(obj, record, reach = 0.5) {
 }
 
 /** Is the world's map drawn from tiles here now (scene/tiles.js, through ctx.quality.tiles)? Then the tiles are the ground. */
-function tilesShowing(ctx, worldId) {
+export function tilesShowing(ctx, worldId) {
   try {
     const st = ctx && ctx.quality && typeof ctx.quality.tiles === 'function' ? ctx.quality.tiles() : null;
-    return !!st && Object.values(st).some((l) => l && l.world === worldId && l.showing && l.drawn > 0);
+    const sets = st && st.sets ? st.sets : null; // scene/tiles.js state(): the layers are under `sets`
+    return !!sets && Object.values(sets).some((l) => l && l.world === worldId && l.showing && l.drawn > 0);
   } catch { return false; }
 }
 

@@ -35,7 +35,7 @@ const { buildIndex, findMatches } = await import(join(JS, 'ui/search.js'));
 const { LAYERS } = await import(join(JS, 'data/layers.js'));
 const { worldRecords, positionOf } = await import(join(JS, 'scene/worlds.js'));
 const { groundPatchFade, PATCH_FADE_FROM, PATCH_FADE_TO } = await import(join(JS, 'scene/models.js'));
-const { nadirOf, standOnGround, layOver, altitudeCapApplies, addContactShadow, groundShadowPose, addGroundPatch, warmModels } = await import(join(JS, 'scene/heroes.js'));
+const { nadirOf, standOnGround, layOver, tilesShowing, altitudeCapApplies, addContactShadow, groundShadowPose, addGroundPatch, warmModels } = await import(join(JS, 'scene/heroes.js'));
 const { stage } = await import(join(JS, 'scene/stage.js'));
 
 const problems = [];
@@ -404,6 +404,11 @@ for (const r of records) {
   check(shadow && shadow.renderOrder > Math.max(...orders) && shadow.renderOrder < 1, `PATCH    the contact shadow over the patch, after the tiles (${shadow && shadow.renderOrder})`);
   const tilesSrc = readFileSync(join(JS, 'scene/tiles.js'), 'utf8');
   check(/mesh\.renderOrder = 0\.5 \+ t\.z \* 0\.01;/.test(tilesSrc), 'PATCH    the tiles\' order is still 0.5 + 0.01 a level (scene/tiles.js), which the patch is placed after');
+  // tiles.js state() keeps its layers under `sets` (the first try read the top level and never matched)
+  const st = (sets) => ({ quality: { tiles: () => ({ tier: 2, latched: false, inFlight: 0, sets }) } });
+  check(tilesShowing(st({ 'moon-lro-wac': { world: 'moon', showing: true, drawn: 4 } }), 'moon') === true, 'PATCH    the Moon\'s tiles on screen are seen as the ground');
+  check(tilesShowing(st({ 'moon-lro-wac': { world: 'moon', showing: false, drawn: 4 } }), 'moon') === false && tilesShowing(st({ 'mars-themis': { world: 'mars', showing: true, drawn: 4 } }), 'moon') === false && tilesShowing({}, 'moon') === false,
+    'PATCH    and not when they are not showing, not another world\'s, nor with no tiles at all');
   check(/entry\.overTiles\) groundPatch\.visible = false/.test(readFileSync(join(JS, 'scene/heroes.js'), 'utf8')), 'PATCH    where the map\'s tiles are the ground, the patch is not drawn');
   const heroSrc = readFileSync(join(JS, 'scene/heroes.js'), 'utf8');
   check(/userData\.alwaysTransparent/.test(heroSrc) && /M\.fadeGroundPatch\(groundPatch, c\.d,/.test(heroSrc), 'PATCH    heroes.js keeps the soft edge transparent through the fade-in and fades the patch by the camera\'s distance');
