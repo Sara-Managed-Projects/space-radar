@@ -2,7 +2,7 @@
 //
 // Contract: createRail(ctx, host) -> { root, openShow(), closeShow(), closeMore(), toggleShow() }
 // Also exported, pure: railKey(event, activeElement) -> 'show' | 'share' | 'keys' | null
-//                      inTreeSeason(date) -> true from 1 December to 7 January (the tree link's season)
+//                      inTreeSeason(date) -> true from 12 December to 7 January (the tree link's season)
 //
 //   [layers]   What to show: the layers with their counts and swatches, colour by, sound, density
 //   [share]    Share: the one share sheet (ui/share.js ctx.share.open, ui/sharesheet.js), with the
@@ -10,7 +10,7 @@
 //   [eye]      Hide everything: ui/cleanview.js (H)
 //   [tour]     The tour (ui/onboarding.js, internal spec 0074; the maintainer, 2026-10-14: "on the right should
 //              appear another icon of onboarding"): fetched on the first press, a row of More on a phone
-//   [tree]     The Space Christmas Tree at tree.spaceradar.ai, 1 Dec to 7 Jan only, a link in a new tab, a row of More on a phone
+//   [tree]     The Space Christmas Tree at tree.spaceradar.ai, 12 Dec to 7 Jan only, a link in a new tab, a row of More on a phone
 //   [blog]     The journal at blog.spaceradar.ai (the maintainer, 2026-11-02), a link in a new tab, a row of More on a phone
 //   [games]    The team's space games at games.spaceradar.ai (the maintainer, 2026-11-11: off the explore panel, onto the rail,
 //              "animated"), a link in a new tab with the chrome's one slow breath (ui.css), a row of More on a phone
@@ -97,11 +97,11 @@ export function railKey(event, activeElement) {
   return null;
 }
 
-/** The Space Christmas Tree's season, 1 December to 7 January inclusive, by the local date. Pure; read once at boot,
+/** The Space Christmas Tree's season, 12 December to 7 January inclusive, by the local date. Pure; read once at boot,
  *  so the link leaves by itself after the campaign. */
 export function inTreeSeason(date) {
   const m = date.getMonth();
-  return m === 11 || (m === 0 && date.getDate() <= 7);
+  return (m === 11 && date.getDate() >= 12) || (m === 0 && date.getDate() <= 7); // the launch day to Epiphany
 }
 
 /** A 20 px stroked icon, docs/ui-guide.md §3.16: the 24 box, stroke 1.75, round caps and joins. */
