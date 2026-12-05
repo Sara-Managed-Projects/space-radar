@@ -41,6 +41,19 @@ export const STAR_ROTATORS = {
     "pole_pa_err_deg": 2,
     "beta": 0.188
   },
+  "105199": {
+    "polar_radius_suns": 2.162,
+    "polar_radius_err_suns": 0.036,
+    "teff_pole_k": 8588,
+    "teff_pole_err_k": 300,
+    "teff_eq_k": 6574,
+    "teff_eq_err_k": 200,
+    "inclination_deg": 55.7,
+    "inclination_err_deg": 6.23,
+    "pole_pa_deg": -178.84,
+    "pole_pa_err_deg": 4.28,
+    "beta": 0.216
+  },
   "86032": {
     "polar_radius_suns": 2.39,
     "polar_radius_err_suns": 0.014,
@@ -53,5 +66,18 @@ export const STAR_ROTATORS = {
     "pole_pa_deg": -53.88,
     "pole_pa_err_deg": 1.23,
     "beta": 0.25
+  },
+  "746": {
+    "polar_radius_suns": 3.06,
+    "polar_radius_err_suns": 0.08,
+    "teff_pole_k": 7208,
+    "teff_pole_err_k": 42,
+    "teff_eq_k": 6167,
+    "teff_eq_err_k": 36,
+    "inclination_deg": 19.9,
+    "inclination_err_deg": 1.9,
+    "pole_pa_deg": -7.09,
+    "pole_pa_err_deg": 2.4,
+    "beta": 0.146
   }
 };
