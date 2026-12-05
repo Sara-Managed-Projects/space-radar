@@ -3388,6 +3388,26 @@ function raggedGeometry(r, n, seed, y) {
  * centre outward, and the GPU interpolates between rings, so the edge goes down smoothly into the
  * map instead of stepping. Nothing writes depth. Illustrative, like the patch it softens.
  */
+/**
+ * A SMALL CRATER ROUND A LANDER (forge #126: Athena came to rest in a crater about 20 m across, LROC). Illustrative, like the
+ * patch it rings: a low rim of the patch's own regolith, `radius` out from its centre and `height` high, its inner slope down
+ * to the level ground the lander stands on. One lathe, one material. Scene units of the model's own frame.
+ * @param {number} radius
+ * @param {number} height
+ * @returns {THREE.Mesh}
+ */
+export function craterRim(radius, height) {
+  const R = radius, h = height;
+  const profile = [[0.62, 0], [0.8, 0.22], [0.93, 0.78], [1, 1], [1.08, 0.82], [1.24, 0.3], [1.42, 0]]
+    .map(([k, y]) => new THREE.Vector2(R * k, h * y + 0.002));
+  const geo = new THREE.LatheGeometry(profile, 56);
+  const mat = toonMaterial('#55544F', 'ground', modelMaterials || materials);
+  const rim = new THREE.Mesh(geo, mat);
+  rim.name = 'crater-rim';
+  rim.userData.noReach = true;
+  return rim;
+}
+
 export const SOFT_PROFILE = [[0, 1], [0.55, 1], [0.8, 0.86], [1, 0.55], [1.2, 0.2], [1.4, 0]];
 export function softPatchGeometry(r, n, seed, y, profile = SOFT_PROFILE) {
   const rim = (i) => r * (0.74 + 0.26 * hash01(seed + (i % n) * 31));

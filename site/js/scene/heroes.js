@@ -485,12 +485,41 @@ export function nadirOf(record, pos, centreOf, out, movingFrame) {
  */
 export function layOver(obj, lie) {
   const inner = obj.children[0];
-  if (!inner || !lie || !Number.isFinite(lie.hingeDeg) || !Number.isFinite(lie.deg)) return obj;
-  const a = (lie.hingeDeg * Math.PI) / 180;
-  const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(Math.cos(a), 0, Math.sin(a)), (lie.deg * Math.PI) / 180);
-  inner.quaternion.premultiply(q);
-  inner.position.applyQuaternion(q);
+  if (!inner || !lie) return obj;
+  for (const turn of Array.isArray(lie) ? lie : [lie]) {
+    if (!turn || !Number.isFinite(turn.hingeDeg) || !Number.isFinite(turn.deg)) continue;
+    const a = (turn.hingeDeg * Math.PI) / 180;
+    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(Math.cos(a), 0, Math.sin(a)), (turn.deg * Math.PI) / 180);
+    inner.quaternion.premultiply(q);
+    inner.position.applyQuaternion(q);
+  }
   return obj;
+}
+
+/**
+ * THE CRATER A ROUTE SAYS ITS LANDER LIES IN (realmodels.js `crater`, forge #126): M.craterRim round the patch, its centre
+ * `towardDeg` from the model's +X (toward +Z) and `offsetK` of its radius away, so the lander lies inside near the far wall.
+ * Sizes in the model's reach. Illustrative, as the patch is.
+ */
+export function addCrater(obj, reach, crater) {
+  if (!obj || !crater || obj.getObjectByName('crater-rim')) return null;
+  const r = Math.max(0.3, reach);
+  const rim = M.craterRim(r * (Number(crater.radiusK) || 4), r * (Number(crater.heightK) || 0.35));
+  const a = ((Number(crater.towardDeg) || 0) * Math.PI) / 180;
+  const off = r * (Number(crater.radiusK) || 4) * (Number(crater.offsetK) || 0.5);
+  rim.position.set(Math.cos(a) * off, 0, Math.sin(a) * off);
+  rim.traverse((n) => { n.renderOrder = -3; });
+  obj.add(rim);
+  return rim;
+}
+
+/** Our lamp on the ground round a lander that asks for it (realmodels.js `flood`): the patch and crater, lit as the model is. */
+function spillLamp(obj, on) {
+  obj.traverse((n) => {
+    if (!n.material || !(n.name === 'crater-rim' || n.parent && (n.parent.name === 'ground' || n.parent.name === 'ground-patch'))) return;
+    const m = n.material;
+    if (m.emissive) m.emissive.setRGB(on ? 0.2 : 0, on ? 0.2 : 0, on ? 0.19 : 0);
+  });
 }
 
 export function standOnGround(obj) {
@@ -772,7 +801,11 @@ export function createHeroes(scene, ctx) {
         // the clearance cap would then be computed from a number in the wrong units entirely.
         entry.reach = unitReachOf(clone);
         if (standsOnBareGround(record, clone)) addContactShadow(clone, entry.reach);
-        if (standsOnBareGround(record, clone)) addGroundPatch(clone, record, entry.reach);
+        if (standsOnBareGround(record, clone)) {
+          addGroundPatch(clone, record, entry.reach);
+          if (real.crater) addCrater(clone, entry.reach, real.crater);
+          if (real.flood) entry.lampSpill = true;
+        }
         clone.position.copy(entry.obj.position);
         clone.scale.copy(entry.obj.scale);
         clone.quaternion.copy(entry.obj.quaternion);
@@ -1110,6 +1143,7 @@ export function createHeroes(scene, ctx) {
       // The patch under a lander fades out as the camera pulls away (models.js groundPatchFade).
       const groundPatch = obj.userData.groundPatch;
       if (groundPatch) M.fadeGroundPatch(groundPatch, c.d, (ctx.layers.find((l) => l.id === c.record.layer) || {}).nearKm / stage.unitKm, entry.fadeStart == null);
+      if (entry.lampSpill) { const lit = M.floodLightOn(); if (entry.spilt !== lit) { spillLamp(entry.obj, lit); entry.spilt = lit; } }
 
       // A rocket on a hand-kept pad is drawn only around its listed liftoffs (realmodels.js padVehicleShown).
       if (!padVehicleShown(c.record, tMs)) { obj.visible = false; continue; }

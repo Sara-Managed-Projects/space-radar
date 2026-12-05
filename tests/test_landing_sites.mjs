@@ -242,7 +242,9 @@ for (const [shape, id] of [['lander', 'lander-generic'], ['rover', 'rover-generi
   check(Math.abs(box.min.y) < 1e-9, `LIE      a laid-over model's lowest point is ${box.min.y.toFixed(3)} from its ground`);
   check(Math.abs(box.max.y - 0.5) < 1e-6, `LIE      a 27-degree box turned -27 degrees is not level: ${box.max.y.toFixed(3)} tall, not 0.5`);
   const athena = realModelFor({ id: 'im-2', layer: 'landing-sites', meta: { siteShape: 'lander' } }) || {};
-  check(athena.file === 'odysseus.glb' && athena.lie && athena.lie.deg === -27 && Number.isFinite(athena.lie.hingeDeg), `LIE      Athena (im-2) wears Odysseus's file laid flat: ${JSON.stringify(athena)}`);
+  const turns = Array.isArray(athena.lie) ? athena.lie : [athena.lie];
+  check(athena.file === 'odysseus.glb' && turns[0] && turns[0].deg === -27 && Number.isFinite(turns[0].hingeDeg), `LIE      Athena (im-2) wears Odysseus's file laid flat: ${JSON.stringify(athena)}`);
+  check(athena.arrive && athena.flood === true && athena.crater && athena.crater.radiusK > 0, 'LIE      Athena is met low, lit, in its crater');
   const odysseus = realModelFor({ id: 'im-1', layer: 'landing-sites', meta: { siteShape: 'lander' } }) || {};
   check(odysseus.file === 'odysseus.glb' && !odysseus.lie, 'LIE      Odysseus (im-1) is drawn as its file was built');
 }
