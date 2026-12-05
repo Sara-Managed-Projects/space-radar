@@ -2109,18 +2109,21 @@ export async function boot({ setStatus } = {}) {
    */
   function lowArrival(record) {
     if (!heroes || typeof heroes.arrivalOf !== 'function' || !record || record.layer !== 'landing-sites') return null;
+    const said = (what) => { ctx.lowArrivalLast = { id: record.id, what }; }; // a browser check reads where it stopped
+    said('flying');
     return (reason, used) => {
-      if (reason !== 'done' || typeof requestAnimationFrame !== 'function') return;
+      if (reason !== 'done' || typeof requestAnimationFrame !== 'function') { said('arrived: ' + reason); return; }
       let tries = 0;
       const step = () => {
-        if (selected !== record || cameraRig.state.flying) return;
+        if (selected !== record) { said('left'); return; }
         const a = heroes.arrivalOf(record.id);
-        if (!a) { if (++tries < 180) requestAnimationFrame(step); return; }
+        if (!a || cameraRig.state.flying) { if (++tries < 600) requestAnimationFrame(step); else said('no file'); return; }
         const at = positionOfRecord(record);
-        if (!at) return;
+        if (!at) { said('no position'); return; }
         if (!siteUp) siteUp = camera.up.clone();
         camera.up.set(a.up.x, a.up.y, a.up.z);
         cameraRig.flyTo({ targetScene: at, distance: used * a.distanceK, offset: a.offset, ms: 900, targetDelay: 0 });
+        said('low');
       };
       requestAnimationFrame(step);
     };

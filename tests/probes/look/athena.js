@@ -58,6 +58,7 @@ if (await go('im-2', null, 9000)) {
   await sleep(4000);
   out.models['im-2'] = lie('im-2');
   out.arrival = camState().distance;
+  out.lowArrival = sr.lowArrivalLast || null;
   out.lamp = (document.querySelector('.sr-card button[data-action="flood"]') || {}).getAttribute ? document.querySelector('.sr-card button[data-action="flood"]').getAttribute('aria-pressed') : null;
   out.cameraUpDotGroundUp = (() => { try { const a = sr.heroes.arrivalOf('im-2'); const u = sr.camera.up; return a ? +(u.x * a.up.x + u.y * a.up.y + u.z * a.up.z).toFixed(3) : null; } catch { return null; } })();
   await snap('01-athena-arrival', 'Athena (IM-2) as the app arrives: the usual flight, then the low move 12 degrees over its ground, its lamp on (our lamp, the card says so)', 2000);
