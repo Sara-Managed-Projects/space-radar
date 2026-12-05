@@ -171,6 +171,8 @@ check(Q.tierLine({ tier: 0, choice: 'low', reasons: ['max-texture 16384'] }, COP
   // b200-s1-fixes (forge #14), moved here from tests/test_quality.mjs by b200-s3-suite (that one runs against the minified tree):
   // boot's own long frames do not feed the ladder or the latch; they are fed from 5 s after the layers land.
   check(/quietUntil \|\|= window\.__srLayersReady && nowReal \+ 5000;/.test(main) && /if \(!looking && quietUntil && nowReal > quietUntil && !document\.hidden/.test(main), 'the frame ladder and the latch wait for the layers to land, and five seconds more');
+  // internal #265: and for the settle after a stage change or a tab shown again (scene/quality.js settle(), tests/test_quality.mjs)
+  check(/!document\.hidden && !latch\.settling\(nowReal\) && !ctx\.renderMode/.test(main) && /addEventListener\('sr:stage', settle\)/.test(main) && /addEventListener\('visibilitychange', settle\)/.test(main), 'the frame ladder and the latch are not fed during the settle after a stage change or a tab shown again');
 }
 
 if (problems.length) { console.error('quality setting FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
