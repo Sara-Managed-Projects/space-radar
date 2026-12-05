@@ -35,7 +35,7 @@ const { buildIndex, findMatches } = await import(join(JS, 'ui/search.js'));
 const { LAYERS } = await import(join(JS, 'data/layers.js'));
 const { worldRecords, positionOf } = await import(join(JS, 'scene/worlds.js'));
 const { groundPatchFade, PATCH_FADE_FROM, PATCH_FADE_TO } = await import(join(JS, 'scene/models.js'));
-const { nadirOf, standOnGround, layOver, tilesShowing, altitudeCapApplies, addContactShadow, groundShadowPose, addGroundPatch, warmModels } = await import(join(JS, 'scene/heroes.js'));
+const { nadirOf, standOnGround, groundSelectedPixels, GROUND_WIDTH_FILL, layOver, tilesShowing, altitudeCapApplies, addContactShadow, groundShadowPose, addGroundPatch, warmModels } = await import(join(JS, 'scene/heroes.js'));
 const { stage } = await import(join(JS, 'scene/stage.js'));
 
 const problems = [];
@@ -413,6 +413,13 @@ for (const r of records) {
   const heroSrc = readFileSync(join(JS, 'scene/heroes.js'), 'utf8');
   check(/userData\.alwaysTransparent/.test(heroSrc) && /M\.fadeGroundPatch\(groundPatch, c\.d,/.test(heroSrc), 'PATCH    heroes.js keeps the soft edge transparent through the fade-in and fades the patch by the camera\'s distance');
   disposeModels();
+}
+
+// A SELECTED THING ON THE GROUND, ON A PHONE (forge #824): no wider than GROUND_WIDTH_FILL of the screen; a desktop unchanged.
+{
+  check(groundSelectedPixels(600, 390) === Math.floor(390 * GROUND_WIDTH_FILL / 1.32) && groundSelectedPixels(600, 390) < 200, `PHONE    a lander on a 390 px phone is drawn at ${groundSelectedPixels(600, 390)} px, not 260`);
+  check(groundSelectedPixels(800, 1440) === 260 && groundSelectedPixels(800, 0) === 260, 'PHONE    and at 260 on a desktop, or with no width known');
+  check(groundSelectedPixels(600, 200) >= 84, 'PHONE    never smaller than an unselected model');
 }
 
 if (problems.length) {

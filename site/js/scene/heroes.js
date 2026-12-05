@@ -143,8 +143,22 @@ export function modelShareByPixels(px) {
   if (!(px > DOT_CARRIES_PX)) return 0;
   return Math.min(1, (px - DOT_CARRIES_PX) / (MODEL_CARRIES_PX - DOT_CARRIES_PX));
 }
-function heroPixels(record, selected, selectedPx = SELECTED_PX) {
-  const base = selected ? selectedPx : TARGET_PX;
+/**
+ * A SELECTED THING ON A WORLD'S GROUND, ON A NARROW SCREEN (forge #824): drawn no wider than GROUND_WIDTH_FILL of the screen,
+ * so the lander and some ground round it fit between a phone's top bar and its sheet. At 390 px wide a lander was drawn at
+ * 260 px, its circle 343 px across: the whole width, under the top bar's label. A screen 600 px wide and up is unchanged.
+ * Pure. No width known: the band's own size.
+ */
+export const GROUND_WIDTH_FILL = 0.55;
+export function groundSelectedPixels(bandPx, widthPx) {
+  const px = selectedPixels(bandPx);
+  if (!(widthPx > 0)) return px;
+  return Math.max(TARGET_PX, Math.min(px, Math.floor((widthPx * GROUND_WIDTH_FILL) / MODEL_SPAN)));
+}
+const onGround = (record) => !!(record && record.meta && record.meta.siteShape);
+
+function heroPixels(record, selected, selectedPx = SELECTED_PX, groundPx = selectedPx) {
+  const base = selected ? (onGround(record) ? groundPx : selectedPx) : TARGET_PX;
   const m = record && record.meta && record.meta.sizeM;
   if (!Number.isFinite(m)) return base;
   return base * Math.min(1.45, Math.max(0.62, Math.sqrt(m / REF_M)));
@@ -656,6 +670,7 @@ export function createHeroes(scene, ctx) {
     return M && M.lawFor ? M.lawFor(base, { geostationary: isGeostationary(record), orbitsWorld: !!f && f.world !== 'sun' }) : base;
   };
   let selectedPx = SELECTED_PX; // per frame: selectedPixels(the uncovered band), update() below
+  let groundPx = SELECTED_PX;   // and a selected thing on a world's ground: no wider than a share of the screen (forge #824)
   const drawnCentre = (id, out) => (ctx.worlds && ctx.worlds.drawnPositionOf ? ctx.worlds.drawnPositionOf(id, out) : null);
   // The other worlds on this stage, as drawn, gathered once a frame for capForNeighbour.
   const _others = [];
@@ -937,7 +952,7 @@ export function createHeroes(scene, ctx) {
       // The SAME pixels as the scale below (update() reads c.px), or a big Starship is drawn large and
       // still swallows its neighbours as though it were small. One number, two readers.
       const was = live.get(c.record.id);
-      const px = easedPixels(was ? was.pxBudget : 0, heroPixels(c.record, c.forced, selectedPx) * flightShare(c.d, arrive ? c.pos.distanceTo(arrive) : NaN), frameMsNow);
+      const px = easedPixels(was ? was.pxBudget : 0, heroPixels(c.record, c.forced, selectedPx, groundPx) * flightShare(c.d, arrive ? c.pos.distanceTo(arrive) : NaN), frameMsNow);
       c.px = px;
       // The model may not exist yet on the frame it is first considered; half a unit is the
       // convention every shape is built to, and this only decides which neighbour is hidden.
@@ -965,6 +980,7 @@ export function createHeroes(scene, ctx) {
     // 1000x it was the other failure, a fade over in one frame. `frameMs` is the real frame
     // length main.js already passes (and the film's virtual one, so a rendered trip is unchanged).
     selectedPx = selectedPixels(at.bandPx);
+    groundPx = groundSelectedPixels(at.bandPx, ctx.renderer && ctx.renderer.domElement ? ctx.renderer.domElement.clientWidth : 0);
     frameMsNow = Number.isFinite(at.frameMs) && at.frameMs > 0 ? Math.min(at.frameMs, 1000) : 16;
     fadeNow += Math.min(frameMsNow, 100);
     lastTMs = fadeNow;
@@ -1064,7 +1080,7 @@ export function createHeroes(scene, ctx) {
       obj.position.copy(c.pos);
 
       // The pixel budget candidates() worked out: the selected size or the plain one, by the flight's share, eased.
-      const px = c.px > 0 ? c.px : heroPixels(c.record, c.record.id === selectedId, selectedPx);
+      const px = c.px > 0 ? c.px : heroPixels(c.record, c.record.id === selectedId, selectedPx, groundPx);
       entry.pxBudget = px;
       const size = heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c));
       obj.scale.setScalar(size);
