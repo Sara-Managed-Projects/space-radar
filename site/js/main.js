@@ -3071,9 +3071,12 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
   // one device pixel per CSS pixel and no Milky Way picture, once, said in the panel.
   const latch = createFrameLatch();
   // Internal #265: a stage change loads and builds for a few seconds, and a tab shown again has a stale window: neither says
-  // anything about the device, so the latch starts counting afresh after them.
-  window.addEventListener('sr:stage', () => latch.reset());
-  document.addEventListener('visibilitychange', () => latch.reset());
+  // anything about the device. So both start the count afresh AND nothing is counted for the settle after them (the slow
+  // frames come after the event, not at it), for the latch and for the pixel-ratio ladder that leads to it. `scaler` is
+  // declared below; the events cannot fire before the loop starts.
+  const settle = () => { latch.settle(performance.now()); scaler.reset(); };
+  window.addEventListener('sr:stage', settle);
+  document.addEventListener('visibilitychange', settle);
   let quietUntil = 0; // b200-s1-fixes: the frame ladder and the latch are fed from here on (forge #14)
   // `?look=1` (scene/quality.js lookHeld), read once: a tool is looking, and neither the latch nor the
   // governor below is fed. Nothing else asks: the loaders, the tier and the clock run as for a visitor.
@@ -3235,8 +3238,11 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
       const shown = !!(st && st.phase !== 'idle') || !!(ctx.autopilot && ctx.autopilot.engaged) || !!(ctx.climb && ctx.climb.state && (ctx.climb.state.active || ctx.climb.state.fading));
       const calm = !shown && !cameraMovedLast;
       // Ultra: the ladder is held, so its own guard runs the latch's test and ends Ultra, not the visit's picture.
-      if (ultraGuard && ultraGuard.push(frameMs, nowReal)) { ultraGuard = null; if (ctx.quality && ctx.quality.fellBack()) sayFellBack(); }
-      if (scaler.push(frameMs, nowReal, calm, !shown)) {
+      // Internal #265: inside the settle after a stage change or a tab shown again nothing here counts a frame (latch.push
+      // ignores them itself; the governor and Ultra's guard are told here).
+      const settling = latch.settling(nowReal);
+      if (!settling && ultraGuard && ultraGuard.push(frameMs, nowReal)) { ultraGuard = null; if (ctx.quality && ctx.quality.fellBack()) sayFellBack(); }
+      if (!settling && scaler.push(frameMs, nowReal, calm, !shown)) {
         if (ctx.rendererApi && ctx.rendererApi.setScale) ctx.rendererApi.setScale(scaler.scale);
         window.dispatchEvent(new CustomEvent('sr:scale', { detail: { ratio: scaler.scale, step: scaler.step } }));
       }
