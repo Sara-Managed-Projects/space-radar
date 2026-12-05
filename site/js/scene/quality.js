@@ -1,7 +1,7 @@
 // scene/quality.js -- data-saver and a frame-rate latch (spec 0026 req 18).
 //
 // Pure. Exported:
-//   createFrameLatch(opts) -> { push(frameMs, nowMs) -> boolean, latched, median(), force() }
+//   createFrameLatch(opts) -> { push(frameMs, nowMs) -> boolean, latched, median(), force(), reset(), settle(nowMs), settling(nowMs), stats() }
 //   shouldSaveData(connection) -> boolean
 //   chooseTier(device), createTierPromoter(opts) -- device tiers, at the bottom of this file
 //   QUALITY_CHOICES, offeredQualities(ceiling, latched), qualityPlan(choice, device, latched),
@@ -17,7 +17,8 @@
 //     drops to one device pixel per CSS pixel and hides the Milky Way picture and the constellation
 //     lines -- once, latched, and said in the panel. It never climbs back by itself: a latch that
 //     flaps is worse than either state. What it does instead (internal #265, seen once at 120 fps): it does
-//     not count time it did not measure (a hidden tab, a stage change: reset()), and the quality row offers
+//     not count time it did not measure (a gap between frames: reset()), nor the five seconds after a stage change
+//     or a tab shown again (settle()), and the quality row offers
 //     a way back (a reload at the quality the device earns, ui/qualitypanel.js).
 
 /** `src` sorted ascending into the reused array `out` (insertion: the window is 20 numbers). */
@@ -40,12 +41,18 @@ export function createFrameLatch(opts = {}) {
   // nobody measured (a hidden tab, a trip on screen, the idle cap). The window and the clock of "slow since" are
   // not carried across it: they would trip the latch on the first frame back from an old slow stretch.
   const gapMs = opts.gapMs || 250;
+  // Internal #265, second half: a reset at the moment of a stage change or a tab shown again is not enough, because the slow
+  // frames come AFTER it (the new stage's models, maps and programs uploaded; a tab's textures restored). For settleMs
+  // after settle(now) no frame is counted at all, the boot's own rule (main.js quietUntil) applied to every such moment.
+  const settleMs = opts.settleMs || 5000;
   const frames = [];
   const scratch = [];
   let overSince = null;
   let latched = false;
   let lastAt = null;
   let gapResets = 0;
+  let quietUntil = -Infinity;
+  let settles = 0;
 
   function median() {
     if (!frames.length) return 0;
@@ -61,9 +68,19 @@ export function createFrameLatch(opts = {}) {
     lastAt = null;
   }
 
+  /** A stage change or a tab shown again: forget the window, and count nothing for the next settleMs. */
+  function settle(nowMs, ms = settleMs) {
+    reset();
+    settles += 1;
+    quietUntil = Math.max(quietUntil, nowMs + ms);
+  }
+  /** Inside a settle: main.js feeds neither the latch nor the pixel-ratio ladder. */
+  function settling(nowMs) { return nowMs < quietUntil; }
+
   /** Feed one frame's duration. Returns true exactly once, on the frame that trips the latch. */
   function push(frameMs, nowMs) {
     if (latched) return false;
+    if (nowMs < quietUntil) return false;
     if (!Number.isFinite(frameMs) || frameMs <= 0) return false;
     if (lastAt !== null && nowMs - lastAt > gapMs + Math.min(frameMs, 1000)) { reset(); gapResets += 1; }
     lastAt = nowMs;
@@ -92,10 +109,10 @@ export function createFrameLatch(opts = {}) {
 
   /** The counters a console check reads to see why it tripped (or did not): `spaceRadar` can log this. */
   function stats() {
-    return { frames: frames.length, medianMs: Math.round(median() * 10) / 10, overForMs: overSince === null || lastAt === null ? 0 : Math.round(lastAt - overSince), gapResets };
+    return { frames: frames.length, medianMs: Math.round(median() * 10) / 10, overForMs: overSince === null || lastAt === null ? 0 : Math.round(lastAt - overSince), gapResets, settles };
   }
 
-  return { push, median, force, reset, stats, get latched() { return latched; } };
+  return { push, median, force, reset, settle, settling, stats, get latched() { return latched; } };
 }
 
 // --- the resolution scale before the latch (internal #521, 2026-10-10) -----------------------------------
@@ -214,6 +231,8 @@ export function createScaleGovernor(opts = {}) {
     push,
     rest,
     median,
+    /** Internal #265: a stage change or a tab shown again. The window and both clocks start again; the step stays. */
+    reset() { frames.length = 0; overSince = null; underSince = null; },
     /** How long the frames must be quick before a step up, now (it doubles when a step up does not hold). */
     get upHoldMs() { return upHold; },
     /** The latch has tripped: the ladder stops where it is (the latch itself takes the ratio to 1). */

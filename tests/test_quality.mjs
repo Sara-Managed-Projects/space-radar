@@ -54,6 +54,33 @@ const check = (ok, msg) => { if (!ok) problems.push(msg); };
   b.reset(); n2 += 40; if (b.push(40, n2)) t2++;
   check(t2 === 0 && b.stats().frames === 1 && b.stats().overForMs === 0, 'reset() (a stage change) starts the count afresh');
 }
+// internal #265, second half: the slow frames come AFTER a stage change or a tab shown again (the new stage's models and
+// programs uploaded), so a reset at the event let four seconds of them trip the latch. settle() counts none for five seconds.
+{
+  const a = createFrameLatch(); let ta = 0, n = 0;
+  for (let i = 0; i < 100; i++) { n += 8; a.push(8, n); }                                   // 120 fps
+  a.settle(n);                                                                               // sr:stage
+  for (let i = 0; i < 40; i++) { n += 100; if (a.push(100, n)) ta++; }                       // four seconds of loading
+  check(a.settling(n) && ta === 0 && a.stats().frames === 0 && a.stats().settles === 1, `a stage's loading frames inside the settle are not counted (${ta} trips, ${a.stats().frames} frames)`);
+  for (let i = 0; i < 200; i++) { n += 8; if (a.push(8, n)) ta++; }
+  check(!a.settling(n) && ta === 0 && !a.latched, 'and the quick frames after it never trip');
+  const b = createFrameLatch(); let tb = 0, m = 0;
+  for (let i = 0; i < 100; i++) { m += 8; b.push(8, m); }
+  b.reset();                                                                                 // what #1401 did
+  for (let i = 0; i < 100; i++) { m += 50; if (b.push(50, m)) tb++; }
+  check(tb === 1, `without the settle the same five seconds trip it (the false trip, ${tb})`);
+  const c = createFrameLatch(); let tc = 0, k = 0;
+  c.settle(k);
+  for (let i = 0; i < 300; i++) { k += 50; if (c.push(50, k)) tc++; }
+  check(tc === 1 && c.latched, 'a device that stays slow after the settle still trips, once');
+  c.settle(k); c.settle(k + 1000);
+  check(c.settling(k + 5500) && !c.settling(k + 6001), 'a second settle inside the first extends it');
+  const g = createScaleGovernor({ deviceRatio: 2 }); let s = 0;
+  for (let i = 0; i < 70; i++) { s += 40; g.push(40, s); }                                   // 2.8 s slow: about to step down
+  g.reset(); let stepped = false;
+  for (let i = 0; i < 25; i++) { s += 40; if (g.push(40, s)) stepped = true; }                // one more second: without reset() it steps at 3.8 s
+  check(!stepped && g.step === 0, 'the ladder forgets a slow stretch across a settle too');
+}
 check(createFrameLatch().push(NaN, 0) === false && createFrameLatch().push(-5, 0) === false, 'bad durations are ignored');
 
 // data-saver reads the connection honestly
