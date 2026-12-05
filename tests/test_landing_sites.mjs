@@ -35,7 +35,7 @@ const { buildIndex, findMatches } = await import(join(JS, 'ui/search.js'));
 const { LAYERS } = await import(join(JS, 'data/layers.js'));
 const { worldRecords, positionOf } = await import(join(JS, 'scene/worlds.js'));
 const { groundPatchFade, PATCH_FADE_FROM, PATCH_FADE_TO } = await import(join(JS, 'scene/models.js'));
-const { nadirOf, standOnGround, layOver, LAMP_GROUND_REACHES, altitudeCapApplies, addContactShadow, groundShadowPose, addGroundPatch, warmModels } = await import(join(JS, 'scene/heroes.js'));
+const { nadirOf, standOnGround, layOver, LAMP_GROUND_REACHES, LAMP_GROUND_LEVEL, altitudeCapApplies, addContactShadow, groundShadowPose, addGroundPatch, warmModels } = await import(join(JS, 'scene/heroes.js'));
 const { stage } = await import(join(JS, 'scene/stage.js'));
 
 const problems = [];
@@ -402,6 +402,7 @@ for (const r of records) {
   check(W.WORLD_FRAG.includes('uniform vec4 uLamp;') && /colour = max\( colour, base \* uLamp\.w \* lampNear \)/.test(W.WORLD_FRAG), 'LAMP     the world shader lifts the ground under our lamp, never darkens it');
   const wm = W.worldMaterial(null, 0xffffff);
   check(wm.uniforms.uLamp && wm.uniforms.uLamp.value.w === 0 && wm.uniforms.uLampCos.value === 1, 'LAMP     every world has the lamp, off');
+  check(LAMP_GROUND_LEVEL > 0.3 && LAMP_GROUND_LEVEL < 0.6 && /smoothstep\( 0\.4, 1\.0, lampT \)/.test(W.WORLD_FRAG), `LAMP     dimmer on the ground (${LAMP_GROUND_LEVEL} of the model's) and full only over the inner 40 % of its radius`);
   check(LAMP_GROUND_REACHES >= 1 && LAMP_GROUND_REACHES <= 3 && /groundLamp\(lampAt\)/.test(heroSrc), `LAMP     the selected lander's ground is lit ${LAMP_GROUND_REACHES} reaches round it`);
   check(/userData\.alwaysTransparent/.test(heroSrc) && /M\.fadeGroundPatch\(groundPatch, c\.d,/.test(heroSrc), 'PATCH    heroes.js keeps the soft edge transparent through the fade-in and fades the patch by the camera\'s distance');
   disposeModels();

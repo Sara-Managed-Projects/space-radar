@@ -1379,7 +1379,9 @@ void main() {
   // pixel, and the card says it is not the real light. uLamp: the spot on the body (body-fixed, unit) and its level; uLampCos:
   // the cosine of its angular radius.
   if ( uLamp.w > 0.0 ) {
-    float lampNear = smoothstep( uLampCos, mix( uLampCos, 1.0, 0.65 ), dot( normalize( vPosL ), uLamp.xyz ) );
+    // Full over the inner 40 % of its radius, then a slow fade to nothing at the edge: a pool, never a disc.
+    float lampT = acos( clamp( dot( normalize( vPosL ), uLamp.xyz ), -1.0, 1.0 ) ) / max( acos( clamp( uLampCos, -1.0, 1.0 ) ), 1e-6 );
+    float lampNear = 1.0 - smoothstep( 0.4, 1.0, lampT );
     colour = max( colour, base * uLamp.w * lampNear );
   }
 
