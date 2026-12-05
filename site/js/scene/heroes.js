@@ -796,6 +796,7 @@ export function createHeroes(scene, ctx) {
         root.add(clone);
         entry.obj = clone;
         entry.upgraded = true;
+        if (real.arrive) entry.arrive = real.arrive; // a site met from its own side, low (realmodels.js `arrive`, forge #126)
         // Again, on the new object. The children went with the old one -- root.remove and
         // disposeModels take the whole subtree -- and `loaded` is the CACHED parse that every
         // Voyager clone comes from, so attaching to it instead would put the Golden Record on
@@ -1153,6 +1154,25 @@ export function createHeroes(scene, ctx) {
      * The maintainer, 2026-09-20: "we shouldn't repeat the dot with 3d object if 3d object rendered on
      * screen, if not - dot".
      */
+    /**
+     * WHERE TO MEET A SITE WHOSE ROUTE SAYS HOW (realmodels.js `arrive`, forge #126), from its drawn file's own frame:
+     * `offset`, the direction from the model to the camera, and `up`, its ground's up, both in scene axes; `distanceK`, the
+     * share of the arrival distance to stand at. Null until the file is drawn, and for every route without `arrive`.
+     * @param {string} id
+     * @returns {{offset: {x:number,y:number,z:number}, up: {x:number,y:number,z:number}, distanceK: number}|null}
+     */
+    arrivalOf(id) {
+      const entry = live.get(id);
+      if (!entry || !entry.upgraded || !entry.arrive || !entry.obj) return null;
+      const a = entry.arrive;
+      const el = (Number(a.elevationDeg) || 12) * Math.PI / 180;
+      const az = (Number(a.fromDeg) || 0) * Math.PI / 180;
+      entry.obj.updateMatrixWorld(true);
+      const q = entry.obj.getWorldQuaternion(new THREE.Quaternion());
+      const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q).normalize();
+      const offset = new THREE.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)).applyQuaternion(q).normalize();
+      return { offset: { x: offset.x, y: offset.y, z: offset.z }, up: { x: up.x, y: up.y, z: up.z }, distanceK: Number(a.distanceK) || 0.6 };
+    },
     drawnOpacity(id) {
       const entry = live.get(id);
       const shown = modelOpacity(entry, root.visible, lastTMs, FADE_MS);

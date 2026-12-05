@@ -631,6 +631,18 @@ check(compare('magnitude', 2.0) === 'as bright as an ordinary star' && compare('
     Object.defineProperty(globalThis, 'sessionStorage', { configurable: true, value: { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)) } });
     const calls = [];
     const fctx = { setFloodLight: (on) => { calls.push(on); return on; } };
+    // A SITE THAT IS NEVER WELL LIT OPENS LIT (forge #126): Athena's route says `flood`, nothing of the visitor's is stored, and
+    // the next card, whose route does not ask, puts the lamp out again. Odysseus's does not ask.
+    {
+      const athena = { id: 'im-2', klass: 'site', layer: 'landing-sites', meta: { siteShape: 'lander' } };
+      const odysseus = { id: 'im-1', klass: 'site', layer: 'landing-sites', meta: { siteShape: 'lander' } };
+      check(C.routeWantsFlood(athena) && !C.routeWantsFlood(odysseus), 'Athena\'s route asks for the lamp and Odysseus\'s does not');
+      const [ba, na] = C.floodControls(athena, fctx);
+      check(ba.getAttribute('aria-pressed') === 'true' && ba.textContent === F.off && na.hidden === false && calls.join() === 'true' && !store.has('sr.flood'), `Athena's card opens lit, says so, and stores no choice (${calls.join()})`);
+      const [bo] = C.floodControls(odysseus, fctx);
+      check(bo.getAttribute('aria-pressed') === 'false' && calls.join() === 'true,false', `the next card puts the route's lamp out (${calls.join()})`);
+      calls.length = 0;
+    }
     check(C.offersFlood(orbiting) && C.offersFlood({ id: 'deep-dawn', klass: 'probe', meta: {} }) && C.offersFlood({ id: 'apollo-11', klass: 'site', meta: {} }), 'a station, a probe and a lander on the Moon offer the lamp');
     check(!C.offersFlood({ id: 'mars', klass: 'world', meta: {} }) && !C.offersFlood({ id: 'hip-1', klass: 'star', meta: {} }) && !C.offersFlood(null), 'a planet and a star do not: their light is not a model\'s');
     check(C.floodControls({ id: 'mars', klass: 'world', meta: {} }, fctx).length === 0, 'and their cards carry no switch');

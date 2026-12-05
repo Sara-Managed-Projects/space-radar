@@ -58,7 +58,9 @@ if (await go('im-2', null, 9000)) {
   await sleep(4000);
   out.models['im-2'] = lie('im-2');
   out.arrival = camState().distance;
-  await snap('01-athena-arrival', 'Athena (IM-2) as the app arrives: selected and flown to as a click does, the Sun at its highest over the site this month', 2000);
+  out.lamp = (document.querySelector('.sr-card button[data-action="flood"]') || {}).getAttribute ? document.querySelector('.sr-card button[data-action="flood"]').getAttribute('aria-pressed') : null;
+  out.cameraUpDotGroundUp = (() => { try { const a = sr.heroes.arrivalOf('im-2'); const u = sr.camera.up; return a ? +(u.x * a.up.x + u.y * a.up.y + u.z * a.up.z).toFixed(3) : null; } catch { return null; } })();
+  await snap('01-athena-arrival', 'Athena (IM-2) as the app arrives: the usual flight, then the low move 12 degrees over its ground, its lamp on (our lamp, the card says so)', 2000);
   try { rig.flyTo({ distance: out.arrival / 3, ms: 0 }); } catch (e) { out.problems.push('closer: ' + e); }
   await sleep(4000);
   await snap('02-athena-close', 'Athena from a third of the arrival distance: the Nova-C body flat on its side, the upper legs in the air', 1500);
@@ -85,8 +87,8 @@ const side = async (id, name, note) => {
   await sleep(3000);
   const up = dirOf(id, 'moon'); const east = unit(cross(north('moon'), up));
   try { rig.flyTo({ offset: unit(mix(up, 0.18, east, 1)), distance: out.arrival * 0.6, ms: 0 }); } catch (e) { out.problems.push('side ' + id + ': ' + e); }
-  const light = [...document.querySelectorAll('.sr-card button')].find((b) => /^Light it$/i.test(b.textContent.trim()));
-  if (light) light.click();
+  const light = [...document.querySelectorAll('.sr-card button[data-action="flood"]')][0];
+  if (light && light.getAttribute('aria-pressed') !== 'true') light.click();
   await sleep(4500);
   await snap(name, note, 1500);
 };
