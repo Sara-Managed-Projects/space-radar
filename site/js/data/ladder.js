@@ -58,8 +58,8 @@ export const LADDER_RUNGS = [
       "record": "dso-m45"
     },
     "layer": "deep-sky",
-    "distance": "about 425 light-years",
-    "why": "A cluster you can see with your eyes on winter evenings. Its light left around the year 1600."
+    "distance": "about 440 light-years",
+    "why": "A cluster you can see with your eyes on winter evenings. Its light left in the late 1500s."
   },
   {
     "id": "galactic-centre",
