@@ -89,7 +89,7 @@ const CONTRACT = {
   'ui/sheet.js': ['createSheet', 'DETENTS', 'PEEK_PX', 'HALF_FRACTION', 'FULL_GAP_PX', 'FLING_PX_PER_MS', 'SLOP_PX',
     'sheetHeights', 'snapDetent', 'cycleDetent', 'stepDetent', 'dragHeight', 'velocityOf'],
   'ui/explore.js': ['createExplore', 'TABS', 'tabTarget', 'tabFor', 'rightNowLines', 'statusSummary', 'tripMeta'],
-  'ui/rail.js': ['createRail', 'railKey'],
+  'ui/rail.js': ['createRail', 'railKey', 'inTreeSeason'],
   // Spec 0068 task 3: the groups, their counts, the filter and the remembered open groups, pure for
   // tests/test_whattoshow.mjs.
   'ui/whattoshow.js': ['createWhatToShow', 'countText', 'layerName', 'layerSwatch', 'keyedBy', 'MIXED_DRAW', 'applyLayerOn',

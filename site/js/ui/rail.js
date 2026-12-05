@@ -2,6 +2,7 @@
 //
 // Contract: createRail(ctx, host) -> { root, openShow(), closeShow(), closeMore(), toggleShow() }
 // Also exported, pure: railKey(event, activeElement) -> 'show' | 'share' | 'keys' | null
+//                      inTreeSeason(date) -> true from 1 December to 7 January (the tree link's season)
 //
 //   [layers]   What to show: the layers with their counts and swatches, colour by, sound, density
 //   [share]    Share: the one share sheet (ui/share.js ctx.share.open, ui/sharesheet.js), with the
@@ -9,6 +10,7 @@
 //   [eye]      Hide everything: ui/cleanview.js (H)
 //   [tour]     The tour (ui/onboarding.js, internal spec 0074; the maintainer, 2026-10-14: "on the right should
 //              appear another icon of onboarding"): fetched on the first press, a row of More on a phone
+//   [tree]     The Space Christmas Tree at tree.spaceradar.ai, 1 Dec to 7 Jan only, a link in a new tab, a row of More on a phone
 //   [blog]     The journal at blog.spaceradar.ai (the maintainer, 2026-11-02), a link in a new tab, a row of More on a phone
 //   [games]    The team's space games at games.spaceradar.ai (the maintainer, 2026-11-11: off the explore panel, onto the rail,
 //              "animated"), a link in a new tab with the chrome's one slow breath (ui.css), a row of More on a phone
@@ -66,6 +68,9 @@ const TOUR_PATH = ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z', 'M9.09 9a3 3 0 0
 // Lucide `book-open` (ISC): the wiki, how every feature works (the tour already has the question mark).
 const WIKI_PATH = ['M12 7v14', 'M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'];
 
+// Lucide `tree-pine` (ISC): the Space Christmas Tree (tree.spaceradar.ai), a link of the season only (inTreeSeason).
+const TREE_PATH = ['m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z', 'M12 22v-3'];
+
 // Lucide `newspaper` (ISC): the mark for the journal.
 // Lucide `mail` (ISC), the rectangle as a path: the envelope of the email updates.
 const MAIL_PATH = ['M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z', 'm22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'];
@@ -90,6 +95,13 @@ export function railKey(event, activeElement) {
   // `?`: every key the app answers, in the controls hint (public #315, ui/keyhint.js).
   if (event.key === '?') return 'keys';
   return null;
+}
+
+/** The Space Christmas Tree's season, 1 December to 7 January inclusive, by the local date. Pure; read once at boot,
+ *  so the link leaves by itself after the campaign. */
+export function inTreeSeason(date) {
+  const m = date.getMonth();
+  return m === 11 || (m === 0 && date.getDate() <= 7);
 }
 
 /** A 20 px stroked icon, docs/ui-guide.md §3.16: the 24 box, stroke 1.75, round caps and joins. */
@@ -228,6 +240,20 @@ export function createRail(ctx, host) {
   wikiLink.appendChild(icon(WIKI_PATH));
   root.appendChild(wikiLink);
 
+  // --- The Space Christmas Tree (tree.spaceradar.ai): a plain link, only in its season (inTreeSeason) -------
+  const treeSeason = inTreeSeason(new Date());
+  if (treeSeason) {
+    const treeLink = document.createElement('a');
+    treeLink.className = 'sr-rail__btn sr-rail__btn--tree';
+    treeLink.href = COPY.rail.treeHref;
+    treeLink.target = '_blank';
+    treeLink.rel = 'noopener';
+    treeLink.setAttribute('aria-label', COPY.rail.tree);
+    treeLink.title = COPY.rail.tree;
+    treeLink.appendChild(icon(TREE_PATH));
+    root.appendChild(treeLink);
+  }
+
   // --- The journal: a plain link, it leaves the map ------------------------------------------------
   const blogLink = document.createElement('a');
   blogLink.className = 'sr-rail__btn sr-rail__btn--blog';
@@ -338,6 +364,7 @@ export function createRail(ctx, host) {
   menuRow('button', icon(HIDE_PATH), COPY.rail.menuHide, () => { if (ctx && ctx.cleanView) ctx.cleanView.set(true); });
   menuRow('button', icon(TOUR_PATH), COPY.rail.menuTour, toggleTour);
   { const row = menuRow('a', icon(WIKI_PATH), COPY.rail.wiki, () => {}); row.href = COPY.rail.wikiHref; row.target = '_blank'; row.rel = 'noopener'; }
+  if (treeSeason) { const row = menuRow('a', icon(TREE_PATH), COPY.rail.tree, () => {}); row.href = COPY.rail.treeHref; row.target = '_blank'; row.rel = 'noopener'; }
   menuRow('button', icon(MAIL_PATH), COPY.rail.subscribe, () => subscribe().then((s) => s && s.open(moreBtn)));
   menuRow('button', icon(LANG_PATH), COPY.rail.language, () => language().then((s) => s && s.open(moreBtn)));
   for (const [glyph, words, href] of [[BLOG_PATH, COPY.rail.blog, COPY.rail.blogHref], [GAMEPAD_PATH, COPY.games.label, COPY.games.href],

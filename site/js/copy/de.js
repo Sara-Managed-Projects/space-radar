@@ -350,6 +350,8 @@ export const COPY = {
     "blogHref": "https://blog.spaceradar.ai/",
     "wiki": "Hilfe und Wiki",
     "wikiHref": "https://wiki.spaceradar.ai/",
+    "tree": "Weltraum-Weihnachtsbaum",
+    "treeHref": "https://tree.spaceradar.ai/de/",
     "models": "Modelle",
     "modelsHref": "https://models.spaceradar.ai/",
     "video": "Video",
