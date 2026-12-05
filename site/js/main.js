@@ -2032,7 +2032,7 @@ export async function boot({ setStatus } = {}) {
       // A SITE MET LOW, FROM ITS OWN SIDE (forge #126, scene/realmodels.js `arrive`): the usual arrival first, then, once its
       // file is drawn, a short move to a camera a few degrees over its ground with that ground's up as the screen's, so a
       // lander on its side near the pole is seen lying on it rather than against the sky with its ground above it.
-      const met = on && !flight ? lowArrival(record) : null;
+      const met = !flight ? lowArrival(record) : null;
       cameraRig.flyTo({ ...shotTo(pos, limb ? limb.distance : distance), ...(via ? { path: via } : {}), targetScene: pos, distance: limb ? limb.distance : distance, tilt: limb ? limb.tilt : fromHere, polar: hostPolar, offset: lit || undefined, ms, onArrive: met ? (reason) => met(reason, limb ? limb.distance : distance) : settle });
     }
     // Following something standing on the Moon is following the Moon, which crosses its own
