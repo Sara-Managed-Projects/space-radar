@@ -1191,6 +1191,8 @@ uniform float uSunIrradiance;
 // The Moon only: the Earth's light, as a share of full sunlight times the drawing gain, and where
 // the Earth is. 0 everywhere else, and on the Moon under the frame latch.
 uniform float uEarthshine;
+uniform vec4 uLamp;
+uniform float uLampCos;
 uniform vec3  uEarthDir;
 // Spec 0037, 2026-09-23: a lunar eclipse, the mirror of the Earth's (scene/earth.js). Every world
 // carries the uniforms; only the Moon's are ever filled, and at uEclipse 0 the branch is skipped.
@@ -1372,6 +1374,17 @@ void main() {
   // almost behind anyone looking at the Moon from it, where Oren-Nayar and Lambert nearly agree.
   colour += base * uEarthshine * max( dot( n, uEarthDir ), 0.0 );
 
+  // OUR LAMP ON THE GROUND (forge #823): with the card's lamp on (scene/models.js setFloodLight), the ground round the lander
+  // it lights is lit too, a few lander widths, fading to nothing at the edge. Like the lamp on the model it only ever lifts a
+  // pixel, and the card says it is not the real light. uLamp: the spot on the body (body-fixed, unit) and its level; uLampCos:
+  // the cosine of its angular radius.
+  if ( uLamp.w > 0.0 ) {
+    // Full over the inner 40 % of its radius, then a slow fade to nothing at the edge: a pool, never a disc.
+    float lampT = acos( clamp( dot( normalize( vPosL ), uLamp.xyz ), -1.0, 1.0 ) ) / max( acos( clamp( uLampCos, -1.0, 1.0 ) ), 1e-6 );
+    float lampNear = 1.0 - smoothstep( 0.4, 1.0, lampT );
+    colour = max( colour, base * uLamp.w * lampNear );
+  }
+
   // The Earth covering the Sun, seen from this point of the Moon: the same formula as the Earth's
   // shadow, with the Earth (and 88 km of air, the library's number) as the occluder. The copper in
   // the umbra is ILLUSTRATIVE -- a constant tint on the surface, not light bent through the Earth's
@@ -1422,6 +1435,8 @@ export function worldMaterial(map, tint) {
       uRoughness: { value: DEFAULT_ROUGHNESS },
       uSunIrradiance: { value: 1 },
       uEarthshine: { value: 0 },
+      uLamp: { value: new THREE.Vector4(0, 1, 0, 0) }, // our lamp on the ground: the spot (body-fixed) and its level; 0 is off (heroes.js)
+      uLampCos: { value: 1 },
       uEarthDir: { value: new THREE.Vector3(-1, 0, 0) },
       uEclipse: { value: 0 },
       uEarthPosKm: { value: new THREE.Vector3(-384400, 0, 0) },

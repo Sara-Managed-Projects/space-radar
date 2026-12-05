@@ -143,8 +143,22 @@ export function modelShareByPixels(px) {
   if (!(px > DOT_CARRIES_PX)) return 0;
   return Math.min(1, (px - DOT_CARRIES_PX) / (MODEL_CARRIES_PX - DOT_CARRIES_PX));
 }
-function heroPixels(record, selected, selectedPx = SELECTED_PX) {
-  const base = selected ? selectedPx : TARGET_PX;
+/**
+ * A SELECTED THING ON A WORLD'S GROUND, ON A NARROW SCREEN (forge #824): drawn no wider than GROUND_WIDTH_FILL of the screen,
+ * so the lander and some ground round it fit between a phone's top bar and its sheet. At 390 px wide a lander was drawn at
+ * 260 px, its circle 343 px across: the whole width, under the top bar's label. A screen 600 px wide and up is unchanged.
+ * Pure. No width known: the band's own size.
+ */
+export const GROUND_WIDTH_FILL = 0.55;
+export function groundSelectedPixels(bandPx, widthPx) {
+  const px = selectedPixels(bandPx);
+  if (!(widthPx > 0)) return px;
+  return Math.max(TARGET_PX, Math.min(px, Math.floor((widthPx * GROUND_WIDTH_FILL) / MODEL_SPAN)));
+}
+const onGround = (record) => !!(record && record.meta && record.meta.siteShape);
+
+function heroPixels(record, selected, selectedPx = SELECTED_PX, groundPx = selectedPx) {
+  const base = selected ? (onGround(record) ? groundPx : selectedPx) : TARGET_PX;
   const m = record && record.meta && record.meta.sizeM;
   if (!Number.isFinite(m)) return base;
   return base * Math.min(1.45, Math.max(0.62, Math.sqrt(m / REF_M)));
@@ -584,7 +598,10 @@ export function addContactShadow(obj, reach = 0.5) {
   disc.name = SHADOW_NAME;
   disc.userData.reach = reach;
   disc.userData.noReach = true; // unitReachOf: a shadow is not part of how far the model reaches
-  disc.renderOrder = -1;        // under its own model
+  // AFTER THE MAP'S TILES (forge #823): a close world's tiles are drawn in the transparent pass at 0.5 and up, writing no depth
+  // (scene/tiles.js DEPTH), so a shadow drawn before them was painted over. Over its patch (0.8), under the air (1) and the
+  // marks (5+); its model, opaque, still hides it where it should.
+  disc.renderOrder = 0.85;
   disc.scale.setScalar(Math.max(0.3, reach) * 1.15);
   disc.position.y = SHADOW_LIFT;
   obj.add(disc);
@@ -619,12 +636,27 @@ export function addGroundPatch(obj, record, reach = 0.5) {
   if (!obj || !record || !record.meta || record.meta.world !== 'moon' || obj.getObjectByName(GROUND_NAME)) return null;
   const patch = M.modelFor('site', 'ground-moon');
   patch.name = GROUND_NAME;
-  patch.traverse((n) => { n.userData.noReach = true; n.renderOrder = -3 + (n.userData.layer || 0); });
+  // After the map's tiles and before the shadow (see addContactShadow, forge #823): at -3 the tiles painted over it.
+  patch.traverse((n) => { n.userData.noReach = true; n.renderOrder = 0.8 + 0.01 * (n.userData.layer || 0); });
   patch.scale.setScalar(Math.max(0.3, reach) * 1.9); // just past the footpads
   patch.position.y = SHADOW_LIFT * 0.3;
   obj.userData.groundPatch = patch; // fadeGroundPatch (models.js) fades it with the camera's distance
   obj.add(patch);
   return patch;
+}
+
+/** How far our lamp lights the ground round a lander, in its drawn reaches: about three lander widths across as drawn (3 reaches lit the whole frame round Athena, look run 47522419638). */
+export const LAMP_GROUND_REACHES = 1.2;
+/** And how bright, as a share of the lamp on the model: lamp light on grey regolith, not a white floor (at 1 it read white). */
+export const LAMP_GROUND_LEVEL = 0.45;
+
+/** Is the world's map drawn from tiles here now (scene/tiles.js, through ctx.quality.tiles)? Then the tiles are the ground. */
+export function tilesShowing(ctx, worldId) {
+  try {
+    const st = ctx && ctx.quality && typeof ctx.quality.tiles === 'function' ? ctx.quality.tiles() : null;
+    const sets = st && st.sets ? st.sets : null; // scene/tiles.js state(): the layers are under `sets`
+    return !!sets && Object.values(sets).some((l) => l && l.world === worldId && l.showing && l.drawn > 0);
+  } catch { return false; }
 }
 
 /** A landing site's vehicle, standing on a world: the things that get a contact shadow. */
@@ -643,6 +675,7 @@ export function createHeroes(scene, ctx) {
     return M && M.lawFor ? M.lawFor(base, { geostationary: isGeostationary(record), orbitsWorld: !!f && f.world !== 'sun' }) : base;
   };
   let selectedPx = SELECTED_PX; // per frame: selectedPixels(the uncovered band), update() below
+  let groundPx = SELECTED_PX;   // and a selected thing on a world's ground: no wider than a share of the screen (forge #824)
   const drawnCentre = (id, out) => (ctx.worlds && ctx.worlds.drawnPositionOf ? ctx.worlds.drawnPositionOf(id, out) : null);
   // The other worlds on this stage, as drawn, gathered once a frame for capForNeighbour.
   const _others = [];
@@ -924,7 +957,7 @@ export function createHeroes(scene, ctx) {
       // The SAME pixels as the scale below (update() reads c.px), or a big Starship is drawn large and
       // still swallows its neighbours as though it were small. One number, two readers.
       const was = live.get(c.record.id);
-      const px = easedPixels(was ? was.pxBudget : 0, heroPixels(c.record, c.forced, selectedPx) * flightShare(c.d, arrive ? c.pos.distanceTo(arrive) : NaN), frameMsNow);
+      const px = easedPixels(was ? was.pxBudget : 0, heroPixels(c.record, c.forced, selectedPx, groundPx) * flightShare(c.d, arrive ? c.pos.distanceTo(arrive) : NaN), frameMsNow);
       c.px = px;
       // The model may not exist yet on the frame it is first considered; half a unit is the
       // convention every shape is built to, and this only decides which neighbour is hidden.
@@ -952,6 +985,7 @@ export function createHeroes(scene, ctx) {
     // 1000x it was the other failure, a fade over in one frame. `frameMs` is the real frame
     // length main.js already passes (and the film's virtual one, so a rendered trip is unchanged).
     selectedPx = selectedPixels(at.bandPx);
+    groundPx = groundSelectedPixels(at.bandPx, ctx.renderer && ctx.renderer.domElement ? ctx.renderer.domElement.clientWidth : 0);
     frameMsNow = Number.isFinite(at.frameMs) && at.frameMs > 0 ? Math.min(at.frameMs, 1000) : 16;
     fadeNow += Math.min(frameMsNow, 100);
     lastTMs = fadeNow;
@@ -1044,6 +1078,7 @@ export function createHeroes(scene, ctx) {
     const f = camera.projectionMatrix.elements[5];
     const h = (ctx.renderer && ctx.renderer.domElement && ctx.renderer.domElement.clientHeight) || 800;
     const selectedId = ctx.selected() ? ctx.selected().id : null;
+    let lampAt = null; // the selected lander on a world's ground, for our lamp on that ground (groundLamp below)
 
     for (const c of want) {
       const entry = acquire(c.record);
@@ -1051,7 +1086,7 @@ export function createHeroes(scene, ctx) {
       obj.position.copy(c.pos);
 
       // The pixel budget candidates() worked out: the selected size or the plain one, by the flight's share, eased.
-      const px = c.px > 0 ? c.px : heroPixels(c.record, c.record.id === selectedId, selectedPx);
+      const px = c.px > 0 ? c.px : heroPixels(c.record, c.record.id === selectedId, selectedPx, groundPx);
       entry.pxBudget = px;
       const size = heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c));
       obj.scale.setScalar(size);
@@ -1124,7 +1159,15 @@ export function createHeroes(scene, ctx) {
 
       // The patch under a lander fades out as the camera pulls away (models.js groundPatchFade).
       const groundPatch = obj.userData.groundPatch;
-      if (groundPatch) M.fadeGroundPatch(groundPatch, c.d, (ctx.layers.find((l) => l.id === c.record.layer) || {}).nearKm / stage.unitKm, entry.fadeStart == null);
+      if (groundPatch && c.record.id === selectedId && c.record.meta && c.record.meta.world) lampAt = { world: c.record.meta.world, obj, reach: entry.reach, entry };
+      if (groundPatch) {
+        M.fadeGroundPatch(groundPatch, c.d, (ctx.layers.find((l) => l.id === c.record.layer) || {}).nearKm / stage.unitKm, entry.fadeStart == null);
+        // WHERE THE MAP'S TILES ARE THE GROUND, THEY ARE (forge #823 review): the patch is for a ground the map cannot show
+        // up close (Low, tier 0, draws no tiles); over the tiles it read as a pale plate on real craters. Asked twice a second.
+        const nowT = lastTMs || 0;
+        if (!(entry.tilesAskedAt > nowT - 500 && entry.tilesAskedAt <= nowT)) { entry.tilesAskedAt = nowT; entry.overTiles = tilesShowing(ctx, c.record.meta && c.record.meta.world); }
+        if (entry.overTiles) groundPatch.visible = false;
+      }
       // Each frame while the lamp is on, and once as it goes out: the look of a tier can swap the patch's materials (scene/pbr.js).
       if (entry.lampSpill) { const lit = M.floodLightOn(); if (lit || entry.spilt) { spillLamp(entry.obj, lit); entry.spilt = lit; } }
 
@@ -1153,6 +1196,39 @@ export function createHeroes(scene, ctx) {
         if (k >= 1) entry.fadeStart = null;
       }
     }
+    groundLamp(lampAt);
+  }
+
+  // OUR LAMP ON THE GROUND (forge #823): with the card's lamp on, the selected lander's world lights the ground round it
+  // (scene/worlds.js WORLD_FRAG `uLamp`, shared by its tiles). The spot is the lander's place on the body, in the world mesh's own
+  // frame; its radius LAMP_GROUND_REACHES of the lander's drawn reach. Put out on the world that had it when nothing asks.
+  let lampWorld = null;
+  const _lampAt = new THREE.Vector3();
+  function groundLamp(at) {
+    const on = !!at && M.floodLightOn();
+    const mesh = on && ctx.worlds && ctx.worlds.meshFor ? ctx.worlds.meshFor(at.world) : null;
+    const u = mesh && mesh.material && mesh.material.uniforms && mesh.material.uniforms.uLamp ? mesh.material.uniforms : null;
+    if (lampWorld && lampWorld !== u) { lampWorld.uLamp.value.w = 0; lampWorld = null; }
+    if (!u) return;
+    // Centred on the lander itself, not on its wrapper's origin: a file laid over (Athena) lies beside its origin, and the
+    // pool sat off to one side (review of 2026-12-05). The centre of what is drawn, kept in the wrapper's frame once.
+    if (!at.entry.lampCentre || at.entry.lampCentreOf !== at.obj) {
+      const box = new THREE.Box3();
+      at.obj.updateMatrixWorld(true);
+      at.obj.traverse((n) => { if (n.isMesh && !n.userData.noReach && !(n.parent && n.parent.userData && n.parent.userData.noReach)) box.expandByObject(n); });
+      at.entry.lampCentre = box.isEmpty() ? new THREE.Vector3() : at.obj.worldToLocal(box.getCenter(new THREE.Vector3()));
+      at.entry.lampCentreOf = at.obj;
+    }
+    at.obj.localToWorld(_lampAt.copy(at.entry.lampCentre));
+    mesh.worldToLocal(_lampAt);
+    const r = _lampAt.length();
+    const drawnReach = (at.reach || 0.5) * at.obj.scale.x;
+    const worldR = ctx.worlds.drawnRadiusUnits ? ctx.worlds.drawnRadiusUnits(at.world) : 0;
+    if (!(r > 0) || !(worldR > 0)) return;
+    _lampAt.divideScalar(r);
+    u.uLamp.value.set(_lampAt.x, _lampAt.y, _lampAt.z, M.FLOOD_LEVEL * LAMP_GROUND_LEVEL);
+    u.uLampCos.value = Math.cos(Math.min(0.5, (drawnReach * LAMP_GROUND_REACHES) / worldR));
+    lampWorld = u;
   }
 
   return {

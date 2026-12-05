@@ -62,11 +62,12 @@ rungs:
     label: The Pleiades
     target: {record: dso-m45}
     layer: deep-sky
-    # 440 was not the source's number: 0.39-0.46 kly is 425 at the middle, which is what the M45
-    # record itself carries (site/data/dso.json) and prints on its card. 2026 - 425 = 1601.
-    distance: "about 425 light-years"
-    distance_source: "Wikipedia, List of Messier objects (0.39-0.46 kly); List of Messier objects, https://en.wikipedia.org/wiki/List_of_Messier_objects (read 2026-10-11)"
-    why: "A cluster you can see with your eyes on winter evenings. Its light left around the year 1600."
+    # 440, what the M45 record carries and prints on its card (site/data/dso.json, since 2026-11-15): Gaia DR3, the median
+    # of its members (Hunt & Reffert 2023). It was 425, the middle of the Messier table's Hipparcos-era 0.39-0.46 kly;
+    # VLBI (444), Hubble (about 440) and Gaia DR2 (about 446) agree with 440 (forge #827). 2026 - 440 = 1586.
+    distance: "about 440 light-years"
+    distance_source: "Hunt & Reffert 2023 (arXiv:2303.13424), Gaia DR3 median of 1721 members, as site/data/dso.json"
+    why: "A cluster you can see with your eyes on winter evenings. Its light left in the late 1500s."
 
   - id: galactic-centre
     label: Sagittarius A*
