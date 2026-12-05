@@ -193,7 +193,8 @@ const at = (phase, index, generation = 1, stopId = 'abcde'[index]) => ({ phase, 
       check(holdFor(secs) >= secs * 1000 + TAIL_MS - 1, `${key}: held for the clip and ${TAIL_MS} ms`);
     }
   }
-  check((NARRATION.scripted || []).length <= 3, `the cards are read as written, bar a few (${(NARRATION.scripted || []).join(', ')})`);
+  // Four since forge #80: the whole-Moon card names Yutu and a plural the voice tripped on, so its clip is said from its own script.
+  check((NARRATION.scripted || []).length <= 4, `the cards are read as written, bar a few (${(NARRATION.scripted || []).join(', ')})`);
   check(stops === Object.keys(NARRATION.clips).length, `a clip per stop and no orphans (${stops} stops, ${Object.keys(NARRATION.clips).length} clips)`);
   for (const key of Object.keys(NARRATION.clips)) check(live.has(key), `${key}: a clip for a stop the trips still have`);
   const dir = join(SITE, NARRATION.base);
