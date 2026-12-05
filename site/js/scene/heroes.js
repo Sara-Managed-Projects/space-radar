@@ -627,8 +627,8 @@ export function addGroundPatch(obj, record, reach = 0.5) {
   return patch;
 }
 
-/** How far our lamp lights the ground round a lander, in its drawn reaches (half its size): about three lander widths across. */
-export const LAMP_GROUND_REACHES = 3;
+/** How far our lamp lights the ground round a lander, in its drawn reaches: about three lander widths across as drawn (3 reaches lit the whole frame round Athena, look run 47522419638). */
+export const LAMP_GROUND_REACHES = 1.2;
 
 /** A landing site's vehicle, standing on a world: the things that get a contact shadow. */
 function standsOnBareGround(record, obj) {

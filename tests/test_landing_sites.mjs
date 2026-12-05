@@ -402,7 +402,7 @@ for (const r of records) {
   check(W.WORLD_FRAG.includes('uniform vec4 uLamp;') && /colour = max\( colour, base \* uLamp\.w \* lampNear \)/.test(W.WORLD_FRAG), 'LAMP     the world shader lifts the ground under our lamp, never darkens it');
   const wm = W.worldMaterial(null, 0xffffff);
   check(wm.uniforms.uLamp && wm.uniforms.uLamp.value.w === 0 && wm.uniforms.uLampCos.value === 1, 'LAMP     every world has the lamp, off');
-  check(LAMP_GROUND_REACHES >= 2 && LAMP_GROUND_REACHES <= 5 && /groundLamp\(lampAt\)/.test(heroSrc), `LAMP     the selected lander's ground is lit ${LAMP_GROUND_REACHES} reaches round it`);
+  check(LAMP_GROUND_REACHES >= 1 && LAMP_GROUND_REACHES <= 3 && /groundLamp\(lampAt\)/.test(heroSrc), `LAMP     the selected lander's ground is lit ${LAMP_GROUND_REACHES} reaches round it`);
   check(/userData\.alwaysTransparent/.test(heroSrc) && /M\.fadeGroundPatch\(groundPatch, c\.d,/.test(heroSrc), 'PATCH    heroes.js keeps the soft edge transparent through the fade-in and fades the patch by the camera\'s distance');
   disposeModels();
 }
