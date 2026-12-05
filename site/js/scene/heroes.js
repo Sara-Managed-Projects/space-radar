@@ -473,6 +473,26 @@ export function nadirOf(record, pos, centreOf, out, movingFrame) {
  * @param {THREE.Object3D} obj a realmodels.js wrapper (wrapper > inner > file), not yet scaled
  * @returns {THREE.Object3D} obj
  */
+/**
+ * A FILE LAID FURTHER OVER THAN IT WAS BUILT (realmodels.js `lie`, forge #126). One Nova-C file is two landers: Odysseus came
+ * to rest with its long axis about 30 degrees above the ground, and Athena on its side. `lie` is {hingeDeg, deg}: a turn of
+ * `deg` degrees about the horizontal line at `hingeDeg` (from the file's +X toward +Z), given to the file inside the wrapper
+ * before standOnGround() puts its lowest point on the ground.
+ *
+ * @param {THREE.Object3D} obj a realmodels.js wrapper, not yet stood
+ * @param {{hingeDeg: number, deg: number}} lie
+ * @returns {THREE.Object3D} obj
+ */
+export function layOver(obj, lie) {
+  const inner = obj.children[0];
+  if (!inner || !lie || !Number.isFinite(lie.hingeDeg) || !Number.isFinite(lie.deg)) return obj;
+  const a = (lie.hingeDeg * Math.PI) / 180;
+  const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(Math.cos(a), 0, Math.sin(a)), (lie.deg * Math.PI) / 180);
+  inner.quaternion.premultiply(q);
+  inner.position.applyQuaternion(q);
+  return obj;
+}
+
 export function standOnGround(obj) {
   obj.userData.attitude = 'up';
   const inner = obj.children[0];
@@ -719,7 +739,7 @@ export function createHeroes(scene, ctx) {
         // A thing on the ground stays on it through the swap (standOnGround). Anything else keeps
         // the seeded constant attitude it has always had: a file's axes say nothing about which way
         // a spacecraft points.
-        if (entry.obj.userData.attitude === 'up') standOnGround(clone);
+        if (entry.obj.userData.attitude === 'up') { if (real.lie) layOver(clone, real.lie); standOnGround(clone); }
         // 2026-10-13: A FILE BUILT TO THE APP'S AXES KEEPS THE ATTITUDE ITS BUILD HAD. A route that
         // says `axes: 'app'` (realmodels.js) is a mesh made here with +Z as the Earth face, +X the
         // panel axis and the cells toward +Y, the convention scene/models.js builds to. Its axes DO

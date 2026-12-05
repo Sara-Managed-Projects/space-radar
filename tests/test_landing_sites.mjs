@@ -35,7 +35,7 @@ const { buildIndex, findMatches } = await import(join(JS, 'ui/search.js'));
 const { LAYERS } = await import(join(JS, 'data/layers.js'));
 const { worldRecords, positionOf } = await import(join(JS, 'scene/worlds.js'));
 const { groundPatchFade, PATCH_FADE_FROM, PATCH_FADE_TO } = await import(join(JS, 'scene/models.js'));
-const { nadirOf, standOnGround, altitudeCapApplies, addContactShadow, groundShadowPose, addGroundPatch, warmModels } = await import(join(JS, 'scene/heroes.js'));
+const { nadirOf, standOnGround, layOver, altitudeCapApplies, addContactShadow, groundShadowPose, addGroundPatch, warmModels } = await import(join(JS, 'scene/heroes.js'));
 const { stage } = await import(join(JS, 'scene/stage.js'));
 
 const problems = [];
@@ -222,7 +222,29 @@ for (const [shape, id] of [['lander', 'lander-generic'], ['rover', 'rover-generi
   check(Math.abs(box.max.y - 7 / 9.4) < 1e-9, 'GROUND   standing a model up changed its height');
   check(wrapper.userData.attitude === 'up', `GROUND   a real model on the ground has attitude ${wrapper.userData.attitude}, not up`);
   const heroes = readFileSync(join(JS, 'scene/heroes.js'), 'utf8');
-  check(/userData\.attitude === 'up'\) standOnGround\(clone\)/.test(heroes), 'GROUND   heroes.js no longer stands a swapped-in ground model up');
+  check(/userData\.attitude === 'up'\) \{ if \(real\.lie\) layOver\(clone, real\.lie\); standOnGround\(clone\); \}/.test(heroes), 'GROUND   heroes.js no longer stands a swapped-in ground model up (laid over first where its route says `lie`)');
+}
+
+// A FILE LAID FURTHER OVER (forge #126): Athena wears Odysseus's Nova-C file, which was built with its long axis about 30
+// degrees above the ground, turned a further 27 degrees about the hinge it was tipped on (realmodels.js 'im-2' `lie`). A long
+// box at 27 degrees up, laid over by -27 degrees about the horizontal hinge square to it, lies level and still on the ground.
+{
+  const a = 27 * Math.PI / 180;
+  const file = new THREE.Mesh(new THREE.BoxGeometry(4, 0.5, 0.5));
+  file.rotation.z = a; // its long axis 27 degrees up, toward +X
+  const inner = new THREE.Group(); inner.add(file);
+  const wrapper = new THREE.Group(); wrapper.add(inner);
+  // the hinge square to +X in the ground plane is +Z: hingeDeg 90 (from +X toward +Z); the turn that lowers +X is -27
+  layOver(wrapper, { hingeDeg: 90, deg: -27 });
+  standOnGround(wrapper);
+  wrapper.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(wrapper, true);
+  check(Math.abs(box.min.y) < 1e-9, `LIE      a laid-over model's lowest point is ${box.min.y.toFixed(3)} from its ground`);
+  check(Math.abs(box.max.y - 0.5) < 1e-6, `LIE      a 27-degree box turned -27 degrees is not level: ${box.max.y.toFixed(3)} tall, not 0.5`);
+  const athena = realModelFor({ id: 'im-2', layer: 'landing-sites', meta: { siteShape: 'lander' } }) || {};
+  check(athena.file === 'odysseus.glb' && athena.lie && athena.lie.deg === -27 && Number.isFinite(athena.lie.hingeDeg), `LIE      Athena (im-2) wears Odysseus's file laid flat: ${JSON.stringify(athena)}`);
+  const odysseus = realModelFor({ id: 'im-1', layer: 'landing-sites', meta: { siteShape: 'lander' } }) || {};
+  check(odysseus.file === 'odysseus.glb' && !odysseus.lie, 'LIE      Odysseus (im-1) is drawn as its file was built');
 }
 
 // THE CONTACT SHADOW (issue #268). One soft disc under a landed vehicle, on the model's own ground

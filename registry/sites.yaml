@@ -551,7 +551,9 @@ sites:
     aliases: ["Intuitive Machines"]
     doing: "The first private spacecraft to land on the Moon and the first American one since 1972, in February 2024. It tipped over as it landed."
   # Forge #126. LROC, "IM-2 Athena Seen Obliquely": 84.7906 S, 29.1957 E, near Mons Mouton, on its side in a crater
-  # about 20 m across; NASA's NSSDCA table (last updated 13 August 2025) has the same place. Drawn as a mark for now.
+  # about 20 m across; NASA's NSSDCA table (last updated 13 August 2025) has the same place. Drawn as Odysseus's Nova-C
+  # file laid flat on its side (scene/realmodels.js 'im-2'): the lander's own picture showed it on its side, two legs up
+  # in the sunlight (Spaceflight Now, 7 March 2025); the angle is not published.
   - id: im-2
     display: "Athena (IM-2), near Mons Mouton"
     class: surface
