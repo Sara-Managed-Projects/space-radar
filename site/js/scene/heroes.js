@@ -1161,6 +1161,10 @@ export function createHeroes(scene, ctx) {
      * @param {string} id
      * @returns {{offset: {x:number,y:number,z:number}, up: {x:number,y:number,z:number}, distanceK: number}|null}
      */
+    /** Does this record's route ask to be met low (realmodels.js `arrive`)? Asked before the flight, so nothing else waits. */
+    wantsLowArrival(record) {
+      try { const r = realModelFor(record); return !!(r && r.arrive); } catch { return false; }
+    },
     arrivalOf(id) {
       const entry = live.get(id);
       if (!entry || !entry.upgraded || !entry.arrive || !entry.obj) return null;

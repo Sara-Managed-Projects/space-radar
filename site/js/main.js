@@ -2108,7 +2108,7 @@ export async function boot({ setStatus } = {}) {
    * about three seconds for the file to be drawn; a site whose file never arrives keeps the usual arrival.
    */
   function lowArrival(record) {
-    if (!heroes || typeof heroes.arrivalOf !== 'function' || !record || record.layer !== 'landing-sites') return null;
+    if (!heroes || typeof heroes.arrivalOf !== 'function' || typeof heroes.wantsLowArrival !== 'function' || !heroes.wantsLowArrival(record)) return null;
     const said = (what) => { ctx.lowArrivalLast = { id: record.id, what }; }; // a browser check reads where it stopped
     said('flying');
     return (reason, used) => {
