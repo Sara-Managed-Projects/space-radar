@@ -2047,8 +2047,8 @@ export const REAL_MODELS = {
       // its card with the lamp on (ui/cards.js floodControls), which says it is our lamp; a choice of the visitor's still wins.
       // `crater` rings it with an illustrative crater about 20 m across (LROC) with Athena inside near its far wall, and the second
       // turn of `lie` (7 degrees, ours) leans it down that wall toward the crater's middle, which faces the camera.
-      arrive: { elevationDeg: 12, fromDeg: 120.6, distanceK: 0.62 }, flood: true,
-      crater: { radiusK: 4.5, heightK: 0.4, towardDeg: 120.6, offsetK: 0.55 } },
+      arrive: { elevationDeg: 12, fromDeg: 120.6, distanceK: 0.78 }, flood: true,
+      crater: { radiusK: 3, heightK: 0.3, towardDeg: 120.6, offsetK: 0.5 } },
     'blue-ghost-1': { build: 'lander', file: 'blue-ghost.glb', colour: 'site', name: 'the Blue Ghost lander', displayName: 'Blue Ghost 1, Mare Crisium', made: 'dimensions' },
     // 0077 W1-c: end
     // 0077 W2-pbr: begin

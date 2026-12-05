@@ -516,7 +516,7 @@ export function addCrater(obj, reach, crater) {
 /** Our lamp on the ground round a lander that asks for it (realmodels.js `flood`): the patch and crater, lit as the model is. */
 function spillLamp(obj, on) {
   obj.traverse((n) => {
-    if (!n.material || !(n.name === 'crater-rim' || n.parent && (n.parent.name === 'ground' || n.parent.name === 'ground-patch'))) return;
+    if (!n.material || !(n.parent && (n.parent.name === 'ground' || n.parent.name === 'ground-patch'))) return;
     const m = n.material;
     if (m.emissive) m.emissive.setRGB(on ? 0.2 : 0, on ? 0.2 : 0, on ? 0.19 : 0);
   });
@@ -1143,7 +1143,8 @@ export function createHeroes(scene, ctx) {
       // The patch under a lander fades out as the camera pulls away (models.js groundPatchFade).
       const groundPatch = obj.userData.groundPatch;
       if (groundPatch) M.fadeGroundPatch(groundPatch, c.d, (ctx.layers.find((l) => l.id === c.record.layer) || {}).nearKm / stage.unitKm, entry.fadeStart == null);
-      if (entry.lampSpill) { const lit = M.floodLightOn(); if (entry.spilt !== lit) { spillLamp(entry.obj, lit); entry.spilt = lit; } }
+      // Each frame while the lamp is on, and once as it goes out: the look of a tier can swap the patch's materials (scene/pbr.js).
+      if (entry.lampSpill) { const lit = M.floodLightOn(); if (lit || entry.spilt) { spillLamp(entry.obj, lit); entry.spilt = lit; } }
 
       // A rocket on a hand-kept pad is drawn only around its listed liftoffs (realmodels.js padVehicleShown).
       if (!padVehicleShown(c.record, tMs)) { obj.visible = false; continue; }

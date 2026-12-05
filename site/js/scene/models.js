@@ -3401,7 +3401,7 @@ export function craterRim(radius, height) {
   const profile = [[0.62, 0], [0.8, 0.22], [0.93, 0.78], [1, 1], [1.08, 0.82], [1.24, 0.3], [1.42, 0]]
     .map(([k, y]) => new THREE.Vector2(R * k, h * y + 0.002));
   const geo = new THREE.LatheGeometry(profile, 56);
-  const mat = toonMaterial('#55544F', 'ground', modelMaterials || materials);
+  const mat = toonMaterial('#3B3A36', 'ground', modelMaterials || materials);
   const rim = new THREE.Mesh(geo, mat);
   rim.name = 'crater-rim';
   rim.userData.noReach = true;
