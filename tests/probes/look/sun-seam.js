@@ -53,44 +53,79 @@ if (!only.length || only.includes('look')) {
   } catch (err) { out.problems.push('look: ' + (err && err.stack || err)); }
 }
 
-if (only.includes('diag')) {
-  out.diag = [];
+// THE HUNT: the shader cut down term by term at one place, each a picture (subject=diag, or orig: the place
+// PR #1530's probe photographed, the clock live as it was).
+const variants = [
+  ['as-drawn', null, {}],
+  ['mu', 'vec3( mu )', {}],
+  ['limb', 'limb( mu )', {}],
+  ['n-vs-mesh-normal', 'vec3( 20.0 * length( n - normalize( vNormalW ) ) )', {}],
+  ['p-grid', 'fract( p * 300.0 )', {}],
+  ['body', 'body', {}],
+  ['lanes', 'vec3( lanes )', {}],
+  ['colour-half', '0.5 * colour', {}],
+  ['hash-640', 'hash3( floor( p * 640.0 ) )', {}],
+  ['no-grain', null, { uGrain: 0 }],
+  ['no-spots-flares', null, { uSpotCount: 0, uFlareCount: 0 }],
+  ['no-spots', null, { uSpotCount: 0 }],
+];
+const hunt = async (heading, above) => {
   const mat = sunMesh.material;
   const base = mat.fragmentShader;
   const END = 'gl_FragColor = vec4( colour, 1.0 );';
-  if (!base.includes(END)) out.problems.push('diag: the end of the shader was not found');
+  if (!base.includes(END)) { out.problems.push('diag: the end of the shader was not found'); return; }
   const force = {};
   const prev = sunMesh.onBeforeRender;
   sunMesh.onBeforeRender = function (...a) { if (prev) prev.apply(this, a); const U = this.material && this.material.uniforms; if (U) for (const [k, v] of Object.entries(force)) if (U[k]) U[k].value = v; };
-  const variants = [
-    ['as-drawn', null, {}],
-    ['mu', 'vec3( mu )', {}],
-    ['limb', 'limb( mu )', {}],
-    ['n-vs-mesh-normal', 'vec3( 20.0 * length( n - normalize( vNormalW ) ) )', {}],
-    ['p-grid', 'fract( p * 300.0 )', {}],
-    ['body', 'body', {}],
-    ['lanes', 'vec3( lanes )', {}],
-    ['colour-half', '0.5 * colour', {}],
-    ['hash-640', 'hash3( floor( p * 640.0 ) )', {}],
-    ['no-grain', null, { uGrain: 0 }],
-    ['no-spots-flares', null, { uSpotCount: 0, uFlareCount: 0 }],
-  ];
-  for (const [heading, offset] of [headings[0], headings[1]]) {
-    const above = await stand(offset, 0.02);
-    for (const [name, expr, f] of variants) {
-      try {
-        for (const k of Object.keys(force)) delete force[k];
-        Object.assign(force, f);
-        mat.fragmentShader = expr ? base.replace(END, `gl_FragColor = vec4( ${expr}, 1.0 );`) : base;
-        mat.needsUpdate = true;
-        const label = 'diag-' + heading + '-' + name;
-        await shot(label, `${expr || 'the shader as it is'}${Object.keys(f).length ? ' with ' + JSON.stringify(f) : ''}, from ${above} R above, heading ${heading}`, 4000);
-        out.diag.push({ label, above, uniforms: uniformsNow() });
-      } catch (err) { out.problems.push('diag ' + name + ': ' + (err && err.stack || err)); }
-    }
+  for (const [name, expr, f] of variants) {
+    try {
+      for (const k of Object.keys(force)) delete force[k];
+      Object.assign(force, f);
+      mat.fragmentShader = expr ? base.replace(END, `gl_FragColor = vec4( ${expr}, 1.0 );`) : base;
+      mat.needsUpdate = true;
+      const label = 'diag-' + heading + '-' + name;
+      await shot(label, `${expr || 'the shader as it is'}${Object.keys(f).length ? ' with ' + JSON.stringify(f) : ''}, from ${above} R above, heading ${heading}`, 4000);
+      (out.diag = out.diag || []).push({ label, above, uniforms: uniformsNow() });
+    } catch (err) { out.problems.push('diag ' + name + ': ' + (err && err.stack || err)); }
   }
   mat.fragmentShader = base; mat.needsUpdate = true;
   sunMesh.onBeforeRender = prev;
+};
+if (only.includes('diag')) {
+  for (const [heading, offset] of [headings[0], headings[1]]) await hunt(heading, await stand(offset, 0.02));
+}
+if (only.includes('orig')) {
+  // PR #1530's spots section as it was: the live clock, the pair of the day with the most area, aimed at
+  // through the Sun mesh's matrix, the rig asked for 0.08 of a radius over it (it stopped at 0.02).
+  try {
+    sr.clock.live();
+    await sleep(3000);
+    const U = sunMesh.material && sunMesh.material.uniforms;
+    const count = U && U.uSpotCount ? U.uSpotCount.value : 0;
+    const S = count ? U.uSpots.value.slice(0, count) : [];
+    const ang = (a, b) => Math.acos(Math.max(-1, Math.min(1, a.x * b.x + a.y * b.y + a.z * b.z)));
+    let pair = null;
+    for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) {
+      const d = ang(S[i], S[j]);
+      if (d < 6 * Math.max(S[i].w, S[j].w) && (!pair || S[i].w + S[j].w > pair.area)) pair = { i, j, d, area: S[i].w + S[j].w };
+    }
+    let best = 0;
+    for (let i = 1; i < count; i++) if (S[i].w > S[best].w) best = i;
+    const aim = pair ? unit({ x: S[pair.i].x + S[pair.j].x, y: S[pair.i].y + S[pair.j].y, z: S[pair.i].z + S[pair.j].z }) : (S[best] || toEarth);
+    sunMesh.updateMatrixWorld();
+    const m = sunMesh.matrixWorld.elements;
+    const wp = { x: m[0] * aim.x + m[4] * aim.y + m[8] * aim.z + m[12], y: m[1] * aim.x + m[5] * aim.y + m[9] * aim.z + m[13], z: m[2] * aim.x + m[6] * aim.y + m[10] * aim.z + m[14] };
+    const c = centre();
+    const outward = unit({ x: wp.x - c.x, y: wp.y - c.y, z: wp.z - c.z });
+    out.orig = { count, pair: pair ? { i: pair.i, j: pair.j, d: pair.d } : null, spots: S.map((v) => [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4), +v.w.toFixed(5)]) };
+    rig.flyTo({ targetScene: wp, offset: outward, distance: R * 1.08, ms: 0 });
+    await sleep(5000);
+    const cam = sr.camera.position;
+    const above = +(Math.hypot(cam.x - c.x, cam.y - c.y, cam.z - c.z) / R - 1).toFixed(3);
+    out.orig.above = above;
+    out.orig.camera = { pos: [cam.x, cam.y, cam.z], centre: [c.x, c.y, c.z], R, near: sr.camera.near, far: sr.camera.far, fov: sr.camera.fov };
+    await hunt('orig', above);
+  } catch (err) { out.problems.push('orig: ' + (err && err.stack || err)); }
 }
 out.state = sr.sunDetail ? sr.sunDetail.state() : null;
 if (out.state) out.state = { level: out.state.level, close: out.state.close, grain: out.state.grain, spots: out.state.spots, flares: out.state.flares && out.state.flares.length };
