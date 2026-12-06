@@ -1,0 +1,60 @@
+# One-off (forge #306 batch: #826 #827 #830 #853 #854 #855): render the six changed trip clips and listen to them on a
+# runner, in the overnight window, because neither the voice nor the recogniser runs on the maintainer's laptop by day.
+# .revoice-mode says "dry" (install, check the model files, print the script: no speech) or "render".
+# Throwaway branch; deleted after the run.
+name: revoice-306
+on:
+  push:
+    branches: [look/revoice-306]
+permissions:
+  contents: read
+jobs:
+  revoice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      STOPS: "strangest-things/roadster to-the-edge/pleiades tonight-from-your-street/out the-sun-today/scale life-of-a-star/supergiant comets-and-meteors/dust"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: ffmpeg, the voice and the recogniser
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+          ffmpeg -hide_banner -encoders | grep -E " libopus | aac "
+          pip install -q "kokoro-onnx==0.6.1" "misaki[en]==0.9.4" "onnxruntime==1.23.2" "numpy==2.5.4" "soundfile==0.14.0" \
+            "num2words==0.5.14" "spacy==3.8.16" pyyaml "faster-whisper==1.1.1"
+          python -m spacy download en_core_web_sm
+      - name: the two model files, checked against the registry
+        run: |
+          mkdir -p /tmp/models
+          python3 - <<'PY'
+          import yaml, hashlib, urllib.request, pathlib
+          eng = yaml.safe_load(open("registry/narration.yaml"))["engine"]
+          for k, v in eng.items():
+              if isinstance(v, dict) and v.get("url"):
+                  p = pathlib.Path("/tmp/models") / v["file"]
+                  urllib.request.urlretrieve(v["url"], p)
+                  h = hashlib.sha256(p.read_bytes()).hexdigest()
+                  print(v["file"], h, "OK" if h == v["sha256"] else "MISMATCH")
+                  assert h == v["sha256"], v["file"]
+          PY
+      - name: render and listen (or the dry run)
+        run: |
+          mkdir -p /tmp/out /tmp/stt
+          mode=$(cat .revoice-mode)
+          echo "mode: $mode"
+          for s in $STOPS; do python3 scripts/narrate.py --script --only "$s" | tee -a /tmp/out/script.txt; done
+          if [ "$mode" = render ]; then
+            for s in $STOPS; do python3 scripts/narrate.py --models /tmp/models --ffmpeg ffmpeg --only "$s" --force; done
+            for s in $STOPS; do
+              python3 scripts/listen_check.py --models /tmp/stt --only "$s" --write --report /tmp/out/report-${s//\//-}.md --json /tmp/out/${s//\//-}.json || echo "listen_check exit $? for $s"
+            done
+            for s in $STOPS; do mkdir -p /tmp/out/audio/$(dirname $s); cp site/audio/narration/$s.* /tmp/out/audio/$(dirname $s)/; done
+          fi
+          cp registry/narration.yaml /tmp/out/narration.yaml
+          git diff registry/narration.yaml > /tmp/out/narration.diff || true
+          python3 scripts/narrate.py --check > /tmp/out/check.txt 2>&1 || true
+          cat /tmp/out/check.txt; cat /tmp/out/narration.diff
+      - uses: actions/upload-artifact@v4
+        with: { name: revoice-306, path: /tmp/out }
