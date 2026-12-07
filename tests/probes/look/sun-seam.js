@@ -26,7 +26,15 @@ const n = north('sun');
 // THE PLACE: the seam was photographed twice on 3 Dec 2026 over one place of the Sun's own sphere, its spots of
 // the day near (-0.53, -0.07, -0.85) in the mesh's axes (runs 47006264779 and 47008389575). Three headings over it,
 // the camera 0.03 rad off its normal toward 0, 120 and 240 degrees round it; a fourth from the Earth's side.
-const PLACE = unit({ x: -0.53, y: -0.07, z: -0.85 });
+// Since 8 Dec: over the largest spot of the day when there is one (the seam was the foot of the prominence its region
+// stands, drawn as a wall round a camera that low), the place of 3 Dec when there is none.
+const PLACE = (() => {
+  const U = sunMesh.material && sunMesh.material.uniforms;
+  const k = U && U.uSpotCount ? U.uSpotCount.value : 0;
+  let best = -1;
+  for (let i = 0; i < k; i++) if (best < 0 || U.uSpots.value[i].w > U.uSpots.value[best].w) best = i;
+  return best >= 0 ? unit(U.uSpots.value[best]) : unit({ x: -0.53, y: -0.07, z: -0.85 });
+})();
 const toWorld = (v) => { sunMesh.updateMatrixWorld(); const m = sunMesh.matrixWorld.elements; return unit({ x: m[0] * v.x + m[4] * v.y + m[8] * v.z, y: m[1] * v.x + m[5] * v.y + m[9] * v.z, z: m[2] * v.x + m[6] * v.y + m[10] * v.z }); };
 const placeW = toWorld(PLACE);
 const t1 = unit(cross(n, placeW)); const t2 = unit(cross(placeW, t1));
@@ -45,15 +53,22 @@ const uniformsNow = () => {
   return { material: sunMesh.material.name, uGrain: v('uGrain'), uLevel: v('uLevel'), uClose: v('uClose'), uImageOn: v('uImageOn'), uSpotCount: U.uSpotCount ? U.uSpotCount.value : null, uFlareCount: U.uFlareCount ? U.uFlareCount.value : null };
 };
 
-if (!only.length || only.includes('look') || only.includes('dec3')) {
+if (!only.length || only.includes('look') || only.includes('dec3') || only.includes('noprom')) {
   out.look = [];
   try {
     for (const k of [0.02, 0.08]) {
       for (const [name, offset] of headings) {
         const above = await stand(offset, k);
         const label = 'from-' + String(k).replace('.', '_') + '-' + name;
-        await shot(label, `the photosphere from ${above} of a Sun radius above it (asked ${k}), heading ${name}; uniforms ${JSON.stringify(uniformsNow())}`, 2000);
-        out.look.push({ label, above, uniforms: uniformsNow() });
+        const proms = () => (sr.sunDetail ? sr.sunDetail.state().prominences.map((x) => ({ region: x.region, height: +x.height.toFixed(3), fade: +x.fade.toFixed(2), offsetDeg: +x.offsetDeg.toFixed(1) })) : null);
+        await shot(label, `the photosphere from ${above} of a Sun radius above it (asked ${k}), heading ${name}; prominences ${JSON.stringify(proms())}`, 2000);
+        out.look.push({ label, above, uniforms: uniformsNow(), prominences: proms() });
+        if (only.includes('noprom')) {
+          const sheets = sunMesh.children.filter((o) => o.name === 'sun-prominence');
+          for (const o of sheets) o.material.visible = false;
+          await shot(label + '-no-prominences', 'the same, the prominences\' sheets not drawn', 2000);
+          for (const o of sheets) o.material.visible = true;
+        }
       }
     }
   } catch (err) { out.problems.push('look: ' + (err && err.stack || err)); }
