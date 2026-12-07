@@ -249,7 +249,13 @@ export function mountStageKey(ctx, opts = {}) {
   root.addEventListener('pointerleave', release);
   root.addEventListener('focusin', hold);
   root.addEventListener('focusout', release);
-  root.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') hide(); });
+  // Escape only, on the key itself (heard only while focus is on its close), and never taken from a field (test_search.mjs).
+  root.addEventListener('keydown', (ev) => {
+    const t = ev.target;
+    const tag = t && t.tagName ? String(t.tagName).toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    if (ev.key === 'Escape') hide();
+  });
   // A trip, a clear screen or the share sheet coming up takes it away; a rung not keyed yet is keyed once they go.
   const onClass = () => {
     if (!root.hidden) { if (blocked()) hide(); return; }
