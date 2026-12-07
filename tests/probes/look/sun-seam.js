@@ -9,7 +9,8 @@ look.probe = 'sun-seam';
 const out = { problems: [] };
 const only = (new URLSearchParams(location.search).get('lookSubject') || '').split('_').filter(Boolean);
 // Held: a few hours before this probe was written, inside the saved lists' freshness.
-const AT = Date.UTC(2026, 11, 6, 4, 0, 0);
+// subject=dec3: the clock at the moment of the first seam picture instead.
+const AT = only.includes('dec3') ? Date.UTC(2026, 11, 3, 0, 58, 0) : Date.UTC(2026, 11, 6, 4, 0, 0);
 sr.clock.goTo(AT);
 sr.clock.setPaused(true);
 await stage('sun', 8000);
@@ -22,10 +23,15 @@ const centre = () => { sunMesh.updateMatrixWorld(); const m = sunMesh.matrixWorl
 const e = sr.worlds.drawnPositionOf('earth'); const s = sr.worlds.drawnPositionOf('sun');
 const toEarth = unit({ x: e.x - s.x, y: e.y - s.y, z: e.z - s.z });
 const n = north('sun');
-const w = unit(cross(n, toEarth));
-const around = (deg) => { const a = deg * Math.PI / 180; return unit(mix(toEarth, Math.cos(a), w, Math.sin(a))); };
-// Three headings: the Earth's side, and 120 and 240 degrees round the Sun's axis, each tipped 20 degrees north.
-const headings = [['earth', around(0)], ['h120', around(120)], ['h240', around(240)]].map(([k, v]) => [k, unit(mix(v, Math.cos(0.35), n, Math.sin(0.35)))]);
+// THE PLACE: the seam was photographed twice on 3 Dec 2026 over one place of the Sun's own sphere, its spots of
+// the day near (-0.53, -0.07, -0.85) in the mesh's axes (runs 47006264779 and 47008389575). Three headings over it,
+// the camera 0.03 rad off its normal toward 0, 120 and 240 degrees round it; a fourth from the Earth's side.
+const PLACE = unit({ x: -0.53, y: -0.07, z: -0.85 });
+const toWorld = (v) => { sunMesh.updateMatrixWorld(); const m = sunMesh.matrixWorld.elements; return unit({ x: m[0] * v.x + m[4] * v.y + m[8] * v.z, y: m[1] * v.x + m[5] * v.y + m[9] * v.z, z: m[2] * v.x + m[6] * v.y + m[10] * v.z }); };
+const placeW = toWorld(PLACE);
+const t1 = unit(cross(n, placeW)); const t2 = unit(cross(placeW, t1));
+const tip = (deg) => { const a = deg * Math.PI / 180; return unit(mix(placeW, 1, mix(t1, Math.cos(a), t2, Math.sin(a)), 0.03)); };
+const headings = [['place-0', tip(0)], ['place-120', tip(120)], ['place-240', tip(240)], ['earth', unit(mix(toEarth, Math.cos(0.35), n, Math.sin(0.35)))]];
 const stand = async (offset, k) => {
   rig.flyTo({ offset, distance: R * (1 + k), ms: 0 });
   await sleep(4000);
@@ -39,7 +45,7 @@ const uniformsNow = () => {
   return { material: sunMesh.material.name, uGrain: v('uGrain'), uLevel: v('uLevel'), uClose: v('uClose'), uImageOn: v('uImageOn'), uSpotCount: U.uSpotCount ? U.uSpotCount.value : null, uFlareCount: U.uFlareCount ? U.uFlareCount.value : null };
 };
 
-if (!only.length || only.includes('look')) {
+if (!only.length || only.includes('look') || only.includes('dec3')) {
   out.look = [];
   try {
     for (const k of [0.02, 0.08]) {
@@ -92,7 +98,7 @@ const hunt = async (heading, above) => {
   sunMesh.onBeforeRender = prev;
 };
 if (only.includes('diag')) {
-  for (const [heading, offset] of [headings[0], headings[1]]) await hunt(heading, await stand(offset, 0.02));
+  for (const [heading, offset] of [headings[0], headings[3]]) await hunt(heading, await stand(offset, 0.02));
 }
 if (only.includes('orig')) {
   // PR #1530's spots section as it was: the live clock, the pair of the day with the most area, aimed at
