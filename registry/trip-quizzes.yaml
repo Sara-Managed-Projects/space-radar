@@ -31,7 +31,7 @@ trips:
   the-sun-today:
     - {stop: eight-minutes, right: 1, quote: "Sunlight takes eight minutes and twenty seconds to get there", answer_has: "eight minutes and twenty seconds"}
     - {stop: spots, right: 1, quote: "Their number rises and falls about every eleven years", answer_has: "eleven years"}
-    - {stop: scale, right: 2, quote: "More than a million Earths would fit inside it", answer_has: "More than a million"}
+    - {stop: scale, right: 2, quote: "More than a million Earths would fit inside the Sun", answer_has: "More than a million"}
   life-of-a-star:
     - {stop: sun, right: 1, quote: "Deep inside, it turns hydrogen into helium, and that is what makes it shine", answer_has: "hydrogen into helium"}
     - {stop: letting-go, right: 1, quote: "The small, very hot star at its centre is all that is left: a white dwarf", answer_has: "white dwarf"}
