@@ -1710,6 +1710,8 @@ jobs:
         run: node tests/test_ask.mjs
       - name: "a search miss never says nothing while the answer may be in a layer not loaded yet: the network to light or the rest to load (live 2026-12-02, STARLINK-31529)"
         run: node tests/test_search_wait.mjs
+      - name: "a rung of the ladder says what its marks' colours mean the first time it opens: the colours its scene draws, eleven languages, the shared controls, no fade under reduced motion (forge internal #285)"
+        run: node tests/test_stage_key.mjs
       # b200-f2-worlds: end
       # b200-m2-buses: begin
       - name: "registry/geo-buses.yaml and registry/cubesats.yaml and the browser's mirrors of their drawn families agree (forge #117, #118)"

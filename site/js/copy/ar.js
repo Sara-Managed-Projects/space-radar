@@ -8300,3 +8300,19 @@ COPY.ops.events.compare = {
 };
 COPY.eventCompareCard = {"open": "قارن بين تاريخين", "openTitle": "هذا المكان في صور ناسا اليومية في يومين"};
 // research train (ops), Compare dates: end
+
+// The rung's key of its marks (copy/en.stagekey.js, forge internal #285), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.stageKey = {
+  "title": "ماذا تعني العلامات",
+  "close": "إغلاق المفتاح",
+  "note": "كل طبقة ولونها في «ما يُعرض».",
+  "marks": {
+    "planets": "نجم له كواكب",
+    "extremes": "ثقب أسود أو نجم ميت أو قزم بني",
+    "named": "سديم أو عنقود أو مجرة: الشكل يدل عليه",
+    "clusters": "عنقود نجمي: رمادي مزرق، وعن قرب حلقة من النقاط",
+    "galaxies": "مجرة لها بطاقتها",
+    "typed": "مجرة ملونة حسب نوعها: دافئ، أبيض، أزرق",
+    "inferred": "مجرة بُعدها مستنتج لا مقيس"
+  }
+};

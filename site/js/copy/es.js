@@ -8171,3 +8171,19 @@ COPY.ops.events.compare = {
 };
 COPY.eventCompareCard = {"open": "Comparar fechas", "openTitle": "Este lugar en las fotos diarias de la NASA en dos días"};
 // research train (ops), Compare dates: end
+
+// The rung's key of its marks (copy/en.stagekey.js, forge internal #285), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.stageKey = {
+  "title": "Qué significan las marcas",
+  "close": "Cerrar la leyenda",
+  "note": "Cada capa y su color están en Qué mostrar.",
+  "marks": {
+    "planets": "Una estrella con planetas",
+    "extremes": "Agujero negro, estrella muerta o enana marrón",
+    "named": "Nebulosa, cúmulo o galaxia: la forma dice cuál",
+    "clusters": "Cúmulo estelar: gris azulado, un anillo de puntos de cerca",
+    "galaxies": "Galaxia con ficha propia",
+    "typed": "Galaxia, coloreada por tipo: cálida, blanca, azul",
+    "inferred": "Galaxia de distancia deducida, no medida"
+  }
+};

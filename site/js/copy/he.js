@@ -8307,3 +8307,19 @@ COPY.ops.events.compare = {
 };
 COPY.eventCompareCard = {"open": "השוואת תאריכים", "openTitle": "המקום הזה בתצלומים היומיים של נאס״א בשני ימים"};
 // research train (ops), Compare dates: end
+
+// The rung's key of its marks (copy/en.stagekey.js, forge internal #285), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.stageKey = {
+  "title": "מה הסימנים אומרים",
+  "close": "סגירת המקרא",
+  "note": "כל שכבה וצבעה נמצאים ב„מה להציג”.",
+  "marks": {
+    "planets": "כוכב עם כוכבי לכת",
+    "extremes": "חור שחור, כוכב מת או ננס חום",
+    "named": "ערפילית, צביר או גלקסיה: הצורה מגלה",
+    "clusters": "צביר כוכבים: אפור-כחול, מקרוב טבעת של נקודות",
+    "galaxies": "גלקסיה עם כרטיס משלה",
+    "typed": "גלקסיה, צבועה לפי סוג: חם, לבן, כחול",
+    "inferred": "גלקסיה שמרחקה הוסק ולא נמדד"
+  }
+};

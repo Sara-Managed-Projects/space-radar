@@ -8300,3 +8300,19 @@ COPY.ops.events.compare = {
 };
 COPY.eventCompareCard = {"open": "比较日期", "openTitle": "NASA 每日照片中这个地方的两天"};
 // research train (ops), Compare dates: end
+
+// The rung's key of its marks (copy/en.stagekey.js, forge internal #285), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.stageKey = {
+  "title": "标记的含义",
+  "close": "关闭图例",
+  "note": "每个图层和它的颜色都在“显示什么”里。",
+  "marks": {
+    "planets": "有行星的恒星",
+    "extremes": "黑洞、死亡的恒星或褐矮星",
+    "named": "星云、星团或星系：看形状就知道",
+    "clusters": "星团：灰蓝色，近看是一圈点",
+    "galaxies": "有自己卡片的星系",
+    "typed": "星系，按类型着色：暖色、白色、蓝色",
+    "inferred": "距离是推断而非测量的星系"
+  }
+};

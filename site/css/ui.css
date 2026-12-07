@@ -49,6 +49,15 @@
   --sr-dso: #d8b4ff;
   --sr-exotic: #ff8fa3;
   --sr-storm: #9db4ff; /* 2026-09-28, scene/glyphatlas.js CLASS_COLOURS.storm says why */
+  /* The deep-sky marks drawn by shaders, for the rung's key (ui/stagekey.js, forge internal #285); each is its scene module's
+     own constant, held equal by tests/test_stage_key.mjs: an open cluster's ring of dots (scene/deep/catalogue.js
+     CLASS_COLOURS[2]), a local-volume galaxy by type, warm, white and blue (localvolume.js / catalogue.js GALAXY_COLOURS),
+     and the grey-blue of one whose distance is inferred (INFERRED_COLOUR). */
+  --sr-deep-cluster: #bfdbff;
+  --sr-deep-warm: #ffdbb3;
+  --sr-deep-white: #f2f2ff;
+  --sr-deep-blue: #b8d6ff;
+  --sr-deep-inferred: #99a8cc;
   --sr-unknown: #9aa4b2;
 
   /* Surfaces derived from the palette, never invented hues */

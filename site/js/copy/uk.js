@@ -8309,3 +8309,19 @@ COPY.ops.events.compare = {
 };
 COPY.eventCompareCard = {"open": "Порівняти дати", "openTitle": "Це місце на щоденних знімках NASA у два дні"};
 // research train (ops), Compare dates: end
+
+// The rung's key of its marks (copy/en.stagekey.js, forge internal #285), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.stageKey = {
+  "title": "Що означають позначки",
+  "close": "Закрити легенду",
+  "note": "Усі шари та їхні кольори — у розділі «Що показати».",
+  "marks": {
+    "planets": "Зоря з планетами",
+    "extremes": "Чорна діра, мертва зоря або коричневий карлик",
+    "named": "Туманність, скупчення чи галактика: видно з форми",
+    "clusters": "Зоряне скупчення: сіро-синє, зблизька кільце з точок",
+    "galaxies": "Галактика з власною карткою",
+    "typed": "Галактика, колір за типом: теплий, білий, синій",
+    "inferred": "Галактика з виведеною, не виміряною відстанню"
+  }
+};

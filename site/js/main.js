@@ -1300,6 +1300,13 @@ export async function boot({ setStatus } = {}) {
   };
   window.addEventListener('sr:stage', wantScaleBadge);
   wantScaleBadge();
+  // What the marks' colours mean on a rung, once per rung a visit (forge internal #285, ui/stagekey.js). Fetched the first time a rung is entered.
+  let stageKey = null;
+  const wantStageKey = () => {
+    if (stageKey || embed || ambient || !isLadderStage(stage.worldId)) return;
+    stageKey = import('./ui/stagekey.js').then((m) => { ctx.stageKey = m.mountStageKey(ctx); }).catch((e) => { stageKey = null; console.warn('the stage key did not load', e); });
+  };
+  window.addEventListener('sr:stage', wantStageKey);
   // b200-f2-worlds: begin (forge #144, #145, #148) -- the cutaways (ui/cutaway.js), the Size and Distance
   // sliders (ui/orrery.js) and the heliosphere (scene/heliosphere.js). Each is fetched when first wanted:
   // the Planets tab or a `size=`/`dist=` link, a card's Look inside or a `cut=` link, and the Sun's stage

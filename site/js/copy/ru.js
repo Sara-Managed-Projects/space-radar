@@ -8315,3 +8315,19 @@ COPY.ops.events.compare = {
 };
 COPY.eventCompareCard = {"open": "Сравнить даты", "openTitle": "Это место на ежедневных снимках NASA в два дня"};
 // research train (ops), Compare dates: end
+
+// The rung's key of its marks (copy/en.stagekey.js, forge internal #285), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.stageKey = {
+  "title": "Что значат метки",
+  "close": "Закрыть легенду",
+  "note": "Все слои и их цвета — в разделе «Что показать».",
+  "marks": {
+    "planets": "Звезда с планетами",
+    "extremes": "Чёрная дыра, мёртвая звезда или коричневый карлик",
+    "named": "Туманность, скопление или галактика: видно по форме",
+    "clusters": "Звёздное скопление: серо-синее, вблизи кольцо из точек",
+    "galaxies": "Галактика со своей карточкой",
+    "typed": "Галактика, цвет по типу: тёплый, белый, синий",
+    "inferred": "Галактика с выведенным, не измеренным расстоянием"
+  }
+};

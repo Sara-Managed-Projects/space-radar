@@ -8399,3 +8399,19 @@ COPY.ops.events.compare = {
 };
 COPY.eventCompareCard = {"open": "Comparer deux dates", "openTitle": "Ce lieu sur les photos quotidiennes de la NASA, à deux jours d’écart"};
 // research train (ops), Compare dates: end
+
+// The rung's key of its marks (copy/en.stagekey.js, forge internal #285), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.stageKey = {
+  "title": "Ce que veulent dire les marques",
+  "close": "Fermer la légende",
+  "note": "Chaque couche et sa couleur sont dans Quoi afficher.",
+  "marks": {
+    "planets": "Une étoile avec des planètes",
+    "extremes": "Trou noir, étoile morte ou naine brune",
+    "named": "Nébuleuse, amas ou galaxie : la forme dit laquelle",
+    "clusters": "Amas d’étoiles : gris-bleu, un anneau de points de près",
+    "galaxies": "Galaxie avec sa propre fiche",
+    "typed": "Galaxie, colorée selon son type : chaude, blanche, bleue",
+    "inferred": "Galaxie à distance déduite, non mesurée"
+  }
+};

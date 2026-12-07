@@ -8297,3 +8297,19 @@ COPY.ops.events.compare = {
 };
 COPY.eventCompareCard = {"open": "तारीख़ें मिलाएँ", "openTitle": "NASA की रोज़ की तस्वीरों में यह जगह, दो दिनों में"};
 // research train (ops), Compare dates: end
+
+// The rung's key of its marks (copy/en.stagekey.js, forge internal #285), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.stageKey = {
+  "title": "निशानों का मतलब",
+  "close": "कुंजी बंद करें",
+  "note": "हर परत और उसका रंग ‘क्या दिखाएँ’ में है।",
+  "marks": {
+    "planets": "ग्रहों वाला तारा",
+    "extremes": "ब्लैक होल, मृत तारा या भूरा बौना",
+    "named": "नीहारिका, तारागुच्छ या आकाशगंगा: आकार बताता है",
+    "clusters": "तारागुच्छ: धूसर-नीला, पास से बिंदुओं का घेरा",
+    "galaxies": "अपने कार्ड वाली आकाशगंगा",
+    "typed": "आकाशगंगा, प्रकार के रंग में: गर्म, सफ़ेद, नीला",
+    "inferred": "आकाशगंगा जिसकी दूरी अनुमानित है, मापी नहीं गई"
+  }
+};

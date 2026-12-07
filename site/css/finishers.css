@@ -524,3 +524,67 @@ html.sr-ambient .sr-scalerail,
 html.sr-sharing .sr-scalerail {
   display: none;
 }
+
+/* THE RUNG'S KEY (ui/stagekey.js, forge internal #285): what the marks' colours mean, once per rung a visit, then it
+   goes. Bottom right of the scene on a desktop, over the time bar's line and clear of the rail, where nothing else
+   stands (the breadcrumb, the feeds note and the lit network's chip are at the top, the toast, the deep-time line and
+   the depth note at the bottom centre). Under the controls and the popovers: it is a note, not a panel. */
+.sr-stagekey {
+  position: fixed;
+  right: calc(var(--sr-inset) + 48px + var(--sp-4));
+  bottom: calc(var(--sp-5) + var(--sr-time-h) + var(--sp-3) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--sr-z-status);
+  width: max-content;
+  max-width: min(340px, calc(100vw - var(--sr-scene-left, 0px) - 48px - 2 * var(--sr-inset) - 2 * var(--sp-4)));
+  opacity: 1;
+  transition: opacity var(--sr-slow) var(--sr-ease);
+}
+.sr-stagekey[data-leaving] { opacity: 0; pointer-events: none; }
+.sr-stagekey .ui-pop__head { min-height: 40px; padding: var(--sp-1) var(--sp-1) 0 var(--sp-3); }
+.sr-stagekey .ui-pop__body { gap: var(--sp-2); padding: 0 var(--sp-3) var(--sp-3); }
+.sr-stagekey__list { display: grid; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
+.sr-stagekey__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font: 400 var(--sr-fs-sm)/20px var(--sr-font);
+  color: var(--sr-text);
+}
+.sr-stagekey__mark {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  background: var(--sr-text-dim);
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+.sr-stagekey__mark--exoplanet { background: var(--sr-exoplanet); }
+.sr-stagekey__mark--exotic { background: var(--sr-exotic); }
+.sr-stagekey__mark--dso { background: var(--sr-dso); }
+.sr-stagekey__mark--cluster { background: var(--sr-deep-cluster); }
+.sr-stagekey__mark--inferred { background: var(--sr-deep-inferred); }
+.sr-stagekey__mark--typed { background: linear-gradient(90deg, var(--sr-deep-warm), var(--sr-deep-white), var(--sr-deep-blue)); }
+
+/* On a phone (under 900 px) over the time bar, one toast's height above where a toast stands ("Moved to ...", which
+   comes with the same arrival), and without the pointer to What to show, so it keeps to the band of sky. With a card up
+   the band above the sheet is the selection's, and at full height the sheet is the page: the key waits for either to
+   close (ui/stagekey.js counts it as not shown yet), as the feeds note does. */
+html.sr-phone .sr-stagekey {
+  right: auto;
+  left: var(--sp-4);
+  bottom: calc(var(--sr-sheet-h, 0px) + var(--sp-3) + var(--sr-time-h) + var(--sp-3) + 44px + var(--sp-2));
+  max-width: calc(100vw - 2 * var(--sp-4));
+}
+html.sr-phone .sr-stagekey .ui-pop__note { display: none; }
+html.sr-phone.sr-card-open .sr-stagekey,
+html.sr-phone[data-sheet='full'] .sr-stagekey,
+html.sr-clean .sr-stagekey,
+html.sr-trip-mode .sr-stagekey,
+html.sr-ambient .sr-stagekey,
+html.sr-sharing .sr-stagekey {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-stagekey { transition: none; }
+}
