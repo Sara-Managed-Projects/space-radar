@@ -74,6 +74,42 @@ if (!only.length || only.includes('look') || only.includes('dec3') || only.inclu
   } catch (err) { out.problems.push('look: ' + (err && err.stack || err)); }
 }
 
+// THE WALL (internal #760): the seam was the foot of a prominence's sheet stood at a region right under a camera at
+// 0.02 of a radius (from there every place in view is "near the limb"), an additive red wall round the camera.
+// So: find a region's place from where its sheet stands on the limb (1.3 radii out, 40 degrees off it, four ways),
+// then stand 0.02 over it, half a degree off, three ways round, and 0.08 over it the same three ways.
+const sheetDirs = () => sunMesh.children.filter((o) => o.name === 'sun-prominence' && o.visible).map((o) => unit({ x: o.matrix.elements[12], y: o.matrix.elements[13], z: o.matrix.elements[14] }));
+const around = (centreW, deg, turnDeg) => {
+  const a1 = unit(cross(n, centreW)); const a2 = unit(cross(centreW, a1));
+  const t = turnDeg * Math.PI / 180; const k = Math.tan(deg * Math.PI / 180);
+  return unit(mix(centreW, 1, mix(a1, Math.cos(t), a2, Math.sin(t)), k));
+};
+if (only.includes('wall')) {
+  out.wall = { found: [] };
+  try {
+    for (const turn of [0, 90, 180, 270]) {
+      rig.flyTo({ offset: around(placeW, 40, turn), distance: R * 1.3, ms: 0 });
+      await sleep(3000);
+      for (const d of sheetDirs()) out.wall.found.push(d);
+    }
+    let pick = null; let bestDot = -2;
+    for (const d of out.wall.found) { const w = toWorld(d); const dd = w.x * placeW.x + w.y * placeW.y + w.z * placeW.z; if (dd > bestDot) { bestDot = dd; pick = d; } }
+    if (!pick) { out.fail = 'no prominence stood anywhere round the place: nothing to stand over'; }
+    else {
+      out.wall.pick = pick; out.wall.fromPlaceDeg = +(Math.acos(Math.min(1, bestDot)) * 180 / Math.PI).toFixed(2);
+      const pw = toWorld(pick);
+      out.wall.shots = [];
+      for (const k of [0.02, 0.08]) for (const turn of [0, 120, 240]) {
+        const above = await stand(around(pw, 0.5, turn), k);
+        const proms = sr.sunDetail ? sr.sunDetail.state().prominences.map((x) => ({ region: x.region, height: +x.height.toFixed(3), fade: +x.fade.toFixed(2), offsetDeg: +x.offsetDeg.toFixed(1) })) : null;
+        const label = 'wall-' + String(k).replace('.', '_') + '-' + turn;
+        await shot(label, `${above} of a radius over a region's prominence, half a degree off it toward ${turn} degrees; prominences ${JSON.stringify(proms)}`, 2000);
+        out.wall.shots.push({ label, above, prominences: proms });
+      }
+    }
+  } catch (err) { out.problems.push('wall: ' + (err && err.stack || err)); }
+}
+
 // THE HUNT: the shader cut down term by term at one place, each a picture (subject=diag, or orig: the place
 // PR #1530's probe photographed, the clock live as it was).
 const variants = [
