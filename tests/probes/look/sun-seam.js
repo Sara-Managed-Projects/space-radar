@@ -4,13 +4,14 @@
 // held at one instant, so the same probe on two refs draws the same granules and the pictures compare.
 //
 //   gh workflow run look.yml --ref <this branch> -f probe=sun-seam -f ref=<branch or main>
-//   -f subject=diag    the same place drawn with the photosphere's shader cut down term by term (the hunt)
+//   -f subject=wall_look  over a region's prominence (the seam's cause: its sheet stood round the camera), then the look
+//   -f subject=noprom     the look, each picture again with the prominences' sheets not drawn
+//   -f subject=diag       the same place drawn with the photosphere's shader cut down term by term (the hunt)
 look.probe = 'sun-seam';
 const out = { problems: [] };
 const only = (new URLSearchParams(location.search).get('lookSubject') || '').split('_').filter(Boolean);
 // Held: a few hours before this probe was written, inside the saved lists' freshness.
-// subject=dec3: the clock at the moment of the first seam picture instead.
-const AT = only.includes('dec3') ? Date.UTC(2026, 11, 3, 0, 58, 0) : Date.UTC(2026, 11, 6, 4, 0, 0);
+const AT = Date.UTC(2026, 11, 6, 4, 0, 0);
 sr.clock.goTo(AT);
 sr.clock.setPaused(true);
 await stage('sun', 8000);
@@ -53,7 +54,7 @@ const uniformsNow = () => {
   return { material: sunMesh.material.name, uGrain: v('uGrain'), uLevel: v('uLevel'), uClose: v('uClose'), uImageOn: v('uImageOn'), uSpotCount: U.uSpotCount ? U.uSpotCount.value : null, uFlareCount: U.uFlareCount ? U.uFlareCount.value : null };
 };
 
-if (!only.length || only.includes('look') || only.includes('dec3') || only.includes('noprom')) {
+if (!only.length || only.includes('look') || only.includes('noprom')) {
   out.look = [];
   try {
     for (const k of [0.02, 0.08]) {
@@ -110,8 +111,8 @@ if (only.includes('wall')) {
   } catch (err) { out.problems.push('wall: ' + (err && err.stack || err)); }
 }
 
-// THE HUNT: the shader cut down term by term at one place, each a picture (subject=diag, or orig: the place
-// PR #1530's probe photographed, the clock live as it was).
+// THE HUNT: the shader cut down term by term at one place, each a picture (subject=diag). It found nothing in the
+// photosphere's shader: the seam was a prominence's sheet (THE WALL above).
 const variants = [
   ['as-drawn', null, {}],
   ['mu', 'vec3( mu )', {}],
@@ -151,72 +152,6 @@ const hunt = async (heading, above) => {
 };
 if (only.includes('diag')) {
   for (const [heading, offset] of [headings[0], headings[3]]) await hunt(heading, await stand(offset, 0.02));
-}
-// subject=vertex: over a corner of the mesh's quads (SphereGeometry(1, 64, 48): column 40, row 25) and over the
-// middle of a quad's diagonal, where the facets' edges are in the view, if the seam is one of them.
-if (only.includes('vertex')) {
-  const vert = (i, j) => { const ph = i / 64 * 2 * Math.PI; const th = j / 48 * Math.PI; return { x: -Math.cos(ph) * Math.sin(th), y: Math.cos(th), z: Math.sin(ph) * Math.sin(th) }; };
-  const corner = toWorld(vert(40, 25));
-  const diag = toWorld(unit(mix(vert(40, 25), 1, vert(41, 26), 1)));
-  for (const [heading, offset] of [['corner', corner], ['diagonal', diag]]) await hunt(heading, await stand(offset, 0.02));
-}
-// subject=replay: the 3 Dec diagnosis's own path, the clock live: from 1.5 radii, then asked 0.35 and 0.06 of a radius
-// from the centre (inside the Sun: the rig puts the camera at 1.02), over the largest spot of the day.
-if (only.includes('replay')) {
-  try {
-    sr.clock.live();
-    await sleep(3000);
-    const U = sunMesh.material && sunMesh.material.uniforms;
-    const count = U && U.uSpotCount ? U.uSpotCount.value : 0;
-    const S = count ? U.uSpots.value.slice(0, count) : [];
-    let best = 0;
-    for (let i = 1; i < count; i++) if (S[i].w > S[best].w) best = i;
-    const aim = toWorld(S[best] || PLACE);
-    out.replay = [];
-    for (const k of [1.5, 0.35, 0.06]) {
-      rig.flyTo({ offset: aim, distance: R * k, ms: 0 });
-      await sleep(5000);
-      const cam = sr.camera.position; const c = centre();
-      const above = +(Math.hypot(cam.x - c.x, cam.y - c.y, cam.z - c.z) / R - 1).toFixed(3);
-      const label = 'replay-' + String(k).replace('.', '_');
-      await shot(label, `asked ${k} R from the centre over the largest spot; ${above} R above; image ${JSON.stringify(sr.sunDetail && sr.sunDetail.state().image)}`, 2000);
-      out.replay.push({ label, above, rigDistance: rig.state.distance, uniforms: uniformsNow(), image: sr.sunDetail ? sr.sunDetail.state().image : null });
-    }
-    await hunt('replay', 0.02);
-  } catch (err) { out.problems.push('replay: ' + (err && err.stack || err)); }
-}
-if (only.includes('orig')) {
-  // PR #1530's spots section as it was: the live clock, the pair of the day with the most area, aimed at
-  // through the Sun mesh's matrix, the rig asked for 0.08 of a radius over it (it stopped at 0.02).
-  try {
-    sr.clock.live();
-    await sleep(3000);
-    const U = sunMesh.material && sunMesh.material.uniforms;
-    const count = U && U.uSpotCount ? U.uSpotCount.value : 0;
-    const S = count ? U.uSpots.value.slice(0, count) : [];
-    const ang = (a, b) => Math.acos(Math.max(-1, Math.min(1, a.x * b.x + a.y * b.y + a.z * b.z)));
-    let pair = null;
-    for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) {
-      const d = ang(S[i], S[j]);
-      if (d < 6 * Math.max(S[i].w, S[j].w) && (!pair || S[i].w + S[j].w > pair.area)) pair = { i, j, d, area: S[i].w + S[j].w };
-    }
-    let best = 0;
-    for (let i = 1; i < count; i++) if (S[i].w > S[best].w) best = i;
-    const aim = pair ? unit({ x: S[pair.i].x + S[pair.j].x, y: S[pair.i].y + S[pair.j].y, z: S[pair.i].z + S[pair.j].z }) : (S[best] || toEarth);
-    sunMesh.updateMatrixWorld();
-    const m = sunMesh.matrixWorld.elements;
-    const wp = { x: m[0] * aim.x + m[4] * aim.y + m[8] * aim.z + m[12], y: m[1] * aim.x + m[5] * aim.y + m[9] * aim.z + m[13], z: m[2] * aim.x + m[6] * aim.y + m[10] * aim.z + m[14] };
-    const c = centre();
-    const outward = unit({ x: wp.x - c.x, y: wp.y - c.y, z: wp.z - c.z });
-    out.orig = { count, pair: pair ? { i: pair.i, j: pair.j, d: pair.d } : null, spots: S.map((v) => [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4), +v.w.toFixed(5)]) };
-    rig.flyTo({ targetScene: wp, offset: outward, distance: R * 1.08, ms: 0 });
-    await sleep(5000);
-    const cam = sr.camera.position;
-    const above = +(Math.hypot(cam.x - c.x, cam.y - c.y, cam.z - c.z) / R - 1).toFixed(3);
-    out.orig.above = above;
-    out.orig.camera = { pos: [cam.x, cam.y, cam.z], centre: [c.x, c.y, c.z], R, near: sr.camera.near, far: sr.camera.far, fov: sr.camera.fov };
-    await hunt('orig', above);
-  } catch (err) { out.problems.push('orig: ' + (err && err.stack || err)); }
 }
 out.state = sr.sunDetail ? sr.sunDetail.state() : null;
 if (out.state) out.state = { level: out.state.level, close: out.state.close, grain: out.state.grain, spots: out.state.spots, flares: out.state.flares && out.state.flares.length };
