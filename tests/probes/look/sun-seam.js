@@ -74,6 +74,7 @@ const variants = [
   ['no-grain', null, { uGrain: 0 }],
   ['no-spots-flares', null, { uSpotCount: 0, uFlareCount: 0 }],
   ['no-spots', null, { uSpotCount: 0 }],
+  ['p-grid-coarse', 'fract( p * 40.0 )', {}],
 ];
 const hunt = async (heading, above) => {
   const mat = sunMesh.material;
@@ -99,6 +100,14 @@ const hunt = async (heading, above) => {
 };
 if (only.includes('diag')) {
   for (const [heading, offset] of [headings[0], headings[3]]) await hunt(heading, await stand(offset, 0.02));
+}
+// subject=vertex: over a corner of the mesh's quads (SphereGeometry(1, 64, 48): column 40, row 25) and over the
+// middle of a quad's diagonal, where the facets' edges are in the view, if the seam is one of them.
+if (only.includes('vertex')) {
+  const vert = (i, j) => { const ph = i / 64 * 2 * Math.PI; const th = j / 48 * Math.PI; return { x: -Math.cos(ph) * Math.sin(th), y: Math.cos(th), z: Math.sin(ph) * Math.sin(th) }; };
+  const corner = toWorld(vert(40, 25));
+  const diag = toWorld(unit(mix(vert(40, 25), 1, vert(41, 26), 1)));
+  for (const [heading, offset] of [['corner', corner], ['diagonal', diag]]) await hunt(heading, await stand(offset, 0.02));
 }
 if (only.includes('orig')) {
   // PR #1530's spots section as it was: the live clock, the pair of the day with the most area, aimed at
