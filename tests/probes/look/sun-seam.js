@@ -109,6 +109,31 @@ if (only.includes('vertex')) {
   const diag = toWorld(unit(mix(vert(40, 25), 1, vert(41, 26), 1)));
   for (const [heading, offset] of [['corner', corner], ['diagonal', diag]]) await hunt(heading, await stand(offset, 0.02));
 }
+// subject=replay: the 3 Dec diagnosis's own path, the clock live: from 1.5 radii, then asked 0.35 and 0.06 of a radius
+// from the centre (inside the Sun: the rig puts the camera at 1.02), over the largest spot of the day.
+if (only.includes('replay')) {
+  try {
+    sr.clock.live();
+    await sleep(3000);
+    const U = sunMesh.material && sunMesh.material.uniforms;
+    const count = U && U.uSpotCount ? U.uSpotCount.value : 0;
+    const S = count ? U.uSpots.value.slice(0, count) : [];
+    let best = 0;
+    for (let i = 1; i < count; i++) if (S[i].w > S[best].w) best = i;
+    const aim = toWorld(S[best] || PLACE);
+    out.replay = [];
+    for (const k of [1.5, 0.35, 0.06]) {
+      rig.flyTo({ offset: aim, distance: R * k, ms: 0 });
+      await sleep(5000);
+      const cam = sr.camera.position; const c = centre();
+      const above = +(Math.hypot(cam.x - c.x, cam.y - c.y, cam.z - c.z) / R - 1).toFixed(3);
+      const label = 'replay-' + String(k).replace('.', '_');
+      await shot(label, `asked ${k} R from the centre over the largest spot; ${above} R above; image ${JSON.stringify(sr.sunDetail && sr.sunDetail.state().image)}`, 2000);
+      out.replay.push({ label, above, rigDistance: rig.state.distance, uniforms: uniformsNow(), image: sr.sunDetail ? sr.sunDetail.state().image : null });
+    }
+    await hunt('replay', 0.02);
+  } catch (err) { out.problems.push('replay: ' + (err && err.stack || err)); }
+}
 if (only.includes('orig')) {
   // PR #1530's spots section as it was: the live clock, the pair of the day with the most area, aimed at
   // through the Sun mesh's matrix, the rig asked for 0.08 of a radius over it (it stopped at 0.02).
