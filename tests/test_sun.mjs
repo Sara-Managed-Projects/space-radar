@@ -442,6 +442,27 @@ const CMES = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/harvest/donki_cm
   check(near(A.limbOffsetDeg([1, 0, 0], [0, 0, 1], 1e9), 0, 1e-6) && near(A.limbOffsetDeg([0, 0, 1], [0, 0, 1], 1e9), 90, 1e-6) && near(A.limbOffsetDeg([0, 0, 1], [0, 0, 1], 2), 60, 1e-9), 'the limb is at acos(1 / distance) from the camera\'s direction');
   check(A.limbOffsetDeg([Math.cos(100 * deg), 0, Math.sin(100 * deg)].reverse(), [0, 0, 1], 1e9) < 0, 'and a place past it is behind');
   check(A.prominenceFade(0) === 1 && A.prominenceFade(A.PROM_FULL_DEG) === 1 && A.prominenceFade(-A.PROM_FULL_DEG) === 1 && A.prominenceFade(A.PROM_LIMB_DEG) === 0 && A.prominenceFade(-16) === 0 && A.prominenceFade(40) === 0 && A.prominenceFade(12.5) > 0 && A.prominenceFade(12.5) < 1, `whole within ${A.PROM_FULL_DEG} degrees of the limb, nothing at ${A.PROM_LIMB_DEG} and beyond, on either side`);
+  // INTERNAL #760: from the rig's closest (1.02 radii) the limb is 11 degrees from the camera's direction, so a
+  // region right under the camera was "inside the limb by 11 degrees" and stood a prominence: an additive red
+  // wall round the camera whose foot cut the photosphere in a hard straight line, one side twice as bright.
+  // A prominence is drawn only where the camera also sees the place from low over its own horizon.
+  check(near(A.sightElevationDeg([0, 0, 1], [0, 0, 1], 1.02), 90, 1e-9) && near(A.sightElevationDeg([1, 0, 0], [0, 0, 1], 1e9), 0, 1e-6) && A.sightElevationDeg([0, 0, -1], [0, 0, 1], 3) < 0, 'the elevation is 90 straight overhead, 0 on the limb from far away, below zero behind it');
+  check(A.prominenceFade(A.limbOffsetDeg([0, 0, 1], [0, 0, 1], 1.02)) > 0.5, 'the limb rule alone stands one right under a camera at 1.02 radii (the bug)');
+  for (const k of [1.02, 1.03, 1.05, 1.08]) for (const off of [0, 1, 2, 3]) {
+    const dir = [Math.sin(off * deg), 0, Math.cos(off * deg)];
+    check(A.prominenceSeen(dir, [0, 0, 1], k) === 0, `from ${k} radii no prominence stands ${off} degrees from under the camera (elevation ${A.sightElevationDeg(dir, [0, 0, 1], k).toFixed(1)} degrees)`);
+  }
+  // One far off toward the camera's horizon, seen from low over its own, still stands.
+  check(A.prominenceSeen([Math.sin(9 * deg), 0, Math.cos(9 * deg)], [0, 0, 1], 1.02) === 1, 'from 1.02 radii one 9 degrees away, low over its horizon, is drawn whole');
+  for (const D of [3, 10, 1e6]) for (const offDeg of [-12, -5, 0, 5, 9, 12, 14]) {
+    const limb = Math.acos(1 / D);
+    const a = limb - offDeg * deg;
+    const dir = [Math.sin(a), 0, Math.cos(a)];
+    const was = A.prominenceFade(A.limbOffsetDeg(dir, [0, 0, 1], D));
+    check(Math.abs(A.prominenceSeen(dir, [0, 0, 1], D) - was) < (D >= 10 ? 0.05 : 0.35) && (was === 0) === (A.prominenceSeen(dir, [0, 0, 1], D) === 0), `from ${D} radii a place ${offDeg} degrees from the limb is drawn as before (${was.toFixed(2)} -> ${A.prominenceSeen(dir, [0, 0, 1], D).toFixed(2)})`);
+  }
+  const sunSrc = readFileSync(join(ROOT, 'site/js/scene/sun.js'), 'utf8');
+  check(sunSrc.includes('const fade = prominenceSeen(_s, _cam, camRadii) * closeness;') && !sunSrc.includes('prominenceFade(offsetDeg)'), 'scene/sun.js weighs each prominence by prominenceSeen, not by the limb offset alone');
   check(A.PROM_LIMB_DEG === 15 && A.PROM_MIN_RADII === 0.02 && A.PROM_MAX_RADII === 0.15 && A.PROM_ERUPTIVE_RADII === 0.4 && A.PROM_CAP.join() === '2,8,8', 'the stated range and caps');
   let kinds = new Set();
   for (let region = 4000; region < 4300; region++) for (const areaMsh of [0, 10, 120, 600, 3000]) for (const hot of [0, 0.3, 1]) {

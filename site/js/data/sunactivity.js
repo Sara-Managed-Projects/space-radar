@@ -232,6 +232,31 @@ export function limbOffsetDeg(dir, camDir, camRadii) {
   return (limb - fromCam) / RAD;
 }
 
+/**
+ * How high the camera stands over a place's own horizon, degrees: 0 when the line to it grazes the
+ * surface there (a place on the limb), 90 straight overhead, negative when the place is behind the limb.
+ * From far away it is the place's limbOffsetDeg within a degree or so. From very close it is not: at
+ * 0.02 of a radius up the limb is 11 degrees from the camera's direction, so a place right under the
+ * camera is "11 degrees inside the limb" while it is seen straight down (internal #760: a prominence was
+ * stood there, a wall round the camera whose foot cut the photosphere in a hard line).
+ * `dir` and `camDir` are unit vectors in the Sun's axes, `camRadii` the camera's distance in Sun radii.
+ */
+export function sightElevationDeg(dir, camDir, camRadii) {
+  const k = Math.max(1, camRadii);
+  const v = [camDir[0] * k - dir[0], camDir[1] * k - dir[1], camDir[2] * k - dir[2]];
+  const len = Math.hypot(v[0], v[1], v[2]);
+  if (!(len > 0)) return 90;
+  return Math.asin(clamp((v[0] * dir[0] + v[1] * dir[1] + v[2] * dir[2]) / len, -1, 1)) / RAD;
+}
+
+/**
+ * How much of a region's prominence is drawn, 0..1: near the limb the camera sees (limbOffsetDeg), and
+ * seen from low over its own horizon (sightElevationDeg), the two by prominenceFade, the smaller kept.
+ */
+export function prominenceSeen(dir, camDir, camRadii) {
+  return Math.min(prominenceFade(limbOffsetDeg(dir, camDir, camRadii)), prominenceFade(sightElevationDeg(dir, camDir, camRadii)));
+}
+
 /** 1 within PROM_FULL_DEG of the limb, 0 at PROM_LIMB_DEG and beyond, smooth between. */
 export function prominenceFade(offsetDeg) {
   const x = clamp((PROM_LIMB_DEG - Math.abs(offsetDeg)) / (PROM_LIMB_DEG - PROM_FULL_DEG), 0, 1);
