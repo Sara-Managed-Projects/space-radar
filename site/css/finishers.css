@@ -535,7 +535,7 @@ html.sr-sharing .sr-scalerail {
   bottom: calc(var(--sp-5) + var(--sr-time-h) + var(--sp-3) + env(safe-area-inset-bottom, 0px));
   z-index: var(--sr-z-status);
   width: max-content;
-  max-width: min(340px, calc(100vw - var(--sr-scene-left, 0px) - 48px - 2 * var(--sr-inset) - 2 * var(--sp-4)));
+  max-width: min(400px, calc(100vw - var(--sr-scene-left, 0px) - 48px - 2 * var(--sr-inset) - 2 * var(--sp-4)));
   opacity: 1;
   transition: opacity var(--sr-slow) var(--sr-ease);
 }
