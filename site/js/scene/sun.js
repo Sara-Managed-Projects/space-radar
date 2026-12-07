@@ -72,7 +72,9 @@
 //   streamers lean by a quarter of a degree. Chosen to be slow and small; nothing here is a flame.
 //
 //   PROMINENCES -- measured places, illustrative shapes. At each of NOAA's numbered regions that is
-//   within 15 degrees of the limb the camera sees (data/sunactivity.js limbOffsetDeg), one small
+//   within 15 degrees of the limb the camera sees (data/sunactivity.js limbOffsetDeg), and seen from
+//   within 15 degrees of its own horizon (sightElevationDeg: from very close every place is near the
+//   limb, and a sheet stood under the camera was a wall whose foot cut the disc, internal #760), one small
 //   upright sheet anchored at the region and turned about its own vertical toward the camera: three
 //   nested loops or a ragged hedgerow, hydrogen-alpha red going white where it is densest, 0.02 to
 //   0.15 radii tall by the region's area. The Sun's own sphere hides what is behind the limb. A
@@ -134,7 +136,7 @@ import * as THREE from '../../vendor/three.module.min.js';
 import { MAX_SPOTS, spotDirection, spotRadiusRad, splitRegion, regionsFresh, CARRINGTON_SYNODIC_DAYS } from '../data/sunregions.js';
 import { imageFade } from '../data/sunactivity.js';
 import { drawnUnder, stillUnder } from './exposure.js';
-import { MAX_FLARES, MAX_CMES, PROM_CAP, FLARE_ERUPTIVE_FLUX, CME_REACH_RADII, flaresAt, cmesAt, limbOffsetDeg, prominenceFade, prominenceShape } from '../data/sunactivity.js';
+import { MAX_FLARES, MAX_CMES, PROM_CAP, FLARE_ERUPTIVE_FLUX, CME_REACH_RADII, flaresAt, cmesAt, limbOffsetDeg, prominenceSeen, prominenceShape } from '../data/sunactivity.js';
 
 /**
  * What each part that is generated here does under the Measured look (scene/exposure.js MEASURED_RULES;
@@ -1292,7 +1294,9 @@ export function createSunDetail(opts = {}) {
           if (promNow.length >= promCap) break;
           if (!spotDirection(region, _e, tMs, _s)) continue;
           const offsetDeg = limbOffsetDeg(_s, _cam, camRadii);
-          const fade = prominenceFade(offsetDeg) * closeness;
+          // Near the limb AND seen from low over its own horizon (internal #760): from very close every
+          // place in view is near the limb, and one seen from overhead stood a wall round the camera.
+          const fade = prominenceSeen(_s, _cam, camRadii) * closeness;
           if (!(fade > 0)) continue;
           let hot = 0;
           for (const now of flaresNow) if (now.flare.region === region.region && now.flare.flux >= FLARE_ERUPTIVE_FLUX) hot = Math.max(hot, Math.min(1, now.brightness));
