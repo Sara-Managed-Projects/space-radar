@@ -63,7 +63,7 @@ export const TOURS_INDEX = [
 "next": "moon-landings",
 "min_stops": 3,
 "count": 6,
-"estimate_ms": 94707
+"estimate_ms": 93708
 },
 {
 "id": "to-the-edge",
@@ -165,7 +165,7 @@ export const TOURS_INDEX = [
 "requires_observer": true,
 "min_stops": 3,
 "count": 7,
-"estimate_ms": 143514,
+"estimate_ms": 143847,
 "event": "station-pass"
 },
 {
@@ -188,7 +188,7 @@ export const TOURS_INDEX = [
 "next": "planets-tonight",
 "min_stops": 3,
 "count": 7,
-"estimate_ms": 150691
+"estimate_ms": 151024
 },
 {
 "id": "planets-tonight",
@@ -219,7 +219,7 @@ export const TOURS_INDEX = [
 "next": "black-holes",
 "min_stops": 3,
 "count": 9,
-"estimate_ms": 222685
+"estimate_ms": 224350
 },
 {
 "id": "black-holes",
