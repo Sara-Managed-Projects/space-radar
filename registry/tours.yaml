@@ -480,11 +480,12 @@ tours:
         # read 2026-10-09, https://science.nasa.gov/image-article/apod-2018-february-10-roadster-starman-planet-earth:
         # "Falcon Heavy rocket on February 6" ... "Internationally designated 2018-017A" (NASA APOD, 10 Feb 2018); Wikipedia: "A copy of Douglas Adams' novel The Hitchhiker's Guide to the Galaxy is in the glove box."
         # (card figure = page figure: 2018 (only number) = launch 6 Feb 2018, designation 2018-017A (NASA APOD page, read today))
+        # The towel is aboard but no source says where (forge #826), so the card names only what is in the glove box.
         card:
           title: "A car, going round the Sun"
           body: >-
-            In the glovebox, a towel and a copy of The Hitchhiker's Guide to the Galaxy; on a
-            circuit board, the words Made on Earth by humans. Nobody has actually looked at it since
+            In the glovebox, a copy of The Hitchhiker's Guide to the Galaxy; on a circuit
+            board, the words Made on Earth by humans. Nobody has actually looked at it since
             2018.
 
       - id: pull-back
@@ -561,11 +562,14 @@ tours:
         target: {record: dso-m45}
         needs_layer: deep-sky
         distance_km: 946073047258080
+        # read 2026-12-06 (forge #827): about 440 light-years, as registry/ladder.yaml's rung and site/js/data/hero-m45.js
+        # (distance_ly 440): Hunt & Reffert 2023 (arXiv:2303.13424), Gaia DR3; VLBI 136.2 pc (Melis et al. 2014), 444 ly. The light
+        # left about 1586, in Shakespeare's lifetime (1564-1616).
         card:
           title: "The Pleiades"
           body: >-
             Over a thousand young stars, a hundred million years old, about four hundred and
-            twenty-five light-years away. Their light left when Shakespeare was alive.
+            forty light-years away. Their light left when Shakespeare was alive.
 
       - id: centre
         target: {record: exotic-sgr-a-star}
@@ -813,6 +817,8 @@ tours:
         distance_km: 56764382835484800000
         climb: true
         drift: none
+        # read 2026-12-06, https://en.wikipedia.org/wiki/Local_Group: "a current total of 134 members is known within 1
+        # megaparsec from the center, most of which are dwarf galaxies" (the card's "more than a hundred", "most of them small"; forge #828).
         chapter: "The galaxies"
         card:
           title: "The Local Group"
@@ -2518,6 +2524,8 @@ tours:
       - id: out
         target: {observer: true}
         # As the first stop, and for the same reason: the end card stays on this view.
+        # Half an hour for the eyes (forge #830): "After about 30 minutes in the dark, your eyes will adapt"
+        # (https://science.nasa.gov/solar-system/meteors-meteorites/geminids/), as the dark-sky and comets trips say.
         distance_km: 6000
         time: now
         drift_deg: 15
@@ -2527,7 +2535,7 @@ tours:
           body: >-
             That is tonight, from where you are. The sky you saw is already turning: come back in
             an hour and every star has moved a hand's width to the west. None of it needs a
-            telescope. It needs ten minutes for your eyes to get used to the dark.
+            telescope. It needs half an hour for your eyes to get used to the dark.
 
   # ---------------------------------------------------------------------------------------------
   # WHY THE MOON CHANGES SHAPE (internal #363). The month is January 2027's, new Moon to new Moon
@@ -2769,11 +2777,12 @@ tours:
         # last sentence is that picture.
         true_size: true
         chapter: "How big, how long"
+        # "it" was Jupiter to the ear (forge #853): the Sun holds about 1.3 million Earths, Jupiter about 1 300.
         card:
           title: "A million Earths"
           body: >-
             Jupiter, the largest planet, is a tenth as wide as the Sun. More than a million Earths
-            would fit inside it. No screen can show them side by side: with the Sun at this size,
+            would fit inside the Sun. No screen can show them side by side: with the Sun at this size,
             the Earth would be a speck.
 
       - id: home
@@ -3373,13 +3382,15 @@ tours:
         drift_deg: 3
         drift_rate_deg_s: 0.25
         chapter: "Growing old"
+        # read 2026-12-06 (forge #854): Joyce et al. 2020 (ApJ 902, 63; arXiv:2006.09837): radius 764 (+116/-62) solar radii,
+        # about 3.5 au, past Mars (1.5) and short of Jupiter (5.2); present mass 16.5-19 Suns (the card's "about eighteen").
         card:
           title: "A heavy star, near its end"
           body: >-
-            Betelgeuse, the red shoulder of Orion, has about fifteen times the Sun's
+            Betelgeuse, the red shoulder of Orion, has about eighteen times the Sun's
             mass. Heavy stars burn fast: it is only about ten million years old and
-            already near its end. Put it where the Sun is and it would reach past
-            Jupiter. One day it will explode.
+            already near its end. Put it where the Sun is and it would swallow
+            Mars and reach into the asteroid belt. One day it will explode.
 
       - id: letting-go
         target: {record: dso-helix-nebula}
@@ -4240,12 +4251,14 @@ tours:
         distance_km: 400000000
         drift_deg: 0
         chapter: "Meteor showers"
+        # Speed (forge #855): NASA's "tens of thousands of miles per hour" is 20-71 km/s for the showers (IMO working
+        # list: Draconids about 20, Geminids 35, Perseids 59, Leonids 71), so the card says tens of kilometres every second.
         card:
           title: "Where shooting stars come from"
           body: >-
             A comet leaves a trail of dusty debris along its path. Where the Earth
-            passes through one, the dust hits our air at tens of thousands of kilometres
-            an hour and burns up. Most of the pieces are between a grain of sand and a
+            passes through one, the dust hits our air at tens of kilometres
+            every second and burns up. Most of the pieces are between a grain of sand and a
             pea. That is a meteor shower, and it comes back every year.
 
       - id: phaethon

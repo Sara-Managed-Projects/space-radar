@@ -355,7 +355,7 @@ export const TOURS = [
 },
 "card": {
 "title": "A car, going round the Sun",
-"body": "In the glovebox, a towel and a copy of The Hitchhiker's Guide to the Galaxy; on a circuit board, the words Made on Earth by humans. Nobody has actually looked at it since 2018."
+"body": "In the glovebox, a copy of The Hitchhiker's Guide to the Galaxy; on a circuit board, the words Made on Earth by humans. Nobody has actually looked at it since 2018."
 },
 "frame_radii": 5.0,
 "drift_deg": 34,
@@ -364,7 +364,7 @@ export const TOURS = [
 "key_light_deg": 125,
 "ease": "auto",
 "on_unresolved": "drop",
-"dwell_ms": 13822
+"dwell_ms": 12823
 },
 {
 "id": "pull-back",
@@ -386,7 +386,7 @@ export const TOURS = [
 "dwell_ms": 10159
 }
 ],
-"estimate_ms": 94707
+"estimate_ms": 93708
 },
 {
 "id": "to-the-edge",
@@ -475,7 +475,7 @@ export const TOURS = [
 "distance_km": 946073047258080,
 "card": {
 "title": "The Pleiades",
-"body": "Over a thousand young stars, a hundred million years old, about four hundred and twenty-five light-years away. Their light left when Shakespeare was alive."
+"body": "Over a thousand young stars, a hundred million years old, about four hundred and forty light-years away. Their light left when Shakespeare was alive."
 },
 "frame_radii": 5.0,
 "drift_deg": 34,
@@ -2623,7 +2623,7 @@ export const TOURS = [
 "chapter": "Something that moves",
 "card": {
 "title": "Now go and look",
-"body": "That is tonight, from where you are. The sky you saw is already turning: come back in an hour and every star has moved a hand's width to the west. None of it needs a telescope. It needs ten minutes for your eyes to get used to the dark."
+"body": "That is tonight, from where you are. The sky you saw is already turning: come back in an hour and every star has moved a hand's width to the west. None of it needs a telescope. It needs half an hour for your eyes to get used to the dark."
 },
 "frame_radii": 5.0,
 "drift_rate_deg_s": 6,
@@ -2631,10 +2631,10 @@ export const TOURS = [
 "key_light_deg": 125,
 "ease": "auto",
 "on_unresolved": "drop",
-"dwell_ms": 18817
+"dwell_ms": 19150
 }
 ],
-"estimate_ms": 143514
+"estimate_ms": 143847
 },
 {
 "id": "moon-phases",
@@ -2974,7 +2974,7 @@ export const TOURS = [
 "true_size": true,
 "card": {
 "title": "A million Earths",
-"body": "Jupiter, the largest planet, is a tenth as wide as the Sun. More than a million Earths would fit inside it. No screen can show them side by side: with the Sun at this size, the Earth would be a speck."
+"body": "Jupiter, the largest planet, is a tenth as wide as the Sun. More than a million Earths would fit inside the Sun. No screen can show them side by side: with the Sun at this size, the Earth would be a speck."
 },
 "drift_deg": 34,
 "drift_rate_deg_s": 6,
@@ -2982,7 +2982,7 @@ export const TOURS = [
 "key_light_deg": 125,
 "ease": "auto",
 "on_unresolved": "drop",
-"dwell_ms": 16153
+"dwell_ms": 16486
 },
 {
 "id": "home",
@@ -3006,7 +3006,7 @@ export const TOURS = [
 "dwell_ms": 18151
 }
 ],
-"estimate_ms": 150691
+"estimate_ms": 151024
 },
 {
 "id": "planets-tonight",
@@ -3600,14 +3600,14 @@ export const TOURS = [
 "zoom": 0.9,
 "card": {
 "title": "A heavy star, near its end",
-"body": "Betelgeuse, the red shoulder of Orion, has about fifteen times the Sun's mass. Heavy stars burn fast: it is only about ten million years old and already near its end. Put it where the Sun is and it would reach past Jupiter. One day it will explode."
+"body": "Betelgeuse, the red shoulder of Orion, has about eighteen times the Sun's mass. Heavy stars burn fast: it is only about ten million years old and already near its end. Put it where the Sun is and it would swallow Mars and reach into the asteroid belt. One day it will explode."
 },
 "frame_radii": 5.0,
 "drift": "toward-light",
 "key_light_deg": 125,
 "ease": "auto",
 "on_unresolved": "drop",
-"dwell_ms": 18151
+"dwell_ms": 19816
 },
 {
 "id": "letting-go",
@@ -3701,7 +3701,7 @@ export const TOURS = [
 "dwell_ms": 20000
 }
 ],
-"estimate_ms": 222685
+"estimate_ms": 224350
 },
 {
 "id": "black-holes",
@@ -4799,7 +4799,7 @@ export const TOURS = [
 "chapter": "Meteor showers",
 "card": {
 "title": "Where shooting stars come from",
-"body": "A comet leaves a trail of dusty debris along its path. Where the Earth passes through one, the dust hits our air at tens of thousands of kilometres an hour and burns up. Most of the pieces are between a grain of sand and a pea. That is a meteor shower, and it comes back every year."
+"body": "A comet leaves a trail of dusty debris along its path. Where the Earth passes through one, the dust hits our air at tens of kilometres every second and burns up. Most of the pieces are between a grain of sand and a pea. That is a meteor shower, and it comes back every year."
 },
 "frame_radii": 5.0,
 "drift_rate_deg_s": 6,
