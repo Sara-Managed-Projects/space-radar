@@ -8396,3 +8396,19 @@ COPY.ops.events.compare = {
 };
 COPY.eventCompareCard = {"open": "Daten vergleichen", "openTitle": "Dieser Ort auf den täglichen Fotos der NASA an zwei Tagen"};
 // research train (ops), Compare dates: end
+
+// The rung's key of its marks (copy/en.stagekey.js, forge internal #285), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.stageKey = {
+  "title": "Was die Zeichen bedeuten",
+  "close": "Legende schließen",
+  "note": "Jede Ebene und ihre Farbe findest du unter Was zeigen.",
+  "marks": {
+    "planets": "Ein Stern mit Planeten",
+    "extremes": "Schwarzes Loch, toter Stern oder Brauner Zwerg",
+    "named": "Nebel, Haufen oder Galaxie: die Form sagt, was",
+    "clusters": "Sternhaufen: graublau, aus der Nähe ein Ring aus Punkten",
+    "galaxies": "Galaxie mit eigenem Steckbrief",
+    "typed": "Galaxie, nach Typ gefärbt: warm, weiß, blau",
+    "inferred": "Galaxie mit erschlossener, nicht gemessener Entfernung"
+  }
+};
