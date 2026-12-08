@@ -332,6 +332,11 @@ with a source is one of the most valuable things you can send.
    merged unseen, and the first look found a torn Pluto and a Sun made of polygons.
 6. One topic per pull request. Small ones are merged fastest. The title becomes the changelog line:
    say what changed for a visitor ("Hubble is found when you type hubble"), not what you did.
+7. **A change to a search page's words gets its translations from a maintainer.** The pages at
+   www.spaceradar.ai/o/... and their other languages are built in the maintainers' repo from this
+   one's registry. If your pull request changes what a page says (a registry row's `why:`, a fact, a
+   trip line), write "page text" in the description: a maintainer brings the translations in the
+   same release. Until then the other languages leave that page out, and each deploy says which.
 
 Releases are cut about once a month; see [docs/RELEASING.md](docs/RELEASING.md). Who decides what,
 and how a contributor becomes a reviewer, is in [GOVERNANCE.md](GOVERNANCE.md).
