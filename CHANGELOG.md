@@ -11,7 +11,7 @@ tagged, and their dates are the day the last change in each landed.
 
 ## [Unreleased]
 
-## [3.0.0] - 2026-12-08
+## [3.0.0] - 2026-12-09
 
 A major release by size: about 120 changes to the map since 2.0.1, plus the sites and services around it (accounts, the wiki, hello, the Christmas tree and the MCP server, built in the project's internal repository). Nothing breaks: shared links made by 2.0.1 (tours included), the saved-data format (`/data/v1/`, `schema: 1`) and every registry row still work. The sections below list the map's own changes; the highlights also name the new sites.
 
