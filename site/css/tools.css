@@ -6,6 +6,8 @@
 .tool__now{font:600 clamp(1.5rem,3vw,2.25rem)/1.2 var(--head);margin:24px 0 8px}
 .tool__t{width:100%}.tool__t tbody th{text-align:start;font-weight:600}.tool__t td{font-family:var(--mono);font-variant-numeric:tabular-nums;direction:ltr}
 [dir=rtl] .tool__t td{text-align:right}
+/* a cell of words (the question pages' "No rings", "Almost none"): the text face, in the page's own direction */
+.tool__t td.tool__w{font-family:var(--sans);font-variant-numeric:normal;direction:inherit;text-align:start}
 .tool__t tbody tr{--v:0%;background:linear-gradient(var(--tint-sky),var(--tint-sky)) left bottom/var(--v) 2px no-repeat}
 [dir=rtl] .tool__t tbody tr{background-position:right bottom}
 .tool .tool__t thead th{white-space:normal;vertical-align:bottom;min-width:0}.tool .tool__t tbody th{font:600 1rem/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--tx);background:none;vertical-align:middle}
