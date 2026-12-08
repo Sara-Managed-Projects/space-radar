@@ -83,7 +83,7 @@ KEYS.splice(KEYS.indexOf('cam'), 0, 'ops');
 KEYS.splice(KEYS.indexOf('cam'), 0, 'cat');
 export const VERSION = '1';
 /** The release this code is (0076 W4-c). A release bumps it with CHANGELOG.md; tests/test_access.mjs holds its shape. */
-export const BUILD = '2.0.1';
+export const BUILD = '3.0.0';
 /** The map's centre on a first visit, which an address with no keys at all means. */
 export const DEFAULT_STAGE = 'earth';
 

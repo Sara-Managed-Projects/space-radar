@@ -11,6 +11,31 @@ tagged, and their dates are the day the last change in each landed.
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-09
+
+A major release by size: about 120 changes to the map since 2.0.1, plus the sites and services around it (accounts, the wiki, hello, the Christmas tree and the MCP server, built in the project's internal repository). Nothing breaks: shared links made by 2.0.1 (tours included), the saved-data format (`/data/v1/`, `schema: 1`) and every registry row still work. The sections below list the map's own changes; the highlights also name the new sites.
+
+### Highlights
+
+- **One Space Radar account for every site, with Pro and Ultra.** Sign in with a code sent by email, keep favourites and a
+  passport of stamps, and unlock the paid tools: timelapse, 4K recording, posters, the tour builder, saved drifts, offline packs,
+  reminders and sky alerts. (internal 578, #580, #585, #611, #616, #624, #748; #1472, #1484, #1485)
+- **The Space Christmas Tree** at tree.spaceradar.ai: decorate a fir with planets, spacecraft and nebulae, add a greeting and
+  send it. The map links to it from 12 December to 7 January. (internal 845, #847, #850, #856; #1550)
+- **Live operations and new catalogues on the map.** The state of space in numbers, re-entries and close calls, who the Deep Space
+  Network is talking to, Earth events, every orbital launch since 1957, a sky calendar and eclipse checker, a near-Earth asteroid
+  table and an exoplanet explorer. (#1474, #1477, #1478, #1533)
+- **The cosmic web and more than twenty objects in 3D.** 479 408 DESI galaxies out to 12 billion light-years, and nebulae, supernova
+  remnants and galaxies rebuilt in three dimensions from their photographs and published models. (#1517, #1443, #1449, #1459,
+  #1487, #1491, #1493, #1501)
+- **A wiki in eleven languages** at wiki.spaceradar.ai, and a language menu in the map itself. (internal 749, #782 to #797; #1443)
+- **Space Radar for any AI.** A free, read-only MCP server and JSON API at mcp.spaceradar.ai, and an animated Ask guide on every
+  site. (internal 659, #660, #693; #1489)
+- **Your own tours.** Tours keep their camera right when shared, gain playback settings, and get a "Your tours" page and public tour
+  pages. (internal 756; #1524)
+- **Athena (IM-2) on the Moon,** lying on its side at Mons Mouton, with landers that cast shadows and are lit by our lamp.
+  (#1527, #1544, #1546, #1547)
+
 ### Added
 
 - **Antares measured; Alderamin and Caph drawn flattened; Gravity-2 drawn.** Antares's card and disc take a measured width,
@@ -389,6 +414,16 @@ tagged, and their dates are the day the last change in each landed.
   arms and a gentler dust, and is not blown out to white. TRAPPIST-1 e, and the other mild planets of red dwarfs, are drawn
   as mostly rock, since whether they have air or seas is not known. A warm-up that a quick stage change interrupted no longer
   throws a page error.
+
+### Not yet
+
+- Up close, the measured rapid rotators (Vega, Altair, Regulus, Alderamin, Caph) read as grey discs: they are drawn faithfully
+  from their papers' pole and equator temperatures, and a softer display is planned. (internal 821)
+- On a few fast machines the quality guard may still step down for the rest of a visit; 3.0.0 ignores the loading frames after a
+  jump or a tab return, and "Reload at full quality" is the way back. (#1545; internal 265)
+- Achernar keeps its 2003 size (12.0 solar radii) until the 2014 interferometry paper is read in full. (internal 276)
+- launches.spaceradar.ai is built but on hold until the launch data's rights are clear. (internal 680, #684)
+- Written answers for Pro and Ultra are built but switched off. (internal 775, #779)
 
 ## [2.0.1] - 2026-11-09
 
@@ -2778,7 +2813,8 @@ The first public map.
 - A registry of YAML files as the architecture, with generated mirrors and a validator in CI.
 - No server, no database, no build step.
 
-[Unreleased]: https://github.com/Sara-Managed-Projects/space-radar/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/Sara-Managed-Projects/space-radar/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/Sara-Managed-Projects/space-radar/compare/v2.0.1...v3.0.0
 [2.0.1]: https://github.com/Sara-Managed-Projects/space-radar/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/Sara-Managed-Projects/space-radar/compare/v1.9.0...v2.0.0
 [1.9.0]: https://github.com/Sara-Managed-Projects/space-radar/releases/tag/v1.9.0
