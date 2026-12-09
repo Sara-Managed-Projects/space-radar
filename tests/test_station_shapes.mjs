@@ -882,12 +882,27 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
   check(cometTailGain(1.0) < 1 && cometTailGain(1.0) > cometTailGain(1.4) && cometTailGain(1.4) > cometTailGain(3), 'it dims with distance from the Sun');
   check(Math.abs(cometTailGain(1.6) - 0.25) < 1e-9 && cometTailGain(3) === COMET_TAIL_FLOOR && cometTailGain(40) === COMET_TAIL_FLOOR && COMET_TAIL_FLOOR > 0, 'as the inverse square down to a floor, so a selected comet far out is still seen');
   {
+    // The coma, jets and both tails are light, built on demand by scene/cometlook.js (not ribbons any more): a comet model carries an
+    // empty `tails` group until that module lands, and the module fills it.
     const comet = modelFor('comet', 'tail-test');
     const t = comet && comet.userData && comet.userData.tails;
-    check(t && t.children.length === 2 && t.children.every((r) => r.material.vertexColors === true && r.userData.baseOpacity > 0 && r.geometry.getAttribute('color')), 'both ribbons have a soft edge (black at the sides, colour down the middle) and keep their base opacity');
+    check(t && t.isGroup, 'a comet model carries a `tails` group (filled on demand by scene/cometlook.js)');
+    const look = await import(join(ROOT, 'site/js/scene/cometlook.js'));
+    const g = new (t.constructor)();
+    look.fillTails(g, { seed: 3, quality: 1 });
+    const kinds = g.children.map((c) => c.name).sort().join(',');
+    check(kinds === 'coma,dust,ion,jets', 'the look is a coma, jets, a dust tail and an ion tail (' + kinds + ')');
+    check(g.children.every((c) => c.material && c.material.transparent === true && c.material.depthWrite === false && c.frustumCulled === false), 'every piece is additive light: transparent, no depth write, never culled by its empty bounds');
+    const lookSrc = readFileSync(join(ROOT, 'site/js/scene/cometlook.js'), 'utf8');
+    check(/exp\(-vS \* r \* r\) \* \(1\.0 - r \* r\)/.test(lookSrc) && /\(1\.0 - r\) \* \(1\.0 - r\)/.test(lookSrc), 'the points and the coma have a soft gaussian falloff that reaches nothing at the edge (no hard disc)');
+    const mats = g.children.map((c) => c.material);
+    g.userData.drive(1.5, 0.4, 1.2);
+    const gainA = g.children[0].material.uniforms.uGain.value;
+    g.userData.drive(1.5, 1, 0.5);
+    check(g.children.every((c, i) => c.material === mats[i]) && gainA === 0.4 && g.children[0].material.uniforms.uGain.value === 1, 'the per-frame drive sets the distance fade (gain) in the shared uniforms, with no new material');
   }
   const modelsSrc = readFileSync(join(ROOT, 'site/js/scene/models.js'), 'utf8');
-  check(/rib\.material\.opacity = rib\.userData\.baseOpacity \* gain/.test(modelsSrc), 'the per-frame update sets the shared materials\' opacity from the distance, with no new material');
+  check(/userData\.tails\.userData\.drive\(len, gain, au\)/.test(modelsSrc) && /const gain = cometTailGain\(au\)/.test(modelsSrc), 'the per-frame update hands the look the tail length and the brightness from the Sun distance');
   const heroesSrc = readFileSync(join(ROOT, 'site/js/scene/heroes.js'), 'utf8');
   check(/cometTailVisible\(au, obj\.userData\.selected !== undefined/.test(modelsSrc) && /userData\.sunAu = M\.sunAuOf\(c\.p\); obj\.userData\.selected = c\.record\.id === selectedId/.test(heroesSrc), 'the model update uses the rule, and the frame loop hands it the distance and the selection');
 }
