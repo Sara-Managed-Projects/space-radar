@@ -24,12 +24,14 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDraw
 renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.autoClear = false;
 const scene = new THREE.Scene();
 const sun = new THREE.DirectionalLight(0xffffff, 3); sun.position.set(-1, 0.25, 0.5); scene.add(sun, new THREE.AmbientLight(0x202830, 1));
-const VIEWS = [
+const ALL_VIEWS = [
   { eye: [0.5, 0.3, 17], target: [3.4, 0, 0] },       // side on
   { eye: [-7.0, 6.5, 11.0], target: [3.0, 0, 0] },       // three-quarters, from the sun side
   { eye: [16, 2.0, 4.0], target: [1.0, 0, 0] },        // from behind, down the tail
   { eye: [-0.55, 0.25, 0.9], target: [0, 0, 0] },        // close on the nucleus and its jets
 ];
+const PICK = (q.get('views') || '0,1,2,3').split(',').map(Number);   // `views=1` draws only the 3/4 column (the phone shot)
+const VIEWS = PICK.map((k) => ALL_VIEWS[k]);
 const objs = AU.map((au, i) => {
   const seed = SEEDS[i % SEEDS.length];
   const o = modelFor('comet', seed, { record: { id: seed } });

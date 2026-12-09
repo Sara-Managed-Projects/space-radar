@@ -143,7 +143,7 @@ void main() {
   vUv = position.xy;
   vec4 mv = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
   float scale = length(modelViewMatrix[0].xyz);
-  vNear = smoothstep(0.05, 0.9, -mv.z / max(scale, 1e-6));   // the camera inside the coma sees a thin haze, not a wall
+  vNear = smoothstep(0.15 * uRadius, 1.1 * uRadius, -mv.z / max(scale, 1e-6));   // the camera inside the coma sees a thin haze, not a wall
   mv.xy += position.xy * uRadius * scale;
   gl_Position = projectionMatrix * mv;
   #include <logdepthbuf_vertex>
