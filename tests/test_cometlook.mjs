@@ -18,4 +18,5 @@ for (const v of d) { ok(v[0] < 0, 'a jet leaves the sunlit side'); ok(Math.abs(M
 ok(JSON.stringify(d) === JSON.stringify(mod.jetDirections(7, 5)), 'repeatable from its seed');
 const models = readFileSync(new URL('../site/js/scene/models.js', import.meta.url), 'utf8');
 ok(!/^import .*cometlook/m.test(models) && /import\('\.\/cometlook\.js'\)/.test(models), 'models.js loads cometlook.js on demand only');
+ok(/1P\\\//.test(models) && /index: 2, axes: \[1, 7\.2 \/ 15\.3, 7\.2 \/ 15\.3\], km: 15\.3/.test(models), '1P/Halley takes the elongated nucleus at 15.3 x 7.2 x 7.2 km');
 console.log('cometlook ok');

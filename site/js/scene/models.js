@@ -2943,9 +2943,13 @@ function buildComet(variant, opts = {}) {
 
   // The coma, jets and both tails are light, in scene/cometlook.js, fetched the first time a comet is built (not in the boot graph);
   // until it lands the group is empty. Anti-sunward is +X of this group; the direction is real, the shape is drawn.
+  // 1P/Halley is the one comet whose nucleus size every visitor may know: the 'elongated' lump at the Giotto figure, 15.3 x 7.2 x 7.2 km
+  // (illustrative shape, the real one is forge #883). Every other comet keeps its seeded lump.
+  const shape = record && /^\s*1P\//.test(String(record.name || '')) ? { index: 2, axes: [1, 7.2 / 15.3, 7.2 / 15.3], km: 15.3 } : null;
+  if (shape) g.userData.realSizeM = shape.km * 1000;
   const tails = new THREE.Group();
   tails.name = 'tails';
-  import('./cometlook.js').then((m) => m.fillTails(tails, { seed, nucleus, quality: typeof innerWidth === 'number' && innerWidth < 700 ? 0.4 : 1 })).catch(() => {});
+  import('./cometlook.js').then((m) => m.fillTails(tails, { seed, nucleus, shape, quality: typeof innerWidth === 'number' && innerWidth < 700 ? 0.4 : 1 })).catch(() => {});
   g.add(tails);
   g.userData.tails = tails;
   return g;
