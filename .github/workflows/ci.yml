@@ -185,9 +185,6 @@ jobs:
         run: python3 scripts/refresh_rover_positions.py --check && python3 tests/test_refresh_rover_positions.py
       - name: The harvester's source mirror matches the registry
         run: python3 scripts/gen_sources_json.py --check
-      # 2026-11-11, models.spaceradar.ai: the catalog of the models this project made, and the one-model viewer's index.
-      - name: The models catalog builds and the viewer's index is current
-        run: python3 scripts/models_catalog.py --check && python3 tests/test_models_catalog.py
       # 2026-11-09: a narration run that speaks or listens by day held the heavy lock all night; the scripts refuse it.
       - name: The narration scripts refuse to speak or listen between 07:00 and 23:00 without --allow-day
         run: python3 tests/test_day_ban.py
@@ -256,10 +253,6 @@ jobs:
         run: python3 tests/test_check_truth.py
       - name: A picture's text chunk is written and read back (spec 0043 req 6)
         run: node tests/test_png_text.mjs
-      # 2026-11-24, forge #559: "View in your room" on the one-model viewer: the way in per device, real size from the
-      # file and the published size, the viewer's words in eleven languages, nothing third-party, stored or sent.
-      - name: The viewer's AR picks an honest way in and draws at real size
-        run: node tests/test_model_ar.mjs
       - name: The object pages' where-is-it-now line (internal #294)
         run: node tests/test_objectnow.mjs
       - name: "The KTX2 plan, its flags and GPU bytes, run against a fake encoder (internal #156)"

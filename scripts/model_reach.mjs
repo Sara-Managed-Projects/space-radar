@@ -3,7 +3,8 @@
 //
 //   node scripts/model_reach.mjs [--sat LAYER=FILE ...]          (JSON on stdout)
 //
-// scripts/models_catalog.py runs this to say, on each model's page on models.spaceradar.ai, what the file is used for.
+// The models catalog (the internal repo's pages/scripts/models_catalog.py, forge #345) runs this to say, on each model's
+// page on models.spaceradar.ai, what the file is used for.
 // It calls realModelFor() of site/js/scene/realmodels.js, the function the map calls (catalogue number, Horizons id,
 // site id, site class, name with its class, CubeSat and bus tables, the geostationary ring), over
 //   - the hand-kept records the app ships (deep space, landing sites and dishes, named asteroids and comets, far bodies),
