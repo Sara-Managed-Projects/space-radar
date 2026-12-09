@@ -3816,6 +3816,12 @@ def check_model_kind(m: dict, where: str) -> None:
             fail(where, f"carries {', '.join('`' + k + ':`' for k in carried)} and no `kind: derived-from-images`: "
                         "those fields describe a generated mesh, and a row without the kind says it is a published one")
         return
+    if kind == "illustrative":
+        # A stand-in SHAPE for a whole class (the comet nuclei: six invented lumps, no one comet's mesh): not made from any cited
+        # dimensions or pictures, so the sentences above do not apply; it must say it is built here and say what it is drawn from.
+        if m.get("origin") != "built" or not m.get("credit"):
+            fail(where, "`kind: illustrative` is a stand-in shape built here: it needs `origin: built` and a `credit:` saying what it follows")
+        return
     if kind not in MODEL_KINDS:
         fail(where, f"`kind: {kind}` is not a kind of real model ({', '.join(sorted(MODEL_KINDS))}; leave it out for a published mesh)")
         return
