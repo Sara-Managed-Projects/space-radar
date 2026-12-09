@@ -1,0 +1,64 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>comet sheet</title>
+<!--
+  A CONTACT SHEET FOR THE COMET LOOK (scene/cometlook.js). Not part of the site.
+    python3 -m http.server 8196           # from the repository root
+    open http://127.0.0.1:8196/tools/comet-sheet.html?au=0.5,1.2,2.8&w=1600&h=900&seed=comet:a
+  Rows are heliocentric distances (au); columns are four views: from the side, three-quarters from the sun side, from behind
+  (down the tail), and close on the nucleus. `seed` picks the nucleus and the jets; `phone=1` draws at 0.4 quality.
+  The PNG is left on window.__sheet.dataUrl.
+-->
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from '../site/vendor/three.module.min.js';
+import { modelFor, setSunDirection, updateModelAttitude } from '../site/js/scene/models.js';
+const q = new URLSearchParams(location.search);
+const AU = (q.get('au') || '0.5,1.2,2.8').split(',').map(Number);
+const W = +(q.get('w') || 1600), H = +(q.get('h') || 900);
+const SEEDS = (q.get('seeds') || q.get('seed') || 'comet:a').split(',');
+const canvas = document.getElementById('c');
+canvas.width = W; canvas.height = H;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.autoClear = false;
+const scene = new THREE.Scene();
+const sun = new THREE.DirectionalLight(0xffffff, 3); sun.position.set(-1, 0.25, 0.5); scene.add(sun, new THREE.AmbientLight(0x202830, 1));
+const ALL_VIEWS = [
+  { eye: [0.5, 0.3, 17], target: [3.4, 0, 0] },       // side on
+  { eye: [-7.0, 6.5, 11.0], target: [3.0, 0, 0] },       // three-quarters, from the sun side
+  { eye: [16, 2.0, 4.0], target: [1.0, 0, 0] },        // from behind, down the tail
+  { eye: [-0.55, 0.25, 0.9], target: [0, 0, 0] },        // close on the nucleus and its jets
+];
+const PICK = (q.get('views') || '0,1,2,3').split(',').map(Number);   // `views=1` draws only the 3/4 column (the phone shot)
+const VIEWS = PICK.map((k) => ALL_VIEWS[k]);
+const objs = AU.map((au, i) => {
+  const seed = SEEDS[i % SEEDS.length];
+  const o = modelFor('comet', seed, { record: { id: seed } });
+  o.userData.sunAu = au; o.userData.selected = true;
+  scene.add(o);
+  return o;
+});
+const errs = [];
+renderer.debug.onShaderError = (gl, prog, vs, fs) => errs.push((gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || '') + gl.getProgramInfoLog(prog));
+addEventListener('error', (e) => errs.push(String(e.message)));
+addEventListener('unhandledrejection', (e) => errs.push(String(e.reason)));
+for (let i = 0; i < 240 && !objs.every((o) => o.userData.tails && o.userData.tails.children.length && o.children.some((c) => c.name === 'nucleus' && c.material.vertexColors)); i++) await new Promise((r) => setTimeout(r, 250)); // cometlook.js is fetched on demand
+const cols = VIEWS.length, rows = AU.length;
+const cw = Math.floor(W / cols), ch = Math.floor(H / rows);
+function draw() {
+  renderer.setScissorTest(true); renderer.clear();
+  AU.forEach((au, r) => {
+    objs.forEach((o, i) => { o.visible = i === r; });
+    updateModelAttitude(objs[r], { meta: { selected: true, rAu: au } }, new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, -1, 0), 0);
+    VIEWS.forEach((v, c) => {
+      const cam = new THREE.PerspectiveCamera(32, cw / ch, 0.02, 100);
+      cam.position.set(...v.eye); cam.lookAt(...v.target);
+      const x = c * cw, y = H - (r + 1) * ch;
+      renderer.setViewport(x, y, cw, ch); renderer.setScissor(x, y, cw, ch);
+      renderer.render(scene, cam);
+    });
+  });
+}
+draw(); requestAnimationFrame(() => { draw(); window.__sheet = { dataUrl: canvas.toDataURL('image/png'), au: AU, errs, kids: objs.map((o) => o.userData.tails ? o.userData.tails.children.length : -1), dbg: objs.map((o) => { const t = o.userData.tails; o.updateMatrixWorld(true); const d = t && t.children[2]; return t ? { vis: t.visible, pos: t.position.toArray(), sc: t.scale.toArray(), wsc: d ? d.matrixWorld.elements.slice(0, 3) : null, uAct: d && d.material.uniforms.uAct.value, uLen: d && d.material.uniforms.uLen.value, uHalfH: d && d.material.uniforms.uHalfH.value, uTime: d && d.material.uniforms.uTime.value, drive: !!t.userData.drive, ovis: o.visible } : null; }) }; });
+</script>

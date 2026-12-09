@@ -245,7 +245,8 @@ export const VISUAL_CLASSES = [
 "honesty": "modelled",
 "members": {
 "real_models": [
-"comet-67p"
+"comet-67p",
+"comet-nuclei"
 ],
 "model_kinds": [
 "comet-generic"
