@@ -202,10 +202,10 @@ function loadNuclei() {
   return nucleiAsked;
 }
 /** Replace the stand-in lump `nucleus` (a Mesh) with nucleus number `seed % 6`, sized like the lump it replaces. Quietly keeps the lump on failure. */
-export async function dressNucleus(nucleus, seed) {
+export async function dressNucleus(nucleus, seed, shape = null) {
   try {
     const gltf = await loadNuclei();
-    const name = 'nucleus-' + (Math.abs(seed) % NUCLEI.length) + '-';
+    const name = 'nucleus-' + (shape ? shape.index : Math.abs(seed) % NUCLEI.length) + '-';
     let src = null;
     gltf.scene.traverse((o) => { if (!src && o.isMesh && o.parent && (o.name.startsWith(name) || o.parent.name.startsWith(name))) src = o; });
     if (!src) return;
@@ -215,8 +215,13 @@ export async function dressNucleus(nucleus, seed) {
     geo.translate(-c.x, -c.y, -c.z);
     const r = rng(seed * 31 + 5);
     const k = 0.28 * (0.85 + 0.3 * r());                      // a unit-long lump becomes about 0.28 long (the stand-in was 0.24 to 0.3 across)
-    geo.scale(k, k, k);
-    geo.rotateY(r() * 6.283); geo.rotateX((r() - 0.5) * 1.2);
+    if (shape) {
+      // a named nucleus keeps its published axis ratios: the file's lump is about 1 : 0.53 : 0.50, so it is stretched to the asked ratio and not turned at random
+      geo.scale(k, k * shape.axes[1] / 0.53, k * shape.axes[2] / 0.50);
+    } else {
+      geo.scale(k, k, k);
+      geo.rotateY(r() * 6.283); geo.rotateX((r() - 0.5) * 1.2);
+    }
     const mat = toonMaterial('#26231F', 'body');               // its own pooled material (a different key), so vertex colours do not reach other bodies
     mat.vertexColors = true; mat.needsUpdate = true;
     nucleus.geometry = geo;
@@ -225,8 +230,8 @@ export async function dressNucleus(nucleus, seed) {
 }
 
 /** Fill the empty Group `tails` with the coma, jets and both tails. `quality` 1 on a desktop, about 0.4 on a phone or at tier 0. */
-export function fillTails(tails, { seed = 1, quality = 1, nucleus = null } = {}) {
-  if (nucleus) dressNucleus(nucleus, seed);
+export function fillTails(tails, { seed = 1, quality = 1, nucleus = null, shape = null } = {}) {
+  if (nucleus) dressNucleus(nucleus, seed, shape);
   const q = Math.min(1, Math.max(0.2, quality));
   const rnd = rng(seed * 7919);
   const shared = { uTime: { value: 0 }, uHalfH: { value: 450 }, uAct: { value: 0.6 }, uGain: { value: 1 }, uSize: { value: 1 } };

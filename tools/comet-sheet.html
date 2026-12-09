@@ -34,7 +34,7 @@ const PICK = (q.get('views') || '0,1,2,3').split(',').map(Number);   // `views=1
 const VIEWS = PICK.map((k) => ALL_VIEWS[k]);
 const objs = AU.map((au, i) => {
   const seed = SEEDS[i % SEEDS.length];
-  const o = modelFor('comet', seed, { record: { id: seed } });
+  const o = modelFor('comet', seed, { record: { id: seed, name: /^1P/.test(seed) ? '1P/Halley' : undefined } });
   o.userData.sunAu = au; o.userData.selected = true;
   scene.add(o);
   return o;
