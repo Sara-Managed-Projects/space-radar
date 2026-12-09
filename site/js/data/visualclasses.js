@@ -559,7 +559,8 @@ export const VISUAL_CLASSES = [
 "kosmos3m-stage2",
 "r7-8k72k",
 "sls-block1",
-"vostok-blok-e"
+"vostok-blok-e",
+"sls-launch"
 ],
 "model_kinds": [
 "rocket-upper-stage",

@@ -790,10 +790,10 @@ export function createHeroes(scene, ctx) {
         // panel axis and the cells toward +Y, the convention scene/models.js builds to. Its axes DO
         // say which way it points, so it flies as the procedural shape did (NOAA-21's instruments
         // look down, a wing's cells face the Sun) and not at the seeded constant angle.
-        if (real.axes === 'app' && entry.obj.userData.attitude) {
+        if ((real.axes === 'app' || real.keepAttitude) && entry.obj.userData.attitude) { // `keepAttitude`: a launch's file (realmodels.js launchModelFor) flies the ascent attitude of the stack it replaces
           clone.userData.attitude = entry.obj.userData.attitude;
           clone.userData.klass = entry.obj.userData.klass;
-          clone.userData.cellsOnY = true; // the app's axes: cells toward +Y, and a file's wings do not turn (scene/attitude.js `geo`)
+          if (real.axes === 'app') clone.userData.cellsOnY = true; // the app's axes: cells toward +Y, and a file's wings do not turn (scene/attitude.js `geo`)
         }
         // 2026-11-16: AND SO IS A FILE FROM OTHER HANDS WHOSE ROW SAYS WHICH OF ITS AXES IS WHICH (registry/models.yaml `attitude:`;
         // realmodels.js puts it on the loaded model as `fileFrame`). It is flown by the law its row names (scene/attitude.js): the ISS
@@ -825,6 +825,14 @@ export function createHeroes(scene, ctx) {
         clone.scale.copy(entry.obj.scale);
         clone.quaternion.copy(entry.obj.quaternion);
         clone.visible = entry.obj.visible;
+        // A launch's file (realmodels.js launchModelFor) keeps the procedural stack's exhaust: the plume hangs under the nozzle, in the same unit-height
+        // frame as the file, so it is moved over as it is (attach keeps the world transform) and models.js still switches it with the burn.
+        if (real.keepPlume && entry.obj.userData.plume) {
+          entry.obj.updateMatrixWorld(true); clone.updateMatrixWorld(true);
+          const plume = entry.obj.userData.plume;
+          clone.attach(plume);
+          clone.userData.plume = plume;
+        }
         // 0079 B1: begin -- a comet that is drawn from its nucleus's own shape (67P, realmodels.js `keepTails`) keeps the tails the
         // procedural comet carried, moved out to the edge of the larger nucleus, before the old object is put away with its other parts.
         if (real.keepTails && entry.obj.userData.tails) {

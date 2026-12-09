@@ -49,6 +49,7 @@ FIELDS = (
     "livery",
     "disputed_height",
     "class",
+    "model",
 )
 
 HEADER = """// GENERATED from registry/rockets.yaml by scripts/gen_rockets_js.py. Do not edit.
