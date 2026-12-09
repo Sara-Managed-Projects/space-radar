@@ -71,6 +71,11 @@ for (const [table, map] of Object.entries(REAL_MODELS)) for (const [key, entry] 
 for (const year of [2020, 2025]) {
   routes.push({ table: 'named', key: `starlink@${year}`, entry: realModelFor({ id: `sl-${year}`, name: 'STARLINK-1007', klass: 'satellite', layer: 'active', meta: { noradId: 99000, launchYear: year } }) });
 }
+// The launch layer: a rocket row that names a `model:` (registry/rockets.yaml) routes its launches to that file (launchModelFor); each is a route here.
+{
+  const { ROCKET_BY_ID } = await import(pathToFileURL(join(ROOT, 'site/js/data/rocketmatch.js')).href);
+  for (const row of Object.values(ROCKET_BY_ID)) if (row.model) routes.push({ table: 'launch', key: row.id, entry: realModelFor({ id: `launch-${row.id}`, name: row.display, klass: 'rocket', layer: 'launches', meta: { modelVariant: row.id } }) });
+}
 // Batch six: the navigation rows pick a file from the record's launch year or name; each answer is a route here.
 for (const [name, year] of [['NAVSTAR 56 (USA 180)', 2004], ['NAVSTAR 71 (USA 256)', 2014], ['NAVSTAR 81 (USA 319)', 2021], ['GSAT0210 (GALILEO 13)', 2016], ['QZS-2 (MICHIBIKI-2)', 2017], ['IRNSS-1B', 2014],
   ['QZS-1R (MICHIBIKI-1R)', 2021], ['QZS-3 (MICHIBIKI-3)', 2017], ['QZS-7 (MICHIBIKI-7)', 2026], ['GSAT0101 (GALILEO-PFM)', 2011]]) { // release 1.8.0: the files of internal #751

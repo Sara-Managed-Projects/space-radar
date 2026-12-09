@@ -1847,6 +1847,7 @@ Internal spec 0079 (Moments), issue Sara-Managed-Projects/space-radar-internal#1
 | File | Parts | From | Size |
 |---|---|---|---|
 | `sls-block1.glb` | the two five-segment boosters, the core stage with its four RS-25s, the launch vehicle stage adapter, the ICPS with its Orion stage adapter | NASA 3D Resources, `3D Models/Space Launch System Block 1` (`Block 1 (GNC markings).7z`, a Blender file), <https://github.com/nasa/NASA-3D-Resources> | 543 KB |
+| `sls-launch.glb` (422 KB) | The Space Launch System Block 1 with the Orion stack in launch configuration, 98 m, about 30 000 triangles: what the launch layer draws for an SLS launch | NASA 3D Resources (the SLS Block 1 and Orion files credited above), composed and decimated with tools/blender | Public domain (NASA media usage guidelines) |
 | `orion-esm.glb` | the launch abort system, three fairing panels, four solar arrays, the European Service Module, the crew module | NASA/JPL Eyes on the Solar System, <https://eyes.nasa.gov/assets/static/models/sc_artemis/artemis_ii.gltf> (crew module, service module, arrays); and the same NASA 3D Resources Blender file (abort system, ogive, fairing panels) | 489 KB |
 
 **Terms, read 2026-10-29.** NASA 3D Resources: "These assets are free and without copyright." NASA Images and Media Usage Guidelines

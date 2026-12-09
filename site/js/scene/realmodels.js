@@ -71,6 +71,7 @@ function loadKit() {
 }
 import { CLASS_COLOURS } from './glyphatlas.js';
 import { isGeostationary } from '../data/parsers.js';
+import { ROCKET_BY_ID } from '../data/rocketmatch.js';
 // b200-m2-buses: begin
 // b200-m2-buses: end
 
@@ -2210,9 +2211,25 @@ export function routeTitle(entry) {
 }
 
 /** The entry in REAL_MODELS this record matches, or null. */
+/**
+ * A LAUNCH'S OWN 3D MODEL. A launch-layer record carries the id of the rocket row it is drawn from (`meta.modelVariant`, data/parsers.js); when that
+ * row names a `model:` (registry/rockets.yaml, a `real_models` row of registry/models.yaml) the file is fetched on the first close view and swapped
+ * in over the procedural stack (scene/heroes.js), which stays as the instant placeholder and the fallback. The file is built to the row's measured
+ * height and stands on +Y like the procedural stack, so the pivot, the plume and the ascent attitude carry over (`keepAttitude`, `keepPlume`). Pure.
+ */
+export function launchModelFor(record) {
+  const id = record && record.klass === 'rocket' && record.meta ? record.meta.modelVariant : null;
+  const row = id ? ROCKET_BY_ID[id] : null;
+  if (!row || !row.model) return null;
+  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: 'a ' + String(row.display || row.id).replace(/^the /i, '') + ' rocket', klass: ['rocket'], keepAttitude: true, keepPlume: true });
+}
+const launchEntries = Object.create(null);
+
 export function realModelFor(record) {
   if (!record) return null;
   const meta = record.meta || {};
+  const launch = launchModelFor(record);
+  if (launch) return launch;
 
   const norad = meta.noradId ?? meta.catalogueNumber;
   if (norad != null && Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, norad)) {
