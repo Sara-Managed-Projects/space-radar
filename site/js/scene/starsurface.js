@@ -303,8 +303,8 @@ vec3 srSpots(vec3 p) {
     vec3 o = vec3(float(x), float(y), float(z));
     vec3 h = srHash3(i + o + uSeed * 57.0);
     // spots come in active regions: a place holds one only where a slow pattern of activity is high, so they cluster
-    float act = smoothstep(0.45, 0.68, srValue((i + o) * 0.42 + uSeed * 13.0));
-    if (h.x > uSpots * 0.9 * act) continue;
+    float act = smoothstep(0.32, 0.58, srValue((i + o) * 0.42 + uSeed * 13.0));
+    if (h.x > uSpots * 1.3 * act) continue;
     // sizes from pores to big groups (a steep spread: many small, a few large)
     float r = 0.06 + 0.36 * h.y * h.y * h.y;
     vec3 c = o + 0.5 + 0.6 * (srHash3(i + o + 3.7) - 0.5) - f;
