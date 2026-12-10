@@ -835,11 +835,8 @@ export const REAL_MODELS = {
     // so no one angle is how it flies.
     // ROLL (internal #78): eoPortal's ALOS-2 page (read 2026-11-14) says "ALOS-2 has a body pointing function of +-30 degrees in the roll axis" and "it is pointing 30 degrees
     // sideways when observing". Drawn rolled 30 degrees to the right of the track (`roll`, scene/models.js rollAboutHeading); it flies either side, and the page names no nominal one.
-    // 2026-12-10: ALOS-4 (DAICHI-4) has its own file: alos-4.glb, built in Blender (tools/blender/alos4.py) from JAXA's render as shown on eoPortal and the numbers there
-    // (2 990 kg, 10 x 20 x 6.4 m): a gold bus, PALSAR-3 (five gold panels, 10 m) UNDER it with the face to the Earth, two solar paddles of three panels, 20 m tip to tip.
-    // Same axes as ALOS-2 below. The `radar` build stays as what is drawn while the file is on its way.
-    60182: { build: 'radar', file: 'alos-4.glb', colour: 'satellite', name: 'ALOS-4 (DAICHI-4)', catalogue: 'ALOS-4 (DAICHI-4)', made: 'dimensions', axes: 'app' },
     39766: { build: 'radar', file: 'alos-2.glb', colour: 'satellite', name: 'ALOS-2', catalogue: 'ALOS-2', made: 'dimensions', axes: 'app', roll: 30 },
+    60182: { build: 'radar', colour: 'satellite', name: 'a radar-imaging satellite', catalogue: 'ALOS-4 (DAICHI-4)', generic: true },
     // SAOCOM 1A AND 1B HAVE A FILE OF THEIR OWN since batch six (2026-10-13; public #978): saocom.glb,
     // built in code from CONAE's numbers as eoPortal gives them (a 10 m by 3.5 m antenna of seven
     // panels, a 15 m2 solar wing, a body 4.4 m long) and laid out as CONAE's own render has it
@@ -1932,7 +1929,14 @@ export const REAL_MODELS = {
     ceres: { file: 'dwarf-ceres.glb', colour: 'asteroid', name: '1 Ceres', klass: ['asteroid'], map: '2k_ceres_dawn.webp', mapped: 'dawn' },
     // 2026-11-16: `generic`, as GOES below. TDRS 3 to 7 are the first generation (TRW) and 8 to 13 are Boeing's second and third; NASA's file is one craft and its
     // listing ("Tracking and Data Relay Satellites (TDRS) (A)") does not say which, so the card says "the kind of thing" and is titled by the catalogue's own name.
-    tdrs: { file: 'tdrs.glb', colour: 'satellite', name: 'a Tracking and Data Relay Satellite', klass: ['satellite'], generic: true },
+    // 2026-12-10: NASA's richer TDRS files by generation. TDRS 3 to 7 are the first generation (TRW: two gold mesh dishes, boxy panels): NASA's "(E)" file; TDRS 8 to 13 are the
+    // second and third (Boeing: two big lattice mesh dishes, a multiple-access tile array, long panels): NASA's "(B)" file. NASA's listing names no craft, so the pairing is read off
+    // the pictures and the card still says "the kind of thing"; the old one-file stand-in ("(A)", 710 triangles) is gone.
+    'tdrs 3': { file: 'tdrs-gen1.glb', colour: 'satellite', name: 'a Tracking and Data Relay Satellite', klass: ['satellite'], generic: true },
+    'tdrs 5': { file: 'tdrs-gen1.glb', colour: 'satellite', name: 'a Tracking and Data Relay Satellite', klass: ['satellite'], generic: true },
+    'tdrs 6': { file: 'tdrs-gen1.glb', colour: 'satellite', name: 'a Tracking and Data Relay Satellite', klass: ['satellite'], generic: true },
+    'tdrs 7': { file: 'tdrs-gen1.glb', colour: 'satellite', name: 'a Tracking and Data Relay Satellite', klass: ['satellite'], generic: true },
+    tdrs: { file: 'tdrs-gen2.glb', colour: 'satellite', name: 'a Tracking and Data Relay Satellite', klass: ['satellite'], generic: true },
     swift: { file: 'swift.glb', colour: 'telescope', name: 'Swift', klass: ['satellite', 'telescope'] },
     tess: { file: 'tess.glb', colour: 'telescope', name: 'TESS', klass: ['satellite', 'telescope'] },
     sdo: { file: 'sdo.glb', colour: 'telescope', name: 'Solar Dynamics Observatory', klass: ['satellite', 'telescope'] },

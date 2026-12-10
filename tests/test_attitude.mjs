@@ -179,7 +179,7 @@ for (const row of rows) {
   check(spec.spinS === undefined || (spec.law === 'spin' && spec.spinS > 0), `${row.id}: a spin period is for a spinning craft`);
 }
 // the craft the review named are flown by a rule
-for (const [file, law] of [['iss.glb', 'lvlh'], ['hubble.glb', 'sun'], ['jwst.glb', 'sun'], ['terra.glb', 'nadir'], ['landsat8.glb', 'nadir'], ['goes.glb', 'geo'], ['tdrs.glb', 'geo'], ['voyager.glb', 'earth'],
+for (const [file, law] of [['iss.glb', 'lvlh'], ['hubble.glb', 'sun'], ['jwst.glb', 'sun'], ['terra.glb', 'nadir'], ['landsat8.glb', 'nadir'], ['goes.glb', 'geo'], ['tdrs-gen1.glb', 'geo'], ['tdrs-gen2.glb', 'geo'], ['voyager.glb', 'earth'],
   ['pioneer.glb', 'spin'], ['juno.glb', 'spin'], ['cassini.glb', 'earth'], ['parker.glb', 'sun'], ['soho.glb', 'sun'], ['mro.glb', 'nadir'], ['odyssey.glb', 'sun'], ['maven.glb', 'sun']]) {
   check(MODEL_FRAMES[file] && MODEL_FRAMES[file].law === law, `${file} is flown by the law ${law} (${JSON.stringify(MODEL_FRAMES[file])})`);
 }
