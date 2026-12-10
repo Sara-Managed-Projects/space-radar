@@ -1355,7 +1355,7 @@ export const REAL_MODELS = {
     // Mars 2020 in cruise: NASA's file is the rover, and what flew between the planets was a
     // closed capsule under a ring of solar cells. A procedural shape from the one published
     // length (scene/models.js buildMars2020Cruise), with nothing to upgrade to.
-    '-168': { build: 'mars-2020-cruise', colour: 'probe', name: 'Mars 2020 in cruise' },
+    '-168': { build: 'mars-2020-cruise', file: 'mars-2020-cruise.glb', colour: 'probe', name: 'Mars 2020 in cruise', made: 'dimensions' }, // 2026-12-11: its own file (tools/blender/mars2020_cruise.py), from NASA/JPL's render of the cruise configuration; the build stays as what is drawn while the file loads
     // EUROPA CLIPPER (2026-10-15, batch eleven, public #1075): NASA's own model (science.nasa.gov,
     // "Europa Clipper 3D Model", credit NASA VTAD), until then the generic probe. Turned before the
     // bake so the 3 m high-gain dish is +Z and the 30.5 m of wings lie along X with the cells toward
@@ -1960,7 +1960,7 @@ export const REAL_MODELS = {
     // sunshield would be drawn on a rock. That is the TESS mistake exactly, and it is why the
     // gate exists.
     gaia: { build: 'gaia', colour: 'telescope', name: 'Gaia', klass: ['telescope'] },
-    'solar orbiter': { build: 'solar-orbiter', colour: 'probe', name: 'Solar Orbiter', klass: ['probe'] },
+    'solar orbiter': { build: 'solar-orbiter', file: 'solar-orbiter.glb', colour: 'probe', name: 'Solar Orbiter', klass: ['probe'], made: 'dimensions' }, // 2026-12-11: its own file (tools/blender/solar_orbiter.py), from ESA's factsheet and a NASA photograph; the build stays as what is drawn while the file loads
   },
   /**
    * A default for a whole LAYER. This is the highest-value entry in the file: the geostationary

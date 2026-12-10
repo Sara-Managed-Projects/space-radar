@@ -75,6 +75,11 @@ export const MODEL_FRAMES = {
     "face": "+y",
     "panel": "x"
   },
+  "mars-2020-cruise.glb": {
+    "law": "sun",
+    "face": "+z",
+    "panel": "x"
+  },
   "maven.glb": {
     "law": "sun",
     "face": "+y",
@@ -131,6 +136,11 @@ export const MODEL_FRAMES = {
     "law": "sun",
     "face": "+y",
     "panel": "x"
+  },
+  "solar-orbiter.glb": {
+    "law": "sun",
+    "face": "+z",
+    "panel": "y"
   },
   "spitzer.glb": {
     "law": "sun",

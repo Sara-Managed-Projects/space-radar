@@ -662,6 +662,8 @@ export const VISUAL_CLASSES = [
 "odyssey",
 "rosetta",
 "near",
+"solar-orbiter",
+"mars-2020-cruise",
 "stardust",
 "deep-impact",
 "maven",
