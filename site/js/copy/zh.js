@@ -826,6 +826,7 @@ export const COPY = {
       "belt": "小行星带",
       "beyondNeptune": "海王星之外",
       "round": "环绕{world}",
+      "passing": "飞掠{world}",
       "inCon": "在{con}",
       "onWorld": "在{world}上",
       "centre": "太阳系的中心",
@@ -5510,6 +5511,10 @@ Object.assign(COPY, {
     "widthPole": "两极间的宽度",
     "spin": "自转",
     "spinShape": "因快速自转而变扁：两极约 {pole} K，赤道约 {eq} K（根据望远镜图像拟合的模型）",
+  },
+  "starSurface": {
+    "row": "表面",
+    "value": "示意：按恒星类型，依据其温度和大小绘制",
   },
   "deepTime": {
     "title": "深时",

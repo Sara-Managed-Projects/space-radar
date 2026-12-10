@@ -67,7 +67,6 @@ def smooth_normals(v, f):
 
 
 def body(name: str, path: Path, tris: int):
-    import fast_simplification
     v, f = read_mesh(path)
     v, f = tidy(v, f)
     vol0 = volume(v, f)
@@ -75,6 +74,7 @@ def body(name: str, path: Path, tris: int):
         raise SystemExit(f"{path.name}: the triangles wind inward (volume {vol0:.4g}); refusing to guess")
     ext0 = v.max(0) - v.min(0)
     if tris < len(f):
+        import fast_simplification  # only when asked to thin: tools/blender/decimate_shape.py does it without this package
         v2, f2 = fast_simplification.simplify(v.astype(np.float32), f.astype(np.int32), target_count=tris)
         v, f = tidy(np.asarray(v2, dtype=np.float64), np.asarray(f2, dtype=np.int64))
     vol1 = volume(v, f)

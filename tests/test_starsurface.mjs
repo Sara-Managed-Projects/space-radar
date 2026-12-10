@@ -45,12 +45,14 @@ check(S.starLook({ teffK: 7000, radiusSuns: 1.5, spect: 'F0V' }).conv > 0 && S.s
 
 // spots and the outer atmosphere
 check(sun.spots > 0 && proxima.spots > sun.spots && rigel.spots === 0 && wd.spots === 0, 'spots: on cool dwarfs, more on red dwarfs, none on hot stars');
-check(sun.spotLat[0] === 5 && sun.spotLat[1] === 35 && proxima.spotLat[1] === 90, 'the Sun\'s belts; a red dwarf\'s spots anywhere');
+check(sun.spotLat[0] === 5 && sun.spotLat[1] === 35 && proxima.spotLat[1] === 65 && proxima.polar === 1 && sun.polar === 0, 'the Sun\'s belts; a red dwarf\'s groups at middle latitudes and its polar spot');
 check(sun.chromo > 0 && sun.corona > 0 && sun.proms > 0, 'the Sun-like dwarf: rim, corona, prominences');
 check(betel.corona === 0 && betel.chromo === 0 && betel.envelope === 1 && arct.corona === 0, 'cool giants: no hot corona (the dividing line); a supergiant\'s envelope');
 check(rigel.chromo === 0 && rigel.proms === 0 && rigel.envelope === 0 && rigel.corona > 0 && rigel.corona < sun.corona, 'a hot supergiant: a faint streaky wind and nothing of a dwarf\'s outer atmosphere');
 check(sirius.corona === 0 && sirius.chromo === 0 && wd.corona === 0 && wd.chromo === 0 && wd.envelope === 0, 'a hot dwarf and a white dwarf: light only');
-check(wd.glare === 1 && rigel.glare > sun.glare, 'the glare reaches farther round hot stars, farthest round a white dwarf');
+check(rigel.glare > sun.glare && sun.glare > proxima.glare && rigel.glareWidth > sun.glareWidth && wd.glare > sun.glare, `the glare grows with the light: Rigel ${rigel.glare.toFixed(2)}, the Sun ${sun.glare.toFixed(2)}, Proxima ${proxima.glare.toFixed(2)}, a white dwarf ${wd.glare}`);
+check(rigel.lift > sun.lift && sun.lift > proxima.lift && rigel.white > sun.white && proxima.lift >= 1, 'a hot star\'s disc is lifted more and rolled further toward white than a cool one\'s');
+check(Math.abs(sun.luminositySuns - 1) < 1e-9 && rigel.luminositySuns > 1e4, 'L = R^2 T^4 in Suns');
 check(S.seedOf('hip-27989') !== S.seedOf('hip-24436') && S.seedOf('a') === S.seedOf('a'), 'each star its own pattern, the same every time');
 
 // the drawn scale: never under CELL_MIN_PX, the true size when it can be seen

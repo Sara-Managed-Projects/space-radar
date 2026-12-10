@@ -851,6 +851,9 @@ export function rightNowRows(record, m, passInfo) {
       const to100 = (k) => fmt.int(Math.round(Number(k) / 100) * 100);
       rows.push([COPY.rotators.spin, t(COPY.rotators.spinShape, { pole: to100(rot.teff_pole_k), eq: to100(rot.teff_eq_k) })]);
     }
+    // The surface the close-up star wears (scene/starsurface.js) is drawn by its kind, not photographed, and the card says so.
+    // COPY.starSurface is a later section (copy/en.stars.js), fetched with the disc: until it is here the row is not printed.
+    if (width !== null && width > 0 && COPY.starSurface) rows.push([COPY.starSurface.row, COPY.starSurface.value]);
     const widthSource = pick(md, 'widthSource');
     if (width !== null && width > 0 && md.widthFrom === 'measured' && widthSource) rows.push([R.widthSource, String(widthSource)]);
     const hip = pick(md, 'hip');

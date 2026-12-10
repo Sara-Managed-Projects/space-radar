@@ -24,7 +24,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | catalogues | 6 | 110 193 |
 | other_light | 4 | 4 |
 | sites | 63 | 63 |
-| real_models | 328 | 328 |
+| real_models | 331 | 331 |
 | model_kinds | 52 | 52 |
 | small_bodies | 22 | 22 |
 | probes | 49 | 49 |
@@ -33,7 +33,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | oddities | 8 | 8 |
 | weather | 23 | 23 |
 | layers | 40 | 40 |
-| **all** | **1266** | **111 453** |
+| **all** | **1269** | **111 456** |
 
 | class | records | renderer | honesty (default) | heroes |
 |---|---:|---|---|---|
@@ -48,7 +48,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | [AIRLESS_MOON](#airless_moon) | 13 | `worlds.js`, `tiles.js`, `moonshape.js` | measured | - |
 | [DWARF_PLANET](#dwarf_planet) | 9 | `worlds.js`, `glyphs.js`, `models.js`, `dwarfs.js` | measured | - |
 | [ASTEROID](#asteroid) | 31 | `models.js`, `realmodels.js`, `glyphs.js`, `kepler.js`, `moonshape.js` | modelled | - |
-| [COMET](#comet) | 6 | `models.js`, `glyphs.js`, `kepler.js` | modelled | - |
+| [COMET](#comet) | 9 | `models.js`, `glyphs.js`, `kepler.js` | modelled | - |
 | [ARTIFICIAL_SATELLITE](#artificial_satellite) | 263 | `sgp4.js`, `glyphs.js`, `realmodels.js`, `models.js` | measured | - |
 | [LAUNCH_AND_ROCKET](#launch_and_rocket) | 87 | `models.js`, `ascent.js`, `realmodels.js` | illustrative | - |
 | [SPACE_PROBE](#space_probe) | 91 | `sampled.js`, `realmodels.js`, `models.js`, `glyphs.js` | measured | - |
@@ -84,7 +84,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 
 **Unresolved records: 0.** Every record has one class.
 
-Honesty over the 1266 records: 414 measured, 473 modelled, 379 illustrative.
+Honesty over the 1269 records: 417 measured, 473 modelled, 379 illustrative.
 
 ## The classes
 
@@ -273,8 +273,8 @@ Honesty over the 1266 records: 414 measured, 473 modelled, 379 illustrative.
 - **Measured, modelled or reconstructed:** Measured: the orbits. Modelled: positions from the elements; tails pointed away from the Sun. Illustrative: the nucleus's shape (seeded; 67P's is Rosetta's measured shape model, with its measured relief) and the tails' look.
 - **Rights:** NASA/JPL data courtesy NASA/JPL-Caltech.
 - **What is missing is tracked in:** public #550, #421 (coma; tails that scale with distance from the Sun)
-- **Records (6):**
-  - real_models (2): `comet-67p`, `comet-nuclei`
+- **Records (9):**
+  - real_models (5): `comet-67p`, `comet-9p-tempel1`, `comet-103p-hartley2`, `comet-81p-wild2`, `comet-nuclei`
   - model_kinds (1): `comet-generic`
   - small_bodies (2): `comet-1P`, `comet-67P`
   - layers (1): `comets`

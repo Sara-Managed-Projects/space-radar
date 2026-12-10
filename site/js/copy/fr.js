@@ -941,6 +941,7 @@ export const COPY = {
       "belt": "Ceinture d’astéroïdes",
       "beyondNeptune": "Au-delà de Neptune",
       "round": "Orbite : {world}",
+      "passing": "Survol : {world}",
       "inCon": "Constellation {con}",
       "onWorld": "Sur {world}",
       "centre": "Centre du système solaire",
@@ -5620,6 +5621,10 @@ Object.assign(COPY, {
     "widthPole": "Largeur d’un pôle à l’autre",
     "spin": "Rotation",
     "spinShape": "Aplatie par sa rotation rapide : pôles à environ {pole} K, équateur à environ {eq} K (un modèle ajusté à des images de télescope)",
+  },
+  "starSurface": {
+    "row": "Surface",
+    "value": "Illustrative : dessinée selon son type, d’après sa température et sa taille",
   },
   "deepTime": {
     "title": "Temps profond",

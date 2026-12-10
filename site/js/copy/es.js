@@ -812,6 +812,7 @@ export const COPY = {
       belt: "Cinturón de asteroides",
       beyondNeptune: "Más allá de Neptuno",
       round: "Alrededor de {world}",
+      passing: "Pasando por {world}",
       inCon: "En {con}",
       onWorld: "En {world}",
       centre: "Centro del sistema solar",
@@ -5381,6 +5382,10 @@ Object.assign(COPY, {
     "widthPole": "Ancho de polo a polo",
     "spin": "Rotación",
     "spinShape": "Aplanada por su giro rápido: polos a unos {pole} K, ecuador a unos {eq} K (un modelo ajustado a imágenes de telescopio)",
+  },
+  "starSurface": {
+    "row": "Superficie",
+    "value": "Ilustrativa: dibujada según su tipo, a partir de su temperatura y su tamaño",
   },
   "deepTime": {
     "title": "Tiempo profundo",

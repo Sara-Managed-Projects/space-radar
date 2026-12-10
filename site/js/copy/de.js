@@ -938,6 +938,7 @@ export const COPY = {
       "belt": "Asteroidengürtel",
       "beyondNeptune": "Jenseits des Neptun",
       "round": "Orbit: {world}",
+      "passing": "Vorbeiflug: {world}",
       "inCon": "Sternbild {con}",
       "onWorld": "Ort: {world}",
       "centre": "Zentrum des Sonnensystems",
@@ -5617,6 +5618,10 @@ Object.assign(COPY, {
     "widthPole": "Durchmesser von Pol zu Pol",
     "spin": "Drehung",
     "spinShape": "Durch schnelle Drehung abgeplattet: Pole etwa {pole} K, Äquator etwa {eq} K (ein an Teleskopbilder angepasstes Modell)",
+  },
+  "starSurface": {
+    "row": "Oberfläche",
+    "value": "Illustrativ: nach seiner Art gezeichnet, aus Temperatur und Größe",
   },
   "deepTime": {
     "title": "Tiefe Zeit",

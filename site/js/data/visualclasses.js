@@ -246,6 +246,9 @@ export const VISUAL_CLASSES = [
 "members": {
 "real_models": [
 "comet-67p",
+"comet-9p-tempel1",
+"comet-103p-hartley2",
+"comet-81p-wild2",
 "comet-nuclei"
 ],
 "model_kinds": [

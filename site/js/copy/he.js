@@ -833,6 +833,7 @@ export const COPY = {
       "belt": "חגורת האסטרואידים",
       "beyondNeptune": "מעבר לנפטון",
       "round": "סביב {world}",
+      "passing": "חולף ליד {world}",
       "inCon": "ב{con}",
       "onWorld": "על {world}",
       "centre": "מרכז מערכת השמש",
@@ -5517,6 +5518,10 @@ Object.assign(COPY, {
     "widthPole": "רוחב מקוטב לקוטב",
     "spin": "סיבוב",
     "spinShape": "מעוך מסיבוב מהיר: הקטבים כ-{pole} K, קו המשווה כ-{eq} K (מודל שהותאם לתמונות טלסקופ)",
+  },
+  "starSurface": {
+    "row": "פני השטח",
+    "value": "להמחשה: מצויר לפי סוג הכוכב, על פי הטמפרטורה והגודל שלו",
   },
   "deepTime": {
     "title": "זמן עמוק",

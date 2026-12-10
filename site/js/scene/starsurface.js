@@ -109,7 +109,7 @@ export function granuleOverRadius(teffK, radiusSuns, massSuns) {
 /** The latitudes in degrees between which spots are drawn: the Sun's belts, or the whole star for a cool active dwarf. Pure. */
 export function spotLatitudes(teffK, kind) {
   if (kind !== 'dwarf') return [0, 0];
-  if (teffK < 4000) return [0, 90];   // M dwarfs: spots at any latitude, polar ones too (Doppler images)
+  if (teffK < 4000) return [15, 65];  // M dwarfs: groups at middle latitudes, and the polar spot (polar, below)
   if (teffK < 5200) return [5, 70];   // active K dwarfs: high-latitude spots are common
   return [5, 35];                     // the Sun's butterfly belts
 }
@@ -159,6 +159,12 @@ export function starLook({ teffK, radiusSuns, massSuns, spect, id } = {}) {
   if (kind === 'dwarf') spots = conv01 * (0.3 + 0.35 * (1 - smooth(3200, 6000, T)));
   if (kind === 'giant' || kind === 'supergiant') spots = 0.15 * conv01;
   const dwarfAtmos = kind === 'dwarf' ? conv01 : 0;
+  // HOW BRIGHT IT IS (the lead's review of #1578: "stars must look like light sources, not matte objects"). L = R^2 (T / Teff_sun)^4
+  // in Suns. The glare round the disc grows with log L (a red dwarf glows, a supergiant dazzles); the disc itself is lifted over
+  // its own colour and rolled toward white at its centre the hotter it is, through a soft shoulder (emissive() in the GLSL), so a
+  // hot star reads as a light too bright for its colour and a cool one keeps its colour. The limb darkening is kept under it.
+  const lum = R * R * Math.pow(T / SUN_TEFF_K, 4);
+  const logL = Math.log10(Math.max(1e-6, lum));
   const look = {
     kind,
     luminosityClass: cls,
@@ -179,10 +185,16 @@ export function starLook({ teffK, radiusSuns, massSuns, spect, id } = {}) {
     corona: dwarfAtmos * (T > 4500 ? 1 : 0.7) || (kind === 'hot' && cls === 'I' ? 0.45 : 0),
     proms: dwarfAtmos,
     envelope: kind === 'supergiant' ? 1 : kind === 'giant' ? 0.35 : 0,
-    spotScale: kind === 'dwarf' && T < 4000 ? 7 : 5,
+    spotScale: kind === 'dwarf' && T < 4000 ? 4.5 : 5,
     soft: kind === 'giant' || kind === 'supergiant' ? 1 : 0,
     // A light too bright to look at: a hot star's glare reaches farther. A white dwarf's most of all, which is all it shows.
-    glare: kind === 'white-dwarf' ? 1 : 0.55 + 0.45 * smooth(5000, 25000, T),
+    luminositySuns: lum,
+    glare: kind === 'white-dwarf' ? 0.9 : Math.min(1.3, Math.max(0.2, (0.45 + 0.13 * logL) * (0.8 + 0.4 * smooth(4000, 20000, T)))),
+    glareWidth: 1 + 0.6 * Math.min(1, Math.max(0, logL / 5)),
+    lift: 1.08 + 0.4 * smooth(4500, 15000, T) + 0.1 * Math.min(1, Math.max(0, logL / 4)),
+    white: 0.15 + 0.6 * smooth(6000, 20000, T),
+    // a red dwarf's big cool spot over one pole (Doppler images of active M dwarfs: Barnes et al. 2015, Berdyugina 2005)
+    polar: kind === 'dwarf' && T < 4000 ? 1 : 0,
     seed: seedOf(id),
   };
   return look;
@@ -226,6 +238,10 @@ uniform float uCorona;
 uniform float uProms;
 uniform float uEnvelope;
 uniform float uGlare;
+uniform float uGlareW;   // how far the glare reaches, 1 for the Sun, more for a luminous star
+uniform float uLift;     // the disc's light over its colour (emissive)
+uniform float uWhite;    // how far a hot star's centre rolls toward white
+uniform float uPolar;    // 1: a red dwarf's polar spot
 uniform float uSeed;
 uniform vec3 uE1;
 uniform vec3 uE2;
@@ -286,12 +302,16 @@ vec3 srSpots(vec3 p) {
   for (int z = -1; z <= 1; z++) for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
     vec3 o = vec3(float(x), float(y), float(z));
     vec3 h = srHash3(i + o + uSeed * 57.0);
-    if (h.x > uSpots * 0.55) continue;
-    float r = 0.1 + 0.28 * h.y * h.y;
+    // spots come in active regions: a place holds one only where a slow pattern of activity is high, so they cluster
+    float act = smoothstep(0.32, 0.58, srValue((i + o) * 0.42 + uSeed * 13.0));
+    if (h.x > uSpots * 1.3 * act) continue;
+    // sizes from pores to big groups (a steep spread: many small, a few large)
+    float r = 0.06 + 0.36 * h.y * h.y * h.y;
     vec3 c = o + 0.5 + 0.6 * (srHash3(i + o + 3.7) - 0.5) - f;
     float d = length(c) + wob * r * 3.0;
-    pen = max(pen, 1.0 - smoothstep(r * 0.8, r, d));
-    umb = max(umb, 1.0 - smoothstep(r * 0.38, r * 0.5, d));
+    // soft edges: the penumbra fades out over a third of the radius, the umbra into the penumbra
+    pen = max(pen, 1.0 - smoothstep(r * 0.62, r * 1.08, d));
+    umb = max(umb, 1.0 - smoothstep(r * 0.2, r * 0.55, d));
     fac = max(fac, 1.0 - smoothstep(r, r * 2.2, d));
   }
   return vec3(pen, umb, fac);
@@ -333,10 +353,27 @@ float surfaceTemp(vec3 q, float mu) {
     // a spot's umbra is cooler by uSpotDT of the star's temperature (some 30 % on the Sun, nearer 10 % on a red dwarf:
     // Berdyugina 2005, fig. 7), its penumbra by about half that
     tt *= 1.0 - 0.45 * uSpotDT * pen - 0.55 * uSpotDT * umb;
+    if (uPolar > 0.0) {
+      // the polar spot: over the pole the camera sees more of (q.z > 0), its edge wobbling
+      float e = q.z + 0.05 * (srValue(q * 7.0 + uSeed * 5.0) - 0.5) * 2.0;
+      float capPen = smoothstep(0.84, 0.94, e), capUmb = smoothstep(0.92, 0.99, e);
+      tt *= 1.0 - uPolar * uSpotDT * (0.25 * capPen + 0.3 * capUmb);
+    }
     // faculae: bright near the limb, invisible at the centre
     tt *= 1.0 + uFaculae * 0.05 * fac * pow(1.0 - mu, 1.5);
   }
   return tt;
+}
+
+// The disc as a light: lifted over its colour by uLift, its centre rolled toward white by uWhite (more for a hot star), through
+// a soft shoulder so nothing clips flat and the limb darkening below the knee is kept.
+vec3 emissive(vec3 disc, float mu) {
+  vec3 d = disc * uLift;
+  float peak = max(d.r, max(d.g, d.b));
+  d = mix(d, vec3(peak), uWhite * mu * mu * smoothstep(0.6, 1.2, peak));
+  const float K = 0.82;
+  vec3 over = max(d - K, 0.0);
+  return min(d, vec3(K)) + (1.0 - K) * (1.0 - exp(-over / (1.0 - K)));
 }
 
 // The light off the disc at picture radius r (in equatorial radii, r > edge), angle phi, in the star's colour space:
@@ -345,7 +382,11 @@ vec3 outerLight(float r, float edge, float phi, vec3 colour) {
   float h = max(0.0, r - edge);
   vec3 col = vec3(0.0);
   // GLARE: a point-spread function's halo (a narrow core and a 1/(1+x^2) wing), the eye's or the lens's, not the star's
-  float glare = uGlare * (0.17 * exp(-h * 9.0) + 0.065 / (1.0 + h * h * 12.0));
+  float hw = h / uGlareW;
+  float glare = uGlare * (0.17 * exp(-hw * 9.0) + 0.065 / (1.0 + hw * hw * 12.0));
+  // the light bleeding over the limb: a narrow bright skirt hugging the disc, so the edge glows instead of ending like paper
+  // (faint: the eye's glare at the limb is never brighter than the limb itself, or a cool star gets a drawn outline)
+  glare += uGlare * 0.07 * exp(-h * 18.0);
   col += colour * glare;
   vec3 ring = vec3(cos(phi), sin(phi), 0.0);
   float t = uTime;
@@ -359,8 +400,9 @@ vec3 outerLight(float r, float edge, float phi, vec3 colour) {
   }
   if (uChromo > 0.0) {
     // the chromosphere: a thin rim of hydrogen-alpha pink (drawn about four times its true 2 000 km depth on the Sun)
-    float rim = 1.0 - smoothstep(0.0, 0.012, h);
-    col += vec3(1.0, 0.32, 0.36) * rim * 0.4 * uChromo;
+    // soft and faint, a glow hugging the limb, not an outline (the lead's review of #1578): the prominences carry the colour
+    float rim = exp(-h / 0.005);
+    col += mix(colour, vec3(1.0, 0.42, 0.48), 0.55) * rim * 0.14 * uChromo;
   }
   if (uProms > 0.0 && uDetail > 0.5 && h < 0.2) {
     // prominences: a few places on the limb where tongues and arches of the same pink stand up
@@ -368,7 +410,7 @@ vec3 outerLight(float r, float edge, float phi, vec3 colour) {
     float tall = 0.04 + 0.1 * srValue(ring * 6.0 + uSeed * 3.0);
     float body = srFbm(vec3(ring.xy * 26.0, h * 30.0 - t * 0.05) + uSeed * 7.0);
     float p = where * smoothstep(0.45, 0.6, body) * (1.0 - smoothstep(tall * 0.5, tall, h));
-    col += vec3(1.0, 0.36, 0.42) * p * 0.75 * uProms;
+    col += vec3(1.0, 0.36, 0.42) * p * 0.95 * uProms;
   }
   if (uEnvelope > 0.0) {
     // a red giant's cool envelope of molecules and dust: wide, faint, lopsided (VLT SPHERE: Betelgeuse's plume)

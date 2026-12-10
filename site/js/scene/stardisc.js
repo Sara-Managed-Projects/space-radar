@@ -229,7 +229,7 @@ void main() {
     vec3 n = vec3(vP, mu);
     float tLoc = uTeff * surfaceTemp(vec3(dot(n, uE1), dot(n, uE2), dot(n, uPole)), mu);
     // Limb darkening at the star's own temperature; the limb is redder than the centre because each colour darkens by its own law.
-    disc = uColour * limbT(mu, tLoc, uTeff);
+    disc = emissive(uColour * limbT(mu, tLoc, uTeff), mu);
   } else {
     // The oblate spheroid through the measured radii: JS twin rotatorPoint().
     float m = 1.0 / (uK * uK) - 1.0;
@@ -249,7 +249,7 @@ void main() {
     float rr = length(P);
     vec3 g = -P / (rr * rr * rr) + 2.0 * uC * (P - dot(P, uPole) * uPole);
     float tLoc = uTeff * pow(length(g), uBeta) * surfaceTemp(vec3(dot(n, uE1), dot(n, uE2), dot(n, uPole)), mu);
-    disc = uColour * limbT(mu, tLoc, uTeff);
+    disc = emissive(uColour * limbT(mu, tLoc, uTeff), mu);
     // The ellipse the spheroid casts: semi-minor b along the axis's shadow on the picture, 1 across it.
     float b = sqrt(uPole.z * uPole.z + uK * uK * (1.0 - uPole.z * uPole.z));
     float l = length(uPole.xy);
@@ -289,7 +289,7 @@ export function createStarDisc(scene, opts = {}) {
       // the surface (scene/starsurface.js)
       uTime: { value: 0 }, uDetail: { value: 1 }, uCells: { value: 40 }, uCellsK: { value: 0 }, uGiant: { value: 0 }, uSoft: { value: 0 }, uConv: { value: 0 },
       uSpots: { value: 0 }, uSpotDT: { value: 0.3 }, uSpotScale: { value: 5.5 }, uCellsFade: { value: 1 }, uSpotLat: { value: new THREE.Vector2(0, 0) }, uFaculae: { value: 0 }, uChromo: { value: 0 }, uCorona: { value: 0 },
-      uProms: { value: 0 }, uEnvelope: { value: 0 }, uGlare: { value: 0.6 }, uSeed: { value: 0 },
+      uProms: { value: 0 }, uEnvelope: { value: 0 }, uGlare: { value: 0.6 }, uGlareW: { value: 1 }, uLift: { value: 1 }, uWhite: { value: 0 }, uPolar: { value: 0 }, uSeed: { value: 0 },
       uE1: { value: new THREE.Vector3(1, 0, 0) }, uE2: { value: new THREE.Vector3(0, 1, 0) },
     },
     transparent: true, depthTest: false, depthWrite: false, toneMapped: false, side: THREE.DoubleSide,
@@ -311,6 +311,7 @@ export function createStarDisc(scene, opts = {}) {
   const _v = new THREE.Vector3();
   const _pole = new THREE.Vector3();
   let poleScene = null; // the spin axis of a rotator, a unit vector in the scene
+  let wordsAsked = false;
   let look = null; // scene/starsurface.js starLook(): which features this star's surface and outer light have
   const bodyPole = new THREE.Vector3(0, 1, 0); // the axis the drawn surface turns about, scene axes (the rotator's own when it has one)
   const _e1 = new THREE.Vector3();
@@ -338,7 +339,7 @@ export function createStarDisc(scene, opts = {}) {
     un.uGiant.value = look.giantCells; un.uSoft.value = look.soft; un.uConv.value = look.conv; un.uSpots.value = look.spots; un.uSpotDT.value = look.spotDT; un.uSpotScale.value = look.spotScale;
     un.uSpotLat.value.set(Math.sin(look.spotLat[0] * DEG), Math.sin(look.spotLat[1] * DEG));
     un.uFaculae.value = look.faculae; un.uChromo.value = look.chromo; un.uCorona.value = look.corona; un.uProms.value = look.proms;
-    un.uEnvelope.value = look.envelope; un.uGlare.value = look.glare; un.uSeed.value = look.seed;
+    un.uEnvelope.value = look.envelope; un.uGlare.value = look.glare; un.uGlareW.value = look.glareWidth; un.uLift.value = look.lift; un.uWhite.value = look.white; un.uPolar.value = look.polar; un.uSeed.value = look.seed;
     // A round star's drawn axis: a direction seeded by the star (nobody measured it); a rotator's is its own, below.
     { const a = 0.25 + 0.9 * look.seed, b = 40 * look.seed; bodyPole.set(Math.sin(a) * Math.cos(b), Math.cos(a), Math.sin(a) * Math.sin(b)).normalize(); }
     // A flattened star: the shape, the darkening law and the axis, as the paper has them. A frame other than the Sun's is not drawn flat.
@@ -359,6 +360,10 @@ export function createStarDisc(scene, opts = {}) {
         material.uniforms.uK.value = law.k;
         material.uniforms.uC.value = law.c;
         material.uniforms.uBeta.value = law.beta;
+        // a measured spinner is drawn a little brighter, so its hot white-blue poles and its cooler, dimmer, redder equator read
+        // as light (the lead's review of #1578, with CHARA's Altair as the reference); the ratio between them is von Zeipel's
+        material.uniforms.uLift.value = (look ? look.lift : 1) + 0.3;
+        material.uniforms.uWhite.value = Math.max(material.uniforms.uWhite.value, 0.45);
       }
     }
   }
@@ -372,6 +377,8 @@ export function createStarDisc(scene, opts = {}) {
       placedFor = '';
       // A star measured to be flattened by its spin (internal #276): its numbers, and the words for them, are modules fetched the first time
       // a star with a measured width is chosen (a few dozen); then the disc is placed again and `opts.changed` repaints the card, which prints them too.
+      // The card's "Surface: illustrative" row (copy/en.stars.js): its words come with the first star chosen.
+      if (record && !wordsAsked) { wordsAsked = true; import('../copy/en.stars.js').then(() => { if (opts.changed) opts.changed(); }).catch(() => {}); }
       if (record && record.meta && record.meta.measuredRadiusSuns > 0 && record.meta.rotator === undefined) {
         const rec = record;
         rec.meta.rotator = null; // asked once

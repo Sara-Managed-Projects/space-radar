@@ -826,6 +826,7 @@ export const COPY = {
       "belt": "حزام الكويكبات",
       "beyondNeptune": "ما وراء نبتون",
       "round": "حول {world}",
+      "passing": "مرور بـ {world}",
       "inCon": "في {con}",
       "onWorld": "على {world}",
       "centre": "مركز النظام الشمسي",
@@ -5510,6 +5511,10 @@ Object.assign(COPY, {
     "widthPole": "العرض من قطب إلى قطب",
     "spin": "الدوران",
     "spinShape": "مفلطح بسبب دورانه السريع: القطبان نحو {pole} كلفن، وخط الاستواء نحو {eq} كلفن (نموذج مضبوط على صور التلسكوبات)",
+  },
+  "starSurface": {
+    "row": "السطح",
+    "value": "توضيحي: مرسوم وفق نوع النجم، من حرارته وحجمه",
   },
   "deepTime": {
     "title": "الزمن العميق",

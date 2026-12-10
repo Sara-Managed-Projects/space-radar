@@ -1902,6 +1902,13 @@ export const REAL_MODELS = {
     churyumov: { file: 'comet-67p.glb', colour: 'asteroid', tint: '#49423B', world: true, relief: true, name: '67P/Churyumov-Gerasimenko', klass: ['comet'], spinWords: 'comet', seen: 'comet', keepTails: { x: 0.5, scale: 2.4 },
       // The SHAP5 dataset RO-C-MULTI-5-67P-SHAPE-V2.0: pole RA 69.4, Dec +64.1 (+-0.2), 12.4041 h a turn before perihelion (the rate changed at every pass).
       spin: { poleRaDeg: 69.4, poleDecDeg: 64.1, w0Deg: 0, wDegPerDay: 696.5438847 } },
+    // The three comets other spacecraft flew past (internal #888 batch 3): Deep Impact and Stardust-NeXT at Tempel 1, EPOXI at Hartley 2, Stardust at
+    // Wild 2, each from the plate model its imaging team published on the Planetary Data System (registry/models.yaml). Matched by surname and the
+    // number, as 67P is, and klass-gated to comets: "Wild 2" and "Tempel 1" are word-matched, so Tempel-Tuttle (55P) and 'Wild 1' never wear them.
+    // No spin is given: a comet's turn changes at every perihelion and the datasets' own poles are for the flyby only. The tint is the app's comet-nucleus black, #26231F (scene/cometlook.js).
+    'tempel 1': { file: 'comet-9p-tempel1.glb', colour: 'asteroid', tint: '#26231F', world: true, name: '9P/Tempel 1', klass: ['comet'], spinWords: 'comet', seen: 'comet', keepTails: { x: 0.5, scale: 2.4 } },
+    'hartley 2': { file: 'comet-103p-hartley2.glb', colour: 'asteroid', tint: '#26231F', world: true, name: '103P/Hartley 2', klass: ['comet'], spinWords: 'comet', seen: 'comet', keepTails: { x: 0.5, scale: 2.4 } },
+    'wild 2': { file: 'comet-81p-wild2.glb', colour: 'asteroid', tint: '#26231F', world: true, name: '81P/Wild 2', klass: ['comet'], spinWords: 'comet', seen: 'comet', keepTails: { x: 0.5, scale: 2.4 } },
     // 0079 B1: end
     // 0079 B2: begin -- SATURN'S SMALL MOONS IN THEIR CASSINI SHAPES (release 1.9.0, internal #1066). Each from the Planetary Data System's
     // Saturn Small Moon Shape Models (Thomas, Joseph and Ansty 2018; registry/models.yaml, scripts/gen_smallmoon_shapes.mjs), klass-gated
