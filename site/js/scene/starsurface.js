@@ -385,7 +385,8 @@ vec3 outerLight(float r, float edge, float phi, vec3 colour) {
   float hw = h / uGlareW;
   float glare = uGlare * (0.17 * exp(-hw * 9.0) + 0.065 / (1.0 + hw * hw * 12.0));
   // the light bleeding over the limb: a narrow bright skirt hugging the disc, so the edge glows instead of ending like paper
-  glare += uGlare * 0.3 * exp(-h * 30.0);
+  // (faint: the eye's glare at the limb is never brighter than the limb itself, or a cool star gets a drawn outline)
+  glare += uGlare * 0.07 * exp(-h * 18.0);
   col += colour * glare;
   vec3 ring = vec3(cos(phi), sin(phi), 0.0);
   float t = uTime;

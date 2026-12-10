@@ -360,6 +360,10 @@ export function createStarDisc(scene, opts = {}) {
         material.uniforms.uK.value = law.k;
         material.uniforms.uC.value = law.c;
         material.uniforms.uBeta.value = law.beta;
+        // a measured spinner is drawn a little brighter, so its hot white-blue poles and its cooler, dimmer, redder equator read
+        // as light (the lead's review of #1578, with CHARA's Altair as the reference); the ratio between them is von Zeipel's
+        material.uniforms.uLift.value = (look ? look.lift : 1) + 0.3;
+        material.uniforms.uWhite.value = Math.max(material.uniforms.uWhite.value, 0.45);
       }
     }
   }
