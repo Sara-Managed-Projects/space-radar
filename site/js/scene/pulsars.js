@@ -38,7 +38,7 @@ const OBLIQUITY = 23.4392911 * DEG;
 /** The magnetic axis's tilt from the spin axis, degrees: chosen (the Crab's is not agreed; 45 shows both beams sweeping). */
 export const MAG_TILT_DEG = 45;
 /** A beam's length on screen, CSS pixels from the pulsar: a picture of a beam, not its reach. The selected pulsar's is longer. */
-export const BEAM_PX = 110;
+export const BEAM_PX = 42;
 export const BEAM_PX_SELECTED = 200;
 
 /**
@@ -246,7 +246,9 @@ export function createPulsars(scene) {
       const u = b.mesh.material.uniforms;
       u.uM.value.set(mx, my, mz).transformDirection(camera.matrixWorldInverse);
       u.uViewH.value = viewH;
-      u.uPx.value = b.row.record.id === selectedId ? BEAM_PX_SELECTED : BEAM_PX;
+      const sel = b.row.record.id === selectedId;
+      u.uPx.value = sel ? BEAM_PX_SELECTED : BEAM_PX;
+      u.uOpacity.value = sel ? 1 : 0.5; // the others' beams are a hint, not nine sticks across the galaxy
     });
   }
 
