@@ -326,8 +326,8 @@ export const REAL_MODELS = {
     ...R14M2('o3b.glb', 'O3B ', 'O3b ', [[39188, 'FM5'], [39189, 'FM4'], [39190, 'FM2'], [39191, 'PFM'], [40079, 'FM3'], [40080, 'FM7'], [40081, 'FM6'], [40082, 'FM8'], [40348, 'FM10'], [40349, 'FM11'], [40350, 'FM12'], [40351, 'FM9'], [43231, 'FM15'], [43232, 'FM16'], [43233, 'FM14'], [43234, 'FM13'], [44112, 'FM20'], [44113, 'FM19'], [44114, 'FM17'], [44115, 'FM18']]),
     // globalstar-2 (public #1154): 25 craft by number, from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('globalstar-2.glb', 'GLOBALSTAR ', 'Globalstar ', [[37188, 'M079'], [37189, 'M074'], [37190, 'M076'], [37191, 'M077'], [37192, 'M075'], [37193, 'M073'], [37739, 'M083'], [37740, 'M088'], [37741, 'M091'], [37742, 'M085'], [37743, 'M081'], [37744, 'M089'], [38040, 'M084'], [38041, 'M080'], [38042, 'M082'], [38043, 'M092'], [38044, 'M090'], [38045, 'M086'], [39072, 'M097'], [39073, 'M093'], [39074, 'M094'], [39075, 'M096'], [39076, 'M078'], [39077, 'M095'], [52888, 'M087']]),
-    // o3b-mpower (public #1156): 12 craft by number, from the issue's own table of the live saved data of 2026-10-12
-    ...R14M2('o3b-mpower.glb', 'O3B MPOWER F', 'O3b mPOWER F', [[54755, '1'], [54756, '2'], [56367, '4'], [56368, '3'], [58346, '5'], [58347, '6'], [62362, '7'], [62363, '8'], [64866, '9'], [64867, '10'], [100686, '11'], [100688, '13']]),
+    // o3b-mpower (public #1156): 13 craft by number (F12 added 2026-12-10, it was the one missing), from the issue's own table of the live saved data of 2026-10-12
+    ...R14M2('o3b-mpower.glb', 'O3B MPOWER F', 'O3b mPOWER F', [[54755, '1'], [54756, '2'], [56367, '4'], [56368, '3'], [58346, '5'], [58347, '6'], [62362, '7'], [62363, '8'], [64866, '9'], [64867, '10'], [100686, '11'], [100687, '12'], [100688, '13']]),
     // 0078 r14-m2: end
     25544: { file: 'iss.glb', colour: 'station', name: 'International Space Station', catalogue: 'ISS (ZARYA)' },
     // NAUKA AND POISK ARE PARTS OF THE ISS, catalogued separately because they were launched
