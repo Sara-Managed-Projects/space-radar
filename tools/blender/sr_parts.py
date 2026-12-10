@@ -86,3 +86,43 @@ def finish(name, shade_deg=30):
     sb.weld(ob)
     sb.shade(ob, shade_deg)
     return ob
+
+
+def dish(mat, c, axis_dir, radius, depth, n_theta=28, n_r=5, thickness=0.012):
+    """A shallow paraboloid (vertex `depth` behind the rim plane) opening along `axis_dir` (a vector in app axes), rim centre c; two skins `thickness` apart so it shows from both sides.
+    Returns (u, w, ax): the two in-plane unit vectors and the unit axis, for placing ribs."""
+    b = _bm(mat)
+    ax = [float(v) for v in axis_dir]
+    n = math.sqrt(sum(v * v for v in ax))
+    ax = [v / n for v in ax]
+    ref = (0.0, 1.0, 0.0) if abs(ax[1]) < 0.9 else (1.0, 0.0, 0.0)
+    u = [ax[1] * ref[2] - ax[2] * ref[1], ax[2] * ref[0] - ax[0] * ref[2], ax[0] * ref[1] - ax[1] * ref[0]]
+    un = math.sqrt(sum(v * v for v in u))
+    u = [v / un for v in u]
+    w = [ax[1] * u[2] - ax[2] * u[1], ax[2] * u[0] - ax[0] * u[2], ax[0] * u[1] - ax[1] * u[0]]
+    want = P(*ax)
+    for off, sign in ((0.0, 1), (-thickness, -1)):
+        rings = []
+        for i in range(n_r + 1):
+            r = radius * i / n_r
+            z = -depth + depth * (r / radius) ** 2 + off
+            ring = []
+            for k in range(n_theta if i else 1):
+                a = 2 * math.pi * k / n_theta
+                x, y = r * math.cos(a), r * math.sin(a)
+                ring.append(b.verts.new(P(*[c[j] + u[j] * x + w[j] * y + ax[j] * z for j in range(3)])))
+            rings.append(ring)
+        faces = []
+        for i in range(n_r):
+            for k in range(n_theta):
+                k1 = (k + 1) % n_theta
+                if i == 0:
+                    faces.append(b.faces.new((rings[0][0], rings[1][k1], rings[1][k])))
+                else:
+                    faces.append(b.faces.new((rings[i][k], rings[i][k1], rings[i + 1][k1], rings[i + 1][k])))
+        for f in faces:
+            f.normal_update()
+            d = sum(f.normal[j] * want[j] for j in range(3))
+            if (d < 0) == (sign > 0):  # the front skin faces +axis, the back skin faces -axis
+                f.normal_flip()
+    return u, w, ax
