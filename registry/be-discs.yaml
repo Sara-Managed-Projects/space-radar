@@ -1,0 +1,37 @@
+# The discs of the Be stars (the stars-next package): a fast-spinning hot star that sheds gas from its equator into a thin
+# disc turning round it, which glows in hydrogen light. scene/stardisc.js draws the disc round the close-up star.
+#
+# WHAT IS MEASURED. Each row is an interferometer's fit of the disc on the sky: its size (the half width at half maximum of its
+# light, given here over the star's own angular radius, so in stellar radii), the position angle of its major axis, and its
+# inclination (the angle of the spin axis from our line of sight). The spin axis is square to the major axis, in the plane of
+# the sky's projection, tilted by the inclination: which pole faces us is not measured. WHAT IS NOT: the disc's brightness, colour
+# (hydrogen-alpha pink; the K-band light the size was measured in is infrared) and thickness, and its fall-off past the measured
+# size, are drawn.
+#
+# FIELDS. hip, name; disc_hwhm_stars (the disc's half width at half maximum over the star's angular radius); major_pa_deg
+# (east of north); inclination_deg; band (the light the size was measured in); source (the paper, table and the numbers read).
+version: 1
+read_on: 2026-12-11
+
+discs:
+  - hip: 4427
+    name: gamma Cassiopeiae
+    disc_hwhm_stars: 2.77
+    major_pa_deg: 38.2
+    inclination_deg: 43.8
+    band: K
+    source: "Touhami et al. 2013, ApJ 768, 128 (arXiv:1302.6135), Table 7, CHARA K band: disc FWHM 1.236 +/- 0.063 mas, axis ratio 0.722, major-axis PA 38.2 +/- 5.0 deg, star's angular diameter 0.446 mas; the half width over the star's radius is 1.236 / 0.446 = 2.77, the inclination of a thin disc arccos(0.722) = 43.8 deg (Stee et al. 2012 find 42 +/- 4 deg in hydrogen-alpha) (read 2026-12-11)"
+  - hip: 26451
+    name: zeta Tauri
+    disc_hwhm_stars: 4.02
+    major_pa_deg: 125.4
+    inclination_deg: 81.5
+    band: K
+    source: "Touhami et al. 2013, ApJ 768, 128 (arXiv:1302.6135), Table 7, CHARA K band: disc FWHM 1.790 +/- 0.073 mas, axis ratio 0.148, major-axis PA 125.4 +/- 1.3 deg, star's angular diameter 0.445 mas; half width over radius 1.790 / 0.445 = 4.02, inclination of a thin disc arccos(0.148) = 81.5 deg (Carciofi et al. 2009 model it nearly edge-on) (read 2026-12-11)"
+  - hip: 78401
+    name: delta Scorpii
+    disc_hwhm_stars: 9.1
+    major_pa_deg: -12
+    inclination_deg: 30
+    band: H-alpha
+    source: "Meilland et al. 2011, A&A 532, A80 (arXiv:1106.1746): hydrogen-alpha disc 4.8 +/- 1.5 mas across, major axis at PA -12 +/- 7 deg, inclination 30 deg (from the binary's orbit), star 8.5 R_sun at 150 pc, so 0.527 mas across; half width over radius 4.8 / 0.527 = 9.1 (read 2026-12-11)"

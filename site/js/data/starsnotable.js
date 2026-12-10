@@ -200,9 +200,9 @@ export const STARS_NOTABLE = [
     "name": "Achernar",
     "why": "It spins so fast it is 35% wider at the equator than pole to pole: in 2015, the least spherical star known in the Milky Way.",
     "source": "https://en.wikipedia.org/wiki/Achernar (read 2026-09-22)",
-    "radius_suns": 12.0,
-    "radius_err_suns": 0.4,
-    "physical_source": "https://arxiv.org/abs/astro-ph/0306277 (read 2026-11-04)"
+    "radius_suns": 9.16,
+    "radius_err_suns": 0.23,
+    "physical_source": "https://www.aanda.org/articles/aa/full_html/2014/09/aa24144-14/aa24144-14.html (read 2026-12-11)"
   },
   {
     "hip": 97649,

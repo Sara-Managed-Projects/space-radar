@@ -5621,6 +5621,10 @@ Object.assign(COPY, {
     "procyon-b": "Une naine blanche froide qui tourne autour de Procyon en 41 ans : 0,6 masse solaire dans une boule un peu plus grande que la Terre. Sa profondeur sur notre ligne de visée n’est pas mesurée.",
     "40-eri-b": "Une naine blanche et sa compagne naine rouge, qui tournent l’une autour de l’autre en 230 ans, à 415 ua de 40 Eridani A. Leur profondeur sur notre ligne de visée n’est pas mesurée.",
   },
+  "beDisc": {
+    "row": "Disque",
+    "value": "Mesuré par interférométrie : sa taille et son inclinaison ; sa lueur est dessinée",
+  },
   "rotators": {
     "widthEq": "Largeur à l’équateur",
     "widthPole": "Largeur d’un pôle à l’autre",

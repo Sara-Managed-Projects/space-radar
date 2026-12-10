@@ -18,6 +18,17 @@ export const STAR_ROTATORS = {
     "pole_pa_err_deg": 6,
     "beta": 0.231
   },
+  "7588": {
+    "polar_radius_suns": 6.78,
+    "polar_radius_err_suns": 0.17,
+    "teff_pole_k": 17124,
+    "teff_eq_k": 12673,
+    "inclination_deg": 60.6,
+    "inclination_err_deg": 5.5,
+    "pole_pa_deg": 216.9,
+    "pole_pa_err_deg": 0.4,
+    "beta": 0.166
+  },
   "97649": {
     "polar_radius_suns": 1.565,
     "polar_radius_err_suns": 0.014,

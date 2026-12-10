@@ -854,6 +854,8 @@ export function rightNowRows(record, m, passInfo) {
     // The surface the close-up star wears (scene/starsurface.js) is drawn by its kind, not photographed, and the card says so.
     // COPY.starSurface is a later section (copy/en.stars.js), fetched with the disc: until it is here the row is not printed.
     if (width !== null && width > 0 && COPY.starSurface) rows.push([COPY.starSurface.row, COPY.starSurface.value]);
+    // A Be star's disc (registry/be-discs.yaml, drawn by scene/stardisc.js): what of it is measured, in words (COPY.beDisc comes with the disc's row).
+    if (md.beDisc && COPY.beDisc) rows.push([COPY.beDisc.row, COPY.beDisc.value]);
     const widthSource = pick(md, 'widthSource');
     if (width !== null && width > 0 && md.widthFrom === 'measured' && widthSource) rows.push([R.widthSource, String(widthSource)]);
     const hip = pick(md, 'hip');

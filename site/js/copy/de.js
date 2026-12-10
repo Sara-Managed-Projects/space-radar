@@ -5618,6 +5618,10 @@ Object.assign(COPY, {
     "procyon-b": "Ein kühler Weißer Zwerg, der Prokyon alle 41 Jahre umkreist: 0,6 Sonnenmassen in einer Kugel etwas größer als die Erde. Seine Tiefe entlang unserer Sichtlinie ist nicht gemessen.",
     "40-eri-b": "Ein Weißer Zwerg und sein Partner, ein Roter Zwerg, die einander alle 230 Jahre umkreisen, 415 AE von 40 Eridani A. Ihre Tiefe entlang unserer Sichtlinie ist nicht gemessen.",
   },
+  "beDisc": {
+    "row": "Scheibe",
+    "value": "Mit Interferometrie gemessen: Größe und Neigung; ihr Leuchten ist gezeichnet",
+  },
   "rotators": {
     "widthEq": "Durchmesser am Äquator",
     "widthPole": "Durchmesser von Pol zu Pol",

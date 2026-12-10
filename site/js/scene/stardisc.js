@@ -193,6 +193,9 @@ uniform float uOpacity;
 uniform float uTeff;
 uniform float uExtent;  // how many radii the quad reaches: EXTENT, more while the disc is small and its halo is not
 uniform float uRadPx;   // the disc's radius on the screen, device pixels
+uniform float uBe;      // 1: a Be star's disc is drawn (registry/be-discs.yaml)
+uniform float uBeR;     // its half width at half maximum, stellar radii
+uniform vec3 uBeN;      // its normal (the spin axis), view space
 uniform float uHaloK;   // the mid halo's own opacity: from a third of a pixel of radius, ahead of the disc's
 uniform float uMid;     // 1 while the disc is a few pixels (the mid tier: a soft disc in a halo), 0 once it is large
 // A rotator (internal #276): 1.0 for a flattened star. k = polar over equatorial radius, c = the Roche constant, beta = the darkening
@@ -273,7 +276,32 @@ void main() {
   }
   vec3 col = disc * cover + outer * (1.0 - cover);
   float a = cover;
-  if (cover <= 0.002 && max(outer.r, max(outer.g, outer.b)) * uOpacity + max(midLight.r, max(midLight.g, midLight.b)) <= 0.002) discard;
+  // A BE STAR'S DISC (registry/be-discs.yaml): the gas shed from its equator, a thin disc in the equatorial plane (normal uBeN, view
+  // space) whose light falls off as a Gaussian of the measured half width uBeR (stellar radii), in hydrogen pink. Where the
+  // line of sight meets the disc behind the star the star hides it; in front, it lies over the star. Seen nearly edge-on it is a
+  // thin band. Brightness, colour, thickness and the fall-off past the measured size are drawn.
+  float beA = 0.0;
+  if (uBe > 0.5) {
+    float nz = uBeN.z;
+    float edgeOn = 1.0 - smoothstep(0.08, 0.2, abs(nz));
+    float rrPlane = 0.0, zd = 0.0;
+    if (abs(nz) > 0.02) { zd = -(uBeN.x * vP.x + uBeN.y * vP.y) / nz; rrPlane = length(vec3(vP, zd)); }
+    float nxy = max(length(uBeN.xy), 1e-4);
+    float band = abs(dot(vP, uBeN.xy / nxy));                    // how far off the disc's line on the picture, edge-on
+    float rrBand = length(vP);
+    float rr = mix(rrPlane, rrBand, edgeOn);
+    float t = rr / uBeR;
+    float dens = exp(-0.693 * t * t) * smoothstep(1.0, 1.12, rr);
+    float face = mix(0.32 + 0.12 * min(4.0, 1.0 / max(abs(nz), 0.05)), 0.9 * exp(-band * band / 0.012), edgeOn);
+    beA = clamp(dens * face, 0.0, 0.85);
+    // behind the star: hidden where the star is drawn
+    bool behind = edgeOn < 0.5 ? (r < edge && zd < sqrt(max(0.0, 1.0 - r * r))) : (r < edge && dot(vP, uBeN.xy) < 0.0);
+    if (behind) beA *= 1.0 - cover;
+    vec3 hCol = mix(vec3(1.0, 0.36, 0.44), uColour, 0.3);
+    col = col * (1.0 - 0.5 * beA) + hCol * beA;
+    a = max(a, beA * 0.6);
+  }
+  if (cover <= 0.002 && beA <= 0.002 && max(outer.r, max(outer.g, outer.b)) * uOpacity + max(midLight.r, max(midLight.g, midLight.b)) <= 0.002) discard;
   // Premultiplied: the disc hides the stars behind it, the glow is added to them.
   gl_FragColor = vec4(col * uOpacity + midLight * (1.0 - cover * uOpacity), a * uOpacity);
   #include <colorspace_fragment>
@@ -284,7 +312,7 @@ export function createStarDisc(scene, opts = {}) {
   const material = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG,
     uniforms: {
-      uSize: { value: 0 }, uExtent: { value: EXTENT }, uRadPx: { value: 0 }, uMid: { value: 0 }, uHaloK: { value: 0 }, uColour: { value: new THREE.Color(1, 1, 1) }, uOpacity: { value: 0 }, uTeff: { value: SUN_TEFF_K },
+      uSize: { value: 0 }, uExtent: { value: EXTENT }, uRadPx: { value: 0 }, uMid: { value: 0 }, uHaloK: { value: 0 }, uBe: { value: 0 }, uBeR: { value: 3 }, uBeN: { value: new THREE.Vector3(0, 0, 1) }, uColour: { value: new THREE.Color(1, 1, 1) }, uOpacity: { value: 0 }, uTeff: { value: SUN_TEFF_K },
       uRot: { value: 0 }, uK: { value: 1 }, uC: { value: 0 }, uBeta: { value: 0 }, uPole: { value: new THREE.Vector3(0, 0, 1) },
       // the surface (scene/starsurface.js)
       uTime: { value: 0 }, uDetail: { value: 1 }, uCells: { value: 40 }, uCellsK: { value: 0 }, uGiant: { value: 0 }, uSoft: { value: 0 }, uConv: { value: 0 },
@@ -311,6 +339,7 @@ export function createStarDisc(scene, opts = {}) {
   const _v = new THREE.Vector3();
   const _pole = new THREE.Vector3();
   let poleScene = null; // the spin axis of a rotator, a unit vector in the scene
+  let beScene = null; // a Be star's disc normal, scene axes
   let wordsAsked = false;
   let look = null; // scene/starsurface.js starLook(): which features this star's surface and outer light have
   const bodyPole = new THREE.Vector3(0, 1, 0); // the axis the drawn surface turns about, scene axes (the rotator's own when it has one)
@@ -342,6 +371,20 @@ export function createStarDisc(scene, opts = {}) {
     un.uEnvelope.value = look.envelope; un.uGlare.value = look.glare; un.uGlareW.value = look.glareWidth; un.uLift.value = look.lift; un.uWhite.value = look.white; un.uPolar.value = look.polar; un.uSeed.value = look.seed;
     // A round star's drawn axis: a direction seeded by the star (nobody measured it); a rotator's is its own, below.
     { const a = 0.25 + 0.9 * look.seed, b = 40 * look.seed; bodyPole.set(Math.sin(a) * Math.cos(b), Math.cos(a), Math.sin(a) * Math.sin(b)).normalize(); }
+    // A Be star's disc (registry/be-discs.yaml): its normal from the measured major axis (the spin axis is square to it on the sky)
+    // and inclination; the surface turns about it too.
+    beScene = null;
+    material.uniforms.uBe.value = 0;
+    const be = record.meta && record.meta.beDisc;
+    if (be && be.disc_hwhm_stars > 0 && (record.frame || SUN_INERTIAL) === SUN_INERTIAL && record.pos) {
+      const n = poleDirection(record.pos, be.inclination_deg, be.major_pa_deg + 90);
+      if (Number.isFinite(n.x)) {
+        beScene = new THREE.Vector3(n.x, n.z, -n.y).normalize(); // the axis remap of scene/stage.js
+        bodyPole.copy(beScene);
+        material.uniforms.uBe.value = 1;
+        material.uniforms.uBeR.value = be.disc_hwhm_stars;
+      }
+    }
     // A flattened star: the shape, the darkening law and the axis, as the paper has them. A frame other than the Sun's is not drawn flat.
     poleScene = null;
     material.uniforms.uRot.value = 0;
@@ -378,6 +421,17 @@ export function createStarDisc(scene, opts = {}) {
       // A star measured to be flattened by its spin (internal #276): its numbers, and the words for them, are modules fetched the first time
       // a star with a measured width is chosen (a few dozen); then the disc is placed again and `opts.changed` repaints the card, which prints them too.
       // The card's "Surface: illustrative" row (copy/en.stars.js): its words come with the first star chosen.
+      // A Be star's disc (registry/be-discs.yaml): its row is fetched the first time a star with a Hipparcos number is chosen.
+      if (record && record.meta && record.meta.hip && record.meta.beDisc === undefined) {
+        const rec = record;
+        rec.meta.beDisc = null; // asked once
+        Promise.all([import('../data/bediscs.js'), import('../copy/en.stars.js')]).then(([m]) => {
+          const row = m.BE_DISCS[rec.meta.hip];
+          if (!row) return;
+          rec.meta.beDisc = row; placedFor = '';
+          if (opts.changed) opts.changed();
+        }).catch(() => {});
+      }
       if (record && !wordsAsked) { wordsAsked = true; import('../copy/en.stars.js').then(() => { if (opts.changed) opts.changed(); }).catch(() => {}); }
       if (record && record.meta && record.meta.measuredRadiusSuns > 0 && record.meta.rotator === undefined) {
         const rec = record;
@@ -425,7 +479,12 @@ export function createStarDisc(scene, opts = {}) {
       // The mid tier: under MID_TO_PX of radius the quad reaches MID_HALO_PX beyond the edge, and the halo fades out as the disc grows.
       const dpr = renderer && renderer.getPixelRatio ? renderer.getPixelRatio() : 1;
       const mid = 1 - Math.min(1, Math.max(0, (radiusPx - MID_FROM_PX) / (MID_TO_PX - MID_FROM_PX)));
-      const ext = mid > 0 && radiusPx > 0 ? Math.max(EXTENT, 1 + MID_HALO_PX / radiusPx) : EXTENT;
+      let ext = mid > 0 && radiusPx > 0 ? Math.max(EXTENT, 1 + MID_HALO_PX / radiusPx) : EXTENT;
+      // a Be star's disc reaches past the glow: the quad reaches three of its half widths
+      if (beScene) {
+        ext = Math.max(ext, 3 * material.uniforms.uBeR.value);
+        material.uniforms.uBeN.value.copy(beScene).transformDirection(camera.matrixWorldInverse);
+      }
       material.uniforms.uMid.value = mid;
       material.uniforms.uExtent.value = ext;
       material.uniforms.uRadPx.value = radiusPx * dpr;

@@ -122,6 +122,8 @@ jobs:
         run: python3 scripts/gen_stars_notable_js.py --check
       - name: "the white dwarfs that circle bright stars: data/starcompanions.js matches registry/star-companions.yaml"
         run: python3 scripts/gen_star_companions_js.py --check
+      - name: "the Be stars' discs: data/bediscs.js matches registry/be-discs.yaml"
+        run: python3 scripts/gen_be_discs_js.py --check
       - name: The level-of-detail mirror matches the registry (spec 0028)
         run: python3 scripts/gen_lod_js.py --check
       # Spec 0035: the browser reads which file is which bed, and the credit it prints, from this.
@@ -1216,6 +1218,8 @@ jobs:
         run: node tests/test_starsurface.mjs
       - name: "the white dwarfs that circle bright stars, on their papers' orbits"
         run: node tests/test_companions.mjs
+      - name: "the Be stars' discs from interferometry, and Achernar as a measured fast rotator"
+        run: node tests/test_be_discs.mjs
       - name: "the Sun close up: limb darkening, today's sunspot groups"
         run: node tests/test_sun.mjs
       - name: "Use my location is rounded to 0.1 degree before anything keeps, shows or uses it (spec 0051 req 3, internal #137)"
