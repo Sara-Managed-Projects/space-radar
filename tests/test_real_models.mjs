@@ -791,7 +791,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   // GOES and TDRS: one NASA file for craft of different generations is the kind of thing, and says so
   for (const name of ['GOES 14', 'GOES 19', 'TDRS 5', 'TDRS 12']) {
     const got = realModelFor(sat(70010, name));
-    check(got && got.generic === true && /^(goes|tdrs)\.glb$/.test(got.file), `${name} wears NASA's file as the kind of thing (${JSON.stringify(got)})`);
+    check(got && got.generic === true && (/^goes\.glb$/.test(got.file) || (name === 'TDRS 5' ? got.file === 'tdrs-gen1.glb' : got.file === 'tdrs-gen2.glb')), `${name} wears NASA's file as the kind of thing (${JSON.stringify(got)})`);
   }
   // the landers that had a file of their design in the library and wore the generic lander
   const site = (id) => realModelFor({ id, name: id, klass: 'site', meta: { siteShape: 'lander' } });

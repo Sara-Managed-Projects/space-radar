@@ -1932,7 +1932,14 @@ export const REAL_MODELS = {
     ceres: { file: 'dwarf-ceres.glb', colour: 'asteroid', name: '1 Ceres', klass: ['asteroid'], map: '2k_ceres_dawn.webp', mapped: 'dawn' },
     // 2026-11-16: `generic`, as GOES below. TDRS 3 to 7 are the first generation (TRW) and 8 to 13 are Boeing's second and third; NASA's file is one craft and its
     // listing ("Tracking and Data Relay Satellites (TDRS) (A)") does not say which, so the card says "the kind of thing" and is titled by the catalogue's own name.
-    tdrs: { file: 'tdrs.glb', colour: 'satellite', name: 'a Tracking and Data Relay Satellite', klass: ['satellite'], generic: true },
+    // 2026-12-10: NASA's richer TDRS files by generation. TDRS 3 to 7 are the first generation (TRW: two gold mesh dishes, boxy panels): NASA's "(E)" file; TDRS 8 to 13 are the
+    // second and third (Boeing: two big lattice mesh dishes, a multiple-access tile array, long panels): NASA's "(B)" file. NASA's listing names no craft, so the pairing is read off
+    // the pictures and the card still says "the kind of thing"; the old one-file stand-in ("(A)", 710 triangles) is gone.
+    'tdrs 3': { file: 'tdrs-gen1.glb', colour: 'satellite', name: 'a Tracking and Data Relay Satellite', klass: ['satellite'], generic: true },
+    'tdrs 5': { file: 'tdrs-gen1.glb', colour: 'satellite', name: 'a Tracking and Data Relay Satellite', klass: ['satellite'], generic: true },
+    'tdrs 6': { file: 'tdrs-gen1.glb', colour: 'satellite', name: 'a Tracking and Data Relay Satellite', klass: ['satellite'], generic: true },
+    'tdrs 7': { file: 'tdrs-gen1.glb', colour: 'satellite', name: 'a Tracking and Data Relay Satellite', klass: ['satellite'], generic: true },
+    tdrs: { file: 'tdrs-gen2.glb', colour: 'satellite', name: 'a Tracking and Data Relay Satellite', klass: ['satellite'], generic: true },
     swift: { file: 'swift.glb', colour: 'telescope', name: 'Swift', klass: ['satellite', 'telescope'] },
     tess: { file: 'tess.glb', colour: 'telescope', name: 'TESS', klass: ['satellite', 'telescope'] },
     sdo: { file: 'sdo.glb', colour: 'telescope', name: 'Solar Dynamics Observatory', klass: ['satellite', 'telescope'] },
