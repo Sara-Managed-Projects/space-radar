@@ -26,8 +26,13 @@
 // brightness at the centre is Planck's law at T(mu) over Planck's law at T(1). The same three exponentials as the Sun's
 // (scene/sun.js, checked there against the measured 550 nm law), now at each star's Teff: a cool star's edge is
 // darker and redder than a hot star's. A real atmosphere is not grey; the card still calls the disc a model.
-// There is no surface: no spots, no granules, nothing anybody has seen. A star other than the Sun
-// has never been photographed as more than a few pixels, and this draws no more than that.
+// THE SURFACE AND THE LIGHT ROUND IT (the stars-next package, scene/starsurface.js): ILLUSTRATIVE, BY KIND. A star other than
+// the Sun has never been photographed as more than a few resolution elements, so nothing here is a map of a star. What is
+// physics is which features a star of this temperature, radius and class has and their order of size: boiling cells under
+// 7 000 K, sized by the pressure scale height (a red dwarf's tiny, a supergiant's a few giant ones), spots and faculae on
+// cool dwarfs, a chromosphere's rim, prominences and a corona on dwarfs with a convective envelope, a cool lopsided
+// envelope round a red supergiant, a smooth face and a long glare on hot stars and white dwarfs. Places, shapes and motion
+// are drawn. The surface turns and lives on the wall clock, sped up, and stands still under reduced motion.
 //
 // THE ROTATORS (internal #276). A few stars have been imaged by interferometers (CHARA, VLTI) and are measurably not round: they spin
 // so fast that the equator bulges, and gravity darkening makes the equator cooler and dimmer than the poles (Vega, Altair, Regulus,
@@ -128,6 +133,7 @@ export function poleDirection(u, inclinationDeg, positionAngleDeg) {
 import * as THREE from '../../vendor/three.module.min.js';
 import { stage } from './stage.js';
 import { kelvinToRgb } from './starfield.js';
+import { starLook, cellsDrawn, STAR_SURFACE_GLSL, SPIN_PERIOD_S } from './starsurface.js';
 
 const SUN_INERTIAL = 'sun-inertial';
 // The quad reaches this many radii out: the disc, and a glow that is gone by the edge.
@@ -186,6 +192,7 @@ uniform float uC;
 uniform float uBeta;
 uniform vec3 uPole;
 varying vec2 vP;
+${STAR_SURFACE_GLSL}
 const float HC_OVER_K = ${HC_OVER_K.toExponential(6)};
 float planck(float nm, float T) { return 1.0 / (exp(HC_OVER_K / (nm * T)) - 1.0); }
 // Limb darkening of a grey atmosphere, per colour: a surface whose effective temperature is tLoc, seen at cosine mu, over the
@@ -206,8 +213,12 @@ void main() {
     float px = fwidth(r) * 1.5;
     cover = 1.0 - smoothstep(1.0 - px, 1.0, r);
     float mu = sqrt(max(0.0, 1.0 - r * r));
+    // The surface (scene/starsurface.js): cells, spots and faculae as a change of the local temperature, at the point of the
+    // star's own turning frame under this pixel.
+    vec3 n = vec3(vP, mu);
+    float tLoc = uTeff * surfaceTemp(vec3(dot(n, uE1), dot(n, uE2), dot(n, uPole)), mu);
     // Limb darkening at the star's own temperature; the limb is redder than the centre because each colour darkens by its own law.
-    disc = uColour * limbT(mu, uTeff, uTeff);
+    disc = uColour * limbT(mu, tLoc, uTeff);
   } else {
     // The oblate spheroid through the measured radii: JS twin rotatorPoint().
     float m = 1.0 / (uK * uK) - 1.0;
@@ -226,7 +237,7 @@ void main() {
     vec3 P = v / uK;
     float rr = length(P);
     vec3 g = -P / (rr * rr * rr) + 2.0 * uC * (P - dot(P, uPole) * uPole);
-    float tLoc = uTeff * pow(length(g), uBeta);
+    float tLoc = uTeff * pow(length(g), uBeta) * surfaceTemp(vec3(dot(n, uE1), dot(n, uE2), dot(n, uPole)), mu);
     disc = uColour * limbT(mu, tLoc, uTeff);
     // The ellipse the spheroid casts: semi-minor b along the axis's shadow on the picture, 1 across it.
     float b = sqrt(uPole.z * uPole.z + uK * uK * (1.0 - uPole.z * uPole.z));
@@ -234,11 +245,12 @@ void main() {
     float cu = (l > 1e-4 && r > 1e-6) ? dot(vP, uPole.xy) / (l * r) : 0.0;
     edge = 1.0 / sqrt(cu * cu / (b * b) + (1.0 - cu * cu));
   }
-  // The glow: light scattered in the eye or the lens, not a corona anybody measured.
-  float glow = 0.22 * exp(-3.2 * max(0.0, r - edge)) * (1.0 - smoothstep(${(EXTENT - 0.6).toFixed(1)}, ${EXTENT.toFixed(1)}, r));
-  vec3 col = disc * cover + uColour * glow * (1.0 - cover);
-  float a = max(cover, glow * 0.0);
-  if (cover <= 0.002 && glow <= 0.002) discard;
+  // Off the disc (scene/starsurface.js outerLight): the glare, which is the eye's or the lens's, and for the kinds that have
+  // them the chromosphere's rim, prominences, a corona or a red giant's envelope; gone by the quad's edge.
+  vec3 outer = cover < 0.999 ? outerLight(r, edge, atan(vP.y, vP.x), uColour) * (1.0 - smoothstep(${(EXTENT - 0.6).toFixed(1)}, ${EXTENT.toFixed(1)}, r)) : vec3(0.0);
+  vec3 col = disc * cover + outer * (1.0 - cover);
+  float a = cover;
+  if (cover <= 0.002 && max(outer.r, max(outer.g, outer.b)) <= 0.002) discard;
   // Premultiplied: the disc hides the stars behind it, the glow is added to them.
   gl_FragColor = vec4(col * uOpacity, a * uOpacity);
   #include <colorspace_fragment>
@@ -251,6 +263,11 @@ export function createStarDisc(scene, opts = {}) {
     uniforms: {
       uSize: { value: 0 }, uColour: { value: new THREE.Color(1, 1, 1) }, uOpacity: { value: 0 }, uTeff: { value: SUN_TEFF_K },
       uRot: { value: 0 }, uK: { value: 1 }, uC: { value: 0 }, uBeta: { value: 0 }, uPole: { value: new THREE.Vector3(0, 0, 1) },
+      // the surface (scene/starsurface.js)
+      uTime: { value: 0 }, uDetail: { value: 1 }, uCells: { value: 40 }, uCellsK: { value: 0 }, uGiant: { value: 0 }, uConv: { value: 0 },
+      uSpots: { value: 0 }, uSpotLat: { value: new THREE.Vector2(0, 0) }, uFaculae: { value: 0 }, uChromo: { value: 0 }, uCorona: { value: 0 },
+      uProms: { value: 0 }, uEnvelope: { value: 0 }, uGlare: { value: 0.6 }, uSeed: { value: 0 },
+      uE1: { value: new THREE.Vector3(1, 0, 0) }, uE2: { value: new THREE.Vector3(0, 1, 0) },
     },
     transparent: true, depthTest: false, depthWrite: false, toneMapped: false, side: THREE.DoubleSide,
     blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
@@ -271,6 +288,12 @@ export function createStarDisc(scene, opts = {}) {
   const _v = new THREE.Vector3();
   const _pole = new THREE.Vector3();
   let poleScene = null; // the spin axis of a rotator, a unit vector in the scene
+  let look = null; // scene/starsurface.js starLook(): which features this star's surface and outer light have
+  const bodyPole = new THREE.Vector3(0, 1, 0); // the axis the drawn surface turns about, scene axes (the rotator's own when it has one)
+  const _e1 = new THREE.Vector3();
+  const _e2 = new THREE.Vector3();
+  const reduced = () => !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const tierNow = () => { try { const t = opts.tier ? opts.tier() : 1; return Number.isFinite(t) ? t : 1; } catch { return 1; } };
 
   function place() {
     const key = `${record ? record.id : ''}:${stage.worldId}`;
@@ -286,6 +309,15 @@ export function createStarDisc(scene, opts = {}) {
     material.uniforms.uColour.value.setRGB(rgb[0], rgb[1], rgb[2], THREE.SRGBColorSpace);
     material.uniforms.uSize.value = radiusUnits * EXTENT;
     material.uniforms.uTeff.value = physical.teffK > 0 ? physical.teffK : SUN_TEFF_K;
+    // The surface's look, from its kind (scene/starsurface.js): what a star of this temperature, radius and class shows.
+    look = starLook({ teffK: physical.teffK, radiusSuns: physical.radiusKm / SUN_RADIUS_KM, spect: record.meta && record.meta.spect, id: record.id });
+    const un = material.uniforms;
+    un.uGiant.value = look.giantCells; un.uConv.value = look.conv; un.uSpots.value = look.spots;
+    un.uSpotLat.value.set(Math.sin(look.spotLat[0] * DEG), Math.sin(look.spotLat[1] * DEG));
+    un.uFaculae.value = look.faculae; un.uChromo.value = look.chromo; un.uCorona.value = look.corona; un.uProms.value = look.proms;
+    un.uEnvelope.value = look.envelope; un.uGlare.value = look.glare; un.uSeed.value = look.seed;
+    // A round star's drawn axis: a direction seeded by the star (nobody measured it); a rotator's is its own, below.
+    { const a = 0.25 + 0.9 * look.seed, b = 40 * look.seed; bodyPole.set(Math.sin(a) * Math.cos(b), Math.cos(a), Math.sin(a) * Math.sin(b)).normalize(); }
     // A flattened star: the shape, the darkening law and the axis, as the paper has them. A frame other than the Sun's is not drawn flat.
     poleScene = null;
     material.uniforms.uRot.value = 0;
@@ -297,6 +329,7 @@ export function createStarDisc(scene, opts = {}) {
       const law = rotatorLaw(rot.polarOverEq, rot.teffPoleK, rot.teffEqK);
       if (Number.isFinite(u.x) && Number.isFinite(law.beta)) {
         poleScene = new THREE.Vector3(u.x, u.z, -u.y); // the axis remap of scene/stage.js
+        bodyPole.copy(poleScene);
         material.uniforms.uRot.value = 1;
         material.uniforms.uTeff.value = rot.teffPoleK; // the colour's reference is the pole
         material.uniforms.uColour.value.setRGB(...kelvinToRgb(rot.teffPoleK), THREE.SRGBColorSpace);
@@ -332,11 +365,32 @@ export function createStarDisc(scene, opts = {}) {
       if (!record) { mesh.visible = false; return; }
       place();
       if (!(radiusUnits > 0)) { mesh.visible = false; return; }
-      if (poleScene) { camera.updateMatrixWorld(); _pole.copy(poleScene).transformDirection(camera.matrixWorldInverse); material.uniforms.uPole.value.copy(_pole); }
+      camera.updateMatrixWorld();
+      _pole.copy(bodyPole).transformDirection(camera.matrixWorldInverse);
+      material.uniforms.uPole.value.copy(_pole);
+      // The surface turns about the axis (sped up: one turn in SPIN_PERIOD_S) and lives (scene/starsurface.js); still under reduced motion.
+      const still = reduced();
+      const secs = still ? 100 : (performance.now() / 1000) % 20000;
+      material.uniforms.uTime.value = secs;
+      const spin = still ? 0 : (secs / SPIN_PERIOD_S) * 2 * Math.PI;
+      _e1.set(1, 0, 0);
+      if (Math.abs(bodyPole.x) > 0.9) _e1.set(0, 0, 1);
+      _e1.addScaledVector(bodyPole, -_e1.dot(bodyPole)).normalize();
+      _e2.crossVectors(bodyPole, _e1);
+      const cs = Math.cos(spin), sn = Math.sin(spin);
+      const e1x = _e1.x * cs + _e2.x * sn, e1y = _e1.y * cs + _e2.y * sn, e1z = _e1.z * cs + _e2.z * sn;
+      _e2.set(_e2.x * cs - _e1.x * sn, _e2.y * cs - _e1.y * sn, _e2.z * cs - _e1.z * sn);
+      _e1.set(e1x, e1y, e1z);
+      material.uniforms.uE1.value.copy(_e1).transformDirection(camera.matrixWorldInverse);
+      material.uniforms.uE2.value.copy(_e2).transformDirection(camera.matrixWorldInverse);
       const d = _v.copy(mesh.position).sub(camera.position).length();
       const h = renderer && renderer.domElement ? (renderer.domElement.clientHeight || 800) : 800;
       radiusPx = d > 0 ? (radiusUnits / d) * camera.projectionMatrix.elements[5] * 0.5 * h : 0;
       const k = d > radiusUnits * 1.05 ? discOpacity(radiusPx) : 0; // and never from inside it
+      // The cells' drawn scale at this size on screen, and how much detail the device's tier affords (0: none, the light only).
+      const tier = tierNow();
+      material.uniforms.uDetail.value = tier <= 0 ? 0 : tier >= 2 ? 2 : 1;
+      if (look) { const c = cellsDrawn(look.cellsPhys, radiusPx * Math.max(1, (renderer && renderer.getPixelRatio ? renderer.getPixelRatio() : 1))); material.uniforms.uCells.value = c.cells; material.uniforms.uCellsK.value = c.k; }
       material.uniforms.uOpacity.value = k;
       mesh.visible = k > 0.003;
     },
@@ -344,7 +398,7 @@ export function createStarDisc(scene, opts = {}) {
     sphere: () => (mesh.visible && radiusUnits > 0 && record ? { id: record.id, x: mesh.position.x, y: mesh.position.y, z: mesh.position.z, r: radiusUnits } : null),
     /** Radius on screen in pixels: main.js switches the catalogue's point off past HIDE_POINT_PX. */
     radiusPx: () => radiusPx,
-    state: () => ({ id: record ? record.id : null, flattened: material.uniforms.uRot.value > 0.5, radiusKm: physical ? physical.radiusKm : null, teffK: physical ? physical.teffK : null, how: physical ? physical.how : null, radiusPx, drawn: mesh.visible, opacity: material.uniforms.uOpacity.value, pole: poleScene ? [poleScene.x, poleScene.y, poleScene.z] : null }),
+    state: () => ({ id: record ? record.id : null, flattened: material.uniforms.uRot.value > 0.5, radiusKm: physical ? physical.radiusKm : null, teffK: physical ? physical.teffK : null, how: physical ? physical.how : null, radiusPx, drawn: mesh.visible, opacity: material.uniforms.uOpacity.value, look: look ? look.kind : null, cells: material.uniforms.uCells.value, pole: poleScene ? [poleScene.x, poleScene.y, poleScene.z] : null }),
     dispose() {
       if (scene) scene.remove(mesh);
       mesh.geometry.dispose();

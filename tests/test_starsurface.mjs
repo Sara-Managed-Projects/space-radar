@@ -1,0 +1,78 @@
+// tests/test_starsurface.mjs -- a close star's surface by its kind (scene/starsurface.js, the stars-next package).
+// Holds the physics that decides WHICH features a star has and their order of size: convection only under ~7 000 K, cells
+// sized by the pressure scale height (tiny on a red dwarf, a few giant ones on a red supergiant), spots and an outer
+// atmosphere on cool dwarfs only, an envelope on red supergiants, the drawn scale never under a few pixels, and the shader
+// wired into scene/stardisc.js with a tier-0 path and stillness under reduced motion.
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { readFileSync } from 'node:fs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const S = await import(join(ROOT, 'site/js/scene/starsurface.js'));
+const problems = [];
+const check = (ok, msg) => { if (!ok) problems.push(msg); };
+
+// luminosity classes from HYG's spectral strings
+for (const [s, want] of [['G2V', 'V'], ['M5Ve', 'V'], ['M2Ib', 'I'], ['B8Ia', 'I'], ['M1-2Ia-Iab', 'I'], ['K1.5III', 'III'], ['K0II', 'II'],
+  ['F5IV-V', 'IV'], ['A0m...', ''], ['DA2', 'D'], ['DG', 'D'], ['DZ8', 'D'], ['', ''], ['sdM4', ''], ['A1Vm', 'V'], ['K3IIIvar', 'III']]) {
+  check(S.luminosityClass(s) === want, `luminosityClass(${JSON.stringify(s)}) = ${JSON.stringify(S.luminosityClass(s))}, want ${JSON.stringify(want)}`);
+}
+
+const sun = S.starLook({ teffK: 5772, radiusSuns: 1, spect: 'G2V', id: 'sun' });
+const proxima = S.starLook({ teffK: 3054, radiusSuns: 0.141, spect: 'M5Ve', id: 'hip-70890' });
+const betel = S.starLook({ teffK: 3600, radiusSuns: 764, spect: 'M2Ib', id: 'hip-27989' });
+const arct = S.starLook({ teffK: 4286, radiusSuns: 25.4, spect: 'K1.5III', id: 'hip-69673' });
+const rigel = S.starLook({ teffK: 12100, radiusSuns: 78.9, spect: 'B8Ia', id: 'hip-24436' });
+const sirius = S.starLook({ teffK: 9845, radiusSuns: 1.713, spect: 'A1V', id: 'hip-32349' });
+const wd = S.starLook({ teffK: 25000, radiusSuns: 0.0084, spect: 'DA2', id: 'sirius-b' });
+const noClass = S.starLook({ teffK: 3500, radiusSuns: 600, spect: '', id: 'x' });
+
+check(sun.kind === 'dwarf' && proxima.kind === 'dwarf' && betel.kind === 'supergiant' && arct.kind === 'giant' && rigel.kind === 'hot' && sirius.kind === 'hot' && wd.kind === 'white-dwarf',
+  `kinds: sun ${sun.kind}, proxima ${proxima.kind}, betelgeuse ${betel.kind}, arcturus ${arct.kind}, rigel ${rigel.kind}, sirius ${sirius.kind}, sirius b ${wd.kind}`);
+check(noClass.kind === 'supergiant', 'no class: a cool star hundreds of Suns wide is taken as a supergiant');
+
+// the Sun's granules: ~700 across its radius (1 300 km of 695 700)
+check(Math.abs(sun.cellsPhys - 695700 / 1300) < 30, `the Sun: ${sun.cellsPhys.toFixed(0)} granules across its radius (~535)`);
+{ const km = (l, r) => r * 695700 / l.cellsPhys; check(km(proxima, 0.141) < km(sun, 1) / 4, `a red dwarf's granules are several times smaller than the Sun's (${km(proxima, 0.141).toFixed(0)} km against ${km(sun, 1).toFixed(0)})`); }
+check(betel.cellsPhys < 60 && betel.giantCells > 0 && betel.giantCells < 5, `Betelgeuse: a few giant cells across the radius (${betel.giantCells}), granulation ${betel.cellsPhys.toFixed(1)} across`);
+check(arct.cellsPhys < sun.cellsPhys / 5, `a red giant's cells are much larger than the Sun's (${arct.cellsPhys.toFixed(0)})`);
+
+// convection only in cool stars
+check(sun.conv > 0.02 && sun.conv < 0.04, `the Sun's cells swing the temperature by ~3 % (${sun.conv})`);
+check(rigel.conv === 0 && sirius.conv === 0 && wd.conv === 0, 'hot stars and a hot white dwarf: no cells');
+check(proxima.conv < sun.conv && betel.conv > sun.conv, 'a red dwarf\'s contrast is lower than the Sun\'s, a supergiant\'s higher');
+check(S.starLook({ teffK: 7000, radiusSuns: 1.5, spect: 'F0V' }).conv > 0 && S.starLook({ teffK: 7000, radiusSuns: 1.5, spect: 'F0V' }).conv < sun.conv, 'at 7 000 K the cells are fading out');
+
+// spots and the outer atmosphere
+check(sun.spots > 0 && proxima.spots > sun.spots && rigel.spots === 0 && wd.spots === 0, 'spots: on cool dwarfs, more on red dwarfs, none on hot stars');
+check(sun.spotLat[0] === 5 && sun.spotLat[1] === 35 && proxima.spotLat[1] === 90, 'the Sun\'s belts; a red dwarf\'s spots anywhere');
+check(sun.chromo > 0 && sun.corona > 0 && sun.proms > 0, 'the Sun-like dwarf: rim, corona, prominences');
+check(betel.corona === 0 && betel.chromo === 0 && betel.envelope === 1 && arct.corona === 0, 'cool giants: no hot corona (the dividing line); a supergiant\'s envelope');
+check(rigel.corona === 0 && rigel.envelope === 0 && wd.corona === 0, 'hot stars and white dwarfs: light only');
+check(wd.glare === 1 && rigel.glare > sun.glare, 'the glare reaches farther round hot stars, farthest round a white dwarf');
+check(S.seedOf('hip-27989') !== S.seedOf('hip-24436') && S.seedOf('a') === S.seedOf('a'), 'each star its own pattern, the same every time');
+
+// the drawn scale: never under CELL_MIN_PX, the true size when it can be seen
+{
+  const near = S.cellsDrawn(sun.cellsPhys, 20000);
+  check(near.level === 0 && near.cells === sun.cellsPhys, 'a disc 20 000 px in radius shows the true granules');
+  const far = S.cellsDrawn(sun.cellsPhys, 300);
+  check(300 / far.cells <= S.CELL_MIN_PX + 1e-9 && 300 / (far.cells / 2) >= S.CELL_MIN_PX && far.k >= 0 && far.k < 1, `a 300 px disc cross-fades cells either side of ${S.CELL_MIN_PX} px (${(300 / far.cells).toFixed(1)} and ${(600 / far.cells).toFixed(1)})`);
+  let prev = -1;
+  for (let px = 50; px < 5000; px *= 1.07) { const c = S.cellsDrawn(sun.cellsPhys, px); const eff = c.cells * Math.pow(2, -c.k); check(eff >= prev - 1e-6, 'the drawn scale grows smoothly with the disc'); prev = eff; }
+}
+
+// wiring: the shader is in the disc, there is a tier-0 path, it is still under reduced motion, nothing at boot
+{
+  const disc = readFileSync(join(ROOT, 'site/js/scene/stardisc.js'), 'utf8');
+  check(/STAR_SURFACE_GLSL/.test(disc) && /surfaceTemp\(/.test(disc) && /outerLight\(/.test(disc), 'scene/stardisc.js draws the surface and the outer light');
+  check(/prefers-reduced-motion/.test(disc) && /still \? 100/.test(disc), 'the surface stands still under reduced motion');
+  check(/tier <= 0 \? 0/.test(disc), 'tier 0: no cells (uDetail 0)');
+  check(/uDetail > 0\.5 && uConv > 0\.0/.test(S.STAR_SURFACE_GLSL) && /uProms > 0\.0 && uDetail > 0\.5/.test(S.STAR_SURFACE_GLSL), 'the shader skips the cells and prominences at tier 0');
+  const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
+  check(!/from '\.\/scene\/starsurface\.js'/.test(main), 'scene/starsurface.js is not imported by main.js: it comes with the disc');
+  check(/createStarDisc\(scene, \{[^}]*tier:/.test(main), 'main.js gives the disc the device tier');
+}
+
+if (problems.length) { console.error('star surface FAILED:\n  - ' + problems.join('\n  - ')); process.exit(1); }
+console.log(`star surface ok: ${sun.cellsPhys.toFixed(0)} granules across the Sun's radius, ${proxima.cellsPhys.toFixed(0)} across Proxima's, ${betel.giantCells} giant cells across Betelgeuse's; cells only under 7 000 K, spots and an outer atmosphere on cool dwarfs, an envelope on red supergiants, light only on hot stars and white dwarfs`);
