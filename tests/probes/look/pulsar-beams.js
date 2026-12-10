@@ -23,7 +23,7 @@ for (const [id, label] of [['exotic-crab-pulsar', 'the Crab pulsar'], ['exotic-v
 }
 await guard('galaxy', async () => {
   sr.select(null);
-  await stage('galactic-centre', 9000);
+  await stage('galaxy', 9000);
   await snap('pulsars-galaxy', 'the pulsars together from the galaxy rung', 4000);
 });
 if (out.problems.length) out.fail = out.problems.join('; ');
