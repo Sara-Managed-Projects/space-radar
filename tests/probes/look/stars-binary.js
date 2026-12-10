@@ -36,7 +36,7 @@ for (const [host, wd, label] of [['hip-32349', 'sirius-b', 'Sirius'], ['hip-3727
     for (let k = 0; k < 8; k += 1) {
       const t = (k * Math.PI) / 4;
       const off = { x: Math.cos(t) * side.x + Math.sin(t) * side2.x, y: Math.cos(t) * side.y + Math.sin(t) * side2.y, z: Math.cos(t) * side.z + Math.sin(t) * side2.z };
-      rig.flyTo({ targetScene: mid, offset: off, distance: sepU * 2.4, ms: 0 });
+      rig.flyTo({ targetScene: mid, offset: off, distance: sepU * 4.5, ms: 0 }); // (the rig keeps the selected star A where the app frames it)
       await sleep(900);
       const pa = screenX(a), pb = screenX(b);
       if (Math.abs(pa.y) < 0.7 && Math.abs(pb.y) < 0.7 && pa.x > -0.25 && pb.x > -0.25 && pa.x < 0.8 && pb.x < 0.8) break;
