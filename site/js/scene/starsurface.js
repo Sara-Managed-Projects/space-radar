@@ -152,7 +152,7 @@ export function starLook({ teffK, radiusSuns, massSuns, spect, id } = {}) {
   // (a cool star's brightness swings more for the same change of temperature: Planck's law is steeper in the visible)
   if (kind === 'dwarf') conv *= 0.3 + 0.7 * smooth(3000, 5200, T);
   if (kind === 'giant') conv *= 1.5;
-  if (kind === 'supergiant') conv *= 2.4;
+  if (kind === 'supergiant') conv *= 3.2;
   if (kind === 'white-dwarf') conv = T < 12000 ? 0.012 : 0; // cool DA white dwarfs convect (Tremblay 2013); hot ones do not
   // Spots: none on a hot star or a white dwarf; few on giants; on dwarfs more the cooler (and the faster-spinning) they are.
   let spots = 0;

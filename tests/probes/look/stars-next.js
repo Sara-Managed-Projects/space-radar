@@ -102,13 +102,19 @@ for (const [key, id, name, label] of HEROES) {
       let mesh = null;
       await until(() => { sr.scene.traverse((o) => { if (!mesh && o.name && o.name.startsWith('systems:') && o.userData && o.userData.trueRadiusUnits > 0 && o.userData.recordId && !o.userData.planet) mesh = o; }); return !!mesh; }, 20000, 500);
       if (!mesh) { out.problems.push(`${name}: on ${sr.stage.worldId} and no star mesh`); return; }
-      const r = mesh.userData.trueRadiusUnits;
+      // the mesh's place and size in the WORLD (its group may be moved and scaled by the stage)
+      mesh.updateMatrixWorld(true);
+      const e = mesh.matrixWorld.elements;
+      const wp = { x: e[12], y: e[13], z: e[14] };
+      const ws = Math.hypot(e[0], e[1], e[2]) / (mesh.scale.x || 1);
+      const r = mesh.userData.trueRadiusUnits * ws;
+      out.systemFrame = { wp, ws, r, cam: rig.state.distance };
       rig.state.minDistance = Math.min(rig.state.minDistance, r * 1.5);
-      rig.flyTo({ targetScene: mesh.position.clone(), distance: r * 4, ms: 0 });
+      rig.flyTo({ targetScene: wp, distance: r * 4, ms: 0 });
       await sleep(3000);
-      out.systemStar = { stage: sr.stage.worldId, mesh: mesh.name, shader: mesh.material && mesh.material.type, scale: mesh.scale.x / r };
+      out.systemStar = { stage: sr.stage.worldId, mesh: mesh.name, shader: mesh.material && mesh.material.type, drawnOverTrue: mesh.scale.x / mesh.userData.trueRadiusUnits, camAfter: rig.state.distance / r };
       await snap(`hero-${key}`, `${label}, about four radii out, on its system's stage (scene/systems.js with scene/starsphere.js)`, 6000);
-      rig.flyTo({ targetScene: mesh.position.clone(), distance: r * 2.2, ms: 0 });
+      rig.flyTo({ targetScene: wp, distance: r * 2.2, ms: 0 });
       await snap(`hero-${key}-near`, `${label}, 2.2 radii out`, 6000);
       return;
     }
