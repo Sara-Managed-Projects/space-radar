@@ -386,6 +386,26 @@ export function createStars3d(scene, opts = {}) {
         hp.needsUpdate = true;
       }
       if (r.meta.placeAt) r.pos = r.meta.placeAt(stage.tMs); // the orbit moves it: its place at the stage's instant
+      // HYG HAS SOME OF THEM ALREADY, unnamed and at the catalogue's old place (Sirius B is its row 108 218, M 11.33): that row is
+      // the companion, so it is moved onto the orbit and the companion's own point is not drawn (two Sirius Bs were two lights).
+      if (data && r.meta.hygIndex === undefined) {
+        r.meta.hygIndex = -1;
+        const hk = host && host.meta ? host.meta.starIndex : -1;
+        if (Number.isInteger(hk) && hk >= 0) {
+          const hx = data.drawLy[hk * 3], hy = data.drawLy[hk * 3 + 1], hz = data.drawLy[hk * 3 + 2];
+          for (let j = 0; j < data.count; j += 1) {
+            if (j === hk || Math.abs(data.absMag[j] - r.meta.absMag) > 1) continue;
+            if (Math.hypot(data.drawLy[j * 3] - hx, data.drawLy[j * 3 + 1] - hy, data.drawLy[j * 3 + 2] - hz) < 0.01) { r.meta.hygIndex = j; break; }
+          }
+        }
+        if (r.meta.hygIndex >= 0) compPoints.geometry.getAttribute('aAbsMag').array[i] = 99, compPoints.geometry.getAttribute('aAbsMag').needsUpdate = true;
+      }
+      if (geometry && mode === 'true' && r.meta.hygIndex >= 0 && stage.toSceneInto(r.pos, r.frame || SUN_INERTIAL, _v, stage.tMs)) {
+        const hp = geometry.getAttribute('position');
+        const j = r.meta.hygIndex;
+        hp.array[j * 3] = _v.x; hp.array[j * 3 + 1] = _v.y; hp.array[j * 3 + 2] = _v.z;
+        hp.needsUpdate = true;
+      }
       if (mode === 'true' && stage.toSceneInto(r.pos, r.frame || SUN_INERTIAL, _v, stage.tMs)) { at.array[i * 3] = _v.x; at.array[i * 3 + 1] = _v.y; at.array[i * 3 + 2] = _v.z; }
     });
     at.needsUpdate = true;
