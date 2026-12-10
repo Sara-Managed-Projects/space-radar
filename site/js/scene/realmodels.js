@@ -1782,8 +1782,8 @@ export const REAL_MODELS = {
           : { build: 'starlink-v2', file: 'starlink-v2mini.glb', made: 'dimensions', axes: 'app', name: 'a Starlink V2 Mini' };
       },
     },
-    flock: { build: 'cubesat', colour: 'satellite', name: 'a Dove, a 3U CubeSat', klass: ['satellite'], generic: true, resolve: cubeResolve }, // b200-m2-buses: resolve
-    lemur: { build: 'cubesat', colour: 'satellite', name: 'a Lemur, a 3U CubeSat', klass: ['satellite'], generic: true, resolve: cubeResolve }, // b200-m2-buses: resolve (about half the Lemurs are not 3U)
+    flock: { ...CUBESATS['3u-wings'], name: 'a Dove, a 3U CubeSat', klass: ['satellite'], resolve: cubeResolve }, // 2026-12-11: the standard 3U form (cubesat-3u-wings.glb) instead of the procedural build; a sourced number (GCAT) still wins through `resolve`
+    lemur: { ...CUBESATS['3u'], name: 'a Lemur, a 3U CubeSat', klass: ['satellite'], resolve: cubeResolve }, // 2026-12-11: the standard 3U form (cubesat-3u.glb) instead of the procedural build; a sourced number (GCAT) still wins through `resolve`
     // NASA's Starling: four 6U CubeSats flying as a swarm since 2023 (nasa.gov/smallspacecraft/starling).
     // The one 6U route, because it is the one constellation whose size its operator states plainly.
     starling: { build: 'cubesat-6u', file: 'starling.glb', colour: 'satellite', name: 'a Starling, a 6U CubeSat', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app', resolve: cubeResolve }, // b200-m2-buses: resolve
