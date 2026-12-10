@@ -4,7 +4,7 @@
 // numbers from McDowell's GCAT (`Bus`, `Shape`, with the JCAT number), and the browser reads the mirror site/js/data/cubesats.js. Held here, with no browser:
 //   1. Every row has a JCAT number, a GCAT shape and one of the five forms drawn (1U, 2U, 3U, 6U, 12U); wings only on 3U, 6U and 12U, and only where GCAT's shape says two panels.
 //   2. realModelFor() answers every row with the file of that form (cubesat-<form>[-wings].glb), generic, whatever the object is called.
-//   3. The name routes (Flock, Lemur, Starling) take the sourced form when there is one, and keep their old 3U/6U build when there is not.
+//   3. The name routes (Flock, Lemur, Starling) take the sourced form when there is one, and wear the standard 3U form when there is not (Flock with two deployed panels, Lemur body-mounted, since 2026-12-11; Starling keeps its 6U build).
 //   4. The files exist and are rows of the registry at the standard's own size.
 //   node tests/test_cubesat_forms.mjs
 import { existsSync, readFileSync } from 'node:fs';
@@ -52,7 +52,9 @@ for (const [k, v] of Object.entries(counts)) check(JSON.stringify(CUBESAT_NORADS
 const lemur6 = rows.find((r) => r.form === '6u' && /^LEMUR/.test(r.name));
 if (lemur6) check(realModelFor(rec(lemur6.norad, lemur6.name)).file === `cubesat-6u${lemur6.wings ? '-wings' : ''}.glb`, 'a Lemur that GCAT calls 6U is not drawn as a 3U');
 const unsourcedFlock = realModelFor(rec(99991, 'FLOCK 4Z-99'));
-check(unsourcedFlock && unsourcedFlock.build === 'cubesat' && !unsourcedFlock.file && unsourcedFlock.generic === true, 'a Flock with no sourced form keeps its 3U build');
+check(unsourcedFlock && unsourcedFlock.build === 'cubesat' && unsourcedFlock.file === 'cubesat-3u-wings.glb' && unsourcedFlock.generic === true, 'a Flock with no sourced form wears the standard 3U form with two panels (the procedural 3U build while it loads)');
+const unsourcedLemur = realModelFor(rec(99992, 'LEMUR-2-NOBODY'));
+check(unsourcedLemur && unsourcedLemur.build === 'cubesat' && unsourcedLemur.file === 'cubesat-3u.glb' && unsourcedLemur.generic === true, 'a Lemur with no sourced form wears the standard 3U form (the procedural 3U build while it loads)');
 const unsourcedStarling = realModelFor(rec(99992, 'STARLING-9'));
 check(unsourcedStarling && unsourcedStarling.build === 'cubesat-6u', 'a Starling with no sourced form keeps its 6U build');
 check(!realModelFor(rec(99993, 'SOME DEBRIS', 'debris')) || !String(realModelFor(rec(99993, 'SOME DEBRIS', 'debris')).file || '').startsWith('cubesat'), 'debris never wears a CubeSat');
@@ -70,4 +72,4 @@ for (const key of Object.keys(REAL_MODELS.cubeForm)) {
 }
 
 if (problems.length) { console.error('cubesat forms FAILED:\n  ' + problems.slice(0, 40).join('\n  ')); process.exit(1); }
-console.log(`cubesat forms ok: ${rows.length} catalogue numbers drawn as their form (${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(', ')}); the name routes keep their build where no form is sourced`);
+console.log(`cubesat forms ok: ${rows.length} catalogue numbers drawn as their form (${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(', ')}); the name routes wear the standard 3U form where no form is sourced`);
