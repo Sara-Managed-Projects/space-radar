@@ -1046,6 +1046,8 @@ export const COPY = {
     exoticDeparture: {
       pulseSlowed: "su parpadeo se dibuja {n} veces más lento de lo que gira, para que un ojo pueda seguirlo",
       pulseTrue: "su parpadeo se dibuja al ritmo al que gira",
+      beams: "dos haces finos giran con cada vuelta, como los de un faro: su forma, anchura e inclinación son ilustrativas",
+      beamsAxis: "dos haces finos giran alrededor de su eje de rotación, cuya dirección se mide por el anillo de luz de rayos X que lo rodea (Ng y Romani 2008); su anchura e inclinación respecto a ese eje son ilustrativas",
       portrait: "mientras esta ficha está abierta, se dibuja en su lugar un modelo, mucho más grande de lo que se vería desde aquí: la sombra y la luz curvada como las da su masa, el disco modelado",
       sstars: "las estrellas que lo rodean se dibujan en sus órbitas medidas cuando uno se acerca a cerca de un año luz: 39 de ellas (S2 según el ajuste de GRAVITY, las demás según Gillessen y otros, 2017), cada una donde el reloj la sitúa en su órbita; sus tamaños y colores son ilustrativos, y la imagen del agujero les cede el sitio"
     },

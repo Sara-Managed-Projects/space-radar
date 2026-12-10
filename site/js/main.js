@@ -3404,7 +3404,7 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
     if (ctx.portraits) ctx.portraits.update(ctx.camera, t, frameMs);
     {
       const exoticsOn = isLadderStage(stage.worldId) && ctx.isLayerDrawable(layerRec('exotics'));
-      if (ctx.pulsars) ctx.pulsars.update(ctx.camera, ctx.renderer, exoticsOn, nowReal);
+      if (ctx.pulsars) { if (ctx.pulsars.setSelected) ctx.pulsars.setSelected(ctx.selected() ? ctx.selected().id : null); ctx.pulsars.update(ctx.camera, ctx.renderer, exoticsOn, nowReal); }
       else if (exoticsOn) ctx.wantPulsars(); // asks once: the promise is kept
     }
     // 0079 a8: begin

@@ -68,7 +68,10 @@ if (!recs) problems.push('data/layers.js exports exoticRecords()');
 else {
   const by = new Map(recs.map((r) => [r.id, r]));
   check(/100 times slower/.test(by.get('exotic-crab-pulsar').meta.departure || ''), `the Crab's card says a hundred times slower (${by.get('exotic-crab-pulsar').meta.departure})`);
-  check((by.get('exotic-psr-b1919-21').meta.departure || '') === COPY.drawing.exoticDeparture.pulseTrue, 'the first pulsar\'s card says it blinks at its own rate');
+  check((by.get('exotic-psr-b1919-21').meta.departure || '').startsWith(COPY.drawing.exoticDeparture.pulseTrue), 'the first pulsar\'s card says it blinks at its own rate');
+  // the stars-next package: the beams, and for the Crab and Vela the measured axis they turn round (Ng and Romani 2008)
+  check((by.get('exotic-psr-b1919-21').meta.departure || '').includes(COPY.drawing.exoticDeparture.beams), 'and that its beams are illustrative');
+  check((by.get('exotic-crab-pulsar').meta.departure || '').includes(COPY.drawing.exoticDeparture.beamsAxis) && by.get('exotic-crab-pulsar').meta.spinAxis && by.get('exotic-crab-pulsar').meta.spinAxis.paDeg === 126.31, 'the Crab\'s beams turn round its measured spin axis, and its card says so');
   check(/1[\s,  ]?000 times slower/.test(by.get('exotic-psr-j1748-2446ad').meta.departure || ''), `the fastest one's says a thousand (${by.get('exotic-psr-j1748-2446ad').meta.departure})`);
   // 0078 r14-mw-bh: every black hole is drawn in 3D while its card is open, and every card says so
   for (const id of ['exotic-sgr-a-star', 'exotic-m87-star', 'exotic-cygnus-x-1', 'exotic-gaia-bh1', 'exotic-gaia-bh3']) check((by.get(id).meta.departure || '').includes('far larger') && /model/.test(by.get(id).meta.departure || ''), `${id}: the card says a model of it is drawn far larger than life`);

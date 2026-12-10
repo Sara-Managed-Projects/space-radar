@@ -143,7 +143,11 @@ export const EXOTICS = [
     "distLy": 6500,
     "distLyLow": 4900,
     "distLyHigh": 8100,
-    "periodS": 0.033859
+    "periodS": 0.033859,
+    "spinAxis": {
+      "paDeg": 126.31,
+      "inclDeg": 63.03
+    }
   },
   {
     "id": "vela-pulsar",
@@ -157,7 +161,11 @@ export const EXOTICS = [
     "raDeg": 128.836064,
     "decDeg": -45.176432,
     "distLy": 959,
-    "periodS": 0.089328385024
+    "periodS": 0.089328385024,
+    "spinAxis": {
+      "paDeg": 130.63,
+      "inclDeg": 63.6
+    }
   },
   {
     "id": "psr-b1919-21",
