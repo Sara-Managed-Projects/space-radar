@@ -463,6 +463,17 @@ export function createHud(ctx, host) {
     if (record.klass === 'world' && ctx.worlds && ctx.worlds.drawnRadiusUnits) {
       return projectedDiameterPx(ctx.worlds.drawnRadiusUnits(record.id), dist, f, vh);
     }
+    // A star drawn as a disc (scene/stardisc.js) is as wide as its disc: the box goes round it and the tag beside it, never
+    // across its face (the stars-next package; Betelgeuse's tag sat in the middle of its disc).
+    if (record.klass === 'star' && ctx.starDisc && typeof ctx.starDisc.state === 'function') {
+      const st = ctx.starDisc.state();
+      if (st.id === record.id && st.drawn && st.radiusPx > 3) return 2 * st.radiusPx;
+    }
+    // A planet host on its system's stage (scene/systems.js): its sphere, at its true radius.
+    if (record.klass === 'star' && ctx.systems && ctx.systems.active && typeof ctx.systems.starRadiusUnits === 'function' && ctx.systems.drawnPositionOf && ctx.systems.drawnPositionOf(record.id)) {
+      const r = ctx.systems.starRadiusUnits();
+      if (r > 0) return projectedDiameterPx(r, dist, f, vh);
+    }
     const heroes = ctx.heroes;
     if (heroes && heroes.drawnReach && heroes.drawnOpacity && heroes.drawnOpacity(record.id) > 0.5) {
       const reach = heroes.drawnReach(record.id);

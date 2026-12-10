@@ -78,6 +78,11 @@ Object.assign(COPY, {
     spin: 'Spin',
     spinShape: 'Flattened by fast spin: poles about {pole} K, equator about {eq} K (a model fitted to telescope images)',
   },
+  // scene/starsurface.js: a star drawn close up has cells, spots and a corona drawn by its kind; nobody has photographed them.
+  starSurface: {
+    row: 'Surface',
+    value: 'Illustrative: drawn by its kind, from its temperature and size',
+  },
 });
 
 // The sections this file added, in the visitor's language when a translation has them (copy/lang.js, as en.later.js does).

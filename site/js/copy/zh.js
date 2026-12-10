@@ -5511,6 +5511,10 @@ Object.assign(COPY, {
     "spin": "自转",
     "spinShape": "因快速自转而变扁：两极约 {pole} K，赤道约 {eq} K（根据望远镜图像拟合的模型）",
   },
+  "starSurface": {
+    "row": "表面",
+    "value": "示意：按恒星类型，依据其温度和大小绘制",
+  },
   "deepTime": {
     "title": "深时",
     "back": "−{n} 年",
