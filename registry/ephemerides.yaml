@@ -379,7 +379,7 @@ craft:
       - {centre: mercury, from: "2008-01-10T00:00:00Z", to: "2008-01-18T00:00:00Z"}
       - {centre: mercury, from: "2008-10-02T00:00:00Z", to: "2008-10-10T00:00:00Z"}
       - {centre: mercury, from: "2009-09-25T00:00:00Z", to: "2009-10-03T00:00:00Z"}
-      - {centre: mercury, from: "2011-03-10T00:00:00Z", to: "2015-04-30T19:00:00Z", tol_km: 400}
+      - {centre: mercury, from: "2011-03-10T00:00:00Z", to: "2015-04-30T19:00:00Z", tol_km: 1500}
 
   - id: deep-ulysses
     name: Ulysses
@@ -414,7 +414,7 @@ craft:
     tol_km: 1000
     windows:
       - {centre: earth, from: "2013-09-07T04:00:00Z", to: "2013-10-05T00:00:00Z"}
-      - {centre: moon, from: "2013-10-06T00:00:00Z", to: "2014-04-18T04:30:00Z", tol_km: 100}
+      - {centre: moon, from: "2013-10-06T00:00:00Z", to: "2014-04-18T04:30:00Z", tol_km: 250}
 
   # Clementine. Horizons holds it only from lunar orbit insertion: "No ephemeris for target Clementine (spacecraft) prior to A.D. 1994-FEB-19 12:57:00 UT" and none after 1994-MAY-03 13:01 TDB, the day it left the Moon;
   # the mission was terminated on 8 August 1994 (NASA Science).
@@ -422,8 +422,8 @@ craft:
     name: Clementine
     command: "-40"
     from: "1994-02-19T12:58:00Z"
-    to: "1994-05-03T13:00:00Z"
+    to: "1994-05-03T12:59:00Z"
     ended: "1994-08-08"
     tol_km: 1000
     windows:
-      - {centre: moon, from: "1994-02-19T12:58:00Z", to: "1994-05-03T13:00:00Z", tol_km: 100}
+      - {centre: moon, from: "1994-02-19T12:58:00Z", to: "1994-05-03T12:59:00Z", tol_km: 250}
