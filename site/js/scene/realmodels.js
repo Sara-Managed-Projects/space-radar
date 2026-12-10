@@ -1538,7 +1538,7 @@ export const REAL_MODELS = {
     // The rule this pair of shapes makes concrete: a shared FUNCTION is not a shared SHAPE. Radar
     // imaging is the job; the flat blade and the wrapped-rib umbrella are two ways to do it, and
     // they look nothing alike.
-    capella: { build: 'radar-mesh', colour: 'satellite', name: 'a radar imager with a mesh reflector', klass: ['satellite'], generic: true },
+    capella: { build: 'radar-mesh', file: 'capella-acadia.glb', colour: 'satellite', name: 'a Capella Acadia radar satellite', klass: ['satellite'], made: 'dimensions', axes: 'app' }, // 2026-12-10: all 11 in the catalogue (Capella-11 to -22) are Acadia; its own file, from Capella's render
     // UMBRA AND ICEYE HAVE FILES OF THEIR OWN since batch five (2026-10-13; public #983, #998), each
     // built in code from cited metres (registry/models.yaml rows `umbra`, `iceye`, kind
     // `built-from-dimensions`). Both stay BY NAME and klass-gated, as before: the fleets grow by the
