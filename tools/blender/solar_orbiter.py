@@ -15,7 +15,7 @@ import sr_blender as sb  # noqa: E402
 sb.MATERIALS.setdefault('solar-cell', ((0.035, 0.07, 0.24), 0.25, 0.4))
 sb.MATERIALS.setdefault('solar-dark', ((0.02, 0.03, 0.09), 0.3, 0.4))
 sb.MATERIALS.setdefault('mli-dark', ((0.045, 0.05, 0.075), 0.3, 0.6))
-sb.MATERIALS.setdefault('shield-black', ((0.06, 0.06, 0.07), 0.5, 0.6))
+sb.MATERIALS.setdefault('shield-black', ((0.025, 0.025, 0.03), 0.5, 0.65))
 sb.MATERIALS.setdefault('carbon', ((0.09, 0.09, 0.1), 0.2, 0.5))
 import sr_parts as sp  # noqa: E402
 
