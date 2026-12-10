@@ -356,8 +356,8 @@ float surfaceTemp(vec3 q, float mu) {
     if (uPolar > 0.0) {
       // the polar spot: over the pole the camera sees more of (q.z > 0), its edge wobbling
       float e = q.z + 0.05 * (srValue(q * 7.0 + uSeed * 5.0) - 0.5) * 2.0;
-      float capPen = smoothstep(0.80, 0.90, e), capUmb = smoothstep(0.88, 0.97, e);
-      tt *= 1.0 - uPolar * uSpotDT * (0.4 * capPen + 0.5 * capUmb);
+      float capPen = smoothstep(0.84, 0.94, e), capUmb = smoothstep(0.92, 0.99, e);
+      tt *= 1.0 - uPolar * uSpotDT * (0.25 * capPen + 0.3 * capUmb);
     }
     // faculae: bright near the limb, invisible at the centre
     tt *= 1.0 + uFaculae * 0.05 * fac * pow(1.0 - mu, 1.5);
