@@ -5613,6 +5613,10 @@ Object.assign(COPY, {
 // b200-f4-cards: end
 // b200-f3-stars: begin -- deep time, the variable stars and the turning black holes (copy/en.stars.js, forge #141, #142, #149), machine-drafted
 Object.assign(COPY, {
+  "companions": {
+    "sirius-b": "Ein Weißer Zwerg von der Größe der Erde mit der Masse der Sonne, der Sirius alle 50 Jahre umkreist. Sein Ort ist die gemessene Bahn; seine Tiefe ist nicht gemessen.",
+    "procyon-b": "Ein kühler Weißer Zwerg, der Prokyon alle 41 Jahre umkreist: 0,6 Sonnenmassen in einer Kugel etwas größer als die Erde. Seine Tiefe entlang unserer Sichtlinie ist nicht gemessen.",
+  },
   "rotators": {
     "widthEq": "Durchmesser am Äquator",
     "widthPole": "Durchmesser von Pol zu Pol",

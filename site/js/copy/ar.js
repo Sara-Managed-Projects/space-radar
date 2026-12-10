@@ -5506,6 +5506,10 @@ Object.assign(COPY, {
 // b200-f4-cards: end
 // b200-f3-stars: begin -- deep time, the variable stars and the turning black holes (copy/en.stars.js, forge #141, #142, #149), machine-drafted
 Object.assign(COPY, {
+  "companions": {
+    "sirius-b": "قزم أبيض بحجم الأرض وكتلة الشمس، يدور حول الشعرى اليمانية كل 50 عامًا. موضعه من المدار المقيس؛ أما عمقه فلم يُقَس.",
+    "procyon-b": "قزم أبيض بارد يدور حول الشعرى الشامية كل 41 عامًا: 0.6 من كتلة الشمس في كرة أكبر قليلًا من الأرض. عمقه على خط نظرنا لم يُقَس.",
+  },
   "rotators": {
     "widthEq": "العرض عند خط الاستواء",
     "widthPole": "العرض من قطب إلى قطب",

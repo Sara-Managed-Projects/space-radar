@@ -264,7 +264,7 @@ export function createStars3d(scene, opts = {}) {
   async function fetchBin(u) { const r = await ask(u); if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return r.arrayBuffer(); }
 
   // The names may land after the catalogue: their members of a regrouped cluster move then.
-  names.onLoad(() => regroupRecords());
+  names.onLoad(() => { regroupRecords(); buildCompanions(); });
 
   /** The binary, once, the first time a star could be seen. */
   function ensureGeometry() {
@@ -340,7 +340,45 @@ export function createStars3d(scene, opts = {}) {
     sunPoints.frustumCulled = false;
     sunPoints.renderOrder = -1;
     group.add(sunPoints);
+    buildCompanions();
     applyVisibility();
+  }
+
+  // THE COMPANIONS (scene/companions.js, the stars-next package): the white dwarfs that circle bright stars are not rows of the
+  // binary, so they are a few points of their own on the same shader and uniforms, as the Sun is: Sirius B a faint light beside
+  // Sirius A, at the place its orbit gives. Built once both the geometry and the names are here; placed by rebuild().
+  let compPoints = null;
+  let compRecords = [];
+  function buildCompanions() {
+    if (compPoints || !points) return;
+    compRecords = names.records().filter((r) => r.meta && r.meta.companionOf && Number.isFinite(r.meta.absMag));
+    if (!compRecords.length) return;
+    const n = compRecords.length;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    g.setAttribute('aAbsMag', new THREE.BufferAttribute(new Float32Array(compRecords.map((r) => r.meta.absMag)), 1));
+    g.setAttribute('aAppMag', new THREE.BufferAttribute(new Float32Array(n).fill(99), 1)); // never on the shell: a companion is a place
+    const col = new Float32Array(n * 3);
+    const c = new THREE.Color();
+    compRecords.forEach((r, i) => { const rgb = kelvinToRgb(r.meta.measuredTeffK); c.setRGB(rgb[0], rgb[1], rgb[2], THREE.SRGBColorSpace); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; });
+    g.setAttribute('aColour', new THREE.BufferAttribute(col, 3));
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e9);
+    compPoints = new THREE.Points(g, points.material);
+    compPoints.name = 'stars3d:companions';
+    compPoints.frustumCulled = false;
+    compPoints.renderOrder = -1;
+    group.add(compPoints);
+    placeCompanions();
+    applyVisibility();
+  }
+  function placeCompanions() {
+    if (!compPoints) return;
+    const at = compPoints.geometry.getAttribute('position');
+    compRecords.forEach((r, i) => {
+      if (r.meta.placeAt) r.pos = r.meta.placeAt(stage.tMs); // the orbit moves it: its place at the stage's instant
+      if (mode === 'true' && stage.toSceneInto(r.pos, r.frame || SUN_INERTIAL, _v, stage.tMs)) { at.array[i * 3] = _v.x; at.array[i * 3 + 1] = _v.y; at.array[i * 3 + 2] = _v.z; }
+    });
+    at.needsUpdate = true;
   }
 
   const _km = { x: 0, y: 0, z: 0 };
@@ -388,6 +426,7 @@ export function createStars3d(scene, opts = {}) {
       if (mode === 'true' && stage.toSceneInto(_km0, SUN_INERTIAL, _v, tMs)) { at.array[0] = _v.x; at.array[1] = _v.y; at.array[2] = _v.z; }
       at.needsUpdate = true;
     }
+    placeCompanions();
     applyVisibility();
     if (bad) console.warn(`stars3d: ${bad} stars could not be placed in the ${stage.worldId} stage`);
   }
@@ -395,6 +434,7 @@ export function createStars3d(scene, opts = {}) {
   function applyVisibility() {
     if (points) points.visible = layerOn && opacity > 0;
     if (sunPoints) sunPoints.visible = !!(points && points.visible) && mode === 'true';
+    if (compPoints) compPoints.visible = !!(points && points.visible) && mode === 'true';
     uniforms.uGain.value = opacity;
   }
 
