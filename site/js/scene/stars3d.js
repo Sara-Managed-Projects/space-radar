@@ -375,6 +375,11 @@ export function createStars3d(scene, opts = {}) {
     if (!compPoints) return;
     const at = compPoints.geometry.getAttribute('position');
     compRecords.forEach((r, i) => {
+      // The host at its point's own place: the names file rounds a place to a ten-thousandth of a light-year (up to 6 au), which
+      // nothing shows until a white dwarf 20 au away is drawn beside it; the binary's float32 place is good to a few hundredths of an au.
+      const host = names.records().find((h) => h.id === r.meta.companionOf);
+      const k = host && host.meta ? host.meta.starIndex : -1;
+      if (data && Number.isInteger(k) && k >= 0 && k < data.count && !/Gaia DR3/.test(String(host.meta.distSource || ''))) host.pos = { x: data.drawLy[k * 3] * LY_KM, y: data.drawLy[k * 3 + 1] * LY_KM, z: data.drawLy[k * 3 + 2] * LY_KM };
       if (r.meta.placeAt) r.pos = r.meta.placeAt(stage.tMs); // the orbit moves it: its place at the stage's instant
       if (mode === 'true' && stage.toSceneInto(r.pos, r.frame || SUN_INERTIAL, _v, stage.tMs)) { at.array[i * 3] = _v.x; at.array[i * 3 + 1] = _v.y; at.array[i * 3 + 2] = _v.z; }
     });
