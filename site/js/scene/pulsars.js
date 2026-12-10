@@ -38,8 +38,8 @@ const OBLIQUITY = 23.4392911 * DEG;
 /** The magnetic axis's tilt from the spin axis, degrees: chosen (the Crab's is not agreed; 45 shows both beams sweeping). */
 export const MAG_TILT_DEG = 45;
 /** A beam's length on screen, CSS pixels from the pulsar: a picture of a beam, not its reach. The selected pulsar's is longer. */
-export const BEAM_PX = 70;
-export const BEAM_PX_SELECTED = 120;
+export const BEAM_PX = 110;
+export const BEAM_PX_SELECTED = 200;
 
 /**
  * A spin axis from the papers' angles: `paDeg` east of north on the sky and `inclDeg` from the line of sight, at the direction
@@ -87,11 +87,11 @@ void main() {
   float a = abs(along);
   // a beam foreshortens as it turns toward us; both poles' beams, a thin cone each
   float reach = clamp(L, 0.12, 1.0);
-  float w = 0.018 + 0.09 * a;
+  float w = 0.022 + 0.07 * a;
   float beam = exp(-(perp * perp) / (w * w)) * (1.0 - smoothstep(reach * 0.35, reach, a)) * smoothstep(0.0, 0.06, a);
   // the flash: a beam pointing at the camera is a burst at the centre
   float flash = pow(abs(uM.z), 10.0) * exp(-dot(vP, vP) * 14.0);
-  float k = (0.5 * beam + 0.8 * flash) * uOpacity;
+  float k = (0.95 * beam + 0.9 * flash) * uOpacity;
   if (k < 0.003) discard;
   gl_FragColor = vec4(vec3(0.72, 0.84, 1.0) * k, k);
   #include <colorspace_fragment>
