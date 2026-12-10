@@ -599,7 +599,7 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
     'deep-voyager-1': 'voyager.glb', 'deep-voyager-2': 'voyager.glb', 'deep-parker': 'parker.glb',
     'deep-gaia': 'gaia.glb', // 0077 W1-b: built from dimensions 2026-10-20 (public #1086); build:gaia stays as what is drawn while it loads
     'deep-new-horizons': 'new-horizons.glb', // NASA's printable parts, bake 2026-10-10 (bulk 3); build:new-horizons stays as what is drawn while it loads
-    'deep-solar-orbiter': 'build:solar-orbiter',
+    'deep-solar-orbiter': 'solar-orbiter.glb',
     // 2026-10-05: three of the twelve that NASA publishes a model of (issue #431).
     'deep-lro': 'lro.glb', 'deep-osiris-apex': 'osiris-rex.glb', 'deep-stereo-a': 'stereo.glb',
     // 2026-10-06: the craft that came with the path files (site/data/eph). One Pioneer model for
@@ -609,7 +609,7 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
     // 2026-10-07: five that got a record with their NASA mesh, and Mars 2020's cruise, whose
     // mesh NASA does not publish (its file is the rover), as a shape from the published 4.5 m.
     'deep-spitzer': 'spitzer.glb', 'deep-kepler': 'kepler.glb', 'deep-roman': 'roman.glb',
-    'deep-mars-odyssey': 'odyssey.glb', 'deep-dawn': 'dawn.glb', 'deep-mars-2020': 'build:mars-2020-cruise',
+    'deep-mars-odyssey': 'odyssey.glb', 'deep-dawn': 'dawn.glb', 'deep-mars-2020': 'mars-2020-cruise.glb',
     // 2026-10-08: four more ended missions with NASA's mesh (public #431).
     'deep-maven': 'maven.glb',
     'deep-rosetta': 'rosetta.glb', 'deep-near': 'near.glb', 'deep-stardust': 'stardust.glb', 'deep-deep-impact': 'deep-impact.glb',
