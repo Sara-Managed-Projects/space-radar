@@ -48,7 +48,8 @@ check(sun.spots > 0 && proxima.spots > sun.spots && rigel.spots === 0 && wd.spot
 check(sun.spotLat[0] === 5 && sun.spotLat[1] === 35 && proxima.spotLat[1] === 90, 'the Sun\'s belts; a red dwarf\'s spots anywhere');
 check(sun.chromo > 0 && sun.corona > 0 && sun.proms > 0, 'the Sun-like dwarf: rim, corona, prominences');
 check(betel.corona === 0 && betel.chromo === 0 && betel.envelope === 1 && arct.corona === 0, 'cool giants: no hot corona (the dividing line); a supergiant\'s envelope');
-check(rigel.corona === 0 && rigel.envelope === 0 && wd.corona === 0, 'hot stars and white dwarfs: light only');
+check(rigel.chromo === 0 && rigel.proms === 0 && rigel.envelope === 0 && rigel.corona > 0 && rigel.corona < sun.corona, 'a hot supergiant: a faint streaky wind and nothing of a dwarf\'s outer atmosphere');
+check(sirius.corona === 0 && sirius.chromo === 0 && wd.corona === 0 && wd.chromo === 0 && wd.envelope === 0, 'a hot dwarf and a white dwarf: light only');
 check(wd.glare === 1 && rigel.glare > sun.glare, 'the glare reaches farther round hot stars, farthest round a white dwarf');
 check(S.seedOf('hip-27989') !== S.seedOf('hip-24436') && S.seedOf('a') === S.seedOf('a'), 'each star its own pattern, the same every time');
 
@@ -58,6 +59,7 @@ check(S.seedOf('hip-27989') !== S.seedOf('hip-24436') && S.seedOf('a') === S.see
   check(near.level === 0 && near.cells === sun.cellsPhys, 'a disc 20 000 px in radius shows the true granules');
   const far = S.cellsDrawn(sun.cellsPhys, 300);
   check(300 / far.cells <= S.CELL_MIN_PX + 1e-9 && 300 / (far.cells / 2) >= S.CELL_MIN_PX && far.k >= 0 && far.k < 1, `a 300 px disc cross-fades cells either side of ${S.CELL_MIN_PX} px (${(300 / far.cells).toFixed(1)} and ${(600 / far.cells).toFixed(1)})`);
+  check(far.fade < near.fade && near.fade === 1, 'drawn coarser than life, the cells are fainter; at the true size, full contrast');
   let prev = -1;
   for (let px = 50; px < 5000; px *= 1.07) { const c = S.cellsDrawn(sun.cellsPhys, px); const eff = c.cells * Math.pow(2, -c.k); check(eff >= prev - 1e-6, 'the drawn scale grows smoothly with the disc'); prev = eff; }
 }

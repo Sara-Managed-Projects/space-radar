@@ -265,7 +265,7 @@ export function createStarDisc(scene, opts = {}) {
       uRot: { value: 0 }, uK: { value: 1 }, uC: { value: 0 }, uBeta: { value: 0 }, uPole: { value: new THREE.Vector3(0, 0, 1) },
       // the surface (scene/starsurface.js)
       uTime: { value: 0 }, uDetail: { value: 1 }, uCells: { value: 40 }, uCellsK: { value: 0 }, uGiant: { value: 0 }, uConv: { value: 0 },
-      uSpots: { value: 0 }, uSpotDT: { value: 0.3 }, uSpotLat: { value: new THREE.Vector2(0, 0) }, uFaculae: { value: 0 }, uChromo: { value: 0 }, uCorona: { value: 0 },
+      uSpots: { value: 0 }, uSpotDT: { value: 0.3 }, uSpotScale: { value: 5.5 }, uCellsFade: { value: 1 }, uSpotLat: { value: new THREE.Vector2(0, 0) }, uFaculae: { value: 0 }, uChromo: { value: 0 }, uCorona: { value: 0 },
       uProms: { value: 0 }, uEnvelope: { value: 0 }, uGlare: { value: 0.6 }, uSeed: { value: 0 },
       uE1: { value: new THREE.Vector3(1, 0, 0) }, uE2: { value: new THREE.Vector3(0, 1, 0) },
     },
@@ -312,7 +312,7 @@ export function createStarDisc(scene, opts = {}) {
     // The surface's look, from its kind (scene/starsurface.js): what a star of this temperature, radius and class shows.
     look = starLook({ teffK: physical.teffK, radiusSuns: physical.radiusKm / SUN_RADIUS_KM, spect: record.meta && record.meta.spect, id: record.id });
     const un = material.uniforms;
-    un.uGiant.value = look.giantCells; un.uConv.value = look.conv; un.uSpots.value = look.spots; un.uSpotDT.value = look.spotDT;
+    un.uGiant.value = look.giantCells; un.uConv.value = look.conv; un.uSpots.value = look.spots; un.uSpotDT.value = look.spotDT; un.uSpotScale.value = look.spotScale;
     un.uSpotLat.value.set(Math.sin(look.spotLat[0] * DEG), Math.sin(look.spotLat[1] * DEG));
     un.uFaculae.value = look.faculae; un.uChromo.value = look.chromo; un.uCorona.value = look.corona; un.uProms.value = look.proms;
     un.uEnvelope.value = look.envelope; un.uGlare.value = look.glare; un.uSeed.value = look.seed;
@@ -390,7 +390,7 @@ export function createStarDisc(scene, opts = {}) {
       // The cells' drawn scale at this size on screen, and how much detail the device's tier affords (0: none, the light only).
       const tier = tierNow();
       material.uniforms.uDetail.value = tier <= 0 ? 0 : tier >= 2 ? 2 : 1;
-      if (look) { const c = cellsDrawn(look.cellsPhys, radiusPx * Math.max(1, (renderer && renderer.getPixelRatio ? renderer.getPixelRatio() : 1))); material.uniforms.uCells.value = c.cells; material.uniforms.uCellsK.value = c.k; }
+      if (look) { const c = cellsDrawn(look.cellsPhys, radiusPx * Math.max(1, (renderer && renderer.getPixelRatio ? renderer.getPixelRatio() : 1))); material.uniforms.uCells.value = c.cells; material.uniforms.uCellsK.value = c.k; material.uniforms.uCellsFade.value = c.fade; }
       material.uniforms.uOpacity.value = k;
       mesh.visible = k > 0.003;
     },

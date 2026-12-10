@@ -50,7 +50,7 @@ const SUN_TEFF_K = 5772;
 /** A granule's size over the Sun's radius: ~1 300 km / 695 700 km. */
 export const SUN_GRANULE_OVER_R = 1300 / 695700;
 /** The drawn cells' smallest size on screen, px across: under it the next coarser scale is drawn instead. */
-export const CELL_MIN_PX = 9;
+export const CELL_MIN_PX = 7;
 /** Seconds of wall clock for one granule's life (the Sun's take about ten minutes). */
 export const GRAIN_PERIOD_S = 14;
 /** Seconds of wall clock for one turn of the drawn star (sped up; the card does not claim a period). */
@@ -100,8 +100,10 @@ export function surfaceGravity(radiusSuns, massSuns) {
  * Sun), over the radius's ratio. Pure.
  */
 export function granuleOverRadius(teffK, radiusSuns, massSuns) {
-  const hp = (teffK / SUN_TEFF_K) / surfaceGravity(radiusSuns, massSuns);
-  return SUN_GRANULE_OVER_R * hp / radiusSuns;
+  // H_p ~ T / g and g ~ M / R^2, so size / R ~ T R / M; the power 1.17 is a two-point fit through the Sun (0.002 R) and
+  // pi1 Gruis's measured cells (27 % of its diameter, Paladini et al. 2018), as research-external.md section 3.2 has it.
+  const x = (teffK / SUN_TEFF_K) * radiusSuns / massSuns;
+  return Math.min(0.6, Math.max(0.001, SUN_GRANULE_OVER_R * Math.pow(x, 1.17)));
 }
 
 /** The latitudes in degrees between which spots are drawn: the Sun's belts, or the whole star for a cool active dwarf. Pure. */
@@ -142,11 +144,13 @@ export function starLook({ teffK, radiusSuns, spect, id } = {}) {
   else if (cls === 'II' || cls === 'III') kind = 'giant';
   else kind = 'dwarf';
   const g = granuleOverRadius(T, R, M);
-  const cellsPhys = Math.max(1, 1 / g);
+  // (kind is decided below; the supergiant's inner scale is set there)
+  const cellsPhys = kind === 'supergiant' ? 5 : Math.max(1, 1 / g);
   // The rms swing of the local temperature: ~3 % for the Sun (15 % in intensity at 550 nm), less for red dwarfs, more
   // for giants and supergiants (their cells carry most of the flux and are hotter against cooler lanes).
   let conv = 0.03 * conv01;
-  if (kind === 'dwarf') conv *= 0.55 + 0.45 * smooth(3000, 5200, T);
+  // (a cool star's brightness swings more for the same change of temperature: Planck's law is steeper in the visible)
+  if (kind === 'dwarf') conv *= 0.3 + 0.7 * smooth(3000, 5200, T);
   if (kind === 'giant') conv *= 1.5;
   if (kind === 'supergiant') conv *= 2.0;
   if (kind === 'white-dwarf') conv = T < 12000 ? 0.012 : 0; // cool DA white dwarfs convect (Tremblay 2013); hot ones do not
@@ -160,7 +164,10 @@ export function starLook({ teffK, radiusSuns, spect, id } = {}) {
     luminosityClass: cls,
     massGuessSuns: M,
     cellsPhys,
-    giantCells: kind === 'supergiant' ? 2.6 : kind === 'giant' && R > 30 ? 5 : 0,
+    // A red supergiant: one to three giant cells across the radius with structures of 0.15-0.35 R inside them (Chiavassa et al.
+    // 2010, A&A 515, A12: "a large (~30 mas) convective cell" and "5-15 mas" structures on a 42 mas disc), so the inner scale
+    // replaces the gravity estimate, which comes out too fine for these stars.
+    giantCells: kind === 'supergiant' ? 1.6 : kind === 'giant' && R > 30 ? 4 : 0,
     conv,
     spots,
     spotLat: spotLatitudes(T, kind),
@@ -168,9 +175,11 @@ export function starLook({ teffK, radiusSuns, spect, id } = {}) {
     spotDT: 0.1 + 0.2 * smooth(3200, 5800, T),
     faculae: kind === 'dwarf' ? 0.6 * conv01 : 0,
     chromo: dwarfAtmos,
-    corona: dwarfAtmos * (T > 4500 ? 1 : 0.7),
+    // a corona for dwarfs with a convective envelope; for a hot supergiant the same streaky light stands for its wind
+    corona: dwarfAtmos * (T > 4500 ? 1 : 0.7) || (kind === 'hot' && cls === 'I' ? 0.45 : 0),
     proms: dwarfAtmos,
-    envelope: kind === 'supergiant' ? 1 : kind === 'giant' ? 0.4 : 0,
+    envelope: kind === 'supergiant' ? 1 : kind === 'giant' ? 0.35 : 0,
+    spotScale: kind === 'dwarf' && T < 4000 ? 9 : 5.5,
     // A light too bright to look at: a hot star's glare reaches farther. A white dwarf's most of all, which is all it shows.
     glare: kind === 'white-dwarf' ? 1 : 0.55 + 0.45 * smooth(5000, 25000, T),
     seed: seedOf(id),
@@ -187,7 +196,10 @@ export function cellsDrawn(cellsPhys, radiusPx) {
   const maxCells = Math.max(2, radiusPx / CELL_MIN_PX);
   const need = Math.max(0, Math.log2(cellsPhys / maxCells));
   const level = Math.floor(need);
-  return { level, k: need - level, cells: cellsPhys / Math.pow(2, level) };
+  // Drawn coarser than life, the cells are drawn fainter: each doubling of their size takes some of their contrast, so a
+  // disc a hundred pixels wide is mottled, not tiled, and the true contrast returns as the true size comes into view.
+  const fade = 1 / (1 + 0.3 * need);
+  return { level, k: need - level, cells: cellsPhys / Math.pow(2, level), fade };
 }
 
 // ------------------------------------------------------------------------------------------------------------- the GLSL
@@ -202,7 +214,9 @@ uniform float uCellsK;    // 0..1 toward the next coarser level
 uniform float uGiant;     // the supergiant's giant cells across the radius (0: none)
 uniform float uConv;      // the temperature swing of the cells, a fraction
 uniform float uSpots;
-uniform float uSpotDT;   // the umbra's temperature drop, a fraction
+uniform float uSpotDT;
+uniform float uSpotScale; // how many spot patches across the star (more and smaller on a red dwarf)
+uniform float uCellsFade; // the cells' contrast kept at the drawn scale (cellsDrawn().fade)   // the umbra's temperature drop, a fraction
 uniform vec2 uSpotLat;    // sin of the belts' latitudes
 uniform float uFaculae;
 uniform float uChromo;
@@ -282,7 +296,7 @@ float surfaceTemp(vec3 q, float mu) {
       float big = srFbm(q * 1.9 + uSeed * 9.0 + vec3(0.0, 0.0, t * 0.01));
       c = 0.35 * c + 0.7 * gc + 0.9 * (big - 0.5);
     }
-    tt *= 1.0 + uConv * c;
+    tt *= 1.0 + uConv * c * (uGiant > 0.0 ? 1.0 : uCellsFade);
   } else if (uGiant > 0.0) {
     // tier 0: the giant cells' light and dark patches only, as one cheap noise
     tt *= 1.0 + uConv * 1.4 * (srFbm(q * 2.2 + uSeed * 9.0) - 0.5) * 2.0;
@@ -291,7 +305,7 @@ float surfaceTemp(vec3 q, float mu) {
     float lat = abs(q.z);
     float belt = smoothstep(uSpotLat.x - 0.05, uSpotLat.x + 0.05, lat) * (1.0 - smoothstep(uSpotLat.y - 0.05, uSpotLat.y + 0.05, lat));
     if (uSpotLat.y > 0.99) belt = 1.0;
-    float n = srFbm(q * 5.5 + uSeed * 23.0 + vec3(uTime * 0.002));
+    float n = srFbm(q * uSpotScale + uSeed * 23.0 + vec3(uTime * 0.002));
     float th = 0.78 - 0.18 * uSpots;
     float pen = smoothstep(th, th + 0.03, n) * belt;
     float umb = smoothstep(th + 0.045, th + 0.06, n) * belt;
@@ -311,7 +325,7 @@ vec3 outerLight(float r, float edge, float phi, vec3 colour) {
   float h = max(0.0, r - edge);
   vec3 col = vec3(0.0);
   // GLARE: a point-spread function's halo (a narrow core and a 1/(1+x^2) wing), the eye's or the lens's, not the star's
-  float glare = uGlare * (0.30 * exp(-h * 7.0) + 0.12 / (1.0 + h * h * 9.0));
+  float glare = uGlare * (0.17 * exp(-h * 9.0) + 0.065 / (1.0 + h * h * 12.0));
   col += colour * glare;
   vec3 ring = vec3(cos(phi), sin(phi), 0.0);
   float t = uTime;
@@ -339,7 +353,7 @@ vec3 outerLight(float r, float edge, float phi, vec3 colour) {
   if (uEnvelope > 0.0) {
     // a red giant's cool envelope of molecules and dust: wide, faint, lopsided (VLT SPHERE: Betelgeuse's plume)
     float lop = 0.55 + 0.9 * srFbm(ring * 1.3 + uSeed * 29.0 + vec3(t * 0.002));
-    float k = (0.11 * exp(-h * 3.5) + 0.02 * exp(-h * 1.2)) * lop;
+    float k = (0.075 * exp(-h * 3.8) + 0.012 * exp(-h * 1.3)) * lop;
     col += colour * vec3(1.0, 0.62, 0.45) * k * uEnvelope;
   }
   return col;

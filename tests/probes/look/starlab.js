@@ -87,7 +87,7 @@ const base = (sr.lookSubject || new URLSearchParams(location.search).get('lookSu
 for (const [name, extra] of [['starlab-t2', 'tier=2&t=40'], ['starlab-t2-later', 'tier=2&t=47'], ['starlab-t0', 'tier=0&t=40'], ['starlab-near', 'tier=2&t=40&radii=2.6&only=sun,proxima,betelgeuse,arcturus']]) {
   try {
     const q = new URLSearchParams(extra + (base ? '&' + base : ''));
-    q.set('tile', String(Math.floor(Math.min(innerWidth, 1600) / 4)));
+    q.set('tile', String(Math.floor(Math.min(innerWidth / 4, innerHeight / 3))));
     const r = await lab(q.toString());
     await shot(name, 'the star lab: ' + q.toString(), 800);
     out.sheets.push({ name, query: q.toString(), stars: r.out.map((s) => ({ key: s.key, look: s.look, cells: s.cells && +s.cells.toFixed(1), px: Math.round(s.radiusPx) })) });
