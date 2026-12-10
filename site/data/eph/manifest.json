@@ -8,7 +8,7 @@
   "credit": "NASA/JPL-Caltech, Solar System Dynamics Group, Horizons On-Line Ephemeris System"
  },
  "frame": "ecliptic J2000 axes (Horizons REF_PLANE=ECLIPTIC, REF_SYSTEM=ICRF), relative to each segment's centre; km and km/s; times UTC (TIME_TYPE=UT)",
- "retrieved": "2026-11-23",
+ "retrieved": "2026-12-10",
  "craft": [
   {
    "id": "deep-voyager-1",
@@ -2401,6 +2401,626 @@
     "until": "2030-03-01T00:00:00Z",
     "text": "This is the mission's planned trajectory as JPL holds it, not a record of what happened."
    }
+  },
+  {
+   "id": "deep-messenger",
+   "name": "MESSENGER",
+   "command": "-236",
+   "file": "deep-messenger.bin",
+   "bytes": 392832,
+   "sha256": "5261fc27462440533e42b4e2ea1785365a8778dfa70100757369f1698099c5a9",
+   "span": [
+    "2004-08-04T00:00:00Z",
+    "2015-04-30T19:00:00Z"
+   ],
+   "samples": 13825,
+   "solution": "MESSENGER_MERGED_2",
+   "header_revised": "Apr 03, 2015",
+   "retrieved": "2026-12-10",
+   "fit_max_km": 999.981,
+   "heldout": {
+    "n": 495,
+    "max_km": 1017.316
+   },
+   "good_to_km": 2000.0,
+   "segments": [
+    {
+     "centre": "earth",
+     "from": "2004-08-04T00:00:00Z",
+     "to": "2004-08-08T00:00:00Z",
+     "samples": 9,
+     "tol_km": 1.0,
+     "fit_max_km": 0.981,
+     "fetched": 97,
+     "step_min_s": 18000.0,
+     "step_max_s": 82800.0,
+     "steps": {
+      "1 h to 6 h": 1,
+      "6 h to 1 d": 7
+     },
+     "closest": {
+      "at": "2004-08-04T00:00:00Z",
+      "km": 297054.7
+     },
+     "passes": 1,
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "sun",
+     "from": "2004-08-08T00:00:00Z",
+     "to": "2005-07-31T00:00:00Z",
+     "samples": 31,
+     "tol_km": 1000.0,
+     "fit_max_km": 983.934,
+     "fetched": 358,
+     "step_min_s": 259200.0,
+     "step_max_s": 1296000.0,
+     "steps": {
+      "1 d to 10 d": 2,
+      "over 10 d": 28
+     },
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "earth",
+     "from": "2005-07-31T00:00:00Z",
+     "to": "2005-08-05T00:00:00Z",
+     "samples": 47,
+     "tol_km": 1.0,
+     "fit_max_km": 0.973,
+     "fetched": 280,
+     "step_min_s": 360.0,
+     "step_max_s": 50400.0,
+     "steps": {
+      "under 10 min": 6,
+      "10 min to 1 h": 15,
+      "1 h to 6 h": 18,
+      "6 h to 1 d": 7
+     },
+     "closest": {
+      "at": "2005-08-02T19:13:00Z",
+      "km": 8714.4
+     },
+     "passes": 1,
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "sun",
+     "from": "2005-08-05T00:00:00Z",
+     "to": "2006-10-20T00:00:00Z",
+     "samples": 53,
+     "tol_km": 1000.0,
+     "fit_max_km": 986.038,
+     "fetched": 442,
+     "step_min_s": 172800.0,
+     "step_max_s": 1814400.0,
+     "steps": {
+      "1 d to 10 d": 36,
+      "over 10 d": 16
+     },
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "venus",
+     "from": "2006-10-20T00:00:00Z",
+     "to": "2006-10-28T00:00:00Z",
+     "samples": 40,
+     "tol_km": 1.0,
+     "fit_max_km": 0.999,
+     "fetched": 322,
+     "step_min_s": 360.0,
+     "step_max_s": 100800.0,
+     "steps": {
+      "under 10 min": 6,
+      "10 min to 1 h": 11,
+      "1 h to 6 h": 11,
+      "6 h to 1 d": 10,
+      "1 d to 10 d": 1
+     },
+     "closest": {
+      "at": "2006-10-24T08:34:00Z",
+      "km": 9039.1
+     },
+     "passes": 1,
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "sun",
+     "from": "2006-10-28T00:00:00Z",
+     "to": "2007-06-01T00:00:00Z",
+     "samples": 30,
+     "tol_km": 1000.0,
+     "fit_max_km": 963.865,
+     "fetched": 217,
+     "step_min_s": 345600.0,
+     "step_max_s": 1296000.0,
+     "steps": {
+      "1 d to 10 d": 23,
+      "over 10 d": 6
+     },
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "venus",
+     "from": "2007-06-01T00:00:00Z",
+     "to": "2007-06-09T00:00:00Z",
+     "samples": 42,
+     "tol_km": 1.0,
+     "fit_max_km": 0.945,
+     "fetched": 327,
+     "step_min_s": 240.0,
+     "step_max_s": 111600.0,
+     "steps": {
+      "under 10 min": 8,
+      "10 min to 1 h": 11,
+      "1 h to 6 h": 11,
+      "6 h to 1 d": 9,
+      "1 d to 10 d": 2
+     },
+     "closest": {
+      "at": "2007-06-05T23:08:00Z",
+      "km": 6393.7
+     },
+     "passes": 1,
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "sun",
+     "from": "2007-06-09T00:00:00Z",
+     "to": "2008-01-10T00:00:00Z",
+     "samples": 44,
+     "tol_km": 1000.0,
+     "fit_max_km": 987.343,
+     "fetched": 229,
+     "step_min_s": 86400.0,
+     "step_max_s": 1123200.0,
+     "steps": {
+      "1 d to 10 d": 39,
+      "over 10 d": 4
+     },
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "mercury",
+     "from": "2008-01-10T00:00:00Z",
+     "to": "2008-01-18T00:00:00Z",
+     "samples": 35,
+     "tol_km": 1.0,
+     "fit_max_km": 0.993,
+     "fetched": 287,
+     "step_min_s": 240.0,
+     "step_max_s": 72000.0,
+     "steps": {
+      "under 10 min": 5,
+      "10 min to 1 h": 8,
+      "1 h to 6 h": 10,
+      "6 h to 1 d": 11
+     },
+     "closest": {
+      "at": "2008-01-14T19:05:00Z",
+      "km": 2644.5
+     },
+     "passes": 1,
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "sun",
+     "from": "2008-01-18T00:00:00Z",
+     "to": "2008-10-02T00:00:00Z",
+     "samples": 60,
+     "tol_km": 1000.0,
+     "fit_max_km": 986.148,
+     "fetched": 277,
+     "step_min_s": 172800.0,
+     "step_max_s": 1123200.0,
+     "steps": {
+      "1 d to 10 d": 57,
+      "over 10 d": 2
+     },
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "mercury",
+     "from": "2008-10-02T00:00:00Z",
+     "to": "2008-10-10T00:00:00Z",
+     "samples": 34,
+     "tol_km": 1.0,
+     "fit_max_km": 0.994,
+     "fetched": 296,
+     "step_min_s": 300.0,
+     "step_max_s": 64800.0,
+     "steps": {
+      "under 10 min": 5,
+      "10 min to 1 h": 8,
+      "1 h to 6 h": 8,
+      "6 h to 1 d": 12
+     },
+     "closest": {
+      "at": "2008-10-06T08:40:00Z",
+      "km": 2642.3
+     },
+     "passes": 1,
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "sun",
+     "from": "2008-10-10T00:00:00Z",
+     "to": "2009-09-25T00:00:00Z",
+     "samples": 89,
+     "tol_km": 1000.0,
+     "fit_max_km": 991.079,
+     "fetched": 382,
+     "step_min_s": 64800.0,
+     "step_max_s": 950400.0,
+     "steps": {
+      "6 h to 1 d": 1,
+      "1 d to 10 d": 84,
+      "over 10 d": 3
+     },
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "mercury",
+     "from": "2009-09-25T00:00:00Z",
+     "to": "2009-10-03T00:00:00Z",
+     "samples": 37,
+     "tol_km": 1.0,
+     "fit_max_km": 0.989,
+     "fetched": 303,
+     "step_min_s": 300.0,
+     "step_max_s": 64800.0,
+     "steps": {
+      "under 10 min": 6,
+      "10 min to 1 h": 9,
+      "1 h to 6 h": 8,
+      "6 h to 1 d": 13
+     },
+     "closest": {
+      "at": "2009-09-29T21:55:00Z",
+      "km": 2667.3
+     },
+     "passes": 1,
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "sun",
+     "from": "2009-10-03T00:00:00Z",
+     "to": "2011-03-10T00:00:00Z",
+     "samples": 140,
+     "tol_km": 1000.0,
+     "fit_max_km": 994.401,
+     "fetched": 750,
+     "step_min_s": 21600.0,
+     "step_max_s": 864000.0,
+     "steps": {
+      "6 h to 1 d": 1,
+      "1 d to 10 d": 137,
+      "over 10 d": 1
+     },
+     "centre_source": "MESSENGER_MERGED_2"
+    },
+    {
+     "centre": "mercury",
+     "from": "2011-03-10T00:00:00Z",
+     "to": "2015-04-30T19:00:00Z",
+     "samples": 13134,
+     "tol_km": 1000.0,
+     "fit_max_km": 999.981,
+     "fetched": 180773,
+     "step_min_s": 2700.0,
+     "step_max_s": 356400.0,
+     "steps": {
+      "10 min to 1 h": 259,
+      "1 h to 6 h": 12257,
+      "6 h to 1 d": 615,
+      "1 d to 10 d": 2
+     },
+     "closest": {
+      "at": "2015-04-30T02:45:00Z",
+      "km": 2440.4
+     },
+     "passes": 4105,
+     "centre_source": "MESSENGER_MERGED_2"
+    }
+   ]
+  },
+  {
+   "id": "deep-ulysses",
+   "name": "Ulysses",
+   "command": "-55",
+   "file": "deep-ulysses.bin",
+   "bytes": 12384,
+   "sha256": "8d57d4382e921e7e45f50eafb7f287742ab8d107ef80e07b1cca6f2b32f3662d",
+   "span": [
+    "1990-10-07T00:00:00Z",
+    "2009-06-29T00:00:00Z"
+   ],
+   "samples": 346,
+   "solution": "ulysses",
+   "header_revised": "Aug 13, 2009",
+   "retrieved": "2026-12-10",
+   "fit_max_km": 999.521,
+   "heldout": {
+    "n": 48,
+    "max_km": 926.794
+   },
+   "good_to_km": 2000.0,
+   "segments": [
+    {
+     "centre": "earth",
+     "from": "1990-10-07T00:00:00Z",
+     "to": "1990-10-11T00:00:00Z",
+     "samples": 10,
+     "tol_km": 1.0,
+     "fit_max_km": 0.957,
+     "fetched": 106,
+     "step_min_s": 7200.0,
+     "step_max_s": 100800.0,
+     "steps": {
+      "1 h to 6 h": 3,
+      "6 h to 1 d": 5,
+      "1 d to 10 d": 1
+     },
+     "closest": {
+      "at": "1990-10-07T00:00:00Z",
+      "km": 213470.7
+     },
+     "passes": 1,
+     "centre_source": "ulysses"
+    },
+    {
+     "centre": "sun",
+     "from": "1990-10-11T00:00:00Z",
+     "to": "1992-01-20T00:00:00Z",
+     "samples": 24,
+     "tol_km": 1000.0,
+     "fit_max_km": 994.583,
+     "fetched": 467,
+     "step_min_s": 172800.0,
+     "step_max_s": 4492800.0,
+     "steps": {
+      "1 d to 10 d": 5,
+      "over 10 d": 18
+     },
+     "centre_source": "ulysses"
+    },
+    {
+     "centre": "jupiter",
+     "from": "1992-01-20T00:00:00Z",
+     "to": "1992-03-01T00:00:00Z",
+     "samples": 120,
+     "tol_km": 1.0,
+     "fit_max_km": 1.0,
+     "fetched": 1106,
+     "step_min_s": 2700.0,
+     "step_max_s": 79200.0,
+     "steps": {
+      "10 min to 1 h": 10,
+      "1 h to 6 h": 39,
+      "6 h to 1 d": 70
+     },
+     "closest": {
+      "at": "1992-02-08T12:00:00Z",
+      "km": 450447.5
+     },
+     "passes": 1,
+     "centre_source": "jup365_merged"
+    },
+    {
+     "centre": "sun",
+     "from": "1992-03-01T00:00:00Z",
+     "to": "2009-06-29T00:00:00Z",
+     "samples": 192,
+     "tol_km": 1000.0,
+     "fit_max_km": 999.521,
+     "fetched": 8125,
+     "step_min_s": 60.0,
+     "step_max_s": 9590400.0,
+     "steps": {
+      "under 10 min": 15,
+      "6 h to 1 d": 1,
+      "1 d to 10 d": 18,
+      "over 10 d": 157
+     },
+     "centre_source": "ulysses"
+    }
+   ]
+  },
+  {
+   "id": "deep-deep-space-1",
+   "name": "Deep Space 1",
+   "command": "-30",
+   "file": "deep-deep-space-1.bin",
+   "bytes": 4220,
+   "sha256": "9f4efd7416e1a4c7f0672e8f0c658f71c22851625d49e180488aa59c0e91301c",
+   "span": [
+    "1998-10-25T00:00:00Z",
+    "2001-12-18T00:00:00Z"
+   ],
+   "samples": 108,
+   "solution": "ds1-final",
+   "header_revised": "Jan 14, 2002",
+   "retrieved": "2026-12-10",
+   "fit_max_km": 998.398,
+   "heldout": {
+    "n": 48,
+    "max_km": 868.773
+   },
+   "good_to_km": 2000.0,
+   "segments": [
+    {
+     "centre": "earth",
+     "from": "1998-10-25T00:00:00Z",
+     "to": "1998-10-29T00:00:00Z",
+     "samples": 13,
+     "tol_km": 1.0,
+     "fit_max_km": 0.976,
+     "fetched": 106,
+     "step_min_s": 10800.0,
+     "step_max_s": 61200.0,
+     "steps": {
+      "1 h to 6 h": 4,
+      "6 h to 1 d": 8
+     },
+     "closest": {
+      "at": "1998-10-25T00:00:00Z",
+      "km": 149771.9
+     },
+     "passes": 1,
+     "centre_source": "DE441"
+    },
+    {
+     "centre": "sun",
+     "from": "1998-10-29T00:00:00Z",
+     "to": "2001-12-18T00:00:00Z",
+     "samples": 95,
+     "tol_km": 1000.0,
+     "fit_max_km": 998.398,
+     "fetched": 2232,
+     "step_min_s": 60.0,
+     "step_max_s": 1900800.0,
+     "steps": {
+      "under 10 min": 8,
+      "6 h to 1 d": 1,
+      "1 d to 10 d": 19,
+      "over 10 d": 66
+     },
+     "centre_source": "DE441"
+    }
+   ],
+   "rough": {
+    "after": "2001-12-15T18:47:00Z",
+    "text": "JPL's file for Deep Space 1 is tracking data through 15 December 2001 at 18:46 UT and a prediction after that, to the end of the mission on 18 December."
+   }
+  },
+  {
+   "id": "deep-ladee",
+   "name": "LADEE",
+   "command": "-12",
+   "file": "deep-ladee.bin",
+   "bytes": 175776,
+   "sha256": "c317b32bbb5703be00ec5c9158cedc95925fffc18743b48a0bd41f1226ea7c28",
+   "span": [
+    "2013-09-07T04:00:00Z",
+    "2014-04-18T04:30:00Z"
+   ],
+   "samples": 6274,
+   "solution": "LADEE_final_merged",
+   "header_revised": "Jun 02, 2014",
+   "retrieved": "2026-12-10",
+   "fit_max_km": 249.829,
+   "heldout": {
+    "n": 48,
+    "max_km": 165.702
+   },
+   "good_to_km": 500.0,
+   "segments": [
+    {
+     "centre": "earth",
+     "from": "2013-09-07T04:00:00Z",
+     "to": "2013-10-05T00:00:00Z",
+     "samples": 200,
+     "tol_km": 1.0,
+     "fit_max_km": 1.0,
+     "fetched": 1425,
+     "step_min_s": 300.0,
+     "step_max_s": 54000.0,
+     "steps": {
+      "under 10 min": 24,
+      "10 min to 1 h": 57,
+      "1 h to 6 h": 69,
+      "6 h to 1 d": 49
+     },
+     "closest": {
+      "at": "2013-09-21T11:54:00Z",
+      "km": 7731.7
+     },
+     "passes": 3,
+     "centre_source": "LADEE_final_merged"
+    },
+    {
+     "centre": "sun",
+     "from": "2013-10-05T00:00:00Z",
+     "to": "2013-10-06T00:00:00Z",
+     "samples": 2,
+     "tol_km": 1000.0,
+     "fit_max_km": 100.524,
+     "fetched": 25,
+     "step_min_s": 86400.0,
+     "step_max_s": 86400.0,
+     "steps": {
+      "1 d to 10 d": 1
+     },
+     "centre_source": "LADEE_final_merged"
+    },
+    {
+     "centre": "moon",
+     "from": "2013-10-06T00:00:00Z",
+     "to": "2014-04-18T04:30:00Z",
+     "samples": 6072,
+     "tol_km": 250.0,
+     "fit_max_km": 249.829,
+     "fetched": 23275,
+     "step_min_s": 2700.0,
+     "step_max_s": 42300.0,
+     "steps": {
+      "10 min to 1 h": 6008,
+      "1 h to 6 h": 57,
+      "6 h to 1 d": 6
+     },
+     "closest": {
+      "at": "2014-04-18T00:45:00Z",
+      "km": 1739.2
+     },
+     "passes": 1,
+     "centre_source": "LADEE_final_merged"
+    }
+   ]
+  },
+  {
+   "id": "deep-clementine",
+   "name": "Clementine",
+   "command": "-40",
+   "file": "deep-clementine.bin",
+   "bytes": 29460,
+   "sha256": "8b4ec8354bcc6dbd3d39de9c5402d9f6088f90583ee3c27e498ada6593918f2e",
+   "span": [
+    "1994-02-19T12:58:00Z",
+    "1994-05-03T12:59:00Z"
+   ],
+   "samples": 1051,
+   "solution": "clementine",
+   "header_revised": "Jan 08, 2008",
+   "retrieved": "2026-12-10",
+   "fit_max_km": 249.859,
+   "heldout": {
+    "n": 48,
+    "max_km": 195.017
+   },
+   "good_to_km": 500.0,
+   "segments": [
+    {
+     "centre": "moon",
+     "from": "1994-02-19T12:58:00Z",
+     "to": "1994-05-03T12:59:00Z",
+     "samples": 1051,
+     "tol_km": 250.0,
+     "fit_max_km": 249.859,
+     "fetched": 8764,
+     "step_min_s": 1860.0,
+     "step_max_s": 18000.0,
+     "steps": {
+      "10 min to 1 h": 2,
+      "1 h to 6 h": 1048
+     },
+     "closest": {
+      "at": "1994-05-03T02:28:00Z",
+      "km": 2108.4
+     },
+     "passes": 1,
+     "centre_source": "DE441"
+    }
+   ]
   }
  ]
 }

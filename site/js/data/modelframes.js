@@ -21,9 +21,19 @@ export const MODEL_FRAMES = {
     "face": "-y",
     "panel": "-x"
   },
+  "clementine.glb": {
+    "law": "sun",
+    "face": "+y",
+    "panel": "x"
+  },
   "dawn.glb": {
     "law": "sun",
     "face": "+z",
+    "panel": "x"
+  },
+  "deep-space-1.glb": {
+    "law": "sun",
+    "face": "+y",
     "panel": "x"
   },
   "galileo.glb": {
@@ -61,6 +71,11 @@ export const MODEL_FRAMES = {
     "face": "-x",
     "panel": "+y"
   },
+  "ladee.glb": {
+    "law": "sun",
+    "face": "+y",
+    "panel": "x"
+  },
   "landsat8.glb": {
     "law": "nadir",
     "face": "+x",
@@ -79,6 +94,11 @@ export const MODEL_FRAMES = {
     "law": "sun",
     "face": "+y",
     "panel": "x"
+  },
+  "messenger.glb": {
+    "law": "sun",
+    "face": "+y",
+    "panel": "z"
   },
   "mro.glb": {
     "law": "nadir",
@@ -161,6 +181,11 @@ export const MODEL_FRAMES = {
     "law": "nadir",
     "face": "-y",
     "panel": "z"
+  },
+  "ulysses.glb": {
+    "law": "earth",
+    "face": "+y",
+    "panel": "x"
   },
   "voyager.glb": {
     "law": "earth",

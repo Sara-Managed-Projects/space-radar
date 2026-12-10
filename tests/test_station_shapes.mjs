@@ -593,7 +593,7 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
   await import(join(ROOT, 'site/js/data/deepcraft.later.js')); // the four rows that load with the layer (2026-12-02)
   const rows = sampleDeepSpace();
   // 2026-12-02 (internal #112): TGO, Chandrayaan-2, Danuri and MMX made it 44.
-  check(rows.length === 44, `the deep-space layer holds forty-four records (found ${rows.length})`);
+  check(rows.length === 49, `the deep-space layer holds forty-nine records (found ${rows.length})`);
   const want = {
     'deep-jwst': 'jwst.glb', 'deep-soho': 'soho.glb', 'deep-mro': 'mro.glb', 'deep-juno': 'juno.glb',
     'deep-voyager-1': 'voyager.glb', 'deep-voyager-2': 'voyager.glb', 'deep-parker': 'parker.glb',
