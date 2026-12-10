@@ -101,9 +101,9 @@ void main() {
   float glare = clamp( ( -1.5 - m ) / 6.0, 0.0, 1.0 );
   // THE GLARE BY LUMINOSITY (the stars-next package, as the close-up's glare in scene/starsurface.js): close enough, every star is
   // blinding and the glare above saturated, so a white dwarf 20 au from Sirius A was the same dazzle as A, 10 magnitudes brighter.
-  // Past saturation the glare grows with how luminous the star is: full for a supergiant, about half for Sirius A, a sharp point
+  // Past saturation the glare grows with how luminous the star is: 1.6 for a supergiant, about 1 for Sirius A, a third for the Sun, a sharp point
   // for a white dwarf. Its absolute magnitude is its luminosity in visible light.
-  float lumK = clamp( 0.15 + 0.85 * ( 6.0 - aAbsMag ) / 12.0, 0.08, 1.0 );
+  float lumK = clamp( 0.1 + 1.4 * ( 6.0 - aAbsMag ) / 6.5, 0.06, 1.6 );
   float blinding = glare;
   glare *= lumK;
   // A GLOW ROUND THE BRIGHT ONES (public #271, scene/stretch.js A STAR'S LIGHT): from magnitude 2.5
