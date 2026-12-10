@@ -466,6 +466,7 @@ export const VISUAL_CLASSES = [
 "starling",
 "capella-acadia",
 "gaofen-3",
+"gonets-m",
 "cubesat-12u",
 "cubesat-12u-wings",
 "kineis",
