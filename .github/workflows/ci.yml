@@ -1747,6 +1747,10 @@ jobs:
         run: node tests/test_playcore.mjs
       - name: "Paper models: the licence rule, the gores, the QR code against ISO 18004, the scale note and the sheets (forge #161)"
         run: python3 tests/test_paper_models.py
+      - name: "Blender pipeline: a scripted headless job builds a valid GLB with named materials and the asked triangle count (skips without Blender)"
+        run: python3 tests/test_blender_pipeline.py
+      - name: "Comet look: activity, coma, sunlit-side jets, on-demand load (scene/cometlook.js)"
+        run: node tests/test_cometlook.mjs
       # b200-f6-learn: end
       # b200-f8-xr: begin
       - name: "Gamepad: the dead zones and curve, the standard and XR layouts, the keys' directions and rates, the ship, the hint once, and only a listener at boot (forge #164)"

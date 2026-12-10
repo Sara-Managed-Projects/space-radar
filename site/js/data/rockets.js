@@ -678,7 +678,8 @@ export const ROCKETS = [
       "boosters": "#EEF2F7",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "sls-launch"
   },
   {
     "id": "new-glenn",

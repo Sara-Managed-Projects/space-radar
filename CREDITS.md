@@ -1847,6 +1847,7 @@ Internal spec 0079 (Moments), issue Sara-Managed-Projects/space-radar-internal#1
 | File | Parts | From | Size |
 |---|---|---|---|
 | `sls-block1.glb` | the two five-segment boosters, the core stage with its four RS-25s, the launch vehicle stage adapter, the ICPS with its Orion stage adapter | NASA 3D Resources, `3D Models/Space Launch System Block 1` (`Block 1 (GNC markings).7z`, a Blender file), <https://github.com/nasa/NASA-3D-Resources> | 543 KB |
+| `sls-launch.glb` (422 KB) | The Space Launch System Block 1 with the Orion stack in launch configuration, 98 m, about 30 000 triangles: what the launch layer draws for an SLS launch | NASA 3D Resources (the SLS Block 1 and Orion files credited above), composed and decimated with tools/blender | Public domain (NASA media usage guidelines) |
 | `orion-esm.glb` | the launch abort system, three fairing panels, four solar arrays, the European Service Module, the crew module | NASA/JPL Eyes on the Solar System, <https://eyes.nasa.gov/assets/static/models/sc_artemis/artemis_ii.gltf> (crew module, service module, arrays); and the same NASA 3D Resources Blender file (abort system, ogive, fairing panels) | 489 KB |
 
 **Terms, read 2026-10-29.** NASA 3D Resources: "These assets are free and without copyright." NASA Images and Media Usage Guidelines
@@ -4849,6 +4850,7 @@ Seven of the nine have no free photograph of their deployed hardware, so their c
 | `bus-dfh-4.glb` (106 KB) | CAST DFH-4: a large 2.4 x 2.5 x 3.6 m gold box, white radiators, one 2.6 m reflector a side and a deck reflector, two big three-panel wings on crossing struts, 30.0 m | GCAT (sizes); CAST's and CGWIC's renders and the Belintersat-1 render, looked at only | built by us; numbers are facts |
 | `bus-i-3k.glb` (107 KB) | ISRO I-3K: a 1.8 x 2.0 x 3.1 m box in crinkled gold kapton, white radiators, dark carbon-fibre reflectors, three-panel wings with red strings, 20.0 m | GCAT (sizes); ISRO's clean-room photographs of GSAT-19 and GSAT-30 and ISRO's renders, looked at only | built by us; numbers are facts |
 | `bus-i-2k.glb` (84 KB) | ISRO I-2K: a 1.65 x 1.53 x 3.0 m box in crinkled gold kapton, white radiators, dark carbon-fibre reflectors, two-panel wings, 9.6 m | Wikipedia and GCAT (sizes); ISRO's clean-room photographs of GSAT-31 and ISRO's renders, looked at only | built by us; numbers are facts |
+| `comet-nuclei.glb` (294 KB) | Six illustrative comet nuclei in one file (bilobate, peanut, elongated, oblate, two lumpy), coal-black with a baked cavity shading: the stand-in for every comet without a real shape | Ours: tools/blender/comet_nuclei.py (Blender 4.5.9 headless), packed by tools/blender/pack-glb.mjs; shapes follow the published kinds of nucleus (67P and 103P two-lobed, 1P potato, 9P flattened), not any one comet | MIT (this project) |
 
 **Credit lines:**
 `3D model: built by Space Radar from published dimensions (McDowell's GCAT, Wikipedia, the makers' figures); layout read from the makers' renders, looked at only`

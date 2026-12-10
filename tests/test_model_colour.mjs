@@ -279,6 +279,11 @@ assert.equal(colourRoute(root([])), 'class', 'a model with no materials keeps th
   // realmodels.js also routes by orbit and by a resolve() function; read the source for those.
   const src = readFileSync(join(ROOT, 'site/js/scene/realmodels.js'), 'utf8');
   for (const m of src.matchAll(/file: '([A-Za-z0-9_.-]+\.glb)'/g)) routed.add(m[1]);
+  // A launch reaches its model through the rocket row that names it (`model:` in registry/rockets.yaml, data/rockets.js; realmodels.js launchModelFor).
+  { const rockets = readFileSync(join(ROOT, 'site/js/data/rockets.js'), 'utf8'); for (const m of rockets.matchAll(/"model": "([A-Za-z0-9_-]+)"/g)) routed.add(`${m[1]}.glb`); }
+  // The comets reach their nuclei through scene/cometlook.js, which loads site/models/comet-nuclei.glb on demand (not through a realmodels route):
+  // the path is read from that module, so a renamed file or a deleted loader shows up here.
+  { const look = readFileSync(join(ROOT, 'site/js/scene/cometlook.js'), 'utf8'); for (const m of look.matchAll(/models\/([A-Za-z0-9_.-]+\.glb)/g)) routed.add(m[1]); }
   const shipped = readdirSync(join(ROOT, 'site/models')).filter((n) => n.endsWith('.glb'));
   const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
   const UNROUTED_ON_PURPOSE = {

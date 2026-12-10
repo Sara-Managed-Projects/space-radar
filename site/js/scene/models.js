@@ -2920,50 +2920,6 @@ function buildAsteroid(variant, opts = {}) {
 
 // --------------------------------------------------------------------------------------- comet
 
-/**
- * A tapered ribbon along +X, `bend` units of curve in Y. Three vertices across each station, black at both
- * edges and full colour down the middle (vertex colours, additive: black adds nothing), so the edge is soft
- * with no texture. The material's opacity is set each frame from the comet's distance (`baseOpacity`).
- */
-function tailRibbon(length, width, bend, colour, opacity, name) {
-  const N = 10;
-  const pos = new Float32Array((N + 1) * 3 * 3);
-  const col = new Float32Array((N + 1) * 3 * 3);
-  const idx = [];
-  for (let i = 0; i <= N; i++) {
-    const t = i / N;
-    const x = length * t;
-    const y = bend * t * t;
-    const w = width * (0.35 + 0.65 * (1 - t)) * (0.35 + t * 0.65);
-    const o = i * 9;
-    pos.set([x, y - w, 0, x, y, 0, x, y + w, 0], o);
-    col.set([0, 0, 0, 1, 1, 1, 0, 0, 0], o);
-    if (i < N) {
-      const a = i * 3;
-      idx.push(a, a + 1, a + 3, a + 1, a + 4, a + 3, a + 1, a + 2, a + 4, a + 2, a + 5, a + 4);
-    }
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  const m = new THREE.MeshBasicMaterial({
-    color: colour,
-    vertexColors: true,
-    transparent: true,
-    opacity,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    toneMapped: false,
-  });
-  const mesh2 = new THREE.Mesh(g, m);
-  mesh2.name = name;
-  mesh2.userData.baseOpacity = opacity;
-  return mesh2;
-}
-
 // ONE NUCLEUS PER COMET. The same miss as the asteroids: this took a seed, nothing passed one, and
 // sixty comets shared a single rock. There is no roundness rule here -- MPCORB publishes elements,
 // not nucleus dimensions, so the app does not know how big any of these are and does not pretend
@@ -2982,16 +2938,18 @@ function buildComet(variant, opts = {}) {
     p.setXYZ(i, v.x, v.y, v.z);
   }
   geo.computeVertexNormals();
-  g.add(mesh(geo, '#8E9AA6', 'body', 'nucleus'));
+  const nucleus = mesh(geo, '#3A3632', 'body', 'nucleus');
+  g.add(nucleus); // coal-black: a comet nucleus reflects about 4 % of the light
 
-  // Two ribbons, both anti-sunward along +X of this group. Dust is warm and curved; the ion tail is
-  // straight and bluer. The direction is real; the shape is drawn.
+  // The coma, jets and both tails are light, in scene/cometlook.js, fetched the first time a comet is built (not in the boot graph);
+  // until it lands the group is empty. Anti-sunward is +X of this group; the direction is real, the shape is drawn.
+  // 1P/Halley is the one comet whose nucleus size every visitor may know: the 'elongated' lump at the Giotto figure, 15.3 x 7.2 x 7.2 km
+  // (illustrative shape, the real one is forge #883). Every other comet keeps its seeded lump.
+  const shape = record && /^\s*1P\//.test(String(record.name || '')) ? { index: 2, axes: [1, 7.2 / 15.3, 7.2 / 15.3], km: 15.3 } : null;
+  if (shape) g.userData.realSizeM = shape.km * 1000;
   const tails = new THREE.Group();
   tails.name = 'tails';
-  tails.add(tailRibbon(1.1, 0.13, 0.16, '#F3E4CF', 0.4, 'dust'));
-  tails.add(tailRibbon(1.35, 0.07, 0.0, CLASS_COLOURS.comet, 0.35, 'ion'));
-  const ion = tails.children[1];
-  ion.rotation.x = Math.PI / 2; // cross the two ribbons so they read in 3D
+  import('./cometlook.js').then((m) => m.fillTails(tails, { seed, nucleus, shape, quality: typeof innerWidth === 'number' && innerWidth < 700 ? 0.4 : 1 })).catch(() => {});
   g.add(tails);
   g.userData.tails = tails;
   return g;
@@ -4528,10 +4486,8 @@ export function updateModelAttitude(obj, record, sunDirScene, nadirScene, tMs) {
     // known and every comet drew its tail wherever it was: 2I/Borisov at 48.8 au was seen with one.
     const au = cometSunAu(obj.userData, meta);
     const len = Number.isFinite(au) ? Math.min(2.5, Math.max(0.35, 1 / (au * au))) : 1;
-    obj.userData.tails.scale.set(len, 1, 1);
-    // Brighter near the Sun, dimmer far from it (internal #47): the shared materials' opacity, no new material.
-    const gain = cometTailGain(au);
-    for (const rib of obj.userData.tails.children) if (rib.material && rib.userData.baseOpacity !== undefined) rib.material.opacity = rib.userData.baseOpacity * gain;
+    const gain = cometTailGain(au); // brighter near the Sun, dimmer far from it (internal #47)
+    if (obj.userData.tails.userData.drive) obj.userData.tails.userData.drive(len, gain, au);
     obj.userData.tails.visible = cometTailVisible(au, obj.userData.selected !== undefined ? !!obj.userData.selected : !!meta.selected);
   }
 }
