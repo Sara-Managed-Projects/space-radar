@@ -396,6 +396,7 @@ export const VISUAL_CLASSES = [
 "viasat-3",
 "o3b",
 "globalstar-2",
+"iridium-next",
 "oneweb",
 "o3b-mpower",
 "wgs",
