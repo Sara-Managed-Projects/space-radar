@@ -74,7 +74,12 @@ await guard('sky-orion', async () => {
   sky.forEach((o) => { o.visible = false; });
   await snap('sky-orion-no5044', 'the same, scene/starfield.js hidden for the picture', 3000);
   sky.forEach((o) => { o.visible = true; });
-  out.stars3dState = sr.stars3d && sr.stars3d.state ? sr.stars3d.state() : null;
+  out.skyObjects = [];
+  sr.scene.traverse((o) => { if ((o.isMesh || o.isPoints) && o.renderOrder <= -1) { let v = true; for (let p = o; p; p = p.parent) if (!p.visible) v = false; out.skyObjects.push({ type: o.type, name: o.name, parent: o.parent && o.parent.name, shown: v, ro: o.renderOrder, map: !!(o.material && o.material.map) }); } });
+  const hid = []; sr.scene.traverse((o) => { if ((o.isMesh || o.isPoints) && o.renderOrder <= -1 && o.visible) { hid.push(o); } });
+  hid.forEach((o) => { o.visible = false; });
+  await snap('sky-orion-nosky', 'the same, every sky object (render order under 0) hidden for the picture', 3000);
+  hid.forEach((o) => { o.visible = true; });
 });
 
 // --- mid and close: one star at a time
