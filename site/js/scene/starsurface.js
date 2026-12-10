@@ -263,18 +263,18 @@ float srCells(vec3 p, float t) {
   float dome = 1.0 - 0.75 * d1 * d1;                 // brightest at the middle
   return (lane * dome * life1) * 2.0 - 1.0;
 }
-// A giant cell: one bright rising middle fading to its edges, no sharp lane (the 3D models' few big cells, soft).
+// A giant cell: one bright rising middle fading to its edges, no lane and no straight Voronoi edge: the sum of a soft blob
+// at each lattice place, of its own strength (the 3D models' few big cells are soft, round and uneven).
 float srGiant(vec3 p, float t) {
   vec3 i = floor(p); vec3 f = fract(p);
-  float d1 = 9.0, d2 = 9.0;
+  float v = 0.0;
   for (int z = -1; z <= 1; z++) for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
     vec3 o = vec3(float(x), float(y), float(z));
     vec3 h = srHash3(i + o + uSeed * 31.0);
-    vec3 c = o + 0.5 + 0.4 * (h - 0.5) + 0.1 * sin(t + h * 6.2832) - f;
-    float d = dot(c, c);
-    if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) { d2 = d; }
+    vec3 c = o + 0.5 + 0.5 * (h - 0.5) + 0.1 * sin(t + h * 6.2832) - f;
+    v += (0.45 + 0.9 * h.y) * exp(-dot(c, c) * 3.2);
   }
-  return smoothstep(0.0, 0.7, sqrt(d2) - sqrt(d1)) * 2.0 - 1.0;
+  return clamp((v - 0.75) * 1.7, -1.0, 1.0);
 }
 
 // Spots: round umbrae in penumbrae, some in groups, at lattice places that hold one with a chance set by uSpots. Returns
