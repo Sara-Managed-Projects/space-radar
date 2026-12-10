@@ -110,10 +110,14 @@ for (const [key, id, name, label] of HEROES) {
       const r = mesh.userData.trueRadiusUnits * ws;
       out.systemFrame = { wp, ws, r, cam: rig.state.distance };
       rig.state.minDistance = Math.min(rig.state.minDistance, r * 1.5);
+      await sleep(15000); // the stage's own arrival and framing first
       rig.flyTo({ targetScene: wp, distance: r * 4, ms: 0 });
       await sleep(3000);
+      const camD = () => Math.hypot(sr.camera.position.x - wp.x, sr.camera.position.y - wp.y, sr.camera.position.z - wp.z) / r;
+      out.systemCam = { afterFly: camD(), stage: sr.stage.worldId, minD: rig.state.minDistance / r };
       out.systemStar = { stage: sr.stage.worldId, mesh: mesh.name, shader: mesh.material && mesh.material.type, drawnOverTrue: mesh.scale.x / mesh.userData.trueRadiusUnits, camAfter: rig.state.distance / r };
-      await snap(`hero-${key}`, `${label}, about four radii out, on its system's stage (scene/systems.js with scene/starsphere.js)`, 6000);
+      await snap(`hero-${key}`, `${label}, about four radii out, on its system's stage (scene/systems.js with scene/starsphere.js)`, 4000);
+      out.systemCam.atShot = camD();
       rig.flyTo({ targetScene: wp, distance: r * 2.2, ms: 0 });
       await snap(`hero-${key}-near`, `${label}, 2.2 radii out`, 6000);
       return;
