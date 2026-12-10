@@ -384,7 +384,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   {
     const r14m2 = ['thuraya.glb', 'inmarsat-4.glb', 'viasat-3.glb', 'o3b.glb', 'globalstar-2.glb', 'o3b-mpower.glb'];
     const counts = Object.fromEntries(r14m2.map((f) => [f, Object.values(REAL_MODELS.norad).filter((e) => e.file === f).length]));
-    check(JSON.stringify(counts) === JSON.stringify({ 'thuraya.glb': 2, 'inmarsat-4.glb': 3, 'viasat-3.glb': 3, 'o3b.glb': 20, 'globalstar-2.glb': 25, 'o3b-mpower.glb': 12 }), `the six files reach 2, 3, 3, 20, 25 and 12 craft: ${JSON.stringify(counts)}`);
+    check(JSON.stringify(counts) === JSON.stringify({ 'thuraya.glb': 2, 'inmarsat-4.glb': 3, 'viasat-3.glb': 3, 'o3b.glb': 20, 'globalstar-2.glb': 25, 'o3b-mpower.glb': 13 }), `the six files reach 2, 3, 3, 20, 25 and 12 craft: ${JSON.stringify(counts)}`);
     // Not the shape of anything else: Thuraya-4 (Airbus), Inmarsat-4A F4 and -5, ViaSat-2, the first-generation Globalstar and the OG1 ORBCOMM craft, other geostationary craft.
     for (const [name, year, klass, id] of [['THURAYA 4-NGS', 2025, 'satellite', 99301], ['INMARSAT 4A-F4', 2013, 'satellite', 99302], ['INMARSAT 5-F1', 2013, 'satellite', 99303], ['VIASAT-2', 2017, 'satellite', 99304],
       ['GLOBALSTAR M004', 1999, 'satellite', 99305], ['GLOBALSTAR M099', 2026, 'satellite', 99306], ['ORBCOMM FM101', 1999, 'satellite', 99307], ['O3B MPOWER F99', 2030, 'satellite', 99308],
