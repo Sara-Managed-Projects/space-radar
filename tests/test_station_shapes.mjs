@@ -145,9 +145,12 @@ for (const [id, name, file] of [[16908, 'AJISAI (EGS)', 'ajisai.glb'], [8820, 'L
 }
 // The radar imagers: one shape, twenty-two spacecraft, thirty years and four continents apart.
 { const o = modelFor('satellite', 'radar'); check(!o.userData.generic && tris(o) <= budgetOf('satellite-radar') && Math.abs(o.userData.realSizeM - 12.3) < 0.01, `radar builds inside budget at Sentinel-1's 12.3 m antenna (${tris(o)} tris)`); disposeModels(o); }
-for (const [id, name] of [[28931, 'ALOS (DAICHI)'], [60182, 'ALOS-4 (DAICHI-4)']]) {
-  const e = realModelFor({ id: `r-${id}`, name, klass: 'satellite', layer: 'active', meta: { noradId: id } });
-  check(e?.build === 'radar' && e.generic === true, `${name} is a radar imager, and says it is the kind of thing`);
+{
+  const e = realModelFor({ id: 'r-28931', name: 'ALOS (DAICHI)', klass: 'satellite', layer: 'active', meta: { noradId: 28931 } });
+  check(e?.build === 'radar' && e.generic === true, 'ALOS (DAICHI) is a radar imager, and says it is the kind of thing');
+  // ALOS-4 has a file of its own since 2026-12-10 (alos-4.glb): the blade is only what is drawn while it loads, and it is no longer "the kind of thing".
+  const a4 = realModelFor({ id: 'r-60182', name: 'ALOS-4 (DAICHI-4)', klass: 'satellite', layer: 'active', meta: { noradId: 60182 } });
+  check(a4?.build === 'radar' && a4.file === 'alos-4.glb' && !a4.generic, 'ALOS-4 wears its own file, with the radar blade while it loads');
 }
 // COSMO-SkyMed (both generations), RADARSAT-2 and the RCM have a file each since release 1.9.0 (public #980, #981): the blade is only what is drawn while it loads.
 for (const [id, name, file] of [[31598, 'COSMO-SKYMED 1', 'cosmo-skymed.glb'], [44873, 'CSG-1', 'csg.glb'], [67304, 'CSG-3', 'csg.glb'], [32382, 'RADARSAT-2', 'radarsat-2.glb'], [44322, 'RCM-1', 'rcm.glb']]) {
