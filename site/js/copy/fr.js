@@ -6314,6 +6314,22 @@ COPY.worldView.nearer = "La direction de {name} est la vraie, mais l’astre est
 COPY.worldView.asIs = "{name} est dessiné là où il est, à sa vraie taille.";
 COPY.sky.bodies.earth = "Terre";
 COPY.dateJump.eventTitles = {
+  "First flyby of Venus": "Premier survol de Vénus",
+  "Second flyby of Venus": "Deuxième survol de Vénus",
+  "First flyby of Mercury": "Premier survol de Mercure",
+  "Second flyby of Mercury": "Deuxième survol de Mercure",
+  "Third flyby of Mercury": "Troisième survol de Mercure",
+  "Into orbit round Mercury": "En orbite autour de Mercure",
+  "Down on Mercury": "Tombé sur Mercure",
+  "Over the Sun's south pole": "Au-dessus du pôle sud du Soleil",
+  "Over the Sun's north pole": "Au-dessus du pôle nord du Soleil",
+  "Contact lost": "Contact perdu",
+  "Past asteroid Braille": "Près de l’astéroïde Braille",
+  "Past comet Borrelly": "Près de la comète Borrelly",
+  "Switched off": "Éteinte",
+  "Down on the Moon": "Tombé sur la Lune",
+  "Leaves the Moon": "Quitte la Lune",
+  "Mission ended": "Mission terminée",
   "Launch": "Lancement",
   "Closest to Jupiter": "Au plus près de Jupiter",
   "Closest to Saturn": "Au plus près de Saturne",

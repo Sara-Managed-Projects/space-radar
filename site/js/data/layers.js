@@ -1230,8 +1230,8 @@ export const LAYERS = [
     moments: { wonder: true, now: false, next: false },
     defaultOn: false,
     select: all,
-    // 44 records since 2026-12-02 (internal #112); at 40 the last four of sampleDeepSpace() were cut.
-    budget: { maxItems: 48 },
+    // 44 records since 2026-12-02 (internal #112); at 40 the last four of sampleDeepSpace() were cut. 49 since 2026-12-10 (internal #888: five ended missions).
+    budget: { maxItems: 56 },
     colour: C.probe,
     glyph: 'probe',
     nearKm: 1000000,

@@ -6215,6 +6215,22 @@ COPY.worldView.nearer = "{name} 画在它真实的方向上，但比实际更近
 COPY.worldView.asIs = "{name} 画在它真实的位置，大小也是真实的。";
 COPY.sky.bodies.earth = "地球";
 COPY.dateJump.eventTitles = {
+  "First flyby of Venus": "首次飞掠金星",
+  "Second flyby of Venus": "第二次飞掠金星",
+  "First flyby of Mercury": "首次飞掠水星",
+  "Second flyby of Mercury": "第二次飞掠水星",
+  "Third flyby of Mercury": "第三次飞掠水星",
+  "Into orbit round Mercury": "进入环绕水星的轨道",
+  "Down on Mercury": "坠落在水星",
+  "Over the Sun's south pole": "飞越太阳南极",
+  "Over the Sun's north pole": "飞越太阳北极",
+  "Contact lost": "失去联系",
+  "Past asteroid Braille": "飞掠小行星布莱叶",
+  "Past comet Borrelly": "飞掠博雷利彗星",
+  "Switched off": "关机",
+  "Down on the Moon": "坠落在月球",
+  "Leaves the Moon": "离开月球",
+  "Mission ended": "任务结束",
   "Launch": "发射",
   "Closest to Jupiter": "最接近木星",
   "Closest to Saturn": "最接近土星",

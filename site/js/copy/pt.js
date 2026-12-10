@@ -6300,6 +6300,22 @@ COPY.worldView.nearer = "{name} é desenhado na direção real, mas mais perto e
 COPY.worldView.asIs = "{name} é desenhado onde está, no tamanho que tem.";
 COPY.sky.bodies.earth = "Terra";
 COPY.dateJump.eventTitles = {
+  "First flyby of Venus": "Primeira passagem por Vênus",
+  "Second flyby of Venus": "Segunda passagem por Vênus",
+  "First flyby of Mercury": "Primeira passagem por Mercúrio",
+  "Second flyby of Mercury": "Segunda passagem por Mercúrio",
+  "Third flyby of Mercury": "Terceira passagem por Mercúrio",
+  "Into orbit round Mercury": "Em órbita de Mercúrio",
+  "Down on Mercury": "Queda em Mercúrio",
+  "Over the Sun's south pole": "Sobre o polo sul do Sol",
+  "Over the Sun's north pole": "Sobre o polo norte do Sol",
+  "Contact lost": "Contato perdido",
+  "Past asteroid Braille": "Passando pelo asteroide Braille",
+  "Past comet Borrelly": "Passando pelo cometa Borrelly",
+  "Switched off": "Desligada",
+  "Down on the Moon": "Queda na Lua",
+  "Leaves the Moon": "Deixa a Lua",
+  "Mission ended": "Missão encerrada",
   "Launch": "Lançamento",
   "Closest to Jupiter": "O mais perto de Júpiter",
   "Closest to Saturn": "O mais perto de Saturno",

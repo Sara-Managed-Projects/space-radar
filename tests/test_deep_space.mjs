@@ -54,7 +54,7 @@ const everyRecord = sampleDeepSpace();
 const ended = everyRecord.filter((r) => r.meta && r.meta.construction === 'own-path');
 const records = everyRecord.filter((r) => !ended.includes(r));
 const byId = new Map(records.map((r) => [r.id, r]));
-check(JSON.stringify(ended.map((r) => r.id)) === JSON.stringify(['deep-cassini', 'deep-galileo', 'deep-mars-2020', 'deep-dawn', 'deep-rosetta', 'deep-near', 'deep-stardust', 'deep-deep-impact', 'deep-mariner-2', 'deep-galileo-probe']), `the ended missions are Cassini, Galileo, Mars 2020's cruise and Dawn (${ended.map((r) => r.id)})`);
+check(JSON.stringify(ended.map((r) => r.id)) === JSON.stringify(['deep-cassini', 'deep-galileo', 'deep-mars-2020', 'deep-dawn', 'deep-rosetta', 'deep-near', 'deep-stardust', 'deep-deep-impact', 'deep-messenger', 'deep-ulysses', 'deep-deep-space-1', 'deep-ladee', 'deep-clementine', 'deep-mariner-2', 'deep-galileo-probe']), `the ended missions are Cassini, Galileo, Mars 2020's cruise and Dawn (${ended.map((r) => r.id)})`);
 {
   const { EPHEMERIDES } = await import(join(JS, 'data/ephemerides.js'));
   for (const rec of ended) {

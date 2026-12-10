@@ -479,6 +479,14 @@ export const PAGES = {
 "licence": "link"
 }
 ],
+"deep-clementine": [
+{
+"name": "NASA Science, Clementine",
+"url": "https://science.nasa.gov/mission/clementine/",
+"credit": "NASA Science",
+"licence": "link"
+}
+],
 "deep-dawn": [
 {
 "name": "NASA NSSDCA, Dawn",
@@ -491,6 +499,14 @@ export const PAGES = {
 {
 "name": "NASA NSSDCA, Deep Impact",
 "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2005-001A",
+"credit": "NASA NSSDCA",
+"licence": "link"
+}
+],
+"deep-deep-space-1": [
+{
+"name": "NASA NSSDCA, Deep Space 1",
+"url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-061A",
 "credit": "NASA NSSDCA",
 "licence": "link"
 }
@@ -535,10 +551,26 @@ export const PAGES = {
 "licence": "link"
 }
 ],
+"deep-ladee": [
+{
+"name": "NASA NSSDCA, LADEE",
+"url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2013-047A",
+"credit": "NASA NSSDCA",
+"licence": "link"
+}
+],
 "deep-mariner-2": [
 {
 "name": "NASA NSSDCA, Mariner 2",
 "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1962-041A",
+"credit": "NASA NSSDCA",
+"licence": "link"
+}
+],
+"deep-messenger": [
+{
+"name": "NASA NSSDCA, MESSENGER",
+"url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2004-030A",
 "credit": "NASA NSSDCA",
 "licence": "link"
 }
@@ -580,6 +612,14 @@ export const PAGES = {
 "name": "NASA NSSDCA, Stardust",
 "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1999-003A",
 "credit": "NASA NSSDCA",
+"licence": "link"
+}
+],
+"deep-ulysses": [
+{
+"name": "NASA Science, Ulysses",
+"url": "https://science.nasa.gov/mission/ulysses/",
+"credit": "NASA Science",
 "licence": "link"
 }
 ],

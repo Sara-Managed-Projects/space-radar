@@ -331,6 +331,67 @@ missions:
   # 2026-11-16: the record `jezero` is the rover where NASA last placed it, on the crater's rim (registry/sites.yaml). Its
   # three events of 2021 happened on the crater's floor, at and near the landing place, so each names that place's own
   # record (`octavia-e-butler-landing`), as Apollo 11's launch names its pad: the map shows the landing where it was.
+  # Five ended missions (internal #888), 2026-12-10. MESSENGER, Deep Space 1 and LADEE: every date read on the NSSDCA page each names. Ulysses and Clementine: the "Key Dates" of the NASA Science page each names (NSSDCA's pages for their catalogue numbers answered with an error that day). Mars Global Surveyor and Magellan are not here: JPL Horizons holds no path for either. A day with no time on the page is `precision: day`. A `path` event carries a `world` only where its path file holds a window round that world on the day (registry/ephemerides.yaml).
+  - id: messenger
+    record: deep-messenger
+    display: MESSENGER
+    read: 2026-12-10
+    source: {name: "NASA NSSDCA, MESSENGER", url: "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2004-030A"}
+    events:
+      - {id: launch, date: "2004-08-03", precision: day, title: "Launch", text: "MESSENGER leaves Earth for Mercury.", place: none, world: earth}
+      - {id: earth-flyby, date: "2005-08-02", precision: day, title: "Past Earth", text: "It flies by Earth 2 347 km up, to bend its path toward Venus.", place: path, world: earth}
+      - {id: venus-1, date: "2006-10-24", precision: day, title: "First flyby of Venus", text: "It passes Venus 2 990 km up.", place: path, world: venus}
+      - {id: venus-2, date: "2007-06-05", precision: day, title: "Second flyby of Venus", text: "It passes Venus again, about 337 km up.", place: path, world: venus}
+      - {id: mercury-1, date: "2008-01-14", precision: day, title: "First flyby of Mercury", text: "The first of three passes of Mercury, each about 200 km up.", place: path}
+      - {id: mercury-2, date: "2008-10-06", precision: day, title: "Second flyby of Mercury", text: "The second pass of Mercury.", place: path}
+      - {id: mercury-3, date: "2009-09-29", precision: day, title: "Third flyby of Mercury", text: "The third pass, 228 km up.", place: path}
+      - {id: orbit, date: "2011-03-18", precision: day, title: "Into orbit round Mercury", text: "A fifteen-minute burn puts MESSENGER into orbit round Mercury.", place: path}
+      - {id: impact, date: "2015-04-30", precision: day, title: "Down on Mercury", text: "With its fuel used up, MESSENGER hits the surface of Mercury, as planned.", place: path, path_at: "2015-04-30T18:59:00Z"}
+
+  - id: ulysses
+    record: deep-ulysses
+    display: Ulysses
+    read: 2026-12-10
+    source: {name: "NASA Science, Ulysses", url: "https://science.nasa.gov/mission/ulysses/"}
+    events:
+      - {id: launch, date: "1990-10-06", precision: day, title: "Launch", text: "Ulysses is launched from the cargo bay of Space Shuttle Discovery.", place: none, world: earth}
+      - {id: jupiter, date: "1992-02-08", precision: day, title: "Past Jupiter", text: "It reaches Jupiter, whose pull bends its path out of the plane of the planets.", place: path, world: jupiter}
+      - {id: south-pole, date: "1994-06-26", precision: day, title: "Over the Sun's south pole", text: "Observations of the Sun's south pole begin; they last until 6 November.", place: path}
+      - {id: north-pole, date: "1995-06-19", precision: day, title: "Over the Sun's north pole", text: "The first of two passes over the Sun's north polar regions, the second on 30 September.", place: path}
+      - {id: lost, date: "2009-06-30", precision: day, title: "Contact lost", text: "Contact with the spacecraft is lost.", place: none, world: earth}
+
+  - id: deep-space-1
+    record: deep-deep-space-1
+    display: Deep Space 1
+    read: 2026-12-10
+    source: {name: "NASA NSSDCA, Deep Space 1", url: "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1998-061A"}
+    events:
+      - {id: launch, date: "1998-10-24", precision: day, title: "Launch", text: "Deep Space 1 leaves Earth to test new technology.", place: none, world: earth}
+      - {id: braille, date: "1999-07-29", precision: day, title: "Past asteroid Braille", text: "It flies by asteroid 9969 Braille at about 26 km.", place: path}
+      - {id: borrelly, date: "2001-09-22", precision: day, title: "Past comet Borrelly", text: "It enters the coma of comet Borrelly and passes 2 171 km from the nucleus.", place: path}
+      - {id: end, date: "2001-12-18", precision: day, title: "Switched off", text: "Its ion engines are commanded off.", place: path, path_at: "2001-12-18T00:00:00Z"}
+
+  - id: ladee
+    record: deep-ladee
+    display: LADEE
+    read: 2026-12-10
+    source: {name: "NASA NSSDCA, LADEE", url: "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=2013-047A"}
+    events:
+      - {id: launch, date: "2013-09-07", precision: day, title: "Launch", text: "LADEE is launched on a Minotaur V from Wallops Island.", place: none, world: earth}
+      - {id: orbit, date: "2013-10-06", precision: day, title: "Into orbit round the Moon", text: "LADEE goes into orbit round the Moon.", place: path, world: moon}
+      - {id: impact, date: "2014-04-18", precision: day, title: "Down on the Moon", text: "As planned, it hits the Moon on the far side, near the crater Sundman IV.", place: path, world: moon, path_at: "2014-04-18T03:59:00Z"}
+
+  - id: clementine
+    record: deep-clementine
+    display: Clementine
+    read: 2026-12-10
+    source: {name: "NASA Science, Clementine", url: "https://science.nasa.gov/mission/clementine/"}
+    events:
+      - {id: launch, date: "1994-01-25", precision: day, title: "Launch", text: "Clementine is launched from Vandenberg Air Force Base.", place: none, world: earth}
+      - {id: orbit, date: "1994-02-19", precision: day, title: "Into orbit round the Moon", text: "It enters orbit round the Moon.", place: path, world: moon, path_at: "1994-02-19T12:58:00Z"}
+      - {id: departure, date: "1994-05-03", precision: day, title: "Leaves the Moon", text: "Its thrusters fire to send it toward the asteroid Geographos.", place: path, world: moon}
+      - {id: terminated, date: "1994-08-08", precision: day, title: "Mission ended", text: "The mission is terminated.", place: none, world: earth}
+
   - id: perseverance
     record: jezero
     path_record: deep-mars-2020

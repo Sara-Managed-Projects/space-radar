@@ -6230,6 +6230,22 @@ COPY.worldView.nearer = "Объект {name} нарисован в истинн�
 COPY.worldView.asIs = "Объект {name} нарисован там, где он есть, в настоящем размере.";
 COPY.sky.bodies.earth = "Земля";
 COPY.dateJump.eventTitles = {
+  "First flyby of Venus": "Первый пролёт мимо Венеры",
+  "Second flyby of Venus": "Второй пролёт мимо Венеры",
+  "First flyby of Mercury": "Первый пролёт мимо Меркурия",
+  "Second flyby of Mercury": "Второй пролёт мимо Меркурия",
+  "Third flyby of Mercury": "Третий пролёт мимо Меркурия",
+  "Into orbit round Mercury": "На орбиту вокруг Меркурия",
+  "Down on Mercury": "Падение на Меркурий",
+  "Over the Sun's south pole": "Над южным полюсом Солнца",
+  "Over the Sun's north pole": "Над северным полюсом Солнца",
+  "Contact lost": "Связь потеряна",
+  "Past asteroid Braille": "Мимо астероида Брайль",
+  "Past comet Borrelly": "Мимо кометы Борелли",
+  "Switched off": "Выключена",
+  "Down on the Moon": "Падение на Луну",
+  "Leaves the Moon": "Покидает Луну",
+  "Mission ended": "Миссия завершена",
   "Launch": "Запуск",
   "Closest to Jupiter": "Ближе всего к Юпитеру",
   "Closest to Saturn": "Ближе всего к Сатурну",

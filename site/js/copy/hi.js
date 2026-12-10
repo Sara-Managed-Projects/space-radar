@@ -6212,6 +6212,22 @@ COPY.worldView.nearer = "{name} को उसकी असली दिशा �
 COPY.worldView.asIs = "{name} को वहीं बनाया गया है जहाँ वह है, उसके असली आकार में।";
 COPY.sky.bodies.earth = "पृथ्वी";
 COPY.dateJump.eventTitles = {
+  "First flyby of Venus": "शुक्र के पास पहला फ्लाईबाई",
+  "Second flyby of Venus": "शुक्र के पास दूसरा फ्लाईबाई",
+  "First flyby of Mercury": "बुध के पास पहला फ्लाईबाई",
+  "Second flyby of Mercury": "बुध के पास दूसरा फ्लाईबाई",
+  "Third flyby of Mercury": "बुध के पास तीसरा फ्लाईबाई",
+  "Into orbit round Mercury": "बुध की कक्षा में",
+  "Down on Mercury": "बुध पर गिरा",
+  "Over the Sun's south pole": "सूर्य के दक्षिणी ध्रुव के ऊपर",
+  "Over the Sun's north pole": "सूर्य के उत्तरी ध्रुव के ऊपर",
+  "Contact lost": "संपर्क टूटा",
+  "Past asteroid Braille": "क्षुद्रग्रह ब्रेल के पास से",
+  "Past comet Borrelly": "धूमकेतु बोरेली के पास से",
+  "Switched off": "बंद किया गया",
+  "Down on the Moon": "चंद्रमा पर गिरा",
+  "Leaves the Moon": "चंद्रमा से रवाना",
+  "Mission ended": "मिशन समाप्त",
   "Launch": "प्रक्षेपण",
   "Closest to Jupiter": "बृहस्पति के सबसे पास",
   "Closest to Saturn": "शनि के सबसे पास",

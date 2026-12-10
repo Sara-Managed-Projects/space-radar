@@ -6215,6 +6215,22 @@ COPY.worldView.nearer = "يُرسم {name} في اتجاهه الحقيقي، ل
 COPY.worldView.asIs = "يُرسم {name} حيث هو، بحجمه الحقيقي.";
 COPY.sky.bodies.earth = "الأرض";
 COPY.dateJump.eventTitles = {
+  "First flyby of Venus": "أول مرور بالزهرة",
+  "Second flyby of Venus": "المرور الثاني بالزهرة",
+  "First flyby of Mercury": "أول مرور بعطارد",
+  "Second flyby of Mercury": "المرور الثاني بعطارد",
+  "Third flyby of Mercury": "المرور الثالث بعطارد",
+  "Into orbit round Mercury": "إلى مدار حول عطارد",
+  "Down on Mercury": "السقوط على عطارد",
+  "Over the Sun's south pole": "فوق القطب الجنوبي للشمس",
+  "Over the Sun's north pole": "فوق القطب الشمالي للشمس",
+  "Contact lost": "فُقد الاتصال",
+  "Past asteroid Braille": "مرورًا بالكويكب برايل",
+  "Past comet Borrelly": "مرورًا بالمذنب بورّيلي",
+  "Switched off": "أُطفئ",
+  "Down on the Moon": "السقوط على القمر",
+  "Leaves the Moon": "تغادر القمر",
+  "Mission ended": "انتهت المهمة",
   "Launch": "الإطلاق",
   "Closest to Jupiter": "أقرب نقطة من المشتري",
   "Closest to Saturn": "أقرب نقطة من زحل",
