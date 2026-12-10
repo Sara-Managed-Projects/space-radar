@@ -358,6 +358,7 @@ export const VISUAL_CLASSES = [
 "cryosat-2",
 "smos",
 "alos-2",
+"alos-4",
 "glonass-m",
 "glonass-k",
 "fengyun-3",
