@@ -1520,6 +1520,8 @@ export const REAL_MODELS = {
     // Klass satellite only, so IRIDIUM 33 DEB and the rest of that collision keep the debris shape.
     // 2026-12-10: Iridium NEXT's own model (tools/blender/iridium_next.py), built from the operator's render and the published sizes; the first-generation birds still up
     // share the plan, so one file serves the family and the card still says "an Iridium satellite". The build stays as what is drawn while the file is on its way.
+    // 2026-12-10: Gonets-M (23 craft in the catalogue): gonets-m.glb, built in Blender (tools/blender/gonets_m.py) from a photograph of the craft's model at the 2013 Paris Air Show (Commons, CC BY-SA 3.0, looked at only); every size is read off that photograph.
+    'gonets-m': { file: 'gonets-m.glb', colour: 'satellite', name: 'Gonets-M', klass: ['satellite'], made: 'dimensions', axes: 'app' },
     iridium: { build: 'iridium', file: 'iridium-next.glb', colour: 'satellite', name: 'an Iridium satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' },
     // SIXTY-SEVEN MORE RADAR IMAGERS, by name, and three constellations deliberately left out.
     //
