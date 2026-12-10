@@ -292,10 +292,12 @@ void main() {
     float rr = mix(rrPlane, rrBand, edgeOn);
     float t = rr / uBeR;
     // the light's half width at half maximum is the measured one (exp(-ln2 t^2) is a half at t = 1); gone by two and a half
-    float dens = exp(-0.693 * t * t) * (1.0 - smoothstep(1.6, 2.5, t)) * smoothstep(1.0, 1.08, rr);
+    // (no cut at the star's edge: a gap there read as a dark ring round the limb; the part of the plane inside the star is behind
+    // its surface and hidden below)
+    float dens = exp(-0.693 * t * t) * (1.0 - smoothstep(1.3, 2.2, t));
     // faint: optically thin gas, brightest near the star; seen at a slant its path through the thin disc is longer
-    float face = mix(0.14 + 0.05 * min(4.0, 1.0 / max(abs(nz), 0.05)), 0.4 * exp(-band * band / 0.008), edgeOn);
-    beA = clamp(dens * face, 0.0, 0.45);
+    float face = mix(0.08 + 0.03 * min(4.0, 1.0 / max(abs(nz), 0.05)), 0.3 * exp(-band * band / 0.008), edgeOn);
+    beA = clamp(dens * face, 0.0, 0.35);
     // behind the star: hidden where the star is drawn
     bool behind = edgeOn < 0.5 ? (r < edge && zd < sqrt(max(0.0, 1.0 - r * r))) : (r < edge && dot(vP, uBeN.xy) < 0.0);
     if (behind) beA *= 1.0 - cover;
