@@ -103,7 +103,7 @@ export const STAR_LIGHT_GLSL = /* glsl */ `
 vec2 starLight( float d, float core, float glow ) {
   float dc = d / max( core, 1e-3 );
   float c = exp( -6.0 * dc * dc ) * ( 1.0 - smoothstep( 0.4, 0.5, dc ) );
-  // THE GLOW IS A POINT-SPREAD FUNCTION (the stars-next package): a Gaussian bloom close in and a Moffat wing
+  // THE GLOW IS A POINT-SPREAD FUNCTION (the stars-next package): a Gaussian close in and a Moffat wing
   // 1 / (1 + (x / 0.09)^2)^1.3 that falls off as the eye's scattered light does (the 1/theta^2-3 shape of Spencer et al.
   // 1995), windowed to 0 at the sprite's edge so no square shows; 2.2 times the old skirt's light, so a bright star reads as a light and
   // not a dot (the old glow was too faint to see at the sizes a star is drawn: measured in Orion from the Sun, 2026-12-10).
