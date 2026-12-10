@@ -494,6 +494,13 @@ check(compare('magnitude', 2.0) === 'as bright as an ordinary star' && compare('
   check(C.microLabel(W('mars'), { ...m0(W('mars')), distSunKm: 1.5 * 149597870.7 }) === `${COPY.card.microKlass.planet} · ${COPY.card.regime.inner}`, 'Mars is a planet in the inner solar system');
   check(C.microLabel(voyager, { ...m0(voyager), distSunKm: 172 * 149597870.7 }).endsWith(COPY.card.regime.beyondNeptune), 'Voyager 1 is beyond Neptune');
   check(C.microLabel(m42, m0(m42)) === 'Nebula · In Orion', `M42 is a nebula in Orion: ${C.microLabel(m42, m0(m42))}`);
+  // A craft placed in Jupiter's frame is "Round Jupiter" only while it is held by it: Ulysses swung by at 15 km/s faster than escape and the card said it was going round.
+  {
+    const inJupiter = { ...m0(voyager), worldId: 'jupiter', frame: 'jupiter-inertial', eph: true, altKm: 400000 };
+    check(C.microLabel(voyager, { ...inJupiter, speedKmh: 60 * 3600 }).endsWith('Passing Jupiter'), `a flyby of Jupiter is "Passing Jupiter": ${C.microLabel(voyager, { ...inJupiter, speedKmh: 60 * 3600 })}`);
+    check(C.microLabel(voyager, { ...inJupiter, speedKmh: 20 * 3600 }).endsWith('Round Jupiter'), 'a craft held by Jupiter stays "Round Jupiter"');
+    check(C.microLabel(voyager, { ...inJupiter, speedKmh: null }).endsWith('Round Jupiter'), 'with no speed it stays "Round Jupiter"');
+  }
   for (const r of [issGp, W('mars'), W('moon'), star, m42, voyager]) {
     const words4 = C.microLabel(r, { ...m0(r), altKm: 420, distSunKm: 1.5e8 }).split(/\s+/).filter((w) => w !== '·').length;
     check(words4 <= 5, `${r.name}'s microlabel is short (${words4} words)`);

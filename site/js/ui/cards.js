@@ -52,7 +52,7 @@ import { MODEL_FRAMES } from '../data/modelframes.js';
 import { lawFor, ruleKey } from '../scene/attitude.js';
 import { isGeostationary } from '../data/parsers.js';
 import { EVENT_TYPES } from '../data/events.registry.js'; // forge #547: which records a catalogue's day is told on
-import { parseFrame } from '../propagate/frames.js';
+import { parseFrame, worldRadiusKm } from '../propagate/frames.js';
 import { periodMsOf, wholePathKind } from '../scene/orbitline.js';
 import {
   toStage,
@@ -2194,6 +2194,22 @@ export function wordsLegend(ctx) {
   return disclosure('truth-words', T.label, null, panel, false, (on) => { if (on) fill(); });
 }
 
+/** GM, km3/s2, of the worlds a craft is placed round on its own path file (IAU 2015 nominal values, the ones NAIF's gm_de440 gives to this many figures). */
+const PASSING_GM = { mercury: 22031.78, venus: 324858.59, earth: 398600.44, moon: 4902.80, mars: 42828.37, jupiter: 126686534, saturn: 37931207, uranus: 5793951, neptune: 6835100, pluto: 869.6 };
+
+/**
+ * A craft drawn in a world's frame that is going faster than that world's escape speed at that height is passing it, not
+ * going round it: Ulysses at Jupiter read "ROUND JUPITER" and it only swung by. Bound or unknown stays "round".
+ */
+function passingWorld(m) {
+  const gm = PASSING_GM[m.worldId];
+  const radius = worldRadiusKm(m.worldId);
+  if (!gm || !radius || !Number.isFinite(m.altKm) || !Number.isFinite(m.speedKmh)) return false;
+  const r = radius + m.altKm;
+  const v = m.speedKmh / 3600;
+  return r > 0 && v * v > (2 * gm) / r;
+}
+
 /**
  * The line above the name: what it is and where, "STATION · LOW EARTH ORBIT", four words at most.
  * The class word is the card's own badge (klassLabel) except where a finer one is plainer -- a
@@ -2226,7 +2242,7 @@ export function microLabel(record, m, ctx = null) {
     regime = earthOrbitRegime(m.altKm);
   } else if (m.worldId && m.worldId !== 'sun') {
     const world = worldName(m.worldId);
-    regime = world ? t(m.frame === `${m.worldId}-inertial` ? G.round : G.onWorld, { world }) : null;
+    regime = world ? t(m.frame === `${m.worldId}-inertial` ? (passingWorld(m) && G.passing ? G.passing : G.round) : G.onWorld, { world }) : null;
   } else if (klass === 'star') {
     const con = pick(md, 'con');
     const ly = pickNumber(md, 'distLy');

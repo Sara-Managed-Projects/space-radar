@@ -927,6 +927,7 @@ export const COPY = {
       "belt": "Cinturão de asteroides",
       "beyondNeptune": "Além de Netuno",
       "round": "Orbita {world}",
+      "passing": "Passando por {world}",
       "inCon": "Em {con}",
       "onWorld": "Sobre {world}",
       "centre": "Centro do sistema solar",

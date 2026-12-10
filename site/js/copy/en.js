@@ -1504,6 +1504,7 @@ export const COPY = {
       belt: 'Asteroid belt',
       beyondNeptune: 'Beyond Neptune',
       round: 'Round {world}',
+      passing: 'Passing {world}',
       inCon: 'In {con}',
       onWorld: 'On {world}',
       centre: 'Centre of the solar system',

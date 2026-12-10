@@ -841,6 +841,7 @@ export const COPY = {
       "belt": "Пояс астероидов",
       "beyondNeptune": "За орбитой Нептуна",
       "round": "Вокруг: {world}",
+      "passing": "Пролёт: {world}",
       "inCon": "Созвездие: {con}",
       "onWorld": "Поверхность: {world}",
       "centre": "Центр Солнечной системы",

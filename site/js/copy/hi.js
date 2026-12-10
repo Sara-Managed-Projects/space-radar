@@ -827,6 +827,7 @@ export const COPY = {
       "belt": "क्षुद्रग्रह पट्टी",
       "beyondNeptune": "वरुण के पार",
       "round": "{world} के चारों ओर",
+      "passing": "{world} के पास से गुज़रता",
       "inCon": "{con} में",
       "onWorld": "{world} पर",
       "centre": "सौरमंडल का केंद्र",

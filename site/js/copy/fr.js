@@ -941,6 +941,7 @@ export const COPY = {
       "belt": "Ceinture d’astéroïdes",
       "beyondNeptune": "Au-delà de Neptune",
       "round": "Orbite : {world}",
+      "passing": "Survol : {world}",
       "inCon": "Constellation {con}",
       "onWorld": "Sur {world}",
       "centre": "Centre du système solaire",

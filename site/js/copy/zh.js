@@ -826,6 +826,7 @@ export const COPY = {
       "belt": "小行星带",
       "beyondNeptune": "海王星之外",
       "round": "环绕{world}",
+      "passing": "飞掠{world}",
       "inCon": "在{con}",
       "onWorld": "在{world}上",
       "centre": "太阳系的中心",
