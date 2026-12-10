@@ -18,7 +18,7 @@ const at = (raDeg, decDeg, ly) => {
 };
 const sun = at(0, 0, 0);
 const orion = at(83.0, 0.5, 20);
-rig.flyTo({ targetScene: orion, offset: unit({ x: sun.x - orion.x, y: sun.y - orion.y, z: sun.z - orion.z }), distance: 20 * LY_KM / sr.stage.unitKm, ms: 0 });
+rig.flyTo({ targetScene: orion, offset: unit({ x: sun.x - orion.x, y: sun.y - orion.y, z: sun.z - orion.z }), distance: 20.002 * LY_KM / sr.stage.unitKm, ms: 0 }); // 0.002 ly (126 au) behind the Sun, outside it
 await sleep(8000);
 const sf = sr.starfield;
 const pts = []; sr.scene.traverse((o) => { if (o.isPoints && o.name === 'stars') pts.push(o); });
