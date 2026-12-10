@@ -152,7 +152,7 @@ export function starLook({ teffK, radiusSuns, spect, id } = {}) {
   // (a cool star's brightness swings more for the same change of temperature: Planck's law is steeper in the visible)
   if (kind === 'dwarf') conv *= 0.3 + 0.7 * smooth(3000, 5200, T);
   if (kind === 'giant') conv *= 1.5;
-  if (kind === 'supergiant') conv *= 2.0;
+  if (kind === 'supergiant') conv *= 2.4;
   if (kind === 'white-dwarf') conv = T < 12000 ? 0.012 : 0; // cool DA white dwarfs convect (Tremblay 2013); hot ones do not
   // Spots: none on a hot star or a white dwarf; few on giants; on dwarfs more the cooler (and the faster-spinning) they are.
   let spots = 0;
@@ -179,7 +179,8 @@ export function starLook({ teffK, radiusSuns, spect, id } = {}) {
     corona: dwarfAtmos * (T > 4500 ? 1 : 0.7) || (kind === 'hot' && cls === 'I' ? 0.45 : 0),
     proms: dwarfAtmos,
     envelope: kind === 'supergiant' ? 1 : kind === 'giant' ? 0.35 : 0,
-    spotScale: kind === 'dwarf' && T < 4000 ? 9 : 5.5,
+    spotScale: kind === 'dwarf' && T < 4000 ? 7 : 5,
+    soft: kind === 'giant' || kind === 'supergiant' ? 1 : 0,
     // A light too bright to look at: a hot star's glare reaches farther. A white dwarf's most of all, which is all it shows.
     glare: kind === 'white-dwarf' ? 1 : 0.55 + 0.45 * smooth(5000, 25000, T),
     seed: seedOf(id),
@@ -198,7 +199,7 @@ export function cellsDrawn(cellsPhys, radiusPx) {
   const level = Math.floor(need);
   // Drawn coarser than life, the cells are drawn fainter: each doubling of their size takes some of their contrast, so a
   // disc a hundred pixels wide is mottled, not tiled, and the true contrast returns as the true size comes into view.
-  const fade = 1 / (1 + 0.3 * need);
+  const fade = 1 / (1 + 0.16 * need);
   return { level, k: need - level, cells: cellsPhys / Math.pow(2, level), fade };
 }
 
@@ -211,7 +212,8 @@ uniform float uTime;      // seconds, frozen under reduced motion
 uniform float uDetail;    // 0: tier 0 (no cells, no prominences), 1: one octave, 2: two
 uniform float uCells;     // cells across the radius at the drawn level
 uniform float uCellsK;    // 0..1 toward the next coarser level
-uniform float uGiant;     // the supergiant's giant cells across the radius (0: none)
+uniform float uGiant;
+uniform float uSoft;      // 1: soft blotchy cells (giants), 0: granules in lanes (dwarfs)     // the supergiant's giant cells across the radius (0: none)
 uniform float uConv;      // the temperature swing of the cells, a fraction
 uniform float uSpots;
 uniform float uSpotDT;
@@ -275,6 +277,26 @@ float srGiant(vec3 p, float t) {
   return smoothstep(0.0, 0.7, sqrt(d2) - sqrt(d1)) * 2.0 - 1.0;
 }
 
+// Spots: round umbrae in penumbrae, some in groups, at lattice places that hold one with a chance set by uSpots. Returns
+// (penumbra, umbra, facular ring), each 0..1. The edge is wobbled a little so no spot is a perfect disc.
+vec3 srSpots(vec3 p) {
+  vec3 i = floor(p); vec3 f = fract(p);
+  float pen = 0.0, umb = 0.0, fac = 0.0;
+  float wob = 0.12 * (srValue(p * 3.1) - 0.5);
+  for (int z = -1; z <= 1; z++) for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec3 o = vec3(float(x), float(y), float(z));
+    vec3 h = srHash3(i + o + uSeed * 57.0);
+    if (h.x > uSpots * 0.55) continue;
+    float r = 0.1 + 0.28 * h.y * h.y;
+    vec3 c = o + 0.5 + 0.6 * (srHash3(i + o + 3.7) - 0.5) - f;
+    float d = length(c) + wob * r * 3.0;
+    pen = max(pen, 1.0 - smoothstep(r * 0.8, r, d));
+    umb = max(umb, 1.0 - smoothstep(r * 0.38, r * 0.5, d));
+    fac = max(fac, 1.0 - smoothstep(r, r * 2.2, d));
+  }
+  return vec3(pen, umb, fac);
+}
+
 // The local temperature over the effective temperature at the body point q (unit vector in the star's own frame), mu the
 // cosine to the line of sight. 1.0 where nothing is drawn.
 float surfaceTemp(vec3 q, float mu) {
@@ -284,8 +306,9 @@ float surfaceTemp(vec3 q, float mu) {
     vec3 pc = q * uCells;
     // tier 2: the cells' grid bent by a smooth noise, so they are organic and never rows of tiles
     if (uDetail > 1.5) pc += 0.55 * vec3(srValue(pc * 0.35), srValue(pc * 0.35 + 5.2), srValue(pc * 0.35 + 9.7)) - 0.275;
-    float c = srCells(pc, t);
-    if (uCellsK > 0.01) c = mix(c, srCells(pc * 0.5 + 31.0, t * 0.8), uCellsK);
+    // a giant's surface is blotchy, not granular: soft cells (uSoft) where a dwarf has lanes
+    float c = uSoft > 0.5 ? srGiant(pc, t * 0.3) : srCells(pc, t);
+    if (uCellsK > 0.01) c = mix(c, uSoft > 0.5 ? srGiant(pc * 0.5 + 31.0, t * 0.25) : srCells(pc * 0.5 + 31.0, t * 0.8), uCellsK);
     // and the patches of brighter and darker granules (mesogranulation-like), at every tier
     c = 0.85 * c + 0.5 * (srValue(q * uCells * 0.22 + uSeed * 3.0) - 0.5);
     // seen at a slant the cells' contrast drops (corrugation and the higher layers): fade toward the limb
@@ -294,7 +317,7 @@ float surfaceTemp(vec3 q, float mu) {
       // A supergiant: a few giant cells, the granulation inside them
       float gc = srGiant(q * uGiant + 5.0, t * 0.05);
       float big = srFbm(q * 1.9 + uSeed * 9.0 + vec3(0.0, 0.0, t * 0.01));
-      c = 0.35 * c + 0.7 * gc + 0.9 * (big - 0.5);
+      c = 0.4 * c + 0.8 * gc + 1.0 * (big - 0.5);
     }
     tt *= 1.0 + uConv * c * (uGiant > 0.0 ? 1.0 : uCellsFade);
   } else if (uGiant > 0.0) {
@@ -305,11 +328,8 @@ float surfaceTemp(vec3 q, float mu) {
     float lat = abs(q.z);
     float belt = smoothstep(uSpotLat.x - 0.05, uSpotLat.x + 0.05, lat) * (1.0 - smoothstep(uSpotLat.y - 0.05, uSpotLat.y + 0.05, lat));
     if (uSpotLat.y > 0.99) belt = 1.0;
-    float n = srFbm(q * uSpotScale + uSeed * 23.0 + vec3(uTime * 0.002));
-    float th = 0.78 - 0.18 * uSpots;
-    float pen = smoothstep(th, th + 0.03, n) * belt;
-    float umb = smoothstep(th + 0.045, th + 0.06, n) * belt;
-    float fac = (smoothstep(th - 0.09, th - 0.02, n) - pen) * belt;
+    vec3 sp = srSpots(q * uSpotScale + vec3(uTime * 0.0015, 0.0, 0.0)) * belt;
+    float pen = sp.x, umb = sp.y, fac = max(0.0, sp.z - sp.x);
     // a spot's umbra is cooler by uSpotDT of the star's temperature (some 30 % on the Sun, nearer 10 % on a red dwarf:
     // Berdyugina 2005, fig. 7), its penumbra by about half that
     tt *= 1.0 - 0.45 * uSpotDT * pen - 0.55 * uSpotDT * umb;
