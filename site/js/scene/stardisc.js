@@ -141,6 +141,10 @@ const EXTENT = 3.0;
 // Under this many pixels of radius the star is its point (scene/stars3d.js); the disc fades in above.
 const SHOW_FROM_PX = 1.5;
 const SHOW_FULL_PX = 4;
+/** The mid tier (a soft disc in a halo measured in pixels): whole up to MID_FROM_PX of radius, gone by MID_TO_PX; the halo reaches MID_HALO_PX. */
+export const MID_FROM_PX = 4;
+export const MID_TO_PX = 40;
+export const MID_HALO_PX = 28;
 /** From this radius on screen the catalogue's point for the same star is switched off. */
 export const HIDE_POINT_PX = 3;
 
@@ -171,9 +175,10 @@ export function discOpacity(radiusPx) {
 
 const VERT = /* glsl */ `
 uniform float uSize;
+uniform float uExtent;
 varying vec2 vP;
 void main() {
-  vP = position.xy * ${EXTENT.toFixed(1)};
+  vP = position.xy * uExtent;
   vec4 mv = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
   mv.xy += position.xy * uSize;
   gl_Position = projectionMatrix * mv;
@@ -184,6 +189,9 @@ const FRAG = /* glsl */ `
 uniform vec3 uColour;
 uniform float uOpacity;
 uniform float uTeff;
+uniform float uExtent;  // how many radii the quad reaches: EXTENT, more while the disc is small and its halo is not
+uniform float uRadPx;   // the disc's radius on the screen, device pixels
+uniform float uMid;     // 1 while the disc is a few pixels (the mid tier: a soft disc in a halo), 0 once it is large
 // A rotator (internal #276): 1.0 for a flattened star. k = polar over equatorial radius, c = the Roche constant, beta = the darkening
 // exponent, pole = the spin axis in view space. All zero for a round star, and then nothing below the first branch runs.
 uniform float uRot;
@@ -247,7 +255,17 @@ void main() {
   }
   // Off the disc (scene/starsurface.js outerLight): the glare, which is the eye's or the lens's, and for the kinds that have
   // them the chromosphere's rim, prominences, a corona or a red giant's envelope; gone by the quad's edge.
-  vec3 outer = cover < 0.999 ? outerLight(r, edge, atan(vP.y, vP.x), uColour) * (1.0 - smoothstep(${(EXTENT - 0.6).toFixed(1)}, ${EXTENT.toFixed(1)}, r)) : vec3(0.0);
+  vec3 outer = vec3(0.0);
+  if (cover < 0.999) {
+    outer = outerLight(r, edge, atan(vP.y, vP.x), uColour) * (1.0 - smoothstep(${(EXTENT - 0.6).toFixed(1)}, ${EXTENT.toFixed(1)}, r));
+    // THE MID TIER: while the disc is a few pixels wide a halo measured in PIXELS carries the light the catalogue's point had
+    // (its glow and glare, scene/stars3d.js), so the point grows into a disc inside its halo instead of shrinking to one.
+    if (uMid > 0.0) {
+      float hp = max(0.0, r - edge) * uRadPx;
+      float halo = 0.55 * exp(-hp * hp / 40.0) + 0.3 / pow(1.0 + hp * hp / 30.0, 1.25);
+      outer += uColour * halo * uMid * (1.0 - smoothstep(uExtent * 0.7, uExtent, r));
+    }
+  }
   vec3 col = disc * cover + outer * (1.0 - cover);
   float a = cover;
   if (cover <= 0.002 && max(outer.r, max(outer.g, outer.b)) <= 0.002) discard;
@@ -261,7 +279,7 @@ export function createStarDisc(scene, opts = {}) {
   const material = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG,
     uniforms: {
-      uSize: { value: 0 }, uColour: { value: new THREE.Color(1, 1, 1) }, uOpacity: { value: 0 }, uTeff: { value: SUN_TEFF_K },
+      uSize: { value: 0 }, uExtent: { value: EXTENT }, uRadPx: { value: 0 }, uMid: { value: 0 }, uColour: { value: new THREE.Color(1, 1, 1) }, uOpacity: { value: 0 }, uTeff: { value: SUN_TEFF_K },
       uRot: { value: 0 }, uK: { value: 1 }, uC: { value: 0 }, uBeta: { value: 0 }, uPole: { value: new THREE.Vector3(0, 0, 1) },
       // the surface (scene/starsurface.js)
       uTime: { value: 0 }, uDetail: { value: 1 }, uCells: { value: 40 }, uCellsK: { value: 0 }, uGiant: { value: 0 }, uSoft: { value: 0 }, uConv: { value: 0 },
@@ -392,6 +410,14 @@ export function createStarDisc(scene, opts = {}) {
       material.uniforms.uDetail.value = tier <= 0 ? 0 : tier >= 2 ? 2 : 1;
       if (look) { const c = cellsDrawn(look.cellsPhys, radiusPx * Math.max(1, (renderer && renderer.getPixelRatio ? renderer.getPixelRatio() : 1))); material.uniforms.uCells.value = c.cells; material.uniforms.uCellsK.value = c.k; material.uniforms.uCellsFade.value = c.fade; }
       material.uniforms.uOpacity.value = k;
+      // The mid tier: under MID_TO_PX of radius the quad reaches MID_HALO_PX beyond the edge, and the halo fades out as the disc grows.
+      const dpr = renderer && renderer.getPixelRatio ? renderer.getPixelRatio() : 1;
+      const mid = 1 - Math.min(1, Math.max(0, (radiusPx - MID_FROM_PX) / (MID_TO_PX - MID_FROM_PX)));
+      const ext = mid > 0 && radiusPx > 0 ? Math.max(EXTENT, 1 + MID_HALO_PX / radiusPx) : EXTENT;
+      material.uniforms.uMid.value = mid;
+      material.uniforms.uExtent.value = ext;
+      material.uniforms.uRadPx.value = radiusPx * dpr;
+      material.uniforms.uSize.value = radiusUnits * ext;
       mesh.visible = k > 0.003;
     },
     /** The drawn disc as a sphere in scene units {id, x, y, z, r}, or null while it is not drawn: the labels' layer hides what lies behind it (internal #275). */

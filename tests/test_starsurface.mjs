@@ -76,5 +76,30 @@ check(S.seedOf('hip-27989') !== S.seedOf('hip-24436') && S.seedOf('a') === S.see
   check(/createStarDisc\(scene, \{[^}]*tier:/.test(main), 'main.js gives the disc the device tier');
 }
 
+// the mid tier: a small disc carries a halo measured in pixels, which is gone once the disc is large
+{
+  const THREE = await import(join(ROOT, 'site/vendor/three.module.min.js'));
+  const { createStarDisc, MID_TO_PX } = await import(join(ROOT, 'site/js/scene/stardisc.js'));
+  const { stage } = await import(join(ROOT, 'site/js/scene/stage.js'));
+  const LY = 9.4607304725808e12;
+  const was = stage.worldId;
+  stage.setWorld('stellar');
+  const disc = createStarDisc(new THREE.Scene(), { tier: () => 0 });
+  const rec = { id: 'hip-32349', klass: 'star', frame: 'sun-inertial', pos: { x: -1.6 * LY, y: 8.1 * LY, z: -2.5 * LY }, meta: { spect: 'A1V' } };
+  const phys = { radiusKm: 1.713 * 695700, teffK: 9845 };
+  disc.set(rec, phys);
+  const camera = new THREE.PerspectiveCamera(45, 1.6, 1e-12, 1e9);
+  const renderer = { domElement: { clientHeight: 900 }, getPixelRatio: () => 2 };
+  const rU = phys.radiusKm / LY;
+  const at = (radii) => { camera.position.set(0, 0, 0); disc.update(camera, renderer); camera.position.copy(disc.mesh.position).add(new THREE.Vector3(0, 0, rU * radii)); camera.updateMatrixWorld(true); camera.updateProjectionMatrix(); disc.update(camera, renderer); return { ...disc.state(), u: disc.mesh.material.uniforms }; };
+  const small = at(300);
+  check(small.radiusPx > 1.5 && small.radiusPx < 4 && small.u.uMid.value === 1 && small.u.uExtent.value > 8, `a disc ${small.radiusPx.toFixed(1)} px wide is the mid tier: halo whole, the quad ${small.u.uExtent.value.toFixed(1)} radii`);
+  const big = at(4);
+  check(big.radiusPx > MID_TO_PX && big.u.uMid.value === 0 && big.u.uExtent.value === 3, 'a large disc: no pixel halo, the quad three radii');
+  check(big.look === 'hot' && big.u.uDetail.value === 0, 'Sirius is a hot star; tier 0 draws no cells');
+  stage.setWorld(was);
+  disc.dispose();
+}
+
 if (problems.length) { console.error('star surface FAILED:\n  - ' + problems.join('\n  - ')); process.exit(1); }
 console.log(`star surface ok: ${sun.cellsPhys.toFixed(0)} granules across the Sun's radius, ${proxima.cellsPhys.toFixed(0)} across Proxima's, ${betel.giantCells} giant cells across Betelgeuse's; cells only under 7 000 K, spots and an outer atmosphere on cool dwarfs, an envelope on red supergiants, light only on hot stars and white dwarfs`);
