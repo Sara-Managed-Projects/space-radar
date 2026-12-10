@@ -82,9 +82,24 @@ export function skyBasis(u) {
 
 /** The companion's place in km, sun-inertial, at `tMs`, from its host's place `hostPosKm`. Pure. */
 export function placeKm(row, hostPosKm, tMs) {
-  const rel = relativeOrbit(row.orbit, yearOf(tMs));
   const b = skyBasis(hostPosKm);
-  const k = (i) => (rel.north * b.north[i] + rel.east * b.east[i] + rel.depth * b.away[i]) * AU_KM;
+  let n, e, d;
+  if (row.anchor) {
+    // A WIDE PAIR (40 Eridani): the white dwarf's measured offset from the host at an epoch (Gaia DR3, `anchor`), moved since then
+    // by its share of its own orbit with its partner. The orbit is the partner's round the white dwarf (`orbit_of: partner`), so the
+    // white dwarf moves the other way, by the partner's mass over the pair's: B(t) = B(epoch) + mC / (mB + mC) (rel(epoch) - rel(t)).
+    // The pair's place relative to the host is held where Gaia measured it (no orbit of the pair round the host exists).
+    const auPerArcsec = 1000 / row.orbit.plx_mas;
+    const k = row.partner_mass_suns / (row.mass_suns + row.partner_mass_suns);
+    const r0 = relativeOrbit(row.orbit, row.anchor.epoch_yr), rt = relativeOrbit(row.orbit, yearOf(tMs));
+    n = row.anchor.north_arcsec * auPerArcsec + k * (r0.north - rt.north);
+    e = row.anchor.east_arcsec * auPerArcsec + k * (r0.east - rt.east);
+    d = k * (r0.depth - rt.depth);
+  } else {
+    const rel = relativeOrbit(row.orbit, yearOf(tMs));
+    n = rel.north; e = rel.east; d = rel.depth;
+  }
+  const k = (i) => (n * b.north[i] + e * b.east[i] + d * b.away[i]) * AU_KM;
   return { x: hostPosKm.x + k(0), y: hostPosKm.y + k(1), z: hostPosKm.z + k(2) };
 }
 
