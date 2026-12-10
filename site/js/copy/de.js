@@ -938,6 +938,7 @@ export const COPY = {
       "belt": "Asteroidengürtel",
       "beyondNeptune": "Jenseits des Neptun",
       "round": "Orbit: {world}",
+      "passing": "Vorbeiflug: {world}",
       "inCon": "Sternbild {con}",
       "onWorld": "Ort: {world}",
       "centre": "Zentrum des Sonnensystems",

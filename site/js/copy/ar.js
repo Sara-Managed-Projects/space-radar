@@ -826,6 +826,7 @@ export const COPY = {
       "belt": "حزام الكويكبات",
       "beyondNeptune": "ما وراء نبتون",
       "round": "حول {world}",
+      "passing": "مرور بـ {world}",
       "inCon": "في {con}",
       "onWorld": "على {world}",
       "centre": "مركز النظام الشمسي",

@@ -833,6 +833,7 @@ export const COPY = {
       "belt": "חגורת האסטרואידים",
       "beyondNeptune": "מעבר לנפטון",
       "round": "סביב {world}",
+      "passing": "חולף ליד {world}",
       "inCon": "ב{con}",
       "onWorld": "על {world}",
       "centre": "מרכז מערכת השמש",

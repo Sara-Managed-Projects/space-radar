@@ -73,9 +73,11 @@ for (let i = 0; i < WHICH.length; i++) {
     // colours of its own, which is the half of the before/after a recolour is judged by.
     // `file:sputnik-1.glb@satellite!sputnik-nose+x` hides the nodes of those names in that cell only (a part the catalogue pictures leave out: registry `picture_hide`).
     const [fileAndColour, hideList = ''] = variant.split('!');
-    const [file, colour = 'asteroid'] = fileAndColour.split('@');
+    const [file, colourAndTint = 'asteroid'] = fileAndColour.split('@');
+    // `@asteroid~26231F` also tints it as a scene/realmodels.js row with `tint` and `world` does
+    const [colour, tintHex] = colourAndTint.split('~');
     // b200-m2-buses: begin -- the loader hands back ONE object a file (it is cached), so the same file listed four times (four angles) was one object in the last cell; each cell gets its own clone
-    const loaded = await loadRealModel({ file, colour });
+    const loaded = await loadRealModel(tintHex ? { file, colour, tint: '#' + tintHex, world: true } : { file, colour });
     if (!loaded) throw new Error(`could not load ${variant}`);
     const obj = loaded.clone(true);
     if (hideList) { const hide = new Set(hideList.split('+')); obj.traverse((n) => { if (hide.has(n.name)) n.visible = false; }); }
