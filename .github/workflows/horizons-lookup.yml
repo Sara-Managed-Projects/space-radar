@@ -1,0 +1,17 @@
+# TEMPORARY (internal #888): print Horizons' lookup for the names in .lookup (one per line). Not for main.
+name: horizons-lookup
+on:
+  push:
+    branches: ['eph/**']
+    paths: ['.lookup']
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          while IFS= read -r n; do
+            echo "== $n"
+            curl -sS -m 60 -G "https://ssd.jpl.nasa.gov/api/horizons_lookup.api" --data-urlencode "sstr=$n" --data-urlencode "group=sct" | head -c 2500
+            echo
+          done < .lookup
