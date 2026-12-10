@@ -68,40 +68,65 @@ def cyl(mat, axis, c, r, h, n=12, r2=None):
     bmesh.ops.recalc_face_normals(b, faces=b.faces[:])
 
 
-# --- the bus: gold foil, 2.4 (X) x 3.1 (Y) x 1.5 (Z)
-box('foil-gold', 0, 0, 0, 2.4, 3.1, 1.5)
-for sx in (-1, 1):  # a silver edge batten on each long edge, and a black thermal strip on each side face
-    box('foil-silver', sx * 1.2, 0, 0.0, 0.03, 3.1, 0.12)
-    box('foil-black', sx * 1.205, 0, -0.35, 0.02, 2.4, 0.5)
-# --- main mission antenna: a silver plate and 9 x 14 copper phased-array tiles on the Earth face (+Z)
-box('foil-silver', 0, 0, 0.78, 2.0, 2.9, 0.06)
-nx, ny = 9, 14
+def prism(mat, x0, x1, poly):
+    """A prism along X from x0 to x1 whose section is `poly`, a list of (y, z) in the app's axes."""
+    b = bm_for(mat)
+    ring0 = [b.verts.new(P(x0, y, z)) for y, z in poly]
+    ring1 = [b.verts.new(P(x1, y, z)) for y, z in poly]
+    n = len(poly)
+    for k in range(n):
+        b.faces.new((ring0[k], ring0[(k + 1) % n], ring1[(k + 1) % n], ring1[k]))
+    b.faces.new(ring0[::-1])
+    b.faces.new(ring1)
+    bmesh.ops.recalc_face_normals(b, faces=b.faces[:])
+
+
+import math  # noqa: E402
+
+# --- the bus: a gold-foil trapezoidal prism (the wedge the ten nest in on a Falcon 9). Section in (Y, Z): the wide Earth face
+# (+Z, 3.1 m) carries the antenna; the narrow back face (-Z, 1.9 m); 2.4 m long along X; 1.5 m deep.
+SEC = [(-1.55, 0.75), (1.55, 0.75), (0.95, -0.75), (-0.95, -0.75)]
+prism('foil-gold', -1.2, 1.2, SEC)
+for sx in (-1, 1):  # silver battens along the four long edges, a black thermal strip on each end face
+    for (y, z) in SEC:
+        box('foil-silver', sx * 1.2, y, z, 0.03, 0.03, 0.03)
+for (y0, z0), (y1, z1) in zip(SEC, SEC[1:] + SEC[:1]):
+    ln = math.hypot(y1 - y0, z1 - z0)
+    box('foil-silver', 0, (y0 + y1) / 2, (z0 + z1) / 2, 2.4, 0.03, 0.03)
+box('foil-black', 0, 0, -0.76, 1.6, 1.2, 0.012)  # the back face's radiator window
+# --- main mission antenna: a silver plate and 12 x 17 copper phased-array tiles on the Earth face (+Z), nearly the whole length
+box('foil-silver', 0, 0, 0.78, 2.2, 2.95, 0.05)
+nx, ny = 12, 17
 for i in range(nx):
     for j in range(ny):
-        box('copper-pcb', -0.9 + (i + 0.5) * 1.8 / nx, -1.4 + (j + 0.5) * 2.8 / ny, 0.815, 1.8 / nx * 0.88, 2.8 / ny * 0.88, 0.02)
-# --- two Ka-band feeder dishes beside it (cones facing the Earth), two cross-link antennas on the +Y end
-for y in (-1.2, 1.2):
-    cyl('white-paint', 2, (1.05, y, 0.78), 0.05, 0.05, 8)
-    cyl('radiator', 2, (1.05, y, 0.83), 0.04, 0.09, 12, r2=0.23)
-for x in (-0.5, 0.5):
-    cyl('white-paint', 1, (x, 1.55, 0.35), 0.04, 0.18, 8)
-    cyl('radiator', 1, (x, 1.73, 0.35), 0.03, 0.12, 12, r2=0.17)
-# --- the cluster of white horn antennas on the -Y end (3 x 4)
+        box('copper-pcb', -1.0 + (i + 0.5) * 2.0 / nx, -1.4 + (j + 0.5) * 2.8 / ny, 0.81, 2.0 / nx * 0.88, 2.8 / ny * 0.88, 0.02)
+# --- the gimballed Ka-band feeder dishes: two small dishes on short booms at the +X corners of the Earth face
+for y in (-1.15, 1.15):
+    cyl('foil-silver', 2, (1.05, y, 0.78), 0.03, 0.22, 8)
+    cyl('foil-silver', 2, (1.05, y, 0.99), 0.012, 0.05, 6)
+    cyl('radiator', 2, (1.05, y, 1.02), 0.03, 0.1, 14, r2=0.24)
+# --- the Ka crosslink antennas: horn pairs at the fore (+Y) and aft (-Y) ends, on the sloped faces
+for sy in (-1, 1):
+    for x in (-0.55, 0.55):
+        cyl('white-paint', 1, (x, sy * 1.2, 0.18), 0.05, sy * 0.13, 10)
+        cyl('radiator', 1, (x, sy * 1.33, 0.18), 0.05, sy * 0.16, 14, r2=0.15)
+# --- the cluster of white horn antennas on the -X end face (3 x 4)
 for i in range(3):
     for j in range(4):
-        cyl('white-paint', 1, (-0.6 + i * 0.6, -1.55, -0.45 + j * 0.3), 0.11, -0.14, 12)
-# --- two wings (4 panels, 9.4 m across): hinge, boom, two panels each, cells on the +Z side
+        cyl('white-paint', 0, (-1.2, -0.7 + i * 0.7, -0.45 + j * 0.3), 0.11, -0.14, 12)
+# --- two wings: a short yoke near the +Y end of each side, then two large panels out, cells on the +Z side
+WY = 0.55  # the wing's centre line along the bus (near the +Y end)
 for s in (-1, 1):
-    box('body', s * 1.275, 0, 0, 0.15, 0.3, 0.15)
-    cyl('foil-silver', 0, (s * 1.35, 0, 0) if s > 0 else (s * 1.5, 0, 0), 0.035, 0.15, 8)
+    box('body', s * 1.27, WY, -0.1, 0.14, 0.34, 0.16)
+    box('foil-silver', s * 1.45, WY, -0.1, 0.3, 0.07, 0.07)
     for k, (x0, x1) in enumerate(((1.52, 3.09), (3.11, 4.70))):
         cx, sx = s * (x0 + x1) / 2, x1 - x0
-        box('foil-silver', cx, 0, 0, sx, 2.9, 0.03)
-        cols, rows = 8, 14
+        box('foil-silver', cx, WY, -0.1, sx, 2.9, 0.03)
+        cols, rows = 10, 16
         for i in range(cols):
             for j in range(rows):
-                quad_z('solar-cell', cx - sx / 2 + (i + 0.5) * sx / cols, -1.4 + (j + 0.5) * 2.8 / rows, 0.0215, sx / cols * 0.9, 2.8 / rows * 0.9)
-        box('foil-silver', cx, 0, -0.025, 0.05, 2.9, 0.02)  # the spine behind
+                quad_z('solar-cell', cx - sx / 2 + (i + 0.5) * sx / cols, WY - 1.4 + (j + 0.5) * 2.8 / rows, -0.1 + 0.0215, sx / cols * 0.9, 2.8 / rows * 0.9)
+        box('foil-silver', cx, WY, -0.125, 0.05, 2.9, 0.02)  # the spine behind
 
 objs = []
 for mat, b in parts.items():
