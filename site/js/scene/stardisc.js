@@ -292,8 +292,9 @@ void main() {
     float rr = mix(rrPlane, rrBand, edgeOn);
     float t = rr / uBeR;
     float dens = exp(-0.693 * t * t) * smoothstep(1.0, 1.12, rr);
-    float face = mix(0.32 + 0.12 * min(4.0, 1.0 / max(abs(nz), 0.05)), 0.9 * exp(-band * band / 0.012), edgeOn);
-    beA = clamp(dens * face, 0.0, 0.85);
+    // faint and steep: optically thin gas, brightest near the star (the light goes as the density squared, so the Gaussian twice)
+    float face = mix(0.26 + 0.08 * min(4.0, 1.0 / max(abs(nz), 0.05)), 0.75 * exp(-band * band / 0.008), edgeOn);
+    beA = clamp(dens * dens * face * 1.6, 0.0, 0.8);
     // behind the star: hidden where the star is drawn
     bool behind = edgeOn < 0.5 ? (r < edge && zd < sqrt(max(0.0, 1.0 - r * r))) : (r < edge && dot(vP, uBeN.xy) < 0.0);
     if (behind) beA *= 1.0 - cover;
