@@ -147,7 +147,12 @@ export const MODEL_FRAMES = {
     "face": "+y",
     "panel": "x"
   },
-  "tdrs.glb": {
+  "tdrs-gen1.glb": {
+    "law": "geo",
+    "face": "+y",
+    "panel": "x"
+  },
+  "tdrs-gen2.glb": {
     "law": "geo",
     "face": "+y",
     "panel": "x"
