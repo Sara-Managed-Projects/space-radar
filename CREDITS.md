@@ -703,6 +703,8 @@ than counted by hand.
 | `deep-space-1.glb` | Deep Space 1 | Horizons -30 (Deep Space 1, 1998 to 2001) | 124 KB |
 | `ladee.glb` | Lunar Atmosphere and Dust Environment Explorer (LADEE) | Horizons -12 (LADEE, 2013 to 2014) | 121 KB |
 | `clementine.glb` | Clementine | Horizons -40 (Clementine, 1994) | 85 KB |
+| `solar-orbiter.glb` (26 KB) | Solar Orbiter: a dark box with a black heat shield, a dish, three-panel wings 18 m across, a boom and three antennas | ESA's factsheet (body 2.5 x 3.1 x 2.7 m, 18 m, six panels 2.1 x 1.2 m, 1800 kg) and a NASA/ULA photograph (public domain, looked at only); built from public references by Space Radar in Blender (tools/blender/solar_orbiter.py) | the numbers are facts; the photograph is looked at only and is not in the file |
+| `mars-2020-cruise.glb` (30 KB) | Mars 2020 in cruise: the cruise stage's six solar sectors and hub, the backshell and the heat shield | NASA/JPL-Caltech's render of the cruise configuration (public domain, looked at only); built from public references by Space Radar in Blender (tools/blender/mars2020_cruise.py) | sizes other than the 4.5 m aeroshell are read off the render and are ours |
 | `stardust.glb` | Stardust (NASA/Brian E. Kumanchik; NASA/Christian A. Lopez) | Horizons -29 (Stardust, 1999 to 2011) | 111 KB |
 | `deep-impact.glb` | Deep Impact (EPOXI) (NASA/Brian E. Kumanchik; NASA/Christian A. Lopez) | Horizons -140 (Deep Impact, 2005 to 2013) | 73 KB |
 | `galileo.glb` | Galileo | Horizons -77 (Galileo, 1989 to 2003) | 76 KB |
