@@ -149,7 +149,7 @@ ${STRETCH_FRAG}
     a = max( a, vGlare * 0.8 * e * e );
   }
   if ( a <= 0.003 ) discard;
-  gl_FragColor = vec4( mix( vColour, vec3( 1.0 ), 0.4 * light.x * max( vGlow, vGlare ) ), a * vAlpha * taper );
+  gl_FragColor = vec4( mix( vColour, vec3( 1.0 ), 0.2 * light.x * max( vGlow, vGlare ) ), a * vAlpha * taper );
   #include <colorspace_fragment>
 }
 `;

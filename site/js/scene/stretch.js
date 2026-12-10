@@ -103,9 +103,14 @@ export const STAR_LIGHT_GLSL = /* glsl */ `
 vec2 starLight( float d, float core, float glow ) {
   float dc = d / max( core, 1e-3 );
   float c = exp( -6.0 * dc * dc ) * ( 1.0 - smoothstep( 0.4, 0.5, dc ) );
-  float e = 1.0 - clamp( d / 0.5, 0.0, 1.0 );
-  float e2 = e * e;
-  return vec2( c, glow * ( 0.55 * e2 * e2 + 0.10 * e2 ) );
+  // THE GLOW IS A POINT-SPREAD FUNCTION (the stars-next package): a Gaussian close in and a Moffat wing
+  // 1 / (1 + (x / 0.09)^2)^1.3 that falls off as the eye's scattered light does (the 1/theta^2-3 shape of Spencer et al.
+  // 1995), windowed to 0 at the sprite's edge so no square shows; 2.2 times the old skirt's light, so a bright star reads as a light and
+  // not a dot (the old glow was too faint to see at the sizes a star is drawn: measured in Orion from the Sun, 2026-12-10).
+  float x = clamp( d / 0.5, 0.0, 1.0 );
+  float w = 1.0 - x * x;
+  float halo = 0.5 * exp( -x * x / 0.0576 ) + 0.5 * pow( 1.0 + x * x / 0.0081, -1.3 );
+  return vec2( c, glow * 2.2 * halo * w * w );
 }
 `;
 
@@ -114,9 +119,10 @@ export function starLight(d, core, glow) {
   const dc = d / Math.max(core, 1e-3);
   const k = Math.min(1, Math.max(0, (dc - 0.4) / 0.1));
   const c = Math.exp(-6 * dc * dc) * (1 - k * k * (3 - 2 * k));
-  const e = 1 - Math.min(1, Math.max(0, d / 0.5));
-  const e2 = e * e;
-  return [c, glow * (0.55 * e2 * e2 + 0.10 * e2)];
+  const x = Math.min(1, Math.max(0, d / 0.5));
+  const w = 1 - x * x;
+  const halo = 0.5 * Math.exp(-x * x / 0.0576) + 0.5 * Math.pow(1 + x * x / 0.0081, -1.3);
+  return [c, glow * 2.2 * halo * w * w];
 }
 
 export function stretchUniforms() {
