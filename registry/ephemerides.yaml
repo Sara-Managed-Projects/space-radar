@@ -359,3 +359,88 @@ craft:
     rough:
       until: "2030-03-01T00:00:00Z"
       text: "This is the mission's planned trajectory as JPL holds it, not a record of what happened."
+
+  # Seven ended missions that NASA published a model of (internal #888). Each path stops where the mission did; the spans
+  # start a day after launch (Horizons' own first minute is printed by the ephemerides-fetch workflow and the `from` is
+  # corrected to it where it is later). Windows keep the stretches relative to the world the craft flew round.
+  - id: deep-messenger
+    name: MESSENGER
+    command: "-236"
+    from: "2004-08-04T00:00:00Z"
+    to: "2015-04-30T15:00:00Z"
+    ended: "2015-04-30"
+    tol_km: 1000
+    windows:
+      - {centre: earth, from: "2004-08-04T00:00:00Z", to: "2004-08-08T00:00:00Z"}
+      - {centre: earth, from: "2005-07-31T00:00:00Z", to: "2005-08-05T00:00:00Z"}
+      - {centre: venus, from: "2006-10-20T00:00:00Z", to: "2006-10-28T00:00:00Z"}
+      - {centre: venus, from: "2007-06-01T00:00:00Z", to: "2007-06-09T00:00:00Z"}
+      - {centre: mercury, from: "2008-01-10T00:00:00Z", to: "2008-01-18T00:00:00Z"}
+      - {centre: mercury, from: "2008-10-02T00:00:00Z", to: "2008-10-10T00:00:00Z"}
+      - {centre: mercury, from: "2009-09-25T00:00:00Z", to: "2009-10-03T00:00:00Z"}
+      - {centre: mercury, from: "2011-03-10T00:00:00Z", to: "2015-04-30T15:00:00Z"}
+
+  - id: deep-mgs
+    name: Mars Global Surveyor
+    command: "-94"
+    from: "1996-11-08T00:00:00Z"
+    to: "2006-11-02T00:00:00Z"
+    ended: "2006-11-02"
+    tol_km: 1000
+    windows:
+      - {centre: earth, from: "1996-11-08T00:00:00Z", to: "1996-11-12T00:00:00Z"}
+      - {centre: mars, from: "1997-09-05T00:00:00Z", to: "2006-11-02T00:00:00Z"}
+
+  - id: deep-ulysses
+    name: Ulysses
+    command: "-55"
+    from: "1990-10-07T00:00:00Z"
+    to: "2009-06-30T00:00:00Z"
+    ended: "2009-06-30"
+    tol_km: 1000
+    windows:
+      - {centre: earth, from: "1990-10-07T00:00:00Z", to: "1990-10-11T00:00:00Z"}
+      - {centre: jupiter, from: "1992-01-20T00:00:00Z", to: "1992-03-01T00:00:00Z"}
+
+  - id: deep-deep-space-1
+    name: Deep Space 1
+    command: "-30"
+    from: "1998-10-25T00:00:00Z"
+    to: "2001-12-18T00:00:00Z"
+    ended: "2001-12-18"
+    tol_km: 1000
+    windows:
+      - {centre: earth, from: "1998-10-25T00:00:00Z", to: "1998-10-29T00:00:00Z"}
+
+  - id: deep-magellan
+    name: Magellan
+    command: "-18"
+    from: "1989-05-05T00:00:00Z"
+    to: "1994-10-12T00:00:00Z"
+    ended: "1994-10-12"
+    tol_km: 1000
+    windows:
+      - {centre: earth, from: "1989-05-05T00:00:00Z", to: "1989-05-09T00:00:00Z"}
+      - {centre: venus, from: "1990-08-05T00:00:00Z", to: "1994-10-12T00:00:00Z"}
+
+  - id: deep-ladee
+    name: LADEE
+    command: "-12"
+    from: "2013-09-07T04:00:00Z"
+    to: "2014-04-18T04:00:00Z"
+    ended: "2014-04-18"
+    tol_km: 1000
+    windows:
+      - {centre: earth, from: "2013-09-07T04:00:00Z", to: "2013-10-05T00:00:00Z"}
+      - {centre: moon, from: "2013-10-06T00:00:00Z", to: "2014-04-18T04:00:00Z"}
+
+  - id: deep-clementine
+    name: Clementine
+    command: "-40"
+    from: "1994-01-26T00:00:00Z"
+    to: "1994-05-07T00:00:00Z"
+    ended: "1994-05-07"
+    tol_km: 1000
+    windows:
+      - {centre: earth, from: "1994-01-26T00:00:00Z", to: "1994-01-30T00:00:00Z"}
+      - {centre: moon, from: "1994-02-20T00:00:00Z", to: "1994-05-03T00:00:00Z"}
