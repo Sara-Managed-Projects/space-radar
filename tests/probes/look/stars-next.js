@@ -64,15 +64,10 @@ const sun = at(0, 0, 0);
 await guard('sky-orion', async () => {
   const orion = at(83.0, 0.5, 20);
   rig.flyTo({ targetScene: orion, offset: unit({ x: sun.x - orion.x, y: sun.y - orion.y, z: sun.z - orion.z }), distance: 20 * LY_KM / sr.stage.unitKm, ms: 0 });
-  await sleep(6000);
-  // which point layers draw this sky, and with what (the diagnosis of a change that does not show)
-  out.pointsSeen = [];
-  sr.scene.traverse((o) => { if (o.isPoints && o.visible) { const u = o.material && o.material.uniforms || {}; const pick = (k) => (u[k] ? +Number(u[k].value).toFixed(3) : undefined); out.pointsSeen.push({ name: o.name || (o.parent && o.parent.name) || '?', n: o.geometry && o.geometry.drawRange ? Math.min(o.geometry.drawRange.count, (o.geometry.attributes.position || {}).count || 0) : null, opacity: o.material && o.material.opacity, uGain: pick('uGain'), uGlow: pick('uGlow'), uShell: pick('uShell'), uMagLimit: pick('uMagLimit') }); } });
   await snap('sky-orion', 'the stellar rung from the Sun, looking at Orion: Betelgeuse top left, Rigel bottom right (scene/stars3d.js)', 8000);
 });
 
 // --- mid and close: one star at a time
-for (const id of ['exoplanets', 'systems', 'exotics']) { try { sr.setLayerOn(id, true); } catch { /* not on this build */ } } // back on: a planet host is drawn by the systems layer
 const unitsOf = () => { const s = sr.starDisc ? sr.starDisc.state() : null; return s && s.radiusKm ? s.radiusKm / sr.stage.unitKm : 0; };
 const arrive = async (rec) => {
   sr.select(rec, { fly: true, undo: false });
@@ -107,23 +102,13 @@ for (const [key, id, name, label] of HEROES) {
       let mesh = null;
       await until(() => { sr.scene.traverse((o) => { if (!mesh && o.name && o.name.startsWith('systems:') && o.userData && o.userData.trueRadiusUnits > 0 && o.userData.recordId && !o.userData.planet) mesh = o; }); return !!mesh; }, 20000, 500);
       if (!mesh) { out.problems.push(`${name}: on ${sr.stage.worldId} and no star mesh`); return; }
-      // the mesh's place and size in the WORLD (its group may be moved and scaled by the stage)
-      mesh.updateMatrixWorld(true);
-      const e = mesh.matrixWorld.elements;
-      const wp = { x: e[12], y: e[13], z: e[14] };
-      const ws = Math.hypot(e[0], e[1], e[2]) / (mesh.scale.x || 1);
-      const r = mesh.userData.trueRadiusUnits * ws;
-      out.systemFrame = { wp, ws, r, cam: rig.state.distance };
+      const r = mesh.userData.trueRadiusUnits;
       rig.state.minDistance = Math.min(rig.state.minDistance, r * 1.5);
-      await sleep(15000); // the stage's own arrival and framing first
-      rig.flyTo({ targetScene: wp, distance: r * 4, ms: 0 });
+      rig.flyTo({ targetScene: mesh.position.clone(), distance: r * 4, ms: 0 });
       await sleep(3000);
-      const camD = () => Math.hypot(sr.camera.position.x - wp.x, sr.camera.position.y - wp.y, sr.camera.position.z - wp.z) / r;
-      out.systemCam = { afterFly: camD(), stage: sr.stage.worldId, minD: rig.state.minDistance / r };
-      out.systemStar = { stage: sr.stage.worldId, mesh: mesh.name, shader: mesh.material && mesh.material.type, drawnOverTrue: mesh.scale.x / mesh.userData.trueRadiusUnits, camAfter: rig.state.distance / r };
-      await snap(`hero-${key}`, `${label}, about four radii out, on its system's stage (scene/systems.js with scene/starsphere.js)`, 4000);
-      out.systemCam.atShot = camD();
-      rig.flyTo({ targetScene: wp, distance: r * 2.2, ms: 0 });
+      out.systemStar = { stage: sr.stage.worldId, mesh: mesh.name, shader: mesh.material && mesh.material.type, scale: mesh.scale.x / r };
+      await snap(`hero-${key}`, `${label}, about four radii out, on its system's stage (scene/systems.js with scene/starsphere.js)`, 6000);
+      rig.flyTo({ targetScene: mesh.position.clone(), distance: r * 2.2, ms: 0 });
       await snap(`hero-${key}-near`, `${label}, 2.2 radii out`, 6000);
       return;
     }

@@ -233,8 +233,9 @@ ${STRETCH_FRAG}
   vec2 light = starLight( d, vCore, vGlow );
   float a = light.x + light.y;
   if ( a <= 0.003 ) discard;
-  // The peak of a bright star goes to white, as any light too bright for its colour does; the glow keeps the colour.
-  gl_FragColor = vec4( mix( vColour, vec3( 1.0 ), 0.4 * light.x * vGlow ), a * vAlpha * taper );
+  // The peak of a bright star goes a little toward white, as any light too bright for its colour does; the glow keeps the colour
+  // (0.4 until the stars-next package: Rigel and Betelgeuse lost their colour exactly where the eye sees it).
+  gl_FragColor = vec4( mix( vColour, vec3( 1.0 ), 0.2 * light.x * vGlow ), a * vAlpha * taper );
   #include <colorspace_fragment>
 }
 `;
