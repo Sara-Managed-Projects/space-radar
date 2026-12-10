@@ -1779,7 +1779,7 @@ export const REAL_MODELS = {
     lemur: { build: 'cubesat', colour: 'satellite', name: 'a Lemur, a 3U CubeSat', klass: ['satellite'], generic: true, resolve: cubeResolve }, // b200-m2-buses: resolve (about half the Lemurs are not 3U)
     // NASA's Starling: four 6U CubeSats flying as a swarm since 2023 (nasa.gov/smallspacecraft/starling).
     // The one 6U route, because it is the one constellation whose size its operator states plainly.
-    starling: { build: 'cubesat-6u', colour: 'satellite', name: 'a Starling, a 6U CubeSat', klass: ['satellite'], generic: true, resolve: cubeResolve }, // b200-m2-buses: resolve
+    starling: { build: 'cubesat-6u', file: 'starling.glb', colour: 'satellite', name: 'a Starling, a 6U CubeSat', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app', resolve: cubeResolve }, // b200-m2-buses: resolve
     // AST SpaceMobile's BlueBirds: nine of them on the `visual` layer as of 2026-09-12, which is
     // more objects than any other unshaped thing on it, and they are among the brightest things
     // in the sky because the array is a sheet the size of a studio apartment. The catalogue calls
