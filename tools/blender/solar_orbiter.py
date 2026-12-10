@@ -32,18 +32,27 @@ for sx in (-1, 1):
         sp.cyl('foil-silver', 2, (sx * 1.0, sy * 1.2, -1.35), 0.07, -0.18, 8)   # thruster nozzles on the aft face
 sp.box('foil-gold', 0, 0, -1.4, 1.8, 1.8, 0.06)                                  # the launch adapter ring, gold
 
-# --- the heat shield: a black sheet 3.4 (Y) x 2.9 (X) on a lattice of struts, 0.55 m above the Sun face, with a raised rim
-SZ = 1.35 + 0.55
-sp.box('shield-black', 0, 0, SZ, 2.9, 3.4, 0.08)
-sp.box('foil-silver', 0, 0, SZ + 0.05, 2.9, 3.4, 0.01)   # a thin sheet of foil over it, as the wrinkled MLI in the photograph
+# --- the heat shield, the craft's signature: a black slab 3.6 (Y) x 3.1 (X), bigger than the 2.5 x 3.1 m Sun face, 0.75 m above it on a lattice of struts, coated black
+# (the calcium-phosphate coating), with a raised rim and the feedthrough openings the remote-sensing instruments look through
+SZ = 1.35 + 0.75
+sp.box('shield-black', 0, 0, SZ, 3.1, 3.6, 0.10)
 for sx in (-1, 1):
-    sp.box('carbon', sx * 1.45, 0, SZ + 0.04, 0.05, 3.4, 0.1)
+    sp.box('carbon', sx * 1.55, 0, SZ + 0.07, 0.07, 3.6, 0.12)
 for sy in (-1, 1):
-    sp.box('carbon', 0, sy * 1.7, SZ + 0.04, 2.9, 0.05, 0.1)
-for sx in (-1, 0, 1):
+    sp.box('carbon', 0, sy * 1.8, SZ + 0.07, 3.1, 0.07, 0.12)
+sp.box('carbon', 0, 0, SZ + 0.06, 0.05, 3.6, 0.08)          # a stiffening rib along the shield
+# the feedthroughs: seven openings, each a dark hole with a pale rim, on the face toward the Sun
+for k, (fx, fy, w, h) in enumerate(((-0.8, 1.1, 0.42, 0.30), (0.2, 1.15, 0.30, 0.30), (0.9, 0.7, 0.36, 0.28), (-0.7, 0.1, 0.30, 0.30), (0.6, -0.2, 0.40, 0.30), (-0.2, -1.0, 0.32, 0.30), (0.8, -1.3, 0.28, 0.26))):
+    sp.box('foil-silver', fx, fy, SZ + 0.056, w + 0.07, h + 0.07, 0.012)
+    sp.box('foil-black', fx, fy, SZ + 0.066, w, h, 0.012)
+# the lattice under it: four stout legs and cross-bracing
+for sx in (-1, 1):
     for sy in (-1, 1):
-        sp.cyl('carbon', 2, (sx * 0.9, sy * 0.9, 1.35), 0.03, 0.55, 6)   # lattice struts
-        sp.box('carbon', sx * 0.45, sy * 0.45, 1.65, 0.9, 0.02, 0.02)
+        sp.cyl('carbon', 2, (sx * 1.0, sy * 1.2, 1.35), 0.06, 0.75, 8)
+        sp.box('carbon', sx * 1.0, sy * 0.6, 1.72, 0.05, 1.3, 0.05)
+for sy in (-1, 1):
+    sp.box('carbon', 0, sy * 1.2, 1.72, 2.0, 0.05, 0.05)
+sp.box('carbon', 0, 0, 1.72, 0.05, 2.4, 0.05)
 
 # --- the high-gain dish: a black 1.1 m disc on an arm from the +X face, tilted
 u, w, ax = sp.dish('carbon', (1.9, 0.0, 0.15), (0.9, 0.0, 0.45), 0.55, 0.14, n_theta=28, n_r=4)
