@@ -116,7 +116,7 @@ craft:
     from: "1997-10-15T09:27:00Z"
     to: "2017-09-15T10:30:00Z"
     ended: "2017-09-15"
-    max_bytes: 300000
+    max_bytes: 420000
     max_bytes_why: "Thirteen years of laps round Saturn, each with a close pass and many with a moon flyby; at 150 kB the curve strays 400 km, wider than the gap the Grand Finale dived through."
     windows:
       - {centre: earth, from: "1997-10-15T09:27:00Z", to: "1997-10-19T00:00:00Z"}
@@ -371,7 +371,7 @@ craft:
     to: "2015-04-30T19:00:00Z"
     ended: "2015-04-30"
     tol_km: 1000
-    max_bytes: 300000
+    max_bytes: 420000
     max_bytes_why: "2026-12-10: four years in a twelve-hour orbit of Mercury (2011-03-18 to 2015-04-30) at the widest window tolerance the format allows; loaded only when MESSENGER is shown."
     windows:
       - {centre: earth, from: "2004-08-04T00:00:00Z", to: "2004-08-08T00:00:00Z"}
