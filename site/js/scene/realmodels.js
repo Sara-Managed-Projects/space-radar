@@ -1515,7 +1515,9 @@ export const REAL_MODELS = {
     // a bare `dragon` never catches anything else. A CC BY model is on the maintainer's list (spec 0027).
     // Iridium: 66 NEXT satellites in service and the first generation's survivors, all one plan.
     // Klass satellite only, so IRIDIUM 33 DEB and the rest of that collision keep the debris shape.
-    iridium: { build: 'iridium', colour: 'satellite', name: 'an Iridium satellite', klass: ['satellite'], generic: true },
+    // 2026-12-10: Iridium NEXT's own model (tools/blender/iridium_next.py), built from the operator's render and the published sizes; the first-generation birds still up
+    // share the plan, so one file serves the family and the card still says "an Iridium satellite". The build stays as what is drawn while the file is on its way.
+    iridium: { build: 'iridium', file: 'iridium-next.glb', colour: 'satellite', name: 'an Iridium satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' },
     // SIXTY-SEVEN MORE RADAR IMAGERS, by name, and three constellations deliberately left out.
     //
     // The twenty-two mapped by id are the big national ones. These are the commercial and small
