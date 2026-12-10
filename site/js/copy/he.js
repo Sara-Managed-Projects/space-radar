@@ -6222,6 +6222,22 @@ COPY.worldView.nearer = "{name} מצויר בכיוון האמיתי שלו, א�
 COPY.worldView.asIs = "{name} מצויר במקום שבו הוא נמצא, בגודל האמיתי שלו.";
 COPY.sky.bodies.earth = "כדור הארץ";
 COPY.dateJump.eventTitles = {
+  "First flyby of Venus": "מעבר ראשון ליד נוגה",
+  "Second flyby of Venus": "מעבר שני ליד נוגה",
+  "First flyby of Mercury": "מעבר ראשון ליד כוכב חמה",
+  "Second flyby of Mercury": "מעבר שני ליד כוכב חמה",
+  "Third flyby of Mercury": "מעבר שלישי ליד כוכב חמה",
+  "Into orbit round Mercury": "למסלול סביב כוכב חמה",
+  "Down on Mercury": "נפילה על כוכב חמה",
+  "Over the Sun's south pole": "מעל הקוטב הדרומי של השמש",
+  "Over the Sun's north pole": "מעל הקוטב הצפוני של השמש",
+  "Contact lost": "הקשר אבד",
+  "Past asteroid Braille": "ליד האסטרואיד בריל",
+  "Past comet Borrelly": "ליד שביט בורלי",
+  "Switched off": "כובתה",
+  "Down on the Moon": "נפילה על הירח",
+  "Leaves the Moon": "עוזבת את הירח",
+  "Mission ended": "המשימה הסתיימה",
   "Launch": "שיגור",
   "Closest to Jupiter": "הכי קרוב לצדק",
   "Closest to Saturn": "הכי קרוב לשבתאי",

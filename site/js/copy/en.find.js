@@ -204,6 +204,22 @@ Object.assign(COPY, {
 // data/missions.js in English), keyed by the English title so the date field's chips (ui/datejump.js) say them in the visitor's
 // language; a title not here stays English. tests/test_datejump_words.mjs holds this list to the registry's titles.
 COPY.dateJump.eventTitles = {
+  "First flyby of Venus": "First flyby of Venus",
+  "Second flyby of Venus": "Second flyby of Venus",
+  "First flyby of Mercury": "First flyby of Mercury",
+  "Second flyby of Mercury": "Second flyby of Mercury",
+  "Third flyby of Mercury": "Third flyby of Mercury",
+  "Into orbit round Mercury": "Into orbit round Mercury",
+  "Down on Mercury": "Down on Mercury",
+  "Over the Sun's south pole": "Over the Sun's south pole",
+  "Over the Sun's north pole": "Over the Sun's north pole",
+  "Contact lost": "Contact lost",
+  "Past asteroid Braille": "Past asteroid Braille",
+  "Past comet Borrelly": "Past comet Borrelly",
+  "Switched off": "Switched off",
+  "Down on the Moon": "Down on the Moon",
+  "Leaves the Moon": "Leaves the Moon",
+  "Mission ended": "Mission ended",
   "Launch": "Launch",
   "Closest to Jupiter": "Closest to Jupiter",
   "Closest to Saturn": "Closest to Saturn",

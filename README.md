@@ -36,7 +36,7 @@ cd space-radar && python3 -m http.server 8177 --directory site      # then open 
 ```
 
 33 narrated trips (248 stops), 109 389 stars from HYG plus 2 411 200 more from AT-HYG, 51 star
-systems to fly into, every planet and 21 moons (20 of them with a real map), and more than 300
+systems to fly into, every planet and 21 moons (20 of them with a real map), and more than 320
 spacecraft and shape models. The [long version](#run-it-locally) covers Windows, classrooms and
 running with no internet.
 
@@ -67,7 +67,7 @@ Sputnik 1 to the first Falcon 9 landing.
 <td width="50%" valign="top">
 <img src="assets/screenshots/iss.webp" width="49%" alt="The International Space Station close up in sunlight, its solar arrays spread, the Earth's limb behind it"> <img src="assets/screenshots/tiangong.webp" width="49%" alt="China's Tiangong space station close up over Japan, its two pairs of solar arrays spread">
 <h3>3D models of real spacecraft</h3>
-More than 300 spacecraft and shape models: NASA's own where they exist, and the rest built from
+More than 320 spacecraft and shape models: NASA's own where they exist, and the rest built from
 published dimensions and photographs. Select the ISS, Tiangong, Hubble or a Starlink and it is drawn
 where it is now, lit by the Sun as it is now. The models are free to use at
 <a href="https://models.spaceradar.ai">models.spaceradar.ai</a>.

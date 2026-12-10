@@ -6311,6 +6311,22 @@ COPY.worldView.nearer = "Die Richtung von {name} stimmt; gezeichnet ist der Kör
 COPY.worldView.asIs = "Ort und Größe von {name} sind so gezeichnet, wie sie sind.";
 COPY.sky.bodies.earth = "Erde";
 COPY.dateJump.eventTitles = {
+  "First flyby of Venus": "Erster Vorbeiflug an der Venus",
+  "Second flyby of Venus": "Zweiter Vorbeiflug an der Venus",
+  "First flyby of Mercury": "Erster Vorbeiflug an Merkur",
+  "Second flyby of Mercury": "Zweiter Vorbeiflug an Merkur",
+  "Third flyby of Mercury": "Dritter Vorbeiflug an Merkur",
+  "Into orbit round Mercury": "In die Umlaufbahn um Merkur",
+  "Down on Mercury": "Auf Merkur niedergegangen",
+  "Over the Sun's south pole": "Über dem Südpol der Sonne",
+  "Over the Sun's north pole": "Über dem Nordpol der Sonne",
+  "Contact lost": "Kontakt verloren",
+  "Past asteroid Braille": "Am Asteroiden Braille vorbei",
+  "Past comet Borrelly": "Am Kometen Borrelly vorbei",
+  "Switched off": "Abgeschaltet",
+  "Down on the Moon": "Auf dem Mond niedergegangen",
+  "Leaves the Moon": "Verlässt den Mond",
+  "Mission ended": "Mission beendet",
   "Launch": "Start",
   "Closest to Jupiter": "Jupiter am nächsten",
   "Closest to Saturn": "Saturn am nächsten",
