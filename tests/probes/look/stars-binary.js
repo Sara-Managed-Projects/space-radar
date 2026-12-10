@@ -30,9 +30,17 @@ for (const [host, wd, label] of [['hip-32349', 'sirius-b', 'Sirius'], ['hip-3727
     const side = unit(cross(d, { x: 0, y: 1, z: 0 }));
     // and from the side where B lands right of A on the screen, clear of the sidebar on the left
     const screenX = (p) => { const v = sr.camera.position.clone().set(p.x, p.y, p.z).project(sr.camera); return { x: v.x, y: v.y }; };
-    rig.flyTo({ targetScene: mid, offset: side, distance: sepU * 2.2, ms: 0 });
-    await sleep(1500);
-    if (screenX(b).x < screenX(a).x) { rig.flyTo({ targetScene: mid, offset: { x: -side.x, y: -side.y, z: -side.z }, distance: sepU * 2.2, ms: 0 }); await sleep(1500); }
+    // eight directions round the pair's line: the first that puts both on the screen, B right of A, clear of the sidebar
+    const dn = unit(d);
+    const side2 = unit(cross(dn, side));
+    for (let k = 0; k < 8; k += 1) {
+      const t = (k * Math.PI) / 4;
+      const off = { x: Math.cos(t) * side.x + Math.sin(t) * side2.x, y: Math.cos(t) * side.y + Math.sin(t) * side2.y, z: Math.cos(t) * side.z + Math.sin(t) * side2.z };
+      rig.flyTo({ targetScene: mid, offset: off, distance: sepU * 2.4, ms: 0 });
+      await sleep(900);
+      const pa = screenX(a), pb = screenX(b);
+      if (Math.abs(pa.y) < 0.7 && Math.abs(pb.y) < 0.7 && pa.x > -0.25 && pb.x > -0.25 && pa.x < 0.8 && pb.x < 0.8) break;
+    }
     // and the pair a little right of the middle, so the sidebar hides neither
     out[wd].onScreen = { a: screenX(a), b: screenX(b) };
     await snap(`${wd}-pair`, `${label} A and B together, ${sepAu.toFixed(1)} au apart on the paper's orbit today, seen from the side`, 6000);
