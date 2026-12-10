@@ -28,7 +28,7 @@ out.camKmFromSun = Math.hypot(sr.camera.position.x - sun.x, sr.camera.position.y
 out.starfieldUniforms = u ? Object.fromEntries(Object.entries(u).map(([k, v]) => [k, val(v)])) : null;
 out.starfieldMaterial = pts[0] ? { opacity: pts[0].material.opacity, blending: pts[0].material.blending, transparent: pts[0].material.transparent, depthTest: pts[0].material.depthTest, visible: pts[0].visible, groupScale: pts[0].parent && pts[0].parent.scale.toArray(), groupPos: pts[0].parent && pts[0].parent.position.toArray(), drawRange: pts[0].geometry.drawRange, count: pts[0].geometry.attributes.position.count } : null;
 out.cameraFar = sr.camera.far; out.cameraNear = sr.camera.near;
-out.state = sf && sf.state ? sf.state() : null;
+out.state = null;
 try { const g = pts[0].geometry; const a = g.attributes.aAlpha || g.attributes.alpha; const s = g.attributes.aSize; out.attrs = { alphaMax: a ? Math.max(...a.array) : null, sizeMax: s ? Math.max(...s.array) : null, names: Object.keys(g.attributes) }; } catch (err) { out.problems.push('attrs: ' + err); }
 await shot('diag-1', 'as drawn', 500);
 const mw = []; sr.scene.traverse((o) => { if (o.name === 'milkyway') mw.push(o); });
