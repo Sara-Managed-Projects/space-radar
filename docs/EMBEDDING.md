@@ -130,7 +130,7 @@ apart from the map: the model alone, to turn and zoom.
 | `bg` | `none` makes the page transparent, so the model sits on your own background. | `bg=none` |
 | `ui` | `0` hides the bar with the name and the two buttons. Keep the credit line on your page if you do. | `ui=0` |
 
-- **What it loads:** the page (`site/model/index.html` and `viewer.js`), the site's own three.js, its glTF loader and
+- **What it loads:** the page (`/model/index.html` and `viewer.js`), the site's own three.js, its glTF loader and
   the meshopt decoder (the same three files the map loads), a small index (`models.json`) and the one `.glb`: from a
   few hundred kB for the first model, much less after. No app, no service worker, no cookie, no third-party request.
 - **What a reader gets:** drag to turn, scroll or pinch to zoom, the arrow keys and `+`/`-` once the frame has focus,
@@ -146,9 +146,10 @@ apart from the map: the model alone, to turn and zoom.
   map's eleven languages) or the browser's own.
 - **Credit:** the models are under this repository's MIT licence. Say where it is from, for example "Hubble Space
   Telescope 3D model by Space Radar (spaceradar.ai), MIT License"; each model page has the line to copy.
-- **Where the list comes from:** `scripts/models_catalog.py` reads `registry/models.yaml` and keeps the rows this project
-  made (kind `built-from-dimensions` or `derived-from-images`). It writes the viewer's index, and on every deploy of the
-  site the full catalog goes to models.spaceradar.ai, so a new model has its viewer and its page with no page work.
+- **Where the list comes from:** `registry/models.yaml`, the rows this project made (kind `built-from-dimensions` or
+  `derived-from-images`). Every deploy of the site writes the viewer's index from them and sends the full catalog to
+  models.spaceradar.ai, so a new model has its viewer and its page with no page work. The viewer's page and the script
+  that reads the rows are kept in the maintainers' repo since December 2026 (forge #345); the models stay here.
 
 ## Framing
 

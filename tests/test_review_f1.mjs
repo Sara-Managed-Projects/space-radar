@@ -4,6 +4,7 @@
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readFileSync } from 'node:fs';
+import { PAGES, skip } from './helpers/pages_dir.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const JS = join(ROOT, 'site/js');
@@ -186,11 +187,16 @@ const W = await import(join(JS, 'ui/whenparse.js'));
   // a Moment left while it loads
   const player = read('site/js/moments/player.js');
   check(/try \{ await import\(`\.\.\/copy\/\$\{file\.wordsFile\}`\); \} catch[^\n]*\n\s*\/\/[^\n]*\n\s*if \(opened !== id\) return false;\s*\}\s*m = file;/.test(player), 'a load overtaken by close() returns quietly after its words arrive, before it reads the moment');
-  // the model viewer
-  const viewer = read('site/model/viewer.js');
-  check(/let renderer;\s*try \{\s*renderer = new THREE\.WebGLRenderer\(/.test(viewer) && /say\(W\.noGlTitle, W\.noGlText/.test(viewer) && /noGlTitle: 'No 3D here'/.test(read('site/model/words.js')), 'the model viewer says when the browser cannot draw 3D');
-  check(/if \(!r\.ok\) throw new Error\(`HTTP \$\{r\.status\}`\);\s*entry = \(await r\.json\(\)\)\.models\[id\];\s*\} catch \{\s*say\(W\.noCatTitle/.test(viewer) && /noCatTitle: 'Could not load the catalog'/.test(read('site/model/words.js')), 'a catalog that did not arrive is not "Not one of ours"');
-  check(/addEventListener\('webglcontextrestored', wake\)/.test(viewer) && /addEventListener\('webglcontextlost', \(e\) => e\.preventDefault\(\)\)/.test(viewer), 'and it draws again when a lost context returns');
+  // the model viewer: the internal repo's pages/model/ since forge #345 step 2 (SR_PAGES)
+  if (PAGES) {
+    const readV = (f) => readFileSync(join(PAGES, 'model', f), 'utf8');
+    const viewer = readV('viewer.js');
+    check(/let renderer;\s*try \{\s*renderer = new THREE\.WebGLRenderer\(/.test(viewer) && /say\(W\.noGlTitle, W\.noGlText/.test(viewer) && /noGlTitle: 'No 3D here'/.test(readV('words.js')), 'the model viewer says when the browser cannot draw 3D');
+    check(/if \(!r\.ok\) throw new Error\(`HTTP \$\{r\.status\}`\);\s*entry = \(await r\.json\(\)\)\.models\[id\];\s*\} catch \{\s*say\(W\.noCatTitle/.test(viewer) && /noCatTitle: 'Could not load the catalog'/.test(readV('words.js')), 'a catalog that did not arrive is not "Not one of ours"');
+    check(/addEventListener\('webglcontextrestored', wake\)/.test(viewer) && /addEventListener\('webglcontextlost', \(e\) => e\.preventDefault\(\)\)/.test(viewer), 'and it draws again when a lost context returns');
+  } else {
+    skip('the model viewer says when it cannot draw, load the catalog, or keep its context');
+  }
   // the daily challenge
   const play = read('site/js/ui/play.js');
   await import(join(JS, 'copy/en.play.js'));
