@@ -152,7 +152,7 @@ export function starLook({ teffK, radiusSuns, spect, id } = {}) {
   if (kind === 'white-dwarf') conv = T < 12000 ? 0.012 : 0; // cool DA white dwarfs convect (Tremblay 2013); hot ones do not
   // Spots: none on a hot star or a white dwarf; few on giants; on dwarfs more the cooler (and the faster-spinning) they are.
   let spots = 0;
-  if (kind === 'dwarf') spots = conv01 * (0.35 + 0.65 * (1 - smooth(3200, 6000, T)));
+  if (kind === 'dwarf') spots = conv01 * (0.3 + 0.35 * (1 - smooth(3200, 6000, T)));
   if (kind === 'giant' || kind === 'supergiant') spots = 0.15 * conv01;
   const dwarfAtmos = kind === 'dwarf' ? conv01 : 0;
   const look = {
@@ -164,6 +164,8 @@ export function starLook({ teffK, radiusSuns, spect, id } = {}) {
     conv,
     spots,
     spotLat: spotLatitudes(T, kind),
+    // the umbra's drop in temperature over the star's: ~0.3 for the Sun (4 000 K in 5 772), ~0.1 for a mid-M dwarf
+    spotDT: 0.1 + 0.2 * smooth(3200, 5800, T),
     faculae: kind === 'dwarf' ? 0.6 * conv01 : 0,
     chromo: dwarfAtmos,
     corona: dwarfAtmos * (T > 4500 ? 1 : 0.7),
@@ -200,6 +202,7 @@ uniform float uCellsK;    // 0..1 toward the next coarser level
 uniform float uGiant;     // the supergiant's giant cells across the radius (0: none)
 uniform float uConv;      // the temperature swing of the cells, a fraction
 uniform float uSpots;
+uniform float uSpotDT;   // the umbra's temperature drop, a fraction
 uniform vec2 uSpotLat;    // sin of the belts' latitudes
 uniform float uFaculae;
 uniform float uChromo;
@@ -240,9 +243,22 @@ float srCells(vec3 p, float t) {
     if (d < d1) { d2 = d1; d1 = d; life1 = lifeAmp; } else if (d < d2) { d2 = d; }
   }
   d1 = sqrt(d1); d2 = sqrt(d2);
-  float lane = smoothstep(0.0, 0.16, d2 - d1);       // 0 in a lane, 1 inside a cell
-  float dome = 1.0 - 0.9 * d1 * d1;                  // brightest at the middle
+  float lane = smoothstep(0.0, 0.42, d2 - d1);       // 0 in a lane, 1 inside a cell: lanes soft and narrow-ish, never a crack
+  float dome = 1.0 - 0.75 * d1 * d1;                 // brightest at the middle
   return (lane * dome * life1) * 2.0 - 1.0;
+}
+// A giant cell: one bright rising middle fading to its edges, no sharp lane (the 3D models' few big cells, soft).
+float srGiant(vec3 p, float t) {
+  vec3 i = floor(p); vec3 f = fract(p);
+  float d1 = 9.0, d2 = 9.0;
+  for (int z = -1; z <= 1; z++) for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec3 o = vec3(float(x), float(y), float(z));
+    vec3 h = srHash3(i + o + uSeed * 31.0);
+    vec3 c = o + 0.5 + 0.4 * (h - 0.5) + 0.1 * sin(t + h * 6.2832) - f;
+    float d = dot(c, c);
+    if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) { d2 = d; }
+  }
+  return smoothstep(0.0, 0.7, sqrt(d2) - sqrt(d1)) * 2.0 - 1.0;
 }
 
 // The local temperature over the effective temperature at the body point q (unit vector in the star's own frame), mu the
@@ -251,16 +267,20 @@ float surfaceTemp(vec3 q, float mu) {
   float tt = 1.0;
   float t = uTime * ${(2 * Math.PI / GRAIN_PERIOD_S).toFixed(5)};
   if (uDetail > 0.5 && uConv > 0.0) {
-    float c = srCells(q * uCells, t);
-    if (uCellsK > 0.01) c = mix(c, srCells(q * uCells * 0.5 + 31.0, t * 0.8), uCellsK);
-    if (uDetail > 1.5) c = 0.8 * c + 0.2 * srCells(q * uCells * 2.7 + 11.0, t * 1.3) * (1.0 - uCellsK);
+    vec3 pc = q * uCells;
+    // tier 2: the cells' grid bent by a smooth noise, so they are organic and never rows of tiles
+    if (uDetail > 1.5) pc += 0.55 * vec3(srValue(pc * 0.35), srValue(pc * 0.35 + 5.2), srValue(pc * 0.35 + 9.7)) - 0.275;
+    float c = srCells(pc, t);
+    if (uCellsK > 0.01) c = mix(c, srCells(pc * 0.5 + 31.0, t * 0.8), uCellsK);
+    // and the patches of brighter and darker granules (mesogranulation-like), at every tier
+    c = 0.85 * c + 0.5 * (srValue(q * uCells * 0.22 + uSeed * 3.0) - 0.5);
     // seen at a slant the cells' contrast drops (corrugation and the higher layers): fade toward the limb
     c *= 0.35 + 0.65 * smoothstep(0.0, 0.5, mu);
     if (uGiant > 0.0) {
       // A supergiant: a few giant cells, the granulation inside them
-      float gc = srCells(q * uGiant + 5.0, t * 0.12);
-      float big = srFbm(q * 1.7 + uSeed * 9.0 + vec3(0.0, 0.0, t * 0.01));
-      c = 0.45 * c + 0.75 * gc + 0.6 * (big - 0.5);
+      float gc = srGiant(q * uGiant + 5.0, t * 0.05);
+      float big = srFbm(q * 1.9 + uSeed * 9.0 + vec3(0.0, 0.0, t * 0.01));
+      c = 0.35 * c + 0.7 * gc + 0.9 * (big - 0.5);
     }
     tt *= 1.0 + uConv * c;
   } else if (uGiant > 0.0) {
@@ -276,7 +296,9 @@ float surfaceTemp(vec3 q, float mu) {
     float pen = smoothstep(th, th + 0.03, n) * belt;
     float umb = smoothstep(th + 0.045, th + 0.06, n) * belt;
     float fac = (smoothstep(th - 0.09, th - 0.02, n) - pen) * belt;
-    tt *= 1.0 - 0.10 * pen - 0.20 * umb;
+    // a spot's umbra is cooler by uSpotDT of the star's temperature (some 30 % on the Sun, nearer 10 % on a red dwarf:
+    // Berdyugina 2005, fig. 7), its penumbra by about half that
+    tt *= 1.0 - 0.45 * uSpotDT * pen - 0.55 * uSpotDT * umb;
     // faculae: bright near the limb, invisible at the centre
     tt *= 1.0 + uFaculae * 0.05 * fac * pow(1.0 - mu, 1.5);
   }
@@ -298,13 +320,13 @@ vec3 outerLight(float r, float edge, float phi, vec3 colour) {
     float s = srFbm(ring * 2.2 + uSeed * 13.0 + vec3(0.0, 0.0, t * 0.004));
     float stream = pow(smoothstep(0.35, 0.8, s), 2.0);
     float rays = 0.6 + 0.4 * srValue(ring * 18.0 + uSeed * 5.0);
-    float k = 0.22 * exp(-h * 9.0) + stream * rays * 0.20 * exp(-h * 2.2) + 0.05 * exp(-h * 3.0);
+    float k = 0.16 * exp(-h * 10.0) + stream * rays * 0.08 * exp(-h * 2.6) + 0.035 * exp(-h * 3.5);
     col += mix(colour, vec3(1.0, 0.97, 0.93), 0.6) * k * uCorona;
   }
   if (uChromo > 0.0) {
     // the chromosphere: a thin rim of hydrogen-alpha pink (drawn about four times its true 2 000 km depth on the Sun)
     float rim = 1.0 - smoothstep(0.0, 0.012, h);
-    col += vec3(1.0, 0.32, 0.36) * rim * 0.55 * uChromo;
+    col += vec3(1.0, 0.32, 0.36) * rim * 0.4 * uChromo;
   }
   if (uProms > 0.0 && uDetail > 0.5 && h < 0.2) {
     // prominences: a few places on the limb where tongues and arches of the same pink stand up
@@ -317,7 +339,7 @@ vec3 outerLight(float r, float edge, float phi, vec3 colour) {
   if (uEnvelope > 0.0) {
     // a red giant's cool envelope of molecules and dust: wide, faint, lopsided (VLT SPHERE: Betelgeuse's plume)
     float lop = 0.55 + 0.9 * srFbm(ring * 1.3 + uSeed * 29.0 + vec3(t * 0.002));
-    float k = (0.16 * exp(-h * 3.2) + 0.05 * exp(-h * 0.9)) * lop;
+    float k = (0.11 * exp(-h * 3.5) + 0.02 * exp(-h * 1.2)) * lop;
     col += colour * vec3(1.0, 0.62, 0.45) * k * uEnvelope;
   }
   return col;

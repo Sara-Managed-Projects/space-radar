@@ -97,8 +97,9 @@ for (const [key, id, name, label] of HEROES) {
     const rec = findStar(id || `name:${name}`, name);
     if (!rec) return;
     await arrive(rec);
-    const u = unitsOf();
-    if (!(u > 0)) { out.problems.push(`${name}: no disc (no radius)`); return; }
+    let u = unitsOf();
+    if (!(u > 0)) { sr.select(rec, { fly: false, undo: false }); await sleep(8000); u = unitsOf(); }
+    if (!(u > 0)) { out.problems.push(`${name}: no disc (no radius): disc ${JSON.stringify(disc())}, record ${JSON.stringify({ id: rec.id, klass: rec.klass, meta: rec.meta && { starIndex: rec.meta.starIndex, measuredRadiusSuns: rec.meta.measuredRadiusSuns } })}`); return; }
     rig.state.minDistance = Math.min(rig.state.minDistance, u * 2);
     rig.flyTo({ distance: u * 4, ms: 0 });
     await snap(`hero-${key}`, `${label}, about four radii out`, 6000);
@@ -115,14 +116,14 @@ await guard('hero-siriusb', async () => {
   const AU = 149597870.7;
   const n = Math.hypot(a.pos.x, a.pos.y, a.pos.z);
   const pos = { x: a.pos.x + 20 * AU * (a.pos.y / n), y: a.pos.y - 20 * AU * (a.pos.x / n), z: a.pos.z };
-  const b = { ...a, id: 'look-sirius-b', name: 'Sirius B (stand-in for the picture)', pos, meta: { ...a.meta, rotator: null, measuredRadiusSuns: 0, spect: 'DA2' } };
-  const phys = { radiusKm: 0.0084 * SUN_R_KM, teffK: 25000, how: 'measured' };
-  sr.starDisc.set(b, phys);
-  await sleep(1500);
-  const u = phys.radiusKm / sr.stage.unitKm;
-  const scenePos = sr.starDisc.mesh.position.clone();
+  const b = { ...a, id: 'look-sirius-b', name: 'Sirius B (stand-in for the picture)', pos, meta: { ...a.meta, starIndex: -1, hip: 0, rotator: null, measuredRadiusSuns: 0.0084, measuredTeffK: 25000, spect: 'DA2' } };
+  sr.select(b, { fly: true, undo: false });
+  await until(() => unitsOf() > 0 && sr.starDisc.state().id === b.id, 30000, 500);
+  await sleep(15000);
+  const u = unitsOf();
+  out.siriusB = { disc: disc(), selected: sr.selected && sr.selected() ? sr.selected().id : null };
   rig.state.minDistance = Math.min(rig.state.minDistance, u * 2);
-  rig.flyTo({ targetScene: scenePos, distance: u * 4, ms: 0 });
+  rig.flyTo({ distance: u * 4, ms: 0 });
   await snap('hero-siriusb', 'Sirius B (a stand-in record for the picture: 0.0084 Suns, 25 000 K, Bond et al. 2017), four radii out, Sirius A 20 au behind', 6000);
 });
 
