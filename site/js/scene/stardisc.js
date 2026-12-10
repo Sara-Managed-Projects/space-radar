@@ -291,16 +291,18 @@ void main() {
     float rrBand = length(vP);
     float rr = mix(rrPlane, rrBand, edgeOn);
     float t = rr / uBeR;
-    float dens = exp(-0.693 * t * t) * smoothstep(1.0, 1.12, rr);
-    // faint and steep: optically thin gas, brightest near the star (the light goes as the density squared, so the Gaussian twice)
-    float face = mix(0.26 + 0.08 * min(4.0, 1.0 / max(abs(nz), 0.05)), 0.75 * exp(-band * band / 0.008), edgeOn);
-    beA = clamp(dens * dens * face * 1.6, 0.0, 0.8);
+    // the light's half width at half maximum is the measured one (exp(-ln2 t^2) is a half at t = 1); gone by two and a half
+    float dens = exp(-0.693 * t * t) * (1.0 - smoothstep(1.6, 2.5, t)) * smoothstep(1.0, 1.08, rr);
+    // faint: optically thin gas, brightest near the star; seen at a slant its path through the thin disc is longer
+    float face = mix(0.14 + 0.05 * min(4.0, 1.0 / max(abs(nz), 0.05)), 0.4 * exp(-band * band / 0.008), edgeOn);
+    beA = clamp(dens * face, 0.0, 0.45);
     // behind the star: hidden where the star is drawn
     bool behind = edgeOn < 0.5 ? (r < edge && zd < sqrt(max(0.0, 1.0 - r * r))) : (r < edge && dot(vP, uBeN.xy) < 0.0);
     if (behind) beA *= 1.0 - cover;
     vec3 hCol = mix(vec3(1.0, 0.36, 0.44), uColour, 0.3);
-    col = col * (1.0 - 0.5 * beA) + hCol * beA;
-    a = max(a, beA * 0.6);
+    // LIGHT ONLY, ADDED: optically thin gas glows over what is behind it and darkens nothing (a dark crescent across zeta Tau and a
+    // dark ring round gamma Cas's limb were this line taking light away); the alpha is left alone, so it is added in the blend.
+    col += hCol * beA;
   }
   if (cover <= 0.002 && beA <= 0.002 && max(outer.r, max(outer.g, outer.b)) * uOpacity + max(midLight.r, max(midLight.g, midLight.b)) <= 0.002) discard;
   // Premultiplied: the disc hides the stars behind it, the glow is added to them.
