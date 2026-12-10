@@ -59,7 +59,7 @@ void main() {
   float mu = clamp(dot(normalize(vN), normalize(-vView)), 0.0, 1.0);
   vec3 q = vec3(dot(vObj, uE1), dot(vObj, uE2), dot(vObj, uPole));
   float tLoc = uTeff * surfaceTemp(q, mu);
-  gl_FragColor = vec4(uColour * limbT(mu, tLoc, uTeff), 1.0);
+  gl_FragColor = vec4(emissive(uColour * limbT(mu, tLoc, uTeff), mu), 1.0);
   #include <colorspace_fragment>
 }
 `;
@@ -79,7 +79,7 @@ export function createStarSphereMaterial(THREE, star = {}, opts = {}) {
       uSpots: { value: look.spots }, uSpotDT: { value: look.spotDT }, uSpotScale: { value: look.spotScale },
       uSpotLat: { value: new THREE.Vector2(Math.sin(look.spotLat[0] * Math.PI / 180), Math.sin(look.spotLat[1] * Math.PI / 180)) },
       uFaculae: { value: look.faculae }, uChromo: { value: 0 }, uCorona: { value: 0 }, uProms: { value: 0 }, uEnvelope: { value: 0 },
-      uGlare: { value: 0 }, uSeed: { value: look.seed },
+      uGlare: { value: 0 }, uGlareW: { value: 1 }, uLift: { value: look.lift }, uWhite: { value: look.white }, uPolar: { value: look.polar }, uSeed: { value: look.seed },
       uE1: { value: new THREE.Vector3(1, 0, 0) }, uE2: { value: new THREE.Vector3(0, 1, 0) },
     },
   });

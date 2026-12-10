@@ -5619,6 +5619,10 @@ Object.assign(COPY, {
     "spin": "Drehung",
     "spinShape": "Durch schnelle Drehung abgeplattet: Pole etwa {pole} K, Äquator etwa {eq} K (ein an Teleskopbilder angepasstes Modell)",
   },
+  "starSurface": {
+    "row": "Oberfläche",
+    "value": "Illustrativ: nach seiner Art gezeichnet, aus Temperatur und Größe",
+  },
   "deepTime": {
     "title": "Tiefe Zeit",
     "back": "−{n} Jahre",

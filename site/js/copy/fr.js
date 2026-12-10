@@ -5622,6 +5622,10 @@ Object.assign(COPY, {
     "spin": "Rotation",
     "spinShape": "Aplatie par sa rotation rapide : pôles à environ {pole} K, équateur à environ {eq} K (un modèle ajusté à des images de télescope)",
   },
+  "starSurface": {
+    "row": "Surface",
+    "value": "Illustrative : dessinée selon son type, d’après sa température et sa taille",
+  },
   "deepTime": {
     "title": "Temps profond",
     "back": "−{n} ans",
