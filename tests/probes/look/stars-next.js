@@ -97,6 +97,21 @@ for (const [key, id, name, label] of HEROES) {
     const rec = findStar(id || `name:${name}`, name);
     if (!rec) return;
     await arrive(rec);
+    // A planet host (Proxima) opens on its system's stage, where scene/systems.js draws it as a sphere (scene/starsphere.js).
+    if (sr.stage.worldId !== 'stellar') {
+      let mesh = null;
+      await until(() => { sr.scene.traverse((o) => { if (!mesh && o.name && o.name.startsWith('systems:') && o.userData && o.userData.trueRadiusUnits > 0 && o.userData.recordId && !o.userData.planet) mesh = o; }); return !!mesh; }, 20000, 500);
+      if (!mesh) { out.problems.push(`${name}: on ${sr.stage.worldId} and no star mesh`); return; }
+      const r = mesh.userData.trueRadiusUnits;
+      rig.state.minDistance = Math.min(rig.state.minDistance, r * 1.5);
+      rig.flyTo({ targetScene: mesh.position.clone(), distance: r * 4, ms: 0 });
+      await sleep(3000);
+      out.systemStar = { stage: sr.stage.worldId, mesh: mesh.name, shader: mesh.material && mesh.material.type, scale: mesh.scale.x / r };
+      await snap(`hero-${key}`, `${label}, about four radii out, on its system's stage (scene/systems.js with scene/starsphere.js)`, 6000);
+      rig.flyTo({ targetScene: mesh.position.clone(), distance: r * 2.2, ms: 0 });
+      await snap(`hero-${key}-near`, `${label}, 2.2 radii out`, 6000);
+      return;
+    }
     let u = unitsOf();
     if (!(u > 0)) { sr.select(rec, { fly: false, undo: false }); await sleep(8000); u = unitsOf(); }
     if (!(u > 0)) { out.problems.push(`${name}: no disc (no radius): disc ${JSON.stringify(disc())}, record ${JSON.stringify({ id: rec.id, klass: rec.klass, meta: rec.meta && { starIndex: rec.meta.starIndex, measuredRadiusSuns: rec.meta.measuredRadiusSuns } })}`); return; }

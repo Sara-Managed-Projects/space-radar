@@ -130,12 +130,12 @@ export function seedOf(id) {
  * 0 otherwise), conv (the granulation's temperature swing, a fraction), spots (0..1 how much), spotLat [lo, hi] degrees,
  * faculae, chromo, corona, proms, envelope, glare, seed.
  */
-export function starLook({ teffK, radiusSuns, spect, id } = {}) {
+export function starLook({ teffK, radiusSuns, massSuns, spect, id } = {}) {
   const T = teffK > 0 ? teffK : SUN_TEFF_K;
   const R = radiusSuns > 0 ? radiusSuns : 1;
   let cls = luminosityClass(spect);
   if (!cls) cls = R < 0.05 ? 'D' : R > 150 ? 'I' : R > 8 ? 'III' : 'V';
-  const M = massGuessSuns(R, cls);
+  const M = massSuns > 0 ? massSuns : massGuessSuns(R, cls); // a planet host's mass is in its table
   const conv01 = 1 - smooth(6500, 7500, T);                 // 1 with a convective envelope, 0 without
   let kind;
   if (cls === 'D') kind = 'white-dwarf';
