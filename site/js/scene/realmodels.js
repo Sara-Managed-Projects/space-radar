@@ -1350,6 +1350,12 @@ export const REAL_MODELS = {
     '-202': { file: 'maven.glb', colour: 'probe', name: 'MAVEN' },
     '-226': { file: 'rosetta.glb', colour: 'probe', name: 'Rosetta' },
     '-93': { file: 'near.glb', colour: 'probe', name: 'NEAR Shoemaker' },
+    // 2026-12-10 (internal #888): five more ended missions, each drawn inside the years of its own path (site/data/eph) with NASA's mesh.
+    '-236': { file: 'messenger.glb', colour: 'probe', name: 'MESSENGER' },
+    '-55': { file: 'ulysses.glb', colour: 'probe', name: 'Ulysses' },
+    '-30': { file: 'deep-space-1.glb', colour: 'probe', name: 'Deep Space 1' },
+    '-12': { file: 'ladee.glb', colour: 'probe', name: 'LADEE' },
+    '-40': { file: 'clementine.glb', colour: 'probe', name: 'Clementine' },
     '-29': { file: 'stardust.glb', colour: 'probe', name: 'Stardust' },
     '-140': { file: 'deep-impact.glb', colour: 'probe', name: 'Deep Impact' },
     // Mars 2020 in cruise: NASA's file is the rover, and what flew between the planets was a

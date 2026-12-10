@@ -698,6 +698,11 @@ than counted by hand.
 | `rosetta.glb` | Rosetta | Horizons -226 (Rosetta, 2004 to 2016) | 125 KB |
 | `new-horizons.glb` | New Horizons: NASA's printable body and RTG parts (science.nasa.gov/3d-resources/new-horizons, read 2026-10-20; the page names no author), assembled by us; the dish, its tripod and feed rebuilt from NASA's own 1/12 drawings on the same page (readme.pdf), colours ours from NASA's photographs ([3b-15](#3b-15-release-130-crewed-craft-and-nasa-flagships--tiangong-shenzhou-orbital-module-themis-new-horizons-2026-10-20)) | Horizons -98 (New Horizons) | 151 KB |  <!-- 0077 W1-a -->
 | `near.glb` | NEAR Shoemaker | Horizons -93 (NEAR Shoemaker, 1996 to 2001) | 88 KB |
+| `messenger.glb` | MErcury Surface, Space ENvironment, GEochemistry, and Ranging (MESSENGER) | Horizons -236 (MESSENGER, 2004 to 2015) | 101 KB |
+| `ulysses.glb` | Ulysses | Horizons -55 (Ulysses, 1990 to 2009) | 55 KB |
+| `deep-space-1.glb` | Deep Space 1 | Horizons -30 (Deep Space 1, 1998 to 2001) | 124 KB |
+| `ladee.glb` | Lunar Atmosphere and Dust Environment Explorer (LADEE) | Horizons -12 (LADEE, 2013 to 2014) | 121 KB |
+| `clementine.glb` | Clementine | Horizons -40 (Clementine, 1994) | 85 KB |
 | `stardust.glb` | Stardust (NASA/Brian E. Kumanchik; NASA/Christian A. Lopez) | Horizons -29 (Stardust, 1999 to 2011) | 111 KB |
 | `deep-impact.glb` | Deep Impact (EPOXI) (NASA/Brian E. Kumanchik; NASA/Christian A. Lopez) | Horizons -140 (Deep Impact, 2005 to 2013) | 73 KB |
 | `galileo.glb` | Galileo | Horizons -77 (Galileo, 1989 to 2003) | 76 KB |
