@@ -462,6 +462,17 @@ export function createSystems(scene, ctx = {}) {
     group.add(mercury);
 
     const built = { system, hostKm, basis, basisScene, starMesh, companionMesh, planets, rings, mercury, extra: null };
+    // The star's surface by its kind (scene/starsphere.js, the stars-next package): fetched on the first system entered, never at
+    // boot; until then, and for a star with no temperature, the plain ball. Under the frame latch it draws its tier-0 path.
+    if (Number.isFinite(system.star.teffK) && !(ctx.latch && ctx.latch.latched)) {
+      import('./starsphere.js').then((m) => {
+        if (built.starLook || !built.starMesh.parent) return;
+        const sl = m.createStarSphereMaterial(THREE, { ...system.star, spect: system.hostSky && system.hostSky.spect, id: system.hostId }, { rgb, tier: () => (ctx.latch && ctx.latch.latched ? 0 : ctx.quality ? ctx.quality.tier : 1) });
+        built.starMesh.material.dispose();
+        built.starMesh.material = sl.material;
+        built.starLook = sl;
+      }).catch((e) => console.warn('the star\'s surface did not load', e));
+    }
     // The habitable-zone band and our own planets' orbits for scale (scene/systemextras.js): only
     // for a generated row, which is the only kind that carries a computed zone.
     if (extras && system.zone !== undefined) built.extra = extras.decorate(built, group, { unit, textSprite, cssColour, ringGeometry });
@@ -642,6 +653,7 @@ export function createSystems(scene, ctx = {}) {
     }
     star.scale.setScalar(floorRadiusUnits(star.userData.trueRadiusUnits, camStar));
     if (star.userData.halo) star.userData.halo.scale.setScalar(glowScale(star.scale.x, camStar));
+    if (current.starLook) current.starLook.update(star, cam, ctx.renderer);
     for (const ring of current.rings) ring.position.copy(_p);
     current.mercury.position.copy(_p);
     const label = current.mercury.getObjectByName('systems:mercury-label');
