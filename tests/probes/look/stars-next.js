@@ -72,6 +72,7 @@ await guard('sky-orion', async () => {
 });
 
 // --- mid and close: one star at a time
+for (const id of ['exoplanets', 'systems', 'exotics']) { try { sr.setLayerOn(id, true); } catch { /* not on this build */ } } // back on: a planet host is drawn by the systems layer
 const unitsOf = () => { const s = sr.starDisc ? sr.starDisc.state() : null; return s && s.radiusKm ? s.radiusKm / sr.stage.unitKm : 0; };
 const arrive = async (rec) => {
   sr.select(rec, { fly: true, undo: false });
