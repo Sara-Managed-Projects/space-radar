@@ -64,6 +64,10 @@ const sun = at(0, 0, 0);
 await guard('sky-orion', async () => {
   const orion = at(83.0, 0.5, 20);
   rig.flyTo({ targetScene: orion, offset: unit({ x: sun.x - orion.x, y: sun.y - orion.y, z: sun.z - orion.z }), distance: 20 * LY_KM / sr.stage.unitKm, ms: 0 });
+  await sleep(6000);
+  // which point layers draw this sky, and with what (the diagnosis of a change that does not show)
+  out.pointsSeen = [];
+  sr.scene.traverse((o) => { if (o.isPoints && o.visible) { const u = o.material && o.material.uniforms || {}; const pick = (k) => (u[k] ? +Number(u[k].value).toFixed(3) : undefined); out.pointsSeen.push({ name: o.name || (o.parent && o.parent.name) || '?', n: o.geometry && o.geometry.drawRange ? Math.min(o.geometry.drawRange.count, (o.geometry.attributes.position || {}).count || 0) : null, opacity: o.material && o.material.opacity, uGain: pick('uGain'), uGlow: pick('uGlow'), uShell: pick('uShell'), uMagLimit: pick('uMagLimit') }); } });
   await snap('sky-orion', 'the stellar rung from the Sun, looking at Orion: Betelgeuse top left, Rigel bottom right (scene/stars3d.js)', 8000);
 });
 
