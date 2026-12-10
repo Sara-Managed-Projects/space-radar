@@ -45,6 +45,28 @@ const findStar = (id, name) => {
 // --- far: the sky behind the Earth, as the first screen draws it
 await guard('sky-earth', async () => { await snap('sky-earth', 'the first screen: the Earth and the sky behind it (scene/starfield.js)', 4000); });
 
+// --- far: the sky from the ground at night (sky/groundsky.js): Orion from Flagstaff, the brightest stars large
+await guard('sky-ground', async () => {
+  const A = await import('/vendor/astronomy.js');
+  const DEG = Math.PI / 180;
+  const p = { name: 'Flagstaff', latDeg: 35.2, lonDeg: -111.65, latRad: 35.2 * DEG, lonRad: -111.65 * DEG, altKm: 2.1, source: 'manual' };
+  sr.setObserver(p);
+  if (!sr.skyView.active) sr.skyView.enter(p);
+  await until(() => sr.skyView.ownsSky, 20000, 200);
+  const o = new A.Observer(p.latDeg, p.lonDeg, 0);
+  const dark = A.SearchAltitude('Sun', o, -1, new Date(Date.UTC(2026, 11, 10, 12)), 2, -25).date.getTime();
+  const t = dark + 3.5 * 3600e3;
+  sr.clock.goTo(t);
+  const eq = { ra: 5.6, dec: 1.0 }; // the middle of Orion, hours and degrees
+  const h = A.Horizon(new Date(t), o, eq.ra, eq.dec, 'normal');
+  sr.skyView.lookAtDeg(h.azimuth, Math.max(12, h.altitude));
+  await sleep(4000);
+  out.ground = { orionAlt: +h.altitude.toFixed(1), orionAz: +h.azimuth.toFixed(1) };
+  await snap('sky-ground', 'the sky from Flagstaff at night, Orion (sky/groundsky.js)', 4000);
+  sr.skyView.exit && sr.skyView.exit();
+  await sleep(3000);
+});
+
 // --- far: the stellar rung from the Sun towards Orion
 sr.setStage('stellar');
 await until(() => !!(sr.stars3d && sr.stars3d.records && sr.stars3d.records().length > 1000), 120000, 500);
