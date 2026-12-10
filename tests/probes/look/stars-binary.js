@@ -43,6 +43,26 @@ for (const [host, wd, label] of [['hip-32349', 'sirius-b', 'Sirius'], ['hip-3727
     }
     // and the pair a little right of the middle, so the sidebar hides neither
     out[wd].onScreen = { a: screenX(a), b: screenX(b) };
+    // what is drawn where: every candidate light, projected (normalised device coordinates)
+    {
+      const P = (p) => { const v = sr.camera.position.clone().set(p.x, p.y, p.z).project(sr.camera); return [+v.x.toFixed(3), +v.y.toFixed(3)]; };
+      const seen = {};
+      seen.recordA = P(scenePos(A)); seen.recordB = P(scenePos(B));
+      if (sr.starDisc && sr.starDisc.mesh) seen.disc = P(sr.starDisc.mesh.position);
+      sr.scene.traverse((o) => {
+        if (!o.isPoints || !o.visible || !o.geometry || !o.geometry.attributes.position) return;
+        const pa = o.geometry.attributes.position, mag = o.geometry.attributes.aAbsMag;
+        const n = Math.min(pa.count, o.geometry.drawRange && Number.isFinite(o.geometry.drawRange.count) ? o.geometry.drawRange.count : pa.count);
+        for (let i = 0; i < n; i += 1) {
+          const q = { x: pa.array[i * 3], y: pa.array[i * 3 + 1], z: pa.array[i * 3 + 2] };
+          const v = sr.camera.position.clone().set(q.x, q.y, q.z);
+          if (v.distanceTo(sr.camera.position) > sepU * 40) continue;
+          const s2 = P(q);
+          (seen[o.name || '?'] = seen[o.name || '?'] || []).push({ i, ndc: s2, absMag: mag ? +mag.array[i].toFixed(2) : null });
+        }
+      });
+      out[wd].lights = seen;
+    }
     await snap(`${wd}-pair`, `${label} A and B together, ${sepAu.toFixed(1)} au apart on the paper's orbit today, seen from the side`, 6000);
     sr.select(B, { fly: true, undo: false });
     await until(() => sr.starDisc && sr.starDisc.state().id === B.id, 30000, 500);
