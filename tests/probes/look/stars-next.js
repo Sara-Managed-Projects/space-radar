@@ -69,6 +69,12 @@ await guard('sky-orion', async () => {
   out.pointsSeen = [];
   sr.scene.traverse((o) => { if (o.isPoints && o.visible) { const u = o.material && o.material.uniforms || {}; const pick = (k) => (u[k] ? +Number(u[k].value).toFixed(3) : undefined); out.pointsSeen.push({ name: o.name || (o.parent && o.parent.name) || '?', n: o.geometry && o.geometry.drawRange ? Math.min(o.geometry.drawRange.count, (o.geometry.attributes.position || {}).count || 0) : null, opacity: o.material && o.material.opacity, uGain: pick('uGain'), uGlow: pick('uGlow'), uShell: pick('uShell'), uMagLimit: pick('uMagLimit') }); } });
   await snap('sky-orion', 'the stellar rung from the Sun, looking at Orion: Betelgeuse top left, Rigel bottom right (scene/stars3d.js)', 8000);
+  // which layer draws these stars: the same picture with the naked-eye sky (scene/starfield.js, 5 044 stars) hidden
+  const sky = []; sr.scene.traverse((o) => { if (o.isPoints && o.visible && o.name === 'stars') sky.push(o); });
+  sky.forEach((o) => { o.visible = false; });
+  await snap('sky-orion-no5044', 'the same, scene/starfield.js hidden for the picture', 3000);
+  sky.forEach((o) => { o.visible = true; });
+  out.stars3dState = sr.stars3d && sr.stars3d.state ? sr.stars3d.state() : null;
 });
 
 // --- mid and close: one star at a time
