@@ -28,7 +28,13 @@ for (const [host, wd, label] of [['hip-32349', 'sirius-b', 'Sirius'], ['hip-3727
     // look across the pair, from the side, so both are in the frame
     const d = { x: b.x - a.x, y: b.y - a.y, z: b.z - a.z };
     const side = unit(cross(d, { x: 0, y: 1, z: 0 }));
+    // and from the side where B lands right of A on the screen, clear of the sidebar on the left
+    const screenX = (p) => { const v = sr.camera.position.clone().set(p.x, p.y, p.z).project(sr.camera); return { x: v.x, y: v.y }; };
     rig.flyTo({ targetScene: mid, offset: side, distance: sepU * 2.2, ms: 0 });
+    await sleep(1500);
+    if (screenX(b).x < screenX(a).x) { rig.flyTo({ targetScene: mid, offset: { x: -side.x, y: -side.y, z: -side.z }, distance: sepU * 2.2, ms: 0 }); await sleep(1500); }
+    // and the pair a little right of the middle, so the sidebar hides neither
+    out[wd].onScreen = { a: screenX(a), b: screenX(b) };
     await snap(`${wd}-pair`, `${label} A and B together, ${sepAu.toFixed(1)} au apart on the paper's orbit today, seen from the side`, 6000);
     sr.select(B, { fly: true, undo: false });
     await until(() => sr.starDisc && sr.starDisc.state().id === B.id, 30000, 500);
