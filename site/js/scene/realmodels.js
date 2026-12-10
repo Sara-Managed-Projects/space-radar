@@ -1586,7 +1586,7 @@ export const REAL_MODELS = {
     strix: { build: 'radar', file: 'strix.glb', colour: 'satellite', name: 'a StriX radar satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' },
     paz: { build: 'radar', colour: 'satellite', name: 'a radar-imaging satellite', klass: ['satellite'], generic: true },
     novasar: { build: 'radar', colour: 'satellite', name: 'a radar-imaging satellite', klass: ['satellite'], generic: true },
-    'gaofen-3': { build: 'radar', colour: 'satellite', name: 'a radar-imaging satellite', klass: ['satellite'], generic: true },
+    'gaofen-3': { build: 'radar', file: 'gaofen-3.glb', colour: 'satellite', name: 'a Gaofen-3 radar satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' }, // 2026-12-10: Gaofen-3, -3 02 and -3 03 (one design, `generic` for the two later ones); from CAST's illustration on eoPortal
     // THE OTHER 130 NAVIGATION SATELLITES, by name -- 54 BeiDou, 35 Galileo, 32 GPS, 7 IRNSS,
     // 5 QZSS -- all drawn until now as a communications satellite, whose whole silhouette is the
     // parabolic dish these spacecraft are defined by NOT having.
