@@ -835,8 +835,11 @@ export const REAL_MODELS = {
     // so no one angle is how it flies.
     // ROLL (internal #78): eoPortal's ALOS-2 page (read 2026-11-14) says "ALOS-2 has a body pointing function of +-30 degrees in the roll axis" and "it is pointing 30 degrees
     // sideways when observing". Drawn rolled 30 degrees to the right of the track (`roll`, scene/models.js rollAboutHeading); it flies either side, and the page names no nominal one.
+    // 2026-12-10: ALOS-4 (DAICHI-4) has its own file: alos-4.glb, built in Blender (tools/blender/alos4.py) from JAXA's render as shown on eoPortal and the numbers there
+    // (2 990 kg, 10 x 20 x 6.4 m): a gold bus, PALSAR-3 (five gold panels, 10 m) UNDER it with the face to the Earth, two solar paddles of three panels, 20 m tip to tip.
+    // Same axes as ALOS-2 below. The `radar` build stays as what is drawn while the file is on its way.
+    60182: { build: 'radar', file: 'alos-4.glb', colour: 'satellite', name: 'ALOS-4 (DAICHI-4)', catalogue: 'ALOS-4 (DAICHI-4)', made: 'dimensions', axes: 'app' },
     39766: { build: 'radar', file: 'alos-2.glb', colour: 'satellite', name: 'ALOS-2', catalogue: 'ALOS-2', made: 'dimensions', axes: 'app', roll: 30 },
-    60182: { build: 'radar', colour: 'satellite', name: 'a radar-imaging satellite', catalogue: 'ALOS-4 (DAICHI-4)', generic: true },
     // SAOCOM 1A AND 1B HAVE A FILE OF THEIR OWN since batch six (2026-10-13; public #978): saocom.glb,
     // built in code from CONAE's numbers as eoPortal gives them (a 10 m by 3.5 m antenna of seven
     // panels, a 15 m2 solar wing, a body 4.4 m long) and laid out as CONAE's own render has it
