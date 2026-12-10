@@ -62,6 +62,10 @@ def render(doc: dict) -> list:
             row["massMsun"] = m
         if r.get("period_s") is not None:
             row["periodS"] = r["period_s"]
+        # a pulsar's measured spin axis (scene/pulsars.js draws its beams round it)
+        sa = r.get("spin_axis")
+        if isinstance(sa, dict) and sa.get("pa_deg") is not None and sa.get("incl_deg") is not None:
+            row["spinAxis"] = {"paDeg": sa["pa_deg"], "inclDeg": sa["incl_deg"]}
         out.append(row)
     return [("Black holes and other extremes, one fact sheet each, with the source it was read from.", "EXOTICS", out)]
 
