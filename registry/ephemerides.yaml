@@ -412,7 +412,7 @@ craft:
     to: "2014-04-18T04:30:00Z"
     ended: "2014-04-18"
     tol_km: 1000
-        windows:
+    windows:
       - {centre: earth, from: "2013-09-07T04:00:00Z", to: "2013-10-05T00:00:00Z"}
       - {centre: moon, from: "2013-10-06T00:00:00Z", to: "2014-04-18T04:30:00Z", tol_km: 100}
 
