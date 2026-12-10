@@ -460,6 +460,7 @@ export const VISUAL_CLASSES = [
 "cubesat-3u-wings",
 "cubesat-6u",
 "cubesat-6u-wings",
+"starling",
 "cubesat-12u",
 "cubesat-12u-wings",
 "kineis",
