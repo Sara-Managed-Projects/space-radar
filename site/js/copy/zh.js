@@ -789,6 +789,8 @@ export const COPY = {
     "nobodyKnows": "没有人知道",
     "wouldNeed": "那需要 {wouldNeed}。",
     "endedLine": "它的任务已于 {date} 结束。下面列出的事件，可以把你带回那时。",
+    "lastOrbitLine": "任务于{date}结束。地图把它画在最后已知的轨道上，所以位置是大致的。",
+    "lastOrbitUnknownLine": "任务于{date}结束。地图画的是它最后一次被追踪的轨道，它在轨道上的位置未知。",
     "pathEndedLine": "JPL 保存的它的轨迹，到 {date} 为止。下面列出的事件，可以把你带回那时。",
     "pathBeginsLine": "JPL 保存的它的轨迹，从 {date} 开始。下面列出的事件，可以把你带回那时。",
     "elementsOutLine": "这个日期没有位置：它的轨道只在 {date} 前后约一个月内已知。",
@@ -3418,6 +3420,15 @@ export const COPY = {
       "leadPastWas": "{name} 曾是一个航天器，{was}",
       "leadPast": "{name} 曾是一个航天器，从 {year} 年飞行到 {date}",
       "leadPastNoYear": "{name} 曾是一个航天器，直到 {date}",
+      "endedWas": {
+        "deep-maven": "2014 年 9 月起绕火星运行，{lost}失去联系，NASA 于{date}宣布任务结束",
+        "deep-cassini": "2004 年起绕土星运行，直到{date}",
+        "deep-galileo": "1995 年起绕木星运行，直到{date}",
+        "deep-messenger": "2011 年 3 月起绕水星运行，直到{date}",
+        "deep-mars-2020": "载着毅力号火星车从佛罗里达飞往火星，2020 年出发，{date}抵达火星",
+        "deep-dawn": "先绕小行星灶神星、后绕矮行星谷神星运行，直到{date}失去联系",
+        "deep-clementine": "1994 年 2 月起绕月球运行，直到{date}离开月球轨道",
+      },
       "milestone": "预定在 {date} 迎来 {milestone}"
     },
     "telescope": {
@@ -3425,6 +3436,11 @@ export const COPY = {
       "leadPastWas": "{name} 曾是一台太空望远镜，{was}",
       "leadPast": "{name} 曾是一台太空望远镜，从 {year} 年工作到 {date}",
       "leadPastNoYear": "{name} 曾是一台太空望远镜，直到 {date}",
+      "endedWas": {
+        "deep-gaia": "测量约二十亿颗恒星的位置和运动，直到{date}被送入弃置轨道",
+        "deep-spitzer": "2003 年起用红外光观测，直到{date}退役",
+        "deep-kepler": "在其他恒星周围发现了 2 600 多颗行星，直到{date}燃料耗尽",
+      },
       "observing": "这一周对准了 {target}",
       "station": "停靠在 {station}",
       "altitude": "高 {alt} 公里",

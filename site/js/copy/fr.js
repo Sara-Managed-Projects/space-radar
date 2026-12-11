@@ -904,6 +904,8 @@ export const COPY = {
     "nobodyKnows": "Personne ne le sait",
     "wouldNeed": "Il faudrait {wouldNeed}.",
     "endedLine": "Sa mission s’est terminée le {date}. Ses événements, plus bas, y remontent.",
+    "lastOrbitLine": "La mission s’est terminée le {date}. La carte dessine la dernière orbite connue : la position est approximative.",
+    "lastOrbitUnknownLine": "La mission s’est terminée le {date}. La carte dessine la dernière orbite suivie ; la position sur cette orbite est inconnue.",
     "pathEndedLine": "La trajectoire de cet objet que JPL conserve s’arrête le {date}. Ses événements, plus bas, y remontent.",
     "pathBeginsLine": "La trajectoire de cet objet que JPL conserve commence le {date}. Ses événements, plus bas, y remontent.",
     "elementsOutLine": "Pas de position pour cette date : son orbite n’est connue qu’à un mois environ du {date}.",
@@ -3496,6 +3498,15 @@ export const COPY = {
       "leadPastWas": "{name} était un engin spatial qui {was}",
       "leadPast": "{name} était un engin spatial qui a volé de {year} jusqu’au {date}",
       "leadPastNoYear": "{name} était un engin spatial jusqu’au {date}",
+      "endedWas": {
+        "deep-maven": "a orbité autour de Mars de septembre 2014 à la perte du contact le {lost} ; la NASA a clos la mission le {date}",
+        "deep-cassini": "a tourné autour de Saturne de 2004 jusqu’au {date}",
+        "deep-galileo": "a tourné autour de Jupiter de 1995 jusqu’au {date}",
+        "deep-messenger": "a tourné autour de Mercure de mars 2011 jusqu’au {date}",
+        "deep-mars-2020": "a porté le rover Perseverance de la Floride à Mars, de 2020 jusqu’à son arrivée le {date}",
+        "deep-dawn": "a orbité autour de l’astéroïde Vesta puis de la planète naine Cérès jusqu’à son silence le {date}",
+        "deep-clementine": "a orbité autour de la Lune de février 1994 jusqu’à son départ de l’orbite lunaire le {date}",
+      },
       "milestone": "prochaine étape : {milestone}, prévue le {date}"
     },
     "telescope": {
@@ -3503,6 +3514,11 @@ export const COPY = {
       "leadPastWas": "{name} était un télescope spatial qui {was}",
       "leadPast": "{name} était un télescope spatial qui a travaillé de {year} jusqu’au {date}",
       "leadPastNoYear": "{name} était un télescope spatial jusqu’au {date}",
+      "endedWas": {
+        "deep-gaia": "a mesuré position et mouvement d’environ deux milliards d’étoiles jusqu’à sa mise sur une orbite de rebut le {date}",
+        "deep-spitzer": "a observé dans l’infrarouge de 2003 jusqu’à sa mise hors service le {date}",
+        "deep-kepler": "a trouvé plus de 2 600 planètes autour d’autres étoiles jusqu’à l’épuisement de son carburant le {date}",
+      },
       "observing": "pointé cette semaine vers {target}",
       "station": "placé à {station}",
       "altitude": "à {alt} km d’altitude",

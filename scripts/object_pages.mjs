@@ -113,11 +113,14 @@ const LIVE_ENDED = 'It is no longer in orbit, so the live map does not draw it.'
 // with nothing to say where it is on it (review of 11 Dec 2026: both pages still said "Where it is right now is on the live 3D map").
 const LIVE_GONE = 'Its mission is over, so the live map draws nothing for it today.';
 const LIVE_LAST_ORBIT = 'Its mission is over: the live map draws its last tracked orbit, and where it is on that orbit is not known.';
+// Gaia, Spitzer, Kepler: switched off or retired, still there, drawn on the orbit JPL gave and carried on by the Sun's pull alone: approximate, not live.
+const LIVE_LAST_KNOWN = 'Its mission is over: the live map draws it on its last known orbit, so its place is approximate.';
 const missionOver = (md) => { const d = Date.parse(`${(md && (md.endDate || md.endedOn)) || ''}T00:00:00Z`); return Number.isFinite(d) && Date.now() >= d; };
 function liveLineOf(r, klass) {
   const md = r.meta || {};
   if (missionOver(md) && md.endDate) return LIVE_GONE; // drawn only from its own path, inside its years
   if (missionOver(md) && md.construction === 'last-tracked-orbit') return LIVE_LAST_ORBIT;
+  if (missionOver(md) && md.construction === 'osculating') return LIVE_LAST_KNOWN;
   return liveLineFor(klass, r.id);
 }
 
