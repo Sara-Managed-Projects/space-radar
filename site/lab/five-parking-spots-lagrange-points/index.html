@@ -78,7 +78,7 @@ const TRK=LP.map((p,i)=>{const e=i<3?.01:.002;let s=[p[0]+e,p[1]+e,0,0];   // a 
   const o=[s.slice(0,2)];for(let n=0;n<NS;n++){const k1=acc(s),k2=acc(s.map((v,j)=>v+H/2*k1[j])),k3=acc(s.map((v,j)=>v+H/2*k2[j])),k4=acc(s.map((v,j)=>v+H*k3[j]));s=s.map((v,j)=>v+H/6*(k1[j]+2*k2[j]+2*k3[j]+k4[j]));o.push([Math.max(-3,Math.min(3,s[0])),Math.max(-3,Math.min(3,s[1]))])}return o});
 const EX=TRK.map((tr,i)=>tr.findIndex(q=>Math.hypot(q[0]-LP[i][0],q[1]-LP[i][1])>.1));   // step at which a dot first strays 0.1 from its point (-1: never)
 const CT=(()=>{const a=[],lv=[OM2(LP[0][0],0),OM2(LP[1][0],0),OM2(LP[2][0],0)];for(let X=-440;X<=520;X+=6)for(let Y=-420;Y<=420;Y+=6){const w=OM2(X/U,Y/U);lv.forEach((l,k)=>{if(Math.abs(w-l)<.006)a.push([X,Y,k])})}return a})();
-const SIM={dur:13.6,reveal:9.6,hook:'FIVE SPOTS WHERE|GRAVITY CANCELS',
+const SIM={dur:13.6,reveal:9.6,hook:'FIVE SPOTS WHERE|THE PULLS BALANCE',
  honest:'Earth shown 3,300 times too heavy so the points separate. Real L1/L2: 1.5 million km from Earth.',
  line(){return`In the frame that turns with the Sun and Earth there are five places where a third body can stay still. Real L2 is ${(149.6*Math.cbrt(RMU/3)).toFixed(2)} million km from Earth, where Webb orbits.`},
  draw(c,t){
