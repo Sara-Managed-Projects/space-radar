@@ -7,7 +7,6 @@ mkdirSync('out', { recursive: true });
 // peak window. Tokyo 23:00 JST (14:00 UT): the computed maximum itself.
 const V = [
   ['berlin', '#m=now&p=52.5,13.4&t=2026-12-14T01:00:00Z'],
-  ['tokyo', '#m=now&p=35.7,139.7&t=2026-12-14T14:00:00Z'],
 ];
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const notes = [];
@@ -35,7 +34,13 @@ for (const [name, hash] of V) {
     // Shift+H: the panels away, the labels and the time kept
     await page.mouse.move(800, 300);
     await page.keyboard.press('Shift+H');
-    await page.waitForTimeout(6000);
+    await page.waitForTimeout(4000);
+    // a clean frame for the journal: the time bar, the live line and the share and eye buttons hidden; the sky's own labels
+    // (#labels) and the field note kept
+    await page.addStyleTag({ content: '#sr-time, .sr-time, .sr-liveline, .sr-rail__btn--share, .sr-keyhint, .sr-toast, body > button, .sr-over-clean:not(#labels):not(#labels *) { visibility: hidden !important; }' });
+    await page.waitForTimeout(2000);
+    const left = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => { if (e.closest('#labels')) return false; const s = getComputedStyle(e); if (s.visibility !== 'visible' || s.display === 'none' || +s.opacity === 0) return false; if (!['fixed', 'absolute'].includes(s.position)) return false; const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.width < 1500 && (e.innerText || e.getAttribute('aria-label') || '').trim(); }).map((e) => `${e.tagName}.${[...e.classList].slice(0, 3).join('.')} "${(e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 30)}"`).slice(0, 25));
+    console.log('still visible:', JSON.stringify(left));
     const info = await page.evaluate(() => ({ hash: location.hash, card: '' }));
     for (let k = 0; k < 5; k++) { await page.screenshot({ path: `out/${name}-labels-${k}.png` }); await page.waitForTimeout(2500); }
     info.meteors = meteors;
