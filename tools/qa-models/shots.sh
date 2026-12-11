@@ -14,11 +14,6 @@ shoot() { # name url probe
     echo "$1 $dev exit $? $(head -c 600 $d/result.json)"
   done
 }
-python3 tools/serve.py . 8603 >/dev/null 2>&1 & S3=$!; sleep 1
 shoot after-alos4 http://127.0.0.1:8601/alos-4/ page
-shoot after-hubble http://127.0.0.1:8601/hubble/ page
-shoot before-host "http://127.0.0.1:8603/tools/qa-models/host.html?src=https%3A%2F%2Fwww.spaceradar.ai%2Fmodel%2F%3Fid%3Dmars-2020-cruise%26bg%3Dnone" host
-shoot after-host "http://127.0.0.1:8603/tools/qa-models/host.html?src=http%3A%2F%2F127.0.0.1%3A8602%2Fmodel%2F%3Fid%3Dmars-2020-cruise%26bg%3Dnone" host
-shoot after-viewer "http://127.0.0.1:8602/model/?id=hubble" viewer
-kill $S3
+shoot after-cygnus http://127.0.0.1:8601/cygnus/ page
 kill $S1 $S2
