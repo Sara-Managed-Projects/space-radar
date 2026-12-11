@@ -1,0 +1,2 @@
+# script  out dir  args (collection A1)
+small_bodies.py build/a1 9000
