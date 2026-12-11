@@ -1,0 +1,30 @@
+name: pha-refresh
+
+# A ONE-OFF REFRESH ON A RUNNER (never merged; lives on a render/** branch only): JPL's host chain is not trusted by the
+# laptop's Python, and the fetch is large. Re-runs scripts/gen_pha.py and scripts/build-neo-browser.py (public SBDB
+# Query API and Horizons, as their docstrings say), then their checks and tests/test_pha.mjs, and uploads the changed files.
+on:
+  push:
+    branches: ["render/accuracy-pha"]
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: python3 scripts/gen_pha.py
+      - run: python3 scripts/build-neo-browser.py 2026-12-11
+      - run: python3 scripts/gen_pha.py --check && python3 scripts/build-neo-browser.py --check
+      - name: Tests (they may name the old counts: the log says which)
+        continue-on-error: true
+        run: node tests/test_pha.mjs
+      - name: Keep
+        run: |
+          git status --short
+          mkdir -p out && (git diff --name-only; git ls-files --others --exclude-standard) | xargs -I{} cp --parents {} out/
+      - uses: actions/upload-artifact@v4
+        with: {name: pha-refresh, path: out}
