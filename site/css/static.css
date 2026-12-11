@@ -211,3 +211,6 @@ ol.steps li{margin:0 0 .8rem}
 [dir=rtl] code,[dir=rtl] kbd,[dir=rtl] .num{direction:ltr;unicode-bidi:isolate}
 /* Print (forge internal #550, the Lab's printable sheet): a page on paper is its content alone, dark on white. */
 @media print{:root{color-scheme:light}.skip,.top,.foot{display:none!important}html,body{background:none!important;color:CanvasText}a{color:CanvasText}}
+/* On a touch screen no words are under 14 px (the owner's rule, QA of 11 Dec 2026; measured at 360, 430 and sideways:
+   eyebrows 12.5, the sites row 12.8, the form's labels and table heads 11.8). The type keeps its face and caps. */
+@media(pointer:coarse){.badge,.filters__k,.orbits small,.sub__l legend,.sub__lb,th,.eyebrow,.sec,.foot__h,.facts-line,.meta,.orbits :is(a,button):not(.ui-orbit),.xnav a,.btn--map,.btn--sub,.sub__p,.foot__n,.doc dt,.i18n-note,caption,figcaption{font-size:.875rem}}
