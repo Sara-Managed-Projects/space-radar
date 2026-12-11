@@ -27,7 +27,7 @@ const g = [0.13, 0.2, 0.3, 0.4].map((d) => starLight(d, 0.25, 1)[1]);
 check(g.every((v, i) => i === 0 || v < g[i - 1]) && g[0] < 0.4 && g[0] > 0.1 && g[3] > 0, `past the core it is a soft fall-off: ${g.map((v) => v.toFixed(3)).join(' ')}`);
 check(Math.abs(starLight(0.2, 0.25, 0.5)[1] - 0.5 * starLight(0.2, 0.25, 1)[1]) < 1e-12, 'and scales with how bright the star is');
 // 4. The GLSL is the same arithmetic, and the three draws call it.
-check(/exp\( -6\.0 \* dc \* dc \) \* \( 1\.0 - smoothstep\( 0\.4, 0\.5, dc \) \)/.test(STAR_LIGHT_GLSL) && /glow \* \( 0\.55 \* e2 \* e2 \+ 0\.10 \* e2 \)/.test(STAR_LIGHT_GLSL), 'the GLSL carries the same numbers');
+check(/exp\( -6\.0 \* dc \* dc \) \* \( 1\.0 - smoothstep\( 0\.4, 0\.5, dc \) \)/.test(STAR_LIGHT_GLSL) && /0\.5 \* exp\( -x \* x \/ 0\.0576 \) \+ 0\.5 \* pow\( 1\.0 \+ x \* x \/ 0\.0081, -1\.3 \)/.test(STAR_LIGHT_GLSL) && /glow \* 2\.2 \* halo \* w \* w/.test(STAR_LIGHT_GLSL), 'the GLSL carries the same numbers');
 for (const f of ['scene/starfield.js', 'scene/stars3d.js', 'sky/groundsky.js']) {
   const src = readFileSync(join(JS, f), 'utf8');
   check(src.includes('${STAR_LIGHT_GLSL}') && /starLight\(/.test(src), `${f} draws its stars with it`);

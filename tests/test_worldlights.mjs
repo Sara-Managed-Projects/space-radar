@@ -156,7 +156,7 @@ for (const [id, r, d, published] of MOONS) {
 // --- 5. the stars' own sprite ---------------------------------------------------------------------
 {
   const stars = readFileSync(join(JS, 'scene/stars3d.js'), 'utf8');
-  for (const piece of ['( 6.5 - m ) / 8.0', '1.0 + 5.0 * pow( tt, 1.6 )', '( -1.5 - m ) / 6.0', '( 2.5 - m ) / 4.0', 'core *= 1.0 + 0.8 * glow', 'core * ( 1.0 + 4.0 * glow ) + 26.0 * glare', '( 0.35 + 0.65 * tt )', 'a = max( a, vGlare * 0.8 * e * e )', 'mix( vColour, vec3( 1.0 ), 0.4 * light.x * max( vGlow, vGlare ) )']) {
+  for (const piece of ['( 6.5 - m ) / 8.0', '1.0 + 5.0 * pow( tt, 1.6 )', '( -1.5 - m ) / 6.0', '( 2.5 - m ) / 4.0', 'core *= 1.0 + 0.8 * glow', 'core * ( 1.0 + 4.0 * glow ) + 26.0 * glare', '( 0.35 + 0.65 * tt )', 'a = max( a, vGlare * 0.8 * e * e )', 'mix( vColour, vec3( 1.0 ), 0.2 * light.x * max( vGlow, vGlare ) )']) {
     check(stars.includes(piece), `scene/stars3d.js no longer says "${piece}": starSprite() in scene/worldlights.js is its twin and must follow`);
   }
   // The same numbers, worked by hand from that shader for three magnitudes.
@@ -169,7 +169,7 @@ for (const [id, r, d, published] of MOONS) {
   check(L.starSprite(NaN).alpha === 0 && L.starSprite(Infinity).alpha === 0, 'no magnitude, no light');
   const src = readFileSync(join(JS, 'scene/worldlights.js'), 'utf8');
   check(src.includes('${STAR_LIGHT_GLSL}') && L.WORLDLIGHT_FRAG.includes(STAR_LIGHT_GLSL) && /starLight\( d, vCore, vGlow \)/.test(L.WORLDLIGHT_FRAG), 'the fragment shader draws with the stars\' own starLight()');
-  check(L.WORLDLIGHT_FRAG.includes('a = max( a, vGlare * 0.8 * e * e )') && L.WORLDLIGHT_FRAG.includes('mix( vColour, vec3( 1.0 ), 0.4 * light.x * max( vGlow, vGlare ) )'), 'and the same glare and the same white core');
+  check(L.WORLDLIGHT_FRAG.includes('a = max( a, vGlare * 0.8 * e * e )') && L.WORLDLIGHT_FRAG.includes('mix( vColour, vec3( 1.0 ), 0.2 * light.x * max( vGlow, vGlare ) )'), 'and the same glare and the same white core');
   check(!/spike/i.test(L.WORLDLIGHT_FRAG + L.WORLDLIGHT_VERT), 'no diffraction spikes');
   for (const word of ['EffectComposer', 'RenderPass', 'BloomPass', 'ShaderPass', 'LensflareElement', 'WebGLRenderTarget', 'OrthographicCamera']) check(!src.includes(word), `scene/worldlights.js names ${word}`);
   check((src.match(/new THREE\.Points\(/g) || []).length === 1 && /blending: THREE\.AdditiveBlending/.test(src), 'one Points, additive: one draw call');

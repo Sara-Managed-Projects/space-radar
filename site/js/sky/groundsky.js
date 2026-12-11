@@ -141,7 +141,9 @@ void main() {
   // however bright the star, and the brightness past that is a glow in the rest of the sprite.
   // Until 2026-10-08 the core grew with the sprite and Sirius was a flat white counter.
   float bright = clamp((size - 5.0) / 9.0, 0.0, 1.0);
-  float spritePx = max(1.5, size * (1.0 + 0.9 * bright + 2.2 * glare) * uPx);
+  // (the bright ones' sprite grows 1.6 times their size, 0.9 until the stars-next package: the glow is a point-spread function
+  // now, scene/stretch.js, and needs the room to show its wing)
+  float spritePx = max(1.5, size * (1.0 + 1.6 * bright + 2.2 * glare) * uPx);
   float corePx = min(size, 7.0 + 5.0 * glare) * uPx;
   vCore = clamp(corePx / spritePx, 0.05, 1.0);
   vGlow = max(glare, bright);
