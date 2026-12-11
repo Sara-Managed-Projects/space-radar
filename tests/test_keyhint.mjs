@@ -203,6 +203,22 @@ const wts = read('site/js/ui/whattoshow.js');
 check(/ctx\.keyhint\.show\(\)/.test(wts) && /sr-show__keys/.test(wts) && /el\('button', 'ui-row'/.test(wts), 'What to show has a Keys row that reopens the hint');
 check(COPY.controls.keysRow && COPY.controls.keysRowTouch, 'and its words are in copy/en.js');
 
+// CLEAR OF THE HELIOSPHERE CHIP (QA of 11 Dec 2026: at 360 px on the Planets tab the Gestures card lay over the whole chip).
+// Where there is room above the chip the card rises; where rising would put it on the top bar, the badge or the note, the chip
+// steps aside (hidden and inert) until the card goes.
+{
+  const card = { height: 176 }; const chip = { top: 244 };
+  check(hint.chipStepsAside(card, chip, 216) === true, 'no room above the chip (360 px, note to 216): the chip steps aside');
+  check(hint.chipStepsAside(card, { top: 520 }, 216) === false, 'room above the chip: the card rises over it');
+  check(hint.chipStepsAside(card, { top: 216 + 8 + 176 + 12 }, 216) === false && hint.chipStepsAside(card, { top: 216 + 8 + 176 + 11 }, 216) === true, 'the edge: 12 px over the chip and 8 px under the note');
+  const src = read('site/js/ui/keyhint.js');
+  check(/\['\.sr-time', '\.sr-toast', '\.sr-helio-chip'\]/.test(src), 'place() avoids the time pill, the toast and the Heliosphere chip');
+  check(/chipWatch\.disconnect\(\); chipWatch = null; \}\n    putBack\(\);/.test(src), 'the chip comes back when the card goes');
+  check(/watchChip\(\);/.test(src) && /attributeFilter: \['hidden'\]/.test(src) && !/setInterval/.test(src), 'the card is placed again when the chip comes or goes, never on a timer (a timer moved it onto the scene note in the gate)');
+  check(/!c\.hasAttribute\('data-sr-under-toast'\)/.test(src), 'a chip a toast still holds stays inert');
+  check(/\[data-sr-under-keyhint\] \{ visibility: hidden; \}/.test(read('site/css/keyhint.css')), 'keyhint.css hides the chip it stands over');
+}
+
 if (problems.length) {
   console.error('keyhint FAILED:\n  ' + problems.join('\n  '));
   process.exit(1);
