@@ -64,12 +64,12 @@ events:
     kind: mission
     name: "BepiColombo reaches Mercury orbit"
     short: "BepiColombo reaches Mercury orbit, 21 November 2026"
-    summary: "ESA's BepiColombo is due to enter orbit round Mercury on 21 November 2026, after six flybys: what happens, and where Mercury is that day."
+    summary: "ESA's BepiColombo entered orbit round Mercury on 21 November 2026 after six flybys, on a shortened burn: what happened, and where Mercury was that day."
     mission: BepiColombo
     happens: 2026-11-21
     link: {t: "2026-11-21T12:00:00Z", at: mercury}
     sources:
-      - {words: "ESA, Latest updates: BepiColombo's arrival at Mercury (orbit insertion 21 November 2026; the two orbiters separate on 9 and 10 December)", url: "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury", read: 2026-10-09}
+      - {words: "ESA, Latest updates: BepiColombo's arrival at Mercury (orbit insertion 21 November 2026; the two orbiters separate on 9 and 10 December)", url: "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury", read: 2026-12-11}
       - {words: "JPL Horizons, the header of object -121 (orbit insertion in November 2026)", url: "https://ssd.jpl.nasa.gov/horizons/", read: 2026-09-21}
 
   - id: geminids-2026

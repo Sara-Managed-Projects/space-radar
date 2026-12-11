@@ -333,7 +333,7 @@ check(/^groups: \[/m.test(yaml), 'layers.yaml lists its groups');
   for (const code of ['es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar']) {
     const { COPY: L } = await import(pathToFileURL(join(JS, `copy/${code}.js`)).href);
     check(L.controls && L.controls.layerName && L.controls.layerName.pha, `${code}: the Hazardous asteroids name is translated`);
-    check(L.layerSentence && /2[\s.\u202f]?552/.test(L.layerSentence.pha || ''), `${code}: the sentence is translated and keeps the 2552 count`);
+    check(L.layerSentence && /2[\s.\u202f]?557/.test(L.layerSentence.pha || ''), `${code}: the sentence is translated and keeps the 2557 count`);
   }
 }
 
