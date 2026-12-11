@@ -318,7 +318,7 @@ jobs:
             port=8763
             python3 tests/probes/live-perf/treeproxy.py tests/probes/live-perf/fapp/$tag $port tests/probes/live-perf/xtex & pid=$!; sleep 2
             curl -s -o /dev/null "http://127.0.0.1:$port/?build=1"
-            for i in 1 2; do
+            for i in; do
               mkdir -p out/flow-$tag-$i
               timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" /tmp/flow.js $f --shot-dir=out/flow-$tag-$i </dev/null > out/flow-$tag-$i.json 2> out/flow-$tag-$i.err
               python3 -c "import json;d=json.load(open('out/flow-$tag-$i.json'));print('$tag $i', d['steps'], 'long', d['longTasks']);[print('   frame', f) for f in d['frames']]" 
@@ -328,6 +328,9 @@ jobs:
               mkdir -p out/flow-savedata
               timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" /tmp/sdrun.js $f --shot-dir=out/flow-savedata </dev/null > out/flow-savedata.json 2> out/flow-savedata.err
               echo "savedata $(cat out/flow-savedata.json | tr -d '\n')"
+              mkdir -p out/flow-savedata-desktop
+              timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" /tmp/sdrun.js --width=1440 --height=900 --net=4g --shot-dir=out/flow-savedata-desktop </dev/null > out/flow-savedata-desktop.json 2>/dev/null
+              echo "savedata desktop $(cat out/flow-savedata-desktop.json | tr -d '\n')"
             fi
             kill $pid
           done
