@@ -2,6 +2,7 @@
 // 360 x 740 and 430 x 932 with mobile=true. A card (the Moon), then Find, then the home: each photographed, and for each
 // the measurements a picture alone cannot prove: anything in the side column that overlaps another thing with words,
 // any control under 44 px, any words under 14 px, anything cut at the column's edge.
+look.probe = 'phone-pass';
 const settle = (ms = 1500) => sleep(ms);
 const visible = (sel) => { const e = document.querySelector(sel); return !!e && !e.hidden && e.getClientRects().length > 0; };
 const esc = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
