@@ -22,6 +22,34 @@ await until(() => sr.recordById('sat-27386'), 120000, 500);
 const envisat = sr.recordById('sat-27386');
 if (!envisat) return finish({ ...out, fail: 'no Envisat record (sat-27386) to put the stand-ins on' });
 
+// IN SUNLIGHT (as tests/probes/look/model.js): Envisat's orbit spends a third of each lap in the Earth's shadow, where every
+// piece is drawn black. Envisat itself is selected, and the clock stepped five minutes at a time until it is lit, then ten more,
+// so the three minutes of pictures that follow stay in daylight.
+{
+  const heroOf = (id) => { let got = null; sr.scene.traverse((o) => { if (!got && o.userData && o.userData.recordId === id && o.visible && o.parent) got = o; }); return got; };
+  const sunlit = () => {
+    const obj = heroOf(envisat.id), sun = sr.worlds.meshFor('sun'), earth = sr.worlds.meshFor('earth');
+    if (!obj || !sun || !earth) return null;
+    const p = obj.getWorldPosition(obj.position.clone()).sub(earth.position);
+    const s = unit({ x: sun.position.x - earth.position.x, y: sun.position.y - earth.position.y, z: sun.position.z - earth.position.z });
+    const along = p.x * s.x + p.y * s.y + p.z * s.z;
+    if (along > 0) return true;
+    return Math.hypot(p.x - along * s.x, p.y - along * s.y, p.z - along * s.z) > (sr.worlds.drawnRadiusUnits('earth') || 0) * 1.01;
+  };
+  sr.select(envisat, { fly: true, undo: false });
+  await sleep(8000);
+  const t0 = sr.clock.now();
+  out.light = { litAtFirst: sunlit(), movedMinutes: 0 };
+  let k = 0;
+  if (out.light.litAtFirst === false) {
+    for (k = 1; k <= 14 && !sunlit(); k++) { sr.clock.goTo(t0 + k * 5 * 60e3); await sleep(3000); }
+    sr.clock.goTo(t0 + (k + 2) * 5 * 60e3);
+    out.light.movedMinutes = (k + 2) * 5;
+    await sleep(4000);
+  }
+  out.light.lit = sunlit();
+}
+
 // The stand-ins: for each kind, the first catalogue number from 90000 whose route is that kind.
 const wanted = DP ? Object.keys(DP.DEBRIS_PIECES) : ['before-1', 'before-2', 'before-3', 'before-4'];
 const standIns = [];
