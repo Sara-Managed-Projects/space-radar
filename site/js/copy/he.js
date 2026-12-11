@@ -794,6 +794,8 @@ export const COPY = {
     "nobodyKnows": "אף אחד לא יודע",
     "wouldNeed": "זה ידרוש {wouldNeed}.",
     "endedLine": "המשימה שלו הסתיימה ב-{date}. האירועים שלו, למטה, חוזרים עד אליה.",
+    "lastOrbitLine": "המשימה הסתיימה ב-{date}. המפה מציירת את המסלול הידוע האחרון, ולכן המיקום עליו משוער.",
+    "lastOrbitUnknownLine": "המשימה הסתיימה ב-{date}. המפה מציירת את המסלול האחרון שנעקב; המיקום עליו לא ידוע.",
     "pathEndedLine": "המסלול ש-JPL מחזיק עבורו נגמר ב-{date}. האירועים שלו, למטה, חוזרים עד אליו.",
     "pathBeginsLine": "המסלול ש-JPL מחזיק עבורו מתחיל ב-{date}. האירועים שלו, למטה, חוזרים עד אליו.",
     "elementsOutLine": "אין מיקום לתאריך הזה: המסלול שלו ידוע רק בטווח של כחודש מ-{date}.",
@@ -3423,6 +3425,15 @@ export const COPY = {
       "leadPastWas": "{name} הייתה חללית ש{was}",
       "leadPast": "{name} הייתה חללית שטסה מ-{year} עד {date}",
       "leadPastNoYear": "{name} הייתה חללית עד {date}",
+      "endedWas": {
+        "deep-maven": "הקיפה את מאדים מספטמבר 2014 עד שהקשר איתה אבד ב-{lost}; נאס״א סיימה את המשימה ב-{date}",
+        "deep-cassini": "הקיפה את שבתאי מ-2004 עד {date}",
+        "deep-galileo": "הקיפה את צדק מ-1995 עד {date}",
+        "deep-messenger": "הקיפה את חמה ממרץ 2011 עד {date}",
+        "deep-mars-2020": "נשאה את הרובר פרסוורנס מפלורידה למאדים, מ-2020 עד שהגיעה למאדים ב-{date}",
+        "deep-dawn": "הקיפה את האסטרואיד וסטה ואחר כך את כוכב הלכת הננסי קרס עד שדממה ב-{date}",
+        "deep-clementine": "הקיפה את הירח מפברואר 1994 עד שעזבה את מסלולו ב-{date}",
+      },
       "milestone": "ו-{milestone} צפוי ב-{date}"
     },
     "telescope": {
@@ -3430,6 +3441,11 @@ export const COPY = {
       "leadPastWas": "{name} היה טלסקופ חלל ש{was}",
       "leadPast": "{name} היה טלסקופ חלל שעבד מ-{year} עד {date}",
       "leadPastNoYear": "{name} היה טלסקופ חלל עד {date}",
+      "endedWas": {
+        "deep-gaia": "מדד את המיקומים והתנועות של כשני מיליארד כוכבים עד שהועבר למסלול סילוק ב-{date}",
+        "deep-spitzer": "צפה באינפרא-אדום מ-2003 עד שהוצא משימוש ב-{date}",
+        "deep-kepler": "מצא יותר מ-2 600 כוכבי לכת סביב כוכבים אחרים עד שהדלק אזל ב-{date}",
+      },
       "observing": "מכוון השבוע אל {target}",
       "station": "חונה ב{station}",
       "altitude": "{alt} ק״מ למעלה",

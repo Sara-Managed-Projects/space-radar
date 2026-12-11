@@ -888,6 +888,8 @@ export const COPY = {
     "nobodyKnows": "Ninguém sabe",
     "wouldNeed": "Levaria {wouldNeed}.",
     "endedLine": "A missão terminou em {date}. Os eventos dela, abaixo, remontam até lá.",
+    "lastOrbitLine": "A missão terminou em {date}. O mapa desenha a última órbita conhecida, então a posição é aproximada.",
+    "lastOrbitUnknownLine": "A missão terminou em {date}. O mapa desenha a última órbita acompanhada; a posição nela não é conhecida.",
     "pathEndedLine": "A trajetória que o JPL guarda para ele termina em {date}. Os eventos dele, abaixo, remontam até lá.",
     "pathBeginsLine": "A trajetória que o JPL guarda para ele começa em {date}. Os eventos dele, abaixo, remontam até lá.",
     "elementsOutLine": "Sem posição para esta data: a órbita só é conhecida até cerca de um mês antes ou depois de {date}.",
@@ -3480,6 +3482,15 @@ export const COPY = {
       "leadPastWas": "{name} foi uma espaçonave que {was}",
       "leadPast": "{name} foi uma espaçonave que voou de {year} até {date}",
       "leadPastNoYear": "{name} foi uma espaçonave até {date}",
+      "endedWas": {
+        "deep-maven": "orbitou Marte de setembro de 2014 até perder o contato em {lost}; a NASA encerrou a missão em {date}",
+        "deep-cassini": "orbitou Saturno de 2004 até {date}",
+        "deep-galileo": "orbitou Júpiter de 1995 até {date}",
+        "deep-messenger": "orbitou Mercúrio de março de 2011 até {date}",
+        "deep-mars-2020": "levou o rover Perseverance da Flórida a Marte, de 2020 até chegar a Marte em {date}",
+        "deep-dawn": "orbitou o asteroide Vesta e depois o planeta anão Ceres até silenciar em {date}",
+        "deep-clementine": "orbitou a Lua de fevereiro de 1994 até deixar a órbita lunar em {date}",
+      },
       "milestone": "com {milestone} previsto para {date}"
     },
     "telescope": {
@@ -3487,6 +3498,11 @@ export const COPY = {
       "leadPastWas": "{name} foi um telescópio espacial que {was}",
       "leadPast": "{name} foi um telescópio espacial que funcionou de {year} até {date}",
       "leadPastNoYear": "{name} foi um telescópio espacial até {date}",
+      "endedWas": {
+        "deep-gaia": "mediu a posição e o movimento de uns dois bilhões de estrelas até ir para uma órbita de descarte em {date}",
+        "deep-spitzer": "observou no infravermelho de 2003 até ser desativado em {date}",
+        "deep-kepler": "encontrou mais de 2 600 planetas ao redor de outras estrelas até o combustível acabar em {date}",
+      },
       "observing": "apontado para {target} esta semana",
       "station": "estacionado em {station}",
       "altitude": "a {alt} km de altura",

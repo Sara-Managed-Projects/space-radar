@@ -685,7 +685,7 @@ check(compare('magnitude', 2.0) === 'as bright as an ordinary star' && compare('
     'deep-cassini': 'Cassini was a spacecraft that went round Saturn from 2004 until 15 September 2017.',
     'deep-galileo': 'Galileo was a spacecraft that went round Jupiter from 1995 until 21 September 2003.',
     'deep-messenger': 'MESSENGER was a spacecraft that went round Mercury from March 2011 until 30 April 2015.',
-    'deep-clementine': 'Clementine was a spacecraft that orbited the Moon from 19 February 1994 until it left lunar orbit on 3 May 1994.',
+    'deep-clementine': 'Clementine was a spacecraft that orbited the Moon from February 1994 until it left lunar orbit on 3 May 1994.',
     'deep-kepler': 'Kepler was a space telescope that found more than 2 600 planets round other stars until its fuel ran out on 30 October 2018.',
   };
   for (const [id, text] of Object.entries(want)) check(say(id, dec) === text, `${id} after its end: "${say(id, dec)}"`);
@@ -697,6 +697,57 @@ check(compare('magnitude', 2.0) === 'as bright as an ordinary star' && compare('
   check(/Kepler is a space telescope/.test(say('deep-kepler', Date.UTC(2015, 5, 1))), 'Kepler in 2015 was still working');
   // Craft still operating keep the present tense.
   for (const id of ['deep-voyager-1', 'deep-new-horizons', 'deep-juno', 'deep-jwst']) check(/ is a /.test(say(id, dec)), `${id} is still operating: "${say(id, dec)}"`);
+}
+
+// EVERY ENDED LEAD, IN EVERY LANGUAGE, FITS THE CARD'S 160 CHARACTERS (review of 11 Dec 2026). The sentence is built the way ui/cards.js builds it
+// (the language's own template, the craft's own words by id, its days written in the language's own date format) and none may run over; a long
+// one is shortened in the translation, not by raising the cap. Every ended row also has words of its own in every language, and the days survive.
+{
+  const { sampleDeepSpace } = await import(join(JS, 'data/sample.js'));
+  const { LANGUAGES } = await import(join(JS, 'copy/lang.js'));
+  const { COPY: EN, t } = await import(join(JS, 'copy/en.js'));
+  const { displayName, endedLead } = await import(join(JS, 'ui/cardfacts.js'));
+  const ended = sampleDeepSpace().filter((r) => r.meta && (r.meta.endDate || r.meta.endedOn));
+  const WORDED = ['deep-maven', 'deep-cassini', 'deep-galileo', 'deep-messenger', 'deep-mars-2020', 'deep-dawn', 'deep-clementine', 'deep-gaia', 'deep-spitzer', 'deep-kepler'];
+  const longest = [];
+  for (const code of ['en', 'es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar']) {
+    const C = code === 'en' ? EN : (await import(join(JS, `copy/${code}.js`))).COPY;
+    const fmt = new Intl.DateTimeFormat(LANGUAGES[code].locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+    const day = (iso) => fmt.format(new Date(`${iso}T00:00:00Z`));
+    for (const r of ended) {
+      const T = C.templates[r.klass];
+      const end = r.meta.endDate || r.meta.endedOn;
+      const words = T.endedWas && T.endedWas[r.id];
+      if (WORDED.includes(r.id)) check(typeof words === 'string' && words.includes('{date}'), `${code}: ${r.id} has its own words with the day in them`);
+      const lost = r.meta.lastContact ? day(r.meta.lastContact) : '';
+      const name = displayName(r);
+      const said = words
+        ? t(T.leadPastWas, { name, was: words.split('{date}').join(day(end)).split('{lost}').join(lost) })
+        : t(T.leadPast, { name, year: r.meta.launchDate.slice(0, 4), date: day(end) });
+      if (words) {
+        check(said.includes(day(end)), `${code}: ${r.id} says the day it ended (${day(end)}): "${said}"`);
+        if (r.meta.lastContact) check(said.includes(lost), `${code}: ${r.id} says the day contact was lost (${lost}): "${said}"`);
+        for (const n of EN.templates[r.klass].endedWas[r.id].match(/\d{4}|\d [\d]{3}/g) || []) check(words.includes(n), `${code}: ${r.id} drops the number ${n}`);
+        for (const n of words.match(/\d{4}|\d [\d]{3}/g) || []) check(EN.templates[r.klass].endedWas[r.id].includes(n.trim()), `${code}: ${r.id} has a number the English lacks: ${n}`);
+      }
+      check(said.length + 1 <= 160, `${code}: ${r.id} lead is ${said.length + 1} characters, over the 160 of the card: "${said}"`);
+      longest.push([said.length + 1, code, r.id]);
+    }
+  }
+  if (process.env.SHOW_ENDED_LENGTHS) for (const [n, code, id] of longest.filter((x) => ['de', 'fr', 'ru'].includes(x[1]) && ['deep-gaia', 'deep-mars-2020'].includes(x[2]))) console.log(code, id, n);
+  // Which ended craft the card calls "last known orbit": the ones still drawn, MAVEN with its place unknown; never one still working.
+  const { lastOrbitWords } = await import(join(JS, 'ui/cardfacts.js'));
+  const rowsById = Object.fromEntries(sampleDeepSpace().map((r) => [r.id, r]));
+  const mNow = { ok: true, tMs: Date.UTC(2026, 11, 11) };
+  check(lastOrbitWords(rowsById['deep-maven'], mNow)?.unknown === true, 'MAVEN: last tracked orbit, place not known');
+  for (const id of ['deep-gaia', 'deep-spitzer', 'deep-kepler']) check(lastOrbitWords(rowsById[id], mNow)?.unknown === false, `${id}: last known orbit, place approximate`);
+  for (const id of ['deep-voyager-1', 'deep-juno', 'deep-cassini']) check(lastOrbitWords(rowsById[id], mNow) === null, `${id}: no last-orbit line`);
+  check(lastOrbitWords(rowsById['deep-maven'], { ok: true, tMs: Date.UTC(2025, 5, 1) }) === null, 'MAVEN before its end: no last-orbit line');
+  // The card line under a drawn, ended craft says it is the last orbit, in every language.
+  for (const code of ['es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar']) {
+    const C = (await import(join(JS, `copy/${code}.js`))).COPY;
+    check(C.card.lastOrbitLine.includes('{date}') && C.card.lastOrbitUnknownLine.includes('{date}'), `${code}: the last-orbit lines carry the day`);
+  }
 }
 
 if (problems.length) {

@@ -899,6 +899,8 @@ export const COPY = {
     "nobodyKnows": "Das weiß niemand",
     "wouldNeed": "Es würde {wouldNeed} dauern.",
     "endedLine": "Seine Mission endete am {date}. Seine Ereignisse unten führen dorthin zurück.",
+    "lastOrbitLine": "Die Mission endete am {date}. Die Karte zeichnet die letzte bekannte Bahn; der Ort darauf ist ungefähr.",
+    "lastOrbitUnknownLine": "Die Mission endete am {date}. Die Karte zeichnet die zuletzt verfolgte Bahn; wo sich das Objekt darauf befindet, ist unbekannt.",
     "pathEndedLine": "Der Weg, den das JPL für dieses Objekt hat, endet am {date}. Seine Ereignisse unten führen dorthin zurück.",
     "pathBeginsLine": "Der Weg, den das JPL für dieses Objekt hat, beginnt am {date}. Seine Ereignisse unten führen dorthin zurück.",
     "elementsOutLine": "Keine Position für dieses Datum: Die Bahn ist nur etwa einen Monat um den {date} bekannt.",
@@ -3491,6 +3493,15 @@ export const COPY = {
       "leadPastWas": "{name} war ein Raumfahrzeug, das {was}",
       "leadPast": "{name} war ein Raumfahrzeug, das von {year} bis zum {date} flog",
       "leadPastNoYear": "{name} war ein Raumfahrzeug bis zum {date}",
+      "endedWas": {
+        "deep-maven": "ab September 2014 den Mars umkreiste, bis am {lost} der Kontakt abriss; die NASA beendete die Mission am {date}",
+        "deep-cassini": "von 2004 bis zum {date} um den Saturn flog",
+        "deep-galileo": "von 1995 bis zum {date} um den Jupiter flog",
+        "deep-messenger": "von März 2011 bis zum {date} um den Merkur flog",
+        "deep-mars-2020": "den Rover Perseverance von Florida zum Mars brachte, von 2020 bis zur Ankunft am {date}",
+        "deep-dawn": "den Asteroiden Vesta und dann den Zwergplaneten Ceres umkreiste, bis es am {date} verstummte",
+        "deep-clementine": "von Februar 1994 an den Mond umkreiste, bis es am {date} dessen Bahn verließ",
+      },
       "milestone": "als Nächstes: {milestone} am {date}"
     },
     "telescope": {
@@ -3498,6 +3509,11 @@ export const COPY = {
       "leadPastWas": "{name} war ein Weltraumteleskop, das {was}",
       "leadPast": "{name} war ein Weltraumteleskop, das von {year} bis zum {date} arbeitete",
       "leadPastNoYear": "{name} war ein Weltraumteleskop bis zum {date}",
+      "endedWas": {
+        "deep-gaia": "die Positionen und Bewegungen von etwa zwei Milliarden Sternen vermaß, bis es am {date} auf eine Entsorgungsbahn kam",
+        "deep-spitzer": "von 2003 bis zur Außerbetriebnahme am {date} im Infraroten beobachtete",
+        "deep-kepler": "mehr als 2 600 Planeten bei anderen Sternen fand, bis am {date} der Treibstoff ausging",
+      },
       "observing": "diese Woche auf {target} gerichtet",
       "station": "geparkt bei {station}",
       "altitude": "{alt} km hoch",

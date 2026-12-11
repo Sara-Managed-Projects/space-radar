@@ -773,6 +773,8 @@ export const COPY = {
     nobodyKnows: "Nadie lo sabe",
     wouldNeed: "Haría falta {wouldNeed}.",
     endedLine: "Su misión terminó el {date}. Sus hitos, más abajo, te llevan de vuelta a ella.",
+    lastOrbitLine: "La misión terminó el {date}. El mapa dibuja su última órbita conocida, así que el lugar es aproximado.",
+    lastOrbitUnknownLine: "La misión terminó el {date}. El mapa dibuja su última órbita seguida; dónde está en ella no se sabe.",
     pathEndedLine: "La trayectoria que guarda el JPL termina el {date}. Sus hitos, más abajo, te llevan de vuelta a ella.",
     pathBeginsLine: "La trayectoria que guarda el JPL empieza el {date}. Sus hitos, más abajo, te llevan de vuelta a ella.",
     elementsOutLine: "Sin posición para esta fecha: su órbita solo se conoce hasta cerca de un mes antes o después del {date}.",
@@ -3333,6 +3335,15 @@ export const COPY = {
       leadPastWas: "{name} fue una nave espacial que {was}",
       leadPast: "{name} fue una nave espacial que voló desde {year} hasta el {date}",
       leadPastNoYear: "{name} fue una nave espacial hasta el {date}",
+      endedWas: {
+        "deep-maven": "orbitó Marte desde 2014 hasta perder el contacto el {lost}; la NASA cerró la misión el {date}",
+        "deep-cassini": "orbitó Saturno desde 2004 hasta el {date}",
+        "deep-galileo": "orbitó Júpiter desde 1995 hasta el {date}",
+        "deep-messenger": "orbitó Mercurio desde marzo de 2011 hasta el {date}",
+        "deep-mars-2020": "llevó el rover Perseverance de Florida a Marte, de 2020 hasta que llegó a Marte el {date}",
+        "deep-dawn": "orbitó el asteroide Vesta y luego el planeta enano Ceres hasta que enmudeció el {date}",
+        "deep-clementine": "orbitó la Luna desde febrero de 1994 hasta que dejó su órbita el {date}",
+      },
       milestone: "con {milestone} previsto para el {date}"
     },
     telescope: {
@@ -3340,6 +3351,11 @@ export const COPY = {
       leadPastWas: "{name} fue un telescopio espacial que {was}",
       leadPast: "{name} fue un telescopio espacial que trabajó desde {year} hasta el {date}",
       leadPastNoYear: "{name} fue un telescopio espacial hasta el {date}",
+      endedWas: {
+        "deep-gaia": "midió posición y movimiento de unos dos mil millones de estrellas hasta pasar a órbita de retiro el {date}",
+        "deep-spitzer": "observó en infrarrojo desde 2003 hasta que fue dado de baja el {date}",
+        "deep-kepler": "encontró más de 2 600 planetas en torno a otras estrellas hasta que se agotó su combustible el {date}",
+      },
       observing: "apuntando a {target} esta semana",
       station: "aparcado en {station}",
       altitude: "a {alt} km de altura",

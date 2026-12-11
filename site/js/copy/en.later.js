@@ -1527,6 +1527,15 @@ Object.assign(COPY, {
       leadPastWas: '{name} was a spacecraft that {was}',
       leadPast: '{name} was a spacecraft that flew from {year} until {date}',
       leadPastNoYear: '{name} was a spacecraft until {date}',
+      endedWas: {
+        'deep-maven': 'circled Mars from September 2014 until contact was lost on {lost}; NASA ended the mission on {date}',
+        'deep-cassini': 'went round Saturn from 2004 until {date}',
+        'deep-galileo': 'went round Jupiter from 1995 until {date}',
+        'deep-messenger': 'went round Mercury from March 2011 until {date}',
+        'deep-mars-2020': 'carried the Perseverance rover from Florida to Mars, from 2020 until it reached Mars on {date}',
+        'deep-dawn': 'orbited the asteroid Vesta and then the dwarf planet Ceres until it fell silent on {date}',
+        'deep-clementine': 'orbited the Moon from February 1994 until it left lunar orbit on {date}',
+      },
       milestone: 'with {milestone} due on {date}',
     },
     telescope: {
@@ -1535,6 +1544,11 @@ Object.assign(COPY, {
       leadPastWas: '{name} was a space telescope that {was}',
       leadPast: '{name} was a space telescope that worked from {year} until {date}',
       leadPastNoYear: '{name} was a space telescope until {date}',
+      endedWas: {
+        'deep-gaia': 'measured the positions and motions of about two billion stars until it was moved onto a disposal orbit on {date}',
+        'deep-spitzer': 'worked in infrared light from 2003 until it was decommissioned on {date}',
+        'deep-kepler': 'found more than 2 600 planets round other stars until its fuel ran out on {date}',
+      },
       observing: 'pointed at {target} this week',
       station: 'parked at {station}',
       altitude: '{alt} km up',

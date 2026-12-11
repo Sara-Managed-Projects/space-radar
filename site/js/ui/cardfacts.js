@@ -19,7 +19,6 @@ import { COPY, t, fmt, timeText, fistsWords, inWords, ageInWords, UNITS, typeWor
 import { propagate, EPHEMERIS_OF } from '../propagate/index.js';
 import { MAX_AGE_MS } from '../propagate/sgp4.js';
 import { launchLabel } from './labels.js';
-import { LANG } from '../copy/lang.js';
 import { realModelFor, routeTitle } from '../scene/realmodels.js';
 import { sunlitState } from '../scene/shadow.js';
 import { periodMsOf } from '../scene/orbitline.js';
@@ -566,14 +565,31 @@ export function endedLead(record, m) {
   const tMs = m && Number.isFinite(m.tMs) ? m.tMs : Date.now();
   if (tMs < ms) return null;
   const date = timeText.utcLong(ms);
-  const was = pick(md, 'endedWas');
+  // The craft's own words for what it did, in the page's language (copy/en.later.js templates.<class>.endedWas, by id), with its days in them.
+  const words = COPY.templates[record && record.klass] && COPY.templates[record.klass].endedWas;
+  const was = words && words[record.id];
   const launched = Date.parse(`${pick(md, 'launchDate') || ''}T00:00:00Z`);
+  const lost = Date.parse(`${pick(md, 'lastContact') || ''}T00:00:00Z`);
+  // Words that name the day contact was lost cannot be said without it: the generic sentence is truer than a hole.
+  if (was && String(was).includes('{lost}') && !Number.isFinite(lost)) return { date, year: Number.isFinite(launched) ? String(new Date(launched).getUTCFullYear()) : null, was: null };
   return {
     date,
     year: Number.isFinite(launched) ? String(new Date(launched).getUTCFullYear()) : null,
-    // The row's own words are English: another language says the shorter sentence it has, never half of each.
-    was: was && LANG === 'en' ? String(was).split('{date}').join(date) : null,
+    was: was ? String(was).split('{date}').join(date).split('{lost}').join(Number.isFinite(lost) ? timeText.utcLong(lost) : '') : null,
   };
+}
+
+/**
+ * A craft whose mission is over but that the map still draws, from its last orbit (MAVEN, Gaia, Spitzer, Kepler): the day it ended, in words, and
+ * whether its place on that orbit is unknown (MAVEN) or only approximate; else null. For the card's line under its numbers, which must not read as
+ * a live position (review of 11 Dec 2026).
+ */
+export function lastOrbitWords(record, m) {
+  if (!m || !m.ok) return null;
+  const over = endedLead(record, m);
+  const md = meta(record);
+  if (!over || pick(md, 'construction') === 'own-path') return null;
+  return { date: over.date, unknown: pick(md, 'construction') === 'last-tracked-orbit' };
 }
 
 /**
