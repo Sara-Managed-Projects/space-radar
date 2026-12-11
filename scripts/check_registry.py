@@ -2888,8 +2888,11 @@ def check_stars_notable(exotics: list) -> list:
                         fail(where, "`rotator.inclination_deg` is the angle of the spin axis from the line of sight, 0 to 90")
                 if not str(rot.get("model") or "").strip() or not str(rot.get("note") or "").strip():
                     fail(where, "`rotator.model` and `rotator.note` (the paper's table, quoted) are both required")
-                if "arxiv.org/abs/" not in str(r.get("physical_source") or ""):
-                    fail(where, "a `rotator:` star's `physical_source:` must be the paper's arXiv page")
+                # The paper's arXiv page; or, for a paper that was never put on arXiv (Achernar's VLTI model of 2014, the stars-next
+                # package: an arXiv search for it finds the series' other papers and not this one), the journal's own full-text page.
+                ps = str(r.get("physical_source") or "")
+                if "arxiv.org/abs/" not in ps and not ("aanda.org/articles/" in ps and "not on arXiv" in str(rot.get("note") or "")):
+                    fail(where, "a `rotator:` star's `physical_source:` must be the paper's arXiv page (or its A&A page, when its note says it is not on arXiv)")
         if not STAR_SOURCE.match(str(r.get("source") or "")):
             fail(where, "`source:` must be the page and the day it was read: "
                         "\"https://... (read YYYY-MM-DD)\" -- a line with no source is a rumour")

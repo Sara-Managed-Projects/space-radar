@@ -78,6 +78,11 @@ Object.assign(COPY, {
     'procyon-b': 'A cool white dwarf circling Procyon every 41 years: 0.6 Suns in a ball a little larger than the Earth. Its depth along our line of sight is not measured.',
     '40-eri-b': 'A white dwarf and its red dwarf partner, circling each other every 230 years, 415 au from 40 Eridani A. Their depth along our line of sight is not measured.',
   },
+  // scene/stardisc.js: a Be star's disc (registry/be-discs.yaml), on its card.
+  beDisc: {
+    row: 'Disc',
+    value: 'Measured by interferometry: its size and tilt; its glow is drawn',
+  },
   rotators: {
     widthEq: 'Width across the equator',
     widthPole: 'Width pole to pole',

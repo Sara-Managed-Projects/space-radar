@@ -5609,6 +5609,10 @@ Object.assign(COPY, {
     "procyon-b": "Uma anã branca fria que orbita Prócion a cada 41 anos: 0,6 massa solar numa esfera um pouco maior que a Terra. Sua profundidade na nossa linha de visada não foi medida.",
     "40-eri-b": "Uma anã branca e sua companheira anã vermelha, que giram uma em torno da outra a cada 230 anos, a 415 ua de 40 Eridani A. Sua profundidade na nossa linha de visada não foi medida.",
   },
+  "beDisc": {
+    "row": "Disco",
+    "value": "Medido por interferometria: tamanho e inclinação; o brilho é desenhado",
+  },
   "rotators": {
     "widthEq": "Largura no equador",
     "widthPole": "Largura de polo a polo",
