@@ -5384,6 +5384,7 @@ Object.assign(COPY, {
     "procyon-b": "Una enana blanca fría que gira alrededor de Proción cada 41 años: 0,6 masas solares en una esfera algo mayor que la Tierra. Su profundidad en nuestra línea de visión no está medida.",
     "40-eri-b": "Una enana blanca y su compañera enana roja, que giran una alrededor de la otra cada 230 años, a 415 ua de 40 Eridani A. Su profundidad en nuestra línea de visión no está medida.",
     "algol-b": "Una subgigante fría que gira alrededor de Algol A cada 2,87 días, a 0,06 ua: cuando pasa por delante, Algol pierde una magnitud durante horas. El eclipse se dibuja tal como ocurre.",
+    "bet-lyr-gainer": "Una estrella caliente oculta en el gas que arranca a su compañera: un disco opaco de 60 soles de ancho. Su tamaño está medido; la estrella interior y la luz del disco son de un modelo.",
   },
   "beDisc": {
     "row": "Disco",

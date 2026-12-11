@@ -22,6 +22,14 @@
 #   anchor, partner_mass_suns   (a wide pair, 40 Eridani) the white dwarf's measured offset from the host at an epoch, arcseconds north
 #                and east (Gaia DR3 positions), and its partner's mass; its `orbit` is then the PARTNER's round it, and it moves by its
 #                share of that orbit since the epoch (scene/companions.js placeKm)
+#   pair_disc, host_radius_suns, host_teff_k   (a close pair, Algol and beta Lyrae) both stars drawn as discs together, the host at
+#                the pair's paper's radius and temperature; the nearer disc over the farther, so an eclipse is what is drawn
+#   orbit.quadratic   (beta Lyrae) a period that grows: the times of primary minimum T = t0_jd + p0_d E + q_d E^2, the same
+#                ephemeris as the light curve's (data/variables.json); E's fraction is the phase, and phase 0 has the companion in front
+#   in_disc      (beta Lyrae's gainer) the star is hidden inside its own opaque disc: no point of its own (its light is the host's
+#                catalogue row) and no magnitude on its card
+#   accretion_disc   its disc: outer_radius_suns and half_thickness_suns (measured from interferometry), inner_radius_suns,
+#                t_inner_k and t_slope (a model's temperature law, T = t_inner_k (r / inner_radius_suns)^t_slope), in the orbit's plane
 version: 1
 read_on: 2026-12-10
 
@@ -116,3 +124,35 @@ companions:
       periastron_yr: 2002.615058    # a primary minimum: JD 2452500.15 (Kreiner 2004, data/variables.json's Algol row)
       plx_mas: 34.7
     source: "Baron et al. 2012, ApJ 752, 20 (arXiv:1205.0754): the A-B orbit Table 6 (P 2.867328 d, a 2.15 mas, e 0, i 98.70 deg, Omega 43.43 deg; parallax 34.7 mas); Kolbas et al. 2015, MNRAS 451, 4150 (arXiv:1506.01254), Table 5: Teff A 12 550 +/- 120 K, B 4 900 +/- 300 K, radii A 2.87, B 3.43 Suns, masses A 3.39, B 0.770 Suns; the time of primary minimum: Kreiner 2004, Acta Astron. 54, 207 (read 2026-12-11)"
+  - id: bet-lyr-gainer
+    name: β Lyrae gainer
+    host_hip: 92420     # Sheliak, beta Lyrae A: the catalogue's row is the pair's light; the host drawn is the donor
+    spect: B0.5 V       # Mourard et al. 2018 section 6.2: "a B0.5 V star" (assumed, not measured: it is hidden)
+    radius_suns: 6.0
+    teff_k: 30000
+    mass_suns: 13.048
+    host_mass_suns: 2.91
+    host_radius_suns: 14.1
+    host_teff_k: 14334
+    pair_disc: true
+    in_disc: true
+    accretion_disc:
+      outer_radius_suns: 30.0
+      half_thickness_suns: 6.5
+      inner_radius_suns: 8.7
+      t_inner_k: 30345
+      t_slope: -0.73
+    orbit:
+      period_yr: 0.035356003        # P0 12.91378 days; the period grows by 19 s a year (the quadratic below)
+      a_arcsec: 0.00084818          # a sin i 58.19 Suns at i 93.66 deg = 58.31 Suns = 0.2712 au, at 319.7 pc
+      e: 0
+      i_deg: 93.66
+      node_deg: 254.12
+      omega_deg: 270
+      periastron_yr: 1881.459181    # t0 below: a primary minimum, the donor behind the gainer's disc
+      plx_mas: 3.12793              # 1 / 319.7 pc, the distance of the fit (Mourard et al. 2018)
+      quadratic:
+        t0_jd: 2408247.966
+        p0_d: 12.91378
+        q_d: 3.87196e-06
+    source: "Mourard et al. 2018, A&A 618, A112 (arXiv:1807.04789): the orbit from CHARA, NPOI and VEGA interferometry (best 'nebula' model, Table 9: i 93.66 deg, Omega 254.12 deg, d 319.7 pc; a sin i 58.19 Suns, e 0, gainer radius 6.0 Suns fixed, Table 7), the disc's size (section 7: outer radius 30.0 +/- 1.0, semi-thickness 6.5 +/- 1.0 Suns); Brož et al. 2021, A&A 645, A51 (arXiv:2010.05541): the gainer's temperature 30 000 K and mass 13.048 Suns (fixed inputs), the donor's polar temperature 14 334 K and radius about 14.1 Suns (fitted), the disc's temperature law (30 345 K at 8.7 Suns, slope -0.73); the ephemeris: Harmanec & Scholz 1993, A&A 279, 131, as data/variables.json's light curve (read 2026-12-11)"

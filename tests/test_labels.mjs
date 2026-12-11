@@ -170,7 +170,8 @@ check(labelName({ name: 'A'.repeat(60), meta: {} }).length <= 34, 'a long name i
   check(site.indexOf('.labels .label[data-plate]') > site.indexOf(".labels .label[data-kind='notable']"), 'the plate\'s rule comes after the notable names\' 0.8, which it undoes');
   const src = readFileSync(join(JS, 'ui/labels.js'), 'utf8');
   check(/d\.r >= PLATE_MIN_R && d\.id !== record\.id && boxOnDisc\(mid, d\)/.test(src) && PLATE_INSET === 0.2, 'a name gets its plate over any drawn disc but its own, the ground of the stage included, once the disc is behind its middle three fifths');
-  check(/placeLabel\(c, bw, bh, w, h, panels\)/.test(src) && /discs\.get\(record\.id\)/.test(src) && /toggleAttribute\('data-plate'/.test(src), 'update() places every name with placeLabel, from the drawn disc of a world, and marks the plate as an attribute');
+  check(/placeLabel\(c, bw, bh, w, h, blockedHere\)/.test(src) && /let blockedHere = panels;/.test(src) && /discs\.get\(record\.id\)/.test(src) && /toggleAttribute\('data-plate'/.test(src), 'update() places every name with placeLabel, from the drawn disc of a world, and marks the plate as an attribute');
+  check(/c\.record\.meta\.companionOf\)[\s\S]{0,200}for \(const d of discs\.values\(\)\) if \(d\.id !== c\.record\.id\) blockedHere\.push/.test(src), 'a companion drawn as a disc beside its star (Algol B, beta Lyrae) keeps its name off the other drawn discs as well');
 }
 
 // BOXES, NOT ANCHORS. Seen on the live site on a 390 px phone, 2026-09-21: two payloads from one

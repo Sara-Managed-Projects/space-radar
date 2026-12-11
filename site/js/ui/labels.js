@@ -665,6 +665,9 @@ export function createLabels(ctx, host) {
     // across Betelgeuse's face). Its own name and its planets' are skipped by id in project().
     const disc = ctx.starDisc && typeof ctx.starDisc.sphere === 'function' ? ctx.starDisc.sphere() : null;
     if (disc) out.push(disc);
+    // the partner of a close pair (Algol B, beta Lyrae's disc) is a drawn disc too: its name is placed clear of it
+    const partner = ctx.starDisc && typeof ctx.starDisc.partnerSphere === 'function' ? ctx.starDisc.partnerSphere() : null;
+    if (partner) out.push(partner);
     return out;
   }
 
@@ -936,7 +939,13 @@ export function createLabels(ctx, host) {
       if (!c) break;
       const bw = pool[i].node.offsetWidth;
       const bh = pool[i].node.offsetHeight;
-      const { x, y, over } = placeLabel(c, bw, bh, w, h, panels);
+      // a companion drawn as a disc beside its star (Algol B, beta Lyrae's disc): its name is kept off the star's disc as well
+      let blockedHere = panels;
+      if (c.r > 0 && c.record.meta && c.record.meta.companionOf) {
+        blockedHere = panels.slice();
+        for (const d of discs.values()) if (d.id !== c.record.id) blockedHere.push({ left: d.x - d.rx, right: d.x + d.rx, top: d.y - d.ry, bottom: d.y + d.ry });
+      }
+      const { x, y, over } = placeLabel(c, bw, bh, w, h, blockedHere);
       // `record`: a name is a target for what it names (scene/pickrank.js labelAt): a click on it opens that.
       const b = { x, y, left: x - bw / 2, right: x + bw / 2, top: y - 1.4 * bh, bottom: y - 0.4 * bh, record: c.record };
       // A PLATE BEHIND THE LETTERS (css/site.css `.label[data-plate]`) where a disc is behind them: its

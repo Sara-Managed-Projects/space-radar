@@ -103,5 +103,10 @@ check(discOpacity(1) === 0 && discOpacity(HIDE_POINT_PX) > 0.5 && discOpacity(10
   check(SUN_TEFF_K === 5772 && SUN_RADIUS_KM === 695700, 'the IAU 2015 nominal Sun');
 }
 
+// an eclipsing binary's disc keeps its light: its card's curve is the pair's eclipse, drawn by the pair (Algol, beta Lyrae), not a dimming
+{
+  const src = readFileSync(new URL('../site/js/scene/stardisc.js', import.meta.url), 'utf8');
+  check(/const eclipsing = varRow && \(varRow\.shape === 'binary' \|\| \/\^E\/\.test/.test(src) && /if \(varRow && varModel && !eclipsing\)/.test(src), 'an eclipsing binary (EA, EB, EW) is not dimmed by its light curve: the eclipse is drawn, not a fading star');
+}
 if (problems.length) { console.error('star disc FAILED:\n  - ' + problems.join('\n  - ')); process.exit(1); }
 console.log(`star disc ok: widths from magnitude and colour within tolerance of six measured stars (Sirius ${suns(1.43, 0).toFixed(2)}, Arcturus ${suns(-0.3, 1.23).toFixed(1)} Suns), the reddest to a factor of two; the disc at the star's place and true size, a point until it is a few pixels, never from inside, never at boot`);
