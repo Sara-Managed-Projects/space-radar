@@ -19,6 +19,7 @@ import { COPY, t, fmt, timeText, fistsWords, inWords, ageInWords, UNITS, typeWor
 import { propagate, EPHEMERIS_OF } from '../propagate/index.js';
 import { MAX_AGE_MS } from '../propagate/sgp4.js';
 import { launchLabel } from './labels.js';
+import { LANG } from '../copy/lang.js';
 import { realModelFor, routeTitle } from '../scene/realmodels.js';
 import { sunlitState } from '../scene/shadow.js';
 import { periodMsOf } from '../scene/orbitline.js';
@@ -546,6 +547,33 @@ export function endedWords(record, m) {
   if (!Number.isFinite(ms)) return null;
   const tMs = m && Number.isFinite(m.tMs) ? m.tMs : Date.now();
   return tMs >= ms ? timeText.utcLong(ms) : null;
+}
+
+/**
+ * A deep-space craft whose mission is over at the card's clock (review of 11 Dec 2026: MAVEN's card read "MAVEN is a spacecraft
+ * circling Mars" six months after NASA ended the mission; Cassini, Gaia, Kepler read as working craft too). Answers the pieces of
+ * its past-tense first sentence: { date (in words), year (it launched), was (the row's own words, with {date} filled in, or null) }.
+ * The day is the row's `endDate` (the craft drawn from its own path) or `endedOn` (a craft that is still drawn, MAVEN, Gaia,
+ * Spitzer, Kepler); before it, and for a craft with neither, null. A different question from endedWords: that one is for a craft
+ * that cannot be placed, this one for what the first sentence calls it.
+ */
+export function endedLead(record, m) {
+  const md = meta(record);
+  const end = pick(md, 'endDate', 'endedOn');
+  if (!end) return null;
+  const ms = Date.parse(`${end}T00:00:00Z`);
+  if (!Number.isFinite(ms)) return null;
+  const tMs = m && Number.isFinite(m.tMs) ? m.tMs : Date.now();
+  if (tMs < ms) return null;
+  const date = timeText.utcLong(ms);
+  const was = pick(md, 'endedWas');
+  const launched = Date.parse(`${pick(md, 'launchDate') || ''}T00:00:00Z`);
+  return {
+    date,
+    year: Number.isFinite(launched) ? String(new Date(launched).getUTCFullYear()) : null,
+    // The row's own words are English: another language says the shorter sentence it has, never half of each.
+    was: was && LANG === 'en' ? String(was).split('{date}').join(date) : null,
+  };
 }
 
 /**

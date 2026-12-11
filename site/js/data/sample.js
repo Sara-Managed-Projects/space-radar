@@ -1492,6 +1492,10 @@ const LOST_ORBITERS = [
     klass: 'probe',
     horizonsId: -202,
     world: 'mars',
+    // The day NASA declared the mission over (release 26-047, cited below): the card and its page say what MAVEN WAS from then
+    // on. `endedWas` is the row's own words for it, the day filled in by ui/cardfacts.js endedLead.
+    ended: '2026-06-03',
+    endedWas: 'circled Mars from September 2014 until contact was lost on 6 December 2025; NASA ended the mission on {date}',
     aliases: ['Mars Atmosphere and Volatile EvolutioN'],
     // NASA release 26-047, 3 June 2026, "NASA Says Farewell to MAVEN, Declares End of Mission": last heard on
     // 6 December 2025 (https://www.nasa.gov/news-release/nasa-says-farewell-to-maven-mars-mission-hosts-media-call-today/
@@ -1531,6 +1535,7 @@ const PAST_CRAFT = [
     klass: 'probe',
     horizonsId: -82,
     aliases: ['Cassini-Huygens'],
+    endedWas: 'went round Saturn from 2004 until {date}', // the note's "from 2004 to 2017"
     note: 'The first spacecraft to orbit Saturn, from 2004 to 2017. It carried the Huygens probe ' +
       'that landed on Titan, and ended by diving into the planet.',
     end: 'It was flown into Saturn on 15 September 2017',
@@ -1542,6 +1547,7 @@ const PAST_CRAFT = [
     ended: '2003-09-21',
     klass: 'probe',
     horizonsId: -77,
+    endedWas: 'went round Jupiter from 1995 until {date}', // the note's "from 1995 to 2003"
     note: 'It circled Jupiter 34 times from 1995 to 2003, dropped a probe into its atmosphere, ' +
       'and found signs of salt water under the ice of Europa.',
     end: 'It was flown into Jupiter on 21 September 2003',
@@ -1561,6 +1567,7 @@ const PAST_CRAFT = [
     aliases: ['Perseverance cruise'],
     note: 'The spacecraft that carried the Perseverance rover and the Ingenuity helicopter from ' +
       'Florida to Mars, in seven months.',
+    endedWas: 'carried the Perseverance rover from Florida to Mars, from 2020 until it reached Mars on {date}',
     end: 'It reached Mars on 18 February 2021, and its rover is the Jezero site on this map',
   },
   // Dawn (2026-10-07, internal #389, public #431). NSSDCA 2007-043A, read 2026-10-07: launched
@@ -1577,6 +1584,7 @@ const PAST_CRAFT = [
     horizonsId: -203,
     note: 'The first spacecraft to orbit two worlds beyond Earth: the asteroid Vesta in 2011 and ' +
       '2012, then the dwarf planet Ceres from 2015.',
+    endedWas: 'orbited the asteroid Vesta and then the dwarf planet Ceres until it fell silent on {date}',
     end: 'It fell silent on 31 October 2018, out of fuel, in an orbit of Ceres nobody has tracked since',
   },
   // Four more ended missions with their NASA meshes (2026-10-08, public #431). Dates as read that
@@ -1654,6 +1662,7 @@ const PAST_CRAFT = [
     ended: '2015-04-30',
     klass: 'probe',
     horizonsId: -236,
+    endedWas: 'went round Mercury from March 2011 until {date}', // the note's "in orbit round Mercury in March 2011"
     aliases: ['Mercury Surface, Space Environment, Geochemistry and Ranging'],
     note: 'It went into orbit round Mercury in March 2011 and mapped the whole planet, and it flew on until its fuel ran out.',
     end: 'It hit the surface of Mercury on 30 April 2015, as planned',
@@ -1700,6 +1709,7 @@ const PAST_CRAFT = [
     klass: 'probe',
     horizonsId: -40,
     note: 'It went into orbit round the Moon on 19 February 1994 and left it on 3 May, bound for the asteroid Geographos.',
+    endedWas: 'orbited the Moon from 19 February 1994 until it left lunar orbit on {date}',
     end: 'It left lunar orbit on 3 May 1994 for an asteroid it never reached; NASA ended the mission on 8 August 1994',
   },
   // Two more ended missions with their own paths (release 1.7.2). Mariner 2: NASA NSSDCA 1962-041A
@@ -1958,6 +1968,9 @@ const OSCULATING_CRAFT = [
     launched: '2013-12-19',
     klass: 'telescope',
     horizonsId: -139479,
+    // Horizons' header: placed in a disposal orbit on 2025-03-28 (read below). Science observing had ended on 2025-01-25.
+    ended: '2025-03-28',
+    endedWas: 'measured the positions and motions of about two billion stars until it was moved onto a disposal orbit on {date}',
     // Horizons -139479 header (revised 2025-05-16): science observations ended 2025-01-25, and on
     // 2025-03-28 it "left its orbit around Earth-Sun L2 and was placed in a heliocentric disposal
     // orbit", coming back past Earth every 14 years at about 10 million km. 83.7 million km from
@@ -1977,6 +1990,8 @@ const OSCULATING_CRAFT = [
     launched: '2003-08-25',
     klass: 'telescope',
     horizonsId: -79,
+    ended: '2020-01-30', // Horizons' header below: "the mission was completed, the spacecraft decommissioned"
+    endedWas: 'worked in infrared light from 2003 until it was decommissioned on {date}',
     // Horizons -79 header (revised 2021-09-13): launched Aug 25, 2003; "On 2020-Jan-30, the
     // mission was completed, the spacecraft decommissioned"; it "will drift in its Earth trailing
     // orbit until eventually returning to the vicinity of Earth in ~2051". The trajectory after
@@ -1994,6 +2009,8 @@ const OSCULATING_CRAFT = [
     launched: '2009-03-07',
     klass: 'telescope',
     horizonsId: -227,
+    ended: '2018-10-30', // Horizons' header below: "Mission completed 2018-Oct-30 due to depletion of fuel"
+    endedWas: 'found more than 2 600 planets round other stars until its fuel ran out on {date}',
     aliases: ['Kepler space telescope', 'K2'],
     // Horizons -227 header (revised 2019-02-22): launched 2009-Mar-7 03:49 UTC to an
     // "Earth-trailing heliocentric orbit"; "Mission completed 2018-Oct-30 due to depletion of
@@ -2208,6 +2225,8 @@ export function sampleDeepSpace() {
         periodMin: c.periodMin,
         note: c.note,
         launchDate: c.launched,
+        ...(c.ended ? { endedOn: c.ended } : {}),
+        ...(c.endedWas ? { endedWas: c.endedWas } : {}),
         lastContact: '2025-12-06',
         ...(c.aliases ? { aliases: c.aliases } : {}),
         approx: true,
@@ -2237,6 +2256,7 @@ export function sampleDeepSpace() {
         note: c.note,
         launchDate: c.launched,
         endDate: c.ended,
+        ...(c.endedWas ? { endedWas: c.endedWas } : {}),
         ...(c.pathEnds ? { pathEndDate: c.pathEnds } : {}),
         ...(c.aliases ? { aliases: c.aliases } : {}),
         why: c.end + ', so there is nowhere to draw it today. Between ' + c.launched.slice(0, 4) +
@@ -2333,6 +2353,9 @@ export function sampleDeepSpace() {
         // The day it left the ground, UTC (see LAUNCH_DATES_READ): the card counts its days in space.
         ...(c.launched ? { launchDate: c.launched } : {}),
         ...(c.destination ? { destination: c.destination } : {}),
+        // Gaia, Spitzer, Kepler: the mission is over though the craft is still there (ui/cardfacts.js endedLead).
+        ...(c.ended ? { endedOn: c.ended } : {}),
+        ...(c.endedWas ? { endedWas: c.endedWas } : {}),
         // ui/search.js matches meta.aliases at a word start, after the name.
         ...(c.aliases ? { aliases: c.aliases } : {}),
         approx: true,

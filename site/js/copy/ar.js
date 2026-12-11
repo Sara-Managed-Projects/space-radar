@@ -3412,10 +3412,16 @@ export const COPY = {
       "lightTimeSeconds": "قريبة بحيث تستغرق الرسالة اللاسلكية {secs} ثانية في الاتجاه الواحد",
       "lightTimeHours": "بعيدة بحيث تستغرق الرسالة اللاسلكية {hours} ساعة في الاتجاه الواحد",
       "distanceSun": "{au} وحدة فلكية عن الشمس",
+      "leadPastWas": "{name} كانت مركبة فضائية {was}",
+      "leadPast": "{name} كانت مركبة فضائية طارت من {year} حتى {date}",
+      "leadPastNoYear": "{name} كانت مركبة فضائية حتى {date}",
       "milestone": "ومن المقرر أن يحدث {milestone} في {date}"
     },
     "telescope": {
       "lead": "{name} تلسكوب فضائي",
+      "leadPastWas": "{name} كان تلسكوبًا فضائيًا {was}",
+      "leadPast": "{name} كان تلسكوبًا فضائيًا عمل من {year} حتى {date}",
+      "leadPastNoYear": "{name} كان تلسكوبًا فضائيًا حتى {date}",
       "observing": "موجَّه إلى {target} هذا الأسبوع",
       "station": "متمركز عند {station}",
       "altitude": "على ارتفاع {alt} كم",
