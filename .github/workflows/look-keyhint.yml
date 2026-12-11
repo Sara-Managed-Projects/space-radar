@@ -1,0 +1,37 @@
+name: look-keyhint
+# Look run (never merged, 11 Dec 2026): the first-visit key card over the Heliosphere chip at 360, main against the fix.
+on:
+  push:
+    branches: ["look/keyhint-chip"]
+permissions:
+  contents: read
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Serve the fix (8177) and main (8178)
+        run: |
+          set -euo pipefail
+          git worktree add /tmp/before origin/main
+          nohup python3 tools/serve.py site 8177 >/tmp/serve-after.log 2>&1 &
+          nohup python3 tools/serve.py /tmp/before/site 8178 >/tmp/serve-before.log 2>&1 &
+          for _ in $(seq 1 40); do curl -fsS -o /dev/null http://127.0.0.1:8177/index.html && curl -fsS -o /dev/null http://127.0.0.1:8178/index.html && exit 0; sleep 0.25; done
+          exit 1
+      - name: Shoot
+        run: |
+          set -euo pipefail
+          docker run --rm --network host -u "$(id -u):$(id -g)" -e HOME=/tmp -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \
+            -v "$PWD:/work" -w /work mcr.microsoft.com/playwright:v1.49.1-jammy \
+            bash -c 'set -euo pipefail
+              npm install --no-save --no-audit --no-fund playwright@1.49.1
+              node tools/look-toast/shoot.mjs http://127.0.0.1:8178 before
+              node tools/look-toast/shoot.mjs http://127.0.0.1:8177 after'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: look-keyhint
+          path: out/
