@@ -1568,7 +1568,7 @@ export const COPY = {
     "attributionIntro": "这张地图上的数据，是别人的劳动成果。",
     "footCreditsIntro": "图像和贴图：",
     "footCreditsTextures": "Solar System Scope",
-    "footCreditsTexturesTitle": "行星和恒星的贴图，采用 CC BY 4.0 许可",
+    "footCreditsTexturesTitle": "行星贴图，采用 CC BY 4.0 许可",
     "footCreditsTexturesHref": "https://www.solarsystemscope.com/textures/",
     "footCreditsNasa": "NASA",
     "footCreditsNasaTitle": "云、夜面和表面的图像，以及 3D 模型",

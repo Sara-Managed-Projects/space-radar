@@ -390,7 +390,7 @@ the night-side texture comes from NASA Earth Observatory's Night Lights and the 
 SVS 4851. Neither is what shipped: `2k_earth_nightmap.webp` and `2k_stars_milky_way.webp` are Solar
 System Scope files, by name, size and fingerprint. The registry is wrong and the table above is
 right. See [§5](#5-corrections-to-registrymodelsyaml). (Since 2026-09-28 the 4k tier below does
-carry a NASA night map and the SVS 4851 Milky Way; the 2k files are still Solar System Scope's.)
+carry a NASA night map and the SVS 4851 Milky Way. Since 2026-12-11 the 2k Milky Way is the SVS map too (the table above); the 2k night map is still Solar System Scope's.)
 
 ### Tier 1: the 4k set (`site/textures/4k/`, 2026-09-28)
 
@@ -2202,7 +2202,7 @@ voices in §9), so nothing was downloaded from the Gaia archive and nothing here
 non-commercial term.)
 AT-HYG is a compilation its author publishes under CC BY-SA 4.0, as he does the HYG database of
 §3c; its positions and magnitudes for these stars are Tycho-2's and Hipparcos's, and it uses Gaia
-DR3 for distances, which these files do not carry. **If you build something commercial on this
+DR3 for distances, and `site/data/stars3d-athyg/` carries those distances (registry/asset_sources.yaml, the AT-HYG row); ESA's own term for Gaia data is non-commercial (above), which a share-alike compilation does not lift. **If you build something commercial on this
 repository, read both sets of terms yourself**: a share-alike compilation does not settle what
 ESA's terms mean for the catalogues inside it, and we are not lawyers. Credit to keep wherever
 the stars are shown with credits: *Stars: HYG v4.4 and AT-HYG v4.0, David Nash, CC BY-SA 4.0;
@@ -2313,8 +2313,7 @@ from star counts, catalogued positions and published geometry. No image of any p
 | The Tarantula's colour along our line (within 25° of the line it was taken along): its photograph, already shipped | NASA, ESA, CSA, and STScI (ESA/Webb weic2212a, the photograph's own row above) | CC BY 4.0 |
 | The Tarantula's shape: R136 in a cavity, warm gas in a shell confined by molecular gas, mapped to 75 pc | Pellegrini, Baldwin & Ferland 2011, ApJ 738, 34; Pellegrini et al. 2010, ApJS 191, 160 | facts, cited; the shell's radius and width are a model |
 
-Space Radar is free and non-commercial; files derived from Gaia data keep ESA's non-commercial term and
-are not for commercial reuse.
+Files derived from Gaia data keep ESA's non-commercial term and are not for commercial reuse. The map is free and shows no advertising; since November 2026 the project also sells optional paid plans (Pro, Ultra) for extras, so whether this use is covered is under review (licence review, 11 December 2026).
 
 The stars' depths, their brightness, the dust and the Tarantula's gas in depth are a model, and the card
 says so. The colours of the gas are enhanced (hydrogen-alpha pink, [O III] teal), declared in the profile.
@@ -2354,8 +2353,8 @@ noao0001a, ESO eso1424a).
   pinned by SHA-256 in the build script. "This research has made use of the VizieR catalogue access
   tool, CDS, Strasbourg, France." The terms, as the VizieR licence page read that day
   (https://cds.unistra.fr/vizier-org/licences_vizier.html): the data "are free of usage in a scientific
-  context", with the original authors and the publication cited, which this line does. Space Radar is
-  free and non-commercial. 800 of its 869 galaxies are drawn (the Milky Way and the 68 the map already
+  context", with the original authors and the publication cited, which this line does. Space Radar's
+  map is free; whether the project's optional paid plans change this is under review (licence review, 11 December 2026). 800 of its 869 galaxies are drawn (the Milky Way and the 68 the map already
   draws as deep-sky records are left out); the distance ranges of rows without a published error, and
   the colours by type, are this map's (the manifest says which). The credit line:
   Nearby galaxies: the Updated Nearby Galaxy Catalog (Karachentsev, Makarov & Kaisina 2013), via VizieR, CDS
@@ -2570,7 +2569,7 @@ VizieR by `scripts/build_deep_clusters.py` on 2026-10-16 into `site/data/deep/cl
 France." The terms, as the VizieR licence page read that day (<https://cds.unistra.fr/vizier-org/licences_vizier.html>):
 "The data retrieved with VizieR are free of usage in a scientific context ; however, as it is the usage in
 scientific publication, the original authors and publication references including the publisher have to be
-explicitely cited", and tables from A&A "are free for a scientific usage". Space Radar is free and non-commercial.
+explicitely cited", and tables from A&A "are free for a scientific usage". The map is free and shows no advertising; since November 2026 the project also sells optional paid plans (Pro, Ultra) for extras, so whether this use is covered is under review (licence review, 11 December 2026).
 
 | what | from | licence |
 |---|---|---|
@@ -2631,7 +2630,7 @@ Open clusters: Hunt & Reffert 2023 from Gaia DR3 (ESA/Gaia/DPAC, CC BY-NC 3.0 IG
 | The Caldwell 109: which object is Caldwell n | OpenNGC's Identifiers, checked and completed from Wikipedia's *Caldwell catalogue* list, <https://en.wikipedia.org/wiki/Caldwell_catalogue> | CC BY-SA 4.0: "Text is available under the Creative Commons Attribution-ShareAlike 4.0 License"; a numbering is a fact |
 | The 157 globular clusters of the Milky Way: position and distance from the Sun (46 are rows of their own; the others are OpenNGC's with Harris's distance, or records the map has) | Harris W.E. 1996, AJ 112, 1487 (2010 edition), <https://physwww.mcmaster.ca/~harris/mwgc.dat> | "THE DATA IN THIS CATALOG ARE SUPPLIED FREE OF CHARGE TO ALL USERS. ANY THIRD PARTY WHO SUPPLIES THIS CATALOG IN TURN TO OTHER USERS MUST REFER TO THE ORIGINAL SOURCE, WHICH IS THIS WEBSITE, AND MUST DO SO WITHOUT CHARGE OF ANY FEE." Cited as "Harris 1996 (2010 edition)" |
 | 310 supernova remnants: position, size, type, 1 GHz flux and spectral index (295 are rows of their own; 15 are OpenNGC's or the map's) | Green D.A. 2025, J. Astrophys. Astron. 46, 14 (arXiv:2411.03367); the 2024 October version, <https://www.mrao.cam.ac.uk/surveys/snrs/> | Published openly: "Please cite the following paper for the summary data from this catalogue". "Copyright D. A. Green 2024/2025", no licence text; also VizieR VII/297. Facts only, cited on every card |
-| 6 157 open clusters Gaia DR3 found that nothing else lists, and the Gaia distance of 389 that OpenNGC lists (`catalogue-oc.bin`) | Hunt E.L. & Reffert S. 2023, A&A 673, A114, *Improving the open cluster census. II.*, VizieR J/A+A/673/A114, from Gaia DR3 (ESA/Gaia/DPAC) | ESA: "Gaia data are distributed under the CC BY-NC 3.0 IGO license." (<https://www.cosmos.esa.int/web/gaia-users/license>, read 2026-10-16). VizieR: free of usage in a scientific context, authors cited. This file is a non-commercial derivative; Space Radar is free and non-commercial. The release brief named "CC BY-SA 3.0 IGO"; ESA's page says BY-NC, and the repository follows the page |
+| 6 157 open clusters Gaia DR3 found that nothing else lists, and the Gaia distance of 389 that OpenNGC lists (`catalogue-oc.bin`) | Hunt E.L. & Reffert S. 2023, A&A 673, A114, *Improving the open cluster census. II.*, VizieR J/A+A/673/A114, from Gaia DR3 (ESA/Gaia/DPAC) | ESA: "Gaia data are distributed under the CC BY-NC 3.0 IGO license." (<https://www.cosmos.esa.int/web/gaia-users/license>, read 2026-10-16). VizieR: free of usage in a scientific context, authors cited. This file is a non-commercial derivative; the map is free, and the project's optional paid plans put this use under review (licence review, 11 December 2026). The release brief named "CC BY-SA 3.0 IGO"; ESA's page says BY-NC, and the repository follows the page |
 
 **What is not here.** HASH (the Hong Kong / AAO / Strasbourg planetary-nebula database, <https://hashpn.space/>) is not used: its front page says "The access to the database is password protected - please register first" and gives no licence for reuse, so nobody made an account for this build. The planetary nebulae are OpenNGC's 130 (115 rows of the file; the rest are the map's own). A list of about 3 900 would need a catalogue with an open licence (the Strasbourg-ESO and Frew et al. tables on VizieR are the candidates; CDS was not reachable on the build day).
 
@@ -2695,7 +2694,6 @@ context ; however, as it is the usage in scientific publication, the original au
 publisher have to be explicitely cited". SDSS, as <https://www.sdss.org/collaboration/> read that day: "All SDSS data released
 in our public data releases are considered in the public domain." Funding for the Sloan Digital Sky Survey is acknowledged at
 <https://www.sdss.org/collaboration/citing-sdss/>; a link back to <https://www.sdss.org/> is given as the courtesy it asks.
-Space Radar is free and non-commercial.
 
 | what | from | licence |
 |---|---|---|
@@ -2748,7 +2746,7 @@ distance beyond its root. The card says so.
 | Two maps of the SMC's stars on the sky (all members; young blue stars), 128 x 128 bins of 0.075 degrees, counted from Gaia DR3 by `scripts/build_deep_smc.py` (`site/data/deep/smc-density.bin`, 65 536 B); the SMC's proper motion from Luri et al. 2021 | Gaia Collaboration, Vallenari et al. 2023, A&A 674, A1; Gaia Collaboration, Luri et al. 2021, A&A 649, A7 | ESA/Gaia/DPAC, CC BY-NC 3.0 IGO (https://www.cosmos.esa.int/web/gaia-users/license: "Gaia data are distributed under the CC BY-NC 3.0 IGO license."); the bin is a derived work and keeps that term |
 | The young stars stretched along our line: the Cepheids "heavily elongated for more than 25-30 kpc approximately in the east/north-east towards south-west direction"; the eastern side up to 20 kpc nearer than the western; an extended ellipsoid, its northern part nearer | Ripepi et al. 2017, MNRAS 472, 808 (arXiv:1707.04500); Scowcroft et al. 2016, ApJ 816, 49 (arXiv:1502.06995); Jacyszyn-Dobrzeniecka et al. 2016, AcA 66, 149 (arXiv:1602.09141) | facts, cited |
 | The old stars near a plane, inclination 35-48 degrees and position angle 170-186 degrees (drawn at 41 and 178), with a second group up to 10 kpc behind on the east (not drawn) | Tatton et al. 2021, MNRAS (arXiv:2012.12288) | facts, cited |
-| The Magellanic Bridge and Stream: the HI4PI survey's high-velocity H I column density in Magellanic coordinates (`hi4pi-hvc-nhi-mag-car.fits.gz`, 7.9 MB, downloaded for the bake and not shipped), cropped and resampled by `scripts/build_deep_magellanic.py` (`site/images/deep/magellanic/hi-column.webp`, an adaptation). Drawn in **false colour**: hydrogen at 21 cm, which no eye or camera sees. Its distance along our line is a **model**: the Bridge between the Clouds' measured distances, the Stream from the SMC's to 100 kpc at its far end ("the only solid distance constraint on the Stream is that one end is anchored to the Magellanic Clouds"; models put the far end 80 to 150 kpc away) | Westmeier 2018, MNRAS 474, 289 (arXiv:1712.00909); HI4PI Collaboration, Ben Bekhti et al. 2016, A&A 594, A116; served by NASA's LAMBDA (https://lambda.gsfc.nasa.gov/product/foreground/fg_hi4pi_hvhi_info.html); Magellanic coordinates: Nidever, Majewski & Butler Burton 2008, ApJ 679, 432; the distance: Fox et al. 2019 (arXiv:1903.04831) | LAMBDA's page states no licence of its own and asks for the paper to be cited; HI4PI's data are distributed by CDS, whose VizieR terms read that day (https://cds.unistra.fr/vizier-org/licences_vizier.html): "free of usage in a scientific context ; however, ... the original authors and publication references including the publisher have to be explicitely cited". Cited as both ask; Space Radar is free and non-commercial |
+| The Magellanic Bridge and Stream: the HI4PI survey's high-velocity H I column density in Magellanic coordinates (`hi4pi-hvc-nhi-mag-car.fits.gz`, 7.9 MB, downloaded for the bake and not shipped), cropped and resampled by `scripts/build_deep_magellanic.py` (`site/images/deep/magellanic/hi-column.webp`, an adaptation). Drawn in **false colour**: hydrogen at 21 cm, which no eye or camera sees. Its distance along our line is a **model**: the Bridge between the Clouds' measured distances, the Stream from the SMC's to 100 kpc at its far end ("the only solid distance constraint on the Stream is that one end is anchored to the Magellanic Clouds"; models put the far end 80 to 150 kpc away) | Westmeier 2018, MNRAS 474, 289 (arXiv:1712.00909); HI4PI Collaboration, Ben Bekhti et al. 2016, A&A 594, A116; served by NASA's LAMBDA (https://lambda.gsfc.nasa.gov/product/foreground/fg_hi4pi_hvhi_info.html); Magellanic coordinates: Nidever, Majewski & Butler Burton 2008, ApJ 679, 432; the distance: Fox et al. 2019 (arXiv:1903.04831) | LAMBDA's page states no licence of its own and asks for the paper to be cited; HI4PI's data are distributed by CDS, whose VizieR terms read that day (https://cds.unistra.fr/vizier-org/licences_vizier.html): "free of usage in a scientific context ; however, ... the original authors and publication references including the publisher have to be explicitely cited". Cited as both ask; the map is free, and the project's optional paid plans put this use under review (licence review, 11 December 2026) |
 | The light where the SMC's photograph covers it: the photograph with its stars taken out (its pink H II regions kept) and 47 Tucanae and NGC 362, Milky Way globulars in front of it, filled from round them (`scripts/build_deep_smc.py --light` -> `site/images/deep/smc/smc-light.webp`, an adaptation) | NOIRLab noirlab2030b, credit "CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University)..." (section 3 above) | CC BY 4.0; stars removed by Space Radar |
 <!-- 0077 W2-e: end -->
 <!-- 0078 r14-neb-a: begin -->
@@ -4956,7 +4954,7 @@ The planet's catalogue values beside it (period, radius, the star's radius) are 
 paper's own Eq. 4 and 5 and its Table 10 values (alpha 0.141, beta 3.101, M_B −19.05, ΔM −0.070, for H0 70 km/s/Mpc),
 rounded to 0.01 mag, the redshift to 0.001, sorted by redshift. The raw table is not in the repository. The CDS terms
 (https://cds.unistra.fr/vizier-org/licences_vizier.html): "free of usage in a scientific context", with the authors and
-publication cited, as the page does. Space Radar is free and non-commercial.
+publication cited, as the page does. The map is free and shows no advertising; since November 2026 the project also sells optional paid plans (Pro, Ultra) for extras, so whether this use is covered is under review (licence review, 11 December 2026).
 
 `site/lab/find-a-planet-by-its-wobble/index.html` carries the 43 Keck HIRES velocities of 51 Pegasi (HD 217014) from
 R. P. Butler et al. 2017, AJ 153, 208, table 1 (J/AJ/153/208, read from the same mirror on 2026-11-07): BJD − 2450000 to

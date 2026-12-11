@@ -1514,7 +1514,7 @@ export const COPY = {
     attributionIntro: "Los datos de este mapa son obra de otras personas.",
     footCreditsIntro: "Imágenes y texturas:",
     footCreditsTextures: "Solar System Scope",
-    footCreditsTexturesTitle: "Texturas de planetas y estrellas, con licencia CC BY 4.0",
+    footCreditsTexturesTitle: "Texturas de planetas, con licencia CC BY 4.0",
     footCreditsTexturesHref: "https://www.solarsystemscope.com/textures/",
     footCreditsNasa: "NASA",
     footCreditsNasaTitle: "Imágenes de nubes, del lado nocturno y de la superficie, y los modelos 3D",

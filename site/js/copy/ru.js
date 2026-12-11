@@ -1583,7 +1583,7 @@ export const COPY = {
     "attributionIntro": "Данные на этой карте — работа других людей.",
     "footCreditsIntro": "Снимки и текстуры:",
     "footCreditsTextures": "Solar System Scope",
-    "footCreditsTexturesTitle": "Текстуры планет и звёзд, лицензия CC BY 4.0",
+    "footCreditsTexturesTitle": "Текстуры планет, лицензия CC BY 4.0",
     "footCreditsTexturesHref": "https://www.solarsystemscope.com/textures/",
     "footCreditsNasa": "NASA",
     "footCreditsNasaTitle": "Снимки облаков, ночной стороны и поверхностей, а также 3D-модели",

@@ -1,0 +1,19 @@
+Star files in this folder adapted from the HYG and AT-HYG databases
+====================================================================
+
+Files: stars.bin, stars3d.bin, starmotion.bin, skystars-1.bin, skystars-2.bin, startiles/ and
+       stars3d-athyg/
+
+Originals: the HYG database v4.4 (https://codeberg.org/astronexus/hyg) and AT-HYG v4.0
+           (https://codeberg.org/astronexus/athyg), by the HYG project (astronexus), licensed under
+           Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0),
+           https://creativecommons.org/licenses/by-sa/4.0/
+Modified by: the Space Radar contributors. What was changed: stars were selected, positions,
+           magnitudes, colours and motions were converted and quantised into binary tables and tiles
+           by the scripts named in CREDITS.md (section 3c and the AT-HYG note).
+
+These adapted files are shared under the same licence, CC BY-SA 4.0. The code that reads them is MIT
+(LICENSE at the repository's root); the ShareAlike term applies to these data files only.
+
+AT-HYG's distances come partly from ESA's Gaia DR3 (ESA/Gaia/DPAC). ESA distributes Gaia data under
+CC BY-NC 3.0 IGO; see CREDITS.md (the AT-HYG note) before any commercial reuse of stars3d-athyg/.

@@ -2572,7 +2572,7 @@ export const COPY = {
     // the planets and the Earth look like, named by license rather than buried in the long list.
     footCreditsIntro: 'Imagery and textures:',
     footCreditsTextures: 'Solar System Scope',
-    footCreditsTexturesTitle: 'Planet and star textures, licensed CC BY 4.0',
+    footCreditsTexturesTitle: 'Planet textures, licensed CC BY 4.0',
     footCreditsTexturesHref: 'https://www.solarsystemscope.com/textures/',
     footCreditsNasa: 'NASA',
     footCreditsNasaTitle: 'Cloud, night-side and surface imagery, and the 3D models',

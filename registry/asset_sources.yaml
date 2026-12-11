@@ -196,7 +196,7 @@ sources:
     licence: Free of usage in a scientific context, with the original authors and publication cited
     licence_read: "The data retrieved with VizieR are free of usage in a scientific context; however, as it is the usage in scientific publication, the original authors and publication references including the publisher have to be explicitely cited"
     licence_url: https://cds.unistra.fr/vizier-org/licences_vizier.html
-    licence_note: "Commercial use depends on each catalogue's origin (the same page); Space Radar is free and non-commercial. The package's 'ODbL per the package' is SIMBAD's licence, not VizieR's."
+    licence_note: "Commercial use depends on each catalogue's origin (the same page); The map is free; the project's optional paid plans put this term under review (licence review, 11 December 2026). The package's 'ODbL per the package' is SIMBAD's licence, not VizieR's."
     account: none
     cost: none
     offline: shipped
@@ -407,7 +407,7 @@ sources:
     licence: CC BY-NC 3.0 IGO, as the licence page read 2026-10-16 says
     licence_read: "Gaia data are distributed under the CC BY-NC 3.0 IGO license."
     licence_url: https://www.cosmos.esa.int/web/gaia-users/license
-    licence_note: "The page points commercial users to ESA's terms (https://www.cosmos.esa.int/web/esdc/terms-and-conditions). registry/deepsky-heroes/lmc.yaml, scripts/build_deep_lmc.py and CREDITS.md 3l said CC BY-SA 3.0 IGO (the package's word, internal #785) and were corrected to CC BY-NC 3.0 IGO on 2026-10-16. Space Radar is free and non-commercial; the derived map keeps ESA's non-commercial term and is not for commercial reuse."
+    licence_note: "The page points commercial users to ESA's terms (https://www.cosmos.esa.int/web/esdc/terms-and-conditions). registry/deepsky-heroes/lmc.yaml, scripts/build_deep_lmc.py and CREDITS.md 3l said CC BY-SA 3.0 IGO (the package's word, internal #785) and were corrected to CC BY-NC 3.0 IGO on 2026-10-16. The map is free; the project's optional paid plans put this term under review (licence review, 11 December 2026); the derived map keeps ESA's non-commercial term and is not for commercial reuse."
     account: none
     cost: none
     offline: shipped
@@ -425,7 +425,7 @@ sources:
     licence: Free of usage in a scientific context, with the original authors and publication cited; the open clusters' members are Gaia DR3 data, CC BY-NC 3.0 IGO
     licence_read: "The data retrieved with VizieR are free of usage in a scientific context ; however, as it is the usage in scientific publication, the original authors and publication references including the publisher have to be explicitely cited"
     licence_url: https://cds.unistra.fr/vizier-org/licences_vizier.html
-    licence_note: "Two catalogues: Harris 1996, AJ 112, 1487 (VII/202), the globulars' radii and light; Hunt & Reffert 2023, A&A 673, A114 (J/A+A/673/A114), the open clusters' Gaia DR3 members. The same page: tables from A&A are free for a scientific usage. The members are measurements of ESA's Gaia (Gaia Collaboration, Vallenari et al. 2023), whose licence page says \"Gaia data are distributed under the CC BY-NC 3.0 IGO license.\" (https://www.cosmos.esa.int/web/gaia-users/license, read 2026-10-16): site/data/deep/clusters.bin keeps that non-commercial term. Space Radar is free and non-commercial."
+    licence_note: "Two catalogues: Harris 1996, AJ 112, 1487 (VII/202), the globulars' radii and light; Hunt & Reffert 2023, A&A 673, A114 (J/A+A/673/A114), the open clusters' Gaia DR3 members. The same page: tables from A&A are free for a scientific usage. The members are measurements of ESA's Gaia (Gaia Collaboration, Vallenari et al. 2023), whose licence page says \"Gaia data are distributed under the CC BY-NC 3.0 IGO license.\" (https://www.cosmos.esa.int/web/gaia-users/license, read 2026-10-16): site/data/deep/clusters.bin keeps that non-commercial term. The map is free; the project's optional paid plans put this term under review (licence review, 11 December 2026)."
     account: none
     cost: none
     offline: shipped
@@ -442,7 +442,7 @@ sources:
     licence: "CC BY 4.0 (the catalogue, attributed: Vasiliev E. and Baumgardt H. 2021, MNRAS 505, 5978); the stars are Gaia EDR3 measurements, CC BY-NC 3.0 IGO (ESA)"
     licence_read: "license: cc-by-4.0 (the record's metadata, https://zenodo.org/api/records/4891252, read 2026-11-17); Gaia: \"Gaia data are distributed under the CC BY-NC 3.0 IGO license.\" (https://www.cosmos.esa.int/web/gaia-users/license, read 2026-10-16)"
     licence_url: https://zenodo.org/records/4891252
-    licence_note: "clusters.zip is 118 940 646 bytes; the build keeps memberprob at least 0.5, a quality flag that passed the catalogue's filters, inside Harris's tidal radius, the 3 000 brightest of 12 clusters (site/data/deep/globular-members.bin keeps the Gaia non-commercial term; Space Radar is free and non-commercial). Depth along the line of sight is modelled, not in the catalogue."
+    licence_note: "clusters.zip is 118 940 646 bytes; the build keeps memberprob at least 0.5, a quality flag that passed the catalogue's filters, inside Harris's tidal radius, the 3 000 brightest of 12 clusters (site/data/deep/globular-members.bin keeps the Gaia non-commercial term; the map is free, and the project's optional paid plans put this term under review, licence review of 11 December 2026). Depth along the line of sight is modelled, not in the catalogue."
     account: none
     cost: none
     offline: shipped
@@ -459,7 +459,7 @@ sources:
     licence: "CC BY 4.0 (Edenhofer G. et al. 2024, A&A 685, A82); the map is built from Gaia DR3, CC BY-NC 3.0 IGO (ESA)"
     licence_read: "license: cc-by-4.0 (the record metadata, https://zenodo.org/api/records/8187943, read 2026-11-17); Gaia: \"Gaia data are distributed under the CC BY-NC 3.0 IGO license.\" (https://www.cosmos.esa.int/web/gaia-users/license, read 2026-10-16)"
     licence_url: https://zenodo.org/records/8187943
-    licence_note: "mean_and_std_xyz.fits is 15 662 543 040 bytes (two arrays of 1251^3 float32 voxels of 2 pc, the mean and the standard deviation); the build reads the mean in the box within 640 pc of the Sun and keeps neither array. site/data/deep/localdust.bin keeps the Gaia non-commercial term; Space Radar is free and non-commercial."
+    licence_note: "mean_and_std_xyz.fits is 15 662 543 040 bytes (two arrays of 1251^3 float32 voxels of 2 pc, the mean and the standard deviation); the build reads the mean in the box within 640 pc of the Sun and keeps neither array. site/data/deep/localdust.bin keeps the Gaia non-commercial term; The map is free; the project's optional paid plans put this term under review (licence review, 11 December 2026)."
     account: none
     cost: none
     offline: shipped
@@ -540,7 +540,7 @@ sources:
     licence: Free of usage in a scientific context, with the original authors and publication cited
     licence_read: "The data retrieved with VizieR are free of usage in a scientific context ; however, as it is the usage in scientific publication, the original authors and publication references including the publisher have to be explicitely cited"
     licence_url: https://cds.unistra.fr/vizier-org/licences_vizier.html
-    licence_note: "Four tables: Kim and others 2014, ApJS 215, 22 (J/ApJS/215/22), Mei and others 2007, ApJ 655, 144 (J/ApJ/655/144), Kang and others 2025, ApJS 278, 51 (J/ApJS/278/51) and 2024, ApJS 272, 22 (J/ApJS/272/22), Ferguson 1989 (VII/180); the same page says tables from the AAS journals and A&A are free for a scientific usage. Space Radar is free and non-commercial."
+    licence_note: "Four tables: Kim and others 2014, ApJS 215, 22 (J/ApJS/215/22), Mei and others 2007, ApJ 655, 144 (J/ApJ/655/144), Kang and others 2025, ApJS 278, 51 (J/ApJS/278/51) and 2024, ApJS 272, 22 (J/ApJS/272/22), Ferguson 1989 (VII/180); the same page says tables from the AAS journals and A&A are free for a scientific usage. The map is free; the project's optional paid plans put this term under review (licence review, 11 December 2026)."
     account: none
     cost: none
     offline: shipped
@@ -750,7 +750,7 @@ sources:
     licence: Free of usage in a scientific context, with the original authors and publication cited
     licence_read: "The data retrieved with VizieR are free of usage in a scientific context; however, as it is the usage in scientific publication, the original authors and publication references including the publisher have to be explicitely cited"
     licence_url: https://cds.unistra.fr/vizier-org/licences_vizier.html
-    licence_note: "Space Radar is free and non-commercial; both pages cite the authors and journals. Used: Betoule et al. 2014, A&A 568, A22, table F.3 (740 SNe: zcmb, mB, X1, C, log M*), turned into distance moduli by the paper's Eq. 4-5 and Table 10 (JLA stat+sys), rounded to 0.01 mag, inline in site/lab/hubble-diagram-from-supernovae/; Butler et al. 2017, AJ 153, 208, table 1, the 43 rows of HD217014 (BJD, RV, error), inline in site/lab/find-a-planet-by-its-wobble/. Read through the mirror because vizier.cds.unistra.fr did not resolve here; the raw files are not committed."
+    licence_note: "The map is free; the project's optional paid plans put this term under review (licence review, 11 December 2026); both pages cite the authors and journals. Used: Betoule et al. 2014, A&A 568, A22, table F.3 (740 SNe: zcmb, mB, X1, C, log M*), turned into distance moduli by the paper's Eq. 4-5 and Table 10 (JLA stat+sys), rounded to 0.01 mag, inline in site/lab/hubble-diagram-from-supernovae/; Butler et al. 2017, AJ 153, 208, table 1, the 43 rows of HD217014 (BJD, RV, error), inline in site/lab/find-a-planet-by-its-wobble/. Read through the mirror because vizier.cds.unistra.fr did not resolve here; the raw files are not committed."
     account: none
     cost: none
     offline: shipped
