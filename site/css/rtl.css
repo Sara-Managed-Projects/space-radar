@@ -122,3 +122,6 @@ html[lang='ar'] * {
   letter-spacing: 0 !important;
 }
 html[dir='rtl']:not(.sr-phone) .sr-yourstar { right: auto; left: calc(var(--sr-inset) + env(safe-area-inset-left, 0px) + 48px + 12px); }
+/* A phone held sideways: the column is on the right, so the band, the scale rail and a toast are on the left (ui.css). */
+html[dir='rtl'].sr-phone.sr-phone-land .sr-scalerail { left: auto; right: calc(max(var(--sp-2), env(safe-area-inset-right, 0px)) + var(--sr-land-w) + var(--sp-3)); }
+html[dir='rtl'].sr-phone.sr-phone-land .sr-toast { left: calc(50% - var(--sr-land-w) / 2); }
