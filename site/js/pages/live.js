@@ -100,6 +100,23 @@ export function overWords(place) {
   return `over ${name(0)}`;
 }
 
+/** Elements older than this are not used to say where the station is "now": an ISS set is renewed about daily, and along-track error
+ *  grows by kilometres a day (CelesTrak, "Orbital Data Elements"); the map's own propagator cuts at 30 days and marks beyond 12 hours. */
+export const ISS_MAX_AGE_DAYS = 7;
+/** True when the saved element set's epoch is more than ISS_MAX_AGE_DAYS before `nowMs`. A missing epoch is not "too old". Pure. */
+export function issElementsTooOld(epochIso, nowMs) {
+  const t = Date.parse(epochIso || '');
+  return Number.isFinite(t) && nowMs - t > ISS_MAX_AGE_DAYS * 86400e3;
+}
+/** The launch schedule snapshot is renewed about every 12 hours (data/sources.js ll2-upcoming); older than that, a list that says
+ *  "none" or shows rows is a saved list, and the page says how old. '' when it is fresh. Pure. */
+export function scheduleStaleWords(fetchedAt, nowMs, maxMs = 12 * 3600e3) {
+  const t = Date.parse(fetchedAt || '');
+  if (!Number.isFinite(t) || nowMs - t <= maxMs) return '';
+  const days = Math.floor((nowMs - t) / 86400e3);
+  return days < 1 ? 'The saved schedule is more than 12 hours old.' : `The saved schedule is ${days === 1 ? 'a day' : `${days} days`} old.`;
+}
+
 /** The ISS sentence the page prints once the browser has worked it out. */
 export function issSentence(sub, place) {
   if (!sub) return '';
@@ -326,6 +343,12 @@ async function bootIss() {
   const { loadPlaces } = await import('../sky/overplace.js');
   const places = await loadPlaces({ base: '../data/' });
   const epochIso = omm.EPOCH ? `${omm.EPOCH}Z`.replace(/ZZ$/, 'Z') : null;
+  if (issElementsTooOld(epochIso, Date.now())) {
+    // Too old to say where it is now: the static answer stands, and the page says why (CelesTrak: elements are meant to be used near their epoch).
+    say('iss-age', `The saved orbital elements are from ${dateWords(epochIso)}, too old to say where the station is now. See the live map for its position.`);
+    show('iss-live', true);
+    return;
+  }
   const draw = () => {
     const sub = subpoint(omm, Date.now());
     if (!sub) return;
@@ -378,9 +401,10 @@ async function bootStarlink() {
   if (!list) return;
   list.textContent = '';
   const li = (text) => { const el = document.createElement('li'); el.textContent = text; list.append(el); };
+  const stale = scheduleStaleWords(snap && snap.fetched_at, Date.now());
   if (rows.length) for (const r of rows) li(launchRowWords(r));
-  else li('No Starlink launch is in the saved schedule.');
-  say('starlink-launches-date', `Times are yours. Schedule saved ${dateWords(snap.fetched_at)}; launch dates move, so the launch's own card on the map has the latest.`);
+  else li(stale ? 'The saved schedule has no Starlink launch left in it.' : 'No Starlink launch is in the saved schedule.');
+  say('starlink-launches-date', `Times are yours. Schedule saved ${dateWords(snap.fetched_at)}${stale ? ` (${stale.replace(/\.$/, '')})` : ''}; launch dates move, so the launch's own card on the map has the latest.`);
   show('starlink-launches-date', true);
 }
 
