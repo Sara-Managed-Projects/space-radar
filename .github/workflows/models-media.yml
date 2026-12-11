@@ -5,6 +5,7 @@ name: models-media
 on:
   push:
     branches: ["look/models-media"]
+    paths-ignore: ["tools/qa-models/sheets/**"]
 permissions:
   contents: read
 jobs:
