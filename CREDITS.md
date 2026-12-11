@@ -288,7 +288,7 @@ satisfies that with:
 | `1k_uranus_opal_2025.webp` | Uranus, as Hubble saw it (when asked for on its card) | CC BY 4.0 | [NASA, ESA, A.A. Simon, M.H. Wong: Hubble OPAL programme, WFC3/UVIS, 23 October 2025](https://archive.stsci.edu/hlsp/opal/opal-uranus-cycle-33), adapted: calibrated, the unseen southern half filled with the equator's colour; 3 552 B |
 | `2k_neptune.webp` | Neptune | CC BY 4.0 | Solar System Scope |
 | `1k_neptune_opal_2025.webp` | Neptune, as Hubble saw it (when asked for on its card) | CC BY 4.0 | [NASA, ESA, A.A. Simon, M.H. Wong: Hubble OPAL programme, WFC3/UVIS, 24 August 2025](https://archive.stsci.edu/hlsp/opal/opal-neptune-cycle-32), adapted: calibrated, the unseen far north filled; 4 766 B |
-| `2k_stars_milky_way.webp` | the Milky Way sky sphere | CC BY 4.0 | Solar System Scope |
+| `2k_stars_milky_way.webp` | the Milky Way sky sphere | NASA SVS (credit requested) | NASA/Goddard Space Flight Center Scientific Visualization Studio; Gaia DR2: ESA/Gaia/DPAC. Since 2026-12-11 the 4k map box-filtered to 2k: the background without the Hipparcos and Tycho stars (it was Solar System Scope's painting, CC BY 4.0, whose baked stars sat beside the catalogue's; kept at `scripts/data/` as the build's level reference) |
 
 **What could not be verified, stated plainly.** solarsystemscope.com answers HTTP 403 to scripted
 downloads, so these files could not be byte-compared against the origin. Provenance rests on the
@@ -424,6 +424,7 @@ checked against this list by `scripts/check_registry.py`):
 - Earth water mask (4k): Solar System Scope (solarsystemscope.com), CC BY 4.0
 - Earth relief: NOAA National Centers for Environmental Information, ETOPO 2022 Global Relief Model (doi:10.25921/fd45-gt74), CC0
 - Milky Way (4k): NASA/Goddard Space Flight Center Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC
+- Milky Way: NASA/Goddard Space Flight Center Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC
 - Io map: USGS Astrogeology Science Center (Galileo SSI and Voyager), public domain
 - Europa map: USGS Astrogeology Science Center (Voyager and Galileo SSI), public domain
 - Ganymede map: USGS Astrogeology Science Center (Voyager and Galileo SSI), public domain

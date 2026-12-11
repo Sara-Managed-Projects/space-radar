@@ -18,7 +18,8 @@ except ImportError as why:
     sys.exit(0)
 
 ROOT = Path(__file__).resolve().parent.parent
-im = np.asarray(Image.open(ROOT / "site/textures/2k_stars_milky_way.webp").convert("RGB"), dtype=np.float64) / 255
+# a map WITH baked stars, which the cut is for: the old 2k painting (the served 2k is starless since 2026-12-11)
+im = np.asarray(Image.open(ROOT / "scripts/data/sss_2k_stars_milky_way.webp").convert("RGB"), dtype=np.float64) / 255
 
 
 def sh(a, dx, dy):

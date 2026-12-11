@@ -200,11 +200,15 @@ textures:
       - tier: 0
         file: site/textures/2k_stars_milky_way.webp
         px: [2048, 1024]
-        bytes: 60004
+        bytes: 20810
         format: rgb
-        licence: 'CC BY 4.0: "You may use, adapt, and share these textures for any purpose, even commercially."'
-        credit: "Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0"
-        source: "https://www.solarsystemscope.com/textures/ (read 2026-09-28)"
+        # The stars-next package (2026-12-11): the 4k map below, box-filtered to 2k (scripts/build-textures.py). It was Solar System
+        # Scope's painting, whose baked stars sat beside the catalogue's, a little off; this is NASA SVS's background WITHOUT the
+        # Hipparcos and Tycho stars, so the stars on the sky are the measured layer only (the old map is kept at
+        # scripts/data/sss_2k_stars_milky_way.webp as the build's level reference).
+        licence: 'Please give credit for this item to: NASA/Goddard Space Flight Center Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC.'
+        credit: "Milky Way: NASA/Goddard Space Flight Center Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC"
+        source: "https://svs.gsfc.nasa.gov/4851/ (read 2026-09-28)"
       - tier: 1
         file: site/textures/4k/milky_way.webp
         px: [4096, 2048]

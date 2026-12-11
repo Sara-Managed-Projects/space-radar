@@ -266,7 +266,7 @@ const BOOT_2026_09_28 = {
   // from the source JPEG. It was 575 032 B, the largest request of a first visit. Smaller is the one
   // direction this file may move in.
   'textures/2k_earth_clouds.webp': 282674,
-  'textures/2k_stars_milky_way.webp': 60004,
+  'textures/2k_stars_milky_way.webp': 20810,
 };
 const boot = bootFiles(TEXTURES);
 // 34 since 2026-10-05: fifteen more moons wear a map. A moon's tier-0 file is fetched when the moon is
@@ -291,7 +291,7 @@ for (const [f, bytes] of Object.entries(BOOT_2026_09_28)) {
   check(real === bytes, `${f} is ${real} bytes, not the ${bytes} it was: the boot set changed`);
   firstVisit += real;
 }
-check(firstVisit === 575580, `the first visit's textures are ${firstVisit} bytes (575 580 since the day map became a WebP on 2026-10-08; 890 355 since the cloud mask's re-encode of 2026-10-07; 1 182 713 before it)`);
+check(firstVisit === 536386, `the first visit's textures are ${firstVisit} bytes (536 386 since the starless 2k Milky Way of 2026-12-11; 575 580 since the day map became a WebP on 2026-10-08; 890 355 since the cloud mask's re-encode of 2026-10-07; 1 182 713 before it)`);
 // The code that loads the boot set names the same files the manifest calls tier 0.
 const main = readFileSync(join(JS, 'main.js'), 'utf8');
 check(main.includes("milkyWayTexture: 'textures/2k_stars_milky_way.webp'"), 'main.js boots the Milky Way from the tier-0 file');
