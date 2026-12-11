@@ -345,9 +345,9 @@ async function bootIss() {
   const epochIso = omm.EPOCH ? `${omm.EPOCH}Z`.replace(/ZZ$/, 'Z') : null;
   if (issElementsTooOld(epochIso, Date.now())) {
     // Too old to say where it is now: the static answer stands, and the page says why (CelesTrak: elements are meant to be used near their epoch).
-    say('iss-age', `The saved orbital elements are from ${dateWords(epochIso)}, too old to say where the station is now. See the live map for its position.`);
-    show('iss-live', true);
-    return;
+    const lead = document.querySelector('[data-slot="iss-sentence"]');
+    if (lead) lead.textContent = `${lead.textContent.trim()} The saved orbital elements are from ${dateWords(epochIso)}, too old to say where the station is now; the live map has its position.`;
+    return; // the "Where it is now" block stays hidden: it would show dashes
   }
   const draw = () => {
     const sub = subpoint(omm, Date.now());
