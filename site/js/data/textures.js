@@ -182,9 +182,9 @@ export const TEXTURES = [
           2048,
           1024
         ],
-        "bytes": 60004,
+        "bytes": 20810,
         "format": "rgb",
-        "credit": "Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0"
+        "credit": "Milky Way: NASA/Goddard Space Flight Center Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC"
       },
       {
         "tier": 1,

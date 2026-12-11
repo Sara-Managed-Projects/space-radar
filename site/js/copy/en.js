@@ -1925,6 +1925,9 @@ export const COPY = {
     exoticDeparture: {
       pulseSlowed: 'its blink is drawn {n} times slower than it turns, so that an eye can follow it',
       pulseTrue: 'its blink is drawn at the rate it turns',
+      // the stars-next package: a pulsar's two beams (scene/pulsars.js), turning with the blink
+      beams: 'two thin beams sweep round with each turn, as a lighthouse’s do: their shape, width and tilt are illustrative',
+      beamsAxis: 'two thin beams sweep round its spin axis, whose direction is measured from the ring of X-ray light round it (Ng and Romani 2008); their width and tilt from that axis are illustrative',
       portrait: 'while this card is open a model of it is drawn at its place, far larger than it would look from here: the shadow and the light bent round it as its mass makes them, the disc modelled', // 0078 r14-mw-bh
       sstars: 'the stars that circle it are drawn on their measured orbits when you come within about a light-year: 39 of them (S2 from GRAVITY’s fit, the rest from Gillessen and others, 2017), each where the clock puts it on its orbit; their sizes and colours are illustrative, and the picture of the hole gives way to them', // internal #419: the S-stars (scene/sstars.js)
     },

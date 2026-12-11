@@ -138,6 +138,9 @@ exotics:
     dist_ly: 6500
     dist_ly_range: [4900, 8100]
     period_s: 0.033859
+    # The spin axis (the stars-next package): the symmetry axis of the X-ray torus round the pulsar, position angle psi east of north
+    # and inclination zeta to the line of sight, outer torus: Ng & Romani 2008, ApJ 673, 411 (arXiv:0710.4168), Table 2 (read 2026-12-11).
+    spin_axis: {pa_deg: 126.31, incl_deg: 63.03}
     why: "What was left when a star seen exploding in 1054 collapsed: a city-sized star spinning thirty times a second, inside the Crab Nebula (M1)."
     aliases: [PSR B0531+21]
     # Read 2026-11-15, www.jb.man.ac.uk/~pulsar/crab/crab2.txt, row of 15 Sep 2026, MJD 61298: 29.5340803404 Hz, so 33.859 ms. The Crab slows by about 36 ns a day,
@@ -151,6 +154,8 @@ exotics:
     dec: -45° 10′ 35.1545″
     dist_ly: 959
     period_s: 0.089328385024
+    # The spin axis: the X-ray torus's symmetry axis, Ng & Romani 2008, ApJ 673, 411 (arXiv:0710.4168), Table 2 (read 2026-12-11).
+    spin_axis: {pa_deg: 130.63, incl_deg: 63.6}
     why: "The brightest pulsar in the gamma-ray sky, eleven times a second, from a supernova about eleven thousand years ago."
     aliases: [PSR B0833-45]
     source: "https://en.wikipedia.org/wiki/Vela_Pulsar (infobox, read 2026-09-08)"

@@ -361,6 +361,8 @@ export async function boot({ setStatus } = {}) {
   window.addEventListener('sr:layers-ready', () => afterFirstVisit(WORLDLIGHTS_IMPORT_MS, () => {
     starDeep();
     depthNote();
+    // the stars-next package: HYG's stars to magnitude 7.0 (7.5 from tier 1) on the sky sphere, where the 2k panorama's painted ones were
+    if (ctx.starfield && ctx.starfield.loadFaint) ctx.starfield.loadFaint([new URL('../data/faintsky-a.bin', import.meta.url), ...((ctx.quality ? ctx.quality.tier : 0) >= 1 ? [new URL('../data/faintsky-b.bin', import.meta.url)] : [])]);
   }), { once: true });
   // b200-s5-ci: end
   // AT-HYG's stars by octree node round the camera (scene/stars3dtiles.js, forge #140). They are drawn on a rung alone,
@@ -3404,7 +3406,7 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
     if (ctx.portraits) ctx.portraits.update(ctx.camera, t, frameMs);
     {
       const exoticsOn = isLadderStage(stage.worldId) && ctx.isLayerDrawable(layerRec('exotics'));
-      if (ctx.pulsars) ctx.pulsars.update(ctx.camera, ctx.renderer, exoticsOn, nowReal);
+      if (ctx.pulsars) { if (ctx.pulsars.setSelected) ctx.pulsars.setSelected(ctx.selected() ? ctx.selected().id : null); ctx.pulsars.update(ctx.camera, ctx.renderer, exoticsOn, nowReal); }
       else if (exoticsOn) ctx.wantPulsars(); // asks once: the promise is kept
     }
     // 0079 a8: begin

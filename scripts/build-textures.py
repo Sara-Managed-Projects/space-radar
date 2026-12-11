@@ -233,7 +233,7 @@ def build_milky_way(orig: Path, report: dict) -> None:
         rgb = np.stack([np.asarray(Image.fromarray(rgb[..., k]).resize((W, H), Image.BOX)) for k in range(3)], -1)
     rgb = rgb[::-1]  # galactic north to the bottom: the 2k map's convention (scene/starfield.js)
     lum = rgb @ np.array([0.2126, 0.7152, 0.0722], np.float32)
-    ref = np.asarray(Image.open(ROOT / "site/textures/2k_stars_milky_way.webp").convert("RGB"), dtype=np.float32)
+    ref = np.asarray(Image.open(ROOT / "scripts/data/sss_2k_stars_milky_way.webp").convert("RGB"), dtype=np.float32)  # the old 2k painting: the levels this map was matched to
     ref_lum = ref @ np.array([0.2126, 0.7152, 0.0722], np.float32)   # encoded 0..255
     small = np.asarray(Image.fromarray(lum).resize((2048, 1024), Image.BOX))
     curve = match_levels(small.ravel(), ref_lum.ravel())
@@ -249,6 +249,9 @@ def build_milky_way(orig: Path, report: dict) -> None:
     out = np.clip(chroma * lin_target[..., None], 0, 1) ** (1 / 2.2) * 255
     img = Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8))
     report["milky_way.webp"] = save_webp(img, OUT / "milky_way.webp", Q["milky"])
+    # the 2k tier-0 map is this one box-filtered (the stars-next package): the background without the catalogue's stars
+    small2k = img.resize((2048, 1024), Image.BOX)
+    small2k.save(ROOT / "site/textures/2k_stars_milky_way.webp", "WEBP", quality=90, method=6)
 
 
 # --- planets -----------------------------------------------------------------------------------

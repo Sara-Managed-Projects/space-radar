@@ -1177,6 +1177,8 @@ export const COPY = {
     "exoticDeparture": {
       "pulseSlowed": "sein Blinken ist {n}-mal langsamer gezeichnet, als es sich dreht, damit ein Auge ihm folgen kann",
       "pulseTrue": "sein Blinken ist so schnell gezeichnet, wie es sich dreht",
+      "beams": "zwei schmale Strahlen kreisen mit jeder Umdrehung wie die eines Leuchtturms: Form, Breite und Neigung sind illustrativ",
+      "beamsAxis": "zwei schmale Strahlen kreisen um seine Drehachse, deren Richtung aus dem Ring aus Röntgenlicht um ihn gemessen ist (Ng und Romani 2008); ihre Breite und Neigung zu dieser Achse sind illustrativ",
       "portrait": "solange dieser Steckbrief offen ist, wird an seinem Ort ein Modell gezeichnet, viel größer, als es von hier aus aussähe: Schatten und gebogenes Licht, wie seine Masse sie macht, die Scheibe modelliert",
       "sstars": "die Sterne, die es umkreisen, werden auf ihren gemessenen Bahnen gezeichnet, sobald man sich ihm auf etwa ein Lichtjahr nähert: 39 davon (S2 nach GRAVITYs Fit, die übrigen nach Gillessen u. a., 2017), jeder dort, wo ihn die Uhr auf seiner Bahn hinstellt; ihre Größen und Farben sind illustrativ, und das Bild des Lochs weicht vor ihnen zurück"
     },

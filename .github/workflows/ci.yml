@@ -120,6 +120,8 @@ jobs:
         run: python3 scripts/gen_systems_js.py --check && python3 scripts/gen_systems_more_js.py --check
       - name: The famous-stars mirror matches the registry
         run: python3 scripts/gen_stars_notable_js.py --check
+      - name: "the sky sphere's fainter stars: data/faintsky-*.bin match scripts/build_faint_sky.py"
+        run: python3 scripts/build_faint_sky.py --check
       - name: "the white dwarfs that circle bright stars: data/starcompanions.js matches registry/star-companions.yaml"
         run: python3 scripts/gen_star_companions_js.py --check
       - name: "the Be stars' discs: data/bediscs.js matches registry/be-discs.yaml"
@@ -799,6 +801,8 @@ jobs:
         run: node tests/test_spread.mjs
       - name: star colours come from the colorimetric black-body table (internal #279)
         run: node tests/test_starfield_blackbody.mjs
+      - name: "the sky sphere's fainter stars from HYG, after the first visit"
+        run: node tests/test_faint_sky.mjs
       - name: the planet hosts of the Kepler field thin with distance on the rungs (internal #285)
         run: node tests/test_glyph_farfade.mjs
       - name: a shader warm-up survives its material being disposed mid-compile (internal #325)
@@ -1042,6 +1046,8 @@ jobs:
       # the card says by how much; the photographed black holes are drawn while their cards are open.
       - name: A pulsar's pulse is slowed by a power of ten and says so
         run: node tests/test_pulse.mjs
+      - name: "a pulsar's lighthouse beams round its spin axis, the Crab's and Vela's measured"
+        run: node tests/test_pulsar_beams.mjs
       # Spec 0054 task 1: the worlds are physically lit. No cel bands left in the shader, the JS twins
       # of Oren-Nayar and Minnaert hold their physics, every world is exposed for its own sunlight,
       # and the Moon's earthshine is NASA's geometric albedo worked through the Lambert phase law.
