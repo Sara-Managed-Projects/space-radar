@@ -12,13 +12,38 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [keys-www, keys-rest, rerun, sw-desktop, sw-phone]
+        part: [today-ab]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-core >/dev/null
+      - name: Before and after, /today/ (main against perf/tonight-pages-no-three)
+        if: matrix.part == 'today-ab'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          cat tests/vendor/axe.min.js tests/probes/live-perf-a11y.js > /tmp/probe.js
+          mkdir -p out/shots
+          git fetch -q origin main perf/tonight-pages-no-three
+          port=8601
+          for ref in main perf/tonight-pages-no-three; do
+            tag=$( [ $ref = main ] && echo before || echo after )
+            d=/tmp/site-$tag; rm -rf $d; mkdir -p $d; git archive origin/$ref site | tar -x -C $d
+            mkdir -p $d/site/today $d/site/data/thisday
+            curl -s https://www.spaceradar.ai/today/index.html -o $d/site/today/index.html
+            curl -s https://www.spaceradar.ai/data/thisday/12.json -o $d/site/data/thisday/12.json
+            python3 tools/serve.py $d/site $port >/tmp/serve-$tag.log 2>&1 & echo $! > /tmp/serve-$tag.pid
+            sleep 2
+            for size in desktop phone; do
+              f="--width=1440 --height=900 --net=4g"; [ $size = phone ] && f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+              timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/today/index.html" /tmp/probe.js $f --shot=out/shots/today-$tag-$size.png --bytes=out/today-$tag-$size.bytes.json --block=account.spaceradar.ai </dev/null > out/today-$tag-$size.json 2> out/today-$tag-$size.err
+              echo "$tag $size $(python3 -c "import json;d=json.load(open('out/today-$tag-$size.json'));print(d['totalKb'],'KB',d['requests'],'req js',d['bytes'].get('js'),'lcp',d['lcp'],'cls',d['cls'],'tbt',d['tbt'])")"
+            done
+            kill $(cat /tmp/serve-$tag.pid); port=$((port+1))
+          done
       - name: Walk
+        if: matrix.part != 'today-ab'
         env:
           PART: ${{ matrix.part }}
         run: |
