@@ -84,6 +84,11 @@ Object.assign(COPY, {
     row: 'Disc',
     value: 'Measured by interferometry: its size and tilt; its glow is drawn',
   },
+  // scene/stardisc.js: Betelgeuse's Great Dimming, the veil drawn over its southern half in 2019-20, on its card.
+  dimmingVeil: {
+    row: "Great Dimming",
+    value: "In 2019–20 a dust cloud darkened its southern half (VLT/SPHERE, Montargès et al. 2021); drawn as a veil, its shape illustrative",
+  },
   rotators: {
     widthEq: 'Width across the equator',
     widthPole: 'Width pole to pole',

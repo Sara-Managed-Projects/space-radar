@@ -130,10 +130,13 @@ export function seedOf(id) {
  * 0 otherwise), conv (the granulation's temperature swing, a fraction), spots (0..1 how much), spotLat [lo, hi] degrees,
  * faculae, chromo, corona, proms, envelope, glare, seed.
  */
-export function starLook({ teffK, radiusSuns, massSuns, spect, id } = {}) {
+export function starLook({ teffK, radiusSuns, massSuns, spect, id, variableType } = {}) {
   const T = teffK > 0 ? teffK : SUN_TEFF_K;
   const R = radiusSuns > 0 ? radiusSuns : 1;
   let cls = luminosityClass(spect);
+  // A Mira or a semi-regular variable (the GCVS type, data/variables.json) is an evolved giant whatever its estimated width says
+  // (Mira's catalogue magnitude is one moment of an eight-magnitude swing, and its class string, M5e-M9e, names no class).
+  if (!cls && /^(M|SR|L)/.test(String(variableType || ''))) cls = 'III';
   if (!cls) cls = R < 0.05 ? 'D' : R > 150 ? 'I' : R > 8 ? 'III' : 'V';
   const M = massSuns > 0 ? massSuns : massGuessSuns(R, cls); // a planet host's mass is in its table
   const conv01 = 1 - smooth(6500, 7500, T);                 // 1 with a convective envelope, 0 without

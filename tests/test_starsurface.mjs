@@ -30,6 +30,7 @@ const noClass = S.starLook({ teffK: 3500, radiusSuns: 600, spect: '', id: 'x' })
 check(sun.kind === 'dwarf' && proxima.kind === 'dwarf' && betel.kind === 'supergiant' && arct.kind === 'giant' && rigel.kind === 'hot' && sirius.kind === 'hot' && wd.kind === 'white-dwarf',
   `kinds: sun ${sun.kind}, proxima ${proxima.kind}, betelgeuse ${betel.kind}, arcturus ${arct.kind}, rigel ${rigel.kind}, sirius ${sirius.kind}, sirius b ${wd.kind}`);
 check(S.starLook({ teffK: 4900, radiusSuns: 3.43, spect: 'K IV', id: 'algol-b' }).kind === 'giant' && S.starLook({ teffK: 6530, radiusSuns: 2.05, spect: 'F5IV-V', id: 'x' }).kind === 'dwarf', 'a large subgiant (Algol B) is a giant; Procyon (IV-V, 2 Suns) a dwarf');
+check(S.starLook({ teffK: 4826, radiusSuns: 7, spect: 'M5e-M9e', id: 'hip-10826', variableType: 'M' }).kind === 'giant' && S.starLook({ teffK: 4826, radiusSuns: 7, spect: 'M5e-M9e', id: 'x' }).kind === 'dwarf', 'Mira, with no class in its spectral string, is a giant by its variable type');
 check(noClass.kind === 'supergiant', 'no class: a cool star hundreds of Suns wide is taken as a supergiant');
 
 // the Sun's granules: ~700 across its radius (1 300 km of 695 700)
@@ -102,6 +103,18 @@ check(S.seedOf('hip-27989') !== S.seedOf('hip-24436') && S.seedOf('a') === S.see
   check(big.look === 'hot' && big.u.uDetail.value === 0, 'Sirius is a hot star; tier 0 draws no cells');
   stage.setWorld(was);
   disc.dispose();
+}
+
+// a variable star's close-up follows the card's light curve (sky/variables.js), compressed so a Mira at minimum is dim, not black
+{
+  const disc = readFileSync(join(ROOT, 'site/js/scene/stardisc.js'), 'utf8');
+  check(/import\('\.\.\/sky\/variables\.js'\)/.test(disc) && /varModel\.magAt\(varRow, t\)/.test(disc) && /col \*= uVar; midLight \*= uVar;/.test(disc), 'the disc reads the light curve on the clock and scales its light');
+  check(/Math\.pow\(10, -0\.4 \* \(m - varRow\.max\) \/ comp\)/.test(disc) && /\(varRow\.min - varRow\.max\) \/ 2\.5/.test(disc), 'the flux ratio compressed by the swing');
+  check(/uVeil > 0\.0/.test(disc) && /Number\(record\.meta\.hip\) === 27989/.test(disc), 'Betelgeuse\'s Great Dimming veil, for Betelgeuse only');
+  const k = Math.pow(10, -0.4 * (10.1 - 2.0) / Math.min(3.5, (10.1 - 2.0) / 2.5));
+  check(k > 0.05 && k < 0.12, `Mira at minimum (10.1 against 2.0 at maximum) keeps ${(k * 100).toFixed(0)} % of its light on screen, not 0.06 %`);
+  const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
+  check(/createStarDisc\(scene, \{[^}]*clock: \(\) =>/.test(main), 'main.js gives the disc the map\'s clock');
 }
 
 if (problems.length) { console.error('star surface FAILED:\n  - ' + problems.join('\n  - ')); process.exit(1); }
