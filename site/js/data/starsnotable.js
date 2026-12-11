@@ -419,13 +419,19 @@ export const STARS_NOTABLE = [
     "hip": 26727,
     "name": "Alnitak",
     "why": "The brightest class O star in the night sky, at the eastern end of Orion's Belt. The system is bathed in the nebulosity of IC 434.",
-    "source": "https://en.wikipedia.org/wiki/Alnitak (read 2026-11-04)"
+    "source": "https://en.wikipedia.org/wiki/Alnitak (read 2026-11-04)",
+    "dist_ly": 1262,
+    "dist_err_ly": 176,
+    "dist_source": "Hummel et al. 2013, A&A 554, A52, https://www.aanda.org/articles/aa/full_html/2013/06/aa21434-13/aa21434-13.html: 387 ± 54 parsecs (HYG's Hipparcos 225 parsecs disagrees; the figure is as quoted in arXiv:2405.14943, read 2026-12-11)"
   },
   {
     "hip": 25930,
     "name": "Mintaka",
     "why": "The westernmost star of Orion's Belt, five hot stars in one system. In 1904 a calcium line in its spectrum gave the first detection of the interstellar medium.",
-    "source": "https://en.wikipedia.org/wiki/Mintaka (read 2026-11-04)"
+    "source": "https://en.wikipedia.org/wiki/Mintaka (read 2026-11-04)",
+    "dist_ly": 1243,
+    "dist_err_ly": 26,
+    "dist_source": "Oplištilová et al. 2023, A&A 672, A31, https://www.aanda.org/articles/aa/full_html/2023/04/aa45272-22/aa45272-22.html: 381 ± 8 parsecs, the centre of Orion OB1b (HYG's Hipparcos 212 parsecs is far off), read 2026-12-11"
   },
   {
     "hip": 25336,
