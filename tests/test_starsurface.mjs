@@ -30,6 +30,7 @@ const noClass = S.starLook({ teffK: 3500, radiusSuns: 600, spect: '', id: 'x' })
 check(sun.kind === 'dwarf' && proxima.kind === 'dwarf' && betel.kind === 'supergiant' && arct.kind === 'giant' && rigel.kind === 'hot' && sirius.kind === 'hot' && wd.kind === 'white-dwarf',
   `kinds: sun ${sun.kind}, proxima ${proxima.kind}, betelgeuse ${betel.kind}, arcturus ${arct.kind}, rigel ${rigel.kind}, sirius ${sirius.kind}, sirius b ${wd.kind}`);
 check(S.starLook({ teffK: 4900, radiusSuns: 3.43, spect: 'K IV', id: 'algol-b' }).kind === 'giant' && S.starLook({ teffK: 6530, radiusSuns: 2.05, spect: 'F5IV-V', id: 'x' }).kind === 'dwarf', 'a large subgiant (Algol B) is a giant; Procyon (IV-V, 2 Suns) a dwarf');
+check(S.starLook({ teffK: 4826, radiusSuns: 7, spect: 'M5e-M9e', id: 'hip-10826', variableType: 'M' }).kind === 'giant' && S.starLook({ teffK: 4826, radiusSuns: 7, spect: 'M5e-M9e', id: 'x' }).kind === 'dwarf', 'Mira, with no class in its spectral string, is a giant by its variable type');
 check(noClass.kind === 'supergiant', 'no class: a cool star hundreds of Suns wide is taken as a supergiant');
 
 // the Sun's granules: ~700 across its radius (1 300 km of 695 700)

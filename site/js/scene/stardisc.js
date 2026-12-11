@@ -379,8 +379,15 @@ export function createStarDisc(scene, opts = {}) {
     material.uniforms.uColour.value.setRGB(rgb[0], rgb[1], rgb[2], THREE.SRGBColorSpace);
     material.uniforms.uSize.value = radiusUnits * EXTENT;
     material.uniforms.uTeff.value = physical.teffK > 0 ? physical.teffK : SUN_TEFF_K;
+    // A variable star (data/variables.json), by its Hipparcos number or its name, as the card finds it (ui/varcurve.js variableFor).
+    varRow = null;
+    if (varRows && record) {
+      const md = record.meta || {};
+      const hip = Number(md.hip || (/^hip-(\d+)$/.exec(String(record.id || '')) || [])[1]);
+      varRow = (hip > 0 && varRows.find((x) => x.hip === hip)) || varRows.find((x) => x.name && x.name.toLowerCase() === String(record.name || '').trim().toLowerCase()) || null;
+    }
     // The surface's look, from its kind (scene/starsurface.js): what a star of this temperature, radius and class shows.
-    look = starLook({ teffK: physical.teffK, radiusSuns: physical.radiusKm / SUN_RADIUS_KM, spect: record.meta && record.meta.spect, id: record.id });
+    look = starLook({ teffK: physical.teffK, radiusSuns: physical.radiusKm / SUN_RADIUS_KM, spect: record.meta && record.meta.spect, id: record.id, variableType: varRow ? varRow.type : null });
     const un = material.uniforms;
     un.uGiant.value = look.giantCells; un.uSoft.value = look.soft; un.uConv.value = look.conv; un.uSpots.value = look.spots; un.uSpotDT.value = look.spotDT; un.uSpotScale.value = look.spotScale;
     un.uSpotLat.value.set(Math.sin(look.spotLat[0] * DEG), Math.sin(look.spotLat[1] * DEG));
@@ -401,13 +408,6 @@ export function createStarDisc(scene, opts = {}) {
         material.uniforms.uBe.value = 1;
         material.uniforms.uBeR.value = be.disc_hwhm_stars;
       }
-    }
-    // A variable star (data/variables.json), by its Hipparcos number or its name, as the card finds it (ui/varcurve.js variableFor).
-    varRow = null;
-    if (varRows && record) {
-      const md = record.meta || {};
-      const hip = Number(md.hip || (/^hip-(\d+)$/.exec(String(record.id || '')) || [])[1]);
-      varRow = (hip > 0 && varRows.find((x) => x.hip === hip)) || varRows.find((x) => x.name && x.name.toLowerCase() === String(record.name || '').trim().toLowerCase()) || null;
     }
     // A flattened star: the shape, the darkening law and the axis, as the paper has them. A frame other than the Sun's is not drawn flat.
     poleScene = null;
