@@ -17,7 +17,9 @@ const marks = performance.getEntriesByType('mark').filter((m) => m.startTime < l
 const scriptsBefore = {}; for (const f of loaf) { if (f.startTime > lift) continue; for (const s of f.scripts || []) { const k = (s.sourceURL || '').replace(location.origin, '').split('?')[0] + ' ' + (s.invoker || '').slice(0, 40); scriptsBefore[k] = (scriptsBefore[k] || 0) + s.duration; } }
 const topScripts = Object.entries(scriptsBefore).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, v]) => [k, Math.round(v)]);
 const lastJs = before.filter((r) => kind(r.u) === 'js').sort((a, b) => b.e - a.e).slice(0, 5);
-return { lift, html: [Math.round(nav.responseStart), Math.round(nav.responseEnd)], dcl: Math.round(nav.domContentLoadedEventEnd), sum, lastJs,
+const fcpE = performance.getEntriesByType('paint').find((p) => p.name === 'first-contentful-paint');
+const cls = await new Promise((r2) => { let v = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) v += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch { } setTimeout(() => r2(+v.toFixed(4)), 300); });
+return { fcp: fcpE ? Math.round(fcpE.startTime) : null, cls, lift, html: [Math.round(nav.responseStart), Math.round(nav.responseEnd)], dcl: Math.round(nav.domContentLoadedEventEnd), sum, lastJs,
   longTasksBefore: lt.filter((e) => e.startTime < lift).map((e) => [Math.round(e.startTime), Math.round(e.duration)]),
   busyBeforeMs: Math.round(lt.filter((e) => e.startTime < lift).reduce((s, e) => s + e.duration, 0)), topScripts, marks,
   waterfall: before.sort((a, b) => a.s - b.s).map((r) => [r.s, r.e, r.kb, r.u.slice(0, 70)]) };

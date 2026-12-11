@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [boot-ab]
+        part: [boot-pr]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -239,6 +239,32 @@ jobs:
             done
             kill $pid; port=$((port+1))
           done
+      - name: Boot before and after perf/boot-preload-early (each ref's served tree, gzip on the fly, three runs each, a phone)
+        if: matrix.part == 'boot-pr'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          git fetch -q origin main perf/boot-preload-early
+          f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          port=8711
+          for ref in main perf/boot-preload-early; do
+            tag=$( [ $ref = main ] && echo before || echo after )
+            git worktree add -q /tmp/w-$tag origin/$ref
+            ( cd /tmp/w-$tag && python3 scripts/minify_site.py --out /tmp/s-$tag --tree --esbuild auto --node node >/tmp/minify-$tag.log 2>&1 ) || tail -5 /tmp/minify-$tag.log
+            python3 tests/probes/live-perf/gzserve.py /tmp/s-$tag $port & pid=$!; sleep 1.5
+            for i in 1 2 3; do
+              timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?sw=0" tests/probes/live-perf/boot-trace.js $f --shot=out/boot-$tag-$i.png --block=celestrak.org,ll.thespacedevs.com,account.spaceradar.ai </dev/null > out/boot-$tag-$i.json 2>/dev/null
+              echo "$tag run $i $(python3 -c "import json;d=json.load(open('out/boot-$tag-$i.json'));j=d['sum'].get('js',{});print('lift',d['lift'],'fcp',d['fcp'],'cls',d['cls'],'firstJs',min([x[0] for x in d['waterfall'] if '.js' in x[3]] or [0]),'jsEnd',j.get('lastEnd'),'jsKB',j.get('kb'))")"
+            done
+            kill $pid; port=$((port+1))
+          done
+          timeout 300 node tools/cdp.mjs "http://127.0.0.1:8799/" /dev/null >/dev/null 2>&1 || true
+          python3 tests/probes/live-perf/gzserve.py /tmp/s-after 8720 & pid=$!; sleep 1.5
+          timeout 300 node tools/cdp.mjs "http://127.0.0.1:8720/?sw=0" tests/probes/live-perf/boot-trace.js --width=1440 --height=900 --net=4g --shot=out/boot-after-desktop.png --block=celestrak.org,ll.thespacedevs.com,account.spaceradar.ai </dev/null > out/boot-after-desktop.json 2>/dev/null; kill $pid
+          python3 tests/probes/live-perf/gzserve.py /tmp/s-before 8721 & pid=$!; sleep 1.5
+          timeout 300 node tools/cdp.mjs "http://127.0.0.1:8721/?sw=0" tests/probes/live-perf/boot-trace.js --width=1440 --height=900 --net=4g --shot=out/boot-before-desktop.png --block=celestrak.org,ll.thespacedevs.com,account.spaceradar.ai </dev/null > out/boot-before-desktop.json 2>/dev/null; kill $pid
+          for t in before after; do echo "desktop $t $(python3 -c "import json;d=json.load(open('out/boot-$t-desktop.json'));print('lift',d['lift'],'fcp',d['fcp'],'cls',d['cls'])")"; done
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
