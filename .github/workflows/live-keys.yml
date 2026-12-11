@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [today-ab]
+        part: [account-ab]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,8 +42,43 @@ jobs:
             done
             kill $(cat /tmp/serve-$tag.pid); port=$((port+1))
           done
+      - name: Before and after, account home (the live page, then the same with internal perf/account-no-shift's CSS change)
+        if: matrix.part == 'account-ab'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          cat tests/vendor/axe.min.js tests/probes/live-perf-a11y.js > /tmp/probe.js
+          mkdir -p out/shots
+          for tag in before after; do
+            d=/tmp/acc-$tag; rm -rf $d; mkdir -p $d/assets
+            curl -s https://account.spaceradar.ai/ -o $d/index.html
+            for a in $(grep -o '/assets/[^"]*' $d/index.html | sort -u); do curl -s https://account.spaceradar.ai$a -o $d$a; done
+            css=$(ls $d/assets/account.*.css)
+            if [ $tag = after ]; then
+              python3 - "$css" <<'PY'
+          import sys
+          p = sys.argv[1]; s = open(p).read()
+          old_body = '.ac-body{display:grid;'
+          old_hide = '[data-ac-state=checking] [data-when],[data-when][hidden]{display:none}'
+          assert old_body in s and old_hide in s
+          s = s.replace(old_body, '.ac-body{position:relative;display:grid;', 1)
+          s = s.replace(old_hide, '[data-ac-state=checking] [data-when]:not([data-when=out]){display:none}[data-ac-state=checking] [data-when=out]{visibility:hidden}[data-ac-state=checking]:has(>section[data-when=out]):not(:has(>.ac-expired:not([hidden])))>.ac-status{position:absolute;inset-inline:0;top:0}[data-when][hidden]{display:none}', 1)
+          open(p, 'w').write(s)
+          PY
+            fi
+          done
+          port=8641
+          for tag in before after; do
+            python3 tools/serve.py /tmp/acc-$tag $port >/tmp/serve-$tag.log 2>&1 & pid=$!; sleep 2
+            for size in desktop phone; do
+              f="--width=1440 --height=900 --net=4g"; [ $size = phone ] && f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+              timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/" /tmp/probe.js $f --shot=out/shots/account-$tag-$size.png --block=account.spaceradar.ai </dev/null > out/account-$tag-$size.json 2> out/account-$tag-$size.err
+              echo "$tag $size $(python3 -c "import json;d=json.load(open('out/account-$tag-$size.json'));print('cls',d['cls'],d['shifts'],'lcp',d['lcp'])")"
+            done
+            kill $pid; port=$((port+1))
+          done
       - name: Walk
-        if: matrix.part != 'today-ab'
+        if: matrix.part != 'today-ab' && matrix.part != 'account-ab'
         env:
           PART: ${{ matrix.part }}
         run: |
