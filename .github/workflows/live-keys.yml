@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [tree-flow]
+        part: [tree-thumbs]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -334,6 +334,27 @@ jobs:
             fi
             kill $pid
           done
+      - name: Tree drawer tiles, live (drawn one by one) against pictures made ahead of time (proxy, /app/* and /img/thumbs/ swapped), three runs each
+        if: matrix.part == 'tree-thumbs'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          python3 tests/probes/live-perf/treeproxy.py tests/probes/live-perf/thumbapp 8753 - tests/probes/live-perf/thumbs & pid=$!; sleep 2
+          curl -s -o /dev/null "http://127.0.0.1:8753/?build=1"
+          P="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"; D="--width=1440 --height=900 --net=4g"
+          for i in 1 2 3; do
+            for tag in before after; do
+              u="https://tree.spaceradar.ai/?build=1"; [ $tag = after ] && u="http://127.0.0.1:8753/?build=1"
+              for dev in phone desktop; do
+                f=$P; [ $dev = desktop ] && f=$D
+                shot=""; [ $i = 1 ] && shot="--shot-dir=out/shots-$tag-$dev"
+                timeout 400 node tools/cdp.mjs "$u" tests/probes/live-perf/tiles.js $f $shot --block=account.spaceradar.ai </dev/null > out/th-$tag-$dev-$i.json 2>/dev/null
+                echo "$tag $dev $i $(python3 -c "import json;d=json.load(open('out/th-$tag-$dev-$i.json'));print(d['trayAt'],{k:(v['allShownMs'],v['shownBy300ms'],v['tiles']) for k,v in d['groups'].items()},d['thumbKb'])" 2>&1 | tail -1)"
+              done
+            done
+          done
+          kill $pid
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:

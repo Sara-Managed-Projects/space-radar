@@ -2,7 +2,9 @@
 # APPDIR's own app-*.js. Gzips text for the browser, as the CDN does.
 import gzip, http.server, os, re, sys, urllib.request, urllib.error
 APP, PORT = sys.argv[1], int(sys.argv[2])
-TEX = sys.argv[3] if len(sys.argv) > 3 else None
+TEX = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != '-' else None
+# THUMBS (4th): a folder of <id>.webp served at /img/thumbs/ and named on #tree-app, as tree/build.mjs does
+THUMBS = sys.argv[4] if len(sys.argv) > 4 else None
 ENTRY = next(f for f in os.listdir(APP) if f.startswith('app-'))
 LIVE = 'https://tree.spaceradar.ai'
 CACHE = {}
@@ -28,11 +30,17 @@ class H(http.server.BaseHTTPRequestHandler):
                 code, ct, body = 200, 'text/javascript; charset=utf-8', open(f, 'rb').read()
             else:
                 code, ct, body = 404, 'text/plain', b''
+        elif THUMBS and path.startswith('/img/thumbs/'):
+            f = os.path.join(THUMBS, os.path.basename(path.split('?')[0]))
+            code, ct, body = (200, 'image/webp', open(f, 'rb').read()) if os.path.isfile(f) else (404, 'text/plain', b'')
         elif TEX and path.startswith('/tex/') and os.path.isfile(os.path.join(TEX, path[5:].split('?')[0])):
             code, ct, body = 200, 'image/webp', open(os.path.join(TEX, path[5:].split('?')[0]), 'rb').read()
         else:
             code, ct, body = live(path)
             if 'text/html' in ct:
+                if THUMBS:
+                    ids = ','.join(sorted(f[:-5] for f in os.listdir(THUMBS) if f.endswith('.webp')))
+                    body = body.replace(b'<div id="tree-app"></div>', ('<div id="tree-app" data-thumbs="/img/thumbs/" data-thumb-ids="%s" data-thumb-v="probe"></div>' % ids).encode())
                 body = re.sub(rb'/app/app-[A-Za-z0-9]+\.js', ('/app/' + ENTRY).encode(), body)
         gz = 'gzip' in self.headers.get('Accept-Encoding', '') and re.search(r'text|javascript|json|svg|xml', ct)
         if gz:
