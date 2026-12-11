@@ -138,6 +138,10 @@ for (const f of files) {
   check(!/#[0-9a-f]{3,8}\b/i.test(css.replace(/%23[0-9a-f]{6}/gi, '')), 'no colour literal in the set but the chevron\'s, inside its data URL');
   // The orbit pill (2026-11-24, the models catalog's filters): 44 px on every screen, as the kit's, and its ring stands still.
   check(/\.ui-orbit\{[^}]*min-height:44px/.test(css) && !/\.ui-orbit[^{]*\{[^}]*animation/.test(css), '.ui-orbit is 44 px everywhere and nothing in it turns');
+  // The filter row's orbit pills turn only while pointed at or focused, never on their own (review of 11 Dec 2026: an 18 s endless
+  // spin on every journal, games, models, video and Lab hub page; the house rule is that nothing loops).
+  const stat = readFileSync(join(ROOT, 'site/css/static.css'), 'utf8');
+  check(!/[{}]\.orb::after\{animation/.test(stat) && /\.orbits :is\(a,button\):is\(:hover,:focus-visible\) \.orb::after\{animation/.test(stat), 'the orbit pills turn only while pointed at or focused');
 }
 
 // --- 6. Games is on the rail (the maintainer, 2026-11-11), not in the explore panel's head -----------------------------
