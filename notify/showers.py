@@ -21,7 +21,7 @@ SHOWERS = [
     {"id": "alpha-capricornids", "display": "Alpha Capricornids", "peak": "07-31", "peaks": {"2026": "07-31", "2027": "07-31", "2028": "07-31"}},
     {"id": "southern-delta-aquariids", "display": "Southern Delta Aquariids", "peak": "07-31", "peaks": {"2026": "07-31", "2027": "07-31", "2028": "07-31"}},
     {"id": "perseids", "display": "Perseids", "peak": "08-12", "peaks": {"2026": "08-12", "2027": "08-13", "2028": "08-12"}},
-    {"id": "draconids", "display": "Draconids", "peak": "10-09", "peaks": {"2026": "10-09", "2027": "10-09", "2028": "10-08"}},
+    {"id": "draconids", "display": "Draconids", "peak": "10-09", "peaks": {"2026": "10-08", "2027": "10-08", "2028": "10-08"}},
     {"id": "orionids", "display": "Orionids", "peak": "10-21", "peaks": {"2026": "10-21", "2027": "10-22", "2028": "10-21"}},
     {"id": "southern-taurids", "display": "Southern Taurids", "peak": "11-05", "peaks": {"2026": "11-05", "2027": "11-06", "2028": "11-05"}},
     {"id": "northern-taurids", "display": "Northern Taurids", "peak": "11-12", "peaks": {"2026": "11-12", "2027": "11-13", "2028": "11-12"}},
