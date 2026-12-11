@@ -1,4 +1,4 @@
-# Throwaway (never merged): keyboard-only walk of the live sites, 11 Dec 2026 review.
+# Throwaway (never merged): keyboard-only walk, re-runs and the map's repeat visit, 11 Dec 2026 review.
 name: live-keys
 on:
   push:
@@ -6,36 +6,56 @@ on:
 permissions:
   contents: read
 jobs:
-  keys:
+  run:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        shard: [www, rest]
+        part: [keys-www, keys-rest, rerun, sw-desktop, sw-phone]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-core >/dev/null
-      - name: Tab through every page
+      - name: Walk
         env:
-          SHARD: ${{ matrix.shard }}
+          PART: ${{ matrix.part }}
         run: |
           set +e
           export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
-          mkdir -p out
-          while read -r name url; do
-            [ -z "$name" ] && continue
-            if [ "$SHARD" = www ]; then case "$name" in www-*) ;; *) continue ;; esac; else case "$name" in www-*) continue ;; esac; fi
-            mkdir -p out/$name
-            timeout 400 node tools/cdp.mjs "$url" tests/probes/live-keys.js --width=1440 --height=900 --net=4g --shot-dir=out/$name --block=celestrak.org,ll.thespacedevs.com </dev/null > out/$name.json 2> out/$name.err || echo "fail $name"
-            echo "$name $(head -c 200 out/$name.json)"
-          done < tests/probes/live-perf/urls.txt
+          B=--block=celestrak.org,ll.thespacedevs.com
+          D="--width=1440 --height=900 --net=4g"; P="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          cat tests/vendor/axe.min.js tests/probes/live-perf-a11y.js > /tmp/probe.js
+          mkdir -p out/shots
+          case "$PART" in
+            keys-*)
+              while read -r name url; do
+                [ -z "$name" ] && continue
+                case "$name" in *trip*) continue ;; esac
+                if [ "$PART" = keys-www ]; then case "$name" in www-*) ;; *) continue ;; esac; else case "$name" in www-*) continue ;; esac; fi
+                mkdir -p out/$name
+                timeout 400 node tools/cdp.mjs "$url" tests/probes/live-keys.js $D --shot-dir=out/$name $B </dev/null > out/$name.json 2> out/$name.err || echo "fail $name"
+                echo "$name $(head -c 200 out/$name.json)"
+              done < tests/probes/live-perf/urls.txt ;;
+            rerun)
+              for spec in "desktop www-legal https://www.spaceradar.ai/legal/" "desktop www-map-he https://www.spaceradar.ai/he/" "phone www-map-he https://www.spaceradar.ai/he/" "phone games https://games.spaceradar.ai/" "phone models https://models.spaceradar.ai/" "phone wallpaper https://wallpaper.spaceradar.ai/" "desktop account https://account.spaceradar.ai/" "phone account https://account.spaceradar.ai/" "desktop wiki https://wiki.spaceradar.ai/"; do
+                set -- $spec; f=$D; [ $1 = phone ] && f=$P
+                timeout 400 node tools/cdp.mjs "$3" /tmp/probe.js $f --shot=out/shots/$1-$2.png $B --bytes=out/$1-$2.bytes.json </dev/null > out/$1-$2.json 2> out/$1-$2.err || echo "fail $2"
+                echo "$1 $2 $(head -c 300 out/$1-$2.json)"
+              done ;;
+            sw-*)
+              f=$D; [ $PART = sw-phone ] && f=$P
+              prof=$(mktemp -d)
+              timeout 400 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/sw-wait.js $f --profile=$prof $B </dev/null > out/$PART-first.json 2> out/$PART-first.err
+              cat out/$PART-first.json
+              timeout 400 node tools/cdp.mjs "https://www.spaceradar.ai/" /tmp/probe.js $f --profile=$prof $B --bytes=out/$PART-second.bytes.json </dev/null > out/$PART-second.json 2> out/$PART-second.err
+              head -c 600 out/$PART-second.json ;;
+          esac
           true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: keys-${{ matrix.shard }}
+          name: ${{ matrix.part }}
           path: out/
           retention-days: 7

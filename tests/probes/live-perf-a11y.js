@@ -9,7 +9,7 @@ const out = { url: location.href, w: innerWidth, h: innerHeight, dpr: devicePixe
 const lcp = await get('largest-contentful-paint'), ls = await get('layout-shift'), loaf = await get('long-animation-frame'), lt = await get('longtask');
 const paint = performance.getEntriesByType('paint'), nav = performance.getEntriesByType('navigation')[0] || {};
 const last = lcp[lcp.length - 1];
-const desc = (el) => { if (!el) return ''; let s = el.tagName.toLowerCase(); if (el.id) s += '#' + el.id; else if (typeof el.className === 'string' && el.className) s += '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.'); return s; };
+const desc = (el) => { if (!el) return ''; if (!el.tagName) return '#text'; let s = el.tagName.toLowerCase(); if (el.id) s += '#' + el.id; else if (typeof el.className === 'string' && el.className) s += '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.'); return s; };
 Object.assign(out, {
   ttfb: Math.round(nav.responseStart || 0), dcl: Math.round(nav.domContentLoadedEventEnd || 0), load: Math.round(nav.loadEventEnd || 0),
   fcp: Math.round((paint.find((p) => p.name === 'first-contentful-paint') || {}).startTime || 0),
@@ -93,6 +93,7 @@ if (matchMedia('(pointer: coarse)').matches) {
 }
 // Motion that keeps running.
 out.infiniteAnimations = document.getAnimations().filter((a) => { try { return a.effect && a.effect.getTiming().iterations === Infinity && a.playState === 'running'; } catch { return false; } }).map((a) => desc(a.effect.target) + ' ' + (a.animationName || '')).slice(0, 8);
+out.sw = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
 out.reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 out.autoplayVideos = [...document.querySelectorAll('video')].filter((v) => !v.paused).length;
 out.landmarks = { main: document.querySelectorAll('main, [role=main]').length, h1: document.querySelectorAll('h1').length, skip: !!document.querySelector('a[href="#main"], a.skip, a[class*=skip]') };

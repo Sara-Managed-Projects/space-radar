@@ -4,10 +4,12 @@ await new Promise((r) => (document.readyState === 'complete' ? r() : addEventLis
 const isMap = /www\./.test(location.host) && (location.pathname === '/' || /^\/(he|ar|es|de|fr|pt|ru|uk|zh|hi)\/$/.test(location.pathname));
 await sleep(isMap ? 15000 : 3500);
 const out = { url: location.href, lang: document.documentElement.lang, dir: document.documentElement.dir || '', w: innerWidth };
-const desc = (el) => { if (!el || el === document.body) return 'body'; let s = el.tagName.toLowerCase(); if (el.id) s += '#' + el.id; else if (typeof el.className === 'string' && el.className.trim()) s += '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.'); const name = (el.getAttribute('aria-label') || el.textContent || el.value || '').trim().replace(/\s+/g, ' ').slice(0, 28); return s + (name ? ' "' + name + '"' : ''); };
+const deep = () => { let a = document.activeElement; while (a && a.shadowRoot && a.shadowRoot.activeElement) a = a.shadowRoot.activeElement; return a; };
+const desc = (el) => { if (!el || el === document.body) return 'body'; if (!el.tagName) return '#text'; let s = el.tagName.toLowerCase(); if (el.id) s += '#' + el.id; else if (typeof el.className === 'string' && el.className.trim()) s += '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.'); const name = (el.getAttribute('aria-label') || el.textContent || el.value || '').trim().replace(/\s+/g, ' ').slice(0, 28); return s + (name ? ' "' + name + '"' : ''); };
 // The consent notice takes focus on a first visit: note it, then close it the privacy-preserving way with Escape.
-out.focusAtStart = desc(document.activeElement);
-const dlg = document.querySelector('[role=dialog]:not([hidden]), dialog[open]');
+out.focusAtStart = desc(deep());
+const host = document.getElementById('sr-platform');
+const dlg = document.querySelector('[role=dialog]:not([hidden]), dialog[open]') || (host && host.shadowRoot && host.shadowRoot.querySelector('[role=dialog]:not([hidden]), dialog[open]'));
 out.dialogAtStart = dlg ? desc(dlg) + ' modal=' + dlg.getAttribute('aria-modal') : null;
 if (dlg) { await cdpInput('key', 'Escape'); await sleep(500); out.dialogClosedByEscape = !(dlg.isConnected && getComputedStyle(dlg).display !== 'none' && !dlg.hidden && dlg.getBoundingClientRect().height > 0); }
 document.activeElement && document.activeElement.blur && document.activeElement.blur();
@@ -17,7 +19,7 @@ const seen = new Map(); let loops = 0; let shots = 0;
 const MAX = isMap ? 90 : 70;
 for (let i = 0; i < MAX; i++) {
   await cdpInput('key', 'Tab'); await sleep(isMap ? 260 : 120);
-  const el = document.activeElement;
+  const el = deep();
   if (!el || el === document.body) { seq.push('body'); continue; }
   const d = desc(el); seq.push(d);
   seen.set(el, (seen.get(el) || 0) + 1);
