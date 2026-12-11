@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Milky Way Address | Space Radar Lab</title>
-<meta name="description" content="Earth is about 27,000 light-years from the centre of our galaxy, in a quiet outer arm.">
+<meta name="description" content="Earth is about 27,000 light-years from the centre of our galaxy, in a minor arm called the Orion Arm.">
 <meta name="sr-lab-category" content="Scale and distance">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0e14">
@@ -28,7 +28,7 @@
 <main id="main" class="sim">
 <p class="micro" id="cat"></p>
 <h1 id="h">Milky Way Address</h1>
-<p class="lead" id="lesson">Earth is about 27,000 light-years from the centre of our galaxy, in a quiet outer arm.</p>
+<p class="lead" id="lesson">Earth is about 27,000 light-years from the centre of our galaxy, in a minor arm called the Orion Arm.</p>
 <div class="stage"><canvas id="c" role="img" aria-label="Milky Way Address"></canvas></div>
 <p class="line" id="line"></p>
 <noscript><p class="ns">This simulator needs JavaScript. It is one small file, with no libraries and no network requests: read it with View source.</p></noscript>
@@ -57,6 +57,7 @@
 Sources, read on 2026-10-10 from Wikipedia, Milky Way (https://en.wikipedia.org/wiki/Milky_Way):
  "the Sun lies at an estimated distance of 27.14 ± 0.46 kly (8.32 ± 0.14 kpc)" from the Galactic Center (also "about 27,000 light-years"; the often-quoted 26,000 is an older figure);
  the Sun is "on the inner edge of the Orion Arm"; diameter "estimated at 26.8 ± 1.1 kiloparsecs (87,400 ± 3,600 light-years)".
+Rounding in the text: the Sun's 27,140 ly is shown as about 27,000 (the GRAVITY S2-orbit distance, 8,275 pc = 26,990 ly, A&A 647, A59, https://www.mpe.mpg.de/6588951/The-black-hole, is within 1 %), and the 87,400 ly disc, a 1997 estimate by comparison with other galaxies, as about 87,000; the edge of a disc is not sharp, so 62 % is illustrative.
 Maths: disc radius = 87,400 / 2 = 43,700 ly; the Sun sits at 27,140 / 43,700 = 62 % of the way out; light covers one light-year per year, so light from the centre needs 27,140 years.
 -->
 <script>
@@ -70,8 +71,8 @@ const D=27140,RD=43700,CX=540,CY=930,K0=480/RD,SA=-Math.PI/4;
 const ARM=(()=>{let s=17;const r=()=>(s=(s*16807)%2147483647)/2147483647,a=[];for(let i=0;i<900;i++){const arm=i%4,q=Math.sqrt(r()),rr=.07+.93*q,th=arm*Math.PI/2+Math.log(rr/.07)*3.1+(r()-.5)*.55*(1-rr*.4);a.push([rr*RD*Math.cos(th),rr*RD*Math.sin(th),1+2.2*r(),.25+.75*r()])}return a})();
 const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,',');
 const SIM={dur:12.6,reveal:9.4,hook:'YOU LIVE IN THE|GALAXY SUBURBS',
- honest:'Schematic spiral arms. Distances per Wikipedia: Sun 27,140 ly from centre, disc 87,400 ly wide.',
- line(){return`The Sun is about ${fmt(D)} light-years from the centre of the Milky Way, ${Math.round(D/RD*100)}% of the way to the edge of a disc ${fmt(RD*2)} light-years wide. Light from the centre needs ${fmt(D)} years to get here.`},
+ honest:'Schematic spiral arms. Rounded: Sun about 27,000 ly from the centre, disc about 87,000 ly wide; the disc edge is not sharp.',
+ line(){return`The Sun is about ${fmt(Math.round(D/1000)*1000)} light-years from the centre of the Milky Way, roughly ${Math.round(D/RD*100)}% of the way to the edge of a disc about ${fmt(Math.round(RD*2/1000)*1000)} light-years wide. Light from the centre needs about ${fmt(Math.round(D/1000)*1000)} years to get here.`},
  draw(c,t){
   const z=ease(seg(t,3,9.4)),K=K0*(1+1.2*z),sx=D*Math.cos(SA),sy=D*Math.sin(SA);
   const ox=CX-sx*K*z,oy=CY-sy*K*z,X=x=>ox+x*K,Y=y=>oy+y*K;stars(c,20);
@@ -83,7 +84,7 @@ const SIM={dur:12.6,reveal:9.4,hook:'YOU LIVE IN THE|GALAXY SUBURBS',
   const pu=22+10*Math.sin(t*6);c.strokeStyle=EMBER;c.lineWidth=4;c.beginPath();c.arc(X(sx),Y(sy),pu,0,6.3);c.stroke();glow(c,X(sx),Y(sy),50,'#fff',.9);disc(c,X(sx),Y(sy),10,'#fff');
   text('YOU ARE HERE',X(sx)-16,Y(sy)-48,40,EMBER,800,'right');text('CENTRE',X(0)+40,Y(0)-50,34,INK,700,'left');
   text('DISTANCE TO THE CENTRE',540,466,34,DIM,600);text(fmt(D*f)+' ly',540,540,64,rev(t)>.5?EMBER:INK,800);
-  text(rev(t)>.5?'LIGHT TAKES '+fmt(D)+' YEARS. '+Math.round(D/RD*100)+'% OUT.':'inner edge of the Orion Arm',540,1420,rev(t)>.5?40:36,rev(t)>.5?EMBER:DIM,800)}};
+  text(rev(t)>.5?'LIGHT TAKES ABOUT '+fmt(Math.round(D/1000)*1000)+' YEARS. '+Math.round(D/RD*100)+'% OUT.':'inner edge of the Orion Arm',540,1420,rev(t)>.5?40:36,rev(t)>.5?EMBER:DIM,800)}};
 // ============================================ 2. THE PAGE (shared; rarely needs a change) =========================
 // The stage is 1080 units wide; the page shows the band y 270..1470 of it. Draw only inside it, and put no text under 34 units.
 // `draw(c, t, P)` gets the 2D context, the time t in seconds (it loops over SIM.dur) and the slider value P. `line(P, t)` is the caption under the picture.

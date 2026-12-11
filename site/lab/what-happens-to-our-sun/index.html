@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Happens to Our Sun | Space Radar Lab</title>
-<meta name="description" content="In about five billion years the Sun swells into a red giant and swallows the inner planets.">
+<meta name="description" content="In about five billion years the Sun starts to swell into a red giant that will swallow Mercury and Venus and probably Earth.">
 <meta name="sr-lab-category" content="Stars and their lives">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0e14">
@@ -28,7 +28,7 @@
 <main id="main" class="sim">
 <p class="micro" id="cat"></p>
 <h1 id="h">What Happens to Our Sun</h1>
-<p class="lead" id="lesson">In about five billion years the Sun swells into a red giant and swallows the inner planets.</p>
+<p class="lead" id="lesson">In about five billion years the Sun starts to swell into a red giant that will swallow Mercury and Venus and probably Earth.</p>
 <div class="stage"><canvas id="c" role="img" aria-label="What Happens to Our Sun"></canvas></div>
 <p class="line" id="line"></p>
 <noscript><p class="ns">This simulator needs JavaScript. It is one small file, with no libraries and no network requests: read it with View source.</p></noscript>
@@ -59,6 +59,7 @@ Sources, read on 2026-10-10:
  Wikipedia, "Sun" (https://en.wikipedia.org/wiki/Sun): "in about 5 billion years this gradual build-up will eventually cause the Sun to exit the main sequence."
  NASA Sun Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html): "Volumetric mean radius (km)" 695,700.
  NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/): "Distance from Sun (10^6 km)": Mercury 57.9, Venus 108.2, Earth 149.6.
+Timing (re-read 2026-12-11): Schroder and Smith 2008, MNRAS 386, 155 (https://arxiv.org/abs/0801.4031) abstract: the mass lost by the Sun as an RGB giant is 0.332 Msun, "7.59 Gy from now"; "planet Earth will not be able to escape engulfment". The Sun leaves the main sequence in about 5 billion years; the 256 R_sun size belongs to the end of the red-giant branch, about 7.6 Gyr from now (the 256 figure itself is Wikipedia's, not in the abstract).
 Maths: giant radius = 256 * 695,700 km = 178.1 million km (= 1.19 AU, matching the page's ~1.2 AU), which is beyond Mercury (57.9), Venus (108.2) and Earth (149.6).
 -->
 <script>
@@ -72,7 +73,7 @@ const R0=0.6957,RG=256*R0,PL=[['Mercury',57.9,'#b8b8b8',3.6],['Venus',108.2,'#f0
 const kz=t=>Math.exp(lerp(Math.log(380/R0),Math.log(KE),ease(seg(t,1,3.6)))),pr=t=>seg(t,3.8,10.4),rad=t=>R0+(RG-R0)*Math.pow(pr(t),3);
 const SIM={dur:12.6,reveal:10,hook:'THE SUN WILL SWALLOW|EARTH. MAYBE.',
  honest:'Giant size (about 256x today) is an estimate; Earth may escape as the Sun loses mass. Time-lapse.',
- line(){return`In about 5 billion years the Sun is expected to swell to roughly ${Math.round(256)} times its radius, about ${(RG/149.6).toFixed(1)} AU. That reaches past Mercury, Venus and, likely, Earth.`},
+ line(){return`In about 5 billion years the Sun leaves the main sequence and begins to swell; at the tip of its red-giant phase, about 7.6 billion years from now, it is expected to reach roughly ${Math.round(256)} times its radius, about ${(RG/149.6).toFixed(1)} AU. That reaches past Mercury, Venus and, likely, Earth.`},
  draw(c,t){
   const k=kz(t),p=pr(t),r=rad(t),rp=Math.max(r*k,5),col=`rgb(255,${Math.round(lerp(210,70,p))},${Math.round(lerp(120,40,p))})`;
   stars(c);let ate=0;
@@ -80,8 +81,8 @@ const SIM={dur:12.6,reveal:10,hook:'THE SUN WILL SWALLOW|EARTH. MAYBE.',
    if(d<560){const a=q[3],x=CX+d*Math.cos(a),y=CY+d*Math.sin(a);disc(c,x,y,hit?5:i===2?18:12,hit?'#5a2a1a':q[2]);if(!hit&&t>3.6)text(q[0],x+(Math.cos(a)>0?-26:26),y+(Math.sin(a)>0?60:-30),34,INK,700,Math.cos(a)>0?'right':'left')}});
   glow(c,CX,CY,rp*1.35+20,col,.8);disc(c,CX,CY,rp,col);
   text('SUN RADIUS',60,490,34,DIM,600,'left');text(Math.max(1,Math.round(r/R0))+'x',60,568,72,EMBER,800,'left');
-  text('TIME-LAPSE',1020,490,34,DIM,600,'right');text(t<3.8?'TODAY':'IN ~5 BILLION YEARS',1020,550,t<3.8?60:36,INK,800,'right');
-  text(ate>=3?'EARTH: LIKELY SWALLOWED':ate==2?'EARTH IS NEXT':ate==1?'MERCURY: GONE':t<3.8?'ABOUT 5 BILLION YEARS TO GO':'MERCURY, VENUS, EARTH',CX,1415,44,ate>=3?EMBER:INK,800)}};
+  text('TIME-LAPSE',1020,490,34,DIM,600,'right');text(t<3.8?'TODAY':'IN 5 TO 8 BILLION YEARS',1020,550,t<3.8?60:36,INK,800,'right');
+  text(ate>=3?'EARTH: LIKELY SWALLOWED':ate==2?'EARTH IS NEXT':ate==1?'MERCURY: GONE':t<3.8?'5 TO 8 BILLION YEARS TO GO':'MERCURY, VENUS, EARTH',CX,1415,44,ate>=3?EMBER:INK,800)}};
 // ============================================ 2. THE PAGE (shared; rarely needs a change) =========================
 // The stage is 1080 units wide; the page shows the band y 270..1470 of it. Draw only inside it, and put no text under 34 units.
 // `draw(c, t, P)` gets the 2D context, the time t in seconds (it loops over SIM.dur) and the slider value P. `line(P, t)` is the caption under the picture.

@@ -482,7 +482,18 @@ export const VISUAL_CLASSES = [
 "bus-geostar-2",
 "bus-dfh-4",
 "bus-i-3k",
-"bus-i-2k"
+"bus-i-2k",
+"debris-mli-gold",
+"debris-mli-silver",
+"debris-solar-shard",
+"debris-honeycomb",
+"debris-cfrp-plate",
+"debris-strut",
+"debris-box-chunk",
+"debris-boom",
+"debris-tank-skin",
+"debris-dome-piece",
+"debris-nozzle-shard"
 ],
 "model_kinds": [
 "satellite-iridium",

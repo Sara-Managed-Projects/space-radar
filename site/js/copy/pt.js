@@ -1709,6 +1709,7 @@ export const COPY = {
     "fileName": "space-radar-postcard-{id}-{date}.{ext}",
     "when": "{date}, {time} UTC",
     "mark": "spaceradar.ai",
+    "credit": "Mapas e dados: NASA, ESA, Solar System Scope, HYG e outros (CC BY, CC BY-SA). Créditos: spaceradar.ai/creators",
     "exposure": {
       "eye": "Como o olho vê",
       "deep": "Realce profundo: luz fraca realçada"
@@ -3476,10 +3477,16 @@ export const COPY = {
       "lightTimeSeconds": "perto o bastante para que uma mensagem de rádio leve {secs} segundos em cada sentido",
       "lightTimeHours": "longe o bastante para que uma mensagem de rádio leve {hours} horas em cada sentido",
       "distanceSun": "a {au} unidades astronômicas do Sol",
+      "leadPastWas": "{name} foi uma espaçonave que {was}",
+      "leadPast": "{name} foi uma espaçonave que voou de {year} até {date}",
+      "leadPastNoYear": "{name} foi uma espaçonave até {date}",
       "milestone": "com {milestone} previsto para {date}"
     },
     "telescope": {
       "lead": "{name} é um telescópio espacial",
+      "leadPastWas": "{name} foi um telescópio espacial que {was}",
+      "leadPast": "{name} foi um telescópio espacial que funcionou de {year} até {date}",
+      "leadPastNoYear": "{name} foi um telescópio espacial até {date}",
       "observing": "apontado para {target} esta semana",
       "station": "estacionado em {station}",
       "altitude": "a {alt} km de altura",
@@ -5819,7 +5826,7 @@ Object.assign(COPY, {
     "made": "Pronto: {mb} MB. Salve ou compartilhe.",
     "empty": "O navegador não gravou nada. Tente de novo ou marque Quadro a quadro.",
     "date": "{when} UTC",
-    "credit": "spaceradar.ai · mapas e dados: NASA, ESA, Solar System Scope e outros",
+    "credit": "spaceradar.ai · mapas e dados: NASA, ESA, Solar System Scope, HYG e outros (CC BY, CC BY-SA)",
     "endTitle": "Veja você mesmo",
     "endLine": "Space Radar: grátis, no seu navegador.",
     "endCredit": "Mapas e dados: NASA, ESA, USGS, Solar System Scope, HYG e outros, sob suas próprias licenças (CC BY, CC BY-SA). Créditos em spaceradar.ai.",
@@ -5855,7 +5862,7 @@ Object.assign(COPY, {
     "noGpu": "Os gráficos deste aparelho não conseguem desenhar isso.",
     "busy": "Feche antes o mundo imaginado ou o Momento: ele desenha sua própria imagem.",
     "off": "De volta à imagem normal.",
-    "credit": "Livre para usar com este crédito: Space Radar, spaceradar.ai. Mapas e dados: NASA, ESA, USGS, Solar System Scope, HYG e outros; o painel Fontes lista a licença de cada um.",
+    "credit": "Livre para usar, inclusive comercialmente, com este crédito: Space Radar, spaceradar.ai. Mapas e dados: NASA, ESA, USGS, Solar System Scope, HYG e outros, cada um sob sua própria licença (o painel Fontes as lista). Algumas camadas não estão liberadas para uso comercial: spaceradar.ai/creators.",
     "how": "Para uma cúpula, coloque #proj=dome,30 depois do link de uma viagem e abra em tela cheia. docs/PLANETARIUMS.md tem os passos."
   }
 });

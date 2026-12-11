@@ -55,9 +55,10 @@
 <!-- /chrome:footer -->
 <!-- Sources
 Source: https://nssdc.gsfc.nasa.gov/planetary/factsheet/, read 2026-10-10, row "Distance from Sun (10^6 km)": "57.9 108.2 149.6 0.384* 228.0 778.5 1432.0 2867.0 4515.0 5906.4" (Mercury, Venus, Earth, Moon, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto).
+ JPL "Approximate Positions of the Planets" Table 1 (https://ssd.jpl.nasa.gov/planets/approx_pos.html, read 2026-12-11): Neptune a = 30.06992276 au = 4498.4 million km, used here for Neptune instead of the NASA table's 4515.0 (0.4 % higher; as in light-speed-road-trip).
 Source: same page, row "Diameter (km)": "4879 12,104 12,756 3475 6792 142,984 120,536 51,118 49,528 2376" -> the eight planets sum to 400,697 km (4879+12104+12756+6792+142984+120536+51118+49528).
 Source: https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html, read 2026-10-10: "Volumetric mean radius (km)" 695,700 -> Sun diameter 1,391,400 km.
-Scale: 1 px = 1e6 km, so the Sun is 1.4 px and Earth 0.013 px wide; the dots drawn are enlarged. Planets are 400,697 km of 4,515,000,000 km = 0.0089 % of the line to Neptune.
+Scale: 1 px = 1e6 km, so the Sun is 1.4 px and Earth 0.013 px wide; the dots drawn are enlarged. Planets are 400,697 km of 4,498,400,000 km = 0.0089 % of the line to Neptune.
 -->
 <script>
 // ============================================ 0. HELPERS (shared; do not edit) ====================================
@@ -66,13 +67,13 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-system,"Segoe UI",sans-serif',Y0=430,Y1=1440,MINPX=34;
 // ============================================ 1. THE SIMULATOR (yours) ============================================
-const PL=[['Mercury',57.9,'#b8b8b8',9],['Venus',108.2,'#f0c987',9],['Earth',149.6,'#4a90e2',9],['Mars',228.0,'#d9694a',9],['Jupiter',778.5,'#d9a066',18],['Saturn',1432,'#e8d09a',17],['Uranus',2867,'#8fd8e0',13],['Neptune',4515,'#5b7cff',13]];
-const DIA=[4879,12104,12756,6792,142984,120536,51118,49528],FR=DIA.reduce((a,b)=>a+b)/4515e6*100,MY=600,RV=9.3;
+const PL=[['Mercury',57.9,'#b8b8b8',9],['Venus',108.2,'#f0c987',9],['Earth',149.6,'#4a90e2',9],['Mars',228.0,'#d9694a',9],['Jupiter',778.5,'#d9a066',18],['Saturn',1432,'#e8d09a',17],['Uranus',2867,'#8fd8e0',13],['Neptune',4498.4,'#5b7cff',13]];
+const DIA=[4879,12104,12756,6792,142984,120536,51118,49528],FR=DIA.reduce((a,b)=>a+b)/4498.4e6*100,MY=600,RV=9.3;
 const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,',');
-const cam=t=>{const p=seg(t,.5,RV);return 4515*lerp(p,ease(p),.4)};                    // a steady scroll; Neptune arrives exactly at the reveal
+const cam=t=>{const p=seg(t,.5,RV);return 4498.4*lerp(p,ease(p),.4)};                    // a steady scroll; Neptune arrives exactly at the reveal
 const SIM={dur:11.6,reveal:RV,hook:'MOSTLY NOTHING.|TO SCALE.',
  honest:'Distances to scale (1 px = 1 million km, NASA means). Dots enlarged: Earth would be 0.013 px.',
- line(){return`Neptune is ${fmt(4515)} million km from the Sun, and at this scale the eight planets together cover only ${FR.toFixed(3)} percent of the line. The gap from Mars to Jupiter alone is ${fmt(778.5-228)} million km.`},
+ line(){return`Neptune is ${fmt(4498.4)} million km from the Sun, and at this scale the eight planets together cover only ${FR.toFixed(3)} percent of the line. The gap from Mars to Jupiter alone is ${fmt(778.5-228)} million km.`},
  draw(c,t){
   const k=cam(t),Y=d=>MY+d-k,r=rev(t);stars(c,80);
   c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=4;c.beginPath();c.moveTo(150,Math.max(430,Y(0)));c.lineTo(150,1445);c.stroke();

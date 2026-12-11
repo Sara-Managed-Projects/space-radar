@@ -109,6 +109,17 @@ const dayWords = (iso) => `${Number(iso.slice(8, 10))} ${MONTH_NAMES[Number(iso.
 const ENDED_HOW = { 're-entered': 'Re-entered the atmosphere', 'switched-off': 'Switched off', lost: 'Contact lost' };
 // What an ended craft's page says where a working one's says "Where it is right now is on the live 3D map."
 const LIVE_ENDED = 'It is no longer in orbit, so the live map does not draw it.';
+// A deep-space craft whose mission is over (data/sample.js): Cassini is not drawn after its end at all; MAVEN is drawn on its last tracked orbit
+// with nothing to say where it is on it (review of 11 Dec 2026: both pages still said "Where it is right now is on the live 3D map").
+const LIVE_GONE = 'Its mission is over, so the live map draws nothing for it today.';
+const LIVE_LAST_ORBIT = 'Its mission is over: the live map draws its last tracked orbit, and where it is on that orbit is not known.';
+const missionOver = (md) => { const d = Date.parse(`${(md && (md.endDate || md.endedOn)) || ''}T00:00:00Z`); return Number.isFinite(d) && Date.now() >= d; };
+function liveLineOf(r, klass) {
+  const md = r.meta || {};
+  if (missionOver(md) && md.endDate) return LIVE_GONE; // drawn only from its own path, inside its years
+  if (missionOver(md) && md.construction === 'last-tracked-orbit') return LIVE_LAST_ORBIT;
+  return liveLineFor(klass, r.id);
+}
 
 function candidates() {
   const worlds = sample('worlds');
@@ -400,8 +411,8 @@ const pages = picked.map(({ group, r, m, name, slug }) => {
     colour: (layer(r.layer) || {}).colour || null,
     name,
     title: ended ? `${name} | ${SITE}` : titleFor(name, klass, r.id), // not "where it is now"
-    description: descriptionFor(lead, why, ended ? LIVE_ENDED : liveLineFor(klass, r.id)),
-    liveLine: ended ? LIVE_ENDED : liveLineFor(klass, r.id),
+    description: descriptionFor(lead, why, ended ? LIVE_ENDED : liveLineOf(r, klass)),
+    liveLine: ended ? LIVE_ENDED : liveLineOf(r, klass),
     ended: ended ? { on: ended.ended, how: ended.how } : null,
     nowBody: klass === 'world' && Object.prototype.hasOwnProperty.call(NOW_BODIES, r.id) ? NOW_BODIES[r.id] : null,
     lead,

@@ -1723,6 +1723,7 @@ export const COPY = {
     "fileName": "space-radar-postcard-{id}-{date}.{ext}",
     "when": "{date}, {time} UTC",
     "mark": "spaceradar.ai",
+    "credit": "Cartes et données : NASA, ESA, Solar System Scope, HYG et d’autres (CC BY, CC BY-SA). Crédits : spaceradar.ai/creators",
     "exposure": {
       "eye": "Tel que l’œil le voit",
       "deep": "Pose profonde : lumière faible relevée"
@@ -3490,10 +3491,16 @@ export const COPY = {
       "lightTimeSeconds": "assez près pour qu’un message radio ne mette que {secs} secondes dans chaque sens",
       "lightTimeHours": "assez loin pour qu’un message radio mette {hours} heures dans chaque sens",
       "distanceSun": "à {au} unités astronomiques du Soleil",
+      "leadPastWas": "{name} était un engin spatial qui {was}",
+      "leadPast": "{name} était un engin spatial qui a volé de {year} jusqu’au {date}",
+      "leadPastNoYear": "{name} était un engin spatial jusqu’au {date}",
       "milestone": "prochaine étape : {milestone}, prévue le {date}"
     },
     "telescope": {
       "lead": "{name} est un télescope spatial",
+      "leadPastWas": "{name} était un télescope spatial qui {was}",
+      "leadPast": "{name} était un télescope spatial qui a travaillé de {year} jusqu’au {date}",
+      "leadPastNoYear": "{name} était un télescope spatial jusqu’au {date}",
       "observing": "pointé cette semaine vers {target}",
       "station": "placé à {station}",
       "altitude": "à {alt} km d’altitude",
@@ -5833,7 +5840,7 @@ Object.assign(COPY, {
     "made": "Terminé : {mb} Mo. Enregistre-la ou partage-la.",
     "empty": "Le navigateur n’a rien enregistré. Réessaie, ou coche Image par image.",
     "date": "{when} UTC",
-    "credit": "spaceradar.ai · cartes et données : NASA, ESA, Solar System Scope et d’autres",
+    "credit": "spaceradar.ai · cartes et données : NASA, ESA, Solar System Scope, HYG et d’autres (CC BY, CC BY-SA)",
     "endTitle": "Vois par toi-même",
     "endLine": "Space Radar : gratuit, dans ton navigateur.",
     "endCredit": "Cartes et données : NASA, ESA, USGS, Solar System Scope, HYG et d’autres, sous leurs propres licences (CC BY, CC BY-SA). Crédits sur spaceradar.ai.",
@@ -5869,7 +5876,7 @@ Object.assign(COPY, {
     "noGpu": "Le processeur graphique de cet appareil ne peut pas le dessiner.",
     "busy": "Ferme d’abord le monde imaginé ou le Moment : il dessine sa propre image.",
     "off": "Retour à l’image normale.",
-    "credit": "Libre d’usage avec ce crédit : Space Radar, spaceradar.ai. Cartes et données : NASA, ESA, USGS, Solar System Scope, HYG et d’autres ; le panneau Sources donne la licence de chacun.",
+    "credit": "Libre d’usage, y compris commercial, avec ce crédit : Space Radar, spaceradar.ai. Cartes et données : NASA, ESA, USGS, Solar System Scope, HYG et d’autres, chacun sous sa propre licence (le panneau Sources les donne). Quelques couches ne sont pas autorisées pour un usage commercial : spaceradar.ai/creators.",
     "how": "Pour un dôme, ajoute #proj=dome,30 au lien d’un voyage et ouvre-le en plein écran. docs/PLANETARIUMS.md donne les étapes."
   }
 });

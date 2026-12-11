@@ -34,7 +34,7 @@ import * as Astronomy from '../../vendor/astronomy.js';
 import { COPY, t, fmt, timeText } from '../copy/en.js';
 import '../copy/en.later.js';
 import '../copy/en.live.js';
-import { phaseName } from '../sky/tonightbest.js';
+import { phaseName } from '../sky/tonightsky.js';
 import { loadCss } from './latercss.js';
 
 const DAY_MS = 86400e3;

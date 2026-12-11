@@ -56,10 +56,10 @@
 <!-- Sources
 Sources, read on 2026-11-05:
  NASA Earth Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html), "Solar irradiance (W/m2)": 1361.0.
- NASA Mercury, Venus, Mars and Neptune fact sheets (https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html, https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html, https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html, https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html), "Solar irradiance (W/m2)": Mercury 9082.7, Venus 2601.3, Mars 586.2, Neptune 1.508.
+ NASA Mercury, Venus, Mars, Jupiter, Saturn, Uranus and Neptune fact sheets (https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html, venusfact.html, marsfact.html, jupiterfact.html, saturnfact.html, uranusfact.html, neptunefact.html), "Solar irradiance (W/m2)": Mercury 9082.7, Venus 2601.3, Mars 586.2, Jupiter 50.26, Saturn 14.82, Uranus 3.69, Neptune 1.508 (Jupiter, Saturn and Uranus re-read 2026-12-11).
  NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/), "Distance from Sun (10^6 km)": Earth 149.6 (Earth fact sheet "Semimajor axis" 149.598), Jupiter 778.5, Saturn 1432.0, Uranus 2867.0.
- Rule: sunlight spreads over a sphere, so E = 1361.0 x (149.598 / d)^2 with d in 10^6 km. Used only for Jupiter, Saturn and Uranus.
-Check by hand: Jupiter 1361.0 x (149.598 / 778.5)^2 = 50.3 W/m2; Saturn 14.9; Uranus 3.7. The same rule gives Mars 585.9 (NASA 586.2) and Neptune 1.494 (NASA 1.508), both within 1%. Earth over Neptune = 1361.0 / 1.508 = 902.5.
+ Rule (a check only, not used for any bar): sunlight spreads over a sphere, so E = 1361.0 x (149.598 / d)^2 with d in 10^6 km.
+Check by hand: Jupiter 1361.0 x (149.598 / 778.5)^2 = 50.3 W/m2 (NASA 50.26); Saturn 14.9 (14.82); Uranus 3.7 (3.69). The same rule gives Mars 585.9 (NASA 586.2) and Neptune 1.494 (NASA 1.508), all within 1%. Earth over Neptune = 1361.0 / 1.508 = 902.5.
 Bars: length proportional to W/m2 (Mercury = full bar); a bar under one pixel is drawn as a 3 px tick.
 -->
 <script>
@@ -69,16 +69,16 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-system,"Segoe UI",sans-serif',Y0=430,Y1=1440,MINPX=34;
 // ============================================ 1. THE SIMULATOR (yours) ============================================
-// Planet, sunlight in W/m^2 as NASA lists it (null: computed from the distance, 10^6 km, by the inverse-square rule), distance.
+// Planet, sunlight in W/m^2 as NASA lists it (the distance, 10^6 km, is kept for the check against the inverse-square rule), distance.
 const E0=1361,D0=149.598,MAXE=9082.7;
-const PL=[['Mercury',9082.7,57.9],['Venus',2601.3,108.2],['Earth',1361,149.598],['Mars',586.2,228],['Jupiter',null,778.5],['Saturn',null,1432],['Uranus',null,2867],['Neptune',1.508,4515]];
+const PL=[['Mercury',9082.7,57.9],['Venus',2601.3,108.2],['Earth',1361,149.598],['Mars',586.2,228],['Jupiter',50.26,778.5],['Saturn',14.82,1432],['Uranus',3.69,2867],['Neptune',1.508,4515]];
 const en=p=>p[1]!=null?p[1]:E0*Math.pow(D0/p[2],2);
-const fm=e=>e.toFixed(e>=10?1:e>=2?2:3);                        // 9082.7, 50.3, 3.71, 1.508
+const fm=e=>e.toFixed(e>=10?1:e>=2?2:3);                        // 9082.7, 50.26, 3.69, 1.508
 const SIM={
  dur:9,reveal:3,hook:'SUNLIGHT FADES|WITH DISTANCE SQUARED',
- honest:'Bars to scale: outer planets are under a pixel, drawn as ticks. NASA values for 5 planets, the inverse-square rule for the rest.',
+ honest:'Bars to scale: outer planets are under a pixel, drawn as ticks. NASA fact-sheet values for all eight planets.',
  param:{label:'planet, counted out from the Sun',min:1,max:8,step:1,value:8},
- line(i){const p=PL[i-1],e=en(p),r=E0/e;return`${p[0]} gets ${fm(e)} W/m² of sunlight${p[1]==null?' (computed by the inverse-square rule)':''}: ${p[0]=='Earth'?'the reference, 1361.0 W/m²':r>1?`${r.toFixed(1)} times weaker than at Earth, which gets 1361.0`:`${(1/r).toFixed(1)} times stronger than at Earth, which gets 1361.0`}.`},
+ line(i){const p=PL[i-1],e=en(p),r=E0/e;return`${p[0]} gets ${fm(e)} W/m² of sunlight: ${p[0]=='Earth'?'the reference, 1361.0 W/m²':r>1?`${r.toFixed(1)} times weaker than at Earth, which gets 1361.0`:`${(1/r).toFixed(1)} times stronger than at Earth, which gets 1361.0`}.`},
  draw(c,t,i){
   const g=ease(seg(t,.4,2.4)),W=600,X0=210,s=W/MAXE,sel=PL[i-1];stars(c,40);
   c.strokeStyle='rgba(74,144,226,.7)';c.setLineDash([10,10]);c.lineWidth=3;c.beginPath();c.moveTo(X0+E0*s*g,470);c.lineTo(X0+E0*s*g,1000);c.stroke();c.setLineDash([]);

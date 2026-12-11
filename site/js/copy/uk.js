@@ -1635,6 +1635,7 @@ export const COPY = {
     "fileName": "space-radar-postcard-{id}-{date}.{ext}",
     "when": "{date}, {time} UTC",
     "mark": "spaceradar.ai",
+    "credit": "Карти й дані: NASA, ESA, Solar System Scope, HYG та інші (CC BY, CC BY-SA). Джерела: spaceradar.ai/creators",
     "exposure": {
       "eye": "Як бачить око",
       "deep": "Глибоке розтягнення: слабке світло підсилено"
@@ -3421,10 +3422,16 @@ export const COPY = {
       "lightTimeSeconds": "так близько, що радіоповідомлення йде в один бік секунд: {secs}",
       "lightTimeHours": "так далеко, що радіоповідомлення йде в один бік годин: {hours}",
       "distanceSun": "астрономічних одиниць від Сонця: {au}",
+      "leadPastWas": "{name} був космічним апаратом, що {was}",
+      "leadPast": "{name} був космічним апаратом, що літав з {year} року до {date}",
+      "leadPastNoYear": "{name} був космічним апаратом до {date}",
       "milestone": "наступна віха — {milestone}, {date}"
     },
     "telescope": {
       "lead": "{name} — космічний телескоп",
+      "leadPastWas": "{name} був космічним телескопом, що {was}",
+      "leadPast": "{name} був космічним телескопом, що працював з {year} року до {date}",
+      "leadPastNoYear": "{name} був космічним телескопом до {date}",
       "observing": "цього тижня націлений на: {target}",
       "station": "розміщений у точці: {station}",
       "altitude": "на висоті {alt} км",
@@ -5732,7 +5739,7 @@ Object.assign(COPY, {
     "made": "Готово: {mb} МБ. Збережіть або поділіться.",
     "empty": "Браузер нічого не записав. Спробуйте ще раз або позначте «Кадр за кадром».",
     "date": "{when} UTC",
-    "credit": "spaceradar.ai · карти й дані: NASA, ESA, Solar System Scope та інші",
+    "credit": "spaceradar.ai · карти й дані: NASA, ESA, Solar System Scope, HYG та інші (CC BY, CC BY-SA)",
     "endTitle": "Подивіться самі",
     "endLine": "Space Radar: безкоштовно, у браузері.",
     "endCredit": "Карти й дані: NASA, ESA, USGS, Solar System Scope, HYG та інші, на їхніх власних ліцензіях (CC BY, CC BY-SA). Джерела на spaceradar.ai.",
@@ -5768,7 +5775,7 @@ Object.assign(COPY, {
     "noGpu": "Графіка цього пристрою не може це намалювати.",
     "busy": "Спершу закрийте уявний світ або Момент: він малює власне зображення.",
     "off": "Знову звичайне зображення.",
-    "credit": "Можна вільно використовувати з таким підписом: Space Radar, spaceradar.ai. Карти й дані: NASA, ESA, USGS, Solar System Scope, HYG та інші; ліцензії кожного — на панелі «Джерела».",
+    "credit": "Можна вільно використовувати, зокрема й комерційно, з таким підписом: Space Radar, spaceradar.ai. Карти й дані: NASA, ESA, USGS, Solar System Scope, HYG та інші, кожне на власній ліцензії (їх перелічено на панелі «Джерела»). Кілька шарів не дозволено для комерційного використання: spaceradar.ai/creators.",
     "how": "Для купола додайте #proj=dome,30 до посилання подорожі і відкрийте його на весь екран. Кроки — у docs/PLANETARIUMS.md."
   }
 });

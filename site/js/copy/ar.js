@@ -1626,6 +1626,7 @@ export const COPY = {
     "fileName": "space-radar-postcard-{id}-{date}.{ext}",
     "when": "{date}، {time} UTC",
     "mark": "spaceradar.ai",
+    "credit": "الخرائط والبيانات: NASA وESA وSolar System Scope وHYG وغيرها (CC BY وCC BY-SA). الشكر والمصادر: spaceradar.ai/creators",
     "exposure": {
       "eye": "كما تراه العين",
       "deep": "تمديد عميق: الضوء الخافت مرفوع"
@@ -3412,10 +3413,16 @@ export const COPY = {
       "lightTimeSeconds": "قريبة بحيث تستغرق الرسالة اللاسلكية {secs} ثانية في الاتجاه الواحد",
       "lightTimeHours": "بعيدة بحيث تستغرق الرسالة اللاسلكية {hours} ساعة في الاتجاه الواحد",
       "distanceSun": "{au} وحدة فلكية عن الشمس",
+      "leadPastWas": "{name} كانت مركبة فضائية {was}",
+      "leadPast": "{name} كانت مركبة فضائية طارت من {year} حتى {date}",
+      "leadPastNoYear": "{name} كانت مركبة فضائية حتى {date}",
       "milestone": "ومن المقرر أن يحدث {milestone} في {date}"
     },
     "telescope": {
       "lead": "{name} تلسكوب فضائي",
+      "leadPastWas": "{name} كان تلسكوبًا فضائيًا {was}",
+      "leadPast": "{name} كان تلسكوبًا فضائيًا عمل من {year} حتى {date}",
+      "leadPastNoYear": "{name} كان تلسكوبًا فضائيًا حتى {date}",
       "observing": "موجَّه إلى {target} هذا الأسبوع",
       "station": "متمركز عند {station}",
       "altitude": "على ارتفاع {alt} كم",
@@ -5723,7 +5730,7 @@ Object.assign(COPY, {
     "made": "تم: {mb} ميغابايت. احفظه أو شاركه.",
     "empty": "لم يسجّل المتصفح شيئًا. حاول مرة أخرى، أو اختر إطارًا بإطار.",
     "date": "{when} UTC",
-    "credit": "spaceradar.ai · الخرائط والبيانات: NASA وESA وSolar System Scope وغيرها",
+    "credit": "spaceradar.ai · الخرائط والبيانات: NASA وESA وSolar System Scope وHYG وغيرها (CC BY وCC BY-SA)",
     "endTitle": "شاهد بنفسك",
     "endLine": "Space Radar: مجاني، في متصفحك.",
     "endCredit": "الخرائط والبيانات: NASA وESA وUSGS وSolar System Scope وHYG وغيرها، بتراخيصها الخاصة (CC BY وCC BY-SA). الشكر والمصادر في spaceradar.ai.",
@@ -5759,7 +5766,7 @@ Object.assign(COPY, {
     "noGpu": "رسوميات هذا الجهاز لا تستطيع رسمها.",
     "busy": "أغلق أولًا العالم المتخيَّل أو اللحظة: فهو يرسم صورته الخاصة.",
     "off": "عودة إلى الصورة العادية.",
-    "credit": "حر الاستخدام مع هذا الإسناد: Space Radar، spaceradar.ai. الخرائط والبيانات: NASA وESA وUSGS وSolar System Scope وHYG وغيرها؛ تسرد لوحة المصادر ترخيص كل منها.",
+    "credit": "حر الاستخدام، تجاريًا أيضًا، مع هذا الإسناد: Space Radar، spaceradar.ai. الخرائط والبيانات: NASA وESA وUSGS وSolar System Scope وHYG وغيرها، لكل منها ترخيصه الخاص (تسردها لوحة المصادر). بعض الطبقات غير مأذون باستخدامها تجاريًا: spaceradar.ai/creators.",
     "how": "للقبة، أضف ‎#proj=dome,30 بعد رابط رحلة وافتحه بملء الشاشة. الخطوات في docs/PLANETARIUMS.md."
   }
 });
