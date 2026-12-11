@@ -36,6 +36,14 @@ import { COPY } from '../copy/en.js';
 import '../copy/en.later.js';
 import { icon } from './icons.js';
 
+/**
+ * The card `a` meets the Heliosphere chip `b`: may it rise above the chip (12 px of air), or would it then reach `ceiling`,
+ * the foot of the top bar, the size badge or the scene note over the chip (8 px of air)? True: the chip steps aside instead.
+ */
+export function chipStepsAside(a, b, ceiling) {
+  return b.top - 12 - a.height < ceiling + 8;
+}
+
 export const STORE_KEY = 'sr:keyhint';
 /** Untouched, it goes by itself (about twelve seconds is two slow reads of it). */
 export const AUTO_HIDE_MS = 12000;
@@ -348,19 +356,42 @@ export function createKeyHint(ctx, opts = {}) {
 
   /**
    * Out of the time pill's way, and a toast's: where they would overlap (a narrow scene, a phone,
-   * the undo toast with a long name: internal #419 item 3), it rises above them.
+   * the undo toast with a long name: internal #419 item 3), it rises above them. The Heliosphere
+   * chip too (QA of 11 Dec 2026: at 360 px on the Planets tab the first visit's Gestures card lay
+   * over the whole chip); but where rising above the chip would put the card on the top bar, the
+   * size badge or the scene note, the chip steps aside instead (hidden and inert, `UNDER` below)
+   * until the card goes, as it does for a toast (ui/toastclear.js).
    */
+  const ABOVE = '.sr-top, .sr-scalebadge, .sr-scenenote, .sr-scalerail';
+  const UNDER = 'data-sr-under-keyhint';
+  const meets = (a, b) => a.left < b.right + 8 && b.left - 8 < a.right && a.top < b.bottom && b.top < a.bottom;
+  function putBack() {
+    for (const c of document.querySelectorAll(`[${UNDER}]`)) {
+      // inert again only if this card made it so, and no toast holds it (ui/toastclear.js)
+      if (c.getAttribute(UNDER) === 'inert' && !c.hasAttribute('data-sr-under-toast')) c.inert = false;
+      c.removeAttribute(UNDER);
+    }
+  }
   function place() {
     root.style.removeProperty('bottom');
+    putBack();
     let a = root.getBoundingClientRect();
-    for (const sel of ['.sr-time', '.sr-toast']) {
+    for (const sel of ['.sr-time', '.sr-toast', '.sr-helio-chip']) {
       const node = document.querySelector(sel);
       if (!node || node.hidden) continue;
       const b = node.getBoundingClientRect();
       if (!(b.width > 0)) continue; // hidden (a trip, a clear screen): nothing to avoid
       // Eight pixels of air: the toast was 5 px INTO the hint, and touching is no better.
-      const overlap = a.left < b.right + 8 && b.left - 8 < a.right && a.top < b.bottom && b.top < a.bottom;
-      if (!overlap) continue;
+      if (!meets(a, b)) continue;
+      if (sel === '.sr-helio-chip') {
+        let ceiling = 0;
+        for (const e of document.querySelectorAll(ABOVE)) { const r = e.getBoundingClientRect(); if (r.width > 0 && r.bottom <= b.top + 1) ceiling = Math.max(ceiling, r.bottom); }
+        if (chipStepsAside(a, b, ceiling)) {
+          node.setAttribute(UNDER, node.inert ? '' : 'inert');
+          node.inert = true;
+          continue;
+        }
+      }
       root.style.bottom = `${Math.round(win.innerHeight - b.top + 12)}px`;
       a = root.getBoundingClientRect();
     }
@@ -371,6 +402,27 @@ export function createKeyHint(ctx, opts = {}) {
    * asked for, so it is not taken away after twelve seconds or by the first turn of the globe).
    */
   let all = false;
+  /**
+   * The Heliosphere chip comes and goes with the scene, a moment after the tab that shows it: while the card is up it is
+   * placed again when the chip is added to the page or shown or hidden, and only then (placing it on a timer moved it,
+   * between the gate's looks, onto the scene note's buttons).
+   */
+  let chipWatch = null;
+  function watchChip() {
+    if (chipWatch || typeof win.MutationObserver !== 'function' || !document.body) return;
+    const isChip = (n) => n.nodeType === 1 && n.matches('.sr-helio-chip');
+    chipWatch = new win.MutationObserver((list) => {
+      let again = false;
+      for (const m of list) {
+        if (m.type === 'attributes') again = again || isChip(m.target);
+        else for (const n of m.addedNodes) if (isChip(n)) { again = true; chipWatch.observe(n, { attributes: true, attributeFilter: ['hidden'] }); }
+      }
+      if (open && again) place();
+    });
+    chipWatch.observe(document.body, { childList: true });
+    const chip = document.querySelector('.sr-helio-chip');
+    if (chip) chipWatch.observe(chip, { attributes: true, attributeFilter: ['hidden'] });
+  }
   async function show(opts = {}) {
     const wantAll = !!(opts && opts.all);
     // Open already: only "every key" changes it. The first visit's own showing, arriving while
@@ -391,6 +443,7 @@ export function createKeyHint(ctx, opts = {}) {
     void root.offsetWidth;
     root.classList.add('is-playing');
     place();
+    watchChip();
     if (!held && !all) armAuto();
     return true;
   }
@@ -409,6 +462,8 @@ export function createKeyHint(ctx, opts = {}) {
     keyTimer = 0;
     const hadFocus = root.contains(document.activeElement);
     root.classList.add('is-leaving');
+    if (chipWatch) { chipWatch.disconnect(); chipWatch = null; }
+    putBack();
     setTimeout(() => { if (!open && root) { root.hidden = true; root.classList.remove('is-leaving'); } }, 160);
     for (const k of caps.values()) k.classList.remove('is-down');
     if (hadFocus && document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
