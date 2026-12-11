@@ -105,7 +105,8 @@ Object.assign(COPY, {
     made: 'Done: {mb} MB. Save it or share it.',
     empty: 'The browser recorded nothing. Try again, or tick Frame by frame.',
     date: '{when} UTC',
-    credit: 'spaceradar.ai · maps and data: NASA, ESA, Solar System Scope and others',
+    // The corner's first line names the licences too (legal review 11 Dec 2026): CC BY and CC BY-SA ask for that.
+    credit: 'spaceradar.ai · maps and data: NASA, ESA, Solar System Scope, HYG and others (CC BY, CC BY-SA)',
     endTitle: 'See it yourself',
     endLine: 'Space Radar: free, in your browser.',
     endCredit: 'Maps and data: NASA, ESA, USGS, Solar System Scope, HYG and others, under their own licences (CC BY, CC BY-SA). Credits at spaceradar.ai.',
@@ -143,7 +144,8 @@ Object.assign(COPY, {
     noGpu: 'This device’s graphics cannot draw it.',
     busy: 'Close the imagined world or the Moment first: it draws its own picture.',
     off: 'Back to the normal picture.',
-    credit: 'Free to use with this credit: Space Radar, spaceradar.ai. Maps and data: NASA, ESA, USGS, Solar System Scope, HYG and others; the Sources panel lists each one’s licence.',
+    // Legal review 11 Dec 2026: free use includes commercial use, but a few layers are not cleared for it (/creators/).
+    credit: 'Free to use, commercially too, with this credit: Space Radar, spaceradar.ai. Maps and data: NASA, ESA, USGS, Solar System Scope, HYG and others, each under its own licence (the Sources panel lists them). A few layers are not cleared for commercial use: spaceradar.ai/creators.',
     how: 'For a dome, put #proj=dome,30 after a trip’s link and open it full screen. docs/PLANETARIUMS.md has the steps.',
   },
 });
