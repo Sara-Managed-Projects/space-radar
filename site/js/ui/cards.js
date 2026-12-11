@@ -1364,7 +1364,12 @@ function derivedDrawingLine(record, T, tMs) {
   }
   if (!klass) return null;
   if (klass === 'storm') return T.storm;
-  if (klass === 'moon') return pick(meta(record), 'drawn') || null; // 0079 a3: a point on its orbit, and why
+  if (klass === 'moon') { // 0079 a3: a point on its orbit, and why; A1: unless it is now drawn as a kind of small body
+    let route = null;
+    try { route = realModelFor(record); } catch { route = null; }
+    if (route && route.file && route.generic && route.name && T.objectFamily) return t(T.objectFamily, { name: String(route.name) });
+    return pick(meta(record), 'drawn') || null;
+  }
   if (klass === 'site' && pick(meta(record), 'siteKind') === 'feature' && T.feature) return T.feature; // 0077 W3-d: a named place, nothing standing on it
   if (klass === 'site' && pick(meta(record), 'noPlace') === true && T.noPlace) return T.noPlace; // 0079 a6
   if (klass === 'site' && pick(meta(record), 'markOnly') === true && T.markOnly) return T.markOnly; // 0079 a6: a list's site, a mark and nothing standing there

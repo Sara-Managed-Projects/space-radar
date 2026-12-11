@@ -10,4 +10,4 @@ job="$1"; shift
 LOCK="${TMPDIR:-/tmp}/space-radar-blender.lock"
 if ! mkdir "$LOCK" 2>/dev/null; then echo "another blender job is running ($LOCK)" >&2; exit 3; fi
 touch "$ROOT/.busy"; trap 'rmdir "$LOCK"; rm -f "$ROOT/.busy"' EXIT
-nice -n 10 "$B" --background --factory-startup --python "$job" -- "$@"
+nice -n 10 "$B" --background --factory-startup --python-exit-code 1 --python "$job" -- "$@"

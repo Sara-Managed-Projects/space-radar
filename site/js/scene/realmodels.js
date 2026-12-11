@@ -72,9 +72,9 @@ function loadKit() {
 import { CLASS_COLOURS } from './glyphatlas.js';
 import { isGeostationary } from '../data/parsers.js';
 import { ROCKET_BY_ID } from '../data/rocketmatch.js';
-import { debrisPieceFor } from '../data/debrispieces.js';
+import { debrisPieceFor } from '../data/debrispieces.js'; // D1 (debris): a fragment drawn as one kind of piece its parent would leave
 import { smallBodyFor } from '../data/smallbodies.js'; // A1: an asteroid or a minor moon with no shape of its own
-import { dwarfLook } from './dwarfs.js'; // a far dwarf with its own measured look keeps it // D1 (debris): a fragment drawn as one kind of piece its parent would leave
+import { dwarfLook } from './dwarfs.js'; // a far dwarf with its own measured look keeps it
 // b200-m2-buses: begin
 // b200-m2-buses: end
 
@@ -2332,8 +2332,6 @@ export function realModelFor(record) {
   }
   // b200-m2-buses: end
   if (record.klass === 'satellite' && isGeostationary(record)) return GEO_BUS;
-  // A FRAGMENT (D1, debris): after every route that names a piece of debris (a Breeze-M tank, a Hitomi wreck), one of the
-  // eleven kinds of piece a breakup leaves, picked by its number (data/debrispieces.js says what is measured and what is ours).
   // AN ASTEROID OR A MINOR MOON WITH NO SHAPE OF ITS OWN (A1): after every route that names one (Bennu, Eros, Saturn's small moons),
   // one of six illustrative kinds of small body, in a grey from its albedo (data/smallbodies.js says what is measured and what is
   // ours). Not a body 400 km or more across (round), and not a far dwarf with its own measured look (scene/dwarfs.js).
@@ -2341,6 +2339,8 @@ export function realModelFor(record) {
     const body = smallBodyFor(record);
     if (body) return body;
   }
+  // A FRAGMENT (D1, debris): after every route that names a piece of debris (a Breeze-M tank, a Hitomi wreck), one of the
+  // eleven kinds of piece a breakup leaves, picked by its number (data/debrispieces.js says what is measured and what is ours).
   if (record.klass === 'debris') return debrisPieceFor(record);
   // Last: a default for the whole layer, so an unnamed member of a known population still gets
   // geometry that looks like what it is. The ring is above; this stays for any layer that gets a
