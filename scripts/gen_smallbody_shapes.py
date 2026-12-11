@@ -386,6 +386,14 @@ def write_glb(path: Path, name: str, v, n, f, uv=None, normal_webp: bytes | None
 
     use32 = len(v) > 65535
     index_bytes = mo.encode_index_buffer(idx if use32 else idx.astype(np.uint16), len(idx), len(v))
+    # A1 (11 Dec 2026): the round trip, so a codec that does not give back what it was given stops the build instead of shipping
+    # a body cut into islands (seen with meshoptimizer 0.2.20a5: tests/test_contract.mjs counted 100 pieces)
+    try:
+        back = np.asarray(mo.decode_index_buffer(index_bytes, len(idx), 4 if use32 else 2)).ravel()
+    except TypeError:
+        back = None
+    if back is not None and not np.array_equal(back.astype(np.int64)[:len(idx)], idx.astype(np.int64).ravel()):
+        raise SystemExit(f"{name}: the index buffer does not survive meshopt encoding (meshoptimizer {getattr(mo, '__version__', '?')})")
     iv = put(index_bytes, len(idx), 4 if use32 else 2, "TRIANGLES", 34963)
     pv = put(mo.encode_vertex_buffer(pos, len(pos), 8), len(pos), 8, "ATTRIBUTES", 34962)
     nv = put(mo.encode_vertex_buffer(nrm, len(nrm), 4), len(nrm), 4, "ATTRIBUTES", 34962)
