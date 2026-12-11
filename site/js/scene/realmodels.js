@@ -72,6 +72,7 @@ function loadKit() {
 import { CLASS_COLOURS } from './glyphatlas.js';
 import { isGeostationary } from '../data/parsers.js';
 import { ROCKET_BY_ID } from '../data/rocketmatch.js';
+import { debrisPieceFor } from '../data/debrispieces.js'; // D1 (debris): a fragment drawn as one kind of piece its parent would leave
 // b200-m2-buses: begin
 // b200-m2-buses: end
 
@@ -2313,6 +2314,9 @@ export function realModelFor(record) {
   }
   // b200-m2-buses: end
   if (record.klass === 'satellite' && isGeostationary(record)) return GEO_BUS;
+  // A FRAGMENT (D1, debris): after every route that names a piece of debris (a Breeze-M tank, a Hitomi wreck), one of the
+  // eleven kinds of piece a breakup leaves, picked by its number (data/debrispieces.js says what is measured and what is ours).
+  if (record.klass === 'debris') return debrisPieceFor(record);
   // Last: a default for the whole layer, so an unnamed member of a known population still gets
   // geometry that looks like what it is. The ring is above; this stays for any layer that gets a
   // default later.

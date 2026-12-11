@@ -25,6 +25,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const problems = [];
 const check = (ok, msg) => { if (!ok) problems.push(msg); };
 const { REAL_MODELS, realModelFor } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
+// D1 (debris): a fragment keeps the debris shape -- the procedural shard or one of the fragment files (data/debrispieces.js), never a ship's file.
+const debrisShape = (e) => e === null || !!(e && e.piece && /^debris-/.test(String(e.file)));
+
 await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href); // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
 
 // --- the registry's rows ---------------------------------------------------------------------------
@@ -80,6 +83,11 @@ for (const year of [2020, 2025]) {
 for (const [name, year] of [['NAVSTAR 56 (USA 180)', 2004], ['NAVSTAR 71 (USA 256)', 2014], ['NAVSTAR 81 (USA 319)', 2021], ['GSAT0210 (GALILEO 13)', 2016], ['QZS-2 (MICHIBIKI-2)', 2017], ['IRNSS-1B', 2014],
   ['QZS-1R (MICHIBIKI-1R)', 2021], ['QZS-3 (MICHIBIKI-3)', 2017], ['QZS-7 (MICHIBIKI-7)', 2026], ['GSAT0101 (GALILEO-PFM)', 2011]]) { // release 1.8.0: the files of internal #751
   routes.push({ table: 'named', key: `${name}@${year}`, entry: realModelFor({ id: `nav-${name}`, name, klass: 'satellite', layer: 'active', meta: { noradId: 99200, launchYear: year } }) });
+}
+// D1 (debris): a fragment picks one of the eleven piece files by its number (data/debrispieces.js); each piece is a route here.
+{
+  const { DEBRIS_PIECES } = await import(pathToFileURL(join(ROOT, 'site/js/data/debrispieces.js')).href);
+  for (const p of Object.values(DEBRIS_PIECES)) routes.push({ table: 'debris', key: p.file, entry: { file: p.file, colour: 'debris', name: p.name, generic: true } });
 }
 check(routes.length > 150, `scene/realmodels.js routes were read (${routes.length})`);
 const routedFiles = new Set(routes.map((r) => r.entry && r.entry.file).filter(Boolean));
@@ -625,7 +633,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
       check(got && got.file === file && got.build === build && got.generic === true && got.made === 'dimensions' && got.axes === 'app', `${name} (klass ${klass}) wears ${file} over the build ${build}, as the kind of thing: ${JSON.stringify(got)}`);
     }
     const deb = visit(name + ' DEB', 'debris', 'active');
-    check(!deb || !deb.file, `${name} DEB is debris and wears no ship's file: ${JSON.stringify(deb)}`);
+    check(!deb || debrisShape(deb), `${name} DEB is debris and wears no ship's file: ${JSON.stringify(deb)}`);
   }
   for (const [name, file, klass] of [['CREW DRAGON 13', 'dragon-cargo.glb'], ['DRAGON CRS-33', 'dragon-crew.glb'], ['SHENZHOU-23 (SZ-23)', 'tianzhou.glb'], ['TIANZHOU-10', 'shenzhou.glb'], ['SHENZHOU-23 (SZ-23)', 'soyuz-ms.glb'],
     ['CSS (TIANHE)', 'tianzhou.glb', 'station'], ['CZ-2F R/B', 'shenzhou.glb', 'rocket'], ['FALCON 9 R/B', 'dragon-crew.glb', 'rocket'], ['DRAGONFLY', 'dragon-crew.glb'], ['SNAPDRAGON', 'dragon-cargo.glb']]) {
@@ -742,7 +750,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     const got = ir(70001, name);
     check(got && got.file === 'oneweb.glb' && got.build === 'oneweb' && got.generic === true && got.made === 'dimensions' && got.axes === 'app', `${name} wears oneweb.glb over the procedural OneWeb, as the kind of thing: ${JSON.stringify(got)}`);
   }
-  check(ir(70002, 'ONEWEB-0012 DEB', 'debris') === null, 'OneWeb debris keeps the debris shape');
+  check(debrisShape(ir(70002, 'ONEWEB-0012 DEB', 'debris')), 'OneWeb debris keeps the debris shape');
 }
 
 // REVIEW OF 2026-11-16: A ROUTE NEVER GIVES TWO OBJECTS ONE TITLE. 149 satellites in 17 families were titled by their family's route name (six GOES all "GOES weather
@@ -807,7 +815,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   }
   const bw = realModelFor(sat(53807, 'BLUEWALKER-3'));
   check(bw && bw.build === 'spacemobile' && bw.generic === true, `BlueWalker 3 wears the BlueBird sheet as a stand-in (${JSON.stringify(bw)})`);
-  check(realModelFor(sat(70011, 'BLUEWALKER-3 DEB', 'debris')) === null, 'its debris keeps the debris shape');
+  check(debrisShape(realModelFor(sat(70011, 'BLUEWALKER-3 DEB', 'debris'))), 'its debris keeps the debris shape');
 }
 
 if (problems.length) { console.error('real models FAILED:\n  ' + problems.slice(0, 40).join('\n  ') + (problems.length > 40 ? `\n  ... and ${problems.length - 40} more` : '')); process.exit(1); }
