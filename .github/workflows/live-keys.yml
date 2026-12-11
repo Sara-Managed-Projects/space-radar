@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [targets-ab]
+        part: [hz-ab-desktop, hz-ab-phone]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -129,8 +129,49 @@ jobs:
               kill $pid; port=$((port+1))
             done
           done
+      - name: Before and after, the Horizons pack (main's site, the live data/v1, the live snapshot then the packed one)
+        if: startsWith(matrix.part, 'hz-ab')
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          sudo apt-get install -y -qq brotli >/dev/null 2>&1
+          mkdir -p out/shots
+          git fetch -q origin main perf/horizons-pack
+          d=/tmp/hz; rm -rf $d; mkdir -p $d; git archive origin/main site | tar -x -C $d
+          mkdir -p $d/site/data/v1; ( cd $d/site/data/v1 && curl -sSfO https://www.spaceradar.ai/data/v1/index.json && python3 - <<'PY'
+          import json, subprocess
+          for k in json.load(open('index.json'))['snapshots']:
+              subprocess.run(['curl', '-sSf', '-O', f'https://www.spaceradar.ai/data/v1/{k}.json'])
+          PY
+          )
+          git show origin/perf/horizons-pack:harvest/parsers/horizons.py > /tmp/hzpack.py
+          python3 - <<'PY'
+          import json, importlib.util
+          spec = importlib.util.spec_from_file_location('hzpack', '/tmp/hzpack.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+          p = '/tmp/hz/site/data/v1/horizons-deep-space.json'; d = json.load(open(p))
+          open('/tmp/hz-before.json', 'w').write(open(p).read())
+          d['body'] = m.pack(d['body']); open('/tmp/hz-after.json', 'w').write(json.dumps(d, separators=(',', ':')))
+          PY
+          for f in /tmp/hz-before.json /tmp/hz-after.json; do echo "$f raw $(stat -c %s $f) gzip $(gzip -9c $f | wc -c) br $(brotli -c -q 11 $f | wc -c)"; done | tee out/hz-sizes.txt
+          f="--width=1440 --height=900 --net=4g"; [ $PART = hz-ab-phone ] && f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          port=8681
+          for tag in before after; do
+            cp /tmp/hz-$tag.json $d/site/data/v1/horizons-deep-space.json
+            python3 tools/serve.py $d/site $port >/dev/null 2>&1 & pid=$!; sleep 2
+            timeout 400 node tools/cdp.mjs "http://127.0.0.1:$port/?sw=0" tests/probes/live-perf/hz.js $f --shot=out/shots/hz-$PART-$tag.png --block=celestrak.org,ll.thespacedevs.com,account.spaceradar.ai </dev/null > out/hz-$PART-$tag.json 2> out/hz-$PART-$tag.err
+            echo "$tag $(python3 -c "import json;d=json.load(open('out/hz-$PART-$tag.json'));d.pop('at');print(d)")"
+            kill $pid; port=$((port+1))
+          done
+          python3 - "$PART" <<'PY'
+          import json, sys
+          a = json.load(open(f'out/hz-{sys.argv[1]}-before.json'))['at']; b = json.load(open(f'out/hz-{sys.argv[1]}-after.json'))['at']
+          worst = max((max(abs(x - y) for x, y in zip(a[k], b[k])) for k in a if a[k] and b.get(k)), default=None)
+          print('craft', len(a), 'same ids', set(a) == set(b), 'nulls before/after', sum(v is None for v in a.values()), sum(v is None for v in b.values()), 'worst position difference km', worst)
+          PY
+        env:
+          PART: ${{ matrix.part }}
       - name: Walk
-        if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab'
+        if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
           PART: ${{ matrix.part }}
         run: |
