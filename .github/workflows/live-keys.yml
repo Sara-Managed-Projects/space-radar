@@ -294,20 +294,18 @@ jobs:
           mkdir -p out/shots
           cat tests/vendor/axe.min.js tests/probes/live-perf/cta.js > /tmp/cta.js
           f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
-          python3 tests/probes/live-perf/treeproxy.py tests/probes/live-perf/treeapp/after 8749 & wpid=$!; sleep 2
-          timeout 300 node tools/cdp.mjs "http://127.0.0.1:8749/?build=1" tests/probes/live-perf/glbwho.js $f </dev/null > out/glbwho.json 2>out/glbwho.err; kill $wpid
-          python3 -c "import json;d=json.load(open('out/glbwho.json'));print('tab',d['tab'],'tiles',d['tiles']);[print('  ',x) for x in d['seen']]" | cut -c1-900
-          exit 0
-          port=8741
           for tag in before after; do
-            python3 tests/probes/live-perf/treeproxy.py tests/probes/live-perf/treeapp/$tag $port & pid=$!; sleep 2
+            port=$([ $tag = before ] && echo 8751 || echo 8752)
+            python3 tests/probes/live-perf/treeproxy.py tests/probes/live-perf/xapp/$tag $port tests/probes/live-perf/xtex & pid=$!; sleep 2
             curl -s -o /dev/null "http://127.0.0.1:$port/?build=1"
             for i in 1 2 3; do
-              shot=""; [ $i = 1 ] && shot="--shot=out/shots/tree-$tag.png"
-              timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" /tmp/cta.js $f $shot --bytes=out/tree-$tag-$i.bytes.json </dev/null > out/tree-$tag-$i.json 2>/dev/null
-              echo "$tag $i $(python3 -c "import json;d=json.load(open('out/tree-$tag-$i.json'));print({k:d[k] for k in ('ctaUsable','fcp','lcp','kb','js','longTasks')});print('   heavy',d['heavy'])")"
+              shot=""; [ $i = 1 ] && shot="--shot-dir=out/shots-$tag"
+              timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" tests/probes/live-perf/builder.js $f $shot --block=account.spaceradar.ai </dev/null > out/xb-$tag-$i.json 2>/dev/null
+              echo "$tag $i $(python3 -c "import json;d=json.load(open('out/xb-$tag-$i.json'));print(d)" | cut -c1-900)"
             done
-            kill $pid; port=$((port+1))
+            timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" tests/probes/live-perf/builder.js --width=1440 --height=900 --net=4g --shot=out/shots/xb-$tag-desktop.png --block=account.spaceradar.ai </dev/null > out/xb-$tag-desktop.json 2>/dev/null
+            timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" tests/probes/live-perf/builder.js $f --shot=out/shots/xb-$tag-phone.png --block=account.spaceradar.ai </dev/null > /dev/null 2>&1
+            kill $pid
           done
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')

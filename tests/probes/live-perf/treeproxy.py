@@ -2,6 +2,7 @@
 # APPDIR's own app-*.js. Gzips text for the browser, as the CDN does.
 import gzip, http.server, os, re, sys, urllib.request, urllib.error
 APP, PORT = sys.argv[1], int(sys.argv[2])
+TEX = sys.argv[3] if len(sys.argv) > 3 else None
 ENTRY = next(f for f in os.listdir(APP) if f.startswith('app-'))
 LIVE = 'https://tree.spaceradar.ai'
 CACHE = {}
@@ -27,6 +28,8 @@ class H(http.server.BaseHTTPRequestHandler):
                 code, ct, body = 200, 'text/javascript; charset=utf-8', open(f, 'rb').read()
             else:
                 code, ct, body = 404, 'text/plain', b''
+        elif TEX and path.startswith('/tex/') and os.path.isfile(os.path.join(TEX, path[5:].split('?')[0])):
+            code, ct, body = 200, 'image/webp', open(os.path.join(TEX, path[5:].split('?')[0]), 'rb').read()
         else:
             code, ct, body = live(path)
             if 'text/html' in ct:
