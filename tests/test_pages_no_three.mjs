@@ -1,8 +1,9 @@
 // tests/test_pages_no_three.mjs -- the crawlable pages' script (pages/live.js) never fetches three.js or the scene (perf review,
 // 11 Dec 2026). /today/ and /planets-tonight/ name tonight's planets and Moon; through sky/tonightbest.js -> ui/labels.js they
 // fetched three.js, the worlds and the real models' table, about 290 KB compressed, and ran none of it. sky/tonightsky.js is
-// the pure half they use now. This walks what a browser fetches: every static import, plus the lazy import()s of the page
-// modules themselves (pages/live.js and ui/daycard.js, which the page loads on demand).
+// the pure half they use now. This walks what a page fetches on load: every static import, plus the lazy import()s of
+// pages/live.js and ui/daycard.js themselves, one level. Deeper lazy imports behind a press (a share sheet, a mission's
+// path) may still reach the scene, as they did before, and are not counted. Single-quoted specifiers only (the house style).
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
