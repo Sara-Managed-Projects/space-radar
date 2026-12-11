@@ -433,6 +433,7 @@ export function toonMaterial(colour, kind = 'body', pool = materials, map = null
     shader.uniforms.uAirH = SHARED.uAirH;
     // A mapped world has no air to glow at its limb: a third of the models' rim, enough to part it from the sky.
     shader.uniforms.uRim = { value: kind === 'world' ? 0.12 : 0.35 };
+    shader.uniforms.uRimByAlbedo = { value: kind === 'world' ? 1 : 0 }; // A1: the rims tinted by the surface's own albedo on a world
     shader.uniforms.uSpec = { value: s.spec };
     shader.uniforms.uSpecPower = { value: s.power };
     shader.fragmentShader = shader.fragmentShader
@@ -455,6 +456,7 @@ export function toonMaterial(colour, kind = 'body', pool = materials, map = null
           'uniform float uGlint;',
           'uniform float uSurface;',
           'uniform float uAirH;',
+          'uniform float uRimByAlbedo;',
           AIR_TINT_GLSL,
           'void main() {',
         ].join('\n')
@@ -467,7 +469,10 @@ export function toonMaterial(colour, kind = 'body', pool = materials, map = null
           '  vec3 L = normalize( ( viewMatrix * vec4( uSunDir, 0.0 ) ).xyz );',
           '  float lit = smoothstep( -0.25, 0.35, dot( normal, L ) );',
           '  float f = pow( 1.0 - clamp( dot( normal, V ), 0.0, 1.0 ), 2.5 );',
-          '  outgoingLight += mix( uRimShade, uRimSun, lit ) * f * uRim;',
+          // A1: on a world (a small body, a mapped world) the limb returns light in proportion to the surface's own albedo, so the rims are
+          // tinted by it: a 4 % Bennu gets a dark-grey edge, not a near-white one; an icy moon keeps its bright one. Other models: unchanged.
+          '  vec3 rimTint = mix( vec3( 1.0 ), min( diffuseColor.rgb * 2.0, vec3( 1.0 ) ), uRimByAlbedo );',
+          '  outgoingLight += mix( uRimShade, uRimSun, lit ) * f * uRim * rimTint;',
           '  if ( uSpec > 0.0 ) {',
           '    vec3 H = normalize( L + V );',
           '    outgoingLight += vec3( uSpec ) * pow( max( dot( normal, H ), 0.0 ), uSpecPower ) * lit;',
@@ -478,7 +483,7 @@ export function toonMaterial(colour, kind = 'body', pool = materials, map = null
           '  if ( uSunRim > 0.0 ) {',
           '    float back = clamp( dot( -V, L ), 0.0, 1.0 );',
           `    float fr = pow( 1.0 - clamp( dot( normal, V ), 0.0, 1.0 ), ${SUN_RIM_EXPONENT.toFixed(1)} );`,
-          '    outgoingLight += uRimSun * fr * back * back * smoothstep( -0.6, 0.1, dot( normal, L ) ) * uSunRim;',
+          '    outgoingLight += uRimSun * fr * back * back * smoothstep( -0.6, 0.1, dot( normal, L ) ) * uSunRim * rimTint;',
           '  }',
           // The anisotropic glint on panels and the sheen on foil (internal #161), in their own function.
           ...surfaceTermsGLSL(kind),

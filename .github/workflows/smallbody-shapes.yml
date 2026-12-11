@@ -8,7 +8,9 @@ name: smallbody-shapes
 #      public domain) into a folder of its own, and prints its size and SHA-256;
 #   3. runs scripts/gen_smallbody_shapes.py on them: simplified to each body's budget, the full model's relief baked into an
 #      object-space normal map, the kinds' mottling into a colour map;
-#   4. uploads site/models/*.glb and scripts/data/smallbody-shapes.json as the artefact `smallbody-out`. Nothing is committed.
+#   4. uploads the PLAIN files (scripts/gen_smallbody_shapes.py --plain) and scripts/data/smallbody-shapes.json as `smallbody-out`.
+# The author packs them with the project's one packing path, light work: `node tools/blender/pack-glb.mjs --keep-uv in.glb out.glb`
+# (gltf-transform; run from a folder with its packages). Packing on the runner gave 4 kB files on 11 Dec (not yet understood). Nothing is committed.
 on:
   push:
     branches: ["shapes/**"]
@@ -99,26 +101,10 @@ jobs:
           ONLY=""; [ -s /tmp/src/bennu/bennu-ola-v20.obj ] && ONLY="bennu" || echo "Bennu NOT built: SVS did not answer" | tee -a "$GITHUB_STEP_SUMMARY"
           /tmp/V/bin/python -I scripts/gen_smallbody_shapes.py --plain --src /tmp/src --out /tmp/out/site --only $ONLY \
             smallbody-spinning-top smallbody-contact-binary smallbody-elongated smallbody-cratered smallbody-diamond smallbody-wedge | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: Packed by the project's one packing path (gltf-transform, as every other model)
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/kit && cd /tmp/kit && npm init -y >/dev/null
-          npm install --no-audit --no-fund @gltf-transform/core@4.5.0 @gltf-transform/extensions@4.5.0 @gltf-transform/functions@4.5.0 meshoptimizer@0.22.0 >/dev/null
-          mkdir -p /tmp/out/plain && cp /tmp/out/site/models/*.glb /tmp/out/plain/
-          for f in /tmp/out/site/models/*.glb; do node "$GITHUB_WORKSPACE/tools/blender/pack-glb.mjs" --keep-uv "$f" "$f.packed" && mv "$f.packed" "$f"; done
-          node -e "
-          const {NodeIO}=require('/tmp/kit/node_modules/@gltf-transform/core');const {ALL_EXTENSIONS}=require('/tmp/kit/node_modules/@gltf-transform/extensions');
-          (async()=>{const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);for (const f of require('fs').readdirSync('/tmp/out/plain')){const r=(await io.read('/tmp/out/plain/'+f)).getRoot();
-          console.log(f,'meshes',r.listMeshes().length,'prims',r.listMeshes().map(m=>m.listPrimitives().length),'textures',r.listTextures().length,'nodes',r.listNodes().length,'scene kids',r.listScenes().map(s=>s.listChildren().length));}})()"
-          ls -l /tmp/out/site/models | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: smallbody-out
           path: |
             /tmp/out/site/models/
-            /tmp/out/plain/
             /tmp/out/scripts/data/smallbody-shapes.json
           retention-days: 14
