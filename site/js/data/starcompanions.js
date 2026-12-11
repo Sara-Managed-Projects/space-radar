@@ -72,5 +72,29 @@ export const STAR_COMPANIONS = [
       "plx_mas": 200.62
     },
     "source": "Mason, Hartkopf & Miles 2017 (arXiv:1707.03635): the B-C orbit Table 4 (equinox 2000), masses B 0.575 and C 0.2041 Suns (abstract, section III), parallax 200.62 mas (van Leeuwen 2007, their Table 4); 40 Eri B's Teff 17 200 K and radius 0.01308 Suns: Bond et al. 2017 (arXiv:1709.00478), section IV and Table 1; the place of B from A: Gaia DR3 (read 2026-12-11)"
+  },
+  {
+    "id": "algol-b",
+    "name": "Algol B",
+    "host_hip": 14576,
+    "spect": "K IV",
+    "radius_suns": 3.43,
+    "teff_k": 4900,
+    "mass_suns": 0.77,
+    "host_mass_suns": 3.39,
+    "host_radius_suns": 2.87,
+    "host_teff_k": 12550,
+    "pair_disc": true,
+    "orbit": {
+      "period_yr": 0.007850316,
+      "a_arcsec": 0.00215,
+      "e": 0,
+      "i_deg": 98.7,
+      "node_deg": 43.43,
+      "omega_deg": 270,
+      "periastron_yr": 2002.615058,
+      "plx_mas": 34.7
+    },
+    "source": "Baron et al. 2012, ApJ 752, 20 (arXiv:1205.0754): the A-B orbit Table 6 (P 2.867328 d, a 2.15 mas, e 0, i 98.70 deg, Omega 43.43 deg; parallax 34.7 mas); Kolbas et al. 2015, MNRAS 451, 4150 (arXiv:1506.01254), Table 5: Teff A 12 550 +/- 120 K, B 4 900 +/- 300 K, radii A 2.87, B 3.43 Suns, masses A 3.39, B 0.770 Suns; the time of primary minimum: Kreiner 2004, Acta Astron. 54, 207 (read 2026-12-11)"
   }
 ];

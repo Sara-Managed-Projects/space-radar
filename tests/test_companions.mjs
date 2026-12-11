@@ -56,6 +56,22 @@ check(Math.abs(C.absMagOf(0.01232, 7740) - 13.0) < 0.15, `Procyon B M_V ${C.absM
     check(Math.abs(C.absMagOf(r.radius_suns, r.teff_k) - 11.01) < 0.15, `40 Eri B M_V ${C.absMagOf(r.radius_suns, r.teff_k).toFixed(2)} (11.01)`);
   }
 }
+// Algol: B in front of A at a primary minimum (Kreiner 2004 via data/variables.json), so the eclipse is where the light curve has it
+{
+  const r = byId['algol-b'];
+  check(r && r.pair_disc && r.host_radius_suns > 0 && r.host_teff_k === 12550 && r.teff_k === 4900, 'Algol B: a close pair drawn as two discs, with Kolbas et al. 2015\'s radii and temperatures');
+  if (r) {
+    const V = JSON.parse(readFileSync(join(ROOT, 'site/data/variables.json'), 'utf8')).rows.find((x) => x.name === 'Algol');
+    const minYr = 2000 + (V.linear.epochJd - 2451545.0) / 365.25;
+    check(Math.abs(minYr - r.orbit.periastron_yr) < 1e-5, 'the orbit\'s epoch is the light curve\'s primary minimum');
+    const P = r.orbit.period_yr, n = Math.round((2026.95 - minYr) / P);
+    const at = C.relativeOrbit(r.orbit, minYr + n * P);
+    const sepRs = Math.hypot(at.north, at.east) * 215.032, depthAu = at.depth;
+    check(depthAu < 0 && sepRs < 2.87 + 3.43, `at a primary minimum in 2026 B is nearer us than A (depth ${depthAu.toFixed(4)} au) and overlaps it on the sky (${sepRs.toFixed(2)} solar radii apart, the radii sum 6.30)`);
+    const half = C.relativeOrbit(r.orbit, minYr + (n + 0.5) * P);
+    check(half.depth > 0, 'half a period later it is behind A: the secondary eclipse');
+  }
+}
 // records
 {
   const sirius = { id: 'hip-32349', frame: 'sun-inertial', pos: { x: -1.6 * LY_KM, y: 8.1 * LY_KM, z: -2.5 * LY_KM } };
@@ -80,4 +96,4 @@ check(Math.abs(C.absMagOf(0.01232, 7740) - 13.0) < 0.15, `Procyon B M_V ${C.absM
 }
 
 if (problems.length) { console.error('companions FAILED:\n  - ' + problems.join('\n  - ')); process.exit(1); }
-console.log(`companions ok: ${STAR_COMPANIONS.length} white dwarfs on their papers' orbits (closed after a period, a(1-e) to a(1+e), Sirius B in 2000 at the published place), M_V from radius and temperature within 0.15, records at their hosts, drawn and placed`);
+console.log(`companions ok: ${STAR_COMPANIONS.length} companions on their papers' orbits (closed after a period, a(1-e) to a(1+e), Sirius B in 2000 at the published place), M_V from radius and temperature within 0.15, records at their hosts, drawn and placed`);

@@ -141,7 +141,7 @@ export function starLook({ teffK, radiusSuns, massSuns, spect, id } = {}) {
   if (cls === 'D') kind = 'white-dwarf';
   else if (conv01 < 0.5) kind = 'hot';
   else if (cls === 'I') kind = 'supergiant';
-  else if (cls === 'II' || cls === 'III') kind = 'giant';
+  else if (cls === 'II' || cls === 'III' || (cls === 'IV' && R > 2.5)) kind = 'giant'; // a large subgiant (Algol B, 3.4 Suns) draws as the giant it is becoming
   else kind = 'dwarf';
   const g = granuleOverRadius(T, R, M);
   // (kind is decided below; the supergiant's inner scale is set there)
