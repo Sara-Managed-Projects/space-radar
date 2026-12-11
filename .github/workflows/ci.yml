@@ -342,6 +342,9 @@ jobs:
       # The numbers the pages let the browser replace: the station from saved elements, tonight's planets, an eclipse from a place, and no location prompt on load.
       - name: "The pages' live half: the station's position from saved elements, tonight's planets and a place's eclipse, no position asked for on load"
         run: node tests/test_pagelive.mjs
+      # The crawlable pages' script fetches no three.js and no scene (perf review, 11 Dec 2026: /today/ fetched about 290 KB of it).
+      - name: "The pages' live half fetches no three.js, scene or label code"
+        run: node tests/test_pages_no_three.mjs
       # The "From the journal" lists redrawn from the journal's feed-lite.json at runtime (internal #102): the pick rule, a bad feed, foreign addresses.
       - name: "The journal lists on the static pages: redrawn from the feed with the build's rule, and left alone when the feed fails"
         run: node tests/test_blog_list.mjs
