@@ -142,6 +142,31 @@ def largest_piece(v, f):
     return tidy(v, f[keep]) if not keep.all() else (v, f)
 
 
+def one_piece_as_stored(v, n, f, uv):
+    """Faces of the largest surface as the FILE will store it: positions quantised exactly as write_glb does (int16 about the bounding
+    box), welded on that, triangles that collapse there dropped, islands dropped. Keeps the seams (uv) and returns (v, n, f, uv)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    lo, hi = v.min(0), v.max(0)
+    centre, half = (lo + hi) / 2, np.maximum((hi - lo) / 2, 1e-12)
+    q = np.clip(np.round((v - centre) / half * 32767), -32767, 32767).astype(np.int64)
+    _, key = np.unique(q, axis=0, return_inverse=True)
+    key = key.ravel()
+    ff = key[f]
+    ok = (ff[:, 0] != ff[:, 1]) & (ff[:, 1] != ff[:, 2]) & (ff[:, 0] != ff[:, 2])
+    ff, f = ff[ok], f[ok]
+    m = int(key.max()) + 1
+    rows = np.concatenate([ff[:, 0], ff[:, 1], ff[:, 2]])
+    cols = np.concatenate([ff[:, 1], ff[:, 2], ff[:, 0]])
+    _, lab = connected_components(coo_matrix((np.ones(len(rows)), (rows, cols)), shape=(m, m)), directed=False)
+    fl = lab[ff[:, 0]]
+    f = f[fl == np.bincount(fl).argmax()]
+    used = np.unique(f)
+    remap = -np.ones(len(v), dtype=np.int64)
+    remap[used] = np.arange(len(used))
+    return v[used], n[used], remap[f], (uv[used] if uv is not None else None)
+
+
 def simplify(v, f, tris):
     import fast_simplification
     v2, f2 = fast_simplification.simplify(v.astype(np.float32), f.astype(np.int32), target_count=tris)
@@ -528,6 +553,10 @@ def main(argv):
             col_webp = albedo_map(SRC / spec["albedo"][0] / spec["albedo"][1], spec["albedo"][2])
         elif spec.get("mottle") and uv is not None:
             col_webp = mottle_map(v1, n1, f1, uv, spec["tex"], seed=sum(map(ord, key)))
+        if spec.get("mottle"):   # A1: the illustrative kinds are one piece as the file stores them (tests/test_contract.mjs)
+            nf = len(f1)
+            v1, n1, f1, uv = one_piece_as_stored(v1, n1, f1, uv)
+            print(f"  {key}: {nf - len(f1)} collapsed or stray triangles dropped as stored")
         size = write_glb(args.out / "models" / f"{spec['out']}.glb", spec["out"], v1, n1, f1, uv, nrm_webp, col_webp)
         report[key] = dict(file=f"{spec['out']}.glb", bytes=size, tris=int(len(f1)), verts=int(len(v1)), source_tris=int(len(f0)),
                            volume_km3=vol1, source_volume_km3=vol0, extent_km=[round(float(x), 4) for x in ext1],
