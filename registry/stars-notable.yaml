@@ -94,7 +94,7 @@ stars:
 
   - proper: Wolf 359
     name: Wolf 359
-    why: "A red dwarf so faint it takes a large telescope, yet only Alpha Centauri, Barnard's Star and two brown dwarfs are nearer. Star Trek set a battle here."
+    why: "A red dwarf so faint it takes a large telescope, yet only Alpha Centauri, Barnard's Star and two brown dwarf systems are nearer. Star Trek set a battle here."
     source: "https://en.wikipedia.org/wiki/Wolf_359 (read 2026-09-22)"
     # Distance (internal #383), Gaia DR3 3864972938605115520, read from the Gaia archive (gaiadr3.gaia_source) 2026-11-18, RUWE 0.84: HYG's distance for this star is older than DR3.
     gaia_dr3: "3864972938605115520"

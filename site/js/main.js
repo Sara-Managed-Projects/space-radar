@@ -16,7 +16,7 @@ import { parseFrame } from './propagate/frames.js';
 import { createWorlds, WORLDS, positionOf, MAPS_HELD } from './scene/worlds.js';
 import { createStarfield } from './scene/starfield.js';
 import { createGlyphLayer } from './scene/glyphs.js';
-import { createHeroes, closeUpDistance, SELECTED_PX, MODEL_SPAN, warmModels } from './scene/heroes.js';
+import { createHeroes, closeUpDistance, SELECTED_PX, MODEL_SPAN, warmModels, drawsOnNoModelLayer } from './scene/heroes.js';
 import { limbFraming, fitDistance, discDistance, litOffset, groundDistanceKm, nightGroundPose, openingPlan, OPENING_KEY } from './scene/framing.js';
 import { createCameraRig, worldFramingDistance, steadyDistance } from './scene/camera.js';
 import { readFrame, writeFrame } from './scene/frame.js';
@@ -2360,7 +2360,7 @@ export async function boot({ setStatus } = {}) {
     // A model's bounding circle is drawn MODEL_SPAN times SELECTED_PX across: MEASURED 2026-10-02,
     // the ISS's reticle 356 px at 1440x900 and 351 at 390x844, which is the drawn diameter + 12
     // (ui/hud.js reticleBox). A thing with no model is its dot inside the reticle.
-    const subjectPx = layer && layer.noModel && !(record && record.meta && record.meta.drawn) ? 40 : SELECTED_PX * MODEL_SPAN;
+    const subjectPx = layer && layer.noModel && !drawsOnNoModelLayer(record) ? 40 : SELECTED_PX * MODEL_SPAN; // the same rule the hero layer draws by
     return limbFraming({ r, R, distance, fovDeg: camera.fov, heightPx: h, subjectPx, upDot, room: freeRoom(el) });
   }
 
