@@ -202,7 +202,7 @@ ol.steps li{margin:0 0 .8rem}
 .foot .foot-langs{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1rem}
 .foot-langs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.5rem}
 .foot .foot-langs a{display:inline-flex;align-items:center;min-height:36px;padding:.2rem 0}
-@media(pointer:coarse){.foot .foot-langs a{min-height:44px}}
+@media(pointer:coarse){.foot .foot-langs a,.foot .brand--f{min-height:44px}.foot .brand--f{display:inline-flex;align-items:center}}
 .foot .foot-langs a[aria-current]{color:var(--atm)}
 /* The pages in other languages (scripts/seo_i18n.py): the one line that says the page was machine-translated, first in <main>,
    and the sides a right-to-left page (he, ar: <html dir="rtl">) turns round. Numbers, code and addresses stay left to right. */
