@@ -125,6 +125,23 @@ def outward(v, f):
     return f
 
 
+def largest_piece(v, f):
+    """The largest connected surface (welded on position), and the faces of nothing else: a simplifier can leave a few slivers apart
+    from the body at a sharp cut, and a small body is one piece (tests/test_contract.mjs)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    _, key = np.unique(np.round(v, 6), axis=0, return_inverse=True)
+    key = key.ravel()
+    ff = key[f]
+    rows = np.concatenate([ff[:, 0], ff[:, 1], ff[:, 2]])
+    cols = np.concatenate([ff[:, 1], ff[:, 2], ff[:, 0]])
+    n = int(key.max()) + 1
+    _, lab = connected_components(coo_matrix((np.ones(len(rows)), (rows, cols)), shape=(n, n)), directed=False)
+    face_lab = lab[ff[:, 0]]
+    keep = face_lab == np.bincount(face_lab).argmax()
+    return tidy(v, f[keep]) if not keep.all() else (v, f)
+
+
 def simplify(v, f, tris):
     import fast_simplification
     v2, f2 = fast_simplification.simplify(v.astype(np.float32), f.astype(np.int32), target_count=tris)
@@ -481,6 +498,8 @@ def main(argv):
             pass
         elif spec["tris"] and spec["tris"] < len(f0):
             v1, f1 = simplify(v0, f0, spec["tris"])
+            if spec.get("mottle"):
+                v1, f1 = largest_piece(v1, f1)   # A1: the illustrative kinds are one piece each
             f1 = outward(v1, f1)
             n1 = smooth_normals(v1, f1)
             if spec.get("hires"):

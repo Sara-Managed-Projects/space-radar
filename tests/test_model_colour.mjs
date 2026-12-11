@@ -82,6 +82,7 @@ assert.equal(colourRoute(root([])), 'class', 'a model with no materials keeps th
   // `extras.objectSpace`, which scene/realmodels.js hands to the toon material) and, on a route that says `albedoMap`, its base colour map.
   const { REAL_MODELS } = await import(join(ROOT, 'site/js/scene/realmodels.js'));
   const albedoFiles = new Set(Object.values(REAL_MODELS.named).filter((r) => r.albedoMap).map((r) => r.file));
+  { const { SMALL_BODIES } = await import(join(ROOT, 'site/js/data/smallbodies.js')); for (const b of Object.values(SMALL_BODIES)) albedoFiles.add(b.file); } // A1: their mottling, on every small-body route (albedoMap)
   const sampled = (json, file) => {
     const used = new Set();
     const src = (ti) => { const t = (json.textures || [])[ti]; return t ? (t.source ?? (t.extensions && t.extensions.EXT_texture_webp && t.extensions.EXT_texture_webp.source)) : undefined; };
