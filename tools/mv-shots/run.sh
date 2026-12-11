@@ -7,6 +7,6 @@ for job in "live|https://marsvale.spaceradar.ai/" "film|https://marsvale.spacera
   name=${job%%|*}; url=${job#*|}
   [ -n "$MOB" ] && [ "$name" = film ] && continue
   dir="out/${name}-${W}"; mkdir -p "$dir"
-  timeout 1500 node tools/cdp.mjs "$url" "tools/mv-shots/${name}.js" --width="$W" --height="$H" --dpr="$DPR" $MOB --shot-dir="$dir" > "$dir/result.json" 2> "$dir/stderr.txt" || echo "{\"failed\":true}" >> "$dir/result.json"
+  timeout 2700 node tools/cdp.mjs "$url" "tools/mv-shots/${name}.js" --width="$W" --height="$H" --dpr="$DPR" $MOB --shot-dir="$dir" > "$dir/result.json" 2> "$dir/stderr.txt" || echo "{\"failed\":true}" >> "$dir/result.json"
   echo "$(date +%T) $name $W $(ls "$dir" | wc -l) files"
 done

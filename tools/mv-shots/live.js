@@ -5,9 +5,12 @@ const t0 = Date.now();
 const ready = () => { const l = document.getElementById('loading'); return !l || l.hidden || getComputedStyle(l).display === 'none' || getComputedStyle(l).opacity === '0'; };
 while (!ready() && Date.now() - t0 < 150000) await wait(1000);
 await wait(12000);
-for (const b of document.querySelectorAll('button')) {
-  if (/^(reject|decline|only necessary|necessary only|essential only)/i.test((b.textContent || '').trim())) { b.click(); break; }
-}
+// the consent banner comes a little after load: refuse it the privacy-preserving way ("Only essentials")
+const refuse = () => { for (const b of document.querySelectorAll('button')) { if (/^(only essentials?|essentials only|reject|decline|only necessary|necessary only|essential only)/i.test((b.textContent || '').trim()) && b.offsetParent) { b.click(); return true; } } return false; };
+for (let i = 0; i < 20 && !refuse(); i++) await wait(1000);
+await wait(800);
+// close a live incident card (it names colonists) so the shot shows the colony and its panels
+for (const x of document.querySelectorAll('.card-float .card-x, #inc-x, .incident .card-x')) { if (x.offsetParent) x.click(); }
 await wait(600);
 const out = { url: location.href, w: innerWidth, h: innerHeight, loadMs: Date.now() - t0, title: document.title };
 out.era = document.getElementById('era-name')?.textContent;
