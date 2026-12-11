@@ -39,6 +39,17 @@ jobs:
           set -euo pipefail
           python -m venv /tmp/V
           /tmp/V/bin/pip install -q "numpy<2" "scipy<1.13" fast_simplification==0.1.7 xatlas==0.0.11 pillow==10.4.0 meshoptimizer==0.2.20a5
+      - name: What the meshoptimizer package offers (its API has changed between versions)
+        run: |
+          /tmp/V/bin/python - <<'PY'
+          import inspect, meshoptimizer as mo, numpy as np
+          print('meshoptimizer', getattr(mo, '__version__', '?'))
+          for n in ('encode_index_buffer', 'decode_index_buffer', 'encode_vertex_buffer', 'decode_vertex_buffer', 'optimize_vertex_cache'):
+              f = getattr(mo, n, None)
+              try: print(n, inspect.signature(f))
+              except Exception as e: print(n, f, e)
+              print('   ', (f.__doc__ or '').strip().splitlines()[:3])
+          PY
       - name: Blender
         run: |
           set -euo pipefail
