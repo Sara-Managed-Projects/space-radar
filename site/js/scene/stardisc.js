@@ -353,15 +353,20 @@ void main() {
     } else if (Cc > 0.0) { lo = 1.0; hi = -1.0; }
     float len = hi - lo;
     if (len > 0.0) {
-      // covered where the chord through it is longer than a pixel's worth: a soft, one-pixel edge all round the silhouette
-      accA = clamp(len / max(fwidth(len), 1e-4), 0.0, 1.0);
+      // opaque by its optical depth along the line of sight: deep in, it hides all behind it; along its thin edges the chord
+      // through the gas is short and it thins out, so the outline is soft, not a wall (the depth scale is drawn, not measured)
+      accA = (1.0 - exp(-len / 0.45)) * clamp(len / max(fwidth(len), 1e-4), 0.0, 1.0);
       vec3 P = vec3(vP, hi);
       float h = dot(P, n);
       vec3 Pp = P - h * n;
       float rho = length(Pp);
       float muS; float T;
+      // the rim's outward normal, or a face's: a face seen nearly edge-on is lit as the rim beside it (the slab's corner is not
+      // sharp in the gas), so no dark seam runs between them
       if (rimHi) { muS = max(0.0, Pp.z / max(rho, 1e-4)); T = uAccTin * pow(uAccR / uAccRin, uAccSlope); }
-      else { muS = abs(n.z); T = uAccTin * pow(max(rho, uAccRin) / uAccRin, uAccSlope); }
+      else { muS = max(abs(n.z), max(0.0, Pp.z / max(rho, 1e-4)) * smoothstep(0.85, 1.0, rho / uAccR)); T = uAccTin * pow(max(rho, uAccRin) / uAccRin, uAccSlope); }
+      // the gas is cooler and thinner toward its top and bottom (the model's vertical structure, drawn): dimmer off the midplane
+      T *= 1.0 - 0.12 * smoothstep(0.4, 1.0, abs(h) / uAccH);
       // a gentle grain along the flow (illustrative: the disc's structure is not resolved), turning with it
       float ang = atan(dot(Pp, cross(n, uE1)), dot(Pp, uE1));
       float grain = 1.0 + 0.07 * (srValue(vec3(ang * 6.0, h * 1.5, rho * 0.8 + uSeed * 5.0)) - 0.5) * (uDetail > 0.5 ? 1.0 : 0.0);
@@ -369,12 +374,12 @@ void main() {
       col = col * (1.0 - accA) + accCol * accA;
       a = a + (1.0 - a) * accA;
     }
-    // its glow: the eye's glare round the disc's outline (the rounded box it casts on the picture), in the rim's colour
+    // its glow: the eye's glare round the disc's outline (the ellipse it casts on the picture), in the rim's colour
     float nxy = max(length(n.xy), 1e-4);
-    float u = abs(dot(vP, n.xy / nxy)), v = abs(dot(vP, vec2(-n.y, n.x) / nxy));
+    float u = dot(vP, n.xy / nxy), v = dot(vP, vec2(-n.y, n.x) / nxy);
     float hh = uAccH * nxy + uAccR * abs(n.z);
-    float dd = length(max(vec2(u - hh, v - uAccR), 0.0)) / uAccH;
-    float g = (1.0 - accA) * (0.12 * exp(-dd * 6.0) + 0.05 / (1.0 + dd * dd * 10.0)) * (1.0 - smoothstep(uExtent * 0.75, uExtent, r));
+    float dd = max(0.0, length(vec2(u / hh, v / uAccR)) - 1.0) * min(hh, uAccR) / uAccH;
+    float g = (1.0 - accA) * (0.09 * exp(-dd * 5.0) + 0.035 / (1.0 + dd * dd * 8.0)) * (1.0 - smoothstep(uExtent * 0.6, uExtent * 0.95, r));
     col += uColour * g; // light only, added (its alpha left alone, as a Be star's disc)
     accGlow = g;
   }
