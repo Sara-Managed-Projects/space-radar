@@ -7,7 +7,6 @@ mkdirSync('out', { recursive: true });
 // peak window. Tokyo 23:00 JST (14:00 UT): the computed maximum itself.
 const V = [
   ['berlin', '#m=now&p=52.5,13.4&t=2026-12-14T01:00:00Z'],
-  ['denver', '#m=now&p=39.7,-105.0&t=2026-12-14T08:00:00Z'],
   ['tokyo', '#m=now&p=35.7,139.7&t=2026-12-14T14:00:00Z'],
 ];
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -22,11 +21,24 @@ for (const [name, hash] of V) {
     const row = page.locator('button, a, [role=button], li').filter({ hasText: /^\s*Geminids/ }).first();
     const found = await row.count();
     if (found) { await row.click({ timeout: 10000 }).catch(() => {}); await page.waitForTimeout(7000); }
-    const info = await page.evaluate(() => ({ hash: location.hash, card: ((document.querySelector('.sr-card') || {}).innerText || '').slice(0, 300) }));
-    await page.screenshot({ path: `out/${name}.png` });
-    await page.evaluate(() => { const c = window.spaceRadar.cleanView; if (c && c.set) c.set(true); });
-    await page.waitForTimeout(2500);
-    await page.screenshot({ path: `out/${name}-clean.png` });
+    // the Meteors layer: More sky settings, then the Meteors option (its streaks are a modelled rate, illustrative)
+    const more = page.getByText(/More sky settings/i).first();
+    let meteors = false;
+    if (await more.count()) {
+      await more.click({ timeout: 8000 }).catch(() => {});
+      await page.waitForTimeout(1200);
+      const m = page.getByText(/^\s*Meteors\s*$/).first();
+      if (await m.count()) { await m.click({ timeout: 8000 }).catch(() => {}); meteors = true; }
+      await page.waitForTimeout(800);
+      await page.keyboard.press('Escape');
+    }
+    // Shift+H: the panels away, the labels and the time kept
+    await page.mouse.move(800, 300);
+    await page.keyboard.press('Shift+H');
+    await page.waitForTimeout(6000);
+    const info = await page.evaluate(() => ({ hash: location.hash, card: '' }));
+    for (let k = 0; k < 5; k++) { await page.screenshot({ path: `out/${name}-labels-${k}.png` }); await page.waitForTimeout(2500); }
+    info.meteors = meteors;
     notes.push({ name, found, ...info });
     console.log(name, found, info.hash);
     await page.context().close();
