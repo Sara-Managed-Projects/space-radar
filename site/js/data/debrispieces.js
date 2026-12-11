@@ -59,10 +59,24 @@ function seedOf(s) {
   return h | 0;
 }
 
+// WHAT IS A FRAGMENT (the lead's review of #1612). The class `debris` is not enough: a layer may give it to whole objects (the
+// re-entries: Skylab, Tiangong-1), and the famous derelicts (Envisat, Seasat) are dead satellites, not pieces. A record gets a
+// piece only when CelesTrak's own object type says DEB -- every record of the `debris-field` layer is read from the catalogue by
+// that type (data/satcat.js kindOf, data/tracked.js) -- or when its catalogue name says it is a piece. Never a derelict.
+export const FRAGMENT_WORDS = /\bDEB\b|\bDEBRIS\b|\bFRAG(MENT)?S?\b|\bSHRAPNEL\b|\bCOOLANT\b|\bSHROUD\b|\bFAIRING\b|\bADAPTER\b|\bPLAT\b|\bSPACER\b/i;
+/** True when the record is a fragment: klass debris, and its object type or its name says so, and not a dead craft. */
+export function isFragment(record) {
+  if (!record || record.klass !== 'debris') return false;
+  const meta = record.meta || {};
+  if (meta.derelict || meta.objectType === 'PAY' || meta.objectType === 'PAYLOAD' || meta.objectType === 'R/B') return false;
+  if (meta.objectType === 'DEB' || record.layer === 'debris-field') return true;
+  return FRAGMENT_WORDS.test(String(record.name || ''));
+}
+
 const routes = new Map();
-/** The route for a fragment (klass `debris`), or null for anything else. */
+/** The route for a fragment (isFragment), or null for anything else. */
 export function debrisPieceFor(record) {
-  if (!record || record.klass !== 'debris') return null;
+  if (!isFragment(record)) return null;
   const meta = record.meta || {};
   const norad = meta.noradId ?? meta.catalogueNumber;
   const pool = fromStage(record.name) ? STAGE_POOL : PAYLOAD_POOL;

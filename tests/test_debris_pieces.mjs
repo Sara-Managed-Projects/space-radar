@@ -46,6 +46,24 @@ check(a && a.generic === true && a.build === 'piece' && a.axes === 'app' && a.co
 check(DP.debrisPieceFor(rec(25544, 'ISS (ZARYA)', 'satellite')) === null, 'a satellite is not routed as a fragment');
 check(DP.debrisPieceFor(rec(16182, 'SL-16 R/B', 'rocket')) === null, 'a rocket body is not routed as a fragment');
 check(DP.debrisPieceFor(null) === null, 'no record, no route');
+// PAYLOADS ARE NEVER PIECES (the lead's review of #1612): a dead satellite keeps its satellite shape, a stage its stage, a whole
+// object that came down its old shard; only a catalogued fragment gets a piece.
+const { realModelFor } = await import(join(JS, 'scene/realmodels.js'));
+const isPiece = (e) => !!(e && e.piece);
+for (const [norad, name] of [[27386, 'ENVISAT'], [10967, 'SEASAT 1'], [6153, 'OAO 3'], [3597, 'OAO 2'], [5, 'VANGUARD 1'], [22675, 'COSMOS 2251'], [24946, 'IRIDIUM 33']]) {
+  check(!isPiece(realModelFor({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'debris-notable', meta: { noradId: norad, derelict: true } })), `${name} (a payload) must never be drawn as a fragment`);
+  check(!isPiece(realModelFor({ id: `sat-${norad}`, name, klass: 'debris', layer: 'debris-notable', meta: { noradId: norad, derelict: true } })), `${name} (a derelict, even filed as debris) must never be drawn as a fragment`);
+  check(!isPiece(realModelFor({ id: `cat-${norad}`, name, klass: 'debris', layer: 'debris-field', meta: { noradId: norad, objectType: 'PAY' } })), `${name} with object type PAY must never be drawn as a fragment`);
+}
+for (const [norad, name] of [[16182, 'SL-16 R/B'], [694, 'ATLAS CENTAUR 2'], [12139, 'SL-8 R/B']]) {
+  check(!isPiece(realModelFor({ id: `sat-${norad}`, name, klass: 'rocket', layer: 'debris-notable', meta: { noradId: norad, derelict: true } })), `${name} (a spent stage) must never be drawn as a fragment`);
+}
+for (const name of ['SKYLAB', 'TIANGONG-1', 'COLUMBIA']) {
+  check(DP.debrisPieceFor({ id: `re-${name}`, name, klass: 'debris', layer: 'reentries', meta: {} }) === null, `${name} on the re-entries layer is a whole object, not a fragment`);
+}
+check(isPiece(DP.debrisPieceFor({ id: 'cat-29716', name: '#29716', klass: 'debris', layer: 'debris-field', meta: { noradId: 29716 } })), 'a debris-field record (object type DEB, no name from its element set) is a fragment');
+for (const name of ['FENGYUN 1C DEB', 'COSMOS 2251 DEB', 'IRIDIUM 33 DEB', 'COSMOS 1818 COOLANT', 'TITAN 3C TRANSTAGE DEB'])
+  check(isPiece(DP.debrisPieceFor({ id: `x-${name}`, name, klass: 'debris', layer: 'active', meta: { noradId: 40000 } })), `${name} is a fragment by its name`);
 const seenPayload = new Set(), seenStage = new Set();
 for (let n = 30000; n < 30400; n += 1) {
   const p = DP.debrisPieceFor(rec(n));
