@@ -24,7 +24,10 @@ const meet = async (id) => {
   return r;
 };
 await guard('betelgeuse', async () => {
-  if (!(await meet('hip-27989'))) return;
+  const r = await meet('hip-27989');
+  if (!r) return;
+  // from the Sun's side, the view the 2020 VLT/SPHERE picture was taken from (the veil is on the face turned to us)
+  if (r.pos) { const d = [-r.pos.x, -r.pos.z, r.pos.y]; const n = Math.hypot(...d); rig.flyTo({ azimuth: Math.atan2(d[0] / n, d[2] / n), polar: Math.acos(Math.max(-1, Math.min(1, d[1] / n))), ms: 0 }); await sleep(3000); }
   for (const [day, words] of [['2019-10-01', 'before the Great Dimming (V 0.5, measured)'], ['2020-02-12', 'in the depth of the Great Dimming (V 1.6, measured)']]) {
     sr.clock.goTo(Date.parse(`${day}T00:00:00Z`));
     await snap(`betelgeuse-${day}`, `Betelgeuse ${words}, four radii out`, 5000);
