@@ -1,0 +1,54 @@
+# Throwaway (never merged): the 11 Dec 2026 speed and accessibility review of the live sites, on runners.
+name: live-perf-a11y
+on:
+  push:
+    branches: ["look/perf-a11y"]
+permissions:
+  contents: read
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [desktop-first, desktop-repeat, phone-first, phone-repeat, phone-reduced]
+        shard: [www, rest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Fonts for every script
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-core >/dev/null
+      - name: Walk
+        env:
+          MODE: ${{ matrix.mode }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -u
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          cat tests/vendor/axe.min.js tests/probes/live-perf-a11y.js > /tmp/probe.js
+          mkdir -p out/shots
+          case "$MODE" in
+            desktop-*) flags="--width=1440 --height=900 --net=4g" ;;
+            phone-*) flags="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4" ;;
+          esac
+          [ "$MODE" = phone-reduced ] && flags="$flags --reduced-motion"
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            if [ "$SHARD" = www ]; then case "$name" in www-*) ;; *) continue ;; esac; else case "$name" in www-*) continue ;; esac; fi
+            prof=$(mktemp -d)
+            if [ "${MODE#*-}" = repeat ]; then
+              timeout 300 node tools/cdp.mjs "$url" /tmp/probe.js $flags --profile=$prof --block=celestrak.org,ll.thespacedevs.com >/dev/null 2>&1 || true
+            fi
+            shot=""; [ "${MODE#*-}" = first ] && shot="--shot=out/shots/$MODE-$name.png"
+            timeout 400 node tools/cdp.mjs "$url" /tmp/probe.js $flags --profile=$prof $shot --block=celestrak.org,ll.thespacedevs.com --bytes=out/$MODE-$name.bytes.json > out/$MODE-$name.json 2> out/$MODE-$name.err || echo "fail $name"
+            echo "$name $(head -c 300 out/$MODE-$name.json)"
+            rm -rf "$prof"
+          done < tests/probes/live-perf/urls.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-${{ matrix.mode }}-${{ matrix.shard }}
+          path: out/
+          retention-days: 7
