@@ -43,6 +43,8 @@
 }
 
 .sr-keyhint[hidden] { display: none; }
+/* The Heliosphere chip under the card where the card cannot rise above it (ui/keyhint.js place()). */
+[data-sr-under-keyhint] { visibility: hidden; }
 
 .sr-keyhint * { box-sizing: border-box; }
 
