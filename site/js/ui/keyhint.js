@@ -402,7 +402,27 @@ export function createKeyHint(ctx, opts = {}) {
    * asked for, so it is not taken away after twelve seconds or by the first turn of the globe).
    */
   let all = false;
-  let placeTimer = 0;
+  /**
+   * The Heliosphere chip comes and goes with the scene, a moment after the tab that shows it: while the card is up it is
+   * placed again when the chip is added to the page or shown or hidden, and only then (placing it on a timer moved it,
+   * between the gate's looks, onto the scene note's buttons).
+   */
+  let chipWatch = null;
+  function watchChip() {
+    if (chipWatch || typeof win.MutationObserver !== 'function' || !document.body) return;
+    const isChip = (n) => n.nodeType === 1 && n.matches('.sr-helio-chip');
+    chipWatch = new win.MutationObserver((list) => {
+      let again = false;
+      for (const m of list) {
+        if (m.type === 'attributes') again = again || isChip(m.target);
+        else for (const n of m.addedNodes) if (isChip(n)) { again = true; chipWatch.observe(n, { attributes: true, attributeFilter: ['hidden'] }); }
+      }
+      if (open && again) place();
+    });
+    chipWatch.observe(document.body, { childList: true });
+    const chip = document.querySelector('.sr-helio-chip');
+    if (chip) chipWatch.observe(chip, { attributes: true, attributeFilter: ['hidden'] });
+  }
   async function show(opts = {}) {
     const wantAll = !!(opts && opts.all);
     // Open already: only "every key" changes it. The first visit's own showing, arriving while
@@ -423,9 +443,7 @@ export function createKeyHint(ctx, opts = {}) {
     void root.offsetWidth;
     root.classList.add('is-playing');
     place();
-    // the Heliosphere chip arrives a moment after the tab that shows it: looked for while the card is up
-    clearInterval(placeTimer);
-    placeTimer = setInterval(() => { if (open) place(); }, 1000);
+    watchChip();
     if (!held && !all) armAuto();
     return true;
   }
@@ -444,7 +462,7 @@ export function createKeyHint(ctx, opts = {}) {
     keyTimer = 0;
     const hadFocus = root.contains(document.activeElement);
     root.classList.add('is-leaving');
-    clearInterval(placeTimer);
+    if (chipWatch) { chipWatch.disconnect(); chipWatch = null; }
     putBack();
     setTimeout(() => { if (!open && root) { root.hidden = true; root.classList.remove('is-leaving'); } }, 160);
     for (const k of caps.values()) k.classList.remove('is-down');

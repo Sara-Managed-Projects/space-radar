@@ -213,8 +213,8 @@ check(COPY.controls.keysRow && COPY.controls.keysRowTouch, 'and its words are in
   check(hint.chipStepsAside(card, { top: 216 + 8 + 176 + 12 }, 216) === false && hint.chipStepsAside(card, { top: 216 + 8 + 176 + 11 }, 216) === true, 'the edge: 12 px over the chip and 8 px under the note');
   const src = read('site/js/ui/keyhint.js');
   check(/\['\.sr-time', '\.sr-toast', '\.sr-helio-chip'\]/.test(src), 'place() avoids the time pill, the toast and the Heliosphere chip');
-  check(/clearInterval\(placeTimer\);\n    putBack\(\);/.test(src), 'the chip comes back when the card goes');
-  check(/setInterval\(\(\) => \{ if \(open\) place\(\); \}, 1000\)/.test(src), 'the card looks again each second while up (the chip arrives after its tab)');
+  check(/chipWatch\.disconnect\(\); chipWatch = null; \}\n    putBack\(\);/.test(src), 'the chip comes back when the card goes');
+  check(/watchChip\(\);/.test(src) && /attributeFilter: \['hidden'\]/.test(src) && !/setInterval/.test(src), 'the card is placed again when the chip comes or goes, never on a timer (a timer moved it onto the scene note in the gate)');
   check(/!c\.hasAttribute\('data-sr-under-toast'\)/.test(src), 'a chip a toast still holds stays inert');
   check(/\[data-sr-under-keyhint\] \{ visibility: hidden; \}/.test(read('site/css/keyhint.css')), 'keyhint.css hides the chip it stands over');
 }
