@@ -26,10 +26,9 @@ import { dropFrom, readMoment, writeMoment, bootLink, laterLink, linkChange, rea
 import { guessObserver, roundPlace, isRoughGuess } from './sky/guessplace.js';
 import { COPY, CITIES, t as fill } from './copy/en.js';
 import { LAYERS, loadLayer, addSystemRows, addPlanetAliases } from './data/layers.js';
-// The rows of the hand-kept layers (sites, oddities, asteroids, comets, probes, reentries). data/layers.js asks for them
-// with import() so the light embed (js/embedlite.js) never fetches them (forge internal #737); the map keeps them in its
-// boot graph and its preloads, as before, so that import() answers at once.
-import './data/sample.js';
+// The rows of the hand-kept layers (sites, oddities, asteroids, comets, probes, reentries): data/layers.js asks for them with
+// import() (forge internal #737). They are no longer in the map's boot graph either (perf review, 11 Dec 2026): 26 KB that
+// held the boot screen on a slow phone for rows nothing draws before the layers load, which is after the screen lifts.
 import * as sources from './data/sources.js';
 import { createSkyView } from './sky/skyview.js';
 import { showCard, hideCard, wantCards } from './ui/cardgate.js';
