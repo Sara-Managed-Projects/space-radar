@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [tree-ab]
+        part: [tree-flow]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -305,6 +305,24 @@ jobs:
             done
             timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" tests/probes/live-perf/builder.js --width=1440 --height=900 --net=4g --shot=out/shots/xb-$tag-desktop.png --block=account.spaceradar.ai </dev/null > out/xb-$tag-desktop.json 2>/dev/null
             timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" tests/probes/live-perf/builder.js $f --shot=out/shots/xb-$tag-phone.png --block=account.spaceradar.ai </dev/null > /dev/null 2>&1
+            kill $pid
+          done
+      - name: The tree's way to an account (xmas-campaign against #956), a phone, three runs each; nothing is typed or sent
+        if: matrix.part == 'tree-flow'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          cat tests/vendor/axe.min.js tests/probes/live-perf/treeflow.js > /tmp/flow.js
+          f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          for tag in before after; do
+            port=$([ $tag = before ] && echo 8761 || echo 8762)
+            python3 tests/probes/live-perf/treeproxy.py tests/probes/live-perf/fapp/$tag $port tests/probes/live-perf/xtex & pid=$!; sleep 2
+            curl -s -o /dev/null "http://127.0.0.1:$port/?build=1"
+            for i in 1 2 3; do
+              mkdir -p out/flow-$tag-$i
+              timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" /tmp/flow.js $f --shot-dir=out/flow-$tag-$i </dev/null > out/flow-$tag-$i.json 2> out/flow-$tag-$i.err
+              echo "$tag $i $(cat out/flow-$tag-$i.json | tr -d '\n' | cut -c1-1200)"
+            done
             kill $pid
           done
       - name: Walk
