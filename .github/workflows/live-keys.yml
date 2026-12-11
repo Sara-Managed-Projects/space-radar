@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [swr-ab]
+        part: [lcp-desktop, lcp-phone]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -193,6 +193,19 @@ jobs:
             done
             kill $pid; port=$((port+1))
           done
+      - name: The map's LCP candidates, live
+        if: startsWith(matrix.part, 'lcp-')
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          f="--width=1440 --height=900 --net=4g"; [ $PART = lcp-phone ] && f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          for i in 1 2; do
+            timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/lcp.js $f --block=celestrak.org,ll.thespacedevs.com </dev/null > out/$PART-$i.json 2>/dev/null
+            echo "$PART $i $(cat out/$PART-$i.json | tr -d '\n')"
+          done
+        env:
+          PART: ${{ matrix.part }}
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
