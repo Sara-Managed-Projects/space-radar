@@ -71,7 +71,7 @@
 .orb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--a);background:color-mix(in oklab,var(--a) 14%,var(--bg))}
 .orb svg{width:18px;height:18px}
 .orb::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px dashed color-mix(in oklab,var(--a) 60%,transparent)}
-@media(prefers-reduced-motion:no-preference){.orb::after{animation:spin 18s linear infinite}.orbits :is(a,button):hover .orb::after{animation-duration:4s}@keyframes spin{to{rotate:1turn}}}
+@media(prefers-reduced-motion:no-preference){.orbits :is(a,button):is(:hover,:focus-visible) .orb::after{animation:spin 4s linear infinite}@keyframes spin{to{rotate:1turn}}}
 .filters{display:grid;gap:.2rem;margin-top:1.4rem}.filters .orbits{width:auto;margin:0;min-width:0}.filters .orbits ul{padding:.35rem 0 .5rem}
 .filters__r{display:grid;align-items:center;gap:0 1rem}.filters__k{margin:0;font:600 .72rem/1 var(--cap);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 @media(min-width:760px){.filters__r{grid-template-columns:6.5rem minmax(0,1fr)}}
@@ -149,6 +149,9 @@ figcaption{font-size:.86rem;line-height:1.5;color:var(--dim);margin-top:.7rem}.c
 .facts-line{font:400 .8rem/1.5 var(--mono);color:var(--dim)}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin:1.8rem 0 1.4rem}.cta p{margin:0!important;color:var(--dim);font-size:.93rem;line-height:1.5}
 .cta .btn--map{min-height:52px;padding:.9rem 1.5rem;font-size:1rem}
+/* A meteor shower's page (revenue sprint, Dec 2026): its free reminder is the ember action, the map a ghost beside it; on a phone both take the full width, the reminder first. */
+.cta--remind .btn--ghost{min-height:52px;padding:.9rem 1.5rem;font-size:1rem}
+@media(max-width:520px){.cta--remind .btn{flex:1 1 100%;justify-content:center}}
 /* A trip page's one action: a bare link (tests/test_contract.mjs reads <a href="../#trip=…"> for no script), drawn as the kit's .btn.btn--map. */
 .opentrip a{display:inline-flex;align-items:center;min-height:52px;padding:.9rem 1.5rem;border-radius:999px;background:var(--ember);color:#1b0f02;font:600 1rem/1 var(--sans);text-decoration:none;transition:filter .2s,translate .2s}.opentrip a:hover{filter:brightness(1.1);translate:0 -1px}
 .ph .cta{margin:1.2rem 0 0}.ph .cta p{max-width:44rem}

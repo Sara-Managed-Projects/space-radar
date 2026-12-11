@@ -217,6 +217,43 @@ check(fetched.length === 0, `nothing was fetched by any of this: ${fetched.join(
   check((src.match(/withCam\(shareUrl\(/g) || []).length === 2, 'the sheet\'s own links for a record and for the bare view go through it');
 }
 
+// A toast never lies over a floating button: one it would meet steps aside (hidden, inert) until it goes (CI ui gate,
+// 11 Dec 2026: a two-line toast over the foot of the Heliosphere chip on the Planets tab at 390 px, 81 x 40).
+{
+  const { clear, clearChips, TOAST_CHIPS, boxesMeet } = await import(join(JS, 'ui/toastclear.js'));
+  const box = (top, bottom, left = 16, right = 374) => ({ top, bottom, left, right, width: right - left, height: bottom - top });
+  const node = (rect) => {
+    const a = {};
+    return { rect, inert: false, hidden: false, isConnected: true, dataset: {},
+      setAttribute(k, v) { a[k] = String(v); }, getAttribute: (k) => (k in a ? a[k] : null), hasAttribute: (k) => k in a, removeAttribute(k) { delete a[k]; },
+      contains(o) { return o === this; }, getBoundingClientRect() { return this.rect; } };
+  };
+  const chip = node(box(192, 236, 199, 374));
+  const far = node(box(600, 644, 199, 374));
+  const tall = node(box(150, 400, 16, 120)); // a panel, not a button: never hidden
+  const all = [chip, far, tall];
+  const doc = { defaultView: null, querySelectorAll: (sel) => (sel === TOAST_CHIPS ? all : sel === '[data-sr-under-toast]' ? all.filter((c) => c.hasAttribute('data-sr-under-toast')) : []) };
+  const t = node(box(232, 312)); t.ownerDocument = doc;
+  for (const c of all) c.ownerDocument = doc;
+  check(boxesMeet(t.rect, chip.rect) && !boxesMeet(t.rect, far.rect), 'boxesMeet: the toast meets the chip and not the far button');
+  clear(t);
+  check(chip.inert && chip.getAttribute('data-sr-under-toast') === 'inert', 'toast: the chip under it steps aside (inert, marked)');
+  check(!far.inert && !far.hasAttribute('data-sr-under-toast'), 'toast: a button it does not meet stays');
+  check(!tall.inert, 'toast: a panel taller than a button is never hidden');
+  check(/^\d+$/.test(t.dataset.at || ''), 'toast: it says when it was put up (data-at), for the ui probe to wait on');
+  t.hidden = true; clearChips(t);
+  check(!chip.inert && !chip.hasAttribute('data-sr-under-toast'), 'toast: gone, the chip is back and live');
+  chip.inert = true; // inert for its own reasons before the toast: left so after
+  t.hidden = false; clearChips(t); t.hidden = true; clearChips(t);
+  check(chip.inert, 'toast: a chip that was already inert stays inert');
+  const share = readFileSync(join(JS, 'ui/share.js'), 'utf8');
+  check(/if \(line\) import\('\.\/toastclear\.js'\)\.then\(\(m\) => m\.clear\(toastNode\)/.test(share), 'toast() hands every toast with a line to ui/toastclear.js');
+  const css = readFileSync(join(JS, '..', 'css', 'ui.css'), 'utf8');
+  check(/\[data-sr-under-toast\] \{ visibility: hidden; \}/.test(css), 'ui.css hides a chip under a toast');
+  const probe = readFileSync(join(JS, '..', '..', 'tests', 'probes', 'ui_probe.js'), 'utf8');
+  check(/sr-toast:not\(\[hidden\]\)/.test(probe) && /1200 - age/.test(probe), 'the ui probe measures a fresh toast once it has settled');
+}
+
 if (problems.length) {
   console.error(`sharesheet: ${problems.length} problem(s)`);
   for (const p of problems) console.error(`  - ${p}`);

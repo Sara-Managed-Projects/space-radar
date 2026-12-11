@@ -119,6 +119,9 @@ check(/open\.target = '_blank'/.test(mod) && /open\.rel = 'noopener'/.test(mod),
   // the page: the modules are preloaded from a template, moved into the head unless the address is an embed's
   const html = read('site/index.html');
   const t0 = html.indexOf('<template id="sr-preload">');
+  // Before every stylesheet (perf review, 11 Dec 2026): the script that moves the lines out waits for any stylesheet above it,
+  // and below the CSS it started the boot graph 0.6 s late on a slow phone.
+  check(t0 > 0 && t0 < html.indexOf('rel="stylesheet"'), 'the preload template and its script come before the first stylesheet');
   const t1 = html.indexOf('</template>', t0);
   const links = [...html.matchAll(/<link rel="modulepreload" href="[^"]+">/g)];
   check(t0 > 0 && t1 > t0 && links.length > 50 && links.every((m) => m.index > t0 && m.index < t1), 'every modulepreload line is inside the template, where a browser does not fetch it');
