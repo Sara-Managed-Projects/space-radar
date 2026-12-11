@@ -1,0 +1,6 @@
+blog-post https://blog.spaceradar.ai/why-does-the-moon-follow-me-pip-episode-3/ @media (pointer: coarse){.crumbs{align-items:center}.crumbs a{display:inline-flex;align-items:center;min-height:44px}.toc a{min-height:44px;display:flex;align-items:center}.toc summary{min-height:44px;display:flex;align-items:center;margin-bottom:0}}
+video-film https://video.spaceradar.ai/pip-the-little-sky-festival/ @media (pointer: coarse){.crumbs{align-items:center}.crumbs a{display:inline-flex;align-items:center;min-height:44px}.tx__g h3 a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}}
+wiki-page https://wiki.spaceradar.ai/map/time-travel/ @media (pointer: coarse){.crumbs{align-items:center}.crumbs a{display:inline-flex;align-items:center;min-height:44px}.toc a{display:inline-flex;align-items:center;min-height:44px}}
+models-one https://models.spaceradar.ai/voskhod-3kd/ @media (pointer: coarse){.crumbs{align-items:center}.crumbs a{display:inline-flex;align-items:center;min-height:44px}}
+games-mv https://games.spaceradar.ai/marsvale/ @media (pointer: coarse){.crumbs{align-items:center}.crumbs a{display:inline-flex;align-items:center;min-height:44px}}
+account-plan https://account.spaceradar.ai/plan/ @media (pointer: coarse) { .ac-legal a { display: inline-flex; align-items: center; min-height: 44px; } }

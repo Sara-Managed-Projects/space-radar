@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [account-ab]
+        part: [targets-ab]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -77,8 +77,31 @@ jobs:
             done
             kill $pid; port=$((port+1))
           done
+      - name: Before and after, the phone-targets PR (live pages; after = the same with the PR's rule added to the page's CSS)
+        if: matrix.part == 'targets-ab'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          port=8651
+          while read -r name url rule; do
+            for tag in before after; do
+              d=/tmp/t-$name-$tag; rm -rf $d; mkdir -p $d
+              path=$(python3 -c "import sys,urllib.parse;print(urllib.parse.urlparse(sys.argv[1]).path)" "$url")
+              origin=$(python3 -c "import sys,urllib.parse;u=urllib.parse.urlparse(sys.argv[1]);print(u.scheme+'://'+u.netloc)" "$url")
+              mkdir -p "$d$path"; curl -s "$url" -o "$d${path}index.html"
+              for a in $(grep -o '"/assets/[^"]*"' "$d${path}index.html" | tr -d '"' | sort -u); do mkdir -p "$d$(dirname $a)"; curl -s "$origin$a" -o "$d$a"; done
+              css=$(ls $d/assets/*.css | head -1)
+              [ $tag = after ] && printf '%s\n' "$rule" >> "$css"
+              python3 tools/serve.py $d $port >/dev/null 2>&1 & pid=$!; sleep 1.5
+              mkdir -p out/$name-$tag
+              timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port$path" tests/probes/live-perf/targets.js --mobile --width=390 --height=844 --dpr=3 --shot-dir=out/$name-$tag --block=account.spaceradar.ai </dev/null > out/$name-$tag.json 2> out/$name-$tag.err
+              echo "$name $tag $(cat out/$name-$tag.json | tr -d '\n ' | head -c 400)"
+              kill $pid; port=$((port+1))
+            done
+          done < tests/probes/live-perf/targets.txt
       - name: Walk
-        if: matrix.part != 'today-ab' && matrix.part != 'account-ab'
+        if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab'
         env:
           PART: ${{ matrix.part }}
         run: |
