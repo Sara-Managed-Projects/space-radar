@@ -89,6 +89,11 @@ for (const [name, year] of [['NAVSTAR 56 (USA 180)', 2004], ['NAVSTAR 71 (USA 25
   const { DEBRIS_PIECES } = await import(pathToFileURL(join(ROOT, 'site/js/data/debrispieces.js')).href);
   for (const p of Object.values(DEBRIS_PIECES)) routes.push({ table: 'debris', key: p.file, entry: { file: p.file, colour: 'debris', name: p.name, generic: true } });
 }
+// A1: an asteroid or a minor moon with no shape of its own picks one of six small-body files (data/smallbodies.js); each is a route here.
+{
+  const { SMALL_BODIES } = await import(pathToFileURL(join(ROOT, 'site/js/data/smallbodies.js')).href);
+  for (const p of Object.values(SMALL_BODIES)) routes.push({ table: 'smallbody', key: p.file, entry: { file: p.file, colour: 'asteroid', name: p.name, generic: true } });
+}
 check(routes.length > 150, `scene/realmodels.js routes were read (${routes.length})`);
 const routedFiles = new Set(routes.map((r) => r.entry && r.entry.file).filter(Boolean));
 

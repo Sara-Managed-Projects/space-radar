@@ -2867,7 +2867,7 @@ function buildAsteroid(variant, opts = {}) {
   // 0077 W1-f: a far dwarf planet with a row in scene/dwarfs.js is drawn in its own measured colour and shape.
   const dwarf = record && !variant ? dwarfLook(record.id) : null; // 0077 W1-f
   if (dwarf) return buildDwarf(dwarf, { THREE, mesh, record }); // 0077 W1-f
-  const key = variant || (record && record.id) || 0;
+  const key = (variant && variant !== 'smallbody' ? variant : null) || (record && record.id) || 0; // A1: the route's variant seeds nothing
   const seed = seedOf(`asteroid:${key}`);
   const g = new THREE.Group();
   const diameterKm = record && record.meta ? Number(record.meta.diameterKm) : NaN;
@@ -4058,7 +4058,7 @@ const BUILDERS = {
   rocket: rocketVariants(),
   probe: { default: buildProbe, 'new-horizons': buildNewHorizons, 'solar-orbiter': buildSolarOrbiter, 'mars-2020-cruise': buildMars2020Cruise },
   telescope: { default: buildTelescope, tube: buildTelescope, hex: buildJwst, jwst: buildJwst, gaia: buildGaia },
-  asteroid: { default: buildAsteroid },
+  asteroid: { default: buildAsteroid, smallbody: buildAsteroid }, // `smallbody`: the stand-in while a small-body file loads (data/smallbodies.js)
   comet: { default: buildComet },
   site: {
     default: buildSitePad,
