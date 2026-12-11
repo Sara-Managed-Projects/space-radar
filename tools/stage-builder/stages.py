@@ -321,7 +321,7 @@ def zenit2():
     # The RD-120: its head up inside the torus, the bell hanging below the skirt.
     yt = 2.55
     s.engine_head("rd120", yt + 0.55, 0.36, 0.6, "#6F747B", pump_col="#8A8F96", line_col="#B5BAC1")
-    s.bell("rd120-bell", yt, 0.14, 0.975, 2.55, "#8E939A", seg=48, n=22, p=1.75, ribs=12, inner_col="#3E4247")
+    s.bell("rd120-bell", yt, 0.14, 0.975, 2.55, "#8E939A", seg=44, n=18, p=1.75, ribs=12, inner_col="#3E4247")
     # The RD-8: four gimballed chambers on short booms at the rim of the tail, each turned a little (they swivel through +-33 degrees)
     for k, a in enumerate(ang_ring(4, 45)):
         p = polar(1.72, a, 1.55)
@@ -332,27 +332,27 @@ def zenit2():
     # The RD-8 ring itself (the turbopump and gas generator run round it) under the skirt.
     s.toroid("rd8-ring", 1.86, 1.55, 0.13, "#6C7178", seg=64, side=10, squash=0.9)
     # The tail: an open aluminium skirt; inside it, the underside of the kerosene torus round the engine.
-    s.barrel("tail-skirt", 1.75, 3.45, R, METAL, seg=72, welds=2, weld_col="#868A90", panels=8, tint=0.03)
-    s.ring("tail-lip", 1.75, R, 0.07, "#7A7E84", lift=0.025, seg=72)
-    s.toroid("kerosene-torus", 3.45, 1.25, 0.68, "#C9CBC7", seg=72, side=20, squash=0.95, welds=1)
+    s.barrel("tail-skirt", 1.75, 3.45, R, METAL, seg=56, welds=2, weld_col="#868A90", panels=8, tint=0.03)
+    s.ring("tail-lip", 1.75, R, 0.07, "#7A7E84", lift=0.025, seg=56)
+    s.toroid("kerosene-torus", 3.45, 1.25, 0.68, "#C9CBC7", seg=56, side=14, squash=0.95, welds=1)
     for a in (20, 110, 200, 290):   # the four 15D4 solid separation motors at the tail
         s.body("sep-motor", "#4A4E54", frustum(polar(R + 0.12, a, 1.95), polar(R + 0.12, a, 2.75), 0.11, 0.11, 14, caps=True))
         s.body("sep-motor-nozzle", "#2E3135", frustum(polar(R + 0.12, a, 1.95), polar(R + 0.12, a, 1.82), 0.11, 0.08, 14, caps=True))
     # The kerosene tank's outer wall, the intertank and the LOX tank.
     s.cone("thrust-cone", 3.0, 4.05, 0.55, 0.34, "#7A7E84", seg=48)          # the engine's mount up through the torus' hole
-    s.dome("lox-aft-dome", 4.45, R - 0.03, 0.32, "#B4B7BB", up=False, seg=72, n=8)  # closes the hull above the torus
-    s.barrel("fuel-wall", 3.45, 4.45, R, SKIN, seg=72, welds=1, weld_col="#BDBBB3", panels=6, tint=0.02)
-    s.barrel("intertank", 4.45, 5.25, R, METAL, seg=72, welds=2, weld_col="#82868C", panels=12, tint=0.04)
-    s.barrel("lox-tank", 5.25, 9.65, R, SKIN, seg=72, welds=4, weld_col="#BDBBB3", panels=6, tint=0.02, weld_w=0.045)
+    s.dome("lox-aft-dome", 4.45, R - 0.03, 0.32, "#B4B7BB", up=False, seg=56, n=8)  # closes the hull above the torus
+    s.barrel("fuel-wall", 3.45, 4.45, R, SKIN, seg=56, welds=1, weld_col="#BDBBB3", panels=6, tint=0.02)
+    s.barrel("intertank", 4.45, 5.25, R, METAL, seg=56, welds=2, weld_col="#82868C", panels=12, tint=0.04)
+    s.barrel("lox-tank", 5.25, 9.65, R, SKIN, seg=56, welds=4, weld_col="#BDBBB3", panels=6, tint=0.02, weld_w=0.045)
     s.pad("cable-tunnel", 7.2, 115, R, (0.24, 6.6, 0.09), "#CFCCC3")
     s.pad("lox-feed-fairing", 5.0, 300, R, (0.3, 1.2, 0.12), "#BEBBB2")
     # The instrument section: a darker ring with the pressurised containers and their access hatches, then the adapter.
-    s.barrel("instrument", 9.65, 10.45, R, "#8D9197", seg=72, welds=1, weld_col="#6D7177")
+    s.barrel("instrument", 9.65, 10.45, R, "#8D9197", seg=56, welds=1, weld_col="#6D7177")
     for k, a in enumerate(ang_ring(10, 8)):
         s.pad("hatch-%d" % k, 10.05, a, R, (0.42, 0.4, 0.06), "#6F737A")
     for a in (60, 240):
         s.pad("antenna", 10.2, a, R, (0.16, 0.16, 0.22), "#2A2C30")
-    s.cone("adapter", 10.45, 10.95, R, 1.45, "#9EA2A8", seg=72)
+    s.cone("adapter", 10.45, 10.95, R, 1.45, "#9EA2A8", seg=56)
     s.ring("adapter-ring", 10.95, 1.45, 0.1, "#5C6168", lift=0.02, seg=64)
     s.plate_disc("adapter-plate", 11.047, 1.45, "#3A3D43", seg=64)
     return s
