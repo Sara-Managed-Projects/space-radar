@@ -1,0 +1,32 @@
+name: look-hero
+# Look run (never merged, 11 Dec 2026): hero candidates for the journal's Geminids post, rendered from main.
+on:
+  push:
+    branches: ["look/geminids-hero"]
+permissions:
+  contents: read
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Serve site/
+        run: |
+          set -euo pipefail
+          nohup python3 tools/serve.py site 8177 >/tmp/serve.log 2>&1 &
+          for _ in $(seq 1 40); do curl -fsS -o /dev/null http://127.0.0.1:8177/index.html && exit 0; sleep 0.25; done
+          exit 1
+      - name: Shoot
+        run: |
+          set -euo pipefail
+          docker run --rm --network host -u "$(id -u):$(id -g)" -e HOME=/tmp -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \
+            -v "$PWD:/work" -w /work mcr.microsoft.com/playwright:v1.49.1-jammy \
+            bash -c 'set -euo pipefail
+              npm install --no-save --no-audit --no-fund playwright@1.49.1
+              node tools/look-hero/shoot.mjs http://127.0.0.1:8177'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: look-hero
+          path: out/
