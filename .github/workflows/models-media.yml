@@ -9,7 +9,6 @@ permissions:
   contents: read
 jobs:
   media:
-    if: ${{ hashFiles('tools/models-media/catalog.json') != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
