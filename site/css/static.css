@@ -71,7 +71,7 @@
 .orb{position:relative;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--a);background:color-mix(in oklab,var(--a) 14%,var(--bg))}
 .orb svg{width:18px;height:18px}
 .orb::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px dashed color-mix(in oklab,var(--a) 60%,transparent)}
-@media(prefers-reduced-motion:no-preference){.orb::after{animation:spin 18s linear infinite}.orbits :is(a,button):hover .orb::after{animation-duration:4s}@keyframes spin{to{rotate:1turn}}}
+@media(prefers-reduced-motion:no-preference){.orbits :is(a,button):is(:hover,:focus-visible) .orb::after{animation:spin 4s linear infinite}@keyframes spin{to{rotate:1turn}}}
 .filters{display:grid;gap:.2rem;margin-top:1.4rem}.filters .orbits{width:auto;margin:0;min-width:0}.filters .orbits ul{padding:.35rem 0 .5rem}
 .filters__r{display:grid;align-items:center;gap:0 1rem}.filters__k{margin:0;font:600 .72rem/1 var(--cap);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
 @media(min-width:760px){.filters__r{grid-template-columns:6.5rem minmax(0,1fr)}}
