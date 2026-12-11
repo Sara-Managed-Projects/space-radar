@@ -74,7 +74,7 @@ const TR=V.map((v,i)=>traj(v,i<3?2500:Math.ceil(2.1*PER/6))),LEN=(a)=>a.length;
 const reach=i=>{const a=TR[i],p=a[a.length-1];return Math.round((Math.atan2(p[0],p[1])+TAU)%TAU*R)};
 const SIM={dur:12.6,reveal:10,hook:"FASTER. UNTIL IT|NEVER LANDS.",
  honest:"Mountain drawn far too tall (7.6 km/s here, 7.9 at sea level). No air. Ball is a dot, speeds are real.",
- line(){return`Fired sideways at 3 km/s, a ball lands about ${reach(0)} km away. At ${VC.toFixed(1)} km/s the ground curves away as fast as it falls, so the ball circles the Earth.`},
+ line(){return`Fired sideways at 3 km/s from this far-too-tall mountain, a ball lands about ${reach(0)} km away. At ${VC.toFixed(1)} km/s from here (7.9 km/s from the real ground) the ground curves away as fast as it falls, so the ball circles the Earth.`},
  draw(c,t){
   const X=p=>CX+p[0]*K,Y=p=>CY-p[1]*K,g=c.createRadialGradient(CX-120,CY-140,40,CX,CY,RP);g.addColorStop(0,'#2f6fb8');g.addColorStop(1,'#0c2342');
   glow(c,CX,CY,RP+70,'#4a90e2',.35);c.fillStyle=g;c.beginPath();c.arc(CX,CY,RP,0,TAU);c.fill();

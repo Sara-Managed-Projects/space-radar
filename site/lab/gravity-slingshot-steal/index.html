@@ -59,7 +59,7 @@ Source: https://iopscience.iop.org/article/10.1088/1361-6404/acaad8, read 2026-1
 Source: https://www.planetary.org/articles/20130926-gravity-assist, read 2026-10-10: "each Voyager gained about 10 km/s" and "Jupiter slowed down by roughly 10 to the -24th power kilometers per second".
 Source: https://en.wikipedia.org/wiki/Voyager_2, read 2026-10-10: infobox launch mass "721.9 kg".
 Maths (checked in node): in Jupiter's frame the probe's speed is unchanged, only its direction turns. Probe heading 60 deg to Jupiter's motion at 10.0 km/s: planet-frame velocity (−8.06, +8.66), speed 11.83 km/s at 132.9 deg. To end at 20.0 km/s
- the planet-frame velocity must point at 73.2 deg (cos a = (400 − 11.83² − 13.06²) / (2*11.83*13.06)), a turn of 59.7 deg. Jupiter loses m*dv/M = 721.9 kg * 10 km/s / 1.89813e27 kg = 3.8e-24 km/s (conservation of momentum).
+ the planet-frame velocity must point at 73.2 deg (cos a = (400 − 11.83² − 13.06²) / (2*11.83*13.06)), a turn of 59.8 deg. Jupiter loses m*dvx/M, where dvx is the part of the probe's change of velocity along Jupiter's motion (the speed change of 10 km/s is not enough: the turn counts): the vector change is (11.49, 2.66) km/s, |dv| = 2 * 11.83 * sin(59.8/2) = 11.79 km/s, so 721.9 kg * 11.49 km/s / 1.89813e27 kg = 4.4e-24 km/s along the orbit (conservation of momentum; the speed difference alone would give 3.8e-24).
 The heading of 60 deg is an assumption of the drawing; the speeds 10.0 / 20.0 / 13.06 are the quoted ones.
 -->
 <script>
@@ -69,7 +69,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-system,"Segoe UI",sans-serif',Y0=430,Y1=1440,MINPX=34;
 // ============================================ 1. THE SIMULATOR (yours) ============================================
-const U=13.06,V0=10,V1=20,PHI=Math.PI/3,RX=V0*Math.cos(PHI)-U,RY=V0*Math.sin(PHI),SP=Math.hypot(RX,RY),A0=Math.atan2(RY,RX),A1=Math.acos((V1*V1-SP*SP-U*U)/(2*SP*U)),DJ=721.9*(V1-V0)/1.89813e27;
+const U=13.06,V0=10,V1=20,PHI=Math.PI/3,RX=V0*Math.cos(PHI)-U,RY=V0*Math.sin(PHI),SP=Math.hypot(RX,RY),A0=Math.atan2(RY,RX),A1=Math.acos((V1*V1-SP*SP-U*U)/(2*SP*U)),DJ=721.9*(SP*Math.cos(A1)-RX)/1.89813e27;
 const KP=3,PX=560,PY=880,RHO=170,T0=4.5,T1=9.5,RV=T1;
 const ang=t=>lerp(A0,A1,ease(seg(t,T0,T1))),vel=t=>[SP*Math.cos(ang(t))+U,SP*Math.sin(ang(t))];
 const rel=(t)=>{let x=0,y=0;const dt=.05;if(t>=7)for(let s=7;s<t;s+=dt){x+=SP*Math.cos(ang(s))*KP*dt;y+=SP*Math.sin(ang(s))*KP*dt}else for(let s=7;s>t;s-=dt){x-=SP*Math.cos(ang(s))*KP*dt;y-=SP*Math.sin(ang(s))*KP*dt}

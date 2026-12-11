@@ -73,7 +73,7 @@ const tilt=t=>.55*(1-ease(seg(t,.6,2.4)));
 const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,',');
 const SIM={dur:12.6,reveal:9.4,hook:"SATURN'S RINGS: 280,000|KM WIDE, 10 M THICK",
  honest:'Widths to scale; the ring line is drawn at least 3 px thick. Local thickness: 10 m to 1 km (Wikipedia).',
- line(){return`Saturn's main rings are about ${fmt(2*RO)} km across yet only about 10 m thick in places. That is ${fmt(2*RO*1000/10)} times wider than thick.`},
+ line(){return`Saturn's main rings are about ${fmt(2*RO)} km across yet only about 10 m thick in places. That is up to ${fmt(2*RO*1000/10)} times wider than thick, where the rings are thinnest.`},
  draw(c,t){
   const Z=Math.exp(lnZ(t)),k=PPK*Z,th=tilt(t),T=Math.max(3,TH*k);stars(c,50);
   if(Z<60){const pc=AX+(CX-AX)*Z,r=RS*k;
@@ -88,7 +88,7 @@ const SIM={dur:12.6,reveal:9.4,hook:"SATURN'S RINGS: 280,000|KM WIDE, 10 M THICK
   text('ZOOM x'+(Z<100?Z.toFixed(0):fmt(Z)),540,570,56,EMBER,800);
   if(rev(t)>.1){const y0=CY-T/2,y1=CY+T/2;c.strokeStyle=EMBER;c.lineWidth=5;c.beginPath();c.moveTo(AX-120,y0);c.lineTo(AX-120,y1);c.moveTo(AX-140,y0);c.lineTo(AX-100,y0);c.moveTo(AX-140,y1);c.lineTo(AX-100,y1);c.stroke();
    text('10 m THICK',AX-190,CY+(T>110?-T/2-24:T/2+70),64,EMBER,800,'right')}
-  text(rev(t)>.5?'28 MILLION TIMES WIDER THAN THICK':'280,600 km WIDE, EDGE-ON',540,1400,44,rev(t)>.5?EMBER:INK,800)}};
+  text(rev(t)>.5?'UP TO 28 MILLION TIMES WIDER THAN THICK':'280,600 km WIDE, EDGE-ON',540,1400,40,rev(t)>.5?EMBER:INK,800)}};
 // ============================================ 2. THE PAGE (shared; rarely needs a change) =========================
 // The stage is 1080 units wide; the page shows the band y 270..1470 of it. Draw only inside it, and put no text under 34 units.
 // `draw(c, t, P)` gets the 2D context, the time t in seconds (it loops over SIM.dur) and the slider value P. `line(P, t)` is the caption under the picture.

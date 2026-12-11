@@ -55,7 +55,9 @@
 <!-- /chrome:footer -->
 <!-- Sources
 Sources, read on 2026-10-10:
- NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/), "Distance from Sun (10^6 km)": Mercury 57.9, Venus 108.2, Earth 149.6, Mars 228.0, Jupiter 778.5, Saturn 1432.0, Uranus 2867.0, Neptune 4515.0.
+ NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/), "Distance from Sun (10^6 km)": Mercury 57.9, Venus 108.2, Earth 149.6, Mars 228.0 (as listed above); for the four giants the JPL mean orbits are used instead (below).
+ JPL, "Approximate Positions of the Planets" Table 1 (https://ssd.jpl.nasa.gov/planets/approx_pos.html, read 2026-12-11): a = 5.20288700, 9.53667594, 19.18916464, 30.06992276 au for Jupiter to Neptune, times 149.5978707 = 778.3, 1426.7, 2870.7, 4498.4 million km; the NASA table lists 778.5, 1432.0, 2867.0 and 4515.0 (0.4 % higher for Neptune).
+ Check (node): 4498.4e6 km / 299792.458 km/s = 15,005 s = 4 h 10 min.
  JPL, "Astrodynamic Parameters" (https://ssd.jpl.nasa.gov/astro_par.html): "speed of light in vacuum" c = 299792458 m/s.
 -->
 <script>
@@ -65,15 +67,15 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-system,"Segoe UI",sans-serif',Y0=430,Y1=1440,MINPX=34;
 // ============================================ 1. THE SIMULATOR (yours) ============================================
-const PL=[['Mercury',57.9,'#b8b8b8'],['Venus',108.2,'#f0c987'],['Earth',149.6,'#4a90e2'],['Mars',228.0,'#d9694a'],['Jupiter',778.5,'#d9a066'],['Saturn',1432,'#e8d09a'],['Uranus',2867,'#8fd8e0'],['Neptune',4515,'#5b7cff']];
+const PL=[['Mercury',57.9,'#b8b8b8'],['Venus',108.2,'#f0c987'],['Earth',149.6,'#4a90e2'],['Mars',228.0,'#d9694a'],['Jupiter',778.3,'#d9a066'],['Saturn',1426.7,'#e8d09a'],['Uranus',2870.7,'#8fd8e0'],['Neptune',4498.4,'#5b7cff']];
 const C=299792.458,lt=d=>d*1e6/C,pad=n=>String(Math.floor(n)).padStart(2,'0'),LX=170,LY=520,LH=860;
 const hms=s=>Math.floor(s/3600)+':'+pad(s/60%60)+':'+pad(s%60);
 const nice=s=>s<60?Math.round(s)+' s':s<3600?Math.floor(s/60)+' min '+Math.round(s%60)+' s':Math.floor(s/3600)+' h '+Math.round(s%3600/60)+' min';
-const dist=t=>t<5?149.6*ease(seg(t,.5,4.6)):149.6+(4515-149.6)*seg(t,5.2,11.6);    // the photon dwells at Earth, then flies at a steady pace
+const dist=t=>t<5?149.6*ease(seg(t,.5,4.6)):149.6+(4498.4-149.6)*seg(t,5.2,11.6);    // the photon dwells at Earth, then flies at a steady pace
 const view=t=>Math.exp(lerp(Math.log(185),Math.log(4650),ease(seg(t,5,10.5))));         // the camera pulls back
 const SIM={dur:12.6,reveal:9.3,hook:'LIGHT TAKES HOURS|TO REACH NEPTUNE',
  honest:'Mean distances, to scale on the line (NASA); planets enlarged and lined up. Light time = distance / c.',
- line(){return`Sunlight reaches Earth in ${nice(lt(149.6))}, Jupiter in ${nice(lt(778.5))} and Neptune in ${nice(lt(4515))}.`},
+ line(){return`Sunlight reaches Earth in ${nice(lt(149.6))}, Jupiter in ${nice(lt(778.3))} and Neptune in ${nice(lt(4498.4))}.`},
  draw(c,t){
   const d=dist(t),K=LH/view(t),py=LY+d*K;let k=0;
   glow(c,LX,LY,90,'#ffb347',.9);c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=3;c.beginPath();c.moveTo(LX,LY);c.lineTo(LX,LY+LH+40);c.stroke();disc(c,LX,LY,30,'#ffd27a');
