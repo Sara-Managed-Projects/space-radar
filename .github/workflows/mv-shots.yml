@@ -1,0 +1,32 @@
+name: mv-shots
+# MarsVale listing screenshots (11 Dec 2026): a never-merged look/ branch. The live site, read-only, at 1440x900 and 390x844.
+on:
+  push:
+    branches: ["look/marsvale-shots"]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        size: ["1440x900x1.3334", "390x844x3"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Shots
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          S=${{ matrix.size }}; W=${S%%x*}; R=${S#*x}; H=${R%%x*}; DPR=${R#*x}
+          MOB=""; [ "$W" -lt 700 ] && MOB="--mobile"
+          tools/mv-shots/run.sh "$W" "$H" "$DPR" $MOB
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mv-shots-${{ matrix.size }}
+          path: out/
