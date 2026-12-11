@@ -56,6 +56,8 @@ jobs:
           grep BODY /tmp/a1.log
           [ "$(ls /tmp/src/a1/*-hi.obj | wc -l)" -eq 6 ] || { echo "::error::expected six full-resolution kinds"; exit 1; }
       - name: Bennu's shape model, from NASA SVS, into a folder of its own
+        id: bennu
+        continue-on-error: true   # SVS answers 503 at times: the kinds are still built, and the summary says Bennu was not
         run: |
           set -euo pipefail
           mkdir -p /tmp/src/bennu
@@ -89,7 +91,8 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/out/site
           cp -r scripts /tmp/out/scripts
-          /tmp/V/bin/python -I scripts/gen_smallbody_shapes.py --src /tmp/src --out /tmp/out/site --only bennu \
+          ONLY=""; [ -s /tmp/src/bennu/bennu-ola-v20.obj ] && ONLY="bennu" || echo "Bennu NOT built: SVS did not answer" | tee -a "$GITHUB_STEP_SUMMARY"
+          /tmp/V/bin/python -I scripts/gen_smallbody_shapes.py --src /tmp/src --out /tmp/out/site --only $ONLY \
             smallbody-spinning-top smallbody-contact-binary smallbody-elongated smallbody-cratered smallbody-diamond smallbody-wedge | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:

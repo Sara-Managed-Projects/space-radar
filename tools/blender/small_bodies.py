@@ -89,8 +89,8 @@ def fine_detail(rng, kind):
     return cs, bs
 
 
-def body(name, radius_fn, axes, tris, out, rng, subdiv=7):
-    """The shape at full resolution (about 330 000 triangles) with its fine detail, written as an OBJ for
+def body(name, radius_fn, axes, tris, out, rng, subdiv=8):
+    """The shape at full resolution (subdivision 8: 327 680 triangles) with its fine detail, written as an OBJ for
     scripts/gen_smallbody_shapes.py to simplify and bake (the relief rides in a normal map)."""
     from mathutils import kdtree
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=subdiv, radius=0.5)
