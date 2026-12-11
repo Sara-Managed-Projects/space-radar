@@ -5389,6 +5389,10 @@ Object.assign(COPY, {
     "row": "Disco",
     "value": "Medido por interferometría: su tamaño e inclinación; su brillo está dibujado",
   },
+  "dimmingVeil": {
+    "row": "Gran Oscurecimiento",
+    "value": "En 2019–20 una nube de polvo oscureció su mitad sur (VLT/SPHERE, Montargès et al. 2021); dibujada como un velo, de forma ilustrativa",
+  },
   "rotators": {
     "widthEq": "Ancho en el ecuador",
     "widthPole": "Ancho de polo a polo",

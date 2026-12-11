@@ -5625,6 +5625,10 @@ Object.assign(COPY, {
     "row": "Scheibe",
     "value": "Mit Interferometrie gemessen: Größe und Neigung; ihr Leuchten ist gezeichnet",
   },
+  "dimmingVeil": {
+    "row": "Große Verdunkelung",
+    "value": "2019–20 verdunkelte eine Staubwolke seine Südhälfte (VLT/SPHERE, Montargès et al. 2021); als Schleier gezeichnet, die Form illustrativ",
+  },
   "rotators": {
     "widthEq": "Durchmesser am Äquator",
     "widthPole": "Durchmesser von Pol zu Pol",

@@ -2202,7 +2202,7 @@ export async function boot({ setStatus } = {}) {
     if (ctx.starDisc) { ctx.starDisc.set(record, phys); return; }
     if (!starDiscImport) {
       starDiscImport = import('./scene/stardisc.js').then((m) => {
-        ctx.starDisc = m.createStarDisc(scene, { changed: () => ctx.refreshCard && ctx.refreshCard(), tier: () => (ctx.latch && ctx.latch.latched ? 0 : ctx.quality ? ctx.quality.tier : 1) });
+        ctx.starDisc = m.createStarDisc(scene, { changed: () => ctx.refreshCard && ctx.refreshCard(), clock: () => (ctx.clock ? ctx.clock.now() : Date.now()), tier: () => (ctx.latch && ctx.latch.latched ? 0 : ctx.quality ? ctx.quality.tier : 1) });
         ctx.starDiscHidePx = m.HIDE_POINT_PX;
         const s = ctx.selected();
         ctx.starDisc.set(s, starPhysicalOf(s));

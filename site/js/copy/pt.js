@@ -5614,6 +5614,10 @@ Object.assign(COPY, {
     "row": "Disco",
     "value": "Medido por interferometria: tamanho e inclinação; o brilho é desenhado",
   },
+  "dimmingVeil": {
+    "row": "Grande Escurecimento",
+    "value": "Em 2019–20 uma nuvem de poeira escureceu sua metade sul (VLT/SPHERE, Montargès et al. 2021); desenhada como um véu, de forma ilustrativa",
+  },
   "rotators": {
     "widthEq": "Largura no equador",
     "widthPole": "Largura de polo a polo",
