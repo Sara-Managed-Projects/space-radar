@@ -556,7 +556,7 @@ export function endedWords(record, m) {
  * Spitzer, Kepler); before it, and for a craft with neither, null. A different question from endedWords: that one is for a craft
  * that cannot be placed, this one for what the first sentence calls it.
  */
-export function endedLead(record, m) {
+export function endedLead(record, m, words) {
   const md = meta(record);
   const end = pick(md, 'endDate', 'endedOn');
   if (!end) return null;
@@ -565,8 +565,8 @@ export function endedLead(record, m) {
   const tMs = m && Number.isFinite(m.tMs) ? m.tMs : Date.now();
   if (tMs < ms) return null;
   const date = timeText.utcLong(ms);
-  // The craft's own words for what it did, in the page's language (copy/en.later.js templates.<class>.endedWas, by id), with its days in them.
-  const words = COPY.templates[record && record.klass] && COPY.templates[record.klass].endedWas;
+  // The craft's own words for what it did, in the page's language, with its days in them: `words` is copy/en.later.js
+  // templates.<class>.endedWas, passed by the caller (ui/cards.js reads that section; this module is in the light embed's graph and must not).
   const was = words && words[record.id];
   const launched = Date.parse(`${pick(md, 'launchDate') || ''}T00:00:00Z`);
   const lost = Date.parse(`${pick(md, 'lastContact') || ''}T00:00:00Z`);
@@ -586,7 +586,7 @@ export function endedLead(record, m) {
  */
 export function lastOrbitWords(record, m) {
   if (!m || !m.ok) return null;
-  const over = endedLead(record, m);
+  const over = endedLead(record, m); // the date alone: it needs none of the craft's own words
   const md = meta(record);
   if (!over || pick(md, 'construction') === 'own-path') return null;
   return { date: over.date, unknown: pick(md, 'construction') === 'last-tracked-orbit' };
