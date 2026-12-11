@@ -19,7 +19,7 @@ jobs:
       - run: python3 scripts/gen_pha.py
       - run: python3 scripts/build-neo-browser.py 2026-12-11
       - run: python3 scripts/gen_pha.py --check && python3 scripts/build-neo-browser.py --check
-      - name: Tests (they may name the old counts: the log says which)
+      - name: "Tests (they may name the old counts; the log says which)"
         continue-on-error: true
         run: node tests/test_pha.mjs
       - name: Keep
