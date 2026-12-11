@@ -3421,10 +3421,16 @@ export const COPY = {
       "lightTimeSeconds": "так близько, що радіоповідомлення йде в один бік секунд: {secs}",
       "lightTimeHours": "так далеко, що радіоповідомлення йде в один бік годин: {hours}",
       "distanceSun": "астрономічних одиниць від Сонця: {au}",
+      "leadPastWas": "{name} був космічним апаратом, що {was}",
+      "leadPast": "{name} був космічним апаратом, що літав з {year} року до {date}",
+      "leadPastNoYear": "{name} був космічним апаратом до {date}",
       "milestone": "наступна віха — {milestone}, {date}"
     },
     "telescope": {
       "lead": "{name} — космічний телескоп",
+      "leadPastWas": "{name} був космічним телескопом, що {was}",
+      "leadPast": "{name} був космічним телескопом, що працював з {year} року до {date}",
+      "leadPastNoYear": "{name} був космічним телескопом до {date}",
       "observing": "цього тижня націлений на: {target}",
       "station": "розміщений у точці: {station}",
       "altitude": "на висоті {alt} км",

@@ -3413,10 +3413,16 @@ export const COPY = {
       "lightTimeSeconds": "इतने पास कि रेडियो संदेश को एक तरफ़ जाने में {secs} सेकंड लगते हैं",
       "lightTimeHours": "इतनी दूर कि रेडियो संदेश को एक तरफ़ जाने में {hours} घंटे लगते हैं",
       "distanceSun": "सूर्य से {au} खगोलीय इकाई दूर",
+      "leadPastWas": "{name} एक अंतरिक्ष यान था जो {was}",
+      "leadPast": "{name} एक अंतरिक्ष यान था जो {year} से {date} तक उड़ा",
+      "leadPastNoYear": "{name} {date} तक एक अंतरिक्ष यान था",
       "milestone": "जिसका {milestone} {date} को होना है"
     },
     "telescope": {
       "lead": "{name} एक अंतरिक्ष टेलीस्कोप है",
+      "leadPastWas": "{name} एक अंतरिक्ष टेलीस्कोप था जो {was}",
+      "leadPast": "{name} एक अंतरिक्ष टेलीस्कोप था जो {year} से {date} तक काम करता रहा",
+      "leadPastNoYear": "{name} {date} तक एक अंतरिक्ष टेलीस्कोप था",
       "observing": "जो इस हफ़्ते {target} की ओर मुड़ा है",
       "station": "जो {station} पर टिका है",
       "altitude": "{alt} किमी ऊपर",

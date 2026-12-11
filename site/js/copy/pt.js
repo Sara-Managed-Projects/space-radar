@@ -3476,10 +3476,16 @@ export const COPY = {
       "lightTimeSeconds": "perto o bastante para que uma mensagem de rádio leve {secs} segundos em cada sentido",
       "lightTimeHours": "longe o bastante para que uma mensagem de rádio leve {hours} horas em cada sentido",
       "distanceSun": "a {au} unidades astronômicas do Sol",
+      "leadPastWas": "{name} foi uma espaçonave que {was}",
+      "leadPast": "{name} foi uma espaçonave que voou de {year} até {date}",
+      "leadPastNoYear": "{name} foi uma espaçonave até {date}",
       "milestone": "com {milestone} previsto para {date}"
     },
     "telescope": {
       "lead": "{name} é um telescópio espacial",
+      "leadPastWas": "{name} foi um telescópio espacial que {was}",
+      "leadPast": "{name} foi um telescópio espacial que funcionou de {year} até {date}",
+      "leadPastNoYear": "{name} foi um telescópio espacial até {date}",
       "observing": "apontado para {target} esta semana",
       "station": "estacionado em {station}",
       "altitude": "a {alt} km de altura",

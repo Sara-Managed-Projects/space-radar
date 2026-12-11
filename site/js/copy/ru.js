@@ -3427,10 +3427,16 @@ export const COPY = {
       "lightTimeSeconds": "так близко, что радиосообщение идёт в одну сторону {secs} с",
       "lightTimeHours": "так далеко, что радиосообщение идёт в одну сторону {hours} ч",
       "distanceSun": "{au} а. е. от Солнца",
+      "leadPastWas": "{name} был космическим аппаратом, который {was}",
+      "leadPast": "{name} был космическим аппаратом, летавшим с {year} года до {date}",
+      "leadPastNoYear": "{name} был космическим аппаратом до {date}",
       "milestone": "ожидается: {milestone}, {date}"
     },
     "telescope": {
       "lead": "{name} — космический телескоп",
+      "leadPastWas": "{name} был космическим телескопом, который {was}",
+      "leadPast": "{name} был космическим телескопом, работавшим с {year} года до {date}",
+      "leadPastNoYear": "{name} был космическим телескопом до {date}",
       "observing": "на этой неделе направлен на {target}",
       "station": "стоит в точке {station}",
       "altitude": "на высоте {alt} км",

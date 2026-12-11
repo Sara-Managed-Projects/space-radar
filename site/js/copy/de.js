@@ -3487,10 +3487,16 @@ export const COPY = {
       "lightTimeSeconds": "so nah, dass eine Funknachricht {secs} Sekunden pro Richtung braucht",
       "lightTimeHours": "so weit weg, dass eine Funknachricht {hours} Stunden pro Richtung braucht",
       "distanceSun": "{au} Astronomische Einheiten von der Sonne entfernt",
+      "leadPastWas": "{name} war ein Raumfahrzeug, das {was}",
+      "leadPast": "{name} war ein Raumfahrzeug, das von {year} bis zum {date} flog",
+      "leadPastNoYear": "{name} war ein Raumfahrzeug bis zum {date}",
       "milestone": "als Nächstes: {milestone} am {date}"
     },
     "telescope": {
       "lead": "{name} ist ein Weltraumteleskop",
+      "leadPastWas": "{name} war ein Weltraumteleskop, das {was}",
+      "leadPast": "{name} war ein Weltraumteleskop, das von {year} bis zum {date} arbeitete",
+      "leadPastNoYear": "{name} war ein Weltraumteleskop bis zum {date}",
       "observing": "diese Woche auf {target} gerichtet",
       "station": "geparkt bei {station}",
       "altitude": "{alt} km hoch",

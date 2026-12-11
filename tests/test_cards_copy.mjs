@@ -669,6 +669,35 @@ check(compare('magnitude', 2.0) === 'as bright as an ordinary star' && compare('
   globalThis.document = before;
 }
 
+// A MISSION THAT IS OVER IS SAID IN THE PAST TENSE (review of 11 Dec 2026): MAVEN "is a spacecraft circling Mars" six months after
+// NASA ended the mission; Cassini, Gaia, Kepler and Spitzer read as working craft. Before the end day the same row is still present tense.
+{
+  const { sampleDeepSpace } = await import(join(JS, 'data/sample.js'));
+  const rows = Object.fromEntries(sampleDeepSpace().map((r) => [r.id, r]));
+  const say = (id, tMs) => {
+    const ctx = { clock: { now: () => tMs }, worlds: null, selected: () => null };
+    const said = firstSentence(rows[id], ctx, { ok: true, tMs, altKm: null, distSunKm: 1.5e8, distEarthKm: null, speedKmh: null, lightMinutes: 8 }, { state: 'none' });
+    return Array.isArray(said) ? said.join(' ') : String(said);
+  };
+  const dec = Date.UTC(2026, 11, 11);
+  const want = {
+    'deep-maven': 'MAVEN was a spacecraft that circled Mars from September 2014 until NASA ended the mission on 3 June 2026.',
+    'deep-cassini': 'Cassini was a spacecraft that went round Saturn from 2004 until 15 September 2017.',
+    'deep-galileo': 'Galileo was a spacecraft that went round Jupiter from 1995 until 21 September 2003.',
+    'deep-messenger': 'MESSENGER was a spacecraft that went round Mercury from March 2011 until 30 April 2015.',
+    'deep-kepler': 'Kepler was a space telescope that found more than 2 600 planets round other stars until its fuel ran out on 30 October 2018.',
+  };
+  for (const [id, text] of Object.entries(want)) check(say(id, dec) === text, `${id} after its end: "${say(id, dec)}"`);
+  for (const id of ['deep-gaia', 'deep-spitzer', 'deep-dawn', 'deep-rosetta', 'deep-mars-2020']) {
+    const text = say(id, dec);
+    check(/ was a (space telescope|spacecraft) /.test(text) && !/ is a /.test(text) && text.length <= 160, `${id} after its end is past tense and within the cap: "${text}"`);
+  }
+  check(/MAVEN is a spacecraft circling Mars/.test(say('deep-maven', Date.UTC(2025, 5, 1))), `MAVEN in mid-2025 was still working: "${say('deep-maven', Date.UTC(2025, 5, 1))}"`);
+  check(/Kepler is a space telescope/.test(say('deep-kepler', Date.UTC(2015, 5, 1))), 'Kepler in 2015 was still working');
+  // Craft still operating keep the present tense.
+  for (const id of ['deep-voyager-1', 'deep-new-horizons', 'deep-juno', 'deep-jwst']) check(/ is a /.test(say(id, dec)), `${id} is still operating: "${say(id, dec)}"`);
+}
+
 if (problems.length) {
   console.log(`cards copy: ${problems.length} problem(s)`);
   for (const p of problems) console.log('  - ' + p);

@@ -3412,10 +3412,16 @@ export const COPY = {
       "lightTimeSeconds": "近到无线电信号单程只要 {secs} 秒",
       "lightTimeHours": "远到无线电信号单程要 {hours} 小时",
       "distanceSun": "离太阳 {au} 天文单位",
+      "leadPastWas": "{name} 曾是一个航天器，{was}",
+      "leadPast": "{name} 曾是一个航天器，从 {year} 年飞行到 {date}",
+      "leadPastNoYear": "{name} 曾是一个航天器，直到 {date}",
       "milestone": "预定在 {date} 迎来 {milestone}"
     },
     "telescope": {
       "lead": "{name} 是一台太空望远镜",
+      "leadPastWas": "{name} 曾是一台太空望远镜，{was}",
+      "leadPast": "{name} 曾是一台太空望远镜，从 {year} 年工作到 {date}",
+      "leadPastNoYear": "{name} 曾是一台太空望远镜，直到 {date}",
       "observing": "这一周对准了 {target}",
       "station": "停靠在 {station}",
       "altitude": "高 {alt} 公里",
