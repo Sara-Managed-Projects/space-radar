@@ -21,8 +21,8 @@ import { parseCelestrakGP, launchesPart, parseComets, parseHorizonsVectors, pars
 // data/sample.js (with data/sites.js and data/oddities.js, about 85 kB minified) holds the rows of seven layers the
 // light embed never loads (forge internal #737). It is fetched by those layers' prepare(), here in loadLayer, and
 // never by js/embedlite.js, which loads the worlds and the stations only (registry/budgets.yaml
-// embed_first_visit_bytes). main.js imports it statically, so the full map's boot graph and its preloads are as
-// before and this import() answers from the module map. A layer's `sample`/`always` below reads it only after its
+// embed_first_visit_bytes). Nor by the full map's boot (perf review, 11 Dec 2026): the first layer that needs the rows
+// fetches them here, after the boot screen has lifted (tests/test_boot_diet.mjs keeps them out). A layer's `sample`/`always` below reads it only after its
 // prepare() has run; called before that, it throws, and loadLayer's catch reports the layer as not loaded.
 let SAMPLE = null;
 /** Load data/sample.js once; what every layer whose rows live there awaits first. Scripts that call a row's `sample()` directly await it too. */
