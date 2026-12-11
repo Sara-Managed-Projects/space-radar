@@ -1040,6 +1040,8 @@ jobs:
       # the card says by how much; the photographed black holes are drawn while their cards are open.
       - name: A pulsar's pulse is slowed by a power of ten and says so
         run: node tests/test_pulse.mjs
+      - name: "a pulsar's lighthouse beams round its spin axis, the Crab's and Vela's measured"
+        run: node tests/test_pulsar_beams.mjs
       # Spec 0054 task 1: the worlds are physically lit. No cel bands left in the shader, the JS twins
       # of Oren-Nayar and Minnaert hold their physics, every world is exposed for its own sunlight,
       # and the Moon's earthshine is NASA's geometric albedo worked through the Lambert phase law.

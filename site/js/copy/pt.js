@@ -1166,6 +1166,8 @@ export const COPY = {
     "exoticDeparture": {
       "pulseSlowed": "o piscar é desenhado {n} vezes mais lento do que o giro, para que um olho consiga acompanhá-lo",
       "pulseTrue": "o piscar é desenhado no ritmo em que ele gira",
+      "beams": "dois feixes finos giram a cada volta, como os de um farol: forma, largura e inclinação são ilustrativas",
+      "beamsAxis": "dois feixes finos giram em torno do seu eixo de rotação, cuja direção é medida pelo anel de luz de raios X à sua volta (Ng e Romani 2008); a largura e a inclinação em relação a esse eixo são ilustrativas",
       "portrait": "enquanto esta ficha está aberta, um modelo é desenhado no lugar dele, bem maior do que pareceria daqui: a sombra e a luz curvada como a massa as dá, o disco modelado",
       "sstars": "as estrelas que o rodeiam são desenhadas nas suas órbitas medidas quando se chega a cerca de um ano-luz: 39 delas (a S2 pelo ajuste do GRAVITY, as outras por Gillessen e outros, 2017), cada uma onde o relógio a põe na sua órbita; os tamanhos e as cores são ilustrativos, e a imagem do buraco cede o lugar a elas"
     },

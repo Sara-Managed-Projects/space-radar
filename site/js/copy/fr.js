@@ -1180,6 +1180,8 @@ export const COPY = {
     "exoticDeparture": {
       "pulseSlowed": "son clignotement est dessiné {n} fois plus lent que sa rotation, pour que l’œil puisse le suivre",
       "pulseTrue": "son clignotement est dessiné à la vitesse de sa rotation",
+      "beams": "deux faisceaux fins tournent à chaque rotation, comme ceux d’un phare : leur forme, leur largeur et leur inclinaison sont illustratives",
+      "beamsAxis": "deux faisceaux fins tournent autour de son axe de rotation, dont la direction est mesurée d’après l’anneau de lumière X qui l’entoure (Ng et Romani 2008) ; leur largeur et leur inclinaison par rapport à cet axe sont illustratives",
       "portrait": "tant que cette fiche est ouverte, un modèle est dessiné à sa place, bien plus grand qu’il ne paraîtrait d’ici : l’ombre et la lumière courbée que donne sa masse, le disque modélisé",
       "sstars": "les étoiles qui tournent autour de lui sont dessinées sur leurs orbites mesurées quand on s’en approche à environ une année-lumière : 39 d’entre elles (S2 d’après l’ajustement de GRAVITY, les autres d’après Gillessen et al., 2017), chacune là où l’horloge la place sur son orbite ; leurs tailles et leurs couleurs sont illustratives, et l’image du trou leur cède la place"
     },
