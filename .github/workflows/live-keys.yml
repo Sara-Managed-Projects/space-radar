@@ -314,8 +314,8 @@ jobs:
           export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
           cat tests/vendor/axe.min.js tests/probes/live-perf/treeflow.js > /tmp/flow.js
           f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
-          for tag in before after; do
-            port=$([ $tag = before ] && echo 8761 || echo 8762)
+          for tag in after sd; do
+            port=$([ $tag = after ] && echo 8762 || echo 8763)
             python3 tests/probes/live-perf/treeproxy.py tests/probes/live-perf/fapp/$tag $port tests/probes/live-perf/xtex & pid=$!; sleep 2
             curl -s -o /dev/null "http://127.0.0.1:$port/?build=1"
             for i in 1 2 3; do
@@ -323,6 +323,12 @@ jobs:
               timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" /tmp/flow.js $f --shot-dir=out/flow-$tag-$i </dev/null > out/flow-$tag-$i.json 2> out/flow-$tag-$i.err
               echo "$tag $i $(cat out/flow-$tag-$i.json | tr -d '\n' | cut -c1-1200)"
             done
+            if [ $tag = sd ]; then
+              cat tests/probes/live-perf/savedata-on.js tests/probes/live-perf/sdlook.js > /tmp/sdrun.js
+              mkdir -p out/flow-savedata
+              timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" /tmp/sdrun.js $f --shot-dir=out/flow-savedata </dev/null > out/flow-savedata.json 2> out/flow-savedata.err
+              echo "savedata $(cat out/flow-savedata.json | tr -d '\n')"
+            fi
             kill $pid
           done
       - name: Walk
