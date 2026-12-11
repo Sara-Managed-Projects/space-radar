@@ -1626,6 +1626,7 @@ export const COPY = {
     "fileName": "space-radar-postcard-{id}-{date}.{ext}",
     "when": "{date} {time} UTC",
     "mark": "spaceradar.ai",
+    "credit": "地图与数据：NASA、ESA、Solar System Scope、HYG 等（CC BY、CC BY-SA）。致谢：spaceradar.ai/creators",
     "exposure": {
       "eye": "肉眼看到的样子",
       "deep": "深度拉伸：把微弱的光提亮"
@@ -5723,7 +5724,7 @@ Object.assign(COPY, {
     "made": "完成：{mb} MB。保存或分享。",
     "empty": "浏览器什么也没录下。请再试一次，或勾选“逐帧录制”。",
     "date": "{when} UTC",
-    "credit": "spaceradar.ai · 地图与数据：NASA、ESA、Solar System Scope 等",
+    "credit": "spaceradar.ai · 地图与数据：NASA、ESA、Solar System Scope、HYG 等（CC BY、CC BY-SA）",
     "endTitle": "亲眼看看",
     "endLine": "Space Radar：免费，在浏览器中。",
     "endCredit": "地图与数据：NASA、ESA、USGS、Solar System Scope、HYG 等，依各自许可（CC BY、CC BY-SA）。致谢见 spaceradar.ai。",
@@ -5759,7 +5760,7 @@ Object.assign(COPY, {
     "noGpu": "此设备的图形处理器无法绘制。",
     "busy": "请先关闭想象的世界或“时刻”：它会绘制自己的画面。",
     "off": "已回到普通画面。",
-    "credit": "可自由使用，请注明：Space Radar，spaceradar.ai。地图与数据：NASA、ESA、USGS、Solar System Scope、HYG 等；“来源”面板列出各自的许可。",
+    "credit": "可自由使用，包括商业用途，请注明：Space Radar，spaceradar.ai。地图与数据：NASA、ESA、USGS、Solar System Scope、HYG 等，各依其许可（“来源”面板列出）。少数图层未获准商业使用：spaceradar.ai/creators。",
     "how": "用于球幕时，在旅程链接后加上 #proj=dome,30 并全屏打开。步骤见 docs/PLANETARIUMS.md。"
   }
 });

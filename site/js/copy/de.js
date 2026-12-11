@@ -1720,6 +1720,7 @@ export const COPY = {
     "fileName": "space-radar-postcard-{id}-{date}.{ext}",
     "when": "{date}, {time} UTC",
     "mark": "spaceradar.ai",
+    "credit": "Karten und Daten: NASA, ESA, Solar System Scope, HYG und andere (CC BY, CC BY-SA). Nachweise: spaceradar.ai/creators",
     "exposure": {
       "eye": "So, wie das Auge es sieht",
       "deep": "Starke Dehnung: schwaches Licht angehoben"
@@ -5830,7 +5831,7 @@ Object.assign(COPY, {
     "made": "Fertig: {mb} MB. Speichere oder teile es.",
     "empty": "Der Browser hat nichts aufgenommen. Versuch es noch einmal oder wähle Bild für Bild.",
     "date": "{when} UTC",
-    "credit": "spaceradar.ai · Karten und Daten: NASA, ESA, Solar System Scope und andere",
+    "credit": "spaceradar.ai · Karten und Daten: NASA, ESA, Solar System Scope, HYG und andere (CC BY, CC BY-SA)",
     "endTitle": "Schau selbst",
     "endLine": "Space Radar: kostenlos, im Browser.",
     "endCredit": "Karten und Daten: NASA, ESA, USGS, Solar System Scope, HYG und andere, unter ihren eigenen Lizenzen (CC BY, CC BY-SA). Nachweise auf spaceradar.ai.",
@@ -5866,7 +5867,7 @@ Object.assign(COPY, {
     "noGpu": "Die Grafik dieses Geräts kann es nicht zeichnen.",
     "busy": "Schließe zuerst die ausgedachte Welt oder den Moment: Er zeichnet sein eigenes Bild.",
     "off": "Zurück zum normalen Bild.",
-    "credit": "Frei nutzbar mit diesem Nachweis: Space Radar, spaceradar.ai. Karten und Daten: NASA, ESA, USGS, Solar System Scope, HYG und andere; die Quellenliste nennt jede Lizenz.",
+    "credit": "Frei nutzbar, auch kommerziell, mit diesem Nachweis: Space Radar, spaceradar.ai. Karten und Daten: NASA, ESA, USGS, Solar System Scope, HYG und andere, jeweils unter eigener Lizenz (die Quellenliste nennt sie). Einige Ebenen sind nicht für die kommerzielle Nutzung freigegeben: spaceradar.ai/creators.",
     "how": "Für eine Kuppel hängst du #proj=dome,30 an den Link einer Reise und öffnest ihn im Vollbild. docs/PLANETARIUMS.md beschreibt die Schritte."
   }
 });

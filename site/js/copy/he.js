@@ -1633,6 +1633,7 @@ export const COPY = {
     "fileName": "space-radar-postcard-{id}-{date}.{ext}",
     "when": "{date}, {time} UTC",
     "mark": "spaceradar.ai",
+    "credit": "מפות ונתונים: NASA,‏ ESA,‏ Solar System Scope,‏ HYG ואחרים (CC BY,‏ CC BY-SA). קרדיטים: spaceradar.ai/creators",
     "exposure": {
       "eye": "כפי שהעין רואה",
       "deep": "מתיחה עמוקה: אור קלוש מוגבר"
@@ -5730,7 +5731,7 @@ Object.assign(COPY, {
     "made": "מוכן: {mb} MB. שמרו או שתפו.",
     "empty": "הדפדפן לא הקליט דבר. נסו שוב, או סמנו פריים אחר פריים.",
     "date": "{when} UTC",
-    "credit": "spaceradar.ai · מפות ונתונים: NASA,‏ ESA,‏ Solar System Scope ואחרים",
+    "credit": "spaceradar.ai · מפות ונתונים: NASA,‏ ESA,‏ Solar System Scope,‏ HYG ואחרים (CC BY,‏ CC BY-SA)",
     "endTitle": "ראו בעצמכם",
     "endLine": "Space Radar: חינם, בדפדפן שלכם.",
     "endCredit": "מפות ונתונים: NASA,‏ ESA,‏ USGS,‏ Solar System Scope,‏ HYG ואחרים, לפי הרישיונות שלהם (CC BY,‏ CC BY-SA). קרדיטים ב־spaceradar.ai.",
@@ -5766,7 +5767,7 @@ Object.assign(COPY, {
     "noGpu": "הגרפיקה של המכשיר הזה לא יכולה לצייר את זה.",
     "busy": "סגרו קודם את העולם המדומיין או את הרגע: הוא מצייר תמונה משלו.",
     "off": "חזרה לתמונה הרגילה.",
-    "credit": "מותר לשימוש חופשי עם הקרדיט הזה: Space Radar,‏ spaceradar.ai. מפות ונתונים: NASA,‏ ESA,‏ USGS,‏ Solar System Scope,‏ HYG ואחרים; לוח המקורות מפרט את הרישיון של כל אחד.",
+    "credit": "מותר לשימוש חופשי, גם מסחרי, עם הקרדיט הזה: Space Radar,‏ spaceradar.ai. מפות ונתונים: NASA,‏ ESA,‏ USGS,‏ Solar System Scope,‏ HYG ואחרים, כל אחד לפי הרישיון שלו (לוח המקורות מפרט אותם). כמה שכבות אינן מאושרות לשימוש מסחרי: spaceradar.ai/creators.",
     "how": "לכיפה, הוסיפו ‎#proj=dome,30 אחרי הקישור של מסע ופתחו אותו במסך מלא. השלבים ב־docs/PLANETARIUMS.md."
   }
 });
