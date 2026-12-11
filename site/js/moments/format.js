@@ -12,7 +12,7 @@
 // Nothing here touches three.js or the page, so node holds all of it.
 
 export const FORMAT = 1;
-/** What a part event may do (the contract with the model stages, ~/space-radar-handoff/release-1.5/moments-contract.md). */
+/** What a part event may do (the contract with the model stages, internal spec 0079). */
 export const ACTIONS = ['separate', 'hide', 'show', 'ignite', 'cutoff', 'throttle', 'deploy', 'pose'];
 /** The director's shots (moments/director.js). */
 export const SHOTS = ['pad', 'track', 'chase', 'orbit', 'onboard', 'globe', 'wide'];

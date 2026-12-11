@@ -66,7 +66,7 @@ jobs:
 
             **Your first CI run waits for a maintainer.** GitHub does not run workflows from a first-time contributor's fork until a maintainer approves them, so you will see "workflows awaiting approval" for a while. That is normal, it says nothing about your change, and there is nothing you need to do. Please do not close the pull request while it waits. We aim to approve within a day.
 
-            While you wait: `scripts/check.sh` runs the checks a first pull request meets, and [docs/FIRST_PR.md](https://github.com/Sara-Managed-Projects/space-radar/blob/main/docs/FIRST_PR.md) lists the common red checks and their fixes. If you changed a trip card's words, the narration check will be red: leave it, a maintainer renders the voice. When every check is green and this is not a draft, it merges on its own, and you are named in the release notes and in CONTRIBUTORS.md.
+            While you wait: `scripts/check.sh` runs the checks a first pull request meets, and [docs/FIRST_PR.md](https://github.com/Sara-Managed-Projects/space-radar/blob/main/docs/FIRST_PR.md) lists the common red checks and their fixes. If you changed a trip card's words, the narration check will be red: leave it, a maintainer renders the voice. When every check is green, a maintainer reads it and merges it (usually within a day or two), and you are named in the release notes and in CONTRIBUTORS.md.
 
   thanks:
     # A merged pull request only, from a person outside the maintainers, and only their first.

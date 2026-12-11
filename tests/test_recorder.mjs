@@ -62,8 +62,13 @@ check(R.frameTotal(20) === 600 && R.frameTotal(R.END_S) === 90, '20 s at 30 fps 
 // --- the film address ---------------------------------------------------------------------------------------
 const film = R.filmUrl('https://www.spaceradar.ai/?x=1#old', '#at=moon&cam=1,2,3', { crop: 'square', seconds: 20, source: 'view', end: 'https://www.spaceradar.ai/#at=moon' });
 check(film.startsWith('https://www.spaceradar.ai/?render=1&clock=1&fps=30&record=square,20,view&end=') && film.endsWith('#at=moon&cam=1,2,3'), `the film address (${film})`);
-const back = R.parseRecord(new URL(film).search);
+const back = R.parseRecord(new URL(film).search, 'https://www.spaceradar.ai');
 check(same(back, { crop: 'square', seconds: 20, source: 'view', end: 'https://www.spaceradar.ai/#at=moon' }), 'and back');
+// Security review 2026-12-11: `end` is the Back button's href, so only an address of this site is kept.
+for (const bad of ['javascript:alert(document.domain)', 'JaVaScRiPt:alert(1)', 'https://evil.example/', '//evil.example/x', 'data:text/html,x'])
+  check(R.parseRecord(`?record=wide,5,view&end=${encodeURIComponent(bad)}`, 'https://www.spaceradar.ai').end === '', `end=${bad} is dropped`);
+check(R.parseRecord('?record=wide,5,view&end=%2F%23at%3Dmars', 'https://www.spaceradar.ai').end === 'https://www.spaceradar.ai/#at=mars', 'a path of this site is kept');
+check(R.parseRecord('?record=wide,5,view&end=https%3A%2F%2Fwww.spaceradar.ai%2F').end === '', 'no origin to hold it to (node): dropped');
 check(R.parseRecord('?record=wide,999,view').seconds === R.MAX_S && R.parseRecord('?record=huge,20,view') === null && R.parseRecord('') === null, 'the film address is held to its forms');
 
 // --- the WebM file, read back -------------------------------------------------------------------------------

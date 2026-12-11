@@ -221,6 +221,11 @@ for name in ("community.yml", "contributors.yml"):
 for name, text in flows.items():
     code = "\n".join(l for l in text.split("\n") if not l.lstrip().startswith("#"))
     check(name == "community.yml" or "pull_request_target" not in code, f"{name} uses pull_request_target: only community.yml may, and it runs nothing from a fork")
+# Security review 2026-12-11: a fork's pull request runs its own copy of ci.yml, so green checks prove nothing about it.
+# auto-merge.yml must leave forks to a maintainer, in the sweep and in the fast path alike.
+_am = flows.get("auto-merge.yml", "")
+check(".isCrossRepository==false" in _am, "auto-merge.yml's sweep must skip pull requests from forks (isCrossRepository==false)")
+check("--json isCrossRepository" in _am, "auto-merge.yml's fast path must ask whether the pull request comes from a fork")
 check(not any("actions/stale" in t for t in flows.values()), "no stale bot: docs/REVIEWING.md says a quiet pull request gets a person's comment")
 check("scripts/release_thanks.py" in flows.get("release.yml", ""), "release.yml no longer calls scripts/release_thanks.py")
 check("gh workflow run ci.yml" in flows.get("contributors.yml", ""), "contributors.yml must start ci.yml on its branch: a push with GITHUB_TOKEN starts nothing")

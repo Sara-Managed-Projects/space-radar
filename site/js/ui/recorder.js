@@ -151,12 +151,22 @@ export function filmUrl(base, hash, { crop = 'wide', seconds = 20, source = 'vie
   const rec = [CROPS[crop] ? crop : 'wide', Math.min(MAX_S, Math.max(1, Math.round(seconds))), source === 'path' ? 'path' : 'view'].join(',');
   return `${String(base).replace(/[?#].*$/, '')}?render=1&clock=1&fps=${FPS}&record=${rec}${end ? `&end=${encodeURIComponent(end)}` : ''}${h ? `#${h}` : ''}`;
 }
-/** And the options back from the query, or null. Pure. */
-export function parseRecord(search) {
+/** And the options back from the query, or null. `end` (where Back goes) is kept only when it is an address of
+ * this site: anything else (another site, `javascript:`) would make the Back button an open redirect or run
+ * script here (security review 2026-12-11). Pure but for the default origin. */
+export function parseRecord(search, origin = (typeof location !== 'undefined' ? location.origin : '')) {
   const q = new URLSearchParams(String(search || ''));
   const m = /^(wide|square|tall),(\d{1,3}),(view|path)$/.exec(q.get('record') || '');
   if (!m) return null;
-  return { crop: m[1], seconds: Math.min(MAX_S, Math.max(1, Number(m[2]))), source: m[3], end: q.get('end') || '' };
+  return { crop: m[1], seconds: Math.min(MAX_S, Math.max(1, Number(m[2]))), source: m[3], end: ownAddress(q.get('end'), origin) };
+}
+/** `url` as an absolute address when it is http(s) on `origin`, else ''. */
+export function ownAddress(url, origin) {
+  if (!url || !origin) return '';
+  try {
+    const u = new URL(String(url), origin);
+    return (u.protocol === 'https:' || u.protocol === 'http:') && u.origin === origin ? u.href : '';
+  } catch { return ''; }
 }
 
 // ---------------------------------------------------------------------------------------------- drawing

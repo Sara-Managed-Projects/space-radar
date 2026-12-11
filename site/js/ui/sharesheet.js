@@ -280,7 +280,9 @@ export function wikiSummary(title) {
     const url = WIKI_REST + encodeURIComponent(title);
     const got = fetchJson(url, WIKI_TIMEOUT_MS, { credentials: 'omit', referrerPolicy: 'no-referrer' }).then((d) => {
       if (!d || d.type !== 'standard' || !d.extract) return null;
-      const page = (d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) || `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`;
+      const given = d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page;
+      // The link is an href: only a Wikipedia https page (security review 2026-12-11).
+      const page = typeof given === 'string' && /^https:\/\/[a-z-]+\.wikipedia\.org\//.test(given) ? given : `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`;
       return { extract: excerptOf(d.extract), url: page };
     });
     // A failure is not cached: the next open may be online.

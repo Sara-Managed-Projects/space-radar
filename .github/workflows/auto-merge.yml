@@ -2,6 +2,11 @@ name: auto-merge
 
 # Squash-merge same-repo PRs into main after ci.yml is green.
 # Hold: draft PR, or labels `no-auto-merge` / `hold`.
+#
+# NEVER A FORK (security review 2026-12-11). A pull request from a fork runs its own copy of ci.yml, so its
+# checks prove nothing: a fork could stub the required jobs and the sweep below would merge it and the deployers
+# would publish it on www. Until then the sweep took every CLEAN pull request, forks included (16 outside
+# authors were merged that way in October). A maintainer reads and merges a fork's pull request by hand.
 
 #
 # Two triggers. The ci completion is the fast path. The schedule is the safety net: an attempt made
@@ -72,8 +77,8 @@ jobs:
             # The scheduled sweep: every open, non-draft, unheld PR into main that GitHub calls CLEAN
             # (green, up to date, no conflict). One at a time, oldest first; a merge makes the next
             # one BEHIND, and its author's rebase brings it back through ci and this file.
-            for PR in $(gh pr list --repo "$REPO" --base main --state open --json number,isDraft,mergeStateStatus \
-                --jq '[.[] | select(.isDraft==false and .mergeStateStatus=="CLEAN")] | sort_by(.number) | .[].number'); do
+            for PR in $(gh pr list --repo "$REPO" --base main --state open --json number,isDraft,mergeStateStatus,isCrossRepository \
+                --jq '[.[] | select(.isDraft==false and .mergeStateStatus=="CLEAN" and .isCrossRepository==false)] | sort_by(.number) | .[].number'); do
               if held "$PR"; then echo "PR #$PR held by label"; continue; fi
               if ! green "$PR"; then echo "PR #$PR has a check that is not green yet"; continue; fi
               if gh pr merge "$PR" --repo "$REPO" --squash --delete-branch; then dispatched "$PR"; break; fi
@@ -88,6 +93,9 @@ jobs:
             exit 0
           fi
           if held "$PR"; then echo "PR #$PR held by label"; exit 0; fi
+          if [ "$(gh pr view "$PR" --repo "$REPO" --json isCrossRepository --jq .isCrossRepository)" != "false" ]; then
+            echo "PR #$PR comes from a fork (or could not be asked): a maintainer merges it by hand"; exit 0
+          fi
           # Up to ten tries, half a minute apart. GitHub's answer is often transient (a GraphQL
           # "something went wrong", or a sibling merging seconds earlier). BEHIND means the author
           # must rebase, and the rebased head comes back through ci and this file; stop then.
