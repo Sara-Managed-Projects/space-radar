@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Big Stars Burn Fast | Space Radar Lab</title>
-<meta name="description" content="The heavier a star, the shorter its life: a star 25 times the Sun's mass lasts a few million years, the Sun about ten billion.">
+<meta name="description" content="The heavier a star, the shorter its life: a star 25 times the Sun's mass lasts under ten million years, the Sun about ten billion.">
 <meta name="sr-lab-category" content="Stars and galaxies">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0e14">
@@ -28,7 +28,7 @@
 <main id="main" class="sim">
 <p class="micro" id="cat"></p>
 <h1 id="h">Big Stars Burn Fast</h1>
-<p class="lead" id="lesson">The heavier a star, the shorter its life: a star 25 times the Sun's mass lasts a few million years, the Sun about ten billion.</p>
+<p class="lead" id="lesson">The heavier a star, the shorter its life: a star 25 times the Sun's mass lasts under ten million years, the Sun about ten billion.</p>
 <div class="stage"><canvas id="c" role="img" aria-label="Big Stars Burn Fast"></canvas></div>
 <p class="line" id="line"></p>
 <noscript><p class="ns">This simulator needs JavaScript. It is one small file, with no libraries and no network requests: read it with View source.</p></noscript>
@@ -57,7 +57,7 @@
 Sources, read on 2026-11-05:
  Wikipedia, "Main sequence" (https://en.wikipedia.org/wiki/Main_sequence), the lifetime section: tau = 10^10 years x (M / Msun)^-2.5.
  Wikipedia, "Stellar evolution" (https://en.wikipedia.org/wiki/Stellar_evolution): a Sun-like star "will remain on the main sequence for about 10 billion years".
- Check by hand: 25^-2.5 = 1 / 3125, so 10^10 / 3125 = 3.2 million years; 10^-2.5 gives 31.6 million; 5 gives 179 million; 2 gives 1.77 billion; 0.5 gives 56.6 billion. The Sun lasts 25^2.5 = 3125 times as long as a 25-Sun star.
+ Check by hand: 25^-2.5 = 1 / 3125, so 10^10 / 3125 = 3.2 million years; 10^-2.5 gives 31.6 million; 5 gives 179 million; 2 gives 1.77 billion; 0.5 gives 56.6 billion. The Sun lasts 25^2.5 = 3125 times as long as a 25-Sun star. Models of a 25-Sun star: about 6.7 million years of hydrogen burning is quoted from Woosley et al. 2002 (https://arxiv.org/abs/astro-ph/0110015, read second-hand), and Wikipedia, Silicon-burning process, says 10 million (https://en.wikipedia.org/wiki/Silicon-burning_process).
 -->
 <script>
 // ============================================ 0. HELPERS (shared; do not edit) ====================================
@@ -72,7 +72,7 @@ const fy=y=>y<1e9?(y<1e8?(y/1e6).toFixed(1):Math.round(y/1e6))+' million yr':+(y
 const age=t=>Math.pow(10,lerp(L0,L1,seg(t,.5,RV)));              // the clock runs along the log axis
 const SIM={dur:14,reveal:RV,hook:'THE BIGGER THE STAR,|THE SHORTER ITS LIFE',
  honest:'A rough scaling law, not a stellar model. Time axis is logarithmic (each tick is 10 times the last); masses in Suns.',
- line(P,t){const a=age(t);return`A star of 25 Suns burns out in about ${fy(LIFE(25))}; the Sun lasts about 10 billion years, roughly 3,000 times longer (25^2.5 is 3,125 exactly, but the law is only a rough scaling). Lifetime = 10 billion years x (mass in Suns)^-2.5. At age ${fy(a)}, ${MS.filter(m=>a>=LIFE(m)).length} of the 6 stars have run out of fuel.`},
+ line(P,t){const a=age(t);return`A star of 25 Suns burns out in about ${fy(LIFE(25))}; the Sun lasts about 10 billion years, roughly 3,000 times longer (25^2.5 is 3,125 exactly, but the law is only a rough scaling: stellar models give about 7 to 10 million years for 25 Suns, so it runs low there). Lifetime = 10 billion years x (mass in Suns)^-2.5. At age ${fy(a)}, ${MS.filter(m=>a>=LIFE(m)).length} of the 6 stars have run out of fuel.`},
  draw(c,t){
   const a=age(t),xa=XL(a);stars(c,40);text('AGE '+fy(a),60,500,52,EMBER,800,'left');
   c.strokeStyle='rgba(255,255,255,.1)';c.lineWidth=2;
