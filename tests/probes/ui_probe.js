@@ -202,6 +202,12 @@ const states = {};
 const problems = [];
 async function state(name, opts = {}) {
   await wait(opts.settle == null ? 500 : opts.settle);
+  // A toast that has just come up is measured once it has settled: its action added and the floating buttons it would meet
+  // stepped aside (ui/toastclear.js, its last look 1 s after). Before this the Planets tab failed at random in CI when a
+  // toast landed inside the walk's settle time (11 Dec 2026, #1597, #1609, #1614).
+  const t = document.querySelector('.sr-toast:not([hidden])');
+  const age = !t ? Infinity : t.dataset.at ? performance.now() - Number(t.dataset.at) : 0;
+  if (age < 1200) await wait(1200 - age);
   const m = measure();
   if (!AUDIT) { delete m.wraps; delete m.colours; }
   states[name] = m;

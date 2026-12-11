@@ -3065,6 +3065,8 @@ html.sr-trip-mode .sr-scenenote { display: none; }
   user-select: text;
 }
 .sr-toast[hidden] { display: none; }
+/* A floating button a toast would lie over steps aside until the toast goes (ui/toastclear.js). */
+[data-sr-under-toast] { visibility: hidden; }
 /* The toast's one text action (ui-guide §3.14; ui/offline.js "Reload"): text, not a filled button. */
 /* The action (css/controls.css .ui-btn--sm): one phrase, so on a narrow screen it goes to the next line whole, never
    "Back to where you / were" in three lines over the subject (.ui-btn does not wrap). */
