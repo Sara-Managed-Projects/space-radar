@@ -56,7 +56,7 @@
 <!-- Sources
 Sources, read on 2026-10-10:
  NASA Sun Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html): "GM (x 10^6 km3/s2)": 132,712 -> GM = 1.32712e11 km3/s2.
- NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/): "Distance from Sun (10^6 km)": Mercury 57.9, Earth 149.6, Neptune 4515.0 (million km, used below in km); "Orbital Period (days)": Mercury 88.0, Earth 365.2.
+ NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/): "Distance from Sun (10^6 km)": Mercury 57.9, Earth 149.6, Neptune 4515.0 (million km; the JPL mean orbit, 30.06992276 au = 4498.4 million km, https://ssd.jpl.nasa.gov/planets/approx_pos.html read 2026-12-11, is used below in km); "Orbital Period (days)": Mercury 88.0, Earth 365.2.
 Maths: circular speed v = sqrt(GM/d): Mercury 47.9, Earth 29.8, Neptune 5.4 km/s (checked with node). Period T = 2 pi sqrt(d^3/GM): Mercury 87.9 d, Earth 365.3 d, against the fact sheet's 88.0 and 365.2.
  The well depth is the Newtonian potential -GM/d (softened near the centre). Radial scale is logarithmic (screen radius = 100 + 90 ln(d/57.9) px) so that Mercury and Neptune fit; at mass x2 speeds scale by sqrt(2).
 -->
@@ -67,7 +67,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-system,"Segoe UI",sans-serif',Y0=430,Y1=1440,MINPX=34;
 // ============================================ 1. THE SIMULATOR (yours) ============================================
-const GM=1.32712e11,PL=[['MERCURY',57.9e6,'#b8b8b8',0],['EARTH',149.6e6,'#4a90e2',2.1],['NEPTUNE',4515e6,'#5b7cff',4.2]],CX=540,CY=860,FL=.5,ZS=.9,Z0=240,RM=500;
+const GM=1.32712e11,PL=[['MERCURY',57.9e6,'#b8b8b8',0],['EARTH',149.6e6,'#4a90e2',2.1],['NEPTUNE',4498.4e6,'#5b7cff',4.2]],CX=540,CY=860,FL=.5,ZS=.9,Z0=240,RM=500;
 const rho=d=>100+90*Math.log(d/57.9e6),dd=r=>57.9e6*Math.exp((r-100)/90);   // d in km
 const depth=(r)=>Z0*57.9e6/Math.sqrt(dd(r)*dd(r)+30e6*30e6);
 const mass=t=>ease(seg(t,5,6.4))+ease(seg(t,SIM.reveal,SIM.reveal+1.4));

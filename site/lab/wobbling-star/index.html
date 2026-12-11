@@ -57,7 +57,7 @@
 Source: https://en.wikipedia.org/wiki/Doppler_spectroscopy, read 2026-10-10: "Jupiter causes the Sun to change velocity by about 12.4 m/s over a period of 12 years."; "the Earth's effect is only 0.1 m/s over a period of 1 year";
  HARPS "can identify radial-velocity shifts as small as 0.3 m/s"; 51 Pegasi b published in Nature in November 1995, "the first detected using Doppler spectroscopy".
 Source: https://en.wikipedia.org/wiki/Hydrogen_spectral_series, read 2026-10-10: H-alpha 656.3 nm (the line drawn). Source: https://ssd.jpl.nasa.gov/astro_par.html, read 2026-10-10: c = 299792458 m/s.
-Maths: Doppler shift = v/c: 12.4 / 299792458 = 4.1e-8 (656.3 nm moves by 0.000027 nm); 0.1 m/s gives 3.3e-10. The colour shift is exaggerated about 1e9 times (12.4 m/s = 40 px); the star's wobble circle (34 px for Jupiter) likewise.
+Maths: Doppler shift = v/c: 12.4 / 299792458 = 4.1e-8 (656.3 nm moves by 0.000027 nm); 0.1 m/s gives 3.3e-10. The colour shift is exaggerated about 4e5 times (12.4 m/s = 40 px of a 1080 px, 300 nm spectrum = 11.1 nm, against 2.7e-5 nm real; 11.1 / 2.71e-5 = 4.1e5; re-run 2026-12-11); the star's wobble circle (34 px for Jupiter) is not given a factor here.
 -->
 <script>
 // ============================================ 0. HELPERS (shared; do not edit) ====================================
@@ -70,7 +70,7 @@ const KJ=12.4,KE=0.1,HZ=0.3,C=299792458,TP=3.2,RV=9.5,CX0=540,CY0=700;
 const rgb=w=>{let r=0,g=0,b=0;if(w<440){r=(440-w)/60;b=1}else if(w<490){g=(w-440)/50;b=1}else if(w<510){g=1;b=(510-w)/20}else if(w<580){r=(w-510)/70;g=1}else if(w<645){r=1;g=(645-w)/65}else r=1;
  return 'rgb('+Math.round(255*r)+','+Math.round(255*g)+','+Math.round(255*b)+')'};
 const SIM={dur:12.6,reveal:RV,hook:'A WOBBLE REVEALS|A PLANET',
- honest:'Wobble and colour shift exaggerated about 1e9x. Speeds from Wikipedia: Jupiter 12.4, Earth 0.1, HARPS 0.3 m/s.',
+ honest:'Colour shift exaggerated about 400,000x; wobble size is schematic. Speeds from Wikipedia: Jupiter 12.4, Earth 0.1, HARPS 0.3 m/s.',
  line(){return`Jupiter makes the Sun change speed by about ${KJ} m/s over 12 years, which shifts its light by ${(KJ/C).toExponential(1)} of its wavelength. Earth manages only ${KE} m/s, below the 0.3 m/s the HARPS spectrograph can pick out.`},
  draw(c,t){
   const r=rev(t),K=t<RV?KJ:KE,ph=2*Math.PI*t/TP,wob=34*K/KJ,sx=CX0+wob*Math.cos(ph),sy=CY0+wob*Math.sin(ph),v=K*Math.sin(ph);stars(c,50);

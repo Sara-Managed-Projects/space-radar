@@ -1626,6 +1626,7 @@ export const COPY = {
     "fileName": "space-radar-postcard-{id}-{date}.{ext}",
     "when": "{date}، {time} UTC",
     "mark": "spaceradar.ai",
+    "credit": "الخرائط والبيانات: NASA وESA وSolar System Scope وHYG وغيرها (CC BY وCC BY-SA). الشكر والمصادر: spaceradar.ai/creators",
     "exposure": {
       "eye": "كما تراه العين",
       "deep": "تمديد عميق: الضوء الخافت مرفوع"
@@ -5729,7 +5730,7 @@ Object.assign(COPY, {
     "made": "تم: {mb} ميغابايت. احفظه أو شاركه.",
     "empty": "لم يسجّل المتصفح شيئًا. حاول مرة أخرى، أو اختر إطارًا بإطار.",
     "date": "{when} UTC",
-    "credit": "spaceradar.ai · الخرائط والبيانات: NASA وESA وSolar System Scope وغيرها",
+    "credit": "spaceradar.ai · الخرائط والبيانات: NASA وESA وSolar System Scope وHYG وغيرها (CC BY وCC BY-SA)",
     "endTitle": "شاهد بنفسك",
     "endLine": "Space Radar: مجاني، في متصفحك.",
     "endCredit": "الخرائط والبيانات: NASA وESA وUSGS وSolar System Scope وHYG وغيرها، بتراخيصها الخاصة (CC BY وCC BY-SA). الشكر والمصادر في spaceradar.ai.",
@@ -5765,7 +5766,7 @@ Object.assign(COPY, {
     "noGpu": "رسوميات هذا الجهاز لا تستطيع رسمها.",
     "busy": "أغلق أولًا العالم المتخيَّل أو اللحظة: فهو يرسم صورته الخاصة.",
     "off": "عودة إلى الصورة العادية.",
-    "credit": "حر الاستخدام مع هذا الإسناد: Space Radar، spaceradar.ai. الخرائط والبيانات: NASA وESA وUSGS وSolar System Scope وHYG وغيرها؛ تسرد لوحة المصادر ترخيص كل منها.",
+    "credit": "حر الاستخدام، تجاريًا أيضًا، مع هذا الإسناد: Space Radar، spaceradar.ai. الخرائط والبيانات: NASA وESA وUSGS وSolar System Scope وHYG وغيرها، لكل منها ترخيصه الخاص (تسردها لوحة المصادر). بعض الطبقات غير مأذون باستخدامها تجاريًا: spaceradar.ai/creators.",
     "how": "للقبة، أضف ‎#proj=dome,30 بعد رابط رحلة وافتحه بملء الشاشة. الخطوات في docs/PLANETARIUMS.md."
   }
 });

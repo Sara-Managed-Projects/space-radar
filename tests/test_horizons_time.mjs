@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const { horizonsTimeScale, horizonsToUtcMs, horizonsSamples, parseHorizonsVectors, TDB_MINUS_UTC_MS } =
+const { horizonsTimeScale, horizonsToUtcMs, horizonsSamples, horizonsCentre, parseHorizonsVectors, TDB_MINUS_UTC_MS } =
   await import(join(ROOT, 'site/js/data/parsers.js'));
 const { sampleDeepSpace } = await import(join(ROOT, 'site/js/data/sample.js'));
 const fx = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/horizons/ut-and-tdb.json'), 'utf8'));
@@ -62,6 +62,20 @@ check(Math.abs(horizonsSamples(fx.ut)[0].tMs - horizonsToUtcMs(fx.ut) - T0) < 1,
     check(first < 1, `MRO's first sample from the UT table is at 2026-09-22 00:00 UTC (${first} ms off)`);
     const worst = Math.max(...ru.samples.map((s, i) => Math.abs(s.tMs - rt.samples[i].tMs)));
     check(worst < 3, `the whole parser puts both tables on the same instants (worst ${worst} ms apart)`);
+  }
+}
+
+// The harvester's pack() (perf review, 11 Dec 2026): the same two tables as it now saves them read the same.
+{
+  const pk = JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/horizons/ut-and-tdb.packed.json'), 'utf8'));
+  for (const k of ['ut', 'tdb']) {
+    check(horizonsTimeScale(pk[k]) === horizonsTimeScale(fx[k]), `packed ${k}: the same time scale`);
+    check(horizonsCentre(pk[k]) === horizonsCentre(fx[k]), `packed ${k}: the same centre`);
+    const a = horizonsSamples(fx[k]); const b = horizonsSamples(pk[k]);
+    check(a.length > 0 && a.length === b.length, `packed ${k}: as many samples (${a.length}, ${b.length})`);
+    let pos = 0; let vel = 0; let t = 0;
+    a.forEach((s, i) => { t = Math.max(t, Math.abs(s.tMs - b[i].tMs)); for (const c of ['x', 'y', 'z']) pos = Math.max(pos, Math.abs(s[c] - b[i][c])); for (const c of ['vx', 'vy', 'vz']) vel = Math.max(vel, Math.abs(s[c] - b[i][c])); });
+    check(t === 0 && pos <= 0.0005 && vel <= 0.0000005, `packed ${k}: the same instants, within 1 m and 1 mm/s (${pos} km, ${vel} km/s)`);
   }
 }
 

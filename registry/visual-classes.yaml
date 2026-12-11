@@ -398,7 +398,7 @@ classes:
       drawn: "Measured: orbits and positions. Models: NASA's own meshes are the craft; built-from-dimensions shapes are simplified and say so; a procedural stand-in says it is the kind of thing, not this one."
       rights: "CelesTrak data with its usage policy; NASA models free and without copyright; built shapes MIT (this project)."
     records:
-      - {domain: real_models, where: {class: [satellite, telescope, station]}}
+      - {domain: real_models, where: {class: [satellite, telescope, station, debris]}}  # D1: the eleven kinds of fragment (illustrative pieces)
       - {domain: model_kinds, prefix: [satellite-, station-, telescope-, debris-]}
       - {domain: reentries}
       - {domain: layers, ids: [stations, notable, starlink-trains, just-launched, active, geo-ring, debris-notable, debris-field, visual, reentries]}

@@ -19,6 +19,7 @@
 
 import { outputSize, compose, cropRect, frameEncoder, pickMime, FPS, MAX_S } from './recorder.js';
 import { muxWebm } from './webm.js';
+import { COPY } from '../copy/en.js';
 
 export const SIZES = { 720: 720, 1080: 1080, 2160: 2160 };
 
@@ -127,6 +128,9 @@ export async function startLive(ctx, opts = {}, win = window) {
   let blob = null;
   const handle = {
     width: W, height: H, type: mime.mime.split(';')[0], sharp: sharp ? sharp.ratio : null,
+    // The data's credit, in the visitor's language: with `corner: 'none'` nothing is drawn, so this is the line the
+    // script puts on its own end card or in the description (the licences ask for it; legal review 11 Dec 2026).
+    credit: COPY.record.endCredit,
     state: () => ({ recording: !done, frames, seconds: (performance.now() - began) / 1000 }),
     async stop() {
       if (blob) return blob;

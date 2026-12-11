@@ -57,9 +57,9 @@
 Sources, read on 2026-10-10:
  Wikipedia, "Pale Blue Dot" (https://en.wikipedia.org/wiki/Pale_Blue_Dot): taken from "over 6 billion kilometers (3.7 billion miles, 40.5 [AU])", precisely 40.47 AU (6,055 million km), on February 14, 1990; Earth covers "0.12 of a pixel, according to NASA."
  NASA Sun Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html), Earth column: "Volumetric mean radius (km)" 6371.
- NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/): "Distance from Sun (10^6 km)": Jupiter 778.5, Saturn 1432.0, Uranus 2867.0, Neptune 4515.0; JPL (https://ssd.jpl.nasa.gov/astro_par.html): au = 149597870700 m.
+ NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/): "Distance from Sun (10^6 km)": Jupiter 778.5, Saturn 1432.0, Uranus 2867.0, Neptune 4515.0 (this page uses the JPL mean orbits instead, a = 5.20288700, 9.53667594, 19.18916464, 30.06992276 au, https://ssd.jpl.nasa.gov/planets/approx_pos.html, read 2026-12-11); JPL (https://ssd.jpl.nasa.gov/astro_par.html): au = 149597870700 m.
 Maths: angular width a(d) = 2 atan(R/d). a(40.47 au) = 2.105e-6 rad = 0.12 Voyager pixel, so 1 pixel = 1.754e-5 rad, and Earth is 12 px wide on a 100 px cell at 40.47 au. At 1 au the same camera sees it 40.47 times wider (485 px = 4.85 pixels).
-Check (node): 2 atan(6371/(40.47*149597870.7)) / 2 atan(6371/149597870.7) = 1/40.47. Planet distances in au: Jupiter 5.20, Saturn 9.57, Uranus 19.16, Neptune 30.18.
+Check (node): 2 atan(6371/(40.47*149597870.7)) / 2 atan(6371/149597870.7) = 1/40.47. Planet distances in au: Jupiter 5.20, Saturn 9.54, Uranus 19.19, Neptune 30.07.
 -->
 <script>
 // ============================================ 0. HELPERS (shared; do not edit) ====================================
@@ -68,7 +68,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-system,"Segoe UI",sans-serif',Y0=430,Y1=1440,MINPX=34;
 // ============================================ 1. THE SIMULATOR (yours) ============================================
-const AU=149597870.7,RE=6371,CELL=100,CX=540,CY=935,D0=40.47,ang=d=>2*Math.atan(RE/(d*AU)),PL=[['JUPITER',778.5],['SATURN',1432],['URANUS',2867],['NEPTUNE',4515]].map(p=>[p[0],p[1]*1e6/AU]);
+const AU=149597870.7,RE=6371,CELL=100,CX=540,CY=935,D0=40.47,ang=d=>2*Math.atan(RE/(d*AU)),PL=[['JUPITER',5.20288700],['SATURN',9.53667594],['URANUS',19.18916464],['NEPTUNE',30.06992276]];
 const dd=t=>Math.exp(lerp(0,Math.log(D0),ease(seg(t,.8,10))));
 const SIM={dur:12.6,reveal:10,hook:'EARTH FROM VOYAGER.|LESS THAN A PIXEL.',
  honest:'Computed size, not a photo. Pixel = Voyager 1 camera, scaled from NASA\'s 0.12 pixel at 40.47 AU.',

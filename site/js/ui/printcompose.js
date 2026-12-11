@@ -107,6 +107,9 @@ export function caption(ctx, record, tripState, name = null, opts = {}) {
   const look = (ctx && typeof ctx.look === 'function' && COPY.print.look[ctx.look()]) || '';
   const when = whenText(nowMs);
   const out = { title, when: [when, exposure, look].filter(Boolean).join(COPY.punctuation.separator), mark: COPY.print.mark, exposure, look };
+  // The data's credit (legal review 11 Dec 2026): the planet maps and the stars are CC BY and CC BY-SA, which ask for
+  // a credit that travels with the picture. It is the band's last line, small and dim, whenever the band is drawn.
+  out.credit = COPY.print.credit;
   // Photo mode's line (public #288): a composed picture with no panel beside it says what it is.
   if (opts.honesty) out.honesty = COPY.photo.honesty;
   return out;
@@ -271,7 +274,8 @@ export function drawBand(g, words, size, font = bandFont()) {
   const pad = Math.round(short * 0.04);
   const big = Math.round(short * 0.042);
   const small = Math.round(short * 0.026);
-  const foot = words.honesty ? Math.round(small * 1.5) : 0;
+  const notes = [words.honesty, words.credit].filter(Boolean);
+  const foot = Math.round(small * 1.5 * notes.length);
   const bandH = Math.round(short * 0.16) + foot;
   const grad = g.createLinearGradient(0, size.h - bandH, 0, size.h);
   grad.addColorStop(0, c.clear);
@@ -296,11 +300,12 @@ export function drawBand(g, words, size, font = bandFont()) {
   g.textAlign = 'right';
   g.fillStyle = c.fg;
   g.fillText(words.mark, size.w - pad, base);
-  if (words.honesty) {
-    g.textAlign = 'left';
-    g.fillStyle = c.dim;
-    g.fillText(fit(words.honesty, size.w - pad * 2), pad, size.h - pad);
-  }
+  g.textAlign = 'left';
+  g.fillStyle = c.dim;
+  notes.forEach((line, i) => {
+    if (line === words.credit) g.font = `400 ${Math.round(small * 0.8)}px ${font}`; // the credit: smaller still
+    g.fillText(fit(line, size.w - pad * 2), pad, size.h - pad - small * 1.5 * (notes.length - 1 - i));
+  });
 }
 
 function bandFont() {

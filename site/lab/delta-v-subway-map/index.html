@@ -57,8 +57,8 @@
 Sources, read on 2026-10-10 from Wikipedia, Delta-v budget (https://en.wikipedia.org/wiki/Delta-v_budget), values in km/s:
  Earth surface -> ISS-altitude LEO "about 9.4" (launch/landing text). Gateway table: LEO -> TLI "3.20"; TLI -> Low (polar) lunar orbit "0.90".
  Interplanetary table: LEO -> Mars transfer orbit "4.3" ("typical", not minimal); Mars transfer orbit -> Mars capture orbit "0.9"; Mars capture orbit -> Low Mars orbit "1.4"; Low Mars orbit -> Mars surface "4.1";
-  Mars capture orbit -> Phobos transfer orbit "0.3"; Phobos transfer orbit -> Phobos surface "0.5". The page says the interplanetary values assume "chemical propulsion and the Oberth effect".
-Maths: Earth to Mars surface = 9.4 + 4.3 + 0.9 + 1.4 + 4.1 = 20.1 km/s; Earth to the Moon's orbit = 9.4 + 3.20 + 0.90 = 13.5; Mars capture orbit to Phobos = 0.3 + 0.5 = 0.8 vs to Mars = 1.4 + 4.1 = 5.5.
+  Mars capture orbit -> Deimos transfer orbit "0.2"; Deimos transfer orbit -> Phobos transfer orbit "0.3"; Phobos transfer orbit -> Phobos surface "0.5" (re-read 2026-12-11: there is no direct capture -> Phobos transfer row). The page says the interplanetary values assume "chemical propulsion and the Oberth effect".
+Maths: Earth to Mars surface = 9.4 + 4.3 + 0.9 + 1.4 + 4.1 = 20.1 km/s; Earth to the Moon's orbit = 9.4 + 3.20 + 0.90 = 13.5; Mars capture orbit to Phobos = 0.2 + 0.3 + 0.5 = 1.0 vs to Mars = 1.4 + 4.1 = 5.5.
 -->
 <script>
 // ============================================ 0. HELPERS (shared; do not edit) ====================================
@@ -67,8 +67,8 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-system,"Segoe UI",sans-serif',Y0=430,Y1=1440,MINPX=34;
 // ============================================ 1. THE SIMULATOR (yours) ============================================
-const ND={E:[130,1240,'EARTH',45,15,'l'],L:[130,1060,'LEO',45,15,'l'],TL:[440,1060,'TLI',0,62,'c'],LM:[750,1060,'MOON ORBIT',0,62,'c'],MT:[130,870,'MARS XFER',0,-45,'c'],MC:[440,870,'CAPTURE',0,62,'c'],PT:[750,870,'PHOBOS XFER',0,62,'c'],PS:[750,690,'PHOBOS',0,-45,'c'],LO:[440,690,'LOW MARS ORBIT',-45,15,'r'],MS:[440,510,'MARS SURFACE',45,15,'l']};
-const ED=[['E','L',9.4,1,-30,0],['L','MT',4.3,1,-30,0],['MT','MC',.9,1,0,-22],['MC','LO',1.4,1,45,0],['LO','MS',4.1,1,45,0],['L','TL',3.2,0,0,-22],['TL','LM',.9,0,0,-22],['MC','PT',.3,0,0,-22],['PT','PS',.5,0,45,0]];
+const ND={E:[130,1240,'EARTH',45,15,'l'],L:[130,1060,'LEO',45,15,'l'],TL:[440,1060,'TLI',0,62,'c'],LM:[750,1060,'MOON ORBIT',0,62,'c'],MT:[130,870,'MARS XFER',0,-45,'c'],MC:[440,870,'CAPTURE',0,62,'c'],DX:[595,870,'DEIMOS XFER',0,-45,'c'],PT:[750,870,'PHOBOS XFER',0,62,'c'],PS:[750,690,'PHOBOS',0,-45,'c'],LO:[440,690,'LOW MARS ORBIT',-45,15,'r'],MS:[440,510,'MARS SURFACE',45,15,'l']};
+const ED=[['E','L',9.4,1,-30,0],['L','MT',4.3,1,-30,0],['MT','MC',.9,1,0,-22],['MC','LO',1.4,1,45,0],['LO','MS',4.1,1,45,0],['L','TL',3.2,0,0,-22],['TL','LM',.9,0,0,-22],['MC','DX',.2,0,0,-22],['DX','PT',.3,0,0,-22],['PT','PS',.5,0,45,0]];
 const ROUTE=ED.filter(e=>e[3]),TOT=ROUTE.reduce((s,e)=>s+e[2],0),T0=.6,T1=9.4,fmt=v=>v.toFixed(1);
 const cum=t=>TOT*seg(t,T0,T1);   // the token covers delta-v at a steady pace
 const SIM={dur:12.6,reveal:T1,hook:'THE METRO OF|THE SOLAR SYSTEM',

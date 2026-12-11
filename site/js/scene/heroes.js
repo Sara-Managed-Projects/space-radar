@@ -818,6 +818,7 @@ export function createHeroes(scene, ctx) {
         if ((real.axes === 'app' || real.keepAttitude) && entry.obj.userData.attitude) { // `keepAttitude`: a launch's file (realmodels.js launchModelFor) flies the ascent attitude of the stack it replaces
           clone.userData.attitude = entry.obj.userData.attitude;
           clone.userData.klass = entry.obj.userData.klass;
+          if (entry.obj.userData.tumbleKind) clone.userData.tumbleKind = entry.obj.userData.tumbleKind; // D1: a fragment tumbles as one
           if (real.axes === 'app') clone.userData.cellsOnY = true; // the app's axes: cells toward +Y, and a file's wings do not turn (scene/attitude.js `geo`)
         }
         // 2026-11-16: AND SO IS A FILE FROM OTHER HANDS WHOSE ROW SAYS WHICH OF ITS AXES IS WHICH (registry/models.yaml `attitude:`;
