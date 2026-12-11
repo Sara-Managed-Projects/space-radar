@@ -570,6 +570,8 @@ export function endedLead(record, m) {
   const was = words && words[record.id];
   const launched = Date.parse(`${pick(md, 'launchDate') || ''}T00:00:00Z`);
   const lost = Date.parse(`${pick(md, 'lastContact') || ''}T00:00:00Z`);
+  // Words that name the day contact was lost cannot be said without it: the generic sentence is truer than a hole.
+  if (was && String(was).includes('{lost}') && !Number.isFinite(lost)) return { date, year: Number.isFinite(launched) ? String(new Date(launched).getUTCFullYear()) : null, was: null };
   return {
     date,
     year: Number.isFinite(launched) ? String(new Date(launched).getUTCFullYear()) : null,

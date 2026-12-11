@@ -727,6 +727,7 @@ check(compare('magnitude', 2.0) === 'as bright as an ordinary star' && compare('
       if (words) {
         check(said.includes(day(end)), `${code}: ${r.id} says the day it ended (${day(end)}): "${said}"`);
         if (r.meta.lastContact) check(said.includes(lost), `${code}: ${r.id} says the day contact was lost (${lost}): "${said}"`);
+        for (const n of EN.templates[r.klass].endedWas[r.id].match(/\d{4}|\d [\d]{3}/g) || []) check(words.includes(n), `${code}: ${r.id} drops the number ${n}`);
         for (const n of words.match(/\d{4}|\d [\d]{3}/g) || []) check(EN.templates[r.klass].endedWas[r.id].includes(n.trim()), `${code}: ${r.id} has a number the English lacks: ${n}`);
       }
       check(said.length + 1 <= 160, `${code}: ${r.id} lead is ${said.length + 1} characters, over the 160 of the card: "${said}"`);
