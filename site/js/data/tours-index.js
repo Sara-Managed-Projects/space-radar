@@ -114,7 +114,7 @@ export const TOURS_INDEX = [
 "next": "to-the-edge",
 "min_stops": 3,
 "count": 11,
-"estimate_ms": 235065
+"estimate_ms": 235398
 },
 {
 "id": "a-year-in-a-minute",

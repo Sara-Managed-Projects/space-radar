@@ -241,7 +241,7 @@ say:
 clips:
   - {trip: "people-in-space", stop: "far", hash: "577ece1ff99109be", seconds: 9.58, words: 26, lufs: -16.3, opus: 36907, m4a: 50263, vtt: 225, wer: 0.0, heard: "53ca50a02def77e0", voice: 0}
   - {trip: "people-in-space", stop: "iss", hash: "5a196c3706e985ea", seconds: 15.35, words: 40, lufs: -16.5, opus: 60934, m4a: 79603, vtt: 314, wer: 0.025, heard: "ed395e59615b9f79", voice: 0}
-  - {trip: "people-in-space", stop: "tiangong", hash: "20a3f41080597cbf", seconds: 10.96, words: 30, lufs: -16.5, opus: 42469, m4a: 57218, vtt: 244, wer: 0.0, heard: "84d05ad9681eac99", voice: 0}
+  - {trip: "people-in-space", stop: "tiangong", hash: "dea836a5480d0ee3", seconds: 10.93, words: 30, lufs: -16.4, opus: 42529, m4a: 53375, vtt: 244, wer: 0.0, heard: "9d93e301e7cdcac2", voice: 0}
   - {trip: "people-in-space", stop: "both", hash: "8c297d3c6e70fc3c", seconds: 12.06, words: 34, lufs: -16.4, opus: 47253, m4a: 62868, vtt: 266, wer: 0.0, heard: "fe34c27fc61075df", voice: 0}
   - {trip: "journey-to-the-station", stop: "ground", hash: "7cb690eebc830f58", seconds: 12.87, words: 40, lufs: -16.5, opus: 50715, m4a: 66998, vtt: 289, wer: 0.0, heard: "92e4d1742d35f78f", voice: 0}
   - {trip: "journey-to-the-station", stop: "air", hash: "8466d5b1f41fcea0", seconds: 12.55, words: 36, lufs: -16.4, opus: 49490, m4a: 65476, vtt: 278, wer: 0.0, heard: "0208d60a02bca605", voice: 0}
@@ -295,7 +295,7 @@ clips:
   - {trip: "outer-solar-system", stop: "io", hash: "3314fdf8fa4c80d3", seconds: 16.85, words: 47, lufs: -16.4, opus: 66954, m4a: 87210, vtt: 326, wer: 0.0213, heard: "c1e087a42d08499f", voice: 0}
   - {trip: "outer-solar-system", stop: "europa", hash: "585f60fa42b8ad0d", seconds: 20.83, words: 56, lufs: -16.5, opus: 85554, m4a: 107639, vtt: 379, wer: 0.0, heard: "5d2ada4d7455abd4", voice: 0}
   - {trip: "outer-solar-system", stop: "saturn", hash: "fff31889c54b6cc5", seconds: 19.05, words: 50, lufs: -16.5, opus: 75534, m4a: 98511, vtt: 386, wer: 0.0, heard: "a30900ba3c89d6aa", voice: 0}
-  - {trip: "outer-solar-system", stop: "titan", hash: "ece1d889f7b8354f", seconds: 20.43, words: 58, lufs: -16.5, opus: 81397, m4a: 105466, vtt: 399, wer: 0.0, heard: "434ed93493d9915a", voice: 0}
+  - {trip: "outer-solar-system", stop: "titan", hash: "19fbf72517df2b6b", seconds: 20.42, words: 59, lufs: -16.3, opus: 81562, m4a: 103096, vtt: 397, wer: 0.0, heard: "b8fcb9ce645088e6", voice: 0}
   - {trip: "outer-solar-system", stop: "enceladus", hash: "ce7821160d82fe94", seconds: 22.03, words: 57, lufs: -16.5, opus: 88483, m4a: 113724, vtt: 406, wer: 0.0, heard: "eaa3649f76d85ec1", voice: 0}
   - {trip: "outer-solar-system", stop: "triton", hash: "efd723b81dc617cb", seconds: 21.86, words: 52, lufs: -16.3, opus: 88337, m4a: 112855, vtt: 344, wer: 0.0, heard: "86a296c4bb29b735", voice: 0}
   - {trip: "outer-solar-system", stop: "pluto", hash: "f63a9b1f67266303", seconds: 21.63, words: 56, lufs: -16.5, opus: 86064, m4a: 111551, vtt: 394, wer: 0.0204, heard: "c8b3489507d3f383", voice: 0}
@@ -368,7 +368,7 @@ clips:
   - {trip: "planets-tonight", stop: "your-sky", hash: "0235e0bd34f030af", seconds: 15.58, words: 46, lufs: -16.2, opus: 60732, m4a: 80907, vtt: 346, wer: 0.0, heard: "554739554e53a8d0", voice: 0}
   - {trip: "mars-where-we-have-driven", stop: "planet", hash: "7ff3392031d1c711", seconds: 17.36, words: 50, lufs: -16.4, opus: 68280, m4a: 89818, vtt: 369, wer: 0.02, heard: "b20633ee8d4f25c3", voice: 0}
   - {trip: "mars-where-we-have-driven", stop: "olympus", hash: "edc663a1fb9f8e63", seconds: 15.98, words: 43, lufs: -16.4, opus: 62426, m4a: 82863, vtt: 330, wer: 0.0, heard: "68acc17e2926647b", voice: 0}
-  - {trip: "mars-where-we-have-driven", stop: "valles", hash: "9aec19edc59f2681", seconds: 17.29, words: 46, lufs: -16.3, opus: 68233, m4a: 89600, vtt: 366, wer: 0.0, heard: "4d5d6973eb04aa0e", voice: 0}
+  - {trip: "mars-where-we-have-driven", stop: "valles", hash: "02993860f7ec0991", seconds: 17.27, words: 46, lufs: -16.4, opus: 68232, m4a: 88263, vtt: 367, wer: 0.0, heard: "db6f0b9f5717494f", voice: 0}
   - {trip: "mars-where-we-have-driven", stop: "viking-1", hash: "205f863c6e476643", seconds: 17.45, words: 51, lufs: -16.4, opus: 68329, m4a: 90470, vtt: 380, wer: 0.0, heard: "c6af0c1b541ae795", voice: 0}
   - {trip: "mars-where-we-have-driven", stop: "opportunity", hash: "a159ddea0b306f0b", seconds: 17.11, words: 44, lufs: -16.3, opus: 67659, m4a: 88514, vtt: 356, wer: 0.0, heard: "5f865f1b6070c6b6", voice: 0}
   - {trip: "mars-where-we-have-driven", stop: "gale", hash: "6b8c0f778c182118", seconds: 19.26, words: 54, lufs: -16.4, opus: 77312, m4a: 99598, vtt: 358, wer: 0.0, heard: "7fd56e845fedc723", voice: 0}
