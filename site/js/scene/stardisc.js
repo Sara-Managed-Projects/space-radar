@@ -363,14 +363,17 @@ void main() {
       float muS; float T;
       // the rim's outward normal, or a face's: a face seen nearly edge-on is lit as the rim beside it (the slab's corner is not
       // sharp in the gas), so no dark seam runs between them
-      if (rimHi) { muS = max(0.0, Pp.z / max(rho, 1e-4)); T = uAccTin * pow(uAccR / uAccRin, uAccSlope); }
+      // the rim is the gas's rounded edge, not a wall: its normal tips up and down toward the top and bottom, so it darkens there
+      if (rimHi) { float t = clamp(h / uAccH, -1.0, 1.0); muS = max(0.0, Pp.z / max(rho, 1e-4)) * sqrt(max(0.0, 1.0 - t * t)) + 0.35 * abs(t) * abs(n.z); T = uAccTin * pow(uAccR / uAccRin, uAccSlope); }
       else { muS = max(abs(n.z), max(0.0, Pp.z / max(rho, 1e-4)) * smoothstep(0.85, 1.0, rho / uAccR)); T = uAccTin * pow(max(rho, uAccRin) / uAccRin, uAccSlope); }
       // the gas is cooler and thinner toward its top and bottom (the model's vertical structure, drawn): dimmer off the midplane
       T *= 1.0 - 0.12 * smoothstep(0.4, 1.0, abs(h) / uAccH);
       // a gentle grain along the flow (illustrative: the disc's structure is not resolved), turning with it
       float ang = atan(dot(Pp, cross(n, uE1)), dot(Pp, uE1));
       float grain = 1.0 + 0.07 * (srValue(vec3(ang * 6.0, h * 1.5, rho * 0.8 + uSeed * 5.0)) - 0.5) * (uDetail > 0.5 ? 1.0 : 0.0);
-      vec3 accCol = emissive(uAccRefCol * limbT(max(muS, 0.05), T * grain, uAccRef), max(muS, 0.05));
+      // a little dimmer than the temperature alone gives: in the H band the donor outshines the whole disc (Zhao et al. 2008: 1.24)
+      // though the disc's face on the sky is larger, so the gas's surface is fainter than a star's photosphere (the factor is drawn)
+      vec3 accCol = emissive(0.8 * uAccRefCol * limbT(max(muS, 0.05), T * grain, uAccRef), max(muS, 0.05));
       col = col * (1.0 - accA) + accCol * accA;
       a = a + (1.0 - a) * accA;
     }
@@ -381,6 +384,7 @@ void main() {
     float dd = max(0.0, length(vec2(u / hh, v / uAccR)) - 1.0) * min(hh, uAccR) / uAccH;
     float g = (1.0 - accA) * (0.09 * exp(-dd * 5.0) + 0.035 / (1.0 + dd * dd * 8.0)) * (1.0 - smoothstep(uExtent * 0.6, uExtent * 0.95, r));
     col += uColour * g; // light only, added (its alpha left alone, as a Be star's disc)
+    midLight *= 1.0 - accA; // the hidden star's halo is behind the disc too
     accGlow = g;
   }
   if (cover <= 0.002 && beA <= 0.002 && accA <= 0.002 && accGlow <= 0.002 && max(outer.r, max(outer.g, outer.b)) * uOpacity + max(midLight.r, max(midLight.g, midLight.b)) <= 0.002) discard;
