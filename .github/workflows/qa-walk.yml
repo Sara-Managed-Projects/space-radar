@@ -1,25 +1,32 @@
 name: qa-walk
-# QA of the live sites (11 Dec 2026): a never-merged look/ branch. This run: the external links that failed from the laptop.
+# QA of the live sites (11 Dec 2026): a never-merged look/ branch. This run: phones, small, large and on their side.
 on:
   push:
     branches: ["look/qa-walk"]
 permissions:
   contents: read
 jobs:
-  links:
+  walk:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        size: ["360x740", "430x932", "844x390"]
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v7
-      - name: Check each external link, politely
-        run: |
-          while read -r u; do
-            [ -z "$u" ] && continue
-            c=$(curl -s -o /dev/null -L -m 30 -A "Mozilla/5.0 (compatible; SpaceRadarQA/1.0; link check)" -w "%{http_code}" "$u")
-            echo "$c $u" | tee -a links.txt
-            sleep 1
-          done < tools/qa-walk/ext.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/setup-node@v4
         with:
-          name: qa-links
-          path: links.txt
+          node-version: "22"
+      - name: Walk
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          W=${{ matrix.size }}; H=${W#*x}; W=${W%x*}
+          tools/qa-walk/run.sh "$W" "$H" ${{ matrix.shard }} 4 --mobile
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-walk-${{ matrix.size }}-${{ matrix.shard }}
+          path: out/

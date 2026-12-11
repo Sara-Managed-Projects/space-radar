@@ -139,3 +139,7 @@ https://www.spaceradar.ai/?look=1
 https://www.spaceradar.ai/de/?look=1
 https://www.spaceradar.ai/he/?look=1
 https://www.spaceradar.ai/ar/?look=1
+https://tree.spaceradar.ai/?build=1
+https://wiki.spaceradar.ai/map/
+https://hello.spaceradar.ai/families/
+https://www.spaceradar.ai/es/?look=1

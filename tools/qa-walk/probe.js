@@ -77,6 +77,23 @@ for (const el of document.querySelectorAll('p, a, span, li, button, label, h1, h
   if (low.length > 12) break;
 }
 out.lowContrast = low;
+// text smaller than 14 px (visible, not screen-reader-only), and fixed bars at the bottom edge (the home bar's place)
+{
+  const small = new Map();
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (tw.nextNode()) {
+    const t = tw.currentNode.nodeValue.trim(); const pe = tw.currentNode.parentElement;
+    if (!t || t.length < 2 || !pe || !vis(pe) || pe.closest('script,style,.sr,.vh,.sr-only,.skip,[aria-hidden=true]')) continue;
+    const r = pe.getBoundingClientRect(); if (r.width < 4 || r.height < 4) continue;
+    const fs = parseFloat(getComputedStyle(pe).fontSize);
+    if (fs < 13.5) { const k = `${sel(pe)} ${fs}px`; if (!small.has(k)) small.set(k, t.slice(0, 30)); }
+    if (small.size > 30) break;
+  }
+  out.smallText = [...small].map(([k, v]) => `${k} "${v}"`);
+  const vp = document.querySelector('meta[name=viewport]');
+  out.viewport = vp ? vp.content : null;
+  out.fixedBottom = [...document.querySelectorAll('body *')].filter((el) => { const cs = getComputedStyle(el); if (!/(fixed|sticky)/.test(cs.position) || !vis(el)) return false; const r = el.getBoundingClientRect(); return r.bottom >= innerHeight - 4 && r.top > innerHeight / 2; }).slice(0, 8).map((el) => `${sel(el)} pb=${getComputedStyle(el).paddingBottom} b=${getComputedStyle(el).bottom}`);
+}
 // headings, landmarks, language switch present
 out.h1 = document.querySelectorAll('h1').length;
 out.langLinks = [...document.querySelectorAll('a[hreflang]')].filter(vis).length;
