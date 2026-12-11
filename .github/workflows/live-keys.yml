@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [targets-ab]
+        part: [orb-ab]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -100,8 +100,37 @@ jobs:
               kill $pid; port=$((port+1))
             done
           done < tests/probes/live-perf/targets.txt
+      - name: Before and after, orbit pills (live pages; after = the same with the PR's rule in place of the old one)
+        if: matrix.part == 'orb-ab'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          cat tests/vendor/axe.min.js tests/probes/live-perf-a11y.js > /tmp/probe.js
+          mkdir -p out/shots
+          port=8671
+          for url in https://blog.spaceradar.ai/ https://models.spaceradar.ai/; do
+            name=$(python3 -c "import sys,urllib.parse;print(urllib.parse.urlparse(sys.argv[1]).netloc.split('.')[0])" "$url")
+            for tag in before after; do
+              d=/tmp/o-$name-$tag; rm -rf $d; mkdir -p $d
+              curl -s "$url" -o $d/index.html
+              for a in $(grep -o '"/assets/[^"]*"' $d/index.html | tr -d '"' | sort -u); do mkdir -p "$d$(dirname $a)"; curl -s "${url%/}$a" -o "$d$a"; done
+              css=$(ls $d/assets/site.*.css | head -1)
+              if [ $tag = after ]; then python3 - "$css" <<'PY'
+          import sys
+          p = sys.argv[1]; s = open(p).read()
+          old = '.orb:after{animation:spin 18s linear infinite}.orbits :is(a,button):hover .orb:after{animation-duration:4s}'
+          assert old in s
+          open(p, 'w').write(s.replace(old, '.orbits :is(a,button):is(:hover,:focus-visible) .orb:after{animation:spin 4s linear infinite}'))
+          PY
+              fi
+              python3 tools/serve.py $d $port >/dev/null 2>&1 & pid=$!; sleep 1.5
+              timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/" /tmp/probe.js --width=1440 --height=900 --shot=out/shots/orb-$name-$tag.png --block=account.spaceradar.ai </dev/null > out/orb-$name-$tag.json 2> out/orb-$name-$tag.err
+              echo "$name $tag $(python3 -c "import json;d=json.load(open('out/orb-$name-$tag.json'));print('endless',len(d['infiniteAnimations']),d['infiniteAnimations'][:3])")"
+              kill $pid; port=$((port+1))
+            done
+          done
       - name: Walk
-        if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab'
+        if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab'
         env:
           PART: ${{ matrix.part }}
         run: |
