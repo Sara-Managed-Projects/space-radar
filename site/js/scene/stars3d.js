@@ -103,9 +103,11 @@ void main() {
   // blinding and the glare above saturated, so a white dwarf 20 au from Sirius A was the same dazzle as A, 10 magnitudes brighter.
   // Past saturation the glare grows with how luminous the star is: 1.6 for a supergiant, about 1 for Sirius A, a third for the Sun, a sharp point
   // for a white dwarf. Its absolute magnitude is its luminosity in visible light.
-  float lumK = clamp( 0.1 + 1.4 * ( 6.0 - aAbsMag ) / 6.5, 0.06, 1.6 );
+  float lumK = clamp( 0.1 + 1.4 * ( 6.0 - aAbsMag ) / 6.5, 0.02, 1.6 );
   float blinding = glare;
   glare *= lumK;
+  // and the core, which saturates too: 40 Eridani B, 35 times fainter than Keid, was drawn as large (a quarter power keeps it a point)
+  core *= mix( 1.0, pow( lumK, 0.25 ), blinding );
   // A GLOW ROUND THE BRIGHT ONES (public #271, scene/stretch.js A STAR'S LIGHT): from magnitude 2.5
   // up to -1.5 the sprite grows to five times the core, a magnitude earlier than scene/starfield.js, so
   // the cluster a camera stands beside is a handful of lights and not a handful of dots.
