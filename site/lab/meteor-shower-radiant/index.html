@@ -55,6 +55,7 @@
 <!-- /chrome:footer -->
 <!-- Sources
 Source: https://en.wikipedia.org/wiki/Perseids, read 2026-10-10: infobox "Perseus and Cassiopeia" (radiant), ZHR "100", meteor speed "58.8 km/s", "associated with the comet Swift–Tuttle", peak "August 13".
+Source: https://science.nasa.gov/solar-system/meteors-meteorites/perseids/, read 2026-12-11: speed about 59 km/s, peak night August 12-13, "roughly 50 to 100 meteors per hour under dark skies"; the Wikipedia 100 is the ZHR (zenithal hourly rate: ideal dark sky, radiant overhead).
 Source: https://en.wikipedia.org/wiki/Meteor_shower, read 2026-10-10: "Because meteor shower particles are all travelling in parallel paths and at the same velocity, they will appear to an observer below to radiate away from a single point in the sky."
  (perspective, like converging railway tracks).
 Procedural: 60 particles move along the SAME direction (toward the viewer, +z to -z). A pinhole camera projects (x,y,z) -> (f x/cz, f y/cz). First the camera sits at the observer and looks up the common direction: every streak radiates from the
@@ -72,7 +73,7 @@ const ZM=2600,LEN=330,RV=9.5;
 const cam=(p,e,f)=>{const a=e*Math.PI/2,C=[0,4000*e,500*e],rl=[p[0]-C[0],p[1]-C[1],p[2]-C[2]],cx=rl[0],cy=rl[1]*Math.cos(a)+rl[2]*Math.sin(a),cz=-rl[1]*Math.sin(a)+rl[2]*Math.cos(a);return cz>30?[540+f*cx/cz,900-f*cy/cz]:null};
 const SIM={dur:11.6,reveal:RV,hook:'ONE POINT.|ALL THE METEORS.',
  honest:'Procedural: 60 parallel paths seen in perspective. Positions are made up; 58.8 km/s is the Perseid speed.',
- line(){return`Perseid meteors, from comet Swift-Tuttle, hit the air at 58.8 km/s and peak near 100 per hour on August 13. They all travel on parallel paths, so they seem to radiate from one point in Perseus.`},
+ line(){return`Perseid meteors, from comet Swift-Tuttle, hit the air at 58.8 km/s and peak near 100 per hour (the ideal-sky rate; NASA says 50 to 100 under dark skies) around August 12 to 13. They all travel on parallel paths, so they seem to radiate from one point in Perseus.`},
  draw(c,t){
   const e=ease(seg(t,8,11.5)),f=lerp(900,4000,e),r=rev(t);c.globalAlpha=1-e;stars(c,80);c.globalAlpha=1;
   c.save();c.beginPath();c.rect(0,430,1080,1010);c.clip();   // streaks stay in the subject band, off the hook and honesty line
@@ -82,7 +83,7 @@ const SIM={dur:11.6,reveal:RV,hook:'ONE POINT.|ALL THE METEORS.',
   else{const o=cam([0,0,0],e,f);if(o&&o[1]<1420&&o[1]>470){c.globalAlpha=2*e-1;disc(c,o[0],o[1],16,EMBER);text('YOU',o[0]+60,o[1]+12,38,EMBER,800,'left');c.globalAlpha=1}}
   text('PERSEIDS RADIANT',60,490,34,DIM,600,'left');text('Perseus',60,565,64,EMBER,800,'left');
   text('METEOR SPEED',1020,490,34,DIM,600,'right');text('58.8 km/s',1020,565,64,INK,800,'right');
-  text(r<.5?'PEAK: ABOUT 100 AN HOUR':'PARALLEL PATHS LOOK LIKE ONE POINT',540,1425,r<.5?40:44,r<.5?DIM:EMBER,800)}};
+  text(r<.5?'PEAK: UP TO ABOUT 100 AN HOUR':'PARALLEL PATHS LOOK LIKE ONE POINT',540,1425,r<.5?40:44,r<.5?DIM:EMBER,800)}};
 // ============================================ 2. THE PAGE (shared; rarely needs a change) =========================
 // The stage is 1080 units wide; the page shows the band y 270..1470 of it. Draw only inside it, and put no text under 34 units.
 // `draw(c, t, P)` gets the 2D context, the time t in seconds (it loops over SIM.dur) and the slider value P. `line(P, t)` is the caption under the picture.

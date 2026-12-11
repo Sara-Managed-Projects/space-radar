@@ -88,7 +88,7 @@ import {
   DEG, meta, pick, pickNumber, pickTime, displayName, klassOf, isEarthFrame, frameWorld, worldName,
   positionAt, measure, heliocentricEarth, PASS_NO_OBSERVER, PASS_NOT_APPLICABLE, PASS_NONE,
   PASS_ERROR, PASS_OK, standsStill, nextPass, roughly, stormAdvisoryAgo, stormStatusKey, isWorld,
-  whyLine, endedWords, pathEndedWords, rightNowRows, ensurePlaces, rangeLabel, nearEarthOnEllipse,
+  whyLine, endedWords, endedLead, pathEndedWords, rightNowRows, ensurePlaces, rangeLabel, nearEarthOnEllipse,
   honestyLine, placesReady, truthRow, starClassParts, starLy, deepSkyLy, rangeLy, visibleSuns, plainNumber,
 } from './cardfacts.js';
 import { pathBeginsWords, elementsOutLine } from './cardfacts.js'; // 0077 W1-d
@@ -239,6 +239,13 @@ function buildSentence(lead, clauses) {
     out = next;
   }
   return out + COPY.punctuation.dot;
+}
+
+/** The first sentence of a craft whose mission is over (cardfacts.js endedLead): the row's own words, else its launch year, else the day alone. */
+function pastLead(T, record, over) {
+  const name = displayName(record);
+  if (over.was) return t(T.leadPastWas, { name, was: over.was });
+  return over.year ? t(T.leadPast, { name, year: over.year, date: over.date }) : t(T.leadPastNoYear, { name, date: over.date });
 }
 
 function passTimeClause(passInfo) {
@@ -479,6 +486,9 @@ const TEMPLATES = {
     // system", and neither is MRO (#215 put them on their own orbits; this says so). The name comes
     // from the same COPY.worlds the rows below use.
     const orbits = worldName(pick(md, 'orbits'));
+    // A craft whose mission is over says what it WAS, with the day, and nothing of where it is or how far a radio message goes.
+    const over = endedLead(record, m);
+    if (over) return buildSentence(pastLead(T, record, over), []);
     return buildSentence(orbits ? t(T.leadOrbits, { name: displayName(record), world: orbits }) : t(T.lead, { name: displayName(record) }), [
       destination ? t(T.destination, { destination: String(destination) }) : null,
       m.lightMinutes !== null && m.lightMinutes >= 120
@@ -498,6 +508,8 @@ const TEMPLATES = {
     const target = pick(md, 'observing', 'target', 'lookingAt');
     const station = pick(md, 'station', 'parkedAt', 'lagrange');
     const band = pick(md, 'band', 'wavelength');
+    const over = endedLead(record, m);
+    if (over) return buildSentence(pastLead(T, record, over), []);
     return buildSentence(t(T.lead, { name: displayName(record) }), [
       target ? t(T.observing, { target: String(target) }) : null,
       station ? t(T.station, { station: String(station) }) : null,

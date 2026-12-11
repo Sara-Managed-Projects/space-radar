@@ -73,7 +73,7 @@ const eta=t=>2.65*seg(t,1,9.4)+1.15*ease(seg(t,9.4,12)),beta=t=>Math.tanh(eta(t)
 const frac=b=>(1-(C20-b)/(1-b*C20))/2;
 const SIM={dur:12.6,reveal:9.4,hook:'THE SKY FOLDS|IN FRONT OF YOU',
  honest:'Only the direction change (aberration) is drawn; star colour shift and brightening are left out.',
- line(){return`At 0.99 c a star seen side-on in the rest frame appears 8.1 degrees from straight ahead. ${(frac(.99)*100).toFixed(0)}% of the sky is squeezed into a 20 degree cone, up from ${(frac(0)*100).toFixed(0)}%.`},
+ line(){return`At 0.99 c a star seen side-on in the rest frame appears 8.1 degrees from straight ahead. ${(frac(.99)*100).toFixed(0)}% of the sky is squeezed into a cone 20 degrees from straight ahead, up from ${(frac(0)*100).toFixed(0)}%.`},
  draw(c,t){
   const b=beta(t);c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=2;
   [30,60,90,120].forEach(a=>{c.beginPath();c.arc(CX,CY,RR*Math.tan(a*Math.PI/360)/T60,0,6.3);c.stroke()});
@@ -84,7 +84,7 @@ const SIM={dur:12.6,reveal:9.4,hook:'THE SKY FOLDS|IN FRONT OF YOU',
   c.strokeStyle=EMBER;c.lineWidth=4;c.beginPath();c.arc(CX,CY,RR*Math.tan(Math.PI/18)/T60,0,6.3);c.stroke();
   text('SPEED',60,480,34,DIM,600,'left');text(b.toFixed(b<.995?2:3)+' c',60,555,64,INK,800,'left');
   text('IN THE ORANGE RING',1020,480,34,DIM,600,'right');text(Math.round(frac(b)*100)+'% of sky',1020,555,64,EMBER,800,'right');
-  text('120° field of view, looking ahead',540,1400,34,DIM,400)}};
+  text('field of view: 120° out from straight ahead',540,1400,34,DIM,400)}};
 // ============================================ 2. THE PAGE (shared; rarely needs a change) =========================
 // The stage is 1080 units wide; the page shows the band y 270..1470 of it. Draw only inside it, and put no text under 34 units.
 // `draw(c, t, P)` gets the 2D context, the time t in seconds (it loops over SIM.dur) and the slider value P. `line(P, t)` is the caption under the picture.

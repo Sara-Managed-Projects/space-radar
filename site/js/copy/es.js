@@ -44,7 +44,7 @@ export const RULES = {
 };
 
 export const COPY = {
-  "layerSentence": { "pha": "Los 2552 asteroides cuya órbita pasa a menos de 0,05 UA de la de la Tierra y que miden más de unos 140 metros, cada uno donde está hoy según la órbita de JPL. Es un nombre por su tamaño y su órbita, no una predicción." },
+  "layerSentence": { "pha": "Los 2557 asteroides cuya órbita pasa a menos de 0.05 UA de la de la Tierra y que miden más de unos 140 metros, cada uno donde está hoy, calculado con la órbita de JPL del 9 de junio de 2026. Es un nombre por su tamaño y su órbita, no una predicción." },
   app: {
     name: "Space Radar",
     bootSky: "Construyendo el cielo…",
@@ -3329,10 +3329,16 @@ export const COPY = {
       lightTimeSeconds: "tan cerca que un mensaje de radio tarda {secs} segundos en cada sentido",
       lightTimeHours: "tan lejos que un mensaje de radio tarda {hours} horas en cada sentido",
       distanceSun: "a {au} unidades astronómicas del Sol",
+      leadPastWas: "{name} fue una nave espacial que {was}",
+      leadPast: "{name} fue una nave espacial que voló desde {year} hasta el {date}",
+      leadPastNoYear: "{name} fue una nave espacial hasta el {date}",
       milestone: "con {milestone} previsto para el {date}"
     },
     telescope: {
       lead: "{name} es un telescopio espacial",
+      leadPastWas: "{name} fue un telescopio espacial que {was}",
+      leadPast: "{name} fue un telescopio espacial que trabajó desde {year} hasta el {date}",
+      leadPastNoYear: "{name} fue un telescopio espacial hasta el {date}",
       observing: "apuntando a {target} esta semana",
       station: "aparcado en {station}",
       altitude: "a {alt} km de altura",
@@ -5381,9 +5387,9 @@ Object.assign(COPY, {
 Object.assign(COPY, {
   "companions": {
     "sirius-b": "Una enana blanca del tamaño de la Tierra con la masa del Sol, que gira alrededor de Sirio cada 50 años. Su lugar es la órbita medida; su profundidad no está medida.",
-    "procyon-b": "Una enana blanca fría que gira alrededor de Proción cada 41 años: 0,6 masas solares en una esfera algo mayor que la Tierra. Su profundidad en nuestra línea de visión no está medida.",
+    "procyon-b": "Una enana blanca fría que gira alrededor de Proción cada 41 años: 0.6 masas solares en una esfera algo mayor que la Tierra. Su profundidad en nuestra línea de visión no está medida.",
     "40-eri-b": "Una enana blanca y su compañera enana roja, que giran una alrededor de la otra cada 230 años, a 415 ua de 40 Eridani A. Su profundidad en nuestra línea de visión no está medida.",
-    "algol-b": "Una subgigante fría que gira alrededor de Algol A cada 2,87 días, a 0,06 ua: cuando pasa por delante, Algol pierde una magnitud durante horas. El eclipse se dibuja tal como ocurre.",
+    "algol-b": "Una subgigante fría que gira alrededor de Algol A cada 2.87 días, a 0.06 ua: cuando pasa por delante, Algol pierde una magnitud durante horas. El eclipse se dibuja tal como ocurre.",
     "bet-lyr-gainer": "Una estrella caliente oculta en el gas que arranca a su compañera: un disco opaco de 60 soles de ancho. Su tamaño está medido; la estrella interior y la luz del disco son de un modelo.",
   },
   "beDisc": {
@@ -5993,16 +5999,16 @@ COPY.momentStories['iridium-cosmos-2009'] = {
   "c1a": "10 de febrero de 2009, un cuarto de hora antes. Iridium 33, un satélite en servicio de la red telefónica Iridium, de 556 kg, vuela hacia el norte sobre el Ártico a unos 789 km de altura.",
   "c1b": "Kosmos 2251, un satélite militar ruso de 900 kg, vuela hacia el sur en una órbita inclinada 74 grados. Quedó fuera de servicio en 1995 y no tenía motor con el que moverse.",
   "c2a": "Sus trayectorias se cruzan sobre la península de Taimyr, en Siberia. El cribado de CelesTrak de ese día predijo que pasarían a 584 m, y no era el paso más cercano de su lista.",
-  "c2b": "Esta es la forma de la familia Iridium, dibujada a tamaño real: un cuerpo de 3,1 m de largo con alas de 9,4 m de punta a punta. Kosmos 2251 no tiene modelo aquí; visto de lejos, es una marca con anillo.",
-  "c3a": "16:55:59 UTC: se encuentran casi en ángulo recto, acercándose a unos 11,7 km/s, y ambos se rompen.",
+  "c2b": "Esta es la forma de la familia Iridium, dibujada a tamaño real: un cuerpo de 3.1 m de largo con alas de 9.4 m de punta a punta. Kosmos 2251 no tiene modelo aquí; visto de lejos, es una marca con anillo.",
+  "c3a": "16:55:59 UTC: se encuentran casi en ángulo recto, acercándose a unos 11.7 km/s, y ambos se rompen.",
   "c4a": "Dos nubes, no una: los pedazos de cada satélite siguen cerca de su propia órbita, así que se forman dos anillos que se cruzan donde se cruzaron los satélites.",
   "c5a": "Un pedazo más alto tarda más en dar la vuelta. Vuelta tras vuelta, cada nube se estira a lo largo de su órbita.",
   "c6a": "El abultamiento de la Tierra hace girar cada plano a un ritmo que depende de su altura e inclinación. Los pedazos de Kosmos 2251, inclinados 74 grados, se abren en abanico unas cuatro veces más rápido que los del Iridium polar.",
   "c7a": "El 22 de junio de 2012 CelesTrak contaba 598 pedazos de Iridium 33, 93 ya caídos, y 1 603 de Kosmos 2251, 222 caídos.",
   "c8a": "Hoy el catálogo tiene 656 pedazos de Iridium 33 y 1 714 de Kosmos 2251; 115 y 604 siguen en órbita, más de diecisiete años después.",
   "c8b": "Las cifras son medidas. La imagen es un modelo: los supervivientes de hoy en las órbitas de hoy, extendidos hacia atrás hasta el momento de la colisión.",
-  "pathIridium": "Iridium 33 como un círculo a 789 km (NASA ODQN 13(2)), inclinado 86,4 grados y rumbo al norte (CelesTrak), que pasa por un punto que elegimos en la península de Taimyr; su órbita real estaba a unos 15 km de él",
-  "pathKosmos": "Kosmos 2251 como un círculo a la misma altura, inclinado 74,0 grados y rumbo al sur, que pasa por el mismo punto: los dos se encuentran a 101,5 grados y 11,55 km/s, cerca de los 11,7 publicados",
+  "pathIridium": "Iridium 33 como un círculo a 789 km (NASA ODQN 13(2)), inclinado 86.4 grados y rumbo al norte (CelesTrak), que pasa por un punto que elegimos en la península de Taimyr; su órbita real estaba a unos 15 km de él",
+  "pathKosmos": "Kosmos 2251 como un círculo a la misma altura, inclinado 74.0 grados y rumbo al sur, que pasa por el mismo punto: los dos se encuentran a 101.5 grados y 11.55 km/s, cerca de los 11.7 publicados",
   "cloudNote": "Los pedazos son los 115 de Iridium 33 y los 604 de Kosmos 2251 que el catálogo aún tiene, en las órbitas que da hoy, extendidos desde el punto de la colisión por un modelo (movimiento de dos cuerpos y la deriva que causa el abultamiento de la Tierra); los pedazos que han caído no se dibujan, y las cifras de los subtítulos son medidas. En el instante del choque cada pedazo parte de su propio punto más bajo de hoy, así que cada nube empieza como una línea corta y no como un punto: el rozamiento ha bajado muchas órbitas desde 2009.",
   "drawnNote": "Ilustrativo: Iridium 33 lleva la forma de la familia Iridium (el cuerpo de los primeros satélites era distinto), Kosmos 2251 es una marca con anillo y cada pedazo un punto del mismo tamaño; la colisión en sí no se dibuja.",
   "drawnNoteLamp": "Ilustrativo: la colisión ocurrió en la sombra de la Tierra, así que Iridium 33 está iluminado por una lámpara para que se vea; lleva la forma de la familia Iridium (el cuerpo de los primeros satélites era distinto), Kosmos 2251 es una marca con anillo y cada pedazo un punto del mismo tamaño; la colisión en sí no se dibuja.",
@@ -6012,7 +6018,7 @@ COPY.momentStories['iridium-cosmos-2009'] = {
   "srcCelestrak": "CelesTrak, Iridium 33/Cosmos 2251 Collision: el segundo, hacia dónde volaba cada uno, las masas, la distancia prevista, las cifras de 2012",
   "srcJsr": "Jonathan's Space Report 606: la península de Taimyr, y Kosmos 2251 fuera de servicio desde 1995 y sin motor",
   "srcSatcat": "Catálogo de satélites de CelesTrak (SATCAT), leído el 2026-11-23: las cifras de hoy y la órbita de cada pedazo",
-  "srcWiki": "Wikipedia, colisión de satélites de 2009: la velocidad de acercamiento de unos 11,7 km/s"
+  "srcWiki": "Wikipedia, colisión de satélites de 2009: la velocidad de acercamiento de unos 11.7 km/s"
 };
 // research train (ops): the Iridium-Cosmos Moment: end
 // b200-c2-deep: begin -- the 3D stars over deep time, the variable stars worth going out for, the black holes against the EHT's pictures and the cards in the trips' voice (copy/en.deep.js, forge #141, #142, #149, #151), machine-drafted
@@ -6681,15 +6687,15 @@ Object.assign(COPY, {
       "dso-sn-1987a": [
         [
           "Anillo ecuatorial",
-          "Medido. Unos 0,8 segundos de arco de radio, que a 51,4 miles de pársecs son unos dos tercios de año luz, inclinado 43° respecto a la vista de frente, con su borde norte más cerca de nosotros (Panagia, 2003; Sugerman y otros, 2005)."
+          "Medido. Unos 0.8 segundos de arco de radio, que a 51.4 miles de pársecs son unos dos tercios de año luz, inclinado 43° respecto a la vista de frente, con su borde norte más cerca de nosotros (Panagia, 2003; Sugerman y otros, 2005)."
         ],
         [
           "Anillos exteriores",
-          "Medido. Dos anillos mayores, de unos 1,4 y 1,6 años luz de radio, uno a cada lado del plano de la estrella, inclinados unos 45° y 38° (Sugerman y otros, 2005; Tziamtzis y otros, 2011). El del sur no es exactamente una elipse."
+          "Medido. Dos anillos mayores, de unos 1.4 y 1.6 años luz de radio, uno a cada lado del plano de la estrella, inclinados unos 45° y 38° (Sugerman y otros, 2005; Tziamtzis y otros, 2011). El del sur no es exactamente una elipse."
         ],
         [
           "A qué distancia",
-          "El retraso del brillo del anillo interior tras la explosión da su tamaño real; su tamaño en el cielo da entonces la distancia a la supernova: 51,4 ± 1,2 miles de pársecs (Panagia, 2003)."
+          "El retraso del brillo del anillo interior tras la explosión da su tamaño real; su tamaño en el cielo da entonces la distancia a la supernova: 51.4 ± 1.2 miles de pársecs (Panagia, 2003)."
         ],
         [
           "No se dibuja",
@@ -6739,7 +6745,7 @@ Object.assign(COPY, {
         ],
         [
           "Crece",
-          "En el reloj, cada parte a su propio ritmo medido: 0,3 % al año los restos libres, 0,2 % el gas de rayos X frenado, unos 4 900 km/s la onda expansiva. Antes de 1671 no se dibuja."
+          "En el reloj, cada parte a su propio ritmo medido: 0.3 % al año los restos libres, 0.2 % el gas de rayos X frenado, unos 4 900 km/s la onda expansiva. Antes de 1671 no se dibuja."
         ],
         [
           "Brillo",
@@ -6769,15 +6775,15 @@ Object.assign(COPY, {
       "dso-vela-pulsar-wind-nebula": [
         [
           "Los dos anillos",
-          "Medidos. Ajustados a la imagen de rayos X de Chandra: cada anillo de 21,25 segundos de arco de radio, el eje de giro inclinado 63,6° respecto a nuestra línea de visión y en el ángulo de posición 130,6° del cielo, con los anillos a 11,61 segundos de arco entre sí tal como los vemos (Ng y Romani, 2004, 2008)."
+          "Medidos. Ajustados a la imagen de rayos X de Chandra: cada anillo de 21.25 segundos de arco de radio, el eje de giro inclinado 63.6° respecto a nuestra línea de visión y en el ángulo de posición 130.6° del cielo, con los anillos a 11.61 segundos de arco entre sí tal como los vemos (Ng y Romani, 2004, 2008)."
         ],
         [
           "Por qué un lado brilla más",
-          "Medido. El flujo a lo largo de cada anillo va a 0,44 de la velocidad de la luz, lo que ilumina el lado que viene hacia la cámara; el patrón cambia al girar la vista."
+          "Medido. El flujo a lo largo de cada anillo va a 0.44 de la velocidad de la luz, lo que ilumina el lado que viene hacia la cámara; el patrón cambia al girar la vista."
         ],
         [
           "Los chorros",
-          "Su velocidad está medida (0,45 de la de la luz). Su longitud y su brillo son un modelo: el chorro real se curva y cambia de un año a otro."
+          "Su velocidad está medida (0.45 de la de la luz). Su longitud y su brillo son un modelo: el chorro real se curva y cambia de un año a otro."
         ],
         [
           "Qué extremo está cerca",
@@ -6810,7 +6816,7 @@ Object.assign(COPY, {
         ],
         [
           "Velocidades",
-          "Medidas. Todo se mueve en línea recta hacia fuera: la cáscara exterior a 25–33,5 km/s, el anillo de la cintura a 24, los grumos a 44, los chorros a 72. La edad del modelo es de 2 136 años, a 4 272 años luz (Gaia)."
+          "Medidas. Todo se mueve en línea recta hacia fuera: la cáscara exterior a 25–33.5 km/s, el anillo de la cintura a 24, los grumos a 44, los chorros a 72. La edad del modelo es de 2 136 años, a 4 272 años luz (Gaia)."
         ],
         [
           "Tamaños y eje",
@@ -6847,11 +6853,11 @@ Object.assign(COPY, {
         ],
         [
           "La distancia",
-          "Medido. 6,1 ± 0,6 kiloparsecs, unos 19 900 años luz, a partir del anillo de luz polarizada que forma el eco (Sparks y otros, 2008). La duda principal es sistemática."
+          "Medido. 6.1 ± 0.6 kiloparsecs, unos 19 900 años luz, a partir del anillo de luz polarizada que forma el eco (Sparks y otros, 2008). La duda principal es sistemática."
         ],
         [
           "El polvo",
-          "Modelado. Los artículos dicen que el polvo es grumoso y no dan la profundidad de ninguna parte. Se dibuja como siete capas de grumos alrededor de un centro vacío de 0,15 parsecs (medido), hasta 2 parsecs, el polvo más lejano visto (Bond y otros, 2003). Dónde se ilumina un anillo y con qué brillo es modelado; que un anillo de ese tamaño se ilumine en esa fecha es física."
+          "Modelado. Los artículos dicen que el polvo es grumoso y no dan la profundidad de ninguna parte. Se dibuja como siete capas de grumos alrededor de un centro vacío de 0.15 parsecs (medido), hasta 2 parsecs, el polvo más lejano visto (Bond y otros, 2003). Dónde se ilumina un anillo y con qué brillo es modelado; que un anillo de ese tamaño se ilumine en esa fecha es física."
         ],
         [
           "Color y brillo",
@@ -7113,7 +7119,7 @@ COPY.releaseDay = {
   "dates": {
     "gaia-dr4": {
       "what": "Gaia DR4 es el cuarto catálogo de Gaia de la ESA: 66 meses de mediciones, de julio de 2014 a enero de 2020, de unos 2800 millones de estrellas y otras fuentes. La mayor parte de sus 400 terabytes son las mediciones sueltas que hay detrás de los promedios.",
-      "stars": "Ese día no cambia nada en este mapa. Sus 2,5 millones de estrellas en 3D vienen de los catálogos HYG y AT-HYG, cuyas distancias salen sobre todo de Gaia DR3, la publicación anterior a esta.",
+      "stars": "Ese día no cambia nada en este mapa. Sus 2.5 millones de estrellas en 3D vienen de los catálogos HYG y AT-HYG, cuyas distancias salen sobre todo de Gaia DR3, la publicación anterior a esta.",
       "after": "Después de ese día leeremos los nuevos datos y sus condiciones de uso, y decidiremos qué actualizar, empezando por las distancias y los movimientos de las estrellas. Hasta que eso esté hecho y lo contemos aquí, las estrellas se quedan como están.",
       "where": "Gaia se apagó en marzo de 2025 y la alejaron de L2 hacia una órbita propia alrededor del Sol. Esta ficha muestra dónde está ahora.",
       "publisher": "ESA"
@@ -7592,7 +7598,7 @@ COPY.eclipseCheck = {
   "openMap": "Verlo en el globo",
   "openTitle": "Abrir el mapa en el máximo, sobre la Tierra",
   "safety": "Mira solo con gafas de eclipse fabricadas según la norma ISO 12312-2. Quítatelas solo mientras el Sol esté cubierto del todo.",
-  "method": "Calculado aquí con los elementos besselianos de la NASA (ΔT 71,7 s), con una precisión de un segundo aproximadamente.",
+  "method": "Calculado aquí con los elementos besselianos de la NASA (ΔT 71.7 s), con una precisión de un segundo aproximadamente.",
   "sourceName": "Predicciones de eclipses del GSFC de la NASA, por Fred Espenak",
   "licence": "Contenido de la NASA, sin derechos de autor en Estados Unidos",
   "placesNote": "Lugares de Natural Earth (dominio público) y las ciudades del propio mapa. Lo que escribes se queda en esta página."
@@ -7601,7 +7607,7 @@ COPY.eclipseCheck = {
 
 // research train (catalogues): asteroids: begin
 COPY.neo = {
-  "lead": "{rows} de los {neo} asteroides cercanos a la Tierra conocidos: todos los peligrosos, todos los de un kilómetro o más y todos los que pasarán a menos de 0,05 UA en los próximos diez años.",
+  "lead": "{rows} de los {neo} asteroides cercanos a la Tierra conocidos: todos los peligrosos, todos los de un kilómetro o más y todos los que pasarán a menos de 0.05 UA en los próximos diez años.",
   "tableLabel": "Asteroides cercanos a la Tierra",
   "whichLabel": "Cuáles",
   "which": {
@@ -7649,14 +7655,14 @@ COPY.neo = {
     "size": "Los tamaños son mediciones del JPL cuando existen; si no, un intervalo calculado a partir del brillo, para una roca tan clara como un asteroide rocoso o tan oscura como uno rico en carbono.",
     "dv": "El delta-v estima lo difícil que es llegar a una roca: el cambio de velocidad desde una órbita baja de la Tierra hasta encontrarse con ella (Shoemaker y Helin, 1978, como lo calcula la tabla de Lance Benner). Una misión real espera su ventana de lanzamiento.",
     "place": "Al elegir una fila, el mapa vuela hasta la roca y dibuja su órbita. Su posición se calcula a partir de la órbita del JPL con el movimiento de dos cuerpos, así que es inferida y se aleja de la del JPL con los meses desde la fecha de la órbita.",
-    "hazard": "«Peligroso» designa una órbita que se acerca a menos de 0,05 UA de la de la Tierra y una roca de más de unos 140 metros. No es un pronóstico."
+    "hazard": "«Peligroso» designa una órbita que se acerca a menos de 0.05 UA de la de la Tierra y una roca de más de unos 140 metros. No es un pronóstico."
   },
   "recordWhy": "Está en el catálogo de asteroides cercanos a la Tierra porque {reasons}. La órbita es el ajuste del JPL a observaciones reales; su posición en esa órbita se calcula aquí con el movimiento de dos cuerpos, así que es inferida.",
   "reasonJoin": ", y ",
   "reasons": {
     "pha": "el JPL lo clasifica como potencialmente peligroso",
     "km": "mide alrededor de un kilómetro o más",
-    "close": "pasa a menos de 0,05 UA de la Tierra en los próximos diez años"
+    "close": "pasa a menos de 0.05 UA de la Tierra en los próximos diez años"
   },
   "recordSource": "Base de datos de cuerpos menores del NASA/JPL y acercamientos del CNEOS, leídos el {date}",
   "cloud": {

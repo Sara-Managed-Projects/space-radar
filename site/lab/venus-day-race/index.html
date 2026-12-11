@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Venus Day Race | Space Radar Lab</title>
-<meta name="description" content="Venus spins once in 243 Earth days and circles the Sun in 225, so its day is longer than its year.">
+<meta name="description" content="Venus spins once in 243 Earth days and circles the Sun in 225, so one spin takes longer than one lap of the Sun.">
 <meta name="sr-lab-category" content="Planets and moons">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0e14">
@@ -28,7 +28,7 @@
 <main id="main" class="sim">
 <p class="micro" id="cat"></p>
 <h1 id="h">Venus Day Race</h1>
-<p class="lead" id="lesson">Venus spins once in 243 Earth days and circles the Sun in 225, so its day is longer than its year.</p>
+<p class="lead" id="lesson">Venus spins once in 243 Earth days and circles the Sun in 225, so one spin takes longer than one lap of the Sun.</p>
 <div class="stage"><canvas id="c" role="img" aria-label="Venus Day Race"></canvas></div>
 <p class="line" id="line"></p>
 <noscript><p class="ns">This simulator needs JavaScript. It is one small file, with no libraries and no network requests: read it with View source.</p></noscript>
@@ -57,6 +57,7 @@
 Sources, read on 2026-10-10 from the NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/):
  "Rotation Period (hours)": Mercury 1407.6, Venus -5832.5, Earth 23.9, Mars 24.6, Jupiter 9.9, Saturn 10.7, Uranus -17.2, Neptune 16.1 (a minus sign = spins backwards).
  "Orbital Period (days)": Venus 224.7.
+ Venus sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html), re-read 2026-12-11: "Sidereal rotation period (hrs)" -5832.6 (243.0 d, one spin), "Length of day (hrs)" 2802.0 (116.75 d, sunrise to sunrise), "Sidereal orbit period (days)" 224.701. One spin is longer than the year; the solar day is shorter.
 -->
 <script>
 // ============================================ 0. HELPERS (shared; do not edit) ====================================
@@ -70,9 +71,9 @@ const VY=224.7,VS=5832.5/24,SP=[[0,.3],[1.3,-.4],[2.6,.1],[3.9,-.2],[5.1,.5],[6.
 const days=t=>t<6.5?Math.max(0,t-1):5.5+(250-5.5)*ease(seg(t,6.5,11.2));
 function ball(c,x,y,r,col,rot){const g=c.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'#10131c');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,6.3);c.fill();
   SP.forEach(s=>{const a=s[0]+rot,v=Math.cos(a);if(v>0){c.fillStyle='rgba(5,7,13,'+.55*v+')';c.beginPath();c.ellipse(x+r*Math.cos(s[1])*Math.sin(a),y-r*Math.sin(s[1]),r*.16*v,r*.16,0,0,6.3);c.fill()}})}
-const SIM={dur:12.6,reveal:10.1,hook:'VENUS: A DAY IS|LONGER THAN ITS YEAR',
- honest:'NASA fact-sheet spin and orbit times; a time-lapse (first 1 s = 1 Earth day). Sizes and tilts not shown.',
- line(){return`Venus spins once in ${VS.toFixed(1)} Earth days, backwards. It circles the Sun in ${VY} days, so its day is longer than its year.`},
+const SIM={dur:12.6,reveal:10.1,hook:'VENUS: ONE SPIN TAKES|LONGER THAN A YEAR',
+ honest:'NASA fact-sheet spin and orbit times; a time-lapse (first 1 s = 1 Earth day). Sunrise to sunrise on Venus is 117 days.',
+ line(){return`Venus spins once in ${VS.toFixed(1)} Earth days, backwards. It circles the Sun in ${VY} days, so one spin takes longer than one lap of the Sun (sunrise to sunrise is about 117 days).`},
  draw(c,t){
   const d=days(t),g=1-ease(seg(t,6.1,6.8)),o=ease(seg(t,6.5,7.2));
   if(g>0){c.globalAlpha=g;PL.forEach((p,i)=>{const x=140+(i%2)*500,y=560+Math.floor(i/2)*195,turns=d*24/p[1];ball(c,x,y,80,p[2],turns*6.2832);
@@ -80,8 +81,8 @@ const SIM={dur:12.6,reveal:10.1,hook:'VENUS: A DAY IS|LONGER THAN ITS YEAR',
    text('DAY '+Math.floor(d+1e-9),540,1400,44,INK,700);c.globalAlpha=1}
   if(o>0){c.globalAlpha=o;ball(c,540,780,210,'#f0c987',d*24/-5832.5*6.2832);
    const bar=(y,l,v,col)=>{c.fillStyle='rgba(255,255,255,.14)';c.fillRect(60,y,960,50);c.fillStyle=col;c.fillRect(60,y,960*Math.min(1,v),50);text(l,60,y-14,36,INK,700,'left');text(Math.round(Math.min(1,v)*100)+'%',1020,y-14,36,INK,800,'right')};
-   bar(1120,'ONE YEAR: '+VY+' days',d/VY,EMBER);bar(1250,'ONE DAY: '+VS.toFixed(1)+' days',d/VS,'#8fd8e0');
-   text(d<VY?'DAY '+Math.round(d):d<VS?'YEAR OVER. DAY ISN\'T.':'DAY OVER',540,1385,d<VY?44:52,d<VY?INK:EMBER,800);c.globalAlpha=1}}};
+   bar(1120,'ONE YEAR: '+VY+' days',d/VY,EMBER);bar(1250,'ONE SPIN: '+VS.toFixed(1)+' days',d/VS,'#8fd8e0');
+   text(d<VY?'DAY '+Math.round(d):d<VS?'YEAR OVER. SPIN ISN\'T.':'SPIN OVER',540,1385,d<VY?44:52,d<VY?INK:EMBER,800);c.globalAlpha=1}}};
 // ============================================ 2. THE PAGE (shared; rarely needs a change) =========================
 // The stage is 1080 units wide; the page shows the band y 270..1470 of it. Draw only inside it, and put no text under 34 units.
 // `draw(c, t, P)` gets the 2D context, the time t in seconds (it loops over SIM.dur) and the slider value P. `line(P, t)` is the caption under the picture.

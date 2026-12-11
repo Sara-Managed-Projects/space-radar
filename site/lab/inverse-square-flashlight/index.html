@@ -56,8 +56,8 @@
 <!-- Sources
 Sources, read on 2026-10-10:
  NASA Sun Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html): "Luminosity (10^24 J/s)": 382.8 -> L = 3.828e26 W; "Mean (10^6 km)" distance from Earth: 149.6.
- NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/): "Distance from Sun (10^6 km)": Neptune 4515.0 (also quoted in light-speed-road-trip.js).
-Maths: I = L / (4 pi d^2). Earth: 3.828e26 / (4 pi (1.496e11)^2) = 1361 W/m2 (checked with node: 1361.13). Neptune: 1.494 W/m2. Distance ratio 4515/149.6 = 30.18, squared = 910.9.
+ NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/): "Distance from Sun (10^6 km)": Neptune 4515.0; JPL "Approximate Positions of the Planets" Table 1 (https://ssd.jpl.nasa.gov/planets/approx_pos.html, read 2026-12-11) gives a = 30.06992276 au = 4498.4 million km, used here, as in light-speed-road-trip.
+Maths: I = L / (4 pi d^2). Earth: 3.828e26 / (4 pi (1.496e11)^2) = 1361 W/m2 (checked with node: 1361.13). Neptune: 1.505 W/m2 (NASA lists 1.508). Distance ratio 4498.4/149.6 = 30.07, squared = 904.2.
 -->
 <script>
 // ============================================ 0. HELPERS (shared; do not edit) ====================================
@@ -66,7 +66,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-system,"Segoe UI",sans-serif',Y0=430,Y1=1440,MINPX=34;
 // ============================================ 1. THE SIMULATOR (yours) ============================================
-const L=382.8e24,D0=149.6e9,KN=4515/149.6,flux=k=>L/(4*Math.PI*Math.pow(k*D0,2));
+const L=382.8e24,D0=149.6e9,KN=4498.4/149.6,flux=k=>L/(4*Math.PI*Math.pow(k*D0,2));
 const kk=t=>{const s=seg(t,1.4,2.6),u=seg(t,3.6,4.8),w=seg(t,SIM.reveal-.2,11.6);return 1+ease(s)+ease(u)+(KN-3)*ease(w)};   // 1 -> 2 -> 3, then Earth -> Neptune
 const fx=v=>v>=100?Math.round(v).toString():v>=10?v.toFixed(1):v.toFixed(2);
 const SIM={dur:12.6,reveal:9.6,hook:'TWICE AS FAR.|FOUR TIMES DIMMER.',

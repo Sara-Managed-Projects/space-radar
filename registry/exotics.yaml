@@ -226,7 +226,7 @@ exotics:
     dec: +07° 24′ 25.4304″
     hip: 27989
     dist_ly: [408, 548]
-    mass_msun: 14
+    mass_msun: [16.5, 19]
     vmag: 0.50                # 0.0 to 1.6 as it breathes
     vmag_range: [0.0, 1.6]
     distance_note: "two model-based estimates, 408 and 548 light-years (Neuhauser et al. 2022 as low as 125 parsecs; Joyce et al. 2020, 168 +27/-15 parsecs, 548 +90/-49 light-years); the Hipparcos parallax gives 500 +/- 65 and radio parallaxes 643 +/- 146 and 724 (+111/-156), because the star's boiling surface moves its centre; Gaia has no usable parallax"
@@ -338,7 +338,7 @@ exotics:
     dist_ly: 6740000000
     distance_note: "how far it is now (comoving distance), from its redshift of 0.5362 in the Planck 2018 cosmology. Its light-travel time is 5.5 billion years: we see it as it was, not as it is"
     vmag: 17.8
-    why: "A quasar that flickers in visible light, radio waves and X-rays. In 1973 its jet seemed to move faster than light, an illusion from the angle we see it at."
+    why: "A quasar that flickers in visible light, radio waves and X-rays. In 1971 its jet seemed to move faster than light, an illusion from the angle we see it at."
     aliases: [3C279, 4C -05.55, NRAO 413, PKS 1253-05]
     source: "https://en.wikipedia.org/wiki/3C_279 (infobox: position, redshift 0.5362 and magnitude 17.8 from NED; read 2026-10-20)"
 
