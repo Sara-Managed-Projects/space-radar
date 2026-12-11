@@ -87,10 +87,15 @@ export function magToSize(mag) {
   const t = Math.min(1, Math.max(0, (MAG_MAX - mag) / (MAG_MAX - MAG_MIN)));
   return 1.0 + 5.0 * Math.pow(t, 1.6);
 }
-/** The fainter stars' alpha (scene/starfield.js buildFaint): 0.35 at 6.0, falling to a third of it by 7.5. Pure. */
+/** The fainter stars' alpha (scene/starfield.js buildFaint): 0.6 at 6.0, falling to half of it by 7.5 (a one-pixel point at 0.35 read as nothing). Pure. */
 export function faintAlpha(mag) {
   const k = Math.min(1, Math.max(0, (mag - 6.0) / 1.5));
-  return 0.35 * (1 - 0.67 * k);
+  return 0.6 * (1 - 0.5 * k);
+}
+/** The fainter stars' sprite size, CSS px: 1.5 at 6.0 to 1.2 at 7.5, a little over the brightest's floor of 1 so the Gaussian core shows. Pure. */
+export function faintSize(mag) {
+  const k = Math.min(1, Math.max(0, (mag - 6.0) / 1.5));
+  return 1.5 - 0.3 * k;
 }
 /** Exported for the same test. Pure. */
 export function magToAlpha(mag) {
@@ -530,7 +535,7 @@ export function createStarfield(scene, opts = {}) {
       const rgb = starTint(bv);
       c.setRGB(rgb[0], rgb[1], rgb[2], THREE.SRGBColorSpace);
       col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-      size[i] = magToSize(mag);
+      size[i] = faintSize(mag);
       alpha[i] = faintAlpha(mag);
     });
     const geo = new THREE.BufferGeometry();

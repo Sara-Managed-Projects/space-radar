@@ -19,7 +19,7 @@ check([...a.out, ...b.out].every((r) => r.ra >= 0 && r.ra < 360 && Math.abs(r.de
 // none of them in data/stars.bin (which ends at 6.0)
 { const f = new Float32Array(readFileSync(join(ROOT, 'site/data/stars.bin')).buffer.slice(0)); let mx = -9; for (let i = 2; i < f.length; i += 4) mx = Math.max(mx, f[i]); check(Math.abs(mx - 6.0) < 1e-6, `data/stars.bin ends at 6.0 (${mx}), where these begin`); }
 const sf = await import(join(ROOT, 'site/js/scene/starfield.js'));
-check(Math.abs(sf.faintAlpha(6.0) - 0.35) < 1e-9 && sf.faintAlpha(7.5) < 0.12 && sf.faintAlpha(7.0) < sf.faintAlpha(6.5), 'the alpha falls from 0.35 at 6.0 to a third by 7.5');
+check(Math.abs(sf.faintAlpha(6.0) - 0.6) < 1e-9 && Math.abs(sf.faintAlpha(7.5) - 0.3) < 1e-9 && sf.faintAlpha(7.0) < sf.faintAlpha(6.5) && sf.faintSize(7.5) < sf.faintSize(6.0), 'the alpha and the size fall with magnitude');
 const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
 check(/starfield\.loadFaint\(\[new URL\('\.\.\/data\/faintsky-a\.bin'/.test(main) && /tier : 0\) >= 1 \? \[new URL\('\.\.\/data\/faintsky-b\.bin'/.test(main), 'main.js fetches -a, and -b from tier 1');
 const at = main.indexOf('starfield.loadFaint');
