@@ -665,6 +665,9 @@ export function createLabels(ctx, host) {
     // across Betelgeuse's face). Its own name and its planets' are skipped by id in project().
     const disc = ctx.starDisc && typeof ctx.starDisc.sphere === 'function' ? ctx.starDisc.sphere() : null;
     if (disc) out.push(disc);
+    // the partner of a close pair (Algol B, beta Lyrae's disc) is a drawn disc too: its name is placed clear of it
+    const partner = ctx.starDisc && typeof ctx.starDisc.partnerSphere === 'function' ? ctx.starDisc.partnerSphere() : null;
+    if (partner) out.push(partner);
     return out;
   }
 

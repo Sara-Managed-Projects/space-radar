@@ -48,11 +48,13 @@ await guard('betalyr', async () => {
   const sunDir = () => { const d = [-D.pos.x, -D.pos.z, D.pos.y]; const k = Math.hypot(...d); return d.map((v) => v / k); };
   const view = (d) => ({ azimuth: Math.atan2(d[0], d[2]), polar: Math.acos(Math.max(-1, Math.min(1, d[1]))) });
   rig.state.minDistance = Math.min(rig.state.minDistance, rD * 2);
+  // a portrait screen is narrow: back off so the pair (about 100 Suns across) fits its width
+  const far = rD * 16 * (innerWidth < innerHeight ? 2.1 : 1);
   sr.clock.goTo(minAtE(E) + 0.25 * q.p0 * DAY);
-  rig.flyTo({ ...view(sunDir()), distance: rD * 16, ms: 0 });
+  rig.flyTo({ ...view(sunDir()), distance: far, ms: 0 });
   await snap('betalyr-out', 'beta Lyrae from the Sun\'s side a quarter cycle after a primary minimum: the donor beside the gainer\'s disc, nearly edge-on', 5000);
   sr.clock.goTo(minAtE(E));
-  rig.flyTo({ ...view(sunDir()), distance: rD * 16, ms: 0 });
+  rig.flyTo({ ...view(sunDir()), distance: far, ms: 0 });
   await snap('betalyr-min', 'at a primary minimum (the light curve\'s ephemeris): the disc in front of the donor', 5000);
   // from above the orbit's plane, 40 degrees off it: the disc's face and its hidden star's place
   const st = sr.starDisc.state();
@@ -62,7 +64,7 @@ await guard('betalyr', async () => {
     const sg = Math.sign(ns[0] * s[0] + ns[1] * s[1] + ns[2] * s[2]) || 1;
     const d = s.map((v, i) => 0.77 * v + 0.64 * sg * ns[i]); const k = Math.hypot(...d);
     sr.clock.goTo(minAtE(E) + 0.25 * q.p0 * DAY);
-    rig.flyTo({ ...view(d.map((v) => v / k)), distance: rD * 16, ms: 0 });
+    rig.flyTo({ ...view(d.map((v) => v / k)), distance: far, ms: 0 });
     await snap('betalyr-above', 'a quarter cycle on, from 40 degrees above the orbit\'s plane: the disc\'s face, the donor beside it', 5000);
   } else out.problems.push('betalyr: no close pair with a disc');
 });
