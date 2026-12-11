@@ -59,7 +59,7 @@ Sources, read on 2026-10-10:
  Wikipedia, "Mercury (planet)" (https://en.wikipedia.org/wiki/Mercury_(planet)): "Mercury's sidereal year (88.0 Earth days) and sidereal day (58.65 Earth days) are in a 3:2 ratio"; "the Sun is nearly stationary in Mercury's sky" at perihelion; "to a hypothetical observer on Mercury, the Sun appears to move in a retrograde direction" for about four Earth days before and after perihelion.
  NASA Sun Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html): "Volumetric mean radius (km)" 695,700.
 Maths (node): Kepler's equation for the true anomaly nu(d), d = days from perihelion (mean motion n = 360/87.969 deg/d); spin Om = 360 / (1407.6/24) = 6.1385 deg/d. The Sun's hour angle H(d) = Om d - nu(d); near the horizon the altitude of the Sun's centre is H. Rate Om - dnu/dt < 0 for |d| < 4.05 days: retrograde, a total swing of 1.11 degrees (the page says about four days: matches).
-Second sunrise at d = 7.0 days (bisection). Result: H = -1.70 deg (d = -10), +0.56 (d = -4), 0 (d = 0), -0.56 (d = +4), +1.70 (d = +10): the centre rises (d = -6.7), sets (d = 0), rises again (d = +6.7). Sun angular radius = atan(695700 / r), r = a (1 - e cos E): 0.86 deg at perihelion.
+Second sunrise at d = 7.16 days (bisection). Result: H = -1.70 deg (d = -10), +0.56 (d = -4), 0 (d = 0), -0.56 (d = +4), +1.70 (d = +10): the centre rises (d = -7.16), dips below the horizon (d = 0), rises again (d = +7.16). Sun angular radius = atan(695700 / r), r = a (1 - e cos E): 0.866 deg at perihelion, so the upper limb never drops below +0.29 deg after the first rise (lowest at d = +4.1): the disc is never fully below the horizon here, only its centre (re-run 2026-12-11; https://en.wikipedia.org/wiki/Mercury_(planet)).
 -->
 <script>
 // ============================================ 0. HELPERS (shared; do not edit) ====================================
@@ -73,9 +73,9 @@ const nu=d=>{const M=2*Math.PI*d/PO;let E=M;for(let i=0;i<12;i++)E-=(E-E0*Math.s
 const alt=d=>OM*d-nu(d),rad=d=>{const M=2*Math.PI*d/PO;let E=M;for(let i=0;i<12;i++)E-=(E-E0*Math.sin(E)-M)/(1-E0*Math.cos(E));return Math.atan(RS/(AK*(1-E0*Math.cos(E))))/D2R};
 let lo=5,hi=9;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(alt(m)<0)lo=m;else hi=m}const DC=lo;      // the day of the second sunrise (the centre crosses the horizon upward)
 const dd=t=>t<10?-12+(DC+.15+12)*seg(t,.5,10):DC+.15+(12-DC-.15)*seg(t,10,12.5),rises=d=>{let n=0,a0=alt(-12);for(let x=-12;x<=d;x+=.05){const a=alt(x);if(a0<0&&a>=0)n++;a0=a}return n};
-const SIM={dur:12.6,reveal:10,hook:'THE SUN RISES,|SETS, AND RISES AGAIN',
+const SIM={dur:12.6,reveal:10,hook:'THE SUN RISES,|SINKS, AND RISES AGAIN',
  honest:'Real spin and orbit numbers (NASA). Zoomed: the Sun\'s whole backward swing is just 1.1 degrees.',
- line(){return`Mercury turns 3 times for every 2 orbits and its orbit is stretched (e = 0.2056). Around perihelion its orbital speed beats its spin for about 4 days each side, so the Sun slides backward by 1.1 degrees: it can rise, set and rise again.`},
+ line(){return`Mercury turns 3 times for every 2 orbits and its orbit is stretched (e = 0.2056). Around perihelion its orbital speed beats its spin for about 4 days each side, so the Sun slides backward by 1.1 degrees: its centre can rise, dip back below the horizon and rise again (the disc never quite disappears).`},
  draw(c,t){
   const d=dd(t),a=alt(d),r=PXD*rad(d),sy=HY-PXD*a,n=rises(d);
   const g=c.createLinearGradient(0,430,0,HY);g.addColorStop(0,'#05070d');g.addColorStop(1,'#2a1c33');c.fillStyle=g;c.fillRect(0,430,1080,HY-430);stars(c,30);
@@ -84,8 +84,8 @@ const SIM={dur:12.6,reveal:10,hook:'THE SUN RISES,|SETS, AND RISES AGAIN',
   const X=x=>60+960*(x+12)/24,Y=v=>Math.max(1110,Math.min(1390,1250-110*v));
   c.fillStyle='rgba(255,159,67,.2)';c.fillRect(X(-4.05),1110,X(4.05)-X(-4.05),280);c.strokeStyle='rgba(255,255,255,.25)';c.lineWidth=2;c.beginPath();c.moveTo(60,1250);c.lineTo(1020,1250);c.stroke();
   c.strokeStyle=EMBER;c.lineWidth=6;c.beginPath();for(let x=-12;x<=d;x+=.1){const px=X(x),py=Y(alt(x));x>-12?c.lineTo(px,py):c.moveTo(px,py)}c.stroke();disc(c,X(d),Y(a),10,'#fff');
-  text('SUNRISES SO FAR',60,470,34,DIM,600,'left');text(String(n),60,545,72,EMBER,800,'left');text('DAYS FROM PERIHELION',1020,470,34,DIM,600,'right');text((d>0?'+':'')+d.toFixed(1),1020,545,60,INK,800,'right');
-  text('SUN ALTITUDE OVER TIME',60,1100-8,34,DIM,600,'left');text(Math.abs(d)<4.05?'THE SUN IS GOING BACKWARD':a<0?'SUN BELOW THE HORIZON':'SUN ABOVE THE HORIZON',540,1425,40,Math.abs(d)<4.05?EMBER:INK,800)}};
+  text('SUN-CENTRE RISES SO FAR',60,470,34,DIM,600,'left');text(String(n),60,545,72,EMBER,800,'left');text('DAYS FROM PERIHELION',1020,470,34,DIM,600,'right');text((d>0?'+':'')+d.toFixed(1),1020,545,60,INK,800,'right');
+  text('SUN ALTITUDE OVER TIME',60,1100-8,34,DIM,600,'left');text(Math.abs(d)<4.05?'THE SUN IS GOING BACKWARD':a<-rad(d)?'SUN BELOW THE HORIZON':a<0?'SUN HALF DOWN':'SUN ABOVE THE HORIZON',540,1425,40,Math.abs(d)<4.05?EMBER:INK,800)}};
 // ============================================ 2. THE PAGE (shared; rarely needs a change) =========================
 // The stage is 1080 units wide; the page shows the band y 270..1470 of it. Draw only inside it, and put no text under 34 units.
 // `draw(c, t, P)` gets the 2D context, the time t in seconds (it loops over SIM.dur) and the slider value P. `line(P, t)` is the caption under the picture.

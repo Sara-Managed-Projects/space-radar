@@ -57,7 +57,7 @@
 Source: https://en.wikipedia.org/wiki/Orders_of_magnitude_(length), read 2026-10-10 (astronomical tables): "12.756 Mm | Equatorial diameter of Earth"; "1.39 Gm | Diameter of the Sun"; "150 Gm | 1 astronomical unit (au); mean distance between Earth and Sun";
  "10 Tm | Diameter of the Solar System as a whole"; "39.9 Pm | Distance to nearest star (Proxima Centauri)"; "1.9 Zm | Diameter of galactic disk of Milky Way Galaxy"; "24 Zm | Distance to Andromeda Galaxy";
  "870 Ym | Approximate diameter (comoving distance) of the visible universe".
-Sizes used as circle DIAMETERS in metres: Earth 1.2756e7, Sun 1.39e9, Earth's orbit 2 x 1.5e11 = 3e11 (derived), Solar System 1e13, nearest star 2 x 3.99e16 (circle that reaches Proxima), Milky Way disk 1.9e21,
+Sizes used as circle DIAMETERS in metres: Earth 1.2756e7, Sun 1.39e9, Earth's orbit 2 x 1.5e11 = 3e11 (derived), Solar System 1e13, nearest star 2 x 4.017e16 (circle that reaches Proxima: 4.2465 ly x 9.4607e15 m, https://en.wikipedia.org/wiki/Proxima_Centauri; the Orders of magnitude row says 39.9 Pm), Milky Way disk 8.3e20 (87,400 ly, https://en.wikipedia.org/wiki/Milky_Way, re-read 2026-12-11; the Orders of magnitude row lists 1.9 Zm, about twice the Milky Way article's own figure),
  Andromeda 2 x 2.4e22 (circle that reaches it), visible universe 8.7e26. Maths: 8.7e26 / 1.2756e7 = 6.8e19 Earths across; log10 span 7.106 -> 26.94 = 19.8 decades in 9.1 s = 2.2 decades per second.
 -->
 <script>
@@ -67,7 +67,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-system,"Segoe UI",sans-serif',Y0=430,Y1=1440,MINPX=34;
 // ============================================ 1. THE SIMULATOR (yours) ============================================
-const OB=[['EARTH',1.2756e7,'#4a90e2'],['SUN',1.39e9,'#ffd27a'],["EARTH'S ORBIT",3e11,'#8fd8e0'],['SOLAR SYSTEM',1e13,'#e8d09a'],['NEAREST STAR',7.98e16,'#ffb347'],['MILKY WAY',1.9e21,'#a8b8ff'],['ANDROMEDA',4.8e22,'#d9a0ff'],['VISIBLE UNIVERSE',8.7e26,'#ffffff']];
+const OB=[['EARTH',1.2756e7,'#4a90e2'],['SUN',1.39e9,'#ffd27a'],["EARTH'S ORBIT",3e11,'#8fd8e0'],['SOLAR SYSTEM',1e13,'#e8d09a'],['NEAREST STAR',8.03e16,'#ffb347'],['MILKY WAY',8.3e20,'#a8b8ff'],['ANDROMEDA',4.8e22,'#d9a0ff'],['VISIBLE UNIVERSE',8.7e26,'#ffffff']];
 const P0=Math.log10(1.2756e7),P1=Math.log10(8.7e26),RV=9.5,CY=935,pOf=t=>lerp(P0,P1,seg(t,.4,RV));
 const SIM={dur:11.6,reveal:RV,hook:'EARTH TO THE UNIVERSE|IN 9 SECONDS',
  honest:'Logarithmic zoom over 20 powers of ten. Circle sizes are true at each zoom; colours are symbolic.',

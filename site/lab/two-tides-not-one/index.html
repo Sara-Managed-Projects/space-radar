@@ -58,6 +58,7 @@ Source: https://en.wikipedia.org/wiki/Tide, read 2026-10-10: "The result is a do
 Source: https://ssd.jpl.nasa.gov/sats/phys_par/, read 2026-10-10: Moon GM = 4902.800 km3/s2 (DE440).
 Source: https://nssdc.gsfc.nasa.gov/planetary/factsheet/, read 2026-10-10: Earth "Diameter (km)" 12,756 -> R = 6378 km; Moon distance from Earth "0.384*" (10^6 km); Earth "Gravity (m/s2)" 9.8.
 Maths: tidal acceleration at the sub-lunar point a = 2 GM R / d^3 = 2*4902.8*6378 / 384000^3 = 1.105e-9 km/s2 = 1.1e-6 m/s2, i.e. 9.8/1.105e-6 = 8.9 million times weaker than gravity (checked in node).
+ Bulge exaggeration (re-run 2026-12-11): the drawn bulge is 0.14 x 6378 km = 890 km; the equilibrium lunar tide is under half a metre (0.36 m is the usual textbook amplitude, not re-read), so 8.9e5 m / 0.5 m = 1.8e6 or more: millions of times, not 100.
  Time: one lunar day 24.83 h = 19 film seconds; half of it (one high tide to the next) = 9.5 s = the reveal; elapsed hours at the reveal = 12.4 (quote: 12 h 25 min).
 -->
 <script>
@@ -70,7 +71,7 @@ const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-s
 const GMM=4902.8,RE=6378,DM=384000,G0=9.8,AT=2*GMM*RE/(DM*DM*DM)*1000,TL=19,RV=9.5,EX=390,EY=850,R0=190,MX=900;
 const rad=th=>R0*(1+.14*Math.cos(2*th)+.03*Math.cos(th));
 const SIM={dur:11.6,reveal:RV,hook:'THE MOON LIFTS TWO|TIDES, NOT ONE',
- honest:'Bulges exaggerated (about 100 times), drawn in the Moon’s frame. Pull 2GMR/d³, Moon at 384,000 km.',
+ honest:'Bulges exaggerated millions of times (the real open-ocean tide is under half a metre), drawn in the Moon’s frame. Pull 2GMR/d³, Moon at 384,000 km.',
  line(){return`The Moon's pull raises two ocean bulges, one facing it and one on the far side, so a coast sees a high tide every ${(24.83/2).toFixed(1)} hours. The tidal pull is only ${(AT*1e6).toFixed(1)} millionths of 1 m/s2, about ${(G0/AT/1e6).toFixed(0)} million times weaker than gravity.`},
  draw(c,t){
   const psi=2*Math.PI*t/TL,r=rev(t),ex=Math.cos(2*psi),n=1+Math.floor(t/(TL/2)+1e-9);stars(c,60);
