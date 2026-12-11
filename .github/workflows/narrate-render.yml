@@ -1,0 +1,46 @@
+name: narrate-render
+
+# A ONE-OFF RENDER ON A RUNNER (never merged; lives on a render/** branch only). The laptop is slow, and three
+# clips changed their words. This installs what scripts/narrate.py names (kokoro-onnx, misaki, onnxruntime at the
+# registry's pinned versions, faster-whisper for the listening check), fetches the two voice files and checks their
+# sha256 against registry/narration.yaml, renders the stops in STOPS, listens to them (small.en, medium.en for a
+# doubt) and uploads the changed clips and registry/narration.yaml as an artefact.
+on:
+  push:
+    branches: ["render/**"]
+env:
+  STOPS: "people-in-space/tiangong outer-solar-system/titan mars-where-we-have-driven/valles"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libopus
+          pip install -q "kokoro-onnx==0.6.1" "misaki[en]==0.9.4" "onnxruntime==1.23.2" soundfile numpy PyYAML faster-whisper
+      - name: Voice files (sha256 checked by narrate.py)
+        run: |
+          mkdir -p "$RUNNER_TEMP/models"
+          curl -fsSL -o "$RUNNER_TEMP/models/kokoro-v1.0.onnx" https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          curl -fsSL -o "$RUNNER_TEMP/models/voices-v1.0.bin" https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+          sha256sum "$RUNNER_TEMP/models/"*
+      - name: Render
+        run: |
+          for s in $STOPS; do python3 scripts/narrate.py --models "$RUNNER_TEMP/models" --allow-day --only "$s" --force; done
+      - name: Listen
+        run: |
+          mkdir -p "$RUNNER_TEMP/stt"
+          for s in $STOPS; do python3 scripts/listen_check.py --models "$RUNNER_TEMP/stt" --only "$s" --write --recheck medium.en; done
+      - name: Check
+        run: python3 scripts/narrate.py --check && python3 scripts/listen_check.py --check
+      - name: Keep
+        run: |
+          git status --short
+          mkdir -p out && git diff --name-only | xargs -I{} cp --parents {} out/ && git ls-files --others --exclude-standard | xargs -I{} cp --parents {} out/ || true
+      - uses: actions/upload-artifact@v4
+        with: {name: narration-clips, path: out}
