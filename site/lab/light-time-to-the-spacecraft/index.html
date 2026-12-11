@@ -57,7 +57,7 @@
 Sources, read on 2026-11-24:
  NASA Moon Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html), "Semimajor axis (10^6 km) 0.3844": the Moon's mean distance, 384 400 km (perigee 0.3633, apogee 0.4055).
  JPL Horizons (https://ssd.jpl.nasa.gov/horizons/app.html, the API at https://ssd.jpl.nasa.gov/api/horizons.api), observer the Earth's centre (500@399), 2026-Nov-24 00:00 UT, "delta" (au) and "1-way_down_LT" (minutes):
-  Mars (499) 1.23844598662577 au, 10.29984120 min; Jupiter (599, where Juno orbits) 5.14179868696562 au, 42.76303571 min;
+  Mars (499) 1.23844598662577 au, 10.29984120 min; Jupiter (599; the page shows Jupiter itself, as Juno's status after its extended mission ended on 30 September 2025 is not confirmed, https://aiaa.org/2026/03/24/nasas-juno-delivers-new-science-while-its-future-remains-uncertain/) 5.14179868696562 au, 42.76303571 min;
   New Horizons (-98) 66.8060141551216 au, 555.60867754 min; Voyager 2 (-32) 145.052727317908 au, 1206.36674734 min; Voyager 1 (-31) 173.213037936885 au, 1440.56890922 min.
  JPL Astrodynamic Parameters (https://ssd.jpl.nasa.gov/astro_par.html): speed of light c = 299792.458 km/s; astronomical unit 1 au = 149597870.7 km.
  NASA, "Where are Voyager 1 and Voyager 2 now?" (https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/): Voyager 1 reached one light-day, "25.902 billion kilometers", at 2:16:07 a.m. PST on 18 November 2026.
@@ -76,7 +76,7 @@ const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-s
 // Every constant has a source in the "Sources" comment above this script. This one: how long a radio command takes to reach six spacecraft and worlds, one way.
 const C=299792.458,AU=149597870.7;                          // km/s and km, JPL (Sources)
 const TG=[{n:'the Moon',s:'Moon',km:384400,col:'#c9ccd4'},{n:'Mars',s:'Mars',km:1.23844598662577*AU,col:'#e2734a'},
- {n:'Juno at Jupiter',s:'Juno',km:5.14179868696562*AU,col:'#d9b38c'},{n:'New Horizons',s:'New Horizons',km:66.8060141551216*AU,col:'#9ec3ff'},
+ {n:'Jupiter',s:'Jupiter',km:5.14179868696562*AU,col:'#d9b38c'},{n:'New Horizons',s:'New Horizons',km:66.8060141551216*AU,col:'#9ec3ff'},
  {n:'Voyager 2',s:'Voyager 2',km:145.052727317908*AU,col:'#9ec3ff'},{n:'Voyager 1',s:'Voyager 1',km:173.213037936885*AU,col:'#9ec3ff'}]; // 24 Nov 2026
 const lt=k=>TG[clamp(Math.round(k)-1,0,5)].km/C,tg=k=>TG[clamp(Math.round(k)-1,0,5)];   // one-way light time in seconds
 function dur(s){if(s<60)return s.toFixed(s<10?1:0)+' s';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=Math.floor(s%60);

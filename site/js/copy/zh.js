@@ -37,7 +37,7 @@ export const RULES = {
 };
 
 export const COPY = {
-  "layerSentence": { "pha": "共 2557 颗小行星，轨道与地球轨道的距离小于 0.05 天文单位，且大于约 140 米，每颗都画在今天它在 JPL 轨道上的位置。这个名称只依据大小和轨道，并不是预测。" },
+  "layerSentence": { "pha": "共 2557 颗小行星，轨道与地球轨道的距离小于 0.05 天文单位，且大于约 140 米，每颗都画在今天它所在的位置，由 JPL 2026 年 6 月 9 日的轨道推算。这个名称只依据大小和轨道，并不是预测。" },
   "app": {
     "name": "Space Radar",
     "bootSky": "正在构建天空…",
@@ -3412,10 +3412,16 @@ export const COPY = {
       "lightTimeSeconds": "近到无线电信号单程只要 {secs} 秒",
       "lightTimeHours": "远到无线电信号单程要 {hours} 小时",
       "distanceSun": "离太阳 {au} 天文单位",
+      "leadPastWas": "{name} 曾是一个航天器，{was}",
+      "leadPast": "{name} 曾是一个航天器，从 {year} 年飞行到 {date}",
+      "leadPastNoYear": "{name} 曾是一个航天器，直到 {date}",
       "milestone": "预定在 {date} 迎来 {milestone}"
     },
     "telescope": {
       "lead": "{name} 是一台太空望远镜",
+      "leadPastWas": "{name} 曾是一台太空望远镜，{was}",
+      "leadPast": "{name} 曾是一台太空望远镜，从 {year} 年工作到 {date}",
+      "leadPastNoYear": "{name} 曾是一台太空望远镜，直到 {date}",
       "observing": "这一周对准了 {target}",
       "station": "停靠在 {station}",
       "altitude": "高 {alt} 公里",

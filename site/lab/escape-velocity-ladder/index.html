@@ -78,7 +78,7 @@ const SIM={
  dur:10,reveal:7,hook:'FASTER, HIGHER,|UNTIL IT NEVER LANDS',
  honest:'Straight up, no air, no pull from the Moon, height on a log scale. The ball is drawn at an eased pace, not to time.',
  param:{label:'launch speed (km/s)',min:6,max:12,step:.01,value:9},
- line(v){const r=rmax(v);return r===Infinity?`Fired straight up at ${v.toFixed(2)} km/s, above escape speed (${VESC.toFixed(2)} km/s), the ball passes the Moon's distance and never comes back.`:`Fired straight up at ${v.toFixed(2)} km/s the ball stops ${fk(pk(r))} km from Earth's centre (${fk(pk(r)-R0)} km up)${r>MOON?', beyond the Moon\'s distance,':''} and falls back.`},
+ line(v){const r=rmax(v);return r===Infinity?`Fired straight up at ${v.toFixed(2)} km/s, above escape speed (${VESC.toFixed(2)} km/s at the equator; NASA's 11.19 uses the mean radius), the ball passes the Moon's distance and never comes back.`:`Fired straight up at ${v.toFixed(2)} km/s the ball stops ${fk(pk(r))} km from Earth's centre (${fk(pk(r)-R0)} km up)${r>MOON?', beyond the Moon\'s distance,':''} and falls back.`},
  draw(c,t,v){
   const u=seg(t,.5,7),sp=[v,...SHOTS];stars(c,40);
   c.fillStyle='#2f6fb8';c.fillRect(0,G,1080,100);
