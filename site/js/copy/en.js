@@ -1453,6 +1453,8 @@ export const COPY = {
     wouldNeed: 'It would take {wouldNeed}.',
     // In place of the three numbers, on the card of a craft whose mission is over.
     endedLine: 'Its mission ended on {date}. Its events, below, go back to it.',
+    lastOrbitLine: 'Its mission ended on {date}. The map draws it on its last known orbit, so its place is approximate.',
+    lastOrbitUnknownLine: 'Its mission ended on {date}. The map draws its last tracked orbit; where it is on that orbit is not known.',
     pathEndedLine: 'The path JPL holds for it ends on {date}. Its events, below, go back to it.',
     pathBeginsLine: 'The path JPL holds for it begins on {date}. Its events, below, go back to it.', // 0077 W1-d
     // A satellite drawn from orbital elements, on a date they cannot answer for (ui/cardfacts.js elementsOutWords).

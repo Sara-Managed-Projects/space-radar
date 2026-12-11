@@ -88,7 +88,7 @@ import {
   DEG, meta, pick, pickNumber, pickTime, displayName, klassOf, isEarthFrame, frameWorld, worldName,
   positionAt, measure, heliocentricEarth, PASS_NO_OBSERVER, PASS_NOT_APPLICABLE, PASS_NONE,
   PASS_ERROR, PASS_OK, standsStill, nextPass, roughly, stormAdvisoryAgo, stormStatusKey, isWorld,
-  whyLine, endedWords, endedLead, pathEndedWords, rightNowRows, ensurePlaces, rangeLabel, nearEarthOnEllipse,
+  whyLine, endedWords, endedLead, lastOrbitWords, pathEndedWords, rightNowRows, ensurePlaces, rangeLabel, nearEarthOnEllipse,
   honestyLine, placesReady, truthRow, starClassParts, starLy, deepSkyLy, rangeLy, visibleSuns, plainNumber,
 } from './cardfacts.js';
 import { pathBeginsWords, elementsOutLine } from './cardfacts.js'; // 0077 W1-d
@@ -3207,6 +3207,8 @@ function render(record, ctx, opts = {}) {
   const heroes = ended || pathEnds || outOfElements ? [] : heroNumbers(record, m, rows);
   if (heroes.length && !pathBegins) body.appendChild(heroBlock(heroes)); // 0077 W1-d: before its path, as after it: no dashes
   if (outOfElements) body.appendChild(el('p', 'sr-card__sentence sr-card__ended', outOfElements));
+  const lastOrbit = ended || pathEnds ? null : lastOrbitWords(record, m);
+  if (lastOrbit) body.appendChild(el('p', 'sr-card__sentence sr-card__ended', t(lastOrbit.unknown ? COPY.card.lastOrbitUnknownLine : COPY.card.lastOrbitLine, { date: lastOrbit.date })));
   if (ended) body.appendChild(el('p', 'sr-card__sentence sr-card__ended', t(COPY.card.endedLine, { date: ended })));
   else if (pathEnds) body.appendChild(el('p', 'sr-card__sentence sr-card__ended', t(COPY.card.pathEndedLine, { date: pathEnds })));
   else if (pathBegins) body.appendChild(el('p', 'sr-card__sentence sr-card__ended', t(COPY.card.pathBeginsLine, { date: pathBegins }))); // 0077 W1-d
