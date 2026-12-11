@@ -40,18 +40,26 @@ import sr_blender as sb
 
 # The materials these pieces need beside sr_blender's own. (base colour, metallic, roughness)
 sb.MATERIALS.update({
-    'bare-aluminium': ((0.55, 0.56, 0.58), 0.0, 0.5),       # read by pbr.js as bare metal (grey, light)
-    'white-paint': ((0.80, 0.80, 0.78), 0.0, 0.45),
-    'cfrp-black': ((0.035, 0.035, 0.04), 0.0, 0.4),          # dark: pbr.js 'dark'
+    # Every structural part is named `body-*` so scene/pbr.js reads it as structure and the file keeps its own colours
+    # (realmodels.js colourRoute wants two colours or more, roleOf wants a surface word).
+    'body-aluminium': ((0.55, 0.56, 0.58), 0.0, 0.5),       # bare aluminium: pbr.js 'bare-metal'
+    'body-white-paint': ((0.80, 0.80, 0.78), 0.0, 0.45),     # white thermal paint: 'body-white-paint'
+    'body-cfrp': ((0.07, 0.07, 0.075), 0.0, 0.35),           # carbon-fibre composite: 'dark', a little sheen
+    'body-epoxy': ((0.16, 0.14, 0.11), 0.0, 0.5),            # resin-rich ply ends at a break, browner than the face
+    'body-iridite': ((0.58, 0.44, 0.16), 0.0, 0.45),         # chromate-converted (gold "Iridite") aluminium of a box: 'gold-body'
+    'body-pcb': ((0.06, 0.24, 0.11), 0.0, 0.5),              # circuit board
+    'body-chips': ((0.04, 0.04, 0.045), 0.0, 0.4),
+    'body-nozzle': ((0.14, 0.13, 0.12), 0.0, 0.55),          # a niobium or steel nozzle wall, heat-darkened
+    'body-tubes': ((0.42, 0.24, 0.12), 0.0, 0.45),           # its brazed cooling tubes, copper-brown
+    'body-titanium': ((0.36, 0.36, 0.37), 0.0, 0.45),        # a darker end fitting
     'solar-array-back': ((0.55, 0.30, 0.08), 0.1, 0.5),      # Kapton substrate: pbr.js 'array-back'
     'solar-cell': ((0.035, 0.07, 0.24), 0.25, 0.4),
     'foil-gold': ((0.72, 0.50, 0.12), 1.0, 0.38),
     'foil-silver': ((0.78, 0.78, 0.80), 1.0, 0.35),
     'foil-black': ((0.03, 0.03, 0.035), 0.6, 0.5),
-    'pcb-green': ((0.06, 0.22, 0.10), 0.0, 0.55),
-    'nozzle-dark': ((0.10, 0.09, 0.085), 0.0, 0.6),
-    'stage-orange': ((0.62, 0.30, 0.08), 0.0, 0.6),          # unused by default; kept for stage pieces with foam
 })
+
+BUDGET = 3200   # triangles a piece, whole (registry budget_tris 3500)
 
 # name: (real longest side m, builder, seed)
 PIECES = {}
@@ -103,9 +111,26 @@ def inside(pts, x, y):
     return c
 
 
+def nearest_on(pts, x, y):
+    """The nearest point of the closed outline `pts` to (x, y)."""
+    best, bx, by = 1e18, x, y
+    n = len(pts)
+    for i in range(n):
+        ax, ay = pts[i]
+        cx, cy = pts[(i + 1) % n]
+        ex, ey = cx - ax, cy - ay
+        L2 = ex * ex + ey * ey or 1e-12
+        t = max(0.0, min(1.0, ((x - ax) * ex + (y - ay) * ey) / L2))
+        px, py = ax + ex * t, ay + ey * t
+        d = (px - x) ** 2 + (py - y) ** 2
+        if d < best:
+            best, bx, by = d, px, py
+    return bx, by
+
+
 def sheet(bm, outline, w, h, cells=26, lift=None):
-    """A grid cut to `outline`: every grid square whose centre is inside is kept, so the edge is ragged like torn film.
-    `lift(x, y)` gives each vertex its height. Returns the faces."""
+    """A grid cut to `outline`: a square is kept when any corner is inside, and every corner outside is moved onto the outline,
+    so the edge follows the torn line (no stair steps). `lift(x, y)` gives each vertex its height. Returns the faces."""
     lift = lift or (lambda x, y: 0.0)
     nx = cells
     ny = max(4, int(round(cells * h / w)))
@@ -116,15 +141,23 @@ def sheet(bm, outline, w, h, cells=26, lift=None):
     def v(i, j):
         if (i, j) not in verts:
             x, y = x0 + i * sx, y0 + j * sy
+            if not inside(outline, x, y):
+                x, y = nearest_on(outline, x, y)
             verts[(i, j)] = bm.verts.new((x, y, lift(x, y)))
         return verts[(i, j)]
     faces = []
     for i in range(nx):
         for j in range(ny):
-            cx, cy = x0 + (i + 0.5) * sx, y0 + (j + 0.5) * sy
-            if inside(outline, cx, cy):
-                faces.append(bm.faces.new((v(i, j), v(i + 1, j), v(i + 1, j + 1), v(i, j + 1))))
-    return faces
+            cs = [(x0 + (i + a) * sx, y0 + (j + b) * sy) for a, b in ((0, 0), (1, 0), (1, 1), (0, 1))]
+            if sum(1 for c in cs if inside(outline, *c)) >= 1:
+                quad = (v(i, j), v(i + 1, j), v(i + 1, j + 1), v(i, j + 1))
+                if len(set(q.co.to_tuple(6) for q in quad)) >= 3:
+                    try:
+                        faces.append(bm.faces.new(quad))
+                    except ValueError:
+                        pass
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-6)
+    return [f for f in bm.faces if f.is_valid and f.calc_area() > 1e-9]
 
 
 def crumple(amount, scale, ox, ridged=True):
@@ -208,17 +241,20 @@ def mli(rng, outer, inner, back, ox):
     out = []
     layers = 4
     base = torn_outline(rng, w, h, n=48, jag=0.1, tears=3, ox=ox)
+    # one crumple for the whole blanket (its layers are stitched and fold together), a little of each layer's own, and the layers
+    # parting where it tore: past x = 0.2 each lower layer hangs further away, and the inner ones stick out beyond the outer film
+    common = crumple(0.13, 2.4, ox)
     for k in range(layers):
         bm = bmesh.new()
-        # each layer torn a little differently, and splayed apart toward one torn edge (the blanket's layers part where it ripped)
-        ol = [(x * (1.0 - 0.06 * k) + 0.02 * k * (rng.random() - 0.5), y * (1.0 - 0.05 * k)) for x, y in base]
-        fold = crumple(0.06, 3.0, ox + k * 0.11)
-        spread = 0.012 * k
+        grow = 1.0 + 0.05 * k
+        ol = [((x * grow if x > 0.15 else x), y * (1.0 - 0.04 * k)) for x, y in base]
+        own = crumple(0.025, 6.0, ox + 0.37 * k)
 
-        def lift(x, y, fold=fold, spread=spread):
-            return fold(x, y) - spread * (1.0 + 2.5 * max(0.0, x)) ** 2
-        faces = sheet(bm, ol, w, h, cells=30, lift=lift)
-        solidify(bm, faces, 0.002)
+        def lift(x, y, own=own, k=k):
+            part = 0.07 * k * max(0.0, x - 0.2) ** 1.2
+            return common(x, y) + own(x, y) - 0.006 * k - part
+        faces = sheet(bm, ol, w * 1.15, h, cells=34, lift=lift)
+        solidify(bm, faces, 0.0025)
         mat = outer if k == 0 else (back if k == layers - 1 else inner)
         out.append(obj('%s-%d' % (mat, k), mat, bm))
     return out
@@ -280,13 +316,13 @@ def honeycomb(rng):
     face_a = bmesh.new()
     fa = sheet(face_a, ol, w, h, cells=24, lift=lambda x, y: 0.0)
     solidify(face_a, fa, 0.003)
-    bottom = obj('bare-aluminium-face', 'bare-aluminium', face_a)
+    bottom = obj('body-aluminium-face', 'body-aluminium', face_a)
     face_b = bmesh.new()
     ol_top = [p for p in ol]
     jag = crumple(0.05, 6.0, 5.1, ridged=False)
     fb = sheet(face_b, [(min(x, cut + jag(0.0, y)), y) for x, y in ol_top], w, h, cells=24, lift=lambda x, y: core_t)
     solidify(face_b, fb, -0.003)
-    top = obj('white-paint-face', 'white-paint', face_b)
+    top = obj('body-white-paint-face', 'body-white-paint', face_b)
     # the core where it shows: hexagonal cells of thin aluminium foil, 3/16 inch-ish drawn larger to read (illustrative)
     core = bmesh.new()
     r = 0.035
@@ -313,7 +349,7 @@ def honeycomb(rng):
         x += dx
         i += 1
     solidify(core, core.faces[:], 0.0015)
-    c = obj('bare-aluminium-core', 'bare-aluminium', core)
+    c = obj('body-aluminium-core', 'body-aluminium', core)
     return [bottom, top, c]
 
 
@@ -322,10 +358,10 @@ def cfrp_plate(rng):
     w, h = 1.0, 0.55
     ol = torn_outline(rng, w, h, n=40, jag=0.09, tears=2, ox=8.8)
     bm = bmesh.new()
-    faces = sheet(bm, ol, w, h, cells=22, lift=crumple(0.01, 2.0, 8.8, ridged=False))
+    faces = sheet(bm, ol, w, h, cells=24, lift=crumple(0.025, 2.0, 8.8, ridged=False))
     solidify(bm, faces, 0.02)
     bend(bm, bm.verts[:], 0.1 + 0.15 * rng.random(), 0.55 + 0.3 * rng.random())
-    plate = obj('cfrp-black-plate', 'cfrp-black', bm)
+    plate = obj('body-cfrp-plate', 'body-cfrp', bm)
     # frayed plies along the break: thin splinters of the outer plies sticking out of the far edge
     fr = bmesh.new()
     for k in range(26):
@@ -335,7 +371,7 @@ def cfrp_plate(rng):
             x0 += 0.01
         L = 0.04 + 0.1 * rng.random()
         box(fr, (x0 - L / 2 + 0.02, y, 0.02 * rng.random() - 0.005), (L, 0.006 + 0.01 * rng.random(), 0.003), rot=(rng.random() - 0.5) * 0.5)
-    sp = obj('cfrp-black-plies', 'cfrp-black', fr)
+    sp = obj('body-epoxy-plies', 'body-epoxy', fr)
     return [plate, sp]
 
 
@@ -353,49 +389,52 @@ def strut(rng):
         d = s - k0
         return Vector((k0 + d * math.cos(ang), 0, d * math.sin(ang))), Vector((math.cos(ang), 0, math.sin(ang)))
     bm = bmesh.new()
-    tube(bm, 0.025, L, n=14, rings=24, path=path, squash=lambda t: max(0.08, 1.0 - max(0.0, (t - 0.86) / 0.14) * 0.92))
+    tube(bm, 0.04, L, n=16, rings=24, path=path, squash=lambda t: max(0.08, 1.0 - max(0.0, (t - 0.86) / 0.14) * 0.92))
     solidify(bm, bm.faces[:], 0.003)
-    t = obj('bare-aluminium-tube', 'bare-aluminium', bm)
+    t = obj('body-aluminium-tube', 'body-aluminium', bm)
     fit = bmesh.new()   # the end fitting (a clevis): a short thicker sleeve and two lugs
-    tube(fit, 0.034, 0.07, n=14, rings=1, path=lambda u: (Vector((-L / 2 + 0.035 * u * 2 - 0.035, 0, 0)), Vector((1, 0, 0))))
+    tube(fit, 0.052, 0.09, n=14, rings=1, path=lambda u: (Vector((-L / 2 + 0.035 * u * 2 - 0.035, 0, 0)), Vector((1, 0, 0))))
     for s in (-1, 1):
-        box(fit, (-L / 2 - 0.05, s * 0.018, 0), (0.06, 0.008, 0.05))
+        box(fit, (-L / 2 - 0.06, s * 0.026, 0), (0.08, 0.012, 0.07))
     bmesh.ops.contextual_create(fit, geom=fit.edges[:]) if False else None
-    f = obj('bare-aluminium-fitting', 'bare-aluminium', fit)
+    f = obj('body-titanium-fitting', 'body-titanium', fit)
     return [t, f]
 
 
 @piece('box-chunk', 0.25, 79)
 def box_chunk(rng):
-    W, D, H = 1.0, 0.7, 0.45
+    """Half an electronics box, torn open: the gold-coloured chromate-coated chassis (floor, two whole walls, one wall torn short
+    and bent outward, the fourth gone), the circuit board inside snapped and lifted, its chips, and a row of connectors."""
+    W, D, H, t = 1.0, 0.7, 0.42, 0.025
     ch = bmesh.new()
-    # four walls and the floor of the chassis; two walls torn short and bent out
-    torn = crumple(0.08, 5.0, 2.2, ridged=False)
-    for (cx, cy, sx, sy, cut) in ((0, -D / 2, W, 0.02, 1.0), (0, D / 2, W, 0.02, 0.5), (-W / 2, 0, 0.02, D, 1.0), (W / 2, 0, 0.02, D, 0.35)):
-        n = 10
-        for k in range(n):
-            u = (k + 0.5) / n - 0.5
-            hh = H * (cut + (0.15 * torn(u, cx + cy) if cut < 1 else 0.0))
-            x = cx + (u * sx if sx > sy else 0)
-            y = cy + (u * sy if sy > sx else 0)
-            box(ch, (x, y, hh / 2), ((sx / n) if sx > sy else sx, (sy / n) if sy > sx else sy, max(0.02, hh)))
-    box(ch, (0, 0, 0.01), (W, D, 0.02))
-    # mounting flanges
-    for s in (-1, 1):
-        box(ch, (s * (W / 2 + 0.05), 0, 0.01), (0.1, D * 0.8, 0.02))
-    chassis = obj('bare-aluminium-chassis', 'bare-aluminium', ch)
+    box(ch, (0, 0, t / 2), (W, D, t))                                       # floor
+    box(ch, (0, -D / 2 + t / 2, H / 2), (W, t, H))                           # back wall, whole
+    box(ch, (-W / 2 + t / 2, 0, H / 2), (t, D, H))                           # left wall, whole
+    torn = crumple(0.12, 6.0, 2.2, ridged=False)
+    n = 12
+    for k in range(n):                                                       # right wall: torn short, bent out at its foot
+        u = (k + 0.5) / n - 0.5
+        hh = H * (0.45 + 0.25 * torn(u, 0.3) + 0.15 * rng.random())
+        vs = box(ch, (W / 2 - t / 2, u * D, hh / 2), (t, D / n * 1.02, hh))
+        for v in vs:
+            v.co.x += 0.55 * max(0.0, v.co.z) ** 1.1
+    for s_ in (-1, 1):                                                       # mounting flanges with their holes' bosses
+        box(ch, (s_ * (W / 2 + 0.06), -D * 0.1, t / 2), (0.12, D * 0.6, t))
+    chassis = obj('body-iridite-chassis', 'body-iridite', ch)
     pcb = bmesh.new()
-    vs = box(pcb, (0.05, 0.02, H * 0.45), (W * 0.82, D * 0.78, 0.016), rot=0.08)
+    vs = box(pcb, (0.04, 0.03, H * 0.42), (W * 0.84, D * 0.8, 0.018), rot=0.05)
     for v in vs:
-        if v.co.x > 0.25:
-            v.co.z += (v.co.x - 0.25) * 0.5    # the board snapped and lifted
-    board = obj('pcb-green-board', 'pcb-green', pcb)
+        if v.co.x > 0.18:
+            v.co.z += (v.co.x - 0.18) * 0.7                                 # the board snapped and lifted
+    board = obj('body-pcb-board', 'body-pcb', pcb)
     parts = bmesh.new()
-    for k in range(9):   # chips and a connector row
-        box(parts, (-0.3 + 0.12 * (k % 5), -0.15 + 0.2 * (k // 5), H * 0.45 + 0.02), (0.07, 0.07, 0.02))
-    for k in range(3):
-        tube(parts, 0.035, 0.12, n=10, rings=1, path=lambda u, k=k: (Vector((-W / 2 - 0.06 + 0.12 * u, -0.2 + 0.2 * k, H * 0.6)), Vector((1, 0, 0))))
-    chips = obj('foil-black-parts', 'foil-black', parts)
+    for k in range(10):                                                      # chips on the flat part of the board
+        x = -0.32 + 0.1 * (k % 5)
+        y = -0.18 + 0.24 * (k // 5)
+        box(parts, (x, y, H * 0.42 + 0.02), (0.07 + 0.03 * (k % 2), 0.06, 0.022))
+    for k in range(4):                                                       # connectors through the left wall
+        tube(parts, 0.032, 0.1, n=12, rings=1, path=lambda u, k=k: (Vector((-W / 2 - 0.05 + 0.1 * u, -0.24 + 0.16 * k, H * 0.6)), Vector((1, 0, 0))))
+    chips = obj('body-chips-parts', 'body-chips', parts)
     return [chassis, board, chips]
 
 
@@ -409,7 +448,7 @@ def boom(rng):
     bm = bmesh.new()
     tube(bm, 0.012, L, n=10, rings=24, path=path)
     solidify(bm, bm.faces[:], 0.002)
-    b = obj('white-paint-boom', 'white-paint', bm)
+    b = obj('body-white-paint-boom', 'body-white-paint', bm)
     # a torn patch of the reflector it held: a shallow dish piece of metal mesh-coloured film
     ol = torn_outline(rng, 0.45, 0.35, n=32, jag=0.12, tears=2, ox=4.4)
     dish = bmesh.new()
@@ -439,7 +478,7 @@ def tank_skin(rng):
     solidify(skin, faces, 0.006)
     for v in skin.verts:
         v.co = onto(v.co.x, v.co.y, v.co.z)
-    s = obj('white-paint-skin', 'white-paint', skin)
+    s = obj('body-white-paint-skin', 'body-white-paint', skin)
     # isogrid: ribs in three directions 60 degrees apart, every 0.16 m, kept where both ends are inside the piece
     ribs = bmesh.new()
     step = 0.16
@@ -458,7 +497,7 @@ def tank_skin(rng):
                 vs = box(ribs, (mx, my, -0.018), (step * 0.5 + 0.004, 0.006, 0.03), rot=a)
                 for v in vs:
                     v.co = onto(v.co.x, v.co.y, v.co.z)
-    r = obj('bare-aluminium-isogrid', 'bare-aluminium', ribs)
+    r = obj('body-aluminium-isogrid', 'body-aluminium', ribs)
     return [s, r]
 
 
@@ -469,14 +508,15 @@ def dome_piece(rng):
     bm = bmesh.new()
     ol = torn_outline(rng, 1.0, 0.8, n=40, jag=0.09, tears=3, ox=12.1)
     dent = crumple(0.04, 3.0, 12.1)
-    faces = sheet(bm, [(x + 0.25, y) for x, y in ol], 1.3, 1.0, cells=26)
-    solidify(bm, faces, 0.006)
+    faces = sheet(bm, ol, 1.0, 0.8, cells=28)
+    solidify(bm, faces, 0.008)
     for v in bm.verts:
-        x, y, z = v.co.x, v.co.y, v.co.z
+        x, y, z = v.co.x + 0.25, v.co.y, v.co.z
         rho = math.hypot(x, y)
         cap = math.sqrt(max(0.0, R * R - rho * rho)) - R
+        v.co.x = x
         v.co.z = cap + z + dent(x, y)
-    d = obj('bare-aluminium-dome', 'bare-aluminium', bm)
+    d = obj('body-aluminium-dome', 'body-aluminium', bm)
     fit = bmesh.new()
     tube(fit, 0.12, 0.08, n=18, rings=1, path=lambda u: (Vector((0, 0, -0.02 + 0.08 * u)), Vector((0, 0, 1))))
     tube(fit, 0.06, 0.18, n=14, rings=1, path=lambda u: (Vector((0, 0, 0.02 + 0.18 * u)), Vector((0, 0, 1))))
@@ -514,12 +554,12 @@ def nozzle_shard(rng):
     loose = [v for v in bm.verts if not v.link_faces]
     bmesh.ops.delete(bm, geom=loose, context='VERTS')
     solidify(bm, bm.faces[:], 0.008)
-    s = obj('nozzle-dark-wall', 'nozzle-dark', bm)
+    s = obj('body-nozzle-wall', 'body-nozzle', bm)
     tb = bmesh.new()
     for i in range(0, n, 2):
         a = a0 + (a1 - a0) * (i + 0.5) / n
         tube(tb, 0.008, 1.0, n=6, rings=6, path=lambda t, a=a: (Vector(((r0 + (r1 - r0) * (0.15 + 0.65 * t) + 0.012) * math.sin(a), 0.15 + 0.65 * t, (r0 + (r1 - r0) * (0.15 + 0.65 * t) + 0.012) * math.cos(a))), Vector((0, 1, 0))))
-    t = obj('nozzle-dark-tubes', 'nozzle-dark', tb)
+    t = obj('body-tubes', 'body-tubes', tb)
     return [s, t]
 
 
@@ -547,10 +587,13 @@ def main():
         c = (mn + mx) / 2
         k = size_m / max(mx - mn)
         tris = 0
+        whole = sum(sb.tri_count(o) for o in objs)
         for o in objs:
             for v in o.data.vertices:
                 v.co = (v.co - c) * k
             sb.weld(o, 1e-6)
+            if whole > BUDGET:   # a phone draws a crowd of these: each piece under BUDGET triangles
+                sb.decimate(o, int(sb.tri_count(o) * BUDGET / whole))
             bpy.context.view_layer.objects.active = o
             sb.shade(o, 28.0 if o.name.startswith('foil') else 40.0)
             tris += sb.tri_count(o)
