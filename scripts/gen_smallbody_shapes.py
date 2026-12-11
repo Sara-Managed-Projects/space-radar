@@ -343,6 +343,53 @@ def albedo_map(path: Path, how: dict) -> bytes:
 
 
 # --------------------------------------------------------------------------------------------- the file
+def write_glb_plain(path: Path, name: str, v, n, f, uv=None, normal_webp: bytes | None = None, colour_webp: bytes | None = None):
+    """The same file with plain buffers (float positions, normals and uv, uint32 indices) and no compression, for the project's one
+    packing path, tools/blender/pack-glb.mjs --keep-uv (gltf-transform: weld, quantise, meshopt), which every other model goes through
+    (A1, 11 Dec 2026: the Python meshoptimizer package's API differs between versions, and one guessed version cut bodies into islands)."""
+    chunks, views, off = [], [], 0
+    def put(raw: bytes, target=None):
+        nonlocal off
+        pad = (-len(raw)) % 4
+        chunks.append(raw + b"\0" * pad)
+        views.append({"buffer": 0, "byteOffset": off, "byteLength": len(raw), **({"target": target} if target else {})})
+        off += len(raw) + pad
+        return len(views) - 1
+    v32, n32 = v.astype(np.float32), n.astype(np.float32)
+    acc = [{"bufferView": put(f.astype(np.uint32).ravel().tobytes(), 34963), "componentType": 5125, "count": int(f.size), "type": "SCALAR"},
+           {"bufferView": put(v32.tobytes(), 34962), "componentType": 5126, "count": len(v), "type": "VEC3", "min": v32.min(0).tolist(), "max": v32.max(0).tolist()},
+           {"bufferView": put(n32.tobytes(), 34962), "componentType": 5126, "count": len(n), "type": "VEC3"}]
+    attrs = {"POSITION": 1, "NORMAL": 2}
+    if uv is not None:
+        acc.append({"bufferView": put(uv.astype(np.float32).tobytes(), 34962), "componentType": 5126, "count": len(uv), "type": "VEC2"})
+        attrs["TEXCOORD_0"] = 3
+    images, textures, material = [], [], None
+    if normal_webp is not None or colour_webp is not None:
+        material = {"pbrMetallicRoughness": {"baseColorFactor": [1, 1, 1, 1], "metallicFactor": 0, "roughnessFactor": 1}}
+        for key, raw in (("normalTexture", normal_webp), ("baseColorTexture", colour_webp)):
+            if raw is None:
+                continue
+            images.append({"bufferView": put(raw), "mimeType": "image/webp"})
+            textures.append({"extensions": {"EXT_texture_webp": {"source": len(images) - 1}}})
+            if key == "normalTexture":
+                material[key] = {"index": len(textures) - 1}
+                material["extras"] = {"objectSpace": True}
+            else:
+                material["pbrMetallicRoughness"]["baseColorTexture"] = {"index": len(textures) - 1}
+    prim = {"attributes": attrs, "indices": 0, **({"material": 0} if material else {})}
+    blob = b"".join(chunks)
+    doc = {"asset": {"version": "2.0", "generator": "space-radar gen_smallbody_shapes.py (plain, for pack-glb.mjs)"},
+           "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"name": name, "mesh": 0}], "meshes": [{"name": name, "primitives": [prim]}],
+           "buffers": [{"byteLength": len(blob)}], "bufferViews": views, "accessors": acc,
+           **({"materials": [material], "images": images, "textures": textures, "extensionsUsed": ["EXT_texture_webp"]} if material else {})}
+    js = json.dumps(doc, separators=(",", ":")).encode()
+    js += b" " * ((-len(js)) % 4)
+    total = 12 + 8 + len(js) + 8 + len(blob)
+    path.write_bytes(struct.pack("<III", 0x46546C67, 2, total) + struct.pack("<II", len(js), 0x4E4F534A) + js
+                     + struct.pack("<II", len(blob), 0x004E4942) + blob)
+    return total
+
+
 def write_glb(path: Path, name: str, v, n, f, uv=None, normal_webp: bytes | None = None, colour_webp: bytes | None = None):
     """One mesh. Positions normalised int16 about the bounding box (the node's scale and translation put them back), normals int8,
     texture coordinates uint16, all through EXT_meshopt_compression (three's MeshoptDecoder; scene/realmodels.js already loads it).
@@ -503,6 +550,7 @@ def main(argv):
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--out", type=Path, default=REPO / "site")
     ap.add_argument("--src", type=Path, default=SRC)
+    ap.add_argument("--plain", action="store_true", help="plain buffers for tools/blender/pack-glb.mjs --keep-uv (no Python meshoptimizer)")
     args = ap.parse_args(argv)
     SRC = args.src
     (args.out / "models").mkdir(exist_ok=True)
@@ -565,7 +613,8 @@ def main(argv):
             nf = len(f1)
             v1, n1, f1, uv = one_piece_as_stored(v1, n1, f1, uv)
             print(f"  {key}: {nf - len(f1)} collapsed or stray triangles dropped as stored")
-        size = write_glb(args.out / "models" / f"{spec['out']}.glb", spec["out"], v1, n1, f1, uv, nrm_webp, col_webp)
+        writer = write_glb_plain if args.plain else write_glb
+        size = writer(args.out / "models" / f"{spec['out']}.glb", spec["out"], v1, n1, f1, uv, nrm_webp, col_webp)
         report[key] = dict(file=f"{spec['out']}.glb", bytes=size, tris=int(len(f1)), verts=int(len(v1)), source_tris=int(len(f0)),
                            volume_km3=vol1, source_volume_km3=vol0, extent_km=[round(float(x), 4) for x in ext1],
                            source_extent_km=[round(float(x), 4) for x in ext0])
