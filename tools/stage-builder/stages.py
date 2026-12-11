@@ -325,7 +325,7 @@ def zenit2():
     # The RD-8: four gimballed chambers on short booms at the rim of the tail, each turned a little (they swivel through +-33 degrees)
     for k, a in enumerate(ang_ring(4, 45)):
         p = polar(1.72, a, 1.55)
-        s.bell("rd8-%d" % k, 1.55, 0.05, 0.16, 0.62, "#7E848C", x=p[0], z=p[2], seg=18, n=8, tilt=(8 if k % 2 else -8, 0), inner_col="#33363A", ribs=2)
+        s.bell("rd8-%d" % k, 1.55, 0.05, 0.16, 0.62, "#7E848C", x=p[0], z=p[2], seg=18, n=8, tilt=(0, 0), inner_col="#33363A", ribs=2)
         s.engine_head("rd8-head-%d" % k, 1.62, 0.09, 0.16, "#5C6168", x=p[0], z=p[2], seg=12, lines=2)
         s.body("rd8-boom", STEEL_D, rod(polar(1.95, a, 1.9), p + V(0, 0.12, 0), 0.05, 8))
         s.body("rd8-boom", STEEL_D, rod(polar(1.95, a + 9, 1.75), p + V(0, 0.05, 0), 0.035, 6))
@@ -335,11 +335,12 @@ def zenit2():
     s.barrel("tail-skirt", 1.75, 3.45, R, METAL, seg=72, welds=2, weld_col="#868A90", panels=8, tint=0.03)
     s.ring("tail-lip", 1.75, R, 0.07, "#7A7E84", lift=0.025, seg=72)
     s.toroid("kerosene-torus", 3.45, 1.25, 0.68, "#C9CBC7", seg=72, side=20, squash=0.95, welds=1)
-    s.plate_disc("tail-floor", 2.8, R - 0.02, "#55595F", up=False, seg=72, r_in=0.6)
     for a in (20, 110, 200, 290):   # the four 15D4 solid separation motors at the tail
         s.body("sep-motor", "#4A4E54", frustum(polar(R + 0.12, a, 1.95), polar(R + 0.12, a, 2.75), 0.11, 0.11, 14, caps=True))
         s.body("sep-motor-nozzle", "#2E3135", frustum(polar(R + 0.12, a, 1.95), polar(R + 0.12, a, 1.82), 0.11, 0.08, 14, caps=True))
     # The kerosene tank's outer wall, the intertank and the LOX tank.
+    s.cone("thrust-cone", 3.0, 4.05, 0.55, 0.34, "#7A7E84", seg=48)          # the engine's mount up through the torus' hole
+    s.dome("lox-aft-dome", 4.45, R - 0.03, 0.32, "#B4B7BB", up=False, seg=72, n=8)  # closes the hull above the torus
     s.barrel("fuel-wall", 3.45, 4.45, R, SKIN, seg=72, welds=1, weld_col="#BDBBB3", panels=6, tint=0.02)
     s.barrel("intertank", 4.45, 5.25, R, METAL, seg=72, welds=2, weld_col="#82868C", panels=12, tint=0.04)
     s.barrel("lox-tank", 5.25, 9.65, R, SKIN, seg=72, welds=4, weld_col="#BDBBB3", panels=6, tint=0.02, weld_w=0.045)
@@ -387,32 +388,31 @@ def tsyklon3():
     """Tsyklon-3 third stage S5M (11S693; SL-14 R/B), refined 11 Dec 2026 (collection D2). About 2.7 m tall and 2.3 m across, 1.4 to
     1.6 t dry (GCAT 2.8 x 2.2 m; Astronautix 2.6 x 2.3 m; Bruegge 2.72 x 2.42 m: the middle is drawn). One RD-861: a fixed main chamber
     1.56 m long and 1.53 m across at the exit, and FOUR SMALL STEERING NOZZLES fed by the gas generator's exhaust, the '1 + 4' layout
-    (Wikipedia 'RD-861'). Squat: the big bell is half the stage's height. The whole vehicle on display in Dnipro (Commons
+    (Wikipedia 'RD-861'). Squat: the big bell is more than half the stage's height. The whole vehicle on display in Dnipro (Commons
     'Tsyklon-3.JPG', CC0) and the dimensioned drawing 'Tsyklon-3 sizes' (CC BY-SA 3.0) were looked at for the skirt and the light grey
     finish. The four small solid motors on the side (an ADU-600 set) are reported, not confirmed: drawn small."""
     s = Stage("tsyklon3-third-stage")
     R = 1.15
-    yt = 1.56
-    s.engine_head("rd861", yt + 0.05, 0.3, 0.38, "#6F747B", pump_col="#8A8F96", line_col="#B5BAC1")
+    yt = 1.56                     # the RD-861's throat: its 1.56 m bell hangs to y = 0, the stage's foot
+    s.engine_head("rd861", yt + 0.05, 0.3, 0.32, "#6F747B", pump_col="#8A8F96", line_col="#B5BAC1")
     s.bell("rd861-bell", yt, 0.13, 0.765, 1.56, "#979CA3", seg=48, n=20, p=1.75, ribs=9, inner_col="#3F4348")
     for k, a in enumerate(ang_ring(4, 45)):     # the four steering nozzles, on stubs from the turbine exhaust manifold
-        p = polar(0.92, a, yt + 0.05)
-        s.bell("steer-%d" % k, yt + 0.05, 0.035, 0.1, 0.36, "#80868E", x=p[0], z=p[2], seg=14, n=8, tilt=(0, 0), inner_col="#33363A")
-        s.body("steer-duct", STEEL_D, rod(polar(0.32, a, yt + 0.3), p + V(0, 0.05, 0), 0.035, 8))
-    s.cone("aft-skirt", 1.42, 2.1, 0.95, R, "#9EA3A9", seg=64)
-    s.ring("skirt-lip", 1.42, 0.95, 0.05, "#74797F", lift=0.02, seg=56)
-    s.dome("aft-dome", 2.1, R, 0.42, "#B5B9BE", up=False, seg=64, n=8, welds=1)
-    s.barrel("tank", 2.1, 3.42, R, "#D2D4D2", seg=64, welds=2, weld_col="#A8AAA8", panels=4, tint=0.025)
-    s.ring("tank-bulkhead", 2.78, R, 0.07, "#A9ABA9", lift=0.02, seg=64)
-    s.pad("cable", 2.75, 200, R, (0.16, 1.2, 0.06), "#BFC1BF")
+        p = polar(0.8, a, yt - 0.02)
+        s.bell("steer-%d" % k, yt - 0.02, 0.035, 0.1, 0.36, "#80868E", x=p[0], z=p[2], seg=14, n=8, tilt=(0, 0), inner_col="#33363A")
+        s.body("steer-duct", STEEL_D, rod(polar(0.3, a, yt + 0.12), p + V(0, 0.05, 0), 0.035, 8))
+    s.cone("aft-skirt", 1.5, 1.82, 0.98, R, "#9EA3A9", seg=64)
+    s.ring("skirt-lip", 1.5, 0.98, 0.05, "#74797F", lift=0.02, seg=56)
+    s.dome("aft-dome", 1.82, R, 0.3, "#B5B9BE", up=False, seg=64, n=8, welds=1)
+    s.barrel("tank", 1.82, 2.4, R, "#D2D4D2", seg=64, welds=1, weld_col="#A8AAA8", panels=4, tint=0.025)
+    s.pad("cable", 2.1, 200, R, (0.16, 0.5, 0.06), "#BFC1BF")
     for a in (35, 125, 215, 305):   # the small solid motors (reported, ADU-600 type)
-        s.body("adu", "#4A4E54", frustum(polar(R + 0.1, a, 2.35), polar(R + 0.1, a, 2.85), 0.08, 0.08, 12, caps=True))
-        s.body("adu-nozzle", "#2E3135", frustum(polar(R + 0.1, a, 2.35), polar(R + 0.1, a, 2.27), 0.08, 0.055, 12, caps=True))
-    s.barrel("instrument", 3.42, 3.78, R, "#8D9197", seg=64, welds=1, weld_col="#6D7177")
+        s.body("adu", "#4A4E54", frustum(polar(R + 0.1, a, 1.95), polar(R + 0.1, a, 2.35), 0.08, 0.08, 12, caps=True))
+        s.body("adu-nozzle", "#2E3135", frustum(polar(R + 0.1, a, 1.95), polar(R + 0.1, a, 1.87), 0.08, 0.055, 12, caps=True))
+    s.barrel("instrument", 2.4, 2.6, R, "#8D9197", seg=64, welds=1, weld_col="#6D7177")
     for k, a in enumerate(ang_ring(6, 15)):
-        s.pad("hatch-%d" % k, 3.6, a, R, (0.32, 0.24, 0.05), "#6F737A")
-    s.cone("adapter", 3.78, 4.12, R, 0.85, "#9EA2A8", seg=56)
-    s.ring("adapter-ring", 4.12, 0.85, 0.07, "#C9CDD2", lift=0.02, seg=56)
+        s.pad("hatch-%d" % k, 2.5, a, R, (0.32, 0.16, 0.05), "#6F737A")
+    s.cone("adapter", 2.6, 2.72, R, 0.85, "#9EA2A8", seg=56)
+    s.plate_disc("adapter-plate", 2.72, 0.85, "#3A3D43", seg=56)
     return s
 
 
@@ -434,6 +434,7 @@ def cz4_third():
     s.barrel("band", 2.9, 3.15, R + 0.004, "#2F5F9E", seg=56)
     s.cone("fwd-cone", 4.0, 4.79, R, 1.0, "#CFD2D5", seg=56)
     s.ring("adapter-ring", 4.79, 1.0, 0.08, "#9AA0A8", lift=0.03, seg=48)
+    s.plate_disc("adapter-plate", 4.79, 1.0, "#3A3D43", seg=48)
     for a in (30, 150, 270):
         s.thruster_pod("rcs", 2.2, a, R, "#43474D", BLACK, n=2)
     s.pad("cable", 3.0, 200, R, (0.2, 1.8, 0.06), "#BEC2C6")
@@ -452,7 +453,7 @@ def blok_dm():
     s.engine_head("11d58m", yt, 0.3, 0.4, "#6F747B", line_col="#B5BAC1")
     s.bell_ext("11d58m-bell", yt, 0.12, 0.60, 1.9, 1.0, "#A9AEB5", "#4C5056", seg=44, n=22, p=1.7, ribs_fixed=8, ribs_ext=4,
                joint_col="#6C727A")
-    s.toroid("fuel-torus", 2.85, 1.15, 0.72, "#C9CBCD", seg=64, side=18, squash=0.8)
+    s.toroid("fuel-torus", 2.85, 1.15, 0.68, "#C9CBCD", seg=64, side=18, squash=0.8)
     s.barrel("torus-skirt", 2.35, 3.3, R, "#D9DBDD", seg=64, welds=1, weld_col="#AEB1B4")
     s.cone("torus-floor", 2.35, 2.05, R, 0.7, "#B5B8BB", seg=64)
     s.truss_band("lower-truss", 3.3, 4.0, R, 1.35, "#B9BDC2", n=16, tube=0.04)
@@ -460,41 +461,41 @@ def blok_dm():
     s.cone("lox-shell", 3.95, 5.25, 1.55, 1.55, "#A7ABB0", seg=64)
     s.cone("cap-cone", 5.35, 6.28, 1.55, 0.85, "#E4E6E8", seg=64)
     s.ring("cap-ring", 6.28, 0.85, 0.08, "#9AA0A8", lift=0.03, seg=48)
+    s.plate_disc("cap-plate", 6.28, 0.85, "#3A3D43", seg=48)
     s.truss_band("upper-truss", 5.25, 5.35, 1.55, 1.55, "#B9BDC2", n=16, tube=0.03)
     for a in (0, 90, 180, 270):
         s.thruster_pod("rcs", 3.5, a + 45, R, "#43474D", BLACK, n=2)
-        s.bottle("ullage", polar(1.25, a + 20, 3.2), 0.22, "#D6D8DA")
     return s
 
 
 # ============================================================================================ Breeze-M
 def breezem():
     """Briz-M core (BREEZE-M R/B): the central block is 2.49 m across; the whole stage with its jettisoned
-    toroidal tank is 4.1 m across and 2.65 m high from the payload plane; the 14D30 is 0.95 m across and 1.15 m long
+    toroidal tank is 4.1 m across and 2.65 m high; the 14D30 sits recessed into the fuel tank (RussianSpaceWeb), and the 4.1 m transfer
+    ring stays on Proton's third stage, so the core in orbit ends at its 2.49 m payload adapter ring; the 14D30 is 0.95 m across and 1.15 m long
     (Khrunichev's layout drawing 'Компоновка разгонного блока Бриз-М', Commons CC BY-SA 4.0, as read 2026-10-26;
     Wikipedia 'Briz-M' and 'S5.98M'). The tank is a separate catalogue object (BREEZE-M DEB), so the core
     alone is built. Photographs: Commons 'Maquettes étages Briz M et KM' (Pline, CC BY-SA 4.0), the MAKS-2021 layout photograph (Kirill Borisenko, CC BY-SA 4.0)."""
     s = Stage("breezem-core")
     R = 1.245
-    yt = 1.15
-    s.engine_head("14d30", yt, 0.32, 0.35, "#6F747B", line_col="#B5BAC1")
+    yt = 1.15                      # the 14D30's throat, recessed up into the fuel tank: only the lower bell shows below the dome
+    s.engine_head("14d30", yt, 0.3, 0.3, "#6F747B", line_col="#B5BAC1")
     s.bell_ext("14d30-bell", yt, 0.10, 0.475, 1.15, 0.7, "#B0B5BC", "#2F3136", seg=40, n=18, p=1.7, ribs_fixed=6, ribs_ext=0,
                joint_col="#6C727A")
-    s.cone("engine-skirt", 1.0, 1.55, 0.6, 1.05, "#9AA0A8", seg=48)
-    s.dome("aft-dome", 1.55, R, 0.45, "#C9CCCF", up=False, seg=56, n=8, welds=1)
-    s.barrel("core", 1.55, 3.15, R, "#D6D8DA", seg=56, welds=2, weld_col="#AEB1B4", panels=3, tint=0.02)
-    s.foil_patches("blanket", 1.7, 3.0, R, GOLD, 9, seed=4, size=(0.7, 0.5))
-    s.ring("core-ring", 3.15, R, 0.1, "#9AA0A8", lift=0.03, seg=56)
-    s.barrel("instrument", 3.15, 3.55, R, "#B9BDC2", seg=56)
+    s.dome("aft-dome", 0.75, R, 0.42, "#C9CCCF", up=False, seg=56, n=8, welds=1, cap_r=0.5)
+    s.barrel("core", 0.75, 2.2, R, "#D6D8DA", seg=56, welds=2, weld_col="#AEB1B4", panels=3, tint=0.02)
+    s.foil_patches("blanket", 0.9, 2.05, R, GOLD, 9, seed=4, size=(0.7, 0.5))
+    s.ring("core-ring", 2.2, R, 0.1, "#9AA0A8", lift=0.03, seg=56)
+    s.barrel("instrument", 2.2, 2.55, R, "#B9BDC2", seg=56)
     for k, a in enumerate(ang_ring(8, 10)):
-        s.pad("hatch-%d" % k, 3.35, a, R, (0.34, 0.26, 0.09), "#8A9098")
-    s.cone("power-cone", 3.55, 4.0, R, 1.7, "#A7ABB0", seg=56)
-    s.ring("transfer-ring", 4.0, 1.7, 0.1, "#D0D3D5", lift=0.03, seg=56)
+        s.pad("hatch-%d" % k, 2.38, a, R, (0.34, 0.24, 0.09), "#8A9098")
+    s.ring("adapter-ring", 2.6, R, 0.1, "#D0D3D5", lift=0.02, seg=56)
+    s.plate_disc("adapter-plate", 2.65, R, "#55595F", seg=56)
     for a in ang_ring(4, 20):
-        s.bottle("he", polar(1.12, a, 1.75), 0.26, "#B8BCC1")
+        s.bottle("he", polar(0.95, a, 0.55), 0.24, "#B8BCC1")
     for a in ang_ring(4, 65):
-        s.thruster_pod("11d458m", 2.0, a, R, "#43474D", BLACK, n=2, size=(0.34, 0.24, 0.14))
-        s.thruster_pod("17d58", 2.45, a + 20, R, "#43474D", BLACK, n=1, size=(0.22, 0.18, 0.1))
+        s.thruster_pod("11d458m", 0.95, a, R, "#43474D", BLACK, n=2, size=(0.34, 0.24, 0.14))
+        s.thruster_pod("17d58", 1.4, a + 20, R, "#43474D", BLACK, n=1, size=(0.22, 0.18, 0.1))
     return s
 
 
@@ -580,7 +581,7 @@ def cz2_second(length, name):
     s.bell_ext("yf22-bell", yt, 0.13, 0.72, 2.1, 0.55, "#8E939A", "#3C3F44", seg=48, n=22, p=1.75, ribs_fixed=8, ribs_ext=0, joint_col="#6C727A")
     for k, a in enumerate(ang_ring(4, 45)):
         p = polar(1.35, a, yt + 0.25)
-        s.bell("yf23-%d" % k, yt + 0.25, 0.05, 0.15, 0.6, "#7E848C", x=p[0], z=p[2], seg=16, n=8, tilt=(0, 6 if k < 2 else -6), inner_col="#33363A", ribs=2)
+        s.bell("yf23-%d" % k, yt + 0.25, 0.05, 0.15, 0.6, "#7E848C", x=p[0], z=p[2], seg=16, n=8, tilt=(0, 0), inner_col="#33363A", ribs=2)
         s.engine_head("yf23-head-%d" % k, yt + 0.32, 0.08, 0.16, "#5C6168", x=p[0], z=p[2], seg=12, lines=2)
         s.body("yf23-strut", STEEL_D, rod(polar(R - 0.05, a, yt + 0.75), p + V(0, 0.15, 0), 0.04, 6))
     s.barrel("aft-skirt", yt + 0.15, yt + 0.85, R, "#C7CACD", seg=72, welds=1, weld_col="#9DA1A5")
@@ -597,6 +598,7 @@ def cz2_second(length, name):
         s.pad("bay-box-%d" % k, bay0 + 0.25, a, R, (0.38, 0.3, 0.05), "#80858C")
     s.cone("adapter", bay0 + 0.5, top - 0.05, R, 0.6, "#B9BDC2", seg=64)
     s.ring("adapter-ring", top - 0.05, 0.6, 0.05, "#5C6168", lift=0.02, seg=48)
+    s.plate_disc("adapter-plate", top - 0.05, 0.6, "#3A3D43", seg=48)
     for a in (0, 180):
         s.thruster_pod("rcs", yt + 1.0, a + 60, R, "#43474D", BLACK, n=2)
     return s
@@ -621,8 +623,7 @@ def fregat():
             s.sphere("tank-%d" % k, c, rs, "#C3C6CA", seg=40, nlat=20)
             s.add("tank-weld", "body", "#9EA2A8", frustum(c - V(0, 0.015, 0), c + V(0, 0.015, 0), rs + 0.006, rs + 0.006, 40, caps=False))
             s.bottle("he", c + V(0, rs * 0.82, 0), 0.16, "#D9DBDD")
-    # the eight struts through the ring and the upper and lower frames
-    s.struts("struts", [polar(rc, a, yc - 0.6) for a in ang_ring(8, 22.5)], [polar(rc, a, yc + 0.6) for a in ang_ring(8, 22.5)], "#7E848C", r=0.04)
+    # the upper and lower frames (the eight struts run inside the spheres and are not drawn)
     s.toroid("upper-frame", yc + 0.66, rc, 0.05, "#8A9098", seg=64, side=8)
     s.toroid("lower-frame", yc - 0.66, rc, 0.05, "#8A9098", seg=64, side=8)
     # the engine in the central well
@@ -631,8 +632,8 @@ def fregat():
     # the payload adapter ring on top and the attitude thrusters
     s.cone("adapter", yc + 0.66, 1.875, 1.05, 0.95, "#8E939A", seg=64)
     s.ring("adapter-ring", 1.875, 0.95, 0.06, "#C9CDD2", lift=0.02, seg=64)
-    for a in ang_ring(4, 30):
-        s.thruster_pod("att", yc, a, rc + rs - 0.02, "#43474D", BLACK, n=3, size=(0.26, 0.18, 0.12))
+    for a in (0, 120, 180, 300):   # on the four tank spheres
+        s.thruster_pod("att", yc, a, rc + rs - 0.16, "#43474D", BLACK, n=3, size=(0.26, 0.18, 0.12))
     return s
 
 

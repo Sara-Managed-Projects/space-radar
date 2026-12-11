@@ -861,7 +861,7 @@ jobs:
         run: node tests/test_moon_hero_gate.mjs
       - name: A fragment drawn as one kind of piece its parent would leave, tumbling (collection D1, debris)
         run: node tests/test_debris_pieces.mjs
-      - name: The spent stages of collection D2 each on its own catalogue name, at its published length
+      - name: The spent stages of collection D2 each on its own catalogue name, each file at its row's length
         run: node tests/test_stages_d2.mjs
       # Round three, package 5 (2026-10-07): the passport and the home's first line.
       - name: The passport, kept in this browser only (spec 0041, public #240)
