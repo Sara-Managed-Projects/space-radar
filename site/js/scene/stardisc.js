@@ -169,6 +169,14 @@ export function limbDarkening(mu, teffK = SUN_TEFF_K) {
   return limbAt(mu, teffK, LIMB_NM[1]);
 }
 
+/**
+ * Whether a variable star's disc follows its card's light curve: not an ECLIPSING binary's (EA, EB, EW; shape 'binary'), whose
+ * star does not dim. The other one passes in front of it, which a close pair draws (Algol, beta Lyrae). Pure.
+ */
+export function dimsWithCurve(row) {
+  return !!row && !(row.shape === 'binary' || /^E/.test(String(row.type || '')));
+}
+
 /** How much of the disc is drawn at a radius on screen: nothing while it would be a speck. Pure. */
 export function discOpacity(radiusPx) {
   const k = Math.max(0, Math.min(1, (radiusPx - SHOW_FROM_PX) / (SHOW_FULL_PX - SHOW_FROM_PX)));
@@ -201,6 +209,17 @@ uniform float uVarRed;  // 1 for a Mira: cooler (redder) as it fades (its temper
 uniform float uVeil;    // Betelgeuse's Great Dimming: the dust veil's strength now (0 outside 2019-11 to 2020-04)
 uniform vec3 uVeilN;    // celestial north on the sky at the star, view space
 uniform vec3 uVeilE;    // toward the Earth (the Sun), view space
+// AN ACCRETION DISC (beta Lyrae's gainer, registry/star-companions.yaml): an opaque slab round the star, in stellar radii
+uniform float uAcc;     // 1: drawn
+uniform float uAccR;    // outer radius
+uniform float uAccH;    // half thickness
+uniform float uAccRin;  // the radius where the temperature law starts
+uniform float uAccTin;  // the temperature there, K
+uniform float uAccSlope;// T = uAccTin (rho / uAccRin)^uAccSlope
+uniform vec3 uAccN;     // its normal (the orbit's), view space
+uniform float uAccRef;  // the temperature its light is measured against (the donor's), K
+uniform vec3 uAccRefCol;// that temperature's colour
+uniform vec3 uAccToD;   // toward the donor from the gainer, view space (the side it lights)
 uniform float uHaloK;   // the mid halo's own opacity: from a third of a pixel of radius, ahead of the disc's
 uniform float uMid;     // 1 while the disc is a few pixels (the mid tier: a soft disc in a halo), 0 once it is large
 // A rotator (internal #276): 1.0 for a flattened star. k = polar over equatorial radius, c = the Roche constant, beta = the darkening
@@ -320,7 +339,80 @@ void main() {
     // dark ring round gamma Cas's limb were this line taking light away); the alpha is left alone, so it is added in the blend.
     col += hCol * beA;
   }
-  if (cover <= 0.002 && beA <= 0.002 && max(outer.r, max(outer.g, outer.b)) * uOpacity + max(midLight.r, max(midLight.g, midLight.b)) <= 0.002) discard;
+  // AN ACCRETION DISC (beta Lyrae): the gas the gainer pulls off the donor, an opaque disc of the measured outer radius and
+  // half thickness (Mourard et al. 2018) in the orbit's plane, the star inside it hidden. The line of sight through this pixel
+  // (along +z, toward the camera) meets the slab |p.n| <= H inside the cylinder |p - (p.n) n| <= R over an interval of z; its
+  // nearer end is the surface seen: the rim, or a face. The face's temperature falls outward by the model's law (Brož et al.
+  // 2021); the rim is the law at the outer radius. Its light is measured against the donor's temperature, so the two discs agree.
+  float accA = 0.0, accGlow = 0.0;
+  if (uAcc > 0.5) {
+    vec3 n = uAccN;
+    float a0 = vP.x * n.x + vP.y * n.y;
+    float lo = -1e6, hi = 1e6;
+    bool rimHi = false;
+    // the slab
+    if (abs(n.z) > 1e-5) { float z1 = (-uAccH - a0) / n.z, z2 = (uAccH - a0) / n.z; lo = min(z1, z2); hi = max(z1, z2); }
+    else if (abs(a0) > uAccH) { lo = 1.0; hi = -1.0; }
+    // the cylinder: (1 - nz^2) z^2 - 2 a0 nz z + (r^2 - a0^2 - R^2) <= 0
+    float A = 1.0 - n.z * n.z, B = -a0 * n.z, Cc = r * r - a0 * a0 - uAccR * uAccR;
+    if (A > 1e-6) {
+      float D = B * B - A * Cc;
+      if (D < 0.0) { lo = 1.0; hi = -1.0; }
+      else { float sq = sqrt(D); float c1 = (-B - sq) / A, c2 = (-B + sq) / A; lo = max(lo, c1); if (c2 < hi) { hi = c2; rimHi = true; } }
+    } else if (Cc > 0.0) { lo = 1.0; hi = -1.0; }
+    float len = hi - lo;
+    if (len > 0.0) {
+      // opaque by its optical depth along the line of sight: deep in, it hides all behind it; along its thin edges the chord
+      // through the gas is short and it thins out, so the outline is soft, not a wall (the depth scale is drawn, not measured)
+      accA = (1.0 - exp(-len / 0.45)) * clamp(len / max(fwidth(len), 1e-4), 0.0, 1.0);
+      vec3 P = vec3(vP, hi);
+      float h = dot(P, n);
+      vec3 Pp = P - h * n;
+      float rho = length(Pp);
+      float muS; float T;
+      // the rim's outward normal, or a face's: a face seen nearly edge-on is lit as the rim beside it (the slab's corner is not
+      // sharp in the gas), so no dark seam runs between them
+      // the rim is the gas's rounded edge, not a wall: its normal tips up and down toward the top and bottom, so it darkens there
+      if (rimHi) { float t = clamp(h / uAccH, -1.0, 1.0); muS = max(0.0, Pp.z / max(rho, 1e-4)) * sqrt(max(0.0, 1.0 - t * t)) + 0.35 * abs(t) * abs(n.z); T = uAccTin * pow(uAccR / uAccRin, uAccSlope); }
+      // a face: the hot inner gas is under the disc's own photosphere (Mourard et al. 2018: the continuum forms a few Suns below
+      // the rim), so the face seen is never hotter than a little under the donor (the cap is drawn); it darkens toward the rim
+      else { muS = max(abs(n.z), max(0.0, Pp.z / max(rho, 1e-4)) * smoothstep(0.85, 1.0, rho / uAccR)) * mix(1.0, 0.8, smoothstep(0.6, 1.0, rho / uAccR)); T = min(uAccTin * pow(max(rho, uAccRin) / uAccRin, uAccSlope), 0.88 * uAccRef); }
+      // the gas is cooler and thinner toward its top and bottom (the model's vertical structure, drawn): dimmer off the midplane
+      T *= 1.0 - 0.12 * smoothstep(0.4, 1.0, abs(h) / uAccH);
+      // a gentle grain along the flow (illustrative: the disc's structure is not resolved), turning with it
+      vec3 q = vec3(dot(Pp, uE1), dot(Pp, cross(n, uE1)), h);
+      float grain = 1.0 + 0.07 * (srFbm(q * vec3(0.9, 0.9, 1.6) + uSeed * 5.0) - 0.5) * (uDetail > 0.5 ? 1.0 : 0.0);
+      // the side facing the donor is lit by it (irradiated): a little hotter there (drawn)
+      vec3 Ns = rimHi ? Pp / max(rho, 1e-4) : n * sign(dot(n, vec3(0.0, 0.0, 1.0)) + 1e-6);
+      float irr = max(0.0, dot(Ns, uAccToD)) * max(0.0, dot(Pp / max(rho, 1e-4), uAccToD));
+      T *= 1.0 + 0.1 * irr;
+      // dimmer than the temperature alone gives, and never whitened: in the H band the donor outshines the whole disc (Zhao et al.
+      // 2008: 1.24) though the disc is larger on the sky, so its gas is fainter than a photosphere (the factor is drawn). The donor
+      // stays the brightest thing in the picture.
+      vec3 dc = 0.55 * uAccRefCol * limbT(max(muS, 0.05), T * grain, uAccRef);
+      const float KN = 0.7;
+      vec3 over = max(dc - KN, 0.0);
+      vec3 accCol = min(dc, vec3(KN)) + (1.0 - KN) * (1.0 - exp(-over / (1.0 - KN)));
+      // the outer 15 % of its radius and height thins out: alpha and light fade to the outline (a rounded box on the picture)
+      float nxy0 = max(length(n.xy), 1e-4);
+      float uu = abs(dot(vP, n.xy / nxy0)) / (uAccH * nxy0 + uAccR * abs(n.z)), vv = abs(dot(vP, vec2(-n.y, n.x) / nxy0)) / uAccR;
+      float fade = 1.0 - smoothstep(0.85, 1.0, pow(pow(uu, 4.0) + pow(vv, 4.0), 0.25));
+      accA *= fade;
+      accCol *= mix(0.55, 1.0, fade);
+      col = col * (1.0 - accA) + accCol * accA;
+      a = a + (1.0 - a) * accA;
+    }
+    // its glow: the eye's glare round the disc's outline (the ellipse it casts on the picture), in the rim's colour
+    float nxy = max(length(n.xy), 1e-4);
+    float u = dot(vP, n.xy / nxy), v = dot(vP, vec2(-n.y, n.x) / nxy);
+    float hh = uAccH * nxy + uAccR * abs(n.z);
+    float dd = max(0.0, length(vec2(u / hh, v / uAccR)) - 1.0) * min(hh, uAccR) / uAccH;
+    float g = (1.0 - accA) * (0.09 * exp(-dd * 5.0) + 0.035 / (1.0 + dd * dd * 8.0)) * (1.0 - smoothstep(uExtent * 0.6, uExtent * 0.95, r));
+    col += uColour * g; // light only, added (its alpha left alone, as a Be star's disc)
+    midLight *= 1.0 - accA; // the hidden star's halo is behind the disc too
+    accGlow = g;
+  }
+  if (cover <= 0.002 && beA <= 0.002 && accA <= 0.002 && accGlow <= 0.002 && max(outer.r, max(outer.g, outer.b)) * uOpacity + max(midLight.r, max(midLight.g, midLight.b)) <= 0.002) discard;
   // Premultiplied: the disc hides the stars behind it, the glow is added to them.
   // A VARIABLE STAR (the stars-next package): its light follows the card's light curve on the map's clock (sky/variables.js:
   // Betelgeuse's Great Dimming from measurements, Mira and the eclipsing stars from the GCVS's elements). Its covering is not.
@@ -331,11 +423,21 @@ void main() {
 }
 `;
 
+/**
+ * A catalogue star or a companion: the only records a variable star's row or a close pair can be. The Sun, chosen on a first
+ * visit, is neither, so nothing is fetched for it (the first minute's bytes, registry/budgets.yaml after_first_visit_bytes). Pure.
+ */
+export function catalogued(record) {
+  const md = (record && record.meta) || {};
+  return !!record && (md.hip > 0 || /^hip-\d+$/.test(String(record.id || '')) || !!md.companionOf);
+}
+
 export function createStarDisc(scene, opts = {}) {
   const material = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG,
     uniforms: {
       uSize: { value: 0 }, uExtent: { value: EXTENT }, uRadPx: { value: 0 }, uMid: { value: 0 }, uVar: { value: 1 }, uVarRed: { value: 0 }, uVeil: { value: 0 }, uVeilN: { value: new THREE.Vector3(0, 1, 0) }, uVeilE: { value: new THREE.Vector3(0, 0, 1) }, uHaloK: { value: 0 }, uBe: { value: 0 }, uBeR: { value: 3 }, uBeN: { value: new THREE.Vector3(0, 0, 1) }, uColour: { value: new THREE.Color(1, 1, 1) }, uOpacity: { value: 0 }, uTeff: { value: SUN_TEFF_K },
+      uAcc: { value: 0 }, uAccR: { value: 5 }, uAccH: { value: 1 }, uAccRin: { value: 1.5 }, uAccTin: { value: 30000 }, uAccSlope: { value: -0.73 }, uAccN: { value: new THREE.Vector3(0, 0, 1) }, uAccRef: { value: 14000 }, uAccRefCol: { value: new THREE.Color(1, 1, 1) }, uAccToD: { value: new THREE.Vector3(1, 0, 0) },
       uRot: { value: 0 }, uK: { value: 1 }, uC: { value: 0 }, uBeta: { value: 0 }, uPole: { value: new THREE.Vector3(0, 0, 1) },
       // the surface (scene/starsurface.js)
       uTime: { value: 0 }, uDetail: { value: 1 }, uCells: { value: 40 }, uCellsK: { value: 0 }, uGiant: { value: 0 }, uSoft: { value: 0 }, uConv: { value: 0 },
@@ -363,6 +465,7 @@ export function createStarDisc(scene, opts = {}) {
   const _pole = new THREE.Vector3();
   let poleScene = null; // the spin axis of a rotator, a unit vector in the scene
   let beScene = null; // a Be star's disc normal, scene axes
+  let accScene = null; // an accretion disc's normal (beta Lyrae's gainer: the orbit's), scene axes
   let wordsAsked = false;
   let closePairs = null;
   let pairsAsked = null;
@@ -425,6 +528,24 @@ export function createStarDisc(scene, opts = {}) {
         material.uniforms.uBeR.value = be.disc_hwhm_stars;
       }
     }
+    // An accretion disc (beta Lyrae's gainer): the star hidden inside it, so none of its own outer light; the disc's sizes in the
+    // star's radii, its plane the orbit's, its light against the donor's temperature (scene/companions.js CLOSE_PAIRS).
+    accScene = null;
+    material.uniforms.uAcc.value = 0;
+    const acc = physical.accretion;
+    if (acc && acc.outer_radius_suns > 0 && acc.normal && Number.isFinite(acc.normal.x)) {
+      const rs = physical.radiusKm / SUN_RADIUS_KM;
+      accScene = new THREE.Vector3(acc.normal.x, acc.normal.z, -acc.normal.y).normalize(); // the axis remap of scene/stage.js
+      bodyPole.copy(accScene);
+      un.uAcc.value = 1;
+      un.uAccR.value = acc.outer_radius_suns / rs; un.uAccH.value = acc.half_thickness_suns / rs; un.uAccRin.value = acc.inner_radius_suns / rs;
+      un.uAccTin.value = acc.t_inner_k; un.uAccSlope.value = acc.t_slope; un.uAccRef.value = acc.refTeffK;
+      un.uAccRefCol.value.setRGB(...kelvinToRgb(acc.refTeffK), THREE.SRGBColorSpace);
+      // the halo far off is the rim's colour, not the hidden star's
+      const tRim = acc.t_inner_k * Math.pow(acc.outer_radius_suns / acc.inner_radius_suns, acc.t_slope);
+      un.uColour.value.setRGB(...kelvinToRgb(tRim), THREE.SRGBColorSpace);
+      un.uGlare.value = 0; un.uChromo.value = 0; un.uCorona.value = 0; un.uProms.value = 0; un.uEnvelope.value = 0;
+    }
     // A flattened star: the shape, the darkening law and the axis, as the paper has them. A frame other than the Sun's is not drawn flat.
     poleScene = null;
     material.uniforms.uRot.value = 0;
@@ -469,7 +590,7 @@ export function createStarDisc(scene, opts = {}) {
           const other = next.id === pair.host.id ? pair.companion : pair.host;
           pairDisc.set(other, next.id === pair.host.id ? pair.compPhys : pair.hostPhys);
         } else if (pairDisc) pairDisc.set(null, null);
-        if (next && !closePairs && !pairsAsked) {
+        if (next && !closePairs && !pairsAsked && catalogued(next)) {
           pairsAsked = import('./companions.js').then((m) => { closePairs = m.CLOSE_PAIRS; if (record && closePairs.get(record.id)) this.set(record, physical); }).catch(() => { pairsAsked = null; });
         }
       }
@@ -488,7 +609,7 @@ export function createStarDisc(scene, opts = {}) {
         }).catch(() => {});
       }
       // A variable star's row (data/variables.json) and the light-curve model, fetched the first time a star is chosen.
-      if (record && !varAsked) {
+      if (record && !varAsked && catalogued(record)) {
         varAsked = Promise.all([import('../data/variablerows.js').then((m) => m.variableRows()), import('../sky/variables.js')])
           .then(([rows, model]) => { varRows = rows; varModel = model; placedFor = ''; })
           .catch(() => { varAsked = null; });
@@ -546,7 +667,9 @@ export function createStarDisc(scene, opts = {}) {
       // the light now over the light at maximum, from the card's model; compressed (a third power of the flux ratio) so a Mira near
       // minimum, eight magnitudes down, is a dim red ember and not a black disc; within VAR_YEARS of today, else the maximum
       let vk = 1;
-      if (varRow && varModel) {
+      // an ECLIPSING binary's star does not dim: the other one passes in front of it, which a close pair draws (Algol, beta Lyrae)
+      // and a far one cannot, so its disc keeps its light (EA, EB, EW: the card's curve is the pair's, not this disc's)
+      if (varRow && varModel && dimsWithCurve(varRow)) {
         const t = clockNow();
         const m = Math.abs(t - Date.now()) < varModel.VAR_YEARS * 365.25 * 86400e3 ? varModel.magAt(varRow, t) : null;
         // compressed by the swing: Betelgeuse's 1.6 magnitudes shown as they are, Mira's eight to a cube root, so both read
@@ -586,6 +709,11 @@ export function createStarDisc(scene, opts = {}) {
         ext = Math.max(ext, 3 * material.uniforms.uBeR.value);
         material.uniforms.uBeN.value.copy(beScene).transformDirection(camera.matrixWorldInverse);
       }
+      // an accretion disc reaches its outer radius, and its glow a little past it
+      if (accScene) {
+        ext = Math.max(ext, 1.6 * material.uniforms.uAccR.value);
+        material.uniforms.uAccN.value.copy(accScene).transformDirection(camera.matrixWorldInverse);
+      }
       material.uniforms.uMid.value = mid;
       material.uniforms.uExtent.value = ext;
       material.uniforms.uRadPx.value = radiusPx * dpr;
@@ -596,16 +724,26 @@ export function createStarDisc(scene, opts = {}) {
       mesh.visible = k > 0.003 || material.uniforms.uHaloK.value * mid > 0.003;
       // a close pair: the nearer disc is drawn over the farther (their discs are opaque, so the far one is eclipsed where they overlap)
       if (pairDisc && pairDisc.mesh) {
+        // an accretion disc is lit on the side facing its partner
+        pairDisc.toward(mesh.position, camera);
+        this.toward(pairDisc.mesh.position, camera);
         const near = mesh.position.distanceTo(camera.position) <= pairDisc.mesh.position.distanceTo(camera.position);
         mesh.renderOrder = near ? 61 : 60;
         pairDisc.mesh.renderOrder = near ? 60 : 61;
       }
     },
+    /** Point an accretion disc's lit side at `pos` (its partner's place in the scene). */
+    toward(pos, camera) {
+      if (!accScene) return;
+      material.uniforms.uAccToD.value.copy(pos).sub(mesh.position).normalize().transformDirection(camera.matrixWorldInverse);
+    },
+    /** The partner of a close pair as a sphere too (ui/labels.js places its name clear of it), or null. */
+    partnerSphere: () => (pairDisc ? pairDisc.sphere() : null),
     /** The drawn disc as a sphere in scene units {id, x, y, z, r}, or null while it is not drawn: the labels' layer hides what lies behind it (internal #275). */
-    sphere: () => (mesh.visible && radiusUnits > 0 && record ? { id: record.id, x: mesh.position.x, y: mesh.position.y, z: mesh.position.z, r: radiusUnits } : null),
+    sphere: () => (mesh.visible && radiusUnits > 0 && record ? { id: record.id, x: mesh.position.x, y: mesh.position.y, z: mesh.position.z, r: radiusUnits * (accScene ? material.uniforms.uAccR.value : 1) } : null),
     /** Radius on screen in pixels: main.js switches the catalogue's point off past HIDE_POINT_PX. */
     radiusPx: () => radiusPx,
-    state: () => ({ pair: pairDisc ? pairDisc.state() : null, id: record ? record.id : null, flattened: material.uniforms.uRot.value > 0.5, radiusKm: physical ? physical.radiusKm : null, teffK: physical ? physical.teffK : null, how: physical ? physical.how : null, radiusPx, drawn: mesh.visible, opacity: material.uniforms.uOpacity.value, variable: varRow ? { id: varRow.id, light: material.uniforms.uVar.value } : null, look: look ? look.kind : null, cells: material.uniforms.uCells.value, pole: poleScene ? [poleScene.x, poleScene.y, poleScene.z] : null }),
+    state: () => ({ pair: pairDisc ? pairDisc.state() : null, accretion: accScene ? { outerRadii: material.uniforms.uAccR.value, halfThickRadii: material.uniforms.uAccH.value, normal: [accScene.x, accScene.y, accScene.z] } : null, id: record ? record.id : null, flattened: material.uniforms.uRot.value > 0.5, radiusKm: physical ? physical.radiusKm : null, teffK: physical ? physical.teffK : null, how: physical ? physical.how : null, radiusPx, drawn: mesh.visible, opacity: material.uniforms.uOpacity.value, variable: varRow ? { id: varRow.id, light: material.uniforms.uVar.value } : null, look: look ? look.kind : null, cells: material.uniforms.uCells.value, pole: poleScene ? [poleScene.x, poleScene.y, poleScene.z] : null }),
     dispose() {
       if (pairDisc) pairDisc.dispose();
       if (scene) scene.remove(mesh);
