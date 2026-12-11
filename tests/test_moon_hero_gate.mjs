@@ -16,12 +16,20 @@ const problems = [];
 const check = (ok, msg) => { if (!ok) problems.push(msg); };
 
 const heroes = readFileSync(join(JS, 'scene/heroes.js'), 'utf8');
-const gate = /if \(own && own\.noModel && !\(record\.meta && record\.meta\.drawn === true\) && !\(\(realModelFor\(record\) \|\| \{\}\)\.file\)\) return;/;
-check(gate.test(heroes), 'heroes.js: a no-model layer lets a record through only when meta.drawn === true or its route names a file');
-check(!/own\.noModel && !\(record\.meta && record\.meta\.drawn\)\)/.test(heroes), 'heroes.js: the old truthy `drawn` gate is gone');
+check(/own && own\.noModel && !drawsOnNoModelLayer\(record\)\) return;/.test(heroes), 'heroes.js: a no-model layer draws a record only by drawsOnNoModelLayer');
+check(/noModel && !drawsOnNoModelLayer\(record\) \? 40/.test(readFileSync(join(JS, 'main.js'), 'utf8')), "main.js frames a selected record by the same rule");
+const H = await import(pathToFileURL(join(JS, 'scene/heroes.js')).href);
+const yes = () => true, no = () => false;
+check(H.noModelLetsThrough({ meta: { drawn: true } }, no) === true, 'drawn: true (Venera 9 and 10) is drawn');
+check(H.noModelLetsThrough({ meta: { drawn: 'a point on its orbit, shown at a size of its own' } }, no) === false, 'a caption string in `drawn` is not a model');
+check(H.noModelLetsThrough({ meta: {} }, yes) === true, 'a record whose route names a file is drawn');
+check(H.noModelLetsThrough(null, yes) === false, 'no record, nothing');
+check(H.drawsOnNoModelLayer({ id: 'moon-x', name: 'Himalia', klass: 'moon', meta: { drawn: 'caption' } }) === false, 'Himalia is not drawn');
+check(H.drawsOnNoModelLayer({ id: 'moon-janus', name: 'Janus', klass: 'moon', meta: { drawn: 'caption' } }) === true, 'Janus is drawn in its Cassini shape');
+check(H.drawsOnNoModelLayer({ id: 'shower-x', name: 'Perseids', klass: 'shower', meta: {} }) === false, 'a meteor shower is not drawn, and costs no route lookup');
 
 const moons = readFileSync(join(JS, 'data/moons.js'), 'utf8');
-check(/drawn: diameterKm !== null \? C\.drawnBig : C\.drawn,/.test(moons), "data/moons.js: a moon's `drawn` is its caption (if this changes, recheck the gate)");
+check(/drawn: diameterKm !== null \? C\.drawnBig : C\.drawn,/.test(moons) && (moons.match(/drawn: C\.drawn/g) || []).length >= 2, "data/moons.js: a moon's and a companion's `drawn` is a caption (if this changes, recheck the gate)");
 
 // What the gate asks of the routes: a minor moon has no file, Saturn's small moons have theirs.
 const { realModelFor } = await import(pathToFileURL(join(JS, 'scene/realmodels.js')).href);

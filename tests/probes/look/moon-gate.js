@@ -19,6 +19,7 @@ for (const name of ['Himalia', 'Sycorax', 'Janus']) {
   const row = { name, id: rec.id, model: hero ? { klass: hero.userData.klass || null, variant: hero.userData.variant || null, real: !!hero.userData.realModel, name: hero.name } : null };
   out.moons.push(row);
   if (name !== 'Janus' && hero && !hero.userData.realModel) out.problems.push(`${name}: drawn as ${hero.name} (class ${hero.userData.klass})`);
+  if (name === 'Janus' && !(hero && hero.userData.realModel)) out.problems.push('Janus: its Cassini shape was not drawn');
   await shot(`moon-${name.toLowerCase()}`, `${name} selected: ${row.model ? row.model.name : 'its mark only'}`, 300);
 }
 try { sr.select(null); } catch { /* fine */ }
