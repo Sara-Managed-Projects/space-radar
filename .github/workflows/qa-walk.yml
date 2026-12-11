@@ -1,32 +1,23 @@
 name: qa-walk
-# QA of the live sites (11 Dec 2026): a never-merged look/ branch. This run: phones, small, large and on their side.
+# QA of the live sites (11 Dec 2026): a never-merged look/ branch. This run: the rest of the external links.
 on:
   push:
     branches: ["look/qa-walk"]
 permissions:
   contents: read
 jobs:
-  walk:
+  links:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        size: ["360x740", "430x932", "844x390"]
-        shard: [0, 1, 2, 3]
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - name: Walk
-        env:
-          CHROME: /usr/bin/google-chrome
+      - name: Check each external link, politely
         run: |
-          W=${{ matrix.size }}; H=${W#*x}; W=${W%x*}
-          tools/qa-walk/run.sh "$W" "$H" ${{ matrix.shard }} 4 --mobile
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: qa-walk-${{ matrix.size }}-${{ matrix.shard }}
-          path: out/
+          set +e
+          while read -r u; do
+            [ -z "$u" ] && continue
+            c=$(curl -s -o /dev/null -L -m 25 -A "Mozilla/5.0 (compatible; SpaceRadarQA/1.0; link check)" -w "%{http_code}" "$u")
+            echo "$c $u"
+            sleep 1
+          done < tools/qa-walk/ext2.txt
+          true
