@@ -155,7 +155,7 @@ export const RULES = {
 };
 
 export const COPY = {
-  "layerSentence": { "pha": "Les 2 557 astéroïdes dont l’orbite passe à moins de 0,05 ua de celle de la Terre et qui font plus de 140 mètres environ, chacun là où il est aujourd’hui sur l’orbite de JPL. Un nom donné pour une taille et une orbite, pas une prévision." },
+  "layerSentence": { "pha": "Les 2 557 astéroïdes dont l’orbite passe à moins de 0,05 ua de celle de la Terre et qui font plus de 140 mètres environ, chacun là où il est aujourd’hui, calculé d’après l’orbite de JPL du 9 juin 2026. Un nom donné pour une taille et une orbite, pas une prévision." },
   "app": {
     "name": "Space Radar",
     "bootSky": "Construction du ciel…",
