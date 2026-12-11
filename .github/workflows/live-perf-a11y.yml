@@ -39,13 +39,14 @@ jobs:
             if [ "$SHARD" = www ]; then case "$name" in www-*) ;; *) continue ;; esac; else case "$name" in www-*) continue ;; esac; fi
             prof=$(mktemp -d)
             if [ "${MODE#*-}" = repeat ]; then
-              timeout 300 node tools/cdp.mjs "$url" /tmp/probe.js $flags --profile=$prof --block=celestrak.org,ll.thespacedevs.com >/dev/null 2>&1 || true
+              timeout 300 node tools/cdp.mjs "$url" /tmp/probe.js $flags --profile=$prof --block=celestrak.org,ll.thespacedevs.com </dev/null >/dev/null 2>&1 || true
             fi
             shot=""; [ "${MODE#*-}" = first ] && shot="--shot=out/shots/$MODE-$name.png"
-            timeout 400 node tools/cdp.mjs "$url" /tmp/probe.js $flags --profile=$prof $shot --block=celestrak.org,ll.thespacedevs.com --bytes=out/$MODE-$name.bytes.json > out/$MODE-$name.json 2> out/$MODE-$name.err || echo "fail $name"
+            timeout 400 node tools/cdp.mjs "$url" /tmp/probe.js $flags --profile=$prof $shot --block=celestrak.org,ll.thespacedevs.com --bytes=out/$MODE-$name.bytes.json </dev/null > out/$MODE-$name.json 2> out/$MODE-$name.err || echo "fail $name"
             echo "$name $(head -c 300 out/$MODE-$name.json)"
             rm -rf "$prof"
           done < tests/probes/live-perf/urls.txt
+          true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
