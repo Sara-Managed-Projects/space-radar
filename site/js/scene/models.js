@@ -829,9 +829,14 @@ function buildSatelliteComms() {
 // size and this invents none; only the seed changes.
 function buildDebris(variant, opts = {}) {
   const record = opts.record || null;
-  const seed = seedOf(`debris:${variant || (record && record.id) || 0}`);
+  // `piece` is the route's variant (data/debrispieces.js): the record, not the word, seeds the shard then.
+  const seed = seedOf(`debris:${(variant && variant !== 'piece' ? variant : null) || (record && record.id) || 0}`);
   const g = new THREE.Group();
   g.userData.realSizeM = 0.3;
+  // A fragment has no attitude control and turns about whatever axis the breakup left it on (D1, debris): faster than a
+  // spent stage, any axis. TUMBLE_RATES.fragment says what is measured.
+  g.userData.attitude = 'tumble';
+  g.userData.tumbleKind = 'fragment';
   const geo = new THREE.IcosahedronGeometry(0.5, 0);
   const p = geo.attributes.position;
   const v = new THREE.Vector3();
@@ -4049,7 +4054,7 @@ const BUILDERS = {
     // to be drawn as one. buildTelescope treats any variant but `hex` as the tube.
     'space-telescope': buildTelescope,
   },
-  debris: { default: buildDebris },
+  debris: { default: buildDebris, piece: buildDebris }, // `piece`: a route to one of the fragment files (data/debrispieces.js)
   rocket: rocketVariants(),
   probe: { default: buildProbe, 'new-horizons': buildNewHorizons, 'solar-orbiter': buildSolarOrbiter, 'mars-2020-cruise': buildMars2020Cruise },
   telescope: { default: buildTelescope, tube: buildTelescope, hex: buildJwst, jwst: buildJwst, gaia: buildGaia },
@@ -4257,6 +4262,21 @@ function orient(obj, zDir, xHint) {
   obj.quaternion.setFromRotationMatrix(_m4);
 }
 
+/**
+ * HOW FAST A DEAD THING TURNS (D1, debris), seconds a turn. Each object's period is seeded by its id and spread log-uniformly
+ * over its range, so a few turn fast and many slowly, as light curves find.
+ *   stage     MEASURED. Apparent periods from ground photometry: Kosmos-3M (SL-8) stages 115 to 968 s, Zenit (SL-16) 78 to 520 s,
+ *             Long March 4C third stages 192 to 488 s, a Tsyklon (SL-14) stage 11 to 22 s (Stromberg et al., AMOS 2023); "the
+ *             majority of rotating rocket bodies" 50 to 150 s (COSPAR 2021, 43, E2194). Envisat, the biggest dead satellite,
+ *             124 to 135 s in 2013 and 226 s by March 2017 (Sommer et al., 7th European Conference on Space Debris). 50 to 500 s
+ *             covers most of it. An apparent period can be half the true one for a long body; we draw it as given.
+ *   fragment  OURS. No published rotation period for a collision fragment was found (read 2026-12-11): a fragment is light
+ *             and uneven, so it is drawn faster than a stage, 5 to 60 s, about ANY axis (a stage turns end over end).
+ */
+export const TUMBLE_RATES = {
+  stage: { minS: 50, maxS: 500, anyAxis: false },
+  fragment: { minS: 5, maxS: 60, anyAxis: true },
+};
 /** The fastest a spent stage is let to turn, in drawn seconds per wall second: past it the clock outruns the picture (internal #425). */
 export const TUMBLE_MAX_RATE = 240;
 
@@ -4395,16 +4415,21 @@ export function updateModelAttitude(obj, record, sunDirScene, nadirScene, tMs) {
     case 'tumble': {
       // A dead stage turns end over end. The axis and the period are seeded by the id, so the
       // same stage is the same tumble on every machine, and the angle is a function of the time
-      // being DRAWN -- scrub the clock and it turns with it. 90 to 240 s a turn, which is ours:
-      // nobody publishes a tumble rate for a catalogue number. Illustrative, and still without a
-      // clock (any caller that passes no time) or when the visitor asked for less motion.
+      // being DRAWN -- scrub the clock and it turns with it. The period is from the measured range
+      // of rocket bodies (TUMBLE_RATES), not this stage's own: nobody publishes a rate for every
+      // catalogue number. Still without a clock (any caller that passes no time) or when the visitor
+      // asked for less motion.
       const s = seedOf((record && record.id) || obj.name);
       if (!obj.userData.tumble) {
         const a = hash01(s + 5) * Math.PI * 2;
+        // D1 (debris): a fragment turns about ANY axis (a cone of directions, seeded) and faster; a stage end over end, as before.
+        const rate = TUMBLE_RATES[obj.userData.tumbleKind] || TUMBLE_RATES.stage;
+        const any = rate.anyAxis ? new THREE.Vector3(hash01(s + 11) - 0.5, hash01(s + 12) - 0.5, hash01(s + 13) - 0.5) : null;
         obj.userData.tumble = {
           base: new THREE.Quaternion().setFromEuler(new THREE.Euler(hash01(s) * Math.PI * 2, hash01(s + 1) * Math.PI * 2, 0)),
-          axis: new THREE.Vector3(Math.cos(a), 0, Math.sin(a)), // across the stage's own long axis
-          periodMs: (90 + 150 * hash01(s + 9)) * 1000,
+          axis: any && any.lengthSq() > 1e-4 ? any.normalize() : new THREE.Vector3(Math.cos(a), 0, Math.sin(a)), // across the stage's own long axis
+          // log-uniform between the two ends of the measured range: a few fast, many slow, as light curves find
+          periodMs: rate.minS * Math.pow(rate.maxS / rate.minS, hash01(s + 9)) * 1000,
         };
       }
       const tu = obj.userData.tumble;

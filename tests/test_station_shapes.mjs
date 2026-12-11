@@ -8,6 +8,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { modelFor, modelVariants, disposeModels } = await import(join(ROOT, 'site/js/scene/models.js'));
 const { realModelFor } = await import(join(ROOT, 'site/js/scene/realmodels.js'));
 const { GEO_RING } = await import(join(ROOT, 'site/js/data/parsers.js'));
+// D1 (debris): a fragment keeps the debris shape -- the procedural shard or one of the fragment files (data/debrispieces.js), never a ship's file.
+const debrisShape = (e) => e === null || !!(e && e.piece && /^debris-/.test(String(e.file)));
+
 const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
 const problems = [];
 const check = (ok, msg) => { if (!ok) problems.push(msg); };
@@ -42,7 +45,7 @@ const e1 = realModelFor(soyuzRec), e2 = realModelFor(progRec), e3 = realModelFor
 // the same metres; the build is what is drawn first (tests/test_real_models.mjs holds the file).
 check(e1 && e1.build === 'soyuz' && e1.generic === true && e1.file === 'soyuz-ms.glb', `SOYUZ-MS -> build soyuz under soyuz-ms.glb, generic: ${JSON.stringify(e1)}`);
 check(e2 && e2.build === 'progress' && e2.generic === true && e2.file === 'progress-ms.glb', `PROGRESS-MS -> build progress under progress-ms.glb (batch three, public #940): ${JSON.stringify(e2)}`);
-check(e3 === null, 'Soyuz debris keeps the debris shape');
+check(debrisShape(e3), 'Soyuz debris keeps the debris shape');
 check(e4 && e4.file === 'iss.glb', 'the ISS keeps its own file (the id route wins)');
 check(realModelFor(tianhe)?.build === 'tiangong', 'CSS (TIANHE) draws the whole station');
 { const o = modelFor('satellite', 'iridium'); check(!o.userData.generic && tris(o) <= budgetOf('satellite-iridium') && Math.abs(o.userData.realSizeM - 9.4) < 0.01, `iridium builds inside budget at 9.4 m (${tris(o)} tris)`); disposeModels(o); }
@@ -53,7 +56,7 @@ for (const n of ['ONEWEB-0012', 'ONEWEB-0644']) {
   const e = realModelFor({ id: `ow-${n}`, name: n, klass: 'satellite', layer: 'active', meta: { noradId: 92000 } });
   check(e?.build === 'oneweb' && e.generic === true, `${n} is drawn as a OneWeb: ${JSON.stringify(e && e.build)}`);
 }
-check(realModelFor({ id: 'ow-deb', name: 'ONEWEB-0012 DEB', klass: 'debris', layer: 'active', meta: { noradId: 92001 } }) === null, 'OneWeb debris keeps the debris shape');
+check(debrisShape(realModelFor({ id: 'ow-deb', name: 'ONEWEB-0012 DEB', klass: 'debris', layer: 'active', meta: { noradId: 92001 } })), 'OneWeb debris keeps the debris shape');
 // Starlink: 11 131 objects, and the one row in the table that picks its shape from the record.
 // The generations differ by an array, the catalogue name does not say which, and the launch year
 // does -- for the 84 % of the constellation launched outside 2023.
@@ -71,7 +74,7 @@ for (const [year, build] of [[2019, 'starlink-v1'], [2022, 'starlink-v1'], [2023
 // A record with no launch year at all falls to the current generation rather than throwing.
 check(realModelFor({ id: 'sl-none', name: 'STARLINK-9999', klass: 'satellite', layer: 'active', meta: { noradId: 99001 } })?.build === 'starlink-v2',
   'a Starlink with no launch year gets the current generation');
-check(realModelFor({ id: 'sl-deb', name: 'STARLINK-1007 DEB', klass: 'debris', layer: 'active', meta: { noradId: 99002, launchYear: 2020 } }) === null,
+check(debrisShape(realModelFor({ id: 'sl-deb', name: 'STARLINK-1007 DEB', klass: 'debris', layer: 'active', meta: { noradId: 99002, launchYear: 2020 } })),
   'Starlink debris keeps the debris shape');
 // `resolve` must not leak to the other rows: an entry without one comes back untouched.
 check(realModelFor({ id: 'sl-ir', name: 'IRIDIUM 167', klass: 'satellite', layer: 'active', meta: { noradId: 99003, launchYear: 2019 } })?.build === 'iridium',
@@ -124,7 +127,7 @@ for (const n of ['FLOCK 4Q-16', 'FLOCK 4V-1', 'LEMUR-2-GREENBERG', 'LEMUR-1']) {
   const e = realModelFor({ id: `c-${n}`, name: n, klass: 'satellite', layer: 'active', meta: { noradId: 90001 } });
   check(e?.build === 'cubesat' && e.generic === true, `${n} is drawn as the 3U CubeSat it is`);
 }
-check(realModelFor({ id: 'c-deb', name: 'FLOCK 2E-1 DEB', klass: 'debris', layer: 'active', meta: { noradId: 90002 } }) === null, 'Flock debris keeps the debris shape');
+check(debrisShape(realModelFor({ id: 'c-deb', name: 'FLOCK 2E-1 DEB', klass: 'debris', layer: 'active', meta: { noradId: 90002 } })), 'Flock debris keeps the debris shape');
 check(realModelFor({ id: 'c-rb', name: 'FALCON 9 R/B', klass: 'rocket', layer: 'active', meta: { noradId: 90003 } })?.build === 'stage', 'the stage that launched them is still a rocket body');
 // ACS3 and the nine laser-ranging spheres, both procedural, both `norad:` rows.
 { const o = modelFor('satellite', 'solarsail'); check(!o.userData.generic && tris(o) <= budgetOf('satellite-solarsail') && Math.abs(o.userData.realSizeM - 9 * Math.SQRT2) < 0.01, `solarsail builds inside budget at the 9 m sail's diagonal (${tris(o)} tris)`); disposeModels(o); }
@@ -175,7 +178,7 @@ for (const [id, cat, name, file] of [[39634, 'SENTINEL-1A', 'Sentinel-1A', 'sent
 }
 // ALOS DEB is debris from the same spacecraft and must not take the shape: the id route has no
 // class gate, so this is asserted on the id the catalogue actually gives the debris.
-check(realModelFor({ id: 'r-35418', name: 'ALOS DEB', klass: 'debris', layer: 'active', meta: { noradId: 35418 } }) === null, 'ALOS debris keeps the debris shape');
+check(debrisShape(realModelFor({ id: 'r-35418', name: 'ALOS DEB', klass: 'debris', layer: 'active', meta: { noradId: 35418 } })), 'ALOS debris keeps the debris shape');
 // Seasat and the RADARSAT Constellation take the blade; the RISAT-2B family takes the umbrella.
 // Both by id: `risat` as a key is safe today -- the word boundary rejects TIGRISAT and BRISAT --
 // and would be wrong if RISAT-1, which flew a planar array, ever came back to the catalogue.
@@ -219,14 +222,14 @@ for (const n of ['CAPELLA-11 (ACADIA-1)', 'UMBRA-07', 'QPS-SAR-5 (TSUKUYOMI-I)',
 for (const n of ['SPACEMOBILE-001', 'SPACEMOBILE-006', 'SPACEMOBILE-010']) {
   check(realModelFor({ id: `sm-${n}`, name: n, klass: 'satellite', layer: 'visual', meta: { noradId: 16 } })?.build === 'spacemobile', `${n} gets the BlueBird shape`);
 }
-check(realModelFor({ id: 'smd', name: 'SPACEMOBILE-001 DEB', klass: 'debris', layer: 'active', meta: { noradId: 17 } }) === null, 'SpaceMobile debris keeps the debris shape');
+check(debrisShape(realModelFor({ id: 'smd', name: 'SPACEMOBILE-001 DEB', klass: 'debris', layer: 'active', meta: { noradId: 17 } })), 'SpaceMobile debris keeps the debris shape');
 check(realModelFor({ id: 'smr', name: 'FALCON 9 R/B', klass: 'rocket', layer: 'visual', meta: { noradId: 18 } })?.build === 'stage', 'the BlueBird launcher stage stays a rocket body');
-check(realModelFor({ id: 'i2', name: 'IRIDIUM 33 DEB', klass: 'debris', layer: 'active', meta: { noradId: 15 } }) === null, 'Iridium 33 debris keeps the debris shape');
+check(debrisShape(realModelFor({ id: 'i2', name: 'IRIDIUM 33 DEB', klass: 'debris', layer: 'active', meta: { noradId: 15 } })), 'Iridium 33 debris keeps the debris shape');
 check(realModelFor({ id: 'd1', name: 'CREW DRAGON 12', klass: 'satellite', layer: 'stations', meta: { noradId: 11 } })?.build === 'dragon', 'a Crew Dragon gets its shape');
 check(realModelFor({ id: 'd2', name: 'DRAGON CRS-33', klass: 'satellite', layer: 'stations', meta: { noradId: 12 } })?.build === 'dragon-cargo', 'a cargo Dragon gets its own shape, without the crew vehicle\'s pods and fins');
 check(realModelFor({ id: 's6', name: 'SENTINEL-6A', klass: 'satellite', layer: 'notable', meta: { noradId: 46984 } })?.file === 'sentinel6.glb', 'Sentinel-6A gets its own file by id');
 check(realModelFor({ id: 'oco', name: 'OCO 2', klass: 'satellite', layer: 'active', meta: { noradId: 21 } })?.file === 'oco2.glb', 'OCO 2 gets its model by name');
-check(realModelFor({ id: 'ocod', name: 'OCO 2 DEB', klass: 'debris', layer: 'active', meta: { noradId: 22 } }) === null, 'OCO 2 debris keeps the debris shape');
+check(debrisShape(realModelFor({ id: 'ocod', name: 'OCO 2 DEB', klass: 'debris', layer: 'active', meta: { noradId: 22 } })), 'OCO 2 debris keeps the debris shape');
 check(realModelFor({ id: 'cs', name: 'CLOUDSAT', klass: 'satellite', layer: 'active', meta: { noradId: 23 } })?.file === 'cloudsat.glb', 'CloudSat gets its model by name');
 check(realModelFor({ id: 'cal', name: 'CALIPSO', klass: 'satellite', layer: 'active', meta: { noradId: 24 } })?.file === 'calipso.glb', 'CALIPSO gets its model by name');
 check(realModelFor({ id: 'ic2', name: 'ICESAT-2', klass: 'satellite', layer: 'notable', meta: { noradId: 43613 } })?.file === 'icesat2.glb', 'ICESat-2 gets its own file by id');
@@ -241,7 +244,7 @@ for (const [id, name] of [[17973, 'COSMOS 1844'], [22219, 'COSMOS 2219'], [23087
 for (const [id, name] of [[18958, 'COSMOS 1933'], [22236, 'COSMOS 2221'], [14699, 'COSMOS 1536']]) {
   check(realModelFor({ id: `td-${id}`, name, klass: 'satellite', layer: 'visual', meta: { noradId: id } }) === null, `${name} is a Tselina-D and keeps the generic shape`);
 }
-check(realModelFor({ id: 'tdeb', name: 'COSMOS 2219 DEB', klass: 'debris', layer: 'active', meta: { noradId: 99901 } }) === null, 'Tselina-2 debris keeps the debris shape');
+check(debrisShape(realModelFor({ id: 'tdeb', name: 'COSMOS 2219 DEB', klass: 'debris', layer: 'active', meta: { noradId: 99901 } })), 'Tselina-2 debris keeps the debris shape');
 // The NASA science set task 9f left open. Every id here was wrong, missing or called uncertain in
 // that task; every one was answerable in one catalogue query. 44387 -- the id 9f floated for ICON
 // -- is METEOR-M2 2, so the negative case is asserted too.
@@ -267,7 +270,7 @@ check(realModelFor({ id: 'n-44387', name: 'METEOR-M2 2', klass: 'satellite', lay
 check(realModelFor({ id: 'n-41889', name: 'CYGFM06', klass: 'satellite', layer: 'active', meta: { noradId: 41889 } }) === null,
   'CYGFM06 is not in the catalogue and is not mapped');
 { const j = realModelFor({ id: 'j3', name: 'JASON-3', klass: 'satellite', layer: 'notable', meta: { noradId: 41240 } }); check(j?.file === 'jason-3.glb' && !j.generic && j.axes === 'app', 'Jason-3 draws as JPL\'s own model of Jason-3 (batch eleven), no longer the OSTM/Jason-2 sister ship'); }
-check(realModelFor({ id: 'd3', name: 'DRAGON 12 DEB', klass: 'debris', layer: 'active', meta: { noradId: 13 } }) === null, 'Dragon debris keeps the debris shape');
+check(debrisShape(realModelFor({ id: 'd3', name: 'DRAGON 12 DEB', klass: 'debris', layer: 'active', meta: { noradId: 13 } })), 'Dragon debris keeps the debris shape');
 check(realModelFor({ id: 'z1', name: 'SHENZHOU-21 (SZ-21)', klass: 'satellite', layer: 'stations', meta: { noradId: 8 } })?.build === 'shenzhou', 'a Shenzhou gets its shape');
 check(realModelFor({ id: 'z2', name: 'TIANZHOU-9', klass: 'satellite', layer: 'stations', meta: { noradId: 9 } })?.build === 'tianzhou', 'a Tianzhou gets its shape');
 check(realModelFor({ id: 'z3', name: 'CZ-2F R/B', klass: 'rocket', layer: 'active', meta: { noradId: 10 } })?.build === 'stage', 'the Shenzhou launcher stage is a rocket body, not a Shenzhou');
@@ -275,7 +278,7 @@ check(realModelFor(wentian)?.build === 'tiangong-module', 'CSS (WENTIAN) draws a
 const e5 = realModelFor(cyg);
 check(e5 && e5.build === 'cygnus' && e5.generic === true, `CYGNUS NG-24 -> build cygnus: ${JSON.stringify(e5)}`);
 check(realModelFor(cygSat) && realModelFor(cygSat).build === 'cygnus', 'a Cygnus classified satellite (the production case) gets the shape');
-check(realModelFor(cygDeb) === null, 'Cygnus debris keeps the debris shape');
+check(debrisShape(realModelFor(cygDeb)), 'Cygnus debris keeps the debris shape');
 check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 'stations', meta: { noradId: 7 } })?.build === 'soyuz', 'a Soyuz classified satellite (the production case) gets the shape');
 
 // ----------------------------------------------- THE GEOSTATIONARY RING IS AN ORBIT, NOT A LAYER
@@ -300,7 +303,7 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
 
   // Klass-gated. A spent stage or a fragment in the ring keeps the shape of what it is.
   for (const klass of ['rocket', 'debris']) {
-    check(realModelFor({ ...ring(), klass }) === null, `a ${klass} in the ring does not draw a comms bus`);
+    check(debrisShape(realModelFor({ ...ring(), klass })), `a ${klass} in the ring does not draw a comms bus`);
   }
   // And the band is the band: each threshold refused on its own.
   for (const [what, over] of [

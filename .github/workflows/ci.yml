@@ -859,6 +859,8 @@ jobs:
         run: node tests/test_debris.mjs
       - name: A minor moon is never drawn as a satellite (3D audit)
         run: node tests/test_moon_hero_gate.mjs
+      - name: A fragment drawn as one kind of piece its parent would leave, tumbling (collection D1, debris)
+        run: node tests/test_debris_pieces.mjs
       # Round three, package 5 (2026-10-07): the passport and the home's first line.
       - name: The passport, kept in this browser only (spec 0041, public #240)
         run: node tests/test_passport.mjs
