@@ -107,12 +107,18 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/kit && cd /tmp/kit && npm init -y >/dev/null
           npm install --no-audit --no-fund @gltf-transform/core@4.5.0 @gltf-transform/extensions@4.5.0 @gltf-transform/functions@4.5.0 meshoptimizer@0.22.0 >/dev/null
+          mkdir -p /tmp/out/plain && cp /tmp/out/site/models/*.glb /tmp/out/plain/
           for f in /tmp/out/site/models/*.glb; do node "$GITHUB_WORKSPACE/tools/blender/pack-glb.mjs" --keep-uv "$f" "$f.packed" && mv "$f.packed" "$f"; done
+          node -e "
+          const {NodeIO}=require('/tmp/kit/node_modules/@gltf-transform/core');const {ALL_EXTENSIONS}=require('/tmp/kit/node_modules/@gltf-transform/extensions');
+          (async()=>{const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);for (const f of require('fs').readdirSync('/tmp/out/plain')){const r=(await io.read('/tmp/out/plain/'+f)).getRoot();
+          console.log(f,'meshes',r.listMeshes().length,'prims',r.listMeshes().map(m=>m.listPrimitives().length),'textures',r.listTextures().length,'nodes',r.listNodes().length,'scene kids',r.listScenes().map(s=>s.listChildren().length));}})()"
           ls -l /tmp/out/site/models | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: smallbody-out
           path: |
             /tmp/out/site/models/
+            /tmp/out/plain/
             /tmp/out/scripts/data/smallbody-shapes.json
           retention-days: 14
