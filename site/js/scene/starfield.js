@@ -87,6 +87,11 @@ export function magToSize(mag) {
   const t = Math.min(1, Math.max(0, (MAG_MAX - mag) / (MAG_MAX - MAG_MIN)));
   return 1.0 + 5.0 * Math.pow(t, 1.6);
 }
+/** The fainter stars' alpha (scene/starfield.js buildFaint): 0.35 at 6.0, falling to a third of it by 7.5. Pure. */
+export function faintAlpha(mag) {
+  const k = Math.min(1, Math.max(0, (mag - 6.0) / 1.5));
+  return 0.35 * (1 - 0.67 * k);
+}
 /** Exported for the same test. Pure. */
 export function magToAlpha(mag) {
   const t = Math.min(1, Math.max(0, (MAG_MAX - mag) / (MAG_MAX - MAG_MIN)));
@@ -497,6 +502,56 @@ export function createStarfield(scene, opts = {}) {
     group.add(points);
   }
 
+  // ---- the fainter stars (the stars-next package) ------------------------------------------------
+  // HYG's stars between magnitude 6.0 and 7.5 (data/faintsky-a.bin to 7.0, faintsky-b.bin to 7.5: scripts/build_faint_sky.py),
+  // fetched after the first visit, as faint points on the same sphere with the same shader: since 2026-12-11 the 2k Milky Way is
+  // starless, and the sky's faint richness is the catalogue's instead of a painting's. A point at its catalogue magnitude: the
+  // smallest sprite, and an alpha that keeps falling past 6 (FAINT_ALPHA), so a 7.5 star is a third of a 6.0 one.
+  function buildFaint(buffers) {
+    const rows = [];
+    for (const buf of buffers) {
+      if (!buf || buf.byteLength < 16) continue;
+      const dv = new DataView(buf);
+      if (String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3)) !== 'SRFS') continue;
+      const n = dv.getUint32(8, true);
+      for (let i = 0; i < n && 16 + i * 6 + 6 <= buf.byteLength; i++) {
+        const o = 16 + i * 6;
+        const b = dv.getInt8(o + 5);
+        rows.push([dv.getUint16(o, true) * 360 / 65536, dv.getInt16(o + 2, true) * 90 / 32767, 6.0 + dv.getUint8(o + 4) / 100, b === -128 ? NaN : b / 50]);
+      }
+    }
+    if (!rows.length) return 0;
+    const n = rows.length;
+    const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), size = new Float32Array(n), alpha = new Float32Array(n);
+    const c = new THREE.Color();
+    rows.forEach(([ra, dec, mag, bv], i) => {
+      radecToVec(ra, dec, _v);
+      pos[i * 3] = _v.x; pos[i * 3 + 1] = _v.y; pos[i * 3 + 2] = _v.z;
+      const rgb = starTint(bv);
+      c.setRGB(rgb[0], rgb[1], rgb[2], THREE.SRGBColorSpace);
+      col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+      size[i] = magToSize(mag);
+      alpha[i] = faintAlpha(mag);
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aColour', new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
+    geo.setAttribute('aAlpha', new THREE.BufferAttribute(alpha, 1));
+    geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1.001);
+    const mat = state.stars ? state.stars.material : null;
+    if (!mat) return 0;
+    if (state.faint) { group.remove(state.faint); state.faint.geometry.dispose(); }
+    const points = new THREE.Points(geo, mat);
+    points.name = 'stars-faint';
+    points.renderOrder = RENDER_ORDER_SKY;
+    points.frustumCulled = false;
+    state.faint = points;
+    state.faintCount = n;
+    group.add(points);
+    return n;
+  }
+
   // ---- constellation lines -------------------------------------------------------------------
   function buildLines(json) {
     if (!json || !Array.isArray(json.features)) return;
@@ -609,6 +664,16 @@ export function createStarfield(scene, opts = {}) {
     setVisible(b) {
       group.visible = !!b;
     },
+    /**
+     * The fainter stars (the stars-next package): `urls` the faint files to fetch (main.js: faintsky-a on every device, -b too from
+     * tier 1), after the first visit. Resolves to how many stars were added; never throws.
+     */
+    loadFaint(urls) {
+      return ready.then(() => Promise.all((urls || []).map((u) => asArrayBuffer(u).catch(() => null))))
+        .then((bufs) => buildFaint(bufs))
+        .catch((e) => { console.warn('starfield: the faint stars did not load', e); return 0; });
+    },
+    faintCount: () => state.faintCount || 0,
     /**
      * Optional per-frame call. Pass the camera and the sky recentres at once; pass anything else
      * (main.js's loop passes the clock time) and it is a no-op, because the same work happens in

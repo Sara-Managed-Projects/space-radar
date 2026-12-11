@@ -120,6 +120,8 @@ jobs:
         run: python3 scripts/gen_systems_js.py --check && python3 scripts/gen_systems_more_js.py --check
       - name: The famous-stars mirror matches the registry
         run: python3 scripts/gen_stars_notable_js.py --check
+      - name: "the sky sphere's fainter stars: data/faintsky-*.bin match scripts/build_faint_sky.py"
+        run: python3 scripts/build_faint_sky.py --check
       - name: "the white dwarfs that circle bright stars: data/starcompanions.js matches registry/star-companions.yaml"
         run: python3 scripts/gen_star_companions_js.py --check
       - name: The level-of-detail mirror matches the registry (spec 0028)
@@ -797,6 +799,8 @@ jobs:
         run: node tests/test_spread.mjs
       - name: star colours come from the colorimetric black-body table (internal #279)
         run: node tests/test_starfield_blackbody.mjs
+      - name: "the sky sphere's fainter stars from HYG, after the first visit"
+        run: node tests/test_faint_sky.mjs
       - name: the planet hosts of the Kepler field thin with distance on the rungs (internal #285)
         run: node tests/test_glyph_farfade.mjs
       - name: a shader warm-up survives its material being disposed mid-compile (internal #325)
