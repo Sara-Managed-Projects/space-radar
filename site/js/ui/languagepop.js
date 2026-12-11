@@ -6,6 +6,7 @@
 //   shellsOf(document)                   the languages this page says have a folder of their own (/es/, /fr/ ...)
 //   languageHref(code, loc, opts)        the address of the same view in another language
 //   viewHash(hash, cam)                  the view's fragment, with where the camera stands
+//   sameDocument(href, loc)              whether a row's link would only change the fragment (then the menu reloads)
 //
 // Fetched by ui/rail.js on the first press of its language button (or the phone's More row): none of it is a first
 // visit's bytes. The popover is the What to show popover's twin (.sr-pop) with the shared set's parts (.ui-pop__head,
@@ -88,6 +89,23 @@ export function languageHref(code, loc, opts = {}) {
   return `${root}${needs ? query('lang=en') : bare}${hash}`;
 }
 
+/**
+ * True when following `href` from `loc` would not load a page: the same path and query, only the fragment new or none.
+ * Pure. Then the menu loads the page again itself (a language is read once, when the page starts).
+ */
+export function sameDocument(href, loc) {
+  try {
+    const here = new URL(String(loc.href || `https://x${loc.pathname || '/'}${loc.search || ''}`));
+    const to = new URL(String(href), here);
+    return to.origin === here.origin && to.pathname === here.pathname && to.search === here.search;
+  } catch { return false; }
+}
+
+function reloadAt(href) {
+  try { history.replaceState(history.state, '', href); } catch { /* a page that refuses: the reload still speaks the kept choice */ }
+  location.reload();
+}
+
 function el(tag, cls, text) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -130,7 +148,14 @@ export function mountLanguage(ctx, button, more) {
     a.dataset.lang = code;
     if (code === LANG) a.setAttribute('aria-current', 'true');
     // The choice is kept when the link is followed (a press, Enter, a middle click's new tab alike).
-    a.addEventListener('click', () => { sr('track', 'language_change', { lang: code }); try { localStorage.setItem(LANG_KEY, code); } catch { /* no storage: the address carries it */ } });
+    a.addEventListener('click', (e) => {
+      sr('track', 'language_change', { lang: code });
+      try { localStorage.setItem(LANG_KEY, code); } catch { /* no storage: the address carries it */ }
+      // The bare page that spoke the kept choice links English as itself plus a fragment: the browser would only
+      // scroll, not load, and the page would go on speaking the old language. Load it again, at the new address.
+      if (!e || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (sameDocument(a.href, location)) { e.preventDefault(); reloadAt(a.href); }
+    });
     list.appendChild(a);
     rows.push(a);
   }

@@ -146,5 +146,12 @@ check(!/https?:\/\//.test(code), 'the page module names no outside host; it read
 check(!/celestrak/i.test(code.replace(/celestrak-[a-z-]+/g, '')), 'and does not fetch CelesTrak (its usage policy: one download per update)');
 check(!/localStorage\.setItem|keepPlace\(/.test(code), 'it never keeps a place (that is the map\'s to do, on the visitor\'s say)');
 
+// Honest age (accuracy review, 11 Dec 2026): a saved set older than a week does not say where the station "is now"; a schedule older than 12 hours says so.
+{
+  const now = Date.parse('2026-12-11T12:00:00Z');
+  check(L.issElementsTooOld('2026-12-01T00:00:00Z', now) && !L.issElementsTooOld('2026-12-10T00:00:00Z', now) && !L.issElementsTooOld(null, now), 'ISS elements are too old after seven days, a missing epoch is not');
+  check(L.scheduleStaleWords('2026-12-11T08:00:00Z', now) === '' && L.scheduleStaleWords('2026-12-10T23:00:00Z', now) === 'The saved schedule is more than 12 hours old.' && L.scheduleStaleWords('2026-12-08T00:00:00Z', now) === 'The saved schedule is 3 days old.', 'a saved schedule says how old it is past 12 hours');
+}
 if (problems.length) { console.error('page live FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
 console.log('page live ok: the station from saved elements (latitude to 51.6, 400 to 445 km up), the words, the counts, tonight\'s planets, a place\'s eclipse and shower, and no location prompt on load');
+

@@ -379,7 +379,7 @@ missions:
     events:
       - {id: launch, date: "2013-09-07", precision: day, title: "Launch", text: "LADEE is launched on a Minotaur V from Wallops Island.", place: none, world: earth}
       - {id: orbit, date: "2013-10-06", precision: day, title: "Into orbit round the Moon", text: "LADEE goes into orbit round the Moon.", place: path, world: moon}
-      - {id: impact, date: "2014-04-18", precision: day, title: "Down on the Moon", text: "As planned, it hits the Moon on the far side, near the crater Sundman IV.", place: path, world: moon, path_at: "2014-04-18T03:59:00Z"}
+      - {id: impact, date: "2014-04-18", precision: day, title: "Down on the Moon", text: "As planned, it hits the Moon on the far side, near the crater Sundman V.", place: path, world: moon, path_at: "2014-04-18T03:59:00Z"}
 
   - id: clementine
     record: deep-clementine

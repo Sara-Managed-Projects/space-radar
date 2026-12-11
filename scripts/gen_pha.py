@@ -5,7 +5,7 @@
     python3 scripts/gen_pha.py --fixture  Horizons' heliocentric vectors for every 64th row on two days: tests/fixtures/pha_horizons.json
     python3 scripts/gen_pha.py --check    stdlib only, no network: the file is whole (columns, counts, unique ids, ranges)
 
-WHAT. Every asteroid the JPL Small-Body Database flags as potentially hazardous (the `pha` group of its Query API; 2 552 on
+WHAT. Every asteroid the JPL Small-Body Database flags as potentially hazardous (the `pha` group of its Query API; 2 557 on
 2026-11-15): its heliocentric orbit at one epoch, its absolute magnitude, its size where a measurement exists, its minimum
 orbit intersection distance with the Earth's orbit (MOID) and the day of its last observation. data/pha.js turns the rows into
 the records of the `pha` layer; the card says what it is and where the place comes from.
@@ -44,7 +44,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data" / "pha.json"
 CACHE = Path(os.environ.get("SR_SRC_CACHE", Path.home() / ".cache" / "spaceradar-src")) / "pha"
 UA = "space-radar-pha/1.0 (+https://spaceradar.ai)"
-READ = "2026-11-15"
+READ = "2026-12-11"
 EPOCH_JD = 2461200.5  # 2026-06-09 00:00 TDB: the epoch JPL's current solutions are at
 COLS = ["spk", "pdes", "name", "a", "e", "i", "om", "w", "ma", "H", "diameter", "moid", "class", "lastObs", "cc"]
 FIELDS = "spkid,pdes,name,prefix,e,a,i,om,w,ma,epoch,H,diameter,moid,class,last_obs,condition_code"
