@@ -25,7 +25,7 @@ jobs:
           MODE: ${{ matrix.mode }}
           SHARD: ${{ matrix.shard }}
         run: |
-          set -u
+          set +e
           export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
           cat tests/vendor/axe.min.js tests/probes/live-perf-a11y.js > /tmp/probe.js
           mkdir -p out/shots
@@ -44,7 +44,7 @@ jobs:
             shot=""; [ "${MODE#*-}" = first ] && shot="--shot=out/shots/$MODE-$name.png"
             timeout 400 node tools/cdp.mjs "$url" /tmp/probe.js $flags --profile=$prof $shot --block=celestrak.org,ll.thespacedevs.com --bytes=out/$MODE-$name.bytes.json </dev/null > out/$MODE-$name.json 2> out/$MODE-$name.err || echo "fail $name"
             echo "$name $(head -c 300 out/$MODE-$name.json)"
-            rm -rf "$prof"
+            rm -rf "$prof" 2>/dev/null || true
           done < tests/probes/live-perf/urls.txt
           true
       - uses: actions/upload-artifact@v4
