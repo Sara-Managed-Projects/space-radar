@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [boot-phone]
+        part: [boot-ab]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -219,6 +219,26 @@ jobs:
           done
           timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/boot-trace.js $f --block=celestrak.org,ll.thespacedevs.com --cpuprofile=out/boot.cpuprofile </dev/null > out/boot-prof.json 2> out/boot-prof.err
           tail -40 out/boot-prof.err
+      - name: Boot variants on a phone (main's served tree, gzip on the fly, three runs each)
+        if: matrix.part == 'boot-ab'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          git fetch -q origin main && git worktree add -q /tmp/main origin/main
+          ( cd /tmp/main && python3 scripts/minify_site.py --out /tmp/served --tree --esbuild auto --node node >/tmp/minify.log 2>&1 ) || tail -5 /tmp/minify.log
+          f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          port=8701
+          for v in a b c d; do
+            rm -rf /tmp/v-$v; cp -r /tmp/served /tmp/v-$v; rm -f /tmp/v-$v/index.html
+            python3 tests/probes/live-perf/variant.py /tmp/main/site/index.html /tmp/v-$v/index.html $v
+            python3 tests/probes/live-perf/gzserve.py /tmp/v-$v $port & pid=$!; sleep 1.5
+            for i in 1 2 3; do
+              timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?sw=0" tests/probes/live-perf/boot-trace.js $f --block=celestrak.org,ll.thespacedevs.com,account.spaceradar.ai </dev/null > out/boot-$v-$i.json 2>/dev/null
+              echo "variant $v run $i $(python3 -c "import json;d=json.load(open('out/boot-$v-$i.json'));j=d['sum'].get('js',{});print('lift',d['lift'],'jsKB',j.get('kb'),'jsEnd',j.get('lastEnd'),'firstJs',min([x[0] for x in d['waterfall'] if '.js' in x[3]] or [0]),'busy',d['busyBeforeMs'],'fonts',d['sum'].get('font',{}).get('n'))")"
+            done
+            kill $pid; port=$((port+1))
+          done
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
