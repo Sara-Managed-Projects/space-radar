@@ -9,6 +9,7 @@ permissions:
   contents: read
 jobs:
   media:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -32,3 +33,37 @@ jobs:
           name: models-media
           path: out/models-media
           if-no-files-found: error
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Before and after pictures
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: bash tools/qa-models/shots.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: models-shots
+          path: out/shots
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: The dead links and their candidates, with the sentence each must hold
+        run: |
+          set +e
+          while IFS='|' read -r u phrase; do
+            [ -z "$u" ] && continue
+            body=$(curl -s -L -m 30 -A "Mozilla/5.0 (compatible; SpaceRadarQA/1.0; link check)" -w "\n%{http_code}" "$u")
+            code=$(printf '%s' "$body" | tail -n1)
+            has=-; [ -n "$phrase" ] && { printf '%s' "$body" | grep -q -F "$phrase" && has=yes || has=no; }
+            echo "$code phrase:$has $u"
+            sleep 1
+          done < tools/qa-models/links.txt
+          true
