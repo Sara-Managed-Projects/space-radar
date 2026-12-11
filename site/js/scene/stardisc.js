@@ -650,7 +650,10 @@ export function createStarDisc(scene, opts = {}) {
       // the light now over the light at maximum, from the card's model; compressed (a third power of the flux ratio) so a Mira near
       // minimum, eight magnitudes down, is a dim red ember and not a black disc; within VAR_YEARS of today, else the maximum
       let vk = 1;
-      if (varRow && varModel) {
+      // an ECLIPSING binary's star does not dim: the other one passes in front of it, which a close pair draws (Algol, beta Lyrae)
+      // and a far one cannot, so its disc keeps its light (EA, EB, EW: the card's curve is the pair's, not this disc's)
+      const eclipsing = varRow && (varRow.shape === 'binary' || /^E/.test(String(varRow.type || '')));
+      if (varRow && varModel && !eclipsing) {
         const t = clockNow();
         const m = Math.abs(t - Date.now()) < varModel.VAR_YEARS * 365.25 * 86400e3 ? varModel.magAt(varRow, t) : null;
         // compressed by the swing: Betelgeuse's 1.6 magnitudes shown as they are, Mira's eight to a cube root, so both read
