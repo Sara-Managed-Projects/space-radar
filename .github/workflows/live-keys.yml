@@ -239,23 +239,23 @@ jobs:
             done
             kill $pid; port=$((port+1))
           done
-      - name: Boot before and after perf/boot-preload-early (each ref's served tree, gzip on the fly, three runs each, a phone)
+      - name: Boot before and after perf/boot-rows-lazy (each ref's served tree, gzip on the fly, three runs each, a phone)
         if: matrix.part == 'boot-pr'
         run: |
           set +e
           export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
           mkdir -p out
-          git fetch -q origin main perf/boot-preload-early
+          git fetch -q origin main perf/boot-rows-lazy
           f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
           port=8711
-          for ref in main perf/boot-preload-early; do
+          for ref in main perf/boot-rows-lazy; do
             tag=$( [ $ref = main ] && echo before || echo after )
             git worktree add -q /tmp/w-$tag origin/$ref
             ( cd /tmp/w-$tag && python3 scripts/minify_site.py --out /tmp/s-$tag --tree --esbuild auto --node node >/tmp/minify-$tag.log 2>&1 ) || tail -5 /tmp/minify-$tag.log
             python3 tests/probes/live-perf/gzserve.py /tmp/s-$tag $port & pid=$!; sleep 1.5
             for i in 1 2 3; do
               timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?sw=0" tests/probes/live-perf/boot-trace.js $f --shot=out/boot-$tag-$i.png --block=celestrak.org,ll.thespacedevs.com,account.spaceradar.ai </dev/null > out/boot-$tag-$i.json 2>/dev/null
-              echo "$tag run $i $(python3 -c "import json;d=json.load(open('out/boot-$tag-$i.json'));j=d['sum'].get('js',{});print('lift',d['lift'],'fcp',d['fcp'],'cls',d['cls'],'firstJs',min([x[0] for x in d['waterfall'] if '.js' in x[3]] or [0]),'jsEnd',j.get('lastEnd'),'jsKB',j.get('kb'))")"
+              echo "$tag run $i $(python3 -c "import json;d=json.load(open('out/boot-$tag-$i.json'));j=d['sum'].get('js',{});print('lift',d['lift'],'layers',d.get('layersReady'),'fcp',d['fcp'],'cls',d['cls'],'firstJs',min([x[0] for x in d['waterfall'] if '.js' in x[3]] or [0]),'jsEnd',j.get('lastEnd'),'jsKB',j.get('kb'))")"
             done
             kill $pid; port=$((port+1))
           done

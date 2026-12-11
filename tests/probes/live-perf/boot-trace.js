@@ -4,6 +4,8 @@ let lift = null;
 while (!document.getElementById('boot') && performance.now() - t0 < 30000) await new Promise((r) => setTimeout(r, 10));
 const seen = () => { const b = document.getElementById('boot'); return !b || b.classList.contains('gone'); };
 await new Promise((res) => { const tick = () => { if (seen()) { lift = Math.round(performance.now()); res(); } else if (performance.now() - t0 > 120000) res(); else requestAnimationFrame(tick); }; tick(); setTimeout(function poll() { if (seen()) { lift = lift || Math.round(performance.now()); res(); } else setTimeout(poll, 20); }, 20); });
+const tL = performance.now(); while (!window.__srLayersReady && performance.now() - tL < 60000) await new Promise((r) => setTimeout(r, 100));
+const layersReady = window.__srLayersReady ? Math.round(performance.now()) : null;
 await new Promise((r) => setTimeout(r, 1500));
 const nav = performance.getEntriesByType('navigation')[0];
 const res = performance.getEntriesByType('resource').map((r) => ({ u: r.name.replace(location.origin, ''), t: r.initiatorType, s: Math.round(r.startTime), e: Math.round(r.responseEnd), kb: +(r.transferSize / 1024).toFixed(1), raw: +(r.decodedBodySize / 1024).toFixed(1) }));
@@ -19,7 +21,7 @@ const topScripts = Object.entries(scriptsBefore).sort((a, b) => b[1] - a[1]).sli
 const lastJs = before.filter((r) => kind(r.u) === 'js').sort((a, b) => b.e - a.e).slice(0, 5);
 const fcpE = performance.getEntriesByType('paint').find((p) => p.name === 'first-contentful-paint');
 const cls = await new Promise((r2) => { let v = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) v += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch { } setTimeout(() => r2(+v.toFixed(4)), 300); });
-return { fcp: fcpE ? Math.round(fcpE.startTime) : null, cls, lift, html: [Math.round(nav.responseStart), Math.round(nav.responseEnd)], dcl: Math.round(nav.domContentLoadedEventEnd), sum, lastJs,
+return { layersReady, fcp: fcpE ? Math.round(fcpE.startTime) : null, cls, lift, html: [Math.round(nav.responseStart), Math.round(nav.responseEnd)], dcl: Math.round(nav.domContentLoadedEventEnd), sum, lastJs,
   longTasksBefore: lt.filter((e) => e.startTime < lift).map((e) => [Math.round(e.startTime), Math.round(e.duration)]),
   busyBeforeMs: Math.round(lt.filter((e) => e.startTime < lift).reduce((s, e) => s + e.duration, 0)), topScripts, marks,
   waterfall: before.sort((a, b) => a.s - b.s).map((r) => [r.s, r.e, r.kb, r.u.slice(0, 70)]) };
