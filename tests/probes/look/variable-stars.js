@@ -4,7 +4,7 @@
 look.probe = 'variable-stars';
 const out = { scenes: [], problems: [] };
 const guard = async (name, fn) => { try { await fn(); } catch (e) { out.problems.push(`${name}: ${String((e && e.stack) || e).slice(0, 400)}`); } };
-const disc = () => { try { const s = sr.starDisc ? sr.starDisc.state() : null; return s ? { id: s.id, drawn: s.drawn, radiusPx: Math.round(s.radiusPx), variable: s.variable || null } : null; } catch { return null; } };
+const disc = () => { try { const s = sr.starDisc ? sr.starDisc.state() : null; return s ? { id: s.id, drawn: s.drawn, radiusPx: Math.round(s.radiusPx), look: s.look, radiusKm: s.radiusKm, teffK: s.teffK, variable: s.variable || null, clock: new Date(sr.clock.now()).toISOString(), magNow: (() => { const row = rows.find((x) => x.id === (s.variable || {}).id); return row ? V.magAt(row, sr.clock.now()) : null; })() } : null; } catch (e) { return { error: String(e) }; } };
 const snap = async (name, note, ms = 5000) => { await sleep(ms); out.scenes.push({ name, note, disc: disc() }); await shot(name, note, 500); };
 const V = await import('/js/sky/variables.js');
 const rows = await (await fetch('/data/variables.json')).json().then((d) => d.rows);
