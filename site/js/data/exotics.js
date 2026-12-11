@@ -271,7 +271,9 @@ export const EXOTICS = [
     "distLyLow": 408,
     "distLyHigh": 548,
     "distLy": 478.0,
-    "massMsun": 14
+    "massMsunLow": 16.5,
+    "massMsunHigh": 19,
+    "massMsun": 17.75
   },
   {
     "id": "ss-433",
@@ -387,7 +389,7 @@ export const EXOTICS = [
     "id": "3c-279",
     "name": "3C 279",
     "kind": "quasar",
-    "why": "A quasar that flickers in visible light, radio waves and X-rays. In 1973 its jet seemed to move faster than light, an illusion from the angle we see it at.",
+    "why": "A quasar that flickers in visible light, radio waves and X-rays. In 1971 its jet seemed to move faster than light, an illusion from the angle we see it at.",
     "aliases": [
       "3C279",
       "4C -05.55",

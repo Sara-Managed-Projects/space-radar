@@ -1874,8 +1874,10 @@ const OSCULATING_CRAFT = [
     horizonsId: -121,
     // Horizons -121 header (revised 2026-09-21): six Mercury flybys 2021-2025; the 2024-09-02 note
     // on reduced electric propulsion and the one-year delay; Mercury orbit insertion 2026-Nov.
-    note: 'Six Mercury flybys behind it, it enters orbit around Mercury in November 2026, a year ' +
-      'late after a power fault weakened its thrusters.',
+    // ESA, 10 December 2026 (read 2026-12-11): orbit insertion began 21 Nov 18:24 UTC, the burn ended early on a
+    // software fault, leaving a 75-hour orbit instead of 58; MPO and Mio separated on 9 and 10 December.
+    note: 'It entered Mercury orbit on 21 November 2026, a year late; a short burn left a 75-hour ' +
+      'orbit, and its two orbiters split on 10 December.',
     aAu: 0.393399, e: 0.196236, iDeg: 6.9817, nodeDeg: 48.3583, argpDeg: 26.7043, maDeg: 162.3605,
     // 542 000 km at 30 days, 4.98 million at 60.
     drift: 'Checked against JPL’s own forecast, it is half a million km out after a month and ' +

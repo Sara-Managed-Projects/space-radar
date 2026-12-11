@@ -21,7 +21,7 @@ check(EXOTICS.filter((x) => x.kind === 'pulsar' && x.massMsun >= 1.9).length ===
 const fast = EXOTICS.find((x) => x.id === 'psr-j1748-2446ad');
 check(fast && Math.abs(1 / fast.periodS - 716.36) < 0.01, `the fastest pulsar turns 716 times a second (${fast && (1 / fast.periodS).toFixed(2)})`);
 const bet = EXOTICS.find((x) => x.id === 'betelgeuse');
-check(bet && bet.kind === 'star' && bet.distLyLow === 408 && bet.distLyHigh === 548 && bet.massMsun === 14 && bet.distance_note, 'Betelgeuse: a star with two published distances kept as a range, and a note saying why');
+check(bet && bet.kind === 'star' && bet.distLyLow === 408 && bet.distLyHigh === 548 && bet.massMsunLow === 16.5 && bet.massMsunHigh === 19 && bet.distance_note, 'Betelgeuse: a star with two published distances kept as a range, a note saying why, and the 16.5 to 19 Suns of Joyce et al. 2020');
 const mag = EXOTICS.find((x) => x.id === 'sgr-1806-20');
 check(mag && mag.kind === 'magnetar' && Math.abs(mag.periodS - 7.55592) < 1e-9 && mag.distLy === 42000, 'SGR 1806-20: the first magnetar row, with its 7.56 s period');
 check(EXOTICS.every((x) => x.source && x.why && Number.isFinite(x.raDeg) && Number.isFinite(x.decDeg) && x.distLy > 0), 'every row has a source, a why, a position and a distance');

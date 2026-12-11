@@ -59,7 +59,7 @@ export const STARS_NOTABLE = [
   {
     "proper": "Wolf 359",
     "name": "Wolf 359",
-    "why": "A red dwarf so faint it takes a large telescope, yet only Alpha Centauri, Barnard's Star and two brown dwarfs are nearer. Star Trek set a battle here.",
+    "why": "A red dwarf so faint it takes a large telescope, yet only Alpha Centauri, Barnard's Star and two brown dwarf systems are nearer. Star Trek set a battle here.",
     "source": "https://en.wikipedia.org/wiki/Wolf_359 (read 2026-09-22)",
     "gaia_dr3": "3864972938605115520",
     "plx_mas": 415.1794,

@@ -56,12 +56,12 @@
 <!-- Sources
 Sources, read on 2026-11-07:
  NASA NSSDCA fact sheets (https://nssdc.gsfc.nasa.gov/planetary/factsheet/): Earth (earthfact.html) GM 0.39860 x 10^6 km^3/s^2, volumetric mean radius 6371.000 km, escape velocity 11.186 km/s; Moon (moonfact.html) GM 0.00490 x 10^6, radius 1737.4 km, escape 2.38 km/s; Mars (marsfact.html) GM 0.042828 x 10^6, radius 3389.5 km, escape 5.03 km/s.
- Mars's moons (https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html): Phobos semimajor axis 9378 km, axis radii 13.0, 11.4, 9.1 km and mass 10.6 x 10^15 kg; Deimos 7.8, 6.0, 5.1 km and 2.4 x 10^15 kg.
+ Mars's moons (https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html): Phobos semimajor axis 9378 km, axis radii 13.0, 11.4, 9.1 km and mass 10.6 x 10^15 kg; Deimos 7.8, 6.0, 5.1 km; its mass is 1.44 x 10^15 kg from JPL's GM of 0.0000962 km^3/s^2 (https://ssd.jpl.nasa.gov/sats/phys_par/; the Mars fact sheet's older 2.4 x 10^15 kg is too high).
  Asteroids (https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html): Ceres 965 x 961 x 891 km, 939 300 x 10^15 kg; Vesta 569 x 555 x 453 km, 259 000 x 10^15 kg; Eros 33 x 13 x 13 km, 6.69 x 10^15 kg; Bennu 0.49 km, 0.000073 x 10^15 kg.
  G = 6.674 30 x 10^-11 m^3 kg^-1 s^-2 (NIST CODATA, https://physics.nist.gov/cgi-bin/cuu/Value?bg).
  The throws: Wikipedia, "Usain Bolt" (https://en.wikipedia.org/wiki/Usain_Bolt): "With a top speed of 12.32 m/s, it was the recorded fastest speed a human has ever ran"; Wikipedia, "Fastball" (https://en.wikipedia.org/wiki/Fastball): "The fastest pitch officially recognized by MLB was a 105.8 mph four-seam fastball thrown by Aroldis Chapman" (47.30 m/s); Wikipedia, "Preferred walking speed" (https://en.wikipedia.org/wiki/Preferred_walking_speed): "typically falling between 1.10 m/s and 1.65 m/s"; the 1.4 m/s here is ours, about the middle.
  Physics: a ball thrown level at speed v from the ground of a round world of radius R and pull GM follows a conic with the throw at one end of its long axis: it circles at v = sqrt(GM / R) and escapes at sqrt(2 GM / R). A world that is not round is taken here as a ball of the same volume, radius (a b c)^(1/3) from its three semi-axes, which is ours.
- Check (node): the Earth 7.91 and 11.19 km/s (NSSDCA: 11.186); the Moon 1.68 and 2.37 km/s (NSSDCA: 2.38, from an unrounded GM); Mars 3.55 and 5.03 km/s (5.03); Ceres 366 and 517 m/s; Vesta 257 and 364 m/s; Eros 7.1 and 10.0 m/s; Phobos 8.0 and 11.3 m/s; Deimos 5.1 and 7.2 m/s; Bennu 14 and 20 cm/s.
+ Check (node): the Earth 7.91 and 11.19 km/s (NSSDCA: 11.186); the Moon 1.68 and 2.37 km/s (NSSDCA: 2.38, from an unrounded GM); Mars 3.55 and 5.03 km/s (5.03); Ceres 366 and 517 m/s; Vesta 257 and 364 m/s; Eros 7.1 and 10.0 m/s; Phobos 8.0 and 11.3 m/s; Deimos 3.9 and 5.6 m/s; Bennu 14 and 20 cm/s.
  What is left out: Phobos orbits 9 378 km from Mars's centre, about 6 000 km above its ground, deep in its pull, and spins with its orbit, so the speed to leave its surface varies from place to place and is not this simple sum; Eros and Bennu are far from round. The other-worlds counterpart of the Earth-only "Throw It Faster" and "The Escape Velocity Ladder".
 Drawn: the world is the same size on the screen for all nine, not to scale; the paths are the conics above, to scale against the world's own radius; the pace is ours.
 -->
@@ -76,7 +76,7 @@ const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-s
 // Speed to circle a round world just above its ground: sqrt(GM / R); to leave it for good: sqrt(2 GM / R). Sources below.
 const G=6.6743e-11,rad=(a,b,c)=>500*Math.cbrt(a*b*c); // three diameters in km -> the radius in m of a ball of the same volume
 const WORLDS=[['the Earth',3.986e14,6.371e6],['Mars',4.2828e13,3.3895e6],['the Moon',4.9e12,1.7374e6],['Ceres',G*9.393e20,rad(965,961,891)],
- ['Vesta',G*2.59e20,rad(569,555,453)],['Eros',G*6.69e15,rad(33,13,13)],['Phobos',G*1.06e16,rad(26,22.8,18.2)],['Deimos',G*2.4e15,rad(15.6,12,10.2)],['Bennu',G*7.3e10,245]];
+ ['Vesta',G*2.59e20,rad(569,555,453)],['Eros',G*6.69e15,rad(33,13,13)],['Phobos',G*1.06e16,rad(26,22.8,18.2)],['Deimos',G*1.44e15,rad(15.6,12,10.2)],['Bennu',G*7.3e10,245]];
 const THROWS=[['WALK',1.4,'#7cc4ff',-48],['SPRINT',12.32,'#b8e986',0],['PITCH',47.3,'#ffffff',48]];
 const fmt=v=>v<1?Math.round(v*100)+' cm/s':v<10?v.toFixed(1)+' m/s':v<1000?Math.round(v)+' m/s':(v/1000).toFixed(2)+' km/s';
 const fate=(v,vc,ve)=>v>=ve?'escapes':v>=vc?'goes into orbit':'falls back';
