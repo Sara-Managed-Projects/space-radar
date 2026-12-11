@@ -900,7 +900,10 @@ export function createHeroes(scene, ctx) {
       // and the alternative -- a satellite bus drawn on the Moon -- is what it prevented once.
       const own = layer;
       // 1.9.0: but a record that carries a model of its own (data/smalllists.js `drawn`: the Venera 9 and 10 landers) is drawn.
-      if (own && own.noModel && !(record.meta && record.meta.drawn)) return;
+      // 2026-12-11 (3D audit): `drawn` must be TRUE, not any value. A moon's `meta.drawn` is its card's caption (data/moons.js), a
+      // string, and it let every minor moon through to modelFor('moon'), which has no builder and drew a comms satellite. A moon
+      // with a shape of its own (Saturn's small moons, realmodels.js) is still drawn: its route names a file.
+      if (own && own.noModel && !(record.meta && record.meta.drawn === true) && !((realModelFor(record) || {}).file)) return;
       // 0077 W3-d: and a named place on a world's ground (registry/sites.yaml `class: feature`) has nothing standing on it.
       if (record.meta && record.meta.siteKind === 'feature') return;
       const p = propagate(record, tMs);
