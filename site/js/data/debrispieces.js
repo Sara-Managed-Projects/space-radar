@@ -8,7 +8,7 @@
 //
 // WHAT IS MEASURED AND WHAT IS OURS. Nobody photographs a tracked fragment: radar sees a few centimetres to a metre of
 // something, and a catalogue name says only what it came off. What IS measured is what breakups leave. NASA and the
-// University of Florida broke a purpose-built satellite in the lab (DebriSat, 2014; about 300 000 pieces of 2 mm and up)
+// University of Florida broke a purpose-built satellite in the lab (DebriSat, 2014; "close to 300,000 fragments of size 2 mm and larger", ODQN 29-1)
 // and sorted every piece into six shapes: flat plate, bent plate, straight rod, bent rod, lump ("nugget") and flexible
 // (multi-layer insulation). Below 2 cm flat plates lead, mostly carbon-fibre composite; above 2 cm lumps lead, mostly
 // metal (NASA ODPO, Orbital Debris Quarterly News 28-4, 2024; Cowardin et al., AMOS 2023). No share per shape was
@@ -31,15 +31,16 @@ export const DEBRIS_PIECES = {
   'nozzle-shard': { file: 'debris-nozzle-shard.glb', name: 'a piece of a rocket nozzle', sizeM: 0.7 },
 };
 
-/** A satellite's breakup: plates (composite, honeycomb, array) and lumps most -- above 2 cm DebriSat's lumps were the most
- * numerous, mostly metal -- then blanket, struts and a boom. */
-export const PAYLOAD_POOL = ['cfrp-plate', 'cfrp-plate', 'honeycomb', 'solar-shard', 'mli-gold', 'mli-silver', 'strut', 'boom', 'box-chunk', 'box-chunk'];
+/** A satellite's breakup. Tracked pieces are 10 cm and up, and above 2 cm DebriSat's lumps were the most numerous (mostly
+ * metal), so the lump is the commonest entry; one each of the plates (composite, honeycomb, array), two of blanket, a strut and
+ * a boom. The shares are OURS. */
+export const PAYLOAD_POOL = ['cfrp-plate', 'honeycomb', 'solar-shard', 'mli-gold', 'mli-silver', 'strut', 'boom', 'box-chunk', 'box-chunk', 'box-chunk'];
 /** A stage's breakup: its tank wall most, then domes, struts, blanket and engine parts. */
 export const STAGE_POOL = ['tank-skin', 'tank-skin', 'tank-skin', 'dome-piece', 'dome-piece', 'strut', 'mli-silver', 'nozzle-shard', 'cfrp-plate', 'tank-skin'];
 
 // The launcher words a stage's fragments carry in CelesTrak's names (SL-14 DEB, CZ-4 DEB, DELTA 1 DEB, THOR ABLESTAR DEB,
 // TITAN 3C TRANSTAGE DEB, ATLAS 5 CENTAUR DEB, BREEZE-M DEB, PEGASUS DEB...). A whole word at the start of the name.
-const STAGE_WORDS = /^(sl-\d+|cz-\d+[a-z]?|delta|atlas|ariane|pegasus|titan|thor|thorad|agena|centaur|scout|minotaur|taurus|falcon|electron|h-1|h-2a?|h-2b|h3|pslv|gslv|lvm3|breeze|briz|fregat|blok|kosmos-3m|tsyklon|zenit|proton|soyuz|vega|epsilon|long march|kuaizhou|ceres|zhuque|hyperbola|antares|vanguard|juno)\b/i;
+const STAGE_WORDS = /^(sl-\d+|cz-\d+[a-z]?|delta|atlas|ariane|pegasus|titan|thor|thorad|agena|centaur|scout|minotaur|taurus|falcon|electron|h-1|h-2a?|h-2b|h3|pslv|gslv|lvm3|breeze|briz|fregat|blok|kosmos-3m|tsyklon|zenit|proton-m|vega|epsilon|long march|kuaizhou|ceres|zhuque|hyperbola|antares)\b/i;
 
 export function fromStage(name) {
   return STAGE_WORDS.test(String(name || '').trim());

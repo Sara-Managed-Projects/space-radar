@@ -58,7 +58,7 @@ for (let n = 30000; n < 30400; n += 1) {
 check(seenPayload.size === new Set(DP.PAYLOAD_POOL).size, `400 satellite fragments drew ${seenPayload.size} kinds of piece; every kind in the pool should appear`);
 check(seenStage.size === new Set(DP.STAGE_POOL).size, `400 stage fragments drew ${seenStage.size} kinds of piece`);
 for (const [name, stage] of [['SL-14 DEB', true], ['DELTA 1 DEB', true], ['THOR ABLESTAR DEB', true], ['BREEZE-M DEB', true], ['ATLAS 5 CENTAUR DEB', true],
-  ['COSMOS 2251 DEB', false], ['IRIDIUM 33 DEB', false], ['NOAA 16 DEB', false], ['FENGYUN 1C DEB', false], ['DMSP 5D-2 F13 DEB', false]]) {
+  ['COSMOS 2251 DEB', false], ['SOYUZ-MS 22 DEB', false], ['PROGRESS-MS 20 DEB', false], ['VANGUARD 2 DEB', false], ['PROTON 4 DEB', false], ['SL-4 DEB', true], ['IRIDIUM 33 DEB', false], ['NOAA 16 DEB', false], ['FENGYUN 1C DEB', false], ['DMSP 5D-2 F13 DEB', false]]) {
   check(DP.fromStage(name) === stage, `${name}: fromStage should be ${stage}`);
 }
 
@@ -76,7 +76,11 @@ if (rates) {
   const [, s0, s1, f0, f1] = rates.map(Number);
   // Stromberg et al., AMOS 2023: SL-8 115 to 968 s, SL-16 78 to 520 s, CZ-4C 192 to 488 s; most rotating rocket bodies 50 to 150 s.
   check(s0 >= 10 && s1 <= 1000 && s0 < s1, `a stage's range ${s0}..${s1} s must sit inside the measured 11..968 s`);
-  check(f1 <= s1 && f0 < f1 && f0 >= 1, `a fragment's range ${f0}..${f1} s must be faster than a stage's and not a strobe`);
+  check(f1 <= s1 && f0 < f1 && f0 >= 1, `a fragment's range ${f0}..${f1} s must be faster than a stage's`);
+}
+// Not a strobe on a fast clock: the cap on drawn seconds per wall second scales with the period (internal #425's 90 s turn).
+check(models.includes('TUMBLE_MAX_RATE * Math.min(1, tu.periodMs / 90000)'), 'the tumble cap must scale with the period, or a 5 s fragment strobes on a fast clock');
+{
 }
 check(/function buildDebris[\s\S]{0,700}userData\.attitude = 'tumble'[\s\S]{0,120}tumbleKind = 'fragment'/.test(models), 'buildDebris must tumble as a fragment');
 check(/debris: \{ default: buildDebris, piece: buildDebris \}/.test(models), 'the debris row must have the `piece` variant the route builds');

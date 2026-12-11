@@ -303,7 +303,7 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
 
   // Klass-gated. A spent stage or a fragment in the ring keeps the shape of what it is.
   for (const klass of ['rocket', 'debris']) {
-    check(debrisShape(realModelFor({ ...ring(), klass })), `a ${klass} in the ring does not draw a comms bus`);
+    check(klass === 'debris' ? debrisShape(realModelFor({ ...ring(), klass })) : realModelFor({ ...ring(), klass }) === null, `a ${klass} in the ring does not draw a comms bus`);
   }
   // And the band is the band: each threshold refused on its own.
   for (const [what, over] of [

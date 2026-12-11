@@ -2371,7 +2371,7 @@ function buildRocket(variant) {
  *
  * +Y is the stage's axis, as it is for a rocket, and the engine is at -Y. It TUMBLES
  * (updateModelAttitude `tumble`): a dead stage has no attitude control, and the slow end-over-end
- * turn is why one flashes in the sky. The rate is ours and illustrative.
+ * turn is why one flashes in the sky. The period is drawn from the measured range of rocket bodies (TUMBLE_RATES).
  */
 const STAGE_LEN_M = 12.68;
 function buildUpperStage() {
@@ -4270,8 +4270,8 @@ function orient(obj, zDir, xHint) {
  *             majority of rotating rocket bodies" 50 to 150 s (COSPAR 2021, 43, E2194). Envisat, the biggest dead satellite,
  *             124 to 135 s in 2013 and 226 s by March 2017 (Sommer et al., 7th European Conference on Space Debris). 50 to 500 s
  *             covers most of it. An apparent period can be half the true one for a long body; we draw it as given.
- *   fragment  OURS. No published rotation period for a collision fragment was found (read 2026-12-11): a fragment is light
- *             and uneven, so it is drawn faster than a stage, 5 to 60 s, about ANY axis (a stage turns end over end).
+ *   fragment  OURS: 5 to 60 s, about ANY axis (a stage turns end over end), chosen by us and not taken from a measurement. A
+ *             fragment is light and uneven, so it is drawn faster than a stage.
  */
 export const TUMBLE_RATES = {
   stage: { minS: 50, maxS: 500, anyAxis: false },
@@ -4422,7 +4422,8 @@ export function updateModelAttitude(obj, record, sunDirScene, nadirScene, tMs) {
       const s = seedOf((record && record.id) || obj.name);
       if (!obj.userData.tumble) {
         const a = hash01(s + 5) * Math.PI * 2;
-        // D1 (debris): a fragment turns about ANY axis (a cone of directions, seeded) and faster; a stage end over end, as before.
+        // D1 (debris): a fragment turns about ANY axis (seeded) and faster; a stage end over end, as before. The cap on a fast clock
+        // scales with the period, so a 5 s fragment turns no faster on screen than a 90 s stage did (TUMBLE_MAX_RATE says why).
         const rate = TUMBLE_RATES[obj.userData.tumbleKind] || TUMBLE_RATES.stage;
         const any = rate.anyAxis ? new THREE.Vector3(hash01(s + 11) - 0.5, hash01(s + 12) - 0.5, hash01(s + 13) - 0.5) : null;
         obj.userData.tumble = {
@@ -4433,7 +4434,7 @@ export function updateModelAttitude(obj, record, sunDirScene, nadirScene, tMs) {
         };
       }
       const tu = obj.userData.tumble;
-      const angle = Number.isFinite(tMs) && !lessMotion() ? tumblePhase(tu.state || (tu.state = {}), tMs, typeof performance !== 'undefined' ? performance.now() : NaN, tu.periodMs) : 0;
+      const angle = Number.isFinite(tMs) && !lessMotion() ? tumblePhase(tu.state || (tu.state = {}), tMs, typeof performance !== 'undefined' ? performance.now() : NaN, tu.periodMs, TUMBLE_MAX_RATE * Math.min(1, tu.periodMs / 90000)) : 0;
       obj.quaternion.copy(tu.base).multiply(_q.setFromAxisAngle(tu.axis, angle));
       break;
     }
