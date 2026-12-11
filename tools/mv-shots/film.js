@@ -4,7 +4,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const t0 = Date.now();
 while (!(window.__mv && document.body.dataset.ready === '1') && Date.now() - t0 < 180000) await wait(1000);
 if (!window.__mv) return { failed: 'no __mv' };
-for (let i = 0; i < 8; i++) { const b = [...document.querySelectorAll('button')].find((b) => /^only essentials?/i.test((b.textContent || '').trim()) && b.offsetParent); if (b) { b.click(); break; } await wait(1000); }
+const deepButtons = (root = document) => { const out = [...root.querySelectorAll('button')]; for (const el of root.querySelectorAll('*')) if (el.shadowRoot) out.push(...deepButtons(el.shadowRoot)); return out; };
+for (let i = 0; i < 8; i++) { const b = deepButtons().find((b) => /^only essentials?/i.test((b.textContent || '').trim()) && b.getClientRects().length); if (b) { b.click(); break; } await wait(1000); }
 const out = { w: innerWidth, h: innerHeight, shots: [] };
 const at = { laser: [2.4, 3.2], orbital: [2.4, 3.2, 4, 5.2, 6.4] };
 const STEP = 4; // every 4th frame: the session steps 0.13 s at a time, fast enough on a software renderer
