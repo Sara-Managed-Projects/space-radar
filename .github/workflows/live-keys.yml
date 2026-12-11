@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [boot-pr]
+        part: [sprint]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -269,6 +269,23 @@ jobs:
             done
             kill $pid
           done
+      - name: Sprint pages on a phone (390, Slow 4G, CPU x4), three runs each, live
+        if: matrix.part == 'sprint'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out/shots
+          cat tests/vendor/axe.min.js tests/probes/live-perf/cta.js > /tmp/cta.js
+          f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            for i in 1 2 3; do
+              shot=""; [ $i = 1 ] && shot="--shot=out/shots/sprint-$name.png"
+              timeout 300 node tools/cdp.mjs "$url" /tmp/cta.js $f $shot --block=celestrak.org,ll.thespacedevs.com </dev/null > out/sprint-$name-$i.json 2>/dev/null
+              echo "$name $i $(python3 -c "import json;d=json.load(open('out/sprint-$name-$i.json'));print({k:d[k] for k in ('cta','ctaVisible','ctaUsable','fcp','lcp','cls','kb','js','smallN')})" 2>&1 | tail -1)"
+            done
+            python3 -c "import json;d=json.load(open('out/sprint-$name-1.json'));print('   lcpEl',d['lcpEl'],'heavy',d['heavy'],'long',d['longTasks']);print('   small',d['small']);print('   axe',d['axe'])" 2>&1 | tail -3
+          done < tests/probes/live-perf/sprint.txt
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:

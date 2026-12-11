@@ -1,0 +1,6 @@
+geminids https://www.spaceradar.ai/events/geminids-2026.html
+tree https://tree.spaceradar.ai/
+tree-build https://tree.spaceradar.ai/?build=1
+plan https://account.spaceradar.ai/plan/
+plan-de https://account.spaceradar.ai/de/plan/
+reminders https://account.spaceradar.ai/reminders/
