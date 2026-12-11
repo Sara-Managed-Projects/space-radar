@@ -215,7 +215,13 @@ export const VISUAL_CLASSES = [
 "asteroid-kleopatra",
 "asteroid-mithra",
 "asteroid-golevka",
-"asteroid-1996hw1"
+"asteroid-1996hw1",
+"smallbody-spinning-top",
+"smallbody-contact-binary",
+"smallbody-elongated",
+"smallbody-cratered",
+"smallbody-diamond",
+"smallbody-wedge"
 ],
 "model_kinds": [
 "asteroid-generic"
