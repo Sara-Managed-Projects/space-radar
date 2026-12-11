@@ -1,0 +1,92 @@
+# The white dwarfs that circle bright stars (the stars-next package): a star of their own on the map, at its measured place on
+# its measured orbit round the star it belongs to.
+#
+# WHY THIS FILE EXISTS. Sirius is the brightest star in the night sky and its card says a white dwarf circles it; the map had no
+# Sirius B. HYG has no row for a companion this close to its star (Hipparcos could not separate them), so the place comes from the
+# visual orbit: the papers' elements, solved by Kepler's equation at the clock's instant (scene/companions.js).
+#
+# FIELDS.
+#   id, name     the record's id and the name a person uses
+#   host_hip     the bright star it circles, by Hipparcos number (its record is `hip-<host_hip>`)
+#   orbit        the RELATIVE visual orbit of the companion round its host, as the paper's table gives it: period_yr, a_arcsec,
+#                e, i_deg, node_deg (position angle of the ascending node, equinox J2000), omega_deg (argument of periastron),
+#                periastron_yr (the date of periastron, a fractional year), and plx_mas: the parallax the paper adopts, which turns
+#                the arcseconds into au. THE SIDE ALONG OUR LINE OF SIGHT IS NOT MEASURED: an astrometric orbit cannot tell
+#                whether the companion is in front of the plane of the sky or behind it, and neither paper resolves it with radial
+#                velocities (Bond et al. 2017 section V.2 does not say; Bond et al. 2015 section V.2: "We did not use RV information
+#                in our orbital solution"). The convention used is z = a (C X + H Y) with z away from us; scene/companions.js and the
+#                card say the depth is one of two mirror images.
+#   radius_suns, teff_k   the white dwarf's radius and effective temperature, from the same paper
+#   spect        its class
+#   source       the paper, and where in it each number is
+#   anchor, partner_mass_suns   (a wide pair, 40 Eridani) the white dwarf's measured offset from the host at an epoch, arcseconds north
+#                and east (Gaia DR3 positions), and its partner's mass; its `orbit` is then the PARTNER's round it, and it moves by its
+#                share of that orbit since the epoch (scene/companions.js placeKm)
+version: 1
+read_on: 2026-12-10
+
+companions:
+  - id: sirius-b
+    name: Sirius B
+    host_hip: 32349
+    spect: DA           # a hydrogen atmosphere: the pure-hydrogen model fit of section VIII
+    radius_suns: 0.008098
+    teff_k: 25369
+    mass_suns: 1.018
+    host_mass_suns: 2.063
+    orbit:
+      period_yr: 50.1284
+      a_arcsec: 7.4957
+      e: 0.59142
+      i_deg: 136.336
+      node_deg: 45.400
+      omega_deg: 149.161
+      periastron_yr: 1994.5715
+      plx_mas: 378.9
+    source: "Bond et al. 2017, ApJ 840, 70 (arXiv:1703.10625): orbit Table 4 (J2000); parallax section VI.1 and Table 5 (weighted mean 378.9 +/- 1.4 mas); masses section VI.2, Table 6; Sirius B's Teff, radius section VIII (read 2026-12-10)"
+
+  - id: procyon-b
+    name: Procyon B
+    host_hip: 37279
+    spect: D            # a white dwarf; its finer class is not in this paper
+    radius_suns: 0.01232
+    teff_k: 7740
+    mass_suns: 0.592
+    host_mass_suns: 1.478
+    orbit:
+      period_yr: 40.840
+      a_arcsec: 4.3075
+      e: 0.39785
+      i_deg: 31.408
+      node_deg: 100.683
+      omega_deg: 89.23
+      periastron_yr: 1968.076
+      plx_mas: 285.0
+    source: "Bond et al. 2015, ApJ 813, 106 (arXiv:1510.00485): orbit Table 8; parallax section V.1 and Table 9 (weighted mean 285.0 +/- 0.7 mas); masses abstract and Table 10; Procyon B's radius and Teff section VIII.1 (read 2026-12-10)"
+
+  - id: 40-eri-b
+    name: 40 Eridani B
+    host_hip: 19849
+    spect: D            # a white dwarf
+    radius_suns: 0.01308
+    teff_k: 17200
+    mass_suns: 0.575
+    partner_mass_suns: 0.2041
+    # The white dwarf's place relative to 40 Eri A in Gaia DR3 (epoch 2016.0): A is source 3195919528989223040 (ra 63.80795300602, dec
+    # -7.66807781502), B is 3195919254111315712 (ra 63.83078752438, dec -7.67295213541), queried from the Gaia archive 2026-12-11. C,
+    # source 3195919254111314816, lies 8.4 arcsec from B at position angle 331.3, as Mason et al. measured C from B in 2017 (331.4): so
+    # B and C are told apart, and the orbit below is C's round B. Offset east = delta ra cos(dec), north = delta dec.
+    anchor:
+      epoch_yr: 2016.0
+      north_arcsec: -17.548
+      east_arcsec: 81.469
+    orbit:
+      period_yr: 230.09
+      a_arcsec: 6.931
+      e: 0.43
+      i_deg: 107.53
+      node_deg: 151.44
+      omega_deg: 318.2
+      periastron_yr: 1847.6
+      plx_mas: 200.62
+    source: "Mason, Hartkopf & Miles 2017 (arXiv:1707.03635): the B-C orbit Table 4 (equinox 2000), masses B 0.575 and C 0.2041 Suns (abstract, section III), parallax 200.62 mas (van Leeuwen 2007, their Table 4); 40 Eri B's Teff 17 200 K and radius 0.01308 Suns: Bond et al. 2017 (arXiv:1709.00478), section IV and Table 1; the place of B from A: Gaia DR3 (read 2026-12-11)"

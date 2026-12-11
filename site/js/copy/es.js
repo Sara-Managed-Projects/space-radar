@@ -5379,6 +5379,11 @@ Object.assign(COPY, {
 // b200-f4-cards: end
 // b200-f3-stars: begin -- deep time, the variable stars and the turning black holes (copy/en.stars.js, forge #141, #142, #149), machine-drafted
 Object.assign(COPY, {
+  "companions": {
+    "sirius-b": "Una enana blanca del tamaño de la Tierra con la masa del Sol, que gira alrededor de Sirio cada 50 años. Su lugar es la órbita medida; su profundidad no está medida.",
+    "procyon-b": "Una enana blanca fría que gira alrededor de Proción cada 41 años: 0,6 masas solares en una esfera algo mayor que la Tierra. Su profundidad en nuestra línea de visión no está medida.",
+    "40-eri-b": "Una enana blanca y su compañera enana roja, que giran una alrededor de la otra cada 230 años, a 415 ua de 40 Eridani A. Su profundidad en nuestra línea de visión no está medida.",
+  },
   "rotators": {
     "widthEq": "Ancho en el ecuador",
     "widthPole": "Ancho de polo a polo",

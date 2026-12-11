@@ -5604,6 +5604,11 @@ Object.assign(COPY, {
 // b200-f4-cards: end
 // b200-f3-stars: begin -- deep time, the variable stars and the turning black holes (copy/en.stars.js, forge #141, #142, #149), machine-drafted
 Object.assign(COPY, {
+  "companions": {
+    "sirius-b": "Uma anã branca do tamanho da Terra com a massa do Sol, que orbita Sírius a cada 50 anos. Sua posição é a órbita medida; sua profundidade não foi medida.",
+    "procyon-b": "Uma anã branca fria que orbita Prócion a cada 41 anos: 0,6 massa solar numa esfera um pouco maior que a Terra. Sua profundidade na nossa linha de visada não foi medida.",
+    "40-eri-b": "Uma anã branca e sua companheira anã vermelha, que giram uma em torno da outra a cada 230 anos, a 415 ua de 40 Eridani A. Sua profundidade na nossa linha de visada não foi medida.",
+  },
   "rotators": {
     "widthEq": "Largura no equador",
     "widthPole": "Largura de polo a polo",

@@ -72,6 +72,12 @@ Object.assign(COPY, {
     },
   },
   // data/starrotators.js: a star measured to be flattened by its spin (Vega, Altair, Regulus, Rasalhague), on its card.
+  // scene/companions.js: the white dwarfs that circle bright stars, one line each on their card (registry/star-companions.yaml).
+  companions: {
+    'sirius-b': 'A white dwarf the size of the Earth with the mass of the Sun, circling Sirius every 50 years. Its place is the measured orbit; its depth is not measured.',
+    'procyon-b': 'A cool white dwarf circling Procyon every 41 years: 0.6 Suns in a ball a little larger than the Earth. Its depth along our line of sight is not measured.',
+    '40-eri-b': 'A white dwarf and its red dwarf partner, circling each other every 230 years, 415 au from 40 Eridani A. Their depth along our line of sight is not measured.',
+  },
   rotators: {
     widthEq: 'Width across the equator',
     widthPole: 'Width pole to pole',

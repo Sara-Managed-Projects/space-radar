@@ -143,6 +143,17 @@ export function createStarNames(opts = {}) {
     } catch (e) { console.warn('stars3d: the IAU names did not load', e); }
     // 0079 r15-a45: end
     records = recordsFromNames(namedRows).concat(noDistance); // 0079 r15-a45
+    // The white dwarfs that circle bright stars (registry/star-companions.yaml, the stars-next package): records of their own at their
+    // places on their orbits, with the card's words in the page's language. Not in a test's doc-fed load; a miss leaves the names as they were.
+    if (!opts.namesDoc) {
+      try {
+        const [c, d] = await Promise.all([import('./companions.js'), import('../data/starcompanions.js'), import('../copy/en.stars.js')]);
+        const { COPY } = await import('../copy/en.js');
+        const hosts = new Map(records.map((r) => [r.id, r]));
+        const words = (id) => (COPY.companions && COPY.companions[id]) || null;
+        records = records.concat(c.companionRecords(d.STAR_COMPANIONS, hosts, opts.tMs ? opts.tMs() : Date.now(), words));
+      } catch (e) { console.warn('stars3d: the companions did not load', e); }
+    }
     byIndex = new Map(records.filter((r) => r.meta.starIndex >= 0).map((r) => [r.meta.starIndex, r])); // 0079 r15-a45
     landed();
     return records;
