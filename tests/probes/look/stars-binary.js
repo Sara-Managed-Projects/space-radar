@@ -13,7 +13,7 @@ await stage('stellar', 9000);
 for (const id of ['exoplanets', 'systems', 'exotics', 'extremes-more', 'pulsars', 'beyond-more', 'quasars', 'deep-sky']) { try { sr.setLayerOn(id, false); } catch { /* not on this build */ } }
 const rec = (id) => sr.recordById(id) || sr.stars3d.records().find((r) => r.id === id) || null;
 const scenePos = (r) => { const v = { x: 0, y: 0, z: 0 }; const p = sr.stage.toScene(r.pos, r.frame || 'sun-inertial', sr.stage.tMs); return p ? { x: p.x, y: p.y, z: p.z } : v; };
-for (const [host, wd, label] of [['hip-32349', 'sirius-b', 'Sirius'], ['hip-37279', 'procyon-b', 'Procyon']]) {
+for (const [host, wd, label] of [['hip-32349', 'sirius-b', 'Sirius'], ['hip-37279', 'procyon-b', 'Procyon'], ['hip-19849', '40-eri-b', '40 Eridani']]) {
   await guard(wd, async () => {
     const A = rec(host), B = rec(wd);
     if (!A || !B) { out.problems.push(`${wd}: no record (${!!A}, ${!!B})`); return; }

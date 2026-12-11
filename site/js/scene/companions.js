@@ -82,10 +82,34 @@ export function skyBasis(u) {
 
 /** The companion's place in km, sun-inertial, at `tMs`, from its host's place `hostPosKm`. Pure. */
 export function placeKm(row, hostPosKm, tMs) {
-  const rel = relativeOrbit(row.orbit, yearOf(tMs));
   const b = skyBasis(hostPosKm);
-  const k = (i) => (rel.north * b.north[i] + rel.east * b.east[i] + rel.depth * b.away[i]) * AU_KM;
+  let n, e, d;
+  if (row.anchor) {
+    // A WIDE PAIR (40 Eridani): the white dwarf's measured offset from the host at an epoch (Gaia DR3, `anchor`), moved since then
+    // by its share of its own orbit with its partner. The orbit is the partner's round the white dwarf (`orbit_of: partner`), so the
+    // white dwarf moves the other way, by the partner's mass over the pair's: B(t) = B(epoch) + mC / (mB + mC) (rel(epoch) - rel(t)).
+    // The pair's place relative to the host is held where Gaia measured it (no orbit of the pair round the host exists).
+    const auPerArcsec = 1000 / row.orbit.plx_mas;
+    const k = row.partner_mass_suns / (row.mass_suns + row.partner_mass_suns);
+    const r0 = relativeOrbit(row.orbit, row.anchor.epoch_yr), rt = relativeOrbit(row.orbit, yearOf(tMs));
+    n = row.anchor.north_arcsec * auPerArcsec + k * (r0.north - rt.north);
+    e = row.anchor.east_arcsec * auPerArcsec + k * (r0.east - rt.east);
+    d = k * (r0.depth - rt.depth);
+  } else {
+    const rel = relativeOrbit(row.orbit, yearOf(tMs));
+    n = rel.north; e = rel.east; d = rel.depth;
+  }
+  const k = (i) => (n * b.north[i] + e * b.east[i] + d * b.away[i]) * AU_KM;
   return { x: hostPosKm.x + k(0), y: hostPosKm.y + k(1), z: hostPosKm.z + k(2) };
+}
+
+/** A wide pair's partner (40 Eridani C) in km, sun-inertial: the white dwarf's place plus the orbit of the partner round it. Pure. */
+export function partnerKm(row, hostPosKm, tMs) {
+  const p = placeKm(row, hostPosKm, tMs);
+  const b = skyBasis(hostPosKm);
+  const rel = relativeOrbit(row.orbit, yearOf(tMs));
+  const k = (i) => (rel.north * b.north[i] + rel.east * b.east[i] + rel.depth * b.away[i]) * AU_KM;
+  return { x: p.x + k(0), y: p.y + k(1), z: p.z + k(2) };
 }
 
 /** Absolute visual magnitude from radius and temperature: L = R^2 (T / 5 772)^4, M_bol = 4.74 - 2.5 log L, minus the BC. Pure. */
@@ -133,6 +157,7 @@ export function companionRecords(rows, hostById, tMs, words = () => null) {
         cite: row.source,
         // The place again at another instant (scene/stars3d.js rebuild, on a stage change): the orbit moves it.
         placeAt: (t) => placeKm(row, host.pos, t),
+        partnerAt: row.anchor ? (t) => partnerKm(row, host.pos, t) : null,
         orbit: row.orbit,
         radiusKm: row.radius_suns * SUN_RADIUS_KM,
       },

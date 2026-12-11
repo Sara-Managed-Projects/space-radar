@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _genmirror import Mirror, pick  # noqa: E402
 
-FIELDS = ("id", "name", "host_hip", "spect", "radius_suns", "teff_k", "mass_suns", "host_mass_suns", "orbit", "source")
+FIELDS = ("id", "name", "host_hip", "spect", "radius_suns", "teff_k", "mass_suns", "host_mass_suns", "partner_mass_suns", "anchor", "orbit", "source")
 
 
 def render(doc: dict) -> list:
