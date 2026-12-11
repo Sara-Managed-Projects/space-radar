@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [lcp-desktop, lcp-phone]
+        part: [boot-phone]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -206,6 +206,19 @@ jobs:
           done
         env:
           PART: ${{ matrix.part }}
+      - name: The map's boot on a phone, live (three runs, then one with a CPU profile)
+        if: matrix.part == 'boot-phone'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          for i in 1 2 3; do
+            timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/boot-trace.js $f --block=celestrak.org,ll.thespacedevs.com --bytes=out/boot-$i.bytes.json </dev/null > out/boot-$i.json 2>/dev/null
+            echo "run $i $(python3 -c "import json;d=json.load(open('out/boot-$i.json'));print('lift',d['lift'],'html',d['html'],'dcl',d['dcl'],'busy',d['busyBeforeMs'],'sum',d['sum'])")"
+          done
+          timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/boot-trace.js $f --block=celestrak.org,ll.thespacedevs.com --cpuprofile=out/boot.cpuprofile </dev/null > out/boot-prof.json 2> out/boot-prof.err
+          tail -40 out/boot-prof.err
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
