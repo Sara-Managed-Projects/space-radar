@@ -1372,7 +1372,7 @@ export const MISSIONS = [
         "date": "2014-04-18",
         "precision": "day",
         "title": "Down on the Moon",
-        "text": "As planned, it hits the Moon on the far side, near the crater Sundman IV.",
+        "text": "As planned, it hits the Moon on the far side, near the crater Sundman V.",
         "place": "path",
         "path_at": "2014-04-18T03:59:00Z",
         "world": "moon"

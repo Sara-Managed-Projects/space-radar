@@ -152,7 +152,7 @@ const TYPES = {
 };
 
 export const COPY = {
-  "layerSentence": { "pha": "Die 2552 Asteroiden, deren Bahn der Erdbahn auf weniger als 0,05 AE nahekommt und die größer als etwa 140 Meter sind, jeder dort, wo er heute auf der Bahn von JPL steht. Ein Name für Größe und Bahn, keine Vorhersage." },
+  "layerSentence": { "pha": "Die 2557 Asteroiden, deren Bahn der Erdbahn auf weniger als 0,05 AE nahekommt und die größer als etwa 140 Meter sind, jeder dort, wo er heute steht, gerechnet aus der Bahn von JPL vom 9. Juni 2026. Ein Name für Größe und Bahn, keine Vorhersage." },
   "app": {
     "name": "Space Radar",
     "bootSky": "Der Himmel wird aufgebaut…",
@@ -3487,10 +3487,16 @@ export const COPY = {
       "lightTimeSeconds": "so nah, dass eine Funknachricht {secs} Sekunden pro Richtung braucht",
       "lightTimeHours": "so weit weg, dass eine Funknachricht {hours} Stunden pro Richtung braucht",
       "distanceSun": "{au} Astronomische Einheiten von der Sonne entfernt",
+      "leadPastWas": "{name} war ein Raumfahrzeug, das {was}",
+      "leadPast": "{name} war ein Raumfahrzeug, das von {year} bis zum {date} flog",
+      "leadPastNoYear": "{name} war ein Raumfahrzeug bis zum {date}",
       "milestone": "als Nächstes: {milestone} am {date}"
     },
     "telescope": {
       "lead": "{name} ist ein Weltraumteleskop",
+      "leadPastWas": "{name} war ein Weltraumteleskop, das {was}",
+      "leadPast": "{name} war ein Weltraumteleskop, das von {year} bis zum {date} arbeitete",
+      "leadPastNoYear": "{name} war ein Weltraumteleskop bis zum {date}",
       "observing": "diese Woche auf {target} gerichtet",
       "station": "geparkt bei {station}",
       "altitude": "{alt} km hoch",

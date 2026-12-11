@@ -189,5 +189,12 @@ check(whyLine({ klass: 'station', name: 'ISS (ZARYA)', meta: { why: 'Seven peopl
   }
   check(!recs.find((r) => r.name === 'Alpha Centauri A').meta.distSource, 'Alpha Centauri A keeps HYG (no Gaia DR3 solution)');
 }
+// Paper distances where Hipparcos is far off (Mintaka 381 +/- 8 pc, Oplistilova 2023; Alnitak 387 +/- 54 pc, Hummel 2013): the record, its range, its source and its drawn place agree.
+for (const [nm, ly, err, cite] of [['Mintaka', 1243, 26, 'A&A 672, A31'], ['Alnitak', 1262, 176, 'A&A 554, A52']]) {
+  const rec = recs.find((r) => r.name === nm);
+  check(rec && rec.meta.distLy === ly && rec.meta.distLyLow === ly - err && rec.meta.distLyHigh === ly + err, `${nm}: ${ly} ly with its range (got ${rec && rec.meta.distLy})`);
+  check(rec && rec.meta.distSource.includes(cite), `${nm}: the card names the paper`);
+  check(rec && Math.abs(Math.hypot(rec.pos.x, rec.pos.y, rec.pos.z) / 9460730472580.8 - ly) < 0.5, `${nm}: the drawn position is at the paper's distance`);
+}
 if (problems.length) { console.error('famous stars FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
 console.log(`famous stars ok: ${famous.length} rows each reach one star record with its line and source, labels name them on the ladder, the card prints the line, search finds renamed stars both ways`);

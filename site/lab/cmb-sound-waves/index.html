@@ -87,7 +87,7 @@ const SIM={
  param:{label:'ordinary matter (× measured)',min:.5,max:2,step:.05,value:1},
  line(bf,t){const[A,r,cs]=at(bf,t),T=table(bf),rs=T[N][1],th=rs/DM*180/Math.PI;
   return t<TR?`${big(A)} years after the Big Bang light and matter move as one hot fluid, and sound crosses it at ${cs.toFixed(2)} of light's speed: the ring of sound has spread ${big(r)} Mpc from the lump, in today's units.`
-   :`At recombination, ${big(T[N][0])} years in, light and matter parted and the ring froze at a radius of ${big(rs)} Mpc${bf===1?' (Planck measures 144.4)':', against 144 with the measured matter'}. From ${big(DM)} Mpc away it spans ${th.toFixed(2)}° of sky, which is why the strongest spots are about a degree across.`},
+   :`At recombination, ${big(T[N][0])} years in, light and matter parted and the ring froze at a radius of ${big(rs)} Mpc${bf===1?' (Planck measures 144.4)':', against 144 with the measured matter'}. From ${big(DM)} Mpc away the ring has a radius of ${th.toFixed(2)}° of sky, so about ${(2*th).toFixed(1)}° across, which is why the strongest spots are about a degree wide.`},
  draw(c,t,bf){
   stars(c,30);const[A,r,cs]=at(bf,t),T=table(bf),rs=T[N][1],free=t>=TR,k=seg(t,TR,12);
   c.fillStyle=free?'#0b0f1c':'#2a1508';c.fillRect(CX-250,CY-250,500,500);c.strokeStyle='rgba(232,236,244,.2)';c.lineWidth=2;c.strokeRect(CX-250,CY-250,500,500);

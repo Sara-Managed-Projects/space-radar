@@ -44,7 +44,7 @@ export const RULES = {
 };
 
 export const COPY = {
-  "layerSentence": { "pha": "2552 האסטרואידים שמסלולם מתקרב למסלול כדור הארץ עד פחות מ-0.05 יחידות אסטרונומיות ושגודלם עולה על כ-140 מטר, כל אחד במקום שבו הוא נמצא היום על פי המסלול של JPL. זה שם לפי גודל ומסלול, לא תחזית." },
+  "layerSentence": { "pha": "2557 האסטרואידים שמסלולם מתקרב למסלול כדור הארץ עד פחות מ-0.05 יחידות אסטרונומיות ושגודלם עולה על כ-140 מטר, כל אחד במקום שבו הוא נמצא היום, מחושב מהמסלול של JPL מ-9 ביוני 2026. זה שם לפי גודל ומסלול, לא תחזית." },
   "app": {
     "name": "Space Radar",
     "bootSky": "בונים את השמיים…",
@@ -3419,10 +3419,16 @@ export const COPY = {
       "lightTimeSeconds": "קרובה מספיק כך שהודעת רדיו לוקחת {secs} שניות לכל כיוון",
       "lightTimeHours": "רחוקה מספיק כך שהודעת רדיו לוקחת {hours} שעות לכל כיוון",
       "distanceSun": "{au} יחידות אסטרונומיות מהשמש",
+      "leadPastWas": "{name} הייתה חללית ש{was}",
+      "leadPast": "{name} הייתה חללית שטסה מ-{year} עד {date}",
+      "leadPastNoYear": "{name} הייתה חללית עד {date}",
       "milestone": "ו-{milestone} צפוי ב-{date}"
     },
     "telescope": {
       "lead": "{name} — טלסקופ חלל",
+      "leadPastWas": "{name} היה טלסקופ חלל ש{was}",
+      "leadPast": "{name} היה טלסקופ חלל שעבד מ-{year} עד {date}",
+      "leadPastNoYear": "{name} היה טלסקופ חלל עד {date}",
       "observing": "מכוון השבוע אל {target}",
       "station": "חונה ב{station}",
       "altitude": "{alt} ק״מ למעלה",
