@@ -182,11 +182,18 @@ export function compose(g, src, W, H, crop, clockMs, extra = [], corner = true) 
   g.drawImage(src, r.sx, r.sy, r.sw, r.sh, 0, 0, W, H);
   // `corner` false (window.srMap.record.start({corner: 'none'})): the scene alone, edge to edge, and no lines at all.
   if (corner === false) return;
-  const lines = [creditLine(), dateLine(clockMs), ...extra];
+  let lines = [creditLine(), dateLine(clockMs), ...extra];
   let px = fontPx(Math.min(W, H) * 1.6);
   let padPx = Math.round(px * 0.9);
   g.font = `500 ${px}px Inter, system-ui, sans-serif`;
   let w = Math.max(...lines.map((l) => g.measureText(l).width));
+  // The credit names its licences (legal review 11 Dec 2026), so it is long: on a narrow clip it breaks after
+  // "spaceradar.ai ·" into two lines first, and only then is the type made smaller.
+  const cut = lines[0].indexOf(' · ');
+  if (w > W - padPx * 2 && cut > 0) {
+    lines = [lines[0].slice(0, cut), lines[0].slice(cut + 3), ...lines.slice(1)];
+    w = Math.max(...lines.map((l) => g.measureText(l).width));
+  }
   // A square or an upright clip is narrower than the line: the type is made smaller until it fits, never cut.
   if (w > W - padPx * 2) {
     px = Math.max(10, Math.floor((px * (W - padPx * 2)) / w));

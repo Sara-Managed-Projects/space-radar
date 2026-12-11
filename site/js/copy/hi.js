@@ -1627,6 +1627,7 @@ export const COPY = {
     "fileName": "space-radar-postcard-{id}-{date}.{ext}",
     "when": "{date}, {time} UTC",
     "mark": "spaceradar.ai",
+    "credit": "नक्शा और डेटा: NASA, ESA, Solar System Scope, HYG और अन्य (CC BY, CC BY-SA)। श्रेय: spaceradar.ai/creators",
     "exposure": {
       "eye": "जैसा आँख देखती है",
       "deep": "गहरा खिंचाव: धुँधली रोशनी उभारी गई"
@@ -5726,7 +5727,7 @@ Object.assign(COPY, {
     "made": "हो गया: {mb} MB। सहेजें या साझा करें।",
     "empty": "ब्राउज़र ने कुछ रिकॉर्ड नहीं किया। फिर कोशिश करें, या फ़्रेम दर फ़्रेम चुनें।",
     "date": "{when} UTC",
-    "credit": "spaceradar.ai · नक्शा और डेटा: NASA, ESA, Solar System Scope और अन्य",
+    "credit": "spaceradar.ai · नक्शा और डेटा: NASA, ESA, Solar System Scope, HYG और अन्य (CC BY, CC BY-SA)",
     "endTitle": "ख़ुद देखें",
     "endLine": "Space Radar: मुफ़्त, आपके ब्राउज़र में।",
     "endCredit": "नक्शा और डेटा: NASA, ESA, USGS, Solar System Scope, HYG और अन्य, उनके अपने लाइसेंस के तहत (CC BY, CC BY-SA)। श्रेय spaceradar.ai पर।",
@@ -5762,7 +5763,7 @@ Object.assign(COPY, {
     "noGpu": "इस डिवाइस का ग्राफ़िक्स इसे नहीं बना सकता।",
     "busy": "पहले कल्पित दुनिया या पल बंद करें: वह अपना चित्र ख़ुद बनाता है।",
     "off": "सामान्य चित्र पर वापस।",
-    "credit": "इस श्रेय के साथ मुफ़्त उपयोग करें: Space Radar, spaceradar.ai। नक्शा और डेटा: NASA, ESA, USGS, Solar System Scope, HYG और अन्य; स्रोत पैनल हर एक का लाइसेंस बताता है।",
+    "credit": "इस श्रेय के साथ मुफ़्त उपयोग करें, व्यावसायिक रूप से भी: Space Radar, spaceradar.ai। नक्शा और डेटा: NASA, ESA, USGS, Solar System Scope, HYG और अन्य, हर एक अपने लाइसेंस के तहत (स्रोत पैनल उन्हें बताता है)। कुछ परतें व्यावसायिक उपयोग के लिए स्वीकृत नहीं हैं: spaceradar.ai/creators।",
     "how": "गुंबद के लिए किसी सफ़र के लिंक के बाद #proj=dome,30 लगाएँ और पूरी स्क्रीन पर खोलें। चरण docs/PLANETARIUMS.md में हैं।"
   }
 });
