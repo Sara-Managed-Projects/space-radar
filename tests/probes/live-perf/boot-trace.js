@@ -1,6 +1,7 @@
 // What the boot screen waits for: the request waterfall up to the moment #boot is told to go, and the main thread's work.
 const t0 = performance.now();
 let lift = null;
+while (!document.getElementById('boot') && performance.now() - t0 < 30000) await new Promise((r) => setTimeout(r, 10));
 const seen = () => { const b = document.getElementById('boot'); return !b || b.classList.contains('gone'); };
 await new Promise((res) => { const tick = () => { if (seen()) { lift = Math.round(performance.now()); res(); } else if (performance.now() - t0 > 120000) res(); else requestAnimationFrame(tick); }; tick(); setTimeout(function poll() { if (seen()) { lift = lift || Math.round(performance.now()); res(); } else setTimeout(poll, 20); }, 20); });
 await new Promise((r) => setTimeout(r, 1500));
