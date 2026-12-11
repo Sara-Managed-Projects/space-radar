@@ -40,6 +40,7 @@ import {
 import { setLiveClouds, setLiveCloudsShown } from './earth.js';
 import { COPY, t, ageInWords, timeText } from '../copy/en.js';
 import { decide, readSaved, savedUrl } from '../data/readorder.js';
+import { hides } from '../data/safe.js';
 
 const FETCH_TIMEOUT_MS = 30000;
 
@@ -333,7 +334,7 @@ export function createLiveClouds({ earth, now = () => Date.now(), fetchImpl = (u
     /** Force a look now; for probes. */
     lookNow: () => look(),
     tick(clockMs) {
-      const mode = cloudMode({ capturedMs: capturedMs(), clockMs });
+      const mode = hides('liveClouds') ? 'illustrative' : cloudMode({ capturedMs: capturedMs(), clockMs }); // data/safe.js: Himawari's terms are unrecorded
       if (mode !== st.mode) { st.mode = mode; onChange(api.state()); }
       const mesh = earthMesh();
       if (mesh) setLiveCloudsShown(mesh, mode === 'live');

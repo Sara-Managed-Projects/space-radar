@@ -402,6 +402,8 @@ export const COPY = {
     drawing: "Dibujando la postal…",
     noPicture: "No se pudo dibujar la postal en este momento.",
     withTag: "Etiqueta en la selección",
+    safe: "Vista apta para uso comercial",
+    safeNote: "Omite las capas no autorizadas para uso comercial",
     linkLabel: "Enlace",
     copyLink: "Copiar el enlace",
     textLabel: "Texto",

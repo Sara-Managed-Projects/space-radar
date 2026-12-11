@@ -1010,6 +1010,9 @@ export const COPY = {
     drawing: 'Drawing the postcard…',
     noPicture: 'The postcard could not be drawn just now.',
     withTag: 'Tag on the selection',
+    // The commercial-safe view (data/safe.js, ui/safeview.js; legal review 11 Dec 2026). The row's label, then its line.
+    safe: 'Commercial-safe view',
+    safeNote: 'Leaves out layers not cleared for commercial use',
     linkLabel: 'Link',
     copyLink: 'Copy the link',
     textLabel: 'Text',

@@ -137,6 +137,7 @@ import { MAX_SPOTS, spotDirection, spotRadiusRad, splitRegion, regionsFresh, CAR
 import { imageFade } from '../data/sunactivity.js';
 import { drawnUnder, stillUnder } from './exposure.js';
 import { MAX_FLARES, MAX_CMES, PROM_CAP, FLARE_ERUPTIVE_FLUX, CME_REACH_RADII, flaresAt, cmesAt, limbOffsetDeg, prominenceSeen, prominenceShape } from '../data/sunactivity.js';
+import { hides } from '../data/safe.js';
 
 /**
  * What each part that is generated here does under the Measured look (scene/exposure.js MEASURED_RULES;
@@ -1229,7 +1230,7 @@ export function createSunDetail(opts = {}) {
           u.uImageN.value.fromArray(imageFrameNow.n);
         }
       }
-      u.uImageOn.value = imageOn;
+      u.uImageOn.value = hides('sunImage') ? 0 : imageOn; // data/safe.js: SDO's page grants non-commercial use only
 
       // The corona's plane is the plane of the sky.
       corona.quaternion.copy(_plane);
