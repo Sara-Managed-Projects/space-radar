@@ -173,6 +173,13 @@
   color: var(--sr-text-dim);
 }
 
+/* In the two columns a longer language's words wrap to a second line instead of being cut ("Alles ausblenden",
+   "Was gezeigt wird" in German; QA of 11 Dec 2026). */
+.sr-keyhint__chrome .sr-keyhint__does {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 /* H, L, P and Escape: two columns under a hairline. */
 .sr-keyhint__chrome {
   display: grid;
