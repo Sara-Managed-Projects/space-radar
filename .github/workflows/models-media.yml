@@ -1,0 +1,35 @@
+name: models-media
+# The models site's missing pictures (11 Dec 2026): a never-merged look/ branch. Draws the models listed in
+# tools/models-media/catalog.json with the internal render-media.py (tools/shape-sheet.html in headless Chrome,
+# SwiftShader) and keeps the pictures as an artifact. Nothing is uploaded anywhere else.
+on:
+  push:
+    branches: ["look/models-media"]
+permissions:
+  contents: read
+jobs:
+  media:
+    if: ${{ hashFiles('tools/models-media/catalog.json') != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pillow with AVIF
+        run: |
+          python3 -m pip install --quiet "pillow>=11.3"
+          python3 -c "from PIL import features; assert features.check('avif'), 'no AVIF'; print('avif ok')"
+      - name: Draw the pictures
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          python3 tools/models-media/render-media.py --public . --catalog tools/models-media/catalog.json \
+            --out out/models-media --node "$(which node)" --timeout 1200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: models-media
+          path: out/models-media
+          if-no-files-found: error

@@ -1,0 +1,2118 @@
+{
+"version": 1,
+"source": "registry/models.yaml real_models (scripts/models_catalog.py)",
+"count": 212,
+"classes": [
+"satellite",
+"probe",
+"site",
+"telescope",
+"station",
+"rocket"
+],
+"missions": [
+{
+"id": "crewed",
+"name": "Human spaceflight"
+},
+{
+"id": "navigation",
+"name": "Navigation"
+},
+{
+"id": "weather",
+"name": "Weather and climate"
+},
+{
+"id": "earth",
+"name": "Earth observation"
+},
+{
+"id": "communications",
+"name": "Communications"
+},
+{
+"id": "launch",
+"name": "Launch vehicles"
+},
+{
+"id": "lander",
+"name": "Landers and rovers"
+},
+{
+"id": "astronomy",
+"name": "Astronomy"
+},
+{
+"id": "planetary",
+"name": "Planetary science"
+},
+{
+"id": "technology",
+"name": "Technology and science"
+}
+],
+"sizes": [
+{
+"id": "small",
+"name": "Under 2 m"
+},
+{
+"id": "medium",
+"name": "2 to 10 m"
+},
+{
+"id": "large",
+"name": "10 to 30 m"
+},
+{
+"id": "huge",
+"name": "Over 30 m"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE"
+},
+"models": [
+{
+"id": "alos-4",
+"name": "Alos 4",
+"class": "satellite",
+"mission": "earth",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from public references (JAXA's render of ALOS-4 on eoPortal) and published dimensions",
+"how": "built by this project in Blender (tools/blender/alos4.py) from the numbers and the JAXA render under `references`; no image-to-3D model was used and no published mesh exists",
+"used_for": "NORAD 60182 (ALOS-4, DAICHI-4), JAXA's L-band radar satellite launched in 2024: a gold-foil bus with white radiators, PALSAR-3 (five gold panels, 10 m long, face to the Earth) under it on masts, the AIS boom, the direct-transmission dish and two solar paddles of three panels, 20 m tip to tip. It wore the shared radar blade (the antenna and wings of another craft); the 2006 ALOS and ALOS-2 are other craft",
+"dimensions": {
+"items": [
+{
+"key": "length_m",
+"label": "Length",
+"value": 10.0,
+"unit": "m"
+},
+{
+"key": "span_m",
+"label": "Span",
+"value": 20.0,
+"unit": "m"
+},
+{
+"key": "height_m",
+"label": "Height",
+"value": 6.4,
+"unit": "m"
+},
+{
+"key": "mass_kg",
+"label": "Mass",
+"value": 2990,
+"unit": "kg"
+},
+{
+"key": "power_eol_kw",
+"label": "Power eol",
+"value": 7,
+"unit": "kW"
+}
+],
+"source": "eoPortal, ALOS-4 (read 2026-12-10): mass approximately 2990 kg and dimensions of 10 m x 20 m x 6.4 m, two deployable solar array wings, approximately 7 kW at end of life. NOT PUBLISHED, OURS: which dimension is which (read off the render: antenna 10 m, paddles 20 m, height 6.4 m), the bus size 3.0 x 3.0 x 3.6 m, the five antenna panels, the three panels of each paddle, and the place of the masts and booms.",
+"read": "2026-12-10"
+},
+"size_m": 20.0,
+"size_what": "span",
+"size_key": "span_m",
+"size_source": "eoPortal, ALOS-4 (read 2026-12-10): mass approximately 2990 kg and dimensions of 10 m x 20 m x 6.4 m, two deployable solar array wings, approximately 7 kW at end of life. NOT PUBLISHED, OURS: which dimension is which (read off the render: antenna 10 m, paddles 20 m, height 6.4 m), the bus size 3.0 x 3.0 x 3.6 m, the five antenna panels, the three panels of each paddle, and the place of the masts and booms.",
+"size": "large",
+"references": [
+{
+"title": "alos-4__1",
+"url": "https://www.eoportal.org/satellite-missions/alos-4",
+"credit": "JAXA (image credit on eoPortal)",
+"licence": "JAXA's render (credit line on the page): LOOKED AT ONLY for the layout; not fetched into the repository, on no sheet, nothing of it in the file",
+"use": "LOOKED AT ONLY for the layout: the gold-foil bus, the large flat gold PALSAR-3 array under it, the two dark solar paddles, the thin AIS boom and the direct-transmission antenna"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The numbers are published facts (cited under `dimensions`); the shape is this project's, under this repository's licence. JAXA's render was LOOKED AT ONLY on eoPortal (not saved in the repository, not traced, on no sheet, nothing of it in the file). NO LOGO AND NO LETTERING is on the mesh."
+},
+"credit_line": "Alos 4 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "alos-4.glb",
+"bytes": 25976,
+"kb": 25,
+"sha256": "44636884eef953455bd5943ad5788da1c20d5e2c75eac4f42c08711eb806c595",
+"triangles": 2042,
+"budget_tris": 6000,
+"norad": [
+60182
+],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "https://www.spaceradar.ai/#at=sat-60182",
+"added": "2026-12-10",
+"modified": "2026-12-10",
+"changes": "nothing was generated, so nothing was repaired. NO MIRROR PASS WAS RUN: each paddle is built by the same loop for each side. All parts are placed in Blender with Z-up converted so the .glb has the app's axes (antenna face +Z, length along Y, paddles along X); welded and meshopt-compressed (tools/blender/pack-glb.mjs).",
+"pictures": {
+"hero": "media/alos-4/hero.webp",
+"thumb": "media/alos-4/thumb.webp",
+"angles": [
+"media/alos-4/angle-1.webp",
+"media/alos-4/angle-2.webp",
+"media/alos-4/angle-3.webp"
+],
+"share": "media/alos-4/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=alos-4",
+"page": "https://models.spaceradar.ai/alos-4/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/alos-4.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/alos-4.glb"
+}
+},
+{
+"id": "capella-acadia",
+"name": "Capella Acadia",
+"class": "satellite",
+"mission": "communications",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from public references (Capella Space's render of Acadia on eoPortal) and published numbers",
+"how": "built by this project in Blender (tools/blender/capella_acadia.py) from the numbers and the render under `references`; no image-to-3D model was used and no published mesh exists",
+"used_for": "the eleven Capella Space Acadia radar satellites in the live catalogue (CAPELLA-11 to CAPELLA-22, klass satellite): a small gold-and-white bus, a cluster of six flat solar panels on a short boom, a long boom carrying a 3.2 m gold mesh reflector (about 8 m2, as eoPortal gives it) on radial ribs, and a thin sensor boom. They wore the shared radar-mesh stand-in",
+"dimensions": {
+"items": [
+{
+"key": "span_m",
+"label": "Span",
+"value": 6.6,
+"unit": "m"
+},
+{
+"key": "reflector_area_m2",
+"label": "Reflector area",
+"value": 8,
+"unit": "m\u00b2"
+},
+{
+"key": "mass_kg",
+"label": "Mass",
+"value": 197,
+"unit": "kg"
+}
+],
+"source": "eoPortal, Capella Space X-Band Synthetic Aperture Radar (read 2026-12-10): third-generation Acadia-class satellites have a mass less than 197 kg; once deployed the antenna spans approximately 8 square meters. NOT PUBLISHED, OURS: the overall span (6.6 m, solar cluster to reflector rim), the bus size (0.85 x 0.55 x 0.6 m), the reflector's 3.2 m diameter and depth, the boom lengths, the six solar panels and their place, all read off the render.",
+"read": "2026-12-10"
+},
+"size_m": 6.6,
+"size_what": "span",
+"size_key": "span_m",
+"size_source": "eoPortal, Capella Space X-Band Synthetic Aperture Radar (read 2026-12-10): third-generation Acadia-class satellites have a mass less than 197 kg; once deployed the antenna spans approximately 8 square meters. NOT PUBLISHED, OURS: the overall span (6.6 m, solar cluster to reflector rim), the bus size (0.85 x 0.55 x 0.6 m), the reflector's 3.2 m diameter and depth, the boom lengths, the six solar panels and their place, all read off the render.",
+"size": "medium",
+"references": [
+{
+"title": "capella-acadia__1",
+"url": "https://www.eoportal.org/satellite-missions/capella-x-sar",
+"credit": "Capella Space (image credit on eoPortal)",
+"licence": "Capella Space's render (credit line on the page): LOOKED AT ONLY for the layout; not fetched into the repository, on no sheet, nothing of it in the file",
+"use": "LOOKED AT ONLY for the layout: the small bus, the cluster of flat solar panels on one side, the boom carrying the large gold mesh reflector, the thin lower boom"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The numbers are published facts (cited under `dimensions`); the shape is this project's, under this repository's licence. Capella's render was LOOKED AT ONLY on eoPortal (not saved in the repository, not traced, on no sheet, nothing of it in the file). NO LOGO AND NO LETTERING is on the mesh."
+},
+"credit_line": "Capella Acadia 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "capella-acadia.glb",
+"bytes": 31992,
+"kb": 31,
+"sha256": "bac40c4b68890cb72b2085b6c4d8f27d5325f1cf2638d64f668487175cb5ec98",
+"triangles": 2788,
+"budget_tris": 6000,
+"norad": [],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "",
+"added": "2026-12-10",
+"modified": "2026-12-10",
+"changes": "nothing was generated, so nothing was repaired. NO MIRROR PASS WAS RUN: parts are placed one by one (the ribs and rim bars by loops). Built in Blender with Z-up converted so the .glb has the app's axes; welded and meshopt-compressed (tools/blender/pack-glb.mjs).",
+"pictures": {
+"hero": "media/capella-acadia/hero.webp",
+"thumb": "media/capella-acadia/thumb.webp",
+"angles": [
+"media/capella-acadia/angle-1.webp",
+"media/capella-acadia/angle-2.webp",
+"media/capella-acadia/angle-3.webp"
+],
+"share": "media/capella-acadia/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=capella-acadia",
+"page": "https://models.spaceradar.ai/capella-acadia/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/capella-acadia.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/capella-acadia.glb"
+}
+},
+{
+"id": "fengyun-3",
+"name": "Fengyun-3",
+"class": "satellite",
+"mission": "weather",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from published dimensions and a photograph of the Fengyun-3 mockup by Hibiki Watabe (CC BY 2.0)",
+"how": "built by this project in code (tools/weak-builder/fengyun3.py, on the part library of tools/stage-builder, tools/comms-builder and tools/bus-builder), from the cited dimensions and the pictures under `references`; no image-to-3D model was used, and no published mesh (NASA Science and NASA 3D Resources have none of this craft; the maker and the operator publish none under terms that allow a derivative); no CMA, NSMC or SAST picture or model was reproduced",
+"used_for": "FENGYUN 3A (32958), 3B (37214), 3C (39260) and 3D (43010) in the live saved data of 2026-10-12: China's polar-orbiting weather satellites of the first batch, SAST's long box in silvered blanket with its Earth face crowded with instruments (imagers, sounder drums, boxes, white rods), the microwave imager's drum and reflector and a 1.3 m dish on the sky face, and one wing of four panels on a truss. They had no route and wore the shape of their class; rebuilt in release 2.1.0 (internal #73). The second batch (3E, 3F, 3G with its rain radar, 3H) carries other instruments and keeps the shape of its class; public #996 (Fengyun-4 is not built: no opened page gives its size)",
+"dimensions": {
+"items": [
+{
+"key": "length_m",
+"label": "Length",
+"value": 4.4,
+"unit": "m"
+},
+{
+"key": "width_m",
+"label": "Width",
+"value": 2.0,
+"unit": "m"
+},
+{
+"key": "height_m",
+"label": "Height",
+"value": 2.0,
+"unit": "m"
+},
+{
+"key": "span_m",
+"label": "Span",
+"value": 10.0,
+"unit": "m"
+},
+{
+"key": "flight_height_m",
+"label": "Flight height",
+"value": 3.79,
+"unit": "m"
+},
+{
+"key": "solar_array_m2",
+"label": "Solar array",
+"value": 22.464,
+"unit": "m\u00b2"
+},
+{
+"key": "mwri_reflector_m",
+"label": "Mwri reflector",
+"value": 0.9774,
+"unit": "m"
+},
+{
+"key": "panel_length_m",
+"label": "Panel length",
+"value": 1.7,
+"unit": "m"
+},
+{
+"key": "panel_width_m",
+"label": "Panel width",
+"value": 3.31,
+"unit": "m"
+}
+],
+"source": "eoPortal, https://www.eoportal.org/satellite-missions/fy-3, OPENED 2026-10-14: 'The FY-3 series spacecraft, developed at Shanghai Academy of Spaceflight Technology (SAST), features a 2450 kg hexahedron bus with one solar panel mounted on one side of the satellite's main body.'; 'The spacecraft structure is a hexahedron of 4.4 m x 2.0 m x 2.0 m in a stowed configuration and 4.4 m x 10 m x 3.8 m in the deployed state.'; 'The FY-3 features one solar panel mounted on one side of the satellite's main body (making the span length of the satellite 10 m in flight configuration).'; 'Body size: 4400 mm x 2000 mm x 2000 mm (x, y, z)'; 'Flight size: 4460 mm x 10000 mm x 3790 mm (x, y, z)'; 'The solar array of 22.464 m2 with an output power of 2.48 kW (EOL), average = 1100 W'; 'The FY-3 bus contains three major modules: a service module, a payload module, and a propulsion module.'; MWRI: 'It is comprised of an offset parabolic reflector with the dimensions of 977.4 mm x 897.0 mm which are illuminated by 4 separate feed horns.'; 'The reflector and feed horn are mounted on a drum'; 'the project developed two quasi-optical reflectors with diameters of 860 mm and 1300 mm, respectively, which are mounted on the opposite direction of hot load and the top of satellite platform.' READ OFF THE PHOTOGRAPH OF THE MOCKUP: the silver blankets, the wing on a truss yoke from the body's upper edge with two panels across, the white reflector above the body at one end, silver instrument housings with dark apertures and white rods on one face. OURS: the wing's six-panel split and its flat lie (chosen to fit the cited flight size), every instrument's size and place, the MWRI's drum and tilt. RELEASE 2.1.0, OPENED 2026-11-17 AGAIN: the same page. THE WING is now four panels of 1.7 x 3.31 m (22.44 m2 as built, the cited 22.464 m2 to within 0.1 percent) on a 1.14 m truss yoke, which with the 2.0 m body makes the built span 10.1 m (cited 10 m); the earlier six-panel split of the same area was OURS and is replaced by the four panels of the schematic. OURS: every instrument's size and place (imager boxes 0.8 x 0.9 m, sounder drums 0.56 m across, sensor boxes, white rods), the MWRI drum's 0.8 m and its reflector's tilt, the 1.3 m dish's mast, the 1 m whip, the thrusters, the blanket colours.",
+"read": "2026-10-14"
+},
+"size_m": 10.0,
+"size_what": "span",
+"size_key": "span_m",
+"size_source": "eoPortal, https://www.eoportal.org/satellite-missions/fy-3, OPENED 2026-10-14: 'The FY-3 series spacecraft, developed at Shanghai Academy of Spaceflight Technology (SAST), features a 2450 kg hexahedron bus with one solar panel mounted on one side of the satellite's main body.'; 'The spacecraft structure is a hexahedron of 4.4 m x 2.0 m x 2.0 m in a stowed configuration and 4.4 m x 10 m x 3.8 m in the deployed state.'; 'The FY-3 features one solar panel mounted on one side of the satellite's main body (making the span length of the satellite 10 m in flight configuration).'; 'Body size: 4400 mm x 2000 mm x 2000 mm (x, y, z)'; 'Flight size: 4460 mm x 10000 mm x 3790 mm (x, y, z)'; 'The solar array of 22.464 m2 with an output power of 2.48 kW (EOL), average = 1100 W'; 'The FY-3 bus contains three major modules: a service module, a payload module, and a propulsion module.'; MWRI: 'It is comprised of an offset parabolic reflector with the dimensions of 977.4 mm x 897.0 mm which are illuminated by 4 separate feed horns.'; 'The reflector and feed horn are mounted on a drum'; 'the project developed two quasi-optical reflectors with diameters of 860 mm and 1300 mm, respectively, which are mounted on the opposite direction of hot load and the top of satellite platform.' READ OFF THE PHOTOGRAPH OF THE MOCKUP: the silver blankets, the wing on a truss yoke from the body's upper edge with two panels across, the white reflector above the body at one end, silver instrument housings with dark apertures and white rods on one face. OURS: the wing's six-panel split and its flat lie (chosen to fit the cited flight size), every instrument's size and place, the MWRI's drum and tilt. RELEASE 2.1.0, OPENED 2026-11-17 AGAIN: the same page. THE WING is now four panels of 1.7 x 3.31 m (22.44 m2 as built, the cited 22.464 m2 to within 0.1 percent) on a 1.14 m truss yoke, which with the 2.0 m body makes the built span 10.1 m (cited 10 m); the earlier six-panel split of the same area was OURS and is replaced by the four panels of the schematic. OURS: every instrument's size and place (imager boxes 0.8 x 0.9 m, sounder drums 0.56 m across, sensor boxes, white rods), the MWRI drum's 0.8 m and its reflector's tilt, the 1.3 m dish's mast, the 1 m whip, the thrusters, the blanket colours.",
+"size": "large",
+"references": [
+{
+"title": "Fengyun 3 satellite mockup",
+"url": "https://commons.wikimedia.org/wiki/File:Fengyun_3_satellite_mockup.jpg",
+"credit": "Hibiki Watabe (Wikimedia Commons, CC BY 2.0)",
+"licence": "CC BY 2.0 (Hibiki Watabe; the Commons API's LicenseShortName, read 2026-10-14)",
+"use": "drawn from; A PHOTOGRAPH OF A MOCKUP in a museum, not of the craft: the silver blankets of the long body, the wing on a truss yoke from the body's upper edge with two panels across, the white reflector above the body at one end, silver housings with dark apertures and white rods on one face; looked at again (release 2.1.0) for the stepped instrument boxes, the white cylinders and the white rods with cone tips"
+},
+{
+"title": "Chinese TV Rendering of Fengyun Satellite",
+"url": "https://commons.wikimedia.org/wiki/File:Chinese_TV_Rendering_of_Fengyun_Satellite.png",
+"credit": "China News Service (Wikimedia Commons, CC BY 4.0)",
+"licence": "CC BY 4.0 (China News Service; the Commons API's LicenseShortName, read 2026-11-17): looked at only, nothing of it is in the file",
+"use": "LOOKED AT ONLY; A RENDERING of a Fengyun satellite for television: the gold foil on the top face, black-apertured cylinders on the instrument face, a round white dish on a long mast, a long whip, a six-panel array"
+},
+{
+"title": "FY-3, eoPortal (Figure 3: schematic illustration of the FY-3A spacecraft, image credit CMA/NSMC)",
+"url": "https://www.eoportal.org/satellite-missions/fy-3",
+"credit": "eoPortal (ESA); the schematic: CMA/NSMC",
+"licence": "eoPortal text and a CMA/NSMC schematic (copyright of their makers): the numbers are facts and are cited; the schematic is LOOKED AT ONLY, nothing of it is in the file",
+"use": "LOOKED AT ONLY (not copied, not saved, on no sheet) for what instruments the craft carries and where: the FY-3A schematic names ERM, IRAS, VIRR, MWTS, MERSI, SBUS, TOU on the Earth side, MWRI with its reflector, a white dish on a mast and a four-panel wing with white strips between the panels"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "CC BY 2.0 (a visitor's photograph of the Fengyun-3 mockup in the Shanghai Science and Technology Museum: looked at, with credit; nothing of the picture is in the file) and CC BY 4.0 (a rendering by China News Service, looked at, with credit); the schematic of FY-3A on eoPortal (image credit CMA/NSMC) was OPENED 2026-11-17 AND LOOKED AT ONLY (not copied, not saved here, on no sheet); the shape is this project's, under this repository's licence, built from published numbers (facts). NO CMA, NSMC OR SAST PICTURE WAS USED OR COPIED. NO LOGO AND NO LETTERING is on the mesh (the mockup's placard carries its maker's name; the file does not)."
+},
+"credit_line": "Fengyun-3 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "fengyun-3.glb",
+"bytes": 62516,
+"kb": 61,
+"sha256": "a2757f858638f86daf55e44c606ceff888cb2697e3d703d3216383c514c4c89c",
+"triangles": 6848,
+"budget_tris": 10000,
+"norad": [
+32958,
+37214,
+39260,
+43010
+],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "https://www.spaceradar.ai/#at=sat-32958",
+"added": "2026-10-15",
+"modified": "2026-11-17",
+"changes": "nothing was generated, so nothing was repaired. NO MIRROR PASS WAS RUN: there is one wing, and every instrument is a placed part. THE BODY: 4.4 x 2.0 x 2.0 m (cited: 'Body size: 4400 mm x 2000 mm x 2000 mm'), its 4.4 m along Y: a box in rumpled silvered blanket (silver and blue-tinted on the sides and the Earth face, gold on the sky face), white rails along every edge, white radiator patches on the two ends. ON THE EARTH FACE (+Z, read off the mockup, the schematic and the rendering; sizes OURS): two silver imager housings with dark apertures and hoods (MERSI, VIRR), two white sounder drums with dark tilted apertures and scan mirrors (MWTS, MWHS), four dark and silver boxes with apertures (named after the schematic's IRAS, SBUS and TOU; which box is which is OURS), a cone housing (ERM), a stepped plate, five white rods with cone tips, two Earth sensors and four corner thrusters. ON THE SKY FACE (-Z): the microwave imager's white drum 0.8 m across and its offset reflector 0.977 x 0.897 m on an arm with a feed horn on a boom (cited: '977.4 mm x 897.0 mm', 'mounted on a drum'), a white 1.3 m dish (cited: 'two quasi-optical reflectors with diameters of 860 mm and 1300 mm') on a mast with three struts and a rim, a 1 m whip with a white base, two sun sensors and gold seams. THE ONE WING (cited: 'one solar panel mounted on one side of the satellite's main body'), 22.44 m2 as built (cited 22.464 m2) as four panels of 1.7 x 3.31 m of 12 x 8 cells in blue with white strips between them, white rails, hinges and a stiffener grid on their backs, on a 1.14 m truss yoke of four longerons with lacing from the sky-side edge, LYING FLAT WITH ITS CELLS TO THE SKY so that the craft is close to the cited flight size: 10.1 x 4.5 x 4.1 m as built (cited: 'Flight size: 4460 mm x 10000 mm x 3790 mm'). Axes, so the route says `axes: 'app'`: the instruments on +Z (the Earth), the body's length along Y, the wing along +X with its cells to -Z (the sky). HOW IT FLIES, in part: Earth-pointing with one wing on one side, as the pages say; NOT how it flies: the real wing turns about its axis to follow the Sun, and the app turns the whole craft about the vertical to keep X square to the Sun. SIMPLIFIED OR NOT CITED: see `dimensions`. Colours are this project's own flat ones in the app's roles, illustrative. Every triangle is kept at the colour it was built with, normals with a 40 degree crease, meshopt: 6 848 triangles, 13 colours",
+"pictures": {
+"hero": "media/fengyun-3/hero.webp",
+"thumb": "media/fengyun-3/thumb.webp",
+"angles": [
+"media/fengyun-3/angle-1.webp",
+"media/fengyun-3/angle-2.webp",
+"media/fengyun-3/angle-3.webp"
+],
+"share": "media/fengyun-3/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=fengyun-3",
+"page": "https://models.spaceradar.ai/fengyun-3/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/fengyun-3.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/fengyun-3.glb"
+}
+},
+{
+"id": "galileo-iov",
+"name": "Galileo IOV",
+"class": "satellite",
+"mission": "navigation",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from EUSPA's and ESA's published dimensions; compared with a picture of a scale model of a Galileo IOV satellite (Science Museum Group, Paragon Creative, CC BY 4.0)",
+"how": "built by this project in code (tools/weak-builder/galileoiov.py, on the part library of tools/stage-builder, tools/comms-builder and tools/bus-builder), from the cited dimensions and the pictures under `references`; no image-to-3D model was used, and no published mesh (NASA Science and NASA 3D Resources have none of this craft; the maker and the operator publish none under terms that allow a derivative)",
+"used_for": "any record of klass satellite whose name has the word GALILEO and a GSAT01nn number (3 records in the live saved data of 2026-11-04: GSAT0101 (GALILEO-PFM), GSAT0102 (GALILEO-FM2), GSAT0103 (GALILEO-FM3), NORAD 37846, 37847 and 38857): the Galileo In-Orbit Validation craft, a dark blanketed box with pale jigsaw radiator panels on its wing sides, a cream L-band array of 37 round cups, the search-and-rescue and C-band antennas, a laser retro-reflector plate, a lattice with a small dish, a pale cross radiator on the clock end and two-panel arrays on thin arms with orange drives. They were the family navigation box (scene/models.js `navigation`); internal #751, rebuilt in release 2.1.0 (internal #16, #400's review). The Full Operational Capability craft (GSAT02nn) wear galileo-foc.glb, a larger box with another antenna layout",
+"dimensions": {
+"items": [
+{
+"key": "box_1_m",
+"label": "Box 1",
+"value": 2.611,
+"unit": "m"
+},
+{
+"key": "box_2_m",
+"label": "Box 2",
+"value": 1.149,
+"unit": "m"
+},
+{
+"key": "box_3_m",
+"label": "Box 3",
+"value": 1.149,
+"unit": "m"
+},
+{
+"key": "solar_array_1_m",
+"label": "Solar array 1",
+"value": 5.0,
+"unit": "m"
+},
+{
+"key": "solar_array_2_m",
+"label": "Solar array 2",
+"value": 1.082,
+"unit": "m"
+},
+{
+"key": "span_m",
+"label": "Span",
+"value": 13.0,
+"unit": "m"
+}
+],
+"source": "European GNSS Service Centre (EUSPA), 'Galileo Satellite Metadata', https://www.gsc-europa.eu/support-to-developers/galileo-satellite-metadata, OPENED 2026-11-04, section 6.1 'IOV Satellites' (GSAT0101-0103): '\u0394X = 2.611 m', '\u0394Y = 1.149 m', '\u0394Z = 1.149 m' (the box in the mechanical RF); '\u00b1X - panel = 1.32 m2', '\u00b1Y - panel = 3.00 m2', '\u00b1Z - panel = 3.00 m2'; section 6: 'The surface area of each solar array amounts to 5.41 m2 (= 5.000 m x 1.082 m).'; section 2.1: 'The +Z axis is normal to the separation plane and points to the same direction of the L-Band Navigation Antenna.', 'The X axis is normal to the clock panel and points towards the clock panel'; its antenna table: the antenna reference point (mechanical RF) at 1375.50, 600.00, 1100.50 mm and the laser retro-reflector at 2298.00, 595.00, 1174.00 mm; its table of surfaces: 'Box -X' 'Carbon filled Kapton (external MLI)' 1.32 m2, 'Box +X' 'Optical surface radiator' 0.78 m2, 'Box +Z' 'Germanium coated black Kapton foil' 1.28 m2, wings 3.88 m2 of 'Solar Cells' and 1.53 m2 of 'Kapton HN (Insulation layer)' a side. ESA, 'The first four satellites', https://www.esa.int/Applications/Satellite_navigation/Galileo/The_first_four_satellites, OPENED 2026-11-04: 'The spacecraft body measures 2.7 x 1.1 x 1.2 metres', 'the deployed solar arrays span 13 metres', 'The antennas, shown on the underside of the body in the picture, always point towards the Earth.', 'The L-band antenna transmits the navigation signals in the 1200-1600 MHz frequency range.', 'The SAR (Search and Rescue) antenna picks up distress signals from beacons on Earth', 'The C-band antenna receives signals containing mission data', 'The infrared Earth sensors and the Sun sensors both help to keep the spacecraft pointing at the Earth.'. ILRS, https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/ga01_general.html, OPENED 2026-11-04: the IOV retro-reflector array is 'planar', '84 corner cubes', '33 mm diameter, 23.3 mm height'. DERIVED: each wing's arm is 0.93 m, what is left of ESA's 13 m span after the 1.149 m body and two 5.000 m arrays; the L-band array centred at the cited phase-centre place (0.07 m off the middle toward the clock end). READ OFF THE SCALE MODEL (CC BY 4.0): the hexagonal array of round cups (37 here: the count is ours), the small hexagonal and round antennas and the sensors beside it, the plate of cubes toward the clock end, the lattice frame with a dish at the other end of the Earth face, the pale cross-shaped radiator on the clock end, the arms with an orange drive block and the two-panel arrays with grey frames. NOT CITED: every small part's size and exact place except the two the metadata gives. RELEASE 2.1.0, OURS: the jigsaw radiator patches (nine a wing side, shapes and places), the pale cross on the clock end (0.78 m long arms), seven black pegs a side and eight bronze brackets, the lattice (a hexagon of 0.54 m across, a 0.30 m dish), the Earth sensors and the thin rails and ribs that divide each array (three ribs a panel); the cups are 37 as before, the cubes 84 as cited (7 x 12).",
+"read": "2026-11-04"
+},
+"size_m": 13.0,
+"size_what": "span",
+"size_key": "span_m",
+"size_source": "European GNSS Service Centre (EUSPA), 'Galileo Satellite Metadata', https://www.gsc-europa.eu/support-to-developers/galileo-satellite-metadata, OPENED 2026-11-04, section 6.1 'IOV Satellites' (GSAT0101-0103): '\u0394X = 2.611 m', '\u0394Y = 1.149 m', '\u0394Z = 1.149 m' (the box in the mechanical RF); '\u00b1X - panel = 1.32 m2', '\u00b1Y - panel = 3.00 m2', '\u00b1Z - panel = 3.00 m2'; section 6: 'The surface area of each solar array amounts to 5.41 m2 (= 5.000 m x 1.082 m).'; section 2.1: 'The +Z axis is normal to the separation plane and points to the same direction of the L-Band Navigation Antenna.', 'The X axis is normal to the clock panel and points towards the clock panel'; its antenna table: the antenna reference point (mechanical RF) at 1375.50, 600.00, 1100.50 mm and the laser retro-reflector at 2298.00, 595.00, 1174.00 mm; its table of surfaces: 'Box -X' 'Carbon filled Kapton (external MLI)' 1.32 m2, 'Box +X' 'Optical surface radiator' 0.78 m2, 'Box +Z' 'Germanium coated black Kapton foil' 1.28 m2, wings 3.88 m2 of 'Solar Cells' and 1.53 m2 of 'Kapton HN (Insulation layer)' a side. ESA, 'The first four satellites', https://www.esa.int/Applications/Satellite_navigation/Galileo/The_first_four_satellites, OPENED 2026-11-04: 'The spacecraft body measures 2.7 x 1.1 x 1.2 metres', 'the deployed solar arrays span 13 metres', 'The antennas, shown on the underside of the body in the picture, always point towards the Earth.', 'The L-band antenna transmits the navigation signals in the 1200-1600 MHz frequency range.', 'The SAR (Search and Rescue) antenna picks up distress signals from beacons on Earth', 'The C-band antenna receives signals containing mission data', 'The infrared Earth sensors and the Sun sensors both help to keep the spacecraft pointing at the Earth.'. ILRS, https://ilrs.cddis.eosdis.nasa.gov/missions/satellite_missions/current_missions/ga01_general.html, OPENED 2026-11-04: the IOV retro-reflector array is 'planar', '84 corner cubes', '33 mm diameter, 23.3 mm height'. DERIVED: each wing's arm is 0.93 m, what is left of ESA's 13 m span after the 1.149 m body and two 5.000 m arrays; the L-band array centred at the cited phase-centre place (0.07 m off the middle toward the clock end). READ OFF THE SCALE MODEL (CC BY 4.0): the hexagonal array of round cups (37 here: the count is ours), the small hexagonal and round antennas and the sensors beside it, the plate of cubes toward the clock end, the lattice frame with a dish at the other end of the Earth face, the pale cross-shaped radiator on the clock end, the arms with an orange drive block and the two-panel arrays with grey frames. NOT CITED: every small part's size and exact place except the two the metadata gives. RELEASE 2.1.0, OURS: the jigsaw radiator patches (nine a wing side, shapes and places), the pale cross on the clock end (0.78 m long arms), seven black pegs a side and eight bronze brackets, the lattice (a hexagon of 0.54 m across, a 0.30 m dish), the Earth sensors and the thin rails and ribs that divide each array (three ribs a panel); the cups are 37 as before, the cubes 84 as cited (7 x 12).",
+"size": "large",
+"references": [
+{
+"title": "Galileo satellite model",
+"url": "https://commons.wikimedia.org/wiki/File:Galileo_satellite_model.jpg",
+"credit": "Science Museum Group, Paragon Creative",
+"licence": "CC BY 4.0 (Science Museum Group collection; the Commons API's LicenseShortName, read 2026-11-04)",
+"use": "drawn from; A PICTURE OF A SCALE MODEL of an IOV satellite, not of the craft: the cream hexagonal array of round cups on the Earth face, the small hexagonal and round antennas, the plate of cubes, the lattice frame with a dish at the far end, the pale cross on the clock end, the arms with an orange drive block, the two-panel arrays; looked at again for the dark box, the pale jigsaw radiator panels and the bronze brackets (release 2.1.0)"
+},
+{
+"title": "GalileoSatModel",
+"url": "https://commons.wikimedia.org/wiki/File:GalileoSatModel.jpg",
+"credit": "Pouyana (Wikimedia Commons, CC BY-SA 3.0)",
+"licence": "CC BY-SA 3.0 (the photographer, User:Pouyana; the Commons API's LicenseShortName, read 2026-11-17): looked at only, nothing of it is in the file",
+"use": "LOOKED AT ONLY; A PHOTOGRAPH OF A SCALE MODEL hung in a hall, from another side: the dark blue-black blanket with white-silver jigsaw radiator patches across the wing side, bronze hold-down brackets at the corners, small black fittings, the lattice frame with a dish and the arm with its drive block"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The shape is this project's, under this repository's licence, built from published numbers (facts). The scale model it was compared with is CC BY 4.0 (Science Museum Group collection, made by Paragon Creative) and a second photograph of a model is CC BY-SA 3.0 (Pouyana): both LOOKED AT ONLY, nothing of either is in the file. ESA's and EUSPA's pages were read for numbers only. NO LOGO AND NO LETTERING is on the mesh."
+},
+"credit_line": "Galileo IOV 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "galileo-iov.glb",
+"bytes": 65492,
+"kb": 64,
+"sha256": "305acef91210b62bbeb71a18706ecc230652cb220f538dded953044e4ac23de5",
+"triangles": 6984,
+"budget_tris": 8500,
+"norad": [
+37846,
+37847,
+38857
+],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "https://www.spaceradar.ai/#at=sat-37846",
+"added": "2026-11-04",
+"modified": "2026-11-17",
+"changes": "nothing was generated, so nothing was repaired. NO MIRROR PASS WAS RUN: the two wings come from one call for each side and every antenna is a placed part. THE BOX: 1.149 m along the wings, 2.611 m across them and 1.149 m along the Earth axis (EUSPA's numbers), in a rumpled dark blue-black blanket (the +Z face germanium-coated black Kapton, the -X end carbon-filled Kapton, as EUSPA's table of surfaces says). ON EACH WING SIDE: nine pale radiator patches in two whites (the +X side of the box is an optical-surface radiator in EUSPA's table; the jigsaw shapes are read off the two model photographs and are OURS), seven black pegs with grey tips (and eight bronze corner brackets on the box's long edges). ON THE CLOCK END: a pale cross-shaped radiator. THE +Y END: black carbon-Kapton blanket. THE ANTI-EARTH FACE: the separation ring, a pale plate and bronze brackets. THE EARTH FACE: the L-band array, a cream hexagonal plate 1.0 m across with 37 round cream cups in three rings (the count is OURS) with dark centres, centred at EUSPA's phase-centre place; the search-and-rescue hexagon and the round C-band antenna, two infrared Earth sensors; the laser retro-reflector, a dark plate with 84 corner cubes of 33 mm (7 x 12, cited) at EUSPA's place; at the far end a hexagonal lattice of struts with a small dish on a mast. THE TWO WINGS: each array 5.000 x 1.082 m of two panels (cited) of 6 x 14 cells in blue with grey rails and ribs, on a thin arm with an orange drive block, 13.1 m tip to tip (ESA: 13 m). Axes, so the route says `axes: 'app'`: Galileo's +Z (the antenna) is the app's +Z, its Y (the wings) the app's X, and its -X, the black end, the app's +Y; the clock end is the app's -Y. AS IT FLIES, in part: the real craft keeps its antenna on the Earth and its wing axis square to the Sun, which is the app's rule too; it also turns each wing on its axis, which the app does not. SIMPLIFIED OR NOT CITED: see `dimensions`. Colours are this project's own flat ones in the app's roles, illustrative. Every triangle is kept at the colour it was built with, normals with a 40 degree crease, meshopt: 6 984 triangles, 14 colours",
+"pictures": {
+"hero": "media/galileo-iov/hero.webp",
+"thumb": "media/galileo-iov/thumb.webp",
+"angles": [
+"media/galileo-iov/angle-1.webp",
+"media/galileo-iov/angle-2.webp",
+"media/galileo-iov/angle-3.webp"
+],
+"share": "media/galileo-iov/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=galileo-iov",
+"page": "https://models.spaceradar.ai/galileo-iov/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/galileo-iov.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/galileo-iov.glb"
+}
+},
+{
+"id": "gaofen-3",
+"name": "Gaofen 3",
+"class": "satellite",
+"mission": "communications",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from public references (CAST's illustration of Gaofen-3 on eoPortal) and published numbers",
+"how": "built by this project in Blender (tools/blender/gaofen3.py) from the numbers and the illustration under `references`; no image-to-3D model was used and no published mesh exists",
+"used_for": "GAOFEN-3, GAOFEN-3 02 and GAOFEN-3 03 (CNSA's C-band radar satellites, one design): a gold-foil bus with a round data-transmission antenna on its zenith face, a 15 m x 1.5 m SAR antenna of four panels on masts and a truss under it (grey tile face to the Earth, gold back) and two wings of four long panels. They wore the shared radar blade",
+"dimensions": {
+"items": [
+{
+"key": "length_m",
+"label": "Length",
+"value": 15.0,
+"unit": "m"
+},
+{
+"key": "width_m",
+"label": "Width",
+"value": 1.5,
+"unit": "m"
+},
+{
+"key": "span_m",
+"label": "Span",
+"value": 16.7,
+"unit": "m"
+},
+{
+"key": "mass_kg",
+"label": "Mass",
+"value": 2279,
+"unit": "kg"
+}
+],
+"source": "eoPortal, GF-3 (Gaofen-3) (read 2026-12-10): C-SAR antenna 15 m x 1.5 m in four panels, launch mass 2279 kg, a three-junction GaAs cell array. NOT PUBLISHED, OURS: the bus size (2.4 x 2.2 x 3.0 m), the wing panel sizes and the overall span (16.7 m), the masts and truss, and which face carries the round antenna, all read off the illustration.",
+"read": "2026-12-10"
+},
+"size_m": 16.7,
+"size_what": "span",
+"size_key": "span_m",
+"size_source": "eoPortal, GF-3 (Gaofen-3) (read 2026-12-10): C-SAR antenna 15 m x 1.5 m in four panels, launch mass 2279 kg, a three-junction GaAs cell array. NOT PUBLISHED, OURS: the bus size (2.4 x 2.2 x 3.0 m), the wing panel sizes and the overall span (16.7 m), the masts and truss, and which face carries the round antenna, all read off the illustration.",
+"size": "large",
+"references": [
+{
+"title": "gaofen-3__1",
+"url": "https://www.eoportal.org/satellite-missions/gaofen-3",
+"credit": "CAST (image credit on eoPortal)",
+"licence": "CAST's illustration (credit line on the page): LOOKED AT ONLY for the layout; not fetched into the repository, on no sheet, nothing of it in the file",
+"use": "LOOKED AT ONLY for the layout: the box bus with a round antenna on top, two wings of four long panels, and the four-panel truss-held SAR antenna deployed along the bus"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The numbers are published facts (cited under `dimensions`); the shape is this project's, under this repository's licence. CAST's illustration was LOOKED AT ONLY on eoPortal (not saved in the repository, not traced, on no sheet, nothing of it in the file). The illustration's blue and brown are a CAD drawing's colours; the model uses gold foil and dark cells. NO LOGO AND NO LETTERING is on the mesh."
+},
+"credit_line": "Gaofen 3 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "gaofen-3.glb",
+"bytes": 26308,
+"kb": 26,
+"sha256": "2f084e20039c57939cc1ac50743361ff76ac2298b2b23c262028d991863e48c7",
+"triangles": 2174,
+"budget_tris": 6000,
+"norad": [],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "",
+"added": "2026-12-10",
+"modified": "2026-12-10",
+"changes": "nothing was generated, so nothing was repaired. NO MIRROR PASS WAS RUN: each wing is built by the same loop for each side. Built in Blender with Z-up converted so the .glb has the app's axes (SAR face +Z, length along X); welded and meshopt-compressed (tools/blender/pack-glb.mjs).",
+"pictures": {
+"hero": "media/gaofen-3/hero.webp",
+"thumb": "media/gaofen-3/thumb.webp",
+"angles": [
+"media/gaofen-3/angle-1.webp",
+"media/gaofen-3/angle-2.webp",
+"media/gaofen-3/angle-3.webp"
+],
+"share": "media/gaofen-3/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=gaofen-3",
+"page": "https://models.spaceradar.ai/gaofen-3/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/gaofen-3.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/gaofen-3.glb"
+}
+},
+{
+"id": "globalstar-2",
+"name": "Globalstar (second generation)",
+"class": "satellite",
+"mission": "communications",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from published dimensions (McDowell's GCAT, CC BY; no free picture of the craft)",
+"how": "built by this project in code (tools/weak-builder/globalstar2.py, on the part library of tools/stage-builder, tools/comms-builder and tools/bus-builder), from the cited dimensions and the pictures under `references`; no image-to-3D model was used, and no published mesh (NASA Science and NASA 3D Resources have none of this craft; the maker and the operator publish none under terms that allow a derivative)",
+"used_for": "GLOBALSTAR M073 to M097 and M087 (the 25 second-generation craft): Thales Alenia Space's ELiTeBus-1000, a flat trapezoidal slab edged in gold foil, two pleated black Earth-facing array antennas, a copper L-band hexagon, black whip antennas along its edges and two three-panel wings, 12 m tip to tip. They were drawn as generic satellites, then (release 1.4.0) as a tan box with two round discs; the 2007 spares are first generation and the 2026 launch a third, neither this shape; public #1154, rebuilt in release 2.1.0 (internal #400)",
+"dimensions": {
+"items": [
+{
+"key": "length_m",
+"label": "Length",
+"value": 4.0,
+"unit": "m"
+},
+{
+"key": "diameter_m",
+"label": "Diameter",
+"value": 2.0,
+"unit": "m"
+},
+{
+"key": "span_m",
+"label": "Span",
+"value": 12.0,
+"unit": "m"
+},
+{
+"key": "mass_kg",
+"label": "Mass",
+"value": 715,
+"unit": "kg"
+},
+{
+"key": "panels_per_wing",
+"label": "Panels per wing",
+"value": 3,
+"unit": ""
+},
+{
+"key": "power_bol_kw",
+"label": "Power bol",
+"value": 2.4,
+"unit": "kW"
+},
+{
+"key": "body_long_edge_m",
+"label": "Body long edge",
+"value": 2.0,
+"unit": "m"
+},
+{
+"key": "panel_length_m",
+"label": "Panel length",
+"value": 1.47,
+"unit": "m"
+}
+],
+"source": "J. McDowell, 'General Catalog of Artificial Space Objects' (GCAT), https://planet4589.org/space/gcat/ , satcat.tsv of 2026-10-26, OPENED 2026-10-27 (licence on the page: 'GCAT is released under the Creative Commons CC-BY licence'); columns Length, Diameter, Span, Shape: Globalstar M073 to M097 and M087 'Length 4.0, Diameter 2.0, Span 12.0' m, shape 'Trap Cyl + 2 Pan', mass 715 kg, maker Thales Alenia Space. Gunter's Space Page, https://space.skyrocket.de/doc_sdat/globalstar-2.htm , OPENED 2026-10-27: 'ELiTeBus-1000'; '2 deployable solar arrays, 2.4 kW (bol), 1.7 kW (eol), batteries'; '16 C-to-S-band transponders, 16 L-to-C-band transponders'; 'launch mass of approximately 700 kg'. Wikipedia, 'Globalstar', OPENED 2026-10-27: 'A Globalstar satellite has two body-mounted, Earth-facing array antennas'. NOT PUBLISHED, OURS (release 2.1.0): the body (2.0 m long edge along the wing axis, taken from GCAT's 'Diameter 2.0'; 1.4 m and 1.0 m across at its two ends; 0.46 m thick), the antennas' size (0.88 m and 0.53 m across), the panels' width (1.25 m) and the 1.47 m panel length that the 12 m span leaves once two 0.25 m drives and two 0.2 m yokes are taken out.",
+"read": "2026-10-27"
+},
+"size_m": 12.0,
+"size_what": "span",
+"size_key": "span_m",
+"size_source": "J. McDowell, 'General Catalog of Artificial Space Objects' (GCAT), https://planet4589.org/space/gcat/ , satcat.tsv of 2026-10-26, OPENED 2026-10-27 (licence on the page: 'GCAT is released under the Creative Commons CC-BY licence'); columns Length, Diameter, Span, Shape: Globalstar M073 to M097 and M087 'Length 4.0, Diameter 2.0, Span 12.0' m, shape 'Trap Cyl + 2 Pan', mass 715 kg, maker Thales Alenia Space. Gunter's Space Page, https://space.skyrocket.de/doc_sdat/globalstar-2.htm , OPENED 2026-10-27: 'ELiTeBus-1000'; '2 deployable solar arrays, 2.4 kW (bol), 1.7 kW (eol), batteries'; '16 C-to-S-band transponders, 16 L-to-C-band transponders'; 'launch mass of approximately 700 kg'. Wikipedia, 'Globalstar', OPENED 2026-10-27: 'A Globalstar satellite has two body-mounted, Earth-facing array antennas'. NOT PUBLISHED, OURS (release 2.1.0): the body (2.0 m long edge along the wing axis, taken from GCAT's 'Diameter 2.0'; 1.4 m and 1.0 m across at its two ends; 0.46 m thick), the antennas' size (0.88 m and 0.53 m across), the panels' width (1.25 m) and the 1.47 m panel length that the 12 m span leaves once two 0.25 m drives and two 0.2 m yokes are taken out.",
+"size": "large",
+"references": [
+{
+"title": "globalstar-2__1",
+"url": "https://space.skyrocket.de/doc_sdat/globalstar-2.htm",
+"credit": "Gunter's Space Page (the render's maker is not named there)",
+"licence": "an artist's render on Gunter's Space Page (copyright of its maker): LOOKED AT ONLY for the layout; not fetched into the repository, on no sheet, nothing of it in the file",
+"use": "LOOKED AT ONLY (an artist's render, the only picture of the craft on the page; not saved, on no sheet) for the layout: the flat gold-edged trapezoidal slab, the large and the small black pleated cone antennas with silver feeds and gold rims on its Earth face, the copper hexagonal panel, the two small white round horns, the black whip antennas along the edges, the gold foil of the end faces with a small blue patch, three-panel wings on short yokes at the two ends"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The numbers are McDowell's GCAT (CC BY 4.0, cited under `dimensions`); the shape is this project's, under this repository's licence. NO FREE PHOTOGRAPH OF THE CRAFT WAS FOUND (Wikimedia Commons has none of the flight hardware): the layout was read off the one picture of it on Gunter's Space Page, an artist's render, OPENED 2026-11-17 AND LOOKED AT ONLY (not copied, not saved in this repository, not traced, on no sheet, nothing of it in the file). NO LOGO AND NO LETTERING is on the mesh."
+},
+"credit_line": "Globalstar (second generation) 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "globalstar-2.glb",
+"bytes": 58112,
+"kb": 57,
+"sha256": "2e1c54bc9edce1246914d08bb836c722c95921e6fb6922589bcb9e9b6411859b",
+"triangles": 6518,
+"budget_tris": 20000,
+"norad": [],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "",
+"added": "2026-10-27",
+"modified": "2026-11-17",
+"changes": "nothing was generated, so nothing was repaired. NO MIRROR PASS WAS RUN: each wing is built by the same call for each side, every antenna is a placed part. THE SLAB (ELiTeBus-1000: GCAT 'Trap Cyl + 2 Pan'): a trapezoid 2.0 m long (X) and 1.4 m to 1.0 m across (Y), 0.46 m thick, OURS in its thickness and taper: a white core with white faces, a gold foil border band on both faces and rumpled gold foil on the four walls, a darker gold foil patch on each end wall and a small blue patch near one corner. THE EARTH FACE (+Z): a large black pleated cone antenna 0.88 m across (14 pleats, 14 ribs, a gold rim and collar, a silver feed and lens), a second one 0.53 m across (12 pleats), a copper hexagonal L-band panel in a gold frame with six studs, two small white round horns, two sun sensors and radiator seams (all sizes OURS, layout read off the render named). THE EDGES: eight black whip antennas on silver bases standing along the two long walls. THE ANTI-EARTH FACE (-Z): a white face with seams, two thrusters with brown bells, a star tracker with its baffle. THE TWO WINGS: a drive, a short yoke and THREE panels each 1.47 x 1.25 m (cited: 12 m tip to tip, GCAT) of 10 x 6 cells with silver rails and hinges, cells to +Y. Axes, so the route says `axes: 'app'`: +Z the Earth face, +X the wing axis, +Y the cells' side. THIS IS A DRAWING OF THE CRAFT AS DESIGNED: the app does not turn wings or antennas to follow anything. SIMPLIFIED OR NOT CITED: see `dimensions`; no photograph of the craft was found, so the look is the render's. Colours are this project's own flat ones in the app's roles, illustrative. Every triangle is kept at the colour it was built with, normals with a 40 degree crease, meshopt: 6 518 triangles, 13 colours",
+"pictures": {
+"hero": "media/globalstar-2/hero.webp",
+"thumb": "media/globalstar-2/thumb.webp",
+"angles": [
+"media/globalstar-2/angle-1.webp",
+"media/globalstar-2/angle-2.webp",
+"media/globalstar-2/angle-3.webp"
+],
+"share": "media/globalstar-2/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=globalstar-2",
+"page": "https://models.spaceradar.ai/globalstar-2/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/globalstar-2.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/globalstar-2.glb"
+}
+},
+{
+"id": "gonets-m",
+"name": "Gonets M",
+"class": "satellite",
+"mission": "communications",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from public references (a photograph of a Gonets-M model at the 2013 Paris Air Show, Wikimedia Commons, CC BY-SA 3.0, Pline)",
+"how": "built by this project in Blender (tools/blender/gonets_m.py) from the photograph under `references`; no image-to-3D model was used and no published mesh exists",
+"used_for": "the 23 Gonets-M satellites in the live catalogue (GONETS-M 3 to GONETS-M 25, klass satellite): Russia's low-orbit communications craft, a cylinder wrapped in blue cells with a tan band and black end rings, three long masts ending in silver cones on the Earth end, two whips with knobs and two small two-segment panels. They wore the generic satellite",
+"dimensions": {
+"items": [
+{
+"key": "length_m",
+"label": "Length",
+"value": 1.4,
+"unit": "m"
+},
+{
+"key": "diameter_m",
+"label": "Diameter",
+"value": 1.0,
+"unit": "m"
+},
+{
+"key": "span_m",
+"label": "Span",
+"value": 3.4,
+"unit": "m"
+}
+],
+"source": "NOT PUBLISHED (no dimension of Gonets-M was found in the pages read, 2026-12-10): every size is OURS, read off the photograph above: the body 1.0 m across and 1.4 m long, the masts 1.25 m, the cones 0.62 m, the whips 1.5 m, the panels 0.4 m, 3.4 m across at most.",
+"read": "2026-12-10"
+},
+"size_m": 3.4,
+"size_what": "span",
+"size_key": "span_m",
+"size_source": "NOT PUBLISHED (no dimension of Gonets-M was found in the pages read, 2026-12-10): every size is OURS, read off the photograph above: the body 1.0 m across and 1.4 m long, the masts 1.25 m, the cones 0.62 m, the whips 1.5 m, the panels 0.4 m, 3.4 m across at most.",
+"size": "medium",
+"references": [
+{
+"title": "gonets-m__1",
+"url": "https://commons.wikimedia.org/wiki/File:Gonets-M-Salon-du-Bourget-2013-DSC_0043.jpg",
+"credit": "Pline, Wikimedia Commons",
+"licence": "CC BY-SA 3.0 (Pline): LOOKED AT ONLY for the layout; not fetched into the repository, on no sheet, nothing of it in the file",
+"use": "LOOKED AT ONLY for the layout: the blue-celled cylinder with a tan band and black end rings, the three masts ending in cones, the two whips and the two small black panels"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The shape is this project's, under this repository's licence. The photograph (Wikimedia Commons, CC BY-SA 3.0, Pline) was LOOKED AT ONLY: not saved in the repository, not traced, on no sheet, nothing of it in the file. NO LOGO AND NO LETTERING is on the mesh."
+},
+"credit_line": "Gonets M 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "gonets-m.glb",
+"bytes": 35272,
+"kb": 34,
+"sha256": "ecfb4efab8a10048cba0cd5b384db1d37736dd890940ed00993af33bbfbbbbc6",
+"triangles": 3936,
+"budget_tris": 6000,
+"norad": [],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "",
+"added": "2026-12-10",
+"modified": "2026-12-10",
+"changes": "nothing was generated, so nothing was repaired. NO MIRROR PASS WAS RUN: the three masts, two whips and two wings are each placed by the same loop. Built in Blender with Z-up converted so the .glb has the app's axes (long axis Z, cones on +Z); welded and meshopt-compressed (tools/blender/pack-glb.mjs).",
+"pictures": {
+"hero": "media/gonets-m/hero.webp",
+"thumb": "media/gonets-m/thumb.webp",
+"angles": [
+"media/gonets-m/angle-1.webp",
+"media/gonets-m/angle-2.webp",
+"media/gonets-m/angle-3.webp"
+],
+"share": "media/gonets-m/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=gonets-m",
+"page": "https://models.spaceradar.ai/gonets-m/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/gonets-m.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/gonets-m.glb"
+}
+},
+{
+"id": "hitomi",
+"name": "Hitomi",
+"class": "telescope",
+"mission": "astronomy",
+"look": "pbr",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from published dimensions; compared with NASA's drawing and NASA/HEASARC's schematic of Hitomi (public domain)",
+"how": "built by this project in code (tools/xrism-builder/, xlib.py and hitomi.py on the part library of tools/stage-builder, release 2.0.0, internal #402): no agency 3D model of Hitomi under a free licence was found (NASA 3D Resources and science.nasa.gov/3d-resources hold none of it, read 2026-11-17); the earlier file borrowed XRISM's image-to-3D mesh (TRELLIS), which looked melted and is replaced. Built from the published lengths (JAXA's press kit, Takahashi et al.) and NASA's drawing and schematic of Hitomi, looked at only. No image-to-3D model and no published mesh is in the file.",
+"used_for": "NORAD 41337 (ASTRO-H (HITOMI)), on the layer of bright satellites: JAXA's X-ray observatory, which broke apart on 26 March 2016. It was the generic space telescope, which is still what is drawn while this file is on its way; public #969. THE FILE IS THE CRAFT AS LAUNCHED; the catalogue object is its main body, and the card says so (scene/realmodels.js `was`)",
+"dimensions": {
+"items": [
+{
+"key": "total_length_m",
+"label": "Total length",
+"value": 14.0,
+"unit": "m"
+},
+{
+"key": "bench_m",
+"label": "Bench",
+"value": 6.4,
+"unit": "m"
+},
+{
+"key": "body_height_m",
+"label": "Body height",
+"value": 7.9,
+"unit": "m"
+},
+{
+"key": "span_m",
+"label": "Span",
+"value": 9.2,
+"unit": "m"
+}
+],
+"source": "Takahashi et al., 'The ASTRO-H X-ray Astronomy Satellite', https://ar5iv.labs.arxiv.org/html/1412.1356, opened 2026-10-13: 'Total Length 14 m'; 'The focal length of the HXTs is 12 m. The Hard X-ray Imaging detectors (HXIs) are mounted on the HXI plate, at the end of a 6 m extendable optical bench (EOB) that is stowed to fit in the launch fairing and deployed once in orbit.' JAXA's press kit, https://global.jaxa.jp/projects/sat/astro_h/files/astroh_presskit.pdf, opened 2026-10-13, figure 3.1: 'Overall length ~14 m', 'Extensible Optical Bench (EOB) ~6.4 m'. THE TWO DISAGREE on the bench by 0.4 m; the 6.4 m is built, which with the body's 7.9 m is 14.3 m. The body's 7.9 m and the 9.2 m span are XRISM's (row `xrism`): no source opened gives Hitomi's body or its paddles alone. The breakup, JAXA, https://global.jaxa.jp/press/2016/04/20160428_hitomi.html, opened 2026-10-13: 'it is highly likely that both solar array paddles had broken off at their bases where they are vulnerable to rotation.' BUILT FROM THESE: the bench 6.4 m (a lattice 0.7 m across, 12 bays), the body 7.9 m (XRISM's: the file's bus and drum span -3.95 to +3.95 m), the whole file 14.5 m with the plate and the base ring against the cited 'about 14 m'. NOT CITED, OURS: the bench's 0.7 m side, the HXI plate's 1.9 m (the plate is built at the schematic's look), the drum (1.08 m radius), the barrels' sizes and places (two of 0.34 m, two of 0.30 m, two of 0.12 m), the detectors' boxes and the side panels they sit on.",
+"read": "2026-10-13"
+},
+"size_m": 14.0,
+"size_what": "length",
+"size_key": "total_length_m",
+"size_source": "Takahashi et al., 'The ASTRO-H X-ray Astronomy Satellite', https://ar5iv.labs.arxiv.org/html/1412.1356, opened 2026-10-13: 'Total Length 14 m'; 'The focal length of the HXTs is 12 m. The Hard X-ray Imaging detectors (HXIs) are mounted on the HXI plate, at the end of a 6 m extendable optical bench (EOB) that is stowed to fit in the launch fairing and deployed once in orbit.' JAXA's press kit, https://global.jaxa.jp/projects/sat/astro_h/files/astroh_presskit.pdf, opened 2026-10-13, figure 3.1: 'Overall length ~14 m', 'Extensible Optical Bench (EOB) ~6.4 m'. THE TWO DISAGREE on the bench by 0.4 m; the 6.4 m is built, which with the body's 7.9 m is 14.3 m. The body's 7.9 m and the 9.2 m span are XRISM's (row `xrism`): no source opened gives Hitomi's body or its paddles alone. The breakup, JAXA, https://global.jaxa.jp/press/2016/04/20160428_hitomi.html, opened 2026-10-13: 'it is highly likely that both solar array paddles had broken off at their bases where they are vulnerable to rotation.' BUILT FROM THESE: the bench 6.4 m (a lattice 0.7 m across, 12 bays), the body 7.9 m (XRISM's: the file's bus and drum span -3.95 to +3.95 m), the whole file 14.5 m with the plate and the base ring against the cited 'about 14 m'. NOT CITED, OURS: the bench's 0.7 m side, the HXI plate's 1.9 m (the plate is built at the schematic's look), the drum (1.08 m radius), the barrels' sizes and places (two of 0.34 m, two of 0.30 m, two of 0.12 m), the detectors' boxes and the side panels they sit on.",
+"size": "large",
+"references": [
+{
+"title": "Hitomi",
+"url": "https://commons.wikimedia.org/wiki/File:Hitomi.png",
+"credit": "NASA",
+"licence": "Public domain (NASA)",
+"use": "looked at only, nothing of it is in the file: the octagonal bus under a short drum with four barrels, the square tube of the optical bench ending in an octagonal plate; A DRAWING, not a photograph"
+},
+{
+"title": "Astro-H schema (en)",
+"url": "https://commons.wikimedia.org/wiki/File:Astro-H_schema_(en).png",
+"credit": "NASA/HEASARC",
+"licence": "Public domain (NASA/HEASARC)",
+"use": "looked at only: the extendable bench as a lattice, the HXI at its end, the two gamma-ray detectors on the side panels; A LABELLED ARTIST'S SCHEMATIC"
+},
+{
+"title": "XRISM 001",
+"url": "https://commons.wikimedia.org/wiki/File:XRISM_001.png",
+"credit": "NASA's Goddard Space Flight Center Conceptual Image Lab",
+"licence": "Public domain (NASA's Goddard Space Flight Center Conceptual Image Lab)",
+"use": "looked at only: the bus is XRISM's, Hitomi's recovery mission on the same bus (the panels, the paddles, the gold wrapping); A RENDER OF XRISM, not of Hitomi"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The shape is this project's, under this repository's licence, built from published numbers (facts). NASA's drawing and NASA/HEASARC's schematic of Hitomi and NASA Goddard's render of XRISM (all public domain) were looked at, none was traced, copied or projected."
+},
+"credit_line": "Hitomi 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "hitomi.glb",
+"bytes": 100392,
+"kb": 98,
+"sha256": "ac712687684fbd0ed0ee85689c581879b8fc6d6f41a6c80c5e309b7c7c746fee",
+"triangles": 12580,
+"budget_tris": 14000,
+"norad": [
+41337
+],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "https://www.spaceradar.ai/#at=sat-41337",
+"added": "2026-10-13",
+"modified": "2026-11-18",
+"changes": "REBUILT IN CODE 2026-11-17 (internal #402), replacing a file whose body was XRISM's generated mesh (TRELLIS: lumpy, no clean edges). tools/xrism-builder/xlib.py + hitomi.py, then build.sh. Axes: the mirrors at -Z, the bench along +Z (the app's Earth face), paddles along X, cells toward +Y. THE BUS AND PADDLES are XRISM's (xlib.py: eight pale blue-grey panels with seams, radiators, one open equipment bay, gold corner posts, a base plate with a ring; two three-panel paddles with 10 x 4 cells). ABOVE THE BUS: a shorter gold flare and drum (1.08 m radius) and SIX barrels on its cap, two of 0.34 m and two of 0.30 m radius, two of 0.12 m (Hitomi's four telescopes, two hard and two soft X-ray, drawn after NASA's drawing; which is which is NOT sourced). ON THE BASE: THE EXTENSIBLE OPTICAL BENCH, a square lattice 0.7 m a side and 6.4 m long (four longerons, 13 frames, alternating diagonals, a cable run, a base box) with the octagonal HXI plate 1.9 m across in gold foil at its end, with the two imagers' boxes and windows on the face toward the mirrors and a white radiator on the back; the members are 60 mm and 36 mm thick, thicker than the real mast so that it reads as a lattice at the size the app draws it. TWO SOFT GAMMA-RAY DETECTORS as gold foil boxes with white radiators on two side panels near the base (places ours). The two paddles are one design built once each side of the bus (a mirror in x). 12 580 triangles, 14 colours, normals with a 40 degree crease, meshopt. THE CRAFT DRAWN NO LONGER EXISTS IN THIS FORM: see `used_for`. Seen in the app's own renderer in a browser (tools/shape-sheet.html, look pbr) from two sides; not compared with a photograph of the flight hardware.",
+"pictures": {
+"hero": "media/hitomi/hero.webp",
+"thumb": "media/hitomi/thumb.webp",
+"angles": [
+"media/hitomi/angle-1.webp",
+"media/hitomi/angle-2.webp",
+"media/hitomi/angle-3.webp"
+],
+"share": "media/hitomi/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=hitomi",
+"page": "https://models.spaceradar.ai/hitomi/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/hitomi.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/hitomi.glb"
+}
+},
+{
+"id": "iridium-next",
+"name": "Iridium Next",
+"class": "satellite",
+"mission": "technology",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from public references (Iridium Communications' render, Thales Alenia Space) and published dimensions",
+"how": "built by this project in Blender (tools/blender/iridium_next.py) from the published dimensions and the operator's render under `references`; no image-to-3D model was used and no published mesh exists",
+"used_for": "the Iridium family (IRIDIUM nnn, klass satellite: the 66 NEXT craft in service, their spares, and the first-generation survivors that share the plan): Thales Alenia Space ELiTeBus-1000, a gold-foil trapezoidal prism (3.1 m wide Earth face, 1.9 m back, 1.5 m deep, 2.4 m long) with the copper L-band phased-array face (12 x 17 tiles), two gimballed Ka feeder dishes on short booms, four Ka crosslink horns at the fore and aft ends, a cluster of white horns on one end and two wings of two panels with 10 x 16 cells each on yokes near one end, 9.4 m across. It was the procedural stand-in (80 satellites); built in Blender, release 3.1",
+"dimensions": {
+"items": [
+{
+"key": "length_m",
+"label": "Length",
+"value": 3.1,
+"unit": "m"
+},
+{
+"key": "width_m",
+"label": "Width",
+"value": 2.4,
+"unit": "m"
+},
+{
+"key": "depth_m",
+"label": "Depth",
+"value": 1.5,
+"unit": "m"
+},
+{
+"key": "span_m",
+"label": "Span",
+"value": 9.4,
+"unit": "m"
+},
+{
+"key": "mass_kg",
+"label": "Mass",
+"value": 860,
+"unit": "kg"
+}
+],
+"source": "Iridium fact sheet and Thales Alenia Space, as relayed by eoPortal and Gunter's Space Page: launch mass 860 kg, stowed 3.1 x 2.4 x 1.5 m, solar array 9.4 m across, 4 panels, 2 kW; OPENED 2026-12-10. NOT PUBLISHED, OURS: the panel width (1.57 m each, from the 9.4 m span), the panel length 2.9 m (read off the render), the tile and cell grids, the antennas' sizes and where the horn cluster sits.",
+"read": "2026-12-10"
+},
+"size_m": 9.4,
+"size_what": "span",
+"size_key": "span_m",
+"size_source": "Iridium fact sheet and Thales Alenia Space, as relayed by eoPortal and Gunter's Space Page: launch mass 860 kg, stowed 3.1 x 2.4 x 1.5 m, solar array 9.4 m across, 4 panels, 2 kW; OPENED 2026-12-10. NOT PUBLISHED, OURS: the panel width (1.57 m each, from the 9.4 m span), the panel length 2.9 m (read off the render), the tile and cell grids, the antennas' sizes and where the horn cluster sits.",
+"size": "medium",
+"references": [
+{
+"title": "iridium-next__1",
+"url": "https://www.eoportal.org/satellite-missions/iridium-next",
+"credit": "Iridium Satellite Communications (image credit on eoPortal)",
+"licence": "the render is copyright of Iridium Satellite Communications (credit line on the page): LOOKED AT ONLY for the layout; not fetched into the repository, on no sheet, nothing of it in the file",
+"use": "LOOKED AT ONLY for the layout: the gold-foil bus, the copper L-band phased-array face, the white horn cluster on one end, two Ka dishes, and two wings of two large rectangular panels on short booms"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The numbers are published facts (cited under `dimensions`); the shape is this project's, under this repository's licence. The operator's render was LOOKED AT ONLY (not saved in the repository, not traced, on no sheet, nothing of it in the file). NO LOGO AND NO LETTERING is on the mesh."
+},
+"credit_line": "Iridium Next 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "iridium-next.glb",
+"bytes": 50516,
+"kb": 49,
+"sha256": "4bd5ceda41029e88657b3cb55bc3390efb1c95bb6958f6c92bf9b858280b3b09",
+"triangles": 5132,
+"budget_tris": 8000,
+"norad": [],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "",
+"added": "2026-11-05",
+"modified": "2026-12-10",
+"changes": "nothing was generated, so nothing was repaired. NO MIRROR PASS WAS RUN: each wing is built by the same loop for each side. The bus, tiles, cells, dishes and horns are placed parts built in Blender with Z-up converted so the .glb has the app's axes (X wing axis, Y the 3.1 m edge, Z the Earth face). Welded, meshopt-compressed (tools/blender/pack-glb.mjs); 5.1 k triangles.",
+"pictures": {
+"hero": "media/iridium-next/hero.webp",
+"thumb": "media/iridium-next/thumb.webp",
+"angles": [
+"media/iridium-next/angle-1.webp",
+"media/iridium-next/angle-2.webp",
+"media/iridium-next/angle-3.webp"
+],
+"share": "media/iridium-next/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=iridium-next",
+"page": "https://models.spaceradar.ai/iridium-next/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/iridium-next.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/iridium-next.glb"
+}
+},
+{
+"id": "mars-2020-cruise",
+"name": "Mars 2020 Cruise",
+"class": "probe",
+"mission": "planetary",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from public references (NASA/JPL-Caltech's render of the cruise configuration)",
+"how": "built by this project in Blender (tools/blender/mars2020_cruise.py) from the numbers and the picture under `references`; no image-to-3D model was used",
+"used_for": "Horizons -168 (Mars 2020 in cruise, July 2020 to its entry into the atmosphere of Mars in February 2021): the cruise stage with its six solar sectors and hub, the backshell and the heat shield. It wore a procedural disc (scene/models.js `mars-2020-cruise`)",
+"dimensions": {
+"items": [
+{
+"key": "diameter_m",
+"label": "Diameter",
+"value": 4.5,
+"unit": "m"
+},
+{
+"key": "height_m",
+"label": "Height",
+"value": 2.8,
+"unit": "m"
+}
+],
+"source": "NASA/JPL-Caltech, Mars 2020 cruise render (mars.nasa.gov resource 25158, via Wikimedia Commons, read 2026-12-11: 'the Mars 2020 spacecraft, encapsulated in its protective aeroshell and en route to Mars'). The 4.5 m aeroshell is taken from this project's own registry row msl-entry (the Mars Science Laboratory's aeroshell, the design Mars 2020 reuses), not read again for Mars 2020. NOT PUBLISHED, OURS: the cruise ring's size (3.7 m), the backshell's height and taper, the hub, the heat shield's depth, every part's place, all read off the render.",
+"read": "2026-12-11"
+},
+"size_m": 4.5,
+"size_what": "diameter",
+"size_key": "diameter_m",
+"size_source": "NASA/JPL-Caltech, Mars 2020 cruise render (mars.nasa.gov resource 25158, via Wikimedia Commons, read 2026-12-11: 'the Mars 2020 spacecraft, encapsulated in its protective aeroshell and en route to Mars'). The 4.5 m aeroshell is taken from this project's own registry row msl-entry (the Mars Science Laboratory's aeroshell, the design Mars 2020 reuses), not read again for Mars 2020. NOT PUBLISHED, OURS: the cruise ring's size (3.7 m), the backshell's height and taper, the hub, the heat shield's depth, every part's place, all read off the render.",
+"size": "medium",
+"references": [
+{
+"title": "mars-2020-cruise__1",
+"url": "https://commons.wikimedia.org/wiki/File:25158_cruise_stage.jpg",
+"credit": "NASA/JPL-Caltech",
+"licence": "public domain (NASA): LOOKED AT ONLY; not fetched into the repository, on no sheet, nothing of it in the file",
+"use": "LOOKED AT ONLY for the layout: the ring of six gold-seamed solar sectors round a white hub, the white-grey backshell below and the gold-edged heat shield behind"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The numbers are published facts (cited under `dimensions`); the shape is this project's, under this repository's licence. The picture was LOOKED AT ONLY: not saved in the repository, not traced, on no sheet, nothing of it in the file. NO LOGO AND NO LETTERING is on the mesh."
+},
+"credit_line": "Mars 2020 Cruise 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "mars-2020-cruise.glb",
+"bytes": 30912,
+"kb": 30,
+"sha256": "3e76eca470b51bb41ee9493716d6d1329f809bb66159e762b8e29e643b60b3c1",
+"triangles": 3224,
+"budget_tris": 4000,
+"norad": [],
+"reach": {
+"state": "drawn",
+"count": 1,
+"examples": [
+{
+"id": "deep-mars-2020",
+"name": "Mars 2020"
+}
+],
+"moments": [],
+"counted": false,
+"generic": 0
+},
+"live": "https://www.spaceradar.ai/#at=deep-mars-2020",
+"added": "2026-12-10",
+"modified": "2026-12-10",
+"changes": "nothing was generated, so nothing was repaired. NO MIRROR PASS WAS RUN: parts placed one by one, repeated parts by the same loop. Built in Blender with Z-up converted so the .glb has the app's axes; welded and meshopt-compressed (tools/blender/pack-glb.mjs).",
+"pictures": {
+"hero": "media/mars-2020-cruise/hero.webp",
+"thumb": "media/mars-2020-cruise/thumb.webp",
+"angles": [
+"media/mars-2020-cruise/angle-1.webp",
+"media/mars-2020-cruise/angle-2.webp",
+"media/mars-2020-cruise/angle-3.webp"
+],
+"share": "media/mars-2020-cruise/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=mars-2020-cruise",
+"page": "https://models.spaceradar.ai/mars-2020-cruise/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/mars-2020-cruise.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/mars-2020-cruise.glb"
+}
+},
+{
+"id": "o3b-mpower",
+"name": "O3b mPOWER",
+"class": "satellite",
+"mission": "communications",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from published dimensions and a photograph of a model (CC0 by Blervis; McDowell's GCAT, CC BY)",
+"how": "built by this project in code (tools/weak-builder/o3bmpower.py, on the part library of tools/stage-builder, tools/comms-builder and tools/bus-builder), from the cited dimensions and the pictures under `references`; no image-to-3D model was used, and no published mesh (NASA Science and NASA 3D Resources have none of this craft; the maker and the operator publish none under terms that allow a derivative)",
+"used_for": "O3B MPOWER F1 to F13 (thirteen craft): Boeing's 702X, a tall box with a black phased-array Earth face of steered tiles, white radiator sides with aluminium brackets, two gold-foil discs on an end, white radiators and an omni antenna on the back, and two four-panel wings 27 m tip to tip, each on a pair of struts opening to the panel's width. They were drawn as generic satellites, then (release 1.4.0) as a tiny blank box; the first-generation O3b craft are another shape; public #1156, rebuilt in release 2.1.0 (internal #400)",
+"dimensions": {
+"items": [
+{
+"key": "length_m",
+"label": "Length",
+"value": 1.2,
+"unit": "m"
+},
+{
+"key": "diameter_m",
+"label": "Diameter",
+"value": 3.0,
+"unit": "m"
+},
+{
+"key": "span_m",
+"label": "Span",
+"value": 27.0,
+"unit": "m"
+},
+{
+"key": "mass_kg",
+"label": "Mass",
+"value": 1700,
+"unit": "kg"
+},
+{
+"key": "panels_per_wing",
+"label": "Panels per wing",
+"value": 4,
+"unit": ""
+},
+{
+"key": "panel_length_m",
+"label": "Panel length",
+"value": 2.685,
+"unit": "m"
+},
+{
+"key": "panel_width_m",
+"label": "Panel width",
+"value": 3.0,
+"unit": "m"
+}
+],
+"source": "J. McDowell, 'General Catalog of Artificial Space Objects' (GCAT), https://planet4589.org/space/gcat/ , satcat.tsv of 2026-10-26, OPENED 2026-10-27 (licence on the page: 'GCAT is released under the Creative Commons CC-BY licence'); columns Length, Diameter, Span, Shape: O3B MPOWER F1 to F13 'Length 1.2, Diameter 3.0, Span 27.0' m, shape 'Box + 2 pan', mass 1700 kg, bus 702X, maker Boeing. Gunter's Space Page, https://space.skyrocket.de/doc_sdat/o3b-mpower1.htm , OPENED 2026-10-27: 'The 1200 kg second generation satellites'(sic: the table says 1700 kg); 'BSS-702X'; '2 deployable solar arrays, batteries'; 'all-electric propulsion system'. Wikipedia, 'O3b mPOWER', OPENED 2026-10-27: 'The electronically steered phased array antennas can provide up to 5000 spot beams per satellite'. TWO PAGES DISAGREE on the mass (1 200 and 1 700 kg): not used for the shape. NOT PUBLISHED, OURS (release 2.1.0): the box's 1.5 m width (the 3.0 m and 1.2 m are cited), the phased face (2 x 4 sub-arrays of 8 x 8 tiles: 512 tiles drawn, a count that is OURS), the panels' width (3.0 m, read off the model against the 3.0 m box) and 2.685 m length (what the 27 m span leaves after the 0.34 m drives and the 1.5 m yokes), the struts, the discs, the sensors.",
+"read": "2026-10-27"
+},
+"size_m": 27.0,
+"size_what": "span",
+"size_key": "span_m",
+"size_source": "J. McDowell, 'General Catalog of Artificial Space Objects' (GCAT), https://planet4589.org/space/gcat/ , satcat.tsv of 2026-10-26, OPENED 2026-10-27 (licence on the page: 'GCAT is released under the Creative Commons CC-BY licence'); columns Length, Diameter, Span, Shape: O3B MPOWER F1 to F13 'Length 1.2, Diameter 3.0, Span 27.0' m, shape 'Box + 2 pan', mass 1700 kg, bus 702X, maker Boeing. Gunter's Space Page, https://space.skyrocket.de/doc_sdat/o3b-mpower1.htm , OPENED 2026-10-27: 'The 1200 kg second generation satellites'(sic: the table says 1700 kg); 'BSS-702X'; '2 deployable solar arrays, batteries'; 'all-electric propulsion system'. Wikipedia, 'O3b mPOWER', OPENED 2026-10-27: 'The electronically steered phased array antennas can provide up to 5000 spot beams per satellite'. TWO PAGES DISAGREE on the mass (1 200 and 1 700 kg): not used for the shape. NOT PUBLISHED, OURS (release 2.1.0): the box's 1.5 m width (the 3.0 m and 1.2 m are cited), the phased face (2 x 4 sub-arrays of 8 x 8 tiles: 512 tiles drawn, a count that is OURS), the panels' width (3.0 m, read off the model against the 3.0 m box) and 2.685 m length (what the 27 m span leaves after the 0.34 m drives and the 1.5 m yokes), the struts, the discs, the sensors.",
+"size": "large",
+"references": [
+{
+"title": "O3b mPower Satellite Model",
+"url": "https://commons.wikimedia.org/wiki/File:O3b_mPower_Satellite_Model.jpg",
+"credit": "Blervis (Wikimedia Commons)",
+"licence": "CC0 (the photographer, Blervis, a photograph of a desk model of the craft; Commons' LicenseShortName, read 2026-10-27)",
+"use": "drawn from; A PHOTOGRAPH OF A DESK MODEL of the craft, not of the craft itself: the tall box with a black face and silver-framed white faces with triangular brackets, two round gold-yellow discs on an end face, the wings' four panels each on two diagonal struts"
+},
+{
+"title": "o3b_mpower__1",
+"url": "https://space.skyrocket.de/doc_sdat/o3b-mpower1.htm",
+"credit": "Gunter's Space Page (the render's maker is not named there)",
+"licence": "an artist's render on Gunter's Space Page (copyright of its maker): LOOKED AT ONLY for the layout; not fetched into the repository, on no sheet, nothing of it in the file",
+"use": "LOOKED AT ONLY (an artist's render, not saved, on no sheet) for the same layout from another side: the long black face, the white face with its brackets, the pair of gold discs at the end, four blue-grey cell panels a wing standing off on a V of two struts"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "CC0 (Blervis's photograph of a desk model, read for the box, the two gold discs and the wings' struts: looked at, with credit; nothing of it is in the file). The numbers are McDowell's GCAT (CC BY 4.0, cited under `dimensions`); the shape is this project's, under this repository's licence. The artist's render on Gunter's Space Page (copyright of its maker) was OPENED 2026-11-17 AND LOOKED AT ONLY for the same layout: not copied, not saved here, not traced. NO LOGO AND NO LETTERING is on the mesh."
+},
+"credit_line": "O3b mPOWER 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "o3b-mpower.glb",
+"bytes": 64220,
+"kb": 63,
+"sha256": "0b51fdae6ddd80a093b08a978409ab725035f546a64fb2c14873c6fcab840b68",
+"triangles": 7102,
+"budget_tris": 20000,
+"norad": [],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "",
+"added": "2026-10-27",
+"modified": "2026-11-17",
+"changes": "nothing was generated, so nothing was repaired. NO MIRROR PASS WAS RUN: the second wing, every disc, bracket and sensor is a part placed where it stands. THE BOX (Boeing 702X): GCAT 'Length 1.2, Diameter 3.0, Span 27.0' m, 'Box + 2 pan': 1.5 (X) x 3.0 (Y) x 1.2 (Z) m, the 1.5 OURS. THE EARTH FACE (+Z): a black plate with a phased array of eight sub-arrays (2 x 4) in grey frames, each of 8 x 8 square dark-blue tiles (a count that is OURS: Wikipedia says only 'electronically steered phased array antennas'), two Earth sensors and two horns. THE TWO WING SIDES (+X, -X): white radiator faces with panel seams, aluminium corner brackets and four hold-down brackets, read off the photograph of the model. THE LONG +Y/-Y FACES: black rumpled blanket. THE -Y END: two round gold-foil discs 0.62 m across with a grey ring, a black grid and a hub (the electric thrusters: 'all-electric propulsion system', Gunter; their place read off the model). THE +Y END: two star trackers with baffles. THE ANTI-EARTH FACE (-Z): two white radiators with seams, an omni antenna on a cone, two gold foil patches, gold seams. THE TWO WINGS: a white drive with a gold foil band, two stout struts 1.5 m long opening to the panel's width and a cross brace, and FOUR panels each 2.685 x 3.0 m (cited: 27 m tip to tip) of 12 x 11 cells in blue-grey with rails and hinges, cells to +Y. Axes, so the route says `axes: 'app'`: +Z the Earth face, +X the wing axis, +Y the cells' side. THIS IS A DRAWING OF THE CRAFT AS DESIGNED: the app does not turn wings to follow anything. SIMPLIFIED OR NOT CITED: see `dimensions`. Colours are this project's own flat ones in the app's roles, illustrative. Every triangle is kept at the colour it was built with, normals with a 40 degree crease, meshopt: 7 102 triangles, 14 colours",
+"pictures": {
+"hero": "media/o3b-mpower/hero.webp",
+"thumb": "media/o3b-mpower/thumb.webp",
+"angles": [
+"media/o3b-mpower/angle-1.webp",
+"media/o3b-mpower/angle-2.webp",
+"media/o3b-mpower/angle-3.webp"
+],
+"share": "media/o3b-mpower/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=o3b-mpower",
+"page": "https://models.spaceradar.ai/o3b-mpower/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/o3b-mpower.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/o3b-mpower.glb"
+}
+},
+{
+"id": "shuttle-rms",
+"name": "Space Shuttle robot arm",
+"class": "station",
+"mission": "crewed",
+"look": "pbr",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from NASA's published dimensions of the arm; compared with NASA's STS-31 photographs (public domain)",
+"how": "built by this project in code (tools/hubble-builder/canadarm.py); no image-to-3D model was used, and no published mesh: NASA's 3D Resources has none of the arm (read 2026-11-03)",
+"used_for": "NOTHING YET, as a route on the map: the Space Shuttle's Remote Manipulator System (the Canadarm) on the port sill of Discovery's open bay, with the berth that held the Hubble, in the `hubble-deployment` Moment (release 1.7.7). It is laid on the orbiter file of `shuttle-orbiter` and is in THAT file's frame (metres, +Y toward the nose, +X starboard, +Z up out of the bay, y = 0 at the tail's tip), so stand it with keepXZ, lengthM its own height, and ride it on the orbiter with `at` [0, minY, 0] (the Moment's builder reads minY from the file). Stowed: straight along the port longeron, shoulder at the bay's forward end (y 27.0), the three parts turned about their joints by pose keyframes",
+"dimensions": {
+"items": [
+{
+"key": "length_m",
+"label": "Length",
+"value": 15.2,
+"unit": "m"
+},
+{
+"key": "diameter_m",
+"label": "Diameter",
+"value": 0.38,
+"unit": "m"
+},
+{
+"key": "upper_boom_m",
+"label": "Upper boom",
+"value": 5.0,
+"unit": "m"
+},
+{
+"key": "lower_boom_m",
+"label": "Lower boom",
+"value": 5.8,
+"unit": "m"
+}
+],
+"source": "Wikipedia, 'Canadarm' (https://en.wikipedia.org/wiki/Canadarm), OPENED 2026-11-03: '15.2 metres (50 ft) long', '38 centimetres (15 in) diameter', 'six joints'; the IEEE Canadian Millennium Project's technical page on the arm (https://ewh.ieee.org/reg/7/millennium/canadarm/canadarm_technical.html), OPENED 2026-11-03: the upper arm boom 'approximately 5 m long by 33 cm in diameter', the lower 'approximately 5.8 m long by 33 cm in diameter', graphite-epoxy. OURS: the joint-to-joint lengths 6.0 m and 6.8 m (the booms and their joints' housings), 2.4 m from the wrist to the tip of the end effector, which make the 15.2 m, and every other size, read off the STS-31 photographs",
+"read": "2026-11-03"
+},
+"size_m": 15.2,
+"size_what": "length",
+"size_key": "length_m",
+"size_source": "Wikipedia, 'Canadarm' (https://en.wikipedia.org/wiki/Canadarm), OPENED 2026-11-03: '15.2 metres (50 ft) long', '38 centimetres (15 in) diameter', 'six joints'; the IEEE Canadian Millennium Project's technical page on the arm (https://ewh.ieee.org/reg/7/millennium/canadarm/canadarm_technical.html), OPENED 2026-11-03: the upper arm boom 'approximately 5 m long by 33 cm in diameter', the lower 'approximately 5.8 m long by 33 cm in diameter', graphite-epoxy. OURS: the joint-to-joint lengths 6.0 m and 6.8 m (the booms and their joints' housings), 2.4 m from the wrist to the tip of the end effector, which make the 15.2 m, and every other size, read off the STS-31 photographs",
+"size": "large",
+"references": [
+{
+"title": "1990 s31 IMAX view of HST in payload bay",
+"url": "https://commons.wikimedia.org/wiki/File:1990_s31_IMAX_view_of_HST_in_payload_bay.jpg",
+"credit": "NASA (IMAX Cargo Bay Camera, STS-31)",
+"licence": "Public domain (NASA; Commons LicenseShortName, read 2026-11-03)",
+"use": "compared with: the arm's white booms, the elbow, the wrist and the camera, 'Canada' on the lower arm"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The shape is this project's, under this repository's licence, built from published numbers (facts); NASA's photographs of the arm (public domain) were looked at."
+},
+"credit_line": "Space Shuttle robot arm 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "shuttle-rms.glb",
+"bytes": 39896,
+"kb": 39,
+"sha256": "daf9c03f4281c17842ed8a7bfa0a3d375c556e9fb7bcd3ee8d9834cf1b1b55e2",
+"triangles": 2764,
+"budget_tris": 3500,
+"norad": [],
+"reach": {
+"state": "moments",
+"count": 0,
+"examples": [],
+"moments": [
+"hubble-deployment"
+]
+},
+"live": "https://www.spaceradar.ai/#moment=hubble-deployment",
+"added": "2026-11-04",
+"modified": "2026-11-18",
+"changes": "BUILT 2026-11-03 for release 1.7.7 (tools/hubble-builder/canadarm.py, then write-glb-parts.mjs): the shoulder pedestal and two retention latches on the port longeron (`body`); `rms-upper` (the shoulder's gold housing and pitch joint, the upper boom with its bands and cable tray, the elbow housing); `rms-lower` (the lower boom with its bands, the elbow camera on its bracket, the wrist pitch housing); `rms-wrist` (the yaw housing, the gold roll joint, the end effector, the snare ring, the wrist camera and its light); and the berth, in its own part `rms-berth` since release 2.0.0 (internal #401; it was in `body`): two trunnion latches on the sills, a keel pedestal and latch on the floor (ours in shape). The catalogue pictures leave `rms-berth` out (`picture_hide`): the berth is the Hubble's cradle in the orbiter's bay, and with no orbiter and no telescope beside it, it hung in the air. Nothing else moved: the vertices are the same, 2 764 triangles. White thermal blankets, gold at the joints, as the photographs show; the wordmark on the lower arm is not drawn. No mirror pass was run: the two trunnion latches are built one each side, not copied across a plane. 2 764 triangles in 6 colours, nothing decimated, normals creased at 40 degrees.",
+"pictures": {
+"hero": "media/shuttle-rms/hero.webp",
+"thumb": "media/shuttle-rms/thumb.webp",
+"angles": [
+"media/shuttle-rms/angle-1.webp",
+"media/shuttle-rms/angle-2.webp",
+"media/shuttle-rms/angle-3.webp"
+],
+"share": "media/shuttle-rms/share.jpg"
+},
+"picture_hide": [
+"rms-berth"
+],
+"viewer": "https://www.spaceradar.ai/model/?id=shuttle-rms",
+"page": "https://models.spaceradar.ai/shuttle-rms/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/shuttle-rms.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/shuttle-rms.glb"
+}
+},
+{
+"id": "solar-orbiter",
+"name": "Solar Orbiter",
+"class": "probe",
+"mission": "planetary",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from public references (ESA's factsheet and a NASA/ULA photograph of the spacecraft in its clean room)",
+"how": "built by this project in Blender (tools/blender/solar_orbiter.py) from the numbers and the picture under `references`; no image-to-3D model was used",
+"used_for": "Horizons -144 (Solar Orbiter, the ESA/NASA mission launched in February 2020): a dark MLI box, the black heat shield (3.6 x 3.1 m, bigger than the Sun face, on a lattice, with seven feedthrough openings) on its Sun face, the high-gain dish, three-panel wings 18 m tip to tip, the instrument boom and three radio and plasma wave antennas. It wore a gold box with flat wings (scene/models.js `solar-orbiter`)",
+"dimensions": {
+"items": [
+{
+"key": "length_m",
+"label": "Length",
+"value": 3.1,
+"unit": "m"
+},
+{
+"key": "width_m",
+"label": "Width",
+"value": 2.5,
+"unit": "m"
+},
+{
+"key": "height_m",
+"label": "Height",
+"value": 2.7,
+"unit": "m"
+},
+{
+"key": "span_m",
+"label": "Span",
+"value": 18.0,
+"unit": "m"
+},
+{
+"key": "mass_kg",
+"label": "Mass",
+"value": 1800,
+"unit": "kg"
+}
+],
+"source": "ESA, Solar Orbiter factsheet (https://www.esa.int/articles/about-us/directorates/science/solar-orbiter/solar-orbiter-factsheet, read 2026-12-11): launch mass 1800 kg; body 2.5 x 3.1 x 2.7 m; total length with solar arrays deployed 18 m; six solar panels each 2.1 x 1.2 m; instrument boom 4.4 m; three radio and plasma wave antennas each 6.5 m. NOT PUBLISHED, OURS: the heat shield's size and standoff, the dish's size and place, where the boom and the antennas leave the body, the yoke length.",
+"read": "2026-12-11"
+},
+"size_m": 18.0,
+"size_what": "span",
+"size_key": "span_m",
+"size_source": "ESA, Solar Orbiter factsheet (https://www.esa.int/articles/about-us/directorates/science/solar-orbiter/solar-orbiter-factsheet, read 2026-12-11): launch mass 1800 kg; body 2.5 x 3.1 x 2.7 m; total length with solar arrays deployed 18 m; six solar panels each 2.1 x 1.2 m; instrument boom 4.4 m; three radio and plasma wave antennas each 6.5 m. NOT PUBLISHED, OURS: the heat shield's size and standoff, the dish's size and place, where the boom and the antennas leave the body, the yoke length.",
+"size": "large",
+"references": [
+{
+"title": "solar-orbiter__1",
+"url": "https://commons.wikimedia.org/wiki/File:Solar_Orbiter_spacecraft_is_prepared_for_encapsulation_in_the_United_Launch_Alliance_Atlas_V_payload_fairing.jpg",
+"credit": "NASA (Wikimedia Commons)",
+"licence": "public domain (NASA): LOOKED AT ONLY; not fetched into the repository, on no sheet, nothing of it in the file",
+"use": "LOOKED AT ONLY for the layout: the dark MLI body, the black heat shield overhanging the Sun face on a lattice, the black high-gain dish on a face, the arrays folded on the sides"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The numbers are published facts (cited under `dimensions`); the shape is this project's, under this repository's licence. The picture was LOOKED AT ONLY: not saved in the repository, not traced, on no sheet, nothing of it in the file. NO LOGO AND NO LETTERING is on the mesh."
+},
+"credit_line": "Solar Orbiter 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "solar-orbiter.glb",
+"bytes": 26444,
+"kb": 26,
+"sha256": "791976c1f194088c4a01a1508751c25ee9ebec9b25bc4258ac7280195e15c2b5",
+"triangles": 2212,
+"budget_tris": 3500,
+"norad": [],
+"reach": {
+"state": "drawn",
+"count": 1,
+"examples": [
+{
+"id": "deep-solar-orbiter",
+"name": "Solar Orbiter"
+}
+],
+"moments": [],
+"counted": false,
+"generic": 0
+},
+"live": "https://www.spaceradar.ai/#at=deep-solar-orbiter",
+"added": "2026-12-10",
+"modified": "2026-12-10",
+"changes": "nothing was generated, so nothing was repaired. NO MIRROR PASS WAS RUN: parts placed one by one, repeated parts by the same loop. Built in Blender with Z-up converted so the .glb has the app's axes; welded and meshopt-compressed (tools/blender/pack-glb.mjs).",
+"pictures": {
+"hero": "media/solar-orbiter/hero.webp",
+"thumb": "media/solar-orbiter/thumb.webp",
+"angles": [
+"media/solar-orbiter/angle-1.webp",
+"media/solar-orbiter/angle-2.webp",
+"media/solar-orbiter/angle-3.webp"
+],
+"share": "media/solar-orbiter/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=solar-orbiter",
+"page": "https://models.spaceradar.ai/solar-orbiter/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/solar-orbiter.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/solar-orbiter.glb"
+}
+},
+{
+"id": "sputnik-1",
+"name": "Sputnik 1",
+"class": "satellite",
+"mission": "technology",
+"look": "pbr",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from published dimensions",
+"how": "built by this project in code (scripts/sputnik/build-sputnik.mjs, release 1.7.0): no agency or museum 3D model of PS-1 under a free licence was found (read 2026-11-03): NASA 3D Resources has nothing of Sputnik; Wikimedia Commons has photographs of the full-size copies and no 3D file. The numbers are published: Wikipedia, Sputnik 1 (read 2026-11-03), from NASA, NSSDC and the Russian sources it cites, gives the sphere as 585 mm in two hemispheres of 2 mm, sealed with O-rings and held by 36 bolts, 83.6 kg, two pairs of whip antennas of 2.4 m and 2.9 m, a cone-shaped payload fairing 80 cm high, the rocket 29.167 m long with PS-1",
+"used_for": "NOTHING YET, as a route on the map: no object of the map is Sputnik 1 (it fell in January 1958). It is the satellite of the Sputnik 1 Moment (release 1.7.0, internal #1058): the moments engine loads it by id twice, once riding the head of the 8K71PS rocket and once as the satellite on its own orbit, and parts it in three: the head (the cone-shaped fairing), the sphere and the four whips. Origin: the whips' lowest tip on the axis, +Y toward the front pole; the head's base stands at y = 1.6555 and is set on the top of the launcher's core, at `stations.sputnik-1` of the row `r7-8k72k`",
+"dimensions": {
+"items": [
+{
+"key": "sphere_diameter_m",
+"label": "Sphere diameter",
+"value": 0.585,
+"unit": "m"
+},
+{
+"key": "whip_long_m",
+"label": "Whip long",
+"value": 2.9,
+"unit": "m"
+},
+{
+"key": "whip_short_m",
+"label": "Whip short",
+"value": 2.4,
+"unit": "m"
+},
+{
+"key": "fairing_height_m",
+"label": "Fairing height",
+"value": 0.8,
+"unit": "m"
+},
+{
+"key": "rocket_length_m",
+"label": "Rocket length",
+"value": 29.167,
+"unit": "m"
+}
+],
+"source": "Wikipedia, Sputnik 1 (read 2026-11-03), from NASA and the Russian sources it cites: sphere 585 mm, whips 2.4 m and 2.9 m, fairing 80 cm high, the 8K71PS 29.167 m long with PS-1; the head's 1.95 m is ours",
+"read": ""
+},
+"size_m": 0.585,
+"size_what": "diameter",
+"size_key": "sphere_diameter_m",
+"size_source": "Wikipedia, Sputnik 1 (read 2026-11-03), from NASA and the Russian sources it cites: sphere 585 mm, whips 2.4 m and 2.9 m, fairing 80 cm high, the 8K71PS 29.167 m long with PS-1; the head's 1.95 m is ours",
+"size": "small",
+"references": [
+{
+"title": "Sputnik 1, Wikipedia",
+"url": "https://en.wikipedia.org/wiki/Sputnik_1",
+"credit": "Wikipedia contributors, from NASA, NSSDC and the Russian sources it cites",
+"licence": "CC BY-SA 4.0 (Wikipedia's text); the numbers are facts",
+"use": "the published dimensions: the 585 mm sphere, 83.6 kg, 36 bolts, the two pairs of whips of 2.4 m and 2.9 m, the cone-shaped fairing 80 cm high, the rocket 29.167 m long with PS-1; nothing else of the page is used (a text, not a picture)"
+},
+{
+"title": "Sputnik 1, NSSDCA Master Catalog",
+"url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1957-001B",
+"credit": "NASA NSSDCA",
+"licence": "Public domain (NASA)",
+"use": "the sphere's diameter and mass, the antennas, the launch and the orbit of PS-1 (1957-001B)"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The shape is this project's, under this repository's licence, built from published numbers (facts). No picture was copied, traced or projected, and no published mesh was used"
+},
+"credit_line": "Sputnik 1 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "sputnik-1.glb",
+"bytes": 25988,
+"kb": 25,
+"sha256": "268b710cf305bc2872d57cfd5fc25a9f667d814aa0a66651d66536794b0c334a",
+"triangles": 3032,
+"budget_tris": 3500,
+"norad": [],
+"reach": {
+"state": "moments",
+"count": 0,
+"examples": [],
+"moments": [
+"sputnik-1"
+]
+},
+"live": "https://www.spaceradar.ai/#moment=sputnik-1",
+"added": "2026-11-03",
+"modified": "2026-11-18",
+"changes": "RELEASE 1.7.0, THE SPUTNIK 1 MOMENT (public repo branch r17-moments, internal #1058). Three nodes, each about its own middle: `sputnik-nose` (the head: a base ring and 8 bands of an ogive, 1.95 m high), `sputnik-sphere` (two hemispheres of 585 mm as one sphere of 40 by 20 segments, the equatorial seam ring, 36 bolt heads of 9 mm, four hinge blocks at 70 degrees from the front pole), `sputnik-antennas` (four whips of 12 mm tapering to 6 mm, two of 2.4 m and two of 2.9 m, swept aft 35 degrees). 3 032 triangles, 26 kB, meshopt. No mirror pass: the hinges, whips and bolt heads are placed round the axis (the symmetry is the satellite's). RELEASE 2.0.0 (internal #399): the sphere, its seam ring and its 36 bolt heads are now drawn in the `mirror` finish (polished metal, metalness 1, roughness 0.18 of scene/pbr.js; the row is `look: pbr`), not as a silver-foil blanket, and the catalogue pictures leave out the head (`picture_hide: [sputnik-nose]`): the head is the launcher's fairing, the satellite is the sphere with its whips (NSSDCA photograph of the replica). NOT DRAWN: the antennas folded inside the head (a Moment shows them after the head goes), the pressure valve, the silver-zinc batteries, any marking (PS-1 carried none a viewer could read)",
+"pictures": {
+"hero": "media/sputnik-1/hero.webp",
+"thumb": "media/sputnik-1/thumb.webp",
+"angles": [
+"media/sputnik-1/angle-1.webp",
+"media/sputnik-1/angle-2.webp",
+"media/sputnik-1/angle-3.webp"
+],
+"share": "media/sputnik-1/share.jpg"
+},
+"picture_hide": [
+"sputnik-nose"
+],
+"viewer": "https://www.spaceradar.ai/model/?id=sputnik-1",
+"page": "https://models.spaceradar.ai/sputnik-1/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/sputnik-1.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/sputnik-1.glb"
+}
+},
+{
+"id": "starling",
+"name": "Starling",
+"class": "satellite",
+"mission": "technology",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from public references (NASA Ames illustrations of Starling, public domain) and the 6U CubeSat standard",
+"how": "built by this project in Blender (tools/blender/starling.py) from the 6U standard and NASA's public-domain illustrations of the craft under `references`; no image-to-3D model was used and no published mesh exists",
+"used_for": "the four NASA Starling craft (STARLING 1 to 4, klass satellite): a 6U CubeSat (100 x 226 x 366 mm) in bare aluminium with side plates, a gold instrument window and a black camera on its top end and two deployed wings of two cell-gridded panels each, 1.5 m tip to tip; they wore the generic 6U form",
+"dimensions": {
+"items": [
+{
+"key": "length_m",
+"label": "Length",
+"value": 0.366,
+"unit": "m"
+},
+{
+"key": "width_m",
+"label": "Width",
+"value": 0.1,
+"unit": "m"
+},
+{
+"key": "depth_m",
+"label": "Depth",
+"value": 0.2263,
+"unit": "m"
+},
+{
+"key": "span_m",
+"label": "Span",
+"value": 1.5,
+"unit": "m"
+}
+],
+"source": "CubeSat Design Specification, 6U form (100 x 226.3 x 366 mm). NOT PUBLISHED, OURS: the panel size (0.34 x 0.226 m each, four of them), the cell grid, and the size and place of the window and camera, read off NASA's illustrations.",
+"read": "2026-12-10"
+},
+"size_m": 1.5,
+"size_what": "span",
+"size_key": "span_m",
+"size_source": "CubeSat Design Specification, 6U form (100 x 226.3 x 366 mm). NOT PUBLISHED, OURS: the panel size (0.34 x 0.226 m each, four of them), the cell grid, and the size and place of the window and camera, read off NASA's illustrations.",
+"size": "small",
+"references": [
+{
+"title": "starling__1",
+"url": "https://commons.wikimedia.org/wiki/File:Starling%E2%80%99s_four_CubeSats_in_space_(illustration)_(ACD23-0077-003).jpg",
+"credit": "NASA Ames Research Center",
+"licence": "public domain (NASA)",
+"use": "LOOKED AT ONLY for the layout: the bare aluminium 6U body with darker side plates, the gold window and black camera on the top end, and the two-panel wings out of that end with cells on one face and white squares on the back"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The 6U size is a published standard; the shape is this project's, under this repository's licence. NASA's illustrations are public domain (NASA Ames, ACD23-0077); they were LOOKED AT ONLY, not saved in the repository, not traced, on no sheet, nothing of them in the file. NO LOGO AND NO LETTERING is on the mesh."
+},
+"credit_line": "Starling 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "starling.glb",
+"bytes": 16100,
+"kb": 16,
+"sha256": "1e019d0dd600f4cedd35b0026bd6d64fab0362d500750d1ed3f3c06ab9449dca",
+"triangles": 920,
+"budget_tris": 3000,
+"norad": [],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "",
+"added": "2026-12-10",
+"modified": "2026-12-10",
+"changes": "nothing was generated, so nothing was repaired. NO MIRROR PASS WAS RUN: each wing is built by the same loop for each side. All parts are placed in Blender with Z-up converted so the .glb has the app's axes (long axis Z, wings at the +Z end); welded and meshopt-compressed (tools/blender/pack-glb.mjs).",
+"pictures": {
+"hero": "media/starling/hero.webp",
+"thumb": "media/starling/thumb.webp",
+"angles": [
+"media/starling/angle-1.webp",
+"media/starling/angle-2.webp",
+"media/starling/angle-3.webp"
+],
+"share": "media/starling/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=starling",
+"page": "https://models.spaceradar.ai/starling/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/starling.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/starling.glb"
+}
+},
+{
+"id": "starlink-v2mini",
+"name": "Starlink V2 Mini",
+"class": "satellite",
+"mission": "communications",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from SpaceX's published dimensions; layout read from SpaceX's pictures and HEO Robotics' image",
+"how": "built by this project in code (tools/comms-builder/starlink_v2mini.py, on the part library of tools/stage-builder), from SpaceX's own published dimensions and the pictures under `references`; no image-to-3D model was used, and no published mesh: SpaceX publishes none, NASA's 3D Resources has none, and a model on a marketplace is somebody else's work",
+"used_for": "every record of klass satellite whose name has the word STARLINK and whose launch year is 2023 or later or unknown: the second generation's Falcon 9 satellite, the V2 Mini (SpaceX's 'F9-2'), 9 068 records in the live saved data of 2026-12-02 (1 783 launched in 2023, when the v1.5 also still flew, and 7 285 from 2024, 636 of them the direct-to-cell craft named [DTC], whose extra antenna is NOT drawn). It replaces the procedural shape (scene/models.js `starlink-v2`, row satellite-starlink-v2) at close range; far away every Starlink stays a glyph. Public #999; forge internal #129",
+"dimensions": {
+"items": [
+{
+"key": "bus_length_m",
+"label": "Bus length",
+"value": 4.1,
+"unit": "m"
+},
+{
+"key": "bus_width_m",
+"label": "Bus width",
+"value": 2.7,
+"unit": "m"
+},
+{
+"key": "bus_thickness_m",
+"label": "Bus thickness",
+"value": 0.22,
+"unit": "m"
+},
+{
+"key": "array_length_m",
+"label": "Array length",
+"value": 12.8,
+"unit": "m"
+},
+{
+"key": "array_width_m",
+"label": "Array width",
+"value": 4.1,
+"unit": "m"
+},
+{
+"key": "arrays",
+"label": "Arrays",
+"value": 2,
+"unit": ""
+},
+{
+"key": "strut_m",
+"label": "Strut",
+"value": 0.85,
+"unit": "m"
+},
+{
+"key": "span_m",
+"label": "Span",
+"value": 30.1,
+"unit": "m"
+},
+{
+"key": "mass_kg",
+"label": "Mass",
+"value": 800,
+"unit": "kg"
+}
+],
+"source": "SpaceX's letter to the FCC of 4 October 2022, Exhibit B, OPENED 2026-12-02 (the copy McDowell hosts; the FCC's own server was not tried again after refusing this machine on 2026-10-13): 'Solar Array F9-2 12.8 4.1 2 104.96', 'Bus F9-2 4.1 2.7 1 11.07', 'Total Area F9-2 116.03 120 800' (length, width, number, area m2, DAS area m2, DAS mass kg). J. McDowell, https://planet4589.org/astro/starsim/index.html, opened 2026-12-02, tabulates the same: 'V2 Mini 4.1 x 2.7m 4.1 x 12.8m 800'. Spaceflight Now, 'SpaceX unveils first batch of larger upgraded Starlink satellites', 2023-02-26, https://spaceflightnow.com/2023/02/26/spacex-unveils-first-batch-of-larger-upgraded-starlink-satellites/ , opened 2026-12-02, from SpaceX: about 800 kg, 'a spacecraft body more than 13 feet (4.1 meters) wide', two solar array wings 'to a span of about 100 feet (30 meters)', 'an argon-fueled electrical propulsion system using Hall thrusters', 'more powerful phased array antennas', E-band for backhaul. Gunter's Space Page, https://space.skyrocket.de/doc_sdat/starlink-v2-mini.htm , opened 2026-12-02: 'optical inter-satellite links', argon thrusters. NOT CITED, OURS: the bus's thickness (0.22 m); the struts (0.85 m, the press's 'about 30 m' span less 2.7 + 2 x 12.8, so the span is 30.1 m); fifteen panels a wing (counted on SpaceX's render), two cells across, three by six cells a half-panel; the Earth face's layout (four phased-array tiles, four Ka gateway dishes 0.56 m across, two E-band dishes, three laser terminals: their count, size and places are NOT PUBLISHED); two Hall thrusters on a short edge (their place); the star trackers",
+"read": "2026-12-02"
+},
+"size_m": 30.1,
+"size_what": "span",
+"size_key": "span_m",
+"size_source": "SpaceX's letter to the FCC of 4 October 2022, Exhibit B, OPENED 2026-12-02 (the copy McDowell hosts; the FCC's own server was not tried again after refusing this machine on 2026-10-13): 'Solar Array F9-2 12.8 4.1 2 104.96', 'Bus F9-2 4.1 2.7 1 11.07', 'Total Area F9-2 116.03 120 800' (length, width, number, area m2, DAS area m2, DAS mass kg). J. McDowell, https://planet4589.org/astro/starsim/index.html, opened 2026-12-02, tabulates the same: 'V2 Mini 4.1 x 2.7m 4.1 x 12.8m 800'. Spaceflight Now, 'SpaceX unveils first batch of larger upgraded Starlink satellites', 2023-02-26, https://spaceflightnow.com/2023/02/26/spacex-unveils-first-batch-of-larger-upgraded-starlink-satellites/ , opened 2026-12-02, from SpaceX: about 800 kg, 'a spacecraft body more than 13 feet (4.1 meters) wide', two solar array wings 'to a span of about 100 feet (30 meters)', 'an argon-fueled electrical propulsion system using Hall thrusters', 'more powerful phased array antennas', E-band for backhaul. Gunter's Space Page, https://space.skyrocket.de/doc_sdat/starlink-v2-mini.htm , opened 2026-12-02: 'optical inter-satellite links', argon thrusters. NOT CITED, OURS: the bus's thickness (0.22 m); the struts (0.85 m, the press's 'about 30 m' span less 2.7 + 2 x 12.8, so the span is 30.1 m); fifteen panels a wing (counted on SpaceX's render), two cells across, three by six cells a half-panel; the Earth face's layout (four phased-array tiles, four Ka gateway dishes 0.56 m across, two E-band dishes, three laser terminals: their count, size and places are NOT PUBLISHED); two Hall thrusters on a short edge (their place); the star trackers",
+"size": "huge",
+"references": [
+{
+"title": "SpaceX, letter to the FCC of 4 October 2022 in IBFS File No. SAT-LOA-20200526-00055, with Exhibit B",
+"url": "https://planet4589.org/astro/starsim/papers/StarGen2.pdf",
+"credit": "SpaceX",
+"licence": "a public filing, read; nothing of it is reproduced",
+"use": "READ for the sizes (the primary of every metre below): Exhibit B, 'Satellite dimensions and DAS outputs', satellite F9-2; A PUBLIC FILING WITH THE FCC, hosted by J. McDowell"
+},
+{
+"title": "Starlink Block v2-Mini Spacecraft (eoPortal, 'Starlink', figure 3; the same render on Gunter's Space Page)",
+"url": "https://www.eoportal.org/satellite-missions/starlink",
+"credit": "SpaceX",
+"licence": "image credit SpaceX; looked at only, not reproduced",
+"use": "LOOKED AT ONLY, for the layout: the flat bus, the sky face's two long dark panels either side of a bright spine along the LONG axis, bright rails on the long edges, round antennas proud of the corners, each wing off a LONG edge on two thin struts, a bright root bar, fifteen panels between bright hinge lines with a line down the middle; SPACEX'S OWN RENDER, not a photograph"
+},
+{
+"title": "Starlink Block v2-Mini-D2C Spacecraft (eoPortal, 'Starlink', figure 4)",
+"url": "https://www.eoportal.org/satellite-missions/starlink",
+"credit": "SpaceX",
+"licence": "image credit SpaceX; looked at only, not reproduced",
+"use": "LOOKED AT ONLY: the struts as a V from the bus to the wing's root, the sky face's spine and fittings, the wings turned about the span; SPACEX'S RENDER OF THE DIRECT-TO-CELL VARIANT, whose white antenna is not drawn"
+},
+{
+"title": "SpaceX, 'Second generation Starlink satellites' (2023)",
+"url": "https://starlink.com/public-files/Gen2StarlinkSatellites.pdf",
+"credit": "SpaceX",
+"licence": "SpaceX's document, read; looked at only, not reproduced",
+"use": "LOOKED AT ONLY, A PHOTOGRAPH: the first V2 Mini stack before launch, each satellite's edge with its round fittings, dishes and black housings; and the text on dielectric mirror film and black paint"
+},
+{
+"title": "SpaceX's video of the first V2 Mini deployment, 28 February 2023 (as republished by Gizmodo, 'Thrilling images show first launch of SpaceX's revamped Starlinks')",
+"url": "https://gizmodo.com/images-show-first-launch-spacex-revamped-starlinks-1850168089",
+"credit": "SpaceX",
+"licence": "SpaceX's footage; looked at only, not reproduced",
+"use": "LOOKED AT ONLY, A VIDEO FROM THE UPPER STAGE: the top satellite's sky face at release, black frames round grids of dark tiles, a round dish, the stack's fittings"
+},
+{
+"title": "HEO Robotics' image of a Starlink V2 Mini, March 2023 (as published by Universe Magazine, 'Starlink V2 Mini satellite poses for an orbital image', 2023-03-13)",
+"url": "https://universemagazine.com/en/starlink-v2-mini-satellite-poses-for-an-orbital-image/",
+"credit": "HEO Robotics",
+"licence": "HEO Robotics' image, watermarked; their terms were not found on the page and nothing of it is reproduced or traced",
+"use": "LOOKED AT ONLY, A PHOTOGRAPH FROM ORBIT of STARLINK-30058 (55708) at 139 km a week after deployment: two wings in line either side of a bright bus, nothing else at that scale"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The numbers are facts from a public filing; the shape is this project's, under this repository's licence. The pictures are LOOKED AT ONLY and nothing of them is in the file. NO LOGO AND NO LETTERING is on the mesh: Starlink and SpaceX are trademarks and are not drawn."
+},
+"credit_line": "Starlink V2 Mini 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "starlink-v2mini.glb",
+"bytes": 86656,
+"kb": 85,
+"sha256": "6a71194ba85e513763da73efacba0007b0589f6bbf0316ffda272b44a8860f72",
+"triangles": 10340,
+"budget_tris": 12000,
+"norad": [],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "",
+"added": "2026-12-02",
+"modified": "2026-12-02",
+"changes": "nothing was generated, so nothing was repaired. THE BUS: 2.7 x 4.1 x 0.22 m, black, bright rails on the long edges. THE SKY FACE (-Z): two long panels of dielectric mirror tiles (4 x 10 each, in two shades) either side of a spine along the long axis, two star trackers, the stack's four round fittings. THE EARTH FACE (+Z): four phased-array tiles with their element seams on a black deck, four Ka gateway dishes on posts at the corners turned outward, two E-band dishes on the long edges, three laser terminals (a drum and a domed head) at the short edges, the stack's fittings. A SHORT EDGE (-Y): two argon Hall thrusters, white channel rings round a dark pole, a cathode beside each. THE TWO WINGS: from each LONG edge a V of two struts to a drive, a bright root bar 4.1 m long, and fifteen panels of 0.85 m, 12.8 x 4.1 m in all, between bright hinge lines with a line down the middle (both faces), the cells in two blues panel by panel, a dark back with a grey line where each row of cells and each panel edge is bonded (the app's framing often shows the back first, and a blank dark back read as a plank), a tip bar. THE WINGS STAND SQUARE TO THE BUS, cells to +Y, as the first generation's file does: the real wings turn about the span to follow the Sun, and the app lays the Sun square to the span and does not turn a file's wings. NO MIRROR PASS: each wing and dish is placed where it stands. Axes, so the route says `axes: 'app'`: +Z the Earth face, +X the wing axis, the cells to +Y. Colours are this project's own flat ones, illustrative (the bus #2B2F36 and #1F2227, rails #B9BEC6, mirror film #56627A and #3D4759, phased arrays #4B525E, dishes #C9CED6, Hall channels #E3E7EC, cells #22355E and #2A4072, the wings' back #474D58 with lines #69707C, hinges #A4ABB6). Every triangle is kept at the colour it was built with, normals with a 40 degree crease, meshopt: 10 340 triangles, 14 colours",
+"pictures": {
+"hero": "media/starlink-v2mini/hero.webp",
+"thumb": "media/starlink-v2mini/thumb.webp",
+"angles": [
+"media/starlink-v2mini/angle-1.webp",
+"media/starlink-v2mini/angle-2.webp",
+"media/starlink-v2mini/angle-3.webp"
+],
+"share": "media/starlink-v2mini/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=starlink-v2mini",
+"page": "https://models.spaceradar.ai/starlink-v2mini/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/starlink-v2mini.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/starlink-v2mini.glb"
+}
+},
+{
+"id": "tiangong",
+"name": "Tiangong (core module)",
+"class": "station",
+"mission": "crewed",
+"look": "toon",
+"kind": "built-from-dimensions",
+"flagship": true,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from published dimensions and photographs by the China Manned Space Engineering Office (CC BY 4.0) and Shujianyang (CC0)",
+"how": "built by this project in code (tools of release 1.3.0 stage W1-a: a part library of tiled hulls, docking mechanisms, flexible wings, arms and dishes, kept in the maintainers' handoff), from the cited dimensions and the pictures under `references`; no image-to-3D model was used, and no published mesh (CMSA publishes none; NASA's and ESA's model collections have none of this station)",
+"used_for": "the catalogue name CSS (TIANHE) (NORAD 48274), which draws the whole T: Tianhe with Wentian to starboard and Mengtian to port. It was the procedural T of cylinders (scene/models.js buildTiangong), which is still drawn while this file is on its way; public #936, #267",
+"dimensions": {
+"items": [
+{
+"key": "length_m",
+"label": "Length",
+"value": 55.6,
+"unit": "m"
+},
+{
+"key": "core_length_m",
+"label": "Core length",
+"value": 16.6,
+"unit": "m"
+},
+{
+"key": "lab_length_m",
+"label": "Lab length",
+"value": 17.9,
+"unit": "m"
+},
+{
+"key": "diameter_m",
+"label": "Diameter",
+"value": 4.2,
+"unit": "m"
+}
+],
+"source": "Wikipedia, opened 2026-10-20: 'Tiangong space station' infobox, length '~55.6 m'; 'Tianhe core module': 'The module is 16.6 m long, with a maximum diameter of 4.2 m'; 'Wentian experiment module' and 'Mengtian experiment module' infoboxes: length 17.9 m, diameter 4.2 m; both: 'With a wingspan of over 55 m (180 ft), each array has an energy collection area of 110 m2'; Wentian: 'a small 5 m long robotic arm'; 'On 30 September 2022, the module was relocated to the starboard port'; Mengtian 'relocated to the larboard port'. READ OFF THE PICTURES (approximate, ours): the node 2.8 m across, Tianhe's small section 2.8 m across and 3.6 m long, its large section 6.6 m and its aft section 2.8 m long; each laboratory's work cabin 8 m long and its outer section 3.2 m across and 5.9 m long; each laboratory wing two blankets 2.0 m wide and 24 m long either side of a lattice mast, its root 3.2 m from the laboratory's axis (so 55.6 m tip to tip, the cited figure); Tianhe's pair two blankets 2.0 by 12 m each side; every box, dish, arm and platform.",
+"read": "2026-10-20"
+},
+"size_m": 55.6,
+"size_what": "length",
+"size_key": "length_m",
+"size_source": "Wikipedia, opened 2026-10-20: 'Tiangong space station' infobox, length '~55.6 m'; 'Tianhe core module': 'The module is 16.6 m long, with a maximum diameter of 4.2 m'; 'Wentian experiment module' and 'Mengtian experiment module' infoboxes: length 17.9 m, diameter 4.2 m; both: 'With a wingspan of over 55 m (180 ft), each array has an energy collection area of 110 m2'; Wentian: 'a small 5 m long robotic arm'; 'On 30 September 2022, the module was relocated to the starboard port'; Mengtian 'relocated to the larboard port'. READ OFF THE PICTURES (approximate, ours): the node 2.8 m across, Tianhe's small section 2.8 m across and 3.6 m long, its large section 6.6 m and its aft section 2.8 m long; each laboratory's work cabin 8 m long and its outer section 3.2 m across and 5.9 m long; each laboratory wing two blankets 2.0 m wide and 24 m long either side of a lattice mast, its root 3.2 m from the laboratory's axis (so 55.6 m tip to tip, the cited figure); Tianhe's pair two blankets 2.0 by 12 m each side; every box, dish, arm and platform.",
+"size": "huge",
+"references": [
+{
+"title": "Rear view of Tiangong Space Station",
+"url": "https://commons.wikimedia.org/wiki/File:Rear_view_of_Tiangong_Space_Station.jpg",
+"credit": "China Manned Space Engineering Office",
+"licence": "CC BY 4.0 (from Wang et al., Space: Science & Technology 2023, doi:10.34133/space.0035; Commons' LicenseShortName, read 2026-10-20)",
+"use": "drawn from; the one free photograph of the station in orbit: CMSA's rear view along Tianhe, Mengtian to the left and Wentian to the right, the laboratories' wings standing up and down at their ends, Tianhe's own pair seen edge-on as an orange line along the laboratories, the gold rim of Tianhe's aft face"
+},
+{
+"title": "Tiangong mockup at ZHAL 01 to 06",
+"url": "https://commons.wikimedia.org/wiki/File:Tiangong_mockup_at_ZHAL_01.jpg",
+"credit": "Shujianyang",
+"licence": "CC0 (Commons' LicenseShortName of all six, read 2026-10-20)",
+"use": "drawn from; the full-size mock-up of the T at the Zhuhai airshow, six photographs: the node and its ports, Tianhe's small and large sections and the relay dish, the white panelled hulls, the laboratories' outer sections with their platforms, dishes and arms"
+},
+{
+"title": "Tianhe solar array",
+"url": "https://commons.wikimedia.org/wiki/File:Tianhe_solar_array.jpg",
+"credit": "China Manned Space Engineering Office",
+"licence": "CC BY 4.0 (Commons' LicenseShortName, read 2026-10-20)",
+"use": "drawn from; Tianhe's flexible wing from its own arm's camera: two blankets of copper-brown cells on an orange grid either side of a lattice mast"
+},
+{
+"title": "Tiangong expansion",
+"url": "https://commons.wikimedia.org/wiki/File:Tiangong_expansion.jpg",
+"credit": "Wang Xiang, Zhang Qiao, Wang Wei",
+"licence": "CC BY 4.0 (Commons' LicenseShortName, read 2026-10-20)",
+"use": "drawn from; the station's plan in Wang et al.'s figure: Tianhe's pair parallel to the laboratories, the laboratories' pairs at their ends"
+},
+{
+"title": "Tiangong Space Station config 2022 EN",
+"url": "https://commons.wikimedia.org/wiki/File:Tiangong_Space_Station_config_2022_EN.jpg",
+"credit": "Shujianyang",
+"licence": "CC BY-SA 4.0 (read on the file's page); NOT REPRODUCED",
+"use": "LOOKED AT, NOT REPRODUCED AND NOT TRACED: a labelled configuration drawing, for which module is where and where Tianhe's wings sit on the core"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "CC BY 4.0 and CC0 (the photographs the layout was read off: looked at, with credit; nothing of them is in the file); the shape is this project's, under this repository's licence. The CC BY-SA drawing under references was looked at only. NO FLAG, LOGO OR LETTERING is on the mesh: the red panels where the flag and the CMS logo are painted are plain red"
+},
+"credit_line": "Tiangong (core module) 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "tiangong.glb",
+"bytes": 211016,
+"kb": 206,
+"sha256": "173d045ef51b0dd3694e73177ad80e7e7f721deac6e2d28e06b824512c190d02",
+"triangles": 26734,
+"budget_tris": 27000,
+"norad": [
+48274
+],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "https://www.spaceradar.ai/#at=sat-48274",
+"added": "2026-10-20",
+"modified": "2026-12-10",
+"changes": "RECOLOURED ON 2026-12-11 (a one-off pass with gltf-transform, geometry untouched): the array blankets' browns #5c3524 and #6e412a became the darker #2a1a12 and #33200f and the frames and grid lines' #b8642c became the brighter orange #e0701c, read from the CC BY-SA 4.0 render of the station on Wikimedia Commons (File:Chinese Tiangong Space Station.jpg, looked at only), whose arrays are near-black brown with orange frames and grid lines. nothing was generated, so nothing was repaired. App axes: +Z the nadir (the Earth face), +X the laboratories' axis (Wentian at +X, starboard), +Y the side the Sun lights; Tianhe runs along Y with its node forward at -Y and its aft port at +Y, so the view from the Sun's side is CMSA's rear view. TIANHE: the node a 2.8 m sphere of white cloth with docking mechanisms forward, at the nadir and at the zenith; the small section 2.8 m across with its relay dish on a mast and equipment boxes; the large section 4.2 m across in tiles of three white tones with ring seams, equipment boxes, the red flag panel and the 10 m arm stowed along its zenith side; the aft section in white cloth, its face with a gold rim, the aft docking mechanism and four dark thruster ports. EACH LABORATORY: its docking adapter and front cone, the indexing arm, an 8 m work cabin 4.2 m across in white tiles, the outer section 3.2 m across in white cloth and gold, the wing drive at its tip; Wentian with its rack of exposed payloads, a relay dish, the crew airlock's hatch and the 5 m arm in white with red bands; Mengtian with its large relay dish, the cargo airlock and a payload platform. THE WINGS: each laboratory's two along +-Z from its tip, cells to +Y, as the laboratories' wings turn about their axis; each two copper-brown blankets of 40 by 4 cells on an orange grid either side of a triangular lattice mast, with the blanket boxes at root and tip and two grey bars across. TIANHE'S PAIR lies flat in the plane of the T, cells to the zenith (-Z), seen edge-on from the Sun's side as the CC BY 4.0 rear view shows it (an orange line along the laboratories). WHAT THE APP DOES NOT DO: the wings do not turn with the Sun (a file has no pivots). Mengtian is built as its own laboratory and placed to port by its mirror image across the plane x = 0; its details are its own. Visiting Shenzhou and Tianzhou are catalogue objects of their own and are not drawn on the station. Seventeen colours of this project's own, each read off the pictures named (whites, cloth, gold, metal, the blankets' copper and orange, the masts' silver, the flag red). Written by kit.py with one mesh per colour; then welded on position, normals with a 40 degree crease, meshopt (the bake's colour lookup is not used: a built model has its colours already, and the lookup repaints a thin part from whatever lies nearest): 26 734 triangles, 17 colours. Over the 20 000 cap of one file as a flagship (release 1.3.0's quality bar allows about 60 000): the four 24 m wings' cells, grids and lattice masts are 11 000 of them",
+"pictures": {
+"hero": "media/tiangong/hero.webp",
+"thumb": "media/tiangong/thumb.webp",
+"angles": [
+"media/tiangong/angle-1.webp",
+"media/tiangong/angle-2.webp",
+"media/tiangong/angle-3.webp"
+],
+"share": "media/tiangong/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=tiangong",
+"page": "https://models.spaceradar.ai/tiangong/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/tiangong.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/tiangong.glb"
+}
+},
+{
+"id": "xrism",
+"name": "XRISM",
+"class": "telescope",
+"mission": "astronomy",
+"look": "pbr",
+"kind": "built-from-dimensions",
+"flagship": false,
+"honesty": "shape built from published dimensions and pictures; details simplified",
+"made": "3D model: built by Space Radar from published dimensions; compared with NASA Goddard's renders of XRISM (public domain)",
+"how": "built by this project in code (tools/xrism-builder/, xlib.py and xrism.py on the part library of tools/stage-builder, release 2.0.0, internal #402): no agency 3D model of XRISM under a free licence was found (NASA 3D Resources and science.nasa.gov/3d-resources hold none of it, read 2026-11-17; the earlier file was an image-to-3D mesh, TRELLIS, which looked melted and is replaced); so it is built from the published envelope and panel sizes and the NASA Goddard renders named under `references`, which were looked at only. No image-to-3D model and no published mesh is in the file.",
+"used_for": "NORAD 57800 (XRISM), on the layer of bright satellites: JAXA and NASA's X-ray spectroscopy telescope. It was the generic space telescope, a white drum (scene/models.js `space-telescope`), which is still what is drawn while this file is on its way; public #968. Hitomi (41337) does not wear it: it has a file of its own, row `hitomi`",
+"dimensions": {
+"items": [
+{
+"key": "height_m",
+"label": "Height",
+"value": 7.9,
+"unit": "m"
+},
+{
+"key": "span_m",
+"label": "Span",
+"value": 9.2,
+"unit": "m"
+},
+{
+"key": "width_m",
+"label": "Width",
+"value": 3.1,
+"unit": "m"
+}
+],
+"source": "'Ground test results of the electromagnetic interference for the x-ray microcalorimeter onboard XRISM', section 2.2, https://ar5iv.labs.arxiv.org/html/2303.00985, OPENED 2026-10-13 (the row first took these numbers from a search result; the paper says the same): 'It has a weight of 2.3x10^3 kg and an envelope size of 7.9, 9.2, and 3.1 m respectively for the height (z), length (x), and width (y). The main body is composed of eight side panels (SP1-8) of 990x3100 mm2 in size' and 'The solar array panels are stored in SP2 and SP4 at launch and are deployed in parallel with SP3, which are oriented toward the Sun.' The XRISM Quick Reference, https://arxiv.org/pdf/2202.05399, opened 2026-10-13, mission table: 'Dimension 7.9 m x 9.2 m x 3.1 m'. Neither says in words that the 9.2 m (x) is the span across the paddles; it is read so because an octagon of 0.99 m panels is 2.4 m across its flats, and the generated mesh, scaled to 7.9 m of height, measured 9.4 m across its own paddles. BUILT FROM THESE: the height 7.9 m (the file spans -3.95 to +3.95 m, plus the base ring's 0.12 m), the eight side panels of 0.99 x 3.1 m (an octagon 2.39 m across its flats and 3.1 m high), the paddles' tips 4.6 m from the axis (half the 9.2 m). NOT CITED, OURS: the flare (1.25 m, the octagon's corners narrowing to the drum), the drum (1.02 m radius, 2.8 m long), the four barrels' sizes and places on the top plate (two of 0.38 m radius, two of 0.17 m), the panels' 3.04 x 2.65 m size and their three-panel split (read off the renders), the booms, every fitting.",
+"read": "2026-10-13"
+},
+"size_m": 9.2,
+"size_what": "span",
+"size_key": "span_m",
+"size_source": "'Ground test results of the electromagnetic interference for the x-ray microcalorimeter onboard XRISM', section 2.2, https://ar5iv.labs.arxiv.org/html/2303.00985, OPENED 2026-10-13 (the row first took these numbers from a search result; the paper says the same): 'It has a weight of 2.3x10^3 kg and an envelope size of 7.9, 9.2, and 3.1 m respectively for the height (z), length (x), and width (y). The main body is composed of eight side panels (SP1-8) of 990x3100 mm2 in size' and 'The solar array panels are stored in SP2 and SP4 at launch and are deployed in parallel with SP3, which are oriented toward the Sun.' The XRISM Quick Reference, https://arxiv.org/pdf/2202.05399, opened 2026-10-13, mission table: 'Dimension 7.9 m x 9.2 m x 3.1 m'. Neither says in words that the 9.2 m (x) is the span across the paddles; it is read so because an octagon of 0.99 m panels is 2.4 m across its flats, and the generated mesh, scaled to 7.9 m of height, measured 9.4 m across its own paddles. BUILT FROM THESE: the height 7.9 m (the file spans -3.95 to +3.95 m, plus the base ring's 0.12 m), the eight side panels of 0.99 x 3.1 m (an octagon 2.39 m across its flats and 3.1 m high), the paddles' tips 4.6 m from the axis (half the 9.2 m). NOT CITED, OURS: the flare (1.25 m, the octagon's corners narrowing to the drum), the drum (1.02 m radius, 2.8 m long), the four barrels' sizes and places on the top plate (two of 0.38 m radius, two of 0.17 m), the panels' 3.04 x 2.65 m size and their three-panel split (read off the renders), the booms, every fitting.",
+"size": "medium",
+"references": [
+{
+"title": "XRISM 001",
+"url": "https://commons.wikimedia.org/wiki/File:XRISM_001.png",
+"credit": "NASA's Goddard Space Flight Center Conceptual Image Lab",
+"licence": "Public domain (NASA's Goddard Space Flight Center Conceptual Image Lab)",
+"use": "looked at only, nothing of it is in the file: the bus's pale blue panels with gold edges, the gold flare and drum above them, the dark barrels on the top, the two three-panel paddles low on the bus, the round aperture ring on the base; A RENDER, not a photograph: a frame of NASA's turntable, the mirrors toward the camera"
+},
+{
+"title": "XRISM 004",
+"url": "https://commons.wikimedia.org/wiki/File:XRISM_004.png",
+"credit": "NASA's Goddard Space Flight Center Conceptual Image Lab",
+"licence": "Public domain (NASA's Goddard Space Flight Center Conceptual Image Lab)",
+"use": "looked at only: the base toward the camera (the round dark aperture ring with a copper-coloured, ribbed disc inside it), the paddles' cell side and frames; another frame of the same turntable"
+},
+{
+"title": "XRISM 002",
+"url": "https://commons.wikimedia.org/wiki/File:XRISM_002.png",
+"credit": "NASA's Goddard Space Flight Center Conceptual Image Lab",
+"licence": "Public domain (NASA's Goddard Space Flight Center Conceptual Image Lab)",
+"use": "looked at only: the paddles' three panels and their grey backs"
+}
+],
+"licence": {
+"id": "MIT",
+"name": "MIT License",
+"url": "https://github.com/Sara-Managed-Projects/space-radar/blob/main/LICENSE",
+"note": "The shape is this project's, under this repository's licence, built from published numbers (facts). The NASA Goddard renders (public domain) were looked at, none was traced, copied or projected."
+},
+"credit_line": "XRISM 3D model by Space Radar (spaceradar.ai), MIT License",
+"file": "xrism.glb",
+"bytes": 73408,
+"kb": 72,
+"sha256": "96a6d48f36377d7752cc6ec5074767601f65848e5f3f63b980a74de8d4aa27fb",
+"triangles": 9068,
+"budget_tris": 14000,
+"norad": [
+57800,
+41337
+],
+"reach": {
+"state": "unknown",
+"count": null,
+"examples": [],
+"moments": []
+},
+"live": "https://www.spaceradar.ai/#at=sat-57800",
+"added": "2026-10-13",
+"modified": "2026-11-18",
+"changes": "REBUILT IN CODE 2026-11-17 (internal #402), replacing the generated mesh (TRELLIS) whose lumpy body had no clean edges. tools/xrism-builder/xlib.py + xrism.py, then build.sh (tools/stage-builder/write-glb.mjs). Axes: the mirrors at -Z (away from the Earth), the base at +Z, paddles along X, cells toward +Y. THE BUS: eight panels of 0.96 x 3.04 m (pale blue-grey paint) on a dark core, each with two horizontal seams and a vertical one, white radiators on four of them, one panel open as an equipment bay with seven units in it, eight corner posts and a skirt in rumpled gold foil; the base: an octagonal plate, a silver ring 1.64 m across, a ribbed copper disc inside it. ABOVE IT: a 24-facet gold flare and a 28-facet gold drum with three silver tapes round it, a gold cap, and on the cap four barrels (two of 0.38 m and two of 0.17 m radius) each a gold tube with a silver rim and a dark domed aperture. THE PADDLES: two, each of three panels 2.65 x 1.0 m with 10 x 4 cells (#243F85), frames, rails, hinges, on two booms each; the right paddle is built, not copied across a plane (the symmetry is the craft's). Colours ours: gold #C9A24A, panels #A7B6CC, cells #243F85. NOT DRAWN: the thermal door of the Resolve, the star trackers' real places, the harness; WHICH BARREL IS WHICH is not drawn from a source. 9 068 triangles, 14 colours, normals with a 40 degree crease, meshopt. Seen in the app's own renderer in a browser (tools/shape-sheet.html, look pbr) from two sides; not compared with a photograph of the flight hardware, which this project has not found.",
+"pictures": {
+"hero": "media/xrism/hero.webp",
+"thumb": "media/xrism/thumb.webp",
+"angles": [
+"media/xrism/angle-1.webp",
+"media/xrism/angle-2.webp",
+"media/xrism/angle-3.webp"
+],
+"share": "media/xrism/share.jpg"
+},
+"picture_hide": [],
+"viewer": "https://www.spaceradar.ai/model/?id=xrism",
+"page": "https://models.spaceradar.ai/xrism/",
+"downloads": {
+"glb": "https://raw.githubusercontent.com/Sara-Managed-Projects/space-radar/main/site/models/xrism.glb",
+"fallback": "https://git.sara-agent.org/sara-projects/space-radar/raw/branch/main/site/models/xrism.glb"
+}
+}
+]
+}
