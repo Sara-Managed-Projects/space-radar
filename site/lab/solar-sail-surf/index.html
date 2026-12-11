@@ -58,6 +58,7 @@ Source: https://en.wikipedia.org/wiki/Solar_sail, read 2026-10-10: "F = 9.08 μN
 Source: https://en.wikipedia.org/wiki/IKAROS, read 2026-10-10: sail "14 m × 14 m (46 ft × 46 ft) (area: 196 m2 (2,110 sq ft))", launch mass "310 kg", and
  "acceleration from the IKAROS sail had changed the craft's speed by approximately 400 metres per second (890 mph) in total".
 Maths (checked in node): F = 9.08e-6 * 196 = 1.78e-3 N; a = F / 310 = 5.74e-6 m/s2 = 0.496 m/s per day; 400 m/s is reached after 400 / 0.496 = 806 days (idealised, sail always facing the Sun at 1 AU).
+Re-read 2026-12-11 (same Wikipedia page, citing JAXA): measured thrust 1.12 mN on 9 July 2010 (63 % of the ideal 1.78 mN); the 400 m/s is the total as of August 2013, about 3.2 years after the 20 May 2010 launch, not 806 days. Check: 2 x 1361 W/m2 / c = 9.08 uN/m2.
 -->
 <script>
 // ============================================ 0. HELPERS (shared; do not edit) ====================================
@@ -70,8 +71,8 @@ const PR=9.08e-6,AR=196,MS=310,F=PR*AR,AC=F/MS,PD=AC*86400,DV=400,DAYS=DV/PD,RV=
 let sd=5;const lcg=()=>(sd=(sd*16807)%2147483647)/2147483647;const PH=[];for(let i=0;i<40;i++)PH.push([lcg(),(lcg()-.5)*2]);
 const dayOf=t=>DAYS*seg(t,.4,RV),fm=n=>Math.round(n).toLocaleString('en-US');
 const SIM={dur:11.6,reveal:RV,hook:'SURFING ON SUNLIGHT|NO FUEL, JUST LIGHT',
- honest:'Idealised: sail faces the Sun at 1 AU, mass 310 kg, time-lapse. The real IKAROS gained about 400 m/s overall.',
- line(){return`Sunlight pushes ${PR*1e6} micronewtons on each square metre of a mirror sail at Earth's distance. A 196 square metre, 310 kg sail like IKAROS gains ${PD.toFixed(2)} m/s every day, reaching ${DV} m/s after ${fm(DAYS)} days.`},
+ honest:'Idealised: sail faces the Sun at 1 AU, mass 310 kg, time-lapse. The real IKAROS measured 1.12 mN (ideal 1.78) and gained 400 m/s in about 3 years.',
+ line(){return`Sunlight pushes ${PR*1e6} micronewtons on each square metre of a mirror sail at Earth's distance. A 196 square metre, 310 kg sail like IKAROS gains ${PD.toFixed(2)} m/s every day, reaching ${DV} m/s after ${fm(DAYS)} days (the real IKAROS, at a measured 1.12 mN, took about three years).`},
  draw(c,t){
   const d=dayOf(t),v=d*PD,u=v/DV,r=rev(t),SXs=430+400*u*u,YS=900,H=210;stars(c,60);
   glow(c,-60,YS,420,'#ffb347',.9);disc(c,-60,YS,170,'#ffd27a');
@@ -82,7 +83,7 @@ const SIM={dur:11.6,reveal:RV,hook:'SURFING ON SUNLIGHT|NO FUEL, JUST LIGHT',
   text('DAYS',60,490,34,DIM,600,'left');text(fm(d),60,565,72,INK,800,'left');
   text('SPEED GAINED',1020,490,34,DIM,600,'right');text(v.toFixed(0)+' m/s',1020,565,72,r>.5?EMBER:INK,800,'right');
   text('PUSH ON SAIL: '+(F*1000).toFixed(1)+' mN',60,1300,38,DIM,600,'left');text('= +'+PD.toFixed(2)+' m/s EVERY DAY',60,1355,44,EMBER,800,'left');
-  text(r<.5?'TIME-LAPSE: ~90 DAYS PER SECOND':'= WHAT THE REAL IKAROS GAINED',540,1425,r<.5?36:44,r<.5?DIM:EMBER,800)}};
+  text(r<.5?'TIME-LAPSE: ~90 DAYS PER SECOND':'= 400 m/s: REAL IKAROS, ~3 YEARS',540,1425,r<.5?36:44,r<.5?DIM:EMBER,800)}};
 // ============================================ 2. THE PAGE (shared; rarely needs a change) =========================
 // The stage is 1080 units wide; the page shows the band y 270..1470 of it. Draw only inside it, and put no text under 34 units.
 // `draw(c, t, P)` gets the 2D context, the time t in seconds (it loops over SIM.dur) and the slider value P. `line(P, t)` is the caption under the picture.
