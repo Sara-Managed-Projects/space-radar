@@ -49,6 +49,10 @@ def graph(entry: Path) -> list:
 # <head> at once unless the address is an embed's. A normal visit asks for them at the same point
 # of the parse as before. The page's boot script moves them itself when an embed turns out to need
 # the whole app after all.
+# WHERE THE BLOCK SITS (perf review, 11 Dec 2026): the block is rewritten in place, and its place is before the page's
+# stylesheets. A parser-inserted script waits for every stylesheet above it, so below the CSS the one line that activates
+# the preloads ran only once the CSS had arrived: every module started at 0.8 s instead of 0.2 s on a slow phone, and the
+# boot screen lifted 0.2 s later (tests/test_embed.mjs holds the order).
 TEMPLATE_OPEN = '<template id="sr-preload">'
 TEMPLATE_CLOSE = '</template>'
 ACTIVATE = ("<script>if(!/[?&]embed=1(?:&|$)/.test(location.search))"

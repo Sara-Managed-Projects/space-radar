@@ -188,6 +188,7 @@ const LONG_OK = new Map([
   ['sceneNote.refusedTitle', 'a tooltip that explains a refused source in two sentences'],
   ['audio.panelNote', 'the one note under Sound in What to show: two lines, read once'],
   ['audio.narrationCredit', 'a credit: the model, the voice and the licence are all owed'],
+  ['print.credit', 'a credit drawn into the postcard under its band, not chrome: the licences ask for every name (legal review 11 Dec 2026)'],
   ['controls.locationInsecure', 'a disabled button\'s tooltip: why, and what to do instead'],
   ['search.loadsWhenOn', 'a tooltip listing layers'],
   ['search.notLoadedCount', 'a tooltip\'s second sentence'],

@@ -198,8 +198,9 @@ check(!('shareLink' in shareMod) && !('savePicture' in shareMod) && !('pictureBu
 
 // ------------------------------------------------------------------------------------ bytes
 const bytes = statSync(join(JS, 'ui/share.js')).size;
-// 6 kB, and 128 bytes for the two lines that carry the look (`drawn`, spec 0073 requirement 8) beside `exp`, and 512 for `v` and `build` (0076 W4-c).
-check(bytes < 6144 + 128 + 512, `ui/share.js loads with every card and stays under 6 kB and 640 bytes: ${bytes} bytes`);
+// 6 kB, and 128 bytes for the two lines that carry the look (`drawn`, spec 0073 requirement 8) beside `exp`, and 512 for `v` and `build` (0076 W4-c),
+// and 128 for toast()'s one line that loads ui/toastclear.js (100 bytes measured, 11 Dec 2026: a toast over no control).
+check(bytes < 6144 + 128 + 512 + 128, `ui/share.js loads with every card and stays under 6 kB and 768 bytes: ${bytes} bytes`);
 check(shareUrl({ at: 'jupiter', drawn: 'measured' }, 'https://x.test/') === `https://x.test/#${VB}&at=jupiter&drawn=measured`, 'a Measured view is in the link');
 check(shareUrl({ at: 'jupiter', drawn: 'film' }, 'https://x.test/') === `https://x.test/#${VB}&at=jupiter` && shareUrl({ at: 'jupiter', drawn: 'x' }, 'https://x.test/') === `https://x.test/#${VB}&at=jupiter`, 'Film, the default, and an unknown look are not');
 check(shareState({ look: () => 'measured' }, 'jupiter').drawn === 'measured' && !shareUrl(shareState({ look: () => 'film' }, 'mars'), 'https://x.test/').includes('drawn='), 'shareState reads the look that is on');

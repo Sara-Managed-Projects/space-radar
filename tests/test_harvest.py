@@ -173,6 +173,26 @@ class Parsers(unittest.TestCase):
         body, _, _ = fixture("horizons")
         self.assertEqual(parsers.load("horizons").missing(body), ["-999999"])
 
+    def test_horizons_pack_keeps_what_the_page_reads(self):
+        # perf review, 11 Dec 2026: the deep-space snapshot was 957 KB compressed on the map's first visit; pack() keeps
+        # the centre line, the column line and the rows, to 1 m and 1 mm/s, and nothing the page does not read.
+        hz = parsers.load("horizons")
+        real = json.loads((ROOT / "tests" / "fixtures" / "horizons" / "ut-and-tdb.json").read_text(encoding="utf-8"))
+        packed = json.loads((ROOT / "tests" / "fixtures" / "horizons" / "ut-and-tdb.packed.json").read_text(encoding="utf-8"))
+        for k in ("ut", "tdb"):
+            p = hz.pack_text(real[k])
+            self.assertEqual(p, packed[k], f"tests/fixtures/horizons/ut-and-tdb.packed.json is stale ({k})")
+            self.assertEqual(hz.rows(p), hz.rows(real[k]))
+            self.assertEqual(hz.pack_text(p), p, "packing twice changes nothing")
+            self.assertLess(len(p), len(real[k]) * 0.6)
+            self.assertIn("Center body name: Mars (499)", p)
+            self.assertRegex(p, r"(?m)^\s*JD(UT|TDB)\s*,\s*Calendar Date")
+            self.assertNotIn("Revised:", p)
+        body, _, _ = fixture("horizons")
+        packed_body = hz.pack(body)
+        self.assertEqual(hz.missing(packed_body), ["-999999"], "a reply Horizons refused is kept whole")
+        self.assertEqual(hz.count(packed_body), hz.count(body))
+
     def test_celestrak_text_is_recognised(self):
         gp_mod = parsers.load("celestrak_gp")
         self.assertTrue(gp_mod.not_modified(CELESTRAK_TEXT))
@@ -491,7 +511,9 @@ class Quirks(unittest.TestCase):
         self.assertEqual(e["items"], 2, "the id with no rows does not count")
         snapshot = json.loads((Path(self.tmp.name) / "list-source.json").read_text())
         self.assertEqual(set(snapshot["body"]), {"-170", "-31", "-999999"})
-        self.assertTrue(snapshot["body"]["-170"].lstrip().startswith("****"), "the `result` text, unwrapped")
+        # The `result` text, unwrapped from Horizons' JSON, and packed (harvest/parsers/horizons.py pack(), 11 Dec 2026).
+        saved = snapshot["body"]["-170"]
+        self.assertTrue(saved.startswith(parsers.load("horizons").PACKED) and "$$SOE" in saved and "signature" not in saved, "the `result` text, unwrapped and packed")
 
     def test_an_id_row_with_its_own_center_asks_for_it_and_only_it_does(self):
         # 2026-09-22: a craft round another world is fetched relative to that world

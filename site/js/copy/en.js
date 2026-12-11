@@ -2646,6 +2646,8 @@ export const COPY = {
     fileName: 'space-radar-postcard-{id}-{date}.{ext}',
     when: '{date}, {time} UTC',
     mark: 'spaceradar.ai',
+    // The data's credit under the band (legal review 11 Dec 2026): CC BY and CC BY-SA ask for a credit with the picture.
+    credit: 'Maps and data: NASA, ESA, Solar System Scope, HYG and others (CC BY, CC BY-SA). Credits: spaceradar.ai/creators',
     // Internal #376: the caption names the shutter when it is not the default (Camera).
     exposure: { eye: 'As the eye sees it', deep: 'Deep stretch: faint light lifted' },
     // Spec 0073 requirement 8: and the look, when it is not the default (Film).

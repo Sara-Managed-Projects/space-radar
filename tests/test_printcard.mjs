@@ -26,6 +26,8 @@ check(printSize(NaN).w === 1800, 'an unknown aspect is landscape');
 const clock = { now: () => Date.UTC(2027, 7, 2, 10, 6, 35) };
 const a = caption({ clock }, { id: 'europa', name: 'Europa' }, null);
 check(a.title === 'Europa' && a.when === '2027-08-02, 10:06 UTC' && a.mark === 'spaceradar.ai', `a selection names itself and the instant (${JSON.stringify(a)})`);
+// Legal review 11 Dec 2026: CC BY and CC BY-SA ask for a credit that travels with the picture.
+check(/Solar System Scope/.test(a.credit) && /CC BY-SA/.test(a.credit) && /spaceradar\.ai\/creators/.test(a.credit), `the caption carries the data's credit and its licences (${a.credit})`);
 // Internal #376: a picture drawn at another shutter than the camera's says so beside the instant.
 {
   const rec = { id: 'm42', name: 'Orion Nebula' };
