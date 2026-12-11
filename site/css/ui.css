@@ -4725,6 +4725,10 @@ html:is(.sr-clean, .sr-hud, .sr-filming, .sr-trip-mode) .coffee :is(.coffee__cup
 /* The email updates' popover (ui/rail.js #sr-sub): the kit's 320 px; its contents and their rules arrive with
    ui/subscribepop.js (css/subscribe.css). */
 .sr-pop.sr-subpop { width: 320px; }
+/* The language menu: each name keeps its own direction for its letters, but every row lines up with the page's
+   (a Hebrew or Arabic name no longer sits on the far side of an English list, nor the other way round). */
+.sr-langpop__list .ui-row__t { text-align: left; }
+html[dir="rtl"] .sr-langpop__list .ui-row__t { text-align: right; }
 
 .sr-show__list {
   margin: 8px 0 0;

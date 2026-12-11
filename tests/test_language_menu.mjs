@@ -70,6 +70,14 @@ for (const from of [{ pathname: '/', search: '' }, { pathname: '/', search: '?la
     }
   }
 }
+// a row that would only change the fragment must load the page again (the bare page speaking the kept choice)
+{
+  const at = { href: 'https://www.spaceradar.ai/', pathname: '/', search: '' };
+  check(P.sameDocument('/#cam=0,40.4,22300', at) === true, 'English from the bare page that spoke the kept choice is the same document');
+  check(P.sameDocument('/es/#cam=1,2,3', at) === false && P.sameDocument('/?lang=en', at) === false, 'a folder or a query is a new page');
+  check(P.sameDocument('/?sw=0#x', { href: 'https://www.spaceradar.ai/?sw=0', pathname: '/', search: '?sw=0' }) === true, 'the other query keys count');
+  check(P.sameDocument('https://wiki.spaceradar.ai/', at) === false && P.sameDocument('::', { }) === false, 'another host, or nothing to read, is not');
+}
 // the view's fragment, with the camera
 check(P.viewHash('', '40,62,26540') === '#cam=40,62,26540' && P.viewHash('#at=moon', '40,62,26540') === '#at=moon&cam=40,62,26540', 'the camera rides in the fragment');
 check(P.viewHash('#trip=moon-landings&stop=3', '1,2,3') === '#trip=moon-landings&stop=3' && P.viewHash('#at=moon&cam=1,2,3', '4,5,6') === '#at=moon&cam=1,2,3' && P.viewHash('#at=moon', '') === '#at=moon', 'but not into a trip, over a pose already there, or when there is none');
@@ -121,6 +129,22 @@ check(P.viewHash('#trip=moon-landings&stop=3', '1,2,3') === '#trip=moon-landings
     check(es.href === '/?lang=es#at=mars&cam=40,62,26540', 'and to the view as it is when the row is pressed');
     es.listeners.click[0]();
     check(stored['sr:lang'] === 'es', 'following a row keeps the choice in this browser');
+    // English from the bare page: only the fragment changes, so the menu loads the page again itself
+    {
+      let reloaded = 0; let prevented = 0; let replaced = '';
+      const enRow = rows.find((a) => a.dataset.lang === 'en');
+      Object.assign(globalThis.location, { href: 'https://www.spaceradar.ai/', reload() { reloaded += 1; } });
+      const savedHistory = globalThis.history;
+      globalThis.history = { state: null, replaceState(_s, _t, u) { replaced = u; } };
+      enRow.href = '/#cam=40,62,26540';
+      enRow.listeners.click[0]({ button: 0, preventDefault() { prevented += 1; } });
+      check(stored['sr:lang'] === 'en' && prevented === 1 && reloaded === 1 && replaced === '/#cam=40,62,26540', `English on the bare page reloads it, so it speaks English (prevented ${prevented}, reloaded ${reloaded})`);
+      es.listeners.click[0]({ button: 0, preventDefault() { prevented += 1; } });
+      check(prevented === 1 && reloaded === 1, 'a row to another address is an ordinary link');
+      enRow.listeners.click[0]({ button: 0, metaKey: true, preventDefault() { prevented += 1; } });
+      check(prevented === 1 && reloaded === 1, 'a new-tab press is left to the browser');
+      if (savedHistory === undefined) delete globalThis.history; else globalThis.history = savedHistory;
+    }
     pop.close(true);
     check(root.hidden === true && button.attrs['aria-expanded'] === 'false' && globalThis.document.activeElement === button, 'closing it hands the focus back to the button');
   } finally {
@@ -139,6 +163,26 @@ check(/html\.sr-phone \.sr-rail__btn--lang,/.test(read('site/css/ui.css')), 'ui.
 check(/surfaces: \["rail:lang"\]/.test(read('registry/onboarding.yaml')), 'the tour\'s registry knows the button, and why it has no step');
 const pop = read('site/js/ui/languagepop.js');
 check(!/innerHTML/.test(pop) && /a\.setAttribute\('aria-current', 'true'\)/.test(pop) && /el\('a', 'ui-row ui-row--plain'\)/.test(pop) && /el\('button', 'ui-close'\)/.test(pop) && /x\.appendChild\(icon\('x'\)\)/.test(pop), 'the popover is built from the shared set: rows, the close with the icon set\'s x, current by attribute');
+
+// ---- the static pages keep a language link's choice too (platform-boot.js), in the same key ----
+{
+  const B = await import(join(JS, 'platform-boot.js'));
+  check(B.LANG_KEY === L.LANG_KEY && B.LANG_CODES.join() === Object.keys(L.LANGUAGES).join(), 'platform-boot.js keeps the same key and languages as copy/lang.js');
+  check(B.linkLanguage('pt-BR') === 'pt' && B.linkLanguage('zh-Hans') === 'zh' && B.linkLanguage('en') === 'en' && B.linkLanguage('x-default') === '' && B.linkLanguage('') === '', 'a link\'s hreflang is read as a language of the map');
+  const stored = {};
+  let onClick = null;
+  const win = { location: { href: 'https://www.spaceradar.ai/es/satellites/', origin: 'https://www.spaceradar.ai' },
+    localStorage: { setItem: (k, v) => { stored[k] = v; } },
+    document: { addEventListener: (t, fn) => { if (t === 'click') onClick = fn; } } };
+  B.keepLanguageChoice(win);
+  const link = (hreflang, href) => ({ target: { closest: () => ({ href, getAttribute: () => hreflang }) } });
+  onClick(link('en', 'https://www.spaceradar.ai/satellites/index.html'));
+  check(stored['sr:lang'] === 'en', 'following "the English original" keeps English, so the bare map speaks it');
+  onClick(link('es', 'https://wiki.spaceradar.ai/es/'));
+  check(stored['sr:lang'] === 'en', 'a link to another site keeps nothing here');
+  onClick({ target: { closest: () => null } });
+  check(stored['sr:lang'] === 'en', 'nor does any other click');
+}
 
 if (problems.length) {
   console.error(`language menu FAILED (${problems.length}):\n  ${problems.slice(0, 30).join('\n  ')}`);
