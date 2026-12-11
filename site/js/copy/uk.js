@@ -1577,7 +1577,7 @@ export const COPY = {
     "attributionIntro": "Дані на цій мапі — праця інших людей.",
     "footCreditsIntro": "Зображення й текстури:",
     "footCreditsTextures": "Solar System Scope",
-    "footCreditsTexturesTitle": "Текстури планет і зір, ліцензія CC BY 4.0",
+    "footCreditsTexturesTitle": "Текстури планет, ліцензія CC BY 4.0",
     "footCreditsTexturesHref": "https://www.solarsystemscope.com/textures/",
     "footCreditsNasa": "NASA",
     "footCreditsNasaTitle": "Знімки хмар, нічного боку й поверхонь, а також 3D-моделі",
