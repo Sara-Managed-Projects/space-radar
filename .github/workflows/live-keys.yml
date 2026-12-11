@@ -314,14 +314,14 @@ jobs:
           export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
           cat tests/vendor/axe.min.js tests/probes/live-perf/treeflow.js > /tmp/flow.js
           f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
-          for tag in after sd; do
-            port=$([ $tag = after ] && echo 8762 || echo 8763)
+          for tag in sd; do
+            port=8763
             python3 tests/probes/live-perf/treeproxy.py tests/probes/live-perf/fapp/$tag $port tests/probes/live-perf/xtex & pid=$!; sleep 2
             curl -s -o /dev/null "http://127.0.0.1:$port/?build=1"
-            for i in 1 2 3; do
+            for i in 1 2; do
               mkdir -p out/flow-$tag-$i
               timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" /tmp/flow.js $f --shot-dir=out/flow-$tag-$i </dev/null > out/flow-$tag-$i.json 2> out/flow-$tag-$i.err
-              echo "$tag $i $(cat out/flow-$tag-$i.json | tr -d '\n' | cut -c1-1200)"
+              python3 -c "import json;d=json.load(open('out/flow-$tag-$i.json'));print('$tag $i', d['steps'], 'long', d['longTasks']);[print('   frame', f) for f in d['frames']]" 
             done
             if [ $tag = sd ]; then
               cat tests/probes/live-perf/savedata-on.js tests/probes/live-perf/sdlook.js > /tmp/sdrun.js

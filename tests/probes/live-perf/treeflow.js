@@ -47,5 +47,8 @@ out.steps.emailField = email ? at() : null;
 out.emailField = email ? box(email).join('x') + ' type=' + email.type + ' autocomplete=' + email.autocomplete + ' label=' + (email.labels && email.labels.length ? 'yes' : (email.getAttribute('aria-label') ? 'aria' : 'no')) : 'not found';
 if (email) await cdpShot('3-signin');
 out.longest = Math.round(Math.max(0, ...lt.map((e) => e.duration)));
+out.longTasks = lt.map((e) => [Math.round(e.startTime), Math.round(e.duration)]);
+const loaf = await new Promise((res) => { const a = []; try { new PerformanceObserver((l) => a.push(...l.getEntries())).observe({ type: 'long-animation-frame', buffered: true }); } catch { } setTimeout(() => res(a), 300); });
+out.frames = loaf.filter((f) => f.duration > 300).map((f) => [Math.round(f.startTime), Math.round(f.duration), Math.round(f.renderStart ? f.startTime + f.duration - f.renderStart : 0), (f.scripts || []).sort((a, b) => b.duration - a.duration).slice(0, 3).map((x) => (x.sourceURL || '').split('/').pop() + ':' + (x.sourceFunctionName || x.invoker || '').slice(0, 40) + ':' + Math.round(x.duration)).join(' | ')]);
 out.kb = Math.round(performance.getEntriesByType('resource').reduce((s, r) => s + r.transferSize, 0) / 1024);
 return out;
