@@ -25,6 +25,31 @@ let M = null;
 let pickMod = null; // scene/modelpick.js: a drawn model as a pick target, fetched with the shapes it is about
 let modelsAsked = null;
 let modelsRetryAt = 0;
+/**
+ * A RECORD ON A `noModel` LAYER THAT IS DRAWN ANYWAY (2026-12-11, the 3D audit). `drawn` must be TRUE -- a small list's own model
+ * (Venera 9 and 10, data/smalllists.js) -- or the record's route must name a file (Saturn's small moons in their Cassini shapes).
+ * A moon's and a companion's `meta.drawn` is their card's caption, a string (data/moons.js): read as "drawn", it sent all ~385
+ * minor moons to modelFor('moon'), which has no builder and drew a comms satellite. Pure; `hasFile` is the route question.
+ */
+export function noModelLetsThrough(record, hasFile) {
+  if (!record) return false;
+  if (record.meta && record.meta.drawn === true) return true;
+  return !!hasFile(record);
+}
+// The route question is asked once a record (realModelFor walks a hundred name rows): this runs every frame for every record of
+// every small no-model layer, and only a moon can have a file here today.
+const _fileRoute = new WeakMap();
+function hasFileRoute(record) {
+  if (record.klass !== 'moon') return false;
+  let v = _fileRoute.get(record);
+  if (v === undefined) { const r = realModelFor(record); v = !!(r && r.file); _fileRoute.set(record, v); }
+  return v;
+}
+/** The same rule for scene/heroes.js and for main.js's framing of a selected record. */
+export function drawsOnNoModelLayer(record) {
+  return noModelLetsThrough(record, hasFileRoute);
+}
+
 export function warmModels() {
   if (M) return Promise.resolve(M);
   const now = Date.now();
@@ -793,6 +818,7 @@ export function createHeroes(scene, ctx) {
         if ((real.axes === 'app' || real.keepAttitude) && entry.obj.userData.attitude) { // `keepAttitude`: a launch's file (realmodels.js launchModelFor) flies the ascent attitude of the stack it replaces
           clone.userData.attitude = entry.obj.userData.attitude;
           clone.userData.klass = entry.obj.userData.klass;
+          if (entry.obj.userData.tumbleKind) clone.userData.tumbleKind = entry.obj.userData.tumbleKind; // D1: a fragment tumbles as one
           if (real.axes === 'app') clone.userData.cellsOnY = true; // the app's axes: cells toward +Y, and a file's wings do not turn (scene/attitude.js `geo`)
         }
         // 2026-11-16: AND SO IS A FILE FROM OTHER HANDS WHOSE ROW SAYS WHICH OF ITS AXES IS WHICH (registry/models.yaml `attitude:`;
@@ -900,7 +926,7 @@ export function createHeroes(scene, ctx) {
       // and the alternative -- a satellite bus drawn on the Moon -- is what it prevented once.
       const own = layer;
       // 1.9.0: but a record that carries a model of its own (data/smalllists.js `drawn`: the Venera 9 and 10 landers) is drawn.
-      if (own && own.noModel && !(record.meta && record.meta.drawn)) return;
+      if (own && own.noModel && !drawsOnNoModelLayer(record)) return; // 2026-12-11 (3D audit): see drawsOnNoModelLayer
       // 0077 W3-d: and a named place on a world's ground (registry/sites.yaml `class: feature`) has nothing standing on it.
       if (record.meta && record.meta.siteKind === 'feature') return;
       const p = propagate(record, tMs);

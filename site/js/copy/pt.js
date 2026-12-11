@@ -141,7 +141,7 @@ export const RULES = {
 };
 
 export const COPY = {
-  "layerSentence": { "pha": "Os 2 557 asteroides cuja órbita passa a menos de 0,05 UA da órbita da Terra e que têm mais de cerca de 140 metros, cada um onde está hoje na órbita do JPL. Um nome por tamanho e órbita, não uma previsão." },
+  "layerSentence": { "pha": "Os 2 557 asteroides cuja órbita passa a menos de 0,05 UA da órbita da Terra e que têm mais de cerca de 140 metros, cada um onde está hoje, calculado com a órbita do JPL de 9 de junho de 2026. Um nome por tamanho e órbita, não uma previsão." },
   "app": {
     "name": "Space Radar",
     "bootSky": "Montando o céu…",
@@ -3477,10 +3477,16 @@ export const COPY = {
       "lightTimeSeconds": "perto o bastante para que uma mensagem de rádio leve {secs} segundos em cada sentido",
       "lightTimeHours": "longe o bastante para que uma mensagem de rádio leve {hours} horas em cada sentido",
       "distanceSun": "a {au} unidades astronômicas do Sol",
+      "leadPastWas": "{name} foi uma espaçonave que {was}",
+      "leadPast": "{name} foi uma espaçonave que voou de {year} até {date}",
+      "leadPastNoYear": "{name} foi uma espaçonave até {date}",
       "milestone": "com {milestone} previsto para {date}"
     },
     "telescope": {
       "lead": "{name} é um telescópio espacial",
+      "leadPastWas": "{name} foi um telescópio espacial que {was}",
+      "leadPast": "{name} foi um telescópio espacial que funcionou de {year} até {date}",
+      "leadPastNoYear": "{name} foi um telescópio espacial até {date}",
       "observing": "apontado para {target} esta semana",
       "station": "estacionado em {station}",
       "altitude": "a {alt} km de altura",

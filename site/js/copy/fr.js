@@ -155,7 +155,7 @@ export const RULES = {
 };
 
 export const COPY = {
-  "layerSentence": { "pha": "Les 2 557 astéroïdes dont l’orbite passe à moins de 0,05 ua de celle de la Terre et qui font plus de 140 mètres environ, chacun là où il est aujourd’hui sur l’orbite de JPL. Un nom donné pour une taille et une orbite, pas une prévision." },
+  "layerSentence": { "pha": "Les 2 557 astéroïdes dont l’orbite passe à moins de 0,05 ua de celle de la Terre et qui font plus de 140 mètres environ, chacun là où il est aujourd’hui, calculé d’après l’orbite de JPL du 9 juin 2026. Un nom donné pour une taille et une orbite, pas une prévision." },
   "app": {
     "name": "Space Radar",
     "bootSky": "Construction du ciel…",
@@ -3491,10 +3491,16 @@ export const COPY = {
       "lightTimeSeconds": "assez près pour qu’un message radio ne mette que {secs} secondes dans chaque sens",
       "lightTimeHours": "assez loin pour qu’un message radio mette {hours} heures dans chaque sens",
       "distanceSun": "à {au} unités astronomiques du Soleil",
+      "leadPastWas": "{name} était un engin spatial qui {was}",
+      "leadPast": "{name} était un engin spatial qui a volé de {year} jusqu’au {date}",
+      "leadPastNoYear": "{name} était un engin spatial jusqu’au {date}",
       "milestone": "prochaine étape : {milestone}, prévue le {date}"
     },
     "telescope": {
       "lead": "{name} est un télescope spatial",
+      "leadPastWas": "{name} était un télescope spatial qui {was}",
+      "leadPast": "{name} était un télescope spatial qui a travaillé de {year} jusqu’au {date}",
+      "leadPastNoYear": "{name} était un télescope spatial jusqu’au {date}",
       "observing": "pointé cette semaine vers {target}",
       "station": "placé à {station}",
       "altitude": "à {alt} km d’altitude",

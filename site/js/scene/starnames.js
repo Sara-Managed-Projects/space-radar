@@ -81,6 +81,16 @@ export function recordsFromNames(rows) {
       meta.distLy = ly;
       meta.distSource = `Gaia DR3 ${famous.gaia_dr3}, parallax ${famous.plx_mas} ± ${famous.plx_err_mas} mas`;
     }
+    // A distance a paper gives where HYG's Hipparcos parallax is known to be far off (Mintaka, Alnitak: registry/stars-notable.yaml `dist_ly`): the
+    // record takes it, with its error as a range and the paper as its source, and its position moves along HYG's direction to it.
+    if (famous && famous.dist_ly > 0 && !(famous.plx_mas > 0)) {
+      const old = Math.hypot(x, y, z);
+      if (old > 0) pos = { x: x * famous.dist_ly / old, y: y * famous.dist_ly / old, z: z * famous.dist_ly / old };
+      if (Number.isFinite(lum) && distLy > 0) meta.lum = lum * (famous.dist_ly / distLy) ** 2; // light output scales with the square of the distance HYG had it at
+      meta.distLy = famous.dist_ly;
+      if (famous.dist_err_ly > 0) { meta.distLyLow = famous.dist_ly - famous.dist_err_ly; meta.distLyHigh = famous.dist_ly + famous.dist_err_ly; }
+      meta.distSource = famous.dist_source;
+    }
     out.push(starRecord(idx, name, pos, meta));
   }
   return out;

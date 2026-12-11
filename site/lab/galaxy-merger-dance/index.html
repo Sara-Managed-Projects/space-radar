@@ -75,12 +75,12 @@ function GAL(t){const GT=2*GMA,c=2*Q0/D0-1,nu=-Math.acos(c),h=Math.sqrt(2*GT*Q0)
  return{A,B,P}}
 const SIM={dur:12.6,reveal:10,hook:'THE MILKY WAY WILL|COLLIDE. MAYBE.',
  honest:'Toy model, 232 stars. 4.5 billion yr is the older estimate; a 2025 study gives 50% within 10 billion.',
- line(){return`Andromeda is heading for the Milky Way at about 110 km/s, and the galaxies may merge into Milkomeda in about 4.5 billion years. Stars are about 160 billion km apart, so almost none will actually collide.`},
+ line(){return`Andromeda is heading for the Milky Way at about 110 km/s. The older estimate has the first collision in about 4.5 billion years (a 2025 study puts a head-on collision within 10 billion years at 50%); the pair may end up as Milkomeda. Stars are about 160 billion km apart, so almost none will actually collide.`},
  draw(c,t){
   const g=GAL(t),mx=(g.A[0]+g.B[0])/2,my=(g.A[1]+g.B[1])/2,S=lerp(1,.55,ease(seg(t,5,10))),X=p=>CX+(p[0]-mx)*S,Y=p=>CY+(p[1]-my)*S;stars(c,30);
   [g.A,g.B].forEach((G,i)=>{glow(c,X(G),Y(G),90*S+20,i?'#ffb347':'#8fb8ff',.6);disc(c,X(G),Y(G),12,i?'#ffe0a0':'#d6e4ff')});
   g.P.forEach(p=>{c.fillStyle=p[4]?'rgba(255,200,130,.85)':'rgba(150,190,255,.85)';c.fillRect(X(p)-2,Y(p)-2,4,4)});
-  text('ANDROMEDA IS COMING AT',60,470,34,DIM,600,'left');text('110 km/s',60,545,56,EMBER,800,'left');text('MERGER, OLDER ESTIMATE',1020,470,34,DIM,600,'right');text('~4.5 billion yr',1020,545,48,INK,800,'right');
+  text('ANDROMEDA IS COMING AT',60,470,34,DIM,600,'left');text('110 km/s',60,545,56,EMBER,800,'left');text('OLDER COLLISION DATE',1020,470,34,DIM,600,'right');text('~4.5 billion yr',1020,545,48,INK,800,'right');
   text(t<10?'STARS ARE SO FAR APART THEY MISS EACH OTHER':'STARS ~160 BILLION KM APART: NO CRASHES',540,1425,t<10?38:38,t<10?INK:EMBER,800)}};
 // ============================================ 2. THE PAGE (shared; rarely needs a change) =========================
 // The stage is 1080 units wide; the page shows the band y 270..1470 of it. Draw only inside it, and put no text under 34 units.

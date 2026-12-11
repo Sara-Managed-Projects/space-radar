@@ -1522,10 +1522,19 @@ Object.assign(COPY, {
       // Past two hours, hours: "1431 minutes each way" was Voyager 1, a day away (2026-09-22).
       lightTimeHours: 'far enough that a radio message takes {hours} hours each way',
       distanceSun: '{au} astronomical units from the Sun',
+      // A mission that is over (review of 11 Dec 2026): what it was, in the past tense, with the day it ended.
+      // `was` is the row's own words (data/sample.js `endedWas`), with the day already in them.
+      leadPastWas: '{name} was a spacecraft that {was}',
+      leadPast: '{name} was a spacecraft that flew from {year} until {date}',
+      leadPastNoYear: '{name} was a spacecraft until {date}',
       milestone: 'with {milestone} due on {date}',
     },
     telescope: {
       lead: '{name} is a space telescope',
+      // A telescope whose mission is over: the same three forms as the probe's.
+      leadPastWas: '{name} was a space telescope that {was}',
+      leadPast: '{name} was a space telescope that worked from {year} until {date}',
+      leadPastNoYear: '{name} was a space telescope until {date}',
       observing: 'pointed at {target} this week',
       station: 'parked at {station}',
       altitude: '{alt} km up',
@@ -2655,7 +2664,7 @@ Object.assign(COPY.skyLore, {
 // The sentence under a layer's name, by registry id (data/layers.js `sentence` is the English fallback). Here, not beside controls.layerName
 // in copy/en.js: nothing at boot reads it. 2552 is grouped with U+202F where a language groups four digits.
 Object.assign(COPY, {
-  layerSentence: { pha: 'The 2 557 asteroids whose orbits come within 0.05 AU of the Earth’s and that are bigger than about 140 metres, each where it is today on JPL’s orbit. A name for a size and an orbit, not a forecast.' },
+  layerSentence: { pha: 'The 2 557 asteroids whose orbits come within 0.05 AU of the Earth’s and that are bigger than about 140 metres, each placed where it is today from JPL’s orbit of 9 June 2026. A name for a size and an orbit, not a forecast.' },
 });
 
 // A card's Pictures and news (forge internal #556): the row's name and what it says while ui/cardmedia.js loads. The rest

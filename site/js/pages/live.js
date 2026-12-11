@@ -5,7 +5,7 @@
 // no-script reader and a link preview see only that), plus this module, which replaces the numbers
 // in `[data-slot]` elements with ones worked out in the visitor's own browser for the instant it is
 // opened. Nothing here runs a clock the app does not: the maths are the app's own modules
-// (propagate/sgp4.js, sky/passes.js, sky/tonightbest.js, sky/radiants.js, sky/overplace.js).
+// (propagate/sgp4.js, sky/passes.js, sky/tonightsky.js, sky/radiants.js, sky/overplace.js).
 //
 // NO LOCATION PROMPT ON LOAD. The place is, in order: the one the visitor kept in the app
 // (sky/placelink.js, this origin's own storage), a city guessed from the browser's time zone
@@ -98,6 +98,23 @@ export function overWords(place) {
   if (place.kind === 'land') return 'over land';
   if (place.kind === 'water' || !place.names.length) return 'over open water';
   return `over ${name(0)}`;
+}
+
+/** Elements older than this are not used to say where the station is "now": an ISS set is renewed about daily, and along-track error
+ *  grows by kilometres a day (CelesTrak, "Orbital Data Elements"); the map's own propagator cuts at 30 days and marks beyond 12 hours. */
+export const ISS_MAX_AGE_DAYS = 7;
+/** True when the saved element set's epoch is more than ISS_MAX_AGE_DAYS before `nowMs`. A missing epoch is not "too old". Pure. */
+export function issElementsTooOld(epochIso, nowMs) {
+  const t = Date.parse(epochIso || '');
+  return Number.isFinite(t) && nowMs - t > ISS_MAX_AGE_DAYS * 86400e3;
+}
+/** The launch schedule snapshot is renewed about every 12 hours (data/sources.js ll2-upcoming); older than that, a list that says
+ *  "none" or shows rows is a saved list, and the page says how old. '' when it is fresh. Pure. */
+export function scheduleStaleWords(fetchedAt, nowMs, maxMs = 12 * 3600e3) {
+  const t = Date.parse(fetchedAt || '');
+  if (!Number.isFinite(t) || nowMs - t <= maxMs) return '';
+  const days = Math.floor((nowMs - t) / 86400e3);
+  return days < 1 ? 'The saved schedule is more than 12 hours old.' : `The saved schedule is ${days === 1 ? 'a day' : `${days} days`} old.`;
 }
 
 /** The ISS sentence the page prints once the browser has worked it out. */
@@ -197,7 +214,7 @@ export function todayView(parts) {
 
 // --- planets and events ------------------------------------------------------------------------------
 
-/** What a place sees tonight, as the planets page prints it. `T` is sky/tonightbest.js. */
+/** What a place sees tonight, as the planets page prints it. `T` is sky/tonightsky.js (or sky/tonightbest.js, which re-exports it). */
 export function planetsTonight(T, observer, nowMs) {
   const win = T.nightWindow(observer, nowMs);
   if (!win) return { win: null, up: [], down: [], moon: null };
@@ -326,6 +343,12 @@ async function bootIss() {
   const { loadPlaces } = await import('../sky/overplace.js');
   const places = await loadPlaces({ base: '../data/' });
   const epochIso = omm.EPOCH ? `${omm.EPOCH}Z`.replace(/ZZ$/, 'Z') : null;
+  if (issElementsTooOld(epochIso, Date.now())) {
+    // Too old to say where it is now: the static answer stands, and the page says why (CelesTrak: elements are meant to be used near their epoch).
+    const lead = document.querySelector('[data-slot="iss-sentence"]');
+    if (lead) lead.textContent = `${lead.textContent.trim()} The saved orbital elements are from ${dateWords(epochIso)}, too old to say where the station is now; the live map has its position.`;
+    return; // the "Where it is now" block stays hidden: it would show dashes
+  }
   const draw = () => {
     const sub = subpoint(omm, Date.now());
     if (!sub) return;
@@ -378,14 +401,15 @@ async function bootStarlink() {
   if (!list) return;
   list.textContent = '';
   const li = (text) => { const el = document.createElement('li'); el.textContent = text; list.append(el); };
+  const stale = scheduleStaleWords(snap && snap.fetched_at, Date.now());
   if (rows.length) for (const r of rows) li(launchRowWords(r));
-  else li('No Starlink launch is in the saved schedule.');
-  say('starlink-launches-date', `Times are yours. Schedule saved ${dateWords(snap.fetched_at)}; launch dates move, so the launch's own card on the map has the latest.`);
+  else li(stale ? 'The saved schedule has no Starlink launch left in it.' : 'No Starlink launch is in the saved schedule.');
+  say('starlink-launches-date', `Times are yours. Schedule saved ${dateWords(snap.fetched_at)}${stale ? ` (${stale.replace(/\.$/, '')})` : ''}; launch dates move, so the launch's own card on the map has the latest.`);
   show('starlink-launches-date', true);
 }
 
 async function bootPlanets() {
-  const T = await import('../sky/tonightbest.js');
+  const T = await import('../sky/tonightsky.js');
   const draw = (observer) => {
     if (!observer) return;
     const r = planetsTonight(T, observer, Date.now());

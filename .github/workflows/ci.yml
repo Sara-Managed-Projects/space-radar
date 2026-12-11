@@ -342,6 +342,9 @@ jobs:
       # The numbers the pages let the browser replace: the station from saved elements, tonight's planets, an eclipse from a place, and no location prompt on load.
       - name: "The pages' live half: the station's position from saved elements, tonight's planets and a place's eclipse, no position asked for on load"
         run: node tests/test_pagelive.mjs
+      # The crawlable pages' script fetches no three.js and no scene (perf review, 11 Dec 2026: /today/ fetched about 290 KB of it).
+      - name: "The pages' live half fetches no three.js, scene or label code"
+        run: node tests/test_pages_no_three.mjs
       # The "From the journal" lists redrawn from the journal's feed-lite.json at runtime (internal #102): the pick rule, a bad feed, foreign addresses.
       - name: "The journal lists on the static pages: redrawn from the feed with the build's rule, and left alone when the feed fails"
         run: node tests/test_blog_list.mjs
@@ -857,6 +860,10 @@ jobs:
         run: node tests/test_today.mjs
       - name: Debris as a problem, from the whole catalogue (public #449)
         run: node tests/test_debris.mjs
+      - name: A minor moon is never drawn as a satellite (3D audit)
+        run: node tests/test_moon_hero_gate.mjs
+      - name: A fragment drawn as one kind of piece its parent would leave, tumbling (collection D1, debris)
+        run: node tests/test_debris_pieces.mjs
       # Round three, package 5 (2026-10-07): the passport and the home's first line.
       - name: The passport, kept in this browser only (spec 0041, public #240)
         run: node tests/test_passport.mjs

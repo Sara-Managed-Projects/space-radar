@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supernova Shockwave | Space Radar Lab</title>
-<meta name="description" content="A massive star's core collapses and the outer layers blast away within seconds.">
+<meta name="description" content="A massive star's core collapses and the shock then blasts the outer layers away, reaching the surface hours later.">
 <meta name="sr-lab-category" content="Stars and their lives">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0e14">
@@ -28,7 +28,7 @@
 <main id="main" class="sim">
 <p class="micro" id="cat"></p>
 <h1 id="h">Supernova Shockwave</h1>
-<p class="lead" id="lesson">A massive star's core collapses and the outer layers blast away within seconds.</p>
+<p class="lead" id="lesson">A massive star's core collapses and the shock then blasts the outer layers away, reaching the surface hours later.</p>
 <div class="stage"><canvas id="c" role="img" aria-label="Supernova Shockwave"></canvas></div>
 <p class="line" id="line"></p>
 <noscript><p class="ns">This simulator needs JavaScript. It is one small file, with no libraries and no network requests: read it with View source.</p></noscript>
@@ -56,6 +56,7 @@
 <!-- Sources
 Source: https://en.wikipedia.org/wiki/Chandrasekhar_limit, read 2026-10-10: "the limit is about 1.44 M☉" (solar masses); core-collapse: massive stars whose iron core is not held up by electron degeneracy pressure collapse, forming a neutron star or black hole.
 Source: https://en.wikipedia.org/wiki/Supernova, read 2026-10-10: a collapse occurs when a massive star develops "an iron core larger than the Chandrasekhar mass"; the rebound "stalls in the outer core within milliseconds"; the neutrino output is "a ten-second burst" of about 10^46 J;
+ (Re-read 2026-12-11: the page gives no collapse time or shock travel time; shock breakout, the flash when the shock reaches the surface, lasts "a few hours"; the delay from collapse to breakout depends on the star: a red supergiant of 440 solar radii with a shock at about 5,000 km/s needs about 17 hours, own estimate. 1.44 is the carbon-oxygen white-dwarf value; the page names none for an iron core.)
  about 10^44 J is reabsorbed by the outer layers to power the visible explosion; supernovae eject material "at speeds up to several percent of the speed of light".
 Maths: 1e46 J of neutrinos / 1e44 J into the blast = 100 : 1. The gauge shows the iron core's mass as a percentage of the 1.44 M☉ limit (0 to 100 %, a schematic climb: no real mass history is claimed).
 -->
@@ -70,8 +71,8 @@ let sd=31;const lcg=()=>(sd=(sd*16807)%2147483647)/2147483647;const EJ=[];for(le
 const SH=[[330,'#7a2a2a'],[275,'#a8512a'],[215,'#c98a2a'],[160,'#8fa86a'],[105,'#5f8fb5']],CX0=540,CY0=900,RV=9.5;
 const gauge=t=>seg(t,.4,8.6);
 const SIM={dur:12.6,reveal:RV,hook:'THE CORE CRUSHES.|THEN THE STAR BLOWS.',
- honest:'Schematic: shells, sizes and timing invented. The 1.44 solar mass limit and the energies are quoted values.',
- line(){return`When a massive star's iron core grows past the Chandrasekhar limit of about 1.44 solar masses it collapses. A burst of about 10^46 joules leaves as neutrinos, while about 10^44 joules powers the blast, which flings gas out at up to several percent of light speed.`},
+ honest:'Schematic: shells, sizes and timing invented; hours become seconds. The 1.44 solar mass limit (for a white dwarf) and the energies are quoted values.',
+ line(){return`When a massive star's iron core grows past the Chandrasekhar limit of about 1.44 solar masses (the white-dwarf value; real iron cores differ) it collapses, in a fraction of a second. A burst of about 10^46 joules leaves as neutrinos, while about 10^44 joules powers the blast, which flings gas out at up to several percent of light speed.`},
  draw(c,t){
   const g=gauge(t),col=ease(seg(t,8.6,RV))**2,s=Math.max(0,t-RV),rs=t<RV?0:10+455*Math.pow(seg(t,RV,RV+3.4),.8),r=rev(t);stars(c,70);
   SH.forEach((q,i)=>{const R=q[0]*(i>=3?1-.82*col:1-.05*col);if(t>=RV&&R<rs)return;const gr=c.createRadialGradient(CX0,CY0,R*.5,CX0,CY0,R);gr.addColorStop(0,q[1]);gr.addColorStop(1,'rgba(0,0,0,.2)');c.fillStyle=gr;c.beginPath();c.arc(CX0,CY0,R,0,6.3);c.fill();c.strokeStyle='rgba(255,255,255,.18)';c.lineWidth=3;c.stroke()});
