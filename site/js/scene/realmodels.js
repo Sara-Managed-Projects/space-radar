@@ -1853,10 +1853,10 @@ export const REAL_MODELS = {
     // has its bell, no periscope and no window (registry row `progress-ms`). Its own key and its own
     // file: a Progress is never drawn as a Soyuz, nor a Soyuz as a Progress (the tests hold both).
     progress: { build: 'progress', file: 'progress-ms.glb', colour: 'station', name: 'a Progress cargo ship', klass: ['station', 'satellite'], generic: true, made: 'dimensions', axes: 'app' },
-    // Bennu in its own near-black (11 Dec 2026): geometric albedo 0.044 (OSIRIS-REx, Lauretta et al. 2019, Nature 568, 55), by the small bodies'
+    // Bennu in its own near-black (11 Dec 2026): geometric albedo 0.044 ± 0.002 (OSIRIS-REx, Lauretta et al. 2019, Nature 568, 55), a B-type, in the same neutral hue as the rows below, by the small bodies'
     // lightness rule 0.5 x (0.044 / 0.21)^0.55 = 0.21 (the rule of the shapes below); it was drawn in the asteroid class colour, an orange-beige.
     // The shape is still NASA's pre-arrival radar model; OSIRIS-REx's laser-altimeter model replaces it in a later change.
-    bennu: { file: 'asteroid-bennu.glb', colour: 'asteroid', tint: '#363533', world: true, name: '101955 Bennu', klass: ['asteroid'] },
+    bennu: { file: 'asteroid-bennu.glb', colour: 'asteroid', tint: '#373634', world: true, name: '101955 Bennu', klass: ['asteroid'] },
     // Dawn's shape model, from NASA's 3D Printing collection. The same collection has Eros and
     // Itokawa, and neither is used: both are cut in half for printing and laid out as two pieces.
     // Klass-gated like Bennu, so nothing but the asteroid called Vesta can wear it.
