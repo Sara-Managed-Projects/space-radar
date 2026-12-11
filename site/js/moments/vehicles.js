@@ -1,5 +1,5 @@
 // moments/vehicles.js -- a Moment's vehicle: its model in metres, split into the parts that come apart in flight
-// (internal spec 0079 C1; the contract with the model stages is ~/space-radar-handoff/release-1.5/moments-contract.md).
+// (internal spec 0079 C1).
 //
 // THE MODEL is loaded by the app's own loader (scene/realmodels.js loadRealModel: the same file, the same materials,
 // the same cache as the hero layer), cloned, and stood in metres: `lengthM` long up +Y, its base at the origin and

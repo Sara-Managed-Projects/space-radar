@@ -28,8 +28,10 @@ people that no maintainer has answered. Clear that list before any other work.
 5. **If the red check is the narration** (`scripts/narrate.py --check`), the author cannot fix it.
    Render the voice onto their branch yourself (forks allow maintainer pushes by default), or
    merge their words in a pull request of your own that credits them with `Co-authored-by`.
-6. **Merge small pull requests fast.** A green, non-draft pull request merges on its own. Do not
-   ask for a rewrite of something correct. If you want a change of taste, merge and follow up.
+6. **Merge small pull requests fast.** A green, non-draft pull request from a branch of this repository
+   merges on its own; one from a fork never does, because its checks run its own copy of the workflows.
+   Read the whole diff of a fork's pull request (workflows, scripts and `site/` included), then merge it
+   by hand. Do not ask for a rewrite of something correct. If you want a change of taste, merge and follow up.
 7. **Thank the author by name** when it merges, and say when it will be on the live site.
 8. **Close the issue it fixes** if `Closes #n` did not, and check whether the next
    [good first issue](https://github.com/Sara-Managed-Projects/space-radar/labels/good%20first%20issue)
