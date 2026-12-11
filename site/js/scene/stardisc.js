@@ -169,6 +169,14 @@ export function limbDarkening(mu, teffK = SUN_TEFF_K) {
   return limbAt(mu, teffK, LIMB_NM[1]);
 }
 
+/**
+ * Whether a variable star's disc follows its card's light curve: not an ECLIPSING binary's (EA, EB, EW; shape 'binary'), whose
+ * star does not dim. The other one passes in front of it, which a close pair draws (Algol, beta Lyrae). Pure.
+ */
+export function dimsWithCurve(row) {
+  return !!row && !(row.shape === 'binary' || /^E/.test(String(row.type || '')));
+}
+
 /** How much of the disc is drawn at a radius on screen: nothing while it would be a speck. Pure. */
 export function discOpacity(radiusPx) {
   const k = Math.max(0, Math.min(1, (radiusPx - SHOW_FROM_PX) / (SHOW_FULL_PX - SHOW_FROM_PX)));
@@ -415,6 +423,15 @@ void main() {
 }
 `;
 
+/**
+ * A catalogue star or a companion: the only records a variable star's row or a close pair can be. The Sun, chosen on a first
+ * visit, is neither, so nothing is fetched for it (the first minute's bytes, registry/budgets.yaml after_first_visit_bytes). Pure.
+ */
+export function catalogued(record) {
+  const md = (record && record.meta) || {};
+  return !!record && (md.hip > 0 || /^hip-\d+$/.test(String(record.id || '')) || !!md.companionOf);
+}
+
 export function createStarDisc(scene, opts = {}) {
   const material = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG,
@@ -573,7 +590,7 @@ export function createStarDisc(scene, opts = {}) {
           const other = next.id === pair.host.id ? pair.companion : pair.host;
           pairDisc.set(other, next.id === pair.host.id ? pair.compPhys : pair.hostPhys);
         } else if (pairDisc) pairDisc.set(null, null);
-        if (next && !closePairs && !pairsAsked) {
+        if (next && !closePairs && !pairsAsked && catalogued(next)) {
           pairsAsked = import('./companions.js').then((m) => { closePairs = m.CLOSE_PAIRS; if (record && closePairs.get(record.id)) this.set(record, physical); }).catch(() => { pairsAsked = null; });
         }
       }
@@ -592,7 +609,7 @@ export function createStarDisc(scene, opts = {}) {
         }).catch(() => {});
       }
       // A variable star's row (data/variables.json) and the light-curve model, fetched the first time a star is chosen.
-      if (record && !varAsked) {
+      if (record && !varAsked && catalogued(record)) {
         varAsked = Promise.all([import('../data/variablerows.js').then((m) => m.variableRows()), import('../sky/variables.js')])
           .then(([rows, model]) => { varRows = rows; varModel = model; placedFor = ''; })
           .catch(() => { varAsked = null; });
@@ -652,8 +669,7 @@ export function createStarDisc(scene, opts = {}) {
       let vk = 1;
       // an ECLIPSING binary's star does not dim: the other one passes in front of it, which a close pair draws (Algol, beta Lyrae)
       // and a far one cannot, so its disc keeps its light (EA, EB, EW: the card's curve is the pair's, not this disc's)
-      const eclipsing = varRow && (varRow.shape === 'binary' || /^E/.test(String(varRow.type || '')));
-      if (varRow && varModel && !eclipsing) {
+      if (varRow && varModel && dimsWithCurve(varRow)) {
         const t = clockNow();
         const m = Math.abs(t - Date.now()) < varModel.VAR_YEARS * 365.25 * 86400e3 ? varModel.magAt(varRow, t) : null;
         // compressed by the swing: Betelgeuse's 1.6 magnitudes shown as they are, Mira's eight to a cube root, so both read
