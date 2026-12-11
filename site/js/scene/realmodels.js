@@ -2541,7 +2541,7 @@ function applyToon(root, colourToken, surface = null, file = null, entry = null)
     // 0079 B1: end
     const replacement = surface && n.geometry && n.geometry.attributes.uv
       ? kit.toonMaterial('#ffffff', 'world', pool, surface)
-      : skin ? kit.toonMaterial('#ffffff', 'world', pool, skin) // 0079 B1
+      : skin ? kit.toonMaterial(bodyLook && bodyLook.tint ? bodyLook.tint : '#ffffff', 'world', pool, skin) // 0079 B1; A1: the map is relative brightness, times the body's own grey (Arrokoth's tint is white: unchanged)
       : bodyLook && bodyLook.world ? kit.toonMaterial(tint, 'world', pool, null) // 0079 B1
       : kit.toonMaterial(tint, kind, pool, palette);
     // 0079 B1: begin

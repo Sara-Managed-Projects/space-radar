@@ -53,8 +53,8 @@ export function albedoOf(record) {
 
 /** The real small bodies' rule: lightness 0.5 x (albedo / 0.21)^0.55, held to 0.12..0.98; a faintly warm grey. */
 export function greyOf(albedo) {
-  // in steps of 0.04: each grey is one parse of the file in realmodels.js's cache, so a hundred thousand albedos make at most 23
-  const L = Math.round(Math.max(0.12, Math.min(0.98, 0.5 * Math.pow(Math.max(0.005, albedo) / 0.21, 0.55))) / 0.04) * 0.04;
+  // in steps of 0.08: each grey is one parse of the file (with its two maps) in realmodels.js's cache, so a hundred thousand albedos make at most 12
+  const L = Math.round(Math.max(0.12, Math.min(0.98, 0.5 * Math.pow(Math.max(0.005, albedo) / 0.21, 0.55))) / 0.08) * 0.08;
   const c = (k) => Math.round(Math.max(0, Math.min(1, L * k)) * 255).toString(16).padStart(2, '0');
   return `#${c(1.02)}${c(1.0)}${c(0.96)}`;
 }
@@ -85,5 +85,7 @@ export function smallBodyFor(record) {
   const pool = !Number.isFinite(D) ? (record.klass === 'moon' ? LARGE : ANY) : D < 1 ? SMALL : LARGE;
   const id = pool[Math.floor(hash01(seedOf(`body:${record.id}`)) * pool.length) % pool.length];
   const p = SMALL_BODIES[id];
-  return { file: p.file, build: 'smallbody', colour: 'asteroid', tint: greyOf(albedoOf(record)), world: true, name: p.name, generic: true, shape: id };
+  // relief: the boulders and craters of the full model, baked into the file's object-space normal map; albedoMap: its gentle mottling,
+  // multiplied by this body's grey (scripts/gen_smallbody_shapes.py)
+  return { file: p.file, build: 'smallbody', colour: 'asteroid', tint: greyOf(albedoOf(record)), world: true, relief: true, albedoMap: true, name: p.name, generic: true, shape: id };
 }
