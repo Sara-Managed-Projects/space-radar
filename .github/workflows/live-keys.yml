@@ -1,0 +1,41 @@
+# Throwaway (never merged): keyboard-only walk of the live sites, 11 Dec 2026 review.
+name: live-keys
+on:
+  push:
+    branches: ["look/perf-a11y-keys"]
+permissions:
+  contents: read
+jobs:
+  keys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [www, rest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-core >/dev/null
+      - name: Tab through every page
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            if [ "$SHARD" = www ]; then case "$name" in www-*) ;; *) continue ;; esac; else case "$name" in www-*) continue ;; esac; fi
+            mkdir -p out/$name
+            timeout 400 node tools/cdp.mjs "$url" tests/probes/live-keys.js --width=1440 --height=900 --net=4g --shot-dir=out/$name --block=celestrak.org,ll.thespacedevs.com </dev/null > out/$name.json 2> out/$name.err || echo "fail $name"
+            echo "$name $(head -c 200 out/$name.json)"
+          done < tests/probes/live-perf/urls.txt
+          true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: keys-${{ matrix.shard }}
+          path: out/
+          retention-days: 7
