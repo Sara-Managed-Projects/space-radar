@@ -5,7 +5,7 @@
 // no-script reader and a link preview see only that), plus this module, which replaces the numbers
 // in `[data-slot]` elements with ones worked out in the visitor's own browser for the instant it is
 // opened. Nothing here runs a clock the app does not: the maths are the app's own modules
-// (propagate/sgp4.js, sky/passes.js, sky/tonightbest.js, sky/radiants.js, sky/overplace.js).
+// (propagate/sgp4.js, sky/passes.js, sky/tonightsky.js, sky/radiants.js, sky/overplace.js).
 //
 // NO LOCATION PROMPT ON LOAD. The place is, in order: the one the visitor kept in the app
 // (sky/placelink.js, this origin's own storage), a city guessed from the browser's time zone
@@ -197,7 +197,7 @@ export function todayView(parts) {
 
 // --- planets and events ------------------------------------------------------------------------------
 
-/** What a place sees tonight, as the planets page prints it. `T` is sky/tonightbest.js. */
+/** What a place sees tonight, as the planets page prints it. `T` is sky/tonightsky.js (or sky/tonightbest.js, which re-exports it). */
 export function planetsTonight(T, observer, nowMs) {
   const win = T.nightWindow(observer, nowMs);
   if (!win) return { win: null, up: [], down: [], moon: null };
@@ -385,7 +385,7 @@ async function bootStarlink() {
 }
 
 async function bootPlanets() {
-  const T = await import('../sky/tonightbest.js');
+  const T = await import('../sky/tonightsky.js');
   const draw = (observer) => {
     if (!observer) return;
     const r = planetsTonight(T, observer, Date.now());
