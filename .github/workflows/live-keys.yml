@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [tree-thumbs]
+        part: [nb-hyphen]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -351,6 +351,26 @@ jobs:
                 shot=""; [ $i = 1 ] && shot="--shot-dir=out/shots-$tag-$dev"
                 timeout 400 node tools/cdp.mjs "$u" tests/probes/live-perf/tiles.js $f $shot --block=account.spaceradar.ai </dev/null > out/th-$tag-$dev-$i.json 2>/dev/null
                 echo "$tag $dev $i $(python3 -c "import json;d=json.load(open('out/th-$tag-$dev-$i.json'));print(d['trayAt'],{k:(v['allShownMs'],v['shownBy300ms'],v['tiles']) for k,v in d['groups'].items()},d['thumbKb'])" 2>&1 | tail -1)"
+              done
+            done
+          done
+          kill $pid
+      - name: The tree's save card at 390 and 1440, live against non-breaking hyphens (proxy, /app/* swapped), en fr de hi uk
+        if: matrix.part == 'nb-hyphen'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          python3 tests/probes/live-perf/treeproxy.py tests/probes/live-perf/nbhapp 8754 & pid=$!; sleep 2
+          for tag in before after; do
+            base="https://tree.spaceradar.ai"; [ $tag = after ] && base="http://127.0.0.1:8754"
+            for l in en fr de hi uk; do
+              pre="/$l"; [ $l = en ] && pre=""
+              for dev in phone desktop; do
+                f="--mobile --width=390 --height=844 --dpr=3"; [ $dev = desktop ] && f="--width=1440 --height=900"
+                [ $dev = desktop ] && [ $l != en ] && continue
+                timeout 300 node tools/cdp.mjs "$base$pre/?build=1" tests/probes/live-perf/savecard.js $f --shot-dir=out/card-$tag-$l-$dev --block=account.spaceradar.ai </dev/null > out/card-$tag-$l-$dev.json 2>/dev/null
+                echo "$tag $l $dev $(python3 -c "import json;d=json.load(open('out/card-$tag-$l-$dev.json'));print('split:',d.get('splitAtHyphen'),d.get('error',''))" 2>&1 | tail -1)"
               done
             done
           done
