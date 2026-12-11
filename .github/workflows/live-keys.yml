@@ -294,6 +294,10 @@ jobs:
           mkdir -p out/shots
           cat tests/vendor/axe.min.js tests/probes/live-perf/cta.js > /tmp/cta.js
           f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          python3 tests/probes/live-perf/treeproxy.py tests/probes/live-perf/treeapp/after 8749 & wpid=$!; sleep 2
+          timeout 300 node tools/cdp.mjs "http://127.0.0.1:8749/?build=1" tests/probes/live-perf/glbwho.js $f </dev/null > out/glbwho.json 2>out/glbwho.err; kill $wpid
+          python3 -c "import json;d=json.load(open('out/glbwho.json'));print('tab',d['tab'],'tiles',d['tiles']);[print('  ',x) for x in d['seen']]" | cut -c1-900
+          exit 0
           port=8741
           for tag in before after; do
             python3 tests/probes/live-perf/treeproxy.py tests/probes/live-perf/treeapp/$tag $port & pid=$!; sleep 2
