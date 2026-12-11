@@ -5616,6 +5616,10 @@ Object.assign(COPY, {
 // b200-f4-cards: end
 // b200-f3-stars: begin -- deep time, the variable stars and the turning black holes (copy/en.stars.js, forge #141, #142, #149), machine-drafted
 Object.assign(COPY, {
+  "companions": {
+    "sirius-b": "Une naine blanche de la taille de la Terre et de la masse du Soleil, qui tourne autour de Sirius en 50 ans. Sa place est l’orbite mesurée ; sa profondeur ne l’est pas.",
+    "procyon-b": "Une naine blanche froide qui tourne autour de Procyon en 41 ans : 0,6 masse solaire dans une boule un peu plus grande que la Terre. Sa profondeur sur notre ligne de visée n’est pas mesurée.",
+  },
   "rotators": {
     "widthEq": "Largeur à l’équateur",
     "widthPole": "Largeur d’un pôle à l’autre",

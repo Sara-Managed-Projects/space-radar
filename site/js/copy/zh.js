@@ -5506,6 +5506,10 @@ Object.assign(COPY, {
 // b200-f4-cards: end
 // b200-f3-stars: begin -- deep time, the variable stars and the turning black holes (copy/en.stars.js, forge #141, #142, #149), machine-drafted
 Object.assign(COPY, {
+  "companions": {
+    "sirius-b": "一颗与地球一样大、质量与太阳相当的白矮星，每50年绕天狼星一周。位置来自实测轨道；沿视线方向的远近未经测量。",
+    "procyon-b": "一颗较冷的白矮星，每41年绕南河三一周：0.6个太阳质量，体积略大于地球。沿视线方向的远近未经测量。",
+  },
   "rotators": {
     "widthEq": "赤道处的宽度",
     "widthPole": "两极间的宽度",

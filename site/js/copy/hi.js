@@ -5503,6 +5503,10 @@ Object.assign(COPY, {
 // b200-f4-cards: end
 // b200-f3-stars: begin -- deep time, the variable stars and the turning black holes (copy/en.stars.js, forge #141, #142, #149), machine-drafted
 Object.assign(COPY, {
+  "companions": {
+    "sirius-b": "पृथ्वी जितना बड़ा और सूर्य जितना भारी एक श्वेत वामन, जो हर 50 साल में सीरियस की परिक्रमा करता है। इसकी जगह मापी गई कक्षा है; गहराई मापी नहीं गई।",
+    "procyon-b": "एक ठंडा श्वेत वामन, जो हर 41 साल में प्रोसियॉन की परिक्रमा करता है: पृथ्वी से थोड़े बड़े गोले में 0.6 सूर्य जितना द्रव्यमान। हमारी दृष्टि-रेखा पर इसकी गहराई मापी नहीं गई।",
+  },
   "rotators": {
     "widthEq": "भूमध्य रेखा पर चौड़ाई",
     "widthPole": "ध्रुव से ध्रुव तक चौड़ाई",

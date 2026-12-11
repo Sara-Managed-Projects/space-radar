@@ -1,0 +1,62 @@
+# The white dwarfs that circle bright stars (the stars-next package): a star of their own on the map, at its measured place on
+# its measured orbit round the star it belongs to.
+#
+# WHY THIS FILE EXISTS. Sirius is the brightest star in the night sky and its card says a white dwarf circles it; the map had no
+# Sirius B. HYG has no row for a companion this close to its star (Hipparcos could not separate them), so the place comes from the
+# visual orbit: the papers' elements, solved by Kepler's equation at the clock's instant (scene/companions.js).
+#
+# FIELDS.
+#   id, name     the record's id and the name a person uses
+#   host_hip     the bright star it circles, by Hipparcos number (its record is `hip-<host_hip>`)
+#   orbit        the RELATIVE visual orbit of the companion round its host, as the paper's table gives it: period_yr, a_arcsec,
+#                e, i_deg, node_deg (position angle of the ascending node, equinox J2000), omega_deg (argument of periastron),
+#                periastron_yr (the date of periastron, a fractional year), and plx_mas: the parallax the paper adopts, which turns
+#                the arcseconds into au. THE SIDE ALONG OUR LINE OF SIGHT IS NOT MEASURED: an astrometric orbit cannot tell
+#                whether the companion is in front of the plane of the sky or behind it, and neither paper resolves it with radial
+#                velocities (Bond et al. 2017 section V.2 does not say; Bond et al. 2015 section V.2: "We did not use RV information
+#                in our orbital solution"). The convention used is z = a (C X + H Y) with z away from us; scene/companions.js and the
+#                card say the depth is one of two mirror images.
+#   radius_suns, teff_k   the white dwarf's radius and effective temperature, from the same paper
+#   spect        its class
+#   source       the paper, and where in it each number is
+version: 1
+read_on: 2026-12-10
+
+companions:
+  - id: sirius-b
+    name: Sirius B
+    host_hip: 32349
+    spect: DA           # a hydrogen atmosphere: the pure-hydrogen model fit of section VIII
+    radius_suns: 0.008098
+    teff_k: 25369
+    mass_suns: 1.018
+    host_mass_suns: 2.063
+    orbit:
+      period_yr: 50.1284
+      a_arcsec: 7.4957
+      e: 0.59142
+      i_deg: 136.336
+      node_deg: 45.400
+      omega_deg: 149.161
+      periastron_yr: 1994.5715
+      plx_mas: 378.9
+    source: "Bond et al. 2017, ApJ 840, 70 (arXiv:1703.10625): orbit Table 4 (J2000); parallax section VI.1 and Table 5 (weighted mean 378.9 +/- 1.4 mas); masses section VI.2, Table 6; Sirius B's Teff, radius section VIII (read 2026-12-10)"
+
+  - id: procyon-b
+    name: Procyon B
+    host_hip: 37279
+    spect: D            # a white dwarf; its finer class is not in this paper
+    radius_suns: 0.01232
+    teff_k: 7740
+    mass_suns: 0.592
+    host_mass_suns: 1.478
+    orbit:
+      period_yr: 40.840
+      a_arcsec: 4.3075
+      e: 0.39785
+      i_deg: 31.408
+      node_deg: 100.683
+      omega_deg: 89.23
+      periastron_yr: 1968.076
+      plx_mas: 285.0
+    source: "Bond et al. 2015, ApJ 813, 106 (arXiv:1510.00485): orbit Table 8; parallax section V.1 and Table 9 (weighted mean 285.0 +/- 0.7 mas); masses abstract and Table 10; Procyon B's radius and Teff section VIII.1 (read 2026-12-10)"

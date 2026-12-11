@@ -1,0 +1,142 @@
+// scene/companions.js -- the white dwarfs that circle bright stars, at their measured places on their measured orbits
+// (the stars-next package; registry/star-companions.yaml).
+//
+// Contract: companionRecords(rows, hostById, tMs) -> star records          (scene/starnames.js appends them to the named stars)
+//           placeKm(row, hostPosKm, tMs) -> {x, y, z} km, sun-inertial     (the companion's place; record.meta.placeAt calls it)
+// Pure, for tests/test_companions.mjs: relativeOrbit(orbit, year) -> {north, east, depth} in au, yearOf(tMs), skyBasis(u),
+//   absMagOf(radiusSuns, teffK)
+//
+// WHAT IS MEASURED. The orbit: the paper's period, size on the sky, eccentricity, tilt, node, periastron and its date (Bond et al.
+// 2017 for Sirius, Bond et al. 2015 for Procyon), solved by Kepler's equation at the clock's instant, so on any date the companion
+// is where the paper's orbit puts it relative to its star. The size in au is the arcseconds over the paper's own parallax. The
+// white dwarf's radius and temperature are the paper's; its brightness (the point it is drawn as from afar) follows from them through
+// the same bolometric correction every catalogue star's width is worked out with (scene/stars3d.js).
+// WHAT IS NOT. An orbit measured on the sky does not say on which side of the plane of the sky the companion is: two mirror images
+// fit the same positions. The depth here is one of them (z = C X + H Y away from us, the convention of the Thiele-Innes constants);
+// at Sirius that is at most 0.69 of the separation, and the card says the depth is not measured. The host stays where the
+// catalogue puts it, which is its own place: the orbit is the companion's relative to it.
+
+import { bolometricCorrection } from './stars3d.js';
+
+const DEG = Math.PI / 180;
+const AU_KM = 149597870.7;
+const LY_KM = 9.4607304725808e12;
+const SUN_RADIUS_KM = 695700;
+/** The obliquity of the ecliptic at J2000 (IAU 1976): the celestial pole in the sun-inertial (ecliptic) frame. */
+const OBLIQUITY = 23.4392911 * DEG;
+const J2000_MS = Date.UTC(2000, 0, 1, 12, 0, 0);
+const JULIAN_YEAR_MS = 365.25 * 86400000;
+
+/** A Julian-epoch year for an instant: 2000.0 at J2000. Pure. */
+export function yearOf(tMs) {
+  return 2000 + (tMs - J2000_MS) / JULIAN_YEAR_MS;
+}
+
+function solveKepler(M, e) {
+  let E = e < 0.8 ? M : Math.PI;
+  for (let k = 0; k < 30; k += 1) {
+    const d = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+    E -= d;
+    if (Math.abs(d) < 1e-12) break;
+  }
+  return E;
+}
+
+/**
+ * Where the companion is relative to its host at a fractional year, from a relative visual orbit: the Thiele-Innes constants
+ * (A, B, F, G for the sky, C, H for the depth) times the eccentric-anomaly coordinates. Returns au: north (along increasing
+ * declination), east (along increasing right ascension), depth (away from us, one of the two mirror images). Pure.
+ */
+export function relativeOrbit(orbit, year) {
+  const aAu = orbit.a_arcsec / (orbit.plx_mas / 1000);
+  const w = orbit.omega_deg * DEG, W = orbit.node_deg * DEG, i = orbit.i_deg * DEG, e = orbit.e;
+  const A = aAu * (Math.cos(w) * Math.cos(W) - Math.sin(w) * Math.sin(W) * Math.cos(i));
+  const B = aAu * (Math.cos(w) * Math.sin(W) + Math.sin(w) * Math.cos(W) * Math.cos(i));
+  const F = aAu * (-Math.sin(w) * Math.cos(W) - Math.cos(w) * Math.sin(W) * Math.cos(i));
+  const G = aAu * (-Math.sin(w) * Math.sin(W) + Math.cos(w) * Math.cos(W) * Math.cos(i));
+  const C = aAu * Math.sin(w) * Math.sin(i);
+  const H = aAu * Math.cos(w) * Math.sin(i);
+  let M = (2 * Math.PI * (year - orbit.periastron_yr)) / orbit.period_yr;
+  M = ((M % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  const E = solveKepler(M, e);
+  const X = Math.cos(E) - e;
+  const Y = Math.sqrt(1 - e * e) * Math.sin(E);
+  return { north: A * X + F * Y, east: B * X + G * Y, depth: C * X + H * Y };
+}
+
+/** North, east and away-from-us unit vectors at a direction `u` (sun-inertial, any length). Pure. */
+export function skyBasis(u) {
+  const n = Math.hypot(u.x, u.y, u.z);
+  const ux = u.x / n, uy = u.y / n, uz = u.z / n;
+  const cp = [0, Math.sin(OBLIQUITY), Math.cos(OBLIQUITY)]; // the celestial north pole in ecliptic axes (as scene/stardisc.js poleDirection)
+  const dot = cp[0] * ux + cp[1] * uy + cp[2] * uz;
+  let north = [cp[0] - dot * ux, cp[1] - dot * uy, cp[2] - dot * uz];
+  const nl = Math.hypot(...north);
+  north = north.map((v) => v / nl);
+  // east = pole x line of sight: the direction of increasing right ascension
+  let east = [cp[1] * uz - cp[2] * uy, cp[2] * ux - cp[0] * uz, cp[0] * uy - cp[1] * ux];
+  const el = Math.hypot(...east);
+  east = east.map((v) => v / el);
+  return { north, east, away: [ux, uy, uz] };
+}
+
+/** The companion's place in km, sun-inertial, at `tMs`, from its host's place `hostPosKm`. Pure. */
+export function placeKm(row, hostPosKm, tMs) {
+  const rel = relativeOrbit(row.orbit, yearOf(tMs));
+  const b = skyBasis(hostPosKm);
+  const k = (i) => (rel.north * b.north[i] + rel.east * b.east[i] + rel.depth * b.away[i]) * AU_KM;
+  return { x: hostPosKm.x + k(0), y: hostPosKm.y + k(1), z: hostPosKm.z + k(2) };
+}
+
+/** Absolute visual magnitude from radius and temperature: L = R^2 (T / 5 772)^4, M_bol = 4.74 - 2.5 log L, minus the BC. Pure. */
+export function absMagOf(radiusSuns, teffK) {
+  const L = radiusSuns * radiusSuns * Math.pow(teffK / 5772, 4);
+  return 4.74 - 2.5 * Math.log10(L) - bolometricCorrection(teffK);
+}
+
+/**
+ * One star record per row whose host is among `hostById` (a Map of the named stars' records by id), at its place at `tMs`.
+ * `words(id)` gives the card's line for it in the page's language (copy/en.stars.js `companions`), or null. Pure.
+ */
+export function companionRecords(rows, hostById, tMs, words = () => null) {
+  const out = [];
+  for (const row of rows || []) {
+    const host = hostById.get(`hip-${row.host_hip}`);
+    if (!host || !host.pos || !row.orbit) continue;
+    const pos = placeKm(row, host.pos, tMs);
+    const distLy = Math.hypot(pos.x, pos.y, pos.z) / LY_KM;
+    const absMag = absMagOf(row.radius_suns, row.teff_k);
+    const w = words(row.id);
+    out.push({
+      id: row.id,
+      name: row.name,
+      klass: 'star',
+      layer: 'stars',
+      propagator: 'static',
+      frame: host.frame || 'sun-inertial',
+      pos,
+      cls: 'measured',
+      meta: {
+        starIndex: -1,
+        spect: row.spect,
+        distLy: Math.round(distLy * 100) / 100,
+        mag: Math.round((absMag + 5 * Math.log10((distLy / 3.26156) / 10)) * 100) / 100,
+        absMag,
+        measuredRadiusSuns: row.radius_suns,
+        measuredTeffK: row.teff_k,
+        widthSource: row.source,
+        companionOf: host.id,
+        why: w || null,
+        whySource: row.source,
+        aliases: [],
+        named: true,
+        cite: row.source,
+        // The place again at another instant (scene/stars3d.js rebuild, on a stage change): the orbit moves it.
+        placeAt: (t) => placeKm(row, host.pos, t),
+        orbit: row.orbit,
+        radiusKm: row.radius_suns * SUN_RADIUS_KM,
+      },
+    });
+  }
+  return out;
+}

@@ -5513,6 +5513,10 @@ Object.assign(COPY, {
 // b200-f4-cards: end
 // b200-f3-stars: begin -- deep time, the variable stars and the turning black holes (copy/en.stars.js, forge #141, #142, #149), machine-drafted
 Object.assign(COPY, {
+  "companions": {
+    "sirius-b": "ננס לבן בגודל כדור הארץ ובמסת השמש, המקיף את סיריוס כל 50 שנה. מקומו הוא המסלול שנמדד; עומקו לא נמדד.",
+    "procyon-b": "ננס לבן קר המקיף את פרוקיון כל 41 שנה: 0.6 מסות שמש בכדור מעט גדול מכדור הארץ. עומקו לאורך קו הראייה שלנו לא נמדד.",
+  },
   "rotators": {
     "widthEq": "רוחב בקו המשווה",
     "widthPole": "רוחב מקוטב לקוטב",

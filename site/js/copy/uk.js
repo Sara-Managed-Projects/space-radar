@@ -5515,6 +5515,10 @@ Object.assign(COPY, {
 // b200-f4-cards: end
 // b200-f3-stars: begin -- deep time, the variable stars and the turning black holes (copy/en.stars.js, forge #141, #142, #149), machine-drafted
 Object.assign(COPY, {
+  "companions": {
+    "sirius-b": "Білий карлик завбільшки із Землю і масою Сонця, обертається навколо Сіріуса за 50 років. Його місце — виміряна орбіта; глибина не виміряна.",
+    "procyon-b": "Холодний білий карлик, обертається навколо Проціона за 41 рік: 0,6 маси Сонця в кулі трохи більшій за Землю. Глибина вздовж променя зору не виміряна.",
+  },
   "rotators": {
     "widthEq": "Ширина по екватору",
     "widthPole": "Ширина від полюса до полюса",

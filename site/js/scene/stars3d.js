@@ -99,10 +99,18 @@ void main() {
   // 2026-09-22). So past -1.5 the core stays its size and a glare grows round it, the way the eye
   // reports a light too bright to resolve. At -1.5 and fainter nothing changes: glare is 0.
   float glare = clamp( ( -1.5 - m ) / 6.0, 0.0, 1.0 );
+  // THE GLARE BY LUMINOSITY (the stars-next package, as the close-up's glare in scene/starsurface.js): close enough, every star is
+  // blinding and the glare above saturated, so a white dwarf 20 au from Sirius A was the same dazzle as A, 10 magnitudes brighter.
+  // Past saturation the glare grows with how luminous the star is: 1.6 for a supergiant, about 1 for Sirius A, a third for the Sun, a sharp point
+  // for a white dwarf. Its absolute magnitude is its luminosity in visible light.
+  float lumK = clamp( 0.1 + 1.4 * ( 6.0 - aAbsMag ) / 6.5, 0.06, 1.6 );
+  float blinding = glare;
+  glare *= lumK;
   // A GLOW ROUND THE BRIGHT ONES (public #271, scene/stretch.js A STAR'S LIGHT): from magnitude 2.5
   // up to -1.5 the sprite grows to five times the core, a magnitude earlier than scene/starfield.js, so
   // the cluster a camera stands beside is a handful of lights and not a handful of dots.
   float glow = clamp( ( 2.5 - m ) / 4.0, 0.0, 1.0 );
+  glow *= mix( 1.0, lumK, blinding ); // and the glow too, once the star is blinding
   core *= 1.0 + 0.8 * glow;   // and the peak itself a little wider, or a first-magnitude star is still a speck
   float size = core * ( 1.0 + 4.0 * glow ) + 26.0 * glare;
   float sizePx = size * uPixelRatio * uScale;
@@ -264,7 +272,7 @@ export function createStars3d(scene, opts = {}) {
   async function fetchBin(u) { const r = await ask(u); if (!r.ok) throw new Error(`${u}: HTTP ${r.status}`); return r.arrayBuffer(); }
 
   // The names may land after the catalogue: their members of a regrouped cluster move then.
-  names.onLoad(() => regroupRecords());
+  names.onLoad(() => { regroupRecords(); buildCompanions(); });
 
   /** The binary, once, the first time a star could be seen. */
   function ensureGeometry() {
@@ -340,7 +348,75 @@ export function createStars3d(scene, opts = {}) {
     sunPoints.frustumCulled = false;
     sunPoints.renderOrder = -1;
     group.add(sunPoints);
+    buildCompanions();
     applyVisibility();
+  }
+
+  // THE COMPANIONS (scene/companions.js, the stars-next package): the white dwarfs that circle bright stars are not rows of the
+  // binary, so they are a few points of their own on the same shader and uniforms, as the Sun is: Sirius B a faint light beside
+  // Sirius A, at the place its orbit gives. Built once both the geometry and the names are here; placed by rebuild().
+  let compPoints = null;
+  let compRecords = [];
+  function buildCompanions() {
+    if (compPoints || !points) return;
+    compRecords = names.records().filter((r) => r.meta && r.meta.companionOf && Number.isFinite(r.meta.absMag));
+    if (!compRecords.length) return;
+    const n = compRecords.length;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+    g.setAttribute('aAbsMag', new THREE.BufferAttribute(new Float32Array(compRecords.map((r) => r.meta.absMag)), 1));
+    g.setAttribute('aAppMag', new THREE.BufferAttribute(new Float32Array(n).fill(99), 1)); // never on the shell: a companion is a place
+    const col = new Float32Array(n * 3);
+    const c = new THREE.Color();
+    compRecords.forEach((r, i) => { const rgb = kelvinToRgb(r.meta.measuredTeffK); c.setRGB(rgb[0], rgb[1], rgb[2], THREE.SRGBColorSpace); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; });
+    g.setAttribute('aColour', new THREE.BufferAttribute(col, 3));
+    g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e9);
+    compPoints = new THREE.Points(g, points.material);
+    compPoints.name = 'stars3d:companions';
+    compPoints.frustumCulled = false;
+    compPoints.renderOrder = -1;
+    group.add(compPoints);
+    placeCompanions();
+    applyVisibility();
+  }
+  function placeCompanions() {
+    if (!compPoints) return;
+    const at = compPoints.geometry.getAttribute('position');
+    compRecords.forEach((r, i) => {
+      // The host's point at its record's place: the names file rounds a place to a ten-thousandth of a light-year (up to 6 au) and the
+      // binary does not, which nothing shows until a white dwarf 20 au away is drawn beside its star (Sirius A was two lights). The
+      // record is what the card, the disc, the label and the companion's orbit are placed from, so the point goes to it.
+      const host = names.records().find((h) => h.id === r.meta.companionOf);
+      const k = host && host.meta ? host.meta.starIndex : -1;
+      if (geometry && mode === 'true' && Number.isInteger(k) && k >= 0 && host.pos && stage.toSceneInto(host.pos, host.frame || SUN_INERTIAL, _v, stage.tMs)) {
+        const hp = geometry.getAttribute('position');
+        hp.array[k * 3] = _v.x; hp.array[k * 3 + 1] = _v.y; hp.array[k * 3 + 2] = _v.z;
+        hp.needsUpdate = true;
+      }
+      if (r.meta.placeAt) r.pos = r.meta.placeAt(stage.tMs); // the orbit moves it: its place at the stage's instant
+      // HYG HAS SOME OF THEM ALREADY, unnamed and at the catalogue's old place (Sirius B is its row 108 218, M 11.33): that row is
+      // the companion, so it is moved onto the orbit and the companion's own point is not drawn (two Sirius Bs were two lights).
+      if (data && r.meta.hygIndex === undefined) {
+        r.meta.hygIndex = -1;
+        const hk = host && host.meta ? host.meta.starIndex : -1;
+        if (Number.isInteger(hk) && hk >= 0) {
+          const hx = data.drawLy[hk * 3], hy = data.drawLy[hk * 3 + 1], hz = data.drawLy[hk * 3 + 2];
+          for (let j = 0; j < data.count; j += 1) {
+            if (j === hk || Math.abs(data.absMag[j] - r.meta.absMag) > 1) continue;
+            if (Math.hypot(data.drawLy[j * 3] - hx, data.drawLy[j * 3 + 1] - hy, data.drawLy[j * 3 + 2] - hz) < 0.01) { r.meta.hygIndex = j; break; }
+          }
+        }
+        if (r.meta.hygIndex >= 0) compPoints.geometry.getAttribute('aAbsMag').array[i] = 99, compPoints.geometry.getAttribute('aAbsMag').needsUpdate = true;
+      }
+      if (geometry && mode === 'true' && r.meta.hygIndex >= 0 && stage.toSceneInto(r.pos, r.frame || SUN_INERTIAL, _v, stage.tMs)) {
+        const hp = geometry.getAttribute('position');
+        const j = r.meta.hygIndex;
+        hp.array[j * 3] = _v.x; hp.array[j * 3 + 1] = _v.y; hp.array[j * 3 + 2] = _v.z;
+        hp.needsUpdate = true;
+      }
+      if (mode === 'true' && stage.toSceneInto(r.pos, r.frame || SUN_INERTIAL, _v, stage.tMs)) { at.array[i * 3] = _v.x; at.array[i * 3 + 1] = _v.y; at.array[i * 3 + 2] = _v.z; }
+    });
+    at.needsUpdate = true;
   }
 
   const _km = { x: 0, y: 0, z: 0 };
@@ -388,6 +464,7 @@ export function createStars3d(scene, opts = {}) {
       if (mode === 'true' && stage.toSceneInto(_km0, SUN_INERTIAL, _v, tMs)) { at.array[0] = _v.x; at.array[1] = _v.y; at.array[2] = _v.z; }
       at.needsUpdate = true;
     }
+    placeCompanions();
     applyVisibility();
     if (bad) console.warn(`stars3d: ${bad} stars could not be placed in the ${stage.worldId} stage`);
   }
@@ -395,6 +472,7 @@ export function createStars3d(scene, opts = {}) {
   function applyVisibility() {
     if (points) points.visible = layerOn && opacity > 0;
     if (sunPoints) sunPoints.visible = !!(points && points.visible) && mode === 'true';
+    if (compPoints) compPoints.visible = !!(points && points.visible) && mode === 'true';
     uniforms.uGain.value = opacity;
   }
 
