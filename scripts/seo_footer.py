@@ -59,7 +59,7 @@ GROUPS = [
                  "planets-tonight/", "events/")),
     ("Teach and share", ("teachers/", "press/", "embed/", "creators/", "support/", "https://www.spaceradar.ai/legal/")),
     ("Sites", ("https://blog.spaceradar.ai/", "https://games.spaceradar.ai/", "https://models.spaceradar.ai/",
-               "https://video.spaceradar.ai/", "lab/")),
+               "https://video.spaceradar.ai/", "https://wiki.spaceradar.ai/", "https://wallpaper.spaceradar.ai/", "lab/")),
     ("Follow", ()),
 ]
 
