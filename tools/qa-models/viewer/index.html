@@ -59,7 +59,7 @@ canvas:focus-visible{outline:2px solid var(--atm);outline-offset:-4px;border-rad
 /* On a phone the dock is centred under the thumb, and the note's button is its icon alone (named by aria-label and
    title); the AR button itself, the phone's one main action, keeps its words down to 360 px. */
 @media(max-width:600px){.bar{justify-content:center}.arnote{right:auto;left:50%;translate:-50% 0}}
-@media(max-width:480px){.dock .ui-btn--quiet .ui-btn__label{display:none}.dock .ui-btn--quiet{width:var(--ui-h);padding:0}}
+@media(max-width:480px){.dock .ui-btn--quiet .ui-btn__label{display:none}.dock .ui-btn--quiet{min-width:44px;padding:0}}
 @media(max-width:360px){.dock .ui-btn__label{display:none}.dock .ui-btn{padding:0 10px}}
 @media(pointer:coarse){.hint{bottom:80px}.arnote{bottom:80px}}
 </style>
