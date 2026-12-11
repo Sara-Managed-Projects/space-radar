@@ -118,7 +118,7 @@ export const TOURS = [
 "distance_km": 3000,
 "card": {
 "title": "Tiangong",
-"body": "China's station, about a fifth the mass, and newer. Three people live here at a time, in a low orbit like the other one's, a few hundred kilometres up."
+"body": "China's station, about a sixth the mass, and newer. Three people live here at a time, in a low orbit like the other one's, a few hundred kilometres up."
 },
 "frame_radii": 5.0,
 "drift_deg": 34,
@@ -555,7 +555,7 @@ export const TOURS = [
 "distance_km": 47303652362904000000,
 "card": {
 "title": "As far as this trip goes",
-"body": "About fifty-five million light-years: the black hole in M87, the first one ever photographed. The map goes further, to a quasar's black hole 18.3 billion light-years out, whose light left 10.8 billion years ago. It shows 109 389 stars of the 1.8 billion Gaia has measured, 222 nebulae, clusters and galaxies (110 of them from OpenNGC's 13 372), and every confirmed planet around another star whose distance has been measured. The rest is out there; we have not drawn what we cannot place."
+"body": "About fifty-five million light-years: the black hole in M87, the first one ever photographed. The map goes further, to a quasar's black hole 18.3 billion light-years out, whose light left 10.8 billion years ago. It shows 109 389 stars of the 1.8 billion in Gaia's third release, 222 nebulae, clusters and galaxies (110 of them from OpenNGC's 13 372), and every confirmed planet around another star whose distance has been measured. The rest is out there; we have not drawn what we cannot place."
 },
 "frame_radii": 5.0,
 "drift_deg": 34,
@@ -1382,7 +1382,7 @@ export const TOURS = [
 "chapter": "Chapter two: the ringed planet",
 "card": {
 "title": "Titan, and the farthest we have landed",
-"body": "The air at the ground presses half again as hard as Earth's, and the lakes under the haze are methane. Huygens came down through it on 14 January 2005 and sent for ninety minutes from the surface. Nothing has landed further from home, before or since."
+"body": "The air at the ground presses half again as hard as Earth's, and the lakes under the haze are methane. Huygens came down through it on 14 January 2005 and sent for over an hour from the surface. Nothing has landed further from home, before or since."
 },
 "drift_deg": 34,
 "drift_rate_deg_s": 6,
@@ -1390,7 +1390,7 @@ export const TOURS = [
 "key_light_deg": 125,
 "ease": "auto",
 "on_unresolved": "drop",
-"dwell_ms": 17818
+"dwell_ms": 18151
 },
 {
 "id": "enceladus",
@@ -1543,7 +1543,7 @@ export const TOURS = [
 "dwell_ms": 20000
 }
 ],
-"estimate_ms": 235065
+"estimate_ms": 235398
 },
 {
 "id": "a-year-in-a-minute",
@@ -3309,7 +3309,7 @@ export const TOURS = [
 ],
 "card": {
 "title": "Valles Marineris",
-"body": "A canyon nearly four thousand kilometres long, which on Earth would reach from one side of the United States to the other. In places it is nine kilometres deep. It began as a crack, when the volcanoes beside it swelled and the ground split."
+"body": "A canyon nearly four thousand kilometres long, which on Earth would reach from one side of the United States to the other. In places it is seven kilometres deep. It began as a crack, when the volcanoes beside it swelled and the ground split."
 },
 "drift": "toward-light",
 "key_light_deg": 125,
