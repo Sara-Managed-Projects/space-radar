@@ -197,6 +197,7 @@ uniform float uBe;      // 1: a Be star's disc is drawn (registry/be-discs.yaml)
 uniform float uBeR;     // its half width at half maximum, stellar radii
 uniform vec3 uBeN;      // its normal (the spin axis), view space
 uniform float uVar;     // a variable star's light now over its light at maximum, compressed (sky/variables.js magAt)
+uniform float uVarRed;  // 1 for a Mira: cooler (redder) as it fades (its temperature swings by several hundred kelvin)
 uniform float uHaloK;   // the mid halo's own opacity: from a third of a pixel of radius, ahead of the disc's
 uniform float uMid;     // 1 while the disc is a few pixels (the mid tier: a soft disc in a halo), 0 once it is large
 // A rotator (internal #276): 1.0 for a flattened star. k = polar over equatorial radius, c = the Roche constant, beta = the darkening
@@ -312,6 +313,7 @@ void main() {
   // A VARIABLE STAR (the stars-next package): its light follows the card's light curve on the map's clock (sky/variables.js:
   // Betelgeuse's Great Dimming from measurements, Mira and the eclipsing stars from the GCVS's elements). Its covering is not.
   col *= uVar; midLight *= uVar;
+  if (uVarRed > 0.5) { vec3 ember = mix(vec3(1.0, 0.42, 0.22), vec3(1.0), smoothstep(0.08, 0.9, uVar)); col *= ember; midLight *= ember; }
   gl_FragColor = vec4(col * uOpacity + midLight * (1.0 - cover * uOpacity), a * uOpacity);
   #include <colorspace_fragment>
 }
@@ -321,7 +323,7 @@ export function createStarDisc(scene, opts = {}) {
   const material = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG,
     uniforms: {
-      uSize: { value: 0 }, uExtent: { value: EXTENT }, uRadPx: { value: 0 }, uMid: { value: 0 }, uVar: { value: 1 }, uHaloK: { value: 0 }, uBe: { value: 0 }, uBeR: { value: 3 }, uBeN: { value: new THREE.Vector3(0, 0, 1) }, uColour: { value: new THREE.Color(1, 1, 1) }, uOpacity: { value: 0 }, uTeff: { value: SUN_TEFF_K },
+      uSize: { value: 0 }, uExtent: { value: EXTENT }, uRadPx: { value: 0 }, uMid: { value: 0 }, uVar: { value: 1 }, uVarRed: { value: 0 }, uHaloK: { value: 0 }, uBe: { value: 0 }, uBeR: { value: 3 }, uBeN: { value: new THREE.Vector3(0, 0, 1) }, uColour: { value: new THREE.Color(1, 1, 1) }, uOpacity: { value: 0 }, uTeff: { value: SUN_TEFF_K },
       uRot: { value: 0 }, uK: { value: 1 }, uC: { value: 0 }, uBeta: { value: 0 }, uPole: { value: new THREE.Vector3(0, 0, 1) },
       // the surface (scene/starsurface.js)
       uTime: { value: 0 }, uDetail: { value: 1 }, uCells: { value: 40 }, uCellsK: { value: 0 }, uGiant: { value: 0 }, uSoft: { value: 0 }, uConv: { value: 0 },
@@ -536,6 +538,7 @@ export function createStarDisc(scene, opts = {}) {
         if (Number.isFinite(m) && Number.isFinite(varRow.max)) vk = Math.min(1, Math.pow(10, -0.4 * (m - varRow.max) / 3));
       }
       material.uniforms.uVar.value = vk;
+      material.uniforms.uVarRed.value = varRow && varRow.type === 'M' ? 1 : 0;
       // The mid tier: under MID_TO_PX of radius the quad reaches MID_HALO_PX beyond the edge, and the halo fades out as the disc grows.
       const dpr = renderer && renderer.getPixelRatio ? renderer.getPixelRatio() : 1;
       const mid = 1 - Math.min(1, Math.max(0, (radiusPx - MID_FROM_PX) / (MID_TO_PX - MID_FROM_PX)));
