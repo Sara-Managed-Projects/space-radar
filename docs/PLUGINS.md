@@ -65,7 +65,7 @@ A pose is what a link's `cam=` key holds (`site/js/ui/urlstate.js` camValue), so
 |---|---|
 | `record.can()` | `{live, frames}`: what this browser can record |
 | `await record.start({crop: 'wide'\|'square'\|'tall', size: 720\|1080\|2160, credit: [lines], maxS})` | a recording of the map's canvas, as Record makes it (the map's credit and the instant in the corner, your `credit` lines under them, at most three of 120 characters). `await rec.stop()` is the video `Blob` (WebM, or MP4 on Safari). `maxS` stops it by itself (600 s at most) |
-| `await record.start({..., corner: 'none', sharp: true})` | the same, with nothing in the corner (`corner: 'none'`: the scene alone, edge to edge; credit the data yourself, see the rules below) and the map's drawing buffer raised to the clip's own pixels while it records (`sharp`: a 2160 clip of a 1440 px window is drawn at 3840 × 2160, as far as the GPU allows, and put back at `stop()`; `rec.sharp` is the pixel ratio used, or null). A slow GPU drops frames at 4K: MediaRecorder records in real time |
+| `await record.start({..., corner: 'none', sharp: true})` | the same, with nothing in the corner (`corner: 'none'`: the scene alone, edge to edge; then you must credit the data yourself: `rec.credit` is the line to put on your end card or in the description, see the rules below) and the map's drawing buffer raised to the clip's own pixels while it records (`sharp`: a 2160 clip of a 1440 px window is drawn at 3840 × 2160, as far as the GPU allows, and put back at `stop()`; `rec.sharp` is the pixel ratio used, or null). A slow GPU drops frames at 4K: MediaRecorder records in real time |
 | `await record.frames({width, height, fps})` | an encoder for pictures you draw yourself: `await enc.add(canvas, repeat)` adds a frame (shown `repeat` frames long), `await enc.done()` is the `Blob`. WebCodecs where the browser has it (every frame kept, however slowly you draw), else MediaRecorder paced in real time |
 
 Nothing is uploaded. Save the `Blob` yourself (an `<a download>` with `URL.createObjectURL`).
@@ -204,5 +204,8 @@ Each place is an empty, hidden `div[data-sr-tools="<where>"]`; the map dispatche
 
 - Words in the visitor's language (`srMap.lang`), sentence case, no exclamation marks: the map's own rules
   (`docs/DESIGN_PRINCIPLES.md`).
-- Say where data came from: a credit line on anything you record or draw from someone else's data.
+- Say where data came from: a credit line on anything you record or draw from someone else's data. The planet maps
+  and the stars are CC BY and CC BY-SA, whose licences require it; a recording with `corner: 'none'` carries no credit
+  of its own, so use `rec.credit`. A few layers are not cleared for commercial use: the list is on
+  https://www.spaceradar.ai/creators/index.html.
 - Never put a person's place or anything they typed in a URL, a log line or an analytics event.
