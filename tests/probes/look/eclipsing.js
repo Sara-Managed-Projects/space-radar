@@ -49,7 +49,7 @@ await guard('betalyr', async () => {
   const view = (d) => ({ azimuth: Math.atan2(d[0], d[2]), polar: Math.acos(Math.max(-1, Math.min(1, d[1]))) });
   rig.state.minDistance = Math.min(rig.state.minDistance, rD * 2);
   // a portrait screen is narrow: back off so the pair (about 100 Suns across) fits its width
-  const far = rD * 16 * (innerWidth < innerHeight ? 2.1 : 1);
+  const far = rD * 16 * (innerWidth < innerHeight ? 3 : 1);
   sr.clock.goTo(minAtE(E) + 0.25 * q.p0 * DAY);
   rig.flyTo({ ...view(sunDir()), distance: far, ms: 0 });
   await snap('betalyr-out', 'beta Lyrae from the Sun\'s side a quarter cycle after a primary minimum: the donor beside the gainer\'s disc, nearly edge-on', 5000);

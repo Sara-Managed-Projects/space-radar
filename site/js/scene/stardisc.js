@@ -372,8 +372,8 @@ void main() {
       // the gas is cooler and thinner toward its top and bottom (the model's vertical structure, drawn): dimmer off the midplane
       T *= 1.0 - 0.12 * smoothstep(0.4, 1.0, abs(h) / uAccH);
       // a gentle grain along the flow (illustrative: the disc's structure is not resolved), turning with it
-      float ang = atan(dot(Pp, cross(n, uE1)), dot(Pp, uE1));
-      float grain = 1.0 + 0.07 * (srValue(vec3(ang * 6.0, h * 1.5, rho * 0.8 + uSeed * 5.0)) - 0.5) * (uDetail > 0.5 ? 1.0 : 0.0);
+      vec3 q = vec3(dot(Pp, uE1), dot(Pp, cross(n, uE1)), h);
+      float grain = 1.0 + 0.07 * (srFbm(q * vec3(0.9, 0.9, 1.6) + uSeed * 5.0) - 0.5) * (uDetail > 0.5 ? 1.0 : 0.0);
       // the side facing the donor is lit by it (irradiated): a little hotter there (drawn)
       vec3 Ns = rimHi ? Pp / max(rho, 1e-4) : n * sign(dot(n, vec3(0.0, 0.0, 1.0)) + 1e-6);
       float irr = max(0.0, dot(Ns, uAccToD)) * max(0.0, dot(Pp / max(rho, 1e-4), uAccToD));
