@@ -527,7 +527,7 @@ stars:
     source: "https://en.wikipedia.org/wiki/Alnitak (read 2026-11-04)"
     dist_ly: 1262
     dist_err_ly: 176
-    dist_source: "Hummel et al. 2013, A&A 554, A52, https://www.aanda.org/articles/aa/full_html/2013/06/aa21434-13/aa21434-13.html: 387 ± 54 parsecs (HYG's Hipparcos 225 parsecs disagrees; the figure is as quoted in arXiv:2405.14943, read 2026-12-11)"
+    dist_source: "Hummel et al. 2013, A&A 554, A52, https://www.aanda.org/articles/aa/full_html/2013/06/aa21434-13/aa21434-13.html: 387 ± 54 parsecs, the photometric distance the authors adopt as more robust (their orbital parallax gave 294 ± 21 parsecs; HYG's Hipparcos 225 parsecs they discard), arXiv:1306.0330 read 2026-12-11"
 
   - hip: 25930
     name: Mintaka
