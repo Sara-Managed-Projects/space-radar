@@ -93,6 +93,7 @@ export function toast(line, ms = 2000) {
   }
   toastNode.textContent = line || '';
   toastNode.hidden = !line;
+  if (line) import('./toastclear.js').then((m) => m.clear(toastNode), () => {}); // over no control
   clearTimeout(toastTimer);
   if (ms > 0) toastTimer = setTimeout(() => { toastNode.hidden = true; }, ms);
   return toastNode;
