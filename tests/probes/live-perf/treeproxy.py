@@ -1,0 +1,50 @@
+# treeproxy.py APPDIR PORT: tree.spaceradar.ai as served live, except /app/* from APPDIR and the page's app entry pointed at
+# APPDIR's own app-*.js. Gzips text for the browser, as the CDN does.
+import gzip, http.server, os, re, sys, urllib.request, urllib.error
+APP, PORT = sys.argv[1], int(sys.argv[2])
+ENTRY = next(f for f in os.listdir(APP) if f.startswith('app-'))
+LIVE = 'https://tree.spaceradar.ai'
+CACHE = {}
+
+
+def live(path):
+    if path not in CACHE:
+        req = urllib.request.Request(LIVE + path, headers={'User-Agent': 'Mozilla/5.0 perf-proxy', 'Accept-Encoding': 'identity'})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                CACHE[path] = (r.status, r.headers.get('Content-Type', 'application/octet-stream'), r.read())
+        except urllib.error.HTTPError as e:
+            CACHE[path] = (e.code, 'text/plain', b'')
+    return CACHE[path]
+
+
+class H(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        path = self.path
+        if path.split('?')[0].startswith('/app/'):
+            f = os.path.join(APP, path.split('?')[0][5:])
+            if os.path.isfile(f):
+                code, ct, body = 200, 'text/javascript; charset=utf-8', open(f, 'rb').read()
+            else:
+                code, ct, body = 404, 'text/plain', b''
+        else:
+            code, ct, body = live(path)
+            if 'text/html' in ct:
+                body = re.sub(rb'/app/app-[A-Za-z0-9]+\.js', ('/app/' + ENTRY).encode(), body)
+        gz = 'gzip' in self.headers.get('Accept-Encoding', '') and re.search(r'text|javascript|json|svg|xml', ct)
+        if gz:
+            body = gzip.compress(body, 6)
+        self.send_response(code)
+        self.send_header('Content-Type', ct)
+        self.send_header('Content-Length', str(len(body)))
+        if gz:
+            self.send_header('Content-Encoding', 'gzip')
+        self.send_header('Cache-Control', 'no-store')
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *a):
+        pass
+
+
+http.server.ThreadingHTTPServer(('127.0.0.1', PORT), H).serve_forever()

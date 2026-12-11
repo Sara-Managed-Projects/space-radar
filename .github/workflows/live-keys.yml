@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [sprint]
+        part: [tree-ab]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -286,6 +286,25 @@ jobs:
             done
             python3 -c "import json;d=json.load(open('out/sprint-$name-1.json'));print('   lcpEl',d['lcpEl'],'heavy',d['heavy'],'long',d['longTasks']);print('   small',d['small']);print('   axe',d['axe'])" 2>&1 | tail -3
           done < tests/probes/live-perf/sprint.txt
+      - name: Tree builder before and after lazy thumbnails (live site through a proxy, only /app/* swapped), a phone, three runs each
+        if: matrix.part == 'tree-ab'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out/shots
+          cat tests/vendor/axe.min.js tests/probes/live-perf/cta.js > /tmp/cta.js
+          f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          port=8741
+          for tag in before after; do
+            python3 tests/probes/live-perf/treeproxy.py tests/probes/live-perf/treeapp/$tag $port & pid=$!; sleep 2
+            curl -s -o /dev/null "http://127.0.0.1:$port/?build=1"
+            for i in 1 2 3; do
+              shot=""; [ $i = 1 ] && shot="--shot=out/shots/tree-$tag.png"
+              timeout 300 node tools/cdp.mjs "http://127.0.0.1:$port/?build=1" /tmp/cta.js $f $shot --bytes=out/tree-$tag-$i.bytes.json </dev/null > out/tree-$tag-$i.json 2>/dev/null
+              echo "$tag $i $(python3 -c "import json;d=json.load(open('out/tree-$tag-$i.json'));print({k:d[k] for k in ('ctaUsable','fcp','lcp','kb','js','longTasks')});print('   heavy',d['heavy'])")"
+            done
+            kill $pid; port=$((port+1))
+          done
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
