@@ -6,7 +6,7 @@
 //           passNumbers(pass), passScore(pass), tonightBest({observer, nowMs, passes, showers, max}),
 //           bestWords(row), passWords(pass), darkWords(best), plainName(record), magText(mag)
 // Pure: no DOM, no clock of its own, no fetch. Astronomy Engine works out the planets, the Moon
-// and the twilight; the passes are sky/passes.js's, handed in; the showers are registry rows.
+// and the twilight (sky/tonightsky.js); the passes are sky/passes.js's, handed in; the showers are registry rows.
 //
 // THE RANKING IS A RULE, NOT A TASTE, and it is this file's to state. A row's score is how easy
 // the thing is to see: how bright (five points a magnitude), how high at its best (up to ten), and
@@ -24,7 +24,6 @@
 //
 // EVERYTHING IS COMPUTED FOR THE PLACE, AND SAYS SO: the list's last line is the honesty line.
 
-import * as Astronomy from '../../vendor/astronomy.js';
 import { COPY, t, fmt, timeText } from '../copy/en.js';
 import '../copy/en.later.js';
 import { SHOWERS } from '../data/showers.js';
