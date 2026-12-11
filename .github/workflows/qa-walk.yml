@@ -1,0 +1,33 @@
+name: qa-walk
+# QA walk of the live sites (11 Dec 2026): a never-merged look/ branch. Pictures and measurements in the artefacts.
+on:
+  push:
+    branches: ["look/qa-walk"]
+permissions:
+  contents: read
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        size: ["1440x900", "390x844"]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Walk
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          W=${{ matrix.size }}; H=${W#*x}; W=${W%x*}
+          MOB=""; [ "$W" -lt 700 ] && MOB="--mobile"
+          tools/qa-walk/run.sh "$W" "$H" ${{ matrix.shard }} 4 $MOB
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-walk-${{ matrix.size }}-${{ matrix.shard }}
+          path: out/
