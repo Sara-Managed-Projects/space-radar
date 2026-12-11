@@ -57,6 +57,14 @@ export function relativeOrbit(orbit, year) {
   const C = aAu * Math.sin(w) * Math.sin(i);
   const H = aAu * Math.cos(w) * Math.sin(i);
   let M = (2 * Math.PI * (year - orbit.periastron_yr)) / orbit.period_yr;
+  // A period that grows (beta Lyrae, by 19 s a year): the cycle count E from T = t0 + p0 E + q E^2, the light curve's own
+  // ephemeris (sky/variables.js phaseAt), so the eclipse drawn is the one the card's curve dips for. Its fraction is the phase.
+  const Q = orbit.quadratic;
+  if (Q && Q.q_d > 0 && Q.p0_d > 0) {
+    const dt = 2451545.0 + (year - 2000) * 365.25 - Q.t0_jd;
+    const E = (2 * dt) / (Q.p0_d + Math.sqrt(Q.p0_d * Q.p0_d + 4 * Q.q_d * dt));
+    M = 2 * Math.PI * (E - Math.floor(E));
+  }
   M = ((M % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
   const E = solveKepler(M, e);
   const X = Math.cos(E) - e;
@@ -78,6 +86,23 @@ export function skyBasis(u) {
   const el = Math.hypot(...east);
   east = east.map((v) => v / el);
   return { north, east, away: [ux, uy, uz] };
+}
+
+/**
+ * The normal of the orbit's plane as a unit vector, sun-inertial, at a host at `hostPosKm`: the cross product of the Thiele-Innes
+ * directions (A, B, C) and (F, G, H) in the sky basis, so the same plane the companion is placed in. A disc in the orbit's plane
+ * (beta Lyrae's) is drawn square to it; its sign does not matter to a disc. Pure.
+ */
+export function orbitNormal(orbit, hostPosKm) {
+  const w = orbit.omega_deg * DEG, W = orbit.node_deg * DEG, i = orbit.i_deg * DEG;
+  const P = [Math.cos(w) * Math.cos(W) - Math.sin(w) * Math.sin(W) * Math.cos(i), Math.cos(w) * Math.sin(W) + Math.sin(w) * Math.cos(W) * Math.cos(i), Math.sin(w) * Math.sin(i)];
+  const Qv = [-Math.sin(w) * Math.cos(W) - Math.cos(w) * Math.sin(W) * Math.cos(i), -Math.sin(w) * Math.sin(W) + Math.cos(w) * Math.cos(W) * Math.cos(i), Math.cos(w) * Math.sin(i)];
+  // (north, east, away) components
+  const n = [P[1] * Qv[2] - P[2] * Qv[1], P[2] * Qv[0] - P[0] * Qv[2], P[0] * Qv[1] - P[1] * Qv[0]];
+  const b = skyBasis(hostPosKm);
+  const v = [0, 1, 2].map((k) => n[0] * b.north[k] + n[1] * b.east[k] + n[2] * b.away[k]);
+  const l = Math.hypot(...v);
+  return { x: v[0] / l, y: v[1] / l, z: v[2] / l };
 }
 
 /** The companion's place in km, sun-inertial, at `tMs`, from its host's place `hostPosKm`. Pure. */
@@ -152,7 +177,9 @@ export function companionRecords(rows, hostById, tMs, words = () => null) {
         starIndex: -1,
         spect: row.spect,
         distLy: Math.round(distLy * 100) / 100,
-        mag: Math.round((absMag + 5 * Math.log10((distLy / 3.26156) / 10)) * 100) / 100,
+        // a star hidden inside its own disc (beta Lyrae's gainer) has no magnitude of its own: what we see is the pair's, on the host's card
+        mag: row.in_disc ? null : Math.round((absMag + 5 * Math.log10((distLy / 3.26156) / 10)) * 100) / 100,
+        noPoint: !!row.in_disc,
         absMag,
         measuredRadiusSuns: row.radius_suns,
         measuredTeffK: row.teff_k,
@@ -177,6 +204,10 @@ export function companionRecords(rows, hostById, tMs, words = () => null) {
         hostPhys: { radiusKm: row.host_radius_suns * SUN_RADIUS_KM, teffK: row.host_teff_k, how: 'measured' },
         compPhys: { radiusKm: row.radius_suns * SUN_RADIUS_KM, teffK: row.teff_k, how: 'measured' },
       };
+      // beta Lyrae: the gainer inside its opaque disc, in the orbit's plane, with the host's temperature as the light's reference
+      if (row.accretion_disc && row.accretion_disc.outer_radius_suns > 0) {
+        pair.compPhys.accretion = { ...row.accretion_disc, normal: orbitNormal(row.orbit, host.pos), refTeffK: row.host_teff_k };
+      }
       CLOSE_PAIRS.set(host.id, pair);
       CLOSE_PAIRS.set(rec.id, pair);
     }

@@ -5620,6 +5620,7 @@ Object.assign(COPY, {
     "procyon-b": "Ein kühler Weißer Zwerg, der Prokyon alle 41 Jahre umkreist: 0,6 Sonnenmassen in einer Kugel etwas größer als die Erde. Seine Tiefe entlang unserer Sichtlinie ist nicht gemessen.",
     "40-eri-b": "Ein Weißer Zwerg und sein Partner, ein Roter Zwerg, die einander alle 230 Jahre umkreisen, 415 AE von 40 Eridani A. Ihre Tiefe entlang unserer Sichtlinie ist nicht gemessen.",
     "algol-b": "Ein kühler Unterriese, der Algol A alle 2,87 Tage in 0,06 AE umkreist: zieht er davor, wird Algol stundenlang eine Größenklasse dunkler. Die Bedeckung ist gezeichnet, wie sie geschieht.",
+    "bet-lyr-gainer": "Ein heißer Stern, verborgen im Gas, das er seinem Partner entreißt: eine undurchsichtige Scheibe, 60 Sonnen breit. Ihre Größe ist gemessen; der Stern darin und das Licht der Scheibe sind modelliert.",
   },
   "beDisc": {
     "row": "Scheibe",

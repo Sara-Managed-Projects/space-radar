@@ -15,12 +15,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _genmirror import Mirror, pick  # noqa: E402
 
-FIELDS = ("id", "name", "host_hip", "spect", "radius_suns", "teff_k", "mass_suns", "host_mass_suns", "partner_mass_suns", "host_radius_suns", "host_teff_k", "pair_disc", "anchor", "orbit", "source")
+FIELDS = ("id", "name", "host_hip", "spect", "radius_suns", "teff_k", "mass_suns", "host_mass_suns", "partner_mass_suns", "host_radius_suns", "host_teff_k", "pair_disc", "in_disc", "accretion_disc", "anchor", "orbit", "source")
 
 
 def render(doc: dict) -> list:
     rows = [pick(r, FIELDS) for r in doc.get("companions") or [] if isinstance(r, dict)]
-    return [("The white dwarfs that circle bright stars: each one's relative visual orbit as its paper gives it.", "STAR_COMPANIONS", rows)]
+    return [("The companions that circle bright stars (white dwarfs, and the close pairs drawn as two discs): each one's relative orbit as its paper gives it.", "STAR_COMPANIONS", rows)]
 
 
 HEADER = """// GENERATED from registry/star-companions.yaml by scripts/gen_star_companions_js.py. Do not edit.

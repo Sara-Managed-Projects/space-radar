@@ -366,7 +366,8 @@ export function createStars3d(scene, opts = {}) {
     const n = compRecords.length;
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-    g.setAttribute('aAbsMag', new THREE.BufferAttribute(new Float32Array(compRecords.map((r) => r.meta.absMag)), 1));
+    // a star hidden inside its own disc (beta Lyrae's gainer) is no light of its own: the pair's light is the catalogue row's
+    g.setAttribute('aAbsMag', new THREE.BufferAttribute(new Float32Array(compRecords.map((r) => (r.meta.noPoint ? 99 : r.meta.absMag))), 1));
     g.setAttribute('aAppMag', new THREE.BufferAttribute(new Float32Array(n).fill(99), 1)); // never on the shell: a companion is a place
     const col = new Float32Array(n * 3);
     const c = new THREE.Color();
@@ -398,6 +399,7 @@ export function createStars3d(scene, opts = {}) {
       if (r.meta.placeAt) r.pos = r.meta.placeAt(stage.tMs); // the orbit moves it: its place at the stage's instant
       // HYG HAS SOME OF THEM ALREADY, unnamed and at the catalogue's old place (Sirius B is its row 108 218, M 11.33): that row is
       // the companion, so it is moved onto the orbit and the companion's own point is not drawn (two Sirius Bs were two lights).
+      if (r.meta.noPoint && r.meta.hygIndex === undefined) r.meta.hygIndex = -1; // no row of its own to find
       if (data && r.meta.hygIndex === undefined) {
         r.meta.hygIndex = -1;
         const hk = host && host.meta ? host.meta.starIndex : -1;
