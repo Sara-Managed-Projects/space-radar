@@ -196,6 +196,7 @@ uniform float uRadPx;   // the disc's radius on the screen, device pixels
 uniform float uBe;      // 1: a Be star's disc is drawn (registry/be-discs.yaml)
 uniform float uBeR;     // its half width at half maximum, stellar radii
 uniform vec3 uBeN;      // its normal (the spin axis), view space
+uniform float uVar;     // a variable star's light now over its light at maximum, compressed (sky/variables.js magAt)
 uniform float uHaloK;   // the mid halo's own opacity: from a third of a pixel of radius, ahead of the disc's
 uniform float uMid;     // 1 while the disc is a few pixels (the mid tier: a soft disc in a halo), 0 once it is large
 // A rotator (internal #276): 1.0 for a flattened star. k = polar over equatorial radius, c = the Roche constant, beta = the darkening
@@ -308,6 +309,9 @@ void main() {
   }
   if (cover <= 0.002 && beA <= 0.002 && max(outer.r, max(outer.g, outer.b)) * uOpacity + max(midLight.r, max(midLight.g, midLight.b)) <= 0.002) discard;
   // Premultiplied: the disc hides the stars behind it, the glow is added to them.
+  // A VARIABLE STAR (the stars-next package): its light follows the card's light curve on the map's clock (sky/variables.js:
+  // Betelgeuse's Great Dimming from measurements, Mira and the eclipsing stars from the GCVS's elements). Its covering is not.
+  col *= uVar; midLight *= uVar;
   gl_FragColor = vec4(col * uOpacity + midLight * (1.0 - cover * uOpacity), a * uOpacity);
   #include <colorspace_fragment>
 }
@@ -317,7 +321,7 @@ export function createStarDisc(scene, opts = {}) {
   const material = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG,
     uniforms: {
-      uSize: { value: 0 }, uExtent: { value: EXTENT }, uRadPx: { value: 0 }, uMid: { value: 0 }, uHaloK: { value: 0 }, uBe: { value: 0 }, uBeR: { value: 3 }, uBeN: { value: new THREE.Vector3(0, 0, 1) }, uColour: { value: new THREE.Color(1, 1, 1) }, uOpacity: { value: 0 }, uTeff: { value: SUN_TEFF_K },
+      uSize: { value: 0 }, uExtent: { value: EXTENT }, uRadPx: { value: 0 }, uMid: { value: 0 }, uVar: { value: 1 }, uHaloK: { value: 0 }, uBe: { value: 0 }, uBeR: { value: 3 }, uBeN: { value: new THREE.Vector3(0, 0, 1) }, uColour: { value: new THREE.Color(1, 1, 1) }, uOpacity: { value: 0 }, uTeff: { value: SUN_TEFF_K },
       uRot: { value: 0 }, uK: { value: 1 }, uC: { value: 0 }, uBeta: { value: 0 }, uPole: { value: new THREE.Vector3(0, 0, 1) },
       // the surface (scene/starsurface.js)
       uTime: { value: 0 }, uDetail: { value: 1 }, uCells: { value: 40 }, uCellsK: { value: 0 }, uGiant: { value: 0 }, uSoft: { value: 0 }, uConv: { value: 0 },
@@ -349,6 +353,11 @@ export function createStarDisc(scene, opts = {}) {
   let closePairs = null;
   let pairsAsked = null;
   let pairDisc = null; // the partner of a close pair (Algol B to Algol A, or A to B), a second disc of this kind
+  let varAsked = null;
+  let varRows = null;
+  let varModel = null;
+  let varRow = null;
+  const clockNow = () => { try { const t = opts.clock ? opts.clock() : Date.now(); return Number.isFinite(t) ? t : Date.now(); } catch { return Date.now(); } };
   let look = null; // scene/starsurface.js starLook(): which features this star's surface and outer light have
   const bodyPole = new THREE.Vector3(0, 1, 0); // the axis the drawn surface turns about, scene axes (the rotator's own when it has one)
   const _e1 = new THREE.Vector3();
@@ -392,6 +401,13 @@ export function createStarDisc(scene, opts = {}) {
         material.uniforms.uBe.value = 1;
         material.uniforms.uBeR.value = be.disc_hwhm_stars;
       }
+    }
+    // A variable star (data/variables.json), by its Hipparcos number or its name, as the card finds it (ui/varcurve.js variableFor).
+    varRow = null;
+    if (varRows && record) {
+      const md = record.meta || {};
+      const hip = Number(md.hip || (/^hip-(\d+)$/.exec(String(record.id || '')) || [])[1]);
+      varRow = (hip > 0 && varRows.find((x) => x.hip === hip)) || varRows.find((x) => x.name && x.name.toLowerCase() === String(record.name || '').trim().toLowerCase()) || null;
     }
     // A flattened star: the shape, the darkening law and the axis, as the paper has them. A frame other than the Sun's is not drawn flat.
     poleScene = null;
@@ -455,6 +471,12 @@ export function createStarDisc(scene, opts = {}) {
           if (opts.changed) opts.changed();
         }).catch(() => {});
       }
+      // A variable star's row (data/variables.json) and the light-curve model, fetched the first time a star is chosen.
+      if (record && !varAsked) {
+        varAsked = Promise.all([import('../data/variablerows.js').then((m) => m.variableRows()), import('../sky/variables.js')])
+          .then(([rows, model]) => { varRows = rows; varModel = model; placedFor = ''; })
+          .catch(() => { varAsked = null; });
+      }
       if (record && !wordsAsked) { wordsAsked = true; import('../copy/en.stars.js').then(() => { if (opts.changed) opts.changed(); }).catch(() => {}); }
       if (record && record.meta && record.meta.measuredRadiusSuns > 0 && record.meta.rotator === undefined) {
         const rec = record;
@@ -505,6 +527,15 @@ export function createStarDisc(scene, opts = {}) {
       material.uniforms.uDetail.value = tier <= 0 ? 0 : tier >= 2 ? 2 : 1;
       if (look) { const c = cellsDrawn(look.cellsPhys, radiusPx * Math.max(1, (renderer && renderer.getPixelRatio ? renderer.getPixelRatio() : 1))); material.uniforms.uCells.value = c.cells; material.uniforms.uCellsK.value = c.k; material.uniforms.uCellsFade.value = c.fade; }
       material.uniforms.uOpacity.value = k;
+      // the light now over the light at maximum, from the card's model; compressed (a third power of the flux ratio) so a Mira near
+      // minimum, eight magnitudes down, is a dim red ember and not a black disc; within VAR_YEARS of today, else the maximum
+      let vk = 1;
+      if (varRow && varModel) {
+        const t = clockNow();
+        const m = Math.abs(t - Date.now()) < varModel.VAR_YEARS * 365.25 * 86400e3 ? varModel.magAt(varRow, t) : null;
+        if (Number.isFinite(m) && Number.isFinite(varRow.max)) vk = Math.min(1, Math.pow(10, -0.4 * (m - varRow.max) / 3));
+      }
+      material.uniforms.uVar.value = vk;
       // The mid tier: under MID_TO_PX of radius the quad reaches MID_HALO_PX beyond the edge, and the halo fades out as the disc grows.
       const dpr = renderer && renderer.getPixelRatio ? renderer.getPixelRatio() : 1;
       const mid = 1 - Math.min(1, Math.max(0, (radiusPx - MID_FROM_PX) / (MID_TO_PX - MID_FROM_PX)));
@@ -533,7 +564,7 @@ export function createStarDisc(scene, opts = {}) {
     sphere: () => (mesh.visible && radiusUnits > 0 && record ? { id: record.id, x: mesh.position.x, y: mesh.position.y, z: mesh.position.z, r: radiusUnits } : null),
     /** Radius on screen in pixels: main.js switches the catalogue's point off past HIDE_POINT_PX. */
     radiusPx: () => radiusPx,
-    state: () => ({ pair: pairDisc ? pairDisc.state() : null, id: record ? record.id : null, flattened: material.uniforms.uRot.value > 0.5, radiusKm: physical ? physical.radiusKm : null, teffK: physical ? physical.teffK : null, how: physical ? physical.how : null, radiusPx, drawn: mesh.visible, opacity: material.uniforms.uOpacity.value, look: look ? look.kind : null, cells: material.uniforms.uCells.value, pole: poleScene ? [poleScene.x, poleScene.y, poleScene.z] : null }),
+    state: () => ({ pair: pairDisc ? pairDisc.state() : null, id: record ? record.id : null, flattened: material.uniforms.uRot.value > 0.5, radiusKm: physical ? physical.radiusKm : null, teffK: physical ? physical.teffK : null, how: physical ? physical.how : null, radiusPx, drawn: mesh.visible, opacity: material.uniforms.uOpacity.value, variable: varRow ? { id: varRow.id, light: material.uniforms.uVar.value } : null, look: look ? look.kind : null, cells: material.uniforms.uCells.value, pole: poleScene ? [poleScene.x, poleScene.y, poleScene.z] : null }),
     dispose() {
       if (pairDisc) pairDisc.dispose();
       if (scene) scene.remove(mesh);

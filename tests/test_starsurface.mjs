@@ -104,5 +104,16 @@ check(S.seedOf('hip-27989') !== S.seedOf('hip-24436') && S.seedOf('a') === S.see
   disc.dispose();
 }
 
+// a variable star's close-up follows the card's light curve (sky/variables.js), compressed so a Mira at minimum is dim, not black
+{
+  const disc = readFileSync(join(ROOT, 'site/js/scene/stardisc.js'), 'utf8');
+  check(/import\('\.\.\/sky\/variables\.js'\)/.test(disc) && /varModel\.magAt\(varRow, t\)/.test(disc) && /col \*= uVar; midLight \*= uVar;/.test(disc), 'the disc reads the light curve on the clock and scales its light');
+  check(/Math\.pow\(10, -0\.4 \* \(m - varRow\.max\) \/ 3\)/.test(disc), 'the flux ratio to a third power');
+  const k = Math.pow(10, -0.4 * (10.1 - 2.0) / 3);
+  check(k > 0.05 && k < 0.12, `Mira at minimum (10.1 against 2.0 at maximum) keeps ${(k * 100).toFixed(0)} % of its light on screen, not 0.06 %`);
+  const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
+  check(/createStarDisc\(scene, \{[^}]*clock: \(\) =>/.test(main), 'main.js gives the disc the map\'s clock');
+}
+
 if (problems.length) { console.error('star surface FAILED:\n  - ' + problems.join('\n  - ')); process.exit(1); }
 console.log(`star surface ok: ${sun.cellsPhys.toFixed(0)} granules across the Sun's radius, ${proxima.cellsPhys.toFixed(0)} across Proxima's, ${betel.giantCells} giant cells across Betelgeuse's; cells only under 7 000 K, spots and an outer atmosphere on cool dwarfs, an envelope on red supergiants, light only on hot stars and white dwarfs`);
