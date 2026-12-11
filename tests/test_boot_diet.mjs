@@ -351,8 +351,11 @@ const DEFERRED = {
   }
   check(!/^import[^;]*'\.\/sample\.js'/m.test(layersSrc) && /import\('\.\/sample\.js'\)/.test(layersSrc), 'data/layers.js asks for data/sample.js with import() only');
   check(!/sample\.js/.test(readFileSync(join(JS, 'embedlite.js'), 'utf8')), 'js/embedlite.js never asks for data/sample.js');
-  // The full map keeps them in its boot graph and its preloads (main.js imports data/sample.js), so it is unchanged.
-  check(boot.has('js/data/sample.js'), 'js/data/sample.js is not in the boot graph: main.js imports it so the map preloads it as before');
+  // Nor does the full map's boot (perf review, 11 Dec 2026): 26 KB on the wire that held the boot screen on a slow phone, for
+  // rows no frame draws before the layers load, which is after the screen lifts. Every row loads them in prepare() (below).
+  for (const path of ['js/data/sample.js', 'js/data/sites.js', 'js/data/oddities.js', 'js/data/attached.js']) {
+    check(!boot.has(path), `${path} is in the map's boot graph again: the hand-kept rows load with their layers, after the boot screen lifts`);
+  }
   // Every row that reads data/sample.js loads it first.
   const rowsReading = [...layersSrc.matchAll(/\n  \{\n([\s\S]*?)\n  \},/g)].map((m) => m[1]).filter((row) => /\b(?:sample|always):\s*(?:handKeptSites|sampleOddities|sampleAsteroids|namedAsteroids|namedComets|sampleDeepSpace|sampleReentries|\(\)\s*=>\s*farBodies)\b/.test(row));
   check(rowsReading.length === 7, `seven layer rows read data/sample.js (found ${rowsReading.length})`);
