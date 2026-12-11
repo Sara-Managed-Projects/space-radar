@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [hz-ab-desktop, hz-ab-phone]
+        part: [swr-ab]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -170,6 +170,29 @@ jobs:
           PY
         env:
           PART: ${{ matrix.part }}
+      - name: Repeat view of /about/ with the CSS revalidated (today) or stale-while-revalidate
+        if: matrix.part == 'swr-ab'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          d=/tmp/m; rm -rf $d; mkdir -p $d/about
+          curl -s https://www.spaceradar.ai/about/index.html -o $d/about/index.html
+          for a in $(grep -o 'href="\.\./[^"]*\.\(css\|woff2\)"\|src="\.\./[^"]*\.js"' $d/about/index.html | sed 's/^[a-z]*="\.\.//;s/"$//' | sort -u); do mkdir -p "$d$(dirname $a)"; curl -s "https://www.spaceradar.ai$a" -o "$d$a"; done
+          for js in $(find $d/js -name '*.js'); do for imp in $(grep -o "from '[^']*'" $js | sed "s/from '//;s/'$//"); do t=$(python3 -c "import os,sys;print(os.path.normpath(os.path.join(os.path.dirname(sys.argv[1]),sys.argv[2])))" $js $imp); [ -f $t ] || { mkdir -p $(dirname $t); curl -s "https://www.spaceradar.ai${t#$d}" -o $t; }; done; done
+          ls -R $d | head -30
+          REV="public, max-age=0, must-revalidate"; SWR="public, max-age=0, stale-while-revalidate=86400"
+          port=8691
+          for mode in revalidate swr; do
+            cc="$REV"; [ $mode = swr ] && cc="$SWR"
+            python3 tests/probes/live-perf/ccserve.py $d $port "$cc" "$REV" & pid=$!; sleep 1.5
+            prof=$(mktemp -d)
+            for visit in first second third; do
+              timeout 200 node tools/cdp.mjs "http://127.0.0.1:$port/about/index.html" tests/probes/live-perf/repeat.js --mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4 --profile=$prof --block=account.spaceradar.ai,blog.spaceradar.ai </dev/null > out/swr-$mode-$visit.json 2>/dev/null
+              echo "$mode $visit $(cat out/swr-$mode-$visit.json | tr -d '\n ')"
+            done
+            kill $pid; port=$((port+1))
+          done
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
