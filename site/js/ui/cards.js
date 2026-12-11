@@ -241,6 +241,13 @@ function buildSentence(lead, clauses) {
   return out + COPY.punctuation.dot;
 }
 
+/** The first sentence of a craft whose mission is over (cardfacts.js endedLead): the row's own words, else its launch year, else the day alone. */
+function pastLead(T, record, over) {
+  const name = displayName(record);
+  if (over.was) return t(T.leadPastWas, { name, was: over.was });
+  return over.year ? t(T.leadPast, { name, year: over.year, date: over.date }) : t(T.leadPastNoYear, { name, date: over.date });
+}
+
 function passTimeClause(passInfo) {
   if (!passInfo || passInfo.state !== PASS_OK) return null;
   return timeText.hhmm(passInfo.pass.startMs);
@@ -481,7 +488,7 @@ const TEMPLATES = {
     const orbits = worldName(pick(md, 'orbits'));
     // A craft whose mission is over says what it WAS, with the day, and nothing of where it is or how far a radio message goes.
     const over = endedLead(record, m);
-    if (over) return buildSentence(over.was ? t(T.leadPastWas, { name: displayName(record), was: over.was }) : over.year ? t(T.leadPast, { name: displayName(record), year: over.year, date: over.date }) : t(T.leadPastNoYear, { name: displayName(record), date: over.date }), []);
+    if (over) return buildSentence(pastLead(T, record, over), []);
     return buildSentence(orbits ? t(T.leadOrbits, { name: displayName(record), world: orbits }) : t(T.lead, { name: displayName(record) }), [
       destination ? t(T.destination, { destination: String(destination) }) : null,
       m.lightMinutes !== null && m.lightMinutes >= 120
@@ -502,7 +509,7 @@ const TEMPLATES = {
     const station = pick(md, 'station', 'parkedAt', 'lagrange');
     const band = pick(md, 'band', 'wavelength');
     const over = endedLead(record, m);
-    if (over) return buildSentence(over.was ? t(T.leadPastWas, { name: displayName(record), was: over.was }) : over.year ? t(T.leadPast, { name: displayName(record), year: over.year, date: over.date }) : t(T.leadPastNoYear, { name: displayName(record), date: over.date }), []);
+    if (over) return buildSentence(pastLead(T, record, over), []);
     return buildSentence(t(T.lead, { name: displayName(record) }), [
       target ? t(T.observing, { target: String(target) }) : null,
       station ? t(T.station, { station: String(station) }) : null,

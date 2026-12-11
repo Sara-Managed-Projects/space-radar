@@ -681,10 +681,11 @@ check(compare('magnitude', 2.0) === 'as bright as an ordinary star' && compare('
   };
   const dec = Date.UTC(2026, 11, 11);
   const want = {
-    'deep-maven': 'MAVEN was a spacecraft that circled Mars from September 2014 until NASA ended the mission on 3 June 2026.',
+    'deep-maven': 'MAVEN was a spacecraft that circled Mars from September 2014 until contact was lost on 6 December 2025; NASA ended the mission on 3 June 2026.',
     'deep-cassini': 'Cassini was a spacecraft that went round Saturn from 2004 until 15 September 2017.',
     'deep-galileo': 'Galileo was a spacecraft that went round Jupiter from 1995 until 21 September 2003.',
     'deep-messenger': 'MESSENGER was a spacecraft that went round Mercury from March 2011 until 30 April 2015.',
+    'deep-clementine': 'Clementine was a spacecraft that orbited the Moon from 19 February 1994 until it left lunar orbit on 3 May 1994.',
     'deep-kepler': 'Kepler was a space telescope that found more than 2 600 planets round other stars until its fuel ran out on 30 October 2018.',
   };
   for (const [id, text] of Object.entries(want)) check(say(id, dec) === text, `${id} after its end: "${say(id, dec)}"`);

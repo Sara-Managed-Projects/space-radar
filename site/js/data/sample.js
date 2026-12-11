@@ -1495,7 +1495,7 @@ const LOST_ORBITERS = [
     // The day NASA declared the mission over (release 26-047, cited below): the card and its page say what MAVEN WAS from then
     // on. `endedWas` is the row's own words for it, the day filled in by ui/cardfacts.js endedLead.
     ended: '2026-06-03',
-    endedWas: 'circled Mars from September 2014 until NASA ended the mission on {date}',
+    endedWas: 'circled Mars from September 2014 until contact was lost on 6 December 2025; NASA ended the mission on {date}',
     aliases: ['Mars Atmosphere and Volatile EvolutioN'],
     // NASA release 26-047, 3 June 2026, "NASA Says Farewell to MAVEN, Declares End of Mission": last heard on
     // 6 December 2025 (https://www.nasa.gov/news-release/nasa-says-farewell-to-maven-mars-mission-hosts-media-call-today/
@@ -1709,6 +1709,7 @@ const PAST_CRAFT = [
     klass: 'probe',
     horizonsId: -40,
     note: 'It went into orbit round the Moon on 19 February 1994 and left it on 3 May, bound for the asteroid Geographos.',
+    endedWas: 'orbited the Moon from 19 February 1994 until it left lunar orbit on {date}',
     end: 'It left lunar orbit on 3 May 1994 for an asteroid it never reached; NASA ended the mission on 8 August 1994',
   },
   // Two more ended missions with their own paths (release 1.7.2). Mariner 2: NASA NSSDCA 1962-041A
