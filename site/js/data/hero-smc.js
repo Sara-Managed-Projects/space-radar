@@ -120,7 +120,7 @@ export const HERO = {
         1.0
       ],
       "source": "Westmeier, T. 2018, MNRAS 474, 289 (arXiv:1712.00909): the all-sky map of high-velocity H I from HI4PI (HI4PI Collaboration 2016, A&A 594, A116), served by NASA's LAMBDA (https://lambda.gsfc.nasa.gov/product/foreground/fg_hi4pi_hvhi_info.html), read 2026-10-20; Nidever, D. L., Majewski, S. R. & Butler Burton, W. 2008, ApJ 679, 432 (the Magellanic coordinates); Fox, A. J. et al. 2019, Astro2020 science white paper (arXiv:1903.04831: the distance)",
-      "licence": "The map is a NASA LAMBDA product with no licence of its own stated; HI4PI's data are distributed by CDS under VizieR's terms (free in a scientific context, the authors and publication cited). Cited as both ask; Space Radar is free and non-commercial"
+      "licence": "The map is a NASA LAMBDA product with no licence of its own stated; HI4PI's data are distributed by CDS under VizieR's terms (free in a scientific context, the authors and publication cited). Cited as both ask; the map is free, and the project's optional paid plans put this use under review (licence review, 11 December 2026)"
     }
   ],
   "colours": {

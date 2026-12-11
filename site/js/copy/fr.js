@@ -1665,7 +1665,7 @@ export const COPY = {
     "attributionIntro": "Les données de cette carte sont le travail d’autres personnes.",
     "footCreditsIntro": "Images et textures :",
     "footCreditsTextures": "Solar System Scope",
-    "footCreditsTexturesTitle": "Textures de planètes et d’étoiles, sous licence CC BY 4.0",
+    "footCreditsTexturesTitle": "Textures de planètes, sous licence CC BY 4.0",
     "footCreditsTexturesHref": "https://www.solarsystemscope.com/textures/",
     "footCreditsNasa": "NASA",
     "footCreditsNasaTitle": "Images de nuages, de la face nuit et de la surface, et modèles 3D",

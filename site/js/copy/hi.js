@@ -1569,7 +1569,7 @@ export const COPY = {
     "attributionIntro": "इस नक्शे का डेटा दूसरे लोगों की मेहनत है।",
     "footCreditsIntro": "तस्वीरें और टेक्सचर:",
     "footCreditsTextures": "Solar System Scope",
-    "footCreditsTexturesTitle": "ग्रहों और तारों के टेक्सचर, CC BY 4.0 लाइसेंस के साथ",
+    "footCreditsTexturesTitle": "ग्रहों के टेक्सचर, CC BY 4.0 लाइसेंस के साथ",
     "footCreditsTexturesHref": "https://www.solarsystemscope.com/textures/",
     "footCreditsNasa": "NASA",
     "footCreditsNasaTitle": "बादल, रात वाले हिस्से और सतह की तस्वीरें, और 3D मॉडल",

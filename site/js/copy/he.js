@@ -1575,7 +1575,7 @@ export const COPY = {
     "attributionIntro": "הנתונים במפה הזאת הם עבודה של אנשים אחרים.",
     "footCreditsIntro": "תמונות ומרקמים:",
     "footCreditsTextures": "Solar System Scope",
-    "footCreditsTexturesTitle": "מרקמים של כוכבי לכת וכוכבים, ברישיון CC BY 4.0",
+    "footCreditsTexturesTitle": "מרקמים של כוכבי לכת, ברישיון CC BY 4.0",
     "footCreditsTexturesHref": "https://www.solarsystemscope.com/textures/",
     "footCreditsNasa": "NASA",
     "footCreditsNasaTitle": "תמונות עננים, צד הלילה ופני השטח, והמודלים התלת-ממדיים",

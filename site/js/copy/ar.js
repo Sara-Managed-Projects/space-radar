@@ -1568,7 +1568,7 @@ export const COPY = {
     "attributionIntro": "البيانات على هذه الخريطة عمل غيرنا.",
     "footCreditsIntro": "الصور والخامات:",
     "footCreditsTextures": "Solar System Scope",
-    "footCreditsTexturesTitle": "خامات الكواكب والنجوم، برخصة CC BY 4.0",
+    "footCreditsTexturesTitle": "خامات الكواكب، برخصة CC BY 4.0",
     "footCreditsTexturesHref": "https://www.solarsystemscope.com/textures/",
     "footCreditsNasa": "NASA",
     "footCreditsNasaTitle": "صور السحب والجانب الليلي والسطح، والنماذج ثلاثية الأبعاد",
