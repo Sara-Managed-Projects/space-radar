@@ -403,12 +403,30 @@ export function createStars3d(scene, opts = {}) {
         const hk = host && host.meta ? host.meta.starIndex : -1;
         if (Number.isInteger(hk) && hk >= 0) {
           const hx = data.drawLy[hk * 3], hy = data.drawLy[hk * 3 + 1], hz = data.drawLy[hk * 3 + 2];
+          // the same direction within 3 arcminutes and the same distance within 5 % (HYG puts 40 Eri B and C 0.19 ly behind A, from
+          // an older parallax): the companion by its brightness, and a wide pair's partner as the other row there
+          const hd = Math.hypot(hx, hy, hz);
+          const near = [];
           for (let j = 0; j < data.count; j += 1) {
-            if (j === hk || Math.abs(data.absMag[j] - r.meta.absMag) > 1) continue;
-            if (Math.hypot(data.drawLy[j * 3] - hx, data.drawLy[j * 3 + 1] - hy, data.drawLy[j * 3 + 2] - hz) < 0.01) { r.meta.hygIndex = j; break; }
+            if (j === hk) continue;
+            const jx = data.drawLy[j * 3], jy = data.drawLy[j * 3 + 1], jz = data.drawLy[j * 3 + 2];
+            const jd = Math.hypot(jx, jy, jz);
+            if (!(Math.abs(jd - hd) < 0.05 * hd)) continue;
+            const cos = (jx * hx + jy * hy + jz * hz) / (jd * hd);
+            if (cos > Math.cos(0.000873)) near.push(j);
           }
+          const own = near.filter((j) => Math.abs(data.absMag[j] - r.meta.absMag) <= 1).sort((p, q) => Math.abs(data.absMag[p] - r.meta.absMag) - Math.abs(data.absMag[q] - r.meta.absMag));
+          if (own.length) r.meta.hygIndex = own[0];
+          if (r.meta.partnerAt) { const other = near.filter((j) => j !== r.meta.hygIndex); r.meta.hygPartner = other.length ? other[0] : -1; }
         }
         if (r.meta.hygIndex >= 0) compPoints.geometry.getAttribute('aAbsMag').array[i] = 99, compPoints.geometry.getAttribute('aAbsMag').needsUpdate = true;
+      }
+      // a wide pair's partner (40 Eri C) moved onto its orbit round the white dwarf too
+      if (geometry && mode === 'true' && r.meta.partnerAt && r.meta.hygPartner >= 0 && stage.toSceneInto(r.meta.partnerAt(stage.tMs), r.frame || SUN_INERTIAL, _v, stage.tMs)) {
+        const hp = geometry.getAttribute('position');
+        const j = r.meta.hygPartner;
+        hp.array[j * 3] = _v.x; hp.array[j * 3 + 1] = _v.y; hp.array[j * 3 + 2] = _v.z;
+        hp.needsUpdate = true;
       }
       if (geometry && mode === 'true' && r.meta.hygIndex >= 0 && stage.toSceneInto(r.pos, r.frame || SUN_INERTIAL, _v, stage.tMs)) {
         const hp = geometry.getAttribute('position');

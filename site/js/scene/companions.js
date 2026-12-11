@@ -103,6 +103,15 @@ export function placeKm(row, hostPosKm, tMs) {
   return { x: hostPosKm.x + k(0), y: hostPosKm.y + k(1), z: hostPosKm.z + k(2) };
 }
 
+/** A wide pair's partner (40 Eridani C) in km, sun-inertial: the white dwarf's place plus the orbit of the partner round it. Pure. */
+export function partnerKm(row, hostPosKm, tMs) {
+  const p = placeKm(row, hostPosKm, tMs);
+  const b = skyBasis(hostPosKm);
+  const rel = relativeOrbit(row.orbit, yearOf(tMs));
+  const k = (i) => (rel.north * b.north[i] + rel.east * b.east[i] + rel.depth * b.away[i]) * AU_KM;
+  return { x: p.x + k(0), y: p.y + k(1), z: p.z + k(2) };
+}
+
 /** Absolute visual magnitude from radius and temperature: L = R^2 (T / 5 772)^4, M_bol = 4.74 - 2.5 log L, minus the BC. Pure. */
 export function absMagOf(radiusSuns, teffK) {
   const L = radiusSuns * radiusSuns * Math.pow(teffK / 5772, 4);
@@ -148,6 +157,7 @@ export function companionRecords(rows, hostById, tMs, words = () => null) {
         cite: row.source,
         // The place again at another instant (scene/stars3d.js rebuild, on a stage change): the orbit moves it.
         placeAt: (t) => placeKm(row, host.pos, t),
+        partnerAt: row.anchor ? (t) => partnerKm(row, host.pos, t) : null,
         orbit: row.orbit,
         radiusKm: row.radius_suns * SUN_RADIUS_KM,
       },
