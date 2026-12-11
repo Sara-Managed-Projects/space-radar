@@ -18,8 +18,8 @@ for (const [w, h] of [[360, 780], [390, 844]]) {
   const R = () => page.evaluate(() => { const box = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }; const c = document.querySelector('.sr-helio-chip'); const t = document.querySelector('.sr-toast:not([hidden])'); let hit = null; if (c) { const r = c.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.bottom - 2); hit = e ? (e === c || c.contains(e) ? 'the chip' : e.className || e.tagName) : null; } const k = document.querySelector('.sr-keyhint:not([hidden])'); return { card: box(k), chip: box(c), chipVisible: !!c && getComputedStyle(c).visibility === 'visible', chipInert: !!c && c.inert, toast: box(t), toastText: t ? t.textContent : null, atChipFoot: hit }; });
   const before = await R();
   await page.screenshot({ path: `out/${tag}-${w}-chip.png` });
-  await page.evaluate(() => { const t = document.querySelector('.sr-toast'); if (t) t.hidden = true; });
-  await page.waitForTimeout(1500);
+  await page.evaluate(() => { const t = document.querySelector('.sr-toast'); if (t) t.hidden = true; if (window.spaceRadar.keyhint) window.spaceRadar.keyhint.show(); });
+  await page.waitForTimeout(2500);
   const up = await R();
   await page.screenshot({ path: `out/${tag}-${w}-card.png` });
   await page.evaluate(() => window.spaceRadar.keyhint && window.spaceRadar.keyhint.hide());
