@@ -152,7 +152,7 @@ const TYPES = {
 };
 
 export const COPY = {
-  "layerSentence": { "pha": "Die 2552 Asteroiden, deren Bahn der Erdbahn auf weniger als 0,05 AE nahekommt und die größer als etwa 140 Meter sind, jeder dort, wo er heute auf der Bahn von JPL steht. Ein Name für Größe und Bahn, keine Vorhersage." },
+  "layerSentence": { "pha": "Die 2557 Asteroiden, deren Bahn der Erdbahn auf weniger als 0,05 AE nahekommt und die größer als etwa 140 Meter sind, jeder dort, wo er heute steht, gerechnet aus der Bahn von JPL vom 9. Juni 2026. Ein Name für Größe und Bahn, keine Vorhersage." },
   "app": {
     "name": "Space Radar",
     "bootSky": "Der Himmel wird aufgebaut…",

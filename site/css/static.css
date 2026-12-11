@@ -197,6 +197,13 @@ ol.steps li{margin:0 0 .8rem}
 .sitelinks ul{list-style:none;margin:0;padding:0;display:grid}
 .foot .sitelinks a{display:inline-flex;align-items:center;min-height:36px;padding:.2rem 0}
 @media(pointer:coarse){.foot .sitelinks a{min-height:44px}}
+/* The page's languages (the internal pages/scripts/seo_i18n.py writes the row where a page is in more than one): under the
+   columns, each language by its own name; the one in use is the selected blue, like the map's language menu. */
+.foot .foot-langs{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1rem}
+.foot-langs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.foot .foot-langs a{display:inline-flex;align-items:center;min-height:36px;padding:.2rem 0}
+@media(pointer:coarse){.foot .foot-langs a,.foot .brand--f{min-height:44px}.foot .brand--f{display:inline-flex;align-items:center}}
+.foot .foot-langs a[aria-current]{color:var(--atm)}
 /* The pages in other languages (scripts/seo_i18n.py): the one line that says the page was machine-translated, first in <main>,
    and the sides a right-to-left page (he, ar: <html dir="rtl">) turns round. Numbers, code and addresses stay left to right. */
 .i18n-note{margin:0;padding:.55rem 1rem;font-size:.86rem;line-height:1.45;color:var(--dim);text-align:center;border-bottom:1px solid var(--line)}
@@ -211,3 +218,6 @@ ol.steps li{margin:0 0 .8rem}
 [dir=rtl] code,[dir=rtl] kbd,[dir=rtl] .num{direction:ltr;unicode-bidi:isolate}
 /* Print (forge internal #550, the Lab's printable sheet): a page on paper is its content alone, dark on white. */
 @media print{:root{color-scheme:light}.skip,.top,.foot{display:none!important}html,body{background:none!important;color:CanvasText}a{color:CanvasText}}
+/* On a touch screen no words are under 14 px (the owner's rule, QA of 11 Dec 2026; measured at 360, 430 and sideways:
+   eyebrows 12.5, the sites row 12.8, the form's labels and table heads 11.8). The type keeps its face and caps. */
+@media(pointer:coarse){.badge,.filters__k,.orbits small,.sub__l legend,.sub__lb,th,.eyebrow,.sec,.foot__h,.facts-line,.meta,.orbits :is(a,button):not(.ui-orbit),.xnav a,.btn--map,.btn--sub,.sub__p,.foot__n,.doc dt,.i18n-note,caption,figcaption{font-size:.875rem}}

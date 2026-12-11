@@ -84,7 +84,7 @@ const SIM={
  honest:'Masses, chirp and strain are GW150914\'s. Motion slowed 60 times, holes and orbit drawn to one scale; merger and ringdown are sketched.',
  param:{label:'distance (megaparsecs)',min:200,max:2000,step:10,value:410},
  line(d,t){const s=before(t),f=fOf(Math.max(s,T1)),h=peak(d),dl=h*4000;
-  return`GW150914, 2015: black holes of 36 and 29 Suns ${t<TM?`are ${Math.round(sep(f))} km apart and the wave is at ${Math.round(f)} Hz`:'have merged into one of 62 Suns'}. In the last 0.17 s the wave rose from 35 to 150 Hz in about 9 cycles. From ${Math.round(d)} Mpc the peak strain is ${sci(h)}: LIGO's 4 km arms change by ${sci(dl)} m, ${Math.round(1.68e-15/dl)} times less than a proton is wide.`},
+  return`GW150914, 2015: black holes of 36 and 29 Suns ${t<TM?`are ${Math.round(sep(f))} km apart and the wave is at ${Math.round(f)} Hz`:'have merged into one of 62 Suns'}. In the last 0.17 s the wave rose from 35 to 150 Hz in about 8 cycles. From ${Math.round(d)} Mpc the peak strain is ${sci(h)}: LIGO's 4 km arms change by ${sci(dl)} m, ${Math.round(1.68e-15/dl)} times less than a proton is wide.`},
  draw(c,t,d){
   stars(c,50);const s=before(t),merged=t>=TM,f=fOf(Math.max(s,T1)),amp=peak(d)/1e-21*68;
   if(!merged){const a=sep(f)*KM,o=phase(s)/2,r1=a*M2/(M1+M2),r2=a*M1/(M1+M2);

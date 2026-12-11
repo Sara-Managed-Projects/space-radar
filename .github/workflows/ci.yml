@@ -857,6 +857,8 @@ jobs:
         run: node tests/test_today.mjs
       - name: Debris as a problem, from the whole catalogue (public #449)
         run: node tests/test_debris.mjs
+      - name: A minor moon is never drawn as a satellite (3D audit)
+        run: node tests/test_moon_hero_gate.mjs
       # Round three, package 5 (2026-10-07): the passport and the home's first line.
       - name: The passport, kept in this browser only (spec 0041, public #240)
         run: node tests/test_passport.mjs

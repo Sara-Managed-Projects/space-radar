@@ -187,6 +187,8 @@
   --sans: var(--sr-font);
   --cap: var(--sr-font-hud);
 }
+/* On a touch screen no words are under 14 px (the owner's rule, QA of 11 Dec 2026: read at arm's length, in daylight). */
+@media (pointer: coarse) { :root { --sr-fs-sm: 14px; --sr-fs-unit: 14px; } }
 
 /* Reduced motion, everywhere at once (spec 0061 req 12, docs/ui-guide.md section 2.5): the three
    durations become the 120 ms fade and both curves become linear, so a rule written with the
@@ -4723,6 +4725,10 @@ html:is(.sr-clean, .sr-hud, .sr-filming, .sr-trip-mode) .coffee :is(.coffee__cup
 /* The email updates' popover (ui/rail.js #sr-sub): the kit's 320 px; its contents and their rules arrive with
    ui/subscribepop.js (css/subscribe.css). */
 .sr-pop.sr-subpop { width: 320px; }
+/* The language menu: each name keeps its own direction for its letters, but every row lines up with the page's
+   (a Hebrew or Arabic name no longer sits on the far side of an English list, nor the other way round). */
+.sr-langpop__list .ui-row__t { text-align: left; }
+html[dir="rtl"] .sr-langpop__list .ui-row__t { text-align: right; }
 
 .sr-show__list {
   margin: 8px 0 0;
@@ -7375,3 +7381,15 @@ html.sr-phone-land .sr-time {
 }
 
 html[dir='rtl'].sr-phone-land .sr-time { left: calc(50% - var(--sr-land-w) / 2); }
+/* What floats over the scene stands in the band the column leaves, as the time pill does (QA of 11 Dec 2026, measured at
+   844 x 390): the live line under the top bar and the scale rail's Back sat on the column's first rows (the crumb, the
+   card's eyebrow, the Earth segment), and a toast ("Moved to The Moon") on the card's actions. */
+html.sr-phone.sr-phone-land .sr-top__line { padding-inline-start: calc(var(--sr-land-w) + var(--sp-2)); }
+html.sr-phone.sr-phone-land .sr-scalerail {
+  left: calc(max(var(--sp-2), env(safe-area-inset-left, 0px)) + var(--sr-land-w) + var(--sp-3));
+  max-width: calc(100vw - var(--sr-land-w) - 3 * var(--sp-4));
+}
+html.sr-phone.sr-phone-land .sr-toast {
+  left: calc(50% + var(--sr-land-w) / 2);
+  max-width: calc(100vw - var(--sr-land-w) - 3 * var(--sp-4));
+}

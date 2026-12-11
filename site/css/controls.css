@@ -12,7 +12,7 @@
    - a visible 2 px blue focus ring on everything, and nothing moves under prefers-reduced-motion;
    - no class here names a page or a site: a page lays the controls out with its own rules, it never restyles them. */
 :root{--ui-h:40px;--ui-h-sm:32px;--ui-r-sm:6px;--ui-r:12px;--ui-r-lg:20px;--ui-r-pill:999px;--ui-fs:14px;--ui-fs-sm:13px;--ui-fs-body:15px;--ui-fs-title:16px;--ui-fs-field:14px;--ui-fast:140ms;--ui-ease:cubic-bezier(0.2,0.8,0.2,1);--ui-wash:color-mix(in srgb,var(--tx) 6%,transparent);--ui-wash-hover:color-mix(in srgb,var(--tx) 11%,transparent);--ui-edge:color-mix(in srgb,var(--tx) 24%,transparent);--ui-sel:color-mix(in srgb,var(--atm) 18%,transparent);--ui-sel-line:color-mix(in srgb,var(--atm) 60%,transparent)}
-@media (pointer: coarse){:root{--ui-fs-field:16px}}
+@media (pointer: coarse){:root{--ui-fs-field:16px;--ui-fs-sm:14px}}
 @media (prefers-reduced-motion: reduce){:root{--ui-fast:0ms;--ui-ease:linear}}
 
 /* hidden means hidden, whatever display a control has */
