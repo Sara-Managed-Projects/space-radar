@@ -5622,6 +5622,7 @@ Object.assign(COPY, {
     "sirius-b": "Une naine blanche de la taille de la Terre et de la masse du Soleil, qui tourne autour de Sirius en 50 ans. Sa place est l’orbite mesurée ; sa profondeur ne l’est pas.",
     "procyon-b": "Une naine blanche froide qui tourne autour de Procyon en 41 ans : 0,6 masse solaire dans une boule un peu plus grande que la Terre. Sa profondeur sur notre ligne de visée n’est pas mesurée.",
     "40-eri-b": "Une naine blanche et sa compagne naine rouge, qui tournent l’une autour de l’autre en 230 ans, à 415 ua de 40 Eridani A. Leur profondeur sur notre ligne de visée n’est pas mesurée.",
+    "algol-b": "Une sous-géante froide qui tourne autour d’Algol A en 2,87 jours, à 0,06 ua : quand elle passe devant, Algol perd une magnitude pendant des heures. L’éclipse est dessinée comme elle a lieu.",
   },
   "beDisc": {
     "row": "Disque",

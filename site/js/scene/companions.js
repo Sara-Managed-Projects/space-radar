@@ -112,6 +112,14 @@ export function partnerKm(row, hostPosKm, tMs) {
   return { x: p.x + k(0), y: p.y + k(1), z: p.z + k(2) };
 }
 
+/**
+ * CLOSE PAIRS (the stars-next package, Algol): a companion close enough to its host that both are drawn as discs together
+ * (`pair_disc: true` in its row). Filled by companionRecords(): host id -> { host, companion, hostPhys, compPhys }, and the
+ * companion's id -> the same. scene/stardisc.js reads it to draw the partner of the selected star, the nearer of the two over the
+ * farther, so an eclipse is what it is: one star passing in front of the other, from wherever it is seen.
+ */
+export const CLOSE_PAIRS = new Map();
+
 /** Absolute visual magnitude from radius and temperature: L = R^2 (T / 5 772)^4, M_bol = 4.74 - 2.5 log L, minus the BC. Pure. */
 export function absMagOf(radiusSuns, teffK) {
   const L = radiusSuns * radiusSuns * Math.pow(teffK / 5772, 4);
@@ -131,7 +139,7 @@ export function companionRecords(rows, hostById, tMs, words = () => null) {
     const distLy = Math.hypot(pos.x, pos.y, pos.z) / LY_KM;
     const absMag = absMagOf(row.radius_suns, row.teff_k);
     const w = words(row.id);
-    out.push({
+    const rec = {
       id: row.id,
       name: row.name,
       klass: 'star',
@@ -161,7 +169,17 @@ export function companionRecords(rows, hostById, tMs, words = () => null) {
         orbit: row.orbit,
         radiusKm: row.radius_suns * SUN_RADIUS_KM,
       },
-    });
+    };
+    out.push(rec);
+    if (row.pair_disc && row.host_radius_suns > 0 && row.host_teff_k > 0) {
+      const pair = {
+        host, companion: rec,
+        hostPhys: { radiusKm: row.host_radius_suns * SUN_RADIUS_KM, teffK: row.host_teff_k, how: 'measured' },
+        compPhys: { radiusKm: row.radius_suns * SUN_RADIUS_KM, teffK: row.teff_k, how: 'measured' },
+      };
+      CLOSE_PAIRS.set(host.id, pair);
+      CLOSE_PAIRS.set(rec.id, pair);
+    }
   }
   return out;
 }

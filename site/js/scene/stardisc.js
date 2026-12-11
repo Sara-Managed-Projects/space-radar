@@ -346,6 +346,9 @@ export function createStarDisc(scene, opts = {}) {
   let poleScene = null; // the spin axis of a rotator, a unit vector in the scene
   let beScene = null; // a Be star's disc normal, scene axes
   let wordsAsked = false;
+  let closePairs = null;
+  let pairsAsked = null;
+  let pairDisc = null; // the partner of a close pair (Algol B to Algol A, or A to B), a second disc of this kind
   let look = null; // scene/starsurface.js starLook(): which features this star's surface and outer light have
   const bodyPole = new THREE.Vector3(0, 1, 0); // the axis the drawn surface turns about, scene axes (the rotator's own when it has one)
   const _e1 = new THREE.Vector3();
@@ -420,9 +423,24 @@ export function createStarDisc(scene, opts = {}) {
     mesh,
     /** The selected star (or the star a selected planet goes round), or null. */
     set(next, phys) {
+      // A CLOSE PAIR (scene/companions.js CLOSE_PAIRS, Algol): the star's measured size and temperature from the pair's paper, and its
+      // partner drawn as a disc of its own beside it (pairDisc), the nearer of the two over the farther: an eclipse is then simply
+      // one star passing in front of the other, from wherever it is seen.
+      const pair = next && !opts.isPartner && closePairs ? closePairs.get(next.id) : null;
+      if (pair) phys = next.id === pair.host.id ? pair.hostPhys : pair.compPhys;
       record = next && phys && phys.radiusKm > 0 ? next : null;
       physical = record ? phys : null;
       placedFor = '';
+      if (!opts.isPartner) {
+        if (pair) {
+          if (!pairDisc) pairDisc = createStarDisc(scene, { ...opts, isPartner: true, changed: null });
+          const other = next.id === pair.host.id ? pair.companion : pair.host;
+          pairDisc.set(other, next.id === pair.host.id ? pair.compPhys : pair.hostPhys);
+        } else if (pairDisc) pairDisc.set(null, null);
+        if (next && !closePairs && !pairsAsked) {
+          pairsAsked = import('./companions.js').then((m) => { closePairs = m.CLOSE_PAIRS; if (record && closePairs.get(record.id)) this.set(record, physical); }).catch(() => { pairsAsked = null; });
+        }
+      }
       // A star measured to be flattened by its spin (internal #276): its numbers, and the words for them, are modules fetched the first time
       // a star with a measured width is chosen (a few dozen); then the disc is placed again and `opts.changed` repaints the card, which prints them too.
       // The card's "Surface: illustrative" row (copy/en.stars.js): its words come with the first star chosen.
@@ -451,7 +469,13 @@ export function createStarDisc(scene, opts = {}) {
     },
     update(camera, renderer) {
       radiusPx = 0;
+      if (pairDisc) pairDisc.update(camera, renderer);
       if (!record) { mesh.visible = false; return; }
+      // a companion on a short orbit (Algol B: 2.87 days) moves while it is watched: its place at the stage's instant, every frame
+      if (record.meta && record.meta.placeAt && stage.worldId === 'stellar') {
+        record.pos = record.meta.placeAt(stage.tMs);
+        if (stage.toSceneInto(record.pos, record.frame || SUN_INERTIAL, _v, stage.tMs)) { mesh.position.copy(_v); mesh.updateMatrixWorld(true); }
+      }
       place();
       if (!(radiusUnits > 0)) { mesh.visible = false; return; }
       camera.updateMatrixWorld();
@@ -498,13 +522,20 @@ export function createStarDisc(scene, opts = {}) {
       const hk = d > radiusUnits * 1.05 ? Math.min(1, Math.max(0, (radiusPx - HALO_FROM_PX) / (SHOW_FROM_PX - HALO_FROM_PX))) : 0;
       material.uniforms.uHaloK.value = hk * hk * (3 - 2 * hk);
       mesh.visible = k > 0.003 || material.uniforms.uHaloK.value * mid > 0.003;
+      // a close pair: the nearer disc is drawn over the farther (their discs are opaque, so the far one is eclipsed where they overlap)
+      if (pairDisc && pairDisc.mesh) {
+        const near = mesh.position.distanceTo(camera.position) <= pairDisc.mesh.position.distanceTo(camera.position);
+        mesh.renderOrder = near ? 61 : 60;
+        pairDisc.mesh.renderOrder = near ? 60 : 61;
+      }
     },
     /** The drawn disc as a sphere in scene units {id, x, y, z, r}, or null while it is not drawn: the labels' layer hides what lies behind it (internal #275). */
     sphere: () => (mesh.visible && radiusUnits > 0 && record ? { id: record.id, x: mesh.position.x, y: mesh.position.y, z: mesh.position.z, r: radiusUnits } : null),
     /** Radius on screen in pixels: main.js switches the catalogue's point off past HIDE_POINT_PX. */
     radiusPx: () => radiusPx,
-    state: () => ({ id: record ? record.id : null, flattened: material.uniforms.uRot.value > 0.5, radiusKm: physical ? physical.radiusKm : null, teffK: physical ? physical.teffK : null, how: physical ? physical.how : null, radiusPx, drawn: mesh.visible, opacity: material.uniforms.uOpacity.value, look: look ? look.kind : null, cells: material.uniforms.uCells.value, pole: poleScene ? [poleScene.x, poleScene.y, poleScene.z] : null }),
+    state: () => ({ pair: pairDisc ? pairDisc.state() : null, id: record ? record.id : null, flattened: material.uniforms.uRot.value > 0.5, radiusKm: physical ? physical.radiusKm : null, teffK: physical ? physical.teffK : null, how: physical ? physical.how : null, radiusPx, drawn: mesh.visible, opacity: material.uniforms.uOpacity.value, look: look ? look.kind : null, cells: material.uniforms.uCells.value, pole: poleScene ? [poleScene.x, poleScene.y, poleScene.z] : null }),
     dispose() {
+      if (pairDisc) pairDisc.dispose();
       if (scene) scene.remove(mesh);
       mesh.geometry.dispose();
       material.dispose();

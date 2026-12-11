@@ -5608,6 +5608,7 @@ Object.assign(COPY, {
     "sirius-b": "Uma anã branca do tamanho da Terra com a massa do Sol, que orbita Sírius a cada 50 anos. Sua posição é a órbita medida; sua profundidade não foi medida.",
     "procyon-b": "Uma anã branca fria que orbita Prócion a cada 41 anos: 0,6 massa solar numa esfera um pouco maior que a Terra. Sua profundidade na nossa linha de visada não foi medida.",
     "40-eri-b": "Uma anã branca e sua companheira anã vermelha, que giram uma em torno da outra a cada 230 anos, a 415 ua de 40 Eridani A. Sua profundidade na nossa linha de visada não foi medida.",
+    "algol-b": "Uma subgigante fria que orbita Algol A a cada 2,87 dias, a 0,06 ua: quando passa à frente, Algol perde uma magnitude por horas. O eclipse é desenhado como acontece.",
   },
   "beDisc": {
     "row": "Disco",

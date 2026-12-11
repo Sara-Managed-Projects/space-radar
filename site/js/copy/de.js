@@ -5619,6 +5619,7 @@ Object.assign(COPY, {
     "sirius-b": "Ein Weißer Zwerg von der Größe der Erde mit der Masse der Sonne, der Sirius alle 50 Jahre umkreist. Sein Ort ist die gemessene Bahn; seine Tiefe ist nicht gemessen.",
     "procyon-b": "Ein kühler Weißer Zwerg, der Prokyon alle 41 Jahre umkreist: 0,6 Sonnenmassen in einer Kugel etwas größer als die Erde. Seine Tiefe entlang unserer Sichtlinie ist nicht gemessen.",
     "40-eri-b": "Ein Weißer Zwerg und sein Partner, ein Roter Zwerg, die einander alle 230 Jahre umkreisen, 415 AE von 40 Eridani A. Ihre Tiefe entlang unserer Sichtlinie ist nicht gemessen.",
+    "algol-b": "Ein kühler Unterriese, der Algol A alle 2,87 Tage in 0,06 AE umkreist: zieht er davor, wird Algol stundenlang eine Größenklasse dunkler. Die Bedeckung ist gezeichnet, wie sie geschieht.",
   },
   "beDisc": {
     "row": "Scheibe",
