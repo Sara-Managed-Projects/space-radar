@@ -14,6 +14,10 @@ shoot() { # name url probe
     echo "$1 $dev exit $? $(head -c 600 $d/result.json)"
   done
 }
-shoot after-alos4 http://127.0.0.1:8601/alos-4/ page
-shoot after-cygnus http://127.0.0.1:8601/cygnus/ page
+shoot before-link-galileo-foc "https://models.spaceradar.ai/galileo-foc/?link=Satellite_anatomy" link
+shoot after-link-galileo-foc "http://127.0.0.1:8601/galileo-foc/?link=Satellite_anatomy" link
+shoot before-link-metop "https://models.spaceradar.ai/metop/?link=bul127b_edwards" link
+shoot after-link-metop "http://127.0.0.1:8601/metop/?link=bul127b_edwards" link
+shoot before-link-astrosat "https://models.spaceradar.ai/astrosat/?link=Category:Astro" link
+shoot after-link-astrosat "http://127.0.0.1:8601/astrosat/?link=Category:Astro" link
 kill $S1 $S2
