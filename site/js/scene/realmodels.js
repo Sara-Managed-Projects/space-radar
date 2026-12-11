@@ -1464,6 +1464,17 @@ export const REAL_MODELS = {
     // orbit (no truss, no shroud). It sits ABOVE `r/b` because the first key that matches wins, and is gated to klass `rocket` like its neighbours. The other stages of the
     // issue list (Zenit-2, Tsyklon-3, Long March 4B/4C and 2C, Ariane 40's H10, Blok DM, Breeze-M) are HELD: no photograph of their flight hardware under a free licence, and
     // where sources disagree on sizes, the registry and the changelog of this batch say which.
+    // COLLECTION D2 (11 Dec 2026): the spent stages most numerous in low orbit, built by tools/stage-builder/stages.py from their published
+    // dimensions and layouts, with public photographs looked at (registry rows list them). Above `r/b` for the same reason as their neighbours.
+    'sl-16 r/b': { file: 'zenit2-stage2.glb', build: 'stage', colour: 'rocket', name: 'a Zenit-2 second stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'sl-14 r/b': { file: 'tsyklon3-stage3.glb', build: 'stage', colour: 'rocket', name: 'a Tsyklon-3 third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'sl-12 r/b(2)': { file: 'blok-dm.glb', build: 'stage', colour: 'rocket', name: 'a Proton Blok DM upper stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'breeze-m r/b': { file: 'breezem-core.glb', build: 'stage', colour: 'rocket', name: 'a Briz-M upper stage (its core)', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'fregat r/b': { file: 'fregat.glb', build: 'stage', colour: 'rocket', name: 'a Fregat upper stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'cz-2c r/b': { file: 'cz2c-stage2.glb', build: 'stage', colour: 'rocket', name: 'a Long March 2C second stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'cz-2d r/b': { file: 'cz2d-stage2.glb', build: 'stage', colour: 'rocket', name: 'a Long March 2D second stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'cz-4b r/b': { file: 'cz4-stage3.glb', build: 'stage', colour: 'rocket', name: 'a Long March 4B third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'cz-4c r/b': { file: 'cz4-stage3.glb', build: 'stage', colour: 'rocket', name: 'a Long March 4C third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
     'sl-3 r/b': { file: 'vostok-blok-e.glb', build: 'stage', colour: 'rocket', name: 'a Vostok Blok E third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
     // b200-m2-buses: end
     'r/b': { build: 'stage', colour: 'rocket', name: 'a spent rocket stage', klass: ['rocket'], generic: true },

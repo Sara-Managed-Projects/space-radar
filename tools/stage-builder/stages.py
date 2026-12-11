@@ -4,11 +4,10 @@
 Dimensions are the published ones; each function says where. Colours are ours, read off the photographs
 named in the registry row.
 
-SHIPPED (registry/models.yaml, site/models): delta2, centaur3, centaur_d, falcon9, h2a, kosmos3m.
-BUILT AND NOT SHIPPED, because no photograph of the flight hardware that a person could check the shape against is free to use
-(the issue stays open; what is missing is in the pull request): zenit2 (#1159), blok_e (#1161), tsyklon3 (#1162), blok_dm (#1163),
-cz4 (#1168), breezem (#1170). SHIPPED IN RELEASE 1.8.0: pslv (#1171), rebuilt from ISRO's own photographs. They are here so that the next person starts from the numbers and the part library,
-not from nothing; their shapes are plain stages with the right dimensions and engines, nothing more.
+SHIPPED (registry/models.yaml, site/models): delta2, centaur3, centaur_d, falcon9, h2a, kosmos3m; pslv (release 1.8.0, rebuilt
+from ISRO's own photographs); and in collection D2 (11 Dec 2026), once public photographs became usable as references to look at:
+zenit2 (rebuilt: the toroidal kerosene tank round the RD-120, the RD-8 ring), tsyklon3 (the 1 + 4 RD-861), cz2c and cz2d (new),
+fregat (new), cz4, blok_dm and breezem. Still not shipped: blok_e (its file vostok-blok-e.glb came from tools/vostok-builder).
 """
 import math
 import os
@@ -306,32 +305,55 @@ def kosmos3m():
 
 # ============================================================================================ Zenit-2
 def zenit2():
-    """Zenit-2 second stage (SL-16 R/B): 3.9 m across, 11.5 m long, one RD-120 and the four-chamber RD-8
-    vernier (Encyclopedia Astronautica, 'Zenit-2': 'Diameter 3.90 m; Length 11.50 m; 9,000 kg empty'; engine
-    RD-120 912 kN and RD-8 as Wikipedia 'Zenit-2' states). The RD-120 bell (about 1.5 m across at the exit) and
-    the RD-8's four 0.25 m nozzles are ours, from the engines' published thrust and the stage's width: no
-    photograph of this stage's engine bay is free to use."""
+    """Zenit-2 second stage 11S772 (SL-16 R/B), rebuilt 11 Dec 2026 (collection D2) from the stage's published layout.
+    DIMENSIONS: 11.047 m long, 3.900 m across, 8.9 t dry (RussianSpaceWeb 'Zenit stage 2'; GCAT 11.1 m, 9 300 kg). LAYOUT, top to
+    bottom, as RussianSpaceWeb describes it: the instrument section (control system in pressurised containers), the LOX tank, a
+    welded intertank, the KEROSENE TANK, A TORUS WITH THE RD-120 NESTED UP THROUGH ITS MIDDLE, and the aluminium tail section
+    carrying the RD-8. The RD-120 is one fixed chamber 3.87 m long with an exit about 1.95 m across (Wikipedia 'RD-120'); the RD-8
+    is a ring unit 4.0 m across with four single-axis gimballed chambers at its rim, the main bell passing through its hole
+    (Wikipedia 'RD-8'; the museum photograph Commons '11D513.jpg', CC BY 4.0, looked at). The truss between the stages stays on
+    stage 1, so the stage in orbit ends in a clean skirt. Colours: off-white overall, grey metal intertank and tail (photographs of
+    Zenit vehicles; no written livery). The chamber sizes of the RD-8 are ours, read off the museum photograph."""
     s = Stage("zenit2-second-stage")
     R = 1.95
-    CREAM = "#CFC7B4"
-    yt = 2.15
-    s.engine_head("rd120", yt, 0.34, 0.45, "#75797F", line_col="#B5BAC1")
-    s.bell("rd120-bell", yt, 0.13, 0.74, 1.6, "#9A9FA7", seg=44, n=20, p=1.7, ribs=10, inner_col="#4C5056")
-    for k, a in enumerate(ang_ring(4, 45)):  # RD-8 verniers
-        p = polar(1.12, a, yt - 0.1)
-        s.bell("rd8-%d" % k, yt - 0.1, 0.045, 0.14, 0.55, "#8A9098", x=p[0], z=p[2], seg=16, n=8, tilt=(0, 0), inner_col="#3A3D42")
-        s.body("rd8-boom", STEEL_D, rod(polar(0.5, a, yt + 0.3), p + V(0, 0.05, 0), 0.04, 6))
-    s.cone("engine-cone", 2.0, 3.4, 0.95, R, "#8E9096", seg=64)
-    s.barrel("skirt", 3.4, 4.2, R, "#B5B2A8", seg=64, welds=1, weld_col="#8F8C84")
-    s.barrel("tank", 4.2, 10.0, R, CREAM, seg=64, welds=5, weld_col="#A9A18E", panels=6, tint=0.025, weld_w=0.05)
-    s.ring("intertank", 7.2, R, 0.12, "#A9A18E", lift=0.03, seg=64)
-    s.dome("fwd-dome", 10.0, R, 0.6, "#C8C0AC", up=True, seg=64, n=8, welds=1)
-    s.cone("adapter", 10.3, 10.95, 1.5, 1.25, "#7C8087", seg=56)
-    s.barrel("adapter-ring", 10.95, 11.5, 1.25, "#5C6168", seg=56, welds=1)
-    s.plate_disc("adapter-plate", 11.5, 1.25, "#3A3D43", seg=56)
-    for a in (0, 90, 180, 270):
-        s.thruster_pod("rcs", 3.6, a + 30, R, "#43474D", BLACK, n=2, size=(0.34, 0.24, 0.12))
-    s.pad("cable", 7.5, 120, R, (0.22, 5.0, 0.07), "#BBB39F")
+    SKIN = "#E3E1DA"
+    METAL = "#A3A7AD"
+    # The RD-120: its head up inside the torus, the bell hanging below the skirt.
+    yt = 2.55
+    s.engine_head("rd120", yt + 0.55, 0.36, 0.6, "#6F747B", pump_col="#8A8F96", line_col="#B5BAC1")
+    s.bell("rd120-bell", yt, 0.14, 0.975, 2.55, "#8E939A", seg=48, n=22, p=1.75, ribs=12, inner_col="#3E4247")
+    # The RD-8: four gimballed chambers on short booms at the rim of the tail, each turned a little (they swivel through +-33 degrees)
+    for k, a in enumerate(ang_ring(4, 45)):
+        p = polar(1.72, a, 1.55)
+        s.bell("rd8-%d" % k, 1.55, 0.05, 0.16, 0.62, "#7E848C", x=p[0], z=p[2], seg=18, n=8, tilt=(8 if k % 2 else -8, 0), inner_col="#33363A", ribs=2)
+        s.engine_head("rd8-head-%d" % k, 1.62, 0.09, 0.16, "#5C6168", x=p[0], z=p[2], seg=12, lines=2)
+        s.body("rd8-boom", STEEL_D, rod(polar(1.95, a, 1.9), p + V(0, 0.12, 0), 0.05, 8))
+        s.body("rd8-boom", STEEL_D, rod(polar(1.95, a + 9, 1.75), p + V(0, 0.05, 0), 0.035, 6))
+    # The RD-8 ring itself (the turbopump and gas generator run round it) under the skirt.
+    s.toroid("rd8-ring", 1.86, 1.55, 0.13, "#6C7178", seg=64, side=10, squash=0.9)
+    # The tail: an open aluminium skirt; inside it, the underside of the kerosene torus round the engine.
+    s.barrel("tail-skirt", 1.75, 3.45, R, METAL, seg=72, welds=2, weld_col="#868A90", panels=8, tint=0.03)
+    s.ring("tail-lip", 1.75, R, 0.07, "#7A7E84", lift=0.025, seg=72)
+    s.toroid("kerosene-torus", 3.45, 1.25, 0.68, "#C9CBC7", seg=72, side=20, squash=0.95, welds=1)
+    s.plate_disc("tail-floor", 2.8, R - 0.02, "#55595F", up=False, seg=72, r_in=0.6)
+    for a in (20, 110, 200, 290):   # the four 15D4 solid separation motors at the tail
+        s.body("sep-motor", "#4A4E54", frustum(polar(R + 0.12, a, 1.95), polar(R + 0.12, a, 2.75), 0.11, 0.11, 14, caps=True))
+        s.body("sep-motor-nozzle", "#2E3135", frustum(polar(R + 0.12, a, 1.95), polar(R + 0.12, a, 1.82), 0.11, 0.08, 14, caps=True))
+    # The kerosene tank's outer wall, the intertank and the LOX tank.
+    s.barrel("fuel-wall", 3.45, 4.45, R, SKIN, seg=72, welds=1, weld_col="#BDBBB3", panels=6, tint=0.02)
+    s.barrel("intertank", 4.45, 5.25, R, METAL, seg=72, welds=2, weld_col="#82868C", panels=12, tint=0.04)
+    s.barrel("lox-tank", 5.25, 9.65, R, SKIN, seg=72, welds=4, weld_col="#BDBBB3", panels=6, tint=0.02, weld_w=0.045)
+    s.pad("cable-tunnel", 7.2, 115, R, (0.24, 6.6, 0.09), "#CFCCC3")
+    s.pad("lox-feed-fairing", 5.0, 300, R, (0.3, 1.2, 0.12), "#BEBBB2")
+    # The instrument section: a darker ring with the pressurised containers and their access hatches, then the adapter.
+    s.barrel("instrument", 9.65, 10.45, R, "#8D9197", seg=72, welds=1, weld_col="#6D7177")
+    for k, a in enumerate(ang_ring(10, 8)):
+        s.pad("hatch-%d" % k, 10.05, a, R, (0.42, 0.4, 0.06), "#6F737A")
+    for a in (60, 240):
+        s.pad("antenna", 10.2, a, R, (0.16, 0.16, 0.22), "#2A2C30")
+    s.cone("adapter", 10.45, 10.95, R, 1.45, "#9EA2A8", seg=72)
+    s.ring("adapter-ring", 10.95, 1.45, 0.1, "#5C6168", lift=0.02, seg=64)
+    s.plate_disc("adapter-plate", 11.047, 1.45, "#3A3D43", seg=64)
     return s
 
 
@@ -362,23 +384,35 @@ def blok_e():
 
 # ============================================================================================ Tsyklon-3
 def tsyklon3():
-    """Tsyklon-3 third stage S5M (11S693; SL-14 R/B): 2.25 m across and 2.58 m tall, one RD-861 whose own
-    size is 1.56 m long and 1.53 m across (Encyclopedia Astronautica 'Tsyklon 3-3', 'RD-861', read 2026-10-26).
-    The drawing 'Tsyklon-3 sizes' (Sergento, CC BY-SA 3.0) shows the stage's conical aft interstage and 2.7 m
-    payload section. Shape is a plain stage with one very large bell: its skin and fittings are not drawn from any photograph."""
+    """Tsyklon-3 third stage S5M (11S693; SL-14 R/B), refined 11 Dec 2026 (collection D2). About 2.7 m tall and 2.3 m across, 1.4 to
+    1.6 t dry (GCAT 2.8 x 2.2 m; Astronautix 2.6 x 2.3 m; Bruegge 2.72 x 2.42 m: the middle is drawn). One RD-861: a fixed main chamber
+    1.56 m long and 1.53 m across at the exit, and FOUR SMALL STEERING NOZZLES fed by the gas generator's exhaust, the '1 + 4' layout
+    (Wikipedia 'RD-861'). Squat: the big bell is half the stage's height. The whole vehicle on display in Dnipro (Commons
+    'Tsyklon-3.JPG', CC0) and the dimensioned drawing 'Tsyklon-3 sizes' (CC BY-SA 3.0) were looked at for the skirt and the light grey
+    finish. The four small solid motors on the side (an ADU-600 set) are reported, not confirmed: drawn small."""
     s = Stage("tsyklon3-third-stage")
-    R = 1.125
-    yt = 1.55
-    s.engine_head("rd861", yt, 0.34, 0.4, "#6F747B", line_col="#B5BAC1")
-    s.bell("rd861-bell", yt, 0.14, 0.72, 1.56, "#9A9FA7", seg=44, n=20, p=1.7, ribs=9, inner_col="#4C5056")
-    s.truss_band("interstage", 1.35, 2.15, 0.9, R, "#8A9098", n=10, tube=0.035)
-    s.dome("aft-dome", 2.15, R, 0.4, "#A9ABA6", up=False, seg=56, n=6)
-    s.barrel("tank", 2.15, 3.4, R, "#C4C6C0", seg=56, welds=1, weld_col="#9E9F99", panels=2, tint=0.03)
-    s.dome("fwd-dome", 3.4, R, 0.45, "#B9BBB5", up=True, seg=56, n=6)
-    s.barrel("adapter", 3.7, 4.05, 0.85, "#8E908B", seg=48)
-    s.ring("adapter-ring", 4.05, 0.85, 0.08, "#C9CDD2", lift=0.02, seg=48)
-    for a in (60, 240):
-        s.pad("bottle-pad", 2.8, a, R, (0.4, 0.4, 0.14), "#A0A29C")
+    R = 1.15
+    yt = 1.56
+    s.engine_head("rd861", yt + 0.05, 0.3, 0.38, "#6F747B", pump_col="#8A8F96", line_col="#B5BAC1")
+    s.bell("rd861-bell", yt, 0.13, 0.765, 1.56, "#979CA3", seg=48, n=20, p=1.75, ribs=9, inner_col="#3F4348")
+    for k, a in enumerate(ang_ring(4, 45)):     # the four steering nozzles, on stubs from the turbine exhaust manifold
+        p = polar(0.92, a, yt + 0.05)
+        s.bell("steer-%d" % k, yt + 0.05, 0.035, 0.1, 0.36, "#80868E", x=p[0], z=p[2], seg=14, n=8, tilt=(0, 0), inner_col="#33363A")
+        s.body("steer-duct", STEEL_D, rod(polar(0.32, a, yt + 0.3), p + V(0, 0.05, 0), 0.035, 8))
+    s.cone("aft-skirt", 1.42, 2.1, 0.95, R, "#9EA3A9", seg=64)
+    s.ring("skirt-lip", 1.42, 0.95, 0.05, "#74797F", lift=0.02, seg=56)
+    s.dome("aft-dome", 2.1, R, 0.42, "#B5B9BE", up=False, seg=64, n=8, welds=1)
+    s.barrel("tank", 2.1, 3.42, R, "#D2D4D2", seg=64, welds=2, weld_col="#A8AAA8", panels=4, tint=0.025)
+    s.ring("tank-bulkhead", 2.78, R, 0.07, "#A9ABA9", lift=0.02, seg=64)
+    s.pad("cable", 2.75, 200, R, (0.16, 1.2, 0.06), "#BFC1BF")
+    for a in (35, 125, 215, 305):   # the small solid motors (reported, ADU-600 type)
+        s.body("adu", "#4A4E54", frustum(polar(R + 0.1, a, 2.35), polar(R + 0.1, a, 2.85), 0.08, 0.08, 12, caps=True))
+        s.body("adu-nozzle", "#2E3135", frustum(polar(R + 0.1, a, 2.35), polar(R + 0.1, a, 2.27), 0.08, 0.055, 12, caps=True))
+    s.barrel("instrument", 3.42, 3.78, R, "#8D9197", seg=64, welds=1, weld_col="#6D7177")
+    for k, a in enumerate(ang_ring(6, 15)):
+        s.pad("hatch-%d" % k, 3.6, a, R, (0.32, 0.24, 0.05), "#6F737A")
+    s.cone("adapter", 3.78, 4.12, R, 0.85, "#9EA2A8", seg=56)
+    s.ring("adapter-ring", 4.12, 0.85, 0.07, "#C9CDD2", lift=0.02, seg=56)
     return s
 
 
@@ -530,10 +564,83 @@ def pslv_ps4():
     return s
 
 
+def cz2_second(length, name):
+    """Long March 2C / 2D second stage (collection D2): 3.35 m across (Wikipedia, GCAT), 7.757 m long on the 2C and 10.9 m on the
+    2D (Wikipedia 'Long March 2C', 'Long March 2D'; GCAT 7.5 and 10.4 m), about 4 t dry (GCAT). One YF-24 set: a large central YF-22
+    with its nozzle extension and FOUR YF-23 VERNIERS round it, 90 degrees apart, the '1 + 4' tail every photograph of the stage
+    shows. Oxidiser forward, fuel aft, an equipment bay ring and a conical payload adapter on top, which stay with the stage in orbit;
+    the hot-staging truss stays on stage 1. White overall (CALT's livery; the red characters and the flag are not drawn: no
+    lettering on any model). Bell sizes are ours, from the photographs of the rendering 'CZ-2C rendering' (Commons) and launch
+    photographs, looked at."""
+    s = Stage(name)
+    R = 1.675
+    WHITE_ = "#ECEDEE"
+    yt = 2.1
+    s.engine_head("yf22", yt + 0.1, 0.34, 0.5, "#6F747B", pump_col="#8A8F96", line_col="#B5BAC1")
+    s.bell_ext("yf22-bell", yt, 0.13, 0.72, 2.1, 0.55, "#8E939A", "#3C3F44", seg=48, n=22, p=1.75, ribs_fixed=8, ribs_ext=0, joint_col="#6C727A")
+    for k, a in enumerate(ang_ring(4, 45)):
+        p = polar(1.35, a, yt + 0.25)
+        s.bell("yf23-%d" % k, yt + 0.25, 0.05, 0.15, 0.6, "#7E848C", x=p[0], z=p[2], seg=16, n=8, tilt=(0, 6 if k < 2 else -6), inner_col="#33363A", ribs=2)
+        s.engine_head("yf23-head-%d" % k, yt + 0.32, 0.08, 0.16, "#5C6168", x=p[0], z=p[2], seg=12, lines=2)
+        s.body("yf23-strut", STEEL_D, rod(polar(R - 0.05, a, yt + 0.75), p + V(0, 0.15, 0), 0.04, 6))
+    s.barrel("aft-skirt", yt + 0.15, yt + 0.85, R, "#C7CACD", seg=72, welds=1, weld_col="#9DA1A5")
+    s.dome("aft-dome", yt + 0.85, R, 0.6, "#AEB2B7", up=False, seg=64, n=8, welds=1)
+    top = length
+    bay0 = top - 0.95
+    mid = yt + 0.85 + (bay0 - yt - 0.85) * 0.42
+    s.barrel("fuel-tank", yt + 0.85, mid, R, WHITE_, seg=72, welds=2, weld_col="#C7C9CC", panels=4, tint=0.015)
+    s.barrel("intertank", mid, mid + 0.45, R, "#D5D8DB", seg=72, welds=2, weld_col="#AEB1B4", panels=12, tint=0.03)
+    s.barrel("ox-tank", mid + 0.45, bay0, R, WHITE_, seg=72, welds=3, weld_col="#C7C9CC", panels=4, tint=0.015)
+    s.pad("cable-tunnel", (yt + 0.85 + bay0) / 2, 90, R, (0.22, bay0 - yt - 1.2, 0.08), "#DADCDE")
+    s.barrel("equipment-bay", bay0, bay0 + 0.5, R, "#9EA3A9", seg=72, welds=1, weld_col="#7D8288")
+    for k, a in enumerate(ang_ring(8, 20)):
+        s.pad("bay-box-%d" % k, bay0 + 0.25, a, R, (0.38, 0.3, 0.05), "#80858C")
+    s.cone("adapter", bay0 + 0.5, top - 0.05, R, 0.6, "#B9BDC2", seg=64)
+    s.ring("adapter-ring", top - 0.05, 0.6, 0.05, "#5C6168", lift=0.02, seg=48)
+    for a in (0, 180):
+        s.thruster_pod("rcs", yt + 1.0, a + 60, R, "#43474D", BLACK, n=2)
+    return s
+
+
+def fregat():
+    """Fregat upper stage (FREGAT R/B; collection D2): 1.875 m tall, 3.44 m across, 945 kg dry (Wikipedia 'Fregat'; RussianSpaceWeb
+    1.5 m and 3.35 m). SIX OVERLAPPING SPHERES IN A RING: four propellant tanks and two instrument spheres, eight struts through the
+    tanks carrying the loads, the S5.92 engine in the central well (677 x 838 x 1 028 mm), twelve hydrazine attitude thrusters and
+    small helium spheres (RussianSpaceWeb 'Fregat'). The real exhibit at MAKS-2015 (Commons 'Fregat rocket stage at MAKS-2015.jpg',
+    CC BY-SA 4.0) and ESA's clean-room photograph of a flight Fregat were looked at for the finish: metal spheres, blanketed instrument
+    spheres. Colours otherwise ours."""
+    s = Stage("fregat")
+    rs = 0.74          # each sphere
+    rc = 1.0           # the ring of their centres: 2 x (1.0 + 0.74) = 3.48 m across
+    yc = 0.95
+    for k, a in enumerate(ang_ring(6, 0)):
+        c = polar(rc, a, yc)
+        if k in (1, 4):   # the two instrument spheres, in blanket
+            s.sphere("instrument-%d" % k, c, rs, "#B8B6AE", seg=40, nlat=20)
+        else:
+            s.sphere("tank-%d" % k, c, rs, "#C3C6CA", seg=40, nlat=20)
+            s.add("tank-weld", "body", "#9EA2A8", frustum(c - V(0, 0.015, 0), c + V(0, 0.015, 0), rs + 0.006, rs + 0.006, 40, caps=False))
+            s.bottle("he", c + V(0, rs * 0.82, 0), 0.16, "#D9DBDD")
+    # the eight struts through the ring and the upper and lower frames
+    s.struts("struts", [polar(rc, a, yc - 0.6) for a in ang_ring(8, 22.5)], [polar(rc, a, yc + 0.6) for a in ang_ring(8, 22.5)], "#7E848C", r=0.04)
+    s.toroid("upper-frame", yc + 0.66, rc, 0.05, "#8A9098", seg=64, side=8)
+    s.toroid("lower-frame", yc - 0.66, rc, 0.05, "#8A9098", seg=64, side=8)
+    # the engine in the central well
+    s.engine_head("s592", yc + 0.1, 0.18, 0.3, "#6F747B", line_col="#B5BAC1")
+    s.bell("s592-bell", yc - 0.05, 0.06, 0.26, 0.75, "#9AA0A8", seg=28, n=14, p=1.7, ribs=4, inner_col="#3F4348")
+    # the payload adapter ring on top and the attitude thrusters
+    s.cone("adapter", yc + 0.66, 1.875, 1.05, 0.95, "#8E939A", seg=64)
+    s.ring("adapter-ring", 1.875, 0.95, 0.06, "#C9CDD2", lift=0.02, seg=64)
+    for a in ang_ring(4, 30):
+        s.thruster_pod("att", yc, a, rc + rs - 0.02, "#43474D", BLACK, n=3, size=(0.26, 0.18, 0.12))
+    return s
+
+
 BUILDERS = {
     "delta2": delta2, "centaur3": centaur3, "centaur_d": centaur_d, "falcon9": falcon9, "h2a": h2a,
     "kosmos3m": kosmos3m, "zenit2": zenit2, "blok_e": blok_e, "tsyklon3": tsyklon3, "cz4": cz4_third,
     "blok_dm": blok_dm, "breezem": breezem, "pslv": pslv_ps4,
+    "cz2c": lambda: cz2_second(7.757, "cz2c-second-stage"), "cz2d": lambda: cz2_second(10.9, "cz2d-second-stage"), "fregat": fregat,
 }
 
 if __name__ == "__main__":
