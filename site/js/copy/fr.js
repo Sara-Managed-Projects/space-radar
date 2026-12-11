@@ -5628,6 +5628,10 @@ Object.assign(COPY, {
     "row": "Disque",
     "value": "Mesuré par interférométrie : sa taille et son inclinaison ; sa lueur est dessinée",
   },
+  "dimmingVeil": {
+    "row": "Grand Obscurcissement",
+    "value": "En 2019–20, un nuage de poussière a assombri sa moitié sud (VLT/SPHERE, Montargès et al. 2021) ; dessiné comme un voile, de forme illustrative",
+  },
   "rotators": {
     "widthEq": "Largeur à l’équateur",
     "widthPole": "Largeur d’un pôle à l’autre",

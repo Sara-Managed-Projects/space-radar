@@ -5518,6 +5518,10 @@ Object.assign(COPY, {
     "row": "星盘",
     "value": "由干涉测量得出：大小和倾角；其辉光为绘制",
   },
+  "dimmingVeil": {
+    "row": "大变暗",
+    "value": "2019–20年一团尘埃云遮暗了它的南半部（VLT/SPHERE，Montargès等，2021）；以纱幕绘制，形状为示意",
+  },
   "rotators": {
     "widthEq": "赤道处的宽度",
     "widthPole": "两极间的宽度",

@@ -109,8 +109,9 @@ check(S.seedOf('hip-27989') !== S.seedOf('hip-24436') && S.seedOf('a') === S.see
 {
   const disc = readFileSync(join(ROOT, 'site/js/scene/stardisc.js'), 'utf8');
   check(/import\('\.\.\/sky\/variables\.js'\)/.test(disc) && /varModel\.magAt\(varRow, t\)/.test(disc) && /col \*= uVar; midLight \*= uVar;/.test(disc), 'the disc reads the light curve on the clock and scales its light');
-  check(/Math\.pow\(10, -0\.4 \* \(m - varRow\.max\) \/ 3\)/.test(disc), 'the flux ratio to a third power');
-  const k = Math.pow(10, -0.4 * (10.1 - 2.0) / 3);
+  check(/Math\.pow\(10, -0\.4 \* \(m - varRow\.max\) \/ comp\)/.test(disc) && /\(varRow\.min - varRow\.max\) \/ 2\.5/.test(disc), 'the flux ratio compressed by the swing');
+  check(/uVeil > 0\.0/.test(disc) && /Number\(record\.meta\.hip\) === 27989/.test(disc), 'Betelgeuse\'s Great Dimming veil, for Betelgeuse only');
+  const k = Math.pow(10, -0.4 * (10.1 - 2.0) / Math.min(3.5, (10.1 - 2.0) / 2.5));
   check(k > 0.05 && k < 0.12, `Mira at minimum (10.1 against 2.0 at maximum) keeps ${(k * 100).toFixed(0)} % of its light on screen, not 0.06 %`);
   const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
   check(/createStarDisc\(scene, \{[^}]*clock: \(\) =>/.test(main), 'main.js gives the disc the map\'s clock');

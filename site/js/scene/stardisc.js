@@ -198,6 +198,9 @@ uniform float uBeR;     // its half width at half maximum, stellar radii
 uniform vec3 uBeN;      // its normal (the spin axis), view space
 uniform float uVar;     // a variable star's light now over its light at maximum, compressed (sky/variables.js magAt)
 uniform float uVarRed;  // 1 for a Mira: cooler (redder) as it fades (its temperature swings by several hundred kelvin)
+uniform float uVeil;    // Betelgeuse's Great Dimming: the dust veil's strength now (0 outside 2019-11 to 2020-04)
+uniform vec3 uVeilN;    // celestial north on the sky at the star, view space
+uniform vec3 uVeilE;    // toward the Earth (the Sun), view space
 uniform float uHaloK;   // the mid halo's own opacity: from a third of a pixel of radius, ahead of the disc's
 uniform float uMid;     // 1 while the disc is a few pixels (the mid tier: a soft disc in a halo), 0 once it is large
 // A rotator (internal #276): 1.0 for a flattened star. k = polar over equatorial radius, c = the Roche constant, beta = the darkening
@@ -235,6 +238,15 @@ void main() {
     float tLoc = uTeff * surfaceTemp(vec3(dot(n, uE1), dot(n, uE2), dot(n, uPole)), mu);
     // Limb darkening at the star's own temperature; the limb is redder than the centre because each colour darkens by its own law.
     disc = emissive(uColour * limbT(mu, tLoc, uTeff), mu);
+    // THE GREAT DIMMING (Betelgeuse, 2019-20): a dust cloud between the star and us darkened its southern half, as VLT/SPHERE
+    // imaged it (Montargès et al. 2021, Nature 594, 365): a soft dark veil over the south of the face turned to the Earth, a
+    // little redder (dust reddens). Its shape is illustrative; when, and on which half, is measured.
+    if (uVeil > 0.0) {
+      float south = smoothstep(0.2, -0.55, dot(n, uVeilN));
+      float facing = smoothstep(-0.15, 0.45, dot(n, uVeilE));
+      float v = uVeil * south * facing;
+      disc *= (1.0 - v) * mix(vec3(1.0), vec3(1.0, 0.82, 0.7), v);
+    }
   } else {
     // The oblate spheroid through the measured radii: JS twin rotatorPoint().
     float m = 1.0 / (uK * uK) - 1.0;
@@ -323,7 +335,7 @@ export function createStarDisc(scene, opts = {}) {
   const material = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG,
     uniforms: {
-      uSize: { value: 0 }, uExtent: { value: EXTENT }, uRadPx: { value: 0 }, uMid: { value: 0 }, uVar: { value: 1 }, uVarRed: { value: 0 }, uHaloK: { value: 0 }, uBe: { value: 0 }, uBeR: { value: 3 }, uBeN: { value: new THREE.Vector3(0, 0, 1) }, uColour: { value: new THREE.Color(1, 1, 1) }, uOpacity: { value: 0 }, uTeff: { value: SUN_TEFF_K },
+      uSize: { value: 0 }, uExtent: { value: EXTENT }, uRadPx: { value: 0 }, uMid: { value: 0 }, uVar: { value: 1 }, uVarRed: { value: 0 }, uVeil: { value: 0 }, uVeilN: { value: new THREE.Vector3(0, 1, 0) }, uVeilE: { value: new THREE.Vector3(0, 0, 1) }, uHaloK: { value: 0 }, uBe: { value: 0 }, uBeR: { value: 3 }, uBeN: { value: new THREE.Vector3(0, 0, 1) }, uColour: { value: new THREE.Color(1, 1, 1) }, uOpacity: { value: 0 }, uTeff: { value: SUN_TEFF_K },
       uRot: { value: 0 }, uK: { value: 1 }, uC: { value: 0 }, uBeta: { value: 0 }, uPole: { value: new THREE.Vector3(0, 0, 1) },
       // the surface (scene/starsurface.js)
       uTime: { value: 0 }, uDetail: { value: 1 }, uCells: { value: 40 }, uCellsK: { value: 0 }, uGiant: { value: 0 }, uSoft: { value: 0 }, uConv: { value: 0 },
@@ -359,6 +371,8 @@ export function createStarDisc(scene, opts = {}) {
   let varRows = null;
   let varModel = null;
   let varRow = null;
+  const _veilN = new THREE.Vector3();
+  const _veilE = new THREE.Vector3();
   const clockNow = () => { try { const t = opts.clock ? opts.clock() : Date.now(); return Number.isFinite(t) ? t : Date.now(); } catch { return Date.now(); } };
   let look = null; // scene/starsurface.js starLook(): which features this star's surface and outer light have
   const bodyPole = new THREE.Vector3(0, 1, 0); // the axis the drawn surface turns about, scene axes (the rotator's own when it has one)
@@ -535,10 +549,34 @@ export function createStarDisc(scene, opts = {}) {
       if (varRow && varModel) {
         const t = clockNow();
         const m = Math.abs(t - Date.now()) < varModel.VAR_YEARS * 365.25 * 86400e3 ? varModel.magAt(varRow, t) : null;
-        if (Number.isFinite(m) && Number.isFinite(varRow.max)) vk = Math.min(1, Math.pow(10, -0.4 * (m - varRow.max) / 3));
+        // compressed by the swing: Betelgeuse's 1.6 magnitudes shown as they are, Mira's eight to a cube root, so both read
+        const comp = Math.min(3.5, Math.max(1, (varRow.min - varRow.max) / 2.5));
+        if (Number.isFinite(m) && Number.isFinite(varRow.max)) vk = Math.min(1, Math.pow(10, -0.4 * (m - varRow.max) / comp));
       }
       material.uniforms.uVar.value = vk;
       material.uniforms.uVarRed.value = varRow && varRow.type === 'M' ? 1 : 0;
+      // as a Mira fades its cells are kept in sight: their contrast is raised as the light falls (illustrative), so the dim disc
+      // is the giant's surface turned down and not a flat brown ball
+      if (look) material.uniforms.uConv.value = look.conv * (varRow && varRow.type === 'M' ? 1 + 2.5 * (1 - vk) : 1);
+      // the Great Dimming's veil: Betelgeuse only, rising from mid-November 2019, deepest from late January to late February 2020,
+      // gone by mid-April (the dates of the measured light curve's dip, data/variables.json)
+      let veil = 0;
+      if (record && record.meta && Number(record.meta.hip) === 27989) {
+        const t = clockNow();
+        const d = (s) => Date.parse(`${s}T00:00:00Z`);
+        const up = Math.min(1, Math.max(0, (t - d('2019-11-15')) / (d('2020-01-20') - d('2019-11-15'))));
+        const down = Math.min(1, Math.max(0, (d('2020-04-15') - t) / (d('2020-04-15') - d('2020-02-25'))));
+        veil = 0.6 * Math.min(up, down);
+        if (veil > 0 && record.pos) {
+          const nn = poleDirection(record.pos, 90, 0); // north on the sky at the star
+          const toEarth = _veilE.set(-record.pos.x, -record.pos.z, record.pos.y).normalize(); // the Sun's side, in scene axes
+          _veilN.set(nn.x, nn.z, -nn.y).normalize().transformDirection(camera.matrixWorldInverse);
+          toEarth.transformDirection(camera.matrixWorldInverse);
+          material.uniforms.uVeilN.value.copy(_veilN);
+          material.uniforms.uVeilE.value.copy(toEarth);
+        }
+      }
+      material.uniforms.uVeil.value = veil;
       // The mid tier: under MID_TO_PX of radius the quad reaches MID_HALO_PX beyond the edge, and the halo fades out as the disc grows.
       const dpr = renderer && renderer.getPixelRatio ? renderer.getPixelRatio() : 1;
       const mid = 1 - Math.min(1, Math.max(0, (radiusPx - MID_FROM_PX) / (MID_TO_PX - MID_FROM_PX)));
