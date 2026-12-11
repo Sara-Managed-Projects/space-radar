@@ -210,6 +210,70 @@ def bake_object_normals(v, n, f, uv, hv, hn, size):
     return np.clip(np.round((img * 0.5 + 0.5) * 255), 0, 255).astype(np.uint8), float(cov.mean())
 
 
+def texel_points(v, n, f, uv, size):
+    """The surface point under every texel the mesh covers: (points, texel rows and columns), as bake_object_normals finds them."""
+    px = uv * size
+    pts, where = [], []
+    for t in range(len(f)):
+        a, b, c = px[f[t, 0]], px[f[t, 1]], px[f[t, 2]]
+        x0, x1 = int(np.floor(min(a[0], b[0], c[0]))), int(np.ceil(max(a[0], b[0], c[0])))
+        y0, y1 = int(np.floor(min(a[1], b[1], c[1]))), int(np.ceil(max(a[1], b[1], c[1])))
+        xs, ys = np.meshgrid(np.arange(max(x0, 0), min(x1, size - 1) + 1), np.arange(max(y0, 0), min(y1, size - 1) + 1))
+        xs, ys = xs.ravel(), ys.ravel()
+        if not len(xs):
+            continue
+        p = np.stack([xs + 0.5, ys + 0.5], axis=1)
+        d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+        if abs(d) < 1e-12:
+            continue
+        l0 = ((b[1] - c[1]) * (p[:, 0] - c[0]) + (c[0] - b[0]) * (p[:, 1] - c[1])) / d
+        l1 = ((c[1] - a[1]) * (p[:, 0] - c[0]) + (a[0] - c[0]) * (p[:, 1] - c[1])) / d
+        l2 = 1 - l0 - l1
+        ok = (l0 >= -0.02) & (l1 >= -0.02) & (l2 >= -0.02)
+        if not ok.any():
+            continue
+        pts.append(l0[ok, None] * v[f[t, 0]] + l1[ok, None] * v[f[t, 1]] + l2[ok, None] * v[f[t, 2]])
+        where.append(np.stack([ys[ok], xs[ok]], axis=1))
+    return np.concatenate(pts), np.concatenate(where)
+
+
+def _value_noise(p, seed):
+    """Smooth 3D value noise in [0, 1] at points p (N x 3), from an integer hash: no random numbers, the same every run."""
+    i = np.floor(p).astype(np.int64)
+    fr = p - i
+    w = fr * fr * (3 - 2 * fr)
+    def h(ix, iy, iz):
+        x = (ix * 73856093) ^ (iy * 19349663) ^ (iz * 83492791) ^ (seed * 2654435761)
+        x = (x ^ (x >> 13)) * 1274126177
+        return ((x ^ (x >> 16)) & 0xFFFF) / 65535.0
+    out = 0.0
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                wx = w[:, 0] if dx else 1 - w[:, 0]
+                wy = w[:, 1] if dy else 1 - w[:, 1]
+                wz = w[:, 2] if dz else 1 - w[:, 2]
+                out = out + wx * wy * wz * h(i[:, 0] + dx, i[:, 1] + dy, i[:, 2] + dz)
+    return out
+
+
+def mottle_map(v, n, f, uv, size, seed=7) -> bytes:
+    """A gentle mottling of relative brightness (OURS, ILLUSTRATIVE: real small bodies are patchy at about this contrast, a few to
+    ten per cent, with bright and dark boulders), as an RGB webp the app multiplies by the body's own grey (realmodels.js `tint`)."""
+    from PIL import Image, ImageFilter
+    pts, where = texel_points(v, n, f, uv, size)
+    ext = float(np.max(v.max(0) - v.min(0))) or 1.0
+    q = pts / ext
+    rel = 0.55 * _value_noise(q * 6, seed) + 0.3 * _value_noise(q * 18, seed + 1) + 0.15 * _value_noise(q * 60, seed + 2)
+    val = 0.86 + 0.18 * (rel - 0.5) * 2 * 0.5        # about 0.77 to 0.95 of white
+    img = np.full((size, size), 0.86)
+    img[where[:, 0], where[:, 1]] = val
+    im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)).convert("RGB")
+    buf = io.BytesIO()
+    im.save(buf, "WEBP", quality=88, method=6)
+    return buf.getvalue()
+
+
 def albedo_map(path: Path, how: dict) -> bytes:
     """New Horizons' albedo map as an RGB webp: the map's brightness relative to its own median, carried to a stated geometric
     albedo (a map of relative brightness is what the PDS product is good for; its label's formula for absolute albedo
@@ -359,7 +423,15 @@ BODIES = {
     "mithra": dict(out="asteroid-mithra", dir="nasa-asteroid-4486-mithra", file="Asteroid 4486 Mithra.stl", tris=None),
     "golevka": dict(out="asteroid-golevka", dir="nasa-asteroid-6489-golevka", file="Asteroid 6489 Golevka.stl", tris=None),
     "hw1": dict(out="asteroid-1996hw1", dir="nasa-asteroid-8567-1996-hw1", file="Asteroid 8567 1996 HW1.stl", tris=None),
+    # A1 (11 Dec 2026): Bennu from OSIRIS-REx's laser altimeter, the OLA v20 global shape model (Daly et al. 2020; NASA SVS 5069,
+    # public domain), 3.4 million facets, simplified to 18 000 with the full model's relief baked in. Fetched on a runner into its own
+    # folder (.github/workflows/smallbody-shapes.yml).
+    "bennu": dict(out="asteroid-bennu", dir="bennu", file="bennu-ola-v20.obj", hires="self", tris=18000, tex=2048),
 }
+# A1: the six illustrative kinds of small body (tools/blender/small_bodies.py writes each at about 330 000 triangles with its boulders
+# and craters at three scales); each simplified to 9 000 with that relief baked, and a gentle mottling (mottle_map, ours).
+for _k in ("spinning-top", "contact-binary", "elongated", "cratered", "diamond", "wedge"):
+    BODIES["smallbody-" + _k] = dict(out="smallbody-" + _k, dir="a1", file=f"smallbody-{_k}-hi.obj", hires="self", tris=9000, tex=1024, mottle=True)
 
 
 def load(spec_dir: str, fname: str):
@@ -435,6 +507,8 @@ def main(argv):
             raise SystemExit(f"{key}: volume {vol0:.5g} -> {vol1:.5g}")
         if spec.get("albedo"):
             col_webp = albedo_map(SRC / spec["albedo"][0] / spec["albedo"][1], spec["albedo"][2])
+        elif spec.get("mottle") and uv is not None:
+            col_webp = mottle_map(v1, n1, f1, uv, spec["tex"], seed=sum(map(ord, key)))
         size = write_glb(args.out / "models" / f"{spec['out']}.glb", spec["out"], v1, n1, f1, uv, nrm_webp, col_webp)
         report[key] = dict(file=f"{spec['out']}.glb", bytes=size, tris=int(len(f1)), verts=int(len(v1)), source_tris=int(len(f0)),
                            volume_km3=vol1, source_volume_km3=vol0, extent_km=[round(float(x), 4) for x in ext1],
