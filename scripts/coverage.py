@@ -272,7 +272,7 @@ def load_real_models(_d):
         out.append(_rec("real_models", m["id"], name=m["id"], fields={"class": m.get("class") or ""},
                         source=m.get("source"), credit=m.get("credit"),
                         credit_key=f"`{Path(str(m.get('file') or '')).name}`" if m.get("file") else None,
-                        honesty="modelled" if m.get("honesty") else "measured", words=[m.get("honesty")]))
+                        honesty="illustrative" if m.get("kind") == "illustrative" else "modelled" if m.get("honesty") else "measured", words=[m.get("honesty")]))  # A1: a stand-in shape built here (comet nuclei, debris pieces, small bodies) is illustrative
     return out
 
 

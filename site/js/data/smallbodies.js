@@ -27,6 +27,9 @@ export const SMALL_BODIES = {
 /** Above about 400 km a body pulls itself round (Ceres, Vesta's near-roundness, the big moons): no irregular shape. */
 export const ROUND_ABOVE_KM = 400;
 
+/** Layers that draw no model for an asteroid (data/layers.js `noModel` and not a moon layer). */
+export const NO_MODEL_LAYERS = new Set(['pha']);
+
 // The pools (OURS): under 1 km mostly rubble piles and binaries (fast rotators are spun into tops, a sixth of NEOs are binary);
 // above, battered monoliths. Unknown size: all six.
 const SMALL = ['spinning-top', 'spinning-top', 'spinning-top', 'contact-binary', 'contact-binary', 'elongated', 'cratered', 'diamond'];
@@ -50,7 +53,7 @@ export function albedoOf(record) {
 
 /** The real small bodies' rule: lightness 0.5 x (albedo / 0.21)^0.55, held to 0.12..0.98; a faintly warm grey. */
 export function greyOf(albedo) {
-  // in steps of 0.04: each grey is one parse of the file in realmodels.js's cache, so a hundred thousand albedos make at most 22
+  // in steps of 0.04: each grey is one parse of the file in realmodels.js's cache, so a hundred thousand albedos make at most 23
   const L = Math.round(Math.max(0.12, Math.min(0.98, 0.5 * Math.pow(Math.max(0.005, albedo) / 0.21, 0.55))) / 0.04) * 0.04;
   const c = (k) => Math.round(Math.max(0, Math.min(1, L * k)) * 255).toString(16).padStart(2, '0');
   return `#${c(1.02)}${c(1.0)}${c(0.96)}`;
@@ -71,9 +74,15 @@ function seedOf(s) {
 /** The route for an asteroid or a minor moon that no other route drew, or null (wrong class, or round). */
 export function smallBodyFor(record) {
   if (!record || (record.klass !== 'asteroid' && record.klass !== 'moon')) return null;
-  const D = Number(record.meta && record.meta.diameterKm);
+  const meta = record.meta || {};
+  // NOT: a companion drawn at its parent's place (it would sit on the parent and read as it); the far bodies and the interstellar
+  // visitors (their own rows, and 'Oumuamua is far longer and flatter than any of these); the candidate dwarf planets; and the layers
+  // that draw no model at all (the hazardous asteroids: a card must not name a shape the map never shows).
+  if (meta.atParent || meta.farKind || record.layer === 'far-bodies' || /^interstellar-/.test(String(record.id)) || NO_MODEL_LAYERS.has(record.layer)) return null;
+  const D = Number(meta.diameterKm);
   if (Number.isFinite(D) && D >= ROUND_ABOVE_KM) return null;
-  const pool = !Number.isFinite(D) ? ANY : D < 1 ? SMALL : LARGE;
+  // a planet's minor moon is kilometres to hundreds of kilometres across even when its record gives no size: never a 300 m rubble pile
+  const pool = !Number.isFinite(D) ? (record.klass === 'moon' ? LARGE : ANY) : D < 1 ? SMALL : LARGE;
   const id = pool[Math.floor(hash01(seedOf(`body:${record.id}`)) * pool.length) % pool.length];
   const p = SMALL_BODIES[id];
   return { file: p.file, build: 'smallbody', colour: 'asteroid', tint: greyOf(albedoOf(record)), world: true, name: p.name, generic: true, shape: id };

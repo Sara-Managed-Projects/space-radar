@@ -33,6 +33,7 @@ check(realModelFor({ id: 'moon-janus', name: 'Janus', klass: 'moon', layer: 'moo
 check(SB.smallBodyFor({ id: 'x', klass: 'satellite', meta: {} }) === null && SB.smallBodyFor({ id: 'x', klass: 'comet', meta: {} }) === null, 'only asteroids and moons');
 let tops = 0, n = 0;
 for (let i = 0; i < 600; i++) { const r = SB.smallBodyFor(ast(`neo-${i}`, { diameterKm: 0.3 })); n++; if (r.shape === 'spinning-top' || r.shape === 'contact-binary') tops++; }
+for (let i = 0; i < 200; i++) { const r = SB.smallBodyFor({ id: `moon-${i}`, klass: 'moon', meta: {} }); check(r.shape !== 'spinning-top', `a minor moon of unknown size is never a small rubble-pile top (moon-${i})`); }
 check(tops / n > 0.45, `bodies under 1 km are mostly rubble piles and binaries (${tops}/${n})`);
 const p = SB.albedoOf(ast('x', { diameterKm: 1.329, absoluteMagnitude: 17.5 }));   // (1329 / 1.329 x 10^-3.5)^2 = 0.1
 check(Math.abs(p - 0.1) < 0.002, `albedo from H and D: 1.329 km at H 17.5 gives ${p.toFixed(4)} (0.1)`);
@@ -41,5 +42,13 @@ const greys = new Set(); for (let al = 0.01; al < 1; al += 0.002) greys.add(SB.g
 check(greys.size <= 25, `few greys (${greys.size}), one cached parse each`);
 const rm = readFileSync(join(JS, 'scene/realmodels.js'), 'utf8');
 check(rm.includes("${entry.tint ? `:${entry.tint}` : ''}"), 'realmodels.js caches a file per tint, so one grey does not paint every body');
+// THE REVIEW'S CASES: a companion at its parent's place, 'Oumuamua, a candidate dwarf, a far body, a hazardous asteroid: no route.
+check(SB.smallBodyFor({ id: 'c1', klass: 'moon', layer: 'companions', meta: { atParent: true } }) === null, 'a companion drawn at its parent is not a rock on top of it');
+check(SB.smallBodyFor({ id: 'interstellar-1i', klass: 'asteroid', layer: 'far-bodies', meta: {} }) === null, "'Oumuamua is not a rubble pile");
+check(SB.smallBodyFor({ id: 'cand-1', klass: 'asteroid', layer: 'companions', meta: { farKind: 'candidate' } }) === null, 'a candidate dwarf planet keeps its row');
+check(SB.smallBodyFor({ id: 'pha-1', klass: 'asteroid', layer: 'pha', meta: { diameterKm: 0.3 } }) === null, 'a hazardous asteroid (a no-model layer) gets no route, so its card names no shape');
+// The card says what is drawn: a minor moon drawn as a kind of small body says so, not "none is drawn".
+const cards = readFileSync(join(JS, 'ui/cards.js'), 'utf8');
+check(/if \(klass === 'moon'\) \{[\s\S]{0,400}route\.generic[\s\S]{0,120}objectFamily/.test(cards), "cards.js: a moon drawn as a small body says 'drawn as ... the kind of thing'");
 if (problems.length) { console.error(problems.map((x) => `FAIL ${x}`).join('\n')); process.exit(1); }
 console.log('ok: small bodies (six kinds, tinted by albedo, real shapes and round bodies kept)');

@@ -25,6 +25,8 @@ concurrency:
 env:
   BLENDER_VERSION: "4.5.9"
   BLENDER_URL: "https://download.blender.org/release/Blender4.5/blender-4.5.9-linux-x64.tar.xz"
+  # The tarball's SHA-256, read from the first run (11 Dec 2026); a different file stops the job.
+  BLENDER_SHA256: "dcdc3eca6c9825bb35a8033b689c053f3cb5a9b0cd2a61b2eac2a49436b4ad3d"
 
 jobs:
   build:
@@ -39,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           curl -sSfL "$BLENDER_URL" -o /tmp/blender.tar.xz
-          sha256sum /tmp/blender.tar.xz | tee /tmp/blender.sha256
+          echo "$BLENDER_SHA256  /tmp/blender.tar.xz" | sha256sum -c -
           mkdir -p /opt/blender && tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 >/dev/null
           /opt/blender/blender --version | head -1
@@ -61,8 +63,15 @@ jobs:
             case "$out" in build/*) ;; *) echo "::error::out dir must be under build/: $out"; exit 1;; esac
             mkdir -p "$out/raw"
             echo "::group::$script -> $out"
-            tools/blender/run.sh "tools/blender/$script" "$out/raw" $args 2>&1 | grep -vE '^(Read prefs|Fra:|Blender quit)' || true
+            set +e
+            tools/blender/run.sh "tools/blender/$script" "$out/raw" $args > "$out/blender.log" 2>&1
+            rc=$?
+            set -e
+            grep -vE '^(Read prefs|Fra:|Blender quit)' "$out/blender.log" || true
             echo "::endgroup::"
+            [ "$rc" -eq 0 ] || { echo "::error::$script exited $rc"; exit 1; }
+            grep -q "Traceback" "$out/blender.log" && { echo "::error::$script raised (see the log)"; exit 1; }
+            ls "$out"/raw/*.glb >/dev/null 2>&1 || { echo "::error::$script wrote no .glb"; exit 1; }
           done < tools/blender/runner-job.txt
           for f in $(find build -path '*/raw/*.glb'); do
             dest="$(dirname "$(dirname "$f")")/$(basename "$f")"

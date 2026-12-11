@@ -31,7 +31,7 @@ check(H.drawsOnNoModelLayer({ id: 'shower-x', name: 'Perseids', klass: 'shower',
 const moons = readFileSync(join(JS, 'data/moons.js'), 'utf8');
 check(/drawn: diameterKm !== null \? C\.drawnBig : C\.drawn,/.test(moons) && (moons.match(/drawn: C\.drawn/g) || []).length >= 2, "data/moons.js: a moon's and a companion's `drawn` is a caption (if this changes, recheck the gate)");
 
-// What the gate asks of the routes: a minor moon has no file, Saturn's small moons have theirs.
+// What the gate asks of the routes: a minor moon gets an illustrative small-body file (A1), Saturn's small moons their own.
 const { realModelFor } = await import(pathToFileURL(join(JS, 'scene/realmodels.js')).href);
 const moon = (name) => ({ id: `moon-${name.toLowerCase()}`, name, klass: 'moon', layer: 'moons', meta: { drawn: 'a point on its orbit' } });
 for (const name of ['Himalia', 'Carme', 'Sycorax', 'Psamathe', 'Kiviuq']) { const r = realModelFor(moon(name)) || {}; check(/^smallbody-/.test(String(r.file)) && r.build === 'smallbody', `${name} has no shape of its own, so it is drawn as an illustrative small body (A1), never a satellite: ${JSON.stringify(r)}`); }
