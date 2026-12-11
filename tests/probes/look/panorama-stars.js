@@ -9,7 +9,12 @@ const LY_KM = 9.4607304725808e12;
 const guard = async (name, fn) => { try { await fn(); } catch (e) { out.problems.push(`${name}: ${String((e && e.stack) || e).slice(0, 400)}`); } };
 const snap = async (name, note, ms = 5000) => { await sleep(ms); out.scenes.push({ name, note }); await shot(name, note, 500); };
 try { if (sr.texTiers && sr.texTiers.hold) sr.texTiers.hold(0); } catch { /* not on this build */ }
-await guard('first', async () => { await snap('first-screen', 'the first screen: the sky behind the Earth', 3000); });
+await guard('first', async () => {
+  // the fainter stars arrive after the first visit (where the build has them)
+  await until(() => sr.starfield && sr.starfield.faintCount && sr.starfield.faintCount() > 0, 30000, 500);
+  out.faint = sr.starfield && sr.starfield.faintCount ? sr.starfield.faintCount() : null;
+  await snap('first-screen', 'the first screen: the sky behind the Earth', 3000);
+});
 await guard('ground', async () => {
   const A = await import('/vendor/astronomy.js');
   const DEG = Math.PI / 180;
