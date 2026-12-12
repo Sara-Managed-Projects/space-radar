@@ -21,6 +21,16 @@ try {
   await shot('keyhint-' + innerWidth, 'the gestures card over the pill, live');
   const back = [...document.querySelectorAll('.sr-time__step')].find((s) => /back/i.test(s.getAttribute('aria-label') || ''));
   if (back) { back.click(); await sleep(1500); measure('away'); await shot('keyhint-away-' + innerWidth, 'the clock moved back: the pill grows'); }
+  // a card up: on a phone the hint steps aside (keyhint.css, as the pill does)
+  try {
+    const live = [...document.querySelectorAll('.sr-time__step, .sr-time button')].find((s) => /live|now/i.test((s.getAttribute('aria-label') || '') + (s.innerText || '')));
+    if (live) { live.click(); await sleep(800); }
+    const r = sr.recordById && (sr.recordById('sat-25544') || sr.recordById('iss'));
+    if (r && sr.select) { sr.select(r, { fly: false, undo: false }); await sleep(2500); }
+    const k = document.querySelector('.sr-keyhint');
+    out.cardUp = { cardOpen: document.documentElement.classList.contains('sr-card-open'), hintVisible: !!(k && getComputedStyle(k).visibility !== 'hidden' && k.getBoundingClientRect().height > 0) };
+    await shot('keyhint-card-' + innerWidth, 'a card up');
+  } catch (err) { look.errors.push('card: ' + err); }
   for (const l of out.looks) for (const s of l.steps) if (s.covered > 0) look.errors.push(`${l.label}: "${s.name}" covered by the card (${s.covered} px²)`);
 } catch (err) { look.errors.push('probe: ' + (err && err.stack || err)); }
 return finish(out);
