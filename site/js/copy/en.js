@@ -1521,6 +1521,9 @@ export const COPY = {
     hero: {
       label: 'In three numbers',
       missing: '—',
+      // A hero number of ten million or more is shortened (205.2 million km), so it fits its column at 390 px (12 Dec 2026).
+      million: 'million {u}',
+      billion: 'billion {u}',
       captions: {
         altitude: '{u} up',
         away: '{u} away',

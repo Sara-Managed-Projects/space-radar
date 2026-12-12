@@ -840,6 +840,8 @@ export const COPY = {
     "hero": {
       "label": "三个数字",
       "missing": "—",
+      "million": "百万{u}",
+      "billion": "十亿{u}",
       "captions": {
         "altitude": "高 {u}",
         "away": "距离 {u}",
