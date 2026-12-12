@@ -77,7 +77,7 @@
 #   daily is enough (0.0 to 2 km): JWST 1.8, Voyager 1 and 2, New Horizons, Pioneer 10 and 11, Lucy, Gaia, Spitzer,
 #   Kepler, Euclid 0.4. Not enough: Parker 330 000 km at daily and 7 155 at six-hourly (perihelion), Solar Orbiter
 #   45 000 / 4 271 (Venus flyby 2026-12-24), JUICE 41 000 / 7 350 (Earth flyby 2026-09-28), Europa Clipper 24 000 /
-#   10 583 (Earth flyby 2026-12-03), BepiColombo 58 000 / 20 846, Psyche (a manoeuvre 2027-03-01) and OSIRIS-APEX.
+#   10 583 (Earth flyby 2026-12-03), BepiColombo 58 000 / 20 846 (heliocentric, before it reached Mercury), Psyche (a manoeuvre 2027-03-01) and OSIRIS-APEX.
 #   Those seven take `step: 6 h` (960 rows each); the error is in the few hours round the event, and a few thousand
 #   km at most, on a map where the craft is a dot millions of km from anything. Everything else is under 100 km.
 # The craft round another world keep six hours and a window of 45 days either side: propagate/orbiter.js carries them
@@ -116,7 +116,11 @@ ids:
   - {id: "-49",  name: "Lucy",                       app_id: deep-lucy}
   - {id: "-159", name: "Europa Clipper",             app_id: deep-europa-clipper, step: "'6 h'"}
   - {id: "-28",  name: "JUICE",                      app_id: deep-juice, step: "'6 h'"}
-  - {id: "-121", name: "BepiColombo",                app_id: deep-bepicolombo, step: "'6 h'"}
+  # BepiColombo's MPO (2026-12-12): at Mercury since 21 November 2026, so it is fetched RELATIVE TO MERCURY (500@199) like the
+  # other orbiters. Header read 2026-12-12: "MPO-BepiColombo", revised 8 Dec 2026, ESA's trajectory (bc_mpo_fcp_00250_20181020_20270411_v01),
+  # "data fit through 2026-Dec-07, prediction thereafter", file to 2027-Apr-11. -122..-124 do not exist. Mio (JAXA) has NO
+  # Horizons record, so there is no row for it: data/deepcraft.later.js draws it on MPO's state of 12 December.
+  - {id: "-121", name: "BepiColombo MPO",            app_id: deep-bepicolombo, center: "'500@199'", step: "'6 h'", window: {before: 45d, after: 45d}}
   - {id: "-91",  name: "Hera",                       app_id: deep-hera}
   - {id: "-64",  name: "OSIRIS-APEX",                app_id: deep-osiris-apex, step: "'6 h'"}
   - {id: "-37",  name: "Hayabusa2",                  app_id: deep-hayabusa2}

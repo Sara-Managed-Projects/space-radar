@@ -633,6 +633,8 @@ jobs:
         run: node tests/test_chrome_copy.mjs
       - name: "Russian and Ukrainian address the visitor as вы / ви throughout (accuracy review, 12 Dec 2026)"
         run: node tests/test_copy_polite.mjs
+      - name: "A number the map writes uses the language's decimal sign: RULES.decimal is the locale's, fmt writes it, no sentence takes toFixed (accuracy review, 12 Dec 2026)"
+        run: node tests/test_decimal_sign.mjs
       # Spec 0061 task 6, docs/ui-guide.md section 7: the guard rails a machine can hold without a
       # browser. Every control a builder makes has a name, an icon-only one an aria-label and a
       # tooltip, every icon is the one family's; and every control class resolves to 44 px on the
@@ -1397,7 +1399,7 @@ jobs:
         run: python3 scripts/build-exo-explorer.py --check
       # research train (catalogues): exoplanets: end
       - name: "a first visit: once, three lines that fit, two buttons, one ember (public #241, #287)"
-        run: node tests/test_welcome.mjs
+        run: node tests/test_welcome.mjs && node tests/test_firstpass.mjs
       - name: "the opening shot: six to ten seconds, never twice, any input lands it, the words are the home's (public #287)"
         run: node tests/test_opening.mjs
       - name: "a calm deep sky: exoplanet marks off until asked for, a star's colour reads (public #271)"
@@ -1454,6 +1456,8 @@ jobs:
         run: python3 tests/test_coverage.py
       - name: "the visual classes' mirror for search by kind is the registries' (internal spec 0076 W2-e)"
         run: python3 scripts/gen_visual_classes_js.py --check
+      - name: "every category the map draws has an album for models.spaceradar.ai, each picture of its own category (category catalog, 12 Dec 2026)"
+        run: python3 tests/test_category_album.py
       # 0076 W3-a
       - name: "star clusters as stars: King's profile from Harris's radii, seeded, by tier; the light shared with the glow; Gaia members above the probability cut, measured or modelled depth (internal spec 0076 W3-a, #819, #871)"
         run: node tests/test_globular.mjs

@@ -60,7 +60,7 @@ import * as THREE from '../../vendor/three.module.min.js';
 import * as Astronomy from '../../vendor/astronomy.js';
 import { bvToKelvin, kelvinToRgb } from '../scene/starfield.js';
 import { STAR_LIGHT_GLSL } from '../scene/stretch.js';
-import { COPY, t } from '../copy/en.js';
+import { COPY, t, fmt } from '../copy/en.js';
 import '../copy/en.later.js';
 import {
   GLSL_AIR, DARKNESS, DEFAULT_DARKNESS, refractionDeg, airmass, extinctionTint, flattening,
@@ -1324,7 +1324,7 @@ export function createGroundSky(ctx, env) {
     const stopPx = Math.round(0.9 * Math.min(w, h));
     const shownDeg = eyepiece ? frame.fovDeg * stopPx / h : frame.fovDeg;
     const text = shownDeg >= 1
-      ? t(F.degrees || '{deg}°', { deg: shownDeg >= 10 ? Math.round(shownDeg) : shownDeg.toFixed(1), name })
+      ? t(F.degrees || '{deg}°', { deg: shownDeg >= 10 ? Math.round(shownDeg) : fmt.num(shownDeg, 1), name })
       : t(F.arcmin || '{min}′', { min: Math.round(shownDeg * 60), name });
     if (labels.fov.textContent !== text) labels.fov.textContent = text;
     if (labels.eyepiece.hidden === eyepiece) labels.eyepiece.hidden = !eyepiece;
