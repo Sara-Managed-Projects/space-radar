@@ -30,7 +30,9 @@ for (const id of ['apollo-11', 'apollo-17', 'change-4', 'slim']) {
   sr.select(rec, { fly: true, undo: false });
   await sleep(16000);
   const world = (rec.meta && rec.meta.world) || rec.world || 'moon';
-  const row = { id, name: rec.name, clock: new Date(sr.clock.now()).toISOString(), stage: sr.stage.worldId, sunUpDeg: sunUpDeg(rec, world), exposure: sr.renderer ? sr.renderer.toneMappingExposure : null, middle: await middleBrightness() };
+  const es = sr.worlds && sr.worlds.earthshine ? sr.worlds.earthshine() : null;
+  const camKm = (() => { const p = posOf(rec); return p ? Math.round(sr.camera.position.distanceTo(p) * sr.stage.unitKm) : null; })();
+  const row = { id, name: rec.name, clock: new Date(sr.clock.now()).toISOString(), stage: sr.stage.worldId, sunUpDeg: sunUpDeg(rec, world), exposure: sr.renderer ? sr.renderer.toneMappingExposure : null, middle: await middleBrightness(), cameraKm: camKm, earthshine: es ? { gain: Math.round(es.gain), adapt: Math.round(es.adapt * 100) / 100, drawn: Math.round(es.drawn * 1000) / 1000 } : null };
   out.scenes.push(row);
   await shot(`${id}-as-clicked`, `${rec.name} as a click opens it: ${row.clock}, the Sun ${row.sunUpDeg} degrees up, middle brightness ${row.middle}`, 1500);
   try { sr.select(null); } catch { /* fine */ }

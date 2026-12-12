@@ -1060,10 +1060,14 @@ export const EARTHSHINE_GAIN = 250;
  * The far side never sees the Earth and stays dark at any gain. earthshineAdapt() says how near; the card says how much.
  */
 export const EARTHSHINE_GROUND_GAIN = 1500;
-/** 0 with the camera at half the Moon's radius above it or farther, 1 within a fiftieth of it, smooth in the log between. Pure. */
+/**
+ * 0 with the camera a radius and a half above the Moon or farther (the whole disc beside its crescent keeps 250), 1 within
+ * three tenths of a radius (520 km: a lander framed on a desktop is about 200 km out, on a phone about 400), smooth in the
+ * log between. Pure. (0.02 and 0.5 first: the phone's framing stayed near black, review of public #1696.)
+ */
 export function earthshineAdapt(altitudeOverRadius) {
   if (!Number.isFinite(altitudeOverRadius)) return 0;
-  const lo = Math.log(0.02), hi = Math.log(0.5);
+  const lo = Math.log(0.3), hi = Math.log(1.5);
   const x = (Math.log(Math.max(altitudeOverRadius, 1e-9)) - lo) / (hi - lo);
   return Math.min(1, Math.max(0, 1 - x));
 }

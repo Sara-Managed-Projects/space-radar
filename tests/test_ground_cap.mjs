@@ -46,6 +46,12 @@ check(H.groundCap(5, reach, 0, true) === 5 && H.groundCap(0, reach, unitKm, true
   const s = H.groundCap(want(260, d), reach, unitKm, true, d, 1737.4 / unitKm);
   check(Math.abs(s - want(260, d)) < 1e-12, 'framed from 30 km, the full 260 px budget');
 }
+// On the Moon the band never starts nearer than the Earth's (637 km): a phone frames a lander about 400 km out.
+{
+  const d = 400 / unitKm;
+  const s = H.groundCap(want(260, d), reach, unitKm, true, d, 1737.4 / unitKm);
+  check(Math.abs(s - want(260, d)) < 1e-12, 'a lander framed on a phone, 400 km over the Moon, keeps its size');
+}
 // Zoomed out by hand on the Moon to 150 km (tests/test_flight_size.mjs): nearer than a tenth of its radius, no cap at all.
 {
   const d = 150 / unitKm;

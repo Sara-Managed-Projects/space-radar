@@ -24,10 +24,11 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 // ---- earthshine at the ground
 const Wd = await imp('site/js/scene/worlds.js');
 check(Wd.EARTHSHINE_GAIN === 250 && Wd.EARTHSHINE_GROUND_GAIN === 1500, 'the gains: 250 for the disc, 1 500 at the ground');
-check(Wd.earthshineAdapt(0.5) === 0 && Wd.earthshineAdapt(5) === 0 && Wd.earthshineAdapt(0.02) === 1 && Wd.earthshineAdapt(0.001) === 1, 'adapt: 0 from half a radius up, 1 within a fiftieth');
+check(Wd.earthshineAdapt(1.5) === 0 && Wd.earthshineAdapt(5) === 0 && Wd.earthshineAdapt(0.3) === 1 && Wd.earthshineAdapt(0.1) === 1, 'adapt: 0 from a radius and a half up, 1 within three tenths');
+check(Wd.earthshineAdapt(400 / 1737.4) === 1 && Wd.earthshineAdapt(200 / 1737.4) === 1, 'a lander framed on a phone (400 km) or a desktop (200 km): the whole ground gain');
 {
   let prev = 2, mono = true;
-  for (let a = 0.01; a < 1; a *= 1.3) { const k = Wd.earthshineAdapt(a); if (k > prev + 1e-12) mono = false; prev = k; }
+  for (let a = 0.05; a < 3; a *= 1.3) { const k = Wd.earthshineAdapt(a); if (k > prev + 1e-12) mono = false; prev = k; }
   check(mono, 'adapt falls steadily as the camera rises');
 }
 check(Math.abs(Wd.earthshineGainAt(0) - 250) < 1e-9 && Math.abs(Wd.earthshineGainAt(1) - 1500) < 1e-9, 'the gain at the ends');

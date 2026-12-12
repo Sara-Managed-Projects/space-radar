@@ -311,13 +311,16 @@ export const GROUND_REACH_KM = 5;
  * distance) between. The Earth: 640 km and 2 100 km; the Moon: 170 km and 580 km.
  */
 export const GROUND_NEAR = 0.1, GROUND_FAR = 1 / 3;
+export const GROUND_NEAR_MIN_KM = 637, GROUND_FAR_MIN_KM = 2124;   // the Earth's band, the floor for smaller worlds
 export function groundCap(scale, reach, unitKm, ground, d = Infinity, radius = 0) {
   if (!ground || !(unitKm > 0) || !(scale > 0)) return scale;
   const cap = GROUND_REACH_KM / (unitKm * (reach > 0 ? reach : 0.5));
   if (scale <= cap) return scale;
   let k = 1;
   if (radius > 0 && Number.isFinite(d)) {
-    const lo = Math.log(GROUND_NEAR * radius), hi = Math.log(GROUND_FAR * radius);
+    // never nearer than the Earth's own band (640 to 2 100 km): on the Moon a tenth of the radius is 174 km, and a phone's
+    // framing of a lander (about 400 km out, public #1696 review) would have shrunk the selection it came to see
+    const lo = Math.log(Math.max(GROUND_NEAR * radius, GROUND_NEAR_MIN_KM / unitKm)), hi = Math.log(Math.max(GROUND_FAR * radius, GROUND_FAR_MIN_KM / unitKm));
     k = Math.min(1, Math.max(0, (Math.log(Math.max(d, 1e-12)) - lo) / (hi - lo)));
   }
   return k <= 0 ? scale : Math.exp(Math.log(scale) * (1 - k) + Math.log(cap) * k);
