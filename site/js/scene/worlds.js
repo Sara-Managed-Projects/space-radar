@@ -1051,6 +1051,27 @@ export const EARTH_MEAN_RADIUS_KM = 6371.0;
  * against the sky at 1440 x 900 and is plainly darker than the crescent (planets-lit screenshots).
  */
 export const EARTHSHINE_GAIN = 250;
+/**
+ * AT THE GROUND, THE EYE ADAPTS FURTHER (public #1694). 250 is fitted to the whole disc beside its crescent. A visitor flown to a
+ * landing site on the near side at night stands on that dark ground with nothing sunlit in view, and at 250 the ground and the
+ * lander read near black (brightness 2 of 255 at Apollo 11, look probe lander-light). Down there the eye adapts to earthshine
+ * alone, as the astronauts' did: so the gain rises to EARTHSHINE_GROUND_GAIN with the camera near the ground, 1.19e-4 x 1500 =
+ * 18 % of full sunlight under a full Earth, dim and readable, and still bounded by the Earth's phase (a thin Earth gives little).
+ * The far side never sees the Earth and stays dark at any gain. earthshineAdapt() says how near; the card says how much.
+ */
+export const EARTHSHINE_GROUND_GAIN = 1500;
+/** 0 with the camera at half the Moon's radius above it or farther, 1 within a fiftieth of it, smooth in the log between. Pure. */
+export function earthshineAdapt(altitudeOverRadius) {
+  if (!Number.isFinite(altitudeOverRadius)) return 0;
+  const lo = Math.log(0.02), hi = Math.log(0.5);
+  const x = (Math.log(Math.max(altitudeOverRadius, 1e-9)) - lo) / (hi - lo);
+  return Math.min(1, Math.max(0, 1 - x));
+}
+/** The drawing gain at that adaptation. Pure. */
+export function earthshineGainAt(adapt) {
+  const k = Math.min(1, Math.max(0, adapt || 0));
+  return Math.exp(Math.log(EARTHSHINE_GAIN) * (1 - k) + Math.log(EARTHSHINE_GROUND_GAIN) * k);
+}
 
 /**
  * The Earth's light on the Moon as a share of full sunlight: p (R / d)^2 Phi(alpha). Pure.
@@ -2437,7 +2458,7 @@ export function createWorlds(scene, opts = {}) {
   // Spec 0054: earthshine is off under the frame latch (main.js degrade() calls setLatched).
   let latched = false;
   // The Earth's light on the Moon this frame, as a share of full sunlight before the drawing gain.
-  const earthshineState = { share: 0, phaseDeg: NaN, drawn: 0 };
+  const earthshineState = { share: 0, phaseDeg: NaN, drawn: 0, gain: EARTHSHINE_GAIN, adapt: 0, dir: { x: 0, y: 0, z: 0 } };
   const _moonGeo = { x: 0, y: 0, z: 0 };
   const _sunGeo = { x: 0, y: 0, z: 0 };
   const _moonGeoScene = { x: 0, y: 0, z: 0 };
@@ -2749,9 +2770,11 @@ export function createWorlds(scene, opts = {}) {
             share = earthshineShare(alpha, dm);
             earthshineState.phaseDeg = (alpha * 180) / Math.PI;
             u.uEarthDir.value.set(-_moonGeoScene.x, -_moonGeoScene.y, -_moonGeoScene.z).normalize();
+            earthshineState.dir = { x: u.uEarthDir.value.x, y: u.uEarthDir.value.y, z: u.uEarthDir.value.z };
           }
           earthshineState.share = share;
-          earthshineState.drawn = latched ? 0 : share * EARTHSHINE_GAIN;
+          earthshineState.gain = earthshineGainAt(earthshineState.adapt);
+          earthshineState.drawn = latched ? 0 : share * earthshineState.gain;
           u.uEarthshine.value = earthshineState.drawn;
         }
         if (w.id === 'moon' && mesh.material && mesh.material.uniforms && mesh.material.uniforms.uEclipse) {
@@ -3127,7 +3150,9 @@ export function createWorlds(scene, opts = {}) {
   function setLatched(on) { latched = on !== false; }
 
   /** The Earth's light on the Moon this frame: {share, phaseDeg, drawn}, for the probes and the test. */
-  function earthshine() { return { ...earthshineState }; }
+  function earthshine() { return { ...earthshineState, dir: { ...earthshineState.dir } }; }
+  /** heroes.js, each frame: how near the camera is to the Moon's ground (earthshineAdapt), for the next frame's gain. */
+  function setEarthshineAdapt(k) { earthshineState.adapt = Math.min(1, Math.max(0, Number(k) || 0)); }
 
   /** Where the DISC is, in scene units -- the compressed position, not the true one. */
   function drawnPositionOf(id, out) {
@@ -3345,6 +3370,7 @@ export function createWorlds(scene, opts = {}) {
     eclipse,
     setLatched,
     earthshine,
+    setEarthshineAdapt,
     drawnPositionOf,
     setOrrery, // b200-f2-worlds (forge #145)
     /** This frame's TRUE position (update()'s own answer, not a second ephemeris): scene/worldlights.js. */

@@ -1,4 +1,5 @@
-// lander-light: what a visitor sees on clicking a landing site on the Moon, at the moment the map opens it (public #1694).
+// lander-light: what a visitor sees on clicking a landing site on the Moon, at the moment the map opens it (public #1694), and
+// Chang'e 4 half a lunation on (the far side at night).
 // Apollo 11, Apollo 17, Chang'e 4 and SLIM are each selected and flown to as a click does. Beside each picture: the Sun's
 // height over the site at the clock's moment (degrees, from the site's own up and the Sun's direction), the clock, the
 // stage, the exposure, and the mean brightness of the picture's middle (0 to 255, read back from the canvas), so a dark
@@ -34,6 +35,21 @@ for (const id of ['apollo-11', 'apollo-17', 'change-4', 'slim']) {
   await shot(`${id}-as-clicked`, `${rec.name} as a click opens it: ${row.clock}, the Sun ${row.sunUpDeg} degrees up, middle brightness ${row.middle}`, 1500);
   try { sr.select(null); } catch { /* fine */ }
   await sleep(1500);
+}
+// The far side at night (public #1694): Chang'e 4 half a lunation on, where the Earth is below its horizon and nothing lights it.
+{
+  const rec = sr.recordById('change-4');
+  if (rec) {
+    const t0 = sr.clock.now();
+    sr.clock.goTo(t0 + 14.77 * 86400e3);
+    sr.select(rec, { fly: true, undo: false });
+    await sleep(16000);
+    const row = { id: 'change-4', view: 'half a lunation on', clock: new Date(sr.clock.now()).toISOString(), sunUpDeg: sunUpDeg(rec, 'moon'), middle: await middleBrightness() };
+    out.scenes.push(row);
+    await shot('change-4-far-night', `Chang'e 4 half a lunation on: ${row.clock}, the Sun ${row.sunUpDeg} degrees up, middle brightness ${row.middle}`, 1500);
+    try { sr.select(null); } catch { /* fine */ }
+    sr.clock.goTo(t0);
+  }
 }
 if (out.problems.length) out.fail = out.problems.join('; ');
 return finish(out);

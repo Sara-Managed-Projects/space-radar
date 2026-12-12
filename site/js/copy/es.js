@@ -1877,6 +1877,15 @@ export const COPY = {
     title: "Iluminar el modelo de forma uniforme, para poder verlo en la sombra. No es la luz real.",
     note: "Nuestra lámpara, no la luz real."
   },
+  night: {
+    line: "Es de noche aquí: el Sol está {deg}° bajo el horizonte y sale {when}.",
+    unknown: "más tarde",
+    earthshine: "Hasta entonces el suelo lo ilumina la luz cenicienta, la luz de la propia Tierra, dibujada {n} veces más brillante de lo que la captaría una cámara, más o menos como la ve un ojo acostumbrado a la oscuridad.",
+    earthshinePlain: "Hasta entonces el suelo lo ilumina la luz cenicienta, la luz de la propia Tierra.",
+    farSide: "La Tierra está bajo el horizonte de este lugar y no le llega luz cenicienta: la noche es oscura.",
+    go: "Ir al amanecer",
+    goTitle: "Llevar el reloj al próximo amanecer en este lugar",
+  },
   "frame": {
     "label": "Girar con él",
     "title": "Pulsado, la cámara gira con este mundo y el mismo suelo sigue a la vista. Sin pulsar, la cámara se queda quieta respecto a las estrellas."
