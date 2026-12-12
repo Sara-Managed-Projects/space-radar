@@ -411,7 +411,8 @@ sources:
     account: none
     cost: none
     offline: shipped
-    checked: 2026-10-16
+    checked: 2026-12-13
+    hold: "Held OFF on every surface since 2026-12-13 until ESA answers a commercial-use request (data.licences@esa.int): site/js/data/safe.js GAIA_HOLD = deep clusters and localdust, heroes lmc and smc, catalogue part catalogue-oc (its files moved to held/gaia/, not deployed). The licence page and the ESDC terms read again 2026-12-13: CC BY-NC 3.0 IGO; commercial use includes use that directly or indirectly generates a financial gain. Note: side-session-notes gaia-licence-2026-12-13.md (legal). Lift a layer only with ESA's written answer recorded here."
     pins:
       - {file: site/data/deep/lmc-density.bin, sha256: e18e52449d5a904912d9d60df14fdbac71edc895b3ca35a50312591642c1ad47}
   # 0076 W3-a
@@ -578,7 +579,7 @@ sources:
     checked: 2026-10-28
     pins:
       - {file: site/data/deep/catalogue.bin, sha256: 59b27eb97d399bf0532a675aa111b942c8c6f2aab24dcff8a7fa4da4603ee0ab}
-      - {file: site/data/deep/catalogue-oc.bin, sha256: f0f86d58ae1e49fecb2f629748aa6a9047c439eecc531947a9f71ca7b0c77388}
+      - {file: held/gaia/catalogue-oc.bin, sha256: f0f86d58ae1e49fecb2f629748aa6a9047c439eecc531947a9f71ca7b0c77388}
   - id: harris-mwgc
     name: Harris, Catalog of Parameters for Milky Way Globular Clusters (1996, 2010 edition), mwgc.dat
     match: ["https://physwww.mcmaster.ca/~harris/mwgc.dat"]

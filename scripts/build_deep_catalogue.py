@@ -10,7 +10,7 @@ clusters, baked into compact quantised files that the page fetches on demand (sc
 Raw downloads live in ~/.cache/spaceradar-src/a2 (never committed). Output, two files and a manifest each:
 
   site/data/deep/catalogue.bin + catalogue.json     OpenNGC + Harris + Green        (CC BY-SA 4.0 and the open terms below)
-  site/data/deep/catalogue-oc.bin + catalogue-oc.json   Hunt & Reffert 2023 open clusters, Gaia DR3 derived (CC BY-NC 3.0 IGO)
+  held/gaia/catalogue-oc.bin + catalogue-oc.json   (held off the deploy since 2026-12-13: Gaia hold) Hunt & Reffert 2023 open clusters, Gaia DR3 derived (CC BY-NC 3.0 IGO)
 
 The two are apart so each file has one licence. A cluster that OpenNGC also lists keeps its OpenNGC row in the first
 file; the second file holds only Hunt & Reffert's distance for it (`overlay`), so no OpenNGC datum sits in a
@@ -68,6 +68,7 @@ DSO = ROOT / "site/data/dso.json"
 LV = ROOT / "site/data/deep/localvolume.json"
 CONS = ROOT / "site/data/constellation-names.json"
 OUT = ROOT / "site/data/deep"
+HELD = ROOT / "held" / "gaia"  # the Gaia-only open clusters: held off the deploy since 2026-12-13 (site/js/data/safe.js GAIA_HOLD)
 CACHE = Path.home() / ".cache" / "spaceradar-src" / "a2"
 HR_CACHE = Path.home() / "space-radar-handoff" / "release-1.2" / "W3-a" / "cache" / "hr23-clusters.tsv"
 UA = "space-radar-build/1.0 (https://github.com/Sara-Managed-Projects/space-radar)"
@@ -696,8 +697,9 @@ def write(bins):
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "catalogue.bin").write_bytes(main_bin)
     (OUT / "catalogue.json").write_text(json.dumps(main_man, separators=(",", ":"), ensure_ascii=False))
-    (OUT / "catalogue-oc.bin").write_bytes(oc_bin)
-    (OUT / "catalogue-oc.json").write_text(json.dumps(oc_man, separators=(",", ":"), ensure_ascii=False))
+    HELD.mkdir(parents=True, exist_ok=True)
+    (HELD / "catalogue-oc.bin").write_bytes(oc_bin)
+    (HELD / "catalogue-oc.json").write_text(json.dumps(oc_man, separators=(",", ":"), ensure_ascii=False))
     print(f"catalogue.bin {len(main_bin)} B, {main_man['count']} rows; catalogue-oc.bin {len(oc_bin)} B, {oc_man['count']} rows + {len(oc_man['overlay'])} overlay")
     print(json.dumps(main_man["totals"]))
     print(json.dumps(oc_man["totals"]))
@@ -707,8 +709,9 @@ def write(bins):
 def check():
     bad = 0
     for stem in ("catalogue", "catalogue-oc"):
-        m = json.loads((OUT / f"{stem}.json").read_text())
-        b = (OUT / f"{stem}.bin").read_bytes()
+        d = HELD if stem == "catalogue-oc" else OUT
+        m = json.loads((d / f"{stem}.json").read_text())
+        b = (d / f"{stem}.bin").read_bytes()
         ok = len(b) == m["bytes"] == 16 + STRIDE * m["count"] and hashlib.sha256(b).hexdigest() == m["sha256"] and len(m["names"]) == m["count"]
         print(stem, "ok" if ok else "STALE")
         bad += 0 if ok else 1

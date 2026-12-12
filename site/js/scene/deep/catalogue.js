@@ -550,7 +550,7 @@ async function fetchPart(base, stem) {
 
 /** The two files from the same origin; the open clusters' file may fail without the rest. */
 async function fetchFiles(base) {
-  const [main, oc] = await Promise.all([fetchPart(base, 'catalogue'), fetchPart(base, 'catalogue-oc').catch((e) => { console.warn('deep: the open clusters did not load', e); return null; })]);
+  const [main, oc] = await Promise.all([fetchPart(base, 'catalogue'), (hides('catalogueParts', 'catalogue-oc') ? Promise.resolve(null) : fetchPart(base, 'catalogue-oc')).catch((e) => { console.warn('deep: the open clusters did not load', e); return null; })]);
   return { main, oc };
 }
 

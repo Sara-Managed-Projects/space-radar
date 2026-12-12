@@ -30,7 +30,7 @@ await settle(1500);
 out.seen.doors = await until(() => visible('.sr-catentry [data-cat="launches"]'), 60000);
 into('.sr-catentry', 'center');
 await settle(800);
-await snap('doors-earth', 'the Earth tab: Catalogues, Every launch since 1957');
+await snap('doors-earth', 'the Earth tab: Catalogues, Every orbital and deep-space launch since 1957');
 
 // 1. the launch archive
 out.seen.launches = await open('launches');

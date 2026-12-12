@@ -2205,14 +2205,20 @@ Everything here is drawn only in the sky from the ground and fetched only there
 the source for fainter stars. Its terms were read on 2026-10-07
 (<https://www.cosmos.esa.int/web/gaia-users/license>,
 <https://www.cosmos.esa.int/web/esdc/terms-and-conditions>): data from ESA's science archives are
-distributed under **CC BY-NC 3.0 IGO**, with commercial use only by request to ESA. This site ships
-nothing under a non-commercial licence (the same rule that left out one sky culture in §3i and two
-voices in §9), so nothing was downloaded from the Gaia archive and nothing here is a cut of it.
-(Since 2026-10-15 one file is: the LMC's map in §3l, counted from Gaia DR3, which keeps ESA's
-non-commercial term.)
+distributed under **CC BY-NC 3.0 IGO**, with commercial use only by request to ESA. Nothing in this
+section was downloaded from the Gaia archive. **Gaia elsewhere, and the hold (2026-12-13).** Some
+deep-sky layers (the Magellanic Clouds' star counts, §3l; the member stars of open and globular
+clusters; the local 3D dust map; the Gaia-only open clusters) are derived from ESA's Gaia data, which
+ESA distributes under CC BY-NC 3.0 IGO. Space Radar sells optional plans, so this is commercial use:
+ESA's terms count use that "directly or indirectly generates a financial gain". We have asked ESA for
+permission (data.licences@esa.int). Until it answers, those layers are **held off on every surface**
+(`site/js/data/safe.js` `GAIA_HOLD`; `registry/asset_sources.yaml`, row `esa-gaia`, `hold:`), and the
+Gaia-only open clusters are not deployed (their files sit in `held/gaia/`). They will be removed or
+replaced if permission is not given. They are also excluded from the Ultra commercial licence and
+the commercial-safe view. Credit: ESA/Gaia/DPAC.
 AT-HYG is a compilation its author publishes under CC BY-SA 4.0, as he does the HYG database of
 §3c; its positions and magnitudes for these stars are Tycho-2's and Hipparcos's, and it uses Gaia
-DR3 for distances, and `site/data/stars3d-athyg/` carries those distances (registry/asset_sources.yaml, the AT-HYG row); ESA's own term for Gaia data is non-commercial (above), which a share-alike compilation does not lift. **If you build something commercial on this
+DR3 for distances, and `site/data/stars3d-athyg/` carries those distances (registry/asset_sources.yaml, the AT-HYG row); ESA's own term for Gaia data is non-commercial (above), which a share-alike compilation does not lift. AT-HYG stays on the map under its own licence while ESA's answer is awaited, and it is named in the same request to ESA. **If you build something commercial on this
 repository, read both sets of terms yourself**: a share-alike compilation does not settle what
 ESA's terms mean for the catalogues inside it, and we are not lawyers. Credit to keep wherever
 the stars are shown with credits: *Stars: HYG v4.4 and AT-HYG v4.0, David Nash, CC BY-SA 4.0;
@@ -5128,18 +5134,18 @@ archive (<https://www.cosmos.esa.int/web/esdc/terms-and-conditions>). A non-comm
 CC BY-SA file, so nothing was downloaded from the archive for this and the 3D map has no Gaia DR3 tier.
 <!-- b200-f10-stars3d: end -->
 
-## 3f. Every orbital launch since 1957 — GCAT, CC BY 4.0 (read 2026-11-24)
+## 3f. Every orbital and deep-space launch since 1957 — GCAT, CC BY 4.0 (read 2026-11-24)
 
 The launch archive (`site/js/ui/launcharchive.js`, `site/data/launches.json`, the saved copy `gcat-launches`, the pages under
-`/launches/`) is GCAT's launch list cut to the orbital launch attempts, and GCAT's site table for where each site is.
+`/launches/`) is GCAT's launch list cut to the orbital (LaunchCode O) and deep-space (D) launch attempts, and GCAT's site table for where each site is.
 
 - **Credit line:** Launches: GCAT (CC BY 4.0), J. McDowell, planet4589.org/space/gcat
 - **Citation, as GCAT asks for it:** McDowell, Jonathan C., 2020. General Catalog of Artificial Space Objects, Release 1.8.9,
   https://planet4589.org/space/gcat
 - **Licence:** "GCAT is released under the Creative Commons CC-BY licence. You are free to use the data in GCAT as long as you
   include a citation to it" (https://planet4589.org/space/gcat/, read 2026-11-24), CC BY 4.0.
-- **Files read:** `tsv/launch/launch.tsv` (the rows whose LaunchCode starts with O) and `tsv/tables/sites.tsv`.
-- **What we changed:** rows that are not orbital attempts are left out; the date is written as ISO to the precision GCAT gives;
+- **Files read:** `tsv/launch/launch.tsv` (the rows whose LaunchCode starts with O or D) and `tsv/tables/sites.tsv`.
+- **What we changed:** rows that are not orbital or deep-space launches (suborbital flights, missile and rocket tests, near-orbital tests, launches from the Moon) are left out; the date is written as ISO to the precision GCAT gives;
   the vehicle and its variant are joined; GCAT's state codes are mapped to ISO 3166 codes for the country's name. Nothing is
   filled or corrected. The arcs the replay draws are ours and illustrative (`site/js/scene/launcharcs.js` says how).
 

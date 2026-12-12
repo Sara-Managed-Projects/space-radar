@@ -16,17 +16,19 @@ const want = (new URLSearchParams(location.search).get('lookSubject') || '').spl
 const classes = VISUAL_CLASSES.filter((c) => c.album && c.album.length && (!want.length || want.includes(c.id)));
 
 // The canvas alone: every element but the canvas hidden by one style sheet, taken away after the picture.
-const bare = (on) => {
+const bare = (on, labels = false) => {
   let st = document.getElementById('look-album-bare');
   if (on && !st) {
     st = document.createElement('style');
     st.id = 'look-album-bare';
-    st.textContent = 'body *{visibility:hidden !important} #stage{visibility:visible !important}';   // the map's own canvas only: not the legends' swatches
+    // the map's own canvas only: not the legends' swatches; with `labels`, the names it writes over the scene too (#labels)
+    st.textContent = 'body *{visibility:hidden !important} #stage{visibility:visible !important}' + (labels ? ' #labels, #labels *{visibility:visible !important} #labels .label[data-klass="star"], #labels .label[data-klass="star"] *{visibility:hidden !important}' : '');   // the names of the thing photographed, not the stars' names behind it
     document.head.appendChild(st);
   } else if (!on && st) st.remove();
 };
 
 const layersOn = new Set();
+let bandOn = false;
 const LY_KM = 9.4607304725808e12, AU_KM = 1.495978707e8, OBL = 23.4392911 * Math.PI / 180;
 const PROP = await import(new URL('./js/propagate/index.js', document.baseURI).href);
 /** A record's place in the scene now: its `pos` when it carries one, else propagated (a site on the ground). */
@@ -44,6 +46,8 @@ const dirOf = (ra, dec) => {
 /** A camera stood where the app draws a thing a visitor reaches by flying (the album entry's `view`). */
 async function stand(id, v) {
   try { sr.select(null); } catch { /* fine */ }
+  // a band of the sky's other light (What to show: Other light), set whole and set back after the picture
+  if (v.band) { try { sr.otherLight.set(v.band, 1, null); bandOn = true; } catch (e) { look.warns.push('band: ' + e); } }
   if (v.layer && !sr.isLayerOn(v.layer)) { sr.setLayerOn(v.layer, true); layersOn.add(v.layer); }
   try { if (sr.loadAfterFirstVisit && sr.laterLayersLoaded && !sr.laterLayersLoaded()) await sr.loadAfterFirstVisit(); } catch (e) { look.warns.push('later layers: ' + e); }
   try { if (sr.wantDeep) await sr.wantDeep(); } catch (e) { look.warns.push('wantDeep: ' + e); }
@@ -64,7 +68,8 @@ async function stand(id, v) {
     if (v.sunlit && v.stage && sr.worlds.meshFor(v.stage)) {
       const up = () => { const p = sceneOf(r); const c = sr.worlds.meshFor(v.stage).position; return unit({ x: p.x - c.x, y: p.y - c.y, z: p.z - c.z }); };
       let best = null; const t0 = sr.clock.now();
-      for (let k = 0; k < 24; k++) { sr.clock.goTo(t0 + k * 3600e3); await sleep(150); const u = up(), s = sunward(v.stage); const c = u.x * s.x + u.y * s.y + u.z * s.z; if (!best || c > best.c) best = { c, t: t0 + k * 3600e3 }; }
+      const step = v.stage === 'earth' ? 3600e3 : 86400e3;   // the Earth turns in a day; the Moon's day is 29.5 of ours
+      for (let k = 0; k < (v.stage === 'earth' ? 24 : 30); k++) { sr.clock.goTo(t0 + k * step); await sleep(150); const u = up(), s = sunward(v.stage); const c = u.x * s.x + u.y * s.y + u.z * s.z; if (!best || c > best.c) best = { c, t: t0 + k * step }; }
       sr.clock.goTo(best.t); await sleep(500);
     }
     if (v.select) { sr.select(r, { fly: true, undo: false }); await sleep(9000); }
@@ -117,12 +122,13 @@ for (const c of classes) {
     if (!got) { look.missing.push(`${c.id}: ${id}`); continue; }
     shown += 1;
     await sleep(shown === 1 ? 20000 : 14000);   // the first of a category may wait for its stage and its model to load
-    bare(true);
+    bare(true, !!(typeof entry !== 'string' && entry.view && entry.view.labels));
     await shot(`album-${c.id}-${n}`, `${c.title}: ${id} (${got.how}${got.how === 'record' ? '' : ': ' + got.shown})`, 800);
     bare(false);
     cat.pictures.push({ n, id, ...got });
     for (const l of layersOn) { try { sr.setLayerOn(l, false); } catch { /* fine */ } }
     layersOn.clear();
+    if (bandOn) { try { sr.otherLight.set(null, 1, null); } catch { /* fine */ } bandOn = false; }
   }
   // a category none of whose entries the app shows yet (the microwave background, the cosmic web: each needs its own camera) is
   // listed, not failed; a run that photographs nothing at all fails
