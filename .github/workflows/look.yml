@@ -296,6 +296,7 @@ jobs:
           [ "$PROBE" = "language" ] && url="$url&lang=es"
           [ "$PROBE" = "mtnote" ] && url="$url&lang=${SUBJECT:-es}"
           [ "$PROBE" = "momentlang" ] && url="$url&lang=${SUBJECT:-uk}"
+          [ "$PROBE" = "funnel" ] && url="$url&lang=${SUBJECT:-en}"
           flags="--width=$WIDTH --height=$HEIGHT --block=celestrak.org,ll.thespacedevs.com --shot-dir=look-out"
           [ "$MOBILE" = "true" ] && flags="$flags --mobile"
           # forge #14: `boot-profile` is the boot under the CPU profiler; the file is kept with the pictures.
