@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [firstpass-live]
+        part: [remind-live]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -545,8 +545,26 @@ jobs:
             timeout 300 node tools/cdp.mjs "$href" tests/probes/live-perf/remindpage.js --width=1440 --height=900 --net=4g --shot-dir=out/rp-1440 </dev/null > out/rp-1440.json 2>/dev/null
             echo "rp 1440 $(tr -d '\n' < out/rp-1440.json | cut -c1-1500)"
           fi
+      - name: The reminders page Remind me should open (/reminders/?add=), and the card again at 1440
+        if: matrix.part == 'remind-live'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          P="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          start=$(( ( $(date +%s) + 86400 ) * 1000 ))
+          q="add=pass%3A25544%3A$start%3ASW-E&from=firstpass&city=London"
+          for l in en de; do
+            pre="/$l"; [ $l = en ] && pre=""
+            timeout 300 node tools/cdp.mjs "https://account.spaceradar.ai$pre/reminders/?$q" tests/probes/live-perf/remindpage.js $P --shot-dir=out/rp-$l-390 </dev/null > out/rp-$l-390.json 2>/dev/null
+            echo "rp $l 390 $(tr -d '\n' < out/rp-$l-390.json | cut -c1-1500)"
+            timeout 300 node tools/cdp.mjs "https://account.spaceradar.ai$pre/reminders/?$q" tests/probes/live-perf/remindpage.js --width=1440 --height=900 --net=4g --shot-dir=out/rp-$l-1440 </dev/null > out/rp-$l-1440.json 2>/dev/null
+            echo "rp $l 1440 $(tr -d '\n' < out/rp-$l-1440.json | cut -c1-1500)"
+          done
+          timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/fpcard.js --width=1440 --height=900 --net=4g --not-automated --timezone=Europe/London --shot-dir=out/fp-1440 </dev/null > out/fp-1440.json 2>/dev/null
+          echo "fp 1440 $(tr -d '\n ' < out/fp-1440.json | cut -c1-400)"
       - name: Walk
-        if: matrix.part != 'firstpass-live' && matrix.part != 'plan-link' && matrix.part != 'savedata-live' && matrix.part != 'licence-live' && matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
+        if: matrix.part != 'remind-live' && matrix.part != 'firstpass-live' && matrix.part != 'plan-link' && matrix.part != 'savedata-live' && matrix.part != 'licence-live' && matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
           PART: ${{ matrix.part }}
         run: |
