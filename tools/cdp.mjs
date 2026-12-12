@@ -125,6 +125,8 @@ const PROFILE = arg('profile', '');
 // is set on the page's session and a worker's fetches are not in it). The app then has no internet
 // at all, whatever host it asks.
 const ONLY_LOCAL = process.argv.includes('--only-local');
+// --host-rules='MAP x.spaceradar.ai 127.0.0.1': a test name for a local proxy, so a host check sees a spaceradar.ai page
+const HOST_RULES = arg('host-rules', '');
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const profile = PROFILE || mkdtempSync(join(tmpdir(), 'cdp-'));
 const chrome = spawn(CHROME, [
@@ -139,6 +141,7 @@ const chrome = spawn(CHROME, [
   '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
   '--disable-backgrounding-occluded-windows', '--no-first-run', '--no-default-browser-check',
   ...(AUTOPLAY ? ['--autoplay-policy=no-user-gesture-required'] : []),
+  ...(HOST_RULES ? [`--host-resolver-rules=${HOST_RULES}`] : []),
   ...(ONLY_LOCAL ? ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1'] : []),
   'about:blank',
 ], { stdio: ['ignore', 'ignore', 'pipe'] });
