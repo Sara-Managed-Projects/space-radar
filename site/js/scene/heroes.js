@@ -37,7 +37,8 @@ export function noModelLetsThrough(record, hasFile) {
   return !!hasFile(record);
 }
 // The route question is asked once a record (realModelFor walks a hundred name rows): this runs every frame for every record of
-// every small no-model layer, and only a moon can have a file here today.
+// every small no-model layer. Only a moon is let through by a file (A1: Saturn's small moons and the small-body kinds); an asteroid on
+// a no-model layer (the hazardous ones) stays a mark, and data/smallbodies.js gives it no route either.
 const _fileRoute = new WeakMap();
 function hasFileRoute(record) {
   if (record.klass !== 'moon') return false;

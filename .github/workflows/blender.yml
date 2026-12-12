@@ -1,0 +1,85 @@
+name: blender
+
+# BLENDER ON A RUNNER (11 Dec 2026, the laptop load rule: Blender jobs and renders run on GitHub, never on the laptop).
+#
+# Push a branch named `blender/<anything>` whose tree has `tools/blender/runner-job.txt`: one line per job,
+#   <script under tools/blender/> <out dir under build/> [args...]
+# The runner fetches Blender (official tarball, pinned version and SHA-256 below), runs each job headless with
+# tools/blender/run.sh, packs every .glb it wrote with tools/blender/pack-glb.mjs (gltf-transform and meshoptimizer installed
+# into a throwaway folder, pinned), and uploads build/ as the artefact `blender-out`. Nothing is committed; the author copies
+# the packed files into site/models/ on the real branch and reviews them there.
+#
+#   git push origin HEAD:blender/stages
+#   gh run download <id> -n blender-out
+on:
+  push:
+    branches: ["blender/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BLENDER_VERSION: "4.5.9"
+  BLENDER_URL: "https://download.blender.org/release/Blender4.5/blender-4.5.9-linux-x64.tar.xz"
+  # The tarball's SHA-256, read from the first run (11 Dec 2026); a different file stops the job.
+  BLENDER_SHA256: "dcdc3eca6c9825bb35a8033b689c053f3cb5a9b0cd2a61b2eac2a49436b4ad3d"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Blender
+        run: |
+          set -euo pipefail
+          curl -sSfL "$BLENDER_URL" -o /tmp/blender.tar.xz
+          echo "$BLENDER_SHA256  /tmp/blender.tar.xz" | sha256sum -c -
+          mkdir -p /opt/blender && tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 >/dev/null
+          /opt/blender/blender --version | head -1
+      - name: The packer's two libraries, in a throwaway folder
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kit && cd /tmp/kit && npm init -y >/dev/null
+          npm install --no-audit --no-fund @gltf-transform/core@4.5.0 @gltf-transform/extensions@4.5.0 @gltf-transform/functions@4.5.0 meshoptimizer@0.22.0 >/dev/null
+      - name: The jobs
+        env:
+          BLENDER: /opt/blender/blender
+        run: |
+          set -euo pipefail
+          [ -f tools/blender/runner-job.txt ] || { echo "::error::no tools/blender/runner-job.txt on this branch"; exit 1; }
+          mkdir -p build
+          while read -r script out args; do
+            [ -z "${script:-}" ] && continue
+            case "$script" in \#*) continue;; esac
+            case "$out" in build/*) ;; *) echo "::error::out dir must be under build/: $out"; exit 1;; esac
+            mkdir -p "$out/raw"
+            echo "::group::$script -> $out"
+            set +e
+            tools/blender/run.sh "tools/blender/$script" "$out/raw" $args > "$out/blender.log" 2>&1
+            rc=$?
+            set -e
+            grep -vE '^(Read prefs|Fra:|Blender quit)' "$out/blender.log" || true
+            echo "::endgroup::"
+            [ "$rc" -eq 0 ] || { echo "::error::$script exited $rc"; exit 1; }
+            grep -q "Traceback" "$out/blender.log" && { echo "::error::$script raised (see the log)"; exit 1; }
+            ls "$out"/raw/*.glb >/dev/null 2>&1 || { echo "::error::$script wrote no .glb"; exit 1; }
+          done < tools/blender/runner-job.txt
+          for f in $(find build -path '*/raw/*.glb'); do
+            dest="$(dirname "$(dirname "$f")")/$(basename "$f")"
+            (cd /tmp/kit && node "$GITHUB_WORKSPACE/tools/blender/pack-glb.mjs" "$GITHUB_WORKSPACE/$f" "$GITHUB_WORKSPACE/$dest")
+          done
+          find build -name '*.glb' -not -path '*/raw/*' -printf '%f %s\n' | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-out
+          path: build/
+          retention-days: 14

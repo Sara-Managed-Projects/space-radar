@@ -1095,7 +1095,9 @@ export const LAYERS = [
     // Mirrors registry/layers.yaml `moons` (release 1.5.0, internal i#1061). 439 moons of Jupiter, Saturn, Uranus, Neptune and
     // Pluto that worlds.yaml has no row for; site/data/moons.json, built into records by data/moons.js, which is fetched with
     // the layer (after the first visit: main.js LATER_LAYERS). `noModel`: nobody has a shape for most of them, and a satellite
-    // bus drawn on a 3 km rock would be the one lie this layer could tell; the glyph is the honest drawing and the card says so.
+    // bus drawn on a 3 km rock would be the one lie this layer could tell. A moon whose route names a file is drawn anyway (scene/heroes.js
+    // drawsOnNoModelLayer): Saturn's small moons in their Cassini shapes and, since A1, the others as one of six kinds of small body,
+    // which their cards call the kind of thing, not that moon (data/smallbodies.js).
     id: 'moons',
     display: 'Moons of the planets',
     klass: 'moon',

@@ -285,6 +285,7 @@ assert.equal(colourRoute(root([])), 'class', 'a model with no materials keeps th
   // the path is read from that module, so a renamed file or a deleted loader shows up here.
   { const look = readFileSync(join(ROOT, 'site/js/scene/cometlook.js'), 'utf8'); for (const m of look.matchAll(/models\/([A-Za-z0-9_.-]+\.glb)/g)) routed.add(m[1]); }
   // D1 (debris): a fragment picks one of the piece files by its number (data/debrispieces.js debrisPieceFor), not by a table row.
+  { const sb = readFileSync(join(ROOT, 'site/js/data/smallbodies.js'), 'utf8'); for (const m of sb.matchAll(/file: '([A-Za-z0-9_.-]+\.glb)'/g)) routed.add(m[1]); } // A1
   { const dp = readFileSync(join(ROOT, 'site/js/data/debrispieces.js'), 'utf8'); for (const m of dp.matchAll(/file: '([A-Za-z0-9_.-]+\.glb)'/g)) routed.add(m[1]); }
   const shipped = readdirSync(join(ROOT, 'site/models')).filter((n) => n.endsWith('.glb'));
   const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');

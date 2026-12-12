@@ -24,17 +24,17 @@ check(H.noModelLetsThrough({ meta: { drawn: true } }, no) === true, 'drawn: true
 check(H.noModelLetsThrough({ meta: { drawn: 'a point on its orbit, shown at a size of its own' } }, no) === false, 'a caption string in `drawn` is not a model');
 check(H.noModelLetsThrough({ meta: {} }, yes) === true, 'a record whose route names a file is drawn');
 check(H.noModelLetsThrough(null, yes) === false, 'no record, nothing');
-check(H.drawsOnNoModelLayer({ id: 'moon-x', name: 'Himalia', klass: 'moon', meta: { drawn: 'caption' } }) === false, 'Himalia is not drawn');
+check(H.drawsOnNoModelLayer({ id: 'moon-x', name: 'Himalia', klass: 'moon', meta: { drawn: 'caption', diameterKm: 140 } }) === true, 'Himalia is drawn, as a small body (A1), never a satellite');
 check(H.drawsOnNoModelLayer({ id: 'moon-janus', name: 'Janus', klass: 'moon', meta: { drawn: 'caption' } }) === true, 'Janus is drawn in its Cassini shape');
 check(H.drawsOnNoModelLayer({ id: 'shower-x', name: 'Perseids', klass: 'shower', meta: {} }) === false, 'a meteor shower is not drawn, and costs no route lookup');
 
 const moons = readFileSync(join(JS, 'data/moons.js'), 'utf8');
 check(/drawn: diameterKm !== null \? C\.drawnBig : C\.drawn,/.test(moons) && (moons.match(/drawn: C\.drawn/g) || []).length >= 2, "data/moons.js: a moon's and a companion's `drawn` is a caption (if this changes, recheck the gate)");
 
-// What the gate asks of the routes: a minor moon has no file, Saturn's small moons have theirs.
+// What the gate asks of the routes: a minor moon gets an illustrative small-body file (A1), Saturn's small moons their own.
 const { realModelFor } = await import(pathToFileURL(join(JS, 'scene/realmodels.js')).href);
 const moon = (name) => ({ id: `moon-${name.toLowerCase()}`, name, klass: 'moon', layer: 'moons', meta: { drawn: 'a point on its orbit' } });
-for (const name of ['Himalia', 'Carme', 'Sycorax', 'Psamathe', 'Kiviuq']) check(!((realModelFor(moon(name)) || {}).file), `${name} has no shape file, so it gets no model (and never a satellite)`);
+for (const name of ['Himalia', 'Carme', 'Sycorax', 'Psamathe', 'Kiviuq']) { const r = realModelFor(moon(name)) || {}; check(/^smallbody-/.test(String(r.file)) && r.build === 'smallbody', `${name} has no shape of its own, so it is drawn as an illustrative small body (A1), never a satellite: ${JSON.stringify(r)}`); }
 for (const name of ['Janus', 'Epimetheus', 'Helene']) check(!!((realModelFor(moon(name)) || {}).file), `${name} keeps its Cassini shape file`);
 
 if (problems.length) {

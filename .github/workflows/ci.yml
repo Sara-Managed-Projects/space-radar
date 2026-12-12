@@ -862,6 +862,8 @@ jobs:
         run: node tests/test_debris.mjs
       - name: A minor moon is never drawn as a satellite (3D audit)
         run: node tests/test_moon_hero_gate.mjs
+      - name: An asteroid or a minor moon with no shape of its own is one of six kinds of small body, in its albedo's grey (collection A1)
+        run: node tests/test_small_bodies.mjs
       - name: A fragment drawn as one kind of piece its parent would leave, tumbling (collection D1, debris)
         run: node tests/test_debris_pieces.mjs
       - name: The spent stages of collection D2 each on its own catalogue name, each file at its row's length
