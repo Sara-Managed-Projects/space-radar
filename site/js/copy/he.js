@@ -7584,7 +7584,7 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} ניסיונות שיגור למסלול סביב כדור הארץ ומעבר לו. בחרו אחד כדי לטוס לאתר השיגור שלו.",
+  "lead": "{n} ניסיונות שיגור מאז ספוטניק 1, למסלול סביב כדור הארץ ומעבר לו. בחרו אחד כדי לטוס לאתר השיגור שלו.",
   "tableLabel": "ניסיונות שיגור",
   "columns": {
     "date": "תאריך (UTC)",

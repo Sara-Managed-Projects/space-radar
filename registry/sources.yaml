@@ -782,7 +782,15 @@ sources:
   # Artificial Space Objects, keeps one launch list of everything since 1942: 76 062 rows and 13.8 MB on 2026-12-11, of which
   # 7 243 are orbital attempts (LaunchCode O*) and 229 deep-space launches (D*: the Moon, the planets, heliocentric orbits and
   # escape), kept since 2026-12-12 after reading GCAT's LaunchCode notes (lcols.html); N, X and the suborbital codes are left out,
-  # gcat_launch.py says why. TERMS, read 2026-11-24 on https://planet4589.org/space/gcat/ : "GCAT is
+  # gcat_launch.py says why.
+  # OUTCOMES WE SHOW ARE GCAT'S, where it differs from Wikipedia (read 2026-12-12, operators' own words): Starship flight 9
+  # (2025-05-27, GCAT S) -- SpaceX's flight 9 report (spacex.com/updates/starship-flight-9, 15 Aug 2025) says the ship "completed the ascent
+  # burn, achieving the planned velocity and SECO", then skipped the payload deploy (door loads) and was lost in reentry, and calls the
+  # booster's landing-burn end "the failure"; GCAT's S is propulsive success only (its lcols note), Wikipedia's "failure" is the whole
+  # mission. Ariane 62 debut VA262 (2024-07-09, GCAT S) -- ESA's post-launch update (31 Jul 2024): liftoff, staging, the Vinci
+  # reignition, the circularising burn and all satellite separations met; the APU's second run aborted, so the third Vinci burn
+  # (the deorbit) did not happen and the stage was passivated; Arianespace's release of 9 Jul 2024 calls the launch a success. The
+  # September 2024 task-force statement (a sensor temperature limit tripped the APU) was read only second hand. TERMS, read 2026-11-24 on https://planet4589.org/space/gcat/ : "GCAT is
   # released under the Creative Commons CC-BY licence. You are free to use the data in GCAT as long as you include a citation
   # to it." The citation is the attribution line, on the archive's source line, /launches/ and CREDITS.md.
   # MEASURED 2026-11-24: no Access-Control-Allow-Origin header, and the server sends an ETag. So `browser: false` (the page
@@ -796,7 +804,7 @@ sources:
     cadence: 168h
     freshness_max: 336h
     parser: gcat_launch
-    content_max_age: 60d   # the newest orbital launch in the list; several fly every week
+    content_max_age: 60d   # the newest launch in the list; several fly every week
     outputs: [gcat-launches.json]
     attribution: "Launches: GCAT (CC BY 4.0), J. McDowell, planet4589.org/space/gcat"
     licence: "CC BY 4.0: free to use with a citation (McDowell, Jonathan C., 2020. General Catalog of Artificial Space Objects, Release 1.8.9, https://planet4589.org/space/gcat)"

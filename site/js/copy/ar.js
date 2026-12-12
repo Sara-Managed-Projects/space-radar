@@ -7540,7 +7540,7 @@ COPY.yourStar.leftNear = "الضوء الذي تراه منه الليلة غا�
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "الفهارس",
-  "launches": "كل إطلاق مداري وإلى الفضاء السحيق منذ 1957",
+  "launches": "كل إطلاق إلى المدار والفضاء السحيق منذ 1957",
   "calendar": "تقويم السماء",
   "eclipse": "كسوف 2 أغسطس 2027: هل سأراه؟",
   "asteroids": "الكويكبات القريبة من الأرض",
@@ -7549,7 +7549,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "الفهارس",
   "titles": {
-    "launches": "كل إطلاق مداري وإلى الفضاء السحيق منذ 1957",
+    "launches": "كل إطلاق إلى المدار والفضاء السحيق منذ 1957",
     "calendar": "تقويم السماء",
     "eclipse": "كسوف 2 أغسطس 2027",
     "asteroids": "الكويكبات القريبة من الأرض",

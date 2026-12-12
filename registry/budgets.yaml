@@ -308,7 +308,7 @@ budgets:
   - {id: dsn_lines_draw_calls, value: 1, unit: calls, since: 2026-11-24, reason: "scene/dsnlines.js: every complex-to-craft line is one LineSegments draw; tests/test_research_ops.mjs"}
   # research train (ops): end
   # research train (catalogues): launch archive: begin
-  - {id: launch_archive_bytes, value: 680000, unit: bytes, since: 2026-11-24, reason: "forge #551: site/data/launches.json, every orbital and deep-space launch attempt in GCAT of 2026-12-11 (7 472 rows, the sites and the string tables), measured 607 280 B (129 113 B gzipped; 587 539 B and 7 223 rows with the orbital rows alone on 2026-11-23, before the deep-space D rows were added); about 10 % above for a few years of launches. Fetched only when the launch archive is opened; tests/test_gcat_launch.py and scripts/build-launches.py --check hold it"}
+  - {id: launch_archive_bytes, value: 680000, unit: bytes, since: 2026-11-24, reason: "forge #551: site/data/launches.json, every orbital and deep-space launch attempt in GCAT of 2026-12-11 (7 472 rows, the sites and the string tables), measured 607 280 B (129 113 B gzipped by gzip -c on the runner, 128 881 B by node zlib; 587 539 B and 7 223 rows with the orbital rows alone on 2026-11-23, before the deep-space D rows were added); about 10 % above for a few years of launches. Fetched only when the launch archive is opened; tests/test_gcat_launch.py and scripts/build-launches.py --check hold it"}
   # research train (catalogues): launch archive: end
   # research train (catalogues): sky calendar and eclipse checker: begin
   # The two files the sky calendar and the eclipse checker fetch when they are opened (forge #553), never at boot.

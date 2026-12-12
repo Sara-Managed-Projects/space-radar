@@ -45,8 +45,8 @@ for (const [tag, pay, veh] of [['2026-069', 'Integrity', 'SLS Block 1'], ['2024-
   const r = byTag.get(tag);
   check(r && r.pay === pay && r.veh === veh && r.kind === 'S' && Number.isFinite(r.lat), `${tag} (${pay}) is in, from a place on the Earth: ${r && r.pay}`);
 }
-check(!byTag.has('2023-F05') && !byTag.has('1969-U01') && !byTag.has('2020-U02'), 'a near-orbital Starship test (N) and launches from the Moon (X) are not in');
-check(a.rows.filter((r) => r.year === 1969).length >= 40, `1969 holds its deep-space launches too (Apollo 11, Mariner 6 and 7): ${a.rows.filter((r) => r.year === 1969).length}`);
+check(!a.rows.some((r) => /^Starship V1\.0/.test(r.veh) && r.year === 2023 && r.t.startsWith('2023-04-20')) && !a.rows.some((r) => /^LM AS|CE-5 SSQ|^E-8-5 VA/.test(r.veh)), 'a near-orbital Starship test (N, 2023-04-20) and launches from the Moon (X: LM ascent stages, CE-5 SSQ, E-8-5 VA) are not in');
+check(['1969-059', '1969-014', '1969-030'].every((tag) => byTag.has(tag)), '1969 holds its deep-space launches too: Apollo 11 (CM-107), Mariner 69-3 and 69-2');
 
 // --- outcomes ------------------------------------------------------------------------------------------------------------
 for (const [code, kind] of [['S', 'S'], ['F', 'F'], ['S75', 'P'], ['F40', 'P'], ['E', 'E'], ['A', 'A'], ['U', 'U'], ['', 'U'], ['Z', 'U']]) {

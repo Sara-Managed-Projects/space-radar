@@ -13,12 +13,13 @@ or failure (OS75, OF40).
 
 WHY O AND D, AND NOT THE REST. O is GCAT's orbital flights (target perigee positive), D its deep-space missions: the Moon,
 the planets, the Sun-Earth points, heliocentric orbits and escape (Artemis II, Europa Clipper, Chang'e, Voyager). Both leave
-an Earth site on a rocket and put something into orbit or beyond, so both are in. GCAT's D is wider than its name: it also
-holds a few Earth-orbit payloads (DMSP and Landsat on Atlas V, X-37B); they are launches into orbit all the same and are
-kept as GCAT codes them. N (near-orbital, 16 rows: Starship test flights, FOBS tests, Gemini 2) never reached orbit by
+an Earth site on a rocket and put something into orbit or beyond, so both are in. GCAT's D also
+holds a few launches whose payload stayed in Earth orbit (Atlas V flights such as DMSP, Landsat, WorldView and X-37B, K-SAT,
+e-Bird); the notes do not say why (a Centaur disposal burn is a guess), and they are launches into orbit all the same, kept
+as GCAT codes them. N (near-orbital, 16 rows: Starship test flights, FOBS tests, Gemini 2) never reached orbit by
 design, so it stays out with M, T, A, S, H, R, Y and L. X (11 rows) launches from the Moon, not from a site on Earth, and
 the page flies to an Earth site, so it stays out. Z is not a launch. A failed deep-space launch is mostly coded O (the Luna
-and Mars failures of the 1960s are OF), so the 229 D rows are all successes (DS).
+and Mars failures of the 1960s are OF), so 228 of the 229 D rows are successes (DS) and one is a partial (2024-048, DRO-A/B, DS75).
 
 THIS PARSER PACKS, as sea_grid does: the 13.8 MB is mostly suborbital rows and citations nobody here reads. `pack(body)`
 keeps, per attempt, the launch tag, the UTC date as GCAT gives it (to the second, the minute or the day), the

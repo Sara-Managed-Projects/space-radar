@@ -14,7 +14,7 @@ A parser module exposes:
                                   see that. None when the body carries no time: nothing is refused.
 
     pack(body) -> body            optional, and two parsers have it (sea_grid; gcat_launch, which saves
-                                  the orbital attempts of a 13.8 MB launch list): the body to SAVE in
+                                  the orbital and deep-space attempts of a 13.8 MB launch list): the body to SAVE in
                                   place of the upstream's, when that is megabytes the page never reads.
                                   Called after count() and the never-worse guard.
 
