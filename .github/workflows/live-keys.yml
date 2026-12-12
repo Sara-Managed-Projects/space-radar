@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [boot-phone, sprint, tree-live]
+        part: [name-field]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -385,6 +385,19 @@ jobs:
           for i in 1 2 3; do
             timeout 300 node tools/cdp.mjs "https://tree.spaceradar.ai/?build=1" tests/probes/live-perf/treeflow.js $f --shot-dir=out/flow-$i </dev/null > out/flow-$i.json 2>/dev/null
             echo "run $i $(python3 -c "import json;d=json.load(open('out/flow-$i.json'));print(d['firstIs'],d['steps'],d.get('cardButtons'),d.get('cardAxe'),d['emailField'],'longest',d['longest'],'kb',d['kb'])" 2>&1 | tail -1)"
+          done
+      - name: The tree's name field, live against the coarse-pointer rule, 390 and 1440
+        if: matrix.part == 'name-field'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          for tag in before after; do
+            for dev in phone desktop; do
+              f="--mobile --width=390 --height=844 --dpr=3"; [ $dev = desktop ] && f="--width=1440 --height=900"
+              timeout 300 node tools/cdp.mjs "https://tree.spaceradar.ai/?build=1#$tag" tests/probes/live-perf/namefield.js $f --shot-dir=out/name-$tag-$dev </dev/null > out/name-$tag-$dev.json 2>/dev/null
+              echo "$tag $dev $(cat out/name-$tag-$dev.json | tr -d '\n ')"
+            done
           done
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
