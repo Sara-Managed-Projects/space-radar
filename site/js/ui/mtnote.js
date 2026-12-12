@@ -4,7 +4,7 @@
 // (copy/lang.js `review: 'machine'`; docs/TRANSLATING.md, "Review"). The language menu said so to whoever opened it; the page
 // itself said nothing. Now a visitor's first visit in such a language says it in one line, in that language, in the scene's
 // note (ui/scenenote.js), with one small link: the same view in English. The line goes by itself after NOTE_MS, or with
-// its close; it is not said again in this browser (SEEN_KEY). The static pages say the same in their footers.
+// its close; it is not said again in this browser (SEEN_KEY). The static pages say the same at their head (the internal pages/scripts/seo_i18n.py notice).
 // main.js imports this only for a 'machine' language, outside an embed, when SEEN_KEY is unset.
 import { COPY } from '../copy/en.js';
 import { LANG, LANG_KEY, isMachine } from '../copy/lang.js';

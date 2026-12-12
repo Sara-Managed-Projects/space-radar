@@ -138,8 +138,8 @@ held both, and every machine-translated language said `reviewed: true`):
 - **`review`**: what the page tells the visitor. `'machine'` for a machine translation no native speaker has read yet;
   `'native'` once `META.review.status` is `reviewed` with two names in `META.review.by` (the author and the reader).
   A `'machine'` language **says so on the page**: "Translated by machine from the English original", with a link to the
-  English, once on a visitor's first visit (`site/js/ui/mtnote.js`, in the scene's note) and in the footer of every
-  static page in that language. When a native review lands, the entry becomes `'native'` and the line goes.
+  English, once on a visitor's first visit (`site/js/ui/mtnote.js`, in the scene's note) and at the head of every
+  static page in that language (the search pages' notice, written by the internal repo's `pages/scripts/seo_i18n.py`). When a native review lands, the entry becomes `'native'` and the line goes.
 
 The rule, as the checker holds it (`node scripts/check-translation.mjs --check-doc`):
 

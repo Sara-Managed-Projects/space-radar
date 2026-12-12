@@ -16,8 +16,8 @@
 //            English may be offered (the maintainer's decision, 2026-11-13); a raw draft is reached by ?lang= alone.
 //   review   who has read it: 'source' (English), 'machine' (machine-translated, read against the English by an agent,
 //            not by a native speaker) or 'native' (a second native speaker has read all of it: docs/TRANSLATING.md, "Review").
-//            A 'machine' language says so on the page: once on a visitor's first visit (ui/mtnote.js) and in every static
-//            page's footer, with a link to the English original. A native review makes it 'native' and the line goes.
+//            A 'machine' language says so on the page: once on a visitor's first visit (ui/mtnote.js) and at the head of
+//            every static page (the internal seo_i18n.py notice), with a link to the English original. A native review makes it 'native' and the line goes.
 // Between the address and the browser's list: the visitor's own choice, kept by the language menu (LANG_KEY).
 // An unknown code is English too: a wrong address never breaks the page.
 // The list below is where a language is registered (0077 anchor: languages).

@@ -3,8 +3,8 @@
 //
 // STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
 // below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
-// the page says, once on the first visit (ui/mtnote.js) and in every static page's footer, that it is translated by
-// machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 //
 // CHOICES, so a reviewer can disagree with them:
 //   * Register: «вы» (neutral, polite); buttons and titles are mostly imperative infinitives or nouns.
