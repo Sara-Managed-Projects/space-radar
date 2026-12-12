@@ -28,7 +28,10 @@ for (const id of ['apollo-11', 'apollo-17', 'change-4', 'slim']) {
   if (!rec) { out.problems.push(`no record ${id}`); continue; }
   if (rec.layer && !sr.isLayerOn(rec.layer)) sr.setLayerOn(rec.layer, true);
   sr.select(rec, { fly: true, undo: false });
-  await sleep(16000);
+  // the flight's end, not a fixed wait: a phone's software renderer on the runner is slow, and a model is drawn smaller on the way
+  await sleep(8000);
+  try { await until(() => !rig.flightProgress || rig.flightProgress() === null || rig.flightProgress() >= 1, 60000, 500); } catch { /* fine */ }
+  await sleep(6000);
   const world = (rec.meta && rec.meta.world) || rec.world || 'moon';
   const es = sr.worlds && sr.worlds.earthshine ? sr.worlds.earthshine() : null;
   const camKm = (() => { const p = posOf(rec); return p ? Math.round(sr.camera.position.distanceTo(p) * sr.stage.unitKm) : null; })();
