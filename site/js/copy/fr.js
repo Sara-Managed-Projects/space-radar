@@ -1961,6 +1961,7 @@ export const COPY = {
     },
     "au": "{n} UA",
     "auComputed": "{n} UA, calculées d’après son année et la masse de son étoile",
+    "auPaper": "{n} UA, d’après {paper} ; la table composite de l’Archive en donne une autre",
     "earthsEstimated": "{n} × la largeur de la Terre, estimation de l’archive d’après sa masse",
     "massEstimated": "{n} × la Terre, estimation de l’archive d’après sa taille",
     "massLeast": "Au moins {n} × la Terre",
@@ -7999,6 +8000,12 @@ COPY.exoExplorer = {
   "zoneNone": "Choisis Lumière reçue sur un axe pour voir la zone habitable.",
   "zoneLab": "Essaie la zone habitable dans le Labo",
   "honesty": "Valeurs mesurées de la table composite de l’Archive ; la taille de l’orbite, la lumière, la température de la planète et la masse de l’étoile sont celles de l’Archive, qui en a calculé certaines à partir des autres. Les masses et tailles données seulement comme limites sont écartées.",
+  "viewsNote": "La scène d’un système stellaire et Chercher calculent eux-mêmes la taille de l’orbite, la lumière reçue et la température, à partir de la taille et de la chaleur mesurées de l’étoile, en supposant que la planète renvoie 30 % de sa lumière. Les nombres de l’Archive sont ceux de ses articles, avec leurs propres hypothèses ; une planète peut donc afficher là-bas un autre nombre qu’ici. Quand la taille de l’orbite ou la lumière diffèrent de plus de 2 %, la lecture nomme la source dont l’Archive a tiré le nombre, quand elle en a une (certains, elle les a calculés elle-même).",
+  "from": {
+    "aAu": "Taille de l’orbite d’après {paper}.",
+    "insol": "Lumière reçue d’après {paper}.",
+    "teq": "Température d’après {paper}."
+  },
   "extraMissing": "Les colonnes supplémentaires n’ont pas pu être lues : taille de l’orbite, lumière, température de la planète et masse de l’étoile n’ont pas de valeur.",
   "source": "NASA Exoplanet Archive, table composite (DOI 10.26133/NEA13)",
   "licence": "Public ; l’Archive demande à être citée",

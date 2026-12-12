@@ -1810,6 +1810,7 @@ export const COPY = {
     },
     au: "{n} UA",
     auComputed: "{n} UA, calculada a partir de su año y de la masa de su estrella",
+    auPaper: "{n} UA, según {paper}; la tabla combinada del Archivo da otro valor",
     earthsEstimated: "{n}× el ancho de la Tierra, estimación del archivo a partir de su masa",
     massEstimated: "{n}× la Tierra, estimación del archivo a partir de su tamaño",
     massLeast: "Al menos {n}× la Tierra",
@@ -7771,6 +7772,12 @@ COPY.exoExplorer = {
   "zoneNone": "Elige Luz recibida en un eje para ver la zona habitable.",
   "zoneLab": "Prueba la zona habitable en el Laboratorio",
   "honesty": "Valores medidos de la tabla combinada del Archivo; el tamaño de la órbita, la luz, la temperatura del planeta y la masa de la estrella son del propio Archivo, y algunos los calculó a partir de los demás. Las masas y tamaños dados solo como límites se dejan fuera.",
+  "viewsNote": "La escena de un sistema estelar y Buscar calculan por su cuenta el tamaño de la órbita, la luz recibida y la temperatura, a partir del tamaño y el calor medidos de la estrella, suponiendo que el planeta refleja el 30 % de su luz. Los números del Archivo son los de sus artículos, con sus propias suposiciones, así que un planeta puede mostrar allí otro número que aquí. Si el tamaño de la órbita o la luz difieren en más de un 2 %, la lectura nombra la fuente de la que el Archivo tomó el número, si la tiene (algunos los calculó el propio Archivo).",
+  "from": {
+    "aAu": "Tamaño de la órbita según {paper}.",
+    "insol": "Luz recibida según {paper}.",
+    "teq": "Temperatura según {paper}."
+  },
   "extraMissing": "No se pudieron leer las columnas extra: tamaño de la órbita, luz, temperatura del planeta y masa de la estrella no tienen valores.",
   "source": "NASA Exoplanet Archive, tabla combinada (DOI 10.26133/NEA13)",
   "licence": "Público; el Archivo pide que se le reconozca",

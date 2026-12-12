@@ -102,6 +102,32 @@ const earthLike = joined.find((r) => r.name === 'Kepler-452 b');
 check(earthLike && near(earthLike.insol, 1.1, 0.2) && near(earthLike.periodDays, 384.8, 1), 'Kepler-452 b, about the Earth\'s year and the Earth\'s light, has both');
 check(X.joinExtra(records.slice(0, 3), null).every((r) => r.insol === null), 'without the side file the four columns are blank, never guessed');
 
+// --- the same planet in two views (review 2026-12-12) -----------------------------------------------------------------
+// The explorer prints the Archive's numbers; the stage of a star's system and Find print their own (Kepler's law, the star's
+// luminosity, Earth's reflectivity). Where orbit size or starlight differ by more than 2 %, the explorer's readout must name the
+// paper the Archive took the number from (registry/exo-solutions.csv, in the side file's `from`), and where the stage's orbit is
+// one paper's own distance it carries `aRef` and its card says so (tests/test_systems_sets.py holds the paper to the Archive's row). Temperature is not compared planet by planet: it differs
+// everywhere by the reflectivity (30 % against the Archive papers' own assumptions), which the explorer's note says.
+await import(join(JS, 'copy/en.later.js'));
+const { SYSTEMS_TABLE } = await import(join(JS, 'data/systems-table.js'));
+const exoName = new Map(side.rows.map((r) => [r[0], r]));
+let compared = 0;
+const differ = [];
+for (const s of SYSTEMS_TABLE) {
+  for (const p of s.planets) {
+    const row = exoName.get(p.name);
+    if (!row) continue;
+    compared++;
+    const off = (a, b) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a / b - 1) > 0.02;
+    if (off(p.aAu, row[1]) || off(p.insolationEarths, row[2])) differ.push(p.name);
+  }
+}
+check(compared >= 120, `the stages' planets are found in the side file by name: ${compared}`);
+for (const n of differ) check(side.from && side.from[n] && side.from[n].length === 3 && side.from[n].some(Boolean), `${n}: orbit size or starlight differ by more than 2 % between the explorer and its stage, and the explorer names no paper for it`);
+for (const n of Object.keys(side.from || {})) check(differ.includes(n), `${n} has a paper in the side file's \`from\` but no longer differs by more than 2 %: remove the row from registry/exo-solutions.csv`);
+check(X.papersNote({ from: ['Torres et al. 2015', null, null] }, ['aAu', 'insol']) === ' Orbit size from Torres et al. 2015.' && X.papersNote({ from: ['A 1', 'B 2', 'C 3'] }, ['period', 'teq']) === ' Temperature from C 3.' && X.papersNote({ from: null }, ['aAu']) === '', 'the readout names the paper of each axis that has one, and nothing for a planet without');
+check(COPY.starSystem.auPaper && /\{paper\}/.test(COPY.starSystem.auPaper) && /\{paper\}/.test(COPY.exoExplorer.from.aAu) && /30 %/.test(COPY.exoExplorer.viewsNote), 'the words for both views are there');
+
 // --- new this month (forge #564) ---------------------------------------------------------------------------------------
 // The harvester's join (harvest/parsers/nasa_exoplanet_archive.py join_dates) writes the column last, blank where the Archive
 // has no set from the planet's discovery paper. A copy with the column, a copy without it, and the window's edges.
@@ -146,4 +172,4 @@ check(/'js\/ui\/exoexplorer\.js'/.test(diet) && /'js\/copy\/en\.exoexplorer\.js'
 check(/fetched when the explorer opens|readJsonCopy\(\[\{ url: new URL\('\.\.\/\.\.\/data\/exoplanets-explorer\.json'/.test(src), 'the side file is read by the explorer, not at boot');
 
 if (problems.length) { console.error(`exo explorer FAILED (${problems.length}):\n  ` + problems.join('\n  ')); process.exit(1); }
-console.log(`exo explorer ok: ${fresh.length} of ${all.length} dated rows new in the 30 days to 3 Dec in a made-up copy, log scales place only positive values and every planet is counted, Kopparapu's limits for the Sun (1.776, 1.107, 0.356, 0.320), five distinct class colours, the link round-trips, ${withInsol} of ${joined.length} planets joined to the side file's starlight (${size} B of ${cap})`);
+console.log(`exo explorer ok: ${compared} stage planets compared, ${differ.length} differ by more than 2 % in orbit size or starlight and are named, ${fresh.length} of ${all.length} dated rows new in the 30 days to 3 Dec in a made-up copy, log scales place only positive values and every planet is counted, Kopparapu's limits for the Sun (1.776, 1.107, 0.356, 0.320), five distinct class colours, the link round-trips, ${withInsol} of ${joined.length} planets joined to the side file's starlight (${size} B of ${cap})`);

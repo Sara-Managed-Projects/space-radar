@@ -169,13 +169,24 @@ export function hzInsolation(teffK) {
   return { inner: s(hz.inner), outer: s(hz.outer), wideInner: s(hz.wideInner), wideOuter: s(hz.wideOuter) };
 }
 
+const FROM_AXES = ['aAu', 'insol', 'teq'];
+
+/** " Orbit size from Torres et al. 2015." for each of the two axes that has a paper on the row, or ''. Pure. */
+export function papersNote(row, axes) {
+  const refs = row && row.from;
+  if (!refs) return '';
+  return FROM_AXES.filter((k) => axes.includes(k) && refs[FROM_AXES.indexOf(k)])
+    .map((k) => ' ' + t(COPY.exoExplorer.from[k], { paper: refs[FROM_AXES.indexOf(k)] })).join('');
+}
+
 /** The layer's records as the explorer's rows, with the side file's columns joined by the planet's name. Pure. */
 export function joinExtra(records, extra) {
   const by = new Map();
   if (extra && Array.isArray(extra.rows) && Array.isArray(extra.cols)) {
     const i = (k) => extra.cols.indexOf(k);
     const [ia, is, it, im] = ['aAu', 'insol', 'teqK', 'starMassSuns'].map(i);
-    for (const row of extra.rows) by.set(row[0], { aAu: row[ia], insol: row[is], teqK: row[it], starMassSuns: row[im] });
+    const from = extra.from && typeof extra.from === 'object' ? extra.from : {};
+    for (const row of extra.rows) by.set(row[0], { aAu: row[ia], insol: row[is], teqK: row[it], starMassSuns: row[im], from: from[row[0]] || null });
   }
   return (records || []).filter((r) => r && r.klass === 'exoplanet').map((rec) => {
     const m = rec.meta || {};
@@ -185,6 +196,7 @@ export function joinExtra(records, extra) {
       periodDays: m.periodDays, radiusEarths: m.radiusEarths, massEarths: m.massEarths, radiusLimit: m.radiusLimit, massLimit: m.massLimit,
       distLy: m.distLy, discYear: m.discYear, starTeffK: m.starTeffK, starRadiusSuns: m.starRadiusSuns,
       aAu: x.aAu ?? null, insol: x.insol ?? null, teqK: x.teqK ?? null, starMassSuns: x.starMassSuns ?? null,
+      from: x.from || null, // [orbit size's paper, starlight's, temperature's], where the star systems' stages differ (registry/exo-solutions.csv)
     };
   });
 }
@@ -380,6 +392,7 @@ export function mountExoExplorer(pane, ctx, api) {
   plotBox.appendChild(labP);
   const honesty = el('p', 'sr-sect__note sr-exo__honesty', X.honesty);
   plotBox.appendChild(honesty);
+  plotBox.appendChild(el('p', 'sr-sect__note sr-exo__honesty', X.viewsNote));
   let srcLine = null;
 
   function paintChips() {
@@ -634,7 +647,7 @@ export function mountExoExplorer(pane, ctx, api) {
 
   function say(p) {
     if (!p) { readText.textContent = X.readoutHint; openBtn.hidden = true; return; }
-    readText.textContent = t(X.readout, { name: p.r.name, x: valueText(st.x, p.vx), y: valueText(st.y, p.vy), method: X.method[p.g] });
+    readText.textContent = t(X.readout, { name: p.r.name, x: valueText(st.x, p.vx), y: valueText(st.y, p.vy), method: X.method[p.g] }) + papersNote(p.r, [st.x, st.y]);
     openBtn.hidden = false;
     openBtn.textContent = t(X.open, { name: p.r.name });
     openBtn.onclick = () => go(p);

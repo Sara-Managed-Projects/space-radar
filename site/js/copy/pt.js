@@ -1947,6 +1947,7 @@ export const COPY = {
     },
     "au": "{n} UA",
     "auComputed": "{n} UA, calculado a partir do ano dele e da massa da estrela",
+    "auPaper": "{n} UA, segundo {paper}; a tabela combinada do Arquivo dá outro valor",
     "earthsEstimated": "{n}× a largura da Terra, estimativa do arquivo a partir da massa",
     "massEstimated": "{n}× a Terra, estimativa do arquivo a partir do tamanho",
     "massLeast": "Pelo menos {n}× a Terra",
@@ -7985,6 +7986,12 @@ COPY.exoExplorer = {
   "zoneNone": "Escolha Luz recebida em um eixo para ver a zona habitável.",
   "zoneLab": "Experimente a zona habitável no Laboratório",
   "honesty": "Valores medidos da tabela combinada do Arquivo; tamanho da órbita, luz, temperatura do planeta e massa da estrela são do próprio Arquivo, que calculou alguns a partir dos outros. Massas e tamanhos dados só como limites ficam de fora.",
+  "viewsNote": "O palco de um sistema estelar e Buscar calculam por conta própria o tamanho da órbita, a luz recebida e a temperatura, a partir do tamanho e do calor medidos da estrela, supondo que o planeta reflete 30 % da sua luz. Os números do Arquivo são os de seus artigos, com suas próprias suposições, então um planeta pode mostrar lá um número diferente do daqui. Quando o tamanho da órbita ou a luz diferem em mais de 2 %, a leitura nomeia a fonte de onde o Arquivo tirou o número, quando há uma (alguns o próprio Arquivo calculou).",
+  "from": {
+    "aAu": "Tamanho da órbita segundo {paper}.",
+    "insol": "Luz recebida segundo {paper}.",
+    "teq": "Temperatura segundo {paper}."
+  },
   "extraMissing": "Não foi possível ler as colunas extras: tamanho da órbita, luz, temperatura do planeta e massa da estrela estão sem valores.",
   "source": "NASA Exoplanet Archive, tabela combinada (DOI 10.26133/NEA13)",
   "licence": "Público; o Arquivo pede reconhecimento",

@@ -49,7 +49,8 @@ export function planetFacts(system, planet, albedo = 0.3) {
       : planet.massFrom === 'limit' ? t(C.massLimit, { n: n(planet.massEarths) }) : null;
   rows.push([R.orbit, planet.periodFrom === 'kepler' && C.auYearComputed
     ? t(C.auYearComputed, { n: n(planet.aAu), y: fmt.int(Math.round(planet.periodDays / 365.25)) }) // 0079 a13: its year is worked out, not measured
-    : t(planet.aFrom === 'kepler' ? C.auComputed : C.au, { n: n(planet.aAu) })]);
+    : planet.aFrom !== 'kepler' && planet.aRef && C.auPaper ? t(C.auPaper, { n: n(planet.aAu), paper: planet.aRef }) // one paper's own distance, not the composite table's
+      : t(planet.aFrom === 'kepler' ? C.auComputed : C.au, { n: n(planet.aAu) })]);
   if (Number.isFinite(planet.equilibriumK)) {
     rows.push([R.temperature, t(C.temperature, { k: fmt.int(planet.equilibriumK), c: fmt.int(Math.round(planet.equilibriumK - 273.15)), pct: fmt.int(Math.round(albedo * 100)) })]);
   }
