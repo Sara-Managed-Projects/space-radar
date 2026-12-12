@@ -171,7 +171,7 @@ export function createWelcome(ctx, opts = {}) {
     if (!opts.noPass) {
       import('./firstpass.js')
         .then((m) => m.mountFirstPass(root, ctx, { doc, onShow: () => { hide('tonight'); if (ctx.explore && typeof ctx.explore.setTab === 'function') ctx.explore.setTab('tonight'); } }))
-        .then((r) => { if (r && r.shown) go.className = go.className.replace(/\bui-btn--\w+mary\b/, 'ui-btn--tile'); })
+        .then((r) => { if (r && r.shown && r.remind) go.className = go.className.replace(/\bui-btn--\w+mary\b/, 'ui-btn--tile'); })
         .catch((e) => console.warn('the first pass did not load', e));
     }
   }
