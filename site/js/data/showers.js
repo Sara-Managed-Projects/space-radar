@@ -154,7 +154,7 @@ export const SHOWERS = [
     "display": "Ursids",
     "peak": "12-22",
     "zhr": 10,
-    "ra_h": 14.6,
+    "ra_h": 14.47,
     "dec": 76.0,
     "v_kms": 33,
     "sol": 270.7,
