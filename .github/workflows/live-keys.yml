@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [consent-bar]
+        part: [header-fit]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -427,6 +427,23 @@ jobs:
             done
           done
           kill $pid
+      - name: The tree builder's header, live against the narrow-phone reflow, 360 390 430 1440, en de ru ar
+        if: matrix.part == 'header-fit'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          for l in en de ru ar; do
+            pre="/$l"; [ $l = en ] && pre=""
+            for w in 360 390 430 1440; do
+              [ $l != en ] && [ $w != 360 ] && continue
+              for tag in before after; do
+                f="--mobile --width=$w --height=800 --dpr=3"; [ $w = 1440 ] && f="--width=1440 --height=900"
+                timeout 300 node tools/cdp.mjs "https://tree.spaceradar.ai$pre/?build=1#$tag" tests/probes/live-perf/headerfit.js $f --shot-dir=out/hd-$l-$w-$tag </dev/null > out/hd-$l-$w-$tag.json 2>/dev/null
+                echo "$l $w $tag $(tr -d '\n ' < out/hd-$l-$w-$tag.json)"
+              done
+            done
+          done
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
