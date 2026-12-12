@@ -3,7 +3,7 @@
 look.probe = 'mtnote';
 const out = { htmlLang: document.documentElement.lang };
 const note = () => document.querySelector('.sr-scenenote');
-await until(() => note() && !note().hidden && /\S/.test(note().textContent), 30000);
+await until(() => note() && !note().hidden && /\S/.test(note().textContent) && !!note().querySelector("a.ui-btn:not([hidden])"), 60000);
 await sleep(800);
 const n = note();
 out.shown = !!(n && !n.hidden);
