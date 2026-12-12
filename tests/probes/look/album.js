@@ -22,7 +22,7 @@ const bare = (on, labels = false) => {
     st = document.createElement('style');
     st.id = 'look-album-bare';
     // the map's own canvas only: not the legends' swatches; with `labels`, the names it writes over the scene too (#labels)
-    st.textContent = 'body *{visibility:hidden !important} #stage{visibility:visible !important}' + (labels ? ' #labels, #labels *{visibility:visible !important}' : '');
+    st.textContent = 'body *{visibility:hidden !important} #stage{visibility:visible !important}' + (labels ? ' #labels, #labels *{visibility:visible !important} #labels .label[data-klass="star"], #labels .label[data-klass="star"] *{visibility:hidden !important}' : '');   // the names of the thing photographed, not the stars' names behind it
     document.head.appendChild(st);
   } else if (!on && st) st.remove();
 };
