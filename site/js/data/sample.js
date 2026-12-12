@@ -1217,8 +1217,11 @@ const ORBITER_EPOCH_WORDS = '22 September 2026';
  * GM of each world, km^3/s^2: the "Keplerian GM" Horizons prints in the ELEMENTS header for that
  * centre (read 2026-09-22). The same GM the elements the orbits were checked against were made with.
  */
-const WORLD_GM = { mars: 42828.374857356255, jupiter: 126686531.9003704, moon: 4902.8001184575487 };
-const WORLD_WORDS = { mars: 'Mars', jupiter: 'Jupiter', moon: 'the Moon' };
+const WORLD_GM = { mars: 42828.374857356255, jupiter: 126686531.9003704, moon: 4902.8001184575487,
+  // Mercury (2026-12-12): NOT read from a Horizons header but JPL's DE440 planetary constants (Park et al. 2021),
+  // GM = 22031.868551 km^3/s^2, the value the elements of -121 relative to Mercury were worked out with.
+  mercury: 22031.868551 };
+const WORLD_WORDS = { mars: 'Mars', jupiter: 'Jupiter', moon: 'the Moon', mercury: 'Mercury' };
 
 const PLANET_ORBITERS = [
   {
@@ -1788,8 +1791,9 @@ const ELLIPTIC_CRAFT = [
  *
  * `drift` is visitor-facing: it ends the card's honesty line, after the sentence that says the
  * orbit is two-body from the stated day. `destination` is printed by the probe card ("on its way
- * to ..."), so it is set only where it stays true for years: BepiColombo and Hera arrive within
- * months of this list being written, and a bundled row does not know when it has.
+ * to ..."), so it is set only where it stays true for years: BepiColombo and Hera were to arrive
+ * within months of this list being written, and a bundled row does not know when it has. (BepiColombo reached Mercury
+ * on 21 November 2026 and left this table on 12 December: its two rows are PLANET_ORBITERS_LATER, data/deepcraft.later.js.)
  */
 const OSC_EPOCH_MS = Date.UTC(2026, 8, 22);
 const OSC_EPOCH_WORDS = '22 September 2026';
@@ -1874,23 +1878,6 @@ const OSCULATING_CRAFT = [
     aAu: 1.632993, e: 0.479749, iDeg: 0.0041, nodeDeg: 176.1322, argpDeg: 246.7938, maDeg: 341.1351,
     drift: 'That is just after its Earth flyby, so checked against JPL’s own forecast it is up to ' +
       '2 million km out before 28 September, and about 110 000 km four months after.',
-  },
-  {
-    id: 'deep-bepicolombo',
-    name: 'BepiColombo',
-    launched: '2018-10-20',
-    klass: 'probe',
-    horizonsId: -121,
-    // Horizons -121 header (revised 2026-09-21): six Mercury flybys 2021-2025; the 2024-09-02 note
-    // on reduced electric propulsion and the one-year delay; Mercury orbit insertion 2026-Nov.
-    // ESA, 10 December 2026 (read 2026-12-11): orbit insertion began 21 Nov 18:24 UTC, the burn ended early on a
-    // software fault, leaving a 75-hour orbit instead of 58; MPO and Mio separated on 9 and 10 December.
-    note: 'It entered Mercury orbit on 21 November 2026, a year late; a short burn left a 75-hour ' +
-      'orbit, and its two orbiters split on 10 December.',
-    aAu: 0.393399, e: 0.196236, iDeg: 6.9817, nodeDeg: 48.3583, argpDeg: 26.7043, maDeg: 162.3605,
-    // 542 000 km at 30 days, 4.98 million at 60.
-    drift: 'Checked against JPL’s own forecast, it is half a million km out after a month and ' +
-      '5 million after two.',
   },
   {
     id: 'deep-hera',
@@ -2087,6 +2074,9 @@ export function sampleDeepSpace() {
   for (const c of PLANET_ORBITERS) {
     const world = WORLD_WORDS[c.world];
     const worlds = world === 'the Moon' ? 'the Moon’s' : world + '’s';
+    // A row may carry its own state epoch (the Mercury pair: 12 December 2026, 00:00 TDB, on the UTC clock as above).
+    const epochMs = c.epochMs != null ? c.epochMs : ORBITER_EPOCH_MS;
+    const epochWords = c.epochWords || ORBITER_EPOCH_WORDS;
     out.push({
       id: c.id,
       name: c.name,
@@ -2095,10 +2085,10 @@ export function sampleDeepSpace() {
       propagator: 'orbiter',
       frame: c.world + '-inertial',
       cls: 'sample',
-      epoch: ORBITER_EPOCH_MS,
+      epoch: epochMs,
       source: 'horizons-deep-space',
       muKm3S2: WORLD_GM[c.world],
-      samples: [{ tMs: ORBITER_EPOCH_MS, rKm: c.rKm, vKmS: c.vKmS }],
+      samples: [{ tMs: epochMs, rKm: c.rKm, vKmS: c.vKmS }],
       // A bound orbit repeats, so one state answers for any date and the craft never leaves the
       // map; `drift` is the sentence that says how soon the place along the orbit stops being known.
       extrapolateMs: Infinity,
@@ -2115,20 +2105,21 @@ export function sampleDeepSpace() {
         // it to `orbitKnown`, which ui/cards.js prints after the class line). Written here, beside
         // the measurement of `arc`, because that measurement is what makes it true: it holds for
         // six-hourly states, and the parser refuses a coarser snapshot rather than overclaim.
-        snapshotKnown: 'it ' + c.orbit + '; JPL Horizons gives its place relative to ' + world +
+        // A row with no Horizons id (Mio) never gets a snapshot, so it has no such sentence.
+        ...(c.horizonsId != null ? { snapshotKnown: 'it ' + c.orbit + '; JPL Horizons gives its place relative to ' + world +
           ' every six hours, and between those it is carried round ' + world + ' by ' + worlds +
           ' pull alone, which keeps it ' + c.arc +
           // A row whose JPL file is itself a forecast says so (TGO, 2026-12-02).
-          (c.forecast ? '. ' + c.forecast.replace(/\.$/, '') : ''),
+          (c.forecast ? '. ' + c.forecast.replace(/\.$/, '') : '') } : {}),
         approx: true,
-        approxFields: ['position along the orbit after ' + ORBITER_EPOCH_WORDS],
+        approxFields: ['position along the orbit after ' + epochWords],
         // Not NO_CORS alone: for these the server's copy existing is not enough. Every snapshot
         // before 2026-09-22 holds them relative to the Sun, which data/parsers.js refuses.
-        why: 'This browser cannot read JPL’s servers itself (they send no CORS header), and a ' +
+        why: c.why || 'This browser cannot read JPL’s servers itself (they send no CORS header), and a ' +
           'craft this close to ' + world + ' can only be drawn where it is from JPL’s positions ' +
           'relative to ' + world + ', which our own server’s copy does not have at the moment. ' +
           'Until it does, this is data shipped with the app. It ' + c.orbit + '. The dot starts ' +
-          'from JPL Horizons’ position for it relative to ' + world + ' on ' + ORBITER_EPOCH_WORDS +
+          'from JPL Horizons’ position for it relative to ' + world + ' on ' + epochWords +
           ' and is carried round ' + world + ' by ' + worlds + ' pull alone. ' + c.drift + (c.forecast ? ' ' + c.forecast : ''),
       },
     });
