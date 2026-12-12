@@ -556,7 +556,7 @@ BODIES = {
     # A1 (12 Dec 2026): Bennu from OSIRIS-REx's laser altimeter, the OLA v21 global shape model (Daly et al.; NASA SVS 5069,
     # bennu_OLA_v21_PTM_very-high.glb, public domain), about 17.9 million facets, simplified to 18 000 with the full model's relief
     # baked in. Fetched on a runner into its own folder (.github/workflows/smallbody-shapes.yml).
-    "bennu": dict(out="asteroid-bennu", dir="bennu", file="bennu-ola-v21.glb", hires="self", tris=18000, tex=2048),
+    "bennu": dict(out="asteroid-bennu", dir="bennu", file="bennu-ola-v21.glb", hires="self", tris=18000, tex=1024),
 }
 # A1: the six illustrative kinds of small body (tools/blender/small_bodies.py writes each at about 330 000 triangles with its boulders
 # and craters at three scales); each simplified to 9 000 with that relief baked, and a gentle mottling (mottle_map, ours).
