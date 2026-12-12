@@ -1824,6 +1824,8 @@ Object.assign(COPY, {
     remindTitle: 'A reminder by email or notification, 15 minutes before',
     show: 'Show me',
     showTitle: 'Opens Tonight, with the pass on the sky',
+    notMine: 'Not my city',
+    notMineTitle: 'Choose your town for its own times',
   },
   welcome: {
     label: 'First visit',

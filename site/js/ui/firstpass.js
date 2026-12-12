@@ -22,7 +22,7 @@
 // platform hears `first_pass_view` and `first_pass_click {action}` through the queue (ui/platform-bridge.js), which it
 // sends only after consent.
 
-import { COPY, CITIES } from '../copy/en.js';
+import { COPY, CITIES, timeText } from '../copy/en.js';
 import '../copy/en.later.js';
 import { LANG } from '../copy/lang.js';
 import { nextVisible, tonightWords } from '../sky/tonight.js';
@@ -84,14 +84,11 @@ export async function mountFirstPass(section, ctx, opts = {}) {
   where.textContent = w.place || '';
   const line = doc.createElement('p');
   line.className = 'sr-welcome__passline';
-  line.textContent = w.line;
+  // a pass on another day says which (the Tonight line gives the hour alone: "07:13" tomorrow morning read as today)
+  const sameDay = new Date(pass.startMs).toDateString() === new Date(nowMs).toDateString();
+  line.textContent = sameDay || !w.parts ? w.line : w.line.replace(w.parts.time, timeText.dayAndTime(pass.startMs));
   box.append(head, line, where);
-  if (w.caveat) {
-    const cav = doc.createElement('p');
-    cav.className = 'sr-welcome__passnote';
-    cav.textContent = w.caveat;
-    box.appendChild(cav);
-  }
+
   const row = doc.createElement('div');
   row.className = 'sr-welcome__passbtns';
   const remind = doc.createElement('a');
@@ -104,7 +101,17 @@ export async function mountFirstPass(section, ctx, opts = {}) {
   show.className = 'ui-btn ui-btn--secondary ui-btn--sm';
   show.textContent = C.show;
   show.title = C.showTitle;
-  row.append(remind, show);
+  // Not my city: the Tonight tab, whose place box opens by itself while the place is a guess (ui/tonight.js)
+  const other = doc.createElement('button');
+  other.type = 'button';
+  other.className = 'ui-btn ui-btn--quiet ui-btn--sm';
+  other.textContent = C.notMine;
+  other.title = C.notMineTitle;
+  row.append(remind, show, other);
+  other.addEventListener('click', () => {
+    sr('track', 'first_pass_click', { action: 'place' });
+    if (typeof opts.onShow === 'function') opts.onShow();
+  });
   box.appendChild(row);
   remind.addEventListener('click', () => sr('track', 'first_pass_click', { action: 'remind' }));
   show.addEventListener('click', () => {
