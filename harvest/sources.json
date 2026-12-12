@@ -703,7 +703,7 @@
       "url": "https://planet4589.org/space/gcat/tsv/launch/launch.tsv",
       "auth": "none",
       "refresh": "168h",
-      "freshness_max": "720h",
+      "freshness_max": "336h",
       "content_max_age": "60d",
       "parser": "gcat_launch",
       "outputs": [
