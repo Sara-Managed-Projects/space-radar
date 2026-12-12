@@ -237,6 +237,8 @@ export const COPY = {
     "wikiHref": "https://wiki.spaceradar.ai/",
     "tree": "شجرة الكريسماس الفضائية",
     "treeHref": "https://tree.spaceradar.ai/ar/",
+    "plans": "اكتشف ما يضيفه Pro",
+    "plansHref": "https://account.spaceradar.ai/ar/plan/",
     "models": "نماذج",
     "modelsHref": "https://models.spaceradar.ai/",
     "video": "فيديو",

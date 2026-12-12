@@ -237,6 +237,8 @@ export const COPY = {
     "wikiHref": "https://wiki.spaceradar.ai/",
     "tree": "太空圣诞树",
     "treeHref": "https://tree.spaceradar.ai/zh/",
+    "plans": "看看 Pro 增加了什么",
+    "plansHref": "https://account.spaceradar.ai/zh/plan/",
     "models": "模型",
     "modelsHref": "https://models.spaceradar.ai/",
     "video": "视频",
