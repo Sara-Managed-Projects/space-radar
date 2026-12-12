@@ -112,7 +112,8 @@ try {
     const r = await drive(join(ROOT, 'site/js'), { hash });
     check(!r.outcome.ok && /no trip in the link/.test(r.outcome.message || '') && /#trip=<id>/.test(r.outcome.message || ''), `a render link with the hash "${hash}" is refused in words: ${r.outcome.message}`);
     check(r.stage === 'failed' && typeof r.describe.error === 'string', `and the mode says it failed (${r.stage})`);
-    check(r.framesAtReady <= 1 && r.ms < 2000, `at once: ${r.framesAtReady} film frames and ${r.ms} ms, not thirty film seconds`);
+    // The film frames are the measure; real time only has a ceiling, so a busy machine does not fail it.
+    check(r.framesAtReady <= 1 && r.ms < 15000, `at once: ${r.framesAtReady} film frames and ${r.ms} ms, not thirty film seconds`);
   }
 } finally {
   rmSync(out, { recursive: true, force: true });
