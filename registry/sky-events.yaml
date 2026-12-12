@@ -490,9 +490,9 @@ events:
 
   - id: full-moon-2026-12-24
     kind: full-moon
-    name: "Full Moon, 24 December 2026"
-    short: "Full Moon, 24 December 2026: time and distance"
-    summary: "The Moon is full on 24 December 2026: the exact time, how far away it is, and a link that opens the map at that moment."
+    name: "Cold Moon 2026: the year's closest full Moon, on Christmas Eve"
+    short: "Cold Moon 2026: the year's closest supermoon"
+    summary: "The Cold Moon is full on 24 December 2026, Christmas Eve, closer than any other full Moon of the year: the exact time, its distance, and a link into that sky."
     near: 2026-12-20
     moon_name: "Cold Moon"
     link: {t: "2026-12-24T01:00:00Z", at: moon}
