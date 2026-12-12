@@ -73,7 +73,7 @@ export const TOURS_INDEX = [
 "next": "life-of-a-star",
 "min_stops": 3,
 "count": 8,
-"estimate_ms": 162556
+"estimate_ms": 162889
 },
 {
 "id": "roof-to-the-edge",
