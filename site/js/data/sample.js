@@ -295,7 +295,7 @@ const SBDB_EPOCH_JD = 2461200.5;
 
 /**
  * @type {Array<{id, name, designation, aliases, klass, farKind, aAu, e, iDeg, nodeDeg, argpDeg,
- *   maDeg, epochJd, tpJd, solution, lastObs, hMag, diameterKm, diameterLowKm?, diameterHighKm?,
+ *   maDeg, epochJd, tpJd, perihelionDateJd?, solution, lastObs, hMag, diameterKm, diameterLowKm?, diameterHighKm?,
  *   moons, why, whySource, departure?, orbitCaveat?}>}
  */
 const FAR_BODIES = [
@@ -593,7 +593,8 @@ function sbdbBody(b, layer) {
         nodeDeg: b.nodeDeg,
         argpDeg: b.argpDeg,
         meanAnomalyDeg: b.maDeg,
-        perihelionMs: jdToMs(b.tpJd),
+        // Where a row carries a perturbed date (Halley), that is the one printed; the drawn orbit stays the two-body one.
+        perihelionMs: jdToMs(b.perihelionDateJd ?? b.tpJd),
         // JPL's heliocentric osculating period. See Sedna's row for why no card prints it.
         periodDays: bound ? periodDays(aKm) : null,
         // Where that period is not the lap in the long run: the barycentric lap and far point, which a page prints instead.
@@ -1002,8 +1003,13 @@ const NAMED_COMETS = [
     neo: false,
     aAu: 17.85907724, e: 0.9680203461, iDeg: 162.1787514, nodeDeg: 59.36033415, argpDeg: 112.2600251,
     maDeg: 192.2751783, epochJd: 2461200.5, tpJd: 2474043.95264,
+    // The orbit is drawn two-body from its 2026 epoch, whose time of perihelion (tpJd, 7 August 2061) the
+    // planets' pulls move: JPL Horizons' osculating elements of the same solution (JPL#75, 2025-11-21),
+    // taken at epochs 20 July to 4 August 2061 (read 2026-12-12), give TP JD 2474034.2201 TDB = 28 July
+    // 2061, 17:17. That is the date the card, the comets table and the "next up" list print.
+    perihelionDateJd: 2474034.2201,
     solution: '2025-11-21', lastObs: '1994-01-11',
-    hMag: 5.5,
+    hMag: 5.5, // the SBDB's M1, a comet's total magnitude, not an asteroid's H; kept because the comets layer ranks comets by it (data/layers.js cometMagNow), the live feed's rows carrying M1 the same way (parsers.js)
     diameterKm: 11,
     moons: null,
     why: "The comet everybody has heard of. It comes round every 76 years on average, was last near the Sun in 1986, and is now out past Neptune. It returns in 2061. Its dust makes two meteor showers a year, in May and in October.",
@@ -1025,9 +1031,9 @@ const NAMED_COMETS = [
     maDeg: 257.2702553, epochJd: 2461200.5, tpJd: 2461870.9965,
     solution: '2026-09-04', lastObs: '2025-06-21',
     hMag: null, // the SBDB states none for a comet; the app ranks it by the distance it is at
-    diameterKm: 4.1,
+    diameterKm: 4.1, // the large lobe's long axis (Sierks et al. 2015); no primary source found for a figure for the whole comet
     moons: null,
-    why: "The comet ESA’s Rosetta orbited for two years, from 2014 to 2016, and set its lander Philae down on 12 November 2014. Two lumps joined at a neck, 4.1 kilometres across the long way.",
+    why: "The comet ESA’s Rosetta orbited for two years, from 2014 to 2016, and set its lander Philae down on 12 November 2014. Two lumps joined at a neck; the bigger one is 4.1 kilometres long.",
     whySource: "NASA Planetary Data System and ESA, Rosetta shape model of 67P (SHAP5, Gaskell and Jorda; dataset RO-C-MULTI-5-67P-SHAPE-V2.0) and the JPL Small-Body Database (size and pole: Sierks et al. 2015), read 28 October 2026",
     departure: 'the tail is part of the drawing: this far from the Sun the comet is a dark, frozen lump with no tail at all',
   },

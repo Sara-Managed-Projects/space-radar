@@ -84,6 +84,14 @@ const low = F.runQuery(F.parseFind('sats_h-450_working'), cat);
 check(low.rows.map((x) => x.name).join() === 'STARLINK-1012,STARLINK-1008,ISS (ZARYA)', `working below 450 km, lowest first: ${low.rows.map((x) => x.name)}`);
 const comet = F.cometRow({ id: 'comet-1P', name: '1P/Halley', meta: { qAu: 0.575, perihelionMs: Date.UTC(2061, 6, 28), periodDays: 27691 } });
 check(F.matches(F.parseFind('comets_q2061-2062'), comet) && !F.matches(F.parseFind('comets_q2026-2030'), comet), 'Halley is at perihelion in 2061');
+// The row the comets table, the card and the next-up list read: Halley's perihelion printed is 28 July 2061 (JPL Horizons' osculating
+// time at 2061 epochs), not the two-body 7 August of the orbit drawn; its magnitude stays the SBDB's M1, which the comets layer ranks by.
+{
+  const { namedComets } = await import(join(ROOT, 'site/js/data/sample.js'));
+  const h = namedComets().find((r) => r.id === 'comet-1P');
+  check(new Date(h.meta.perihelionMs).toISOString().slice(0, 10) === '2061-07-28', 'Halley prints its perihelion as 28 July 2061');
+  check(h.meta.absoluteMagnitude === 5.5, 'Halley keeps its comet magnitude');
+}
 check(Math.abs(F.decimalYear(Date.UTC(2026, 6, 2)) - 2026.5) < 0.01, 'decimalYear');
 
 // --- the system chart's scale ----------------------------------------------------------------------
