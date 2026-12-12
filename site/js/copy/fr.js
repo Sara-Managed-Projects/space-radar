@@ -954,6 +954,8 @@ export const COPY = {
     "hero": {
       "label": "En trois chiffres",
       "missing": "—",
+      "million": "millions de {u}",
+      "billion": "milliards de {u}",
       "captions": {
         "altitude": "{u} d’altitude",
         "away": "à {u}",
@@ -3732,6 +3734,15 @@ export const COPY = {
     "rocket": "Lancement de fusée : {name}",
     "opens": "appuie pour sa fiche",
     "train": "Nouveau train Starlink de {n}, il te survole {when}"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "Première visite",

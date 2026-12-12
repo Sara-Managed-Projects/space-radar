@@ -841,6 +841,8 @@ export const COPY = {
     "hero": {
       "label": "तीन संख्याओं में",
       "missing": "—",
+      "million": "मिलियन {u}",
+      "billion": "अरब {u}",
       "captions": {
         "altitude": "{u} ऊपर",
         "away": "{u} दूर",
@@ -3666,6 +3668,15 @@ export const COPY = {
     "rocket": "रॉकेट प्रक्षेपण: {name}",
     "opens": "इसका कार्ड खोलने के लिए दबाएँ",
     "train": "{n} की नई Starlink रेल, {when} आपके ऊपर"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "पहली बार",

@@ -847,6 +847,8 @@ export const COPY = {
     "hero": {
       "label": "בשלושה מספרים",
       "missing": "—",
+      "million": "מיליון {u}",
+      "billion": "מיליארד {u}",
       "captions": {
         "altitude": "{u} למעלה",
         "away": "במרחק {u}",
@@ -3672,6 +3674,15 @@ export const COPY = {
     "rocket": "שיגור רקטה: {name}",
     "opens": "לחצו לכרטיס שלו",
     "train": "רכבת Starlink חדשה של {n}, מעליכם {when}"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "ביקור ראשון",

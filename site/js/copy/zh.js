@@ -840,6 +840,8 @@ export const COPY = {
     "hero": {
       "label": "三个数字",
       "missing": "—",
+      "million": "百万{u}",
+      "billion": "十亿{u}",
       "captions": {
         "altitude": "高 {u}",
         "away": "距离 {u}",
@@ -3665,6 +3667,15 @@ export const COPY = {
     "rocket": "火箭发射：{name}",
     "opens": "点按打开它的卡片",
     "train": "新的 {n} 颗 Starlink 列车，将在{when}从你头顶飞过"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "初次访问",

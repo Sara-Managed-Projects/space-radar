@@ -1820,6 +1820,17 @@ Object.assign(COPY, {
     train: 'New Starlink train of {n}, over you {when}',
   },
   // ui/welcome.js (public #241, #287): a first visit's three lines and two buttons, once.
+  // H3 (ui/firstpass.js): under the welcome's lines, the next ISS pass from the visitor's place. The pass line itself is
+  // the Tonight view's (COPY.tonight.passLine).
+  firstPass: {
+    title: 'Next pass you can see',
+    remind: 'Remind me',
+    remindTitle: 'A reminder by email or notification, 15 minutes before',
+    show: 'Show me',
+    showTitle: 'Opens Tonight, with the pass on the sky',
+    notMine: 'Not my city',
+    notMineTitle: 'Choose your town for its own times',
+  },
   welcome: {
     label: 'First visit',
     title: 'First time here',

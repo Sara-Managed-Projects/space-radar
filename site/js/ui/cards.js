@@ -1492,7 +1492,7 @@ export function dwarfDrawingLine(id) {
   const L = dwarfLook(id);
   const D = COPY.dwarfLook;
   if (!f || !L || !D) return null;
-  const parts = [t(f.red ? D.colourRed : D.colour, { bv: L.bv.toFixed(2), vr: L.vr.toFixed(2), albedo: String(L.albedo) })];
+  const parts = [t(f.red ? D.colourRed : D.colour, { bv: fmt.num(L.bv, 2), vr: fmt.num(L.vr, 2), albedo: fmt.tidy(L.albedo, 3) })];
   if (f.shape === 'egg') parts.push(t(D.shapeEgg, { a: fmt.int(L.axes[0]), b: fmt.int(L.axes[1]), c: fmt.int(L.axes[2]) }));
   else parts.push(f.shape === 'measured' ? D.shapeMeasured : D.shapeUnknown);
   if (f.ring) parts.push(D.ring);
@@ -2402,7 +2402,16 @@ export function heroNumbers(record, m, rows) {
       if (days >= 1000) return { key, num: split0.num, caption: t(H.captions.yearLong, { u: H.units[split0.unit] || split0.unit, y: fmt.int(days / 365.25) }), missing: false };
     }
     const split = key === 'distanceRange' ? heroRange(value) : heroSplit(value);
-    return split ? { key, num: split.num, caption: caption(capKey || key, split.unit), missing: false } : null;
+    if (!split) return null;
+    // A number of ten million or more did not fit its column at 390 px ("205 171 8…" km from Earth, BepiColombo, 12 Dec 2026):
+    // shortened to millions or billions, one decimal, in the language's own words and decimal sign (the row keeps it whole).
+    const big = key !== 'launched' && key !== 'distanceRange' ? Number(split.num.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.').replace('−', '-')) : NaN;
+    if (Number.isFinite(big) && Math.abs(big) >= 1e7 && H.million && H.billion) {
+      const bn = Math.abs(big) >= 1e9;
+      const words = t(bn ? H.billion : H.million, { u: H.units[split.unit] || split.unit }).trim();
+      return { key, num: fmt.num(big / (bn ? 1e9 : 1e6), 1), caption: t(H.captions[capKey || key] || H.captions.other, { u: words }).trim(), missing: false };
+    }
+    return { key, num: split.num, caption: caption(capKey || key, split.unit), missing: false };
   };
   const kind = heroKind(record, m || {});
   const slots = HERO_SLOTS[kind];
