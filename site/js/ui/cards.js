@@ -1655,7 +1655,7 @@ export function cardWords(record, ctx) {
  */
 export function flyTo(record, ctx, m) {
   if (ctx && typeof ctx.flyToRecord === 'function') {
-    try { ctx.flyToRecord(record, 800); } catch { /* a camera that will not fly is not worth breaking the card over */ }
+    try { ctx.flyToRecord(record, 800, null, true); } catch { /* a camera that will not fly is not worth breaking the card over */ }
     return;
   }
   if (!m || !m.ok || !ctx || !ctx.cameraRig || !ctx.stage) return;

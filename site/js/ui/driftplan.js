@@ -387,7 +387,7 @@ function leg(a, b) {
 const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 /**
- * @param {{sep:number, from:number, to:number, fromDir?:object, toDir?:object, along?:object, up?:object, pace?:string}} hop
+ * @param {{sep:number, from:number, to:number, fromDir?:object, toDir?:object, along?:object, up?:object, pace?:string, least?:number, most?:number}} hop
  *   what scene/camera.js flyTo hands its `path`: how far the look-at point goes, the camera's
  *   distance at each end (one unit, any), and four unit vectors on the scene's axes: from the
  *   look-at point to the camera now, the same on arrival, the line of travel, the camera's up.
@@ -445,8 +445,10 @@ export function planFlight(hop) {
   const degS = 180 / Math.PI / COMFORT.turnDeg;
   const forZoom = (travel / (COMFORT.loom * (1 - RAMP))) * 1000;
   const forTurn = Math.max((1.5 * swings[0] * degS) / (early[1] - early[0]), late ? (1.5 * swings[1] * degS) / (late[1] - late[0]) : 0) * 1000;
-  const wanted = Math.max(FLIGHT_MS[0], forZoom, forTurn);
-  const ms = Math.round(Math.min(FLIGHT_MOST_MS, wanted) * pace.flight);
+  const least = Number(hop.least) > 0 ? Number(hop.least) : FLIGHT_MS[0];
+  const most = Number(hop.most) > least ? Number(hop.most) : FLIGHT_MOST_MS;
+  const wanted = Math.max(least, forZoom, forTurn);
+  const ms = Math.round(Math.min(most, wanted) * pace.flight);
   const curve = (x) => {
     const r = travel * glide(x);
     let dir = null;
@@ -464,7 +466,26 @@ export function planFlight(hop) {
     const p = curve(x);
     return bend ? { ...p, dir: bend(x, p) } : p;
   };
-  return { ms, travel, over: Math.max(forZoom, forTurn) / Math.min(FLIGHT_MOST_MS, wanted), swings, bent: bend ? bend.most : 0, at };
+  return { ms, travel, over: Math.max(forZoom, forTurn) / Math.min(most, wanted), swings, bent: bend ? bend.most : 0, at };
+}
+
+/**
+ * A TAP OR A SEARCH FLIES THE SAME CURVE, FASTER (Gaia Sky study, REPORT.md item 2). A selection used to
+ * fly in 900 ms whatever the distance: a satellite to the next satellite and the Earth to Mars alike,
+ * so the long ones were a smear (measured: the scale changed 100 to 700 times e a second). The drift's
+ * own length for the curve is for somebody watching (16 s to the Moon, 20 to Mars, 44 between stars);
+ * whoever tapped is waiting for an answer. So a selection flies it in TAP_SHARE of that time, no
+ * shorter than TAP_MS[0] and no longer than TAP_MS[1]: the Moon in about six seconds, Mars in eight,
+ * and the order of the distances kept. A short hop gets null, and flies its 900 ms as before.
+ */
+export const TAP_MS = [1600, 9000];
+export const TAP_SHARE = 0.4;
+/** The rig's `path` for a selection: planFlight at the steady pace, its length scaled to the tap's. */
+export function tapPath(hop) {
+  const plan = planFlight({ ...hop, pace: 'steady', least: 1, most: 1e9 });
+  if (!plan) return null;
+  const ms = Math.round(Math.min(TAP_MS[1], Math.max(TAP_MS[0], plan.ms * TAP_SHARE)));
+  return { ...plan, ms, over: plan.ms / ms };
 }
 
 /**

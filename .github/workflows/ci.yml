@@ -604,6 +604,8 @@ jobs:
       # body crosses it, how fast its scale changes. Short hops as they were; the rest inside bounds.
       - name: "The drift's long flights on the real rig: turn, sweep and scale inside the comfort bounds (spec 0071)"
         run: node tests/test_drift_pace.mjs
+      - name: A tap or a search flies a long hop paced by distance (tap pace)
+        run: node tests/test_tap_pace.mjs
       # Internal spec 0074: the tour rings real controls, so it breaks when one moves. Every hook a
       # step names must be a data-tour some source file sets; the step machine, the caption's
       # place at 1440 and 360 px and the controller on a stub page are walked here too.
