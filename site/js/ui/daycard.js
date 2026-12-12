@@ -70,7 +70,7 @@ export function missionsFromMonth(json) {
   for (const e of (json && Array.isArray(json.events)) ? json.events : []) {
     if (!e || !e.mission || !e.id || !e.date) continue;
     if (!byId.has(e.mission)) byId.set(e.mission, { id: e.mission, display: e.display, source: e.source || null, events: [] });
-    byId.get(e.mission).events.push({ id: e.id, date: e.date, title: e.title, text: e.text });
+    byId.get(e.mission).events.push({ id: e.id, date: e.date, title: e.title, text: e.text, source: e.source || null });
   }
   return [...byId.values()];
 }
@@ -155,13 +155,15 @@ export function dayParts(nowMs, missions = []) {
   const day = thisDay(nowMs, missions);
   if (day) {
     const year = String(new Date(day.tMs).getUTCFullYear());
+    // The event's own source when it has one (Apollo 8's page, not the Apollo 11 spacecraft's), else its mission's.
+    const src = day.event.source || day.mission.source;
     out.push({
       id: 'this-day',
       kicker: day.exact ? t(D.thisDayKicker, { year }) : t(D.nearKicker, { date: timeText.utcDay(day.tMs), year }),
       title: t(D.thisDayTitle, { mission: day.mission.display, event: day.event.title }),
       line: day.event.text || '',
-      source: t(D.sourceMission, { name: (day.mission.source && day.mission.source.name) || day.mission.display }),
-      sourceUrl: day.mission.source && day.mission.source.url,
+      source: t(D.sourceMission, { name: (src && src.name) || day.mission.display }),
+      sourceUrl: src && src.url,
       act: 'event',
       eventId: day.id,
     });

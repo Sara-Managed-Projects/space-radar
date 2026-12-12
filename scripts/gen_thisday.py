@@ -53,7 +53,9 @@ def render() -> dict[str, str]:
                 continue
             when = str(e["date"])
             day = dt.date.fromisoformat(when[:10])
-            events.append(({"mission": m.get("id"), "display": m.get("display"), "source": {"name": src.get("name"), "url": src.get("url")},
+            # An event's own source (an Apollo 8 launch is not the Apollo 11 spacecraft's page) wins over its record's.
+            es = e.get("source") or src
+            events.append(({"mission": m.get("id"), "display": m.get("display"), "source": {"name": es.get("name"), "url": es.get("url")},
                             "id": e.get("id"), "date": when, "title": e.get("title"), "text": e.get("text")}, (day.month, day.day)))
     files = {}
     for month in range(1, 13):

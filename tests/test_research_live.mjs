@@ -135,6 +135,11 @@ const july = Dc.thisDay(at('2026-07-16T13:00:00Z'), monthOf('2026-07-16'));
 check(!!(july && july.exact), `16 July has an event on the day (${july && july.id})`);
 const nov = Dc.thisDay(at('2026-11-24T10:00:00Z'), monthOf('2026-11-24'));
 check(nov && !nov.exact && nov.tMs < at('2026-11-24T10:00:00Z'), `with none on the day, the nearest within a fortnight, and never a future event (${nov && nov.id})`);
+// Each launch event names its own NSSDCA page, not the page of the record it sits under (the Saturn V record's is Apollo 11's).
+for (const [iso, id] of [['2026-12-21T13:00:00Z', '1968-118A'], ['2026-12-07T06:00:00Z', '1972-096A'], ['2026-09-29T12:00:00Z', '1988-091A'], ['2026-12-10T12:00:00Z', '2006-055A']]) {
+  const part = Dc.dayParts(at(iso), monthOf(iso)).find((p) => p.id === 'this-day');
+  check(part && String(part.sourceUrl).endsWith('id=' + id), `${iso}: the day card's source is NSSDCA ${id} (${part && part.sourceUrl})`);
+}
 const earth = Dc.earthToday(at('2026-11-24T10:00:00Z'));
 check(earth && earth.latDeg < -20 && earth.latDeg > -21 && earth.season === 'december' && earth.days === 27, `the Sun overhead at about 20.6 S, 27 days to the December solstice (${earth && earth.latDeg}, ${earth && earth.days})`);
 const sky = Dc.skyToday(at('2026-11-24T10:00:00Z'));
