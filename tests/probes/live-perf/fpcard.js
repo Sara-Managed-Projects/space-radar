@@ -6,12 +6,19 @@ const rgb = (s) => (s.match(/[\d.]+/g) || []).map(Number);
 const lum = ([r, g, b]) => { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return Math.round(((x + 0.05) / (y + 0.05)) * 100) / 100; };
 function bgOf(e) { for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (c.length >= 3 && (c.length < 4 || c[3] > 0.5)) return c.slice(0, 3); } return [0, 0, 0]; }
-let seenAt = null, usableAt = null, box = null;
+let seenAt = null, usableAt = null, coveredAt = null, box = null;
 while (performance.now() < 90000) {
   box = document.querySelector('.sr-welcome__pass');
   if (box && seenAt === null && box.getBoundingClientRect().height) seenAt = T();
   const a = box && box.querySelector('a.ui-btn--primary');
-  if (a && usableAt === null) { const r = a.getBoundingClientRect(); const hit = r.height && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (hit && (hit === a || a.contains(hit))) usableAt = T(); }
+  if (a && usableAt === null) {
+    const r = a.getBoundingClientRect(); const hit = r.height && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    if (hit && (hit === a || a.contains(hit))) usableAt = T();
+    else if (hit && hit.id === 'sr-platform' && coveredAt === null) {
+      // the consent notice is over Remind me: noted, then answered with the privacy-preserving choice
+      coveredAt = T(); const k = hit.shadowRoot; if (k) for (const b of k.querySelectorAll('button')) if (/only essentials/i.test(b.textContent || '')) { b.click(); break; }
+    }
+  }
   if (usableAt !== null) break;
   await sleep(100);
 }
@@ -24,4 +31,4 @@ const remind = box.querySelector('a.ui-btn--primary');
 box.scrollIntoView({ block: 'center' }); await sleep(400);
 await cdpShot('card');
 const ext = (box.closest('.sr-welcome') || box).getBoundingClientRect();
-return { paint, lcp, seenAt, usableAt, coarse: matchMedia('(pointer: coarse)').matches, btns, txt, remindHref: remind ? remind.href : null, welcomeInView: ext.top >= 0 && ext.bottom <= innerHeight + 1, overflowX: document.documentElement.scrollWidth > innerWidth };
+return { paint, lcp, seenAt, usableAt, coveredByConsentAt: coveredAt, coarse: matchMedia('(pointer: coarse)').matches, btns, txt, remindHref: remind ? remind.href : null, welcomeInView: ext.top >= 0 && ext.bottom <= innerHeight + 1, overflowX: document.documentElement.scrollWidth > innerWidth };

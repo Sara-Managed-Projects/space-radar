@@ -32,7 +32,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const [url, scriptPath] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-if (!url || !scriptPath) { console.error('usage: node tools/cdp.mjs <url> <script.js> [--width=] [--height=] [--mobile] [--autoplay] [--shot=] [--shot-dir=] [--reduced-motion] [--forced-colors] [--cpuprofile=] [--block=host,...] [--bytes=] [--net=4g|3g|slow4g] [--cpu=4] [--timezone=IANA] [--profile=dir] [--only-local] [--gl=gpu] [--save-data]'); process.exit(2); }
+if (!url || !scriptPath) { console.error('usage: node tools/cdp.mjs <url> <script.js> [--width=] [--height=] [--mobile] [--autoplay] [--shot=] [--shot-dir=] [--reduced-motion] [--forced-colors] [--cpuprofile=] [--block=host,...] [--bytes=] [--net=4g|3g|slow4g] [--cpu=4] [--timezone=IANA] [--profile=dir] [--only-local] [--gl=gpu] [--save-data] [--not-automated]'); process.exit(2); }
 const arg = (n, d) => { const h = process.argv.find((a) => a.startsWith('--' + n + '=')); return h ? h.slice(n.length + 3) : d; };
 const W = Number(arg('width', '1280'));
 const H = Number(arg('height', '800'));
@@ -63,6 +63,8 @@ const REDUCED = process.argv.includes('--reduced-motion');
 const FORCED_COLORS = process.argv.includes('--forced-colors');
 // --save-data: navigator.connection.saveData is true from the first script on (as the browser's Lite mode says it)
 const SAVE_DATA = process.argv.includes('--save-data');
+// --not-automated: navigator.webdriver reads false, so first-visit UI that skips automated browsers (ui/welcome.js) shows
+const NOT_AUTOMATED = process.argv.includes('--not-automated');
 // --shot-dir=dir: the page may call `await window.cdpShot('name')` mid-script and a PNG of that
 // moment lands at dir/name.png. Added for spec 0034 (2026-09-23): the veil is 350 ms of black, and
 // the one --shot taken after the script returns cannot be aimed inside it. The promise resolves
@@ -338,6 +340,10 @@ try {
   if (FORCED_COLORS) {
     await send(ws, 'Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'active' }] }, sessionId);
     trace('forced-colors: active');
+  }
+  if (NOT_AUTOMATED) {
+    await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: `try { Object.defineProperty(Navigator.prototype, 'webdriver', { configurable: true, get: () => false }); } catch (e) {}` }, sessionId);
+    trace('navigator.webdriver: false');
   }
   if (SAVE_DATA) {
     await send(ws, 'Page.addScriptToEvaluateOnNewDocument', { source: `try { const c = navigator.connection; Object.defineProperty(navigator, 'connection', { configurable: true, value: { saveData: true, effectiveType: (c && c.effectiveType) || '4g', downlink: c && c.downlink, rtt: c && c.rtt, addEventListener() {}, removeEventListener() {} } }); } catch (e) {}` }, sessionId);

@@ -527,10 +527,10 @@ jobs:
           done
           P="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
           for i in 1 2 3; do
-            timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/fpcard.js $P --timezone=Europe/London --shot-dir=out/fp-390-$i </dev/null > out/fp-390-$i.json 2>/dev/null
+            timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/fpcard.js $P --not-automated --timezone=Europe/London --shot-dir=out/fp-390-$i </dev/null > out/fp-390-$i.json 2>/dev/null
             echo "fp 390 $i $(tr -d '\n' < out/fp-390-$i.json | cut -c1-1500)"
           done
-          timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/fpcard.js --width=1440 --height=900 --net=4g --timezone=Europe/London --shot-dir=out/fp-1440 </dev/null > out/fp-1440.json 2>/dev/null
+          timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/fpcard.js --width=1440 --height=900 --net=4g --not-automated --timezone=Europe/London --shot-dir=out/fp-1440 </dev/null > out/fp-1440.json 2>/dev/null
           echo "fp 1440 $(tr -d '\n' < out/fp-1440.json | cut -c1-1500)"
           href=$(python3 -c "import json,sys;print(json.load(open('out/fp-390-1.json')).get('remindHref') or '')" 2>/dev/null)
           [ -z "$href" ] && href=$(python3 -c "import json;print(json.load(open('out/fp-1440.json')).get('remindHref') or '')" 2>/dev/null)
@@ -541,8 +541,6 @@ jobs:
             timeout 300 node tools/cdp.mjs "$href" tests/probes/live-perf/remindpage.js --width=1440 --height=900 --net=4g --shot-dir=out/rp-1440 </dev/null > out/rp-1440.json 2>/dev/null
             echo "rp 1440 $(tr -d '\n' < out/rp-1440.json | cut -c1-1500)"
           fi
-          timeout 300 node tools/cdp.mjs "https://account.spaceradar.ai/de/plan/" tests/probes/live-perf/planlink.js --mobile --width=390 --height=844 --dpr=3 --shot-dir=out/plan-de-390-live </dev/null > out/plan-de-390-live.json 2>/dev/null
-          echo "de 390 live $(tr -d '\n ' < out/plan-de-390-live.json | cut -c1-300)"
       - name: Walk
         if: matrix.part != 'firstpass-live' && matrix.part != 'plan-link' && matrix.part != 'savedata-live' && matrix.part != 'licence-live' && matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
