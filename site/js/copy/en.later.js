@@ -1547,7 +1547,7 @@ Object.assign(COPY, {
       endedWas: {
         'deep-gaia': 'measured the positions and motions of about two billion stars until it was moved onto a disposal orbit on {date}',
         'deep-spitzer': 'worked in infrared light from 2003 until it was decommissioned on {date}',
-        'deep-kepler': 'found more than 2 600 planets round other stars until its fuel ran out on {date}',
+        'deep-kepler': 'found more than 2 600 planets round other stars until its fuel ran out on {date}',
       },
       observing: 'pointed at {target} this week',
       station: 'parked at {station}',
