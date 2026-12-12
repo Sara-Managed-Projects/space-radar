@@ -292,7 +292,7 @@ export const ROCKETS = [
       ]
     },
     "stands_for": "family",
-    "height_m": 121.3,
+    "height_m": 124.4,
     "core_dia_m": 9.0,
     "taper": "tube",
     "top": {

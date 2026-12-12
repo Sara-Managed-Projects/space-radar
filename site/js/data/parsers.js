@@ -306,11 +306,53 @@ function rocketFamilies(r) {
   return out;
 }
 
+// LL2's launch statuses (config/launch_statuses): 1 Go, 2 TBD, 3 Success, 4 Failure, 5 Hold, 6 In Flight,
+// 7 Partial Failure, 8 TBC. 3, 4 and 7 are FINAL: the flight is over and the row is no longer upcoming,
+// whatever its NET says. The list endpoint keeps such rows for a while after the flight (seen live
+// 2026-12-11: Angara 1.2 and NROL-53, "Success", NET hours in the past).
+const FINAL_IDS = new Set([3, 4, 7]);
+const FINAL_ABBREVS = /^(success|failure|partial failure)$/i;
+/** Hold, Go, TBC and TBD rows past their time are kept this long after the later of NET and window end ("awaiting liftoff"). */
+export const AWAITING_MS = 2 * 3600e3;
+/** An "In Flight" row is kept this long after NET; LL2 flips it to Success within hours. */
+export const IN_FLIGHT_MS = 12 * 3600e3;
+/** A finished flight stays on the map this long, for the Today card's "just happened" line (ui/today.js, 48 h). */
+export const FINISHED_KEEP_MS = 48 * 3600e3;
+
+/** True when LL2's status says the flight is over (Success, Failure, Partial Failure). Pure; unknown status is false. */
+export function isFinalLaunchStatus(status) {
+  if (!status || typeof status !== 'object') return false;
+  const id = status.id == null || status.id === '' ? NaN : Number(status.id);
+  if (Number.isFinite(id)) return FINAL_IDS.has(id);
+  return FINAL_ABBREVS.test(String(status.abbrev || status.name || ''));
+}
+
+/**
+ * Where a launch row stands at `nowMs`: 'upcoming' (NET ahead), 'awaiting' (NET passed, not final, still
+ * inside its short window), 'flying' (status In Flight), 'finished' (final status, recent) or 'gone' (final
+ * and old, final with a NET ahead, or past its window with nothing newer than Go/Hold/TBC/TBD). A row with no
+ * status or no time is 'upcoming': nothing is claimed against it.
+ */
+export function launchStanding(status, netMs, windowEndMs, nowMs) {
+  const id = status && status.id != null && status.id !== '' ? Number(status.id) : NaN;
+  const inFlight = id === 6 || (!Number.isFinite(id) && /^in flight$/i.test(String((status && (status.abbrev || status.name)) || '')));
+  if (isFinalLaunchStatus(status)) {
+    if (!Number.isFinite(netMs)) return 'gone'; // a finished flight with no time cannot be placed, aged or drawn
+    return netMs > nowMs || nowMs - netMs > FINISHED_KEEP_MS ? 'gone' : 'finished';
+  }
+  if (!Number.isFinite(netMs) || !status || (status.id == null && !status.abbrev && !status.name) || netMs > nowMs) return 'upcoming';
+  if (inFlight) return nowMs - netMs > IN_FLIGHT_MS ? 'gone' : 'flying';
+  const until = Math.max(netMs, Number.isFinite(windowEndMs) ? windowEndMs : netMs) + AWAITING_MS;
+  return nowMs > until ? 'gone' : 'awaiting';
+}
+
 /**
  * @param {Object|string} json  the LL2 /launches/upcoming/ payload
+ * @param {{nowMs?: number}} [opts]  the present, for the rows that are over (default Date.now())
  * @returns {{launches: Array<Object>, pads: Array<Object>, events: Array<Object>}}
  */
-export function parseLaunches(json) {
+export function parseLaunches(json, opts) {
+  const nowMs = opts && Number.isFinite(opts.nowMs) ? opts.nowMs : Date.now();
   const body = asObject(json);
   const rows = body && Array.isArray(body.results) ? body.results : Array.isArray(body) ? body : null;
   if (!rows) return { launches: [], pads: [], events: [] };
@@ -360,7 +402,14 @@ export function parseLaunches(json) {
 
     const launchId = `launch-${r.id || `${netMs || 'tba'}-${launches.length}`}`;
 
-    if (hasPad) {
+    // The list keeps flights for hours after they end. A final status is no longer upcoming; a row long
+    // past its time with nothing newer than Go is a stale plan. Neither is drawn or listed. The pad stays
+    // (the pads layer is places, not flights).
+    const standing = launchStanding(r.status, netMs, parseUtc(r.window_end), nowMs);
+    const live = standing !== 'gone';
+    const final = isFinalLaunchStatus(r.status);
+
+    if (hasPad && live) {
       launches.push({
         id: launchId,
         name: r.name || rocketName || 'A launch',
@@ -403,6 +452,11 @@ export function parseLaunches(json) {
           windowEndMs: parseUtc(r.window_end),
           statusAbbrev: (r.status && r.status.abbrev) || null,
           statusName: (r.status && r.status.name) || null,
+          statusId: r.status && Number.isFinite(Number(r.status.id)) ? Number(r.status.id) : null,
+          // true when the flight is over (Success, Failure, Partial Failure): not upcoming, ranked after
+          // every upcoming row, and the Today card's "just happened" reads it.
+          final,
+          standing,
           probability: numOrNull(r.probability),
           weatherConcerns: r.weather_concerns || null,
           provider,
@@ -486,7 +540,7 @@ export function parseLaunches(json) {
       });
     }
 
-    if (netMs != null) {
+    if (netMs != null && live && !final) {
       events.push({
         id: `event-${launchId}`,
         kind: 'launch',
