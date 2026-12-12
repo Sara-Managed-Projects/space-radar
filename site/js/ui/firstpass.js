@@ -50,7 +50,10 @@ export function remindHref(pass, observer, lang = 'en') {
   // only a name from the map's own list (an embedding page or the browser can name a place anything)
   const city = observer && typeof observer.name === 'string' && CITIES.some((c) => c.name === observer.name) ? observer.name : '';
   if (city) q.set('city', city);
-  return `${ACCOUNT}/${lang}/reminders/?${q.toString()}`;
+  // the account site serves English at the root and the other languages under /<lang>/ (/reminders/, /de/reminders/):
+  // /en/reminders/ is its 404 page, which every English visitor's Remind me opened until 12 Dec 2026
+  const prefix = lang && lang !== 'en' && /^[a-z]{2}$/.test(lang) ? `/${lang}` : '';
+  return `${ACCOUNT}${prefix}/reminders/?${q.toString()}`;
 }
 
 function stationRecord(ctx) {
