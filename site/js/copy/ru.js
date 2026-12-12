@@ -7556,7 +7556,7 @@ COPY.yourStar.leftNear = "Свет, который вы видите от неё
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "Каталоги",
-  "launches": "Все запуски с 1957 года",
+  "launches": "Все запуски на орбиту и в дальний космос с 1957 года",
   "calendar": "Небесный календарь",
   "eclipse": "Затмение 2 августа 2027 года: увижу ли я его?",
   "asteroids": "Околоземные астероиды",
@@ -7565,7 +7565,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "Каталоги",
   "titles": {
-    "launches": "Все запуски с 1957 года",
+    "launches": "Все запуски на орбиту и в дальний космос с 1957 года",
     "calendar": "Небесный календарь",
     "eclipse": "Затмение 2 августа 2027 года",
     "asteroids": "Околоземные астероиды",
@@ -7593,8 +7593,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} попыток орбитального запуска со времён «Спутника-1». Выберите одну, чтобы полететь к месту старта.",
-  "tableLabel": "Попытки орбитального запуска",
+  "lead": "Попыток запуска со времён «Спутника-1»: {n} — на околоземную орбиту и дальше. Выберите одну, чтобы полететь к месту старта.",
+  "tableLabel": "Попытки запуска",
   "columns": {
     "date": "Дата (UTC)",
     "vehicle": "Ракета",
