@@ -63,6 +63,8 @@ async function stand(id, v) {
     const r = sr.recordById(around);
     if (!r) return null;
     if (r.layer && !sr.isLayerOn(r.layer)) { sr.setLayerOn(r.layer, true); layersOn.add(r.layer); }
+    // selected first: a selection may move the clock (a historic site opens at its own moment), and the daylight is looked for after it
+    if (v.select) { sr.select(r, { fly: true, undo: false }); await sleep(9000); }
     // A thing on a world's ground is shot in daylight: the clock goes to the hour of the next day when the Sun is highest over it.
     if (v.sunlit && v.stage && sr.worlds.meshFor(v.stage)) {
       const up = () => { const p = sceneOf(r); const c = sr.worlds.meshFor(v.stage).position; return unit({ x: p.x - c.x, y: p.y - c.y, z: p.z - c.z }); };
@@ -71,7 +73,6 @@ async function stand(id, v) {
       for (let k = 0; k < (v.stage === 'earth' ? 24 : 30); k++) { sr.clock.goTo(t0 + k * step); await sleep(150); const u = up(), s = sunward(v.stage); const c = u.x * s.x + u.y * s.y + u.z * s.z; if (!best || c > best.c) best = { c, t: t0 + k * step }; }
       sr.clock.goTo(best.t); await sleep(500);
     }
-    if (v.select) { sr.select(r, { fly: true, undo: false }); await sleep(9000); }
     if (v.asFramed) return { shown: `${around}, as a click frames it${v.sunlit ? ', in daylight' : ''}`, how: 'view' };   // the app's own framing, lit
     target = sceneOf(r);
     if (!target) return null;
