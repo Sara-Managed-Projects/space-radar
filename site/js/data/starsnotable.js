@@ -189,7 +189,7 @@ export const STARS_NOTABLE = [
   {
     "hip": 24436,
     "name": "Rigel",
-    "why": "The brightest star in Orion and usually the seventh-brightest in the sky: a blue supergiant around 120 000 times as luminous as the Sun.",
+    "why": "The brightest star in Orion and usually the seventh-brightest in the sky: a blue supergiant around 120 000 times as luminous as the Sun over all wavelengths.",
     "source": "https://en.wikipedia.org/wiki/Rigel (read 2026-09-22)",
     "radius_suns": 74.0,
     "radius_err_suns": 7.0,
