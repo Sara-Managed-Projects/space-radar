@@ -1,10 +1,10 @@
 // pt: Brazilian Portuguese, the words of site/js/copy/en.js, en.later.js and en.facts.js (public #524, spec 0077 W2-f).
 // Fetched by copy/index.js only when the page speaks Portuguese (?lang=pt, ?lang=pt-BR). docs/TRANSLATING.md says how it was made.
 //
-// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English, aiming at natural
-// Brazilian Portuguese and not a word-for-word copy, and has NOT been read by a native speaker yet. Until a second
-// native speaker has read it and put their name in `review.by`, copy/lang.js keeps `reviewed: false`, so the page
-// speaks Portuguese only to a visitor who asks for it (?lang=pt), never from the browser's language.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 // Brazil, not Portugal: "você", gerunds ("lendo"), "tela", "celular", "aparelho", "ônibus", "arquivo", "baixar", "equipe".
 //
 // CHOICES, so a reviewer can disagree with them:
@@ -940,6 +940,8 @@ export const COPY = {
     "hero": {
       "label": "Em três números",
       "missing": "—",
+      "million": "milhões de {u}",
+      "billion": "bilhões de {u}",
       "captions": {
         "altitude": "{u} de altura",
         "away": "{u} de distância",
@@ -3683,7 +3685,10 @@ export const COPY = {
     "title": "Idioma",
     "close": "Fechar",
     "listLabel": "Idiomas",
-    "note": "A página carrega de novo nesse idioma, na mesma vista. Todos os idiomas, exceto o inglês, são traduções automáticas conferidas com o inglês."
+    "note": "A página carrega de novo nesse idioma, na mesma vista. Todos os idiomas, exceto o inglês, são traduções automáticas conferidas com o inglês.",
+    "machineNote": "Traduzido automaticamente do original em inglês.",
+    "machineEnglish": "Original em inglês",
+    "machineEnglishTitle": "Abrir esta visualização em inglês"
   },
   "showMemory": {
     "note": "O que você escolher aqui fica guardado neste navegador.",
@@ -3715,6 +3720,15 @@ export const COPY = {
     "rocket": "Lançamento de foguete: {name}",
     "opens": "pressione para ver a ficha",
     "train": "Novo trem de {n} Starlink, sobre você {when}"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "Primeira visita",

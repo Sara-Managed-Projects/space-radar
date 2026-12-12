@@ -1,9 +1,10 @@
 // ru: Russian, the words of site/js/copy/en.js, en.later.js, en.facts.js and the Moments files (release 1.6.3, public translation issues).
 // Fetched by copy/index.js only when the page speaks Russian (?lang=ru); hidden until a native reader has signed off (docs/TRANSLATING.md).
 //
-// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English and has NOT been read by a native speaker.
-// Until a second native speaker has read it and put their name in `review.by`, copy/lang.js keeps `reviewed: false`, so the page
-// speaks Russian only to a visitor who asks for it (?lang=ru), and the language picker does not list it.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 //
 // CHOICES, so a reviewer can disagree with them:
 //   * Register: «вы» (neutral, polite); buttons and titles are mostly imperative infinitives or nouns.
@@ -854,6 +855,8 @@ export const COPY = {
     "hero": {
       "label": "В трёх числах",
       "missing": "—",
+      "million": "млн {u}",
+      "billion": "млрд {u}",
       "captions": {
         "altitude": "{u} высоты",
         "away": "{u} от нас",
@@ -3644,7 +3647,10 @@ export const COPY = {
     "title": "Язык",
     "close": "Закрыть",
     "listLabel": "Языки",
-    "note": "Страница загрузится заново на этом языке, с тем же видом. Все языки, кроме английского, переведены машиной и сверены с английским."
+    "note": "Страница загрузится заново на этом языке, с тем же видом. Все языки, кроме английского, переведены машиной и сверены с английским.",
+    "machineNote": "Машинный перевод с английского оригинала.",
+    "machineEnglish": "Оригинал на английском",
+    "machineEnglishTitle": "Открыть этот вид на английском"
   },
   "showMemory": {
     "note": "То, что вы выберете здесь, сохраняется в этом браузере.",
@@ -3676,6 +3682,15 @@ export const COPY = {
     "rocket": "Запуск ракеты: {name}",
     "opens": "нажмите — откроется карточка",
     "train": "Новая цепочка Starlink из {n}, над вами {when}"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "Первый визит",

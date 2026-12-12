@@ -314,9 +314,14 @@
           },
           {
             "id": "-121",
-            "name": "BepiColombo",
+            "name": "BepiColombo MPO",
             "app_id": "deep-bepicolombo",
-            "step": "'6 h'"
+            "center": "'500@199'",
+            "step": "'6 h'",
+            "window": {
+              "before": "45d",
+              "after": "45d"
+            }
           },
           {
             "id": "-91",
@@ -698,7 +703,7 @@
       "url": "https://planet4589.org/space/gcat/tsv/launch/launch.tsv",
       "auth": "none",
       "refresh": "168h",
-      "freshness_max": "720h",
+      "freshness_max": "336h",
       "content_max_age": "60d",
       "parser": "gcat_launch",
       "outputs": [

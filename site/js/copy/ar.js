@@ -1,9 +1,10 @@
 // ar: Arabic, the words of site/js/copy/en.js, en.later.js, en.facts.js and the Moments files (release 1.6.3, public translation issues).
 // Fetched by copy/index.js only when the page speaks Arabic (?lang=ar); hidden until a native reader has signed off (docs/TRANSLATING.md).
 //
-// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English and has NOT been read by a native speaker.
-// Until a second native speaker has read it and put their name in `review.by`, copy/lang.js keeps `reviewed: false`, so the page
-// speaks Arabic only to a visitor who asks for it (?lang=ar), and the language picker does not list it.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 //
 // CHOICES, so a reviewer can disagree with them:
 //   * (none recorded)
@@ -839,6 +840,8 @@ export const COPY = {
     "hero": {
       "label": "في ثلاثة أرقام",
       "missing": "—",
+      "million": "مليون {u}",
+      "billion": "مليار {u}",
       "captions": {
         "altitude": "{u} للأعلى",
         "away": "{u} بعيدًا",
@@ -3629,7 +3632,10 @@ export const COPY = {
     "title": "اللغة",
     "close": "إغلاق",
     "listLabel": "اللغات",
-    "note": "تُحمَّل الصفحة من جديد بتلك اللغة، على العرض نفسه. كل اللغات عدا الإنجليزية ترجمة آلية روجعت على الإنجليزية."
+    "note": "تُحمَّل الصفحة من جديد بتلك اللغة، على العرض نفسه. كل اللغات عدا الإنجليزية ترجمة آلية روجعت على الإنجليزية.",
+    "machineNote": "ترجمة آلية من الأصل الإنجليزي.",
+    "machineEnglish": "الأصل الإنجليزي",
+    "machineEnglishTitle": "افتح هذا العرض بالإنجليزية"
   },
   "showMemory": {
     "note": "ما تختاره هنا يُحفظ في هذا المتصفح.",
@@ -3661,6 +3667,15 @@ export const COPY = {
     "rocket": "إطلاق صاروخ: {name}",
     "opens": "اضغط لبطاقته",
     "train": "قطار Starlink جديد من {n} فوقك {when}"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "الزيارة الأولى",

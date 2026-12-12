@@ -11,6 +11,9 @@ export const VISUAL_CLASSES = [
 "id": "SUN",
 "title": "The Sun",
 "honesty": "modelled",
+"album": [
+"sun"
+],
 "members": {
 "worlds": [
 "sun"
@@ -21,6 +24,11 @@ export const VISUAL_CLASSES = [
 "id": "ROCKY_PLANET",
 "title": "Rocky planets",
 "honesty": "measured",
+"album": [
+"earth",
+"mars",
+"venus"
+],
 "members": {
 "worlds": [
 "earth",
@@ -39,6 +47,10 @@ export const VISUAL_CLASSES = [
 "id": "GAS_GIANT",
 "title": "Gas giants",
 "honesty": "measured",
+"album": [
+"jupiter",
+"saturn"
+],
 "members": {
 "worlds": [
 "jupiter",
@@ -64,6 +76,10 @@ export const VISUAL_CLASSES = [
 "id": "ICE_GIANT",
 "title": "Uranus and Neptune",
 "honesty": "measured",
+"album": [
+"uranus",
+"neptune"
+],
 "members": {
 "worlds": [
 "uranus",
@@ -82,6 +98,12 @@ export const VISUAL_CLASSES = [
 "id": "RINGS",
 "title": "Planetary rings",
 "honesty": "modelled",
+"album": [
+{
+"id": "saturn-ring",
+"select": "saturn"
+}
+],
 "members": {
 "rings": [
 "saturn-ring"
@@ -92,6 +114,9 @@ export const VISUAL_CLASSES = [
 "id": "VOLCANIC_MOON",
 "title": "Io",
 "honesty": "measured",
+"album": [
+"io"
+],
 "members": {
 "worlds": [
 "io"
@@ -102,6 +127,10 @@ export const VISUAL_CLASSES = [
 "id": "ICY_MOON",
 "title": "Icy moons",
 "honesty": "measured",
+"album": [
+"europa",
+"enceladus"
+],
 "members": {
 "worlds": [
 "europa",
@@ -140,6 +169,9 @@ export const VISUAL_CLASSES = [
 "id": "TITAN",
 "title": "Titan",
 "honesty": "measured",
+"album": [
+"titan"
+],
 "members": {
 "worlds": [
 "titan"
@@ -153,6 +185,10 @@ export const VISUAL_CLASSES = [
 "id": "AIRLESS_MOON",
 "title": "The Moon, Phobos and Deimos",
 "honesty": "measured",
+"album": [
+"moon",
+"phobos"
+],
 "members": {
 "worlds": [
 "moon",
@@ -177,6 +213,10 @@ export const VISUAL_CLASSES = [
 "id": "DWARF_PLANET",
 "title": "Dwarf planets",
 "honesty": "measured",
+"album": [
+"pluto",
+"dwarf-ceres"
+],
 "members": {
 "worlds": [
 "pluto"
@@ -197,6 +237,9 @@ export const VISUAL_CLASSES = [
 "id": "ASTEROID",
 "title": "Asteroids",
 "honesty": "modelled",
+"album": [
+"asteroid-101955"
+],
 "members": {
 "real_models": [
 "asteroid-bennu",
@@ -249,6 +292,10 @@ export const VISUAL_CLASSES = [
 "id": "COMET",
 "title": "Comets",
 "honesty": "modelled",
+"album": [
+"comet-67P",
+"comet-1P"
+],
 "members": {
 "real_models": [
 "comet-67p",
@@ -273,6 +320,16 @@ export const VISUAL_CLASSES = [
 "id": "ARTIFICIAL_SATELLITE",
 "title": "Satellites, stations and debris",
 "honesty": "measured",
+"album": [
+{
+"id": "sat-25544",
+"name": "International Space Station"
+},
+{
+"id": "sat-20580",
+"name": "Hubble Space Telescope"
+}
+],
 "members": {
 "real_models": [
 "poes",
@@ -562,6 +619,10 @@ export const VISUAL_CLASSES = [
 "id": "LAUNCH_AND_ROCKET",
 "title": "Launches and rockets",
 "honesty": "illustrative",
+"album": [
+"saturn-v-lc-39a",
+"spacex-slc-40"
+],
 "members": {
 "sites": [
 "saturn-v-lc-39a",
@@ -674,6 +735,10 @@ export const VISUAL_CLASSES = [
 "id": "SPACE_PROBE",
 "title": "Space probes",
 "honesty": "measured",
+"album": [
+"deep-juno",
+"deep-voyager-1"
+],
 "members": {
 "real_models": [
 "mro",
@@ -758,7 +823,6 @@ export const VISUAL_CLASSES = [
 "deep-lucy",
 "deep-europa-clipper",
 "deep-juice",
-"deep-bepicolombo",
 "deep-hera",
 "deep-osiris-apex",
 "deep-hayabusa2",
@@ -769,6 +833,8 @@ export const VISUAL_CLASSES = [
 "deep-tgo",
 "deep-chandrayaan-2",
 "deep-danuri",
+"deep-bepicolombo",
+"deep-mio",
 "deep-mmx"
 ],
 "layers": [
@@ -780,6 +846,9 @@ export const VISUAL_CLASSES = [
 "id": "LANDING_SITE",
 "title": "Landing sites on other worlds",
 "honesty": "measured",
+"album": [
+"apollo-11"
+],
 "members": {
 "sites": [
 "apollo-11",
@@ -870,6 +939,12 @@ export const VISUAL_CLASSES = [
 "id": "EXOPLANET",
 "title": "Exoplanets and their systems",
 "honesty": "modelled",
+"album": [
+{
+"id": "system-trappist-1",
+"select": "stage:system-trappist-1"
+}
+],
 "members": {
 "systems": [
 "system-trappist-1",
@@ -1068,6 +1143,10 @@ export const VISUAL_CLASSES = [
 "id": "STAR",
 "title": "Stars",
 "honesty": "measured",
+"album": [
+"exotic-betelgeuse",
+"exotic-eta-carinae"
+],
 "members": {
 "exotics": [
 "exotic-eta-carinae",
@@ -1149,6 +1228,12 @@ export const VISUAL_CLASSES = [
 "id": "BINARY_AND_MULTIPLE",
 "title": "Binary and multiple stars",
 "honesty": "modelled",
+"album": [
+{
+"id": "system-kepler-16",
+"select": "stage:system-kepler-16"
+}
+],
 "members": {
 "systems": [
 "system-kepler-16",
@@ -1160,6 +1245,10 @@ export const VISUAL_CLASSES = [
 "id": "COMPACT_REMNANT",
 "title": "Pulsars, magnetars and white dwarfs",
 "honesty": "illustrative",
+"album": [
+"exotic-crab-pulsar",
+"exotic-vela-pulsar"
+],
 "members": {
 "exotics": [
 "exotic-crab-pulsar",
@@ -1178,6 +1267,10 @@ export const VISUAL_CLASSES = [
 "id": "BLACK_HOLE",
 "title": "Black holes",
 "honesty": "illustrative",
+"album": [
+"exotic-sgr-a-star",
+"exotic-m87-star"
+],
 "members": {
 "exotics": [
 "exotic-sgr-a-star",
@@ -1195,6 +1288,10 @@ export const VISUAL_CLASSES = [
 "id": "OPEN_CLUSTER",
 "title": "Open clusters",
 "honesty": "illustrative",
+"album": [
+"dso-m7",
+"dso-m11"
+],
 "members": {
 "dso": [
 "dso-m6",
@@ -1242,6 +1339,10 @@ export const VISUAL_CLASSES = [
 "id": "GLOBULAR_CLUSTER",
 "title": "Globular clusters",
 "honesty": "illustrative",
+"album": [
+"dso-m13",
+"dso-m4"
+],
 "members": {
 "dso": [
 "dso-m2",
@@ -1284,6 +1385,10 @@ export const VISUAL_CLASSES = [
 "id": "EMISSION_NEBULA",
 "title": "Emission nebulae (H II regions)",
 "honesty": "measured",
+"album": [
+"dso-m42",
+"dso-carina-nebula"
+],
 "members": {
 "dso": [
 "dso-m8",
@@ -1343,6 +1448,10 @@ export const VISUAL_CLASSES = [
 "id": "PLANETARY_NEBULA",
 "title": "Planetary nebulae",
 "honesty": "measured",
+"album": [
+"dso-m57",
+"dso-m27"
+],
 "members": {
 "dso": [
 "dso-m27",
@@ -1385,6 +1494,10 @@ export const VISUAL_CLASSES = [
 "id": "DARK_NEBULA",
 "title": "Dark nebulae",
 "honesty": "measured",
+"album": [
+"dso-horsehead-nebula",
+"dso-coalsack"
+],
 "members": {
 "dso": [
 "dso-coalsack",
@@ -1403,6 +1516,10 @@ export const VISUAL_CLASSES = [
 "id": "REFLECTION_NEBULA",
 "title": "Reflection nebulae",
 "honesty": "illustrative",
+"album": [
+"dso-m45",
+"dso-m78"
+],
 "members": {
 "dso": [
 "dso-m78",
@@ -1426,6 +1543,10 @@ export const VISUAL_CLASSES = [
 "id": "SUPERNOVA_REMNANT",
 "title": "Supernova remnants",
 "honesty": "measured",
+"album": [
+"dso-m1",
+"dso-cassiopeia-a"
+],
 "members": {
 "dso": [
 "dso-m1",
@@ -1457,6 +1578,10 @@ export const VISUAL_CLASSES = [
 "id": "GALAXY_SPIRAL",
 "title": "Spiral galaxies, the Milky Way among them",
 "honesty": "illustrative",
+"album": [
+"dso-m31",
+"dso-m51"
+],
 "members": {
 "dso": [
 "dso-m31",
@@ -1536,6 +1661,10 @@ export const VISUAL_CLASSES = [
 "id": "GALAXY_IRREGULAR",
 "title": "Irregular galaxies",
 "honesty": "illustrative",
+"album": [
+"dso-lmc",
+"dso-smc"
+],
 "members": {
 "dso": [
 "dso-lmc",
@@ -1568,6 +1697,10 @@ export const VISUAL_CLASSES = [
 "id": "GALAXY_ELLIPTICAL",
 "title": "Elliptical and lenticular galaxies",
 "honesty": "illustrative",
+"album": [
+"dso-centaurus-a",
+"dso-m87"
+],
 "members": {
 "dso": [
 "dso-m32",
@@ -1623,6 +1756,9 @@ export const VISUAL_CLASSES = [
 "id": "GALAXY_INTERACTION",
 "title": "Interacting galaxies",
 "honesty": "illustrative",
+"album": [
+"dso-antennae-galaxies"
+],
 "members": {
 "dso": [
 "dso-antennae-galaxies"
@@ -1636,6 +1772,9 @@ export const VISUAL_CLASSES = [
 "id": "AGN_QUASAR",
 "title": "Quasars and active nuclei",
 "honesty": "illustrative",
+"album": [
+"exotic-3c-273"
+],
 "members": {
 "exotics": [
 "exotic-ton-618",
@@ -1648,6 +1787,9 @@ export const VISUAL_CLASSES = [
 "id": "GALAXY_GROUP",
 "title": "Galaxy groups and the local volume",
 "honesty": "measured",
+"album": [
+"localvolume"
+],
 "members": {
 "catalogues": [
 "localvolume"
@@ -1665,6 +1807,9 @@ export const VISUAL_CLASSES = [
 "title": "The Sun's neighbourhood in dust (the Local Bubble)",
 "honesty": "modelled",
 "house": true,
+"album": [
+"dso-radcliffe-wave"
+],
 "members": {
 "dso": [
 "dso-local-bubble",
@@ -1681,6 +1826,9 @@ export const VISUAL_CLASSES = [
 "id": "COSMIC_WEB",
 "title": "The cosmic web",
 "honesty": "measured",
+"album": [
+"cosmic-web"
+],
 "members": {
 "catalogues": [
 "cosmic-web"
@@ -1691,6 +1839,9 @@ export const VISUAL_CLASSES = [
 "id": "CMB_AND_HORIZON",
 "title": "The microwave background and the horizon",
 "honesty": "measured",
+"album": [
+"cmb"
+],
 "members": {
 "catalogues": [
 "cmb",
@@ -1703,6 +1854,9 @@ export const VISUAL_CLASSES = [
 "title": "The heliosphere",
 "honesty": "modelled",
 "house": true,
+"album": [
+"heliosphere"
+],
 "members": {
 "catalogues": [
 "heliosphere"
@@ -1713,6 +1867,9 @@ export const VISUAL_CLASSES = [
 "id": "SPECTRAL_SKY",
 "title": "The sky in other light",
 "honesty": "measured",
+"album": [
+"infrared"
+],
 "members": {
 "other_light": [
 "nearinfrared",
@@ -1727,6 +1884,12 @@ export const VISUAL_CLASSES = [
 "title": "The Earth's live data",
 "honesty": "measured",
 "house": true,
+"album": [
+{
+"id": "aurora",
+"select": "layer:aurora"
+}
+],
 "members": {
 "weather": [
 "earth-lightning",
@@ -1745,6 +1908,9 @@ export const VISUAL_CLASSES = [
 "title": "Ground stations on the Earth",
 "honesty": "measured",
 "house": true,
+"album": [
+"dss-14"
+],
 "members": {
 "sites": [
 "dss-14",
@@ -1763,6 +1929,9 @@ export const VISUAL_CLASSES = [
 "title": "Oddities",
 "honesty": "modelled",
 "house": true,
+"album": [
+"tesla-roadster"
+],
 "members": {
 "model_kinds": [
 "oddity-generic"
@@ -1787,6 +1956,12 @@ export const VISUAL_CLASSES = [
 "title": "Layers that draw several classes",
 "honesty": "measured",
 "house": true,
+"album": [
+{
+"id": "launch-sites",
+"select": "layer:launch-sites"
+}
+],
 "members": {
 "layers": [
 "worlds",

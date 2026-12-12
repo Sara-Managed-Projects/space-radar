@@ -30,6 +30,7 @@
 // `born=`, and calls starLink().
 
 import { COPY, CITIES, t, fmt } from '../copy/en.js';
+import { LANG } from '../copy/lang.js';
 import '../copy/en.later.js';
 import '../copy/en.yourstar.js';
 import * as Astronomy from '../../vendor/astronomy.js';
@@ -119,7 +120,13 @@ export function distanceBand(record) {
   return { low: Math.min(lo, d), high: Math.max(hi, d), from: g ? 'gaia' : 'modelled' };
 }
 
-const nameOf = (r) => String((r.meta && (r.meta.localName || r.meta.displayName)) || r.name || '');
+/** The star's name in the page's language: the map's own (ui/localnames.js put it on the record), else the names file's, else the catalogue's. Pure. */
+export const localStarName = (r, names) => {
+  const own = r && r.meta && (r.meta.localName || r.meta.displayName);
+  if (own) return String(own);
+  const english = String((r && r.name) || '');
+  return names && Object.prototype.hasOwnProperty.call(names, english) && names[english] ? String(names[english]) : english;
+};
 const magOf = (r) => (Number.isFinite(Number(r.meta && r.meta.mag)) ? Number(r.meta.mag) : 99);
 /** A name a person would say, not a catalogue number: "HIP 12345" loses to "Tau Ceti" at the same distance. */
 const plainName = (r) => !/^(HIP|HD|HR|Gl|GJ|TYC)\s/i.test(String(r.name || ''));
@@ -496,7 +503,7 @@ export function monthYearText(ms, C, form, locale) {
 }
 const monthYear = (ms, form = 'monthsIn') => monthYearText(ms, COPY.yourStar, form, lang());
 const dayText = (b) => { try { return new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(bornMs(b))); } catch { return bornValue(b); } };
-const lyText = (v) => (v >= 100 ? fmt.int(Math.round(v)) : (Math.round(v * 10) / 10).toFixed(1));
+const lyText = (v) => (v >= 100 ? fmt.int(Math.round(v)) : fmt.num(v, 1)); // the language's decimal sign (ru 0,2; en 0.2)
 
 export function starLink(ctx, value, ask = false) {
   ctx.yourStar = ctx.yourStar || createYourStar(ctx);
@@ -597,16 +604,22 @@ export function createYourStar(ctx) {
   const dataUrl = (name) => new URL(`../../data/${name}`, import.meta.url).href;
   const figures = () => {
     if (!st.figures) {
-      st.figures = Promise.all([fetch(dataUrl('constellation-names.json')).then((r) => r.json()), fetch(dataUrl('constellations.lines.json')).then((r) => r.json())])
-        .then(([names, lines]) => ({ names: new Map(names.map((n) => [n.id, n.name])), lines: new Map((lines.features || []).map((f) => [f.id, f.geometry && f.geometry.coordinates])) }))
-        .catch(() => ({ names: new Map(), lines: new Map() }));
+      // In another language, the names a reader of it uses (accuracy review, 12 Dec 2026: the Russian panel said "Arcturus"
+      // and "Boötes"): the constellations' from data/constellations-i18n/<code>.json (Wikidata's labels of the 88, by IAU
+      // abbreviation), the stars' from data/names/<code>.json, the file ui/localnames.js gives the rest of the map. A name
+      // a file does not have stays as the catalogue writes it. English fetches neither.
+      const asked = (name) => fetch(dataUrl(name)).then((r) => (r.ok ? r.json() : {})).then((j) => (j && j.names) || {}).catch(() => ({}));
+      const local = LANG === 'en' ? Promise.resolve([{}, {}]) : Promise.all([asked(`constellations-i18n/${LANG}.json`), asked(`names/${LANG}.json`)]);
+      st.figures = Promise.all([fetch(dataUrl('constellation-names.json')).then((r) => r.json()), fetch(dataUrl('constellations.lines.json')).then((r) => r.json()), local])
+        .then(([names, lines, [cons, stars]]) => ({ names: new Map(names.map((n) => [n.id, cons[n.id] || n.name])), lines: new Map((lines.features || []).map((f) => [f.id, f.geometry && f.geometry.coordinates])), stars }))
+        .catch(() => ({ names: new Map(), lines: new Map(), stars: {} }));
     }
     return st.figures;
   };
 
   function wordsFor(res) {
     const r = res.record;
-    const name = nameOf(r);
+    const name = localStarName(r, st.fig.stars);
     const conName = res.con ? (st.fig.names.get(res.con) || res.con) : '';
     const ly = Number(r.meta.distLy);
     const band = res.band;

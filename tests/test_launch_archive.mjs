@@ -79,7 +79,7 @@ const rec = U.siteRecord(y1957[0]);
 check(rec && rec.propagator === 'fixed' && rec.frame === 'earth-fixed' && rec.klass === 'site', 'a row flies to a fixed point on the Earth');
 const p = propagate(rec, Date.UTC(2026, 0, 1));
 const g = p ? ecefToGeodetic(p) : null;
-check(g && near(g.latRad * 180 / Math.PI, 46, 0.05) && near(g.lonRad * 180 / Math.PI, 63, 0.05) && near(g.altKm, 0, 0.5), `Baykonur's point is at 46 N 63 E: ${g && [g.latRad * 180 / Math.PI, g.lonRad * 180 / Math.PI]}`);
+check(g && near(g.latRad * 180 / Math.PI, 45.965, 0.01) && near(g.lonRad * 180 / Math.PI, 63.305, 0.01) && near(g.altKm, 0, 0.5), `Baykonur's point is the cosmodrome's centre, 45.965 N 63.305 E (GCAT's own 46 N 63 E is 24 km west of it): ${g && [g.latRad * 180 / Math.PI, g.lonRad * 180 / Math.PI]}`);
 check(U.siteRecord({ lat: null, lon: 3 }) === null, 'a site with no place is not flown to');
 
 // --- the arcs ------------------------------------------------------------------------------------------------------------
