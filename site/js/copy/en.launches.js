@@ -7,7 +7,7 @@ const KEYS_BEFORE = HOOK.localise ? new Set(Object.keys(COPY)) : null;
 
 Object.assign(COPY, {
   launchArchive: {
-    lead: '{n} orbital launch attempts since Sputnik 1. Choose one to fly to its launch site.',
+    lead: '{n} orbital launch attempts since Sputnik 1, from the GCAT list. Artemis II (1 April 2026) is not in it. Choose one to fly to its launch site.',
     tableLabel: 'Orbital launch attempts',
     columns: { date: 'Date (UTC)', vehicle: 'Rocket', site: 'Site', payload: 'Payload', outcome: 'Outcome' },
     // GCAT's outcome letters (its LaunchCode's second letter).
