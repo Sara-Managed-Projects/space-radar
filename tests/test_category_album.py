@@ -81,6 +81,9 @@ def problems(doc: dict) -> list:
                     out.append(f"{cid}: {aid}'s view needs one distance, au, mly or gly")
                 if not (around == "sun" or around in anyref or re.fullmatch(r"radec:-?[\d.]+,-?[\d.]+,[\d.]+", around)):
                     out.append(f"{cid}: {aid}'s view is round {around!r}: sun, a record or radec:<ra>,<dec>,<Gly>")
+                off = view.get("offset")
+                if off is not None and not (isinstance(off, list) and len(off) == 3 and all(isinstance(x, (int, float)) for x in off) and any(off)):
+                    out.append(f"{cid}: {aid}'s view offset is not three numbers")
                 if view.get("layer") and view["layer"] not in layers:
                     out.append(f"{cid}: {aid}'s view switches on layer {view['layer']}, which registry/layers.yaml does not have")
             if sel:
