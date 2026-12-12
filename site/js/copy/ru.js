@@ -855,6 +855,8 @@ export const COPY = {
     "hero": {
       "label": "В трёх числах",
       "missing": "—",
+      "million": "млн {u}",
+      "billion": "млрд {u}",
       "captions": {
         "altitude": "{u} высоты",
         "away": "{u} от нас",

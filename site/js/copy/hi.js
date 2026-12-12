@@ -841,6 +841,8 @@ export const COPY = {
     "hero": {
       "label": "तीन संख्याओं में",
       "missing": "—",
+      "million": "मिलियन {u}",
+      "billion": "अरब {u}",
       "captions": {
         "altitude": "{u} ऊपर",
         "away": "{u} दूर",
