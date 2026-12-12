@@ -428,7 +428,7 @@ classes:
 
   - id: LAUNCH_AND_ROCKET
     title: Launches and rockets
-    album: [{id: saturn-v-lc-39a, view: {stage: earth, around: saturn-v-lc-39a, km: 1.5, sunlit: true, up: true, select: true, tilt: 60}}, {id: spacex-slc-40, view: {stage: earth, around: spacex-slc-40, km: 1.5, sunlit: true, up: true, select: true, tilt: 60}}]
+    album: [saturn-v-lc-39a, spacex-slc-40]
     renderer: [site/js/scene/models.js, site/js/propagate/ascent.js, site/js/scene/realmodels.js]
     honesty: illustrative
     fallback: The pad's glyph and the launch card; the ascent arc and the procedural rocket only when selected.
@@ -905,7 +905,7 @@ classes:
 
   - id: GROUND_SITE
     title: Ground stations on the Earth
-    album: [{id: dss-14, view: {stage: earth, around: dss-14, km: 0.9, sunlit: true, up: true, tilt: 30}}]
+    album: [dss-14]
     house: true
     renderer: [site/js/scene/models.js, site/js/scene/glyphs.js]
     honesty: measured

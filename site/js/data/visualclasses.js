@@ -620,30 +620,8 @@ export const VISUAL_CLASSES = [
 "title": "Launches and rockets",
 "honesty": "illustrative",
 "album": [
-{
-"id": "saturn-v-lc-39a",
-"view": {
-"stage": "earth",
-"around": "saturn-v-lc-39a",
-"km": 1.5,
-"sunlit": true,
-"up": true,
-"select": true,
-"tilt": 60
-}
-},
-{
-"id": "spacex-slc-40",
-"view": {
-"stage": "earth",
-"around": "spacex-slc-40",
-"km": 1.5,
-"sunlit": true,
-"up": true,
-"select": true,
-"tilt": 60
-}
-}
+"saturn-v-lc-39a",
+"spacex-slc-40"
 ],
 "members": {
 "sites": [
@@ -1959,17 +1937,7 @@ export const VISUAL_CLASSES = [
 "honesty": "measured",
 "house": true,
 "album": [
-{
-"id": "dss-14",
-"view": {
-"stage": "earth",
-"around": "dss-14",
-"km": 0.9,
-"sunlit": true,
-"up": true,
-"tilt": 30
-}
-}
+"dss-14"
 ],
 "members": {
 "sites": [
