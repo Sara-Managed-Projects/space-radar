@@ -11,9 +11,11 @@ const measure = () => {
   const T = tray.getBoundingClientRect();
   const panel = tray.querySelector('.tb__panel');
   const over = [];
+  // A child of a parent that scrolls or clips inside the drawer (a sideways tab strip) is hidden by that parent, not sticking out.
+  const clipped = (e) => { for (let p = e.parentElement; p && p !== tray; p = p.parentElement) { const o = getComputedStyle(p); if (/(auto|scroll|hidden|clip)/.test(o.overflowX + ' ' + o.overflow)) { const P = p.getBoundingClientRect(); if (P.left >= T.left - 1 && P.right <= T.right + 1) return true; } } return false; };
   for (const e of panel.querySelectorAll('*')) {
     const r = e.getBoundingClientRect();
-    if (!r.width || !r.height) continue;
+    if (!r.width || !r.height || clipped(e)) continue;
     if (r.right > T.right + 1 || r.left < T.left - 1) over.push({ k: e.tagName + '.' + String(e.className).split(' ').slice(0, 3).join('.'), l: Math.round(r.left), r: Math.round(r.right), trayR: Math.round(T.right) });
   }
   const segs = [...panel.querySelectorAll('.ui-seg')].map((s) => ({ items: s.children.length, rows: rows(s), w: Math.round(s.getBoundingClientRect().width) }));
