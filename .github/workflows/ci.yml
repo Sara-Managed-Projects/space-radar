@@ -860,6 +860,8 @@ jobs:
         run: node tests/test_today.mjs
       - name: Debris as a problem, from the whole catalogue (public #449)
         run: node tests/test_debris.mjs
+      - name: The Milky Way's outside model is never drawn from inside the disc (public #1629)
+        run: node tests/test_galaxy_inside.mjs
       - name: A minor moon is never drawn as a satellite (3D audit)
         run: node tests/test_moon_hero_gate.mjs
       - name: An asteroid or a minor moon with no shape of its own is one of six kinds of small body, in its albedo's grey (collection A1)

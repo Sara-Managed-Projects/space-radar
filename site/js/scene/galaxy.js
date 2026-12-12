@@ -37,6 +37,24 @@ import { stage, isLadderStage } from './stage.js';
 import { eclDirection } from './clusters.js';
 import { spread, defaultSchedule } from './spread.js';
 
+/**
+ * NOT FROM INSIDE THE DISC (public #1629, 12 Dec 2026). This model is the galaxy SEEN FROM OUTSIDE: a shape to fly around. From a
+ * camera inside the disc -- the Eagle Nebula, 5 540 ly from the Sun but 20 ly from the plane -- it drew its whole disc edge-on as a
+ * wide grey band with a dust lane across the nebula, a view nobody inside the disc has: from in here the Milky Way is the sky
+ * panorama and the measured stars. registry/lod.yaml fades the model in by distance from the Sun (500 to 5 000 ly), which says
+ * nothing about where the camera is in the galaxy; this share does. 0 inside the disc (within DISC_HALF_THICKNESS_KPC[0] of the plane
+ * and inside DISC_EDGE_KPC[0] of the centre), 1 once out of it above or below (DISC_HALF_THICKNESS_KPC[1]) or past its edge
+ * (DISC_EDGE_KPC[1]), smooth between. OURS: the thin disc's scale height is about 0.3 kpc and the stars thin out past 15 to 20 kpc
+ * (Bland-Hawthorn & Gerhard 2016); the steps are where the shape starts to read as a shape. Pure, for tests/test_galaxy_inside.mjs.
+ */
+export const DISC_HALF_THICKNESS_KPC = [0.5, 1.5];
+export const DISC_EDGE_KPC = [16, 20];
+export function outsideShare(heightKpc, radiusKpc) {
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const h = Math.abs(Number(heightKpc)), r = Math.abs(Number(radiusKpc));
+  if (!Number.isFinite(h) || !Number.isFinite(r)) return 1;
+  return Math.max(sm(DISC_HALF_THICKNESS_KPC[0], DISC_HALF_THICKNESS_KPC[1], h), sm(DISC_EDGE_KPC[0], DISC_EDGE_KPC[1], r));
+}
 export const KPC_KM = 30856775814913670; // one kiloparsec (1 pc = 3.0857e13 km; the first draft wrote the parsec here)
 const HEADER = 12;
 const STRIDE = 16;
@@ -363,13 +381,15 @@ export function createGalaxy(scene, opts = {}) {
   }
 
   let exposure = 1;
+  let outside = 1; // public #1629: outsideShare of the camera, set by update()
   function applyVisibility() {
     const on = layerOn && opacity > 0 && isLadderStage(stage.worldId);
-    if (points) points.visible = on;
-    if (dustPoints) dustPoints.visible = on;
+    const mw = opacity * outside; // the Milky Way's own points and dust: never from inside the disc (outsideShare)
+    if (points) points.visible = on && mw > 0;
+    if (dustPoints) dustPoints.visible = on && mw > 0;
     // By the model's opacity alone: dust is not light, and the shutter does not brighten it.
-    dustUniforms.uDust.value = DUST_DIM * opacity;
-    uniforms.uGain.value = opacity * exposure * norm;
+    dustUniforms.uDust.value = DUST_DIM * mw;
+    uniforms.uGain.value = mw * exposure * norm;
     ANDROMEDA_LINK.exposure = exposure;
     if (far) {
       // What her photograph and her hero leave (scene/deep/spiral.js), at the model's opacity.
@@ -394,6 +414,7 @@ export function createGalaxy(scene, opts = {}) {
     applyVisibility();
   }
   const _cam = new THREE.Vector3();
+  const _rel = new THREE.Vector3();
   function update(camera, renderer) {
     if (!points) return;
     const dpr = renderer && typeof renderer.getPixelRatio === 'function' ? Math.min(2, Math.max(0.5, renderer.getPixelRatio())) : 1;
@@ -403,9 +424,16 @@ export function createGalaxy(scene, opts = {}) {
     if (camera) {
       // Outside the disc (past about twice its radius from the centre) an edge-on view is compressed.
       _cam.setFromMatrixPosition(camera.matrixWorld);
-      const kpc = _cam.distanceTo(_c) / Math.max(1e-30, uniforms.uUnitsPerKpc.value);
+      const perKpc = Math.max(1e-30, uniforms.uUnitsPerKpc.value);
+      const kpc = _cam.distanceTo(_c) / perKpc;
       const t = Math.min(1, Math.max(0, (kpc - 16) / 14));
       uniforms.uOutside.value = t * t * (3 - 2 * t);
+      // public #1629: where the camera is in the galaxy -- its height above the plane and its distance from the axis
+      _rel.copy(_cam).sub(_c);
+      const hKpc = _rel.dot(uniforms.uNormalW.value) / perKpc;
+      const rKpc = Math.sqrt(Math.max(0, kpc * kpc - hKpc * hKpc));
+      const next = outsideShare(hKpc, rKpc);
+      if (Math.abs(next - outside) > 1e-3) { outside = next; applyVisibility(); }
     }
     if (far) {
       placeAndromeda();
@@ -433,5 +461,6 @@ export function createGalaxy(scene, opts = {}) {
     andromedaReady: () => farLoading || Promise.resolve(),
     exposureGain: () => norm,
     mode: () => (points && points.visible ? 'drawn' : 'hidden'),
+    outside: () => outside, // public #1629
   };
 }
