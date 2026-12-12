@@ -7178,7 +7178,7 @@ COPY.ops = {
     "closeChance": "{n} 分之 1",
     "closeChanceHigh": "超过 10 分之 1",
     "closeNote": "CelesTrak 的概率假设没有人变轨。大多数在工作的组合是能够避让的星链卫星。",
-    "closePro": "Pro 可在你关注的卫星预计发生近距离交会时提醒你。",
+    "closePro": "升级 Pro 后，你关注的卫星出现预测的近距离交会时，我们会提醒你。",
     "closeProLink": "了解 Pro",
     "filters": {
       "all": "全部",

@@ -7048,7 +7048,7 @@ COPY.ops = {
     "closeChance": "1 entre {n}",
     "closeChanceHigh": "más de 1 entre 10",
     "closeNote": "La probabilidad de CelesTrak supone que nadie maniobra. La mayoría de las parejas en servicio son Starlink que pueden apartarse.",
-    "closePro": "Con Pro te avisamos cuando un satélite que sigues tiene una aproximación cercana prevista.",
+    "closePro": "Con Pro, te avisamos cuando un satélite que sigues tenga un acercamiento previsto.",
     "closeProLink": "Ver Pro",
     "filters": {
       "all": "Todos",
