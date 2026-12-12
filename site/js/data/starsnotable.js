@@ -189,7 +189,7 @@ export const STARS_NOTABLE = [
   {
     "hip": 24436,
     "name": "Rigel",
-    "why": "The brightest star in Orion and usually the seventh-brightest in the sky: a blue supergiant around 120 000 times as luminous as the Sun.",
+    "why": "The brightest star in Orion and usually the seventh-brightest in the sky: a blue supergiant around 120 000 times as luminous as the Sun over all wavelengths.",
     "source": "https://en.wikipedia.org/wiki/Rigel (read 2026-09-22)",
     "radius_suns": 74.0,
     "radius_err_suns": 7.0,
@@ -312,7 +312,7 @@ export const STARS_NOTABLE = [
   {
     "hip": 116727,
     "name": "Gamma Cephei",
-    "why": "Its planet, proposed in 1988, doubted, and confirmed in 2002, was the first ever discovered. From about 3157 CE it replaces Polaris as the pole star.",
+    "why": "Its planet, proposed in 1988, doubted, and confirmed in 2003, was the first one detected. From about 3157 CE it replaces Polaris as the pole star.",
     "source": "https://en.wikipedia.org/wiki/Gamma_Cephei (read 2026-09-22)",
     "radius_suns": 4.93,
     "radius_err_suns": 0.04,
@@ -388,7 +388,7 @@ export const STARS_NOTABLE = [
   {
     "hip": 7513,
     "name": "Upsilon Andromedae",
-    "why": "The first main-sequence star found with more than one planet, and the first planetary system known in a system of more than one star.",
+    "why": "The first main-sequence star found with more than one planet, and the first system of several planets known in a system of more than one star.",
     "source": "https://en.wikipedia.org/wiki/Upsilon_Andromedae (read 2026-09-22)",
     "radius_suns": 1.7,
     "radius_err_suns": 0.02,
@@ -397,7 +397,7 @@ export const STARS_NOTABLE = [
   {
     "hip": 27321,
     "name": "Beta Pictoris",
-    "why": "The first star whose disc of debris was photographed, in 1984. It is only about 23 million years old, and both of its known planets have been imaged.",
+    "why": "The first star whose disc of debris was photographed, in 1984. It is about 23 million years old, and at least two of its three planets have been imaged.",
     "source": "https://en.wikipedia.org/wiki/Beta_Pictoris (read 2026-09-22)"
   },
   {
