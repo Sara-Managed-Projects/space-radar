@@ -92,6 +92,8 @@ check(M.showMachineNote({ sceneNote: { say: (l, o) => said.push([l, o]), busy: (
   busy = false;
 }
 
+check(readFileSync(join(JS, 'ui/mtnote.js'), 'utf8').includes("import '../copy/en.later.js';"), 'ui/mtnote.js loads the later words it reads (COPY.language), not trusting another module to have');
+
 // 5. the scene note's action (read by text: it builds DOM)
 const sn = readFileSync(join(JS, 'ui/scenenote.js'), 'utf8');
 check(/act\.className = 'ui-btn ui-btn--sm ui-btn--secondary'/.test(sn), "the action is the shared set's small secondary button, not a one-off");

@@ -7,6 +7,7 @@
 // its close; it is not said again in this browser (SEEN_KEY). The static pages say the same at their head (the internal pages/scripts/seo_i18n.py notice).
 // main.js imports this only for a 'machine' language, outside an embed, when SEEN_KEY is unset.
 import { COPY } from '../copy/en.js';
+import '../copy/en.later.js'; // COPY.language is a later section: the desktop look of 12 Dec 2026 found it not loaded yet
 import { LANG, LANG_KEY, isMachine } from '../copy/lang.js';
 
 export const SEEN_KEY = 'sr:mtnote';
