@@ -3677,6 +3677,15 @@ export const COPY = {
     "opens": "нажмите — откроется карточка",
     "train": "Новая цепочка Starlink из {n}, над вами {when}"
   },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
+  },
   "welcome": {
     "label": "Первый визит",
     "title": "Вы здесь впервые",

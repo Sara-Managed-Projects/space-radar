@@ -3716,6 +3716,15 @@ export const COPY = {
     "opens": "pressione para ver a ficha",
     "train": "Novo trem de {n} Starlink, sobre você {when}"
   },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
+  },
   "welcome": {
     "label": "Primeira visita",
     "title": "Primeira vez aqui",
