@@ -3512,7 +3512,7 @@ export const COPY = {
       "endedWas": {
         "deep-gaia": "die Positionen und Bewegungen von etwa zwei Milliarden Sternen vermaß, bis es am {date} auf eine Entsorgungsbahn kam",
         "deep-spitzer": "von 2003 bis zur Außerbetriebnahme am {date} im Infraroten beobachtete",
-        "deep-kepler": "mehr als 2 600 Planeten bei anderen Sternen fand, bis am {date} der Treibstoff ausging",
+        "deep-kepler": "mehr als 2 600 Planeten bei anderen Sternen fand, bis am {date} der Treibstoff ausging",
       },
       "observing": "diese Woche auf {target} gerichtet",
       "station": "geparkt bei {station}",

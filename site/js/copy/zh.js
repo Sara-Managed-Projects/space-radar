@@ -3437,7 +3437,7 @@ export const COPY = {
       "endedWas": {
         "deep-gaia": "测量约二十亿颗恒星的位置和运动，直到{date}被送入弃置轨道",
         "deep-spitzer": "2003 年起用红外光观测，直到{date}退役",
-        "deep-kepler": "在其他恒星周围发现了 2 600 多颗行星，直到{date}燃料耗尽",
+        "deep-kepler": "在其他恒星周围发现了 2 600 多颗行星，直到{date}燃料耗尽",
       },
       "observing": "这一周对准了 {target}",
       "station": "停靠在 {station}",

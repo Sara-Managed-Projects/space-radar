@@ -3501,7 +3501,7 @@ export const COPY = {
       "endedWas": {
         "deep-gaia": "mediu a posição e o movimento de uns dois bilhões de estrelas até ir para uma órbita de descarte em {date}",
         "deep-spitzer": "observou no infravermelho de 2003 até ser desativado em {date}",
-        "deep-kepler": "encontrou mais de 2 600 planetas ao redor de outras estrelas até o combustível acabar em {date}",
+        "deep-kepler": "encontrou mais de 2 600 planetas ao redor de outras estrelas até o combustível acabar em {date}",
       },
       "observing": "apontado para {target} esta semana",
       "station": "estacionado em {station}",

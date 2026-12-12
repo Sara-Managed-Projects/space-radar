@@ -686,7 +686,7 @@ check(compare('magnitude', 2.0) === 'as bright as an ordinary star' && compare('
     'deep-galileo': 'Galileo was a spacecraft that went round Jupiter from 1995 until 21 September 2003.',
     'deep-messenger': 'MESSENGER was a spacecraft that went round Mercury from March 2011 until 30 April 2015.',
     'deep-clementine': 'Clementine was a spacecraft that orbited the Moon from February 1994 until it left lunar orbit on 3 May 1994.',
-    'deep-kepler': 'Kepler was a space telescope that found more than 2 600 planets round other stars until its fuel ran out on 30 October 2018.',
+    'deep-kepler': 'Kepler was a space telescope that found more than 2 600 planets round other stars until its fuel ran out on 30 October 2018.',
   };
   for (const [id, text] of Object.entries(want)) check(say(id, dec) === text, `${id} after its end: "${say(id, dec)}"`);
   for (const id of ['deep-gaia', 'deep-spitzer', 'deep-dawn', 'deep-rosetta', 'deep-mars-2020']) {
