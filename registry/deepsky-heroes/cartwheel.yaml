@@ -11,7 +11,7 @@ levels:
   3: the same; the camera may fly through it
 frame:
   units_ly: 100
-  distance_ly: 500000000
+  distance_ly: 431200000
   ra_deg: 9.421403
   dec_deg: -33.716309
   axes: x west, y north, z toward the Sun; the nucleus at the origin
@@ -45,7 +45,7 @@ review:
   geometry: 'Modelled: a thin disc inclined 41 degrees, its line of nodes at 123 degrees (read off the photograph), the
     north-east side near, and a small round heart'
   colours: The photograph's own colours, its makers' choice. The Measured look shows grey
-  distance: About 500 million ly, the record's (the infobox)
+  distance: 'About 431 million ly, the record''s: 132.2 Mpc from the redshift 0.030187 (NED, as the Wikipedia page gives it). The 500 million ly of the page''s lead is a round number (the page cites Moore''s Data Book for it), 16 per cent farther'
   credits: CREDITS.md, Galaxies and the Bullet Cluster from photographs (2026-11-30)
   by: Space Radar maintainers
   date: 2026-11-30
