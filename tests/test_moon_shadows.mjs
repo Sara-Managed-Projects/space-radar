@@ -149,7 +149,10 @@ const STEP = 5 * 60e3;
   check(/if \( uOcc0\.w > 0\.0 && d > 0\.0 \)/.test(src), "the shadow is read only when a slot is filled and only on the day side");
   check(/const float OCC_DEPTH = \$\{OCC_DEPTH\.toFixed\(3\)\};/.test(src) && W.OCC_DEPTH > 0.9 && W.OCC_DEPTH <= 1, 'the depth comes from OCC_DEPTH');
   check(/uOcc0: \{ value: new THREE\.Vector4\(0, 0, 0, 0\) \}/.test(src) && /uOcc1: \{ value: new THREE\.Vector4\(0, 0, 0, 0\) \}/.test(src), 'both slots start empty');
-  check(/eclipseAllowed && sunKm \? shadowCasters\(/.test(src), 'off under the frame latch, as the other eclipses are');
+  check(/occIds\.length && eclipseAllowed && sunKm/.test(src), 'off under the frame latch, as the other eclipses are');
+  check(/vec3 occP = vPosL \* uBodyRadiusKm;/.test(src) && /vec3 occS = normalize\( vSunL \) \* uSunDistKm;/.test(src),
+    "the point is the body's own (vPosL), not the shading normal a spheroid and the relief tilt (review of the first draft)");
+  check(/applyQuaternion\(_occQ\)/.test(src) && /writeShadows\(\);/.test(src), "the occluders turned into the body's axes after the loop, with this frame's orientation");
   void frag;
 }
 

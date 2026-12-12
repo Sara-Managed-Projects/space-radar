@@ -1200,6 +1200,9 @@ export function occluderIdsOf(w, worlds = WORLDS) {
   return ids;
 }
 
+/** Each world's possible occluders, once. */
+const OCCLUDER_IDS = new Map(WORLDS.map((x) => [x.id, occluderIdsOf(x)]));
+
 /**
  * Which occluders cast a shadow on a body this frame, from the true positions in km (one frame, any origin).
  * @param {{x,y,z}} bodyKm  @param {number} bodyRadiusKm  @param {{x,y,z}} sunKm
@@ -1258,7 +1261,7 @@ uniform float uBodyRadiusKm;
 uniform vec3  uUmbraTint;
 // Moon shadows everywhere (the Gaia Sky study, REPORT.md item 1): up to two bodies between this one and the Sun -- a moon
 // over its planet (a Galilean shadow on Jupiter, Phobos's on Mars), or the planet over its moon (Io in Jupiter's shadow).
-// xyz: the occluder's centre from this body's, km, scene axes (true positions); w: its radius, km; w 0 is none.
+// xyz: the occluder's centre from this body's, km, in the BODY'S OWN AXES (vPosL's; true positions); w: its radius, km; w 0 is none.
 uniform vec4  uOcc0;
 uniform vec4  uOcc1;
 // Issue #263: Minnaert's k (0 = rock, Oren-Nayar instead), and the ring's shadow on the globe.
@@ -1457,9 +1460,12 @@ void main() {
     colour = mix( colour * eclShade, base * uUmbraTint, smoothstep( 0.97, 1.0, eclObs ) );
   }
   // A moon's shadow on its planet, the planet's on its moon: the same formula, no tint (no air bends light into these).
+  // In the body's own axes, from the point itself (not the shading normal, which a spheroid and the relief both tilt).
   if ( uOcc0.w > 0.0 && d > 0.0 ) {
-    float occShade = 1.0 - OCC_DEPTH * eclObscuration( n * uBodyRadiusKm, uSunDir * uSunDistKm, uOcc0.xyz, SUN_RADIUS_KM, uOcc0.w );
-    if ( uOcc1.w > 0.0 ) occShade *= 1.0 - OCC_DEPTH * eclObscuration( n * uBodyRadiusKm, uSunDir * uSunDistKm, uOcc1.xyz, SUN_RADIUS_KM, uOcc1.w );
+    vec3 occP = vPosL * uBodyRadiusKm;
+    vec3 occS = normalize( vSunL ) * uSunDistKm;
+    float occShade = 1.0 - OCC_DEPTH * eclObscuration( occP, occS, uOcc0.xyz, SUN_RADIUS_KM, uOcc0.w );
+    if ( uOcc1.w > 0.0 ) occShade *= 1.0 - OCC_DEPTH * eclObscuration( occP, occS, uOcc1.xyz, SUN_RADIUS_KM, uOcc1.w );
     colour *= occShade;
     eclShade *= occShade;
   }
@@ -2390,6 +2396,38 @@ export function createWorlds(scene, opts = {}) {
   let eclipseAllowed = true;
   const eclipseState = { solar: false, lunar: false, drawnSolar: false, drawnLunar: false };
   const occState = new Map(); // world id -> the ids whose shadow it wears this frame (shadowCasters)
+  const shadowJobs = [];      // this frame's: {w, mesh, pKm, casters, radiusKm, sunDistKm}
+  const shadowFilled = new Set(); // the meshes whose slots were filled last frame, to empty
+  const _occV = new THREE.Vector3();
+  const _occQ = new THREE.Quaternion();
+  /** Fill the shadow slots of this frame's bodies in their own axes, and empty last frame's that have none now. */
+  function writeShadows() {
+    occState.clear();
+    const now = new Set();
+    for (const job of shadowJobs) {
+      const u = job.mesh.material.uniforms;
+      _occQ.copy(job.mesh.quaternion).invert();
+      [u.uOcc0, u.uOcc1].forEach((slot, i) => {
+        const c = job.casters[i];
+        if (!c) { slot.value.w = 0; return; }
+        // Scene axes are the stage frame's (x, z, -y): see sunDirFrom(). Then into the body's own.
+        _occV.set(c.km.x - job.pKm.x, c.km.z - job.pKm.z, -(c.km.y - job.pKm.y)).applyQuaternion(_occQ);
+        slot.value.set(_occV.x, _occV.y, _occV.z, c.radiusKm);
+      });
+      u.uBodyRadiusKm.value = job.radiusKm;
+      u.uSunDistKm.value = job.sunDistKm;
+      occState.set(job.w.id, job.casters.map((c) => c.id));
+      now.add(job.mesh);
+    }
+    for (const mesh of shadowFilled) {
+      if (now.has(mesh)) continue;
+      const u = mesh.material && mesh.material.uniforms;
+      if (u && u.uOcc0) { u.uOcc0.value.w = 0; u.uOcc1.value.w = 0; }
+    }
+    shadowFilled.clear();
+    for (const m of now) shadowFilled.add(m);
+    shadowJobs.length = 0;
+  }
   let eclipsePath = null;        // scene/eclipsepath.js, once an eclipse has been drawn
   let eclipsePathImport = null;
   // Spec 0054: earthshine is off under the frame latch (main.js degrade() calls setLatched).
@@ -2722,24 +2760,16 @@ export function createWorlds(scene, opts = {}) {
           }
         }
         // Moon shadows everywhere (MAX_OCCLUDERS, shadowCasters): this body's moons and its planet, from true positions.
-        if (mesh.material && mesh.material.uniforms && mesh.material.uniforms.uOcc0) {
-          const u = mesh.material.uniforms;
-          const casters = eclipseAllowed && sunKm ? shadowCasters(pKm, w.radiusKm, sunKm, occluderIdsOf(w).map((id) => {
+        // Written after the loop (writeShadows), once every world's orientation for this frame is set.
+        const occIds = OCCLUDER_IDS.get(w.id);
+        if (occIds && occIds.length && eclipseAllowed && sunKm && mesh.material && mesh.material.uniforms && mesh.material.uniforms.uOcc0) {
+          const cands = [];
+          for (const id of occIds) {
             const q = truePos.get(id);
-            const row = WORLD_BY_ID.get(id);
-            return q && row ? { id, km: stage.toStageFrame(q, q.frame, tMs), radiusKm: row.radiusKm } : null;
-          })) : [];
-          [u.uOcc0, u.uOcc1].forEach((slot, i) => {
-            const c = casters[i];
-            // Scene axes are the stage frame's (x, z, -y): see sunDirFrom().
-            if (c) slot.value.set(c.km.x - pKm.x, c.km.z - pKm.z, -(c.km.y - pKm.y), c.radiusKm);
-            else slot.value.w = 0;
-          });
-          if (casters.length) {
-            u.uBodyRadiusKm.value = w.radiusKm;
-            u.uSunDistKm.value = Math.hypot(sunKm.x - pKm.x, sunKm.y - pKm.y, sunKm.z - pKm.z);
+            if (q) cands.push({ id, km: stage.toStageFrame(q, q.frame, tMs), radiusKm: WORLD_BY_ID.get(id).radiusKm });
           }
-          occState.set(w.id, casters.map((c) => c.id));
+          const casters = shadowCasters(pKm, w.radiusKm, sunKm, cands);
+          if (casters.length) shadowJobs.push({ w, mesh, pKm, casters, radiusKm: meshRadiusKm, sunDistKm: Math.hypot(sunKm.x - pKm.x, sunKm.y - pKm.y, sunKm.z - pKm.z) });
         }
       }
 
@@ -2776,6 +2806,7 @@ export function createWorlds(scene, opts = {}) {
       }
     }
     orreryPlacing = false; // b200-f2-worlds
+    writeShadows();
     // 5b. The two finely cut worlds (the Moon and Mars, for their ground sites) wear the fine sphere only when
     //     they are a disc on screen. Found by CI's trips walk on 2026-10-10: 61 000 triangles a frame for two
     //     dots, at every stop of every trip, and nine star-stage stops over triangles_per_stop.
