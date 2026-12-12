@@ -34,7 +34,7 @@ version: 1
 #              satellite the registries do not (a `name` is also the album's caption, where the picture needs one to be read right). A member nothing yet shows as itself (the microwave background, the cosmic
 #              web, the heliosphere: each needs its own camera) is listed plainly and the probe reports it missing,
 #              or as {id, view}: a camera the probe stands where the app draws it ({stage, around: sun | a record id |
-#              "radec:<ra>,<dec>,<Gly>", one distance km | au | mly | gly, `sunlit` and `up` for a thing on a ground (the Sun high over it, the camera above it, leaning `tilt` degrees from straight down), `select` to select it first, `labels: true` to keep the names the map writes over the scene (where a picture is dots without them), an `offset` [x, y, z] for the side it stands on, and a `layer` to switch on}), as a visitor who flies there
+#              "radec:<ra>,<dec>,<Gly>", one distance km | au | mly | gly, `sunlit` and `up` for a thing on a ground (the Sun high over it, the camera above it, leaning `tilt` degrees from straight down), `select` to select it first, `band` to show the sky in one band of its other light (What to show: Other light), `labels: true` to keep the names the map writes over the scene (where a picture is dots without them), an `offset` [x, y, z] for the side it stands on, and a `layer` to switch on}), as a visitor who flies there
 #              sees it. tests/probes/look/album.js takes
 #              the pictures on a runner; tests/test_category_album.py holds every id to its class.
 #   note       the source note (the package's SR-PLAN-002 to -076, one per class), written by a person:
@@ -873,7 +873,7 @@ classes:
 
   - id: SPECTRAL_SKY
     title: The sky in other light
-    album: [infrared]
+    album: [{id: gamma, name: "The sky in gamma rays (Fermi): the Milky Way's plane and the brightest sources, in colours no eye could see.", view: {stage: earth, around: sun, au: 1.2, band: gamma, offset: [0.1, 0.9, 0.2]}}, {id: infrared, name: "The sky in infrared (WISE): the Milky Way's dust and star-forming clouds, in colours no eye could see.", view: {stage: earth, around: sun, au: 1.2, band: infrared, offset: [0.1, 0.9, 0.2]}}]
     renderer: [site/js/scene/otherlight.js]
     honesty: measured
     fallback: The baked whole-sky picture; HiPS tiles streamed only on tier 1 and up.

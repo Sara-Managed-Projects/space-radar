@@ -28,6 +28,7 @@ const bare = (on, labels = false) => {
 };
 
 const layersOn = new Set();
+let bandOn = false;
 const LY_KM = 9.4607304725808e12, AU_KM = 1.495978707e8, OBL = 23.4392911 * Math.PI / 180;
 const PROP = await import(new URL('./js/propagate/index.js', document.baseURI).href);
 /** A record's place in the scene now: its `pos` when it carries one, else propagated (a site on the ground). */
@@ -45,6 +46,8 @@ const dirOf = (ra, dec) => {
 /** A camera stood where the app draws a thing a visitor reaches by flying (the album entry's `view`). */
 async function stand(id, v) {
   try { sr.select(null); } catch { /* fine */ }
+  // a band of the sky's other light (What to show: Other light), set whole and set back after the picture
+  if (v.band) { try { sr.otherLight.set(v.band, 1, null); bandOn = true; } catch (e) { look.warns.push('band: ' + e); } }
   if (v.layer && !sr.isLayerOn(v.layer)) { sr.setLayerOn(v.layer, true); layersOn.add(v.layer); }
   try { if (sr.loadAfterFirstVisit && sr.laterLayersLoaded && !sr.laterLayersLoaded()) await sr.loadAfterFirstVisit(); } catch (e) { look.warns.push('later layers: ' + e); }
   try { if (sr.wantDeep) await sr.wantDeep(); } catch (e) { look.warns.push('wantDeep: ' + e); }
@@ -65,7 +68,8 @@ async function stand(id, v) {
     if (v.sunlit && v.stage && sr.worlds.meshFor(v.stage)) {
       const up = () => { const p = sceneOf(r); const c = sr.worlds.meshFor(v.stage).position; return unit({ x: p.x - c.x, y: p.y - c.y, z: p.z - c.z }); };
       let best = null; const t0 = sr.clock.now();
-      for (let k = 0; k < 24; k++) { sr.clock.goTo(t0 + k * 3600e3); await sleep(150); const u = up(), s = sunward(v.stage); const c = u.x * s.x + u.y * s.y + u.z * s.z; if (!best || c > best.c) best = { c, t: t0 + k * 3600e3 }; }
+      const step = v.stage === 'earth' ? 3600e3 : 86400e3;   // the Earth turns in a day; the Moon's day is 29.5 of ours
+      for (let k = 0; k < (v.stage === 'earth' ? 24 : 30); k++) { sr.clock.goTo(t0 + k * step); await sleep(150); const u = up(), s = sunward(v.stage); const c = u.x * s.x + u.y * s.y + u.z * s.z; if (!best || c > best.c) best = { c, t: t0 + k * step }; }
       sr.clock.goTo(best.t); await sleep(500);
     }
     if (v.select) { sr.select(r, { fly: true, undo: false }); await sleep(9000); }
@@ -124,6 +128,7 @@ for (const c of classes) {
     cat.pictures.push({ n, id, ...got });
     for (const l of layersOn) { try { sr.setLayerOn(l, false); } catch { /* fine */ } }
     layersOn.clear();
+    if (bandOn) { try { sr.otherLight.set(null, 1, null); } catch { /* fine */ } bandOn = false; }
   }
   // a category none of whose entries the app shows yet (the microwave background, the cosmic web: each needs its own camera) is
   // listed, not failed; a run that photographs nothing at all fails
