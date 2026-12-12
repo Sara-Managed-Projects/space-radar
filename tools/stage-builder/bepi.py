@@ -34,6 +34,7 @@ LOUVRE = "#9EA5AE"          # the polished titanium louvres in front of the radi
 STRUCT = "#7C838E"
 DARK = "#30343C"
 BLACK = "#1F2228"
+WING_BACK = "#4B515B"       # the MPO wing's back (OURS)
 DISH = "#E2E6EB"
 GOLD = "#BE9C4C"
 WIRE_DRAWN_M = 6.0         # Mio's wire antennas as drawn (15 m in flight): see build_mio
@@ -149,7 +150,10 @@ def build_mpo():
     for p in range(3):
         c = V(x + 1.075, 0, 0)
         # seven strips across the panel: five of cells, two of mirrors (5 x 0.155 : 2 x 0.17 m, about 70 : 30)
-        m.add("wing-back", "body", OSR, box(c - V(0, 0, 0.02), (2.15, 1.3, 0.03)))
+        # the panel's back: a dark carbon substrate with white harness lines (OURS: no picture of the flight wing's back
+        # was found; a white back read as a pale slab from the side the app frames the craft from, review of #1673)
+        m.add("wing-back", "body", WING_BACK, box(c - V(0, 0, 0.02), (2.15, 1.3, 0.03)))
+        m.add("wing-harness", "body", OSR, merge([box(c + V(0, y, -0.037), (2.05, 0.025, 0.004)) for y in (-0.3, 0.3)]))
         ys = [-0.55, -0.37, -0.19, 0.0, 0.19, 0.37, 0.55]
         cells = [grid(c + V(0, y, 0.0), (1, 0, 0), (0, 1, 0), 2.07, 0.155, 6, 1) for i, y in enumerate(ys) if i not in (2, 4)]
         mirrors = [grid(c + V(0, ys[i], -0.002), (1, 0, 0), (0, 1, 0), 2.07, 0.17) for i in (2, 4)]
