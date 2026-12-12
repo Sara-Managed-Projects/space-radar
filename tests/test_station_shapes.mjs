@@ -596,7 +596,7 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
   await import(join(ROOT, 'site/js/data/deepcraft.later.js')); // the four rows that load with the layer (2026-12-02)
   const rows = sampleDeepSpace();
   // 2026-12-02 (internal #112): TGO, Chandrayaan-2, Danuri and MMX made it 44.
-  check(rows.length === 49, `the deep-space layer holds forty-nine records (found ${rows.length})`);
+  check(rows.length === 50, `the deep-space layer holds fifty records (found ${rows.length})`);
   const want = {
     'deep-jwst': 'jwst.glb', 'deep-soho': 'soho.glb', 'deep-mro': 'mro.glb', 'deep-juno': 'juno.glb',
     'deep-voyager-1': 'voyager.glb', 'deep-voyager-2': 'voyager.glb', 'deep-parker': 'parker.glb',
@@ -631,7 +631,8 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
   // The 2026-09-22 twelve, less those above: generic on purpose, and never another craft's shape.
   // 2026-11-14 (internal #112): Euclid has a record and a path but no model yet (its model is internal #119: an agency model with a clear licence, or a photo-matched build).
   // 2026-12-02 (internal #112): TGO, Chandrayaan-2, Danuri and MMX likewise: no official or photo-matched model ships yet (TGO's is internal #121).
-  const generic = new Set(['deep-euclid', 'deep-tgo', 'deep-chandrayaan-2', 'deep-danuri', 'deep-mmx']);
+  // 2026-12-12: Mio (BepiColombo), the second row of the Mercury pair, has no model of its own yet (the 3D collections session's); when it gets one, move it to `want`.
+  const generic = new Set(['deep-euclid', 'deep-tgo', 'deep-chandrayaan-2', 'deep-danuri', 'deep-mmx', 'deep-mio']);
   for (const r of rows) {
     const e = realModelFor(r);
     const got = e && e.file ? e.file : e && e.build ? `build:${e.build}` : null;
