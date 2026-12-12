@@ -12,10 +12,10 @@
 // THE PLACE. The one the map has (a link, a kept place), else the time zone's guess (sky/guessplace.js), which this does
 // NOT set as the map's place: only the Tonight tab does that, as before. No IP lookup, no prompt for location.
 //
-// THE PASS. The ISS only, over the next HOURS, with the Tonight view's own rules (sky/tonight.js nextVisible: visible,
-// sunlit, a dark enough sky, and a 40-degree peak when the place is a guess). Worked out once on the main thread from the
-// one record the map has already drawn: a single satellite over two days is a few milliseconds. No pass: no block, and
-// the welcome is as it was.
+// THE PASS. The one the home's first line names (sky/passpick.js pickPass, the one rule: visible, sunlit, a dark enough
+// sky, a 40-degree peak when the place is a guess, a crewed station first within three hours), from the same records
+// (the stations and bright satellites the map has drawn) over the same day, so a newcomer sees one time. No pass: no
+// block, and the welcome is as it was. Remind me only for the ISS, the one pass the account's reminders know.
 //
 // WHAT LEAVES THE PAGE. Nothing, until Remind me is pressed: then the account site gets the pass's time, its two compass
 // points and the city's name from the map's own list (never coordinates, never a place the browser gave). The
@@ -25,19 +25,20 @@
 import { COPY, CITIES, timeText } from '../copy/en.js';
 import '../copy/en.later.js';
 import { LANG } from '../copy/lang.js';
-import { nextVisible, tonightWords } from '../sky/tonight.js';
+import { tonightWords } from '../sky/tonight.js';
+import { pickPass as pick } from '../sky/passpick.js';
 import { guessObserver } from '../sky/guessplace.js';
 import { sr } from './platform-bridge.js';
 
 export const STATION_ID = 'sat-25544';
-export const HOURS = 48;
+export const HOURS = 24; // the home's sentence looks one day ahead: the same window, so the same pass
 const ACCOUNT = 'https://account.spaceradar.ai';
 const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 const dir8 = (az) => DIRS[Math.round((((az * 180) / Math.PI) % 360 + 360) % 360 / 45) % 8];
 
 /** The pass to show: the Tonight view's next visible one (its guess rule included), or null. Pure. */
 export function pickPass(passes, observer, nowMs) {
-  return nextVisible((passes || []).filter((p) => p && p.startMs > nowMs), observer, nowMs) || null;
+  return pick((passes || []).filter((p) => p && p.startMs > nowMs), observer, nowMs);
 }
 
 /** The reminders page with this pass: add = pass:<norad>:<startMs>:<from>-<to>, the sign-up trigger "firstpass" (the
@@ -52,24 +53,25 @@ export function remindHref(pass, observer, lang = 'en') {
   return `${ACCOUNT}/${lang}/reminders/?${q.toString()}`;
 }
 
-function stationRecord(ctx) {
-  for (const id of ['stations', 'visual']) {
-    for (const r of (ctx && typeof ctx.recordsFor === 'function' ? ctx.recordsFor(id) : []) || []) if (r && r.id === STATION_ID && r.satrec) return r;
-  }
-  return null;
+/** The records the home's sentence and Tonight look at: the stations and the bright satellites the map has drawn. */
+function passRecords(ctx) {
+  const out = [];
+  for (const id of ['stations', 'visual']) for (const r of (ctx && typeof ctx.recordsFor === 'function' ? ctx.recordsFor(id) : []) || []) if (r && r.satrec) out.push(r);
+  return out;
 }
 
 export async function mountFirstPass(section, ctx, opts = {}) {
   const doc = opts.doc || document;
   const C = COPY.firstPass;
   const observer = ctx.observer || guessObserver(CITIES);
-  const rec = stationRecord(ctx);
-  if (!section || !observer || !rec) return { shown: false, reason: !observer ? 'no-place' : 'no-record' };
+  const recs = passRecords(ctx);
+  if (!section || !observer || !recs.length) return { shown: false, reason: !observer ? 'no-place' : 'no-record' };
   const nowMs = ctx.clock && typeof ctx.clock.now === 'function' ? ctx.clock.now() : Date.now();
   const { runPasses } = await import('../sky/passworker.js');
   const msg = { id: 1, fromMs: nowMs, hours: HOURS, observer: { latRad: observer.latRad, lonRad: observer.lonRad, latDeg: observer.latDeg, lonDeg: observer.lonDeg, altKm: observer.altKm || 0 },
-    records: [{ id: rec.id, name: rec.name, satrec: rec.satrec, meta: {} }] };
-  const passes = (runPasses(msg).passes || []).map((p) => ({ ...p, record: rec }));
+    records: recs.map((r) => ({ id: r.id, name: r.name, satrec: r.satrec, meta: {} })) };
+  const byId = new Map(recs.map((r) => [r.id, r]));
+  const passes = (runPasses(msg).passes || []).map((p) => ({ ...p, record: byId.get(p.recordId) || { id: p.recordId, name: p.recordId } }));
   const pass = pickPass(passes, observer, nowMs);
   if (!pass) return { shown: false, reason: 'no-pass' };
   const w = tonightWords({ observer, nowMs, ready: true, pass, later: null, dark: null, couldNotLook: false, scrubbed: false });
@@ -108,7 +110,8 @@ export async function mountFirstPass(section, ctx, opts = {}) {
   other.className = 'ui-btn ui-btn--quiet ui-btn--sm';
   other.textContent = C.notMine;
   other.title = C.notMineTitle;
-  row.append(remind, show, other);
+  const iss = !!(pass.record && pass.record.id === STATION_ID);
+  if (iss) row.append(remind, show, other); else row.append(show, other);
   other.addEventListener('click', () => {
     sr('track', 'first_pass_click', { action: 'place' });
     if (typeof opts.onShow === 'function') opts.onShow();
@@ -122,5 +125,5 @@ export async function mountFirstPass(section, ctx, opts = {}) {
   const anchor = section.querySelector('.sr-welcome__actions');
   section.insertBefore(box, anchor || null);
   if (section.isConnected) sr('track', 'first_pass_view', { guess: observer.source === 'guess' }); // not for a welcome already closed
-  return { shown: true, reason: null, remind };
+  return { shown: true, reason: null, remind: iss ? remind : null };
 }

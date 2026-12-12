@@ -1399,7 +1399,7 @@ jobs:
         run: python3 scripts/build-exo-explorer.py --check
       # research train (catalogues): exoplanets: end
       - name: "a first visit: once, three lines that fit, two buttons, one ember (public #241, #287)"
-        run: node tests/test_welcome.mjs && node tests/test_firstpass.mjs
+        run: node tests/test_welcome.mjs && node tests/test_firstpass.mjs && node tests/test_passpick.mjs
       - name: "the opening shot: six to ten seconds, never twice, any input lands it, the words are the home's (public #287)"
         run: node tests/test_opening.mjs
       - name: "a calm deep sky: exoplanet marks off until asked for, a star's colour reads (public #271)"

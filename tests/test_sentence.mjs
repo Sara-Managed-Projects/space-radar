@@ -30,8 +30,8 @@ const storm = (name) => ({ id: `storm-${name}`, name, klass: 'storm', layer: 'st
 const full = {
   nowMs: now,
   items: [
-    { kind: 'pass', record: stage, tMs: now + 1 * H },
-    { kind: 'pass', record: iss, tMs: now + 3 * H },
+    { kind: 'pass', record: stage, tMs: now + 1 * H, peakEl: 0.9 },
+    { kind: 'pass', record: iss, tMs: now + 3 * H, peakEl: 0.9 },
     { kind: 'launch', record: launch, tMs: now + 6 * H, precision: 'Minute' },
     { kind: 'approach', record: neo, tMs: now + 2 * D, ld: 3.2 },
     { kind: 'shower', record: null, label: 'Orionids', tMs: now + 20 * H, zhr: 20 },
@@ -73,8 +73,8 @@ const ids = (list) => list.map((c) => c.id).join();
   check(!S.sentenceCandidates({ ...full, launched: null }).some((c) => c.id === 'launched') && !S.sentenceCandidates({ ...full, launched: { count: 0 } }).some((c) => c.id === 'launched'), 'nothing counted: nothing said about what went up');
   const noPlace = S.sentenceCandidates({ ...full, items: full.items.filter((i) => i.kind !== 'pass') });
   check(!noPlace.some((c) => c.id === 'pass') && noPlace[0].id === 'launch', 'no place set, so no pass in the list: no pass clause, and the launch leads');
-  check(!S.sentenceCandidates({ ...full, items: [{ kind: 'pass', record: stage, tMs: now + H }] }).some((c) => c.id === 'pass'), 'a spent rocket body alone is no pass to lead with');
-  check(!S.sentenceCandidates({ ...full, items: [{ kind: 'pass', record: iss, tMs: now + 30 * H }, { kind: 'launch', record: launch, tMs: now + 30 * H }, { kind: 'approach', record: neo, tMs: now + 5 * D }, { kind: 'shower', label: 'Orionids', tMs: now + 3 * D }] }).some((c) => ['pass', 'launch', 'approach', 'shower'].includes(c.id)), 'a pass or a launch past 24 hours, an approach past three days, a peak past tomorrow: not today\'s');
+  check(!S.sentenceCandidates({ ...full, items: [{ kind: 'pass', record: stage, tMs: now + H, peakEl: 0.9 }] }).some((c) => c.id === 'pass'), 'a spent rocket body alone is no pass to lead with');
+  check(!S.sentenceCandidates({ ...full, items: [{ kind: 'pass', record: iss, tMs: now + 30 * H, peakEl: 0.9 }, { kind: 'launch', record: launch, tMs: now + 30 * H }, { kind: 'approach', record: neo, tMs: now + 5 * D }, { kind: 'shower', label: 'Orionids', tMs: now + 3 * D }] }).some((c) => ['pass', 'launch', 'approach', 'shower'].includes(c.id)), 'a pass or a launch past 24 hours, an approach past three days, a peak past tomorrow: not today\'s');
   check(!S.sentenceCandidates({ ...full, items: [{ kind: 'launch', record: launch, tMs: now + 6 * H, precision: 'Month' }] }).some((c) => c.id === 'launch'), 'a launch whose time is only a month is not "in 6 hours"');
   check(!S.sentenceCandidates({ ...full, items: [{ kind: 'launch', record: launch, tMs: now - 2 * H }] }).some((c) => c.id === 'launch'), 'nothing in the past');
   const bare = S.sentenceCandidates({ nowMs: now });
