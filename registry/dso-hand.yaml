@@ -1433,12 +1433,18 @@ objects:
     what: planetary nebula
     ra_deg: 258.4342        # 17h 13m 44.211s
     dec_deg: -37.1044       # -37 deg 06 min 15.94 s
-    dist_kly: 3.4           # 3 400 +/- 500 ly
+    # 1.17 +/- 0.14 kpc from the expansion proper motions of fifteen knots (1956 plate against a 2007 image):
+    # Meaburn, Lloyd, Vaytet & Lopez, arXiv:0711.4359 (abstract, read 2026-12-12). The 1.04 +/- 0.16 kpc (3 400 ly) was
+    # Meaburn et al. 2005 (arXiv:astro-ph/0507675), a value from the same group, made again with a longer baseline; 3 400 +/- 500 ly is the Wikipedia infobox.
+    distance: {method: kinematic, value_ly: 3816, low: 3359, high: 4273,
+               source: "Meaburn, Lloyd, Vaytet & Lopez, arXiv:0711.4359 (expansion proper motions), 1.17 +/- 0.14 kpc", read: 2026-12-12}
     # vmag omitted: the infobox gives 7.1 in B, not V
     maj_ax_arcmin: 3.0      # >3.0 arcmin, a lower bound
     con: Scorpius
     source: "https://en.wikipedia.org/wiki/NGC_6302 (infobox, read 2026-09-22)"
-    why: "Its central white dwarf, one of the hottest stars known at over 250 000 °C, hides behind a dark lane of dust across the waist of its two lobes."
+    # 220 000 K: the best-fit hydrogen-deficient model atmosphere of Wright et al. 2011 (arXiv:1107.4554, abstract, read 2026-12-12);
+    # Szyszka et al. 2009 (arXiv:0909.5143) say above 200 000 K, up to about 400 000 K. The infobox's "over 250 000" is above the best fit.
+    why: "Its central white dwarf, one of the hottest stars known at about 220 000 °C, hides behind a dark lane of dust across the waist of its two lobes."
 
   - id: ghost-of-jupiter
     name: Ghost of Jupiter
@@ -1608,7 +1614,10 @@ objects:
     hubble: "S pec (Ring)"
     ra_deg: 9.421403        # 00h 37m 41.1368s
     dec_deg: -33.716309     # -33 deg 42 min 58.712 s
-    dist_kly: 500000        # about 500 million ly (150 Mpc)
+    # 132.2 Mpc = 431 million ly from the redshift 0.030187 (NED, in the infobox; the page's own text uses it to size the ring).
+    # The infobox's lead says "about 500 million ly (150 Mpc)", the page cites Moore's Data Book for it: a round number 16 per cent farther (audit 2026-12-12).
+    distance: {method: redshift, value_ly: 431200000,
+               source: "redshift 0.030187 (NED), 132.2 Mpc, as https://en.wikipedia.org/wiki/Cartwheel_Galaxy gives it", read: 2026-12-12}
     vmag: 15.18
     maj_ax_arcmin: 1.1      # 1.1 x 0.9 arcmin
     min_ax_arcmin: 0.9

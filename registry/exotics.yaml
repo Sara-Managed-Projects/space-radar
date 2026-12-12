@@ -177,6 +177,8 @@ exotics:
     ra: 18h 08m 39.32s
     dec: -20° 24′ 39.5″
     dist_ly: 42000
+    dist_ly_range: [20900, 60700]
+    distance_note: "disputed: the mark is at 42 000 light-years (12.9 kpc); the papers run from 6.4 kpc (McClure-Griffiths & Gaensler 2005, arXiv:astro-ph/0503171) through 15.1 +1.8/-1.3 kpc (Corbel & Eikenberry, arXiv:astro-ph/0311313) to an upper limit of 18.6 kpc (Svirski, Nakar & Ofek 2011, arXiv:1103.0006)"
     period_s: 7.55592
     why: "A magnetar: a neutron star with the strongest magnetic field known. Its 27 December 2004 flare, brightest beyond the Solar System, stretched Earth's ionosphere."
     aliases: [SGR 1806−20, GRB 790107]

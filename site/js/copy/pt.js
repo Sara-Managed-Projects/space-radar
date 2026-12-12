@@ -8032,7 +8032,7 @@ Object.assign(COPY, {
         ]
       ]
     },
-    "how": "Comparar imagens do Hubble tiradas com uma década de diferença com espectros echelle de alta resolução mostra cada nó nas asas da Borboleta voando em linha reta para fora a uma velocidade proporcional à sua distância da cintura central, fixando tanto sua distância de 3 400 anos-luz quanto sua inclinação em 3D (Szyszka e outros, 2011; Meaburn e outros, 2005)."
+    "how": "Comparar imagens do Hubble tiradas com uma década de diferença com espectros echelle de alta resolução mostra cada nó nas asas da Borboleta voando em linha reta para fora a uma velocidade proporcional à sua distância da cintura central, fixando tanto sua distância de 3 800 anos-luz quanto sua inclinação em 3D (Szyszka e outros, 2011; Meaburn e outros, 2005, 2008)."
   },
   "deepSaturnNebula": {
     "card": {

@@ -8043,7 +8043,7 @@ Object.assign(COPY, {
         ]
       ]
     },
-    "how": "Der Vergleich von Hubble-Aufnahmen im Abstand eines Jahrzehnts mit hochauflösenden Echelle-Spektren zeigt, dass jeder Knoten in den Flügeln des Schmetterlingsnebels geradlinig mit einer Geschwindigkeit proportional zum Abstand von der Taille nach außen fliegt, was sowohl seine Entfernung von 3 400 Lichtjahren als auch seine 3D-Neigung festlegt (Szyszka und andere, 2011; Meaburn und andere, 2005)."
+    "how": "Der Vergleich von Hubble-Aufnahmen im Abstand eines Jahrzehnts mit hochauflösenden Echelle-Spektren zeigt, dass jeder Knoten in den Flügeln des Schmetterlingsnebels geradlinig mit einer Geschwindigkeit proportional zum Abstand von der Taille nach außen fliegt, was sowohl seine Entfernung von 3 800 Lichtjahren als auch seine 3D-Neigung festlegt (Szyszka und andere, 2011; Meaburn und andere, 2005, 2008)."
   },
   "deepSaturnNebula": {
     "card": {

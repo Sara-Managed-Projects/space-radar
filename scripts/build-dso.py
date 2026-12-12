@@ -178,6 +178,11 @@ def apply_model(out: list, hand_rows: list, overlay: dict, pictured: set) -> Non
             r["raDeg"], r["decDeg"] = c["ra_deg"], c["dec_deg"]
             r["positionSource"] = c["source"]
             r["posLy"] = ecliptic_ly(r["raDeg"], r["decDeg"], r["distLy"])
+        # `vmag:` {value, source, read}: a Messier row's V magnitude from a named page in place of OpenNGC's V-Mag column
+        # (M104: OpenNGC 8.59, NASA's Messier page 8.0; the 2026-12-12 deep-sky audit).
+        vm = e.get("vmag")
+        if isinstance(vm, dict) and r.get("messier") and vm.get("value") is not None:
+            r["vmag"] = float(vm["value"])
         r["orientation"] = plain(e.get("orientation"))
         r["morphology"] = e.get("morphology") or morphology_of(r)
         dist = e.get("distance")

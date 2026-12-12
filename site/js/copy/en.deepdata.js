@@ -144,7 +144,7 @@ Object.assign(COPY, {
         ]
       ]
     },
-    "how": "Comparing Hubble images taken a decade apart with high-resolution echelle spectra shows every knot in the Butterfly’s wings flying straight out at a speed proportional to its distance from the central waist, fixing both its 3 400-light-year distance and its 3D tilt (Szyszka and others, 2011; Meaburn and others, 2005)."
+    "how": "Comparing Hubble images taken a decade apart with high-resolution echelle spectra shows every knot in the Butterfly’s wings flying straight out at a speed proportional to its distance from the central waist, fixing both its 3 800-light-year distance and its 3D tilt (Szyszka and others, 2011; Meaburn and others, 2005, 2008)."
   },
   deepSaturnNebula: {
     "card": {

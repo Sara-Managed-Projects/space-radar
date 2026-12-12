@@ -7818,7 +7818,7 @@ Object.assign(COPY, {
         ]
       ]
     },
-    "how": "Comparar imágenes de Hubble tomadas con una década de diferencia con espectros echelle de alta resolución muestra que cada nudo de las alas de la Mariposa vuela hacia fuera en línea recta a una velocidad proporcional a su distancia a la cintura central, lo que fija tanto su distancia de 3 400 años luz como su inclinación en 3D (Szyszka y otros, 2011; Meaburn y otros, 2005)."
+    "how": "Comparar imágenes de Hubble tomadas con una década de diferencia con espectros echelle de alta resolución muestra que cada nudo de las alas de la Mariposa vuela hacia fuera en línea recta a una velocidad proporcional a su distancia a la cintura central, lo que fija tanto su distancia de 3 800 años luz como su inclinación en 3D (Szyszka y otros, 2011; Meaburn y otros, 2005, 2008)."
   },
   "deepSaturnNebula": {
     "card": {

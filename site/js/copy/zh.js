@@ -7947,7 +7947,7 @@ Object.assign(COPY, {
         ]
       ]
     },
-    "how": "将相隔十年的哈勃图像与高分辨率阶梯光栅光谱对比，可见蝴蝶星云双翼中的每个结块都以与中心腰部距离成正比的速度直线外飞，从而同时确定了它 3 400 光年的距离和三维倾角（Szyszka and others, 2011; Meaburn and others, 2005）。"
+    "how": "将相隔十年的哈勃图像与高分辨率阶梯光栅光谱对比，可见蝴蝶星云双翼中的每个结块都以与中心腰部距离成正比的速度直线外飞，从而同时确定了它 3 800 光年的距离和三维倾角（Szyszka and others, 2011; Meaburn and others, 2005, 2008）。"
   },
   "deepSaturnNebula": {
     "card": {

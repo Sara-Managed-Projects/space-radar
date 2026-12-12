@@ -194,9 +194,12 @@ export const EXOTICS = [
       "GRB 790107"
     ],
     "source": "https://en.wikipedia.org/wiki/SGR_1806%E2%88%9220 (infobox, read 2026-09-08)",
+    "distance_note": "disputed: the mark is at 42 000 light-years (12.9 kpc); the papers run from 6.4 kpc (McClure-Griffiths & Gaensler 2005, arXiv:astro-ph/0503171) through 15.1 +1.8/-1.3 kpc (Corbel & Eikenberry, arXiv:astro-ph/0311313) to an upper limit of 18.6 kpc (Svirski, Nakar & Ofek 2011, arXiv:1103.0006)",
     "raDeg": 272.163833,
     "decDeg": -20.410972,
     "distLy": 42000,
+    "distLyLow": 20900,
+    "distLyHigh": 60700,
     "periodS": 7.55592
   },
   {

@@ -8046,7 +8046,7 @@ Object.assign(COPY, {
         ]
       ]
     },
-    "how": "La comparaison d’images de Hubble prises à dix ans d’intervalle avec des spectres échelle à haute résolution montre que chaque nœud des ailes du Papillon vole tout droit vers l’extérieur à une vitesse proportionnelle à sa distance à la taille centrale, fixant à la fois sa distance de 3 400 années-lumière et son inclinaison 3D (Szyszka et autres, 2011; Meaburn et autres, 2005)."
+    "how": "La comparaison d’images de Hubble prises à dix ans d’intervalle avec des spectres échelle à haute résolution montre que chaque nœud des ailes du Papillon vole tout droit vers l’extérieur à une vitesse proportionnelle à sa distance à la taille centrale, fixant à la fois sa distance de 3 800 années-lumière et son inclinaison 3D (Szyszka et autres, 2011; Meaburn et autres, 2005, 2008)."
   },
   "deepSaturnNebula": {
     "card": {
