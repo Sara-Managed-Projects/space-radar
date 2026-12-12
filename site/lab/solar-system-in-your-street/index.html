@@ -150,7 +150,7 @@ const NEP_KM=4515e6,DOC=typeof document!=='undefined'?document:null,$=id=>DOC&&D
 const LANG=()=>(DOC&&DOC.documentElement&&DOC.documentElement.lang)||'en',nf=(v,dg)=>{try{return v.toLocaleString(LANG()+'-u-nu-latn',{maximumFractionDigits:dg,minimumFractionDigits:dg})}catch(e){return v.toFixed(dg)}};
 const dig=v=>v>=100?0:v>=10?1:2;
 /** A length in metres, written with the unit that keeps it between 1 and 1000. */
-function len(m){const u=m>=1000?['km',m/1000]:m>=1?['m',m]:m>=.01?['cm',m*100]:m>=.001?['mm',m*1000]:['µm',m*1e6];return nf(u[1],dig(u[1]))+' '+u[0]}
+function len(m){for(const[u,k,hi]of[['µm',1e6,1e3],['mm',1e3,10],['cm',100,100],['m',1,1e3],['km',.001,1e9]]){let v=m*k;v=+(v*1.000000001).toFixed(dig(v));v=+(v*1.000000001).toFixed(dig(v));if(v<hi)return nf(v,dig(v))+' '+u}}
 /** The whole scale from one length L (metres from the Sun to Neptune): metres per km, and each body's size and distance in metres. */
 function scaleOf(L){const k=L/NEP_KM;return{k,rows:B.map(b=>({name:b[0],size:b[1]*k,dist:b[2]*1e6*k}))}}
 const Lof=P=>Math.pow(10,P),nm=i=>tx('n'+i,B[i][0]);
