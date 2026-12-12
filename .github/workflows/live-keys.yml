@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [plan-link]
+        part: [savedata-live, licence-live]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -480,8 +480,43 @@ jobs:
           done
           timeout 300 node tools/cdp.mjs "https://tree.spaceradar.ai/?build=1" tests/probes/live-perf/namefield.js --mobile --width=390 --height=844 --dpr=3 --shot-dir=out/tree-name-live </dev/null > out/tree-name-live.json 2>/dev/null
           echo "tree name live $(tr -d '\n' < out/tree-name-live.json | cut -c1-500)"
+      - name: Live tree builder, Save-Data on and off, three runs each on the slow-phone profile
+        if: matrix.part == 'savedata-live'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          P="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          for i in 1 2 3; do
+            for m in off on; do
+              f=""; [ $m = on ] && f="--save-data"
+              timeout 300 node tools/cdp.mjs "https://tree.spaceradar.ai/?build=1" tests/probes/live-perf/sdlive.js $P $f --shot-dir=out/sd-$m-$i </dev/null > out/sd-$m-$i.json 2>/dev/null
+              echo "sd $m $i $(tr -d '\n ' < out/sd-$m-$i.json | cut -c1-600)"
+            done
+          done
+          for m in off on; do
+            f=""; [ $m = on ] && f="--save-data"
+            timeout 300 node tools/cdp.mjs "https://tree.spaceradar.ai/?build=1" tests/probes/live-perf/sdlive.js --width=1440 --height=900 --net=4g $f --shot-dir=out/sd-$m-1440 </dev/null > out/sd-$m-1440.json 2>/dev/null
+            echo "sd $m 1440 $(tr -d '\n ' < out/sd-$m-1440.json | cut -c1-600)"
+          done
+      - name: Plan page licence link live, once the account deploy has the rule (waits up to 50 min)
+        if: matrix.part == 'licence-live'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          for n in $(seq 1 100); do
+            css=$(curl -s https://account.spaceradar.ai/plan/ | grep -o '/assets/[^"]*\.css' | head -1)
+            curl -s "https://account.spaceradar.ai$css" | grep -q '\.ac-feats a{padding-block' && { echo "rule live at try $n ($css)"; break; }
+            sleep 30
+          done
+          for l in en de; do
+            pre="/$l"; [ $l = en ] && pre=""
+            timeout 300 node tools/cdp.mjs "https://account.spaceradar.ai$pre/plan/" tests/probes/live-perf/planlink.js --mobile --width=390 --height=844 --dpr=3 --shot-dir=out/plan-$l-390-live </dev/null > out/plan-$l-390-live.json 2>/dev/null
+            echo "$l 390 live $(tr -d '\n ' < out/plan-$l-390-live.json | cut -c1-500)"
+          done
       - name: Walk
-        if: matrix.part != 'plan-link' && matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
+        if: matrix.part != 'plan-link' && matrix.part != 'savedata-live' && matrix.part != 'licence-live' && matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
           PART: ${{ matrix.part }}
         run: |
