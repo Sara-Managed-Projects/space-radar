@@ -31,7 +31,7 @@ version: 1
 #              category catalog, 12 Dec 2026): app record ids of the class's own members (`sat-<NORAD>` for a live
 #              satellite), each as {id, select} where the member is not a record the app selects and something else
 #              shows it (`select:` another record id, `stage:<rung>` or `layer:<id>`), or {id, name} to name a live
-#              satellite the registries do not. A member nothing yet shows as itself (the microwave background, the cosmic
+#              satellite the registries do not (a `name` is also the album's caption, where the picture needs one to be read right). A member nothing yet shows as itself (the microwave background, the cosmic
 #              web, the heliosphere: each needs its own camera) is listed plainly and the probe reports it missing,
 #              or as {id, view}: a camera the probe stands where the app draws it ({stage, around: sun | a record id |
 #              "radec:<ra>,<dec>,<Gly>", one distance au | mly | gly, an `offset` [x, y, z] for the side it stands on, and a `layer` to switch on}), as a visitor who flies there
@@ -824,7 +824,7 @@ classes:
 
   - id: COSMIC_WEB
     title: The cosmic web
-    album: [{id: cosmic-web, view: {stage: local-group, around: "radec:185,32,2.2", gly: 8, offset: [0.9, 0.35, 0.25]}}]
+    album: [{id: cosmic-web, name: "DESI's galaxies as the survey sees them: two cones out from the Sun. The walls and gaps inside are the web; the cones' edges are where the survey stops looking.", view: {stage: local-group, around: "radec:185,32,2.2", gly: 8, offset: [0.9, 0.35, 0.25]}}]
     renderer: [site/js/scene/deep/desi.js, site/js/ui/surveyline.js]
     planned: "the simulated cosmic web beside the survey (internal #828, spec 0075 task 24) is not drawn yet; the DESI DR1 survey is (forge internal #21, was internal #826, task 23)"
     honesty: measured

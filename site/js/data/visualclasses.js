@@ -1829,6 +1829,7 @@ export const VISUAL_CLASSES = [
 "album": [
 {
 "id": "cosmic-web",
+"name": "DESI's galaxies as the survey sees them: two cones out from the Sun. The walls and gaps inside are the web; the cones' edges are where the survey stops looking.",
 "view": {
 "stage": "local-group",
 "around": "radec:185,32,2.2",
