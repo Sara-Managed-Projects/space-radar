@@ -13,6 +13,9 @@
 #            `#go=<id>`). Left out, it is the host's name in lower case with dashes.
 #   display  the name people use, where the table's is a catalogue's abbreviation.
 #   aliases  other names a visitor may type.
+#   luminosity, luminosity_ref  `radius-and-temperature` and the paper: take the star's luminosity from its
+#            radius and temperature instead of the composite table's `st_lum`, where that column comes from
+#            another paper than the other two (K2-18, Sarkis et al. 2018, the Archive's default set).
 #   why      one of `temperate` (chosen for a planet near its star's habitable zone: scripts/build-systems.py refuses one with no planet in the band it
 #            computes, on its wide edge, or on the hot side with at most twice Earth's sunlight) or `extreme` (the hot, the huge and the odd: GJ 1214 and GJ 1132, whose
 #            planets get 17 and 2 to 20 times Earth's sunlight, are here since internal #293).
@@ -32,7 +35,7 @@ hosts:
   - {host: TOI-715, aliases: [TIC 271971130], why: temperate}
   - {host: "Teegarden's Star", id: teegardens-star, why: temperate}
   - {host: Gliese 12, aliases: [GJ 12], why: temperate}
-  - {host: K2-18, aliases: [EPIC 201912552], why: temperate}
+  - {host: K2-18, aliases: [EPIC 201912552], why: temperate, luminosity: radius-and-temperature, luminosity_ref: "Sarkis et al. 2018"}
   - {host: L 98-59, why: temperate}
   - {host: GJ 1132, aliases: [Gliese 1132], why: extreme}
   - {host: GJ 1214, aliases: [Gliese 1214], why: extreme}

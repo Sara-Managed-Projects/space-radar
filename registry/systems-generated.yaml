@@ -811,14 +811,15 @@ systems:
     radius_suns: 0.411
     teff_k: 3457.0
     mass_suns: 0.359
-    lum_suns: 0.0253
-    lum_from: table
+    lum_suns: 0.02174
+    lum_from: radius-and-temperature
     source: https://exoplanetarchive.ipac.caltech.edu/overview/K2-18 (read 2026-11-04)
+    lum_ref: Sarkis et al. 2018
   habitable_zone:
-    inner_au: 0.1649
-    outer_au: 0.3209
-    wide_inner_au: 0.1302
-    wide_outer_au: 0.3385
+    inner_au: 0.1528
+    outer_au: 0.2975
+    wide_inner_au: 0.1207
+    wide_outer_au: 0.3138
   habitable_zone_formula: Kopparapu et al. 2014, ApJ Letters 787, L29, equations 4 and 5 (https://arxiv.org/abs/1404.5292,
     read 2026-10-08)
   colour_note: illustrative
@@ -834,8 +835,8 @@ systems:
     eccentricity: 0.47
     method: Radial Velocity
     year: 2017
-    insolation_earths: 7.03
-    equilibrium_k: 415
+    insolation_earths: 6.04
+    equilibrium_k: 399
     zone: hotter
     source: https://exoplanetarchive.ipac.caltech.edu/overview/K2-18 (read 2026-11-04)
   - id: exo-k2-18-b
@@ -850,8 +851,8 @@ systems:
     transit_mid_jd: 2457264.39144
     method: Transit
     year: 2015
-    insolation_earths: 1.24
-    equilibrium_k: 269
+    insolation_earths: 1.06
+    equilibrium_k: 259
     zone: edge
     source: https://exoplanetarchive.ipac.caltech.edu/overview/K2-18 (read 2026-11-04)
 - id: l-98-59

@@ -957,15 +957,15 @@ export const SYSTEMS_TABLE = [
 "teffK": 3457.0,
 "massSuns": 0.359,
 "source": "https://exoplanetarchive.ipac.caltech.edu/overview/K2-18 (read 2026-11-04)",
-"lumSuns": 0.0253,
-"lumFrom": "table"
+"lumSuns": 0.02174,
+"lumFrom": "radius-and-temperature"
 },
 "starsInSystem": 1,
 "zone": {
-"innerAu": 0.1649,
-"outerAu": 0.3209,
-"wideInnerAu": 0.1302,
-"wideOuterAu": 0.3385
+"innerAu": 0.1528,
+"outerAu": 0.2975,
+"wideInnerAu": 0.1207,
+"wideOuterAu": 0.3138
 },
 "zoneMissing": null,
 "colourNote": "illustrative",
@@ -984,8 +984,8 @@ export const SYSTEMS_TABLE = [
 "eccentricity": 0.47,
 "method": "Radial Velocity",
 "year": 2017,
-"insolationEarths": 7.03,
-"equilibriumK": 415,
+"insolationEarths": 6.04,
+"equilibriumK": 399,
 "zone": "hotter"
 },
 {
@@ -1002,8 +1002,8 @@ export const SYSTEMS_TABLE = [
 "transitMidJd": 2457264.39144,
 "method": "Transit",
 "year": 2015,
-"insolationEarths": 1.24,
-"equilibriumK": 269,
+"insolationEarths": 1.06,
+"equilibriumK": 259,
 "zone": "edge"
 }
 ]

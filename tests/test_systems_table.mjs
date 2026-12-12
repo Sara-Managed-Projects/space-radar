@@ -88,6 +88,16 @@ check(near(Math.sqrt(1 / 1.0512), 0.97, 0.006) && near(Math.sqrt(1 / 0.3438), 1.
   check(got.every((g, i) => near(g, want[i], 0.0005)), `an M dwarf of 3 400 K and 0.01 Suns: ${got.map((g) => g.toFixed(5)).join(', ')} au`);
   check(near(flux(K14.runaway, 3400), 0.92953, 0.0001) && near(flux(K14.maximum, 3400), 0.24397, 0.0001), 'its two fluxes are 0.92953 and 0.24397 of the Earth\'s');
 }
+// One paper's parameter set per star (review 2026-12-12): K2-18's Teff and radius are Sarkis et al. 2018, the Archive's default set, which
+// has no luminosity; the composite table's -1.59688 is Benneke et al. 2019 for a larger star and gave 1.24 times Earth's light, where the
+// set's own star gives 1.06. A host that registry/systems-list.yaml marks takes R^2 (T/5772)^4, and its planets' light follows.
+{
+  const k = SYSTEMS_TABLE.find((s) => s.id === 'k2-18');
+  const own = k.star.radiusSuns ** 2 * (k.star.teffK / 5772) ** 4;
+  check(k.star.lumFrom === 'radius-and-temperature' && near(k.star.lumSuns, own, 0.001), `K2-18's luminosity is its radius and temperature's (${k.star.lumSuns} against ${own.toFixed(5)})`);
+  const b = k.planets.find((p) => p.id === 'exo-k2-18-b');
+  check(near(b.insolationEarths, 1.06, 0.01) && b.zone === 'edge', `K2-18 b gets ${b.insolationEarths} times Earth's light, not 1.24, and is on the band's edge`);
+}
 let banded = 0, inside = 0;
 for (const s of SYSTEMS_TABLE) {
   // Two suns (registry/systems-binaries.yaml): the summed luminosity at the luminosity-weighted temperature.

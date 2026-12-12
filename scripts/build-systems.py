@@ -45,7 +45,12 @@ WHAT IS WORKED OUT HERE, and labelled as worked out in every row and on every ca
   for 2600 K <= T_eff <= 7200 K. The band is the conservative pair, runaway greenhouse (a planet of
   one Earth mass) to maximum greenhouse; the wider pair, recent Venus to early Mars, is kept beside
   it. A star outside that range, or with no temperature or no luminosity, has NO band and the row
-  says which. The luminosity is the table's (`st_lum`), or R^2 (T/5772)^4 when it has none.
+  says which. The luminosity is the table's (`st_lum`), or R^2 (T/5772)^4 when it has none, or when the
+  list says `luminosity: radius-and-temperature` for the host. The composite table fills each column
+  from whichever paper has it, so its `st_lum` can come from another paper than its `st_teff` and
+  `st_rad` (K2-18: Teff and R are Sarkis et al. 2018, the Archive's default set, which has no `st_lum`;
+  the composite's -1.59688 is Benneke et al. 2019, for a larger star, R 0.4445). Such a host is named in
+  registry/systems-list.yaml and takes R^2 (T/5772)^4 from the one set (`lum_ref` says whose).
 
   THE EQUILIBRIUM TEMPERATURE. T_eq = [L (1 - A) / (16 pi sigma a^2)]^(1/4): a ball with no air that
   reflects A of the light and spreads the heat all round. A = 0.3, the Earth's (NASA Earth fact
@@ -284,7 +289,12 @@ def build() -> dict:
         rad = middle([num(r, "st_rad") for r in host_rows])
         mass = middle([num(w, "st_mass") for w in wide])
         log_lum = middle([num(w, "st_lum") for w in wide])
-        if log_lum is not None:
+        lum_ref = None
+        if entry.get("luminosity") == "radius-and-temperature":
+            if teff is None or rad is None or not entry.get("luminosity_ref"):
+                raise SystemExit(f"build-systems: `{host}` asks for a luminosity from its radius and temperature, and needs both, and `luminosity_ref`")
+            lum, lum_from, lum_ref = sig(rad ** 2 * (teff / SUN_TEFF_K) ** 4, 4), "radius-and-temperature", str(entry["luminosity_ref"])
+        elif log_lum is not None:
             lum, lum_from = sig(10 ** log_lum, 4), "table"
         elif teff is not None and rad is not None:
             lum, lum_from = sig(rad ** 2 * (teff / SUN_TEFF_K) ** 4, 4), "radius-and-temperature"
@@ -310,6 +320,8 @@ def build() -> dict:
         system["stars_in_system"] = int(stars) if stars is not None else None
         system["star"] = {"radius_suns": rad, "teff_k": teff, "mass_suns": mass, "lum_suns": lum,
                           "lum_from": lum_from, "source": source}
+        if lum_ref:
+            system["star"]["lum_ref"] = lum_ref
         system["habitable_zone"] = hz
         if hz is None:
             system["habitable_zone_missing"] = hz_why
