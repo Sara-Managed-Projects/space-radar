@@ -12,10 +12,10 @@
 // THE PLACE. The one the map has (a link, a kept place), else the time zone's guess (sky/guessplace.js), which this does
 // NOT set as the map's place: only the Tonight tab does that, as before. No IP lookup, no prompt for location.
 //
-// THE PASS. The ISS only, over the next HOURS, with the Tonight view's own rules (sky/tonight.js nextVisible: visible,
-// sunlit, a dark enough sky, and a 40-degree peak when the place is a guess). Worked out once on the main thread from the
-// one record the map has already drawn: a single satellite over two days is a few milliseconds. No pass: no block, and
-// the welcome is as it was.
+// THE PASS. The ISS's next pass by the rule the home's first line uses too (sky/passpick.js pickPass: visible, a 40-degree
+// peak when the place is a guess, a crewed station first), so the line and the card name the same pass and a newcomer
+// sees one time. Worked out once on the main thread from the one record the map has drawn. No pass: no block, and the
+// welcome is as it was.
 //
 // WHAT LEAVES THE PAGE. Nothing, until Remind me is pressed: then the account site gets the pass's time, its two compass
 // points and the city's name from the map's own list (never coordinates, never a place the browser gave). The
@@ -25,7 +25,8 @@
 import { COPY, CITIES, timeText } from '../copy/en.js';
 import '../copy/en.later.js';
 import { LANG } from '../copy/lang.js';
-import { nextVisible, tonightWords } from '../sky/tonight.js';
+import { tonightWords } from '../sky/tonight.js';
+import { pickPass as pick } from '../sky/passpick.js';
 import { guessObserver } from '../sky/guessplace.js';
 import { sr } from './platform-bridge.js';
 
@@ -37,7 +38,7 @@ const dir8 = (az) => DIRS[Math.round((((az * 180) / Math.PI) % 360 + 360) % 360 
 
 /** The pass to show: the Tonight view's next visible one (its guess rule included), or null. Pure. */
 export function pickPass(passes, observer, nowMs) {
-  return nextVisible((passes || []).filter((p) => p && p.startMs > nowMs), observer, nowMs) || null;
+  return pick((passes || []).filter((p) => p && p.startMs > nowMs), observer, nowMs);
 }
 
 /** The reminders page with this pass: add = pass:<norad>:<startMs>:<from>-<to>, the sign-up trigger "firstpass" (the
