@@ -224,6 +224,40 @@ html.sr-phone .sr-launchchip {
   margin-top: var(--sp-3);
 }
 
+/* H3 (ui/firstpass.js): the next ISS pass from the visitor's place, between the lines and the ways in. A quiet box on the
+   section's own line colour; Remind me is the one ember while it shows (Guided trip is then a tile). */
+.sr-welcome__pass {
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--sr-line);
+  border-radius: var(--sr-radius);
+}
+
+.sr-welcome__passhead {
+  margin: 0 0 var(--sp-1);
+  font: 600 var(--sr-fs-sm)/16px var(--sr-font);
+  color: var(--sr-text-dim);
+}
+
+.sr-welcome__passline {
+  margin: 0;
+  font: 400 var(--sr-fs-body)/20px var(--sr-font);
+  color: var(--sr-text);
+}
+
+.sr-welcome__passnote {
+  margin: var(--sp-1) 0 0;
+  font: 400 var(--sr-fs-sm)/16px var(--sr-font);
+  color: var(--sr-text-dim);
+}
+
+.sr-welcome__passbtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
 /* THREE WAYS IN (0077 W3-e, internal i#878): an icon over a word, three equal tiles in one row, 64 px high (the home's
    section). The opening's row keeps one-line buttons on the scene, with no glass (the words' shadow carries them). */
 .sr-welcome__actions > .ui-btn {
