@@ -289,7 +289,8 @@ function factsFor(r, klass, nameOf) {
   } else if (klass === 'moon') {
     if (md.moonOf) add('Goes round', md.planetName, md.moonOf);
     if (md.periodDays) add('One lap', md.periodDays >= 2 ? `${fmt.num(md.periodDays, md.periodDays >= 100 ? 0 : 1)} days` : `${fmt.num(md.periodDays * 24, 1)} hours`);
-    if (md.diameterKm) add('Diameter', `${fmt.num(md.diameterKm, md.diameterKm >= 100 ? 0 : 1)} km`);
+    if (md.diameterKm && md.diameterLowKm && md.diameterHighKm) add('Diameter', `${fmt.int(md.diameterLowKm)} to ${fmt.int(md.diameterHighKm)} km`);
+    else if (md.diameterKm) add('Diameter', `${fmt.num(md.diameterKm, md.diameterKm >= 100 ? 0 : 1)} km`);
     if (md.discYear) add('Found', md.discoverer ? `${md.discYear}, by ${md.discoverer}` : md.discYear);
     if (md.backwards) add('Direction', 'backwards, against the way its planet turns');
   } else if (klass === 'site') {
