@@ -1354,13 +1354,14 @@ function orbiterFromHorizons(rec, samples, shiftMs = TDB_MINUS_UTC_MS) {
       samplesFromMs: first,
       samplesToMs: last,
       orbitKnown: rec.meta.snapshotKnown || null,
+      sourceNote: rec.meta.snapshotSourceNote || null,
       why:
         'Position from JPL Horizons relative to the world it circles, every six hours, and ' +
         'carried round that world between them by its pull alone. Fetched by our scheduled job, ' +
         'not by this page.' +
         // A held row (Hera) says where its states end: after that the dot stays put for a few days, then is not drawn.
         (rec.holdAfter === true ? ' JPL’s states for it run from ' + utcDayWords(first) + ' to ' + utcDayWords(last) +
-          '; after that the dot stays where the last puts it for ' + Math.round(extrapolateMs / 86400000) + ' days, then is not drawn.' : ''),
+          '; after that it is held for ' + Math.round(extrapolateMs / 86400000) + ' days, then hidden.' : ''),
     },
   };
 }

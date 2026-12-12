@@ -2085,6 +2085,9 @@ export function sampleDeepSpace() {
         orbits: c.world,
         ...(c.periodMin ? { periodMin: c.periodMin } : {}),
         note: c.note,
+        // The method behind the honesty line, under "Sources for this record" (ui/cards.js); a row with long method words keeps them here.
+        ...(c.sourceNote ? { sourceNote: c.sourceNote } : {}),
+        ...(c.snapshotSourceNote ? { snapshotSourceNote: c.snapshotSourceNote } : {}),
         // The day it left the ground, UTC (see LAUNCH_DATES_READ): the card counts its days in space.
         ...(c.launched ? { launchDate: c.launched } : {}),
         ...(c.aliases ? { aliases: c.aliases } : {}),

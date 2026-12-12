@@ -219,21 +219,32 @@ export const PLANET_ORBITERS_LATER = [
     extrapolateMs: 7 * 24 * 3600 * 1000,
     epochMs: HERA_T0,
     epochWords: '12 December 2026',
-    orbit: 'flies a square of straight legs 25 to 30 km from the pair, turning at each corner',
+    orbit: 'flies straight legs 25 to 30 km from the pair',
     drift: 'Checked against JPL’s own trajectory, a dot carried on from one of its states is within 1 km of it for a day and 3 km for two when no ' +
-      'turn falls between, but a turn puts it 20 km out within a day, and the asteroid’s pull is too weak to say where Hera is after one.',
+      'turn falls between, but a turn puts it 20 km out within a day.',
     arc: 'within about 1 km of JPL’s own track (measured over 12 to 16 December 2026 only)',
-    forecast: 'JPL’s positions for it are a prediction made before it arrived, fitted to tracking through 1 November 2026, ' +
-      'so the real turns and the closer orbit ESA planned for December are not in them.',
-    why: 'Hera reached the asteroid pair Didymos and Dimorphos on 11 November 2026 and flies a square of straight legs ' +
-      '25 to 30 km from them, turned at each corner by its thrusters (ESA). JPL has no position for it fitted to tracking ' +
-      'at the asteroids: its latest file, revised 3 November, is a prediction. This is that file’s place for it relative to ' +
-      'the Didymos system, for 12 to 16 December 2026, with the dot carried between its six-hourly states by Didymos’s ' +
-      'pull alone; after 16 December the dot stays where the last of them puts it for seven days, then is not drawn, so it is up to ' +
-      'about 65 km from Hera if Hera is still on this orbit (28 to 33 km out, on either side of the pair). It is a stand-in: ESA planned to bring Hera closer this month, ' +
-      'and the pull of so small a body cannot say where it is after a turn. Checked against JPL’s own trajectory, ' +
-      'a dot carried on by Didymos’s pull alone from one of its states is within 1 km of it for a day and 3 km for two when no turn falls between, ' +
-      'but a turn puts it 20 km out within a day, which is why the dot is held after 16 December and not carried on. The map’s Didymos is about 8 000 km from JPL’s on that day, and Hera moves with it.',
+    forecast: 'JPL’s positions for it are a prediction made before it arrived, so its real turns and ESA’s closer orbit are not in them.',
+    // The card's honesty line: short, for a phone. The method is in `sourceNote`, under "Sources for this record" (ui/cards.js).
+    why: 'Hera reached the asteroid pair Didymos and Dimorphos on 11 November 2026 and flies straight legs 25 to 30 km from them (ESA). ' +
+      'This dot is JPL’s prediction, not tracking, so it can be off by tens of km once Hera turns or changes orbit. ' +
+      'If our data goes stale, it is hidden after 7 days.',
+    sourceNote: 'Position: JPL Horizons -91 relative to the Didymos system barycentre (centre 500@20065803), six-hourly states for 12 to 16 December ' +
+      '2026, read 12 December 2026. JPL’s file was revised 3 November 2026 and fitted to tracking through 1 November; what comes after is the ' +
+      'project’s prediction, not tracking at the asteroids. Between states the dot is carried by Didymos’s pull alone (GM 3.51278e-8 km³/s², ' +
+      'from the GM_Didy line of Horizons’ header for Didymos, the primary alone), which stays within about 1 km of JPL’s own track (measured ' +
+      'over 12 to 16 December only). Carried on from one state instead, a two-body dot is within 1 km of JPL for a day and 3 km for two when ' +
+      'no turn falls between, 20 km out within a day of a turn and 84 km at four days; so after 16 December the dot is held where the last state ' +
+      'puts it, for seven days, then not drawn, and held it is up to about 65 km from Hera if Hera is still on this orbit (28 to 33 km out, ' +
+      'on either side of the pair). ESA, 11 November 2026: straight legs of three and four days, turned through 90 degrees at each corner, ' +
+      'about 12 cm/s; it planned to move closer in December. The map’s Didymos is on JPL’s orbit 240 elements, about 8 000 km (7 990 measured) ' +
+      'from Horizons’ barycentre on 12 December 2026, and Hera moves with it.',
+    snapshotSourceNote: 'Position: JPL Horizons -91 relative to the Didymos system barycentre (centre 500@20065803), six-hourly, fetched daily by our ' +
+      'scheduled job. JPL’s file was revised 3 November 2026 and fitted to tracking through 1 November; what comes after is the project’s ' +
+      'prediction, not tracking at the asteroids. Between states the dot is carried by Didymos’s pull alone (GM 3.51278e-8 km³/s², from the ' +
+      'GM_Didy line of Horizons’ header for Didymos, the primary alone), which stays within about 1 km of JPL’s own track (measured over ' +
+      '12 to 16 December 2026 only). ESA, 11 November 2026: straight legs of three and four days, turned through 90 degrees at each corner, ' +
+      'about 12 cm/s; it planned to move closer in December. The map’s Didymos is on JPL’s orbit 240 elements, about 8 000 km (7 990 measured) ' +
+      'from Horizons’ barycentre on 12 December 2026, and Hera moves with it.',
   },
 ];
 

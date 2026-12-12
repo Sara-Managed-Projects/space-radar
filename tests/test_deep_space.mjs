@@ -600,7 +600,7 @@ function horizonsText(t0Ms, r, v) {
   check(err(2461386.5) < 0.01 && err(2461390.5) < 0.01, `Hera: ${err(2461386.5)} km from JPL at its first state, ${err(2461390.5)} at its last`);
   check(err(2461386.625) > 0.3 && err(2461386.625) < 1.0, `Hera: the card says within about 1 km of JPL's track, 0.9 at the manoeuvre (${err(2461386.625)})`);
   for (const jd of [2461387.625, 2461388.375, 2461390.375]) check(err(jd) < 0.05, `Hera: within 0.05 km of JPL between two states, at JD ${jd} (${err(jd)} km)`);
-  check(hera.meta.snapshotKnown.includes('within about 1 km of JPL’s own track') && /within 1 km of it for a day and 3 km for two/.test(hera.meta.why) && /20 km out within a day/.test(hera.meta.why), 'the arc is in the snapshot sentence, the measured drift in the stand-in\'s');
+  check(hera.meta.snapshotKnown.includes('within about 1 km of JPL’s own track') , 'the arc is in the snapshot sentence');
   // 2. drawn from the drawn Didymos, and the Didymos of frames.js is the asteroid record's
   const { namedAsteroids } = await import(join(JS, 'data/sample.js'));
   const didy = namedAsteroids().find((a) => a.id === 'asteroid-65803');
@@ -629,8 +629,13 @@ function horizonsText(t0Ms, r, v) {
   const m = { cls: 'inferred', tMs: J(2461387.0) };
   const line = classLine(hera, m) + ' ' + (honestyClause(hera) || '');
   check(!/\bmeasured position\b|closer to the truth/i.test(line), `Hera: the card claims a measurement: "${line}"`);
-  for (const [re, what] of [[/11 November 2026/, 'the arrival'], [/prediction/, 'a prediction'], [/revised 3 November/, 'the file date'], [/stand-in/, 'a stand-in'], [/turned at each corner/, 'the turns'], [/for seven days, then is not drawn/, 'how long it is held'], [/8 000 km/, 'the map\'s Didymos'], [/Didymos’s pull/, 'the pull']]) {
+  // The honesty line is short for a phone (lead's rule of 2026-12-12: 2 to 3 plain sentences); the method is in `sourceNote`.
+  for (const [re, what] of [[/11 November 2026/, 'the arrival'], [/JPL’s prediction, not tracking/, 'a prediction'], [/tens of km/, 'how far off'], [/hidden after 7 days/, 'when it is hidden'], [/25 to 30 km/, 'ESA\'s distance']]) {
     check(re.test(hera.meta.why), `Hera's why says ${what}: ${hera.meta.why}`);
+  }
+  check(hera.meta.why.length < 400 && (hera.meta.why.match(/\. /g) || []).length <= 2, `Hera's honesty line is 2 to 3 sentences, under 400 characters (${hera.meta.why.length})`);
+  for (const [re, what] of [[/revised 3 November 2026/, 'the file date'], [/fitted to tracking through 1 November/, 'the fit'], [/3\.51278e-8/, 'the GM'], [/GM_Didy/, 'where the GM is from'], [/within about 1 km of JPL’s own track/, 'the arc'], [/within 1 km of JPL for a day and 3 km for two/, 'the drift'], [/20 km out within a day of a turn and 84 km at four days/, 'the turn'], [/held where the last state puts it, for seven days, then not drawn/, 'the hold'], [/turned through 90 degrees at each corner/, 'the turns'], [/8 000 km \(7 990 measured\)/, 'the offset of the map\'s Didymos']]) {
+    check(re.test(hera.meta.sourceNote), `Hera's sourceNote says ${what}: ${hera.meta.sourceNote}`);
   }
   check(!hera.meta.why.includes(' -- ') && hera.meta.note.endsWith('.') && hera.meta.note.length <= 160 && !/\.\s+[A-Z]/.test(hera.meta.note.slice(0, -1)), `Hera's note is one sentence of 160 characters at most: "${hera.meta.note}"`);
   check(/11 November 2026/.test(hera.meta.note) && !/\bto arrive\b|on its way|heliocentric/i.test(hera.meta.note + hera.meta.why), `Hera's note: ${hera.meta.note}`);
@@ -643,7 +648,7 @@ function horizonsText(t0Ms, r, v) {
   const sh = snap.get('deep-hera');
   check(sh.propagator === 'orbiter' && sh.cls === 'inferred' && sh.frame === 'didymos-inertial' && sh.samples.length === 2, `a snapshot relative to the Didymos system turns Hera into JPL's states, inferred (${sh.propagator}/${sh.cls})`);
   check(sh.meta.orbitKnown.includes('every six hours') && sh.meta.orbitKnown.includes('a prediction made before it arrived') && sh.meta.orbitKnown.includes('within about 1 km'), `and its card says how: "${sh.meta.orbitKnown}"`);
-  check(sh.holdAfter === true && sh.extrapolateMs === 7 * 86400000 && /JPL’s states for it run from 11 December 2026 to 12 December 2026/.test(sh.meta.why) && /then is not drawn/.test(sh.meta.why), 'the snapshot is held seven days after its last state, and its card says where its states end');
+  check(sh.holdAfter === true && sh.extrapolateMs === 7 * 86400000 && /JPL’s states for it run from 11 December 2026 to 12 December 2026/.test(sh.meta.why) && /then hidden/.test(sh.meta.why) && sh.meta.sourceNote.includes('fetched daily') && !/12 to 16 December 2026, read/.test(sh.meta.sourceNote), 'the snapshot is held seven days after its last state, and its card says where its states end');
   const helio = new Map(parseHorizonsVectors({ '-91': text('Sun (10)') }, sampleDeepSpace()).map((r) => [r.id, r]));
   check(helio.get('deep-hera').cls === 'sample', 'a heliocentric table cannot place Hera at the pair and leaves the stand-in');
   const wrong = new Map(parseHorizonsVectors({ '-91': text('Mars (499)') }, sampleDeepSpace()).map((r) => [r.id, r]));
