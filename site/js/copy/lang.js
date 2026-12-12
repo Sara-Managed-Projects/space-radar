@@ -10,28 +10,21 @@
 // THE ORDER. `?lang=<code>` first (a regional form is read by its first part: es-MX is es). Else the language of
 // the address: /es/ is the app shell built for Spanish (scripts/seo_i18n.py), so it speaks Spanish. Else the
 // browser's own list (navigator.languages), but only a language marked `offered`. Else English. `?lang=en` forces English.
-// TWO FIELDS, SAID PLAINLY (accuracy review, 12 Dec 2026; until then one field, `reviewed`, did both jobs and every
-// machine-translated language was `reviewed: true`):
-//   offered  whether the browser's own language may pick it. A machine draft that an agent has read against the
-//            English may be offered (the maintainer's decision, 2026-11-13); a raw draft is reached by ?lang= alone.
-//   review   who has read it: 'source' (English), 'machine' (machine-translated, read against the English by an agent,
-//            not by a native speaker) or 'native' (a second native speaker has read all of it: docs/TRANSLATING.md, "Review").
-//            A 'machine' language says so on the page: once on a visitor's first visit (ui/mtnote.js) and at the head of
-//            every static page (the internal seo_i18n.py notice), with a link to the English original. A native review makes it 'native' and the line goes.
+// `offered`: the browser's language may pick it. `review`: 'machine' (says so on the page, ui/mtnote.js) or 'native'.
+// docs/TRANSLATING.md, "Review", has the rule (12 Dec 2026: one field, `reviewed`, used to do both).
 // Between the address and the browser's list: the visitor's own choice, kept by the language menu (LANG_KEY).
 // An unknown code is English too: a wrong address never breaks the page.
 // The list below is where a language is registered (0077 anchor: languages).
 export const LANGUAGES = {
   en: { locale: 'en-GB', pill: 'en-US', offered: true, review: 'source' },
   // 0077 W1-e: begin
-  es: { locale: 'es-ES', pill: 'es-ES', offered: true, review: 'machine' }, // machine-translated, agent-reviewed 2026-11-13 (not native-reviewed)
+  es: { locale: 'es-ES', pill: 'es-ES', offered: true, review: 'machine' },
   // 0077 W1-e: end
   // 0077 W2-f: begin
-  fr: { locale: 'fr-FR', pill: 'fr-FR', offered: true, review: 'machine' }, // machine-translated, agent-reviewed 2026-11-14 (not native-reviewed)
-  de: { locale: 'de-DE', pill: 'de-DE', offered: true, review: 'machine' }, // machine-translated, agent-reviewed 2026-11-14 (not native-reviewed)
+  fr: { locale: 'fr-FR', pill: 'fr-FR', offered: true, review: 'machine' },
+  de: { locale: 'de-DE', pill: 'de-DE', offered: true, review: 'machine' },
   pt: { locale: 'pt-BR', pill: 'pt-BR', offered: true, review: 'machine' }, // Brazil; ?lang=pt-BR is read as pt
   // 0077 W2-f: end
-  // 1.6.3 (public #529 to #534): machine-translated, agent-reviewed 2026-11-14 (not native-reviewed), so offered from the browser's language too.
   // zh is Simplified (the maintainer has not chosen yet); `tag` is what <html lang> says when it is not the code. For Traditional
   // add `'zh-Hant': { locale: 'zh-TW', pill: 'zh-TW', tag: 'zh-Hant', offered: false, review: 'machine' }` and a copy/zh-Hant.js: pickLanguage already reads
   // zh-TW, zh-HK, zh-MO and zh-Hant as that entry once it exists, and zh-CN, zh-SG and zh-Hans as zh.

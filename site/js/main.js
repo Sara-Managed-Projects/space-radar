@@ -178,7 +178,7 @@ const LATER_LAYERS_MS = 3000;
  * the later layers and the aurora, when the first view has settled and before a visitor gives up. */
 const KEYHINT_MS = 5000;
 /** How long after sr:layers-ready a machine-translated language's first visit says so (ui/mtnote.js): before the controls hint. */
-const MTNOTE_MS = 2500;
+const MTNOTE_MS = 3000;
 // The email row under Coming up (ui/subscribe.js) is asked for this long after the layers settle,
 // as the trip pictures are: below the sidebar's fold, and not a first visit's cost.
 const SUBSCRIBE_MS = 3000;
