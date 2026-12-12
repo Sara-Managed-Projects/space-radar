@@ -1732,6 +1732,8 @@ jobs:
       # The research train of 2026-11-24 (forge internal #545, #554, #555).
       - name: "the star of your year: honest light-years with their error, the sky that day, a card in three shapes, the date only in the hash, eleven languages, out of the first visit (forge internal #545)"
         run: node tests/test_yourstar.mjs
+      - name: "The star of your year names its star and constellation in the page's language; the 88 constellations in ten languages from Wikidata (accuracy review, 12 Dec 2026)"
+        run: node tests/test_yourstar_names.mjs
       - name: "the share sheet's Embed tab: the app's own frame at three sizes with the embed page's credit; every event of the contract's list with no id or date (forge internal #554)"
         run: node tests/test_embedtab.mjs
       - name: "network chips with live counts and a question in plain words: what was understood, a Find link, read in the page, eleven languages (forge internal #555)"
