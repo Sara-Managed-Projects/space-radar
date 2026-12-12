@@ -161,8 +161,15 @@ export function orbiterState(record, tMs) {
   const limit = record.extrapolateMs > 0 ? record.extrapolateMs : EXTRAPOLATION_LIMIT_MS;
   const first = list[0];
   const last = list[list.length - 1];
-  if (tMs < first.tMs) return first.tMs - tMs > limit ? null : twoBody(first, (tMs - first.tMs) / 1000, mu);
-  if (tMs >= last.tMs) return tMs - last.tMs > limit ? null : twoBody(last, (tMs - last.tMs) / 1000, mu);
+  // `holdAfter` (Hera, 2026-12-12): a craft that does not repeat an orbit, so two-body motion from its last state would carry it
+  // off at 12 cm/s for ever. After the last sample it STAYS where that state puts it, for `extrapolateMs` (then null), and before
+  // the first it is carried back for the usual seven days only: it was not at this world before it arrived.
+  const hold = record.holdAfter === true;
+  if (tMs < first.tMs) return first.tMs - tMs > (hold ? EXTRAPOLATION_LIMIT_MS : limit) ? null : twoBody(first, (tMs - first.tMs) / 1000, mu);
+  if (tMs >= last.tMs) {
+    if (tMs - last.tMs > limit) return null;
+    return hold ? { x: last.x, y: last.y, z: last.z, vx: 0, vy: 0, vz: 0 } : twoBody(last, (tMs - last.tMs) / 1000, mu);
+  }
   const i = bracket(list, tMs);
   const a = list[i];
   const b = list[i + 1];

@@ -1292,7 +1292,7 @@ function stepWords(samples) {
 }
 
 /** NAIF ids Horizons names in "Center body name: Mars (499)", for the centres this app asks for. */
-const NAIF_CENTRE = { sun: 10, earth: 399, moon: 301, mars: 499, jupiter: 599, mercury: 199 };
+const NAIF_CENTRE = { sun: 10, earth: 399, moon: 301, mars: 499, jupiter: 599, mercury: 199, didymos: 20065803 };
 
 /**
  * TDB minus UTC in 2026: 32.184 s (TT - TAI, by definition) + 37 s (TAI - UTC since 2017-01-01,
@@ -1312,10 +1312,10 @@ export function horizonsToUtcMs(text) {
  */
 const ORBITER_MAX_STEP_MS = 6 * 3600 * 1000 + 1000;
 
-/** The centre a Horizons vector table is relative to, as a NAIF id, or null if it does not say. */
+/** The centre a Horizons vector table is relative to, as a NAIF id, or null if it does not say. The first "(digits)" of the line: "Didymos (system barycenter) (20065803)" has a bracket before its id (2026-12-12). */
 export function horizonsCentre(text) {
   if (typeof text !== 'string') return null;
-  const m = /Center body name:[^\n(]*\((-?\d+)\)/.exec(text);
+  const m = /Center body name:[^\n]*?\((-?\d+)\)/.exec(text);
   return m ? Number(m[1]) : null;
 }
 
@@ -1335,6 +1335,8 @@ function orbiterFromHorizons(rec, samples, shiftMs = TDB_MINUS_UTC_MS) {
     propagator: 'orbiter',
     elements: undefined,
     samples: utc,
+    // A row that is held after its last state (Hera) keeps how long; every other one takes the default seven days.
+    ...(rec.holdAfter === true ? { extrapolateMs } : {}),
     cls: 'inferred',
     epoch: last,
     meta: {

@@ -121,7 +121,14 @@ ids:
   # "data fit through 2026-Dec-07, prediction thereafter", file to 2027-Apr-11. -122..-124 do not exist. Mio (JAXA) has NO
   # Horizons record, so there is no row for it: data/deepcraft.later.js draws it on MPO's state of 12 December.
   - {id: "-121", name: "BepiColombo MPO",            app_id: deep-bepicolombo, center: "'500@199'", step: "'6 h'", window: {before: 45d, after: 45d}}
-  - {id: "-91",  name: "Hera",                       app_id: deep-hera}
+  # Hera (2026-12-12): at the Didymos pair since 11 November 2026 (ESA), so it is fetched RELATIVE TO THE DIDYMOS SYSTEM BARYCENTRE
+  # (500@20065803: "Didymos (system barycenter) (20065803) {source: Hera_latest}") like the other orbiters. Header read 2026-12-12:
+  # revised 2026-11-03, "Post-launch tracking-data based trajectory through 2026-Nov-01. Prediction thereafter", file
+  # hera_fsp_000106_241007_270113_v01 to 2027-Jan-13: JPL has NO solution fitted to Hera's tracking at the asteroids, only the
+  # project's prediction. 920065803 is Didymos and 120065803 Dimorphos (pre-computed, no merge yet). Six hours, as the others:
+  # measured against three-hourly states of 12 to 16 December, the two-body blend between six-hourly ones is 0.9 km out at the
+  # manoeuvre and 0.02 km elsewhere (data/deepcraft.later.js has the numbers).
+  - {id: "-91",  name: "Hera",                       app_id: deep-hera, center: "'500@20065803'", step: "'6 h'", window: {before: 45d, after: 45d}}
   - {id: "-64",  name: "OSIRIS-APEX",                app_id: deep-osiris-apex, step: "'6 h'"}
   - {id: "-37",  name: "Hayabusa2",                  app_id: deep-hayabusa2}
   - {id: "-62",  name: "Hope (Emirates Mars Mission)", app_id: deep-hope, center: "'500@499'", step: "'6 h'", window: {before: 45d, after: 45d}}

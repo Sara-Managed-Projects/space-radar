@@ -1218,10 +1218,12 @@ const ORBITER_EPOCH_WORDS = '22 September 2026';
  * centre (read 2026-09-22). The same GM the elements the orbits were checked against were made with.
  */
 const WORLD_GM = { mars: 42828.374857356255, jupiter: 126686531.9003704, moon: 4902.8001184575487,
+  // Didymos (2026-12-12): Horizons' header for 920065803, "GM_Didy ~ 3.51278E-08 km^3/s^2" (the primary alone), read 2026-12-12.
+  didymos: 3.51278e-8,
   // Mercury (2026-12-12): NOT read from a Horizons header but JPL's DE440 planetary constants (Park et al. 2021),
   // GM = 22031.868551 km^3/s^2, the value the elements of -121 relative to Mercury were worked out with.
   mercury: 22031.868551 };
-const WORLD_WORDS = { mars: 'Mars', jupiter: 'Jupiter', moon: 'the Moon', mercury: 'Mercury' };
+const WORLD_WORDS = { mars: 'Mars', jupiter: 'Jupiter', moon: 'the Moon', mercury: 'Mercury', didymos: 'Didymos' };
 
 const PLANET_ORBITERS = [
   {
@@ -1793,7 +1795,8 @@ const ELLIPTIC_CRAFT = [
  * orbit is two-body from the stated day. `destination` is printed by the probe card ("on its way
  * to ..."), so it is set only where it stays true for years: BepiColombo and Hera were to arrive
  * within months of this list being written, and a bundled row does not know when it has. (BepiColombo reached Mercury
- * on 21 November 2026 and left this table on 12 December: its two rows are PLANET_ORBITERS_LATER, data/deepcraft.later.js.)
+ * on 21 November 2026 and left this table on 12 December: its two rows are PLANET_ORBITERS_LATER, data/deepcraft.later.js.
+ * Hera reached Didymos on 11 November 2026 and left it the same day, as a row of PLANET_ORBITERS_LATER relative to the Didymos system.)
  */
 const OSC_EPOCH_MS = Date.UTC(2026, 8, 22);
 const OSC_EPOCH_WORDS = '22 September 2026';
@@ -1878,24 +1881,6 @@ const OSCULATING_CRAFT = [
     aAu: 1.632993, e: 0.479749, iDeg: 0.0041, nodeDeg: 176.1322, argpDeg: 246.7938, maDeg: 341.1351,
     drift: 'That is just after its Earth flyby, so checked against JPL’s own forecast it is up to ' +
       '2 million km out before 28 September, and about 110 000 km four months after.',
-  },
-  {
-    id: 'deep-hera',
-    name: 'Hera',
-    launched: '2024-10-07',
-    klass: 'probe',
-    horizonsId: -91,
-    // Horizons -91 header (revised 2026-09-01): its objective is the crater DART left on Dimorphos
-    // on 2022-09-26; rendezvous manoeuvre 2026-Oct, arrival "Late 2026".
-    // ARRIVED: ESA, 11 November 2026, "Hera ... has arrived at its target asteroids. Positioned just 30-25 km away from
-    // the binary Didymos system" (https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-spacecraft-in-rectangular-orbit-around-target-asteroids,
-    // read 2026-11-16).
-    note: 'ESA’s follow-up to NASA’s DART impact, it reached the asteroid pair Didymos and ' +
-      'Dimorphos in November 2026 to measure the crater DART left.',
-    aAu: 1.693677, e: 0.396112, iDeg: 3.3826, nodeDeg: 72.0392, argpDeg: 317.9109, maDeg: 313.4267,
-    // 137 000 km at 30 days, 429 000 at 42 as it manoeuvres in; Horizons' file ends 2026-11-04.
-    drift: 'Checked against JPL’s own forecast, it is 140 000 km out after a month; that forecast ' +
-      'stops on 4 November 2026.',
   },
   {
     id: 'deep-osiris-apex',
@@ -2088,15 +2073,17 @@ export function sampleDeepSpace() {
       epoch: epochMs,
       source: 'horizons-deep-space',
       muKm3S2: WORLD_GM[c.world],
-      samples: [{ tMs: epochMs, rKm: c.rKm, vKmS: c.vKmS }],
+      samples: c.samples || [{ tMs: epochMs, rKm: c.rKm, vKmS: c.vKmS }],
       // A bound orbit repeats, so one state answers for any date and the craft never leaves the
       // map; `drift` is the sentence that says how soon the place along the orbit stops being known.
-      extrapolateMs: Infinity,
+      // A row with its own `samples` (Hera) says how long they are held after the last: it has no orbit to repeat.
+      extrapolateMs: c.extrapolateMs != null ? c.extrapolateMs : Infinity,
+      ...(c.holdAfter ? { holdAfter: true } : {}),
       meta: {
         horizonsId: c.horizonsId,
         construction: 'round-a-world',
         orbits: c.world,
-        periodMin: c.periodMin,
+        ...(c.periodMin ? { periodMin: c.periodMin } : {}),
         note: c.note,
         // The day it left the ground, UTC (see LAUNCH_DATES_READ): the card counts its days in space.
         ...(c.launched ? { launchDate: c.launched } : {}),
