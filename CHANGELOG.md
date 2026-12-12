@@ -11,6 +11,9 @@ tagged, and their dates are the day the last change in each landed.
 
 ## [Unreleased]
 
+### Changed
+- BepiColombo is drawn in Mercury orbit, as two craft: MPO (`deep-bepicolombo`, on ESA's trajectory in JPL Horizons -121, relative to Mercury) and Mio (`deep-mio`, which JPL has no record of, drawn on MPO's orbit of 12 December). MPO's card says its orbit is ESA's trajectory, a prediction after 7 December, and that it leaves it by about March 2027; Mio's says no JPL record exists for it.
+
 ## [3.0.0] - 2026-12-09
 
 A major release by size: about 120 changes to the map since 2.0.1, plus the sites and services around it (accounts, the wiki, hello, the Christmas tree and the MCP server, built in the project's internal repository). Nothing breaks: shared links made by 2.0.1 (tours included), the saved-data format (`/data/v1/`, `schema: 1`) and every registry row still work. The sections below list the map's own changes; the highlights also name the new sites.
