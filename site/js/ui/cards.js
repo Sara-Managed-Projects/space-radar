@@ -1492,7 +1492,7 @@ export function dwarfDrawingLine(id) {
   const L = dwarfLook(id);
   const D = COPY.dwarfLook;
   if (!f || !L || !D) return null;
-  const parts = [t(f.red ? D.colourRed : D.colour, { bv: L.bv.toFixed(2), vr: L.vr.toFixed(2), albedo: String(L.albedo) })];
+  const parts = [t(f.red ? D.colourRed : D.colour, { bv: fmt.num(L.bv, 2), vr: fmt.num(L.vr, 2), albedo: fmt.tidy(L.albedo, 3) })];
   if (f.shape === 'egg') parts.push(t(D.shapeEgg, { a: fmt.int(L.axes[0]), b: fmt.int(L.axes[1]), c: fmt.int(L.axes[2]) }));
   else parts.push(f.shape === 'measured' ? D.shapeMeasured : D.shapeUnknown);
   if (f.ring) parts.push(D.ring);
