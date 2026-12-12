@@ -621,6 +621,7 @@ function horizonsText(t0Ms, r, v) {
   const held = propagate(hera, at('2027-02-01'));
   check(held && dist(held, last.rKm) < 1e-6, 'after the last state Hera stays where it puts it');
   check(propagate(hera, at('2027-04-10')) !== null, 'and is still drawn on 10 April 2027');
+  check(lapTimes(hera, at('2027-02-01'), 8) === null, 'a held Hera has no laps to draw an orbit line from');
   check(propagate(hera, at('2027-05-01')) === null && propagate(hera, at('2027-09-22')) === null, 'and not after 15 April 2027');
   check(propagate(hera, at('2026-09-22')) === null && propagate(hera, at('2026-11-20')) === null, 'nor long before its first state: it was not at the pair');
   check(propagate(hera, at('2026-12-08')) !== null, 'but it is carried back four days');

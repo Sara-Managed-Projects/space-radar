@@ -24,6 +24,8 @@
 //     with a smoothstep weight, so the path is continuous and passes through every sample;
 //   * outside them: propagated from the nearest one, for up to `record.extrapolateMs` (default
 //     EXTRAPOLATION_LIMIT_MS, the same seven days propagate/sampled.js allows), then null.
+// A record with `holdAfter` (Hera, 2026-12-12) does not repeat an orbit: after its last sample it stays where that state puts it,
+// for `extrapolateMs`, and has no laps (lapTimes answers null).
 // Always `inferred`: nobody measured the craft at this instant. How far two-body motion strays in
 // how long is measured per craft and written where the record is built (data/sample.js).
 
@@ -203,6 +205,7 @@ export function orbiterState(record, tMs) {
  */
 export function lapTimes(record, t0Ms, n) {
   const mu = record && record.muKm3S2;
+  if (record && record.holdAfter === true) return null; // a held place is not on an orbit (a speed of 0 reads as a radial one)
   const s = orbiterState(record, t0Ms);
   if (!s || !(mu > 0) || !(n > 1)) return null;
   const r = Math.hypot(s.x, s.y, s.z);

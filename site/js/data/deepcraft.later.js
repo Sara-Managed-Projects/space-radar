@@ -219,20 +219,20 @@ export const PLANET_ORBITERS_LATER = [
     epochMs: HERA_T0,
     epochWords: '12 December 2026',
     orbit: 'flies a square of straight legs 25 to 30 km from the pair, turning at each corner',
-    drift: 'Checked against JPL’s own trajectory, the dot is within 1 km of it for a day and 3 km for two when no ' +
+    drift: 'Checked against JPL’s own trajectory, a dot carried on from one of its states is within 1 km of it for a day and 3 km for two when no ' +
       'turn falls between, but a turn puts it 20 km out within a day, and the asteroid’s pull is too weak to say where Hera is after one.',
-    arc: 'within about 1 km of JPL’s own track',
+    arc: 'within about 1 km of JPL’s own track (measured over 12 to 16 December 2026 only)',
     forecast: 'JPL’s positions for it are a prediction made before it arrived, fitted to tracking through 1 November 2026, ' +
       'so the real turns and the closer orbit ESA planned for December are not in them.',
     why: 'Hera reached the asteroid pair Didymos and Dimorphos on 11 November 2026 and flies a square of straight legs ' +
       '25 to 30 km from them, turned at each corner by its thrusters (ESA). JPL has no position for it fitted to tracking ' +
       'at the asteroids: its latest file, revised 3 November, is a prediction. This is that file’s place for it relative to ' +
       'the Didymos system, for 12 to 16 December 2026, with the dot carried between its six-hourly states by Didymos’s ' +
-      'pull alone; after 16 December the dot stays where the last of them puts it, to about 15 April 2027, within about ' +
-      '65 km of the pair if Hera is still on this orbit. It is a stand-in: ESA planned to bring Hera closer this month, ' +
+      'pull alone; after 16 December the dot stays where the last of them puts it, to about 15 April 2027, so it is up to ' +
+      'about 65 km from Hera if Hera is still on this orbit (28 to 33 km out, on either side of the pair). It is a stand-in: ESA planned to bring Hera closer this month, ' +
       'and the pull of so small a body cannot say where it is after a turn. Checked against JPL’s own trajectory, ' +
-      'the dot is within 1 km of it for a day and 3 km for two when no turn falls between, but a turn puts it 20 km ' +
-      'out within a day. The map’s Didymos is about 8 000 km from JPL’s on that day, and Hera moves with it.',
+      'a dot carried on by Didymos’s pull alone from one of its states is within 1 km of it for a day and 3 km for two when no turn falls between, ' +
+      'but a turn puts it 20 km out within a day, which is why the dot is held after 16 December and not carried on. The map’s Didymos is about 8 000 km from JPL’s on that day, and Hera moves with it.',
   },
 ];
 
