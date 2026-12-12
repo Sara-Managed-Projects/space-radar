@@ -1258,7 +1258,7 @@ export function parseHorizonsVectors(body, base = []) {
       // Horizons' state vectors are the mission's own navigation solution, sampled every six
       // hours. For a craft on its own path round the Sun a Hermite curve between two of them is
       // as good as the samples: MEASURED 2026-09-22, against Horizons hourly over 2026-09-23..25,
-      // the worst of the fifteen heliocentric craft was BepiColombo at 9 km, SOHO 0.07, JWST 0.01,
+      // the worst of the fifteen heliocentric craft was BepiColombo (then still on its way; since 12 December 2026 it is drawn round Mercury) at 9 km, SOHO 0.07, JWST 0.01,
       // the rest under 0.01. It was NOT true of the craft round other worlds (17 914 km for MRO),
       // which is why those take the branch above and never reach this line.
       cls: 'measured',
@@ -1292,7 +1292,7 @@ function stepWords(samples) {
 }
 
 /** NAIF ids Horizons names in "Center body name: Mars (499)", for the centres this app asks for. */
-const NAIF_CENTRE = { sun: 10, earth: 399, moon: 301, mars: 499, jupiter: 599 };
+const NAIF_CENTRE = { sun: 10, earth: 399, moon: 301, mars: 499, jupiter: 599, mercury: 199 };
 
 /**
  * TDB minus UTC in 2026: 32.184 s (TT - TAI, by definition) + 37 s (TAI - UTC since 2017-01-01,
