@@ -90,7 +90,7 @@ events:
     kind: meteor-shower
     name: "Quadrantids 2027, and Venus at its greatest elongation"
     short: "Quadrantids and Venus at its best: 3 to 4 January 2027"
-    summary: "The Quadrantids peak in the early hours of 4 January 2027 under a thin waning Moon, a day after Venus stands farthest west of the Sun."
+    summary: "The Quadrantids peak in the early hours of 4 January 2027 under a thin waning Moon, hours after Venus stands farthest west of the Sun."
     shower: quadrantids
     year: 2027
     moon_at: 2027-01-04T03:00:00Z
@@ -190,7 +190,7 @@ events:
     link: {t: "2027-12-23T04:00:00Z", at: moon}
     trip: comets-and-meteors
     sources:
-      - {words: "IMO Meteor Shower Calendar 2027, Ursids: maximum December 23 at 04h UT, ZHR 10, radiant circumpolar from most northern sites and moon-free", url: "https://www.imo.net/files/meteor-shower/cal2027.pdf", read: 2026-11-05}
+      - {words: "IMO Meteor Shower Calendar 2027, Ursids: maximum December 23 at 04h UT, ZHR 10, radiant circumpolar from most northern sites; the IMO calls it moon-free, and over Europe and North America the waning Moon (22 percent lit) does not rise until about 03:00 to 04:30 local time", url: "https://www.imo.net/files/meteor-shower/cal2027.pdf", read: 2026-11-05}
 
   - id: annular-eclipse-2027
     kind: eclipse
@@ -219,7 +219,7 @@ events:
     kind: meteor-shower
     name: "Quadrantids 2028"
     short: "Quadrantids 2028: when and where to look"
-    summary: "The Quadrantids peak on 4 January 2028 at about 09 hours UT under a half waxing Moon: when to look, where the radiant is, and a link into that sky."
+    summary: "The Quadrantids peak on 4 January 2028 at about 09 hours UT under a waxing Moon 43 percent lit: when to look, where the radiant is, and a link into that sky."
     shower: quadrantids
     year: 2028
     moon_at: 2028-01-04T09:00:00Z
