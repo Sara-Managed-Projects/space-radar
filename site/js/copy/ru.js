@@ -3682,13 +3682,13 @@ export const COPY = {
     "train": "Новая цепочка Starlink из {n}, над вами {when}"
   },
   "firstPass": {
-    "title": "Next pass you can see",
-    "remind": "Remind me",
-    "remindTitle": "A reminder by email or notification, 15 minutes before",
-    "show": "Show me",
-    "showTitle": "Opens Tonight, with the pass on the sky",
-    "notMine": "Not my city",
-    "notMineTitle": "Choose your town for its own times"
+    "title": "Ближайший пролёт, который можно увидеть",
+    "remind": "Напомнить",
+    "remindTitle": "Напоминание по почте или уведомлением, за 15 минут",
+    "show": "Показать",
+    "showTitle": "Открывает вкладку «Ночью» с пролётом на небе",
+    "notMine": "Не мой город",
+    "notMineTitle": "Выберите свой город, чтобы увидеть его время"
   },
   "welcome": {
     "label": "Первый визит",

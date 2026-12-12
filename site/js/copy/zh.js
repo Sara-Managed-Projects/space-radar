@@ -3667,13 +3667,13 @@ export const COPY = {
     "train": "新的 {n} 颗 Starlink 列车，将在{when}从你头顶飞过"
   },
   "firstPass": {
-    "title": "Next pass you can see",
-    "remind": "Remind me",
-    "remindTitle": "A reminder by email or notification, 15 minutes before",
-    "show": "Show me",
-    "showTitle": "Opens Tonight, with the pass on the sky",
-    "notMine": "Not my city",
-    "notMineTitle": "Choose your town for its own times"
+    "title": "下一次可见的过境",
+    "remind": "提醒我",
+    "remindTitle": "提前 15 分钟通过邮件或通知提醒",
+    "show": "带我去看",
+    "showTitle": "打开“今晚”，天空中标出这次过境",
+    "notMine": "不是我的城市",
+    "notMineTitle": "选择你的城市，查看当地时间"
   },
   "welcome": {
     "label": "初次访问",
