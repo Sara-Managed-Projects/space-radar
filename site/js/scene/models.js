@@ -417,7 +417,8 @@ export function toonMaterial(colour, kind = 'body', pool = materials, map = null
   const m = new THREE.MeshToonMaterial({ color: colour, gradientMap: kind === 'world' ? worldRamp() : gradientMap(), map });
   m.userData.kind = kind;
   m.userData.perModel = pool !== materials;
-  m.onBeforeCompile = (shader) => {
+  m.userData.lift = { value: 0 };   // the selected hero's rim floor (HERO_LIFT below); 0 everywhere else
+  m.onBeforeCompile = function onToonCompile(shader) {   // `function`: a copy (liftedCopy) reads its own lift through `this`
     shader.uniforms.uSunDir = SHARED.uSunDir;
     shader.uniforms.uRimSun = SHARED.uRimSun;
     shader.uniforms.uRimShade = SHARED.uRimShade;
@@ -436,6 +437,7 @@ export function toonMaterial(colour, kind = 'body', pool = materials, map = null
     shader.uniforms.uRimByAlbedo = { value: kind === 'world' ? 1 : 0 }; // A1: the rims tinted by the surface's own albedo on a world
     shader.uniforms.uSpec = { value: s.spec };
     shader.uniforms.uSpecPower = { value: s.power };
+    shader.uniforms.uLift = (this && this.userData && this.userData.lift) || { value: 0 };
     shader.fragmentShader = shader.fragmentShader
       .replace(
         'void main() {',
@@ -457,6 +459,7 @@ export function toonMaterial(colour, kind = 'body', pool = materials, map = null
           'uniform float uSurface;',
           'uniform float uAirH;',
           'uniform float uRimByAlbedo;',
+          'uniform float uLift;',
           AIR_TINT_GLSL,
           'void main() {',
         ].join('\n')
@@ -526,6 +529,9 @@ export function toonMaterial(colour, kind = 'body', pool = materials, map = null
           '    float head = 0.55 + 0.45 * clamp( dot( normal, V ), 0.0, 1.0 );',
           '    outgoingLight = max( outgoingLight, diffuseColor.rgb * head * uFlood );',
           '  }',
+          // The selected hero's rim floor (HERO_LIFT below): a faint neutral edge, last, so a near-black body you chose to look at
+          // keeps its outline against black on its night side too. Not the Sun's light; never on an unselected body (uLift 0).
+          '  if ( uLift > 0.0 ) outgoingLight += vec3( uLift ) * f;',
           '}',
           '#include <opaque_fragment>',
         ].join('\n')
@@ -534,6 +540,23 @@ export function toonMaterial(colour, kind = 'body', pool = materials, map = null
   m.customProgramCacheKey = () => `sr-toon-${kind}`;
   pool.set(key, m);
   return m;
+}
+
+/**
+ * THE SELECTED HERO'S RIM FLOOR. A small body is drawn in its own grey and its rims are tinted by its albedo (A1), so a 5 % moon
+ * lit from the side is a black shape on black: true, and unreadable once you have flown to it. The selected one alone gets a faint
+ * neutral rim, HERO_LIFT at the very edge (Fresnel to the 2.5, as the rim above), on a copy of its 'world' materials: the files'
+ * materials are shared by every hero cloned from them, and the unselected stay physically dark. Its colour is unchanged.
+ */
+export const HERO_LIFT = 0.1;
+/** A copy of a toon material that carries its own lift (heroes.js swaps it in on the selected hero and back out). */
+export function liftedCopy(m, lift = HERO_LIFT) {
+  const c = m.clone();
+  c.onBeforeCompile = m.onBeforeCompile;
+  c.customProgramCacheKey = m.customProgramCacheKey;
+  c.userData.lift = { value: lift };
+  c.userData.perModel = true;   // its own: disposed with the hero (dispose below)
+  return c;
 }
 
 /**

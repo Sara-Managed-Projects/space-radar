@@ -866,6 +866,8 @@ jobs:
         run: node tests/test_moon_hero_gate.mjs
       - name: An asteroid or a minor moon with no shape of its own is one of six kinds of small body, in its albedo's grey (collection A1)
         run: node tests/test_small_bodies.mjs
+      - name: The selected small body alone gets a faint rim floor; the unselected stay albedo-dark (collection A1 follow-up)
+        run: node tests/test_hero_lift.mjs
       - name: A fragment drawn as one kind of piece its parent would leave, tumbling (collection D1, debris)
         run: node tests/test_debris_pieces.mjs
       - name: The spent stages of collection D2 each on its own catalogue name, each file at its row's length
