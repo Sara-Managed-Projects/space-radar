@@ -33,7 +33,7 @@ def render(doc: dict) -> list:
             row["house"] = True
         if c.get("album"):
             # The album's pictures (tests/probes/look/album.js): a member's id, or {id, select} where it is shown through another.
-            row["album"] = [a if isinstance(a, str) else {k: a[k] for k in ("id", "select", "name") if a.get(k)} for a in c["album"]]
+            row["album"] = [a if isinstance(a, str) else {k: a[k] for k in ("id", "select", "name", "view") if a.get(k)} for a in c["album"]]
         row["members"] = members.get(c["id"], {})
         classes.append(row)
     return [("The 38 classes of the package and the house's four, each with its members by record set.",

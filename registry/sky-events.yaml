@@ -69,7 +69,7 @@ events:
     happens: 2026-11-21
     link: {t: "2026-11-21T12:00:00Z", at: mercury}
     sources:
-      - {words: "ESA, Latest updates: BepiColombo's arrival at Mercury (orbit insertion 21 November 2026; the two orbiters separate on 9 and 10 December)", url: "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury", read: 2026-12-11}
+      - {words: "ESA, Latest updates: BepiColombo's arrival at Mercury (orbit insertion 21 November 2026; the orbiters MPO and Mio separated on 9 December at 23:47 CET, 22:47 UTC, and the success was confirmed on 10 December at 09:10 GMT)", url: "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury", read: 2026-12-12}
       - {words: "JPL Horizons, the header of object -121 (orbit insertion in November 2026)", url: "https://ssd.jpl.nasa.gov/horizons/", read: 2026-09-21}
 
   - id: geminids-2026

@@ -72,6 +72,12 @@ PLACE_MIN_LAP_DAYS = 100.0
 PLACE_LIMIT_DEG = 30.0
 SECONDS_PER_DAY = 86400.0
 
+# Semi-major axis (km) below which a moon is a regular one: formed round its planet, in its equator, so no direction is said of it.
+# (Triton, retrograde and captured but with a 355 000 km orbit, is a world of its own on the map and not in this file; it would need an entry of its own.)
+# Each limit sits in a gap of the file's own sizes (Jupiter: Thebe 222 000 .. Themisto 7.4 million; Saturn: Hyperion 1.5 million .. 11.2 million;
+# Uranus: Mab 98 000 .. Francisco 4.3 million; Neptune: Proteus 118 000 .. Nereid 5.5 million; Pluto has only regular moons here).
+REGULAR_LIMIT_KM = {"Jupiter": 3.0e6, "Saturn": 6.0e6, "Uranus": 1.0e6, "Neptune": 1.0e6, "Pluto": float("inf")}
+
 # planet (SSD name) -> (our world id, Horizons centre, IAU 2015 pole RA, Dec in ICRF degrees)
 PLANETS = {
     "Jupiter": ("jupiter", "500@599", 268.057, 64.495),
@@ -137,22 +143,7 @@ def unit_pole(ra_deg, dec_deg):
     return (math.cos(dec) * math.cos(ra), math.cos(dec) * math.sin(ra), math.sin(dec))
 
 
-def orbit_normal(i_deg, om_deg):
-    """Unit normal of an orbit in the frame its elements are in (ecliptic J2000 for Horizons' output)."""
-    i, om = i_deg * DEG, om_deg * DEG
-    return (math.sin(om) * math.sin(i), -math.cos(om) * math.sin(i), math.cos(i))
-
-
 OBL = 23.4392911 * DEG
-
-
-def ecl_to_icrf(v):
-    c, s = math.cos(OBL), math.sin(OBL)
-    return (v[0], c * v[1] - s * v[2], s * v[1] + c * v[2])
-
-
-def dot(a, b):
-    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 
 
 def table_epoch_jd(text):
@@ -383,15 +374,14 @@ def build_moons():
         if by and by not in discoverers:
             discoverers.append(by)
         period = float(per.rstrip("."))
-        n_norm = orbit_normal(hz["i"], hz["om"])
-        pole = unit_pole(PLANETS[planet][2], PLANETS[planet][3])
-        # Against the planet's spin (the orbit's normal against the IAU 2015 pole). Not said of Uranus, checked 2026-12-12 against the
-        # file's own i and om: its rotation is retrograde, so the spin vector is the OPPOSITE of the IAU pole. Against that spin every regular
-        # moon goes round with it (within 4 deg), but of the irregulars only Prospero (115 deg from the spin) and Margaret (137) go against
-        # it; Sycorax (84), Setebos (82), Ferdinand (77), Trinculo (71), Francisco (70), Stephano (48), Caliban (42) and S/2023 U1 (89) are within 90.
-        # The "retrograde" of Sheppard 2005 / Jacobson 2007 (i above 90 in the ecliptic: those eight and S/2023 U1, not Margaret) means against the
-        # planet's lap of the Sun, which is not what the card's wording ("the way the planet spins") says. So the card says nothing.
-        retro = None if planet == "Uranus" else 1 if dot(ecl_to_icrf(n_norm), pole) < 0 else 0
+        # Against the planet's path round the Sun, said of the irregular moons only: the orbit's inclination to the J2000 ecliptic (the frame
+        # Horizons' elements are in) above 90 degrees. That is the "retrograde" of Sheppard et al. 2005, Jacobson 2007 and JPL's table
+        # (https://ssd.jpl.nasa.gov/sats/elem/). It is not the planet's spin: Uranus rotates retrograde on its side, and tested against its spin only
+        # Prospero and Margaret go against it (checked 2026-12-12 on this file's own i and om). Against the ecliptic the eight are Caliban, Sycorax,
+        # Prospero, Setebos, Stephano, Trinculo, Francisco and Ferdinand (and S/2023 U1), with Margaret (50 degrees) prograde. For Jupiter,
+        # Saturn and Neptune the two tests agree on every irregular moon. A regular moon says nothing: Uranus's and Pluto's regular moons go round
+        # their planet's equator, which lies above 90 degrees to the ecliptic, and "retrograde" of them would mislead.
+        retro = None if hz["a"] < REGULAR_LIMIT_KM.get(planet, float("inf")) else 1 if hz["i"] > 90 else 0
         # the orbit's date: the epoch, or the last month JPL holds when its ephemeris stops before it (Daphnis: Cassini's end)
         off_epoch = hz["jd"] != EPOCH_JD
         ok = 1 if (not off_epoch and period >= PLACE_MIN_LAP_DAYS) else 0
