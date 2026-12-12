@@ -824,7 +824,7 @@ classes:
 
   - id: COSMIC_WEB
     title: The cosmic web
-    album: [cosmic-web]
+    album: [{id: cosmic-web, view: {stage: local-group, around: "radec:185,32,2.2", gly: 8, offset: [0.9, 0.35, 0.25]}}]
     renderer: [site/js/scene/deep/desi.js, site/js/ui/surveyline.js]
     planned: "the simulated cosmic web beside the survey (internal #828, spec 0075 task 24) is not drawn yet; the DESI DR1 survey is (forge internal #21, was internal #826, task 23)"
     honesty: measured
@@ -841,7 +841,7 @@ classes:
 
   - id: CMB_AND_HORIZON
     title: The microwave background and the horizon
-    album: [cmb]
+    album: [{id: cmb, view: {stage: local-group, around: sun, gly: 120}}]
     renderer: [site/js/scene/shells.js, site/js/scene/deep/cmb.js]
     honesty: measured
     fallback: The horizon shell with its words; the CMB map as one textured sphere.

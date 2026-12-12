@@ -1827,7 +1827,19 @@ export const VISUAL_CLASSES = [
 "title": "The cosmic web",
 "honesty": "measured",
 "album": [
-"cosmic-web"
+{
+"id": "cosmic-web",
+"view": {
+"stage": "local-group",
+"around": "radec:185,32,2.2",
+"gly": 8,
+"offset": [
+0.9,
+0.35,
+0.25
+]
+}
+}
 ],
 "members": {
 "catalogues": [
@@ -1840,7 +1852,14 @@ export const VISUAL_CLASSES = [
 "title": "The microwave background and the horizon",
 "honesty": "measured",
 "album": [
-"cmb"
+{
+"id": "cmb",
+"view": {
+"stage": "local-group",
+"around": "sun",
+"gly": 120
+}
+}
 ],
 "members": {
 "catalogues": [
