@@ -1627,7 +1627,7 @@ export async function boot({ setStatus } = {}) {
     const twice = lastTap && at - lastTap.t < DOUBLE_TAP_MS && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) <= DOUBLE_TAP_PX[g.type];
     lastTap = twice ? null : { t: at, x: e.clientX, y: e.clientY };
     if (twice && !(ctx.skyView && ctx.skyView.ownsSky) && !inTrip()) {
-      if (hit) { hopTo(hit); return; }
+      if (hit) { hopTo(hit, undefined, undefined, true); return; } // paced, as the first tap's flight it replaces
       cameraRig.zoomToward(e.clientX, e.clientY, -Math.LN2);
       return;
     }
@@ -1832,7 +1832,8 @@ export async function boot({ setStatus } = {}) {
           record.meta.widthFrom = late.how;
           wantStarDisc(record);
           showCard(record, ctx);
-          if (opts.fly !== false) flyToRecord(record, opts.flyMs, opts.flight, paced);
+          // Not over a paced flight still on its way: the rig's follow re-aims its end, and a new curve would start from rest.
+          if (opts.fly !== false && !(paced && cameraRig.state.flying)) flyToRecord(record, opts.flyMs, opts.flight, paced);
         });
       }
     }

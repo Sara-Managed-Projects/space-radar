@@ -61,6 +61,8 @@ check(gentler >= 3, `the Moon and the planets are under the ceiling, so their le
 const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
 check(/const paced = opts\.paced === true \|\| opts\.from === 'pick';/.test(main), "main.js: a tap (from: 'pick') or a caller's paced: true is a paced selection");
 check(/const tapPath = paced && !flight \? wantFlightPlan\(\) : null;/.test(main), 'main.js: only a paced selection without a shot of its own asks for the curve');
+check(/hopTo\(hit, undefined, undefined, true\)/.test(main), 'main.js: a double tap keeps the paced flight (review of the first draft)');
+check(/!\(paced && cameraRig\.state\.flying\)\) flyToRecord/.test(main), "main.js: a star's late width does not restart a paced flight mid-way");
 check(/via \? \{ path: via \} : tapPath \? \{ path: tapPath \} : \{\}/.test(main), "main.js: the deep sky's own route through a parent comes first");
 check(!/^import[^;]*driftplan/m.test(main) && /import\('\.\/ui\/driftplan\.js'\)/.test(main), 'main.js: the planner is imported lazily, off the first visit');
 check(/afterFirstVisit\(FLIGHTPLAN_IMPORT_MS, \(\) => wantFlightPlan\(\)\)/.test(main) && Number((main.match(/const FLIGHTPLAN_IMPORT_MS = (\d+)/) || [])[1]) >= 3000,
