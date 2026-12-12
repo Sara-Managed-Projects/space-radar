@@ -28,15 +28,16 @@ const { parseDso } = await import(join(JS, 'data/parsers.js'));
 const problems = [];
 const check = (ok, msg) => { if (!ok) problems.push(msg); };
 const file = (name) => { const b = readFileSync(join(ROOT, 'site/data/deep', name)); return { b, ab: b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) }; };
+const heldFile = (name) => { const b = readFileSync(join(ROOT, 'held/gaia', name)); return { b, ab: b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) }; };  // the Gaia-only open clusters, held off the deploy since 2026-12-13 (data/safe.js GAIA_HOLD)
 
 // ---- 1. the files ----------------------------------------------------------------------------------
-const mainF = file('catalogue.bin'), ocF = file('catalogue-oc.bin');
+const mainF = file('catalogue.bin'), ocF = heldFile('catalogue-oc.bin');
 const MAIN = JSON.parse(readFileSync(join(ROOT, 'site/data/deep/catalogue.json'), 'utf8'));
-const OC = JSON.parse(readFileSync(join(ROOT, 'site/data/deep/catalogue-oc.json'), 'utf8'));
+const OC = JSON.parse(readFileSync(join(ROOT, 'held/gaia/catalogue-oc.json'), 'utf8'));
 check(createHash('sha256').update(mainF.b).digest('hex') === MAIN.sha256 && createHash('sha256').update(ocF.b).digest('hex') === OC.sha256, 'the manifests\' sha256 are the files\'');
 const mainTile = C.parseTile(mainF.ab), ocTile = C.parseTile(ocF.ab);
 check(mainTile.count === MAIN.count && MAIN.names.length === MAIN.count && ocTile.count === OC.count && OC.names.length === OC.count, 'each manifest counts its file');
-const raw = mainF.b.length + ocF.b.length + readFileSync(join(ROOT, 'site/data/deep/catalogue.json')).length + readFileSync(join(ROOT, 'site/data/deep/catalogue-oc.json')).length;
+const raw = mainF.b.length + ocF.b.length + readFileSync(join(ROOT, 'site/data/deep/catalogue.json')).length + readFileSync(join(ROOT, 'held/gaia/catalogue-oc.json')).length;
 check(raw <= BUDGETS.deep_catalogue_bytes, `the four files are within the budget (${raw} B of ${BUDGETS.deep_catalogue_bytes}; registry/budgets.yaml deep_catalogue_bytes)`);
 {
   const t = MAIN.totals, o = OC.totals;
