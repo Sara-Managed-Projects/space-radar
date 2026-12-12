@@ -1456,6 +1456,8 @@ jobs:
         run: python3 tests/test_coverage.py
       - name: "the visual classes' mirror for search by kind is the registries' (internal spec 0076 W2-e)"
         run: python3 scripts/gen_visual_classes_js.py --check
+      - name: "every category the map draws has an album for models.spaceradar.ai, each picture of its own category (category catalog, 12 Dec 2026)"
+        run: python3 tests/test_category_album.py
       # 0076 W3-a
       - name: "star clusters as stars: King's profile from Harris's radii, seeded, by tier; the light shared with the glow; Gaia members above the probability cut, measured or modelled depth (internal spec 0076 W3-a, #819, #871)"
         run: node tests/test_globular.mjs
