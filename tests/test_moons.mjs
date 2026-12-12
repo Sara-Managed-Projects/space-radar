@@ -186,5 +186,10 @@ const planetsMoons = moons.length + 21; // the 21 the worlds already had
 check(planetsMoons >= 455 && planetsMoons <= 470, `${planetsMoons} planetary moons, with the 21 already drawn (JPL's table: 460)`);
 check(comp.filter((r) => r.klass === 'moon').length >= 480, 'at least 480 companions of asteroids and far worlds');
 
+// The shape row prints JPL's MEAN eccentricity: Horizons' osculating value about Pluto alone says Nix 0.215, JPL's mean is 0.015 (accuracy audit, 12 Dec 2026).
+{
+  const shape = (id) => (moonRows(one(id)).find(([a]) => a === COPY.moonCard.rows.shape) || [])[1] || '';
+  check(/almost a circle/.test(shape('nix')) && /almost a circle/.test(shape('kerberos')), `Nix and Kerberos are almost circles, as JPL's mean eccentricities say: ${shape('nix')} / ${shape('kerberos')}`);
+}
 if (problems.length) { console.error('moons FAILED:\n  ' + problems.slice(0, 40).join('\n  ') + (problems.length > 40 ? `\n  ... and ${problems.length - 40} more` : '')); process.exit(1); }
 console.log(`moons ok: ${moons.length} planetary moons (${moons.filter((r) => r.cls === 'inferred').length} inferred in their place, the rest illustrative), ${comp.filter((r) => r.klass === 'moon').length} companions, ${cands.length} candidates, ${Object.keys(fx.moons).length} held to Horizons`);
