@@ -192,6 +192,16 @@ const css = read('site/css/keyhint.css');
 check(!/infinite/.test(css), 'nothing in keyhint.css loops');
 check(/className = 'ui-close'|el\('button', 'ui-close'\)/.test(src) && /@media \(pointer: coarse\)\{\n[^}]*\.ui-close[^{]*\{min-height:44px\}[\s\S]*\.ui-close\{min-width:44px\}/.test(read('site/css/controls.css')), 'the close button is the set\'s, a 44 px target on a coarse pointer');
 check(/html\.sr-phone \.sr-keyhint \{[^}]*transition: bottom var\(--sr-slow\)/.test(css), 'on a phone the hint rises with the sheet, not ahead of it (its Close was 44 x 26, #543)');
+// 12 Dec 2026 (UI gate, #1641 #1654 #1664: "Back in time 44 x 26 ... section.sr-keyhint"): on a phone the card stands ABOVE the time
+// pill by the same sum the toast uses (ui.css), so a sheet that changes height or a pill caught mid-slide can no longer leave a
+// measured lift stale. The pill rises with the sheet over --sr-slow, and so does the card.
+{
+  const uiCss = readFileSync(join(ROOT, 'site/css/ui.css'), 'utf8');
+  const SUM = 'calc(var(--sr-sheet-h, 96px) + var(--sp-3) + var(--sr-time-h, 102px) + var(--sp-3))';
+  check(new RegExp(`html\\.sr-phone \\.sr-keyhint \\{[^}]*bottom: ${SUM.replace(/[()+,.-]/g, '\\$&')};`).test(css), 'on a phone the card stands above the time pill: the sheet, the pill, and 12 px either side');
+  check(/html\.sr-phone \.sr-toast \{[^}]*bottom: calc\(var\(--sr-sheet-h\) \+ var\(--sp-3\) \+ var\(--sr-time-h\) \+ var\(--sp-3\)\);/.test(uiCss), 'the same sum the toast stands on');
+  check(/html\.sr-phone \.sr-time\.sr-float \{[^}]*transform var\(--sr-slow\)/.test(uiCss), 'and the pill moves in the same --sr-slow, so neither passes the other');
+}
 check(/prefers-reduced-motion: reduce\)\s*\{[\s\S]*?\.sr-keyhint\.is-playing \.sr-keyhint__cap,[\s\S]*?animation: none;/.test(css), 'reduced motion stills every keycap');
 check(/prefers-reduced-motion: reduce\)\s*\{[\s\S]*?transition: opacity 120ms linear;/.test(css), 'reduced motion is a 120 ms fade');
 check(/\.sr-keyhint \{[^}]*right: var\(--sr-inset\);[^}]*bottom: var\(--sr-inset\);/.test(css), 'bottom-right, 20 px in');
