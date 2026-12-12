@@ -520,14 +520,14 @@ function horizonsText(t0Ms, r, v) {
     check(r.samples[0].tMs === Date.UTC(2026, 11, 12) - TDB_MINUS_UTC_MS, `${r.id}: its epoch is 12 December 2026, 00:00 TDB on the UTC clock`);
   }
   check(JSON.stringify(mpo.samples) === JSON.stringify(mio.samples), 'Mio is drawn on MPO\'s state');
-  // 1. Against Horizons: at its epoch, and the card's claims (about 10 km for a day, about 4 000 km at two days, unknown at four).
+  // 1. Against Horizons: at its epoch, and the card's claims (about 15 km for a day, about 4 000 km at two days, unknown at four).
   const err = (jd) => { const h = H.find((x) => x[0] === jd); const p = propagate(mpo, J(jd)); return p ? dist(p, h[1]) : Infinity; };
   check(err(2461386.5) < 0.5, `MPO: ${err(2461386.5)} km from Horizons at its own epoch`);
-  for (const jd of [2461386.625, 2461386.75, 2461386.875, 2461387.0, 2461387.5]) check(err(jd) <= 15, `MPO: the card says within about 10 km for a day, and at JD ${jd} it is ${Math.round(err(jd))} km`);
+  for (const jd of [2461386.625, 2461386.75, 2461386.875, 2461387.0, 2461387.5]) check(err(jd) <= 15, `MPO: the card says within about 15 km for a day, and at JD ${jd} it is ${Math.round(err(jd))} km`);
   check(err(2461388.5) > 3000 && err(2461388.5) < 5000, `MPO: the card says about 4 000 km off after two days (${Math.round(err(2461388.5))} km)`);
   check(err(2461390.5) > 7000, `MPO: after four days where it is on the orbit is not known (${Math.round(err(2461390.5))} km out)`);
   for (const k of ['why']) {
-    check(/within about 10 km of it for a day/.test(mpo.meta[k]) && /about 4 000 km/.test(mpo.meta[k]) && /not known/.test(mpo.meta[k]), `MPO ${k}: carries the measured drift`);
+    check(/within about 15 km of it for a day/.test(mpo.meta[k]) && /about 4 000 km/.test(mpo.meta[k]) && /not known/.test(mpo.meta[k]), `MPO ${k}: carries the measured drift`);
     check(/fitted to tracking through 7 December/.test(mpo.meta[k]) && /a prediction/.test(mpo.meta[k]) && /March 2027/.test(mpo.meta[k]) && /480 x 1 500 km/.test(mpo.meta[k]) && /will then be wrong/.test(mpo.meta[k]), `MPO ${k}: says it is ESA's trajectory, a prediction after 7 December, and that it will be wrong from about March 2027`);
   }
   check(/every 558 minutes/.test(mpo.meta.why) && /590 km up out to 11 640 km/.test(mpo.meta.why), 'MPO: the orbit in words');

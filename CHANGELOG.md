@@ -12,7 +12,7 @@ tagged, and their dates are the day the last change in each landed.
 ## [Unreleased]
 
 ### Changed
-- BepiColombo is drawn in Mercury orbit, as two craft: MPO (`deep-bepicolombo`, on ESA's trajectory in JPL Horizons -121, relative to Mercury) and Mio (`deep-mio`, which JPL has no record of, drawn on MPO's orbit of 12 December). Both cards say the orbit is a prediction after 7 December and that MPO leaves it by about March 2027.
+- BepiColombo is drawn in Mercury orbit, as two craft: MPO (`deep-bepicolombo`, on ESA's trajectory in JPL Horizons -121, relative to Mercury) and Mio (`deep-mio`, which JPL has no record of, drawn on MPO's orbit of 12 December). MPO's card says its orbit is ESA's trajectory, a prediction after 7 December, and that it leaves it by about March 2027; Mio's says no JPL record exists for it.
 
 ## [3.0.0] - 2026-12-09
 

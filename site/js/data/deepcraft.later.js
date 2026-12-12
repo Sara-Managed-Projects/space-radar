@@ -122,12 +122,12 @@ export const PLANET_ORBITERS_LATER = [
     epochMs: Date.UTC(2026, 11, 12) - 69184,
     epochWords: '12 December 2026',
     orbit: 'swings round Mercury every 558 minutes (9.3 hours), from about 590 km up out to 11 640 km',
-    drift: 'Checked against JPL’s copy of that trajectory, the dot stays within about 10 km of it for a day, is ' +
+    drift: 'Checked against JPL’s copy of that trajectory, the dot stays within about 15 km of it for a day, is ' +
       'about 4 000 km off after two days, and after four days where it is on that orbit is not known.',
     arc: 'within about 2 km of JPL’s own track',
     forecast: 'JPL’s positions for it are ESA’s trajectory, fitted to tracking through 7 December 2026 and a ' +
-      'prediction after; MPO leaves this orbit for its 480 x 1 500 km science orbit by about March 2027, and the ' +
-      'orbit drawn will then be wrong.',
+      'prediction after; MPO moves to its 480 x 1 500 km science orbit over three months, expected by about ' +
+      'March 2027, and the orbit drawn will then be wrong.',
   },
   {
     id: 'deep-mio',
@@ -150,8 +150,9 @@ export const PLANET_ORBITERS_LATER = [
     why: 'No separate JPL record exists for Mio; it separated from MPO on 9 December 2026 into the same orbit ' +
       '(about 590 x 11 640 km, 9.3 h) and the map draws it on MPO’s state until JAXA/ESA publish its own. ' +
       'That state is JPL Horizons’ place for MPO relative to Mercury on 12 December 2026, carried round ' +
-      'Mercury by its pull alone. Mio is only near MPO for a short while after the separation, so where it is ' +
-      'on the orbit is a stand-in, and by about March 2027 MPO moves to another orbit while Mio’s is not known.',
+      'Mercury by its pull alone. Mio is only near MPO for a short while after the separation, so its place ' +
+      'along the orbit is a stand-in too. MPO is due to leave this orbit by about March 2027, and JAXA has not ' +
+      'published Mio’s own.',
   },
 ];
 
