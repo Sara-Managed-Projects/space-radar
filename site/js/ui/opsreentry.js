@@ -18,9 +18,16 @@ import { COPY, t, fmt, timeText } from '../copy/en.js';
 import '../copy/en.ops.js';
 import { loadReentry, loadClose, CLOSE_FILTERS, closeFilter } from '../data/opsdata.js';
 import { el, button, filterRow, rowButton, sourceLine, waitLine, track } from './opskit.js';
+import { LANG } from '../copy/lang.js';
+import { onPlatform } from './platform-bridge.js';
 
 const MOMENT_ID = 'iridium-cosmos-2009';
 const CLOSE_SHOWN = 20;
+
+/** The plan page with our own trigger tag (close-approach alerts, 13 Dec 2026: the offer is on this page, never in a mail). */
+export function closeProHref(lang = 'en') {
+  return `https://account.spaceradar.ai${lang === 'en' ? '' : `/${lang}`}/plan/?from=closecalls`;
+}
 
 /** CelesTrak's maximum probability as "1 in N", rounded to two figures; "over 1 in 10" past a tenth. Pure. */
 export function chanceWords(p, words = COPY.ops.reentry) {
@@ -56,6 +63,8 @@ export function mountReentry(pane, ctx, api) {
   let watch = null;
   let watchRead = null;
   let filter = 'all';
+  let paid = false; // the platform says this visitor has Pro or Ultra: no line about Pro
+  onPlatform((who) => { const was = paid; paid = !!(who && (who.plan === 'pro' || who.plan === 'ultra')); if (was !== paid && closeRows) paintClose(); });
 
   const kindWords = (k) => R.kinds[k] || R.kinds.unknown;
   const flyTo = (catnum) => {
@@ -82,6 +91,16 @@ export function mountReentry(pane, ctx, api) {
     }
     closeBox.appendChild(ul);
     closeBox.appendChild(el('p', 'sr-card__note', R.closeNote));
+    if (!paid && R.closePro) {
+      const line = el('p', 'sr-card__note sr-ops__pro', `${R.closePro} `);
+      const a = document.createElement('a');
+      a.href = closeProHref(LANG);
+      a.textContent = R.closeProLink;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      line.appendChild(a);
+      closeBox.appendChild(line);
+    }
   }
 
   function paintWatch() {

@@ -7178,6 +7178,8 @@ COPY.ops = {
     "closeChance": "1 من {n}",
     "closeChanceHigh": "أكثر من 1 من 10",
     "closeNote": "يفترض احتمال CelesTrak أن أحدًا لا يناور. معظم الأزواج العاملة أقمار ستارلينك يمكنها التنحي.",
+    "closePro": "يمكن لـ Pro تنبيهك عندما يُتوقع اقتراب قمر صناعي تتابعه.",
+    "closeProLink": "تعرّف على Pro",
     "filters": {
       "all": "الكل",
       "debris": "مع حطام",
