@@ -71,6 +71,16 @@ check(moon.x >= 388 && moon.x + 179 <= 1362, `the Moon's tag is clear of the sid
 const phone = hud.openArea([{ left: 0, top: 500, right: 390, bottom: 844 }], 390, 844);
 check(phone.bottom === 500 && phone.left === 0 && phone.right === 390, `a phone's sheet is a bottom edge (${JSON.stringify(phone)})`);
 check(hud.openArea([{ left: 0, top: 0, right: 300, bottom: 844 }], 390, 844).right === 390, 'panels leaving less than a third of the view are ignored');
+// QA U7 (12 Dec 2026), the panels measured on a phone with a card up (de, BepiColombo MPO): the top bar, the tool rail at its
+// right end, the scale rail at the top left, the sheet and the card. The two rails left 126 px of width, under a third, and the
+// whole view came back, top bar and all: a 354 px German tag lay over the top bar and its live line. Only the width comes back.
+{
+  const u7 = hud.openArea([{ left: 16, top: 8, right: 374, bottom: 90 }, { left: 234, top: 8, right: 374, bottom: 56 }, { left: 0, top: 439, right: 390, bottom: 1223 },
+    { left: 0, top: 488, right: 390, bottom: 1573 }, { left: 16, top: 325, right: 374, bottom: 427 }, { left: 16, top: 116, right: 108, bottom: 162 }], 390, 844);
+  check(u7.left === 0 && u7.right === 390 && u7.top === 90 && u7.bottom === 439, `rails too close for a frame give back the width only; the top bar and the sheet stay (${JSON.stringify(u7)})`);
+  const placed = hud.tagPlacement({ x: 195, y: 200 }, 60, { w: 354, h: 67 }, 390, 844, undefined, undefined, u7);
+  check(placed.y >= 90, `and the wide tag stands under the top bar (top ${placed.y})`);
+}
 const rightOfRails = chevronAt({ x: 4, y: 0, z: 0.5 }, 1440, 900, 16, false, rails);
 check(rightOfRails.edge === 'right' && near(rightOfRails.x, 1012 - 16), `the chevron sits 16 px inside the card's rail, not under it (${rightOfRails.x})`);
 

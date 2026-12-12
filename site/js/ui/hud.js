@@ -154,8 +154,12 @@ export function openArea(rects, vw, vh) {
     else if (r.top >= vh / 2) a.bottom = Math.min(a.bottom, r.top);
     else if (r.bottom <= vh / 2) a.top = Math.max(a.top, r.bottom);
   }
-  // Panels that leave less than a third of the view are not a frame to fit into: use the view.
-  if (a.right - a.left < vw / 3 || a.bottom - a.top < vh / 3) return { left: 0, top: 0, right: vw, bottom: vh };
+  // Panels that leave less than a third of the view are not a frame to fit into, but only on the axis they close: rails that
+  // leave a sliver of width give the width back and keep the bars at the top and the bottom. Until 12 Dec 2026 either axis
+  // gave back the whole view, and on a phone with a card up a wide tag (German's "Mitgelieferte Stichprobendaten, keine
+  // Live-Position") was then free to lie over the top bar and its live line (QA U7).
+  if (a.right - a.left < vw / 3) { a.left = 0; a.right = vw; }
+  if (a.bottom - a.top < vh / 3) { a.top = 0; a.bottom = vh; }
   return a;
 }
 
