@@ -224,3 +224,6 @@ ol.steps li{margin:0 0 .8rem}
 /* On a touch screen no words are under 14 px (the owner's rule, QA of 11 Dec 2026; measured at 360, 430 and sideways:
    eyebrows 12.5, the sites row 12.8, the form's labels and table heads 11.8). The type keeps its face and caps. */
 @media(pointer:coarse){.badge,.filters__k,.orbits small,.sub__l legend,.sub__lb,th,.eyebrow,.sec,.foot__h,.facts-line,.meta,.orbits :is(a,button):not(.ui-orbit),.xnav a,.btn--map,.btn--sub,.sub__p,.foot__n,.doc dt,.i18n-note,caption,figcaption{font-size:.875rem}}
+/* The per-city meteor shower pages (/events/<event>/<city>.html, internal pages/scripts/seo_cities.py): the nearby
+   cities and the event page's #by-city table are lists of links, each a 44 px target (speed session, 12 Dec 2026). */
+.cities a{display:inline-flex;align-items:center;min-height:44px}

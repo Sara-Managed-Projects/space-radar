@@ -166,6 +166,8 @@ export function starlinkLaunches(body, nowMs, n = 5) {
     const name = String((r && r.name) || '');
     const netMs = Date.parse(r && r.net);
     if (!/starlink/i.test(name) || !Number.isFinite(netMs) || netMs <= nowMs) continue;
+    if (r.status && ((r.status.id != null && [3, 4, 7].includes(Number(r.status.id))) || /^(success|failure|partial failure)$/i.test(String(r.status.abbrev || '')))) continue; // over (LL2 3/4/7): not "next"
+
     out.push({
       mission: name.includes('|') ? name.split('|').pop().trim() : name,
       netMs,

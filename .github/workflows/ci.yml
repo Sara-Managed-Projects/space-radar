@@ -631,6 +631,8 @@ jobs:
       # the sidebar's 320 px and the popover's 280 px; no browser, the widths are worked out.
       - name: "A line of chrome is one line, and every chrome string is swept: 60 characters drawn, 90 as a tooltip (spec 0061)"
         run: node tests/test_chrome_copy.mjs
+      - name: "Russian and Ukrainian address the visitor as вы / ви throughout (accuracy review, 12 Dec 2026)"
+        run: node tests/test_copy_polite.mjs
       # Spec 0061 task 6, docs/ui-guide.md section 7: the guard rails a machine can hold without a
       # browser. Every control a builder makes has a name, an icon-only one an aria-label and a
       # tooltip, every icon is the one family's; and every control class resolves to 44 px on the
@@ -1730,6 +1732,8 @@ jobs:
       # The research train of 2026-11-24 (forge internal #545, #554, #555).
       - name: "the star of your year: honest light-years with their error, the sky that day, a card in three shapes, the date only in the hash, eleven languages, out of the first visit (forge internal #545)"
         run: node tests/test_yourstar.mjs
+      - name: "The star of your year names its star and constellation in the page's language; the 88 constellations in ten languages from Wikidata (accuracy review, 12 Dec 2026)"
+        run: node tests/test_yourstar_names.mjs
       - name: "the share sheet's Embed tab: the app's own frame at three sizes with the embed page's credit; every event of the contract's list with no id or date (forge internal #554)"
         run: node tests/test_embedtab.mjs
       - name: "network chips with live counts and a question in plain words: what was understood, a Find link, read in the page, eleven languages (forge internal #555)"
