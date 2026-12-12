@@ -74,7 +74,7 @@ const nice=s=>s<60?Math.round(s)+' s':s<3600?Math.floor(s/60)+' min '+Math.round
 const dist=t=>t<5?149.6*ease(seg(t,.5,4.6)):149.6+(4498.4-149.6)*seg(t,5.2,11.6);    // the photon dwells at Earth, then flies at a steady pace
 const view=t=>Math.exp(lerp(Math.log(185),Math.log(4650),ease(seg(t,5,10.5))));         // the camera pulls back
 const SIM={dur:12.6,reveal:9.3,hook:'LIGHT TAKES HOURS|TO REACH NEPTUNE',
- honest:'Mean distances, to scale on the line (NASA); planets enlarged and lined up. Light time = distance / c.',
+ honest:'Mean distances, to scale on the line (NASA and JPL); planets enlarged and lined up. Light time = distance / c.',
  line(){return`Sunlight reaches Earth in ${nice(lt(149.6))}, Jupiter in ${nice(lt(778.3))} and Neptune in ${nice(lt(4498.4))}.`},
  draw(c,t){
   const d=dist(t),K=LH/view(t),py=LY+d*K;let k=0;
