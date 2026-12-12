@@ -142,6 +142,14 @@ const now = new Date(Date.UTC(2026, 10, 16, 8));
     const g = await Z.refineGuess({ timeZone: old, doc });
     check(g && g.name === want, `${old} is ${want} (${g && g.name})`);
   }
+  // older names that share their file with other zones (set by hand): the guessed city keeps the zone's clock all year
+  const offsetMin = (tz, iso) => { const s = new Intl.DateTimeFormat('en', { timeZone: tz, timeZoneName: 'longOffset' }).format(new Date(iso)).split(', ').pop(); const m = /GMT(?:([+-])(\d\d):(\d\d))?/.exec(s); return m[1] ? (m[1] === '-' ? -1 : 1) * (+m[2] * 60 + +m[3]) : 0; };
+  for (const [old, want] of [['Asia/Rangoon', 'Yangon'], ['Pacific/Samoa', 'Pago Pago'], ['Europe/Belfast', 'London'], ['Pacific/Truk', 'Chuuk']]) {
+    const g = await Z.refineGuess({ timeZone: old, doc });
+    check(g && g.name === want, `${old} is ${want} (${g && g.name})`);
+    const target = doc.aliases[old];
+    for (const day of ['2026-01-15T12:00:00Z', '2026-07-15T12:00:00Z']) check(!!target && offsetMin(old, day) === offsetMin(target, day), `${old} and its guessed city's zone ${target} have the same offset on ${day.slice(0, 10)} (${offsetMin(old, day)} min)`);
+  }
   // nothing to say for what is no zone; the rough guess then stands
   for (const zone of ['Etc/UTC', 'UTC', 'Mars/Olympus', '', null, 7]) check((await Z.refineGuess({ timeZone: zone, doc })) === null, `${JSON.stringify(zone)} has no place in the table`);
   check((await Z.refineGuess({ timeZone: 'Australia/Perth', doc: null, doFetch: async () => { throw new Error('offline'); } })) === null, 'a table that did not arrive leaves the rough guess standing, and does not throw');

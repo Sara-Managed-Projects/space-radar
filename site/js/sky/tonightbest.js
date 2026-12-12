@@ -257,7 +257,7 @@ export function tonightBest({ observer, nowMs, passes = [], showers = SHOWERS, m
 export function magText(mag) {
   if (!Number.isFinite(mag)) return COPY.punctuation.missing || '—';
   const v = Math.round(mag * 10) / 10;
-  return (v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+  return fmt.num(v, 1); // a real minus sign, and the language's decimal sign
 }
 
 /**

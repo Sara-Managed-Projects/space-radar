@@ -1,10 +1,10 @@
 // es: Spanish, the words of site/js/copy/en.js, en.later.js and en.facts.js (public #525, spec 0077 W1-e).
 // Fetched by copy/index.js only when the page speaks Spanish (?lang=es). docs/TRANSLATING.md says how it was made.
 //
-// STATUS: MACHINE-TRANSLATED, AGENT-REVIEWED (2026-11-13). Every string was drafted by a program from the English,
-// aiming at natural Spanish and not a word-for-word copy, then read against the English by an agent (terms, numbers,
-// units, names, slots). It has NOT been read by a native speaker yet. The maintainer decided on 2026-11-13 that an
-// agent-reviewed language is offered from the browser's language too, so copy/lang.js has `reviewed: true`.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 // The checker prints this status in its table: node scripts/check-translation.mjs --table
 //
 // CHOICES, so a reviewer can disagree with them:
@@ -3523,7 +3523,10 @@ export const COPY = {
     title: "Idioma",
     close: "Cerrar",
     listLabel: "Idiomas",
-    note: "La página se carga de nuevo en ese idioma, en la misma vista. Todos los idiomas salvo el inglés son traducciones automáticas revisadas frente al inglés."
+    note: "La página se carga de nuevo en ese idioma, en la misma vista. Todos los idiomas salvo el inglés son traducciones automáticas revisadas frente al inglés.",
+    machineNote: "Traducido automáticamente del original en inglés.",
+    machineEnglish: "Original en inglés",
+    machineEnglishTitle: "Abrir esta vista en inglés"
   },
   showMemory: {
     note: "Lo que elijas aquí se guarda en este navegador.",
@@ -3555,6 +3558,15 @@ export const COPY = {
     rocket: "Lanzamiento de cohete: {name}",
     opens: "pulsa para ver su ficha",
     train: "Nuevo tren Starlink de {n}, sobre ti {when}"
+  },
+  firstPass: {
+    title: "Next pass you can see",
+    remind: "Remind me",
+    remindTitle: "A reminder by email or notification, 15 minutes before",
+    show: "Show me",
+    showTitle: "Opens Tonight, with the pass on the sky",
+    notMine: "Not my city",
+    notMineTitle: "Choose your town for its own times"
   },
   welcome: {
     label: "Primera visita",

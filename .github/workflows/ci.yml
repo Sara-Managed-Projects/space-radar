@@ -633,6 +633,8 @@ jobs:
         run: node tests/test_chrome_copy.mjs
       - name: "Russian and Ukrainian address the visitor as вы / ви throughout (accuracy review, 12 Dec 2026)"
         run: node tests/test_copy_polite.mjs
+      - name: "A number the map writes uses the language's decimal sign: RULES.decimal is the locale's, fmt writes it, no sentence takes toFixed (accuracy review, 12 Dec 2026)"
+        run: node tests/test_decimal_sign.mjs
       # Spec 0061 task 6, docs/ui-guide.md section 7: the guard rails a machine can hold without a
       # browser. Every control a builder makes has a name, an icon-only one an aria-label and a
       # tooltip, every icon is the one family's; and every control class resolves to 44 px on the
@@ -969,6 +971,8 @@ jobs:
       # Internal #310 (review of 16 Nov 2026): a language menu in the app, and the names of things in each language.
       - name: the language menu lists eleven languages by their own names, each a link to the same view, and keeps the choice
         run: node tests/test_language_menu.mjs
+      - name: "A machine translation says so: lang.js offered and review apart, the first visit's line with its English link, in every language (accuracy review, 12 Dec 2026)"
+        run: node tests/test_mtnote.mjs
       - name: in every language the Moon, Mars, the Sun, the Earth, the Milky Way and the station are found by its own words, and every layer has a name
         run: node tests/test_local_names.mjs
       # Review of 16 Nov 2026: What to show forgot its choices on a reload; Tonight's guessed place could be a continent off.
@@ -1395,7 +1399,7 @@ jobs:
         run: python3 scripts/build-exo-explorer.py --check
       # research train (catalogues): exoplanets: end
       - name: "a first visit: once, three lines that fit, two buttons, one ember (public #241, #287)"
-        run: node tests/test_welcome.mjs
+        run: node tests/test_welcome.mjs && node tests/test_firstpass.mjs
       - name: "the opening shot: six to ten seconds, never twice, any input lands it, the words are the home's (public #287)"
         run: node tests/test_opening.mjs
       - name: "a calm deep sky: exoplanet marks off until asked for, a star's colour reads (public #271)"
