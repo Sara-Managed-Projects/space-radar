@@ -212,10 +212,11 @@ export const PLANET_ORBITERS_LATER = [
     note: 'ESA’s follow-up to NASA’s DART impact, it reached the asteroid pair Didymos and ' +
       'Dimorphos on 11 November 2026 to measure the crater DART left.',
     samples: HERA_STATES_H.map(([h, x, y, z, vx, vy, vz]) => ({ tMs: HERA_T0 + h * 3600e3, rKm: [x, y, z], vKmS: [vx, vy, vz] })),
-    // Held where the last state puts it for 120 days after 16 December 2026 (to about 15 April 2027): JPL's file runs to 13 January 2027
-    // and ESA's plan for Hera after that was not found; then not drawn, rather than carried off at 12 cm/s.
+    // Held where the last state puts it for SEVEN days after 16 December 2026 (to 23 December), then not drawn: the harvester
+    // (horizons-deep-space, daily, this row's 500@20065803 window of 45 days either side) replaces these states with JPL's own, so
+    // a stand-in that outlives its data is a harvest that has stalled, and shows nothing rather than a stale dot.
     holdAfter: true,
-    extrapolateMs: 120 * 24 * 3600 * 1000,
+    extrapolateMs: 7 * 24 * 3600 * 1000,
     epochMs: HERA_T0,
     epochWords: '12 December 2026',
     orbit: 'flies a square of straight legs 25 to 30 km from the pair, turning at each corner',
@@ -228,7 +229,7 @@ export const PLANET_ORBITERS_LATER = [
       '25 to 30 km from them, turned at each corner by its thrusters (ESA). JPL has no position for it fitted to tracking ' +
       'at the asteroids: its latest file, revised 3 November, is a prediction. This is that file’s place for it relative to ' +
       'the Didymos system, for 12 to 16 December 2026, with the dot carried between its six-hourly states by Didymos’s ' +
-      'pull alone; after 16 December the dot stays where the last of them puts it, to about 15 April 2027, so it is up to ' +
+      'pull alone; after 16 December the dot stays where the last of them puts it for seven days, then is not drawn, so it is up to ' +
       'about 65 km from Hera if Hera is still on this orbit (28 to 33 km out, on either side of the pair). It is a stand-in: ESA planned to bring Hera closer this month, ' +
       'and the pull of so small a body cannot say where it is after a turn. Checked against JPL’s own trajectory, ' +
       'a dot carried on by Didymos’s pull alone from one of its states is within 1 km of it for a day and 3 km for two when no turn falls between, ' +

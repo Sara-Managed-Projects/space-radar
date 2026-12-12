@@ -25,7 +25,7 @@
 //   * outside them: propagated from the nearest one, for up to `record.extrapolateMs` (default
 //     EXTRAPOLATION_LIMIT_MS, the same seven days propagate/sampled.js allows), then null.
 // A record with `holdAfter` (Hera, 2026-12-12) does not repeat an orbit: after its last sample it stays where that state puts it,
-// for `extrapolateMs`, and has no laps (lapTimes answers null).
+// for `extrapolateMs` (seven days for Hera), and has no laps (lapTimes answers null).
 // Always `inferred`: nobody measured the craft at this instant. How far two-body motion strays in
 // how long is measured per craft and written where the record is built (data/sample.js).
 

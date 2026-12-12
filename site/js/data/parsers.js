@@ -1325,6 +1325,12 @@ export function horizonsCentre(text) {
  * `measured`: between the six-hourly states nobody measured it, and the card says how close the
  * arcs stay (`orbitKnown`, from the row's own measured sentence).
  */
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function utcDayWords(ms) {
+  const d = new Date(ms);
+  return d.getUTCDate() + ' ' + MONTHS_EN[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+}
+
 function orbiterFromHorizons(rec, samples, shiftMs = TDB_MINUS_UTC_MS) {
   const utc = samples.map((s) => ({ ...s, tMs: s.tMs - shiftMs }));
   const first = utc[0].tMs;
@@ -1351,7 +1357,10 @@ function orbiterFromHorizons(rec, samples, shiftMs = TDB_MINUS_UTC_MS) {
       why:
         'Position from JPL Horizons relative to the world it circles, every six hours, and ' +
         'carried round that world between them by its pull alone. Fetched by our scheduled job, ' +
-        'not by this page.',
+        'not by this page.' +
+        // A held row (Hera) says where its states end: after that the dot stays put for a few days, then is not drawn.
+        (rec.holdAfter === true ? ' JPL’s states for it run from ' + utcDayWords(first) + ' to ' + utcDayWords(last) +
+          '; after that the dot stays where the last puts it for ' + Math.round(extrapolateMs / 86400000) + ' days, then is not drawn.' : ''),
     },
   };
 }
