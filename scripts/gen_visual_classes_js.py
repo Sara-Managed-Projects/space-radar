@@ -31,6 +31,9 @@ def render(doc: dict) -> list:
         row = {"id": c["id"], "title": c["title"], "honesty": c["honesty"]}
         if c.get("house"):
             row["house"] = True
+        if c.get("album"):
+            # The album's pictures (tests/probes/look/album.js): a member's id, or {id, select} where it is shown through another.
+            row["album"] = [a if isinstance(a, str) else {"id": a["id"], "select": a["select"]} for a in c["album"]]
         row["members"] = members.get(c["id"], {})
         classes.append(row)
     return [("The 38 classes of the package and the house's four, each with its members by record set.",

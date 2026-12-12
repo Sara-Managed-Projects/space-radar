@@ -27,6 +27,11 @@ version: 1
 #   fallback   what a weak device draws: tier 0 (scene/quality.js), or any device after the frame latch
 #   heroes     record id -> the file that overrides the class for it (registry/deepsky-heroes/*.yaml and the like)
 #   issue      where what is missing is tracked
+#   album      the records the category's album on models.spaceradar.ai is photographed from (internal round 3, the
+#              category catalog, 12 Dec 2026): app record ids of the class's own members (`sat-<NORAD>` for a live
+#              satellite), each as {id, select} where the member is not a record the app selects and something else
+#              shows it (`select:` another record id, `stage:<rung>` or `layer:<id>`). tests/probes/look/album.js takes
+#              the pictures on a runner; tests/test_category_album.py holds every id to its class.
 #   note       the source note (the package's SR-PLAN-002 to -076, one per class), written by a person:
 #              source   what the drawing is made from
 #              dates    the dates, the filters or bands, the epoch
@@ -206,6 +211,7 @@ classes:
   # --- the Sun and the planets -------------------------------------------------------------------------
   - id: SUN
     title: The Sun
+    album: [sun]
     renderer: [site/js/scene/sun.js, site/js/scene/sunimage.js]
     honesty: modelled
     fallback: The 2k photosphere map with modelled limb darkening; no granulation grain on tier 0 or after the latch.
@@ -219,6 +225,7 @@ classes:
 
   - id: ROCKY_PLANET
     title: Rocky planets
+    album: [earth, mars, venus]
     renderer: [site/js/scene/worlds.js, site/js/scene/earth.js, site/js/scene/atmosphere.js, site/js/scene/tiles.js]
     honesty: measured
     fallback: The 2k map on a sphere; no relief, no 4k map, no tiles and no shadow march on tier 0 or after the latch.
@@ -234,6 +241,7 @@ classes:
 
   - id: GAS_GIANT
     title: Gas giants
+    album: [jupiter, saturn]
     renderer: [site/js/scene/worlds.js, site/js/scene/weather/worldweather.js, site/js/scene/weather/flow.js]
     honesty: measured
     fallback: The 2k map, its bands carried by the measured winds; no eddies, detail or lightning on tier 0.
@@ -249,6 +257,7 @@ classes:
 
   - id: ICE_GIANT
     title: Uranus and Neptune
+    album: [uranus, neptune]
     renderer: [site/js/scene/worlds.js, site/js/scene/weather/worldweather.js]
     honesty: measured
     fallback: The 2k map at the real tilt; no drift or cirrus detail on tier 0.
@@ -264,6 +273,7 @@ classes:
 
   - id: RINGS
     title: Planetary rings
+    album: [{id: saturn-ring, select: saturn}]
     renderer: [site/js/scene/worlds.js, site/js/scene/ringgrains.js] # 0077 W1-f
     honesty: modelled
     fallback: The ring's alpha map as a lit slab; the fine ringlets, grain and particles only on tier 1 and up, never after the latch. # 0077 W1-f
@@ -278,6 +288,7 @@ classes:
   # --- moons and small worlds --------------------------------------------------------------------------
   - id: VOLCANIC_MOON
     title: Io
+    album: [io]
     renderer: [site/js/scene/worlds.js]
     honesty: measured
     fallback: The 2k map on a sphere.
@@ -292,6 +303,7 @@ classes:
 
   - id: ICY_MOON
     title: Icy moons
+    album: [europa, enceladus]
     renderer: [site/js/scene/worlds.js]
     honesty: measured
     fallback: The 2k (or 1k) map on a sphere, tinted with the world's flat colour.
@@ -307,6 +319,7 @@ classes:
 
   - id: TITAN
     title: Titan
+    album: [titan]
     renderer: [site/js/scene/worlds.js, site/js/scene/atmosphere.js]
     honesty: measured
     fallback: The 938 nm map under its haze shell.
@@ -322,6 +335,7 @@ classes:
 
   - id: AIRLESS_MOON
     title: The Moon, Phobos and Deimos
+    album: [moon, phobos]
     renderer: [site/js/scene/worlds.js, site/js/scene/tiles.js, site/js/scene/moonshape.js]
     honesty: measured
     fallback: The 2k map with earthshine; no LRO tiles, no relief and no earthshine after the latch.
@@ -337,6 +351,7 @@ classes:
 
   - id: DWARF_PLANET
     title: Dwarf planets
+    album: [pluto, dwarf-ceres]
     renderer: [site/js/scene/worlds.js, site/js/scene/glyphs.js, site/js/scene/models.js, site/js/scene/dwarfs.js] # 0077 W1-f
     honesty: measured
     fallback: Pluto and Ceres as mapped spheres; the far dwarfs as glyphs on their orbits, and close up as smooth bodies in their measured colours. # 0077 W1-f
@@ -352,6 +367,7 @@ classes:
 
   - id: ASTEROID
     title: Asteroids
+    album: [asteroid-101955]
     renderer: [site/js/scene/models.js, site/js/scene/realmodels.js, site/js/scene/glyphs.js, site/js/propagate/kepler.js, site/js/scene/moonshape.js] # 0077 W3-d
     honesty: modelled
     fallback: A glyph on its orbit; the seeded rock or the real shape only when selected and near.
@@ -370,6 +386,7 @@ classes:
 
   - id: COMET
     title: Comets
+    album: [comet-67P, comet-1P]
     renderer: [site/js/scene/models.js, site/js/scene/glyphs.js, site/js/propagate/kepler.js]
     honesty: modelled
     fallback: A glyph on its orbit; the seeded nucleus and its tails only when selected.
@@ -388,6 +405,7 @@ classes:
   # --- what people built -------------------------------------------------------------------------------
   - id: ARTIFICIAL_SATELLITE
     title: Satellites, stations and debris
+    album: [sat-25544, sat-20580]
     renderer: [site/js/propagate/sgp4.js, site/js/scene/glyphs.js, site/js/scene/realmodels.js, site/js/scene/models.js]
     honesty: measured
     fallback: One instanced glyph per satellite (one draw a layer); models only for the selected or the near, at the plain look after the latch.
@@ -405,6 +423,7 @@ classes:
 
   - id: LAUNCH_AND_ROCKET
     title: Launches and rockets
+    album: [saturn-v-lc-39a, falcon-9]
     renderer: [site/js/scene/models.js, site/js/propagate/ascent.js, site/js/scene/realmodels.js]
     honesty: illustrative
     fallback: The pad's glyph and the launch card; the ascent arc and the procedural rocket only when selected.
@@ -424,6 +443,7 @@ classes:
 
   - id: SPACE_PROBE
     title: Space probes
+    album: [deep-juno, deep-voyager-1]
     renderer: [site/js/propagate/sampled.js, site/js/scene/realmodels.js, site/js/scene/models.js, site/js/scene/glyphs.js]
     honesty: measured
     fallback: A glyph on its JPL Horizons path; the model only when selected.
@@ -441,6 +461,7 @@ classes:
 
   - id: LANDING_SITE
     title: Landing sites on other worlds
+    album: [apollo-11]
     renderer: [site/js/scene/models.js, site/js/scene/realmodels.js, site/js/scene/shadow.js]
     honesty: measured
     fallback: The site's glyph; the lander, rover or lunar module only when near.
@@ -458,6 +479,7 @@ classes:
   # --- stars and their planets -------------------------------------------------------------------------
   - id: EXOPLANET
     title: Exoplanets and their systems
+    album: [system-trappist-1]
     renderer: [site/js/scene/systems.js, site/js/scene/systemextras.js, site/js/scene/exoface.js, site/js/scene/exostage.js]
     honesty: modelled
     fallback: The planets as plain spheres on their orbits; no faces on tier 0 or after the latch.
@@ -474,6 +496,7 @@ classes:
 
   - id: STAR
     title: Stars
+    album: [exotic-betelgeuse, exotic-eta-carinae]
     renderer: [site/js/scene/stars3d.js, site/js/scene/starfield.js, site/js/scene/stardisc.js]
     honesty: measured
     fallback: Points sized by magnitude; the disc of a near star only past 1.5 px.
@@ -490,6 +513,7 @@ classes:
 
   - id: BINARY_AND_MULTIPLE
     title: Binary and multiple stars
+    album: [system-kepler-16]
     renderer: [site/js/scene/systems.js]
     honesty: modelled
     fallback: The pair as two points.
@@ -504,6 +528,7 @@ classes:
 
   - id: COMPACT_REMNANT
     title: Pulsars, magnetars and white dwarfs
+    album: [exotic-crab-pulsar, exotic-vela-pulsar]
     renderer: [site/js/scene/pulsars.js]
     honesty: illustrative
     fallback: A point at the measured place that blinks at the measured period (still under reduced motion).
@@ -518,6 +543,7 @@ classes:
 
   - id: BLACK_HOLE
     title: Black holes
+    album: [exotic-sgr-a-star, exotic-m87-star]
     renderer: [site/js/scene/portraits.js, site/js/scene/glyphs.js]
     honesty: illustrative
     fallback: A marker at the measured place; the EHT pictures of Sgr A* and M87* on their trip stops.
@@ -533,6 +559,7 @@ classes:
   # --- clusters and nebulae ----------------------------------------------------------------------------
   - id: OPEN_CLUSTER
     title: Open clusters
+    album: [dso-m7, dso-m11]
     renderer: [site/js/scene/clusters.js, site/js/scene/dsoglow.js, site/js/scene/deep/globular.js]
     honesty: illustrative
     fallback: The cluster's glow; M45, the Hyades, M44 and IC 2602 also re-place their HYG members; near, their Gaia members (scene/deep/globular.js, 0076 W3-a).
@@ -548,6 +575,7 @@ classes:
 
   - id: GLOBULAR_CLUSTER
     title: Globular clusters
+    album: [dso-m13, dso-m4]
     renderer: [site/js/scene/dsoglow.js, site/js/scene/deep/globular.js]
     honesty: illustrative
     fallback: The globular glow profile with its holder; near, the real Gaia members of 12 of them (M2, M3, M4, M5, M10, M13, M15, M22, M92, 47 Tucanae, NGC 6397, Omega Centauri; scene/deep/globular.js, internal #417 and #425), the others stars by King's profile from Harris's radii (0076 W3-a).
@@ -562,6 +590,7 @@ classes:
 
   - id: EMISSION_NEBULA
     title: Emission nebulae (H II regions)
+    album: [dso-m42, dso-carina-nebula]
     renderer: [site/js/scene/dsoglow.js, site/js/scene/deep/gasmat.js, site/js/scene/deep/orion.js, site/js/scene/deep/carina.js, site/js/scene/deep/kinematicpn.js, site/js/scene/deep/softpoints.js]  # 0077 W2-e; 0078 r14-neb-b: no photograph layer
     honesty: measured
     fallback: The soft glow of its size where it has no hero (no photograph since 1.4.0); the gas is not marched on tier 0 or after the latch.  # 0078 r14-neb-b
@@ -580,6 +609,7 @@ classes:
 
   - id: PLANETARY_NEBULA
     title: Planetary nebulae
+    album: [dso-m57, dso-m27]
     renderer: [site/js/scene/dsoglow.js, site/js/scene/deep/helix.js, site/js/scene/deep/ring.js, site/js/scene/deep/shellneb.js, site/js/scene/deep/gasmat.js, site/js/scene/deep/catseye.js, site/js/scene/deep/kinematicpn.js, site/js/scene/deep/softpoints.js]  # 0078 r14-neb-b; the Cat's Eye, 2026-11-17
     honesty: measured
     fallback: The glow; the Helix's rings and the Ring's, the Dumbbell's and the Southern Ring's layers unmarched after the latch.  # 0078 r14-neb-b
@@ -597,6 +627,7 @@ classes:
 
   - id: DARK_NEBULA
     title: Dark nebulae
+    album: [dso-horsehead-nebula, dso-coalsack]
     renderer: [site/js/scene/dsoglow.js, site/js/scene/deep/dustsheet.js]  # 0078 r14-neb-b
     honesty: measured
     fallback: A holder with no glow, where the sheet is not drawn (tier 0).  # 0078 r14-neb-b
@@ -614,6 +645,7 @@ classes:
 
   - id: REFLECTION_NEBULA
     title: Reflection nebulae
+    album: [dso-m45, dso-m78]
     renderer: [site/js/scene/dsoglow.js, site/js/scene/deep/dustsheet.js, site/js/scene/deep/reflection.js, site/js/scene/deep/homunculus.js, site/js/scene/deep/v838.js, site/js/scene/deep/softpoints.js]  # 0078 r14-neb-b; the Homunculus, 2026-11-16
     honesty: illustrative
     fallback: The reflection glow.  # 0078 r14-neb-b
@@ -631,6 +663,7 @@ classes:
 
   - id: SUPERNOVA_REMNANT
     title: Supernova remnants
+    album: [dso-m1, dso-cassiopeia-a]
     renderer: [site/js/scene/nebulae.js, site/js/scene/dsoglow.js, site/js/scene/deep/remnant.js, site/js/scene/deep/casa.js, site/js/scene/deep/crab.js, site/js/scene/deep/sn1987a.js, site/js/scene/deep/vela.js, site/js/scene/deep/kinematicpn.js, site/js/scene/deep/softpoints.js]
     honesty: measured
     fallback: The photograph of the Crab or the Veil; the glow elsewhere.
@@ -649,6 +682,7 @@ classes:
   # --- galaxies and beyond -----------------------------------------------------------------------------
   - id: GALAXY_SPIRAL
     title: Spiral galaxies, the Milky Way among them
+    album: [dso-m31, dso-m51]
     renderer: [site/js/scene/galaxy.js, site/js/scene/deep/spiral.js, site/js/scene/deep/photogalaxy.js, site/js/scene/deep/deepvolume.js, site/js/scene/dsoglow.js]  # 0078 r14-neb-b
     honesty: illustrative
     fallback: The glow ellipse with its holder; M31 and M33 as their far copies until near; the Milky Way's points thinned on tier 0.  # 0078 r14-neb-b
@@ -668,6 +702,7 @@ classes:
 
   - id: GALAXY_IRREGULAR
     title: Irregular galaxies
+    album: [dso-lmc, dso-smc]
     renderer: [site/js/scene/deep/lmc.js, site/js/scene/deep/smc.js, site/js/scene/deep/magellanic.js, site/js/scene/dsoglow.js]  # 0077 W2-e; 0078 r14-neb-b
     honesty: illustrative
     fallback: The glow and the holder; the heroes' light is their photographs' (no flat photograph since 1.4.0).  # 0078 r14-neb-b
@@ -685,6 +720,7 @@ classes:
 
   - id: GALAXY_ELLIPTICAL
     title: Elliptical and lenticular galaxies
+    album: [dso-centaurus-a, dso-m87]
     renderer: [site/js/scene/dsoglow.js, site/js/scene/deep/spiral.js]  # 0078 r14-neb-b
     honesty: illustrative
     fallback: The glow ellipse with its holder.
@@ -702,6 +738,7 @@ classes:
 
   - id: GALAXY_INTERACTION
     title: Interacting galaxies
+    album: [dso-antennae-galaxies]
     renderer: [site/js/scene/deep/spiral.js, site/js/scene/dsoglow.js]  # 0077 W3-f
     honesty: illustrative
     fallback: One glow and holder for the pair; the Antennae and M51 with NGC 5195 as models from their own numbers once near (0077 W3-f).
@@ -718,6 +755,7 @@ classes:
 
   - id: AGN_QUASAR
     title: Quasars and active nuclei
+    album: [exotic-3c-273]
     renderer: [site/js/scene/glyphs.js, site/js/scene/stage.js, site/js/scene/deep/galclusters.js]
     honesty: illustrative
     fallback: A marker at its comoving distance, and the bright point of scene/deep/galclusters.js (a few instanced quads; no tier turns it off).
@@ -732,6 +770,7 @@ classes:
 
   - id: GALAXY_GROUP
     title: Galaxy groups and the local volume
+    album: [{id: localvolume, select: "stage:local-group"}]
     renderer: [site/js/scene/deep/localvolume.js]
     honesty: measured
     fallback: The 800 galaxies as one tile of points.
@@ -761,6 +800,7 @@ classes:
 
   - id: LOCAL_DUST
     title: The Sun's neighbourhood in dust (the Local Bubble)
+    album: [dso-radcliffe-wave]
     house: true
     renderer: [site/js/scene/deep/localdust.js, site/js/scene/deep/radcliffe.js]
     heroes: {radcliffe-wave: registry/deepsky-heroes/radcliffe-wave.yaml}
@@ -779,6 +819,7 @@ classes:
 
   - id: COSMIC_WEB
     title: The cosmic web
+    album: [{id: cosmic-web, select: "stage:local-group"}]
     renderer: [site/js/scene/deep/desi.js, site/js/ui/surveyline.js]
     planned: "the simulated cosmic web beside the survey (internal #828, spec 0075 task 24) is not drawn yet; the DESI DR1 survey is (forge internal #21, was internal #826, task 23)"
     honesty: measured
@@ -795,6 +836,7 @@ classes:
 
   - id: CMB_AND_HORIZON
     title: The microwave background and the horizon
+    album: [{id: cmb, select: "stage:local-group"}]
     renderer: [site/js/scene/shells.js, site/js/scene/deep/cmb.js]
     honesty: measured
     fallback: The horizon shell with its words; the CMB map as one textured sphere.
@@ -810,6 +852,7 @@ classes:
   # (registry/ladder.yaml, a place): it had no row here until it had a rung.
   - id: HELIOSPHERE
     title: The heliosphere
+    album: [{id: heliosphere, select: "stage:stellar"}]
     house: true
     renderer: [site/js/scene/heliosphere.js]
     honesty: modelled
@@ -825,6 +868,7 @@ classes:
 
   - id: SPECTRAL_SKY
     title: The sky in other light
+    album: [{id: infrared, select: "stage:stellar"}]
     renderer: [site/js/scene/otherlight.js]
     honesty: measured
     fallback: The baked whole-sky picture; HiPS tiles streamed only on tier 1 and up.
@@ -840,6 +884,7 @@ classes:
   # --- the house's classes -----------------------------------------------------------------------------
   - id: EARTH_LIVE
     title: The Earth's live data
+    album: [{id: aurora, select: "layer:aurora"}]
     house: true
     renderer: [site/js/scene/aurora.js, site/js/scene/weather/lightning.js, site/js/scene/liveclouds.js, site/js/scene/glyphs.js]
     honesty: measured
@@ -855,6 +900,7 @@ classes:
 
   - id: GROUND_SITE
     title: Ground stations on the Earth
+    album: [dss-14]
     house: true
     renderer: [site/js/scene/models.js, site/js/scene/glyphs.js]
     honesty: measured
@@ -870,6 +916,7 @@ classes:
 
   - id: ODDITY
     title: Oddities
+    album: [tesla-roadster]
     house: true
     renderer: [site/js/scene/models.js, site/js/scene/glyphs.js]
     honesty: modelled
@@ -886,6 +933,7 @@ classes:
 
   - id: MIXED_LAYER
     title: Layers that draw several classes
+    album: [{id: launch-sites, select: "layer:launch-sites"}]
     house: true
     renderer: [site/js/data/layers.js, site/js/scene/glyphs.js]
     honesty: measured
