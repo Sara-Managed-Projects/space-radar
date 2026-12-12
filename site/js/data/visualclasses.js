@@ -847,7 +847,17 @@ export const VISUAL_CLASSES = [
 "title": "Landing sites on other worlds",
 "honesty": "measured",
 "album": [
-"apollo-11"
+{
+"id": "apollo-11",
+"view": {
+"stage": "moon",
+"around": "apollo-11",
+"km": 1,
+"sunlit": true,
+"select": true,
+"asFramed": true
+}
+}
 ],
 "members": {
 "sites": [

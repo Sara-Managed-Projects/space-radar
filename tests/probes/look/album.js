@@ -51,8 +51,7 @@ async function stand(id, v) {
   if (v.layer && !sr.isLayerOn(v.layer)) { sr.setLayerOn(v.layer, true); layersOn.add(v.layer); }
   try { if (sr.loadAfterFirstVisit && sr.laterLayersLoaded && !sr.laterLayersLoaded()) await sr.loadAfterFirstVisit(); } catch (e) { look.warns.push('later layers: ' + e); }
   try { if (sr.wantDeep) await sr.wantDeep(); } catch (e) { look.warns.push('wantDeep: ' + e); }
-  sr.setStage(v.stage);
-  await sleep(6000);
+  if (sr.stage.worldId !== v.stage) { sr.setStage(v.stage); await sleep(6000); }
   const km = v.km ? v.km : v.au ? v.au * AU_KM : v.mly ? v.mly * 1e6 * LY_KM : v.gly * 1e9 * LY_KM;
   let target = sr.stage.toScene({ x: 0, y: 0, z: 0 }, 'sun-inertial', sr.stage.tMs);
   const around = String(v.around || 'sun');
@@ -73,6 +72,7 @@ async function stand(id, v) {
       sr.clock.goTo(best.t); await sleep(500);
     }
     if (v.select) { sr.select(r, { fly: true, undo: false }); await sleep(9000); }
+    if (v.asFramed) return { shown: `${around}, as a click frames it${v.sunlit ? ', in daylight' : ''}`, how: 'view' };   // the app's own framing, lit
     target = sceneOf(r);
     if (!target) return null;
     if (v.up) {   // the camera over the site, along the world's up there, leaning by `offset`

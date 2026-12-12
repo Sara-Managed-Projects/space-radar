@@ -466,7 +466,7 @@ classes:
 
   - id: LANDING_SITE
     title: Landing sites on other worlds
-    album: [apollo-11]
+    album: [{id: apollo-11, view: {stage: moon, around: apollo-11, km: 1, sunlit: true, select: true, asFramed: true}}]
     renderer: [site/js/scene/models.js, site/js/scene/realmodels.js, site/js/scene/shadow.js]
     honesty: measured
     fallback: The site's glyph; the lander, rover or lunar module only when near.
