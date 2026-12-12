@@ -1,0 +1,243 @@
+name: wallpaper-render
+
+# Renders wallpaper loops on GitHub runners: the laptop the project is built on cannot spare a headless Chrome.
+#
+# WHERE IT RUNS. The forge (git.sara-agent.org) has no CI, and the internal repo's GitHub mirror, whose reels.yml
+# this follows, is not reachable from the account that renders now. So tools/push-render.sh puts this file, render/,
+# catalogue/loops.json and job.json on the never-merged branch `look/wallpaper-render` of the PUBLIC repo (the same
+# home the map's own `look/*` picture runs use) and the push starts it. Nothing from that branch is ever merged.
+#
+# WHAT LEAVES THE RUNNER. A look (job.json "mode": "look") keeps a few PNG stills per loop as an artifact. A render
+# keeps the loop's files ONLY ENCRYPTED: a random key per job, wrapped with render/keys/render-pub.pem (RSA-OAEP),
+# the files AES-256 under it. An artifact of a public repo can be downloaded by anyone signed in to GitHub, and a
+# paid loop must never be readable there; tools/fetch-render.sh on the publishing machine holds the private key,
+# opens the artifact and uploads to the wallpaper bucket. Nothing is committed and nothing is uploaded from here.
+
+on:
+  push:
+    branches: ['look/wallpaper-render']
+
+permissions:
+  contents: read
+
+# One group per pushed commit: a new job (a re-render of a failed loop) runs beside a long one still going.
+concurrency:
+  group: wallpaper-render-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      mode: ${{ steps.plan.outputs.mode }}
+      map: ${{ steps.pin.outputs.map }}
+      at: ${{ steps.pin.outputs.at }}
+      data: ${{ steps.pin.outputs.data }}
+    steps:
+      - uses: actions/checkout@v4
+      # Every job of a run films the same thing: the map at one commit, its saved data fetched once (the aurora forecast and
+      # the station's orbit change through the day) and one instant. Parts of one 8K file then join without a seam, however
+      # late a part starts; tools/fetch-render.sh refuses to join parts that disagree on any of the three.
+      - name: One map, one copy of its data and one instant for the whole run
+        id: pin
+        run: |
+          set -euo pipefail
+          REF="$(python3 -c 'import json; print(json.load(open("job.json")).get("ref", "main"))')"
+          MAP="$(git ls-remote https://github.com/Sara-Managed-Projects/space-radar.git "refs/heads/$REF" | cut -f1)"
+          [ -n "$MAP" ] || { echo "no branch $REF"; exit 1; }
+          AT="$(python3 -c 'import json, time; print(json.load(open("job.json")).get("at") or time.strftime("%Y-%m-%dT%H:%M:00Z", time.gmtime()))')"
+          mkdir -p map-data && cd map-data
+          curl -sSfO https://www.spaceradar.ai/data/v1/index.json
+          python3 -c "
+          import json, subprocess
+          for k in json.load(open('index.json'))['snapshots']:
+              subprocess.run(['curl', '-sSf', '-O', f'https://www.spaceradar.ai/data/v1/{k}.json'])"
+          DATA="$(cat $(ls | sort) | sha256sum | cut -c1-16)"
+          echo "map=$MAP" >> "$GITHUB_OUTPUT"; echo "at=$AT" >> "$GITHUB_OUTPUT"; echo "data=$DATA" >> "$GITHUB_OUTPUT"
+          echo "filming the map at ${MAP:0:7}, its data $DATA, at $AT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: map-data
+          path: map-data/
+          retention-days: 7
+      - name: One job per loop and master
+        id: plan
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >>"$GITHUB_OUTPUT"
+          import json, math, re, sys
+          job = json.load(open("job.json"))
+          if job["mode"] == "shots":
+              print("matrix=" + json.dumps({"include": [{"loop": "none", "master": "none"}]}))
+              print("mode=shots")
+              sys.exit(0)
+          reg = json.load(open("render/loops.json"))
+          by = {l["id"]: l for l in reg["loops"]}
+          fps, fade = reg["fps"], round(reg["fade_s"] * reg["fps"])
+          if job["mode"] not in ("look", "render"): sys.exit("mode is look or render")
+          if not re.fullmatch(r"[A-Za-z0-9._/-]{1,80}", job.get("ref", "main")): sys.exit("ref")
+          # An 8K loop is cut into parts of at most PART frames, one runner each (a 4K Earth frame is ~7 s in
+          # software and an 8K one ~4 times that: a whole 8K loop is more than a runner's six hours).
+          PART = int(job.get("part_frames", 240))
+          rows = []
+          for want in job["jobs"]:
+              l, m = want["loop"], want["master"]
+              if l not in by: sys.exit(f"{l}: not in render/loops.json")
+              if m not in ("wide", "wide8k", "tall"): sys.exit(f"{m}: not a master")
+              n = round(by[l]["duration_s"] * fps)
+              codecs = want.get("codecs") or ("hevc,av1" if m == "wide8k" else "h264,hevc,av1")
+              parts = 1 if job["mode"] == "look" or m != "wide8k" else math.ceil(n / PART)
+              # Explicit stretches of the loop (a part that would not fit a runner, cut finer): part ids from 10 up, so their
+              # files never collide with the regular parts'; fetch-render joins any mix of stretches that tiles the loop.
+              if want.get("ranges"):
+                  for j, (a, b) in enumerate(want["ranges"]):
+                      rows.append({"loop": l, "master": m, "part": 10 + j, "of": 0, "range": f"{a}:{b}", "seam": "1" if a == 0 else "", "codecs": codecs, "lead": str(want.get("lead", ""))})
+                  continue
+              only = set(want.get("parts") or range(parts))
+              for i in range(parts):
+                  if i not in only: continue
+                  a, b = (i * n) // parts, ((i + 1) * n) // parts
+                  rows.append({"loop": l, "master": m, "part": i if parts > 1 else -1, "of": parts, "range": f"{a}:{b}" if parts > 1 else "", "seam": "1" if (parts > 1 and i == 0) else "", "codecs": codecs, "lead": str(want.get("lead", ""))})
+          print("matrix=" + json.dumps({"include": rows}))
+          print("mode=" + job["mode"])
+          PY
+
+  # Pictures of the live site (render/shots.mjs) at 1440 x 900 and 390 x 844, in the Playwright image.
+  shots:
+    needs: plan
+    if: needs.plan.outputs.mode == 'shots'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the pictures
+        run: |
+          set -euo pipefail
+          docker run --rm --network host -u "$(id -u):$(id -g)" -e HOME=/tmp -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \
+            -v "$PWD:/work" -w /work mcr.microsoft.com/playwright:v1.49.1-jammy \
+            bash -c 'set -euo pipefail; npm install --no-save --no-audit --no-fund playwright@1.49.1 >/dev/null; node render/shots.mjs'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots/
+          retention-days: 7
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.mode != 'shots'
+    runs-on: ubuntu-latest
+    timeout-minutes: 359
+    strategy:
+      fail-fast: false
+      # Never more than 6 at once: the public repo's own CI and merges must not wait behind wallpaper renders.
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ${{ needs.plan.outputs.mode }} ${{ matrix.loop }} (${{ matrix.master }}${{ matrix.part >= 0 && format(' part {0} of {1}', matrix.part, matrix.of) || '' }})
+    env:
+      LOOP: ${{ matrix.loop }}
+      MASTER: ${{ matrix.master }}
+      MODE: ${{ needs.plan.outputs.mode }}
+      PART: ${{ matrix.part }}
+      OF: ${{ matrix.of }}
+      RANGE: ${{ matrix.range }}
+      SEAM: ${{ matrix.seam }}
+      CODECS: ${{ matrix.codecs }}
+      LEAD: ${{ matrix.lead }}
+      MAP_SHA: ${{ needs.plan.outputs.map }}
+      AT: ${{ needs.plan.outputs.at }}
+      DATA_SHA: ${{ needs.plan.outputs.data }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The public map at the run's commit
+        run: |
+          set -euo pipefail
+          git init -q public
+          git -C public fetch -q --depth 1 https://github.com/Sara-Managed-Projects/space-radar.git "$MAP_SHA"
+          git -C public checkout -q FETCH_HEAD
+          git -C public log -1 --format='filming the map at %h (%cs) %s'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ffmpeg, and Chrome allowed its sandbox
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -E 'libx264|libx265|libsvtav1|libaom-av1' || true
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          df -h . | tail -1
+      # The map's saved data (a checkout has none; the station needs its orbit): the run's one copy.
+      - uses: actions/download-artifact@v4
+        with:
+          name: map-data
+          path: public/site/data/v1
+      - name: Look (a few stills)
+        if: env.MODE == 'look'
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          set -euo pipefail
+          node render/render-loop.mjs "$LOOP" --site=public/site --master="$MASTER" --out=out --frames=look --chunk-s=2400 --at="$AT" | tee out-look.json
+      - name: Render the frames
+        if: env.MODE == 'render'
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: |
+          set -euo pipefail
+          node render/render-loop.mjs "$LOOP" --site=public/site --master="$MASTER" --out=out --chunk-s=18000 --watchdog-s=20500 --at="$AT" ${RANGE:+--range=$RANGE} ${SEAM:+--seam} ${LEAD:+--lead=$LEAD} | tee out-render.json
+      - name: Encode the loop (seamless), and the site's previews
+        if: env.MODE == 'render'
+        run: |
+          set -euo pipefail
+          if [ "$PART" -ge 0 ]; then
+            node render/encode.mjs "$LOOP" --master="$MASTER" --out=out --codecs="$CODECS" --range="$RANGE" --part="$PART" --of="$OF" | tee out-encode.json
+            SUFFIX="-p$(printf %02d "$PART")"
+          else
+            node render/encode.mjs "$LOOP" --master="$MASTER" --out=out --codecs="$CODECS" | tee out-encode.json
+            SUFFIX=""
+          fi
+          echo "SUFFIX=$SUFFIX" >> "$GITHUB_ENV"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          import glob
+          m = json.load(open(sorted(glob.glob(f"out/files/{os.environ['LOOP']}/manifest-{os.environ['MASTER']}*.json"))[0]))
+          seam = m['seam']['psnr'] if m.get('seam') else 'in part 0'
+          print(f"### {m['loop']} ({m['master']}{' part ' + str(m['part']) if m.get('part') is not None else ''}): seam PSNR {seam} dB, render {m['render']['renderSeconds']} s on {m['render']['gpu']}\n")
+          print("| file | MB | encode s |\n|---|---|---|")
+          for f in m["files"]:
+              print(f"| {f['name']} | {f['bytes'] / 1e6:.1f} | {f['encodeS']} |")
+          for s in m["skipped"]:
+              print(f"| {s['size']} {s['codec']} | skipped: {s['why']} | |")
+          PY
+          rm -rf "out/.cache/${LOOP}-${MASTER}"/f*.png
+      - name: Sealed for the publishing machine
+        if: env.MODE == 'render'
+        run: |
+          set -euo pipefail
+          mkdir -p sealed
+          B="${LOOP}-${MASTER}${SUFFIX}"
+          tar -C out/files -cf "sealed/${B}.tar" "$LOOP"
+          openssl rand -hex 32 > key.txt
+          openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -md sha256 -salt -pass file:key.txt -in "sealed/${B}.tar" -out "sealed/${B}.tar.enc"
+          openssl pkeyutl -encrypt -pubin -inkey render/keys/render-pub.pem -pkeyopt rsa_padding_mode:oaep -in key.txt -out "sealed/${B}.key.enc"
+          rm -f key.txt "sealed/${B}.tar"
+          ls -l sealed
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'render'
+        with:
+          name: sealed-${{ matrix.loop }}-${{ matrix.master }}${{ env.SUFFIX }}
+          path: sealed/*
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'look' && always()
+        with:
+          name: look-${{ matrix.loop }}-${{ matrix.master }}
+          path: |
+            out/*.look/*.png
+            out/*.look/look.json
+            out-look.json
+          retention-days: 7
+          if-no-files-found: warn

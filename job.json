@@ -1,0 +1,24 @@
+{
+ "mode": "look",
+ "jobs": [
+  {
+   "loop": "milky-way-core",
+   "master": "wide"
+  },
+  {
+   "loop": "orion-nebula",
+   "master": "wide"
+  },
+  {
+   "loop": "pillars-of-creation",
+   "master": "wide"
+  },
+  {
+   "loop": "andromeda-drift",
+   "master": "wide"
+  }
+ ],
+ "ref": "78a1bc27630f2c18199a7229c9b1d9074590f2ef",
+ "part_frames": 200,
+ "asked": "2026-12-12T02:03:07Z"
+}
