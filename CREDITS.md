@@ -5126,18 +5126,18 @@ archive (<https://www.cosmos.esa.int/web/esdc/terms-and-conditions>). A non-comm
 CC BY-SA file, so nothing was downloaded from the archive for this and the 3D map has no Gaia DR3 tier.
 <!-- b200-f10-stars3d: end -->
 
-## 3f. Every orbital launch since 1957 — GCAT, CC BY 4.0 (read 2026-11-24)
+## 3f. Every orbital and deep-space launch since 1957 — GCAT, CC BY 4.0 (read 2026-11-24)
 
 The launch archive (`site/js/ui/launcharchive.js`, `site/data/launches.json`, the saved copy `gcat-launches`, the pages under
-`/launches/`) is GCAT's launch list cut to the orbital launch attempts, and GCAT's site table for where each site is.
+`/launches/`) is GCAT's launch list cut to the orbital (LaunchCode O) and deep-space (D) launch attempts, and GCAT's site table for where each site is.
 
 - **Credit line:** Launches: GCAT (CC BY 4.0), J. McDowell, planet4589.org/space/gcat
 - **Citation, as GCAT asks for it:** McDowell, Jonathan C., 2020. General Catalog of Artificial Space Objects, Release 1.8.9,
   https://planet4589.org/space/gcat
 - **Licence:** "GCAT is released under the Creative Commons CC-BY licence. You are free to use the data in GCAT as long as you
   include a citation to it" (https://planet4589.org/space/gcat/, read 2026-11-24), CC BY 4.0.
-- **Files read:** `tsv/launch/launch.tsv` (the rows whose LaunchCode starts with O) and `tsv/tables/sites.tsv`.
-- **What we changed:** rows that are not orbital attempts are left out; the date is written as ISO to the precision GCAT gives;
+- **Files read:** `tsv/launch/launch.tsv` (the rows whose LaunchCode starts with O or D) and `tsv/tables/sites.tsv`.
+- **What we changed:** rows that are not orbital or deep-space launches (suborbital flights, missile and rocket tests, near-orbital tests, launches from the Moon) are left out; the date is written as ISO to the precision GCAT gives;
   the vehicle and its variant are joined; GCAT's state codes are mapped to ISO 3166 codes for the country's name. Nothing is
   filled or corrected. The arcs the replay draws are ours and illustrative (`site/js/scene/launcharcs.js` says how).
 

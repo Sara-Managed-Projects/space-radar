@@ -128,6 +128,6 @@
   "gcat_launch.txt": {
     "url": "https://planet4589.org/space/gcat/tsv/launch/launch.tsv",
     "captured_on": "2026-11-24",
-    "note": "the header and the 'Updated' line, then 17 of 76 041 rows verbatim: four suborbital rows of 1942, the three orbital attempts of 1957 and three suborbital ones, a partial success, a pad explosion, a pad abort, a partial failure and the three newest orbital launches. GCAT, J. McDowell, CC BY 4.0"
+    "note": "the header and the 'Updated' line, then 17 of 76 041 rows verbatim: four suborbital rows of 1942, the three orbital attempts of 1957 and three suborbital ones, a partial success, a pad explosion, a pad abort, a partial failure and the three newest orbital launches. GCAT, J. McDowell, CC BY 4.0 Three rows added 2026-12-12 and written by hand in GCAT's layout, not captured: Artemis II (DS, deep space, kept), Starship flight 1 (NF, near-orbital, left out) and an Apollo 11 lunar ascent stage (XS, from another world, left out)."
   }
 }

@@ -1,7 +1,7 @@
 // ui/catalogue.js -- the catalogues: a view of the sidebar like Find (research train "catalogues"; forge #551, #553, #560,
 // #564). One catalogue at a time, each its own module, fetched the first time it is opened:
 //
-//   launches     ui/launcharchive.js   every orbital launch since 1957 (GCAT), a table, and the launches replayed on the globe
+//   launches     ui/launcharchive.js   every orbital and deep-space launch since 1957 (GCAT), a table, and the launches replayed on the globe
 //   calendar     ui/skycalendar.js     the sky's dated events by month, and the calendar feeds
 //   eclipse      ui/eclipsecheck.js    2 August 2027: what a place sees, from NASA's Besselian elements
 //   asteroids    ui/neobrowser.js      the near-Earth asteroids, a table, the orbit drawn on a choice
