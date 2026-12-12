@@ -81,6 +81,9 @@ def problems(doc: dict) -> list:
                     out.append(f"{cid}: {aid}'s view needs one distance, km, au, mly or gly")
                 if not (around == "sun" or around in anyref or re.fullmatch(r"radec:-?[\d.]+,-?[\d.]+,[\d.]+", around)):
                     out.append(f"{cid}: {aid}'s view is round {around!r}: sun, a record or radec:<ra>,<dec>,<Gly>")
+                tilt = view.get("tilt")
+                if tilt is not None and not (isinstance(tilt, (int, float)) and 0 <= tilt < 90):
+                    out.append(f"{cid}: {aid}'s view tilt is not 0 to 90 degrees")
                 off = view.get("offset")
                 if off is not None and not (isinstance(off, list) and len(off) == 3 and all(isinstance(x, (int, float)) for x in off) and any(off)):
                     out.append(f"{cid}: {aid}'s view offset is not three numbers")

@@ -34,7 +34,7 @@ version: 1
 #              satellite the registries do not (a `name` is also the album's caption, where the picture needs one to be read right). A member nothing yet shows as itself (the microwave background, the cosmic
 #              web, the heliosphere: each needs its own camera) is listed plainly and the probe reports it missing,
 #              or as {id, view}: a camera the probe stands where the app draws it ({stage, around: sun | a record id |
-#              "radec:<ra>,<dec>,<Gly>", one distance km | au | mly | gly, `sunlit` and `up` for a thing on a ground (the Sun high over it, the camera above it), `select` to select it first, an `offset` [x, y, z] for the side it stands on, and a `layer` to switch on}), as a visitor who flies there
+#              "radec:<ra>,<dec>,<Gly>", one distance km | au | mly | gly, `sunlit` and `up` for a thing on a ground (the Sun high over it, the camera above it, leaning `tilt` degrees from straight down), `select` to select it first, an `offset` [x, y, z] for the side it stands on, and a `layer` to switch on}), as a visitor who flies there
 #              sees it. tests/probes/look/album.js takes
 #              the pictures on a runner; tests/test_category_album.py holds every id to its class.
 #   note       the source note (the package's SR-PLAN-002 to -076, one per class), written by a person:
@@ -428,7 +428,7 @@ classes:
 
   - id: LAUNCH_AND_ROCKET
     title: Launches and rockets
-    album: [{id: saturn-v-lc-39a, view: {stage: earth, around: saturn-v-lc-39a, km: 3, sunlit: true, up: true, select: true, offset: [0.5, 0.3, 0.2]}}, {id: spacex-slc-40, view: {stage: earth, around: spacex-slc-40, km: 3, sunlit: true, up: true, select: true, offset: [0.5, 0.3, 0.2]}}]
+    album: [{id: saturn-v-lc-39a, view: {stage: earth, around: saturn-v-lc-39a, km: 1.5, sunlit: true, up: true, select: true, tilt: 60}}, {id: spacex-slc-40, view: {stage: earth, around: spacex-slc-40, km: 1.5, sunlit: true, up: true, select: true, tilt: 60}}]
     renderer: [site/js/scene/models.js, site/js/propagate/ascent.js, site/js/scene/realmodels.js]
     honesty: illustrative
     fallback: The pad's glyph and the launch card; the ascent arc and the procedural rocket only when selected.
@@ -905,7 +905,7 @@ classes:
 
   - id: GROUND_SITE
     title: Ground stations on the Earth
-    album: [{id: dss-14, view: {stage: earth, around: dss-14, km: 2.5, sunlit: true, up: true, select: true, offset: [0.5, 0.3, 0.2]}}]
+    album: [{id: dss-14, view: {stage: earth, around: dss-14, km: 1.2, sunlit: true, up: true, select: true, tilt: 60}}]
     house: true
     renderer: [site/js/scene/models.js, site/js/scene/glyphs.js]
     honesty: measured

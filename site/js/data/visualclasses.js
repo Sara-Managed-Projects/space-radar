@@ -625,15 +625,11 @@ export const VISUAL_CLASSES = [
 "view": {
 "stage": "earth",
 "around": "saturn-v-lc-39a",
-"km": 3,
+"km": 1.5,
 "sunlit": true,
 "up": true,
 "select": true,
-"offset": [
-0.5,
-0.3,
-0.2
-]
+"tilt": 60
 }
 },
 {
@@ -641,15 +637,11 @@ export const VISUAL_CLASSES = [
 "view": {
 "stage": "earth",
 "around": "spacex-slc-40",
-"km": 3,
+"km": 1.5,
 "sunlit": true,
 "up": true,
 "select": true,
-"offset": [
-0.5,
-0.3,
-0.2
-]
+"tilt": 60
 }
 }
 ],
@@ -1984,15 +1976,11 @@ export const VISUAL_CLASSES = [
 "view": {
 "stage": "earth",
 "around": "dss-14",
-"km": 2.5,
+"km": 1.2,
 "sunlit": true,
 "up": true,
 "select": true,
-"offset": [
-0.5,
-0.3,
-0.2
-]
+"tilt": 60
 }
 }
 ],
