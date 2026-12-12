@@ -2487,7 +2487,10 @@ for (const file of allFiles) {
     const { sampleOddities, sampleDeepSpace, handKeptSites } = await import(join(JS, 'data/sample.js'));
     const { LAYERS, prepareSamples } = await import(join(JS, 'data/layers.js'));
     await prepareSamples(); // the hand-kept layers' rows load with their prepare() (forge internal #737)
-    await import(join(JS, 'data/deepcraft.later.js')); // the deep-space layer's later rows (TGO, MMX, BepiColombo, Hera) load with its prepare(), data/layers.js
+    // The deep-space layer's later rows (TGO, MMX, BepiColombo, Hera: data/deepcraft.later.js) arrive with the layer's own prepare(): the app
+    // runs it in loadLayer (data/layers.js) when main.js loads the layer at boot, and a trip waits for that layer to land (ui/trip.js
+    // resolveTour: `requires` and `needs_layer`). Called here by the same route, so a stop whose record is NOT reachable that way is dropped.
+    await LAYERS.find((l) => l.id === 'deep-space').prepare();
     const { WORLDS } = await import(join(JS, 'scene/worlds.js'));
     const { CAMERA_EASES } = await import(join(JS, 'scene/camera.js'));
 
