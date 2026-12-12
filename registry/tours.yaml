@@ -589,7 +589,7 @@ tours:
         card:
           title: "The Milky Way"
           body: >-
-            Our galaxy, about ninety thousand light-years across, seen from sixty thousand light-years
+            Our galaxy, about a hundred thousand light-years across, seen from sixty thousand light-years
             above its disc, a view nobody has had. The shape is an illustration of what has been
             measured.
 
@@ -5041,14 +5041,15 @@ tours:
         drift_rate_deg_s: 1
         chapter: "Home"
         # read 2026-10-16, https://science.nasa.gov/universe/exoplanets/our-milky-way-galaxy-how-big-is-space/:
-        # "Our galaxy probably contains 100 to 400 billion stars" (the star count). The width is the
-        # card's own stat above these words, data/layers.js dso-milky-way sizeLy 87 400 ("disc size:
-        # Wikipedia, Milky Way"), printed 87 000 ly: the same page's "about 100,000" beside it read
-        # as a second, different figure (review of public #1200, 2026-10-16).
+        # "Our galaxy probably contains 100 to 400 billion stars" (the star count) and, on the same page,
+        # "about 100,000 light-years across" (read again 2026-12-12). The width is the one statement of
+        # the card, the page and the glossary, data/layers.js dso-milky-way sizeLySaid 100 000 (since
+        # 2026-11-16); this stop said 87 000 (the isophotal 87 400 that sizes the drawn haze) and the
+        # "to-the-edge" trip said "about ninety thousand", three figures for one width.
         card:
           title: "We start at home"
           body: >-
-            Our galaxy is about 87 000 light-years across, with between one and four
+            Our galaxy is about 100 000 light-years across, with between one and four
             hundred billion stars. Seen from outside, as here, it is a model: nobody has ever left it to
             look back.
 
