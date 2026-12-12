@@ -82,7 +82,7 @@ check(/sr-find__table/.test(kitText) && /aria-sort/.test(kitText) && /'ui-chip'/
 const CONTRACT_EVENTS = ['page_view', 'search', 'select_object', 'tab_open', 'layer_toggle', 'language_change', 'trip_start', 'trip_complete', 'drift_start', 'drift_stop',
   'ambient_start', 'record_start', 'record_export', 'share', 'time_travel', 'sign_up', 'login', 'logout', 'favourite_add', 'favourite_remove', 'passport_stamp',
   'badge_earned', 'subscribe', 'video_start', 'video_progress', 'video_complete', 'post_read', 'game_start', 'lab_open', 'model_view', 'paywall_view',
-  'begin_checkout', 'purchase', 'wallpaper_download', 'consent_update', 'embed_copy', 'calendar_add'];
+  'begin_checkout', 'purchase', 'wallpaper_download', 'consent_update', 'embed_copy', 'calendar_add', 'first_pass_view', 'first_pass_click'];
 for (const f of ['catalogue', 'launcharchive', 'skycalendar', 'eclipsecheck', 'neobrowser', 'exoexplorer']) {
   const text = readFileSync(join(JS, `ui/${f}.js`), 'utf8');
   for (const m of text.matchAll(/\btrack\('([a-z_]+)'/g)) check(CONTRACT_EVENTS.includes(m[1]), `ui/${f}.js tracks ${m[1]}, which is not an event of the platform contract`);
