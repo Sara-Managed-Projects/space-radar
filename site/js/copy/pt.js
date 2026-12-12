@@ -940,6 +940,8 @@ export const COPY = {
     "hero": {
       "label": "Em três números",
       "missing": "—",
+      "million": "milhões de {u}",
+      "billion": "bilhões de {u}",
       "captions": {
         "altitude": "{u} de altura",
         "away": "{u} de distância",

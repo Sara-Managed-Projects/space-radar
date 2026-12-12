@@ -848,6 +848,8 @@ export const COPY = {
     "hero": {
       "label": "У трьох числах",
       "missing": "—",
+      "million": "млн {u}",
+      "billion": "млрд {u}",
       "captions": {
         "altitude": "{u} над землею",
         "away": "{u} від нас",
