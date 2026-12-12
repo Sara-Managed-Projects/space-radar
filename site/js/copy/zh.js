@@ -1,9 +1,10 @@
 // zh: Chinese (Simplified), the words of site/js/copy/en.js, en.later.js, en.facts.js and the Moments files (release 1.6.3, public translation issues).
 // Fetched by copy/index.js only when the page speaks Chinese (Simplified) (?lang=zh); hidden until a native reader has signed off (docs/TRANSLATING.md).
 //
-// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English and has NOT been read by a native speaker.
-// Until a second native speaker has read it and put their name in `review.by`, copy/lang.js keeps `reviewed: false`, so the page
-// speaks Chinese (Simplified) only to a visitor who asks for it (?lang=zh), and the language picker does not list it.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 //
 // CHOICES, so a reviewer can disagree with them:
 //   * Script and register: Simplified Chinese (zh-Hans), mainland terms, full-width punctuation, plain written style for a 14-year-old; the reader is addressed as 你 (informal), never 您.
@@ -3629,7 +3630,10 @@ export const COPY = {
     "title": "语言",
     "close": "关闭",
     "listLabel": "语言",
-    "note": "页面会用那种语言重新加载，视图不变。除英语外，其他语言都是机器翻译，并对照英语检查过。"
+    "note": "页面会用那种语言重新加载，视图不变。除英语外，其他语言都是机器翻译，并对照英语检查过。",
+    "machineNote": "由机器从英文原文翻译。",
+    "machineEnglish": "英文原文",
+    "machineEnglishTitle": "以英文打开此视图"
   },
   "showMemory": {
     "note": "你在这里的选择会保存在这个浏览器里。",
