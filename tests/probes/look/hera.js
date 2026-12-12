@@ -23,6 +23,7 @@ out.cardText = card ? card.innerText.slice(0, 4000) : null;
 out.cardMentions = card ? { prediction: /prediction/.test(card.innerText), standIn: /stand-in/.test(card.innerText) } : null;
 view('framed');
 // the card may be scrolled: the lines are further down, so a second picture with the card's honesty block in view
+try { const sh = sr.shell && sr.shell.sheet && sr.shell.sheet(); if (sh && sh.set) { sh.set('full'); await sleep(1500); } } catch { /* a desktop has no sheet */ }
 try { const why = [...document.querySelectorAll('.sr-card *')].find((n) => n.children.length === 0 && /stand-in/.test(n.textContent)); if (why) { why.scrollIntoView({ block: 'center' }); await shot('hera-2-card-honesty', 'the lines that say prediction and stand-in', 1500); } } catch (e) { out.problems.push('scroll: ' + e); }
 // 2. The dot as the app frames it, then closer.
 try { rig.flyTo({ distance: rig.state.distance * 0.2, ms: 0 }); } catch (e) { out.problems.push('closer: ' + e); }
