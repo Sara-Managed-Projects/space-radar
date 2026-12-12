@@ -32,7 +32,10 @@ version: 1
 #              satellite), each as {id, select} where the member is not a record the app selects and something else
 #              shows it (`select:` another record id, `stage:<rung>` or `layer:<id>`), or {id, name} to name a live
 #              satellite the registries do not. A member nothing yet shows as itself (the microwave background, the cosmic
-#              web, the heliosphere: each needs its own camera) is listed plainly and the probe reports it missing. tests/probes/look/album.js takes
+#              web, the heliosphere: each needs its own camera) is listed plainly and the probe reports it missing,
+#              or as {id, view}: a camera the probe stands where the app draws it ({stage, around: sun | a record id |
+#              "radec:<ra>,<dec>,<Gly>", one distance au | mly | gly, and a `layer` to switch on}), as a visitor who flies there
+#              sees it. tests/probes/look/album.js takes
 #              the pictures on a runner; tests/test_category_album.py holds every id to its class.
 #   note       the source note (the package's SR-PLAN-002 to -076, one per class), written by a person:
 #              source   what the drawing is made from
@@ -854,7 +857,7 @@ classes:
   # (registry/ladder.yaml, a place): it had no row here until it had a rung.
   - id: HELIOSPHERE
     title: The heliosphere
-    album: [heliosphere]
+    album: [{id: heliosphere, view: {stage: sun, around: sun, au: 400, layer: deep-space}}]
     house: true
     renderer: [site/js/scene/heliosphere.js]
     honesty: modelled

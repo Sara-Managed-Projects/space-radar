@@ -1855,7 +1855,15 @@ export const VISUAL_CLASSES = [
 "honesty": "modelled",
 "house": true,
 "album": [
-"heliosphere"
+{
+"id": "heliosphere",
+"view": {
+"stage": "sun",
+"around": "sun",
+"au": 400,
+"layer": "deep-space"
+}
+}
 ],
 "members": {
 "catalogues": [
