@@ -13,7 +13,7 @@ const frame = () => new Promise((r) => requestAnimationFrame(r));
 const pctl = (xs, q) => { const s = [...xs].sort((a, b) => a - b); return s.length ? Math.round(s[Math.min(s.length - 1, Math.floor(q * s.length))] * 10) / 10 : null; };
 
 // The planner is fetched a few seconds after the layers are ready (main.js FLIGHTPLAN_IMPORT_MS): wait past it.
-await sleep(9000);
+await sleep(16000);
 if (sr.stage.worldId !== 'earth') { sr.setStage('earth'); await sleep(3000); }
 const home = rig.saveState();
 
