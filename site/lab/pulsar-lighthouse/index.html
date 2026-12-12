@@ -56,6 +56,7 @@
 <!-- Sources
 Source: https://en.wikipedia.org/wiki/Crab_Pulsar, read 2026-10-10: "has a rotational period of 33.392 milliseconds, that is, the pulsar "beams" perform 29.946 revolutions per second."
  -> PERIOD 33.392 ms, FREQ 29.946 turns/s (1000/33.392 = 29.95, consistent). Re-read 2026-12-11: the same page says the period lengthens by about 38 ns per day, and Lyne et al. (https://arxiv.org/abs/1410.0886) report the rotation rate down by about 0.5 Hz since 1968, so 33.392 ms is a 1991 value (Lyne ephemeris epoch, from the review, not re-read) and the period now is about 33.9 ms (35 years x 365 x 38 ns = 0.49 ms). The animation still runs at 29.946 turns/s. Distance on the same page: "approx. 6,200 ly" (not drawn to scale).
+ Re-read 2026-12-12: Wikipedia, "Crab Pulsar" (https://en.wikipedia.org/wiki/Crab_Pulsar) says 38 ns per day and, on the same page, a spin-down of 3.7e-10 Hz/s at 29.946 Hz. Those two disagree: dP/dt = (dnu/dt) / nu^2 = 3.7e-10 / 29.946^2 = 4.13e-13 s/s = 35.7 ns per day (the 4.2e-13 s/s of the ATNF catalogue gives 36.3). The page says about 36; 35 years x 365.25 x 36 ns = 0.46 ms, so "roughly 33.9 now" (33.85) stands.
 The film shows the spin slowed by a labelled factor (SLOWED = 29.946 / visible turns per second); a real 30 Hz spin would alias on video. After the reveal a blur of 40 beams stands for the real spin.
 -->
 <script>
@@ -72,7 +73,7 @@ const beam=(c,a,w,al)=>{const g=c.createLinearGradient(SX,SY,SX+L*Math.cos(a),SY
  c.fillStyle=g;c.beginPath();c.moveTo(SX,SY);c.lineTo(SX+L*Math.cos(a-w),SY+L*Math.sin(a-w));c.lineTo(SX+L*Math.cos(a+w),SY+L*Math.sin(a+w));c.fill()};
 const SIM={dur:11.6,reveal:RV,hook:'A LIGHTHOUSE THAT|SPINS 30 TIMES A SECOND',
  honest:'Slowed on screen (label shows how much). Beam width and sizes not to scale; the Crab is about 6,200 ly away.',
- line(){return`The Crab pulsar turns about 30 times per second: once every ${PERIOD} milliseconds in a 1991 ephemeris, slowing by about 38 nanoseconds a day, so roughly 33.9 now. Each time its beam sweeps across Earth, we see a pulse (the Crab also shows a fainter second one, the interpulse).`},
+ line(){return`The Crab pulsar turns about 30 times per second: once every ${PERIOD} milliseconds in a 1991 ephemeris, slowing by about 36 nanoseconds a day, so roughly 33.9 now. Each time its beam sweeps across Earth, we see a pulse (the Crab also shows a fainter second one, the interpulse).`},
  draw(c,t){
   const r=rev(t),al=2*Math.PI*turns(t)+A0,d=Math.atan2(Math.sin(al),Math.cos(al)),hit=Math.max(0,1-Math.abs(d)/.22),n=Math.max(0,Math.floor(al/(2*Math.PI))+1);
   stars(c,100);c.strokeStyle='rgba(255,255,255,.1)';c.lineWidth=2;c.setLineDash([10,14]);c.beginPath();c.moveTo(SX,SY);c.lineTo(EX,SY);c.stroke();c.setLineDash([]);

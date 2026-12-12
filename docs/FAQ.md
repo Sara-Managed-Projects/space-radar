@@ -27,7 +27,7 @@ revolutions a day, which is 93 minutes a lap. Asked for 05:49 UTC, the calculati
 7 hours 48 minutes old: input time 22:01, computed time 05:49, five laps between them. The
 position is worked out forward from that starting point, and a small error in the orbit grows
 with the time since. That growth is why the age is shown, and why a week-old set can leave a low
-satellite minutes of travel from where the map draws it.
+satellite some tens of kilometres, a few seconds of travel, from where the map draws it.
 
 ## I am in a trip and cannot find the way out
 

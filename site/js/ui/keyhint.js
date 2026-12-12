@@ -376,7 +376,11 @@ export function createKeyHint(ctx, opts = {}) {
     root.style.removeProperty('bottom');
     putBack();
     let a = root.getBoundingClientRect();
-    for (const sel of ['.sr-time', '.sr-toast', '.sr-helio-chip']) {
+    // On a phone the pill and a toast are the CSS's (keyhint.css): the card stands above the pill by the toast's own sum and
+    // moves with the sheet, and steps aside while a toast is up. A lift measured here went stale the moment the pill grew a
+    // row or slid with the sheet (UI gate, 12 Dec 2026), so here a phone only steps the Heliosphere chip aside.
+    const phone = document.documentElement.classList.contains('sr-phone');
+    for (const sel of phone ? ['.sr-helio-chip'] : ['.sr-time', '.sr-toast', '.sr-helio-chip']) {
       const node = document.querySelector(sel);
       if (!node || node.hidden) continue;
       const b = node.getBoundingClientRect();

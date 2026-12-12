@@ -66,7 +66,7 @@
 // measured. The note says so to the visitor.
 
 import * as THREE from '../../vendor/three.module.min.js';
-import { COPY, t } from '../copy/en.js';
+import { COPY, t, fmt } from '../copy/en.js';
 import '../copy/en.xr.js';
 import { loadCss } from './latercss.js';
 import { toast } from './share.js';
@@ -491,7 +491,7 @@ export function createHeadset(ctx, env = {}) {
   function frameTime(time) {
     if (lastT) {
       gov = frameGovernor(gov, time - lastT);
-      if (panel && gov.ema > 0) panel.frameTime(t(C.frame, { ms: gov.ema.toFixed(1), fps: Math.round(1000 / gov.ema) }), time);
+      if (panel && gov.ema > 0) panel.frameTime(t(C.frame, { ms: fmt.num(gov.ema, 1), fps: Math.round(1000 / gov.ema) }), time);
       if (gov.fire) {
         if (gov.step === 1 && typeof renderer.xr.setFoveation === 'function') renderer.xr.setFoveation(1);
         if (gov.step === 2 && ctx.latch && typeof ctx.latch.force === 'function') ctx.latch.force();

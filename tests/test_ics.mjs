@@ -16,7 +16,7 @@ const unfold = (s) => s.replace(/\r\n /g, '');
 const prop = (ics, name) => { const m = unfold(ics).split('\r\n').find((l) => l.startsWith(`${name}:`) || l.startsWith(`${name};`)); return m || null; };
 
 // The four rules.
-check(escapeText('a, b; c\\d\ne\r\nf') === 'a\\, b\; c\\\\d\\ne\\nf', `commas, semicolons, backslashes and newlines are escaped (${escapeText('a, b; c\\d\ne\r\nf')})`);
+check(escapeText('a, b; c\\d\ne\r\nf') === 'a\\, b\\; c\\\\d\\ne\\nf', `commas, semicolons, backslashes and newlines are escaped (${escapeText('a, b; c\\d\ne\r\nf')})`);
 check(utcStamp(T) === '20261009T140500Z' && dateStamp(T) === '20261009', 'a moment is UTC with a Z; a day is eight digits');
 {
   const long = `DESCRIPTION:${'Falcon 9 · Starlink — é'.repeat(12)}`;
@@ -39,7 +39,7 @@ const launch = { kind: 'launch', tMs: T, precision: 'Minute', record: { id: 'lau
   check((ics.match(/BEGIN:VEVENT/g) || []).length === 1 && (ics.match(/BEGIN:VALARM/g) || []).length === 1, 'one event, one alarm');
   check(prop(ics, 'DTSTART') === 'DTSTART:20261009T140500Z' && prop(ics, 'DTEND') === 'DTEND:20261009T180500Z', `UTC start, and the end of the launch window (${prop(ics, 'DTEND')})`);
   check(prop(ics, 'DTSTAMP') === 'DTSTAMP:20261007T080000Z', 'stamped when it was made');
-  check(prop(ics, 'SUMMARY') === 'SUMMARY:Falcon 9 | Starlink\\, Group 10\; 4', `the title escaped (${prop(ics, 'SUMMARY')})`);
+  check(prop(ics, 'SUMMARY') === 'SUMMARY:Falcon 9 | Starlink\\, Group 10\\; 4', `the title escaped (${prop(ics, 'SUMMARY')})`);
   check(prop(ics, 'DESCRIPTION') === 'DESCRIPTION:Planned for tomorrow 14:05\\, and a launch can slip.\\nhttps://www.spaceradar.ai/#at=launch-abc', `the row's sentence, then the link back (${prop(ics, 'DESCRIPTION')})`);
   check(prop(ics, 'URL') === 'URL:https://www.spaceradar.ai/#at=launch-abc', 'and the link as a URL');
   check(/TRIGGER:-P1D\r\n/.test(ics) && /ACTION:DISPLAY\r\n/.test(ics), 'a launch reminds a day before');

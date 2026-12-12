@@ -17,3 +17,6 @@
 2026-260 	2461365.00 	2026 Nov 20 1159	Chang Zheng 8A	-	-	Y13	WHDW 30	WHDW 30	-	-	HCSLS	LC1	-	-	    150	   1108	 	 50.0 	   -	    -	 	-	   0.000 	   6.000 	ZHSH/CALT	OS  	-	G M	Sat LEO O	nasaspaceflight.com	-	-
 2026-261 	2461365.68 	2026 Nov 21 0420:35	Falcon 9	FT5	-	xxx/B1100.11 F704	USSF-317	SBST R-6	-	-	VSFBS	SLC4E	-	-	    300	    300	?	 70.0 	   -	    -	 	-	   0.000 	  16.000 	SPX	OS  	-	CX/G	Sat LEO D	nasaspaceflight.com	-	-
 2026-262 	2461367.02 	2026 Nov 22 1223:56	Falcon 9	FT5	-	xxx/B1097.14 F705	NROL-136	NRO Starshield A10?	NRO PA15	-	VSFBS	SLC4E	-	-	      -	      -	 	-	   -	    -	 	-	   0.000 	  16.000 	SPX	OS  	-	CX/G m	Sat LEO D	nasaspaceflight.com	-	-
+2026-069 	2461132.44 	2026 Apr  1 2235:12	SLS Block 1	-	-	2	Artemis II	Integrity	-	-	KSC	LC39B	-	-	    185	  70000	 	28.5	-	-	 	-	   0.000 	  26.500 	NASA	DS  	-	G	Sat DSO E	nasaspaceflight.com	-	Crewed lunar flyby
+2023-F05  	2460055.25 	2023 Apr 20 1333:09	Starship V1.0	-	-	B7/S24	Ship 24	Starship Flight 1	-	-	STB	OLP1	-	-	  -50	  150	 	-	-	-	 	-	   0.000 	   0.000 	SPX	NF  	F	G	Sat LEO S	nasaspaceflight.com	-	Near-orbital test
+1969-U01  	2440423.23 	1969 Jul 21 1754:01	LM AS	-	-	LM 5	LM 5 Ascent Stage	-	-	-	TRAN	-	-	-	  -	  -	 	-	-	-	 	-	   0.000 	   0.000 	NASA	XS  	-	G	Sat XO	SP-4029	-	Launch from the Moon

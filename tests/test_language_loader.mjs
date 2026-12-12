@@ -1,7 +1,7 @@
 // tests/test_language_loader.mjs -- the page can speak a language file, and English costs nothing (public #524, spec 0077 W1-e).
 //
 // What is held, and why:
-//   1. WHICH language: ?lang= first, then the browser's own list but only for a language marked `reviewed` (the review rule in
+//   1. WHICH language: ?lang= first, then the browser's own list but only for a language marked `offered` (the review rule in
 //      docs/TRANSLATING.md), else English; an unknown code is English. `pickLanguage` is pure, so each rule is broken on purpose here.
 //   2. THE WORDS GO IN PLACE: index.html's module prepares the language, then with ?lang=es the objects every module holds (COPY, GLOSSARY) carry Spanish, including the sections
 //      copy/en.later.js and en.facts.js add when they load, and the formatting helpers (comparisons, compass, time words, the "un/una"
@@ -25,27 +25,27 @@ const { pickLanguage, LANGUAGES } = await import(href('copy/lang.js'));
 const { overlay } = await import(href('copy/index.js'));
 
 // --- 1. which language ----------------------------------------------------------------------------------
-const table = { en: { reviewed: true }, es: { reviewed: false }, fr: { reviewed: true }, 'pt-BR': { reviewed: true } };
+const table = { en: { offered: true }, es: { offered: false }, fr: { offered: true }, 'pt-BR': { offered: true } };
 assert.equal(pickLanguage('', [], table), 'en', 'nothing asked, nothing offered: English');
-assert.equal(pickLanguage('?lang=es', [], table), 'es', '?lang= picks a language, reviewed or not');
+assert.equal(pickLanguage('?lang=es', [], table), 'es', '?lang= picks a language, offered or not');
 assert.equal(pickLanguage('?sw=0&lang=es&x=1', [], table), 'es', 'among other keys');
 assert.equal(pickLanguage('?lang=es-MX', [], table), 'es', 'a regional form is read by its first part');
 assert.equal(pickLanguage('?lang=ES', [], table), 'es', 'in any case');
 assert.equal(pickLanguage('?lang=en', ['fr'], table), 'en', '?lang=en forces English over the browser');
 assert.equal(pickLanguage('?lang=xx', ['fr'], table), 'en', 'a code nobody has written is English, and the browser is not asked');
 assert.equal(pickLanguage('?lang=constructor', [], table), 'en', 'a code that is a property of Object is not a language');
-assert.equal(pickLanguage('', ['fr-CA', 'en'], table), 'fr', 'the browser: the first language that is written and reviewed');
+assert.equal(pickLanguage('', ['fr-CA', 'en'], table), 'fr', 'the browser: the first language that is written and offered');
 // The app shell under /<code>/ (scripts/seo_i18n.py): the address says the language, before the browser does; ?lang= still wins.
 const { pathLanguage } = await import(href('copy/lang.js'));
-assert.equal(pickLanguage('', ['fr-CA'], table, '/es/'), 'es', '/es/ speaks Spanish, reviewed or not, whatever the browser prefers');
+assert.equal(pickLanguage('', ['fr-CA'], table, '/es/'), 'es', '/es/ speaks Spanish, offered or not, whatever the browser prefers');
 assert.equal(pickLanguage('', [], table, '/site/es/index.html'), 'es', 'under a prefix too, and as index.html');
 assert.equal(pickLanguage('?lang=fr', [], table, '/es/'), 'fr', '?lang= is asked first');
 assert.equal(pickLanguage('?lang=en', [], table, '/es/'), 'en', 'and ?lang=en forces English there');
 assert.equal(pickLanguage('', [], table, '/xx/'), 'en', 'a folder that is no language is not one');
 assert.equal(pathLanguage('/es/o/jupiter.html', table), '', 'a page inside the folder is not the app shell');
 assert.equal(pathLanguage('/en/', table), '', 'English is the root, never /en/');
-assert.equal(pickLanguage('', ['es-ES', 'fr'], table), 'fr', 'the browser skips a language that has not been reviewed');
-assert.equal(pickLanguage('', ['es'], table), 'en', 'and a browser that only offers an unreviewed language gets English');
+assert.equal(pickLanguage('', ['es-ES', 'fr'], table), 'fr', 'the browser skips a language that is not offered');
+assert.equal(pickLanguage('', ['es'], table), 'en', 'and a browser that only offers a language that is not offered gets English');
 assert.equal(pickLanguage('?lang=%E0%A4%A', [], table), 'en', 'garbage in the query does not throw');
 assert.equal(pickLanguage('?lang=', ['fr'], table), 'en', 'an empty ?lang= is an unknown code, not "no choice"');
 
@@ -162,8 +162,8 @@ const { out } = await check(join(JS, 'copy/es.js'));
 assert.deepEqual([out.missing, out.placeholder, out.kind, out.extra], [[], [], [], []], `copy/es.js loses or invents a {slot}, or has the wrong kind of value:\n${JSON.stringify(out, null, 1).slice(0, 600)}`);
 const es_ = await import(href('copy/es.js'));
 assert.equal(es_.META.review.status, 'agent-reviewed', 'the Spanish says what it is: machine-translated, read against the English by an agent, not by a native speaker');
-assert.equal(LANGUAGES.es.reviewed, true, 'and so the browser\'s language brings it in');
-for (const code of ['fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar']) { assert.equal(LANGUAGES[code].reviewed, true, `${code} is agent-reviewed, so the browser's language brings it in`); assert.equal((await import(href(`copy/${code}.js`))).META.review.status, 'agent-reviewed', `${code} says what it is`); assert.match((await import(href(`copy/${code}.js`))).META.review.note, /achine-translated.*agent-reviewed.*not native-reviewed/i, `${code}: the note is honest`); }
+assert.equal(LANGUAGES.es.offered, true, 'and so the browser\'s language brings it in'); assert.equal(LANGUAGES.es.review, 'machine', 'and the page says it is machine-translated (12 Dec 2026: offered and review apart)');
+for (const code of ['fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar']) { assert.equal(LANGUAGES[code].offered, true, `${code} is agent-reviewed, so the browser's language brings it in`); assert.equal(LANGUAGES[code].review, 'machine', `${code}: and its page says it is machine-translated`); assert.equal((await import(href(`copy/${code}.js`))).META.review.status, 'agent-reviewed', `${code} says what it is`); assert.match((await import(href(`copy/${code}.js`))).META.review.note, /achine-translated.*agent-reviewed.*not native-reviewed/i, `${code}: the note is honest`); }
 assert.ok(LANGUAGES.es.locale === 'es-ES', 'its dates are written in Spanish');
 const st = await status();
 assert.deepEqual(st.problems, [], `the translation table has problems:\n${st.problems.join('\n')}`);
@@ -205,7 +205,7 @@ for (const [code, want] of Object.entries(WANT)) {
   assert.deepEqual(got.article.map((a) => typeof a), ['string', 'string'], `${code}: RULES.article answers`);
   const mod = await import(href(`copy/${code}.js`));
   assert.equal(mod.META.review.status, 'agent-reviewed', `${code}: it says what it is until native speakers have read it`);
-  assert.equal(LANGUAGES[code].reviewed, true, `${code}: agent-reviewed, so the browser's language brings it in`);
+  assert.equal(LANGUAGES[code].offered, true, `${code}: agent-reviewed, so the browser's language brings it in`); assert.equal(LANGUAGES[code].review, 'machine', `${code}: and its page says it is machine-translated`);
   const { out: o2 } = await check(join(JS, `copy/${code}.js`));
   // 1.6.3 (internal #995): the allowed-gaps lists are empty. Every key English has, the four drafted languages have too.
   assert.deepEqual([o2.missing, o2.placeholder, o2.kind, o2.extra], [[], [], [], []], `copy/${code}.js lacks a key, loses or invents a {slot}, or has a key English does not:\n${JSON.stringify(o2, null, 1).slice(0, 600)}`);
@@ -236,7 +236,7 @@ for (const [code, want] of Object.entries(NEW)) {
   const mod = await import(href(`copy/${code}.js`));
   assert.equal(mod.META.review.status, 'agent-reviewed', `${code}: it says what it is until a native reader has read it`);
   assert.equal(mod.META.name, want.name, `${code}: the language's own name`);
-  assert.equal(LANGUAGES[code].reviewed, true, `${code}: agent-reviewed: the browser's language brings it in`);
+  assert.equal(LANGUAGES[code].offered, true, `${code}: agent-reviewed: the browser's language brings it in`); assert.equal(LANGUAGES[code].review, 'machine', `${code}: and its page says it is machine-translated`);
   assert.equal(LANGUAGES[code].locale, want.locale, `${code}: dates are written in its locale`);
   assert.equal(pickLanguage('', [code, `${code}-XX`], LANGUAGES), code, `${code}: a browser that asks for it gets it`);
   assert.equal(pickLanguage(`?lang=${code}`, [], LANGUAGES), code, `${code}: ?lang= reaches it`);

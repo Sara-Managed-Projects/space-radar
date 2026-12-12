@@ -54,6 +54,16 @@ def read_tab(path: Path) -> dict[str, list]:
     return zones
 
 
+# Old names whose file is shared by several zone.tab zones (so the byte match above cannot choose one), set by hand to the
+# zone the name stood for. Each has the same UTC offset as its target in winter and summer (checked against Intl).
+CHOSEN_ALIASES = {
+    "Asia/Rangoon": "Asia/Yangon",
+    "Europe/Belfast": "Europe/London",
+    "Pacific/Samoa": "Pacific/Pago_Pago",
+    "Pacific/Truk": "Pacific/Chuuk",
+}
+
+
 def aliases_of(zoneinfo: Path, zones: dict[str, list]) -> dict[str, str]:
     by_hash: dict[str, list[str]] = {}
     for name in zones:
@@ -74,6 +84,9 @@ def aliases_of(zoneinfo: Path, zones: dict[str, list]) -> dict[str, str]:
         same = by_hash.get(hashlib.sha256(data).hexdigest(), [])
         if len(same) == 1:
             out[name] = same[0]
+    for old, new in CHOSEN_ALIASES.items():
+        if new in zones and old not in zones and (zoneinfo / old).is_file():
+            out.setdefault(old, new)
     return out
 
 

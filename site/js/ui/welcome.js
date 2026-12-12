@@ -166,6 +166,14 @@ export function createWelcome(ctx, opts = {}) {
     });
     look.addEventListener('click', () => hide('look'));
     // 0077 W3-e: end
+    // H3 (revenue sprint, 12 Dec 2026): the next ISS pass the visitor can see, with Remind me (ui/firstpass.js). Fetched with
+    // the welcome, never at boot. When it shows, Remind me is the view's one ember and Guided trip becomes a plain tile.
+    if (!opts.noPass) {
+      import('./firstpass.js')
+        .then((m) => m.mountFirstPass(root, ctx, { doc, onShow: () => { hide('tonight'); if (ctx.explore && typeof ctx.explore.setTab === 'function') ctx.explore.setTab('tonight'); } }))
+        .then((r) => { if (r && r.shown && r.remind) go.className = go.className.replace(/\bui-btn--\w+mary\b/, 'ui-btn--tile'); })
+        .catch((e) => console.warn('the first pass did not load', e));
+    }
   }
 
   // A press on the map is "Look around"; a trip that starts, or a thing chosen, ends it too.

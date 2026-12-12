@@ -22,44 +22,38 @@
 // DARKNESS is Astronomy Engine's, computed, never fetched: the end of civil twilight (Sun at -6
 // degrees, the rule predictPasses uses for "dark enough"), the Moon's lit fraction and its rise.
 
+import { offerable } from './passpick.js';
 import * as Astronomy from '../../vendor/astronomy.js';
 import { COPY, t, fmt, timeText, compassWords, fistsWords } from '../copy/en.js';
 import '../copy/en.later.js';
 import { labelName } from '../ui/labels.js';
 import { whatIs, launchYear, isFamiliar } from './gloss.js';
 
-export const GUESS_MIN_PEAK_DEG = 40;
-export const SET_MIN_PEAK_DEG = 10;
+export { GUESS_MIN_PEAK_DEG, SET_MIN_PEAK_DEG } from './passpick.js';
 /** How far "nothing tonight" looks for the next one. */
 export const SEARCH_HOURS = 24;
 export const LONG_SEARCH_HOURS = 72;
 const DEG = 180 / Math.PI;
 
 /** The lowest peak offered as "the next one" for this observer. */
-export function minPeakDeg(observer) {
-  return observer && observer.source === 'guess' ? GUESS_MIN_PEAK_DEG : SET_MIN_PEAK_DEG;
-}
+export { minPeakDeg } from './passpick.js';
 
-/** The passes that may be offered: visible, high enough for how sure we are of the place. */
+/** The passes that may be offered (sky/passpick.js offerable). */
 export function guessFilter(passes, observer) {
-  const min = minPeakDeg(observer);
-  return (Array.isArray(passes) ? passes : []).filter((p) => p && p.visible === true && Number.isFinite(p.peakEl) && p.peakEl * DEG >= min);
+  return offerable(passes, observer);
 }
 
-/**
- * How long a crewed station may be later than the earliest pass and still be the one offered.
- * MEASURED 2026-10-01 on the live site: "the next pass" from San Juan was an SL-16 rocket body.
- * Correct, and not what anyone came for; a station a couple of hours later is worth the wait.
- */
-export const CREWED_WAIT_MS = 3 * 3600e3;
+import { CREWED_WAIT_MS } from './passpick.js';
+export { CREWED_WAIT_MS };
+
 /** Classes offered only when nothing else is up (data/parsers.js classify: station, satellite, rocket, debris). */
 const LAST_RESORT = new Set(['rocket', 'debris']);
 const klassOf = (p) => (p && p.record && p.record.klass) || 'satellite';
 
 /**
- * The next pass worth looking up for: still to end and visible; rocket bodies and debris only when
- * nothing else is; otherwise the earliest, unless a crewed station starts within CREWED_WAIT_MS of
- * it, which wins. Null when there is none.
+ * The next pass worth looking up for: still to end and visible, high enough for the place (sky/passpick.js offerable,
+ * the threshold the home's line and the first-visit card share); rocket bodies and debris only when nothing else is;
+ * otherwise the earliest, unless a crewed station starts within CREWED_WAIT_MS of it, which wins. Null when there is none.
  */
 export function nextVisible(passes, observer, nowMs) {
   const open = guessFilter(passes, observer)

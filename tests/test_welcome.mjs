@@ -66,6 +66,8 @@ check(w.firstTrip([{ id: 'a', off: true }, { id: 'b', off: false }, { id: 'c' }]
 check(w.firstTrip([{ id: 'a', off: true }]) === null && w.firstTrip(null) === null, 'none can run: none is started');
 
 const src = read('site/js/ui/welcome.js');
+// H3: while the first pass shows, its Remind me is the ember and Guided trip turns into a plain tile (one ember a view).
+check(/import\('\.\/firstpass\.js'\)/.test(src) && /go\.className = go\.className\.replace\(/.test(src) && /'ui-btn--tile'\)/.test(src), 'the first pass is fetched with the welcome, and Guided trip steps down while it shows');
 // The control set since 2026-11-11 (css/controls.css): the tiles are .ui-btn--tile, and Guided trip is the one .ui-btn--primary.
 check((src.match(/ui-btn--primary/g) || []).length === 1 && (src.match(/entrance\('', '(tonight|explore)'/g) || []).length === 2 && /entrance\('ui-btn--primary', 'trip'/.test(src) && /ui-btn ui-btn--tile/.test(src), 'three tiles from one builder: Tonight and Explore the plain one, Guided trip the ember, once');
 check(/setTab\('tonight'\)/.test(src) && /ctx\.explore\.setTab/.test(src), 'Tonight opens the Tonight tab through the explorer\'s own setTab');

@@ -35,11 +35,11 @@ const HOUR = 3600e3;
 const DAY = 86400e3;
 const ROUGH = /^(month|quarter|year|tbd|tba)/i;
 
-/** RFC 5545 section 3.3.11: backslash, semicolon and comma escaped, a newline as the two characters \n. */
+/** RFC 5545 section 3.3.11: backslash, semicolon and comma each escaped with a backslash (the semicolon was left bare until 2026-12-12: '\;' in a JS string is just ';'), a newline as the two characters \n. */
 export function escapeText(value) {
   return String(value == null ? '' : value)
     .replace(/\\/g, '\\\\')
-    .replace(/;/g, '\;')
+    .replace(/;/g, '\\;')
     .replace(/,/g, '\\,')
     .replace(/\r\n|\r|\n/g, '\\n');
 }
