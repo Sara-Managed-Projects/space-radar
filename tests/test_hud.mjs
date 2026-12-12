@@ -77,9 +77,15 @@ check(hud.openArea([{ left: 0, top: 0, right: 300, bottom: 844 }], 390, 844).rig
 {
   const u7 = hud.openArea([{ left: 16, top: 8, right: 374, bottom: 90 }, { left: 234, top: 8, right: 374, bottom: 56 }, { left: 0, top: 439, right: 390, bottom: 1223 },
     { left: 0, top: 488, right: 390, bottom: 1573 }, { left: 16, top: 325, right: 374, bottom: 427 }, { left: 16, top: 116, right: 108, bottom: 162 }], 390, 844);
-  check(u7.left === 0 && u7.right === 390 && u7.top === 90 && u7.bottom === 439, `rails too close for a frame give back the width only; the top bar and the sheet stay (${JSON.stringify(u7)})`);
-  const placed = hud.tagPlacement({ x: 195, y: 200 }, 60, { w: 354, h: 67 }, 390, 844, undefined, undefined, u7);
-  check(placed.y >= 90, `and the wide tag stands under the top bar (top ${placed.y})`);
+  check(u7.left === 108 && u7.right === 390 && u7.top === 90 && u7.bottom === 439, `the tool buttons in the top bar's band are not a rail; the scale rail is, and the top bar and the sheet stay (${JSON.stringify(u7)})`);
+  // The tags as drawn: German 354 px, English 298 px, both wider than the 266 px beside the scale rail. Each goes the whole width,
+  // under the Back button, on screen (before: German under Back at x 18, English to x 401 on a 390 px view).
+  for (const w of [354, 298]) {
+    const placed = hud.tagPlacement({ x: 195, y: 260 }, 260, { w, h: 67 }, 390, 844, undefined, undefined, u7);
+    check(placed.y >= 162 + 8 && placed.x >= 8 && placed.x + w <= 390 - 8 && placed.y + 67 <= 439 - 8, `a ${w} px tag stands under the Back button and on screen (${placed.x}, ${placed.y})`);
+  }
+  const narrow = hud.tagPlacement({ x: 300, y: 300 }, 28, { w: 150, h: 40 }, 390, 844, undefined, undefined, u7);
+  check(narrow.x >= 116, `a tag that fits beside the scale rail still keeps out from under it (${narrow.x})`);
 }
 const rightOfRails = chevronAt({ x: 4, y: 0, z: 0.5 }, 1440, 900, 16, false, rails);
 check(rightOfRails.edge === 'right' && near(rightOfRails.x, 1012 - 16), `the chevron sits 16 px inside the card's rail, not under it (${rightOfRails.x})`);
