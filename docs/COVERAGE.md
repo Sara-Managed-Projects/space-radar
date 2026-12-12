@@ -24,7 +24,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | catalogues | 6 | 110 193 |
 | other_light | 4 | 4 |
 | sites | 63 | 63 |
-| real_models | 356 | 356 |
+| real_models | 357 | 357 |
 | model_kinds | 52 | 52 |
 | small_bodies | 22 | 22 |
 | probes | 50 | 50 |
@@ -33,7 +33,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | oddities | 8 | 8 |
 | weather | 23 | 23 |
 | layers | 40 | 40 |
-| **all** | **1295** | **111 482** |
+| **all** | **1296** | **111 483** |
 
 | class | records | renderer | honesty (default) | heroes |
 |---|---:|---|---|---|
@@ -51,7 +51,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | [COMET](#comet) | 9 | `models.js`, `glyphs.js`, `kepler.js` | modelled | - |
 | [ARTIFICIAL_SATELLITE](#artificial_satellite) | 274 | `sgp4.js`, `glyphs.js`, `realmodels.js`, `models.js` | measured | - |
 | [LAUNCH_AND_ROCKET](#launch_and_rocket) | 95 | `models.js`, `ascent.js`, `realmodels.js` | illustrative | - |
-| [SPACE_PROBE](#space_probe) | 92 | `sampled.js`, `realmodels.js`, `models.js`, `glyphs.js` | measured | - |
+| [SPACE_PROBE](#space_probe) | 93 | `sampled.js`, `realmodels.js`, `models.js`, `glyphs.js` | measured | - |
 | [LANDING_SITE](#landing_site) | 77 | `models.js`, `realmodels.js`, `shadow.js` | measured | - |
 | [EXOPLANET](#exoplanet) | 185 | `systems.js`, `systemextras.js`, `exoface.js`, `exostage.js` | modelled | - |
 | [STAR](#star) | 66 | `stars3d.js`, `starfield.js`, `stardisc.js` | measured | - |
@@ -84,7 +84,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 
 **Unresolved records: 0.** Every record has one class.
 
-Honesty over the 1295 records: 417 measured, 481 modelled, 397 illustrative.
+Honesty over the 1296 records: 417 measured, 482 modelled, 397 illustrative.
 
 ## The classes
 
@@ -327,8 +327,8 @@ Honesty over the 1295 records: 417 measured, 481 modelled, 397 illustrative.
 - **Dates and filters:** Horizons windows per craft (ephemerides.yaml); events dated to the minute where the mission page gives one.
 - **Measured, modelled or reconstructed:** Measured: the paths. A stand-in (sample.js, dashed halo) where Horizons cannot be read from a browser, said on the card.
 - **Rights:** Horizons data courtesy NASA/JPL-Caltech; NASA models free and without copyright.
-- **Records (92):**
-  - real_models (37): `mro`, `parker`, `juno`, `voyager`, `cassini`, `galileo`, `pioneer`, `lro`, `osiris-rex`, `stereo`, `dawn`, `odyssey`, `rosetta`, `near`, `messenger`, `ulysses`, `deep-space-1`, `ladee`, `clementine`, `solar-orbiter`, `mars-2020-cruise`, `stardust`, `deep-impact`, `maven`, `new-horizons`, `europa-clipper`, `psyche`, `juice`, `bepicolombo`, `hera`, `lucy`, `mars-express`, `hayabusa2`, `hope`, `orion-esm`, `mariner-2`, `galileo-probe`
+- **Records (93):**
+  - real_models (38): `mro`, `parker`, `juno`, `voyager`, `cassini`, `galileo`, `pioneer`, `lro`, `osiris-rex`, `stereo`, `dawn`, `odyssey`, `rosetta`, `near`, `messenger`, `ulysses`, `deep-space-1`, `ladee`, `clementine`, `solar-orbiter`, `mars-2020-cruise`, `stardust`, `deep-impact`, `maven`, `new-horizons`, `europa-clipper`, `psyche`, `juice`, `bepicolombo-mpo`, `bepicolombo-mio`, `hera`, `lucy`, `mars-express`, `hayabusa2`, `hope`, `orion-esm`, `mariner-2`, `galileo-probe`
   - model_kinds (4): `probe-generic`, `probe-new-horizons`, `probe-mars-2020-cruise`, `probe-solar-orbiter`
   - probes (50): `deep-jwst`, `deep-soho`, `deep-roman`, `deep-euclid`, `deep-mro`, `deep-mars-express`, `deep-mars-odyssey`, `deep-hope`, `deep-juno`, `deep-lro`, `deep-voyager-1`, `deep-voyager-2`, `deep-new-horizons`, `deep-pioneer-10`, `deep-pioneer-11`, `deep-maven`, `deep-cassini`, `deep-galileo`, `deep-mars-2020`, `deep-dawn`, `deep-rosetta`, `deep-near`, `deep-stardust`, `deep-deep-impact`, `deep-messenger`, `deep-ulysses`, `deep-deep-space-1`, `deep-ladee`, `deep-clementine`, `deep-mariner-2`, `deep-galileo-probe`, `deep-parker`, `deep-solar-orbiter`, `deep-psyche`, `deep-lucy`, `deep-europa-clipper`, `deep-juice`, `deep-osiris-apex`, `deep-hayabusa2`, `deep-stereo-a`, `deep-gaia`, `deep-spitzer`, `deep-kepler`, `deep-tgo`, `deep-chandrayaan-2`, `deep-danuri`, `deep-bepicolombo`, `deep-mio`, `deep-hera`, `deep-mmx`
   - layers (1): `deep-space`
