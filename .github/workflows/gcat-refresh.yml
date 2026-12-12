@@ -1,0 +1,41 @@
+name: gcat-refresh
+
+# A ONE-OFF RUN ON A RUNNER (never merged; lives on a render/** branch only): the laptop's Python cannot verify planet4589.org's
+# certificate chain. The run downloads GCAT's launch.tsv and sites.tsv, rebuilds site/data/launches.json and harvest/gcat_sites.json with scripts/build-launches.py --pull, runs the checks
+# and tests, and uploads the changed files.
+on:
+  push:
+    branches: ["render/accuracy-gcat"]
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: "Download GCAT"
+        run: |
+          mkdir -p keep out
+          curl -fsS -A "space-radar-build (+https://www.spaceradar.ai)" -o keep/launch.tsv https://planet4589.org/space/gcat/tsv/launch/launch.tsv
+          curl -fsS -A "space-radar-build (+https://www.spaceradar.ai)" -o keep/sites.tsv https://planet4589.org/space/gcat/tsv/tables/sites.tsv
+          head -c 400 keep/launch.tsv | head -2 | cut -c1-120
+      - name: "Rebuild"
+        run: |
+          python3 scripts/build-launches.py --launch keep/launch.tsv --sites keep/sites.tsv | tee out/build.txt
+          python3 scripts/build-launches.py --check | tee -a out/build.txt
+          gzip -c site/data/launches.json | wc -c | tee -a out/build.txt
+      - name: "Tests (they may name the old counts; the log says which)"
+        continue-on-error: true
+        run: |
+          python3 tests/test_gcat_launch.py 2>&1 | tail -30
+          node tests/test_launch_archive.mjs 2>&1 | tail -30
+      - name: Keep
+        run: |
+          git status --short
+          (git diff --name-only; git ls-files --others --exclude-standard | grep -v '^keep/\|^out/') | xargs -I{} cp --parents {} out/ 2>/dev/null || true
+          gzip -c keep/launch.tsv > /dev/null
+      - uses: actions/upload-artifact@v4
+        with: {name: gcat-refresh, path: out}
