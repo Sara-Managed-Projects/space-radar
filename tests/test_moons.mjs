@@ -36,6 +36,7 @@ const { buildMoons, buildCompanions, EPOCH_MS, PLACE_LIMIT_DEG } = await import(
 const { propagate } = await import(join(JS, 'propagate/index.js'));
 const { LAYERS, loadLayer } = await import(join(JS, 'data/layers.js'));
 const { firstSentence, drawingLine, sourceLine, klassLabel } = await import(join(JS, 'ui/cards.js'));
+const { realModelFor } = await import(join(JS, 'scene/realmodels.js')); // A1: does the moon wear a small-body file
 const { honestyLine } = await import(join(JS, 'ui/cardfacts.js'));
 const { moonRows } = await import(join(JS, 'ui/moonfacts.js'));
 const { buildIndex, findMatches } = await import(join(JS, 'ui/search.js'));
@@ -113,7 +114,13 @@ for (const id of ['himalia', 'pasiphae', 'phoebe', 'nix', 'sycorax', 'dysnomia',
   check(/JPL|paper|Horizons/.test(h) || r.klass !== 'moon', `${id}: honesty ${h}`);
   check(!/undefined|NaN|\{/.test(h), `${id}: honesty has a hole ${h}`);
   check(typeof sourceLine(r, ctx) === 'string' && /Small-Body|Solar System Dynamics|Wikipedia|read/.test(sourceLine(r, ctx)), `${id}: source line ${sourceLine(r, ctx)}`);
-  if (r.klass === 'moon') check(/point/.test(drawingLine(r, m0.tMs) || ''), `${id}: drawn as a point, and says so: ${drawingLine(r, m0.tMs)}`);
+  // A1 (collection A1): a moon with no shape of its own is drawn as one of six kinds of small body, and its card says so ("drawn as ... the
+  // kind of thing, not this exact one"); a companion drawn at its parent's place is still a point, and says that.
+  if (r.klass === 'moon') {
+    const line = drawingLine(r, m0.tMs) || '';
+    const kind = (realModelFor(r) || {}).file;
+    check(kind ? /the kind of thing, not this exact one/.test(line) : /point/.test(line), `${id}: ${kind ? 'drawn as a kind of small body' : 'drawn as a point'}, and says so: ${line}`);
+  }
 }
 const him = one('himalia');
 check(firstSentence(him, ctx, m0, { state: 'none' }).startsWith('Himalia is a moon of Jupiter'), `Himalia's sentence: ${firstSentence(him, ctx, m0, { state: 'none' })}`);
