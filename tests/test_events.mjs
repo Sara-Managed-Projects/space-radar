@@ -254,7 +254,8 @@ const auckland = place(-36.8485, 174.7633);
   }
   const med = (xs) => xs.slice().sort((a, b) => a - b)[xs.length >> 1];
   notes.push(`predictPasses() for seven days of the ISS: median ${med(cold).toFixed(0)} ms cold, ${med(warm).toFixed(2)} ms reusing the hour's list`);
-  check(med(warm) < 5, `a second ask within the hour reuses the list (${med(warm).toFixed(2)} ms)`);
+  // Relative to the cold ask on the same machine, so a busy machine slows both and the check still holds.
+  check(med(warm) < med(cold) / 10, `a second ask within the hour reuses the list (${med(warm).toFixed(2)} ms, cold ${med(cold).toFixed(0)} ms)`);
   // The Coming up list asks every minute (ui/next.js): the day of passes is worked out once a quarter of
   // an hour for one place and one set of elements, not each time (a 1.5 to 3.4 s frame a minute, 2026-10-10).
   {

@@ -1,9 +1,10 @@
 // hi: Hindi, the words of site/js/copy/en.js, en.later.js, en.facts.js and the Moments files (release 1.6.3, public translation issues).
 // Fetched by copy/index.js only when the page speaks Hindi (?lang=hi); hidden until a native reader has signed off (docs/TRANSLATING.md).
 //
-// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English and has NOT been read by a native speaker.
-// Until a second native speaker has read it and put their name in `review.by`, copy/lang.js keeps `reviewed: false`, so the page
-// speaks Hindi only to a visitor who asks for it (?lang=hi), and the language picker does not list it.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 //
 // CHOICES, so a reviewer can disagree with them:
 //   * Register: plain spoken Hindi, impersonal or aap-form, no "tum"; short sentences for read-aloud trips.
@@ -3630,7 +3631,10 @@ export const COPY = {
     "title": "भाषा",
     "close": "बंद करें",
     "listLabel": "भाषाएँ",
-    "note": "पेज उसी दृश्य के साथ उस भाषा में दोबारा खुलेगा। अंग्रेज़ी को छोड़कर हर भाषा मशीन से किया गया अनुवाद है, जिसे अंग्रेज़ी से मिलाकर जाँचा गया है।"
+    "note": "पेज उसी दृश्य के साथ उस भाषा में दोबारा खुलेगा। अंग्रेज़ी को छोड़कर हर भाषा मशीन से किया गया अनुवाद है, जिसे अंग्रेज़ी से मिलाकर जाँचा गया है।",
+    "machineNote": "अंग्रेज़ी मूल से मशीन द्वारा अनूदित।",
+    "machineEnglish": "अंग्रेज़ी मूल",
+    "machineEnglishTitle": "यह दृश्य अंग्रेज़ी में खोलें"
   },
   "showMemory": {
     "note": "यहाँ आप जो चुनते हैं, वह इसी ब्राउज़र में रखा जाता है।",
@@ -3662,6 +3666,15 @@ export const COPY = {
     "rocket": "रॉकेट प्रक्षेपण: {name}",
     "opens": "इसका कार्ड खोलने के लिए दबाएँ",
     "train": "{n} की नई Starlink रेल, {when} आपके ऊपर"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "पहली बार",

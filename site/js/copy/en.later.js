@@ -1776,6 +1776,10 @@ Object.assign(COPY, {
     close: 'Close',
     listLabel: 'Languages',
     note: 'The page loads again in that language, on the same view. Every language but English is a machine translation checked against the English.',
+    // The once-only line of a machine-translated language's first visit (ui/mtnote.js, in the scene's note), and its link.
+    machineNote: 'Translated by machine from the English original.',
+    machineEnglish: 'English original',
+    machineEnglishTitle: 'Open this view in English',
   },
   // What to show remembers a visitor's choices (ui/showmemory.js); this row is there only while something is kept.
   showMemory: {
@@ -1816,6 +1820,17 @@ Object.assign(COPY, {
     train: 'New Starlink train of {n}, over you {when}',
   },
   // ui/welcome.js (public #241, #287): a first visit's three lines and two buttons, once.
+  // H3 (ui/firstpass.js): under the welcome's lines, the next ISS pass from the visitor's place. The pass line itself is
+  // the Tonight view's (COPY.tonight.passLine).
+  firstPass: {
+    title: 'Next pass you can see',
+    remind: 'Remind me',
+    remindTitle: 'A reminder by email or notification, 15 minutes before',
+    show: 'Show me',
+    showTitle: 'Opens Tonight, with the pass on the sky',
+    notMine: 'Not my city',
+    notMineTitle: 'Choose your town for its own times',
+  },
   welcome: {
     label: 'First visit',
     title: 'First time here',
