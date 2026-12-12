@@ -201,6 +201,9 @@ check(/html\.sr-phone \.sr-keyhint \{[^}]*transition: bottom var\(--sr-slow\)/.t
   check(new RegExp(`html\\.sr-phone \\.sr-keyhint \\{[^}]*bottom: ${SUM.replace(/[()+,.-]/g, '\\$&')};`).test(css), 'on a phone the card stands above the time pill: the sheet, the pill, and 12 px either side');
   check(/html\.sr-phone \.sr-toast \{[^}]*bottom: calc\(var\(--sr-sheet-h\) \+ var\(--sp-3\) \+ var\(--sr-time-h\) \+ var\(--sp-3\)\);/.test(uiCss), 'the same sum the toast stands on');
   check(/html\.sr-phone \.sr-time\.sr-float \{[^}]*transform var\(--sr-slow\)/.test(uiCss), 'and the pill moves in the same --sr-slow, so neither passes the other');
+  check(/html\.sr-phone:has\(\.sr-toast:not\(\[hidden\]\)\) \.sr-keyhint/.test(css), 'a toast stands where the card stands: the card steps aside while one is up');
+  const js = readFileSync(join(ROOT, 'site/js/ui/keyhint.js'), 'utf8');
+  check(/for \(const sel of phone \? \['\.sr-helio-chip'\] : \['\.sr-time', '\.sr-toast', '\.sr-helio-chip'\]\)/.test(js), 'on a phone place() measures no pill and no toast (a measured lift went stale when the pill grew a row): only the chip');
 }
 check(/prefers-reduced-motion: reduce\)\s*\{[\s\S]*?\.sr-keyhint\.is-playing \.sr-keyhint__cap,[\s\S]*?animation: none;/.test(css), 'reduced motion stills every keycap');
 check(/prefers-reduced-motion: reduce\)\s*\{[\s\S]*?transition: opacity 120ms linear;/.test(css), 'reduced motion is a 120 ms fade');
