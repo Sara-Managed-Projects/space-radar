@@ -496,7 +496,7 @@ export function monthYearText(ms, C, form, locale) {
 }
 const monthYear = (ms, form = 'monthsIn') => monthYearText(ms, COPY.yourStar, form, lang());
 const dayText = (b) => { try { return new Intl.DateTimeFormat(lang(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(bornMs(b))); } catch { return bornValue(b); } };
-const lyText = (v) => (v >= 100 ? fmt.int(Math.round(v)) : (Math.round(v * 10) / 10).toFixed(1));
+const lyText = (v) => (v >= 100 ? fmt.int(Math.round(v)) : fmt.num(v, 1)); // the language's decimal sign (ru 0,2; en 0.2)
 
 export function starLink(ctx, value, ask = false) {
   ctx.yourStar = ctx.yourStar || createYourStar(ctx);
