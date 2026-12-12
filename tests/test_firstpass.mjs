@@ -22,11 +22,12 @@ const href = remindHref(pass(3, 60), set, 'de');
 const u = new URL(href);
 check(u.origin === 'https://account.spaceradar.ai' && u.pathname === '/de/reminders/', `the reminders page in the page's language (${href})`);
 check(/^pass:25544:\d+:NW-SE$/.test(u.searchParams.get('add')), `the pass as its key: ${u.searchParams.get('add')}`);
-check(u.searchParams.get('lat') === '38.7' && u.searchParams.get('lon') === '-9.1', 'the place rounded to a tenth of a degree');
-check(u.searchParams.get('from') === 'firstpass' && [...u.searchParams.keys()].length === 4, 'nothing else in the link');
+check(u.searchParams.get('city') === 'Lisbon' && !u.searchParams.has('lat') && !u.searchParams.has('lon'), 'the city\'s name, never coordinates');
+check(u.searchParams.get('from') === 'firstpass' && [...u.searchParams.keys()].length === 3, 'nothing else in the link');
+check(!new URL(remindHref(pass(3, 60), { ...set, source: 'geolocation', name: 'My location' })).searchParams.has('city'), 'a place the browser gave is never named');
 const src = readFileSync(new URL('../site/js/ui/firstpass.js', import.meta.url), 'utf8');
 check(!/getCurrentPosition|fetch\(/.test(src), 'no location prompt and no request of its own');
 check(/sr\('track', 'first_pass_view'/.test(src) && /sr\('track', 'first_pass_click'/.test(src), 'two events, through the platform queue');
 
 if (fails.length) { console.error('first pass FAILED:\n  ' + fails.join('\n  ')); process.exit(1); }
-console.log('first pass ok: the Tonight view\'s pass rule, a link with the pass and a rounded place, no prompt, two events');
+console.log('first pass ok: the Tonight view\'s pass rule, a link with the pass and a city name, no coordinates, no prompt, two events');

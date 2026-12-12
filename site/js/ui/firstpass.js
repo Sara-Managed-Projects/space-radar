@@ -18,7 +18,7 @@
 // the welcome is as it was.
 //
 // WHAT LEAVES THE PAGE. Nothing, until Remind me is pressed: then the account site gets the pass's time, its two compass
-// points and the place rounded to a tenth of a degree (the map's own rounding, sky/guessplace.js roundPlace). The
+// points and the city's name from the map's own list (never coordinates, never a place the browser gave). The
 // platform hears `first_pass_view` and `first_pass_click {action}` through the queue (ui/platform-bridge.js), which it
 // sends only after consent.
 
@@ -26,7 +26,7 @@ import { COPY, CITIES } from '../copy/en.js';
 import '../copy/en.later.js';
 import { LANG } from '../copy/lang.js';
 import { nextVisible, tonightWords } from '../sky/tonight.js';
-import { guessObserver, roundPlace } from '../sky/guessplace.js';
+import { guessObserver } from '../sky/guessplace.js';
 import { sr } from './platform-bridge.js';
 
 export const STATION_ID = 'sat-25544';
@@ -40,11 +40,13 @@ export function pickPass(passes, observer, nowMs) {
   return nextVisible((passes || []).filter((p) => p && p.startMs > nowMs), observer, nowMs) || null;
 }
 
-/** The reminders page with this pass: ?add=pass:<norad>:<startMs>:<from>-<to>&lat=&lon=&from=firstpass. Pure. */
+/** The reminders page with this pass: ?add=pass:<norad>:<startMs>:<from>-<to>&from=firstpass, and the city's name when the
+ * place has one from the map's own list (the line about Pro names it). No coordinates: the reminder needs only the pass. */
 export function remindHref(pass, observer, lang = 'en') {
-  const o = roundPlace(observer) || observer;
   const key = `pass:25544:${Math.round(pass.startMs)}:${dir8(pass.startAz)}-${dir8(pass.endAz)}`;
-  const q = new URLSearchParams({ add: key, lat: Number(o.latDeg).toFixed(1), lon: Number(o.lonDeg).toFixed(1), from: 'firstpass' });
+  const q = new URLSearchParams({ add: key, from: 'firstpass' });
+  const city = observer && observer.source !== 'geolocation' && typeof observer.name === 'string' ? observer.name.slice(0, 40) : '';
+  if (city) q.set('city', city);
   return `${ACCOUNT}/${lang}/reminders/?${q.toString()}`;
 }
 
