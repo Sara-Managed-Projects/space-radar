@@ -2,31 +2,19 @@
  "mode": "render",
  "jobs": [
   {
-   "loop": "iss-over-earth",
+   "loop": "pillars-of-creation",
    "master": "wide"
   },
   {
-   "loop": "aurora-orbit",
-   "master": "wide"
-  },
-  {
-   "loop": "iss-over-earth",
+   "loop": "pillars-of-creation",
    "master": "tall"
   },
   {
-   "loop": "aurora-orbit",
-   "master": "tall"
-  },
-  {
-   "loop": "iss-over-earth",
-   "master": "wide8k"
-  },
-  {
-   "loop": "aurora-orbit",
+   "loop": "pillars-of-creation",
    "master": "wide8k"
   }
  ],
  "ref": "main",
  "part_frames": 200,
- "asked": "2026-12-12T04:15:05Z"
+ "asked": "2026-12-12T08:07:53Z"
 }
