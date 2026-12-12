@@ -72,8 +72,10 @@ async function stand(id, v) {
     if (!target) return null;
     if (v.up) {   // the camera over the site, along the world's up there, leaning by `offset`
       const c = sr.worlds.meshFor(v.stage).position; const u = unit({ x: target.x - c.x, y: target.y - c.y, z: target.z - c.z });
-      const o = Array.isArray(v.offset) ? v.offset : [0.4, 0.2, 0.1];
-      rig.flyTo({ targetScene: target, offset: unit(mix(u, 1, { x: o[0], y: o[1], z: o[2] }, 1)), distance: km / sr.stage.unitKm, ms: 0 });
+      // `tilt`: degrees from straight down, toward the ground's own horizon (a tangent there), so a dish shows its bowl
+      const tl = (Number.isFinite(v.tilt) ? v.tilt : 55) * Math.PI / 180;
+      let t = cross(u, { x: 0, y: 1, z: 0 }); if (Math.hypot(t.x, t.y, t.z) < 1e-6) t = cross(u, { x: 1, y: 0, z: 0 }); t = unit(t);
+      rig.flyTo({ targetScene: target, offset: unit(mix(u, Math.cos(tl), t, Math.sin(tl))), distance: km / sr.stage.unitKm, ms: 0 });
       return { shown: `${v.stage}, ${km} km above ${around}`, how: 'view' };
     }
   }
