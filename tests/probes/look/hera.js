@@ -29,6 +29,9 @@ try { rig.flyTo({ distance: rig.state.distance * 0.2, ms: 0 }); } catch (e) { ou
 await shot('hera-3-dot-close', 'Hera, closer', 3000); view('closer');
 // 3. Didymos's own record, as the app frames it, and pulled back to show it on its orbit round the Sun.
 await go('asteroid-65803', 'hera-4-didymos', 9000, 'Didymos selected'); view('didymos framed');
-try { rig.flyTo({ distance: 1.2e2, ms: 0 }); } catch (e) { out.problems.push('wide: ' + e); }
-await shot('hera-5-wide', 'Didymos on its orbit, the inner solar system', 5000); view('wide');
+// pulled back in steps (the unit of the Sun's stage is a million km): the first that shows Didymos's orbit is the picture
+for (const [k, d] of [['a', 3e3], ['b', 3e4], ['c', 3e5]]) {
+  try { rig.flyTo({ distance: d, ms: 0 }); } catch (e) { out.problems.push('wide ' + k + ': ' + e); }
+  await shot('hera-5' + k + '-wide', 'Didymos, pulled back to ' + d, 4000); view('wide ' + k);
+}
 return finish(out);
