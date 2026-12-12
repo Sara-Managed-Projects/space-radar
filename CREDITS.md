@@ -2205,14 +2205,20 @@ Everything here is drawn only in the sky from the ground and fetched only there
 the source for fainter stars. Its terms were read on 2026-10-07
 (<https://www.cosmos.esa.int/web/gaia-users/license>,
 <https://www.cosmos.esa.int/web/esdc/terms-and-conditions>): data from ESA's science archives are
-distributed under **CC BY-NC 3.0 IGO**, with commercial use only by request to ESA. This site ships
-nothing under a non-commercial licence (the same rule that left out one sky culture in §3i and two
-voices in §9), so nothing was downloaded from the Gaia archive and nothing here is a cut of it.
-(Since 2026-10-15 one file is: the LMC's map in §3l, counted from Gaia DR3, which keeps ESA's
-non-commercial term.)
+distributed under **CC BY-NC 3.0 IGO**, with commercial use only by request to ESA. Nothing in this
+section was downloaded from the Gaia archive. **Gaia elsewhere, and the hold (2026-12-13).** Some
+deep-sky layers (the Magellanic Clouds' star counts, §3l; the member stars of open and globular
+clusters; the local 3D dust map; the Gaia-only open clusters) are derived from ESA's Gaia data, which
+ESA distributes under CC BY-NC 3.0 IGO. Space Radar sells optional plans, so this is commercial use:
+ESA's terms count use that "directly or indirectly generates a financial gain". We have asked ESA for
+permission (data.licences@esa.int). Until it answers, those layers are **held off on every surface**
+(`site/js/data/safe.js` `GAIA_HOLD`; `registry/asset_sources.yaml`, row `esa-gaia`, `hold:`), and the
+Gaia-only open clusters are not deployed (their files sit in `held/gaia/`). They will be removed or
+replaced if permission is not given. They are also excluded from the Ultra commercial licence and
+the commercial-safe view. Credit: ESA/Gaia/DPAC.
 AT-HYG is a compilation its author publishes under CC BY-SA 4.0, as he does the HYG database of
 §3c; its positions and magnitudes for these stars are Tycho-2's and Hipparcos's, and it uses Gaia
-DR3 for distances, and `site/data/stars3d-athyg/` carries those distances (registry/asset_sources.yaml, the AT-HYG row); ESA's own term for Gaia data is non-commercial (above), which a share-alike compilation does not lift. **If you build something commercial on this
+DR3 for distances, and `site/data/stars3d-athyg/` carries those distances (registry/asset_sources.yaml, the AT-HYG row); ESA's own term for Gaia data is non-commercial (above), which a share-alike compilation does not lift. AT-HYG stays on the map under its own licence while ESA's answer is awaited, and it is named in the same request to ESA. **If you build something commercial on this
 repository, read both sets of terms yourself**: a share-alike compilation does not settle what
 ESA's terms mean for the catalogues inside it, and we are not lawyers. Credit to keep wherever
 the stars are shown with credits: *Stars: HYG v4.4 and AT-HYG v4.0, David Nash, CC BY-SA 4.0;

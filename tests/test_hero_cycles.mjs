@@ -43,6 +43,7 @@ const { parseDso } = await import(join(JS, 'data/parsers.js'));
 const { stage } = await import(join(JS, 'scene/stage.js'));
 const { createDeepSky } = await import(join(JS, 'scene/deep/deepsky.js'));
 const { HEROES } = await import(join(JS, 'scene/deep/heroes.js'));
+const { held } = await import(join(JS, 'data/safe.js')); // the Gaia hold (13 Dec 2026): a held hero never builds
 const { sceneBytes } = await import(join(JS, 'scene/perf.js'));
 const { defectsOf, THRESHOLDS } = await import(join(ROOT, 'tools/hero-clips.mjs'));
 const problems = [];
@@ -113,6 +114,7 @@ for (const def of HEROES) {
   if (!rec) { check(false, `${def.id}: its record ${def.record} is not in site/data/dso.json`); continue; }
   const stub = def.stub || (await def.profile()).HERO;
   if (!stub || stub.shipped !== true) continue; // held heroes draw what main draws
+  if (held('heroes', def.id)) continue; // data/safe.js GAIA_HOLD: the Magellanic Clouds are off until ESA answers
   const sizeLy = stub.sizeLy || Math.max(1, rec.meta && rec.meta.sizeLy > 0 ? rec.meta.sizeLy : 10);
   const leave = async () => {
     place(rec, Math.max(5e4, sizeLy * 400)); // far enough that it is a point whatever its size: the level is by size on screen
