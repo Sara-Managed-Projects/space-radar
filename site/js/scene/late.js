@@ -143,6 +143,7 @@ export function createLateGalaxy(scene, { load = bring(['galaxy.js', 'spread.js'
       andromedaReady: () => Promise.resolve(),
       exposureGain: () => 1,
       mode: () => 'hidden',
+      outside: () => 1,   // #1629: the share the model would draw at; before it loads, nothing is drawn anyway
     }, later);
   late.api.warm = late.want;
   late.api.first = late.first;

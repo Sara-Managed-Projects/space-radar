@@ -86,11 +86,25 @@ events:
       - {words: "IMO Meteor Shower Calendar 2026, Geminids: a broad maximum on December 14 centred at 14h UT (solar longitude 262.2), only a waxing crescent Moon", url: "https://www.imo.net/files/meteor-shower/cal2026.pdf", read: 2026-11-16}
       - {words: "IMO Meteor Shower Calendar 2027 (rates, radiant, activity)", url: "https://www.imo.net/files/meteor-shower/cal2027.pdf", read: 2026-10-07}
 
+  - id: ursids-2026
+    kind: meteor-shower
+    name: "Ursids 2026"
+    short: "Ursids 2026: when and where to look"
+    summary: "The Ursids peak at about 22 hours UT on 22 December 2026, best from the north, but under a nearly full Moon: when to look, and a link into that sky."
+    shower: ursids
+    year: 2026
+    moon_at: 2026-12-22T22:00:00Z
+    link: {t: "2026-12-22T22:00:00Z", at: moon}
+    trip: comets-and-meteors
+    sources:
+      - {words: "IMO Meteor Shower Calendar 2026: moonlight makes conditions poor for the Ursids' maximum", url: "https://www.imo.net/files/meteor-shower/cal2026.pdf", read: 2026-12-12}
+      - {words: "IMO Meteor Shower Calendar 2027 (rates, radiant, activity)", url: "https://www.imo.net/files/meteor-shower/cal2027.pdf", read: 2026-10-07}
+
   - id: quadrantids-2027
     kind: meteor-shower
     name: "Quadrantids 2027, and Venus at its greatest elongation"
     short: "Quadrantids and Venus at its best: 3 to 4 January 2027"
-    summary: "The Quadrantids peak in the early hours of 4 January 2027 under a thin waning Moon, a day after Venus stands farthest west of the Sun."
+    summary: "The Quadrantids peak in the early hours of 4 January 2027 under a thin waning Moon, hours after Venus stands farthest west of the Sun."
     shower: quadrantids
     year: 2027
     moon_at: 2027-01-04T03:00:00Z
@@ -190,7 +204,7 @@ events:
     link: {t: "2027-12-23T04:00:00Z", at: moon}
     trip: comets-and-meteors
     sources:
-      - {words: "IMO Meteor Shower Calendar 2027, Ursids: maximum December 23 at 04h UT, ZHR 10, radiant circumpolar from most northern sites and moon-free", url: "https://www.imo.net/files/meteor-shower/cal2027.pdf", read: 2026-11-05}
+      - {words: "IMO Meteor Shower Calendar 2027, Ursids: maximum December 23 at 04h UT, ZHR 10, radiant circumpolar from most northern sites; the IMO calls it moon-free, and over Europe and North America the waning Moon (22 percent lit) does not rise until about 03:00 to 04:30 local time", url: "https://www.imo.net/files/meteor-shower/cal2027.pdf", read: 2026-11-05}
 
   - id: annular-eclipse-2027
     kind: eclipse
@@ -219,7 +233,7 @@ events:
     kind: meteor-shower
     name: "Quadrantids 2028"
     short: "Quadrantids 2028: when and where to look"
-    summary: "The Quadrantids peak on 4 January 2028 at about 09 hours UT under a half waxing Moon: when to look, where the radiant is, and a link into that sky."
+    summary: "The Quadrantids peak on 4 January 2028 at about 09 hours UT under a waxing Moon 43 percent lit: when to look, where the radiant is, and a link into that sky."
     shower: quadrantids
     year: 2028
     moon_at: 2028-01-04T09:00:00Z
@@ -476,9 +490,9 @@ events:
 
   - id: full-moon-2026-12-24
     kind: full-moon
-    name: "Full Moon, 24 December 2026"
-    short: "Full Moon, 24 December 2026: time and distance"
-    summary: "The Moon is full on 24 December 2026: the exact time, how far away it is, and a link that opens the map at that moment."
+    name: "Cold Moon 2026: the year's closest full Moon, on Christmas Eve"
+    short: "Cold Moon 2026: the year's closest supermoon"
+    summary: "The Cold Moon is full on 24 December 2026, Christmas Eve, closer than any other full Moon of the year: the exact time, its distance, and a link into that sky."
     near: 2026-12-20
     moon_name: "Cold Moon"
     link: {t: "2026-12-24T01:00:00Z", at: moon}

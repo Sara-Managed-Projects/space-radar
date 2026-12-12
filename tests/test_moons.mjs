@@ -125,6 +125,13 @@ for (const id of ['himalia', 'pasiphae', 'phoebe', 'nix', 'sycorax', 'dysnomia',
 const him = one('himalia');
 check(firstSentence(him, ctx, m0, { state: 'none' }).startsWith('Himalia is a moon of Jupiter'), `Himalia's sentence: ${firstSentence(him, ctx, m0, { state: 'none' })}`);
 check(klassLabel(him) === 'Moon', 'the badge says Moon');
+check(moonRows(him).some(([k, v]) => k === COPY.moonCard.rows.across && /^140 to 170 km$/.test(v)), `Himalia's size is a range, JPL's 170 at the top (sources: JPL 85 +/- 10 km radius, NEOWISE 139.6 km): ${JSON.stringify(moonRows(him).filter(([k]) => k === COPY.moonCard.rows.across))}`);
+// Uranus's moons carry no "against the planet's spin" claim. Against its spin pole (IAU 2015, RA 257.311 Dec -15.175, rotation retrograde so the
+// spin vector is the opposite of that pole) the regular moons all go round WITH it, and of the irregulars only Prospero (115 deg) and Margaret
+// (137 deg) lie more than 90 deg from it; Sycorax (84), Setebos (82), Ferdinand (77), Trinculo (71), Francisco (70), Caliban (42), Stephano (48), S/2023 U1 (89) do not.
+// The literature's "retrograde" (Caliban .. Ferdinand; Margaret prograde) is against the planet's orbit round the Sun, a different test, so the
+// spin sentence stays unsaid (gen_moons.py).
+check(moons.filter((r) => r.meta.moonOf === 'uranus' && r.meta.backwards).length === 0, 'no Uranus moon says it goes against the planet\'s spin');
 const retro = moons.filter((r) => r.meta.backwards);
 check(retro.length > 200 && /opposite way/.test(firstSentence(retro[0], ctx, m0, { state: 'none' })), 'a retrograde moon says it goes round the opposite way');
 check(moonRows(him).some(([a]) => a === COPY.moonCard.rows.place), "a planet's moon prints how far its place on the orbit can be trusted");
@@ -186,5 +193,10 @@ const planetsMoons = moons.length + 21; // the 21 the worlds already had
 check(planetsMoons >= 455 && planetsMoons <= 470, `${planetsMoons} planetary moons, with the 21 already drawn (JPL's table: 460)`);
 check(comp.filter((r) => r.klass === 'moon').length >= 480, 'at least 480 companions of asteroids and far worlds');
 
+// The shape row prints JPL's MEAN eccentricity: Horizons' osculating value about Pluto alone says Nix 0.215, JPL's mean is 0.015 (accuracy audit, 12 Dec 2026).
+{
+  const shape = (id) => (moonRows(one(id)).find(([a]) => a === COPY.moonCard.rows.shape) || [])[1] || '';
+  check(/almost a circle/.test(shape('nix')) && /almost a circle/.test(shape('kerberos')), `Nix and Kerberos are almost circles, as JPL's mean eccentricities say: ${shape('nix')} / ${shape('kerberos')}`);
+}
 if (problems.length) { console.error('moons FAILED:\n  ' + problems.slice(0, 40).join('\n  ') + (problems.length > 40 ? `\n  ... and ${problems.length - 40} more` : '')); process.exit(1); }
 console.log(`moons ok: ${moons.length} planetary moons (${moons.filter((r) => r.cls === 'inferred').length} inferred in their place, the rest illustrative), ${comp.filter((r) => r.klass === 'moon').length} companions, ${cands.length} candidates, ${Object.keys(fx.moons).length} held to Horizons`);

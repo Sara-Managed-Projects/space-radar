@@ -515,7 +515,7 @@ export const TOURS = [
 "distance_km": 567643828354848000,
 "card": {
 "title": "The Milky Way",
-"body": "Our galaxy, about ninety thousand light-years across, seen from sixty thousand light-years above its disc, a view nobody has had. The shape is an illustration of what has been measured."
+"body": "Our galaxy, about a hundred thousand light-years across, seen from sixty thousand light-years above its disc, a view nobody has had. The shape is an illustration of what has been measured."
 },
 "frame_radii": 5.0,
 "drift_deg": 34,
@@ -524,7 +524,7 @@ export const TOURS = [
 "key_light_deg": 125,
 "ease": "auto",
 "on_unresolved": "drop",
-"dwell_ms": 12490
+"dwell_ms": 12823
 },
 {
 "id": "andromeda",
@@ -567,7 +567,7 @@ export const TOURS = [
 "dwell_ms": 20000
 }
 ],
-"estimate_ms": 162556
+"estimate_ms": 162889
 },
 {
 "id": "roof-to-the-edge",
@@ -5680,7 +5680,7 @@ export const TOURS = [
 "chapter": "Home",
 "card": {
 "title": "We start at home",
-"body": "Our galaxy is about 87 000 light-years across, with between one and four hundred billion stars. Seen from outside, as here, it is a model: nobody has ever left it to look back."
+"body": "Our galaxy is about 100 000 light-years across, with between one and four hundred billion stars. Seen from outside, as here, it is a model: nobody has ever left it to look back."
 },
 "frame_radii": 5.0,
 "drift": "toward-light",

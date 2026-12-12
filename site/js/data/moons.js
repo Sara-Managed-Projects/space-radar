@@ -29,6 +29,11 @@ const AU_KM = 149597870.7;
 const DAY_MS = 86400000;
 const MU_SUN = 1.32712440018e11;
 /** 2026-01-01 00:00 TDB, read as UTC (69 s apart: a hundredth of a degree of the fastest moon's lap). */
+// Sizes the sources do not agree on: the card's Across row prints the range, the first sentence keeps JPL's own figure.
+// Himalia: JPL's table (IAU WGCCRE 2015 report, read 2026-12-12) says a mean radius of 85 +/- 10 km, so 170 km across (the high end); the
+// NEOWISE fit of Grav et al. 2015 (ApJ 809, 3) gives 139.6 +/- 1.7 km and Cassini's images 150 x 120 km (Porco et al. 2003, Science 299).
+const SIZE_RANGES = { himalia: [140, 170] };
+
 export const EPOCH_MS = Date.UTC(2026, 0, 1);
 const jdToMs = (jd) => (jd - 2440587.5) * DAY_MS;
 /** The kind of moon whose place was held to Horizons and stayed within this (scripts/gen_moons.py PLACE_MIN_LAP_DAYS, PLACE_MAX_E): inferred; the rest illustrative. */
@@ -105,6 +110,7 @@ export function buildMoons(json) {
     const mu = muFor(aKm, m.P);
     const placeKnown = m.ok === 1;
     const diameterKm = Number.isFinite(m.r) ? Math.round(m.r * 2 * 10) / 10 : null;
+    const sizeRange = SIZE_RANGES[m.id] || null;
     const by = Number.isFinite(m.by) ? json.discoverers[m.by] : null;
     const read2 = timeText.longDate(Date.parse(`${json.read}T12:00:00Z`));
     return {
@@ -140,6 +146,8 @@ export function buildMoons(json) {
         meanE: m.em,
         eccentricity: e,
         diameterKm,
+        diameterLowKm: sizeRange ? sizeRange[0] : null,
+        diameterHighKm: sizeRange ? sizeRange[1] : null,
         discYear: Number.isFinite(m.yr) ? m.yr : null,
         discoverer: by,
         discRef: m.ref || null,

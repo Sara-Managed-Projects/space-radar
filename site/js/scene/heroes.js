@@ -874,6 +874,7 @@ export function createHeroes(scene, ctx) {
           clone.userData.klass = entry.obj.userData.klass; // the anti-sunward attitude (models.js DEFAULT_ATTITUDE) that points the tails
         }
         // 0079 B1: end
+        setLift(entry, false);   // as release() does; the next frame lifts the new object if it is still selected
         root.remove(entry.obj);
         M.disposeModels(entry.obj);
         root.add(clone);
@@ -893,9 +894,40 @@ export function createHeroes(scene, ctx) {
     return entry;
   }
 
+  // THE SELECTED HERO'S RIM FLOOR (models.js HERO_LIFT). The selected record's 'world' materials (a small body, a mapped world)
+  // are swapped for copies that carry a faint neutral rim, and swapped back when it is no longer selected: the materials of a
+  // file are shared by every hero cloned from it, so the lift cannot go on them. The copies are the hero's own (perModel) and
+  // go with it if it is released while selected; the shared ones are never disposed here.
+  const liftBack = new WeakMap();   // copy -> the shared material it stands in for
+  function setLift(entry, on) {
+    const obj = entry.obj;
+    const want = on && M && M.liftedCopy ? obj : null;
+    if (entry.liftedObj === want) return;
+    if (entry.liftedObj && entry.liftedObj === obj) {
+      obj.traverse((n) => {
+        const back = n.material && liftBack.get(n.material);
+        // The fade (update below) wrote only to the copy while it was worn: the shared one takes its state back, or a body selected
+        // mid-fade (and every hero sharing its file) would stay translucent after it is let go.
+        if (back) { back.opacity = n.material.opacity; back.transparent = n.material.transparent; n.material.dispose(); n.material = back; }
+      });
+    }
+    entry.liftedObj = null;
+    if (!want) return;
+    obj.traverse((n) => {
+      const m = n.material;
+      if (m && !Array.isArray(m) && m.isMeshToonMaterial && m.userData && m.userData.kind === 'world' && m.userData.lift && !liftBack.has(m)) {
+        const c = M.liftedCopy(m);
+        liftBack.set(c, m);
+        n.material = c;
+      }
+    });
+    entry.liftedObj = obj;
+  }
+
   function release(id) {
     const entry = live.get(id);
     if (!entry) return;
+    setLift(entry, false);   // the shared materials back first, so disposeModels frees a procedural body's own and never a copy's orphan
     root.remove(entry.obj);
     M.disposeModels(entry.obj);
     live.delete(id);
@@ -1117,6 +1149,7 @@ export function createHeroes(scene, ctx) {
 
     for (const c of want) {
       const entry = acquire(c.record);
+      setLift(entry, c.record.id === selectedId);
       const obj = entry.obj;
       obj.position.copy(c.pos);
 

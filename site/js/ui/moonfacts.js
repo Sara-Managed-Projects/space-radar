@@ -64,7 +64,7 @@ export function moonRows(record) {
   if (lap) rows.push([(planet || num(md.periodDays) !== null) ? C.rows.lap : C.rows.lapKnown, lap]);
   const a = num(md.meanAKm);
   if (a !== null) rows.push([planet ? t(C.rows.mean, { planet }) : C.rows.separation, t(V.km, { n: fmt.int(a) })]);
-  const e = num(md.eccentricity);
+  const e = num(md.meanE) ?? num(md.eccentricity); // JPL's mean: Horizons' osculating value about Pluto alone swings (Nix 0.215 against a mean 0.015)
   if (e !== null) rows.push([C.rows.shape, t(e < 0.05 ? V.shapeNear : e < 0.3 ? V.shape : V.shapeLong, { e: fmt.num(e, e < 0.01 ? 4 : 3) })]);
   const across = acrossWords(md);
   rows.push([C.rows.across, across || V.acrossNone]);

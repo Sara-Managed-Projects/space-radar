@@ -385,8 +385,12 @@ def build_moons():
         period = float(per.rstrip("."))
         n_norm = orbit_normal(hz["i"], hz["om"])
         pole = unit_pole(PLANETS[planet][2], PLANETS[planet][3])
-        # Against the planet's spin (the orbit's normal against the IAU 2015 pole). Not said of Uranus: it lies on its side, so a moon is
-        # "backwards" against its spin, against its lap of the Sun or against its equator, and each answer differs; the card says nothing.
+        # Against the planet's spin (the orbit's normal against the IAU 2015 pole). Not said of Uranus, checked 2026-12-12 against the
+        # file's own i and om: its rotation is retrograde, so the spin vector is the OPPOSITE of the IAU pole. Against that spin every regular
+        # moon goes round with it (within 4 deg), but of the irregulars only Prospero (115 deg from the spin) and Margaret (137) go against
+        # it; Sycorax (84), Setebos (82), Ferdinand (77), Trinculo (71), Francisco (70), Stephano (48), Caliban (42) and S/2023 U1 (89) are within 90.
+        # The "retrograde" of Sheppard 2005 / Jacobson 2007 (i above 90 in the ecliptic: those eight and S/2023 U1, not Margaret) means against the
+        # planet's lap of the Sun, which is not what the card's wording ("the way the planet spins") says. So the card says nothing.
         retro = None if planet == "Uranus" else 1 if dot(ecl_to_icrf(n_norm), pole) < 0 else 0
         # the orbit's date: the epoch, or the last month JPL holds when its ephemeris stops before it (Daphnis: Cassini's end)
         off_epoch = hz["jd"] != EPOCH_JD
