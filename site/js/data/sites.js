@@ -727,7 +727,7 @@ export const SITES = [
       "Falcon 9 pad",
       "ORBCOMM-2 pad"
     ],
-    "doing": "SpaceX's Falcon 9 pad at Cape Canaveral. Falcon 9 flight 20 left here on 21 December 2015 with 11 ORBCOMM satellites, and its first stage landed."
+    "doing": "SpaceX's Falcon 9 pad at Cape Canaveral. Falcon 9 flight 20 left here on 22 December 2015 (UTC; the evening of the 21st in Florida) with 11 ORBCOMM satellites, and its first stage landed."
   },
   {
     "id": "falcon-lz-1",
