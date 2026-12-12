@@ -792,7 +792,7 @@ sources:
     auth: none
     browser: false
     cadence: 168h
-    freshness_max: 720h
+    freshness_max: 336h
     parser: gcat_launch
     content_max_age: 60d   # the newest orbital launch in the list; several fly every week
     outputs: [gcat-launches.json]
