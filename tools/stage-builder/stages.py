@@ -312,8 +312,9 @@ def zenit2():
     carrying the RD-8. The RD-120 is one fixed chamber 3.87 m long with an exit about 1.95 m across (Wikipedia 'RD-120'); the RD-8
     is a ring unit 4.0 m across with four single-axis gimballed chambers at its rim, the main bell passing through its hole
     (Wikipedia 'RD-8'; the museum photograph Commons '11D513.jpg', CC BY 4.0, looked at). The truss between the stages stays on
-    stage 1, so the stage in orbit ends in a clean skirt. Colours: off-white overall, grey metal intertank and tail (photographs of
-    Zenit vehicles; no written livery). The chamber sizes of the RD-8 are ours, read off the museum photograph."""
+    stage 1, so the stage in orbit ends in a clean skirt. Colours (D2 finish, 12 Dec 2026): a pale grey-green enamel, a darker
+    grey-green intertank and tail, a black instrument section under the fairing (NASA's photographs 'Zenit-2 rocket erected.jpg' and
+    'Zenit-2 rocket ready for launch.jpg', PD; no written livery: the shades are ours). The chamber sizes of the RD-8 are ours, read off the museum photograph."""
     s = Stage("zenit2-second-stage")
     R = 1.95
     SKIN = "#D9DCD1"     # D2 finish: the pale grey-green of Zenit's enamel (Commons 'Zenit-2 rocket erected.jpg', '...ready for launch.jpg', PD)
@@ -332,17 +333,17 @@ def zenit2():
     # The RD-8 ring itself (the turbopump and gas generator run round it) under the skirt.
     s.toroid("rd8-ring", 1.86, 1.55, 0.13, "#6C7178", seg=64, side=10, squash=0.9)
     # The tail: an open aluminium skirt; inside it, the underside of the kerosene torus round the engine.
-    s.barrel("tail-skirt", 1.75, 3.45, R, METAL, seg=56, welds=2, weld_col="#868A90", panels=8, tint=0.03)
-    s.ring("tail-lip", 1.75, R, 0.07, "#7A7E84", lift=0.025, seg=56)
+    s.barrel("tail-skirt", 1.75, 3.45, R, METAL, seg=56, welds=2, weld_col="#838A80", panels=8, tint=0.03)
+    s.ring("tail-lip", 1.75, R, 0.07, "#767C73", lift=0.025, seg=56)
     s.toroid("kerosene-torus", 3.45, 1.25, 0.68, "#C4C8BD", seg=56, side=14, squash=0.95, welds=1)
     for a in (20, 110, 200, 290):   # the four 15D4 solid separation motors at the tail
         s.body("sep-motor", "#4A4E54", frustum(polar(R + 0.12, a, 1.95), polar(R + 0.12, a, 2.75), 0.11, 0.11, 14, caps=True))
         s.body("sep-motor-nozzle", "#2E3135", frustum(polar(R + 0.12, a, 1.95), polar(R + 0.12, a, 1.82), 0.11, 0.08, 14, caps=True))
     # The kerosene tank's outer wall, the intertank and the LOX tank.
     s.cone("thrust-cone", 3.0, 4.05, 0.55, 0.34, "#7A7E84", seg=48)          # the engine's mount up through the torus' hole
-    s.dome("lox-aft-dome", 4.45, R - 0.03, 0.32, "#B4B7BB", up=False, seg=56, n=8)  # closes the hull above the torus
+    s.dome("lox-aft-dome", 4.45, R - 0.03, 0.32, "#B1B6AA", up=False, seg=56, n=8)  # closes the hull above the torus
     s.barrel("fuel-wall", 3.45, 4.45, R, SKIN, seg=56, welds=1, weld_col="#B6BAAE", panels=6, tint=0.02)
-    s.barrel("intertank", 4.45, 5.25, R, METAL, seg=56, welds=2, weld_col="#82868C", panels=12, tint=0.04)
+    s.barrel("intertank", 4.45, 5.25, R, METAL, seg=56, welds=2, weld_col="#7F867C", panels=12, tint=0.04)
     s.barrel("lox-tank", 5.25, 9.65, R, SKIN, seg=56, welds=4, weld_col="#B6BAAE", panels=6, tint=0.02, weld_w=0.045)
     s.pad("cable-tunnel", 7.2, 115, R, (0.24, 6.6, 0.09), "#C8CCC0")
     s.pad("lox-feed-fairing", 5.0, 300, R, (0.3, 1.2, 0.12), "#B9BDB1")
@@ -352,7 +353,7 @@ def zenit2():
         s.pad("hatch-%d" % k, 10.05, a, R, (0.42, 0.4, 0.06), "#45494E")
     for a in (60, 240):
         s.pad("antenna", 10.2, a, R, (0.16, 0.16, 0.22), "#2A2C30")
-    s.cone("adapter", 10.45, 10.95, R, 1.45, "#9EA2A8", seg=56)
+    s.cone("adapter", 10.45, 10.95, R, 1.45, "#9AA096", seg=56)
     s.ring("adapter-ring", 10.95, 1.45, 0.1, "#5C6168", lift=0.02, seg=64)
     s.plate_disc("adapter-plate", 11.047, 1.45, "#3A3D43", seg=64)
     return s
@@ -431,8 +432,9 @@ def cz4_third():
         s.bell("yf40-bell", yt, 0.07, 0.315, 1.2, "#A9AEB5", x=x, seg=28, n=14, p=1.7, ribs=6, tilt=(0, sx * 3.0), inner_col="#4C5056")
     s.cone("aft-skirt", 1.0, 1.9, 1.0, R, "#D8DBDE", seg=56)
     s.barrel("tank", 1.9, 4.0, R, "#E7E9EB", seg=56, welds=2, weld_col="#C3C6C9", panels=3, tint=0.015)
-    s.barrel("band", 2.9, 3.15, R + 0.004, "#1F2D5C", seg=56)          # D2 finish: CASC's navy, as on the 2C and 2D
-    s.barrel("band-aft", 1.9, 2.02, R + 0.004, "#1F2D5C", seg=56)
+    s.barrel("band", 2.9, 3.15, R + 0.004, "#1F2D5C", seg=56)          # D2 finish, OURS: CASC's navy as the 2C and 2D display models carry it; the
+    # 4B was not checked for it, and photographs of the flown third stage suggest bare metal or light grey
+    s.barrel("band-aft", 1.9, 2.02, R + 0.004, "#1F2D5C", seg=56)   # OURS, the same navy at the skirt joint
     s.cone("fwd-cone", 4.0, 4.79, R, 1.0, "#CFD2D5", seg=56)
     s.ring("adapter-ring", 4.79, 1.0, 0.08, "#9AA0A8", lift=0.03, seg=48)
     s.plate_disc("adapter-plate", 4.79, 1.0, "#3A3D43", seg=48)
@@ -614,7 +616,8 @@ def fregat():
     tanks carrying the loads, the S5.92 engine in the central well (677 x 838 x 1 028 mm), twelve hydrazine attitude thrusters and
     small helium spheres (RussianSpaceWeb 'Fregat'). The real exhibit at MAKS-2015 (Commons 'Fregat rocket stage at MAKS-2015.jpg',
     CC BY-SA 4.0) and ESA's clean-room photograph of a flight Fregat were looked at for the finish: metal spheres, blanketed instrument
-    spheres. Colours otherwise ours."""
+    spheres. D2 finish (12 Dec 2026): white tanks, gold blanket on the two instrument spheres and gold-coloured frames, as the MAKS
+    exhibit shows (a display article: the shades are ours)."""
     s = Stage("fregat")
     rs = 0.74          # each sphere
     rc = 1.0           # the ring of their centres: 2 x (1.0 + 0.74) = 3.48 m across
@@ -628,7 +631,7 @@ def fregat():
             s.add("tank-weld", "body", "#C5C8CB", frustum(c - V(0, 0.015, 0), c + V(0, 0.015, 0), rs + 0.006, rs + 0.006, 40, caps=False))
             s.bottle("he", c + V(0, rs * 0.82, 0), 0.16, "#D9DBDD")
     # the upper and lower frames (the eight struts run inside the spheres and are not drawn)
-    s.toroid("upper-frame", yc + 0.66, rc, 0.05, "#B8963E", seg=64, side=8)   # the gold-anodised frames and struts of the exhibit
+    s.toroid("upper-frame", yc + 0.66, rc, 0.05, "#B8963E", seg=64, side=8)   # the gold-coloured frames of the exhibit (the struts are not drawn)
     s.toroid("lower-frame", yc - 0.66, rc, 0.05, "#B8963E", seg=64, side=8)
     # the engine in the central well
     s.engine_head("s592", yc + 0.1, 0.18, 0.3, "#6F747B", line_col="#B5BAC1")
