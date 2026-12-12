@@ -20,11 +20,16 @@ const view = (name) => { try { out.views.push({ name, distance: rig.state.distan
 await go('deep-hera', 'hera-1-card', 9000, 'Hera selected: its card');
 const card = document.querySelector('.sr-card');
 out.cardText = card ? card.innerText.slice(0, 4000) : null;
-out.cardMentions = card ? { prediction: /prediction/.test(card.innerText), standIn: /stand-in/.test(card.innerText) } : null;
+out.cardMentions = card ? { prediction: /prediction/.test(card.innerText), notTracking: /not tracking/.test(card.innerText) } : null;
 view('framed');
 // the card may be scrolled: the lines are further down, so a second picture with the card's honesty block in view
 try { const sh = sr.shell && sr.shell.sheet && sr.shell.sheet(); if (sh && sh.set) { sh.set('full'); await sleep(1500); } } catch { /* a desktop has no sheet */ }
-try { const why = [...document.querySelectorAll('.sr-card *')].find((n) => n.children.length === 0 && /stand-in/.test(n.textContent)); if (why) { why.scrollIntoView({ block: 'center' }); await shot('hera-2-card-honesty', 'the lines that say prediction and stand-in', 1500); } } catch (e) { out.problems.push('scroll: ' + e); }
+try { const why = [...document.querySelectorAll('.sr-card *')].find((n) => n.children.length === 0 && /not tracking/.test(n.textContent)); if (why) { why.scrollIntoView({ block: 'center' }); await shot('hera-2-card-honesty', 'the honesty line: prediction, not tracking', 1500); } } catch (e) { out.problems.push('scroll: ' + e); }
+// the method, in "Sources for this record"
+try {
+  const head = document.querySelector('.sr-card [data-section="sources"] .sr-disc__head');
+  if (head) { if (head.getAttribute('aria-expanded') !== 'true') head.click(); await sleep(1500); const note = [...document.querySelectorAll('.sr-card .sr-card__source')].find((n) => /GM_Didy/.test(n.textContent)); out.sourceNote = note ? note.textContent.length : null; if (note) { note.scrollIntoView({ block: 'center' }); await shot('hera-2b-sources', 'the method under Sources for this record', 1500); } }
+} catch (e) { out.problems.push('sources: ' + e); }
 // 2. The dot as the app frames it, then closer.
 try { rig.flyTo({ distance: rig.state.distance * 0.2, ms: 0 }); } catch (e) { out.problems.push('closer: ' + e); }
 await shot('hera-3-dot-close', 'Hera, closer', 3000); view('closer');
