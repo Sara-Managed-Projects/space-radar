@@ -66,6 +66,18 @@ export const SKY_EVENTS = [
 "season": "december-solstice"
 },
 {
+"id": "ursids-2026",
+"kind": "meteor-shower",
+"start": "2026-12-22T22:13:26Z",
+"allDay": false,
+"link": {
+"t": "2026-12-22T22:00:00Z",
+"at": "moon"
+},
+"shower": "ursids",
+"zhr": 10
+},
+{
 "id": "full-moon-2026-12-24",
 "kind": "full-moon",
 "start": "2026-12-24T01:28:45Z",
