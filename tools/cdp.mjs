@@ -125,6 +125,9 @@ const PROFILE = arg('profile', '');
 // is set on the page's session and a worker's fetches are not in it). The app then has no internet
 // at all, whatever host it asks.
 const ONLY_LOCAL = process.argv.includes('--only-local');
+// look/mtnote only: --map-host=<name> sends that one name to this machine (a static build served as tree.spaceradar.ai,
+// so the platform's host check passes as on the real site).
+const MAP_HOST = (process.argv.find((a) => a.startsWith('--map-host=')) || '').slice(11);
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const profile = PROFILE || mkdtempSync(join(tmpdir(), 'cdp-'));
 const chrome = spawn(CHROME, [
@@ -140,6 +143,7 @@ const chrome = spawn(CHROME, [
   '--disable-backgrounding-occluded-windows', '--no-first-run', '--no-default-browser-check',
   ...(AUTOPLAY ? ['--autoplay-policy=no-user-gesture-required'] : []),
   ...(ONLY_LOCAL ? ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1'] : []),
+  ...(MAP_HOST ? [`--host-resolver-rules=MAP ${MAP_HOST} 127.0.0.1`] : []),
   'about:blank',
 ], { stdio: ['ignore', 'ignore', 'pipe'] });
 let chromeErr = '';

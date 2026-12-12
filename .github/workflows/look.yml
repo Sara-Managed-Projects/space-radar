@@ -305,9 +305,10 @@ jobs:
           [ "$PROBE" = "plans" ] && url="$url&lang=${SUBJECT:-en}"
           # look/mtnote only: a page-* probe looks at a plain kit page served from the ref's site/ (the tree, the journal), with the light
           # prelude (_page.js); the subject is the path, __ for / and BUILD for ?build=1.
-          case "$PROBE" in page-*) cat tests/probes/look/_page.js "tests/probes/look/$PROBE.js" > look-out/probe.js; p="${SUBJECT_RAW//__//}"; [ "$p" = BUILD ] && p="?build=1"; case "$p" in *.L-*) p="${p%.L-*}";; esac; url="http://127.0.0.1:8177/${p}";; esac
+          case "$PROBE" in page-*) cat tests/probes/look/_page.js "tests/probes/look/$PROBE.js" > look-out/probe.js; p="${SUBJECT_RAW//__//}"; p="${p//BUILD/?build=1}"; case "$p" in *.L-*) p="${p%.L-*}";; esac; host=127.0.0.1; case "$p" in *.spaceradar.ai/*|*.spaceradar.ai) host="${p%%/*}"; p="${p#"$host"}"; p="${p#/}"; flags_map="--map-host=$host";; esac; url="http://${host}:8177/${p}";; esac
           flags="--width=$WIDTH --height=$HEIGHT --block=celestrak.org,ll.thespacedevs.com --shot-dir=look-out"
           [ "$MOBILE" = "true" ] && flags="$flags --mobile"
+          [ -n "${flags_map:-}" ] && flags="$flags $flags_map"
           # forge #14: `boot-profile` is the boot under the CPU profiler; the file is kept with the pictures.
           [ "$PROBE" = "boot-profile" ] && flags="$flags --cpuprofile=look-out/boot.cpuprofile"
           echo "$url  $flags"
