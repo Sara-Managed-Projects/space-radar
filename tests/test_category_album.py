@@ -73,14 +73,20 @@ def problems(doc: dict) -> list:
             if not isinstance(a, str) and not sel and not a.get("name") and not view:
                 out.append(f"{cid}: {aid} is written as a map with no select, name or view")
             if view:
-                dist = [k for k in ("au", "mly", "gly") if isinstance(view.get(k), (int, float)) and view[k] > 0]
+                dist = [k for k in ("km", "au", "mly", "gly") if isinstance(view.get(k), (int, float)) and view[k] > 0]
                 around = str(view.get("around") or "")
                 if view.get("stage") not in stages | worlds:
                     out.append(f"{cid}: {aid}'s view stands on stage {view.get('stage')!r}, which no registry has")
                 if len(dist) != 1:
-                    out.append(f"{cid}: {aid}'s view needs one distance, au, mly or gly")
+                    out.append(f"{cid}: {aid}'s view needs one distance, km, au, mly or gly")
                 if not (around == "sun" or around in anyref or re.fullmatch(r"radec:-?[\d.]+,-?[\d.]+,[\d.]+", around)):
                     out.append(f"{cid}: {aid}'s view is round {around!r}: sun, a record or radec:<ra>,<dec>,<Gly>")
+                tilt = view.get("tilt")
+                if tilt is not None and not (isinstance(tilt, (int, float)) and 0 <= tilt < 90):
+                    out.append(f"{cid}: {aid}'s view tilt is not 0 to 90 degrees")
+                off = view.get("offset")
+                if off is not None and not (isinstance(off, list) and len(off) == 3 and all(isinstance(x, (int, float)) for x in off) and any(off)):
+                    out.append(f"{cid}: {aid}'s view offset is not three numbers")
                 if view.get("layer") and view["layer"] not in layers:
                     out.append(f"{cid}: {aid}'s view switches on layer {view['layer']}, which registry/layers.yaml does not have")
             if sel:

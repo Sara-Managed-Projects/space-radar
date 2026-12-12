@@ -28,6 +28,9 @@ const bare = (on) => {
 
 const layersOn = new Set();
 const LY_KM = 9.4607304725808e12, AU_KM = 1.495978707e8, OBL = 23.4392911 * Math.PI / 180;
+const PROP = await import(new URL('./js/propagate/index.js', document.baseURI).href);
+/** A record's place in the scene now: its `pos` when it carries one, else propagated (a site on the ground). */
+const sceneOf = (r) => { const t = sr.clock.now(); if (r.pos) return sr.stage.toScene(r.pos, 'sun-inertial', sr.stage.tMs); const p = PROP.propagate(r, t); return p ? sr.stage.toScene(p, p.frame, t) : null; };
 /** A sky direction (RA, Dec in degrees, J2000) as a unit vector in the scene's axes (as the desi probe does). */
 const dirOf = (ra, dec) => {
   const a = ra * Math.PI / 180, d = dec * Math.PI / 180;
@@ -46,7 +49,7 @@ async function stand(id, v) {
   try { if (sr.wantDeep) await sr.wantDeep(); } catch (e) { look.warns.push('wantDeep: ' + e); }
   sr.setStage(v.stage);
   await sleep(6000);
-  const km = v.au ? v.au * AU_KM : v.mly ? v.mly * 1e6 * LY_KM : v.gly * 1e9 * LY_KM;
+  const km = v.km ? v.km : v.au ? v.au * AU_KM : v.mly ? v.mly * 1e6 * LY_KM : v.gly * 1e9 * LY_KM;
   let target = sr.stage.toScene({ x: 0, y: 0, z: 0 }, 'sun-inertial', sr.stage.tMs);
   const around = String(v.around || 'sun');
   if (around.startsWith('radec:')) {
@@ -55,10 +58,29 @@ async function stand(id, v) {
     target = { x: d.x * u, y: d.y * u, z: d.z * u };
   } else if (around !== 'sun') {
     const r = sr.recordById(around);
-    if (!r || !r.pos) return null;
-    target = sr.stage.toScene(r.pos, 'sun-inertial', sr.stage.tMs);
+    if (!r) return null;
+    if (r.layer && !sr.isLayerOn(r.layer)) { sr.setLayerOn(r.layer, true); layersOn.add(r.layer); }
+    // A thing on a world's ground is shot in daylight: the clock goes to the hour of the next day when the Sun is highest over it.
+    if (v.sunlit && v.stage && sr.worlds.meshFor(v.stage)) {
+      const up = () => { const p = sceneOf(r); const c = sr.worlds.meshFor(v.stage).position; return unit({ x: p.x - c.x, y: p.y - c.y, z: p.z - c.z }); };
+      let best = null; const t0 = sr.clock.now();
+      for (let k = 0; k < 24; k++) { sr.clock.goTo(t0 + k * 3600e3); await sleep(150); const u = up(), s = sunward(v.stage); const c = u.x * s.x + u.y * s.y + u.z * s.z; if (!best || c > best.c) best = { c, t: t0 + k * 3600e3 }; }
+      sr.clock.goTo(best.t); await sleep(500);
+    }
+    if (v.select) { sr.select(r, { fly: true, undo: false }); await sleep(9000); }
+    target = sceneOf(r);
+    if (!target) return null;
+    if (v.up) {   // the camera over the site, along the world's up there, leaning by `offset`
+      const c = sr.worlds.meshFor(v.stage).position; const u = unit({ x: target.x - c.x, y: target.y - c.y, z: target.z - c.z });
+      // `tilt`: degrees from straight down, toward the ground's own horizon (a tangent there), so a dish shows its bowl
+      const tl = (Number.isFinite(v.tilt) ? v.tilt : 55) * Math.PI / 180;
+      let t = cross(u, { x: 0, y: 1, z: 0 }); if (Math.hypot(t.x, t.y, t.z) < 1e-6) t = cross(u, { x: 1, y: 0, z: 0 }); t = unit(t);
+      rig.flyTo({ targetScene: target, offset: unit(mix(u, Math.cos(tl), t, Math.sin(tl))), distance: km / sr.stage.unitKm, ms: 0 });
+      return { shown: `${v.stage}, ${km} km above ${around}`, how: 'view' };
+    }
   }
-  rig.flyTo({ targetScene: target, offset: unit({ x: 0.55, y: 0.45, z: 0.7 }), distance: km / sr.stage.unitKm, ms: 0 });
+  const o = Array.isArray(v.offset) && v.offset.length === 3 ? v.offset : [0.55, 0.45, 0.7];   // the side the camera stands on (a tilt for depth)
+  rig.flyTo({ targetScene: target, offset: unit({ x: o[0], y: o[1], z: o[2] }), distance: km / sr.stage.unitKm, ms: 0 });
   return { shown: `${v.stage}, ${v.au ? v.au + ' AU' : v.mly ? v.mly + ' Mly' : v.gly + ' Gly'} from ${around}`, how: 'view' };
 }
 async function show(entry) {
