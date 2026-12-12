@@ -34,7 +34,7 @@ version: 1
 #              satellite the registries do not (a `name` is also the album's caption, where the picture needs one to be read right). A member nothing yet shows as itself (the microwave background, the cosmic
 #              web, the heliosphere: each needs its own camera) is listed plainly and the probe reports it missing,
 #              or as {id, view}: a camera the probe stands where the app draws it ({stage, around: sun | a record id |
-#              "radec:<ra>,<dec>,<Gly>", one distance km | au | mly | gly, `sunlit` and `up` for a thing on a ground (the Sun high over it, the camera above it, leaning `tilt` degrees from straight down), `select` to select it first, an `offset` [x, y, z] for the side it stands on, and a `layer` to switch on}), as a visitor who flies there
+#              "radec:<ra>,<dec>,<Gly>", one distance km | au | mly | gly, `sunlit` and `up` for a thing on a ground (the Sun high over it, the camera above it, leaning `tilt` degrees from straight down), `select` to select it first, `labels: true` to keep the names the map writes over the scene (where a picture is dots without them), an `offset` [x, y, z] for the side it stands on, and a `layer` to switch on}), as a visitor who flies there
 #              sees it. tests/probes/look/album.js takes
 #              the pictures on a runner; tests/test_category_album.py holds every id to its class.
 #   note       the source note (the package's SR-PLAN-002 to -076, one per class), written by a person:
@@ -775,7 +775,7 @@ classes:
 
   - id: GALAXY_GROUP
     title: Galaxy groups and the local volume
-    album: [localvolume]
+    album: [{id: localvolume, name: "The Local Group from 14 million light-years: the Milky Way's swarm of dwarf galaxies (left) and Andromeda's (right), with the map's own names on.", view: {stage: local-group, around: sun, mly: 14, offset: [0.2, 0.9, 0.35], labels: true}}]
     renderer: [site/js/scene/deep/localvolume.js]
     honesty: measured
     fallback: The 800 galaxies as one tile of points.

@@ -1788,7 +1788,21 @@ export const VISUAL_CLASSES = [
 "title": "Galaxy groups and the local volume",
 "honesty": "measured",
 "album": [
-"localvolume"
+{
+"id": "localvolume",
+"name": "The Local Group from 14 million light-years: the Milky Way's swarm of dwarf galaxies (left) and Andromeda's (right), with the map's own names on.",
+"view": {
+"stage": "local-group",
+"around": "sun",
+"mly": 14,
+"offset": [
+0.2,
+0.9,
+0.35
+],
+"labels": true
+}
+}
 ],
 "members": {
 "catalogues": [
