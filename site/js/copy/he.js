@@ -1,9 +1,10 @@
 // he: Hebrew, the words of site/js/copy/en.js, en.later.js, en.facts.js and the Moments files (release 1.6.3, public translation issues).
 // Fetched by copy/index.js only when the page speaks Hebrew (?lang=he); hidden until a native reader has signed off (docs/TRANSLATING.md).
 //
-// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English and has NOT been read by a native speaker.
-// Until a second native speaker has read it and put their name in `review.by`, copy/lang.js keeps `reviewed: false`, so the page
-// speaks Hebrew only to a visitor who asks for it (?lang=he), and the language picker does not list it.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 //
 // CHOICES, so a reviewer can disagree with them:
 //   * Register: modern standard Hebrew, no niqqud, masculine/neutral imperative or infinitive (חקור, לחץ, גרור); no RLM/LRM or HTML.
@@ -3636,7 +3637,10 @@ export const COPY = {
     "title": "שפה",
     "close": "סגירה",
     "listLabel": "שפות",
-    "note": "הדף ייטען מחדש בשפה הזאת, באותה תצוגה. כל השפות מלבד אנגלית הן תרגום מכונה שנבדק מול האנגלית."
+    "note": "הדף ייטען מחדש בשפה הזאת, באותה תצוגה. כל השפות מלבד אנגלית הן תרגום מכונה שנבדק מול האנגלית.",
+    "machineNote": "תורגם במכונה מהמקור באנגלית.",
+    "machineEnglish": "המקור באנגלית",
+    "machineEnglishTitle": "לפתוח את התצוגה הזאת באנגלית"
   },
   "showMemory": {
     "note": "מה שתבחרו כאן נשמר בדפדפן הזה.",

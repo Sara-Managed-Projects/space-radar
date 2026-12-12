@@ -969,6 +969,8 @@ jobs:
       # Internal #310 (review of 16 Nov 2026): a language menu in the app, and the names of things in each language.
       - name: the language menu lists eleven languages by their own names, each a link to the same view, and keeps the choice
         run: node tests/test_language_menu.mjs
+      - name: "A machine translation says so: lang.js offered and review apart, the first visit's line with its English link, in every language (accuracy review, 12 Dec 2026)"
+        run: node tests/test_mtnote.mjs
       - name: in every language the Moon, Mars, the Sun, the Earth, the Milky Way and the station are found by its own words, and every layer has a name
         run: node tests/test_local_names.mjs
       # Review of 16 Nov 2026: What to show forgot its choices on a reload; Tonight's guessed place could be a continent off.
