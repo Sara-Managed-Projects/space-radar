@@ -1773,14 +1773,7 @@ export const VISUAL_CLASSES = [
 "title": "Quasars and active nuclei",
 "honesty": "illustrative",
 "album": [
-{
-"id": "exotic-3c-273",
-"view": {
-"stage": "local-group",
-"around": "exotic-3c-273",
-"mly": 0.7
-}
-}
+"exotic-3c-273"
 ],
 "members": {
 "exotics": [
@@ -1795,14 +1788,7 @@ export const VISUAL_CLASSES = [
 "title": "Galaxy groups and the local volume",
 "honesty": "measured",
 "album": [
-{
-"id": "localvolume",
-"view": {
-"stage": "local-group",
-"around": "sun",
-"mly": 25
-}
-}
+"localvolume"
 ],
 "members": {
 "catalogues": [
@@ -1841,14 +1827,7 @@ export const VISUAL_CLASSES = [
 "title": "The cosmic web",
 "honesty": "measured",
 "album": [
-{
-"id": "cosmic-web",
-"view": {
-"stage": "local-group",
-"around": "radec:185,32,2.2",
-"gly": 3
-}
-}
+"cosmic-web"
 ],
 "members": {
 "catalogues": [
@@ -1861,14 +1840,7 @@ export const VISUAL_CLASSES = [
 "title": "The microwave background and the horizon",
 "honesty": "measured",
 "album": [
-{
-"id": "cmb",
-"view": {
-"stage": "local-group",
-"around": "sun",
-"gly": 30
-}
-}
+"cmb"
 ],
 "members": {
 "catalogues": [

@@ -760,7 +760,7 @@ classes:
 
   - id: AGN_QUASAR
     title: Quasars and active nuclei
-    album: [{id: exotic-3c-273, view: {stage: local-group, around: exotic-3c-273, mly: 0.7}}]
+    album: [exotic-3c-273]
     renderer: [site/js/scene/glyphs.js, site/js/scene/stage.js, site/js/scene/deep/galclusters.js]
     honesty: illustrative
     fallback: A marker at its comoving distance, and the bright point of scene/deep/galclusters.js (a few instanced quads; no tier turns it off).
@@ -775,7 +775,7 @@ classes:
 
   - id: GALAXY_GROUP
     title: Galaxy groups and the local volume
-    album: [{id: localvolume, view: {stage: local-group, around: sun, mly: 25}}]
+    album: [localvolume]
     renderer: [site/js/scene/deep/localvolume.js]
     honesty: measured
     fallback: The 800 galaxies as one tile of points.
@@ -824,7 +824,7 @@ classes:
 
   - id: COSMIC_WEB
     title: The cosmic web
-    album: [{id: cosmic-web, view: {stage: local-group, around: "radec:185,32,2.2", gly: 3}}]
+    album: [cosmic-web]
     renderer: [site/js/scene/deep/desi.js, site/js/ui/surveyline.js]
     planned: "the simulated cosmic web beside the survey (internal #828, spec 0075 task 24) is not drawn yet; the DESI DR1 survey is (forge internal #21, was internal #826, task 23)"
     honesty: measured
@@ -841,7 +841,7 @@ classes:
 
   - id: CMB_AND_HORIZON
     title: The microwave background and the horizon
-    album: [{id: cmb, view: {stage: local-group, around: sun, gly: 30}}]
+    album: [cmb]
     renderer: [site/js/scene/shells.js, site/js/scene/deep/cmb.js]
     honesty: measured
     fallback: The horizon shell with its words; the CMB map as one textured sphere.
