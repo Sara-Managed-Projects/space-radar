@@ -12,7 +12,7 @@ const set = { source: 'set', latDeg: 51.51, lonDeg: -0.13, latRad: 51.51 * D, lo
 const guess = { ...set, source: 'guess' };
 const pass = (startH, peakDeg, extra = {}) => ({ startMs: now + startH * 3600e3, peakMs: now + startH * 3600e3 + 120e3, endMs: now + startH * 3600e3 + 240e3, peakEl: peakDeg * D, startAz: 315 * D, endAz: 135 * D, visible: true, sunlit: true, record: { id: STATION_ID }, ...extra });
 
-check(HOURS === 24 && STATION_ID === 'sat-25544', 'one day ahead, as the home line looks; Remind me for the ISS');
+check(HOURS === 48 && STATION_ID === 'sat-25544', 'two days ahead, the ISS');
 check(pickPass([], set, now) === null && pickPass(null, set, now) === null, 'no passes, no block');
 check(pickPass([pass(-1, 60)], set, now) === null, 'a pass already begun before now is not offered');
 const low = pass(3, 25);

@@ -22,7 +22,7 @@
 // DARKNESS is Astronomy Engine's, computed, never fetched: the end of civil twilight (Sun at -6
 // degrees, the rule predictPasses uses for "dark enough"), the Moon's lit fraction and its rise.
 
-import { offerable, pickPass } from './passpick.js';
+import { offerable } from './passpick.js';
 import * as Astronomy from '../../vendor/astronomy.js';
 import { COPY, t, fmt, timeText, compassWords, fistsWords } from '../copy/en.js';
 import '../copy/en.later.js';
@@ -43,12 +43,27 @@ export function guessFilter(passes, observer) {
   return offerable(passes, observer);
 }
 
-export { CREWED_WAIT_MS } from './passpick.js';
+import { CREWED_WAIT_MS } from './passpick.js';
+export { CREWED_WAIT_MS };
 
-/** The next pass worth looking up for: sky/passpick.js pickPass, the one rule the home's sentence and the first-visit card
- * use too. Null when there is none. */
+/** Classes offered only when nothing else is up (data/parsers.js classify: station, satellite, rocket, debris). */
+const LAST_RESORT = new Set(['rocket', 'debris']);
+const klassOf = (p) => (p && p.record && p.record.klass) || 'satellite';
+
+/**
+ * The next pass worth looking up for: still to end and visible, high enough for the place (sky/passpick.js offerable,
+ * the threshold the home's line and the first-visit card share); rocket bodies and debris only when nothing else is;
+ * otherwise the earliest, unless a crewed station starts within CREWED_WAIT_MS of it, which wins. Null when there is none.
+ */
 export function nextVisible(passes, observer, nowMs) {
-  return pickPass(passes, observer, nowMs);
+  const open = guessFilter(passes, observer)
+    .filter((p) => p.endMs > nowMs)
+    .sort((a, b) => a.startMs - b.startMs);
+  const worth = open.filter((p) => !LAST_RESORT.has(klassOf(p)));
+  const pool = worth.length ? worth : open;
+  const first = pool[0];
+  if (!first) return null;
+  return pool.find((p) => klassOf(p) === 'station' && p.startMs - first.startMs <= CREWED_WAIT_MS) || first;
 }
 
 /** 'coming' | 'up' | 'gone' for a pass at nowMs. */

@@ -28,9 +28,11 @@ check(offerable(all, guess).length === 1, 'for a guess, only the 52-degree pass 
 const card = cardPick(all, guess, now);
 const tonight = nextVisible(all, guess, now);
 const sentence = sentenceCandidates({ nowMs: now, items: all.map(asItem), observer: guess }).find((c) => c.id === 'pass');
-check(card === high && tonight === high, 'the card and Tonight pick the 52-degree ISS pass');
+check(card === high && tonight === high, 'the card and Tonight pick the 52-degree ISS pass, not the 30-degree satellite before it');
 check(sentence && sentence.tMs === high.startMs, `the home's line names the same pass (${sentence && new Date(sentence.tMs).toISOString()})`);
-check(pickPass(all, set, now) === low, 'a set place takes the first visible pass above 10 degrees, as before');
+check(pickPass(all, set, now) === low, 'a set place takes the station\'s first visible pass above 10 degrees, as the line did');
+const kosmos = { record: { id: 'sat-23087', klass: 'satellite' }, startMs: now + 2 * H, endMs: now + 2.1 * H, peakEl: 60 * D, visible: true };
+check(pickPass([kosmos, high], guess, now) === high, 'a crewed station before an earlier satellite: the newcomer sees the ISS');
 const none = sentenceCandidates({ nowMs: now, items: [low, mid].map(asItem), observer: guess });
 check(!none.some((c) => c.id === 'pass'), 'no pass good enough for a guess: no pass clause, never an invented time');
 check(cardPick([low, mid], guess, now) === null, 'and no card');

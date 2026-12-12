@@ -2,10 +2,12 @@
 // the first-visit card (ui/firstpass.js) and the Tonight view (sky/tonight.js nextVisible) all pick with it, so a newcomer
 // never sees two times for the same place. No imports: it sits in the boot graph beside the home's sentence.
 //
-// THE RULE. Visible (sunlit, your sky dark enough), high enough for how sure we are of the place (40 degrees for a place
-// guessed from the time zone, 10 for one set), still to end; rocket bodies and debris only when nothing else is; a crewed
-// station that starts within three hours of the earliest, else the earliest (Tonight's rule, unchanged). Null when none
-// qualifies: the caller says nothing rather than a time that is not worth looking up for.
+// THE RULE (pickPass, the home's line and the first-visit card). Visible (sunlit, your sky dark enough), high enough for
+// how sure we are of the place (40 degrees for a place guessed from the time zone, 10 for one set: `offerable`), still to
+// end; a crewed station first (the home's line always led with the station: ui/today.js's rule), else the earliest, rocket
+// bodies and debris only when nothing else is. Null when none qualifies: the caller says nothing rather than a time that
+// is not worth looking up for. The Tonight view keeps its own pick (a station only within three hours of the earliest)
+// over the same `offerable` passes.
 
 export const GUESS_MIN_PEAK_DEG = 40;
 export const SET_MIN_PEAK_DEG = 10;
@@ -40,5 +42,5 @@ export function pickPass(passes, observer, nowMs) {
   const pool = worth.length ? worth : open;
   const first = pool[0];
   if (!first) return null;
-  return pool.find((p) => klassOf(p) === 'station' && startOf(p) - startOf(first) <= CREWED_WAIT_MS) || first;
+  return pool.find((p) => klassOf(p) === 'station') || first;
 }

@@ -14,6 +14,9 @@ await until(() => window.__srLayersReady, 30000);
 await sleep(2000);
 await sr.welcome.show();
 await until(() => document.querySelector('.sr-welcome__pass'), 15000);
+// the home's first line and the card must name the same pass (sky/passpick.js): wait for the line to say a pass, then keep both
+await until(() => /passes over you/.test((document.querySelector('.sr-sentence__text') || {}).textContent || ''), 20000);
+out.homeLine = (document.querySelector('.sr-sentence__text') || {}).textContent || null;
 const box = document.querySelector('.sr-welcome__pass');
 await sleep(1200);
 const el = document.querySelector('.sr-welcome');
