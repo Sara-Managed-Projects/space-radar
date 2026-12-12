@@ -293,8 +293,8 @@ jobs:
           [ "$PROBE" = "funnel" ] && url="https://www.spaceradar.ai/?sw=0"
           [ "$HOLD" = "true" ] && url="$url&look=1"
           # A probe's subject rides in the query under a name the app does not read (ui/urlstate.js KEYS).
-          # look/mtnote only: a subject ending in @<code> also sets the page's language (the model probe in German).
-          case "$SUBJECT" in *@*) url="$url&lang=${SUBJECT##*@}"; SUBJECT="${SUBJECT%@*}";; esac
+          # look/mtnote only: a subject ending in .L-<code> also sets the page's language (the model probe in German).
+          case "$SUBJECT" in *.L-*) url="$url&lang=${SUBJECT##*.L-}"; SUBJECT="${SUBJECT%.L-*}";; esac
           [ -n "$SUBJECT" ] && url="$url&lookSubject=$SUBJECT"
           # 0077 W1-e: the `language` probe looks at the Spanish page (js/copy/lang.js reads ?lang=).
           [ "$PROBE" = "language" ] && url="$url&lang=es"
