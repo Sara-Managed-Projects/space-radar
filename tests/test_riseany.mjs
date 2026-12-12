@@ -19,6 +19,9 @@ const NOW = Date.UTC(2026, 9, 8, 12, 0, 0);
 const PLACES = [['London', 51.5, -0.1], ['Sydney', -33.9, 151.2], ['Quito', -0.2, -78.5]];
 let worst = 0;
 let cases = 0;
+// A 36-hour scan at 5 minutes is at most 433 asks of the direction, plus a few dozen to refine each
+// crossing (87 for Mars from London, 334 for Jupiter from Sydney); a scan at the 30 s fine step would be 4 320.
+const ASKS_MAX = 600;
 
 for (const body of ['Mars', 'Jupiter']) {
   const eqjAt = (ms) => { const v = Astronomy.GeoVector(body, new Date(ms), true); return { x: v.x, y: v.y, z: v.z }; };
@@ -63,10 +66,14 @@ check(south && !south.upNow && south.never && south.riseMs === null, 'and does n
 // No place, no direction, a propagator that gives nothing: null, never a made-up time.
 check(riseHighestSetOf(polaris, null, NOW) === null && riseHighestSetOf(polaris, { latDeg: NaN, lonDeg: 0 }, NOW) === null, 'no place is null');
 check(riseHighestSetOf(() => null, { latDeg: 51.5, lonDeg: 0 }, NOW) === null && riseHighestSetOf(null, { latDeg: 51.5, lonDeg: 0 }, NOW) === null, 'no direction is null');
+// The cost is counted in asks of the direction (ASKS_MAX), which a busy machine does not change. Real
+// time only has a ceiling far above any loaded machine (one solve took 455 ms on a laptop at load 600).
+let asks = 0;
 const t0 = performance.now();
-riseHighestSetOf((ms) => { const v = Astronomy.GeoVector('Mars', new Date(ms), true); return { x: v.x, y: v.y, z: v.z }; }, { latDeg: 51.5, lonDeg: -0.1 }, NOW);
+riseHighestSetOf((ms) => { asks += 1; const v = Astronomy.GeoVector('Mars', new Date(ms), true); return { x: v.x, y: v.y, z: v.z }; }, { latDeg: 51.5, lonDeg: -0.1 }, NOW);
 const ms = performance.now() - t0;
-check(ms < 400, `one solve stays cheap (${ms.toFixed(0)} ms)`);
+check(asks > 0 && asks <= ASKS_MAX, `one solve stays cheap: ${asks} asks of the direction (at most ${ASKS_MAX})`);
+check(ms < 15000, `and it ends in seconds, not minutes (${ms.toFixed(0)} ms)`);
 
 if (problems.length) { console.error('riseany FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
 console.log(`riseany ok: ${cases} rise and set times for Mars and Jupiter from London, Sydney and Quito agree with the astronomy library's own search (worst ${Math.round(worst / 1000)} s); a thing near the pole never sets or never rises; ${ms.toFixed(0)} ms a solve`);
