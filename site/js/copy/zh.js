@@ -1,9 +1,10 @@
 // zh: Chinese (Simplified), the words of site/js/copy/en.js, en.later.js, en.facts.js and the Moments files (release 1.6.3, public translation issues).
 // Fetched by copy/index.js only when the page speaks Chinese (Simplified) (?lang=zh); hidden until a native reader has signed off (docs/TRANSLATING.md).
 //
-// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English and has NOT been read by a native speaker.
-// Until a second native speaker has read it and put their name in `review.by`, copy/lang.js keeps `reviewed: false`, so the page
-// speaks Chinese (Simplified) only to a visitor who asks for it (?lang=zh), and the language picker does not list it.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 //
 // CHOICES, so a reviewer can disagree with them:
 //   * Script and register: Simplified Chinese (zh-Hans), mainland terms, full-width punctuation, plain written style for a 14-year-old; the reader is addressed as 你 (informal), never 您.
@@ -839,6 +840,8 @@ export const COPY = {
     "hero": {
       "label": "三个数字",
       "missing": "—",
+      "million": "百万{u}",
+      "billion": "十亿{u}",
       "captions": {
         "altitude": "高 {u}",
         "away": "距离 {u}",
@@ -3629,7 +3632,10 @@ export const COPY = {
     "title": "语言",
     "close": "关闭",
     "listLabel": "语言",
-    "note": "页面会用那种语言重新加载，视图不变。除英语外，其他语言都是机器翻译，并对照英语检查过。"
+    "note": "页面会用那种语言重新加载，视图不变。除英语外，其他语言都是机器翻译，并对照英语检查过。",
+    "machineNote": "由机器从英文原文翻译。",
+    "machineEnglish": "英文原文",
+    "machineEnglishTitle": "以英文打开此视图"
   },
   "showMemory": {
     "note": "你在这里的选择会保存在这个浏览器里。",
@@ -3661,6 +3667,15 @@ export const COPY = {
     "rocket": "火箭发射：{name}",
     "opens": "点按打开它的卡片",
     "train": "新的 {n} 颗 Starlink 列车，将在{when}从你头顶飞过"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "初次访问",
@@ -6512,13 +6527,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} 是 {planet} 的卫星",
-    "leadBackwards": "{name} 是 {planet} 的卫星，其公转方向与 {planet} 自转方向相反",
+    "leadBackwards": "{name} 是 {planet} 的卫星，其公转方向与 {planet} 自己绕太阳公转的方向相反（逆行）",
     "leadFar": "{name} 是 {parent} 的卫星",
     "leadFarKnown": "{name} 是 {parent} 的卫星，发现于 {year} 年",
     "leadAsteroid": "{name} 是小行星 {parent} 的卫星",
     "leadAsteroidKnown": "{name} 是小行星 {parent} 的卫星，发现于 {year} 年",
     "leadFarWorld": "{name} 是遥远天体 {parent} 的卫星",
     "across": "直径约 {n} km",
+    "acrossRange": "直径约 {lo} 至 {hi} km",
     "acrossAtMost": "直径不足 {n} km",
     "lap": "绕行一周需 {n}",
     "lapDays": "{n} 天",
@@ -6560,8 +6576,8 @@ Object.assign(COPY, {
       "placeLost": "未知：同类卫星在 {epoch} 之后一年内与 JPL 的位置相差最多 {deg}°",
       "placeUnchecked": "未知：JPL 目前没有该卫星的位置",
       "sameAsParent": "绘制于其母天体处：JPL 没有其绕行轨道",
-      "backwards": "与行星自转方向相反",
-      "forwards": "与行星自转方向相同"
+      "backwards": "与行星自己绕太阳公转的方向相反（逆行）",
+      "forwards": "与行星自己绕太阳公转的方向相同"
     },
     "orbitKnown": "轨道为 JPL 于 {epoch} 给出的卫星星历轨道，卫星按 JPL 的平均周期沿其运行；同类卫星（周期 100 天或以上、太阳对其轨道影响不大）于 {days} 与 JPL 核对，共 {n} 颗，其中没有一颗偏离 JPL 所给位置超过 {deg}°",
     "orbitKnownLost": "轨道为 JPL 于 {epoch} 给出的卫星星历轨道，属实；按 JPL 的平均周期运行时，同类卫星（周期很短，或太阳对轨道影响很大）在一年内偏离 JPL 所给位置达 {deg}°，因此该卫星在轨道上的确切位置未知，轨道上的标记为示意",

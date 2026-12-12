@@ -1,9 +1,10 @@
 // hi: Hindi, the words of site/js/copy/en.js, en.later.js, en.facts.js and the Moments files (release 1.6.3, public translation issues).
 // Fetched by copy/index.js only when the page speaks Hindi (?lang=hi); hidden until a native reader has signed off (docs/TRANSLATING.md).
 //
-// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English and has NOT been read by a native speaker.
-// Until a second native speaker has read it and put their name in `review.by`, copy/lang.js keeps `reviewed: false`, so the page
-// speaks Hindi only to a visitor who asks for it (?lang=hi), and the language picker does not list it.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 //
 // CHOICES, so a reviewer can disagree with them:
 //   * Register: plain spoken Hindi, impersonal or aap-form, no "tum"; short sentences for read-aloud trips.
@@ -840,6 +841,8 @@ export const COPY = {
     "hero": {
       "label": "तीन संख्याओं में",
       "missing": "—",
+      "million": "मिलियन {u}",
+      "billion": "अरब {u}",
       "captions": {
         "altitude": "{u} ऊपर",
         "away": "{u} दूर",
@@ -3630,7 +3633,10 @@ export const COPY = {
     "title": "भाषा",
     "close": "बंद करें",
     "listLabel": "भाषाएँ",
-    "note": "पेज उसी दृश्य के साथ उस भाषा में दोबारा खुलेगा। अंग्रेज़ी को छोड़कर हर भाषा मशीन से किया गया अनुवाद है, जिसे अंग्रेज़ी से मिलाकर जाँचा गया है।"
+    "note": "पेज उसी दृश्य के साथ उस भाषा में दोबारा खुलेगा। अंग्रेज़ी को छोड़कर हर भाषा मशीन से किया गया अनुवाद है, जिसे अंग्रेज़ी से मिलाकर जाँचा गया है।",
+    "machineNote": "अंग्रेज़ी मूल से मशीन द्वारा अनूदित।",
+    "machineEnglish": "अंग्रेज़ी मूल",
+    "machineEnglishTitle": "यह दृश्य अंग्रेज़ी में खोलें"
   },
   "showMemory": {
     "note": "यहाँ आप जो चुनते हैं, वह इसी ब्राउज़र में रखा जाता है।",
@@ -3662,6 +3668,15 @@ export const COPY = {
     "rocket": "रॉकेट प्रक्षेपण: {name}",
     "opens": "इसका कार्ड खोलने के लिए दबाएँ",
     "train": "{n} की नई Starlink रेल, {when} आपके ऊपर"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "पहली बार",
@@ -6509,13 +6524,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} {planet} का एक उपग्रह है",
-    "leadBackwards": "{name} {planet} का एक उपग्रह है, जो उस दिशा के विपरीत परिक्रमा करता है जिस दिशा में {planet} घूमता है",
+    "leadBackwards": "{name} {planet} का एक उपग्रह है, जो {planet} की सूर्य के चारों ओर अपनी ही गति की दिशा के विपरीत परिक्रमा करता है (वक्री)",
     "leadFar": "{name} {parent} का एक उपग्रह है",
     "leadFarKnown": "{name} {parent} का एक उपग्रह है, {year} में खोजा गया",
     "leadAsteroid": "{name} क्षुद्रग्रह {parent} का एक उपग्रह है",
     "leadAsteroidKnown": "{name} क्षुद्रग्रह {parent} का एक उपग्रह है, {year} में खोजा गया",
     "leadFarWorld": "{name} दूरस्थ पिंड {parent} का एक उपग्रह है",
     "across": "लगभग {n} km व्यास",
+    "acrossRange": "लगभग {lo} से {hi} km व्यास",
     "acrossAtMost": "{n} km से कम व्यास",
     "lap": "एक परिक्रमा में {n} लगते हैं",
     "lapDays": "{n} दिन",
@@ -6557,8 +6573,8 @@ Object.assign(COPY, {
       "placeLost": "ज्ञात नहीं: {epoch} के एक वर्ष के भीतर इसी प्रकार के उपग्रह JPL की स्थिति से {deg}° तक दूर थे",
       "placeUnchecked": "ज्ञात नहीं: JPL के पास अभी इसकी कोई स्थिति नहीं है",
       "sameAsParent": "इसके मूल पिंड पर बनाई गई: JPL के पास इसके चारों ओर कोई कक्षा नहीं है",
-      "backwards": "ग्रह के घूर्णन के विपरीत",
-      "forwards": "ग्रह के घूर्णन के अनुसार"
+      "backwards": "ग्रह की सूर्य के चारों ओर अपनी ही गति की दिशा के विपरीत (वक्री)",
+      "forwards": "ग्रह की सूर्य के चारों ओर अपनी ही गति की दिशा में"
     },
     "orbitKnown": "कक्षा {epoch} के लिए JPL की है, उपग्रह एफ़िमेरिस से, और उपग्रह JPL के औसत आवर्तकाल से उस पर चलता है; इस प्रकार के उपग्रह (100 दिन या उससे अधिक की परिक्रमा, ऐसी कक्षा जिसे सूर्य बहुत कम मोड़ता है) {days} को JPL से मिलाए गए थे, उनमें से {n}, और उनमें से कोई भी JPL द्वारा बताई गई जगह से {deg}° से अधिक दूर नहीं था",
     "orbitKnownLost": "कक्षा {epoch} के लिए JPL की है, उपग्रह एफ़िमेरिस से, और वह वास्तविक है; JPL के औसत आवर्तकाल से चलाए जाने पर, इस प्रकार के उपग्रह (तेज़ परिक्रमा, या ऐसी कक्षा जिसे सूर्य ज़ोर से मोड़ता है) एक वर्ष के भीतर JPL द्वारा बताई गई जगह से {deg}° तक दूर थे, इसलिए यह उपग्रह कक्षा पर कहाँ है, यह हमें ज्ञात नहीं है, और उस पर का चिह्न उदाहरण के रूप में है",

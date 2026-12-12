@@ -1,9 +1,10 @@
 // ar: Arabic, the words of site/js/copy/en.js, en.later.js, en.facts.js and the Moments files (release 1.6.3, public translation issues).
 // Fetched by copy/index.js only when the page speaks Arabic (?lang=ar); hidden until a native reader has signed off (docs/TRANSLATING.md).
 //
-// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English and has NOT been read by a native speaker.
-// Until a second native speaker has read it and put their name in `review.by`, copy/lang.js keeps `reviewed: false`, so the page
-// speaks Arabic only to a visitor who asks for it (?lang=ar), and the language picker does not list it.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 //
 // CHOICES, so a reviewer can disagree with them:
 //   * (none recorded)
@@ -839,6 +840,8 @@ export const COPY = {
     "hero": {
       "label": "في ثلاثة أرقام",
       "missing": "—",
+      "million": "مليون {u}",
+      "billion": "مليار {u}",
       "captions": {
         "altitude": "{u} للأعلى",
         "away": "{u} بعيدًا",
@@ -3629,7 +3632,10 @@ export const COPY = {
     "title": "اللغة",
     "close": "إغلاق",
     "listLabel": "اللغات",
-    "note": "تُحمَّل الصفحة من جديد بتلك اللغة، على العرض نفسه. كل اللغات عدا الإنجليزية ترجمة آلية روجعت على الإنجليزية."
+    "note": "تُحمَّل الصفحة من جديد بتلك اللغة، على العرض نفسه. كل اللغات عدا الإنجليزية ترجمة آلية روجعت على الإنجليزية.",
+    "machineNote": "ترجمة آلية من الأصل الإنجليزي.",
+    "machineEnglish": "الأصل الإنجليزي",
+    "machineEnglishTitle": "افتح هذا العرض بالإنجليزية"
   },
   "showMemory": {
     "note": "ما تختاره هنا يُحفظ في هذا المتصفح.",
@@ -3661,6 +3667,15 @@ export const COPY = {
     "rocket": "إطلاق صاروخ: {name}",
     "opens": "اضغط لبطاقته",
     "train": "قطار Starlink جديد من {n} فوقك {when}"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "الزيارة الأولى",
@@ -6512,13 +6527,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} قمر لكوكب {planet}",
-    "leadBackwards": "{name} قمر لكوكب {planet}، يدور في الاتجاه المعاكس لدوران {planet}",
+    "leadBackwards": "{name} قمر لكوكب {planet}، يدور حوله عكس مسار {planet} نفسه حول الشمس (حركة رجعية)",
     "leadFar": "{name} قمر لـ {parent}",
     "leadFarKnown": "{name} قمر لـ {parent}، اكتُشف عام {year}",
     "leadAsteroid": "{name} قمر للكويكب {parent}",
     "leadAsteroidKnown": "{name} قمر للكويكب {parent}، اكتُشف عام {year}",
     "leadFarWorld": "{name} قمر للعالم البعيد {parent}",
     "across": "قطره نحو {n} km",
+    "acrossRange": "قطره نحو {lo} إلى {hi} km",
     "acrossAtMost": "قطره أقل من {n} km",
     "lap": "يستغرق {n} ليدور دورة كاملة",
     "lapDays": "{n} أيام",
@@ -6560,8 +6576,8 @@ Object.assign(COPY, {
       "placeLost": "غير معروف: بلغت أقمار من فئته انحرافًا يصل إلى {deg}° عن موضع JPL خلال عام من {epoch}",
       "placeUnchecked": "غير معروف: ليس لدى JPL موضع له الآن",
       "sameAsParent": "مرسوم عند جرمه الأم: ليس لدى JPL مدار حوله",
-      "backwards": "عكس دوران الكوكب",
-      "forwards": "مع دوران الكوكب"
+      "backwards": "عكس مسار الكوكب نفسه حول الشمس (حركة رجعية)",
+      "forwards": "مع مسار الكوكب نفسه حول الشمس"
     },
     "orbitKnown": "المدار هو مدار JPL لعام {epoch}، من إفيميريس الأقمار، ويُحمل القمر عليه بالفترة المتوسطة لـ JPL؛ وقد جرى التحقق من أقمار من هذا النوع (دورة 100 يوم أو أكثر، ومدار لا تنحني به الشمس كثيرًا) على JPL في {days}، وعددها {n}، ولم يبعد أيٌّ منها عن موضع JPL أكثر من {deg}°",
     "orbitKnownLost": "المدار هو مدار JPL لعام {epoch}، من إفيميريس الأقمار، وهو حقيقي؛ وبحمل القمر عليه بالفترة المتوسطة لـ JPL، بلغت أقمار من هذا النوع (دورة سريعة، أو مدار تنحني به الشمس بقوة) انحرافًا يصل إلى {deg}° عن موضع JPL خلال عام، لذلك لا نعرف موضع هذا القمر على مداره، والعلامة عليه توضيحية",

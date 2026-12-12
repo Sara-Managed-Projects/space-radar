@@ -1,10 +1,10 @@
 // fr: French (France), the words of site/js/copy/en.js, en.later.js and en.facts.js (public #525, spec 0077 W2-f).
 // Fetched by copy/index.js only when the page speaks French (?lang=fr). docs/TRANSLATING.md says how it was made.
 //
-// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English, aiming at natural
-// French and not a word-for-word copy, and has NOT been read by a native speaker yet. Until a second native
-// speaker has read it and put their name in `review.by`, copy/lang.js keeps `reviewed: false`, so the page
-// speaks French only to a visitor who asks for it (?lang=fr), never from the browser's language.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 // The checker prints this status in its table: node scripts/check-translation.mjs --table
 //
 // CHOICES, so a reviewer can disagree with them:
@@ -954,6 +954,8 @@ export const COPY = {
     "hero": {
       "label": "En trois chiffres",
       "missing": "—",
+      "million": "millions de {u}",
+      "billion": "milliards de {u}",
       "captions": {
         "altitude": "{u} d’altitude",
         "away": "à {u}",
@@ -3697,7 +3699,10 @@ export const COPY = {
     "title": "Langue",
     "close": "Fermer",
     "listLabel": "Langues",
-    "note": "La page se recharge dans cette langue, sur la même vue. Toutes les langues sauf l’anglais sont des traductions automatiques relues face à l’anglais."
+    "note": "La page se recharge dans cette langue, sur la même vue. Toutes les langues sauf l’anglais sont des traductions automatiques relues face à l’anglais.",
+    "machineNote": "Traduit automatiquement de l’original anglais.",
+    "machineEnglish": "Original anglais",
+    "machineEnglishTitle": "Ouvrir cette vue en anglais"
   },
   "showMemory": {
     "note": "Ce que tu choisis ici est gardé dans ce navigateur.",
@@ -3729,6 +3734,15 @@ export const COPY = {
     "rocket": "Lancement de fusée : {name}",
     "opens": "appuie pour sa fiche",
     "train": "Nouveau train Starlink de {n}, il te survole {when}"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "Première visite",
@@ -6611,13 +6625,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} est une lune de {planet}",
-    "leadBackwards": "{name} est une lune de {planet}, qui tourne dans le sens inverse de la rotation de {planet}",
+    "leadBackwards": "{name} est une lune de {planet}, qui tourne à contre-sens du trajet de {planet} autour du Soleil (rétrograde)",
     "leadFar": "{name} est une lune de {parent}",
     "leadFarKnown": "{name} est une lune de {parent}, découverte en {year}",
     "leadAsteroid": "{name} est une lune de l’astéroïde {parent}",
     "leadAsteroidKnown": "{name} est une lune de l’astéroïde {parent}, découverte en {year}",
     "leadFarWorld": "{name} est une lune du monde lointain {parent}",
     "across": "environ {n} km de diamètre",
+    "acrossRange": "environ {lo} à {hi} km de diamètre",
     "acrossAtMost": "moins de {n} km de diamètre",
     "lap": "qui met {n} pour faire un tour",
     "lapDays": "{n} jours",
@@ -6659,8 +6674,8 @@ Object.assign(COPY, {
       "placeLost": "inconnue : les lunes de sa famille se sont trouvées jusqu’à {deg}° de la position du JPL dans l’année suivant {epoch}",
       "placeUnchecked": "inconnue : le JPL n’a pas de position pour elle aujourd’hui",
       "sameAsParent": "dessinée sur son corps parent : le JPL ne dispose d’aucune orbite autour d’elle",
-      "backwards": "à contre-rotation de la planète",
-      "forwards": "dans le sens de la rotation de la planète"
+      "backwards": "à contre-sens du trajet de la planète autour du Soleil (rétrograde)",
+      "forwards": "dans le sens du trajet de la planète autour du Soleil"
     },
     "orbitKnown": "l’orbite est celle du JPL pour {epoch}, d’après l’éphéméride des satellites, et la lune est entraînée le long de celle-ci à la période moyenne du JPL ; les lunes de ce type (un tour de 100 jours ou plus, une orbite que le Soleil courbe peu) ont été vérifiées par rapport au JPL le {days}, {n} d’entre elles, et aucune n’était à plus de {deg}° de l’endroit où le JPL la place",
     "orbitKnownLost": "l’orbite est celle du JPL pour {epoch}, d’après l’éphéméride des satellites, et elle est réelle ; entraînées à la période moyenne du JPL, les lunes de ce type (un tour rapide, ou une orbite fortement courbée par le Soleil) ont été à plus de {deg}° de l’endroit où le JPL les place dans l’année, si bien que la position de cette lune sur son orbite nous est inconnue et que la marque est illustrative",

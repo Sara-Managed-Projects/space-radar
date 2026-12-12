@@ -1,9 +1,10 @@
 // he: Hebrew, the words of site/js/copy/en.js, en.later.js, en.facts.js and the Moments files (release 1.6.3, public translation issues).
 // Fetched by copy/index.js only when the page speaks Hebrew (?lang=he); hidden until a native reader has signed off (docs/TRANSLATING.md).
 //
-// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English and has NOT been read by a native speaker.
-// Until a second native speaker has read it and put their name in `review.by`, copy/lang.js keeps `reviewed: false`, so the page
-// speaks Hebrew only to a visitor who asks for it (?lang=he), and the language picker does not list it.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 //
 // CHOICES, so a reviewer can disagree with them:
 //   * Register: modern standard Hebrew, no niqqud, masculine/neutral imperative or infinitive (חקור, לחץ, גרור); no RLM/LRM or HTML.
@@ -846,6 +847,8 @@ export const COPY = {
     "hero": {
       "label": "בשלושה מספרים",
       "missing": "—",
+      "million": "מיליון {u}",
+      "billion": "מיליארד {u}",
       "captions": {
         "altitude": "{u} למעלה",
         "away": "במרחק {u}",
@@ -3636,7 +3639,10 @@ export const COPY = {
     "title": "שפה",
     "close": "סגירה",
     "listLabel": "שפות",
-    "note": "הדף ייטען מחדש בשפה הזאת, באותה תצוגה. כל השפות מלבד אנגלית הן תרגום מכונה שנבדק מול האנגלית."
+    "note": "הדף ייטען מחדש בשפה הזאת, באותה תצוגה. כל השפות מלבד אנגלית הן תרגום מכונה שנבדק מול האנגלית.",
+    "machineNote": "תורגם במכונה מהמקור באנגלית.",
+    "machineEnglish": "המקור באנגלית",
+    "machineEnglishTitle": "לפתוח את התצוגה הזאת באנגלית"
   },
   "showMemory": {
     "note": "מה שתבחרו כאן נשמר בדפדפן הזה.",
@@ -3668,6 +3674,15 @@ export const COPY = {
     "rocket": "שיגור רקטה: {name}",
     "opens": "לחצו לכרטיס שלו",
     "train": "רכבת Starlink חדשה של {n}, מעליכם {when}"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "ביקור ראשון",
@@ -6519,13 +6534,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} הוא ירח של {planet}",
-    "leadBackwards": "{name} הוא ירח של {planet}, שמקיף בכיוון ההפוך לסיבוב של {planet}",
+    "leadBackwards": "{name} הוא ירח של {planet}, שמקיף בכיוון ההפוך למסלולו של {planet} עצמו סביב השמש (רטרוגרדי)",
     "leadFar": "{name} הוא ירח של {parent}",
     "leadFarKnown": "{name} הוא ירח של {parent}, שנמצא ב-{year}",
     "leadAsteroid": "{name} הוא ירח של האסטרואיד {parent}",
     "leadAsteroidKnown": "{name} הוא ירח של האסטרואיד {parent}, שנמצא ב-{year}",
     "leadFarWorld": "{name} הוא ירח של העולם הרחוק {parent}",
     "across": "בקוטר של כ-{n} km",
+    "acrossRange": "בקוטר של כ-{lo} עד {hi} km",
     "acrossAtMost": "בקוטר של פחות מ-{n} km",
     "lap": "מקיף תוך {n}",
     "lapDays": "{n} ימים",
@@ -6567,8 +6583,8 @@ Object.assign(COPY, {
       "placeLost": "לא ידוע: ירחים מסוגו סטו עד {deg}° מהמיקום של JPL בתוך שנה מ-{epoch}",
       "placeUnchecked": "לא ידוע: ל-JPL אין כרגע מיקום עבורו",
       "sameAsParent": "מצויר בגוף האם שלו: ל-JPL אין מסלול סביבו",
-      "backwards": "נגד סיבוב הכוכב",
-      "forwards": "עם סיבוב הכוכב"
+      "backwards": "נגד מסלולו של הכוכב עצמו סביב השמש (רטרוגרדי)",
+      "forwards": "עם מסלולו של הכוכב עצמו סביב השמש"
     },
     "orbitKnown": "המסלול הוא של JPL ל-{epoch}, מתוך האפמריס של הלוויינים, והירח נגרר לאורכו לפי התקופה הממוצעת של JPL; ירחים מסוג זה (הקפה של 100 ימים או יותר, מסלול שהשמש מעקמת מעט) נבדקו מול JPL ב-{days}, {n} מהם, ואף אחד מהם לא היה רחוק יותר מ-{deg}° ממקומו לפי JPL",
     "orbitKnownLost": "המסלול הוא של JPL ל-{epoch}, מתוך האפמריס של הלוויינים, והוא אמיתי; כשנגררים לפי התקופה הממוצעת של JPL, ירחים מסוג זה (הקפה מהירה, או מסלול שהשמש מעקמת בחוזקה) סטו עד {deg}° ממקומם לפי JPL בתוך שנה, ולכן איננו יודעים היכן הירח הזה נמצא על המסלול, והסימון עליו להמחשה",
