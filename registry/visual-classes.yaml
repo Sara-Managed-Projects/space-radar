@@ -775,7 +775,7 @@ classes:
 
   - id: GALAXY_GROUP
     title: Galaxy groups and the local volume
-    album: [{id: localvolume, view: {stage: local-group, around: "radec:10.68,41.27,0.0012", mly: 2.2, offset: [0.15, 0.95, 0.25]}}]
+    album: [localvolume]
     renderer: [site/js/scene/deep/localvolume.js]
     honesty: measured
     fallback: The 800 galaxies as one tile of points.
