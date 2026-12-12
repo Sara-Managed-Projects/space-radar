@@ -40,7 +40,8 @@ export function pickPass(passes, observer, nowMs) {
   return nextVisible((passes || []).filter((p) => p && p.startMs > nowMs), observer, nowMs) || null;
 }
 
-/** The reminders page with this pass: ?add=pass:<norad>:<startMs>:<from>-<to>&from=firstpass, and the city's name when the
+/** The reminders page with this pass: add = pass:<norad>:<startMs>:<from>-<to>, the sign-up trigger "firstpass" (the
+ * account site's own parameter, not the map's channel tag), and the city's name when the
  * place has one from the map's own list (the line about Pro names it). No coordinates: the reminder needs only the pass. */
 export function remindHref(pass, observer, lang = 'en') {
   const key = `pass:25544:${Math.round(pass.startMs)}:${dir8(pass.startAz)}-${dir8(pass.endAz)}`;
