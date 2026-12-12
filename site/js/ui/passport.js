@@ -26,8 +26,9 @@
 // visit, each time, and that is correct (req 7). The stamp is then left off the end card rather
 // than counted from a memory that will not outlive the tab.
 //
-// CAPPED. VISITED_CAP places (the oldest dropped) and TRIPS_CAP trips: at about 30 bytes a place
-// the record stays under 12 kB, a five-hundredth of what a browser gives a site.
+// CAPPED. VISITED_CAP places (the oldest dropped) and TRIPS_CAP trips: at about 30 to 40 bytes a place
+// the record stays under 90 kB, a fiftieth of what a browser gives a site (2000 places, the stamps a Pro account keeps;
+// internal services/accounts/passport.py and platform/src/sync.js hold the same number).
 //
 // Fetched after the first visit has settled, or when a trip starts (main.js ctx.wantPassport).
 
@@ -41,7 +42,7 @@ import { bridgeSeen } from './platform-bridge.js'; // internal #549: the platfor
 
 export { isPlace };
 export const KEY = 'sr:passport';
-export const VISITED_CAP = 300;
+export const VISITED_CAP = 2000;
 export const TRIPS_CAP = 60;
 /**
  * SEEN WITH YOUR OWN EYES (public #395). A tick the visitor sets on a thing's card: "I saw this".

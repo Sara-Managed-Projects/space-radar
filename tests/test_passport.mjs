@@ -50,7 +50,7 @@ check(P.KEY === 'sr:passport', 'one key, sr:passport');
   for (let i = 0; i < P.TRIPS_CAP + 5; i += 1) p = P.recordStop(p, `trip-${i}`, 1, 5, now + i);
   check(Object.keys(p.trips).length === P.TRIPS_CAP && !p.trips['trip-0'], `and the trips at ${P.TRIPS_CAP}`);
   const bytes = JSON.stringify(p).length;
-  check(bytes < 16000, `a full passport is ${bytes} bytes: small`);
+  check(bytes < 90000, `a full passport is ${bytes} bytes: small`);
   check(P.recordVisit(P.emptyPassport(), 'x'.repeat(200), now).visited['x'.repeat(200)] === undefined && P.placesSeen(P.recordVisit(P.emptyPassport(), '', now)) === 0, 'an id that is not an id is not kept');
 }
 
