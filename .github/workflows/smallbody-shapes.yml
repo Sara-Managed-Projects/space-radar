@@ -1,0 +1,113 @@
+name: smallbody-shapes
+
+# SMALL-BODY SHAPES ON A RUNNER (collection A1, 11 Dec 2026; the laptop load rule: Blender and bakes run on GitHub).
+#
+# Push a branch named `shapes/<anything>`. The runner:
+#   1. builds the six illustrative kinds at full resolution in Blender (tools/blender/small_bodies.py, about 330 000 triangles each);
+#   2. fetches Bennu's OSIRIS-REx laser-altimeter shape model (OLA v21, Daly et al.; NASA Scientific Visualization Studio 5069,
+#      public domain) into a folder of its own, and prints its size and SHA-256;
+#   3. runs scripts/gen_smallbody_shapes.py on them: simplified to each body's budget, the full model's relief baked into an
+#      object-space normal map, the kinds' mottling into a colour map;
+#   4. uploads the PLAIN files (scripts/gen_smallbody_shapes.py --plain) and scripts/data/smallbody-shapes.json as `smallbody-out`.
+# The author packs them with the project's one packing path, light work: `node tools/blender/pack-glb.mjs --keep-uv in.glb out.glb`
+# (gltf-transform; run from a folder with its packages). Packing on the runner gave 4 kB files on 11 Dec (not yet understood). Nothing is committed.
+on:
+  push:
+    branches: ["shapes/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smallbody-shapes-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BLENDER_URL: "https://download.blender.org/release/Blender4.5/blender-4.5.9-linux-x64.tar.xz"
+  BLENDER_SHA256: "dcdc3eca6c9825bb35a8033b689c053f3cb5a9b0cd2a61b2eac2a49436b4ad3d"
+  SVS_ID: "5069"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: The generator's libraries, in a throwaway virtual environment
+        run: |
+          set -euo pipefail
+          python -m venv /tmp/V
+          /tmp/V/bin/pip install -q "numpy<2" "scipy<1.13" fast_simplification==0.1.7 xatlas==0.0.11 pillow==10.4.0
+      - name: Blender
+        run: |
+          set -euo pipefail
+          # download.blender.org sometimes refuses a runner (403); two of Blender's listed mirrors, and the SHA-256 below decides
+          ok=0
+          for u in "$BLENDER_URL" "https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.9-linux-x64.tar.xz" "https://mirror.clarkson.edu/blender/release/Blender4.5/blender-4.5.9-linux-x64.tar.xz"; do
+            if curl -sSfL --retry 3 --retry-delay 10 "$u" -o /tmp/blender.tar.xz; then ok=1; echo "Blender from $u"; break; fi
+          done
+          [ "$ok" = 1 ] || { echo "::error::no mirror gave Blender"; exit 1; }
+          echo "$BLENDER_SHA256  /tmp/blender.tar.xz" | sha256sum -c -
+          mkdir -p /opt/blender && tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 >/dev/null
+      - name: The six kinds at full resolution
+        env:
+          BLENDER: /opt/blender/blender
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/src/a1
+          tools/blender/run.sh tools/blender/small_bodies.py /tmp/src/a1 > /tmp/a1.log 2>&1 || { tail -50 /tmp/a1.log; exit 1; }
+          grep BODY /tmp/a1.log
+          [ "$(ls /tmp/src/a1/*-hi.obj | wc -l)" -eq 6 ] || { echo "::error::expected six full-resolution kinds"; exit 1; }
+      - name: Bennu's shape model, from NASA SVS, into a folder of its own
+        id: bennu
+        continue-on-error: true   # SVS answers 503 at times: the kinds are still built, and the summary says Bennu was not
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/src/bennu
+          curl -sSfL -A "space-radar shape build" "https://svs.gsfc.nasa.gov/api/$SVS_ID" -o /tmp/svs.json
+          python3 - <<'PY' > /tmp/bennu.url
+          import json
+          d = json.load(open('/tmp/svs.json'))
+          found = []
+          def walk(o):
+              if isinstance(o, dict):
+                  for k in ('url', 'file_url', 'filename'):
+                      u = o.get(k)
+                      if isinstance(u, str) and u.lower().endswith(('.obj', '.glb')) and 'bennu' in u.lower():
+                          found.append((u, json.dumps(o)[:300]))
+                  for v in o.values(): walk(v)
+              elif isinstance(o, list):
+                  for v in o: walk(v)
+          walk(d)
+          # the registry names one file: OLA v21, very-high (its SHA-256 is checked below)
+          pick = [u for u, _ in found if 'ola_v21' in u.lower() and 'very-high' in u.lower()]
+          if not pick: raise SystemExit('no Bennu model on SVS ' + str(len(found)))
+          u = pick[0]
+          print(u.replace('http://', 'https://', 1) if u.startswith('http') else 'https://svs.gsfc.nasa.gov' + u)
+          PY
+          echo "Bennu source: $(cat /tmp/bennu.url)" | tee -a "$GITHUB_STEP_SUMMARY"
+          curl -sSfL -A "space-radar shape build" "$(cat /tmp/bennu.url)" -o /tmp/src/bennu/bennu-ola-v21.glb
+          ls -l /tmp/src/bennu/bennu-ola-v21.glb | tee -a "$GITHUB_STEP_SUMMARY"
+          sha256sum /tmp/src/bennu/bennu-ola-v21.glb | tee -a "$GITHUB_STEP_SUMMARY"
+          # the file registry/models.yaml asteroid-bennu describes, and no other
+          echo "3fb1ab134535ccba6aba92dc33331d6fd6f6a2785ca9f87e89c04f223cca92bb  /tmp/src/bennu/bennu-ola-v21.glb" | sha256sum -c - \
+            || { rm -f /tmp/src/bennu/bennu-ola-v21.glb; echo "Bennu NOT built: the SVS file is not the one the registry names" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+      - name: Simplify, bake, write
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/out/site
+          cp -r scripts /tmp/out/scripts
+          ONLY=""; [ -s /tmp/src/bennu/bennu-ola-v21.glb ] && ONLY="bennu" || echo "Bennu NOT built: SVS did not answer" | tee -a "$GITHUB_STEP_SUMMARY"
+          /tmp/V/bin/python -I scripts/gen_smallbody_shapes.py --plain --src /tmp/src --out /tmp/out/site --only $ONLY \
+            smallbody-spinning-top smallbody-contact-binary smallbody-elongated smallbody-cratered smallbody-diamond smallbody-wedge | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smallbody-out
+          path: |
+            /tmp/out/site/models/
+            /tmp/out/scripts/data/smallbody-shapes.json
+          retention-days: 14

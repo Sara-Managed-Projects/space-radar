@@ -1862,6 +1862,7 @@ export const COPY = {
       arrokoth: 'New Horizons’ pictures cover the side it flew past; the other side is inferred, not photographed, and the colour is its albedo map in a red tint',
       radar: 'the shape is built from radar echoes, not pictures: its outline is measured and its finest detail is not',
       comet: 'the shape is Rosetta’s, from more than 20 000 pictures over two years, and the whole surface is covered',
+      osirisrex: 'the shape is OSIRIS-REx’s, from its laser altimeter’s measurements over the whole surface; the boulders and the ridge are measured', // A1
       cassini: 'the shape is built from Cassini’s pictures and is typically uncertain by well under half a kilometre; any part of it Cassini did not see is the fit’s, not photographed', // 0079 B2
     },
     objectRelief: 'the model is simplified, and the fine relief on it is the full model’s own, baked into the surface',
