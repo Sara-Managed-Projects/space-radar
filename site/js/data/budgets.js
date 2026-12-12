@@ -102,7 +102,7 @@ export const BUDGETS = {
   "state_of_space_frozen_bytes": 12000,
   "socrates_range_bytes": 400000,
   "dsn_lines_draw_calls": 1,
-  "launch_archive_bytes": 650000,
+  "launch_archive_bytes": 680000,
   "sky_calendar_mirror_bytes": 14000,
   "eclipse_2027_places_bytes": 24000,
   "neo_browser_bytes": 560000,

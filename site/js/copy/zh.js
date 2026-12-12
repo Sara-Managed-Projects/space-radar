@@ -7541,7 +7541,7 @@ COPY.yourStar.leftNear = "你今晚看到的它的光，是在{when}出发的：
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "目录",
-  "launches": "1957 年以来的每一次发射",
+  "launches": "1957 年以来的每一次轨道与深空发射",
   "calendar": "星空日历",
   "eclipse": "2027 年 8 月 2 日日食：我能看到吗？",
   "asteroids": "近地小行星",
@@ -7550,7 +7550,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "目录",
   "titles": {
-    "launches": "1957 年以来的每一次发射",
+    "launches": "1957 年以来的每一次轨道与深空发射",
     "calendar": "星空日历",
     "eclipse": "2027 年 8 月 2 日日食",
     "asteroids": "近地小行星",
@@ -7578,8 +7578,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "自 Sputnik 1 号以来共有 {n} 次轨道发射尝试。选一次，飞到它的发射场。",
-  "tableLabel": "轨道发射尝试",
+  "lead": "自 Sputnik 1 号以来共有 {n} 次发射尝试，进入地球轨道或飞向更远处。选一次，飞到它的发射场。",
+  "tableLabel": "发射尝试",
   "columns": {
     "date": "日期 (UTC)",
     "vehicle": "火箭",

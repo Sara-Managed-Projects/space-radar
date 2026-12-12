@@ -1,4 +1,4 @@
-// ui/launcharchive.js -- every orbital launch attempt since 1957, from GCAT (forge #551): a catalogue of ui/catalogue.js.
+// ui/launcharchive.js -- every launch attempt into Earth orbit or beyond since 1957, from GCAT (forge #551): a catalogue of ui/catalogue.js.
 //
 // Contract: mountLaunchArchive(pane, ctx, api) -> Promise<{ show(arg), hide() }>
 //   arg   what a `cat=launches:<arg>` link asks for: a year ('1969') or a decade ('1960s'); anything else is any time
