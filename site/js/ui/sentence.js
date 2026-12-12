@@ -4,7 +4,7 @@
 // Also exported, pure, for tests/test_sentence.mjs:
 //   MAX_CHARS
 //   moonClause(nowMs) -> candidate | null
-//   sentenceCandidates({nowMs, items, crew, station, storms, launched}) -> [candidate], best first
+//   sentenceCandidates({nowMs, items, crew, station, storms, launched, observer}) -> [candidate], best first
 //     candidate = {id, score, clause, source, act, record?, tMs?, title}
 //   compose(candidates, maxChars) -> {text, parts: [candidate], sources: [string]} | null
 //   sentenceInput(ctx, launched) -> the input above, read off the map
@@ -37,6 +37,7 @@ import { COPY, t, fmt, timeText } from '../copy/en.js';
 import '../copy/en.later.js';
 import { whenText } from './next.js';
 import { isJunk } from '../sky/tonightbest.js';
+import { pickPass } from '../sky/passpick.js';
 import { labelName } from './labels.js';
 
 /** docs/ui-guide.md section 4: no chrome sentence is longer. */
@@ -79,15 +80,17 @@ const sameLocalDay = (a, b) => new Date(a).toDateString() === new Date(b).toDate
  *   not known; `station` is the record a press on the crew clause goes to; `launched` is the
  *   last-30-days layer's count and its newest record.
  */
-export function sentenceCandidates({ nowMs, items = [], crew = null, station = null, storms = [], launched = null, live = true, moon: moonOf = moonClause } = {}) {
+export function sentenceCandidates({ nowMs, items = [], crew = null, station = null, storms = [], launched = null, live = true, moon: moonOf = moonClause, observer = null } = {}) {
   const S = COPY.sentence;
   if (!Number.isFinite(nowMs)) return [];
   const out = [];
   const future = (Array.isArray(items) ? items : []).filter((it) => it && Number.isFinite(it.tMs) && it.tMs >= nowMs - 60e3).sort((a, b) => a.tMs - b.tMs);
 
-  // The next pass over your place: a station's first, never a spent stage (ui/today.js's rule).
+  // The next pass over your place, never a spent stage, picked by the one rule the first-visit card and Tonight use
+  // (sky/passpick.js): for a place guessed from the time zone only a 40-degree pass, so a newcomer sees one time; none
+  // that qualifies, no pass clause (the sentence says something else, never an invented time).
   const passes = future.filter((it) => it.kind === 'pass' && it.record && it.tMs - nowMs < DAY && !isJunk(it.record));
-  const pass = passes.find((it) => it.record.klass === 'station') || passes[0];
+  const pass = pickPass(passes, observer, nowMs);
   if (pass) {
     const name = S.names[pass.record.id] || labelName(pass.record) || pass.record.name;
     out.push({ id: 'pass', score: 100, clause: t(S.pass, { name, when: whenText(pass.tMs, nowMs) }), source: S.sources.pass, act: 'select', record: pass.record, tMs: pass.tMs, title: pass.record.name });
@@ -179,6 +182,7 @@ export function sentenceInput(ctx, launched = null) {
     nowMs,
     live,
     items,
+    observer: read(() => ctx.observer || null, null),
     crew: read(() => (ctx.explore && typeof ctx.explore.crew === 'function' ? ctx.explore.crew() : null), null),
     station: read(() => (typeof ctx.recordById === 'function' ? ctx.recordById(STATION_ID) : null), null),
     storms: read(() => (typeof ctx.recordsFor === 'function' ? ctx.recordsFor('storms') || [] : []), []),

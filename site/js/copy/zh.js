@@ -840,6 +840,8 @@ export const COPY = {
     "hero": {
       "label": "三个数字",
       "missing": "—",
+      "million": "百万{u}",
+      "billion": "十亿{u}",
       "captions": {
         "altitude": "高 {u}",
         "away": "距离 {u}",
@@ -3665,6 +3667,15 @@ export const COPY = {
     "rocket": "火箭发射：{name}",
     "opens": "点按打开它的卡片",
     "train": "新的 {n} 颗 Starlink 列车，将在{when}从你头顶飞过"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "初次访问",
@@ -6516,13 +6527,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} 是 {planet} 的卫星",
-    "leadBackwards": "{name} 是 {planet} 的卫星，其公转方向与 {planet} 自转方向相反",
+    "leadBackwards": "{name} 是 {planet} 的卫星，其公转方向与 {planet} 自己绕太阳公转的方向相反（逆行）",
     "leadFar": "{name} 是 {parent} 的卫星",
     "leadFarKnown": "{name} 是 {parent} 的卫星，发现于 {year} 年",
     "leadAsteroid": "{name} 是小行星 {parent} 的卫星",
     "leadAsteroidKnown": "{name} 是小行星 {parent} 的卫星，发现于 {year} 年",
     "leadFarWorld": "{name} 是遥远天体 {parent} 的卫星",
     "across": "直径约 {n} km",
+    "acrossRange": "直径约 {lo} 至 {hi} km",
     "acrossAtMost": "直径不足 {n} km",
     "lap": "绕行一周需 {n}",
     "lapDays": "{n} 天",
@@ -6564,8 +6576,8 @@ Object.assign(COPY, {
       "placeLost": "未知：同类卫星在 {epoch} 之后一年内与 JPL 的位置相差最多 {deg}°",
       "placeUnchecked": "未知：JPL 目前没有该卫星的位置",
       "sameAsParent": "绘制于其母天体处：JPL 没有其绕行轨道",
-      "backwards": "与行星自转方向相反",
-      "forwards": "与行星自转方向相同"
+      "backwards": "与行星自己绕太阳公转的方向相反（逆行）",
+      "forwards": "与行星自己绕太阳公转的方向相同"
     },
     "orbitKnown": "轨道为 JPL 于 {epoch} 给出的卫星星历轨道，卫星按 JPL 的平均周期沿其运行；同类卫星（周期 100 天或以上、太阳对其轨道影响不大）于 {days} 与 JPL 核对，共 {n} 颗，其中没有一颗偏离 JPL 所给位置超过 {deg}°",
     "orbitKnownLost": "轨道为 JPL 于 {epoch} 给出的卫星星历轨道，属实；按 JPL 的平均周期运行时，同类卫星（周期很短，或太阳对轨道影响很大）在一年内偏离 JPL 所给位置达 {deg}°，因此该卫星在轨道上的确切位置未知，轨道上的标记为示意",
@@ -7529,7 +7541,7 @@ COPY.yourStar.leftNear = "你今晚看到的它的光，是在{when}出发的：
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "目录",
-  "launches": "1957 年以来的每一次发射",
+  "launches": "1957 年以来的每一次轨道与深空发射",
   "calendar": "星空日历",
   "eclipse": "2027 年 8 月 2 日日食：我能看到吗？",
   "asteroids": "近地小行星",
@@ -7538,7 +7550,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "目录",
   "titles": {
-    "launches": "1957 年以来的每一次发射",
+    "launches": "1957 年以来的每一次轨道与深空发射",
     "calendar": "星空日历",
     "eclipse": "2027 年 8 月 2 日日食",
     "asteroids": "近地小行星",
@@ -7566,8 +7578,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "自 Sputnik 1 号以来共有 {n} 次轨道发射尝试。选一次，飞到它的发射场。",
-  "tableLabel": "轨道发射尝试",
+  "lead": "自 Sputnik 1 号以来共有 {n} 次发射尝试，进入地球轨道或飞向更远处。选一次，飞到它的发射场。",
+  "tableLabel": "发射尝试",
   "columns": {
     "date": "日期 (UTC)",
     "vehicle": "火箭",

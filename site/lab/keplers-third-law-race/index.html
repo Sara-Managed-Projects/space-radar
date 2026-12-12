@@ -54,11 +54,11 @@
 </div></footer>
 <!-- /chrome:footer -->
 <!-- Sources
-Sources, read on 2026-11-05:
+Sources, read on 2026-12-12:
  JPL, "Approximate Positions of the Planets", Table 1 (https://ssd.jpl.nasa.gov/planets/approx_pos.html), semi-major axis a (au): Mercury 0.38709927, Venus 0.72333566, EM Bary 1.00000261, Mars 1.52371034, Jupiter 5.20288700, Saturn 9.53667594, Uranus 19.18916464, Neptune 30.06992276.
- NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/), row "Orbital Period (days)": Mercury 88.0, Venus 224.7, Earth 365.2, Mars 687.0, Jupiter 4331, Saturn 10,747, Uranus 30,687, Neptune 60,190 (the sheet's older 30,589 and 59,800 are short by 0.3% and 0.65%; the 60,190-day year is the JPL value NASA gives on science.nasa.gov/neptune/facts). Years = days / 365.2.
+ NASA Planetary Fact Sheet, the SIDEREAL orbit period rows of the single-planet pages (https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html and the same for the others), days: Mercury 87.969, Venus 224.701, Earth 365.256, Mars 686.980, Jupiter 4,332.589, Saturn 10,755.699. These are not the 'Orbital Period' row of the summary table (4331, 10,747), which is the tropical period. Uranus 30,687 and Neptune 60,190 are kept from the earlier reading (science.nasa.gov); the fact sheet's sidereal rows give 30,685.4 and 60,189.0, within 0.006% of them. Years = days / 365.256, the sidereal year, so Earth reads 1.000.
  Wikipedia, "Kepler's laws of planetary motion" (https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion): the third law, the ratio of the square of the orbital period to the cube of the semi-major axis is the same for all objects orbiting the same primary.
-Check by hand (Neptune): P = 60,190 / 365.2 = 164.8 yr; a^3 = 30.0699^3 = 27,191; P^2 = 27,162; P^2 / a^3 = 0.999, within 0.1% of 1. The rule alone gives P = 30.07^1.5 = 164.9 yr. The page computes every row the same way (all eight lie between 0.998 and 1.001).
+Check by hand (Saturn): P = 10,755.699 / 365.256 = 29.447 yr; a^3 = 9.53668^3 = 867.3; P^2 = 867.1; P^2 / a^3 = 1.000. Neptune: P = 60,190 / 365.256 = 164.8 yr; a^3 = 30.0699^3 = 27,189; P^2 = 27,155; P^2 / a^3 = 0.999. The rule alone gives P = 30.07^1.5 = 164.9 yr. The page computes every row the same way (all eight lie between 0.999 and 1.000).
 Radii: drawn as the square root of a (sqrt scale, so Neptune fits); each planet turns by 360 degrees per period P, so the relative speeds are true.
 -->
 <script>
@@ -68,10 +68,10 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-system,"Segoe UI",sans-serif',Y0=430,Y1=1440,MINPX=34;
 // ============================================ 1. THE SIMULATOR (yours) ============================================
-// Planets: name, semi-major axis a (au, JPL Table 1), orbital period (days, NASA fact sheet), colour. Years = days / 365.2.
-const PL=[['Mercury',0.38709927,88.0,'#b8b8b8'],['Venus',0.72333566,224.7,'#f0c987'],['Earth',1.00000261,365.2,'#4a90e2'],['Mars',1.52371034,687.0,'#d9694a'],['Jupiter',5.202887,4331,'#d9a066'],['Saturn',9.53667594,10747,'#e8d09a'],['Uranus',19.18916464,30687,'#8fd8e0'],['Neptune',30.06992276,60190,'#5b7cff']];
+// Planets: name, semi-major axis a (au, JPL Table 1), sidereal orbital period (days, NASA fact sheet and JPL), colour. Years = days / 365.256.
+const PL=[['Mercury',0.38709927,87.969,'#b8b8b8'],['Venus',0.72333566,224.701,'#f0c987'],['Earth',1.00000261,365.256,'#4a90e2'],['Mars',1.52371034,686.98,'#d9694a'],['Jupiter',5.202887,4332.589,'#d9a066'],['Saturn',9.53667594,10755.699,'#e8d09a'],['Uranus',19.18916464,30687,'#8fd8e0'],['Neptune',30.06992276,60190,'#5b7cff']];
 const CX=540,CY=760,RMAX=290,KR=RMAX/Math.sqrt(30.06992276);   // orbit radius in pixels = KR * sqrt(a)
-const yr=p=>p[2]/365.2,ratio=p=>yr(p)*yr(p)/Math.pow(p[1],3);   // period in years; Kepler: P^2 / a^3 = 1
+const yr=p=>p[2]/365.256,ratio=p=>yr(p)*yr(p)/Math.pow(p[1],3);   // period in years; Kepler: P^2 / a^3 = 1
 const SIM={
  dur:14,reveal:7,hook:'FARTHER OUT,|SLOWER AROUND',
  honest:'Circular orbits, radii squeezed (square-root scale) so Neptune fits, time sped up. Periods and distances are from NASA and JPL.',

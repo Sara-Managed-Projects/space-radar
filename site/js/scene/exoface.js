@@ -44,7 +44,7 @@
 // additive draw); 2 adds two octaves and finer storms. No post-processing pass (tests/test_contract.mjs).
 
 import * as THREE from '../../vendor/three.module.min.js';
-import { COPY, t } from '../copy/en.js';
+import { COPY, t, fmt } from '../copy/en.js';
 import '../copy/en.later.js';
 
 // --- the pure part -------------------------------------------------------------------------------
@@ -536,8 +536,8 @@ export function imaginedWorld(n) {
 export function twoFigures(x) {
   if (!(x > 0)) return COPY.exoface.missing;
   if (x >= 9.95) return String(Math.round(x));
-  if (x >= 0.995) return x.toFixed(1);
-  return String(Math.round(x * 100) / 100);
+  if (x >= 0.995) return fmt.num(x, 1); // the language's decimal sign
+  return fmt.tidy(x, 2);
 }
 
 function yearWords(periodDays) {

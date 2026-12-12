@@ -840,6 +840,8 @@ export const COPY = {
     "hero": {
       "label": "في ثلاثة أرقام",
       "missing": "—",
+      "million": "مليون {u}",
+      "billion": "مليار {u}",
       "captions": {
         "altitude": "{u} للأعلى",
         "away": "{u} بعيدًا",
@@ -3665,6 +3667,15 @@ export const COPY = {
     "rocket": "إطلاق صاروخ: {name}",
     "opens": "اضغط لبطاقته",
     "train": "قطار Starlink جديد من {n} فوقك {when}"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "الزيارة الأولى",
@@ -6516,13 +6527,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} قمر لكوكب {planet}",
-    "leadBackwards": "{name} قمر لكوكب {planet}، يدور في الاتجاه المعاكس لدوران {planet}",
+    "leadBackwards": "{name} قمر لكوكب {planet}، يدور حوله عكس مسار {planet} نفسه حول الشمس (حركة رجعية)",
     "leadFar": "{name} قمر لـ {parent}",
     "leadFarKnown": "{name} قمر لـ {parent}، اكتُشف عام {year}",
     "leadAsteroid": "{name} قمر للكويكب {parent}",
     "leadAsteroidKnown": "{name} قمر للكويكب {parent}، اكتُشف عام {year}",
     "leadFarWorld": "{name} قمر للعالم البعيد {parent}",
     "across": "قطره نحو {n} km",
+    "acrossRange": "قطره نحو {lo} إلى {hi} km",
     "acrossAtMost": "قطره أقل من {n} km",
     "lap": "يستغرق {n} ليدور دورة كاملة",
     "lapDays": "{n} أيام",
@@ -6564,8 +6576,8 @@ Object.assign(COPY, {
       "placeLost": "غير معروف: بلغت أقمار من فئته انحرافًا يصل إلى {deg}° عن موضع JPL خلال عام من {epoch}",
       "placeUnchecked": "غير معروف: ليس لدى JPL موضع له الآن",
       "sameAsParent": "مرسوم عند جرمه الأم: ليس لدى JPL مدار حوله",
-      "backwards": "عكس دوران الكوكب",
-      "forwards": "مع دوران الكوكب"
+      "backwards": "عكس مسار الكوكب نفسه حول الشمس (حركة رجعية)",
+      "forwards": "مع مسار الكوكب نفسه حول الشمس"
     },
     "orbitKnown": "المدار هو مدار JPL لعام {epoch}، من إفيميريس الأقمار، ويُحمل القمر عليه بالفترة المتوسطة لـ JPL؛ وقد جرى التحقق من أقمار من هذا النوع (دورة 100 يوم أو أكثر، ومدار لا تنحني به الشمس كثيرًا) على JPL في {days}، وعددها {n}، ولم يبعد أيٌّ منها عن موضع JPL أكثر من {deg}°",
     "orbitKnownLost": "المدار هو مدار JPL لعام {epoch}، من إفيميريس الأقمار، وهو حقيقي؛ وبحمل القمر عليه بالفترة المتوسطة لـ JPL، بلغت أقمار من هذا النوع (دورة سريعة، أو مدار تنحني به الشمس بقوة) انحرافًا يصل إلى {deg}° عن موضع JPL خلال عام، لذلك لا نعرف موضع هذا القمر على مداره، والعلامة عليه توضيحية",
@@ -7529,7 +7541,7 @@ COPY.yourStar.leftNear = "الضوء الذي تراه منه الليلة غا�
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "الفهارس",
-  "launches": "كل إطلاق منذ 1957",
+  "launches": "كل إطلاق إلى المدار والفضاء السحيق منذ 1957",
   "calendar": "تقويم السماء",
   "eclipse": "كسوف 2 أغسطس 2027: هل سأراه؟",
   "asteroids": "الكويكبات القريبة من الأرض",
@@ -7538,7 +7550,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "الفهارس",
   "titles": {
-    "launches": "كل إطلاق منذ 1957",
+    "launches": "كل إطلاق إلى المدار والفضاء السحيق منذ 1957",
     "calendar": "تقويم السماء",
     "eclipse": "كسوف 2 أغسطس 2027",
     "asteroids": "الكويكبات القريبة من الأرض",
@@ -7566,8 +7578,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} محاولة إطلاق مداري منذ سبوتنيك 1. اختر واحدة لتطير إلى موقع إطلاقها.",
-  "tableLabel": "محاولات الإطلاق المداري",
+  "lead": "{n} محاولة إطلاق منذ سبوتنيك 1، إلى مدار الأرض وما بعده. اختر واحدة لتطير إلى موقع إطلاقها.",
+  "tableLabel": "محاولات الإطلاق",
   "columns": {
     "date": "التاريخ (UTC)",
     "vehicle": "الصاروخ",

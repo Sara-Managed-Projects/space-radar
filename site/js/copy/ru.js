@@ -855,6 +855,8 @@ export const COPY = {
     "hero": {
       "label": "В трёх числах",
       "missing": "—",
+      "million": "млн {u}",
+      "billion": "млрд {u}",
       "captions": {
         "altitude": "{u} высоты",
         "away": "{u} от нас",
@@ -3680,6 +3682,15 @@ export const COPY = {
     "rocket": "Запуск ракеты: {name}",
     "opens": "нажмите — откроется карточка",
     "train": "Новая цепочка Starlink из {n}, над вами {when}"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "Первый визит",
@@ -6531,13 +6542,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} — спутник {planet}",
-    "leadBackwards": "{name} — спутник {planet}, обращающийся в направлении, противоположном вращению {planet}",
+    "leadBackwards": "{name} — спутник {planet}, обращающийся в направлении, противоположном движению {planet} вокруг Солнца (обратное движение)",
     "leadFar": "{name} — спутник {parent}",
     "leadFarKnown": "{name} — спутник {parent}, открыт в {year} году",
     "leadAsteroid": "{name} — спутник астероида {parent}",
     "leadAsteroidKnown": "{name} — спутник астероида {parent}, открыт в {year} году",
     "leadFarWorld": "{name} — спутник далёкого тела {parent}",
     "across": "около {n} км в поперечнике",
+    "acrossRange": "около {lo}–{hi} км в поперечнике",
     "acrossAtMost": "менее {n} км в поперечнике",
     "lap": "полный оборот занимает {n}",
     "lapDays": "{n} суток",
@@ -6579,8 +6591,8 @@ Object.assign(COPY, {
       "placeLost": "неизвестно: спутники его типа отклонялись от положения JPL до {deg}° в течение года после {epoch}",
       "placeUnchecked": "неизвестно: у JPL сейчас нет его положения",
       "sameAsParent": "нарисован у своего центрального тела: JPL не приводит вокруг него орбиты",
-      "backwards": "против вращения планеты",
-      "forwards": "по вращению планеты"
+      "backwards": "против движения планеты вокруг Солнца (обратное движение)",
+      "forwards": "по движению планеты вокруг Солнца"
     },
     "orbitKnown": "орбита — по данным JPL на {epoch}, из эфемериды спутников, и спутник движется по ней со средним периодом JPL; спутники такого рода (оборот 100 суток и более, орбита, которую Солнце сильно не искривляет) проверялись по JPL на {days}, {n} из них, и ни один не отклонялся от положения JPL больше чем на {deg}°",
     "orbitKnownLost": "орбита — по данным JPL на {epoch}, из эфемериды спутников, и она настоящая; при движении со средним периодом JPL спутники такого рода (быстрый оборот или орбита, которую Солнце сильно искривляет) отклонялись на {deg}° от положения JPL в течение года, поэтому где именно этот спутник на орбите, нам неизвестно, а отметка на ней условна",
@@ -7544,7 +7556,7 @@ COPY.yourStar.leftNear = "Свет, который вы видите от неё
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "Каталоги",
-  "launches": "Все запуски с 1957 года",
+  "launches": "Все запуски на орбиту и в дальний космос с 1957 года",
   "calendar": "Небесный календарь",
   "eclipse": "Затмение 2 августа 2027 года: увижу ли я его?",
   "asteroids": "Околоземные астероиды",
@@ -7553,7 +7565,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "Каталоги",
   "titles": {
-    "launches": "Все запуски с 1957 года",
+    "launches": "Все запуски на орбиту и в дальний космос с 1957 года",
     "calendar": "Небесный календарь",
     "eclipse": "Затмение 2 августа 2027 года",
     "asteroids": "Околоземные астероиды",
@@ -7581,8 +7593,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} попыток орбитального запуска со времён «Спутника-1». Выберите одну, чтобы полететь к месту старта.",
-  "tableLabel": "Попытки орбитального запуска",
+  "lead": "Попыток запуска со времён «Спутника-1»: {n} — на околоземную орбиту и дальше. Выберите одну, чтобы полететь к месту старта.",
+  "tableLabel": "Попытки запуска",
   "columns": {
     "date": "Дата (UTC)",
     "vehicle": "Ракета",

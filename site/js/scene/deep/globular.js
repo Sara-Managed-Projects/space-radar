@@ -45,7 +45,7 @@
 import { stage } from '../stage.js';
 import { STAR_LIGHT_GLSL } from '../stretch.js';
 import { starTint } from '../starfield.js';
-import { COPY, t } from '../../copy/en.js';
+import { COPY, t, fmt } from '../../copy/en.js';
 import '../../copy/en.later.js';
 
 /** Under the Measured look (scene/exposure.js MEASURED_RULES): the points are the record's model or its catalogue members, and nothing moves. */
@@ -251,8 +251,8 @@ function rowsFor(kind, row, record, built) {
     // Real members: their count is the file's, the radii the catalogue's at the map's distance.
     const rcLy = row.rcArcmin * ARCMIN * record.meta.distLy;
     return [
-      [T.starsLabel, t(T.globularReal, { n: groupDigits(row.gaiaMembers), of: groupDigits(row.gaiaInRt), p: '0.5' })],
-      [T.depthLabel, t(T.globularRealDepth, { rc: rcLy < 10 ? rcLy.toFixed(1) : groupDigits(rcLy), rt: groupDigits(rcLy * 10 ** row.c) })],
+      [T.starsLabel, t(T.globularReal, { n: groupDigits(row.gaiaMembers), of: groupDigits(row.gaiaInRt), p: fmt.num(0.5, 1) })],
+      [T.depthLabel, t(T.globularRealDepth, { rc: rcLy < 10 ? fmt.num(rcLy, 1) : groupDigits(rcLy), rt: groupDigits(rcLy * 10 ** row.c) })],
       [T.reviewLabel, T.review],
     ];
   }
@@ -261,8 +261,8 @@ function rowsFor(kind, row, record, built) {
     const rcLy = row.rcArcmin * ARCMIN * record.meta.distLy;
     const s = built || { want: giantCount(row.mvt), rcLy, rtLy: rcLy * 10 ** row.c };
     return [
-      [T.starsLabel, t(T.globularStars, { n: groupDigits(Math.round(s.want)), rc: s.rcLy < 10 ? s.rcLy.toFixed(1) : groupDigits(s.rcLy), rt: groupDigits(s.rtLy) })],
-      [T.lightLabel, t(T.globularLight, { pct: Math.round(LF.light * 100), mv: row.mvt.toFixed(1) })],
+      [T.starsLabel, t(T.globularStars, { n: groupDigits(Math.round(s.want)), rc: s.rcLy < 10 ? fmt.num(s.rcLy, 1) : groupDigits(s.rcLy), rt: groupDigits(s.rtLy) })],
+      [T.lightLabel, t(T.globularLight, { pct: Math.round(LF.light * 100), mv: fmt.num(row.mvt, 1) })],
       [T.reviewLabel, T.review],
     ];
   }

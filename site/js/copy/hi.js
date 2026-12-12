@@ -841,6 +841,8 @@ export const COPY = {
     "hero": {
       "label": "तीन संख्याओं में",
       "missing": "—",
+      "million": "मिलियन {u}",
+      "billion": "अरब {u}",
       "captions": {
         "altitude": "{u} ऊपर",
         "away": "{u} दूर",
@@ -3666,6 +3668,15 @@ export const COPY = {
     "rocket": "रॉकेट प्रक्षेपण: {name}",
     "opens": "इसका कार्ड खोलने के लिए दबाएँ",
     "train": "{n} की नई Starlink रेल, {when} आपके ऊपर"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "पहली बार",
@@ -6513,13 +6524,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} {planet} का एक उपग्रह है",
-    "leadBackwards": "{name} {planet} का एक उपग्रह है, जो उस दिशा के विपरीत परिक्रमा करता है जिस दिशा में {planet} घूमता है",
+    "leadBackwards": "{name} {planet} का एक उपग्रह है, जो {planet} की सूर्य के चारों ओर अपनी ही गति की दिशा के विपरीत परिक्रमा करता है (वक्री)",
     "leadFar": "{name} {parent} का एक उपग्रह है",
     "leadFarKnown": "{name} {parent} का एक उपग्रह है, {year} में खोजा गया",
     "leadAsteroid": "{name} क्षुद्रग्रह {parent} का एक उपग्रह है",
     "leadAsteroidKnown": "{name} क्षुद्रग्रह {parent} का एक उपग्रह है, {year} में खोजा गया",
     "leadFarWorld": "{name} दूरस्थ पिंड {parent} का एक उपग्रह है",
     "across": "लगभग {n} km व्यास",
+    "acrossRange": "लगभग {lo} से {hi} km व्यास",
     "acrossAtMost": "{n} km से कम व्यास",
     "lap": "एक परिक्रमा में {n} लगते हैं",
     "lapDays": "{n} दिन",
@@ -6561,8 +6573,8 @@ Object.assign(COPY, {
       "placeLost": "ज्ञात नहीं: {epoch} के एक वर्ष के भीतर इसी प्रकार के उपग्रह JPL की स्थिति से {deg}° तक दूर थे",
       "placeUnchecked": "ज्ञात नहीं: JPL के पास अभी इसकी कोई स्थिति नहीं है",
       "sameAsParent": "इसके मूल पिंड पर बनाई गई: JPL के पास इसके चारों ओर कोई कक्षा नहीं है",
-      "backwards": "ग्रह के घूर्णन के विपरीत",
-      "forwards": "ग्रह के घूर्णन के अनुसार"
+      "backwards": "ग्रह की सूर्य के चारों ओर अपनी ही गति की दिशा के विपरीत (वक्री)",
+      "forwards": "ग्रह की सूर्य के चारों ओर अपनी ही गति की दिशा में"
     },
     "orbitKnown": "कक्षा {epoch} के लिए JPL की है, उपग्रह एफ़िमेरिस से, और उपग्रह JPL के औसत आवर्तकाल से उस पर चलता है; इस प्रकार के उपग्रह (100 दिन या उससे अधिक की परिक्रमा, ऐसी कक्षा जिसे सूर्य बहुत कम मोड़ता है) {days} को JPL से मिलाए गए थे, उनमें से {n}, और उनमें से कोई भी JPL द्वारा बताई गई जगह से {deg}° से अधिक दूर नहीं था",
     "orbitKnownLost": "कक्षा {epoch} के लिए JPL की है, उपग्रह एफ़िमेरिस से, और वह वास्तविक है; JPL के औसत आवर्तकाल से चलाए जाने पर, इस प्रकार के उपग्रह (तेज़ परिक्रमा, या ऐसी कक्षा जिसे सूर्य ज़ोर से मोड़ता है) एक वर्ष के भीतर JPL द्वारा बताई गई जगह से {deg}° तक दूर थे, इसलिए यह उपग्रह कक्षा पर कहाँ है, यह हमें ज्ञात नहीं है, और उस पर का चिह्न उदाहरण के रूप में है",
@@ -7526,7 +7538,7 @@ COPY.yourStar.leftNear = "आज रात तुम इससे जो रो�
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "कैटलॉग",
-  "launches": "1957 से हर प्रक्षेपण",
+  "launches": "1957 से हर कक्षीय और गहरे अंतरिक्ष प्रक्षेपण",
   "calendar": "आकाश कैलेंडर",
   "eclipse": "2 अगस्त 2027 का ग्रहण: क्या मैं इसे देखूँगा?",
   "asteroids": "पृथ्वी के पास के क्षुद्रग्रह",
@@ -7535,7 +7547,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "कैटलॉग",
   "titles": {
-    "launches": "1957 से हर प्रक्षेपण",
+    "launches": "1957 से हर कक्षीय और गहरे अंतरिक्ष प्रक्षेपण",
     "calendar": "आकाश कैलेंडर",
     "eclipse": "2 अगस्त 2027 का ग्रहण",
     "asteroids": "पृथ्वी के पास के क्षुद्रग्रह",
@@ -7563,8 +7575,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "स्पुतनिक 1 से अब तक {n} कक्षीय प्रक्षेपण प्रयास। किसी एक को चुनें और उसके प्रक्षेपण स्थल तक उड़ें।",
-  "tableLabel": "कक्षीय प्रक्षेपण प्रयास",
+  "lead": "स्पुतनिक 1 से अब तक {n} प्रक्षेपण प्रयास, पृथ्वी की कक्षा में और उससे आगे। किसी एक को चुनें और उसके प्रक्षेपण स्थल तक उड़ें।",
+  "tableLabel": "प्रक्षेपण प्रयास",
   "columns": {
     "date": "तारीख़ (UTC)",
     "vehicle": "रॉकेट",

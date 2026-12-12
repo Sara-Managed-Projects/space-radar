@@ -847,6 +847,8 @@ export const COPY = {
     "hero": {
       "label": "בשלושה מספרים",
       "missing": "—",
+      "million": "מיליון {u}",
+      "billion": "מיליארד {u}",
       "captions": {
         "altitude": "{u} למעלה",
         "away": "במרחק {u}",
@@ -3672,6 +3674,15 @@ export const COPY = {
     "rocket": "שיגור רקטה: {name}",
     "opens": "לחצו לכרטיס שלו",
     "train": "רכבת Starlink חדשה של {n}, מעליכם {when}"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "ביקור ראשון",
@@ -6523,13 +6534,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} הוא ירח של {planet}",
-    "leadBackwards": "{name} הוא ירח של {planet}, שמקיף בכיוון ההפוך לסיבוב של {planet}",
+    "leadBackwards": "{name} הוא ירח של {planet}, שמקיף בכיוון ההפוך למסלולו של {planet} עצמו סביב השמש (רטרוגרדי)",
     "leadFar": "{name} הוא ירח של {parent}",
     "leadFarKnown": "{name} הוא ירח של {parent}, שנמצא ב-{year}",
     "leadAsteroid": "{name} הוא ירח של האסטרואיד {parent}",
     "leadAsteroidKnown": "{name} הוא ירח של האסטרואיד {parent}, שנמצא ב-{year}",
     "leadFarWorld": "{name} הוא ירח של העולם הרחוק {parent}",
     "across": "בקוטר של כ-{n} km",
+    "acrossRange": "בקוטר של כ-{lo} עד {hi} km",
     "acrossAtMost": "בקוטר של פחות מ-{n} km",
     "lap": "מקיף תוך {n}",
     "lapDays": "{n} ימים",
@@ -6571,8 +6583,8 @@ Object.assign(COPY, {
       "placeLost": "לא ידוע: ירחים מסוגו סטו עד {deg}° מהמיקום של JPL בתוך שנה מ-{epoch}",
       "placeUnchecked": "לא ידוע: ל-JPL אין כרגע מיקום עבורו",
       "sameAsParent": "מצויר בגוף האם שלו: ל-JPL אין מסלול סביבו",
-      "backwards": "נגד סיבוב הכוכב",
-      "forwards": "עם סיבוב הכוכב"
+      "backwards": "נגד מסלולו של הכוכב עצמו סביב השמש (רטרוגרדי)",
+      "forwards": "עם מסלולו של הכוכב עצמו סביב השמש"
     },
     "orbitKnown": "המסלול הוא של JPL ל-{epoch}, מתוך האפמריס של הלוויינים, והירח נגרר לאורכו לפי התקופה הממוצעת של JPL; ירחים מסוג זה (הקפה של 100 ימים או יותר, מסלול שהשמש מעקמת מעט) נבדקו מול JPL ב-{days}, {n} מהם, ואף אחד מהם לא היה רחוק יותר מ-{deg}° ממקומו לפי JPL",
     "orbitKnownLost": "המסלול הוא של JPL ל-{epoch}, מתוך האפמריס של הלוויינים, והוא אמיתי; כשנגררים לפי התקופה הממוצעת של JPL, ירחים מסוג זה (הקפה מהירה, או מסלול שהשמש מעקמת בחוזקה) סטו עד {deg}° ממקומם לפי JPL בתוך שנה, ולכן איננו יודעים היכן הירח הזה נמצא על המסלול, והסימון עליו להמחשה",
@@ -7536,7 +7548,7 @@ COPY.yourStar.leftNear = "האור שאתה רואה ממנו הלילה יצא 
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "קטלוגים",
-  "launches": "כל שיגור מאז 1957",
+  "launches": "כל שיגור למסלול ולחלל העמוק מאז 1957",
   "calendar": "לוח השמיים",
   "eclipse": "הליקוי של 2 באוגוסט 2027: האם אראה אותו?",
   "asteroids": "אסטרואידים קרובי ארץ",
@@ -7545,7 +7557,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "קטלוגים",
   "titles": {
-    "launches": "כל שיגור מאז 1957",
+    "launches": "כל שיגור למסלול ולחלל העמוק מאז 1957",
     "calendar": "לוח השמיים",
     "eclipse": "הליקוי של 2 באוגוסט 2027",
     "asteroids": "אסטרואידים קרובי ארץ",
@@ -7573,8 +7585,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} ניסיונות שיגור למסלול מאז ספוטניק 1. בחרו אחד כדי לטוס לאתר השיגור שלו.",
-  "tableLabel": "ניסיונות שיגור למסלול",
+  "lead": "{n} ניסיונות שיגור מאז ספוטניק 1, למסלול סביב כדור הארץ ומעבר לו. בחרו אחד כדי לטוס לאתר השיגור שלו.",
+  "tableLabel": "ניסיונות שיגור",
   "columns": {
     "date": "תאריך (UTC)",
     "vehicle": "טיל",

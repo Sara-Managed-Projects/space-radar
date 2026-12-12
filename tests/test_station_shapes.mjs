@@ -596,7 +596,7 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
   await import(join(ROOT, 'site/js/data/deepcraft.later.js')); // the four rows that load with the layer (2026-12-02)
   const rows = sampleDeepSpace();
   // 2026-12-02 (internal #112): TGO, Chandrayaan-2, Danuri and MMX made it 44.
-  check(rows.length === 49, `the deep-space layer holds forty-nine records (found ${rows.length})`);
+  check(rows.length === 50, `the deep-space layer holds fifty records (found ${rows.length})`);
   const want = {
     'deep-jwst': 'jwst.glb', 'deep-soho': 'soho.glb', 'deep-mro': 'mro.glb', 'deep-juno': 'juno.glb',
     'deep-voyager-1': 'voyager.glb', 'deep-voyager-2': 'voyager.glb', 'deep-parker': 'parker.glb',
@@ -622,7 +622,9 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
     'deep-europa-clipper': 'europa-clipper.glb',
     // 2026-10-15, batch twelve (public #1080 to #1084): five built here from published dimensions.
     'deep-psyche': 'psyche.glb', 'deep-lucy': 'lucy.glb', 'deep-juice': 'juice.glb',
-    'deep-bepicolombo': 'bepicolombo.glb', 'deep-hera': 'hera.glb',
+    'deep-bepicolombo': 'bepicolombo-mpo.glb', 'deep-hera': 'hera.glb',
+    // 2026-12-12 (3D collections): Mio, the second of BepiColombo's orbiters at Mercury, built here from published dimensions, worn by name.
+    'deep-mio': 'bepicolombo-mio.glb',
     // 0077 W1-b: begin
     // 2026-10-20, release 1.3.0 W1-b (public #1085, #1087, #1088): the last three generic probes, built here from published dimensions.
     'deep-mars-express': 'mars-express.glb', 'deep-hayabusa2': 'hayabusa2.glb', 'deep-hope': 'hope.glb',

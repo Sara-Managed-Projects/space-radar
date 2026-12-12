@@ -825,6 +825,8 @@ export const COPY = {
     hero: {
       label: "En tres números",
       missing: "—",
+      million: "millones de {u}",
+      billion: "mil millones de {u}",
       captions: {
         altitude: "{u} de altura",
         away: "a {u}",
@@ -3558,6 +3560,15 @@ export const COPY = {
     rocket: "Lanzamiento de cohete: {name}",
     opens: "pulsa para ver su ficha",
     train: "Nuevo tren Starlink de {n}, sobre ti {when}"
+  },
+  firstPass: {
+    title: "Next pass you can see",
+    remind: "Remind me",
+    remindTitle: "A reminder by email or notification, 15 minutes before",
+    show: "Show me",
+    showTitle: "Opens Tonight, with the pass on the sky",
+    notMine: "Not my city",
+    notMineTitle: "Choose your town for its own times"
   },
   welcome: {
     label: "Primera visita",
@@ -6386,13 +6397,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} es una luna de {planet}",
-    "leadBackwards": "{name} es una luna de {planet}, que gira en sentido contrario al de la rotación de {planet}",
+    "leadBackwards": "{name} es una luna de {planet}, que gira en sentido contrario al del propio recorrido de {planet} alrededor del Sol (retrógrada)",
     "leadFar": "{name} es una luna de {parent}",
     "leadFarKnown": "{name} es una luna de {parent}, descubierta en {year}",
     "leadAsteroid": "{name} es una luna del asteroide {parent}",
     "leadAsteroidKnown": "{name} es una luna del asteroide {parent}, descubierta en {year}",
     "leadFarWorld": "{name} es una luna del mundo lejano {parent}",
     "across": "unos {n} km de diámetro",
+    "acrossRange": "unos {lo} a {hi} km de diámetro",
     "acrossAtMost": "menos de {n} km de diámetro",
     "lap": "que tarda {n} en dar una vuelta",
     "lapDays": "{n} días",
@@ -6434,8 +6446,8 @@ Object.assign(COPY, {
       "placeLost": "no se conoce: las lunas de su tipo estaban hasta {deg}° de la posición del JPL dentro del año siguiente a {epoch}",
       "placeUnchecked": "no se conoce: el JPL no tiene ahora una posición para ella",
       "sameAsParent": "dibujada en su cuerpo madre: el JPL no tiene órbita alrededor de ella",
-      "backwards": "en contra de la rotación del planeta",
-      "forwards": "a favor de la rotación del planeta"
+      "backwards": "en contra del recorrido del propio planeta alrededor del Sol (retrógrada)",
+      "forwards": "a favor del recorrido del propio planeta alrededor del Sol"
     },
     "orbitKnown": "la órbita es la del JPL para {epoch}, según la efeméride de satélites, y la luna avanza por ella con el periodo medio del JPL; las lunas de este tipo (una vuelta de 100 días o más, una órbita que el Sol apenas curva) se compararon con el JPL el {days}, {n} de ellas, y ninguna estaba a más de {deg}° de donde la pone el JPL",
     "orbitKnownLost": "la órbita es la del JPL para {epoch}, según la efeméride de satélites, y es real; avanzando por ella con el periodo medio del JPL, las lunas de este tipo (una vuelta rápida, o una órbita que el Sol curva con fuerza) estaban hasta {deg}° de donde las pone el JPL dentro del año siguiente, así que no sabemos dónde está esta luna en su órbita y la marca es ilustrativa",
@@ -7399,7 +7411,7 @@ COPY.yourStar.leftNear = "La luz que ves de ella esta noche salió en {when}: ni
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "Catálogos",
-  "launches": "Todos los lanzamientos desde 1957",
+  "launches": "Todos los lanzamientos orbitales y de espacio profundo desde 1957",
   "calendar": "Calendario del cielo",
   "eclipse": "Eclipse del 2 de agosto de 2027: ¿lo veré?",
   "asteroids": "Asteroides cercanos a la Tierra",
@@ -7408,7 +7420,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "Catálogos",
   "titles": {
-    "launches": "Todos los lanzamientos desde 1957",
+    "launches": "Todos los lanzamientos orbitales y de espacio profundo desde 1957",
     "calendar": "Calendario del cielo",
     "eclipse": "Eclipse del 2 de agosto de 2027",
     "asteroids": "Asteroides cercanos a la Tierra",
@@ -7436,8 +7448,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} intentos de lanzamiento orbital desde el Sputnik 1. Elige uno para volar a su sitio de lanzamiento.",
-  "tableLabel": "Intentos de lanzamiento orbital",
+  "lead": "{n} intentos de lanzamiento desde el Sputnik 1, a la órbita terrestre y más allá. Elige uno para volar a su sitio de lanzamiento.",
+  "tableLabel": "Intentos de lanzamiento",
   "columns": {
     "date": "Fecha (UTC)",
     "vehicle": "Cohete",
