@@ -65,8 +65,10 @@ check(/hopTo\(hit, undefined, undefined, true\)/.test(main), 'main.js: a double 
 check(/!\(paced && cameraRig\.state\.flying\)\) flyToRecord/.test(main), "main.js: a star's late width does not restart a paced flight mid-way");
 check(/via \? \{ path: via \} : tapPath \? \{ path: tapPath \} : \{\}/.test(main), "main.js: the deep sky's own route through a parent comes first");
 check(!/^import[^;]*driftplan/m.test(main) && /import\('\.\/ui\/driftplan\.js'\)/.test(main), 'main.js: the planner is imported lazily, off the first visit');
-check(/afterFirstVisit\(FLIGHTPLAN_IMPORT_MS, \(\) => wantFlightPlan\(\)\)/.test(main) && Number((main.match(/const FLIGHTPLAN_IMPORT_MS = (\d+)/) || [])[1]) >= 3000,
-  'main.js: fetched at least 3 s after the layers are ready');
+check(/afterFirstVisit\(FLIGHTPLAN_IMPORT_MS, \(\) => wantFlightPlan\(\)\)/.test(main) && Number((main.match(/const FLIGHTPLAN_IMPORT_MS = (\d+)/) || [])[1]) > 60000,
+  "main.js: without a gesture, fetched only after the first minute the byte budget counts");
+check(/for \(const kind of \['pointerdown', 'keydown', 'focusin'\]\) window\.addEventListener\(kind, \(\) => wantFlightPlan\(\), \{ once: true/.test(main),
+  "main.js: and at the visitor's first touch, key or focus, before a tap's click or a search's result");
 for (const [file, re] of [
   ['site/js/ui/search.js', /ctx\.select\(record, \{ paced: true \}\)/],
   ['site/js/ui/searchrows.js', /ctx\.select\(have, \{ paced: true \}\)/],

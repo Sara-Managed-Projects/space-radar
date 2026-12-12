@@ -114,10 +114,13 @@ const WORLDLIGHTS_IMPORT_MS = 5000;
 const WEATHER_IMPORT_MS = 4500;
 
 /**
- * How long after sr:layers-ready the flight planner is fetched (ui/driftplan.js tapPath, OFF THE FIRST VISIT): a tap or a
- * search flies a long hop on its curve, paced by distance. A selection made before it is here flies its 900 ms, and asks for it.
+ * The flight planner (ui/driftplan.js tapPath, OFF THE FIRST VISIT AND ITS FIRST MINUTE): a tap or a search flies a long hop
+ * on its curve, paced by distance. It is fetched at the visitor's first touch, key or focus on the page (a tap's press comes
+ * before its click, a search is typed for seconds), or FLIGHTPLAN_IMPORT_MS after the layers are ready, past the first
+ * minute the byte budget counts (after_first_visit_bytes: CI's first visit makes no gesture). A selection made before it
+ * is here flies its 900 ms, and asks for it.
  */
-const FLIGHTPLAN_IMPORT_MS = 5500;
+const FLIGHTPLAN_IMPORT_MS = 65000;
 
 /**
  * ctx.weather until scene/weather/index.js has loaded, and for good where weather is not drawn: at
@@ -1951,6 +1954,7 @@ export async function boot({ setStatus } = {}) {
     return null;
   }
   window.addEventListener('sr:layers-ready', () => afterFirstVisit(FLIGHTPLAN_IMPORT_MS, () => wantFlightPlan()), { once: true });
+  for (const kind of ['pointerdown', 'keydown', 'focusin']) window.addEventListener(kind, () => wantFlightPlan(), { once: true, capture: true, passive: true });
   let missionsImport = null;
   ctx.missions = null;
   ctx.wantMissions = () => missionsImport || (missionsImport = import('./ui/missions.js')

@@ -12,8 +12,9 @@ const out = { problems: [], flights: [] };
 const frame = () => new Promise((r) => requestAnimationFrame(r));
 const pctl = (xs, q) => { const s = [...xs].sort((a, b) => a - b); return s.length ? Math.round(s[Math.min(s.length - 1, Math.floor(q * s.length))] * 10) / 10 : null; };
 
-// The planner is fetched a few seconds after the layers are ready (main.js FLIGHTPLAN_IMPORT_MS): wait past it.
-await sleep(16000);
+// The planner is fetched at the first gesture (main.js FLIGHTPLAN_IMPORT_MS): make one, and wait past the fetch.
+document.dispatchEvent(new KeyboardEvent("keydown", { key: "Shift", bubbles: true })); // the planner comes at the first gesture (main.js)
+await sleep(6000);
 if (sr.stage.worldId !== 'earth') { sr.setStage('earth'); await sleep(3000); }
 const home = rig.saveState();
 
