@@ -30,6 +30,11 @@ import gen_visual_classes_js  # noqa: E402
 SAT = re.compile(r"^sat-\d+$")
 
 
+def _systems_of(doc) -> list:
+    rows = doc.get("systems") if isinstance(doc, dict) else doc
+    return [s for s in rows or [] if isinstance(s, dict) and s.get("id")]
+
+
 def problems(doc: dict) -> list:
     rows = coverage.collect(doc)["rows"]
     members: dict = {}
@@ -38,6 +43,9 @@ def problems(doc: dict) -> list:
             members.setdefault(r["class"], set()).add(r["ref"])
     anyref = {r["ref"] for r in rows}
     stages = {s["id"] for s in (yaml.safe_load((ROOT / "registry/stages.yaml").read_text()) or {}).get("stages") or []}
+    # a star system's own stage: the typed ones are in stages.yaml, the generated ones are registered as `system-<id>`
+    stages |= {"system-" + s["id"] for f in ("systems.yaml", "systems-generated.yaml")
+               for s in (_systems_of(yaml.safe_load((ROOT / "registry" / f).read_text()) or {}))}
     layers = {l["id"] for l in (yaml.safe_load((ROOT / "registry/layers.yaml").read_text()) or {}).get("layers") or []}
     out = []
     for c in doc.get("classes") or []:

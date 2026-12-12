@@ -615,7 +615,7 @@ export const VISUAL_CLASSES = [
 "honesty": "illustrative",
 "album": [
 "saturn-v-lc-39a",
-"falcon-9"
+"spacex-slc-40"
 ],
 "members": {
 "sites": [
@@ -933,7 +933,10 @@ export const VISUAL_CLASSES = [
 "title": "Exoplanets and their systems",
 "honesty": "modelled",
 "album": [
-"system-trappist-1"
+{
+"id": "system-trappist-1",
+"select": "stage:system-trappist-1"
+}
 ],
 "members": {
 "systems": [
@@ -1219,7 +1222,10 @@ export const VISUAL_CLASSES = [
 "title": "Binary and multiple stars",
 "honesty": "modelled",
 "album": [
-"system-kepler-16"
+{
+"id": "system-kepler-16",
+"select": "stage:system-kepler-16"
+}
 ],
 "members": {
 "systems": [

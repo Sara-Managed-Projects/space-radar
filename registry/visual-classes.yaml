@@ -423,7 +423,7 @@ classes:
 
   - id: LAUNCH_AND_ROCKET
     title: Launches and rockets
-    album: [saturn-v-lc-39a, falcon-9]
+    album: [saturn-v-lc-39a, spacex-slc-40]
     renderer: [site/js/scene/models.js, site/js/propagate/ascent.js, site/js/scene/realmodels.js]
     honesty: illustrative
     fallback: The pad's glyph and the launch card; the ascent arc and the procedural rocket only when selected.
@@ -479,7 +479,7 @@ classes:
   # --- stars and their planets -------------------------------------------------------------------------
   - id: EXOPLANET
     title: Exoplanets and their systems
-    album: [system-trappist-1]
+    album: [{id: system-trappist-1, select: "stage:system-trappist-1"}]
     renderer: [site/js/scene/systems.js, site/js/scene/systemextras.js, site/js/scene/exoface.js, site/js/scene/exostage.js]
     honesty: modelled
     fallback: The planets as plain spheres on their orbits; no faces on tier 0 or after the latch.
@@ -513,7 +513,7 @@ classes:
 
   - id: BINARY_AND_MULTIPLE
     title: Binary and multiple stars
-    album: [system-kepler-16]
+    album: [{id: system-kepler-16, select: "stage:system-kepler-16"}]
     renderer: [site/js/scene/systems.js]
     honesty: modelled
     fallback: The pair as two points.
