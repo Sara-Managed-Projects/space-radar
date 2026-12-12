@@ -45,7 +45,7 @@ Object.assign(COPY.momentStories, {
     lifeboat: 'Aquarius becomes the lifeboat: built to keep two men alive for two days, it has to keep three alive for four. Odyssey is shut down to keep its batteries for entry.',
     mcc2: '61:29:43: the lunar module\'s descent engine fires for 34 s, 11.5 m/s, to put the craft on a path that comes back to Earth. The path drawn does not bend for it.',
     impact: '77:56:40: the spent S-IVB, sent on ahead, hits the Moon at 2.4 S 27.9 W, and the Apollo 12 seismometer records it (not drawn).',
-    farside: 'About 77:28, behind the Moon and out of radio contact: the far side, 254 km below.',
+    farside: '77:08, behind the Moon and out of radio contact for 25 minutes. The far side passes 254 km below at the nearest.',
     closest: 'Closest approach, 254 km above the far side. Some 400 000 km from Earth: farther than any humans had been.',
     tei: '79:27:39, two hours after the Moon: the descent engine fires for 4 min 24 s, 262 m/s, to bring the landing forward from 152 hours to 143 and to the Pacific.',
     home: 'Three days home, cold, short of water and with the craft powered down to the minimum.',
