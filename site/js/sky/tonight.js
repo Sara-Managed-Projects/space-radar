@@ -40,10 +40,15 @@ export function minPeakDeg(observer) {
   return observer && observer.source === 'guess' ? GUESS_MIN_PEAK_DEG : SET_MIN_PEAK_DEG;
 }
 
+// What to say as the top of the arc: the highest VISIBLE point when the real top is in Earth's shadow or in a sky too bright (sky/passes.js shownPeak, kept inline so this file stays light).
+function shownPeakEl(p) {
+  return p.visible === true && (p.sunlitAtPeak === false || p.observerDarkAtPeak === false) && Number.isFinite(p.visiblePeakEl) ? p.visiblePeakEl : p.peakEl;
+}
+
 /** The passes that may be offered: visible, high enough for how sure we are of the place. */
 export function guessFilter(passes, observer) {
   const min = minPeakDeg(observer);
-  return (Array.isArray(passes) ? passes : []).filter((p) => p && p.visible === true && Number.isFinite(p.peakEl) && p.peakEl * DEG >= min);
+  return (Array.isArray(passes) ? passes : []).filter((p) => p && p.visible === true && Number.isFinite(p.peakEl) && shownPeakEl(p) * DEG >= min);
 }
 
 /**
@@ -168,15 +173,15 @@ export function tonightWords(state) {
       time: timeText.hhmm(p.startMs),
       from: compassWords(p.startAz * DEG),
       to: compassWords(p.endAz * DEG),
-      fists: fistsWords(p.peakEl * DEG),
-      deg: fmt.int(p.peakEl * DEG),
+      fists: fistsWords(shownPeakEl(p) * DEG),
+      deg: fmt.int(shownPeakEl(p) * DEG),
       mins: fmt.int(minutes),
     });
     out.parts = {
       name: nameOf(p),
       what,
       time: timeText.hhmm(p.startMs),
-      deg: t(T.degrees, { deg: fmt.int(p.peakEl * DEG) }),
+      deg: t(T.degrees, { deg: fmt.int(shownPeakEl(p) * DEG) }),
       mins: fmt.int(minutes),
       path: t(T.path, { from: compassWords(p.startAz * DEG), to: compassWords(p.endAz * DEG) }),
     };

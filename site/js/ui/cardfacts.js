@@ -988,7 +988,7 @@ export function rightNowRows(record, m, passInfo) {
 
   if (passInfo.state === PASS_OK) {
     const p = passInfo.pass;
-    const fists = fistsWords(p.peakEl * DEG);
+    const fists = fistsWords((p.visible === true && (p.sunlitAtPeak === false || p.observerDarkAtPeak === false) && Number.isFinite(p.visiblePeakEl) ? p.visiblePeakEl : p.peakEl) * DEG); // the highest VISIBLE point when the top is in Earth's shadow
     rows.push([
       R.nextPass,
       timeText.dayAndTime(p.startMs) + (fists ? COPY.punctuation.comma + fists : ''),
