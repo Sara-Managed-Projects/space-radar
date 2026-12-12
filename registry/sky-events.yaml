@@ -190,7 +190,7 @@ events:
     link: {t: "2027-12-23T04:00:00Z", at: moon}
     trip: comets-and-meteors
     sources:
-      - {words: "IMO Meteor Shower Calendar 2027, Ursids: maximum December 23 at 04h UT, ZHR 10, radiant circumpolar from most northern sites and moon-free", url: "https://www.imo.net/files/meteor-shower/cal2027.pdf", read: 2026-11-05}
+      - {words: "IMO Meteor Shower Calendar 2027, Ursids: maximum December 23 at 04h UT, ZHR 10, radiant circumpolar from most northern sites; the IMO calls it moon-free, and over Europe and North America the waning Moon (22 percent lit) does not rise until about 03:00 to 04:30 local time", url: "https://www.imo.net/files/meteor-shower/cal2027.pdf", read: 2026-11-05}
 
   - id: annular-eclipse-2027
     kind: eclipse
