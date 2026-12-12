@@ -873,7 +873,7 @@ classes:
 
   - id: SPECTRAL_SKY
     title: The sky in other light
-    album: [{id: infrared, name: "The sky in infrared (WISE): the Milky Way's dust and star-forming clouds, in colours no eye could see.", view: {stage: stellar, around: sun, au: 2000, band: infrared, offset: [0.1, 0.9, 0.2]}}]
+    album: [infrared]
     renderer: [site/js/scene/otherlight.js]
     honesty: measured
     fallback: The baked whole-sky picture; HiPS tiles streamed only on tier 1 and up.
