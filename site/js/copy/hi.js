@@ -238,6 +238,8 @@ export const COPY = {
     "wikiHref": "https://wiki.spaceradar.ai/",
     "tree": "स्पेस क्रिसमस ट्री",
     "treeHref": "https://tree.spaceradar.ai/hi/",
+    "plans": "देखें Pro में क्या है",
+    "plansHref": "https://account.spaceradar.ai/hi/plan/",
     "models": "मॉडल",
     "modelsHref": "https://models.spaceradar.ai/",
     "video": "वीडियो",

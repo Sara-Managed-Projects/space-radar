@@ -244,6 +244,8 @@ export const COPY = {
     "wikiHref": "https://wiki.spaceradar.ai/",
     "tree": "עץ חג המולד בחלל",
     "treeHref": "https://tree.spaceradar.ai/he/",
+    "plans": "מה Pro מוסיף",
+    "plansHref": "https://account.spaceradar.ai/he/plan/",
     "models": "מודלים",
     "modelsHref": "https://models.spaceradar.ai/",
     "video": "וידאו",

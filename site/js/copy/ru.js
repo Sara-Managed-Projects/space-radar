@@ -252,6 +252,8 @@ export const COPY = {
     "wikiHref": "https://wiki.spaceradar.ai/",
     "tree": "Космическая ёлка",
     "treeHref": "https://tree.spaceradar.ai/ru/",
+    "plans": "Что даёт Pro",
+    "plansHref": "https://account.spaceradar.ai/ru/plan/",
     "models": "Модели",
     "modelsHref": "https://models.spaceradar.ai/",
     "video": "Видео",
