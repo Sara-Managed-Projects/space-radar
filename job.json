@@ -2,43 +2,31 @@
  "mode": "render",
  "jobs": [
   {
-   "loop": "milky-way-core",
+   "loop": "iss-over-earth",
    "master": "wide"
   },
   {
-   "loop": "orion-nebula",
+   "loop": "aurora-orbit",
    "master": "wide"
   },
   {
-   "loop": "andromeda-drift",
-   "master": "wide"
-  },
-  {
-   "loop": "milky-way-core",
+   "loop": "iss-over-earth",
    "master": "tall"
   },
   {
-   "loop": "orion-nebula",
+   "loop": "aurora-orbit",
    "master": "tall"
   },
   {
-   "loop": "andromeda-drift",
-   "master": "tall"
-  },
-  {
-   "loop": "milky-way-core",
+   "loop": "iss-over-earth",
    "master": "wide8k"
   },
   {
-   "loop": "orion-nebula",
-   "master": "wide8k"
-  },
-  {
-   "loop": "andromeda-drift",
+   "loop": "aurora-orbit",
    "master": "wide8k"
   }
  ],
  "ref": "main",
  "part_frames": 200,
- "asked": "2026-12-12T02:19:46Z"
+ "asked": "2026-12-12T04:15:05Z"
 }
