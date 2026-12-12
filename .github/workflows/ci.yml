@@ -1029,6 +1029,8 @@ jobs:
         run: node tests/test_shadow.mjs
       - name: the Moon's shadow lands on the library's greatest-eclipse point, and the GLSL is the JS formula (spec 0037)
         run: node tests/test_eclipse.mjs
+      - name: Moon shadows on their planets and the planets' on their moons (moon shadows)
+        run: node tests/test_moon_shadows.mjs
 
       # Public #273: where the shadow's axis meets the ground, held to Astronomy Engine's own point at
       # greatest eclipse, the shadow's two radii, and the ribbon drawn across the globe.
