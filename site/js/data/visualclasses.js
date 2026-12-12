@@ -620,8 +620,38 @@ export const VISUAL_CLASSES = [
 "title": "Launches and rockets",
 "honesty": "illustrative",
 "album": [
-"saturn-v-lc-39a",
-"spacex-slc-40"
+{
+"id": "saturn-v-lc-39a",
+"view": {
+"stage": "earth",
+"around": "saturn-v-lc-39a",
+"km": 3,
+"sunlit": true,
+"up": true,
+"select": true,
+"offset": [
+0.5,
+0.3,
+0.2
+]
+}
+},
+{
+"id": "spacex-slc-40",
+"view": {
+"stage": "earth",
+"around": "spacex-slc-40",
+"km": 3,
+"sunlit": true,
+"up": true,
+"select": true,
+"offset": [
+0.5,
+0.3,
+0.2
+]
+}
+}
 ],
 "members": {
 "sites": [
@@ -1788,7 +1818,19 @@ export const VISUAL_CLASSES = [
 "title": "Galaxy groups and the local volume",
 "honesty": "measured",
 "album": [
-"localvolume"
+{
+"id": "localvolume",
+"view": {
+"stage": "local-group",
+"around": "radec:10.68,41.27,0.0012",
+"mly": 2.2,
+"offset": [
+0.15,
+0.95,
+0.25
+]
+}
+}
 ],
 "members": {
 "catalogues": [
@@ -1937,7 +1979,22 @@ export const VISUAL_CLASSES = [
 "honesty": "measured",
 "house": true,
 "album": [
-"dss-14"
+{
+"id": "dss-14",
+"view": {
+"stage": "earth",
+"around": "dss-14",
+"km": 2.5,
+"sunlit": true,
+"up": true,
+"select": true,
+"offset": [
+0.5,
+0.3,
+0.2
+]
+}
+}
 ],
 "members": {
 "sites": [
