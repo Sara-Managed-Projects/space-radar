@@ -51,7 +51,7 @@ export function albedoOf(record) {
   return record && record.klass === 'moon' ? DEFAULT_ALBEDO.moon : DEFAULT_ALBEDO.asteroid;
 }
 
-/** The real small bodies' rule: lightness 0.5 x (albedo / 0.21)^0.55, held to 0.12..0.98; a faintly warm grey. */
+/** The real small bodies' rule: lightness 0.5 x (albedo / 0.21)^0.55, held to 0.12..0.98, then rounded to steps of 0.08 (so 0.16..0.96, within ±0.04 of the rule); a faintly warm grey. The mottle map darkens it by 5 to 23 % more. */
 export function greyOf(albedo) {
   // in steps of 0.08: each grey is one parse of the file (with its two maps) in realmodels.js's cache, so a hundred thousand albedos make at most 12
   const L = Math.round(Math.max(0.12, Math.min(0.98, 0.5 * Math.pow(Math.max(0.005, albedo) / 0.21, 0.55))) / 0.08) * 0.08;

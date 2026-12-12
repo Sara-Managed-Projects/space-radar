@@ -1856,7 +1856,7 @@ export const REAL_MODELS = {
     // has its bell, no periscope and no window (registry row `progress-ms`). Its own key and its own
     // file: a Progress is never drawn as a Soyuz, nor a Soyuz as a Progress (the tests hold both).
     progress: { build: 'progress', file: 'progress-ms.glb', colour: 'station', name: 'a Progress cargo ship', klass: ['station', 'satellite'], generic: true, made: 'dimensions', axes: 'app' },
-    // A1 (12 Dec 2026): OSIRIS-REx's own shape, the laser altimeter's OLA v21 global model (NASA SVS 5069, public domain), 17.9 million facets
+    // A1 (12 Dec 2026): OSIRIS-REx's own shape, the laser altimeter's OLA v21 global model (NASA SVS 5069, NASA media guidelines), 17.9 million facets
     // simplified to 18 000 with the full model's relief baked into its normal map (scripts/gen_smallbody_shapes.py, on a runner), in Bennu's
     // near-black: geometric albedo 0.044 ± 0.002 (OSIRIS-REx, Lauretta et al. 2019, Nature 568, 55), a B-type, in the neutral hue of the rows
     // below, by the small bodies' lightness rule 0.5 x (0.044 / 0.21)^0.55 = 0.21. It was NASA's pre-arrival radar model in the class orange.

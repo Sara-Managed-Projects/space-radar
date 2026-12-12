@@ -83,8 +83,8 @@ jobs:
               elif isinstance(o, list):
                   for v in o: walk(v)
           walk(d)
-          v20 = [u for u, ctx in found if 'ola' in (u + ctx).lower()]
-          pick = (v20 or [u for u, _ in found])
+          # the registry names one file: OLA v21, very-high (its SHA-256 is checked below)
+          pick = [u for u, _ in found if 'ola_v21' in u.lower() and 'very-high' in u.lower()]
           if not pick: raise SystemExit('no Bennu model on SVS ' + str(len(found)))
           u = pick[0]
           print(u.replace('http://', 'https://', 1) if u.startswith('http') else 'https://svs.gsfc.nasa.gov' + u)
@@ -93,6 +93,9 @@ jobs:
           curl -sSfL -A "space-radar shape build" "$(cat /tmp/bennu.url)" -o /tmp/src/bennu/bennu-ola-v21.glb
           ls -l /tmp/src/bennu/bennu-ola-v21.glb | tee -a "$GITHUB_STEP_SUMMARY"
           sha256sum /tmp/src/bennu/bennu-ola-v21.glb | tee -a "$GITHUB_STEP_SUMMARY"
+          # the file registry/models.yaml asteroid-bennu describes, and no other
+          echo "3fb1ab134535ccba6aba92dc33331d6fd6f6a2785ca9f87e89c04f223cca92bb  /tmp/src/bennu/bennu-ola-v21.glb" | sha256sum -c - \
+            || { rm -f /tmp/src/bennu/bennu-ola-v21.glb; echo "Bennu NOT built: the SVS file is not the one the registry names" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
       - name: Simplify, bake, write
         run: |
           set -euo pipefail

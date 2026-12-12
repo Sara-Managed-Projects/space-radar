@@ -553,8 +553,8 @@ BODIES = {
     "mithra": dict(out="asteroid-mithra", dir="nasa-asteroid-4486-mithra", file="Asteroid 4486 Mithra.stl", tris=None),
     "golevka": dict(out="asteroid-golevka", dir="nasa-asteroid-6489-golevka", file="Asteroid 6489 Golevka.stl", tris=None),
     "hw1": dict(out="asteroid-1996hw1", dir="nasa-asteroid-8567-1996-hw1", file="Asteroid 8567 1996 HW1.stl", tris=None),
-    # A1 (12 Dec 2026): Bennu from OSIRIS-REx's laser altimeter, the OLA v21 global shape model (Daly et al.; NASA SVS 5069,
-    # bennu_OLA_v21_PTM_very-high.glb, public domain), about 17.9 million facets, simplified to 18 000 with the full model's relief
+    # A1 (12 Dec 2026): Bennu from OSIRIS-REx's laser altimeter, the OLA v21 global shape model (Seabrook et al. 2022; NASA SVS 5069,
+    # bennu_OLA_v21_PTM_very-high.glb, NASA media guidelines), about 17.9 million facets, simplified to 18 000 with the full model's relief
     # baked in. Fetched on a runner into its own folder (.github/workflows/smallbody-shapes.yml).
     "bennu": dict(out="asteroid-bennu", dir="bennu", file="bennu-ola-v21.glb", hires="self", tris=18000, tex=1024),
 }
