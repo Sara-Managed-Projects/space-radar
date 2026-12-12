@@ -1790,7 +1790,7 @@ export const VISUAL_CLASSES = [
 "album": [
 {
 "id": "localvolume",
-"name": "The Local Group from 14 million light-years: the Milky Way's swarm of dwarf galaxies (left) and Andromeda's (right), with the map's own names on.",
+"name": "The Local Group from 14 million light-years: the Milky Way's and Andromeda's swarms of dwarf galaxies, named.",
 "view": {
 "stage": "local-group",
 "around": "sun",
@@ -1911,27 +1911,12 @@ export const VISUAL_CLASSES = [
 "honesty": "measured",
 "album": [
 {
-"id": "gamma",
-"name": "The sky in gamma rays (Fermi): the Milky Way's plane and the brightest sources, in colours no eye could see.",
-"view": {
-"stage": "earth",
-"around": "sun",
-"au": 1.2,
-"band": "gamma",
-"offset": [
-0.1,
-0.9,
-0.2
-]
-}
-},
-{
 "id": "infrared",
 "name": "The sky in infrared (WISE): the Milky Way's dust and star-forming clouds, in colours no eye could see.",
 "view": {
-"stage": "earth",
+"stage": "stellar",
 "around": "sun",
-"au": 1.2,
+"au": 2000,
 "band": "infrared",
 "offset": [
 0.1,
