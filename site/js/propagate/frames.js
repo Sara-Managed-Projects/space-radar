@@ -26,6 +26,7 @@
 import * as satellite from '../../vendor/satellite.esm.js';
 import * as Astronomy from '../../vendor/astronomy.js';
 import { hasFittedElements, fittedMoonOffsetKm } from './moons.js';
+import { elementsToState, GM_SUN } from './kepler.js';
 
 // ---------------------------------------------------------------------------
 // constants
@@ -605,12 +606,30 @@ export function moonOffsetKm(worldId, tMs) {
 }
 
 /**
+ * The elements of 65803 Didymos the map draws it on (JPL SBDB orbit 240, solved 2026-03-01, epoch JD 2461200.5), the same
+ * numbers as the NAMED_ASTEROIDS row `asteroid-65803` in data/sample.js (tests/test_deep_space.mjs holds the two together).
+ * ESA's Hera is drawn relative to the Didymos system (`didymos-inertial`, 2026-12-12), so where it is on the map is
+ * wherever the map has Didymos, plus JPL's offset: they never part, and the Sun-relative error of this orbit (about 8 000 km
+ * on 12 December 2026, measured against Horizons 20065803) is the error of both.
+ */
+export const DIDYMOS_ELEMENTS = {
+  a_au: 1.642709609, e: 0.3831233243, i_deg: 3.413876519, om_deg: 72.98582362, w_deg: 319.5807001,
+  ma_deg: 260.8612886, epoch_jd: 2461200.5,
+};
+
+/**
  * Heliocentric ecliptic J2000 position of a world, km. This is the sun-inertial frame, so the Sun
  * itself is the origin. Returns null for a world with no ephemeris.
  */
 export function worldHelioEclKm(worldId, tMs) {
   const key = String(worldId || '').toLowerCase();
   if (key === 'sun') return { x: 0, y: 0, z: 0 };
+  if (key === 'didymos') {
+    // The asteroid Didymos, on the orbit the map draws it on (DIDYMOS_ELEMENTS): Hera's frame, relative to the system's barycentre.
+    if (!Number.isFinite(tMs)) return null;
+    const st = elementsToState(DIDYMOS_ELEMENTS, tMs, GM_SUN);
+    return st ? { x: st.x, y: st.y, z: st.z } : null;
+  }
   const date = toDate(tMs);
   if (!date) return null;
   const parent = moonParent(key);

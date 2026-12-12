@@ -3132,6 +3132,8 @@ function moreSections(record, ctx, m, passInfo, rows, time, namedAbove, opts) {
     // A star system's line says what is measured and what is illustrative: the legend says what those mean (internal #908).
     drawn && systemLine(record) ? legendLink() : null,
     el('p', 'sr-card__source', sourceLine(record, ctx)),
+    // The method behind a craft's honesty line, kept off the line itself (Hera: the drift table, the GM, the offset of the map's Didymos).
+    pick(meta(record), 'sourceNote') ? el('p', 'sr-card__source', String(pick(meta(record), 'sourceNote'))) : null,
     // A rover that still drives: which of NASA's waypoints it stands at, by sol and day.
     positionAsOfLine(record) ? el('p', 'sr-card__source', positionAsOfLine(record)) : null,
   ]));

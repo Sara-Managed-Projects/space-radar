@@ -21,6 +21,11 @@ check(pickPass([low], guess, now) === null, 'a guessed place wants 40 degrees (t
 const href = remindHref(pass(3, 60), set, 'de');
 const u = new URL(href);
 check(u.origin === 'https://account.spaceradar.ai' && u.pathname === '/de/reminders/', `the reminders page in the page's language (${href})`);
+// English is the account site's root: /en/reminders/ is its 404 page (measured live, 12 Dec 2026), /reminders/ the page.
+for (const [lang, path] of [['en', '/reminders/'], ['fr', '/fr/reminders/'], ['zh', '/zh/reminders/'], [undefined, '/reminders/'], ['../x', '/reminders/']]) {
+  const p = new URL(lang === undefined ? remindHref(pass(3, 60), set) : remindHref(pass(3, 60), set, lang)).pathname;
+  check(p === path, `the reminders page for ${lang}: ${p}, not ${path}`);
+}
 check(/^pass:25544:\d+:NW-SE$/.test(u.searchParams.get('add')), `the pass as its key: ${u.searchParams.get('add')}`);
 check(u.searchParams.get('city') === 'London' && !u.searchParams.has('lat') && !u.searchParams.has('lon'), 'the city\'s name, never coordinates');
 check(u.searchParams.get('from') === 'firstpass' && [...u.searchParams.keys()].length === 3, 'nothing else in the link');

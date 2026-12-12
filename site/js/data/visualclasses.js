@@ -769,7 +769,8 @@ export const VISUAL_CLASSES = [
 "europa-clipper",
 "psyche",
 "juice",
-"bepicolombo",
+"bepicolombo-mpo",
+"bepicolombo-mio",
 "hera",
 "lucy",
 "mars-express",
@@ -823,7 +824,6 @@ export const VISUAL_CLASSES = [
 "deep-lucy",
 "deep-europa-clipper",
 "deep-juice",
-"deep-hera",
 "deep-osiris-apex",
 "deep-hayabusa2",
 "deep-stereo-a",
@@ -835,6 +835,7 @@ export const VISUAL_CLASSES = [
 "deep-danuri",
 "deep-bepicolombo",
 "deep-mio",
+"deep-hera",
 "deep-mmx"
 ],
 "layers": [
@@ -1827,7 +1828,20 @@ export const VISUAL_CLASSES = [
 "title": "The cosmic web",
 "honesty": "measured",
 "album": [
-"cosmic-web"
+{
+"id": "cosmic-web",
+"name": "DESI's galaxies as the survey sees them: two cones out from the Sun. The walls and gaps inside are the web; the cones' edges are where the survey stops looking.",
+"view": {
+"stage": "local-group",
+"around": "radec:185,32,2.2",
+"gly": 8,
+"offset": [
+0.9,
+0.35,
+0.25
+]
+}
+}
 ],
 "members": {
 "catalogues": [
@@ -1840,7 +1854,14 @@ export const VISUAL_CLASSES = [
 "title": "The microwave background and the horizon",
 "honesty": "measured",
 "album": [
-"cmb"
+{
+"id": "cmb",
+"view": {
+"stage": "local-group",
+"around": "sun",
+"gly": 120
+}
+}
 ],
 "members": {
 "catalogues": [
@@ -1855,7 +1876,15 @@ export const VISUAL_CLASSES = [
 "honesty": "modelled",
 "house": true,
 "album": [
-"heliosphere"
+{
+"id": "heliosphere",
+"view": {
+"stage": "sun",
+"around": "sun",
+"au": 400,
+"layer": "deep-space"
+}
+}
 ],
 "members": {
 "catalogues": [

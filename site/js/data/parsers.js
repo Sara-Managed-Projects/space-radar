@@ -1292,7 +1292,7 @@ function stepWords(samples) {
 }
 
 /** NAIF ids Horizons names in "Center body name: Mars (499)", for the centres this app asks for. */
-const NAIF_CENTRE = { sun: 10, earth: 399, moon: 301, mars: 499, jupiter: 599, mercury: 199 };
+const NAIF_CENTRE = { sun: 10, earth: 399, moon: 301, mars: 499, jupiter: 599, mercury: 199, didymos: 20065803 };
 
 /**
  * TDB minus UTC in 2026: 32.184 s (TT - TAI, by definition) + 37 s (TAI - UTC since 2017-01-01,
@@ -1312,10 +1312,10 @@ export function horizonsToUtcMs(text) {
  */
 const ORBITER_MAX_STEP_MS = 6 * 3600 * 1000 + 1000;
 
-/** The centre a Horizons vector table is relative to, as a NAIF id, or null if it does not say. */
+/** The centre a Horizons vector table is relative to, as a NAIF id, or null if it does not say. The first "(digits)" of the line: "Didymos (system barycenter) (20065803)" has a bracket before its id (2026-12-12). */
 export function horizonsCentre(text) {
   if (typeof text !== 'string') return null;
-  const m = /Center body name:[^\n(]*\((-?\d+)\)/.exec(text);
+  const m = /Center body name:[^\n]*?\((-?\d+)\)/.exec(text);
   return m ? Number(m[1]) : null;
 }
 
@@ -1325,6 +1325,12 @@ export function horizonsCentre(text) {
  * `measured`: between the six-hourly states nobody measured it, and the card says how close the
  * arcs stay (`orbitKnown`, from the row's own measured sentence).
  */
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function utcDayWords(ms) {
+  const d = new Date(ms);
+  return d.getUTCDate() + ' ' + MONTHS_EN[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+}
+
 function orbiterFromHorizons(rec, samples, shiftMs = TDB_MINUS_UTC_MS) {
   const utc = samples.map((s) => ({ ...s, tMs: s.tMs - shiftMs }));
   const first = utc[0].tMs;
@@ -1335,6 +1341,8 @@ function orbiterFromHorizons(rec, samples, shiftMs = TDB_MINUS_UTC_MS) {
     propagator: 'orbiter',
     elements: undefined,
     samples: utc,
+    // A row that is held after its last state (Hera) keeps how long; every other one takes the default seven days.
+    ...(rec.holdAfter === true ? { extrapolateMs } : {}),
     cls: 'inferred',
     epoch: last,
     meta: {
@@ -1346,10 +1354,14 @@ function orbiterFromHorizons(rec, samples, shiftMs = TDB_MINUS_UTC_MS) {
       samplesFromMs: first,
       samplesToMs: last,
       orbitKnown: rec.meta.snapshotKnown || null,
+      sourceNote: rec.meta.snapshotSourceNote || null,
       why:
         'Position from JPL Horizons relative to the world it circles, every six hours, and ' +
         'carried round that world between them by its pull alone. Fetched by our scheduled job, ' +
-        'not by this page.',
+        'not by this page.' +
+        // A held row (Hera) says where its states end: after that the dot stays put for a few days, then is not drawn.
+        (rec.holdAfter === true ? ' JPL’s states for it run from ' + utcDayWords(first) + ' to ' + utcDayWords(last) +
+          '; after that it is held for ' + Math.round(extrapolateMs / 86400000) + ' days, then hidden.' : ''),
     },
   };
 }
