@@ -88,7 +88,7 @@ const C = {
 // 2026-11-04 and was still described here as working twelve days later. scripts/check_notable_decay.py finds the next.
 /** @type {Array<{noradId:number, name:string, why:string}>} */
 export const NOTABLE = [
-  { noradId: 25544, name: 'ISS (Zarya)', why: 'People have lived here without a break since November 2000. It is the brightest thing in the sky after the Moon and Venus.' },
+  { noradId: 25544, name: 'ISS (Zarya)', why: 'People have lived here without a break since November 2000. At its best it is about as bright as Venus, the brightest artificial object in the sky.' },
   { noradId: 48274, name: 'CSS (Tianhe)', why: "The core of China's space station, first crewed in June 2021 and never empty since June 2022." }, // Shenzhou-13 landed 16 April 2022 (english.www.gov.cn, Xinhua), Shenzhou-14 docked 5 June 2022 (en.cmse.gov.cn/missions/shenzhouXIV/); read 2026-11-16
   { noradId: 20580, name: 'Hubble Space Telescope', why: 'In orbit since April 1990, and the source of the pictures everybody has seen. Still working.' },
   { noradId: 25867, name: 'Chandra X-ray Observatory', why: 'It sees the X-rays from black holes eating. Its orbit reaches a third of the way to the Moon.' },
@@ -97,11 +97,11 @@ export const NOTABLE = [
   { noradId: 38358, name: 'NuSTAR', why: 'Its detectors sit ten metres from its mirrors on a mast that unfolded in orbit.' },
   { noradId: 25994, name: 'Terra', why: 'Since 1999 it has taken the picture of the whole planet that most maps of vegetation are built from.' },
   { noradId: 27424, name: 'Aqua', why: 'It measures where the water is — clouds, ice, ocean temperature — twice a day, everywhere.' },
-  { noradId: 28376, name: 'Aura', why: 'It watches the ozone layer, which is the one global environmental problem that got fixed.' },
+  { noradId: 28376, name: 'Aura', why: 'It watches the ozone layer, which is slowly recovering now that the chemicals that damaged it are being phased out.' },
   { noradId: 37849, name: 'Suomi NPP', why: 'Its night-time camera is where the famous picture of Earth’s city lights comes from.' },
   { noradId: 43013, name: 'NOAA 20 (JPSS-1)', why: 'One of the satellites your weather forecast is actually made of.' },
   { noradId: 54234, name: 'NOAA 21 (JPSS-2)', why: 'Its twin, half an orbit behind, so the planet is measured twice as often.' },
-  { noradId: 39084, name: 'Landsat 8', why: 'Landsat has photographed every field and forest on Earth every two weeks since 1972.' },
+  { noradId: 39084, name: 'Landsat 8', why: 'Landsat has imaged Earth’s land continuously since 1972, and Landsat 8 and 9 together cover it about every eight days.' },
   { noradId: 49260, name: 'Landsat 9', why: 'The newest of them, and the reason that record has no gap in it.' },
   { noradId: 39634, name: 'Sentinel-1A', why: 'Radar, so it sees through cloud and at night. Floods and oil spills are found with this.' },
   { noradId: 40697, name: 'Sentinel-2A', why: 'Free 10-metre pictures of the whole land surface, which is why so many maps look better than they used to.' },
@@ -132,7 +132,7 @@ export const DEBRIS_NOTABLE = [
   { noradId: 6153, name: 'OAO 3 (Copernicus)', why: 'An orbiting telescope switched off in 1981. It is still in the same orbit it worked in.' },
   { noradId: 3597, name: 'OAO 2', why: 'The first successful space telescope, 1968. Nothing has touched it since 1973.' },
   { noradId: 12139, name: 'SL-8 rocket body', why: 'One of hundreds of Kosmos-3M stages left in orbit through the 1970s and 80s.' },
-  { noradId: 5, name: 'Vanguard 1', why: 'Launched in 1958 and the oldest human object still in orbit. Its orbit will last another 200 years.' },
+  { noradId: 5, name: 'Vanguard 1', why: 'Launched in 1958 and the oldest human object still in orbit. Its orbit should last until about 2198.' },
 ];
 
 const NOTABLE_IDS = new Set(NOTABLE.map((r) => r.noradId));
