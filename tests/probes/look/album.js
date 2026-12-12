@@ -58,7 +58,8 @@ async function stand(id, v) {
     if (!r || !r.pos) return null;
     target = sr.stage.toScene(r.pos, 'sun-inertial', sr.stage.tMs);
   }
-  rig.flyTo({ targetScene: target, offset: unit({ x: 0.55, y: 0.45, z: 0.7 }), distance: km / sr.stage.unitKm, ms: 0 });
+  const o = Array.isArray(v.offset) && v.offset.length === 3 ? v.offset : [0.55, 0.45, 0.7];   // the side the camera stands on (a tilt for depth)
+  rig.flyTo({ targetScene: target, offset: unit({ x: o[0], y: o[1], z: o[2] }), distance: km / sr.stage.unitKm, ms: 0 });
   return { shown: `${v.stage}, ${v.au ? v.au + ' AU' : v.mly ? v.mly + ' Mly' : v.gly + ' Gly'} from ${around}`, how: 'view' };
 }
 async function show(entry) {
