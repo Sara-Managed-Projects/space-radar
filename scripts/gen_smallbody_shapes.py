@@ -70,6 +70,39 @@ def read_obj(path: Path, with_uv=False):
     return out + ((np.asarray(vt), np.asarray(ft, dtype=np.int64)) if with_uv else ())
 
 
+def read_glb(path: Path):
+    """A binary glTF's triangles (every mesh primitive, node transforms ignored: a shape model is one mesh at its own origin). Plain
+    accessors only: a Draco- or meshopt-compressed file is refused by name rather than read wrong."""
+    b = path.read_bytes()
+    jl = struct.unpack("<I", b[12:16])[0]
+    doc = json.loads(b[20:20 + jl])
+    for ext in doc.get("extensionsRequired", []):
+        if "draco" in ext.lower() or "meshopt" in ext.lower():
+            raise SystemExit(f"{path.name}: compressed with {ext}, not readable here")
+    bin_at = 20 + jl
+    bl = struct.unpack("<I", b[bin_at:bin_at + 4])[0]
+    blob = memoryview(b)[bin_at + 8:bin_at + 8 + bl]
+    def acc(i):
+        a = doc["accessors"][i]
+        bv = doc["bufferViews"][a["bufferView"]]
+        dt = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}[a["componentType"]]
+        k = {"SCALAR": 1, "VEC2": 2, "VEC3": 3}[a["type"]]
+        start = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+        stride = bv.get("byteStride")
+        item = np.dtype(dt).itemsize * k
+        if stride and stride != item:
+            raw = np.frombuffer(blob, dtype=np.uint8, count=stride * a["count"], offset=start).reshape(a["count"], stride)[:, :item]
+            return np.frombuffer(raw.tobytes(), dtype=dt).reshape(a["count"], k)
+        return np.frombuffer(blob, dtype=dt, count=a["count"] * k, offset=start).reshape(a["count"], k)
+    vs, fs, base = [], [], 0
+    for mesh in doc["meshes"]:
+        for prim in mesh["primitives"]:
+            v = acc(prim["attributes"]["POSITION"]).astype(np.float64)
+            f = acc(prim["indices"]).reshape(-1, 3).astype(np.int64) if "indices" in prim else np.arange(len(v)).reshape(-1, 3)
+            vs.append(v); fs.append(f + base); base += len(v)
+    return np.concatenate(vs), np.concatenate(fs)
+
+
 def read_stl(path: Path):
     """Binary STL (NASA 3D Printing): welded on position, since STL repeats every vertex per triangle."""
     raw = path.read_bytes()
@@ -123,6 +156,48 @@ def outward(v, f):
     if volume(v, f) < 0:
         f = f[:, ::-1].copy()
     return f
+
+
+def largest_piece(v, f):
+    """The largest connected surface (welded on position), and the faces of nothing else: a simplifier can leave a few slivers apart
+    from the body at a sharp cut, and a small body is one piece (tests/test_contract.mjs)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    _, key = np.unique(np.round(v, 6), axis=0, return_inverse=True)
+    key = key.ravel()
+    ff = key[f]
+    rows = np.concatenate([ff[:, 0], ff[:, 1], ff[:, 2]])
+    cols = np.concatenate([ff[:, 1], ff[:, 2], ff[:, 0]])
+    n = int(key.max()) + 1
+    _, lab = connected_components(coo_matrix((np.ones(len(rows)), (rows, cols)), shape=(n, n)), directed=False)
+    face_lab = lab[ff[:, 0]]
+    keep = face_lab == np.bincount(face_lab).argmax()
+    return tidy(v, f[keep]) if not keep.all() else (v, f)
+
+
+def one_piece_as_stored(v, n, f, uv):
+    """Faces of the largest surface as the FILE will store it: positions quantised exactly as write_glb does (int16 about the bounding
+    box), welded on that, triangles that collapse there dropped, islands dropped. Keeps the seams (uv) and returns (v, n, f, uv)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    lo, hi = v.min(0), v.max(0)
+    centre, half = (lo + hi) / 2, np.maximum((hi - lo) / 2, 1e-12)
+    q = np.clip(np.round((v - centre) / half * 32767), -32767, 32767).astype(np.int64)
+    _, key = np.unique(q, axis=0, return_inverse=True)
+    key = key.ravel()
+    ff = key[f]
+    ok = (ff[:, 0] != ff[:, 1]) & (ff[:, 1] != ff[:, 2]) & (ff[:, 0] != ff[:, 2])
+    ff, f = ff[ok], f[ok]
+    m = int(key.max()) + 1
+    rows = np.concatenate([ff[:, 0], ff[:, 1], ff[:, 2]])
+    cols = np.concatenate([ff[:, 1], ff[:, 2], ff[:, 0]])
+    _, lab = connected_components(coo_matrix((np.ones(len(rows)), (rows, cols)), shape=(m, m)), directed=False)
+    fl = lab[ff[:, 0]]
+    f = f[fl == np.bincount(fl).argmax()]
+    used = np.unique(f)
+    remap = -np.ones(len(v), dtype=np.int64)
+    remap[used] = np.arange(len(used))
+    return v[used], n[used], remap[f], (uv[used] if uv is not None else None)
 
 
 def simplify(v, f, tris):
@@ -210,6 +285,70 @@ def bake_object_normals(v, n, f, uv, hv, hn, size):
     return np.clip(np.round((img * 0.5 + 0.5) * 255), 0, 255).astype(np.uint8), float(cov.mean())
 
 
+def texel_points(v, n, f, uv, size):
+    """The surface point under every texel the mesh covers: (points, texel rows and columns), as bake_object_normals finds them."""
+    px = uv * size
+    pts, where = [], []
+    for t in range(len(f)):
+        a, b, c = px[f[t, 0]], px[f[t, 1]], px[f[t, 2]]
+        x0, x1 = int(np.floor(min(a[0], b[0], c[0]))), int(np.ceil(max(a[0], b[0], c[0])))
+        y0, y1 = int(np.floor(min(a[1], b[1], c[1]))), int(np.ceil(max(a[1], b[1], c[1])))
+        xs, ys = np.meshgrid(np.arange(max(x0, 0), min(x1, size - 1) + 1), np.arange(max(y0, 0), min(y1, size - 1) + 1))
+        xs, ys = xs.ravel(), ys.ravel()
+        if not len(xs):
+            continue
+        p = np.stack([xs + 0.5, ys + 0.5], axis=1)
+        d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+        if abs(d) < 1e-12:
+            continue
+        l0 = ((b[1] - c[1]) * (p[:, 0] - c[0]) + (c[0] - b[0]) * (p[:, 1] - c[1])) / d
+        l1 = ((c[1] - a[1]) * (p[:, 0] - c[0]) + (a[0] - c[0]) * (p[:, 1] - c[1])) / d
+        l2 = 1 - l0 - l1
+        ok = (l0 >= -0.02) & (l1 >= -0.02) & (l2 >= -0.02)
+        if not ok.any():
+            continue
+        pts.append(l0[ok, None] * v[f[t, 0]] + l1[ok, None] * v[f[t, 1]] + l2[ok, None] * v[f[t, 2]])
+        where.append(np.stack([ys[ok], xs[ok]], axis=1))
+    return np.concatenate(pts), np.concatenate(where)
+
+
+def _value_noise(p, seed):
+    """Smooth 3D value noise in [0, 1] at points p (N x 3), from an integer hash: no random numbers, the same every run."""
+    i = np.floor(p).astype(np.int64)
+    fr = p - i
+    w = fr * fr * (3 - 2 * fr)
+    def h(ix, iy, iz):
+        x = (ix * 73856093) ^ (iy * 19349663) ^ (iz * 83492791) ^ (seed * 2654435761)
+        x = (x ^ (x >> 13)) * 1274126177
+        return ((x ^ (x >> 16)) & 0xFFFF) / 65535.0
+    out = 0.0
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                wx = w[:, 0] if dx else 1 - w[:, 0]
+                wy = w[:, 1] if dy else 1 - w[:, 1]
+                wz = w[:, 2] if dz else 1 - w[:, 2]
+                out = out + wx * wy * wz * h(i[:, 0] + dx, i[:, 1] + dy, i[:, 2] + dz)
+    return out
+
+
+def mottle_map(v, n, f, uv, size, seed=7) -> bytes:
+    """A gentle mottling of relative brightness (OURS, ILLUSTRATIVE: real small bodies are patchy at about this contrast, a few to
+    ten per cent, with bright and dark boulders), as an RGB webp the app multiplies by the body's own grey (realmodels.js `tint`)."""
+    from PIL import Image, ImageFilter
+    pts, where = texel_points(v, n, f, uv, size)
+    ext = float(np.max(v.max(0) - v.min(0))) or 1.0
+    q = pts / ext
+    rel = 0.55 * _value_noise(q * 6, seed) + 0.3 * _value_noise(q * 18, seed + 1) + 0.15 * _value_noise(q * 60, seed + 2)
+    val = 0.86 + 0.18 * (rel - 0.5) * 2 * 0.5        # about 0.77 to 0.95 of white
+    img = np.full((size, size), 0.86)
+    img[where[:, 0], where[:, 1]] = val
+    im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)).convert("RGB")
+    buf = io.BytesIO()
+    im.save(buf, "WEBP", quality=88, method=6)
+    return buf.getvalue()
+
+
 def albedo_map(path: Path, how: dict) -> bytes:
     """New Horizons' albedo map as an RGB webp: the map's brightness relative to its own median, carried to a stated geometric
     albedo (a map of relative brightness is what the PDS product is good for; its label's formula for absolute albedo
@@ -237,6 +376,53 @@ def albedo_map(path: Path, how: dict) -> bytes:
 
 
 # --------------------------------------------------------------------------------------------- the file
+def write_glb_plain(path: Path, name: str, v, n, f, uv=None, normal_webp: bytes | None = None, colour_webp: bytes | None = None):
+    """The same file with plain buffers (float positions, normals and uv, uint32 indices) and no compression, for the project's one
+    packing path, tools/blender/pack-glb.mjs --keep-uv (gltf-transform: weld, quantise, meshopt), which every other model goes through
+    (A1, 11 Dec 2026: the Python meshoptimizer package's API differs between versions, and one guessed version cut bodies into islands)."""
+    chunks, views, off = [], [], 0
+    def put(raw: bytes, target=None):
+        nonlocal off
+        pad = (-len(raw)) % 4
+        chunks.append(raw + b"\0" * pad)
+        views.append({"buffer": 0, "byteOffset": off, "byteLength": len(raw), **({"target": target} if target else {})})
+        off += len(raw) + pad
+        return len(views) - 1
+    v32, n32 = v.astype(np.float32), n.astype(np.float32)
+    acc = [{"bufferView": put(f.astype(np.uint32).ravel().tobytes(), 34963), "componentType": 5125, "count": int(f.size), "type": "SCALAR"},
+           {"bufferView": put(v32.tobytes(), 34962), "componentType": 5126, "count": len(v), "type": "VEC3", "min": v32.min(0).tolist(), "max": v32.max(0).tolist()},
+           {"bufferView": put(n32.tobytes(), 34962), "componentType": 5126, "count": len(n), "type": "VEC3"}]
+    attrs = {"POSITION": 1, "NORMAL": 2}
+    if uv is not None:
+        acc.append({"bufferView": put(uv.astype(np.float32).tobytes(), 34962), "componentType": 5126, "count": len(uv), "type": "VEC2"})
+        attrs["TEXCOORD_0"] = 3
+    images, textures, material = [], [], None
+    if normal_webp is not None or colour_webp is not None:
+        material = {"pbrMetallicRoughness": {"baseColorFactor": [1, 1, 1, 1], "metallicFactor": 0, "roughnessFactor": 1}}
+        for key, raw in (("normalTexture", normal_webp), ("baseColorTexture", colour_webp)):
+            if raw is None:
+                continue
+            images.append({"bufferView": put(raw), "mimeType": "image/webp"})
+            textures.append({"extensions": {"EXT_texture_webp": {"source": len(images) - 1}}})
+            if key == "normalTexture":
+                material[key] = {"index": len(textures) - 1}
+                material["extras"] = {"objectSpace": True}
+            else:
+                material["pbrMetallicRoughness"]["baseColorTexture"] = {"index": len(textures) - 1}
+    prim = {"attributes": attrs, "indices": 0, **({"material": 0} if material else {})}
+    blob = b"".join(chunks)
+    doc = {"asset": {"version": "2.0", "generator": "space-radar gen_smallbody_shapes.py (plain, for pack-glb.mjs)"},
+           "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"name": name, "mesh": 0}], "meshes": [{"name": name, "primitives": [prim]}],
+           "buffers": [{"byteLength": len(blob)}], "bufferViews": views, "accessors": acc,
+           **({"materials": [material], "images": images, "textures": textures, "extensionsUsed": ["EXT_texture_webp"]} if material else {})}
+    js = json.dumps(doc, separators=(",", ":")).encode()
+    js += b" " * ((-len(js)) % 4)
+    total = 12 + 8 + len(js) + 8 + len(blob)
+    path.write_bytes(struct.pack("<III", 0x46546C67, 2, total) + struct.pack("<II", len(js), 0x4E4F534A) + js
+                     + struct.pack("<II", len(blob), 0x004E4942) + blob)
+    return total
+
+
 def write_glb(path: Path, name: str, v, n, f, uv=None, normal_webp: bytes | None = None, colour_webp: bytes | None = None):
     """One mesh. Positions normalised int16 about the bounding box (the node's scale and translation put them back), normals int8,
     texture coordinates uint16, all through EXT_meshopt_compression (three's MeshoptDecoder; scene/realmodels.js already loads it).
@@ -280,6 +466,14 @@ def write_glb(path: Path, name: str, v, n, f, uv=None, normal_webp: bytes | None
 
     use32 = len(v) > 65535
     index_bytes = mo.encode_index_buffer(idx if use32 else idx.astype(np.uint16), len(idx), len(v))
+    # A1 (11 Dec 2026): the round trip, so a codec that does not give back what it was given stops the build instead of shipping
+    # a body cut into islands (seen with meshoptimizer 0.2.20a5: tests/test_contract.mjs counted 100 pieces)
+    try:
+        back = np.asarray(mo.decode_index_buffer(index_bytes, len(idx), 4 if use32 else 2)).ravel()
+    except TypeError:
+        back = None
+    if back is not None and not np.array_equal(back.astype(np.int64)[:len(idx)], idx.astype(np.int64).ravel()):
+        raise SystemExit(f"{name}: the index buffer does not survive meshopt encoding (meshoptimizer {getattr(mo, '__version__', '?')})")
     iv = put(index_bytes, len(idx), 4 if use32 else 2, "TRIANGLES", 34963)
     pv = put(mo.encode_vertex_buffer(pos, len(pos), 8), len(pos), 8, "ATTRIBUTES", 34962)
     nv = put(mo.encode_vertex_buffer(nrm, len(nrm), 4), len(nrm), 4, "ATTRIBUTES", 34962)
@@ -359,7 +553,15 @@ BODIES = {
     "mithra": dict(out="asteroid-mithra", dir="nasa-asteroid-4486-mithra", file="Asteroid 4486 Mithra.stl", tris=None),
     "golevka": dict(out="asteroid-golevka", dir="nasa-asteroid-6489-golevka", file="Asteroid 6489 Golevka.stl", tris=None),
     "hw1": dict(out="asteroid-1996hw1", dir="nasa-asteroid-8567-1996-hw1", file="Asteroid 8567 1996 HW1.stl", tris=None),
+    # A1 (12 Dec 2026): Bennu from OSIRIS-REx's laser altimeter, the OLA v21 global shape model (Seabrook et al. 2022; NASA SVS 5069,
+    # bennu_OLA_v21_PTM_very-high.glb, NASA media guidelines), about 17.9 million facets, simplified to 18 000 with the full model's relief
+    # baked in. Fetched on a runner into its own folder (.github/workflows/smallbody-shapes.yml).
+    "bennu": dict(out="asteroid-bennu", dir="bennu", file="bennu-ola-v21.glb", hires="self", tris=18000, tex=1024),
 }
+# A1: the six illustrative kinds of small body (tools/blender/small_bodies.py writes each at about 330 000 triangles with its boulders
+# and craters at three scales); each simplified to 9 000 with that relief baked, and a gentle mottling (mottle_map, ours).
+for _k in ("spinning-top", "contact-binary", "elongated", "cratered", "diamond", "wedge"):
+    BODIES["smallbody-" + _k] = dict(out="smallbody-" + _k, dir="a1", file=f"smallbody-{_k}-hi.obj", hires="self", tris=9000, tex=1024, mottle=True)
 
 
 def load(spec_dir: str, fname: str):
@@ -370,6 +572,8 @@ def load(spec_dir: str, fname: str):
         return read_obj(p)
     if fname.endswith(".stl"):
         return read_stl(p)
+    if fname.endswith(".glb"):
+        return read_glb(p)
     if fname.endswith(".bds"):
         return read_dsk(p)
     raise SystemExit(fname)
@@ -381,6 +585,7 @@ def main(argv):
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--out", type=Path, default=REPO / "site")
     ap.add_argument("--src", type=Path, default=SRC)
+    ap.add_argument("--plain", action="store_true", help="plain buffers for tools/blender/pack-glb.mjs --keep-uv (no Python meshoptimizer)")
     args = ap.parse_args(argv)
     SRC = args.src
     (args.out / "models").mkdir(exist_ok=True)
@@ -409,6 +614,8 @@ def main(argv):
             pass
         elif spec["tris"] and spec["tris"] < len(f0):
             v1, f1 = simplify(v0, f0, spec["tris"])
+            if spec.get("mottle"):
+                v1, f1 = largest_piece(v1, f1)   # A1: the illustrative kinds are one piece each
             f1 = outward(v1, f1)
             n1 = smooth_normals(v1, f1)
             if spec.get("hires"):
@@ -435,7 +642,14 @@ def main(argv):
             raise SystemExit(f"{key}: volume {vol0:.5g} -> {vol1:.5g}")
         if spec.get("albedo"):
             col_webp = albedo_map(SRC / spec["albedo"][0] / spec["albedo"][1], spec["albedo"][2])
-        size = write_glb(args.out / "models" / f"{spec['out']}.glb", spec["out"], v1, n1, f1, uv, nrm_webp, col_webp)
+        elif spec.get("mottle") and uv is not None:
+            col_webp = mottle_map(v1, n1, f1, uv, spec["tex"], seed=sum(map(ord, key)))
+        if spec.get("mottle"):   # A1: the illustrative kinds are one piece as the file stores them (tests/test_contract.mjs)
+            nf = len(f1)
+            v1, n1, f1, uv = one_piece_as_stored(v1, n1, f1, uv)
+            print(f"  {key}: {nf - len(f1)} collapsed or stray triangles dropped as stored")
+        writer = write_glb_plain if args.plain else write_glb
+        size = writer(args.out / "models" / f"{spec['out']}.glb", spec["out"], v1, n1, f1, uv, nrm_webp, col_webp)
         report[key] = dict(file=f"{spec['out']}.glb", bytes=size, tris=int(len(f1)), verts=int(len(v1)), source_tris=int(len(f0)),
                            volume_km3=vol1, source_volume_km3=vol0, extent_km=[round(float(x), 4) for x in ext1],
                            source_extent_km=[round(float(x), 4) for x in ext0])
