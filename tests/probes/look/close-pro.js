@@ -15,7 +15,18 @@ if (t) t.click();
 out.seen.close = await until(() => visible('.sr-ops__close .sr-list__row'), 60000);
 out.seen.pro = await until(() => visible('.sr-ops__pro'), 20000);
 const line = document.querySelector('.sr-ops__pro');
-if (line) line.scrollIntoView({ block: 'center' });
+if (line) {
+  line.scrollIntoView({ block: 'center' });
+  // a phone's sheet scrolls itself: bring the line to the middle of whichever box scrolls it
+  for (let n = line.parentElement; n; n = n.parentElement) {
+    const st = getComputedStyle(n);
+    if (/(auto|scroll)/.test(st.overflowY) && n.scrollHeight > n.clientHeight) {
+      const r = line.getBoundingClientRect(), b = n.getBoundingClientRect();
+      n.scrollTop += r.top - b.top - b.height / 2;
+      break;
+    }
+  }
+}
 await settle(1000);
 out.proText = line ? line.textContent : '';
 out.proHref = line && line.querySelector('a') ? line.querySelector('a').getAttribute('href') : '';
