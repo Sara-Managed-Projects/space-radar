@@ -4,7 +4,7 @@ name: smallbody-shapes
 #
 # Push a branch named `shapes/<anything>`. The runner:
 #   1. builds the six illustrative kinds at full resolution in Blender (tools/blender/small_bodies.py, about 330 000 triangles each);
-#   2. fetches Bennu's OSIRIS-REx laser-altimeter shape model (OLA v20, Daly et al. 2020; NASA Scientific Visualization Studio 5069,
+#   2. fetches Bennu's OSIRIS-REx laser-altimeter shape model (OLA v21, Daly et al.; NASA Scientific Visualization Studio 5069,
 #      public domain) into a folder of its own, and prints its size and SHA-256;
 #   3. runs scripts/gen_smallbody_shapes.py on them: simplified to each body's budget, the full model's relief baked into an
 #      object-space normal map, the kinds' mottling into a colour map;
@@ -77,28 +77,28 @@ jobs:
               if isinstance(o, dict):
                   for k in ('url', 'file_url', 'filename'):
                       u = o.get(k)
-                      if isinstance(u, str) and u.lower().endswith('.obj'):
+                      if isinstance(u, str) and u.lower().endswith(('.obj', '.glb')) and 'bennu' in u.lower():
                           found.append((u, json.dumps(o)[:300]))
                   for v in o.values(): walk(v)
               elif isinstance(o, list):
                   for v in o: walk(v)
           walk(d)
-          v20 = [u for u, ctx in found if 'v20' in (u + ctx).lower()]
+          v20 = [u for u, ctx in found if 'ola' in (u + ctx).lower()]
           pick = (v20 or [u for u, _ in found])
-          if not pick: raise SystemExit('no .obj on SVS ' + str(len(found)))
+          if not pick: raise SystemExit('no Bennu model on SVS ' + str(len(found)))
           u = pick[0]
-          print(u if u.startswith('http') else 'https://svs.gsfc.nasa.gov' + u)
+          print(u.replace('http://', 'https://', 1) if u.startswith('http') else 'https://svs.gsfc.nasa.gov' + u)
           PY
           echo "Bennu source: $(cat /tmp/bennu.url)" | tee -a "$GITHUB_STEP_SUMMARY"
-          curl -sSfL -A "space-radar shape build" "$(cat /tmp/bennu.url)" -o /tmp/src/bennu/bennu-ola-v20.obj
-          ls -l /tmp/src/bennu/bennu-ola-v20.obj | tee -a "$GITHUB_STEP_SUMMARY"
-          sha256sum /tmp/src/bennu/bennu-ola-v20.obj | tee -a "$GITHUB_STEP_SUMMARY"
+          curl -sSfL -A "space-radar shape build" "$(cat /tmp/bennu.url)" -o /tmp/src/bennu/bennu-ola-v21.glb
+          ls -l /tmp/src/bennu/bennu-ola-v21.glb | tee -a "$GITHUB_STEP_SUMMARY"
+          sha256sum /tmp/src/bennu/bennu-ola-v21.glb | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Simplify, bake, write
         run: |
           set -euo pipefail
           mkdir -p /tmp/out/site
           cp -r scripts /tmp/out/scripts
-          ONLY=""; [ -s /tmp/src/bennu/bennu-ola-v20.obj ] && ONLY="bennu" || echo "Bennu NOT built: SVS did not answer" | tee -a "$GITHUB_STEP_SUMMARY"
+          ONLY=""; [ -s /tmp/src/bennu/bennu-ola-v21.glb ] && ONLY="bennu" || echo "Bennu NOT built: SVS did not answer" | tee -a "$GITHUB_STEP_SUMMARY"
           /tmp/V/bin/python -I scripts/gen_smallbody_shapes.py --plain --src /tmp/src --out /tmp/out/site --only $ONLY \
             smallbody-spinning-top smallbody-contact-binary smallbody-elongated smallbody-cratered smallbody-diamond smallbody-wedge | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4

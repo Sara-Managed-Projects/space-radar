@@ -70,6 +70,39 @@ def read_obj(path: Path, with_uv=False):
     return out + ((np.asarray(vt), np.asarray(ft, dtype=np.int64)) if with_uv else ())
 
 
+def read_glb(path: Path):
+    """A binary glTF's triangles (every mesh primitive, node transforms ignored: a shape model is one mesh at its own origin). Plain
+    accessors only: a Draco- or meshopt-compressed file is refused by name rather than read wrong."""
+    b = path.read_bytes()
+    jl = struct.unpack("<I", b[12:16])[0]
+    doc = json.loads(b[20:20 + jl])
+    for ext in doc.get("extensionsRequired", []):
+        if "draco" in ext.lower() or "meshopt" in ext.lower():
+            raise SystemExit(f"{path.name}: compressed with {ext}, not readable here")
+    bin_at = 20 + jl
+    bl = struct.unpack("<I", b[bin_at:bin_at + 4])[0]
+    blob = memoryview(b)[bin_at + 8:bin_at + 8 + bl]
+    def acc(i):
+        a = doc["accessors"][i]
+        bv = doc["bufferViews"][a["bufferView"]]
+        dt = {5126: np.float32, 5125: np.uint32, 5123: np.uint16, 5121: np.uint8}[a["componentType"]]
+        k = {"SCALAR": 1, "VEC2": 2, "VEC3": 3}[a["type"]]
+        start = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+        stride = bv.get("byteStride")
+        item = np.dtype(dt).itemsize * k
+        if stride and stride != item:
+            raw = np.frombuffer(blob, dtype=np.uint8, count=stride * a["count"], offset=start).reshape(a["count"], stride)[:, :item]
+            return np.frombuffer(raw.tobytes(), dtype=dt).reshape(a["count"], k)
+        return np.frombuffer(blob, dtype=dt, count=a["count"] * k, offset=start).reshape(a["count"], k)
+    vs, fs, base = [], [], 0
+    for mesh in doc["meshes"]:
+        for prim in mesh["primitives"]:
+            v = acc(prim["attributes"]["POSITION"]).astype(np.float64)
+            f = acc(prim["indices"]).reshape(-1, 3).astype(np.int64) if "indices" in prim else np.arange(len(v)).reshape(-1, 3)
+            vs.append(v); fs.append(f + base); base += len(v)
+    return np.concatenate(vs), np.concatenate(fs)
+
+
 def read_stl(path: Path):
     """Binary STL (NASA 3D Printing): welded on position, since STL repeats every vertex per triangle."""
     raw = path.read_bytes()
@@ -520,10 +553,10 @@ BODIES = {
     "mithra": dict(out="asteroid-mithra", dir="nasa-asteroid-4486-mithra", file="Asteroid 4486 Mithra.stl", tris=None),
     "golevka": dict(out="asteroid-golevka", dir="nasa-asteroid-6489-golevka", file="Asteroid 6489 Golevka.stl", tris=None),
     "hw1": dict(out="asteroid-1996hw1", dir="nasa-asteroid-8567-1996-hw1", file="Asteroid 8567 1996 HW1.stl", tris=None),
-    # A1 (11 Dec 2026): Bennu from OSIRIS-REx's laser altimeter, the OLA v20 global shape model (Daly et al. 2020; NASA SVS 5069,
-    # public domain), 3.4 million facets, simplified to 18 000 with the full model's relief baked in. Fetched on a runner into its own
-    # folder (.github/workflows/smallbody-shapes.yml).
-    "bennu": dict(out="asteroid-bennu", dir="bennu", file="bennu-ola-v20.obj", hires="self", tris=18000, tex=2048),
+    # A1 (12 Dec 2026): Bennu from OSIRIS-REx's laser altimeter, the OLA v21 global shape model (Daly et al.; NASA SVS 5069,
+    # bennu_OLA_v21_PTM_very-high.glb, public domain), about 17.9 million facets, simplified to 18 000 with the full model's relief
+    # baked in. Fetched on a runner into its own folder (.github/workflows/smallbody-shapes.yml).
+    "bennu": dict(out="asteroid-bennu", dir="bennu", file="bennu-ola-v21.glb", hires="self", tris=18000, tex=2048),
 }
 # A1: the six illustrative kinds of small body (tools/blender/small_bodies.py writes each at about 330 000 triangles with its boulders
 # and craters at three scales); each simplified to 9 000 with that relief baked, and a gentle mottling (mottle_map, ours).
@@ -539,6 +572,8 @@ def load(spec_dir: str, fname: str):
         return read_obj(p)
     if fname.endswith(".stl"):
         return read_stl(p)
+    if fname.endswith(".glb"):
+        return read_glb(p)
     if fname.endswith(".bds"):
         return read_dsk(p)
     raise SystemExit(fname)
