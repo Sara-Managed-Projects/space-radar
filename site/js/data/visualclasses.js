@@ -1810,19 +1810,7 @@ export const VISUAL_CLASSES = [
 "title": "Galaxy groups and the local volume",
 "honesty": "measured",
 "album": [
-{
-"id": "localvolume",
-"view": {
-"stage": "local-group",
-"around": "radec:10.68,41.27,0.0012",
-"mly": 2.2,
-"offset": [
-0.15,
-0.95,
-0.25
-]
-}
-}
+"localvolume"
 ],
 "members": {
 "catalogues": [
