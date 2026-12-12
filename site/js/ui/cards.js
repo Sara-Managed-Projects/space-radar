@@ -487,7 +487,7 @@ const TEMPLATES = {
     // from the same COPY.worlds the rows below use.
     const orbits = worldName(pick(md, 'orbits'));
     // A craft whose mission is over says what it WAS, with the day, and nothing of where it is or how far a radio message goes.
-    const over = endedLead(record, m);
+    const over = endedLead(record, m, T.endedWas);
     if (over) return buildSentence(pastLead(T, record, over), []);
     return buildSentence(orbits ? t(T.leadOrbits, { name: displayName(record), world: orbits }) : t(T.lead, { name: displayName(record) }), [
       destination ? t(T.destination, { destination: String(destination) }) : null,
@@ -508,7 +508,7 @@ const TEMPLATES = {
     const target = pick(md, 'observing', 'target', 'lookingAt');
     const station = pick(md, 'station', 'parkedAt', 'lagrange');
     const band = pick(md, 'band', 'wavelength');
-    const over = endedLead(record, m);
+    const over = endedLead(record, m, T.endedWas);
     if (over) return buildSentence(pastLead(T, record, over), []);
     return buildSentence(t(T.lead, { name: displayName(record) }), [
       target ? t(T.observing, { target: String(target) }) : null,
