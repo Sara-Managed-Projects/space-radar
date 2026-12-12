@@ -4523,12 +4523,12 @@ export const COPY = {
         "blurb": "Перший Space Shuttle: Columbia з майданчика 39A, прискорювачі й бак, 54 години на орбіті і планерування на сухе озеро Едвардс."
       },
       "hubble-deployment": {
-        "title": "Hubble's release",
+        "title": "Hubble відпускають",
         "when": "25 April 1990",
         "blurb": "Маніпулятор Discovery виймає космічний телескоп Hubble з вантажного відсіку в місії STS-31, одна сонячна панель зупиняється, а о 19:38 UTC телескоп відпускають."
       },
       "falcon9-og2-2": {
-        "title": "The first Falcon 9 landing",
+        "title": "Перша посадка Falcon 9",
         "when": "21 December 2015",
         "blurb": "Falcon 9, політ 20, виводить 11 супутників ORBCOMM з мису Канаверал, а його перший ступінь летить назад і сідає на Landing Zone 1: перша посадка першого ступеня орбітальної ракети."
       },
@@ -4553,12 +4553,12 @@ export const COPY = {
         "blurb": "Від Байконура до першого витка навколо Землі: перший штучний супутник, полірована куля діаметром 585 мм, і його сигнал."
       },
       "curiosity-edl": {
-        "title": "Curiosity landing",
+        "title": "Посадка Curiosity",
         "when": "6 August 2012",
         "blurb": "Сім хвилин від верхньої межі марсіанської атмосфери до кратера Гейл: тепловий щит, парашут, реактивний ранець і небесний кран, за власним годинником JPL."
       },
       "new-horizons-pluto": {
-        "title": "New Horizons at Pluto",
+        "title": "New Horizons біля Плутона",
         "when": "14 July 2015",
         "blurb": "Перший візит до Плутона: від шести годин до зближення до прольоту на 13,8 км/с за власною траєкторією JPL, Плутон і Харон як диски, позаду лишається серп."
       },
@@ -4572,22 +4572,22 @@ export const COPY = {
   "momentStories": {
     // 1.7.2: Apollo 13 and Sputnik 1 — machine-translated and agent-checked 12 Dec 2026 (they were English until then)
     "apollo-13": {
-      "title": "Apollo 13: the flight home",
+      "title": "Apollo 13: шлях додому",
       "blurb": "Стартовий комплекс 39A, 11 квітня 1970 року, до Тихого океану 17-го: посадка на Місяць, якої не сталося, кисневий бак, що розірвався, і місячний модуль як рятувальний човен.",
       "chIgnition": "Ignition",
-      "chLiftoff": "Lift-off",
+      "chLiftoff": "Старт",
       "chStaging": "Staging",
-      "chParking": "Parking orbit",
-      "chTli": "Leaving for the Moon",
-      "chCoast": "Two days out",
-      "chBang": "The bang",
-      "chLifeboat": "Aquarius, the lifeboat",
-      "chReturn": "Back on a return path",
-      "chMoon": "Round the far side",
-      "chBurn": "The burn home",
-      "chHome": "Three days home",
-      "chSm": "The service module",
-      "chUndock": "Aquarius is let go",
+      "chParking": "Опорна орбіта",
+      "chTli": "Курс на Місяць",
+      "chCoast": "Дві доби в дорозі",
+      "chBang": "Удар",
+      "chLifeboat": "Aquarius — рятувальний човен",
+      "chReturn": "Знову на шляху додому",
+      "chMoon": "Навколо зворотного боку",
+      "chBurn": "Імпульс додому",
+      "chHome": "Три доби додому",
+      "chSm": "Службовий модуль",
+      "chUndock": "Aquarius відпускають",
       "chEntry": "Entry",
       "chSplash": "Splashdown",
       "ignition": "Приблизно T−9 с: запускаються п’ять двигунів F-1, спершу центральний. Стартовий комплекс 39A, 2:13 дня за східним часом США.",
@@ -4633,14 +4633,14 @@ export const COPY = {
       "srcPhoto": "Відсік 4 службового модуля: фото NASA AS13-59-8500, суспільне надбання, з Wikimedia Commons"
     },
     "sputnik-1": {
-      "title": "Sputnik 1: the first satellite",
+      "title": "Sputnik 1: перший супутник",
       "blurb": "Байконур, 4 жовтня 1957 року: перший штучний супутник, полірована сфера діаметром 585 мм, від стартового майданчика до першого витка навколо Землі, з його сигналом «біп».",
       "chPad": "Site 1",
-      "chAscent": "Lift-off",
-      "chBoosters": "The strap-ons",
-      "chCore": "The core stage",
-      "chSep": "PS-1 is let go",
-      "chOrbit": "One lap",
+      "chAscent": "Старт",
+      "chBoosters": "Бічні блоки",
+      "chCore": "Центральний блок",
+      "chSep": "PS-1 відпускають",
+      "chOrbit": "Один виток",
       "ready": "T−10 с на майданчику № 1, Байконур: ракета 8K71PS і під її обтічником сфера діаметром 585 мм. 19:28:34 UTC 4 жовтня 1957 року, а на космодромі вже 5-те. Прожектор біля стартового столу наш: майданчик був темний, і ракету підсвічено, щоб її було видно.",
       "liftoff": "Старт. Центральний блок і чотири бічні блоки R-7 працюють разом; із бойової ракети для цього зняли боєголовку.",
       "regulator": "Приблизно на 16 с відмовляє регулятор палива: центральний блок спалює гас надто швидко, і більшу частину польоту його тяга на 4 відсотки вища. Місія це витримує.",
@@ -4654,7 +4654,7 @@ export const COPY = {
       "pathAscent": "опубліковані часи подій, а висоти й відстані між ними наближені",
       "pathOrbit": "опублікована орбіта як конічна траєкторія від кінця виведення, один виток; обертання супутника не намальовано",
       "srcWiki": "Sputnik 1, Вікіпедія (часи подій, орбіта, розміри), за даними NASA, NSSDC і російських джерел, на які вона посилається",
-      "srcNssdc": "Sputnik 1, NASA NSSDCA Master Catalog (launch and orbit)",
+      "srcNssdc": "Sputnik 1, NASA NSSDCA Master Catalog (запуск і орбіта)",
       "srcClip": "Сигнал «біп»: запис NASA, суспільне надбання, з Wikimedia Commons"
     },
     // 1.7.2 (public #534): Voskhod 2 and STS-1. Machine-drafted like the rest of this file (docs/TRANSLATING.md). Young's words stay as he said them.
@@ -4740,16 +4740,16 @@ export const COPY = {
     },
     // 1.7.7: Hubble's deployment and the first Falcon 9 landing — machine-translated and agent-checked 12 Dec 2026 (they were English until then)
     "hubble-deployment": {
-      "title": "Hubble's release from Discovery",
+      "title": "Hubble залишає Discovery",
       "blurb": "STS-31, 25 квітня 1990 року: маніпулятор виймає космічний телескоп Hubble з відсіку Discovery, його сонячні панелі розгортаються (одна з них зупиняється), антени розкладаються, і о 19:38 UTC Стівен Гоулі його відпускає.",
-      "chBay": "In the bay",
-      "chLift": "Out of the bay",
-      "chArrays": "The arrays",
-      "chStop": "One stops",
-      "chAntennas": "The antennas",
-      "chSwing": "To the release point",
-      "chRelease": "Let go",
-      "chAway": "Backing away",
+      "chBay": "У відсіку",
+      "chLift": "З відсіку",
+      "chArrays": "Сонячні панелі",
+      "chStop": "Одна зупинилася",
+      "chAntennas": "Антени",
+      "chSwing": "До точки відпускання",
+      "chRelease": "Відпускання",
+      "chAway": "Discovery відходить",
       "ready": "День польоту 2, 25 квітня 1990 року, 613 км угору. Відсік Discovery відкритий, і космічний телескоп Hubble завдовжки 13,2 м лежить у своєму ложементі. Положення шатла над Землею і всі часи тут, крім відпускання, задали ми: джерела дають момент відпускання й мало що інше.",
       "grapple": "Кінцевий захват маніпулятора затягує петлю на захватному вузлі біля одного з приводів антен телескопа. Стівен Гоулі керує маніпулятором із кормової частини польотної палуби. Суглоби маніпулятора намальовано як дволанкову руку, що дотягується до кожного місця; це не телеметрія.",
       "umbilical": "Телескоп переходить на власне живлення, і живлення від шатла вимикають (NASA). Фіксатори, що тримали його у відсіку, два на бортах і один на підлозі, — їхню форму й час задали ми.",
@@ -4774,13 +4774,13 @@ export const COPY = {
       "srcAmerica": "America Space, “Somebody Get a Camera” (панелі, антени, імпульси двигунів, 3:37 дня за EDT)"
     },
     "falcon9-og2-2": {
-      "title": "The first Falcon 9 landing",
+      "title": "Перша посадка Falcon 9",
       "blurb": "Мис Канаверал, 21 грудня 2015 року: Falcon 9, політ 20, виводить 11 супутників ORBCOMM, а його перший ступінь повертається на Landing Zone 1 — перша посадка першого ступеня орбітальної ракети.",
       "chPad": "Launch Complex 40",
-      "chAscent": "Lift-off",
-      "chSep": "Cut-off and separation",
+      "chAscent": "Старт",
+      "chSep": "Вимкнення й розділення",
       "chReturn": "Boostback",
-      "chEntry": "The way down",
+      "chEntry": "Спуск",
       "chLanding": "Landing Zone 1",
       "ready": "T−10 с, Стартовий комплекс 40, мис Канаверал, 8:29 вечора 21 грудня 2015 року: Falcon 9 Full Thrust заввишки 70 м у першому польоті, з 11 супутниками ORBCOMM. Ніч; ракету намальовано у світлі нашого прожектора. SpaceX називає посадку «другорядною тестовою метою».",
       "ignition": "T−3 с: запускаються дев’ять двигунів Merlin першого ступеня.",
