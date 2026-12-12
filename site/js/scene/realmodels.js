@@ -75,6 +75,7 @@ import { ROCKET_BY_ID } from '../data/rocketmatch.js';
 import { debrisPieceFor } from '../data/debrispieces.js'; // D1 (debris): a fragment drawn as one kind of piece its parent would leave
 import { smallBodyFor } from '../data/smallbodies.js'; // A1: an asteroid or a minor moon with no shape of its own
 import { dwarfLook } from './dwarfs.js'; // a far dwarf with its own measured look keeps it
+import { hides } from '../data/safe.js';
 // b200-m2-buses: begin
 // b200-m2-buses: end
 
@@ -2272,6 +2273,10 @@ export function launchModelFor(record) {
 const launchEntries = Object.create(null);
 
 export function realModelFor(record) {
+  const m = modelOf(record);
+  return m && hides('modelFiles', m.file) ? null : m; // data/safe.js: the Rosetta shapes are not cleared for commercial use
+}
+function modelOf(record) {
   if (!record) return null;
   const meta = record.meta || {};
   const launch = launchModelFor(record);

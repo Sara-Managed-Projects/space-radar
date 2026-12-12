@@ -15,6 +15,7 @@
 
 import * as THREE from '../../vendor/three.module.min.js';
 import { magAt, VAR_YEARS } from './variables.js';
+import { hides } from '../data/safe.js';
 
 const MATCH_COS = Math.cos(0.05 * Math.PI / 180);
 const YEAR_MS = 365.25 * 86400e3;
@@ -88,7 +89,9 @@ export async function createSkyVariables({ root, fetchJson, material, renderOrde
 
   return {
     update(tMs, target) {
-      const near = Math.abs(tMs - Date.now()) <= VAR_YEARS * YEAR_MS;
+      // data/safe.js: in the commercial-safe view the GCVS curves (VizieR, scientific use) step aside and the sky's own
+      // points keep their catalogue brightness, exactly as far from now.
+      const near = Math.abs(tMs - Date.now()) <= VAR_YEARS * YEAR_MS && !hides('variables');
       // Bound only near now: far out the sky's points have moved (sky/skyepoch.js) and would not be found.
       if (near && target && target.attributes.aMag) bind(target);
       const on = !!host && near && host.geo === target;

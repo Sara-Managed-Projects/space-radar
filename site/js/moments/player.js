@@ -41,6 +41,7 @@ import { createMomentVoice } from './voice.js';
 // b200-c3-learn: end
 // forge #571: a launch's published heights and speeds; the chart module is fetched only for a moment that names them
 import { telemetryOf, validateTelemetry, toSeries } from './telemetry.js';
+import { hides } from '../data/safe.js';
 
 const DATA = new URL('../../data/moments/', import.meta.url);
 const W = () => COPY.momentPlayer;
@@ -970,6 +971,7 @@ export function createMomentPlayer(ctx, opts = {}) {
     const audio = ctx.audio;
     if (!audio || typeof audio.isOn !== 'function' || !audio.isOn()) return;
     if (a.sting) { if (audio.stings) audio.stings.play(a.sting); return; }
+    if (hides('audio', a.src)) return; // data/safe.js: a real astronaut's voice is theirs to allow in promotion
     const go = (loader) => loader.load({ id: a.src, file: a.src, twin: a.twin }).then((buf) => {
       if (!buf || !audio.context || !audio.master) return;
       const src = audio.context.createBufferSource();

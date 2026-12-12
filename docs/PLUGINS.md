@@ -90,6 +90,15 @@ on a laptop. The map's chrome and labels are not in it, nor any line; it rejects
 
 `layers.list()` is `[{id, on}]` (the ids of `registry/layers.yaml`); `layers.set(id, on)` turns one on or off, as What to show does.
 
+`safe.get()` is whether the **commercial-safe view** is on; `await safe.set(true)` turns it on (and `false` off), as the
+Share panel's "Commercial-safe view" does, and an address with `?safe=1` opens the map with it on. It leaves out, on the
+whole map, what is not cleared for commercial use: the deep-sky layers and heroes built from ESA's Gaia data or from
+catalogues served for scientific use only, the Gaia-only open clusters, the SDO picture of the Sun, the Rosetta shape
+models, the live clouds (the static map shows instead), upcoming launches, the variable stars' curves and real
+astronauts' recorded voices. The list and the reasons are in `site/js/data/safe.js`. Turn it on before you record,
+picture or render anything you will use commercially; the credits of what remains are still yours to give
+(`rec.credit`, and https://www.spaceradar.ai/creators/index.html).
+
 ## Trips
 
 `trips.list()` is `[{id, title, group, earlyUntil}]`. A trip may carry `early_until: YYYY-MM-DD` in `registry/tours.yaml`: it is

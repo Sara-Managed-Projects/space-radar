@@ -522,6 +522,8 @@ export const COPY = {
     "drawing": "Die Postkarte wird gezeichnet …",
     "noPicture": "Die Postkarte ließ sich gerade nicht zeichnen.",
     "withTag": "Etikett an der Auswahl",
+    "safe": "Ansicht für kommerzielle Nutzung",
+    "safeNote": "Lässt Ebenen ohne Freigabe für kommerzielle Nutzung weg",
     "linkLabel": "Link",
     "copyLink": "Link kopieren",
     "textLabel": "Text",

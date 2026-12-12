@@ -1512,6 +1512,9 @@ export async function boot({ setStatus } = {}) {
     window.dispatchEvent(new CustomEvent('sr:layers-ready'));
     // An embed: only what its link names (openAt).
     if (!embed) afterFirstVisit(LATER_LAYERS_MS, () => ctx.loadAfterFirstVisit());
+    // ?safe=1 (a render job, a creator's bookmark): the commercial-safe view's own layer switch, once the layers exist
+    // (data/safe.js read the address already; the scene follows it from the first frame).
+    if (/[?&]safe=1(&|$)/.test(location.search)) import('./ui/safeview.js').then((m) => m.applySafe(ctx, true));
     // The network chips at the top of the Earth tab (ui/networks.js, forge internal #555), in the same idle moment.
     if (!embed) afterFirstVisit(LATER_LAYERS_MS, () => import('./ui/networks.js').then((m) => m.mountNetworks(ctx), () => null));
   });

@@ -77,6 +77,7 @@ import '../copy/en.w3e.js'; // the words of the two rows
 // 0077 W3-e: end
 import '../copy/en.make.js'; // b200-f5-make: the words of Flight path, Record, Dome and 360
 import { toolSlot } from './toolslot.js';
+import { safeOn, onSafe } from '../data/safe.js';
 
 export { objectPageUrl, PAGES_INDEX };
 // The record's article moved to data/wikititles.js (forge #151): the card's Wikipedia block reads it too, without this sheet.
@@ -516,6 +517,13 @@ export function createShareSheet(ctx) {
   tagBox.type = 'checkbox';
   tagBox.checked = true;
   tagRow.append(tagBox, el('span', null, S.withTag));
+  // The commercial-safe view (data/safe.js): one switch for the whole map, here beside what it is for.
+  const safeRow = el('label', 'ui-opt');
+  const safeBox = el('input', 'ui-check');
+  safeBox.type = 'checkbox';
+  safeBox.checked = safeOn();
+  safeRow.append(safeBox, el('span', null, S.safe));
+  const safeNote = el('p', 'sr-share__note', S.safeNote);
 
   const linkLabel = el('p', 'sr-micro sr-share__micro', S.linkLabel);
   const linkRow = el('div', 'sr-share__linkrow');
@@ -627,7 +635,7 @@ export function createShareSheet(ctx) {
   // The picture and what to do with it first, so the actions are above the fold on a laptop; then
   // the link and the post itself, which is what Copy, Email and the networks carry.
   textPanel.append(textBox, wikiLine);
-  body.append(pic, tagRow, acts, mailNote, presetsRow, presetsPanel, viewsRow, viewsPanelBox, netLabel, nets, linkLabel, linkRow, textRow, textPanel); // 0077 W3-e: the two rows after mailNote
+  body.append(pic, tagRow, safeRow, safeNote, acts, mailNote, presetsRow, presetsPanel, viewsRow, viewsPanelBox, netLabel, nets, linkLabel, linkRow, textRow, textPanel); // 0077 W3-e: the two rows after mailNote
   root.append(head, tabs, body, embedBody);
   document.body.appendChild(root);
 
@@ -944,6 +952,10 @@ export function createShareSheet(ctx) {
   // ------------------------------------------------------------------------------ actions
   closeBtn.addEventListener('click', close);
   tagBox.addEventListener('change', () => { if (cur) drawPicture(token); });
+  safeBox.addEventListener('change', () => {
+    import('./safeview.js').then((m) => { m.applySafe(ctx, safeBox.checked); if (cur) requestAnimationFrame(() => drawPicture(token)); });
+  });
+  onSafe((on) => { safeBox.checked = on; });
 
   async function copy(text, done) {
     try {

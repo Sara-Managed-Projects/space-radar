@@ -525,6 +525,8 @@ export const COPY = {
     "drawing": "Dessin de la carte postale…",
     "noPicture": "La carte postale n’a pas pu être dessinée pour le moment.",
     "withTag": "Étiquette sur la sélection",
+    "safe": "Vue sûre pour un usage commercial",
+    "safeNote": "Omet les couches non autorisées pour un usage commercial",
     "linkLabel": "Lien",
     "copyLink": "Copier le lien",
     "textLabel": "Texte",

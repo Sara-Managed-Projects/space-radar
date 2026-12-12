@@ -32,6 +32,7 @@
 // (scene/deep/localvolume.js says why that is enough).
 
 import { parseDso } from '../../data/parsers.js';
+import { hides } from '../../data/safe.js';
 
 export const UNDER_MEASURED = { marks: 'same' };
 
@@ -696,6 +697,8 @@ export function createLayer(THREE, env = {}) {
     state.far = Math.round(far * 100) / 100;
     if (far < 0.01) { group.visible = false; state.culled = 'far'; return; }
     uniforms.uFade.value = tileFade(state.radiusPx) * far;
+    // The commercial-safe view (data/safe.js): the Gaia-only open clusters are the table's tail (buildTable: main, then oc).
+    if (points && state.T) points.geometry.setDrawRange(0, hides('catalogueParts', 'catalogue-oc') ? state.T.nMain : Infinity);
     group.visible = true;
     state.culled = null;
     state.calls = 1 + (lines && lines.visible ? 1 : 0);
