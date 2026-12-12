@@ -825,6 +825,8 @@ export const COPY = {
     hero: {
       label: "En tres números",
       missing: "—",
+      million: "millones de {u}",
+      billion: "mil millones de {u}",
       captions: {
         altitude: "{u} de altura",
         away: "a {u}",

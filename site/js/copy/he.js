@@ -846,6 +846,8 @@ export const COPY = {
     "hero": {
       "label": "בשלושה מספרים",
       "missing": "—",
+      "million": "מיליון {u}",
+      "billion": "מיליארד {u}",
       "captions": {
         "altitude": "{u} למעלה",
         "away": "במרחק {u}",
