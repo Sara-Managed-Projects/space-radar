@@ -1674,7 +1674,7 @@ Object.assign(COPY, {
         iapetus: 'Saturn’s third largest moon: one side as dark as coal, the other ten times brighter',
         miranda: 'the smallest of Uranus’s five big moons, with canyons up to 12 times the Grand Canyon’s depth',
         ariel: 'the brightest and youngest-looking of Uranus’s five big moons, cut across by fault valleys',
-        umbriel: 'the darkest of Uranus’s big moons, reflecting about a fifth of the light that reaches it',
+        umbriel: 'the darkest of Uranus’s big moons, reflecting about a sixth of the light that reaches it',
         titania: 'Uranus’s largest moon, neutral grey, split by fault valleys nearly 1 600 km long',
         oberon: 'Uranus’s second largest moon, dark, cratered, and carrying a mountain 6 km high',
       },

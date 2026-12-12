@@ -55,10 +55,12 @@
 <!-- /chrome:footer -->
 <!-- Sources
 Sources, read on 2026-11-05:
- Wikipedia, "Circumstellar habitable zone" (https://en.wikipedia.org/wiki/Circumstellar_habitable_zone): Kopparapu et al. (2013) conservative edges for the Sun, 0.99 AU and 1.67 AU; the edge distance scales as sqrt(L / Lsun).
+ Kopparapu et al. (2013), "Habitable zones around main-sequence stars: new estimates" (https://arxiv.org/abs/1301.6674, read 2026-12-12): the water-loss (inner) and maximum-greenhouse (outer) limits for the Sun are 0.99 AU and 1.70 AU (the 1.67 AU of Kasting et al. 1993 is the older value); the parametrised fit is given for stars of 2 600 K to 7 200 K. The edge distance scaling as sqrt(L / Lsun) is the simple rule this page uses, not the paper's fit.
+ Gillon et al. (2017), Nature 542, 456 (https://arxiv.org/abs/1703.01424, read 2026-12-12): TRAPPIST-1 effective temperature 2559 +- 50 K; the seven planets have equilibrium temperatures low enough to make liquid water possible; h is probably too cold.
+ Agol et al. (2021), Planetary Science Journal 2, 1 (https://arxiv.org/abs/2010.01074, read 2026-12-12): b, c and d receive more than the runaway-greenhouse irradiation (Kopparapu 2013); e, f, g and h receive less. The paper does not name a habitable zone for the system.
  Wikipedia, "TRAPPIST-1" (https://en.wikipedia.org/wiki/TRAPPIST-1): luminosity (5.66 +- 0.22) x 10^-4 Lsun; semi-major axes b 0.01154, c 0.01580, d 0.02227, e 0.02925, f 0.03849, g 0.04683, h 0.06189 AU.
  NASA Planetary Fact Sheet (https://nssdc.gsfc.nasa.gov/planetary/factsheet/), "Distance from Sun (10^6 km)": Venus 108.2, Earth 149.6, Mars 228.0, which is 0.723, 1.000 and 1.524 AU.
- Check by hand: L = 5.66e-4 gives sqrt = 0.02379, so the zone is 0.99 x 0.02379 = 0.0236 to 1.67 x 0.02379 = 0.0397 AU. Planets e and f fall inside it; d and g fall outside.
+ Check by hand: L = 5.66e-4 gives sqrt = 0.02379, so the zone is 0.99 x 0.02379 = 0.0236 to 1.70 x 0.02379 = 0.0404 AU. By this simple rule planets e and f fall inside it; d and g fall outside. Models that include the star's colour can move the edges, so no claim is made here for g.
 -->
 <script>
 // ============================================ 0. HELPERS (shared; do not edit) ====================================
@@ -67,7 +69,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-system,"Segoe UI",sans-serif',Y0=430,Y1=1440,MINPX=34;
 // ============================================ 1. THE SIMULATOR (yours) ============================================
-const IN=.99,OUT=1.67,LT=5.66e-4,LTQ=Math.log10(LT),YR=1010;       // the Sun's conservative zone edges (AU); TRAPPIST-1's power; the ruler's height
+const IN=.99,OUT=1.70,LT=5.66e-4,LTQ=Math.log10(LT),YR=1010;       // the Sun's conservative zone edges (AU); TRAPPIST-1's power; the ruler's height
 const PL=[['VENUS',.723,'#e8c07a'],['EARTH',1,'#4f9bff'],['MARS',1.524,'#d9693f']];   // AU, from the fact sheet's 108.2, 149.6, 228.0 million km
 const TP=[['b',.01154],['c',.0158],['d',.02227],['e',.02925],['f',.03849],['g',.04683],['h',.06189]];   // TRAPPIST-1's planets, AU
 const X0=110,X1=1040,XA=a=>X0+Math.log10(a/.005)/Math.log10(4000)*(X1-X0);   // the log distance ruler: 0.005 to 20 AU
@@ -77,11 +79,11 @@ const fa=v=>v<.1?v.toFixed(3):v<10?v.toFixed(2):v.toFixed(1);
 const SC=[[255,100,60],[255,236,196],[160,196,255]],tint=k=>{const i=k<.667?0:1,f=i?(k-.667)/.333:k/.667;return'rgb('+SC[i].map((v,j)=>Math.round(lerp(v,SC[i+1][j],f)))+')'};   // star colour: red dwarf, Sun-like, blue-white (drawn, not computed)
 const verdict=(a,i,o)=>a<i?'TOO HOT':a>o?'TOO COLD':'IN THE ZONE';
 const SIM={dur:8,reveal:4,hook:'THE GREEN BAND MOVES|WITH THE STAR\'S POWER',
- honest:'A simple rule: the zone\'s distance scales with the square root of the star\'s power. Real edges also depend on its colour.',
+ honest:'A simple rule: the zone scales with the square root of the star\'s power. Colour is left out, and TRAPPIST-1 sits at the 2 600 K floor of the published fit.',
  param:{label:'star power (power of ten of the Sun\'s; 0 = Sun)',min:-4,max:2,step:.01,value:0},
  line(q){const L=pw(q),i=IN*Math.sqrt(L),o=OUT*Math.sqrt(L),w=PL.map(p=>p[0][0]+p[0].slice(1).toLowerCase()+' is '+verdict(p[1],i,o).toLowerCase()).join(', '),
-   tp=L<.01?' Of the TRAPPIST-1 planets, '+(TP.filter(p=>p[1]>=i&&p[1]<=o).map(p=>p[0]).join(' and ')||'none')+' sit inside it.':'';
-  return`A star with ${fl(L)} times the Sun's power has its habitable zone from ${fa(i)} to ${fa(o)} AU (0.99 and 1.67 AU x the square root of the power). ${w}.${tp}`},
+   tp=L<.01?' Of the TRAPPIST-1 planets, '+(TP.filter(p=>p[1]>=i&&p[1]<=o).map(p=>p[0]).join(' and ')||'none')+' sit inside it by this rule.':'';
+  return`A star with ${fl(L)} times the Sun's power has its habitable zone from ${fa(i)} to ${fa(o)} AU (0.99 and 1.70 AU x the square root of the power). ${w}.${tp}`},
  draw(c,t,q){
   const L=pw(q),i=IN*Math.sqrt(L),o=OUT*Math.sqrt(L),xi=XA(i),xo=XA(o),k=(q+4)/6,col=tint(k);
   stars(c,40);text('STAR POWER',60,470,34,DIM,600,'left');text(fl(L)+' x SUN',60,540,56,EMBER,800,'left');
@@ -98,7 +100,7 @@ const SIM={dur:8,reveal:4,hook:'THE GREEN BAND MOVES|WITH THE STAR\'S POWER',
    text(p[0]+': '+v,x,y,34,ok?'#7fe0a0':INK,700)});
   if(L<.01){text('TRAPPIST-1 PLANETS',540,670,34,DIM,600);
    TP.forEach((p,n)=>{const x=XA(p[1]),ok=p[1]>=i&&p[1]<=o;disc(c,x,YR,7,ok?'#7fe0a0':INK);text(p[0],x,YR-(n%2?64:24),36,ok?'#7fe0a0':INK,800)})}
-  text('DISTANCE FROM THE STAR, LOG SCALE',540,1355,34,DIM,500);text('ZONE EDGES: 0.99 AND 1.67 AU x SQRT(POWER)',540,1420,36,EMBER,800)}};
+  text('DISTANCE FROM THE STAR, LOG SCALE',540,1355,34,DIM,500);text('ZONE EDGES: 0.99 AND 1.70 AU x SQRT(POWER)',540,1420,36,EMBER,800)}};
 // ============================================ 2. THE PAGE (shared; rarely needs a change) =========================
 // The stage is 1080 units wide; the page shows the band y 270..1470 of it. Draw only inside it, and put no text under 34 units.
 // `draw(c, t, P)` gets the 2D context, the time t in seconds (it loops over SIM.dur) and the slider value P. `line(P, t)` is the caption under the picture.
