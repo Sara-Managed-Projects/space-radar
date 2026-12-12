@@ -1958,6 +1958,7 @@ export const COPY = {
     },
     "au": "{n} AE",
     "auComputed": "{n} AE, berechnet aus seinem Jahr und der Masse seines Sterns",
+    "auPaper": "{n} AE, nach {paper}; die zusammengesetzte Tabelle des Archivs nennt einen anderen Wert",
     "earthsEstimated": "{n}× so breit wie die Erde, Schätzung des Archivs aus der Masse",
     "massEstimated": "{n}× Erde, Schätzung des Archivs aus der Größe",
     "massLeast": "Mindestens {n}× Erde",
@@ -7996,6 +7997,12 @@ COPY.exoExplorer = {
   "zoneNone": "Wähle Empfangenes Licht auf einer Achse, um die habitable Zone zu sehen.",
   "zoneLab": "Probier die habitable Zone im Labor aus",
   "honesty": "Gemessene Werte aus der zusammengeführten Tabelle des Archivs; Bahngröße, Licht, Planetentemperatur und Sternmasse sind die eigenen Werte des Archivs, manche davon hat es aus den anderen berechnet. Massen und Größen, die nur als Grenzen angegeben sind, bleiben weg.",
+  "viewsNote": "Die Bühne eines Sternsystems und Finden rechnen Bahngröße, empfangenes Licht und Temperatur selbst aus, aus der gemessenen Größe und Hitze des Sterns, unter der Annahme, dass der Planet 30 % seines Lichts zurückwirft. Die Zahlen des Archivs stammen aus seinen Fachartikeln, mit deren eigenen Annahmen; ein Planet kann dort also eine andere Zahl zeigen als hier. Weichen Bahngröße oder Licht um mehr als 2 % ab, nennt die Anzeige die Quelle, der das Archiv die Zahl entnommen hat, sofern es eine nennt (manche hat es selbst berechnet).",
+  "from": {
+    "aAu": "Bahngröße nach {paper}.",
+    "insol": "Licht nach {paper}.",
+    "teq": "Temperatur nach {paper}."
+  },
   "extraMissing": "Die zusätzlichen Spalten ließen sich nicht lesen: Bahngröße, Licht, Planetentemperatur und Sternmasse haben keine Werte.",
   "source": "NASA Exoplanet Archive, zusammengeführte Tabelle (DOI 10.26133/NEA13)",
   "licence": "Öffentlich; das Archiv bittet um Nennung",

@@ -1,0 +1,62 @@
+# Which paper the NASA Exoplanet Archive's composite table (pscomppars) took each of three numbers from, for the planets whose orbit size or starlight differ
+# by more than 2 % between the exoplanet explorer and the star systems' stages (tests/test_exo_explorer.mjs lists them). Read 2026-12-12 with one TAP query of the
+# planetary systems table (ps): select pl_name,default_flag,pl_refname,pl_orbsmax,pl_insol,pl_eqt,... where pl_name in (those planets); a column's paper is the
+# row whose value equals the composite's (within 1.2 %); the default row's paper where it is one of them. Blank: no row has that value (the Archive worked it
+# out), or more than two papers give it. Written into site/data/exoplanets-explorer.json `from` by scripts/build-exo-explorer.py --notes.
+pl_name,aAu_ref,insol_ref,teq_ref
+55 Cnc e,Bourrier et al. 2018,ExoFOP,Demory et al. 2011
+GJ 1061 c,Dreizler et al. 2025,Dreizler et al. 2020,
+GJ 1061 d,Dreizler et al. 2025,Dreizler et al. 2020,
+GJ 1132 b,Xue et al. 2024,Xue et al. 2024,Xue et al. 2024
+HD 209458 b,,ExoFOP,
+HR 8799 b,Marois et al. 2008,,Bonnefoy et al. 2016
+HR 8799 d,Marois et al. 2008,,Bonnefoy et al. 2016
+HR 8799 e,Gravity Collaboration et al. 2019,,Gravity Collaboration et al. 2019
+K2-138 b,Lopez et al. 2019,Christiansen et al. 2018,Hardegree-Ullman et al. 2021
+K2-138 c,Lopez et al. 2019,Christiansen et al. 2018,Hardegree-Ullman et al. 2021
+K2-138 d,Lopez et al. 2019,Christiansen et al. 2018,Hardegree-Ullman et al. 2021
+K2-138 e,Lopez et al. 2019,Christiansen et al. 2018,Hardegree-Ullman et al. 2021
+K2-138 f,Lopez et al. 2019,Christiansen et al. 2018,Hardegree-Ullman et al. 2021
+K2-138 g,Lopez et al. 2019,Hardegree-Ullman et al. 2021,Hardegree-Ullman et al. 2021
+K2-18 b,Sarkis et al. 2018,Benneke et al. 2019,Sarkis et al. 2018
+K2-18 c,Cloutier et al. 2017,,Cloutier et al. 2017
+KELT-9 b,Borsa et al. 2019,Gaudi et al. 2017,Borsa et al. 2019
+KOI-351 b,Cabrera et al. 2014,Berger et al. 2018,
+KOI-351 c,Cabrera et al. 2014,Berger et al. 2018,
+KOI-351 d,Cabrera et al. 2014,Berger et al. 2018,
+KOI-351 e,Cabrera et al. 2014,Berger et al. 2018,
+KOI-351 f,Cabrera et al. 2014,Berger et al. 2018,
+KOI-351 g,,Berger et al. 2018,
+KOI-351 h,,Berger et al. 2018,
+Kepler-11 b,Lissauer et al. 2013,Berger et al. 2018,
+Kepler-11 c,Lissauer et al. 2013,Berger et al. 2018,
+Kepler-11 d,Lissauer et al. 2013,Berger et al. 2018,
+Kepler-11 e,Lissauer et al. 2013,Berger et al. 2018,
+Kepler-11 f,Lissauer et al. 2013,Berger et al. 2018,
+Kepler-11 g,Lissauer et al. 2013,Berger et al. 2018,
+Kepler-1649 b,Angelo et al. 2017,Vanderburg et al. 2020,Vanderburg et al. 2020
+Kepler-1649 c,Q1-Q17 DR25 KOI Table,Vanderburg et al. 2020,Vanderburg et al. 2020
+Kepler-186 b,Quintana et al. 2014,Berger et al. 2018,Q1-Q17 DR25 KOI Table
+Kepler-186 c,Quintana et al. 2014,Dressing & Charbonneau 2013,
+Kepler-186 d,Quintana et al. 2014,Berger et al. 2018,
+Kepler-186 e,Quintana et al. 2014,Berger et al. 2018,
+Kepler-186 f,Torres et al. 2015,Torres et al. 2015,
+Kepler-22 b,Bonomo et al. 2023,Bonomo et al. 2023,Bonomo et al. 2023
+Kepler-442 b,Torres et al. 2015,Torres et al. 2015,Q1-Q17 DR25 KOI Table
+Kepler-62 b,Borucki et al. 2013,Berger et al. 2018 or Fulton & Petigura 2018,Borucki et al. 2013
+Kepler-62 c,Borucki et al. 2013,Berger et al. 2018 or Fulton & Petigura 2018,Borucki et al. 2013
+Kepler-62 d,Borucki et al. 2013,Berger et al. 2018 or Fulton & Petigura 2018,Borucki et al. 2013
+Kepler-62 e,Borucki et al. 2013,Berger et al. 2018,Borucki et al. 2013
+Kepler-62 f,Borucki et al. 2013,Fulton & Petigura 2018,Borucki et al. 2013
+Kepler-69 b,Barclay et al. 2013,Berger et al. 2018,Barclay et al. 2013
+Kepler-69 c,Barclay et al. 2013,Berger et al. 2018,Barclay et al. 2013
+PDS 70 b,Wang et al. 2021,,Wang et al. 2021
+Ross 128 b,Bonfils et al. 2018,Bonfils et al. 2018,Bonfils et al. 2018
+TOI-700 e,Pass et al. 2026,Gilbert et al. 2023,ExoFOP
+TOI-715 b,Dransfield et al. 2024,Dransfield et al. 2024,Dransfield et al. 2024
+TOI-849 b,Polanski et al. 2024,ExoFOP,ExoFOP
+Teegarden's Star d,Dreizler et al. 2024,Dreizler et al. 2024,Dreizler et al. 2024
+WASP-12 b,Leonardi et al. 2024,ExoFOP,
+WASP-121 b,Sing et al. 2024,ExoFOP,Sing et al. 2024
+WASP-17 b,,ExoFOP,
+bet Pic d,Sutlieff et al. 2026,,Sutlieff et al. 2026

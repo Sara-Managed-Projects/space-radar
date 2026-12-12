@@ -3,6 +3,7 @@
 
     python3 scripts/build-exo-explorer.py --pull 2026-11-24 [--keep path/to/extra.csv]
     python3 scripts/build-exo-explorer.py path/to/extra.csv 2026-11-24
+    python3 scripts/build-exo-explorer.py --notes          put registry/exo-solutions.csv into the file's `from`, rows untouched
     python3 scripts/build-exo-explorer.py --check          stdlib only, no network: the file is whole
 
 WHAT. The explorer (site/js/ui/exoexplorer.js) plots any two columns of the NASA Exoplanet Archive's composite table
@@ -39,6 +40,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "data" / "exoplanets-explorer.json"
+SOLUTIONS = ROOT / "registry" / "exo-solutions.csv"
 TAP = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 QUERY = "select pl_name,pl_orbsmax,pl_insol,pl_eqt,st_mass from pscomppars"
 COLS = ["name", "aAu", "insol", "teqK", "starMassSuns"]
@@ -66,6 +68,15 @@ def num(text: str, n: int) -> float | int | None:
     return sig(v, n)
 
 
+def solutions() -> dict:
+    """{planet: [orbit size's paper, starlight's, temperature's]} from registry/exo-solutions.csv; a blank is null."""
+    if not SOLUTIONS.exists():
+        return {}
+    lines = [ln for ln in SOLUTIONS.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")]
+    return {r["pl_name"].strip(): [(r.get(k) or "").strip() or None for k in ("aAu_ref", "insol_ref", "teq_ref")]
+            for r in csv.DictReader(lines)}
+
+
 def build(csv_text: str, read: str) -> dict:
     rows = []
     for r in csv.DictReader(io.StringIO(csv_text)):
@@ -84,6 +95,7 @@ def build(csv_text: str, read: str) -> dict:
         "count": len(rows),
         "cols": COLS,
         "rows": rows,
+        "from": solutions(),
     }
 
 
@@ -102,6 +114,11 @@ def check() -> int:
     if doc.get("count") != len(rows) or len(rows) < 5000:
         problems.append(f"{len(rows)} rows, count says {doc.get('count')}")
     names = [r[0] for r in rows]
+    for n, refs in (doc.get("from") or {}).items():
+        if n not in names or not isinstance(refs, list) or len(refs) != 3 or not any(refs):
+            problems.append(f"`from` row {n!r}: not a planet of the file, or not three papers with one at least")
+    if (doc.get("from") or {}) != solutions():
+        problems.append("`from` differs from registry/exo-solutions.csv: run build-exo-explorer.py --notes")
     if len(set(names)) != len(names):
         problems.append("a planet is named twice")
     for r in rows:
@@ -125,7 +142,13 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--pull", metavar="DAY")
     ap.add_argument("--keep", metavar="CSV")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--notes", action="store_true")
     a = ap.parse_args(argv)
+    if a.notes:
+        doc = json.loads(OUT.read_text(encoding="utf-8"))
+        doc["from"] = solutions()
+        print(f"exo explorer: wrote {OUT.relative_to(ROOT)}, {write(doc)} B")
+        return check()
     if a.check:
         return check()
     if a.pull:

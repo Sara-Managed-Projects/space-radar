@@ -73,6 +73,13 @@ Object.assign(COPY, {
     zoneLab: 'Try the habitable zone in the Lab',
     // The honesty line under the plot.
     honesty: 'Measured values from the Archive’s composite table; orbit size, starlight, planet temperature and star mass are the Archive’s own, and some of them it worked out from the others. Masses and sizes given only as limits are left out.',
+    // Under the honesty line, and on the readout of a planet whose numbers the star systems' stages and Find work out differently (registry/exo-solutions.csv).
+    viewsNote: 'The stage of a star’s system and Find work out orbit size, starlight and temperature themselves, from the star’s measured size and heat, taking a planet to reflect 30 % of its light. The Archive’s numbers are its papers’ own, with their own assumptions, so a planet can show another number there than here. Where orbit size or starlight differ by more than 2 %, the readout names the source the Archive took the number from, when it names one (some it worked out itself).',
+    from: {
+      aAu: 'Orbit size from {paper}.',
+      insol: 'Starlight from {paper}.',
+      teq: 'Temperature from {paper}.',
+    },
     extraMissing: 'The extra columns could not be read: orbit size, starlight, planet temperature and star mass have no values.',
     source: 'NASA Exoplanet Archive, composite table (DOI 10.26133/NEA13)',
     licence: 'Public; the Archive asks to be acknowledged',
