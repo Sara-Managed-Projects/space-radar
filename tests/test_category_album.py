@@ -46,6 +46,7 @@ def problems(doc: dict) -> list:
     # a star system's own stage: the typed ones are in stages.yaml, the generated ones are registered as `system-<id>`
     stages |= {"system-" + s["id"] for f in ("systems.yaml", "systems-generated.yaml")
                for s in (_systems_of(yaml.safe_load((ROOT / "registry" / f).read_text()) or {}))}
+    worlds = {w["id"] for w in (yaml.safe_load((ROOT / "registry/worlds.yaml").read_text()) or {}).get("worlds") or [] if isinstance(w, dict) and w.get("id")}
     layers = {l["id"] for l in (yaml.safe_load((ROOT / "registry/layers.yaml").read_text()) or {}).get("layers") or []}
     out = []
     for c in doc.get("classes") or []:
@@ -68,8 +69,20 @@ def problems(doc: dict) -> list:
                 continue
             if aid not in members[cid] and not (cid == "ARTIFICIAL_SATELLITE" and SAT.match(aid)):
                 out.append(f"{cid}: album id {aid} is not a member of {cid}")
-            if not isinstance(a, str) and not sel and not a.get("name"):
-                out.append(f"{cid}: {aid} is written as a map with neither a select nor a name")
+            view = None if isinstance(a, str) else a.get("view")
+            if not isinstance(a, str) and not sel and not a.get("name") and not view:
+                out.append(f"{cid}: {aid} is written as a map with no select, name or view")
+            if view:
+                dist = [k for k in ("au", "mly", "gly") if isinstance(view.get(k), (int, float)) and view[k] > 0]
+                around = str(view.get("around") or "")
+                if view.get("stage") not in stages | worlds:
+                    out.append(f"{cid}: {aid}'s view stands on stage {view.get('stage')!r}, which no registry has")
+                if len(dist) != 1:
+                    out.append(f"{cid}: {aid}'s view needs one distance, au, mly or gly")
+                if not (around == "sun" or around in anyref or re.fullmatch(r"radec:-?[\d.]+,-?[\d.]+,[\d.]+", around)):
+                    out.append(f"{cid}: {aid}'s view is round {around!r}: sun, a record or radec:<ra>,<dec>,<Gly>")
+                if view.get("layer") and view["layer"] not in layers:
+                    out.append(f"{cid}: {aid}'s view switches on layer {view['layer']}, which registry/layers.yaml does not have")
             if sel:
                 kind, _, val = sel.partition(":") if ":" in sel else ("record", "", sel)
                 if kind == "stage" and val not in stages:
@@ -107,6 +120,8 @@ def main() -> int:
         ("a satellite outside its class", lambda c: c["STAR"].__setitem__("album", ["sat-25544"]), "album id sat-25544 is not a member of STAR"),
         ("an unknown stage", lambda c: c["HELIOSPHERE"].__setitem__("album", [{"id": "heliosphere", "select": "stage:nowhere"}]), "selects stage nowhere"),
         ("an unknown layer", lambda c: c["EARTH_LIVE"].__setitem__("album", [{"id": "aurora", "select": "layer:nothing"}]), "selects layer nothing"),
+        ("a view on no stage", lambda c: c["CMB_AND_HORIZON"].__setitem__("album", [{"id": "cmb", "view": {"stage": "nowhere", "around": "sun", "gly": 30}}]), "stands on stage 'nowhere'"),
+        ("a view with two distances", lambda c: c["CMB_AND_HORIZON"].__setitem__("album", [{"id": "cmb", "view": {"stage": "local-group", "around": "sun", "gly": 30, "mly": 2}}]), "needs one distance"),
         ("one record twice", lambda c: c["GAS_GIANT"].__setitem__("album", ["jupiter", "jupiter"]), "names one record twice"),
         ("an unknown record", lambda c: c["RINGS"].__setitem__("album", [{"id": "saturn-ring", "select": "no-such-record"}]), "selects no-such-record, which no class takes"),
     ]

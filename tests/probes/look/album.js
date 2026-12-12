@@ -27,9 +27,44 @@ const bare = (on) => {
 };
 
 const layersOn = new Set();
+const LY_KM = 9.4607304725808e12, AU_KM = 1.495978707e8, OBL = 23.4392911 * Math.PI / 180;
+/** A sky direction (RA, Dec in degrees, J2000) as a unit vector in the scene's axes (as the desi probe does). */
+const dirOf = (ra, dec) => {
+  const a = ra * Math.PI / 180, d = dec * Math.PI / 180;
+  const q = [Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)];
+  const e = [q[0], q[1] * Math.cos(OBL) + q[2] * Math.sin(OBL), -q[1] * Math.sin(OBL) + q[2] * Math.cos(OBL)];
+  const k = 1e15;
+  const s0 = sr.stage.toScene({ x: 0, y: 0, z: 0 }, 'sun-inertial', sr.stage.tMs);
+  const s1 = sr.stage.toScene({ x: e[0] * k, y: e[1] * k, z: e[2] * k }, 'sun-inertial', sr.stage.tMs);
+  return unit({ x: s1.x - s0.x, y: s1.y - s0.y, z: s1.z - s0.z });
+};
+/** A camera stood where the app draws a thing a visitor reaches by flying (the album entry's `view`). */
+async function stand(id, v) {
+  try { sr.select(null); } catch { /* fine */ }
+  if (v.layer && !sr.isLayerOn(v.layer)) { sr.setLayerOn(v.layer, true); layersOn.add(v.layer); }
+  try { if (sr.loadAfterFirstVisit && sr.laterLayersLoaded && !sr.laterLayersLoaded()) await sr.loadAfterFirstVisit(); } catch (e) { look.warns.push('later layers: ' + e); }
+  try { if (sr.wantDeep) await sr.wantDeep(); } catch (e) { look.warns.push('wantDeep: ' + e); }
+  sr.setStage(v.stage);
+  await sleep(6000);
+  const km = v.au ? v.au * AU_KM : v.mly ? v.mly * 1e6 * LY_KM : v.gly * 1e9 * LY_KM;
+  let target = sr.stage.toScene({ x: 0, y: 0, z: 0 }, 'sun-inertial', sr.stage.tMs);
+  const around = String(v.around || 'sun');
+  if (around.startsWith('radec:')) {
+    const [ra, dec, gly] = around.slice(6).split(',').map(Number);
+    const d = dirOf(ra, dec), u = (gly * 1e9 * LY_KM) / sr.stage.unitKm;
+    target = { x: d.x * u, y: d.y * u, z: d.z * u };
+  } else if (around !== 'sun') {
+    const r = sr.recordById(around);
+    if (!r || !r.pos) return null;
+    target = sr.stage.toScene(r.pos, 'sun-inertial', sr.stage.tMs);
+  }
+  rig.flyTo({ targetScene: target, offset: unit({ x: 0.55, y: 0.45, z: 0.7 }), distance: km / sr.stage.unitKm, ms: 0 });
+  return { shown: `${v.stage}, ${v.au ? v.au + ' AU' : v.mly ? v.mly + ' Mly' : v.gly + ' Gly'} from ${around}`, how: 'view' };
+}
 async function show(entry) {
   const id = typeof entry === 'string' ? entry : entry.id;
   const sel = typeof entry === 'string' ? null : entry.select;
+  if (typeof entry !== 'string' && entry.view) return stand(id, entry.view);
   const r = sr.recordById(id);
   // a record on a layer that is off by default (landing sites, launch sites, quasars) is shown with its layer on, as a visitor who
   // ticks it sees it; the layer is switched back off after the picture
@@ -73,6 +108,8 @@ for (const c of classes) {
   out.categories.push(cat);
   try { sr.select(null); } catch { /* fine */ }
   try { if (sr.stage && sr.stage.worldId !== 'earth') sr.setStage('earth'); } catch { /* fine */ }
+  for (const l of layersOn) { try { sr.setLayerOn(l, false); } catch { /* fine */ } }
+  layersOn.clear();
 }
 out.count = out.categories.reduce((k, c) => k + c.pictures.length, 0);
 if (!out.count) out.problems.push('no picture at all');

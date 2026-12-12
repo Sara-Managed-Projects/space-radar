@@ -32,7 +32,10 @@ version: 1
 #              satellite), each as {id, select} where the member is not a record the app selects and something else
 #              shows it (`select:` another record id, `stage:<rung>` or `layer:<id>`), or {id, name} to name a live
 #              satellite the registries do not. A member nothing yet shows as itself (the microwave background, the cosmic
-#              web, the heliosphere: each needs its own camera) is listed plainly and the probe reports it missing. tests/probes/look/album.js takes
+#              web, the heliosphere: each needs its own camera) is listed plainly and the probe reports it missing,
+#              or as {id, view}: a camera the probe stands where the app draws it ({stage, around: sun | a record id |
+#              "radec:<ra>,<dec>,<Gly>", one distance au | mly | gly, and a `layer` to switch on}), as a visitor who flies there
+#              sees it. tests/probes/look/album.js takes
 #              the pictures on a runner; tests/test_category_album.py holds every id to its class.
 #   note       the source note (the package's SR-PLAN-002 to -076, one per class), written by a person:
 #              source   what the drawing is made from
@@ -757,7 +760,7 @@ classes:
 
   - id: AGN_QUASAR
     title: Quasars and active nuclei
-    album: [exotic-3c-273]
+    album: [{id: exotic-3c-273, view: {stage: local-group, around: exotic-3c-273, mly: 0.7}}]
     renderer: [site/js/scene/glyphs.js, site/js/scene/stage.js, site/js/scene/deep/galclusters.js]
     honesty: illustrative
     fallback: A marker at its comoving distance, and the bright point of scene/deep/galclusters.js (a few instanced quads; no tier turns it off).
@@ -772,7 +775,7 @@ classes:
 
   - id: GALAXY_GROUP
     title: Galaxy groups and the local volume
-    album: [localvolume]
+    album: [{id: localvolume, view: {stage: local-group, around: sun, mly: 25}}]
     renderer: [site/js/scene/deep/localvolume.js]
     honesty: measured
     fallback: The 800 galaxies as one tile of points.
@@ -821,7 +824,7 @@ classes:
 
   - id: COSMIC_WEB
     title: The cosmic web
-    album: [cosmic-web]
+    album: [{id: cosmic-web, view: {stage: local-group, around: "radec:185,32,2.2", gly: 3}}]
     renderer: [site/js/scene/deep/desi.js, site/js/ui/surveyline.js]
     planned: "the simulated cosmic web beside the survey (internal #828, spec 0075 task 24) is not drawn yet; the DESI DR1 survey is (forge internal #21, was internal #826, task 23)"
     honesty: measured
@@ -838,7 +841,7 @@ classes:
 
   - id: CMB_AND_HORIZON
     title: The microwave background and the horizon
-    album: [cmb]
+    album: [{id: cmb, view: {stage: local-group, around: sun, gly: 30}}]
     renderer: [site/js/scene/shells.js, site/js/scene/deep/cmb.js]
     honesty: measured
     fallback: The horizon shell with its words; the CMB map as one textured sphere.
@@ -854,7 +857,7 @@ classes:
   # (registry/ladder.yaml, a place): it had no row here until it had a rung.
   - id: HELIOSPHERE
     title: The heliosphere
-    album: [heliosphere]
+    album: [{id: heliosphere, view: {stage: sun, around: sun, au: 400, layer: deep-space}}]
     house: true
     renderer: [site/js/scene/heliosphere.js]
     honesty: modelled
