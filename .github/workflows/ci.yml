@@ -731,6 +731,8 @@ jobs:
         run: node tests/test_skyphoto.mjs
       - name: Tonight's best and a pass as a row (pub 448)
         run: node tests/test_tonightbest.mjs
+      - name: "A pass's visible window starts and ends where the pass does, and its visible peak is the one you can see (accuracy audit 12 Dec 2026)"
+        run: node tests/test_passes_visible_edges.mjs
       - name: "The Tonight slot hands the platform's checklist the list's own rows, with no place, and builds empty and hidden (internal #549)"
         run: node tests/test_tonight_slot.mjs
       - name: One mark per object -- a dot yields to its 3D model
