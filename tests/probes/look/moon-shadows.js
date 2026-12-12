@@ -7,7 +7,7 @@ look.probe = 'moon-shadows';
 const out = { problems: [], scenes: [] };
 const SCENES = [
   { name: 'jupiter-io-shadow', id: 'jupiter', at: '2027-01-11T00:00:00Z', say: "Jupiter with Io's shadow on it" },
-  { name: 'jupiter-two-shadows', id: 'jupiter', at: '2027-01-12T19:00:00Z', say: "Jupiter with Io's and Europa's shadows at once" },
+  { name: 'jupiter-two-shadows', id: 'jupiter', at: '2027-01-12T19:25:00Z', say: "Jupiter with Io's and Europa's shadows at once" },
   { name: 'io-eclipsed', id: 'io', at: '2027-01-10T02:45:00Z', say: "Io inside Jupiter's shadow" },
   { name: 'io-lit', id: 'io', at: '2027-01-10T06:00:00Z', say: 'Io in sunlight, three hours later' },
 ];
