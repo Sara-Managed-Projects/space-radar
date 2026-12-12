@@ -54,10 +54,10 @@
 </div></footer>
 <!-- /chrome:footer -->
 <!-- Sources
-Sources, read on 2026-10-10:
- Wikipedia, "Gravitational time dilation" (https://en.wikipedia.org/wiki/Gravitational_time_dilation): "t 0 = t f sqrt(1 - 2GM/(rc^2)) = t f sqrt(1 - r_s/r)" -> a clock at radius r (in units of the Schwarzschild radius r_s, x = r/r_s) ticks at f(x) = sqrt(1 - 1/x) of a far clock.
-Model: the clock's apparent fall as seen from far away: dx/dt = -K (1 - 1/x) (light-travel/coordinate speed, K = 1.2 per film second, start x = 4); its reading tau = integral of f(x) dt.
-Check (node, leapfrog-free Euler, step 0.005): t = 10 s -> f = 1.90 %, tau = 3.95 s; t = 14 s -> f = 0.17 %, tau = 3.98 s. tau converges: the hand stops (a finite number of ticks is ever seen).
+Sources, read on 2026-12-12:
+ Wikipedia, "Schwarzschild geodesics" (https://en.wikipedia.org/wiki/Schwarzschild_geodesics) and "Gravitational time dilation" (https://en.wikipedia.org/wiki/Gravitational_time_dilation). Units: Rs = 2GM/c^2 = 1, c = 1, x = r/Rs. A clock held at rest at x ticks at sqrt(1 - 1/x) of a far clock. A clock that FALLS freely from rest at x0 = 4 has energy E = sqrt(1 - 1/x0) and ticks at dtau/dt = (1 - 1/x)/E of a far clock (it starts at the held-clock rate 87% and then drops faster than a held clock would).
+Model: radial free fall, d2x/dtau2 = -1/(2 x^2) (Newton form, exact for Schwarzschild radial fall in proper time), dt/dtau = E/(1 - 1/x), one film second = 2 Rs/c. tau = integral of dtau/dt dt, shown in film seconds (tau in Rs/c divided by 2).
+Check (node, step 0.002): t = 10 s -> rate 0.75 %, t = 12 s -> 0.01 %, tau -> 5.92 s (11.84 Rs/c). Closed form (cycloid): tau to the horizon = sqrt(x0^3/4) (eta + sin eta) with cos eta = 2/x0 - 1, which gives 4 (2.0944 + 0.8660) = 11.84 Rs/c = 5.92 film seconds. The hand stops: a finite number of ticks is ever seen from far away.
 -->
 <script>
 // ============================================ 0. HELPERS (shared; do not edit) ====================================
@@ -66,11 +66,11 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>clamp((t-a)/(b-a),0,
 const cv=document.getElementById('c'),cx=cv.getContext('2d');
 const EMBER='#ff9f43',INK='#e8ecf4',DIM='#a3adc0',FONT='Inter,system-ui,-apple-system,"Segoe UI",sans-serif',Y0=430,Y1=1440,MINPX=34;
 // ============================================ 1. THE SIMULATOR (yours) ============================================
-const K=1.2,CX=540,HY=1000,HR=330,F0=360/5;
-function st(t){let x=4,tau=0;const n=Math.round(t/.005);for(let i=0;i<n;i++){tau+=Math.sqrt(1-1/x)*.005;x-=(1-1/x)*K*.005}return{x,tau,f:Math.sqrt(1-1/x)}}
+const K=2,CX=540,HY=1000,HR=330,F0=360/8,E0=Math.sqrt(1-1/4);
+function st(t){let x=4,u=0,tau=0,T=0;const dt=.002;while(T<t*K-1e-12){const g=1-1/x,dtau=dt*g/E0;u-=.5/(x*x)*dtau;x=Math.max(x+u*dtau,1.0000001);tau+=dtau;T+=dt}return{x,tau:tau/K,f:(1-1/x)/E0}}
 const SIM={dur:12.6,reveal:10,hook:'TIME STOPS|AT THE EDGE',
- honest:'As SEEN FROM FAR. The falling clock crosses normally. Tick rate = sqrt(1 - Rs/r). Static observer.',
- line(){const a=st(10),b=st(14);return`Near a black hole a clock ticks at sqrt(1 - Rs/r) of a far clock. After 10 s the falling clock ticks at ${(a.f*100).toFixed(1)}% and after 14 s at ${(b.f*100).toFixed(2)}%, its hand stuck at ${b.tau.toFixed(2)} s.`},
+ honest:'As SEEN FROM FAR. The faller notices nothing odd and crosses. A clock falling from rest at 4 Rs ticks at (1 - Rs/r) / 0.87 of a far clock.',
+ line(){const a=st(10),b=st(12);return`A clock falling in from rest at 4 Rs ticks at (1 - Rs/r) / 0.87 of a far clock. After 10 s the falling clock ticks at ${(a.f*100).toFixed(2)}% and after 12 s at ${(b.f*100).toFixed(2)}%, its hand stuck at ${b.tau.toFixed(2)} s.`},
  draw(c,t){
   const s=st(t),y=HY-90-330*(s.x-1)/3,f=s.f,a=.3+.7*Math.min(1,f*1.3),red=Math.round(255*Math.min(1,.35+f)),gb=Math.round(255*Math.min(1,f*1.1));
   stars(c);glow(c,CX,HY+HR,HR+120,'#ff9f43',.6);disc(c,CX,HY+HR,HR+10,'#ffd8a0');disc(c,CX,HY+HR,HR,'#000');
@@ -80,7 +80,7 @@ const SIM={dur:12.6,reveal:10,hook:'TIME STOPS|AT THE EDGE',
   text('FAR CLOCK',60,490,34,DIM,600,'left');text(t.toFixed(1)+' s',60,568,64,INK,800,'left');
   text('FALLING CLOCK',1020,490,34,DIM,600,'right');text(s.tau.toFixed(2)+' s',1020,568,64,EMBER,800,'right');
   if(rev(t)>.5)text('IT NEVER QUITE CROSSES',CX,720,46,EMBER,800);
-  text('TICKS AT '+(f<.1?(f*100).toFixed(2):(f*100).toFixed(0))+'%',CX,1415,52,f<.05?EMBER:INK,800)}};
+  text('TICKS AT '+(f<1e-4?'<0.01':f<.1?(f*100).toFixed(2):(f*100).toFixed(0))+'%',CX,1415,52,f<.05?EMBER:INK,800)}};
 // ============================================ 2. THE PAGE (shared; rarely needs a change) =========================
 // The stage is 1080 units wide; the page shows the band y 270..1470 of it. Draw only inside it, and put no text under 34 units.
 // `draw(c, t, P)` gets the 2D context, the time t in seconds (it loops over SIM.dur) and the slider value P. `line(P, t)` is the caption under the picture.
