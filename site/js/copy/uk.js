@@ -3676,13 +3676,13 @@ export const COPY = {
     "train": "Новий потяг Starlink із {n}, над вами {when}"
   },
   "firstPass": {
-    "title": "Next pass you can see",
-    "remind": "Remind me",
-    "remindTitle": "A reminder by email or notification, 15 minutes before",
-    "show": "Show me",
-    "showTitle": "Opens Tonight, with the pass on the sky",
-    "notMine": "Not my city",
-    "notMineTitle": "Choose your town for its own times"
+    "title": "Найближчий проліт, який можна побачити",
+    "remind": "Нагадати",
+    "remindTitle": "Нагадування поштою або сповіщенням, за 15 хвилин",
+    "show": "Показати",
+    "showTitle": "Відкриває вкладку «Цієї ночі» з прольотом на небі",
+    "notMine": "Не моє місто",
+    "notMineTitle": "Виберіть своє місто, щоб побачити його час"
   },
   "welcome": {
     "label": "Перший візит",

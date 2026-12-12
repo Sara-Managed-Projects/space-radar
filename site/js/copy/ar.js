@@ -3667,13 +3667,13 @@ export const COPY = {
     "train": "قطار Starlink جديد من {n} فوقك {when}"
   },
   "firstPass": {
-    "title": "Next pass you can see",
-    "remind": "Remind me",
-    "remindTitle": "A reminder by email or notification, 15 minutes before",
-    "show": "Show me",
-    "showTitle": "Opens Tonight, with the pass on the sky",
-    "notMine": "Not my city",
-    "notMineTitle": "Choose your town for its own times"
+    "title": "العبور التالي الذي يمكنك رؤيته",
+    "remind": "ذكّرني",
+    "remindTitle": "تذكير بالبريد أو بإشعار، قبل 15 دقيقة",
+    "show": "أرني",
+    "showTitle": "يفتح الليلة، مع العبور في السماء",
+    "notMine": "ليست مدينتي",
+    "notMineTitle": "اختر مدينتك لترى أوقاتها"
   },
   "welcome": {
     "label": "الزيارة الأولى",

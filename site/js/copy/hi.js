@@ -3668,13 +3668,13 @@ export const COPY = {
     "train": "{n} की नई Starlink रेल, {when} आपके ऊपर"
   },
   "firstPass": {
-    "title": "Next pass you can see",
-    "remind": "Remind me",
-    "remindTitle": "A reminder by email or notification, 15 minutes before",
-    "show": "Show me",
-    "showTitle": "Opens Tonight, with the pass on the sky",
-    "notMine": "Not my city",
-    "notMineTitle": "Choose your town for its own times"
+    "title": "अगला पास, जो आप देख सकते हैं",
+    "remind": "याद दिलाएँ",
+    "remindTitle": "15 मिनट पहले ईमेल या सूचना से याद दिलाना",
+    "show": "दिखाएँ",
+    "showTitle": "आज रात खोलता है, आसमान में इस पास के साथ",
+    "notMine": "यह मेरा शहर नहीं",
+    "notMineTitle": "अपने शहर का समय देखने के लिए उसे चुनें"
   },
   "welcome": {
     "label": "पहली बार",

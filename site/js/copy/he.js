@@ -3674,13 +3674,13 @@ export const COPY = {
     "train": "רכבת Starlink חדשה של {n}, מעליכם {when}"
   },
   "firstPass": {
-    "title": "Next pass you can see",
-    "remind": "Remind me",
-    "remindTitle": "A reminder by email or notification, 15 minutes before",
-    "show": "Show me",
-    "showTitle": "Opens Tonight, with the pass on the sky",
-    "notMine": "Not my city",
-    "notMineTitle": "Choose your town for its own times"
+    "title": "המעבר הבא שאפשר לראות",
+    "remind": "להזכיר לי",
+    "remindTitle": "תזכורת במייל או בהתראה, 15 דקות לפני",
+    "show": "להראות לי",
+    "showTitle": "פותח את הלילה, עם המעבר בשמיים",
+    "notMine": "זו לא העיר שלי",
+    "notMineTitle": "בחרו את העיר שלכם לזמנים שלה"
   },
   "welcome": {
     "label": "ביקור ראשון",

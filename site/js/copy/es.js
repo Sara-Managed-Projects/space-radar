@@ -3560,13 +3560,13 @@ export const COPY = {
     train: "Nuevo tren Starlink de {n}, sobre ti {when}"
   },
   firstPass: {
-    title: "Next pass you can see",
-    remind: "Remind me",
-    remindTitle: "A reminder by email or notification, 15 minutes before",
-    show: "Show me",
-    showTitle: "Opens Tonight, with the pass on the sky",
-    notMine: "Not my city",
-    notMineTitle: "Choose your town for its own times"
+    title: "El próximo paso que puedes ver",
+    remind: "Recuérdamelo",
+    remindTitle: "Un aviso por correo o notificación, 15 minutos antes",
+    show: "Muéstramelo",
+    showTitle: "Abre Esta noche, con el paso en el cielo",
+    notMine: "No es mi ciudad",
+    notMineTitle: "Elige tu ciudad para ver sus propias horas"
   },
   welcome: {
     label: "Primera visita",
