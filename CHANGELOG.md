@@ -13,6 +13,7 @@ tagged, and their dates are the day the last change in each landed.
 
 ### Changed
 - BepiColombo is drawn in Mercury orbit, as two craft: MPO (`deep-bepicolombo`, on ESA's trajectory in JPL Horizons -121, relative to Mercury) and Mio (`deep-mio`, which JPL has no record of, drawn on MPO's orbit of 12 December). MPO's card says its orbit is ESA's trajectory, a prediction after 7 December, and that it leaves it by about March 2027; Mio's says no JPL record exists for it.
+- Hera is drawn at the Didymos system (`deep-hera`, JPL Horizons -91 relative to the system barycentre, 20065803), not on a heliocentric stand-in that was 1.27 million km out: JPL's six-hourly states for 12 to 16 December 2026, held where the last puts it to 15 April 2027. JPL's file is a prediction made before Hera arrived on 11 November (fitted through 1 November), the card says so, and says that Hera turns a corner every three or four days, which a two-body orbit does not follow (a turn puts the dot 20 km out within a day). Didymos itself is drawn on its own orbit, 8 000 km from JPL's.
 
 ## [3.0.0] - 2026-12-09
 
