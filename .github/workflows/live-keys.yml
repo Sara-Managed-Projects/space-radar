@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [sound-menu]
+        part: [plan-link]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -459,8 +459,29 @@ jobs:
             done
           done
           kill $pid
+      - name: Plan page licence link, before and after, 390 and 1440; and the tree name field, live
+        if: matrix.part == 'plan-link'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          for l in en de; do
+            pre="/$l"; [ $l = en ] && pre=""
+            for tag in before after; do
+              h=""; [ $tag = after ] && h="#after"
+              timeout 300 node tools/cdp.mjs "https://account.spaceradar.ai$pre/plan/$h" tests/probes/live-perf/planlink.js --mobile --width=390 --height=844 --dpr=3 --shot-dir=out/plan-$l-390-$tag </dev/null > out/plan-$l-390-$tag.json 2>/dev/null
+              echo "$l 390 $tag $(tr -d '\n' < out/plan-$l-390-$tag.json | cut -c1-700)"
+            done
+            for tag in before after; do
+              h=""; [ $tag = after ] && h="#after"
+              timeout 300 node tools/cdp.mjs "https://account.spaceradar.ai$pre/plan/$h" tests/probes/live-perf/planlink.js --width=1440 --height=900 --shot-dir=out/plan-$l-1440-$tag </dev/null > out/plan-$l-1440-$tag.json 2>/dev/null
+              echo "$l 1440 $tag $(tr -d '\n' < out/plan-$l-1440-$tag.json | cut -c1-700)"
+            done
+          done
+          timeout 300 node tools/cdp.mjs "https://tree.spaceradar.ai/?build=1" tests/probes/live-perf/namefield.js --mobile --width=390 --height=844 --dpr=3 --shot-dir=out/tree-name-live </dev/null > out/tree-name-live.json 2>/dev/null
+          echo "tree name live $(tr -d '\n' < out/tree-name-live.json | cut -c1-500)"
       - name: Walk
-        if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
+        if: matrix.part != 'plan-link' && matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
           PART: ${{ matrix.part }}
         run: |
