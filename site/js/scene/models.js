@@ -752,8 +752,9 @@ const DARK_GLASS = '#1B2430';
 
 // ------------------------------------------------------------------------------------ station
 
-// Proportions from the ISS: 109 m truss, 8 solar wings of 34 x 12 m, a 51 m module stack across the
-// truss, 24 m radiators. Normalised by the 109 m truss, so the panels really are longer than the
+// Proportions from the ISS: 109 m end to end (NASA: the solar array wingspan; the truss itself is
+// 94 m), 8 solar wings of 34 x 12 m, a 51 m module stack across the truss, 24 m radiators.
+// Normalised by the 109 m span, so the panels really are longer than the
 // modules and the whole thing is wider than it is long, as it is.
 function buildStation() {
   const g = new THREE.Group();
