@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [remind-live]
+        part: [cardmarks]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -563,8 +563,26 @@ jobs:
           done
           timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/fpcard.js --width=1440 --height=900 --net=4g --not-automated --timezone=Europe/London --shot-dir=out/fp-1440 </dev/null > out/fp-1440.json 2>/dev/null
           echo "fp 1440 $(tr -d '\n ' < out/fp-1440.json | cut -c1-400)"
+      - name: What the first-pass card waits on (marks from the first byte), phone x3, phone reduced-motion, desktop
+        if: matrix.part == 'cardmarks'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          P="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          I="--not-automated --timezone=Europe/London --init=tests/probes/live-perf/cardmarks-init.js"
+          for i in 1 2 3; do
+            timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/cardmarks.js $P $I </dev/null > out/cm-390-$i.json 2>/dev/null
+            echo "cm 390 $i $(tr -d '\n ' < out/cm-390-$i.json | cut -c1-2500)"
+          done
+          timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/cardmarks.js $P $I --reduced-motion </dev/null > out/cm-390-rm.json 2>/dev/null
+          echo "cm 390 reduced $(tr -d '\n ' < out/cm-390-rm.json | cut -c1-2500)"
+          for i in 1 2; do
+            timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/cardmarks.js --width=1440 --height=900 --net=4g $I </dev/null > out/cm-1440-$i.json 2>/dev/null
+            echo "cm 1440 $i $(tr -d '\n ' < out/cm-1440-$i.json | cut -c1-2500)"
+          done
       - name: Walk
-        if: matrix.part != 'remind-live' && matrix.part != 'firstpass-live' && matrix.part != 'plan-link' && matrix.part != 'savedata-live' && matrix.part != 'licence-live' && matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
+        if: matrix.part != 'cardmarks' && matrix.part != 'remind-live' && matrix.part != 'firstpass-live' && matrix.part != 'plan-link' && matrix.part != 'savedata-live' && matrix.part != 'licence-live' && matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
           PART: ${{ matrix.part }}
         run: |
