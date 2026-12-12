@@ -46,8 +46,10 @@ import { spread, defaultSchedule } from './spread.js';
  * and inside DISC_EDGE_KPC[0] of the centre), 1 once out of it above or below (DISC_HALF_THICKNESS_KPC[1]) or past its edge
  * (DISC_EDGE_KPC[1]), smooth between. OURS: the thin disc's scale height is about 0.3 kpc and the stars thin out past 15 to 20 kpc
  * (Bland-Hawthorn & Gerhard 2016); the steps are where the shape starts to read as a shape. Pure, for tests/test_galaxy_inside.mjs.
+ * ONLY ON THE STELLAR RUNG (galaxy.js update): that is where the measured stars and the nebulae are, and where #1629's band was. On the
+ * galaxy rung and beyond the camera went out to see the shape, and the model draws as before wherever it stands.
  */
-export const DISC_HALF_THICKNESS_KPC = [0.5, 1.5];
+export const DISC_HALF_THICKNESS_KPC = [0.15, 0.6];
 export const DISC_EDGE_KPC = [16, 20];
 export function outsideShare(heightKpc, radiusKpc) {
   const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -432,8 +434,9 @@ export function createGalaxy(scene, opts = {}) {
       _rel.copy(_cam).sub(_c);
       const hKpc = _rel.dot(uniforms.uNormalW.value) / perKpc;
       const rKpc = Math.sqrt(Math.max(0, kpc * kpc - hKpc * hKpc));
-      const next = outsideShare(hKpc, rKpc);
-      if (Math.abs(next - outside) > 1e-3) { outside = next; applyVisibility(); }
+      const next = stage.worldId === 'stellar' ? outsideShare(hKpc, rKpc) : 1;
+      // a change of a thousandth, or any landing on 0 or 1 (else a share of 0.0005 would stick and keep the cloud drawn)
+      if (next !== outside && (Math.abs(next - outside) > 1e-3 || next === 0 || next === 1)) { outside = next; applyVisibility(); }
     }
     if (far) {
       placeAndromeda();

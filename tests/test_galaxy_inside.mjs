@@ -49,12 +49,14 @@ for (const [label, p] of inside) {
   const k = G.outsideShare(p.h, p.r);
   check(k === 0, `${label} (height ${p.h.toFixed(3)} kpc, radius ${p.r.toFixed(2)} kpc) is inside the disc: the outside model must not draw (share ${k})`);
 }
-for (const [label, h, r] of [['30 kpc above the disc (the galaxy rung)', 30, 8], ['15 kpc below it', -15, 3], ['past the disc\'s edge, in the plane', 0, 40]]) {
+for (const [label, h, r] of [['30 kpc above the disc', 30, 8], ['15 kpc below it', -15, 3], ['past the disc\'s edge, in the plane', 0, 40], ['1 kpc above the Sun', 1, 8.15]]) {
   check(G.outsideShare(h, r) === 1, `${label}: the outside model draws in full (share ${G.outsideShare(h, r)})`);
 }
 let prev = -1, mono = true;
 for (let h = 0; h <= 3; h += 0.05) { const k = G.outsideShare(h, 8); if (k < prev - 1e-12) mono = false; prev = k; }
 check(mono, 'the share grows steadily with height above the plane');
+check(/const next = stage\.worldId === 'stellar' \? outsideShare\(hKpc, rKpc\) : 1;/.test(readFileSync(join(ROOT, 'site/js/scene/galaxy.js'), 'utf8')), 'the rule holds on the stellar rung only: the galaxy rung draws the shape wherever the camera stands');
+check(/next === 0 \|\| next === 1/.test(readFileSync(join(ROOT, 'site/js/scene/galaxy.js'), 'utf8')), 'the share lands exactly on 0 and 1 (a share of 0.0005 must not keep the cloud drawn)');
 check(G.outsideShare(NaN, 8) === 1, 'no camera position: the old behaviour (drawn), never a crash');
 
 const src = readFileSync(join(ROOT, 'site/js/scene/galaxy.js'), 'utf8');

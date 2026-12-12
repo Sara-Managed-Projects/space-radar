@@ -7,6 +7,8 @@ look.probe = 'galaxy-inside';
 const out = { scenes: [], problems: [] };
 sr.clock.goTo(Date.UTC(2026, 11, 12, 2, 24, 0));
 sr.clock.setPaused(true);
+// The deep-sky records arrive with their layer: wait for them (the first run on main started before they had).
+await until(() => sr.recordById('dso-m16') && sr.recordById('dso-m42'), 120000, 1000);
 const state = () => ({ stage: sr.stage && sr.stage.worldId, galaxy: sr.galaxy && sr.galaxy.mode ? sr.galaxy.mode() : null, outside: sr.galaxy && sr.galaxy.outside ? sr.galaxy.outside() : null });
 for (const [ids, name] of [[['dso-m16', 'm16'], 'm16'], [['dso-m42', 'm42'], 'm42'], [['carina-nebula', 'dso-carina-nebula', 'dso-ngc3372'], 'carina'], [['exotic-sgr-a-star', 'sgr-a-star'], 'galactic-centre']]) {
   let r = null;
@@ -21,7 +23,7 @@ for (const [ids, name] of [[['dso-m16', 'm16'], 'm16'], [['dso-m42', 'm42'], 'm4
 }
 try { sr.select(null); } catch { /* fine */ }
 sr.setStage('galaxy');
-await sleep(30000);
+await sleep(30000);   // the galaxy rung draws the shape wherever the camera stands (the rule is the stellar rung's)
 const g = state();
 out.scenes.push({ name: 'galaxy-rung', ...g });
 if (g.galaxy && g.galaxy !== 'drawn') out.problems.push('the galaxy rung: the outside model is not drawn from outside');
