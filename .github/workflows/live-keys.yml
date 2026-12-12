@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [header-fit]
+        part: [sound-menu]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -444,6 +444,21 @@ jobs:
               done
             done
           done
+      - name: The tree builder at 360, signed out and (simulated) signed in, sound in My trees, en and de (branch bundle via treeproxy)
+        if: matrix.part == 'sound-menu'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          python3 tests/probes/live-perf/treeproxy.py tests/probes/live-perf/soundapp 8757 & pid=$!; sleep 2
+          for l in en de; do
+            pre="/$l"; [ $l = en ] && pre=""
+            for s in out in; do
+              timeout 300 node tools/cdp.mjs "http://127.0.0.1:8757$pre/?build=1#$s" tests/probes/live-perf/soundmenu.js --mobile --width=360 --height=800 --dpr=3 --shot-dir=out/snd-$l-$s </dev/null > out/snd-$l-$s.json 2>/dev/null
+              echo "$l $s $(tr -d '\n' < out/snd-$l-$s.json | cut -c1-900)"
+            done
+          done
+          kill $pid
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
