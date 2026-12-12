@@ -96,6 +96,21 @@ for (const r of rows) {
     check(c.distanceKm > 356000 && c.distanceKm < 407000, `${r.id}: the Moon's distance ${c.distanceKm} km is outside what an orbit of 357 000 to 406 700 km can give`);
     check(typeof r.moon_name === 'string' && r.moon_name.endsWith(' Moon'), `${r.id}: the traditional name is typed, ending in Moon`);
     check(c.month === Number(r.id.slice(-5, -3)), `${r.id}: the id's month is not the computed one (${c.month})`);
+    // A row that calls its Moon the year's closest (the Cold Moon of 24 December 2026, a supermoon) must be: every full Moon
+    // of that calendar year is found and none is nearer. The word is a claim of the sky, so the sky holds it.
+    if (/closest|nearest|supermoon/i.test(`${r.name} ${r.short} ${r.summary}`)) {
+      const A = await import(join(ROOT, 'site/vendor/astronomy.js')).then((m) => m.default || m);
+      const year = Number(c.instant.slice(0, 4));
+      const dists = [];
+      for (let t = A.MakeTime(new Date(Date.UTC(year, 0, 1))); ;) {
+        const q = A.SearchMoonPhase(180, t, 40);
+        if (!q || q.date.getUTCFullYear() !== year) break;
+        dists.push(A.GeoMoon(q).Length() * A.KM_PER_AU);
+        t = q.AddDays(1);
+      }
+      const nearest = Math.min(...dists);
+      check(dists.length >= 12 && Math.abs(c.distanceKm - nearest) < 2, `${r.id}: the page says the year's closest full Moon, but it is at ${c.distanceKm} km and the nearest of ${year}'s ${dists.length} is at ${Math.round(nearest)} km`);
+    }
   }
   if (r.kind === 'lunar-eclipse') {
     check(c.kind === r.eclipse, `${r.id}: the registry says ${r.eclipse} and the sky says ${c.kind}`);
