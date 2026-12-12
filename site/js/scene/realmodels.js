@@ -1382,13 +1382,16 @@ export const REAL_MODELS = {
     // axis to face the way the dish does; Lucy's round arrays do, as NASA draws them), so each flies as
     // the generic probe did (`earth-dish`, +Z at the centre of the stage: the Sun in the Solar System's
     // view, where cells square to the dish would stand edge-on to the light). The records
-    // are data/sample.js `deep-psyche`, `deep-lucy`, `deep-juice`, `deep-bepicolombo`, `deep-hera`.
-    // BepiColombo is drawn as its cruise stack (transfer module, MPO, Mio in its sunshield): it comes
-    // apart at Mercury in November 2026, and the record does not know when it has.
+    // are data/sample.js `deep-psyche`, `deep-lucy`, `deep-juice`, `deep-hera`, and BepiColombo's (data/deepcraft.later.js `deep-bepicolombo`).
+    // BepiColombo came apart at Mercury: the transfer module was dropped before orbit insertion on 21
+    // November 2026 and the two orbiters separated on 9 December. JPL Horizons -121 is ESA's Mercury
+    // Planetary Orbiter alone since then ("MPO-BepiColombo", revised 8 December 2026), so it wears the MPO
+    // (3D collections, 12 Dec 2026); JAXA's Mio wears its own file by name (`named.mio` below). The cruise
+    // stack (bepicolombo.glb) was retired: no record can wear it again.
     '-255': { file: 'psyche.glb', colour: 'probe', name: 'Psyche', made: 'dimensions', axes: 'app' },
     '-49': { file: 'lucy.glb', colour: 'probe', name: 'Lucy', made: 'dimensions', axes: 'app' },
     '-28': { file: 'juice.glb', colour: 'probe', name: 'JUICE', made: 'dimensions', axes: 'app' },
-    '-121': { file: 'bepicolombo.glb', colour: 'probe', name: 'BepiColombo in its cruise stack', made: 'dimensions', axes: 'app' },
+    '-121': { file: 'bepicolombo-mpo.glb', colour: 'probe', name: 'BepiColombo\u2019s Mercury Planetary Orbiter', made: 'dimensions', axes: 'app' },
     '-91': { file: 'hera.glb', colour: 'probe', name: 'Hera', made: 'dimensions', axes: 'app' },
     // 0077 W1-b: begin
     // FOUR MORE DEEP-SPACE CRAFT BUILT FROM DIMENSIONS (2026-10-20, release 1.3.0 W1-b, public #1085 to
@@ -1425,6 +1428,10 @@ export const REAL_MODELS = {
    * Keys are lower-cased substrings of the catalogue name.
    */
   named: {
+    // JAXA's Mio, BepiColombo's magnetospheric orbiter, on its own since 9 December 2026 (3D collections, 12 Dec 2026).
+    // By name because JPL Horizons carries no record of it (searched 2026-12-12); the class gate keeps it off anything
+    // that is not a probe. Built from published dimensions (registry/models.yaml `bepicolombo-mio`).
+    'mio': { file: 'bepicolombo-mio.glb', colour: 'probe', name: 'Mio, BepiColombo\u2019s magnetospheric orbiter', klass: ['probe'], made: 'dimensions', axes: 'app' },
     // 0079 c2: begin -- THE VOSTOK MODELS OF THE MOMENTS (release 1.5.0, stage r15-c2; internal #1051). Four files for the player of stage C1 to load by id
     // and to take apart by node name (registry/models.yaml rows r7-8k72k, vostok-3ka, vostok-seat, vostok-chutes: `parts`, `attach`, `engines`). THEY ARE NOT
     // ROUTES TO ANY CATALOGUE OBJECT: the class gate `moment` is a class no record has, so no record of the app ever matches these keys. They are here so that the
