@@ -100,13 +100,20 @@ export function reticleFit(side, vw, vh, isWorld = false) {
  */
 export function tagPlacement(px, box, tag, vw, vh, leader = LEADER_PX, margin = EDGE_PX, area = null) {
   const a = area || { left: 0, top: 0, right: vw, bottom: vh };
-  const L = a.left + margin;
-  const R = a.right - margin;
-  const T = a.top + margin;
-  const B = a.bottom - margin;
-  const half = box / 2;
   const w = tag && tag.w > 0 ? tag.w : 0;
   const h = tag && tag.h > 0 ? tag.h : 0;
+  let L = a.left + margin;
+  let R = a.right - margin;
+  let T = a.top + margin;
+  const B = a.bottom - margin;
+  // Too wide to stand between the rails (a German or English tag beside the phone's scale rail): the whole width, below the
+  // rails. Clamped into the narrow band it lay under the Back button or ran past the right edge (QA U7, 12 Dec 2026).
+  if (w > R - L) {
+    L = margin;
+    R = vw - margin;
+    if (a.under > 0 && a.under + margin + h <= B) T = Math.max(T, a.under + margin);
+  }
+  const half = box / 2;
   const fitsRight = px.x + half + leader + w <= R;
   const fitsLeft = px.x - half - leader - w >= L;
   let side;
@@ -146,16 +153,30 @@ export function tagPlacement(px, box, tag, vw, vh, leader = LEADER_PX, margin = 
 const RAIL_EDGE = 0.05;
 export function openArea(rects, vw, vh) {
   const a = { left: 0, top: 0, right: vw, bottom: vh };
+  const rails = [];
   for (const r of rects || []) {
     if (!r || !(r.right > r.left) || !(r.bottom > r.top)) continue;
     const stands = r.bottom - r.top >= r.right - r.left;
-    if (r.right <= vw / 2 && (stands || r.left <= vw * RAIL_EDGE)) a.left = Math.max(a.left, r.right);
-    else if (r.left >= vw / 2 && (stands || vw - r.right <= vw * RAIL_EDGE)) a.right = Math.min(a.right, r.left);
+    if (r.right <= vw / 2 && (stands || r.left <= vw * RAIL_EDGE)) rails.push([r, 'left']);
+    else if (r.left >= vw / 2 && (stands || vw - r.right <= vw * RAIL_EDGE)) rails.push([r, 'right']);
     else if (r.top >= vh / 2) a.bottom = Math.min(a.bottom, r.top);
     else if (r.bottom <= vh / 2) a.top = Math.max(a.top, r.bottom);
   }
-  // Panels that leave less than a third of the view are not a frame to fit into: use the view.
-  if (a.right - a.left < vw / 3 || a.bottom - a.top < vh / 3) return { left: 0, top: 0, right: vw, bottom: vh };
+  // A rail inside a bar's band (the phone's tool buttons at the top bar's right end) closes nothing the bar has not closed
+  // already; read as a right rail it squeezed the width under a third with the scale rail's Back, and both were dropped (QA U7).
+  // `under` is the lowest rail's bottom, the line a tag too wide to stand between the rails goes below (tagPlacement).
+  for (const [r, side] of rails) {
+    if (r.bottom <= a.top || r.top >= a.bottom) continue;
+    if (side === 'left') a.left = Math.max(a.left, r.right);
+    else a.right = Math.min(a.right, r.left);
+    a.under = Math.max(a.under || 0, r.bottom);
+  }
+  // Panels that leave less than a third of the view are not a frame to fit into, but only on the axis they close: rails that
+  // leave a sliver of width give the width back and keep the bars at the top and the bottom. Until 12 Dec 2026 either axis
+  // gave back the whole view, and on a phone with a card up a wide tag (German's "Mitgelieferte Stichprobendaten, keine
+  // Live-Position") was then free to lie over the top bar and its live line (QA U7).
+  if (a.right - a.left < vw / 3) { a.left = 0; a.right = vw; }
+  if (a.bottom - a.top < vh / 3) { a.top = 0; a.bottom = vh; }
   return a;
 }
 
