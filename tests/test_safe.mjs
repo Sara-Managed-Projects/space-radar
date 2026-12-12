@@ -4,7 +4,7 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { SAFE, safeOn, setSafe, onSafe, hides } from '../site/js/data/safe.js';
+import { SAFE, GAIA_HOLD, held, safeOn, setSafe, onSafe, hides } from '../site/js/data/safe.js';
 import { HEROES, DEEP_LAYERS } from '../site/js/scene/deep/heroes.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -13,14 +13,23 @@ const check = (ok, what) => { if (!ok) problems.push(what); };
 
 // The state.
 check(safeOn() === false, 'the view is off when the page opens with no ?safe=1');
-check(hides('deep', 'localdust') === false && hides('sunImage') === false, 'nothing is left out while it is off');
+check(hides('deep', 'galclusters') === false && hides('sunImage') === false && hides('heroes', 'orion') === false, 'nothing that is not held is left out while it is off');
+// The Gaia hold (13 Dec 2026): these are off by default on every surface, whatever the view, until ESA answers.
+const HOLD_WANT = { deep: ['clusters', 'localdust'], heroes: ['lmc', 'smc'], catalogueParts: ['catalogue-oc'] };
+check(JSON.stringify(GAIA_HOLD) === JSON.stringify(HOLD_WANT), `GAIA_HOLD is the five Gaia items (${JSON.stringify(GAIA_HOLD)})`);
+for (const [kind, ids] of Object.entries(GAIA_HOLD)) for (const id of ids) {
+  check(held(kind, id) && hides(kind, id), `${kind} ${id} is held off with the view off (the default)`);
+  check(Array.isArray(SAFE[kind]) && SAFE[kind].includes(id), `${kind} ${id} is held but not in SAFE`);
+}
+check(!existsSync(`${ROOT}site/data/deep/catalogue-oc.bin`) && !existsSync(`${ROOT}site/data/deep/catalogue-oc.json`) && existsSync(`${ROOT}held/gaia/catalogue-oc.bin`), 'the Gaia-only open clusters are off the served tree (held/gaia/)');
+check(readFileSync(`${ROOT}registry/asset_sources.yaml`, 'utf8').includes('hold: "Held OFF on every surface since 2026-12-13'), 'registry/asset_sources.yaml esa-gaia documents the hold');
 let heard = null;
 const stop = onSafe((on) => { heard = on; });
 check(setSafe(true) === true && safeOn() && heard === true, 'turning it on tells a subscriber');
 check(hides('deep', 'localdust') && hides('heroes', 'lmc') && hides('catalogueParts', 'catalogue-oc') && hides('sunImage') && hides('liveClouds'), 'on, it leaves out the Gaia and SDO parts');
 check(!hides('deep', 'desi') && !hides('heroes', 'orion') && !hides('modelFiles', 'iss.glb'), 'on, it leaves the cleared parts in');
 setSafe(false);
-check(heard === false && !hides('deep', 'localdust'), 'turning it off tells the subscriber and puts everything back');
+check(heard === false && !hides('deep', 'galclusters') && hides('deep', 'localdust'), 'turning it off tells the subscriber and puts back all but the held');
 stop();
 setSafe(true);
 check(heard === false, 'a stopped subscriber hears nothing more');
@@ -42,11 +51,11 @@ for (const src of SAFE.audio) {
 }
 const layers = readFileSync(`${ROOT}registry/layers.yaml`, 'utf8');
 for (const id of SAFE.layers) check(new RegExp(`^\\s*-?\\s*id:\\s*${id}\\s*$`, 'm').test(layers), `SAFE.layers names "${id}", which registry/layers.yaml does not list`);
-check(readFileSync(`${ROOT}site/js/scene/deep/catalogue.js`, 'utf8').includes("'catalogue-oc'"), 'scene/deep/catalogue.js still loads catalogue-oc as its second part');
+check(readFileSync(`${ROOT}site/js/scene/deep/catalogue.js`, 'utf8').includes("hides('catalogueParts', 'catalogue-oc') ? Promise.resolve(null)"), 'scene/deep/catalogue.js does not fetch catalogue-oc while it is held or left out');
 
 // Every hook reads it.
 const hooks = {
-  'scene/deep/deepsky.js': ["hides('deep'", "hides('heroes'"],
+  'scene/deep/deepsky.js': ["hides('deep'", "hides('heroes'", "if (hides('heroes', h.def.id)) continue;"],
   'scene/deep/catalogue.js': ["hides('catalogueParts'"],
   'scene/sun.js': ["hides('sunImage')"],
   'scene/liveclouds.js': ["hides('liveClouds')"],
