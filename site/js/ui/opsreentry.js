@@ -16,7 +16,7 @@
 
 import { COPY, t, fmt, timeText } from '../copy/en.js';
 import '../copy/en.ops.js';
-import { loadReentry, loadClose, CLOSE_FILTERS, closeFilter } from '../data/opsdata.js';
+import { loadReentry, loadClose, CLOSE_FILTERS, closeFilter, SOCRATES_CREDIT } from '../data/opsdata.js';
 import { el, button, filterRow, rowButton, sourceLine, waitLine, track } from './opskit.js';
 import { LANG } from '../copy/lang.js';
 import { onPlatform } from './platform-bridge.js';
@@ -91,6 +91,14 @@ export function mountReentry(pane, ctx, api) {
     }
     closeBox.appendChild(ul);
     closeBox.appendChild(el('p', 'sr-card__note', R.closeNote));
+    const credit = el('p', 'sr-card__source sr-ops__source', '');
+    const ca = document.createElement('a');
+    ca.href = SOCRATES_CREDIT.href;
+    ca.textContent = SOCRATES_CREDIT.text;
+    ca.target = '_blank';
+    ca.rel = 'noopener';
+    credit.appendChild(ca);
+    closeBox.appendChild(credit);
     if (!paid && R.closePro) {
       const line = el('p', 'sr-card__note sr-ops__pro', `${R.closePro} `);
       const a = document.createElement('a');
