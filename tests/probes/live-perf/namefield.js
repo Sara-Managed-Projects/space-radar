@@ -3,7 +3,7 @@
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const t0 = performance.now();
 while (!document.querySelector('.tb__name') && performance.now() - t0 < 90000) await sleep(100);
-if (location.hash === '#after') { const s = document.createElement('style'); s.textContent = '@media (pointer: coarse) { input.tb__name { min-height: 44px; margin-block: -8px; } }'; document.head.append(s); }
+if (location.hash === '#after') { const s = document.createElement('style'); s.textContent = '@media (pointer: coarse) { input.tb__name { min-height: 44px; margin-block: -8px; position: relative; z-index: 1; } }'; document.head.append(s); }
 await sleep(4000);
 const f = document.querySelector('.tb__name'); const r = f.getBoundingClientRect();
 const bar = document.querySelector('.tb__top'); const b = bar ? bar.getBoundingClientRect() : null;
