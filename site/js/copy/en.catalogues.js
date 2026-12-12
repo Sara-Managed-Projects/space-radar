@@ -13,7 +13,7 @@ Object.assign(COPY, {
   // ui/catalogueentry.js: the rows on the explore tabs.
   catalogueEntry: {
     title: 'Catalogues',
-    launches: 'Every launch since 1957',
+    launches: 'Every orbital and deep-space launch since 1957',
     calendar: 'Sky calendar',
     eclipse: 'Eclipse of 2 August 2027: will I see it?',
     asteroids: 'Near-Earth asteroids',
@@ -24,7 +24,7 @@ Object.assign(COPY, {
   catalogue: {
     label: 'Catalogues',
     titles: {
-      launches: 'Every launch since 1957',
+      launches: 'Every orbital and deep-space launch since 1957',
       calendar: 'Sky calendar',
       eclipse: 'Eclipse of 2 August 2027',
       asteroids: 'Near-Earth asteroids',
