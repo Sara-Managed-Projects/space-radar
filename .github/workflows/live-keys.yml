@@ -417,9 +417,10 @@ jobs:
           export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
           mkdir -p out
           python3 tests/probes/live-perf/platproxy.py tests/probes/live-perf/platdist 8756 & pid=$!; sleep 2
-          for l in en ar; do
+          for l in en ar ru fr; do
             pre="/$l"; [ $l = en ] && pre=""
             for w in 360 390 1440; do
+              [ $w != 360 ] && { [ $l = ru ] || [ $l = fr ]; } && continue
               f="--mobile --width=$w --height=800 --dpr=3"; [ $w = 1440 ] && f="--width=1440 --height=900"
               timeout 300 node tools/cdp.mjs "http://local.spaceradar.ai:8756$pre/?build=1" tests/probes/live-perf/consentbar.js $f --host-rules="MAP local.spaceradar.ai 127.0.0.1" --shot-dir=out/ck-$l-$w </dev/null > out/ck-$l-$w.json 2>out/ck-$l-$w.err
               echo "$l $w $(tr -d '\n' < out/ck-$l-$w.json | cut -c1-1400)"; tail -2 out/ck-$l-$w.err

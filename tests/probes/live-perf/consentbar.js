@@ -23,12 +23,12 @@ if (bar) {
   const share = [...document.querySelectorAll('.tb__acts .ui-btn--primary')].find(vis);
   share.click();
   const card = await until(() => [...document.querySelectorAll('.tb__gate')].find(vis), 10000);
-  await sleep(700);
+  await sleep(1800);
   out.withCard = { card: !!card, yield: bar.hasAttribute('data-yield'), inert: bar.inert, onPage: bar.isConnected, opacity: getComputedStyle(bar).opacity, cardButtonOnTop: (() => { const go = card && [...card.querySelectorAll('.ui-btn--primary')].find(vis); if (!go) return null; const r = go.getBoundingClientRect(); const at = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!at && go.contains(at); })() };
   await cdpShot('2-card');
   const later = card && [...card.querySelectorAll('button')].find((b) => vis(b) && !b.classList.contains('ui-btn--primary'));
   if (later) later.click();
-  await sleep(900);
+  await sleep(2200);
   out.afterClose = { yield: bar.hasAttribute('data-yield'), inert: bar.inert, onPage: bar.isConnected, opacity: getComputedStyle(bar).opacity };
   await cdpShot('3-back');
 }
