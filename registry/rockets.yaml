@@ -104,7 +104,7 @@ rockets:
     livery: {body: "#EEF2F7", interstage: "#1B1D21", class: measured}
     class: measured
     source: "SpaceX Falcon User's Guide rev. 8, May 2025 (nine Merlin per body); Wikipedia Falcon Heavy for the 12.2 m span across three cores"
-    note: "the side boosters are externally identical to the centre core, which is what liquid_core_clone means. Booster length is not published separately and is not written down."
+    note: "engines.count is nine because it counts the core only: the vehicle has 27 Merlin 1D in all, nine in each of its three bodies. The side boosters are externally identical to the centre core, which is what liquid_core_clone means. Booster length is not published separately and is not written down."
 
   # ---- keyed on full_name, because the family merges two different outlines ------------
   #      families[-1] is "Ariane 6" for BOTH 62 and 64. Two boosters or four is the whole
@@ -206,7 +206,7 @@ rockets:
     display: "a Starship"
     match: {full_name: ["Starship", "Starship V3"], family: ["Starship"]}
     stands_for: family
-    height_m: 121.3
+    height_m: 124.4
     core_dia_m: 9.0
     taper: tube
     top: {kind: integrated_ship}
@@ -214,8 +214,8 @@ rockets:
     engines: {count: 33, pattern: dense_ring}
     livery: {body: "#C6CBD1", class: measured}
     class: measured
-    source: "Wikipedia SpaceX Starship: 121.3 m (Block 1), 9.0 m, bare stainless steel, 33 Raptors as 3 centre + 10 inner ring + 20 outer ring"
-    note: "one row for Block 1 and V3, which are 121.3 m and 124.4 m. The ship's windward face carries ~18,000 black tiles; a two-tone ship is a decal claim and is not drawn."
+    source: "Wikipedia SpaceX Starship, read 2026-12-12: 124.4 m for Block 3 (about 124 m; the page cites a press report, Ars Technica, for it, and SpaceX's own Starship page gave no text when read, so no company figure is behind the tenth of a metre), 9.0 m, bare stainless steel, 33 Raptors as 3 centre + 10 inner ring + 20 outer ring"
+    note: "one row for Block 1, Block 2 and V3, which are 121.3 m, 123.1 m and 124.4 m; it is drawn at V3's, the vehicle that flies now (flights 12 to 15). The ship's windward face carries ~18,000 black tiles; a two-tone ship is a decal claim and is not drawn."
 
   # ---- a family stand-in: one drawing for several real variants -----------------------
   - id: soyuz-2
