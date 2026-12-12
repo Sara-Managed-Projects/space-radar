@@ -31,7 +31,7 @@ const frame = L.placeFrame(place);
 const G = (h, m, s) => h * 3600 + m * 60 + s;
 const T = {
   ins: 750, tli0: G(2, 35, 46.4), tli1: G(2, 41, 47.2), sep: G(3, 6, 39), dock: G(3, 19, 9), extr: G(4, 1, 1), ivbman: G(4, 18, 1),
-  boom: G(55, 54, 53), say1: G(55, 55, 20), say2: G(55, 55, 42), mcc2: G(61, 29, 43.5), pc: G(77, 28, 0), impact: G(77, 56, 40),
+  boom: G(55, 54, 53), say1: G(55, 55, 20), say2: G(55, 55, 42), mcc2: G(61, 29, 43.5), los: G(77, 8, 35), pc: G(77, 28, 0), impact: G(77, 56, 40),
   tei0: G(79, 27, 39), tei1: G(79, 27, 39) + 263.8, mcc3: G(105, 18, 28), mcc4: G(137, 39, 52), smsep: G(138, 1, 48),
   undock: G(141, 30, 0), ei: G(142, 40, 46), splash: G(142, 54, 41),
 };
@@ -296,7 +296,7 @@ const cam = [
 ];
 const caps = [[-9.5, 'ignition'], [0.65, 'liftoff'], [12.6, 'roll'], [164, 'staging'], [201, 'tower'], [330.6, 'pogo'], [593.5, 'siicut'], [T.ins, 'parking'],
   [T.tli0, 'tli'], [T.sep, 'sep'], [T.extr, 'extract'], [T.extr + 700, 'coast'], [T.boom - 70, 'tv'], [T.boom, 'bang'], [T.say1, 'problem'], [T.say2, 'problem2'], [T.boom + 160, 'barber'],
-  [T.boom + 6000, 'lifeboat'], [T.mcc2, 'mcc2'], [T.impact, 'impact'], [T.pc - 600, 'farside'], [T.pc, 'closest'], [T.tei0 - 100, 'tei'], [T.tei1 + 300, 'home'], [T.mcc3, 'mcc3'], [T.mcc4, 'mcc4'],
+  [T.boom + 6000, 'lifeboat'], [T.mcc2, 'mcc2'], [T.impact, 'impact'], [T.los, 'farside'], [T.pc, 'closest'], [T.tei0 - 100, 'tei'], [T.tei1 + 300, 'home'], [T.mcc3, 'mcc3'], [T.mcc4, 'mcc4'],
   [T.smsep - 6, 'smsep'], [T.smsep + 60, 'photo'], [T.undock, 'undock'], [T.ei, 'entry'], [T.drogue, 'drogue'], [T.main, 'mains'], [T.splash - 20, 'splash']].sort((x, y) => x[0] - y[0]).map(([t, say]) => ({ t, say }));
 const pace = [[-9.5, 12, 1], [12, 130, 8], [130, 164, 4], [164, 205, 3], [205, 325, 20], [325, 337, 1], [337, 585, 25], [585, 600, 2], [600, 760, 12], [760, 9300, 600],
   [9300, 9780, 25], [9780, 11100, 300], [11100, 11300, 20], [11300, 14300, 300], [14300, 14600, 20], [14600, T.boom - 200, 9000], [T.boom - 200, T.boom - 30, 20], [T.boom - 30, T.boom + 150, 1],
