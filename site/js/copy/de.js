@@ -6608,13 +6608,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} ist ein Mond von {planet}",
-    "leadBackwards": "{name} ist ein Mond von {planet}, der die Gegenrichtung zur Drehung von {planet} umläuft",
+    "leadBackwards": "{name} ist ein Mond von {planet}, der {planet} entgegen dessen eigener Bahn um die Sonne umläuft (rückläufig)",
     "leadFar": "{name} ist ein Mond von {parent}",
     "leadFarKnown": "{name} ist ein Mond von {parent}, entdeckt {year}",
     "leadAsteroid": "{name} ist ein Mond des Asteroiden {parent}",
     "leadAsteroidKnown": "{name} ist ein Mond des Asteroiden {parent}, entdeckt {year}",
     "leadFarWorld": "{name} ist ein Mond der fernen Welt {parent}",
     "across": "etwa {n} km im Durchmesser",
+    "acrossRange": "etwa {lo} bis {hi} km im Durchmesser",
     "acrossAtMost": "unter {n} km im Durchmesser",
     "lap": "braucht {n} für einen Umlauf",
     "lapDays": "{n} Tage",
@@ -6656,8 +6657,8 @@ Object.assign(COPY, {
       "placeLost": "nicht bekannt: Monde seiner Art lagen im Jahr nach {epoch} bis zu {deg}° von der Position des JPL entfernt",
       "placeUnchecked": "nicht bekannt: Das JPL hat derzeit keine Position für ihn",
       "sameAsParent": "am Hauptkörper gezeichnet: Das JPL führt keine Bahn um ihn",
-      "backwards": "gegen die Drehung des Planeten",
-      "forwards": "mit der Drehung des Planeten"
+      "backwards": "entgegen der eigenen Bahn des Planeten um die Sonne (rückläufig)",
+      "forwards": "in Richtung der eigenen Bahn des Planeten um die Sonne"
     },
     "orbitKnown": "die Bahn ist die des JPL für {epoch}, aus der Satelliten-Ephemeride, und der Mond wird mit der mittleren Periode des JPL auf ihr mitgeführt; Monde dieser Art (ein Umlauf von 100 Tagen oder mehr, eine Bahn, die die Sonne kaum krümmt) wurden am {days} mit dem JPL verglichen, {n} davon, und keiner lag mehr als {deg}° von dem Ort entfernt, den das JPL angibt",
     "orbitKnownLost": "die Bahn ist die des JPL für {epoch}, aus der Satelliten-Ephemeride, und sie ist real; mit der mittleren Periode des JPL mitgeführt, lagen Monde dieser Art (ein schneller Umlauf oder eine Bahn, die die Sonne stark krümmt) im Jahr danach bis zu {deg}° von dem Ort entfernt, an dem das JPL sie angibt; wo dieser Mond auf seiner Bahn steht, ist uns daher nicht bekannt, und die Markierung darauf ist illustrativ",

@@ -6611,13 +6611,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} est une lune de {planet}",
-    "leadBackwards": "{name} est une lune de {planet}, qui tourne dans le sens inverse de la rotation de {planet}",
+    "leadBackwards": "{name} est une lune de {planet}, qui tourne à contre-sens du trajet de {planet} autour du Soleil (rétrograde)",
     "leadFar": "{name} est une lune de {parent}",
     "leadFarKnown": "{name} est une lune de {parent}, découverte en {year}",
     "leadAsteroid": "{name} est une lune de l’astéroïde {parent}",
     "leadAsteroidKnown": "{name} est une lune de l’astéroïde {parent}, découverte en {year}",
     "leadFarWorld": "{name} est une lune du monde lointain {parent}",
     "across": "environ {n} km de diamètre",
+    "acrossRange": "environ {lo} à {hi} km de diamètre",
     "acrossAtMost": "moins de {n} km de diamètre",
     "lap": "qui met {n} pour faire un tour",
     "lapDays": "{n} jours",
@@ -6659,8 +6660,8 @@ Object.assign(COPY, {
       "placeLost": "inconnue : les lunes de sa famille se sont trouvées jusqu’à {deg}° de la position du JPL dans l’année suivant {epoch}",
       "placeUnchecked": "inconnue : le JPL n’a pas de position pour elle aujourd’hui",
       "sameAsParent": "dessinée sur son corps parent : le JPL ne dispose d’aucune orbite autour d’elle",
-      "backwards": "à contre-rotation de la planète",
-      "forwards": "dans le sens de la rotation de la planète"
+      "backwards": "à contre-sens du trajet de la planète autour du Soleil (rétrograde)",
+      "forwards": "dans le sens du trajet de la planète autour du Soleil"
     },
     "orbitKnown": "l’orbite est celle du JPL pour {epoch}, d’après l’éphéméride des satellites, et la lune est entraînée le long de celle-ci à la période moyenne du JPL ; les lunes de ce type (un tour de 100 jours ou plus, une orbite que le Soleil courbe peu) ont été vérifiées par rapport au JPL le {days}, {n} d’entre elles, et aucune n’était à plus de {deg}° de l’endroit où le JPL la place",
     "orbitKnownLost": "l’orbite est celle du JPL pour {epoch}, d’après l’éphéméride des satellites, et elle est réelle ; entraînées à la période moyenne du JPL, les lunes de ce type (un tour rapide, ou une orbite fortement courbée par le Soleil) ont été à plus de {deg}° de l’endroit où le JPL les place dans l’année, si bien que la position de cette lune sur son orbite nous est inconnue et que la marque est illustrative",

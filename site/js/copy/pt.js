@@ -6597,13 +6597,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} é uma lua de {planet}",
-    "leadBackwards": "{name} é uma lua de {planet}, que gira em sentido contrário ao da rotação de {planet}",
+    "leadBackwards": "{name} é uma lua de {planet}, que gira em sentido contrário ao do próprio trajeto de {planet} em volta do Sol (retrógrada)",
     "leadFar": "{name} é uma lua de {parent}",
     "leadFarKnown": "{name} é uma lua de {parent}, descoberta em {year}",
     "leadAsteroid": "{name} é uma lua do asteroide {parent}",
     "leadAsteroidKnown": "{name} é uma lua do asteroide {parent}, descoberta em {year}",
     "leadFarWorld": "{name} é uma lua do mundo distante {parent}",
     "across": "cerca de {n} km de diâmetro",
+    "acrossRange": "cerca de {lo} a {hi} km de diâmetro",
     "acrossAtMost": "menos de {n} km de diâmetro",
     "lap": "levando {n} para dar uma volta",
     "lapDays": "{n} dias",
@@ -6645,8 +6646,8 @@ Object.assign(COPY, {
       "placeLost": "não se sabe: luas de seu tipo ficaram até {deg}° da posição do JPL no ano seguinte a {epoch}",
       "placeUnchecked": "não se sabe: o JPL não tem posição para ela agora",
       "sameAsParent": "desenhada no corpo-mãe: o JPL não tem órbita em torno dela",
-      "backwards": "contra a rotação do planeta",
-      "forwards": "no sentido da rotação do planeta"
+      "backwards": "contra o trajeto do próprio planeta em volta do Sol (retrógrada)",
+      "forwards": "no sentido do trajeto do próprio planeta em volta do Sol"
     },
     "orbitKnown": "a órbita é a do JPL para {epoch}, pela efeméride dos satélites, e a lua é levada por ela no período médio do JPL; luas desse tipo (uma volta de 100 dias ou mais, uma órbita que o Sol pouco curva) foram verificadas com o JPL em {days}, {n} delas, e nenhuma estava a mais de {deg}° de onde o JPL a coloca",
     "orbitKnownLost": "a órbita é a do JPL para {epoch}, pela efeméride dos satélites, e é real; levadas pelo período médio do JPL, luas desse tipo (uma volta rápida, ou uma órbita que o Sol curva com força) ficaram até {deg}° de onde o JPL as coloca dentro de um ano, então onde esta lua está em sua órbita não nos é conhecido e a marca nela é ilustrativa",
