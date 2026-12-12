@@ -49,3 +49,23 @@ export function showMachineNote(ctx, win = window) {
   try { storage.setItem(SEEN_KEY, '1'); } catch { /* not kept: it may say it again next visit */ }
   return true;
 }
+
+/** How often, and how many times, a line that found the note busy asks again: a link's line goes after LINK_NOTE_MS
+ * (9 s), the satellites' line when they arrive. After the last try it waits for the next visit (SEEN_KEY is unset). */
+export const RETRY_MS = 5000;
+export const TRIES = 6;
+
+/** Say it once the note is free: now, or at one of the next TRIES tries. Returns a function that stops trying. */
+export function showMachineNoteWhenFree(ctx, win = window, tries = TRIES, every = RETRY_MS) {
+  let timer = 0;
+  let left = tries;
+  const attempt = () => {
+    if (showMachineNote(ctx, win) || --left <= 0) return;
+    let storage = null;
+    try { storage = win.localStorage; } catch { storage = null; }
+    if (!storage || !due(LANG, storage)) return; // not due at all: nothing to wait for
+    timer = win.setTimeout(attempt, every);
+  };
+  attempt();
+  return () => win.clearTimeout(timer);
+}

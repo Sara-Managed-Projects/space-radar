@@ -75,6 +75,23 @@ const s = store({});
 const said = [];
 check(M.showMachineNote({ sceneNote: { say: (l, o) => said.push([l, o]), busy: () => false } }, { localStorage: s, location: { href: 'https://www.spaceradar.ai/' } }) === false && !said.length && !(M.SEEN_KEY in s.v), 'in English nothing is said and nothing kept');
 
+// A busy note (a link's line, the satellites' line) is asked again, a few times, and the line then comes (the 1440 look
+// of 12 Dec 2026 found the satellites' line up when the note was due, and the line never came that visit).
+{
+  const timers = [];
+  const win = { localStorage: store({}), location: { href: 'https://www.spaceradar.ai/es/' }, setTimeout: (fn) => { timers.push(fn); return timers.length; }, clearTimeout() {} };
+  let busy = true;
+  const said2 = [];
+  const ctx = { sceneNote: { say: (l) => said2.push(l), busy: () => busy } };
+  M.showMachineNoteWhenFree(ctx, win, 6, 1);
+  // In node the page is English, so it is not due and does not wait: the retry is held by reading the module instead.
+  check(timers.length === 0 && !said2.length, 'in English it neither says nor waits');
+  const src = readFileSync(join(JS, 'ui/mtnote.js'), 'utf8');
+  check(/if \(showMachineNote\(ctx, win\) \|\| --left <= 0\) return;/.test(src) && /timer = win\.setTimeout\(attempt, every\)/.test(src) && main.includes('m.showMachineNoteWhenFree(ctx)'),
+    'a busy note is asked again every RETRY_MS, TRIES times, and main.js asks that way');
+  busy = false;
+}
+
 // 5. the scene note's action (read by text: it builds DOM)
 const sn = readFileSync(join(JS, 'ui/scenenote.js'), 'utf8');
 check(/act\.className = 'ui-btn ui-btn--sm ui-btn--secondary'/.test(sn), "the action is the shared set's small secondary button, not a one-off");

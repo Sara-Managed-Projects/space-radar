@@ -1383,7 +1383,7 @@ export async function boot({ setStatus } = {}) {
   // marks review: 'machine', one line in that note with a link to the English original. The storage is read here, so English,
   // a returning visitor and an embed never fetch the module.
   if (isMachine(LANG) && !embed && (() => { try { return !localStorage.getItem(MTNOTE_KEY); } catch { return false; } })()) {
-    const mtLater = () => afterFirstVisit(MTNOTE_MS, () => import('./ui/mtnote.js').then((m) => m.showMachineNote(ctx)).catch((e) => console.warn('the translation note did not load', e)));
+    const mtLater = () => afterFirstVisit(MTNOTE_MS, () => import('./ui/mtnote.js').then((m) => m.showMachineNoteWhenFree(ctx)).catch((e) => console.warn('the translation note did not load', e)));
     window.addEventListener('sr:layers-ready', mtLater, { once: true });
   }
   // 0076 W4-c (internal #912): one line on what is on screen, for a screen reader; not in an embed, which has no panels.
