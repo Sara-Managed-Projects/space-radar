@@ -67,6 +67,13 @@ def read_tsv(text: str) -> list[dict]:
     return [dict(zip(hdr, [c.strip() for c in ln.split("\t")])) for ln in lines[1:] if ln.strip() and not ln.startswith("#")]
 
 
+# Where GCAT's own point for a whole site is a rounded one that sits well off the place (GCAT's JQ is about 39 km
+# north of Jiuquan Satellite Launch Center, GIK-5 and NIIP-5 about 24 km west of the Baikonur Cosmodrome), the centre
+# the Wikipedia articles give: 40.958 N 100.291 E and 45.965 N 63.305 E (read 2026-12-12). Only the whole-site point
+# is replaced; a pad GCAT places itself would keep GCAT's value. Applied here so a --pull does not undo it.
+SITE_CORRECTIONS = {"JQ": (40.958, 100.291), "GIK-5": (45.965, 63.305), "NIIP-5": (45.965, 63.305)}
+
+
 def site_table(sites_text: str, launch_text: str) -> dict:
     used = {r["Launch_Site"].rstrip("?") for r in gcat_launch.orbital(launch_text)}
     table = {}
@@ -78,6 +85,7 @@ def site_table(sites_text: str, launch_text: str) -> dict:
             lat, lon = float(s["Latitude"]), float(s["Longitude"])
         except (KeyError, ValueError):
             continue
+        lat, lon = SITE_CORRECTIONS.get(code, (lat, lon))
         state = s.get("StateCode", "-")
         table[code] = [s.get("ShortName") or s.get("Name") or code, round(lat, 4), round(lon, 4), state, iso_of(state)]
     missing = sorted(used - set(table))
