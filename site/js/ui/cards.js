@@ -1183,7 +1183,7 @@ export function seeItLine(record, ctx, m, passInfo) {
   }
   const p = passInfo.pass;
   const dir = compassWords(p.startAz * DEG);
-  const fists = fistsWords(p.peakEl * DEG);
+  const fists = fistsWords((p.visible === true && (p.sunlitAtPeak === false || p.observerDarkAtPeak === false) && Number.isFinite(p.visiblePeakEl) ? p.visiblePeakEl : p.peakEl) * DEG); // the highest VISIBLE point when the top is in Earth's shadow
   const time = timeText.hhmm(p.startMs);
   const minutes = Number.isFinite(p.endMs - p.startMs)
     ? Math.max(1, Math.round((p.endMs - p.startMs) / 60000))

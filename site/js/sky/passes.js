@@ -188,6 +188,22 @@ function elevationAtMs(satrec, ms, basis, obsEcf) {
   return el === null ? -Math.PI / 2 : el;
 }
 
+/** Slack on the elevation test for interior samples: 0.06 degrees, about 0.2 s of a pass at the line. */
+const ELEVATION_TOLERANCE_RAD = 0.001;
+
+/**
+ * The top of the arc to SAY on a card or in an alert: the visible peak when the pass is seen and the
+ * overall peak is in Earth's shadow or in a sky not yet dark, else the overall peak (which stays `peakEl`, unchanged).
+ * -> {el (radians), ms, az (radians)}; el is NaN when the pass has no peak.
+ */
+export function shownPeak(pass) {
+  const p = pass || {};
+  if (p.visible === true && (p.sunlitAtPeak === false || p.observerDarkAtPeak === false) && Number.isFinite(p.visiblePeakEl)) {
+    return { el: p.visiblePeakEl, ms: p.visiblePeakMs, az: Number.isFinite(p.visiblePeakAz) ? p.visiblePeakAz : p.peakAz };
+  }
+  return { el: p.peakEl, ms: p.peakMs, az: p.peakAz };
+}
+
 /** Bisection on el(t) - threshold, to `toleranceMs`. `loMs` and `hiMs` must bracket the crossing. */
 function refineCrossing(satrec, basis, obsEcf, loMs, hiMs, threshold, toleranceMs) {
   let lo = loMs;
@@ -429,6 +445,9 @@ function buildPass(args) {
   let bestVisibleMag = null;
   let bestSunlitMag = null;
   let brightestMs = null;
+  let visiblePeakEl = null;
+  let visiblePeakMs = null;
+  let visiblePeakAz = null;
 
   for (let i = 0; i < n; i += 1) {
     const t = startMs + ((endMs - startMs) * i) / (n - 1);
@@ -449,9 +468,19 @@ function buildPass(args) {
     );
     if (mag !== null && (bestSunlitMag === null || mag < bestSunlitMag)) bestSunlitMag = mag;
 
-    if (sunEl < darkEl && look.el >= minEl) {
+    // The first and last samples ARE the refined 10-degree crossings (refineCrossing returns the
+    // middle of a bracket, so the elevation there can read 9.99): they count as above the horizon
+    // line by construction, otherwise a pass visible for a few seconds was marked not visible and
+    // the visible window began one sample (up to 10 s) late. Interior samples get a small tolerance.
+    const onTheLine = i === 0 || i === n - 1;
+    if (sunEl < darkEl && (onTheLine || look.el >= minEl - ELEVATION_TOLERANCE_RAD)) {
       if (visibleStartMs === null) visibleStartMs = t;
       visibleEndMs = t;
+      if (visiblePeakEl === null || look.el > visiblePeakEl) {
+        visiblePeakEl = look.el;
+        visiblePeakMs = t;
+        visiblePeakAz = look.az;
+      }
       if (mag !== null && (bestVisibleMag === null || mag < bestVisibleMag)) {
         bestVisibleMag = mag;
         brightestMs = t;
@@ -490,6 +519,12 @@ function buildPass(args) {
     sunlitEndMs,
     sunlitAtPeak,
     brightestMs,
+    // The highest point of the arc the observer can SEE (sunlit, dark enough, above the line), which
+    // is not `peakEl` when the top of the arc is in Earth's shadow: a card that says "peaks at 15
+    // degrees" for a pass that is only seen low down misleads. null when the pass is not visible.
+    visiblePeakEl, // radians
+    visiblePeakMs,
+    visiblePeakAz, // radians
     sunlitFraction: sunlitSamples / Math.max(1, n),
     shadowFractionAtPeak: shadowAtPeak,
     observerDarkAtPeak: sunElAtPeakRad < darkEl,
@@ -502,6 +537,7 @@ function buildPass(args) {
 
     // --- UI boundary, degrees, because the card is written in them ---
     peakElDeg: atPeak.el * RAD2DEG,
+    visiblePeakElDeg: visiblePeakEl === null ? null : visiblePeakEl * RAD2DEG,
     startAzDeg: atStart.az * RAD2DEG,
     endAzDeg: atEnd.az * RAD2DEG,
     peakAzDeg: atPeak.az * RAD2DEG,
