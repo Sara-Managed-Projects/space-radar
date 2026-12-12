@@ -76,6 +76,11 @@ ok(said is not None and width is not None and int(digits(width.group(1))) == int
 ok("more than 100 000 light-years across" not in cards and re.search(r'"galaxy": ".*about 100\W000 light-years across', cards) is not None,
    "copy/en.cards.js says the glossary's sentence about the galaxy")
 
+tours_src = text("registry/tours.yaml")
+trip_widths = re.findall(r"Our galaxy[^.]{0,30}? about ([\w\d\s  ]+?) light-years across", tours_src)
+ok(len(trip_widths) >= 2 and all(w in ("100 000", "a hundred thousand") for w in trip_widths),
+   f"the trips state the Milky Way's width as the glossary does, about 100 000 ({trip_widths})")
+
 # --- the parsec: one definition, and the right one ----------------------------------------------------------
 parsec_gloss = next((ln for ln in text("registry/glossary.yaml").splitlines() if "term: parsec," in ln), "")
 ok("the gap between the Earth and the Sun would look one arcsecond wide" in parsec_gloss, "the glossary's parsec is the Earth-Sun distance seen one arcsecond wide (1 au, not the orbit's width)")

@@ -163,7 +163,7 @@ def pack(body, sites: dict | None = None) -> dict:
         ])
     return {
         "v": 1,
-        "about": "Every orbital launch attempt in GCAT's launch list (LaunchCode O*), cut by harvest/parsers/gcat_launch.py",
+        "about": "Every orbital launch attempt in GCAT's launch list (LaunchCode O*), cut by harvest/parsers/gcat_launch.py. Not every flight is in it: Artemis II (1 April 2026) is not in this list",
         "source": SOURCE_URL,
         "licence": LICENCE,
         "citation": CITATION,
