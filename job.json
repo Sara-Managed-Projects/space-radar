@@ -1,5 +1,5 @@
 {
- "mode": "look",
+ "mode": "render",
  "jobs": [
   {
    "loop": "milky-way-core",
@@ -10,15 +10,35 @@
    "master": "wide"
   },
   {
-   "loop": "pillars-of-creation",
+   "loop": "andromeda-drift",
    "master": "wide"
   },
   {
+   "loop": "milky-way-core",
+   "master": "tall"
+  },
+  {
+   "loop": "orion-nebula",
+   "master": "tall"
+  },
+  {
    "loop": "andromeda-drift",
-   "master": "wide"
+   "master": "tall"
+  },
+  {
+   "loop": "milky-way-core",
+   "master": "wide8k"
+  },
+  {
+   "loop": "orion-nebula",
+   "master": "wide8k"
+  },
+  {
+   "loop": "andromeda-drift",
+   "master": "wide8k"
   }
  ],
  "ref": "main",
  "part_frames": 200,
- "asked": "2026-12-12T02:05:06Z"
+ "asked": "2026-12-12T02:19:46Z"
 }
