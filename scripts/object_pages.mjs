@@ -292,7 +292,7 @@ function factsFor(r, klass, nameOf) {
     if (md.diameterKm && md.diameterLowKm && md.diameterHighKm) add('Diameter', `${fmt.int(md.diameterLowKm)} to ${fmt.int(md.diameterHighKm)} km`);
     else if (md.diameterKm) add('Diameter', `${fmt.num(md.diameterKm, md.diameterKm >= 100 ? 0 : 1)} km`);
     if (md.discYear) add('Found', md.discoverer ? `${md.discYear}, by ${md.discoverer}` : md.discYear);
-    if (md.backwards) add('Direction', 'backwards, against the way its planet turns');
+    if (md.backwards) add('Direction', 'against its planet’s own path round the Sun (retrograde)');
   } else if (klass === 'site') {
     if (md.world) add('On', nameOf(md.world), md.world);
     if (Number.isFinite(md.latDeg) && Number.isFinite(md.lonDeg)) {
