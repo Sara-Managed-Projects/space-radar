@@ -14,8 +14,10 @@ if (n) {
   const N = n.getBoundingClientRect();
   out.kind = n.classList.contains('sp-bar') ? 'bar' : 'card';
   out.box = { l: Math.round(N.left), t: Math.round(N.top), r: Math.round(N.right), b: Math.round(N.bottom) };
-  const tray = document.querySelector('.tb__tray').getBoundingClientRect();
-  const tabs = document.querySelector('.tb__tabs').getBoundingClientRect();
+  // the drawer on screen: the largest visible one (a stale, hidden copy measured 0 % on 13 Dec while the card plainly covered it)
+  const biggest = (sel) => [...document.querySelectorAll(sel)].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height).sort((a, b) => area(b) - area(a))[0];
+  const tray = biggest('.tb__tray'); const tabs = biggest('.tb__tabs');
+  out.trays = document.querySelectorAll('.tb__tray').length;
   out.trayCovered = Math.round(100 * area(cut(N, tray)) / area(tray));
   out.tabsCovered = Math.round(100 * area(cut(N, tabs)) / area(tabs));
   out.buttons = [...n.querySelectorAll('button')].map((b) => b.textContent.trim());
