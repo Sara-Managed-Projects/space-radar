@@ -86,6 +86,20 @@ events:
       - {words: "IMO Meteor Shower Calendar 2026, Geminids: a broad maximum on December 14 centred at 14h UT (solar longitude 262.2), only a waxing crescent Moon", url: "https://www.imo.net/files/meteor-shower/cal2026.pdf", read: 2026-11-16}
       - {words: "IMO Meteor Shower Calendar 2027 (rates, radiant, activity)", url: "https://www.imo.net/files/meteor-shower/cal2027.pdf", read: 2026-10-07}
 
+  - id: ursids-2026
+    kind: meteor-shower
+    name: "Ursids 2026"
+    short: "Ursids 2026: when and where to look"
+    summary: "The Ursids peak at about 22 hours UT on 22 December 2026, best from the north, but under a nearly full Moon: when to look, and a link into that sky."
+    shower: ursids
+    year: 2026
+    moon_at: 2026-12-22T22:00:00Z
+    link: {t: "2026-12-22T22:00:00Z", at: moon}
+    trip: comets-and-meteors
+    sources:
+      - {words: "IMO Meteor Shower Calendar 2026: moonlight makes conditions poor for the Ursids' maximum", url: "https://www.imo.net/files/meteor-shower/cal2026.pdf", read: 2026-12-12}
+      - {words: "IMO Meteor Shower Calendar 2027 (rates, radiant, activity)", url: "https://www.imo.net/files/meteor-shower/cal2027.pdf", read: 2026-10-07}
+
   - id: quadrantids-2027
     kind: meteor-shower
     name: "Quadrantids 2027, and Venus at its greatest elongation"
