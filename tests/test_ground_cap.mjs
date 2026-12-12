@@ -1,4 +1,4 @@
-// tests/test_ground_cap.mjs -- a thing on the ground is never drawn wider than GROUND_REACH_KM from its foot (public #1689).
+// tests/test_ground_cap.mjs -- a thing on the ground never reaches more than GROUND_REACH_KM from its foot (public #1689).
 //
 // The pixel budget holds a selected site at about 260 px whatever the distance. Framed from orbit that drew Goldstone's
 // 70 m dish and SLC-40's pad hundreds of kilometres across over the United States. Held here: groundCap leaves anything
@@ -24,7 +24,7 @@ const pixelsOf = (scale, reach, d) => (2 * reach * scale / d) * (h / 2) * f;
 const unitKm = 1000;   // a world stage with one scene unit a thousand kilometres (the Earth's is of that order)
 const reach = 0.6;     // a model's reach from its foot, in model units
 
-check(H.GROUND_REACH_KM === 15, `GROUND_REACH_KM is 15 km (it is ${H.GROUND_REACH_KM})`);
+check(H.GROUND_REACH_KM === 5, `GROUND_REACH_KM is 5 km (it is ${H.GROUND_REACH_KM})`);
 check(H.groundCap(5, reach, unitKm, false) === 5, 'anything not on the ground is left alone');
 check(H.groundCap(5, reach, 0, true) === 5 && H.groundCap(0, reach, unitKm, true) === 0, 'no stage scale, or no scale: left alone, never a crash');
 
@@ -52,4 +52,4 @@ check((src.match(/groundCap\(heroScale\(/g) || []).length === 2, "both of heroes
 check(/!altitudeCapApplies\(c\.record\)\)/.test(src), 'the cap is for what is on the ground: the records the altitude cap leaves alone');
 
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1); }
-console.log(`ground cap ok: a site seen from orbit is at most ${H.GROUND_REACH_KM} km from its foot and carried by its dot; up close it keeps its budget`);
+console.log(`ground cap ok: a site seen from orbit reaches at most ${H.GROUND_REACH_KM} km from its foot and carried by its dot; up close it keeps its budget`);

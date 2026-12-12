@@ -294,15 +294,15 @@ export function altitudeCapApplies(record) {
 }
 
 /**
- * A THING ON THE GROUND IS NEVER DRAWN WIDER THAN GROUND_REACH_KM FROM ITS FOOT (public #1689). The pixel budget
+ * A THING ON THE GROUND NEVER REACHES MORE THAN GROUND_REACH_KM FROM ITS FOOT (public #1689). The pixel budget
  * holds a selected site at about 260 px whatever the distance; up close that is the point, but framed from orbit it
  * drew Goldstone's 70 m dish and SLC-40's pad hundreds of kilometres across over the United States (the album
  * probe's pictures of 12 Dec 2026). With this cap a site seen from orbit is a few pixels, and its dot and label
- * carry it (modelShareByPixels); from a few hundred kilometres in, it grows back to the budget. 15 km of reach is
- * an exaggeration a reader still takes for "a thing there", and it never touches the ground stage's close view
- * nor a lander framed from a few tens of kilometres. Pure.
+ * carry it (modelShareByPixels); from a few tens of kilometres in, it grows back to the budget. 5 km of reach (15 km
+ * first, which still drew the dish 30 km across from 40 km up: look run of 12 Dec 2026) never touches the ground
+ * stage's close view, nor a lander framed from 30 km (its budget asks about 4 km). Pure.
  */
-export const GROUND_REACH_KM = 15;
+export const GROUND_REACH_KM = 5;
 export function groundCap(scale, reach, unitKm, ground) {
   if (!ground || !(unitKm > 0) || !(scale > 0)) return scale;
   return Math.min(scale, GROUND_REACH_KM / (unitKm * (reach > 0 ? reach : 0.5)));
