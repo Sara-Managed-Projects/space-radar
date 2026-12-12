@@ -1964,11 +1964,10 @@ export const VISUAL_CLASSES = [
 "view": {
 "stage": "earth",
 "around": "dss-14",
-"km": 1.2,
+"km": 0.9,
 "sunlit": true,
 "up": true,
-"select": true,
-"tilt": 60
+"tilt": 30
 }
 }
 ],

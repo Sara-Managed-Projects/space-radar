@@ -905,7 +905,7 @@ classes:
 
   - id: GROUND_SITE
     title: Ground stations on the Earth
-    album: [{id: dss-14, view: {stage: earth, around: dss-14, km: 1.2, sunlit: true, up: true, select: true, tilt: 60}}]
+    album: [{id: dss-14, view: {stage: earth, around: dss-14, km: 0.9, sunlit: true, up: true, tilt: 30}}]
     house: true
     renderer: [site/js/scene/models.js, site/js/scene/glyphs.js]
     honesty: measured

@@ -2019,7 +2019,10 @@ export const REAL_MODELS = {
   },
   /** A default for a class of ground site. The app already draws the live dish-to-spacecraft links. */
   bySiteClass: {
-    dish: { file: 'dsn70.glb', colour: 'site', name: 'a Deep Space Network antenna', generic: true },
+    // THE DISH IS WHITE (12 Dec 2026, the lead's review of #1691): NASA's file carries no colours of its own, so it fell back to
+    // the site class colour and Goldstone's 70 m antenna was drawn salmon. The Deep Space Network's antennas are painted
+    // white (NASA's photographs of DSS-14, DSS-43 and DSS-63); a light grey, not pure white, which glares on the ramp.
+    dish: { file: 'dsn70.glb', colour: 'site', tint: '#D9DDE2', name: 'a Deep Space Network antenna', generic: true },
     // Every launch pad the app draws -- 17 today and more with each Launch Library refresh -- was
     // a procedural block. NASA's mobile launcher platform is a steel deck on posts with a flame
     // opening: it reads as "launch platform" rather than as one particular pad, which is what a
