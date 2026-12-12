@@ -45,7 +45,8 @@ export function pickPass(passes, observer, nowMs) {
 export function remindHref(pass, observer, lang = 'en') {
   const key = `pass:25544:${Math.round(pass.startMs)}:${dir8(pass.startAz)}-${dir8(pass.endAz)}`;
   const q = new URLSearchParams({ add: key, from: 'firstpass' });
-  const city = observer && observer.source !== 'geolocation' && typeof observer.name === 'string' ? observer.name.slice(0, 40) : '';
+  // only a name from the map's own list (an embedding page or the browser can name a place anything)
+  const city = observer && typeof observer.name === 'string' && CITIES.some((c) => c.name === observer.name) ? observer.name : '';
   if (city) q.set('city', city);
   return `${ACCOUNT}/${lang}/reminders/?${q.toString()}`;
 }
@@ -112,6 +113,6 @@ export async function mountFirstPass(section, ctx, opts = {}) {
   });
   const anchor = section.querySelector('.sr-welcome__actions');
   section.insertBefore(box, anchor || null);
-  sr('track', 'first_pass_view', { guess: observer.source === 'guess' });
+  if (section.isConnected) sr('track', 'first_pass_view', { guess: observer.source === 'guess' }); // not for a welcome already closed
   return { shown: true, reason: null, remind };
 }
