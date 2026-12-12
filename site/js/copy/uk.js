@@ -3675,6 +3675,15 @@ export const COPY = {
     "opens": "натисніть, щоб відкрити картку",
     "train": "Новий потяг Starlink із {n}, над вами {when}"
   },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
+  },
   "welcome": {
     "label": "Перший візит",
     "title": "Ви тут уперше",

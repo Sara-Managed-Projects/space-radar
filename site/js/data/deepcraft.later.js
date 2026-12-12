@@ -1,5 +1,5 @@
-// data/deepcraft.later.js -- four craft of the deep-space layer whose rows load with the layer, not with
-// the boot (2026-12-02, internal #112). They are rows of data/sample.js's PLANET_ORBITERS (construction D)
+// data/deepcraft.later.js -- the later craft of the deep-space layer (four of 2026-12-02, and BepiColombo's two orbiters of 2026-12-12)
+// whose rows load with the layer, not with the boot (2026-12-02, internal #112). They are rows of data/sample.js's PLANET_ORBITERS (construction D)
 // and OSCULATING_CRAFT (construction C), written in the same shape and measured the same way (that file's
 // comments say how); they live here because data/sample.js is in the light embed's graph and their words
 // put its first visit over registry/budgets.yaml embed_first_visit_bytes. Importing this module adds them
@@ -88,6 +88,71 @@ export const PLANET_ORBITERS_LATER = [
       'is about 1 300 km off after two weeks.',
     // 6 km (2026-10-05 13:30 TDB).
     arc: 'within about 7 km of JPL’s own track',
+  },
+  // BepiColombo's two orbiters, 2026-12-12: they replace the one cruise-era row of OSCULATING_CRAFT (a heliocentric ellipse from
+  // 22 September elements) that data/sample.js held until then. State of JPL Horizons -121 relative to Mercury (COMMAND='-121',
+  // CENTER='500@199', ecliptic J2000, km and km/s, 2461386.5 JDTDB = 2026-12-12 00:00 TDB), read 2026-12-12 through the API
+  // (EPHEM_TYPE=VECTORS, VEC_TABLE=2, TLIST for the checks below). Header: "MPO-BepiColombo", revised 2026-12-08, "Trajectory for
+  // MPO from ESA. Data fit through 2026-Dec-07, prediction thereafter", file bc_mpo_fcp_00250_20181020_20270411_v01. -122 to -124 do
+  // not exist and Mio has no record. Elements of that state with GM 22 031.868551 (data/sample.js WORLD_GM): a 8 553.4 km, e 0.6458,
+  // i 96.19 degrees to the ecliptic, period 558.1 minutes (9.30 hours), 590 km up at the lowest and 11 637 at the highest over
+  // Mercury's 2 439.4 km (2 439.7 in propagate/frames.js: 0.3 km less up, no change to the words).
+  // ESA (10 December 2026, read 2026-12-12): insertion 21 Nov 18:24 UTC ended early at about 77 % of the planned delta-v, into a
+  // 75-hour orbit (not the planned 58); trim burns, the last on 7 December; separation 9 Dec 23:47 CET at 8 847 km from Mercury's
+  // surface; MPO goes to its 480 x 1 500 km science orbit over three months (expected March 2027), science from April 2027.
+  // The 75-hour orbit is the one of 21 November, NOT this one; ESA does not print the period of the separation orbit.
+  // CHECKED 2026-12-12 against seven more Horizons states of -121 (three-hourly through 12 December, then 14, 16 and 20 December):
+  // the two-body arc from the 12 Dec state is 0 km out at +3 h, 2 at +6 h, 12 at +9 h, 2 at +12 h, 5 at +1 day, 4 077 at +2 days,
+  // 10 070 at +4 days (a quarter of the orbit round: the place is lost) and 1 014 at +8 days (by chance, the orbit comes round again).
+  // `arc`: from the 00:00, 06:00 and 12:00 states, the arcs reach the 03:00 and 09:00 states within 0.8 km (12 December only;
+  // NOT measured at ten-minute steps, nor over a month).
+  {
+    id: 'deep-bepicolombo',
+    name: 'BepiColombo MPO',
+    launched: '2018-10-20',
+    klass: 'probe',
+    horizonsId: -121,
+    world: 'mercury',
+    aliases: ['BepiColombo', 'MPO', 'Mercury Planetary Orbiter'],
+    note: 'ESA’s orbiter entered Mercury orbit on 21 November 2026, trimmed its orbit by 7 December, ' +
+      'and separated from JAXA’s Mio on 9 December.',
+    rKm: [487.028, -309.716, 4990.075],
+    vKmS: [-0.314115, -2.1204, 1.265392],
+    periodMin: 558.1,
+    epochMs: Date.UTC(2026, 11, 12) - 69184,
+    epochWords: '12 December 2026',
+    orbit: 'swings round Mercury every 558 minutes (9.3 hours), from about 590 km up out to 11 640 km',
+    drift: 'Checked against JPL’s copy of that trajectory, the dot stays within about 15 km of it for a day, is ' +
+      'about 4 000 km off after two days, and after four days where it is on that orbit is not known.',
+    arc: 'within about 2 km of JPL’s own track',
+    forecast: 'JPL’s positions for it are ESA’s trajectory, fitted to tracking through 7 December 2026 and a ' +
+      'prediction after; MPO moves to its 480 x 1 500 km science orbit over three months, expected by about ' +
+      'March 2027, and the orbit drawn will then be wrong.',
+  },
+  {
+    id: 'deep-mio',
+    name: 'Mio (BepiColombo)',
+    launched: '2018-10-20',
+    klass: 'probe',
+    horizonsId: null,
+    world: 'mercury',
+    aliases: ['MMO', 'Mercury Magnetospheric Orbiter', 'BepiColombo Mio'],
+    note: 'JAXA’s orbiter, built to study Mercury’s magnetic field and the solar wind round it, ' +
+      'separated from MPO on 9 December 2026.',
+    rKm: [487.028, -309.716, 4990.075],
+    vKmS: [-0.314115, -2.1204, 1.265392],
+    periodMin: 558.1,
+    epochMs: Date.UTC(2026, 11, 12) - 69184,
+    epochWords: '12 December 2026',
+    orbit: 'swings round Mercury every 558 minutes (9.3 hours), from about 590 km up out to 11 640 km',
+    // No Horizons record, so no `arc`, `drift` measured against one, or snapshot: `why` is written whole.
+    drift: '',
+    why: 'No separate JPL record exists for Mio; it separated from MPO on 9 December 2026 into the same orbit ' +
+      '(about 590 x 11 640 km, 9.3 h) and the map draws it on MPO’s state until JAXA/ESA publish its own. ' +
+      'That state is JPL Horizons’ place for MPO relative to Mercury on 12 December 2026, carried round ' +
+      'Mercury by its pull alone. Mio is only near MPO for a short while after the separation, so its place ' +
+      'along the orbit is a stand-in too. MPO is due to leave this orbit by about March 2027, and JAXA has not ' +
+      'published Mio’s own.',
   },
 ];
 
