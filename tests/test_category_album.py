@@ -57,6 +57,9 @@ def problems(doc: dict) -> list:
             continue
         if len(album) > 3:
             out.append(f"{cid}: {len(album)} pictures in its album; three at most")
+        ids = [a if isinstance(a, str) else a.get("id") for a in album]
+        if len(set(ids)) != len(ids):
+            out.append(f"{cid}: the album names one record twice")
         for a in album:
             aid = a if isinstance(a, str) else a.get("id")
             sel = None if isinstance(a, str) else a.get("select")
@@ -65,8 +68,8 @@ def problems(doc: dict) -> list:
                 continue
             if aid not in members[cid] and not (cid == "ARTIFICIAL_SATELLITE" and SAT.match(aid)):
                 out.append(f"{cid}: album id {aid} is not a member of {cid}")
-            if not isinstance(a, str) and not sel:
-                out.append(f"{cid}: {aid} is written as {{id, select}} with no select")
+            if not isinstance(a, str) and not sel and not a.get("name"):
+                out.append(f"{cid}: {aid} is written as a map with neither a select nor a name")
             if sel:
                 kind, _, val = sel.partition(":") if ":" in sel else ("record", "", sel)
                 if kind == "stage" and val not in stages:
@@ -104,6 +107,7 @@ def main() -> int:
         ("a satellite outside its class", lambda c: c["STAR"].__setitem__("album", ["sat-25544"]), "album id sat-25544 is not a member of STAR"),
         ("an unknown stage", lambda c: c["HELIOSPHERE"].__setitem__("album", [{"id": "heliosphere", "select": "stage:nowhere"}]), "selects stage nowhere"),
         ("an unknown layer", lambda c: c["EARTH_LIVE"].__setitem__("album", [{"id": "aurora", "select": "layer:nothing"}]), "selects layer nothing"),
+        ("one record twice", lambda c: c["GAS_GIANT"].__setitem__("album", ["jupiter", "jupiter"]), "names one record twice"),
         ("an unknown record", lambda c: c["RINGS"].__setitem__("album", [{"id": "saturn-ring", "select": "no-such-record"}]), "selects no-such-record, which no class takes"),
     ]
     for what, edit, want in checks:

@@ -321,8 +321,14 @@ export const VISUAL_CLASSES = [
 "title": "Satellites, stations and debris",
 "honesty": "measured",
 "album": [
-"sat-25544",
-"sat-20580"
+{
+"id": "sat-25544",
+"name": "International Space Station"
+},
+{
+"id": "sat-20580",
+"name": "Hubble Space Telescope"
+}
 ],
 "members": {
 "real_models": [
@@ -1781,10 +1787,7 @@ export const VISUAL_CLASSES = [
 "title": "Galaxy groups and the local volume",
 "honesty": "measured",
 "album": [
-{
-"id": "localvolume",
-"select": "stage:local-group"
-}
+"localvolume"
 ],
 "members": {
 "catalogues": [
@@ -1823,10 +1826,7 @@ export const VISUAL_CLASSES = [
 "title": "The cosmic web",
 "honesty": "measured",
 "album": [
-{
-"id": "cosmic-web",
-"select": "stage:local-group"
-}
+"cosmic-web"
 ],
 "members": {
 "catalogues": [
@@ -1839,10 +1839,7 @@ export const VISUAL_CLASSES = [
 "title": "The microwave background and the horizon",
 "honesty": "measured",
 "album": [
-{
-"id": "cmb",
-"select": "stage:local-group"
-}
+"cmb"
 ],
 "members": {
 "catalogues": [
@@ -1857,10 +1854,7 @@ export const VISUAL_CLASSES = [
 "honesty": "modelled",
 "house": true,
 "album": [
-{
-"id": "heliosphere",
-"select": "stage:stellar"
-}
+"heliosphere"
 ],
 "members": {
 "catalogues": [
@@ -1873,10 +1867,7 @@ export const VISUAL_CLASSES = [
 "title": "The sky in other light",
 "honesty": "measured",
 "album": [
-{
-"id": "infrared",
-"select": "stage:stellar"
-}
+"infrared"
 ],
 "members": {
 "other_light": [
