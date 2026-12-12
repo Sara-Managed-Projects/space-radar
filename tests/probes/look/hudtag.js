@@ -17,6 +17,8 @@ try {
   }
   const over = []; if (tag) { const a = tag.getBoundingClientRect(); for (const e of document.querySelectorAll('#sr-top, .sr-top, #sr-time, .sr-time, .sr-shownat, [class*="shown"], [class*="clock"]')) { const b = e.getBoundingClientRect(); if (b.width && b.height && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) over.push({ k: e.tagName + '#' + e.id + '.' + String(e.className).slice(0, 60), box: box(e) }); } }
   out.overlaps = over;
+  out.vw = innerWidth; out.vh = innerHeight;
+  out.panels = [...document.querySelectorAll('#sr-side, #sr-rail, #sr-time, #sr-card, #sr-show, #sr-top, #sr-embed, .sr-scalerail')].filter((n) => !n.hidden && n.getBoundingClientRect().width > 0).map((n) => ({ k: n.tagName + '#' + n.id + '.' + String(n.className).split(' ')[0], box: box(n) }));
   await shot('hudtag-' + out.lang, 'the tag and the top band');
 } catch (err) { look.errors.push('probe: ' + (err && err.stack || err)); }
 return finish(out);
