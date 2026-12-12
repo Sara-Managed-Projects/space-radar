@@ -4,7 +4,7 @@
 // WHAT IS FLOWN, from the published accounts (Wikipedia "Sputnik 1", read 3 November 2026, from NASA, NSSDC and the Russian sources it
 // cites): the 8K71PS rocket lifted off from Site 1 at NIIP-5 at 19:28:34 UTC on 4 October (the 5th at the launch site), the four strap-on
 // blocks fell away 116 seconds into the flight (telemetry), the core stage shut down at 295.4 s at 223 km, and PS-1 was let go 19.9
-// seconds after cut-off, T+315.3 s, when its transmitter came on and the fairing went; the orbit was 223 by 950 km, 65.10 degrees, 96.20
+// seconds after cut-off, T+315.3 s, when its transmitter came on and the fairing went; the orbit was 215 by 939 km, 65.10 degrees, 96.20
 // minutes. ILLUSTRATIVE: the heights and distances between the events, the satellite's attitude (it is held on the orbit's prograde here;
 // it was tumbling) and the speed the head leaves at. NOT DRAWN: the core stage, which followed the satellite round the Earth.
 import { writeFileSync } from 'node:fs';
@@ -21,7 +21,7 @@ const ASCENT = [[-10, 0, 0], [0.6, 0, 0], [10, 0.3, 0], [30, 3, 0.5], [60, 11, 4
 const track = L.profileTrack({ points: ASCENT, azimuth: 36.0 }, place);
 const s0 = L.profileInertial(epochMs, track, frame, T_SEP);
 const el = (s) => { const r = len(s.r), v = len(s.v), a = 1 / (2 / r - v * v / MU), h = cross(s.r, s.v), e = Math.sqrt(Math.max(0, 1 - len(h) ** 2 / (MU * a))); return { perigeeKm: +((a * (1 - e) - EARTH_R) / 1e3).toFixed(0), apogeeKm: +((a * (1 + e) - EARTH_R) / 1e3).toFixed(0), incl: +(Math.acos(h[2] / len(h)) / DEG).toFixed(2), periodMin: +(2 * Math.PI * Math.sqrt(a ** 3 / MU) / 60).toFixed(1), alt: +((r - EARTH_R) / 1e3).toFixed(1) }; };
-console.log('orbit at the separation (published: 223 by 950 km, 65.10 degrees, 96.20 min)', el(s0));
+console.log('orbit at the separation (published: 215 by 939 km, 65.10 degrees, 96.20 min)', el(s0));
 const orbitAt = (t) => L.kepler(s0.r, s0.v, t - T_SEP);
 L.save(OUT + 'paths/sputnik-1-orbit.json', L.rowsOf([{ from: T_SEP, to: T_END, at: orbitAt, step: (t) => L.arcStep(len(orbitAt(t).r), len(orbitAt(t).v), 6, 80) }]),
   'Sputnik 1 from its separation (T+315.3 s) for one lap of the Earth; a conic from the end of the launch profile. Earth-inertial (TEME) km and km/s.');
@@ -61,7 +61,7 @@ const moment = {
     ascent: { kind: 'profile', truth: 'reconstructed', say: 'pathAscent', pitchStart: 10, turnS: 110, azimuth: 36.0, points: ASCENT,
       source: 'the event times (strap-ons at 116 s, core cut-off at 295.4 s, PS-1 let go 19.9 s later) and the orbit as Wikipedia, "Sputnik 1", gives them, read 3 November 2026; heights and distances between the events, and the launch azimuth for a 65.1 degree orbit, are ours' },
     orbit: { kind: 'vectors', truth: 'reconstructed', say: 'pathOrbit', frame: 'earth-teme', file: 'paths/sputnik-1-orbit.json',
-      source: 'the orbit of 223 by 950 km at 65.10 degrees and 96.20 minutes (Wikipedia, "Sputnik 1"; NSSDCA 1957-001B), a conic from the end of the launch profile, one lap; the satellite\'s attitude is not drawn as flown (it tumbled)' },
+      source: 'the orbit of 215 by 939 km at 65.10 degrees and 96.20 minutes (Wikipedia, "Sputnik 1"; NSSDCA 1957-001B), a conic from the end of the launch profile, one lap; the satellite\'s attitude is not drawn as flown (it tumbled)' },
   },
   vehicles: [
     { id: 'rocket', model: 'r7-8k72k', lengthM: 38.246, path: 'ascent', attitude: 'ascent', window: [-10, T_SEP + 15], parts: [...Object.keys(B), 'core-stage', 'blok-e', 'fairing'],

@@ -9,7 +9,7 @@
 // automatic landing system did not take its orders in revolution 16 (command "6" did not go through); on 19 March the ground radioed the
 // manual descent at 07:16 UT; Belyayev oriented the ship by the Vzor and fired the retro by hand a revolution later, and it was 46 s late
 // because the two men in their suits could not get back to their seats in time; the landing was at 09:02:17 UT near 59.57 N 55.47 E in the
-// taiga north-east of Perm, some 386 km from the intended field. ILLUSTRATIVE or ours: the heights and distances between the ascent's
+// taiga north of Perm, some 386 km from the intended field. ILLUSTRATIVE or ours: the heights and distances between the ascent's
 // events, the time the Volga was inflated, the manual retrofire's clock (45 minutes before the landing, the least extra burn to reach the published landing) and where on the
 // orbit it was, the entry's heights, the drift under the canopy; Leonov's pose (a still of the film), the camera shots.
 // NOT DRAWN: the soft-landing rocket's burn at 1 m, the ejected hatch, Belyayev inside.
@@ -173,7 +173,7 @@ console.log('play time s', play.toFixed(0));
 const moment = {
   format: 1, id: 'voskhod-2', words: 'voskhod-2', wordsFile: 'en.moments.voskhod.js',
   epoch: '1965-03-18T07:00:00Z', span: [-10, Math.round(T_END)], pace, place,
-  places: [{ from: Math.round(T_EI - 60), place: { name: 'The taiga north-east of Perm', lat: LAND.lat, lon: LAND.lon, alt: 150, ground: { kind: 'land' } } }],
+  places: [{ from: Math.round(T_EI - 60), place: { name: 'The taiga north of Perm', lat: LAND.lat, lon: LAND.lon, alt: 150, ground: { kind: 'land' } } }],
   trajectories: {
     ascent: { kind: 'profile', truth: 'reconstructed', say: 'pathAscent', pitchStart: 10, turnS: 110, azimuth: AZ, points: ASCENT,
       source: 'the published event times (strap-ons 119 s, shroud about 150 s, core 301 s, third stage 240 s) as Wikipedia, "Voskhod (rocket)" and "Voskhod 2", give them, read 3 November 2026; heights and distances between the events, and the azimuth for a 64.8 degree orbit, are ours' },
