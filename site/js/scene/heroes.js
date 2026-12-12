@@ -303,9 +303,24 @@ export function altitudeCapApplies(record) {
  * stage's close view, nor a lander framed from 30 km (its budget asks about 4 km). Pure.
  */
 export const GROUND_REACH_KM = 5;
-export function groundCap(scale, reach, unitKm, ground) {
+/**
+ * ONLY FROM FAR AWAY. Zoomed out by hand from a thing on the Moon, the selection keeps its size (internal #340,
+ * tests/test_flight_size.mjs: 150 km from Charlie Duke's photograph): the cap is for a camera out in orbit, framing a
+ * world, not one a few hundred kilometres up. So it fades in by the camera's distance against the world's radius:
+ * nothing nearer than GROUND_NEAR of the radius, the whole cap from GROUND_FAR of it, a smooth blend (in the log of the
+ * distance) between. The Earth: 640 km and 2 100 km; the Moon: 170 km and 580 km.
+ */
+export const GROUND_NEAR = 0.1, GROUND_FAR = 1 / 3;
+export function groundCap(scale, reach, unitKm, ground, d = Infinity, radius = 0) {
   if (!ground || !(unitKm > 0) || !(scale > 0)) return scale;
-  return Math.min(scale, GROUND_REACH_KM / (unitKm * (reach > 0 ? reach : 0.5)));
+  const cap = GROUND_REACH_KM / (unitKm * (reach > 0 ? reach : 0.5));
+  if (scale <= cap) return scale;
+  let k = 1;
+  if (radius > 0 && Number.isFinite(d)) {
+    const lo = Math.log(GROUND_NEAR * radius), hi = Math.log(GROUND_FAR * radius);
+    k = Math.min(1, Math.max(0, (Math.log(Math.max(d, 1e-12)) - lo) / (hi - lo)));
+  }
+  return k <= 0 ? scale : Math.exp(Math.log(scale) * (1 - k) + Math.log(cap) * k);
 }
 
 function heroScale(px, d, h, f, pos, reach, nearAltitude = Infinity) {
@@ -1044,7 +1059,7 @@ export function createHeroes(scene, ctx) {
       // The model may not exist yet on the frame it is first considered; half a unit is the
       // convention every shape is built to, and this only decides which neighbour is hidden.
       const reach = (live.get(c.record.id) || {}).reach || 0.5;
-      c.drawnRadius = groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, reach, nearAlt(c)), reach, stage.unitKm, !altitudeCapApplies(c.record)) * reach; // how far it reaches, in world units
+      c.drawnRadius = groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, reach, nearAlt(c)), reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits()) * reach; // how far it reaches, in world units
       const swallowedBy = c.forced ? null : kept.find((k) => k.pos.distanceTo(c.pos) < k.drawnRadius);
       if (swallowedBy) {
         hidden.push({ record: c.record, insideOf: swallowedBy.record });
@@ -1171,7 +1186,7 @@ export function createHeroes(scene, ctx) {
       // The pixel budget candidates() worked out: the selected size or the plain one, by the flight's share, eased.
       const px = c.px > 0 ? c.px : heroPixels(c.record, c.record.id === selectedId, selectedPx, groundPx);
       entry.pxBudget = px;
-      const size = groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c)), entry.reach, stage.unitKm, !altitudeCapApplies(c.record));
+      const size = groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c)), entry.reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits());
       obj.scale.setScalar(size);
       entry.px = c.d > 0 ? (2 * (entry.reach || 0.5) * size / c.d) * (h / 2) * f : 0;
 

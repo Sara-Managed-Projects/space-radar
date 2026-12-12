@@ -31,7 +31,7 @@ check(H.groundCap(5, reach, 0, true) === 5 && H.groundCap(0, reach, unitKm, true
 // From orbit: the camera 3 000 km from the site, the 260 px budget.
 {
   const d = 3000 / unitKm;
-  const s = H.groundCap(want(260, d), reach, unitKm, true);
+  const s = H.groundCap(want(260, d), reach, unitKm, true, d, 6371 / unitKm);   // the Earth's radius
   const km = s * reach * unitKm;
   const px = pixelsOf(s, reach, d);
   check(km <= H.GROUND_REACH_KM + 1e-9, `from orbit the model reaches ${km.toFixed(1)} km from its foot, not more than ${H.GROUND_REACH_KM}`);
@@ -43,13 +43,31 @@ check(H.groundCap(5, reach, 0, true) === 5 && H.groundCap(0, reach, unitKm, true
 // Close: a lander framed from 30 km keeps its whole budget.
 {
   const d = 30 / unitKm;
-  const s = H.groundCap(want(260, d), reach, unitKm, true);
+  const s = H.groundCap(want(260, d), reach, unitKm, true, d, 1737.4 / unitKm);
   check(Math.abs(s - want(260, d)) < 1e-12, 'framed from 30 km, the full 260 px budget');
+}
+// Zoomed out by hand on the Moon to 150 km (tests/test_flight_size.mjs): nearer than a tenth of its radius, no cap at all.
+{
+  const d = 150 / unitKm;
+  const s = H.groundCap(want(260, d), reach, unitKm, true, d, 1737.4 / unitKm);
+  check(Math.abs(s - want(260, d)) < 1e-12, 'zoomed out by hand to 150 km over the Moon, the selection keeps its size');
+}
+// Between a tenth and a third of the radius the cap fades in, never larger than the budget nor smaller than the cap.
+{
+  const R = 6371 / unitKm; let prev = Infinity, ok = true;
+  for (const km of [700, 1000, 1400, 1800, 2100]) {
+    const d = km / unitKm; const s = H.groundCap(want(260, d), reach, unitKm, true, d, R);
+    const cap = H.GROUND_REACH_KM / (unitKm * reach);
+    if (!(s <= want(260, d) + 1e-12 && s >= cap - 1e-12)) ok = false;
+    const pxNow = pixelsOf(s, reach, d); if (pxNow > prev + 1e-9) ok = false; prev = pxNow;
+  }
+  check(ok, 'between 640 and 2 100 km over the Earth the cap fades in, and the model reads smaller as the camera leaves');
 }
 
 const src = readFileSync(join(ROOT, 'site/js/scene/heroes.js'), 'utf8');
 check((src.match(/groundCap\(heroScale\(/g) || []).length === 2, "both of heroes.js's scale sites go through groundCap");
-check(/!altitudeCapApplies\(c\.record\)\)/.test(src), 'the cap is for what is on the ground: the records the altitude cap leaves alone');
+check((src.match(/c\.d, stageRadiusUnits\(\)\)/g) || []).length === 2, 'both pass the camera distance and the world radius');
+check(/!altitudeCapApplies\(c\.record\), c\.d/.test(src), 'the cap is for what is on the ground: the records the altitude cap leaves alone');
 
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1); }
 console.log(`ground cap ok: a site seen from orbit reaches at most ${H.GROUND_REACH_KM} km from its foot and carried by its dot; up close it keeps its budget`);
