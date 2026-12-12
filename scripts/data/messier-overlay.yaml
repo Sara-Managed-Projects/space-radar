@@ -62,6 +62,14 @@ objects:
 
   m17:
     common: "Omega Nebula"
+    # 1.9 +/- 0.1 kpc, the trigonometric (maser) parallax of M17: Wu et al. 2019 (arXiv:1901.09313, abstract, read 2026-12-12). The
+    # Messier table's 5-6 kly (5 500) is the older Wikipedia figure; 1.8 to 2.0 kpc = 5 871 to 6 523 ly.
+    distance: {method: parallax, value_ly: 6197, low: 5871, high: 6523,
+               source: "Wu et al. 2019 (arXiv:1901.09313), maser trigonometric parallax 1.9 +/- 0.1 kpc", read: 2026-12-12}
+  # M104's V magnitude is 8.0 (NASA Hubble Messier catalogue page, read 2026-12-12: "Apparent Magnitude: 8.0"; the Wikipedia infobox
+  # agrees). OpenNGC's V-Mag column says 8.59 for it (why it differs was not traced).
+  m104:
+    vmag: {value: 8.0, source: "NASA Hubble Messier catalogue, https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-104/", read: 2026-12-12}
   m24:
     common: "Small Sagittarius Star Cloud"
   m76:
