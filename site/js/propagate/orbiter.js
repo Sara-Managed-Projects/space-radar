@@ -24,6 +24,8 @@
 //     with a smoothstep weight, so the path is continuous and passes through every sample;
 //   * outside them: propagated from the nearest one, for up to `record.extrapolateMs` (default
 //     EXTRAPOLATION_LIMIT_MS, the same seven days propagate/sampled.js allows), then null.
+// A record with `holdAfter` (Hera, 2026-12-12) does not repeat an orbit: after its last sample it stays where that state puts it,
+// for `extrapolateMs` (seven days for Hera), and has no laps (lapTimes answers null).
 // Always `inferred`: nobody measured the craft at this instant. How far two-body motion strays in
 // how long is measured per craft and written where the record is built (data/sample.js).
 
@@ -161,8 +163,15 @@ export function orbiterState(record, tMs) {
   const limit = record.extrapolateMs > 0 ? record.extrapolateMs : EXTRAPOLATION_LIMIT_MS;
   const first = list[0];
   const last = list[list.length - 1];
-  if (tMs < first.tMs) return first.tMs - tMs > limit ? null : twoBody(first, (tMs - first.tMs) / 1000, mu);
-  if (tMs >= last.tMs) return tMs - last.tMs > limit ? null : twoBody(last, (tMs - last.tMs) / 1000, mu);
+  // `holdAfter` (Hera, 2026-12-12): a craft that does not repeat an orbit, so two-body motion from its last state would carry it
+  // off at 12 cm/s for ever. After the last sample it STAYS where that state puts it, for `extrapolateMs` (then null), and before
+  // the first it is carried back for the usual seven days only: it was not at this world before it arrived.
+  const hold = record.holdAfter === true;
+  if (tMs < first.tMs) return first.tMs - tMs > (hold ? EXTRAPOLATION_LIMIT_MS : limit) ? null : twoBody(first, (tMs - first.tMs) / 1000, mu);
+  if (tMs >= last.tMs) {
+    if (tMs - last.tMs > limit) return null;
+    return hold ? { x: last.x, y: last.y, z: last.z, vx: 0, vy: 0, vz: 0 } : twoBody(last, (tMs - last.tMs) / 1000, mu);
+  }
   const i = bracket(list, tMs);
   const a = list[i];
   const b = list[i + 1];
@@ -196,6 +205,7 @@ export function orbiterState(record, tMs) {
  */
 export function lapTimes(record, t0Ms, n) {
   const mu = record && record.muKm3S2;
+  if (record && record.holdAfter === true) return null; // a held place is not on an orbit (a speed of 0 reads as a radial one)
   const s = orbiterState(record, t0Ms);
   if (!s || !(mu > 0) || !(n > 1)) return null;
   const r = Math.hypot(s.x, s.y, s.z);
