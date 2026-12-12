@@ -1,4 +1,4 @@
-// The launch archive's words (ui/launcharchive.js, scene/launcharcs.js; forge #551): every orbital launch attempt since
+// The launch archive's words (ui/launcharchive.js, scene/launcharcs.js; forge #551): every launch attempt into orbit or beyond since
 // 1957 from GCAT, its table, its filters and its replay on the globe. ADDED TO THE SAME `COPY` OBJECT, imported by
 // ui/launcharchive.js alone: nothing reads them before the archive is opened (tests/test_boot_diet.mjs).
 import { COPY } from './en.js';
@@ -7,8 +7,8 @@ const KEYS_BEFORE = HOOK.localise ? new Set(Object.keys(COPY)) : null;
 
 Object.assign(COPY, {
   launchArchive: {
-    lead: '{n} orbital launch attempts since Sputnik 1, from the GCAT list. Artemis II (1 April 2026) is not in it. Choose one to fly to its launch site.',
-    tableLabel: 'Orbital launch attempts',
+    lead: '{n} launch attempts since Sputnik 1, into Earth orbit and beyond. Choose one to fly to its launch site.',
+    tableLabel: 'Launch attempts',
     columns: { date: 'Date (UTC)', vehicle: 'Rocket', site: 'Site', payload: 'Payload', outcome: 'Outcome' },
     // GCAT's outcome letters (its LaunchCode's second letter).
     outcome: { S: 'Success', F: 'Failure', P: 'Partial', E: 'Pad explosion', A: 'Pad abort', U: 'Unknown' },

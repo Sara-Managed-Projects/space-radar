@@ -5,13 +5,14 @@
     python3 scripts/build-launches.py --pull [--keep DIR]
     python3 scripts/build-launches.py --check          stdlib only, no network: the files are whole
 
-WHAT. Every orbital launch attempt since Sputnik, as Jonathan McDowell's General Catalog of Artificial Space Objects (GCAT)
-lists it: its launch list (tsv/launch/launch.tsv) cut to the rows whose LaunchCode starts with O, and its site table
+WHAT. Every launch attempt into Earth orbit or beyond since Sputnik (GCAT's O orbital and D deep-space rows), as Jonathan McDowell's General Catalog of Artificial Space Objects (GCAT)
+lists it: its launch list (tsv/launch/launch.tsv) cut to the rows whose LaunchCode starts with O or D (harvest/parsers/gcat_launch.py says why those two and not N, X or the
+suborbital ones), and its site table
 (tsv/tables/sites.tsv) for where each site is. The cut is harvest/parsers/gcat_launch.py pack(), the same function the
 harvester runs on its weekly copy, so the bundled file and /data/v1/gcat-launches.json have one shape.
 
 TWO FILES.
-  harvest/gcat_sites.json   GCAT's sites that orbital launches use, and every other site GCAT types LS (a launch site),
+  harvest/gcat_sites.json   GCAT's sites that these launches use, and every other site GCAT types LS (a launch site),
                             so a new pad at a known site joins without a rebuild: code -> [short name, latitude,
                             longitude, GCAT's state code, the ISO 3166 code the page names the country by]
   site/data/launches.json   the archive itself (harvest/parsers/gcat_launch.py says what each column is)
@@ -52,7 +53,7 @@ UA = "space-radar-build (+https://www.spaceradar.ai)"
 # GCAT state code -> ISO 3166-1 alpha-2 of the same place, where the two differ. A two-letter code not here is already ISO.
 STATE_ISO = {"SU": "SU", "J": "JP", "N": "NO", "UK": "GB", "GUF": "GF", "TTPI": "MH", "ESCN": "ES", "I": "IT", "F": "FR",
              "D": "DE", "E": "ES", "S": "SE", "CDN": "CA", "AUS": "AU", "A": "AT"}
-MAX_BYTES = 650_000   # registry/budgets.yaml launch_archive_bytes
+MAX_BYTES = 680_000   # registry/budgets.yaml launch_archive_bytes
 
 
 def iso_of(state: str) -> str:
@@ -95,7 +96,7 @@ def site_table(sites_text: str, launch_text: str) -> dict:
         if m and m.group(2) in gcat_launch._MONTHS:
             upd = f"{m.group(1)}-{gcat_launch._MONTHS[m.group(2)]:02d}-{int(m.group(3)):02d}"
     return {
-        "about": "GCAT's launch sites (tsv/tables/sites.tsv) that orbital launches use, and every other site typed LS; "
+        "about": "GCAT's launch sites (tsv/tables/sites.tsv) that these launches use, and every other site typed LS; "
                  "written by scripts/build-launches.py",
         "source": SITES_URL,
         "licence": gcat_launch.LICENCE,
@@ -165,7 +166,7 @@ def main(argv: list[str]) -> int:
             print("build-launches:", x, file=sys.stderr)
         if not probs:
             doc = json.loads(OUT.read_text(encoding="utf-8"))
-            print(f"build-launches ok: {doc['count']} orbital launch attempts, GCAT of {doc['updated']}, "
+            print(f"build-launches ok: {doc['count']} orbital and deep-space launch attempts, GCAT of {doc['updated']}, "
                   f"{len(doc['sites'])} sites, {OUT.stat().st_size} B")
         return 1 if probs else 0
     if a.pull:
@@ -185,7 +186,7 @@ def main(argv: list[str]) -> int:
     doc = gcat_launch.pack(launch_text, sites)
     SITES_OUT.write_text(sites_text_of(sites), encoding="utf-8")
     OUT.write_text(dump(doc), encoding="utf-8")
-    print(f"build-launches: {doc['count']} orbital launch attempts (GCAT of {doc['updated']}), {len(doc['sites'])} sites, "
+    print(f"build-launches: {doc['count']} orbital and deep-space launch attempts (GCAT of {doc['updated']}), {len(doc['sites'])} sites, "
           f"{OUT.stat().st_size} B; sites with no place: {sites['missing'] or 'none'}")
     probs = check()
     for x in probs:

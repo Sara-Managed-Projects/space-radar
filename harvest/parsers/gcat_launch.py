@@ -1,15 +1,27 @@
-"""GCAT's launch list (planet4589.org, J. McDowell, CC BY 4.0) cut to the orbital launch attempts: the launch archive.
+"""GCAT's launch list (planet4589.org, J. McDowell, CC BY 4.0) cut to the launches into orbit and beyond: the launch archive.
 
 The upstream is one tab-separated file, launch.tsv, of every launch GCAT records since 1942: 76 041 rows on 2026-11-23
 (13.8 MB), most of them sounding rockets and missile tests. The archive (site/js/ui/launcharchive.js, forge #551) shows
-the ORBITAL attempts only: the rows whose LaunchCode starts with `O` (7 223 that day). GCAT's own column notes
-(https://planet4589.org/space/gcat/web/launch/lcols.html, read 2026-11-24) say what the code means: the first letter is
-the category (O orbital), the second the outcome -- S success, F failure, U unknown, E a pad explosion (no launch, kept
+the rows whose LaunchCode starts with `O` (orbital: 7 223 that day) or `D` (deep space: 229 on 2026-12-11). GCAT's own
+column notes (https://planet4589.org/space/gcat/web/launch/lcols.html, re-read 2026-12-12) say what the code means: the
+first letter is the category -- "O for orbital", "D for deep space mission", and M missile, T test rocket, A atmospheric
+rocket, S other suborbital, H high-altitude sounding rocket, R reentry test, Y suborbital with humans, L lofted missile
+test, N near-orbital (target perigee -1000 to 0 km, added 2026), X launch from a world other than Earth, Z not a launch --
+the second the outcome -- S success, F failure, U unknown, E a pad explosion (no launch, kept
 "for completeness"), A a pad abort -- and two trailing digits, where present, the percent credited to a partial success
 or failure (OS75, OF40).
 
+WHY O AND D, AND NOT THE REST. O is GCAT's orbital flights (target perigee positive), D its deep-space missions: the Moon,
+the planets, the Sun-Earth points, heliocentric orbits and escape (Artemis II, Europa Clipper, Chang'e, Voyager). Both leave
+an Earth site on a rocket and put something into orbit or beyond, so both are in. GCAT's D is wider than its name: it also
+holds a few Earth-orbit payloads (DMSP and Landsat on Atlas V, X-37B); they are launches into orbit all the same and are
+kept as GCAT codes them. N (near-orbital, 16 rows: Starship test flights, FOBS tests, Gemini 2) never reached orbit by
+design, so it stays out with M, T, A, S, H, R, Y and L. X (11 rows) launches from the Moon, not from a site on Earth, and
+the page flies to an Earth site, so it stays out. Z is not a launch. A failed deep-space launch is mostly coded O (the Luna
+and Mars failures of the 1960s are OF), so the 229 D rows are all successes (DS).
+
 THIS PARSER PACKS, as sea_grid does: the 13.8 MB is mostly suborbital rows and citations nobody here reads. `pack(body)`
-keeps, per orbital attempt, the launch tag, the UTC date as GCAT gives it (to the second, the minute or the day), the
+keeps, per attempt, the launch tag, the UTC date as GCAT gives it (to the second, the minute or the day), the
 vehicle and its variant, the site code and pad, the payload (the Mission column, else the Flight column: GCAT says one of
 them is usually the payload's name), the agency, the outcome code without its `O`, and the planned inclination where GCAT
 gives one. The sites are joined from harvest/gcat_sites.json, the small table scripts/build-launches.py writes from GCAT's
@@ -19,7 +31,7 @@ sites.tsv: a site code not in it keeps its code and no place (the page says it c
 The same function writes the bundled copy, site/data/launches.json (scripts/build-launches.py), so our saved copy
 (/data/v1/gcat-launches.json) and the bundled one have one shape and the page one reader.
 
-`count` is the orbital attempts, so an answer that lost half of them is refused by the never-worse guard; `newest` is the
+`count` is the O and D attempts, so an answer that lost half of them is refused by the never-worse guard; `newest` is the
 latest of their dates (a launch a few days old: several fly every week).
 """
 
@@ -72,8 +84,12 @@ def rows(body) -> list[dict]:
     return out
 
 
+ARCHIVE_CODES = ("O", "D")   # LaunchCode's first letter: orbital, deep space (see the module note)
+
+
 def orbital(body) -> list[dict]:
-    return [r for r in rows(body) if r.get("LaunchCode", "")[:1] == "O"]
+    """The launches the archive keeps: GCAT's O (orbital) and D (deep space) rows. The name is the old one."""
+    return [r for r in rows(body) if r.get("LaunchCode", "")[:1] in ARCHIVE_CODES]
 
 
 def validate(body) -> None:
@@ -104,7 +120,7 @@ def utc(date: str) -> str | None:
 
 
 def newest(body) -> str | None:
-    """The latest orbital launch in the list, ISO, for the row's `content_max_age`."""
+    """The latest launch in the list, ISO, for the row's `content_max_age`."""
     ts = [utc(r["Launch_Date"]) for r in orbital(body)]
     ts = [t for t in ts if t and len(t) >= 10]
     if not ts:
@@ -139,7 +155,7 @@ def load_sites(path: Path = SITES_PATH) -> dict:
 
 
 def pack(body, sites: dict | None = None) -> dict:
-    """The archive's own file: string tables for the vehicles and agencies, a site table, one row per orbital attempt."""
+    """The archive's own file: string tables for the vehicles and agencies, a site table, one row per attempt (O and D)."""
     table = (sites or load_sites()).get("sites", {})
     veh, ag = [], []
     vi, ai = {}, {}
@@ -163,7 +179,7 @@ def pack(body, sites: dict | None = None) -> dict:
         ])
     return {
         "v": 1,
-        "about": "Every orbital launch attempt in GCAT's launch list (LaunchCode O*), cut by harvest/parsers/gcat_launch.py. Not every flight is in it: Artemis II (1 April 2026) is not in this list",
+        "about": "Every launch attempt into Earth orbit or beyond in GCAT's launch list (LaunchCode O*, orbital, and D*, deep space), cut by harvest/parsers/gcat_launch.py. Suborbital flights, missile and rocket tests and launches from other worlds are not in it",
         "source": SOURCE_URL,
         "licence": LICENCE,
         "citation": CITATION,

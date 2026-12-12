@@ -7638,7 +7638,7 @@ COPY.yourStar.leftNear = "La lumière que tu vois d’elle ce soir en est partie
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "Catalogues",
-  "launches": "Tous les lancements depuis 1957",
+  "launches": "Tous les lancements orbitaux et d’espace lointain depuis 1957",
   "calendar": "Calendrier du ciel",
   "eclipse": "Éclipse du 2 août 2027 : la verrai-je ?",
   "asteroids": "Astéroïdes géocroiseurs",
@@ -7647,7 +7647,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "Catalogues",
   "titles": {
-    "launches": "Tous les lancements depuis 1957",
+    "launches": "Tous les lancements orbitaux et d’espace lointain depuis 1957",
     "calendar": "Calendrier du ciel",
     "eclipse": "Éclipse du 2 août 2027",
     "asteroids": "Astéroïdes géocroiseurs",
@@ -7675,8 +7675,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} tentatives de lancement orbital depuis Spoutnik 1. Choisis-en une pour voler jusqu’à son site de lancement.",
-  "tableLabel": "Tentatives de lancement orbital",
+  "lead": "{n} tentatives de lancement depuis Spoutnik 1, vers l’orbite terrestre et au-delà. Choisis-en une pour voler jusqu’à son site de lancement.",
+  "tableLabel": "Tentatives de lancement",
   "columns": {
     "date": "Date (UTC)",
     "vehicle": "Fusée",

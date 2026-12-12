@@ -7410,7 +7410,7 @@ COPY.yourStar.leftNear = "La luz que ves de ella esta noche salió en {when}: ni
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "Catálogos",
-  "launches": "Todos los lanzamientos desde 1957",
+  "launches": "Todos los lanzamientos orbitales y de espacio profundo desde 1957",
   "calendar": "Calendario del cielo",
   "eclipse": "Eclipse del 2 de agosto de 2027: ¿lo veré?",
   "asteroids": "Asteroides cercanos a la Tierra",
@@ -7419,7 +7419,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "Catálogos",
   "titles": {
-    "launches": "Todos los lanzamientos desde 1957",
+    "launches": "Todos los lanzamientos orbitales y de espacio profundo desde 1957",
     "calendar": "Calendario del cielo",
     "eclipse": "Eclipse del 2 de agosto de 2027",
     "asteroids": "Asteroides cercanos a la Tierra",
@@ -7447,8 +7447,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} intentos de lanzamiento orbital desde el Sputnik 1. Elige uno para volar a su sitio de lanzamiento.",
-  "tableLabel": "Intentos de lanzamiento orbital",
+  "lead": "{n} intentos de lanzamiento desde el Sputnik 1, a la órbita terrestre y más allá. Elige uno para volar a su sitio de lanzamiento.",
+  "tableLabel": "Intentos de lanzamiento",
   "columns": {
     "date": "Fecha (UTC)",
     "vehicle": "Cohete",

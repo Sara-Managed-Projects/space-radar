@@ -778,15 +778,17 @@ sources:
     publisher: Space-Track.org
 
   # research train (catalogues): launch archive: begin
-  # EVERY ORBITAL LAUNCH SINCE 1957 (forge #551, the launch archive, ui/launcharchive.js). GCAT, the General Catalog of
-  # Artificial Space Objects, keeps one launch list of everything since 1942: 76 041 rows and 13.8 MB on 2026-11-23, of which
-  # 7 223 are orbital attempts (LaunchCode O*). TERMS, read 2026-11-24 on https://planet4589.org/space/gcat/ : "GCAT is
+  # EVERY ORBITAL AND DEEP-SPACE LAUNCH SINCE 1957 (forge #551, the launch archive, ui/launcharchive.js). GCAT, the General Catalog of
+  # Artificial Space Objects, keeps one launch list of everything since 1942: 76 062 rows and 13.8 MB on 2026-12-11, of which
+  # 7 243 are orbital attempts (LaunchCode O*) and 229 deep-space launches (D*: the Moon, the planets, heliocentric orbits and
+  # escape), kept since 2026-12-12 after reading GCAT's LaunchCode notes (lcols.html); N, X and the suborbital codes are left out,
+  # gcat_launch.py says why. TERMS, read 2026-11-24 on https://planet4589.org/space/gcat/ : "GCAT is
   # released under the Creative Commons CC-BY licence. You are free to use the data in GCAT as long as you include a citation
   # to it." The citation is the attribution line, on the archive's source line, /launches/ and CREDITS.md.
   # MEASURED 2026-11-24: no Access-Control-Allow-Origin header, and the server sends an ETag. So `browser: false` (the page
   # reads our copy, and the dated copy bundled in site/data/launches.json when there is none), and a weekly conditional GET:
   # a week of new launches is a dozen rows, and the 13.8 MB is fetched only when the ETag has changed. The parser PACKS
-  # (harvest/parsers/gcat_launch.py): the copy saved is the archive's own 590 kB cut, the same file the bundled copy is.
+  # (harvest/parsers/gcat_launch.py): the copy saved is the archive's own 610 kB cut, the same file the bundled copy is.
   - id: gcat-launches
     url: https://planet4589.org/space/gcat/tsv/launch/launch.tsv
     auth: none
