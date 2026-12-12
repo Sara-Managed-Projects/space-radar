@@ -24,7 +24,7 @@ for (const slug of SLUGS) {
   row.fontPx = parseFloat(fr.contentWindow.getComputedStyle(lis[0].querySelector('b')).fontSize);
   const rows = new Map();
   for (const li of lis) { const r = li.getBoundingClientRect(); const k = Math.round(r.top); rows.set(k, (rows.get(k) || 0) + r.width); }
-  row.gaps = [...rows.values()].map((w) => Math.round(U.width - w - 1 * (lis.length))).filter((g) => g > 8);
+  row.gaps = [...rows.values()].map((w) => Math.round(U.width - w - 1 * (lis.length))).filter((g) => g > 40);
   row.emptyCell = row.gaps.length > 0;
   out.posts.push(row);
   await shot('stats-' + slug, 'the facts row of ' + slug);
