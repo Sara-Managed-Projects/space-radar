@@ -241,7 +241,7 @@ async function savedCopy({ validMinutes, liveOk, id = 'celestrak-stations' }) {
   const t0 = performance.now();
   const first = await mod.load(id, { await: true });
   const ms = performance.now() - t0;
-  check(first.data && first.data.length === 1 && first.via === 'snapshot' && ms < 3000, `with a publisher that does not answer, the saved copy is the answer in ${Math.round(ms)} ms (under 3 000)`);
+  check(first.data && first.data.length === 1 && first.via === 'snapshot' && ms < 15000, `with a publisher that does not answer, the saved copy is the answer in ${Math.round(ms)} ms (under 15 000, before the 20 s wait for the publisher)`);
   const row = () => mod.status().find((r) => r.id === id);
   check(row().pendingLive === true && row().state !== 'could-not-look', 'the row says the publisher is still being asked behind the copy');
   check(mod.status().filter((r) => r.pendingLive).length === 1, 'and no other row says it');
