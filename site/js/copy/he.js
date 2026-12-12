@@ -7532,7 +7532,7 @@ COPY.yourStar.leftNear = "האור שאתה רואה ממנו הלילה יצא 
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "קטלוגים",
-  "launches": "כל שיגור מאז 1957",
+  "launches": "כל שיגור למסלול סביב כדור הארץ מאז 1957",
   "calendar": "לוח השמיים",
   "eclipse": "הליקוי של 2 באוגוסט 2027: האם אראה אותו?",
   "asteroids": "אסטרואידים קרובי ארץ",
@@ -7541,7 +7541,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "קטלוגים",
   "titles": {
-    "launches": "כל שיגור מאז 1957",
+    "launches": "כל שיגור למסלול סביב כדור הארץ מאז 1957",
     "calendar": "לוח השמיים",
     "eclipse": "הליקוי של 2 באוגוסט 2027",
     "asteroids": "אסטרואידים קרובי ארץ",
@@ -7569,7 +7569,7 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} ניסיונות שיגור למסלול מאז ספוטניק 1. בחרו אחד כדי לטוס לאתר השיגור שלו.",
+  "lead": "{n} ניסיונות שיגור למסלול מאז ספוטניק 1, מתוך רשימת GCAT. Artemis II (1 באפריל 2026) אינה ברשימה. בחרו אחד כדי לטוס לאתר השיגור שלו.",
   "tableLabel": "ניסיונות שיגור למסלול",
   "columns": {
     "date": "תאריך (UTC)",

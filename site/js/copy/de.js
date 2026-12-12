@@ -7621,7 +7621,7 @@ COPY.yourStar.leftNear = "Das Licht, das du heute Nacht von ihm siehst, ist im {
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "Kataloge",
-  "launches": "Jeder Start seit 1957",
+  "launches": "Jeder Start in die Erdumlaufbahn seit 1957",
   "calendar": "Himmelskalender",
   "eclipse": "Finsternis am 2. August 2027: Sehe ich sie?",
   "asteroids": "Erdnahe Asteroiden",
@@ -7630,7 +7630,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "Kataloge",
   "titles": {
-    "launches": "Jeder Start seit 1957",
+    "launches": "Jeder Start in die Erdumlaufbahn seit 1957",
     "calendar": "Himmelskalender",
     "eclipse": "Finsternis am 2. August 2027",
     "asteroids": "Erdnahe Asteroiden",
@@ -7658,7 +7658,7 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} Orbitalstartversuche seit Sputnik 1. Wähle einen, um zu seinem Startplatz zu fliegen.",
+  "lead": "{n} Orbitalstartversuche seit Sputnik 1, aus der GCAT-Liste. Artemis II (1. April 2026) steht nicht darin. Wähle einen, um zu seinem Startplatz zu fliegen.",
   "tableLabel": "Orbitale Startversuche",
   "columns": {
     "date": "Datum (UTC)",

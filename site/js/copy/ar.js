@@ -7525,7 +7525,7 @@ COPY.yourStar.leftNear = "الضوء الذي تراه منه الليلة غا�
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "الفهارس",
-  "launches": "كل إطلاق منذ 1957",
+  "launches": "كل إطلاق إلى مدار الأرض منذ 1957",
   "calendar": "تقويم السماء",
   "eclipse": "كسوف 2 أغسطس 2027: هل سأراه؟",
   "asteroids": "الكويكبات القريبة من الأرض",
@@ -7534,7 +7534,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "الفهارس",
   "titles": {
-    "launches": "كل إطلاق منذ 1957",
+    "launches": "كل إطلاق إلى مدار الأرض منذ 1957",
     "calendar": "تقويم السماء",
     "eclipse": "كسوف 2 أغسطس 2027",
     "asteroids": "الكويكبات القريبة من الأرض",
@@ -7562,7 +7562,7 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} محاولة إطلاق مداري منذ سبوتنيك 1. اختر واحدة لتطير إلى موقع إطلاقها.",
+  "lead": "{n} محاولة إطلاق مداري منذ سبوتنيك 1، من قائمة GCAT. Artemis II (1 أبريل 2026) ليست فيها. اختر واحدة لتطير إلى موقع إطلاقها.",
   "tableLabel": "محاولات الإطلاق المداري",
   "columns": {
     "date": "التاريخ (UTC)",

@@ -7610,7 +7610,7 @@ COPY.yourStar.leftNear = "A luz que você vê dela esta noite saiu em {when}: ne
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "Catálogos",
-  "launches": "Todos os lançamentos desde 1957",
+  "launches": "Todos os lançamentos para a órbita da Terra desde 1957",
   "calendar": "Calendário do céu",
   "eclipse": "Eclipse de 2 de agosto de 2027: vou ver?",
   "asteroids": "Asteroides próximos da Terra",
@@ -7619,7 +7619,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "Catálogos",
   "titles": {
-    "launches": "Todos os lançamentos desde 1957",
+    "launches": "Todos os lançamentos para a órbita da Terra desde 1957",
     "calendar": "Calendário do céu",
     "eclipse": "Eclipse de 2 de agosto de 2027",
     "asteroids": "Asteroides próximos da Terra",
@@ -7647,7 +7647,7 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} tentativas de lançamento orbital desde o Sputnik 1. Escolha uma para voar até o local de lançamento.",
+  "lead": "{n} tentativas de lançamento orbital desde o Sputnik 1, da lista do GCAT. Artemis II (1 de abril de 2026) não está nela. Escolha uma para voar até o local de lançamento.",
   "tableLabel": "Tentativas de lançamento orbital",
   "columns": {
     "date": "Data (UTC)",

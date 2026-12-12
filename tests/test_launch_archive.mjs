@@ -106,6 +106,9 @@ for (const lang of ['es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar'])
   const block = text.slice(start, text.indexOf('// research train (catalogues): launch archive: end'));
   check(start > 0 && /COPY\.launchArchive = \{/.test(block), `copy/${lang}.js has the archive's words between its markers`);
   for (const k of keys) check(new RegExp(`"${k.split('.').pop()}": "[^"]+"`).test(block), `copy/${lang}.js has launchArchive.${k}`);
+  // The lead says Artemis II (1 April 2026: flown to the Moon, filed by GCAT as deep space) is not in the list, in every language, with its date.
+  const lead = /"lead": "([^"]+)"/.exec(block)?.[1] || '';
+  check(lead.includes('Artemis II') && lead.includes('2026') && lead.includes('GCAT') && lead.includes('{n}'), `copy/${lang}.js launchArchive.lead names GCAT and says Artemis II (2026) is not in the list`);
   for (const slot of ['{n}', '{pct}', '{site}', '{pad}', '{year}', '{d}']) check(block.includes(slot), `copy/${lang}.js keeps ${slot}`);
 }
 for (const [k, v] of Object.entries(COPY.launchArchive.columns)) check(v.length <= 24, `column ${k} fits a header`);
