@@ -517,13 +517,17 @@ jobs:
           done
       - name: The first visit's ISS pass card and the reminders page it opens, live (waits up to 60 min for the deploy)
         if: matrix.part == 'firstpass-live'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set +e
           export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
           mkdir -p out
-          for n in $(seq 1 120); do
-            [ "$(curl -s -o /dev/null -w '%{http_code}' https://www.spaceradar.ai/js/ui/firstpass.js)" = 200 ] && { echo "firstpass live at try $n"; break; }
-            sleep 30
+          for n in $(seq 1 70); do
+            c=$(curl -s https://www.spaceradar.ai/build.json | python3 -c "import json,sys;print(json.load(sys.stdin)['commit'])" 2>/dev/null)
+            st=$(gh api "repos/${{ github.repository }}/compare/e028c3d...$c" -q .status 2>/dev/null)
+            { [ "$st" = identical ] || [ "$st" = ahead ]; } && { echo "www at $c ($st of e028c3d), try $n"; break; }
+            sleep 60
           done
           P="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
           for i in 1 2 3; do
