@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [nb-hyphen]
+        part: [boot-phone, sprint, tree-live]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -375,6 +375,17 @@ jobs:
             done
           done
           kill $pid
+      - name: The tree's way to the sign-in sheet on the live site, a phone, three runs; nothing is typed or sent
+        if: matrix.part == 'tree-live'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          for i in 1 2 3; do
+            timeout 300 node tools/cdp.mjs "https://tree.spaceradar.ai/?build=1" tests/probes/live-perf/treeflow.js $f --shot-dir=out/flow-$i </dev/null > out/flow-$i.json 2>/dev/null
+            echo "run $i $(python3 -c "import json;d=json.load(open('out/flow-$i.json'));print(d['firstIs'],d['steps'],d.get('cardButtons'),d.get('cardAxe'),d['emailField'],'longest',d['longest'],'kb',d['kb'])" 2>&1 | tail -1)"
+          done
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
