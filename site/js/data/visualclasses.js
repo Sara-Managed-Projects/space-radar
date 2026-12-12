@@ -1910,21 +1910,7 @@ export const VISUAL_CLASSES = [
 "title": "The sky in other light",
 "honesty": "measured",
 "album": [
-{
-"id": "infrared",
-"name": "The sky in infrared (WISE): the Milky Way's dust and star-forming clouds, in colours no eye could see.",
-"view": {
-"stage": "stellar",
-"around": "sun",
-"au": 2000,
-"band": "infrared",
-"offset": [
-0.1,
-0.9,
-0.2
-]
-}
-}
+"infrared"
 ],
 "members": {
 "other_light": [
