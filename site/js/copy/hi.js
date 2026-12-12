@@ -7538,7 +7538,7 @@ COPY.yourStar.leftNear = "आज रात तुम इससे जो रो�
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "कैटलॉग",
-  "launches": "1957 से हर प्रक्षेपण",
+  "launches": "1957 से हर कक्षीय और गहरे अंतरिक्ष प्रक्षेपण",
   "calendar": "आकाश कैलेंडर",
   "eclipse": "2 अगस्त 2027 का ग्रहण: क्या मैं इसे देखूँगा?",
   "asteroids": "पृथ्वी के पास के क्षुद्रग्रह",
@@ -7547,7 +7547,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "कैटलॉग",
   "titles": {
-    "launches": "1957 से हर प्रक्षेपण",
+    "launches": "1957 से हर कक्षीय और गहरे अंतरिक्ष प्रक्षेपण",
     "calendar": "आकाश कैलेंडर",
     "eclipse": "2 अगस्त 2027 का ग्रहण",
     "asteroids": "पृथ्वी के पास के क्षुद्रग्रह",
@@ -7575,8 +7575,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "स्पुतनिक 1 से अब तक {n} कक्षीय प्रक्षेपण प्रयास। किसी एक को चुनें और उसके प्रक्षेपण स्थल तक उड़ें।",
-  "tableLabel": "कक्षीय प्रक्षेपण प्रयास",
+  "lead": "स्पुतनिक 1 से अब तक {n} प्रक्षेपण प्रयास, पृथ्वी की कक्षा में और उससे आगे। किसी एक को चुनें और उसके प्रक्षेपण स्थल तक उड़ें।",
+  "tableLabel": "प्रक्षेपण प्रयास",
   "columns": {
     "date": "तारीख़ (UTC)",
     "vehicle": "रॉकेट",

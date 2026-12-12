@@ -326,7 +326,13 @@
           {
             "id": "-91",
             "name": "Hera",
-            "app_id": "deep-hera"
+            "app_id": "deep-hera",
+            "center": "'500@20065803'",
+            "step": "'6 h'",
+            "window": {
+              "before": "45d",
+              "after": "45d"
+            }
           },
           {
             "id": "-64",

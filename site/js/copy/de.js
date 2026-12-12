@@ -7636,7 +7636,7 @@ COPY.yourStar.leftNear = "Das Licht, das du heute Nacht von ihm siehst, ist im {
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "Kataloge",
-  "launches": "Jeder Start seit 1957",
+  "launches": "Jeder Orbital- und Tiefraumstart seit 1957",
   "calendar": "Himmelskalender",
   "eclipse": "Finsternis am 2. August 2027: Sehe ich sie?",
   "asteroids": "Erdnahe Asteroiden",
@@ -7645,7 +7645,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "Kataloge",
   "titles": {
-    "launches": "Jeder Start seit 1957",
+    "launches": "Jeder Orbital- und Tiefraumstart seit 1957",
     "calendar": "Himmelskalender",
     "eclipse": "Finsternis am 2. August 2027",
     "asteroids": "Erdnahe Asteroiden",
@@ -7673,8 +7673,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} Orbitalstartversuche seit Sputnik 1. Wähle einen, um zu seinem Startplatz zu fliegen.",
-  "tableLabel": "Orbitale Startversuche",
+  "lead": "{n} Startversuche seit Sputnik 1, in die Erdumlaufbahn und darüber hinaus. Wähle einen, um zu seinem Startplatz zu fliegen.",
+  "tableLabel": "Startversuche",
   "columns": {
     "date": "Datum (UTC)",
     "vehicle": "Rakete",

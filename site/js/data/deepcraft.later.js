@@ -7,6 +7,51 @@
 // records, and tests/test_boot_diet.mjs holds it out of the light embed's graph.
 import { addDeepSpaceRows } from './sample.js';
 
+// Hera at the Didymos system (2026-12-12). JPL Horizons -91 relative to the Didymos system barycentre (CENTER='500@20065803',
+// "Didymos (system barycenter) (20065803) {source: Hera_latest}"), ecliptic J2000, km and km/s, read 2026-12-12 through the API
+// (EPHEM_TYPE=VECTORS, VEC_TABLE=2, TIME_TYPE=TDB): seventeen states six-hourly from 2026-12-12 00:00 TDB (2461386.5) to 2026-12-16
+// 00:00 TDB; the first column is hours after the first. Header (read 2026-12-12): revised 2026-11-03, "Post-launch tracking-data
+// based trajectory through 2026-Nov-01. Prediction thereafter", file hera_fsp_000106_241007_270113_v01, to 2027-Jan-13. So every
+// state here is a PREDICTION made before Hera reached the pair on 11 November: JPL has no solution fitted to Hera's tracking at
+// the asteroids. Over these four days the range is 28 to 33 km and the speed 12.5 to 13.8 cm/s.
+// GM of Didymos 3.51278E-08 km^3/s^2: the "GM_Didy" line of Horizons' header for 920065803 (the primary alone, from the DART
+// post-impact reconstruction; Dimorphos adds about one per cent and changes nothing below).
+// ESA (11 November 2026, https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-spacecraft-in-rectangular-orbit-around-target-asteroids,
+// read 2026-12-12): Hera flies "rectangular orbits", nearly straight legs of three and four days 25 to 30 km from the pair, turned
+// through 90 degrees by its thrusters at each corner, at about 12 cm/s round the common centre; it was to move closer in December
+// for the detailed characterisation phase (hyperbolic arcs from about 20 km), later with two CubeSats.
+// MEASURED 2026-12-12 against 33 three-hourly states of -91 over the same four days (propagate/orbiter.js twoBody): carrying the
+// 00:00 state on by Didymos's pull alone is 1.8 km out at +3 h, 4.4 at +6 h, 7.1 at +9 h, 9.8 at +12 h, 21 at +1 day, 42 at +2 days
+// and 84 at +4 days (a manoeuvre falls in the first three hours: the speed hardly changes, the heading turns); carried from the 03:00
+// state, after it, 0.01 km at +3 h, 0.02 at +6 h, 0.03 at +9 h, 0.09 at +12 h, 0.5 at +1 day, 2.6 at +2 days and 12 at +4 days
+// (+93 h). The same from any state: Didymos's pull is a few 1e-11 km/s^2 at 30 km, and what the point mass leaves out (sunlight
+// on the craft is the likely largest: NOT checked) bends the legs by more than that over days.
+// `arc`: from the six-hourly states, the arcs reach the three-hourly ones within 0.9 km at the manoeuvre and 0.02 km elsewhere
+// (12 to 16 December only, 16 midpoints).
+// The map's Didymos is on its own orbit (propagate/frames.js DIDYMOS_ELEMENTS): 7 990 km from Horizons' system barycentre on
+// 12 December 2026 (measured), and Hera is placed relative to it, so they never part on the map. The heliocentric stand-in this
+// replaces (osculating elements of 22 September, JPL's file ended 4 November) was 1.27 million km from JPL's Hera that day (measured).
+const HERA_STATES_H = [
+  [0, -20.378, -17.212, 17.767, 1.9909e-5, -1.3623e-4, 6.0731e-6],
+  [6, -21.363, -16.240, 16.371, -5.8264e-5, 8.1662e-5, -7.9488e-5],
+  [12, -22.608, -14.445, 14.636, -5.5756e-5, 8.4976e-5, -8.1121e-5],
+  [18, -23.762, -12.610, 12.871, -5.2330e-5, 8.5063e-5, -8.2488e-5],
+  [24, -24.863, -10.732, 11.065, -4.8298e-5, 8.8910e-5, -8.4559e-5],
+  [30, -25.850, -8.807, 9.220, -4.4137e-5, 8.9624e-5, -8.6486e-5],
+  [36, -26.747, -6.820, 7.325, -3.7553e-5, 9.3798e-5, -8.8777e-5],
+  [42, -27.484, -4.788, 5.389, -3.1461e-5, 9.4881e-5, -9.0601e-5],
+  [48, -28.071, -2.695, 3.416, -2.1838e-5, 9.7882e-5, -9.1763e-5],
+  [54, -28.457, -0.594, 1.433, -1.4620e-5, 9.7474e-5, -9.1830e-5],
+  [60, -28.671, 1.528, -0.543, -4.9120e-6, 9.7718e-5, -9.0808e-5],
+  [66, -28.717, 3.610, -2.488, 1.9739e-7, 9.6181e-5, -8.9443e-5],
+  [72, -28.631, 5.687, -4.403, 7.6344e-6, 9.4941e-5, -8.7659e-5],
+  [78, -28.435, 7.713, -6.280, 1.0497e-5, 9.3929e-5, -8.6357e-5],
+  [84, -28.142, 9.736, -8.130, 1.6212e-5, 9.2304e-5, -8.4808e-5],
+  [90, -27.776, 11.715, -9.951, 1.8114e-5, 9.2147e-5, -8.3971e-5],
+  [96, -27.326, 13.697, -11.752, 2.2744e-5, 9.0432e-5, -8.2772e-5],
+];
+const HERA_T0 = Date.UTC(2026, 11, 12) - 69184; // 00:00 TDB on the UTC clock, as the BepiColombo rows
+
 export const PLANET_ORBITERS_LATER = [
   // Three added 2026-12-02 (internal #112). Same queries as data/sample.js PLANET_ORBITERS, fetched 2026-12-02; each
   // header was read that day (harvest/lists/horizons-ids.yaml has what each said).
@@ -153,6 +198,53 @@ export const PLANET_ORBITERS_LATER = [
       'Mercury by its pull alone. Mio is only near MPO for a short while after the separation, so its place ' +
       'along the orbit is a stand-in too. MPO is due to leave this orbit by about March 2027, and JAXA has not ' +
       'published Mio’s own.',
+  },
+  // Hera (2026-12-12): see HERA_STATES_H above. A row with `samples` is drawn from them, not from one state, and held for
+  // `extrapolateMs` after the last (data/sample.js sampleDeepSpace): a craft that turns a corner every three or four days has
+  // no orbit for two-body motion to repeat.
+  {
+    id: 'deep-hera',
+    name: 'Hera',
+    launched: '2024-10-07',
+    klass: 'probe',
+    horizonsId: -91,
+    world: 'didymos',
+    note: 'ESA’s follow-up to NASA’s DART impact, it reached the asteroid pair Didymos and ' +
+      'Dimorphos on 11 November 2026 to measure the crater DART left.',
+    samples: HERA_STATES_H.map(([h, x, y, z, vx, vy, vz]) => ({ tMs: HERA_T0 + h * 3600e3, rKm: [x, y, z], vKmS: [vx, vy, vz] })),
+    // Held where the last state puts it for SEVEN days after 16 December 2026 (to 23 December), then not drawn: the harvester
+    // (horizons-deep-space, daily, this row's 500@20065803 window of 45 days either side) replaces these states with JPL's own, so
+    // a stand-in that outlives its data is a harvest that has stalled, and shows nothing rather than a stale dot.
+    holdAfter: true,
+    extrapolateMs: 7 * 24 * 3600 * 1000,
+    epochMs: HERA_T0,
+    epochWords: '12 December 2026',
+    orbit: 'flies straight legs 25 to 30 km from the pair',
+    drift: 'Checked against JPL’s own trajectory, a dot carried on from one of its states is within 1 km of it for a day and 3 km for two when no ' +
+      'turn falls between, but a turn puts it 20 km out within a day.',
+    arc: 'within about 1 km of JPL’s own track (measured over 12 to 16 December 2026 only)',
+    forecast: 'JPL’s positions for it are a prediction made before it arrived, so its real turns and ESA’s closer orbit are not in them.',
+    // The card's honesty line: short, for a phone. The method is in `sourceNote`, under "Sources for this record" (ui/cards.js).
+    why: 'Hera reached the asteroid pair Didymos and Dimorphos on 11 November 2026 and flies straight legs 25 to 30 km from them (ESA). ' +
+      'This dot is JPL’s prediction, not tracking, so it can be off by tens of km once Hera turns or changes orbit. ' +
+      'If our data goes stale, it is hidden after 7 days.',
+    sourceNote: 'Position: JPL Horizons -91 relative to the Didymos system barycentre (centre 500@20065803), six-hourly states for 12 to 16 December ' +
+      '2026, read 12 December 2026. JPL’s file was revised 3 November 2026 and fitted to tracking through 1 November; what comes after is the ' +
+      'project’s prediction, not tracking at the asteroids. Between states the dot is carried by Didymos’s pull alone (GM 3.51278e-8 km³/s², ' +
+      'from the GM_Didy line of Horizons’ header for Didymos, the primary alone), which stays within about 1 km of JPL’s own track (measured ' +
+      'over 12 to 16 December only). Carried on from one state instead, a two-body dot is within 1 km of JPL for a day and 3 km for two when ' +
+      'no turn falls between, 20 km out within a day of a turn and 84 km at four days; so after 16 December the dot is held where the last state ' +
+      'puts it, for seven days, then not drawn, and held it is up to about 65 km from Hera if Hera is still on this orbit (28 to 33 km out, ' +
+      'on either side of the pair). ESA, 11 November 2026: straight legs of three and four days, turned through 90 degrees at each corner, ' +
+      'about 12 cm/s; it planned to move closer in December. The map’s Didymos is on JPL’s orbit 240 elements, about 8 000 km (7 990 measured) ' +
+      'from Horizons’ barycentre on 12 December 2026, and Hera moves with it.',
+    snapshotSourceNote: 'Position: JPL Horizons -91 relative to the Didymos system barycentre (centre 500@20065803), six-hourly, fetched daily by our ' +
+      'scheduled job. JPL’s file was revised 3 November 2026 and fitted to tracking through 1 November; what comes after is the project’s ' +
+      'prediction, not tracking at the asteroids. Between states the dot is carried by Didymos’s pull alone (GM 3.51278e-8 km³/s², from the ' +
+      'GM_Didy line of Horizons’ header for Didymos, the primary alone), which stays within about 1 km of JPL’s own track (measured over ' +
+      '12 to 16 December 2026 only). ESA, 11 November 2026: straight legs of three and four days, turned through 90 degrees at each corner, ' +
+      'about 12 cm/s; it planned to move closer in December. The map’s Didymos is on JPL’s orbit 240 elements, about 8 000 km (7 990 measured) ' +
+      'from Horizons’ barycentre on 12 December 2026, and Hera moves with it.',
   },
 ];
 

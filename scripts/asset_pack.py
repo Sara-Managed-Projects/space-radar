@@ -78,7 +78,7 @@ NAMES = {
     "strix": "StriX", "terrasar-x": "TerraSAR-X", "xmm-newton": "XMM-Newton", "metop": "MetOp", "ers-1": "ERS-1", "cryosat-2": "CryoSat-2",
     "smos": "SMOS", "alos-2": "ALOS-2", "glonass-m": "GLONASS-M", "glonass-k": "GLONASS-K", "gcom-w": "GCOM-W", "gcom-c": "GCOM-C",
     "dampe": "DAMPE", "cses": "CSES", "scisat": "SCISAT-1", "proba-3-csc": "PROBA-3 coronagraph", "proba-3-osc": "PROBA-3 occulter",
-    "proba-v": "PROBA-V", "oao-2": "OAO-2", "oao-3": "OAO-3 (Copernicus)", "juice": "JUICE", "bepicolombo": "BepiColombo",
+    "proba-v": "PROBA-V", "oao-2": "OAO-2", "oao-3": "OAO-3 (Copernicus)", "juice": "JUICE", "bepicolombo-mpo": "BepiColombo MPO", "bepicolombo-mio": "Mio (BepiColombo)",
     "shenzhou-orbital": "Shenzhou orbital module", "hayabusa2": "Hayabusa2", "earthcare": "EarthCARE", "metop-sg-a": "MetOp-SG A",
     "change-3": "Chang'e 3", "change-4": "Chang'e 4", "change-5": "Chang'e 5", "iris": "IRIS", "timed": "TIMED", "sert-2": "SERT 2",
     "isis-1": "ISIS 1", "tracers": "TRACERS", "delta2-stage": "Delta II second stage", "atlas5-centaur": "Atlas V Centaur",
