@@ -623,6 +623,8 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
     // 2026-10-15, batch twelve (public #1080 to #1084): five built here from published dimensions.
     'deep-psyche': 'psyche.glb', 'deep-lucy': 'lucy.glb', 'deep-juice': 'juice.glb',
     'deep-bepicolombo': 'bepicolombo-mpo.glb', 'deep-hera': 'hera.glb',
+    // 2026-12-12 (3D collections): Mio, the second of BepiColombo's orbiters at Mercury, built here from published dimensions, worn by name.
+    'deep-mio': 'bepicolombo-mio.glb',
     // 0077 W1-b: begin
     // 2026-10-20, release 1.3.0 W1-b (public #1085, #1087, #1088): the last three generic probes, built here from published dimensions.
     'deep-mars-express': 'mars-express.glb', 'deep-hayabusa2': 'hayabusa2.glb', 'deep-hope': 'hope.glb',
@@ -631,8 +633,7 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
   // The 2026-09-22 twelve, less those above: generic on purpose, and never another craft's shape.
   // 2026-11-14 (internal #112): Euclid has a record and a path but no model yet (its model is internal #119: an agency model with a clear licence, or a photo-matched build).
   // 2026-12-02 (internal #112): TGO, Chandrayaan-2, Danuri and MMX likewise: no official or photo-matched model ships yet (TGO's is internal #121).
-  // 2026-12-12: Mio (BepiColombo), the second row of the Mercury pair, has no model of its own yet (the 3D collections session's); when it gets one, move it to `want`.
-  const generic = new Set(['deep-euclid', 'deep-tgo', 'deep-chandrayaan-2', 'deep-danuri', 'deep-mmx', 'deep-mio']);
+  const generic = new Set(['deep-euclid', 'deep-tgo', 'deep-chandrayaan-2', 'deep-danuri', 'deep-mmx']);
   for (const r of rows) {
     const e = realModelFor(r);
     const got = e && e.file ? e.file : e && e.build ? `build:${e.build}` : null;

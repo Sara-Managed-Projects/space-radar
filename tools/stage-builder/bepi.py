@@ -3,7 +3,7 @@
 
 The cruise stack (site/models/bepicolombo.glb) came apart at Mercury: the transfer module was dropped before
 orbit insertion on 21 November 2026, and ESA's Mercury Planetary Orbiter (MPO) and JAXA's Mio separated on 9
-and 10 December. This draws each orbiter as it flies on its own, the MPO without its sunshield and Mio with
+December at 23:47 CET (ESA). This draws each orbiter as it flies on its own, the MPO without its sunshield and Mio with
 its booms and wire antennas out.
 
     python3 bepi.py              # out/bepicolombo-mpo/bepicolombo-mpo.json and out/bepicolombo-mio/...
@@ -68,8 +68,8 @@ def build_mpo():
         m.add("mpo-seam", "body", TAPE, seams_on_face(c, n, u, su, sv, 3, 3, lift=0.016))
 
     # THE RADIATOR on the -Y face: 'The MPO carries a 2 x 3.6 m radiator' (ESA). A plate 2.0 m along X and
-    # 3.6 m along Z, standing 1.4 m past the zenith face (-Z), as the stack figures draw it rising beyond the
-    # body (Magnafico et al. 2024, CC BY 4.0). Its face a grid of mirror tiles (OSRs, OURS), and in front of it
+    # 3.6 m along Z, standing 1.4 m past the zenith face (-Z; how far is OURS, from the stack figure that draws it rising beyond
+    # the body, Magnafico et al. 2024, CC BY 4.0). Its face a grid of mirror tiles (OSRs, OURS), and in front of it
     # 'Polished titanium louvres positioned in front of the radiator surface reflect away infrared radiation
     # coming from the surface of Mercury' (ESA): 24 slats across it, tilted 50 degrees (count and tilt OURS).
     RY = -BY / 2 - 0.05
@@ -81,7 +81,7 @@ def build_mpo():
         for j in range(18):
             x = -1.0 + 0.1 + i * 0.2
             z = rz0 - 0.1 - j * 0.2
-            tiles.append(grid(V(x, RY - 0.034, z), (0, 0, 1), (1, 0, 0), 0.185, 0.185))
+            tiles.append(grid(V(x, RY - 0.034, z), (1, 0, 0), (0, 0, 1), 0.185, 0.185))   # facing -Y, outward
     m.add("radiator-osr", "body", OSR, merge(tiles))
     sl = []
     Rt = rot("x", 50)
@@ -130,14 +130,15 @@ def build_mpo():
     m.add("mag-boom", "body", STRUCT, rod(b0, b1, 0.025, seg=8))
     m.add("mag-sensor", "body", DARK, merge([box(b1, (0.12, 0.1, 0.1)), box(b0 + (b1 - b0) * 0.6, (0.09, 0.08, 0.08))]))
 
-    # THE THRUSTERS on the zenith face's corners (chemical propulsion; four 22 N thrusters, their places OURS).
+    # THE THRUSTERS on the zenith face's corners ('two redundant sets of four 22-Newton hydrazine / MON-3' thrusters, ESA's
+    # MPO spacecraft page; one set of four drawn, their places and sizes OURS).
     m.add("thruster", "body", DARK, merge([frustum(V(sx * 1.05, sy * 0.7, zz), V(sx * 1.1, sy * 0.75, zz - 0.14), 0.035, 0.06, seg=10)
                                          for sx in (-1, 1) for sy in (-1, 1)]))
 
     # THE SOLAR WING: 'The solar array is a single 3-panel wing with one side covered with solar cells',
     # 'a 70-30% mixture of cells and Optical Surface Reflectors' (Benkhoff et al. 2021, CC BY 4.0), 'solar wing
-    # (deployed): 7.5 m' (ESA). A 0.9 m arm off the +X face, three panels of 2.15 by 1.3 m (OURS, 7.35 m in
-    # all with the gaps), each cut in strips: cells and mirror strips about 70 : 30 (DERIVED). The cells face
+    # (deployed): 7.5 m' (ESA). Read as the reach from the body's face: a 0.9 m arm and yoke (0.95 m) and three
+    # panels of 2.15 by 1.3 m with 5 cm gaps (6.55 m), 7.5 m in all (the panels' size OURS, the arm DERIVED from the 7.5 m), each cut in strips: cells and mirror strips about 70 : 30 (DERIVED). The cells face
     # +Z here, square to the nadir face, so the app shows their side; the real wing is turned well off the Sun
     # to keep it cool, and its angle is not drawn.
     arm0, arm1 = V(BX / 2, 0, 0), V(BX / 2 + 0.9, 0, 0)
@@ -147,7 +148,7 @@ def build_mpo():
     x = BX / 2 + 0.95
     for p in range(3):
         c = V(x + 1.075, 0, 0)
-        # seven strips across the panel: five of cells, two of mirrors (5 x 0.14 : 2 x 0.13 of the width, ~70 : 30)
+        # seven strips across the panel: five of cells, two of mirrors (5 x 0.155 : 2 x 0.17 m, about 70 : 30)
         m.add("wing-back", "body", OSR, box(c - V(0, 0, 0.02), (2.15, 1.3, 0.03)))
         ys = [-0.55, -0.37, -0.19, 0.0, 0.19, 0.37, 0.55]
         cells = [grid(c + V(0, y, 0.0), (1, 0, 0), (0, 1, 0), 2.07, 0.155, 6, 1) for i, y in enumerate(ys) if i not in (2, 4)]
@@ -168,7 +169,9 @@ def build_mio():
     # circle. The height of the side panel is 1.1 m, whose upper portion is covered to 70% by solar cells'
     # (Benkhoff et al. 2021). The spin axis along Y here ('spin stabilised, with a rotation rate of 15 RPM',
     # ESA). Corners on a 1.8 m circle: 1.663 m flat to flat (DERIVED). The upper 0.62 m of each side panel in
-    # cells with mirror strips between them (DERIVED: 70 % of the upper portion), the lower part in mirrors.
+    # cells with mirror strips between them, the lower part in mirrors: the split is OURS (no source gives the
+    # upper portion's height; ESA's Cosmos page has a 0.9 m side panel with its upper portion '50% solar cells and
+    # 50% optical solar reflectors', and this follows Benkhoff et al.).
     ACROSS = 1.8 * math.cos(math.pi / 8)
     H = 1.1
     y0 = -H / 2
@@ -191,8 +194,9 @@ def build_mio():
                                              R=np.column_stack([u, V(0, 1, 0), n])))
     # THE DECKS: silver blankets top and bottom (ours, off the pictures), a ring at the bottom where Mio sat on
     # the MPO's sunshield interface.
-    m.add("mio-top", "foil", MLI_SILVER, disc(V(0, y0 + H + 0.005, 0), (0, 1, 0), rf / math.cos(math.pi / 8) - 0.01, seg=8))
-    m.add("mio-bottom", "foil", MLI_SILVER_D, disc(V(0, y0 - 0.005, 0), (0, -1, 0), rf / math.cos(math.pi / 8) - 0.01, seg=8))
+    # (thin octagons laid exactly on the body's own, so their corners meet its corners)
+    m.add("mio-top", "foil", MLI_SILVER, prism(V(0, y0 + H, 0), (0, 1, 0), 8, ACROSS - 0.01, 0.01))
+    m.add("mio-bottom", "foil", MLI_SILVER_D, prism(V(0, y0 - 0.01, 0), (0, 1, 0), 8, ACROSS - 0.01, 0.01))
     m.add("mio-interface", "body", STRUCT, frustum(V(0, y0, 0), V(0, y0 - 0.12, 0), 0.5, 0.45, seg=24, caps=True))
 
     # THE HIGH-GAIN ANTENNA: 'a 0.8-metre high-gain antenna' on 'a pylon for the high-gain antenna at the end of
@@ -215,7 +219,9 @@ def build_mio():
     # THE BOOMS in the spin plane: 'two 5-metre-long masts stick out its sides' (ESA), one with the
     # magnetometer at its tip and a second sensor 1.6 m in ('MGF-O at the tip and MGF-I 1.6 m from the tip'),
     # the other with the search coil. The wire antennas of the plasma wave instrument, 'measure 32 m
-    # tip-to-tip, or 15 m each from the s/c': four wires at 45 degrees between the masts, drawn thicker than
+    # tip-to-tip, or 15 m each from the s/c' (ESA's Cosmos page; 'four 15-metre-long wire antennas', ESA's Mio
+    # spacecraft page): four wires at 45 degrees between the masts (that layout, and the masts on opposite
+    # faces, OURS), drawn thicker than
     # they are (a wire a few millimetres across would not show) and with their probes at the tips.
     # THE WIRES ARE DRAWN SHORTER: 6 m from the body, not 15 (the app draws a hero at a fixed size by its
     # extent, and 32 m tip to tip would leave the 1.8 m body a speck, as THEMIS's booms would; registry row
