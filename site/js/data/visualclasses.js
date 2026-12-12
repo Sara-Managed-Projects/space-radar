@@ -824,7 +824,6 @@ export const VISUAL_CLASSES = [
 "deep-lucy",
 "deep-europa-clipper",
 "deep-juice",
-"deep-hera",
 "deep-osiris-apex",
 "deep-hayabusa2",
 "deep-stereo-a",
@@ -836,6 +835,7 @@ export const VISUAL_CLASSES = [
 "deep-danuri",
 "deep-bepicolombo",
 "deep-mio",
+"deep-hera",
 "deep-mmx"
 ],
 "layers": [
