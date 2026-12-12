@@ -1,0 +1,55 @@
+// tests/test_ground_cap.mjs -- a thing on the ground is never drawn wider than GROUND_REACH_KM from its foot (public #1689).
+//
+// The pixel budget holds a selected site at about 260 px whatever the distance. Framed from orbit that drew Goldstone's
+// 70 m dish and SLC-40's pad hundreds of kilometres across over the United States. Held here: groundCap leaves anything
+// not on the ground alone; a ground model seen from orbit is capped to GROUND_REACH_KM and comes out a few pixels, so
+// its dot carries it (modelShareByPixels); a lander framed from a few tens of kilometres keeps its full budget; and
+// both of heroes.js's scale sites (the neighbour test and the drawn scale) go through the cap.
+//
+//   node tests/test_ground_cap.mjs
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { dirname, join } from 'node:path';
+import { readFileSync } from 'node:fs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const H = await import(pathToFileURL(join(ROOT, 'site/js/scene/heroes.js')).href);
+const problems = [];
+const check = (ok, msg) => { if (!ok) problems.push(msg); };
+
+// The same numbers heroes.js uses: a scale is (px * 2 * d) / (h * f) per unit of reach, and the pixels a model of reach r
+// at that scale reads as are 2 * r * scale / d * (h / 2) * f.
+const h = 900, f = 1 / Math.tan((45 / 2) * Math.PI / 180);
+const want = (px, d) => (px * 2 * d) / (h * f);
+const pixelsOf = (scale, reach, d) => (2 * reach * scale / d) * (h / 2) * f;
+const unitKm = 1000;   // a world stage with one scene unit a thousand kilometres (the Earth's is of that order)
+const reach = 0.6;     // a model's reach from its foot, in model units
+
+check(H.GROUND_REACH_KM === 15, `GROUND_REACH_KM is 15 km (it is ${H.GROUND_REACH_KM})`);
+check(H.groundCap(5, reach, unitKm, false) === 5, 'anything not on the ground is left alone');
+check(H.groundCap(5, reach, 0, true) === 5 && H.groundCap(0, reach, unitKm, true) === 0, 'no stage scale, or no scale: left alone, never a crash');
+
+// From orbit: the camera 3 000 km from the site, the 260 px budget.
+{
+  const d = 3000 / unitKm;
+  const s = H.groundCap(want(260, d), reach, unitKm, true);
+  const km = s * reach * unitKm;
+  const px = pixelsOf(s, reach, d);
+  check(km <= H.GROUND_REACH_KM + 1e-9, `from orbit the model reaches ${km.toFixed(1)} km from its foot, not more than ${H.GROUND_REACH_KM}`);
+  check(px < 14, `from orbit it reads as ${px.toFixed(1)} px, so its dot carries it`);
+  check(H.modelShareByPixels(px) < 1, 'and the dot keeps part of the share');
+  const uncapped = want(260, d) * reach * unitKm;
+  check(uncapped > 200, `(without the cap it reached ${uncapped.toFixed(0)} km: the bug)`);
+}
+// Close: a lander framed from 30 km keeps its whole budget.
+{
+  const d = 30 / unitKm;
+  const s = H.groundCap(want(260, d), reach, unitKm, true);
+  check(Math.abs(s - want(260, d)) < 1e-12, 'framed from 30 km, the full 260 px budget');
+}
+
+const src = readFileSync(join(ROOT, 'site/js/scene/heroes.js'), 'utf8');
+check((src.match(/groundCap\(heroScale\(/g) || []).length === 2, "both of heroes.js's scale sites go through groundCap");
+check(/!altitudeCapApplies\(c\.record\)\)/.test(src), 'the cap is for what is on the ground: the records the altitude cap leaves alone');
+
+if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1); }
+console.log(`ground cap ok: a site seen from orbit is at most ${H.GROUND_REACH_KM} km from its foot and carried by its dot; up close it keeps its budget`);

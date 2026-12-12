@@ -293,6 +293,21 @@ export function altitudeCapApplies(record) {
   return !(record && record.propagator === 'fixed');
 }
 
+/**
+ * A THING ON THE GROUND IS NEVER DRAWN WIDER THAN GROUND_REACH_KM FROM ITS FOOT (public #1689). The pixel budget
+ * holds a selected site at about 260 px whatever the distance; up close that is the point, but framed from orbit it
+ * drew Goldstone's 70 m dish and SLC-40's pad hundreds of kilometres across over the United States (the album
+ * probe's pictures of 12 Dec 2026). With this cap a site seen from orbit is a few pixels, and its dot and label
+ * carry it (modelShareByPixels); from a few hundred kilometres in, it grows back to the budget. 15 km of reach is
+ * an exaggeration a reader still takes for "a thing there", and it never touches the ground stage's close view
+ * nor a lander framed from a few tens of kilometres. Pure.
+ */
+export const GROUND_REACH_KM = 15;
+export function groundCap(scale, reach, unitKm, ground) {
+  if (!ground || !(unitKm > 0) || !(scale > 0)) return scale;
+  return Math.min(scale, GROUND_REACH_KM / (unitKm * (reach > 0 ? reach : 0.5)));
+}
+
 function heroScale(px, d, h, f, pos, reach, nearAltitude = Infinity) {
   const want = (px * 2 * d) / (h * f);
   if (!pos) return want;
@@ -1029,7 +1044,7 @@ export function createHeroes(scene, ctx) {
       // The model may not exist yet on the frame it is first considered; half a unit is the
       // convention every shape is built to, and this only decides which neighbour is hidden.
       const reach = (live.get(c.record.id) || {}).reach || 0.5;
-      c.drawnRadius = heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, reach, nearAlt(c)) * reach; // how far it reaches, in world units
+      c.drawnRadius = groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, reach, nearAlt(c)), reach, stage.unitKm, !altitudeCapApplies(c.record)) * reach; // how far it reaches, in world units
       const swallowedBy = c.forced ? null : kept.find((k) => k.pos.distanceTo(c.pos) < k.drawnRadius);
       if (swallowedBy) {
         hidden.push({ record: c.record, insideOf: swallowedBy.record });
@@ -1156,7 +1171,7 @@ export function createHeroes(scene, ctx) {
       // The pixel budget candidates() worked out: the selected size or the plain one, by the flight's share, eased.
       const px = c.px > 0 ? c.px : heroPixels(c.record, c.record.id === selectedId, selectedPx, groundPx);
       entry.pxBudget = px;
-      const size = heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c));
+      const size = groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c)), entry.reach, stage.unitKm, !altitudeCapApplies(c.record));
       obj.scale.setScalar(size);
       entry.px = c.d > 0 ? (2 * (entry.reach || 0.5) * size / c.d) * (h / 2) * f : 0;
 
