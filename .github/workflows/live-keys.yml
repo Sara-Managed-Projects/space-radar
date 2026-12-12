@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [name-field]
+        part: [map-layers]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -398,6 +398,17 @@ jobs:
               timeout 300 node tools/cdp.mjs "https://tree.spaceradar.ai/?build=1#$tag" tests/probes/live-perf/namefield.js $f --shot-dir=out/name-$tag-$dev </dev/null > out/name-$tag-$dev.json 2>/dev/null
               echo "$tag $dev $(cat out/name-$tag-$dev.json | tr -d '\n ')"
             done
+          done
+      - name: The map's first visit, index.json to the first satellites, a phone, five runs
+        if: matrix.part == 'map-layers'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          f="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          for i in 1 2 3 4 5; do
+            timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/layers.js $f --block=celestrak.org,ll.thespacedevs.com </dev/null > out/layers-$i.json 2>/dev/null
+            echo "run $i $(tr -d '\n ' < out/layers-$i.json | cut -c1-1500)"
           done
       - name: Walk
         if: matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
