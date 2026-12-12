@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [savedata-live, licence-live]
+        part: [firstpass-live]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -515,8 +515,36 @@ jobs:
             timeout 300 node tools/cdp.mjs "https://account.spaceradar.ai$pre/plan/" tests/probes/live-perf/planlink.js --mobile --width=390 --height=844 --dpr=3 --shot-dir=out/plan-$l-390-live </dev/null > out/plan-$l-390-live.json 2>/dev/null
             echo "$l 390 live $(tr -d '\n ' < out/plan-$l-390-live.json | cut -c1-500)"
           done
+      - name: The first visit's ISS pass card and the reminders page it opens, live (waits up to 60 min for the deploy)
+        if: matrix.part == 'firstpass-live'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          for n in $(seq 1 120); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' https://www.spaceradar.ai/js/ui/firstpass.js)" = 200 ] && { echo "firstpass live at try $n"; break; }
+            sleep 30
+          done
+          P="--mobile --width=390 --height=844 --dpr=3 --net=slow4g --cpu=4"
+          for i in 1 2 3; do
+            timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/fpcard.js $P --timezone=Europe/London --shot-dir=out/fp-390-$i </dev/null > out/fp-390-$i.json 2>/dev/null
+            echo "fp 390 $i $(tr -d '\n' < out/fp-390-$i.json | cut -c1-1500)"
+          done
+          timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/fpcard.js --width=1440 --height=900 --net=4g --timezone=Europe/London --shot-dir=out/fp-1440 </dev/null > out/fp-1440.json 2>/dev/null
+          echo "fp 1440 $(tr -d '\n' < out/fp-1440.json | cut -c1-1500)"
+          href=$(python3 -c "import json,sys;print(json.load(open('out/fp-390-1.json')).get('remindHref') or '')" 2>/dev/null)
+          [ -z "$href" ] && href=$(python3 -c "import json;print(json.load(open('out/fp-1440.json')).get('remindHref') or '')" 2>/dev/null)
+          echo "remind href: $href"
+          if [ -n "$href" ]; then
+            timeout 300 node tools/cdp.mjs "$href" tests/probes/live-perf/remindpage.js $P --shot-dir=out/rp-390 </dev/null > out/rp-390.json 2>/dev/null
+            echo "rp 390 $(tr -d '\n' < out/rp-390.json | cut -c1-1500)"
+            timeout 300 node tools/cdp.mjs "$href" tests/probes/live-perf/remindpage.js --width=1440 --height=900 --net=4g --shot-dir=out/rp-1440 </dev/null > out/rp-1440.json 2>/dev/null
+            echo "rp 1440 $(tr -d '\n' < out/rp-1440.json | cut -c1-1500)"
+          fi
+          timeout 300 node tools/cdp.mjs "https://account.spaceradar.ai/de/plan/" tests/probes/live-perf/planlink.js --mobile --width=390 --height=844 --dpr=3 --shot-dir=out/plan-de-390-live </dev/null > out/plan-de-390-live.json 2>/dev/null
+          echo "de 390 live $(tr -d '\n ' < out/plan-de-390-live.json | cut -c1-300)"
       - name: Walk
-        if: matrix.part != 'plan-link' && matrix.part != 'savedata-live' && matrix.part != 'licence-live' && matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
+        if: matrix.part != 'firstpass-live' && matrix.part != 'plan-link' && matrix.part != 'savedata-live' && matrix.part != 'licence-live' && matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
           PART: ${{ matrix.part }}
         run: |
