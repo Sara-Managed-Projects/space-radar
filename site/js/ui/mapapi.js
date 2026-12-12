@@ -28,6 +28,7 @@ import { COPY } from '../copy/en.js';
 import '../copy/en.make.js';
 import { icon, iconFrom } from './icons.js';
 import { loadCss } from './latercss.js';
+import { safeOn } from '../data/safe.js';
 import { TOOL_PLACES } from './toolslot.js';
 
 export const VERSION = 1;
@@ -433,6 +434,13 @@ export function createMapApi(ctx, win = typeof window !== 'undefined' ? window :
     }, false),
   };
 
+  // -- the commercial-safe view (data/safe.js): leaves out what is not cleared for commercial use; a render job sets it
+  //    before it records (the wallpaper renderer's `safe` loops), a creator's script before a picture or a clip.
+  const safeView = {
+    get: () => safeOn(),
+    set: (on) => import('./safeview.js').then((m) => m.applySafe(ctx, on === true)),
+  };
+
   // -- the trips: their list, and the gate an early trip's Play asks (ui/trip.js, registry/tours.yaml early_until) --------
   const trips = {
     list: () => safe(() => (typeof ctx.trip.tours === 'function' ? ctx.trip.tours() : []).map((x) => ({ id: x.id, title: x.title, group: x.group || null, earlyUntil: x.early_until || null })), []),
@@ -799,7 +807,7 @@ export function createMapApi(ctx, win = typeof window !== 'undefined' ? window :
     view, on,
     camera: { get: cameraGet, fly: cameraFly, set: (p) => cameraFly(p, { ms: 0 }), orbit: cameraOrbit, stopOrbit: cameraStill, earthPoint, earthView },
     clock: { get: () => safe(() => clockOf(ctx.clock)), set: clockSet, onChange: (fn) => on('clock', fn) },
-    record, picture, terrain, horizon, place, gibs, drift, layers, trips, offline, voice,
+    record, picture, terrain, horizon, place, gibs, drift, layers, trips, offline, voice, safe: safeView,
     ui: { panel, tool, toast },
   };
   return api;

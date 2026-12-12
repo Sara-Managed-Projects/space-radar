@@ -511,6 +511,8 @@ export const COPY = {
     "drawing": "Desenhando o cartão-postal…",
     "noPicture": "Não foi possível desenhar o cartão-postal agora.",
     "withTag": "Etiqueta na seleção",
+    "safe": "Visualização segura para uso comercial",
+    "safeNote": "Omite as camadas não liberadas para uso comercial",
     "linkLabel": "Link",
     "copyLink": "Copiar o link",
     "textLabel": "Texto",

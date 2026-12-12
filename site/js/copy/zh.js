@@ -407,6 +407,8 @@ export const COPY = {
     "drawing": "正在绘制明信片……",
     "noPicture": "暂时无法绘制明信片。",
     "withTag": "在所选天体上加标签",
+    "safe": "商业用途安全视图",
+    "safeNote": "略去未获准用于商业用途的图层",
     "linkLabel": "链接",
     "copyLink": "复制链接",
     "textLabel": "文字",

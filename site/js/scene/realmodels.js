@@ -73,6 +73,7 @@ import { CLASS_COLOURS } from './glyphatlas.js';
 import { isGeostationary } from '../data/parsers.js';
 import { ROCKET_BY_ID } from '../data/rocketmatch.js';
 import { debrisPieceFor } from '../data/debrispieces.js'; // D1 (debris): a fragment drawn as one kind of piece its parent would leave
+import { hides } from '../data/safe.js';
 // b200-m2-buses: begin
 // b200-m2-buses: end
 
@@ -2270,6 +2271,10 @@ export function launchModelFor(record) {
 const launchEntries = Object.create(null);
 
 export function realModelFor(record) {
+  const m = modelOf(record);
+  return m && hides('modelFiles', m.file) ? null : m; // data/safe.js: the Rosetta shapes are not cleared for commercial use
+}
+function modelOf(record) {
   if (!record) return null;
   const meta = record.meta || {};
   const launch = launchModelFor(record);

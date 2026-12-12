@@ -51,6 +51,7 @@ import { createGasMesh, holderSteps, marchSteps, columnJs, peak2d, noiseTexture,
 import * as gas from './gasmat.js';
 import { HEROES as LIST, DEEP_LAYERS } from './heroes.js';
 import { nameRule as rule, parentIdOf, drawnOf as drawnClasses, discFrame, enterShare, parentApexDistance, parentPath, NAME_PARENT_PX } from '../../data/deepsky.js';
+import { hides } from '../../data/safe.js';
 
 const SUN_INERTIAL = 'sun-inertial';
 const HOLD_FROM = 110;          // CSS px of radius: where scene/dsoglow.js's point glow starts to fade (220 px wide)
@@ -322,7 +323,7 @@ export function createDeepSky(THREE, env = {}) {
       const rp = px.get(h.def.record) || 0;
       const rec = env.recordById ? env.recordById(h.def.record) : null;
       const cls = rec ? classOf(rec) : 'other';
-      if (!shipped || !rec) { if (h.hero) dropHero(h); continue; }
+      if (!shipped || !rec || hides('heroes', h.def.id)) { if (h.hero) dropHero(h); continue; } // data/safe.js: the Clouds' light is Gaia counts
       if (h.keepFor) { h.keepUntil = now + h.keepFor; h.keepFor = 0; } // (0076 W4-a) a prefetched hero is kept until its trip arrives
       // 0077 W2-d: begin (the photograph slider: while it is set the hero is fetched and drawn at any size, so that 0 is the reconstruction; `null` is not set)
       const cmpShare = env.compareShare ? env.compareShare(h.def.record) : null;
@@ -400,7 +401,7 @@ export function createDeepSky(THREE, env = {}) {
     }
     lastCalls += drawnHeroes;
     for (const l of layers.values()) {
-      const on = l.def.stages.includes(stage.worldId);
+      const on = l.def.stages.includes(stage.worldId) && !hides('deep', l.def.id); // data/safe.js: the commercial-safe view leaves Gaia and VizieR layers out
       if (on) wantLayer(l);
       if (l.layer) { l.layer.frame({ camera, renderer: info.renderer, stage, gain, visible: on && (!l.layer.hide || group.visible), selectedId, before: debugState.before }); /* forge internal #21: a layer with words on the page is told when the deep sky is off */ /* (0076 W4-a) selectedId: the local volume lights the selected galaxy */ lastCalls += l.layer.stats().calls; }
     }
