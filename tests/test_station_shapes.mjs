@@ -622,7 +622,7 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
     'deep-europa-clipper': 'europa-clipper.glb',
     // 2026-10-15, batch twelve (public #1080 to #1084): five built here from published dimensions.
     'deep-psyche': 'psyche.glb', 'deep-lucy': 'lucy.glb', 'deep-juice': 'juice.glb',
-    'deep-bepicolombo': 'bepicolombo.glb', 'deep-hera': 'hera.glb',
+    'deep-bepicolombo': 'bepicolombo-mpo.glb', 'deep-hera': 'hera.glb',
     // 0077 W1-b: begin
     // 2026-10-20, release 1.3.0 W1-b (public #1085, #1087, #1088): the last three generic probes, built here from published dimensions.
     'deep-mars-express': 'mars-express.glb', 'deep-hayabusa2': 'hayabusa2.glb', 'deep-hope': 'hope.glb',

@@ -606,7 +606,7 @@ for (const [id, file] of Object.entries(OWN_MODEL)) {
 // Not "a published model", which nobody published: the card says it is drawn as the craft, and how
 // the shape was made (COPY.drawing.objectOwn and objectMade.dimensions).
 const MADE_HERE = { 'deep-psyche': ['psyche.glb', 'Psyche'], 'deep-lucy': ['lucy.glb', 'Lucy'], 'deep-juice': ['juice.glb', 'JUICE'],
-  'deep-bepicolombo': ['bepicolombo.glb', 'BepiColombo in its cruise stack'], 'deep-hera': ['hera.glb', 'Hera'],
+  'deep-bepicolombo': ['bepicolombo-mpo.glb', 'BepiColombo’s Mercury Planetary Orbiter'], 'deep-hera': ['hera.glb', 'Hera'],
   // 0077 W1-b: begin
   // 2026-10-20, release 1.3.0 W1-b (public #1085, #1087, #1088): three more built here, until then the generic probe.
   'deep-mars-express': ['mars-express.glb', 'Mars Express'], 'deep-hayabusa2': ['hayabusa2.glb', 'Hayabusa2'], 'deep-hope': ['hope.glb', 'Hope (Emirates Mars Mission)'],
