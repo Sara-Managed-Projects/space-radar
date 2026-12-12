@@ -289,6 +289,8 @@ jobs:
           axe=""; [ -f "tests/probes/look/$PROBE.axe" ] && axe=tests/vendor/axe.min.js
           cat tests/probes/look/_prelude.js $axe "tests/probes/look/$PROBE.js" > look-out/probe.js
           url="http://127.0.0.1:8177/?sw=0"
+          # look/mtnote only: the funnel probe looks at the LIVE site, where the platform (sign-in, plans) loads; it never runs on localhost.
+          [ "$PROBE" = "funnel" ] && url="https://www.spaceradar.ai/?sw=0"
           [ "$HOLD" = "true" ] && url="$url&look=1"
           # A probe's subject rides in the query under a name the app does not read (ui/urlstate.js KEYS).
           [ -n "$SUBJECT" ] && url="$url&lookSubject=$SUBJECT"
