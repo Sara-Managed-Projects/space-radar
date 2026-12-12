@@ -38,6 +38,8 @@ const msrc = readFileSync(join(ROOT, 'site/js/scene/models.js'), 'utf8');
 check(/'  if \( uLift > 0\.0 \) outgoingLight \+= vec3\( uLift \) \* f;',/.test(msrc), 'the shader adds the lift as a neutral Fresnel edge, only where it is above 0');
 const hsrc = readFileSync(join(ROOT, 'site/js/scene/heroes.js'), 'utf8');
 check(/setLift\(entry, c\.record\.id === selectedId\);/.test(hsrc), 'heroes.js lifts the selected record and only it, every frame');
+check(/back\.opacity = n\.material\.opacity; back\.transparent = n\.material\.transparent;/.test(hsrc), 'the shared material takes the fade state back from the copy (a body selected mid-fade is not left translucent)');
+check((hsrc.match(/setLift\(entry, false\);/g) || []).length >= 2, 'release and the real-model swap put the shared materials back before disposing');
 check(/m\.userData\.kind === 'world'/.test(hsrc) && /n\.material = back;/.test(hsrc), "heroes.js lifts 'world' materials only and puts the shared ones back");
 
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1); }

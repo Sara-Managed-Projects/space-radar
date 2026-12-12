@@ -874,6 +874,7 @@ export function createHeroes(scene, ctx) {
           clone.userData.klass = entry.obj.userData.klass; // the anti-sunward attitude (models.js DEFAULT_ATTITUDE) that points the tails
         }
         // 0079 B1: end
+        setLift(entry, false);   // as release() does; the next frame lifts the new object if it is still selected
         root.remove(entry.obj);
         M.disposeModels(entry.obj);
         root.add(clone);
@@ -905,7 +906,9 @@ export function createHeroes(scene, ctx) {
     if (entry.liftedObj && entry.liftedObj === obj) {
       obj.traverse((n) => {
         const back = n.material && liftBack.get(n.material);
-        if (back) { n.material.dispose(); n.material = back; }
+        // The fade (update below) wrote only to the copy while it was worn: the shared one takes its state back, or a body selected
+        // mid-fade (and every hero sharing its file) would stay translucent after it is let go.
+        if (back) { back.opacity = n.material.opacity; back.transparent = n.material.transparent; n.material.dispose(); n.material = back; }
       });
     }
     entry.liftedObj = null;
@@ -924,6 +927,7 @@ export function createHeroes(scene, ctx) {
   function release(id) {
     const entry = live.get(id);
     if (!entry) return;
+    setLift(entry, false);   // the shared materials back first, so disposeModels frees a procedural body's own and never a copy's orphan
     root.remove(entry.obj);
     M.disposeModels(entry.obj);
     live.delete(id);
