@@ -79,7 +79,7 @@ const fa=v=>v<.1?v.toFixed(3):v<10?v.toFixed(2):v.toFixed(1);
 const SC=[[255,100,60],[255,236,196],[160,196,255]],tint=k=>{const i=k<.667?0:1,f=i?(k-.667)/.333:k/.667;return'rgb('+SC[i].map((v,j)=>Math.round(lerp(v,SC[i+1][j],f)))+')'};   // star colour: red dwarf, Sun-like, blue-white (drawn, not computed)
 const verdict=(a,i,o)=>a<i?'TOO HOT':a>o?'TOO COLD':'IN THE ZONE';
 const SIM={dur:8,reveal:4,hook:'THE GREEN BAND MOVES|WITH THE STAR\'S POWER',
- honest:'A simple rule: the zone scales with the square root of the star\'s power. Colour is left out, and TRAPPIST-1 is cooler than the 2 600 K the published fit covers.',
+ honest:'A simple rule: the zone scales with the square root of the star\'s power. Colour is left out, and TRAPPIST-1 sits at the 2 600 K floor of the published fit.',
  param:{label:'star power (power of ten of the Sun\'s; 0 = Sun)',min:-4,max:2,step:.01,value:0},
  line(q){const L=pw(q),i=IN*Math.sqrt(L),o=OUT*Math.sqrt(L),w=PL.map(p=>p[0][0]+p[0].slice(1).toLowerCase()+' is '+verdict(p[1],i,o).toLowerCase()).join(', '),
    tp=L<.01?' Of the TRAPPIST-1 planets, '+(TP.filter(p=>p[1]>=i&&p[1]<=o).map(p=>p[0]).join(' and ')||'none')+' sit inside it by this rule.':'';
