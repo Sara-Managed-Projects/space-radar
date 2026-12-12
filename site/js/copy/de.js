@@ -2026,11 +2026,11 @@ export const COPY = {
     "note": "Unsere Lampe, nicht das echte Licht."
   },
   "night": {
-    "line": "Hier ist Nacht: Die Sonne steht {deg}° unter dem Horizont und geht {when} auf.",
+    "line": "Hier ist es Nacht: Die Sonne steht {deg}° unter dem Horizont und geht {when} auf.",
     "unknown": "später",
-    "earthshine": "Bis dahin beleuchtet Erdschein den Boden, das Licht der Erde selbst, {n}-mal heller gezeichnet, als eine Kamera es einfangen würde, etwa so, wie ein an die Dunkelheit gewöhntes Auge es sieht.",
-    "earthshinePlain": "Bis dahin beleuchtet Erdschein den Boden, das Licht der Erde selbst.",
-    "farSide": "Die Erde steht hier unter dem Horizont, kein Erdschein erreicht diesen Ort: Die Nacht ist dunkel.",
+    "earthshine": "Bis dahin beleuchtet der Erdschein den Boden, das Licht der Erde selbst, {n}-mal heller gezeichnet, als eine Kamera es einfangen würde, etwa so, wie ein an die Dunkelheit gewöhntes Auge es sieht.",
+    "earthshinePlain": "Bis dahin beleuchtet der Erdschein den Boden, das Licht der Erde selbst.",
+    "farSide": "Die Erde steht hier unter dem Horizont, daher erreicht kein Erdschein diesen Ort: Die Nacht ist dunkel.",
     "go": "Zum Sonnenaufgang",
     "goTitle": "Die Uhr auf den nächsten Sonnenaufgang an diesem Ort stellen"
   },

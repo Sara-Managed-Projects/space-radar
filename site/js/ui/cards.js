@@ -1943,7 +1943,8 @@ export function nightBlock(record, ctx) {
     const lines = [t(N.line, { deg: fmt.int(Math.round(-s.sunDeg)), when: s.riseMs ? inWords(s.riseMs - tNow) : N.unknown })];
     let gain = 0;
     try { const e = ctx && ctx.worlds && ctx.worlds.earthshine ? ctx.worlds.earthshine() : null; gain = e && e.gain > 0 ? e.gain : 0; } catch { gain = 0; }
-    lines.push(s.earthUp ? (gain > 0 ? t(N.earthshine, { n: fmt.int(Math.round(gain / 10) * 10) }) : N.earthshinePlain) : N.farSide);
+    const n = Math.round(gain / 10) * 10;   // never "0 times": no gain known, the plain line
+    lines.push(s.earthUp ? (n > 0 ? t(N.earthshine, { n: fmt.int(n) }) : N.earthshinePlain) : N.farSide);
     box.appendChild(el('p', 'sr-card__note', lines.join(' ')));
     if (s.riseMs) {
       const go = el('button', 'ui-btn ui-btn--sm', N.go);
