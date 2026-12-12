@@ -107,13 +107,18 @@ export function passNumbers(pass) {
   if (!pass || !Number.isFinite(pass.startMs) || !Number.isFinite(pass.endMs)) return null;
   const startMs = pass.startMs;
   const endMs = pass.endMs;
-  const peakMs = Math.min(Math.max(Number.isFinite(pass.peakMs) ? pass.peakMs : (startMs + endMs) / 2, startMs), endMs);
+  // The top of the arc to say: the highest VISIBLE point when the real top is in Earth's shadow (sky/passes.js shownPeak).
+  const seen = pass.visible === true && (pass.sunlitAtPeak === false || pass.observerDarkAtPeak === false) && Number.isFinite(pass.visiblePeakEl) && Number.isFinite(pass.visiblePeakMs);
+  const peakAt = seen ? pass.visiblePeakMs : pass.peakMs;
+  const peakEl = seen ? pass.visiblePeakEl : pass.peakEl;
+  const peakAz = seen && Number.isFinite(pass.visiblePeakAz) ? pass.visiblePeakAz : pass.peakAz;
+  const peakMs = Math.min(Math.max(Number.isFinite(peakAt) ? peakAt : (startMs + endMs) / 2, startMs), endMs);
   return {
     startMs, peakMs, endMs,
     startAzDeg: pass.startAz * DEG,
-    peakAzDeg: Number.isFinite(pass.peakAz) ? pass.peakAz * DEG : null,
+    peakAzDeg: Number.isFinite(peakAz) ? peakAz * DEG : null,
     endAzDeg: pass.endAz * DEG,
-    peakDeg: Math.round(pass.peakEl * DEG),
+    peakDeg: Math.round(peakEl * DEG),
     mag: Number.isFinite(pass.magnitude) ? pass.magnitude : null,
     visible: pass.visible === true,
     // Lit when it rises and gone before it sets: the pass ends in mid-sky, which surprises people.

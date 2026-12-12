@@ -27,7 +27,9 @@ export function offerable(passes, observer) {
   const min = minPeakDeg(observer);
   return (Array.isArray(passes) ? passes : []).filter((p) => {
     if (!p || p.visible === false) return false;
-    const deg = Number.isFinite(p.peakElDeg) ? p.peakElDeg : Number(p.peakEl) * DEG;
+    // The height you can see: the visible peak when the top of the arc is in Earth's shadow or a sky not yet dark (sky/passes.js shownPeak).
+    const seen = p.visible === true && (p.sunlitAtPeak === false || p.observerDarkAtPeak === false) && Number.isFinite(p.visiblePeakElDeg);
+    const deg = seen ? p.visiblePeakElDeg : Number.isFinite(p.peakElDeg) ? p.peakElDeg : Number(p.peakEl) * DEG;
     return Number.isFinite(deg) && deg >= min;
   });
 }
