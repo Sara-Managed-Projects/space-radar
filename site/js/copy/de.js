@@ -1,10 +1,10 @@
 // de: German, the words of site/js/copy/en.js, en.later.js and en.facts.js (public #525, spec 0077 W2-f).
 // Fetched by copy/index.js only when the page speaks German (?lang=de). docs/TRANSLATING.md says how it was made.
 //
-// STATUS: MACHINE-TRANSLATED, AGENT-REVIEWED (2026-11-14). Every string was drafted by a program from the English,
-// aiming at natural German and not a word-for-word copy, then read against the English by an agent (terms, numbers,
-// units, names, slots, the "du" register). It has NOT been read by a native speaker yet. Whether copy/lang.js offers it
-// from the browser's language (`reviewed: true`) is the integrator's change, as for Spanish.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 // The checker prints this status in its table: node scripts/check-translation.mjs --table
 //
 // CHOICES, so a reviewer can disagree with them:
@@ -3696,7 +3696,10 @@ export const COPY = {
     "title": "Sprache",
     "close": "Schließen",
     "listLabel": "Sprachen",
-    "note": "Die Seite lädt in dieser Sprache neu, mit derselben Ansicht. Alle Sprachen außer Englisch sind maschinelle Übersetzungen, die gegen das Englische geprüft wurden."
+    "note": "Die Seite lädt in dieser Sprache neu, mit derselben Ansicht. Alle Sprachen außer Englisch sind maschinelle Übersetzungen, die gegen das Englische geprüft wurden.",
+    "machineNote": "Maschinell aus dem englischen Original übersetzt.",
+    "machineEnglish": "Englisches Original",
+    "machineEnglishTitle": "Diese Ansicht auf Englisch öffnen"
   },
   "showMemory": {
     "note": "Was du hier wählst, bleibt in diesem Browser gespeichert.",
@@ -3728,6 +3731,15 @@ export const COPY = {
     "rocket": "Raketenstart: {name}",
     "opens": "drücken für den Steckbrief",
     "train": "Neuer Starlink-Zug aus {n}: über dir {when}"
+  },
+  "firstPass": {
+    "title": "Next pass you can see",
+    "remind": "Remind me",
+    "remindTitle": "A reminder by email or notification, 15 minutes before",
+    "show": "Show me",
+    "showTitle": "Opens Tonight, with the pass on the sky",
+    "notMine": "Not my city",
+    "notMineTitle": "Choose your town for its own times"
   },
   "welcome": {
     "label": "Erster Besuch",
