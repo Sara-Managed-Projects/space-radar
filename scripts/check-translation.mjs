@@ -177,12 +177,15 @@ export async function status() {
       present: a.present + b.present, changed: a.changed + b.changed,
       slotProblems: out.placeholder.length, extra: out.extra.length + out.kind.length,
       review: REVIEW_STATUSES.includes(review.status) ? review.status : 'unknown',
-      by: Array.isArray(review.by) ? review.by : [], registered: !!reg, offered: !!(reg && reg.reviewed),
+      by: Array.isArray(review.by) ? review.by : [], registered: !!reg, offered: !!(reg && reg.offered), says: reg ? reg.review : '',
     };
     rows.push(row);
     if (!reg) problems.push(`${file} is not registered in LANGUAGES in site/js/copy/lang.js, so the page cannot show it`);
     if (row.review === 'unknown') problems.push(`${file} must export META.review.status: one of ${REVIEW_STATUSES.join(', ')}`);
-    if (row.offered && !((row.review === 'reviewed' && row.by.length >= 2) || row.review === 'agent-reviewed')) problems.push(`${code} is offered from the browser's language (reviewed: true in lang.js) but META.review is neither 'reviewed' with two names in \`by\` nor 'agent-reviewed': the review rule (docs/TRANSLATING.md) is not met`);
+    if (row.offered && !((row.review === 'reviewed' && row.by.length >= 2) || row.review === 'agent-reviewed')) problems.push(`${code} is offered from the browser's language (offered: true in lang.js) but META.review is neither 'reviewed' with two names in \`by\` nor 'agent-reviewed': the review rule (docs/TRANSLATING.md) is not met`);
+    // lang.js `review` is what the page tells the visitor (ui/mtnote.js, the static footers): it must match the file's own META.
+    if (reg && (reg.review === 'native') !== (row.review === 'reviewed' && row.by.length >= 2)) problems.push(`${code}: lang.js says review: '${reg.review}' but META.review is '${row.review}' with ${row.by.length} name(s): 'native' only for a file 'reviewed' by two named people, else 'machine'`);
+    if (reg && !['machine', 'native'].includes(reg.review)) problems.push(`${code}: lang.js review must be 'machine' or 'native' (it is ${JSON.stringify(reg.review)})`);
     if (row.review === 'reviewed' && row.by.length < 2) problems.push(`${file} says reviewed with fewer than two names in META.review.by: the author and a second native speaker`);
     if (row.slotProblems) problems.push(`${file} has ${row.slotProblems} lost or invented {slot}s: node scripts/check-translation.mjs site/js/copy/${file}`);
   }

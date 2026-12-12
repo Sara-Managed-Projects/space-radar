@@ -1,12 +1,15 @@
 // ui/scenenote.js -- one note on the scene when no satellite could be read at all.
 //
-// Contract: createSceneNote(ctx) -> { check(), say(text, opts?), clearLink(), destroy() }
+// Contract: createSceneNote(ctx) -> { check(), say(text, opts?), clearLink(), busy(), destroy() }
 // Also exported, pure, for the test: refusedEverywhere(statuses, counts) -> boolean
 //
 // `say(text)` (spec 0032, 2026-09-23) is the second thing the note can carry: one line about a
 // deep link that named a trip, an object or a place this map does not have. Same place on the
 // screen, same close button, no "why" button (there is no drawer to open for it). It takes the
 // note over until it is closed; the satellite line, if it is due, comes back after.
+// A line may carry ONE action of its own (`say(text, { action: { text, title, href, onClick } })`): a small secondary link in
+// the place of the "why" button. The first-visit line of a machine-translated language (ui/mtnote.js) links the English
+// original that way. `ms` takes such a line down by itself, as a link's line goes.
 // A LINK'S line (`say(text, { link: true })`, main.js linkNote) does not wait to be closed: it goes after
 // LINK_NOTE_MS, and at once when the next link is applied (`clearLink()`), so "That object is not on this
 // map" is never left standing over the next, valid view (review of 16 Nov 2026).
@@ -37,7 +40,7 @@ export function refusedEverywhere(statuses, counts) {
 }
 
 export function createSceneNote(ctx) {
-  if (typeof document === 'undefined') return { check() {}, say() {}, clearLink() {}, destroy() {} };
+  if (typeof document === 'undefined') return { check() {}, say() {}, clearLink() {}, busy: () => false, destroy() {} };
   const T = COPY.sceneNote;
   const root = document.createElement('aside');
   root.className = 'sr-scenenote sr-float';
@@ -61,7 +64,12 @@ export function createSceneNote(ctx) {
   close.appendChild(svg);
   close.title = T.closeTitle;
   close.setAttribute('aria-label', T.closeTitle);
-  root.append(text, why, close);
+  const act = document.createElement('a');
+  act.className = 'ui-btn ui-btn--sm ui-btn--secondary';
+  act.hidden = true;
+  let actClick = null;
+  act.addEventListener('click', () => { if (actClick) actClick(); });
+  root.append(text, why, act, close);
   document.body.appendChild(root);
 
   let settled = false;
@@ -73,9 +81,11 @@ export function createSceneNote(ctx) {
       text.textContent = said;
       text.title = '';
       why.hidden = true;
+      act.hidden = !saidAction;
       root.hidden = false;
       return;
     }
+    act.hidden = true;
     text.textContent = T.refused;
     text.title = T.refusedTitle;
     why.hidden = false;
@@ -88,11 +98,22 @@ export function createSceneNote(ctx) {
 
   /** One line of the caller's own, until it is closed; a link's line (`opts.link`) also goes by itself. */
   let saidByLink = false;
+  let saidAction = null;
   let linkTimer = 0;
   function say(line, opts = null) {
     clearTimeout(linkTimer);
     said = line ? String(line) : null;
     saidByLink = !!(said && opts && opts.link);
+    saidAction = said && opts && opts.action && opts.action.href ? opts.action : null;
+    if (saidAction) {
+      act.textContent = saidAction.text || '';
+      act.href = saidAction.href;
+      act.title = saidAction.title || '';
+      if (saidAction.hreflang) act.hreflang = saidAction.hreflang;
+      actClick = typeof saidAction.onClick === 'function' ? saidAction.onClick : null;
+    }
+    // `ms`: a line of its own that goes by itself (not a link's line, which clearLink also takes down).
+    if (said && !saidByLink && opts && opts.ms > 0) linkTimer = setTimeout(() => { if (said === line) { said = null; saidAction = null; check(); } }, opts.ms);
     // `hold`: a line that stands while something is waited for (a link's record still loading, main.js openAt); whoever
     // said it takes it down (clearLink) or replaces it.
     if (saidByLink && !(opts && opts.hold)) linkTimer = setTimeout(clearLink, LINK_NOTE_MS);
@@ -113,7 +134,7 @@ export function createSceneNote(ctx) {
     if (ctx.shell) ctx.shell.openSources();
   });
   // Closing the link's line closes only that line; the satellite line is its own dismissal.
-  close.addEventListener('click', () => { clearTimeout(linkTimer); saidByLink = false; if (said) said = null; else dismissed = true; check(); });
+  close.addEventListener('click', () => { clearTimeout(linkTimer); saidByLink = false; saidAction = null; if (said) said = null; else dismissed = true; check(); });
   const onReady = () => { settled = true; check(); };
   const onLayer = () => check();
   window.addEventListener('sr:layers-ready', onReady);
@@ -123,6 +144,8 @@ export function createSceneNote(ctx) {
     check,
     say,
     clearLink,
+    /** Whether a line is up now (a link's, a caller's or the satellite line): a line that can wait asks first. */
+    busy: () => !root.hidden,
     destroy() {
       clearTimeout(linkTimer);
       window.removeEventListener('sr:layers-ready', onReady);
