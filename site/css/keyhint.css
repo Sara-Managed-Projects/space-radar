@@ -298,10 +298,8 @@
 
 /* --- a phone ------------------------------------------------------------------------------- */
 
-/* A toast stands where the card stands (the same sum, ui.css): while one is up the card steps aside, as it does for a card or
-   a full sheet, and comes back when the toast goes. */
-/* Above the time pill wherever the sheet is (`--sr-sheet-h`, ui/sheet.js), as the toast stands (ui.css): the pill's own
-   place plus its height (`--sr-time-h`). Until 12 Dec 2026 it stood on the sheet's top edge, where the pill is, and
+/* On the sheet wherever the sheet is (`--sr-sheet-h`, ui/sheet.js), lifted above the time pill that stands there by its
+   height (`--sr-time-h`) and 12 px: the toast's own sum (ui.css). Until 12 Dec 2026 it stood on the sheet's top edge, where the pill is, and
    ui/keyhint.js place() lifted it by a measured number of pixels; a sheet that changed height afterwards, or a pill measured
    mid-slide, left that number stale and the card lay over the pill's step buttons (the UI gate's "Back in time 44 x 26 ...
    section.sr-keyhint" on #1641, #1654, #1664). Both now move with the sheet, in the same time. It was a fixed 128 px
@@ -311,18 +309,27 @@
    (ui.css, the same two states): what is on screen then is to be read, not turned. */
 html.sr-phone .sr-keyhint {
   right: var(--sp-4);
-  bottom: calc(var(--sr-sheet-h, 96px) + var(--sp-3) + var(--sr-time-h, 102px) + var(--sp-3));
+  bottom: calc(var(--sr-sheet-h, 96px) + var(--sp-3));
+  /* On the sheet, and lifted by the pill that stands there: its height and 12 px of air (12 Dec 2026, see above). */
+  margin-bottom: calc(var(--sr-time-h) + var(--sp-3));
   left: var(--sp-4);
   width: auto;
   max-width: 400px;
   margin-left: auto;
   /* The sheet under it rises over --sr-slow while --sr-sheet-h changes at once: without this the
      hint's foot was under the sheet for that long and its Close hit 44 x 26 (UI gate, #543). */
-  transition: bottom var(--sr-slow) var(--sr-ease), opacity var(--sr-fast) var(--sr-ease);
+  transition: bottom var(--sr-slow) var(--sr-ease), margin-bottom var(--sr-slow) var(--sr-ease), opacity var(--sr-fast) var(--sr-ease);
 }
 
 html.sr-phone[data-sheet='full'] .sr-keyhint,
-html.sr-phone.sr-card-open .sr-keyhint,
+html.sr-phone.sr-card-open .sr-keyhint {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A toast stands where the card stands (the same sum, ui.css): while one is up the card steps aside too, and comes back
+   when the toast goes. */
 html.sr-phone:has(.sr-toast:not([hidden])) .sr-keyhint {
   visibility: hidden;
   opacity: 0;

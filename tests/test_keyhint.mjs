@@ -197,8 +197,8 @@ check(/html\.sr-phone \.sr-keyhint \{[^}]*transition: bottom var\(--sr-slow\)/.t
 // measured lift stale. The pill rises with the sheet over --sr-slow, and so does the card.
 {
   const uiCss = readFileSync(join(ROOT, 'site/css/ui.css'), 'utf8');
-  const SUM = 'calc(var(--sr-sheet-h, 96px) + var(--sp-3) + var(--sr-time-h, 102px) + var(--sp-3))';
-  check(new RegExp(`html\\.sr-phone \\.sr-keyhint \\{[^}]*bottom: ${SUM.replace(/[()+,.-]/g, '\\$&')};`).test(css), 'on a phone the card stands above the time pill: the sheet, the pill, and 12 px either side');
+  check(/html\.sr-phone \.sr-keyhint \{[^}]*bottom: calc\(var\(--sr-sheet-h, 96px\) \+ var\(--sp-3\)\);[^}]*margin-bottom: calc\(var\(--sr-time-h\) \+ var\(--sp-3\)\);/.test(css), 'on a phone the card stands on the sheet, lifted above the time pill by its height and 12 px: the toast\'s sum, in CSS');
+  check(/html\.sr-phone \.sr-keyhint \{[^}]*transition: bottom var\(--sr-slow\)[^;]*margin-bottom var\(--sr-slow\)/.test(css), 'the lift moves in the same --sr-slow as the sheet and the pill');
   check(/html\.sr-phone \.sr-toast \{[^}]*bottom: calc\(var\(--sr-sheet-h\) \+ var\(--sp-3\) \+ var\(--sr-time-h\) \+ var\(--sp-3\)\);/.test(uiCss), 'the same sum the toast stands on');
   check(/html\.sr-phone \.sr-time\.sr-float \{[^}]*transform var\(--sr-slow\)/.test(uiCss), 'and the pill moves in the same --sr-slow, so neither passes the other');
   check(/html\.sr-phone:has\(\.sr-toast:not\(\[hidden\]\)\) \.sr-keyhint/.test(css), 'a toast stands where the card stands: the card steps aside while one is up');
