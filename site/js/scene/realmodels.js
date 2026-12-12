@@ -1382,9 +1382,9 @@ export const REAL_MODELS = {
     // axis to face the way the dish does; Lucy's round arrays do, as NASA draws them), so each flies as
     // the generic probe did (`earth-dish`, +Z at the centre of the stage: the Sun in the Solar System's
     // view, where cells square to the dish would stand edge-on to the light). The records
-    // are data/sample.js `deep-psyche`, `deep-lucy`, `deep-juice`, `deep-bepicolombo`, `deep-hera`.
+    // are data/sample.js `deep-psyche`, `deep-lucy`, `deep-juice`, `deep-hera`, and BepiColombo's (data/deepcraft.later.js `deep-bepicolombo`).
     // BepiColombo came apart at Mercury: the transfer module was dropped before orbit insertion on 21
-    // November 2026 and the two orbiters separated on 9 and 10 December. JPL Horizons -121 is ESA's Mercury
+    // November 2026 and the two orbiters separated on 9 December. JPL Horizons -121 is ESA's Mercury
     // Planetary Orbiter alone since then ("MPO-BepiColombo", revised 8 December 2026), so it wears the MPO
     // (3D collections, 12 Dec 2026); JAXA's Mio wears its own file by name (`named.mio` below). The cruise
     // stack (bepicolombo.glb) was retired: no record can wear it again.
@@ -1428,7 +1428,7 @@ export const REAL_MODELS = {
    * Keys are lower-cased substrings of the catalogue name.
    */
   named: {
-    // JAXA's Mio, BepiColombo's magnetospheric orbiter, on its own since 10 December 2026 (3D collections, 12 Dec 2026).
+    // JAXA's Mio, BepiColombo's magnetospheric orbiter, on its own since 9 December 2026 (3D collections, 12 Dec 2026).
     // By name because JPL Horizons carries no record of it (searched 2026-12-12); the class gate keeps it off anything
     // that is not a probe. Built from published dimensions (registry/models.yaml `bepicolombo-mio`).
     'mio': { file: 'bepicolombo-mio.glb', colour: 'probe', name: 'Mio, BepiColombo\u2019s magnetospheric orbiter', klass: ['probe'], made: 'dimensions', axes: 'app' },
