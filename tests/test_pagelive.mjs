@@ -112,6 +112,15 @@ const nowLl = Date.parse('2026-10-24T03:00:00Z');
 const sl = L.starlinkLaunches(ll, nowLl);
 check(sl.map((r) => r.mission).join(',') === 'Starlink Group 15-18,Starlink Group 15-21,Starlink Group 10-9', `only upcoming Starlink launches, soonest first (${sl.map((r) => r.mission)})`);
 check(L.starlinkLaunches(ll, nowLl, 1).length === 1 && L.starlinkLaunches(null, nowLl).length === 0, 'a limit, and nothing from no schedule');
+// a Starlink row LL2 still lists with a final status is not "next", even with a NET ahead of the clock
+const slFinal = { results: [
+  { name: 'Falcon 9 Block 5 | Starlink Group 1-1', net: '2026-10-28T04:31:00Z', status: { id: 3, abbrev: 'Success' } },
+  { name: 'Falcon 9 Block 5 | Starlink Group 1-2', net: '2026-10-28T05:31:00Z', status: { id: 4, abbrev: 'Failure' } },
+  { name: 'Falcon 9 Block 5 | Starlink Group 1-3', net: '2026-10-28T06:31:00Z', status: { id: 7, abbrev: 'Partial Failure' } },
+  { name: 'Falcon 9 Block 5 | Starlink Group 1-4', net: '2026-10-28T07:31:00Z', status: { id: 1, abbrev: 'Go' } },
+  { name: 'Falcon 9 Block 5 | Starlink Group 1-5', net: '2026-10-23T07:31:00Z', status: { id: 3, abbrev: 'Success' } },
+] };
+check(L.starlinkLaunches(slFinal, nowLl).map((r) => r.mission).join(',') === 'Starlink Group 1-4', 'Success, Failure and Partial Failure rows are not the next Starlink launch');
 const w0 = L.launchRowWords(sl[0], 'UTC');
 check(/^Starlink Group 15-18: .*28.*04:31, from Vandenberg SFB, CA, USA \(go for launch\)$/.test(w0), `a launch timed to the minute says its time (${w0})`);
 const w1 = L.launchRowWords(sl[1], 'UTC');

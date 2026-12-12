@@ -265,7 +265,9 @@ const byPerigee = (a, b) => (a.meta.perigeeKm ?? 1e9) - (b.meta.perigeeKm ?? 1e9
 // Brightest in the sky now (cometMagNow). A comet that could not be placed sorts after every one
 // that could, by H among themselves -- it replaced a ranking by H alone.
 const byBrightNow = (a, b) => (a.meta.magNow ?? (a.meta.absoluteMagnitude ?? 99) + 50) - (b.meta.magNow ?? (b.meta.absoluteMagnitude ?? 99) + 50);
-const bySoonest = (a, b) => (a.meta.netMs ?? Infinity) - (b.meta.netMs ?? Infinity);
+// A finished flight (meta.final) ranks after every upcoming one, so a few hours-old "Success" rows cannot
+// take the budget's slots from the launches still to come.
+const bySoonest = (a, b) => (a.meta.final ? 1 : 0) - (b.meta.final ? 1 : 0) || (a.meta.netMs ?? Infinity) - (b.meta.netMs ?? Infinity);
 
 // =================================================================================================
 // The layers

@@ -171,7 +171,7 @@ export function auroraItem(parsed, nowMs, horizonMs = 3 * DAY) {
 export function launchItem(r, nowMs, horizonMs) {
   if (!r || !r.meta) return null;
   const m = r.meta;
-  if (r.layer === 'launches' && Number.isFinite(m.netMs) && m.netMs > nowMs && m.netMs - nowMs < horizonMs) {
+  if (r.layer === 'launches' && !m.final && Number.isFinite(m.netMs) && m.netMs > nowMs && m.netMs - nowMs < horizonMs) {
     return { kind: 'launch', record: r, tMs: m.netMs, precision: m.netPrecision || null, status: m.statusAbbrev || null };
   }
   return null;
