@@ -1,0 +1,63 @@
+# Space Radar Journal
+
+> Field notes from Space Radar, the free, open-source 3D map of everything in orbit: satellites, stations, planets and stars. Every story ends on the map, so you can go and look.
+
+Every story is plain HTML and also Markdown at its address with .md added. Full text of all stories: http://127.0.0.1:8177/llms-full.txt. Stories end on a link into the live 3D map at https://www.spaceradar.ai/.
+
+## Solar System
+
+- [How an Echo Measures Distance: The Real Numbers Behind The Late Echo](http://127.0.0.1:8177/how-an-echo-measures-distance-signal-atlas-episode-2/): How an echo measures the distance to the Moon: the speed of light, Project Diana, laser mirrors, and why the wait in The Signal Atlas Episode 2 is 2.51 s.
+- [Methanimine on Titan: ALMA Finds a Molecule Cassini Could Only Guess At](http://127.0.0.1:8177/methanimine-on-titan-alma-detection/): ALMA has detected methanimine (CH2NH) in the atmosphere of Saturn’s moon Titan, a step on the chemical road to amino acids. What was found and what it means.
+- [Space Radar Video: Narrated Flights to the Moon, Voyager 1 and TRAPPIST-1](http://127.0.0.1:8177/space-radar-video-narrated-space-films/): Watch Space Radar’s narrated space films, from the Moon to Voyager 1 and on to TRAPPIST-1, with chapters, full transcripts and a player that does not track you.
+
+## Earth & Orbit
+
+- [Why Do Things Float in Space? Gravity Is Still There. The Station Is Falling](http://127.0.0.1:8177/why-things-float-orbit-crew-episode-2/): Things float on the Space Station because it is falling round the Earth, not because gravity is gone. The science behind Orbit Crew Episode 2, for grown-ups.
+- [How Many Objects Are in Orbit? State of Space, Counted and Dated](http://127.0.0.1:8177/how-many-objects-in-orbit-state-of-space/): 35 269 objects in Earth orbit on 24 November 2026, from CelesTrak's catalogue. How Space Radar's State of Space counts them, and what close calls show.
+- [Orbit Crew: A Space Cartoon for Kids Where the Science Is Real](http://127.0.0.1:8177/orbit-crew-space-cartoon-for-kids/): Orbit Crew is a new free space science cartoon for kids aged 6 to 8 from Space Radar. Watch Episode 0, The Silent Satellite, and see how it was drawn in code.
+
+## Stars & Galaxies
+
+- [Which Star’s Light Left It the Year You Were Born?](http://127.0.0.1:8177/star-of-your-birth-year-light-years/): Find the star whose light left it the year you were born: how Space Radar picks it, why a distance error becomes months, and what it keeps private.
+- [Gaia DR4 on 2 December 2026: What the New Star Catalogue Holds](http://127.0.0.1:8177/gaia-dr4-release-day/): ESA releases Gaia DR4 on 2 December 2026: 66 months of data on about 2.8 billion sources, epoch data, spectra and exoplanet candidates. What it holds.
+
+## Black Holes & Extremes
+
+- [The Clock in the Sky: Why a Signal That Ticks Every 1.337 Seconds Is a Star](http://127.0.0.1:8177/pulsar-clock-in-the-sky-signal-atlas-episode-1/): A radio tick every 1.337 seconds is a pulsar, a spinning neutron star. The 1967 discovery, the LGM joke and the tests behind The Signal Atlas Episode 1.
+
+## Missions & Spacecraft
+
+- [Put a Spacecraft in Your Room: Space Radar's Models in AR](http://127.0.0.1:8177/view-spacecraft-in-your-room-ar/): View Space Radar's 203 free spacecraft models in your room on an Android phone, at real size or room size, with nothing installed. How it works and its limits.
+- [Every Orbital Launch Since 1957: 7 223 Attempts on One Map](http://127.0.0.1:8177/every-orbital-launch-since-1957/): Every orbital launch attempt since Sputnik, 7 223 of them from GCAT: busiest years, failure rates by decade, launch sites, firsts, and a replay on the globe.
+- [Who Is Talking to Whom: the Deep Space Network, Live, and Light Time](http://127.0.0.1:8177/deep-space-network-who-is-talking-light-time/): NASA's Deep Space Network live on Space Radar: which dish talks to which spacecraft, lines on the map, and the light time to each, from Mars to New Horizons.
+- [Free 3D Models of Real Spacecraft: 203 Satellites, Probes and Rovers to Download](http://127.0.0.1:8177/free-3d-spacecraft-models-download/): Download free 3D models of real spacecraft: 203 satellites, stations, telescopes, probes, landers and rocket stages as glTF files under the MIT licence.
+
+## Skywatching
+
+- [Geminids 2026: When, Where and How to Watch the Year’s Best Meteor Shower](http://127.0.0.1:8177/geminids-2026-how-to-watch/): Geminids 2026 peak on 14 December with a thin Moon: when to look from your city, which way to face, how many to expect, and how to photograph them.
+- [Why Does the Moon Follow Me? The Science Behind Pip's Race with the Moon](http://127.0.0.1:8177/why-does-the-moon-follow-me-pip-episode-3/): The Moon seems to follow you because it is 384,400 km away. The science behind Pip & the Little Sky Episode 3, with games to try with a child of 3 to 5.
+- [Where Does the Sun Go at Night? The Real Answer Behind Pip's Lamp and Ball](http://127.0.0.1:8177/where-does-the-sun-go-at-night-pip-episode-2/): The Sun goes nowhere at night: the Earth turns. The science of day and night behind Pip & the Little Sky Episode 2, with safe things to try with a child.
+- [How to Name the Stars in Your Own Night-Sky Photo](http://127.0.0.1:8177/name-the-stars-in-your-sky-photo/): Name the stars in your own night-sky photo: tap two stars, snap, add the time for planets, save. Free, in the browser, and the photo is never uploaded.
+- [Why Do Stars Twinkle? The Real Answer Behind Pip's Blinking Star](http://127.0.0.1:8177/why-do-stars-twinkle-pip-episode-1/): Stars twinkle because moving air bends their light, not because they flicker. The science behind Pip & the Little Sky Episode 1, with three things to try.
+- [Eclipse of 2 August 2027: Will I See It From Here?](http://127.0.0.1:8177/eclipse-2027-will-i-see-it-checker/): Type a town to see what the 2 August 2027 solar eclipse does there: total or partial, contact times and totality, worked out from NASA’s Besselian elements.
+
+## How It's Built
+
+- [Decorate a Christmas tree among the stars](http://127.0.0.1:8177/decorate-a-christmas-tree-among-the-stars/): Decorate a 3D Christmas tree with the real ISS, Hubble, Voyager and the planets, light it, and share a link that plays for anyone. Free to start.
+- [How We Built a Space Data MCP Server with No Database and No Model](http://127.0.0.1:8177/how-we-built-a-space-data-mcp-server-without-a-model/): How Space Radar built its MCP server: one index of published pages, shared calculators, hard limits, no model, and the mistakes that testing found.
+- [Space Radar 3.0: What’s New in the Free 3D Map of Space](http://127.0.0.1:8177/space-radar-3-0-whats-new/): Space Radar 3.0.0: the star of your birth year, hazardous asteroids, every launch since 1957, the DESI cosmic web, live operations, one account, MCP.
+- [Ask Space Radar: a Space Guide That Runs in Your Browser, with No AI Model](http://127.0.0.1:8177/ask-space-radar-guide-without-an-ai-model/): Ask Space Radar answers space questions in your browser with facts, sources and links to a live 3D map. No AI model, no account, and nothing you type is sent.
+- [Connect Your AI to Real Space Data: the Space Radar MCP Server](http://127.0.0.1:8177/connect-your-ai-to-space-data-mcp-server/): Connect Claude, ChatGPT, Cursor, Gemini or a local model to real space data with the free Space Radar MCP server: steps, the tools, examples and limits.
+- [One Sign-In, a Passport of Stamps, and Badges: Space Radar Accounts](http://127.0.0.1:8177/one-sign-in-passport-stamps-and-badges/): Space Radar's optional account: sign in with an emailed code, keep a passport of stamps, badges and favourites on every site. What it does and what we keep.
+- [What Changed on the Space Radar Map in Mid-November 2026: Andromeda, a White Sun, Euclid and More](http://127.0.0.1:8177/map-changes-mid-november-2026/): Space Radar, mid-November 2026: Andromeda links arrive in view, a white Sun, Euclid, five meteor showers, plainer cards. What changed and what is still wrong.
+- [Space Radar in 11 Languages: The Map and Its Pages in Spanish, Hindi, Arabic and More](http://127.0.0.1:8177/space-radar-in-11-languages/): Space Radar's map and about 653 pages per language are now in 10 languages besides English, machine-translated and checked by a program. Native speakers wanted.
+- [Free Space Email Updates from Space Radar: Pick Your Lists, No Account, No Tracking](http://127.0.0.1:8177/free-space-email-updates-no-account/): Free Space Radar email updates: map news, journal posts, games, sky alerts, 3D models and films. No account; confirm by link, unsubscribe in one click.
+- [One Design for the Space Radar Map and Every Site: Bigger Targets, Clearer Choices](http://127.0.0.1:8177/one-design-for-the-map-and-every-site/): Space Radar’s map and sites now share one set of controls: 44 px touch targets, a visible focus ring, reduced motion respected and one main action per view.
+- [Free Space Games: MarsVale, the Mars Colony You Build from Instagram Comments](http://127.0.0.1:8177/marsvale-mars-colony-game-and-space-games/): MarsVale is a free 3D Mars colony game that grows with its Instagram followers: comment JOIN to move in. Plus games.spaceradar.ai, Space Radar’s games.
+
+## Optional
+
+- [Space Radar, the live 3D map](https://www.spaceradar.ai/): the free, open-source map the stories are about
+- [Source code](https://github.com/Sara-Managed-Projects/space-radar)
+- [RSS feed](http://127.0.0.1:8177/feed.xml)
+- [Sitemap](http://127.0.0.1:8177/sitemap.xml)
