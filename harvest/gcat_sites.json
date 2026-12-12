@@ -1,4 +1,4 @@
-{"about": "GCAT's launch sites (tsv/tables/sites.tsv) that orbital launches use, and every other site typed LS; written by scripts/build-launches.py", "source": "https://planet4589.org/space/gcat/tsv/tables/sites.tsv", "licence": "CC BY 4.0", "citation": "McDowell, Jonathan C., 2020. General Catalog of Artificial Space Objects, Release 1.8.9, https://planet4589.org/space/gcat", "updated": "2026-11-23", "cols": ["name", "lat", "lon", "state", "cc"], "missing": [], "sites": {
+{"about": "GCAT's launch sites (tsv/tables/sites.tsv) that these launches use, and every other site typed LS; written by scripts/build-launches.py", "source": "https://planet4589.org/space/gcat/tsv/tables/sites.tsv", "licence": "CC BY 4.0", "citation": "McDowell, Jonathan C., 2020. General Catalog of Artificial Space Objects, Release 1.8.9, https://planet4589.org/space/gcat", "updated": "2026-12-11", "cols": ["name", "lat", "lon", "state", "cc"], "missing": [], "sites": {
   "A51": ["Area 51", 37.23, -115.8, "US", "US"],
   "AAAF": ["Alamagordo", 32.8496, -106.103, "US", "US"],
   "ABER": ["Aberporth", 52.1379, -4.5548, "UK", "GB"],

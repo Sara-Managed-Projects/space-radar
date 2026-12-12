@@ -1,4 +1,4 @@
-// tests/test_launch_archive.mjs -- the launch archive on the map (forge #551): every orbital launch attempt since 1957 from GCAT,
+// tests/test_launch_archive.mjs -- the launch archive on the map (forge #551): every launch attempt into Earth orbit or beyond (GCAT's O and D rows) since 1957,
 // its table, its filters, its fly-to and its replay on the globe.
 //
 //   node tests/test_launch_archive.mjs
@@ -37,6 +37,16 @@ check(/CC BY 4\.0/.test(a.licence) && /planet4589\.org\/space\/gcat/.test(a.cita
 const y1957 = a.rows.filter((r) => r.year === 1957);
 check(y1957.length === 3 && y1957.map((r) => r.tag).join() === '1957 ALP,1957 BET,1957-F01', `1957 is three attempts: ${y1957.map((r) => r.tag)}`);
 check(y1957[0].veh === 'Sputnik 8K71PS' && y1957[0].siteName === 'Baykonur' && y1957[0].kind === 'S' && y1957[2].veh === 'Vanguard' && y1957[2].kind === 'F', 'Sputnik 1 from Baykonur a success, Vanguard TV3 a failure');
+
+// --- deep space (GCAT's D rows): the Moon, the planets, heliocentric and escape launches are in; N, X and tests are not ------------
+const byTag = new Map(a.rows.map((r) => [r.tag, r]));
+for (const [tag, pay, veh] of [['2026-069', 'Integrity', 'SLS Block 1'], ['2024-182', 'Europa Clipper', 'Falcon Heavy'], ['2026-199', 'NGRST', 'Falcon Heavy'],
+  ['2024-006', 'CERT-1', 'Vulcan Centaur VC2S'], ['2025-260', 'ESCAPADE', 'New Glenn 7x2 1'], ['2026-236', 'MMX', 'H3-24L'], ['1977-084', 'Voyager 1', 'Titan IIIE'], ['2013-070', 'CE-3', 'Chang Zheng 3B G2']]) {
+  const r = byTag.get(tag);
+  check(r && r.pay === pay && r.veh === veh && r.kind === 'S' && Number.isFinite(r.lat), `${tag} (${pay}) is in, from a place on the Earth: ${r && r.pay}`);
+}
+check(!byTag.has('2023-F05') && !byTag.has('1969-U01') && !byTag.has('2020-U02'), 'a near-orbital Starship test (N) and launches from the Moon (X) are not in');
+check(a.rows.filter((r) => r.year === 1969).length >= 40, `1969 holds its deep-space launches too (Apollo 11, Mariner 6 and 7): ${a.rows.filter((r) => r.year === 1969).length}`);
 
 // --- outcomes ------------------------------------------------------------------------------------------------------------
 for (const [code, kind] of [['S', 'S'], ['F', 'F'], ['S75', 'P'], ['F40', 'P'], ['E', 'E'], ['A', 'A'], ['U', 'U'], ['', 'U'], ['Z', 'U']]) {
@@ -108,6 +118,15 @@ for (const lang of ['es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar'])
   for (const k of keys) check(new RegExp(`"${k.split('.').pop()}": "[^"]+"`).test(block), `copy/${lang}.js has launchArchive.${k}`);
   for (const slot of ['{n}', '{pct}', '{site}', '{pad}', '{year}', '{d}']) check(block.includes(slot), `copy/${lang}.js keeps ${slot}`);
 }
+{
+  const everyWords = [COPY.launchArchive.lead, COPY.launchArchive.tableLabel, COPY.catalogueEntry.launches, COPY.catalogue.titles.launches].join('|');
+  check(!/Artemis/i.test(everyWords) && !/orbital launch attempts/i.test(COPY.launchArchive.lead) && /deep-space/.test(COPY.catalogueEntry.launches), 'the English words say orbit and beyond and carry no "Artemis II is not in it" note');
+  for (const lang of ['es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar']) {
+    const text = readFileSync(join(JS, `copy/${lang}.js`), 'utf8');
+    const block = text.slice(text.indexOf('COPY.launchArchive = {'), text.indexOf('COPY.launchArchive = {') + 400);
+    check(!/Artemis/.test(block), `copy/${lang}.js: the launch archive's lead has no Artemis note`);
+  }
+}
 for (const [k, v] of Object.entries(COPY.launchArchive.columns)) check(v.length <= 24, `column ${k} fits a header`);
 const main = readFileSync(join(JS, 'main.js'), 'utf8');
 check(!/launcharchive|launcharcs|launches\.json/.test(main), 'main.js names none of it: the archive is fetched when it is opened');
@@ -120,4 +139,4 @@ const sources = readFileSync(join(ROOT, 'registry/sources.yaml'), 'utf8');
 check(/- id: gcat-launches\n\s+url: https:\/\/planet4589\.org\/space\/gcat\/tsv\/launch\/launch\.tsv\n\s+auth: none\n\s+browser: false/.test(sources), 'the harvester saves its own copy (registry/sources.yaml gcat-launches, no browser route)');
 
 if (problems.length) { console.error(`launch archive FAILED (${problems.length}):\n  ` + problems.join('\n  ')); process.exit(1); }
-console.log(`launch archive ok: ${a.count} orbital attempts of GCAT ${a.updated} parse with every site placed, 1957 is three, the six outcomes fold right, the filters split the whole, a link names a year or a decade, the replay grows and fades a year of arcs (a failure short), a row flies to its site, the words are in eleven languages and none of it boots`);
+console.log(`launch archive ok: ${a.count} orbital and deep-space attempts of GCAT ${a.updated} parse with every site placed, 1957 is three, the six outcomes fold right, the filters split the whole, a link names a year or a decade, the replay grows and fades a year of arcs (a failure short), a row flies to its site, the words are in eleven languages and none of it boots`);
