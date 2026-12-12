@@ -175,6 +175,9 @@ while (todo.length) {
   seen.add(p);
   for (const m of text.matchAll(STATIC)) todo.push(join(dirname(p), m[1]));
 }
+{ const { DWARF_IDS } = await import('../site/js/scene/dwarfids.js'); const { DWARF_LOOKS } = await import('../site/js/scene/dwarfs.js');
+  const a = [...DWARF_IDS].sort().join(','), b = Object.keys(DWARF_LOOKS).sort().join(',');
+  check(a === b, `scene/dwarfids.js lists the same ids as DWARF_LOOKS (${a} vs ${b})`); }
 for (const f of ['scene/ringgrains.js', 'scene/dwarfs.js']) check(![...seen].some((p) => p.endsWith(f)), `${f} is not in the boot graph`);
 
 if (problems.length) { console.error('outer worlds FAILED:\n  ' + problems.join('\n  ') + (notes.length ? '\n  ' + notes.join('\n  ') : '')); process.exit(1); }
