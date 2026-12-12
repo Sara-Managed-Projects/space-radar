@@ -73,6 +73,7 @@ async function stand(id, v) {
       for (let k = 0; k < (v.stage === 'earth' ? 24 : 30); k++) { sr.clock.goTo(t0 + k * step); await sleep(150); const u = up(), s = sunward(v.stage); const c = u.x * s.x + u.y * s.y + u.z * s.z; if (!best || c > best.c) best = { c, t: t0 + k * step }; }
       sr.clock.goTo(best.t); await sleep(500);
     }
+    if (v.select && v.sunlit) { try { sr.select(null); } catch { /* fine */ } await sleep(1500); sr.select(r, { fly: true, undo: false }); await sleep(9000); }   // framed again on the lit ground
     if (v.asFramed) return { shown: `${around}, as a click frames it${v.sunlit ? ', in daylight' : ''}`, how: 'view' };   // the app's own framing, lit
     target = sceneOf(r);
     if (!target) return null;
