@@ -28,6 +28,8 @@ import coverage  # noqa: E402
 import gen_visual_classes_js  # noqa: E402
 
 SAT = re.compile(r"^sat-\d+$")
+# The bands of the sky's other light (site/js/data/otherlight.js OTHER_LIGHT ids)
+BANDS = set(re.findall(r'"id": "([a-z]+)"', (ROOT / "site/js/data/otherlight.js").read_text(encoding="utf-8")))
 
 
 def _systems_of(doc) -> list:
@@ -81,6 +83,8 @@ def problems(doc: dict) -> list:
                     out.append(f"{cid}: {aid}'s view needs one distance, km, au, mly or gly")
                 if not (around == "sun" or around in anyref or re.fullmatch(r"radec:-?[\d.]+,-?[\d.]+,[\d.]+", around)):
                     out.append(f"{cid}: {aid}'s view is round {around!r}: sun, a record or radec:<ra>,<dec>,<Gly>")
+                if view.get("band") and view["band"] not in BANDS:
+                    out.append(f"{cid}: {aid}'s view shows band {view['band']!r}, which the map's other light does not have")
                 if "labels" in view and not isinstance(view["labels"], bool):
                     out.append(f"{cid}: {aid}'s view labels is not true or false")
                 tilt = view.get("tilt")

@@ -1910,7 +1910,36 @@ export const VISUAL_CLASSES = [
 "title": "The sky in other light",
 "honesty": "measured",
 "album": [
-"infrared"
+{
+"id": "gamma",
+"name": "The sky in gamma rays (Fermi): the Milky Way's plane and the brightest sources, in colours no eye could see.",
+"view": {
+"stage": "earth",
+"around": "sun",
+"au": 1.2,
+"band": "gamma",
+"offset": [
+0.1,
+0.9,
+0.2
+]
+}
+},
+{
+"id": "infrared",
+"name": "The sky in infrared (WISE): the Milky Way's dust and star-forming clouds, in colours no eye could see.",
+"view": {
+"stage": "earth",
+"around": "sun",
+"au": 1.2,
+"band": "infrared",
+"offset": [
+0.1,
+0.9,
+0.2
+]
+}
+}
 ],
 "members": {
 "other_light": [
