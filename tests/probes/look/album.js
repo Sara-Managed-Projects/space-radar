@@ -16,12 +16,13 @@ const want = (new URLSearchParams(location.search).get('lookSubject') || '').spl
 const classes = VISUAL_CLASSES.filter((c) => c.album && c.album.length && (!want.length || want.includes(c.id)));
 
 // The canvas alone: every element but the canvas hidden by one style sheet, taken away after the picture.
-const bare = (on) => {
+const bare = (on, labels = false) => {
   let st = document.getElementById('look-album-bare');
   if (on && !st) {
     st = document.createElement('style');
     st.id = 'look-album-bare';
-    st.textContent = 'body *{visibility:hidden !important} #stage{visibility:visible !important}';   // the map's own canvas only: not the legends' swatches
+    // the map's own canvas only: not the legends' swatches; with `labels`, the names it writes over the scene too (#labels)
+    st.textContent = 'body *{visibility:hidden !important} #stage{visibility:visible !important}' + (labels ? ' #labels, #labels *{visibility:visible !important}' : '');
     document.head.appendChild(st);
   } else if (!on && st) st.remove();
 };
@@ -117,7 +118,7 @@ for (const c of classes) {
     if (!got) { look.missing.push(`${c.id}: ${id}`); continue; }
     shown += 1;
     await sleep(shown === 1 ? 20000 : 14000);   // the first of a category may wait for its stage and its model to load
-    bare(true);
+    bare(true, !!(typeof entry !== 'string' && entry.view && entry.view.labels));
     await shot(`album-${c.id}-${n}`, `${c.title}: ${id} (${got.how}${got.how === 'record' ? '' : ': ' + got.shown})`, 800);
     bare(false);
     cat.pictures.push({ n, id, ...got });
