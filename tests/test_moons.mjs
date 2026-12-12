@@ -50,6 +50,10 @@ const DAY = 86400000;
 // --- the files --------------------------------------------------------------------------------------------
 check(moons.length === moonsJson.rows.length && moons.length >= 430, `a record for every row of moons.json (${moons.length} of ${moonsJson.rows.length})`);
 check(gzipSync(readFileSync(join(ROOT, 'site/data/moons.json'))).length <= 32000, 'moons.json gzips to 32 kB or less');
+// JPL's discoverer cells carry typing slips ('W.C Bond', 'S.S Sheppard', an empty name between two commas); gen_moons.py clean_by() mends them.
+const slips = moonsJson.discoverers.filter((n) => /\b[A-Z]\.[A-Z](?=\s)|,\s*,|\s{2,}|^\s|\s$/.test(n));
+check(slips.length === 0, `discoverer names have no missing full stop or empty name (${slips.join(' | ')})`);
+check(new Set(moonsJson.discoverers).size === moonsJson.discoverers.length, 'each discoverer string is listed once');
 check(gzipSync(readFileSync(join(ROOT, 'site/data/companions.json'))).length <= 50000, 'companions.json gzips to 50 kB or less');
 const worldIds = new Set([...read('registry/worlds.yaml').matchAll(/^\s+- id: (\S+)/gm)].map((m) => m[1]));
 const ids = [...moons, ...comp].map((r) => r.id);

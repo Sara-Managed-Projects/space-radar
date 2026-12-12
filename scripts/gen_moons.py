@@ -205,6 +205,14 @@ def read_elements():
     return [r for r in rows if best[(r[1], r[3])] is r]
 
 
+def clean_by(by):
+    """JPL's discoverer cell has a few typing slips: 'W.C Bond', 'S.S Sheppard' (initial without its full stop) and
+    'S.S. Sheppard, , D.C. Jewitt' (an empty name). Mend them so the card's Found row reads cleanly."""
+    by = re.sub(r"\b([A-Z])\.([A-Z])(?=\s)", r"\1.\2.", by)
+    by = re.sub(r",(\s*,)+", ",", by)
+    return re.sub(r"\s{2,}", " ", by).strip()
+
+
 def read_discovery():
     html = get("https://ssd.jpl.nasa.gov/sats/discovery.html", "discovery.html")
     out = {}
@@ -379,7 +387,7 @@ def build_moons():
         shown = name
         if re.match(r"^S\d{4}_", name):  # S2011_J_4 -> S/2011 J 4
             shown = desig or re.sub(r"^S(\d{4})_(\w)_(\d+)$", r"S/\1 \2 \3", name)
-        by = d["by"] if d else ""
+        by = clean_by(d["by"]) if d else ""
         if by and by not in discoverers:
             discoverers.append(by)
         period = float(per.rstrip("."))

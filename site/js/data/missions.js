@@ -878,7 +878,7 @@ export const MISSIONS = [
         "date": "2006-12-10",
         "precision": "day",
         "title": "The last Shuttle from 39B",
-        "text": "Discovery launches at night on STS-116, the last Space Shuttle to leave from this pad.",
+        "text": "Discovery launches at night on STS-116, the last Space Shuttle to leave from this pad. It is 10 December in UT, still the evening of 9 December in Florida.",
         "place": "site",
         "source": {
           "name": "NASA NSSDCA, STS 116",
