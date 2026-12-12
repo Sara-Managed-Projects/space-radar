@@ -1,9 +1,10 @@
 // uk: Ukrainian, the words of site/js/copy/en.js, en.later.js, en.facts.js and the Moments files (release 1.6.3, public translation issues).
 // Fetched by copy/index.js only when the page speaks Ukrainian (?lang=uk); hidden until a native reader has signed off (docs/TRANSLATING.md).
 //
-// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English and has NOT been read by a native speaker.
-// Until a second native speaker has read it and put their name in `review.by`, copy/lang.js keeps `reviewed: false`, so the page
-// speaks Ukrainian only to a visitor who asks for it (?lang=uk), and the language picker does not list it.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 //
 // CHOICES, so a reviewer can disagree with them:
 //   * Register: «ви» for the reader, or imperative/impersonal forms; plain words, short sentences.
@@ -3638,7 +3639,10 @@ export const COPY = {
     "title": "Мова",
     "close": "Закрити",
     "listLabel": "Мови",
-    "note": "Сторінка завантажиться знову цією мовою, з тим самим виглядом. Усі мови, крім англійської, перекладено машиною і звірено з англійською."
+    "note": "Сторінка завантажиться знову цією мовою, з тим самим виглядом. Усі мови, крім англійської, перекладено машиною і звірено з англійською.",
+    "machineNote": "Машинний переклад з англійського оригіналу.",
+    "machineEnglish": "Оригінал англійською",
+    "machineEnglishTitle": "Відкрити цей вигляд англійською"
   },
   "showMemory": {
     "note": "Те, що ви оберете тут, зберігається в цьому браузері.",
