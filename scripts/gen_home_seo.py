@@ -46,6 +46,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from seo_footer import sitelinks  # noqa: E402
+import count_facts  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,8 +62,11 @@ CUP = ROOT / "templates" / "partials" / "coffee.html"
 HOST = "https://www.spaceradar.ai"
 NAME = "Space Radar"
 TITLE = "Space Radar: live 3D map of satellites, planets and stars"
-DESCRIPTION = ("A live 3D map of space: satellites and the ISS, launches, probes, planets, stars and "
-               "galaxies, each drawn where it really is, with where the numbers come from.")
+# The numbers are scripts/count_facts.py headline()'s (README, press kit and llms.txt say the same ones); nothing here is typed.
+_STARS = count_facts.star_counts()
+DESCRIPTION = (f"A free live 3D map of space: every active satellite and tracked piece of debris, "
+               f"{count_facts.trajectory_counts()['paths']} full trajectories, {count_facts.spaced(_STARS['hyg'])} stars "
+               f"plus {count_facts.millions(_STARS['athyg'])} more in 3D, planets and galaxies, with each number's source.")
 # What a shared link to the root says (spec 0033), unchanged.
 OG_DESCRIPTION = "Everything in motion around Earth, where it really is, right now."
 OG_IMAGE_ALT = "The Earth from space with its satellites as points of light, captioned Space Radar."

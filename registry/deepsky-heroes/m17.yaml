@@ -19,7 +19,7 @@ children: []
 levels:
   2: "structure: the glowing wall as a crisp lit sheet at its reconstructed depth, turning up into the bright bar (12 coarse steps and an exact crossing; 8 on T0, or the wall as a mesh), the cloud behind it, the dark cloud at the bar, the O stars and NGC 6618"
   3: "close-up: the same with half the coordinator's march steps (12 to 32) and the sharp map round the bar"
-frame: {units_ly: 1, distance_ly: 5500, ra_deg: 275.19629, dec_deg: -16.17153, axes: "x west, y north, z toward the Sun; the record's place at the origin"}
+frame: {units_ly: 1, distance_ly: 6197, ra_deg: 275.19629, dec_deg: -16.17153, axes: "x west, y north, z toward the Sun; the record's place at the origin"}
 layers:
   - part: light
     kind: photograph
@@ -97,7 +97,7 @@ review:
   data_vs_model: "Measured: the stars' places and magnitudes, that the bar is an ionisation front nearly edge-on against the cloud to the west, and the light (the photograph). Reconstructed: the bowl and its rise into the bar, the relief, the dust's absorption from the photograph's darkness. Model: the dust's distance in front, the cloud behind, each cluster star (seeded)"
   geometry: "A blister seen obliquely, after Pellegrini et al. 2007: the bowl's size read from the photograph, its depth illustrative, and said so"
   colours: "The photograph's own, with each exposure's stretch; Deep declared enhanced; stars by spectral type"
-  distance: "The record's 5 500 ly (site/data/dso.json, the Messier list); maser parallaxes put M17 farther, about 2 kpc, and the record is not this stage's to change (for spec 0078). Lengths on the sky are scaled to the record's distance"
+  distance: "The record's 6 200 ly (site/data/dso.json): 1.9 +/- 0.1 kpc from the trigonometric parallax of its masers (Wu et al., arXiv:1901.09313), in place of the Messier list's 5 500. Lengths on the sky are scaled to the record's distance"
   credits: "CREDITS.md section 3l, Emission nebulae (0078 r14-neb-a); the card's rows name the reconstruction and that no astronomer has reviewed it"
   by: "Space Radar maintainers"
   date: 2026-10-26

@@ -682,7 +682,7 @@ export const SITES = [
   },
   {
     "id": "voskhod-2-landing",
-    "display": "Voskhod 2 landing site, taiga north-east of Perm",
+    "display": "Voskhod 2 landing site, taiga north of Perm",
     "class": "feature",
     "world": "earth",
     "lat": 59.5667,
@@ -694,7 +694,7 @@ export const SITES = [
       "Belyayev landing site",
       "Berezniki taiga"
     ],
-    "doing": "Forest and deep snow about 75 km from Perm, where Voskhod 2 came down on 19 March 1965, 386 km off its field. Belyayev and Leonov spent two nights there."
+    "doing": "Forest and deep snow about 180 km north of Perm, where Voskhod 2 came down on 19 March 1965, 386 km off its field. Belyayev and Leonov spent two nights there."
   },
   {
     "id": "edwards-afb-runway-23",
