@@ -1,0 +1,25 @@
+# Space Christmas Tree
+
+> Decorate a 3D Christmas tree among the stars with real spacecraft and planets, then share a link that plays for anyone. Free.
+
+Hang the real International Space Station, Saturn, Voyager or a black hole on a fir tree with real needles, string the lights, light the star, and send it to someone. Your tree plays as a link in any browser, no app and no sign-in needed to watch.
+
+- [Start decorating](https://tree.spaceradar.ai/): the builder (free; sign in to save and share)
+- [Ornaments](https://tree.spaceradar.ai/ornaments/): every ornament, with credits
+- [Credits](https://tree.spaceradar.ai/credits/)
+- [Space Radar 3D map](https://www.spaceradar.ai/)
+
+## Is it free?
+Yes. Watching a shared tree and decorating your own are free with no account. Saving and sharing it need a free Space Radar account. Some extras are part of Pro or Ultra.
+
+## Does it work on a phone?
+Yes, in any recent browser. On a slower phone the tree is drawn more simply so it stays smooth.
+
+## Who can see my tree?
+Only people you send the link to. Shared trees are not listed in search engines. You can stop sharing at any time.
+
+## Where do the spacecraft come from?
+From NASA's 3D Resources and from models Space Radar built from published dimensions, the same ones on our map at www.spaceradar.ai. The credits page lists every one.
+
+## Can friends add to my tree?
+Yes. They can hang a wish with a message. Wishes stay wrapped until the date you choose, 25 December by default.
