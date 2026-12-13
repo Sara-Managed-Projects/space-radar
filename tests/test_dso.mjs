@@ -38,7 +38,7 @@ check(byId('war-and-peace-nebula')?.majAxArcmin === null, 'the War and Peace Neb
 check(byId('antennae-galaxies')?.kind === 'galaxy' && byId('antennae-galaxies')?.typeCode === 'GPair' && byId('antennae-galaxies')?.distLy === 71750000, 'the Antennae are one row, a galaxy pair 71.75 Mly out');
 check(byId('heart-nebula')?.distLy === 7000 && byId('soul-nebula')?.distLy === 7500, 'the Heart and Soul at their infoboxes\' 7 000 and 7 500 ly');
 const hand22 = doc.objects.filter((o) => /read 2026-09-22/.test(o.distanceSource || ''));
-check(hand22.length === 30 && hand22.every((o) => typeof o.why === 'string' && o.why.length <= 160), `the thirty rows still read 2026-09-22 (NGC 6397's distance moved to Baumgardt & Vasiliev 2021, internal #291) each carry a why of 160 characters or fewer (${hand22.length})`);
+check(hand22.length === 29 && hand22.every((o) => typeof o.why === 'string' && o.why.length <= 160), `the twenty-nine rows still read 2026-09-22 (NGC 6397's distance moved to Baumgardt & Vasiliev 2021, internal #291; the Butterfly's to Meaburn et al., 2026-12-12) each carry a why of 160 characters or fewer (${hand22.length})`);
 check(doc.openNgcTotal > 13000, `the file says how many OpenNGC objects exist without a distance (${doc.openNgcTotal})`);
 const m31 = doc.objects.find((o) => o.id === 'm31');
 check(m31 && m31.distLy === 2540000 && m31.distLyLow === 2430000 && m31.kind === 'galaxy' && m31.common === 'Andromeda Galaxy', 'M31 is Andromeda, 2.43-2.65 Mly, a galaxy');

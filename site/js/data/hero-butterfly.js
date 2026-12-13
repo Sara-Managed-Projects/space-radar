@@ -13,7 +13,7 @@ export const HERO = {
   },
   "frame": {
     "units_ly": 1,
-    "distance_ly": 3400,
+    "distance_ly": 3816,
     "ra_deg": 258.4342,
     "dec_deg": -37.1044,
     "axes": "x west, y north, z toward the Sun; the hidden central white dwarf at the origin"
@@ -32,7 +32,7 @@ export const HERO = {
       "kind": "model",
       "what": "Modelled by Space Radar, not fitted to spectra: two open lobes whose walls widen from the waist, their axis 12.8 degrees off the plane of the sky",
       "axis_pa_deg": 276.0,
-      "source": "Szyszka, C., Zijlstra, A. A. & Walsh, J. R. 2011, The expansion proper motions of the planetary nebula NGC 6302 from Hubble Space Telescope imaging, MNRAS 416, 715 (https://arxiv.org/abs/1105.2823); Meaburn, J., Lopez, J. A., Steffen, W., Graham, M. F. & Holloway, A. J. 2005, The Hubble-Type Outflows from the High-Excitation, Polypolar Planetary Nebula NGC 6302, AJ 130, 2303 (https://arxiv.org/abs/astro-ph/0507675); Peretto, N. et al. 2007, The massive expanding molecular torus in the planetary nebula NGC 6302, A&A 473, 207 (https://arxiv.org/abs/0706.2383)"
+      "source": "Szyszka, C., Zijlstra, A. A. & Walsh, J. R. 2011, The expansion proper motions of the planetary nebula NGC 6302 from Hubble Space Telescope imaging, MNRAS 416, 715 (https://arxiv.org/abs/1105.3381); Meaburn, J., Lopez, J. A., Steffen, W., Graham, M. F. & Holloway, A. J. 2005, The Hubble-Type Outflows from the High-Excitation, Polypolar Planetary Nebula NGC 6302, AJ 130, 2303 (https://arxiv.org/abs/astro-ph/0507675); Peretto, N. et al. 2007, The massive expanding molecular torus in the planetary nebula NGC 6302, A&A 473, 207 (https://arxiv.org/abs/0706.2383)"
     }
   ],
   "colours": {
@@ -45,15 +45,16 @@ export const HERO = {
     "reconstruction"
   ],
   "sources": [
-    "Szyszka, C., Zijlstra, A. A. & Walsh, J. R. 2011, The expansion proper motions of the planetary nebula NGC 6302 from Hubble Space Telescope imaging, MNRAS 416, 715 (https://arxiv.org/abs/1105.2823)",
+    "Szyszka, C., Zijlstra, A. A. & Walsh, J. R. 2011, The expansion proper motions of the planetary nebula NGC 6302 from Hubble Space Telescope imaging, MNRAS 416, 715 (https://arxiv.org/abs/1105.3381)",
     "Meaburn, J., Lopez, J. A., Steffen, W., Graham, M. F. & Holloway, A. J. 2005, The Hubble-Type Outflows from the High-Excitation, Polypolar Planetary Nebula NGC 6302, AJ 130, 2303 (https://arxiv.org/abs/astro-ph/0507675)",
+    "Meaburn, J., Lloyd, M., Vaytet, N. M. H. & Lopez, J. A. 2008 (the paper Szyszka et al. 2011 cite as Meaburn et al. 2008), Hubble-type outflows of the high-excitation, poly-polar planetary nebula NGC 6302, from expansion proper motions (https://arxiv.org/abs/0711.4359)",
     "Peretto, N. et al. 2007, The massive expanding molecular torus in the planetary nebula NGC 6302, A&A 473, 207 (https://arxiv.org/abs/0706.2383)"
   ],
   "review": {
     "data_vs_model": "From the photograph: places on the sky, colours, light. Modelled: every depth (two open lobes whose walls widen from the waist, their axis 12.8 degrees off the plane of the sky)",
     "geometry": "Modelled: two open lobes whose walls widen from the waist, their axis 12.8 degrees off the plane of the sky",
     "colours": "The photograph's own colours, its makers' choice. The Measured look shows grey",
-    "distance": "3 400 ly, the record's: 1.04 +/- 0.16 kpc from HST expansion parallax (Szyszka, Zijlstra & Walsh 2011)",
+    "distance": "3 800 ly, the record's: 1.17 +/- 0.14 kpc from the expansion proper motions of fifteen knots (Meaburn, Lloyd, Vaytet & Lopez, arXiv:0711.4359). A later value from the same group than the 1.04 +/- 0.16 kpc (3 400 ly) of Meaburn et al. 2005",
     "credits": "CREDITS.md, Planetary nebulae and a wind bubble from photographs (2026-11-30)",
     "by": "Space Radar maintainers",
     "date": "2026-11-30",

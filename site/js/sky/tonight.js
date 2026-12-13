@@ -38,6 +38,11 @@ const DEG = 180 / Math.PI;
 /** The lowest peak offered as "the next one" for this observer. */
 export { minPeakDeg } from './passpick.js';
 
+// What to say as the top of the arc: the highest VISIBLE point when the real top is in Earth's shadow or in a sky too bright (sky/passes.js shownPeak, kept inline so this file stays light).
+function shownPeakEl(p) {
+  return p.visible === true && (p.sunlitAtPeak === false || p.observerDarkAtPeak === false) && Number.isFinite(p.visiblePeakEl) ? p.visiblePeakEl : p.peakEl;
+}
+
 /** The passes that may be offered (sky/passpick.js offerable). */
 export function guessFilter(passes, observer) {
   return offerable(passes, observer);
@@ -162,15 +167,15 @@ export function tonightWords(state) {
       time: timeText.hhmm(p.startMs),
       from: compassWords(p.startAz * DEG),
       to: compassWords(p.endAz * DEG),
-      fists: fistsWords(p.peakEl * DEG),
-      deg: fmt.int(p.peakEl * DEG),
+      fists: fistsWords(shownPeakEl(p) * DEG),
+      deg: fmt.int(shownPeakEl(p) * DEG),
       mins: fmt.int(minutes),
     });
     out.parts = {
       name: nameOf(p),
       what,
       time: timeText.hhmm(p.startMs),
-      deg: t(T.degrees, { deg: fmt.int(p.peakEl * DEG) }),
+      deg: t(T.degrees, { deg: fmt.int(shownPeakEl(p) * DEG) }),
       mins: fmt.int(minutes),
       path: t(T.path, { from: compassWords(p.startAz * DEG), to: compassWords(p.endAz * DEG) }),
     };
