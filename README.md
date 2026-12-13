@@ -19,7 +19,7 @@ Free, open source, no account needed. It tells you what is measured and what is 
 </div>
 
 Space Radar draws the Earth with today's clouds and about 17 000 satellites where they are this
-minute, the rockets about to launch, the planets and their moons, the ground where spacecraft landed
+minute, every tracked piece of debris and spent rocket body on its catalogue orbit, the rockets about to launch, the planets and their moons, the ground where spacecraft landed
 on the Moon and Mars, tonight's sky over your own street, 2.5 million stars in 3D, and the black
 holes the Event Horizon Telescope photographed. Narrated trips fly the camera for you. Every position
 is worked out in your browser from public data, and every picture says whether it is measured,
@@ -36,9 +36,10 @@ cd space-radar && python3 -m http.server 8177 --directory site      # then open 
 ```
 
 33 narrated trips (248 stops), 109 389 stars from HYG plus 2 411 200 more from AT-HYG, 51 star
-systems to fly into, every planet and 21 moons (20 of them with a real map), and more than 340
-spacecraft and shape models. The [long version](#run-it-locally) covers Windows, classrooms and
-running with no internet.
+systems to fly into, every planet and 21 moons (20 of them with a real map) and 439 smaller ones, and 357
+spacecraft and shape models (221 of them built by us). The [long version](#run-it-locally) covers Windows, classrooms and
+running with no internet. Every number on this page is counted from the registries by
+`scripts/count_facts.py`, and [docs/HEADLINE_FACTS.md](docs/HEADLINE_FACTS.md) says what each one counts.
 
 **Follow:** [YouTube](https://www.youtube.com/@SpaceRadar_ai) ·
 [Instagram](https://www.instagram.com/spaceradar.ai/) ·
@@ -60,16 +61,19 @@ drawn from a model rather than a measurement, the app says so on screen, and so 
 <img src="assets/screenshots/launch.webp" alt="A Falcon 9 lifting off into the night in a cloud of steam, from the Moment of the first booster landing; the flame and steam are drawn, the times are the published ones">
 <h3>Live satellites and launches</h3>
 About 17 000 satellites, worked out in your browser from CelesTrak's orbital elements with SGP4:
-the space stations and who is aboard, Starlink trains, debris clouds, and when each one passes over
-you. A countdown chip names the next launch; twelve narrated Moments replay famous flights, from
+the space stations and who is aboard, Starlink trains, and when each one passes over you. One layer
+draws every tracked piece of debris and spent rocket body (about 14 600 on 12 December 2026, from
+CelesTrak's SATCAT), and Ops lists the most probable of the week's predicted close approaches from CelesTrak's SOCRATES Plus,
+with CelesTrak's own figures: Space Radar computes no probability of its own. A countdown chip names the next launch; twelve narrated Moments replay famous flights, from
 Sputnik 1 to the first Falcon 9 landing.
 </td>
 <td width="50%" valign="top">
 <img src="assets/screenshots/iss.webp" width="49%" alt="The International Space Station close up in sunlight, its solar arrays spread, the Earth's limb behind it"> <img src="assets/screenshots/tiangong.webp" width="49%" alt="China's Tiangong space station close up over Japan, its two pairs of solar arrays spread">
 <h3>3D models of real spacecraft</h3>
-More than 340 spacecraft and shape models: NASA's own where they exist, and the rest built from
-published dimensions and photographs. Select the ISS, Tiangong, Hubble or a Starlink and it is drawn
-where it is now, lit by the Sun as it is now. The models are free to use at
+357 spacecraft and shape models: 221 built by us from published dimensions and photographs, 18 more
+shapes of ours for a kind of object, and 118 files from NASA and other space agencies, used where an
+agency has published one. Select the ISS, Tiangong, Hubble or a Starlink and it is drawn
+where it is now, lit by the Sun as it is now. The 221 we built are free to use at
 <a href="https://models.spaceradar.ai">models.spaceradar.ai</a>.
 </td>
 </tr>
@@ -77,9 +81,10 @@ where it is now, lit by the Sun as it is now. The models are free to use at
 <td valign="top">
 <img src="assets/screenshots/saturn.webp" alt="Saturn backlit by the Sun, its rings glowing and its night side dark">
 <h3>The planets and their moons</h3>
-Every planet and 21 moons (20 of them with a real map), placed by an ephemeris for the instant on
-the clock. Look inside sixteen worlds, set the sizes from true scale to a classroom orrery, and fly
-to Pluto, Voyager 1 or the edge of the heliosphere.
+Every planet and 21 moons (20 of them with a real map), and 439 smaller moons on their JPL orbits,
+placed by an ephemeris for the instant on the clock. Look inside sixteen worlds, set the sizes from
+true scale to a classroom orrery, and fly to Pluto, Voyager 1 or the edge of the heliosphere: 25 full
+trajectories from JPL Horizons (24 spacecraft and the asteroid Apophis), where a flyby moves the clock.
 </td>
 <td valign="top">
 <img src="assets/screenshots/moon-ground.webp" width="49%" alt="Standing on the measured ground at Apollo 17's landing site in the Taurus-Littrow valley, the lunar module on the grey plain and the massifs behind it"> <img src="assets/screenshots/mars-jezero.webp" width="49%" alt="Perseverance on the floor of Jezero crater under Mars's hazy sky, the Sun low in the dust">
@@ -109,9 +114,9 @@ controls say whose reading each one is.
 <td valign="top">
 <img src="assets/screenshots/stars-3d.webp" alt="The Sun's neighbourhood from 50 light-years out: the stars in 3D, the ones with known planets marked green and brown dwarfs pink, The Sun, Procyon and Epsilon Eridani labelled">
 <h3>2.5 million stars in 3D</h3>
-HYG's 109 389 stars and AT-HYG's 2 411 200 more, each at its measured distance, fetched round the
-camera as you fly. Leave the Solar System, look back from 50 light-years, and fly into any of 51
-star systems.
+HYG's 109 389 stars and AT-HYG's 2 411 200 more (distances mostly from Gaia DR3), each at its
+measured distance, fetched round the camera as you fly, and 6 423 exoplanets at their stars. Leave
+the Solar System, look back from 50 light-years, and fly into any of 51 star systems.
 </td>
 <td valign="top">
 <img src="assets/screenshots/nebula.webp" alt="The Helix Nebula drawn in 3D at its true place, 655 light-years away: a blue inner disc and an orange outer ring, a reconstruction from a published study">
@@ -141,7 +146,7 @@ your clicker.
 <td valign="top">
 <img src="assets/screenshots/lab.webp" alt="The Lab's Gravity Slingshot Steal simulator: a probe swinging past Jupiter, its speed against the Sun, and a note on what is and is not to scale">
 <h3>The Lab</h3>
-106 tiny simulators, one idea each, every number quoted from its source: orbits near a black hole,
+107 tiny simulators, one idea each, every number quoted from its source: orbits near a black hole,
 the rocket equation, a gravity slingshot, the seasons. Each is tagged by age and curriculum, and
 <a href="docs/ADD_A_SIMULATOR.md">you can add one</a> in a single HTML file.
 </td>
@@ -198,6 +203,8 @@ pixels.
 - **Offline.** After one visit it works with no connection and installs like an app. Each
   [release](https://github.com/Sara-Managed-Projects/space-radar/releases) is a zip with a saved copy
   of the data that starts with no internet, for a classroom or a museum.
+- **The sky from the ground.** Any place and time, with HYG's 109 389 stars and 435 144 fainter ones to
+  magnitude 10.5, seen through a model of the air.
 - **Live Earth.** Clouds, storms, lightning and the aurora, fires, volcanoes and icebergs from NASA's
   EONET, the wind from NOAA's GFS, and today's sunspot groups.
 
