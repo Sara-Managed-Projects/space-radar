@@ -25,7 +25,7 @@ for (const id of ['moon', 'mars', 'saturn']) {
   rig.restoreState(home, 0);
   await sleep(2000); await frame(); await frame();
   const rows = [];
-  const marks = [0.25, 0.5, 0.75];
+  const marks = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
   const t0 = performance.now();
   let last = t0;
   const gaps = [];

@@ -55,7 +55,49 @@ for (const hop of F.HOPS) {
 const secs = (name) => rows.find((r) => r.hop.name.startsWith(name)).b.seconds;
 check(secs('the station to the Moon') < secs('the station to Mars') + 1e-9 && secs('the station to Mars') <= secs('Mercury to Neptune') + 1e-9,
   'the farther the hop, the longer the flight');
-check(gentler >= 3, `the Moon and the planets are under the ceiling, so their lengths differ by distance (${gentler})`);
+check(gentler >= 2, `the Moon and Saturn's hop come in under the ceiling, so lengths still differ by distance (${gentler})`);
+check(P.TAP_MS[1] <= 5000 && secs('the station to the Moon') < 4.5, `about four seconds to the Moon, five at most to anywhere (lead's review, #1698): ${secs('the station to the Moon').toFixed(1)} s`);
+
+// Any input on the way lands a paced flight at once (lead's review, #1698): flyTo's finishOnInput, on the real rig.
+{
+  const THREE = await import(join(ROOT, 'site/vendor/three.module.min.js'));
+  const { createCameraRig } = await import(join(ROOT, 'site/js/scene/camera.js'));
+  const stub = () => {
+    const on = new Map();
+    return { style: {}, clientWidth: 800, clientHeight: 600,
+      addEventListener(k, fn) { if (!on.has(k)) on.set(k, []); on.get(k).push(fn); }, removeEventListener() {},
+      dispatchEvent() { return true; }, setPointerCapture() {}, releasePointerCapture() {},
+      getBoundingClientRect() { return { left: 0, top: 0, width: 800, height: 600 }; },
+      fire(k, e) { for (const fn of on.get(k) || []) fn({ preventDefault() {}, ...e }); } };
+  };
+  const flyHalf = (finishOnInput) => {
+    const dom = stub();
+    const cam = new THREE.PerspectiveCamera(50, 800 / 600, 1e-4, 1e12);
+    const rig = createCameraRig(cam, dom, { worldRadius: 0, keyTarget: null, minDistance: 1e-6 });
+    rig.flyTo({ targetScene: { x: 0, y: 0, z: 0 }, distance: 10, ms: 0 });
+    rig.update(0.1);
+    let how = null;
+    const to = { x: 1e6, y: 0, z: 0 };
+    rig.flyTo({ targetScene: to, distance: 5, ms: 900, path: (info) => P.tapPath(info), finishOnInput, onArrive: (r) => { how = r; }, onCancel: (r) => { how = r; } });
+    for (let i = 0; i < 60; i++) rig.update(1 / 60); // a second of a several-second flight
+    const midway = rig.state.flying;
+    dom.fire('pointerdown', { pointerId: 1, pointerType: 'touch', clientX: 400, clientY: 300 });
+    dom.fire('pointermove', { pointerId: 1, pointerType: 'touch', clientX: 440, clientY: 300, buttons: 1 });
+    dom.fire('pointerup', { pointerId: 1, pointerType: 'touch', clientX: 440, clientY: 300 });
+    const s = rig.saveState();
+    return { midway, how, flying: rig.state.flying, target: s.target, distance: s.distance, rig };
+  };
+  const a = flyHalf(true);
+  check(a.midway, 'the paced flight was still on its way when the hand came');
+  check(!a.flying && a.how === 'done' && Math.abs(a.target.x - 1e6) < 1 && Math.abs(a.distance - 5) < 1e-3,
+    `a drag on the way lands it at once at its destination, as arrived (${a.how}, target x ${a.target.x.toFixed(0)}, distance ${a.distance.toFixed(3)})`);
+  const b = flyHalf(false);
+  check(!b.flying && b.how === 'cancelled' && b.target.x < 1e6 - 1, 'without finishOnInput a flight ends where it is, as before');
+  const c = flyHalf(true);
+  c.rig.flyTo({ targetScene: { x: 0, y: 0, z: 0 }, distance: 10, ms: 0 });
+  check(c.rig.finishFlight() === false, 'finishFlight with nothing flying does nothing');
+}
+
 
 // The seams.
 const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
@@ -63,7 +105,9 @@ check(/const paced = opts\.paced === true \|\| opts\.from === 'pick';/.test(main
 check(/const tapPath = paced && !flight \? wantFlightPlan\(\) : null;/.test(main), 'main.js: only a paced selection without a shot of its own asks for the curve');
 check(/hopTo\(hit, undefined, undefined, true\)/.test(main), 'main.js: a double tap keeps the paced flight (review of the first draft)');
 check(/!\(paced && cameraRig\.state\.flying\)\) flyToRecord/.test(main), "main.js: a star's late width does not restart a paced flight mid-way");
-check(/via \? \{ path: via \} : tapPath \? \{ path: tapPath \} : \{\}/.test(main), "main.js: the deep sky's own route through a parent comes first");
+check(/tapPath \? \{ path: tapPath, finishOnInput: true \}/.test(main), "main.js: a paced selection's flight finishes on any input");
+check(/if \(paced && record && record === selected && cameraRig\.state\.flying && cameraRig\.finishFlight\(\)\) return;/.test(main), 'main.js: chosen again on the way (a second tap), there at once');
+check(/via \? \{ path: via \} : tapPath \? \{ path: tapPath, finishOnInput: true \} : \{\}/.test(main), "main.js: the deep sky's own route through a parent comes first");
 check(!/^import[^;]*driftplan/m.test(main) && /import\('\.\/ui\/driftplan\.js'\)/.test(main), 'main.js: the planner is imported lazily, off the first visit');
 check(/afterFirstVisit\(FLIGHTPLAN_IMPORT_MS, \(\) => wantFlightPlan\(\)\)/.test(main) && Number((main.match(/const FLIGHTPLAN_IMPORT_MS = (\d+)/) || [])[1]) > 60000,
   "main.js: without a gesture, fetched only after the first minute the byte budget counts");

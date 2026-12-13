@@ -475,11 +475,12 @@ export function planFlight(hop) {
  * so the long ones were a smear (measured: the scale changed 100 to 700 times e a second). The drift's
  * own length for the curve is for somebody watching (16 s to the Moon, 20 to Mars, 44 between stars);
  * whoever tapped is waiting for an answer. So a selection flies it in TAP_SHARE of that time, no
- * shorter than TAP_MS[0] and no longer than TAP_MS[1]: the Moon in about six seconds, Mars in eight,
- * and the order of the distances kept. A short hop gets null, and flies its 900 ms as before.
+ * shorter than TAP_MS[0] and no longer than TAP_MS[1]: the Moon in about four seconds, Mars and
+ * Neptune in five (the lead's review, #1698). Any input on the way lands it at once (main.js
+ * finishOnInput). A short hop gets null, and flies its 900 ms as before.
  */
-export const TAP_MS = [1600, 9000];
-export const TAP_SHARE = 0.4;
+export const TAP_MS = [1600, 5000];
+export const TAP_SHARE = 0.25;
 /** The rig's `path` for a selection: planFlight at the steady pace, its length scaled to the tap's. */
 export function tapPath(hop) {
   const plan = planFlight({ ...hop, pace: 'steady', least: 1, most: 1e9 });

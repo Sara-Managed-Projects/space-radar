@@ -1767,6 +1767,8 @@ export async function boot({ setStatus } = {}) {
   function select(record, opts = {}) {
     // A visitor's own choice (a tap, a search, the Next list, the card's Fly to it) flies a long hop paced by distance.
     const paced = opts.paced === true || opts.from === 'pick';
+    // Chosen again while its paced flight is on the way (a second tap, the same search result): there at once.
+    if (paced && record && record === selected && cameraRig.state.flying && cameraRig.finishFlight()) return;
     // A tap on something that is only BEHIND the stage (pickrank.js tier): its card, and nothing moves, not the stage, not the camera, not a follow.
     if (opts.cardOnly) opts = { ...opts, fly: false };
     // 0079 r15-a45: a star with a direction and no distance has no place to fly to, and the map does not make one up: the card opens, the camera stays.
@@ -2082,7 +2084,7 @@ export async function boot({ setStatus } = {}) {
       // file is drawn, a short move to a camera a few degrees over its ground with that ground's up as the screen's, so a
       // lander on its side near the pole is seen lying on it rather than against the sky with its ground above it.
       const met = !flight ? lowArrival(record) : null;
-      cameraRig.flyTo({ ...shotTo(pos, limb ? limb.distance : distance), ...(via ? { path: via } : tapPath ? { path: tapPath } : {}), targetScene: pos, distance: limb ? limb.distance : distance, tilt: limb ? limb.tilt : fromHere, polar: hostPolar, offset: lit || undefined, ms, onArrive: met ? (reason) => met(reason, limb ? limb.distance : distance) : settle });
+      cameraRig.flyTo({ ...shotTo(pos, limb ? limb.distance : distance), ...(via ? { path: via } : tapPath ? { path: tapPath, finishOnInput: true } : {}), targetScene: pos, distance: limb ? limb.distance : distance, tilt: limb ? limb.tilt : fromHere, polar: hostPolar, offset: lit || undefined, ms, onArrive: met ? (reason) => met(reason, limb ? limb.distance : distance) : settle });
     }
     // Following something standing on the Moon is following the Moon, which crosses its own
     // radius in about half an hour, so its centre is re-taught with every tick of the target.
