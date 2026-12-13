@@ -183,19 +183,6 @@ Object.assign(COPY, {
     note: 'Our lamp, not the real light.',
   },
 
-  // Night at a landing site on the Moon (ui/cards.js nightBlock, public #1694). {deg} is how far the Sun is below the site's
-  // horizon, {when} a time from now (inWords: "in 6 days"), {n} how many times brighter earthshine is drawn than a camera would
-  // catch it (scene/worlds.js earthshineGainAt).
-  night: {
-    line: 'Night at this site: the Sun is {deg}° below its horizon, and rises {when}.',
-    unknown: 'later',
-    earthshine: 'Until then the ground is lit by earthshine, the Earth’s own light, drawn {n} times brighter than a camera would catch it, about as an eye used to the dark sees it.',
-    earthshinePlain: 'Until then the ground is lit by earthshine, the Earth’s own light.',
-    farSide: 'The Earth is below this site’s horizon, so no earthshine reaches it: the night is dark.',
-    go: 'Go to sunrise',
-    goTitle: 'Move the clock to the next sunrise at this site',
-  },
-
   // The frame kept round a followed world (scene/frame.js, internal #668): pressed, the camera turns with the ground.
   frame: {
     label: 'Turn with it',

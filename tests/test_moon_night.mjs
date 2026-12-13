@@ -55,30 +55,32 @@ check(/lit\.id === 'moon'/.test(hsrc) && /M\.setEarthLight\(/.test(hsrc) && /set
 // ---- night and sunrise
 const WF = await imp('site/js/sky/worldframe.js');
 const C = await imp('site/js/ui/cards.js');
+const CN = await imp('site/js/ui/cardnight.js');
 const T0 = Date.parse('2026-12-12T21:12:44Z');
 const apollo11 = { world: 'moon', latDeg: 0.67416, lonDeg: 23.47314 };
 const change4 = { world: 'moon', latDeg: -45.4561, lonDeg: 177.5885 };
-const a = C.nightAt(WF, apollo11, T0);
+const a = CN.nightAt(WF, apollo11, T0);
 check(a && Math.abs(a.sunDeg - -21.8) < 1.5, `Apollo 11 at night then, the Sun ${a ? a.sunDeg.toFixed(1) : '?'} degrees (the probe measured -21.8)`);
 check(a && a.earthUp, 'the Earth is up over Apollo 11: earthshine');
 check(a && a.riseMs > T0 && a.riseMs - T0 < 16 * 86400e3, `its sunrise within a lunar night: ${a ? ((a.riseMs - T0) / 86400e3).toFixed(1) : '?'} days`);
 if (a && a.riseMs) {
   const v = WF.worldBodyView('sun', a.riseMs, apollo11);
   check(Math.abs(v.altDeg + v.diameterDeg / 2) < 0.05, `at that sunrise the Sun's upper edge is on the horizon (${(v.altDeg + v.diameterDeg / 2).toFixed(3)} degrees)`);
-  check(C.nightAt(WF, apollo11, a.riseMs + 3600e3) === null, 'an hour after it, no longer night');
+  check(CN.nightAt(WF, apollo11, a.riseMs + 3600e3) === null, 'an hour after it, no longer night');
 }
-check(C.nightAt(WF, change4, T0) === null, "Chang'e 4 in daylight then (the probe measured +32.4)");
+check(CN.nightAt(WF, change4, T0) === null, "Chang'e 4 in daylight then (the probe measured +32.4)");
 const half = T0 + 14.77 * 86400e3;
-const c = C.nightAt(WF, change4, half);
+const c = CN.nightAt(WF, change4, half);
 check(c && !c.earthUp, "Chang'e 4 half a lunation later: night, and the Earth below its horizon (the far side's dark)");
 
 // ---- the card's block and its words
 check(C.nightBlock({ id: 'x', klass: 'site', meta: { world: 'mars', latDeg: 1, lonDeg: 2 } }, {}) === null, 'a site on Mars: no Moon night block');
 check(C.nightBlock({ id: 'x', klass: 'satellite', meta: {} }, {}) === null, 'not a site: none');
 const csrc = read('site/js/ui/cards.js');
-check(/const night = nightBlock\(record, ctx\);/.test(csrc) && /data-action', 'go-sunrise'/.test(csrc), 'the card builds the block, with Go to sunrise');
+const nsrc = readFileSync(join(ROOT, 'site/js/ui/cardnight.js'), 'utf8');
+check(/const night = nightBlock\(record, ctx\);/.test(csrc) && /import\('\.\/cardnight\.js'\)/.test(csrc) && /data-action', 'go-sunrise'/.test(nsrc), 'the card builds the block from ui/cardnight.js, fetched for a site on the Moon, with Go to sunrise');
 const KEYS = ['line', 'unknown', 'earthshine', 'earthshinePlain', 'farSide', 'go', 'goTitle'];
-const en = (await imp('site/js/copy/en.later.js'));
+const en = (await imp('site/js/copy/en.night.js'));
 const enNight = (en.COPY_LATER || en.default || {}).night || (await imp('site/js/copy/en.js')).COPY.night;
 check(enNight && KEYS.every((k) => typeof enNight[k] === 'string'), 'English has every key');
 for (const lang of ['ru', 'uk', 'de', 'fr', 'es', 'pt', 'zh', 'hi', 'he', 'ar']) {

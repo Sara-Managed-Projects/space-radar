@@ -1916,61 +1916,25 @@ export function routeWantsFlood(record) {
   return !!(entry && entry.flood === true);
 }
 
-/** The switch and its note, or nothing. Exported for the test. */
 /**
- * NIGHT AT A SITE ON THE MOON (public #1694). A visitor flown to a landing site where it is lunar night saw a near-black scene
- * and nothing saying why. When the Sun is below the site's horizon at the clock's moment, the card says so: how far below, when
- * it rises again (sky/worldframe.js nextRiseSet, the app's own ephemeris and the IAU's rotation of the Moon), and what lights
- * the scene meanwhile: earthshine, drawn so many times brighter than a camera would catch it, where the Earth is above the
- * horizon; nothing, on the far side. "Go to sunrise" moves the clock there. Filled when worldframe.js has loaded (it is not in
- * the boot graph); an empty block stays hidden. Exported for the test.
+ * NIGHT AT A SITE ON THE MOON (public #1694): the card says so, with the sunrise and what lights the scene meanwhile
+ * (ui/cardnight.js, fetched only for a site on the Moon, with its words and sky/worldframe.js). An empty block stays hidden.
+ * Exported for the test.
  */
 export function nightBlock(record, ctx) {
   const m = meta(record);
   if (!record || record.klass !== 'site' || pick(m, 'world') !== 'moon') return null;
   const lat = Number(pick(m, 'latDeg')), lon = Number(pick(m, 'lonDeg'));
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
-  const N = COPY.night;
-  if (!N) return null;
   const box = el('div', 'sr-card__night');
   box.hidden = true;
   let tNow = Date.now();
   try { tNow = ctx.clock.now(); } catch { /* the wall clock */ }
-  const place = { world: 'moon', latDeg: lat, lonDeg: lon };
-  box.ready = import('../sky/worldframe.js').then((W) => {
-    const s = nightAt(W, place, tNow);
-    if (!s) return null;
-    const lines = [t(N.line, { deg: fmt.int(Math.round(-s.sunDeg)), when: s.riseMs ? inWords(s.riseMs - tNow) : N.unknown })];
-    let gain = 0;
-    try { const e = ctx && ctx.worlds && ctx.worlds.earthshine ? ctx.worlds.earthshine() : null; gain = e && e.gain > 0 ? e.gain : 0; } catch { gain = 0; }
-    const n = Math.round(gain / 10) * 10;   // never "0 times": no gain known, the plain line
-    lines.push(s.earthUp ? (n > 0 ? t(N.earthshine, { n: fmt.int(n) }) : N.earthshinePlain) : N.farSide);
-    box.appendChild(el('p', 'sr-card__note', lines.join(' ')));
-    if (s.riseMs) {
-      const go = el('button', 'ui-btn ui-btn--sm', N.go);
-      go.type = 'button';
-      go.title = N.goTitle;
-      go.setAttribute('data-action', 'go-sunrise');
-      go.addEventListener('click', () => { try { ctx.clock.goTo(s.riseMs + 30 * 60e3); } catch { /* no clock: nothing to move */ } });
-      box.appendChild(go);
-    }
-    box.hidden = false;
-    return s;
-  }).catch(() => null);
+  box.ready = import('./cardnight.js').then((N) => N.fillNight(box, { world: 'moon', latDeg: lat, lonDeg: lon }, ctx, tNow, el)).catch(() => null);
   return box;
 }
 
-/** Is it night at a place on the Moon, and what then. Pure given worldframe.js: {sunDeg, riseMs, earthUp} or null by day. */
-export function nightAt(W, place, tMs) {
-  const sun = W.worldBodyView('sun', tMs, place);
-  if (!sun) return null;
-  // The Sun's upper edge below the true horizon: night (the same edge nextRiseSet rises it by).
-  if (sun.altDeg + sun.diameterDeg / 2 >= 0) return null;
-  const earth = W.worldBodyView('earth', tMs, place);
-  const rise = W.nextRiseSet('sun', place, tMs).rise;
-  return { sunDeg: sun.altDeg, riseMs: Number.isFinite(rise) ? rise : null, earthUp: !!(earth && earth.altDeg > 0) };
-}
-
+/** The switch and its note, or nothing. Exported for the test. */
 export function floodControls(record, ctx) {
   if (!offersFlood(record)) {
     if (floodByRoute) { floodByRoute = false; applyFlood(false, ctx); }
