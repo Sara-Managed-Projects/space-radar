@@ -14,6 +14,9 @@ const t = document.getElementById('sr-ops-tab-reentry');
 if (t) t.click();
 out.seen.close = await until(() => visible('.sr-ops__close .sr-list__row'), 60000);
 out.seen.pro = await until(() => visible('.sr-ops__pro'), 20000);
+// a phone's half sheet shows a few rows: the shorter "With debris" list leaves the line in view
+const chip = [...document.querySelectorAll('.sr-ops__reentry [aria-pressed], .sr-ops__reentry .ui-seg__btn, .sr-ops__reentry .ui-chip')].find((b) => /debris/i.test(b.textContent || ''));
+if (chip) { chip.click(); await settle(800); out.seen.filtered = true; }
 const line = document.querySelector('.sr-ops__pro');
 if (line) {
   line.scrollIntoView({ block: 'center' });
