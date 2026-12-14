@@ -1,5 +1,4 @@
-// tests/test_moon_shadows.mjs -- a moon's shadow on its planet and the planet's on its moon (scene/worlds.js shadowCasters;
-// the Gaia Sky study, REPORT.md item 1).
+// tests/test_moon_shadows.mjs -- a moon's shadow on its planet and the planet's on its moon (scene/worlds.js shadowCasters).
 //
 // Until now only the Earth and the Moon had eclipses on the map. scene/eclipse.js's formula is exact for any pair
 // (tests/test_eclipse.mjs holds its GLSL twin); this holds which pairs are asked, and when, from the map's own ephemeris

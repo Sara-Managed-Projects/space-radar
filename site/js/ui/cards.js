@@ -1935,6 +1935,22 @@ export function nightBlock(record, ctx) {
 }
 
 /** The switch and its note, or nothing. Exported for the test. */
+/**
+ * A MOON IN ITS PLANET'S SHADOW (after public #1701, which draws it dark): the card says so and until when
+ * (ui/cardshadow.js, fetched only for a moon of another planet, with its words). An empty block stays hidden. Exported for the test.
+ */
+export function moonShadowBlock(record, ctx) {
+  if (!record || klassOf(record) !== 'world') return null;
+  const parent = String(pick(meta(record), 'parent') || '');
+  if (!parent || parent === 'sun' || parent === 'earth') return null;
+  const box = el('div', 'sr-card__inshadow');
+  box.hidden = true;
+  let tNow = Date.now();
+  try { tNow = ctx.clock.now(); } catch { /* the wall clock */ }
+  box.ready = import('./cardshadow.js').then((S) => S.fillShadow(box, record, tNow, el)).catch(() => null);
+  return box;
+}
+
 export function floodControls(record, ctx) {
   if (!offersFlood(record)) {
     if (floodByRoute) { floodByRoute = false; applyFlood(false, ctx); }
@@ -3348,6 +3364,9 @@ function render(record, ctx, opts = {}) {
   // task 3 for the deep sky; internal spec 0076 W3-d for moons, planets of other stars and stars).
   const where = whereBlock(record, ctx, m);
   if (where) body.appendChild(where);
+  // A moon of another planet inside that planet's shadow says so (ui/cardshadow.js, after public #1701): a dark Io is not a fault.
+  const shade = moonShadowBlock(record, ctx);
+  if (shade) body.appendChild(shade);
   // b200-f3-stars: begin -- a famous variable's light curve (ui/varcurve.js, forge #142), fetched with the first star card
   if (klassOf(record) === 'star') {
     const varBox = el('div', 'sr-card__varcurve');

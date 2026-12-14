@@ -2034,6 +2034,10 @@ export const COPY = {
     "go": "Zum Sonnenaufgang",
     "goTitle": "Die Uhr auf den nächsten Sonnenaufgang an diesem Ort stellen"
   },
+  "inShadow": {
+    "line": "Im Schatten von {planet} bis {time} Ortszeit ({when}): {planet} verdeckt die Sonne, {name} liegt im Dunkeln.",
+    "lineLong": "Im Schatten von {planet}: {planet} verdeckt die Sonne, {name} liegt im Dunkeln."
+  },
   "frame": {
     "label": "Mitdrehen",
     "title": "Gedrückt dreht sich die Kamera mit dieser Welt, sodass derselbe Boden im Blick bleibt. Nicht gedrückt bleibt sie gegenüber den Sternen stehen."
