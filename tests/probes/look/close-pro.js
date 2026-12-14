@@ -33,7 +33,11 @@ if (line) {
 await settle(1000);
 out.proText = line ? line.textContent : '';
 out.proHref = line && line.querySelector('a') ? line.querySelector('a').getAttribute('href') : '';
-if (!out.seen.pro) out.fail = 'no line about Pro under the close calls';
+out.seen.proAfter = visible('.sr-ops__pro');
+out.seen.credit = visible('.sr-ops__source a[href="https://celestrak.org/SOCRATES/"]');
+if (!out.seen.pro || !out.seen.proAfter) out.fail = 'no line about Pro under the close calls';
+else if (!/\/plan\/\?from=closecalls/.test(out.proHref)) out.fail = `the line links elsewhere: ${out.proHref}`;
+else if (!out.seen.credit) out.fail = 'no CelesTrak credit under the close calls';
 await shot('close-pro');
 out.took.push('close-pro');
 return finish(out);

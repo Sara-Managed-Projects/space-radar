@@ -82,7 +82,7 @@ export function mountReentry(pane, ctx, api) {
     closeBox.appendChild(chips.el);
     if (!closeRows) { closeBox.appendChild(el('p', 'sr-ops__wait', closeRead === false ? R.closeCouldNot : COPY.ops.loading)); return; }
     const rows = closeFilter(closeRows, filter).slice(0, CLOSE_SHOWN);
-    if (!rows.length) { closeBox.appendChild(el('p', 'sr-ops__wait', R.closeNone)); return; }
+    if (!rows.length) { closeBox.appendChild(el('p', 'sr-ops__wait', R.closeNone)); closeTail(); return; }
     const ul = el('ul', 'sr-list sr-ops__close');
     for (const r of rows) {
       const name = `${r.a.name} · ${r.b.name}`;
@@ -91,6 +91,11 @@ export function mountReentry(pane, ctx, api) {
     }
     closeBox.appendChild(ul);
     closeBox.appendChild(el('p', 'sr-card__note', R.closeNote));
+    closeTail();
+  }
+
+  // the credit (legal: on every panel that shows SOCRATES Plus, an empty filter included) and the one line about Pro
+  function closeTail() {
     const credit = el('p', 'sr-card__source sr-ops__source', '');
     const ca = document.createElement('a');
     ca.href = SOCRATES_CREDIT.href;
