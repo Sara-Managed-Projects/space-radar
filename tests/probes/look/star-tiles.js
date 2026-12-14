@@ -28,7 +28,12 @@ for (const [leg, target] of [['out', { x: t0.x + dir.x * 2000 * LY, y: t0.y + di
   for (const [s, wait] of [[0.15, 150], [0.35, 200], [0.7, 350]]) { await sleep(wait); const now = sr.starTiers ? sr.starTiers.state() : {}; await shot(`${leg}-${Math.round(s * 1000)}ms`, `${leg === 'out' ? '2 000 light-years toward Orion' : 'Back by the Sun'}, ${s} s after the jump: ${held()} nodes held, ${now.wanted} wanted, ${now.drawn} star slots drawn`, 0); }
   await sleep(10000);
   const st = sr.starTiers ? sr.starTiers.state() : {};
-  await shot(`${leg}-settled`, `${leg === 'out' ? '2 000 light-years toward Orion' : 'Back by the Sun'}, settled: ${held()} nodes held, ${st.wanted} wanted`, 0);
+  await shot(`${leg}-settled`, `${leg === 'out' ? '2 000 light-years toward Orion' : 'Back by the Sun'}, settled: ${held()} nodes held, ${st.wanted} wanted, ${st.stars} stars`, 0);
+  // Diagnosis: the same frame with every slot's fade forced to done, where the tiles' shader has one.
+  const pts = sr.stars3d && sr.stars3d.group ? sr.stars3d.group.children.find((o) => o.name === 'stars3d:athyg') : null;
+  const born = pts && pts.material.uniforms.uSlotBorn ? pts.material.uniforms.uSlotBorn.value : null;
+  if (born) { born.image.data.fill(-1e6); born.needsUpdate = true; await sleep(800); await shot(`${leg}-nofade`, `${leg}: every slot's fade forced to done`, 0); }
+  out.legs.push({ leg: leg + ':diag', stars: st.stars, drawn: st.drawn, fadeShader: !!born, magLimit: st.magLimit });
   out.legs.push({ leg, uploaded: Number.isFinite(before) ? arrivals() - before : 'not counted on this ref', held: held(), wanted: st.wanted });
 }
 if (out.problems.length) out.fail = out.problems.join('; ');
