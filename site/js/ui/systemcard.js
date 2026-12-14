@@ -54,6 +54,8 @@ export function planetFacts(system, planet, albedo = 0.3) {
     rows.push([R.temperature, t(C.temperature, { k: fmt.int(planet.equilibriumK), c: fmt.int(Math.round(planet.equilibriumK - 273.15)), pct: fmt.int(Math.round(albedo * 100)) })]);
   }
   rows.push([R.zone, planet.circumbinary ? C.zoneNone.twoStars : planet.zone ? C.zone[planet.zone] : C.zoneNone[system.zoneMissing] || C.notMeasured]);
+  // How it is drawn (scene/systems.js MARK_PX, public #1713): the disc true to size, a dot to find it by from far out.
+  if (R.planetMark && C.planetMarkValue) rows.push([R.planetMark, C.planetMarkValue]);
   return { radius, mass, rows };
 }
 
