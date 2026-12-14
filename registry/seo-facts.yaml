@@ -8,6 +8,11 @@
 # the harvester's index, and --check (tests/test_seo_counts.py) refuses one it did not write or one
 # more than 45 days old (forge #89).
 #
+# `debris_counts` is the same kind of block for the headline facts (scripts/count_facts.py headline(); README, the press kit, About,
+# llms.txt): how many pieces of debris and spent rocket bodies the debris layer draws, counted from the saved SATCAT by the map's own
+# rules (site/js/data/satcat.js, via pages/scripts/seo_debris_counts.mjs in the internal repository), with its day. Written by
+# `seo_counts.py --write-debris --satcat <data/v1/celestrak-satcat.json>`; --check refuses it typed or over 45 days old.
+#
 # check_registry.py holds the shape: positive whole numbers, a date, a source line.
 #
 # `family_counts` (internal #110) is the same kind of block for the satellite families' pages (scripts/seo_families.py,
@@ -33,3 +38,10 @@ family_counts:
     beidou: {satellites: 39, counted_by: constellation, height_km: 21529, inclination_deg: 54.2, oldest_working_launch: 2010-01-16}
     iridium: {satellites: 80, counted_by: constellation, height_km: 778, inclination_deg: 86.4, oldest_working_launch: 2017-01-14}
     globalstar: {satellites: 27, counted_by: operator, height_km: 1414, inclination_deg: 52, oldest_working_launch: 2007-05-29}
+debris_counts:
+  as_of: 2026-12-12
+  source: "CelesTrak's SATCAT as the harvester saved it (data/v1/celestrak-satcat.json), counted by the map's own rules (scripts/seo_debris_counts.mjs), written by scripts/seo_counts.py from the harvester's saved catalogue of 2026-12-12"
+  in_orbit: 35075
+  debris: 12347
+  rocket_bodies: 2255
+  drawn: 14602
