@@ -43,12 +43,12 @@ function holds(name, f, { r, h = 900, subjectPx = 260, upDot = 0, room = null, d
   if (room) check(px <= 0.85 * Math.max(room.above, room.below) + 0.5, `${name}: the limb is inside the free band`);
   check(at.cameraR > R * 1.02, `${name}: the camera is outside the world`);
   check(f.distance >= distance - 1e-9 && f.distance >= R * MIN_RADII - 1e-9, `${name}: never nearer than asked, nor than the small-body floor`);
-  // the view keeps MIN_UP_ANGLE off the camera's up, where the picture has no roll
+  // the view keeps MIN_UP_ANGLE_NEAR at least off the camera's up, where the picture has no roll (MIN_UP_ANGLE unless that stood the camera back)
   const a = upDot;
   const b = -Math.sqrt(1 - a * a);
   const tt = -f.tilt; // framing.js's plane runs away from the up
   const along = -(Math.cos(tt) * a + Math.sin(tt) * b);
-  check(Math.acos(Math.min(1, Math.abs(along))) >= MIN_UP_ANGLE - 1e-6, `${name}: the view is ${deg(Math.acos(Math.abs(along)))} deg off the up`);
+  check(Math.acos(Math.min(1, Math.abs(along))) >= F.MIN_UP_ANGLE_NEAR - 1e-6, `${name}: the view is ${deg(Math.acos(Math.abs(along)))} deg off the up`);
 }
 
 // --- the ISS, 420 km up, from the distance its model is drawn at full size -----------------------
@@ -218,6 +218,35 @@ function holds(name, f, { r, h = 900, subjectPx = 260, upDot = 0, room = null, d
   for (const no of [{ seen: true }, { link: true }, { reducedMotion: true }, { embed: true }, { automated: true }, { hidden: true }]) {
     check(openingPlan(no) === null, `no opening when ${Object.keys(no)[0]}`);
   }
+}
+
+// Public #1697: a site on the Moon's equator, framed on a phone with the card up, is met from its own distance, as one
+// 20 degrees north is: Apollo 11 was framed from 1 008 km, 3.2 times Apollo 17's 315. The closer view of the up is taken
+// only when it brings the camera nearer: at every latitude, on a phone and on a desktop, no site is farther than before
+// (review of the first draft: allowed everywhere, sites a few degrees south went from 315 to 630 km).
+{
+  const R = 1.7374, r = R * 1.00001;
+  const phone = { heightPx: 844, room: { above: 160, below: 230 } };
+  const desk = { heightPx: 900, room: null };
+  const at = (upDot, v, angle) => (angle ? F.searchLimbForTest : limbFraming)({ r, R, distance: 0.315, fovDeg: 45, subjectPx: 260 * 1.32, upDot, ...v }, angle);
+  const a11 = at(0.012, phone), a17 = at(0.34, phone);
+  check(a11 && a17 && Math.abs(a11.distance / a17.distance - 1) < 0.01, `a site on the Moon's equator is met from the same distance as one 20 degrees north, on a phone (${a11 ? (a11.distance * 1000).toFixed(0) : '?'} km against ${a17 ? (a17.distance * 1000).toFixed(0) : '?'} km)`);
+  check(a11 && a11.worldBelow, 'with the Moon below it');
+  let worse = 0, better = 0;
+  for (const v of [phone, desk]) {
+    for (let u = -1; u <= 1.0001; u += 0.01) {
+      const now = at(u, v);
+      const before = at(u, v, MIN_UP_ANGLE);
+      if (!before) continue;
+      if (!now || now.distance > before.distance * 1.0001) worse += 1;
+      else if (now.distance < before.distance * 0.9999) better += 1;
+    }
+  }
+  check(worse === 0, `no site at any latitude, on a phone or a desktop, is met from farther than with ${(MIN_UP_ANGLE * 180 / Math.PI).toFixed(0)} degrees alone (${worse} farther, ${better} nearer)`);
+  check(better > 0, 'and some are met nearer');
+  // And the world's name is not drawn across the site's model (the phone's "The Moon" over Apollo 11's lunar module).
+  const L = (await import('node:fs')).readFileSync(new URL('../site/js/ui/labels.js', import.meta.url), 'utf8');
+  check(/if \(standsOn && standsOn !== stage\.worldId\) seen\.add\(standsOn\);/.test(L), "ui/labels.js: a site on another world selected, that world's own label waits");
 }
 
 if (problems.length) { console.error('framing FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }

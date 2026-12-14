@@ -52,6 +52,17 @@ export const LIMB_RANGE_RADII = 28;
 export const DEFAULT_TILT = 0.6;
 /** No view closer than this to the camera's up: along it the picture's roll is undefined. */
 export const MIN_UP_ANGLE = (30 * Math.PI) / 180;
+/**
+ * ... and when that leaves the camera standing back, this much closer to the up is allowed, if it brings the camera
+ * nearer (public #1697). A site on a world's equator has its radial square to the up, and on a phone, with the limb
+ * kept inside the band above the card, its way-up poses at its own distance look 20 to 30 degrees off the up: at 30
+ * the search stood 3.2 times farther back, and Apollo 11 (0.7 degrees from the Moon's equator) was framed from
+ * 1 008 km where Apollo 17 (20 degrees north) is framed from 315. Taken only when it is nearer: allowed everywhere,
+ * it made the search prefer a way-up pose two radii back to a world-above one at a site's own distance, and sites a
+ * few degrees south of the equator went from 315 to 630 km (review of the first draft). 20 degrees still leaves the
+ * roll well defined.
+ */
+export const MIN_UP_ANGLE_NEAR = (20 * Math.PI) / 180;
 /** What a pose with the world above the subject costs, in shares of the half-height. */
 export const WORLD_ABOVE_COST = 0.2;
 /** And one with the subject over the ground rather than against space. */
@@ -106,7 +117,18 @@ export function limbAt(r, R, d, tilt) {
  * Returns { distance, tilt, limb, worldBelow } with `limb` the share of the half-height at which
  * the limb crosses, signed as limbAt's g.
  */
-export function limbFraming({ r, R, distance, fovDeg = 45, heightPx = 800, subjectPx = 260, upDot = 0, room = null } = {}) {
+export function limbFraming(opts = {}) {
+  const wide = searchLimb(opts, MIN_UP_ANGLE);
+  const d0 = opts && opts.distance > 0 && opts.R > 0 ? Math.max(opts.distance, opts.R * MIN_RADII) : NaN;
+  if (!wide || !(wide.distance > d0 * 1.0001)) return wide;
+  const near = searchLimb(opts, MIN_UP_ANGLE_NEAR);
+  return near && near.distance < wide.distance * 0.9999 ? near : wide;
+}
+
+/** limbFraming's search with one up margin, for tests/test_framing.mjs. */
+export function searchLimbForTest(opts, minUpAngle) { return searchLimb(opts, minUpAngle); }
+
+function searchLimb({ r, R, distance, fovDeg = 45, heightPx = 800, subjectPx = 260, upDot = 0, room = null } = {}, minUpAngle = MIN_UP_ANGLE) {
   if (!(R > 0) || !(r > 0) || !(distance > 0) || !(heightPx > 0)) return null;
   if (r > R * LIMB_RANGE_RADII) return null;
   const tanHalf = Math.tan(((fovDeg * Math.PI) / 180) / 2);
@@ -117,7 +139,7 @@ export function limbFraming({ r, R, distance, fovDeg = 45, heightPx = 800, subje
   // The up, in the plane's own axes (x the radial, y the side AWAY from the up): a, b.
   const a = Math.max(-1, Math.min(1, Number.isFinite(upDot) ? upDot : 0));
   const b = -Math.sqrt(1 - a * a);
-  const maxAlong = Math.cos(MIN_UP_ANGLE);
+  const maxAlong = Math.cos(minUpAngle);
   let best = null;
   for (const k of DIST_STEPS) {
     const d = d0 * k;
