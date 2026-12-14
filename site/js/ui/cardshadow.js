@@ -38,7 +38,9 @@ export function shadowAt(id, tMs) {
   let a = tMs;
   let b = null;
   for (let s = tMs + STEP_MS; s <= tMs + LOOK_AHEAD_MS; s += STEP_MS) {
-    if (coverAt(id, s) < IN_SHADOW) { b = s; break; }
+    const c2 = coverAt(id, s);
+    if (c2 === null) break; // past the ephemeris' span: no end is claimed
+    if (c2 < IN_SHADOW) { b = s; break; }
     a = s;
   }
   if (b !== null) {
@@ -47,19 +49,42 @@ export function shadowAt(id, tMs) {
   return { parent: ROW.get(id).parent, untilMs: b };
 }
 
-/** Fill ui/cards.js's hidden block for the moon `record` at `tNow`, and show it; `el` is the card's element maker. */
-export function fillShadow(box, record, tNow, el) {
+/**
+ * Keep ui/cards.js's hidden block for the moon `record` true to the clock: shown with its line while the moon is in the
+ * shadow, hidden otherwise. The clock runs (and fast, and backwards), so it is looked at every TICK_MS while the block is
+ * on the page: the end is worked out once per stay in the shadow, and between it only "in an hour" is written again.
+ * `el` is the card's element maker. Returns {paint, stop} (paint(tMs) for the test).
+ */
+export const TICK_MS = 1000;
+export function fillShadow(box, record, ctx, el) {
   const S = COPY.inShadow;
   if (!S || !record) return null;
-  const s = shadowAt(String(record.id), tNow);
-  if (!s) return null;
-  const bodies = (COPY.sky && COPY.sky.bodies) || {};
-  const planet = bodies[s.parent] || (ROW.get(s.parent) || {}).display || s.parent;
-  const name = record.name || String(record.id);
-  const text = s.untilMs
-    ? t(S.line, { planet, name, time: timeText.hhmm(s.untilMs), when: inWords(s.untilMs - tNow) })
-    : t(S.lineLong, { planet, name });
-  box.appendChild(el('p', 'sr-card__note', text));
-  box.hidden = false;
-  return s;
+  const id = String(record.id);
+  const line = el('p', 'sr-card__note', '');
+  box.appendChild(line);
+  let s = null;      // this stay in the shadow: {parent, untilMs, fromMs}
+  let timer = 0;
+  const clockNow = () => { try { return ctx.clock.now(); } catch { return Date.now(); } };
+  const paint = (tNow) => {
+    // A new stay, or none: when there is none yet, the clock passed its end, or the clock went back before it was found.
+    if (!s || (s.untilMs !== null && tNow >= s.untilMs) || tNow < s.fromMs) {
+      const found = shadowAt(id, tNow);
+      s = found ? { ...found, fromMs: tNow } : null;
+    }
+    if (!s) { box.hidden = true; return null; }
+    const bodies = (COPY.sky && COPY.sky.bodies) || {};
+    const planet = bodies[s.parent] || (ROW.get(s.parent) || {}).display || s.parent;
+    const name = record.name || id;
+    line.textContent = s.untilMs
+      ? t(S.line, { planet, name, time: timeText.hhmm(s.untilMs), when: inWords(s.untilMs - tNow) })
+      : t(S.lineLong, { planet, name });
+    box.hidden = false;
+    return s;
+  };
+  const stop = () => { if (timer) clearInterval(timer); timer = 0; };
+  paint(clockNow());
+  if (typeof setInterval === 'function') {
+    timer = setInterval(() => { if (!box.isConnected) { stop(); return; } paint(clockNow()); }, TICK_MS);
+  }
+  return { paint, stop };
 }

@@ -33,6 +33,35 @@ check(euro >= 1, `Europa goes into Jupiter's shadow within four days (${euro})`)
 check(S.shadowAt('moon', T) === null && S.coverAt('moon', T) === null, 'the Moon: not this line\'s');
 check(S.shadowAt('jupiter', T) === null && S.shadowAt('sun', T) === null && S.shadowAt('nothing', T) === null, 'a planet, the Sun, nothing: none');
 
+// The card's line follows the clock (review of the first draft): shown in the shadow, its "in ..." rewritten as time
+// runs, gone once Io is out, back when the clock goes back into the shadow; a moon that enters the shadow gets it.
+{
+  globalThis.document = globalThis.document || undefined;
+  const make = () => ({ hidden: true, isConnected: true, kids: [], appendChild(n) { this.kids.push(n); } });
+  const el = (tag, cls, text) => ({ tag, className: cls, textContent: text });
+  let now = T;
+  const ctx = { clock: { now: () => now } };
+  const box = make();
+  const f = S.fillShadow(box, { id: 'io', name: 'Io' }, ctx, el);
+  f.stop();
+  const line = box.kids[0];
+  check(!box.hidden && /Jupiter/.test(line.textContent) && /Io/.test(line.textContent), `in the shadow, the line shows: "${line.textContent}"`);
+  const first = line.textContent;
+  now = T + 30 * 60e3; f.paint(now);
+  check(!box.hidden && line.textContent !== first, 'half an hour on, its "in ..." is rewritten');
+  now = io.untilMs + 60e3; f.paint(now);
+  check(box.hidden, 'past the end, hidden');
+  now = T; f.paint(now);
+  check(!box.hidden, 'the clock taken back into the shadow: shown again');
+  const box2 = make();
+  now = Date.UTC(2027, 0, 10, 1, 0); // before Io went in (01:35 on the gate)
+  const g = S.fillShadow(box2, { id: 'io', name: 'Io' }, ctx, el);
+  g.stop();
+  check(box2.hidden, 'before the eclipse, nothing');
+  now = T; g.paint(now);
+  check(!box2.hidden, 'and once the clock runs into it, the line comes');
+}
+
 const C = readFileSync(join(ROOT, 'site/js/ui/cards.js'), 'utf8');
 check(/const shade = moonShadowBlock\(record, ctx\);/.test(C) && /import\('\.\/cardshadow\.js'\)/.test(C), 'the card builds the block and fetches ui/cardshadow.js for it');
 check(/parent === 'sun' \|\| parent === 'earth'\) return null;/.test(C), 'only for a moon of another planet');

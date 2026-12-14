@@ -1934,7 +1934,6 @@ export function nightBlock(record, ctx) {
   return box;
 }
 
-/** The switch and its note, or nothing. Exported for the test. */
 /**
  * A MOON IN ITS PLANET'S SHADOW (after public #1701, which draws it dark): the card says so and until when
  * (ui/cardshadow.js, fetched only for a moon of another planet, with its words). An empty block stays hidden. Exported for the test.
@@ -1945,12 +1944,11 @@ export function moonShadowBlock(record, ctx) {
   if (!parent || parent === 'sun' || parent === 'earth') return null;
   const box = el('div', 'sr-card__inshadow');
   box.hidden = true;
-  let tNow = Date.now();
-  try { tNow = ctx.clock.now(); } catch { /* the wall clock */ }
-  box.ready = import('./cardshadow.js').then((S) => S.fillShadow(box, record, tNow, el)).catch(() => null);
+  box.ready = import('./cardshadow.js').then((S) => S.fillShadow(box, record, ctx, el)).catch(() => null);
   return box;
 }
 
+/** The switch and its note, or nothing. Exported for the test. */
 export function floodControls(record, ctx) {
   if (!offersFlood(record)) {
     if (floodByRoute) { floodByRoute = false; applyFlood(false, ctx); }
