@@ -16,13 +16,13 @@ const want = (new URLSearchParams(location.search).get('lookSubject') || '').spl
 const classes = VISUAL_CLASSES.filter((c) => c.album && c.album.length && (!want.length || want.includes(c.id)));
 
 // The canvas alone: every element but the canvas hidden by one style sheet, taken away after the picture.
-const bare = (on, labels = false) => {
+const bare = (on, labels = false, stars = false) => {
   let st = document.getElementById('look-album-bare');
   if (on && !st) {
     st = document.createElement('style');
     st.id = 'look-album-bare';
     // the map's own canvas only: not the legends' swatches; with `labels`, the names it writes over the scene too (#labels)
-    st.textContent = 'body *{visibility:hidden !important} #stage{visibility:visible !important}' + (labels ? ' #labels, #labels *{visibility:visible !important} #labels .label[data-klass="star"], #labels .label[data-klass="star"] *{visibility:hidden !important}' : '');   // the names of the thing photographed, not the stars' names behind it
+    st.textContent = 'body *{visibility:hidden !important} #stage{visibility:visible !important}' + (labels ? ' #labels, #labels *{visibility:visible !important}' + (stars ? '' : ' #labels .label[data-klass="star"], #labels .label[data-klass="star"] *{visibility:hidden !important}') : '');   // the names of the thing photographed, not the stars' names behind it
     document.head.appendChild(st);
   } else if (!on && st) st.remove();
 };
@@ -44,8 +44,43 @@ const dirOf = (ra, dec) => {
   return unit({ x: s1.x - s0.x, y: s1.y - s0.y, z: s1.z - s0.z });
 };
 /** A camera stood where the app draws a thing a visitor reaches by flying (the album entry's `view`). */
+/**
+ * A star system's stage (`stage: system-<id>`), stood in as a visitor reaches it: its host star selected (the stage is built
+ * then, not when it is set by hand), then the camera `au` from the host, `tilt` degrees off the pole of the planets' plane
+ * (found from the planet `around` a quarter of a lap apart), so the orbits read as rings in depth. The planet is selected
+ * without a flight, so its name marks it; `stars` keeps the host star's name too.
+ */
+async function standInSystem(v) {
+  const sys = v.stage.slice('system-'.length);
+  const hostId = 'star-' + sys;
+  await until(() => !!sr.recordById(hostId), 60000, 500);
+  const host = sr.recordById(hostId);
+  if (!host) return null;
+  sr.select(host, { fly: true, undo: false });
+  if (!(await until(() => sr.stage.worldId === v.stage, 30000, 250))) return null;
+  await sleep(4000);
+  const pid = String(v.around || '');
+  const pr = sr.recordById(pid);
+  const at = () => sr.systems.drawnPositionOf(pid);
+  if (!pr || !(await until(() => !!at(), 20000, 250))) return null;
+  const c = sr.systems.drawnPositionOf(hostId) || { x: 0, y: 0, z: 0 };
+  const t0 = sr.clock.now();
+  const days = Number((pr.meta && (pr.meta.periodDays || pr.meta.period)) || 0) || 100;
+  const rel = (p) => ({ x: p.x - c.x, y: p.y - c.y, z: p.z - c.z });
+  const p1 = rel(at());
+  sr.clock.goTo(t0 + (days / 4) * 86400e3); await sleep(600);
+  const p2 = rel(at());
+  sr.clock.goTo(t0); await sleep(600);
+  const n = unit(cross(p1, p2)), u = unit(p1);
+  const tl = (Number.isFinite(v.tilt) ? v.tilt : 55) * Math.PI / 180;
+  sr.select(pr, { fly: false, undo: false });
+  rig.flyTo({ targetScene: c, offset: unit(mix(n, Math.cos(tl), u, Math.sin(tl))), distance: (v.au * AU_KM) / sr.stage.unitKm, ms: 0 });
+  return { shown: `${v.stage}, ${v.au} AU from ${hostId}, ${v.tilt} degrees off the plane's pole, ${pid} selected`, how: 'view' };
+}
+
 async function stand(id, v) {
   try { sr.select(null); } catch { /* fine */ }
+  if (String(v.stage || '').startsWith('system-')) return standInSystem(v);
   // a band of the sky's other light (What to show: Other light), set whole and set back after the picture
   if (v.band) { try { sr.otherLight.set(v.band, 1, null); bandOn = true; } catch (e) { look.warns.push('band: ' + e); } }
   if (v.layer && !sr.isLayerOn(v.layer)) { sr.setLayerOn(v.layer, true); layersOn.add(v.layer); }
@@ -99,6 +134,18 @@ async function show(entry) {
   if (r) { sr.select(r, { fly: true, undo: false }); return { shown: id, how: 'record' }; }
   if (!sel) return null;
   const [kind, val] = sel.includes(':') ? sel.split(':') : ['record', sel];
+  // A star system's stage is entered by selecting its host star, as a visitor does: set by hand, the stage is not built
+  // (scene/systems.js builds it when main.js selects the star; tests/probes/look/r15-a6.js found the same). The star's
+  // record comes with the systems' table after the first screen, so it is waited for.
+  if (kind === 'stage' && val.startsWith('system-')) {
+    const hostId = 'star-' + val.slice('system-'.length);
+    await until(() => !!sr.recordById(hostId), 60000, 500);
+    const host = sr.recordById(hostId);
+    if (!host) return null;
+    sr.select(host, { fly: true, undo: false });
+    await until(() => sr.stage.worldId === val, 30000, 250);
+    return { shown: `${hostId} on ${sr.stage.worldId}`, how: 'host star' };
+  }
   if (kind === 'stage') { try { sr.select(null); } catch { /* fine */ } sr.setStage(val); return { shown: sel, how: 'stage' }; }
   if (kind === 'layer') {
     if (!sr.isLayerOn(val)) { sr.setLayerOn(val, true); layersOn.add(val); }
@@ -122,7 +169,7 @@ for (const c of classes) {
     if (!got) { look.missing.push(`${c.id}: ${id}`); continue; }
     shown += 1;
     await sleep(shown === 1 ? 20000 : 14000);   // the first of a category may wait for its stage and its model to load
-    bare(true, !!(typeof entry !== 'string' && entry.view && entry.view.labels));
+    bare(true, !!(typeof entry !== 'string' && entry.view && entry.view.labels), !!(typeof entry !== 'string' && entry.view && entry.view.stars));
     await shot(`album-${c.id}-${n}`, `${c.title}: ${id} (${got.how}${got.how === 'record' ? '' : ': ' + got.shown})`, 800);
     bare(false);
     cat.pictures.push({ n, id, ...got });
