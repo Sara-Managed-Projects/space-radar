@@ -101,7 +101,7 @@ import * as Astronomy from '../../vendor/astronomy.js';
 import { stage, SUN_INERTIAL, EARTH_INERTIAL, isLadderStage, isSystemStage, systemOriginOf } from './stage.js';
 import { j2000ToTeme, rotateDir, stageFrame, isPlanetMoon, worldHelioEclKm } from '../propagate/frames.js';
 import { createEarth, updateEarth, updateEarthEclipse, setEarthCloudHeight, EARTH_RELIEF, CLOUD_PARALLAX } from './earth.js';
-import { ECLIPSE_GLSL, eclipseLikely, MOON_RADIUS_KM, SUN_RADIUS_KM } from './eclipse.js';
+import { ECLIPSE_GLSL, eclipseLikely, MOON_RADIUS_KM, SUN_RADIUS_KM, obscuration } from './eclipse.js';
 import { createAirShell, ATMO_PARAMS, EARTH_AIR } from './atmosphere.js';
 import { COPY, t, fmt } from '../copy/en.js';
 
@@ -1911,6 +1911,9 @@ export function reliefUniform(px, rangeM, radiusKm, steep = 1) {
 
 const _pos = new THREE.Vector3();
 const _camPosU = new THREE.Vector3();
+const _glareSun = new THREE.Vector3();
+const _glareBody = new THREE.Vector3();
+const _glarePole = new THREE.Vector3();
 const _sunScene = new THREE.Vector3(1, 0, 0);
 const _sunHere = new THREE.Vector3(1, 0, 0);
 const _m4 = new THREE.Matrix4();
@@ -2428,6 +2431,7 @@ export function createWorlds(scene, opts = {}) {
     for (const m of now) shadowFilled.add(m);
     shadowJobs.length = 0;
   }
+  const glareState = { lit: 1, sunTrueKm: NaN }; // the share of the Sun's drawn disc in sight from the camera, which the glare goes by
   let eclipsePath = null;        // scene/eclipsepath.js, once an eclipse has been drawn
   let eclipsePathImport = null;
   // Spec 0054: earthshine is off under the frame latch (main.js degrade() calls setLatched).
@@ -2555,6 +2559,7 @@ export function createWorlds(scene, opts = {}) {
     //    from TRUE positions, never from the drawn ones, or a compressed planet would show the
     //    wrong phase.
     const sunKm = stage.toStageFrame({ x: 0, y: 0, z: 0 }, SUN_INERTIAL, tMs);
+    { const o = stage.originKm || { x: 0, y: 0, z: 0 }; glareState.sunTrueKm = sunKm ? Math.hypot(sunKm.x - o.x, sunKm.y - o.y, sunKm.z - o.z) : NaN; }
     sunDirFrom(sunKm, stage.originKm, _sunScene);
     sunLight.position.copy(_sunScene).multiplyScalar(1e5);
     if (sunLight.position.lengthSq() === 0) sunLight.position.set(0, 1e5, 0);
@@ -2826,6 +2831,9 @@ export function createWorlds(scene, opts = {}) {
       }
     }
 
+    // 5d. THE SUN'S GLARE GOES AS ITS DISC GOES (sunGlare).
+    updateGlare();
+
     // 6. Past the count this device may hold, the world that has been a dot the longest gives its
     //    map back (MAPS_HELD).
     trimMaps();
@@ -3078,7 +3086,42 @@ export function createWorlds(scene, opts = {}) {
   function setEclipseAllowed(on) { eclipseAllowed = on !== false; }
 
   /** This frame's eclipse test and whether each shader drew it: {solar, lunar, drawnSolar, drawnLunar}. */
-  function eclipse() { return { ...eclipseState, path: eclipsePath ? eclipsePath.state() : null, shadows: Object.fromEntries([...occState].filter(([, ids]) => ids.length)) }; }
+  function eclipse() { return { ...eclipseState, path: eclipsePath ? eclipsePath.state() : null, shadows: Object.fromEntries([...occState].filter(([, ids]) => ids.length)), glare: glareState.lit }; }
+
+  /**
+   * The Sun's glare (coronaSprite) is depth-tested pixel by pixel, so a world in front hid only the part of the halo it
+   * covered: with the Sun just behind the Earth's limb, seen from orbit, the halo still rose round the limb from a Sun
+   * nobody could see, and at sunrise it was there in full before the first sliver of the disc. The halo should go as
+   * the share of the Sun's own disc that is visible, and that answer comes from geometry, with no pass and nothing on
+   * the GPU: from the camera, the share of the Sun's DRAWN disc each drawn world covers (scene/eclipse.js obscuration, the formula the eclipses use), and the halo's opacity is
+   * what is left uncovered.
+   */
+  function updateGlare() {
+    const sunMesh = meshes.get('sun');
+    const halo = sunMesh && sunMesh.userData.corona;
+    if (!halo || !camera || !sunMesh.visible) { glareState.lit = 1; return; }
+    camera.getWorldPosition(_camPosU);
+    sunMesh.getWorldPosition(_glareSun);
+    glareState.lit = sunGlare(_camPosU, _glareSun, sunMesh.scale.x, (visit) => {
+      for (const [id, m] of meshes) {
+        if (id === 'sun' || !m.visible) continue;
+        const vs = viewState.get(id);
+        // A world drawn nearer than it is (PLANET_VIEW) is always nearer than the Sun in the picture; one truly beyond
+        // the Sun (a planet at superior conjunction) does not cover it.
+        if (vs && vs.trueDistanceKm > 0 && glareState.sunTrueKm > 0 && vs.trueDistanceKm > glareState.sunTrueKm) continue;
+        m.getWorldPosition(_glareBody);
+        // An enlarged world (an angular floor, a moon round its planet) covers only what its true angular size would:
+        // a 3 px marker over a Sun of 2 px, seen from Saturn, must not put the Sun out.
+        const k = vs && vs.angularFactor > 1 ? 1 / vs.angularFactor : 1;
+        const w = BY_ID.get(id);
+        const f = w && w.look && w.look.oblate;
+        visit(_glareBody, m.scale.x * k, f ? { pole: _glarePole.set(0, 1, 0).applyQuaternion(m.quaternion), ...oblateRadii(f) } : null);
+      }
+    });
+    // scene/sun.js puts the halo out under its close-up corona (glareBase 0); the glare multiplies, never overrides.
+    const base = Number.isFinite(halo.userData.glareBase) ? halo.userData.glareBase : 1;
+    halo.material.opacity = base * glareState.lit;
+  }
 
   /** main.js: the frame latch tripped. Earthshine goes off (spec 0054 req 3); one-way, like the latch. */
   function setLatched(on) { latched = on !== false; }
@@ -3656,6 +3699,45 @@ function applyLockedOrientation(mesh, pKm, parentKm, parentMesh, pole = null) {
   _m4.makeBasis(_bx, _by, _bz);
   mesh.quaternion.setFromRotationMatrix(_m4);
   return true;
+}
+
+/**
+ * The share of the Sun's drawn disc in sight from `cam`: 1 less what each body covers, the covers multiplied as
+ * independent (two worlds overlapping the same part of the Sun are rare and brief). Positions in one frame, any unit;
+ * `bodies(visit)` calls visit(centre, radius) for every drawn world. Pure, for tests/test_sun_glare.mjs.
+ */
+export function sunGlare(cam, sunAt, sunRadius, bodies) {
+  if (!cam || !sunAt || !(sunRadius > 0)) return 1;
+  let lit = 1;
+  const sx = sunAt.x - cam.x, sy = sunAt.y - cam.y, sz = sunAt.z - cam.z;
+  const ds = Math.hypot(sx, sy, sz);
+  bodies((at, radius, shape) => {
+    if (!(radius > 0) || lit <= 0) return;
+    const cx = at.x - cam.x, cy = at.y - cam.y, cz = at.z - cam.z;
+    const dm = Math.hypot(cx, cy, cz);
+    // Only what is nearer than the Sun covers it.
+    if (!(dm < ds)) return;
+    let r = radius;
+    if (shape && shape.pole) {
+      // A giant's spheroid (oblateRadii, in mean radii): its outline's reach toward the Sun, seen from the camera, is
+      // sqrt(eq^2 (1 - c^2) + pol^2 c^2) with c the pole's share of the on-screen direction from its centre to the Sun.
+      const vx = cx / dm, vy = cy / dm, vz = cz / dm;
+      const ux0 = sx / ds - vx * ((sx * vx + sy * vy + sz * vz) / ds);
+      const uy0 = sy / ds - vy * ((sx * vx + sy * vy + sz * vz) / ds);
+      const uz0 = sz / ds - vz * ((sx * vx + sy * vy + sz * vz) / ds);
+      const un = Math.hypot(ux0, uy0, uz0);
+      const c = un > 1e-12 ? (ux0 * shape.pole.x + uy0 * shape.pole.y + uz0 * shape.pole.z) / un : 0;
+      r = radius * Math.sqrt(shape.eq * shape.eq * (1 - c * c) + shape.pol * shape.pol * c * c);
+    }
+    if (dm <= r) {
+      // The camera inside the drawn sphere (on the ground, under the mean radius): the Sun is out when under its horizon.
+      if (sx * -cx + sy * -cy + sz * -cz < 0) lit = 0;
+      return;
+    }
+    const o = obscuration(cam, sunAt, at, { sunRadiusKm: sunRadius, moonRadiusKm: r });
+    if (o > 0) lit *= 1 - o;
+  });
+  return Math.max(0, Math.min(1, lit));
 }
 
 /** A warm bloom for the Sun. No lens flare (docs/design-language.md is explicit). */
