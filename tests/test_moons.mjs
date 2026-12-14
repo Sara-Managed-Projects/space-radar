@@ -126,14 +126,20 @@ const him = one('himalia');
 check(firstSentence(him, ctx, m0, { state: 'none' }).startsWith('Himalia is a moon of Jupiter'), `Himalia's sentence: ${firstSentence(him, ctx, m0, { state: 'none' })}`);
 check(klassLabel(him) === 'Moon', 'the badge says Moon');
 check(moonRows(him).some(([k, v]) => k === COPY.moonCard.rows.across && /^140 to 170 km$/.test(v)), `Himalia's size is a range, JPL's 170 at the top (sources: JPL 85 +/- 10 km radius, NEOWISE 139.6 km): ${JSON.stringify(moonRows(him).filter(([k]) => k === COPY.moonCard.rows.across))}`);
-// Uranus's moons carry no "against the planet's spin" claim. Against its spin pole (IAU 2015, RA 257.311 Dec -15.175, rotation retrograde so the
-// spin vector is the opposite of that pole) the regular moons all go round WITH it, and of the irregulars only Prospero (115 deg) and Margaret
-// (137 deg) lie more than 90 deg from it; Sycorax (84), Setebos (82), Ferdinand (77), Trinculo (71), Francisco (70), Caliban (42), Stephano (48), S/2023 U1 (89) do not.
-// The literature's "retrograde" (Caliban .. Ferdinand; Margaret prograde) is against the planet's orbit round the Sun, a different test, so the
-// spin sentence stays unsaid (gen_moons.py).
-check(moons.filter((r) => r.meta.moonOf === 'uranus' && r.meta.backwards).length === 0, 'no Uranus moon says it goes against the planet\'s spin');
+// The direction is said against the planet's own path round the Sun (the "retrograde" of Sheppard 2005 / Jacobson 2007: i above 90 degrees to the
+// ecliptic), of irregular moons only. Uranus lies on its side, so against its SPIN the answers differ (gen_moons.py comment): the eight of the
+// literature, Caliban, Sycorax, Prospero, Setebos, Stephano, Trinculo, Francisco, Ferdinand (and S/2023 U1, 142 deg), go against its lap of the
+// Sun; Margaret (50 deg) does not; its regular moons (97 to 101 deg to the ecliptic, round the planet's tilted equator) say nothing.
+const back = (id) => one(id).meta.backwards === true;
+check(['caliban', 'sycorax', 'prospero', 'setebos', 'stephano', 'trinculo', 'francisco', 'ferdinand'].every(back), 'the eight retrograde irregulars of Uranus say they go against its path round the Sun');
+check(!back('margaret'), 'Margaret goes the other way and says nothing');
+check(moons.filter((r) => r.meta.moonOf === 'uranus' && r.meta.backwards && r.meta.meanAKm < 1e6).length === 0, 'no regular moon of Uranus says it is retrograde');
+check(moons.filter((r) => r.meta.moonOf === 'pluto' && r.meta.backwards).length === 0, "Pluto's small moons (regular) say nothing about direction");
+check(['ananke', 'carme', 'pasiphae', 'sinope'].every(back) && !back('himalia'), "Jupiter's Ananke, Carme, Pasiphae and Sinope are retrograde, Himalia is not");
+check(back('nereid') === false && moons.filter((r) => r.meta.moonOf === 'neptune' && r.meta.backwards).length === 4, "Neptune's retrograde irregulars: four, and Nereid (5 deg) is not one of them");
 const retro = moons.filter((r) => r.meta.backwards);
-check(retro.length > 200 && /opposite way/.test(firstSentence(retro[0], ctx, m0, { state: 'none' })), 'a retrograde moon says it goes round the opposite way');
+check(retro.length > 200 && /against Jupiter’s own path round the Sun \(retrograde\)/.test(firstSentence(one('ananke'), ctx, m0, { state: 'none' })), `a retrograde moon says it goes against the planet's own path round the Sun: ${firstSentence(one('ananke'), ctx, m0, { state: 'none' })}`);
+check(/about 140 to 170 km across/.test(firstSentence(him, ctx, m0, { state: 'none' })), `Himalia's first sentence says the same range as its Across row: ${firstSentence(him, ctx, m0, { state: 'none' })}`);
 check(moonRows(him).some(([a]) => a === COPY.moonCard.rows.place), "a planet's moon prints how far its place on the orbit can be trusted");
 check(moons.filter((r) => r.cls === 'inferred').length >= 150, 'most of the slow moons are inferred in their place');
 

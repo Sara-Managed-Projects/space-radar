@@ -362,8 +362,10 @@ jobs:
         run: python3 tests/test_support.py
       # Growth pull request: the README's numbers are counted by scripts/count_facts.py, and a
       # thirty-first trip fails here until the README says so.
-      - name: "The README's numbers are the registries' (trips, stops, systems, stars, moons, photographs, sites)"
-        run: python3 tests/test_readme_facts.py
+      - name: "The README's numbers are the registries' (trips, stops, systems, stars, moons, photographs, sites, models, debris) and docs/HEADLINE_FACTS.md is current"
+        run: |
+          python3 scripts/count_facts.py --check
+          python3 tests/test_readme_facts.py
       # The review of 2026-10-12 read "24 public sources" on two pages and "28" on a third. One rule
       # (scripts/count_facts.py source_counts): sources are the publishers of the enabled rows, feeds
       # the enabled rows; a template or a sentence with a number of its own fails here.
@@ -510,6 +512,8 @@ jobs:
         run: node tests/test_quality_pool.mjs
       - name: A selected station arrives close enough to be drawn at full size
         run: node tests/test_arrival.mjs
+      - name: "a thing on the ground never reaches more than 5 km from its foot: from orbit its dot carries it (public #1689)"
+        run: node tests/test_ground_cap.mjs
       - name: The comets drawn are the ones brightest in the sky now
         run: node tests/test_comets_rank.mjs
       - name: The Sources panel says catalogue, not live, for what ships with the app
@@ -689,6 +693,8 @@ jobs:
       # at 6 545 km, planned times said to be planned, the clip's size and credit.
       - name: "Moment stories: Vostok 1, Apollo 11, Artemis II: event order, times, parts of their models, the landing, the flyby"
         run: node tests/test_moment_stories.mjs
+      - name: "No Moment speaks English in another language (accuracy review, 12 Dec 2026: uk, zh, he, ar had whole stories in English)"
+        run: node tests/test_moments_translated.mjs
       # 0079 C5 to C7: end
       # 1.6.2: begin
       # Release 1.6.2 (internal #1054 to #1057, public #548): Gagarin's Start and the Vostok 1 landing site cited and agreeing with
@@ -735,6 +741,8 @@ jobs:
         run: node tests/test_skyphoto.mjs
       - name: Tonight's best and a pass as a row (pub 448)
         run: node tests/test_tonightbest.mjs
+      - name: "A pass's visible window starts and ends where the pass does, and its visible peak is the one you can see (accuracy audit 12 Dec 2026)"
+        run: node tests/test_passes_visible_edges.mjs
       - name: "The Tonight slot hands the platform's checklist the list's own rows, with no place, and builds empty and hidden (internal #549)"
         run: node tests/test_tonight_slot.mjs
       - name: One mark per object -- a dot yields to its 3D model
@@ -1027,6 +1035,8 @@ jobs:
         run: node tests/test_shadow.mjs
       - name: the Moon's shadow lands on the library's greatest-eclipse point, and the GLSL is the JS formula (spec 0037)
         run: node tests/test_eclipse.mjs
+      - name: Moon shadows on their planets and the planets' on their moons (moon shadows)
+        run: node tests/test_moon_shadows.mjs
 
       # Public #273: where the shadow's axis meets the ground, held to Astronomy Engine's own point at
       # greatest eclipse, the shadow's two radii, and the ribbon drawn across the globe.
@@ -1399,7 +1409,7 @@ jobs:
         run: python3 scripts/build-exo-explorer.py --check
       # research train (catalogues): exoplanets: end
       - name: "a first visit: once, three lines that fit, two buttons, one ember (public #241, #287)"
-        run: node tests/test_welcome.mjs
+        run: node tests/test_welcome.mjs && node tests/test_firstpass.mjs && node tests/test_passpick.mjs
       - name: "the opening shot: six to ten seconds, never twice, any input lands it, the words are the home's (public #287)"
         run: node tests/test_opening.mjs
       - name: "a calm deep sky: exoplanet marks off until asked for, a star's colour reads (public #271)"
@@ -1456,6 +1466,8 @@ jobs:
         run: python3 tests/test_coverage.py
       - name: "the visual classes' mirror for search by kind is the registries' (internal spec 0076 W2-e)"
         run: python3 scripts/gen_visual_classes_js.py --check
+      - name: "every category the map draws has an album for models.spaceradar.ai, each picture of its own category (category catalog, 12 Dec 2026)"
+        run: python3 tests/test_category_album.py
       # 0076 W3-a
       - name: "star clusters as stars: King's profile from Harris's radii, seeded, by tier; the light shared with the glow; Gaia members above the probability cut, measured or modelled depth (internal spec 0076 W3-a, #819, #871)"
         run: node tests/test_globular.mjs

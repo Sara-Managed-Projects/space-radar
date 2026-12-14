@@ -72,7 +72,7 @@ const EPS=23.4,PLAT=80,RV=9.5,D2R=Math.PI/180,MN=['Jan','Feb','Mar','Apr','May',
 const dcl=d=>EPS*Math.sin(2*Math.PI*(d-80)/365.25),dl=(lat,d)=>{const x=-Math.tan(lat*D2R)*Math.tan(dcl(d)*D2R);return x<=-1?24:x>=1?0:24/Math.PI*Math.acos(x)};
 const D1=80+365.25/(2*Math.PI)*Math.asin((90-PLAT)/EPS),KD=(365.25+D1-330)/(RV-.3),dayOf=t=>330+KD*(t-.3);
 const dstr=d=>{let n=Math.floor(((d-1)%365+365)%365),m=0;while(n>=ML[m]){n-=ML[m];m++}return MN[m]+' '+(n+1)};
-const CHL=[[0,'#8fd8e0',3],[45,'#e8ecf4',3],[66.56,'#e8d09a',3],[PLAT,EMBER,7]];
+const CHL=[[0,'#8fd8e0',3],[45,'#e8ecf4',3],[66.6,'#e8d09a',3],[PLAT,EMBER,7]];
 const SIM={dur:11.6,reveal:RV,hook:'THE SUN NEVER SETS|FOR MONTHS',
  honest:'Simple sinusoid for the Sun’s declination and no refraction; 80°N chosen. Season dates differ by days.',
  line(){return`At 80 degrees north the Sun stops setting once its declination passes ${90-PLAT} degrees, around ${dstr(D1)}. The day length formula is cos H = -tan(latitude) tan(declination), with Earth's ${EPS} degree tilt.`},

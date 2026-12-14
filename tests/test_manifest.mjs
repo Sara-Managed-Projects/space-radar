@@ -63,11 +63,17 @@ dcheck(/OVERLAY=\(--overlay "\$BUILT\/min"\)/.test(deploy) && /stamp_sw\.py" --s
 dcheck(/"\$BUILT\/sw\.js:text\/javascript; charset=utf-8"/.test(deploy), 'deploy.sh must upload the stamped sw.js as JavaScript');
 dcheck(/"\$SITE\/manifest\.webmanifest:application\/manifest\+json; charset=utf-8"/.test(deploy), 'deploy.sh must upload the manifest with its own type');
 // index.html is the build's copy since the pages in other languages (scripts/seo_i18n.py gives it its hreflang).
-const rootLoop = deploy.slice(deploy.indexOf('for f in "$BUILT/index.html'));
-dcheck(/--cache-control "\$REVALIDATE" --content-type "\$type"/.test(rootLoop.slice(0, rootLoop.indexOf('\n  done')))
+// The root files: an inline list after `for f in` (until internal #976), or, since a deploy builds everything before it
+// uploads (internal #976, 12 Dec 2026), listed once in the build as ROOTFILES=( ... ), each checked there, and uploaded by
+// `for f in "${ROOTFILES[@]}"`. Either way the list ends with what the worker names, sw.js last.
+const listAt = deploy.indexOf('ROOTFILES=(') >= 0 ? deploy.indexOf('ROOTFILES=(') : deploy.indexOf('for f in "$BUILT/index.html');
+const rootList = deploy.slice(listAt, deploy.indexOf('\n', deploy.indexOf('sw.js', listAt)));
+const uploadAt = deploy.indexOf('for f in "${ROOTFILES[@]}"; do\n') >= 0 ? deploy.indexOf('for f in "${ROOTFILES[@]}"; do\n') : listAt;
+const rootLoop = deploy.slice(uploadAt, deploy.indexOf('\n  done', uploadAt));
+dcheck(/--cache-control "\$REVALIDATE" --content-type "\$type"/.test(rootLoop)
   && /REVALIDATE="public, max-age=0, must-revalidate, s-maxage=\d+"/.test(deploy) && /\|\| REVALIDATE="no-cache"/.test(deploy),
   'the root files, sw.js among them, are uploaded so that a browser revalidates them on every load (max-age=0, must-revalidate; infra/site/tests in the internal repo): a worker a browser cannot re-read cannot be replaced');
-dcheck(rootLoop.indexOf('sw.js') > rootLoop.indexOf('index.html') && deploy.indexOf('"$SITE/js"') < deploy.indexOf('stamp_sw.py'),
+dcheck(rootList.indexOf('sw.js') > rootList.indexOf('index.html') && rootList.indexOf('sw.js') > rootList.indexOf('build.json') && deploy.indexOf('"$SITE/js"') < deploy.indexOf('stamp_sw.py'),
   'sw.js is uploaded after the files it names');
 dcheck(/"\/sw\.js"/.test(deploy) && /"\/manifest\.webmanifest"/.test(deploy), 'deploy.sh must invalidate /sw.js and /manifest.webmanifest');
 // /favicon.ico (live check 2026-11-25): a page with no icon link of its own (the Lab's simulators) made the browser ask for
@@ -77,7 +83,7 @@ dcheck(/"\/sw\.js"/.test(deploy) && /"\/manifest\.webmanifest"/.test(deploy), 'd
   const png = ico.subarray(ico.readUInt32LE(18));
   check(ico.readUInt16LE(0) === 0 && ico.readUInt16LE(2) === 1 && ico.readUInt16LE(4) === 1 && ico.readUInt32LE(14) === png.length
     && png.subarray(1, 4).toString() === 'PNG', 'site/favicon.ico is an icon file holding one PNG');
-  dcheck(/"\$SITE\/favicon\.ico:image\/x-icon"/.test(rootLoop) && /"\/favicon\.ico"/.test(deploy), 'deploy.sh uploads /favicon.ico as image/x-icon and invalidates it');
+  dcheck(/"\$SITE\/favicon\.ico:image\/x-icon"/.test(rootList) && /"\/favicon\.ico"/.test(deploy), 'deploy.sh uploads /favicon.ico as image/x-icon and invalidates it');
 }
 const release = readFileSync(join(ROOT, '.github/workflows/release.yml'), 'utf8');
 // The zip is built by scripts/build_release.py since public #471 (tests/test_release_zip.py unpacks

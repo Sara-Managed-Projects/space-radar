@@ -33,6 +33,10 @@ export function acrossWords(md) {
 export function sizeClause(md) {
   const C = COPY.moonCard;
   const d = num(md.diameterKm);
+  const lo = num(md.diameterLowKm);
+  const hi = num(md.diameterHighKm);
+  // the same range the Across row prints: a sentence that says one number above a row that says two would disagree
+  if (d !== null && lo !== null && hi !== null) return t(C.acrossRange, { lo: fmt.int(lo), hi: fmt.int(hi) });
   if (d !== null) return t(C.across, { n: fmt.int(d) });
   const atMost = num(md.diameterAtMostKm);
   return atMost !== null ? t(C.acrossAtMost, { n: fmt.int(atMost) }) : null;

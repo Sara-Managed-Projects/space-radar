@@ -591,14 +591,22 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     // published dimensions, each by its own Horizons id, as itself, to the app's axes; no other craft
     // wears them (the other probes that were generic stay so).
     for (const [hid, id, name, file] of [[-255, 'deep-psyche', 'Psyche', 'psyche.glb'], [-49, 'deep-lucy', 'Lucy', 'lucy.glb'], [-28, 'deep-juice', 'JUICE', 'juice.glb'],
-      [-121, 'deep-bepicolombo', 'BepiColombo', 'bepicolombo.glb'], [-91, 'deep-hera', 'Hera', 'hera.glb']]) {
+      [-121, 'deep-bepicolombo', 'BepiColombo', 'bepicolombo-mpo.glb'], [-91, 'deep-hera', 'Hera', 'hera.glb']]) {
       const got = realModelFor({ id, name, klass: 'probe', meta: { horizonsId: hid } });
       check(got && got.file === file && got.made === 'dimensions' && got.axes === 'app' && !got.generic && !got.build, `${name} (Horizons ${hid}) wears ${file}, built from dimensions, as itself: ${JSON.stringify(got)}`);
     }
     for (const [hid, id, name] of [[-37, 'deep-hayabusa2', 'Hayabusa2'], [-62, 'deep-hope', 'Hope'], [-41, 'deep-mars-express', 'Mars Express']]) {
       const got = realModelFor({ id, name, klass: 'probe', meta: { horizonsId: hid } });
-      check(!got || !['psyche.glb', 'lucy.glb', 'juice.glb', 'bepicolombo.glb', 'hera.glb'].includes(got.file), `${name} wears none of the twelfth batch's files: ${JSON.stringify(got)}`);
+      check(!got || !['psyche.glb', 'lucy.glb', 'juice.glb', 'bepicolombo.glb', 'bepicolombo-mpo.glb', 'bepicolombo-mio.glb', 'hera.glb'].includes(got.file), `${name} wears none of the twelfth batch's files: ${JSON.stringify(got)}`);
     }
+    // BEPICOLOMBO'S TWO ORBITERS (3D collections, 12 Dec 2026): -121 is the MPO alone since the 9-10 December separation, and
+    // JAXA's Mio, which JPL carries no record of, wears its own file by name; only a probe does, and the cruise stack is worn by nothing.
+    const mio = realModelFor({ id: 'deep-mio', name: 'Mio', klass: 'probe', meta: {} });
+    check(mio && mio.file === 'bepicolombo-mio.glb' && mio.made === 'dimensions' && mio.axes === 'app', `a probe named Mio wears bepicolombo-mio.glb: ${JSON.stringify(mio)}`);
+    const notMio = realModelFor({ id: 'star-mio', name: 'Mio', klass: 'star', meta: {} });
+    check(!notMio || notMio.file !== 'bepicolombo-mio.glb', `only a probe wears Mio's file: ${JSON.stringify(notMio)}`);
+    const mioWord = realModelFor({ id: 'deep-x', name: 'Miocene probe', klass: 'probe', meta: {} });
+    check(!mioWord || mioWord.file !== 'bepicolombo-mio.glb', `Mio's file needs the whole word: ${JSON.stringify(mioWord)}`);
     // 0077 W1-b: begin
     // 2026-10-20 (release 1.3.0 W1-b, public #1085 to #1088): those three and Gaia wear their own files, built here, each by its Horizons id.
     for (const [hid, id, name, klass, file] of [[-41, 'deep-mars-express', 'Mars Express', 'probe', 'mars-express.glb'], [-139479, 'deep-gaia', 'Gaia', 'telescope', 'gaia.glb'],

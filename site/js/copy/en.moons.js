@@ -13,13 +13,14 @@ Object.assign(COPY, {
   moonCard: {
     // The first sentence: ui/cards.js TEMPLATES.moon.
     lead: '{name} is a moon of {planet}',
-    leadBackwards: '{name} is a moon of {planet}, going round the opposite way to the way {planet} spins',
+    leadBackwards: '{name} is a moon of {planet}, going round it against {planet}’s own path round the Sun (retrograde)',
     leadFar: '{name} is a moon of {parent}',
     leadFarKnown: '{name} is a moon of {parent}, found in {year}',
     leadAsteroid: '{name} is a moon of the asteroid {parent}',
     leadAsteroidKnown: '{name} is a moon of the asteroid {parent}, found in {year}',
     leadFarWorld: '{name} is a moon of the far world {parent}',
     across: 'about {n} km across',
+    acrossRange: 'about {lo} to {hi} km across',
     acrossAtMost: 'under {n} km across',
     lap: 'taking {n} to go round',
     lapDays: '{n} days',
@@ -62,8 +63,8 @@ Object.assign(COPY, {
       placeLost: 'not known: moons of its kind were up to {deg}° from JPL’s within a year of {epoch}',
       placeUnchecked: 'not known: JPL has no position for it now',
       sameAsParent: 'drawn at its parent: JPL holds no orbit round it',
-      backwards: 'against the planet’s spin',
-      forwards: 'with the planet’s spin',
+      backwards: 'against the planet’s own path round the Sun (retrograde)',
+      forwards: 'with the planet’s own path round the Sun',
     },
     // ui/cardfacts.js honestyClause prints `orbitKnown` after the class line. {epoch} is a date, {deg} degrees.
     orbitKnown: 'the orbit is JPL’s for {epoch}, from the satellite ephemeris, and the moon is carried along it by JPL’s mean period; moons of this kind (a lap of 100 days or more, an orbit the Sun does not bend far) were checked against JPL on {days}, {n} of them, and none was more than {deg}° from where JPL puts it',

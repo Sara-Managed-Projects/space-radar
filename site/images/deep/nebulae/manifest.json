@@ -500,7 +500,7 @@
     "depth": {
       "file": "site/data/deep/m17-front.bin",
       "bytes": 401424,
-      "sha256": "5463627338575fc1adb82293d9168f338c08c144909d39a40aa5af176710346f",
+      "sha256": "b55bdc07bbc8f0949968e85f63e9fb38688bfe7a43c3d3d45de6dfe881bf041d",
       "grid": [
         224,
         224
@@ -510,7 +510,7 @@
         -1.03
       ],
       "near_ly": 0.0,
-      "max_slope": 1.517,
+      "max_slope": 1.449,
       "max_slope_near": 0.0,
       "dust_tau_max": 1.0
     },
@@ -535,7 +535,7 @@
     "from": "site/images/nebulae/m17.webp",
     "from_sha256": "44f6a5a6be97e4a0361daba07e9faacde003dcb98a32f5c8a930edd100e920ed",
     "params": {
-      "distance_ly": 5500,
+      "distance_ly": 6197,
       "origin": [
         275.19629,
         -16.17153

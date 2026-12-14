@@ -240,6 +240,7 @@ export function createDeepSky(THREE, env = {}) {
     const jobs = [];
     for (const h of heroes.values()) {
       if (!want.has(h.def.record)) continue;
+      if (hides('heroes', h.def.id)) continue; // data/safe.js: a held or left-out hero is never fetched (the Clouds' Gaia counts)
       jobs.push(Promise.all([...pending]).then(() => {
         if (!(h.profile && h.profile.shipped) && !debugState.force) return null;
         h.keepFor = WARM_KEEP_MS;
