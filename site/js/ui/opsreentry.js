@@ -105,13 +105,13 @@ export function mountReentry(pane, ctx, api) {
     credit.appendChild(ca);
     closeBox.appendChild(credit);
     if (!paid && R.closePro) {
-      const line = el('p', 'sr-card__note sr-ops__pro', `${R.closePro} `);
+      const line = el('p', 'sr-card__note sr-ops__pro', R.closePro);
       const a = document.createElement('a');
       a.href = closeProHref(LANG);
       a.textContent = R.closeProLink;
       a.target = '_blank';
       a.rel = 'noopener';
-      line.appendChild(a);
+      line.append(' ', a);
       closeBox.appendChild(line);
     }
   }
