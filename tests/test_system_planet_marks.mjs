@@ -33,18 +33,30 @@ check(falls, 'between, it only falls');
 const src = readFileSync(join(ROOT, 'site/js/scene/systems.js'), 'utf8');
 check(/new THREE\.Points\(markGeo, new THREE\.PointsMaterial\(\{\s*size: MARK_PX, sizeAttenuation: false, vertexColors: true/.test(src), 'one Points for the planets, a fixed screen size, coloured per point');
 check(/marks\.name = 'systems:marks';/.test(src) && /const built = \{[^}]*marks,/.test(src), 'built with the system, disposed with it');
-check(/const k = pxPerRad > 0 && view > 0 \? markShare\(\(mesh\.scale\.x \/ view\) \* pxPerRad\) : 1;/.test(src) && /mPos\.setXYZ\(i, _v\.x, _v\.y, _v\.z\);/.test(src), 'each dot on its planet, its share from the disc it is drawn at');
+check(/markShare\(\(mesh\.userData\.trueRadiusUnits \/ view\) \* pxPerRad\)/.test(src), "each dot's share from the planet's TRUE size, not the floored disc (review: on a 2160 px screen the floor faded the dot)");
+check(/const lift = view > 0 \? Math\.min\(1, \(mesh\.scale\.x \* 1\.05\) \/ view\) : 0;/.test(src), 'and the dot just in front of its disc, toward the camera');
+// The floor is one pixel of radius on an 800 px screen at 45 degrees; on any screen up to 2160 px a planet at the floor keeps its whole dot.
+for (const h of [800, 1366, 2160]) {
+  const pxPerRad = h / ((45 * Math.PI) / 180);
+  const view = 1e6, trueR = view * 1e-6; // a planet far under a pixel
+  check(S.markShare((trueR / view) * pxPerRad) === 1, `a speck on a ${h} px tall screen keeps its whole dot`);
+}
 check(/mesh\.scale\.setScalar\(floorRadiusUnits\(mesh\.userData\.trueRadiusUnits, view\)\);/.test(src), 'and the disc itself is not enlarged');
 
 // 3. The card.
 const C = await imp('site/js/ui/systemcard.js');
 const { COPY } = await imp('site/js/copy/en.js');
 await imp('site/js/copy/en.later.js');
+check(C.markRows().length === 1 && C.markRows()[0][1] === COPY.starSystem.planetMarkValue, 'markRows: the one row');
+const cardsSrc = readFileSync(join(ROOT, 'site/js/ui/cards.js'), 'utf8');
+check(/return h && h\.planet && h\.system\.full \? \{ radius: null, mass: null, rows: markRows\(\) \} : null;/.test(cardsSrc), "a hand-listed system's planet (TRAPPIST-1) gets the row too (review)");
 const f = C.planetFacts({ zoneMissing: 'none' }, { id: 'exo-x-b', aAu: 0.7, periodDays: 229, radiusEarths: 8, radiusFrom: 'measured', massFrom: 'measured' });
 check(f.rows.some(([l, v]) => l === COPY.starSystem.rows.planetMark && v === COPY.starSystem.planetMarkValue), `the planet card says how it is drawn: "${COPY.starSystem.planetMarkValue}"`);
 for (const lang of ['ar', 'de', 'es', 'fr', 'he', 'hi', 'pt', 'ru', 'uk', 'zh']) {
   const t = readFileSync(join(ROOT, `site/js/copy/${lang}.js`), 'utf8');
-  check(/"?planetMark"?: "[^"]+"/.test(t) && /"?planetMarkValue"?: "[^"]+"/.test(t), `${lang}: the row and its words`);
+  const at = t.search(/\n {2}"?starSystem"?: \{/);
+  const block = at > 0 ? t.slice(at, t.indexOf('\n  }', at)) : '';
+  check(/\n {6}"?planetMark"?: "[^"]+"/.test(block) && /\n {4}"?planetMarkValue"?: "[^"]+"/.test(block), `${lang}: the row and its words, under starSystem`);
 }
 
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1); }

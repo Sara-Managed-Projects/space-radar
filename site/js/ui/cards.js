@@ -72,7 +72,7 @@ import { momentsForRecord } from '../moments/shelf.js'; // 0079 C8: the card's "
 import { icon } from './icons.js';
 import { overlayLine, legendNode, paintLegend } from './overlaylegend.js';
 import { systemOfRecordId, phaseIsMeasured, faceLineOf } from '../scene/systems.js';
-import { generatedLine, planetFacts, starRows, glowRows } from './systemcard.js';
+import { generatedLine, planetFacts, starRows, glowRows, markRows } from './systemcard.js';
 import { setSystemRows } from './cardfacts.js';
 import { relationOf } from '../data/deepsky.js';
 import { liveBlock, paintLive, sparkBlock, crewBlock, linkNodes, smallBodyFromLine, skyControls } from './cardextras.js';
@@ -111,7 +111,13 @@ const generatedMember = (record) => {
   return m && m.system.full && m.system.zone !== undefined ? m : null;
 };
 setSystemRows({
-  planet: (record) => { const m = generatedMember(record); return m && m.planet ? planetFacts(m.system, m.planet) : null; },
+  planet: (record) => {
+    const m = generatedMember(record);
+    if (m) return m.planet ? planetFacts(m.system, m.planet) : null;
+    // A hand-listed system's planet (TRAPPIST-1): not the generated rows, but it is marked at whole-system scale all the same.
+    const h = record && systemOfRecordId(record.id);
+    return h && h.planet && h.system.full ? { radius: null, mass: null, rows: markRows() } : null;
+  },
   star: (record) => {
     const m = generatedMember(record);
     if (m) return m.planet ? null : starRows(m.system);

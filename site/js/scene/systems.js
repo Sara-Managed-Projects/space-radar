@@ -727,9 +727,14 @@ export function createSystems(scene, ctx = {}) {
       const view = cam ? cam.position.distanceTo(_v) : 0;
       mesh.scale.setScalar(floorRadiusUnits(mesh.userData.trueRadiusUnits, view));
       if (mPos) {
-        const k = pxPerRad > 0 && view > 0 ? markShare((mesh.scale.x / view) * pxPerRad) : 1;
+        // From the TRUE radius: the floor is a pixel only on an 800 px screen, and on a tall one the floored disc
+        // measured over MARK_FADE_PX[0] and put its own dot out at whole-system scale (review).
+        const k = pxPerRad > 0 && view > 0 ? markShare((mesh.userData.trueRadiusUnits / view) * pxPerRad) : 1;
         const c = marks.userData.colour;
-        mPos.setXYZ(i, _v.x, _v.y, _v.z);
+        // Just in front of the disc, toward the camera: at the disc's centre its depth hid the dot's middle.
+        const lift = view > 0 ? Math.min(1, (mesh.scale.x * 1.05) / view) : 0;
+        if (cam && lift > 0) mPos.setXYZ(i, _v.x + (cam.position.x - _v.x) * lift, _v.y + (cam.position.y - _v.y) * lift, _v.z + (cam.position.z - _v.z) * lift);
+        else mPos.setXYZ(i, _v.x, _v.y, _v.z);
         mCol.setXYZ(i, c.r * k, c.g * k, c.b * k);
       }
       // Lit by its own star: the direction from the planet to the star, in scene axes.
