@@ -32,7 +32,7 @@ await import(join(JS, 'copy/en.ops.js'));
 await import(join(JS, 'copy/en.facts.js'));
 const { segmentEnds } = await import(join(JS, 'scene/dsnlines.js'));
 const { lightWords } = await import(join(JS, 'ui/opsdsn.js'));
-const { chanceWords } = await import(join(JS, 'ui/opsreentry.js'));
+const { chanceWords, closeProHref } = await import(join(JS, 'ui/opsreentry.js'));
 const { kindCounts, flyPlan } = await import(join(JS, 'ui/opsevents.js'));
 const { stateRows } = await import(join(JS, 'ui/opsstate.js'));
 const { parseOps, opsValue, PANES } = await import(join(JS, 'ui/ops.js'));
@@ -89,6 +89,8 @@ check(soc.some((r) => r.involves === 'debris' && /COSMOS 2251 DEB/.test(r.b.name
 for (const f of D.CLOSE_FILTERS) check(D.closeFilter(soc, f).every((r) => f === 'all' || r.involves === f), `the ${f} filter keeps only its own`);
 check(D.splitStatus('OBJECT P [+]').name === 'OBJECT P' && D.splitStatus('NO FLAG').status === '', 'the working flag is split off the name, and a name without one is kept whole');
 check(chanceWords(1) === COPY.ops.reentry.closeChanceHigh && chanceWords(4.35e-4) === t(COPY.ops.reentry.closeChance, { n: fmt.int(2300) }) && chanceWords(0) === '', `a probability reads as 1 in N, two figures (${chanceWords(4.35e-4)})`);
+check(closeProHref('en') === 'https://account.spaceradar.ai/plan/?from=closecalls' && closeProHref('de') === 'https://account.spaceradar.ai/de/plan/?from=closecalls' && /closePro: 'Pro can alert you/.test(readFileSync(join(JS, 'copy/en.ops.js'), 'utf8')) && /if \(!paid && R\.closePro\)/.test(readFileSync(join(JS, 'ui/opsreentry.js'), 'utf8')), 'close calls: the one line about Pro (not for a visitor known to have Pro or Ultra), to the plan page with from=closecalls, never in a mail');
+check(/SOCRATES_CREDIT = \{ text: 'Close approaches: CelesTrak SOCRATES Plus \(T\. S\. Kelso\)', href: 'https:\/\/celestrak\.org\/SOCRATES\/' \}/.test(readFileSync(join(JS, 'data/opsdata.js'), 'utf8')) && /ca\.href = SOCRATES_CREDIT\.href/.test(readFileSync(join(JS, 'ui/opsreentry.js'), 'utf8')), 'close calls: the credit legal asked for, linked to celestrak.org/SOCRATES');
 check(D.parseSocrates({ columns: ['X'], rows: [[1]] }).length === 0 && D.parseSocrates(null).length === 0, 'a file of another shape gives no rows, not wrong ones');
 const watch = JSON.parse(read('reentry-watch-2026-11-23.json'));
 check(watch.recent.length > 0 && watch.recent.every((r) => r.down >= '2026-10-24' && r.down <= '2026-11-23'), 'what came down is in the 30 days before the catalogue was read');
