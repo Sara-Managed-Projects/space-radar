@@ -942,7 +942,8 @@ export function createSunDetail(opts = {}) {
   const tier = Number.isFinite(opts.tier) ? opts.tier : 1;
   if (!mesh || !camera) return null;
   const plain = mesh.material; // the flat disc it wears far away, and again under the latch
-  const spriteOpacity = sprite && sprite.material ? sprite.material.opacity : 1;
+  // The halo's own level, 1 (worlds.js coronaSprite): not read from the material, which the glare dims frame by frame.
+  const spriteOpacity = 1;
   const spots = [];
   for (let i = 0; i < MAX_SPOTS; i++) spots.push(new THREE.Vector4(0, 1, 0, 0));
   const flareSlots = [];
@@ -1148,6 +1149,8 @@ export function createSunDetail(opts = {}) {
       imageOn = 0;
     }
     if (sprite && sprite.material) sprite.material.opacity = detail ? 0 : spriteOpacity;
+    // scene/worlds.js sets the halo's opacity every frame from how much of the Sun is in sight (sunGlare), times this.
+    if (sprite) sprite.userData.glareBase = detail ? 0 : spriteOpacity;
   }
 
   return {
