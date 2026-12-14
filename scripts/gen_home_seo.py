@@ -64,9 +64,12 @@ NAME = "Space Radar"
 TITLE = "Space Radar: live 3D map of satellites, planets and stars"
 # The numbers are scripts/count_facts.py headline()'s (README, press kit and llms.txt say the same ones); nothing here is typed.
 _STARS = count_facts.star_counts()
-DESCRIPTION = (f"A free live 3D map of space: every active satellite and tracked piece of debris, "
-               f"{count_facts.trajectory_counts()['paths']} full trajectories, {count_facts.spaced(_STARS['hyg'])} stars "
-               f"plus {count_facts.millions(_STARS['athyg'])} more in 3D, planets and galaxies, with each number's source.")
+DESCRIPTION = (f"Free live 3D map of space: every active satellite and tracked piece of debris, "
+               f"{count_facts.trajectory_counts()['paths']} full trajectories and {count_facts.millions(_STARS['hyg'] + _STARS['athyg'])} "
+               f"stars in 3D, each number with its source.")
+# Search results show about 160 characters; scripts/check_seo.py refuses a built home page outside 70-160 (a
+# 194-character version stopped the www deploy on 13 Dec 2026), so the generator refuses it first.
+assert 70 <= len(DESCRIPTION) <= 160, f"home description is {len(DESCRIPTION)} characters, outside 70-160: {DESCRIPTION}"
 # What a shared link to the root says (spec 0033), unchanged.
 OG_DESCRIPTION = "Everything in motion around Earth, where it really is, right now."
 OG_IMAGE_ALT = "The Earth from space with its satellites as points of light, captioned Space Radar."
