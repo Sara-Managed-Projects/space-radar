@@ -508,17 +508,17 @@ export function runExtra(ctx, hit) {
     if (hit.extra === 'catalogue') {
       if (typeof ctx.isLayerOn === 'function' && typeof ctx.setLayerOn === 'function' && !ctx.isLayerOn('deep-sky')) ctx.setLayerOn('deep-sky', true);
       const have = typeof ctx.recordById === 'function' ? ctx.recordById(hit.record) : null;
-      if (have) { ctx.select(have); return true; }
+      if (have) { ctx.select(have, { paced: true }); return true; }
       if (typeof ctx.wantDeep !== 'function') return false;
-      ctx.wantDeep().then((d) => (d && d.loadCatalogue ? d.loadCatalogue() : null)).then((c) => { const r = c ? c.recordById(hit.record) : null; if (r) ctx.select(r); });
+      ctx.wantDeep().then((d) => (d && d.loadCatalogue ? d.loadCatalogue() : null)).then((c) => { const r = c ? c.recordById(hit.record) : null; if (r) ctx.select(r, { paced: true }); });
       return true;
     }
     // 0079 a2: end
     const record = typeof ctx.recordById === 'function' ? ctx.recordById(hit.record) : null;
-    if (hit.extra === 'mission') { if (record) { ctx.select(record); return true; } return false; }
+    if (hit.extra === 'mission') { if (record) { ctx.select(record, { paced: true }); return true; } return false; }
     if (hit.extra === 'event') {
       if (typeof ctx.wantMissions !== 'function') return false;
-      ctx.wantMissions().then((m) => { if (m && !m.openEvent(ctx, hit.id) && record) ctx.select(record); });
+      ctx.wantMissions().then((m) => { if (m && !m.openEvent(ctx, hit.id) && record) ctx.select(record, { paced: true }); });
       return true;
     }
   } catch (e) { console.warn('a search row could not be followed', e); }

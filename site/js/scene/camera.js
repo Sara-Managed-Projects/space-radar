@@ -511,7 +511,22 @@ export function createCameraRig(camera, domElement, options = {}) {
     flight = null;
     state.flying = false;
     stopOrbit('cancelled');
+    // A flight asked to finish on input (`finishOnInput`: a visitor's paced selection, main.js) lands at once where it was
+    // going, and the hand carries on from there; any other ends where it is.
+    if (was && was.finishOnInput && !was.ended) { poseAt(was, 1); applyToCamera(); endFlight(was, 'done', true); return; }
     endFlight(was, 'cancelled', false);
+  }
+
+  /** Land the flight in progress at once at its destination, as an input does to a `finishOnInput` flight. False if none. */
+  function finishFlight() {
+    if (!flight) return false;
+    const was = flight;
+    flight = null;
+    state.flying = false;
+    poseAt(was, 1);
+    applyToCamera();
+    endFlight(was, 'done', true);
+    return true;
   }
 
   function onPointerDown(e) {
@@ -798,6 +813,8 @@ export function createCameraRig(camera, domElement, options = {}) {
    *                side the camera is on (a vector as above; null keeps the side it has), each
    *                on its own clock. `ms`, `ease`, `targetDelay` and `apex` are then not used.
    *                Null from it means "no curve for this one": the flight is flown as without it.
+   *   finishOnInput  true: a hand on the controls (a drag, a wheel, a key, a pad) lands the flight at once at its
+   *                destination, and the hand carries on from there, instead of ending it where it is.
    *   onArrive(reason)  'done' | 'skipped', and 'cancelled'/'replaced' when no onCancel was given.
    *   onCancel(reason)  'cancelled' | 'replaced'. Optional; see the header.
    */
@@ -904,6 +921,7 @@ export function createCameraRig(camera, domElement, options = {}) {
       toLogDist: Math.log(Math.max(toDistance, 1e-9)),
       onArrive: opts.onArrive,
       onCancel: opts.onCancel,
+      finishOnInput: opts.finishOnInput === true,
       ended: false,
     };
     state.flying = true;
@@ -1476,6 +1494,7 @@ export function createCameraRig(camera, domElement, options = {}) {
     onFade,
     velocityDir,
     flightProgress,
+    finishFlight,
     arrivalPosition,
     setWorldRadius,
     setWorldCentre,

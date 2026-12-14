@@ -1107,7 +1107,7 @@ export function createSearch(ctx, host) {
       /* the card still opens */
     }
     try {
-      if (typeof ctx.select === 'function') ctx.select(record);
+      if (typeof ctx.select === 'function') ctx.select(record, { paced: true });
     } catch {
       /* select() owns the flight and the card; a failure there is not this panel's to report */
     }
