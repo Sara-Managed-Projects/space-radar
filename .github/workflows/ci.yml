@@ -779,6 +779,8 @@ jobs:
         run: node tests/test_label_pick.mjs
       - name: pointer, wheel and key rules (a drag dead zone, the primary button, the trackpad pinch, keys in panels, zoom toward the pointer; internal #433-#440)
         run: node tests/test_gestures.mjs
+      - name: A hand's turn slows low over the world it looks at (near turn)
+        run: node tests/test_near_turn.mjs
       - name: on the way to it a model is the size it will be on arrival, and a drawn model is hit on its outline (internal #340, #341)
         run: node tests/test_flight_size.mjs
       - name: the hover's screen grid agrees with a full scan and is quick
