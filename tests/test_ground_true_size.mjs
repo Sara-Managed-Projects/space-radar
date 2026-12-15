@@ -52,7 +52,8 @@ check((src.match(/trueGroundScale\(/g) || []).length >= 3, 'both scale sites rea
     rig.setWorldClearance(0.99999); rig.setWorldClearance(null); check(rig.state.clearance === 1.02, 'null puts it back');
   } else check(false, 'three.js not found for the rig check');
   const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
-  check(/function frame\(nowReal\) \{\s*\n\s*requestAnimationFrame\(frame\);\s*\n\s*keepFloor\(\);/.test(main), 'every frame, idle ones too, checks the floor first');
+  check(/function frame\(nowReal\) \{\s*\n\s*requestAnimationFrame\(frame\);\s*\n\s*if \(ctx\.keepFloor\) ctx\.keepFloor\(\);/.test(main), 'every frame, idle ones too, checks the floor first');
+  check(/ctx\.keepFloor = keepFloor;/.test(main), 'through ctx: frame() is in another block, and a bare call there threw (look run 49471383109)');
   check(/if \(lowFloor && \(selected !== lowFloor\.record \|\| stage\.worldId !== lowFloor\.stageId\)\) restoreFloor\(\);/.test(main), 'a new selection or stage by any route puts the floor back');
   check(/function restoreSiteUp\(\) \{\s*\n\s*restoreFloor\(\);/.test(main), 'and every flight to a record and every deselect');
   check(/lowFloor = \{ record, stageId: stage\.worldId \}/.test(main), 'the lowered floor names its site and stage');

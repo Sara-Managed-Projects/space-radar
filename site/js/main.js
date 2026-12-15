@@ -2179,6 +2179,7 @@ export async function boot({ setStatus } = {}) {
   function keepFloor() {
     if (lowFloor && (selected !== lowFloor.record || stage.worldId !== lowFloor.stageId)) restoreFloor();
   }
+  ctx.keepFloor = keepFloor; // frame() lives in another block: it calls this through ctx
   function restoreSiteUp() {
     restoreFloor(); // a site met at its real size lowered it (lowArrival)
     if (!siteUp) return;
@@ -3305,7 +3306,7 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
   let namesQuiet = false; // internal #669: <html data-sr-moving> while the camera flies outside a trip
   function frame(nowReal) {
     requestAnimationFrame(frame);
-    keepFloor(); // before anything moves the camera this frame, and on idle frames too
+    if (ctx.keepFloor) ctx.keepFloor(); // before anything moves the camera this frame, and on idle frames too
     if (idle.skip(nowReal)) return;
     // This frame's length is ours by choice while the cap is on (and on the frame that ends it):
     // the latch and the tier promoter are fed the device's own frames only.

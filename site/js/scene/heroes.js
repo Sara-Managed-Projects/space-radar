@@ -916,7 +916,8 @@ export function createHeroes(scene, ctx) {
         // A ground site of known size (trueSpanM): measured here, unscaled, as the reach is.
         entry.spanM = altitudeCapApplies(record) ? 0 : trueSpanM(record, real);
         entry.spanUnits = entry.spanM > 0 ? unitSpanOf(clone) : 0;
-        if (standsOnBareGround(record, clone)) addContactShadow(clone, entry.reach);
+        // A site at its real size stands on the Earth's ground too: its shadow under it, or it hangs in the map's haze (#1722).
+        if (standsOnBareGround(record, clone) || (entry.spanM > 0 && entry.obj.userData.attitude === 'up')) addContactShadow(clone, entry.reach);
         if (standsOnBareGround(record, clone)) {
           const patch = addGroundPatch(clone, record, entry.reach);
           if (patch && real.flood) entry.lampSpill = true;
