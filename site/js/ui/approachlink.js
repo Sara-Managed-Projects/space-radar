@@ -4,7 +4,8 @@
 //
 // Contract: createApproach(ctx, { scene, note, clearNote, clearKeys }) -> { open(keys), close(), active(), update(), view() }
 // Pure, for tests/test_approach_link.mjs: frameKm(sepKm), lineState(clockMs, tcaMs), noteText(words, view), MIN_FRAME_KM,
-// AT_TCA_MS, OLD_MS, plus pairEnds(a, b), clearTop(top, h, left, w, boxes), tagTop(endY, h, left, w, boxes)
+// AT_TCA_MS, OLD_MS, plus pairEnds(a, b), clearTop(top, h, left, w, boxes), controlsOf(boxes), tagTop(endY, h, left, w, boxes),
+// CONTROL_MAX_PX
 //
 // WHAT IT DOES. The clock goes to the closest approach and stands still (ui/urlstate.js bootLink at a first load; open()
 // here for a link pasted over a running tab). Both objects are looked for by their catalogue number (`sat-<n>`); the one
@@ -78,13 +79,22 @@ export function clearTop(top, h, left, w, boxes = []) {
   return y;
 }
 
+export const CONTROL_MAX_PX = 80;          // a box this tall or less is a control a tag keeps off; taller is a panel
+
+/** The boxes that are controls (the time line, Back, the search row), not panels (the card, the note). Pure. */
+export function controlsOf(boxes = []) {
+  return (boxes || []).filter((b) => b && b.bottom - b.top <= CONTROL_MAX_PX);
+}
+
 /**
  * The top edge, in px, of the other object's tag for an end at `endY`: TAG_GAP_PX above it, or, where that lies on a
- * floating control (on a phone the time line and Back sat on "SL-3 R/B", 15 Dec), below the end, clear of them. Pure.
+ * control (on a phone the time line and Back sat on "SL-3 R/B", 15 Dec), below the end and clear of the controls.
+ * Panels do not count: the first fix pushed the tag under the card, off the screen. Pure.
  */
 export function tagTop(endY, h, left, w, boxes = []) {
+  const controls = controlsOf(boxes);
   const above = endY - TAG_GAP_PX - h;
-  return clearTop(above, h, left, w, boxes) === above ? above : clearTop(endY + TAG_GAP_PX, h, left, w, boxes);
+  return clearTop(above, h, left, w, controls) === above ? above : clearTop(endY + TAG_GAP_PX, h, left, w, controls);
 }
 
 /**
@@ -222,17 +232,18 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     // Above its end, unless that lies on a floating control (on a phone the time line and Back sat on "SL-3 R/B"): then below.
     const boxes = floatBoxes();
     const th = other.offsetHeight || 0;
-    other.style.transform = `translate3d(${x.toFixed(1)}px, ${tagTop(end.y, th, x, tw, boxes).toFixed(1)}px, 0)`;
+    const ty = Math.min(tagTop(end.y, th, x, tw, boxes), innerHeight - th - TAG_GAP_PX);
+    other.style.transform = `translate3d(${x.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
     // SOCRATES's number belongs to the closest approach: away from it (the dashed line) the tag goes.
     const showRange = state === 'solid' && Number.isFinite(view.rangeM);
     range.hidden = !showRange;
     if (showRange) {
       const m = t(w.approachRange, { m: fmt.int(view.rangeM) });
       if (range.textContent !== m) range.textContent = m;
-      // At the line's middle; moved down, clear of a floating control, where the middle is under one.
+      // At the line's middle; moved down where it would sit on a control, never off the screen.
       const rw = range.offsetWidth || 0, rh = range.offsetHeight || 0;
       const mx = (pa.x + pb.x) / 2, my = (pa.y + pb.y) / 2;
-      const ry = clearTop(my - rh / 2, rh, mx - rw / 2, rw, boxes);
+      const ry = Math.min(clearTop(my - rh / 2, rh, mx - rw / 2, rw, controlsOf(boxes)), innerHeight - rh - TAG_GAP_PX);
       range.style.transform = `translate3d(${(mx - rw / 2).toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
     }
     overlay.hidden = false;

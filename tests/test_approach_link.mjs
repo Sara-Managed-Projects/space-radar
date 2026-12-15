@@ -177,6 +177,11 @@ for (const lang of ['es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar'])
   check(A.tagTop(124, 26, 17, 182, boxes) !== 88, 'the tag that sat on the time line moves');
   check(!over(y), `the moved tag touches no control (top ${y})`);
   check(y >= 124 + 10, 'it moves below its end');
+  check(y === 172, 'below its end and below Back, which it would touch there');
+  // 15 Dec, the first fix: the card and the side sheet are .sr-float too, and the tag went below them, off the screen.
+  const panels = [...boxes, { left: 0, top: 439, right: 390, bottom: 1223 }, { left: 0, top: 249, right: 390, bottom: 427 }];
+  check(A.tagTop(124, 26, 17, 182, panels) === 172, 'the card and the note (panels) do not push the tag down');
+  check(A.tagTop(356, 26, 18, 182, panels) === 320, 'an end inside a panel keeps its tag above it, where no control above is');
   check(A.tagTop(124, 26, 200, 100, [{ left: 16, top: 116, right: 95, bottom: 162 }]) === 88, 'a control beside the tag, not under it, moves nothing');
   check(A.clearTop(150, 26, 30, 60, boxes) === 172, 'the range tag under Back goes just below it');
   check(A.clearTop(300, 26, 30, 60, boxes) === 300, 'the range tag clear of the controls stays at the middle of the line');
