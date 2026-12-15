@@ -9,7 +9,7 @@ const P = await import(new URL('./js/propagate/index.js', document.baseURI).href
 const dot = (a, c) => a.x * c.x + a.y * c.y + a.z * c.z;
 const posOf = (rec) => { const t = sr.clock.now(); const p = P.propagate(rec, t); return sr.stage.toScene(p, p.frame, t); };
 const upOf = (rec) => { const pos = posOf(rec); const c = sr.worlds.meshFor('earth').position; return unit({ x: pos.x - c.x, y: pos.y - c.y, z: pos.z - c.z }); };
-const REAL = { 'dss-14': 70, 'dss-25': 34, 'saturn-v-lc-39a': 49, 'spacex-slc-40': 49 };
+const REAL = { 'dss-14': 70, 'dss-25': 34, 'saturn-v-lc-39a': 111, 'shuttle-lc-39b': 56, 'spacex-slc-40': 49 };
 try { if (sr.loadAfterFirstVisit && sr.laterLayersLoaded && !sr.laterLayersLoaded()) await sr.loadAfterFirstVisit(); } catch { /* fine */ }
 
 for (const id of Object.keys(REAL)) {

@@ -24,6 +24,11 @@ for (const [id, m] of Object.entries(want)) {
 }
 check(REAL_MODELS.bySiteClass.pad.spanM === 49, 'a pad is drawn at the launch platform\'s 49 m');
 check(H.trueSpanM({ meta: { siteKind: 'pad' } }, REAL_MODELS.bySiteClass.pad) === 49, 'a pad with no size of its own takes its file\'s');
+check(REAL_MODELS.bySite['saturn-v-lc-39a'].spanM === 111 && REAL_MODELS.bySite['shuttle-lc-39b'].spanM === 56, 'LC-39A\'s Saturn V at 111 m, LC-39B\'s Shuttle at 56 m');
+// Every Earth ground site with a model of its own is met low (an `arrive`); landers elsewhere keep theirs (no size: the pixel rule).
+for (const id of ['dss-25', 'saturn-v-lc-39a', 'shuttle-lc-39b']) check(REAL_MODELS.bySite[id].arrive && REAL_MODELS.bySite[id].arrive.spans > 0, `${id} is met low by its own size`);
+check(REAL_MODELS.bySiteClass.dish.arrive.spans > 0 && REAL_MODELS.bySiteClass.pad.arrive.spans > 0, 'every dish and pad is met low by its own size');
+check(!REAL_MODELS.bySite['apollo-11'].spanM && !REAL_MODELS.bySite['viking-1'].spanM, 'landers on other worlds keep the pixel rule');
 check(H.trueSpanM({ meta: {} }, { file: 'x.glb' }) === 0, 'no size known: 0, and the pixel rule stays');
 
 // 2. The scale: a model 1.2 units across drawn 70 m wide on the Earth's stage (a unit is some kilometres).

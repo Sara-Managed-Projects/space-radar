@@ -2077,7 +2077,8 @@ export const REAL_MODELS = {
     'viking-2': { file: 'viking-lander.glb', colour: 'site', name: 'Viking 2 lander' },
     // DSS-25 is a 34-metre dish and was being drawn with the 70-metre model. A correctness fix:
     // the two antennas do not look alike and the card names the size.
-    'dss-25': { file: 'dsn34.glb', colour: 'site', name: 'a 34-metre Deep Space Network antenna' },
+    // Its 34 m from registry/sites.yaml `diameter_m` (scene/heroes.js trueSpanM), met as the 70 m dish is (#1722).
+    'dss-25': { file: 'dsn34.glb', colour: 'site', name: 'a 34-metre Deep Space Network antenna', arrive: { elevationDeg: 18, fromDeg: 200, spans: 8 } },
     // 0077 W1-c: begin
     // SURVEYOR IS A FILE OF ITS OWN since release 1.3.0 (public #267): built in code from NSSDCA's metres
     // and Apollo 12's photographs of Surveyor 3 (registry/models.yaml `surveyor`, `surveyor-3`). The
@@ -2167,8 +2168,11 @@ export const REAL_MODELS = {
     // THE RECORD IS THE PAD (internal #478): `displayName` titles its card and its label by the
     // place, on every date; `name` is the vehicle the model is of, for the line that says what is
     // drawn, and the row's own sentence names the rocket.
-    'saturn-v-lc-39a': { file: 'saturn-v.glb', colour: 'rocket', name: 'Saturn V', displayName: 'Launch Complex 39A' },
-    'shuttle-lc-39b': { file: 'shuttle-stack.glb', colour: 'rocket', name: 'Space Shuttle', displayName: 'Launch Complex 39B' },
+    // `spanM` (#1722): the rocket's height, its file's largest dimension. Wikipedia, "Saturn V", read 2026-12-15, the infobox:
+    // "Height 111 m (363 ft)". Met from five of its heights off: a tall thing needs fewer widths than a dish to fill the screen.
+    'saturn-v-lc-39a': { file: 'saturn-v.glb', colour: 'rocket', name: 'Saturn V', displayName: 'Launch Complex 39A', spanM: 111, arrive: { elevationDeg: 18, fromDeg: 200, spans: 5 } },
+    // `spanM` (#1722): Wikipedia, "Space Shuttle", read 2026-12-15, the infobox: "Height 56 m (184 ft) (stacked vehicle height)".
+    'shuttle-lc-39b': { spanM: 56, arrive: { elevationDeg: 18, fromDeg: 200, spans: 6 }, file: 'shuttle-stack.glb', colour: 'rocket', name: 'Space Shuttle', displayName: 'Launch Complex 39B' },
     'apollo-11': { file: 'lunar-module.glb', colour: 'site', name: 'Apollo 11 lunar module' },
     // 14 and 16 arrived with the odd-things layer -- registry/oddities.yaml anchors the golf
     // balls and Duke's photograph on them -- and fell through to BUILDERS.site.default, which is
