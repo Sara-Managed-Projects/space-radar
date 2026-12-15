@@ -2023,11 +2023,15 @@ export const COPY = {
     "earthshinePlain": "Até lá o solo é iluminado pela luz cinérea, a luz da própria Terra.",
     "farSide": "A Terra está abaixo do horizonte deste local e não lhe chega luz cinérea: a noite é escura.",
     "go": "Ir para o nascer do Sol",
-    "goTitle": "Levar o relógio ao próximo nascer do Sol neste local"
+    "goTitle": "Levar o relógio ao próximo nascer do Sol neste local",
+    "short": "É noite neste local: o Sol nasce {when}.",
+    "shortUnknown": "É noite neste local: o Sol está abaixo do horizonte."
   },
   "inShadow": {
     "line": "Na sombra de {planet} até {time}, horário local ({when}): {planet} esconde o Sol e {name} fica no escuro.",
-    "lineLong": "Na sombra de {planet}: {planet} esconde o Sol e {name} fica no escuro."
+    "lineLong": "Na sombra de {planet}: {planet} esconde o Sol e {name} fica no escuro.",
+    "short": "No escuro: na sombra de {planet} até {time}, hora local.",
+    "shortLong": "No escuro: na sombra de {planet}."
   },
   "frame": {
     "label": "Girar junto",

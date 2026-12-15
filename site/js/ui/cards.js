@@ -1921,7 +1921,7 @@ export function routeWantsFlood(record) {
  * (ui/cardnight.js, fetched only for a site on the Moon, with its words and sky/worldframe.js). An empty block stays hidden.
  * Exported for the test.
  */
-export function nightBlock(record, ctx) {
+export function nightBlock(record, ctx, why = null) {
   const m = meta(record);
   if (!record || record.klass !== 'site' || pick(m, 'world') !== 'moon') return null;
   const lat = Number(pick(m, 'latDeg')), lon = Number(pick(m, 'lonDeg'));
@@ -1930,7 +1930,7 @@ export function nightBlock(record, ctx) {
   box.hidden = true;
   let tNow = Date.now();
   try { tNow = ctx.clock.now(); } catch { /* the wall clock */ }
-  box.ready = import('./cardnight.js').then((N) => N.fillNight(box, { world: 'moon', latDeg: lat, lonDeg: lon }, ctx, tNow, el)).catch(() => null);
+  box.ready = import('./cardnight.js').then((N) => N.fillNight(box, { world: 'moon', latDeg: lat, lonDeg: lon }, ctx, tNow, el, why)).catch(() => null);
   return box;
 }
 
@@ -1938,13 +1938,13 @@ export function nightBlock(record, ctx) {
  * A MOON IN ITS PLANET'S SHADOW (after public #1701, which draws it dark): the card says so and until when
  * (ui/cardshadow.js, fetched only for a moon of another planet, with its words). An empty block stays hidden. Exported for the test.
  */
-export function moonShadowBlock(record, ctx) {
+export function moonShadowBlock(record, ctx, why = null) {
   if (!record || klassOf(record) !== 'world') return null;
   const parent = String(pick(meta(record), 'parent') || '');
   if (!parent || parent === 'sun' || parent === 'earth') return null;
   const box = el('div', 'sr-card__inshadow');
   box.hidden = true;
-  box.ready = import('./cardshadow.js').then((S) => S.fillShadow(box, record, ctx, el)).catch(() => null);
+  box.ready = import('./cardshadow.js').then((S) => S.fillShadow(box, record, ctx, el, why)).catch(() => null);
   return box;
 }
 
@@ -3254,6 +3254,13 @@ function render(record, ctx, opts = {}) {
   const outOfElements = ended || pathEnds || pathBegins ? null : elementsOutLine(record, m);
   const heroes = ended || pathEnds || outOfElements ? [] : heroNumbers(record, m, rows);
   if (heroes.length && !pathBegins) body.appendChild(heroBlock(heroes)); // 0077 W1-d: before its path, as after it: no dashes
+  // WHY IT IS DARK, AT THE TOP (public #1713 follow-up): a site on the Moon at night and a moon in its planet's shadow say so
+  // in one short line here, under the numbers; on a phone their full notes are below the fold, and a visitor looking at a
+  // dark scene does not scroll for the reason. Filled by ui/cardnight.js and ui/cardshadow.js with their notes; hidden
+  // when there is nothing to say.
+  const why = el('p', 'sr-card__sentence sr-card__why');
+  why.hidden = true;
+  body.appendChild(why);
   if (outOfElements) body.appendChild(el('p', 'sr-card__sentence sr-card__ended', outOfElements));
   const lastOrbit = ended || pathEnds ? null : lastOrbitWords(record, m);
   if (lastOrbit) body.appendChild(el('p', 'sr-card__sentence sr-card__ended', t(lastOrbit.unknown ? COPY.card.lastOrbitUnknownLine : COPY.card.lastOrbitLine, { date: lastOrbit.date })));
@@ -3352,7 +3359,7 @@ function render(record, ctx, opts = {}) {
   if (lamp) lead.push(lamp);
   for (const n of skyControls(record, ctx, lead)) body.appendChild(n);
   if (lampNote) body.appendChild(lampNote);
-  const night = nightBlock(record, ctx); // public #1694: a site on the Moon at night says so
+  const night = nightBlock(record, ctx, why); // public #1694: a site on the Moon at night says so
   if (night) body.appendChild(night);
   if (evBox) body.appendChild(evBox);
   if (MOON_ROVERS.includes(site)) body.appendChild(el('p', 'sr-card__note', COPY.groundDoor.noDrive));
@@ -3363,7 +3370,7 @@ function render(record, ctx, opts = {}) {
   const where = whereBlock(record, ctx, m);
   if (where) body.appendChild(where);
   // A moon of another planet inside that planet's shadow says so (ui/cardshadow.js, after public #1701): a dark Io is not a fault.
-  const shade = moonShadowBlock(record, ctx);
+  const shade = moonShadowBlock(record, ctx, why);
   if (shade) body.appendChild(shade);
   // b200-f3-stars: begin -- a famous variable's light curve (ui/varcurve.js, forge #142), fetched with the first star card
   if (klassOf(record) === 'star') {

@@ -17,6 +17,9 @@ Object.assign(COPY, {
     farSide: 'The Earth is below this site’s horizon, so no earthshine reaches it: the night is dark.',
     go: 'Go to sunrise',
     goTitle: 'Move the clock to the next sunrise at this site',
+    // The same in a few words, under the card's numbers (ui/cards.js `why`), where a phone shows it without a scroll.
+    short: 'Night at this site: the Sun rises {when}.',
+    shortUnknown: 'Night at this site: the Sun is below its horizon.',
   },
 });
 

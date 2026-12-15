@@ -2034,11 +2034,15 @@ export const COPY = {
     "earthshinePlain": "Bis dahin beleuchtet der Erdschein den Boden, das Licht der Erde selbst.",
     "farSide": "Die Erde steht hier unter dem Horizont, daher erreicht kein Erdschein diesen Ort: Die Nacht ist dunkel.",
     "go": "Zum Sonnenaufgang",
-    "goTitle": "Die Uhr auf den nächsten Sonnenaufgang an diesem Ort stellen"
+    "goTitle": "Die Uhr auf den nächsten Sonnenaufgang an diesem Ort stellen",
+    "short": "Hier ist es Nacht: Die Sonne geht {when} auf.",
+    "shortUnknown": "Hier ist es Nacht: Die Sonne steht unter dem Horizont."
   },
   "inShadow": {
     "line": "Im Schatten von {planet} bis {time} Ortszeit ({when}): {planet} verdeckt die Sonne, {name} liegt im Dunkeln.",
-    "lineLong": "Im Schatten von {planet}: {planet} verdeckt die Sonne, {name} liegt im Dunkeln."
+    "lineLong": "Im Schatten von {planet}: {planet} verdeckt die Sonne, {name} liegt im Dunkeln.",
+    "short": "Dunkel: im Schatten von {planet} bis {time} Ihrer Zeit.",
+    "shortLong": "Dunkel: im Schatten von {planet}."
   },
   "frame": {
     "label": "Mitdrehen",

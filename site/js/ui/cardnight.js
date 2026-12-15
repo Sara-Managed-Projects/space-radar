@@ -21,7 +21,8 @@ export function nightAt(W, place, tMs) {
 }
 
 /** Fill ui/cards.js's hidden night block for `place` at `tNow`, and show it; `el` is the card's element maker. */
-export async function fillNight(box, place, ctx, tNow, el) {
+/** `why`: the card's short line under its numbers (ui/cards.js), filled with the night in a few words; may be null. */
+export async function fillNight(box, place, ctx, tNow, el, why = null) {
   const N = COPY.night;
   if (!N) return null;
   const W = await import('../sky/worldframe.js');
@@ -42,5 +43,9 @@ export async function fillNight(box, place, ctx, tNow, el) {
     box.appendChild(go);
   }
   box.hidden = false;
+  if (why && N.short) {
+    why.textContent = s.riseMs ? t(N.short, { when: inWords(s.riseMs - tNow) }) : N.shortUnknown;
+    why.hidden = false;
+  }
   return s;
 }

@@ -11,6 +11,9 @@ Object.assign(COPY, {
   inShadow: {
     line: 'In {planet}’s shadow until {time} your time ({when}): {planet} hides the Sun from {name}, so it is dark.',
     lineLong: 'In {planet}’s shadow: {planet} hides the Sun from {name}, so it is dark.',
+    // The same in a few words, under the card's numbers (ui/cards.js `why`).
+    short: 'Dark: in {planet}’s shadow until {time} your time.',
+    shortLong: 'Dark: in {planet}’s shadow.',
   },
 });
 

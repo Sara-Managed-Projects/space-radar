@@ -1047,6 +1047,8 @@ jobs:
         run: node tests/test_sun_glare.mjs
       - name: A moon in its planet's shadow says so on its card (moon in shadow)
         run: node tests/test_moon_in_shadow.mjs
+      - name: A dark scene says why at the top of its card, night at a site and a moon in shadow (card why dark)
+        run: node tests/test_card_why_dark.mjs
 
       # Public #273: where the shadow's axis meets the ground, held to Astronomy Engine's own point at
       # greatest eclipse, the shadow's two radii, and the ribbon drawn across the globe.

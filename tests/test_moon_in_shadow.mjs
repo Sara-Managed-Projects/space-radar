@@ -63,7 +63,7 @@ check(S.shadowAt('jupiter', T) === null && S.shadowAt('sun', T) === null && S.sh
 }
 
 const C = readFileSync(join(ROOT, 'site/js/ui/cards.js'), 'utf8');
-check(/const shade = moonShadowBlock\(record, ctx\);/.test(C) && /import\('\.\/cardshadow\.js'\)/.test(C), 'the card builds the block and fetches ui/cardshadow.js for it');
+check(/const shade = moonShadowBlock\(record, ctx, why\);/.test(C) && /import\('\.\/cardshadow\.js'\)/.test(C), 'the card builds the block and fetches ui/cardshadow.js for it');
 check(/parent === 'sun' \|\| parent === 'earth'\) return null;/.test(C), 'only for a moon of another planet');
 check(/time: timeText\.hhmm\(s\.untilMs\)/.test(readFileSync(join(ROOT, 'site/js/ui/cardshadow.js'), 'utf8')), 'the time as hours and minutes (a card is not a stopwatch)');
 const en = await imp('site/js/copy/en.shadow.js'); void en;
