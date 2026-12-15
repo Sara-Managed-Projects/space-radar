@@ -97,6 +97,8 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
   }
 
   function frame(primary, other) {
+    // One object drawn: select's own flight frames it, as any selection is framed.
+    if (!other) return;
     const rig = ctx.cameraRig;
     if (!rig || typeof rig.flyTo !== 'function' || typeof requestAnimationFrame !== 'function') return;
     const unitKm = ctx.stage && ctx.stage.unitKm ? ctx.stage.unitKm : 1;

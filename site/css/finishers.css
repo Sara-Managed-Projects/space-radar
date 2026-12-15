@@ -511,6 +511,14 @@ html.sr-phone.sr-card-open .sr-scenenote {
   visibility: hidden;
   pointer-events: none;
 }
+/* ...except a close approach's note (ui/scenenote.js `wrap`, ui/approachlink.js): it IS the view's point (SOCRATES's miss
+   distance and its credit), so it stands just above the sheet, under the selection's tag. */
+html.sr-phone.sr-card-open .sr-scenenote--wrap {
+  visibility: visible;
+  pointer-events: auto;
+  top: auto;
+  bottom: calc(var(--sr-sheet-h, 96px) + var(--sp-3));
+}
 /* b200-s1-fixes: end */
 
 /* ...and on a desktop, under the breadcrumb while it is up (--sr-rail-h: its height and 8 px), as the lit network's

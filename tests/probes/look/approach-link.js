@@ -51,16 +51,19 @@ const inPicture = (rec) => {
 if (s) {
   const view = s.approach && s.approach.view ? s.approach.view() : null;
   const note = w.document.querySelector('.sr-scenenote__text');
+  const noteBox = w.document.querySelector('.sr-scenenote');
+  const noteShown = !!(noteBox && !noteBox.hidden && w.getComputedStyle(noteBox).visibility === 'visible' && noteBox.getBoundingClientRect().height > 0);
   const act = w.document.querySelector('.sr-scenenote a[href]');
   const lineObj = s.scene.getObjectByName('approach-line');
   Object.assign(found, {
     paused: !!s.clock.paused, clockOffS: Math.round((s.clock.now() - pair.tcaMs) / 1000), selected: s.selected() ? s.selected().id : null,
     line: !!(lineObj && lineObj.visible), lineDashed: !!(lineObj && lineObj.material && lineObj.material.isLineDashedMaterial),
     aInPicture: view ? inPicture(view.recA) : null, bInPicture: view ? inPicture(view.recB) : null,
-    note: note ? note.textContent : '', credit: act ? act.href : '', hashAfter: w.location.hash,
+    note: note ? note.textContent : '', noteShown, credit: act ? act.href : '', hashAfter: w.location.hash,
     distanceKm: Math.round(s.cameraRig.state.distance * s.stage.unitKm),
   });
   if (!found.paused) bad.push('the clock runs');
+  if (!found.noteShown) bad.push('the note is not on screen');
   if (Math.abs(found.clockOffS) > 2) bad.push(`the clock is ${found.clockOffS} s off the closest approach`);
   if (!/approach=/.test(found.hashAfter)) bad.push('the address lost the approach');
   if (!found.note.includes(new Intl.NumberFormat('en').format(pair.rangeM))) bad.push('the note does not carry SOCRATES\'s distance');
@@ -70,7 +73,7 @@ if (s) {
     if (!found.line || found.lineDashed) bad.push('no solid line');
     if (!found.aInPicture || !found.bInPicture) bad.push('the pair is not both in the picture');
   } else {
-    if (found.selected !== 'sat-25544') bad.push(`selected ${found.selected}`);
+    if (found.selected && ![`sat-${pair.a}`, `sat-${pair.b}`].includes(found.selected)) bad.push(`selected ${found.selected}`);
     if (!/^(NORAD \d+ is not on this map\.|Neither object is on this map\.)/.test(found.note)) bad.push('the missing object is not named');
     if (found.line) bad.push('a line to an object the map does not have');
   }
