@@ -1924,7 +1924,25 @@ export const SYSTEMS_TABLE = [
 "lumPrimarySuns": 0.1488,
 "lumCompanionSuns": 0.005542,
 "lumTotalSuns": 0.1543,
-"teffWeightedK": 4409
+"teffWeightedK": 4409,
+"sources": [
+{
+"what": "masses, period, semi-major axis, eccentricity, argument and time of periastron",
+"url": "https://arxiv.org/abs/2505.19718"
+},
+{
+"what": "radii of both stars",
+"url": "https://arxiv.org/abs/2505.19718"
+},
+{
+"what": "primary temperature",
+"url": "https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-16"
+},
+{
+"what": "companion temperature (derived, not measured)",
+"url": "https://arxiv.org/abs/1306.2890"
+}
+]
 },
 "colourNote": "illustrative",
 "asOf": "2026-11-04",
@@ -3006,7 +3024,17 @@ export const SYSTEMS_TABLE = [
 "lumPrimarySuns": 4.295,
 "lumCompanionSuns": 0.9324,
 "lumTotalSuns": 5.227,
-"teffWeightedK": 6132
+"teffWeightedK": 6132,
+"sources": [
+{
+"what": "masses, radii, temperatures, semi-major axis",
+"url": "https://arxiv.org/abs/1512.00189"
+},
+{
+"what": "eccentricity, argument and time of periastron",
+"url": "https://arxiv.org/abs/1512.00189"
+}
+]
 },
 "colourNote": "illustrative",
 "asOf": "2026-11-04",

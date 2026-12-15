@@ -24,7 +24,8 @@ for (const sys of ['kepler-16', 'trappist-1']) {
   const offsets = [];
   for (const node of document.querySelectorAll('#labels .label:not([hidden])')) {
     const txt = node.textContent.trim();
-    const rec = (sr.systems.records() || []).find((r) => r.klass === 'exoplanet' && (r.name === txt || txt.endsWith(r.name)));
+    const named = (r) => (sr.systems.nameOnStage && sr.systems.nameOnStage(r.id)) || r.name;
+    const rec = (sr.systems.records() || []).find((r) => (r.klass === 'exoplanet' || r.klass === 'star') && (named(r) === txt || txt.endsWith(named(r))));
     if (!rec) continue;
     const p = sr.systems.drawnPositionOf(rec.id);
     if (!p) continue;
@@ -38,6 +39,14 @@ for (const sys of ['kepler-16', 'trappist-1']) {
   out.systems[out.systems.length - 1].labelDotOffsets = offsets;
   if (marks && offsets.length && worst > 1) out.problems.push(`${sys}: a planet's label dot ${worst} px from its mark`);
   await shot(`${sys}-map`, `${sys}, the card put down: the map and its names; label dots ${offsets.length ? 'at most ' + worst + ' px' : 'not measured'} from the marks`, 500);
+  // The second star, chosen as a tap on it chooses it (public #1713 part 2): its own card.
+  const comp = sr.recordById(`companion-${sys}`);
+  if (comp) {
+    sr.select(comp, { fly: false, undo: false });
+    await sleep(3000);
+    await shot(`${sys}-companion-card`, `${comp.name} chosen: its own card`, 500);
+    try { sr.select(null); } catch { /* fine */ }
+  }
   sr.setStage('earth');
   await sleep(4000);
 }

@@ -72,7 +72,7 @@ import { momentsForRecord } from '../moments/shelf.js'; // 0079 C8: the card's "
 import { icon } from './icons.js';
 import { overlayLine, legendNode, paintLegend } from './overlaylegend.js';
 import { systemOfRecordId, phaseIsMeasured, faceLineOf } from '../scene/systems.js';
-import { generatedLine, planetFacts, starRows, glowRows, markRows } from './systemcard.js';
+import { generatedLine, planetFacts, starRows, glowRows, markRows, companionRows } from './systemcard.js';
 import { setSystemRows } from './cardfacts.js';
 import { relationOf } from '../data/deepsky.js';
 import { liveBlock, paintLive, sparkBlock, crewBlock, linkNodes, smallBodyFromLine, skyControls } from './cardextras.js';
@@ -119,6 +119,8 @@ setSystemRows({
     return h && h.planet && h.system.full ? { radius: null, mass: null, rows: markRows() } : null;
   },
   star: (record) => {
+    // A binary's second star (scene/systems.js companionRecord, public #1713): its own measured rows.
+    if (record && record.meta && record.meta.companionOf) return companionRows(record);
     const m = generatedMember(record);
     if (m) return m.planet ? null : starRows(m.system);
     // A hand-listed system's star: not the generated rows, but its glow is drawn wider all the same.
@@ -1123,6 +1125,7 @@ export function worldFromLine(record, ctx, m) {
 export function seeItLine(record, ctx, m, passInfo) {
   const klass = klassOf(record);
   if (pick(meta(record), 'unplaceable')) return COPY.sky.nowhereToLook;
+  if (pick(meta(record), 'companionOf') && COPY.starSystem && COPY.starSystem.companionSee) return COPY.starSystem.companionSee;
   if (klass === 'storm') return COPY.sky.storm;
   if (klass === 'earthevent') return COPY.earthEvent.sky;
   // Standing still, whatever class it is: a dish, a landing site, a lightsaber in a case in Houston,
@@ -1797,9 +1800,11 @@ export function actionButtons(record, ctx, m) {
     else if (fly.disabled) fly.title = elementsOutLine(record, m) || A.flyNowhere;
     buttons.push(fly);
     const see = actionButton('see', A.seeShort, A.seeFromHereTitle, 'telescope', () => seeFromHere(record, ctx));
-    see.disabled = !canSeeFromHere(record, m);
-    // A switched-off control says why (docs/ui-guide.md §3, the standard states).
-    if (see.disabled) see.title = COPY.sky.notVisibleFromGround;
+    const pairStar = !!(record.meta && record.meta.companionOf);
+    see.disabled = pairStar || !canSeeFromHere(record, m);
+    // A switched-off control says why (docs/ui-guide.md §3, the standard states): a binary's second star cannot be told
+    // apart from its other star by any telescope (COPY.starSystem.companionSee).
+    if (see.disabled) see.title = pairStar && COPY.starSystem && COPY.starSystem.companionSee ? COPY.starSystem.companionSee : COPY.sky.notVisibleFromGround;
     buttons.push(see);
   }
   // Postcard saves the print picture of this view with this record's tag, in one press; Share opens
@@ -2055,7 +2060,8 @@ function parentOf(record, ctx, m = null) {
   }
   // A planet of a drawn star system belongs to its star; the star, as every star, to the Milky Way.
   const member = systemOfRecordId(id);
-  if (member && member.planet) {
+  // ... and so does a binary's second star (scene/systems.js companionRecord, public #1713): "Milky Way > Kepler-16 > Kepler-16 B".
+  if (member && (member.planet || member.companion)) {
     const host = byId(member.system.hostId);
     return { record: host, name: host ? displayName(host) : String(member.system.display || member.system.host || ''), root: false };
   }
@@ -2469,13 +2475,16 @@ export function heroNumbers(record, m, rows) {
   }
   // 0079 r15-a45: a star with a direction and no distance (meta.noDistance) has no distance cell: "— light-years away" would say a number is missing that nobody has measured
   const noDistance = !!(record && record.meta && record.meta.noDistance);
-  return slots.filter((slot) => !(noDistance && slot.rows[0] === 'distanceFromSun')).map((slot) => {
+  const cells = slots.filter((slot) => !(noDistance && slot.rows[0] === 'distanceFromSun')).map((slot) => {
     for (const key of slot.rows) {
       const c = byKey.has(key) ? cell(key, byKey.get(key), (slot.caps && slot.caps[key]) || slot.cap) : null;
       if (c) return c;
     }
     return { key: slot.rows[0], num: H.missing, caption: caption(slot.cap || slot.rows[0], slot.unit || ''), missing: true };
   });
+  // A binary's second star (scene/systems.js companionRecord) has no magnitude or class of its own in any catalogue:
+  // its empty cells are left out, not printed as dashes that read as a fault (public #1713).
+  return record && record.meta && record.meta.companionOf ? cells.filter((c) => !c.missing) : cells;
 }
 
 function heroBlock(heroes) {

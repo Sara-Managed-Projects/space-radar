@@ -672,6 +672,8 @@ jobs:
         run: node tests/test_systems.mjs
       - name: A planet round another star is marked at whole-system scale, its disc true to size (system planet marks)
         run: node tests/test_system_planet_marks.mjs
+      - name: A binary's second star is a record with its own card, and the pair are named A and B beside their stars (system companions)
+        run: node tests/test_system_companions.mjs
       # Internal #466 phase A: thirty-nine systems generated from the Archive's table. Kepler's
       # third law on every row, the habitable zone against a second implementation of Kopparapu
       # et al. 2014, search, the `#go=` link, and the card's lines about what is measured.

@@ -43,6 +43,7 @@ Object.assign(COPY, {
     nearEarthApprox: 'This close to the Earth its place is approximate: the orbit drawn is round the Sun alone and leaves out the Earth’s pull.',
     label: 'How we know where it is',
     measured: 'measured position',
+    companionOrbit: 'position from its orbit round A',
     inferred: 'position propagated from elements {n} {unit} old',
     // The clock stands BEFORE the elements' own date: the position is worked backwards from them.
     inferredBefore: 'position worked back {n} {unit} from its elements',

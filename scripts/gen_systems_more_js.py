@@ -63,6 +63,8 @@ def render_index(doc: dict) -> list:
         row = base(s)
         row["why"] = s.get("why")
         row["planets"] = [{"id": p["id"]} for p in s["planets"]]
+        if s.get("binary"):
+            row["binary"] = True  # a second star: its record id is known before the table lands (public #1713)
         out.append(row)
     return [("Which stars have a stage of their own, and which records are their planets.", "SYSTEM_INDEX", out)]
 
@@ -87,8 +89,10 @@ def render_table(doc: dict) -> list:
         row["zone"] = {camel(k): v for k, v in hz.items()} if hz else None
         row["zoneMissing"] = s.get("habitable_zone_missing")
         if s.get("binary"):
-            # Two suns (registry/systems-binaries.yaml): what scene/systems.js draws and the card says. The sources stay in the YAML.
+            # Two suns (registry/systems-binaries.yaml): what scene/systems.js draws and the card says. The quotes and notes stay in the YAML; what each source gave and its address come along for the second star's card.
             row["binary"] = camel_deep({k: v for k, v in s["binary"].items() if k not in ("sources", "zone_why")})
+            # Where each number was read, for the second star's own card (public #1713): what and the address, no quotes.
+            row["binary"]["sources"] = [{"what": x.get("what"), "url": x.get("url")} for x in s["binary"].get("sources") or []]
         row["colourNote"] = s.get("colour_note")
         row["asOf"] = s.get("as_of")
         planets = []

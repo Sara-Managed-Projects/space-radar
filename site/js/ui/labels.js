@@ -927,7 +927,9 @@ export function createLabels(ctx, host) {
       const c = chosen[i];
       if (!c) { if (!slot.node.hidden) slot.node.hidden = true; continue; }
       slot.node.hidden = false;
-      const name = shown[i];
+      // On a binary's stage its two stars are "A" and "B" (scene/systems.js nameOnStage, public #1713).
+      const onStage = ctx.systems && ctx.systems.active && typeof ctx.systems.nameOnStage === 'function' ? ctx.systems.nameOnStage(c.record.id) : null;
+      const name = onStage || shown[i];
       if (slot.text.textContent !== name) slot.text.textContent = name;
       // A deep-sky name's swatch is its mark's shape (spec 0075 task 4): ellipse, ring, cloud, three dots.
       const klass = c.record.klass === 'dso' ? dsoMark(c.record) : c.record.klass || 'satellite';
@@ -964,7 +966,8 @@ export function createLabels(ctx, host) {
         for (const d of discs.values()) if (d.id !== c.record.id) blockedHere.push({ left: d.x - d.rx, right: d.x + d.rx, top: d.y - d.ry, bottom: d.y + d.ry });
       }
       // A planet on a star system's stage: the label's own dot on the planet's mark (atPointPlacement).
-      const atMark = !c.r && c.record.klass === 'exoplanet' && ctx.systems && ctx.systems.active && !!ctx.systems.drawnPositionOf(c.record.id, _c);
+      // ... and a star of that system: each star's name beside its own star, so A and B cannot be mistaken (public #1713).
+      const atMark = !c.r && (c.record.klass === 'exoplanet' || c.record.klass === 'star') && ctx.systems && ctx.systems.active && !!ctx.systems.drawnPositionOf(c.record.id, _c);
       const dotEl = pool[i].dot;
       const { x, y, over } = atMark && dotEl
         ? atPointPlacement(c, bw, bh, { x: dotEl.offsetLeft + dotEl.offsetWidth / 2, y: dotEl.offsetTop + dotEl.offsetHeight / 2 })
