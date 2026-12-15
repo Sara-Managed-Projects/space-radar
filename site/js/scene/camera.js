@@ -412,7 +412,7 @@ export function createCameraRig(camera, domElement, options = {}) {
     const dFar = -b + root;
     // A target outside the sphere (only while a site's floor is lowered, setWorldClearance): the far exit is the other side
     // of the planet, so the camera is held where its ray meets the sphere first (#1722 review).
-    if (d > dNear && d < dFar) return dNear > 0 ? dNear : dFar;
+    if (d > dNear && d < dFar) return dNear > 0 && clearance < WORLD_CLEARANCE ? dNear : dFar; // as before at the usual clearance (spec 0071)
     return d;
   }
 

@@ -3317,8 +3317,9 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
   let namesQuiet = false; // internal #669: <html data-sr-moving> while the camera flies outside a trip
   function frame(nowReal) {
     requestAnimationFrame(frame);
-    if (ctx.keepFloor) ctx.keepFloor(); // before anything moves the camera this frame, and on idle frames too
     if (idle.skip(nowReal)) return;
+    // A drawn frame only (internal #520: a skipped frame does nothing); select, deselect and setStage already put the floor back.
+    if (ctx.keepFloor) ctx.keepFloor(); // before anything moves the camera this frame
     // This frame's length is ours by choice while the cap is on (and on the frame that ends it):
     // the latch and the tier promoter are fed the device's own frames only.
     const capped = idle.capped(nowReal) || wasCapped;

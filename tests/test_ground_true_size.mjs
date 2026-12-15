@@ -73,7 +73,7 @@ check(/entry\.padHidden = !padVehicleShown\(c\.record, tMs\);/.test(src) && /if 
     r2.setWorldClearance(null);
   } else check(false, 'three.js not found for the rig check');
   const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
-  check(/function frame\(nowReal\) \{\s*\n\s*requestAnimationFrame\(frame\);\s*\n\s*if \(ctx\.keepFloor\) ctx\.keepFloor\(\);/.test(main), 'every frame, idle ones too, checks the floor first');
+  check(/function frame\(nowReal\) \{\s*\n\s*requestAnimationFrame\(frame\);\s*\n\s*if \(idle\.skip\(nowReal\)\) return;\s*\n(\s*\/\/.*\n)*\s*if \(ctx\.keepFloor\) ctx\.keepFloor\(\);/.test(main), 'every drawn frame checks the floor first, after the idle gate (internal #520: a skipped frame does nothing)');
   check(/ctx\.keepFloor = keepFloor;/.test(main), 'through ctx: frame() is in another block, and a bare call there threw (look run 49471383109)');
   check(/if \(selected !== lowFloor\.record \|\| stage\.worldId !== lowFloor\.stageId\) \{ restoreFloor\(\); return; \}/.test(main), 'a new selection or stage by any route puts the floor back');
   check(/camera\.up\.set\(ux \/ n, uy \/ n, uz \/ n\)/.test(main), 'while it is low, the screen\'s up follows the site\'s own as its world turns');
