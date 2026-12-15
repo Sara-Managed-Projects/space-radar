@@ -8,7 +8,8 @@
 //                                                                          answers 404 here: the note names it missing)
 //   gh workflow run look.yml -f probe=approach-link -f subject=linked     the ISS and a stand-in object no layer holds, whose
 //                                                                          elements the account API's copy "answers" (a stub in
-//                                                                          the frame: the ISS's own orbit, 0.03 degrees ahead)
+//                                                                          the frame: the ISS's own elements, 0.003 degrees
+//                                                                          ahead, about 350 m)
 //
 // The frame's fetch of the account API's elements (GET /elements, ui/approachlink.js) is always answered here, never by the
 // live service: a picture does not depend on what the copy held that day.
@@ -24,7 +25,7 @@ const found = { subject };
 // group). `unknown`: the first row of our SOCRATES copy with a debris object (`DEB`), which no layer of real elements holds.
 let pair = { a: 25544, b: 12465, tcaMs: Date.UTC(2026, 11, 15, 15, 30, 51), rangeM: 353 };
 const LINKED_N = 270123; // a six-digit catalogue number no layer of the map holds (the probe's stand-in)
-if (subject === 'linked') pair = { a: 25544, b: LINKED_N, tcaMs: Math.floor(Date.now() / 1000) * 1000, rangeM: 3500 };
+if (subject === 'linked') pair = { a: 25544, b: LINKED_N, tcaMs: Math.floor(Date.now() / 1000) * 1000, rangeM: 350 };
 if (subject === 'unknown') {
   const ops = await import(new URL('js/data/opsdata.js', `${location.origin}/`).href);
   const close = await ops.loadClose();
@@ -48,8 +49,9 @@ const flights = [];
 const t0 = Date.now();
 await until(() => frame.contentWindow && frame.contentWindow.spaceRadar && frame.contentWindow.spaceRadar.cameraRig, 600000, 50);
 {
-  // The elements copy, answered in the frame: 404 for `full` and `unknown`; for `linked`, the stand-in's elements made from
-  // the ISS's own (its mean anomaly carried to an epoch an hour ago, then 0.03 degrees ahead: about 3.5 km behind it).
+  // The elements copy, answered in the frame: 404 for `full` and `unknown`; for `linked`, the stand-in's elements are the
+  // ISS's own, at its epoch, 0.003 degrees ahead (about 350 m). Carrying the anomaly to another epoch by the mean motion
+  // alone put it 155 km off: the node and perigee move too (the first run, 15 Dec).
   const fw = frame.contentWindow;
   const realFetch = fw.fetch.bind(fw);
   found.elementsAsked = [];
@@ -59,13 +61,12 @@ await until(() => frame.contentWindow && frame.contentWindow.spaceRadar && frame
     const iss = fw.spaceRadar && fw.spaceRadar.recordById('sat-25544');
     if (subject !== 'linked' || !iss || !iss.meta) return new fw.Response('{"error":"not_found"}', { status: 404, headers: { 'Content-Type': 'application/json' } });
     const m = iss.meta;
-    const epochMs = Date.now() - 3600_000;
-    const turned = (m.meanMotion * 360 / 86400000) * (epochMs - iss.epoch);
+    const epochMs = iss.epoch;
     const row = { OBJECT_NAME: 'PROBE STAND-IN', OBJECT_ID: '1998-067ZZZ', EPOCH: new Date(epochMs).toISOString().replace('Z', ''),
       MEAN_MOTION: m.meanMotion, ECCENTRICITY: m.eccentricity, INCLINATION: m.inclinationDeg, RA_OF_ASC_NODE: m.raanDeg,
-      ARG_OF_PERICENTER: m.argpDeg, MEAN_ANOMALY: (((m.meanAnomalyDeg + turned + 0.03) % 360) + 360) % 360, EPHEMERIS_TYPE: 0,
+      ARG_OF_PERICENTER: m.argpDeg, MEAN_ANOMALY: (m.meanAnomalyDeg + 0.003) % 360, EPHEMERIS_TYPE: 0,
       CLASSIFICATION_TYPE: 'U', NORAD_CAT_ID: LINKED_N, ELEMENT_SET_NO: 999, REV_AT_EPOCH: 1, BSTAR: m.bstar || 0.0001,
-      MEAN_MOTION_DOT: 0.0001, MEAN_MOTION_DDOT: 0 };
+      MEAN_MOTION_DOT: 0, MEAN_MOTION_DDOT: 0 };
     return new fw.Response(JSON.stringify({ elements: [row], credit: { text: 'Orbital data: CelesTrak (T. S. Kelso)', href: 'https://celestrak.org/' } }),
       { status: 200, headers: { 'Content-Type': 'application/json' } });
   };

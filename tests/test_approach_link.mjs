@@ -243,6 +243,39 @@ for (const lang of ['es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar'])
   m.api.update();
   check(!m.api.active(), 'until the visitor chooses something');
 
+  // one end from the copy, the other still missing: not "placed" (nothing would draw it); the note names the missing one
+  elementsAnswer = { elements: [omm(12465, 'SL-3 R/B', isoAgo(6))] };
+  m = fakeMap([]);
+  await m.api.open(keys);
+  const half = m.said[m.said.length - 1];
+  check(half.text.startsWith('Neither object is on this map.') && !half.opts.action2 && !m.api.view().recB, `one from the copy, one missing: as before (${half.text})`);
+
+  // a new link over a pair from the copy: the camera stops following the old pair's middle
+  elementsAnswer = { elements: [omm(25544, 'ISS (ZARYA)', isoAgo(2)), omm(12465, 'SL-3 R/B', isoAgo(6))] };
+  m = fakeMap([]);
+  let stopped = 0;
+  m.ctx.cameraRig = { stopFollow() { stopped += 1; }, follow() {}, flyTo() {}, state: {} };
+  await m.api.open(keys);
+  elementsAnswer = null;
+  await m.api.open({ approach: '11111,22222,2026-12-15T15:30:51Z' });
+  check(stopped === 1, `the old pair's follow is released (${stopped})`);
+
+  // none found: a choice leaves the note alone, as before
+  m = fakeMap([]);
+  await m.api.open(keys);
+  m.ctx.sel = { id: 'sat-7' };
+  m.api.update();
+  check(m.api.active() && !m.cleared.includes('approach'), 'none found: choosing an object does not end the note');
+
+  // a link taken away while the copy is asked: active() says so, and close() stops it opening
+  elementsAnswer = { elements: [omm(12465, 'SL-3 R/B', isoAgo(6))] };
+  m = fakeMap([25544]);
+  const pending = m.api.open(keys);
+  check(m.api.active(), 'an open still waiting counts as active');
+  m.api.close();
+  await pending;
+  check(!m.api.active() && !m.api.view(), 'and a close meanwhile stops it');
+
   // the copy has neither: as before, the note names what is missing; with everything on the map, nothing is asked
   elementsAnswer = null;
   fetched.length = 0;

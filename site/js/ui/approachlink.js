@@ -330,6 +330,8 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
       const waited = performance.now() - began;
       if ((quiet < 3 || (!flew && waited < 1500)) && waited < 15000) { requestAnimationFrame(look); return; }
       if (!view || view.anchor !== primary) return;
+      // The visitor chose something meanwhile: theirs stands (update() closes the approach on the next frame).
+      if (typeof ctx.selected === 'function' && (ctx.selected() || null) !== view.primary) return;
       const ends = pairEnds(ctx.positionOfRecord(primary), ctx.positionOfRecord(other));
       // The camera follows the pair's middle, not the selection: centred on the station, the other end ran under the note
       // (the lead's review of the second pictures, 15 Dec). Played on, the middle moves with both.
@@ -347,7 +349,13 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     document.dispatchEvent(new CustomEvent('sr:layer-toggle', { detail: { id: record.layer, on: true, handled: true, from: 'link' } }));
   }
 
+  let opening = 0; // opens still waiting for a layer or the elements copy: a link taken away meanwhile closes them
   async function open(keys) {
+    opening += 1;
+    try { return await openNow(keys); } finally { opening -= 1; }
+  }
+
+  async function openNow(keys) {
     const mine = ++seq;
     const p = parseApproach(keys && keys.approach);
     if (!p) { close(); say(words().approachBad, { link: true }); if (clearKeys) clearKeys(['approach', 'r']); return false; }
@@ -382,8 +390,12 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
       const chosenNow = typeof ctx.selected === 'function' ? ctx.selected() : null;
       if (chosenNow !== chosenBefore) { close(); if (clearKeys) clearKeys(['approach', 'r']); return false; }
       const of = (n) => got.find((r) => r.meta.catalogueNumber === n) || null;
-      recA = recA || of(p.a);
-      recB = recB || of(p.b);
+      // Placed only as a pair: one object from the copy with the other still missing would be "placed" with nothing
+      // drawing it (no layer, no line), so the note names the missing one as before.
+      if ((recA || of(p.a)) && (recB || of(p.b))) {
+        recA = recA || of(p.a);
+        recB = recB || of(p.b);
+      }
     }
     const missing = [!recA ? p.a : null, !recB ? p.b : null].filter(Boolean);
     const linkedRecs = [recA, recB].filter((r) => r && r.meta && r.meta.linked);
@@ -391,6 +403,7 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     const otherRec = recA && recB ? (primary === recB ? recA : recB) : null;
     // Both from the copy: nothing is selected; the camera frames the pair from its first object.
     const anchor = primary || (otherRec ? recA : null);
+    releaseFollow(view); // a pair from the copy that this link replaces: its follow goes with it
     view = { ...p, rangeM, recA, recB, primary, other: otherRec, anchor };
     const dark = (r) => { try { return sunlitState(r, p.tcaMs) === 'shadow'; } catch { return false; } };
     const text = noteText(words(), {
@@ -411,6 +424,13 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     return true;
   }
 
+  /** Both came from the copy (nothing selected): the camera followed their middle; it stops with the pair. */
+  function releaseFollow(v) {
+    const rig = ctx.cameraRig;
+    if (v && v.other && !v.primary && rig && typeof rig.stopFollow === 'function'
+      && !(typeof ctx.selected === 'function' && ctx.selected())) rig.stopFollow();
+  }
+
   function close() {
     seq += 1;
     const was = !!view;
@@ -420,10 +440,7 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
       && ctx.selected() === view.primary) {
       const keep = view.primary;
       rig.follow(() => ctx.positionOfRecord(keep));
-    } else if (view && view.other && !view.primary && rig && typeof rig.stopFollow === 'function'
-      && !(typeof ctx.selected === 'function' && ctx.selected())) {
-      rig.stopFollow(); // both came from the copy: nothing is selected to follow once the pair is gone
-    }
+    } else releaseFollow(view);
     view = null;
     line.visible = false;
     hideOverlay();
@@ -437,7 +454,8 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     if (!view) return;
     // The visitor chose something else: the approach is over, and the address stops naming it.
     const chosen = typeof ctx.selected === 'function' ? ctx.selected() : null;
-    if (chosen && chosen !== view.recA && chosen !== view.recB) { close(); if (clearKeys) clearKeys(['approach', 'r']); return; }
+    // (Neither object found: nothing was chosen for the approach, so a choice leaves its note alone, as before.)
+    if ((view.primary || view.anchor) && chosen && chosen !== view.recA && chosen !== view.recB) { close(); if (clearKeys) clearKeys(['approach', 'r']); return; }
     const ends = view.recA && view.recB ? pairEnds(ctx.positionOfRecord(view.recA), ctx.positionOfRecord(view.recB)) : null;
     if (!ends) { line.visible = false; hideOverlay(); return; }
     positions[0] = ends.a.x; positions[1] = ends.a.y; positions[2] = ends.a.z;
@@ -455,5 +473,5 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     drawOverlay(ends, state);
   }
 
-  return { open, close, update, active: () => !!view, view: () => view };
+  return { open, close, update, active: () => !!view || opening > 0, view: () => view };
 }
