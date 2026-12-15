@@ -909,15 +909,16 @@ export function createHeroes(scene, ctx) {
           clone.userData.spin = real.spin;
           if (!spinAsked) { spinAsked = true; import('./moonshape.js').then((m) => { spinMod = m; }, () => { spinAsked = false; }); }
         }
+        // A ground site of known size (trueSpanM): measured here, unscaled and before any shadow is added, as the reach is.
+        entry.spanM = altitudeCapApplies(record) ? 0 : trueSpanM(record, real);
+        entry.spanUnits = entry.spanM > 0 ? unitSpanOf(clone) : 0;
         // MEASURED BEFORE THE SCALE IS COPIED ON. unitReachOf() walks world matrices, so asking it
         // after the line below would return a reach already multiplied by the drawn scale -- and
         // the clearance cap would then be computed from a number in the wrong units entirely.
         entry.reach = unitReachOf(clone);
-        // A ground site of known size (trueSpanM): measured here, unscaled, as the reach is.
-        entry.spanM = altitudeCapApplies(record) ? 0 : trueSpanM(record, real);
-        entry.spanUnits = entry.spanM > 0 ? unitSpanOf(clone) : 0;
+        if (standsOnBareGround(record, clone)) addContactShadow(clone, entry.reach);
         // A site at its real size stands on the Earth's ground too: its shadow under it, or it hangs in the map's haze (#1722).
-        if (standsOnBareGround(record, clone) || (entry.spanM > 0 && entry.obj.userData.attitude === 'up')) addContactShadow(clone, entry.reach);
+        else if (entry.spanM > 0 && entry.obj.userData.attitude === 'up') addContactShadow(clone, entry.reach);
         if (standsOnBareGround(record, clone)) {
           const patch = addGroundPatch(clone, record, entry.reach);
           if (patch && real.flood) entry.lampSpill = true;
@@ -1325,8 +1326,10 @@ export function createHeroes(scene, ctx) {
       if (entry.lampSpill) { const lit = M.floodLightOn(); if (lit || entry.spilt) { spillLamp(entry.obj, lit); entry.spilt = lit; } }
 
       // A rocket on a hand-kept pad is drawn only around its listed liftoffs (realmodels.js padVehicleShown).
-      entry.padHidden = !padVehicleShown(c.record, tMs); // arrivalOf reads it: nothing drawn, nothing to be met low by
-      if (entry.padHidden) { obj.visible = false; continue; }
+      // entry.padHidden: arrivalOf reads it (nothing drawn, nothing to be met low by); true until the gate below lets it through.
+      entry.padHidden = true;
+      if (!padVehicleShown(c.record, tMs)) { obj.visible = false; continue; }
+      entry.padHidden = false;
       if (!obj.visible) {
         obj.visible = true;
         entry.fadeStart = fadeNow;
