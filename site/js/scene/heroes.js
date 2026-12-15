@@ -71,7 +71,7 @@ import { stage } from './stage.js';
 import { parseFrame } from '../propagate/frames.js';
 import { isGeostationary } from '../data/parsers.js';
 import { modelOpacity } from './onemark.js';
-import { WORLDS } from './worlds.js';
+import { WORLDS, earthshineAdapt } from './worlds.js';
 
 /** How many pixels tall a hero model should read as. Big enough to see it is a thing with parts. */
 const TARGET_PX = 84;
@@ -291,6 +291,41 @@ function unitReachOf(obj) {
  */
 export function altitudeCapApplies(record) {
   return !(record && record.propagator === 'fixed');
+}
+
+/**
+ * A THING ON THE GROUND NEVER REACHES MORE THAN GROUND_REACH_KM FROM ITS FOOT (public #1689). The pixel budget
+ * holds a selected site at about 260 px whatever the distance; up close that is the point, but framed from orbit it
+ * drew Goldstone's 70 m dish and SLC-40's pad hundreds of kilometres across over the United States (the album
+ * probe's pictures of 12 Dec 2026). With this cap a site seen from orbit is a few pixels, and its dot and label
+ * carry it (modelShareByPixels); from a few tens of kilometres in, it grows back to the budget. 5 km of reach (15 km
+ * first, which still drew the dish 30 km across from 40 km up: look run of 12 Dec 2026) never touches the ground
+ * stage's close view, nor a lander framed from 30 km (its budget asks about 4 km). Pure.
+ */
+export const GROUND_REACH_KM = 5;
+/**
+ * ONLY FROM FAR AWAY. Zoomed out by hand from a thing on the Moon, the selection keeps its size (internal #340,
+ * tests/test_flight_size.mjs: 150 km from Charlie Duke's photograph): the cap is for a camera out in orbit, framing a
+ * world, not one a few hundred kilometres up. So it fades in by the camera's distance against the world's radius:
+ * nothing nearer than GROUND_NEAR of the radius, the whole cap from GROUND_FAR of it, a smooth blend (in the log of the
+ * distance) between. The Earth: 640 km and 2 100 km; the Moon: 170 km and 580 km.
+ */
+export const GROUND_NEAR = 0.1, GROUND_FAR = 1 / 3;
+// On a world smaller than the Earth the band never starts nearer than 2 000 km nor ends nearer than 6 000: a phone frames
+// Apollo 11's module about 1 000 km out (public #1696 review), and the cap is for a view of the whole world, not of a site.
+export const GROUND_NEAR_MIN_KM = 2000, GROUND_FAR_MIN_KM = 6000, GROUND_SMALL_WORLD_KM = 6000;
+export function groundCap(scale, reach, unitKm, ground, d = Infinity, radius = 0) {
+  if (!ground || !(unitKm > 0) || !(scale > 0)) return scale;
+  const cap = GROUND_REACH_KM / (unitKm * (reach > 0 ? reach : 0.5));
+  if (scale <= cap) return scale;
+  let k = 1;
+  if (radius > 0 && Number.isFinite(d)) {
+    const small = radius * unitKm < GROUND_SMALL_WORLD_KM;   // the Moon, Mars, Mercury: the Earth keeps its own band
+    const lo = Math.log(small ? Math.max(GROUND_NEAR * radius, GROUND_NEAR_MIN_KM / unitKm) : GROUND_NEAR * radius);
+    const hi = Math.log(small ? Math.max(GROUND_FAR * radius, GROUND_FAR_MIN_KM / unitKm) : GROUND_FAR * radius);
+    k = Math.min(1, Math.max(0, (Math.log(Math.max(d, 1e-12)) - lo) / (hi - lo)));
+  }
+  return k <= 0 ? scale : Math.exp(Math.log(scale) * (1 - k) + Math.log(cap) * k);
 }
 
 function heroScale(px, d, h, f, pos, reach, nearAltitude = Infinity) {
@@ -1029,7 +1064,7 @@ export function createHeroes(scene, ctx) {
       // The model may not exist yet on the frame it is first considered; half a unit is the
       // convention every shape is built to, and this only decides which neighbour is hidden.
       const reach = (live.get(c.record.id) || {}).reach || 0.5;
-      c.drawnRadius = heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, reach, nearAlt(c)) * reach; // how far it reaches, in world units
+      c.drawnRadius = groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, reach, nearAlt(c)), reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits()) * reach; // how far it reaches, in world units
       const swallowedBy = c.forced ? null : kept.find((k) => k.pos.distanceTo(c.pos) < k.drawnRadius);
       if (swallowedBy) {
         hidden.push({ record: c.record, insideOf: swallowedBy.record });
@@ -1133,6 +1168,14 @@ export function createHeroes(scene, ctx) {
       if (ctx.worlds && ctx.worlds.light) ctx.worlds.light.position.copy(sun).multiplyScalar(1e5);
     }
     M.setPlanetShine(lit ? lit.id : null, lit ? lit.centre : null, lit ? lit.radius : 0);
+    // EARTHSHINE AT THE MOON'S GROUND (public #1694): how near the camera is sets the next frame's drawing gain (worlds.js
+    // earthshineAdapt), and the models beside the Moon take the Earth's light on their night side (models.js setEarthLight).
+    {
+      const onMoon = !!(lit && lit.id === 'moon' && lit.radius > 0);
+      if (ctx.worlds && ctx.worlds.setEarthshineAdapt) ctx.worlds.setEarthshineAdapt(onMoon ? earthshineAdapt(camera.position.distanceTo(lit.centre) / lit.radius - 1) : 0);
+      const es = onMoon && ctx.worlds && ctx.worlds.earthshine ? ctx.worlds.earthshine() : null;
+      if (M.setEarthLight) M.setEarthLight(es && es.dir ? es.dir : null, es ? es.drawn : 0);
+    }
     // The Sun's rim and the panels' glint by device tier (models.js setLightTier, public #266):
     // read each frame, so a promotion or the frame-rate latch is followed without an event.
     if (M.setLightTier) M.setLightTier(ctx.latch && ctx.latch.latched ? 0 : ctx.quality && Number.isFinite(ctx.quality.tier) ? ctx.quality.tier : 0);
@@ -1156,7 +1199,7 @@ export function createHeroes(scene, ctx) {
       // The pixel budget candidates() worked out: the selected size or the plain one, by the flight's share, eased.
       const px = c.px > 0 ? c.px : heroPixels(c.record, c.record.id === selectedId, selectedPx, groundPx);
       entry.pxBudget = px;
-      const size = heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c));
+      const size = groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c)), entry.reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits());
       obj.scale.setScalar(size);
       entry.px = c.d > 0 ? (2 * (entry.reach || 0.5) * size / c.d) * (h / 2) * f : 0;
 

@@ -70,7 +70,7 @@ export function slotRows(best, observer, nowMs) {
     if (r.kind === 'pass') {
       const p = r.pass || {};
       const id = p.recordId || (p.record && p.record.id);
-      if (id) rows.push({ id: String(id), kind: 'pass', name, whenMs: p.startMs, endMs: p.endMs, altDeg: deg(p.peakEl), azDeg: deg(p.startAz) });
+      if (id) rows.push({ id: String(id), kind: 'pass', name, whenMs: p.startMs, endMs: p.endMs, altDeg: deg(p.visible === true && (p.sunlitAtPeak === false || p.observerDarkAtPeak === false) && Number.isFinite(p.visiblePeakEl) ? p.visiblePeakEl : p.peakEl), azDeg: deg(p.startAz) });
     } else if (r.kind === 'planet' || r.kind === 'moon') {
       rows.push({ id: r.id, kind: r.kind, name, whenMs: r.bestMs, altDeg: r.altDeg, azDeg: r.azDeg, mag: r.mag, percent: r.percent });
     } else if (r.kind === 'shower') {
@@ -423,7 +423,7 @@ export function renderTonight(host, ctx) {
       if (svg) {
         arcBox.appendChild(svg);
         arcBox.setAttribute('role', 'img');
-        arcBox.setAttribute('aria-label', t(T.arcLabel, { from: compassWords((pass.startAz * 180) / Math.PI), to: compassWords((pass.endAz * 180) / Math.PI), deg: Math.round((pass.peakEl * 180) / Math.PI) }));
+        arcBox.setAttribute('aria-label', t(T.arcLabel, { from: compassWords((pass.startAz * 180) / Math.PI), to: compassWords((pass.endAz * 180) / Math.PI), deg: Math.round(((pass.visible === true && (pass.sunlitAtPeak === false || pass.observerDarkAtPeak === false) && Number.isFinite(pass.visiblePeakEl) ? pass.visiblePeakEl : pass.peakEl) * 180) / Math.PI) }));
       }
     }
     const up = pass && passState(pass, now) === 'up';

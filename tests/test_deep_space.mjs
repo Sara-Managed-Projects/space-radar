@@ -71,7 +71,8 @@ check(JSON.stringify(ended.map((r) => r.id)) === JSON.stringify(['deep-cassini',
   }
 }
 // 2026-12-02 (internal #112): TGO, Chandrayaan-2, Danuri and MMX made it 34.
-check(records.length === 34, `the deep-space layer holds thirty-four craft that are somewhere today (found ${records.length})`);
+// 2026-12-12: Mio (BepiColombo) made it 35; the cruise-era BepiColombo row became MPO.
+check(records.length === 35, `the deep-space layer holds thirty-five craft that are somewhere today (found ${records.length})`);
 check(byId.size === records.length, 'record ids are unique');
 // The four rows of data/deepcraft.later.js (2026-12-02): the layer imports that module before it builds its records,
 // and its item budget keeps every record (at 40 it cut the last four).
@@ -93,7 +94,7 @@ for (const r of rows) {
   // A craft drawn from its world must be FETCHED relative to that world, and nothing else may be:
   // data/parsers.js keeps the stand-in for any other answer, so a mismatch here is a craft that
   // would silently never use the snapshot.
-  const naif = { mars: 499, jupiter: 599, moon: 301 }[rec.meta.orbits] || null;
+  const naif = { mars: 499, jupiter: 599, moon: 301, mercury: 199, didymos: 20065803 }[rec.meta.orbits] || null;
   check(r.center === naif, `${r.appId}: the list asks for it relative to ${r.center || 'the Sun'}, the app draws it from ${rec.meta.orbits || 'the Sun'}`);
 }
 // ...and every record with an id is fetched. The two without one are drawn from an anchor or from
@@ -101,15 +102,15 @@ for (const r of rows) {
 const listed = new Set(rows.map((r) => r.id));
 for (const rec of records) {
   const hid = rec.meta.horizonsId;
-  if (hid == null) continue;
+  if (hid == null) continue; // Mio (BepiColombo) has no Horizons record: see the Mercury section
   // MAVEN (2026-10-08): Horizons holds nothing for it after 2026-03-01, so there is nothing to fetch;
   // it is drawn on its last tracked orbit and its card says so.
   if (rec.meta.construction === 'last-tracked-orbit') { check(!listed.has(String(hid)) && rec.cls === 'sample' && /no contact with MAVEN since 6 December 2025/.test(rec.meta.why) && /is not known\.$/.test(rec.meta.why), `${rec.id}: a craft nobody hears from is not fetched, and says what is not known`); continue; }
   check(listed.has(String(hid)), `${rec.id} carries Horizons id ${hid} and the harvester never fetches it`);
 }
 const unlisted = records.filter((r) => r.meta.horizonsId == null).map((r) => r.id).sort();
-check(unlisted.length === 0,
-  `every craft has a Horizons id: Gaia since 2026-09-22, Solar Orbiter (-144) since 2026-11-16 (found ${unlisted})`);
+check(JSON.stringify(unlisted) === JSON.stringify(['deep-mio']),
+  `every craft has a Horizons id (Gaia since 2026-09-22, Solar Orbiter (-144) since 2026-11-16) but Mio, which JPL has no record of (found ${unlisted})`);
 // A model keyed on an id the harvester does not fetch would be a model on a stand-in forever.
 for (const key of Object.keys(REAL_MODELS.horizons)) {
   if (ended.some((r) => String(r.meta.horizonsId) === key)) continue; // drawn from its path file
@@ -132,7 +133,8 @@ for (const rec of records) {
   }
   check(typeof md.why === 'string' && md.why.length > 40, `${rec.id}: says why it is a stand-in`);
   // No cliffs: a bundled record must answer today and a year from now, not go quietly missing.
-  for (const iso of ['2026-09-22', '2027-09-22']) {
+  // Hera (2026-12-12) is held for 120 days after its last state, not for ever: see the Didymos section.
+  for (const iso of rec.id === 'deep-hera' ? [] : ['2026-09-22', '2027-09-22']) {
     const p = propagate(rec, at(iso));
     check(p && [p.x, p.y, p.z].every(Number.isFinite), `${rec.id}: no position on ${iso}`);
   }
@@ -152,10 +154,8 @@ const HORIZONS = {
     claims: [['2026-12-03', 0, 12500, 'within 12 000 km until the Earth flyby']] },
   'deep-juice': { epoch: '2026-10-01', at: { '2026-10-01': [146212145, 20041098, -2138], '2026-09-22': [156251883, -2849760, -47407], '2027-01-29': [-169903604, 83587565, -5525] },
     claims: [['2026-09-22', 1.5e6, 2.5e6, 'up to 2 million km out before the flyby'], ['2027-01-29', 80000, 140000, 'about 110 000 km four months after']] },
-  'deep-bepicolombo': { epoch: '2026-09-22', at: { '2026-09-22': [-31960030, -62262324, -2141507], '2026-11-21': [-38935247, 31899945, 6157389] },
-    claims: [['2026-11-21', 4e6, 6e6, '5 million km after two months']] },
-  'deep-hera': { epoch: '2026-09-22', at: { '2026-09-22': [103962921, -188012645, -9272139], '2026-10-22': [141588199, -126123590, -10276588] },
-    claims: [['2026-10-22', 100000, 180000, '140 000 km after a month']] },
+  // BepiColombo left this table on 2026-12-12: it is at Mercury, and its two rows are held in the Mercury section below.
+  // Hera left this table on 2026-12-12: it is at the Didymos system, held in the Hera section below.
   'deep-osiris-apex': { epoch: '2026-09-22', at: { '2026-09-22': [145000489, -90438641, -5430], '2027-01-20': [-36209536, 118841431, 8400] },
     claims: [['2027-01-20', 0, 2000, 'within about 1 000 km for four months']] },
   'deep-hayabusa2': { epoch: '2026-09-22', at: { '2026-09-22': [135043485, -67760030, -11093173], '2026-11-21': [144372660, 65443681, -9399866] },
@@ -489,6 +489,172 @@ function horizonsText(t0Ms, r, v) {
   for (const id of ['deep-mro', 'deep-juno']) check(partial.get(id).cls === 'sample', `${id}: an older, heliocentric snapshot leaves the stand-in`);
 }
 
+
+// --- BepiColombo at Mercury (2026-12-12) ----------------------------------------------------------
+// MPO (`deep-bepicolombo`, JPL Horizons -121) and Mio (`deep-mio`, no Horizons record) are drawn FROM Mercury, on the
+// 12 December state of -121 relative to Mercury (CENTER='500@199', ecliptic J2000, km, km/s, JD 2461386.5 TDB), fetched
+// that day. ESA's trajectory: fit to tracking through 2026-12-07, a prediction after; the card says so. Held here:
+//   1. the stand-in starts on Horizons' state and strays as the card says (Horizons states below, fetched 2026-12-12);
+//   2. never inside Mercury; drawn from the drawn Mercury;
+//   3. the card says how high and how often, that it is a prediction, and that MPO leaves the orbit by March 2027;
+//   4. Mio has no id, is not fetched, is not called measured, and says that no JPL record exists for it;
+//   5. a snapshot relative to Mercury turns MPO into JPL's states (inferred) and leaves Mio the stand-in; a heliocentric one leaves both.
+{
+  const mpo = byId.get('deep-bepicolombo');
+  const mio = byId.get('deep-mio');
+  const J = (jd) => jdTdbToUtcMs(jd);
+  const H = [
+    [2461386.5, [487.0281019, -309.7157624, 4990.0754651]],
+    [2461386.625, [-2525.080006, -13054.64976, 2459.400315]], [2461386.75, [-2889.24915, -10855.22619, -5068.78788]],
+    [2461386.875, [741.851764, 1915.280284, 2982.901653]], [2461387.0, [-2333.057184, -12551.43904, 3211.380007]],
+    [2461387.5, [-3065.474567, -12357.74673, -3746.285472]], [2461388.5, [-2194.184152, -11648.15853, 2703.365172]],
+    [2461390.5, [-161.710679, -3867.628098, 5948.87204]], [2461394.5, [-2802.878723, -10980.61997, -3996.238672]],
+  ];
+  check(mpo && mio, 'MPO and Mio are both in the layer');
+  check(mpo.name === 'BepiColombo MPO' && mpo.meta.horizonsId === -121 && mpo.meta.aliases.includes('BepiColombo'), `MPO keeps its id and the alias BepiColombo: ${mpo.name}`);
+  check(mio.name === 'Mio (BepiColombo)' && mio.meta.horizonsId == null && ['MMO', 'Mercury Magnetospheric Orbiter', 'BepiColombo Mio'].every((a) => mio.meta.aliases.includes(a)), 'Mio is named and aliased, and carries no Horizons id');
+  for (const r of [mpo, mio]) {
+    check(r.propagator === 'orbiter' && r.frame === 'mercury-inertial' && r.meta.orbits === 'mercury' && r.meta.construction === 'round-a-world' && r.cls === 'sample' && r.muKm3S2 === 22031.868551 && r.samples.length === 1,
+      `${r.id} is drawn from Mercury on one bundled state with Mercury's GM`);
+    check(r.meta.launchDate === '2018-10-20' && r.klass === 'probe' && r.meta.periodMin === 558.1, `${r.id}: launched 2018-10-20, a probe, 558.1 minutes`);
+    check(r.samples[0].tMs === Date.UTC(2026, 11, 12) - TDB_MINUS_UTC_MS, `${r.id}: its epoch is 12 December 2026, 00:00 TDB on the UTC clock`);
+  }
+  check(JSON.stringify(mpo.samples) === JSON.stringify(mio.samples), 'Mio is drawn on MPO\'s state');
+  // 1. Against Horizons: at its epoch, and the card's claims (about 15 km for a day, about 4 000 km at two days, unknown at four).
+  const err = (jd) => { const h = H.find((x) => x[0] === jd); const p = propagate(mpo, J(jd)); return p ? dist(p, h[1]) : Infinity; };
+  check(err(2461386.5) < 0.5, `MPO: ${err(2461386.5)} km from Horizons at its own epoch`);
+  for (const jd of [2461386.625, 2461386.75, 2461386.875, 2461387.0, 2461387.5]) check(err(jd) <= 15, `MPO: the card says within about 15 km for a day, and at JD ${jd} it is ${Math.round(err(jd))} km`);
+  check(err(2461388.5) > 3000 && err(2461388.5) < 5000, `MPO: the card says about 4 000 km off after two days (${Math.round(err(2461388.5))} km)`);
+  check(err(2461390.5) > 7000, `MPO: after four days where it is on the orbit is not known (${Math.round(err(2461390.5))} km out)`);
+  for (const k of ['why']) {
+    check(/within about 15 km of it for a day/.test(mpo.meta[k]) && /about 4 000 km/.test(mpo.meta[k]) && /not known/.test(mpo.meta[k]), `MPO ${k}: carries the measured drift`);
+    check(/fitted to tracking through 7 December/.test(mpo.meta[k]) && /a prediction/.test(mpo.meta[k]) && /March 2027/.test(mpo.meta[k]) && /480 x 1 500 km/.test(mpo.meta[k]) && /will then be wrong/.test(mpo.meta[k]), `MPO ${k}: says it is ESA's trajectory, a prediction after 7 December, and that it will be wrong from about March 2027`);
+  }
+  check(/every 558 minutes/.test(mpo.meta.why) && /590 km up out to 11 640 km/.test(mpo.meta.why), 'MPO: the orbit in words');
+  check(!/75-hour|75 hours/.test(mpo.meta.why + mpo.meta.note + mio.meta.why + mio.meta.note), 'the 75-hour orbit of 21 November is not given as the current one');
+  // 2. Never inside Mercury, over two days at one-minute steps and a lap a year on; drawn from the drawn Mercury.
+  const R = WORLD_RADIUS_KM.mercury;
+  for (const r of [mpo, mio]) {
+    let lowest = Infinity;
+    for (let t = J(2461386.5); t <= J(2461386.5) + 48 * HOUR; t += MIN) lowest = Math.min(lowest, radius(propagate(r, t)));
+    for (let t = at('2027-12-12'); t <= at('2027-12-12') + 558.1 * MIN; t += 558.1 * MIN / 500) lowest = Math.min(lowest, radius(propagate(r, t)));
+    check(lowest > R + 500, `${r.id}: comes within ${Math.round(lowest - R)} km of Mercury's surface (the lowest the orbit is is 590)`);
+    const t = J(2461386.5) + 7 * HOUR;
+    const p = propagate(r, t);
+    const onStage = toStage(r, p, { worldId: 'mercury', frame: 'sun-inertial' }, t);
+    const o = worldHelioEclKm('mercury', t);
+    check(Math.abs(dist(onStage, [o.x, o.y, o.z]) - radius(p)) < 1e-3, `${r.id}: drawn from the drawn Mercury`);
+  }
+  // 3 and 4. The card.
+  const pk = Math.hypot(...mpo.samples[0].rKm) - 0;
+  check(Math.abs(pk - 5023) < 5, 'the state is 5 023 km from the centre at its epoch');
+  for (const r of [mpo, mio]) {
+    const m = { cls: propagate(r, J(2461386.5)).cls, tMs: J(2461386.5) };
+    const line = classLine(r, m) + ' ' + (honestyClause(r) || '');
+    check(!/\bmeasured position\b|closer to the truth/i.test(line), `${r.id}: the card claims a measurement: "${line}"`);
+    const cells = new Map(rightNowFor(r, { clock: { now: () => m.tMs }, worlds: null, selected: () => null }));
+    check(cells.has('In orbit round') && cells.has('Height above Mercury') && !cells.has('Standing on'), `${r.id}: the card says it is in orbit round Mercury: ${JSON.stringify([...cells])}`);
+    for (const s2 of [r.meta.why, r.meta.note, r.meta.snapshotKnown || '']) check(!s2.includes(' -- '), `${r.id}: a " -- " in its copy`);
+    check(r.meta.note.endsWith('.') && r.meta.note.length <= 160 && !/\.\s+[A-Z]/.test(r.meta.note.slice(0, -1)), `${r.id}: the note is one sentence of 160 characters at most: "${r.meta.note}"`);
+  }
+  check(/21 November 2026/.test(mpo.meta.note) && /7 December/.test(mpo.meta.note) && /9 December/.test(mpo.meta.note) && !/on its way|cruise|heliocentric/i.test(mpo.meta.note + mpo.meta.why), `MPO's note: ${mpo.meta.note}`);
+  check(mio.meta.why.startsWith('No separate JPL record exists for Mio; it separated from MPO on 9 December 2026 into the same orbit (about 590 x 11 640 km, 9.3 h) and the map draws it on MPO’s state until JAXA/ESA publish its own.'), 'Mio says that no JPL record exists for it');
+  check(mio.meta.snapshotKnown === undefined, 'Mio has no snapshot sentence: nothing is fetched for it');
+  // 5. The snapshot.
+  const jdRow = (jd, st) => `${jd.toFixed(9)}, A.D. x, ${st.map((c) => c.toExponential(15)).join(', ')},`;
+  const text = (centre) => `Target body name: MPO-BepiColombo (-121)\nCenter body name: ${centre}\n$$SOE\n` +
+    `${jdRow(2461386.5, [487.0281019136310, -309.7157623787555, 4990.075465129284, -0.3141154088522455, -2.120400072988664, 1.265391983646055])}\n` +
+    `${jdRow(2461386.75, [-2889.249150335789, -10855.22619092561, -5068.787879832609, 0.1152696996884259, 0.8246837439185195, -0.5535883717077387])}\n$$EOE\n`;
+  const snap = new Map(parseHorizonsVectors({ '-121': text('Mercury (199)') }, sampleDeepSpace()).map((r) => [r.id, r]));
+  const lm = snap.get('deep-bepicolombo');
+  check(lm.propagator === 'orbiter' && lm.cls === 'inferred' && lm.frame === 'mercury-inertial' && lm.samples.length === 2, `a snapshot relative to Mercury turns MPO into JPL's states, inferred (${lm.propagator}/${lm.cls})`);
+  check(lm.meta.orbitKnown.includes('every six hours') && lm.meta.orbitKnown.includes('every 558 minutes') && lm.meta.orbitKnown.includes('within about 2 km'), `and its card says how: "${lm.meta.orbitKnown}"`);
+  check(snap.get('deep-mio').cls === 'sample', 'Mio stays the stand-in whatever the snapshot holds');
+  const helio = new Map(parseHorizonsVectors({ '-121': text('Sun (10)') }, sampleDeepSpace()).map((r) => [r.id, r]));
+  check(helio.get('deep-bepicolombo').cls === 'sample', 'a heliocentric table cannot place MPO round Mercury and leaves the stand-in');
+}
+
+// --- Hera at the Didymos system (2026-12-12) -------------------------------------------------------
+// Hera (`deep-hera`, JPL Horizons -91) reached the Didymos pair on 11 November 2026 and is drawn FROM the Didymos system
+// (`didymos-inertial`), on JPL's six-hourly states relative to the system barycentre (CENTER='500@20065803') for 12 to 16 December,
+// fetched that day. JPL's file is a PREDICTION (revised 2026-11-03, tracking through 2026-11-01); the card says so. Held here:
+//   1. the stand-in starts on Horizons' state and follows it as the card says (Horizons positions below: three-hourly states);
+//   2. it is drawn from the drawn Didymos, whose orbit in propagate/frames.js is the asteroid record's own;
+//   3. after the last state it is HELD for 120 days, then not drawn; before the first it is carried back seven days only;
+//   4. the card says prediction, stand-in, the turns and the 11 November arrival; no model, no `periodMin`;
+//   5. a snapshot relative to the Didymos system turns it into JPL's states (inferred); a heliocentric one leaves the stand-in.
+{
+  const hera = byId.get('deep-hera');
+  const J = (jd) => jdTdbToUtcMs(jd);
+  const H = [ // [JD TDB, km from the Didymos system barycentre]: 03:00 (the manoeuvre falls before it), +27 h, +45 h, +93 h, +96 h
+    [2461386.5, [-20.378368, -17.211935, 17.766922]], [2461386.625, [-20.730795, -17.124472, 17.226515]], [2461387.625, [-25.367455, -9.769980, 10.147931]],
+    [2461388.375, [-27.804701, -3.750768, 4.405767]], [2461390.375, [-27.564870, 12.711501, -10.855158]], [2461390.5, [-27.326256, 13.696838, -11.752216]],
+  ];
+  check(hera && hera.name === 'Hera' && hera.meta.horizonsId === -91 && hera.klass === 'probe' && hera.meta.launchDate === '2024-10-07', 'Hera keeps its id, name and launch');
+  check(hera.propagator === 'orbiter' && hera.frame === 'didymos-inertial' && hera.meta.orbits === 'didymos' && hera.meta.construction === 'round-a-world' && hera.cls === 'sample' && hera.muKm3S2 === 3.51278e-8 && hera.samples.length === 17 && hera.holdAfter === true,
+    `Hera is drawn from the Didymos system on seventeen bundled states with Didymos's GM: ${hera.propagator}/${hera.frame}/${hera.samples.length}`);
+  check(hera.samples[0].tMs === Date.UTC(2026, 11, 12) - TDB_MINUS_UTC_MS && hera.samples[16].tMs === Date.UTC(2026, 11, 16) - TDB_MINUS_UTC_MS, 'its states run 12 to 16 December 2026, 00:00 TDB on the UTC clock');
+  check(hera.meta.periodMin === undefined && !/on its way/.test(hera.meta.note), 'no period (it repeats no orbit) and no "on its way"');
+  // 1. against Horizons
+  const err = (jd) => { const h = H.find((x) => x[0] === jd); const p = propagate(hera, J(jd)); return p ? dist(p, h[1]) : Infinity; };
+  check(err(2461386.5) < 0.01 && err(2461390.5) < 0.01, `Hera: ${err(2461386.5)} km from JPL at its first state, ${err(2461390.5)} at its last`);
+  check(err(2461386.625) > 0.3 && err(2461386.625) < 1.0, `Hera: the card says within about 1 km of JPL's track, 0.9 at the manoeuvre (${err(2461386.625)})`);
+  for (const jd of [2461387.625, 2461388.375, 2461390.375]) check(err(jd) < 0.05, `Hera: within 0.05 km of JPL between two states, at JD ${jd} (${err(jd)} km)`);
+  check(hera.meta.snapshotKnown.includes('within about 1 km of JPL’s own track') , 'the arc is in the snapshot sentence');
+  // 2. drawn from the drawn Didymos, and the Didymos of frames.js is the asteroid record's
+  const { namedAsteroids } = await import(join(JS, 'data/sample.js'));
+  const didy = namedAsteroids().find((a) => a.id === 'asteroid-65803');
+  for (const iso of ['2026-12-12', '2026-11-11', '2027-03-01']) {
+    const dp = propagate(didy, at(iso));
+    const o = worldHelioEclKm('didymos', at(iso));
+    check(o && dist(dp, [o.x, o.y, o.z]) < 1, `frames.js's Didymos is the map's asteroid-65803 on ${iso}: ${o && Math.round(dist(dp, [o.x, o.y, o.z]))} km apart`);
+  }
+  {
+    const t = J(2461387.0);
+    const p = propagate(hera, t);
+    const onStage = toStage(hera, p, { worldId: 'didymos', frame: 'sun-inertial' }, t);
+    const o = worldHelioEclKm('didymos', t);
+    check(Math.abs(dist(onStage, [o.x, o.y, o.z]) - Math.hypot(p.x, p.y, p.z)) < 1e-3 && Math.hypot(p.x, p.y, p.z) > 20 && Math.hypot(p.x, p.y, p.z) < 40, 'Hera is drawn 20 to 40 km from the drawn Didymos');
+  }
+  // 3. held, and not drawn outside
+  const last = hera.samples[16];
+  const held = propagate(hera, at('2026-12-20'));
+  check(held && dist(held, last.rKm) < 1e-6, 'after the last state Hera stays where it puts it');
+  check(propagate(hera, at('2026-12-22')) !== null, 'and is still drawn on 22 December 2026');
+  check(lapTimes(hera, at('2026-12-20'), 8) === null, 'a held Hera has no laps to draw an orbit line from');
+  check(propagate(hera, at('2026-12-24')) === null && propagate(hera, at('2027-09-22')) === null, 'and not after 23 December 2026: a stalled harvest shows nothing, not a stale dot');
+  check(propagate(hera, at('2026-09-22')) === null && propagate(hera, at('2026-11-20')) === null, 'nor long before its first state: it was not at the pair');
+  check(propagate(hera, at('2026-12-08')) !== null, 'but it is carried back four days');
+  // 4. the card
+  const m = { cls: 'inferred', tMs: J(2461387.0) };
+  const line = classLine(hera, m) + ' ' + (honestyClause(hera) || '');
+  check(!/\bmeasured position\b|closer to the truth/i.test(line), `Hera: the card claims a measurement: "${line}"`);
+  // The honesty line is short for a phone (lead's rule of 2026-12-12: 2 to 3 plain sentences); the method is in `sourceNote`.
+  for (const [re, what] of [[/11 November 2026/, 'the arrival'], [/JPL’s prediction, not tracking/, 'a prediction'], [/tens of km/, 'how far off'], [/hidden after 7 days/, 'when it is hidden'], [/25 to 30 km/, 'ESA\'s distance']]) {
+    check(re.test(hera.meta.why), `Hera's why says ${what}: ${hera.meta.why}`);
+  }
+  check(hera.meta.why.length < 400 && (hera.meta.why.match(/\. /g) || []).length <= 2, `Hera's honesty line is 2 to 3 sentences, under 400 characters (${hera.meta.why.length})`);
+  for (const [re, what] of [[/revised 3 November 2026/, 'the file date'], [/fitted to tracking through 1 November/, 'the fit'], [/3\.51278e-8/, 'the GM'], [/GM_Didy/, 'where the GM is from'], [/within about 1 km of JPL’s own track/, 'the arc'], [/within 1 km of JPL for a day and 3 km for two/, 'the drift'], [/20 km out within a day of a turn and 84 km at four days/, 'the turn'], [/held where the last state puts it, for seven days, then not drawn/, 'the hold'], [/turned through 90 degrees at each corner/, 'the turns'], [/8 000 km \(7 990 measured\)/, 'the offset of the map\'s Didymos']]) {
+    check(re.test(hera.meta.sourceNote), `Hera's sourceNote says ${what}: ${hera.meta.sourceNote}`);
+  }
+  check(!hera.meta.why.includes(' -- ') && hera.meta.note.endsWith('.') && hera.meta.note.length <= 160 && !/\.\s+[A-Z]/.test(hera.meta.note.slice(0, -1)), `Hera's note is one sentence of 160 characters at most: "${hera.meta.note}"`);
+  check(/11 November 2026/.test(hera.meta.note) && !/\bto arrive\b|on its way|heliocentric/i.test(hera.meta.note + hera.meta.why), `Hera's note: ${hera.meta.note}`);
+  // 5. the snapshot
+  const jdRow = (jd, st) => `${jd.toFixed(9)}, A.D. x, ${st.map((c) => c.toExponential(15)).join(', ')},`;
+  const text = (centre) => `Target body name: Hera (spacecraft) (-91)\nCenter body name: ${centre}\n$$SOE\n` +
+    `${jdRow(2461386.5, [-2.037836810946465E+01, -1.721193484382222E+01, 1.776692196552782E+01, 1.990926383133029E-05, -1.362306871277807E-04, 6.073101132849288E-06])}\n` +
+    `${jdRow(2461386.75, [-2.136287391185760E+01, -1.624049182823651E+01, 1.637113460941618E+01, -5.826356075910866E-05, 8.166222596385213E-05, -7.948836498371963E-05])}\n$$EOE\n`;
+  const snap = new Map(parseHorizonsVectors({ '-91': text('Didymos (system barycenter) (20065803) {source: Hera_latest}') }, sampleDeepSpace()).map((r) => [r.id, r]));
+  const sh = snap.get('deep-hera');
+  check(sh.propagator === 'orbiter' && sh.cls === 'inferred' && sh.frame === 'didymos-inertial' && sh.samples.length === 2, `a snapshot relative to the Didymos system turns Hera into JPL's states, inferred (${sh.propagator}/${sh.cls})`);
+  check(sh.meta.orbitKnown.includes('every six hours') && sh.meta.orbitKnown.includes('a prediction made before it arrived') && sh.meta.orbitKnown.includes('within about 1 km'), `and its card says how: "${sh.meta.orbitKnown}"`);
+  check(sh.holdAfter === true && sh.extrapolateMs === 7 * 86400000 && /JPL’s states for it run from 11 December 2026 to 12 December 2026/.test(sh.meta.why) && /then hidden/.test(sh.meta.why) && sh.meta.sourceNote.includes('fetched daily') && !/12 to 16 December 2026, read/.test(sh.meta.sourceNote), 'the snapshot is held seven days after its last state, and its card says where its states end');
+  const helio = new Map(parseHorizonsVectors({ '-91': text('Sun (10)') }, sampleDeepSpace()).map((r) => [r.id, r]));
+  check(helio.get('deep-hera').cls === 'sample', 'a heliocentric table cannot place Hera at the pair and leaves the stand-in');
+  const wrong = new Map(parseHorizonsVectors({ '-91': text('Mars (499)') }, sampleDeepSpace()).map((r) => [r.id, r]));
+  check(wrong.get('deep-hera').cls === 'sample', 'nor can a table about another centre');
+}
+
 // --- found, drawn and described --------------------------------------------------------------
 {
   const index = buildIndex(records, LAYERS);
@@ -499,7 +665,7 @@ function horizonsText(t0Ms, r, v) {
     ['mars express', 'deep-mars-express'], ['lro', 'deep-lro'], ['lunar reconnaissance', 'deep-lro'], ['gaia', 'deep-gaia'],
     // 2026-12-02 (internal #112)
     ['tgo', 'deep-tgo'], ['trace gas', 'deep-tgo'], ['exomars', 'deep-tgo'], ['chandrayaan-2', 'deep-chandrayaan-2'],
-    ['danuri', 'deep-danuri'], ['kplo', 'deep-danuri'], ['mmx', 'deep-mmx'], ['martian moons', 'deep-mmx']]) {
+    ['danuri', 'deep-danuri'], ['kplo', 'deep-danuri'], ['mpo', 'deep-bepicolombo'], ['mio', 'deep-mio'], ['mmo', 'deep-mio'], ['mercury magnetospheric', 'deep-mio'], ['mmx', 'deep-mmx'], ['martian moons', 'deep-mmx']]) {
     const hit = findMatches(index, q).hits[0];
     check(hit && hit.record.id === id, `search "${q}" finds ${id} first (got ${hit && hit.record.id})`);
   }
@@ -521,7 +687,7 @@ for (const [id, file] of Object.entries(OWN_MODEL)) {
 // Not "a published model", which nobody published: the card says it is drawn as the craft, and how
 // the shape was made (COPY.drawing.objectOwn and objectMade.dimensions).
 const MADE_HERE = { 'deep-psyche': ['psyche.glb', 'Psyche'], 'deep-lucy': ['lucy.glb', 'Lucy'], 'deep-juice': ['juice.glb', 'JUICE'],
-  'deep-bepicolombo': ['bepicolombo.glb', 'BepiColombo in its cruise stack'], 'deep-hera': ['hera.glb', 'Hera'],
+  'deep-bepicolombo': ['bepicolombo-mpo.glb', 'BepiColombo’s Mercury Planetary Orbiter'], 'deep-mio': ['bepicolombo-mio.glb', 'Mio, BepiColombo’s magnetospheric orbiter'], 'deep-hera': ['hera.glb', 'Hera'],
   // 0077 W1-b: begin
   // 2026-10-20, release 1.3.0 W1-b (public #1085, #1087, #1088): three more built here, until then the generic probe.
   'deep-mars-express': ['mars-express.glb', 'Mars Express'], 'deep-hayabusa2': ['hayabusa2.glb', 'Hayabusa2'], 'deep-hope': ['hope.glb', 'Hope (Emirates Mars Mission)'],

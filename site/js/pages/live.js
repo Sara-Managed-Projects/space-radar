@@ -153,7 +153,11 @@ export function hhmm(ms, timeZone) {
 
 export function passWords(pass, timeZone) {
   if (!pass) return '';
-  return `${clockWords(pass.startMs, timeZone)}, rising in the ${compass(pass.startAz)}, highest ${Math.round(pass.peakEl * DEG)}° up at ${hhmm(pass.peakMs, timeZone)}, setting in the ${compass(pass.endAz)}.`;
+  // Where the top of the arc is in Earth's shadow, say the highest point you can see (sky/passes.js shownPeak).
+  const seen = pass.visible === true && (pass.sunlitAtPeak === false || pass.observerDarkAtPeak === false) && Number.isFinite(pass.visiblePeakEl);
+  const peakEl = seen ? pass.visiblePeakEl : pass.peakEl;
+  const peakMs = seen && Number.isFinite(pass.visiblePeakMs) ? pass.visiblePeakMs : pass.peakMs;
+  return `${clockWords(pass.startMs, timeZone)}, rising in the ${compass(pass.startAz)}, highest ${Math.round(peakEl * DEG)}° up at ${hhmm(peakMs, timeZone)}, setting in the ${compass(pass.endAz)}.`;
 }
 
 // --- the next Starlink launches -----------------------------------------------------------------------

@@ -363,6 +363,8 @@ const FRAG_PARS = [
   'uniform vec3 uShineCol;',
   'uniform float uShadeRadius;',
   'uniform vec3 uNightCol;',
+  'uniform vec3 uEarthDir;',
+  'uniform vec3 uEarthLight;',
   'uniform float uFlood;',
   'uniform float uSunRim;',
   'uniform float uAirH;',
@@ -484,7 +486,8 @@ const FRAG_TAIL = [
   '      float dR = max( length( rel ), 1e-9 );',
   '      float coverN = min( uShadeRadius / dR, 1.0 );',
   '      float facingN = 0.5 - 0.5 * dot( normal, rel / dR );',
-  `      vec3 night = diffuseColor.rgb * ( vec3( ${NIGHT_FLOOR} ) + uNightCol * coverN * coverN * facingN * facingN );`,
+  '      float facingE = 0.5 + 0.5 * dot( normal, normalize( ( viewMatrix * vec4( uEarthDir, 0.0 ) ).xyz ) );',
+  `      vec3 night = diffuseColor.rgb * ( vec3( ${NIGHT_FLOOR} ) + uNightCol * coverN * coverN * facingN * facingN + uEarthLight * facingE * facingE );`,
   '      outgoingLight = mix( night, outgoingLight, sunlit );',
   '    }',
   '  }',
@@ -539,7 +542,7 @@ export function pbrMaterial(hex, finish, o = {}) {
   if (f.crinkle > 0) m.defines = { SR_FOLDS: '' };
   const shared = lightUniforms();
   m.onBeforeCompile = (shader) => {
-    for (const k of ['uSunDir', 'uRimSun', 'uRimShade', 'uShineCentre', 'uShineRadius', 'uShineCol', 'uShadeRadius', 'uNightCol', 'uFlood', 'uSunRim', 'uAirH']) shader.uniforms[k] = shared[k];
+    for (const k of ['uSunDir', 'uRimSun', 'uRimShade', 'uShineCentre', 'uShineRadius', 'uShineCol', 'uShadeRadius', 'uNightCol', 'uEarthDir', 'uEarthLight', 'uFlood', 'uSunRim', 'uAirH']) shader.uniforms[k] = shared[k];
     shader.uniforms.uSrFold = { value: crinkleTexture() };
     shader.uniforms.uSrFoldScale = { value: foldScale };
     shader.uniforms.uSrFoldDepth = { value: f.crinkle * CRINKLE_DEPTH };

@@ -9,7 +9,17 @@
 // a postcard or a render made with it on holds only what may be used commercially, with the credits its licences ask.
 // The evidence for every row: ~/space-radar-handoff/legal-2026-12-11/ultra-commercial-inventory.md §3, §4, §6.
 //
-// Contract: SAFE (what is left out, by kind), safeOn(), setSafe(on), onSafe(fn) -> unsubscribe, hides(kind, id).
+// GAIA HOLD (13 Dec 2026). ESA distributes Gaia data under CC BY-NC 3.0 IGO and asks commercial users to write first
+// (https://www.cosmos.esa.int/web/esdc/terms-and-conditions: use that "directly or indirectly generates a financial gain").
+// The map is free but the project sells plans, so the Gaia-derived layers below are held OFF on every surface, safe view
+// or not, until ESA answers. GAIA_HOLD lists them; held(kind, id) says whether one is held; hides() is true for a held
+// item whether the safe view is on or off. To lift the hold for a layer, remove it from GAIA_HOLD (and the row
+// registry/asset_sources.yaml esa-gaia `hold:`), with ESA's written answer. The note: side-session-notes
+// gaia-licence-2026-12-13.md (legal). AT-HYG (the stars' Gaia DR3 distances) is not held: it ships under its own
+// CC BY-SA 4.0 licence and is named in the same request to ESA.
+//
+// Contract: SAFE (what is left out, by kind), GAIA_HOLD, held(kind, id), safeOn(), setSafe(on), onSafe(fn) -> unsubscribe,
+// hides(kind, id).
 // Nothing here imports anything: the scene modules that read it stay on their own load path. Never stored: a page
 // opens with it off unless its address says ?safe=1 (a render job, a creator's bookmark).
 
@@ -34,6 +44,19 @@ export const SAFE = Object.freeze({
   variables: true,
 });
 
+/** Held off on every surface until ESA answers (see GAIA HOLD above). Each id is also in SAFE. */
+export const GAIA_HOLD = Object.freeze({
+  deep: Object.freeze(['clusters', 'localdust']),      // Gaia DR3/EDR3 members of open and globular clusters; the local 3D dust
+  heroes: Object.freeze(['lmc', 'smc']),               // the Magellanic Clouds' disc light, counted from Gaia DR3
+  catalogueParts: Object.freeze(['catalogue-oc']),     // Hunt & Reffert's Gaia-only open clusters (file moved to held/gaia/)
+});
+
+/** Whether `id` of `kind` is held off for every visitor (GAIA_HOLD). */
+export function held(kind, id) {
+  const k = GAIA_HOLD[kind];
+  return Array.isArray(k) && k.includes(id);
+}
+
 let on = false;
 const subs = new Set();
 try { on = typeof location !== 'undefined' && new URLSearchParams(location.search).get('safe') === '1'; } catch { on = false; }
@@ -54,8 +77,10 @@ export function setSafe(value) {
 /** Call `fn(on)` on every change; returns the way to stop. */
 export function onSafe(fn) { subs.add(fn); return () => subs.delete(fn); }
 
-/** True when the view is on and leaves out `id` of `kind` (a key of SAFE), or all of a boolean kind. Pure but for the state. */
+/** True when `id` of `kind` is held (GAIA_HOLD, always), or when the view is on and leaves it out (a key of SAFE), or all of
+ *  a boolean kind. Pure but for the state. */
 export function hides(kind, id) {
+  if (held(kind, id)) return true;
   if (!on) return false;
   const k = SAFE[kind];
   return k === true || (Array.isArray(k) && k.includes(id));

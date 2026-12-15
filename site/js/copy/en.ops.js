@@ -98,6 +98,9 @@ Object.assign(COPY, {
       closeChance: '1 in {n}',
       closeChanceHigh: 'over 1 in 10',
       closeNote: 'CelesTrak’s chance assumes nobody steers. Most working pairs are Starlinks that can move aside.',
+      // close-approach alerts (13 Dec 2026): the one line about Pro, for a visitor not known to have it (a page, never a mail)
+      closePro: 'Pro can alert you when a satellite you follow has a predicted close approach.',
+      closeProLink: 'See Pro',
       filters: { all: 'All', debris: 'With debris', rocket: 'With a rocket stage', working: 'Two working' },
       filterLabel: 'Show close approaches',
       closeNone: 'None of this kind in CelesTrak’s list.',

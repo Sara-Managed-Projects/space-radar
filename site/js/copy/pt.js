@@ -940,6 +940,8 @@ export const COPY = {
     "hero": {
       "label": "Em três números",
       "missing": "—",
+      "million": "milhões de {u}",
+      "billion": "bilhões de {u}",
       "captions": {
         "altitude": "{u} de altura",
         "away": "{u} de distância",
@@ -2011,6 +2013,15 @@ export const COPY = {
     "off": "Luz real",
     "title": "Iluminar o modelo por igual, para que dê para vê-lo na sombra. Não é a luz real.",
     "note": "Nossa lâmpada, não a luz real."
+  },
+  "night": {
+    "line": "É noite neste local: o Sol está {deg}° abaixo do horizonte e nasce {when}.",
+    "unknown": "mais tarde",
+    "earthshine": "Até lá o solo é iluminado pela luz cinérea, a luz da própria Terra, desenhada {n} vezes mais brilhante do que uma câmera a captaria, mais ou menos como a vê um olho acostumado ao escuro.",
+    "earthshinePlain": "Até lá o solo é iluminado pela luz cinérea, a luz da própria Terra.",
+    "farSide": "A Terra está abaixo do horizonte deste local e não lhe chega luz cinérea: a noite é escura.",
+    "go": "Ir para o nascer do Sol",
+    "goTitle": "Levar o relógio ao próximo nascer do Sol neste local"
   },
   "frame": {
     "label": "Girar junto",
@@ -4544,7 +4555,7 @@ Object.assign(COPY, {
       "lifeboat": "O Aquarius vira o bote salva-vidas: construído para manter dois homens vivos por dois dias, precisa manter três vivos por quatro. O Odyssey é desligado para guardar suas baterias para a reentrada.",
       "mcc2": "61:29:43: o motor de descida do módulo lunar queima por 34 s, 11,5 m/s, para pôr a nave numa trajetória que volta à Terra. A trajetória desenhada não se curva por isso.",
       "impact": "77:56:40: o S-IVB vazio, enviado à frente, atinge a Lua em 2,4 S 27,9 O, e o sismômetro da Apollo 12 o registra (não desenhado).",
-      "farside": "Por volta de 77:28, atrás da Lua e sem contato de rádio: o lado oculto, 254 km abaixo.",
+      "farside": "77:08, atrás da Lua e 25 minutos sem contato de rádio. O lado oculto passa 254 km abaixo, no ponto mais próximo.",
       "closest": "Maior aproximação, 254 km acima do lado oculto. A uns 400 000 km da Terra: mais longe do que quaisquer humanos já tinham estado.",
       "tei": "79:27:39, duas horas depois da Lua: o motor de descida queima por 4 min 24 s, 262 m/s, para antecipar a chegada de 152 horas para 143 e levá-la ao Pacífico.",
       "home": "Três dias para casa, com frio, pouca água e a nave desligada ao mínimo.",
@@ -4583,7 +4594,7 @@ Object.assign(COPY, {
       "sep": "T+315,3 s, 19,9 s após o desligamento: o PS-1 é solto. A carenagem se solta, as quatro antenas se abrem (não animadas aqui) e o transmissor liga.",
       "beep": "Os primeiros bipes são ouvidos na estação de rastreamento IP-1 por dois minutos, até o satélite afundar abaixo do horizonte. O som é a gravação do sinal pela NASA.",
       "shadow": "O lançamento foi logo após a meia-noite no local, e nos primeiros 13 minutos o PS-1 voa na sombra da Terra, por isso é desenhado escuro. Ele entra na luz do Sol por volta de T+13 min.",
-      "orbit": "Órbita: 223 por 950 km, 65,1 graus, 96,2 minutos por volta. O estágio central o acompanha (não desenhado).",
+      "orbit": "Órbita: 215 por 939 km, 65,1 graus, 96,2 minutos por volta. O estágio central o acompanha (não desenhado).",
       "lap": "Uma volta nesta reprodução. As baterias acabaram em 26 de outubro, após 326 órbitas; a esfera caiu em 4 de janeiro de 1958, após cerca de 1 440.",
       "pathAscent": "os horários publicados dos eventos, com alturas e distâncias intermediárias aproximadas",
       "pathOrbit": "a órbita publicada como uma cônica a partir do fim do lançamento, uma volta; o giro descontrolado do satélite não é desenhado",
@@ -4621,13 +4632,13 @@ Object.assign(COPY, {
       "repress": "08:51:54: a eclusa é repressurizada. Um pouco depois Belyayev dispara os parafusos explosivos e a eclusa é solta (o momento é nosso).",
       "jettison": "A Volga é solta e se afasta girando; a nave não pode usá-la de novo.",
       "auto": "Na revolução 16 o sistema de pouso automático é programado do solo, mas seu comando «6» não passa, ao que parece por uma falha no sistema de orientação pelo Sol. A queima prevista por volta de agora (seu relógio é nosso, aproximado) não acontece.",
-      "manual": "07:16 UTC, 19 de março: a Vjezna-3 diz à tripulação por onda curta que desliguem o sistema automático e usem a descida manual. Belyayev tem mais uma revolução para se preparar.",
+      "manual": "07:16 UTC, 19 de março: uma estação em terra com o indicativo Vjezna-3 (a grafia de Sven Grahn) diz à tripulação por onda curta que desliguem o sistema automático e usem a descida manual. Belyayev tem mais uma revolução para se preparar.",
       "late": "Os dois homens, de traje, não conseguem voltar aos assentos depois que Belyayev girou a nave manualmente com o visor óptico Vzor. A retrofrenagem chega 46 segundos atrasada.",
       "retro": "Retrofrenagem manual com o motor KTDU-60. Seu horário e seu lugar são nossos: foi uns 45 minutos antes do pouso publicado, e as fontes não dizem.",
       "wires": "O módulo de instrumentos não se separa direito; a esfera gira com violência até os cabos queimarem por volta dos 100 km. (Desenhado separado na reentrada, um pouco cedo.)",
-      "entry": "Reentrada. Os 46 segundos levam a nave uns 386 km além do seu campo, à floresta do planalto do Alto Kama, a nordeste de Perm.",
+      "entry": "Reentrada. Os 46 segundos levam a nave uns 386 km além do seu campo, à floresta do planalto do Alto Kama, ao norte de Perm.",
       "chutes": "Os paraquedas. Diferente da Vostok, ninguém é ejetado: a tripulação pousa dentro da esfera, com um foguete sólido que acende a cerca de um metro para suavizar o impacto (não desenhado).",
-      "landing": "09:02:17 UTC: tocam o solo por volta de 59,57 N 55,47 L, na neve funda da taiga, a 75 km de Perm.",
+      "landing": "09:02:17 UTC: tocam o solo por volta de 59,57 N 55,47 L, na neve funda da taiga, a cerca de 180 km ao norte de Perm.",
       "taiga": "Os pilotos dos helicópteros de busca encontram o paraquedas vermelho só horas depois. A tripulação passa duas noites na floresta a uns −5 °C e mais frio antes de esquiar até um helicóptero.",
       "pathAscent": "os horários publicados dos eventos, com alturas e distâncias intermediárias aproximadas",
       "pathOrbit": "a órbita publicada, com a deriva de um dia, a retrofrenagem a um horário e um lugar que são nossos, e a reentrada e o dossel desenhados no meio",
@@ -6609,13 +6620,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} é uma lua de {planet}",
-    "leadBackwards": "{name} é uma lua de {planet}, que gira em sentido contrário ao da rotação de {planet}",
+    "leadBackwards": "{name} é uma lua de {planet}, que gira em sentido contrário ao do próprio trajeto de {planet} em volta do Sol (retrógrada)",
     "leadFar": "{name} é uma lua de {parent}",
     "leadFarKnown": "{name} é uma lua de {parent}, descoberta em {year}",
     "leadAsteroid": "{name} é uma lua do asteroide {parent}",
     "leadAsteroidKnown": "{name} é uma lua do asteroide {parent}, descoberta em {year}",
     "leadFarWorld": "{name} é uma lua do mundo distante {parent}",
     "across": "cerca de {n} km de diâmetro",
+    "acrossRange": "cerca de {lo} a {hi} km de diâmetro",
     "acrossAtMost": "menos de {n} km de diâmetro",
     "lap": "levando {n} para dar uma volta",
     "lapDays": "{n} dias",
@@ -6657,8 +6669,8 @@ Object.assign(COPY, {
       "placeLost": "não se sabe: luas de seu tipo ficaram até {deg}° da posição do JPL no ano seguinte a {epoch}",
       "placeUnchecked": "não se sabe: o JPL não tem posição para ela agora",
       "sameAsParent": "desenhada no corpo-mãe: o JPL não tem órbita em torno dela",
-      "backwards": "contra a rotação do planeta",
-      "forwards": "no sentido da rotação do planeta"
+      "backwards": "contra o trajeto do próprio planeta em volta do Sol (retrógrada)",
+      "forwards": "no sentido do trajeto do próprio planeta em volta do Sol"
     },
     "orbitKnown": "a órbita é a do JPL para {epoch}, pela efeméride dos satélites, e a lua é levada por ela no período médio do JPL; luas desse tipo (uma volta de 100 dias ou mais, uma órbita que o Sol pouco curva) foram verificadas com o JPL em {days}, {n} delas, e nenhuma estava a mais de {deg}° de onde o JPL a coloca",
     "orbitKnownLost": "a órbita é a do JPL para {epoch}, pela efeméride dos satélites, e é real; levadas pelo período médio do JPL, luas desse tipo (uma volta rápida, ou uma órbita que o Sol curva com força) ficaram até {deg}° de onde o JPL as coloca dentro de um ano, então onde esta lua está em sua órbita não nos é conhecido e a marca nela é ilustrativa",
@@ -7259,6 +7271,8 @@ COPY.ops = {
     "closeChance": "1 em {n}",
     "closeChanceHigh": "mais de 1 em 10",
     "closeNote": "A chance da CelesTrak supõe que ninguém manobra. A maioria dos pares em operação são Starlinks que podem desviar.",
+    "closePro": "O Pro pode avisar você quando um satélite que você segue tiver uma aproximação prevista.",
+    "closeProLink": "Ver o Pro",
     "filters": {
       "all": "Todos",
       "debris": "Com detrito",
@@ -7622,7 +7636,7 @@ COPY.yourStar.leftNear = "A luz que você vê dela esta noite saiu em {when}: ne
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "Catálogos",
-  "launches": "Todos os lançamentos desde 1957",
+  "launches": "Todos os lançamentos orbitais e de espaço profundo desde 1957",
   "calendar": "Calendário do céu",
   "eclipse": "Eclipse de 2 de agosto de 2027: vou ver?",
   "asteroids": "Asteroides próximos da Terra",
@@ -7631,7 +7645,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "Catálogos",
   "titles": {
-    "launches": "Todos os lançamentos desde 1957",
+    "launches": "Todos os lançamentos orbitais e de espaço profundo desde 1957",
     "calendar": "Calendário do céu",
     "eclipse": "Eclipse de 2 de agosto de 2027",
     "asteroids": "Asteroides próximos da Terra",
@@ -7659,8 +7673,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} tentativas de lançamento orbital desde o Sputnik 1. Escolha uma para voar até o local de lançamento.",
-  "tableLabel": "Tentativas de lançamento orbital",
+  "lead": "{n} tentativas de lançamento desde o Sputnik 1, para a órbita da Terra e além. Escolha uma para voar até o local de lançamento.",
+  "tableLabel": "Tentativas de lançamento",
   "columns": {
     "date": "Data (UTC)",
     "vehicle": "Foguete",
@@ -8044,7 +8058,7 @@ Object.assign(COPY, {
         ]
       ]
     },
-    "how": "Comparar imagens do Hubble tiradas com uma década de diferença com espectros echelle de alta resolução mostra cada nó nas asas da Borboleta voando em linha reta para fora a uma velocidade proporcional à sua distância da cintura central, fixando tanto sua distância de 3 400 anos-luz quanto sua inclinação em 3D (Szyszka e outros, 2011; Meaburn e outros, 2005)."
+    "how": "Comparar imagens do Hubble tiradas com uma década de diferença com espectros echelle de alta resolução mostra cada nó nas asas da Borboleta voando em linha reta para fora a uma velocidade proporcional à sua distância da cintura central, fixando tanto sua distância de 3 800 anos-luz quanto sua inclinação em 3D (Szyszka e outros, 2011; Meaburn e outros, 2005, 2008)."
   },
   "deepSaturnNebula": {
     "card": {

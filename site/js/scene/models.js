@@ -100,6 +100,9 @@ const SHARED = {
   // and the little light there is on its night side.
   uShadeRadius: { value: 0 },
   uNightCol: { value: new THREE.Color(0, 0, 0) },
+  // Earthshine on the Moon's night side (setEarthLight below, public #1694): the Earth's direction in world axes and its light.
+  uEarthDir: { value: new THREE.Vector3(0, 1, 0) },
+  uEarthLight: { value: new THREE.Color(0, 0, 0) },
   // The Sun's rim and the panels' glint (setLightTier below): 0 on the tier that has neither.
   uSunRim: { value: 0 },
   uGlint: { value: 0 },
@@ -284,6 +287,26 @@ export function setPlanetShine(worldId, centre, radius) {
  */
 export const SUN_ANGULAR_RADIUS = 0.00465;
 export const NIGHT_FLOOR = 0.012;
+/**
+ * EARTHSHINE ON A MODEL (public #1694). On the Moon's night side the Sun's light is gone and the Earth's is the light there is:
+ * worlds.js works out how much (earthshineShare, by the Earth's phase from the Moon, times the drawing gain the camera's height
+ * asks for) and in which direction, and heroes.js passes both here each frame. The faces turned to the Earth take it, wrapped
+ * as planet-shine is, in the blue-white of the Earth's day side; the far side's Moon never has the Earth above it, and the
+ * strength 0 there leaves NIGHT_FLOOR alone. `null` or 0 turns it off. Pure apart from the shared uniforms.
+ */
+export const EARTH_LIGHT_COLOUR = '#DCE6F5';
+const _earthCol = new THREE.Color();
+export function setEarthLight(dir, strength) {
+  const s = Number.isFinite(strength) && strength > 0 && dir ? strength : 0;
+  if (s > 0) SHARED.uEarthDir.value.set(dir.x, dir.y, dir.z).normalize();
+  SHARED.uEarthLight.value.copy(_earthCol.set(EARTH_LIGHT_COLOUR)).multiplyScalar(s);
+  return s;
+}
+/** The same sum as the shader's night term, for the tests: what earthshine adds on a face turned `facingDot` to the Earth. */
+export function earthLit(albedo, facingDot, strength) {
+  const f = 0.5 + 0.5 * Math.min(1, Math.max(-1, facingDot));
+  return albedo * Math.max(0, strength || 0) * f * f;
+}
 export const NIGHT_GLOW = 0.035;
 export function worldShadowLit(p, centre, sunDir, radius) {
   if (!(radius > 0)) return 1;
@@ -427,6 +450,8 @@ export function toonMaterial(colour, kind = 'body', pool = materials, map = null
     shader.uniforms.uShineCol = SHARED.uShineCol;
     shader.uniforms.uShadeRadius = SHARED.uShadeRadius;
     shader.uniforms.uNightCol = SHARED.uNightCol;
+    shader.uniforms.uEarthDir = SHARED.uEarthDir;
+    shader.uniforms.uEarthLight = SHARED.uEarthLight;
     shader.uniforms.uFlood = SHARED.uFlood;
     shader.uniforms.uSunRim = SHARED.uSunRim;
     shader.uniforms.uGlint = SHARED.uGlint;
@@ -453,6 +478,8 @@ export function toonMaterial(colour, kind = 'body', pool = materials, map = null
           'uniform vec3 uShineCol;',
           'uniform float uShadeRadius;',
           'uniform vec3 uNightCol;',
+          'uniform vec3 uEarthDir;',
+          'uniform vec3 uEarthLight;',
           'uniform float uFlood;',
           'uniform float uSunRim;',
           'uniform float uGlint;',
@@ -518,7 +545,8 @@ export function toonMaterial(colour, kind = 'body', pool = materials, map = null
           '      float dR = max( length( rel ), 1e-9 );',
           '      float coverN = min( uShadeRadius / dR, 1.0 );',
           '      float facingN = 0.5 - 0.5 * dot( normal, rel / dR );',
-          `      vec3 night = diffuseColor.rgb * ( vec3( ${NIGHT_FLOOR} ) + uNightCol * coverN * coverN * facingN * facingN );`,
+          '      float facingE = 0.5 + 0.5 * dot( normal, normalize( ( viewMatrix * vec4( uEarthDir, 0.0 ) ).xyz ) );',
+          `      vec3 night = diffuseColor.rgb * ( vec3( ${NIGHT_FLOOR} ) + uNightCol * coverN * coverN * facingN * facingN + uEarthLight * facingE * facingE );`,
           '      outgoingLight = mix( night, outgoingLight, sunlit );',
           '    }',
           '  }',
@@ -752,8 +780,9 @@ const DARK_GLASS = '#1B2430';
 
 // ------------------------------------------------------------------------------------ station
 
-// Proportions from the ISS: 109 m truss, 8 solar wings of 34 x 12 m, a 51 m module stack across the
-// truss, 24 m radiators. Normalised by the 109 m truss, so the panels really are longer than the
+// Proportions from the ISS: 109 m end to end (NASA: the solar array wingspan; the truss itself is
+// 94 m), 8 solar wings of 34 x 12 m, a 51 m module stack across the truss, 24 m radiators.
+// Normalised by the 109 m span, so the panels really are longer than the
 // modules and the whole thing is wider than it is long, as it is.
 function buildStation() {
   const g = new THREE.Group();
