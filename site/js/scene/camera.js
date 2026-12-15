@@ -284,6 +284,7 @@ export function createCameraRig(camera, domElement, options = {}) {
     userInteracting: false,
   };
   let clearance = WORLD_CLEARANCE; // setWorldClearance below (public #1722)
+  state.clearance = clearance;
 
   const inputListeners = new Set();
   const fadeListeners = new Set();
@@ -1369,6 +1370,7 @@ export function createCameraRig(camera, domElement, options = {}) {
   // that site's ground, and puts it back (null) when the selection ends. Never above the usual.
   function setWorldClearance(k) {
     clearance = Number(k) > 0 ? Math.min(WORLD_CLEARANCE, Number(k)) : WORLD_CLEARANCE;
+    state.clearance = clearance; // read by tests and probes
   }
 
   function setWorldCentre(v) {

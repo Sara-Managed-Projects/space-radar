@@ -2167,8 +2167,20 @@ export async function boot({ setStatus } = {}) {
    */
   // The screen's up a low arrival turned to its ground's (lowArrival): put back for the next thing chosen, and on leaving.
   let siteUp = null;
+  // THE LOWERED FLOOR BELONGS TO ONE SITE ON ONE STAGE (public #1722, the lead's review): lowArrival lowers the world's
+  // clearance for the site it meets, and keepFloor() in frame() puts it back the first frame the selection or the stage is
+  // anything else -- whatever changed it (a search, Back, a link, a trip's step, a card-only tap) -- so nothing later flies
+  // through the Earth under a sphere 30 m below one pad.
+  let lowFloor = null; // { record, stageId } while the clearance is lowered
+  function restoreFloor() {
+    if (cameraRig.setWorldClearance) cameraRig.setWorldClearance(null);
+    lowFloor = null;
+  }
+  function keepFloor() {
+    if (lowFloor && (selected !== lowFloor.record || stage.worldId !== lowFloor.stageId)) restoreFloor();
+  }
   function restoreSiteUp() {
-    if (cameraRig.setWorldClearance) cameraRig.setWorldClearance(null); // a site met at its real size lowered it (lowArrival)
+    restoreFloor(); // a site met at its real size lowered it (lowArrival)
     if (!siteUp) return;
     camera.up.copy(siteUp);
     siteUp = null;
@@ -2197,7 +2209,7 @@ export async function boot({ setStatus } = {}) {
         if (a.distanceUnits > 0 && cameraRig.setWorldClearance && cameraRig.state.worldRadius > 0) {
           const c = worlds.drawnPositionOf(teachRigWorld(record) || stage.worldId);
           const fromCentre = c ? Math.hypot(at.x - c.x, at.y - c.y, at.z - c.z) : 0;
-          if (fromCentre > 0) cameraRig.setWorldClearance((fromCentre - 0.03 / stage.unitKm) / cameraRig.state.worldRadius);
+          if (fromCentre > 0) { cameraRig.setWorldClearance((fromCentre - 0.03 / stage.unitKm) / cameraRig.state.worldRadius); lowFloor = { record, stageId: stage.worldId }; }
         }
         cameraRig.flyTo({ targetScene: at, distance: a.distanceUnits > 0 ? a.distanceUnits : used * a.distanceK, offset: a.offset, ms: 900, targetDelay: 0 });
         said('low');
@@ -3293,6 +3305,7 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
   let namesQuiet = false; // internal #669: <html data-sr-moving> while the camera flies outside a trip
   function frame(nowReal) {
     requestAnimationFrame(frame);
+    keepFloor(); // before anything moves the camera this frame, and on idle frames too
     if (idle.skip(nowReal)) return;
     // This frame's length is ours by choice while the cap is on (and on the frame that ends it):
     // the latch and the tier promoter are fed the device's own frames only.

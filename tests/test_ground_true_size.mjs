@@ -39,5 +39,24 @@ const src = readFileSync(join(ROOT, 'site/js/scene/heroes.js'), 'utf8');
 check(/entry\.spanM = altitudeCapApplies\(record\) \? 0 : trueSpanM\(record, real\);/.test(src), 'only a thing on the ground gets a true size');
 check((src.match(/trueGroundScale\(/g) || []).length >= 3, 'both scale sites read the true size');
 
+// 4. THE LOWERED FLOOR (the lead's review): the rig never goes above its usual clearance, null puts it back; main.js
+// lowers it for one site and keepFloor() at the top of every frame puts it back once the selection or the stage changes.
+{
+  const THREE = await import(pathToFileURL(join(ROOT, 'site/vendor/three.module.min.js')).href).catch(() => null);
+  const { createCameraRig } = await import(pathToFileURL(join(ROOT, 'site/js/scene/camera.js')).href);
+  if (THREE) {
+    const rig = createCameraRig(new THREE.PerspectiveCamera(45, 1.6, 1e-6, 1e9), null);
+    check(rig.state.clearance === 1.02, `the usual clearance is 1.02 (${rig.state.clearance})`);
+    rig.setWorldClearance(0.99999); check(rig.state.clearance === 0.99999, 'lowered for a site');
+    rig.setWorldClearance(5); check(rig.state.clearance === 1.02, 'never above the usual');
+    rig.setWorldClearance(0.99999); rig.setWorldClearance(null); check(rig.state.clearance === 1.02, 'null puts it back');
+  } else check(false, 'three.js not found for the rig check');
+  const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
+  check(/function frame\(nowReal\) \{\s*\n\s*requestAnimationFrame\(frame\);\s*\n\s*keepFloor\(\);/.test(main), 'every frame, idle ones too, checks the floor first');
+  check(/if \(lowFloor && \(selected !== lowFloor\.record \|\| stage\.worldId !== lowFloor\.stageId\)\) restoreFloor\(\);/.test(main), 'a new selection or stage by any route puts the floor back');
+  check(/function restoreSiteUp\(\) \{\s*\n\s*restoreFloor\(\);/.test(main), 'and every flight to a record and every deselect');
+  check(/lowFloor = \{ record, stageId: stage\.worldId \}/.test(main), 'the lowered floor names its site and stage');
+}
+
 if (failed) { console.log(`ground true size: ${failed} failed`); process.exit(1); }
 console.log('ground true size ok: dishes at their registry diameters (70, 34, 70, 70 m), pads at 49 m, either scale site');
