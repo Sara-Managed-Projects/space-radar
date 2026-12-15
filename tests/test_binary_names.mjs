@@ -38,6 +38,22 @@ for (const order of [[planet, host, ...comps], [...comps, host, planet]]) {
   check(star.hits.some((h) => h.record && h.record.id === 'exo-kepler-16-b') && pl.hits.some((h) => h.record && h.record.id === 'companion-kepler-16'), 'and each still lists the other');
 }
 
+// 2b. THE PAGE'S OWN PATH (the probe's first run found it): ui/search.js run() normalises the query before it asks, through
+// ui/searchrows.js answer(), and the rows are merged by title. The typed text rides along (`typed`), and a merge keeps two
+// titles a capital apart.
+{
+  const R = await imp('site/js/ui/searchrows.js');
+  const norm = (x) => String(x).trim().toLowerCase().replace(/\s+/g, ' ');
+  const index = buildIndex([planet, host, ...comps], []);
+  for (const [typed, want] of [['Kepler-16 B', 'companion-kepler-16'], ['Kepler-16 b', 'exo-kepler-16-b']]) {
+    const res = R.answer(index, norm(typed), null, { find: findMatches, typed, limit: 8 });
+    const first = res.hits[0] && res.hits[0].record ? res.hits[0].record.id : null;
+    check(first === want, `through answer() with "${typed}" lower-cased: ${first} first (want ${want})`);
+    const rows = R.mergeSame(res.hits.map((h) => ({ ...h, row: { title: h.record.name } })));
+    check(rows.some((h) => h.record.id === 'companion-kepler-16') && rows.some((h) => h.record.id === 'exo-kepler-16-b'), `the merge keeps both "Kepler-16 B" and "Kepler-16 b" for "${typed}": ${rows.map((h) => h.record.name).join(', ')}`);
+  }
+}
+
 // 3. Choosing it, and the card's title.
 const ssrc = readFileSync(join(ROOT, 'site/js/ui/search.js'), 'utf8');
 check(/if \(record\.meta && record\.meta\.searchOnly\) \{ realRecord\(ctx, record\)\.then/.test(ssrc), 'a chosen entry is swapped for its real record');

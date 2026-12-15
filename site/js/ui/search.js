@@ -378,9 +378,10 @@ function wholeIn(text, q) {
  * @param {number} [limit] how many rows to return; the total is reported whatever the cap
  * @returns {{hits: Array<Object>, total: number, query: string}}
  */
-export function findMatches(index, query, limit = MAX_RESULTS) {
+export function findMatches(index, query, limit = MAX_RESULTS, typed = '') {
   const q = norm(query);
-  const raw = String(query || '').trim().replace(/\s+/g, ' ');
+  // The query as written (`typed`, when the caller has already normalised `query`): the case decides between two exact names.
+  const raw = String(typed || query || '').trim().replace(/\s+/g, ' ');
   // An alias is searched ALONGSIDE the query, never instead of it.
   //
   // The first version only fell back to the alias when the query as typed found nothing. That
@@ -998,8 +999,8 @@ export function createSearch(ctx, host) {
     // A kind of thing ("galaxies", "moons of saturn") or the 3D toggle (spec 0076 W3-e): ui/searchrows.js
     // answer() asks findMatches itself, and asks again (`again`) when the classes it reads have arrived.
     const kinds = state.more && typeof state.more.answer === 'function' ? state.more : null;
-    const result = kinds ? kinds.answer(state.index, q, state.only, { find: findMatches, limit: MAX_RESULTS, exact: NAME_EXACT, word: WORD_PREFIX, again: () => { if (state.open && norm(input.value) === q) run(input.value); }, catalogue: () => (ctx.wantDeep ? ctx.wantDeep().then((d) => (d && d.loadCatalogue ? d.loadCatalogue() : null)) : null) /* 0079 a2 */ })
-      : findMatches(state.index, q, MAX_RESULTS);
+    const result = kinds ? kinds.answer(state.index, q, state.only, { find: findMatches, typed: text, limit: MAX_RESULTS, exact: NAME_EXACT, word: WORD_PREFIX, again: () => { if (state.open && norm(input.value) === q) run(input.value); }, catalogue: () => (ctx.wantDeep ? ctx.wantDeep().then((d) => (d && d.loadCatalogue ? d.loadCatalogue() : null)) : null) /* 0079 a2 */ })
+      : findMatches(state.index, q, MAX_RESULTS, text);
     // b200-f1-find: begin -- a family (forge #150): a world's own name lists its moons under it, as "moons of saturn" does;
     // the world first, then its moons grouped as ui/searchrows.js groups a kind (Cosmoscope lists the planet alone).
     const lead = result.hits && result.hits[0];

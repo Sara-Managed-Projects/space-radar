@@ -274,7 +274,8 @@ export function mergeSame(hits) {
     // the word before the bracket is the station, and one row stands for all of them.
     const r = h && h.record;
     const module = r && r.klass === 'station' ? /^([A-Z0-9]+) \(/.exec(String(r.name || '')) : null;
-    const key = module ? `station:${module[1]}` : h && h.row ? norm(h.row.title) : null;
+    // Two names a capital apart are two things ("Kepler-16 B" the star, "Kepler-16 b" its planet): the case is kept.
+    const key = module ? `station:${module[1]}` : h && h.row ? `${norm(h.row.title)}|${String(h.row.title).replace(/\s+/g, ' ').trim()}` : null;
     if (key) { if (seen.has(key)) continue; seen.add(key); }
     out.push(h);
   }
@@ -833,14 +834,15 @@ export const KIND_CAP = 5000;
  * classes are on their way, or that the toggle left nothing; either way not a miss) ride on the answer;
  * `again` is called once the classes have arrived.
  */
-export function answer(index, q, only, { find, limit = 8, exact = 900, word = 700, again = null, catalogue: getCatalogue = null } = {}) {
+export function answer(index, q, only, { find, limit = 8, exact = 900, word = 700, again = null, catalogue: getCatalogue = null, typed = '' } = {}) {
   { const w = wantCatalogue(q, getCatalogue); if (w && again) w.then(again); } // 0079 a2
   const on = kindsOn();
   const kind = on ? readKind(q, index) : null;
   const wait = on ? wantKinds(kind, only) : null;
   if (wait && again) wait.then(again);
-  if (!kind && !(on && only)) return find(index, q, limit);
-  const out = byKind(index, find(index, q, KIND_CAP), kind, { limit, only: on && only, exact, word });
+  // `typed`: the query as written, so two names a capital apart ("Kepler-16 B", "Kepler-16 b") rank by it (findMatches).
+  if (!kind && !(on && only)) return find(index, q, limit, typed);
+  const out = byKind(index, find(index, q, KIND_CAP, typed), kind, { limit, only: on && only, exact, word });
   out.kind = kind;
   // The foot's line, and not a miss: the classes are on their way, or the toggle left nothing.
   out.note = kind && wait && !out.hits.length ? COPY.r12Search.counting : out.none ? COPY.r12Search.noneWithModel : '';
