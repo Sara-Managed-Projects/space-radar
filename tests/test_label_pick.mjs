@@ -26,5 +26,8 @@ const main = readFileSync(new URL('../site/js/main.js', import.meta.url), 'utf8'
 ok(/const named = labelAt\(labels\.boxes\(\)/.test(main) && /named \? withLabel\(d, named\) : d/.test(main), 'main.js decisionAt asks the names first');
 const labels = readFileSync(new URL('../site/js/ui/labels.js', import.meta.url), 'utf8');
 ok(/bottom: y - 0\.4 \* bh, record: c\.record \}/.test(labels), 'ui/labels.js gives each box its record');
+// Public #1697: a site on another world selected, that world's own label waits ("The Moon" was drawn across Apollo 11's
+// lunar module on a phone). Here, not in test_framing.mjs: that one also runs on the built tree, whose text is not this.
+ok(/if \(standsOn && standsOn !== stage\.worldId\) seen\.add\(standsOn\);/.test(labels), "ui/labels.js: a site on another world selected, that world's own label waits");
 if (bad) { console.error(`test_label_pick: ${bad} problem(s)`); process.exit(1); }
 console.log('label pick ok: a click or tap on a name (its letters or its swatch) opens what it names, before the Earth behind it');

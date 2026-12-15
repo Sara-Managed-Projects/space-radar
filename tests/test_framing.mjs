@@ -244,9 +244,6 @@ function holds(name, f, { r, h = 900, subjectPx = 260, upDot = 0, room = null, d
   }
   check(worse === 0, `no site at any latitude, on a phone or a desktop, is met from farther than with ${(MIN_UP_ANGLE * 180 / Math.PI).toFixed(0)} degrees alone (${worse} farther, ${better} nearer)`);
   check(better > 0, 'and some are met nearer');
-  // And the world's name is not drawn across the site's model (the phone's "The Moon" over Apollo 11's lunar module).
-  const L = (await import('node:fs')).readFileSync(new URL('../site/js/ui/labels.js', import.meta.url), 'utf8');
-  check(/if \(standsOn && standsOn !== stage\.worldId\) seen\.add\(standsOn\);/.test(L), "ui/labels.js: a site on another world selected, that world's own label waits");
 }
 
 if (problems.length) { console.error('framing FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
