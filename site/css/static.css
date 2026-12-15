@@ -143,6 +143,10 @@ main{display:block}
 .doc .callout p{margin:0}.doc .callout p+p{margin-top:.6rem}.doc .callout{font-size:1rem;line-height:1.6}
 .doc a{text-underline-offset:.18em;text-decoration-thickness:1px;text-decoration-color:color-mix(in oklab,var(--atm) 50%,transparent)}.doc a:hover{text-decoration-color:currentColor}
 .doc .tbl__s{margin:0 0 1.8rem}.doc table{font-size:.95rem}.doc td:not(:first-child){font-variant-numeric:tabular-nums}
+/* A comparison table on a phone: each row a block, its label on top, each cell labelled with its column (the cells carry
+   data-col; internal pages/scripts/seo_reach.py table()). Unstacked, the row labels, which do not wrap, took the width at
+   390 px and the Space Radar column was cut off at the edge (QA, 13 Dec 2026). Tables without data-col are left alone. */
+@media (max-width:640px){.tbl__s:has(td[data-col]){overflow:visible}.tbl__s table:has(td[data-col]) thead{display:none}.tbl__s table:has(td[data-col]) :is(tbody,tr,th,td){display:block}.tbl__s table:has(td[data-col]) tr{padding:.8rem 1rem;border-top:1px solid var(--line)}.tbl__s table:has(td[data-col]) tr:first-child{border-top:0}.tbl__s table:has(td[data-col]) :is(th,td){padding:0;border:0;background:none;white-space:normal}.tbl__s table:has(td[data-col]) td::before{content:attr(data-col);display:block;margin:.6rem 0 .15rem;font:600 .7rem var(--cap);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}}
 .doc figure{margin:2.3rem 0}.doc figure img{width:100%;border-radius:14px;background:var(--panel)}
 figcaption{font-size:.86rem;line-height:1.5;color:var(--dim);margin-top:.7rem}.credit::before{content:"· "}
 .dim{color:var(--dim);font-size:.93rem;line-height:1.55}
