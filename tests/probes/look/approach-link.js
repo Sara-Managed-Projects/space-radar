@@ -34,6 +34,18 @@ frame.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;border:0;
 document.body.appendChild(frame);
 try { sr.renderer.setAnimationLoop(null); } catch { /* the frame is on top all the same */ }
 frame.src = `/?sw=0&look=1${hash}`;
+// Every flight the camera is given, and who asked (the first lines of the stack), as atlink.js keeps them.
+const flights = [];
+const t0 = Date.now();
+await until(() => frame.contentWindow && frame.contentWindow.spaceRadar && frame.contentWindow.spaceRadar.cameraRig, 600000, 50);
+{
+  const s0 = frame.contentWindow.spaceRadar;
+  const real = s0.cameraRig.flyTo.bind(s0.cameraRig);
+  s0.cameraRig.flyTo = (o = {}) => {
+    flights.push({ s: Math.round((Date.now() - t0) / 100) / 10, km: Number.isFinite(o.distance) ? Math.round(o.distance * s0.stage.unitKm) : null, ms: o.ms, by: String(new Error().stack).split('\n').slice(2, 5).map((x) => x.trim().replace(/https?:\/\/[^/]+\//, '').slice(0, 80)).join(' < ') });
+    return real(o);
+  };
+}
 const booted = await until(() => frame.contentWindow && frame.contentWindow.__srLayersReady && frame.contentWindow.spaceRadar, 600000, 500);
 const w = frame.contentWindow;
 const opened = booted && await until(() => w.spaceRadar.approach && w.spaceRadar.approach.active(), 90000, 500);
@@ -60,7 +72,7 @@ if (s) {
     line: !!(lineObj && lineObj.visible), lineDashed: !!(lineObj && lineObj.material && lineObj.material.isLineDashedMaterial),
     aInPicture: view ? inPicture(view.recA) : null, bInPicture: view ? inPicture(view.recB) : null,
     note: note ? note.textContent : '', noteShown, credit: act ? act.href : '', hashAfter: w.location.hash,
-    distanceKm: Math.round(s.cameraRig.state.distance * s.stage.unitKm),
+    distanceKm: Math.round(s.cameraRig.state.distance * s.stage.unitKm), flights,
   });
   if (!found.paused) bad.push('the clock runs');
   if (!found.noteShown) bad.push('the note is not on screen');
