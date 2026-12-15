@@ -5,6 +5,10 @@
 # public found three claims here that were false of the shipped tree, and they are corrected below.
 # CREDITS.md is the human-readable record and takes precedence over this file if they ever differ.
 #
+# OUR OWN MODELS' LICENCE (2026-12-13): a row whose licence says "this repository's licence" is offered under
+# MIT or CC BY 4.0, at the user's choice (LICENSE-MODELS.md, CREDITS.md §3b-0). Rows of other makers' files
+# keep the terms they state.
+#
 # THREE SCRIPTS NOW TURN THREE OF THESE STRINGS INTO FACTS, and none of them is in CI because each
 # needs the network:
 #   scripts/check-model-ids.sh      does a `norad:` id point at the object its row NAMES?
