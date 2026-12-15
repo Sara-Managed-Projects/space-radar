@@ -73,6 +73,8 @@ const TAU_PAN = 0.09;
 // A world is never entered: the closest the camera may come to the stage's world centre is
 // radius * 1.02 (spec 0005 design, "Camera").
 const WORLD_CLEARANCE = 1.02;
+/** Polar angle from the up, at most, while a site's floor is lowered: two degrees above its horizon. */
+export const LOW_MAX_POLAR = Math.PI / 2 - (2 * Math.PI) / 180;
 
 /**
  * A TURN SLOWS NEAR THE GROUND. A drag turned the camera a fixed angle per pixel at any distance, so a camera low over a world
@@ -283,6 +285,8 @@ export function createCameraRig(camera, domElement, options = {}) {
     reducedMotion: prefersReducedMotion(),
     userInteracting: false,
   };
+  let clearance = WORLD_CLEARANCE; // setWorldClearance below (public #1722)
+  state.clearance = clearance;
 
   const inputListeners = new Set();
   const fadeListeners = new Set();
@@ -396,7 +400,7 @@ export function createCameraRig(camera, domElement, options = {}) {
    * push d out to the far intersection.
    */
   function clearWorld(d, u) {
-    const R = state.worldRadius > 0 ? state.worldRadius * WORLD_CLEARANCE : 0;
+    const R = state.worldRadius > 0 ? state.worldRadius * clearance : 0;
     if (R <= 0) return d;
     _toTarget.copy(target).sub(worldCentre);
     const b = u.dot(_toTarget);
@@ -406,12 +410,16 @@ export function createCameraRig(camera, domElement, options = {}) {
     const root = Math.sqrt(disc);
     const dNear = -b - root;
     const dFar = -b + root;
-    if (d > dNear && d < dFar) return dFar;
+    // A target outside the sphere (only while a site's floor is lowered, setWorldClearance): the far exit is the other side
+    // of the planet, so the camera is held where its ray meets the sphere first (#1722 review).
+    if (d > dNear && d < dFar) return dNear > 0 && clearance < WORLD_CLEARANCE ? dNear : dFar; // as before at the usual clearance (spec 0071)
     return d;
   }
 
   function applyToCamera() {
-    polar = THREE.MathUtils.clamp(polar, EPS_POLAR, Math.PI - EPS_POLAR);
+    // While a site's floor is lowered (setWorldClearance) the screen's up is that site's (main.js lowArrival): the camera keeps
+    // two degrees above its horizon, so a drag cannot carry it under the ground it stands on (#1722 review).
+    polar = THREE.MathUtils.clamp(polar, EPS_POLAR, clearance < WORLD_CLEARANCE ? LOW_MAX_POLAR : Math.PI - EPS_POLAR);
     distance = clampDistance(distance);
     offsetDirection(_unit);
     const d = clearWorld(distance, _unit);
@@ -884,7 +892,7 @@ export function createCameraRig(camera, domElement, options = {}) {
       const sep = target.distanceTo(to);
       const along = sep > 0 ? to.clone().sub(target).divideScalar(sep) : null;
       // The world the rig keeps out of, from the look-at point the flight leaves: the curve bends round it.
-      const body = state.worldRadius > 0 ? { at: worldCentre.clone().sub(target), radius: state.worldRadius * WORLD_CLEARANCE } : null;
+      const body = state.worldRadius > 0 ? { at: worldCentre.clone().sub(target), radius: state.worldRadius * clearance } : null;
       path = opts.path({ sep, from: distance, to: toDistance, fromDir: side(azimuth, polar), toDir: side(toAz, toPolar), along, up: camera.up.clone().normalize(), body });
       if (!path || typeof path.at !== 'function' || !(path.ms > 0)) path = null;
     }
@@ -1363,6 +1371,14 @@ export function createCameraRig(camera, domElement, options = {}) {
     state.worldRadius = Number(r) || 0;
   }
 
+  // THE CLEARANCE, LOWERED FOR ONE SITE (public #1722). 2 % of the Earth's radius is 127 km: a dish drawn at its real 70 m
+  // could not be met nearer than that. main.js lowArrival lowers it for a site met at its real size, to a sphere just under
+  // that site's ground, and puts it back (null) when the selection ends. Never above the usual.
+  function setWorldClearance(k) {
+    clearance = Number(k) > 0 ? Math.min(WORLD_CLEARANCE, Number(k)) : WORLD_CLEARANCE;
+    state.clearance = clearance; // read by tests and probes
+  }
+
   function setWorldCentre(v) {
     toVector3(v, worldCentre);
   }
@@ -1485,6 +1501,7 @@ export function createCameraRig(camera, domElement, options = {}) {
     flightProgress,
     arrivalPosition,
     setWorldRadius,
+    setWorldClearance,
     setWorldCentre,
     setSubjectRadius,
     setTarget,
