@@ -62,6 +62,35 @@ for (const id of ['kepler-16', 'kepler-1647']) {
   check(worstLoop < 5e-4, `${id}: and within ${(worstLoop * 100).toFixed(3)} % of a of the drawn loop (the polygon's chord error)`);
 }
 
+// 2b. THE DRAWN LOOPS AGAINST THE DRAWN STARS (review: the source-text checks below would not see swapped axes or a
+// sign): built with an awkward basis, the companion's loop passes through where binaryOffsetInto's mapping puts it times
+// fA, and the primary's through -fB of the same, at many times.
+{
+  const sys = SYSTEMS_TABLE.find((x) => x.id === 'kepler-16');
+  const n = (x) => { const l = Math.hypot(x.x, x.y, x.z); return { x: x.x / l, y: x.y / l, z: x.z / l }; };
+  const u = n({ x: 0.3, y: -0.8, z: 0.52 });
+  const w0 = { x: 0.9, y: 0.1, z: -0.4 };
+  const d = w0.x * u.x + w0.y * u.y + w0.z * u.z;
+  const v = n({ x: w0.x - d * u.x, y: w0.y - d * u.y, z: w0.z - d * u.z });
+  const basis = { u, v };
+  const k = 1234.5;
+  const { fA, fB } = S.binaryShares(sys.binary);
+  const pts = S.binaryOrbitPoints(sys.binary, 720);
+  const comp = S.pairLoopVertices(pts, basis, k, fA);
+  const prim = S.pairLoopVertices(pts, basis, k, -fB);
+  const near = (arr, p) => { let m = Infinity; for (let i = 0; i < arr.length; i += 3) m = Math.min(m, Math.hypot(arr[i] - p.x, arr[i + 1] - p.y, arr[i + 2] - p.z)); return m; };
+  const place = (q, s) => ({ x: (q.along * u.x + q.across * v.x) * k * s, y: (q.along * u.y + q.across * v.y) * k * s, z: (q.along * u.z + q.across * v.z) * k * s });
+  let worst = 0;
+  const P = sys.binary.orbit.periodDays * 86400e3;
+  for (let i = 0; i < 60; i += 1) {
+    const q = S.binaryRelative(sys.binary, Date.UTC(2027, 0, 1) + (i / 60) * P);
+    worst = Math.max(worst, near(comp, place(q, fA)) / (sys.binary.orbit.aAu * k * fA), near(prim, place(q, -fB)) / (sys.binary.orbit.aAu * k * fB));
+  }
+  check(worst < 5e-3, `each drawn star within ${(worst * 100).toFixed(2)} % of its loop's size of its loop's vertices, in an arbitrary basis`);
+  const src0 = readFileSync(join(ROOT, 'site/js/scene/systems.js'), 'utf8');
+  check(/const arr = pairLoopVertices\(pts, basisScene, k, share\);/.test(src0) && /_relNow\.along \* u\.x \+ _relNow\.across \* v\.x/.test(src0), 'the loops and binaryOffsetInto use the same mapping');
+}
+
 // 3. The drawing.
 const src = readFileSync(join(ROOT, 'site/js/scene/systems.js'), 'utf8');
 check(/for \(const \[share, name\] of \[\[fA, 'companion'\], \[-fB, 'primary'\]\]\)/.test(src), "the companion's loop scaled by fA, the primary's by -fB");

@@ -366,6 +366,22 @@ export function binaryOrbitPoints(binary, n = PAIR_LOOP_POINTS) {
   return out;
 }
 
+/**
+ * One star's loop as vertices about the barycentre, scene units: the relative orbit (binaryOrbitPoints) in the plane's
+ * `u`, `v`, at `k` scene units an AU, scaled by the star's `share` (fA for the companion, -fB for the primary), the same
+ * mapping binaryOffsetInto() places the stars by. Pure, for the test.
+ */
+export function pairLoopVertices(points, basisScene, k, share) {
+  const { u, v } = basisScene;
+  const arr = new Float32Array(points.length * 3);
+  points.forEach((q, i) => {
+    arr[i * 3] = (q.along * u.x + q.across * v.x) * k * share;
+    arr[i * 3 + 1] = (q.along * u.y + q.across * v.y) * k * share;
+    arr[i * 3 + 2] = (q.along * u.z + q.across * v.z) * k * share;
+  });
+  return arr;
+}
+
 /** The pair's shares of the separation about the barycentre: the primary sits `fB` of it away, the companion `fA`. */
 export function binaryShares(binary) {
   const a = binary.primary.massSuns;
@@ -560,14 +576,8 @@ export function createSystems(scene, ctx = {}) {
       const pts = binaryOrbitPoints(system.binary);
       const { fA, fB } = binaryShares(system.binary);
       const k = AU_KM / unit;
-      const { u, v } = basisScene;
       for (const [share, name] of [[fA, 'companion'], [-fB, 'primary']]) {
-        const arr = new Float32Array(pts.length * 3);
-        pts.forEach((q, i) => {
-          arr[i * 3] = (q.along * u.x + q.across * v.x) * k * share;
-          arr[i * 3 + 1] = (q.along * u.y + q.across * v.y) * k * share;
-          arr[i * 3 + 2] = (q.along * u.z + q.across * v.z) * k * share;
-        });
+        const arr = pairLoopVertices(pts, basisScene, k, share);
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
         const loop = new THREE.LineLoop(g, new THREE.LineBasicMaterial({ color: ringColour, transparent: true, opacity: PAIR_LOOP_OPACITY, depthWrite: false }));
