@@ -1090,6 +1090,8 @@ jobs:
       # and the Moon's earthshine is NASA's geometric albedo worked through the Lambert phase law.
       - name: the worlds are physically lit, and the Moon wears earthshine (spec 0054)
         run: node tests/test_world_light.mjs
+      - name: "a landing site on the Moon at night: earthshine on the ground and the models, the night and its sunrise on the card, in eleven languages (public #1694)"
+        run: node tests/test_moon_night.mjs
       # Spec 0054 task 3: Mars, Venus and Titan wear single-scattering shells. The JS twin's colours
       # against the photographs, its Chapman light path against brute force, the GLSL against the
       # twin, and when a shell is drawn (never from the default view, never under the latch).
@@ -1864,6 +1866,8 @@ jobs:
       # b200-f10-stars3d: begin
       - name: "AT-HYG's 2.4 million stars in 3D by octree node: the tiers, the walk round the camera, the committed tiles and their sizes, a first frame that does not grow (forge #140)"
         run: node tests/test_stars3dtiles.mjs
+      - name: AT-HYG's nodes are kept until a slot is needed, fade in, and stale fetches are cancelled (star tiles keep)
+        run: node tests/test_star_tiles_keep.mjs
       - name: "The AT-HYG octree's build script: Tycho-2 numbers, Tycho to Johnson, brightest-first nodes, quantised rows, the committed set's --check (forge #140)"
         run: python3 tests/test_stars3d_tiles.py
       # b200-f10-stars3d: end

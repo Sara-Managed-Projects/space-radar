@@ -2028,6 +2028,15 @@ export const COPY = {
     "title": "Éclairer le modèle uniformément, pour le voir dans l’ombre. Ce n’est pas la vraie lumière.",
     "note": "Notre lampe, pas la vraie lumière."
   },
+  "night": {
+    "line": "Il fait nuit ici : le Soleil est à {deg}° sous l’horizon et se lève {when}.",
+    "unknown": "plus tard",
+    "earthshine": "D’ici là, le sol est éclairé par la lumière cendrée, la lumière de la Terre elle-même, dessinée {n} fois plus vive qu’un appareil photo ne la saisirait, à peu près comme la voit un œil habitué à l’obscurité.",
+    "earthshinePlain": "D’ici là, le sol est éclairé par la lumière cendrée, la lumière de la Terre elle-même.",
+    "farSide": "La Terre est sous l’horizon de ce site, aucune lumière cendrée ne l’atteint : la nuit est noire.",
+    "go": "Aller au lever du Soleil",
+    "goTitle": "Avancer l’horloge jusqu’au prochain lever du Soleil sur ce site"
+  },
   "frame": {
     "label": "Tourner avec",
     "title": "Activé, la caméra tourne avec ce monde : le même sol reste en vue. Désactivé, elle reste fixe par rapport aux étoiles."
@@ -3736,13 +3745,13 @@ export const COPY = {
     "train": "Nouveau train Starlink de {n}, il te survole {when}"
   },
   "firstPass": {
-    "title": "Next pass you can see",
-    "remind": "Remind me",
-    "remindTitle": "A reminder by email or notification, 15 minutes before",
-    "show": "Show me",
-    "showTitle": "Opens Tonight, with the pass on the sky",
-    "notMine": "Not my city",
-    "notMineTitle": "Choose your town for its own times"
+    "title": "Le prochain passage visible",
+    "remind": "Me le rappeler",
+    "remindTitle": "Un rappel par e-mail ou notification, 15 minutes avant",
+    "show": "Montre-moi",
+    "showTitle": "Ouvre Ce soir, avec le passage dans le ciel",
+    "notMine": "Pas ma ville",
+    "notMineTitle": "Choisis ta ville pour ses propres horaires"
   },
   "welcome": {
     "label": "Première visite",

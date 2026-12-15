@@ -1946,6 +1946,15 @@ export const COPY = {
     "title": "להאיר את המודל באופן אחיד, כדי שאפשר יהיה לראות אותו בצל. לא האור האמיתי.",
     "note": "המנורה שלנו, לא האור האמיתי."
   },
+  "night": {
+    "line": "באתר הזה לילה: השמש {deg}° מתחת לאופק ותזרח {when}.",
+    "unknown": "מאוחר יותר",
+    "earthshine": "עד אז הקרקע מוארת באור הארץ, האור של כדור הארץ עצמו, המצויר בהיר פי {n} ממה שמצלמה הייתה קולטת, בערך כפי שעין שהתרגלה לחושך רואה אותו.",
+    "earthshinePlain": "עד אז הקרקע מוארת באור הארץ, האור של כדור הארץ עצמו.",
+    "farSide": "כדור הארץ מתחת לאופק של האתר הזה, ואור הארץ אינו מגיע אליו: הלילה חשוך.",
+    "go": "לזריחה",
+    "goTitle": "להעביר את השעון לזריחה הבאה באתר הזה"
+  },
   "frame": {
     "label": "להסתובב איתו",
     "title": "כשהמתג לחוץ, המצלמה מסתובבת עם העולם הזה, כך שאותה קרקע נשארת בתמונה. כשאינו לחוץ, המצלמה נשארת במקומה ביחס לכוכבים."
@@ -3676,13 +3685,13 @@ export const COPY = {
     "train": "רכבת Starlink חדשה של {n}, מעליכם {when}"
   },
   "firstPass": {
-    "title": "Next pass you can see",
-    "remind": "Remind me",
-    "remindTitle": "A reminder by email or notification, 15 minutes before",
-    "show": "Show me",
-    "showTitle": "Opens Tonight, with the pass on the sky",
-    "notMine": "Not my city",
-    "notMineTitle": "Choose your town for its own times"
+    "title": "המעבר הבא שאפשר לראות",
+    "remind": "להזכיר לי",
+    "remindTitle": "תזכורת במייל או בהתראה, 15 דקות לפני",
+    "show": "להראות לי",
+    "showTitle": "פותח את הלילה, עם המעבר בשמיים",
+    "notMine": "זו לא העיר שלי",
+    "notMineTitle": "בחרו את העיר שלכם לזמנים שלה"
   },
   "welcome": {
     "label": "ביקור ראשון",

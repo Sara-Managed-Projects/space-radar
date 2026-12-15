@@ -1939,6 +1939,15 @@ export const COPY = {
     "title": "أضئ النموذج بالتساوي ليُرى في الظل. وهذا ليس الضوء الحقيقي.",
     "note": "مصباحنا، وليس الضوء الحقيقي."
   },
+  "night": {
+    "line": "الوقت ليل في هذا الموقع: الشمس تحت الأفق بـ {deg}° وتشرق {when}.",
+    "unknown": "لاحقًا",
+    "earthshine": "وحتى ذلك الحين يضيء السطحَ ضوءُ الأرض، أي ضوء كوكب الأرض نفسه، مرسومًا أسطع بـ {n} مرة مما تلتقطه آلة تصوير، نحو ما تراه عين اعتادت الظلام.",
+    "earthshinePlain": "وحتى ذلك الحين يضيء السطحَ ضوءُ الأرض، أي ضوء كوكب الأرض نفسه.",
+    "farSide": "الأرض تحت أفق هذا الموقع، فلا يصله ضوء الأرض: الليل مظلم.",
+    "go": "إلى الشروق",
+    "goTitle": "نقل الساعة إلى الشروق التالي في هذا الموقع"
+  },
   "frame": {
     "label": "الدوران معه",
     "title": "عند الضغط، تدور الكاميرا مع هذا العالم فتبقى الأرض نفسها في المشهد. ومن دون ضغط، تبقى الكاميرا ثابتة بالنسبة إلى النجوم."
@@ -3669,13 +3678,13 @@ export const COPY = {
     "train": "قطار Starlink جديد من {n} فوقك {when}"
   },
   "firstPass": {
-    "title": "Next pass you can see",
-    "remind": "Remind me",
-    "remindTitle": "A reminder by email or notification, 15 minutes before",
-    "show": "Show me",
-    "showTitle": "Opens Tonight, with the pass on the sky",
-    "notMine": "Not my city",
-    "notMineTitle": "Choose your town for its own times"
+    "title": "العبور التالي الذي يمكنك رؤيته",
+    "remind": "ذكّرني",
+    "remindTitle": "تذكير بالبريد أو بإشعار، قبل 15 دقيقة",
+    "show": "أرني",
+    "showTitle": "يفتح الليلة، مع العبور في السماء",
+    "notMine": "ليست مدينتي",
+    "notMineTitle": "اختر مدينتك لترى أوقاتها"
   },
   "welcome": {
     "label": "الزيارة الأولى",
