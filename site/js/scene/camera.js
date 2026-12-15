@@ -73,6 +73,8 @@ const TAU_PAN = 0.09;
 // A world is never entered: the closest the camera may come to the stage's world centre is
 // radius * 1.02 (spec 0005 design, "Camera").
 const WORLD_CLEARANCE = 1.02;
+/** Polar angle from the up, at most, while a site's floor is lowered: two degrees above its horizon. */
+export const LOW_MAX_POLAR = Math.PI / 2 - (2 * Math.PI) / 180;
 
 /**
  * A TURN SLOWS NEAR THE GROUND. A drag turned the camera a fixed angle per pixel at any distance, so a camera low over a world
@@ -408,12 +410,16 @@ export function createCameraRig(camera, domElement, options = {}) {
     const root = Math.sqrt(disc);
     const dNear = -b - root;
     const dFar = -b + root;
-    if (d > dNear && d < dFar) return dFar;
+    // A target outside the sphere (only while a site's floor is lowered, setWorldClearance): the far exit is the other side
+    // of the planet, so the camera is held where its ray meets the sphere first (#1722 review).
+    if (d > dNear && d < dFar) return dNear > 0 ? dNear : dFar;
     return d;
   }
 
   function applyToCamera() {
-    polar = THREE.MathUtils.clamp(polar, EPS_POLAR, Math.PI - EPS_POLAR);
+    // While a site's floor is lowered (setWorldClearance) the screen's up is that site's (main.js lowArrival): the camera keeps
+    // two degrees above its horizon, so a drag cannot carry it under the ground it stands on (#1722 review).
+    polar = THREE.MathUtils.clamp(polar, EPS_POLAR, clearance < WORLD_CLEARANCE ? LOW_MAX_POLAR : Math.PI - EPS_POLAR);
     distance = clampDistance(distance);
     offsetDirection(_unit);
     const d = clearWorld(distance, _unit);

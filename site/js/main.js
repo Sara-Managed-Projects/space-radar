@@ -2178,7 +2178,15 @@ export async function boot({ setStatus } = {}) {
     lowFloor = null;
   }
   function keepFloor() {
-    if (lowFloor && (selected !== lowFloor.record || stage.worldId !== lowFloor.stageId)) restoreFloor();
+    if (!lowFloor) return;
+    if (selected !== lowFloor.record || stage.worldId !== lowFloor.stageId) { restoreFloor(); return; }
+    // The ground turns with its world (15 degrees an hour on the Earth): the screen's up follows the site's own, so its horizon
+    // stays level and the rig's limit above it (scene/camera.js LOW_MAX_POLAR) is measured from the ground it stands on now.
+    const at = positionOfRecord(lowFloor.record);
+    const c = at ? worlds.drawnPositionOf(stage.worldId) : null;
+    if (!c) return;
+    const ux = at.x - c.x, uy = at.y - c.y, uz = at.z - c.z, n = Math.hypot(ux, uy, uz);
+    if (n > 0 && (Math.abs(camera.up.x - ux / n) + Math.abs(camera.up.y - uy / n) + Math.abs(camera.up.z - uz / n)) > 1e-6) camera.up.set(ux / n, uy / n, uz / n);
   }
   ctx.keepFloor = keepFloor; // frame() lives in another block: it calls this through ctx
   function restoreSiteUp() {

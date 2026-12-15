@@ -56,11 +56,27 @@ check(/entry\.padHidden = !padVehicleShown\(c\.record, tMs\);/.test(src) && /if 
     rig.setWorldClearance(0.99999); check(rig.state.clearance === 0.99999, 'lowered for a site');
     rig.setWorldClearance(5); check(rig.state.clearance === 1.02, 'never above the usual');
     rig.setWorldClearance(0.99999); rig.setWorldClearance(null); check(rig.state.clearance === 1.02, 'null puts it back');
+    // THE REVIEW'S CASE: a floor 30 m under the site, the camera dragged 7 degrees under its horizon. Before the fix the rig
+    // pushed it to the sphere's far exit, through the planet; now it keeps above the horizon, near the site.
+    const R = 6371, unit = 1000; // the Earth's stage: a unit is 1 000 km
+    const cam = new THREE.PerspectiveCamera(45, 1.6, 1e-6, 1e9);
+    cam.up.set(0, 1, 0);
+    const r2 = createCameraRig(cam, null);
+    r2.setWorldRadius(R / unit); r2.setWorldCentre({ x: 0, y: 0, z: 0 });
+    const site = { x: 0, y: R / unit, z: 0 };
+    r2.setWorldClearance((R / unit - 0.03 / unit) / (R / unit));
+    r2.flyTo({ targetScene: site, distance: 0.56 / unit, polar: Math.PI / 2 + (7 * Math.PI) / 180, azimuth: 0, ms: 0 });
+    if (r2.update) r2.update(0.016);
+    const p = cam.position, offKm = Math.hypot(p.x - site.x, p.y - site.y, p.z - site.z) * unit, upKm = (p.y - site.y) * unit;
+    check(offKm < 1, `the camera stays by the site (${offKm.toFixed(3)} km off, not through the Earth)`);
+    check(upKm > 0, `and above its horizon (${(upKm * 1000).toFixed(1)} m up)`);
+    r2.setWorldClearance(null);
   } else check(false, 'three.js not found for the rig check');
   const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
   check(/function frame\(nowReal\) \{\s*\n\s*requestAnimationFrame\(frame\);\s*\n\s*if \(ctx\.keepFloor\) ctx\.keepFloor\(\);/.test(main), 'every frame, idle ones too, checks the floor first');
   check(/ctx\.keepFloor = keepFloor;/.test(main), 'through ctx: frame() is in another block, and a bare call there threw (look run 49471383109)');
-  check(/if \(lowFloor && \(selected !== lowFloor\.record \|\| stage\.worldId !== lowFloor\.stageId\)\) restoreFloor\(\);/.test(main), 'a new selection or stage by any route puts the floor back');
+  check(/if \(selected !== lowFloor\.record \|\| stage\.worldId !== lowFloor\.stageId\) \{ restoreFloor\(\); return; \}/.test(main), 'a new selection or stage by any route puts the floor back');
+  check(/camera\.up\.set\(ux \/ n, uy \/ n, uz \/ n\)/.test(main), 'while it is low, the screen\'s up follows the site\'s own as its world turns');
   check(/function restoreSiteUp\(\) \{\s*\n\s*restoreFloor\(\);/.test(main), 'and every flight to a record and every deselect');
   check(/lowFloor = \{ record, stageId: stage\.worldId \}/.test(main), 'the lowered floor names its site and stage');
   check(/selected = record;\s*\n\s*if \(ctx\.keepFloor\) ctx\.keepFloor\(\);/.test(main), 'select() puts it back as it changes the selection, not a frame later');
