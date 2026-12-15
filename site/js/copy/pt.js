@@ -7262,6 +7262,8 @@ COPY.ops = {
     "closeChance": "1 em {n}",
     "closeChanceHigh": "mais de 1 em 10",
     "closeNote": "A chance da CelesTrak supõe que ninguém manobra. A maioria dos pares em operação são Starlinks que podem desviar.",
+    "closePro": "O Pro pode avisar você quando um satélite que você segue tiver uma aproximação prevista.",
+    "closeProLink": "Ver o Pro",
     "filters": {
       "all": "Todos",
       "debris": "Com detrito",

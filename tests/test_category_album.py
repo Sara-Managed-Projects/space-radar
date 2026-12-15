@@ -87,6 +87,8 @@ def problems(doc: dict) -> list:
                     out.append(f"{cid}: {aid}'s view shows band {view['band']!r}, which the map's other light does not have")
                 if "labels" in view and not isinstance(view["labels"], bool):
                     out.append(f"{cid}: {aid}'s view labels is not true or false")
+                if "stars" in view and (not isinstance(view["stars"], bool) or not view.get("labels")):
+                    out.append(f"{cid}: {aid}'s view stars is true or false, and only with labels")
                 tilt = view.get("tilt")
                 if tilt is not None and not (isinstance(tilt, (int, float)) and 0 <= tilt < 90):
                     out.append(f"{cid}: {aid}'s view tilt is not 0 to 90 degrees")

@@ -7273,6 +7273,8 @@ COPY.ops = {
     "closeChance": "1 zu {n}",
     "closeChanceHigh": "mehr als 1 zu 10",
     "closeNote": "Die Wahrscheinlichkeit von CelesTrak nimmt an, dass niemand ausweicht. Die meisten Paare in Betrieb sind Starlinks, die ausweichen können.",
+    "closePro": "Pro kann dich alarmieren, wenn für einen Satelliten, dem du folgst, eine Annäherung vorhergesagt ist.",
+    "closeProLink": "Pro ansehen",
     "filters": {
       "all": "Alle",
       "debris": "Mit Trümmern",

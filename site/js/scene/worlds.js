@@ -101,7 +101,7 @@ import * as Astronomy from '../../vendor/astronomy.js';
 import { stage, SUN_INERTIAL, EARTH_INERTIAL, isLadderStage, isSystemStage, systemOriginOf } from './stage.js';
 import { j2000ToTeme, rotateDir, stageFrame, isPlanetMoon, worldHelioEclKm } from '../propagate/frames.js';
 import { createEarth, updateEarth, updateEarthEclipse, setEarthCloudHeight, EARTH_RELIEF, CLOUD_PARALLAX } from './earth.js';
-import { ECLIPSE_GLSL, eclipseLikely, MOON_RADIUS_KM } from './eclipse.js';
+import { ECLIPSE_GLSL, eclipseLikely, MOON_RADIUS_KM, SUN_RADIUS_KM, obscuration } from './eclipse.js';
 import { createAirShell, ATMO_PARAMS, EARTH_AIR } from './atmosphere.js';
 import { COPY, t, fmt } from '../copy/en.js';
 
@@ -1173,6 +1173,64 @@ export function ringWarpUniform(radiusKm) {
   return [CASSINI_DIVISION_KM[0] / radiusKm, CASSINI_DIVISION_KM[1] / radiusKm, RING_MAP_DIVISION_U[0], RING_MAP_DIVISION_U[1]];
 }
 
+/**
+ * MOON SHADOWS EVERYWHERE (the Gaia Sky study, REPORT.md item 1; Gaia Sky gives every body an occluder in
+ * ModelComponent.updateEclipsingBodyUniforms, with a cruder shadow). Until now only the Earth and the Moon had
+ * eclipses here, though scene/eclipse.js's formula is exact for any pair. A planet takes its moons as occluders and a
+ * moon its planet; the Earth keeps its own (scene/earth.js) and the Moon its copper lunar eclipse.
+ *
+ * Per frame, on the CPU, from the TRUE positions: from the body's centre, the angle between the Sun and the occluder
+ * must be under the sum of the two angular radii plus the body's own radius seen from the occluder (the shadow may fall
+ * anywhere on its face), and the occluder must be on the Sun's side. Of those the two nearest to centred are drawn
+ * (MAX_OCCLUDERS: two of Jupiter's moons can cast shadows on it at once; three is rare). Nothing passes on most frames,
+ * and then the shader's branch is skipped.
+ *
+ * OCC_DEPTH: how far the light falls under a total shadow. A Galilean shadow on Jupiter is black in every telescope;
+ * 0.97 keeps the faintest trace of the band beneath it so it reads as a shadow on a surface, not a hole.
+ */
+const WORLD_BY_ID = new Map(WORLDS.map((x) => [x.id, x]));
+export const MAX_OCCLUDERS = 2;
+export const OCC_DEPTH = 0.97;
+
+/** The bodies whose shadow can touch `w` (a WORLDS row): its moons, and its planet unless that is the Sun or, for the Moon, the Earth. */
+export function occluderIdsOf(w, worlds = WORLDS) {
+  if (!w || w.id === 'sun' || w.id === 'earth') return [];
+  const ids = worlds.filter((x) => x.parent === w.id).map((x) => x.id);
+  if (w.parent && w.parent !== 'sun' && !(w.id === 'moon' && w.parent === 'earth')) ids.push(w.parent);
+  return ids;
+}
+
+/** Each world's possible occluders, once. */
+const OCCLUDER_IDS = new Map(WORLDS.map((x) => [x.id, occluderIdsOf(x)]));
+
+/**
+ * Which occluders cast a shadow on a body this frame, from the true positions in km (one frame, any origin).
+ * @param {{x,y,z}} bodyKm  @param {number} bodyRadiusKm  @param {{x,y,z}} sunKm
+ * @param {{id:string, km:{x,y,z}, radiusKm:number}[]} cands
+ * @returns {{id:string, km:{x,y,z}, radiusKm:number, score:number}[]} at most MAX_OCCLUDERS, the most nearly centred first
+ */
+export function shadowCasters(bodyKm, bodyRadiusKm, sunKm, cands) {
+  if (!bodyKm || !sunKm || !cands) return [];
+  const sx = sunKm.x - bodyKm.x, sy = sunKm.y - bodyKm.y, sz = sunKm.z - bodyKm.z;
+  const ds = Math.hypot(sx, sy, sz);
+  if (!(ds > SUN_RADIUS_KM)) return [];
+  const angS = Math.asin(SUN_RADIUS_KM / ds);
+  const out = [];
+  for (const c of cands) {
+    if (!c || !c.km || !(c.radiusKm > 0)) continue;
+    const ox = c.km.x - bodyKm.x, oy = c.km.y - bodyKm.y, oz = c.km.z - bodyKm.z;
+    const dOcc = Math.hypot(ox, oy, oz);
+    if (!(dOcc > c.radiusKm + bodyRadiusKm) || !(dOcc < ds)) continue;
+    const cosT = (sx * ox + sy * oy + sz * oz) / (ds * dOcc);
+    if (!(cosT > 0)) continue;
+    const theta = Math.acos(Math.min(1, cosT));
+    const reach = angS + Math.asin(c.radiusKm / dOcc) + Math.asin(Math.min(1, bodyRadiusKm / dOcc));
+    if (theta < reach) out.push({ id: c.id, km: c.km, radiusKm: c.radiusKm, score: theta / reach });
+  }
+  out.sort((a, b) => a.score - b.score);
+  return out.slice(0, MAX_OCCLUDERS);
+}
+
 /** Exported for tests: the no-bands check (spec 0054 acceptance), and test_eclipse's lunar splice. */
 export const WORLD_FRAG = /* glsl */`
 #include <common>
@@ -1201,6 +1259,11 @@ uniform vec3  uEarthPosKm;    // the Earth's centre from this body's, km, SCENE 
 uniform float uSunDistKm;     // the Sun's centre from this body's, km; its direction is uSunDir
 uniform float uBodyRadiusKm;
 uniform vec3  uUmbraTint;
+// Moon shadows everywhere (the Gaia Sky study, REPORT.md item 1): up to two bodies between this one and the Sun -- a moon
+// over its planet (a Galilean shadow on Jupiter, Phobos's on Mars), or the planet over its moon (Io in Jupiter's shadow).
+// xyz: the occluder's centre from this body's, km, in the BODY'S OWN AXES (vPosL's; true positions); w: its radius, km; w 0 is none.
+uniform vec4  uOcc0;
+uniform vec4  uOcc1;
 // Issue #263: Minnaert's k (0 = rock, Oren-Nayar instead), and the ring's shadow on the globe.
 uniform float uLimb;
 uniform float uRingOn;
@@ -1238,6 +1301,7 @@ varying vec3 vPosL;
 varying vec3 vSunL;
 varying vec3 vEastW;
 ${ECLIPSE_GLSL}
+const float OCC_DEPTH = ${OCC_DEPTH.toFixed(3)};
 const float MU_FLOOR = ${MU_FLOOR};
 ${RING_U_GLSL}
 // Neptune's dark spot taken out (NEPTUNE_SPOT): inside its oval, the same latitude a quarter turn
@@ -1395,6 +1459,16 @@ void main() {
     eclShade = 1.0 - 0.9 * eclObs;
     colour = mix( colour * eclShade, base * uUmbraTint, smoothstep( 0.97, 1.0, eclObs ) );
   }
+  // A moon's shadow on its planet, the planet's on its moon: the same formula, no tint (no air bends light into these).
+  // In the body's own axes, from the point itself (not the shading normal, which a spheroid and the relief both tilt).
+  if ( uOcc0.w > 0.0 && d > 0.0 ) {
+    vec3 occP = vPosL * uBodyRadiusKm;
+    vec3 occS = normalize( vSunL ) * uSunDistKm;
+    float occShade = 1.0 - OCC_DEPTH * eclObscuration( occP, occS, uOcc0.xyz, SUN_RADIUS_KM, uOcc0.w );
+    if ( uOcc1.w > 0.0 ) occShade *= 1.0 - OCC_DEPTH * eclObscuration( occP, occS, uOcc1.xyz, SUN_RADIUS_KM, uOcc1.w );
+    colour *= occShade;
+    eclShade *= occShade;
+  }
 
   // #318's air rim, on the worlds whose row has air (look.rim): the sunlit air seen edge-on, which
   // carries a little past the geometric terminator. 0 on an airless world.
@@ -1442,6 +1516,8 @@ export function worldMaterial(map, tint) {
       uEarthPosKm: { value: new THREE.Vector3(-384400, 0, 0) },
       uSunDistKm: { value: 1.496e8 },
       uBodyRadiusKm: { value: MOON_RADIUS_KM },
+      uOcc0: { value: new THREE.Vector4(0, 0, 0, 0) },
+      uOcc1: { value: new THREE.Vector4(0, 0, 0, 0) },
       // Copper, chosen (spec 0037 design §3), not computed: the colour of a totally eclipsed Moon in
       // photographs, a mid Danjon L2-L3. Multiplied into the map so the maria still read.
       uUmbraTint: { value: new THREE.Vector3(0.55, 0.22, 0.12) },
@@ -1835,6 +1911,9 @@ export function reliefUniform(px, rangeM, radiusKm, steep = 1) {
 
 const _pos = new THREE.Vector3();
 const _camPosU = new THREE.Vector3();
+const _glareSun = new THREE.Vector3();
+const _glareBody = new THREE.Vector3();
+const _glarePole = new THREE.Vector3();
 const _sunScene = new THREE.Vector3(1, 0, 0);
 const _sunHere = new THREE.Vector3(1, 0, 0);
 const _m4 = new THREE.Matrix4();
@@ -2319,6 +2398,40 @@ export function createWorlds(scene, opts = {}) {
   // cheap test (scene/eclipse.js eclipseLikely) from the Earth's centre; the shaders draw when both.
   let eclipseAllowed = true;
   const eclipseState = { solar: false, lunar: false, drawnSolar: false, drawnLunar: false };
+  const occState = new Map(); // world id -> the ids whose shadow it wears this frame (shadowCasters)
+  const shadowJobs = [];      // this frame's: {w, mesh, pKm, casters, radiusKm, sunDistKm}
+  const shadowFilled = new Set(); // the meshes whose slots were filled last frame, to empty
+  const _occV = new THREE.Vector3();
+  const _occQ = new THREE.Quaternion();
+  /** Fill the shadow slots of this frame's bodies in their own axes, and empty last frame's that have none now. */
+  function writeShadows() {
+    occState.clear();
+    const now = new Set();
+    for (const job of shadowJobs) {
+      const u = job.mesh.material.uniforms;
+      _occQ.copy(job.mesh.quaternion).invert();
+      [u.uOcc0, u.uOcc1].forEach((slot, i) => {
+        const c = job.casters[i];
+        if (!c) { slot.value.w = 0; return; }
+        // Scene axes are the stage frame's (x, z, -y): see sunDirFrom(). Then into the body's own.
+        _occV.set(c.km.x - job.pKm.x, c.km.z - job.pKm.z, -(c.km.y - job.pKm.y)).applyQuaternion(_occQ);
+        slot.value.set(_occV.x, _occV.y, _occV.z, c.radiusKm);
+      });
+      u.uBodyRadiusKm.value = job.radiusKm;
+      u.uSunDistKm.value = job.sunDistKm;
+      occState.set(job.w.id, job.casters.map((c) => c.id));
+      now.add(job.mesh);
+    }
+    for (const mesh of shadowFilled) {
+      if (now.has(mesh)) continue;
+      const u = mesh.material && mesh.material.uniforms;
+      if (u && u.uOcc0) { u.uOcc0.value.w = 0; u.uOcc1.value.w = 0; }
+    }
+    shadowFilled.clear();
+    for (const m of now) shadowFilled.add(m);
+    shadowJobs.length = 0;
+  }
+  const glareState = { lit: 1, sunTrueKm: NaN }; // the share of the Sun's drawn disc in sight from the camera, which the glare goes by
   let eclipsePath = null;        // scene/eclipsepath.js, once an eclipse has been drawn
   let eclipsePathImport = null;
   // Spec 0054: earthshine is off under the frame latch (main.js degrade() calls setLatched).
@@ -2446,6 +2559,7 @@ export function createWorlds(scene, opts = {}) {
     //    from TRUE positions, never from the drawn ones, or a compressed planet would show the
     //    wrong phase.
     const sunKm = stage.toStageFrame({ x: 0, y: 0, z: 0 }, SUN_INERTIAL, tMs);
+    { const o = stage.originKm || { x: 0, y: 0, z: 0 }; glareState.sunTrueKm = sunKm ? Math.hypot(sunKm.x - o.x, sunKm.y - o.y, sunKm.z - o.z) : NaN; }
     sunDirFrom(sunKm, stage.originKm, _sunScene);
     sunLight.position.copy(_sunScene).multiplyScalar(1e5);
     if (sunLight.position.lengthSq() === 0) sunLight.position.set(0, 1e5, 0);
@@ -2650,6 +2764,18 @@ export function createWorlds(scene, opts = {}) {
             u.uSunDistKm.value = Math.hypot(sunKm.x - moonKm.x, sunKm.y - moonKm.y, sunKm.z - moonKm.z);
           }
         }
+        // Moon shadows everywhere (MAX_OCCLUDERS, shadowCasters): this body's moons and its planet, from true positions.
+        // Written after the loop (writeShadows), once every world's orientation for this frame is set.
+        const occIds = OCCLUDER_IDS.get(w.id);
+        if (occIds && occIds.length && eclipseAllowed && sunKm && mesh.material && mesh.material.uniforms && mesh.material.uniforms.uOcc0) {
+          const cands = [];
+          for (const id of occIds) {
+            const q = truePos.get(id);
+            if (q) cands.push({ id, km: stage.toStageFrame(q, q.frame, tMs), radiusKm: WORLD_BY_ID.get(id).radiusKm });
+          }
+          const casters = shadowCasters(pKm, w.radiusKm, sunKm, cands);
+          if (casters.length) shadowJobs.push({ w, mesh, pKm, casters, radiusKm: meshRadiusKm, sunDistKm: Math.hypot(sunKm.x - pKm.x, sunKm.y - pKm.y, sunKm.z - pKm.z) });
+        }
       }
 
       if (mesh.userData.corona) {
@@ -2685,6 +2811,7 @@ export function createWorlds(scene, opts = {}) {
       }
     }
     orreryPlacing = false; // b200-f2-worlds
+    writeShadows();
     // 5b. The two finely cut worlds (the Moon and Mars, for their ground sites) wear the fine sphere only when
     //     they are a disc on screen. Found by CI's trips walk on 2026-10-10: 61 000 triangles a frame for two
     //     dots, at every stop of every trip, and nine star-stage stops over triangles_per_stop.
@@ -2703,6 +2830,9 @@ export function createWorlds(scene, opts = {}) {
         if (g && mesh.geometry !== g) mesh.geometry = g;
       }
     }
+
+    // 5d. THE SUN'S GLARE GOES AS ITS DISC GOES (sunGlare).
+    updateGlare();
 
     // 6. Past the count this device may hold, the world that has been a dot the longest gives its
     //    map back (MAPS_HELD).
@@ -2956,7 +3086,42 @@ export function createWorlds(scene, opts = {}) {
   function setEclipseAllowed(on) { eclipseAllowed = on !== false; }
 
   /** This frame's eclipse test and whether each shader drew it: {solar, lunar, drawnSolar, drawnLunar}. */
-  function eclipse() { return { ...eclipseState, path: eclipsePath ? eclipsePath.state() : null }; }
+  function eclipse() { return { ...eclipseState, path: eclipsePath ? eclipsePath.state() : null, shadows: Object.fromEntries([...occState].filter(([, ids]) => ids.length)), glare: glareState.lit }; }
+
+  /**
+   * The Sun's glare (coronaSprite) is depth-tested pixel by pixel, so a world in front hid only the part of the halo it
+   * covered: with the Sun just behind the Earth's limb, seen from orbit, the halo still rose round the limb from a Sun
+   * nobody could see, and at sunrise it was there in full before the first sliver of the disc. The halo should go as
+   * the share of the Sun's own disc that is visible, and that answer comes from geometry, with no pass and nothing on
+   * the GPU: from the camera, the share of the Sun's DRAWN disc each drawn world covers (scene/eclipse.js obscuration, the formula the eclipses use), and the halo's opacity is
+   * what is left uncovered.
+   */
+  function updateGlare() {
+    const sunMesh = meshes.get('sun');
+    const halo = sunMesh && sunMesh.userData.corona;
+    if (!halo || !camera || !sunMesh.visible) { glareState.lit = 1; return; }
+    camera.getWorldPosition(_camPosU);
+    sunMesh.getWorldPosition(_glareSun);
+    glareState.lit = sunGlare(_camPosU, _glareSun, sunMesh.scale.x, (visit) => {
+      for (const [id, m] of meshes) {
+        if (id === 'sun' || !m.visible) continue;
+        const vs = viewState.get(id);
+        // A world drawn nearer than it is (PLANET_VIEW) is always nearer than the Sun in the picture; one truly beyond
+        // the Sun (a planet at superior conjunction) does not cover it.
+        if (vs && vs.trueDistanceKm > 0 && glareState.sunTrueKm > 0 && vs.trueDistanceKm > glareState.sunTrueKm) continue;
+        m.getWorldPosition(_glareBody);
+        // An enlarged world (an angular floor, a moon round its planet) covers only what its true angular size would:
+        // a 3 px marker over a Sun of 2 px, seen from Saturn, must not put the Sun out.
+        const k = vs && vs.angularFactor > 1 ? 1 / vs.angularFactor : 1;
+        const w = BY_ID.get(id);
+        const f = w && w.look && w.look.oblate;
+        visit(_glareBody, m.scale.x * k, f ? { pole: _glarePole.set(0, 1, 0).applyQuaternion(m.quaternion), ...oblateRadii(f) } : null);
+      }
+    });
+    // scene/sun.js puts the halo out under its close-up corona (glareBase 0); the glare multiplies, never overrides.
+    const base = Number.isFinite(halo.userData.glareBase) ? halo.userData.glareBase : 1;
+    halo.material.opacity = base * glareState.lit;
+  }
 
   /** main.js: the frame latch tripped. Earthshine goes off (spec 0054 req 3); one-way, like the latch. */
   function setLatched(on) { latched = on !== false; }
@@ -3534,6 +3699,45 @@ function applyLockedOrientation(mesh, pKm, parentKm, parentMesh, pole = null) {
   _m4.makeBasis(_bx, _by, _bz);
   mesh.quaternion.setFromRotationMatrix(_m4);
   return true;
+}
+
+/**
+ * The share of the Sun's drawn disc in sight from `cam`: 1 less what each body covers, the covers multiplied as
+ * independent (two worlds overlapping the same part of the Sun are rare and brief). Positions in one frame, any unit;
+ * `bodies(visit)` calls visit(centre, radius) for every drawn world. Pure, for tests/test_sun_glare.mjs.
+ */
+export function sunGlare(cam, sunAt, sunRadius, bodies) {
+  if (!cam || !sunAt || !(sunRadius > 0)) return 1;
+  let lit = 1;
+  const sx = sunAt.x - cam.x, sy = sunAt.y - cam.y, sz = sunAt.z - cam.z;
+  const ds = Math.hypot(sx, sy, sz);
+  bodies((at, radius, shape) => {
+    if (!(radius > 0) || lit <= 0) return;
+    const cx = at.x - cam.x, cy = at.y - cam.y, cz = at.z - cam.z;
+    const dm = Math.hypot(cx, cy, cz);
+    // Only what is nearer than the Sun covers it.
+    if (!(dm < ds)) return;
+    let r = radius;
+    if (shape && shape.pole) {
+      // A giant's spheroid (oblateRadii, in mean radii): its outline's reach toward the Sun, seen from the camera, is
+      // sqrt(eq^2 (1 - c^2) + pol^2 c^2) with c the pole's share of the on-screen direction from its centre to the Sun.
+      const vx = cx / dm, vy = cy / dm, vz = cz / dm;
+      const ux0 = sx / ds - vx * ((sx * vx + sy * vy + sz * vz) / ds);
+      const uy0 = sy / ds - vy * ((sx * vx + sy * vy + sz * vz) / ds);
+      const uz0 = sz / ds - vz * ((sx * vx + sy * vy + sz * vz) / ds);
+      const un = Math.hypot(ux0, uy0, uz0);
+      const c = un > 1e-12 ? (ux0 * shape.pole.x + uy0 * shape.pole.y + uz0 * shape.pole.z) / un : 0;
+      r = radius * Math.sqrt(shape.eq * shape.eq * (1 - c * c) + shape.pol * shape.pol * c * c);
+    }
+    if (dm <= r) {
+      // The camera inside the drawn sphere (on the ground, under the mean radius): the Sun is out when under its horizon.
+      if (sx * -cx + sy * -cy + sz * -cz < 0) lit = 0;
+      return;
+    }
+    const o = obscuration(cam, sunAt, at, { sunRadiusKm: sunRadius, moonRadiusKm: r });
+    if (o > 0) lit *= 1 - o;
+  });
+  return Math.max(0, Math.min(1, lit));
 }
 
 /** A warm bloom for the Sun. No lens flare (docs/design-language.md is explicit). */
