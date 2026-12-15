@@ -2226,8 +2226,8 @@ clusters; the local 3D dust map; the Gaia-only open clusters) are derived from E
 ESA distributes under CC BY-NC 3.0 IGO. Space Radar sells optional plans, so this is commercial use:
 ESA's terms count use that "directly or indirectly generates a financial gain". We have asked ESA for
 permission (data.licences@esa.int). Until it answers, those layers are **held off on every surface**
-(`site/js/data/safe.js` `GAIA_HOLD`; `registry/asset_sources.yaml`, row `esa-gaia`, `hold:`), and the
-Gaia-only open clusters are not deployed (their files sit in `held/gaia/`). They will be removed or
+(`site/js/data/safe.js` `GAIA_HOLD`; `registry/asset_sources.yaml`, row `esa-gaia`, `hold:`), and
+their data is neither deployed nor in the release download (the files sit in `held/gaia/`). They will be removed or
 replaced if permission is not given. They are also excluded from the Ultra commercial licence and
 the commercial-safe view. Credit: ESA/Gaia/DPAC.
 AT-HYG is a compilation its author publishes under CC BY-SA 4.0, as he does the HYG database of

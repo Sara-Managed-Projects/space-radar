@@ -412,9 +412,9 @@ sources:
     cost: none
     offline: shipped
     checked: 2026-12-13
-    hold: "Held OFF on every surface since 2026-12-13 until ESA answers a commercial-use request (data.licences@esa.int): site/js/data/safe.js GAIA_HOLD = deep clusters and localdust, heroes lmc and smc, catalogue part catalogue-oc (its files moved to held/gaia/, not deployed). The licence page and the ESDC terms read again 2026-12-13: CC BY-NC 3.0 IGO; commercial use includes use that directly or indirectly generates a financial gain. Note: side-session-notes gaia-licence-2026-12-13.md (legal). Lift a layer only with ESA's written answer recorded here."
+    hold: "Held OFF on every surface since 2026-12-13 until ESA answers a commercial-use request (data.licences@esa.int): site/js/data/safe.js GAIA_HOLD = deep clusters and localdust, heroes lmc and smc, catalogue part catalogue-oc. Their data files (catalogue-oc, clusters, globular-members, localdust, lmc-density, smc-density) sit in held/gaia/, neither deployed nor in the release zip (moved 2026-12-16; tests/test_release_zip.py item 7 holds it). The licence page and the ESDC terms read again 2026-12-13: CC BY-NC 3.0 IGO; commercial use includes use that directly or indirectly generates a financial gain. Note: side-session-notes gaia-licence-2026-12-13.md (legal). Lift a layer only with ESA's written answer recorded here."
     pins:
-      - {file: site/data/deep/lmc-density.bin, sha256: e18e52449d5a904912d9d60df14fdbac71edc895b3ca35a50312591642c1ad47}
+      - {file: held/gaia/lmc-density.bin, sha256: e18e52449d5a904912d9d60df14fdbac71edc895b3ca35a50312591642c1ad47}
   # 0076 W3-a
   # Star clusters as stars (internal spec 0076 W3-a): two catalogues asked of VizieR's query service by
   # scripts/build_deep_clusters.py on 2026-10-16. Its answers carry the date of the query, so the pins are the two
@@ -426,14 +426,14 @@ sources:
     licence: Free of usage in a scientific context, with the original authors and publication cited; the open clusters' members are Gaia DR3 data, CC BY-NC 3.0 IGO
     licence_read: "The data retrieved with VizieR are free of usage in a scientific context ; however, as it is the usage in scientific publication, the original authors and publication references including the publisher have to be explicitely cited"
     licence_url: https://cds.unistra.fr/vizier-org/licences_vizier.html
-    licence_note: "Two catalogues: Harris 1996, AJ 112, 1487 (VII/202), the globulars' radii and light; Hunt & Reffert 2023, A&A 673, A114 (J/A+A/673/A114), the open clusters' Gaia DR3 members. The same page: tables from A&A are free for a scientific usage. The members are measurements of ESA's Gaia (Gaia Collaboration, Vallenari et al. 2023), whose licence page says \"Gaia data are distributed under the CC BY-NC 3.0 IGO license.\" (https://www.cosmos.esa.int/web/gaia-users/license, read 2026-10-16): site/data/deep/clusters.bin keeps that non-commercial term. The map is free; the project's optional paid plans put this term under review (licence review, 11 December 2026)."
+    licence_note: "Two catalogues: Harris 1996, AJ 112, 1487 (VII/202), the globulars' radii and light; Hunt & Reffert 2023, A&A 673, A114 (J/A+A/673/A114), the open clusters' Gaia DR3 members. The same page: tables from A&A are free for a scientific usage. The members are measurements of ESA's Gaia (Gaia Collaboration, Vallenari et al. 2023), whose licence page says \"Gaia data are distributed under the CC BY-NC 3.0 IGO license.\" (https://www.cosmos.esa.int/web/gaia-users/license, read 2026-10-16): held/gaia/clusters.bin keeps that non-commercial term. The map is free; the project's optional paid plans put this term under review (licence review, 11 December 2026)."
     account: none
     cost: none
     offline: shipped
     checked: 2026-10-16
     pins:
-      - {file: site/data/deep/clusters.bin, sha256: f793f1f7943ebdbb844aaafc8224bdc4e9c4aa7dbf1c1964f6eef2edbbba1380}
-      - {file: site/data/deep/clusters.json, sha256: 3229c97fd2a2133c7e3262e9fbb408612e6e0e26afeefd57da79dd5cedc0ea7d}
+      - {file: held/gaia/clusters.bin, sha256: f793f1f7943ebdbb844aaafc8224bdc4e9c4aa7dbf1c1964f6eef2edbbba1380}
+      - {file: held/gaia/clusters.json, sha256: 3229c97fd2a2133c7e3262e9fbb408612e6e0e26afeefd57da79dd5cedc0ea7d}
   # Real member stars of the best-known globular clusters (internal #417, #425): scripts/build_globular_members.py reads
   # Vasiliev and Baumgardt's catalogue (one zip) and bakes the 3 000 brightest members of 12 clusters.
   - id: zenodo-vasiliev-baumgardt-globulars
@@ -443,14 +443,14 @@ sources:
     licence: "CC BY 4.0 (the catalogue, attributed: Vasiliev E. and Baumgardt H. 2021, MNRAS 505, 5978); the stars are Gaia EDR3 measurements, CC BY-NC 3.0 IGO (ESA)"
     licence_read: "license: cc-by-4.0 (the record's metadata, https://zenodo.org/api/records/4891252, read 2026-11-17); Gaia: \"Gaia data are distributed under the CC BY-NC 3.0 IGO license.\" (https://www.cosmos.esa.int/web/gaia-users/license, read 2026-10-16)"
     licence_url: https://zenodo.org/records/4891252
-    licence_note: "clusters.zip is 118 940 646 bytes; the build keeps memberprob at least 0.5, a quality flag that passed the catalogue's filters, inside Harris's tidal radius, the 3 000 brightest of 12 clusters (site/data/deep/globular-members.bin keeps the Gaia non-commercial term; the map is free, and the project's optional paid plans put this term under review, licence review of 11 December 2026). Depth along the line of sight is modelled, not in the catalogue."
+    licence_note: "clusters.zip is 118 940 646 bytes; the build keeps memberprob at least 0.5, a quality flag that passed the catalogue's filters, inside Harris's tidal radius, the 3 000 brightest of 12 clusters (held/gaia/globular-members.bin keeps the Gaia non-commercial term; the map is free, and the project's optional paid plans put this term under review, licence review of 11 December 2026). Depth along the line of sight is modelled, not in the catalogue."
     account: none
     cost: none
     offline: shipped
     checked: 2026-11-17
     pins:
-      - {file: site/data/deep/globular-members.bin, sha256: 3cac41ebcda92510e09473f96211c653ff17f096b8d1ce373dd77ab2c637bd62}
-      - {file: site/data/deep/globular-members.json, sha256: fa909ab8f413aea0e70bd097cce909a8345f0d27ffd548730c43d11e2ff0b4cb}
+      - {file: held/gaia/globular-members.bin, sha256: 3cac41ebcda92510e09473f96211c653ff17f096b8d1ce373dd77ab2c637bd62}
+      - {file: held/gaia/globular-members.json, sha256: fa909ab8f413aea0e70bd097cce909a8345f0d27ffd548730c43d11e2ff0b4cb}
   # The Sun's neighbourhood as real 3D dust (internal #423): scripts/build_deep_localdust.py reads, by HTTP range, 640 slabs of
   # Edenhofer et al.'s Cartesian cube (15.7 GB; about 2 GB are read) and bakes 40 000 sampled points.
   - id: zenodo-edenhofer-3d-dust
@@ -460,14 +460,14 @@ sources:
     licence: "CC BY 4.0 (Edenhofer G. et al. 2024, A&A 685, A82); the map is built from Gaia DR3, CC BY-NC 3.0 IGO (ESA)"
     licence_read: "license: cc-by-4.0 (the record metadata, https://zenodo.org/api/records/8187943, read 2026-11-17); Gaia: \"Gaia data are distributed under the CC BY-NC 3.0 IGO license.\" (https://www.cosmos.esa.int/web/gaia-users/license, read 2026-10-16)"
     licence_url: https://zenodo.org/records/8187943
-    licence_note: "mean_and_std_xyz.fits is 15 662 543 040 bytes (two arrays of 1251^3 float32 voxels of 2 pc, the mean and the standard deviation); the build reads the mean in the box within 640 pc of the Sun and keeps neither array. site/data/deep/localdust.bin keeps the Gaia non-commercial term; The map is free; the project's optional paid plans put this term under review (licence review, 11 December 2026)."
+    licence_note: "mean_and_std_xyz.fits is 15 662 543 040 bytes (two arrays of 1251^3 float32 voxels of 2 pc, the mean and the standard deviation); the build reads the mean in the box within 640 pc of the Sun and keeps neither array. held/gaia/localdust.bin keeps the Gaia non-commercial term; The map is free; the project's optional paid plans put this term under review (licence review, 11 December 2026)."
     account: none
     cost: none
     offline: shipped
     checked: 2026-11-17
     pins:
-      - {file: site/data/deep/localdust.bin, sha256: 99759bd1f1a8e1b52b2dcad82f7ced6d7d728c5b6dea88298506a3c6befe9e82}
-      - {file: site/data/deep/localdust.json, sha256: 2b11a032122343be6ab7bbfbbe3068c1e27d4cd86b968a064a8ba015a3a5fcf7}
+      - {file: held/gaia/localdust.bin, sha256: 99759bd1f1a8e1b52b2dcad82f7ced6d7d728c5b6dea88298506a3c6befe9e82}
+      - {file: held/gaia/localdust.json, sha256: 2b11a032122343be6ab7bbfbbe3068c1e27d4cd86b968a064a8ba015a3a5fcf7}
   # DESI DR1's galaxies at the cosmic-web scale (forge internal #21, DS-D05): scripts/build_deep_desi.py streams four LSS
   # clustering catalogues (about 670 MB, read on a GitHub runner, never stored), keeps RA, Dec and z, and bakes a 4.5 % sample in
   # four tiles with the two samples' footprint outlines (the masks they are traced from stay in registry/desi/). The inputs are pinned by the SHA-256 DESI publishes, which the build checks.

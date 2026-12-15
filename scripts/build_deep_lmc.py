@@ -49,7 +49,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "site" / "data" / "deep" / "lmc-density.bin"
+OUT = ROOT / "held" / "gaia" / "lmc-density.bin"
 PROFILE = ROOT / "registry" / "deepsky-heroes" / "lmc.yaml"
 TAP = "https://gea.esac.esa.int/tap-server/tap"
 UA = "space-radar (https://github.com/Sara-Managed-Projects/space-radar)"

@@ -26,9 +26,9 @@ const problems = [];
 const check = (ok, what) => { if (!ok) problems.push(what); };
 const LY_KM = 9460730472580.8;
 
-const manBytes = readFileSync(join(ROOT, 'site/data/deep/localdust.json'));
+const manBytes = readFileSync(join(ROOT, 'held/gaia/localdust.json'));
 const MAN = JSON.parse(manBytes.toString('utf8'));
-const binBuf = readFileSync(join(ROOT, 'site/data/deep/localdust.bin'));
+const binBuf = readFileSync(join(ROOT, 'held/gaia/localdust.bin'));
 const BIN = binBuf.buffer.slice(binBuf.byteOffset, binBuf.byteOffset + binBuf.byteLength);
 
 // 1. The files.

@@ -92,7 +92,7 @@ const g0 = L.lmcGeometry(HERO, null);
 }
 
 // --- the maps, the extent, the photograph's cover ---------------------------------------------------
-const bin = readFileSync(join(ROOT, 'site/data/deep/lmc-density.bin'));
+const bin = readFileSync(join(ROOT, 'held/gaia/lmc-density.bin'));
 const maps = L.readMaps(bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength));
 {
   check(bin.length === 2 * 128 * 128 * 2, 'two 128 x 128 uint16 maps (no catalogue of stars, so no star has a depth of its own)');

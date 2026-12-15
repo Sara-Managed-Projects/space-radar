@@ -44,7 +44,7 @@ const parts = Object.fromEntries(HERO.layers.map((l) => [l.part, l]));
   const layer = MAGELLANIC;
   const listed = DEEP_LAYERS.find((l) => l.id === 'magellanic'); // 0077 W3-f: begin
   check(listed && layer && ['stellar', 'galaxy', 'local-group'].every((s) => layer.stages.includes(s) && listed.stages.includes(s)), 'the Bridge and Stream\'s layer is in DEEP_LAYERS, on the ladder\'s stages, now that the SMC ships'); // 0077 W3-f: end
-  const bin = readFileSync(join(ROOT, 'site/data/deep/smc-density.bin'));
+  const bin = readFileSync(join(ROOT, 'held/gaia/smc-density.bin'));
   check(bin.length === parts.maps.bytes && createHash('sha256').update(bin).digest('hex') === parts.maps.sha256, 'the maps are the bake\'s (size and hash as the profile says; scripts/build_deep_smc.py --check)');
   const credits = readFileSync(join(ROOT, 'CREDITS.md'), 'utf8');
   const i0 = credits.indexOf('### The SMC and the Magellanic Stream (0077 W2-e)');
@@ -59,7 +59,7 @@ const parts = Object.fromEntries(HERO.layers.map((l) => [l.part, l]));
 
 // --- 2. the depth trends ---------------------------------------------------------------------------------------
 const g = H.geometryOf();
-const maps = readMaps(fileBuf('site/data/deep/smc-density.bin'));
+const maps = readMaps(fileBuf('held/gaia/smc-density.bin'));
 {
   const [old, young] = g.pops;
   check(near(g.D * g.unit, 203650, 1e-6), 'the frame is at the record\'s distance');
@@ -175,7 +175,7 @@ const maps = readMaps(fileBuf('site/data/deep/smc-density.bin'));
   stage.setWorld('local-group');
   const records = parseDso(JSON.parse(readFileSync(join(ROOT, 'site/data/dso.json'), 'utf8')));
   const rec = records.find((r) => r.id === 'dso-smc');
-  const hero = H.createHero(THREE, { profile: HERO, record: rec, fetchBin: async () => fileBuf('site/data/deep/smc-density.bin') });
+  const hero = H.createHero(THREE, { profile: HERO, record: rec, fetchBin: async () => fileBuf('held/gaia/smc-density.bin') });
   await new Promise((r) => setTimeout(r, 20));
   check(hero.ready(), 'the hero is built and ready once its maps have landed');
   const scene = new THREE.Scene();
@@ -210,7 +210,7 @@ const maps = readMaps(fileBuf('site/data/deep/smc-density.bin'));
 {
   const lm = JSON.parse(readFileSync(join(ROOT, 'site/images/deep/smc/manifest.json'), 'utf8'));
   check(lm.from === 'site/images/nebulae/smc.webp' && lm.foreground.some((f) => f[0] === '47 Tucanae') && lm.stars_removed_px > 1000, 'its light is the photograph without its stars and without 47 Tucanae in front (scripts/build_deep_smc.py --light)');
-  const bytes = ['site/data/deep/smc-density.bin', 'site/images/deep/smc/smc-light.webp', 'site/images/deep/smc/manifest.json', 'site/images/deep/magellanic/hi-column.webp', 'site/images/deep/magellanic/manifest.json'].reduce((a, p) => a + statSync(join(ROOT, p)).size, 0);
+  const bytes = ['held/gaia/smc-density.bin', 'site/images/deep/smc/smc-light.webp', 'site/images/deep/smc/manifest.json', 'site/images/deep/magellanic/hi-column.webp', 'site/images/deep/magellanic/manifest.json'].reduce((a, p) => a + statSync(join(ROOT, p)).size, 0);
   check(bytes <= 1500000, `its assets are ${bytes} B, within the design's 1.5 MB`);
   const pts = 66000 * 7 * 4 + H.PATCHES.t2 * 11 * 4, tex = 128 * 128 * 4 + 512 * 427 * 4 * 4 / 3, layer = 680 * 280 * 4 + M.sheetOf().pos.byteLength * 3;
   check(pts + tex < 4e6, `on T2 the hero holds about ${((pts + tex) / 1e6).toFixed(2)} MB on the GPU (the design's +4 MB a hero)`);
