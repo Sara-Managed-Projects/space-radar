@@ -35,9 +35,19 @@ const COLOUR = 0xff9f43;                   // the map's accent (css --sr-ember),
 const DIM_ORBIT = 0.18;                    // the selection's orbit line, dimmed while the pair is the subject (it is 0.55)
 const TAG_GAP_PX = 10;                     // the other object's tag, this far right of and above its place
 
-/** How far out the camera stands, km: four times the separation, never under MIN_FRAME_KM. Pure. */
-export function frameKm(sepKm) {
-  return Number.isFinite(sepKm) && sepKm > 0 ? Math.max(MIN_FRAME_KM, sepKm * 4) : MIN_FRAME_KM;
+/**
+ * How far out the camera stands, km: `times` the separation (four; eight on a phone, whose clear band above the note is a
+ * fifth of the screen), never under MIN_FRAME_KM. Pure.
+ */
+export function frameKm(sepKm, times = 4) {
+  return Number.isFinite(sepKm) && sepKm > 0 ? Math.max(MIN_FRAME_KM, sepKm * times) : MIN_FRAME_KM;
+}
+
+/** The middle of two scene positions, or the one there is. Pure. */
+export function midpoint(a, b) {
+  if (!a) return b || null;
+  if (!b) return a;
+  return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 };
 }
 
 /** 'solid' at the closest approach (within AT_TCA_MS), 'dashed' anywhere else. Pure. */
@@ -211,8 +221,13 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
       quiet = flying ? 0 : quiet + 1;
       const waited = performance.now() - began;
       if ((quiet < 3 || (!flew && waited < 1500)) && waited < 15000) { requestAnimationFrame(look); return; }
-      const ends = other ? pairEnds(ctx.positionOfRecord(primary), ctx.positionOfRecord(other)) : null;
-      rig.flyTo({ distance: frameKm(ends ? ends.len * unitKm : NaN) / unitKm, ms: 700 });
+      if (!view || view.primary !== primary) return;
+      const ends = pairEnds(ctx.positionOfRecord(primary), ctx.positionOfRecord(other));
+      // The camera follows the pair's middle, not the selection: centred on the station, the other end ran under the note
+      // (the lead's review of the second pictures, 15 Dec). Played on, the middle moves with both.
+      if (typeof rig.follow === 'function') rig.follow(() => midpoint(ctx.positionOfRecord(primary), ctx.positionOfRecord(other)));
+      const phone = typeof innerWidth === 'number' && innerWidth < 600;
+      rig.flyTo({ distance: frameKm(ends ? ends.len * unitKm : NaN, phone ? 8 : 4) / unitKm, ms: 700 });
       if (view && view.primary === primary) view.framed = true; // for the look probe: the frame is set
     };
     requestAnimationFrame(look);
@@ -275,6 +290,13 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
   function close() {
     seq += 1;
     const was = !!view;
+    // The camera followed the pair's middle: back to the selection's own follow while it is still chosen.
+    const rig = ctx.cameraRig;
+    if (view && view.other && view.primary && rig && typeof rig.follow === 'function' && typeof ctx.selected === 'function'
+      && ctx.selected() === view.primary) {
+      const keep = view.primary;
+      rig.follow(() => ctx.positionOfRecord(keep));
+    }
     view = null;
     line.visible = false;
     hideOverlay();

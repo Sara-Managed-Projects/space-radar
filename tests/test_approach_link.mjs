@@ -58,6 +58,9 @@ check(c.t === 0 && !c.paused, 'a malformed approach leaves the clock alone');
 check(A.frameKm(0.353) === A.MIN_FRAME_KM && A.frameKm(NaN) === A.MIN_FRAME_KM && A.frameKm(40) === 160, 'frameKm: four times the separation, never under the minimum');
 check(A.lineState(TCA, TCA) === 'solid' && A.lineState(TCA + 59_000, TCA) === 'solid', 'the line is solid at the closest approach');
 check(A.lineState(TCA + 61_000, TCA) === 'dashed' && A.lineState(TCA - 3_600_000, TCA) === 'dashed' && A.lineState(NaN, TCA) === 'dashed', 'and dashed away from it');
+check(A.frameKm(22, 8) === 176 && A.frameKm(5, 8) === A.MIN_FRAME_KM, 'a phone frames twice as wide');
+const mid = A.midpoint({ x: 0, y: 2, z: 4 }, { x: 2, y: 4, z: 0 });
+check(mid.x === 1 && mid.y === 3 && mid.z === 2 && A.midpoint(null, mid) === mid, 'the camera follows the pair\'s middle');
 check(A.pairEnds({ x: 0, y: 0, z: 0 }, { x: 3, y: 4, z: 0 }).len === 5 && A.pairEnds(null, { x: 1, y: 0, z: 0 }) === null && A.pairEnds({ x: 1, y: 1, z: 1 }, { x: 1, y: 1, z: 1 }) === null, 'pairEnds');
 
 // 4. the note
