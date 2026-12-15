@@ -970,7 +970,7 @@ export function createLabels(ctx, host) {
         ? atPointPlacement(c, bw, bh, { x: dotEl.offsetLeft + dotEl.offsetWidth / 2, y: dotEl.offsetTop + dotEl.offsetHeight / 2 })
         : placeLabel(c, bw, bh, w, h, blockedHere);
       // `record`: a name is a target for what it names (scene/pickrank.js labelAt): a click on it opens that.
-      const b = { x, y, left: x - bw / 2, right: x + bw / 2, top: y - 1.4 * bh, bottom: y - 0.4 * bh, record: c.record };
+      const b = { x, y, left: x - bw / 2, right: x + bw / 2, top: y - 1.4 * bh, bottom: y - 0.4 * bh, record: c.record, exact: atMark };
       // A PLATE BEHIND THE LETTERS (css/site.css `.label[data-plate]`) where a disc is behind them: its
       // own, when that fills the view, or any other the name crosses -- the Sun, a planet at the Size
       // slider's far end, the Earth under a satellite's name. MEASURED 2026-11-16 on the Earth view:
@@ -987,7 +987,9 @@ export function createLabels(ctx, host) {
       if (!keep[i]) { slot.node.hidden = true; continue; }
       const b = placed[i];
       if (slot.plate !== b.plate) { slot.node.toggleAttribute('data-plate', b.plate); slot.plate = b.plate; }
-      slot.node.style.transform = `translate(${Math.round(b.x)}px, ${Math.round(b.y)}px) translate(-50%, -140%)`;
+      // A name whose dot is a mark (atPointPlacement) is placed to a tenth of a pixel: rounded, it stood up to 1.1 px off.
+      const r = b.exact ? (v) => Math.round(v * 10) / 10 : Math.round;
+      slot.node.style.transform = `translate(${r(b.x)}px, ${r(b.y)}px) translate(-50%, -140%)`;
       now.add(chosen[i].record.id);
     }
     shownIds = now;
