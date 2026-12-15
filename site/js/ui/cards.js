@@ -2057,7 +2057,8 @@ function parentOf(record, ctx, m = null) {
   }
   // A planet of a drawn star system belongs to its star; the star, as every star, to the Milky Way.
   const member = systemOfRecordId(id);
-  if (member && member.planet) {
+  // ... and so does a binary's second star (scene/systems.js companionRecord, public #1713): "Milky Way > Kepler-16 > Kepler-16 B".
+  if (member && (member.planet || member.companion)) {
     const host = byId(member.system.hostId);
     return { record: host, name: host ? displayName(host) : String(member.system.display || member.system.host || ''), root: false };
   }

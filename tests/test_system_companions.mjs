@@ -34,6 +34,7 @@ const r = S.companionRecord(k16, { meta: { distLy: 245.2 } });
 check(r && r.id === 'companion-kepler-16' && r.name === 'Kepler-16 B' && r.klass === 'star', `the record: ${r && r.id}, "${r && r.name}", a star`);
 check(r.meta.massSuns === 0.2054 && r.meta.radiusSuns === 0.22623 && r.meta.teffK === 3311 && r.meta.teffFrom === 'derived', "B's mass, radius and temperature as registry/systems-binaries.yaml has them, the temperature marked derived");
 check(r.meta.companionOf === 'star-kepler-16' && r.meta.distLy === 245.2, 'it belongs to its host and stands at its distance');
+check(r.layer === 'systems', "on its host's Star systems layer, a layer without geometry: the selection is not given a stand-in satellite model");
 check(r.meta.binaryOrbit.periodDays === 41.077777 && r.meta.binaryOrbit.aAu === 0.2257, 'its orbit, from the paper');
 check(r.meta.sources.some((x) => /arxiv\.org\/abs\/2505\.19718/.test(x.url)) && r.meta.sources.every((x) => x.what && x.url), 'the papers, each with what it gave');
 check(Math.abs(r.meta.shares.fA + r.meta.shares.fB - 1) < 1e-12, "each star's share of the separation");
@@ -70,6 +71,7 @@ check(/const name = onStage \|\| shown\[i\];/.test(labels), 'the labels say A an
 check(/\(c\.record\.klass === 'exoplanet' \|\| c\.record\.klass === 'star'\) && ctx\.systems && ctx\.systems\.active/.test(labels), "each star's label dot on its own star, as each planet's is");
 const cards = readFileSync(join(ROOT, 'site/js/ui/cards.js'), 'utf8');
 check(/if \(record && record\.meta && record\.meta\.companionOf\) return companionRows\(record\);/.test(cards), "the card's rows are the companion's own");
+check(/if \(member && \(member\.planet \|\| member\.companion\)\) \{/.test(cards), "its card's trail runs through its host: Milky Way, Kepler-16, Kepler-16 B");
 
 // 4. OFF ITS STAGE (review of the first draft): a link, a bookmark, a card left open after the stage was left.
 {

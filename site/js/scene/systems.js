@@ -216,7 +216,9 @@ export function companionRecord(system, host) {
     id,
     name: `${system.display} B`,
     klass: 'star',
-    layer: null,
+    // The Star systems layer, as its host's: a layer without geometry (noModel), so the selection is not given a stand-in model
+    // (scene/heroes.js fell back to a satellite bus for a record with no layer: the first picture drew one at B).
+    layer: 'systems',
     propagator: 'static',
     frame: SUN_INERTIAL,
     pos: hostPositionKm(system),
