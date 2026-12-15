@@ -1916,6 +1916,24 @@ export function routeWantsFlood(record) {
   return !!(entry && entry.flood === true);
 }
 
+/**
+ * NIGHT AT A SITE ON THE MOON (public #1694): the card says so, with the sunrise and what lights the scene meanwhile
+ * (ui/cardnight.js, fetched only for a site on the Moon, with its words and sky/worldframe.js). An empty block stays hidden.
+ * Exported for the test.
+ */
+export function nightBlock(record, ctx) {
+  const m = meta(record);
+  if (!record || record.klass !== 'site' || pick(m, 'world') !== 'moon') return null;
+  const lat = Number(pick(m, 'latDeg')), lon = Number(pick(m, 'lonDeg'));
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  const box = el('div', 'sr-card__night');
+  box.hidden = true;
+  let tNow = Date.now();
+  try { tNow = ctx.clock.now(); } catch { /* the wall clock */ }
+  box.ready = import('./cardnight.js').then((N) => N.fillNight(box, { world: 'moon', latDeg: lat, lonDeg: lon }, ctx, tNow, el)).catch(() => null);
+  return box;
+}
+
 /** The switch and its note, or nothing. Exported for the test. */
 export function floodControls(record, ctx) {
   if (!offersFlood(record)) {
@@ -3320,6 +3338,8 @@ function render(record, ctx, opts = {}) {
   if (lamp) lead.push(lamp);
   for (const n of skyControls(record, ctx, lead)) body.appendChild(n);
   if (lampNote) body.appendChild(lampNote);
+  const night = nightBlock(record, ctx); // public #1694: a site on the Moon at night says so
+  if (night) body.appendChild(night);
   if (evBox) body.appendChild(evBox);
   if (MOON_ROVERS.includes(site)) body.appendChild(el('p', 'sr-card__note', COPY.groundDoor.noDrive));
 

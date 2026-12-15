@@ -1092,6 +1092,8 @@ jobs:
       # and the Moon's earthshine is NASA's geometric albedo worked through the Lambert phase law.
       - name: the worlds are physically lit, and the Moon wears earthshine (spec 0054)
         run: node tests/test_world_light.mjs
+      - name: "a landing site on the Moon at night: earthshine on the ground and the models, the night and its sunrise on the card, in eleven languages (public #1694)"
+        run: node tests/test_moon_night.mjs
       # Spec 0054 task 3: Mars, Venus and Titan wear single-scattering shells. The JS twin's colours
       # against the photographs, its Chapman light path against brute force, the GLSL against the
       # twin, and when a shell is drawn (never from the default view, never under the latch).
