@@ -1,5 +1,5 @@
-// moon-shadows: a moon's shadow on its planet and the planet's on its moon (scene/worlds.js shadowCasters; the Gaia Sky
-// study, REPORT.md item 1). The clock is set to moments from the map's own ephemeris (tests/test_moon_shadows.mjs) and
+// moon-shadows: a moon's shadow on its planet and the planet's on its moon (scene/worlds.js shadowCasters).
+// The clock is set to moments from the map's own ephemeris (tests/test_moon_shadows.mjs) and
 // the world is selected as a click selects it; a picture on arrival, with the shadows the map says it drew.
 //   gh workflow run look.yml --ref <branch> -f probe=moon-shadows -f ref=main [-f mobile=true]
 //   gh workflow run look.yml --ref <branch> -f probe=moon-shadows -f ref=<branch> [-f mobile=true]

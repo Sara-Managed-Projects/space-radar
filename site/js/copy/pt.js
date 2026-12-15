@@ -2025,6 +2025,10 @@ export const COPY = {
     "go": "Ir para o nascer do Sol",
     "goTitle": "Levar o relógio ao próximo nascer do Sol neste local"
   },
+  "inShadow": {
+    "line": "Na sombra de {planet} até {time}, horário local ({when}): {planet} esconde o Sol e {name} fica no escuro.",
+    "lineLong": "Na sombra de {planet}: {planet} esconde o Sol e {name} fica no escuro."
+  },
   "frame": {
     "label": "Girar junto",
     "title": "Ativado, a câmera gira com este mundo e o mesmo chão continua à vista. Desativado, a câmera fica parada em relação às estrelas."

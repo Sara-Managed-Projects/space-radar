@@ -2039,6 +2039,10 @@ export const COPY = {
     "go": "Aller au lever du Soleil",
     "goTitle": "Avancer l’horloge jusqu’au prochain lever du Soleil sur ce site"
   },
+  "inShadow": {
+    "line": "Dans l’ombre de {planet} jusqu’à {time}, heure locale ({when}) : {planet} cache le Soleil, {name} est dans le noir.",
+    "lineLong": "Dans l’ombre de {planet} : {planet} cache le Soleil, {name} est dans le noir."
+  },
   "frame": {
     "label": "Tourner avec",
     "title": "Activé, la caméra tourne avec ce monde : le même sol reste en vue. Désactivé, elle reste fixe par rapport aux étoiles."

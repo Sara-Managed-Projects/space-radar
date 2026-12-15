@@ -1199,8 +1199,7 @@ export function ringWarpUniform(radiusKm) {
 }
 
 /**
- * MOON SHADOWS EVERYWHERE (the Gaia Sky study, REPORT.md item 1; Gaia Sky gives every body an occluder in
- * ModelComponent.updateEclipsingBodyUniforms, with a cruder shadow). Until now only the Earth and the Moon had
+ * MOON SHADOWS EVERYWHERE. Until now only the Earth and the Moon had
  * eclipses here, though scene/eclipse.js's formula is exact for any pair. A planet takes its moons as occluders and a
  * moon its planet; the Earth keeps its own (scene/earth.js) and the Moon its copper lunar eclipse.
  *
@@ -1284,7 +1283,7 @@ uniform vec3  uEarthPosKm;    // the Earth's centre from this body's, km, SCENE 
 uniform float uSunDistKm;     // the Sun's centre from this body's, km; its direction is uSunDir
 uniform float uBodyRadiusKm;
 uniform vec3  uUmbraTint;
-// Moon shadows everywhere (the Gaia Sky study, REPORT.md item 1): up to two bodies between this one and the Sun -- a moon
+// Moon shadows everywhere: up to two bodies between this one and the Sun -- a moon
 // over its planet (a Galilean shadow on Jupiter, Phobos's on Mars), or the planet over its moon (Io in Jupiter's shadow).
 // xyz: the occluder's centre from this body's, km, in the BODY'S OWN AXES (vPosL's; true positions); w: its radius, km; w 0 is none.
 uniform vec4  uOcc0;

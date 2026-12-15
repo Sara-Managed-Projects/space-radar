@@ -1950,6 +1950,10 @@ export const COPY = {
     "go": "跳到日出",
     "goTitle": "把时钟调到此地的下一次日出"
   },
+  "inShadow": {
+    "line": "处于{planet}的阴影中，直到你当地时间{time}（{when}）：{planet}挡住了太阳，{name}一片黑暗。",
+    "lineLong": "处于{planet}的阴影中：{planet}挡住了太阳，{name}一片黑暗。"
+  },
   "frame": {
     "label": "随它转动",
     "title": "按下时，镜头随这个世界一起转动，同一片地面始终在视野中。未按下时，镜头相对恒星保持不动。"
