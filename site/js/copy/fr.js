@@ -1915,7 +1915,8 @@ export const COPY = {
       "placeHorizons": "NASA JPL Horizons",
       "placeLanding": "Site d’atterrissage publié",
       "placeCoordinates": "Coordonnées publiées",
-      "placeCatalogue": "Catalogue"
+      "placeCatalogue": "Catalogue",
+      "placeDirection": "Direction dans le ciel"
     },
     "placeWord": "Position : {word}",
     "pictureWord": "Image : {word}",

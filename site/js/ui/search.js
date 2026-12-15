@@ -116,10 +116,23 @@ function layerList(ctx) {
 function recordsOf(ctx) {
   try {
     const r = ctx && typeof ctx.records === 'function' ? ctx.records() : null;
-    return Array.isArray(r) ? r : [];
+    const list = Array.isArray(r) ? r : [];
+    // A binary's second star is a record of its system's stage, not of a layer (scene/systems.js companionSearchRecords).
+    const more = ctx && ctx.systems && typeof ctx.systems.searchRecords === 'function' ? ctx.systems.searchRecords() : null;
+    return Array.isArray(more) && more.length ? list.concat(more) : list;
   } catch {
     return [];
   }
+}
+
+/** A search-only entry (a companion star) swapped for its real record, fetching its system's rows once if need be. */
+function realRecord(ctx, record) {
+  if (!(record && record.meta && record.meta.searchOnly)) return Promise.resolve(record);
+  const find = () => (ctx && typeof ctx.recordById === 'function' ? ctx.recordById(record.id) : null);
+  const now = find();
+  if (now) return Promise.resolve(now);
+  const load = ctx && ctx.systems && typeof ctx.systems.load === 'function' ? ctx.systems.load() : null;
+  return Promise.resolve(load).then(() => find() || null, () => null);
 }
 
 // ---------------------------------------------------------------------------------------
@@ -367,6 +380,7 @@ function wholeIn(text, q) {
  */
 export function findMatches(index, query, limit = MAX_RESULTS) {
   const q = norm(query);
+  const raw = String(query || '').trim().replace(/\s+/g, ' ');
   // An alias is searched ALONGSIDE the query, never instead of it.
   //
   // The first version only fell back to the alias when the query as typed found nothing. That
@@ -439,6 +453,13 @@ export function findMatches(index, query, limit = MAX_RESULTS) {
   // "ISS DEB (CZ-4 R/B)" when both merely contain the letters.
   found.sort((a, b) => {
     if (a.score !== b.score) return b.score - a.score;
+    // THE CASE AS TYPED, between two exact names (the lead's review of public #1715): "Kepler-16 B" is the star and
+    // "Kepler-16 b" the planet, one name apart in a capital only. The one whose name is the query letter for letter first.
+    if (a.score === NAME_EXACT && raw) {
+      const ca = index.record[a.i].name === raw;
+      const cb = index.record[b.i].name === raw;
+      if (ca !== cb) return ca ? -1 : 1;
+    }
     // A moon brought in by its planet keeps the registry's order: Io, Europa, Ganymede, Callisto.
     if (a.kid && b.kid) return a.i - b.i;
     // A world or a station before anything else that matched as well: the popular thing first.
@@ -1077,6 +1098,8 @@ export function createSearch(ctx, host) {
 
   function pick(record) {
     if (!record) return;
+    // A companion star's search entry is a stand-in: the real record (its card, its stage) is its system's.
+    if (record.meta && record.meta.searchOnly) { realRecord(ctx, record).then((real) => { if (real) pick(real); }); return; }
     state.pickedId = record.id;
     sr('track', 'search', { search_term: input.value.trim() }); // the platform's, where it runs (ui/platform-bridge.js cuts it to 60)
     try {

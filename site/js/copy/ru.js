@@ -1840,7 +1840,8 @@ export const COPY = {
       "placeHorizons": "NASA JPL Horizons",
       "placeLanding": "Опубликованное место посадки",
       "placeCoordinates": "Опубликованные координаты",
-      "placeCatalogue": "По каталогу"
+      "placeCatalogue": "По каталогу",
+      "placeDirection": "Направление на небе"
     },
     "placeWord": "Место: {word}",
     "pictureWord": "Картинка: {word}",

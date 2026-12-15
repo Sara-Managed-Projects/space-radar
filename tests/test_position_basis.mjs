@@ -83,7 +83,13 @@ for (const k of Object.values(F.BASIS_KEY)) check(COPY.cls[k].length <= F.TAG_HO
 // whenever the tag speaks from a basis, and "Measured" only where the tag still says measured.
 {
   const T = COPY.truth;
-  const all = [iss, ...worlds.values(), ...sites.values(), craft, apollo, lost, pad, star, storm];
+  // The small lists' records with a line of their own (data/smalllists.js; review of this row): an approximate landing,
+  // a landing on a small body, a meteor shower.
+  const approx = { id: 'luna-9-approx', klass: 'site', propagator: 'fixed', cls: 'measured', meta: { siteKind: 'landing-site', clsLine: 'approxPlace', approxDeg: 3 } };
+  const noPlace = { id: 'hayabusa-landing', klass: 'site', propagator: 'fixed', cls: 'measured', meta: { siteKind: 'landing-site', clsLine: 'noPlace' } };
+  const shower = { id: 'perseids', klass: 'shower', propagator: 'static', cls: 'measured', meta: { clsLine: 'shower' } };
+  const L = await imp('site/js/ui/truthlegend.js');
+  const all = [iss, ...worlds.values(), ...sites.values(), craft, apollo, lost, pad, star, storm, approx, noPlace, shower];
   for (const r of all) {
     if (r.cls !== 'measured') continue;
     const hint = F.truthHint(r, null, { cls: r.cls, tMs: T0 });
@@ -92,10 +98,16 @@ for (const k of Object.values(F.BASIS_KEY)) check(COPY.cls[k].length <= F.TAG_HO
     if (basis) {
       const want = T.hints[F.PLACE_HINT[basis]];
       check(typeof hint === 'string' && hint.startsWith(F_place(want)), `${r.id}: the row says "${hint}", the tag "${tag}" (want ${want})`);
+    } else if (r.meta && r.meta.clsLine) {
+      const want = T.hints[F.CLSLINE_HINT[r.meta.clsLine]];
+      check(want && hint.startsWith(F_place(want)), `${r.id}: its own line "${tag}", the row "${hint}" (want ${want})`);
     } else {
-      check(tag === COPY.cls.measured || r.meta && r.meta.clsLine, `${r.id}: no basis, so the tag still says measured: "${tag}"`);
+      check(tag === COPY.cls.measured, `${r.id}: no basis, so the tag still says measured: "${tag}"`);
     }
     check(!/Measured/.test(hint || '') || /measured/.test(tag), `${r.id}: the row says Measured while the tag says "${tag}"`);
+    // The legend inside the row says the same word (ui/truthlegend.js legendRows' "Where").
+    const where = L.legendRows(r, null, { cls: r.cls, tMs: T0 }).here[0][1];
+    check(hint === F_place(where) || hint.startsWith(F_place(where)), `${r.id}: the row says "${hint}", its legend "${where}"`);
   }
   for (const k of Object.values(F.PLACE_HINT)) check(typeof T.hints[k] === 'string' && T.hints[k], `English truth.hints.${k}`);
 }
@@ -110,7 +122,7 @@ for (const k of Object.values(F.BASIS_KEY)) check(typeof COPY.cls[k] === 'string
 for (const lang of ['ru', 'uk', 'de', 'fr', 'es', 'pt', 'zh', 'hi', 'he', 'ar']) {
   const src = readFileSync(join(ROOT, `site/js/copy/${lang}.js`), 'utf8');
   for (const k of Object.values(F.BASIS_KEY)) check(new RegExp(`\\n {4}"?${k}"?: "[^"]+"`).test(src), `${lang}: ${k}`);
-  for (const k of Object.values(F.PLACE_HINT)) check(new RegExp(`\\n {6}"?${k}"?: "[^"]+"`).test(src), `${lang}: truth.hints.${k}`);
+  for (const k of [...Object.values(F.PLACE_HINT), 'placeDirection']) check(new RegExp(`\\n {6}"?${k}"?: "[^"]+"`).test(src), `${lang}: truth.hints.${k}`);
 }
 
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1); }

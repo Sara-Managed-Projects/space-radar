@@ -1236,8 +1236,7 @@ export function truthHint(record, ctx, m) {
   const key = truthKey(record, ctx, m);
   // A position of the measured class says where it comes from, in the tag's words (basisOf): "Place: Published coordinates"
   // under a tag reading "At its published coordinates", never "Place: Measured" (public #1720's follow-up).
-  const basis = key === 'measured' ? measuredBasis(record) : null;
-  const word = (basis && T.hints[PLACE_HINT[basis]]) || T.hints[key];
+  const word = klassOf(record) === 'dso' ? T.hints[key] : T.hints[placeHintKey(record, m)] || T.hints[key];
   if (klassOf(record) === 'dso' || !word || !T.placeWord) return word || null;
   const place = t(T.placeWord, { word });
   return pictureIsIllustrative(record) ? [place, t(T.pictureWord, { word: T.hints.illustrative })].join(COPY.punctuation.separator) : place;
@@ -1314,6 +1313,23 @@ export function ageParts(ageMs) {
  */
 export const POSITION_BASES = ['elements', 'theory', 'computed', 'fitted', 'horizons', 'landing', 'coordinates', 'catalogue'];
 /** Each basis's line in COPY.cls (copy/en.facts.js and the ten languages); `elements` uses the element set's own lines. */
+/** A record's own tag line (`clsLine`) in the row's short words: the row says what the tag says. */
+export const CLSLINE_HINT = { approxPlace: 'placeCoordinates', noPlace: 'unplaced', shower: 'placeDirection' };
+
+/**
+ * The key of COPY.truth.hints that says how a record's place is known, for the card's "How we know" row and its legend
+ * (ui/truthlegend.js), in the tag's own terms (classLine): a record's own line, else the basis of a measured-class
+ * position, else its class. One function for both, so the row, the legend and the tag cannot disagree.
+ */
+export function placeHintKey(record, m) {
+  const key = positionKey(record, m);
+  if (key !== 'measured') return key;
+  const own = pick(meta(record), 'clsLine');
+  if (own) return CLSLINE_HINT[own] || key;
+  const basis = measuredBasis(record);
+  return basis ? PLACE_HINT[basis] : key;
+}
+
 /** Each basis's short word in the card's "How we know" row (COPY.truth.hints), the tag's line in brief. */
 export const PLACE_HINT = { elements: 'placeElements', theory: 'placeTheory', computed: 'placeComputed', fitted: 'placeFitted', horizons: 'placeHorizons', landing: 'placeLanding', coordinates: 'placeCoordinates', catalogue: 'placeCatalogue' };
 export const BASIS_KEY = { theory: 'basisTheory', computed: 'basisComputed', fitted: 'basisFitted', horizons: 'basisHorizons', landing: 'basisLanding', coordinates: 'basisCoordinates', catalogue: 'basisCatalogue' };

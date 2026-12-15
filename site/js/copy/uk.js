@@ -1834,7 +1834,8 @@ export const COPY = {
       "placeHorizons": "NASA JPL Horizons",
       "placeLanding": "Опубліковане місце посадки",
       "placeCoordinates": "Опубліковані координати",
-      "placeCatalogue": "За каталогом"
+      "placeCatalogue": "За каталогом",
+      "placeDirection": "Напрямок на небі"
     },
     "placeWord": "Місце: {word}",
     "pictureWord": "Картинка: {word}",

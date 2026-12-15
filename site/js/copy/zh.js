@@ -1825,7 +1825,8 @@ export const COPY = {
       "placeHorizons": "NASA JPL Horizons",
       "placeLanding": "公布的着陆点",
       "placeCoordinates": "公布的坐标",
-      "placeCatalogue": "星表"
+      "placeCatalogue": "星表",
+      "placeDirection": "天空中的方向"
     },
     "placeWord": "位置：{word}",
     "pictureWord": "画面：{word}",

@@ -1826,7 +1826,8 @@ export const COPY = {
       "placeHorizons": "NASA JPL Horizons",
       "placeLanding": "प्रकाशित लैंडिंग स्थल",
       "placeCoordinates": "प्रकाशित निर्देशांक",
-      "placeCatalogue": "सूचीबद्ध"
+      "placeCatalogue": "सूचीबद्ध",
+      "placeDirection": "आकाश में दिशा"
     },
     "placeWord": "स्थान: {word}",
     "pictureWord": "चित्र: {word}",

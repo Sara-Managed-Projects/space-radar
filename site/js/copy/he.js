@@ -1832,7 +1832,8 @@ export const COPY = {
       "placeHorizons": "NASA JPL Horizons",
       "placeLanding": "אתר נחיתה שפורסם",
       "placeCoordinates": "קואורדינטות שפורסמו",
-      "placeCatalogue": "מקטלוג"
+      "placeCatalogue": "מקטלוג",
+      "placeDirection": "כיוון בשמיים"
     },
     "placeWord": "מיקום: {word}",
     "pictureWord": "תמונה: {word}",
