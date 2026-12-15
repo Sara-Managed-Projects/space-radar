@@ -28,6 +28,7 @@ import { iconFrom } from './icons.js';
 import { clipKey, clipRow } from '../audio/narration.js';
 import { pickFormat, rungOf } from '../audio/pick.js';
 import { parseFrame } from '../propagate/frames.js';
+import { held } from '../data/safe.js';
 
 export const KEPT_KEY = 'sr.kept';
 /** How many files are fetched at once: a classroom's connection is shared. */
@@ -178,9 +179,10 @@ export function tripAssets(tour, env) {
  * The files a deep-sky hero's profile names (registry/deepsky-heroes/<id>.yaml, mirrored to
  * data/hero-<id>.js): every `images/deep/...` or `data/deep/...` path anywhere in it, a field or a
  * source line, once each. Pure. The profile is the hero's own word for what it draws from, so the
- * list follows it rather than a table here.
+ * list follows it rather than a table here. A hero held by data/safe.js GAIA_HOLD has none.
  */
 export function deepFilesOf(profile) {
+  if (profile && held('heroes', profile.id)) return []; // data/safe.js GAIA_HOLD: a held hero is never fetched, and its files are not served
   let text = '';
   try { text = JSON.stringify(profile || {}); } catch { return []; }
   const out = [];
