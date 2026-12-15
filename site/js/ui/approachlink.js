@@ -116,6 +116,7 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
       if ((quiet < 3 || (!flew && waited < 1500)) && waited < 15000) { requestAnimationFrame(look); return; }
       const ends = other ? pairEnds(ctx.positionOfRecord(primary), ctx.positionOfRecord(other)) : null;
       rig.flyTo({ distance: frameKm(ends ? ends.len * unitKm : NaN) / unitKm, ms: 700 });
+      if (view && view.primary === primary) view.framed = true; // for the look probe: the frame is set
     };
     requestAnimationFrame(look);
   }

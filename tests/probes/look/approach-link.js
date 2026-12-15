@@ -50,6 +50,7 @@ const booted = await until(() => frame.contentWindow && frame.contentWindow.__sr
 const w = frame.contentWindow;
 const opened = booted && await until(() => w.spaceRadar.approach && w.spaceRadar.approach.active(), 90000, 500);
 // The camera's own flight and the framing after it.
+if (opened && subject === 'full') await until(() => w.spaceRadar.approach.view() && w.spaceRadar.approach.view().framed, 40000, 300);
 if (opened) await until(() => !w.spaceRadar.cameraRig.state.flying, 30000, 300);
 await sleep(2500);
 const s = booted ? w.spaceRadar : null;
