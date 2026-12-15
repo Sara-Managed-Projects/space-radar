@@ -18,8 +18,13 @@
 // visit). The worker is started then and asked twice a second, while the camera moves, which nodes it should hold.
 //
 // ONE DRAW CALL. The nodes share one geometry of `nodes` slots of 8 192 stars: a node that arrives takes a free slot and
-// uploads only its own range (addUpdateRange); a node the camera has left gives its slot back, its stars put out of reach
-// (magnitude 99: the shader draws nothing fainter than its limit). GPU: 19 bytes a star, 6.2 MB on a phone.
+// uploads only its own range (addUpdateRange). GPU: 19 bytes a star, 6.2 MB on a phone.
+//
+// NOTHING POPS. A node the camera has left KEEPS its slot until a newly wanted node
+// needs one, and then the node wanted longest ago gives it up (its stars put out of reach: magnitude 99, the shader draws
+// nothing fainter than its limit), so orbiting a place or flying back fetches, decodes and uploads nothing again. A node
+// that arrives fades in over FADE_S from its slot's birth (uSlotBorn, one texel a slot, read by the vertex's own slot),
+// so a node late off the network comes up and does not snap into the sky.
 //
 // DEEP TIME. AT-HYG's motions are not on the GPU here: while scene/stardeep.js moves HYG's stars (the clock away from
 // today), these are not drawn, and the line under the time bar says that the far-time view is HYG's alone (farLine).
@@ -45,12 +50,30 @@ const SET_URL = new URL('../../data/stars3d-athyg/set.json', import.meta.url).hr
 const MOVE_LY = 0.25;
 // AT-HYG's stars of magnitude 7.5 or brighter from the Sun (set.json `bright_from_sun`), said before set.json is read.
 const BRIGHT_FROM_SUN = 1177;
+/** How long a node that arrives takes to come up, seconds (NOTHING POPS above). */
+export const FADE_S = 0.6;
+/** The tiles' vertex shader: faintVert's, with each star's light times its slot's fade (gl_VertexID / CAPACITY is the slot). */
+export function tileVert(src) {
+  const v = faintVert(src);
+  const line = '  vAlpha = ( m > srLim ) ? 0.0 : ( 0.35 + 0.65 * tt ) * srFade * uGain;';
+  if (!v || !v.includes(line)) return null;
+  // Real line breaks, not escapes: the build's shader minifier leaves a string with a backslash as written.
+  const head = `uniform sampler2D uSlotBorn;
+uniform float uFadeNow;
+`;
+  const fade = `
+  vAlpha *= clamp( ( uFadeNow - texelFetch( uSlotBorn, ivec2( gl_VertexID / ${CAPACITY}, 0 ), 0 ).r ) / ${FADE_S.toFixed(2)}, 0.0, 1.0 );`;
+  return head + v.replace(line, line + fade);
+}
+const CLOCK_FROM = performance.now();
+/** Seconds since this module came: small, so a float32 (and a mediump one) keeps the fade smooth in a tab left open for days. */
+const clockS = () => (performance.now() - CLOCK_FROM) / 1000;
 
 export function attachStarTiers(ctx) {
   const st = {
     base: null, points: null, geo: null, slots: 0, free: [], nodes: new Map(), bySlot: [],
     worker: null, set: null, error: null, plan: starTierFor(null), active: false, builtFor: null, lastCam: null,
-    lastNodes: -1, far: false, held: false,
+    lastNodes: -1, far: false, held: false, wantNow: new Set(), born: null, wantTick: 0, arrivals: 0,
   };
   const index = createPickIndex();
   const color = new THREE.Color();
@@ -61,7 +84,12 @@ export function attachStarTiers(ctx) {
     st.free = Array.from({ length: slots }, (_, i) => slots - 1 - i);
     st.nodes.clear();
     st.bySlot = new Array(slots).fill(null);
-    if (!slots) { st.points = null; st.geo = null; return; }
+    if (st.born) st.born.dispose(); // a material's dispose does not free its uniforms' textures
+    st.wantNow = new Set(); // the old buffers' view: the worker sends its own afresh after 'reset'
+    if (!slots) { st.points = null; st.geo = null; st.born = null; return; }
+    // Every slot born long ago: whatever is written to it before a node's arrival stamps it shows at once.
+    st.born = new THREE.DataTexture(new Float32Array(slots).fill(-1e6), slots, 1, THREE.RedFormat, THREE.FloatType);
+    st.born.needsUpdate = true;
     const n = slots * CAPACITY;
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
@@ -73,7 +101,8 @@ export function attachStarTiers(ctx) {
     geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e9);
     const mat = new THREE.ShaderMaterial({
       // stars3d.js's uniform OBJECTS, shared (a change to one is a change to both), and one of this layer's own
-      vertexShader: faintVert(STARS3D_VERT), fragmentShader: STARS3D_FRAG, uniforms: { ...st.base.material.uniforms, uFaintPast: { value: FAINT_PAST } },
+      vertexShader: tileVert(STARS3D_VERT), fragmentShader: STARS3D_FRAG,
+      uniforms: { ...st.base.material.uniforms, uFaintPast: { value: FAINT_PAST }, uSlotBorn: { value: st.born }, uFadeNow: { value: clockS() } },
       transparent: false, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
     });
     st.points = new THREE.Points(geo, mat);
@@ -81,6 +110,8 @@ export function attachStarTiers(ctx) {
     st.points.frustumCulled = false;
     st.points.renderOrder = -1;
     st.points.visible = false;
+    // The fade's clock, once a frame and only while the tiles are drawn.
+    st.points.onBeforeRender = () => { mat.uniforms.uFadeNow.value = clockS(); };
     st.geo = geo;
     ctx.stars3d.group.add(st.points);
   }
@@ -117,18 +148,42 @@ export function attachStarTiers(ctx) {
     st.bySlot[node.slot] = null;
     st.free.push(node.slot);
     writeSlot(null, node.slot);
+    if (st.worker) st.worker.postMessage({ type: 'drop', key }); // to be sent again if it is wanted again
+  }
+  /**
+   * The held node wanted longest ago and not wanted now, or null (every node held is wanted). Of two last wanted together
+   * the later to arrive goes first: a child never arrives before its parent (stars3dtree.js selectNodes), so a parent is
+   * not given up while its child is still drawn, its faint stars without its bright ones.
+   */
+  function oldestUnwanted() {
+    let pick = null;
+    for (const node of st.nodes.values()) {
+      if (st.wantNow.has(node.key)) continue;
+      if (!pick || node.wantedAt < pick.wantedAt || (node.wantedAt === pick.wantedAt && node.arrived > pick.arrived)) pick = node;
+    }
+    return pick;
   }
 
   function onMessage(e) {
     const m = e.data || {};
     if (m.type === 'set') st.set = { count: m.count, tiles: m.tiles, bytes: m.bytes, bright: m.bright };
     else if (m.type === 'error') { if (!m.key) st.error = m.what; else console.warn('stars3d tiers:', m.what); }
-    else if (m.type === 'want') { const keep = new Set(m.keys); for (const k of [...st.nodes.keys()]) if (!keep.has(k)) drop(k); }
-    else if (m.type === 'node' && st.geo && !st.nodes.has(m.key) && st.free.length) {
-      const node = { key: m.key, slot: st.free.pop(), count: m.absMag.length, posLy: m.posLy, absMag: m.absMag, bv: m.bv, ref: m.ref, src: m.src };
+    else if (m.type === 'want') {
+      // Kept, not dropped: a node the view left gives up its slot only when a wanted one needs it (oldestUnwanted).
+      st.wantNow = new Set(m.keys);
+      st.wantTick += 1;
+      for (const k of st.wantNow) { const node = st.nodes.get(k); if (node) node.wantedAt = st.wantTick; }
+    } else if (m.type === 'node' && st.geo && !st.nodes.has(m.key)) {
+      if (!st.free.length) { const old = oldestUnwanted(); if (old) drop(old.key); }
+      // No slot to be had: the worker is told, or it would count the node as held and never send it again.
+      if (!st.free.length) { if (st.worker) st.worker.postMessage({ type: 'drop', key: m.key }); return; }
+      st.arrivals += 1;
+      const node = { key: m.key, slot: st.free.pop(), count: m.absMag.length, posLy: m.posLy, absMag: m.absMag, bv: m.bv, ref: m.ref, src: m.src, wantedAt: st.wantTick, arrived: st.arrivals };
       st.nodes.set(m.key, node);
       st.bySlot[node.slot] = node;
       writeSlot(node, node.slot);
+      st.born.image.data[node.slot] = clockS();
+      st.born.needsUpdate = true;
     }
   }
 
@@ -275,6 +330,7 @@ export function attachStarTiers(ctx) {
     state: () => ({
       plan: st.plan, active: st.active, far: st.far, set: st.set, error: st.error, slots: st.slots,
       nodes: st.nodes.size, stars: [...st.nodes.values()].reduce((n, v) => n + v.count, 0), drawn: st.geo ? st.geo.drawRange.count : 0,
+      arrivals: st.arrivals, wanted: st.wantNow.size, // nodes uploaded since the buffers were made; how many of those held the view wants
       camLy: st.lastCam ? st.lastCam.map((v) => Math.round(v * 10) / 10) : null,
       magLimit: st.base ? st.base.material.uniforms.uMagLimit.value : null, faintPast: FAINT_PAST,
     }),
@@ -287,6 +343,7 @@ export function attachStarTiers(ctx) {
       clearInterval(poll);
       window.removeEventListener('sr:tier', onTier);
       if (st.worker) st.worker.terminate();
+      if (st.born) st.born.dispose();
       if (st.points) { st.points.removeFromParent(); st.geo.dispose(); st.points.material.dispose(); }
       if (note) note.remove();
       api.pickAll = basePick; api.physicalOf = basePhysical;

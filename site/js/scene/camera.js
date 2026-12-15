@@ -74,6 +74,24 @@ const TAU_PAN = 0.09;
 // radius * 1.02 (spec 0005 design, "Camera").
 const WORLD_CLEARANCE = 1.02;
 
+/**
+ * A TURN SLOWS NEAR THE GROUND. A drag turned the camera a fixed angle per pixel at any distance, so a camera low over a world
+ * swung its whole ground past in a flick: over the Moon at 1.1 radii a thumb's 100 px raced 1 400 km of ground through
+ * the picture. A turn of a about the target moves the camera a x pivot (its distance from the target), and the ground
+ * below, seen from the camera's height h over it, sweeps through the picture at a x pivot / h. So the hand's turn is
+ * scaled by NEAR_TURN_FULL x h / pivot, between NEAR_TURN_MIN and 1: turning round a world's centre from two radii out
+ * (h = pivot / 2) or round a site from straight over it (h = pivot) is as it was, and lower over a world the ground
+ * crosses the picture at one speed. Every turn a hand makes (drag, twist, arrow keys, a pad); flights and the slow turn
+ * are the app's.
+ */
+export const NEAR_TURN_FULL = 2;
+export const NEAR_TURN_MIN = 0.15;
+/** The share of a hand's turn about a target `pivot` away, the camera `height` over the ground (any one unit). */
+export function nearTurnScale(height, pivot) {
+  if (!(height > 0) || !(pivot > 0)) return 1;
+  return Math.max(NEAR_TURN_MIN, Math.min(1, (NEAR_TURN_FULL * height) / pivot));
+}
+
 const EPS_POLAR = 1e-4;
 const MIN_MOVE = 1e-7;
 
@@ -250,6 +268,7 @@ export function createCameraRig(camera, domElement, options = {}) {
     polar,
     distance,
     worldRadius: Number(options.worldRadius) || 0,
+    subjectRadius: 0, // the chosen world's radius, scene units (setSubjectRadius); 0 is none
     worldCentre,
     minDistance: Number(options.minDistance) || 1e-4,
     maxDistance: Number(options.maxDistance) || Infinity,
@@ -449,11 +468,24 @@ export function createCameraRig(camera, domElement, options = {}) {
     return { w: w || 1, h: h || 1 };
   }
 
+  /**
+   * The share of a hand's turn (nearTurnScale): the camera's height over the ground under it -- the chosen world's
+   * (setSubjectRadius: the target is its centre) or else the world the rig keeps out of -- against its distance from the
+   * target. 1 with no world.
+   */
+  function handTurn() {
+    let h = NaN;
+    if (state.subjectRadius > 0) h = distance - state.subjectRadius;
+    else if (state.worldRadius > 0) h = camera.position.distanceTo(worldCentre) - state.worldRadius;
+    return nearTurnScale(h, distance);
+  }
+
   function orbitBy(dxPx, dyPx) {
     const { h } = elementSize();
-    // A full drag across the height is half a turn: the same feel as OrbitControls.
-    dAz -= (Math.PI * dxPx * state.rotateSpeed) / h;
-    dPolar -= (Math.PI * dyPx * state.rotateSpeed) / h;
+    // A full drag across the height is half a turn: the same feel as OrbitControls. Slower low over a world (handTurn).
+    const k = handTurn();
+    dAz -= (Math.PI * dxPx * state.rotateSpeed * k) / h;
+    dPolar -= (Math.PI * dyPx * state.rotateSpeed * k) / h;
   }
 
   const _panX = new THREE.Vector3();
@@ -539,7 +571,7 @@ export function createCameraRig(camera, domElement, options = {}) {
       const angle = Math.atan2(b.y - a.y, b.x - a.x);
       const twist = twistDelta(pinchAngle, angle);
       if (twist) {
-        dAz -= twist;
+        dAz -= twist * handTurn();
         pinchAngle = angle;
       }
       pinchDistance = d;
@@ -670,8 +702,9 @@ export function createCameraRig(camera, domElement, options = {}) {
       // Shift is pan, as it is for a drag. panBy takes pixels, so the rate is a share of the view.
       panBy(-az * KEY_PAN_PER_S * h * dts, polar * KEY_PAN_PER_S * h * dts);
     } else {
-      if (az) dAz += az * KEY_ORBIT_RAD_PER_S * dts;
-      if (polar) dPolar += polar * KEY_ORBIT_RAD_PER_S * dts;
+      const k = handTurn();
+      if (az) dAz += az * KEY_ORBIT_RAD_PER_S * dts * k;
+      if (polar) dPolar += polar * KEY_ORBIT_RAD_PER_S * dts * k;
     }
     if (dolly) dollyBy(dolly * KEY_DOLLY_LOG_PER_S * dts);
   }
@@ -1023,6 +1056,7 @@ export function createCameraRig(camera, domElement, options = {}) {
   // ---------------------------------------------------------------- follow
 
   function follow(getPosFn, getSpinFn) {
+    state.subjectRadius = 0; // a new follow names its own subject, if it has one
     followFn = typeof getPosFn === 'function' ? getPosFn : null;
     spinFn = followFn && typeof getSpinFn === 'function' ? getSpinFn : null;
     spinBefore = null;
@@ -1031,6 +1065,7 @@ export function createCameraRig(camera, domElement, options = {}) {
 
   function stopFollow() {
     if (ride) { ride.resume = null; stopRide('stopped'); }
+    state.subjectRadius = 0; // the subject goes with the follow (setSubjectRadius)
     followFn = null;
     spinFn = null;
     spinBefore = null;
@@ -1325,6 +1360,11 @@ export function createCameraRig(camera, domElement, options = {}) {
     toVector3(v, worldCentre);
   }
 
+  /** The radius of the world the camera is turning round (main.js: a chosen world), scene units; 0 or nothing clears it. */
+  function setSubjectRadius(r) {
+    state.subjectRadius = Number(r) > 0 ? Number(r) : 0;
+  }
+
   /**
    * Adopt the camera's current position as the rig's state. Call after main.js (or the sky view)
    * has moved the camera by hand, so the rig does not snap it back.
@@ -1352,8 +1392,9 @@ export function createCameraRig(camera, domElement, options = {}) {
   // is the hand on the controls: a flight ends where it is and the listeners hear it, once, as they hear a key.
   function nudge(az, pol, logDist, panX, kind) {
     if (kind) { interrupt(); emitUserInput(kind); }
-    dAz += az || 0;
-    dPolar += pol || 0;
+    const k = kind ? handTurn() : 1; // a hand's (a pad, a headset) slows low over the ground; the app's does not
+    dAz += (az || 0) * k;
+    dPolar += (pol || 0) * k;
     if (logDist) dollyBy(logDist);
     if (panX) panBy(panX, 0);
   }
@@ -1438,6 +1479,7 @@ export function createCameraRig(camera, domElement, options = {}) {
     arrivalPosition,
     setWorldRadius,
     setWorldCentre,
+    setSubjectRadius,
     setTarget,
     setAngles,
     sync,

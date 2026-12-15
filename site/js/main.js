@@ -1858,7 +1858,11 @@ export async function boot({ setStatus } = {}) {
     const pos = positionOfRecord(record);
     const t = cameraRig.saveState().target;
     const dist = pos && t ? Math.hypot(pos.x - t.x, pos.y - t.y, pos.z - t.z) : NaN;
-    if (inTrip() || followIsNear(dist, cameraRig.state.distance)) cameraRig.follow(() => positionOfRecord(record), spinOf(record && record.klass === 'world' ? record.id : null));
+    if (inTrip() || followIsNear(dist, cameraRig.state.distance)) {
+      cameraRig.follow(record && record.klass === 'world'
+        ? () => { cameraRig.setSubjectRadius(worlds.drawnRadiusUnits(record.id)); return positionOfRecord(record); } // as flyToRecord's
+        : () => positionOfRecord(record), spinOf(record && record.klass === 'world' ? record.id : null));
+    }
     else cameraRig.stopFollow();
   }
 
@@ -2068,7 +2072,10 @@ export async function boot({ setStatus } = {}) {
         if (c) { cameraRig.setWorldCentre(c); cameraRig.setWorldRadius(worlds.drawnRadiusUnits(on)); }
         return positionOfRecord(record);
       }
-      : () => positionOfRecord(record), spinOf(on || (record.klass === 'world' ? record.id : null)));
+      : record.klass === 'world'
+        // A chosen world: the rig slows a hand's turn low over it (scene/camera.js nearTurnScale), by its drawn radius now.
+        ? () => { cameraRig.setSubjectRadius(worlds.drawnRadiusUnits(record.id)); return positionOfRecord(record); }
+        : () => positionOfRecord(record), spinOf(on || (record.klass === 'world' ? record.id : null)));
     return !!pos;
   }
 

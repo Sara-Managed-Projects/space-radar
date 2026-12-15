@@ -1877,6 +1877,15 @@ export const COPY = {
     title: "Iluminar el modelo de forma uniforme, para poder verlo en la sombra. No es la luz real.",
     note: "Nuestra lámpara, no la luz real."
   },
+  night: {
+    line: "Es de noche aquí: el Sol está {deg}° bajo el horizonte y sale {when}.",
+    unknown: "más tarde",
+    earthshine: "Hasta entonces el suelo lo ilumina la luz cenicienta, la luz de la propia Tierra, dibujada {n} veces más brillante de lo que la captaría una cámara, más o menos como la ve un ojo acostumbrado a la oscuridad.",
+    earthshinePlain: "Hasta entonces el suelo lo ilumina la luz cenicienta, la luz de la propia Tierra.",
+    farSide: "La Tierra está bajo el horizonte de este lugar y no le llega luz cenicienta: la noche es oscura.",
+    go: "Ir al amanecer",
+    goTitle: "Llevar el reloj al próximo amanecer en este lugar",
+  },
   "frame": {
     "label": "Girar con él",
     "title": "Pulsado, la cámara gira con este mundo y el mismo suelo sigue a la vista. Sin pulsar, la cámara se queda quieta respecto a las estrellas."
@@ -3562,13 +3571,13 @@ export const COPY = {
     train: "Nuevo tren Starlink de {n}, sobre ti {when}"
   },
   firstPass: {
-    title: "Next pass you can see",
-    remind: "Remind me",
-    remindTitle: "A reminder by email or notification, 15 minutes before",
-    show: "Show me",
-    showTitle: "Opens Tonight, with the pass on the sky",
-    notMine: "Not my city",
-    notMineTitle: "Choose your town for its own times"
+    title: "El próximo paso que puedes ver",
+    remind: "Recuérdamelo",
+    remindTitle: "Un aviso por correo o notificación, 15 minutos antes",
+    show: "Muéstramelo",
+    showTitle: "Abre Esta noche, con el paso en el cielo",
+    notMine: "No es mi ciudad",
+    notMineTitle: "Elige tu ciudad para ver sus propias horas"
   },
   welcome: {
     label: "Primera visita",
@@ -7048,6 +7057,8 @@ COPY.ops = {
     "closeChance": "1 entre {n}",
     "closeChanceHigh": "más de 1 entre 10",
     "closeNote": "La probabilidad de CelesTrak supone que nadie maniobra. La mayoría de las parejas en servicio son Starlink que pueden apartarse.",
+    "closePro": "Con Pro, te avisamos cuando un satélite que sigues tenga un acercamiento previsto.",
+    "closeProLink": "Ver Pro",
     "filters": {
       "all": "Todos",
       "debris": "Con basura",

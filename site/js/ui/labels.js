@@ -798,6 +798,12 @@ export function createLabels(ctx, host) {
       const pr = project(selected, tMs, camera, w, h);
       if (pr) { out.push({ record: selected, kind: 'selection', colour: dotColour(selected), ...pr }); seen.add(selected.id); }
     }
+    // A site chosen on another world's ground is framed from just over that world, and the world's own name was drawn
+    // at its centre's direction, on the model itself (public #1697: "The Moon" across Apollo 11's lunar module on a
+    // phone). The card's trail names the world; its label waits until the site is put down.
+    const fixedOn = selected && /^[a-z]+-fixed$/.test(String(selected.frame || '')) ? String(selected.frame).split('-')[0] : '';
+    const standsOn = selected && selected.klass === 'site' ? String((selected.meta && selected.meta.world) || fixedOn) : '';
+    if (standsOn && standsOn !== stage.worldId) seen.add(standsOn);
     // the selection's train: same layer, same group key
     if (selected) {
       const layer = layerOf(selected.layer);

@@ -29,6 +29,7 @@ source, 3D model, texture, picture, tile set, sound or font that ships without i
 | The cosmic web: 274 342 galaxies and the survey's footprint | DESI Data Release 1 (DESI Collaboration et al. 2026) | CC BY 4.0 | [3l-2](#3l-2-the-cosmic-web--desi-data-release-1-cc-by-40-read-2026-12-02) |
 | Stars with names and with no distance, pulsars, magnetars, black holes, white and brown dwarfs, the Local Group, clusters, quasars | IAU WGSN; HYG; ATNF; McGill; BlackCAT; Local Volume Database; MCXC; Million Quasars | CC BY; CC BY-SA 4.0; cited catalogues; CC0 | [3n](#3n-stars-and-beyond-the-milky-way-the-compact-catalogues-of-release-150-stages-a4-and-a5) | <!-- 0079 r15-a45 -->
 | The Milky Way | our illustration, from Reid et al. 2019 | measurements, cited | [3e](#3e-the-milky-way-model--an-illustration-built-from-published-measurements) |
+| Our own 3D models (built from dimensions, generated then repaired, illustrative) | Space Radar | MIT or CC BY 4.0, at your choice; agencies' files keep their own terms | [3b-0](#3b-0-the-licence-of-our-own-3d-models--mit-or-cc-by-40-2026-12-13) |
 | 3D spacecraft models | NASA 3D Resources | public domain (NASA media guidelines) | [3b](#3b-3d-models--nasa-public-domain) |
 | The Cygnus cargo ship's shape | generated from a NASA photograph with TRELLIS (Microsoft Research), cleaned by us | public domain; MIT; ours | [3b-2](#3b-2-a-model-made-from-photographs--cygnus-2026-10-12) |
 | The shapes of XRISM, Seasat and NuSTAR | Seasat generated from a JPL artist's concept with TRELLIS (Microsoft Research) and repaired by us; NuSTAR built by us from published dimensions; XRISM was generated the same way and was rebuilt in code from published dimensions on 2026-11-17 (internal #402) | public domain; MIT; ours | [3b-3](#3b-3-four-models-made-here--xrism-noaa-21-seasat-nustar-2026-10-13) |
@@ -602,6 +603,19 @@ illustration wherever it appears.
   192.85948°, Dec 27.12825°).
 
 The numbers are facts and carry no licence; the arrangement is this project's (MIT).
+
+## 3b-0. The licence of our own 3D models — MIT or CC BY 4.0 (2026-12-13)
+
+The models Space Radar made itself (built in code from published dimensions, generated from a public-domain
+picture and then repaired, and the project's illustrative shapes; their rows in `registry/models.yaml` say
+"this repository's licence") are offered under **the MIT License of this repository or CC BY 4.0, at the
+user's choice**. `LICENSE-MODELS.md` states it. Before this date the models catalog said MIT and the assets
+page said CC BY 4.0; both were offered in substance, and now both are offered in words. Credit: the line on
+each model's page, "… 3D model by Space Radar (spaceradar.ai)".
+
+**The agencies' files keep their own terms.** NASA 3D Resources, JPL, ESA, JAXA, the PDS shape models and the
+other makers below are not relicensed by this: their sections here and their rows in the registry say what
+applies. The `.glb` files carry no licence metadata; the registry row and this file are the record.
 
 ## 3b. 3D models — NASA, public domain
 
