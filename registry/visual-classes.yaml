@@ -873,7 +873,9 @@ classes:
 
   - id: SPECTRAL_SKY
     title: The sky in other light
-    album: [infrared]
+    # From 400 000 km beyond the Earth, looking at the galactic centre (Sgr A*, RA 266.42, Dec -29.01): the bulge and the
+    # dust lanes in WISE's infrared, the band set whole as What to show sets it.
+    album: [{id: infrared, name: "The Milky Way's centre in WISE's infrared, behind a small Earth: warm dust red, starlight blue.", view: {stage: earth, around: earth, km: 400000, look: [266.42, -29.01], band: infrared}}]
     renderer: [site/js/scene/otherlight.js]
     honesty: measured
     fallback: The baked whole-sky picture; HiPS tiles streamed only on tier 1 and up.

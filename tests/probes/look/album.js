@@ -121,9 +121,12 @@ async function stand(id, v) {
       return { shown: `${v.stage}, ${km} km above ${around}`, how: 'view' };
     }
   }
-  const o = Array.isArray(v.offset) && v.offset.length === 3 ? v.offset : [0.55, 0.45, 0.7];   // the side the camera stands on (a tilt for depth)
+  // `look: [ra, dec]`: the camera stands on the far side of its target from that point of the sky and looks at it, so the
+  // sky behind the target is that point's (the sky in other light is a sphere of directions: where it looks is what it shows)
+  const lk = Array.isArray(v.look) && v.look.length === 2 ? dirOf(Number(v.look[0]), Number(v.look[1])) : null;
+  const o = lk ? [-lk.x, -lk.y, -lk.z] : Array.isArray(v.offset) && v.offset.length === 3 ? v.offset : [0.55, 0.45, 0.7];   // the side the camera stands on (a tilt for depth)
   rig.flyTo({ targetScene: target, offset: unit({ x: o[0], y: o[1], z: o[2] }), distance: km / sr.stage.unitKm, ms: 0 });
-  return { shown: `${v.stage}, ${v.au ? v.au + ' AU' : v.mly ? v.mly + ' Mly' : v.gly + ' Gly'} from ${around}`, how: 'view' };
+  return { shown: `${v.stage}, ${v.km ? v.km + ' km' : v.au ? v.au + ' AU' : v.mly ? v.mly + ' Mly' : v.gly + ' Gly'} from ${around}${lk ? `, looking at RA ${v.look[0]}, Dec ${v.look[1]}` : ''}${v.band ? `, in ${v.band}` : ''}`, how: 'view' };
 }
 async function show(entry) {
   const id = typeof entry === 'string' ? entry : entry.id;

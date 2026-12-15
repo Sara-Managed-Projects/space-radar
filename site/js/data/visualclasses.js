@@ -1919,7 +1919,20 @@ export const VISUAL_CLASSES = [
 "title": "The sky in other light",
 "honesty": "measured",
 "album": [
-"infrared"
+{
+"id": "infrared",
+"name": "The Milky Way's centre in WISE's infrared, behind a small Earth: warm dust red, starlight blue.",
+"view": {
+"stage": "earth",
+"around": "earth",
+"km": 400000,
+"look": [
+266.42,
+-29.01
+],
+"band": "infrared"
+}
+}
 ],
 "members": {
 "other_light": [
