@@ -84,6 +84,18 @@ const opened = booted && await until(() => w.spaceRadar.approach && w.spaceRadar
 if (opened && subject !== 'unknown') await until(() => w.spaceRadar.approach.view() && w.spaceRadar.approach.view().framed, 40000, 300);
 if (opened) await until(() => !w.spaceRadar.cameraRig.state.flying, 30000, 300);
 await sleep(2500);
+// The view moves up for the note once it rests above the sheet (scene/viewshift.js): measured only once the line's middle
+// has held still for a second (the linked case at 390 px measured it mid-move, 15 Dec, and the picture after was right).
+if (opened) {
+  const midY = () => { const g = w.document.querySelector('.sr-appr__line'); return g ? (+g.getAttribute('y1') + +g.getAttribute('y2')) / 2 : NaN; };
+  let last = midY();
+  for (let i = 0; i < 20; i++) {
+    await sleep(1000);
+    const now = midY();
+    if (Math.abs(now - last) < 2) break;
+    last = now;
+  }
+}
 const s = booted ? w.spaceRadar : null;
 const inPicture = (rec) => {
   if (!rec) return null;
