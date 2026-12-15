@@ -84,6 +84,8 @@ Object.assign(COPY, {
       starTemperature: 'Surface temperature',
       starWidth: 'Width',
       starGlow: 'Glow',
+      planetMark: 'Drawn',
+      orbitAroundA: 'Orbit round A',
       starMass: 'Mass',
       planets: 'Planets drawn',
       stars: 'Stars in the system',
@@ -146,6 +148,10 @@ Object.assign(COPY, {
     starWhite: 'Not measured: drawn white',
     // The star is a point at whole-system scale (true size); its glow has a floor so its colour can be seen.
     starGlowValue: 'Drawn wider than the star, in its colour, so it can be seen from far out',
+    // A planet at whole-system scale: a dot over its true-size disc (scene/systems.js MARK_PX, public #1713).
+    planetMarkValue: 'Its disc at its true size; from far out, a dot marks where it is',
+    orbitAroundAValue: 'Every {days} days, {a} AU apart on average, eccentricity {e}',
+    companionSee: 'Too faint for the eye, and too close to its other star for any single telescope to show the two apart; the pair is known from their eclipses.',
     starsOne: '{n} in the catalogue; one is drawn',
     // A circumbinary system with a typed row for its pair (registry/systems-binaries.yaml, internal #475).
     starsBoth: 'Two, both drawn',

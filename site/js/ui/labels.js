@@ -449,6 +449,18 @@ export const LABEL_GAP_PX = 2;
  * Returns { x, y, side, over }: the box's centre, and the y the stylesheet hangs it from (its top is
  * y - 1.4 bh).
  */
+/**
+ * A NAME WHOSE OWN DOT IS THE THING'S MARK (public #1713). A planet on a star system's stage is marked by a dot
+ * (scene/systems.js MARK_PX); its name hung centred above that place, its own coloured dot at the name's left end, and
+ * on a phone the two dots stood 30 to 40 px apart: two dots, and nobody could tell which was the planet. Placed
+ * here, the label's dot is ON the mark and the name runs to its right: one dot, the planet's, named. `dot` is the
+ * label's dot centre within its box ({ x, y } from the box's top left, CSS px). Returns the anchor update() hands the
+ * stylesheet, which draws the box at translate(-50%, -140%) from it.
+ */
+export function atPointPlacement(a, bw, bh, dot) {
+  return { x: a.x - dot.x + bw / 2, y: a.y - dot.y + 1.4 * bh, side: 'right', over: false };
+}
+
 export function placeLabel(a, bw, bh, hw, hh, blocked = [], gap = LABEL_MODEL_GAP, pad = LABEL_EDGE_PAD) {
   const r = Number.isFinite(a.r) && a.r > 0 ? a.r : 0;
   const cx = clampLabelX(a.x, bw, hw, pad);
@@ -915,7 +927,9 @@ export function createLabels(ctx, host) {
       const c = chosen[i];
       if (!c) { if (!slot.node.hidden) slot.node.hidden = true; continue; }
       slot.node.hidden = false;
-      const name = shown[i];
+      // On a binary's stage its two stars are "A" and "B" (scene/systems.js nameOnStage, public #1713).
+      const onStage = ctx.systems && ctx.systems.active && typeof ctx.systems.nameOnStage === 'function' ? ctx.systems.nameOnStage(c.record.id) : null;
+      const name = onStage || shown[i];
       if (slot.text.textContent !== name) slot.text.textContent = name;
       // A deep-sky name's swatch is its mark's shape (spec 0075 task 4): ellipse, ring, cloud, three dots.
       const klass = c.record.klass === 'dso' ? dsoMark(c.record) : c.record.klass || 'satellite';
@@ -951,9 +965,15 @@ export function createLabels(ctx, host) {
         blockedHere = panels.slice();
         for (const d of discs.values()) if (d.id !== c.record.id) blockedHere.push({ left: d.x - d.rx, right: d.x + d.rx, top: d.y - d.ry, bottom: d.y + d.ry });
       }
-      const { x, y, over } = placeLabel(c, bw, bh, w, h, blockedHere);
+      // A planet on a star system's stage: the label's own dot on the planet's mark (atPointPlacement).
+      // ... and a star of that system: each star's name beside its own star, so A and B cannot be mistaken (public #1713).
+      const atMark = !c.r && (c.record.klass === 'exoplanet' || c.record.klass === 'star') && ctx.systems && ctx.systems.active && !!ctx.systems.drawnPositionOf(c.record.id, _c);
+      const dotEl = pool[i].dot;
+      const { x, y, over } = atMark && dotEl
+        ? atPointPlacement(c, bw, bh, { x: dotEl.offsetLeft + dotEl.offsetWidth / 2, y: dotEl.offsetTop + dotEl.offsetHeight / 2 })
+        : placeLabel(c, bw, bh, w, h, blockedHere);
       // `record`: a name is a target for what it names (scene/pickrank.js labelAt): a click on it opens that.
-      const b = { x, y, left: x - bw / 2, right: x + bw / 2, top: y - 1.4 * bh, bottom: y - 0.4 * bh, record: c.record };
+      const b = { x, y, left: x - bw / 2, right: x + bw / 2, top: y - 1.4 * bh, bottom: y - 0.4 * bh, record: c.record, exact: atMark };
       // A PLATE BEHIND THE LETTERS (css/site.css `.label[data-plate]`) where a disc is behind them: its
       // own, when that fills the view, or any other the name crosses -- the Sun, a planet at the Size
       // slider's far end, the Earth under a satellite's name. MEASURED 2026-11-16 on the Earth view:
@@ -970,7 +990,9 @@ export function createLabels(ctx, host) {
       if (!keep[i]) { slot.node.hidden = true; continue; }
       const b = placed[i];
       if (slot.plate !== b.plate) { slot.node.toggleAttribute('data-plate', b.plate); slot.plate = b.plate; }
-      slot.node.style.transform = `translate(${Math.round(b.x)}px, ${Math.round(b.y)}px) translate(-50%, -140%)`;
+      // A name whose dot is a mark (atPointPlacement) is placed to a tenth of a pixel: rounded, it stood up to 1.1 px off.
+      const r = b.exact ? (v) => Math.round(v * 10) / 10 : Math.round;
+      slot.node.style.transform = `translate(${r(b.x)}px, ${r(b.y)}px) translate(-50%, -140%)`;
       now.add(chosen[i].record.id);
     }
     shownIds = now;

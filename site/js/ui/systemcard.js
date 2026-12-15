@@ -54,6 +54,7 @@ export function planetFacts(system, planet, albedo = 0.3) {
     rows.push([R.temperature, t(C.temperature, { k: fmt.int(planet.equilibriumK), c: fmt.int(Math.round(planet.equilibriumK - 273.15)), pct: fmt.int(Math.round(albedo * 100)) })]);
   }
   rows.push([R.zone, planet.circumbinary ? C.zoneNone.twoStars : planet.zone ? C.zone[planet.zone] : C.zoneNone[system.zoneMissing] || C.notMeasured]);
+  rows.push(...markRows());
   return { radius, mass, rows };
 }
 
@@ -62,6 +63,15 @@ export function planetFacts(system, planet, albedo = 0.3) {
  * glow is drawn wider than the star at whole-system scale in both (scene/systems.js glowScale), and the card
  * says so. Seen missing on TRAPPIST-1's card, 2026-10-10 (internal #565).
  */
+/**
+ * How a system's planet is drawn (scene/systems.js MARK_PX, public #1713): the disc true to size, a dot to find it by from
+ * far out. Every system planet's card, generated or hand-listed (TRAPPIST-1), has it.
+ */
+export function markRows() {
+  const C = COPY.starSystem;
+  return C.rows.planetMark && C.planetMarkValue ? [[C.rows.planetMark, C.planetMarkValue]] : [];
+}
+
 export function glowRows() {
   const C = COPY.starSystem;
   return [[C.rows.starGlow, C.starGlowValue]];
@@ -90,6 +100,29 @@ export function starRows(system) {
   } else if (system.starsInSystem > 1) rows.push([R.stars, t(C.starsOne, { n: fmt.int(system.starsInSystem) })]);
   if (pair && system.zone) rows.push([R.zone, t(C.zoneBoth, { a: fmt.smart(system.zone.innerAu), b: fmt.smart(system.zone.outerAu) })]);
   else rows.push([R.zone, system.zone ? t(C.zoneRange, { a: fmt.smart(system.zone.innerAu), b: fmt.smart(system.zone.outerAu) }) : C.zoneNone[system.zoneMissing] || C.notMeasured]);
+  return rows;
+}
+
+/**
+ * The second star's own card (scene/systems.js companionRecord, public #1713): its temperature (a model value where the
+ * paper derived it), width, mass and glow as the host's rows say them, its orbit round A, and the papers it was read from.
+ */
+export function companionRows(record) {
+  const C = COPY.starSystem;
+  const R = C.rows;
+  const m = (record && record.meta) || {};
+  const o = m.binaryOrbit || {};
+  const suns = (n) => t(COPY.card.values.suns, { n: fmt.smart(n) });
+  const rows = [];
+  rows.push([R.starTemperature, Number.isFinite(m.teffK) ? t(C.kelvin, { n: fmt.int(m.teffK) }) + (m.teffFrom === 'derived' ? C.companionDerived : '') : C.starWhite]);
+  rows.push([R.starWidth, Number.isFinite(m.radiusSuns) ? suns(m.radiusSuns) : C.starPoint]);
+  rows.push([R.starMass, Number.isFinite(m.massSuns) ? suns(m.massSuns) : C.notMeasured]);
+  rows.push([R.starGlow, C.starGlowValue]);
+  if (Number.isFinite(o.periodDays) && R.orbitAroundA && C.orbitAroundAValue) {
+    rows.push([R.orbitAroundA, t(C.orbitAroundAValue, { days: fmt.smart(o.periodDays), a: fmt.smart(o.aAu), e: fmt.smart(o.eccentricity) })]);
+  }
+  const urls = [...new Set((m.sources || []).map((x) => String(x.url || '').replace(/^https?:\/\//, '')).filter(Boolean))];
+  if (urls.length) rows.push([COPY.card.rows.source, urls.join(COPY.punctuation.listJoin)]);
   return rows;
 }
 

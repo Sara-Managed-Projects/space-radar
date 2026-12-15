@@ -78,6 +78,39 @@ const PLANET_SEGMENTS = [32, 16];
 const RING_SEGMENTS = 256;
 const RING_OPACITY = 0.18;
 const PLANET_TINT = 0xb9b2a6; // a neutral warm grey: nothing is known of these surfaces
+
+/**
+ * A PLANET SEEN FROM WHOLE-SYSTEM SCALE IS MARKED, NOT ENLARGED (public #1713). Its disc is drawn at its true size with
+ * the one-pixel floor (floorRadiusUnits), and from the distance that shows its orbit that is a dark speck nobody finds:
+ * Kepler-16 b could not be seen on its own ring. So a lit dot MARK_PX across (CSS pixels, at any distance) is drawn where
+ * the planet is, in one Points draw call for the system, and fades out between MARK_FADE_PX[0] and [1] of the disc's
+ * drawn radius, so up close only the disc itself is left. The disc keeps its true size; the card says what the dot is
+ * (COPY.starSystem.planetMarkValue).
+ */
+export const MARK_PX = 6;
+export const MARK_FADE_PX = [1.5, 3];
+/** The marker's share, 1 to 0, for a disc drawn `radiusPx` in radius. */
+export function markShare(radiusPx) {
+  if (!(radiusPx > MARK_FADE_PX[0])) return 1;
+  if (radiusPx >= MARK_FADE_PX[1]) return 0;
+  const x = (radiusPx - MARK_FADE_PX[0]) / (MARK_FADE_PX[1] - MARK_FADE_PX[0]);
+  return 1 - x * x * (3 - 2 * x);
+}
+function markTexture() {
+  if (typeof document === 'undefined' || !document.createElement) return null;
+  const n = 32;
+  const c = document.createElement('canvas');
+  c.width = c.height = n;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  const grad = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(0.55, 'rgba(255,255,255,0.9)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, n, n);
+  return new THREE.CanvasTexture(c);
+}
 const PICK_PX = 24;
 
 // --- the pure parts ------------------------------------------------------------------------------
@@ -104,6 +137,8 @@ export function registerSystems(rows, full = true) {
     BY_STAGE.set(s.stage, s);
     MEMBER.set(s.hostId, { system: s, planet: null });
     for (const p of s.planets) MEMBER.set(p.id, { system: s, planet: p });
+    // A binary's second star (companionRecord): known by id from the index on, so a link or a card can find its stage.
+    if (s.binary) MEMBER.set(companionIdOf(s), { system: s, planet: null, companion: true });
     for (const n of [s.host, s.display, ...(s.aliases || [])]) if (n) BY_NAME.set(nameKey(n), s);
     setSystemOrigin(s.stage, hostPositionKm(s));
   }
@@ -160,6 +195,57 @@ export function faceLineOf(id) {
 /** {system, planet} for a record id that belongs to a system (planet null for the host), else null. */
 export function systemOfRecordId(id) {
   return MEMBER.get(id) || null;
+}
+
+/**
+ * THE SECOND STAR AS A RECORD (public #1713). A circumbinary pair's companion (registry/systems-binaries.yaml) was drawn
+ * and never named: no label, no card, nothing to tap. Its record is built from the binary's row when its system's stage
+ * is entered: `companion-<system id>`, a star, named for the system with "B" (the host is "A" on that stage, nameOnStage),
+ * at the system's place, with its measured mass, radius and temperature and the papers they were read from.
+ */
+export function companionIdOf(system) {
+  return system && system.binary ? `companion-${system.id}` : null;
+}
+export function companionRecord(system, host) {
+  const id = companionIdOf(system);
+  if (!id) return null;
+  const b = system.binary;
+  const c = b.companion;
+  const hm = (host && host.meta) || {};
+  return {
+    id,
+    name: `${system.display} B`,
+    klass: 'star',
+    // The Star systems layer, as its host's: a layer without geometry (noModel), so the selection is not given a stand-in model
+    // (scene/heroes.js fell back to a satellite bus for a record with no layer: the first picture drew one at B).
+    layer: 'systems',
+    propagator: 'static',
+    frame: SUN_INERTIAL,
+    pos: hostPositionKm(system),
+    cls: 'measured',
+    meta: {
+      named: true,
+      // Its place is worked out from the pair's orbit round A, not measured on its own (COPY.cls.companionOrbit).
+      clsLine: 'companionOrbit',
+      companionOf: system.hostId,
+      systemId: system.id,
+      distLy: Number.isFinite(hm.distLy) ? hm.distLy : system.hostSky ? system.hostSky.distPc * 3.26156 : null,
+      radiusSuns: c.radiusSuns,   // its card's own rows say it (ui/systemcard.js companionRows), not the catalogue star's
+      massSuns: c.massSuns,
+      teffK: c.teffK,
+      teffFrom: c.teffFrom || 'measured',
+      binaryOrbit: { ...b.orbit },
+      shares: binaryShares(b),
+      sources: (b.sources || []).map((x) => ({ what: x.what, url: x.url })),
+    },
+  };
+}
+
+/** Where a second star is met from: eight of its own radii (the planets' rule), in its stage's units. */
+export function companionArrivalUnits(system) {
+  const c = system && system.binary && system.binary.companion;
+  const unit = system && STAGES[system.stage] ? STAGES[system.stage].unitKm : 0;
+  return c && unit > 0 ? (c.radiusSuns * SUN_RADIUS_KM * 8) / unit : null;
 }
 
 export function systemForStage(stageId) {
@@ -461,7 +547,20 @@ export function createSystems(scene, ctx = {}) {
     }
     group.add(mercury);
 
-    const built = { system, hostKm, basis, basisScene, starMesh, companionMesh, planets, rings, mercury, extra: null };
+    // The planets' marks (MARK_PX): one point each, coloured per frame by how far each disc is under the fade.
+    const markGeo = new THREE.BufferGeometry();
+    markGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(planets.length * 3), 3));
+    markGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(planets.length * 3), 3));
+    const marks = new THREE.Points(markGeo, new THREE.PointsMaterial({
+      size: MARK_PX, sizeAttenuation: false, vertexColors: true, map: markTexture(), transparent: true,
+      depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+    }));
+    marks.name = 'systems:marks';
+    marks.frustumCulled = false;
+    marks.userData.colour = new THREE.Color(cssColour('--sr-text', '#e8ecf2'));
+    group.add(marks);
+    const hostRec = typeof ctx.recordById === 'function' ? ctx.recordById(system.hostId) : null;
+    const built = { system, hostKm, basis, basisScene, starMesh, companionMesh, companionRecord: companionRecord(system, hostRec), planets, rings, mercury, marks, extra: null };
     // The star's surface by its kind (scene/starsphere.js, the stars-next package): fetched on the first system entered, never at
     // boot; until then, and for a star with no temperature, the plain ball. Under the frame latch it draws its tier-0 path.
     if (Number.isFinite(system.star.teffK) && !(ctx.latch && ctx.latch.latched)) {
@@ -595,6 +694,10 @@ export function createSystems(scene, ctx = {}) {
       if (current.companionMesh) out.addScaledVector(binaryOffsetInto(_off2), -binaryShares(current.system.binary).fB);
       return out;
     }
+    if (current.companionRecord && id === current.companionRecord.id && current.companionMesh) {
+      barycentreInto(out);
+      return out.addScaledVector(binaryOffsetInto(_off2), binaryShares(current.system.binary).fA);
+    }
     const hit = current.planets.find((x) => x.planet.id === id);
     if (!hit) return null;
     planetPosition(hit.planet, stage.tMs, current.basis, _off);
@@ -671,16 +774,32 @@ export function createSystems(scene, ctx = {}) {
       label.position.set(-(a * u.x + b * v.x) / l * r, -(a * u.y + b * v.y) / l * r, -(a * u.z + b * v.z) / l * r);
     }
     if (current.extra) extras.update(current, cam, _p, overlay);
-    for (const { planet, mesh } of current.planets) {
-      if (!drawnPositionOf(planet.id, _v)) { mesh.visible = false; continue; }
+    const marks = current.marks;
+    const mPos = marks ? marks.geometry.getAttribute('position') : null;
+    const mCol = marks ? marks.geometry.getAttribute('color') : null;
+    const pxPerRad = cam && ctx.renderer ? (ctx.renderer.domElement.clientHeight || 800) / (((cam.fov || 45) * Math.PI) / 180) : 0;
+    current.planets.forEach(({ planet, mesh }, i) => {
+      if (!drawnPositionOf(planet.id, _v)) { mesh.visible = false; if (mCol) mCol.setXYZ(i, 0, 0, 0); return; }
       mesh.visible = true;
       mesh.position.copy(_v);
       const view = cam ? cam.position.distanceTo(_v) : 0;
       mesh.scale.setScalar(floorRadiusUnits(mesh.userData.trueRadiusUnits, view));
+      if (mPos) {
+        // From the TRUE radius: the floor is a pixel only on an 800 px screen, and on a tall one the floored disc
+        // measured over MARK_FADE_PX[0] and put its own dot out at whole-system scale (review).
+        const k = pxPerRad > 0 && view > 0 ? markShare((mesh.userData.trueRadiusUnits / view) * pxPerRad) : 1;
+        const c = marks.userData.colour;
+        // Just in front of the disc, toward the camera: at the disc's centre its depth hid the dot's middle.
+        const lift = view > 0 ? Math.min(1, (mesh.scale.x * 1.05) / view) : 0;
+        if (cam && lift > 0) mPos.setXYZ(i, _v.x + (cam.position.x - _v.x) * lift, _v.y + (cam.position.y - _v.y) * lift, _v.z + (cam.position.z - _v.z) * lift);
+        else mPos.setXYZ(i, _v.x, _v.y, _v.z);
+        mCol.setXYZ(i, c.r * k, c.g * k, c.b * k);
+      }
       // Lit by its own star: the direction from the planet to the star, in scene axes.
       const u = mesh.material.uniforms && mesh.material.uniforms.uSunDir;
       if (u) u.value.copy(_p).sub(_v).normalize();
-    }
+    });
+    if (mPos) { mPos.needsUpdate = true; mCol.needsUpdate = true; }
     if (current.faced) {
       const still = !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       for (const entry of current.planets) {
@@ -695,6 +814,7 @@ export function createSystems(scene, ctx = {}) {
     const out = [];
     const host = byId(current.system.hostId);
     if (host) out.push(host);
+    if (current.companionRecord) out.push(current.companionRecord);
     for (const { planet } of current.planets) {
       const r = byId(planet.id);
       if (r) out.push(r);
@@ -719,7 +839,9 @@ export function createSystems(scene, ctx = {}) {
       const p = drawnPositionOf(rec.id, _v);
       if (!p) continue;
       const dist = camera.position.distanceTo(p);
-      const mesh = rec.id === current.system.hostId ? current.starMesh : (current.planets.find((x) => x.planet.id === rec.id) || {}).mesh;
+      const mesh = rec.id === current.system.hostId ? current.starMesh
+        : current.companionRecord && rec.id === current.companionRecord.id ? current.companionMesh
+          : (current.planets.find((x) => x.planet.id === rec.id) || {}).mesh;
       const radiusPx = mesh ? (mesh.scale.x / Math.max(dist, 1e-9)) * pxPerRad : 0;
       p.applyMatrix4(_m);
       if (p.z > 1 || p.z < -1) continue;
@@ -732,6 +854,36 @@ export function createSystems(scene, ctx = {}) {
   }
 
   /** The system stage a record is drawn on, or null: a planet with a system row, or its host. */
+  /** The second star's record while its system is the stage (main.js recordById asks), else null. */
+  function recordById(id) {
+    if (current && current.companionRecord && current.companionRecord.id === id) return current.companionRecord;
+    // Off its stage (a link, a bookmark, a card left open after the stage was left): built from the table, or the
+    // table asked for and null until it lands (main.js openAt waits for load()).
+    const m = MEMBER.get(id);
+    if (!m || !m.companion) return null;
+    if (!m.system.full) { loadTable(); return null; }
+    if (!companionCache.has(id)) {
+      const byId = typeof ctx.recordById === 'function' ? ctx.recordById : () => null;
+      companionCache.set(id, companionRecord(m.system, byId(m.system.hostId)));
+    }
+    return companionCache.get(id);
+  }
+  const companionCache = new Map();
+  /** The drawn radius of a member (host, second star or planet) on its stage, scene units; 0 when it is not drawn. */
+  function drawnRadiusUnits(id) {
+    if (!isActive()) return 0;
+    if (id === current.system.hostId) return current.starMesh.scale.x;
+    if (current.companionRecord && id === current.companionRecord.id && current.companionMesh) return current.companionMesh.scale.x;
+    const hit = current.planets.find((x) => x.planet.id === id);
+    return hit ? hit.mesh.scale.x : 0;
+  }
+  /** A star's name on its system's stage: "Kepler-16 A" for a circumbinary host, the companion's own; else null. */
+  function nameOnStage(id) {
+    if (!isActive() || !current.companionRecord) return null;
+    if (id === current.system.hostId) return `${current.system.display} A`;
+    return id === current.companionRecord.id ? current.companionRecord.name : null;
+  }
+
   function stageOfRecord(record) {
     // A system whose rows have not landed has no stage to go to yet (main.js select() fetches them).
     const m = record && systemOfRecordId(record.id);
@@ -814,6 +966,8 @@ export function createSystems(scene, ctx = {}) {
   function arrivalDistanceUnits(record) {
     const m = record && systemOfRecordId(record.id);
     if (!m) return 5;
+    // A second star: from eight of its own radii; the default parked the camera inside Kepler-1647 B (review).
+    if (m.companion && m.system.full) return companionArrivalUnits(m.system) || framingDistanceUnits(m.system.stage);
     if (!m.planet || !m.system.full) return framingDistanceUnits(m.system.stage);
     return (planetRadiusKm(m.planet) / STAGES[m.system.stage].unitKm) * 8;
   }
@@ -876,6 +1030,9 @@ export function createSystems(scene, ctx = {}) {
     overlay: overlayState,
     records,
     drawnPositionOf,
+    recordById,
+    nameOnStage,
+    drawnRadiusUnits,
     pickAll,
     subjectFor,
     stageOfRecord,
