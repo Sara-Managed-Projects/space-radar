@@ -4,15 +4,17 @@
 //   in  { type: 'open', url }                    set.json's address; the worker reads it once
 //   in  { type: 'view', cam: [x, y, z], limit, nodes }   the camera in light-years (ecliptic J2000, the Sun at 0)
 //   in  { type: 'reset' }                        the page made its buffers again: everything is to be sent afresh
+//   in  { type: 'drop', key }                    the page gave this node's slot to another: to be sent again if wanted
 //   out { type: 'set', count, tiles, bytes, bright }   once, when set.json has been read
 //   out { type: 'want', keys }                   the nodes this view holds (scene/stars3dtree.js selectNodes), most needed first
 //   out { type: 'node', key, posLy, absMag, bv, ref, src }   one node's stars, the arrays transferred
 //   out { type: 'error', what }                  set.json did not load: the map keeps HYG
 //
-// A node is fetched at most two at a time, the most needed first; a node a newer view no longer wants is not fetched,
-// and one that arrives after it stopped being wanted is not sent. The page keeps what it was sent (scene/stars3dtiles.js),
-// so the worker remembers nothing but what it has sent and not been told to forget: a 'want' the page drops a node for
-// is the page's to act on. The bytes come through the browser's cache (the files keep their names within a build: the
+// A node is fetched at most two at a time, the most needed first; a node a newer view no longer wants is not fetched, one
+// still on its way is cancelled (an autopilot's flight leaves nodes behind faster than they arrive), and one that arrives
+// after it stopped being wanted is not sent. The page keeps what it was sent until it needs the slot (scene/stars3dtiles.js,
+// least recently wanted first), and says so with 'drop': the worker's `sent` is
+// what the page holds, so flying back past a node it still holds fetches nothing. The bytes come through the browser's cache (the files keep their names within a build: the
 // build stamp in every tile, checked by decodeTile, catches a tile of another, which is fetched once more past the caches).
 
 import { parseSet, decodeTile, TileError } from '../data/tilecloud.js';
@@ -24,7 +26,7 @@ let index = null;
 let opening = null;
 let wanted = [];
 const sent = new Set();
-const inFlight = new Set();
+const inFlight = new Map(); // key -> its AbortController
 
 async function open(url) {
   base = url.slice(0, url.lastIndexOf('/') + 1);
@@ -38,10 +40,11 @@ async function open(url) {
 
 async function fetchNode(i) {
   const t = index.tiles[i];
-  inFlight.add(t.key);
+  const stop = new AbortController();
+  inFlight.set(t.key, stop);
   try {
     const bytes = async (reload) => {
-      const r = await fetch(base + t.path, reload ? { cache: 'reload' } : undefined);
+      const r = await fetch(base + t.path, reload ? { cache: 'reload', signal: stop.signal } : { signal: stop.signal });
       if (!r.ok) throw new Error(`${t.path}: HTTP ${r.status}`);
       return r.arrayBuffer();
     };
@@ -58,9 +61,9 @@ async function fetchNode(i) {
     sent.add(t.key);
     postMessage({ type: 'node', key: t.key, posLy: s.posLy, absMag: s.absMag, bv: s.bv, ref, src }, [s.posLy.buffer, s.absMag.buffer, s.bv.buffer, ref.buffer, src.buffer]);
   } catch (e) {
-    postMessage({ type: 'error', what: String((e && e.message) || e).slice(0, 200), key: t.key });
+    if (!stop.signal.aborted) postMessage({ type: 'error', what: String((e && e.message) || e).slice(0, 200), key: t.key });
   } finally {
-    inFlight.delete(t.key);
+    if (inFlight.get(t.key) === stop) inFlight.delete(t.key); // not a newer fetch of the same node
     pump();
   }
 }
@@ -76,7 +79,7 @@ function pump() {
 function view(msg) {
   wanted = selectNodes(index, msg.cam, { limit: msg.limit, nodes: msg.nodes });
   const keep = new Set(wanted.map((i) => index.tiles[i].key));
-  for (const k of [...sent]) if (!keep.has(k)) sent.delete(k); // the page drops these on 'want'
+  for (const [k, stop] of inFlight) if (!keep.has(k)) stop.abort(); // left behind on the way: not worth the bytes
   postMessage({ type: 'want', keys: [...keep] });
   pump();
 }
@@ -87,6 +90,9 @@ self.onmessage = (e) => {
     opening = open(msg.url).catch((err) => postMessage({ type: 'error', what: String((err && err.message) || err).slice(0, 200) }));
   } else if (msg.type === 'reset') {
     sent.clear(); // the page made its buffers again and holds nothing
+  } else if (msg.type === 'drop') {
+    sent.delete(msg.key); // its slot went to another node (or it found none): fetched again if this view wants it
+    if (index) pump();
   } else if (msg.type === 'view' && opening) {
     opening.then(() => { if (index) view(msg); });
   }
