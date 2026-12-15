@@ -17,15 +17,19 @@
 // the clock is within AT_TCA_MS of the closest approach; scrubbed or played away from it, it is dashed (lineState).
 //
 // AN OBJECT THE MAP DOES NOT HAVE (many SOCRATES pairs are a rocket stage or debris, which no layer of real elements
-// holds): the one there is is selected and the note says which number is missing. Neither: the default view, the clock
-// at the closest approach and the same note. A malformed link: the keys leave the address, one line says so. Nothing
-// throws, and no request is made for a missing object (a later step serves a daily copy of their elements).
+// holds): its elements are asked of the account API's daily copy (GET /elements?n=<a>,<b>, internal elements.py; legal,
+// 15 Dec 2026), which only ever sends the catalogue numbers. Placed from them, it has a marker of its own on the overlay
+// (no layer holds it, so nothing else draws it), the note gives the elements' epoch and credits CelesTrak, and nothing older
+// than MAX_ELEMENT_AGE_MS is placed. Still missing (not in the copy, too old, no answer within ELEMENTS_WAIT_MS): the one
+// there is is selected and the note says which number is missing; neither, the default view, the clock at the closest
+// approach and the same note. A malformed link: the keys leave the address, one line says so. Nothing throws.
 
 import * as THREE from '../../vendor/three.module.min.js';
 import { COPY, t, fmt, timeText } from '../copy/en.js';
 import '../copy/en.ops.js';
 import { parseApproach, parseRangeM, linkInstant } from './urlstate.js';
-import { SOCRATES_CREDIT } from '../data/opsdata.js';
+import { SOCRATES_CREDIT, ELEMENTS_CREDIT } from '../data/opsdata.js';
+import { parseCelestrakGP } from '../data/parsers.js';
 import { sunlitState, sunAndEarthScene } from '../scene/shadow.js';
 
 export const MIN_FRAME_KM = 50;            // the narrowest frame: both markers and a little of the orbit round them
@@ -35,6 +39,33 @@ const FIND_WAIT_MS = 25000;                // how long a link waits for the laye
 const COLOUR = 0xff9f43;                   // the map's accent (css --sr-ember), as the selection's leader; one draw call
 const DIM_ORBIT = 0.18;                    // the selection's orbit line, dimmed while the pair is the subject (it is 0.55)
 const TAG_GAP_PX = 10;                     // the other object's tag, this far right of and above its place
+export const ELEMENTS_URL = 'https://account.spaceradar.ai/v1/api/elements';
+export const ELEMENTS_WAIT_MS = 6000;      // how long a link waits for the elements of an object it does not have
+export const MAX_ELEMENT_AGE_MS = 72 * 3600 * 1000; // never placed from elements older than this (legal, 15 Dec 2026)
+
+/**
+ * Records for catalogue numbers the map does not have, from the account API's daily copy, or [] (no answer, a 404, too
+ * old). Only the numbers go out: no cookie, no account. Each record is marked `meta.linked` and has no layer (none holds it).
+ */
+export async function fetchElements(numbers, { fetchFn = typeof fetch === 'function' ? fetch : null, nowMs = Date.now(), waitMs = ELEMENTS_WAIT_MS } = {}) {
+  const ns = (Array.isArray(numbers) ? numbers : []).filter((n) => Number.isInteger(n) && n > 0).slice(0, 2);
+  if (!ns.length || typeof fetchFn !== 'function') return [];
+  const abort = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = abort ? setTimeout(() => abort.abort(), waitMs) : 0;
+  try {
+    const res = await fetchFn(`${ELEMENTS_URL}?n=${ns.join(',')}`, { credentials: 'omit', mode: 'cors', signal: abort ? abort.signal : undefined });
+    if (!res || !res.ok) return [];
+    const body = await res.json();
+    const rows = body && Array.isArray(body.elements) ? body.elements : [];
+    return parseCelestrakGP(rows, { source: 'celestrak-elements' })
+      .filter((r) => ns.includes(r.meta && r.meta.catalogueNumber) && Number.isFinite(r.epoch) && nowMs - r.epoch <= MAX_ELEMENT_AGE_MS)
+      .map((r) => Object.assign(r, { layer: null, meta: Object.assign(r.meta, { linked: true }) }));
+  } catch {
+    return [];
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
 
 /**
  * How far out the camera stands, km: `times` the separation (four; eight on a phone, whose clear band above the note is a
@@ -113,8 +144,9 @@ export function behindSphere(eye, p, centre, radius) {
 }
 
 /**
- * The note's line. `words` is COPY.ops.reentry; `view` { tcaMs, rangeM (or null), missing: [numbers], nowMs, when, metres }
- * where `when` and `metres` format a time and a whole number (passed in so the test needs no locale). Pure.
+ * The note's line. `words` is COPY.ops.reentry; `view` { tcaMs, rangeM (or null), missing: [numbers], nowMs, when, metres,
+ * linked: [{ n, epochMs }] } where `when` and `metres` format a time and a whole number (passed in so the test needs no
+ * locale), and `linked` are the objects placed from the elements copy, whose epoch is said. Pure.
  */
 export function noteText(words, view) {
   const w = words || {};
@@ -128,6 +160,7 @@ export function noteText(words, view) {
   else line = `${line} ${w.approachDrawn}`;
   // Both in Earth's shadow at the closest approach: why the station is dark. Said, never brightened.
   if (!missing.length && v.shadow) line = `${line} ${w.approachShadow}`;
+  for (const l of Array.isArray(v.linked) ? v.linked : []) line = `${line} ${t(w.approachEpoch, { n: l.n, when: v.when(l.epochMs) })}`;
   if (Number.isFinite(v.nowMs) && v.nowMs - v.tcaMs > OLD_MS) line = `${line} ${w.approachOld}`;
   return line;
 }
@@ -164,6 +197,14 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     const seg = doc.createElementNS(NS, 'line');
     seg.setAttribute('class', 'sr-appr__line');
     svg.appendChild(seg);
+    // The marker of an object placed from the elements copy: no layer draws it (one per end, shown only for such an end).
+    const dots = [0, 1].map(() => {
+      const c = doc.createElementNS(NS, 'circle');
+      c.setAttribute('class', 'sr-appr__dot');
+      c.setAttribute('r', '5');
+      svg.appendChild(c);
+      return c;
+    });
     overlay.appendChild(svg);
     const other = doc.createElement('div');
     other.className = 'sr-appr__tag';
@@ -171,7 +212,7 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     range.className = 'sr-appr__tag sr-appr__tag--range sr-num';
     overlay.appendChild(other);
     overlay.appendChild(range);
-    overlay.parts = { svg, seg, other, range };
+    overlay.parts = { svg, seg, other, range, dots };
     (doc.body || doc.documentElement).appendChild(overlay);
   }
   const _pa = new THREE.Vector3();
@@ -213,9 +254,14 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     const pa = toScreen(ends.a, _pa, rect, earth);
     const pb = toScreen(ends.b, _pb, rect, earth);
     if (!pa || !pb) { hideOverlay(); return; }
-    const { svg, seg, other, range } = overlay.parts;
+    const { svg, seg, other, range, dots } = overlay.parts;
     seg.setAttribute('x1', pa.x.toFixed(1)); seg.setAttribute('y1', pa.y.toFixed(1));
     seg.setAttribute('x2', pb.x.toFixed(1)); seg.setAttribute('y2', pb.y.toFixed(1));
+    [[view.recA, pa], [view.recB, pb]].forEach(([rec, p], i) => {
+      const on = !!(rec && rec.meta && rec.meta.linked);
+      if (on) { dots[i].setAttribute('cx', p.x.toFixed(1)); dots[i].setAttribute('cy', p.y.toFixed(1)); }
+      dots[i].toggleAttribute('hidden', !on);
+    });
     seg.toggleAttribute('data-dashed', state === 'dashed');
     // The other object's end: which end is it depends on which was found first (recA or recB is the primary).
     const end = view.other === view.recB ? pb : pa;
@@ -254,6 +300,8 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
   // The note already says it is a close approach, so its button names the source alone: the full credit ran past a
   // 390 px phone's edge. The title keeps the whole credit line.
   const linked = { text: SOCRATES_CREDIT.text.replace(/^[^:]*:\s*/, ''), href: SOCRATES_CREDIT.href, title: SOCRATES_CREDIT.text };
+  // An object placed from the elements copy: CelesTrak's credit beside SOCRATES's (legal, 15 Dec 2026), named the same way.
+  const elementsCredit = { text: ELEMENTS_CREDIT.text.replace(/^[^:]*:\s*/, ''), href: ELEMENTS_CREDIT.href, title: ELEMENTS_CREDIT.text };
   const findRec = (n) => (typeof ctx.recordById === 'function' ? ctx.recordById(`sat-${n}`) : null);
 
   /** The layer that may still hold a working satellite: CelesTrak's active group, loaded only when something asks. */
@@ -281,14 +329,14 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
       quiet = flying ? 0 : quiet + 1;
       const waited = performance.now() - began;
       if ((quiet < 3 || (!flew && waited < 1500)) && waited < 15000) { requestAnimationFrame(look); return; }
-      if (!view || view.primary !== primary) return;
+      if (!view || view.anchor !== primary) return;
       const ends = pairEnds(ctx.positionOfRecord(primary), ctx.positionOfRecord(other));
       // The camera follows the pair's middle, not the selection: centred on the station, the other end ran under the note
       // (the lead's review of the second pictures, 15 Dec). Played on, the middle moves with both.
       if (typeof rig.follow === 'function') rig.follow(() => midpoint(ctx.positionOfRecord(primary), ctx.positionOfRecord(other)));
       const phone = typeof innerWidth === 'number' && innerWidth < 600;
       rig.flyTo({ distance: frameKm(ends ? ends.len * unitKm : NaN, phone ? 8 : 4) / unitKm, ms: 700 });
-      if (view && view.primary === primary) view.framed = true; // for the look probe: the frame is set
+      if (view && view.anchor === primary) view.framed = true; // for the look probe: the frame is set
     };
     requestAnimationFrame(look);
   }
@@ -326,23 +374,39 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
       recA = recA || findRec(p.a);
       recB = recB || findRec(p.b);
     }
-    const missing = [!recA ? p.a : null, !recB ? p.b : null].filter(Boolean);
+    // The catalogue's record is the one selected; an object it lacks comes from the elements copy (only the numbers go out).
     const primary = recA || recB || null;
-    const otherRec = recA && recB ? (primary === recA ? recB : recA) : null;
-    view = { ...p, rangeM, recA, recB, primary, other: otherRec };
+    if (!recA || !recB) {
+      const got = await fetchElements([!recA ? p.a : null, !recB ? p.b : null].filter(Boolean));
+      if (mine !== seq) return false;
+      const chosenNow = typeof ctx.selected === 'function' ? ctx.selected() : null;
+      if (chosenNow !== chosenBefore) { close(); if (clearKeys) clearKeys(['approach', 'r']); return false; }
+      const of = (n) => got.find((r) => r.meta.catalogueNumber === n) || null;
+      recA = recA || of(p.a);
+      recB = recB || of(p.b);
+    }
+    const missing = [!recA ? p.a : null, !recB ? p.b : null].filter(Boolean);
+    const linkedRecs = [recA, recB].filter((r) => r && r.meta && r.meta.linked);
+    // The other end: the one that is not the selection (recB when both came from the copy and nothing is selected).
+    const otherRec = recA && recB ? (primary === recB ? recA : recB) : null;
+    // Both from the copy: nothing is selected; the camera frames the pair from its first object.
+    const anchor = primary || (otherRec ? recA : null);
+    view = { ...p, rangeM, recA, recB, primary, other: otherRec, anchor };
     const dark = (r) => { try { return sunlitState(r, p.tcaMs) === 'shadow'; } catch { return false; } };
     const text = noteText(words(), {
       tcaMs: p.tcaMs, rangeM, missing, nowMs: Date.now(), shadow: !!(recA && recB && dark(recA) && dark(recB)),
       when: (ms) => `${timeText.utcLong(ms)}, ${timeText.utcTime(ms)}`, metres: (m) => fmt.int(m),
+      linked: linkedRecs.map((r) => ({ n: r.meta.catalogueNumber, epochMs: r.epoch })),
     });
-    say(text, { link: true, hold: true, wrap: true, action: linked });
+    say(text, { link: true, hold: true, wrap: true, action: linked, action2: linkedRecs.length ? elementsCredit : null });
     if (primary) {
       showLayer(recA); showLayer(recB);
       ctx.select(primary, { fly: true });
       dimOrbit(!!otherRec);
       frame(primary, otherRec);
-    } else if (typeof ctx.selected === 'function' && ctx.selected() && typeof ctx.deselect === 'function') {
-      ctx.deselect();
+    } else {
+      if (typeof ctx.selected === 'function' && ctx.selected() && typeof ctx.deselect === 'function') ctx.deselect();
+      if (anchor) frame(anchor, view.other);
     }
     return true;
   }
@@ -356,6 +420,9 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
       && ctx.selected() === view.primary) {
       const keep = view.primary;
       rig.follow(() => ctx.positionOfRecord(keep));
+    } else if (view && view.other && !view.primary && rig && typeof rig.stopFollow === 'function'
+      && !(typeof ctx.selected === 'function' && ctx.selected())) {
+      rig.stopFollow(); // both came from the copy: nothing is selected to follow once the pair is gone
     }
     view = null;
     line.visible = false;
@@ -370,7 +437,7 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     if (!view) return;
     // The visitor chose something else: the approach is over, and the address stops naming it.
     const chosen = typeof ctx.selected === 'function' ? ctx.selected() : null;
-    if (view.primary && chosen && chosen !== view.recA && chosen !== view.recB) { close(); if (clearKeys) clearKeys(['approach', 'r']); return; }
+    if (chosen && chosen !== view.recA && chosen !== view.recB) { close(); if (clearKeys) clearKeys(['approach', 'r']); return; }
     const ends = view.recA && view.recB ? pairEnds(ctx.positionOfRecord(view.recA), ctx.positionOfRecord(view.recB)) : null;
     if (!ends) { line.visible = false; hideOverlay(); return; }
     positions[0] = ends.a.x; positions[1] = ends.a.y; positions[2] = ends.a.z;

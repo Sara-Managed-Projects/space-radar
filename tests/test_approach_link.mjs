@@ -8,7 +8,9 @@
 //   4. the note: SOCRATES's number in it and no other, one missing object named, both missing said, an old one said;
 //   5. open() against a fake map: both found (the first selected, both layers on), one missing, none (nothing selected,
 //      no throw), a malformed link (one line, the keys leave the address); choosing another object ends it;
-//   6. the close-calls rows open the link; the module is never in the boot graph; every new word in all 11 languages.
+//   6. the close-calls rows open the link; the module is never in the boot graph; every new word in all 11 languages;
+//   7. an object the map lacks, from the account API's elements copy: only the numbers asked, never cookies, nothing older
+//      than 72 h placed, the epoch said and CelesTrak credited beside SOCRATES (step 3, 15 Dec 2026).
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readFileSync } from 'node:fs';
@@ -20,6 +22,17 @@ const check = (ok, msg) => { if (!ok) problems.push(msg); };
 
 globalThis.document = globalThis.document || { dispatchEvent() {} };
 globalThis.CustomEvent = globalThis.CustomEvent || class { constructor(type, init) { this.type = type; this.detail = init && init.detail; } };
+// The elements copy (step 3): no test ever reaches the network. 404 unless a test puts an answer here.
+const fetched = [];
+let elementsAnswer = null;
+globalThis.fetch = async (url, init) => {
+  fetched.push({ url: String(url), init });
+  return elementsAnswer ? { ok: true, json: async () => elementsAnswer } : { ok: false, json: async () => ({}) };
+};
+const isoAgo = (h) => new Date(Date.now() - h * 3600_000).toISOString().replace('Z', '');
+const omm = (n, name, epoch) => ({ OBJECT_NAME: name, OBJECT_ID: '1981-053B', EPOCH: epoch, MEAN_MOTION: 15.5, ECCENTRICITY: 0.0005,
+  INCLINATION: 51.6, RA_OF_ASC_NODE: 10, ARG_OF_PERICENTER: 20, MEAN_ANOMALY: 30, EPHEMERIS_TYPE: 0, CLASSIFICATION_TYPE: 'U',
+  NORAD_CAT_ID: n, ELEMENT_SET_NO: 999, REV_AT_EPOCH: 1, BSTAR: 0.0001, MEAN_MOTION_DOT: 0.00001, MEAN_MOTION_DDOT: 0 });
 
 const U = await import(join(JS, 'ui/urlstate.js'));
 const A = await import(join(JS, 'ui/approachlink.js'));
@@ -153,7 +166,7 @@ const reentrySrc = readFileSync(join(JS, 'ui/opsreentry.js'), 'utf8');
 check(/approachHash\(a, b, r\.tcaMs, r\.rangeM\)/.test(reentrySrc) && /onClick: openPair\(r\)/.test(reentrySrc), 'the close-calls rows open the approach link');
 const mainSrc = readFileSync(join(JS, 'main.js'), 'utf8');
 check(!/^import[^;]*approachlink/m.test(mainSrc) && /import\('\.\/ui\/approachlink\.js'\)/.test(mainSrc), 'ui/approachlink.js is loaded only for such a link');
-const NEW = ['approachNote', 'approachNoteNoRange', 'approachMissing', 'approachNone', 'approachOld', 'approachDrawn', 'approachBad', 'approachShadow', 'approachOther', 'approachRange'];
+const NEW = ['approachNote', 'approachNoteNoRange', 'approachMissing', 'approachNone', 'approachOld', 'approachDrawn', 'approachBad', 'approachShadow', 'approachOther', 'approachRange', 'approachEpoch'];
 for (const k of NEW) check(typeof W[k] === 'string' && W[k].length > 0, `en has ${k}`);
 for (const lang of ['es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar']) {
   const src = readFileSync(join(JS, `copy/${lang}.js`), 'utf8');
@@ -186,6 +199,57 @@ for (const lang of ['es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar'])
   check(A.clearTop(150, 26, 30, 60, boxes) === 172, 'the range tag under Back goes just below it');
   check(A.clearTop(300, 26, 30, 60, boxes) === 300, 'the range tag clear of the controls stays at the middle of the line');
   check(A.clearTop(80, 26, 30, 60, [...boxes, { left: 0, top: 100, right: 390, bottom: 120 }]) === 172, 'stacked controls: below the lowest it touches');
+}
+
+// 7. an object the map lacks, from the elements copy
+{
+  fetched.length = 0;
+  elementsAnswer = { elements: [omm(12465, 'SL-3 R/B', isoAgo(6))], credit: { text: 'Orbital data: CelesTrak (T. S. Kelso)' } };
+  const got = await A.fetchElements([12465]);
+  check(got.length === 1 && got[0].id === 'sat-12465' && got[0].meta.linked && got[0].layer === null, 'fetchElements: a record, marked linked, in no layer');
+  check(fetched[0].url === `${A.ELEMENTS_URL}?n=12465` && fetched[0].init.credentials === 'omit', `only the number goes out, no cookie: ${fetched[0].url}`);
+  elementsAnswer = { elements: [omm(12465, 'SL-3 R/B', isoAgo(73))] };
+  check((await A.fetchElements([12465])).length === 0, 'elements older than 72 h are never placed');
+  elementsAnswer = { elements: [omm(99999, 'OTHER', isoAgo(1))] };
+  check((await A.fetchElements([12465])).length === 0, 'elements for a number not asked are refused');
+  elementsAnswer = null;
+  check((await A.fetchElements([12465])).length === 0, 'a 404 is no record, and no throw');
+  check((await A.fetchElements([])).length === 0 && fetched.length === 4, 'nothing asked for no number');
+  const line = A.noteText(W, { tcaMs: TCA, rangeM: 353, missing: [], nowMs: TCA, ...fmtv, linked: [{ n: 12465, epochMs: TCA - 3600_000 }] });
+  check(line.includes(W.approachEpoch.replace('{n}', '12465').split('{when}')[0]) && !line.includes('not on this map'), `the epoch is said: ${line}`);
+
+  // open(): the ISS on the map, the rocket body from the copy
+  elementsAnswer = { elements: [omm(12465, 'SL-3 R/B', isoAgo(6))] };
+  fetched.length = 0;
+  m = fakeMap([25544]);
+  await m.api.open(keys);
+  const v = m.api.view();
+  check(m.ctx.sel && m.ctx.sel.id === 'sat-25544' && v.other && v.other.meta.linked, 'the one on the map is selected, the other placed from the copy');
+  const said = m.said[m.said.length - 1];
+  check(!said.text.includes('not on this map') && said.text.includes('NORAD 12465'), `the note says where the other came from: ${said.text}`);
+  check(said.opts.action2 && said.opts.action2.href === 'https://celestrak.org/' && said.opts.action.href === 'https://celestrak.org/SOCRATES/', 'CelesTrak credited beside SOCRATES');
+  check(fetched.length === 1 && fetched[0].url.endsWith('?n=12465'), 'one request, for the missing number only');
+
+  // both from the copy: nothing selected, the pair still drawn
+  elementsAnswer = { elements: [omm(25544, 'ISS (ZARYA)', isoAgo(2)), omm(12465, 'SL-3 R/B', isoAgo(6))] };
+  m = fakeMap([]);
+  m.ctx.sel = { id: 'sat-1' };
+  await m.api.open(keys);
+  const v2 = m.api.view();
+  check(m.ctx.sel === null && v2.recA && v2.recB && v2.other === v2.recB && v2.anchor === v2.recA, 'both from the copy: nothing selected, the pair is the subject');
+  m.api.update();
+  check(m.api.active(), 'and it stays open with nothing selected');
+  m.ctx.sel = { id: 'sat-7' };
+  m.api.update();
+  check(!m.api.active(), 'until the visitor chooses something');
+
+  // the copy has neither: as before, the note names what is missing; with everything on the map, nothing is asked
+  elementsAnswer = null;
+  fetched.length = 0;
+  m = fakeMap([25544, 12465]);
+  await m.api.open(keys);
+  check(fetched.length === 0, 'both on the map: no request at all');
+  check(!m.said[m.said.length - 1].opts.action2, 'and no elements credit');
 }
 
 if (problems.length) {

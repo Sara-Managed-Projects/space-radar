@@ -3046,6 +3046,9 @@ html.sr-trip-mode.sr-phone[data-sheet='full'] .sr-toast {
 .sr-appr__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sr-appr__line { stroke: var(--sr-ember); stroke-width: 2; stroke-linecap: round; }
 .sr-appr__line[data-dashed] { stroke-dasharray: 6 6; }
+/* An object placed from the elements copy (ui/approachlink.js): no layer draws it, so the overlay marks it. */
+.sr-appr__dot { fill: var(--sr-ember); stroke: var(--sr-space); stroke-width: 1.5; }
+.sr-appr__dot[hidden] { display: none; }
 .sr-appr__tag {
   position: absolute;
   left: 0;

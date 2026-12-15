@@ -5232,7 +5232,11 @@ def main() -> int:
                 fail(where, f"`content_max_age` is set but harvest/parsers/{parser}.py has no newest(body) "
                             f"to read the body's own dates with")
         outputs = s.get("outputs")
-        if not outputs or not isinstance(outputs, list):
+        if s.get("harvest") is False:
+            # read by our account service, never by a runner: it publishes nothing (registry/sources.yaml celestrak-elements)
+            if outputs != []:
+                fail(where, "`harvest: false` publishes nothing: `outputs: []`")
+        elif not outputs or not isinstance(outputs, list):
             fail(where, "no `outputs:` list")
         if not s.get("attribution"):
             fail(where, "no attribution line -- it goes on the card, not in a footer")

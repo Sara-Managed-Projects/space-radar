@@ -171,6 +171,8 @@ def run_source(store, source: Source, prev: snap.Entry, *, now: datetime, dry_ru
 
     if not source.enabled:
         return done(_carry(prev, status="skipped", error="disabled in registry (enabled: false)"))
+    if source.extra.get("harvest") is False:  # read by our account service, never by a runner (registry/sources.yaml)
+        return done(_carry(prev, status="skipped", error="read server-side by the account service (harvest: false)"))
     secret = source.secret
     if secret and not env.get(secret):
         return done(_carry(prev, status="skipped", error=f"secret {secret} is not set; the source is skipped, not failed"))

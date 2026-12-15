@@ -7225,6 +7225,7 @@ COPY.ops = {
     "approachOld": "यह कुछ दिन पहले की बात है; तब से कक्षाएँ बदल चुकी हैं।",
     "approachDrawn": "नक्शा दोनों को सार्वजनिक कक्षाओं से बनाता है, जो कई किलोमीटर तक अलग हो सकती हैं।",
     "approachShadow": "इस क्षण दोनों पृथ्वी की छाया में हैं।",
+    "approachEpoch": "NORAD {n} की स्थिति CelesTrak के {when} के कक्षीय तत्वों से है।",
     "approachOther": "{name} · NORAD {n}",
     "approachRange": "{m} मी",
     "approachBad": "यह नक्शा उस नज़दीकी पहुँच वाले लिंक को नहीं पढ़ सकता।",
