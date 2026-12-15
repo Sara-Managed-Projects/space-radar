@@ -77,7 +77,7 @@ export function createSceneNote(ctx) {
   let said = null;
 
   function check() {
-    root.classList.toggle('sr-scenenote--wrap', !!said && saidWrap);
+    if (root.classList) root.classList.toggle('sr-scenenote--wrap', !!said && saidWrap);
     if (said) {
       text.textContent = said;
       text.title = '';
