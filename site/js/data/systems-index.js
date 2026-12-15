@@ -798,7 +798,8 @@ export const SYSTEM_INDEX = [
 {
 "id": "exo-kepler-16-b"
 }
-]
+],
+"binary": true
 },
 {
 "id": "kelt-9",
@@ -1180,7 +1181,8 @@ export const SYSTEM_INDEX = [
 {
 "id": "exo-kepler-1647-b"
 }
-]
+],
+"binary": true
 },
 {
 "id": "wasp-17",

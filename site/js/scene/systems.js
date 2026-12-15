@@ -137,6 +137,8 @@ export function registerSystems(rows, full = true) {
     BY_STAGE.set(s.stage, s);
     MEMBER.set(s.hostId, { system: s, planet: null });
     for (const p of s.planets) MEMBER.set(p.id, { system: s, planet: p });
+    // A binary's second star (companionRecord): known by id from the index on, so a link or a card can find its stage.
+    if (s.binary) MEMBER.set(companionIdOf(s), { system: s, planet: null, companion: true });
     for (const n of [s.host, s.display, ...(s.aliases || [])]) if (n) BY_NAME.set(nameKey(n), s);
     setSystemOrigin(s.stage, hostPositionKm(s));
   }
@@ -233,6 +235,13 @@ export function companionRecord(system, host) {
       sources: (b.sources || []).map((x) => ({ what: x.what, url: x.url })),
     },
   };
+}
+
+/** Where a second star is met from: eight of its own radii (the planets' rule), in its stage's units. */
+export function companionArrivalUnits(system) {
+  const c = system && system.binary && system.binary.companion;
+  const unit = system && STAGES[system.stage] ? STAGES[system.stage].unitKm : 0;
+  return c && unit > 0 ? (c.radiusSuns * SUN_RADIUS_KM * 8) / unit : null;
 }
 
 export function systemForStage(stageId) {
@@ -843,7 +852,26 @@ export function createSystems(scene, ctx = {}) {
   /** The system stage a record is drawn on, or null: a planet with a system row, or its host. */
   /** The second star's record while its system is the stage (main.js recordById asks), else null. */
   function recordById(id) {
-    return current && current.companionRecord && current.companionRecord.id === id ? current.companionRecord : null;
+    if (current && current.companionRecord && current.companionRecord.id === id) return current.companionRecord;
+    // Off its stage (a link, a bookmark, a card left open after the stage was left): built from the table, or the
+    // table asked for and null until it lands (main.js openAt waits for load()).
+    const m = MEMBER.get(id);
+    if (!m || !m.companion) return null;
+    if (!m.system.full) { loadTable(); return null; }
+    if (!companionCache.has(id)) {
+      const byId = typeof ctx.recordById === 'function' ? ctx.recordById : () => null;
+      companionCache.set(id, companionRecord(m.system, byId(m.system.hostId)));
+    }
+    return companionCache.get(id);
+  }
+  const companionCache = new Map();
+  /** The drawn radius of a member (host, second star or planet) on its stage, scene units; 0 when it is not drawn. */
+  function drawnRadiusUnits(id) {
+    if (!isActive()) return 0;
+    if (id === current.system.hostId) return current.starMesh.scale.x;
+    if (current.companionRecord && id === current.companionRecord.id && current.companionMesh) return current.companionMesh.scale.x;
+    const hit = current.planets.find((x) => x.planet.id === id);
+    return hit ? hit.mesh.scale.x : 0;
   }
   /** A star's name on its system's stage: "Kepler-16 A" for a circumbinary host, the companion's own; else null. */
   function nameOnStage(id) {
@@ -853,7 +881,6 @@ export function createSystems(scene, ctx = {}) {
   }
 
   function stageOfRecord(record) {
-    if (record && current && current.companionRecord && record.id === current.companionRecord.id) return current.system.stage;
     // A system whose rows have not landed has no stage to go to yet (main.js select() fetches them).
     const m = record && systemOfRecordId(record.id);
     return m && m.system.full ? m.system.stage : null;
@@ -935,6 +962,8 @@ export function createSystems(scene, ctx = {}) {
   function arrivalDistanceUnits(record) {
     const m = record && systemOfRecordId(record.id);
     if (!m) return 5;
+    // A second star: from eight of its own radii; the default parked the camera inside Kepler-1647 B (review).
+    if (m.companion && m.system.full) return companionArrivalUnits(m.system) || framingDistanceUnits(m.system.stage);
     if (!m.planet || !m.system.full) return framingDistanceUnits(m.system.stage);
     return (planetRadiusKm(m.planet) / STAGES[m.system.stage].unitKm) * 8;
   }
@@ -999,6 +1028,7 @@ export function createSystems(scene, ctx = {}) {
     drawnPositionOf,
     recordById,
     nameOnStage,
+    drawnRadiusUnits,
     pickAll,
     subjectFor,
     stageOfRecord,

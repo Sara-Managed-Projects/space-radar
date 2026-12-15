@@ -471,7 +471,8 @@ export function createHud(ctx, host) {
     }
     // A planet host on its system's stage (scene/systems.js): its sphere, at its true radius.
     if (record.klass === 'star' && ctx.systems && ctx.systems.active && typeof ctx.systems.starRadiusUnits === 'function' && ctx.systems.drawnPositionOf && ctx.systems.drawnPositionOf(record.id)) {
-      const r = ctx.systems.starRadiusUnits();
+      // Its own drawn sphere: a binary's second star is not the host's size (public #1713 review).
+      const r = typeof ctx.systems.drawnRadiusUnits === 'function' ? ctx.systems.drawnRadiusUnits(record.id) || ctx.systems.starRadiusUnits() : ctx.systems.starRadiusUnits();
       if (r > 0) return projectedDiameterPx(r, dist, f, vh);
     }
     const heroes = ctx.heroes;

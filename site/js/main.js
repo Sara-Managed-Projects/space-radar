@@ -3919,6 +3919,7 @@ function openTrip(ctx, st) {
  * anything a person might have typed, and never lets `m1` run on into M10.
  */
 let linkWaitSeq = 0;
+const companionWaited = new Set();
 function openAt(ctx, id, how = null) {
   const text = String(id || '').trim();
   // A link that names a deep-sky object or a far one: the deep sky's module comes beside its layers, not after them.
@@ -3926,6 +3927,13 @@ function openAt(ctx, id, how = null) {
   // Everything a link's record may be in that is not here at boot (OFF THE FIRST VISIT; 0079 r15-a45: a pulsar or a cluster too).
   const loadLater = () => ctx.loadAfterFirstVisit().then(() => ctx.loadMoreCatalogues());
   let record = text ? ctx.recordById(text) : null;
+  // A binary's second star (scene/systems.js companionRecord, public #1713) is built from the systems' table, which comes
+  // late: the table is fetched, and the link is read again once (companionWaited), before anything else is tried.
+  if (!record && !how && /^companion-/.test(text) && !companionWaited.has(text) && ctx.systems && typeof ctx.systems.load === 'function') {
+    companionWaited.add(text);
+    Promise.resolve(ctx.systems.load()).then(() => openAt(ctx, id, how), () => openAt(ctx, id, how));
+    return;
+  }
   if (!record && text && !how) {
     import('./ui/resolveid.js').then((m) => openAt(ctx, id, m), () => openAt(ctx, id, { resolveId: () => null }));
     return;

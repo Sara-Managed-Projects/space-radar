@@ -63,6 +63,8 @@ def render_index(doc: dict) -> list:
         row = base(s)
         row["why"] = s.get("why")
         row["planets"] = [{"id": p["id"]} for p in s["planets"]]
+        if s.get("binary"):
+            row["binary"] = True  # a second star: its record id is known before the table lands (public #1713)
         out.append(row)
     return [("Which stars have a stage of their own, and which records are their planets.", "SYSTEM_INDEX", out)]
 

@@ -45,7 +45,8 @@ check(S.companionIdOf(plain) === null && S.companionRecord(plain, null) === null
 const rows = C.companionRows(r);
 const get = (label) => (rows.find(([l]) => l === label) || [])[1];
 const R = COPY.starSystem.rows;
-check(get(R.starTemperature) && get(R.starTemperature).includes('3') && get(R.starTemperature).includes(COPY.starSystem.companionDerived.trim().slice(0, 10)), `temperature, said to be a model value: "${get(R.starTemperature)}"`);
+check((get(R.starTemperature) || '').includes('3') && (get(R.starTemperature) || '').endsWith(COPY.starSystem.companionDerived), `temperature, said to be a model value: "${get(R.starTemperature)}"`);
+check(!C.companionRows(r2).find(([l]) => l === R.starTemperature)[1].endsWith(COPY.starSystem.companionDerived), 'and a measured one is not');
 check(!!get(R.starWidth) && !!get(R.starMass) && get(R.starGlow) === COPY.starSystem.starGlowValue, 'width, mass and glow');
 check(/41\.1|41\.08|41/.test(get(R.orbitAroundA) || '') && /0\.226|0\.23/.test(get(R.orbitAroundA) || ''), `its orbit round A: "${get(R.orbitAroundA)}"`);
 check(/arxiv\.org\/abs\/2505\.19718/.test(get(COPY.card.rows.source) || '') && !/https?:/.test(get(COPY.card.rows.source) || ''), `read from: "${get(COPY.card.rows.source)}"`);
@@ -69,6 +70,30 @@ check(/const name = onStage \|\| shown\[i\];/.test(labels), 'the labels say A an
 check(/\(c\.record\.klass === 'exoplanet' \|\| c\.record\.klass === 'star'\) && ctx\.systems && ctx\.systems\.active/.test(labels), "each star's label dot on its own star, as each planet's is");
 const cards = readFileSync(join(ROOT, 'site/js/ui/cards.js'), 'utf8');
 check(/if \(record && record\.meta && record\.meta\.companionOf\) return companionRows\(record\);/.test(cards), "the card's rows are the companion's own");
+
+// 4. OFF ITS STAGE (review of the first draft): a link, a bookmark, a card left open after the stage was left.
+{
+  const { SYSTEM_INDEX } = await imp('site/js/data/systems-index.js');
+  const idx = SYSTEM_INDEX.find((x) => x.id === 'kepler-16');
+  check(idx && idx.binary === true, 'the index says Kepler-16 has a second star, before the table lands');
+  S.registerSystems(SYSTEMS_TABLE, true);
+  const m = S.systemOfRecordId('companion-kepler-16');
+  check(m && m.companion && m.system.stage === 'system-kepler-16', "its id is a member of its system: the card's Fly to it and the links find the stage");
+  check(S.systemOfRecordId('companion-kepler-1647') && S.systemOfRecordId('companion-kepler-1647').companion, 'Kepler-1647 B too');
+  // Met from eight of its own radii, never inside it (the default 5 units was inside Kepler-1647 B, 0.97 Sun radii).
+  const STAGE = await imp('site/js/scene/stage.js');
+  for (const sys of [k16, k1647]) {
+    const unit = STAGE.STAGES[sys.stage].unitKm;
+    const rUnits = (sys.binary.companion.radiusSuns * S.SUN_RADIUS_KM) / unit;
+    const d = S.companionArrivalUnits(sys);
+    check(d > rUnits * 7.9 && d < rUnits * 8.1, `${sys.display} B is met from ${(d / rUnits).toFixed(1)} of its radii`);
+  }
+  const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
+  check(/if \(!record && !how && \/\^companion-\/\.test\(text\) && !companionWaited\.has\(text\)/.test(main), "a link to it waits for the systems' table once");
+  check(/if \(!m\.system\.full\) \{ loadTable\(\); return null; \}/.test(src) && /companionCache\.set\(id, companionRecord\(m\.system/.test(src), 'off its stage it is built from the table, or the table is asked for');
+  const hud = readFileSync(join(ROOT, 'site/js/ui/hud.js'), 'utf8');
+  check(/ctx\.systems\.drawnRadiusUnits\(record\.id\)/.test(hud), "its selection box is its own size, not the host's");
+}
 
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1); }
 console.log(`system companions ok: ${r.name} and ${r2.name} are records with their measured numbers and papers, their own cards, named A and B on the stage beside their own stars`);
