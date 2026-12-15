@@ -2043,11 +2043,15 @@ export const COPY = {
     "earthshinePlain": "D’ici là, le sol est éclairé par la lumière cendrée, la lumière de la Terre elle-même.",
     "farSide": "La Terre est sous l’horizon de ce site, aucune lumière cendrée ne l’atteint : la nuit est noire.",
     "go": "Aller au lever du Soleil",
-    "goTitle": "Avancer l’horloge jusqu’au prochain lever du Soleil sur ce site"
+    "goTitle": "Avancer l’horloge jusqu’au prochain lever du Soleil sur ce site",
+    "short": "Il fait nuit ici : le Soleil se lève {when}.",
+    "shortUnknown": "Il fait nuit ici : le Soleil est sous l’horizon."
   },
   "inShadow": {
     "line": "Dans l’ombre de {planet} jusqu’à {time}, heure locale ({when}) : {planet} cache le Soleil, {name} est dans le noir.",
-    "lineLong": "Dans l’ombre de {planet} : {planet} cache le Soleil, {name} est dans le noir."
+    "lineLong": "Dans l’ombre de {planet} : {planet} cache le Soleil, {name} est dans le noir.",
+    "short": "Dans le noir : dans l’ombre de {planet} jusqu’à {time}, heure locale.",
+    "shortLong": "Dans le noir : dans l’ombre de {planet}."
   },
   "frame": {
     "label": "Tourner avec",

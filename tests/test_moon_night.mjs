@@ -78,7 +78,7 @@ check(C.nightBlock({ id: 'x', klass: 'site', meta: { world: 'mars', latDeg: 1, l
 check(C.nightBlock({ id: 'x', klass: 'satellite', meta: {} }, {}) === null, 'not a site: none');
 const csrc = read('site/js/ui/cards.js');
 const nsrc = readFileSync(join(ROOT, 'site/js/ui/cardnight.js'), 'utf8');
-check(/const night = nightBlock\(record, ctx\);/.test(csrc) && /import\('\.\/cardnight\.js'\)/.test(csrc) && /data-action', 'go-sunrise'/.test(nsrc), 'the card builds the block from ui/cardnight.js, fetched for a site on the Moon, with Go to sunrise');
+check(/const night = nightBlock\(record, ctx, why\);/.test(csrc) && /import\('\.\/cardnight\.js'\)/.test(csrc) && /data-action', 'go-sunrise'/.test(nsrc), 'the card builds the block from ui/cardnight.js, fetched for a site on the Moon, with Go to sunrise');
 const KEYS = ['line', 'unknown', 'earthshine', 'earthshinePlain', 'farSide', 'go', 'goTitle'];
 const en = (await imp('site/js/copy/en.night.js'));
 const enNight = (en.COPY_LATER || en.default || {}).night || (await imp('site/js/copy/en.js')).COPY.night;

@@ -56,7 +56,7 @@ export function shadowAt(id, tMs) {
  * `el` is the card's element maker. Returns {paint, stop} (paint(tMs) for the test).
  */
 export const TICK_MS = 1000;
-export function fillShadow(box, record, ctx, el) {
+export function fillShadow(box, record, ctx, el, why = null) {
   const S = COPY.inShadow;
   if (!S || !record) return null;
   const id = String(record.id);
@@ -71,7 +71,7 @@ export function fillShadow(box, record, ctx, el) {
       const found = shadowAt(id, tNow);
       s = found ? { ...found, fromMs: tNow } : null;
     }
-    if (!s) { box.hidden = true; return null; }
+    if (!s) { box.hidden = true; if (why) why.hidden = true; return null; }
     const bodies = (COPY.sky && COPY.sky.bodies) || {};
     const planet = bodies[s.parent] || (ROW.get(s.parent) || {}).display || s.parent;
     const name = record.name || id;
@@ -79,6 +79,11 @@ export function fillShadow(box, record, ctx, el) {
       ? t(S.line, { planet, name, time: timeText.hhmm(s.untilMs), when: inWords(s.untilMs - tNow) })
       : t(S.lineLong, { planet, name });
     box.hidden = false;
+    // ... and in a few words under the card's numbers (ui/cards.js `why`), where a phone shows it without a scroll.
+    if (why && S.short) {
+      why.textContent = s.untilMs ? t(S.short, { planet, time: timeText.hhmm(s.untilMs) }) : t(S.shortLong, { planet });
+      why.hidden = false;
+    }
     return s;
   };
   const stop = () => { if (timer) clearInterval(timer); timer = 0; };

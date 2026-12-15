@@ -1954,11 +1954,15 @@ export const COPY = {
     "earthshinePlain": "在此之前，地面由地照，即地球自身的光照亮。",
     "farSide": "地球在此地的地平线下，地照照不到这里：夜是黑的。",
     "go": "跳到日出",
-    "goTitle": "把时钟调到此地的下一次日出"
+    "goTitle": "把时钟调到此地的下一次日出",
+    "short": "此地正值黑夜：太阳{when}升起。",
+    "shortUnknown": "此地正值黑夜：太阳在地平线以下。"
   },
   "inShadow": {
     "line": "处于{planet}的阴影中，直到你当地时间{time}（{when}）：{planet}挡住了太阳，{name}一片黑暗。",
-    "lineLong": "处于{planet}的阴影中：{planet}挡住了太阳，{name}一片黑暗。"
+    "lineLong": "处于{planet}的阴影中：{planet}挡住了太阳，{name}一片黑暗。",
+    "short": "一片黑暗：处于{planet}的阴影中，直到你当地时间{time}。",
+    "shortLong": "一片黑暗：处于{planet}的阴影中。"
   },
   "frame": {
     "label": "随它转动",

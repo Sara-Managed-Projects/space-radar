@@ -1893,10 +1893,14 @@ export const COPY = {
     farSide: "La Tierra está bajo el horizonte de este lugar y no le llega luz cenicienta: la noche es oscura.",
     go: "Ir al amanecer",
     goTitle: "Llevar el reloj al próximo amanecer en este lugar",
+    short: "Es de noche aquí: el Sol sale {when}.",
+    shortUnknown: "Es de noche aquí: el Sol está bajo el horizonte.",
   },
   inShadow: {
     line: "En la sombra de {planet} hasta las {time}, hora local ({when}): {planet} tapa el Sol y {name} queda a oscuras.",
     lineLong: "En la sombra de {planet}: {planet} tapa el Sol y {name} queda a oscuras.",
+    short: "A oscuras: en la sombra de {planet} hasta las {time}, hora local.",
+    shortLong: "A oscuras: en la sombra de {planet}.",
   },
   "frame": {
     "label": "Girar con él",
