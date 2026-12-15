@@ -2191,7 +2191,7 @@ export async function boot({ setStatus } = {}) {
         if (!at) { said('no position'); return; }
         if (!siteUp) siteUp = camera.up.clone();
         camera.up.set(a.up.x, a.up.y, a.up.z);
-        cameraRig.flyTo({ targetScene: at, distance: used * a.distanceK, offset: a.offset, ms: 900, targetDelay: 0 });
+        cameraRig.flyTo({ targetScene: at, distance: a.distanceUnits > 0 ? a.distanceUnits : used * a.distanceK, offset: a.offset, ms: 900, targetDelay: 0 });
         said('low');
       };
       requestAnimationFrame(step);

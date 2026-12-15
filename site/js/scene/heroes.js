@@ -303,6 +303,41 @@ export function altitudeCapApplies(record) {
  * stage's close view, nor a lander framed from 30 km (its budget asks about 4 km). Pure.
  */
 export const GROUND_REACH_KM = 5;
+
+/**
+ * A THING ON THE GROUND WITH A KNOWN SIZE IS DRAWN AT THAT SIZE (public #1722). The pixel budget drew Goldstone's 70 m
+ * dish at whatever width 260 px came to, so a view a kilometre off showed it several times too large over the desert
+ * (the lead's review of #1691). A ground record whose real size is known -- a dish's `diameter_m` from
+ * registry/sites.yaml (meta.diameterM), or a file's own `spanM` in scene/realmodels.js (the launch platform) -- is
+ * scaled so the model's largest dimension is that many metres, whatever the camera's distance. From orbit that is under
+ * a pixel and the dot and label carry it (modelShareByPixels), as the 5 km cap above already arranged. Pure.
+ */
+export function trueSpanM(record, real) {
+  const m = record && record.meta && Number(record.meta.diameterM);
+  if (m > 0) return m;
+  const s = real && Number(real.spanM);
+  return s > 0 ? s : 0;
+}
+/** The scale that draws a model `spanUnits` across (its largest dimension, unscaled) at `spanM` metres. Pure; 0 when either is unknown. */
+export function trueGroundScale(spanM, spanUnits, unitKm) {
+  if (!(spanM > 0) || !(spanUnits > 0) || !(unitKm > 0)) return 0;
+  return (spanM / 1000 / unitKm) / spanUnits;
+}
+/** The largest side of a model's box, unscaled, in model units: what `spanM` names. */
+const _spanBox = new THREE.Box3();
+const _spanSize = new THREE.Vector3();
+function unitSpanOf(obj) {
+  obj.updateMatrixWorld(true);
+  _spanBox.makeEmpty();
+  obj.traverse((n) => {
+    if (!n.isMesh || n.userData.noReach) return;
+    for (let p = n; p && p !== obj; p = p.parent) if (!p.visible) return;
+    _spanBox.expandByObject(n);
+  });
+  if (_spanBox.isEmpty()) return 0;
+  _spanBox.getSize(_spanSize);
+  return Math.max(_spanSize.x, _spanSize.y, _spanSize.z);
+}
 /**
  * ONLY FROM FAR AWAY. Zoomed out by hand from a thing on the Moon, the selection keeps its size (internal #340,
  * tests/test_flight_size.mjs: 150 km from Charlie Duke's photograph): the cap is for a camera out in orbit, framing a
@@ -878,6 +913,9 @@ export function createHeroes(scene, ctx) {
         // after the line below would return a reach already multiplied by the drawn scale -- and
         // the clearance cap would then be computed from a number in the wrong units entirely.
         entry.reach = unitReachOf(clone);
+        // A ground site of known size (trueSpanM): measured here, unscaled, as the reach is.
+        entry.spanM = altitudeCapApplies(record) ? 0 : trueSpanM(record, real);
+        entry.spanUnits = entry.spanM > 0 ? unitSpanOf(clone) : 0;
         if (standsOnBareGround(record, clone)) addContactShadow(clone, entry.reach);
         if (standsOnBareGround(record, clone)) {
           const patch = addGroundPatch(clone, record, entry.reach);
@@ -1064,7 +1102,9 @@ export function createHeroes(scene, ctx) {
       // The model may not exist yet on the frame it is first considered; half a unit is the
       // convention every shape is built to, and this only decides which neighbour is hidden.
       const reach = (live.get(c.record.id) || {}).reach || 0.5;
-      c.drawnRadius = groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, reach, nearAlt(c)), reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits()) * reach; // how far it reaches, in world units
+      const was2 = live.get(c.record.id);
+      const trueS = was2 ? trueGroundScale(was2.spanM, was2.spanUnits, stage.unitKm) : 0;
+      c.drawnRadius = trueS > 0 ? trueS * reach : groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, reach, nearAlt(c)), reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits()) * reach; // how far it reaches, in world units
       const swallowedBy = c.forced ? null : kept.find((k) => k.pos.distanceTo(c.pos) < k.drawnRadius);
       if (swallowedBy) {
         hidden.push({ record: c.record, insideOf: swallowedBy.record });
@@ -1199,7 +1239,8 @@ export function createHeroes(scene, ctx) {
       // The pixel budget candidates() worked out: the selected size or the plain one, by the flight's share, eased.
       const px = c.px > 0 ? c.px : heroPixels(c.record, c.record.id === selectedId, selectedPx, groundPx);
       entry.pxBudget = px;
-      const size = groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c)), entry.reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits());
+      const trueS = trueGroundScale(entry.spanM, entry.spanUnits, stage.unitKm);
+      const size = trueS > 0 ? trueS : groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c)), entry.reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits());
       obj.scale.setScalar(size);
       entry.px = c.d > 0 ? (2 * (entry.reach || 0.5) * size / c.d) * (h / 2) * f : 0;
 
@@ -1379,7 +1420,10 @@ export function createHeroes(scene, ctx) {
       const q = entry.obj.getWorldQuaternion(new THREE.Quaternion());
       const up = new THREE.Vector3(0, 1, 0).applyQuaternion(q).normalize();
       const offset = new THREE.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)).applyQuaternion(q).normalize();
-      return { offset: { x: offset.x, y: offset.y, z: offset.z }, up: { x: up.x, y: up.y, z: up.z }, distanceK: Number(a.distanceK) || 0.6 };
+      // `spans` (public #1722): a site drawn at its real size is met from that many of its own widths, whatever the
+      // flight's distance was (the Earth's ground is flown to from 3 000 km, scene/framing.js groundDistanceKm).
+      const distanceUnits = Number(a.spans) > 0 && entry.spanM > 0 ? (Number(a.spans) * entry.spanM) / 1000 / stage.unitKm : 0;
+      return { offset: { x: offset.x, y: offset.y, z: offset.z }, up: { x: up.x, y: up.y, z: up.z }, distanceK: Number(a.distanceK) || 0.6, distanceUnits };
     },
     drawnOpacity(id) {
       const entry = live.get(id);
