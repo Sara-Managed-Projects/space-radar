@@ -2029,12 +2029,18 @@ export const REAL_MODELS = {
     // THE DISH IS WHITE (12 Dec 2026, the lead's review of #1691): NASA's file carries no colours of its own, so it fell back to
     // the site class colour and Goldstone's 70 m antenna was drawn salmon. The Deep Space Network's antennas are painted
     // white (NASA's photographs of DSS-14, DSS-43 and DSS-63); a light grey, not pure white, which glares on the ramp.
-    dish: { file: 'dsn70.glb', colour: 'site', tint: '#D9DDE2', name: 'a Deep Space Network antenna', generic: true },
+    // `arrive` (public #1722): met low and oblique, 18 degrees over its ground and eight of its own widths off (560 m for a 70 m
+    // dish), its ground's up the screen's, so the dish and the horizon are both in the picture. Not lower: the Earth's day map is
+    // about 5 km to a pixel (scene/framing.js GROUND_KM_PER_PX), and ground filling the frame at eye level is a blur.
+    dish: { file: 'dsn70.glb', colour: 'site', tint: '#D9DDE2', name: 'a Deep Space Network antenna', generic: true, arrive: { elevationDeg: 18, fromDeg: 200, spans: 8 } },
     // Every launch pad the app draws -- 17 today and more with each Launch Library refresh -- was
     // a procedural block. NASA's mobile launcher platform is a steel deck on posts with a flame
     // opening: it reads as "launch platform" rather than as one particular pad, which is what a
     // default has to do. (The *assembled* variant was rejected: its tower is unmistakably LC-39B.)
-    pad: { file: 'pad.glb', colour: 'site', name: 'a launch pad', generic: true },
+    // `spanM` (public #1722): the file is a Shuttle-era mobile launcher platform, drawn at its own size on the ground (scene/heroes.js
+    // trueSpanM). Wikipedia, "Mobile launcher platform", read 2026-12-15: each "measured 160 by 135 feet (49 by 41 m), and was 25 feet
+    // (7.6 m) high". 49 m is the deck's longer side, the file's largest dimension.
+    pad: { file: 'pad.glb', colour: 'site', name: 'a launch pad', generic: true, spanM: 49, arrive: { elevationDeg: 18, fromDeg: 200, spans: 8 } },
     // A landing site's own `shape:` (registry/sites.yaml, carried as meta.siteShape). Before
     // these two rows every surface site outside `bySite` matched nothing here and was drawn by
     // BUILDERS.site.default, which is buildSitePad -- a slab with a tower and a swing arm -- under
@@ -2071,7 +2077,8 @@ export const REAL_MODELS = {
     'viking-2': { file: 'viking-lander.glb', colour: 'site', name: 'Viking 2 lander' },
     // DSS-25 is a 34-metre dish and was being drawn with the 70-metre model. A correctness fix:
     // the two antennas do not look alike and the card names the size.
-    'dss-25': { file: 'dsn34.glb', colour: 'site', name: 'a 34-metre Deep Space Network antenna' },
+    // Its 34 m from registry/sites.yaml `diameter_m` (scene/heroes.js trueSpanM), met as the 70 m dish is (#1722).
+    'dss-25': { file: 'dsn34.glb', colour: 'site', name: 'a 34-metre Deep Space Network antenna', arrive: { elevationDeg: 18, fromDeg: 200, spans: 8 } },
     // 0077 W1-c: begin
     // SURVEYOR IS A FILE OF ITS OWN since release 1.3.0 (public #267): built in code from NSSDCA's metres
     // and Apollo 12's photographs of Surveyor 3 (registry/models.yaml `surveyor`, `surveyor-3`). The
@@ -2161,8 +2168,11 @@ export const REAL_MODELS = {
     // THE RECORD IS THE PAD (internal #478): `displayName` titles its card and its label by the
     // place, on every date; `name` is the vehicle the model is of, for the line that says what is
     // drawn, and the row's own sentence names the rocket.
-    'saturn-v-lc-39a': { file: 'saturn-v.glb', colour: 'rocket', name: 'Saturn V', displayName: 'Launch Complex 39A' },
-    'shuttle-lc-39b': { file: 'shuttle-stack.glb', colour: 'rocket', name: 'Space Shuttle', displayName: 'Launch Complex 39B' },
+    // `spanM` (#1722): the rocket's height, its file's largest dimension. Wikipedia, "Saturn V", read 2026-12-15, the infobox:
+    // "Height 111 m (363 ft)". Met from five of its heights off: a tall thing needs fewer widths than a dish to fill the screen.
+    'saturn-v-lc-39a': { file: 'saturn-v.glb', colour: 'rocket', name: 'Saturn V', displayName: 'Launch Complex 39A', spanM: 111, arrive: { elevationDeg: 18, fromDeg: 200, spans: 5 } },
+    // `spanM` (#1722): Wikipedia, "Space Shuttle", read 2026-12-15, the infobox: "Height 56 m (184 ft) (stacked vehicle height)".
+    'shuttle-lc-39b': { spanM: 56, arrive: { elevationDeg: 18, fromDeg: 200, spans: 6 }, file: 'shuttle-stack.glb', colour: 'rocket', name: 'Space Shuttle', displayName: 'Launch Complex 39B' },
     'apollo-11': { file: 'lunar-module.glb', colour: 'site', name: 'Apollo 11 lunar module' },
     // 14 and 16 arrived with the odd-things layer -- registry/oddities.yaml anchors the golf
     // balls and Duke's photograph on them -- and fell through to BUILDERS.site.default, which is

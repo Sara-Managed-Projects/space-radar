@@ -1833,6 +1833,7 @@ export async function boot({ setStatus } = {}) {
       && !['star', 'exoplanet', 'dso', 'exotic'].includes(record.klass)
       && !(record.klass === 'world' && record.id === 'sun' && isLadderStage(stage.worldId))) ctx.setStage('earth');
     selected = record;
+    if (ctx.keepFloor) ctx.keepFloor(); // a site's lowered floor is its own (#1722): any other selection puts it back now
     // A star's own width, for its card (ui/cards.js prints it as an estimate) and its disc.
     if (record && record.klass === 'star' && record.meta && !Number.isFinite(record.meta.widthSuns)) {
       const phys = stars3d.physicalOf(record);
@@ -2167,7 +2168,29 @@ export async function boot({ setStatus } = {}) {
    */
   // The screen's up a low arrival turned to its ground's (lowArrival): put back for the next thing chosen, and on leaving.
   let siteUp = null;
+  // THE LOWERED FLOOR BELONGS TO ONE SITE ON ONE STAGE (public #1722, the lead's review): lowArrival lowers the world's
+  // clearance for the site it meets, and keepFloor() in frame() puts it back the first frame the selection or the stage is
+  // anything else -- whatever changed it (a search, Back, a link, a trip's step, a card-only tap) -- so nothing later flies
+  // through the Earth under a sphere 30 m below one pad.
+  let lowFloor = null; // { record, stageId } while the clearance is lowered
+  function restoreFloor() {
+    if (cameraRig.setWorldClearance) cameraRig.setWorldClearance(null);
+    lowFloor = null;
+  }
+  function keepFloor() {
+    if (!lowFloor) return;
+    if (selected !== lowFloor.record || stage.worldId !== lowFloor.stageId) { restoreFloor(); return; }
+    // The ground turns with its world (15 degrees an hour on the Earth): the screen's up follows the site's own, so its horizon
+    // stays level and the rig's limit above it (scene/camera.js LOW_MAX_POLAR) is measured from the ground it stands on now.
+    const at = positionOfRecord(lowFloor.record);
+    const c = at ? worlds.drawnPositionOf(stage.worldId) : null;
+    if (!c) return;
+    const ux = at.x - c.x, uy = at.y - c.y, uz = at.z - c.z, n = Math.hypot(ux, uy, uz);
+    if (n > 0 && (Math.abs(camera.up.x - ux / n) + Math.abs(camera.up.y - uy / n) + Math.abs(camera.up.z - uz / n)) > 1e-6) camera.up.set(ux / n, uy / n, uz / n);
+  }
+  ctx.keepFloor = keepFloor; // frame() lives in another block: it calls this through ctx
   function restoreSiteUp() {
+    restoreFloor(); // a site met at its real size lowered it (lowArrival)
     if (!siteUp) return;
     camera.up.copy(siteUp);
     siteUp = null;
@@ -2191,7 +2214,14 @@ export async function boot({ setStatus } = {}) {
         if (!at) { said('no position'); return; }
         if (!siteUp) siteUp = camera.up.clone();
         camera.up.set(a.up.x, a.up.y, a.up.z);
-        cameraRig.flyTo({ targetScene: at, distance: used * a.distanceK, offset: a.offset, ms: 900, targetDelay: 0 });
+        // A site at its real size is met a few hundred metres off: the world's clearance sphere (2 % of its radius) is
+        // lowered to pass 30 m under the site's own ground, or the camera would stop 127 km up on the Earth.
+        if (a.distanceUnits > 0 && cameraRig.setWorldClearance && cameraRig.state.worldRadius > 0) {
+          const c = worlds.drawnPositionOf(teachRigWorld(record) || stage.worldId);
+          const fromCentre = c ? Math.hypot(at.x - c.x, at.y - c.y, at.z - c.z) : 0;
+          if (fromCentre > 0) { cameraRig.setWorldClearance((fromCentre - 0.03 / stage.unitKm) / cameraRig.state.worldRadius); lowFloor = { record, stageId: stage.worldId }; }
+        }
+        cameraRig.flyTo({ targetScene: at, distance: a.distanceUnits > 0 ? a.distanceUnits : used * a.distanceK, offset: a.offset, ms: 900, targetDelay: 0 });
         said('low');
       };
       requestAnimationFrame(step);
@@ -2206,6 +2236,7 @@ export async function boot({ setStatus } = {}) {
       && !(opts && opts.stay) && stage.worldId === 'earth' && !inTrip() && !(ctx.skyView && ctx.skyView.active);
     groundArrival = null;
     selected = null;
+    if (ctx.keepFloor) ctx.keepFloor();
     wantStarDisc(null);
     if (ctx.orbitLine) ctx.orbitLine.setRecord(null);
     if (ctx.groundTrack) ctx.groundTrack.set(null);
@@ -2569,6 +2600,7 @@ export async function boot({ setStatus } = {}) {
    * sky view still assumes Earth underfoot.
    */
   ctx.setStage = (stageId) => {
+    if (ctx.keepFloor) queueMicrotask(() => ctx.keepFloor()); // after the stage has changed: the floor was its old stage's
     if (!STAGES[stageId] || stage.worldId === stageId) return false;
     // A world, or a rung of the ladder (stellar, galaxy, local-group: registry/stages.yaml). A rung
     // has no ground, so the camera's clearance sphere is switched off and it arrives a few units out.
@@ -3286,6 +3318,8 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
   function frame(nowReal) {
     requestAnimationFrame(frame);
     if (idle.skip(nowReal)) return;
+    // A drawn frame only (internal #520: a skipped frame does nothing); select, deselect and setStage already put the floor back.
+    if (ctx.keepFloor) ctx.keepFloor(); // before anything moves the camera this frame
     // This frame's length is ours by choice while the cap is on (and on the frame that ends it):
     // the latch and the tier promoter are fed the device's own frames only.
     const capped = idle.capped(nowReal) || wasCapped;
