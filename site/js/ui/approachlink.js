@@ -177,7 +177,14 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     const w = words();
     const name = t(w.approachOther, { name: view.other.name || '', n: view.other === view.recB ? view.b : view.a });
     if (other.textContent !== name) other.textContent = name;
-    other.style.transform = `translate3d(${(end.x + TAG_GAP_PX).toFixed(1)}px, ${(end.y - TAG_GAP_PX).toFixed(1)}px, 0) translateY(-100%)`;
+    // Right of its end, or left of it where the right would run off the screen (a 390 px phone cut "12465"), never past
+    // either edge.
+    const tw = other.offsetWidth || 0;
+    const edge = TAG_GAP_PX;
+    let x = end.x + TAG_GAP_PX;
+    if (x + tw > innerWidth - edge) x = end.x - TAG_GAP_PX - tw;
+    x = Math.max(edge, Math.min(x, innerWidth - edge - tw));
+    other.style.transform = `translate3d(${x.toFixed(1)}px, ${(end.y - TAG_GAP_PX).toFixed(1)}px, 0) translateY(-100%)`;
     // SOCRATES's number belongs to the closest approach: away from it (the dashed line) the tag goes.
     const showRange = state === 'solid' && Number.isFinite(view.rangeM);
     range.hidden = !showRange;

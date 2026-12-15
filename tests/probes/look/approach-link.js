@@ -89,7 +89,7 @@ if (s) {
   const topBottom = top ? top.getBoundingClientRect().bottom : 0;
   const otherTag = ov ? ov.querySelector('.sr-appr__tag:not(.sr-appr__tag--range)') : null;
   const ot = otherTag && otherTag.getBoundingClientRect();
-  const clear = (r) => !!(r && nb && (r.bottom <= nb.top || r.top >= nb.bottom || r.right <= nb.left || r.left >= nb.right) && r.top >= topBottom - 1);
+  const clear = (r) => !!(r && nb && (r.bottom <= nb.top || r.top >= nb.bottom || r.right <= nb.left || r.left >= nb.right) && r.top >= topBottom - 1 && r.left >= 0 && r.right <= w.innerWidth);
   Object.assign(found, {
     tagsClear: clear(ot),
     overlay: !!(ov && !ov.hidden), tags: tags.map((n) => n.textContent), pairMidY: mid ? Math.round(mid.y) : null,
@@ -109,7 +109,7 @@ if (s) {
     if (!(found.distanceKm < 500)) bad.push(`framed at ${found.distanceKm} km, not on the pair`);
     if (!found.overlay) bad.push('no pair overlay');
     if (!found.tags.some((x) => x.includes(`NORAD ${pair.b}`))) bad.push(`the other object is not named: ${found.tags.join(' | ')}`);
-    if (!found.tagsClear) bad.push('the other object\'s name is under the note or the top bar');
+    if (!found.tagsClear) bad.push('the other object\'s name is under the note or the top bar, or off the screen');
     if (!found.tags.some((x) => /^353\s?m$/.test(x.trim()))) bad.push(`no miss-distance tag: ${found.tags.join(' | ')}`);
     if (w.innerWidth < 600 && !(found.pairMidY > found.band[0] && found.pairMidY < found.band[1])) bad.push(`the pair's middle at ${found.pairMidY} px is outside the clear band ${found.band}`);
   } else {
