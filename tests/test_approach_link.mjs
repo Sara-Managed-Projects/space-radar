@@ -166,6 +166,28 @@ for (const lang of ['es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar'])
   }
 }
 
+// The tags keep clear of the floating controls (15 Dec: at 390 px the time line and Back sat on "SL-3 R/B · NORAD 12465").
+{
+  // The 390 px phone as it was: the time line 16..326 x 73..99, Back 16..95 x 116..162; the tag 182 x 26 at left 17.
+  const boxes = [{ left: 16, top: 73, right: 326, bottom: 99 }, { left: 16, top: 116, right: 95, bottom: 162 }];
+  check(A.tagTop(400, 26, 17, 182, boxes) === 400 - 10 - 26, 'a tag with room above its end stays above it');
+  check(A.tagTop(124, 26, 17, 182, []) === 88, 'with no controls the tag is above its end, as before');
+  const y = A.tagTop(124, 26, 17, 182, boxes);
+  const over = (t) => boxes.some((b) => 17 < b.right && 17 + 182 > b.left && t < b.bottom && t + 26 > b.top);
+  check(A.tagTop(124, 26, 17, 182, boxes) !== 88, 'the tag that sat on the time line moves');
+  check(!over(y), `the moved tag touches no control (top ${y})`);
+  check(y >= 124 + 10, 'it moves below its end');
+  check(y === 172, 'below its end and below Back, which it would touch there');
+  // 15 Dec, the first fix: the card and the side sheet are .sr-float too, and the tag went below them, off the screen.
+  const panels = [...boxes, { left: 0, top: 439, right: 390, bottom: 1223 }, { left: 0, top: 249, right: 390, bottom: 427 }];
+  check(A.tagTop(124, 26, 17, 182, panels) === 172, 'the card and the note (panels) do not push the tag down');
+  check(A.tagTop(356, 26, 18, 182, panels) === 320, 'an end inside a panel keeps its tag above it, where no control above is');
+  check(A.tagTop(124, 26, 200, 100, [{ left: 16, top: 116, right: 95, bottom: 162 }]) === 88, 'a control beside the tag, not under it, moves nothing');
+  check(A.clearTop(150, 26, 30, 60, boxes) === 172, 'the range tag under Back goes just below it');
+  check(A.clearTop(300, 26, 30, 60, boxes) === 300, 'the range tag clear of the controls stays at the middle of the line');
+  check(A.clearTop(80, 26, 30, 60, [...boxes, { left: 0, top: 100, right: 390, bottom: 120 }]) === 172, 'stacked controls: below the lowest it touches');
+}
+
 if (problems.length) {
   console.error(`approach link FAILED:\n  ${problems.join('\n  ')}`);
   process.exit(1);
