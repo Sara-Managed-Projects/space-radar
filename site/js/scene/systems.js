@@ -78,6 +78,39 @@ const PLANET_SEGMENTS = [32, 16];
 const RING_SEGMENTS = 256;
 const RING_OPACITY = 0.18;
 const PLANET_TINT = 0xb9b2a6; // a neutral warm grey: nothing is known of these surfaces
+
+/**
+ * A PLANET SEEN FROM WHOLE-SYSTEM SCALE IS MARKED, NOT ENLARGED (public #1713). Its disc is drawn at its true size with
+ * the one-pixel floor (floorRadiusUnits), and from the distance that shows its orbit that is a dark speck nobody finds:
+ * Kepler-16 b could not be seen on its own ring. So a lit dot MARK_PX across (CSS pixels, at any distance) is drawn where
+ * the planet is, in one Points draw call for the system, and fades out between MARK_FADE_PX[0] and [1] of the disc's
+ * drawn radius, so up close only the disc itself is left. The disc keeps its true size; the card says what the dot is
+ * (COPY.starSystem.planetMarkValue).
+ */
+export const MARK_PX = 6;
+export const MARK_FADE_PX = [1.5, 3];
+/** The marker's share, 1 to 0, for a disc drawn `radiusPx` in radius. */
+export function markShare(radiusPx) {
+  if (!(radiusPx > MARK_FADE_PX[0])) return 1;
+  if (radiusPx >= MARK_FADE_PX[1]) return 0;
+  const x = (radiusPx - MARK_FADE_PX[0]) / (MARK_FADE_PX[1] - MARK_FADE_PX[0]);
+  return 1 - x * x * (3 - 2 * x);
+}
+function markTexture() {
+  if (typeof document === 'undefined' || !document.createElement) return null;
+  const n = 32;
+  const c = document.createElement('canvas');
+  c.width = c.height = n;
+  const g = c.getContext('2d');
+  if (!g) return null;
+  const grad = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+  grad.addColorStop(0, 'rgba(255,255,255,1)');
+  grad.addColorStop(0.55, 'rgba(255,255,255,0.9)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, n, n);
+  return new THREE.CanvasTexture(c);
+}
 const PICK_PX = 24;
 
 // --- the pure parts ------------------------------------------------------------------------------
@@ -461,7 +494,19 @@ export function createSystems(scene, ctx = {}) {
     }
     group.add(mercury);
 
-    const built = { system, hostKm, basis, basisScene, starMesh, companionMesh, planets, rings, mercury, extra: null };
+    // The planets' marks (MARK_PX): one point each, coloured per frame by how far each disc is under the fade.
+    const markGeo = new THREE.BufferGeometry();
+    markGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(planets.length * 3), 3));
+    markGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(planets.length * 3), 3));
+    const marks = new THREE.Points(markGeo, new THREE.PointsMaterial({
+      size: MARK_PX, sizeAttenuation: false, vertexColors: true, map: markTexture(), transparent: true,
+      depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+    }));
+    marks.name = 'systems:marks';
+    marks.frustumCulled = false;
+    marks.userData.colour = new THREE.Color(cssColour('--sr-text', '#e8ecf2'));
+    group.add(marks);
+    const built = { system, hostKm, basis, basisScene, starMesh, companionMesh, planets, rings, mercury, marks, extra: null };
     // The star's surface by its kind (scene/starsphere.js, the stars-next package): fetched on the first system entered, never at
     // boot; until then, and for a star with no temperature, the plain ball. Under the frame latch it draws its tier-0 path.
     if (Number.isFinite(system.star.teffK) && !(ctx.latch && ctx.latch.latched)) {
@@ -671,16 +716,32 @@ export function createSystems(scene, ctx = {}) {
       label.position.set(-(a * u.x + b * v.x) / l * r, -(a * u.y + b * v.y) / l * r, -(a * u.z + b * v.z) / l * r);
     }
     if (current.extra) extras.update(current, cam, _p, overlay);
-    for (const { planet, mesh } of current.planets) {
-      if (!drawnPositionOf(planet.id, _v)) { mesh.visible = false; continue; }
+    const marks = current.marks;
+    const mPos = marks ? marks.geometry.getAttribute('position') : null;
+    const mCol = marks ? marks.geometry.getAttribute('color') : null;
+    const pxPerRad = cam && ctx.renderer ? (ctx.renderer.domElement.clientHeight || 800) / (((cam.fov || 45) * Math.PI) / 180) : 0;
+    current.planets.forEach(({ planet, mesh }, i) => {
+      if (!drawnPositionOf(planet.id, _v)) { mesh.visible = false; if (mCol) mCol.setXYZ(i, 0, 0, 0); return; }
       mesh.visible = true;
       mesh.position.copy(_v);
       const view = cam ? cam.position.distanceTo(_v) : 0;
       mesh.scale.setScalar(floorRadiusUnits(mesh.userData.trueRadiusUnits, view));
+      if (mPos) {
+        // From the TRUE radius: the floor is a pixel only on an 800 px screen, and on a tall one the floored disc
+        // measured over MARK_FADE_PX[0] and put its own dot out at whole-system scale (review).
+        const k = pxPerRad > 0 && view > 0 ? markShare((mesh.userData.trueRadiusUnits / view) * pxPerRad) : 1;
+        const c = marks.userData.colour;
+        // Just in front of the disc, toward the camera: at the disc's centre its depth hid the dot's middle.
+        const lift = view > 0 ? Math.min(1, (mesh.scale.x * 1.05) / view) : 0;
+        if (cam && lift > 0) mPos.setXYZ(i, _v.x + (cam.position.x - _v.x) * lift, _v.y + (cam.position.y - _v.y) * lift, _v.z + (cam.position.z - _v.z) * lift);
+        else mPos.setXYZ(i, _v.x, _v.y, _v.z);
+        mCol.setXYZ(i, c.r * k, c.g * k, c.b * k);
+      }
       // Lit by its own star: the direction from the planet to the star, in scene axes.
       const u = mesh.material.uniforms && mesh.material.uniforms.uSunDir;
       if (u) u.value.copy(_p).sub(_v).normalize();
-    }
+    });
+    if (mPos) { mPos.needsUpdate = true; mCol.needsUpdate = true; }
     if (current.faced) {
       const still = !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       for (const entry of current.planets) {

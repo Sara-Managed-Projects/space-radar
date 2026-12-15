@@ -54,6 +54,7 @@ export function planetFacts(system, planet, albedo = 0.3) {
     rows.push([R.temperature, t(C.temperature, { k: fmt.int(planet.equilibriumK), c: fmt.int(Math.round(planet.equilibriumK - 273.15)), pct: fmt.int(Math.round(albedo * 100)) })]);
   }
   rows.push([R.zone, planet.circumbinary ? C.zoneNone.twoStars : planet.zone ? C.zone[planet.zone] : C.zoneNone[system.zoneMissing] || C.notMeasured]);
+  rows.push(...markRows());
   return { radius, mass, rows };
 }
 
@@ -62,6 +63,15 @@ export function planetFacts(system, planet, albedo = 0.3) {
  * glow is drawn wider than the star at whole-system scale in both (scene/systems.js glowScale), and the card
  * says so. Seen missing on TRAPPIST-1's card, 2026-10-10 (internal #565).
  */
+/**
+ * How a system's planet is drawn (scene/systems.js MARK_PX, public #1713): the disc true to size, a dot to find it by from
+ * far out. Every system planet's card, generated or hand-listed (TRAPPIST-1), has it.
+ */
+export function markRows() {
+  const C = COPY.starSystem;
+  return C.rows.planetMark && C.planetMarkValue ? [[C.rows.planetMark, C.planetMarkValue]] : [];
+}
+
 export function glowRows() {
   const C = COPY.starSystem;
   return [[C.rows.starGlow, C.starGlowValue]];
