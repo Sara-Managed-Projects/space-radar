@@ -57,8 +57,13 @@ export function tileVert(src) {
   const v = faintVert(src);
   const line = '  vAlpha = ( m > srLim ) ? 0.0 : ( 0.35 + 0.65 * tt ) * srFade * uGain;';
   if (!v || !v.includes(line)) return null;
-  return 'uniform sampler2D uSlotBorn;\nuniform float uFadeNow;\n' + v.replace(line, line
-    + `\n  vAlpha *= clamp( ( uFadeNow - texelFetch( uSlotBorn, ivec2( gl_VertexID / ${CAPACITY}, 0 ), 0 ).r ) / ${FADE_S.toFixed(2)}, 0.0, 1.0 );`);
+  // Real line breaks, not escapes: the build's shader minifier leaves a string with a backslash as written.
+  const head = `uniform sampler2D uSlotBorn;
+uniform float uFadeNow;
+`;
+  const fade = `
+  vAlpha *= clamp( ( uFadeNow - texelFetch( uSlotBorn, ivec2( gl_VertexID / ${CAPACITY}, 0 ), 0 ).r ) / ${FADE_S.toFixed(2)}, 0.0, 1.0 );`;
+  return head + v.replace(line, line + fade);
 }
 const CLOCK_FROM = performance.now();
 /** Seconds since this module came: small, so a float32 (and a mediump one) keeps the fade smooth in a tab left open for days. */
