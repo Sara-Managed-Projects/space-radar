@@ -2168,6 +2168,7 @@ export async function boot({ setStatus } = {}) {
   // The screen's up a low arrival turned to its ground's (lowArrival): put back for the next thing chosen, and on leaving.
   let siteUp = null;
   function restoreSiteUp() {
+    if (cameraRig.setWorldClearance) cameraRig.setWorldClearance(null); // a site met at its real size lowered it (lowArrival)
     if (!siteUp) return;
     camera.up.copy(siteUp);
     siteUp = null;
@@ -2191,6 +2192,13 @@ export async function boot({ setStatus } = {}) {
         if (!at) { said('no position'); return; }
         if (!siteUp) siteUp = camera.up.clone();
         camera.up.set(a.up.x, a.up.y, a.up.z);
+        // A site at its real size is met a few hundred metres off: the world's clearance sphere (2 % of its radius) is
+        // lowered to pass 30 m under the site's own ground, or the camera would stop 127 km up on the Earth.
+        if (a.distanceUnits > 0 && cameraRig.setWorldClearance && cameraRig.state.worldRadius > 0) {
+          const c = worlds.drawnPositionOf(teachRigWorld(record) || stage.worldId);
+          const fromCentre = c ? Math.hypot(at.x - c.x, at.y - c.y, at.z - c.z) : 0;
+          if (fromCentre > 0) cameraRig.setWorldClearance((fromCentre - 0.03 / stage.unitKm) / cameraRig.state.worldRadius);
+        }
         cameraRig.flyTo({ targetScene: at, distance: a.distanceUnits > 0 ? a.distanceUnits : used * a.distanceK, offset: a.offset, ms: 900, targetDelay: 0 });
         said('low');
       };

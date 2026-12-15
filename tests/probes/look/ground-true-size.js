@@ -17,6 +17,8 @@ for (const id of Object.keys(REAL)) {
   if (!rec) { out.problems.push(`no record ${id}`); continue; }
   if (rec.layer && !sr.isLayerOn(rec.layer)) sr.setLayerOn(rec.layer, true);
   try { sr.select(null); } catch { /* fine */ }
+  // leaving a place on the Earth's ground flies home: a selection made during that flight is not a click's
+  await sleep(1500); await until(() => !rig.state.flying, 15000, 250);
   let best = null; const t0 = sr.clock.now();
   for (let k = 0; k < 24; k++) { sr.clock.goTo(t0 + k * 3600e3); await sleep(120); const c = dot(upOf(rec), sunward('earth')); if (!best || c > best.c) best = { c, t: t0 + k * 3600e3 }; }
   sr.clock.goTo(best.t); sr.clock.setPaused(true);

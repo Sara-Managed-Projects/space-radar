@@ -283,6 +283,7 @@ export function createCameraRig(camera, domElement, options = {}) {
     reducedMotion: prefersReducedMotion(),
     userInteracting: false,
   };
+  let clearance = WORLD_CLEARANCE; // setWorldClearance below (public #1722)
 
   const inputListeners = new Set();
   const fadeListeners = new Set();
@@ -396,7 +397,7 @@ export function createCameraRig(camera, domElement, options = {}) {
    * push d out to the far intersection.
    */
   function clearWorld(d, u) {
-    const R = state.worldRadius > 0 ? state.worldRadius * WORLD_CLEARANCE : 0;
+    const R = state.worldRadius > 0 ? state.worldRadius * clearance : 0;
     if (R <= 0) return d;
     _toTarget.copy(target).sub(worldCentre);
     const b = u.dot(_toTarget);
@@ -884,7 +885,7 @@ export function createCameraRig(camera, domElement, options = {}) {
       const sep = target.distanceTo(to);
       const along = sep > 0 ? to.clone().sub(target).divideScalar(sep) : null;
       // The world the rig keeps out of, from the look-at point the flight leaves: the curve bends round it.
-      const body = state.worldRadius > 0 ? { at: worldCentre.clone().sub(target), radius: state.worldRadius * WORLD_CLEARANCE } : null;
+      const body = state.worldRadius > 0 ? { at: worldCentre.clone().sub(target), radius: state.worldRadius * clearance } : null;
       path = opts.path({ sep, from: distance, to: toDistance, fromDir: side(azimuth, polar), toDir: side(toAz, toPolar), along, up: camera.up.clone().normalize(), body });
       if (!path || typeof path.at !== 'function' || !(path.ms > 0)) path = null;
     }
@@ -1363,6 +1364,13 @@ export function createCameraRig(camera, domElement, options = {}) {
     state.worldRadius = Number(r) || 0;
   }
 
+  // THE CLEARANCE, LOWERED FOR ONE SITE (public #1722). 2 % of the Earth's radius is 127 km: a dish drawn at its real 70 m
+  // could not be met nearer than that. main.js lowArrival lowers it for a site met at its real size, to a sphere just under
+  // that site's ground, and puts it back (null) when the selection ends. Never above the usual.
+  function setWorldClearance(k) {
+    clearance = Number(k) > 0 ? Math.min(WORLD_CLEARANCE, Number(k)) : WORLD_CLEARANCE;
+  }
+
   function setWorldCentre(v) {
     toVector3(v, worldCentre);
   }
@@ -1485,6 +1493,7 @@ export function createCameraRig(camera, domElement, options = {}) {
     flightProgress,
     arrivalPosition,
     setWorldRadius,
+    setWorldClearance,
     setWorldCentre,
     setSubjectRadius,
     setTarget,
