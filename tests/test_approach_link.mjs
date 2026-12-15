@@ -72,6 +72,14 @@ const none = A.noteText(W, { tcaMs: TCA, rangeM: null, missing: [25544, 12465], 
 check(none.startsWith('Neither object is on this map. ') && !/\bm apart\b/.test(none), `none, no range: ${none}`);
 const old = A.noteText(W, { tcaMs: TCA, rangeM: 353, missing: [], nowMs: TCA + 4 * 86400e3, ...fmtv });
 check(old.endsWith(W.approachOld), `an old approach says so: ${old}`);
+const dark = A.noteText(W, { tcaMs: TCA, rangeM: 353, missing: [], nowMs: TCA, shadow: true, ...fmtv });
+check(dark.endsWith(`${W.approachDrawn} ${W.approachShadow}`), `both in Earth's shadow is said: ${dark}`);
+check(!A.noteText(W, { tcaMs: TCA, rangeM: 353, missing: [12465], nowMs: TCA, shadow: true, ...fmtv }).includes(W.approachShadow), 'not when one is missing');
+// the overlay hides behind the Earth
+const O = { x: 0, y: 0, z: 0 };
+check(A.behindSphere({ x: -10, y: 0, z: 0 }, { x: 10, y: 0, z: 0 }, O, 1) === true, 'a point across the sphere is hidden');
+check(A.behindSphere({ x: -10, y: 0, z: 0 }, { x: -5, y: 0, z: 0 }, O, 1) === false && A.behindSphere({ x: -10, y: 5, z: 0 }, { x: 10, y: 5, z: 0 }, O, 1) === false, 'a point this side of it, or past its edge, is not');
+check(/approachOther/.test(src) && /approachRange/.test(src) && /lineState|state === 'solid'/.test(src), 'the other object is named and the miss distance tagged on the line');
 
 // 5. open() against a fake map
 function fakeMap(have) {
@@ -142,7 +150,7 @@ const reentrySrc = readFileSync(join(JS, 'ui/opsreentry.js'), 'utf8');
 check(/approachHash\(a, b, r\.tcaMs, r\.rangeM\)/.test(reentrySrc) && /onClick: openPair\(r\)/.test(reentrySrc), 'the close-calls rows open the approach link');
 const mainSrc = readFileSync(join(JS, 'main.js'), 'utf8');
 check(!/^import[^;]*approachlink/m.test(mainSrc) && /import\('\.\/ui\/approachlink\.js'\)/.test(mainSrc), 'ui/approachlink.js is loaded only for such a link');
-const NEW = ['approachNote', 'approachNoteNoRange', 'approachMissing', 'approachNone', 'approachOld', 'approachDrawn', 'approachBad'];
+const NEW = ['approachNote', 'approachNoteNoRange', 'approachMissing', 'approachNone', 'approachOld', 'approachDrawn', 'approachBad', 'approachShadow', 'approachOther', 'approachRange'];
 for (const k of NEW) check(typeof W[k] === 'string' && W[k].length > 0, `en has ${k}`);
 for (const lang of ['es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar']) {
   const src = readFileSync(join(JS, `copy/${lang}.js`), 'utf8');

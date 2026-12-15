@@ -79,6 +79,18 @@ if (s) {
     note: note ? note.textContent : '', noteShown, noteFits, credit: act ? act.href : '', hashAfter: w.location.hash,
     distanceKm: Math.round(s.cameraRig.state.distance * s.stage.unitKm), flights,
   });
+  // The overlay: the other object named at its end, SOCRATES's number at the line's middle, and on a phone the pair's
+  // middle in the band between the top bar and the note (the lead's review of 15 Dec).
+  const ov = w.document.querySelector('.sr-appr');
+  const tags = ov ? [...ov.querySelectorAll('.sr-appr__tag')].filter((n) => !n.hidden) : [];
+  const seg = ov && ov.querySelector('.sr-appr__line');
+  const mid = seg ? { x: (+seg.getAttribute('x1') + +seg.getAttribute('x2')) / 2, y: (+seg.getAttribute('y1') + +seg.getAttribute('y2')) / 2 } : null;
+  const top = w.document.querySelector('#sr-top');
+  const topBottom = top ? top.getBoundingClientRect().bottom : 0;
+  Object.assign(found, {
+    overlay: !!(ov && !ov.hidden), tags: tags.map((n) => n.textContent), pairMidY: mid ? Math.round(mid.y) : null,
+    band: [Math.round(topBottom), nb ? Math.round(nb.top) : null], shadowSaid: /shadow/.test(found.note),
+  });
   if (!found.paused) bad.push('the clock runs');
   if (!found.noteShown) bad.push('the note is not on screen');
   if (!found.noteFits) bad.push('the note or its credit runs out of its place');
@@ -91,6 +103,10 @@ if (s) {
     if (!found.line || found.lineDashed) bad.push('no solid line');
     if (!found.aInPicture || !found.bInPicture) bad.push('the pair is not both in the picture');
     if (!(found.distanceKm < 500)) bad.push(`framed at ${found.distanceKm} km, not on the pair`);
+    if (!found.overlay) bad.push('no pair overlay');
+    if (!found.tags.some((x) => x.includes(`NORAD ${pair.b}`))) bad.push(`the other object is not named: ${found.tags.join(' | ')}`);
+    if (!found.tags.some((x) => /^353\s?m$/.test(x.trim()))) bad.push(`no miss-distance tag: ${found.tags.join(' | ')}`);
+    if (w.innerWidth < 600 && !(found.pairMidY > found.band[0] && found.pairMidY < found.band[1])) bad.push(`the pair's middle at ${found.pairMidY} px is outside the clear band ${found.band}`);
   } else {
     if (found.selected && ![`sat-${pair.a}`, `sat-${pair.b}`].includes(found.selected)) bad.push(`selected ${found.selected}`);
     if (!/^(NORAD \d+ is not on this map\.|Neither object is on this map\.)/.test(found.note)) bad.push('the missing object is not named');
