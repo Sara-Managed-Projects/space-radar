@@ -7198,6 +7198,12 @@ COPY.ops = {
     "closeNote": "Імовірність CelesTrak припускає, що ніхто не маневрує. Більшість робочих пар — це Starlink, які можуть відійти.",
     "closePro": "З Pro ви отримаєте сповіщення, коли для супутника, за яким ви стежите, прогнозується зближення.",
     "closeProLink": "Про Pro",
+    "approachNote": "Найбільше зближення {when} UTC: {m} м, за прогнозом CelesTrak SOCRATES.",
+    "approachNoteNoRange": "Найбільше зближення {when} UTC, за прогнозом CelesTrak SOCRATES.",
+    "approachMissing": "NORAD {n} немає на цій мапі.",
+    "approachNone": "Жодного з двох об’єктів немає на цій мапі.",
+    "approachOld": "Це було кілька днів тому; відтоді орбіти змінилися.",
+    "approachBad": "Ця мапа не може прочитати посилання на зближення.",
     "filters": {
       "all": "Усі",
       "debris": "З уламком",

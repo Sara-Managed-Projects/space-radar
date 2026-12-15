@@ -101,6 +101,13 @@ Object.assign(COPY, {
       // close-approach alerts (13 Dec 2026): the one line about Pro, for a visitor not known to have it (a page, never a mail)
       closePro: 'Pro can alert you when a satellite you follow has a predicted close approach.',
       closeProLink: 'See Pro',
+      // a close approach opened from a link (15 Dec 2026, ui/approachlink.js): the held note, SOCRATES's number, never ours
+      approachNote: 'Closest approach {when} UTC: {m} m apart, as CelesTrak SOCRATES predicts.',
+      approachNoteNoRange: 'Closest approach {when} UTC, as CelesTrak SOCRATES predicts.',
+      approachMissing: 'NORAD {n} is not on this map.',
+      approachNone: 'Neither object is on this map.',
+      approachOld: 'That was days ago; the orbits have moved on since.',
+      approachBad: 'This map cannot read that close-approach link.',
       filters: { all: 'All', debris: 'With debris', rocket: 'With a rocket stage', working: 'Two working' },
       filterLabel: 'Show close approaches',
       closeNone: 'None of this kind in CelesTrak’s list.',

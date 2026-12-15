@@ -7284,6 +7284,12 @@ COPY.ops = {
     "closeNote": "Die Wahrscheinlichkeit von CelesTrak nimmt an, dass niemand ausweicht. Die meisten Paare in Betrieb sind Starlinks, die ausweichen können.",
     "closePro": "Pro kann dich alarmieren, wenn für einen Satelliten, dem du folgst, eine Annäherung vorhergesagt ist.",
     "closeProLink": "Pro ansehen",
+    "approachNote": "Größte Annäherung am {when} UTC: {m} m Abstand, laut Vorhersage von CelesTrak SOCRATES.",
+    "approachNoteNoRange": "Größte Annäherung am {when} UTC, laut Vorhersage von CelesTrak SOCRATES.",
+    "approachMissing": "NORAD {n} ist nicht auf dieser Karte.",
+    "approachNone": "Keines der beiden Objekte ist auf dieser Karte.",
+    "approachOld": "Das ist Tage her; die Bahnen haben sich seitdem verändert.",
+    "approachBad": "Diese Karte kann den Annäherungslink nicht lesen.",
     "filters": {
       "all": "Alle",
       "debris": "Mit Trümmern",

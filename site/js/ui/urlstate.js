@@ -81,6 +81,10 @@ KEYS.splice(KEYS.indexOf('cam'), 0, 'ops');
 // research train (catalogues): `cat` a catalogue open in the sidebar and what it shows (`#cat=launches`, `#cat=launches:1969`,
 // `#cat=eclipse`, `#cat=asteroids`, `#cat=exoplanets:pl_orbper,pl_rade`; ui/catalogue.js parseCat). Before `cam`, which stays last.
 KEYS.splice(KEYS.indexOf('cam'), 0, 'cat');
+// close approaches (15 Dec 2026): `approach` a predicted close approach, `<noradA>,<noradB>,<TCA ISO>`, and beside it `r`
+// the miss distance in metres as CelesTrak SOCRATES gives it (parseApproach, parseRangeM below; ui/approachlink.js). The
+// map shows that number and never works out its own. Before `cam`, which stays last.
+KEYS.splice(KEYS.indexOf('cam'), 0, 'approach', 'r');
 export const VERSION = '1';
 /** The release this code is (0076 W4-c). A release bumps it with CHANGELOG.md; tests/test_access.mjs holds its shape. */
 export const BUILD = '3.0.0';
@@ -283,6 +287,34 @@ export function linkInstant(text) {
   return { ms, clamped: false };
 }
 
+/**
+ * A link's `approach` as { a, b, tcaMs }, or null: two different whole NORAD catalogue numbers (1 to 9 digits) and an
+ * instant inside T_MIN_MS..T_MAX_MS (a clamped one is no closest approach). Pure.
+ */
+export function parseApproach(text) {
+  const m = /^\s*(\d{1,9}),(\d{1,9}),([^,]+)$/.exec(String(text == null ? '' : text));
+  if (!m) return null;
+  const a = Number(m[1]);
+  const b = Number(m[2]);
+  const at = linkInstant(m[3].trim());
+  if (!(a > 0) || !(b > 0) || a === b || !at || at.clamped) return null;
+  return { a, b, tcaMs: at.ms };
+}
+
+/** `r`, the miss distance in whole metres (0 to 10 000 000), or null. Pure. */
+export function parseRangeM(text) {
+  if (!/^\d{1,8}$/.test(String(text == null ? '' : text).trim())) return null;
+  const m = Number(text);
+  return m <= 1e7 ? m : null;
+}
+
+/** The hash of a close approach's link, as the alerts and the close-calls rows make it. Pure. */
+export function approachHash(a, b, tcaMs, rangeM) {
+  const iso = new Date(Math.round(tcaMs / 1000) * 1000).toISOString().replace('.000Z', 'Z');
+  const r = Number.isFinite(rangeM) && rangeM >= 0 ? `&r=${Math.round(rangeM)}` : '';
+  return `#approach=${a},${b},${iso}${r}`;
+}
+
 export function bootLink(clock, extra = null) {
   // `extra`: the keys an embed's QUERY carries (ui/embed.js embedLink); the hash wins over them.
   const st = extra ? { ...extra, ...read() } : read();
@@ -291,6 +323,10 @@ export function bootLink(clock, extra = null) {
   if (clock && !st.unknownVersion && !replay) { // 0079 C1
     const at = linkInstant(st.t);
     if (at) { clock.goTo(at.ms); outOfRange = at.clamped; }
+    // A close approach's link: the clock stands still, at the closest approach unless the link also names a `t` (the
+    // address bar of an approach the visitor has scrubbed from, reloaded) (ui/approachlink.js).
+    const near = st.approach !== undefined ? parseApproach(st.approach) : null;
+    if (near) { if (!at) clock.goTo(near.tcaMs); if (typeof clock.setPaused === 'function') clock.setPaused(true); }
     if (st.rate) {
       const r = Number(st.rate);
       if (r > 0 && clock.rates().includes(r)) clock.setRate(r);

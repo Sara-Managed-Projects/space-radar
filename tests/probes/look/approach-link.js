@@ -1,0 +1,80 @@
+// tests/probes/look/approach-link.js -- a predicted close approach opened from a link (ui/approachlink.js), in a FRESH page
+// (a frame of the whole window, as atlink.js does: it boots from nothing, as a pasted address does).
+//
+//   gh workflow run look.yml -f probe=approach-link -f subject=full       a pair from our copy of CelesTrak's SOCRATES list
+//                                                                          that the map draws both of (stations, visual)
+//   gh workflow run look.yml -f probe=approach-link -f subject=unknown    ISS and SL-3 R/B (12465), 15 Dec 2026 15:30:51 UTC,
+//                                                                          353 m: the rocket stage is in no layer of the map
+//
+// Reports: the clock (paused, at the closest approach), what is selected, whether the line is drawn and both ends are in
+// the picture, the note's text and its credit link, whether the address still names the approach. `fail` names what did
+// not hold.
+look.probe = 'approach-link';
+const subject = new URLSearchParams(location.search).get('lookSubject') || 'full';
+const bad = [];
+const found = { subject };
+// The pair: for `full`, the first row of our SOCRATES copy whose two objects the map draws without the active group.
+let pair = { a: 25544, b: 12465, tcaMs: Date.UTC(2026, 11, 15, 15, 30, 51), rangeM: 353 };
+if (subject === 'full') {
+  const ops = await import(new URL('js/data/opsdata.js', `${location.origin}/`).href);
+  const close = await ops.loadClose();
+  const rows = close && close.rows ? close.rows : [];
+  const row = rows.find((r) => sr.recordById(`sat-${r.a.id}`) && sr.recordById(`sat-${r.b.id}`));
+  found.rows = rows.length;
+  if (row) pair = { a: Number(row.a.id), b: Number(row.b.id), tcaMs: row.tcaMs, rangeM: row.rangeM, names: `${row.a.name} · ${row.b.name}` };
+  else bad.push('no SOCRATES row with both objects drawn');
+}
+const U = await import(new URL('js/ui/urlstate.js', `${location.origin}/`).href);
+const hash = U.approachHash(pair.a, pair.b, pair.tcaMs, pair.rangeM);
+found.hash = hash;
+found.pair = pair;
+const frame = document.createElement('iframe');
+frame.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;border:0;z-index:2147483647;background:#000';
+document.body.appendChild(frame);
+try { sr.renderer.setAnimationLoop(null); } catch { /* the frame is on top all the same */ }
+frame.src = `/?sw=0&look=1${hash}`;
+const booted = await until(() => frame.contentWindow && frame.contentWindow.__srLayersReady && frame.contentWindow.spaceRadar, 600000, 500);
+const w = frame.contentWindow;
+const opened = booted && await until(() => w.spaceRadar.approach && w.spaceRadar.approach.active(), 90000, 500);
+// The camera's own flight and the framing after it.
+if (opened) await until(() => !w.spaceRadar.cameraRig.state.flying, 30000, 300);
+await sleep(2500);
+const s = booted ? w.spaceRadar : null;
+const inPicture = (rec) => {
+  if (!rec) return null;
+  const p = s.positionOfRecord(rec);
+  if (!p) return null;
+  const v = new p.constructor(p.x, p.y, p.z).project(s.camera);
+  return Math.abs(v.x) <= 1 && Math.abs(v.y) <= 1 && v.z < 1;
+};
+if (s) {
+  const view = s.approach && s.approach.view ? s.approach.view() : null;
+  const note = w.document.querySelector('.sr-scenenote__text');
+  const act = w.document.querySelector('.sr-scenenote a[href]');
+  const lineObj = s.scene.getObjectByName('approach-line');
+  Object.assign(found, {
+    paused: !!s.clock.paused, clockOffS: Math.round((s.clock.now() - pair.tcaMs) / 1000), selected: s.selected() ? s.selected().id : null,
+    line: !!(lineObj && lineObj.visible), lineDashed: !!(lineObj && lineObj.material && lineObj.material.isLineDashedMaterial),
+    aInPicture: view ? inPicture(view.recA) : null, bInPicture: view ? inPicture(view.recB) : null,
+    note: note ? note.textContent : '', credit: act ? act.href : '', hashAfter: w.location.hash,
+    distanceKm: Math.round(s.cameraRig.state.distance * s.stage.unitKm),
+  });
+  if (!found.paused) bad.push('the clock runs');
+  if (Math.abs(found.clockOffS) > 2) bad.push(`the clock is ${found.clockOffS} s off the closest approach`);
+  if (!/approach=/.test(found.hashAfter)) bad.push('the address lost the approach');
+  if (!found.note.includes(new Intl.NumberFormat('en').format(pair.rangeM))) bad.push('the note does not carry SOCRATES\'s distance');
+  if (found.credit !== 'https://celestrak.org/SOCRATES/') bad.push('the credit is not linked');
+  if (subject === 'full') {
+    if (found.selected !== `sat-${pair.a}`) bad.push(`selected ${found.selected}`);
+    if (!found.line || found.lineDashed) bad.push('no solid line');
+    if (!found.aInPicture || !found.bInPicture) bad.push('the pair is not both in the picture');
+  } else {
+    if (found.selected !== 'sat-25544') bad.push(`selected ${found.selected}`);
+    if (!found.note.startsWith('NORAD 12465 is not on this map.')) bad.push('the missing object is not named');
+    if (found.line) bad.push('a line to an object the map does not have');
+  }
+} else bad.push('the frame did not boot');
+// The picture: the frame's own canvas is what cdpShot sees (it is on top of everything).
+await shot(`approach-link-${subject}`, `${hash}: as the link leaves it`);
+if (bad.length) found.fail = bad.join('; ');
+return finish(found);

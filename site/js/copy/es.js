@@ -7059,6 +7059,12 @@ COPY.ops = {
     "closeNote": "La probabilidad de CelesTrak supone que nadie maniobra. La mayoría de las parejas en servicio son Starlink que pueden apartarse.",
     "closePro": "Con Pro, te avisamos cuando un satélite que sigues tenga un acercamiento previsto.",
     "closeProLink": "Ver Pro",
+    "approachNote": "Máximo acercamiento el {when} UTC: a {m} m, según la predicción de CelesTrak SOCRATES.",
+    "approachNoteNoRange": "Máximo acercamiento el {when} UTC, según la predicción de CelesTrak SOCRATES.",
+    "approachMissing": "NORAD {n} no está en este mapa.",
+    "approachNone": "Ninguno de los dos objetos está en este mapa.",
+    "approachOld": "Fue hace días; las órbitas han cambiado desde entonces.",
+    "approachBad": "Este mapa no puede leer ese enlace de acercamiento.",
     "filters": {
       "all": "Todos",
       "debris": "Con basura",

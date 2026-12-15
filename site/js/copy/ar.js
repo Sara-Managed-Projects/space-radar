@@ -7189,6 +7189,12 @@ COPY.ops = {
     "closeNote": "يفترض احتمال CelesTrak أن أحدًا لا يناور. معظم الأزواج العاملة أقمار ستارلينك يمكنها التنحي.",
     "closePro": "مع Pro يمكن أن ننبّهك عندما يُتوقع اقتراب وثيق لقمر صناعي تتابعه.",
     "closeProLink": "اطّلع على Pro",
+    "approachNote": "أقرب اقتراب في {when} UTC: على بعد {m} م، وفق تنبؤ CelesTrak SOCRATES.",
+    "approachNoteNoRange": "أقرب اقتراب في {when} UTC، وفق تنبؤ CelesTrak SOCRATES.",
+    "approachMissing": "NORAD {n} ليس على هذه الخريطة.",
+    "approachNone": "لا يوجد أي من الجسمين على هذه الخريطة.",
+    "approachOld": "كان ذلك قبل أيام؛ تغيّرت المدارات منذ ذلك الحين.",
+    "approachBad": "لا تستطيع هذه الخريطة قراءة رابط الاقتراب هذا.",
     "filters": {
       "all": "الكل",
       "debris": "مع حطام",

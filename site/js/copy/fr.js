@@ -7287,6 +7287,12 @@ COPY.ops = {
     "closeNote": "La probabilité de CelesTrak suppose que personne ne manœuvre. La plupart des paires en service sont des Starlink qui peuvent s’écarter.",
     "closePro": "Avec Pro, on peut t’alerter quand un satellite que tu suis a un rapprochement prévu.",
     "closeProLink": "Voir Pro",
+    "approachNote": "Rapprochement maximal le {when} UTC : {m} m d’écart, selon la prédiction de CelesTrak SOCRATES.",
+    "approachNoteNoRange": "Rapprochement maximal le {when} UTC, selon la prédiction de CelesTrak SOCRATES.",
+    "approachMissing": "NORAD {n} n’est pas sur cette carte.",
+    "approachNone": "Aucun des deux objets n’est sur cette carte.",
+    "approachOld": "C’était il y a plusieurs jours ; les orbites ont changé depuis.",
+    "approachBad": "Cette carte ne peut pas lire ce lien de rapprochement.",
     "filters": {
       "all": "Tous",
       "debris": "Avec un débris",
