@@ -47,8 +47,8 @@ const dirOf = (ra, dec) => {
 /**
  * A star system's stage (`stage: system-<id>`), stood in as a visitor reaches it: its host star selected (the stage is built
  * then, not when it is set by hand), then the camera `au` from the host, `tilt` degrees off the pole of the planets' plane
- * (found from the planet `around` a quarter of a lap apart), so the orbits read as rings in depth. The planet is selected
- * without a flight, so its name marks it; `stars` keeps the host star's name too.
+ * (found from the planet `around` a quarter of a lap apart), so the orbits read as rings in depth. Nothing is left
+ * selected: the planets' marks and names and, with `stars`, the two suns' names are the map's own labels.
  */
 async function standInSystem(v) {
   const sys = v.stage.slice('system-'.length);
@@ -73,9 +73,11 @@ async function standInSystem(v) {
   sr.clock.goTo(t0); await sleep(600);
   const n = unit(cross(p1, p2)), u = unit(p1);
   const tl = (Number.isFinite(v.tilt) ? v.tilt : 55) * Math.PI / 180;
-  sr.select(pr, { fly: false, undo: false });
+  // Nothing selected: the planet's mark and name and the stars' names are the map's own (public #1713); a selection would put
+  // its name in the HUD's tag, which the album hides. Put down the host too, which entered the stage.
+  try { sr.select(null); } catch { /* fine */ }
   rig.flyTo({ targetScene: c, offset: unit(mix(n, Math.cos(tl), u, Math.sin(tl))), distance: (v.au * AU_KM) / sr.stage.unitKm, ms: 0 });
-  return { shown: `${v.stage}, ${v.au} AU from ${hostId}, ${v.tilt} degrees off the plane's pole, ${pid} selected`, how: 'view' };
+  return { shown: `${v.stage}, ${v.au} AU from ${hostId}, ${v.tilt} degrees off the plane's pole`, how: 'view' };
 }
 
 async function stand(id, v) {

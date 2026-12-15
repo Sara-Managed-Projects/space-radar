@@ -77,6 +77,8 @@ const STAR_SEGMENTS = [48, 24];
 const PLANET_SEGMENTS = [32, 16];
 const RING_SEGMENTS = 256;
 const RING_OPACITY = 0.18;
+/** The two suns' own orbits: fainter than the planets' rings (binaryOrbitPoints). */
+const PAIR_LOOP_OPACITY = 0.12;
 const PLANET_TINT = 0xb9b2a6; // a neutral warm grey: nothing is known of these surfaces
 
 /**
@@ -341,6 +343,29 @@ export function binaryRelative(binary, tMs, out = { along: 0, across: 0, r: 0 })
   return out;
 }
 
+/**
+ * THE PAIR'S OWN ORBIT DRAWN (public #1713, part 3). The relative orbit of a binary (registry/systems-binaries.yaml:
+ * period, a, e, omega, periastron, as binaryRelative() uses them), one lap, sampled evenly in the eccentric anomaly so
+ * periastron is drawn as finely as apastron: `n` points { along, across }, AU, in the plane systemBasis() gives. Each
+ * star's path about the barycentre is this ellipse scaled by its share (binaryShares): the companion's by fA, the
+ * primary's by -fB. Pure, for tests/test_system_binary_orbits.mjs.
+ */
+export const PAIR_LOOP_POINTS = 180;
+export function binaryOrbitPoints(binary, n = PAIR_LOOP_POINTS) {
+  const o = binary.orbit;
+  const e = o.eccentricity;
+  const w = Number.isFinite(o.omegaRad) ? o.omegaRad : (o.omegaDeg * Math.PI) / 180;
+  const out = [];
+  for (let i = 0; i < n; i += 1) {
+    const E = (i / n) * 2 * Math.PI;
+    const nu = 2 * Math.atan2(Math.sqrt(1 + e) * Math.sin(E / 2), Math.sqrt(1 - e) * Math.cos(E / 2));
+    const r = o.aAu * (1 - e * Math.cos(E));
+    const psi = nu + w;
+    out.push({ along: r * Math.sin(psi), across: -r * Math.cos(psi) });
+  }
+  return out;
+}
+
 /** The pair's shares of the separation about the barycentre: the primary sits `fB` of it away, the companion `fA`. */
 export function binaryShares(binary) {
   const a = binary.primary.massSuns;
@@ -528,6 +553,30 @@ export function createSystems(scene, ctx = {}) {
       rings.push(ring);
     }
 
+    // The two suns' own orbits about the barycentre (binaryOrbitPoints): each star moves along its loop. Fainter than the
+    // planets' rings, which are the paths a visitor follows; placed at the barycentre each frame, as the rings are.
+    const pairLoops = [];
+    if (system.binary) {
+      const pts = binaryOrbitPoints(system.binary);
+      const { fA, fB } = binaryShares(system.binary);
+      const k = AU_KM / unit;
+      const { u, v } = basisScene;
+      for (const [share, name] of [[fA, 'companion'], [-fB, 'primary']]) {
+        const arr = new Float32Array(pts.length * 3);
+        pts.forEach((q, i) => {
+          arr[i * 3] = (q.along * u.x + q.across * v.x) * k * share;
+          arr[i * 3 + 1] = (q.along * u.y + q.across * v.y) * k * share;
+          arr[i * 3 + 2] = (q.along * u.z + q.across * v.z) * k * share;
+        });
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+        const loop = new THREE.LineLoop(g, new THREE.LineBasicMaterial({ color: ringColour, transparent: true, opacity: PAIR_LOOP_OPACITY, depthWrite: false }));
+        loop.name = `systems:pair:${name}`;
+        group.add(loop);
+        pairLoops.push(loop);
+      }
+    }
+
     // Mercury's orbit, for scale: dashed, so it reads as a different kind of line from the real ones.
     const mercuryGeom = ringGeometry((MERCURY_A_AU * AU_KM) / unit, basisScene);
     const mercury = new THREE.LineLoop(
@@ -560,7 +609,7 @@ export function createSystems(scene, ctx = {}) {
     marks.userData.colour = new THREE.Color(cssColour('--sr-text', '#e8ecf2'));
     group.add(marks);
     const hostRec = typeof ctx.recordById === 'function' ? ctx.recordById(system.hostId) : null;
-    const built = { system, hostKm, basis, basisScene, starMesh, companionMesh, companionRecord: companionRecord(system, hostRec), planets, rings, mercury, marks, extra: null };
+    const built = { system, hostKm, basis, basisScene, starMesh, companionMesh, companionRecord: companionRecord(system, hostRec), pairLoops, planets, rings, mercury, marks, extra: null };
     // The star's surface by its kind (scene/starsphere.js, the stars-next package): fetched on the first system entered, never at
     // boot; until then, and for a star with no temperature, the plain ball. Under the frame latch it draws its tier-0 path.
     if (Number.isFinite(system.star.teffK) && !(ctx.latch && ctx.latch.latched)) {
@@ -758,6 +807,7 @@ export function createSystems(scene, ctx = {}) {
     if (star.userData.halo) star.userData.halo.scale.setScalar(glowScale(star.scale.x, camStar));
     if (current.starLook) current.starLook.update(star, cam, ctx.renderer);
     for (const ring of current.rings) ring.position.copy(_p);
+    for (const loop of current.pairLoops || []) loop.position.copy(_p);
     current.mercury.position.copy(_p);
     const label = current.mercury.getObjectByName('systems:mercury-label');
     if (label && cam && current.mercury.visible) {
