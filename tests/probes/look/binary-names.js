@@ -5,7 +5,11 @@ look.probe = 'binary-names';
 const out = { problems: [], searches: [] };
 const input = document.querySelector('.sr-search__input');
 // The systems' index (Kepler-16 is in it) lands with the later layers: wait for the planet to be known.
-try { await until(() => sr.recordById('exo-kepler-16-b'), 60000, 500); } catch { out.problems.push('no Kepler-16 b after a minute'); }
+// The planet comes with the exoplanet layer; the systems' index (the host and its companion) after it, and the search
+// index is rebuilt a moment after that layer lands: wait for the host, then for the rebuild.
+try { await until(() => sr.recordById('exo-kepler-16-b') && sr.recordById('star-kepler-16'), 90000, 500); } catch { out.problems.push('no Kepler-16 system after 90 s'); }
+await sleep(3000);
+out.systemsSearchable = sr.systems && typeof sr.systems.searchRecords === 'function' ? sr.systems.searchRecords().map((r) => r.name) : 'no sr.systems.searchRecords';
 for (const q of ['Kepler-16 B', 'Kepler-16 b']) {
   input.focus(); input.value = q; input.dispatchEvent(new Event('input', { bubbles: true }));
   await sleep(2500);
