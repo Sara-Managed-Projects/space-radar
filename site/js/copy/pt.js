@@ -341,6 +341,8 @@ export const COPY = {
     "wikiHref": "https://wiki.spaceradar.ai/",
     "tree": "Árvore de Natal espacial",
     "treeHref": "https://tree.spaceradar.ai/pt/",
+    "plans": "Veja o que o Pro traz",
+    "plansHref": "https://account.spaceradar.ai/pt/plan/",
     "models": "Modelos",
     "modelsHref": "https://models.spaceradar.ai/",
     "video": "Vídeo",

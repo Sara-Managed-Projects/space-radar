@@ -55,7 +55,7 @@ def sitelinks(root: str) -> str:
 # A line is placed by its address; one that no group names goes to the last, so a link added to the partial is never
 # lost. The lines are kept exactly as the partial writes them.
 GROUPS = [
-    ("Explore", ("about/", "sources/", "accuracy/", "satellites/", "starlink/", "o/international-space-station",
+    ("Explore", ("about/", "sources/", "https://account.spaceradar.ai/plan/", "accuracy/", "satellites/", "starlink/", "o/international-space-station",
                  "planets-tonight/", "events/")),
     ("Teach and share", ("teachers/", "press/", "embed/", "creators/", "support/", "https://www.spaceradar.ai/legal/")),
     ("Sites", ("https://blog.spaceradar.ai/", "https://games.spaceradar.ai/", "https://models.spaceradar.ai/",
