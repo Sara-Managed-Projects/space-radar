@@ -1817,7 +1817,16 @@ export const COPY = {
       "model": "同类典型",
       "photograph": "照片",
       "catalogue": "星表",
-      "illustration": "示意"
+      "illustration": "示意",
+      "placeElements": "由轨道根数外推",
+      "placeTheory": "由其轨道推算",
+      "placeComputed": "推算",
+      "placeFitted": "由其拟合轨道推算",
+      "placeHorizons": "NASA JPL Horizons",
+      "placeLanding": "公布的着陆点",
+      "placeCoordinates": "公布的坐标",
+      "placeCatalogue": "星表",
+      "placeDirection": "天空中的方向"
     },
     "placeWord": "位置：{word}",
     "pictureWord": "画面：{word}",

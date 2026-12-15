@@ -3231,7 +3231,9 @@ function render(record, ctx, opts = {}) {
   node.dataset.cls = String(m.cls || record.cls || '');
 
   // 1. the microlabel and the name. (A guided trip's stop is renderStop above.)
-  const name = displayName(record);
+  // On a binary's stage the host is "Kepler-16 A", as its label says (scene/systems.js nameOnStage; the lead's review).
+  const onStage = ctx && ctx.systems && typeof ctx.systems.nameOnStage === 'function' ? ctx.systems.nameOnStage(record.id) : null;
+  const name = onStage || displayName(record);
   const header = el('header', 'sr-card__header');
   header.appendChild(el('p', 'sr-card__micro', microLabel(record, m, ctx)));
   const title = el('h2', 'sr-card__name', name);

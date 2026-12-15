@@ -1756,7 +1756,16 @@ export const COPY = {
       model: "Típico de su clase",
       photograph: "Fotografía",
       catalogue: "Catálogo",
-      illustration: "Ilustrativo"
+      illustration: "Ilustrativo",
+      placeElements: "Propagado a partir de elementos",
+      placeTheory: "Calculado a partir de su órbita",
+      placeComputed: "Calculado",
+      placeFitted: "Calculado a partir de su órbita ajustada",
+      placeHorizons: "NASA JPL Horizons",
+      placeLanding: "Lugar de aterrizaje publicado",
+      placeCoordinates: "Coordenadas publicadas",
+      placeCatalogue: "Catálogo",
+      placeDirection: "Dirección en el cielo"
     },
     placeWord: "Lugar: {word}",
     pictureWord: "Imagen: {word}",

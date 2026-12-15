@@ -48,6 +48,7 @@ import { realModelFor } from '../scene/realmodels.js';
 import { HEROES } from '../scene/deep/heroes.js';
 import { loadCss } from './latercss.js';
 import { SIDE_FIGURES } from '../data/sideviews.js';
+import { systemRows, companionIdOf, hostPositionKm } from '../scene/systems.js';
 import '../copy/en.side.js'; // the words of a figure's "from the side" row (COPY.figureSide)
 
 /** The classes found by where they are round the Sun, not round the Earth (whereNow). */
@@ -274,7 +275,8 @@ export function mergeSame(hits) {
     // the word before the bracket is the station, and one row stands for all of them.
     const r = h && h.record;
     const module = r && r.klass === 'station' ? /^([A-Z0-9]+) \(/.exec(String(r.name || '')) : null;
-    const key = module ? `station:${module[1]}` : h && h.row ? norm(h.row.title) : null;
+    // Two names a capital apart are two things ("Kepler-16 B" the star, "Kepler-16 b" its planet): the case is kept.
+    const key = module ? `station:${module[1]}` : h && h.row ? `${norm(h.row.title)}|${String(h.row.title).replace(/\s+/g, ' ').trim()}` : null;
     if (key) { if (seen.has(key)) continue; seen.add(key); }
     out.push(h);
   }
@@ -833,14 +835,15 @@ export const KIND_CAP = 5000;
  * classes are on their way, or that the toggle left nothing; either way not a miss) ride on the answer;
  * `again` is called once the classes have arrived.
  */
-export function answer(index, q, only, { find, limit = 8, exact = 900, word = 700, again = null, catalogue: getCatalogue = null } = {}) {
+export function answer(index, q, only, { find, limit = 8, exact = 900, word = 700, again = null, catalogue: getCatalogue = null, typed = '' } = {}) {
   { const w = wantCatalogue(q, getCatalogue); if (w && again) w.then(again); } // 0079 a2
   const on = kindsOn();
   const kind = on ? readKind(q, index) : null;
   const wait = on ? wantKinds(kind, only) : null;
   if (wait && again) wait.then(again);
-  if (!kind && !(on && only)) return find(index, q, limit);
-  const out = byKind(index, find(index, q, KIND_CAP), kind, { limit, only: on && only, exact, word });
+  // `typed`: the query as written, so two names a capital apart ("Kepler-16 B", "Kepler-16 b") rank by it (findMatches).
+  if (!kind && !(on && only)) return find(index, q, limit, typed);
+  const out = byKind(index, find(index, q, KIND_CAP, typed), kind, { limit, only: on && only, exact, word });
   out.kind = kind;
   // The foot's line, and not a miss: the classes are on their way, or the toggle left nothing.
   out.note = kind && wait && !out.hits.length ? COPY.r12Search.counting : out.none ? COPY.r12Search.noneWithModel : '';
@@ -886,3 +889,43 @@ export function paintToggle(b, state) {
 let styled = typeof document === 'undefined'; // a test in node has no stylesheet to wait for
 /** Resolves once css/searchkinds.css is in (or has failed); the toggle stays hidden until then. */
 export const stylesReady = typeof document !== 'undefined' ? loadCss('searchkinds').then(() => { styled = true; }) : Promise.resolve();
+
+/**
+ * THE SECOND STARS, FOR THE SEARCH BOX (the lead's review of public #1715): "Kepler-16 B" found only the planet
+ * Kepler-16 b, because a companion is a record of its stage, not of a layer. One light entry per binary known so far
+ * (the index on), named as scene/systems.js companionRecord() names it, with its host's place. Here, with the rows,
+ * and not in scene/systems.js or ui/search.js: fetched on the first focus, never on a return visit's first minute
+ * (public #1723, registry/budgets.yaml after_first_visit_bytes). Not a layer's record: nothing draws, counts or picks these.
+ */
+export function companionEntries() {
+  const out = [];
+  for (const s of systemRows()) {
+    const id = companionIdOf(s);
+    if (id) out.push({ id, name: `${s.display || s.host} B`, klass: 'star', layer: 'systems', propagator: 'static', frame: 'sun-inertial', pos: hostPositionKm(s), cls: 'inferred', meta: { system: s.id, stageId: s.stage, companionOf: s.hostId, searchOnly: true } });
+  }
+  return out;
+}
+
+/** A search-only entry (a companion star) swapped for its real record, fetching its system's rows once if need be. */
+export function realRecord(ctx, record) {
+  if (!(record && record.meta && record.meta.searchOnly)) return Promise.resolve(record);
+  const find = () => (ctx && typeof ctx.recordById === 'function' ? ctx.recordById(record.id) : null);
+  const now = find();
+  if (now) return Promise.resolve(now);
+  const load = ctx && ctx.systems && typeof ctx.systems.load === 'function' ? ctx.systems.load() : null;
+  return Promise.resolve(load).then(() => find() || null, () => null);
+}
+
+/**
+ * A companion star's entry chosen (ui/search.js pick): its real record once its system's rows are in, unless a later pick
+ * (`state.pickSeq`) or any selection (`state.selectedSince`) came first; `say(layer)` when the rows could not be read.
+ */
+export function pickStandIn(ctx, record, state, pick, say) {
+  const seq = ++state.pickSeq;
+  state.selectedSince = false;
+  realRecord(ctx, record).then((real) => {
+    if (seq !== state.pickSeq || state.selectedSince) return;
+    if (real) pick(real);
+    else say(record.layer);
+  });
+}

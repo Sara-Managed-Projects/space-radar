@@ -113,10 +113,13 @@ function layerList(ctx) {
   return [];
 }
 
-function recordsOf(ctx) {
+function recordsOf(ctx, more) {
   try {
     const r = ctx && typeof ctx.records === 'function' ? ctx.records() : null;
-    return Array.isArray(r) ? r : [];
+    const list = Array.isArray(r) ? r : [];
+    // A binary's second star, once the search rows have landed (ui/searchrows.js companionEntries).
+    const extra = more && more.companionEntries ? more.companionEntries() : null;
+    return extra && extra.length ? list.concat(extra) : list;
   } catch {
     return [];
   }
@@ -365,8 +368,10 @@ function wholeIn(text, q) {
  * @param {number} [limit] how many rows to return; the total is reported whatever the cap
  * @returns {{hits: Array<Object>, total: number, query: string}}
  */
-export function findMatches(index, query, limit = MAX_RESULTS) {
+export function findMatches(index, query, limit = MAX_RESULTS, typed = '') {
   const q = norm(query);
+  // The query as written (`typed`, when the caller has already normalised `query`): the case decides between two exact names.
+  const raw = String(typed || query || '').trim().replace(/\s+/g, ' ');
   // An alias is searched ALONGSIDE the query, never instead of it.
   //
   // The first version only fell back to the alias when the query as typed found nothing. That
@@ -439,6 +444,13 @@ export function findMatches(index, query, limit = MAX_RESULTS) {
   // "ISS DEB (CZ-4 R/B)" when both merely contain the letters.
   found.sort((a, b) => {
     if (a.score !== b.score) return b.score - a.score;
+    // THE CASE AS TYPED, between two exact names (the lead's review of public #1715): "Kepler-16 B" is the star and
+    // "Kepler-16 b" the planet, one name apart in a capital only. The one whose name is the query letter for letter first.
+    if (a.score === NAME_EXACT && raw) {
+      const ca = index.record[a.i].name === raw;
+      const cb = index.record[b.i].name === raw;
+      if (ca !== cb) return ca ? -1 : 1;
+    }
     // A moon brought in by its planet keeps the registry's order: Io, Europa, Ganymede, Callisto.
     if (a.kid && b.kid) return a.i - b.i;
     // A world or a station before anything else that matched as well: the popular thing first.
@@ -635,6 +647,7 @@ export function createSearch(ctx, host) {
     group: null, // {id, q}: a constellation's row the visitor pressed, listed while the query stands
     only: false, // the "3D models" toggle under the results (spec 0076 W3-e)
     pickedId: null, // the record this field last flew to: a different selection later makes its text stale
+    pickSeq: 0, // every pick counts up, so a companion star's pick still waiting on its system's rows knows it was overtaken; `selectedSince`, set by any selection, too
     why: null, // a miss's reason (ui/searchwait.js missKind): an answer may be in a layer not loaded yet
   };
   let waiter = null; // ui/searchwait.js's line and button, fetched with the search rows
@@ -657,6 +670,7 @@ export function createSearch(ctx, host) {
     }, () => {});
     moreImport = import('./searchrows.js').then((m) => {
       state.more = m;
+      state.dirty = true; // its companion stars join the index
       refreshEnv();
       // The 88 star patterns arrive a moment after the module (two small files): a query typed in
       // that moment is asked again when they land, so "orion" is not missing its constellation.
@@ -736,7 +750,7 @@ export function createSearch(ctx, host) {
   // --- the index ------------------------------------------------------------------------
 
   function rebuild() {
-    state.index = buildIndex(recordsOf(ctx), layerList(ctx));
+    state.index = buildIndex(recordsOf(ctx, state.more), layerList(ctx));
     state.dirty = false;
     paintNote();
     if (state.open) run(input.value); // an open dropdown must not show a stale answer
@@ -757,7 +771,7 @@ export function createSearch(ctx, host) {
    */
   function missingLayers() {
     const counts = new Map();
-    for (const record of recordsOf(ctx)) {
+    for (const record of recordsOf(ctx, state.more)) {
       if (!record || !record.layer) continue;
       counts.set(record.layer, (counts.get(record.layer) || 0) + 1);
     }
@@ -977,8 +991,8 @@ export function createSearch(ctx, host) {
     // A kind of thing ("galaxies", "moons of saturn") or the 3D toggle (spec 0076 W3-e): ui/searchrows.js
     // answer() asks findMatches itself, and asks again (`again`) when the classes it reads have arrived.
     const kinds = state.more && typeof state.more.answer === 'function' ? state.more : null;
-    const result = kinds ? kinds.answer(state.index, q, state.only, { find: findMatches, limit: MAX_RESULTS, exact: NAME_EXACT, word: WORD_PREFIX, again: () => { if (state.open && norm(input.value) === q) run(input.value); }, catalogue: () => (ctx.wantDeep ? ctx.wantDeep().then((d) => (d && d.loadCatalogue ? d.loadCatalogue() : null)) : null) /* 0079 a2 */ })
-      : findMatches(state.index, q, MAX_RESULTS);
+    const result = kinds ? kinds.answer(state.index, q, state.only, { find: findMatches, typed: text, limit: MAX_RESULTS, exact: NAME_EXACT, word: WORD_PREFIX, again: () => { if (state.open && norm(input.value) === q) run(input.value); }, catalogue: () => (ctx.wantDeep ? ctx.wantDeep().then((d) => (d && d.loadCatalogue ? d.loadCatalogue() : null)) : null) /* 0079 a2 */ })
+      : findMatches(state.index, q, MAX_RESULTS, text);
     // b200-f1-find: begin -- a family (forge #150): a world's own name lists its moons under it, as "moons of saturn" does;
     // the world first, then its moons grouped as ui/searchrows.js groups a kind (Cosmoscope lists the planet alone).
     const lead = result.hits && result.hits[0];
@@ -1011,7 +1025,7 @@ export function createSearch(ctx, host) {
       // A constellation is one row until it is pressed (searchrows.js groupRows).
       if (state.group && state.group.q !== q) state.group = null;
       const before = rows.length;
-      const grouped = m.groupRows(rows, (g) => recordsOf(ctx).filter((r) => r && g.test.test(String(r.name || ''))).length, state.group && state.group.id);
+      const grouped = m.groupRows(rows, (g) => recordsOf(ctx, m).filter((r) => r && g.test.test(String(r.name || ''))).length, state.group && state.group.id);
       // groupRows hands back a new list; emptying `rows` first would empty an alias of it
       // (seen 2026-10-07: "mars" found three trips and no planet).
       rows.splice(0, rows.length, ...grouped);
@@ -1077,6 +1091,17 @@ export function createSearch(ctx, host) {
 
   function pick(record) {
     if (!record) return;
+    // A companion star's search entry is a stand-in for its system's record (ui/searchrows.js pickStandIn): a later pick or
+    // selection wins while its rows are on their way, and rows that could not be read say so in the foot.
+    if (record.meta && record.meta.searchOnly) {
+      state.more.pickStandIn(ctx, record, state, pick, (id) => {
+        const row = layerList(ctx).find((l) => l.id === id);
+        state.note = t(COPY.search.couldNotRead, { layers: row ? row.display || row.id : id });
+        paintList();
+      });
+      return;
+    }
+    state.pickSeq++;
     state.pickedId = record.id;
     sr('track', 'search', { search_term: input.value.trim() }); // the platform's, where it runs (ui/platform-bridge.js cuts it to 60)
     try {
@@ -1183,6 +1208,7 @@ export function createSearch(ctx, host) {
   // not come from this field (a link, a card, the way back to Earth, a click on empty sky) leaves it
   // naming something else. Not while the visitor is typing in it.
   const onSelect = (event) => {
+    state.selectedSince = true;
     if (!input.value || document.activeElement === input) return;
     const rec = event && event.detail;
     if (rec && rec.id === state.pickedId) return;

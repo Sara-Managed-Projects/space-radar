@@ -1904,7 +1904,16 @@ export const COPY = {
       "model": "Typisch für seine Art",
       "photograph": "Foto",
       "catalogue": "Katalog",
-      "illustration": "Illustrativ"
+      "illustration": "Illustrativ",
+      "placeElements": "Aus Bahnelementen fortgeschrieben",
+      "placeTheory": "Aus der Bahn berechnet",
+      "placeComputed": "Berechnet",
+      "placeFitted": "Aus angepasster Bahn berechnet",
+      "placeHorizons": "NASA JPL Horizons",
+      "placeLanding": "Veröffentlichte Landestelle",
+      "placeCoordinates": "Veröffentlichte Koordinaten",
+      "placeCatalogue": "Katalog",
+      "placeDirection": "Richtung am Himmel"
     },
     "placeWord": "Ort: {word}",
     "pictureWord": "Bild: {word}",

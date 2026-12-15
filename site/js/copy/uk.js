@@ -1826,7 +1826,16 @@ export const COPY = {
       "model": "Типовий для свого виду",
       "photograph": "Фотографія",
       "catalogue": "Каталог",
-      "illustration": "Ілюстративно"
+      "illustration": "Ілюстративно",
+      "placeElements": "Обчислено за елементами орбіти",
+      "placeTheory": "Обчислено за орбітою",
+      "placeComputed": "Обчислено",
+      "placeFitted": "Обчислено за підібраною орбітою",
+      "placeHorizons": "NASA JPL Horizons",
+      "placeLanding": "Опубліковане місце посадки",
+      "placeCoordinates": "Опубліковані координати",
+      "placeCatalogue": "За каталогом",
+      "placeDirection": "Напрямок на небі"
     },
     "placeWord": "Місце: {word}",
     "pictureWord": "Картинка: {word}",

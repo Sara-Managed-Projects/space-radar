@@ -26,7 +26,7 @@
 import { COPY, GLOSSARY, t, timeText } from '../copy/en.js';
 import '../copy/en.later.js';
 import '../copy/en.cards.js'; // the star and deep-sky words (COPY.glossaryMore, internal #300); this file is fetched when the row opens
-import { klassOf, drawnNow, positionKey, pictureIsIllustrative } from './cardfacts.js';
+import { klassOf, drawnNow, positionKey, placeHintKey, pictureIsIllustrative } from './cardfacts.js';
 import { drawnOf, DRAWN_CLASSES } from '../data/deepsky.js';
 
 const MAX_TERMS = 6;
@@ -92,7 +92,7 @@ export function legendRows(record, ctx, m, { picture = null, band = null, text =
   const R = C.rows;
   const H = COPY.truth.hints;
   const here = [];
-  here.push([R.where, H[positionKey(record, m)] || H.unknown]);
+  here.push([R.where, H[placeHintKey(record, m)] || H[positionKey(record, m)] || H.unknown]); // public #1720: the tag's words
   if (klassOf(record) !== 'dso' && pictureIsIllustrative(record)) here.push([R.drawn, H.illustrative]); // internal #298: the place may be measured and the picture a stand-in
   if (klassOf(record) === 'dso') {
     const classes = drawnOf(record);

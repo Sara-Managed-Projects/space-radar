@@ -254,6 +254,11 @@ export function systemForStage(stageId) {
   return BY_STAGE.get(stageId) || null;
 }
 
+/** The systems known so far (data/systems.js, then the index, then the table): ui/searchrows.js companionEntries reads them. */
+export function systemRows() {
+  return BY_ID.values();
+}
+
 /** The host star's heliocentric position, km, sun-inertial: the planets' own row of the table. */
 export function hostPositionKm(system) {
   const h = system.hostSky;

@@ -537,6 +537,8 @@ jobs:
         run: node tests/test_hud.mjs
       - name: The position tag says where each position comes from, never measured of a computed or published place (position basis)
         run: node tests/test_position_basis.mjs
+      - name: A binary's two stars by their own names, in search and on the host's card (binary names)
+        run: node tests/test_binary_names.mjs
       - name: "No scene label inside the tracked object's brackets while its tag shows"
         run: node tests/test_hudlabels.mjs
       # Spec 0048 task 1: shadow edges and the lap's end to 1 s against a scan a second at a time.
