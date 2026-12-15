@@ -1824,7 +1824,15 @@ export const COPY = {
       "model": "אופייני לסוגו",
       "photograph": "תצלום",
       "catalogue": "קטלוג",
-      "illustration": "להמחשה"
+      "illustration": "להמחשה",
+      "placeElements": "מחושב מאלמנטי מסלול",
+      "placeTheory": "מחושב ממסלולו",
+      "placeComputed": "מחושב",
+      "placeFitted": "מחושב ממסלולו המותאם",
+      "placeHorizons": "NASA JPL Horizons",
+      "placeLanding": "אתר נחיתה שפורסם",
+      "placeCoordinates": "קואורדינטות שפורסמו",
+      "placeCatalogue": "מקטלוג"
     },
     "placeWord": "מיקום: {word}",
     "pictureWord": "תמונה: {word}",

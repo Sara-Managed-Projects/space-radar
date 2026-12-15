@@ -26,7 +26,9 @@ const { COPY } = await imp('site/js/copy/en.js');
 await imp('site/js/copy/en.facts.js');
 const W = await imp('site/js/scene/worlds.js');
 
-const T = Date.UTC(2027, 0, 10, 2, 45);
+const T0 = Date.UTC(2027, 0, 10, 2, 45);
+const T = T0;
+const F_place = (word) => COPY.truth.placeWord.replace('{word}', word);
 const worlds = new Map(W.worldRecords().map((r) => [r.id, r]));
 const line = (r, extra = {}) => F.classLine(r, { cls: r.cls, tMs: T, ...extra });
 
@@ -76,6 +78,28 @@ for (const r of worlds.values()) check(r.cls !== 'measured' || F.basisOf(r) !== 
 // The tag is the line's first clause: short enough to stay whole.
 for (const k of Object.values(F.BASIS_KEY)) check(COPY.cls[k].length <= F.TAG_HONESTY_MAX, `${k} fits the tag (${COPY.cls[k].length} characters)`);
 
+// 2b. THE CARD'S "HOW WE KNOW" ROW AGREES WITH THE TAG (the lead's review of #1721: Curiosity's row said "Place: Measured"
+// under a tag reading "At its published coordinates"): for every record above, the row's word is its basis's short word
+// whenever the tag speaks from a basis, and "Measured" only where the tag still says measured.
+{
+  const T = COPY.truth;
+  const all = [iss, ...worlds.values(), ...sites.values(), craft, apollo, lost, pad, star, storm];
+  for (const r of all) {
+    if (r.cls !== 'measured') continue;
+    const hint = F.truthHint(r, null, { cls: r.cls, tMs: T0 });
+    const tag = line(r);
+    const basis = F.measuredBasis(r);
+    if (basis) {
+      const want = T.hints[F.PLACE_HINT[basis]];
+      check(typeof hint === 'string' && hint.startsWith(F_place(want)), `${r.id}: the row says "${hint}", the tag "${tag}" (want ${want})`);
+    } else {
+      check(tag === COPY.cls.measured || r.meta && r.meta.clsLine, `${r.id}: no basis, so the tag still says measured: "${tag}"`);
+    }
+    check(!/Measured/.test(hint || '') || /measured/.test(tag), `${r.id}: the row says Measured while the tag says "${tag}"`);
+  }
+  for (const k of Object.values(F.PLACE_HINT)) check(typeof T.hints[k] === 'string' && T.hints[k], `English truth.hints.${k}`);
+}
+
 // 3. The filter's classes.
 check(iss.cls === 'measured' && worlds.get('io').cls === 'measured', 'the classes are as they were: the filter still finds these under measured');
 const conf = readFileSync(join(ROOT, 'site/js/ui/confidence.js'), 'utf8');
@@ -86,6 +110,7 @@ for (const k of Object.values(F.BASIS_KEY)) check(typeof COPY.cls[k] === 'string
 for (const lang of ['ru', 'uk', 'de', 'fr', 'es', 'pt', 'zh', 'hi', 'he', 'ar']) {
   const src = readFileSync(join(ROOT, `site/js/copy/${lang}.js`), 'utf8');
   for (const k of Object.values(F.BASIS_KEY)) check(new RegExp(`\\n {4}"?${k}"?: "[^"]+"`).test(src), `${lang}: ${k}`);
+  for (const k of Object.values(F.PLACE_HINT)) check(new RegExp(`\\n {6}"?${k}"?: "[^"]+"`).test(src), `${lang}: truth.hints.${k}`);
 }
 
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1); }

@@ -1818,7 +1818,15 @@ export const COPY = {
       "model": "अपनी श्रेणी का सामान्य रूप",
       "photograph": "तस्वीर",
       "catalogue": "कैटलॉग",
-      "illustration": "सांकेतिक"
+      "illustration": "सांकेतिक",
+      "placeElements": "कक्षीय तत्वों से आगे गणना",
+      "placeTheory": "कक्षा से गणना",
+      "placeComputed": "गणना",
+      "placeFitted": "फ़िट की गई कक्षा से गणना",
+      "placeHorizons": "NASA JPL Horizons",
+      "placeLanding": "प्रकाशित लैंडिंग स्थल",
+      "placeCoordinates": "प्रकाशित निर्देशांक",
+      "placeCatalogue": "सूचीबद्ध"
     },
     "placeWord": "स्थान: {word}",
     "pictureWord": "चित्र: {word}",

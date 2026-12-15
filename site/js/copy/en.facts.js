@@ -214,6 +214,10 @@ Object.assign(COPY, {
       measured: 'Measured', inferred: 'Modelled', illustrative: 'Illustrative', sample: 'Sample',
       unknown: 'Not known', unplaced: 'Not placed',
       reconstruction: 'Reconstructed', model: 'Of its kind', photograph: 'Photograph', catalogue: 'Catalogue', illustration: 'Illustrative',
+      // A position of the measured class, in the same words as the tag (ui/cardfacts.js basisOf, PLACE_HINT; public #1720).
+      placeElements: 'Propagated from elements', placeTheory: 'Calculated from its orbit', placeComputed: 'Calculated',
+      placeFitted: 'Calculated from its fitted orbit', placeHorizons: 'NASA JPL Horizons', placeLanding: 'Published landing site',
+      placeCoordinates: 'Published coordinates', placeCatalogue: 'Catalogued',
     },
     // The badge says both halves (ui/cardfacts.js truthHint, internal #298): "Place: Measured · Picture: Illustrative".
     placeWord: 'Place: {word}',

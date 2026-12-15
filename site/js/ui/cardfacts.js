@@ -1234,7 +1234,10 @@ export function pictureIsIllustrative(record) {
 export function truthHint(record, ctx, m) {
   const T = COPY.truth;
   const key = truthKey(record, ctx, m);
-  const word = T.hints[key];
+  // A position of the measured class says where it comes from, in the tag's words (basisOf): "Place: Published coordinates"
+  // under a tag reading "At its published coordinates", never "Place: Measured" (public #1720's follow-up).
+  const basis = key === 'measured' ? measuredBasis(record) : null;
+  const word = (basis && T.hints[PLACE_HINT[basis]]) || T.hints[key];
   if (klassOf(record) === 'dso' || !word || !T.placeWord) return word || null;
   const place = t(T.placeWord, { word });
   return pictureIsIllustrative(record) ? [place, t(T.pictureWord, { word: T.hints.illustrative })].join(COPY.punctuation.separator) : place;
@@ -1311,6 +1314,8 @@ export function ageParts(ageMs) {
  */
 export const POSITION_BASES = ['elements', 'theory', 'computed', 'fitted', 'horizons', 'landing', 'coordinates', 'catalogue'];
 /** Each basis's line in COPY.cls (copy/en.facts.js and the ten languages); `elements` uses the element set's own lines. */
+/** Each basis's short word in the card's "How we know" row (COPY.truth.hints), the tag's line in brief. */
+export const PLACE_HINT = { elements: 'placeElements', theory: 'placeTheory', computed: 'placeComputed', fitted: 'placeFitted', horizons: 'placeHorizons', landing: 'placeLanding', coordinates: 'placeCoordinates', catalogue: 'placeCatalogue' };
 export const BASIS_KEY = { theory: 'basisTheory', computed: 'basisComputed', fitted: 'basisFitted', horizons: 'basisHorizons', landing: 'basisLanding', coordinates: 'basisCoordinates', catalogue: 'basisCatalogue' };
 export function basisOf(record) {
   if (!record) return null;
@@ -1332,6 +1337,17 @@ export function basisOf(record) {
     }
     default: return null;
   }
+}
+
+/**
+ * The basis the tag and the card's "How we know" row both speak from, for a record of the measured class: null where the
+ * tag keeps another line (a record's own `clsLine`, an element-set source with no elements), so the two cannot disagree.
+ */
+export function measuredBasis(record) {
+  if (pick(meta(record), 'clsLine')) return null;
+  const basis = basisOf(record);
+  if (basis === 'elements' && !(record && (record.elements || record.satrec || record.omm))) return null;
+  return basis;
 }
 
 /** "position propagated from elements 3 hours old", or worked back, or of unknown age: an element set's own line. */
@@ -1358,8 +1374,8 @@ export function classLine(record, m) {
   if (klassOf(record) === 'moon' && cls === 'illustrative' && COPY.moonCard) return COPY.moonCard.clsIllustrative; // 0079 a3
   switch (cls) {
     case 'measured': {
-      const basis = basisOf(record);
-      if (basis === 'elements' && record && (record.elements || record.satrec || record.omm)) return elementsLine(record, m);
+      const basis = measuredBasis(record);
+      if (basis === 'elements') return elementsLine(record, m);
       const key = basis ? COPY.cls[BASIS_KEY[basis]] : null;
       return key || COPY.cls.measured;
     }
