@@ -24,5 +24,12 @@ check(!refusedEverywhere(null, none), 'nothing known, no note');
   const ui = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'site/css/ui.css'), 'utf8');
   check(/html\.sr-phone\.sr-launchday \.sr-scenenote \{ top: calc\(var\(--sr-top-y\) \+ var\(--sr-top-bar\) \+ 2 \* var\(--sp-2\) \+ 44px\); \}/.test(ui), 'on a launch day it starts below the countdown chip');
 }
+// A second action beside the first (a close approach placed from CelesTrak's elements credits them beside SOCRATES, 15 Dec)
+{
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(join(JS, 'ui/scenenote.js'), 'utf8');
+  check(/saidAction2 = saidAction && opts\.action2 && opts\.action2\.href/.test(src), 'action2 only beside a first action, only with an address');
+  check(/act2\.hidden = !saidAction \|\| !saidAction2;/.test(src) && /act2\.hidden = true;/.test(src), 'and hidden with it');
+}
 if (problems.length) { console.error('scene note FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
 console.log('scene note ok: shown only when every CelesTrak file was refused and no satellite is on the map');

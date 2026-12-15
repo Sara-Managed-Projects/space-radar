@@ -7323,6 +7323,7 @@ COPY.ops = {
     "approachOld": "Das ist Tage her; die Bahnen haben sich seitdem verändert.",
     "approachDrawn": "Die Karte zeichnet beide nach öffentlichen Bahndaten, die um Kilometer danebenliegen können.",
     "approachShadow": "Beide stehen in diesem Moment im Erdschatten.",
+    "approachEpoch": "Bahnelemente von NORAD {n}: CelesTrak, {when}.",
     "approachOther": "{name} · NORAD {n}",
     "approachRange": "{m} m",
     "approachBad": "Diese Karte kann den Annäherungslink nicht lesen.",

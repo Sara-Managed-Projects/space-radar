@@ -7235,6 +7235,7 @@ COPY.ops = {
     "approachOld": "זה היה לפני כמה ימים; המסלולים השתנו מאז.",
     "approachDrawn": "המפה משרטטת את שניהם לפי מסלולים ציבוריים, שעשויים לסטות בכמה קילומטרים.",
     "approachShadow": "ברגע זה שניהם בצל של כדור הארץ.",
+    "approachEpoch": "נתוני המסלול של NORAD {n}: CelesTrak, {when}.",
     "approachOther": "{name} · NORAD {n}",
     "approachRange": "{m} מ׳",
     "approachBad": "המפה הזו לא יכולה לקרוא את קישור הגישה הקרובה.",

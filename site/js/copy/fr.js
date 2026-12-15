@@ -7326,6 +7326,7 @@ COPY.ops = {
     "approachOld": "C’était il y a plusieurs jours ; les orbites ont changé depuis.",
     "approachDrawn": "La carte place les deux d’après des orbites publiques, qui peuvent s’écarter de plusieurs kilomètres.",
     "approachShadow": "Les deux sont dans l’ombre de la Terre à cet instant.",
+    "approachEpoch": "Éléments de NORAD {n} : CelesTrak, {when}.",
     "approachOther": "{name} · NORAD {n}",
     "approachRange": "{m} m",
     "approachBad": "Cette carte ne peut pas lire ce lien de rapprochement.",

@@ -7228,6 +7228,7 @@ COPY.ops = {
     "approachOld": "كان ذلك قبل أيام؛ تغيّرت المدارات منذ ذلك الحين.",
     "approachDrawn": "ترسم الخريطة الجسمين من مدارات عامة قد تبتعد عن الواقع عدة كيلومترات.",
     "approachShadow": "كلاهما في ظل الأرض في هذه اللحظة.",
+    "approachEpoch": "عناصر مدار NORAD {n}: CelesTrak، {when}.",
     "approachOther": "{name} · NORAD {n}",
     "approachRange": "{m} م",
     "approachBad": "لا تستطيع هذه الخريطة قراءة رابط الاقتراب هذا.",

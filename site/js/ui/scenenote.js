@@ -8,7 +8,8 @@
 // screen, same close button, no "why" button (there is no drawer to open for it). It takes the
 // note over until it is closed; the satellite line, if it is due, comes back after.
 // A line may carry ONE action of its own (`say(text, { action: { text, title, href, onClick } })`): a small secondary link in
-// the place of the "why" button. The first-visit line of a machine-translated language (ui/mtnote.js) links the English
+// the place of the "why" button. A second (`action2`, the same shape, a link only) stands beside it: a close approach placed
+// from CelesTrak's elements credits them beside SOCRATES (ui/approachlink.js; legal, 15 Dec 2026). The first-visit line of a machine-translated language (ui/mtnote.js) links the English
 // original that way. `ms` takes such a line down by itself, as a link's line goes.
 // A LINK'S line (`say(text, { link: true })`, main.js linkNote) does not wait to be closed: it goes after
 // LINK_NOTE_MS, and at once when the next link is applied (`clearLink()`), so "That object is not on this
@@ -69,7 +70,10 @@ export function createSceneNote(ctx) {
   act.hidden = true;
   let actClick = null;
   act.addEventListener('click', () => { if (actClick) actClick(); });
-  root.append(text, why, act, close);
+  const act2 = document.createElement('a');
+  act2.className = 'ui-btn ui-btn--sm ui-btn--secondary';
+  act2.hidden = true;
+  root.append(text, why, act, act2, close);
   document.body.appendChild(root);
 
   let settled = false;
@@ -83,10 +87,12 @@ export function createSceneNote(ctx) {
       text.title = '';
       why.hidden = true;
       act.hidden = !saidAction;
+      act2.hidden = !saidAction || !saidAction2;
       root.hidden = false;
       return;
     }
     act.hidden = true;
+    act2.hidden = true;
     text.textContent = T.refused;
     text.title = T.refusedTitle;
     why.hidden = false;
@@ -100,6 +106,7 @@ export function createSceneNote(ctx) {
   /** One line of the caller's own, until it is closed; a link's line (`opts.link`) also goes by itself. */
   let saidByLink = false;
   let saidAction = null;
+  let saidAction2 = null;
   let saidWrap = false;
   let linkTimer = 0;
   function say(line, opts = null) {
@@ -107,6 +114,7 @@ export function createSceneNote(ctx) {
     said = line ? String(line) : null;
     saidByLink = !!(said && opts && opts.link);
     saidAction = said && opts && opts.action && opts.action.href ? opts.action : null;
+    saidAction2 = saidAction && opts.action2 && opts.action2.href ? opts.action2 : null;
     // `wrap`: a line of two sentences and a long action (a close approach's, ui/approachlink.js): the words take the first
     // row beside the close button, the action the row under them.
     saidWrap = !!(said && opts && opts.wrap);
@@ -117,8 +125,13 @@ export function createSceneNote(ctx) {
       if (saidAction.hreflang) act.hreflang = saidAction.hreflang;
       actClick = typeof saidAction.onClick === 'function' ? saidAction.onClick : null;
     }
+    if (saidAction2) {
+      act2.textContent = saidAction2.text || '';
+      act2.href = saidAction2.href;
+      act2.title = saidAction2.title || '';
+    }
     // `ms`: a line of its own that goes by itself (not a link's line, which clearLink also takes down).
-    if (said && !saidByLink && opts && opts.ms > 0) linkTimer = setTimeout(() => { if (said === line) { said = null; saidAction = null; check(); } }, opts.ms);
+    if (said && !saidByLink && opts && opts.ms > 0) linkTimer = setTimeout(() => { if (said === line) { said = null; saidAction = null; saidAction2 = null; check(); } }, opts.ms);
     // `hold`: a line that stands while something is waited for (a link's record still loading, main.js openAt); whoever
     // said it takes it down (clearLink) or replaces it.
     if (saidByLink && !(opts && opts.hold)) linkTimer = setTimeout(clearLink, LINK_NOTE_MS);
@@ -139,7 +152,7 @@ export function createSceneNote(ctx) {
     if (ctx.shell) ctx.shell.openSources();
   });
   // Closing the link's line closes only that line; the satellite line is its own dismissal.
-  close.addEventListener('click', () => { clearTimeout(linkTimer); saidByLink = false; saidAction = null; if (said) said = null; else dismissed = true; check(); });
+  close.addEventListener('click', () => { clearTimeout(linkTimer); saidByLink = false; saidAction = null; saidAction2 = null; if (said) said = null; else dismissed = true; check(); });
   const onReady = () => { settled = true; check(); };
   const onLayer = () => check();
   window.addEventListener('sr:layers-ready', onReady);

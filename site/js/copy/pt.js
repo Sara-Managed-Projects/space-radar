@@ -7312,6 +7312,7 @@ COPY.ops = {
     "approachOld": "Isso foi há dias; as órbitas mudaram desde então.",
     "approachDrawn": "O mapa desenha os dois a partir de órbitas públicas, que podem errar por quilômetros.",
     "approachShadow": "Os dois estão na sombra da Terra neste momento.",
+    "approachEpoch": "Elementos de NORAD {n}: CelesTrak, {when}.",
     "approachOther": "{name} · NORAD {n}",
     "approachRange": "{m} m",
     "approachBad": "Este mapa não consegue ler esse link de aproximação.",

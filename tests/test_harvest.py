@@ -836,6 +836,8 @@ class WholeRun(unittest.TestCase):
                 return response(url, text=text, content_type=ct)
             if url == exo.dates_url(url):  # forge #564: the planets, then their release dates (the `ps` table)
                 return response(url, text=EXO_DATES, content_type="text/csv")
+            if "gp.php?CATNR=" in url:  # celestrak-elements is `harvest: false`: a runner never asks for it
+                raise AssertionError(f"a harvest: false source was fetched: {url}")
             base = url.split("?")[0]
             src = by_url.get(url) or next((v for k, v in by_url.items() if k.split("?")[0] == base), None)
             if src is None:
@@ -853,8 +855,10 @@ class WholeRun(unittest.TestCase):
             self.assertEqual(on_disk, doc)
             for s in sources:
                 e = doc["snapshots"][s.id]
-                if not s.enabled or s.secret:
+                if not s.enabled or s.secret or s.extra.get("harvest") is False:
+                    # `harvest: false` (celestrak-elements): read by the account service, never by a runner
                     self.assertEqual(e["status"], "skipped", s.id)
+                    self.assertFalse((Path(tmp) / f"{s.id}.json").exists(), f"{s.id}: nothing published")
                     continue
                 self.assertEqual(e["status"], "ok", f"{s.id}: {e['last_error']}")
                 snapshot = json.loads((Path(tmp) / f"{s.id}.json").read_text())
@@ -874,7 +878,7 @@ class WholeRun(unittest.TestCase):
             again = json.loads((Path(tmp) / "index.json").read_text())
             assert_valid_index(self, again, ids)
             for s in sources:
-                want = "skipped" if (not s.enabled or s.secret) else "not-due"
+                want = "skipped" if (not s.enabled or s.secret or s.extra.get("harvest") is False) else "not-due"
                 self.assertEqual(again["snapshots"][s.id]["status"], want, s.id)
                 self.assertEqual(again["snapshots"][s.id]["items"], doc["snapshots"][s.id]["items"])
 
