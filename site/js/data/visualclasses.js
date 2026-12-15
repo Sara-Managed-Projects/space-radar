@@ -620,8 +620,18 @@ export const VISUAL_CLASSES = [
 "title": "Launches and rockets",
 "honesty": "illustrative",
 "album": [
-"saturn-v-lc-39a",
-"spacex-slc-40"
+{
+"id": "saturn-v-lc-39a",
+"name": "Launch Complex 39A on the morning of Apollo 8: the Saturn V at its real 111 m.",
+"ground": {
+"liftoff": true
+}
+},
+{
+"id": "spacex-slc-40",
+"name": "Space Launch Complex 40 at Cape Canaveral: the launch platform at its real 49 m.",
+"ground": {}
+}
 ],
 "members": {
 "sites": [
@@ -1960,7 +1970,11 @@ export const VISUAL_CLASSES = [
 "honesty": "measured",
 "house": true,
 "album": [
-"dss-14"
+{
+"id": "dss-14",
+"name": "Goldstone's DSS-14 in the Mojave: the 70-metre dish at its real size.",
+"ground": {}
+}
 ],
 "members": {
 "sites": [
