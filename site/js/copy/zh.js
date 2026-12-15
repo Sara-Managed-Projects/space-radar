@@ -7228,7 +7228,7 @@ COPY.ops = {
     "approachOld": "那是几天前的事了，轨道此后已有变化。",
     "approachDrawn": "地图按公开轨道绘制两者，位置可能偏差数公里。",
     "approachShadow": "此刻两者都在地球的阴影中。",
-    "approachEpoch": "NORAD {n} 的位置依据 CelesTrak {when} 的轨道根数。",
+    "approachEpoch": "NORAD {n} 的轨道根数：CelesTrak，{when}。",
     "approachOther": "{name} · NORAD {n}",
     "approachRange": "{m} 米",
     "approachBad": "这张地图无法读取这个近距离交会链接。",

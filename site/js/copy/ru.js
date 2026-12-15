@@ -7243,7 +7243,7 @@ COPY.ops = {
     "approachOld": "Это было несколько дней назад; с тех пор орбиты изменились.",
     "approachDrawn": "Карта рисует оба объекта по открытым орбитам, которые могут расходиться на километры.",
     "approachShadow": "В этот момент оба в тени Земли.",
-    "approachEpoch": "NORAD {n} размещён по элементам орбиты CelesTrak на {when}.",
+    "approachEpoch": "Элементы орбиты NORAD {n}: CelesTrak, {when}.",
     "approachOther": "{name} · NORAD {n}",
     "approachRange": "{m} м",
     "approachBad": "Эта карта не может прочитать ссылку на сближение.",

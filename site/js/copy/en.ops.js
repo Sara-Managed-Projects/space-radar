@@ -110,7 +110,7 @@ Object.assign(COPY, {
       approachDrawn: 'The map draws both from public orbits, which can be kilometres off.',
       approachShadow: "Both are in Earth's shadow at this moment.",
       // an object the map had no layer for, placed from the account API's daily copy of CelesTrak's elements (15 Dec 2026)
-      approachEpoch: "NORAD {n} is placed from CelesTrak's elements of {when}.",
+      approachEpoch: "Elements of NORAD {n}: CelesTrak, {when}.",
       approachOther: '{name} · NORAD {n}',
       approachRange: '{m} m',
       approachBad: 'This map cannot read that close-approach link.',

@@ -160,7 +160,7 @@ export function noteText(words, view) {
   else line = `${line} ${w.approachDrawn}`;
   // Both in Earth's shadow at the closest approach: why the station is dark. Said, never brightened.
   if (!missing.length && v.shadow) line = `${line} ${w.approachShadow}`;
-  for (const l of Array.isArray(v.linked) ? v.linked : []) line = `${line} ${t(w.approachEpoch, { n: l.n, when: v.when(l.epochMs) })}`;
+  for (const l of Array.isArray(v.linked) ? v.linked : []) line = `${line} ${t(w.approachEpoch, { n: l.n, when: (v.epochWhen || v.when)(l.epochMs) })}`;
   if (Number.isFinite(v.nowMs) && v.nowMs - v.tcaMs > OLD_MS) line = `${line} ${w.approachOld}`;
   return line;
 }
@@ -302,6 +302,8 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
   const linked = { text: SOCRATES_CREDIT.text.replace(/^[^:]*:\s*/, ''), href: SOCRATES_CREDIT.href, title: SOCRATES_CREDIT.text };
   // An object placed from the elements copy: CelesTrak's credit beside SOCRATES's (legal, 15 Dec 2026), named the same way.
   const elementsCredit = { text: ELEMENTS_CREDIT.text.replace(/^[^:]*:\s*/, ''), href: ELEMENTS_CREDIT.href, title: ELEMENTS_CREDIT.text };
+  const SOCRATES_SHORT = SOCRATES_CREDIT.text.replace(/^.*CelesTrak\s+/, '').replace(/\s*\(.*$/, ''); // "SOCRATES Plus"
+  const ELEMENTS_SHORT = ELEMENTS_CREDIT.text.replace(/:.*$/, ''); // "Orbital data"
   const findRec = (n) => (typeof ctx.recordById === 'function' ? ctx.recordById(`sat-${n}`) : null);
 
   /** The layer that may still hold a working satellite: CelesTrak's active group, loaded only when something asks. */
@@ -410,8 +412,12 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
       tcaMs: p.tcaMs, rangeM, missing, nowMs: Date.now(), shadow: !!(recA && recB && dark(recA) && dark(recB)),
       when: (ms) => `${timeText.utcLong(ms)}, ${timeText.utcTime(ms)}`, metres: (m) => fmt.int(m),
       linked: linkedRecs.map((r) => ({ n: r.meta.catalogueNumber, epochMs: r.epoch })),
+      epochWhen: (ms) => `${timeText.utcDay(ms)} ${timeText.utcHm(ms)} UTC`,
     });
-    say(text, { link: true, hold: true, wrap: true, action: linked, action2: linkedRecs.length ? elementsCredit : null });
+    // Two credits: short labels, so both sit on one row of a 390 px phone (the first pictures stacked them and the note
+    // covered the pair); each title keeps the whole credit, and the note's words name CelesTrak in both sentences.
+    if (linkedRecs.length) say(text, { link: true, hold: true, wrap: true, action: { ...linked, text: SOCRATES_SHORT }, action2: { ...elementsCredit, text: ELEMENTS_SHORT } });
+    else say(text, { link: true, hold: true, wrap: true, action: linked });
     if (primary) {
       showLayer(recA); showLayer(recB);
       ctx.select(primary, { fly: true });

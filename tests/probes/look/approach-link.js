@@ -148,7 +148,7 @@ if (s) {
     if (!found.overlay || !found.dot) bad.push('the object from the copy has no marker on the screen');
     if (!found.tags.some((x) => x.includes(`NORAD ${LINKED_N}`))) bad.push(`the other object is not named: ${found.tags.join(' | ')}`);
     if (!found.tagsClear) bad.push('the other object\'s name is under the note or the top bar, or off the screen');
-    if (!found.note.includes(`NORAD ${LINKED_N} is placed from CelesTrak's elements of`)) bad.push('the elements\' epoch is not said');
+    if (!new RegExp(`Elements of NORAD ${LINKED_N}: CelesTrak, \\d{2} \\w+ \\d{2}:\\d{2} UTC\\.`).test(found.note)) bad.push('the elements\' epoch is not said');
     if (/not on this map/.test(found.note)) bad.push('the note still says it is missing');
     if (!(found.credits.length === 2 && found.credits[1] === 'https://celestrak.org/')) bad.push(`CelesTrak's elements are not credited beside SOCRATES: ${found.credits}`);
     if (!found.creditsFit) bad.push('a credit runs out of the note');
