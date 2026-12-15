@@ -517,17 +517,6 @@ export function createCameraRig(camera, domElement, options = {}) {
     endFlight(was, 'cancelled', false);
   }
 
-  /** Land the flight in progress at once at its destination, as an input does to a `finishOnInput` flight. False if none. */
-  function finishFlight() {
-    if (!flight) return false;
-    const was = flight;
-    flight = null;
-    state.flying = false;
-    poseAt(was, 1);
-    applyToCamera();
-    endFlight(was, 'done', true);
-    return true;
-  }
 
   function onPointerDown(e) {
     if (!domElement) return;
@@ -1494,7 +1483,6 @@ export function createCameraRig(camera, domElement, options = {}) {
     onFade,
     velocityDir,
     flightProgress,
-    finishFlight,
     arrivalPosition,
     setWorldRadius,
     setWorldCentre,
