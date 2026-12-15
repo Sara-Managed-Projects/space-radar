@@ -4,7 +4,7 @@
 //
 // Contract: createApproach(ctx, { scene, note, clearNote, clearKeys }) -> { open(keys), close(), active(), update(), view() }
 // Pure, for tests/test_approach_link.mjs: frameKm(sepKm), lineState(clockMs, tcaMs), noteText(words, view), MIN_FRAME_KM,
-// AT_TCA_MS, OLD_MS, plus pairEnds(a, b)
+// AT_TCA_MS, OLD_MS, plus pairEnds(a, b), clearTop(top, h, left, w, boxes), tagTop(endY, h, left, w, boxes)
 //
 // WHAT IT DOES. The clock goes to the closest approach and stands still (ui/urlstate.js bootLink at a first load; open()
 // here for a link pasted over a running tab). Both objects are looked for by their catalogue number (`sat-<n>`); the one
@@ -61,6 +61,30 @@ export function pairEnds(a, b) {
   const len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
   if (!(len > 0) || !Number.isFinite(len)) return null;
   return { a: { x: a.x, y: a.y, z: a.z }, b: { x: b.x, y: b.y, z: b.z }, len };
+}
+
+/**
+ * `top`, or, where a tag `h` tall spanning `left`..`left + w` would lie there on one of `boxes` ({left, top, right,
+ * bottom}: the floating controls at the top of the screen), the first place under them it touches none. Pure.
+ */
+export function clearTop(top, h, left, w, boxes = []) {
+  const hits = (y) => (boxes || []).filter((b) => b && left < b.right && left + w > b.left && y < b.bottom && y + h > b.top);
+  let y = top;
+  for (let i = 0; i < 4; i++) {
+    const on = hits(y);
+    if (!on.length) return y;
+    y = Math.max(...on.map((b) => b.bottom)) + TAG_GAP_PX;
+  }
+  return y;
+}
+
+/**
+ * The top edge, in px, of the other object's tag for an end at `endY`: TAG_GAP_PX above it, or, where that lies on a
+ * floating control (on a phone the time line and Back sat on "SL-3 R/B", 15 Dec), below the end, clear of them. Pure.
+ */
+export function tagTop(endY, h, left, w, boxes = []) {
+  const above = endY - TAG_GAP_PX - h;
+  return clearTop(above, h, left, w, boxes) === above ? above : clearTop(endY + TAG_GAP_PX, h, left, w, boxes);
 }
 
 /**
@@ -159,6 +183,17 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     if (!(out.z < 1) || !Number.isFinite(out.x)) return null;
     return { x: rect.left + (out.x + 1) / 2 * rect.width, y: rect.top + (1 - out.y) / 2 * rect.height };
   }
+  /** The floating controls a tag must not cover: the search row, the time line, Back and the other chips at the top. */
+  function floatBoxes() {
+    if (!doc || typeof doc.querySelectorAll !== 'function') return [];
+    const out = [];
+    for (const e of doc.querySelectorAll('.sr-float, .sr-top__search')) {
+      if (e.closest && e.closest('.sr-appr')) continue;
+      const r = e.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) out.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });
+    }
+    return out;
+  }
   function drawOverlay(ends, state) {
     if (!overlay || !view || !view.other) { hideOverlay(); return; }
     const canvas = ctx.renderer && ctx.renderer.domElement;
@@ -184,14 +219,21 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     let x = end.x + TAG_GAP_PX;
     if (x + tw > innerWidth - edge) x = end.x - TAG_GAP_PX - tw;
     x = Math.max(edge, Math.min(x, innerWidth - edge - tw));
-    other.style.transform = `translate3d(${x.toFixed(1)}px, ${(end.y - TAG_GAP_PX).toFixed(1)}px, 0) translateY(-100%)`;
+    // Above its end, unless that lies on a floating control (on a phone the time line and Back sat on "SL-3 R/B"): then below.
+    const boxes = floatBoxes();
+    const th = other.offsetHeight || 0;
+    other.style.transform = `translate3d(${x.toFixed(1)}px, ${tagTop(end.y, th, x, tw, boxes).toFixed(1)}px, 0)`;
     // SOCRATES's number belongs to the closest approach: away from it (the dashed line) the tag goes.
     const showRange = state === 'solid' && Number.isFinite(view.rangeM);
     range.hidden = !showRange;
     if (showRange) {
       const m = t(w.approachRange, { m: fmt.int(view.rangeM) });
       if (range.textContent !== m) range.textContent = m;
-      range.style.transform = `translate3d(${((pa.x + pb.x) / 2).toFixed(1)}px, ${((pa.y + pb.y) / 2).toFixed(1)}px, 0) translate(-50%, -50%)`;
+      // At the line's middle; moved down, clear of a floating control, where the middle is under one.
+      const rw = range.offsetWidth || 0, rh = range.offsetHeight || 0;
+      const mx = (pa.x + pb.x) / 2, my = (pa.y + pb.y) / 2;
+      const ry = clearTop(my - rh / 2, rh, mx - rw / 2, rw, boxes);
+      range.style.transform = `translate3d(${(mx - rw / 2).toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
     }
     overlay.hidden = false;
   }
