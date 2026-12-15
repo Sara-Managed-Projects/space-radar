@@ -72,7 +72,7 @@ import { momentsForRecord } from '../moments/shelf.js'; // 0079 C8: the card's "
 import { icon } from './icons.js';
 import { overlayLine, legendNode, paintLegend } from './overlaylegend.js';
 import { systemOfRecordId, phaseIsMeasured, faceLineOf } from '../scene/systems.js';
-import { generatedLine, planetFacts, starRows, glowRows, markRows } from './systemcard.js';
+import { generatedLine, planetFacts, starRows, glowRows, markRows, companionRows } from './systemcard.js';
 import { setSystemRows } from './cardfacts.js';
 import { relationOf } from '../data/deepsky.js';
 import { liveBlock, paintLive, sparkBlock, crewBlock, linkNodes, smallBodyFromLine, skyControls } from './cardextras.js';
@@ -119,6 +119,8 @@ setSystemRows({
     return h && h.planet && h.system.full ? { radius: null, mass: null, rows: markRows() } : null;
   },
   star: (record) => {
+    // A binary's second star (scene/systems.js companionRecord, public #1713): its own measured rows.
+    if (record && record.meta && record.meta.companionOf) return companionRows(record);
     const m = generatedMember(record);
     if (m) return m.planet ? null : starRows(m.system);
     // A hand-listed system's star: not the generated rows, but its glow is drawn wider all the same.

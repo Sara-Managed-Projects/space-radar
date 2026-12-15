@@ -195,6 +195,46 @@ export function systemOfRecordId(id) {
   return MEMBER.get(id) || null;
 }
 
+/**
+ * THE SECOND STAR AS A RECORD (public #1713). A circumbinary pair's companion (registry/systems-binaries.yaml) was drawn
+ * and never named: no label, no card, nothing to tap. Its record is built from the binary's row when its system's stage
+ * is entered: `companion-<system id>`, a star, named for the system with "B" (the host is "A" on that stage, nameOnStage),
+ * at the system's place, with its measured mass, radius and temperature and the papers they were read from.
+ */
+export function companionIdOf(system) {
+  return system && system.binary ? `companion-${system.id}` : null;
+}
+export function companionRecord(system, host) {
+  const id = companionIdOf(system);
+  if (!id) return null;
+  const b = system.binary;
+  const c = b.companion;
+  const hm = (host && host.meta) || {};
+  return {
+    id,
+    name: `${system.display} B`,
+    klass: 'star',
+    layer: null,
+    propagator: 'static',
+    frame: SUN_INERTIAL,
+    pos: hostPositionKm(system),
+    cls: 'measured',
+    meta: {
+      named: true,
+      companionOf: system.hostId,
+      systemId: system.id,
+      distLy: Number.isFinite(hm.distLy) ? hm.distLy : system.hostSky ? system.hostSky.distPc * 3.26156 : null,
+      radiusSuns: c.radiusSuns,   // its card's own rows say it (ui/systemcard.js companionRows), not the catalogue star's
+      massSuns: c.massSuns,
+      teffK: c.teffK,
+      teffFrom: c.teffFrom || 'measured',
+      binaryOrbit: { ...b.orbit },
+      shares: binaryShares(b),
+      sources: (b.sources || []).map((x) => ({ what: x.what, url: x.url })),
+    },
+  };
+}
+
 export function systemForStage(stageId) {
   return BY_STAGE.get(stageId) || null;
 }
@@ -506,7 +546,8 @@ export function createSystems(scene, ctx = {}) {
     marks.frustumCulled = false;
     marks.userData.colour = new THREE.Color(cssColour('--sr-text', '#e8ecf2'));
     group.add(marks);
-    const built = { system, hostKm, basis, basisScene, starMesh, companionMesh, planets, rings, mercury, marks, extra: null };
+    const hostRec = typeof ctx.recordById === 'function' ? ctx.recordById(system.hostId) : null;
+    const built = { system, hostKm, basis, basisScene, starMesh, companionMesh, companionRecord: companionRecord(system, hostRec), planets, rings, mercury, marks, extra: null };
     // The star's surface by its kind (scene/starsphere.js, the stars-next package): fetched on the first system entered, never at
     // boot; until then, and for a star with no temperature, the plain ball. Under the frame latch it draws its tier-0 path.
     if (Number.isFinite(system.star.teffK) && !(ctx.latch && ctx.latch.latched)) {
@@ -640,6 +681,10 @@ export function createSystems(scene, ctx = {}) {
       if (current.companionMesh) out.addScaledVector(binaryOffsetInto(_off2), -binaryShares(current.system.binary).fB);
       return out;
     }
+    if (current.companionRecord && id === current.companionRecord.id && current.companionMesh) {
+      barycentreInto(out);
+      return out.addScaledVector(binaryOffsetInto(_off2), binaryShares(current.system.binary).fA);
+    }
     const hit = current.planets.find((x) => x.planet.id === id);
     if (!hit) return null;
     planetPosition(hit.planet, stage.tMs, current.basis, _off);
@@ -756,6 +801,7 @@ export function createSystems(scene, ctx = {}) {
     const out = [];
     const host = byId(current.system.hostId);
     if (host) out.push(host);
+    if (current.companionRecord) out.push(current.companionRecord);
     for (const { planet } of current.planets) {
       const r = byId(planet.id);
       if (r) out.push(r);
@@ -780,7 +826,9 @@ export function createSystems(scene, ctx = {}) {
       const p = drawnPositionOf(rec.id, _v);
       if (!p) continue;
       const dist = camera.position.distanceTo(p);
-      const mesh = rec.id === current.system.hostId ? current.starMesh : (current.planets.find((x) => x.planet.id === rec.id) || {}).mesh;
+      const mesh = rec.id === current.system.hostId ? current.starMesh
+        : current.companionRecord && rec.id === current.companionRecord.id ? current.companionMesh
+          : (current.planets.find((x) => x.planet.id === rec.id) || {}).mesh;
       const radiusPx = mesh ? (mesh.scale.x / Math.max(dist, 1e-9)) * pxPerRad : 0;
       p.applyMatrix4(_m);
       if (p.z > 1 || p.z < -1) continue;
@@ -793,7 +841,19 @@ export function createSystems(scene, ctx = {}) {
   }
 
   /** The system stage a record is drawn on, or null: a planet with a system row, or its host. */
+  /** The second star's record while its system is the stage (main.js recordById asks), else null. */
+  function recordById(id) {
+    return current && current.companionRecord && current.companionRecord.id === id ? current.companionRecord : null;
+  }
+  /** A star's name on its system's stage: "Kepler-16 A" for a circumbinary host, the companion's own; else null. */
+  function nameOnStage(id) {
+    if (!isActive() || !current.companionRecord) return null;
+    if (id === current.system.hostId) return `${current.system.display} A`;
+    return id === current.companionRecord.id ? current.companionRecord.name : null;
+  }
+
   function stageOfRecord(record) {
+    if (record && current && current.companionRecord && record.id === current.companionRecord.id) return current.system.stage;
     // A system whose rows have not landed has no stage to go to yet (main.js select() fetches them).
     const m = record && systemOfRecordId(record.id);
     return m && m.system.full ? m.system.stage : null;
@@ -937,6 +997,8 @@ export function createSystems(scene, ctx = {}) {
     overlay: overlayState,
     records,
     drawnPositionOf,
+    recordById,
+    nameOnStage,
     pickAll,
     subjectFor,
     stageOfRecord,

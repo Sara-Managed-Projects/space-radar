@@ -334,7 +334,7 @@ export async function boot({ setStatus } = {}) {
     recordsFor: (id) => layerRecords.get(id) || [],
     // The dot layers, for one reader: sky/skyview.js puts them in the same air as the stars.
     glyphLayers,
-    recordById: (id) => ctx.records().find((r) => r.id === id) || (ctx.deep && ctx.deep.volumeRecord ? ctx.deep.volumeRecord(id) : null) || (ctx.cometField && ctx.cometField.recordById ? ctx.cometField.recordById(id) : null), // 0076 W4-a: and the local volume's galaxies; 0079 a2 and a8: and the catalogue's (volumeRecord asks it), and any comet of the feed
+    recordById: (id) => ctx.records().find((r) => r.id === id) || (ctx.deep && ctx.deep.volumeRecord ? ctx.deep.volumeRecord(id) : null) || (ctx.cometField && ctx.cometField.recordById ? ctx.cometField.recordById(id) : null) || (ctx.systems && ctx.systems.recordById ? ctx.systems.recordById(id) : null), // 0076 W4-a: and the local volume's galaxies; 0079 a2 and a8: and the catalogue's (volumeRecord asks it), and any comet of the feed; a binary's second star while its system is the stage (public #1713)
     selected: () => selected,
     select,
     deselect,

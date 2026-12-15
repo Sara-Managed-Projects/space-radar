@@ -72,7 +72,7 @@ for (const lang of ['ar', 'de', 'es', 'fr', 'he', 'hi', 'pt', 'ru', 'uk', 'zh'])
     check(left + dot.x + 4 < left + bw, 'and its name runs to the right of it');
   }
   const ls = readFileSync(join(ROOT, 'site/js/ui/labels.js'), 'utf8');
-  check(/const atMark = !c\.r && c\.record\.klass === 'exoplanet' && ctx\.systems && ctx\.systems\.active/.test(ls) && /atPointPlacement\(c, bw, bh, \{ x: dotEl\.offsetLeft/.test(ls), "labels.js places a system planet's name by its dot, measured from the label's own layout");
+  check(/const atMark = !c\.r && \(c\.record\.klass === 'exoplanet'[^)]*\) && ctx\.systems && ctx\.systems\.active/.test(ls) && /atPointPlacement\(c, bw, bh, \{ x: dotEl\.offsetLeft/.test(ls), "labels.js places a system planet's name by its dot, measured from the label's own layout");
 }
 
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1); }

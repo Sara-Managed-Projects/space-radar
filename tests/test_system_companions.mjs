@@ -1,0 +1,74 @@
+// tests/test_system_companions.mjs -- a binary's second star is a record of its own, and its two stars are named A and B
+// beside their own stars (scene/systems.js companionRecord, ui/systemcard.js companionRows; public #1713, part 2).
+//
+// Kepler-16 B and Kepler-1647 B were drawn as meshes only: no name, no card, nothing to tap. Held here:
+//   1. THE RECORD from registry/systems-binaries.yaml through the browser's table: `companion-<system>`, a star named
+//      "<system> B", its measured mass, radius and temperature (with `derived` where the paper derived it), its orbit,
+//      and the papers it was read from; none for a system without a binary.
+//   2. THE CARD: temperature (a model value said so), width, mass, glow, its orbit round A, and the sources' addresses,
+//      in English and the ten other languages.
+//   3. THE SEAMS: drawn where the companion mesh is, tapped there, listed with the system's members, found by main.js
+//      recordById while its stage is up, "A" and "B" on the stage's labels, and each star's label dot on its own star.
+//
+//   node tests/test_system_companions.mjs
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { dirname, join } from 'node:path';
+import { readFileSync } from 'node:fs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const imp = (p) => import(pathToFileURL(join(ROOT, p)).href);
+const S = await imp('site/js/scene/systems.js');
+const { SYSTEMS_TABLE } = await imp('site/js/data/systems-table.js');
+const C = await imp('site/js/ui/systemcard.js');
+const { COPY } = await imp('site/js/copy/en.js');
+await imp('site/js/copy/en.later.js');
+const problems = [];
+const check = (ok, msg) => { if (!ok) problems.push(msg); };
+
+// 1. The record.
+const k16 = SYSTEMS_TABLE.find((s) => s.id === 'kepler-16');
+const k1647 = SYSTEMS_TABLE.find((s) => s.id === 'kepler-1647');
+const plain = SYSTEMS_TABLE.find((s) => !s.binary);
+check(k16 && k16.binary && k1647 && k1647.binary, 'Kepler-16 and Kepler-1647 carry their binary rows');
+const r = S.companionRecord(k16, { meta: { distLy: 245.2 } });
+check(r && r.id === 'companion-kepler-16' && r.name === 'Kepler-16 B' && r.klass === 'star', `the record: ${r && r.id}, "${r && r.name}", a star`);
+check(r.meta.massSuns === 0.2054 && r.meta.radiusSuns === 0.22623 && r.meta.teffK === 3311 && r.meta.teffFrom === 'derived', "B's mass, radius and temperature as registry/systems-binaries.yaml has them, the temperature marked derived");
+check(r.meta.companionOf === 'star-kepler-16' && r.meta.distLy === 245.2, 'it belongs to its host and stands at its distance');
+check(r.meta.binaryOrbit.periodDays === 41.077777 && r.meta.binaryOrbit.aAu === 0.2257, 'its orbit, from the paper');
+check(r.meta.sources.some((x) => /arxiv\.org\/abs\/2505\.19718/.test(x.url)) && r.meta.sources.every((x) => x.what && x.url), 'the papers, each with what it gave');
+check(Math.abs(r.meta.shares.fA + r.meta.shares.fB - 1) < 1e-12, "each star's share of the separation");
+const r2 = S.companionRecord(k1647, null);
+check(r2 && r2.name === 'Kepler-1647 B' && r2.meta.teffFrom === 'measured' && r2.meta.distLy > 0, 'Kepler-1647 B too, its temperature measured, its distance from the sky row');
+check(S.companionIdOf(plain) === null && S.companionRecord(plain, null) === null, 'a system with one star has none');
+
+// 2. The card.
+const rows = C.companionRows(r);
+const get = (label) => (rows.find(([l]) => l === label) || [])[1];
+const R = COPY.starSystem.rows;
+check(get(R.starTemperature) && get(R.starTemperature).includes('3') && get(R.starTemperature).includes(COPY.starSystem.companionDerived.trim().slice(0, 10)), `temperature, said to be a model value: "${get(R.starTemperature)}"`);
+check(!!get(R.starWidth) && !!get(R.starMass) && get(R.starGlow) === COPY.starSystem.starGlowValue, 'width, mass and glow');
+check(/41\.1|41\.08|41/.test(get(R.orbitAroundA) || '') && /0\.226|0\.23/.test(get(R.orbitAroundA) || ''), `its orbit round A: "${get(R.orbitAroundA)}"`);
+check(/arxiv\.org\/abs\/2505\.19718/.test(get(COPY.card.rows.source) || '') && !/https?:/.test(get(COPY.card.rows.source) || ''), `read from: "${get(COPY.card.rows.source)}"`);
+for (const lang of ['ar', 'de', 'es', 'fr', 'he', 'hi', 'pt', 'ru', 'uk', 'zh']) {
+  const t = readFileSync(join(ROOT, `site/js/copy/${lang}.js`), 'utf8');
+  const at = t.search(/\n {2}"?starSystem"?: \{/);
+  const block = at > 0 ? t.slice(at, t.indexOf('\n  }', at)) : '';
+  check(/\n {6}"?orbitAroundA"?: "[^"]+"/.test(block) && /\n {4}"?orbitAroundAValue"?: "[^"]*\{days\}[^"]*\{a\}[^"]*\{e\}[^"]*"/.test(block), `${lang}: the orbit row, with its three numbers`);
+}
+
+// 3. The seams.
+const src = readFileSync(join(ROOT, 'site/js/scene/systems.js'), 'utf8');
+check(/if \(current\.companionRecord\) out\.push\(current\.companionRecord\);/.test(src), "listed with the system's members (its label, the search of what is drawn)");
+check(/current\.companionRecord && rec\.id === current\.companionRecord\.id \? current\.companionMesh/.test(src), 'tapped by its own mesh');
+check(/id === current\.companionRecord\.id && current\.companionMesh\) \{\s*barycentreInto\(out\);\s*return out\.addScaledVector\(binaryOffsetInto\(_off2\), binaryShares\(current\.system\.binary\)\.fA\);/.test(src), 'drawn where update() puts the companion mesh');
+check(/if \(id === current\.system\.hostId\) return `\$\{current\.system\.display\} A`;/.test(src), 'the host is "A" on its stage');
+const main = readFileSync(join(ROOT, 'site/js/main.js'), 'utf8');
+check(/\(ctx\.systems && ctx\.systems\.recordById \? ctx\.systems\.recordById\(id\) : null\)/.test(main), 'main.js finds it by id while its stage is up');
+const labels = readFileSync(join(ROOT, 'site/js/ui/labels.js'), 'utf8');
+check(/const name = onStage \|\| shown\[i\];/.test(labels), 'the labels say A and B on the stage');
+check(/\(c\.record\.klass === 'exoplanet' \|\| c\.record\.klass === 'star'\) && ctx\.systems && ctx\.systems\.active/.test(labels), "each star's label dot on its own star, as each planet's is");
+const cards = readFileSync(join(ROOT, 'site/js/ui/cards.js'), 'utf8');
+check(/if \(record && record\.meta && record\.meta\.companionOf\) return companionRows\(record\);/.test(cards), "the card's rows are the companion's own");
+
+if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1); }
+console.log(`system companions ok: ${r.name} and ${r2.name} are records with their measured numbers and papers, their own cards, named A and B on the stage beside their own stars`);

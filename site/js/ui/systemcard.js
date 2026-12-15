@@ -103,6 +103,29 @@ export function starRows(system) {
   return rows;
 }
 
+/**
+ * The second star's own card (scene/systems.js companionRecord, public #1713): its temperature (a model value where the
+ * paper derived it), width, mass and glow as the host's rows say them, its orbit round A, and the papers it was read from.
+ */
+export function companionRows(record) {
+  const C = COPY.starSystem;
+  const R = C.rows;
+  const m = (record && record.meta) || {};
+  const o = m.binaryOrbit || {};
+  const suns = (n) => t(COPY.card.values.suns, { n: fmt.smart(n) });
+  const rows = [];
+  rows.push([R.starTemperature, Number.isFinite(m.teffK) ? t(C.kelvin, { n: fmt.int(m.teffK) }) + (m.teffFrom === 'derived' ? C.companionDerived : '') : C.starWhite]);
+  rows.push([R.starWidth, Number.isFinite(m.radiusSuns) ? suns(m.radiusSuns) : C.starPoint]);
+  rows.push([R.starMass, Number.isFinite(m.massSuns) ? suns(m.massSuns) : C.notMeasured]);
+  rows.push([R.starGlow, C.starGlowValue]);
+  if (Number.isFinite(o.periodDays) && R.orbitAroundA && C.orbitAroundAValue) {
+    rows.push([R.orbitAroundA, t(C.orbitAroundAValue, { days: fmt.smart(o.periodDays), a: fmt.smart(o.aAu), e: fmt.smart(o.eccentricity) })]);
+  }
+  const urls = [...new Set((m.sources || []).map((x) => String(x.url || '').replace(/^https?:\/\//, '')).filter(Boolean))];
+  if (urls.length) rows.push([COPY.card.rows.source, urls.join(COPY.punctuation.listJoin)]);
+  return rows;
+}
+
 export function generatedLine(system) {
   const C = COPY.starSystem;
   const computed = system.planets.filter((p) => p.aFrom === 'kepler').length;
