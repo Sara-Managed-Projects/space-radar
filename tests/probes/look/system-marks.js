@@ -20,7 +20,24 @@ for (const sys of ['kepler-16', 'trappist-1']) {
   await shot(`${sys}-card`, `${sys} as its star's selection opens it${marks ? '' : ' (no planet marks on this ref)'}`, 500);
   try { sr.select(null); } catch { /* fine */ }
   await sleep(2000);
-  await shot(`${sys}-map`, `${sys}, the card put down: the map and its names`, 500);
+  // The label's own dot against the planet's mark, on the screen (public #1713 review: they must be one dot).
+  const offsets = [];
+  for (const node of document.querySelectorAll('#labels .label:not([hidden])')) {
+    const txt = node.textContent.trim();
+    const rec = (sr.systems.records() || []).find((r) => r.klass === 'exoplanet' && (r.name === txt || txt.endsWith(r.name)));
+    if (!rec) continue;
+    const p = sr.systems.drawnPositionOf(rec.id);
+    if (!p) continue;
+    const q = p.clone().project(sr.camera);
+    const c = sr.renderer.domElement.getBoundingClientRect();
+    const mx = c.left + (q.x + 1) / 2 * c.width, my = c.top + (1 - q.y) / 2 * c.height;
+    const d = node.querySelector('.dot').getBoundingClientRect();
+    offsets.push({ id: rec.id, px: Math.round(Math.hypot(d.left + d.width / 2 - mx, d.top + d.height / 2 - my) * 10) / 10 });
+  }
+  const worst = offsets.reduce((m, o) => Math.max(m, o.px), 0);
+  out.systems[out.systems.length - 1].labelDotOffsets = offsets;
+  if (marks && offsets.length && worst > 1) out.problems.push(`${sys}: a planet's label dot ${worst} px from its mark`);
+  await shot(`${sys}-map`, `${sys}, the card put down: the map and its names; label dots ${offsets.length ? 'at most ' + worst + ' px' : 'not measured'} from the marks`, 500);
   sr.setStage('earth');
   await sleep(4000);
 }

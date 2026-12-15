@@ -59,5 +59,21 @@ for (const lang of ['ar', 'de', 'es', 'fr', 'he', 'hi', 'pt', 'ru', 'uk', 'zh'])
   check(/\n {6}"?planetMark"?: "[^"]+"/.test(block) && /\n {4}"?planetMarkValue"?: "[^"]+"/.test(block), `${lang}: the row and its words, under starSystem`);
 }
 
+// 4. ONE DOT: the label's own dot sits on the planet's mark (review: on a phone they stood 30 to 40 px apart).
+{
+  const L = await imp('site/js/ui/labels.js');
+  for (const [bw, bh, dot] of [[84, 18, { x: 3.5, y: 9 }], [140, 20, { x: 4, y: 10 }], [60, 16, { x: 3.5, y: 8 }]]) {
+    const a = { x: 212.3, y: 488.9 };
+    const at = L.atPointPlacement(a, bw, bh, dot);
+    // The stylesheet draws the box at translate(-50%, -140%) from the anchor it is given.
+    const left = at.x - bw / 2, top = at.y - 1.4 * bh;
+    const dx = left + dot.x - a.x, dy = top + dot.y - a.y;
+    check(Math.hypot(dx, dy) < 1, `a ${bw} x ${bh} label's dot lands ${Math.hypot(dx, dy).toFixed(3)} px from the mark`);
+    check(left + dot.x + 4 < left + bw, 'and its name runs to the right of it');
+  }
+  const ls = readFileSync(join(ROOT, 'site/js/ui/labels.js'), 'utf8');
+  check(/const atMark = !c\.r && c\.record\.klass === 'exoplanet' && ctx\.systems && ctx\.systems\.active/.test(ls) && /atPointPlacement\(c, bw, bh, \{ x: dotEl\.offsetLeft/.test(ls), "labels.js places a system planet's name by its dot, measured from the label's own layout");
+}
+
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1); }
 console.log(`system planet marks ok: a ${S.MARK_PX} px dot marks a planet under ${S.MARK_FADE_PX[0]} px of radius and fades by ${S.MARK_FADE_PX[1]}; the disc true to size; the card says so in eleven languages`);
