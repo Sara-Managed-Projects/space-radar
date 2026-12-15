@@ -1833,6 +1833,7 @@ export async function boot({ setStatus } = {}) {
       && !['star', 'exoplanet', 'dso', 'exotic'].includes(record.klass)
       && !(record.klass === 'world' && record.id === 'sun' && isLadderStage(stage.worldId))) ctx.setStage('earth');
     selected = record;
+    if (ctx.keepFloor) ctx.keepFloor(); // a site's lowered floor is its own (#1722): any other selection puts it back now
     // A star's own width, for its card (ui/cards.js prints it as an estimate) and its disc.
     if (record && record.klass === 'star' && record.meta && !Number.isFinite(record.meta.widthSuns)) {
       const phys = stars3d.physicalOf(record);
@@ -2227,6 +2228,7 @@ export async function boot({ setStatus } = {}) {
       && !(opts && opts.stay) && stage.worldId === 'earth' && !inTrip() && !(ctx.skyView && ctx.skyView.active);
     groundArrival = null;
     selected = null;
+    if (ctx.keepFloor) ctx.keepFloor();
     wantStarDisc(null);
     if (ctx.orbitLine) ctx.orbitLine.setRecord(null);
     if (ctx.groundTrack) ctx.groundTrack.set(null);
@@ -2590,6 +2592,7 @@ export async function boot({ setStatus } = {}) {
    * sky view still assumes Earth underfoot.
    */
   ctx.setStage = (stageId) => {
+    if (ctx.keepFloor) queueMicrotask(() => ctx.keepFloor()); // after the stage has changed: the floor was its old stage's
     if (!STAGES[stageId] || stage.worldId === stageId) return false;
     // A world, or a rung of the ladder (stellar, galaxy, local-group: registry/stages.yaml). A rung
     // has no ground, so the camera's clearance sphere is switched off and it arrives a few units out.

@@ -30,7 +30,9 @@ const after = async (name, act) => {
   const row = { path: name, before, clearance: rig.state.clearance, selected: sr.selected() ? sr.selected().id : null, stage: sr.stage.worldId, camAltKm: Math.round(camAltKm() * 1000) / 1000 };
   out.paths.push(row);
   if (!(before.lowered < 1.02)) out.problems.push(`${name}: the floor was never lowered (${before.lowered})`);
-  if (name !== 'time jump' && row.clearance !== 1.02) out.problems.push(`${name}: the floor stayed at ${row.clearance}`);
+  // the site itself still selected on its own stage (a time jump; Back to it): its floor may stay low; anything else may not
+  const own = row.selected === 'dss-14' && row.stage === 'earth';
+  if (!own && row.clearance !== 1.02) out.problems.push(`${name}: the floor stayed at ${row.clearance} with ${row.selected} on ${row.stage}`);
   if (sr.stage.worldId === 'earth' && row.camAltKm < -1) out.problems.push(`${name}: the camera is ${row.camAltKm} km under the mean ground`);
 };
 const iss = () => sr.recordById('sat-25544');

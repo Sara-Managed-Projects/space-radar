@@ -57,6 +57,9 @@ check((src.match(/trueGroundScale\(/g) || []).length >= 3, 'both scale sites rea
   check(/if \(lowFloor && \(selected !== lowFloor\.record \|\| stage\.worldId !== lowFloor\.stageId\)\) restoreFloor\(\);/.test(main), 'a new selection or stage by any route puts the floor back');
   check(/function restoreSiteUp\(\) \{\s*\n\s*restoreFloor\(\);/.test(main), 'and every flight to a record and every deselect');
   check(/lowFloor = \{ record, stageId: stage\.worldId \}/.test(main), 'the lowered floor names its site and stage');
+  check(/selected = record;\s*\n\s*if \(ctx\.keepFloor\) ctx\.keepFloor\(\);/.test(main), 'select() puts it back as it changes the selection, not a frame later');
+  check(/selected = null;\s*\n\s*if \(ctx\.keepFloor\) ctx\.keepFloor\(\);/.test(main), 'and deselect()');
+  check(/ctx\.setStage = \(stageId\) => \{\s*\n\s*if \(ctx\.keepFloor\) queueMicrotask/.test(main), 'and a stage change');
 }
 
 if (failed) { console.log(`ground true size: ${failed} failed`); process.exit(1); }
