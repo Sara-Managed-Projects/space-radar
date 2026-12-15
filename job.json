@@ -1,55 +1,24 @@
 {
- "mode": "render",
+ "mode": "look",
  "jobs": [
   {
-   "loop": "iss-over-earth",
-   "master": "wide8k",
-   "ranges": [
-    [
-     0,
-     95
-    ],
-    [
-     95,
-     190
-    ],
-    [
-     190,
-     285
-    ],
-    [
-     285,
-     380
-    ],
-    [
-     380,
-     475
-    ],
-    [
-     475,
-     570
-    ],
-    [
-     570,
-     665
-    ],
-    [
-     665,
-     760
-    ],
-    [
-     760,
-     855
-    ],
-    [
-     855,
-     945
-    ]
-   ],
-   "lead": 10
+   "loop": "pillars-of-creation",
+   "master": "wide"
+  },
+  {
+   "loop": "pillars-d15",
+   "master": "wide"
+  },
+  {
+   "loop": "pillars-d10",
+   "master": "wide"
+  },
+  {
+   "loop": "pillars-d07",
+   "master": "wide"
   }
  ],
  "ref": "main",
  "part_frames": 200,
- "asked": "2026-12-12T17:00:13Z"
+ "asked": "2026-12-15T05:03:38Z"
 }

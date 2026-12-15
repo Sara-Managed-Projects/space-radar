@@ -209,6 +209,60 @@
     "compare": 1,
     "distance_x": 0.45
    }
+  },
+  {
+   "id": "pillars-d15",
+   "duration_s": 40,
+   "source": {
+    "kind": "path",
+    "target": "dso-m16",
+    "hide": [
+     "galaxy"
+    ]
+   },
+   "path": {
+    "sway_deg": 5,
+    "bob_deg": 2,
+    "breathe": 0.08,
+    "compare": 1,
+    "distance_x": 0.15
+   }
+  },
+  {
+   "id": "pillars-d10",
+   "duration_s": 40,
+   "source": {
+    "kind": "path",
+    "target": "dso-m16",
+    "hide": [
+     "galaxy"
+    ]
+   },
+   "path": {
+    "sway_deg": 5,
+    "bob_deg": 2,
+    "breathe": 0.08,
+    "compare": 1,
+    "distance_x": 0.1
+   }
+  },
+  {
+   "id": "pillars-d07",
+   "duration_s": 40,
+   "source": {
+    "kind": "path",
+    "target": "dso-m16",
+    "hide": [
+     "galaxy"
+    ]
+   },
+   "path": {
+    "sway_deg": 5,
+    "bob_deg": 2,
+    "breathe": 0.08,
+    "compare": 1,
+    "distance_x": 0.07
+   }
   }
  ]
 }
