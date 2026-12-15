@@ -1299,27 +1299,34 @@ export function ageParts(ageMs) {
  * WHERE A POSITION OF THE `measured` CLASS COMES FROM (public #1720). The class stays as it is for the confidence filter;
  * the words say how the place was found, since none of these is a live measurement:
  *   elements     an SGP4 element set (a fit to tracking): the same "propagated from elements N old" line at any age
- *   theory       the Sun, the planets, the Moon, Jupiter's four moons: calculated from their orbits (astronomy-engine)
+ *   theory       the planets, the Moon, Jupiter's four moons, a companion star: calculated from their orbits
+ *   computed     the Sun, which has no orbit of its own here: calculated
  *   fitted       the moons placed from elements fitted to JPL Horizons (propagate/moons.js)
  *   horizons     a craft at one of its JPL Horizons samples
- *   landing      a lander or rover at its published landing site
- *   coordinates  a pad, a dish, an observatory: its published coordinates
+ *   landing      a lander at its published landing site
+ *   coordinates  a pad, a dish, an observatory, a rover where it is now or stopped (data/sample.js siteRecord)
+ * A storm or an event (wildfire, iceberg) is fixed but no site: it keeps the measured line, since its centre was observed.
  *   catalogue    a star, a galaxy: its catalogued position
  * A record may name its own (`meta.basis`). Null for a record this cannot say of: the plain measured line.
  */
-export const POSITION_BASES = ['elements', 'theory', 'fitted', 'horizons', 'landing', 'coordinates', 'catalogue'];
+export const POSITION_BASES = ['elements', 'theory', 'computed', 'fitted', 'horizons', 'landing', 'coordinates', 'catalogue'];
 /** Each basis's line in COPY.cls (copy/en.facts.js and the ten languages); `elements` uses the element set's own lines. */
-export const BASIS_KEY = { theory: 'basisTheory', fitted: 'basisFitted', horizons: 'basisHorizons', landing: 'basisLanding', coordinates: 'basisCoordinates', catalogue: 'basisCatalogue' };
+export const BASIS_KEY = { theory: 'basisTheory', computed: 'basisComputed', fitted: 'basisFitted', horizons: 'basisHorizons', landing: 'basisLanding', coordinates: 'basisCoordinates', catalogue: 'basisCatalogue' };
 export function basisOf(record) {
   if (!record) return null;
   const own = pick(meta(record), 'basis');
   if (own && POSITION_BASES.includes(own)) return own;
   switch (record.propagator) {
     case 'sgp4': return 'elements';
-    case 'body': return hasFittedElements(record.world || pick(meta(record), 'worldId')) ? 'fitted' : 'theory';
+    case 'body': {
+      const world = record.world || pick(meta(record), 'worldId');
+      if (world === 'sun') return 'computed';
+      return hasFittedElements(world) ? 'fitted' : 'theory';
+    }
     case 'sampled': return 'horizons';
     case 'static': return 'catalogue';
     case 'fixed': {
+      if (record.klass !== 'site') return null;
       const kind = pick(meta(record), 'siteKind');
       return kind === 'surface' || kind === 'landing-site' ? 'landing' : 'coordinates';
     }

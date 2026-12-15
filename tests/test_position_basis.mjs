@@ -5,9 +5,10 @@
 // theory of Jupiter's moons) and the Apollo 11 lunar module (its published landing coordinates); a fresh TLE (a fit to
 // tracking) said it too. The class stays for the confidence filter; the words now follow the source. Held here, over
 // one record of each kind built as the map builds it where that can run in node:
-//   1. Each source gets its own line: the ISS on fresh elements, Jupiter, Io, Titan, a Horizons craft at a sample,
-//      the Apollo 11 site, a launch pad, a star, Kepler-16 B.
-//   2. No record of the measured class whose position is computed, catalogued or published says "measured".
+//   1. Each source gets its own line: the ISS on fresh elements, Jupiter, the Moon, Io, Titan, the Sun, a Horizons craft
+//      at a sample, the landers and the rovers of registry/sites.yaml, a launch pad, a star, a companion star; a storm
+//      keeps the measured line (its centre was observed).
+//   2. No world and no hand-kept site of the measured class says "measured".
 //   3. The confidence filter's classes are unchanged.
 //   4. The six lines are in English and the ten languages.
 //
@@ -48,13 +49,27 @@ const pad = { id: 'slc-40', klass: 'site', propagator: 'fixed', cls: 'measured',
 check(line(pad) === COPY.cls.basisCoordinates, `a pad: "${line(pad)}"`);
 const star = { id: 'sirius', klass: 'star', propagator: 'static', cls: 'measured' };
 check(line(star) === COPY.cls.basisCatalogue, `a star: "${line(star)}"`);
-const companion = { id: 'companion-kepler-16', klass: 'star', cls: 'inferred', meta: { clsLine: 'companionOrbit' } };
-check(COPY.cls.companionOrbit === undefined || line(companion) === COPY.cls.companionOrbit, `Kepler-16 B keeps its own line: "${line(companion)}"`);
+// The review's cases. The Sun has no orbit here: calculated, plainly.
+check(line(worlds.get('sun')) === COPY.cls.basisComputed, `the Sun: "${line(worlds.get('sun'))}"`);
+// The registry's surface rows as data/sample.js builds them: a lander at its landing site; a rover, driving or stopped,
+// and Ingenuity (placed from its flights' waypoints) at their published coordinates.
+const S = await imp('site/js/data/sample.js');
+const sites = new Map(S.handKeptSites().map((r) => [r.id, r]));
+for (const id of ['apollo-11', 'change-4', 'viking-1', 'huygens']) check(sites.get(id) && line(sites.get(id)) === COPY.cls.basisLanding, `${id}, a lander: "${sites.get(id) ? line(sites.get(id)) : 'no record'}"`);
+for (const id of ['gale', 'jezero', 'lunokhod-1', 'opportunity', 'ingenuity']) check(sites.get(id) && line(sites.get(id)) === COPY.cls.basisCoordinates, `${id}, not at its landing site: "${sites.get(id) ? line(sites.get(id)) : 'no record'}"`);
+// A storm's centre was observed: fixed, but not a site, so the measured line stays.
+const storm = { id: 'storm-x', klass: 'storm', propagator: 'fixed', cls: 'measured' };
+check(line(storm) === COPY.cls.measured, `a storm keeps the measured line: "${line(storm)}"`);
+// A companion star (scene/companions.js) is placed by its orbit round its host, not a catalogue.
+const csrc = readFileSync(join(ROOT, 'site/js/scene/companions.js'), 'utf8');
+check(/basis: 'theory',/.test(csrc), "Sirius B and the other companion stars: calculated from their orbit");
+check(line({ id: 'sirius-b', klass: 'star', propagator: 'static', cls: 'measured', meta: { basis: 'theory' } }) === COPY.cls.basisTheory, 'and the line says so');
 const own = { ...pad, meta: { siteKind: 'pad', basis: 'catalogue' } };
 check(line(own) === COPY.cls.basisCatalogue, 'a record can name its own basis');
 
 // 2. None of them says "measured".
-for (const r of [iss, worlds.get('jupiter'), worlds.get('moon'), worlds.get('io'), worlds.get('titan'), craft, apollo, lost, pad, star].filter(Boolean)) {
+for (const r of [iss, ...worlds.values(), ...sites.values(), craft, apollo, lost, pad, star]) {
+  if (r.cls !== 'measured' || r.meta && r.meta.clsLine) continue;
   check(!/measured/i.test(line(r)), `${r.id}: "${line(r)}" says measured`);
 }
 for (const r of worlds.values()) check(r.cls !== 'measured' || F.basisOf(r) !== null, `${r.id}: a world with no basis`);

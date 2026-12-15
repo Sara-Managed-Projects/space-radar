@@ -3,7 +3,7 @@
 //   gh workflow run look.yml --ref <branch> -f probe=position-tag -f ref=<main|branch> [-f mobile=true]
 look.probe = 'position-tag';
 const out = { problems: [], scenes: [] };
-const IDS = ['iss', 'jupiter', 'io', 'titan', 'apollo-11', 'sirius'];
+const IDS = ['sat-25544', 'jupiter', 'io', 'titan', 'apollo-11', 'gale', 'hip-32349'];
 for (const id of IDS) {
   const rec = sr.recordById(id);
   if (!rec) { out.scenes.push({ id, missing: true }); continue; }

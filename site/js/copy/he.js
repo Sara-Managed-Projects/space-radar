@@ -1703,6 +1703,7 @@ export const COPY = {
     "inferredUnknownAge": "מיקום שחושב ממרכיבי מסלול בגיל לא ידוע",
     "inferredNoElements": "מיקום שחושב ולא נמדד",
     "basisTheory": "מיקום שחושב ממסלולו",
+    "basisComputed": "מיקום מחושב",
     "basisFitted": "מיקום שחושב ממסלולו המותאם",
     "basisHorizons": "מיקום מ-NASA JPL Horizons",
     "basisLanding": "באתר הנחיתה שפורסם",

@@ -1640,6 +1640,7 @@ export const COPY = {
     inferredUnknownAge: "posición propagada a partir de elementos de antigüedad desconocida",
     inferredNoElements: "posición calculada en lugar de medida",
     basisTheory: "posición calculada a partir de su órbita",
+    basisComputed: "posición calculada",
     basisFitted: "posición calculada a partir de su órbita ajustada",
     basisHorizons: "posición según NASA JPL Horizons",
     basisLanding: "en su lugar de aterrizaje publicado",

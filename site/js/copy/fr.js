@@ -1791,6 +1791,7 @@ export const COPY = {
     "inferredUnknownAge": "position propagée à partir d’éléments d’âge inconnu",
     "inferredNoElements": "position calculée plutôt que mesurée",
     "basisTheory": "position calculée d’après son orbite",
+    "basisComputed": "position calculée",
     "basisFitted": "position calculée d’après son orbite ajustée",
     "basisHorizons": "position selon NASA JPL Horizons",
     "basisLanding": "à son site d’atterrissage publié",

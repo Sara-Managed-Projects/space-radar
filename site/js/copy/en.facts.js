@@ -47,6 +47,7 @@ Object.assign(COPY, {
     // Where a position of the measured class comes from (ui/cardfacts.js basisOf, public #1720): none is a live
     // measurement. The theory or catalogue behind each is named in the card's sources, not here.
     basisTheory: 'position calculated from its orbit',
+    basisComputed: 'position calculated',
     basisFitted: 'position calculated from its fitted orbit',
     basisHorizons: 'position from NASA JPL Horizons',
     basisLanding: 'at its published landing site',

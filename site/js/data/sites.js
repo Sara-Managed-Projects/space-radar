@@ -516,6 +516,7 @@ export const SITES = [
       "Mars Helicopter",
       "Airfield Chi"
     ],
+    "basis": "coordinates",
     "doing": "The first aircraft to fly on another world: 72 flights from 2021 to 2024. It stands where the last one ended."
   },
   {

@@ -1696,6 +1696,7 @@ export const COPY = {
     "inferredUnknownAge": "位置由不知道是多久以前的轨道根数外推得出",
     "inferredNoElements": "位置是推算的，不是实测的",
     "basisTheory": "位置由其轨道推算",
+    "basisComputed": "位置为推算所得",
     "basisFitted": "位置由其拟合轨道推算",
     "basisHorizons": "位置来自 NASA JPL Horizons",
     "basisLanding": "位于公布的着陆点",

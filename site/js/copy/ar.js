@@ -1696,6 +1696,7 @@ export const COPY = {
     "inferredUnknownAge": "موضع محسوب بالمدار انطلاقًا من عناصر مجهولة العمر",
     "inferredNoElements": "موضع محسوب وليس مقيسًا",
     "basisTheory": "موضع محسوب من مداره",
+    "basisComputed": "موضع محسوب",
     "basisFitted": "موضع محسوب من مداره المُوفَّق",
     "basisHorizons": "موضع من NASA JPL Horizons",
     "basisLanding": "في موقع هبوطه المنشور",

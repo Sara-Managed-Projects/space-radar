@@ -23,9 +23,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _genmirror import Mirror, pick  # noqa: E402
 
+# `basis` (public #1720): where the tag says a surface row's place is from, when it is not where it landed (ui/cardfacts.js
+# basisOf): `coordinates` for Ingenuity, which stands where its last flight ended.
 # `as_of_sol` and `as_of` (2026-11-16): the sol and the UTC day of NASA's waypoint a rover that still drives is drawn at
 # (the rows `gale` and `jezero`; scripts/refresh_rover_positions.py writes them). The card prints them.
-FIELDS = ("id", "display", "class", "world", "lat", "lon", "alt_m", "diameter_m", "shape", "record", "aliases", "liftoffs", "as_of_sol", "as_of", "doing")
+FIELDS = ("id", "display", "class", "world", "lat", "lon", "alt_m", "diameter_m", "shape", "record", "aliases", "liftoffs", "as_of_sol", "as_of", "basis", "doing")
 
 
 def render(doc: dict) -> list:

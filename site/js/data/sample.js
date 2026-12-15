@@ -2512,6 +2512,11 @@ function siteRecord(row) {
   // A rover that still drives is drawn at NASA's latest waypoint (registry/sites.yaml `as_of_sol`, `as_of`): the sol and
   // the UTC day of that waypoint, which the card prints (ui/cards.js positionAsOfLine).
   if (row.as_of_sol != null) { meta.asOfSol = row.as_of_sol; meta.asOf = row.as_of; }
+  // Where the tag says its place is from (ui/cardfacts.js basisOf, public #1720): a rover stands at the coordinates
+  // published for where it is now or stopped, not at its landing site, and a row may say so itself (`basis:`, Ingenuity
+  // where its last flight ended); a lander stays where it landed.
+  if (row.basis) meta.basis = row.basis;
+  else if (row.class === 'surface' && (row.shape === 'rover' || row.as_of_sol != null)) meta.basis = 'coordinates';
   meta.latDeg = row.lat;
   meta.lonDeg = row.lon;
   return {
