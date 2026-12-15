@@ -2014,6 +2014,15 @@ export const COPY = {
     "title": "Iluminar o modelo por igual, para que dê para vê-lo na sombra. Não é a luz real.",
     "note": "Nossa lâmpada, não a luz real."
   },
+  "night": {
+    "line": "É noite neste local: o Sol está {deg}° abaixo do horizonte e nasce {when}.",
+    "unknown": "mais tarde",
+    "earthshine": "Até lá o solo é iluminado pela luz cinérea, a luz da própria Terra, desenhada {n} vezes mais brilhante do que uma câmera a captaria, mais ou menos como a vê um olho acostumado ao escuro.",
+    "earthshinePlain": "Até lá o solo é iluminado pela luz cinérea, a luz da própria Terra.",
+    "farSide": "A Terra está abaixo do horizonte deste local e não lhe chega luz cinérea: a noite é escura.",
+    "go": "Ir para o nascer do Sol",
+    "goTitle": "Levar o relógio ao próximo nascer do Sol neste local"
+  },
   "frame": {
     "label": "Girar junto",
     "title": "Ativado, a câmera gira com este mundo e o mesmo chão continua à vista. Desativado, a câmera fica parada em relação às estrelas."
@@ -3722,13 +3731,13 @@ export const COPY = {
     "train": "Novo trem de {n} Starlink, sobre você {when}"
   },
   "firstPass": {
-    "title": "Next pass you can see",
-    "remind": "Remind me",
-    "remindTitle": "A reminder by email or notification, 15 minutes before",
-    "show": "Show me",
-    "showTitle": "Opens Tonight, with the pass on the sky",
-    "notMine": "Not my city",
-    "notMineTitle": "Choose your town for its own times"
+    "title": "A próxima passagem que você pode ver",
+    "remind": "Lembrar",
+    "remindTitle": "Um lembrete por e-mail ou notificação, 15 minutos antes",
+    "show": "Mostrar",
+    "showTitle": "Abre Esta noite, com a passagem no céu",
+    "notMine": "Não é minha cidade",
+    "notMineTitle": "Escolha sua cidade para ver os horários dela"
   },
   "welcome": {
     "label": "Primeira visita",
