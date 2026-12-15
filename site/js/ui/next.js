@@ -562,7 +562,7 @@ export function createNext(ctx, opts = {}) {
       const body = item.record ? el('button', 'sr-next__body') : el('div', 'sr-next__body');
       if (item.record) {
         body.type = 'button';
-        body.addEventListener('click', () => { if (typeof ctx.select === 'function') ctx.select(item.record); });
+        body.addEventListener('click', () => { if (typeof ctx.select === 'function') ctx.select(item.record, { paced: true }); });
       }
       const parts = rowParts(item, now);
       const cls = classText(item);
