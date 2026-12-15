@@ -1325,7 +1325,8 @@ export function createHeroes(scene, ctx) {
       if (entry.lampSpill) { const lit = M.floodLightOn(); if (lit || entry.spilt) { spillLamp(entry.obj, lit); entry.spilt = lit; } }
 
       // A rocket on a hand-kept pad is drawn only around its listed liftoffs (realmodels.js padVehicleShown).
-      if (!padVehicleShown(c.record, tMs)) { obj.visible = false; continue; }
+      entry.padHidden = !padVehicleShown(c.record, tMs); // arrivalOf reads it: nothing drawn, nothing to be met low by
+      if (entry.padHidden) { obj.visible = false; continue; }
       if (!obj.visible) {
         obj.visible = true;
         entry.fadeStart = fadeNow;
@@ -1414,6 +1415,9 @@ export function createHeroes(scene, ctx) {
     arrivalOf(id) {
       const entry = live.get(id);
       if (!entry || !entry.upgraded || !entry.arrive || !entry.obj) return null;
+      // A pad whose rocket is not drawn now (padVehicleShown: only around its listed liftoffs) has nothing to be met low by:
+      // the usual arrival and its mark stand (#1722: LC-39A was flown to 555 m over an empty spot).
+      if (entry.padHidden) return null;
       const a = entry.arrive;
       const el = (Number(a.elevationDeg) || 12) * Math.PI / 180;
       const az = (Number(a.fromDeg) || 0) * Math.PI / 180;

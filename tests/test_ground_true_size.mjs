@@ -43,6 +43,7 @@ check(H.trueGroundScale(0, 1, 1) === 0 && H.trueGroundScale(70, 0, 1) === 0, 'un
 const src = readFileSync(join(ROOT, 'site/js/scene/heroes.js'), 'utf8');
 check(/entry\.spanM = altitudeCapApplies\(record\) \? 0 : trueSpanM\(record, real\);/.test(src), 'only a thing on the ground gets a true size');
 check((src.match(/trueGroundScale\(/g) || []).length >= 3, 'both scale sites read the true size');
+check(/entry\.padHidden = !padVehicleShown\(c\.record, tMs\);/.test(src) && /if \(entry\.padHidden\) return null;/.test(src), 'a pad whose rocket is not drawn now is not met low (LC-39A outside its liftoffs)');
 
 // 4. THE LOWERED FLOOR (the lead's review): the rig never goes above its usual clearance, null puts it back; main.js
 // lowers it for one site and keepFloor() at the top of every frame puts it back once the selection or the stage changes.

@@ -19,7 +19,10 @@ for (const id of Object.keys(REAL)) {
   try { sr.select(null); } catch { /* fine */ }
   // leaving a place on the Earth's ground flies home: a selection made during that flight is not a click's
   await sleep(1500); await until(() => !rig.state.flying, 15000, 250);
-  let best = null; const t0 = sr.clock.now();
+  // A pad whose rocket stands only around its liftoffs (realmodels.js padVehicleShown) is shot on a launch morning: the
+  // brightest hour of the 23 before its first timed liftoff, so the rocket is drawn at its real size.
+  const lift = (rec.meta && Array.isArray(rec.meta.liftoffs) ? rec.meta.liftoffs : []).map(String).find((x) => x.includes('T'));
+  let best = null; const t0 = lift ? Date.parse(lift) - 23 * 3600e3 : sr.clock.now();
   for (let k = 0; k < 24; k++) { sr.clock.goTo(t0 + k * 3600e3); await sleep(120); const c = dot(upOf(rec), sunward('earth')); if (!best || c > best.c) best = { c, t: t0 + k * 3600e3 }; }
   sr.clock.goTo(best.t); sr.clock.setPaused(true);
   await sleep(800);
@@ -30,7 +33,7 @@ for (const id of Object.keys(REAL)) {
   const up = upOf(rec);
   const hM = dot({ x: cam.x - site.x, y: cam.y - site.y, z: cam.z - site.z }, up) * km * 1000;
   const reach = sr.heroes && sr.heroes.drawnReach ? sr.heroes.drawnReach(id) : 0;
-  const s = { id, realM: REAL[id], cameraM: Math.round(dM), heightM: Math.round(hM), drawnReachM: Math.round(reach * km * 1000), low: sr.lowArrivalLast || null, sunUp: Math.round(best.c * 100) / 100 };
+  const s = { id, realM: REAL[id], at: new Date(best.t).toISOString(), cameraM: Math.round(dM), heightM: Math.round(hM), drawnReachM: Math.round(reach * km * 1000), low: sr.lowArrivalLast || null, sunUp: Math.round(best.c * 100) / 100 };
   out.scenes.push(s);
   await shot(id, `${rec.name}: selected in daylight as a click does`, 1500);
   sr.clock.setPaused(false);
