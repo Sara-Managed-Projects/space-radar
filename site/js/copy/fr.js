@@ -2028,6 +2028,15 @@ export const COPY = {
     "title": "Éclairer le modèle uniformément, pour le voir dans l’ombre. Ce n’est pas la vraie lumière.",
     "note": "Notre lampe, pas la vraie lumière."
   },
+  "night": {
+    "line": "Il fait nuit ici : le Soleil est à {deg}° sous l’horizon et se lève {when}.",
+    "unknown": "plus tard",
+    "earthshine": "D’ici là, le sol est éclairé par la lumière cendrée, la lumière de la Terre elle-même, dessinée {n} fois plus vive qu’un appareil photo ne la saisirait, à peu près comme la voit un œil habitué à l’obscurité.",
+    "earthshinePlain": "D’ici là, le sol est éclairé par la lumière cendrée, la lumière de la Terre elle-même.",
+    "farSide": "La Terre est sous l’horizon de ce site, aucune lumière cendrée ne l’atteint : la nuit est noire.",
+    "go": "Aller au lever du Soleil",
+    "goTitle": "Avancer l’horloge jusqu’au prochain lever du Soleil sur ce site"
+  },
   "frame": {
     "label": "Tourner avec",
     "title": "Activé, la caméra tourne avec ce monde : le même sol reste en vue. Désactivé, elle reste fixe par rapport aux étoiles."
