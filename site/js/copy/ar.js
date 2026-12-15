@@ -1952,6 +1952,10 @@ export const COPY = {
     "go": "إلى الشروق",
     "goTitle": "نقل الساعة إلى الشروق التالي في هذا الموقع"
   },
+  "inShadow": {
+    "line": "في ظل {planet} حتى {time} بتوقيتك ({when}): {planet} يحجب الشمس، فيبقى {name} مظلمًا.",
+    "lineLong": "في ظل {planet}: {planet} يحجب الشمس، فيبقى {name} مظلمًا."
+  },
   "frame": {
     "label": "الدوران معه",
     "title": "عند الضغط، تدور الكاميرا مع هذا العالم فتبقى الأرض نفسها في المشهد. ومن دون ضغط، تبقى الكاميرا ثابتة بالنسبة إلى النجوم."
@@ -7193,6 +7197,16 @@ COPY.ops = {
     "closeNote": "يفترض احتمال CelesTrak أن أحدًا لا يناور. معظم الأزواج العاملة أقمار ستارلينك يمكنها التنحي.",
     "closePro": "مع Pro يمكن أن ننبّهك عندما يُتوقع اقتراب وثيق لقمر صناعي تتابعه.",
     "closeProLink": "اطّلع على Pro",
+    "approachNote": "أقرب اقتراب في {when} UTC: على بعد {m} م، وفق تنبؤ CelesTrak SOCRATES.",
+    "approachNoteNoRange": "أقرب اقتراب في {when} UTC، وفق تنبؤ CelesTrak SOCRATES.",
+    "approachMissing": "NORAD {n} ليس على هذه الخريطة.",
+    "approachNone": "لا يوجد أي من الجسمين على هذه الخريطة.",
+    "approachOld": "كان ذلك قبل أيام؛ تغيّرت المدارات منذ ذلك الحين.",
+    "approachDrawn": "ترسم الخريطة الجسمين من مدارات عامة قد تبتعد عن الواقع عدة كيلومترات.",
+    "approachShadow": "كلاهما في ظل الأرض في هذه اللحظة.",
+    "approachOther": "{name} · NORAD {n}",
+    "approachRange": "{m} م",
+    "approachBad": "لا تستطيع هذه الخريطة قراءة رابط الاقتراب هذا.",
     "filters": {
       "all": "الكل",
       "debris": "مع حطام",

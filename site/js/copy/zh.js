@@ -1952,6 +1952,10 @@ export const COPY = {
     "go": "跳到日出",
     "goTitle": "把时钟调到此地的下一次日出"
   },
+  "inShadow": {
+    "line": "处于{planet}的阴影中，直到你当地时间{time}（{when}）：{planet}挡住了太阳，{name}一片黑暗。",
+    "lineLong": "处于{planet}的阴影中：{planet}挡住了太阳，{name}一片黑暗。"
+  },
   "frame": {
     "label": "随它转动",
     "title": "按下时，镜头随这个世界一起转动，同一片地面始终在视野中。未按下时，镜头相对恒星保持不动。"
@@ -7193,6 +7197,16 @@ COPY.ops = {
     "closeNote": "CelesTrak 的概率假设没有人变轨。大多数在工作的组合是能够避让的星链卫星。",
     "closePro": "升级 Pro 后，你关注的卫星出现预测的近距离交会时，我们会提醒你。",
     "closeProLink": "了解 Pro",
+    "approachNote": "最近距离出现在 {when} UTC：相距 {m} 米（CelesTrak SOCRATES 预测）。",
+    "approachNoteNoRange": "最近距离出现在 {when} UTC（CelesTrak SOCRATES 预测）。",
+    "approachMissing": "NORAD {n} 不在这张地图上。",
+    "approachNone": "两个物体都不在这张地图上。",
+    "approachOld": "那是几天前的事了，轨道此后已有变化。",
+    "approachDrawn": "地图按公开轨道绘制两者，位置可能偏差数公里。",
+    "approachShadow": "此刻两者都在地球的阴影中。",
+    "approachOther": "{name} · NORAD {n}",
+    "approachRange": "{m} 米",
+    "approachBad": "这张地图无法读取这个近距离交会链接。",
     "filters": {
       "all": "全部",
       "debris": "含碎片",

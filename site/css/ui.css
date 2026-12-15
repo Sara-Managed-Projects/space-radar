@@ -3024,6 +3024,43 @@ html.sr-trip-mode.sr-phone[data-sheet='full'] .sr-toast {
   flex: 0 0 auto;
 }
 
+/* Two sentences and a long action (ui/scenenote.js `wrap`, a close approach's note): the words and the close button on the
+   first row, the action alone on the row under them. */
+.sr-scenenote--wrap {
+  flex-wrap: wrap;
+  row-gap: 0;
+  padding-bottom: var(--sp-2);
+}
+.sr-scenenote--wrap > .sr-scenenote__text { flex: 1 1 calc(100% - var(--sp-6) - var(--sp-5)); }
+.sr-scenenote--wrap > .ui-close { order: 1; }
+/* A close approach's overlay (ui/approachlink.js): the pair's line 2 px in the accent over the canvas, the other object's
+   name at its end, SOCRATES's miss distance at its middle. Over the scene, under every panel, as the HUD is. */
+.sr-appr {
+  position: fixed;
+  inset: 0;
+  z-index: var(--sr-z-hud);
+  pointer-events: none;
+  overflow: hidden;
+}
+.sr-appr[hidden], .sr-appr__tag[hidden] { display: none; }
+.sr-appr__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sr-appr__line { stroke: var(--sr-ember); stroke-width: 2; stroke-linecap: round; }
+.sr-appr__line[data-dashed] { stroke-dasharray: 6 6; }
+.sr-appr__tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: var(--sp-1) var(--sp-2);
+  background: var(--sr-glass);
+  border-radius: var(--sr-radius-sm);
+  color: var(--sr-text);
+  font: 600 var(--sr-fs-sm)/18px var(--sr-font);
+  white-space: nowrap;
+  will-change: transform;
+}
+.sr-appr__tag--range { color: var(--sr-ember); }
+.sr-scenenote--wrap > a.ui-btn { order: 2; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .sr-scenenote { background: var(--sr-glass-solid); }
 }

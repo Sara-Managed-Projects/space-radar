@@ -272,6 +272,18 @@ setHash('');
 }
 // 0077 W3-e: end
 
+// close approaches (15 Dec 2026): `approach` and `r` are written and read back like any key, before `cam`.
+{
+  const U = await import(join(JS, 'ui/urlstate.js'));
+  location.hash = '';
+  write({ cam: '40,62,26540', approach: '25544,12465,2026-12-15T15:30:51Z', r: '353' });
+  const back = read();
+  check(back.approach === '25544,12465,2026-12-15T15:30:51Z' && back.r === '353', `an approach reads back: ${JSON.stringify(back)}`);
+  check(/approach=[^&]*&r=353&cam=/.test(location.hash), `approach and r come before cam: ${location.hash}`);
+  check(U.parseApproach(back.approach) && U.parseApproach(back.approach).a === 25544, 'and parses');
+  clear(['approach', 'r', 'cam']);
+}
+
 if (problems.length) {
   console.error(`urlstate FAILED (${problems.length}):\n  ${problems.join('\n  ')}`);
   process.exit(1);

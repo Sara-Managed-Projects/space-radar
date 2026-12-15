@@ -20,6 +20,7 @@ import { loadReentry, loadClose, CLOSE_FILTERS, closeFilter, SOCRATES_CREDIT } f
 import { el, button, filterRow, rowButton, sourceLine, waitLine, track } from './opskit.js';
 import { LANG } from '../copy/lang.js';
 import { onPlatform } from './platform-bridge.js';
+import { approachHash } from './urlstate.js';
 
 const MOMENT_ID = 'iridium-cosmos-2009';
 const CLOSE_SHOWN = 20;
@@ -67,6 +68,14 @@ export function mountReentry(pane, ctx, api) {
   onPlatform((who) => { const was = paid; paid = !!(who && (who.plan === 'pro' || who.plan === 'ultra')); if (was !== paid && closeRows) paintClose(); });
 
   const kindWords = (k) => R.kinds[k] || R.kinds.unknown;
+  // A row opens its approach on the map (ui/approachlink.js): both objects, the clock at the closest approach, the line and
+  // SOCRATES's miss distance. Through the address, so the view is a link and Back leaves it (main.js hashchange).
+  const openPair = (r) => {
+    const a = Number(r.a && r.a.id);
+    const b = Number(r.b && r.b.id);
+    if (!(a > 0) || !(b > 0) || a === b || !Number.isFinite(r.tcaMs)) return null;
+    return () => { location.hash = approachHash(a, b, r.tcaMs, r.rangeM); };
+  };
   const flyTo = (catnum) => {
     const rec = ctx.recordById ? ctx.recordById(`sat-${catnum}`) : null;
     if (!rec) return null;
@@ -87,7 +96,7 @@ export function mountReentry(pane, ctx, api) {
     for (const r of rows) {
       const name = `${r.a.name} · ${r.b.name}`;
       const meta = `${t(R.closeRow, { range: fmt.int(r.rangeM), speed: fmt.smart(r.speedKms) })} · ${t(R.closeWhen, { date: timeText.utcLong(r.tcaMs) })}`;
-      ul.appendChild(rowButton({ name, meta, value: chanceWords(r.maxProb, R), onClick: flyTo(r.a.id) || flyTo(r.b.id), title: name }));
+      ul.appendChild(rowButton({ name, meta, value: chanceWords(r.maxProb, R), onClick: openPair(r) || flyTo(r.a.id) || flyTo(r.b.id), title: name }));
     }
     closeBox.appendChild(ul);
     closeBox.appendChild(el('p', 'sr-card__note', R.closeNote));

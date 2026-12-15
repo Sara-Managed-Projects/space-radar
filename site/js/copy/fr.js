@@ -2041,6 +2041,10 @@ export const COPY = {
     "go": "Aller au lever du Soleil",
     "goTitle": "Avancer l’horloge jusqu’au prochain lever du Soleil sur ce site"
   },
+  "inShadow": {
+    "line": "Dans l’ombre de {planet} jusqu’à {time}, heure locale ({when}) : {planet} cache le Soleil, {name} est dans le noir.",
+    "lineLong": "Dans l’ombre de {planet} : {planet} cache le Soleil, {name} est dans le noir."
+  },
   "frame": {
     "label": "Tourner avec",
     "title": "Activé, la caméra tourne avec ce monde : le même sol reste en vue. Désactivé, elle reste fixe par rapport aux étoiles."
@@ -7291,6 +7295,16 @@ COPY.ops = {
     "closeNote": "La probabilité de CelesTrak suppose que personne ne manœuvre. La plupart des paires en service sont des Starlink qui peuvent s’écarter.",
     "closePro": "Avec Pro, on peut t’alerter quand un satellite que tu suis a un rapprochement prévu.",
     "closeProLink": "Voir Pro",
+    "approachNote": "Rapprochement maximal le {when} UTC : {m} m d’écart, selon la prédiction de CelesTrak SOCRATES.",
+    "approachNoteNoRange": "Rapprochement maximal le {when} UTC, selon la prédiction de CelesTrak SOCRATES.",
+    "approachMissing": "NORAD {n} n’est pas sur cette carte.",
+    "approachNone": "Aucun des deux objets n’est sur cette carte.",
+    "approachOld": "C’était il y a plusieurs jours ; les orbites ont changé depuis.",
+    "approachDrawn": "La carte place les deux d’après des orbites publiques, qui peuvent s’écarter de plusieurs kilomètres.",
+    "approachShadow": "Les deux sont dans l’ombre de la Terre à cet instant.",
+    "approachOther": "{name} · NORAD {n}",
+    "approachRange": "{m} m",
+    "approachBad": "Cette carte ne peut pas lire ce lien de rapprochement.",
     "filters": {
       "all": "Tous",
       "debris": "Avec un débris",

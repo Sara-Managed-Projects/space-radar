@@ -77,6 +77,7 @@ export function createSceneNote(ctx) {
   let said = null;
 
   function check() {
+    if (root.classList) root.classList.toggle('sr-scenenote--wrap', !!said && saidWrap);
     if (said) {
       text.textContent = said;
       text.title = '';
@@ -99,12 +100,16 @@ export function createSceneNote(ctx) {
   /** One line of the caller's own, until it is closed; a link's line (`opts.link`) also goes by itself. */
   let saidByLink = false;
   let saidAction = null;
+  let saidWrap = false;
   let linkTimer = 0;
   function say(line, opts = null) {
     clearTimeout(linkTimer);
     said = line ? String(line) : null;
     saidByLink = !!(said && opts && opts.link);
     saidAction = said && opts && opts.action && opts.action.href ? opts.action : null;
+    // `wrap`: a line of two sentences and a long action (a close approach's, ui/approachlink.js): the words take the first
+    // row beside the close button, the action the row under them.
+    saidWrap = !!(said && opts && opts.wrap);
     if (saidAction) {
       act.textContent = saidAction.text || '';
       act.href = saidAction.href;

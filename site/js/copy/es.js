@@ -1890,6 +1890,10 @@ export const COPY = {
     go: "Ir al amanecer",
     goTitle: "Llevar el reloj al próximo amanecer en este lugar",
   },
+  inShadow: {
+    line: "En la sombra de {planet} hasta las {time}, hora local ({when}): {planet} tapa el Sol y {name} queda a oscuras.",
+    lineLong: "En la sombra de {planet}: {planet} tapa el Sol y {name} queda a oscuras.",
+  },
   "frame": {
     "label": "Girar con él",
     "title": "Pulsado, la cámara gira con este mundo y el mismo suelo sigue a la vista. Sin pulsar, la cámara se queda quieta respecto a las estrellas."
@@ -7063,6 +7067,16 @@ COPY.ops = {
     "closeNote": "La probabilidad de CelesTrak supone que nadie maniobra. La mayoría de las parejas en servicio son Starlink que pueden apartarse.",
     "closePro": "Con Pro, te avisamos cuando un satélite que sigues tenga un acercamiento previsto.",
     "closeProLink": "Ver Pro",
+    "approachNote": "Máximo acercamiento el {when} UTC: a {m} m, según la predicción de CelesTrak SOCRATES.",
+    "approachNoteNoRange": "Máximo acercamiento el {when} UTC, según la predicción de CelesTrak SOCRATES.",
+    "approachMissing": "NORAD {n} no está en este mapa.",
+    "approachNone": "Ninguno de los dos objetos está en este mapa.",
+    "approachOld": "Fue hace días; las órbitas han cambiado desde entonces.",
+    "approachDrawn": "El mapa dibuja ambos con órbitas públicas, que pueden desviarse varios kilómetros.",
+    "approachShadow": "Ambos están en la sombra de la Tierra en este momento.",
+    "approachOther": "{name} · NORAD {n}",
+    "approachRange": "{m} m",
+    "approachBad": "Este mapa no puede leer ese enlace de acercamiento.",
     "filters": {
       "all": "Todos",
       "debris": "Con basura",

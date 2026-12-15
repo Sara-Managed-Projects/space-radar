@@ -2038,6 +2038,10 @@ export const COPY = {
     "go": "Zum Sonnenaufgang",
     "goTitle": "Die Uhr auf den nächsten Sonnenaufgang an diesem Ort stellen"
   },
+  "inShadow": {
+    "line": "Im Schatten von {planet} bis {time} Ortszeit ({when}): {planet} verdeckt die Sonne, {name} liegt im Dunkeln.",
+    "lineLong": "Im Schatten von {planet}: {planet} verdeckt die Sonne, {name} liegt im Dunkeln."
+  },
   "frame": {
     "label": "Mitdrehen",
     "title": "Gedrückt dreht sich die Kamera mit dieser Welt, sodass derselbe Boden im Blick bleibt. Nicht gedrückt bleibt sie gegenüber den Sternen stehen."
@@ -7288,6 +7292,16 @@ COPY.ops = {
     "closeNote": "Die Wahrscheinlichkeit von CelesTrak nimmt an, dass niemand ausweicht. Die meisten Paare in Betrieb sind Starlinks, die ausweichen können.",
     "closePro": "Pro kann dich alarmieren, wenn für einen Satelliten, dem du folgst, eine Annäherung vorhergesagt ist.",
     "closeProLink": "Pro ansehen",
+    "approachNote": "Größte Annäherung am {when} UTC: {m} m Abstand, laut Vorhersage von CelesTrak SOCRATES.",
+    "approachNoteNoRange": "Größte Annäherung am {when} UTC, laut Vorhersage von CelesTrak SOCRATES.",
+    "approachMissing": "NORAD {n} ist nicht auf dieser Karte.",
+    "approachNone": "Keines der beiden Objekte ist auf dieser Karte.",
+    "approachOld": "Das ist Tage her; die Bahnen haben sich seitdem verändert.",
+    "approachDrawn": "Die Karte zeichnet beide nach öffentlichen Bahndaten, die um Kilometer danebenliegen können.",
+    "approachShadow": "Beide stehen in diesem Moment im Erdschatten.",
+    "approachOther": "{name} · NORAD {n}",
+    "approachRange": "{m} m",
+    "approachBad": "Diese Karte kann den Annäherungslink nicht lesen.",
     "filters": {
       "all": "Alle",
       "debris": "Mit Trümmern",
