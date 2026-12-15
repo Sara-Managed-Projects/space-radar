@@ -46,6 +46,7 @@ import { COPY } from '../copy/en.js';
 import { installShare } from './share.js';
 import { createCleanView } from './cleanview.js';
 import { createGitHubMark } from './github.js';
+import { onPlatform } from './platform-bridge.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 // Two stacked leaves: the layers mark every map app uses. Ours, drawn on the 24-unit box.
@@ -69,6 +70,8 @@ const TOUR_PATH = ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z', 'M9.09 9a3 3 0 0
 const WIKI_PATH = ['M12 7v14', 'M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'];
 
 // Lucide `tree-pine` (ISC): the Space Christmas Tree (tree.spaceradar.ai), a link of the season only (inTreeSeason).
+// Lucide `star`: the plans row (a visitor who is not signed in).
+const STAR_PATH = ['M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'];
 const TREE_PATH = ['m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z', 'M12 22v-3'];
 
 // Lucide `newspaper` (ISC): the mark for the journal.
@@ -365,6 +368,18 @@ export function createRail(ctx, host) {
   menuRow('button', icon(TOUR_PATH), COPY.rail.menuTour, toggleTour);
   { const row = menuRow('a', icon(WIKI_PATH), COPY.rail.wiki, () => {}); row.href = COPY.rail.wikiHref; row.target = '_blank'; row.rel = 'noopener'; }
   if (treeSeason) { const row = menuRow('a', icon(TREE_PATH), COPY.rail.tree, () => {}); row.href = COPY.rail.treeHref; row.target = '_blank'; row.rel = 'noopener'; }
+  // WHAT PRO ADDS (funnel QA, 12 Dec 2026: the map linked the plans nowhere for a visitor who is not signed in). Hidden until the
+  // platform says who is here, shown only to someone signed out; where the platform does not load (a fork, localhost) never.
+  // Navigation, not marketing: a plain row like its neighbours, no badge, no colour.
+  {
+    const row = menuRow('a', icon(STAR_PATH), COPY.rail.plans, () => {});
+    row.href = COPY.rail.plansHref;
+    row.target = '_blank';
+    row.rel = 'noopener';
+    row.hidden = true;
+    row.dataset.srPlans = '';
+    onPlatform((who) => { row.hidden = !!(who && who.signedIn); });
+  }
   menuRow('button', icon(MAIL_PATH), COPY.rail.subscribe, () => subscribe().then((s) => s && s.open(moreBtn)));
   menuRow('button', icon(LANG_PATH), COPY.rail.language, () => language().then((s) => s && s.open(moreBtn)));
   for (const [glyph, words, href] of [[BLOG_PATH, COPY.rail.blog, COPY.rail.blogHref], [GAMEPAD_PATH, COPY.games.label, COPY.games.href],
@@ -392,7 +407,7 @@ export function createRail(ctx, host) {
   ghRow.href = gitHub ? gitHub.href : COPY.mark.href;
   ghRow.target = '_blank';
   ghRow.rel = 'noopener noreferrer';
-  const items = () => [...menu.querySelectorAll('.sr-more__item')];
+  const items = () => [...menu.querySelectorAll('.sr-more__item')].filter((r) => !r.hidden); // a hidden row (the plans, signed in) is skipped
 
   function openMore() {
     if (!menu.hidden) return;

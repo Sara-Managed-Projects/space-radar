@@ -341,6 +341,8 @@ export const COPY = {
     "wikiHref": "https://wiki.spaceradar.ai/",
     "tree": "Árvore de Natal espacial",
     "treeHref": "https://tree.spaceradar.ai/pt/",
+    "plans": "Veja o que o Pro traz",
+    "plansHref": "https://account.spaceradar.ai/pt/plan/",
     "models": "Modelos",
     "modelsHref": "https://models.spaceradar.ai/",
     "video": "Vídeo",
@@ -3731,13 +3733,13 @@ export const COPY = {
     "train": "Novo trem de {n} Starlink, sobre você {when}"
   },
   "firstPass": {
-    "title": "Next pass you can see",
-    "remind": "Remind me",
-    "remindTitle": "A reminder by email or notification, 15 minutes before",
-    "show": "Show me",
-    "showTitle": "Opens Tonight, with the pass on the sky",
-    "notMine": "Not my city",
-    "notMineTitle": "Choose your town for its own times"
+    "title": "A próxima passagem que você pode ver",
+    "remind": "Lembrar",
+    "remindTitle": "Um lembrete por e-mail ou notificação, 15 minutos antes",
+    "show": "Mostrar",
+    "showTitle": "Abre Esta noite, com a passagem no céu",
+    "notMine": "Não é minha cidade",
+    "notMineTitle": "Escolha sua cidade para ver os horários dela"
   },
   "welcome": {
     "label": "Primeira visita",

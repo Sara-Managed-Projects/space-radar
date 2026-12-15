@@ -606,6 +606,8 @@ jobs:
       # body crosses it, how fast its scale changes. Short hops as they were; the rest inside bounds.
       - name: "The drift's long flights on the real rig: turn, sweep and scale inside the comfort bounds (spec 0071)"
         run: node tests/test_drift_pace.mjs
+      - name: A tap or a search flies a long hop paced by distance (tap pace)
+        run: node tests/test_tap_pace.mjs
       # Internal spec 0074: the tour rings real controls, so it breaks when one moves. Every hook a
       # step names must be a data-tour some source file sets; the step machine, the caption's
       # place at 1440 and 360 px and the controller on a stub page are walked here too.
@@ -635,6 +637,8 @@ jobs:
       # the sidebar's 320 px and the popover's 280 px; no browser, the widths are worked out.
       - name: "A line of chrome is one line, and every chrome string is swept: 60 characters drawn, 90 as a tooltip (spec 0061)"
         run: node tests/test_chrome_copy.mjs
+      - name: "A visitor who is not signed in can find the plans: the footer's Plans, the More menu's What Pro adds, eleven languages (funnel QA, 12 Dec 2026)"
+        run: node tests/test_plans_link.mjs
       - name: "Russian and Ukrainian address the visitor as вы / ви throughout (accuracy review, 12 Dec 2026)"
         run: node tests/test_copy_polite.mjs
       - name: "A number the map writes uses the language's decimal sign: RULES.decimal is the locale's, fmt writes it, no sentence takes toFixed (accuracy review, 12 Dec 2026)"
@@ -1868,6 +1872,8 @@ jobs:
       # b200-f10-stars3d: begin
       - name: "AT-HYG's 2.4 million stars in 3D by octree node: the tiers, the walk round the camera, the committed tiles and their sizes, a first frame that does not grow (forge #140)"
         run: node tests/test_stars3dtiles.mjs
+      - name: AT-HYG's nodes are kept until a slot is needed, fade in, and stale fetches are cancelled (star tiles keep)
+        run: node tests/test_star_tiles_keep.mjs
       - name: "The AT-HYG octree's build script: Tycho-2 numbers, Tycho to Johnson, brightest-first nodes, quantised rows, the committed set's --check (forge #140)"
         run: python3 tests/test_stars3d_tiles.py
       # b200-f10-stars3d: end

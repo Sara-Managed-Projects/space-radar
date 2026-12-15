@@ -772,6 +772,9 @@ export const COPY = {
     // The Space Christmas Tree (tree.spaceradar.ai): a rail link and a row of More, 1 Dec to 7 Jan only (ui/rail.js inTreeSeason).
     tree: 'Space Christmas tree',
     treeHref: 'https://tree.spaceradar.ai/',
+    // The plans, for a visitor who is not signed in (the More menu's row; the footer's "Plans"): navigation, not marketing.
+    plans: 'What Pro adds',
+    plansHref: 'https://account.spaceradar.ai/plan/',
     models: 'Models',
     modelsHref: 'https://models.spaceradar.ai/',
     video: 'Video',

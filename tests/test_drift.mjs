@@ -442,7 +442,7 @@ const places = (options) => P.buildPlaces(RECORDS, options, look, facts);
   check(/ctx\.wantDrift = \(keys, from\) => \(drift \|\| \(drift = import\('\.\/ui\/drift\.js'\)/.test(main), 'main.js fetches the drift on demand');
   check(/if \(wander \|\| \(ctx\.drift && ctx\.drift\.active\)\)/.test(main), 'main.js starts and stops it when the address changes');
   check(/link\.drift && link\.drift !== '0'\) ctx\.wantDrift\(link, 'link'\)/.test(main), 'main.js starts it from the link it was opened by');
-  check(/flyToRecord\(record, opts\.flyMs, opts\.flight\)/.test(main), 'select() hands the flight on');
+  check(/flyToRecord\(record, opts\.flyMs, opts\.flight(, paced)?\)/.test(main), 'select() hands the flight on');
   check(/apexFor/.test(main), 'flyToRecord asks for the apex once it knows the destination');
   const explore = read('site/js/ui/explore.js');
   check(/ctx\.wantDrift\(\{ drift: '1' \}, 'row'\)/.test(explore), 'Just watch has the Drift row');

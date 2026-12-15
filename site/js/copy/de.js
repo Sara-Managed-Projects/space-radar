@@ -352,6 +352,8 @@ export const COPY = {
     "wikiHref": "https://wiki.spaceradar.ai/",
     "tree": "Weltraum-Weihnachtsbaum",
     "treeHref": "https://tree.spaceradar.ai/de/",
+    "plans": "Sieh, was Pro bietet",
+    "plansHref": "https://account.spaceradar.ai/de/plan/",
     "models": "Modelle",
     "modelsHref": "https://models.spaceradar.ai/",
     "video": "Video",
@@ -3742,13 +3744,13 @@ export const COPY = {
     "train": "Neuer Starlink-Zug aus {n}: über dir {when}"
   },
   "firstPass": {
-    "title": "Next pass you can see",
-    "remind": "Remind me",
-    "remindTitle": "A reminder by email or notification, 15 minutes before",
-    "show": "Show me",
-    "showTitle": "Opens Tonight, with the pass on the sky",
-    "notMine": "Not my city",
-    "notMineTitle": "Choose your town for its own times"
+    "title": "Der nächste sichtbare Überflug",
+    "remind": "Erinnere mich",
+    "remindTitle": "Eine Erinnerung per E-Mail oder Mitteilung, 15 Minuten vorher",
+    "show": "Zeigen",
+    "showTitle": "Öffnet Heute Nacht, mit dem Überflug am Himmel",
+    "notMine": "Nicht meine Stadt",
+    "notMineTitle": "Wähle deine Stadt für ihre eigenen Zeiten"
   },
   "welcome": {
     "label": "Erster Besuch",
