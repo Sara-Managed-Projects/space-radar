@@ -1850,6 +1850,8 @@ jobs:
         run: node tests/test_moment_iridium.mjs
       - name: "Live operations: every State of Space number with its source and date, CelesTrak's close approaches as CelesTrak's, the DSN's contacts and light time, Earth events flown to, nothing at boot"
         run: node tests/test_research_ops.mjs
+      - name: "A close approach from a link: both objects at the closest approach with the clock still, SOCRATES's miss distance on the note and never ours, a missing object named, malformed links refused, the close-calls rows linked, never at boot"
+        run: node tests/test_approach_link.mjs
       - name: "Earth events, Compare dates: the day before the first report against the newest whole day, the GIBS GetMap URL, the one slider with words, each side dated and credited, the blank said, never at boot (forge #563)"
         run: node tests/test_eventcompare.mjs
       # research train (ops): end
