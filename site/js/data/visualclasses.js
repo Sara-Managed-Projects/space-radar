@@ -1232,7 +1232,15 @@ export const VISUAL_CLASSES = [
 "album": [
 {
 "id": "system-kepler-16",
-"select": "stage:system-kepler-16"
+"name": "Kepler-16: two suns on their own orbit, and Kepler-16 b round both.",
+"view": {
+"stage": "system-kepler-16",
+"around": "exo-kepler-16-b",
+"au": 2,
+"tilt": 55,
+"labels": true,
+"stars": true
+}
 }
 ],
 "members": {

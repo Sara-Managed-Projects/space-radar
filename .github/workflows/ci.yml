@@ -674,6 +674,8 @@ jobs:
         run: node tests/test_system_planet_marks.mjs
       - name: A binary's second star is a record with its own card, and the pair are named A and B beside their stars (system companions)
         run: node tests/test_system_companions.mjs
+      - name: The two suns of a binary drawn on their own orbit, each star on its loop (system binary orbits)
+        run: node tests/test_system_binary_orbits.mjs
       # Internal #466 phase A: thirty-nine systems generated from the Archive's table. Kepler's
       # third law on every row, the habitable zone against a second implementation of Kopparapu
       # et al. 2014, search, the `#go=` link, and the card's lines about what is measured.
