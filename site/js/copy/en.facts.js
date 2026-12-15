@@ -44,6 +44,14 @@ Object.assign(COPY, {
     label: 'How we know where it is',
     measured: 'measured position',
     companionOrbit: 'position from its orbit round A',
+    // Where a position of the measured class comes from (ui/cardfacts.js basisOf, public #1720): none is a live
+    // measurement. The theory or catalogue behind each is named in the card's sources, not here.
+    basisTheory: 'position calculated from its orbit',
+    basisFitted: 'position calculated from its fitted orbit',
+    basisHorizons: 'position from NASA JPL Horizons',
+    basisLanding: 'at its published landing site',
+    basisCoordinates: 'at its published coordinates',
+    basisCatalogue: 'catalogued position',
     inferred: 'position propagated from elements {n} {unit} old',
     // The clock stands BEFORE the elements' own date: the position is worked backwards from them.
     inferredBefore: 'position worked back {n} {unit} from its elements',
