@@ -36,13 +36,13 @@ const ARCMIN = Math.PI / 10800;
 
 const dsoDoc = JSON.parse(readFileSync(join(ROOT, 'site/data/dso.json'), 'utf8'));
 const dso = new Map(dsoDoc.objects.map((o) => [o.id, o]));
-const manBytes = readFileSync(join(ROOT, 'site/data/deep/clusters.json'));
+const manBytes = readFileSync(join(ROOT, 'held/gaia/clusters.json'));
 const MAN = JSON.parse(manBytes.toString('utf8'));
-const gmBytes = readFileSync(join(ROOT, 'site/data/deep/globular-members.json'));
+const gmBytes = readFileSync(join(ROOT, 'held/gaia/globular-members.json'));
 const GM = JSON.parse(gmBytes.toString('utf8'));
-const gmBuf = readFileSync(join(ROOT, 'site/data/deep/globular-members.bin'));
+const gmBuf = readFileSync(join(ROOT, 'held/gaia/globular-members.bin'));
 const GMBIN = gmBuf.buffer.slice(gmBuf.byteOffset, gmBuf.byteOffset + gmBuf.byteLength);
-const binBuf = readFileSync(join(ROOT, 'site/data/deep/clusters.bin'));
+const binBuf = readFileSync(join(ROOT, 'held/gaia/clusters.bin'));
 const BIN = binBuf.buffer.slice(binBuf.byteOffset, binBuf.byteOffset + binBuf.byteLength);
 
 // 1. The files.

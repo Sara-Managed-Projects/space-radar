@@ -28,8 +28,8 @@ if (rec) {
 }
 
 // The cavity's middle, from the points.
-const bin = readFileSync(join(ROOT, 'site/data/deep/localdust.bin'));
-const man = JSON.parse(readFileSync(join(ROOT, 'site/data/deep/localdust.json'), 'utf8'));
+const bin = readFileSync(join(ROOT, 'held/gaia/localdust.bin'));
+const man = JSON.parse(readFileSync(join(ROOT, 'held/gaia/localdust.json'), 'utf8'));
 const n = bin.readUInt32LE(8), stride = bin.readUInt32LE(12), box = man.grid.boxPc, q = (2 * box) / 255;
 const P = [];
 for (let i = 0; i < n; i++) { const o = 16 + i * stride; P.push([bin[o] * q - box, bin[o + 1] * q - box, bin[o + 2] * q - box]); }

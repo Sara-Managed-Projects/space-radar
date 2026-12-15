@@ -98,8 +98,8 @@ for (const [id, at] of Object.entries(SIMBAD)) {
 }
 // Alcyone (56.871, +24.105) is no longer the Pleiades' centre; the middle of the bright seven is west of it.
 check(sep([byId.get('m45').raDeg, byId.get('m45').decDeg], [56.871, 24.105]) > 8, 'the Pleiades are not centred on Alcyone');
-// The members drawn (site/data/deep/clusters.json) are baked about the same centre as the record's.
-const man = JSON.parse(readFileSync(join(ROOT, 'site/data/deep/clusters.json'), 'utf8'));
+// The members drawn (held/gaia/clusters.json) are baked about the same centre as the record's.
+const man = JSON.parse(readFileSync(join(ROOT, 'held/gaia/clusters.json'), 'utf8'));
 for (const c of man.open) {
   const o = byId.get(c.id);
   check(o && c.centreDeg[0] === o.raDeg && c.centreDeg[1] === o.decDeg, `${c.id}: its members are baked about the record's centre (${c.centreDeg} against ${o && [o.raDeg, o.decDeg]})`);

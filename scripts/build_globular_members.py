@@ -43,9 +43,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DSO = ROOT / "site" / "data" / "dso.json"
-CLUSTERS = ROOT / "site" / "data" / "deep" / "clusters.json"
-OUT_JSON = ROOT / "site" / "data" / "deep" / "globular-members.json"
-OUT_BIN = ROOT / "site" / "data" / "deep" / "globular-members.bin"
+CLUSTERS = ROOT / "held" / "gaia" / "clusters.json"
+OUT_JSON = ROOT / "held" / "gaia" / "globular-members.json"
+OUT_BIN = ROOT / "held" / "gaia" / "globular-members.bin"
 DEFAULT_CACHE = Path.home() / "space-radar-handoff" / "globular-members-cache"
 URL = "https://zenodo.org/api/records/4891252/files/clusters.zip/content"
 READ_ON = "2026-11-17"

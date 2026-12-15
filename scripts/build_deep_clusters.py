@@ -58,9 +58,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DSO = ROOT / "site" / "data" / "dso.json"
 STARS = ROOT / "site" / "data" / "stars3d.bin"
-OUT_JSON = ROOT / "site" / "data" / "deep" / "clusters.json"
-OUT_BIN = ROOT / "site" / "data" / "deep" / "clusters.bin"
-GLOBULAR_MEMBERS = ROOT / "site" / "data" / "deep" / "globular-members.json"  # scripts/build_globular_members.py (run it first; optional)
+OUT_JSON = ROOT / "held" / "gaia" / "clusters.json"
+OUT_BIN = ROOT / "held" / "gaia" / "clusters.bin"
+GLOBULAR_MEMBERS = ROOT / "held" / "gaia" / "globular-members.json"  # scripts/build_globular_members.py (run it first; optional)
 DEFAULT_CACHE = Path.home() / "space-radar-handoff" / "release-1.2" / "W3-a" / "cache"
 ASU = "https://vizier.cds.unistra.fr/viz-bin/asu-tsv"
 UA = "space-radar (https://github.com/Sara-Managed-Projects/space-radar)"

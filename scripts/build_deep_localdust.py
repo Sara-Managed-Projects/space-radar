@@ -44,8 +44,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_JSON = ROOT / "site" / "data" / "deep" / "localdust.json"
-OUT_BIN = ROOT / "site" / "data" / "deep" / "localdust.bin"
+OUT_JSON = ROOT / "held" / "gaia" / "localdust.json"
+OUT_BIN = ROOT / "held" / "gaia" / "localdust.bin"
 DEFAULT_CACHE = Path.home() / "space-radar-handoff" / "localdust-cache"
 URL = "https://zenodo.org/api/records/8187943/files/mean_and_std_xyz.fits/content"
 READ_ON = "2026-11-17"

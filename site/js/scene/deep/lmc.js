@@ -54,7 +54,10 @@ const LY_KM = 9460730472580.8;
 const D2R = Math.PI / 180;
 const SUN_INERTIAL = 'sun-inertial';
 const TARANTULA = 'dso-tarantula-nebula';
-const MAP_URL = new URL('../../../data/deep/lmc-density.bin', import.meta.url);
+// The star-count map is Gaia DR3 data, held in held/gaia/ (off the served tree) while data/safe.js GAIA_HOLD holds
+// this hero, which is then never built or fetched. Lifting the hold puts the file back in site/data/deep/.
+const MAP_FILE = 'lmc-density.bin';
+const MAP_URL = new URL(MAP_FILE, new URL('../../../data/deep/', import.meta.url));
 const SPRITE_MAX_PX = 480;
 
 // ---------------------------------------------------------------------------------- pure geometry

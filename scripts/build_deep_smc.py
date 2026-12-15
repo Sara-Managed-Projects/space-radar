@@ -53,7 +53,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "site" / "data" / "deep" / "smc-density.bin"
+OUT = ROOT / "held" / "gaia" / "smc-density.bin"
 PHOTO = ROOT / "site" / "images" / "nebulae" / "smc.webp"
 LIGHT = ROOT / "site" / "images" / "deep" / "smc" / "smc-light.webp"
 LIGHT_MANIFEST = LIGHT.with_name("manifest.json")

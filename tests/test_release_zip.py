@@ -22,6 +22,8 @@ stations. Held:
      and the stamped shell carries their hashes.
   6. The real tree has every file the zip promises beside site/, and release.yml builds with this
      script and still serves the unpacked zip before it publishes.
+  7. Nothing held ships: no file of held/gaia/ also sits under site/, and no file pinned by a registry
+     row under ESA's non-commercial Gaia term is under site/.
 """
 
 from __future__ import annotations
@@ -230,9 +232,30 @@ check("zip -qr" not in wf, "release.yml no longer builds the zip in shell of its
 run_locally = (ROOT / "docs/RUN_LOCALLY.md").read_text()
 check("8177" in run_locally, "docs/RUN_LOCALLY.md and START-HERE.txt name the same port")
 
+# --- 7: nothing held ships ---------------------------------------------------------------------------
+# The zip is the whole of site/ (build_release.py copies it), so a held file under site/ is a held file
+# in every download and on every deploy. The Gaia hold (site/js/data/safe.js GAIA_HOLD, registry
+# esa-gaia `hold:`) keeps its data in held/gaia/: no file of that folder may also sit under site/, and
+# no pinned file of a registry row under ESA's non-commercial Gaia term may sit under site/ either.
+import yaml  # noqa: E402
+
+held_dir = ROOT / "held/gaia"
+held_names = sorted(p.name for p in held_dir.iterdir() if p.is_file()) if held_dir.is_dir() else []
+check(len(held_names) >= 10, f"held/gaia/ holds the held layers' data ({len(held_names)} files)")
+site_names = {p.name: p for p in (ROOT / "site").rglob("*") if p.is_file()}
+for n in held_names:
+    check(n not in site_names, f"held/gaia/{n} also sits under site/ ({site_names.get(n)}): it would ship in the zip")
+sources = yaml.safe_load((ROOT / "registry/asset_sources.yaml").read_text())
+rows = sources if isinstance(sources, list) else next(v for v in sources.values() if isinstance(v, list))
+gaia_nc = [r for r in rows if "CC BY-NC 3.0 IGO" in " ".join(str(r.get(k, "")) for k in ("licence", "licence_note", "hold"))]
+check(any(r.get("id") == "esa-gaia" and r.get("hold") for r in gaia_nc), "registry/asset_sources.yaml esa-gaia carries the hold")
+for r in gaia_nc:
+    for pin in r.get("pins") or []:
+        check(not str(pin["file"]).startswith("site/"), f"{r['id']} pins {pin['file']}: data under ESA's non-commercial Gaia term is held, not under site/")
+
 if problems:
     print("release zip FAILED:\n  " + "\n  ".join(problems), file=sys.stderr)
     sys.exit(1)
 print(f"release zip ok: scripts/build_release.py builds space-radar-<version>.zip from a small checkout with {len(build_release.PROMISED)} promised files, "
       "a stamped worker and its sha256; the four brand icons match the tree and the shell; refuses 7 checkouts a school could not use; "
-      "its own check names a lost file and a bad icon; release.yml builds with it")
+      "its own check names a lost file and a bad icon; release.yml builds with it; nothing held under site/")
