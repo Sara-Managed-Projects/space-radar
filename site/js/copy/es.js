@@ -7064,6 +7064,7 @@ COPY.ops = {
     "approachMissing": "NORAD {n} no está en este mapa.",
     "approachNone": "Ninguno de los dos objetos está en este mapa.",
     "approachOld": "Fue hace días; las órbitas han cambiado desde entonces.",
+    "approachDrawn": "El mapa dibuja ambos con órbitas públicas, que pueden desviarse varios kilómetros.",
     "approachBad": "Este mapa no puede leer ese enlace de acercamiento.",
     "filters": {
       "all": "Todos",

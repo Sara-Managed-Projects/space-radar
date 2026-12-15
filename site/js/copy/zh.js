@@ -7194,6 +7194,7 @@ COPY.ops = {
     "approachMissing": "NORAD {n} 不在这张地图上。",
     "approachNone": "两个物体都不在这张地图上。",
     "approachOld": "那是几天前的事了，轨道此后已有变化。",
+    "approachDrawn": "地图按公开轨道绘制两者，位置可能偏差数公里。",
     "approachBad": "这张地图无法读取这个近距离交会链接。",
     "filters": {
       "all": "全部",

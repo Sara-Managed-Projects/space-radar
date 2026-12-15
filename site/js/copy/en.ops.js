@@ -107,6 +107,7 @@ Object.assign(COPY, {
       approachMissing: 'NORAD {n} is not on this map.',
       approachNone: 'Neither object is on this map.',
       approachOld: 'That was days ago; the orbits have moved on since.',
+      approachDrawn: 'The map draws both from public orbits, which can be kilometres off.',
       approachBad: 'This map cannot read that close-approach link.',
       filters: { all: 'All', debris: 'With debris', rocket: 'With a rocket stage', working: 'Two working' },
       filterLabel: 'Show close approaches',

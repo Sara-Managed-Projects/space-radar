@@ -7292,6 +7292,7 @@ COPY.ops = {
     "approachMissing": "NORAD {n} n’est pas sur cette carte.",
     "approachNone": "Aucun des deux objets n’est sur cette carte.",
     "approachOld": "C’était il y a plusieurs jours ; les orbites ont changé depuis.",
+    "approachDrawn": "La carte place les deux d’après des orbites publiques, qui peuvent s’écarter de plusieurs kilomètres.",
     "approachBad": "Cette carte ne peut pas lire ce lien de rapprochement.",
     "filters": {
       "all": "Tous",

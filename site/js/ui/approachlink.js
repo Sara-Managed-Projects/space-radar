@@ -62,6 +62,8 @@ export function noteText(words, view) {
   const missing = Array.isArray(v.missing) ? v.missing : [];
   if (missing.length === 1) line = `${t(w.approachMissing, { n: missing[0] })} ${line}`;
   else if (missing.length > 1) line = `${w.approachNone} ${line}`;
+  // Both drawn: their places are the public elements', not SOCRATES's (they can be kilometres apart at its 300 m).
+  else line = `${line} ${w.approachDrawn}`;
   if (Number.isFinite(v.nowMs) && v.nowMs - v.tcaMs > OLD_MS) line = `${line} ${w.approachOld}`;
   return line;
 }
@@ -150,7 +152,7 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
       tcaMs: p.tcaMs, rangeM, missing, nowMs: Date.now(),
       when: (ms) => `${timeText.utcLong(ms)}, ${timeText.utcTime(ms)}`, metres: (m) => fmt.int(m),
     });
-    say(text, { link: true, hold: true, action: linked });
+    say(text, { link: true, hold: true, wrap: true, action: linked });
     if (primary) {
       showLayer(recA); showLayer(recB);
       ctx.select(primary, { fly: true });

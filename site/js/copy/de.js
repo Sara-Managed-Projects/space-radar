@@ -7289,6 +7289,7 @@ COPY.ops = {
     "approachMissing": "NORAD {n} ist nicht auf dieser Karte.",
     "approachNone": "Keines der beiden Objekte ist auf dieser Karte.",
     "approachOld": "Das ist Tage her; die Bahnen haben sich seitdem verändert.",
+    "approachDrawn": "Die Karte zeichnet beide nach öffentlichen Bahndaten, die um Kilometer danebenliegen können.",
     "approachBad": "Diese Karte kann den Annäherungslink nicht lesen.",
     "filters": {
       "all": "Alle",

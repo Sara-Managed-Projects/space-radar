@@ -1,10 +1,10 @@
 // tests/probes/look/approach-link.js -- a predicted close approach opened from a link (ui/approachlink.js), in a FRESH page
 // (a frame of the whole window, as atlink.js does: it boots from nothing, as a pasted address does).
 //
-//   gh workflow run look.yml -f probe=approach-link -f subject=full       a pair from our copy of CelesTrak's SOCRATES list
-//                                                                          that the map draws both of (stations, visual)
-//   gh workflow run look.yml -f probe=approach-link -f subject=unknown    ISS and SL-3 R/B (12465), 15 Dec 2026 15:30:51 UTC,
-//                                                                          353 m: the rocket stage is in no layer of the map
+//   gh workflow run look.yml -f probe=approach-link -f subject=full       ISS and SL-3 R/B (12465), 15 Dec 2026 15:30:51 UTC,
+//                                                                          353 m (both drawn: stations and the bright group)
+//   gh workflow run look.yml -f probe=approach-link -f subject=unknown    a row of our SOCRATES copy with a debris object, which
+//                                                                          no layer of real elements holds
 //
 // Reports: the clock (paused, at the closest approach), what is selected, whether the line is drawn and both ends are in
 // the picture, the note's text and its credit link, whether the address still names the approach. `fail` names what did
@@ -13,16 +13,17 @@ look.probe = 'approach-link';
 const subject = new URLSearchParams(location.search).get('lookSubject') || 'full';
 const bad = [];
 const found = { subject };
-// The pair: for `full`, the first row of our SOCRATES copy whose two objects the map draws without the active group.
+// The pair. `full`: ISS and SL-3 R/B (12465), CelesTrak SOCRATES's row of 12 Dec 2026 (both drawn: the station and the bright
+// group). `unknown`: the first row of our SOCRATES copy with a debris object (`DEB`), which no layer of real elements holds.
 let pair = { a: 25544, b: 12465, tcaMs: Date.UTC(2026, 11, 15, 15, 30, 51), rangeM: 353 };
-if (subject === 'full') {
+if (subject === 'unknown') {
   const ops = await import(new URL('js/data/opsdata.js', `${location.origin}/`).href);
   const close = await ops.loadClose();
   const rows = close && close.rows ? close.rows : [];
-  const row = rows.find((r) => sr.recordById(`sat-${r.a.id}`) && sr.recordById(`sat-${r.b.id}`));
+  const row = rows.find((r) => / DEB\b/.test(`${r.a.name} ${r.b.name}`));
   found.rows = rows.length;
   if (row) pair = { a: Number(row.a.id), b: Number(row.b.id), tcaMs: row.tcaMs, rangeM: row.rangeM, names: `${row.a.name} · ${row.b.name}` };
-  else bad.push('no SOCRATES row with both objects drawn');
+  else bad.push('no SOCRATES row with a debris object');
 }
 const U = await import(new URL('js/ui/urlstate.js', `${location.origin}/`).href);
 const hash = U.approachHash(pair.a, pair.b, pair.tcaMs, pair.rangeM);
@@ -70,7 +71,7 @@ if (s) {
     if (!found.aInPicture || !found.bInPicture) bad.push('the pair is not both in the picture');
   } else {
     if (found.selected !== 'sat-25544') bad.push(`selected ${found.selected}`);
-    if (!found.note.startsWith('NORAD 12465 is not on this map.')) bad.push('the missing object is not named');
+    if (!/^(NORAD \d+ is not on this map\.|Neither object is on this map\.)/.test(found.note)) bad.push('the missing object is not named');
     if (found.line) bad.push('a line to an object the map does not have');
   }
 } else bad.push('the frame did not boot');

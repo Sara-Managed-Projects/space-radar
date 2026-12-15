@@ -65,7 +65,7 @@ const fmtv = { when: () => '15 Dec 2026, 15:30', metres: (m) => String(m) };
 const full = A.noteText(W, { tcaMs: TCA, rangeM: 353, missing: [], nowMs: TCA, ...fmtv });
 const src = readFileSync(join(JS, 'ui/approachlink.js'), 'utf8');
 check(/timeText\.utcTime\(ms\)/.test(src), 'the note gives the time of day, not the date alone');
-check(full === 'Closest approach 15 Dec 2026, 15:30 UTC: 353 m apart, as CelesTrak SOCRATES predicts.', `the note: ${full}`);
+check(full === `Closest approach 15 Dec 2026, 15:30 UTC: 353 m apart, as CelesTrak SOCRATES predicts. ${W.approachDrawn}`, `the note: ${full}`);
 const one = A.noteText(W, { tcaMs: TCA, rangeM: 353, missing: [12465], nowMs: TCA, ...fmtv });
 check(one.startsWith('NORAD 12465 is not on this map. ') && one.includes('353 m'), `one missing: ${one}`);
 const none = A.noteText(W, { tcaMs: TCA, rangeM: null, missing: [25544, 12465], nowMs: TCA, ...fmtv });
@@ -96,7 +96,7 @@ check(m.ctx.sel && m.ctx.sel.id === 'sat-25544', 'both found: the first is selec
 check(m.on.has('stations') && m.on.has('visual'), 'both objects\' layers are on');
 check(m.ctx.clock.t === TCA && m.ctx.clock.paused, 'open() stands the clock at the TCA');
 const last = m.said[m.said.length - 1];
-check(last && last.text.includes('353') && last.opts.hold && last.opts.action && last.opts.action.href === 'https://celestrak.org/SOCRATES/', 'the note holds, with the credit linked');
+check(last && last.text.includes('353') && last.opts.hold && last.opts.wrap && last.opts.action && last.opts.action.href === 'https://celestrak.org/SOCRATES/', 'the note holds, with the credit linked');
 m.api.update();
 check(m.api.active(), 'the approach stays while one of the pair is selected');
 m.ctx.sel = { id: 'sat-99999' };
@@ -142,7 +142,7 @@ const reentrySrc = readFileSync(join(JS, 'ui/opsreentry.js'), 'utf8');
 check(/approachHash\(a, b, r\.tcaMs, r\.rangeM\)/.test(reentrySrc) && /onClick: openPair\(r\)/.test(reentrySrc), 'the close-calls rows open the approach link');
 const mainSrc = readFileSync(join(JS, 'main.js'), 'utf8');
 check(!/^import[^;]*approachlink/m.test(mainSrc) && /import\('\.\/ui\/approachlink\.js'\)/.test(mainSrc), 'ui/approachlink.js is loaded only for such a link');
-const NEW = ['approachNote', 'approachNoteNoRange', 'approachMissing', 'approachNone', 'approachOld', 'approachBad'];
+const NEW = ['approachNote', 'approachNoteNoRange', 'approachMissing', 'approachNone', 'approachOld', 'approachDrawn', 'approachBad'];
 for (const k of NEW) check(typeof W[k] === 'string' && W[k].length > 0, `en has ${k}`);
 for (const lang of ['es', 'fr', 'de', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar']) {
   const src = readFileSync(join(JS, `copy/${lang}.js`), 'utf8');
