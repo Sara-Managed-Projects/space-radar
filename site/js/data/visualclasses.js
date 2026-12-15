@@ -622,7 +622,7 @@ export const VISUAL_CLASSES = [
 "album": [
 {
 "id": "saturn-v-lc-39a",
-"name": "Launch Complex 39A on the morning of Apollo 8: the Saturn V at its real 111 m.",
+"name": "Launch Complex 39A the day before Apollo 8 launched: the Saturn V at its real 111 m.",
 "ground": {
 "liftoff": true
 }
