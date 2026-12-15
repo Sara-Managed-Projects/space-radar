@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [cardmarks]
+        part: [stall]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -581,8 +581,21 @@ jobs:
             timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/cardmarks.js --width=1440 --height=900 --net=4g $I </dev/null > out/cm-1440-$i.json 2>/dev/null
             echo "cm 1440 $i $(tr -d '\n ' < out/cm-1440-$i.json | cut -c1-2500)"
           done
+      - name: Desktop first paint stall, with and without the automation override
+        if: matrix.part == 'stall'
+        run: |
+          set +e
+          export CHROME="$(command -v google-chrome || command -v chromium-browser || command -v chromium)"
+          mkdir -p out
+          for m in auto human auto human; do
+            f=""; [ $m = human ] && f="--not-automated --timezone=Europe/London"
+            timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/stall.js --width=1440 --height=900 --net=4g $f </dev/null > out/stall-$m.json 2>/dev/null
+            echo "stall $m $(tr -d '\n ' < out/stall-$m.json | cut -c1-2500)"
+          done
+          timeout 300 node tools/cdp.mjs "https://www.spaceradar.ai/" tests/probes/live-perf/stall.js --width=1440 --height=900 --net=4g --not-automated --reduced-motion </dev/null > out/stall-rm.json 2>/dev/null
+          echo "stall human-reduced $(tr -d '\n ' < out/stall-rm.json | cut -c1-2500)"
       - name: Walk
-        if: matrix.part != 'cardmarks' && matrix.part != 'remind-live' && matrix.part != 'firstpass-live' && matrix.part != 'plan-link' && matrix.part != 'savedata-live' && matrix.part != 'licence-live' && matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
+        if: matrix.part != 'stall' && matrix.part != 'cardmarks' && matrix.part != 'remind-live' && matrix.part != 'firstpass-live' && matrix.part != 'plan-link' && matrix.part != 'savedata-live' && matrix.part != 'licence-live' && matrix.part != 'today-ab' && matrix.part != 'account-ab' && matrix.part != 'targets-ab' && matrix.part != 'orb-ab' && !startsWith(matrix.part, 'hz-ab')
         env:
           PART: ${{ matrix.part }}
         run: |
