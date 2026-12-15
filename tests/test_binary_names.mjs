@@ -54,9 +54,19 @@ for (const order of [[planet, host, ...comps], [...comps, host, planet]]) {
   }
 }
 
+// 2c. A PICK STILL WAITING ON ITS SYSTEM'S ROWS (review of this change): a later pick or selection wins, and rows that
+// could not be read say so in the foot. Read from the source: pick() is inside createSearch.
+{
+  const src = readFileSync(new URL('../site/js/ui/search.js', import.meta.url), 'utf8');
+  check(/const seq = \+\+state\.pickSeq;[\s\S]{0,200}if \(seq !== state\.pickSeq \|\| state\.selectedSince\) return;/.test(src), 'a waiting companion pick gives way to a later pick or selection');
+  check(/state\.pickSeq\+\+;\s*\n\s*state\.pickedId = record\.id;/.test(src), 'every real pick counts up, so a waiting one knows it was overtaken');
+  check(/const onSelect = \(event\) => \{\s*\n\s*state\.selectedSince = true;/.test(src), 'any selection marks a waiting companion pick as overtaken');
+  check(/state\.note = t\(COPY\.search\.couldNotRead/.test(src), 'rows that could not be read say so in the foot');
+}
+
 // 3. Choosing it, and the card's title.
 const ssrc = readFileSync(join(ROOT, 'site/js/ui/search.js'), 'utf8');
-check(/if \(record\.meta && record\.meta\.searchOnly\) \{ realRecord\(ctx, record\)\.then/.test(ssrc), 'a chosen entry is swapped for its real record');
+check(/if \(record\.meta && record\.meta\.searchOnly\) \{[\s\S]{0,120}realRecord\(ctx, record\)\.then\(\(real\) => \{[\s\S]{0,120}if \(real\) \{ pick\(real\); return; \}/.test(ssrc), 'a chosen entry is swapped for its real record');
 check(/ctx\.systems\.searchRecords\(\)/.test(ssrc), 'the index takes the systems\' entries');
 const csrc = readFileSync(join(ROOT, 'site/js/ui/cards.js'), 'utf8');
 check(/const name = onStage \|\| displayName\(record\);/.test(csrc) && /ctx\.systems\.nameOnStage\(record\.id\)/.test(csrc), 'the card is titled as the label: nameOnStage first');

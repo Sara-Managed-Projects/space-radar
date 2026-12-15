@@ -657,6 +657,8 @@ export function createSearch(ctx, host) {
     group: null, // {id, q}: a constellation's row the visitor pressed, listed while the query stands
     only: false, // the "3D models" toggle under the results (spec 0076 W3-e)
     pickedId: null, // the record this field last flew to: a different selection later makes its text stale
+    pickSeq: 0, // every pick counts up, so a companion star's pick still waiting on its system's rows knows it was overtaken
+    selectedSince: false, // and any selection at all since that pick
     why: null, // a miss's reason (ui/searchwait.js missKind): an answer may be in a layer not loaded yet
   };
   let waiter = null; // ui/searchwait.js's line and button, fetched with the search rows
@@ -1100,7 +1102,21 @@ export function createSearch(ctx, host) {
   function pick(record) {
     if (!record) return;
     // A companion star's search entry is a stand-in: the real record (its card, its stage) is its system's.
-    if (record.meta && record.meta.searchOnly) { realRecord(ctx, record).then((real) => { if (real) pick(real); }); return; }
+    // Its system's rows may still be on their way: a pick, or any selection, made meanwhile wins over this one when it lands
+    // (`pickSeq`, `selectedSince`), and rows that could not be read say so in the foot, as a layer that could not be does.
+    if (record.meta && record.meta.searchOnly) {
+      const seq = ++state.pickSeq;
+      state.selectedSince = false;
+      realRecord(ctx, record).then((real) => {
+        if (seq !== state.pickSeq || state.selectedSince) return;
+        if (real) { pick(real); return; }
+        const row = layerList(ctx).find((l) => l.id === record.layer);
+        state.note = t(COPY.search.couldNotRead, { layers: row ? row.display || row.id : record.layer });
+        paintList();
+      });
+      return;
+    }
+    state.pickSeq++;
     state.pickedId = record.id;
     sr('track', 'search', { search_term: input.value.trim() }); // the platform's, where it runs (ui/platform-bridge.js cuts it to 60)
     try {
@@ -1207,6 +1223,7 @@ export function createSearch(ctx, host) {
   // not come from this field (a link, a card, the way back to Earth, a click on empty sky) leaves it
   // naming something else. Not while the visitor is typing in it.
   const onSelect = (event) => {
+    state.selectedSince = true;
     if (!input.value || document.activeElement === input) return;
     const rec = event && event.detail;
     if (rec && rec.id === state.pickedId) return;

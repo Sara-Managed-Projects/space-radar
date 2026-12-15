@@ -254,7 +254,6 @@ export function systemForStage(stageId) {
   return BY_STAGE.get(stageId) || null;
 }
 
-/** The host star's heliocentric position, km, sun-inertial: the planets' own row of the table. */
 /**
  * THE SECOND STARS, FOR THE SEARCH BOX (ui/search.js; the lead's review of public #1715): "Kepler-16 B" found only the
  * planet Kepler-16 b, because a companion is a record of its stage, not of a layer. One light entry per binary known so
@@ -271,6 +270,7 @@ export function companionSearchRecords() {
   return out;
 }
 
+/** The host star's heliocentric position, km, sun-inertial: the planets' own row of the table. */
 export function hostPositionKm(system) {
   const h = system.hostSky;
   return skyToSunInertialKm(h.raDeg, h.decDeg, h.distPc);
