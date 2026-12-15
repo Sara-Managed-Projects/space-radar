@@ -97,5 +97,22 @@ check(/if \(member && \(member\.planet \|\| member\.companion\)\) \{/.test(cards
   check(/ctx\.systems\.drawnRadiusUnits\(record\.id\)/.test(hud), "its selection box is its own size, not the host's");
 }
 
+// 5. HONEST ABOUT WHAT IS NOT KNOWN OF IT (the lead's review of the card, 390 px).
+{
+  await imp('site/js/copy/en.facts.js');
+  const F = await imp('site/js/ui/cardfacts.js');
+  const K = await imp('site/js/ui/cards.js');
+  check(F.classLine(r, {}) === COPY.cls.companionOrbit && /orbit round A/.test(COPY.cls.companionOrbit), `its tag: "${F.classLine(r, {})}", not a measured position`);
+  check(K.heroNumbers(r, {}, []).every((c) => !c.missing), 'no empty magnitude or class cells: what it has, or nothing');
+  const host = { id: 'star-x', klass: 'star', name: 'X', meta: { distLy: 10 } };
+  check(K.heroNumbers(host, {}, []).some((c) => c.missing), "another star's empty cells are as they were");
+  check(K.seeItLine(r, {}, {}, null) === COPY.starSystem.companionSee && /single telescope/.test(COPY.starSystem.companionSee) && /eclipses/.test(COPY.starSystem.companionSee), `its see-it line: "${COPY.starSystem.companionSee}"`);
+  check(/see\.disabled = pairStar \|\| !canSeeFromHere\(record, m\);/.test(cards) && /COPY\.starSystem\.companionSee : COPY\.sky\.notVisibleFromGround/.test(cards), 'See it switched off for it, saying why');
+  for (const lang of ['ar', 'de', 'es', 'fr', 'he', 'hi', 'pt', 'ru', 'uk', 'zh']) {
+    const t = readFileSync(join(ROOT, `site/js/copy/${lang}.js`), 'utf8');
+    check(/"?companionOrbit"?: "[^"]+"/.test(t) && /"?companionSee"?: "[^"]+"/.test(t), `${lang}: the tag's and the see-it line's words`);
+  }
+}
+
 if (problems.length) { console.error(problems.map((p) => `FAIL ${p}`).join('\n')); process.exit(1); }
 console.log(`system companions ok: ${r.name} and ${r2.name} are records with their measured numbers and papers, their own cards, named A and B on the stage beside their own stars`);

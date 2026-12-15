@@ -225,6 +225,8 @@ export function companionRecord(system, host) {
     cls: 'measured',
     meta: {
       named: true,
+      // Its place is worked out from the pair's orbit round A, not measured on its own (COPY.cls.companionOrbit).
+      clsLine: 'companionOrbit',
       companionOf: system.hostId,
       systemId: system.id,
       distLy: Number.isFinite(hm.distLy) ? hm.distLy : system.hostSky ? system.hostSky.distPc * 3.26156 : null,
