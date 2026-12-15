@@ -3258,7 +3258,7 @@ function render(record, ctx, opts = {}) {
   // in one short line here, under the numbers; on a phone their full notes are below the fold, and a visitor looking at a
   // dark scene does not scroll for the reason. Filled by ui/cardnight.js and ui/cardshadow.js with their notes; hidden
   // when there is nothing to say.
-  const why = el('p', 'sr-card__sentence sr-card__why');
+  const why = el('p', 'sr-card__sentence sr-card__dark');
   why.hidden = true;
   body.appendChild(why);
   if (outOfElements) body.appendChild(el('p', 'sr-card__sentence sr-card__ended', outOfElements));

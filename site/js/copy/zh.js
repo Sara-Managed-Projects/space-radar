@@ -1955,7 +1955,7 @@ export const COPY = {
   "inShadow": {
     "line": "处于{planet}的阴影中，直到你当地时间{time}（{when}）：{planet}挡住了太阳，{name}一片黑暗。",
     "lineLong": "处于{planet}的阴影中：{planet}挡住了太阳，{name}一片黑暗。",
-    "short": "一片黑暗：处于{planet}的阴影中，直到你的时间{time}。",
+    "short": "一片黑暗：处于{planet}的阴影中，直到你当地时间{time}。",
     "shortLong": "一片黑暗：处于{planet}的阴影中。"
   },
   "frame": {

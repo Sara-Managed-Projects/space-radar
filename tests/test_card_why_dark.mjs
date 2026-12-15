@@ -25,7 +25,7 @@ const el = (tag, cls, text) => ({ tag, className: cls, textContent: text, setAtt
 // 1. The slot.
 const C = readFileSync(join(ROOT, 'site/js/ui/cards.js'), 'utf8');
 const hero = C.indexOf('if (heroes.length && !pathBegins) body.appendChild(heroBlock(heroes));');
-const slot = C.indexOf("const why = el('p', 'sr-card__sentence sr-card__why');");
+const slot = C.indexOf("const why = el('p', 'sr-card__sentence sr-card__dark');");
 check(hero > 0 && slot > hero && slot - hero < 800, 'the line sits right under the three numbers');
 check(/why\.hidden = true;\s*\n\s*body\.appendChild\(why\);/.test(C), 'hidden until a block has something to say');
 check(/nightBlock\(record, ctx, why\)/.test(C) && /moonShadowBlock\(record, ctx, why\)/.test(C), 'passed to the night and the shadow blocks');

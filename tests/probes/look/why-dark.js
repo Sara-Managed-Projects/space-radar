@@ -1,4 +1,4 @@
-// why-dark: a dark scene says why at the top of its card (ui/cards.js `why`). Apollo 11's site at lunar night and Io in
+// why-dark: a dark scene says why at the top of its card (ui/cards.js `why`, .sr-card__dark). Apollo 11's site at lunar night and Io in
 // Jupiter's shadow, at moments from tests/test_card_why_dark.mjs; a picture of each with its card, and the line it shows.
 //   gh workflow run look.yml --ref <branch> -f probe=why-dark -f ref=<main|branch> [-f mobile=true]
 look.probe = 'why-dark';
@@ -19,7 +19,7 @@ for (const s of SCENES) {
   await sleep(6000);
   try { await until(() => !sr.cameraRig.state.flying, 60000, 300); } catch { /* fine */ }
   await sleep(4000);
-  const why = document.querySelector('.sr-card__why');
+  const why = document.querySelector('.sr-card__dark');
   const line = why && !why.hidden ? why.textContent : null;
   const top = why && !why.hidden ? Math.round(why.getBoundingClientRect().top) : null;
   out.scenes.push({ name: s.name, clock: s.at, line, top, viewportH: innerHeight });

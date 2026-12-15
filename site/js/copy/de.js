@@ -2041,7 +2041,7 @@ export const COPY = {
   "inShadow": {
     "line": "Im Schatten von {planet} bis {time} Ortszeit ({when}): {planet} verdeckt die Sonne, {name} liegt im Dunkeln.",
     "lineLong": "Im Schatten von {planet}: {planet} verdeckt die Sonne, {name} liegt im Dunkeln.",
-    "short": "Dunkel: im Schatten von {planet} bis {time} Ihrer Zeit.",
+    "short": "Dunkel: im Schatten von {planet} bis {time} Ortszeit.",
     "shortLong": "Dunkel: im Schatten von {planet}."
   },
   "frame": {
