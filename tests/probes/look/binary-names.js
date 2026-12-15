@@ -9,7 +9,7 @@ const input = document.querySelector('.sr-search__input');
 // index is rebuilt a moment after that layer lands: wait for the host, then for the rebuild.
 try { await until(() => sr.recordById('exo-kepler-16-b') && sr.recordById('star-kepler-16'), 90000, 500); } catch { out.problems.push('no Kepler-16 system after 90 s'); }
 await sleep(3000);
-out.systemsSearchable = sr.systems && typeof sr.systems.searchRecords === 'function' ? sr.systems.searchRecords().map((r) => r.name) : 'no sr.systems.searchRecords';
+out.systemsSearchable = await import('/js/ui/searchrows.js').then((m) => m.companionEntries().map((r) => r.name), (e) => `no ui/searchrows.js companionEntries: ${e}`);
 for (const q of ['Kepler-16 B', 'Kepler-16 b']) {
   input.focus(); input.value = q; input.dispatchEvent(new Event('input', { bubbles: true }));
   await sleep(2500);

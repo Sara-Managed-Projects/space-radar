@@ -1,7 +1,8 @@
 // tests/test_binary_names.mjs -- a binary's two stars are found and titled by their own names (the lead's review of
 // public #1715): search "Kepler-16 B" finds the star, "Kepler-16 b" the planet; the host's card on its stage is
 // "Kepler-16 A", as its label is.
-//   1. scene/systems.js companionSearchRecords: one entry per binary, named as the companion record is.
+//   1. ui/searchrows.js companionEntries (fetched with the search rows, never in a return visit's first minute, #1723):
+//      one entry per binary, named as the companion record is.
 //   2. ui/search.js findMatches: between two exact names the one that matches the query letter for letter comes first,
 //      both ways; a query in another case changes nothing else.
 //   3. ui/search.js swaps the entry for the real record when it is chosen; ui/cards.js titles the card from nameOnStage.
@@ -19,9 +20,10 @@ const check = (ok, msg) => { if (!ok) problems.push(msg); };
 const S = await imp('site/js/scene/systems.js');
 await S.loadIndex(); // Kepler-16 and Kepler-1647 arrive with the index, as on the page
 const { buildIndex, findMatches } = await imp('site/js/ui/search.js');
+const R0 = await imp('site/js/ui/searchrows.js');
 
 // 1. The entries.
-const comps = S.companionSearchRecords();
+const comps = R0.companionEntries();
 const k16 = comps.find((r) => r.id === 'companion-kepler-16');
 check(k16 && k16.name === 'Kepler-16 B' && k16.meta.searchOnly, `Kepler-16's companion is searchable as "Kepler-16 B" (${k16 ? k16.name : 'none'})`);
 check(comps.every((r) => /^companion-/.test(r.id) && / B$/.test(r.name)), 'every entry is a companion named "<system> B"');
@@ -58,7 +60,8 @@ for (const order of [[planet, host, ...comps], [...comps, host, planet]]) {
 // could not be read say so in the foot. Read from the source: pick() is inside createSearch.
 {
   const src = readFileSync(new URL('../site/js/ui/search.js', import.meta.url), 'utf8');
-  check(/const seq = \+\+state\.pickSeq;[\s\S]{0,200}if \(seq !== state\.pickSeq \|\| state\.selectedSince\) return;/.test(src), 'a waiting companion pick gives way to a later pick or selection');
+  const rsrc = readFileSync(new URL('../site/js/ui/searchrows.js', import.meta.url), 'utf8');
+  check(/const seq = \+\+state\.pickSeq;[\s\S]{0,200}if \(seq !== state\.pickSeq \|\| state\.selectedSince\) return;/.test(rsrc), 'a waiting companion pick gives way to a later pick or selection');
   check(/state\.pickSeq\+\+;\s*\n\s*state\.pickedId = record\.id;/.test(src), 'every real pick counts up, so a waiting one knows it was overtaken');
   check(/const onSelect = \(event\) => \{\s*\n\s*state\.selectedSince = true;/.test(src), 'any selection marks a waiting companion pick as overtaken');
   check(/state\.note = t\(COPY\.search\.couldNotRead/.test(src), 'rows that could not be read say so in the foot');
@@ -66,8 +69,9 @@ for (const order of [[planet, host, ...comps], [...comps, host, planet]]) {
 
 // 3. Choosing it, and the card's title.
 const ssrc = readFileSync(join(ROOT, 'site/js/ui/search.js'), 'utf8');
-check(/if \(record\.meta && record\.meta\.searchOnly\) \{[\s\S]{0,120}realRecord\(ctx, record\)\.then\(\(real\) => \{[\s\S]{0,120}if \(real\) \{ pick\(real\); return; \}/.test(ssrc), 'a chosen entry is swapped for its real record');
-check(/ctx\.systems\.searchRecords\(\)/.test(ssrc), 'the index takes the systems\' entries');
+check(/if \(record\.meta && record\.meta\.searchOnly\) \{\s*\n\s*state\.more\.pickStandIn\(ctx, record, state, pick,/.test(ssrc), 'a chosen entry is handed to the rows\' pickStandIn');
+check(/realRecord\(ctx, record\)\.then\(\(real\) => \{[\s\S]{0,120}if \(real\) pick\(real\);/.test(readFileSync(join(ROOT, 'site/js/ui/searchrows.js'), 'utf8')), 'which swaps it for its real record');
+check(/more\.companionEntries\(\)/.test(ssrc) && /buildIndex\(recordsOf\(ctx, state\.more\)/.test(ssrc), 'the index takes the companion entries once the rows have landed');
 const csrc = readFileSync(join(ROOT, 'site/js/ui/cards.js'), 'utf8');
 check(/const name = onStage \|\| displayName\(record\);/.test(csrc) && /ctx\.systems\.nameOnStage\(record\.id\)/.test(csrc), 'the card is titled as the label: nameOnStage first');
 const sys = readFileSync(join(ROOT, 'site/js/scene/systems.js'), 'utf8');

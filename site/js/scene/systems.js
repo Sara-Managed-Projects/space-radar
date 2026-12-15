@@ -254,20 +254,9 @@ export function systemForStage(stageId) {
   return BY_STAGE.get(stageId) || null;
 }
 
-/**
- * THE SECOND STARS, FOR THE SEARCH BOX (ui/search.js; the lead's review of public #1715): "Kepler-16 B" found only the
- * planet Kepler-16 b, because a companion is a record of its stage, not of a layer. One light entry per binary known so
- * far (the index on), named as companionRecord() names it, with its host's place; ui/search.js swaps it for the real
- * record (recordById) when it is chosen. Not a layer's record: nothing draws, counts or picks these.
- */
-export function companionSearchRecords() {
-  const out = [];
-  for (const s of BY_ID.values()) {
-    const id = companionIdOf(s);
-    if (!id) continue;
-    out.push({ id, name: `${s.display || s.host} B`, klass: 'star', layer: 'systems', propagator: 'static', frame: 'sun-inertial', pos: hostPositionKm(s), cls: 'inferred', meta: { system: s.id, stageId: s.stage, companionOf: s.hostId, searchOnly: true } });
-  }
-  return out;
+/** The systems known so far (data/systems.js, then the index, then the table): ui/searchrows.js companionEntries reads them. */
+export function systemRows() {
+  return BY_ID.values();
 }
 
 /** The host star's heliocentric position, km, sun-inertial: the planets' own row of the table. */
@@ -1107,7 +1096,6 @@ export function createSystems(scene, ctx = {}) {
     records,
     drawnPositionOf,
     recordById,
-    searchRecords: companionSearchRecords,
     nameOnStage,
     drawnRadiusUnits,
     pickAll,

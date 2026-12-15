@@ -1331,7 +1331,7 @@ export function placeHintKey(record, m) {
 }
 
 /** Each basis's short word in the card's "How we know" row (COPY.truth.hints), the tag's line in brief. */
-export const PLACE_HINT = { elements: 'placeElements', theory: 'placeTheory', computed: 'placeComputed', fitted: 'placeFitted', horizons: 'placeHorizons', landing: 'placeLanding', coordinates: 'placeCoordinates', catalogue: 'placeCatalogue' };
+export const PLACE_HINT = Object.fromEntries(POSITION_BASES.map((b) => [b, `place${b[0].toUpperCase()}${b.slice(1)}`])); // elements -> placeElements, ...
 export const BASIS_KEY = { theory: 'basisTheory', computed: 'basisComputed', fitted: 'basisFitted', horizons: 'basisHorizons', landing: 'basisLanding', coordinates: 'basisCoordinates', catalogue: 'basisCatalogue' };
 export function basisOf(record) {
   if (!record) return null;

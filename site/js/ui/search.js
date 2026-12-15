@@ -113,26 +113,16 @@ function layerList(ctx) {
   return [];
 }
 
-function recordsOf(ctx) {
+function recordsOf(ctx, more) {
   try {
     const r = ctx && typeof ctx.records === 'function' ? ctx.records() : null;
     const list = Array.isArray(r) ? r : [];
-    // A binary's second star is a record of its system's stage, not of a layer (scene/systems.js companionSearchRecords).
-    const more = ctx && ctx.systems && typeof ctx.systems.searchRecords === 'function' ? ctx.systems.searchRecords() : null;
-    return Array.isArray(more) && more.length ? list.concat(more) : list;
+    // A binary's second star, once the search rows have landed (ui/searchrows.js companionEntries).
+    const extra = more && more.companionEntries ? more.companionEntries() : null;
+    return extra && extra.length ? list.concat(extra) : list;
   } catch {
     return [];
   }
-}
-
-/** A search-only entry (a companion star) swapped for its real record, fetching its system's rows once if need be. */
-function realRecord(ctx, record) {
-  if (!(record && record.meta && record.meta.searchOnly)) return Promise.resolve(record);
-  const find = () => (ctx && typeof ctx.recordById === 'function' ? ctx.recordById(record.id) : null);
-  const now = find();
-  if (now) return Promise.resolve(now);
-  const load = ctx && ctx.systems && typeof ctx.systems.load === 'function' ? ctx.systems.load() : null;
-  return Promise.resolve(load).then(() => find() || null, () => null);
 }
 
 // ---------------------------------------------------------------------------------------
@@ -657,8 +647,7 @@ export function createSearch(ctx, host) {
     group: null, // {id, q}: a constellation's row the visitor pressed, listed while the query stands
     only: false, // the "3D models" toggle under the results (spec 0076 W3-e)
     pickedId: null, // the record this field last flew to: a different selection later makes its text stale
-    pickSeq: 0, // every pick counts up, so a companion star's pick still waiting on its system's rows knows it was overtaken
-    selectedSince: false, // and any selection at all since that pick
+    pickSeq: 0, // every pick counts up, so a companion star's pick still waiting on its system's rows knows it was overtaken; `selectedSince`, set by any selection, too
     why: null, // a miss's reason (ui/searchwait.js missKind): an answer may be in a layer not loaded yet
   };
   let waiter = null; // ui/searchwait.js's line and button, fetched with the search rows
@@ -681,6 +670,7 @@ export function createSearch(ctx, host) {
     }, () => {});
     moreImport = import('./searchrows.js').then((m) => {
       state.more = m;
+      state.dirty = true; // its companion stars join the index
       refreshEnv();
       // The 88 star patterns arrive a moment after the module (two small files): a query typed in
       // that moment is asked again when they land, so "orion" is not missing its constellation.
@@ -760,7 +750,7 @@ export function createSearch(ctx, host) {
   // --- the index ------------------------------------------------------------------------
 
   function rebuild() {
-    state.index = buildIndex(recordsOf(ctx), layerList(ctx));
+    state.index = buildIndex(recordsOf(ctx, state.more), layerList(ctx));
     state.dirty = false;
     paintNote();
     if (state.open) run(input.value); // an open dropdown must not show a stale answer
@@ -781,7 +771,7 @@ export function createSearch(ctx, host) {
    */
   function missingLayers() {
     const counts = new Map();
-    for (const record of recordsOf(ctx)) {
+    for (const record of recordsOf(ctx, state.more)) {
       if (!record || !record.layer) continue;
       counts.set(record.layer, (counts.get(record.layer) || 0) + 1);
     }
@@ -1035,7 +1025,7 @@ export function createSearch(ctx, host) {
       // A constellation is one row until it is pressed (searchrows.js groupRows).
       if (state.group && state.group.q !== q) state.group = null;
       const before = rows.length;
-      const grouped = m.groupRows(rows, (g) => recordsOf(ctx).filter((r) => r && g.test.test(String(r.name || ''))).length, state.group && state.group.id);
+      const grouped = m.groupRows(rows, (g) => recordsOf(ctx, m).filter((r) => r && g.test.test(String(r.name || ''))).length, state.group && state.group.id);
       // groupRows hands back a new list; emptying `rows` first would empty an alias of it
       // (seen 2026-10-07: "mars" found three trips and no planet).
       rows.splice(0, rows.length, ...grouped);
@@ -1101,17 +1091,12 @@ export function createSearch(ctx, host) {
 
   function pick(record) {
     if (!record) return;
-    // A companion star's search entry is a stand-in: the real record (its card, its stage) is its system's.
-    // Its system's rows may still be on their way: a pick, or any selection, made meanwhile wins over this one when it lands
-    // (`pickSeq`, `selectedSince`), and rows that could not be read say so in the foot, as a layer that could not be does.
+    // A companion star's search entry is a stand-in for its system's record (ui/searchrows.js pickStandIn): a later pick or
+    // selection wins while its rows are on their way, and rows that could not be read say so in the foot.
     if (record.meta && record.meta.searchOnly) {
-      const seq = ++state.pickSeq;
-      state.selectedSince = false;
-      realRecord(ctx, record).then((real) => {
-        if (seq !== state.pickSeq || state.selectedSince) return;
-        if (real) { pick(real); return; }
-        const row = layerList(ctx).find((l) => l.id === record.layer);
-        state.note = t(COPY.search.couldNotRead, { layers: row ? row.display || row.id : record.layer });
+      state.more.pickStandIn(ctx, record, state, pick, (id) => {
+        const row = layerList(ctx).find((l) => l.id === id);
+        state.note = t(COPY.search.couldNotRead, { layers: row ? row.display || row.id : id });
         paintList();
       });
       return;
