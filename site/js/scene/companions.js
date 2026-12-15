@@ -174,6 +174,7 @@ export function companionRecords(rows, hostById, tMs, words = () => null) {
       pos,
       cls: 'measured',
       meta: {
+        basis: 'theory', // placed by its published orbit round its host (ui/cardfacts.js basisOf, public #1720), not a catalogue's place
         starIndex: -1,
         spect: row.spect,
         distLy: Math.round(distLy * 100) / 100,

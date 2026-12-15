@@ -18,6 +18,7 @@
 import { COPY, t, fmt, timeText, fistsWords, inWords, ageInWords, UNITS, typeWords } from '../copy/en.js';
 import { propagate, EPHEMERIS_OF } from '../propagate/index.js';
 import { MAX_AGE_MS } from '../propagate/sgp4.js';
+import { hasFittedElements } from '../propagate/moons.js';
 import { launchLabel } from './labels.js';
 import { realModelFor, routeTitle } from '../scene/realmodels.js';
 import { sunlitState } from '../scene/shadow.js';
@@ -1294,6 +1295,54 @@ export function ageParts(ageMs) {
   return { n: fmt.int(years), unit: fmt.plural(years, COPY.cls.yearWord, COPY.cls.yearsWord) };
 }
 
+/**
+ * WHERE A POSITION OF THE `measured` CLASS COMES FROM (public #1720). The class stays as it is for the confidence filter;
+ * the words say how the place was found, since none of these is a live measurement:
+ *   elements     an SGP4 element set (a fit to tracking): the same "propagated from elements N old" line at any age
+ *   theory       the planets, the Moon, Jupiter's four moons, a companion star: calculated from their orbits
+ *   computed     the Sun, which has no orbit of its own here: calculated
+ *   fitted       the moons placed from elements fitted to JPL Horizons (propagate/moons.js)
+ *   horizons     a craft at one of its JPL Horizons samples
+ *   landing      a lander at its published landing site
+ *   coordinates  a pad, a dish, an observatory, a rover where it is now or stopped (data/sample.js siteRecord)
+ * A storm or an event (wildfire, iceberg) is fixed but no site: it keeps the measured line, since its centre was observed.
+ *   catalogue    a star, a galaxy: its catalogued position
+ * A record may name its own (`meta.basis`). Null for a record this cannot say of: the plain measured line.
+ */
+export const POSITION_BASES = ['elements', 'theory', 'computed', 'fitted', 'horizons', 'landing', 'coordinates', 'catalogue'];
+/** Each basis's line in COPY.cls (copy/en.facts.js and the ten languages); `elements` uses the element set's own lines. */
+export const BASIS_KEY = { theory: 'basisTheory', computed: 'basisComputed', fitted: 'basisFitted', horizons: 'basisHorizons', landing: 'basisLanding', coordinates: 'basisCoordinates', catalogue: 'basisCatalogue' };
+export function basisOf(record) {
+  if (!record) return null;
+  const own = pick(meta(record), 'basis');
+  if (own && POSITION_BASES.includes(own)) return own;
+  switch (record.propagator) {
+    case 'sgp4': return 'elements';
+    case 'body': {
+      const world = record.world || pick(meta(record), 'worldId');
+      if (world === 'sun') return 'computed';
+      return hasFittedElements(world) ? 'fitted' : 'theory';
+    }
+    case 'sampled': return 'horizons';
+    case 'static': return 'catalogue';
+    case 'fixed': {
+      if (record.klass !== 'site') return null;
+      const kind = pick(meta(record), 'siteKind');
+      return kind === 'surface' || kind === 'landing-site' ? 'landing' : 'coordinates';
+    }
+    default: return null;
+  }
+}
+
+/** "position propagated from elements 3 hours old", or worked back, or of unknown age: an element set's own line. */
+function elementsLine(record, m) {
+  const epoch = record ? record.epoch : null;
+  if (!Number.isFinite(epoch) || !Number.isFinite(m.tMs)) return COPY.cls.inferredUnknownAge;
+  // The age is from the SHOWN instant, in either direction: a position worked back 29 days from the set was
+  // labelled "elements 0 minutes old" while this was clamped at zero (review of 16 Nov 2026).
+  return m.tMs < epoch ? t(COPY.cls.inferredBefore, ageParts(epoch - m.tMs)) : t(COPY.cls.inferred, ageParts(m.tMs - epoch));
+}
+
 export function classLine(record, m) {
   // Before the class, the absence. A record with no propagator has no position to have a class
   // ABOUT, and "position propagated from elements of unknown age" would be a sentence about
@@ -1308,10 +1357,13 @@ export function classLine(record, m) {
   // 0079 a3: a moon whose place is illustrative has an orbit that is real, and says whose; the debris sentence names a catalogue it does not come from.
   if (klassOf(record) === 'moon' && cls === 'illustrative' && COPY.moonCard) return COPY.moonCard.clsIllustrative; // 0079 a3
   switch (cls) {
-    case 'measured':
-      return COPY.cls.measured;
+    case 'measured': {
+      const basis = basisOf(record);
+      if (basis === 'elements' && record && (record.elements || record.satrec || record.omm)) return elementsLine(record, m);
+      const key = basis ? COPY.cls[BASIS_KEY[basis]] : null;
+      return key || COPY.cls.measured;
+    }
     case 'inferred': {
-      const epoch = record ? record.epoch : null;
       // A craft drawn from its path file was not propagated from the row's elements, whatever the
       // row has: "from elements 22 years old" was printed under Webb in 2022 (seen 2026-10-06).
       // The mission box under the card says where the position is from and how good it is.
@@ -1321,10 +1373,7 @@ export function classLine(record, m) {
       // the sense this sentence means. MEASURED 2026-09-08: every satellite card said
       // "worked out rather than measured" with no age, the ISS included, on 19-hour-old data.
       if (!record || !(record.elements || record.satrec || record.omm)) return COPY.cls.inferredNoElements; // `omm`: an element set read from tiles (data/tracked.js)
-      if (!Number.isFinite(epoch) || !Number.isFinite(m.tMs)) return COPY.cls.inferredUnknownAge;
-      // The age is from the SHOWN instant, in either direction: a position worked back 29 days from the set was
-      // labelled "elements 0 minutes old" while this was clamped at zero (review of 16 Nov 2026).
-      return m.tMs < epoch ? t(COPY.cls.inferredBefore, ageParts(epoch - m.tMs)) : t(COPY.cls.inferred, ageParts(m.tMs - epoch));
+      return elementsLine(record, m);
     }
     case 'illustrative':
       // The whole tracked population of debris (data/satcat.js): the orbit is the catalogue's, the
