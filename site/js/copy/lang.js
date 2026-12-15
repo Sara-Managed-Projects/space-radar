@@ -9,33 +9,32 @@
 //
 // THE ORDER. `?lang=<code>` first (a regional form is read by its first part: es-MX is es). Else the language of
 // the address: /es/ is the app shell built for Spanish (scripts/seo_i18n.py), so it speaks Spanish. Else the
-// browser's own list (navigator.languages), but only a language marked `reviewed`: docs/TRANSLATING.md
-// ("Review") says a text is not offered to everyone until a second native speaker has read it, so a
-// machine-drafted language is reached by ?lang= alone. Else English. `?lang=en` forces English.
+// browser's own list (navigator.languages), but only a language marked `offered`. Else English. `?lang=en` forces English.
+// `offered`: the browser's language may pick it. `review`: 'machine' (says so on the page, ui/mtnote.js) or 'native'.
+// docs/TRANSLATING.md, "Review", has the rule (12 Dec 2026: one field, `reviewed`, used to do both).
 // Between the address and the browser's list: the visitor's own choice, kept by the language menu (LANG_KEY).
 // An unknown code is English too: a wrong address never breaks the page.
 // The list below is where a language is registered (0077 anchor: languages).
 export const LANGUAGES = {
-  en: { locale: 'en-GB', pill: 'en-US', reviewed: true },
+  en: { locale: 'en-GB', pill: 'en-US', offered: true, review: 'source' },
   // 0077 W1-e: begin
-  es: { locale: 'es-ES', pill: 'es-ES', reviewed: true }, // machine-translated, agent-reviewed 2026-11-13 (not native-reviewed)
+  es: { locale: 'es-ES', pill: 'es-ES', offered: true, review: 'machine' },
   // 0077 W1-e: end
   // 0077 W2-f: begin
-  fr: { locale: 'fr-FR', pill: 'fr-FR', reviewed: true }, // machine-translated, agent-reviewed 2026-11-14 (not native-reviewed)
-  de: { locale: 'de-DE', pill: 'de-DE', reviewed: true }, // machine-translated, agent-reviewed 2026-11-14 (not native-reviewed)
-  pt: { locale: 'pt-BR', pill: 'pt-BR', reviewed: true }, // Brazil; ?lang=pt-BR is read as pt
+  fr: { locale: 'fr-FR', pill: 'fr-FR', offered: true, review: 'machine' },
+  de: { locale: 'de-DE', pill: 'de-DE', offered: true, review: 'machine' },
+  pt: { locale: 'pt-BR', pill: 'pt-BR', offered: true, review: 'machine' }, // Brazil; ?lang=pt-BR is read as pt
   // 0077 W2-f: end
-  // 1.6.3 (public #529 to #534): machine-translated, agent-reviewed 2026-11-14 (not native-reviewed), so offered from the browser's language too.
   // zh is Simplified (the maintainer has not chosen yet); `tag` is what <html lang> says when it is not the code. For Traditional
-  // add `'zh-Hant': { locale: 'zh-TW', pill: 'zh-TW', tag: 'zh-Hant', reviewed: false }` and a copy/zh-Hant.js: pickLanguage already reads
+  // add `'zh-Hant': { locale: 'zh-TW', pill: 'zh-TW', tag: 'zh-Hant', offered: false, review: 'machine' }` and a copy/zh-Hant.js: pickLanguage already reads
   // zh-TW, zh-HK, zh-MO and zh-Hant as that entry once it exists, and zh-CN, zh-SG and zh-Hans as zh.
   // 1.6.3: begin
-  ru: { locale: 'ru-RU', pill: 'ru-RU', reviewed: true },
-  uk: { locale: 'uk-UA', pill: 'uk-UA', reviewed: true },
-  zh: { locale: 'zh-CN', pill: 'zh-CN', tag: 'zh-Hans', reviewed: true },
-  hi: { locale: 'hi-IN', pill: 'hi-IN', reviewed: true },
-  he: { locale: 'he-IL', pill: 'he-IL', reviewed: true }, // right to left: <html dir="rtl"> and css/rtl.css
-  ar: { locale: 'ar-u-nu-latn', pill: 'ar-u-nu-latn', reviewed: true }, // right to left; Latin digits, as the app's numbers are
+  ru: { locale: 'ru-RU', pill: 'ru-RU', offered: true, review: 'machine' },
+  uk: { locale: 'uk-UA', pill: 'uk-UA', offered: true, review: 'machine' },
+  zh: { locale: 'zh-CN', pill: 'zh-CN', tag: 'zh-Hans', offered: true, review: 'machine' },
+  hi: { locale: 'hi-IN', pill: 'hi-IN', offered: true, review: 'machine' },
+  he: { locale: 'he-IL', pill: 'he-IL', offered: true, review: 'machine' }, // right to left: <html dir="rtl"> and css/rtl.css
+  ar: { locale: 'ar-u-nu-latn', pill: 'ar-u-nu-latn', offered: true, review: 'machine' }, // right to left; Latin digits, as the app's numbers are
   // 1.6.3: end
 };
 const RTL = ['he', 'ar'];
@@ -77,7 +76,7 @@ export function pickLanguage(search, preferred, languages = LANGUAGES, path = ''
   if (chosen && Object.prototype.hasOwnProperty.call(languages, chosen)) return chosen;
   for (const tag of preferred || []) {
     const code = base(tag, languages);
-    if (Object.prototype.hasOwnProperty.call(languages, code) && languages[code].reviewed) return code;
+    if (Object.prototype.hasOwnProperty.call(languages, code) && languages[code].offered) return code;
   }
   return 'en';
 }
@@ -89,6 +88,8 @@ export const LANG = pickLanguage(
   typeof location !== 'undefined' ? location.pathname : '',
   (() => { try { return localStorage.getItem(LANG_KEY) || ''; } catch { return ''; } })(),
 );
+/** Whether a language is a machine translation that has not had a native speaker's review (its page says so). Pure. */
+export const isMachine = (code, languages = LANGUAGES) => !!(languages[code] && languages[code].review === 'machine');
 /** The locale the date and time formats are written in; the pill's is separate (its month is set in capitals). */
 export const LOCALE = LANGUAGES[LANG].locale;
 export const PILL_LOCALE = LANGUAGES[LANG].pill;

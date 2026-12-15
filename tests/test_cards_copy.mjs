@@ -461,6 +461,20 @@ check(compare('magnitude', 2.0) === 'as bright as an ordinary star' && compare('
   const nl = three(noLaunch).heroes;
   check(nl[2].num === MISSING && nl[2].caption === COPY.card.hero.captions.launched, `a craft with no launch day shows "—" days since launch: ${JSON.stringify(nl[2])}`);
   const lost = C.heroNumbers(issGp, { tMs: now, frame: 'earth-inertial', ok: false }, [[R.altitude, COPY.card.couldNotLook]]);
+  // A hero number of ten million or more is shortened so it fits its column at 390 px ("205 171 8…" km from Earth, BepiColombo,
+  // 12 Dec 2026): millions or billions, one decimal, in the language's words; a smaller one stays whole.
+  {
+    const { fmt } = await import(join(JS, 'copy/en.js'));
+    const probe = { id: 'deep-bepicolombo', name: 'BepiColombo', class: 'probe', meta: {} };
+    const hero = (v) => C.heroNumbers(probe, { frame: 'helio' }, [[R.distanceFromEarth, `${fmt.int(v)} km`]])[0];
+    const far = hero(205171800);
+    check(far && far.num === '205.2' && /^million km from Earth$/.test(far.caption), `205 171 800 km is "205.2 million km from Earth" (${far && far.num} | ${far && far.caption})`);
+    const bn = hero(12400000000);
+    check(bn && bn.num === '12.4' && /^billion km/.test(bn.caption), 'twelve billion is "12.4 billion"');
+    const near = hero(1234567);
+    check(near && near.num === fmt.int(1234567) && !/million/.test(near.caption), 'a number that fits stays whole');
+    check(COPY.card.hero.million.includes('{u}') && COPY.card.hero.billion.includes('{u}'), 'the words carry the unit');
+  }
   check(lost.length === 3 && lost.every((h) => h.num === MISSING), `an orbiter the propagator lost is three "—", not three zeroes: ${lost.map((h) => h.num)}`);
   // One number, not a range or a sentence.
   check(C.heroSplit('27 556 km/h').num === '27 556' && C.heroSplit('magnitude −1.44').num === '−1.44', 'a value splits into its number and unit, a magnitude included');

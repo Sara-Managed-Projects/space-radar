@@ -39,6 +39,9 @@ import { loadPlatform } from './ui/platform-bridge.js';
 import { toast } from './ui/share.js';
 import { createTimePill } from './ui/timepill.js';
 import { createSceneNote } from './ui/scenenote.js';
+import { LANG, isMachine } from './copy/lang.js';
+/** ui/mtnote.js SEEN_KEY (tests/test_mtnote.mjs holds them equal): read here so a returning visitor fetches nothing. */
+const MTNOTE_KEY = 'sr:mtnote';
 import { createDensity } from './ui/density.js';
 import { createTripGate } from './ui/tripgate.js';
 import { createVeil } from './ui/veil.js';
@@ -174,6 +177,8 @@ const LATER_LAYERS_MS = 3000;
 /** How long after sr:layers-ready the controls hint is imported and may show (ui/keyhint.js): after
  * the later layers and the aurora, when the first view has settled and before a visitor gives up. */
 const KEYHINT_MS = 5000;
+/** How long after sr:layers-ready a machine-translated language's first visit says so (ui/mtnote.js): before the controls hint. */
+const MTNOTE_MS = 3000;
 // The email row under Coming up (ui/subscribe.js) is asked for this long after the layers settle,
 // as the trip pictures are: below the sidebar's fold, and not a first visit's cost.
 const SUBSCRIBE_MS = 3000;
@@ -1374,6 +1379,13 @@ export async function boot({ setStatus } = {}) {
   else window.addEventListener('sr:layers-ready', offlineLater, { once: true });
   // One line on the scene when no satellite could be read at all (ui/scenenote.js).
   ctx.sceneNote = createSceneNote(ctx);
+  // A MACHINE TRANSLATION SAYS SO (accuracy review, 12 Dec 2026; ui/mtnote.js): once per visitor, in a language that copy/lang.js
+  // marks review: 'machine', one line in that note with a link to the English original. The storage is read here, so English,
+  // a returning visitor and an embed never fetch the module.
+  if (isMachine(LANG) && !embed && (() => { try { return !localStorage.getItem(MTNOTE_KEY); } catch { return false; } })()) {
+    const mtLater = () => afterFirstVisit(MTNOTE_MS, () => import('./ui/mtnote.js').then((m) => m.showMachineNoteWhenFree(ctx)).catch((e) => console.warn('the translation note did not load', e)));
+    window.addEventListener('sr:layers-ready', mtLater, { once: true });
+  }
   // 0076 W4-c (internal #912): one line on what is on screen, for a screen reader; not in an embed, which has no panels.
   const summaryLater = () => afterFirstVisit(SUMMARY_MS, () => {
     import('./ui/scenesummary.js').then((m) => m.createSceneSummary(ctx)).catch((e) => console.warn('the scene summary did not load', e));
@@ -1846,7 +1858,11 @@ export async function boot({ setStatus } = {}) {
     const pos = positionOfRecord(record);
     const t = cameraRig.saveState().target;
     const dist = pos && t ? Math.hypot(pos.x - t.x, pos.y - t.y, pos.z - t.z) : NaN;
-    if (inTrip() || followIsNear(dist, cameraRig.state.distance)) cameraRig.follow(() => positionOfRecord(record), spinOf(record && record.klass === 'world' ? record.id : null));
+    if (inTrip() || followIsNear(dist, cameraRig.state.distance)) {
+      cameraRig.follow(record && record.klass === 'world'
+        ? () => { cameraRig.setSubjectRadius(worlds.drawnRadiusUnits(record.id)); return positionOfRecord(record); } // as flyToRecord's
+        : () => positionOfRecord(record), spinOf(record && record.klass === 'world' ? record.id : null));
+    }
     else cameraRig.stopFollow();
   }
 
@@ -2056,7 +2072,10 @@ export async function boot({ setStatus } = {}) {
         if (c) { cameraRig.setWorldCentre(c); cameraRig.setWorldRadius(worlds.drawnRadiusUnits(on)); }
         return positionOfRecord(record);
       }
-      : () => positionOfRecord(record), spinOf(on || (record.klass === 'world' ? record.id : null)));
+      : record.klass === 'world'
+        // A chosen world: the rig slows a hand's turn low over it (scene/camera.js nearTurnScale), by its drawn radius now.
+        ? () => { cameraRig.setSubjectRadius(worlds.drawnRadiusUnits(record.id)); return positionOfRecord(record); }
+        : () => positionOfRecord(record), spinOf(on || (record.klass === 'world' ? record.id : null)));
     return !!pos;
   }
 

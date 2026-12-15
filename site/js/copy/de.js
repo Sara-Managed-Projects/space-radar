@@ -1,10 +1,10 @@
 // de: German, the words of site/js/copy/en.js, en.later.js and en.facts.js (public #525, spec 0077 W2-f).
 // Fetched by copy/index.js only when the page speaks German (?lang=de). docs/TRANSLATING.md says how it was made.
 //
-// STATUS: MACHINE-TRANSLATED, AGENT-REVIEWED (2026-11-14). Every string was drafted by a program from the English,
-// aiming at natural German and not a word-for-word copy, then read against the English by an agent (terms, numbers,
-// units, names, slots, the "du" register). It has NOT been read by a native speaker yet. Whether copy/lang.js offers it
-// from the browser's language (`reviewed: true`) is the integrator's change, as for Spanish.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 // The checker prints this status in its table: node scripts/check-translation.mjs --table
 //
 // CHOICES, so a reviewer can disagree with them:
@@ -953,6 +953,8 @@ export const COPY = {
     "hero": {
       "label": "In drei Zahlen",
       "missing": "—",
+      "million": "Millionen {u}",
+      "billion": "Milliarden {u}",
       "captions": {
         "altitude": "{u} hoch",
         "away": "{u} entfernt",
@@ -2024,6 +2026,15 @@ export const COPY = {
     "off": "Echtes Licht",
     "title": "Das Modell gleichmäßig beleuchten, damit man es im Schatten sehen kann. Nicht das echte Licht.",
     "note": "Unsere Lampe, nicht das echte Licht."
+  },
+  "night": {
+    "line": "Hier ist es Nacht: Die Sonne steht {deg}° unter dem Horizont und geht {when} auf.",
+    "unknown": "später",
+    "earthshine": "Bis dahin beleuchtet der Erdschein den Boden, das Licht der Erde selbst, {n}-mal heller gezeichnet, als eine Kamera es einfangen würde, etwa so, wie ein an die Dunkelheit gewöhntes Auge es sieht.",
+    "earthshinePlain": "Bis dahin beleuchtet der Erdschein den Boden, das Licht der Erde selbst.",
+    "farSide": "Die Erde steht hier unter dem Horizont, daher erreicht kein Erdschein diesen Ort: Die Nacht ist dunkel.",
+    "go": "Zum Sonnenaufgang",
+    "goTitle": "Die Uhr auf den nächsten Sonnenaufgang an diesem Ort stellen"
   },
   "frame": {
     "label": "Mitdrehen",
@@ -3696,7 +3707,10 @@ export const COPY = {
     "title": "Sprache",
     "close": "Schließen",
     "listLabel": "Sprachen",
-    "note": "Die Seite lädt in dieser Sprache neu, mit derselben Ansicht. Alle Sprachen außer Englisch sind maschinelle Übersetzungen, die gegen das Englische geprüft wurden."
+    "note": "Die Seite lädt in dieser Sprache neu, mit derselben Ansicht. Alle Sprachen außer Englisch sind maschinelle Übersetzungen, die gegen das Englische geprüft wurden.",
+    "machineNote": "Maschinell aus dem englischen Original übersetzt.",
+    "machineEnglish": "Englisches Original",
+    "machineEnglishTitle": "Diese Ansicht auf Englisch öffnen"
   },
   "showMemory": {
     "note": "Was du hier wählst, bleibt in diesem Browser gespeichert.",
@@ -3728,6 +3742,15 @@ export const COPY = {
     "rocket": "Raketenstart: {name}",
     "opens": "drücken für den Steckbrief",
     "train": "Neuer Starlink-Zug aus {n}: über dir {when}"
+  },
+  "firstPass": {
+    "title": "Der nächste sichtbare Überflug",
+    "remind": "Erinnere mich",
+    "remindTitle": "Eine Erinnerung per E-Mail oder Mitteilung, 15 Minuten vorher",
+    "show": "Zeigen",
+    "showTitle": "Öffnet Heute Nacht, mit dem Überflug am Himmel",
+    "notMine": "Nicht meine Stadt",
+    "notMineTitle": "Wähle deine Stadt für ihre eigenen Zeiten"
   },
   "welcome": {
     "label": "Erster Besuch",
@@ -4545,7 +4568,7 @@ Object.assign(COPY, {
       "lifeboat": "Aquarius wird zum Rettungsboot: gebaut, um zwei Männer zwei Tage am Leben zu halten, muss es nun drei Männer vier Tage lang am Leben halten. Odyssey wird heruntergefahren, damit seine Batterien für den Wiedereintritt reichen.",
       "mcc2": "61:29:43: Das Abstiegstriebwerk der Mondfähre zündet 34 s lang, 11,5 m/s, um das Raumschiff auf eine Bahn zu bringen, die zur Erde zurückführt. Die gezeichnete Bahn knickt dafür nicht ab.",
       "impact": "77:56:40: Die leere S-IVB, vorausgeschickt, schlägt bei 2,4° S 27,9° W auf dem Mond auf, und das Seismometer von Apollo 12 zeichnet es auf (nicht gezeichnet).",
-      "farside": "Etwa 77:28, hinter dem Mond und ohne Funkkontakt: die Rückseite, 254 km darunter.",
+      "farside": "77:08, hinter dem Mond und 25 Minuten ohne Funkkontakt. Die Rückseite zieht im Mindestabstand 254 km darunter vorbei.",
       "closest": "Größte Annäherung, 254 km über der Mondrückseite. Rund 400 000 km von der Erde: weiter weg, als je Menschen gewesen waren.",
       "tei": "79:27:39, zwei Stunden nach dem Mond: Das Abstiegstriebwerk zündet 4 min 24 s lang, 262 m/s, um die Landung von 152 auf 143 Stunden vorzuziehen und in den Pazifik zu legen.",
       "home": "Drei Tage heimwärts, kalt, mit knappem Wasser und das Raumschiff auf das Minimum heruntergefahren.",
@@ -4584,7 +4607,7 @@ Object.assign(COPY, {
       "sep": "T+315,3 s, 19,9 s nach dem Abschalten: PS-1 wird abgeworfen. Die Spitze fällt ab, die vier Antennen schwenken aus (hier nicht animiert), und der Sender startet.",
       "beep": "Die ersten Piepsignale sind an der Bodenstation IP-1 zwei Minuten lang zu hören, bis der Satellit unter den Horizont sinkt. Der Ton ist die NASA-Aufnahme des Signals.",
       "shadow": "Der Start war kurz nach Mitternacht am Startort, und in seinen ersten 13 Minuten fliegt PS-1 im Erdschatten, deshalb wird er dunkel gezeichnet. Etwa bei T+13 min tritt er ins Sonnenlicht.",
-      "orbit": "Umlaufbahn: 223 mal 950 km, 65,1 Grad, 96,2 Minuten pro Runde. Die Kernstufe folgt ihm auf der Bahn (nicht gezeichnet).",
+      "orbit": "Umlaufbahn: 215 mal 939 km, 65,1 Grad, 96,2 Minuten pro Runde. Die Kernstufe folgt ihm auf der Bahn (nicht gezeichnet).",
       "lap": "Eine Runde in dieser Wiedergabe. Die Batterien waren am 26. Oktober nach 326 Umläufen leer; die Kugel stürzte am 4. Januar 1958 nach etwa 1 440 ab.",
       "pathAscent": "die veröffentlichten Ereigniszeiten, die Höhen und Entfernungen dazwischen angenähert",
       "pathOrbit": "die veröffentlichte Bahn als Kegelschnitt ab dem Ende des Starts, eine Runde; das Taumeln des Satelliten ist nicht gezeichnet",
@@ -4622,13 +4645,13 @@ Object.assign(COPY, {
       "repress": "08:51:54: Die Schleuse wird wieder unter Druck gesetzt. Wenig später zündet Beljajew die Bolzen, und die Schleuse wird abgeworfen (der Moment ist von uns).",
       "jettison": "Die Volga wird freigegeben und taumelt davon; das Schiff kann sie nicht noch einmal nutzen.",
       "auto": "In Umlauf 16 wird das automatische Landesystem vom Boden aus programmiert, aber sein Befehl „6“ kommt nicht durch, angeblich ein Fehler im Sonnenausrichtungssystem. Die etwa jetzt geplante Zündung (ihre Uhrzeit ist von uns, ungefähr) findet nicht statt.",
-      "manual": "07:16 UTC, 19. März: Vjezna-3 sagt der Besatzung über Kurzwelle, das Automatiksystem abzuschalten und die manuelle Landung zu nutzen. Beljajew hat noch einen Umlauf zur Vorbereitung.",
+      "manual": "07:16 UTC, 19. März: eine Bodenstation mit dem Rufzeichen Vjezna-3 (so schreibt es Sven Grahn) sagt der Besatzung über Kurzwelle, das Automatiksystem abzuschalten und die manuelle Landung zu nutzen. Beljajew hat noch einen Umlauf zur Vorbereitung.",
       "late": "Die beiden Männer können in ihren Anzügen nicht zu ihren Sitzen zurück, sobald Beljajew das Schiff von Hand mit dem optischen Vzor-Visier gedreht hat. Die Bremszündung kommt 46 Sekunden zu spät.",
       "retro": "Bremszündung von Hand mit dem KTDU-60-Triebwerk. Ihre Uhrzeit und ihr Ort sind von uns: Es war etwa 45 Minuten vor der veröffentlichten Landung, und die Quellen sagen es nicht.",
       "wires": "Das Instrumentenmodul trennt sich nicht sauber; die Kugel taumelt wild, bis die Kabel etwa bei 100 km durchbrennen. (Beim Wiedereintritt schon getrennt gezeichnet, etwas zu früh.)",
-      "entry": "Wiedereintritt. Die 46 Sekunden tragen das Schiff etwa 386 km über sein Feld hinaus, in den Wald des Oberen-Kama-Hochlands nordöstlich von Perm.",
+      "entry": "Wiedereintritt. Die 46 Sekunden tragen das Schiff etwa 386 km über sein Feld hinaus, in den Wald des Oberen-Kama-Hochlands nördlich von Perm.",
       "chutes": "Die Fallschirme. Anders als bei der Wostok katapultiert sich niemand: Die Besatzung landet in der Kugel, mit einer Feststoffrakete, die etwa einen Meter über dem Boden zündet, um den Aufprall abzufangen (nicht gezeichnet).",
-      "landing": "09:02:17 UTC: Aufsetzen bei etwa 59,57° N 55,47° O, im tiefen Schnee der Taiga, 75 km von Perm.",
+      "landing": "09:02:17 UTC: Aufsetzen bei etwa 59,57° N 55,47° O, im tiefen Schnee der Taiga, etwa 180 km nördlich von Perm.",
       "taiga": "Die Piloten der Suchhubschrauber finden den roten Fallschirm erst Stunden später. Die Besatzung verbringt zwei Nächte im Wald bei minus 5 und kälter, bevor sie auf Skiern zu einem Hubschrauber gelangt.",
       "pathAscent": "die veröffentlichten Ereigniszeiten, die Höhen und Entfernungen dazwischen angenähert",
       "pathOrbit": "die veröffentlichte Bahn mit einer Tagesdrift, die Bremszündung zu einer Uhrzeit und an einem Ort, die von uns sind, und Wiedereintritt und Schirm dazwischen gezeichnet",
@@ -6610,13 +6633,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} ist ein Mond von {planet}",
-    "leadBackwards": "{name} ist ein Mond von {planet}, der die Gegenrichtung zur Drehung von {planet} umläuft",
+    "leadBackwards": "{name} ist ein Mond von {planet}, der {planet} entgegen dessen eigener Bahn um die Sonne umläuft (rückläufig)",
     "leadFar": "{name} ist ein Mond von {parent}",
     "leadFarKnown": "{name} ist ein Mond von {parent}, entdeckt {year}",
     "leadAsteroid": "{name} ist ein Mond des Asteroiden {parent}",
     "leadAsteroidKnown": "{name} ist ein Mond des Asteroiden {parent}, entdeckt {year}",
     "leadFarWorld": "{name} ist ein Mond der fernen Welt {parent}",
     "across": "etwa {n} km im Durchmesser",
+    "acrossRange": "etwa {lo} bis {hi} km im Durchmesser",
     "acrossAtMost": "unter {n} km im Durchmesser",
     "lap": "braucht {n} für einen Umlauf",
     "lapDays": "{n} Tage",
@@ -6658,8 +6682,8 @@ Object.assign(COPY, {
       "placeLost": "nicht bekannt: Monde seiner Art lagen im Jahr nach {epoch} bis zu {deg}° von der Position des JPL entfernt",
       "placeUnchecked": "nicht bekannt: Das JPL hat derzeit keine Position für ihn",
       "sameAsParent": "am Hauptkörper gezeichnet: Das JPL führt keine Bahn um ihn",
-      "backwards": "gegen die Drehung des Planeten",
-      "forwards": "mit der Drehung des Planeten"
+      "backwards": "entgegen der eigenen Bahn des Planeten um die Sonne (rückläufig)",
+      "forwards": "in Richtung der eigenen Bahn des Planeten um die Sonne"
     },
     "orbitKnown": "die Bahn ist die des JPL für {epoch}, aus der Satelliten-Ephemeride, und der Mond wird mit der mittleren Periode des JPL auf ihr mitgeführt; Monde dieser Art (ein Umlauf von 100 Tagen oder mehr, eine Bahn, die die Sonne kaum krümmt) wurden am {days} mit dem JPL verglichen, {n} davon, und keiner lag mehr als {deg}° von dem Ort entfernt, den das JPL angibt",
     "orbitKnownLost": "die Bahn ist die des JPL für {epoch}, aus der Satelliten-Ephemeride, und sie ist real; mit der mittleren Periode des JPL mitgeführt, lagen Monde dieser Art (ein schneller Umlauf oder eine Bahn, die die Sonne stark krümmt) im Jahr danach bis zu {deg}° von dem Ort entfernt, an dem das JPL sie angibt; wo dieser Mond auf seiner Bahn steht, ist uns daher nicht bekannt, und die Markierung darauf ist illustrativ",
@@ -7260,6 +7284,8 @@ COPY.ops = {
     "closeChance": "1 zu {n}",
     "closeChanceHigh": "mehr als 1 zu 10",
     "closeNote": "Die Wahrscheinlichkeit von CelesTrak nimmt an, dass niemand ausweicht. Die meisten Paare in Betrieb sind Starlinks, die ausweichen können.",
+    "closePro": "Pro kann dich alarmieren, wenn für einen Satelliten, dem du folgst, eine Annäherung vorhergesagt ist.",
+    "closeProLink": "Pro ansehen",
     "filters": {
       "all": "Alle",
       "debris": "Mit Trümmern",
@@ -7623,7 +7649,7 @@ COPY.yourStar.leftNear = "Das Licht, das du heute Nacht von ihm siehst, ist im {
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "Kataloge",
-  "launches": "Jeder Start seit 1957",
+  "launches": "Jeder Orbital- und Tiefraumstart seit 1957",
   "calendar": "Himmelskalender",
   "eclipse": "Finsternis am 2. August 2027: Sehe ich sie?",
   "asteroids": "Erdnahe Asteroiden",
@@ -7632,7 +7658,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "Kataloge",
   "titles": {
-    "launches": "Jeder Start seit 1957",
+    "launches": "Jeder Orbital- und Tiefraumstart seit 1957",
     "calendar": "Himmelskalender",
     "eclipse": "Finsternis am 2. August 2027",
     "asteroids": "Erdnahe Asteroiden",
@@ -7660,8 +7686,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} Orbitalstartversuche seit Sputnik 1. Wähle einen, um zu seinem Startplatz zu fliegen.",
-  "tableLabel": "Orbitale Startversuche",
+  "lead": "{n} Startversuche seit Sputnik 1, in die Erdumlaufbahn und darüber hinaus. Wähle einen, um zu seinem Startplatz zu fliegen.",
+  "tableLabel": "Startversuche",
   "columns": {
     "date": "Datum (UTC)",
     "vehicle": "Rakete",
@@ -8045,7 +8071,7 @@ Object.assign(COPY, {
         ]
       ]
     },
-    "how": "Der Vergleich von Hubble-Aufnahmen im Abstand eines Jahrzehnts mit hochauflösenden Echelle-Spektren zeigt, dass jeder Knoten in den Flügeln des Schmetterlingsnebels geradlinig mit einer Geschwindigkeit proportional zum Abstand von der Taille nach außen fliegt, was sowohl seine Entfernung von 3 400 Lichtjahren als auch seine 3D-Neigung festlegt (Szyszka und andere, 2011; Meaburn und andere, 2005)."
+    "how": "Der Vergleich von Hubble-Aufnahmen im Abstand eines Jahrzehnts mit hochauflösenden Echelle-Spektren zeigt, dass jeder Knoten in den Flügeln des Schmetterlingsnebels geradlinig mit einer Geschwindigkeit proportional zum Abstand von der Taille nach außen fliegt, was sowohl seine Entfernung von 3 800 Lichtjahren als auch seine 3D-Neigung festlegt (Szyszka und andere, 2011; Meaburn und andere, 2005, 2008)."
   },
   "deepSaturnNebula": {
     "card": {

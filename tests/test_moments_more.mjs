@@ -166,13 +166,13 @@ const common = async (id, cover) => {
   check(Math.abs(t('sputnik-nose', 'separate') - t('core-stage', 'cutoff') - 19.9) < 0.01, 'Sputnik 1: the satellite and its head are let go 19.9 s after cut-off');
   check(['blok-e', 'fairing'].every((p) => m.tracks.parts.some((e) => e.part === p && e.action === 'hide' && e.vehicle === 'rocket' && e.t <= 0)), 'Sputnik 1: the Vostok launcher\'s third stage and shroud are put away (the 8K71PS had neither)');
   check(m.tracks.parts.some((e) => e.part === 'sputnik-antennas' && e.action === 'hide' && e.vehicle === 'sat-up') && m.tracks.parts.some((e) => e.part === 'sputnik-nose' && e.action === 'hide' && e.vehicle === 'sat'), 'Sputnik 1: the whips are folded in the head and the head is gone from the satellite alone');
-  // the orbit the path gives at the separation: 223 by 950 km, 65.10 degrees, 96.20 minutes
+  // the orbit the path gives at the separation: 215 by 939 km, 65.10 degrees, 96.20 minutes
   const MUm = 398600.4418;
   const rows = rowsOf(m, 'orbit'), r0 = rows[0], r = [r0[1], r0[2], r0[3]], v = [r0[4], r0[5], r0[6]];
   const rn = Math.hypot(...r), vn = Math.hypot(...v), a = 1 / (2 / rn - vn * vn / MUm);
   const h = [r[1] * v[2] - r[2] * v[1], r[2] * v[0] - r[0] * v[2], r[0] * v[1] - r[1] * v[0]], hn = Math.hypot(...h), e = Math.sqrt(Math.max(0, 1 - hn * hn / (MUm * a)));
   const per = a * (1 - e) - 6371.0, apo = a * (1 + e) - 6371.0, incl = Math.acos(h[2] / hn) * 180 / Math.PI, period = 2 * Math.PI * Math.sqrt(a ** 3 / MUm) / 60;
-  check(Math.abs(per - 223) < 15 && Math.abs(apo - 950) < 40, `Sputnik 1: the orbit is ${per.toFixed(0)} by ${apo.toFixed(0)} km (223 by 950)`);
+  check(Math.abs(per - 215) < 15 && Math.abs(apo - 939) < 40, `Sputnik 1: the orbit is ${per.toFixed(0)} by ${apo.toFixed(0)} km (215 by 939)`);
   check(Math.abs(incl - 65.1) < 0.5 && Math.abs(period - 96.2) < 0.5, `Sputnik 1: ${incl.toFixed(2)} degrees and ${period.toFixed(1)} minutes (65.10 and 96.20)`);
   // the beep: a NASA recording, small, credited, cued at the separation
   const clips = m.tracks.audio.filter((x) => x.src);

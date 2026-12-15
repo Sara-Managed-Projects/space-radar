@@ -84,9 +84,18 @@ const DEFERRABLE = new Set(['stars3d.names.json', 'exoplanets.csv', 'stars.bin']
 // Spec 0070: fetched only when the address says `render=1`, which no visitor's does.
 const FILM_ONLY = new Set(['/js/ui/rendermode.js']);
 
+// WHAT THE TRIPS' PLANS FETCH (2026-12-12). Every trip is planned once the layers are ready (ui/explore.js planAll), and
+// a plan can fetch: a dated stop's own path (Apophis on 13 April 2029: js/propagate/ephemeris.js, js/data/ephemerides.js,
+// data/eph/asteroid-99942.bin, ui/trip.js resolveTour) and the pictures of the trip cards that come on screen as the plans
+// land and reorder them (ui/trippics.js). When those plans finish is the runner's CPU, not the code: on the same commit
+// they fell inside the minute or just after it (screens runs 48707515028, 48988471538, 48991370811 against 48992580399,
+// 48994276264), a 47 663 B swing in after_first_visit_bytes. They are summed apart, against their own row, so the first
+// minute's row holds what every run fetches and can be tight.
+const PLANNED = [/^\/images\/trips\/[^/]+\.webp$/, /^\/js\/propagate\/ephemeris\.js$/, /^\/js\/data\/ephemerides\.js$/, /^\/data\/eph\/[^/]+$/];
+
 /** Sum a boot's requests: `[{url, bytes}]` -> the numbers the gate and the log read. */
 function tally(requests, pageOrigin) {
-  const t = { total: 0, count: 0, after: 0, afterOurs: 0, afterThirdParty: 0, afterLargest: [], audio: [], audioBytes: 0, og: [], ogBytes: 0, lazy: [], nebulae: [], deferrable: 0, thirdParty: 0, fonts: [], fontBytes: 0, cyrillic: [], tiles: [], film: [] };
+  const t = { total: 0, count: 0, after: 0, afterOurs: 0, afterThirdParty: 0, afterLargest: [], afterPlanned: 0, afterPlannedFiles: [], audio: [], audioBytes: 0, og: [], ogBytes: 0, lazy: [], nebulae: [], deferrable: 0, thirdParty: 0, fonts: [], fontBytes: 0, cyrillic: [], tiles: [], film: [] };
   for (const r of requests) {
     const at = sitePath(r.url);
     if (!at) continue; // data: and blob: URLs cross no wire
@@ -96,7 +105,9 @@ function tally(requests, pageOrigin) {
       t.after += 1;
       // Summed on its own (internal #527), and never into the first visit's total.
       const late = Number(r.bytes) || 0;
-      if (!pageOrigin || at.origin === pageOrigin) { t.afterOurs += late; t.afterLargest.push([late, at.path]); } else t.afterThirdParty += late;
+      if (pageOrigin && at.origin !== pageOrigin) t.afterThirdParty += late;
+      else if (PLANNED.some((re) => re.test(at.path))) { t.afterPlanned += late; t.afterPlannedFiles.push(`${at.path} ${late}`); }
+      else { t.afterOurs += late; t.afterLargest.push([late, at.path]); }
       continue;
     }
     const bytes = Number(r.bytes) || 0;
@@ -127,6 +138,7 @@ function minuteVerdict(t, budgets = BUDGETS) {
   const out = [];
   if (!(t.after > 0)) out.push('nothing started after the first-visit window in a whole minute: the later layers did not load, or the measurement stopped early');
   if (t.afterOurs > budgets.after_first_visit_bytes) out.push(`after the first visit ${t.afterOurs} B of our own files were fetched in the first minute, over after_first_visit_bytes ${budgets.after_first_visit_bytes} B: ${t.afterLargest.slice(0, 4).join(', ')}`);
+  if (t.afterPlanned > budgets.after_first_visit_planned_bytes) out.push(`the trips' plans fetched ${t.afterPlanned} B in the first minute, over after_first_visit_planned_bytes ${budgets.after_first_visit_planned_bytes} B: ${t.afterPlannedFiles.join(', ')}`);
   return out;
 }
 
@@ -259,6 +271,7 @@ if (BASE || FROM) {
   if (MINUTE) {
     console.log(`after the first visit, in the next ${AFTER_WINDOW_S} s: ${t.afterOurs} B of our own files in ${t.after} later request(s), budget ${BUDGETS.after_first_visit_bytes} B; from other hosts ${t.afterThirdParty} B (${kB(t.afterThirdParty)}, for information)`);
     console.log(`  the largest: ${t.afterLargest.join(', ')}`);
+    console.log(`  fetched by the trips' plans, whenever they finish (apart): ${t.afterPlanned} B, budget ${BUDGETS.after_first_visit_planned_bytes} B${t.afterPlannedFiles.length ? `: ${t.afterPlannedFiles.join(', ')}` : ''}`);
   }
   if (arg('out')) writeFileSync(arg('out'), JSON.stringify({ ...t, budget: BUDGETS.first_visit_bytes, info: INFO, requests }, null, 1));
   finish([...verdict(t, BUDGETS, { info: INFO }), ...(MINUTE && !INFO ? minuteVerdict(t) : [])], INFO ? 'nothing lazy was fetched (the total is information here)' : 'inside the budget, and nothing lazy was fetched');
@@ -338,6 +351,20 @@ if (BASE || FROM) {
     check(minuteVerdict(minute, { ...BUDGETS, after_first_visit_bytes: 1800000 }).every((p) => !/gibs/.test(p)) && minuteVerdict({ ...minute, afterThirdParty: 9e9 }, { ...BUDGETS, after_first_visit_bytes: 2000000 }).length === 0, 'another host\'s bytes are printed and never judged');
     check(minuteVerdict(t).some((p) => /nothing started after/.test(p)), 'a minute in which nothing more was fetched is a measurement that did not happen');
     check(Number.isFinite(BUDGETS.after_first_visit_bytes) && BUDGETS.after_first_visit_bytes > 0, 'registry/budgets.yaml has the row');
+    // 2026-12-12: what the trips' plans fetch is summed apart, so whether a plan finished inside the minute does not move
+    // the minute's row. The same steady minute, with and without the plans' files: the row reads the same number.
+    const steady = [...visit, { url: `${O}/data/exoplanets.csv`, bytes: 583000, after: true }];
+    const plansLate = tally(steady, O);
+    const plansIn = tally([...steady, { url: `${O}/js/propagate/ephemeris.js`, bytes: 4104, after: true }, { url: `${O}/js/data/ephemerides.js`, bytes: 7523, after: true },
+      { url: `${O}/data/eph/asteroid-99942.bin`, bytes: 18735, after: true }, { url: `${O}/images/trips/people-in-space.webp`, bytes: 7072, after: true },
+      { url: `${O}/images/trips/journey-to-the-station.webp`, bytes: 10229, after: true }], O);
+    check(plansIn.afterOurs === plansLate.afterOurs && plansLate.afterOurs === 583000, `the minute's row is the same whether the plans finished inside it or not (${plansLate.afterOurs}, ${plansIn.afterOurs})`);
+    check(plansIn.afterPlanned === 47663 && plansLate.afterPlanned === 0 && plansIn.afterPlannedFiles.length === 5, `the plans' files are summed apart (${plansIn.afterPlanned} B in ${plansIn.afterPlannedFiles.length})`);
+    check(minuteVerdict(plansIn, { ...BUDGETS, after_first_visit_planned_bytes: 47663 }).length === 0 && minuteVerdict(plansIn, { ...BUDGETS, after_first_visit_planned_bytes: 40000 }).some((p) => /over after_first_visit_planned_bytes 40000 B: .*asteroid-99942\.bin/.test(p)),
+      'and held to their own row, naming the files when over it');
+    const notPlanned = tally([...steady, { url: `${O}/images/trips-old/x.webp`, bytes: 1, after: true }, { url: `${O}/js/propagate/ephemeris.js.map`, bytes: 1, after: true }, { url: `${O}/images/trips/people-in-space.webp`, bytes: 5 }], O);
+    check(notPlanned.afterPlanned === 0 && notPlanned.afterOurs === 583002, 'only those paths, and only after the first visit, are the plans\'');
+    check(Number.isFinite(BUDGETS.after_first_visit_planned_bytes) && BUDGETS.after_first_visit_planned_bytes > 0 && BUDGETS.after_first_visit_planned_bytes < 100000, 'registry/budgets.yaml has the plans\' row, and it is small');
     check(/test_first_visit_bytes\.mjs --base=http:\/\/127\.0\.0\.1:8178 --out=\.ci-screens\/first-visit\.json --minute/.test(readFileSync(join(ROOT, '.github/workflows/screens.yml'), 'utf8')), 'screens.yml measures the first minute on the tree a deploy uploads');
   }
   check(/function openAt\(ctx, id, how = null\) \{[\s\S]{0,900}loadAfterFirstVisit\(\)\.then/.test(main), 'a link to a star or an exoplanet waits for them rather than saying it names nothing');

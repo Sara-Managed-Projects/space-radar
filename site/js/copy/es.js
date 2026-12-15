@@ -1,10 +1,10 @@
 // es: Spanish, the words of site/js/copy/en.js, en.later.js and en.facts.js (public #525, spec 0077 W1-e).
 // Fetched by copy/index.js only when the page speaks Spanish (?lang=es). docs/TRANSLATING.md says how it was made.
 //
-// STATUS: MACHINE-TRANSLATED, AGENT-REVIEWED (2026-11-13). Every string was drafted by a program from the English,
-// aiming at natural Spanish and not a word-for-word copy, then read against the English by an agent (terms, numbers,
-// units, names, slots). It has NOT been read by a native speaker yet. The maintainer decided on 2026-11-13 that an
-// agent-reviewed language is offered from the browser's language too, so copy/lang.js has `reviewed: true`.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 // The checker prints this status in its table: node scripts/check-translation.mjs --table
 //
 // CHOICES, so a reviewer can disagree with them:
@@ -827,6 +827,8 @@ export const COPY = {
     hero: {
       label: "En tres números",
       missing: "—",
+      million: "millones de {u}",
+      billion: "mil millones de {u}",
       captions: {
         altitude: "{u} de altura",
         away: "a {u}",
@@ -1876,6 +1878,15 @@ export const COPY = {
     off: "Luz real",
     title: "Iluminar el modelo de forma uniforme, para poder verlo en la sombra. No es la luz real.",
     note: "Nuestra lámpara, no la luz real."
+  },
+  night: {
+    line: "Es de noche aquí: el Sol está {deg}° bajo el horizonte y sale {when}.",
+    unknown: "más tarde",
+    earthshine: "Hasta entonces el suelo lo ilumina la luz cenicienta, la luz de la propia Tierra, dibujada {n} veces más brillante de lo que la captaría una cámara, más o menos como la ve un ojo acostumbrado a la oscuridad.",
+    earthshinePlain: "Hasta entonces el suelo lo ilumina la luz cenicienta, la luz de la propia Tierra.",
+    farSide: "La Tierra está bajo el horizonte de este lugar y no le llega luz cenicienta: la noche es oscura.",
+    go: "Ir al amanecer",
+    goTitle: "Llevar el reloj al próximo amanecer en este lugar",
   },
   "frame": {
     "label": "Girar con él",
@@ -3525,7 +3536,10 @@ export const COPY = {
     title: "Idioma",
     close: "Cerrar",
     listLabel: "Idiomas",
-    note: "La página se carga de nuevo en ese idioma, en la misma vista. Todos los idiomas salvo el inglés son traducciones automáticas revisadas frente al inglés."
+    note: "La página se carga de nuevo en ese idioma, en la misma vista. Todos los idiomas salvo el inglés son traducciones automáticas revisadas frente al inglés.",
+    machineNote: "Traducido automáticamente del original en inglés.",
+    machineEnglish: "Original en inglés",
+    machineEnglishTitle: "Abrir esta vista en inglés"
   },
   showMemory: {
     note: "Lo que elijas aquí se guarda en este navegador.",
@@ -3557,6 +3571,15 @@ export const COPY = {
     rocket: "Lanzamiento de cohete: {name}",
     opens: "pulsa para ver su ficha",
     train: "Nuevo tren Starlink de {n}, sobre ti {when}"
+  },
+  firstPass: {
+    title: "El próximo paso que puedes ver",
+    remind: "Recuérdamelo",
+    remindTitle: "Un aviso por correo o notificación, 15 minutos antes",
+    show: "Muéstramelo",
+    showTitle: "Abre Esta noche, con el paso en el cielo",
+    notMine: "No es mi ciudad",
+    notMineTitle: "Elige tu ciudad para ver sus propias horas"
   },
   welcome: {
     label: "Primera visita",
@@ -4372,7 +4395,7 @@ Object.assign(COPY, {
       "lifeboat": "Aquarius se convierte en el bote salvavidas: construido para mantener vivos a dos hombres durante dos días, ha de mantener vivos a tres durante cuatro. Odyssey se apaga para guardar sus baterías para la reentrada.",
       "mcc2": "61:29:43: el motor de descenso del módulo lunar arde 34 s, 11.5 m/s, para poner la nave en una trayectoria que vuelve a la Tierra. La trayectoria dibujada no se curva por ello.",
       "impact": "77:56:40: la S-IVB agotada, enviada por delante, se estrella en la Luna en 2.4 S 27.9 O, y el sismómetro del Apolo 12 lo registra (no dibujado).",
-      "farside": "Hacia 77:28, detrás de la Luna y sin contacto por radio: la cara oculta, 254 km más abajo.",
+      "farside": "77:08, detrás de la Luna y 25 minutos sin contacto por radio. La cara oculta pasa a 254 km por debajo, en el punto más cercano.",
       "closest": "Máxima aproximación, 254 km sobre la cara oculta. A unos 400 000 km de la Tierra: más lejos de lo que había llegado nunca ningún ser humano.",
       "tei": "79:27:39, dos horas después de la Luna: el motor de descenso arde 4 min 24 s, 262 m/s, para adelantar el regreso de las 152 horas a las 143 y llevarlo al Pacífico.",
       "home": "Tres días de regreso, con frío, escasez de agua y la nave apagada al mínimo.",
@@ -4411,7 +4434,7 @@ Object.assign(COPY, {
       "sep": "T+315.3 s, 19.9 s después del apagado: se suelta el PS-1. La cofia se desprende, las cuatro antenas se abren (no animadas aquí) y el transmisor se enciende.",
       "beep": "Los primeros pitidos se oyen en la estación de seguimiento IP-1 durante dos minutos, hasta que el satélite se hunde bajo el horizonte. El sonido es la grabación de la señal hecha por la NASA.",
       "shadow": "El lanzamiento fue poco después de medianoche en el lugar, y durante sus primeros 13 minutos el PS-1 vuela en la sombra de la Tierra, así que se dibuja oscuro. Entra en la luz del Sol hacia T+13 min.",
-      "orbit": "Órbita: 223 por 950 km, 65.1 grados, 96.2 minutos por vuelta. La etapa central lo sigue en su vuelta (no dibujada).",
+      "orbit": "Órbita: 215 por 939 km, 65.1 grados, 96.2 minutos por vuelta. La etapa central lo sigue en su vuelta (no dibujada).",
       "lap": "Una vuelta en esta repetición. Las baterías se agotaron el 26 de octubre, tras 326 órbitas; la esfera cayó el 4 de enero de 1958, tras unas 1 440.",
       "pathAscent": "las horas publicadas de los sucesos, con alturas y distancias intermedias aproximadas",
       "pathOrbit": "la órbita publicada como una cónica desde el final del lanzamiento, una vuelta; el volteo del satélite no se dibuja",
@@ -4449,13 +4472,13 @@ Object.assign(COPY, {
       "repress": "08:51:54: se represuriza la esclusa. Un poco después Belyayev dispara los pernos y se suelta la esclusa (el momento es nuestro).",
       "jettison": "La Volga se suelta y se aleja dando vueltas; la nave no puede usarla otra vez.",
       "auto": "En la revolución 16 el sistema de aterrizaje automático se programa desde tierra, pero su orden «6» no llega, al parecer por un fallo del sistema de orientación al Sol. La quema prevista hacia ahora (su reloj es nuestro, aproximado) no ocurre.",
-      "manual": "07:16 UTC, 19 de marzo: Vjezna-3 dice a la tripulación por onda corta que apaguen el sistema automático y usen el descenso manual. Belyayev tiene otra revolución para prepararse.",
+      "manual": "07:16 UTC, 19 de marzo: una estación en tierra con el indicativo Vjezna-3 (la grafía de Sven Grahn) dice a la tripulación por onda corta que apaguen el sistema automático y usen el descenso manual. Belyayev tiene otra revolución para prepararse.",
       "late": "Los dos hombres, con los trajes puestos, no pueden volver a sus asientos una vez que Belyayev ha girado la nave a mano con el visor óptico Vzor. El retrofrenado llega 46 segundos tarde.",
       "retro": "Retrofrenado a mano con el motor KTDU-60. Su hora y su lugar son nuestros: fue unos 45 minutos antes del aterrizaje publicado, y las fuentes no lo dicen.",
       "wires": "El módulo de instrumentos no se separa bien; la esfera gira con violencia hasta que los cables se queman hacia los 100 km. (Dibujado separado en la reentrada, un poco pronto.)",
-      "entry": "Reentrada. Los 46 segundos llevan la nave unos 386 km más allá de su campo, al bosque de las tierras altas del Alto Kama, al noreste de Perm.",
+      "entry": "Reentrada. Los 46 segundos llevan la nave unos 386 km más allá de su campo, al bosque de las tierras altas del Alto Kama, al norte de Perm.",
       "chutes": "Los paracaídas. A diferencia de la Vostok, nadie se eyecta: la tripulación aterriza dentro de la esfera, con un cohete sólido que se enciende a cerca de un metro para suavizar el impacto (no dibujado).",
-      "landing": "09:02:17 UTC: tocan tierra hacia 59.57 N 55.47 E, en nieve profunda en la taiga, a 75 km de Perm.",
+      "landing": "09:02:17 UTC: tocan tierra hacia 59.57 N 55.47 E, en nieve profunda en la taiga, a unos 180 km al norte de Perm.",
       "taiga": "Los pilotos de los helicópteros de búsqueda encuentran el paracaídas rojo solo horas después. La tripulación pasa dos noches en el bosque a −5 °C o menos antes de esquiar hasta un helicóptero.",
       "pathAscent": "las horas publicadas de los sucesos, con alturas y distancias intermedias aproximadas",
       "pathOrbit": "la órbita publicada, con la deriva de un día, el retrofrenado a una hora y un lugar que son nuestros, y la reentrada y el paracaídas dibujados entre medias",
@@ -6385,13 +6408,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} es una luna de {planet}",
-    "leadBackwards": "{name} es una luna de {planet}, que gira en sentido contrario al de la rotación de {planet}",
+    "leadBackwards": "{name} es una luna de {planet}, que gira en sentido contrario al del propio recorrido de {planet} alrededor del Sol (retrógrada)",
     "leadFar": "{name} es una luna de {parent}",
     "leadFarKnown": "{name} es una luna de {parent}, descubierta en {year}",
     "leadAsteroid": "{name} es una luna del asteroide {parent}",
     "leadAsteroidKnown": "{name} es una luna del asteroide {parent}, descubierta en {year}",
     "leadFarWorld": "{name} es una luna del mundo lejano {parent}",
     "across": "unos {n} km de diámetro",
+    "acrossRange": "unos {lo} a {hi} km de diámetro",
     "acrossAtMost": "menos de {n} km de diámetro",
     "lap": "que tarda {n} en dar una vuelta",
     "lapDays": "{n} días",
@@ -6433,8 +6457,8 @@ Object.assign(COPY, {
       "placeLost": "no se conoce: las lunas de su tipo estaban hasta {deg}° de la posición del JPL dentro del año siguiente a {epoch}",
       "placeUnchecked": "no se conoce: el JPL no tiene ahora una posición para ella",
       "sameAsParent": "dibujada en su cuerpo madre: el JPL no tiene órbita alrededor de ella",
-      "backwards": "en contra de la rotación del planeta",
-      "forwards": "a favor de la rotación del planeta"
+      "backwards": "en contra del recorrido del propio planeta alrededor del Sol (retrógrada)",
+      "forwards": "a favor del recorrido del propio planeta alrededor del Sol"
     },
     "orbitKnown": "la órbita es la del JPL para {epoch}, según la efeméride de satélites, y la luna avanza por ella con el periodo medio del JPL; las lunas de este tipo (una vuelta de 100 días o más, una órbita que el Sol apenas curva) se compararon con el JPL el {days}, {n} de ellas, y ninguna estaba a más de {deg}° de donde la pone el JPL",
     "orbitKnownLost": "la órbita es la del JPL para {epoch}, según la efeméride de satélites, y es real; avanzando por ella con el periodo medio del JPL, las lunas de este tipo (una vuelta rápida, o una órbita que el Sol curva con fuerza) estaban hasta {deg}° de donde las pone el JPL dentro del año siguiente, así que no sabemos dónde está esta luna en su órbita y la marca es ilustrativa",
@@ -7035,6 +7059,8 @@ COPY.ops = {
     "closeChance": "1 entre {n}",
     "closeChanceHigh": "más de 1 entre 10",
     "closeNote": "La probabilidad de CelesTrak supone que nadie maniobra. La mayoría de las parejas en servicio son Starlink que pueden apartarse.",
+    "closePro": "Con Pro, te avisamos cuando un satélite que sigues tenga un acercamiento previsto.",
+    "closeProLink": "Ver Pro",
     "filters": {
       "all": "Todos",
       "debris": "Con basura",
@@ -7398,7 +7424,7 @@ COPY.yourStar.leftNear = "La luz que ves de ella esta noche salió en {when}: ni
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "Catálogos",
-  "launches": "Todos los lanzamientos desde 1957",
+  "launches": "Todos los lanzamientos orbitales y de espacio profundo desde 1957",
   "calendar": "Calendario del cielo",
   "eclipse": "Eclipse del 2 de agosto de 2027: ¿lo veré?",
   "asteroids": "Asteroides cercanos a la Tierra",
@@ -7407,7 +7433,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "Catálogos",
   "titles": {
-    "launches": "Todos los lanzamientos desde 1957",
+    "launches": "Todos los lanzamientos orbitales y de espacio profundo desde 1957",
     "calendar": "Calendario del cielo",
     "eclipse": "Eclipse del 2 de agosto de 2027",
     "asteroids": "Asteroides cercanos a la Tierra",
@@ -7435,8 +7461,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} intentos de lanzamiento orbital desde el Sputnik 1. Elige uno para volar a su sitio de lanzamiento.",
-  "tableLabel": "Intentos de lanzamiento orbital",
+  "lead": "{n} intentos de lanzamiento desde el Sputnik 1, a la órbita terrestre y más allá. Elige uno para volar a su sitio de lanzamiento.",
+  "tableLabel": "Intentos de lanzamiento",
   "columns": {
     "date": "Fecha (UTC)",
     "vehicle": "Cohete",
@@ -7820,7 +7846,7 @@ Object.assign(COPY, {
         ]
       ]
     },
-    "how": "Comparar imágenes de Hubble tomadas con una década de diferencia con espectros echelle de alta resolución muestra que cada nudo de las alas de la Mariposa vuela hacia fuera en línea recta a una velocidad proporcional a su distancia a la cintura central, lo que fija tanto su distancia de 3 400 años luz como su inclinación en 3D (Szyszka y otros, 2011; Meaburn y otros, 2005)."
+    "how": "Comparar imágenes de Hubble tomadas con una década de diferencia con espectros echelle de alta resolución muestra que cada nudo de las alas de la Mariposa vuela hacia fuera en línea recta a una velocidad proporcional a su distancia a la cintura central, lo que fija tanto su distancia de 3 800 años luz como su inclinación en 3D (Szyszka y otros, 2011; Meaburn y otros, 2005, 2008)."
   },
   "deepSaturnNebula": {
     "card": {

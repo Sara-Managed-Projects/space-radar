@@ -296,6 +296,8 @@ const DEFERRED = {
   'js/scene/stars3dtree.js': 'the octree\'s arithmetic: with scene/stars3dtiles.js and its worker',
   'js/scene/stars3dworker.js': 'the octree\'s fetching: a worker scene/stars3dtiles.js starts on a rung of the ladder',
   'js/copy/en.startiers.js': 'the AT-HYG tier\'s words: with scene/stars3dtiles.js',
+  'js/ui/cardnight.js': 'night at a landing site on the Moon (public #1694): ui/cards.js fetches it for a site on the Moon',
+  'js/copy/en.night.js': 'the night line\'s words: with ui/cardnight.js',
   // redesign 2026-11-10: begin
   'js/ui/subscribepop.js': 'the email updates\' popover: ui/rail.js fetches it on the first press of the envelope',
   'js/copy/en.subscribe.js': 'the email updates\' words: with ui/subscribepop.js',

@@ -92,8 +92,8 @@ Three steps, and the first you already have.
 
 1. Your file is `site/js/copy/<code>.js` (`es.js`, `pt-BR.js`). Fill in its `META`: your language's own name,
    the English name, and `review.status`: `human-drafted` if a person wrote it, `machine-drafted` if a program did.
-2. Register the code in `LANGUAGES` in `site/js/copy/lang.js`: `{ locale: 'es-ES', pill: 'es-ES', reviewed: false }`.
-   `locale` is the one dates and times are written in. `reviewed` stays `false` until the review below is done.
+2. Register the code in `LANGUAGES` in `site/js/copy/lang.js`: `{ locale: 'es-ES', pill: 'es-ES', offered: false, review: 'machine' }`.
+   `locale` is the one dates and times are written in. `offered` and `review` are explained under "Review" below.
 3. Open the map with `?lang=<code>` at the end of the address (`http://localhost:8000/?lang=es`) and look through it at a
    phone's width and a desktop's. A string you did not translate shows in English: the checker lists them.
 
@@ -104,7 +104,7 @@ changed (the counts move whenever the English does, so they are refreshed with `
 How the page chooses (`site/js/copy/lang.js`): `?lang=` first (`es-MX` is read as `es`; `?lang=en` forces English; a
 code nobody has written is English); then the language of the address (`/es/` is the Spanish app); then the visitor's
 own choice, kept by the language menu; else the browser's own list of languages, but only for a language marked
-`reviewed`; else English. `<html lang>` follows (and `dir="rtl"` for Hebrew and Arabic). A first visit in English
+`offered`; else English. `<html lang>` follows (and `dir="rtl"` for Hebrew and Arabic). A first visit in English
 fetches nothing extra: the language file loads only when a language is chosen, and it is never part of the first screen.
 
 **The language menu** (`site/js/ui/languagepop.js`, the rail's language button; a row of More on a phone) lists every
@@ -128,14 +128,25 @@ the stage and the camera ride in the address, and the page loads again. The choi
 
 ## Review
 
-A translation is not offered from a visitor's browser language until **a second native speaker, or a named teacher,
-has read all of it**, which is how the project keeps a model's or a newcomer's mistake from being what a family or a
-classroom meets first. The rule, as the checker holds it:
+Two separate facts about a language, in two fields of its `LANGUAGES` entry (until 12 Dec 2026 one field, `reviewed`,
+held both, and every machine-translated language said `reviewed: true`):
 
-- `META.review.status` is `machine-drafted` (a program wrote it) or `human-drafted` (one person did) until the second reader
-  has finished; then it is `reviewed` and `META.review.by` lists both names (the author and the reader), and only then may
-  `reviewed` in `LANGUAGES` be `true`. `node scripts/check-translation.mjs --check-doc` fails when `reviewed: true` has fewer
-  than two names.
+- **`offered`**: whether a visitor's browser language may pick it. A language may be offered once it is **`reviewed`**
+  (a second native speaker, or a named teacher, has read all of it) **or `agent-reviewed`** (machine-translated, then read
+  against the English by an agent for terms, numbers, units, names and slots: the maintainer's decision of 2026-11-13).
+  A raw draft is reached by `?lang=` alone.
+- **`review`**: what the page tells the visitor. `'machine'` for a machine translation no native speaker has read yet;
+  `'native'` once `META.review.status` is `reviewed` with two names in `META.review.by` (the author and the reader).
+  A `'machine'` language **says so on the page**: "Translated by machine from the English original", with a link to the
+  English, once on a visitor's first visit (`site/js/ui/mtnote.js`, in the scene's note) and at the head of every
+  static page in that language (the search pages' notice, written by the internal repo's `pages/scripts/seo_i18n.py`). When a native review lands, the entry becomes `'native'` and the line goes.
+
+The rule, as the checker holds it (`node scripts/check-translation.mjs --check-doc`):
+
+- `META.review.status` is `machine-drafted` (a program wrote it), `human-drafted` (one person did), `agent-reviewed`
+  (a program wrote it and an agent read it against the English) or `reviewed` (a second reader finished, both named).
+- `offered: true` needs `agent-reviewed`, or `reviewed` with two names.
+- `review: 'native'` needs `reviewed` with two names; anything else is `review: 'machine'`.
 - A reviewer reads the **whole file as it appears on the screen** (`?lang=<code>`), not the list of strings, and says in the pull
   request what they changed. The honesty words (measured, worked out, modelled, illustrative, reconstructed, an artist's
   impression) must each mean the same, everywhere, as in English.

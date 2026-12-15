@@ -11,7 +11,7 @@
 
 import { createWorldWeather } from './worldweather.js';
 import { createLightning } from './lightning.js';
-import { COPY, t } from '../../copy/en.js';
+import { COPY, t, fmt } from '../../copy/en.js';
 import '../../copy/en.later.js';
 
 /** Mars's season in words: Ls 0-90 is northern spring, and so on round the year. */
@@ -62,7 +62,7 @@ export function createWeather({ worlds, camera = null, reducedMotion = false, on
       if (measured && !on.flow && !on.mars && !on.patches) return said;
       const pick = (film, key) => (measured && M[key] && M[key][worldId] !== undefined ? M[key][worldId] : film);
       const w = air.state().worlds.find((x) => x.id === worldId);
-      const line = t(pick(text, 'worlds'), { season: w && w.season ? seasonName(w.season.ls) : '', tau: w && w.season ? w.season.tau.toFixed(1) : '' });
+      const line = t(pick(text, 'worlds'), { season: w && w.season ? seasonName(w.season.ls) : '', tau: w && w.season ? fmt.num(w.season.tau, 1) : '' });
       // Lightning is said only where it is drawn: not where less motion was asked for.
       const flash = COPY.weather.flashes[worldId];
       const also = pick(COPY.weather.also[worldId], 'also');

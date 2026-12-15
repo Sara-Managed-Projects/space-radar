@@ -1183,7 +1183,7 @@ export function seeItLine(record, ctx, m, passInfo) {
   }
   const p = passInfo.pass;
   const dir = compassWords(p.startAz * DEG);
-  const fists = fistsWords(p.peakEl * DEG);
+  const fists = fistsWords((p.visible === true && (p.sunlitAtPeak === false || p.observerDarkAtPeak === false) && Number.isFinite(p.visiblePeakEl) ? p.visiblePeakEl : p.peakEl) * DEG); // the highest VISIBLE point when the top is in Earth's shadow
   const time = timeText.hhmm(p.startMs);
   const minutes = Number.isFinite(p.endMs - p.startMs)
     ? Math.max(1, Math.round((p.endMs - p.startMs) / 60000))
@@ -1492,7 +1492,7 @@ export function dwarfDrawingLine(id) {
   const L = dwarfLook(id);
   const D = COPY.dwarfLook;
   if (!f || !L || !D) return null;
-  const parts = [t(f.red ? D.colourRed : D.colour, { bv: L.bv.toFixed(2), vr: L.vr.toFixed(2), albedo: String(L.albedo) })];
+  const parts = [t(f.red ? D.colourRed : D.colour, { bv: fmt.num(L.bv, 2), vr: fmt.num(L.vr, 2), albedo: fmt.tidy(L.albedo, 3) })];
   if (f.shape === 'egg') parts.push(t(D.shapeEgg, { a: fmt.int(L.axes[0]), b: fmt.int(L.axes[1]), c: fmt.int(L.axes[2]) }));
   else parts.push(f.shape === 'measured' ? D.shapeMeasured : D.shapeUnknown);
   if (f.ring) parts.push(D.ring);
@@ -1914,6 +1914,24 @@ export function routeWantsFlood(record) {
   let entry = null;
   try { entry = realModelFor(record); } catch { entry = null; }
   return !!(entry && entry.flood === true);
+}
+
+/**
+ * NIGHT AT A SITE ON THE MOON (public #1694): the card says so, with the sunrise and what lights the scene meanwhile
+ * (ui/cardnight.js, fetched only for a site on the Moon, with its words and sky/worldframe.js). An empty block stays hidden.
+ * Exported for the test.
+ */
+export function nightBlock(record, ctx) {
+  const m = meta(record);
+  if (!record || record.klass !== 'site' || pick(m, 'world') !== 'moon') return null;
+  const lat = Number(pick(m, 'latDeg')), lon = Number(pick(m, 'lonDeg'));
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  const box = el('div', 'sr-card__night');
+  box.hidden = true;
+  let tNow = Date.now();
+  try { tNow = ctx.clock.now(); } catch { /* the wall clock */ }
+  box.ready = import('./cardnight.js').then((N) => N.fillNight(box, { world: 'moon', latDeg: lat, lonDeg: lon }, ctx, tNow, el)).catch(() => null);
+  return box;
 }
 
 /** The switch and its note, or nothing. Exported for the test. */
@@ -2402,7 +2420,16 @@ export function heroNumbers(record, m, rows) {
       if (days >= 1000) return { key, num: split0.num, caption: t(H.captions.yearLong, { u: H.units[split0.unit] || split0.unit, y: fmt.int(days / 365.25) }), missing: false };
     }
     const split = key === 'distanceRange' ? heroRange(value) : heroSplit(value);
-    return split ? { key, num: split.num, caption: caption(capKey || key, split.unit), missing: false } : null;
+    if (!split) return null;
+    // A number of ten million or more did not fit its column at 390 px ("205 171 8…" km from Earth, BepiColombo, 12 Dec 2026):
+    // shortened to millions or billions, one decimal, in the language's own words and decimal sign (the row keeps it whole).
+    const big = key !== 'launched' && key !== 'distanceRange' ? Number(split.num.replace(/[\s\u00a0\u202f]/g, '').replace(',', '.').replace('−', '-')) : NaN;
+    if (Number.isFinite(big) && Math.abs(big) >= 1e7 && H.million && H.billion) {
+      const bn = Math.abs(big) >= 1e9;
+      const words = t(bn ? H.billion : H.million, { u: H.units[split.unit] || split.unit }).trim();
+      return { key, num: fmt.num(big / (bn ? 1e9 : 1e6), 1), caption: t(H.captions[capKey || key] || H.captions.other, { u: words }).trim(), missing: false };
+    }
+    return { key, num: split.num, caption: caption(capKey || key, split.unit), missing: false };
   };
   const kind = heroKind(record, m || {});
   const slots = HERO_SLOTS[kind];
@@ -3123,6 +3150,8 @@ function moreSections(record, ctx, m, passInfo, rows, time, namedAbove, opts) {
     // A star system's line says what is measured and what is illustrative: the legend says what those mean (internal #908).
     drawn && systemLine(record) ? legendLink() : null,
     el('p', 'sr-card__source', sourceLine(record, ctx)),
+    // The method behind a craft's honesty line, kept off the line itself (Hera: the drift table, the GM, the offset of the map's Didymos).
+    pick(meta(record), 'sourceNote') ? el('p', 'sr-card__source', String(pick(meta(record), 'sourceNote'))) : null,
     // A rover that still drives: which of NASA's waypoints it stands at, by sol and day.
     positionAsOfLine(record) ? el('p', 'sr-card__source', positionAsOfLine(record)) : null,
   ]));
@@ -3309,6 +3338,8 @@ function render(record, ctx, opts = {}) {
   if (lamp) lead.push(lamp);
   for (const n of skyControls(record, ctx, lead)) body.appendChild(n);
   if (lampNote) body.appendChild(lampNote);
+  const night = nightBlock(record, ctx); // public #1694: a site on the Moon at night says so
+  if (night) body.appendChild(night);
   if (evBox) body.appendChild(evBox);
   if (MOON_ROVERS.includes(site)) body.appendChild(el('p', 'sr-card__note', COPY.groundDoor.noDrive));
 

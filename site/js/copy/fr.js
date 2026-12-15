@@ -1,10 +1,10 @@
 // fr: French (France), the words of site/js/copy/en.js, en.later.js and en.facts.js (public #525, spec 0077 W2-f).
 // Fetched by copy/index.js only when the page speaks French (?lang=fr). docs/TRANSLATING.md says how it was made.
 //
-// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English, aiming at natural
-// French and not a word-for-word copy, and has NOT been read by a native speaker yet. Until a second native
-// speaker has read it and put their name in `review.by`, copy/lang.js keeps `reviewed: false`, so the page
-// speaks French only to a visitor who asks for it (?lang=fr), never from the browser's language.
+// STATUS (12 Dec 2026): MACHINE-TRANSLATED, read against the English by an agent, NOT yet by a native speaker (META.review
+// below says the same). copy/lang.js registers it `offered: true, review: 'machine'`: a browser in this language gets it, and
+// the page says, once on the first visit (ui/mtnote.js) and at the head of every static page, that it is translated
+// by machine from the English original, with a link to it. A native speaker's review makes it 'native' (docs/TRANSLATING.md).
 // The checker prints this status in its table: node scripts/check-translation.mjs --table
 //
 // CHOICES, so a reviewer can disagree with them:
@@ -956,6 +956,8 @@ export const COPY = {
     "hero": {
       "label": "En trois chiffres",
       "missing": "—",
+      "million": "millions de {u}",
+      "billion": "milliards de {u}",
       "captions": {
         "altitude": "{u} d’altitude",
         "away": "à {u}",
@@ -2027,6 +2029,15 @@ export const COPY = {
     "off": "Vraie lumière",
     "title": "Éclairer le modèle uniformément, pour le voir dans l’ombre. Ce n’est pas la vraie lumière.",
     "note": "Notre lampe, pas la vraie lumière."
+  },
+  "night": {
+    "line": "Il fait nuit ici : le Soleil est à {deg}° sous l’horizon et se lève {when}.",
+    "unknown": "plus tard",
+    "earthshine": "D’ici là, le sol est éclairé par la lumière cendrée, la lumière de la Terre elle-même, dessinée {n} fois plus vive qu’un appareil photo ne la saisirait, à peu près comme la voit un œil habitué à l’obscurité.",
+    "earthshinePlain": "D’ici là, le sol est éclairé par la lumière cendrée, la lumière de la Terre elle-même.",
+    "farSide": "La Terre est sous l’horizon de ce site, aucune lumière cendrée ne l’atteint : la nuit est noire.",
+    "go": "Aller au lever du Soleil",
+    "goTitle": "Avancer l’horloge jusqu’au prochain lever du Soleil sur ce site"
   },
   "frame": {
     "label": "Tourner avec",
@@ -3699,7 +3710,10 @@ export const COPY = {
     "title": "Langue",
     "close": "Fermer",
     "listLabel": "Langues",
-    "note": "La page se recharge dans cette langue, sur la même vue. Toutes les langues sauf l’anglais sont des traductions automatiques relues face à l’anglais."
+    "note": "La page se recharge dans cette langue, sur la même vue. Toutes les langues sauf l’anglais sont des traductions automatiques relues face à l’anglais.",
+    "machineNote": "Traduit automatiquement de l’original anglais.",
+    "machineEnglish": "Original anglais",
+    "machineEnglishTitle": "Ouvrir cette vue en anglais"
   },
   "showMemory": {
     "note": "Ce que tu choisis ici est gardé dans ce navigateur.",
@@ -3731,6 +3745,15 @@ export const COPY = {
     "rocket": "Lancement de fusée : {name}",
     "opens": "appuie pour sa fiche",
     "train": "Nouveau train Starlink de {n}, il te survole {when}"
+  },
+  "firstPass": {
+    "title": "Le prochain passage visible",
+    "remind": "Me le rappeler",
+    "remindTitle": "Un rappel par e-mail ou notification, 15 minutes avant",
+    "show": "Montre-moi",
+    "showTitle": "Ouvre Ce soir, avec le passage dans le ciel",
+    "notMine": "Pas ma ville",
+    "notMineTitle": "Choisis ta ville pour ses propres horaires"
   },
   "welcome": {
     "label": "Première visite",
@@ -4548,7 +4571,7 @@ Object.assign(COPY, {
       "lifeboat": "Aquarius devient le canot de sauvetage : conçu pour garder deux hommes en vie pendant deux jours, il doit en garder trois en vie pendant quatre. Odyssey est éteint pour garder ses batteries pour la rentrée.",
       "mcc2": "61:29:43 : le moteur de descente du module lunaire brûle 34 s, 11,5 m/s, pour placer l’engin sur une trajectoire qui revient vers la Terre. La trajectoire dessinée ne s’infléchit pas pour autant.",
       "impact": "77:56:40 : le S-IVB épuisé, envoyé devant, heurte la Lune à 2,4 S 27,9 O, et le sismomètre d’Apollo 12 l’enregistre (non dessiné).",
-      "farside": "Vers 77:28, derrière la Lune et sans contact radio : la face cachée, 254 km plus bas.",
+      "farside": "77:08, derrière la Lune et sans contact radio pendant 25 minutes. La face cachée passe à 254 km en dessous, au plus près.",
       "closest": "Plus proche passage, à 254 km au-dessus de la face cachée. À quelque 400 000 km de la Terre : plus loin qu’aucun être humain n’était jamais allé.",
       "tei": "79:27:39, deux heures après la Lune : le moteur de descente brûle 4 min 24 s, 262 m/s, pour avancer l’arrivée de 152 heures à 143 et la ramener dans le Pacifique.",
       "home": "Trois jours pour rentrer, dans le froid, à court d’eau, l’engin réduit au minimum d’énergie.",
@@ -4587,7 +4610,7 @@ Object.assign(COPY, {
       "sep": "T+315,3 s, 19,9 s après l’extinction : PS-1 est largué. La coiffe se détache, les quatre antennes se déploient (non animées ici) et l’émetteur démarre.",
       "beep": "Les premiers bips sont entendus à la station de suivi IP-1 pendant deux minutes, jusqu’à ce que le satellite passe sous l’horizon. Le son est l’enregistrement du signal par la NASA.",
       "shadow": "Le lancement a eu lieu juste après minuit sur le site, et pendant ses 13 premières minutes PS-1 vole dans l’ombre de la Terre, il est donc dessiné sombre. Il entre en plein soleil vers T+13 min.",
-      "orbit": "Orbite : 223 sur 950 km, 65,1 degrés, 96,2 minutes par tour. L’étage central le suit (non dessiné).",
+      "orbit": "Orbite : 215 sur 939 km, 65,1 degrés, 96,2 minutes par tour. L’étage central le suit (non dessiné).",
       "lap": "Un tour dans cette rediffusion. Les batteries se sont épuisées le 26 octobre, après 326 orbites ; la sphère est retombée le 4 janvier 1958, après environ 1 440.",
       "pathAscent": "les heures publiées des événements, hauteurs et distances intermédiaires approximatives",
       "pathOrbit": "l’orbite publiée en conique depuis la fin du lancement, un tour ; la culbute du satellite n’est pas dessinée",
@@ -4625,13 +4648,13 @@ Object.assign(COPY, {
       "repress": "08:51:54 : le sas est repressurisé. Un peu plus tard Belyayev tire les boulons, et le sas est largué (l’instant est le nôtre).",
       "jettison": "La Volga est larguée et s’éloigne en tournoyant ; le vaisseau ne peut plus s’en servir.",
       "auto": "À la révolution 16 le système d’atterrissage automatique est programmé depuis le sol, mais son ordre « 6 » ne passe pas, apparemment à cause d’une panne du système d’orientation vers le Soleil. La poussée prévue vers maintenant (son horloge est la nôtre, approximative) n’a pas lieu.",
-      "manual": "07:16 UTC, 19 mars : Vjezna-3 dit à l’équipage par ondes courtes de couper le système automatique et d’utiliser la descente manuelle. Belyayev a encore une révolution pour se préparer.",
+      "manual": "07:16 UTC, 19 mars : une station au sol d’indicatif Vjezna-3 (l’orthographe de Sven Grahn) dit à l’équipage par ondes courtes de couper le système automatique et d’utiliser la descente manuelle. Belyayev a encore une révolution pour se préparer.",
       "late": "Les deux hommes, dans leurs combinaisons, ne peuvent pas regagner leurs sièges une fois que Belyayev a tourné le vaisseau à la main avec le viseur optique Vzor. Le rétrofreinage arrive avec 46 secondes de retard.",
       "retro": "Rétrofreinage à la main avec le moteur KTDU-60. Son heure et son lieu sont les nôtres : c’était environ 45 minutes avant l’atterrissage publié, et les sources ne le disent pas.",
       "wires": "Le module d’instruments ne se sépare pas proprement ; la sphère tourne violemment jusqu’à ce que les câbles brûlent vers 100 km. (Dessiné séparé à la rentrée, un peu tôt.)",
-      "entry": "Rentrée. Les 46 secondes portent le vaisseau environ 386 km au-delà de son champ, dans la forêt des hautes terres de la Haute Kama, au nord-est de Perm.",
+      "entry": "Rentrée. Les 46 secondes portent le vaisseau environ 386 km au-delà de son champ, dans la forêt des hautes terres de la Haute Kama, au nord de Perm.",
       "chutes": "Les parachutes. Contrairement à Vostok, personne ne s’éjecte : l’équipage atterrit dans la sphère, avec une fusée à propergol solide qui s’allume à environ un mètre pour amortir l’impact (non dessinée).",
-      "landing": "09:02:17 UTC : atterrissage vers 59,57 N 55,47 E, dans la neige profonde de la taïga, à 75 km de Perm.",
+      "landing": "09:02:17 UTC : atterrissage vers 59,57 N 55,47 E, dans la neige profonde de la taïga, à environ 180 km au nord de Perm.",
       "taiga": "Les pilotes des hélicoptères de recherche ne trouvent le parachute rouge que des heures plus tard. L’équipage passe deux nuits dans la forêt par moins 5 degrés, voire plus froid avant de skier jusqu’à un hélicoptère.",
       "pathAscent": "les heures publiées des événements, hauteurs et distances intermédiaires approximatives",
       "pathOrbit": "l’orbite publiée avec sa dérive d’un jour, le rétrofreinage à une heure et un lieu qui sont les nôtres, et la rentrée et la voilure dessinées entre les deux",
@@ -6613,13 +6636,14 @@ Object.assign(COPY, {
   },
   "moonCard": {
     "lead": "{name} est une lune de {planet}",
-    "leadBackwards": "{name} est une lune de {planet}, qui tourne dans le sens inverse de la rotation de {planet}",
+    "leadBackwards": "{name} est une lune de {planet}, qui tourne à contre-sens du trajet de {planet} autour du Soleil (rétrograde)",
     "leadFar": "{name} est une lune de {parent}",
     "leadFarKnown": "{name} est une lune de {parent}, découverte en {year}",
     "leadAsteroid": "{name} est une lune de l’astéroïde {parent}",
     "leadAsteroidKnown": "{name} est une lune de l’astéroïde {parent}, découverte en {year}",
     "leadFarWorld": "{name} est une lune du monde lointain {parent}",
     "across": "environ {n} km de diamètre",
+    "acrossRange": "environ {lo} à {hi} km de diamètre",
     "acrossAtMost": "moins de {n} km de diamètre",
     "lap": "qui met {n} pour faire un tour",
     "lapDays": "{n} jours",
@@ -6661,8 +6685,8 @@ Object.assign(COPY, {
       "placeLost": "inconnue : les lunes de sa famille se sont trouvées jusqu’à {deg}° de la position du JPL dans l’année suivant {epoch}",
       "placeUnchecked": "inconnue : le JPL n’a pas de position pour elle aujourd’hui",
       "sameAsParent": "dessinée sur son corps parent : le JPL ne dispose d’aucune orbite autour d’elle",
-      "backwards": "à contre-rotation de la planète",
-      "forwards": "dans le sens de la rotation de la planète"
+      "backwards": "à contre-sens du trajet de la planète autour du Soleil (rétrograde)",
+      "forwards": "dans le sens du trajet de la planète autour du Soleil"
     },
     "orbitKnown": "l’orbite est celle du JPL pour {epoch}, d’après l’éphéméride des satellites, et la lune est entraînée le long de celle-ci à la période moyenne du JPL ; les lunes de ce type (un tour de 100 jours ou plus, une orbite que le Soleil courbe peu) ont été vérifiées par rapport au JPL le {days}, {n} d’entre elles, et aucune n’était à plus de {deg}° de l’endroit où le JPL la place",
     "orbitKnownLost": "l’orbite est celle du JPL pour {epoch}, d’après l’éphéméride des satellites, et elle est réelle ; entraînées à la période moyenne du JPL, les lunes de ce type (un tour rapide, ou une orbite fortement courbée par le Soleil) ont été à plus de {deg}° de l’endroit où le JPL les place dans l’année, si bien que la position de cette lune sur son orbite nous est inconnue et que la marque est illustrative",
@@ -7263,6 +7287,8 @@ COPY.ops = {
     "closeChance": "1 sur {n}",
     "closeChanceHigh": "plus de 1 sur 10",
     "closeNote": "La probabilité de CelesTrak suppose que personne ne manœuvre. La plupart des paires en service sont des Starlink qui peuvent s’écarter.",
+    "closePro": "Avec Pro, on peut t’alerter quand un satellite que tu suis a un rapprochement prévu.",
+    "closeProLink": "Voir Pro",
     "filters": {
       "all": "Tous",
       "debris": "Avec un débris",
@@ -7626,7 +7652,7 @@ COPY.yourStar.leftNear = "La lumière que tu vois d’elle ce soir en est partie
 // The catalogues' shared words (copy/en.catalogues.js); each catalogue's own words sit between its markers below.
 COPY.catalogueEntry = {
   "title": "Catalogues",
-  "launches": "Tous les lancements depuis 1957",
+  "launches": "Tous les lancements orbitaux et d’espace lointain depuis 1957",
   "calendar": "Calendrier du ciel",
   "eclipse": "Éclipse du 2 août 2027 : la verrai-je ?",
   "asteroids": "Astéroïdes géocroiseurs",
@@ -7635,7 +7661,7 @@ COPY.catalogueEntry = {
 COPY.catalogue = {
   "label": "Catalogues",
   "titles": {
-    "launches": "Tous les lancements depuis 1957",
+    "launches": "Tous les lancements orbitaux et d’espace lointain depuis 1957",
     "calendar": "Calendrier du ciel",
     "eclipse": "Éclipse du 2 août 2027",
     "asteroids": "Astéroïdes géocroiseurs",
@@ -7663,8 +7689,8 @@ COPY.catalogue = {
 };
 // research train (catalogues): launch archive: begin
 COPY.launchArchive = {
-  "lead": "{n} tentatives de lancement orbital depuis Spoutnik 1. Choisis-en une pour voler jusqu’à son site de lancement.",
-  "tableLabel": "Tentatives de lancement orbital",
+  "lead": "{n} tentatives de lancement depuis Spoutnik 1, vers l’orbite terrestre et au-delà. Choisis-en une pour voler jusqu’à son site de lancement.",
+  "tableLabel": "Tentatives de lancement",
   "columns": {
     "date": "Date (UTC)",
     "vehicle": "Fusée",
@@ -8048,7 +8074,7 @@ Object.assign(COPY, {
         ]
       ]
     },
-    "how": "La comparaison d’images de Hubble prises à dix ans d’intervalle avec des spectres échelle à haute résolution montre que chaque nœud des ailes du Papillon vole tout droit vers l’extérieur à une vitesse proportionnelle à sa distance à la taille centrale, fixant à la fois sa distance de 3 400 années-lumière et son inclinaison 3D (Szyszka et autres, 2011; Meaburn et autres, 2005)."
+    "how": "La comparaison d’images de Hubble prises à dix ans d’intervalle avec des spectres échelle à haute résolution montre que chaque nœud des ailes du Papillon vole tout droit vers l’extérieur à une vitesse proportionnelle à sa distance à la taille centrale, fixant à la fois sa distance de 3 800 années-lumière et son inclinaison 3D (Szyszka et autres, 2011; Meaburn et autres, 2005, 2008)."
   },
   "deepSaturnNebula": {
     "card": {

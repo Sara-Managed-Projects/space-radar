@@ -120,8 +120,8 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     const text = `// ${code}: ${english}, the words of site/js/copy/en.js, en.later.js, en.facts.js and the Moments files (release 1.6.3, public translation issues).\n`
       + `// Fetched by copy/index.js only when the page speaks ${english} (?lang=${code}); hidden until a native reader has signed off (docs/TRANSLATING.md).\n`
       + `//\n// STATUS: MACHINE-DRAFTED. Every string was drafted by a program from the English and has NOT been read by a native speaker.\n`
-      + `// Until a second native speaker has read it and put their name in \`review.by\`, copy/lang.js keeps \`reviewed: false\`, so the page\n`
-      + `// speaks ${english} only to a visitor who asks for it (?lang=${code}), and the language picker does not list it.\n`
+      + `// Until it is at least agent-reviewed, copy/lang.js keeps it \`offered: false, review: 'machine'\`, so the page speaks\n`
+      + `// ${english} only to a visitor who asks for it (?lang=${code}); docs/TRANSLATING.md, \"Review\", has the two fields.\n`
       + `//\n// CHOICES, so a reviewer can disagree with them:\n${notes}\n\n`
       + `export const META = {\n  code: ${JSON.stringify(code)},\n  name: ${JSON.stringify(name)},\n  english: ${JSON.stringify(english)},\n`
       + `  review: { status: 'machine-drafted', by: [], note: 'Needs a native reader and a second reader (docs/TRANSLATING.md, Review).' },\n};\n\n`

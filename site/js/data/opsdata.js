@@ -27,6 +27,9 @@ export const LIGHT_KM_S = 299792.458;
 // `state-of-space` and `reentry-watch` are summaries the harvester counts from its copy of CelesTrak's catalogue
 // (harvest/stateofspace.py, publish.py rule 6): they exist only as our copy, so no browser route (`browser: false`).
 // `celestrak-socrates` has no CORS header (measured 2026-11-24): our copy only. `eonet-storms-floods` is NASA's, CORS open.
+/** The close calls' credit, linked (legal, 13 Dec 2026: on every panel that shows SOCRATES Plus). */
+export const SOCRATES_CREDIT = { text: 'Close approaches: CelesTrak SOCRATES Plus (T. S. Kelso)', href: 'https://celestrak.org/SOCRATES/' };
+
 const OPS_SOURCES = {
   'state-of-space': {
     id: 'state-of-space', registryId: 'state-of-space', label: 'State of Space (counted from CelesTrak’s catalogue)', publisher: 'CelesTrak',
