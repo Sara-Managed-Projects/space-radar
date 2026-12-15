@@ -86,7 +86,9 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
   let seq = 0;
 
   const say = (text, opts) => { if (typeof note === 'function') note(text, opts); };
-  const linked = { text: SOCRATES_CREDIT.text, href: SOCRATES_CREDIT.href, title: SOCRATES_CREDIT.text };
+  // The note already says it is a close approach, so its button names the source alone: the full credit ran past a
+  // 390 px phone's edge. The title keeps the whole credit line.
+  const linked = { text: SOCRATES_CREDIT.text.replace(/^[^:]*:\s*/, ''), href: SOCRATES_CREDIT.href, title: SOCRATES_CREDIT.text };
   const findRec = (n) => (typeof ctx.recordById === 'function' ? ctx.recordById(`sat-${n}`) : null);
 
   /** The layer that may still hold a working satellite: CelesTrak's active group, loaded only when something asks. */

@@ -3033,7 +3033,7 @@ html.sr-trip-mode.sr-phone[data-sheet='full'] .sr-toast {
 }
 .sr-scenenote--wrap > .sr-scenenote__text { flex: 1 1 calc(100% - var(--sp-6) - var(--sp-5)); }
 .sr-scenenote--wrap > .ui-close { order: 1; }
-.sr-scenenote--wrap > a.ui-btn { order: 2; }
+.sr-scenenote--wrap > a.ui-btn { order: 2; max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .sr-scenenote { background: var(--sr-glass-solid); }
