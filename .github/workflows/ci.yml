@@ -606,6 +606,8 @@ jobs:
       # body crosses it, how fast its scale changes. Short hops as they were; the rest inside bounds.
       - name: "The drift's long flights on the real rig: turn, sweep and scale inside the comfort bounds (spec 0071)"
         run: node tests/test_drift_pace.mjs
+      - name: A tap or a search flies a long hop paced by distance (tap pace)
+        run: node tests/test_tap_pace.mjs
       # Internal spec 0074: the tour rings real controls, so it breaks when one moves. Every hook a
       # step names must be a data-tour some source file sets; the step machine, the caption's
       # place at 1440 and 360 px and the controller on a stub page are walked here too.
@@ -635,6 +637,8 @@ jobs:
       # the sidebar's 320 px and the popover's 280 px; no browser, the widths are worked out.
       - name: "A line of chrome is one line, and every chrome string is swept: 60 characters drawn, 90 as a tooltip (spec 0061)"
         run: node tests/test_chrome_copy.mjs
+      - name: "A visitor who is not signed in can find the plans: the footer's Plans, the More menu's What Pro adds, eleven languages (funnel QA, 12 Dec 2026)"
+        run: node tests/test_plans_link.mjs
       - name: "Russian and Ukrainian address the visitor as вы / ви throughout (accuracy review, 12 Dec 2026)"
         run: node tests/test_copy_polite.mjs
       - name: "A number the map writes uses the language's decimal sign: RULES.decimal is the locale's, fmt writes it, no sentence takes toFixed (accuracy review, 12 Dec 2026)"
@@ -1848,6 +1852,8 @@ jobs:
         run: node tests/test_moment_iridium.mjs
       - name: "Live operations: every State of Space number with its source and date, CelesTrak's close approaches as CelesTrak's, the DSN's contacts and light time, Earth events flown to, nothing at boot"
         run: node tests/test_research_ops.mjs
+      - name: "A close approach from a link: both objects at the closest approach with the clock still, SOCRATES's miss distance on the note and never ours, a missing object named, malformed links refused, the close-calls rows linked, never at boot"
+        run: node tests/test_approach_link.mjs
       - name: "Earth events, Compare dates: the day before the first report against the newest whole day, the GIBS GetMap URL, the one slider with words, each side dated and credited, the blank said, never at boot (forge #563)"
         run: node tests/test_eventcompare.mjs
       # research train (ops): end

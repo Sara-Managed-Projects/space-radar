@@ -73,6 +73,11 @@ export function pillCovers(rect, w, centreX) {
 // and during a trip its own bar of title and Leave. docs/ui-guide.md §5: the subject sits in the
 // middle of the band BETWEEN the top bar and the sheet, not merely above the sheet, or a half
 // sheet puts it under the search box.
+// RESTING ON THE SHEET: a panel that stands a gap above the bottom panels rather than on them, counted as if it reached
+// down REST_GAP_PX further. A close approach's note on a phone (ui/approachlink.js, css/finishers.css) stands 12 px above
+// the card's sheet; the pair is put in the band above it, not behind it (the lead's review of 15 Dec).
+const RESTING_SELECTORS = ['html.sr-phone.sr-card-open .sr-scenenote--wrap'];
+export const REST_GAP_PX = 16;
 const TOP_SELECTORS = ['html.sr-phone #sr-top', 'html.sr-phone #sr-trip .sr-trip__top'];
 // b200-f2-worlds: the cutaway's panel docks under the top bar on a phone (forge #144); a constellation from the side docks there too (ui/figureside.js)
 TOP_SELECTORS.push('html.sr-phone :is(.sr-cutaway,.sr-figside)');
@@ -215,6 +220,7 @@ export function createViewShift(camera, canvas, opts = {}) {
     if (!doc || !canvas || !canvas.getBoundingClientRect) return 0;
     const c = canvas.getBoundingClientRect();
     const rects = rectsOf(SELECTORS, c);
+    for (const r of rectsOf(RESTING_SELECTORS, c)) rects.push({ ...r, bottom: r.bottom + REST_GAP_PX });
     for (const sel of PILL_SELECTORS) {
       const node = doc.querySelector(sel);
       if (!visible(node)) continue;

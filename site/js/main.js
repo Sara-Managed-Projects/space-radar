@@ -114,6 +114,15 @@ const WORLDLIGHTS_IMPORT_MS = 5000;
 const WEATHER_IMPORT_MS = 4500;
 
 /**
+ * The flight planner (ui/driftplan.js tapPath, OFF THE FIRST VISIT AND ITS FIRST MINUTE): a tap or a search flies a long hop
+ * on its curve, paced by distance. It is fetched at the visitor's first touch, key or focus on the page (a tap's press comes
+ * before its click, a search is typed for seconds), or FLIGHTPLAN_IMPORT_MS after the layers are ready, past the first
+ * minute the byte budget counts (after_first_visit_bytes: CI's first visit makes no gesture). A selection made before it
+ * is here flies its 900 ms, and asks for it.
+ */
+const FLIGHTPLAN_IMPORT_MS = 65000;
+
+/**
  * ctx.weather until scene/weather/index.js has loaded, and for good where weather is not drawn: at
  * tier 0 and on a connection that saves data (spec 0066 requirement 8). The same calls the card, the
  * Sources sheet, the layers panel and the frame loop make. A world's line is null -- nothing is
@@ -302,7 +311,7 @@ export async function boot({ setStatus } = {}) {
   let moment = readMomentFromHash();
   // The link, read NOW, before any of the app's own writers below can touch the hash; its clock
   // keys are applied here and the rest waits for the layers (ui/urlstate.js bootLink says why).
-  const link = bootLink(clock, embed && embed.link);
+  const link = bootLink(clock, embed && embed.link, { embed: !!embed });
   // `go=` is read here, raw: ui/urlstate.js hands it on as `at`, and the landing needs to know which it was.
   // 0077 W3-e: begin (public #564: read() marks an `at` that came from `go=` alone, so a link with both keeps the `at`)
   const goId = link && link.goOnly ? link.at : '';
@@ -329,7 +338,7 @@ export async function boot({ setStatus } = {}) {
     selected: () => selected,
     select,
     deselect,
-    flyToRecord: (record, ms, flight) => { leaveGround(); return needsStageHop(record) ? hopTo(record, ms, flight) : flyToRecord(record, ms, flight); },
+    flyToRecord: (record, ms, flight, paced) => { leaveGround(); return needsStageHop(record) ? hopTo(record, ms, flight, paced) : flyToRecord(record, ms, flight, paced); },
     get observer() { return observer; },
     // The one door a place comes in by. The browser's own answer is rounded here as well as where it
     // is read (ui/place.js), so no caller can hand the app a precise position (spec 0051 req 3).
@@ -1196,6 +1205,17 @@ export async function boot({ setStatus } = {}) {
   };
   if (window.__srLayersReady) opsLater(); else window.addEventListener('sr:layers-ready', opsLater, { once: true });
   // research train (ops): end
+  // close approaches (15 Dec 2026): an `approach=` link opens a predicted close approach, both objects and the line between
+  // them at the closest approach (ui/approachlink.js, loaded only for such a link). The clock was set at boot (bootLink).
+  let approachP = null;
+  ctx.wantApproach = () => approachP || (approachP = import('./ui/approachlink.js')
+    .then((m) => (ctx.approach = m.createApproach(ctx, { scene, note: (line, opts) => ctx.sceneNote && ctx.sceneNote.say(line, opts), clearNote: () => ctx.sceneNote && ctx.sceneNote.clearLink(), clearKeys: clearUrlState })))
+    .catch((e) => { approachP = null; console.warn('the close approach did not load', e); return null; }));
+  const approachLater = () => {
+    const k = readUrlKeys();
+    if (!embed && k.approach !== undefined && !k.unknownVersion) ctx.wantApproach().then((a) => a && a.open(k));
+  };
+  if (window.__srLayersReady) approachLater(); else window.addEventListener('sr:layers-ready', approachLater, { once: true });
   // research train (catalogues): begin -- the launch archive, the sky calendar and the eclipse checker, the asteroids and the
   // exoplanets (ui/catalogue.js; forge #551, #553, #560, #564): a pushed view like Find, its doors on the explore tabs
   // (ui/catalogueentry.js), and a link with `cat=` opens it.
@@ -1621,7 +1641,7 @@ export async function boot({ setStatus } = {}) {
     const twice = lastTap && at - lastTap.t < DOUBLE_TAP_MS && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) <= DOUBLE_TAP_PX[g.type];
     lastTap = twice ? null : { t: at, x: e.clientX, y: e.clientY };
     if (twice && !(ctx.skyView && ctx.skyView.ownsSky) && !inTrip()) {
-      if (hit) { hopTo(hit); return; }
+      if (hit) { hopTo(hit, undefined, undefined, true); return; } // paced, as the first tap's flight it replaces
       cameraRig.zoomToward(e.clientX, e.clientY, -Math.LN2);
       return;
     }
@@ -1756,6 +1776,10 @@ export async function boot({ setStatus } = {}) {
    *   selecting from inside one used to look like.
    */
   function select(record, opts = {}) {
+    // A visitor's own choice (a tap, a search, the Next list, the card's Fly to it) flies a long hop paced by distance.
+    const paced = opts.paced === true || opts.from === 'pick';
+    // Chosen again while its paced flight is on the way (a second tap, the same search result): there at once.
+    if (paced && record && record === selected && cameraRig.state.flying && cameraRig.finishFlight()) return;
     // A tap on something that is only BEHIND the stage (pickrank.js tier): its card, and nothing moves, not the stage, not the camera, not a follow.
     if (opts.cardOnly) opts = { ...opts, fly: false };
     // 0079 r15-a45: a star with a direction and no distance has no place to fly to, and the map does not make one up: the card opens, the camera stays.
@@ -1824,7 +1848,8 @@ export async function boot({ setStatus } = {}) {
           record.meta.widthFrom = late.how;
           wantStarDisc(record);
           showCard(record, ctx);
-          if (opts.fly !== false) flyToRecord(record, opts.flyMs, opts.flight);
+          // Not over a paced flight still on its way: the rig's follow re-aims its end, and a new curve would start from rest.
+          if (opts.fly !== false && !(paced && cameraRig.state.flying)) flyToRecord(record, opts.flyMs, opts.flight, paced);
         });
       }
     }
@@ -1837,7 +1862,7 @@ export async function boot({ setStatus } = {}) {
     showCard(record, ctx);
     if (ctx.orbitLine) ctx.orbitLine.setRecord(record);
     if (ctx.groundTrack) ctx.groundTrack.set(record);
-    if (opts.fly !== false) flyToRecord(record, opts.flyMs, opts.flight);
+    if (opts.fly !== false) flyToRecord(record, opts.flyMs, opts.flight, paced);
     else if (opts.cardOnly) cameraRig.stopFollow();
     else if (!(record && record.meta && record.meta.noDistance)) followWithoutFlight(record); // 0079 r15-a45: nothing to follow
     window.dispatchEvent(new CustomEvent('sr:select', { detail: record }));
@@ -1937,6 +1962,16 @@ export async function boot({ setStatus } = {}) {
   };
   // A MISSION'S EVENTS (public #452, ui/missions.js): fetched the first time a card asks, or a
   // link names an event. ctx.missions is the module once it is here.
+  // The flight planner (FLIGHTPLAN_IMPORT_MS): wantFlightPlan() is its tapPath once here, null and asked for until then.
+  let flightPlan = null;
+  let flightPlanImport = null;
+  function wantFlightPlan() {
+    if (flightPlan) return flightPlan.tapPath;
+    if (!flightPlanImport) flightPlanImport = import('./ui/driftplan.js').then((m) => { flightPlan = m; }).catch(() => { flightPlanImport = null; });
+    return null;
+  }
+  window.addEventListener('sr:layers-ready', () => afterFirstVisit(FLIGHTPLAN_IMPORT_MS, () => wantFlightPlan()), { once: true });
+  for (const kind of ['pointerdown', 'keydown', 'focusin']) window.addEventListener(kind, () => wantFlightPlan(), { once: true, capture: true, passive: true });
   let missionsImport = null;
   ctx.missions = null;
   ctx.wantMissions = () => missionsImport || (missionsImport = import('./ui/missions.js')
@@ -1953,9 +1988,13 @@ export async function boot({ setStatus } = {}) {
    * that says "Fly to it" on Mars's own card flew 1.8 au past the disc and stopped there, looking
    * at nothing. positionOfRecord below says why in as many words; the card never asked it.
    */
-  function flyToRecord(record, ms = 900, flight = null) {
+  function flyToRecord(record, ms = 900, flight = null, paced = false) {
     if (!record) return false;
     restoreSiteUp();
+    // A LONG HOP CHOSEN BY THE VISITOR IS PACED BY DISTANCE (ui/driftplan.js tapPath):
+    // it used to be 900 ms whatever the distance, so a satellite to its neighbour and the Earth to Mars were the same
+    // smear. The rig asks the curve once it knows where the camera will stand; a short hop gets null back and flies `ms`.
+    const tapPath = paced && !flight ? wantFlightPlan() : null;
     // `flight`: the rig's own `ease`, `apex` and `targetDelay`, for a caller whose move is a shot
     // and not a tap (ui/drift.js). Where to stand is still decided here, for every caller.
     // `apexFor(pos, distance)` is asked once the destination is known, on the stage it is on.
@@ -2060,7 +2099,7 @@ export async function boot({ setStatus } = {}) {
       // file is drawn, a short move to a camera a few degrees over its ground with that ground's up as the screen's, so a
       // lander on its side near the pole is seen lying on it rather than against the sky with its ground above it.
       const met = !flight ? lowArrival(record) : null;
-      cameraRig.flyTo({ ...shotTo(pos, limb ? limb.distance : distance), ...(via ? { path: via } : {}), targetScene: pos, distance: limb ? limb.distance : distance, tilt: limb ? limb.tilt : fromHere, polar: hostPolar, offset: lit || undefined, ms, onArrive: met ? (reason) => met(reason, limb ? limb.distance : distance) : settle });
+      cameraRig.flyTo({ ...shotTo(pos, limb ? limb.distance : distance), ...(via ? { path: via } : tapPath ? { path: tapPath, finishOnInput: true } : {}), targetScene: pos, distance: limb ? limb.distance : distance, tilt: limb ? limb.tilt : fromHere, polar: hostPolar, offset: lit || undefined, ms, onArrive: met ? (reason) => met(reason, limb ? limb.distance : distance) : settle });
     }
     // Following something standing on the Moon is following the Moon, which crosses its own
     // radius in about half an hour, so its centre is re-taught with every tick of the target.
@@ -2237,9 +2276,9 @@ export async function boot({ setStatus } = {}) {
     return !!record && ['star', 'exoplanet', 'dso', 'exotic'].includes(record.klass) && !(ctx.systems && ctx.systems.drawnPositionOf(record.id))
       && (!isLadderStage(stage.worldId) || (farOff(record) && stage.worldId !== 'local-group'));
   }
-  function hopTo(record, ms, flight) {
+  function hopTo(record, ms, flight, paced) {
     rememberView();
-    select(record, { from: 'journey', flyMs: ms, flight, remembered: true });
+    select(record, { from: 'journey', flyMs: ms, flight, remembered: true, paced: paced === true });
     return true;
   }
   function farOff(record) {
@@ -2698,6 +2737,9 @@ export async function boot({ setStatus } = {}) {
     // `#imagine=N` pasted over a running page opens that world; taken out of it, closes it.
     const world = !!(keys.imagine && keys.imagine !== '0');
     if (world || (ctx.imagine && ctx.imagine.active)) { ctx.wantImagine(keys.imagine); if (world) return; }
+    // `#approach=…` pasted over a running page (or a close-calls row): that approach; taken out of the address, it ends.
+    if (keys.approach !== undefined && !keys.unknownVersion && !embed) { ctx.wantApproach().then((a) => a && a.open(keys)); return; }
+    if (ctx.approach && ctx.approach.active()) ctx.approach.close();
     const current = typeof ctx.selected === 'function' ? ctx.selected() : null;
     const running = ctx.trip && ctx.trip.state && ctx.trip.state.phase !== 'idle' ? ctx.trip.state : null;
     const plan = linkChange(keys, { at: current ? current.id : null, trip: running ? running.tourId : null, live: clock.mode === 'live', stage: stage.worldId });
@@ -3449,9 +3491,12 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
     // b200-f2-worlds: begin -- 40 AU: the heliosphere is fetched a little before scene/heliosphere.js fades it in
     if (ctx.orrery) ctx.orrery.frame();
     if (ctx.cutaway) ctx.cutaway.frame(t);
+    // The `else` is the heliosphere's own: until 15 Dec 2026 the DSN lines' line stood between them, so once the lines were
+    // made the heliosphere was never fetched.
     if (ctx.heliosphere) ctx.heliosphere.update(ctx.camera, t);
-    if (ctx.dsnLines) ctx.dsnLines.update(t); // research train (ops): who is talking to whom (scene/dsnlines.js)
     else if (ctx.wantHeliosphere && !ctx.embed && stage.worldId === 'sun' && ctx.camera.position.length() * stage.unitKm > 40 * 1.495978707e8) ctx.wantHeliosphere();
+    if (ctx.dsnLines) ctx.dsnLines.update(t); // research train (ops): who is talking to whom (scene/dsnlines.js)
+    if (ctx.approach) ctx.approach.update(); // close approaches: the line between the pair (ui/approachlink.js)
     // b200-f2-worlds: end
     if (ctx.dsoGlow) ctx.dsoGlow.update(ctx.camera, ctx.renderer, ctx.isLayerDrawable(layerRec('deep-sky')) && !ctx.deepGlowOff);
     if (ctx.deep) ctx.deep.frame({ camera: ctx.camera, renderer: ctx.renderer, nowMs: nowReal, dtMs: frameMs, frameMs, visible: ctx.isLayerDrawable(layerRec('deep-sky')) });

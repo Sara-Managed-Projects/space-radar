@@ -351,6 +351,11 @@ features:
     files: [site/js/ui/ops.js, site/js/ui/opsentry.js]
     surfaces: ["want:wantOps"]
     not: "Its doors are rows under Live on the Earth and Planets tabs, beside Find's, which the search step already shows; a first visit's nine steps are about the map, and these are lists to read after it."
+  - id: approach-link
+    name: A close approach from a link, both objects at the closest approach with SOCRATES's miss distance (the close-calls rows, Pro's alert mails)
+    files: [site/js/ui/approachlink.js]
+    surfaces: ["want:wantApproach"]
+    not: "It opens only from an #approach= link, a close-calls row or an alert mail; a first visit has neither, and its note explains itself when it does."
   # research train (ops): end
   # research train (catalogues): begin
   - id: catalogues
