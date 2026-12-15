@@ -72,6 +72,7 @@ if (s) {
     if (found.selected !== `sat-${pair.a}`) bad.push(`selected ${found.selected}`);
     if (!found.line || found.lineDashed) bad.push('no solid line');
     if (!found.aInPicture || !found.bInPicture) bad.push('the pair is not both in the picture');
+    if (!(found.distanceKm < 500)) bad.push(`framed at ${found.distanceKm} km, not on the pair`);
   } else {
     if (found.selected && ![`sat-${pair.a}`, `sat-${pair.b}`].includes(found.selected)) bad.push(`selected ${found.selected}`);
     if (!/^(NORAD \d+ is not on this map\.|Neither object is on this map\.)/.test(found.note)) bad.push('the missing object is not named');

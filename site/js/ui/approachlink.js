@@ -104,10 +104,16 @@ export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) 
     const unitKm = ctx.stage && ctx.stage.unitKm ? ctx.stage.unitKm : 1;
     const began = performance.now();
     let quiet = 0;
+    let flew = false;
     const look = () => {
-      // After select's own flight, as ui main.js applyCam waits: a pose set mid-flight is undone by it.
-      quiet = rig.state && rig.state.flying ? 0 : quiet + 1;
-      if (quiet < 3 && performance.now() - began < 8000) { requestAnimationFrame(look); return; }
+      // After select's own flight, as main.js applyCam waits: a pose set mid-flight is undone by it. That flight may not have
+      // begun on the first frames (seen on a runner: framed at 87 km, then select's flight took the camera to 1 393 km),
+      // so the frame waits to see it fly, or for 1.5 s, before counting quiet frames.
+      const flying = !!(rig.state && rig.state.flying);
+      flew = flew || flying;
+      quiet = flying ? 0 : quiet + 1;
+      const waited = performance.now() - began;
+      if ((quiet < 3 || (!flew && waited < 1500)) && waited < 15000) { requestAnimationFrame(look); return; }
       const ends = other ? pairEnds(ctx.positionOfRecord(primary), ctx.positionOfRecord(other)) : null;
       rig.flyTo({ distance: frameKm(ends ? ends.len * unitKm : NaN) / unitKm, ms: 700 });
     };
