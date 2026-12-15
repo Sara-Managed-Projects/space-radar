@@ -2,7 +2,7 @@
 // (ui/urlstate.js parseApproach, parseRangeM, approachHash). The close-approach alerts (account mail, push, /reminders/)
 // and the close-calls rows (ui/opsreentry.js) make these links.
 //
-// Contract: createApproach(ctx, { scene, note, clearKeys }) -> { open(keys), close(), active(), update() }
+// Contract: createApproach(ctx, { scene, note, clearNote, clearKeys }) -> { open(keys), close(), active(), update(), view() }
 // Pure, for tests/test_approach_link.mjs: frameKm(sepKm), lineState(clockMs, tcaMs), noteText(words, view), MIN_FRAME_KM,
 // AT_TCA_MS, OLD_MS, plus pairEnds(a, b)
 //
@@ -23,7 +23,7 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { COPY, t, fmt, timeText } from '../copy/en.js';
 import '../copy/en.ops.js';
-import { parseApproach, parseRangeM } from './urlstate.js';
+import { parseApproach, parseRangeM, linkInstant } from './urlstate.js';
 import { SOCRATES_CREDIT } from '../data/opsdata.js';
 
 export const MIN_FRAME_KM = 50;            // the narrowest frame: both markers and a little of the orbit round them
@@ -66,7 +66,7 @@ export function noteText(words, view) {
   return line;
 }
 
-export function createApproach(ctx, { scene, note, clearKeys } = {}) {
+export function createApproach(ctx, { scene, note, clearNote, clearKeys } = {}) {
   const words = () => (COPY.ops && COPY.ops.reentry) || {};
   const positions = new Float32Array(6);
   const geometry = new THREE.BufferGeometry();
@@ -122,16 +122,24 @@ export function createApproach(ctx, { scene, note, clearKeys } = {}) {
     if (!p) { close(); say(words().approachBad, { link: true }); if (clearKeys) clearKeys(['approach', 'r']); return false; }
     const rangeM = parseRangeM(keys.r);
     const clock = ctx.clock;
+    // At the closest approach, or at the link's own `t` beside it (the app writes the clock into the address, so Back to an
+    // approach the visitor scrubbed from carries one). Applied here as well as at boot: a link pasted over a running tab
+    // or Back never reaches bootLink, and main.js's hashchange returns before linkChange for an approach.
     if (clock) {
-      if (!(keys.t && Number.isFinite(Date.parse(keys.t)))) clock.goTo(p.tcaMs);
+      const own = linkInstant(keys.t);
+      clock.goTo(own && !own.clamped ? own.ms : p.tcaMs);
       if (typeof clock.setPaused === 'function') clock.setPaused(true);
     }
+    const chosenBefore = typeof ctx.selected === 'function' ? ctx.selected() : null;
     let recA = findRec(p.a);
     let recB = findRec(p.b);
     if (!recA || !recB) {
       say(COPY.link.finding, { link: true, hold: true });
       await loadActive();
       if (mine !== seq) return false;
+      // The visitor chose something while the layer loaded: theirs stands, and the approach is not opened over it.
+      const chosenNow = typeof ctx.selected === 'function' ? ctx.selected() : null;
+      if (chosenNow !== chosenBefore) { close(); if (clearKeys) clearKeys(['approach', 'r']); return false; }
       recA = recA || findRec(p.a);
       recB = recB || findRec(p.b);
     }
@@ -140,7 +148,7 @@ export function createApproach(ctx, { scene, note, clearKeys } = {}) {
     view = { ...p, rangeM, recA, recB, primary };
     const text = noteText(words(), {
       tcaMs: p.tcaMs, rangeM, missing, nowMs: Date.now(),
-      when: (ms) => timeText.utcLong(ms), metres: (m) => fmt.int(m),
+      when: (ms) => `${timeText.utcLong(ms)}, ${timeText.utcTime(ms)}`, metres: (m) => fmt.int(m),
     });
     say(text, { link: true, hold: true, action: linked });
     if (primary) {
@@ -155,8 +163,11 @@ export function createApproach(ctx, { scene, note, clearKeys } = {}) {
 
   function close() {
     seq += 1;
+    const was = !!view;
     view = null;
     line.visible = false;
+    // The held note goes with the approach (it has no timer of its own: `hold`).
+    if (was && typeof clearNote === 'function') clearNote();
   }
 
   /** Once a frame: the line's two ends where the map puts both objects now, solid only at the closest approach. */

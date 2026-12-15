@@ -63,6 +63,8 @@ check(A.pairEnds({ x: 0, y: 0, z: 0 }, { x: 3, y: 4, z: 0 }).len === 5 && A.pair
 // 4. the note
 const fmtv = { when: () => '15 Dec 2026, 15:30', metres: (m) => String(m) };
 const full = A.noteText(W, { tcaMs: TCA, rangeM: 353, missing: [], nowMs: TCA, ...fmtv });
+const src = readFileSync(join(JS, 'ui/approachlink.js'), 'utf8');
+check(/timeText\.utcTime\(ms\)/.test(src), 'the note gives the time of day, not the date alone');
 check(full === 'Closest approach 15 Dec 2026, 15:30 UTC: 353 m apart, as CelesTrak SOCRATES predicts.', `the note: ${full}`);
 const one = A.noteText(W, { tcaMs: TCA, rangeM: 353, missing: [12465], nowMs: TCA, ...fmtv });
 check(one.startsWith('NORAD 12465 is not on this map. ') && one.includes('353 m'), `one missing: ${one}`);
@@ -77,14 +79,15 @@ function fakeMap(have) {
   const on = new Set();
   const said = [];
   const cleared = [];
+  let notesCleared = 0;
   const ctx = {
     clock: fakeClock(), layers: [{ id: 'active', deferred: false }], stage: { unitKm: 1 }, scene: { add() {} },
     recordById: (id) => recs.get(id) || null, positionOfRecord: (r) => (r.id === 'sat-25544' ? { x: 0, y: 0, z: 0 } : { x: 0.353, y: 0, z: 0 }),
     isLayerOn: (id) => on.has(id), setLayerOn: (id, v) => { if (v) on.add(id); }, sel: null,
     selected() { return this.sel; }, select(r) { this.sel = r; }, deselect() { this.sel = null; },
   };
-  const api = A.createApproach(ctx, { scene: ctx.scene, note: (text, opts) => said.push({ text, opts }), clearKeys: (k) => cleared.push(...k) });
-  return { ctx, api, said, cleared, on };
+  const api = A.createApproach(ctx, { scene: ctx.scene, note: (text, opts) => said.push({ text, opts }), clearNote: () => { notesCleared += 1; }, clearKeys: (k) => cleared.push(...k) });
+  return { ctx, api, said, cleared, on, notes: () => notesCleared };
 }
 const keys = { approach: '25544,12465,2026-12-15T15:30:51Z', r: '353' };
 let m = fakeMap([25544, 12465]);
@@ -99,6 +102,24 @@ check(m.api.active(), 'the approach stays while one of the pair is selected');
 m.ctx.sel = { id: 'sat-99999' };
 m.api.update();
 check(!m.api.active() && m.cleared.includes('approach') && m.cleared.includes('r'), 'choosing another object ends it and the address stops naming it');
+check(m.notes() === 1, 'and its held note goes with it');
+
+// Back to an approach the visitor scrubbed from: the link's own `t` is applied here too (no bootLink on a hashchange)
+m = fakeMap([25544, 12465]);
+await m.api.open({ ...keys, t: '2026-12-15T16:00:00Z' });
+check(m.ctx.clock.t === Date.UTC(2026, 11, 15, 16, 0, 0) && m.ctx.clock.paused, 'a `t` beside the approach sets the clock on open() as well');
+
+// a choice made while the active group loads stands
+m = fakeMap([25544]);
+m.ctx.layers = [{ id: 'active', deferred: true }];
+m.ctx.loadLayerNow = () => { m.ctx.sel = { id: 'sat-7' }; return Promise.resolve(); };
+await m.api.open(keys);
+check(m.ctx.sel.id === 'sat-7' && !m.api.active() && m.cleared.includes('approach'), 'a visitor\'s choice during the wait stands, and the approach is not opened over it');
+
+// an embed opens no approach: bootLink leaves its clock alone
+c = fakeClock();
+withHash('#approach=25544,12465,2026-12-15T15:30:51Z', () => U.bootLink(c, null, { embed: true }));
+check(c.t === 0 && !c.paused, 'an embed with an approach key keeps its clock');
 
 m = fakeMap([25544]);
 await m.api.open(keys);

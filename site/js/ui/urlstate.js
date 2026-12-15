@@ -315,7 +315,7 @@ export function approachHash(a, b, tcaMs, rangeM) {
   return `#approach=${a},${b},${iso}${r}`;
 }
 
-export function bootLink(clock, extra = null) {
+export function bootLink(clock, extra = null, { embed = false } = {}) {
   // `extra`: the keys an embed's QUERY carries (ui/embed.js embedLink); the hash wins over them.
   const st = extra ? { ...extra, ...read() } : read();
   const replay = st.moment !== undefined && st.moment !== '0'; // 0079 C1: a moment's `t` is its own clock's
@@ -325,7 +325,7 @@ export function bootLink(clock, extra = null) {
     if (at) { clock.goTo(at.ms); outOfRange = at.clamped; }
     // A close approach's link: the clock stands still, at the closest approach unless the link also names a `t` (the
     // address bar of an approach the visitor has scrubbed from, reloaded) (ui/approachlink.js).
-    const near = st.approach !== undefined ? parseApproach(st.approach) : null;
+    const near = st.approach !== undefined && !embed ? parseApproach(st.approach) : null; // an embed opens no approach (main.js)
     if (near) { if (!at) clock.goTo(near.tcaMs); if (typeof clock.setPaused === 'function') clock.setPaused(true); }
     if (st.rate) {
       const r = Number(st.rate);

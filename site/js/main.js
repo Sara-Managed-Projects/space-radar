@@ -302,7 +302,7 @@ export async function boot({ setStatus } = {}) {
   let moment = readMomentFromHash();
   // The link, read NOW, before any of the app's own writers below can touch the hash; its clock
   // keys are applied here and the rest waits for the layers (ui/urlstate.js bootLink says why).
-  const link = bootLink(clock, embed && embed.link);
+  const link = bootLink(clock, embed && embed.link, { embed: !!embed });
   // `go=` is read here, raw: ui/urlstate.js hands it on as `at`, and the landing needs to know which it was.
   // 0077 W3-e: begin (public #564: read() marks an `at` that came from `go=` alone, so a link with both keeps the `at`)
   const goId = link && link.goOnly ? link.at : '';
@@ -1200,7 +1200,7 @@ export async function boot({ setStatus } = {}) {
   // them at the closest approach (ui/approachlink.js, loaded only for such a link). The clock was set at boot (bootLink).
   let approachP = null;
   ctx.wantApproach = () => approachP || (approachP = import('./ui/approachlink.js')
-    .then((m) => (ctx.approach = m.createApproach(ctx, { scene, note: (line, opts) => ctx.sceneNote && ctx.sceneNote.say(line, opts), clearKeys: clearUrlState })))
+    .then((m) => (ctx.approach = m.createApproach(ctx, { scene, note: (line, opts) => ctx.sceneNote && ctx.sceneNote.say(line, opts), clearNote: () => ctx.sceneNote && ctx.sceneNote.clearLink(), clearKeys: clearUrlState })))
     .catch((e) => { approachP = null; console.warn('the close approach did not load', e); return null; }));
   const approachLater = () => {
     const k = readUrlKeys();
@@ -3463,10 +3463,12 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
     // b200-f2-worlds: begin -- 40 AU: the heliosphere is fetched a little before scene/heliosphere.js fades it in
     if (ctx.orrery) ctx.orrery.frame();
     if (ctx.cutaway) ctx.cutaway.frame(t);
+    // The `else` is the heliosphere's own: until 15 Dec 2026 the DSN lines' line stood between them, so once the lines were
+    // made the heliosphere was never fetched.
     if (ctx.heliosphere) ctx.heliosphere.update(ctx.camera, t);
+    else if (ctx.wantHeliosphere && !ctx.embed && stage.worldId === 'sun' && ctx.camera.position.length() * stage.unitKm > 40 * 1.495978707e8) ctx.wantHeliosphere();
     if (ctx.dsnLines) ctx.dsnLines.update(t); // research train (ops): who is talking to whom (scene/dsnlines.js)
     if (ctx.approach) ctx.approach.update(); // close approaches: the line between the pair (ui/approachlink.js)
-    else if (ctx.wantHeliosphere && !ctx.embed && stage.worldId === 'sun' && ctx.camera.position.length() * stage.unitKm > 40 * 1.495978707e8) ctx.wantHeliosphere();
     // b200-f2-worlds: end
     if (ctx.dsoGlow) ctx.dsoGlow.update(ctx.camera, ctx.renderer, ctx.isLayerDrawable(layerRec('deep-sky')) && !ctx.deepGlowOff);
     if (ctx.deep) ctx.deep.frame({ camera: ctx.camera, renderer: ctx.renderer, nowMs: nowReal, dtMs: frameMs, frameMs, visible: ctx.isLayerDrawable(layerRec('deep-sky')) });
