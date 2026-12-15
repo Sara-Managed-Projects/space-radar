@@ -9,6 +9,7 @@ const P = await import(new URL('./js/propagate/index.js', document.baseURI).href
 const dot = (a, c) => a.x * c.x + a.y * c.y + a.z * c.z;
 const posOf = (rec) => { const t = sr.clock.now(); const p = P.propagate(rec, t); return sr.stage.toScene(p, p.frame, t); };
 const upOf = (rec) => { const pos = posOf(rec); const c = sr.worlds.meshFor('earth').position; return unit({ x: pos.x - c.x, y: pos.y - c.y, z: pos.z - c.z }); };
+const T_NOW = sr.clock.now(); // each site starts from today: a launch morning in 1968 is not the next site's day
 const REAL = { 'dss-14': 70, 'dss-25': 34, 'saturn-v-lc-39a': 111, 'shuttle-lc-39b': 56, 'spacex-slc-40': 49 };
 try { if (sr.loadAfterFirstVisit && sr.laterLayersLoaded && !sr.laterLayersLoaded()) await sr.loadAfterFirstVisit(); } catch { /* fine */ }
 
@@ -21,8 +22,9 @@ for (const id of Object.keys(REAL)) {
   await sleep(1500); await until(() => !rig.state.flying, 15000, 250);
   // A pad whose rocket stands only around its liftoffs (realmodels.js padVehicleShown) is shot on a launch morning: the
   // brightest hour of the 23 before its first timed liftoff, so the rocket is drawn at its real size.
-  const lift = (rec.meta && Array.isArray(rec.meta.liftoffs) ? rec.meta.liftoffs : []).map(String).find((x) => x.includes('T'));
-  let best = null; const t0 = lift ? Date.parse(lift) - 23 * 3600e3 : sr.clock.now();
+  // A liftoff with a time: the 23 hours before it; a date alone: that UTC day (padVehicleShown's two windows).
+  const lift = (rec.meta && Array.isArray(rec.meta.liftoffs) ? rec.meta.liftoffs : []).map(String)[0];
+  let best = null; const t0 = !lift ? T_NOW : lift.includes('T') ? Date.parse(lift) - 23 * 3600e3 : Date.parse(`${lift}T00:00:00Z`);
   for (let k = 0; k < 24; k++) { sr.clock.goTo(t0 + k * 3600e3); await sleep(120); const c = dot(upOf(rec), sunward('earth')); if (!best || c > best.c) best = { c, t: t0 + k * 3600e3 }; }
   sr.clock.goTo(best.t); sr.clock.setPaused(true);
   await sleep(800);
