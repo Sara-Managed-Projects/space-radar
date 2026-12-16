@@ -250,7 +250,7 @@ export const COPY = {
   },
   "timePill": {
     "label": "الوقت",
-    "when": "\u2066{date} {time} UTC\u2069",
+    "when": "\u2067{date} \u2066{time} UTC\u2069\u2069",
     "live": "مباشر · {when}",
     "held": "{when} · متوقف",
     "away": "{when} · {off}",

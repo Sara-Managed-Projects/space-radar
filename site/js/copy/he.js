@@ -257,7 +257,7 @@ export const COPY = {
   },
   "timePill": {
     "label": "זמן",
-    "when": "\u2066{date} {time} UTC\u2069",
+    "when": "\u2067{date} \u2066{time} UTC\u2069\u2069",
     "live": "חי · {when}",
     "held": "{when} · מוקפא",
     "away": "{when} · {off}",

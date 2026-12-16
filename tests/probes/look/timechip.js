@@ -23,12 +23,54 @@ const measure = (label) => {
     lines: Math.round(r.height),
     overflow: words.scrollWidth - words.clientWidth,
   };
-  if (right > innerWidth + 0.5 || left < -0.5) step.fail = `drawn outside the window: ${step.drawn} of ${innerWidth}`;
+  // #1731: in Hebrew and Arabic the date reads right to left as its reader meets it: the day's number at the right,
+  // then the month word, then the year when it is written, then the time. Measured where the glyphs are drawn.
+  if (out.dir === 'rtl') {
+    const order = rtlOrder(phone ? (line.querySelector('.sr-liveline__short:not([hidden])') || line) : words);
+    step.rtlOrder = order;
+    if (order.fail) step.fail = order.fail;
+  }
+  if (step.fail) { /* the order failed */ } else if (right > innerWidth + 0.5 || left < -0.5) step.fail = `drawn outside the window: ${step.drawn} of ${innerWidth}`;
   else if (right > r.right + 0.5 || left < r.left - 0.5) step.fail = `drawn outside its glass: ${step.drawn} outside ${step.box}`;
   else if (!phone && step.overflow > 1) step.fail = `the readout is cut by ${step.overflow} px`;
   out.steps[label] = step;
   return step;
 };
+/** Where the day, the month word, the year and the time are drawn, from left to right, by Range.getClientRects. */
+function rtlOrder(host) {
+  const walk = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+  const re = /(\d{1,2})[\s\u2066-\u2069]+([^\s\d\u2066-\u2069]*[\u0590-\u08FF][^\s\u2066-\u2069]*)(?:[\s\u2066-\u2069]+(\d{4}))?[\s\u2066-\u2069]+(\d{2}:\d{2})/u;
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    if (!n.parentElement || !n.parentElement.getClientRects().length) continue;
+    const m = re.exec(n.data);
+    if (!m) continue;
+    const at = {};
+    const top = {};
+    let from = m.index;
+    for (const [k, v] of [['day', m[1]], ['month', m[2]], ['year', m[3]], ['time', m[4]]]) {
+      if (!v) continue;
+      const i = n.data.indexOf(v, from);
+      from = i + v.length;
+      const r = document.createRange();
+      r.setStart(n, i);
+      r.setEnd(n, i + v.length);
+      const box = r.getClientRects()[0];
+      at[k] = box ? Math.round((box.left + box.right) / 2) : NaN;
+      top[k] = box ? Math.round(box.top) : NaN;
+    }
+    // On one line each part lies to the left of the one before; a part on a later line (a wrap) comes after it.
+    const seq = ['day', 'month', 'year', 'time'].filter((k) => k in at);
+    for (let i = 1; i < seq.length; i++) {
+      const [a, b] = [seq[i - 1], seq[i]];
+      const later = top[b] > top[a] + 4;
+      if (!later && !(at[a] > at[b])) return { at, top, fail: `${a} is not to the right of ${b}: ${JSON.stringify(at)}` };
+      if (top[b] < top[a] - 4) return { at, top, fail: `${b} is on a line above ${a}: ${JSON.stringify(top)}` };
+    }
+    return { at, top };
+  }
+  return { fail: 'no date found to measure' };
+}
+
 const clock = sr.clock;
 clock.goTo(clock.now() + 30e3);
 await sleep(1500);
