@@ -85,6 +85,9 @@ check(zh.jan === '1月5日 03:04 UTC', `zh: a one-digit month and day, "1月5日
 check(zh.far === '2027年11月20日 22:04 UTC', `zh: a year on writes the year, "2027年11月20日 22:04 UTC", not "${zh.far}"`);
 check(zh.day === '12月15日', `zh: the tape's and the cards' day is "12月15日", not "${zh.day}"`);
 check(zh.live.includes('12月15日 22:04 UTC'), `zh: the live pill carries the date ("${zh.live}")`);
+// At 390 on a launch day the line shares its row with the launch chip (206 px). "+11 个月" with a space wrapped to a third
+// line there and the glass grew over the card's back button; Chinese sets a number against its unit with no space.
+check(zh.away === '2027年11月20日 22:04 UTC · +11个月', `zh: the phone's short line a year on is "2027年11月20日 22:04 UTC · +11个月", not "${zh.away}"`);
 
 // Hebrew and Arabic.
 for (const code of ['he', 'ar']) {
