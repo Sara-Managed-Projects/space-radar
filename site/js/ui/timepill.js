@@ -124,6 +124,9 @@ export function pillText(state, short = false) {
 /**
  * How far from now in the pill's short units (COPY.timePill.short): "+6 h", "−3 d", "<1 min". Pure. The same steps as
  * inWords (copy/en.js), so the short line and the pill never disagree about which unit a distance is in.
+ * The sign goes on the number, then the unit around it. In he and ar the signed number is a left-to-right isolate
+ * (U+2066 "+11" U+2069, then the unit): without it a right-to-left line draws the sign on the wrong side ("11+", left
+ * open in #1732). For every language whose unit starts with the number, this is the same string as signing the whole.
  */
 export function shortOff(deltaMs) {
   const ms = Number(deltaMs);
@@ -131,13 +134,12 @@ export function shortOff(deltaMs) {
   const S = COPY.timePill.short;
   const minutes = Math.abs(ms) / 60000;
   if (minutes < 1) return S.lessThanAMinute;
-  let body;
-  if (minutes < 60) body = t(S.minutes, { n: Math.round(minutes) });
-  else if (minutes < 1440) body = t(S.hours, { n: Math.round(minutes / 60) });
-  else if (minutes < 1440 * 90) body = t(S.days, { n: Math.round(minutes / 1440) });
-  else if (minutes < 1440 * 730) body = t(S.months, { n: Math.round(minutes / (1440 * 30.44)) });
-  else body = t(S.years, { n: Math.round(minutes / (1440 * 365.25)) });
-  return t(ms < 0 ? S.ago : S.inFuture, { d: body });
+  const signed = (n) => t(ms < 0 ? S.ago : S.inFuture, { d: n });
+  if (minutes < 60) return t(S.minutes, { n: signed(Math.round(minutes)) });
+  if (minutes < 1440) return t(S.hours, { n: signed(Math.round(minutes / 60)) });
+  if (minutes < 1440 * 90) return t(S.days, { n: signed(Math.round(minutes / 1440)) });
+  if (minutes < 1440 * 730) return t(S.months, { n: signed(Math.round(minutes / (1440 * 30.44))) });
+  return t(S.years, { n: signed(Math.round(minutes / (1440 * 365.25))) });
 }
 
 /** The phone's time line up to 480 px: the readout with shortOff for its distance from now. */
