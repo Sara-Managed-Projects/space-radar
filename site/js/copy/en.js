@@ -812,6 +812,19 @@ export const COPY = {
     live: 'LIVE · {when}',
     held: '{when} · held',
     away: '{when} · {off}',
+    // The phone's time line under the search (ui/timepill.js pillShortText), up to 480 px wide: how far from now in the
+    // pill's own short units. "15 DEC 22:04 UTC · in less than a minute" was cut at 390 px (2026-12-15), and German,
+    // Spanish and a date a year on were longer still. Under a minute has no sign: which way does not matter there.
+    short: {
+      lessThanAMinute: '<1 min',
+      minutes: '{n} min',
+      hours: '{n} h',
+      days: '{n} d',
+      months: '{n} mo',
+      years: '{n} y',
+      inFuture: '+{d}',
+      ago: '−{d}',
+    },
     unknown: 'Time unknown',
     prev: '‹',
     next: '›',

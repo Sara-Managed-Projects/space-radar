@@ -5603,6 +5603,39 @@ html.sr-phone.sr-hud .sr-rail__btn--more {
   box-shadow: inset 0 0 0 1.5px var(--sr-ember);
 }
 
+.sr-liveline__short {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  /* timechip: at 390 px the line read "15 DEC 22:04 UTC · in less than a minut", cut at the screen's edge (2026-12-15),
+     and German and a date a year on were longer still. Up to 480 px it says how far from now in the pill's short units
+     ("· +6 h", "· <1 min", ui/timepill.js pillShortText), which fit at 390 in every language
+     (tests/test_timechip_fit.mjs). The words stay in the line for a screen reader, clipped as .sr-hidden-text is. A
+     line that still would not fit (a 320 px phone, a large text setting) wraps inside its glass, never off the screen. */
+  html.sr-phone .sr-liveline {
+    position: relative;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  html.sr-phone .sr-liveline__short {
+    display: inline;
+    min-width: 0;
+  }
+
+  html.sr-phone .sr-liveline__words {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 /* ONE CLOCK ON SCREEN. The pill says the time whenever it is up; the line under the search says it
    only while the pill is not (a card open), so the phone never shows "LIVE · 02 OCT 07:20 UTC"
    twice. Driven by the state the shell and the sheet already write on <html> (`sr-card-open`,

@@ -4,7 +4,8 @@
 //           setUnit(u), goTo(ms), step(dir), toLive(), words(), onPaint(fn), setEventStep(fn) }
 // Also exported, pure, for tests/test_shell.mjs:
 //   PILL_RATES, nextRate(rate), stepMs(rate), clampToWindow(tMs, anchorMs, fromMs), pillText(state),
-//   PILL_UNITS, UNIT_MS, nextUnit(unit), SCRUB_BACK_MS, SCRUB_FORWARD_MS, FINE_MS
+//   PILL_UNITS, UNIT_MS, nextUnit(unit), SCRUB_BACK_MS, SCRUB_FORWARD_MS, FINE_MS, shortOff(deltaMs),
+//   pillShortText(state) (tests/test_timechip_fit.mjs)
 //
 // WHY. The clock was the fourth section of a 3 800 px column: a UTC line, a local line, Play,
 // Now, six speed buttons and a range slider, found by scrolling past the trips and the layers.
@@ -110,15 +111,37 @@ export function clampToWindow(tMs, anchorMs, fromMs) {
  * The readout's words. Pure. `state` = {tMs, live, rate, anchorMs}. Live: "LIVE · 29 SEP 21:14 UTC";
  * otherwise the shown instant and how far it is from the anchor: "30 SEP 03:40 UTC · in 6 hours".
  */
-export function pillText(state) {
+export function pillText(state, short = false) {
   const s = state || {};
   if (!Number.isFinite(s.tMs)) return COPY.timePill.unknown;
   const when = timeText.pillUtc(s.tMs, s.live ? undefined : s.anchorMs);
   if (s.live) return t(COPY.timePill.live, { when });
   if (s.rate === 0) return t(COPY.timePill.held, { when });
-  const off = Number.isFinite(s.anchorMs) ? inWords(s.tMs - s.anchorMs) : '';
+  const off = Number.isFinite(s.anchorMs) ? (short ? shortOff : inWords)(s.tMs - s.anchorMs) : '';
   return off ? t(COPY.timePill.away, { when, off }) : when;
 }
+
+/**
+ * How far from now in the pill's short units (COPY.timePill.short): "+6 h", "−3 d", "<1 min". Pure. The same steps as
+ * inWords (copy/en.js), so the short line and the pill never disagree about which unit a distance is in.
+ */
+export function shortOff(deltaMs) {
+  const ms = Number(deltaMs);
+  if (!Number.isFinite(ms)) return '';
+  const S = COPY.timePill.short;
+  const minutes = Math.abs(ms) / 60000;
+  if (minutes < 1) return S.lessThanAMinute;
+  let body;
+  if (minutes < 60) body = t(S.minutes, { n: Math.round(minutes) });
+  else if (minutes < 1440) body = t(S.hours, { n: Math.round(minutes / 60) });
+  else if (minutes < 1440 * 90) body = t(S.days, { n: Math.round(minutes / 1440) });
+  else if (minutes < 1440 * 730) body = t(S.months, { n: Math.round(minutes / (1440 * 30.44)) });
+  else body = t(S.years, { n: Math.round(minutes / (1440 * 365.25)) });
+  return t(ms < 0 ? S.ago : S.inFuture, { d: body });
+}
+
+/** The phone's time line up to 480 px: the readout with shortOff for its distance from now. */
+export const pillShortText = (state) => pillText(state, true);
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -198,7 +221,11 @@ export function createTimePill(ctx, host) {
   const lineDot = el('span', 'sr-time__dot');
   lineDot.setAttribute('aria-hidden', 'true');
   const lineWords = el('span', 'sr-liveline__words');
-  line.append(lineDot, lineWords);
+  // The same line in short units (pillShortText), drawn instead of the words up to 480 px (css/ui.css, "timechip"):
+  // the words were cut at 390 (2026-12-15). Hidden from a screen reader, which keeps reading the words.
+  const lineShort = el('span', 'sr-liveline__short');
+  lineShort.setAttribute('aria-hidden', 'true');
+  line.append(lineDot, lineWords, lineShort);
   if (lineHost) lineHost.appendChild(line);
 
   let anchorMs = safeNow();
@@ -220,6 +247,8 @@ export function createTimePill(ctx, host) {
     const text = pillText({ tMs, live: liveNow, rate, anchorMs });
     if (words.textContent !== text) words.textContent = text;
     if (lineWords.textContent !== text) lineWords.textContent = text;
+    const shortText = pillShortText({ tMs, live: liveNow, rate, anchorMs });
+    if (lineShort.textContent !== shortText) lineShort.textContent = shortText;
     line.classList.toggle('is-away', !liveNow);
     root.classList.toggle('is-live', liveNow);
     root.classList.toggle('is-away', !liveNow);
