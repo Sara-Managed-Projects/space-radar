@@ -50,6 +50,8 @@ function texts(code) {
       day: timeText.utcDay(${A}),
       live: tp.pillText({ tMs: ${A}, live: true, rate: 1, anchorMs: ${A} }),
       away: tp.pillShortText({ tMs: ${FAR}, live: false, rate: 1, anchorMs: ${A} }),
+      on: tp.shortOff(${FAR - A}),
+      back: tp.shortOff(${-3 * 86400e3}),
     }));`;
   return JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', body], { encoding: 'utf8' }).trim().split('\n').pop());
 }
@@ -114,6 +116,33 @@ for (const [code, want] of Object.entries(RTL_FORMS)) {
   check(r.live.includes(r.near) && r.away.startsWith(r.far), `${code}: the live pill and the short line carry the readout whole`);
 }
 
+// The short line's signed distance in he and ar (left open in #1732): "+11 חוד׳" was drawn "11+ חוד׳", the sign at the
+// number's right, because a leading sign in a right-to-left run takes the run's direction. The signed number is now a
+// left-to-right isolate, the unit after it outside: drawn, the sign is left of the digits and the unit left of the
+// number, read after it. The minus is U+2212, as in the other languages. tests/probes/look/timechip.js measures it.
+/** The sign and the digits together in a left-to-right isolate, and the unit's letters outside it. */
+function signedLtr(text) {
+  const chars = isolated(text);
+  if (!chars) return false;
+  const s = chars.map(([ch]) => ch).join('');
+  const m = /^([+\u2212])(\d+) /u.exec(s);
+  return !!m && chars.slice(0, m[0].length - 1).every(([, dir]) => dir === 'ltr') && chars.slice(m[0].length).every(([ch, dir]) => !RTL.test(ch) || dir === '');
+}
+check(!signedLtr('+11 חוד׳') && !signedLtr('−3 ימ׳'), 'the rule passes the short forms of #1730: it measures nothing');
+check(!signedLtr(`${LRI}+11 חוד׳${PDI}`), 'the rule passes the unit inside the left-to-right isolate (drawn "+11" with the unit on its right)');
+const SIGNED = {
+  he: { on: `${LRI}+11${PDI} חוד׳`, back: `${LRI}\u22123${PDI} ימ׳` },
+  ar: { on: `${LRI}+11${PDI} شهر`, back: `${LRI}\u22123${PDI} يوم` },
+};
+for (const [code, want] of Object.entries(SIGNED)) {
+  const r = texts(code);
+  for (const k of ['on', 'back']) {
+    check(r[k] === want[k], `${code}, ${k}: the short distance is ${JSON.stringify(want[k])}, not ${JSON.stringify(r[k])}`);
+    check(signedLtr(r[k]), `${code}, ${k}: the sign and the number are not one left-to-right isolate: ${JSON.stringify(r[k])}`);
+  }
+  check(r.away === `${r.far} · ${want.on}`, `${code}: the phone's line a year on is the readout, then the signed distance: ${JSON.stringify(r.away)}`);
+}
+
 // The eight others are as they were.
 const SAME = {
   en: ['15 DEC 22:04 UTC', '20 NOV 2027 22:04 UTC', '15 Dec'],
@@ -125,14 +154,22 @@ const SAME = {
   uk: ['15 ГРУД 22:04 UTC', '20 ЛИСТ 2027 22:04 UTC', '15 груд.'],
   hi: ['15 दिस॰ 22:04 UTC', '20 नव॰ 2027 22:04 UTC', '15 दिस॰'],
 };
+// And their short distances, a year on and three days back, as #1730 made them (zh above).
+const SAME_SHORT = {
+  en: ['+11 mo', '\u22123 d'], es: ['+11 meses', '\u22123 d'], fr: ['+11 mois', '\u22123 j'], de: ['+11 Mon.', '\u22123 Tg.'],
+  pt: ['+11 meses', '\u22123 d'], ru: ['+11 мес.', '\u22123 дн.'], uk: ['+11 міс.', '\u22123 дн.'], hi: ['+11 महीने', '\u22123 दिन'],
+  zh: ['+11个月', '\u22123天'],
+};
 for (const [code, [near, far, day]] of Object.entries(SAME)) {
   const r = texts(code);
   check(r.near === near && r.far === far && r.day === day, `${code}: changed: ${JSON.stringify([r.near, r.far, r.day])}, was ${JSON.stringify([near, far, day])}`);
+  check(r.on === SAME_SHORT[code][0] && r.back === SAME_SHORT[code][1], `${code}: the short distance changed: ${JSON.stringify([r.on, r.back])}, was ${JSON.stringify(SAME_SHORT[code])}`);
 }
+check(zh.on === SAME_SHORT.zh[0] && zh.back === SAME_SHORT.zh[1], `zh: the short distance changed: ${JSON.stringify([zh.on, zh.back])}`);
 
 if (problems.length) {
   console.error(problems.map((p) => '  - ' + p).join('\n'));
   console.error(`test_pill_date_locales: ${problems.length} problem(s)`);
   process.exit(1);
 }
-console.log('test_pill_date_locales: zh writes 12月15日, he and ar read right to left with the time left to right, the other eight are unchanged');
+console.log('test_pill_date_locales: zh writes 12月15日, he and ar read right to left with the time and the signed distance left to right, the other eight are unchanged');
