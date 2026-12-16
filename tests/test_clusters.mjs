@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { heldHere, readHeld, skipHeld } from './helpers/held.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { CLUSTERS, eclDirection, clusterMembers, drawnPositions, depthOf } = await import(join(ROOT, 'site/js/scene/clusters.js'));
@@ -84,12 +85,15 @@ check(rec && typeof rec.meta.departure === 'string' && rec.meta.departure.includ
 
 // 5. Their Gaia members (internal spec 0076 W3-a, scene/deep/globular.js): every cluster gathered here has them, and
 // the members' file leaves out the stars this file gathers, so no star is drawn twice.
-const MAN = JSON.parse(readFileSync(join(ROOT, 'held/gaia/clusters.json'), 'utf8'));
-for (const c of CLUSTERS) {
-  const row = MAN.open.find((o) => o.id === c.id);
-  check(row && row.count > 100, `${c.id}: its Gaia members are in held/gaia/clusters.json (${row ? row.count : 0})`);
-  check(row && row.inHyg > 0, `${c.id}: the members the map's own catalogue holds are left out of the file (${row ? row.inHyg : 0})`);
-}
+// The members' file is held (the Gaia hold; tests/helpers/held.mjs): this part runs where it is.
+if (heldHere('clusters.json')) {
+  const MAN = JSON.parse(readHeld('clusters.json', 'utf8'));
+  for (const c of CLUSTERS) {
+    const row = MAN.open.find((o) => o.id === c.id);
+    check(row && row.count > 100, `${c.id}: its Gaia members are in the held clusters.json (${row ? row.count : 0})`);
+    check(row && row.inHyg > 0, `${c.id}: the members the map's own catalogue holds are left out of the file (${row ? row.inHyg : 0})`);
+  }
+} else skipHeld('clusters part 5, the gathered clusters\' Gaia members (clusters.json)');
 
 if (problems.length) { console.error(`clusters: ${problems.length} problem(s)\n  - ` + problems.join('\n  - ')); process.exit(1); }
 console.log(`clusters ok: ${pleiads.length} Pleiades stars gathered from a ${Math.round(spread)} light-year streak, ${bees.length} Beehive and ${south.length} Southern Pleiades stars gathered, ${hyads.length} Hyades stars left in place`);

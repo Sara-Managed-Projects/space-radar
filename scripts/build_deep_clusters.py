@@ -58,9 +58,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DSO = ROOT / "site" / "data" / "dso.json"
 STARS = ROOT / "site" / "data" / "stars3d.bin"
-OUT_JSON = ROOT / "held" / "gaia" / "clusters.json"
-OUT_BIN = ROOT / "held" / "gaia" / "clusters.bin"
-GLOBULAR_MEMBERS = ROOT / "held" / "gaia" / "globular-members.json"  # scripts/build_globular_members.py (run it first; optional)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _held import absent, held_dir, skip  # noqa: E402  the held Gaia data lives outside the repository (scripts/_held.py)
+OUT_JSON = held_dir() / "clusters.json"  # held (Gaia hold): written outside the repository, scripts/_held.py
+OUT_BIN = held_dir() / "clusters.bin"
+GLOBULAR_MEMBERS = held_dir() / "globular-members.json"  # scripts/build_globular_members.py (run it first; optional)
 DEFAULT_CACHE = Path.home() / "space-radar-handoff" / "release-1.2" / "W3-a" / "cache"
 ASU = "https://vizier.cds.unistra.fr/viz-bin/asu-tsv"
 UA = "space-radar (https://github.com/Sara-Managed-Projects/space-radar)"
@@ -317,9 +319,8 @@ def write(manifest: dict, binary: bytes) -> None:
 
 def check() -> int:
     problems = []
-    if not OUT_JSON.exists() or not OUT_BIN.exists():
-        print("clusters: the files are missing", file=sys.stderr)
-        return 1
+    if absent(OUT_JSON, OUT_BIN):
+        return skip("clusters")
     man = json.loads(OUT_JSON.read_text())
     b = OUT_BIN.read_bytes()
     magic, version, count, stride = struct.unpack_from("<4sIII", b, 0)

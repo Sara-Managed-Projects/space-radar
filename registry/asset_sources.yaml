@@ -400,6 +400,9 @@ sources:
     offline: shipped
     checked: 2026-10-06
 
+  # A `held/gaia/` pin (here and in the rows below) names a held Gaia-derived file. While the hold lasts it is kept in the
+  # internal repository, not in this one: scripts/check_registry.py hashes it where SPACE_RADAR_HELD_GAIA points
+  # (scripts/_held.py) and takes its absence here as the hold.
   - id: esa-gaia
     name: ESA Gaia archive (Gaia DR3), read by scripts/build_deep_lmc.py
     match: ["https://gea.esac.esa.int/"]
@@ -412,7 +415,7 @@ sources:
     cost: none
     offline: shipped
     checked: 2026-12-13
-    hold: "Held OFF on every surface since 2026-12-13 until ESA answers a commercial-use request (data.licences@esa.int): site/js/data/safe.js GAIA_HOLD = deep clusters and localdust, heroes lmc and smc, catalogue part catalogue-oc. Their data files (catalogue-oc, clusters, globular-members, localdust, lmc-density, smc-density) sit in held/gaia/, neither deployed nor in the release zip (moved 2026-12-16; tests/test_release_zip.py item 7 holds it). The licence page and the ESDC terms read again 2026-12-13: CC BY-NC 3.0 IGO; commercial use includes use that directly or indirectly generates a financial gain. Note: side-session-notes gaia-licence-2026-12-13.md (legal). Lift a layer only with ESA's written answer recorded here."
+    hold: "Held OFF on every surface since 2026-12-13 until ESA answers a commercial-use request (data.licences@esa.int): site/js/data/safe.js GAIA_HOLD = deep clusters and localdust, heroes lmc and smc, catalogue part catalogue-oc. Their data files (catalogue-oc, clusters, globular-members, localdust, lmc-density, smc-density) are kept in the internal repository while held (its held/gaia/ folder; out of this repository since 2026-12-16), neither deployed nor in the release zip; the build scripts write them outside this tree (scripts/_held.py), and tests/test_release_zip.py item 7 holds it. The licence page and the ESDC terms read again 2026-12-13: CC BY-NC 3.0 IGO; commercial use includes use that directly or indirectly generates a financial gain. Note: side-session-notes gaia-licence-2026-12-13.md (legal). Lift a layer only with ESA's written answer recorded here."
     pins:
       - {file: held/gaia/lmc-density.bin, sha256: e18e52449d5a904912d9d60df14fdbac71edc895b3ca35a50312591642c1ad47}
   # 0076 W3-a

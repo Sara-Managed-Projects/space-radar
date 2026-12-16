@@ -2227,7 +2227,8 @@ ESA distributes under CC BY-NC 3.0 IGO. Space Radar sells optional plans, so thi
 ESA's terms count use that "directly or indirectly generates a financial gain". We have asked ESA for
 permission (data.licences@esa.int). Until it answers, those layers are **held off on every surface**
 (`site/js/data/safe.js` `GAIA_HOLD`; `registry/asset_sources.yaml`, row `esa-gaia`, `hold:`), and
-their data is neither deployed nor in the release download (the files sit in `held/gaia/`). They will be removed or
+their data is neither deployed nor in the release download, nor in this repository: while the hold lasts the files are kept
+in the internal repository. They will be removed or
 replaced if permission is not given. They are also excluded from the Ultra commercial licence and
 the commercial-safe view. Credit: ESA/Gaia/DPAC.
 AT-HYG is a compilation its author publishes under CC BY-SA 4.0, as he does the HYG database of
