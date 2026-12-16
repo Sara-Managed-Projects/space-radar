@@ -464,24 +464,27 @@ const pillFmt = new Intl.DateTimeFormat(PILL_LOCALE, { // 0077 W1-e
   hourCycle: 'h23',
   timeZone: 'UTC',
 });
-// #1731. Chinese has no month word to set in capitals: its `month` part is "12" and the 月 and 日 are literals,
-// so "{day} {month}" read "15 12". A locale whose month is a number gets its own whole date from Intl instead:
-// "12月15日", and "2027年11月20日" when the year is written.
+// #1731. Chinese has no month word to set in capitals: its `month` part is "12" and the 月 and 日 are literals, so
+// "{day} {month}" read "15 12". A locale whose month is a number takes Intl's own whole date: "12月15日", and
+// "2027年11月20日" when the year is written.
+// Hebrew and Arabic are read right to left: inside the pill's left-to-right run the month took the year and the
+// time after it into a reversed run ("21 12:12 2027 נוב׳"), and even in order a reader going right to left met
+// the year before the day. Their date is put in a right-to-left isolate (U+2067 ... U+2069): the day at the right
+// edge, then the month, then the year, each number left to right inside itself. The time beside it is the language's
+// `when` template's (he.js, ar.js: the whole readout is a right-to-left run, the time a left-to-right one inside it).
+// The month is pillFmt's short one ("נוב׳"), not Intl's whole Hebrew date ("21 בנוב׳ 2027"): one letter more put
+// the time on a second line and the distance on a third on a phone's launch day (390 px, beside the launch chip).
 const pillDayFmt = new Intl.DateTimeFormat(PILL_LOCALE, { month: 'short', day: 'numeric', timeZone: 'UTC' }); // 0077 W1-e
 const pillYearDayFmt = new Intl.DateTimeFormat(PILL_LOCALE, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }); // 0077 W1-e
-// #1731. A Hebrew or Arabic month inside the pill's left-to-right run took the year and the time after it into
-// its own right-to-left run, and the bidi algorithm drew them reversed ("21 11:17 2027 נוב׳ UTC"). The month goes
-// in a first-strong isolate (U+2068 ... U+2069): outside it counts as a neutral, so the day, the month, the year
-// and the time stay in their order; inside, the word is drawn the right way round.
 const RTL_LETTERS = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
-/** The pill's date, from pillFmt's parts: "29 SEP", "20 NOV 2027", "12月15日", or the month isolated in he and ar. */
+/** The pill's date, from pillFmt's parts: "29 SEP", "20 NOV 2027", "12月15日", or a right-to-left isolate in he and ar. */
 function pillDate(parts, ms, far, upper) {
   if (/^\d+$/.test(parts.month || '')) return (far ? pillYearDayFmt : pillDayFmt).format(new Date(ms));
   let month = String(parts.month || '');
   if (upper) month = month.toUpperCase().replace(/\.$/, ''); // 1.6.3: de, ru, uk write "NOV."; the pill has no room for the point
-  if (RTL_LETTERS.test(month)) month = `\u2068${month}\u2069`;
   const day = `${parts.day} ${month}`;
-  return far ? `${day} ${new Date(ms).getUTCFullYear()}` : day;
+  const date = far ? `${day} ${new Date(ms).getUTCFullYear()}` : day;
+  return RTL_LETTERS.test(month) ? `\u2067${date}\u2069` : date;
 }
 
 export const timeText = {

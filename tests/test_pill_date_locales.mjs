@@ -2,16 +2,19 @@
 //
 // 2026-12-15, found in #1730's pictures. Chinese: pillUtc set "{day} {month}" from Intl's parts, and a Chinese month
 // part is the number alone ("12"; the 月 and 日 are literals), so the pill read "15 12 22:04 UTC". Hebrew and Arabic:
-// the date sits in a left-to-right isolate (the `when` template, U+2066 ... U+2069), but the month word is
-// right to left, so it took the year and the time after it into its own run and the bidi algorithm drew them
-// reversed. copy/en.js pillDate now gives Chinese Intl's own whole date ("12月15日") and puts a right-to-left month
-// in a first-strong isolate (U+2068 ... U+2069).
+// the date sat in a left-to-right isolate (the `when` template, U+2066 ... U+2069), the right-to-left month took the year
+// and the time after it into its own run, and they were drawn reversed ("21 12:12 2027 נוב׳"). Put in order left to
+// right, it was still wrong for its reader, who goes right to left and met the year before the day.
 //
-// HOW ORDER IS HELD WITHOUT A BROWSER. In the Unicode bidi algorithm an isolate counts as one neutral to the text
-// around it. At the top level of the pill's left-to-right isolate, then, there must be no right-to-left letter:
-// what is left is digits, Latin, spaces and punctuation, and digits after the isolate's start (or after a Latin
-// letter) resolve left to right (rule W7), so the day, the month, the year, the time and "UTC" are drawn in the
-// order they are written. The old string fails this rule, which is checked too.
+// NOW. Chinese takes Intl's own whole date (copy/en.js pillDate): "12月15日". In he and ar the date ("21 נוב׳ 2027",
+// "21 نوفمبر 2027") is a right-to-left isolate (U+2067), and the `when` template is
+// a right-to-left isolate with the time a left-to-right one inside it: drawn, the day is at the right edge, then the
+// month, then the year, then "22:04 UTC", each number left to right inside itself.
+//
+// HOW. This test holds the strings and their isolates: every right-to-left letter's innermost isolate is right to left,
+// and the time's is left to right. Where the glyphs are drawn is measured in Chrome by the probe
+// tests/probes/look/timechip.js (Range.getClientRects: the day to the right of the month, the month to the right of
+// the year, the year to the right of the time), at 390 and 1440; its numbers are in the PR.
 //
 // The other eight languages are pinned to the forms they had: nothing in them changed.
 //
@@ -53,29 +56,36 @@ function texts(code) {
 
 const RTL = /[֐-ࣿיִ-﷿ﹰ-﻿]/u;
 const LRI = '⁦';
+const RLI = '⁧';
 const PDI = '⁩';
 
-/** The text at the top level of the first left-to-right isolate, nested isolates taken out; null if there is none. */
-function ltrTopLevel(text) {
-  const s = String(text);
-  const start = s.indexOf(LRI);
-  if (start < 0) return null;
-  let depth = 0;
-  let out = '';
-  for (const ch of s.slice(start + 1)) {
-    if (/[⁦-⁨]/u.test(ch)) { depth += 1; continue; }
-    if (ch === PDI) { if (depth === 0) return out; depth -= 1; continue; }
-    if (depth === 0) out += ch;
+/** Each character with the direction of its innermost isolate ('ltr', 'rtl', or '' outside any); null if unbalanced. */
+function isolated(text) {
+  const stack = [];
+  const out = [];
+  for (const ch of String(text)) {
+    if (ch === LRI) stack.push('ltr');
+    else if (ch === RLI) stack.push('rtl');
+    else if (ch === '⁨') stack.push('fsi');
+    else if (ch === PDI) { if (!stack.length) return null; stack.pop(); }
+    else out.push([ch, stack.length ? stack[stack.length - 1] : '']);
   }
-  return null; // never closed
+  return stack.length ? null : out;
 }
-const readsInOrder = (text) => {
-  const top = ltrTopLevel(text);
-  return top !== null && !RTL.test(top);
-};
+/** A right-to-left letter only inside a right-to-left isolate; the time inside a left-to-right one; the whole a right-to-left isolate. */
+function rtlReadout(text) {
+  const s = String(text);
+  const chars = isolated(s);
+  if (!chars || !s.startsWith(RLI)) return false;
+  if (chars.some(([ch, dir]) => RTL.test(ch) && dir !== 'rtl')) return false;
+  const m = /\d{2}:\d{2}/.exec(chars.map(([ch]) => ch).join(''));
+  if (!m) return false;
+  return chars.slice(m.index, m.index + 5).every(([, dir]) => dir === 'ltr');
+}
 
-// The rule can fail: the pill's Hebrew date before #1731.
-check(!readsInOrder('⁦' + '15 דצמ׳ 22:04 UTC' + PDI), 'the order rule passes the reversed Hebrew date of #1731: it measures nothing');
+// The rule can fail: the pill's Hebrew date before #1731, and the left-to-right fix first proposed for it.
+check(!rtlReadout(LRI + '15 דצמ׳ 22:04 UTC' + PDI), 'the rule passes the reversed Hebrew date of #1731: it measures nothing');
+check(!rtlReadout(LRI + '15 ⁨דצמ׳' + PDI + ' 22:04 UTC' + PDI), 'the rule passes the date laid left to right');
 
 // Chinese.
 const zh = texts('zh');
@@ -90,16 +100,18 @@ check(zh.live.includes('12月15日 22:04 UTC'), `zh: the live pill carries the d
 check(zh.away === '2027年11月20日 22:04 UTC · +11个月', `zh: the phone's short line a year on is "2027年11月20日 22:04 UTC · +11个月", not "${zh.away}"`);
 
 // Hebrew and Arabic.
-for (const code of ['he', 'ar']) {
+const RTL_FORMS = {
+  he: { near: `${RLI}${RLI}15 דצמ׳${PDI} ${LRI}22:04 UTC${PDI}${PDI}`, far: `${RLI}${RLI}20 נוב׳ 2027${PDI} ${LRI}22:04 UTC${PDI}${PDI}`, day: `${RLI}15 דצמ׳${PDI}` },
+  ar: { near: `${RLI}${RLI}15 ديسمبر${PDI} ${LRI}22:04 UTC${PDI}${PDI}`, far: `${RLI}${RLI}20 نوفمبر 2027${PDI} ${LRI}22:04 UTC${PDI}${PDI}`, day: `${RLI}15 ديسمبر${PDI}` },
+};
+for (const [code, want] of Object.entries(RTL_FORMS)) {
   const r = texts(code);
   check(r.lang === code, `${code}: the page did not take the language (${r.lang})`);
-  for (const k of ['near', 'jan', 'far', 'live', 'away']) {
-    check(readsInOrder(r[k]), `${code}, ${k}: a right-to-left letter sits in the pill's left-to-right run and reorders it: "${r[k]}"`);
-    const top = ltrTopLevel(r[k]) || '';
-    check(/^\d{2} +\d{2}:\d{2} UTC$/.test(top.replace(/ \d{4}(?= )/, '')), `${code}, ${k}: the run is day, month, [year,] time, UTC: "${top}"`);
-  }
-  check(/ 2027 22:04 UTC/.test(r.far), `${code}: a year on writes the year after the month: "${r.far}"`);
-  check(RTL.test(r.day) && /^\d{2} ⁨[^⁩]+⁩$/u.test(r.day), `${code}: the tape's day isolates its month: "${r.day}"`);
+  for (const k of ['near', 'far', 'day']) check(r[k] === want[k], `${code}, ${k}: ${JSON.stringify(r[k])}, not ${JSON.stringify(want[k])}`);
+  check(/^\D*05 \S+ 03:04/.test(r.jan.replace(/[\u2066-\u2069]/gu, '')), `${code}: a one-digit day is two digits, as in the other languages ("${r.jan}")`);
+  for (const k of ['near', 'jan', 'far']) check(rtlReadout(r[k]), `${code}, ${k}: not a right-to-left date with the time left to right: ${JSON.stringify(r[k])}`);
+  // The readout's words put the rest of the line after it, to its left: the date first for the reader.
+  check(r.live.includes(r.near) && r.away.startsWith(r.far), `${code}: the live pill and the short line carry the readout whole`);
 }
 
 // The eight others are as they were.
@@ -123,4 +135,4 @@ if (problems.length) {
   console.error(`test_pill_date_locales: ${problems.length} problem(s)`);
   process.exit(1);
 }
-console.log('test_pill_date_locales: zh writes 12月15日, he and ar keep the date in order, the other eight are unchanged');
+console.log('test_pill_date_locales: zh writes 12月15日, he and ar read right to left with the time left to right, the other eight are unchanged');

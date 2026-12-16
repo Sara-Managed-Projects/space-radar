@@ -101,8 +101,16 @@ html[dir='rtl'] .sr-skip { left: auto; right: var(--sp-2); }
 /* --- what stays left to right --------------------------------------------------------------------------------- */
 
 /* The clock pill, the time tape and every figure with its unit: isolated so a Hebrew or Arabic word beside them cannot reorder them. */
-html[dir='rtl'] :is(.sr-time, .sr-time__read, .sr-time__words, .sr-tape, .sr-skytime, .sr-tag) {
+html[dir='rtl'] :is(.sr-time, .sr-time__read, .sr-tape, .sr-skytime, .sr-tag) {
   direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* #1731: but the readout's words are a sentence a Hebrew or Arabic reader reads right to left ("{when} · in 11 months"),
+   so they run right to left. The date and the time order themselves: the `when` template (he.js, ar.js) is a
+   right-to-left isolate with the time left to right inside it, and the date is Intl's (copy/en.js pillDate). */
+html[dir='rtl'] .sr-time__words {
+  direction: rtl;
   unicode-bidi: isolate;
 }
 
