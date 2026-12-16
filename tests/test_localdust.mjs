@@ -9,7 +9,6 @@
 //    frame turn keeps lengths; the Galactic plane's thickness shows in the points (Z spread narrower than X and Y).
 // 4. The layer with a real three.js: one draw call, off with the camera at home, whole when the camera has left the neighbourhood,
 //    off again far out, off under Eye and for a probe's before shot, the layer is listed in DEEP_LAYERS on the stellar rung only.
-import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { heldHere, readHeld, skipHeld } from './helpers/held.mjs';
