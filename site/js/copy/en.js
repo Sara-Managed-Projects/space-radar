@@ -464,6 +464,25 @@ const pillFmt = new Intl.DateTimeFormat(PILL_LOCALE, { // 0077 W1-e
   hourCycle: 'h23',
   timeZone: 'UTC',
 });
+// #1731. Chinese has no month word to set in capitals: its `month` part is "12" and the 月 and 日 are literals,
+// so "{day} {month}" read "15 12". A locale whose month is a number gets its own whole date from Intl instead:
+// "12月15日", and "2027年11月20日" when the year is written.
+const pillDayFmt = new Intl.DateTimeFormat(PILL_LOCALE, { month: 'short', day: 'numeric', timeZone: 'UTC' }); // 0077 W1-e
+const pillYearDayFmt = new Intl.DateTimeFormat(PILL_LOCALE, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }); // 0077 W1-e
+// #1731. A Hebrew or Arabic month inside the pill's left-to-right run took the year and the time after it into
+// its own right-to-left run, and the bidi algorithm drew them reversed ("21 11:17 2027 נוב׳ UTC"). The month goes
+// in a first-strong isolate (U+2068 ... U+2069): outside it counts as a neutral, so the day, the month, the year
+// and the time stay in their order; inside, the word is drawn the right way round.
+const RTL_LETTERS = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
+/** The pill's date, from pillFmt's parts: "29 SEP", "20 NOV 2027", "12月15日", or the month isolated in he and ar. */
+function pillDate(parts, ms, far, upper) {
+  if (/^\d+$/.test(parts.month || '')) return (far ? pillYearDayFmt : pillDayFmt).format(new Date(ms));
+  let month = String(parts.month || '');
+  if (upper) month = month.toUpperCase().replace(/\.$/, ''); // 1.6.3: de, ru, uk write "NOV."; the pill has no room for the point
+  if (RTL_LETTERS.test(month)) month = `\u2068${month}\u2069`;
+  const day = `${parts.day} ${month}`;
+  return far ? `${day} ${new Date(ms).getUTCFullYear()}` : day;
+}
 
 export const timeText = {
   utcTime: (ms) => utcTimeFmt.format(new Date(ms)),
@@ -496,9 +515,8 @@ export const timeText = {
     // More than half a year from now the year is the point: "05 MAR 12:05" for Voyager at Jupiter
     // would read as last spring (the Roadster mistake, dateNear above).
     const far = Number.isFinite(nowMs) && Math.abs(ms - nowMs) > 180 * 86400e3;
-    const day = `${parts.day} ${String(parts.month || '').toUpperCase().replace(/\.$/, '')}`; // 1.6.3: de, ru, uk write "NOV."; the pill has no room for the point
     return t(COPY.timePill.when, {
-      date: far ? `${day} ${new Date(ms).getUTCFullYear()}` : day,
+      date: pillDate(parts, ms, far, true),
       time: `${parts.hour === '24' ? '00' : parts.hour}:${parts.minute}`,
     });
   },
@@ -514,7 +532,7 @@ export const timeText = {
   utcDay: (ms) => {
     const parts = {};
     for (const p of pillFmt.formatToParts(new Date(ms))) parts[p.type] = p.value;
-    return `${parts.day} ${parts.month || ''}`;
+    return pillDate(parts, ms, false, false);
   },
   timeZoneName: () => {
     try {
