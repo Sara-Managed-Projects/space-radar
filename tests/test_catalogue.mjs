@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { heldHere, readHeld, skipHeld } from './helpers/held.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const JS = join(ROOT, 'site/js');
@@ -28,40 +29,45 @@ const { parseDso } = await import(join(JS, 'data/parsers.js'));
 const problems = [];
 const check = (ok, msg) => { if (!ok) problems.push(msg); };
 const file = (name) => { const b = readFileSync(join(ROOT, 'site/data/deep', name)); return { b, ab: b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) }; };
-const heldFile = (name) => { const b = readFileSync(join(ROOT, 'held/gaia', name)); return { b, ab: b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) }; };  // the Gaia-only open clusters, held off the deploy since 2026-12-13 (data/safe.js GAIA_HOLD)
+// The second file, Hunt & Reffert's Gaia-only open clusters, is held (the Gaia hold, data/safe.js GAIA_HOLD; tests/helpers/held.mjs):
+// where it is, every check below runs on both files; without it the OpenNGC file is checked alone, as the map loads it while
+// the hold lasts (buildTable(main, null)), and each check of the second file says SKIP.
+const HAVE = heldHere('catalogue-oc.bin', 'catalogue-oc.json');
+const heldFile = (name) => { const b = readHeld(name); return { b, ab: b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) }; };  // the Gaia-only open clusters, held off the deploy since 2026-12-13 (data/safe.js GAIA_HOLD)
 
 // ---- 1. the files ----------------------------------------------------------------------------------
-const mainF = file('catalogue.bin'), ocF = heldFile('catalogue-oc.bin');
+const mainF = file('catalogue.bin'), ocF = HAVE ? heldFile('catalogue-oc.bin') : null;
 const MAIN = JSON.parse(readFileSync(join(ROOT, 'site/data/deep/catalogue.json'), 'utf8'));
-const OC = JSON.parse(readFileSync(join(ROOT, 'held/gaia/catalogue-oc.json'), 'utf8'));
-check(createHash('sha256').update(mainF.b).digest('hex') === MAIN.sha256 && createHash('sha256').update(ocF.b).digest('hex') === OC.sha256, 'the manifests\' sha256 are the files\'');
-const mainTile = C.parseTile(mainF.ab), ocTile = C.parseTile(ocF.ab);
-check(mainTile.count === MAIN.count && MAIN.names.length === MAIN.count && ocTile.count === OC.count && OC.names.length === OC.count, 'each manifest counts its file');
-const raw = mainF.b.length + ocF.b.length + readFileSync(join(ROOT, 'site/data/deep/catalogue.json')).length + readFileSync(join(ROOT, 'held/gaia/catalogue-oc.json')).length;
-check(raw <= BUDGETS.deep_catalogue_bytes, `the four files are within the budget (${raw} B of ${BUDGETS.deep_catalogue_bytes}; registry/budgets.yaml deep_catalogue_bytes)`);
+const OC = HAVE ? JSON.parse(readHeld('catalogue-oc.json', 'utf8')) : null;
+if (!HAVE) skipHeld('catalogue, the checks of the second file, the Gaia-only open clusters (catalogue-oc.bin, catalogue-oc.json)');
+check(createHash('sha256').update(mainF.b).digest('hex') === MAIN.sha256 && (!HAVE || createHash('sha256').update(ocF.b).digest('hex') === OC.sha256), 'the manifests\' sha256 are the files\'');
+const mainTile = C.parseTile(mainF.ab), ocTile = HAVE ? C.parseTile(ocF.ab) : null;
+check(mainTile.count === MAIN.count && MAIN.names.length === MAIN.count && (!HAVE || (ocTile.count === OC.count && OC.names.length === OC.count)), 'each manifest counts its file');
+const raw = mainF.b.length + readFileSync(join(ROOT, 'site/data/deep/catalogue.json')).length + (HAVE ? ocF.b.length + readHeld('catalogue-oc.json').length : 0);
+check(raw <= BUDGETS.deep_catalogue_bytes, `the ${HAVE ? 'four' : 'two'} files are within the budget (${raw} B of ${BUDGETS.deep_catalogue_bytes}; registry/budgets.yaml deep_catalogue_bytes)`);
 {
-  const t = MAIN.totals, o = OC.totals;
+  const t = MAIN.totals, o = HAVE ? OC.totals : null;
   check(t.openngc === 13372 && t.openngc_taken + MAIN.sections.find((s) => s.src === 'openngc').to === 13372, `all 13 372 OpenNGC objects are accounted for: ${t.openngc_taken} the map already draws, ${MAIN.sections[0].to} in the file`);
   check(MAIN.taken.length === t.openngc_taken, 'the manifest names the objects it left out');
   check(t.harris_total === 157 && t.harris_added === MAIN.sections.find((s) => s.src === 'harris').to - MAIN.sections.find((s) => s.src === 'harris').from, `Harris's 157 globulars: ${t.harris_added} added, the rest are OpenNGC's rows or the map's own`);
   check(t.green_total === 310 && t.green_added + MAIN.green_skipped.length === 310, `Green's 310 remnants: ${t.green_added} added, ${MAIN.green_skipped.length} are OpenNGC's or the map's own`);
   check(Object.keys(MAIN.caldwellTable).length === 109 && Object.values(MAIN.caldwellTable).every((e) => e.row !== undefined || e.id) && t.caldwell === 109, 'all 109 Caldwell objects are placed: a row of the file, or a record the map already has');
-  check(o.hr23_open === 6818 && o.hr23_new + o.hr23_overlay + o.hr23_merged + o.hr23_taken === 6818, `Hunt & Reffert's 6 818 open clusters: ${o.hr23_new} new, ${o.hr23_overlay} lend OpenNGC's their Gaia distance (${o.hr23_merged} more fall on the same row), ${o.hr23_taken} are the map's own`);
-  check(MAIN.count + OC.count > 19000, `more than 19 000 objects in all (${MAIN.count + OC.count})`);
+  if (HAVE) check(o.hr23_open === 6818 && o.hr23_new + o.hr23_overlay + o.hr23_merged + o.hr23_taken === 6818, `Hunt & Reffert's 6 818 open clusters: ${o.hr23_new} new, ${o.hr23_overlay} lend OpenNGC's their Gaia distance (${o.hr23_merged} more fall on the same row), ${o.hr23_taken} are the map's own`);
+  if (HAVE) check(MAIN.count + OC.count > 19000, `more than 19 000 objects in all (${MAIN.count + OC.count})`);
 }
-check(/CC BY-SA 4\.0/.test(MAIN.sources.openngc.licence) && /BY-NC 3\.0 IGO/.test(OC.sources.hr23.licence), 'each file states its licence, and the Gaia-derived one is apart');
-check(!MAIN.sections.some((s) => s.src === 'hr23') && OC.sections.every((s) => s.src === 'hr23'), 'no Gaia-derived row is in the OpenNGC file');
+check(/CC BY-SA 4\.0/.test(MAIN.sources.openngc.licence) && (!HAVE || /BY-NC 3\.0 IGO/.test(OC.sources.hr23.licence)), 'each file states its licence, and the Gaia-derived one is apart');
+check(!MAIN.sections.some((s) => s.src === 'hr23') && (!HAVE || OC.sections.every((s) => s.src === 'hr23')), 'no Gaia-derived row is in the OpenNGC file');
 check(!/hashpn/.test(JSON.stringify(MAIN.sources)), 'HASH is not a source (its database is behind a registration)');
 
 // ---- one object, one mark --------------------------------------------------------------------------
 const dso = JSON.parse(readFileSync(join(ROOT, 'site/data/dso.json'), 'utf8')).objects;
 const lv = JSON.parse(readFileSync(join(ROOT, 'site/data/deep/localvolume.json'), 'utf8')).names;
-const T = C.buildTable({ manifest: MAIN, tile: mainTile }, { manifest: OC, tile: ocTile });
+const T = C.buildTable({ manifest: MAIN, tile: mainTile }, HAVE ? { manifest: OC, tile: ocTile } : null);
 {
   const have = new Set(dso.filter((o) => o.designation).map((o) => C.designationKey(o.designation)));
   for (const n of lv) { const m = /^(NGC|IC)\s*0*(\d+)$/.exec(n.trim()); if (m) have.add(C.designationKey(`${m[1]} ${m[2]}`)); }
   let twins = 0;
-  const names = [...MAIN.names, ...OC.names];
+  const names = [...MAIN.names, ...(HAVE ? OC.names : [])];
   for (const n of names) if (have.has(C.designationKey(n))) twins += 1;
   check(twins === 0, `no object of the files is one the map already draws, by designation (${twins})`);
   const ids = new Set(dso.map((o) => `dso-${o.id}`));
@@ -103,11 +109,14 @@ const T = C.buildTable({ manifest: MAIN, tile: mainTile }, { manifest: OC, tile:
     if (!name) counts.bad += 1;
   }
   check(counts.bad === 0, `every row has a place, a name and a distance inside its range (${counts.bad} do not)`);
-  check(counts.inferred > 1000 && counts.measured > 10000, `${counts.measured} distances are measured or derived, ${counts.inferred} are only typical or from a small velocity, and drawn as such`);
+  // (the OpenNGC file alone, while the open clusters are held, measures about 8 500)
+  check(counts.inferred > 1000 && counts.measured > (HAVE ? 10000 : 8000), `${counts.measured} distances are measured or derived, ${counts.inferred} are only typical or from a small velocity, and drawn as such`);
   // the overlay: OpenNGC clusters take the Gaia distance
-  const [orow, od] = OC.overlay[0];
-  check(T.method[orow] === MAIN.methods.indexOf('gaia') && Math.round(T.distLy[orow]) === od && !T.inferred[orow], `an OpenNGC cluster takes the Gaia distance of its overlay (${MAIN.names[orow]}, ${od} ly)`);
-  check(OC.overlay.every((e) => e[0] < T.nMain && T.cls[e[0]] !== 0) && OC.overlay.length === OC.totals.hr23_overlay, 'every overlay row is an OpenNGC cluster-like row');
+  if (HAVE) {
+    const [orow, od] = OC.overlay[0];
+    check(T.method[orow] === MAIN.methods.indexOf('gaia') && Math.round(T.distLy[orow]) === od && !T.inferred[orow], `an OpenNGC cluster takes the Gaia distance of its overlay (${MAIN.names[orow]}, ${od} ly)`);
+    check(OC.overlay.every((e) => e[0] < T.nMain && T.cls[e[0]] !== 0) && OC.overlay.length === OC.totals.hr23_overlay, 'every overlay row is an OpenNGC cluster-like row');
+  }
   // a hundred random positions survive the round trip through the quantiser to well under an arcsecond
   let worst = 0;
   for (let i = 0; i < T.nMain; i += 131) worst = Math.max(worst, Math.abs(T.decDeg[i] - Math.round(T.decDeg[i] * 3600) / 3600));
@@ -132,9 +141,9 @@ const T = C.buildTable({ manifest: MAIN, tile: mainTile }, { manifest: OC, tile:
   check(!MAIN.names.includes('NGC 292') && !MAIN.names.includes('ESO 56-115'), 'the Magellanic Clouds are not listed again under their NGC and ESO numbers');
   const sn = C.recordOfRow(T, T.parts[0].manifest.names.indexOf('G1.9+0.3'));
   check(/Green/.test(sn.meta.cite) && /remnant/.test(sn.meta.why || ''), 'a remnant cites Green and says what it is');
-  const oc = C.recordOfRow(T, T.nMain);
-  check(/Hunt & Reffert/.test(oc.meta.why || '') && /Hunt & Reffert/.test(oc.meta.distanceSource) && oc.meta.distance && oc.meta.distance.method === 'parallax', 'a Gaia cluster says where its distance comes from');
-  const all = parseDso({ objects: [C.rowOf(T, 0), C.rowOf(T, T.nMain + 5), C.rowOf(T, T.n - 1)] });
+  const oc = HAVE ? C.recordOfRow(T, T.nMain) : null;
+  if (HAVE) check(/Hunt & Reffert/.test(oc.meta.why || '') && /Hunt & Reffert/.test(oc.meta.distanceSource) && oc.meta.distance && oc.meta.distance.method === 'parallax', 'a Gaia cluster says where its distance comes from');
+  const all = parseDso({ objects: [C.rowOf(T, 0), C.rowOf(T, HAVE ? T.nMain + 5 : 5), C.rowOf(T, T.n - 1)] });
   check(all.length === 3, 'rows at both ends of the table parse');
   // search
   const s1 = C.searchNames(T, 'NGC 1', 3);
@@ -152,7 +161,7 @@ const T = C.buildTable({ manifest: MAIN, tile: mainTile }, { manifest: OC, tile:
 
 // ---- 4. the layer ----------------------------------------------------------------------------------
 stage.setWorld('local-group');
-const layer = C.createLayer(THREE, { load: async () => ({ main: { manifest: MAIN, buffer: mainF.ab }, oc: { manifest: OC, buffer: ocF.ab } }) });
+const layer = C.createLayer(THREE, { load: async () => ({ main: { manifest: MAIN, buffer: mainF.ab }, oc: HAVE ? { manifest: OC, buffer: ocF.ab } : null }) });
 await layer.whenLoaded();
 check(layer.ready() && layer.stats().loaded && layer.stats().objects === T.n, `the layer loads both files (${layer.stats().failed || layer.stats().objects})`);
 const W = 1600, HPX = 900;

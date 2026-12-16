@@ -5948,6 +5948,8 @@ ASSET_OFFLINE = ("shipped", "saved-copy", "live")
 
 def check_asset_records() -> None:
     import hashlib
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from _held import PREFIX as HELD_PREFIX, held_path
     doc = load(REG / "asset_sources.yaml") or {}
     rows_ = [r for r in doc.get("sources") or [] if isinstance(r, dict)]
     prefixes = []
@@ -5962,11 +5964,16 @@ def check_asset_records() -> None:
                 fail(where, f"a pin's sha256 {sha[:20]!r} is not 64 hex digits")
                 continue
             if pin.get("file"):
-                path = ROOT / str(pin["file"])
+                # A held/gaia/ pin names held Gaia data, kept in the internal repository while ESA's answer is awaited
+                # (scripts/_held.py): it is hashed where it is ($SPACE_RADAR_HELD_GAIA), and its absence here is the hold.
+                is_held = str(pin["file"]).startswith(HELD_PREFIX)
+                path = held_path(str(pin["file"])) if is_held else ROOT / str(pin["file"])
                 if path.exists():
                     got = hashlib.sha256(path.read_bytes()).hexdigest()
                     if got != sha:
                         fail(where, f"pins {pin['file']} at sha256 {sha[:12]}..., and its bytes hash to {got[:12]}...: the file changed, so read its source again and pin the new bytes")
+                elif is_held:
+                    pass
                 elif not NO_SITE_MODULES:
                     fail(where, f"pins {pin['file']}, which is not in the repository")
             elif pin.get("url") and pin.get("pinned_in"):

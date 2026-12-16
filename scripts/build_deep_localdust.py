@@ -44,8 +44,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_JSON = ROOT / "held" / "gaia" / "localdust.json"
-OUT_BIN = ROOT / "held" / "gaia" / "localdust.bin"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _held import absent, held_dir, skip  # noqa: E402  the held Gaia data lives outside the repository (scripts/_held.py)
+OUT_JSON = held_dir() / "localdust.json"  # held (Gaia hold): written outside the repository, scripts/_held.py
+OUT_BIN = held_dir() / "localdust.bin"
 DEFAULT_CACHE = Path.home() / "space-radar-handoff" / "localdust-cache"
 URL = "https://zenodo.org/api/records/8187943/files/mean_and_std_xyz.fits/content"
 READ_ON = "2026-11-17"
@@ -146,9 +148,8 @@ def bake(cache: Path) -> tuple[dict, bytes]:
 
 
 def check() -> int:
-    if not OUT_JSON.exists() or not OUT_BIN.exists():
-        print("localdust: the files are missing", file=sys.stderr)
-        return 1
+    if absent(OUT_JSON, OUT_BIN):
+        return skip("localdust")
     man = json.loads(OUT_JSON.read_text())
     b = OUT_BIN.read_bytes()
     magic, version, count, stride = struct.unpack_from("<4sIII", b, 0)

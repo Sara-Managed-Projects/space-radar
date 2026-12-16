@@ -10,7 +10,8 @@ clusters, baked into compact quantised files that the page fetches on demand (sc
 Raw downloads live in ~/.cache/spaceradar-src/a2 (never committed). Output, two files and a manifest each:
 
   site/data/deep/catalogue.bin + catalogue.json     OpenNGC + Harris + Green        (CC BY-SA 4.0 and the open terms below)
-  held/gaia/catalogue-oc.bin + catalogue-oc.json   (held off the deploy since 2026-12-13: Gaia hold) Hunt & Reffert 2023 open clusters, Gaia DR3 derived (CC BY-NC 3.0 IGO)
+  $SPACE_RADAR_HELD_GAIA/catalogue-oc.bin + .json   (held since 2026-12-13: Gaia hold; scripts/_held.py, default
+                                                    ~/.cache/space-radar/held/gaia, outside the repository) Hunt & Reffert 2023 open clusters, Gaia DR3 derived (CC BY-NC 3.0 IGO)
 
 The two are apart so each file has one licence. A cluster that OpenNGC also lists keeps its OpenNGC row in the first
 file; the second file holds only Hunt & Reffert's distance for it (`overlay`), so no OpenNGC datum sits in a
@@ -68,7 +69,9 @@ DSO = ROOT / "site/data/dso.json"
 LV = ROOT / "site/data/deep/localvolume.json"
 CONS = ROOT / "site/data/constellation-names.json"
 OUT = ROOT / "site/data/deep"
-HELD = ROOT / "held" / "gaia"  # the Gaia-only open clusters: held off the deploy since 2026-12-13 (site/js/data/safe.js GAIA_HOLD)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _held import absent, held_dir, skip  # noqa: E402  the held Gaia data lives outside the repository (scripts/_held.py)
+HELD = held_dir()  # the Gaia-only open clusters: held since 2026-12-13 (site/js/data/safe.js GAIA_HOLD), kept outside the repository
 CACHE = Path.home() / ".cache" / "spaceradar-src" / "a2"
 HR_CACHE = Path.home() / "space-radar-handoff" / "release-1.2" / "W3-a" / "cache" / "hr23-clusters.tsv"
 UA = "space-radar-build/1.0 (https://github.com/Sara-Managed-Projects/space-radar)"
@@ -710,6 +713,9 @@ def check():
     bad = 0
     for stem in ("catalogue", "catalogue-oc"):
         d = HELD if stem == "catalogue-oc" else OUT
+        if d is HELD and absent(d / f"{stem}.json", d / f"{stem}.bin"):
+            skip(stem)
+            continue
         m = json.loads((d / f"{stem}.json").read_text())
         b = (d / f"{stem}.bin").read_bytes()
         ok = len(b) == m["bytes"] == 16 + STRIDE * m["count"] and hashlib.sha256(b).hexdigest() == m["sha256"] and len(m["names"]) == m["count"]

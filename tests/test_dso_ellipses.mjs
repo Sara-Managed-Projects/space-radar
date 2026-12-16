@@ -9,6 +9,7 @@
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readFileSync } from 'node:fs';
+import { heldHere, readHeld, skipHeld } from './helpers/held.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const JS = join(ROOT, 'site/js');
@@ -98,12 +99,14 @@ for (const [id, at] of Object.entries(SIMBAD)) {
 }
 // Alcyone (56.871, +24.105) is no longer the Pleiades' centre; the middle of the bright seven is west of it.
 check(sep([byId.get('m45').raDeg, byId.get('m45').decDeg], [56.871, 24.105]) > 8, 'the Pleiades are not centred on Alcyone');
-// The members drawn (held/gaia/clusters.json) are baked about the same centre as the record's.
-const man = JSON.parse(readFileSync(join(ROOT, 'held/gaia/clusters.json'), 'utf8'));
-for (const c of man.open) {
-  const o = byId.get(c.id);
-  check(o && c.centreDeg[0] === o.raDeg && c.centreDeg[1] === o.decDeg, `${c.id}: its members are baked about the record's centre (${c.centreDeg} against ${o && [o.raDeg, o.decDeg]})`);
-}
+// The members drawn (the held clusters.json; tests/helpers/held.mjs) are baked about the same centre as the record's.
+if (heldHere('clusters.json')) {
+  const man = JSON.parse(readHeld('clusters.json', 'utf8'));
+  for (const c of man.open) {
+    const o = byId.get(c.id);
+    check(o && c.centreDeg[0] === o.raDeg && c.centreDeg[1] === o.decDeg, `${c.id}: its members are baked about the record's centre (${c.centreDeg} against ${o && [o.raDeg, o.decDeg]})`);
+  }
+} else skipHeld('dso ellipses, the open clusters\' members baked about the record\'s centre (clusters.json)');
 
 if (problems.length) { console.error('dso ellipses FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
 console.log(`dso ellipses ok: the seven edge-on galaxies are SIMBAD's ellipses, ${shaped} galaxies glow as their catalogue shape, five say why they cannot, the Pleiades sit among their stars`);

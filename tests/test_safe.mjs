@@ -21,12 +21,15 @@ for (const [kind, ids] of Object.entries(GAIA_HOLD)) for (const id of ids) {
   check(held(kind, id) && hides(kind, id), `${kind} ${id} is held off with the view off (the default)`);
   check(Array.isArray(SAFE[kind]) && SAFE[kind].includes(id), `${kind} ${id} is held but not in SAFE`);
 }
-check(!existsSync(`${ROOT}site/data/deep/catalogue-oc.bin`) && !existsSync(`${ROOT}site/data/deep/catalogue-oc.json`) && existsSync(`${ROOT}held/gaia/catalogue-oc.bin`), 'the Gaia-only open clusters are off the served tree (held/gaia/)');
+check(!existsSync(`${ROOT}site/data/deep/catalogue-oc.bin`) && !existsSync(`${ROOT}site/data/deep/catalogue-oc.json`), 'the Gaia-only open clusters are off the served tree');
 // The other held layers' data left the served tree too (so no deploy and no release zip carries it): the open and
 // globular clusters' Gaia members, the local dust, the Magellanic Clouds' star counts.
 for (const f of ['clusters.bin', 'clusters.json', 'globular-members.bin', 'globular-members.json', 'localdust.bin', 'localdust.json', 'lmc-density.bin', 'smc-density.bin']) {
-  check(!existsSync(`${ROOT}site/data/deep/${f}`) && existsSync(`${ROOT}held/gaia/${f}`), `${f} is off the served tree (held/gaia/)`);
+  check(!existsSync(`${ROOT}site/data/deep/${f}`), `${f} is off the served tree`);
 }
+// And out of this repository: while ESA's answer is awaited the held data is kept in the internal repository
+// (scripts/_held.py, tests/helpers/held.mjs), so no held/ folder may come back here.
+check(!existsSync(`${ROOT}held`), 'there is no held/ folder in this repository (the held data is kept in the internal repository)');
 check(readFileSync(`${ROOT}registry/asset_sources.yaml`, 'utf8').includes('hold: "Held OFF on every surface since 2026-12-13'), 'registry/asset_sources.yaml esa-gaia documents the hold');
 let heard = null;
 const stop = onSafe((on) => { heard = on; });
