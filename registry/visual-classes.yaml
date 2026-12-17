@@ -428,7 +428,9 @@ classes:
 
   - id: LAUNCH_AND_ROCKET
     title: Launches and rockets
-    album: [saturn-v-lc-39a, spacex-slc-40]
+    # `ground` (public #1722): met low at its real size in daylight; LC-39A in the daylit hours of the day before its first
+    # listed liftoff (Apollo 8, 21 December 1968 12:51 UTC), when its Saturn V stands on the pad.
+    album: [{id: saturn-v-lc-39a, name: "Launch Complex 39A the day before Apollo 8 launched: the Saturn V at its real 111 m.", ground: {liftoff: true}}, {id: spacex-slc-40, name: "Space Launch Complex 40 at Cape Canaveral: the launch platform at its real 49 m.", ground: {}}]
     renderer: [site/js/scene/models.js, site/js/propagate/ascent.js, site/js/scene/realmodels.js]
     honesty: illustrative
     fallback: The pad's glyph and the launch card; the ascent arc and the procedural rocket only when selected.
@@ -905,7 +907,7 @@ classes:
 
   - id: GROUND_SITE
     title: Ground stations on the Earth
-    album: [dss-14]
+    album: [{id: dss-14, name: "Goldstone's DSS-14 in the Mojave: the 70-metre dish at its real size.", ground: {}}]
     house: true
     renderer: [site/js/scene/models.js, site/js/scene/glyphs.js]
     honesty: measured
