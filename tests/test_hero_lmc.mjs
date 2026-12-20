@@ -9,6 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { heldHere, readHeld, skipHeld } from './helpers/held.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const JS = join(ROOT, 'site/js');
@@ -92,9 +93,22 @@ const g0 = L.lmcGeometry(HERO, null);
 }
 
 // --- the maps, the extent, the photograph's cover ---------------------------------------------------
-const bin = readFileSync(join(ROOT, 'site/data/deep/lmc-density.bin'));
-const maps = L.readMaps(bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength));
+// The photograph's cover and the catalogue's extent need no map.
+const row = PICTURE_FOR.get('dso-lmc');
+const ell = ellipseInPicture(row, 80.8917, -69.7567, 645, 517, 9.3);
 {
+  const centre = L.photoCover(row, ell, L.eqDir(80.8917, -69.7567));
+  const north = L.photoCover(row, ell, L.eqDir(80.8917, -69.7567 + 4.5));
+  check(centre > 0.8, `the photograph covers the galaxy's centre (${centre.toFixed(2)}): the model gives way there`);
+  check(north < 0.1, `it does not cover 4.5 degrees north (${north.toFixed(3)}), where its frame cuts the galaxy: the model draws it`);
+  check(Math.abs(L.extentRadius(g, 645 / 120 * Math.sin(9.3 * D2R), 645 / 120 * Math.cos(9.3 * D2R)) - 1) < 1e-9, 'the extent radius is 1 on the catalogue ellipse');
+}
+// The star-count maps are held (the Gaia hold; tests/helpers/held.mjs): the checks of them, and of the hero built from
+// them, run where the file is. The hero is off on every surface while it is held (data/safe.js GAIA_HOLD).
+const HAVE = heldHere('lmc-density.bin');
+const bin = HAVE ? readHeld('lmc-density.bin') : null;
+const maps = HAVE ? L.readMaps(bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength)) : null;
+if (HAVE) {
   check(bin.length === 2 * 128 * 128 * 2, 'two 128 x 128 uint16 maps (no catalogue of stars, so no star has a depth of its own)');
   const layer = HERO.layers.find((l) => l.kind === 'maps');
   check(layer.bytes === bin.length, "the profile records the bin's size");
@@ -109,14 +123,6 @@ const maps = L.readMaps(bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.by
   const top = ys.slice(0, 164).reduce((a, b) => a + b, 0) / ys.reduce((a, b) => a + b, 0);
   check(top > 0.05, `the young stars are clumpy: the top 1 % of bins hold ${(top * 100).toFixed(1)} % of them`);
 
-  const row = PICTURE_FOR.get('dso-lmc');
-  const ell = ellipseInPicture(row, 80.8917, -69.7567, 645, 517, 9.3);
-  const { eqToEcl, eclToEq } = await import(join(JS, 'scene/nebulae.js'));
-  const centre = L.photoCover(row, ell, L.eqDir(80.8917, -69.7567));
-  const north = L.photoCover(row, ell, L.eqDir(80.8917, -69.7567 + 4.5));
-  check(centre > 0.8, `the photograph covers the galaxy's centre (${centre.toFixed(2)}): the model gives way there`);
-  check(north < 0.1, `it does not cover 4.5 degrees north (${north.toFixed(3)}), where its frame cuts the galaxy: the model draws it`);
-
   const disc = L.buildDisc(g, maps, { size: 96, row, ell });
   let inCat = 0, past = 0, tot = 0;
   for (let j = 0; j < 96; j++) for (let i = 0; i < 96; i++) {
@@ -129,11 +135,10 @@ const maps = L.readMaps(bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.by
   }
   check(inCat / tot > 0.8, `${(inCat / tot * 100).toFixed(0)} % of the drawn light is inside the catalogue's ellipse`);
   check(past === 0, 'none past 1.35 of it');
-  check(Math.abs(L.extentRadius(g, 645 / 120 * Math.sin(9.3 * D2R), 645 / 120 * Math.cos(9.3 * D2R)) - 1) < 1e-9, 'the extent radius is 1 on the catalogue ellipse');
-}
+} else skipHeld('hero lmc, the star-count maps and the disc drawn from them (lmc-density.bin)');
 
 // --- built: point counts by tier, depth from the layer only, the materials, the Measured look ----------
-{
+if (HAVE) {
   const load = () => Promise.resolve(bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.byteLength));
   const counts = [];
   const camera = new THREE.PerspectiveCamera(45, 16 / 9, 1e-6, 1e9);
@@ -221,7 +226,7 @@ const maps = L.readMaps(bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.by
   }
   check(counts[0] < counts[1] && counts[1] < counts[2], `points by tier: ${counts.join(' < ')}`);
   check(counts[2] <= 120000, `at most 120 000 points on the top tier (${counts[2]})`);
-}
+} else skipHeld('hero lmc, the hero built from the maps: points by tier, materials, the Measured look (lmc-density.bin)');
 
 // --- no parallax anywhere in the hero, and no fetch at boot -------------------------------------------
 {

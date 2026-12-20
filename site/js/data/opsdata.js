@@ -29,6 +29,9 @@ export const LIGHT_KM_S = 299792.458;
 // `celestrak-socrates` has no CORS header (measured 2026-11-24): our copy only. `eonet-storms-floods` is NASA's, CORS open.
 /** The close calls' credit, linked (legal, 13 Dec 2026: on every panel that shows SOCRATES Plus). */
 export const SOCRATES_CREDIT = { text: 'Close approaches: CelesTrak SOCRATES Plus (T. S. Kelso)', href: 'https://celestrak.org/SOCRATES/' };
+// An object of a close-approach link placed from the account API's copy of CelesTrak's elements (ui/approachlink.js; legal,
+// 15 Dec 2026): credited beside SOCRATES, in these words.
+export const ELEMENTS_CREDIT = { text: 'Orbital data: CelesTrak (T. S. Kelso)', href: 'https://celestrak.org/' };
 
 const OPS_SOURCES = {
   'state-of-space': {

@@ -46,7 +46,11 @@ export const COPY_BLOCK = 'deepSmc';
 export const DRAWN = { 'dso-smc': ['model'] };
 export const MAP_BINS = 128;
 const D2R = Math.PI / 180;
-const MAP_URL = new URL('../../../data/deep/smc-density.bin', import.meta.url);
+// The star-count map is Gaia DR3 data. While data/safe.js GAIA_HOLD holds this hero (never built or fetched then), the
+// file is kept in the internal repository, off the served tree and out of this one. Lifting the hold puts it back in
+// site/data/deep/.
+const MAP_FILE = 'smc-density.bin';
+const MAP_URL = new URL(MAP_FILE, new URL('../../../data/deep/', import.meta.url));
 const LIGHT_URL = new URL('../../../images/deep/smc/smc-light.webp', import.meta.url);
 // Drawing choices (not measurements).
 export const SHAPE = {

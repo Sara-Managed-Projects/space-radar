@@ -14,7 +14,8 @@
 // The map is free but the project sells plans, so the Gaia-derived layers below are held OFF on every surface, safe view
 // or not, until ESA answers. GAIA_HOLD lists them; held(kind, id) says whether one is held; hides() is true for a held
 // item whether the safe view is on or off. To lift the hold for a layer, remove it from GAIA_HOLD (and the row
-// registry/asset_sources.yaml esa-gaia `hold:`), with ESA's written answer. The note: side-session-notes
+// registry/asset_sources.yaml esa-gaia `hold:`), with ESA's written answer. While held, the layers' data files are kept
+// in the internal repository, not in this one; lifting puts a layer's files back in site/data/deep/. The note: side-session-notes
 // gaia-licence-2026-12-13.md (legal). AT-HYG (the stars' Gaia DR3 distances) is not held: it ships under its own
 // CC BY-SA 4.0 licence and is named in the same request to ESA.
 //
@@ -48,7 +49,7 @@ export const SAFE = Object.freeze({
 export const GAIA_HOLD = Object.freeze({
   deep: Object.freeze(['clusters', 'localdust']),      // Gaia DR3/EDR3 members of open and globular clusters; the local 3D dust
   heroes: Object.freeze(['lmc', 'smc']),               // the Magellanic Clouds' disc light, counted from Gaia DR3
-  catalogueParts: Object.freeze(['catalogue-oc']),     // Hunt & Reffert's Gaia-only open clusters (file moved to held/gaia/)
+  catalogueParts: Object.freeze(['catalogue-oc']),     // Hunt & Reffert's Gaia-only open clusters (file kept in the internal repository while held)
 });
 
 /** Whether `id` of `kind` is held off for every visitor (GAIA_HOLD). */

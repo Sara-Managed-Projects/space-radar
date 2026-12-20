@@ -97,7 +97,7 @@ check(readFileSync(join(JS, 'ui/mtnote.js'), 'utf8').includes("import '../copy/e
 // 5. the scene note's action (read by text: it builds DOM)
 const sn = readFileSync(join(JS, 'ui/scenenote.js'), 'utf8');
 check(/act\.className = 'ui-btn ui-btn--sm ui-btn--secondary'/.test(sn), "the action is the shared set's small secondary button, not a one-off");
-check(/act\.hidden = !saidAction/.test(sn) && /saidAction = null; if \(said\) said = null/.test(sn), 'the action shows with its line and goes with it');
+check(/act\.hidden = !saidAction/.test(sn) && /saidAction = null;(?: saidAction2 = null;)? if \(said\) said = null/.test(sn), 'the action shows with its line and goes with it');
 check(/busy: \(\) => !root\.hidden/.test(sn), 'the note says when it is busy, so the translation line never covers a link line');
 
 if (problems.length) {

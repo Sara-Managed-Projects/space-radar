@@ -228,6 +228,18 @@ The same map, one sheet, one thumb.
 | [![The models site's home page](assets/screenshots/site-models.webp)](https://models.spaceradar.ai) | [![The video site's home page](assets/screenshots/site-video.webp)](https://video.spaceradar.ai) |
 | **[Models](https://models.spaceradar.ai)**: the 3D spacecraft, turned in 3D, seen live, and free to download as glTF. | **[Video](https://video.spaceradar.ai)**: narrated films flown in the map, with chapters and transcripts. |
 
+### In your AI assistant
+
+Ask Claude, ChatGPT, Codex, Copilot, Cursor or Gemini about space and get answers with their sources, and a link that
+opens them on this map. The [Space Radar MCP server](https://mcp.spaceradar.ai/) is free, needs no key and only reads.
+[**Space Radar skills**](https://github.com/Sara-Managed-Projects/space-radar-skills) are 13 free skills that teach the
+assistant to use it well: tonight's sky, the ISS, eclipse alerts, aurora odds, lessons and 3D models. In Claude Code:
+
+```
+/plugin marketplace add Sara-Managed-Projects/space-radar-skills
+/plugin install space-radar@space-radar
+```
+
 ## Why
 
 - **Learning about space should be free and simple.** No account needed, no adverts, no install.

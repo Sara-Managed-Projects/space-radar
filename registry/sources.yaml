@@ -154,6 +154,27 @@ sources:
     publisher: CelesTrak
   # research train (ops): end
 
+  # READ BY OUR ACCOUNT SERVICE, NEVER BY THE HARVESTER (`harvest: false`; legal, 15 Dec 2026). The orbital elements of
+  # an object in a close-approach link that no layer holds (a rocket body, debris): the account API's daily job asks
+  # gp.php for each such number at most once in 24 h, one number a request, and serves two at a time from a private
+  # copy (internal services/accounts/elements.py; GET /elements). The map reads that copy (ui/approachlink.js), never
+  # CelesTrak. So the row is a source the site uses, counted and credited, but no runner fetches it and no snapshot of
+  # it is published.
+  - id: celestrak-elements
+    url: https://celestrak.org/NORAD/elements/gp.php?CATNR={id}&FORMAT=JSON
+    auth: none
+    browser: false
+    cadence: 24h
+    freshness_max: 72h
+    parser: celestrak_gp
+    outputs: []
+    harvest: false
+    attribution: "Orbital data: CelesTrak (T. S. Kelso)"
+    licence: "Free to use under CelesTrak's usage policy (no licence text; the rate limits are enforced)"
+    terms_url: https://celestrak.org/usage-policy.php
+    terms_recorded: 2026-12-15
+    publisher: CelesTrak
+
   # --- Who is aboard --------------------------------------------------------------------
   # RETIRED 2026-11-16: `open-notify-astros` (http://api.open-notify.org/astros.json). Its body had
   # not changed since mid-2024 -- nine names on the ISS (Kononenko, Chub, Caldwell Dyson, Dominick,

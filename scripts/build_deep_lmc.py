@@ -49,7 +49,9 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "site" / "data" / "deep" / "lmc-density.bin"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _held import absent, held_dir, skip  # noqa: E402  the held Gaia data lives outside the repository (scripts/_held.py)
+OUT = held_dir() / "lmc-density.bin"  # held (Gaia hold): written outside the repository, scripts/_held.py
 PROFILE = ROOT / "registry" / "deepsky-heroes" / "lmc.yaml"
 TAP = "https://gea.esac.esa.int/tap-server/tap"
 UA = "space-radar (https://github.com/Sara-Managed-Projects/space-radar)"
@@ -250,11 +252,10 @@ def main(argv) -> int:
         blob = bake(cache)
         OUT.parent.mkdir(parents=True, exist_ok=True)
         OUT.write_bytes(blob)
-        print(f"wrote {OUT.relative_to(ROOT)}: {len(blob)} bytes, sha256 {hashlib.sha256(blob).hexdigest()}")
+        print(f"wrote {OUT}: {len(blob)} bytes, sha256 {hashlib.sha256(blob).hexdigest()}")
     if a.check:
-        if not OUT.exists():
-            print(f"build_deep_lmc: {OUT.relative_to(ROOT)} is missing", file=sys.stderr)
-            return 1
+        if absent(OUT):
+            return skip("build_deep_lmc")
         blob = OUT.read_bytes()
         layer = recorded()
         want = (layer.get("bytes"), layer.get("sha256"))

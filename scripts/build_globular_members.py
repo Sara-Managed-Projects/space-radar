@@ -43,9 +43,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DSO = ROOT / "site" / "data" / "dso.json"
-CLUSTERS = ROOT / "site" / "data" / "deep" / "clusters.json"
-OUT_JSON = ROOT / "site" / "data" / "deep" / "globular-members.json"
-OUT_BIN = ROOT / "site" / "data" / "deep" / "globular-members.bin"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _held import absent, held_dir, skip  # noqa: E402  the held Gaia data lives outside the repository (scripts/_held.py)
+CLUSTERS = held_dir() / "clusters.json"  # held (Gaia hold): read and written outside the repository, scripts/_held.py
+OUT_JSON = held_dir() / "globular-members.json"
+OUT_BIN = held_dir() / "globular-members.bin"
 DEFAULT_CACHE = Path.home() / "space-radar-handoff" / "globular-members-cache"
 URL = "https://zenodo.org/api/records/4891252/files/clusters.zip/content"
 READ_ON = "2026-11-17"
@@ -207,9 +209,8 @@ def bake(cache: Path) -> tuple[dict, bytes]:
 
 
 def check() -> int:
-    if not OUT_JSON.exists() or not OUT_BIN.exists():
-        print("globular-members: the files are missing", file=sys.stderr)
-        return 1
+    if absent(OUT_JSON, OUT_BIN, CLUSTERS):
+        return skip("globular-members")
     man = json.loads(OUT_JSON.read_text())
     b = OUT_BIN.read_bytes()
     magic, version, count, stride = struct.unpack_from("<4sIII", b, 0)
@@ -244,6 +245,7 @@ def main(argv=None) -> int:
         fetch(a.cache)
     if a.bake:
         man, binary = bake(a.cache)
+        OUT_BIN.parent.mkdir(parents=True, exist_ok=True)
         OUT_BIN.write_bytes(binary)
         OUT_JSON.write_text(json.dumps(man, indent=1, ensure_ascii=False) + "\n")
         print(f"globular-members: {len(man['clusters'])} clusters, {man['count']} stars, {len(binary)} bytes")

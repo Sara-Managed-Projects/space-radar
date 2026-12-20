@@ -11,10 +11,43 @@ tagged, and their dates are the day the last change in each landed.
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-15
+
+A patch release: about 150 changes since 3.0.0, mostly corrections, accuracy checks and drawing
+improvements, and one removal while a data-licence question is settled.
+
+### Added
+- Stars close up look like their kind: granulation, spots, rims and coronae; far stars glow as a point-spread function and keep their colour. (#1578, #1579, #1580)
+- Binary and variable stars on their measured orbits and light curves: Sirius B, Procyon B, 40 Eridani B, Algol, beta Lyrae, Betelgeuse's Great Dimming and Mira; Be stars' discs and pulsar beams. (#1583–#1591)
+- Comets drawn with coma, jets and dust and ion tails, and nuclei of Halley, Tempel 1, Hartley 2 and Wild 2; asteroids without a shape of their own drawn as one of six imaged kinds, with craters and boulders. (#1559, #1560, #1582, #1624, #1631)
+- New spacecraft models: Iridium NEXT, Capella, ALOS-4, Gaofen-3, Gonets-M, Starling, TDRS by generation, SLS with Orion, Solar Orbiter and Mars 2020 in cruise, and the standard 3U CubeSat for Flock and Lemur. (#1561–#1576)
+- Five ended missions on the map (MESSENGER, Ulysses, Deep Space 1, LADEE, Clementine); debris fragments and spent stages drawn as real kinds of piece at true proportions. (#1575, #1612, #1622, #1669)
+- Moon shadows and eclipses across the Solar System, earthshine on the Moon at night, and the Sun's glare fading as it goes behind a world. (#1696, #1701, #1702, #1710, #1719)
+- Planets round other stars marked at whole-system scale, a binary's second star with its own card, and both suns drawn on their orbit. (#1713, #1714, #1715, #1718)
+- A close approach opened from a link shows both objects at closest approach with the miss distance, and places an object the map does not otherwise draw. (#1716, #1727)
+- First visit: the next ISS pass you can see, with Remind me. (#1659, #1677, #1688)
+- Ursids 2026 event page; GCAT's deep-space launches in the launch archive; albums for every drawn category. (#1645, #1653, #1679, #1683, #1686, #1691, #1692)
+
 ### Changed
 - One set of headline numbers (`scripts/count_facts.py headline()`, written out as `docs/HEADLINE_FACTS.md`): each is a defined sentence with its source file, and the README and the home page's description quote it. The README said "more than 340" models and 106 Lab simulators; it now says 357 models (221 built by us, 18 more of our own shapes, 118 agency files), 107 simulators, 439 smaller moons beside the 21, 25 full trajectories, 6 423 exoplanets, and every tracked piece of debris with its day. The debris count is a new dated block in `registry/seo-facts.yaml` (`debris_counts`).
 - BepiColombo is drawn in Mercury orbit, as two craft: MPO (`deep-bepicolombo`, on ESA's trajectory in JPL Horizons -121, relative to Mercury) and Mio (`deep-mio`, which JPL has no record of, drawn on MPO's orbit of 12 December). MPO's card says its orbit is ESA's trajectory, a prediction after 7 December, and that it leaves it by about March 2027; Mio's says no JPL record exists for it.
 - Hera is drawn at the Didymos system (`deep-hera`, JPL Horizons -91 relative to the system barycentre, 20065803), not on a heliocentric stand-in that was 1.27 million km out: JPL's six-hourly states for 12 to 16 December 2026, held where the last puts it to 15 April 2027. JPL's file is a prediction made before Hera arrived on 11 November (fitted through 1 November), the card says so, and says that Hera turns a corner every three or four days, which a two-body orbit does not follow (a turn puts the dot 20 km out within a day). Didymos itself is drawn on its own orbit, 8 000 km from JPL's.
+- Ground sites at their real size, and met close from their own side; a long hop from a tap or search is paced by distance, and a hand's turn slows low over a world. (#1690, #1698, #1705, #1711, #1725)
+- Faster start: lighter boot graph and earlier preload on phones, and tonight's pages no longer load three.js. (#1611, #1618, #1620, #1709)
+- Translations: Russian and Ukrainian use the polite form throughout, numbers use the language's decimal sign, machine translations say so, and the Moments speak four more languages. (#1647, #1660, #1661, #1662, #1665, #1684)
+- Own 3D models are offered under MIT or CC BY 4.0; agencies' files keep their terms. Exports and postcards carry the data's credit. (#1614, #1704)
+- The position tag says where each position comes from: calculated from its orbit, JPL Horizons, a published landing site, or a catalogue. (#1721)
+
+### Fixed
+- Accuracy passes over cards, trips, the Lab, moons, launches, sky events and deep-sky objects: dozens of figures and wordings re-checked against their sources. (#1600–#1608, #1634–#1658, #1666, #1681)
+- Phone layout: nothing covers the side column, the time bar's buttons or the floating controls; comparison tables read as blocks; no text under 14 px on touch screens. (#1598, #1619, #1621, #1670, #1685, #1717, #1724)
+- English works again from the map and every page; Remind me on the first pass no longer leads to a 404. (#1596, #1688)
+- Calendar files escape a semicolon in titles and descriptions. (#1672)
+- Stale ISS elements and the Starlink schedule say they are stale. (#1604)
+- Security: no auto-merge for fork pull requests, `?end=` kept to this site, Wikipedia links checked. (#1595)
+
+### Removed
+- The layers built from ESA's Gaia mission data (the open-cluster catalogue, the member stars of open and globular clusters, the local 3D dust map and the Magellanic Clouds' star counts) are temporarily withheld: they are off in the app, and their data is left out of the site and of this download while a data-licence question is settled. (#1700, #1728)
 
 ## [3.0.0] - 2026-12-09
 
@@ -2818,7 +2851,8 @@ The first public map.
 - A registry of YAML files as the architecture, with generated mirrors and a validator in CI.
 - No server, no database, no build step.
 
-[Unreleased]: https://github.com/Sara-Managed-Projects/space-radar/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/Sara-Managed-Projects/space-radar/compare/v3.0.1...HEAD
+[3.0.1]: https://github.com/Sara-Managed-Projects/space-radar/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/Sara-Managed-Projects/space-radar/compare/v2.0.1...v3.0.0
 [2.0.1]: https://github.com/Sara-Managed-Projects/space-radar/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/Sara-Managed-Projects/space-radar/compare/v1.9.0...v2.0.0
