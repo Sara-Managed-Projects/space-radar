@@ -1750,7 +1750,7 @@ const PAST_CRAFT = [
 /**
  * Construction F: ENDED MISSIONS WITH NO PATH (2026-12-20, internal #888). Mars Global Surveyor and Magellan have NASA's own
  * models and NO trajectory JPL Horizons will give: its name lookup found neither (2026-12-10), and asked by NAIF's numbers on
- * the ephemerides-fetch runner (2026-12-20, branch eph/mgs-magellan) it answered nothing usable for -94 and LCROSS for -18.
+ * the ephemerides-fetch runner (2026-12-20, run 50679898151) it answered nothing usable for -94 and LCROSS for -18.
  * NAIF keeps both missions' archived SPICE trajectories, which nothing here reads yet. No path is drawn by hand, because the
  * map's records claim measured positions: so each row is a card, a name in search and a list of dated events
  * (registry/missions.yaml, every one `place: none`: the card offers the world on that day and the clock does not move), and
