@@ -2188,6 +2188,9 @@ export async function boot({ setStatus } = {}) {
     const ux = at.x - c.x, uy = at.y - c.y, uz = at.z - c.z, n = Math.hypot(ux, uy, uz);
     if (n > 0 && (Math.abs(camera.up.x - ux / n) + Math.abs(camera.up.y - uy / n) + Math.abs(camera.up.z - uz / n)) > 1e-6) camera.up.set(ux / n, uy / n, uz / n);
   }
+  // By day at a ground site its sky covers what an eye there would not see (scene/siteplace.js, `ctx.daySky`): the stars, the planets,
+  // the small bodies and the far probes. Their marks and names go too; what goes round the Earth keeps its own.
+  ctx.dayHides = (layer) => ctx.daySky > 0.5 && !!layer && (layer.group === 'beyond' || layer.group === 'solar-system');
   ctx.keepFloor = keepFloor; // frame() lives in another block: it calls this through ctx
   function restoreSiteUp() {
     restoreFloor(); // a site met at its real size lowered it (lowArrival)
@@ -3384,7 +3387,7 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
     // After the worlds and the camera: each light sits on this frame's disc (scene/worldlights.js).
     // Not from the ground: the ground sky draws the Moon and the planets itself, and this light on top of them was a blazing glare
     // on a thin daytime Moon (internal #273: the lights are added at the Moon's magnitude whatever the sky behind them).
-    if (ctx.worldLights) { ctx.worldLights.setVisible(!(ctx.skyView && ctx.skyView.ownsSky)); ctx.worldLights.update(t); }
+    if (ctx.worldLights) { ctx.worldLights.setVisible(!(ctx.skyView && ctx.skyView.ownsSky) && !(ctx.daySky > 0.5)); ctx.worldLights.update(t); }
     // What waited for the scene to stand at a new time (ctx.afterClockJump): a flight to somewhere
     // that has just moved. After the worlds, so a world's place is this frame's; the camera's own
     // update comes round again next frame.
@@ -3449,7 +3452,7 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
         // when the ladder was the only reason a layer that is ON is not drawn. It is the only
         // reason again now that the trip's focus is gone, but asking every layer costs a boolean
         // and stops the next reason from arriving as a layer that never comes back.
-        if (gl.setVisible) gl.setVisible(drawable);
+        if (gl.setVisible) gl.setVisible(drawable && !ctx.dayHides(layer));
         if (drawable) gl.update(t, ctx.camera);
       }
     } else if (ctx.selected()) {

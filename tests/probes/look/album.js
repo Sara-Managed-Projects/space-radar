@@ -29,6 +29,13 @@ const bare = (on, labels = false, stars = false) => {
 
 const layersOn = new Set();
 let bandOn = false;
+let clockBack = null;   // a ground entry moved the clock (groundHour): put back after its picture, or after it failed
+async function putClockBack() {
+  if (clockBack === null) return;
+  try { sr.select(null); sr.clock.goTo(clockBack); } catch { /* fine */ }
+  clockBack = null;
+  await sleep(1500);
+}
 const LY_KM = 9.4607304725808e12, AU_KM = 1.495978707e8, OBL = 23.4392911 * Math.PI / 180;
 const PROP = await import(new URL('./js/propagate/index.js', document.baseURI).href);
 /** A record's place in the scene now: its `pos` when it carries one, else propagated (a site on the ground). */
@@ -125,6 +132,23 @@ async function stand(id, v) {
   rig.flyTo({ targetScene: target, offset: unit({ x: o[0], y: o[1], z: o[2] }), distance: km / sr.stage.unitKm, ms: 0 });
   return { shown: `${v.stage}, ${v.au ? v.au + ' AU' : v.mly ? v.mly + ' Mly' : v.gly + ' Gly'} from ${around}`, how: 'view' };
 }
+async function groundHour(r, g) {
+  const earth = sr.worlds.meshFor('earth');
+  if (!earth) return;
+  if (clockBack === null) clockBack = sr.clock.now();   // never over an earlier entry's, so the run's own time is kept
+  const lift = g.liftoff && r.meta && Array.isArray(r.meta.liftoffs) ? String(r.meta.liftoffs[0]) : '';
+  const t0 = lift ? (lift.includes('T') ? Date.parse(lift) - 23 * 3600e3 : Date.parse(`${lift}T00:00:00Z`)) : clockBack;
+  let best = null;
+  for (let k = 0; k < 24; k++) {
+    sr.clock.goTo(t0 + k * 3600e3); await sleep(120);
+    const p = sceneOf(r); const c = earth.position;
+    if (!p) continue;
+    const u = unit({ x: p.x - c.x, y: p.y - c.y, z: p.z - c.z }), s = sunward('earth'), v = u.x * s.x + u.y * s.y + u.z * s.z;
+    if (!best || v > best.v) best = { v, t: t0 + k * 3600e3 };
+  }
+  if (best) { sr.clock.goTo(best.t); await sleep(500); }
+}
+
 async function show(entry) {
   const id = typeof entry === 'string' ? entry : entry.id;
   const sel = typeof entry === 'string' ? null : entry.select;
@@ -133,6 +157,10 @@ async function show(entry) {
   // a record on a layer that is off by default (landing sites, launch sites, quasars) is shown with its layer on, as a visitor who
   // ticks it sees it; the layer is switched back off after the picture
   if (r && r.layer && !sr.isLayerOn(r.layer)) { sr.setLayerOn(r.layer, true); layersOn.add(r.layer); }
+  // `ground` (public #1722): a site on the Earth's ground, met low at its real size, is chosen in daylight as a visitor would
+  // see it -- the brightest hour of the day, or with `liftoff: true` of the 24 hours up to its first listed liftoff (a rocket
+  // stands on a hand-kept pad only then, realmodels.js padVehicleShown).
+  if (r && typeof entry !== 'string' && entry.ground) await groundHour(r, entry.ground);
   if (r) { sr.select(r, { fly: true, undo: false }); return { shown: id, how: 'record' }; }
   if (!sel) return null;
   const [kind, val] = sel.includes(':') ? sel.split(':') : ['record', sel];
@@ -168,7 +196,7 @@ for (const c of classes) {
     const n = i + 1;   // the album's own position: models_catalog.py and kind-media.py name the picture by it, so a missing entry never lends its number
     let got = null;
     try { got = await show(entry); } catch (e) { look.warns.push(`${c.id}: ${id}: ${e}`); }
-    if (!got) { look.missing.push(`${c.id}: ${id}`); continue; }
+    if (!got) { look.missing.push(`${c.id}: ${id}`); await putClockBack(); continue; }
     shown += 1;
     await sleep(shown === 1 ? 20000 : 14000);   // the first of a category may wait for its stage and its model to load
     bare(true, !!(typeof entry !== 'string' && entry.view && entry.view.labels), !!(typeof entry !== 'string' && entry.view && entry.view.stars));
@@ -178,6 +206,7 @@ for (const c of classes) {
     for (const l of layersOn) { try { sr.setLayerOn(l, false); } catch { /* fine */ } }
     layersOn.clear();
     if (bandOn) { try { sr.otherLight.set(null, 1, null); } catch { /* fine */ } bandOn = false; }
+    await putClockBack();
   }
   // a category none of whose entries the app shows yet (the microwave background, the cosmic web: each needs its own camera) is
   // listed, not failed; a run that photographs nothing at all fails

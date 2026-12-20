@@ -620,8 +620,18 @@ export const VISUAL_CLASSES = [
 "title": "Launches and rockets",
 "honesty": "illustrative",
 "album": [
-"saturn-v-lc-39a",
-"spacex-slc-40"
+{
+"id": "saturn-v-lc-39a",
+"name": "Launch Complex 39A the day before Apollo 8 launched: the Saturn V at its real 111 m. The pad and the ground are drawn, not photographed.",
+"ground": {
+"liftoff": true
+}
+},
+{
+"id": "spacex-slc-40",
+"name": "Space Launch Complex 40 at Cape Canaveral, with no rocket on it: a launch platform 49 m long over its flame trench. The platform is a general one, not this pad's own, and the ground is drawn.",
+"ground": {}
+}
 ],
 "members": {
 "sites": [
@@ -1960,7 +1970,11 @@ export const VISUAL_CLASSES = [
 "honesty": "measured",
 "house": true,
 "album": [
-"dss-14"
+{
+"id": "dss-14",
+"name": "Goldstone's DSS-14 in the Mojave: the 70-metre dish at its real size. The desert round it is drawn, not photographed.",
+"ground": {}
+}
 ],
 "members": {
 "sites": [

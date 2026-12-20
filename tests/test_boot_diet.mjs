@@ -58,6 +58,7 @@ const DEFERRED = {
   'js/scene/liveclouds.js': 'today\'s clouds: scene/late.js fetches it CLOUDS_IMPORT_MS after sr:layers-ready',
   'js/scene/cloudcompose.js': 'the clouds\' arithmetic: with their worker, or with scene/liveclouds.js where there is no worker',
   'js/data/gibs.js': 'NASA GIBS\'s addresses and times: with scene/liveclouds.js',
+  'js/scene/siteplace.js': 'the sky and the ground of a site met low by day: scene/heroes.js fetches it with the first file of such a site',
   'js/scene/handoff.js': 'the stage hand-off\'s maths: scene/climb.js imports it',
   'js/scene/climb.js': 'the continuous flight: main.js fetches it on the first long dolly, the ladder\'s control or a climb stop',
   'js/scene/shells.js': 'the radio bubble and the microwave background: fetched on a rung of the ladder',

@@ -1536,6 +1536,14 @@ export function attitudeLine(record) {
   return rule ? t(T.lead, { rule }) : null;
 }
 
+/** A site met low by day at its real size stands on ground made here, not seen (scene/siteplace.js, public #1726): the card says so. */
+export function sitePlaceLine(record) {
+  if (klassOf(record) !== 'site' || record.frame !== 'earth-fixed') return null;
+  let entry = null;
+  try { entry = realModelFor(record); } catch { entry = null; }
+  return entry && entry.file && entry.arrive && entry.arrive.spans > 0 ? (COPY.drawing && COPY.drawing.sitePlace) || null : null;
+}
+
 export function drawingLine(record, tMs) {
   const md = meta(record);
   const drawsAs = pick(md, 'drawsAs');
@@ -3173,9 +3181,11 @@ function moreSections(record, ctx, m, passInfo, rows, time, namedAbove, opts) {
   // Sources for this record: what the drawn shape is, and where the numbers were read.
   const drawn = drawingLine(record, m && m.tMs);
   const pointed = attitudeLine(record);
+  const stands = sitePlaceLine(record);
   add('sources', S.sources, null, panelOf([
     drawn ? el('p', 'sr-card__drawn', drawn) : null,
     pointed ? el('p', 'sr-card__drawn', pointed) : null,
+    stands ? el('p', 'sr-card__drawn', stands) : null,
     // A star system's line says what is measured and what is illustrative: the legend says what those mean (internal #908).
     drawn && systemLine(record) ? legendLink() : null,
     el('p', 'sr-card__source', sourceLine(record, ctx)),

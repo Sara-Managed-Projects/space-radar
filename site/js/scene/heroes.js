@@ -521,6 +521,9 @@ const _ground = new THREE.Vector3();
 // 0077 W3-d: begin -- a small body turning as measured (realmodels.js `spin`; scene/moonshape.js applySpin,
 // fetched the first time such a model is drawn, never at boot).
 let spinMod = null;
+// The sky and the ground of a site met low by day (scene/siteplace.js, public #1726): fetched with the first file of a site drawn at its real size.
+let placeMod = null;
+let placeAsked = false;
 let spinAsked = false;
 const _spinBasis = new THREE.Matrix4();
 const _qTail = new THREE.Quaternion(); // 0079 B1
@@ -918,7 +921,12 @@ export function createHeroes(scene, ctx) {
         entry.reach = unitReachOf(clone);
         if (standsOnBareGround(record, clone)) addContactShadow(clone, entry.reach);
         // A site at its real size stands on the Earth's ground too: its shadow under it, or it hangs in the map's haze (#1722).
-        else if (entry.spanM > 0 && entry.obj.userData.attitude === 'up') addContactShadow(clone, entry.reach);
+        else if (entry.spanM > 0 && entry.obj.userData.attitude === 'up') {
+          addContactShadow(clone, entry.reach);
+          entry.platform = real.file === 'pad.glb'; // a launch platform stands over its trench; a rocket with none of its own, on a mount (siteplace.js)
+          entry.placed = true;
+          if (!placeAsked) { placeAsked = true; import('./siteplace.js').then((m) => { placeMod = m; }, () => { placeAsked = false; }); }
+        }
         if (standsOnBareGround(record, clone)) {
           const patch = addGroundPatch(clone, record, entry.reach);
           if (patch && real.flood) entry.lampSpill = true;
@@ -1230,6 +1238,7 @@ export function createHeroes(scene, ctx) {
     const f = camera.projectionMatrix.elements[5];
     const h = (ctx.renderer && ctx.renderer.domElement && ctx.renderer.domElement.clientHeight) || 800;
     const selectedId = ctx.selected() ? ctx.selected().id : null;
+    let placeAt = null; // the selected site at its real size, for its sky and ground (siteplace.js)
     let lampAt = null; // the selected lander on a world's ground, for our lamp on that ground (groundLamp below)
 
     for (const c of want) {
@@ -1334,6 +1343,7 @@ export function createHeroes(scene, ctx) {
         obj.visible = true;
         entry.fadeStart = fadeNow;
       }
+      if (entry.placed && c.record.id === selectedId) placeAt = entry;
       // Fade by opacity where the material allows it; a model that pops is the tell that this is
       // a swap rather than an approach.
       if (entry.fadeStart != null) {
@@ -1354,6 +1364,20 @@ export function createHeroes(scene, ctx) {
       }
     }
     groundLamp(lampAt);
+    sitePlace(placeAt, sun);
+  }
+
+  // A SITE MET LOW BY DAY HAS A SKY AND A GROUND (public #1726, scene/siteplace.js): the selected one, after its model is placed. The
+  // soft disc under it gives way to the shadow the ground draws. Nothing at night and from space: the shares are 0 there.
+  let place = null;
+  function sitePlace(entry, sun) {
+    if (!place && entry && placeMod) place = placeMod.createSitePlace(scene, ctx);
+    if (!place) return;
+    const on = entry && sun && root.visible && !(ctx.skyView && ctx.skyView.active);
+    const k = place.frame(on ? { obj: entry.obj, record: entry.record, spanM: entry.spanM, spanUnits: entry.spanUnits, platform: entry.platform, sun, camera: ctx.camera, mPerUnit: stage.unitKm * 1000 } : null);
+    ctx.daySky = k;
+    const g = place.ground();
+    if (g > 0) { const disc = entry.obj.getObjectByName(SHADOW_NAME); if (disc) disc.material.opacity *= 1 - g; }
   }
 
   // OUR LAMP ON THE GROUND (forge #823): with the card's lamp on, the selected lander's world lights the ground round it
@@ -1472,6 +1496,7 @@ export function createHeroes(scene, ctx) {
     setVisible(b) { root.visible = !!b; },
     dispose() {
       for (const id of [...live.keys()]) release(id);
+      if (place) { place.dispose(); place = null; ctx.daySky = 0; }
       scene.remove(root);
     },
   };
