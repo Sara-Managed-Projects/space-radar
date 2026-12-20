@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>launch sheet</title>
+<!--
+  A CONTACT SHEET FOR ONE TALL MODEL: a rocket of the launch layer (internal #409). tools/shape-sheet.html draws square cells, in
+  which a 70 m rocket 3.7 m across is a thread; this draws the whole stack in four tall cells (azimuth 30, 120, 210 and 300, a
+  little above) and two square close-ups beside them (the top fifth from above, the base from below), through the app's own
+  loader (scene/realmodels.js loadRealModel: the look its row asks for, normalise()) and the same two lights.
+
+    python3 tools/serve.py . 8190 &
+    node tools/sheet-png.mjs 'http://127.0.0.1:8190/tools/launch-sheet.html?m=falcon9-launch' out.png
+
+  `m` is a file's name under site/models without `.glb`; `look=toon` draws it on the toon ramp whatever its row says.
+-->
+<style>body{margin:0;background:#0b0e14}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+addEventListener('unhandledrejection', (e) => { window.__err = String(e.reason && e.reason.message || e.reason); });
+addEventListener('error', (e) => { window.__err = String(e.message); });
+import * as THREE from '../site/vendor/three.module.min.js';
+import { setSunDirection } from '../site/js/scene/models.js';
+import { loadRealModel } from '../site/js/scene/realmodels.js';
+import { setModelLook } from '../site/js/scene/pbr.js';
+const QS = new URLSearchParams(location.search);
+if (QS.get('look') === 'toon') setModelLook('toon');
+const id = QS.get('m') || 'falcon9-launch';
+const W = 260, H = 900, C = 450;
+const canvas = document.getElementById('c');
+canvas.width = W * 4 + C; canvas.height = H;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(canvas.width, canvas.height, false);
+renderer.setScissorTest(true);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0b0e14');
+setSunDirection(new THREE.Vector3(0.6, 0.5, 0.62));
+const sun = new THREE.DirectionalLight(0xfff4e6, 3.0);
+sun.position.set(0.6, 0.5, 0.62).multiplyScalar(100);
+scene.add(sun, new THREE.AmbientLight(0x2a3550, 0.35));
+const loaded = await loadRealModel({ file: id + '.glb', colour: 'rocket', klass: ['rocket'] });
+if (!loaded) throw new Error('could not load ' + id);
+const obj = loaded.clone(true);
+scene.add(obj);
+const box = new THREE.Box3().setFromObject(obj);
+const size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
+const cam = new THREE.PerspectiveCamera(10, 1, 0.0001, 1000);
+const cells = [];
+[30, 120, 210, 300].forEach((az, i) => cells.push({ x: i * W, y: 0, w: W, h: H, az, el: 6, target: mid, span: size.y * 1.04 }));
+cells.push({ x: 4 * W, y: H - C, w: C, h: C, az: 40, el: 14, target: new THREE.Vector3(mid.x, box.max.y - size.y * 0.13, mid.z), span: size.y * 0.3 });
+cells.push({ x: 4 * W, y: 0, w: C, h: C, az: 220, el: -16, target: new THREE.Vector3(mid.x, box.min.y + size.y * 0.1, mid.z), span: size.y * 0.25 });
+for (const c of cells) {
+  cam.aspect = c.w / c.h; cam.updateProjectionMatrix();
+  const d = (c.span / 2) / Math.tan((cam.fov * Math.PI) / 360);
+  const a = (c.az * Math.PI) / 180, e = (c.el * Math.PI) / 180;
+  cam.position.set(c.target.x + d * Math.cos(e) * Math.sin(a), c.target.y + d * Math.sin(e), c.target.z + d * Math.cos(e) * Math.cos(a));
+  cam.lookAt(c.target);
+  renderer.setViewport(c.x, c.y, c.w, c.h);
+  renderer.setScissor(c.x, c.y, c.w, c.h);
+  renderer.render(scene, cam);
+}
+let tris = 0;
+obj.traverse((n) => { if (n.isMesh && n.geometry) { const g = n.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
+window.__sheet = { dataUrl: canvas.toDataURL('image/png'), labels: [`${id}.glb, ${Math.round(tris)} triangles: azimuth 30, 120, 210, 300; the top; the base`], cols: 5, rows: 1, cell: H };
+window.__ready = true;
+</script>

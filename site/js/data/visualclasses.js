@@ -666,7 +666,12 @@ export const VISUAL_CLASSES = [
 "r7-8k72k",
 "sls-block1",
 "vostok-blok-e",
-"sls-launch"
+"sls-launch",
+"falcon9-launch",
+"falcon-heavy-launch",
+"starship-launch",
+"new-glenn-launch",
+"long-march-5-launch"
 ],
 "model_kinds": [
 "rocket-upper-stage",

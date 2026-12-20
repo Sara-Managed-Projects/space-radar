@@ -5648,6 +5648,19 @@ def main() -> int:
             if r["model"] not in known:
                 fail(where, f"`model: {r['model']}` names no real_models row in models.yaml")
         # 0079 c4: end
+        # internal #409: `model_names` narrows the model to the configurations it IS (one version of a vehicle); each must be one of
+        # the row's own full_name match strings, or the gate names a launch the row can never get and the model draws for nobody.
+        if r.get("model_names") is not None:
+            names = r["model_names"]
+            own = {str(x).strip().lower() for x in ((r.get("match") or {}).get("full_name") or [])}
+            if r.get("model") is None:
+                fail(where, "`model_names` with no `model:` -- it narrows a model the row does not have")
+            if not isinstance(names, list) or not names:
+                fail(where, "`model_names` must be a non-empty list of configuration names")
+            else:
+                for n in names:
+                    if str(n).strip().lower() not in own:
+                        fail(where, f"`model_names` entry {n!r} is not one of the row's match.full_name strings")
 
         # 2. a row nothing can match is a row that never draws
         match = r.get("match")

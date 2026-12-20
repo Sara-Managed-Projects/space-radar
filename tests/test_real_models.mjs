@@ -77,7 +77,15 @@ for (const year of [2020, 2025]) {
 // The launch layer: a rocket row that names a `model:` (registry/rockets.yaml) routes its launches to that file (launchModelFor); each is a route here.
 {
   const { ROCKET_BY_ID } = await import(pathToFileURL(join(ROOT, 'site/js/data/rocketmatch.js')).href);
-  for (const row of Object.values(ROCKET_BY_ID)) if (row.model) routes.push({ table: 'launch', key: row.id, entry: realModelFor({ id: `launch-${row.id}`, name: row.display, klass: 'rocket', layer: 'launches', meta: { modelVariant: row.id } }) });
+  for (const row of Object.values(ROCKET_BY_ID)) if (row.model) routes.push({ table: 'launch', key: row.id, entry: realModelFor({ id: `launch-${row.id}`, name: row.display, klass: 'rocket', layer: 'launches', meta: { modelVariant: row.id, rocket: (row.model_names || [])[0] } }) });
+  // internal #409: a row's `model_names` keeps its file to the version it is. A launch the row took by family under another name keeps the procedural stack.
+  for (const row of Object.values(ROCKET_BY_ID)) {
+    if (!row.model || !Array.isArray(row.model_names)) continue;
+    const other = realModelFor({ id: `launch-${row.id}-other`, name: row.display, klass: 'rocket', layer: 'launches', meta: { modelVariant: row.id, rocket: `${row.model_names[0]} (a later version)` } });
+    check(other === null || other.file !== `${row.model}.glb`, `${row.id}: a launch named other than ${row.model_names.join(' / ')} must not wear ${row.model}.glb`);
+    const same = realModelFor({ id: `launch-${row.id}-same`, name: row.display, klass: 'rocket', layer: 'launches', meta: { modelVariant: row.id, rocket: ` ${row.model_names[0].toUpperCase()} ` } });
+    check(same && same.file === `${row.model}.glb`, `${row.id}: a launch of ${row.model_names[0]} (any case, spaces round it) wears ${row.model}.glb`);
+  }
 }
 // Batch six: the navigation rows pick a file from the record's launch year or name; each answer is a route here.
 for (const [name, year] of [['NAVSTAR 56 (USA 180)', 2004], ['NAVSTAR 71 (USA 256)', 2014], ['NAVSTAR 81 (USA 319)', 2021], ['GSAT0210 (GALILEO 13)', 2016], ['QZS-2 (MICHIBIKI-2)', 2017], ['IRNSS-1B', 2014],
