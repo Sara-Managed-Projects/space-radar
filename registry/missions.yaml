@@ -392,6 +392,35 @@ missions:
       - {id: departure, date: "1994-05-03", precision: day, title: "Leaves the Moon", text: "Its thrusters fire to send it toward the asteroid Geographos.", place: path, world: moon}
       - {id: terminated, date: "1994-08-08", precision: day, title: "Mission ended", text: "The mission is terminated.", place: none, world: earth}
 
+  # Mars Global Surveyor and Magellan (internal #888, 2026-12-20): NASA models and NO path, since JPL Horizons holds none for either (data/sample.js
+  # UNTRACKED_PAST_CRAFT says how that was asked). Every event is `place: none`: the card tells it and offers the world on that day, and the clock
+  # does not move. Mars Global Surveyor: NSSDCA's catalogue page (1996-062A) for the orbit insertion "at 01:17 UT 12 September 1997" and "contact
+  # with the spacecraft was lost on 2 November 2006"; the launch time "07 November 1996 UT 17:00:50" is on NSSDCA's mission page for it. Magellan:
+  # NSSDCA's catalogue page for it (1989-033B) answered "An error has occurred" that day, so every date is from NSSDCA's Magellan mission page,
+  # whose list reads "04 May 1989 - Launch", "10 Aug 1990 - Venus orbit insertion and spacecraft checkout", "15 Sep 1990 - Cycle 1: Radar mapping
+  # (left-looking)", "24 May 1993 - Aerobraking to circular orbit" and "12 Oct 1994 - Termination experiment - loss of signal".
+  - id: mars-global-surveyor
+    record: deep-mars-global-surveyor
+    display: Mars Global Surveyor
+    read: 2026-12-20
+    source: {name: "NASA NSSDCA, Mars Global Surveyor", url: "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-062A"}
+    events:
+      - {id: launch, date: "1996-11-07T17:00:50Z", title: "Launch", text: "Mars Global Surveyor leaves Cape Canaveral on a Delta II.", place: none, world: earth, source: {name: "NASA NSSDCA, Mars Global Surveyor mission page", url: "https://nssdc.gsfc.nasa.gov/planetary/marsurv.html"}}
+      - {id: orbit, date: "1997-09-12T01:17:00Z", title: "Into orbit round Mars", text: "After ten months of cruise it is put into an elliptical capture orbit round Mars.", place: none, world: mars}
+      - {id: lost, date: "2006-11-02", precision: day, title: "Contact lost", text: "Contact with the spacecraft is lost, after more than nine years at Mars.", place: none, world: mars}
+
+  - id: magellan
+    record: deep-magellan
+    display: Magellan
+    read: 2026-12-20
+    source: {name: "NASA NSSDCA, Magellan mission to Venus", url: "https://nssdc.gsfc.nasa.gov/planetary/magellan.html"}
+    events:
+      - {id: launch, date: "1989-05-04", precision: day, title: "Launch", text: "Magellan is launched from the cargo bay of Space Shuttle Atlantis.", place: none, world: earth, source: {name: "NASA NSSDCA, STS 30", url: "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1989-033A"}}
+      - {id: orbit, date: "1990-08-10", precision: day, title: "Into orbit round Venus", text: "It arrives at Venus and goes into a near-polar elliptical orbit.", place: none, world: venus}
+      - {id: mapping, date: "1990-09-15", precision: day, title: "Radar mapping begins", text: "The first cycle of radar mapping begins. Each cycle takes 243 days, the time Venus takes to turn once under the orbit.", place: none, world: venus}
+      - {id: aerobraking, date: "1993-05-24", precision: day, title: "Aerobraking", text: "Aerobraking begins: it uses the drag of Venus's atmosphere to bring its orbit down to a circle.", place: none, world: venus}
+      - {id: lost, date: "1994-10-12", precision: day, title: "Contact lost", text: "Its signal is lost during the experiment that ends the mission.", place: none, world: venus}
+
   - id: perseverance
     record: jezero
     path_record: deep-mars-2020

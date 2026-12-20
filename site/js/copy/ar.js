@@ -6329,6 +6329,10 @@ COPY.worldView.nearer = "يُرسم {name} في اتجاهه الحقيقي، ل
 COPY.worldView.asIs = "يُرسم {name} حيث هو، بحجمه الحقيقي.";
 COPY.sky.bodies.earth = "الأرض";
 COPY.dateJump.eventTitles = {
+  "Into orbit round Mars": "إلى المدار حول المريخ",
+  "Into orbit round Venus": "إلى المدار حول الزهرة",
+  "Radar mapping begins": "بدء المسح بالرادار",
+  "Aerobraking": "الكبح الجوي",
   "First flyby of Venus": "أول مرور بالزهرة",
   "Second flyby of Venus": "المرور الثاني بالزهرة",
   "First flyby of Mercury": "أول مرور بعطارد",

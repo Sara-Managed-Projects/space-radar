@@ -6326,6 +6326,10 @@ COPY.worldView.nearer = "{name} को उसकी असली दिशा �
 COPY.worldView.asIs = "{name} को वहीं बनाया गया है जहाँ वह है, उसके असली आकार में।";
 COPY.sky.bodies.earth = "पृथ्वी";
 COPY.dateJump.eventTitles = {
+  "Into orbit round Mars": "मंगल की कक्षा में",
+  "Into orbit round Venus": "शुक्र की कक्षा में",
+  "Radar mapping begins": "रडार से नक्शा बनाना शुरू",
+  "Aerobraking": "वायुमंडलीय ब्रेकिंग",
   "First flyby of Venus": "शुक्र के पास पहला फ्लाईबाई",
   "Second flyby of Venus": "शुक्र के पास दूसरा फ्लाईबाई",
   "First flyby of Mercury": "बुध के पास पहला फ्लाईबाई",

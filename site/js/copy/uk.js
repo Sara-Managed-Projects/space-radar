@@ -6338,6 +6338,10 @@ COPY.worldView.nearer = "{name} намальовано в справжньому
 COPY.worldView.asIs = "{name} намальовано там, де воно є, у справжньому розмірі.";
 COPY.sky.bodies.earth = "Земля";
 COPY.dateJump.eventTitles = {
+  "Into orbit round Mars": "На орбіту навколо Марса",
+  "Into orbit round Venus": "На орбіту навколо Венери",
+  "Radar mapping begins": "Початок радарного картографування",
+  "Aerobraking": "Аерогальмування",
   "First flyby of Venus": "Перший проліт повз Венеру",
   "Second flyby of Venus": "Другий проліт повз Венеру",
   "First flyby of Mercury": "Перший проліт повз Меркурій",

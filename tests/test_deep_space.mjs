@@ -52,7 +52,10 @@ check(new Set(rows.map((r) => r.id)).size === rows.length, 'no Horizons id is fe
 // theirs; their own are here.
 const everyRecord = sampleDeepSpace();
 const ended = everyRecord.filter((r) => r.meta && r.meta.construction === 'own-path');
-const records = everyRecord.filter((r) => !ended.includes(r));
+// ENDED MISSIONS WITH NO PATH (2026-12-20, internal #888): Mars Global Surveyor and Magellan. JPL Horizons holds no path for
+// either, so they are cards and events and are drawn at no date; their own rules are below.
+const untracked = everyRecord.filter((r) => r.meta && r.meta.construction === 'no-path');
+const records = everyRecord.filter((r) => !ended.includes(r) && !untracked.includes(r));
 const byId = new Map(records.map((r) => [r.id, r]));
 check(JSON.stringify(ended.map((r) => r.id)) === JSON.stringify(['deep-cassini', 'deep-galileo', 'deep-mars-2020', 'deep-dawn', 'deep-rosetta', 'deep-near', 'deep-stardust', 'deep-deep-impact', 'deep-messenger', 'deep-ulysses', 'deep-deep-space-1', 'deep-ladee', 'deep-clementine', 'deep-mariner-2', 'deep-galileo-probe']), `the ended missions are Cassini, Galileo, Mars 2020's cruise and Dawn (${ended.map((r) => r.id)})`);
 {
@@ -68,6 +71,33 @@ check(JSON.stringify(ended.map((r) => r.id)) === JSON.stringify(['deep-cassini',
     check(typeof md.note === 'string' && md.note.length > 20 && md.note.length <= 160, `${rec.id}: a note of 160 characters at most`);
     check(/nowhere to draw it today/.test(md.why) && /JPL Horizons/.test(md.why), `${rec.id}: says why nothing is drawn today, and where its path is from`);
     check(rows.every((r) => r.id !== String(md.horizonsId)), `${rec.id}: the harvester must not ask Horizons for it today (its trajectory has ended)`);
+  }
+}
+check(JSON.stringify(untracked.map((r) => r.id)) === JSON.stringify(['deep-mars-global-surveyor', 'deep-magellan']), `the ended missions with no path are Mars Global Surveyor and Magellan (${untracked.map((r) => r.id)})`);
+{
+  const { EPHEMERIDES } = await import(join(JS, 'data/ephemerides.js'));
+  const { MISSIONS } = await import(join(JS, 'data/missions.js'));
+  const { endedWords, pathBeginsWords } = await import(join(JS, 'ui/cardfacts.js'));
+  for (const rec of untracked) {
+    const md = rec.meta;
+    check(rec.layer === 'deep-space' && rec.propagator === 'sampled' && rec.samples.length === 0 && md.horizonsId == null && !EPHEMERIDES[rec.id], `${rec.id}: no samples, no Horizons id and no path file`);
+    for (const iso of ['2026-09-22', md.launchDate, md.endDate]) check(propagate(rec, Date.parse(iso + 'T00:00:00Z') - 86400e3) === null, `${rec.id}: drawn nowhere on ${iso}`);
+    check(/^\d{4}-\d\d-\d\d$/.test(md.launchDate) && /^\d{4}-\d\d-\d\d$/.test(md.endDate) && md.launchDate < md.endDate, `${rec.id}: launch and end dates`);
+    check(typeof md.note === 'string' && md.note.length > 20 && md.note.length <= 160, `${rec.id}: a note of 160 characters at most`);
+    check(/JPL Horizons holds no path for it, so the map draws it at no date/.test(md.why) && /a path drawn by hand would not be a measured one/.test(md.why), `${rec.id}: the card says there is no path and none is drawn by hand`);
+    // Inside its years as after them, the card names its last day (ui/cardfacts.js endedWords) and never "the path JPL holds for it begins".
+    const mid = (Date.parse(md.launchDate) + Date.parse(md.endDate)) / 2;
+    for (const tMs of [mid, Date.parse('2026-09-22')]) {
+      const m = { ok: false, tMs };
+      check(!!endedWords(rec, m) && pathBeginsWords(rec, m) === null, `${rec.id}: at ${new Date(tMs).toISOString().slice(0, 10)} the card names the day it ended and claims no path`);
+    }
+    // Its events are told and offer a world; none moves the clock (registry/missions.yaml `place: none`).
+    const mission = MISSIONS.find((x) => x.record === rec.id);
+    check(mission && mission.events.length >= 3 && mission.events.every((e) => e.place === 'none' && e.world), `${rec.id}: a mission of dated events, each \`place: none\` with a world`);
+    check(mission && /nssdc\.gsfc\.nasa\.gov/.test(mission.source.url), `${rec.id}: its events are read on NASA NSSDCA`);
+    // It wears NASA's mesh by name, which nothing draws until a path exists.
+    const model = realModelFor(rec);
+    check(model && model.file === { 'deep-mars-global-surveyor': 'mars-global-surveyor.glb', 'deep-magellan': 'magellan.glb' }[rec.id], `${rec.id}: matched to NASA's model by name (${model && model.file})`);
   }
 }
 // 2026-12-02 (internal #112): TGO, Chandrayaan-2, Danuri and MMX made it 34.
@@ -464,7 +494,7 @@ function horizonsText(t0Ms, r, v) {
   const live = parseHorizonsVectors(body, sampleDeepSpace());
   check(live.length === everyRecord.length, 'the snapshot drops no record');
   for (const rec of live) {
-    if (rec.meta.construction === 'own-path') { check(rec.samples.length === 0, `${rec.id}: an ended mission is left as it is`); continue; }
+    if (rec.meta.construction === 'own-path' || rec.meta.construction === 'no-path') { check(rec.samples.length === 0, `${rec.id}: an ended mission is left as it is`); continue; }
     const base = byId.get(rec.id);
     if (rec.meta.horizonsId == null || rec.meta.orbits) {
       check(rec.cls === 'sample' && rec.propagator === base.propagator, `${rec.id} has no id, or circles a world, and stays the stand-in`);

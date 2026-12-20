@@ -6413,6 +6413,10 @@ COPY.worldView.nearer = "{name} é desenhado na direção real, mas mais perto e
 COPY.worldView.asIs = "{name} é desenhado onde está, no tamanho que tem.";
 COPY.sky.bodies.earth = "Terra";
 COPY.dateJump.eventTitles = {
+  "Into orbit round Mars": "Em órbita de Marte",
+  "Into orbit round Venus": "Em órbita de Vênus",
+  "Radar mapping begins": "Começa o mapeamento por radar",
+  "Aerobraking": "Aerofrenagem",
   "First flyby of Venus": "Primeira passagem por Vênus",
   "Second flyby of Venus": "Segunda passagem por Vênus",
   "First flyby of Mercury": "Primeira passagem por Mercúrio",

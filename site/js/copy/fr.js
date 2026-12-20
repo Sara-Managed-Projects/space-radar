@@ -6427,6 +6427,10 @@ COPY.worldView.nearer = "La direction de {name} est la vraie, mais l’astre est
 COPY.worldView.asIs = "{name} est dessiné là où il est, à sa vraie taille.";
 COPY.sky.bodies.earth = "Terre";
 COPY.dateJump.eventTitles = {
+  "Into orbit round Mars": "En orbite autour de Mars",
+  "Into orbit round Venus": "En orbite autour de Vénus",
+  "Radar mapping begins": "Début de la cartographie radar",
+  "Aerobraking": "Aérofreinage",
   "First flyby of Venus": "Premier survol de Vénus",
   "Second flyby of Venus": "Deuxième survol de Vénus",
   "First flyby of Mercury": "Premier survol de Mercure",

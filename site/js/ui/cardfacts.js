@@ -546,6 +546,9 @@ export function endedWords(record, m) {
   const ms = Date.parse(`${end}T00:00:00Z`);
   if (!Number.isFinite(ms)) return null;
   const tMs = m && Number.isFinite(m.tMs) ? m.tMs : Date.now();
+  // A craft with no path at all (data/sample.js UNTRACKED_PAST_CRAFT: Mars Global Surveyor, Magellan) is placed at no date, so the
+  // line that names its last day and points to its events stands at every clock, inside its years as after them.
+  if (pick(meta(record), 'construction') === 'no-path') return timeText.utcLong(ms);
   return tMs >= ms ? timeText.utcLong(ms) : null;
 }
 
@@ -589,7 +592,7 @@ export function lastOrbitWords(record, m) {
   if (!m || !m.ok) return null;
   const over = endedLead(record, m); // the date alone: it needs none of the craft's own words
   const md = meta(record);
-  if (!over || pick(md, 'construction') === 'own-path') return null;
+  if (!over || pick(md, 'construction') === 'own-path' || pick(md, 'construction') === 'no-path') return null;
   return { date: over.date, unknown: pick(md, 'construction') === 'last-tracked-orbit' };
 }
 

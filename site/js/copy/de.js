@@ -6424,6 +6424,10 @@ COPY.worldView.nearer = "Die Richtung von {name} stimmt; gezeichnet ist der Kör
 COPY.worldView.asIs = "Ort und Größe von {name} sind so gezeichnet, wie sie sind.";
 COPY.sky.bodies.earth = "Erde";
 COPY.dateJump.eventTitles = {
+  "Into orbit round Mars": "In die Umlaufbahn um den Mars",
+  "Into orbit round Venus": "In die Umlaufbahn um die Venus",
+  "Radar mapping begins": "Die Radarkartierung beginnt",
+  "Aerobraking": "Aerobraking",
   "First flyby of Venus": "Erster Vorbeiflug an der Venus",
   "Second flyby of Venus": "Zweiter Vorbeiflug an der Venus",
   "First flyby of Mercury": "Erster Vorbeiflug an Merkur",
