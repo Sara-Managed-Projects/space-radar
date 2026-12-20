@@ -6329,6 +6329,10 @@ COPY.worldView.nearer = "{name} 画在它真实的方向上，但比实际更近
 COPY.worldView.asIs = "{name} 画在它真实的位置，大小也是真实的。";
 COPY.sky.bodies.earth = "地球";
 COPY.dateJump.eventTitles = {
+  "Into orbit round Mars": "进入环绕火星的轨道",
+  "Into orbit round Venus": "进入环绕金星的轨道",
+  "Radar mapping begins": "雷达测绘开始",
+  "Aerobraking": "大气制动",
   "First flyby of Venus": "首次飞掠金星",
   "Second flyby of Venus": "第二次飞掠金星",
   "First flyby of Mercury": "首次飞掠水星",

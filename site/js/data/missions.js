@@ -1429,6 +1429,108 @@ export const MISSIONS = [
     ]
   },
   {
+    "id": "mars-global-surveyor",
+    "record": "deep-mars-global-surveyor",
+    "display": "Mars Global Surveyor",
+    "read": "2026-12-20",
+    "source": {
+      "name": "NASA NSSDCA, Mars Global Surveyor",
+      "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-062A"
+    },
+    "events": [
+      {
+        "id": "launch",
+        "date": "1996-11-07T17:00:50Z",
+        "title": "Launch",
+        "text": "Mars Global Surveyor leaves Cape Canaveral on a Delta II.",
+        "place": "none",
+        "world": "earth",
+        "source": {
+          "name": "NASA NSSDCA, Mars Global Surveyor mission page",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/marsurv.html"
+        }
+      },
+      {
+        "id": "orbit",
+        "date": "1997-09-12T01:17:00Z",
+        "title": "Into orbit round Mars",
+        "text": "After ten months of cruise it is put into an elliptical capture orbit round Mars.",
+        "place": "none",
+        "world": "mars"
+      },
+      {
+        "id": "lost",
+        "date": "2006-11-02",
+        "precision": "day",
+        "title": "Contact lost",
+        "text": "Contact with the spacecraft is lost, after more than nine years at Mars.",
+        "place": "none",
+        "world": "mars"
+      }
+    ]
+  },
+  {
+    "id": "magellan",
+    "record": "deep-magellan",
+    "display": "Magellan",
+    "read": "2026-12-20",
+    "source": {
+      "name": "NASA NSSDCA, Magellan mission to Venus",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/magellan.html"
+    },
+    "events": [
+      {
+        "id": "launch",
+        "date": "1989-05-04",
+        "precision": "day",
+        "title": "Launch",
+        "text": "Magellan is launched from the cargo bay of Space Shuttle Atlantis.",
+        "place": "none",
+        "world": "earth",
+        "source": {
+          "name": "NASA NSSDCA, STS 30",
+          "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1989-033A"
+        }
+      },
+      {
+        "id": "orbit",
+        "date": "1990-08-10",
+        "precision": "day",
+        "title": "Into orbit round Venus",
+        "text": "It arrives at Venus and goes into a near-polar elliptical orbit.",
+        "place": "none",
+        "world": "venus"
+      },
+      {
+        "id": "mapping",
+        "date": "1990-09-15",
+        "precision": "day",
+        "title": "Radar mapping begins",
+        "text": "The first cycle of radar mapping begins. Each cycle takes 243 days, the time Venus takes to turn once under the orbit.",
+        "place": "none",
+        "world": "venus"
+      },
+      {
+        "id": "aerobraking",
+        "date": "1993-05-24",
+        "precision": "day",
+        "title": "Aerobraking",
+        "text": "Aerobraking begins: it uses the drag of Venus's atmosphere to bring its orbit down to a circle.",
+        "place": "none",
+        "world": "venus"
+      },
+      {
+        "id": "lost",
+        "date": "1994-10-12",
+        "precision": "day",
+        "title": "Contact lost",
+        "text": "Its signal is lost during the experiment that ends the mission.",
+        "place": "none",
+        "world": "venus"
+      }
+    ]
+  },
+  {
     "id": "perseverance",
     "record": "jezero",
     "path_record": "deep-mars-2020",

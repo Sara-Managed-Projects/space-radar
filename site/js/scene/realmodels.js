@@ -1432,6 +1432,11 @@ export const REAL_MODELS = {
     // By name because JPL Horizons carries no record of it (searched 2026-12-12); the class gate keeps it off anything
     // that is not a probe. Built from published dimensions (registry/models.yaml `bepicolombo-mio`).
     'mio': { file: 'bepicolombo-mio.glb', colour: 'probe', name: 'Mio, BepiColombo\u2019s magnetospheric orbiter', klass: ['probe'], made: 'dimensions', axes: 'app' },
+    // Two ended missions with NASA's own mesh and no path (internal #888, 2026-12-20): JPL Horizons holds none for either, so their records
+    // (data/sample.js UNTRACKED_PAST_CRAFT) are placed at no date and these files are worn by nothing the map draws until a path exists.
+    // By name, as Mio is, because neither record has a Horizons id; the class gate keeps both keys off anything that is not a probe.
+    'mars global surveyor': { file: 'mars-global-surveyor.glb', colour: 'probe', name: 'Mars Global Surveyor', klass: ['probe'] },
+    'magellan': { file: 'magellan.glb', colour: 'probe', name: 'Magellan', klass: ['probe'] },
     // 0079 c2: begin -- THE VOSTOK MODELS OF THE MOMENTS (release 1.5.0, stage r15-c2; internal #1051). Four files for the player of stage C1 to load by id
     // and to take apart by node name (registry/models.yaml rows r7-8k72k, vostok-3ka, vostok-seat, vostok-chutes: `parts`, `attach`, `engines`). THEY ARE NOT
     // ROUTES TO ANY CATALOGUE OBJECT: the class gate `moment` is a class no record has, so no record of the app ever matches these keys. They are here so that the

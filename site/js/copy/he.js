@@ -6336,6 +6336,10 @@ COPY.worldView.nearer = "{name} מצויר בכיוון האמיתי שלו, א�
 COPY.worldView.asIs = "{name} מצויר במקום שבו הוא נמצא, בגודל האמיתי שלו.";
 COPY.sky.bodies.earth = "כדור הארץ";
 COPY.dateJump.eventTitles = {
+  "Into orbit round Mars": "למסלול סביב מאדים",
+  "Into orbit round Venus": "למסלול סביב נוגה",
+  "Radar mapping begins": "מיפוי המכ״ם מתחיל",
+  "Aerobraking": "בלימה אווירית",
   "First flyby of Venus": "מעבר ראשון ליד נוגה",
   "Second flyby of Venus": "מעבר שני ליד נוגה",
   "First flyby of Mercury": "מעבר ראשון ליד כוכב חמה",

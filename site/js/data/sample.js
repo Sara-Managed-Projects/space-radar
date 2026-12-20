@@ -1747,6 +1747,39 @@ const PAST_CRAFT = [
   },
 ];
 
+/**
+ * Construction F: ENDED MISSIONS WITH NO PATH (2026-12-20, internal #888). Mars Global Surveyor and Magellan have NASA's own
+ * models and NO trajectory JPL Horizons will give: its name lookup found neither (2026-12-10), and asked by NAIF's numbers on
+ * the ephemerides-fetch runner (2026-12-20, branch eph/mgs-magellan) it answered nothing usable for -94 and LCROSS for -18.
+ * NAIF keeps both missions' archived SPICE trajectories, which nothing here reads yet. No path is drawn by hand, because the
+ * map's records claim measured positions: so each row is a card, a name in search and a list of dated events
+ * (registry/missions.yaml, every one `place: none`: the card offers the world on that day and the clock does not move), and
+ * the craft is drawn at no date. Dates read on NASA NSSDCA's pages (registry/missions.yaml names each).
+ */
+const UNTRACKED_PAST_CRAFT = [
+  {
+    id: 'deep-mars-global-surveyor',
+    name: 'Mars Global Surveyor',
+    launched: '1996-11-07',
+    ended: '2006-11-02',
+    klass: 'probe',
+    world: 'Mars',
+    aliases: ['MGS'],
+    note: 'It went into orbit round Mars in September 1997 and mapped its surface, heights, gravity and magnetic field from a two-hour polar orbit.',
+    end: 'Contact with it was lost on 2 November 2006',
+  },
+  {
+    id: 'deep-magellan',
+    name: 'Magellan',
+    launched: '1989-05-04',
+    ended: '1994-10-12',
+    klass: 'probe',
+    world: 'Venus',
+    note: 'It went into orbit round Venus in August 1990 and mapped 98 % of its surface by radar, in detail finer than 100 m.',
+    end: 'Its signal was lost on 12 October 1994, in the experiment that ended the mission',
+  },
+];
+
 /** Orbits given as elements where I am confident of the shape but not of the phase. */
 const ELLIPTIC_CRAFT = [
   {
@@ -2238,6 +2271,32 @@ export function sampleDeepSpace() {
           ' and ' + c.ended.slice(0, 4) + ' it is drawn from its own path: positions from JPL ' +
           'Horizons, shipped with the app and fetched when this card opens. Choose an event ' +
           'of its mission to go there.' + (c.pathEndsWhy ? ' ' + c.pathEndsWhy : ''),
+      },
+    });
+  }
+
+  for (const c of UNTRACKED_PAST_CRAFT) {
+    out.push({
+      id: c.id,
+      name: c.name,
+      layer: 'deep-space',
+      klass: c.klass,
+      // No samples and no path file: this row answers null at every instant (propagate/index.js finds no file for it).
+      propagator: 'sampled',
+      frame: 'sun-inertial',
+      cls: 'inferred',
+      epoch: Date.parse(c.ended + 'T00:00:00Z'),
+      source: 'horizons-deep-space',
+      samples: [],
+      meta: {
+        construction: 'no-path',
+        note: c.note,
+        launchDate: c.launched,
+        endDate: c.ended,
+        ...(c.aliases ? { aliases: c.aliases } : {}),
+        why: c.end + '. JPL Horizons holds no path for it, so the map draws it at no date: NASA keeps its trajectory in an ' +
+          'archive the map cannot read yet, and a path drawn by hand would not be a measured one. Choose an event of its ' +
+          'mission to see ' + c.world + ' on that day.',
       },
     });
   }

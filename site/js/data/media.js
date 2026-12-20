@@ -559,10 +559,26 @@ export const PAGES = {
 "licence": "link"
 }
 ],
+"deep-magellan": [
+{
+"name": "NASA NSSDCA, Magellan mission to Venus",
+"url": "https://nssdc.gsfc.nasa.gov/planetary/magellan.html",
+"credit": "NASA NSSDCA",
+"licence": "link"
+}
+],
 "deep-mariner-2": [
 {
 "name": "NASA NSSDCA, Mariner 2",
 "url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1962-041A",
+"credit": "NASA NSSDCA",
+"licence": "link"
+}
+],
+"deep-mars-global-surveyor": [
+{
+"name": "NASA NSSDCA, Mars Global Surveyor",
+"url": "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1996-062A",
 "credit": "NASA NSSDCA",
 "licence": "link"
 }
