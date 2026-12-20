@@ -419,7 +419,7 @@ export function createSitePlace(scene, ctx) {
   let target = null;       // the model's outline from the Sun's side, one for the page
   let drawnFor = null;     // whose outline it holds
   let dim = null;          // the orbit shell turned down, and what it was
-  const _q = new THREE.Quaternion(), _cam = new THREE.Vector3(), _sun = new THREE.Vector3(), _up = new THREE.Vector3(), _c = new THREE.Vector3();
+  const _q = new THREE.Quaternion(), _cam = new THREE.Vector3(), _sun = new THREE.Vector3(), _up = new THREE.Vector3();
   const _box = new THREE.Box3();
   const Y = new THREE.Vector3(0, 1, 0);
 
