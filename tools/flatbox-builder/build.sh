@@ -1,0 +1,14 @@
+#!/bin/bash
+# Build the flat-box second pass (internal #411): json (python, here) -> .glb (node, tools/stage-builder/write-glb.mjs) in site/models/.
+#   GLTFKIT=<dir with node_modules/@gltf-transform/{core,extensions,functions} and meshoptimizer> tools/flatbox-builder/build.sh starlink_v1 gps_iir gps_iif gps_iii galileo_foc glonass_k
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$HERE/../.." && pwd)"
+export PATH=$HOME/space-radar-handoff/seed/bin:$PATH
+: "${GLTFKIT:?set GLTFKIT to a directory whose node_modules holds @gltf-transform/core, extensions, functions and meshoptimizer}"
+mkdir -p "$HERE/out"
+for m in "$@"; do
+  id=$(python3 -c "import sys; sys.path.insert(0, '$HERE'); import $m; print($m.FILE_ID)")
+  NORENDER=1 python3 "$HERE/run.py" "$m" > /dev/null
+  (cd "$GLTFKIT" && node "$ROOT/tools/stage-builder/write-glb.mjs" "$HERE/out/$id.json" "$ROOT/site/models/$id.glb")
+done
