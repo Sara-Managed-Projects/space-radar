@@ -1121,6 +1121,7 @@ export const COPY = {
       "envisat": "mostrado estável, com os instrumentos voltados para a Terra, como voava enquanto funcionava; está inativo desde 2012 e ninguém o controla",
       "ers1": "mostrado estável, com os instrumentos voltados para a Terra, como voava enquanto funcionava; a missão terminou em 2000 e ninguém o controla"
     },
+    "sitePlace": "de perto e de dia, o terreno à volta (o pátio ou a plataforma de concreto, a estrada, as colinas) é ilustrativo: o tipo de paisagem em que está, não uma imagem do lugar",
     "attitude": {
       "lead": "para onde aponta é modelado, não medido: {rule}",
       "rules": {

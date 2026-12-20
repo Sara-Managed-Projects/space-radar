@@ -1135,6 +1135,7 @@ export const COPY = {
       "envisat": "montré stable, instruments tournés vers la Terre, comme il volait quand il fonctionnait ; il est hors service depuis 2012 et personne ne le dirige",
       "ers1": "montré stable, instruments tournés vers la Terre, comme il volait quand il fonctionnait ; sa mission s’est terminée en 2000 et personne ne le dirige"
     },
+    "sitePlace": "de près et de jour, le terrain autour (la cour ou l’aire de lancement, la route, les collines) est illustratif : le genre de paysage où il se trouve, pas une image du lieu",
     "attitude": {
       "lead": "son orientation est modélisée, pas mesurée : {rule}",
       "rules": {

@@ -1132,6 +1132,7 @@ export const COPY = {
       "envisat": "in ruhiger Lage gezeigt, die Instrumente zur Erde gerichtet, so wie es flog, als es noch arbeitete; es ist seit 2012 tot, und niemand steuert es",
       "ers1": "in ruhiger Lage gezeigt, die Instrumente zur Erde gerichtet, so wie es flog, als es noch arbeitete; seine Mission endete 2000, und niemand steuert es"
     },
+    "sitePlace": "aus der Nähe und bei Tag ist der Boden ringsum (der Hof oder das Startvorfeld, die Straße, die Hügel) illustrativ: die Art Landschaft, in der es steht, kein Bild des Ortes",
     "attitude": {
       "lead": "wohin es zeigt, ist modelliert, nicht gemessen: {rule}",
       "rules": {

@@ -719,6 +719,8 @@ export function createLabels(ctx, host) {
     // the air puts them (sky/groundsky.js); a second name at the orbital scene's place for the same
     // thing would sit beside it, up to half a degree off on the horizon.
     if ((record.klass === 'world' || record.klass === 'star') && ctx.skyView && ctx.skyView.ownsSky) return null;
+    // Nor by day at a ground site, whose sky covers the stars (scene/siteplace.js): no name over nothing.
+    if (ctx.daySky > 0.5 && ctx.dayHides((ctx.layers || []).find((l) => l.id === record.layer))) return null;
     const p = propagate(record, tMs);
     if (!p) return null;
     // A world's DISC may sit nearer than its true position (scene/worlds.js compresses the planets
