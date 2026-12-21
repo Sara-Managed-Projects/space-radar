@@ -1307,6 +1307,8 @@ jobs:
         run: node tests/test_regressions.mjs
       - name: "no spacecraft falls back to a placeholder: every model is on disc, worn, and reached by its own route (public #472)"
         run: node tests/test_real_models.mjs
+      - name: "the families routed by catalogue number (data/familyroutes.js): each number wears its family's file, has one route, and its row says how it was made (models/cn-gov)"
+        run: node tests/test_family_routes.mjs
       # 0079 c2: begin
       - name: "the Vostok models of the Moments: every part is its own named node at the origin its registry row gives, in a surface role, within its budget (internal spec 0079, #1051)"
         run: node tests/test_vostok_models.mjs
