@@ -11,6 +11,11 @@
 # specification), the uncertain forms (`3U?` 41, `6U?` 10, `12U?` 3, `1U?` 2) and the shapes with a sail, a boom, three or four panels or an antenna that are not drawn.
 # The wings are ours (three hinged panels a side, 0.095 m out by the body's length, read off a public-domain NASA photograph of a Planet Dove with its wings open, ISS-49,
 # looked at only): GCAT says the craft has two panels, not how big, and the registry row for the file says so.
+# SMALLSAT-1 (2026-12-21): rows added by tools/cubesat-builder/gcat_forms.py from GCAT's satcat.tsv and satcat100k.tsv of 2026-12-20, BY EXACT CATALOGUE NUMBER ONLY (where GCAT writes NNA
+# for the number it does not agree which object carries it, and nothing is added). New forms drawn: 0.5U, 1.5U, 4U, 8U and 16U (sizes and their sources in tools/cubesat-builder/cube.py),
+# 8U and 16U also with two panels; a 16U with a maker's suffix (M16P, MP16, EPIC, MP42) is a 16U (`bus` keeps GCAT's words). `"doubt": true` where GCAT writes its own `?` on the form
+# or the shape: the card says the form is uncertain. `"xl": true` for 6U XL and 12U XL, drawn as the 6U or 12U body: the extra volume depends on the dispenser and is not drawn,
+# and the card says so. The paragraph above still holds for everything else not drawn (one, three, four or eight panels, booms, sails, antennas; 0.25U and 0.3U).
 version: 1
 satellites:
   - {"norad": 27844, "name": "CUTE-1 (CO-55)", "jcat": "S27844", "form": "1u", "wings": false, "shape": "Box"}
@@ -745,3 +750,81 @@ satellites:
   - {"norad": 69938, "name": "CYBERCUBE", "jcat": "S69938", "form": "3u", "wings": false, "shape": "Box"}
   - {"norad": 69939, "name": "CLOUDCT-PRECURSOR", "jcat": "S69939", "form": "3u", "wings": false, "shape": "Box"}
   - {"norad": 69940, "name": "LEMUR-2-ELEONORE", "jcat": "S69940", "form": "16u", "wings": false, "shape": "Box"}
+  - {"norad": 100000, "name": "SARAMAGO", "jcat": "S100000", "form": "8u", "wings": false, "shape": "Box"}
+  - {"norad": 100080, "name": "AAGAMAN OBJECT A", "jcat": "S100080", "form": "1u", "wings": false, "shape": "Box"}
+  - {"norad": 100081, "name": "AAGAMAN OBJECT B", "jcat": "S100081", "form": "3u", "wings": false, "shape": "Box", "bus": "Cubesat 3U?", "doubt": true}
+  - {"norad": 100139, "name": "PESSOA", "jcat": "S100139", "form": "8u", "wings": false, "shape": "Box"}
+  - {"norad": 100400, "name": "FRG-10D1", "jcat": "S100400", "form": "6u", "wings": false, "shape": "Box"}
+  - {"norad": 100529, "name": "FLORBELA", "jcat": "S100529", "form": "8u", "wings": false, "shape": "Box"}
+  - {"norad": 100610, "name": "FRAMSAT-1", "jcat": "S100610", "form": "1u", "wings": false, "shape": "Box"}
+  - {"norad": 100611, "name": "PLATFORM-6", "jcat": "S100611", "form": "6u", "wings": false, "shape": "Box"}
+  - {"norad": 100612, "name": "TRISAT-S", "jcat": "S100612", "form": "3u", "wings": false, "shape": "Box"}
+  - {"norad": 100642, "name": "CESARIO", "jcat": "S100642", "form": "8u", "wings": false, "shape": "Box"}
+  - {"norad": 100885, "name": "BRO-23", "jcat": "S100885", "form": "8u", "wings": false, "shape": "Box"}
+  - {"norad": 100887, "name": "FOREST-20 (ARAUCARIA)", "jcat": "S100887", "form": "8u", "wings": false, "shape": "Box"}
+  - {"norad": 100888, "name": "SATELIOT_6", "jcat": "S100888", "form": "6u", "wings": true, "shape": "Box + 2 pan"}
+  - {"norad": 100890, "name": "TOMORROW-S13", "jcat": "S100890", "form": "6u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 100891, "name": "TOMORROW-S12", "jcat": "S100891", "form": "6u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 100892, "name": "CRIMSON-1", "jcat": "S100892", "form": "3u", "wings": false, "shape": "Box"}
+  - {"norad": 100893, "name": "BABY BIRD", "jcat": "S100893", "form": "1u", "wings": false, "shape": "Box"}
+  - {"norad": 100899, "name": "JACK-006", "jcat": "S100899", "form": "3u", "wings": false, "shape": "Box"}
+  - {"norad": 100908, "name": "KENSAT", "jcat": "S100908", "form": "2u", "wings": false, "shape": "Box"}
+  - {"norad": 100909, "name": "TERRA NOVA", "jcat": "S100909", "form": "3u", "wings": false, "shape": "Box"}
+  - {"norad": 100911, "name": "ELEAF-01", "jcat": "S100911", "form": "12u", "wings": false, "shape": "Box", "bus": "Cubesat 12U?", "doubt": true}
+  - {"norad": 100915, "name": "GPDM", "jcat": "S100915", "form": "6u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 100916, "name": "BRO-32", "jcat": "S100916", "form": "8u", "wings": false, "shape": "Box"}
+  - {"norad": 100926, "name": "SATELIOT_9", "jcat": "S100926", "form": "6u", "wings": true, "shape": "Box + 2 pan"}
+  - {"norad": 100935, "name": "LEMUR-2-VARUN", "jcat": "S100935", "form": "6u", "wings": false, "shape": "Box"}
+  - {"norad": 100938, "name": "FLOCK 4J-17", "jcat": "S100938", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 100942, "name": "LEMUR-2-MDQURESHI", "jcat": "S100942", "form": "6u", "wings": false, "shape": "Box"}
+  - {"norad": 100943, "name": "LEMUR-2-WHITEHOTCREW", "jcat": "S100943", "form": "6u", "wings": false, "shape": "Box"}
+  - {"norad": 100944, "name": "SATELIOT_5", "jcat": "S100944", "form": "6u", "wings": true, "shape": "Box + 2 pan"}
+  - {"norad": 100945, "name": "SATELIOT_7", "jcat": "S100945", "form": "6u", "wings": true, "shape": "Box + 2 pan"}
+  - {"norad": 100948, "name": "FLOCK 4J-18", "jcat": "S100948", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 100950, "name": "GYEONGGISAT-2A", "jcat": "S100950", "form": "16u", "wings": false, "shape": "Box"}
+  - {"norad": 100951, "name": "UASAT-NANO", "jcat": "S100951", "form": "6u", "wings": false, "shape": "Box", "bus": "Cubesat 6U?", "doubt": true}
+  - {"norad": 100952, "name": "SATELIOT_8", "jcat": "S100952", "form": "6u", "wings": true, "shape": "Box + 2 pan"}
+  - {"norad": 100954, "name": "SPRITE", "jcat": "S100954", "form": "12u", "wings": true, "shape": "Box+ 2 pan"}
+  - {"norad": 100956, "name": "CPSAT", "jcat": "S100956", "form": "3u", "wings": false, "shape": "Box"}
+  - {"norad": 100957, "name": "GBSAT", "jcat": "S100957", "form": "3u", "wings": false, "shape": "Box"}
+  - {"norad": 100958, "name": "E3TESTER-2", "jcat": "S100958", "form": "12u", "wings": false, "shape": "Box"}
+  - {"norad": 100970, "name": "FLOCK 4J-7", "jcat": "S100970", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101067, "name": "2026-234H", "jcat": "S101067", "form": "12u", "wings": true, "shape": "Box + 2 pan", "bus": "Cubesat 12U?", "doubt": true}
+  - {"norad": 101071, "name": "FLOCK 4J-1", "jcat": "S101071", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101072, "name": "FLOCK 4J-2", "jcat": "S101072", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101073, "name": "FLOCK 4J-3", "jcat": "S101073", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101074, "name": "FLOCK 4J-4", "jcat": "S101074", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101104, "name": "FLOCK 4J-5", "jcat": "S101104", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101105, "name": "FLOCK 4J-6", "jcat": "S101105", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101106, "name": "FLOCK 4J-8", "jcat": "S101106", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101107, "name": "MOI-1A", "jcat": "S101107", "form": "6u", "wings": false, "shape": "Box"}
+  - {"norad": 101108, "name": "OSIRIS-E", "jcat": "S101108", "form": "3u", "wings": true, "shape": "Box + 2 pan"}
+  - {"norad": 101116, "name": "SIRIUS-A", "jcat": "S101116", "form": "6u", "wings": true, "shape": "Box+2 pan", "bus": "Cubesat 6U?", "doubt": true}
+  - {"norad": 101132, "name": "TOMORROW-S14", "jcat": "S101132", "form": "6u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101133, "name": "TOMORROW-S15", "jcat": "S101133", "form": "6u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101134, "name": "T.MICROSAT-3", "jcat": "S101134", "form": "6u", "wings": false, "shape": "Box"}
+  - {"norad": 101135, "name": "T.MICROSAT-4", "jcat": "S101135", "form": "6u", "wings": false, "shape": "Box"}
+  - {"norad": 101140, "name": "FOSSASAT-2E27", "jcat": "S101140", "form": "3u", "wings": false, "shape": "Box"}
+  - {"norad": 101141, "name": "SIRIUS-B", "jcat": "S101141", "form": "6u", "wings": true, "shape": "Box+2 pan", "bus": "Cubesat 6U?", "doubt": true}
+  - {"norad": 101143, "name": "FLOCK 4J-9", "jcat": "S101143", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101195, "name": "FLOCK 4J-10", "jcat": "S101195", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101227, "name": "FLOCK 4J-11", "jcat": "S101227", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101287, "name": "FLOCK 4J-12", "jcat": "S101287", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101288, "name": "FLOCK 4J-13", "jcat": "S101288", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101289, "name": "FLOCK 4J-15", "jcat": "S101289", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101290, "name": "FLOCK 4J-16", "jcat": "S101290", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101357, "name": "FLOCK 4J-14", "jcat": "S101357", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101388, "name": "2026-257A", "jcat": "S101388", "form": "6u", "wings": false, "shape": "Box"}
+  - {"norad": 101390, "name": "2026-257C", "jcat": "S101390", "form": "6u", "wings": false, "shape": "Box", "bus": "Cubesat 6U?", "doubt": true}
+  - {"norad": 101391, "name": "2026-257D", "jcat": "S101391", "form": "16u", "wings": false, "shape": "Box"}
+  - {"norad": 101392, "name": "2026-257E", "jcat": "S101392", "form": "3u", "wings": false, "shape": "Box"}
+  - {"norad": 101393, "name": "2026-257F", "jcat": "S101393", "form": "3u", "wings": false, "shape": "Box"}
+  - {"norad": 101394, "name": "2026-257G", "jcat": "S101394", "form": "3u", "wings": false, "shape": "Box"}
+  - {"norad": 101395, "name": "2026-257H", "jcat": "S101395", "form": "3u", "wings": false, "shape": "Box"}
+  - {"norad": 101396, "name": "2026-257J", "jcat": "S101396", "form": "8u", "wings": false, "shape": "Box"}
+  - {"norad": 101397, "name": "2026-257K", "jcat": "S101397", "form": "8u", "wings": false, "shape": "Box"}
+  - {"norad": 101398, "name": "2026-257L", "jcat": "S101398", "form": "6u", "wings": false, "shape": "Box", "bus": "Cubesat 6U?", "doubt": true}
+  - {"norad": 101399, "name": "2026-257M", "jcat": "S101399", "form": "6u", "wings": false, "shape": "Box", "bus": "Cubesat 6U?", "doubt": true}
+  - {"norad": 101555, "name": "PROVES-TAYGETA", "jcat": "S101555", "form": "1u", "wings": false, "shape": "Box"}
+  - {"norad": 101556, "name": "ISS OBJECT YS", "jcat": "S101556", "form": "1u", "wings": false, "shape": "Box"}
+  - {"norad": 101576, "name": "OSIRIS-F", "jcat": "S101576", "form": "3u", "wings": true, "shape": "Box + 2 pan"}

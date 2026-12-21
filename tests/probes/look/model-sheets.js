@@ -2,11 +2,16 @@
 // tier 1 and up (scene/pbr.js), with the same two lights as tools/shape-sheet.html, into a canvas laid over the page. One picture a file: four views from around and above
 // (azimuth/elevation 35/18, 100/6, 215/14, 20/64) and a close-up of the body (40/20). For the pictures a models pull request owes (smallsat-1, 2026-12-21).
 //   gh workflow run look.yml -f probe=model-sheets -f ref=<branch> -f subject=cubesat-8u_cubesat-16u-wings -f width=1700 -f height=900
-// `subject`: file names without `.glb`, joined by an underscore.
+// `subject`: file names without `.glb`, joined by an underscore, or `set-<name>` for a list in SETS below.
 look.probe = 'model-sheets';
 const out = { sheets: [], problems: [] };
 const urlOf = (path) => new URL(path, document.baseURI).href;
-const FILES = (new URLSearchParams(location.search).get('lookSubject') || '').split('_').map((s) => s.trim()).filter(Boolean);
+// A subject is at most 80 characters (look.yml), so a batch's files can be named here once and asked for as `set-<name>`.
+const SETS = {
+  smallsat1: ['cubesat-0.5u', 'cubesat-1.5u', 'cubesat-4u', 'cubesat-8u', 'cubesat-8u-wings', 'cubesat-16u', 'cubesat-16u-wings'],
+};
+const asked = (new URLSearchParams(location.search).get('lookSubject') || '').split('_').map((s) => s.trim()).filter(Boolean);
+const FILES = asked.flatMap((s) => (s.startsWith('set-') ? SETS[s.slice(4)] || [] : [s]));
 if (!FILES.length) out.problems.push('no files: pass -f subject=<file>_<file> (names without .glb)');
 try {
   const THREE = await import(urlOf('./vendor/three.module.min.js'));

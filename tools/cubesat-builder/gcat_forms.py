@@ -1,6 +1,6 @@
 """Add rows to registry/cubesats.yaml from a fresh copy of McDowell's GCAT (smallsat-1, 2026-12-21).
 
-    python3 tools/cubesat-builder/gcat_forms.py --satcat <satcat.tsv> --catalogue <dir with celestrak-{active,visual,stations}.json or {active,visual,stations}.json> [--write]
+    python3 tools/cubesat-builder/gcat_forms.py --satcat <satcat.tsv> [<satcat100k.tsv>] --catalogue <dir with celestrak-{active,visual,stations}.json or {active,visual,stations}.json> [--write]
 
 For every satellite in the catalogue copy (the site's own data/v1/celestrak-*.json) that registry/cubesats.yaml does not list yet, GCAT's row is found by catalogue number (its
 `Satcat` column only: where GCAT writes NNA there, it does not agree which object carries that number, and the row is not used). A row is added when:
@@ -26,20 +26,22 @@ FORMS = {"0.5U": "0.5u", "1U": "1u", "1.5U": "1.5u", "2U": "2u", "3U": "3u", "4U
 WINGED = {"3u", "6u", "8u", "12u", "16u"}
 
 
-def read_gcat(path):
-    cols, by_num, by_j, by_piece = None, {}, {}, {}
-    with open(path, encoding="utf-8", errors="replace") as f:
-        for line in f:
-            if line.startswith("#JCAT"):
-                cols = line[1:].rstrip("\n").split("\t")
-                continue
-            if line.startswith("#") or cols is None:
-                continue
-            d = dict(zip(cols, (x.strip() for x in line.rstrip("\n").split("\t"))))
-            by_j[d["JCAT"]] = d
-            by_piece[d.get("Piece", "").replace(" ", "")] = d
-            if d["Satcat"].isdigit():
-                by_num[int(d["Satcat"])] = d
+def read_gcat(paths):
+    by_num, by_j, by_piece = {}, {}, {}
+    for path in paths:
+        cols = None
+        with open(path, encoding="utf-8", errors="replace") as f:
+            for line in f:
+                if line.startswith("#JCAT"):
+                    cols = line[1:].rstrip("\n").split("\t")
+                    continue
+                if line.startswith("#") or cols is None:
+                    continue
+                d = dict(zip(cols, (x.strip() for x in line.rstrip("\n").split("\t"))))
+                by_j[d["JCAT"]] = d
+                by_piece[d.get("Piece", "").replace(" ", "")] = d
+                if d["Satcat"].isdigit():
+                    by_num[int(d["Satcat"])] = d
     return by_num, by_j, by_piece
 
 
@@ -63,7 +65,7 @@ def shape_of(shape):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--satcat", required=True)
+    ap.add_argument("--satcat", required=True, nargs="+", help="satcat.tsv (numbers 1 to 69999) and satcat100k.tsv (from 100000)")
     ap.add_argument("--catalogue", required=True)
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
