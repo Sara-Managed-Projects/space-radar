@@ -117,7 +117,7 @@ rockets:
   #      point of the silhouette, so the variant rows win before the family row is reached.
   - id: ariane-62
     display: "Ariane 62"
-    match: {full_name: ["Ariane 62", "Ariane 62 Block 2"]}
+    match: {full_name: ["Ariane 62"]}   # "Ariane 62 Block 2": its own row since internal #409's third batch
     stands_for: variant
     height_m: 63.0
     core_dia_m: 5.4
@@ -127,14 +127,30 @@ rockets:
     engines: {count: 1, pattern: single}
     livery: {body: "#F4F6F8", boosters: unknown, class: measured}
     class: measured
-    model: ariane-62-launch        # internal #409: tools/launch-builder/ariane6.py; Block 2 (P160C boosters, 1 m longer) keeps the procedural stack
+    model: ariane-62-launch        # internal #409: tools/launch-builder/ariane6.py
     model_names: ["Ariane 62"]
     source: "ESA Ariane 6 overview (63 m); ESA/Wikipedia P120C: 13.5 m x 3.4 m, 142 t of propellant. ArianeGroup: white is functional -- it reflects sunlight and gives a background for visual anomaly detection"
     note: "the fairing is 14 m or 20 m depending on the flight, so its length is not written down. Booster colour could not be sourced; the orange-brown often claimed is Ariane 5's EAPs."
 
+  - id: ariane-62-block-2
+    display: "Ariane 62 Block 2"
+    match: {full_name: ["Ariane 62 Block 2"]}
+    stands_for: variant
+    height_m: 63.0
+    core_dia_m: 5.4
+    taper: tube
+    top: {kind: fairing, dia_m: 5.4}
+    boosters: {shape: solid_fat, count: 2, dia_m: 3.4, len_m: 14.5}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#F4F6F8", boosters: unknown, class: measured}
+    class: measured
+    model: ariane-62-block-2-launch   # internal #409, third batch: tools/launch-builder/ariane6.py
+    model_names: ["Ariane 62 Block 2"]
+    source: "Wikipedia Ariane 6 read 2026-12-21, citing Arianespace: Block 2 flies the P160C, 1 m longer than the P120C (13.5 m x 3.4 m) with about 14 t more propellant; the 63 m is the fairing's and does not change. ESA Ariane 6 overview for the rest"
+
   - id: ariane-64
     display: "Ariane 64"
-    match: {full_name: ["Ariane 64", "Ariane 64 Block 2"]}
+    match: {full_name: ["Ariane 64"]}   # "Ariane 64 Block 2": its own row since internal #409's third batch
     stands_for: variant
     height_m: 63.0
     core_dia_m: 5.4
@@ -147,6 +163,22 @@ rockets:
     model: ariane-64-launch        # internal #409: tools/launch-builder/ariane6.py
     model_names: ["Ariane 64"]
     source: "ESA Ariane 6 overview; ESA/Wikipedia P120C 13.5 m x 3.4 m; ArianeGroup on the white. A62 and A64 are the same 63 m: height tracks the fairing, not the boosters"
+
+  - id: ariane-64-block-2
+    display: "Ariane 64 Block 2"
+    match: {full_name: ["Ariane 64 Block 2"]}
+    stands_for: variant
+    height_m: 63.0
+    core_dia_m: 5.4
+    taper: tube
+    top: {kind: fairing, dia_m: 5.4}
+    boosters: {shape: solid_fat, count: 4, dia_m: 3.4, len_m: 14.5}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#F4F6F8", boosters: unknown, class: measured}
+    class: measured
+    model: ariane-64-block-2-launch   # internal #409, third batch: tools/launch-builder/ariane6.py
+    model_names: ["Ariane 64 Block 2"]
+    source: "Wikipedia Ariane 6 read 2026-12-21, citing Arianespace: Block 2 flies the P160C, 1 m longer than the P120C (13.5 m x 3.4 m) with about 14 t more propellant; the 63 m is the fairing's and does not change. ESA Ariane 6 overview for the rest"
 
   - id: ariane-6
     display: "an Ariane 6"
@@ -248,8 +280,8 @@ rockets:
     note: "traditional scheme since 1966: white nose, grey transition, orange tail. It is NOT grey-green -- the green in photographs is a photographic artefact. GK Launch Services has flown a blue-and-white scheme since Mar 2021, which this row does not draw."
 
   - id: soyuz-2-1b-fregat
-    display: "Soyuz-2.1b with Fregat"
-    match: {full_name: ["Soyuz 2.1b Fregat-M"]}
+    display: "Soyuz-2.1 with Fregat"
+    match: {full_name: ["Soyuz 2.1b Fregat-M", "Soyuz 2.1a Fregat-M"]}
     stands_for: variant
     height_m: 46.3
     core_dia_m: 2.95
@@ -260,9 +292,9 @@ rockets:
     livery: {body: "#9AA3AD", nose: "#EEF2F7", tail: "#D2743A", class: measured}
     class: measured
     model: soyuz-2-fregat-launch   # internal #409: tools/launch-builder/soyuz2.py
-    model_names: ["Soyuz 2.1b Fregat-M"]
+    model_names: ["Soyuz 2.1b Fregat-M", "Soyuz 2.1a Fregat-M"]   # the 2.1a: the same core, boosters, lattice, third-stage tank and fairing outside; its third stage's engine differs, under the lattice
     source: "Wikipedia Soyuz-2 read 2026-12-21: 46.3 m, core 2.95 m, four boosters 19.6 m x 2.68 m, third stage 6.7 m x 2.66 m, Fregat inside the fairing. The name is Launch Library 2's own (seen in the feed and in its launcher list, read 2026-12-21). Colours: the Ministry of Defence's CC BY 4.0 photographs of the GLONASS-K2 launch"
-    note: "a bare `Soyuz 2.1b` keeps the family's procedural stack: the feed names Progress flights that way too (Progress MS-36), and they fly under another fairing."
+    note: "a bare `Soyuz 2.1b` keeps the family's procedural stack: the feed names Progress flights that way too (Progress MS-36), and they fly under another fairing. A bare `Soyuz 2.1a` keeps it too: the feed names crewed Soyuz (with the escape tower), Progress and other flights that way."
 
   - id: vulcan
     display: "a Vulcan Centaur"
@@ -323,6 +355,8 @@ rockets:
     engines: {count: 2, pattern: twin}
     livery: unknown
     class: measured
+    model: vulcan-vc4l-launch      # internal #409, third batch: tools/launch-builder/vulcan.py
+    model_names: ["Vulcan VC4L"]
     source: "Wikipedia Vulcan Centaur; ULA rocket card. VC4L = 4 GEM 63XL, Long 21.3 m fairing"
 
   - id: vulcan-vc6l
@@ -411,6 +445,9 @@ rockets:
     engines: {count: 2, pattern: twin}
     livery: {body: "#D2743A", boosters: "#EEF2F7", class: measured}
     class: measured
+    model: h3-24-launch            # internal #409, third batch: tools/launch-builder/h3.py, with the L fairing
+    model_names: ["H3-24"]
+    note: "the feed's `H3-24` is an H3-24L or an H3-24W, both 63 m (Wikipedia). The model draws the L fairing (16.4 m, JAXA); the W fairing is wider, and a W flight (HTV-X) shows the L's outline."
     source: "JAXA H3 Launch Vehicle: H3-24 is two LE-9 and four SRB-3; H3-24L is 63 m. Wikipedia H3 for SRB-3 dimensions; Spaceflight Now for the orange foam"
 
   - id: h3-22
@@ -621,9 +658,8 @@ rockets:
     class: measured
     model: long-march-3b-launch    # internal #409: tools/launch-builder/longmarch3b.py
     model_names: ["Long March 3B/E"]
-    not_in_feed: "no Long March 3B/E in the feed's next or last launches read on 2026-12-21; the name is Launch Library 2's own, from its launcher list read that day."
     source: "Wikipedia Long March 3B read 2026-12-21 (citing CGWIC): 3B/E 56.3 m, 3.35 m core, first stage 24.76 m on four YF-21C chambers, four 2.25 m x 16.1 m boosters, second stage 12.92 m, third stage 12.38 m x 3.0 m on two YF-75. The configuration name is Launch Library 2's own (its launcher list, read 2026-12-21; it lists 3B, 3B/E and 3B/YZ-1). White: the launch photograph and the exhibit model on Commons"
-    note: "the fairing's size is not in the article; the model reads it off pictures and says so. `Long March 3B` and `3B/YZ-1` keep the procedural stack: no source read says which of them is the 56.3 m vehicle."
+    note: "the fairing's size is not in the article; the model reads it off pictures and says so. `Long March 3B` and `3B/YZ-1` keep the procedural stack: no source read says which of them is the 56.3 m vehicle, and the feed's last ten Long March 3B launches (read 2026-12-21) are all `Long March 3B/E`."
 
   - id: long-march-2f
     display: "Long March 2F"
@@ -1226,6 +1262,8 @@ observed:
   - {seen: "Long March 2C", as: full_name, n: 1}
   - {seen: "Long March 2D", as: full_name, n: 1}
   - {seen: "H3-30", as: full_name, n: 1}
+  # read 2026-12-21 in the feed's launch history (internal #409, third batch): the last ten Long March 3B launches
+  - {seen: "Long March 3B/E", as: full_name, n: 10}
   - {seen: "ZERO", as: full_name, n: 1}
   - {seen: "Zéphyr", as: full_name, n: 1}
 

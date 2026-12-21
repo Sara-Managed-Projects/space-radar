@@ -2,7 +2,7 @@
 one builder, two files, each built to the 63.0 m of its row in registry/rockets.yaml, +Y up the vehicle, the main engine's exit
 on y = 0.
 
-  python3 ariane6.py <outdir> [ariane-62|ariane-64]   writes ariane-62-launch.json and/or ariane-64-launch.json
+  python3 ariane6.py <outdir> [ariane-62|ariane-64|ariane-62-block-2|ariane-64-block-2]   writes <variant>-launch.json
                                                       (vlib.Vehicle.export); write-glb-parts.mjs turns each into a .glb
 
 PUBLISHED (rockets.yaml `ariane-62`/`ariane-64`, ESA's Ariane 6 overview, Wikipedia "Ariane 6" and "P120", read 2026-12-21):
@@ -15,6 +15,8 @@ scaled by the published 63 m, and off ESA's photographs ("Ariane 6 on pad", "Ari
 CC BY-SA 3.0 IGO, looked at only): every station below -- where the core's bands are, the fairing's 20.5 m (ogive 9.3 m), the
 boosters' overall 22.6 m with a 7.6 m oblique nose whose point leans to the core, their 4.8 m from the core's axis, the dark
 band at the top of each booster's case, the attach struts, the visible length and width of the Vulcain 2.1 and P120C nozzles.
+BLOCK 2 (internal #409, third batch): the P160C is 1 m longer than the P120C (Wikipedia "Ariane 6", read 2026-12-21, citing
+Arianespace); the vehicle's 63 m is the fairing's, so it does not change. Where the extra metre goes is ours (see booster()).
 No logo, flag or lettering is drawn: those are decals.
 """
 import math
@@ -181,7 +183,10 @@ def oblique_nose(c, toward, y0, y1, r, lean, seg, n=10):
     return np.array(P), np.array(F, dtype=np.int64)
 
 
-def booster(az, seg):
+def booster(az, seg, ext=0.0):
+    """ext: the extra case length of the P160C (Block 2), published as 1 m; where it goes is ours: into the case's cylinder, so
+    everything from the upper case ring up (the dark band, the nose, the forward attach) rides 1 m higher."""
+    B_CASE_TOP, B_TIP = globals()["B_CASE_TOP"] + ext, globals()["B_TIP"] + ext
     s = Stage("booster")
     rh, th, up, Rm = frame_at(az)
     c = rh * B_DIST
@@ -191,31 +196,32 @@ def booster(az, seg):
     s.add("p120-nozzle-in", "body", "#1E2023", lib.xf(lib.disc((0, 0.47, 0), V(0, -1, 0), 1.08, seg), t=t))
     s.add("aft-skirt", "body", "#D8DBDE", lib.xf(frustum((0, 1.14, 0), (0, B_CASE_BOT, 0), RB - 0.08, RB, seg), t=t))
     s.add("case", "body", WHITE, lib.xf(frustum((0, B_CASE_BOT, 0), (0, B_CASE_TOP - 0.3, 0), RB, RB, seg, caps=False), t=t))
-    for y in (2.2, 14.6):
+    for y in (2.2, 14.6 + ext):
         s.add("case-ring", "body", "#D0D3D6", lib.xf(frustum((0, y - 0.05, 0), (0, y + 0.05, 0), RB + 0.012, RB + 0.012, seg, caps=False), t=t))
     # the dark band at the top of the case, under the nose
     s.add("top-band", "body", DARK, lib.xf(frustum((0, B_CASE_TOP - 0.3, 0), (0, B_CASE_TOP + 0.25, 0), RB + 0.005, RB + 0.005, seg, caps=False), t=t))
     s.add("nose", "body", "#F1F2F3", oblique_nose(c, -rh, B_CASE_TOP + 0.25, B_TIP, RB, 0.7, seg))
     # a seam across the nose
-    tseam = (20.5 - B_CASE_TOP - 0.25) / (B_TIP - B_CASE_TOP - 0.25)
+    tseam = (20.5 + ext - B_CASE_TOP - 0.25) / (B_TIP - B_CASE_TOP - 0.25)
     rr = RB * (1 - tseam)
     cc = c + (-rh) * (0.7 * RB * tseam)
-    s.add("nose-seam", "body", "#C9CCD0", lib.xf(frustum((0, 20.5 - 0.04, 0), (0, 20.5 + 0.04, 0), rr + 0.02, rr + 0.02, seg, caps=False), t=(cc[0], 0, cc[2])))
+    s.add("nose-seam", "body", "#C9CCD0", lib.xf(frustum((0, 20.5 + ext - 0.04, 0), (0, 20.5 + ext + 0.04, 0), rr + 0.02, rr + 0.02, seg, caps=False), t=(cc[0], 0, cc[2])))
     # the raceway down the outboard face
     p0 = c + rh * (RB + 0.06)
-    s.body("b-raceway", "#D9DCDF", rod(p0 + up * 2.0, p0 + up * 14.8, 0.08, 6))
+    s.body("b-raceway", "#D9DCDF", rod(p0 + up * 2.0, p0 + up * (14.8 + ext), 0.08, 6))
     # aft attach: two struts from the booster to the core; forward: a thrust beam near the nose
     for k in (-1, 1):
         a0 = rh * (RC + 0.05) + th * 0.45 * k + up * 1.85
         a1 = c - rh * (RB - 0.05) + th * 0.6 * k + up * 1.9
         s.body("aft-strut", METAL, rod(a0, a1, 0.09, 6))
-    s.body("fwd-beam", METAL, rod(rh * (RC + 0.02) + up * 21.6, c - rh * (RB * 0.55) + up * 21.6, 0.16, 8))
-    s.body("fwd-fitting", "#B6BABF", box(rh * (RC + 0.12) + up * 22.0, (0.6, 1.3, 0.25), Rm))
+    s.body("fwd-beam", METAL, rod(rh * (RC + 0.02) + up * (21.6 + ext), c - rh * (RB * 0.55) + up * (21.6 + ext), 0.16, 8))
+    s.body("fwd-fitting", "#B6BABF", box(rh * (RC + 0.12) + up * (22.0 + ext), (0.6, 1.3, 0.25), Rm))
     return s
 
 
 def build(variant, seg=48):
-    n = 2 if variant == "ariane-62" else 4
+    n = 2 if variant.startswith("ariane-62") else 4
+    ext = 1.0 if variant.endswith("block-2") else 0.0
     azs = (0, 180) if n == 2 else (0, 90, 180, 270)
     veh = Vehicle(variant + "-launch")
     veh.add("core", core(seg, 90 if n == 2 else 45), (0.0, 14.0, 0.0))
@@ -223,7 +229,7 @@ def build(variant, seg=48):
     veh.add("fairing", fairing(seg), (0.0, Y_FAIRING + 8.0, 0.0))
     for k, az in enumerate(azs):
         rh = V(math.cos(math.radians(az)), 0, math.sin(math.radians(az)))
-        veh.add("booster-%s" % "abcd"[k], booster(az, 32), tuple((rh * B_DIST + V(0, 11.0, 0)).tolist()))
+        veh.add("booster-%s" % "abcd"[k], booster(az, 32, ext), tuple((rh * B_DIST + V(0, 11.0, 0)).tolist()))
     return veh
 
 
@@ -237,7 +243,7 @@ def check_height(veh, want):
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out")
     os.makedirs(out, exist_ok=True)
-    for v in (sys.argv[2:] or ["ariane-62", "ariane-64"]):
+    for v in (sys.argv[2:] or ["ariane-62", "ariane-64", "ariane-62-block-2", "ariane-64-block-2"]):
         veh = build(v)
         check_height(veh, TOTAL)
         veh.export(os.path.join(out, v + "-launch.json"))

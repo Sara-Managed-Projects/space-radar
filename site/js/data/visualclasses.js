@@ -682,7 +682,11 @@ export const VISUAL_CLASSES = [
 "vulcan-vc4s-launch",
 "h3-22-launch",
 "h3-30-launch",
-"soyuz-2-fregat-launch"
+"soyuz-2-fregat-launch",
+"vulcan-vc4l-launch",
+"ariane-62-block-2-launch",
+"ariane-64-block-2-launch",
+"h3-24-launch"
 ],
 "model_kinds": [
 "rocket-upper-stage",
@@ -693,7 +697,9 @@ export const VISUAL_CLASSES = [
 "falcon-9",
 "falcon-heavy",
 "ariane-62",
+"ariane-62-block-2",
 "ariane-64",
+"ariane-64-block-2",
 "ariane-6",
 "electron",
 "neutron",

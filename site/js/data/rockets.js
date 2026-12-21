@@ -99,8 +99,7 @@ export const ROCKETS = [
     "display": "Ariane 62",
     "match": {
       "full_name": [
-        "Ariane 62",
-        "Ariane 62 Block 2"
+        "Ariane 62"
       ]
     },
     "stands_for": "variant",
@@ -133,12 +132,48 @@ export const ROCKETS = [
     ]
   },
   {
+    "id": "ariane-62-block-2",
+    "display": "Ariane 62 Block 2",
+    "match": {
+      "full_name": [
+        "Ariane 62 Block 2"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 63.0,
+    "core_dia_m": 5.4,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 5.4
+    },
+    "boosters": {
+      "shape": "solid_fat",
+      "count": 2,
+      "dia_m": 3.4,
+      "len_m": 14.5
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#F4F6F8",
+      "boosters": "unknown",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "ariane-62-block-2-launch",
+    "model_names": [
+      "Ariane 62 Block 2"
+    ]
+  },
+  {
     "id": "ariane-64",
     "display": "Ariane 64",
     "match": {
       "full_name": [
-        "Ariane 64",
-        "Ariane 64 Block 2"
+        "Ariane 64"
       ]
     },
     "stands_for": "variant",
@@ -168,6 +203,43 @@ export const ROCKETS = [
     "model": "ariane-64-launch",
     "model_names": [
       "Ariane 64"
+    ]
+  },
+  {
+    "id": "ariane-64-block-2",
+    "display": "Ariane 64 Block 2",
+    "match": {
+      "full_name": [
+        "Ariane 64 Block 2"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 63.0,
+    "core_dia_m": 5.4,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 5.4
+    },
+    "boosters": {
+      "shape": "solid_fat",
+      "count": 4,
+      "dia_m": 3.4,
+      "len_m": 14.5
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#F4F6F8",
+      "boosters": "unknown",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "ariane-64-block-2-launch",
+    "model_names": [
+      "Ariane 64 Block 2"
     ]
   },
   {
@@ -374,10 +446,11 @@ export const ROCKETS = [
   },
   {
     "id": "soyuz-2-1b-fregat",
-    "display": "Soyuz-2.1b with Fregat",
+    "display": "Soyuz-2.1 with Fregat",
     "match": {
       "full_name": [
-        "Soyuz 2.1b Fregat-M"
+        "Soyuz 2.1b Fregat-M",
+        "Soyuz 2.1a Fregat-M"
       ]
     },
     "stands_for": "variant",
@@ -406,7 +479,8 @@ export const ROCKETS = [
     "class": "measured",
     "model": "soyuz-2-fregat-launch",
     "model_names": [
-      "Soyuz 2.1b Fregat-M"
+      "Soyuz 2.1b Fregat-M",
+      "Soyuz 2.1a Fregat-M"
     ]
   },
   {
@@ -532,7 +606,11 @@ export const ROCKETS = [
       "pattern": "twin"
     },
     "livery": "unknown",
-    "class": "measured"
+    "class": "measured",
+    "model": "vulcan-vc4l-launch",
+    "model_names": [
+      "Vulcan VC4L"
+    ]
   },
   {
     "id": "vulcan-vc6l",
@@ -714,7 +792,11 @@ export const ROCKETS = [
       "boosters": "#EEF2F7",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "h3-24-launch",
+    "model_names": [
+      "H3-24"
+    ]
   },
   {
     "id": "h3-22",
