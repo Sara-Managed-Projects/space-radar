@@ -1014,6 +1014,8 @@ export const COPY = {
       "render": "आकार कलाकार के बनाए चित्र से बनाया गया; अनुपात लगभग",
       "dimensions": "आकार प्रकाशित माप और तस्वीरों से बनाया गया; ब्योरे सरल किए गए",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
+      // models/cn-gov: an illustrative form (machine-drafted)
+      "form": "प्रकाशित निर्माता, आकार और भूमिका से बना उदाहरण-रूप; इस यान की कोई तस्वीर नहीं",
       "renders": "आकार प्रकाशित माप और निर्माता के चित्रों से बनाया गया; ब्योरे अनुमानित"
       // b200-m4-buses: end
     },

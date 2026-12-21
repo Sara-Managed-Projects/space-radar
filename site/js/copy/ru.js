@@ -1028,6 +1028,8 @@ export const COPY = {
       "render": "форма построена по рисунку художника; пропорции приблизительные",
       "dimensions": "форма построена по опубликованным размерам и изображениям; детали упрощены",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
+      // models/cn-gov: an illustrative form (machine-drafted)
+      "form": "иллюстративная форма по опубликованным производителю, размеру и назначению; изображений этого аппарата нет",
       "renders": "форма построена по опубликованным размерам и рисункам производителя; детали оценочные"
       // b200-m4-buses: end
     },

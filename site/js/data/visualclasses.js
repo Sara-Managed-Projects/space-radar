@@ -585,7 +585,17 @@ export const VISUAL_CLASSES = [
 "tjs-sast-5000",
 "shijian-25",
 "shijian-26",
-"zhongxing-9"
+"zhongxing-9",
+"sast-geo-form",
+"cast-geo-form",
+"cast-heavy-form",
+"secm-small-form",
+"tianhui-1",
+"tianhui-2-form",
+"cast2000-form",
+"yaogan-jb5-form",
+"yaogan-jb9-form",
+"yaogan-29-form"
 ],
 "model_kinds": [
 "satellite-iridium",

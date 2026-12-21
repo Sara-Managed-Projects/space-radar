@@ -1020,6 +1020,8 @@ export const COPY = {
       "render": "הצורה נבנתה מהדמיית אמן; היחסים בערך",
       "dimensions": "הצורה נבנתה ממידות ותמונות שפורסמו; הפרטים פושטו",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
+      // models/cn-gov: an illustrative form (machine-drafted)
+      "form": "צורה להמחשה לפי היצרן, הגודל והתפקיד שפורסמו; אין תמונה של כלי זה",
       "renders": "הצורה נבנתה ממידות שפורסמו ומהדמיות היצרן; הפרטים משוערים"
       // b200-m4-buses: end
     },

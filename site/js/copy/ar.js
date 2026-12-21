@@ -1013,6 +1013,8 @@ export const COPY = {
       "render": "الشكل مبني من تصور فني؛ والنسب تقريبية",
       "dimensions": "الشكل مبني من أبعاد منشورة وصور؛ والتفاصيل مبسّطة",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
+      // models/cn-gov: an illustrative form (machine-drafted)
+      "form": "شكل توضيحي مبني على الشركة المصنّعة والحجم والمهمة المنشورة؛ لا توجد صورة لهذه المركبة",
       "renders": "الشكل مبني من أبعاد منشورة ورسوم الشركة المصنّعة؛ والتفاصيل تقديرية"
       // b200-m4-buses: end
     },

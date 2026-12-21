@@ -34,6 +34,16 @@ export const FAMILY_FILES = {
   'shijian-25': { file: 'shijian-25.glb', name: 'Shijian-25', made: 'renders' },
   'shijian-26': { file: 'shijian-26.glb', name: 'Shijian-26', made: 'dimensions' },
   'zhongxing-9': { file: 'zhongxing-9.glb', name: 'Zhongxing-9 (ChinaSat 9)', made: 'renders' },
+  'sast-geo-form': { file: 'sast-geo-form.glb', name: 'a SAST geostationary satellite (SAST-5000 class)', made: 'form', generic: true },
+  'cast-geo-form': { file: 'cast-geo-form.glb', name: 'a CAST geostationary satellite (DFH-4 size class)', made: 'form', generic: true },
+  'cast-heavy-form': { file: 'cast-heavy-form.glb', name: 'a CAST geostationary satellite of 10-12 t', made: 'form', generic: true },
+  'secm-small-form': { file: 'secm-small-form.glb', name: 'a small SECM satellite of about 1 t', made: 'form', generic: true },
+  'tianhui-1': { file: 'tianhui-1.glb', name: 'Tianhui-1', made: 'renders' },
+  'tianhui-2-form': { file: 'tianhui-2-form.glb', name: 'a Tianhui-2 radar satellite', made: 'form', generic: true },
+  'cast2000-form': { file: 'cast2000-form.glb', name: 'a CAST2000 satellite', made: 'form', generic: true },
+  'yaogan-jb5-form': { file: 'yaogan-jb5-form.glb', name: 'a JB-5 radar satellite', made: 'form', generic: true },
+  'yaogan-jb9-form': { file: 'yaogan-jb9-form.glb', name: 'a JB-9 optical satellite', made: 'form', generic: true },
+  'yaogan-29-form': { file: 'yaogan-29-form.glb', name: 'a Yaogan-29-class radar satellite', made: 'form', generic: true },
 };
 
 export const FAMILY_NORADS = {
@@ -75,4 +85,24 @@ export const FAMILY_NORADS = {
   'shijian-26': [64199],
   // its own render on Gunter zx-9 (Spacebus-4000C2); GCAT S33051 THALES Spacebus 4000C1
   'zhongxing-9': [33051],
+  // GCAT maker SAST or SISE (TJS-3 CAST, but Gunter tjs-3 'Configuration: SAST-5000'), 3,000-6,000 kg, 5.0 x 2.5 m (4.0 m for TJS-22, SJ-31), 20-30 m span; no picture of any
+  'sast-geo-form': [43874, 49115, 58204, 62804, 63157, 63397, 63524, 63924, 66990, 69235, 69674, 49330, 67302, 69570],
+  // GCAT S55131 'CAST?' 'DFH-4E?' 5,000 kg; S66549 CAST 'SJ28' 4,000 kg; both 5.0 x 2.5 m, span 30 m; no picture
+  'cast-geo-form': [55131, 66549],
+  // GCAT CAST, 10,000-12,000 kg, 7.0 x 4.0 m (TJS-11/20/23/25 bus 'TJS11'; Yaogan-41 'YG41'); Gunter tjs-11 one series; no picture
+  'cast-heavy-form': [59020, 66142, 67226, 69474, 58582],
+  // GCAT S67403 SECM 1,000 kg 1.0 x 1.5 m span 5 m; no picture
+  'secm-small-form': [67403],
+  // GCAT bus CAST-2000? maker DFHZ; Gunter tianhui-1.htm lists Tianhui 1-01 to 1-04 as one design (only 1-04 is in this group)
+  'tianhui-1': [49049],
+  // Gunter tianhui-2.htm: two identical X-band InSAR satellites per group (2-01, 2-02); GCAT same maker/bus/mass for all four
+  'tianhui-2-form': [44207, 44209, 49071, 49072],
+  // GCAT bus CAST-2000 (Yaogan 4, 7) or CAST-2000? (Yaogan 2, 11, 24, 30-01, all Shijian 11, Tianhui 6A/6B, Tianhui 7); Gunter yaogan-2.htm: JB-6 series 'CAST2000 bus ?'
+  'cast2000-form': [31490, 33446, 36110, 37165, 40310, 41473, 36088, 37730, 37765, 39202, 39624, 40261, 40286, 55836, 55839, 67300],
+  // GCAT bus JB-5 maker SAST for both; Gunter yaogan-1.htm: Yaogan 1, 3, 10 = JB-5 1, 2, 3 (Yaogan 1 broke up in 2010, not in the catalogue)
+  'yaogan-jb5-form': [32289, 36834],
+  // GCAT bus JB-9 maker SAST; Gunter yaogan-8.htm: Yaogan 8, 15, 19, 22, 27 = JB-9 1 to 5, optical, 1,040 kg
+  'yaogan-jb9-form': [36121, 38354, 39410, 40275, 40878],
+  // Gunter yaogan-29.htm: Yaogan 29, 33-01R, 33-02, 33-03, 33-04 one radar type by SAST, 1,040 kg, 'a different design' from JB-5; GCAT puts them under JB-9 with the optical Yaogan 8 series
+  'yaogan-29-form': [41038, 47302, 53698, 57797, 57958],
 };

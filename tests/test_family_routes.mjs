@@ -23,8 +23,11 @@ const made = (COPY.drawing && COPY.drawing.objectMade) || {};
 
 const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
 const rowOf = (id) => {
-  const m = yaml.match(new RegExp(`^ {2}- \\{id: ${id}, file: site/models/([\\w.-]+\\.glb),.*?honesty: "([^"]*)"`, 'm'));
-  return m ? { file: m[1], honesty: m[2] } : null;
+  const line = (yaml.match(new RegExp(`^ {2}- \\{id: ${id}, file: site/models/[^\\n]*`, 'm')) || [])[0];
+  if (!line) return null;
+  const file = (line.match(/file: site\/models\/([\w.-]+\.glb)/) || [])[1];
+  const honesty = (line.match(/honesty: "([^"]*)"/) || [])[1] || null;
+  return { file, honesty, illustrative: /kind: illustrative, origin: built/.test(line) };
 };
 
 const seen = new Map();
@@ -32,12 +35,17 @@ let numbers = 0;
 check(Object.keys(FAM.FAMILY_FILES).length > 0, 'FAMILY_FILES is empty');
 for (const [id, entry] of Object.entries(FAM.FAMILY_FILES)) {
   const row = rowOf(id);
-  check(row, `${id}: no registry/models.yaml real_models row with that id and an honesty line`);
+  check(row, `${id}: no registry/models.yaml real_models row with that id`);
   check(entry.file === `${id}.glb`, `${id}: its file is ${entry.file}, not ${id}.glb (the key is the row's id)`);
   if (row) check(row.file === entry.file, `${id}: the row's file is ${row.file}, the table's ${entry.file}`);
   check(existsSync(join(ROOT, 'site/models', entry.file)), `${id}: site/models/${entry.file} is not on disc`);
-  check(typeof made[entry.made] === 'string', `${id}: made ${JSON.stringify(entry.made)} is not one of the card's sentences`);
-  if (row) check(made[entry.made] === row.honesty, `${id}: made ${entry.made} prints "${made[entry.made]}", the row's honesty is "${row.honesty}"`);
+  if (row && row.illustrative) {
+    // an illustrative form (kind: illustrative, origin: built): nothing shows the craft, so the card says `form` (COPY.drawing.objectMade.form) and that it is the kind of thing
+    check(entry.made === 'form' && entry.generic === true && typeof made.form === 'string', `${id}: an illustrative form says made: 'form' and is \`generic\` (${JSON.stringify(entry)})`);
+  } else {
+    check(typeof made[entry.made] === 'string', `${id}: made ${JSON.stringify(entry.made)} is not one of the card's sentences`);
+    if (row) check(made[entry.made] === row.honesty, `${id}: made ${entry.made} prints "${made[entry.made]}", the row's honesty is "${row.honesty}"`);
+  }
   check(typeof entry.name === 'string' && entry.name.length > 1, `${id}: no name`);
   if (entry.generic) check(/^an? /.test(entry.name), `${id}: a family form's name says a kind ("a ..."): ${entry.name}`);
   check(Array.isArray(FAM.FAMILY_NORADS[id]) && FAM.FAMILY_NORADS[id].length > 0, `${id}: no numbers in FAMILY_NORADS`);
