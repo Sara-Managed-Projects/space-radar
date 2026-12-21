@@ -218,7 +218,7 @@ if (want === 'pad' || want === 'liftoff') {
         for (const s of [0, 10, 40]) {
           sr.clock.goTo(t0 + s * 1000); pause(true); await sleep(4000);
           const px = (() => { try { return sr.heroes.drawnPx(dayT0.id); } catch { return null; } })();
-          out.pad.push({ tag: 'liftoff-t' + s, px, share: px ? +(px / viewH()).toFixed(2) : null, sunDeg: +sunAt(dayT0, t0).toFixed(1), from: row.px, lift: (() => { try { return sr.heroes.padLift(dayT0.id); } catch (e) { return String(e); } })(), low: sr.lowArrivalLast || null });
+          out.pad.push({ tag: 'liftoff-t' + s, px, share: px ? +(px / viewH()).toFixed(2) : null, sunDeg: +sunAt(dayT0, t0).toFixed(1), from: row.px, state: (() => { try { return sr.heroes.padState(dayT0.id); } catch (e) { return String(e); } })(), lift: (() => { try { return sr.heroes.padLift(dayT0.id); } catch (e) { return String(e); } })(), low: sr.lowArrivalLast || null });
           await shot(`liftoff-t${s}`, `${dayT0.name} at T+${s} s, the camera following it up from beside the pad: drawn ${px} px tall (${Math.round((px || 0) / viewH() * 100)} % of the view); the Sun ${sunAt(dayT0, t0).toFixed(0)} degrees up at liftoff`, 1500);
         }
         sr.deselect();

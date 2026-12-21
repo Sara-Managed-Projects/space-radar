@@ -1457,6 +1457,13 @@ export function createHeroes(scene, ctx) {
      */
     /** How far over its record's place the drawn middle of a launch on or just off its pad is (main.js padAim); 0 once it has climbed to the pixel rule; null: not drawn. */
     padLift(id) { const e = live.get(id); return e && e.pad && e.obj ? e.mid || 0 : null; },
+    /** The look probe's view of a launch's pad (tests/probes/look/launch-models.js): on it, its climb, the ground holder's distance from the model, the drawn ground's share. */
+    padState(id) {
+      const e = live.get(id);
+      if (!e || !e.pad) return null;
+      const a = e.padAnchor;
+      return { onPad: !!e.onPad, climbK: e.climbK, upgraded: !!e.upgraded, anchorAt: a ? a.position.distanceTo(e.obj.position) : null, anchorLen: a ? a.position.length() : null, ground: place ? place.ground() : null, sky: place ? place.share() : null };
+    },
     /** Does this record's route ask to be met low (realmodels.js `arrive`)? Asked before the flight, so nothing else waits. */
     wantsLowArrival(record) {
       // A launch only while still on its pad: siteplace.js onPadNow's rule, inline, as this is asked before that module is fetched.
