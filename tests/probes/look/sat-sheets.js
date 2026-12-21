@@ -4,8 +4,8 @@
 // laid over the page, alone on dark, in the app's axes turned so the Earth face is DOWN: four sides of the whole model (azimuth 30,
 // 120, 210, 300, a little above), the Earth face straight on from below, and a close-up of the body. One picture a file.
 //   gh workflow run look.yml --ref <branch> -f probe=sat-sheets -f ref=<branch> -f subject=kuiper.qianfan -f width=1700 -f height=1150
-// `subject`: file ids (site/models/<id>.glb) joined by a dot; `body` metres across for the close-up come from the second number of an
-// id written id~2.5 (default: a third of the model's largest side).
+// `subject`: file ids (site/models/<id>.glb) joined by a dot. The close-up looks at the file's own origin (a builder's body centre),
+// as many metres across as an id written id~3.5 says (default: a third of the model's largest side).
 look.probe = 'sat-sheets';
 const out = { sheets: [], problems: [] };
 const urlOf = (path) => new URL(path, document.baseURI).href;
@@ -55,8 +55,13 @@ try {
       cam.near = d / 100; cam.far = d * 10; cam.updateProjectionMatrix();
       cam.lookAt(target);
     };
-    const origin = new THREE.Vector3(0, 0, 0);
-    const bodyR = (Number(bodyM) > 0 ? Number(bodyM) : Math.max(size.x, size.y, size.z) / 3) / 2;
+    // The loader centres and scales the file inside two groups (realmodels.js normalise): its own origin and metres are those of
+    // the glTF scene inside them.
+    let fileScene = obj;
+    while (fileScene.children.length === 1 && fileScene.children[0].isGroup && !fileScene.isScene && fileScene.type !== 'Scene' && !(fileScene.userData && fileScene.userData.gltf)) fileScene = fileScene.children[0];
+    const origin = fileScene.getWorldPosition(new THREE.Vector3());
+    const metre = fileScene.getWorldScale(new THREE.Vector3()).x;
+    const bodyR = Number(bodyM) > 0 ? (Number(bodyM) * metre) / 2 : Math.max(size.x, size.y, size.z) / 6;
     const cells = [
       { az: 30, el: 15, t: sphere.center, r: sphere.radius, sun: [0.5, 0.7, 0.6], what: 'azimuth 30' },
       { az: 120, el: 15, t: sphere.center, r: sphere.radius, sun: [0.7, 0.6, -0.4], what: 'azimuth 120' },
