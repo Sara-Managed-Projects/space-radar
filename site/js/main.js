@@ -2110,7 +2110,7 @@ export async function boot({ setStatus } = {}) {
         // ... and its radius: a far planet's disc shrinks as the camera closes on it, and the ground the camera is kept
         // out of must shrink with it, or the flight ends on the sphere it was taught from afar.
         if (c) { cameraRig.setWorldCentre(c); cameraRig.setWorldRadius(worlds.drawnRadiusUnits(on)); }
-        return positionOfRecord(record);
+        return padAim(record, positionOfRecord(record)); // a launch on the Earth's ground too: its stack's middle, as it climbs
       }
       : record.klass === 'world'
         // A chosen world: the rig slows a hand's turn low over it (scene/camera.js nearTurnScale), by its drawn radius now.

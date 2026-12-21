@@ -40,6 +40,7 @@ check(/entry\.climbK = !entry\.pad \|\| entry\.onPad \? 0 : c\.p && c\.p\.phase 
 check(/entry\.climbK > 0 \? placeMod\.blendScale\(trueS, rule\(\), entry\.climbK\) : trueS/.test(src), 'the size blended between the two rules');
 check(/entry\.lift = entry\.footY && entry\.climbK < 1 \? -entry\.footY \* size \* \(1 - entry\.climbK\) : 0;/.test(src), 'its foot leaves the pad by the same share');
 check(/entry\.mid = entry\.pad && entry\.climbK < 1 \? entry\.lift \+ entry\.midY \* size : 0;/.test(src) && /entry\.midY = entry\.pad \? \(_spanBox\.min\.y \+ _spanBox\.max\.y\) \/ 2 : 0;/.test(src), 'its drawn middle, whatever the file\'s own origin');
+check((read('site/js/main.js').match(/padAim\(record, positionOfRecord\(record\)\)/g) || []).length >= 2, 'followed by its middle whether or not it stands on a world the rig re-teaches (look run 50775804941: at T0 the camera fell to the foot)');
 check(/const lift = heroes\.padLift\(record\.id\), k = lift != null \? lift : lowFloor\.aim;/.test(read('site/js/main.js')), 'the camera aims at the drawn stack’s middle as it climbs and shrinks, so it stays in the free band (look run 50753005975 at 390: its base ran under the card)');
 check(/\(!entry\.pad \|\| entry\.climbK < 1\)\) placeAt = entry;/.test(src), 'the ground and sky stay through the blend');
 check(/obj: entry\.pad \? placeMod\.padHolder\(entry, root\) : entry\.obj, shape: entry\.obj, noShadow: entry\.pad && !entry\.onPad/.test(src), 'held at the pad, the rocket\'s shadow gone with it');
