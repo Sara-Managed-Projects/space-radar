@@ -12,7 +12,6 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const imp = (p) => import(pathToFileURL(join(ROOT, p)).href);
 
 const RM = await imp('site/js/scene/realmodels.js');
-const H = await imp('site/js/scene/heroes.js');
 const P = await imp('site/js/scene/siteplace.js'); // the pad's pure rules live with its ground, out of the first visit
 const C = await imp('site/js/ui/cards.js');
 const { COPY } = await imp('site/js/copy/en.js');
