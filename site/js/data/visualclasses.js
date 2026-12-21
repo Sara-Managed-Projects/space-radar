@@ -542,6 +542,7 @@ export const VISUAL_CLASSES = [
 "grus-3",
 "orbcomm-og2",
 "kuiper",
+"qianfan",
 "bus-eurostar-e3000",
 "bus-boeing-702",
 "bus-boeing-702sp",
