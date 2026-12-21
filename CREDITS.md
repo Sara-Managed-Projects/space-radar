@@ -1231,6 +1231,58 @@ dimensions and pictures; details simplified".
 **Credit line:**
 `3D model: built by Space Radar from published dimensions (SFL's DEFIANT data sheet; Axelspace's mission sheets; ORBCOMM OG2's published mass and power); layout read from renderings and photographs that were looked at only (SFL, HawkEye 360, Axelspace, SNC)`
 
+### The families' third pass (2026-12-21, forge #174)
+
+Nine new files for SuperView Neo, PIESAT and the Jilin-1 Gaofen and Kuanfu families, built in code (`tools/flatbox-builder/`) from
+published masses and the operators' renditions. No dimensions are published for any of them, so every size is ours; each row in
+`registry/models.yaml` says so. Every picture was LOOKED AT ONLY; no picture is in any file. Each card says "shape built from
+published dimensions and pictures; details simplified".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `superview-neo1.glb` | China Siwei's SuperView Neo-1: a gold box, the telescope's gold barrel, two wings of two dark panels on struts | CAST's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/siwei-gaojing-1.htm>), looked at only; 540 kg | ours; facts quoted |
+| `superview-neo2.glb` | SuperView Neo-2, the radar craft: a long gold box on a flat radar antenna, one panel out of each end | CAST's rendition (<https://space.skyrocket.de/doc_sdat/siwei-gaojing-2.htm>), looked at only | ours; facts quoted |
+| `superview-neo3.glb` | SuperView Neo-3: a gold box with the telescope's black hood, one wing of three panels on a truss | CAST's rendition (<https://space.skyrocket.de/doc_sdat/siwei-gaojing-3.htm>), looked at only | ours; facts quoted |
+| `piesat-1a.glb` | PIESAT (Hongtu-1) master: a speckled box on a long X-band radar antenna, three panels a wing | GalaxySpace's rendition (<https://space.skyrocket.de/doc_sdat/piesat-1a.htm>), looked at only; about 320 kg | ours; facts quoted |
+| `piesat-1b.glb` | PIESAT auxiliary craft: as the master, two panels a wing | GalaxySpace's rendition (<https://space.skyrocket.de/doc_sdat/piesat-1b.htm>), looked at only; about 270 kg | ours; facts quoted |
+| `jilin1-gf03.glb` | Jilin-1 Gaofen-03 (3A and the 03D series): a gold-foil body, one panel on its face and one hinged out beside it | Chang Guang's rendition (<https://space.skyrocket.de/doc_sdat/jilin-1-gaofen-03a.htm>), looked at only; 42 kg | ours; facts quoted |
+| `jilin1-gf02.glb` | Jilin-1 Gaofen-02: a tall gold body, a raised ring on the top deck, one long panel a side | Chang Guang's rendition (<https://space.skyrocket.de/doc_sdat/jilin-1-gaofen-02a.htm>), looked at only; 230 kg | ours; facts quoted |
+| `jilin1-kuanfu01.glb` | Jilin-1 Kuanfu-01: a gold wedge body, a white band, four panels in an X round the top deck | Chang Guang's rendition (<https://space.skyrocket.de/doc_sdat/jilin-1-kuanfu-01.htm>), looked at only; about 1 250 kg | ours; facts quoted |
+| `jilin1-kuanfu02.glb` | Jilin-1 Kuanfu-02A and 02B: a yellow body, a white top block, two flat wings of two panels | Chang Guang's rendition (<https://space.skyrocket.de/doc_sdat/jilin-1-kuanfu-02.htm>), looked at only; about 230 kg | ours; facts quoted |
+
+**Credit line:**
+`3D model: built by Space Radar from public references (the operators' renditions, looked at only; published masses)`
+### The families' fourth pass (2026-12-21, forge #174)
+
+Seven new files for the Gaofen (CHEOS) generations, built in code (`tools/flatbox-builder/`) from published masses and the renditions
+Gunter's Space Page prints. No dimensions are published for any of them, so every size is ours; each row in `registry/models.yaml`
+says so. Every picture was LOOKED AT ONLY; no picture is in any file.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `gaofen-1b.glb` | Gaofen 1-02 to 04: a gold box, two black camera barrels, two wings of three panels | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-1-02.htm>), looked at only; 805 kg | ours; facts quoted |
+| `gaofen-5.glb` | Gaofen 5 and 5-02: a box crowded with instruments, one wing of four panels on a truss | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-5.htm>), looked at only; 2 700 kg | ours; facts quoted |
+| `gaofen-7.glb` | Gaofen 7: a big yellow-gold box, a camera module with two lenses, two wings of four dark panels | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-7.htm>), looked at only; 2 400 kg | ours; facts quoted |
+| `gaofen-9.glb` | Gaofen 9: a long pale-gold body, a white shroud ring, three single wings | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-9.htm>), looked at only; about 1 700 kg | ours; facts quoted |
+| `gaofen-11.glb` | Gaofen 11: a long grey column under a wider box, two square panels | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-11.htm>), looked at only; 3 000 kg | ours; facts quoted |
+| `gaofen-13.glb` | Gaofen 13 (geostationary): a long orange-gold octagonal column, two wings | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-13.htm>), looked at only; 4 600 kg | ours; facts quoted |
+| `gaofen-14.glb` | Gaofen 14: a gold octagonal column, four lenses, two long wings | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-14.htm>), looked at only; about 6 500 kg | ours; facts quoted |
+
+**Credit line:**
+`3D model: built by Space Radar from public references (renditions as Gunter's Space Page prints them, looked at only; published masses)`
+### The families' fifth pass (2026-12-21, forge #174)
+
+Five new files for the Gaofen craft that fly one of a kind, built in code (`tools/flatbox-builder/`) from published masses and the
+renditions, broadcast frames and one engineering drawing Gunter's Space Page prints. No dimensions are published, so every size is
+ours; each row in `registry/models.yaml` says so. Every picture was LOOKED AT ONLY; no picture is in any file.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `gaofen-2.glb` | Gaofen 2: a tall gold box, two camera barrels, four legs, two wings of two panels | the picture as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-2.htm>), looked at only; 2 100 kg | ours; facts quoted |
+| `gaofen-4.glb` | Gaofen 4 (geostationary): a box in blue blanket, a long yellow-green telescope barrel, two wings of two panels | the picture as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-4.htm>), looked at only; 4 600 kg | ours; facts quoted |
+| `gaofen-6.glb` | Gaofen 6: a gold box, a camera housing on the deck, two wings of three panels (from an engineering drawing; colours ours) | the picture as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-6.htm>), looked at only; 1 064 kg | ours; facts quoted |
+| `gaofen-8.glb` | Gaofen 8: a yellow box, a grey telescope housing, a red-brown dish, two wings of three panels | the picture as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-8.htm>), looked at only; about 2 400 kg | ours; facts quoted |
+| `gaofen-dm.glb` | Gaofen Duomo: a yellow-green box of units on a grey drum with three legs, two wings of three panels | the picture as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-dm.htm>), looked at only; about 2 400 kg | ours; facts quoted |
 ### The families' sixth pass (2026-12-21, forge #174)
 
 Five new files for the single craft of the families that the earlier passes left out because they look different, built in code
