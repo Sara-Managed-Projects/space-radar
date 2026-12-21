@@ -32,9 +32,9 @@ def build():
     m = Model(FILE_ID)
     hx, hy, hz = SX / 2, SY / 2, SZ / 2
     # THE BOX: bare aluminium on +Y and +X, black on -Y, -X and the anti-Earth end, screw heads along the edges
-    m.add("structure", "body", ALU, box((0, 0, 0), (SX, SY, SZ), faces="YXZ"))
+    m.add("structure", "body", ALU, box((0, 0, 0), (SX, SY, SZ), faces="XZ"))
     m.add("structure-black", "body", DARK, box((0, 0, 0), (SX, SY, SZ), faces="yxz"))
-    m.add("edge", "body", ALU_D, merge([box((sx * (hx - 0.004), sy * (hy - 0.004), 0), (0.012, 0.012, SZ + 0.004)) for sx in (-1, 1) for sy in (-1, 1)]))
+    m.add("edge", "body", ALU_D, merge([box((sx * (hx + 0.002), sy * (hy + 0.002), 0), (0.012, 0.012, SZ + 0.012)) for sx in (-1, 1) for sy in (-1, 1)]))
     screws = []
     for k in range(9):
         z = -hz + 0.03 + (SZ - 0.06) * k / 8
@@ -42,13 +42,16 @@ def build():
             screws.append(box((sx * (hx - 0.012), hy + 0.002, z), (0.008, 0.004, 0.008)))
     m.add("screw", "body", ALU_D, merge(screws))
     # the +Y face: two rows of four dark cells, the round black port (a camera or sensor head)
-    tiles = [grid((-0.055 + 0.11 * i, hy + 0.004, -0.09 + 0.06 * j), (0, 0, 1), (1, 0, 0), 0.052, 0.1) for i in range(2) for j in range(4)]
-    m.add("solar-panel", "solar-panel", CELL, merge(tiles))
+    # (no layers: the +Y face is cut into the aluminium and the cells, one plane; u = Z, v = X, so the face looks along +Y)
+    face, cells = inlay((0, hy, 0), (0, 0, 1), (1, 0, 0), -hz, hz, -hx, hx,
+                        [[(-0.09 + 0.06 * j - 0.026, -0.09 + 0.06 * j + 0.026, -0.055 + 0.11 * i - 0.05, -0.055 + 0.11 * i + 0.05) for i in range(2) for j in range(4)]])
+    m.add("structure", "body", ALU, face)
+    m.add("solar-panel", "solar-panel", CELL, cells)
     m.add("port", "body", DARK, frustum((0.06, hy, 0.15), (0.06, hy + 0.02, 0.15), 0.028, 0.028, 14))
     m.add("port-ring", "body", ALU_D, torus((0.06, hy + 0.02, 0.15), (0, 1, 0), 0.03, 0.006, 14, 4))
     # the -X side: the white grid radiator; the anti-Earth end: a GPS patch, star tracker
     m.add("radiator", "body", WHITE, merge([box((-hx - 0.004, -0.06, -0.12 + 0.035 * k), (0.004, 0.1, 0.025)) for k in range(4)]))
-    tracker(m, (0.06, -0.08, -hz), (0.3, -0.4, -1), up=(1, 0, 0), r=0.022)
+    tracker_clear(m, (0.06, -0.08, -hz), (0.3, -0.4, -1), up=(1, 0, 0), r=0.022)
     m.add("gps", "body", WHITE, box((-0.07, 0.06, -hz - 0.01), (0.07, 0.07, 0.02)))
     # THE TWO PANELS: hinged along the +Y face's long edges, out along +/-X and canted 25 degrees up toward +Y, a copper rim round the
     # dark cells, the outer end cut to a point
@@ -61,17 +64,25 @@ def build():
         lz = SZ - 0.02
         tip = hinge + out * reach
         pts = [hinge + V(0, 0, -lz / 2), hinge + out * (reach - 0.12) + V(0, 0, -lz / 2), tip + V(0, 0, -0.05), tip + V(0, 0, 0.05), hinge + out * (reach - 0.12) + V(0, 0, lz / 2), hinge + V(0, 0, lz / 2)]
-        m.add("panel", "body", ALU, plate(pts, 0.012, nrm))
-        m.add("panel-rim", "body", COPPER, merge([rod(pts[k] + nrm * 0.007, pts[(k + 1) % len(pts)] + nrm * 0.007, 0.005, 4) for k in range(1, len(pts))]))
-        m.add("panel-back", "body", DARK, plate([p - nrm * 0.007 for p in pts], 0.004, -nrm))
-        tiles = []
-        for i in range(3):
-            for j in range(4):
-                c = hinge + out * (0.04 + 0.33 * (i + 0.5) / 3) + V(0, 0, -lz / 2 + 0.03 + (lz - 0.06) * (j + 0.5) / 4) + nrm * 0.008
-                tiles.append(grid(c, tuple(out), (0, 0, 1), 0.33 / 3 - 0.012, (lz - 0.06) / 4 - 0.012))
-        if sx > 0:
-            tiles = [(t[0], t[1][:, ::-1]) for t in tiles]
-        m.add("solar-panel", "solar-panel", CELL, merge(tiles))
+        # NO LAYERS: the panel is a dark slab whose front face is drawn apart: the rectangle cut into the aluminium and the cells
+        # (inlay), the pointed tip a plain aluminium face; the copper rim a tube round the edge, wider than the slab
+        Pv, Pf = plate(pts, 0.012, nrm)
+        k6 = len(pts)
+        back = np.array([f for f in Pf if not all(i < k6 or i == 2 * k6 for i in f)])
+        m.add("panel-back", "body", DARK, (Pv, back))
+        zv = V(0, 0, 1) if np.dot(np.cross(out, V(0, 0, 1)), nrm) > 0 else V(0, 0, -1)
+        a1 = reach - 0.12
+        cw, ch = 0.33 / 3, (lz - 0.06) / 4
+        rects = [(0.04 + cw * i + 0.006, 0.04 + cw * (i + 1) - 0.006, -lz / 2 + 0.03 + ch * j + 0.006, -lz / 2 + 0.03 + ch * (j + 1) - 0.006) for i in range(3) for j in range(4)]
+        rects = [(a, b, c * zv[2], d * zv[2]) if zv[2] > 0 else (a, b, -d, -c) for a, b, c, d in rects]
+        face, cells = inlay(hinge + nrm * 0.006, out, zv, 0, a1, -lz / 2, lz / 2, [rects])
+        m.add("panel", "body", ALU, face)
+        m.add("solar-panel", "solar-panel", CELL, cells)
+        f = [p + nrm * 0.006 for p in (pts[1], pts[2], pts[3], pts[4])]
+        tip = (np.array(f), np.array([[0, 1, 2], [0, 2, 3]] if np.dot(np.cross(f[1] - f[0], f[2] - f[0]), nrm) > 0 else [[0, 2, 1], [0, 3, 2]]))
+        m.add("panel", "body", ALU, tip)
+        ends = [pts[0] + out * 0.03] + list(pts[1:5]) + [pts[5] + out * 0.03]
+        m.add("panel-rim", "body", COPPER, merge([rod(ends[k], ends[k + 1], 0.016, 6) for k in range(5)]))
         m.add("hinge", "body", ALU_D, merge([rod(hinge + V(0, 0, z - 0.03), hinge + V(0, 0, z + 0.03), 0.008, 6) for z in (-0.15, 0.15)]))
     # THE EARTH END: the silver payload box and the cluster of gold horns (one large, four smaller), tilted a little outward
     m.add("payload", "body", ALU, box((0.07, -0.06, hz + 0.045), (0.12, 0.14, 0.09)))

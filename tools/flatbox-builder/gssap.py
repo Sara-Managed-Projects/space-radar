@@ -61,7 +61,9 @@ def wing(m, sgn):
     xi1 = xi0 + s * wi
     ch = 0.32
     sub = [V(xi0, 0, -PH / 2 + ch), V(xi0 + s * ch, 0, -PH / 2), V(xi1, 0, -PH / 2), V(xi1, 0, PH / 2), V(xi0 + s * ch, 0, PH / 2), V(xi0, 0, PH / 2 - ch)]
-    m.add("panel-substrate", "body", SUBSTRATE, plate(sub, th, (0, 1, 0)))
+    Pv, Pf = plate(sub, th, (0, 1, 0))
+    k6 = len(sub)
+    m.add("panel-substrate", "body", SUBSTRATE, (Pv, np.array([f for f in Pf if not all(i < k6 or i == 2 * k6 for i in f)])))
     m.add("panel-yoke", "body", DARK, rod((x0 + s * 0.12, 0, -0.5), (x0 + s * 0.12, 0, 0.5), 0.022, 6))
     # its cells, stepped back from the body: columns from the outboard edge, shorter as they near the root
     nc, nr = 4, 14
@@ -72,8 +74,11 @@ def wing(m, sgn):
         xc = xi1 - s * (0.02 + cw * (a + 0.5))
         for b in range(cut, nr - cut):
             zc = -PH / 2 + 0.03 + chh * (b + 0.5)
-            tiles.append(grid((xc, th / 2 + 0.003, zc), (0, 0, 1), (1, 0, 0), chh - 0.012, cw - 0.012))
-    m.add("solar-panel", "solar-panel", CELL, merge(tiles))
+            tiles.append((zc - (chh - 0.012) / 2, zc + (chh - 0.012) / 2, xc - (cw - 0.012) / 2, xc + (cw - 0.012) / 2))
+    # NO LAYERS: the substrate's +Y face is the white and the cells cut from one plane, inside the cut-cornered outline (inlay_poly)
+    face, cm = inlay_poly((0, th / 2, 0), (0, 0, 1), (1, 0, 0), [(q[2], q[0]) for q in sub], [tiles])
+    m.add("panel-substrate", "body", SUBSTRATE, face)
+    m.add("solar-panel", "solar-panel", CELL, cm)
     # the hinge rod along the join, longer than the panels, with clamps
     xh = xi1 + s * 0.03
     m.add("hinge-rod", "body", SILVER, rod((xh, 0.0, -PH / 2 - 0.06), (xh, 0.0, PH / 2 + 0.06), 0.018, 6))
@@ -81,7 +86,7 @@ def wing(m, sgn):
     # the outer panel
     wo = 1.05
     xo = xh + s * (0.03 + wo / 2)
-    m.add("panel-frame", "body", "#5C626C", box((xo, 0, 0), (wo, th, PH), faces="xXzZY"))
+    m.add("panel-frame", "body", "#5C626C", box((xo, 0, 0), (wo, th, PH), faces="xXzZ"))
     m.add("panel-back", "body", "#3A3F48", box((xo, 0, 0), (wo, th, PH), faces="y"))
     nu, nv = 8, 14
     bd = 0.025
@@ -90,10 +95,12 @@ def wing(m, sgn):
     spots = {(1, 3), (5, 9), (6, 2)} if s > 0 else {(2, 10), (6, 4), (1, 6)}
     for a in range(nu):
         for b in range(nv):
-            c = (xo - s * (wo / 2 - bd - cw * (a + 0.5)), th / 2 + 0.003, -PH / 2 + bd + chh * (b + 0.5))
-            (white if (a, b) in spots else tiles).append(grid(c, (0, 0, 1), (1, 0, 0), chh - 0.012, cw - 0.012))
-    m.add("solar-panel", "solar-panel", CELL, merge(tiles))
-    m.add("panel-spot", "body", WHITE, merge(white))
+            x, z = xo - s * (wo / 2 - bd - cw * (a + 0.5)), -PH / 2 + bd + chh * (b + 0.5)
+            (white if (a, b) in spots else tiles).append((z - (chh - 0.012) / 2, z + (chh - 0.012) / 2, x - xo - (cw - 0.012) / 2, x - xo + (cw - 0.012) / 2))
+    frame, cm, wm = inlay((xo, th / 2, 0), (0, 0, 1), (1, 0, 0), -PH / 2, PH / 2, -wo / 2, wo / 2, [tiles, white])
+    m.add("panel-frame", "body", "#5C626C", frame)
+    m.add("solar-panel", "solar-panel", CELL, cm)
+    m.add("panel-spot", "body", WHITE, wm)
 
 
 def build():
@@ -169,7 +176,7 @@ def build():
     m.add("radiator", "body", WHITE, box((0, yf, 0.05), (1.1, 0.02, 1.05)))
     m.add("radiator-line", "body", SILVER, merge([box((x, yf - 0.012, 0.05), (0.015, 0.004, 1.0)) for x in (-0.36, 0.0, 0.36)]))
     m.add("block", "body", WHITE, box((-0.55, yf - 0.05, -0.6), (0.18, 0.1, 0.14)))
-    tracker(m, (0.45, yf - 0.01, -0.62), (0.3, -1, -0.3), up=(0, 0, 1), r=0.04, body_col=DARK)
+    tracker_clear(m, (0.45, yf - 0.01, -0.62), (0.3, -1, -0.3), up=(0, 0, 1), r=0.04, body_col=DARK)
 
     wing(m, 1)
     wing(m, -1)

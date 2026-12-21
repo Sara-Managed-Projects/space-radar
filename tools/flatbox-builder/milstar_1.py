@@ -125,7 +125,7 @@ def make(block=1):
             for sz in (-1, 1):
                 thruster_cluster(m, (sx * (W / 2 + 0.05), s * (ye - 0.1), sz * (H / 2 + 0.05)), (0, s, 0), sz)
         m.add("end-equipment", "body", GREY, merge([box((0, s * (yt + 0.6), 0.1), (0.6, 0.5, 0.5)), box((0.35, s * (yt + 1.0), -0.3), (0.3, 0.35, 0.3))]))
-        tracker(m, (-0.4, s * (ye - 0.3), -H / 2 - 0.05), (0, 0, -1), up=(0, 1, 0))
+        tracker_clear(m, (-0.4, s * (ye - 0.3), -H / 2 - 0.05), (0, 0, -1), up=(0, 1, 0))
     # the apogee and station-keeping engines (2 x R-4D-12) on the anti-Earth face of the middle box
     for x in (-0.45, 0.45):
         p = V(x, 0.6, -0.2 - HC / 2 - 0.02)
@@ -187,7 +187,7 @@ def make(block=1):
     n = 4
     plen = (SPAN / 2 - WC / 2 - 0.22 - yoke - 0.05 * n) / n
     for sgn in (-1, 1):
-        array_wing(m, sgn, sgn * (WC / 2 + 0.02), n, plen, 3.0, (5, 6), yoke=yoke, cell_col=CELL, frame_col=SILVER, back_col="#3A3F48",
+        array_wing_flush(m, sgn, sgn * (WC / 2 + 0.02), n, plen, 3.0, (5, 6), yoke=yoke, cell_col=CELL, frame_col=SILVER, back_col="#3A3F48",
                    line_col="#9FAABB", z=-0.2)
     return palette(m, {(None, "#9FAABB"): SILVER, (None, "#3A3F48"): DARK, (None, "#E9EBEE"): WHITE, (None, "#C9CED6"): SILVER,
                        (None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#9AA1AB"): GREY,

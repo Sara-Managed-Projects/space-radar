@@ -34,8 +34,8 @@ def cell_face(m, c, u, v, su, sv, fields, seed=0):
     bottom (-sv/2); `gaps` = cells left out (row, col) where the layout breaks round a cut-out."""
     c, u, v = V(c), unit(u), unit(v)
     n = np.cross(u, v)
-    m.add("substrate", "body", COPPER, grid(c, u, v, su, sv))
-    tiles = []
+    # NO LAYERS: the substrate sheet and its cells are one plane, cut by inlay()
+    rects = []
     bd = 0.045
     for v0, v1, rows, cols, gaps in fields:
         ch = (v1 - v0) / rows
@@ -44,9 +44,11 @@ def cell_face(m, c, u, v, su, sv, fields, seed=0):
             for k in range(cols):
                 if (r, k) in gaps:
                     continue
-                p = c + u * (-su / 2 + bd + cw * (k + 0.5)) + v * (-sv / 2 + v0 + ch * (r + 0.5)) + n * 0.004
-                tiles.append(grid(p, u, v, cw - 0.01, ch - 0.014))
-    m.add("solar-panel", "solar-panel", CELL, merge(tiles))
+                a, b = -su / 2 + bd + cw * (k + 0.5), -sv / 2 + v0 + ch * (r + 0.5)
+                rects.append((a - (cw - 0.01) / 2, a + (cw - 0.01) / 2, b - (ch - 0.014) / 2, b + (ch - 0.014) / 2))
+    sub, cells = inlay(c, u, v, -su / 2, su / 2, -sv / 2, sv / 2, [rects])
+    m.add("substrate", "body", COPPER, sub)
+    m.add("solar-panel", "solar-panel", CELL, cells)
 
 
 def build():
@@ -79,15 +81,20 @@ def build():
     m.add("rail", "body", ALU, merge(rails))
     lugs(m, "lug", [(sx * (hx + 0.02), sy * (hy - 0.06), z) for sx in (-1, 1) for sy in (-1, 1) for z in (-0.3, 0.1, 0.4)], (1, 0, 0), size=(0.03, 0.03, 0.02), colour=DARK)
     # THE ANTI-EARTH END (-Z): a grey deck, gold blanket round the edge, two star trackers, a GPS patch, an S-band patch
-    m.add("top-deck", "body", ALU, box((0, 0, -hz - 0.005), (SX - 0.04, SY - 0.04, 0.01)))
-    blanket(m, "blanket", (0, 0, -hz - 0.012), (0, 1, 0), (1, 0, 0), SY - 0.16, SX - 0.16, FOIL_GOLD, seed=4, cut=0.12, crinkle=0.008, panels=(2, 2))
-    tracker(m, (0.2, -0.2, -hz - 0.015), (0.3, -0.3, -1), up=(1, 0, 0), r=0.03)
-    tracker(m, (-0.2, -0.22, -hz - 0.015), (-0.3, -0.3, -1), up=(1, 0, 0), r=0.03)
+    # NO LAYERS: each deck's outer face is the aluminium ring round the blanket, the blanket the rest of that plane
+    m.add("top-deck", "body", ALU, box((0, 0, -hz - 0.005), (SX - 0.04, SY - 0.04, 0.01), faces="xXyYZ"))
+    m.add("top-deck", "body", ALU, inlay((0, 0, -hz - 0.01), (0, 1, 0), (1, 0, 0), -(SY - 0.04) / 2, (SY - 0.04) / 2, -(SX - 0.04) / 2, (SX - 0.04) / 2,
+                                         [[(-(SY - 0.16) / 2, (SY - 0.16) / 2, -(SX - 0.16) / 2, (SX - 0.16) / 2)]])[0])
+    blanket(m, "blanket", (0, 0, -hz - 0.01), (0, 1, 0), (1, 0, 0), SY - 0.16, SX - 0.16, FOIL_GOLD, seed=4, cut=0.12, crinkle=0.008, panels=(2, 2))
+    tracker_clear(m, (0.2, -0.2, -hz - 0.015), (0.3, -0.3, -1), up=(1, 0, 0), r=0.03)
+    tracker_clear(m, (-0.2, -0.22, -hz - 0.015), (-0.3, -0.3, -1), up=(1, 0, 0), r=0.03)
     m.add("gps", "body", WHITE, box((-0.18, 0.2, -hz - 0.03), (0.1, 0.1, 0.03)))
     m.add("s-band", "body", WHITE, frustum((0.18, 0.2, -hz - 0.01), (0.18, 0.2, -hz - 0.04), 0.04, 0.035, 12))
     # THE EARTH END (+Z): the payload deck, two gold Ka-band horns, an S-band patch, the hydrazine thruster, sun sensor, the separation ring
-    m.add("earth-deck", "body", ALU, box((0, 0, hz + 0.005), (SX - 0.04, SY - 0.04, 0.01)))
-    blanket(m, "blanket", (0, 0, hz + 0.012), (1, 0, 0), (0, 1, 0), SX - 0.12, SY - 0.12, FOIL_GOLD, seed=7, cut=0.12, crinkle=0.008, panels=(2, 2))
+    m.add("earth-deck", "body", ALU, box((0, 0, hz + 0.005), (SX - 0.04, SY - 0.04, 0.01), faces="xXyYz"))
+    m.add("earth-deck", "body", ALU, inlay((0, 0, hz + 0.01), (1, 0, 0), (0, 1, 0), -(SX - 0.04) / 2, (SX - 0.04) / 2, -(SY - 0.04) / 2, (SY - 0.04) / 2,
+                                           [[(-(SX - 0.12) / 2, (SX - 0.12) / 2, -(SY - 0.12) / 2, (SY - 0.12) / 2)]])[0])
+    blanket(m, "blanket", (0, 0, hz + 0.01), (1, 0, 0), (0, 1, 0), SX - 0.12, SY - 0.12, FOIL_GOLD, seed=7, cut=0.12, crinkle=0.008, panels=(2, 2))
     for x, y, r in ((-0.15, 0.12, 0.075), (0.13, 0.12, 0.06)):
         b = V(x, y, hz + 0.02)
         m.add("horn-mount", "body", DARK, frustum(b, b + V(0, 0, 0.04), 0.05, 0.045, 12))

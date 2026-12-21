@@ -115,7 +115,7 @@ def build():
     n, yoke, pw = 2, 1.1, 1.8
     plen = (SPAN / 2 - BX / 2 - 0.22 - yoke - 0.05) / n
     for sgn in (-1, 1):
-        array_wing(m, sgn, sgn * (BX / 2 + 0.02), n, plen, pw, (6, 6), yoke=yoke, cell_col="#253A6A", frame_col=SILVER, back_col="#3A3F48", line_col="#8E9AB0", z=0.0)
+        array_wing_flush(m, sgn, sgn * (BX / 2 + 0.02), n, plen, pw, (6, 6), yoke=yoke, cell_col="#253A6A", frame_col=SILVER, back_col="#3A3F48", line_col="#8E9AB0", z=0.0)
         x0 = sgn * (BX / 2 + 0.24)
         xe = sgn * (BX / 2 + 0.24 + yoke)
         m.add("yoke-brace", "body", SILVER, merge([rod((x0, 0, 0), (xe, k * 0.25, 0), 0.015, 5) for k in (-1, 1)]))
