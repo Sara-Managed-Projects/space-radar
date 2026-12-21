@@ -89,11 +89,11 @@ def fittings(m, x, y, z):
     """The +Z end: an aperture window with a baffle, a patch antenna, a sun sensor; the -Z end: a separation switch, a remove-before-flight pin socket, an access port."""
     zt = z / 2
     s = min(x, y)
-    m.add("aperture", "body", BLACK, lib.frustum((0, 0, zt), (0, 0, zt + 0.012), s * 0.22, s * 0.2, 20))
+    m.add("aperture", "body", BLACK, lib.frustum((0, 0, zt), (0, 0, zt + 0.012), s * 0.22, s * 0.2, 20, open_top=True))  # open: the glass sits 6 mm down in it, no cap under the glass
     m.add("aperture-baffle", "body", GREY, lib.frustum((0, 0, zt + 0.012), (0, 0, zt + 0.03), s * 0.21, s * 0.25, 20, caps=False))
-    m.add("aperture-glass", "body", "#243044", lib.disc((0, 0, zt + 0.013), (0, 0, 1), s * 0.19, 20))
+    m.add("aperture-glass", "body", "#243044", lib.disc((0, 0, zt + 0.006), (0, 0, 1), s * 0.205, 20))
     m.add("sun-sensor", "body", BLACK, lib.box((s * 0.33, s * 0.33, zt + 0.003), (0.012, 0.012, 0.006)))
-    m.add("patch", "body", GOLD, lib.box((-s * 0.3, s * 0.3, zt + 0.003), (0.03, 0.03, 0.004)))
+    m.add("patch", "body", GOLD, lib.box((-s * 0.27, s * 0.27, zt + 0.003), (0.03, 0.03, 0.004)))  # clear of the rail ends
     zb = -z / 2
     m.add("rbf-socket", "body", RAIL_D, lib.frustum((s * 0.28, 0, zb), (s * 0.28, 0, zb - 0.008), 0.007, 0.007, 12))
     m.add("rbf-pin-flag", "body", "#B33A3A", lib.box((s * 0.28, 0, zb - 0.012), (0.03, 0.008, 0.002)))
@@ -111,14 +111,18 @@ def whip(m, x, y, z, length=0.17):
 def wings(m, x, y, z, panels=3, out=0.095):
     """Two wings of `panels` hinged panels, each `out` m out by the body's length, on hinges along the +/-X rails. Cells face +Y, the pale back -Y."""
     for sgn in (-1, 1):
-        x0 = sgn * (x / 2 + 0.002)
+        # the panels start 8 mm off the body face; the root block fills 2.5 to 7.5 mm, so no face of one lies on a face of another
+        x0 = sgn * (x / 2 + 0.008)
         for k in range(panels):
             xc = x0 + sgn * (out * (k + 0.5) + 0.004 * k)
             # the panel: u = Z, v = X so that n = u x v = +Y
             for role, col, mesh in lib.cell_panel((xc, y / 2 * 0.0, 0), (0, 0, 1), (1, 0, 0), z * 0.96, out, (max(2, round(z / 0.082)), max(1, int(out // 0.042))), 0.003, WING_BACK, cell_col=CELL, thick=0.003, back_col=WING_BACK, border=0.004, flush=True):
                 m.add("wing-panel", role, col, mesh)
-            m.add("wing-hinge", "body", GREY, lib.rod((x0 + sgn * (out * k + 0.004 * k), 0.0, -z * 0.45), (x0 + sgn * (out * k + 0.004 * k), 0.0, z * 0.45), 0.0028, 6))
-        m.add("wing-root", "body", RAIL_D, lib.box((x0 - sgn * 0.002, 0, 0), (0.006, 0.012, z * 0.92)))
+            # the hinge on the pale back, clear of the panel (rod axis 4.5 mm behind its mid-plane)
+            hx = x0 + sgn * (out * k + 0.004 * k - 0.002)
+            if k:  # the first hinge is the root block itself
+                m.add("wing-hinge", "body", GREY, lib.rod((hx, -0.0045, -z * 0.45), (hx, -0.0045, z * 0.45), 0.0028, 6))
+        m.add("wing-root", "body", RAIL_D, lib.box((sgn * (x / 2 + 0.005), 0, 0), (0.005, 0.012, z * 0.92)))
 
 
 def build(units="3u", with_wings=False):
