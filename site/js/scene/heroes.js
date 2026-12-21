@@ -1460,6 +1460,8 @@ export function createHeroes(scene, ctx) {
       if (entry.padHidden) return null;
       // A launch that has lifted off since the flight began is no longer on the ground: the usual arrival stands.
       if (entry.pad && !entry.onPad) return null;
+      // Its band fit and aim come with siteplace.js (asked for when the file was drawn): until it is here, not yet (main.js asks again).
+      if (entry.pad && !placeMod) return null;
       const a = entry.arrive;
       const el = (Number(a.elevationDeg) || 12) * Math.PI / 180;
       const az = (Number(a.fromDeg) || 0) * Math.PI / 180;
