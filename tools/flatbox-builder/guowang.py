@@ -26,12 +26,13 @@ PHASED = "#B9BDC2"   # the Ka-band phased-array faces, a light grey
 
 
 def tiles(m, c, su, sv, nu, nv, label="phased-array"):
-    """A phased-array face on the Earth face (+Z): a light plate cut into nu x nv tiles by dark lines."""
+    """A phased-array face on the Earth face (+Z), 2 cm proud: nu x nv light tiles and the dark lines between them cut from ONE plane
+    (flib.flush_field: no line lies over the face, so nothing fights in the app's depth buffer), on a block with sides."""
     c = V(c)
-    m.add(label, "body", PHASED, box(c + V((0, 0, 0.01)), (su, sv, 0.02), faces="ZxXyY"))
-    lines = [box(c + V((-su / 2 + su * i / nu, 0, 0.022)), (0.01, sv, 0.004), faces="Z") for i in range(1, nu)]
-    lines += [box(c + V((0, -sv / 2 + sv * j / nv, 0.022)), (su, 0.01, 0.004), faces="Z") for j in range(1, nv)]
-    m.add(label + "-line", "body", DARK, merge(lines))
+    m.add(label, "body", PHASED, box(c + V((0, 0, 0.01)), (su, sv, 0.02), faces="xXyY"))
+    el, lines = flush_field(c + V((0, 0, 0.02)), (1, 0, 0), (0, 1, 0), su, sv, nu, nv, margin=0.01, gap=0.01)
+    m.add(label, "body", PHASED, el)
+    m.add(label + "-line", "body", DARK, lines)
 
 
 def panels(m, x0, sgn, n, pl, ph, cells=(3, 8), gap=0.04, z=0.0, yoke=0.45):
@@ -39,17 +40,16 @@ def panels(m, x0, sgn, n, pl, ph, cells=(3, 8), gap=0.04, z=0.0, yoke=0.45):
     s = sgn
     m.add("drive", "body", GREY, frustum((x0, 0, z), (x0 + s * 0.18, 0, z), 0.08, 0.07, 12))
     xs = x0 + s * (0.18 + yoke)
-    m.add("yoke", "body", GREY, merge([rod((x0 + s * 0.18, 0, z), (xs, 0, z + k * ph * 0.4), 0.022, 6) for k in (-1, 1)] +
-                                      [rod((xs, 0, z - ph * 0.45), (xs, 0, z + ph * 0.45), 0.02, 6)]))
+    xb = xs - s * 0.03   # the yoke's bar stands 3 cm short of the first panel: no rod face lies along a panel face
+    m.add("yoke", "body", GREY, merge([rod((x0 + s * 0.18, 0, z), (xb, 0, z + k * ph * 0.4), 0.022, 6) for k in (-1, 1)] +
+                                      [rod((xb, 0, z - ph * 0.45), (xb, 0, z + ph * 0.45), 0.02, 6)]))
     frames, cl = [], []
     nu, nv = cells
     for i in range(n):
         xc = xs + s * (pl / 2 + i * (pl + gap))
-        frames.append(box((xc, 0, z), (pl, 0.03, ph), faces="xXzZYy"))
-        cw, ch = (pl - 0.08) / nu, (ph - 0.08) / nv
-        for a in range(nu):
-            for b in range(nv):
-                cl.append(grid((xc - pl / 2 + 0.04 + cw * (a + 0.5), 0.019, z - ph / 2 + 0.04 + ch * (b + 0.5)), (0, 0, 1), (1, 0, 0), ch - 0.016, cw - 0.016))
+        frames.append(box((xc, 0, z), (pl, 0.03, ph), faces="xXzZy"))
+        el, fr = flush_field((xc, 0.015, z), (0, 0, 1), (1, 0, 0), ph, pl, nv, nu, margin=0.04, gap=0.016)   # cells and frame, one plane
+        cl.append(el); frames.append(fr)
     m.add("wing-frame", "body", DARK, merge(frames))
     m.add("solar-panel", "solar-panel", CELL, merge(cl))
     m.add("wing-hinge", "body", BLACK, merge([box((xs + s * ((i + 1) * (pl + gap) - gap / 2), 0, z + k * ph * 0.3), (0.06, 0.05, 0.12)) for i in range(n - 1) for k in (-1, 1)]))

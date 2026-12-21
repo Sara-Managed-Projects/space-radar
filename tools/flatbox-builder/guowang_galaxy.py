@@ -22,17 +22,17 @@ WL, WW = 9.0, 2.5     # the flexible wing (Lingxi-03's published size)
 def build():
     m = Model("guowang-galaxy")
     zt = PT / 2
-    m.add("plate", "body", WHITE, box((0, 0, 0), (PL, PW, PT), faces="xXyYz"))
+    m.add("plate", "body", WHITE, box((0, 0, 0), (PL, PW, PT), faces="xXyYZ"))
     # the Earth face: one large phased-array face over most of it, a gateway dish at one end
     tiles(m, (-0.15, 0, zt), 2.5, 1.55, 10, 6)
     gimbal_dish(m, "gateway", (1.3, 0.5, zt + 0.02), (0.2, 0.2, 1), 0.16, 0.06, arm=0.14, dish_col=SILVER, back_col=WHITE, arm_col=BLACK, mirror=True)
     # the sky face: gold film, a radiator, black units, trackers; a thruster on the side
-    blanket(m, "sky-foil", (0.0, 0, -zt - 0.005), (0, 1, 0), (1, 0, 0), PW - 0.1, PL - 0.1, (GOLD,), panels=(2, 3), crinkle=0.008)
+    m.add("sky-foil", "foil", GOLD, box((0, 0, 0), (PL, PW, PT), faces="z"))   # the sky face is the film, no film over a face
     m.add("radiator", "body", SILVER, box((0.6, 0, -zt - 0.02), (0.9, 1.1, 0.012), faces="z"))
     for x, y in ((-0.8, 0.45), (-0.8, -0.45), (-0.25, 0.45)):
         m.add("unit", "body", BLACK, box((x, y, -zt - 0.08), (0.3, 0.26, 0.14)))
-    tracker(m, (-1.3, 0.5, -zt), (-0.3, 0.4, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
-    tracker(m, (-1.3, -0.5, -zt), (-0.3, -0.4, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
+    tracker_clear(m, (-1.3, 0.5, -zt), (-0.3, 0.4, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
+    tracker_clear(m, (-1.3, -0.5, -zt), (-0.3, -0.4, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
     m.add("thruster", "body", BLACK, frustum((0.2, -PW / 2, 0), (0.2, -PW / 2 - 0.1, 0), 0.05, 0.07, 12))
     # the flexible wing: a drive and a box off the +X end, a lattice mast, the blanket standing along +X (cells to +Y), a tip bar
     x0 = PL / 2

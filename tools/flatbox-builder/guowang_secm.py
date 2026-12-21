@@ -33,10 +33,10 @@ def build():
     gimbal_dish(m, "dish", (-PL / 2 + 0.25, 0.45, zt), (-0.3, 0.2, 1), 0.22, 0.08, arm=0.18, dish_col=SILVER, back_col=WHITE, arm_col=BLACK, mirror=True)
     gimbal_dish(m, "dish", (-PL / 2 + 0.25, -0.35, zt), (-0.3, -0.2, 1), 0.22, 0.08, arm=0.18, dish_col=SILVER, back_col=WHITE, arm_col=BLACK, mirror=True)
     m.add("end-unit", "body", BLACK, box((-PL / 2 - 0.08, 0, 0.0), (0.16, 0.4, 0.26)))
-    tracker(m, (-1.0, PW / 2 - 0.12, -zt), (0.0, 0.5, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
-    tracker(m, (-0.7, PW / 2 - 0.12, -zt), (0.3, 0.5, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
+    tracker_clear(m, (-1.0, PW / 2 - 0.12, -zt), (0.0, 0.5, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
+    tracker_clear(m, (-0.7, PW / 2 - 0.12, -zt), (0.3, 0.5, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
     m.add("thruster", "body", BLACK, frustum((-0.2, -PW / 2, -0.01), (-0.2, -PW / 2 - 0.1, -0.01), 0.05, 0.07, 12))
-    lugs(m, "release-lug", [(sx * (PL / 2 - 0.1), sy * (PW / 2 - 0.06), -zt) for sx in (-1, 1) for sy in (-1, 1)], (0, 0, -1), size=(0.08, 0.08, 0.05), colour=BLACK)
+    lugs(m, "release-lug", [(sx * (PL / 2 - 0.3), sy * (PW / 2 - 0.15), -zt) for sx in (-1, 1) for sy in (-1, 1)], (0, 0, -1), size=(0.08, 0.08, 0.05), colour=BLACK)
     # one wing off the +X end
     m.add("wing-hinge", "body", BLACK, box((PL / 2 + 0.06, 0, 0), (0.12, 0.22, 0.22)))
     panels(m, PL / 2 + 0.12, 1, 5, 1.2, 3.0, cells=(3, 9))

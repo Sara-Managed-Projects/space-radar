@@ -19,10 +19,12 @@ BX, BY, BZ = 3.0, 1.1, 1.0
 
 def build():
     m = Model("guowang-cast")
-    m.add("bus", "body", WHITE, box((0, 0, 0), (BX, BY, BZ), faces="yYzZ"))
-    blanket_box(m, "bus-foil", (0, 0, 0), (BX - 0.04, BY - 0.04, BZ - 0.04), (GOLD,), faces="yY", panels=(3, 1), crinkle=0.008, pad=0.035)
+    # the long sides in gold film, the Earth and sky faces white, each the box's own face (no film laid over a face); tape seams as ribs
+    m.add("bus", "body", WHITE, box((0, 0, 0), (BX, BY, BZ), faces="zZ"))
+    m.add("bus-foil", "foil", GOLD, box((0, 0, 0), (BX, BY, BZ), faces="yY"))
+    m.add("bus-seam", "body", GREY, merge([box((x, sy * (BY / 2 + 0.006), 0), (0.03, 0.012, BZ - 0.06), faces="xXzZ" + ("Y" if sy > 0 else "y")) for x in (-0.5, 0.5) for sy in (-1, 1)]))
     m.add("bus-end", "body", DARK, box((0, 0, 0), (BX, BY, BZ), faces="xX"))
-    m.add("rail", "body", GREY, merge([box((0, sy * BY / 2, sz * BZ / 2), (BX, 0.04, 0.04)) for sy in (-1, 1) for sz in (-1, 1)]))
+    m.add("rail", "body", GREY, merge([box((0, sy * BY / 2, sz * BZ / 2), (BX - 0.02, 0.04, 0.04), faces="yYzZ") for sy in (-1, 1) for sz in (-1, 1)]))
     # the Earth face: two phased-array faces and two gateway dishes
     tiles(m, (-0.7, 0, BZ / 2), 1.2, 0.9, 6, 4)
     tiles(m, (0.55, 0, BZ / 2), 0.9, 0.9, 4, 4)
@@ -30,8 +32,8 @@ def build():
     gimbal_dish(m, "gateway", (1.25, -0.28, BZ / 2), (0.2, -0.1, 1), 0.2, 0.07, arm=0.16, dish_col=SILVER, back_col=WHITE, arm_col=BLACK, mirror=True)
     # the sky face: a radiator, trackers, a laser terminal; a thruster on the side
     m.add("radiator", "body", SILVER, box((-0.3, 0, -BZ / 2 - 0.006), (1.8, 0.9, 0.012), faces="z"))
-    tracker(m, (1.1, 0.35, -BZ / 2), (0.2, 0.4, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
-    tracker(m, (1.1, -0.35, -BZ / 2), (0.2, -0.4, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
+    tracker_clear(m, (1.1, 0.35, -BZ / 2), (0.2, 0.4, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
+    tracker_clear(m, (1.1, -0.35, -BZ / 2), (0.2, -0.4, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
     m.add("laser-base", "body", GREY, frustum((-1.2, 0, -BZ / 2), (-1.2, 0, -BZ / 2 - 0.08), 0.12, 0.1, 12))
     m.add("laser-head", "body", BLACK, sphere((-1.2, 0, -BZ / 2 - 0.16), 0.1, 6, 12, axis=(0, 0, -1)))
     m.add("thruster", "body", BLACK, frustum((-0.6, BY / 2, 0.2), (-0.6, BY / 2 + 0.1, 0.2), 0.05, 0.07, 12))
