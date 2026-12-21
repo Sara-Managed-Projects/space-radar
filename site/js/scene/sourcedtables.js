@@ -15,6 +15,6 @@ import { fillSourcedTables, wantFamilyRoutes } from './realmodels.js';
 fillSourcedTables(GEO, CUBE);
 // models/cn-gov: begin -- the families routed by number (data/familyroutes.js) are NOT filled here in a browser: this module comes with the
 // idle warm-up, and that table waits for the first close-up or card (scene/realmodels.js wantFamilyRoutes). A Node caller (a test, a tool
-// counting what is drawn) has no warm-up and no close-up, so it gets them now.
-if (typeof window === 'undefined') await wantFamilyRoutes();
+// counting what is drawn) has no warm-up and no close-up: it awaits this promise (no top-level await: the minifier's target is es2020).
+export const familyRoutesReady = typeof window === 'undefined' ? wantFamilyRoutes() : null;
 // models/cn-gov: end

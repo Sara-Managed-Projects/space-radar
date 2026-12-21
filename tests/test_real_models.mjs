@@ -28,7 +28,7 @@ const { REAL_MODELS, realModelFor } = await import(pathToFileURL(join(ROOT, 'sit
 // D1 (debris): a fragment keeps the debris shape -- the procedural shard or one of the fragment files (data/debrispieces.js), never a ship's file.
 const debrisShape = (e) => e === null || !!(e && e.piece && /^debris-/.test(String(e.file)));
 
-await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href); // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
+await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady; // and the families routed by number (models/cn-gov), which Node gets at once // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
 
 // --- the registry's rows ---------------------------------------------------------------------------
 const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
