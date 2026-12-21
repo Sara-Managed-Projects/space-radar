@@ -109,14 +109,18 @@ if (want !== 'sheets') {
       await sleep(2500);
       const padPx = px();
       await shot(`map-${tag}-pad`, `${rec.name} (${tag}, ${route.file}) on the pad 15 min before liftoff, as the app frames it; upgraded: ${upgraded}; drawn ${padPx} px`, 1500);
-      // And nearer: the rig flown in to six times the drawn model's reach (scene/heroes.js drawnReach), as a visitor's zoom would.
+      // And nearer, as a visitor's zoom would: the map draws a rocket on its pad at its true size, so the app's own framing of
+      // a pad (a region) shows it as a dot. The rig is flown in to four times the rocket's height (meta or 70 m), in scene units.
       try {
-        const reach = sr.heroes.drawnReach(rec.id);
-        if (reach > 0 && sr.cameraRig && sr.cameraRig.flyTo) {
-          sr.cameraRig.flyTo({ distance: reach * 6, ms: 0 });
-          await sleep(3500);
-          await shot(`map-${tag}-pad-near`, `${rec.name} on the pad, the camera at six times the model's drawn reach; drawn ${px()} px`, 1500);
-        }
+        const rig = sr.cameraRig;
+        const hKm = ((route && rec.meta.heightM) || 70) / 1000;
+        const want = (4 * hKm) / sr.stage.unitKm;
+        const before = rig.state.distance;
+        rig.flyTo({ distance: want, ms: 0 });
+        await sleep(4000);
+        out.near = out.near || [];
+        out.near.push({ tag, unitKm: sr.stage.unitKm, want, before, after: rig.state.distance, px: px() });
+        await shot(`map-${tag}-pad-near`, `${rec.name} on the pad, the camera flown in to four times its height; drawn ${px()} px`, 1500);
       } catch (e) { out.problems.push('near: ' + (e && e.message || e)); }
       let climbPx = null;
       if (Number.isFinite(t0)) {
