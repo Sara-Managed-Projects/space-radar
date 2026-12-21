@@ -36,8 +36,8 @@ cd space-radar && python3 -m http.server 8177 --directory site      # then open 
 ```
 
 33 narrated trips (248 stops), 109 389 stars from HYG plus 2 411 200 more from AT-HYG, 51 star
-systems to fly into, every planet and 21 moons (20 of them with a real map) and 439 smaller ones, and 389
-spacecraft and shape models (251 of them built by us). The [long version](#run-it-locally) covers Windows, classrooms and
+systems to fly into, every planet and 21 moons (20 of them with a real map) and 439 smaller ones, and 394
+spacecraft and shape models (256 of them built by us). The [long version](#run-it-locally) covers Windows, classrooms and
 running with no internet. Every number on this page is counted from the registries by
 `scripts/count_facts.py`, and [docs/HEADLINE_FACTS.md](docs/HEADLINE_FACTS.md) says what each one counts.
 
@@ -70,10 +70,10 @@ Sputnik 1 to the first Falcon 9 landing.
 <td width="50%" valign="top">
 <img src="assets/screenshots/iss.webp" width="49%" alt="The International Space Station close up in sunlight, its solar arrays spread, the Earth's limb behind it"> <img src="assets/screenshots/tiangong.webp" width="49%" alt="China's Tiangong space station close up over Japan, its two pairs of solar arrays spread">
 <h3>3D models of real spacecraft</h3>
-389 spacecraft and shape models: 251 built by us from published dimensions and photographs, 18 more
+394 spacecraft and shape models: 256 built by us from published dimensions and photographs, 18 more
 shapes of ours for a kind of object, and 120 files from NASA and other space agencies, used where an
 agency has published one. Select the ISS, Tiangong, Hubble or a Starlink and it is drawn
-where it is now, lit by the Sun as it is now. The 251 we built are free to use at
+where it is now, lit by the Sun as it is now. The 256 we built are free to use at
 <a href="https://models.spaceradar.ai">models.spaceradar.ai</a>.
 </td>
 </tr>

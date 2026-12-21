@@ -239,6 +239,14 @@ const GRUS1 = { colour: 'satellite', name: 'GRUS-1', made: 'dimensions', axes: '
 const GRUS3 = { colour: 'satellite', name: 'GRUS-3', made: 'dimensions', axes: 'app' };
 const OG2 = { colour: 'satellite', name: 'ORBCOMM OG2', made: 'dimensions', axes: 'app' };
 // models-families-1: end
+// models-families-5: begin
+// What the routes of the families' fifth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
+const GF2 = { colour: 'satellite', name: 'Gaofen-2', made: 'dimensions', axes: 'app' };
+const GF4 = { colour: 'satellite', name: 'Gaofen-4', made: 'dimensions', axes: 'app' };
+const GF6 = { colour: 'satellite', name: 'Gaofen-6', made: 'dimensions', axes: 'app' };
+const GF8 = { colour: 'satellite', name: 'Gaofen-8', made: 'dimensions', axes: 'app' };
+const GFDM = { colour: 'satellite', name: 'Gaofen Duomo', made: 'dimensions', axes: 'app' };
+// models-families-5: end
 
 // 0078 r14-m2: begin
 // Six communications craft by catalogue number (public #1121 to #1123, #1154 to #1156), written compactly because `realmodels.js` is read at boot and every route is the same six
@@ -406,6 +414,13 @@ export const REAL_MODELS = {
     41188: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM117' }, // 2015-081K
     41189: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM116' }, // 2015-081L
     // models-families-1: end
+    // models-families-5: begin
+    40118: { file: 'gaofen-2.glb', ...GF2, catalogue: 'GAOFEN-2' }, // 2014-049A
+    41194: { file: 'gaofen-4.glb', ...GF4, catalogue: 'GAOFEN-4' }, // 2015-083A
+    43484: { file: 'gaofen-6.glb', ...GF6, catalogue: 'GAOFEN-6' }, // 2018-048A
+    40701: { file: 'gaofen-8.glb', ...GF8, catalogue: 'GAOFEN-8' }, // 2015-030A
+    45856: { file: 'gaofen-dm.glb', ...GFDM, catalogue: 'GAOFEN DUOMO (GFDM)' }, // 2020-042A
+    // models-families-5: end
     // 0078 r14-m2: begin
     // thuraya (public #1123): 2 craft by number, from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('thuraya.glb', 'THURAYA', 'Thuraya', [[27825, '-2'], [32404, '-3']]),
