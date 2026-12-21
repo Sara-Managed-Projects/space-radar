@@ -6,7 +6,7 @@
 // two families; no number takes a route realmodels.js already names; and, once the table is in, realModelFor() gives each number its
 // family's file, in the app's axes, as a satellite. And it is fetched late: nothing imports it statically, so neither the boot graph
 // nor the idle warm-up (ui/cards.js, scene/models.js and what they import) brings it; scene/realmodels.js wantFamilyRoutes() fetches it,
-// called only from inside the first hero's and the first card's code, never at a module's top level.
+// called only from inside the first hero's and the first card's code, never at a module's top level in a browser.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -21,7 +21,7 @@ const RM = await at('site/js/scene/realmodels.js');
 check(!RM.familyRoutesIn(), 'the family routes are in before anything asked for them');
 const before = new Set(Object.keys(RM.REAL_MODELS.norad).map(Number));
 const FAM = await at('site/js/data/familyroutes.js');
-await at('site/js/scene/sourcedtables.js'); // in Node it waits for the table (scene/sourcedtables.js)
+await (await at('site/js/scene/sourcedtables.js')).familyRoutesReady; // in Node, scene/sourcedtables.js fetches the table at once
 check(RM.familyRoutesIn(), 'scene/sourcedtables.js in Node did not bring the family routes');
 const { COPY } = await at('site/js/copy/en.js');
 const made = (COPY.drawing && COPY.drawing.objectMade) || {};
@@ -87,7 +87,7 @@ for (const f of all) {
 }
 const rmSrc = readFileSync(join(JS, 'scene/realmodels.js'), 'utf8');
 check((rmSrc.match(/import\('\.\.\/data\/familyroutes\.js'\)/g) || []).length === 1, 'scene/realmodels.js fetches data/familyroutes.js once, in wantFamilyRoutes()');
-check(/^if \(typeof window === 'undefined'\) await wantFamilyRoutes\(\);$/m.test(readFileSync(join(JS, 'scene/sourcedtables.js'), 'utf8')), 'scene/sourcedtables.js brings the family routes in Node only');
+check(/^export const familyRoutesReady = typeof window === 'undefined' \? wantFamilyRoutes\(\) : null;$/m.test(readFileSync(join(JS, 'scene/sourcedtables.js'), 'utf8')), 'scene/sourcedtables.js brings the family routes in Node only');
 for (const [file, why] of [['scene/heroes.js', 'the first close-up'], ['ui/cards.js', 'the first card']]) check(/wantFamilyRoutes\(\)\.then\(/.test(readFileSync(join(JS, file), 'utf8')), `${file} asks for the family routes at ${why}`);
 
 if (problems.length) {
