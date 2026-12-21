@@ -2062,6 +2062,27 @@ none was traced, copied or shipped. Built from public references.
 with United Launch Alliance, ArianeGroup and JAXA as the makers. None of them endorses this work.
 <!-- internal #409, batch 3: end -->
 
+<!-- internal #409, batch 4: begin -->
+## 3c-launchers-4. Six more Long Marches (2026-12-21)
+
+Internal issue #409, fourth batch. Six files built by Space Radar in code with one new builder (`tools/launch-builder/longmarch_more.py`),
+from CASC's figures as Wikipedia gives them and side renders and launch photographs on Wikimedia Commons. No lettering, flag or logo
+is drawn. The pictures listed in each row of `registry/models.yaml` were looked at only; none was traced, copied or shipped. Built from
+public references.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `long-march-4b-launch.glb` | Long March 4B: three stages, the open truss, the narrower third stage | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) and the Institute of High Energy Physics' launch photograph (CC BY 4.0) | 119 KB |
+| `long-march-2f-launch.glb` | Long March 2F/G: four boosters, Shenzhou's fairing, its flaps and the escape tower | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) | 181 KB |
+| `long-march-6a-launch.glb` | Long March 6A: four solid boosters, the red-and-navy checker | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) and a China News Service pad picture (CC BY 4.0) | 176 KB |
+| `long-march-6c-launch.glb` | Long March 6C: two stages, the narrower second | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) and a China News Service pad picture (CC BY 4.0) | 83 KB |
+| `long-march-8a-launch.glb` | Long March 8A: two boosters, the 5.2 m fairing | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) and a China News Service launch picture (CC BY 3.0) | 110 KB |
+| `long-march-12-launch.glb` | Long March 12: 3.8 m across, the 5.2 m fairing, the raceway | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) | 100 KB |
+
+**Credit lines:** `3D model: built by Space Radar from CASC's published dimensions and public pictures (built from public references)`.
+CASC does not endorse this work.
+<!-- internal #409, batch 4: end -->
+
 <!-- 1.7.2 sts1: begin -->
 ## 3b-r171. Release 1.7.2: the Shuttle stack without its orbiter, and the orbiter with its doors and gear, for the STS-1 Moment, from NASA's own files (2026-11-03)
 
