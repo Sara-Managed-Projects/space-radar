@@ -5,12 +5,12 @@
 // 120, 210, 300, a little above), the Earth face straight on from below, and a close-up of the body. One picture a file.
 //   gh workflow run look.yml --ref <branch> -f probe=sat-sheets-nadir -f ref=<branch> -f subject=kuiper.qianfan -f width=1700 -f height=1150
 // `subject`: file ids (site/models/<id>.glb) joined by a dot. The close-up looks at the file's own origin (a builder's body centre),
-// as many metres across as an id written id~3.5 says (default: a third of the model's largest side).
+// as many metres across as an id written id_3.5 says (look.yml allows letters, digits, dot, dash and underscore) (default: a third of the model's largest side).
 look.probe = 'sat-sheets-nadir';
 const out = { sheets: [], problems: [] };
 const urlOf = (path) => new URL(path, document.baseURI).href;
 const want = (new URLSearchParams(location.search).get('lookSubject') || 'kuiper').trim();
-const IDS = want.split(/\.(?=[a-z])/i).filter(Boolean); // a dot before a letter: kuiper~3.2.qianfan
+const IDS = want.split(/\.(?=[a-z])/i).filter(Boolean); // a dot before a letter: kuiper_3.2.qianfan
 try {
   const THREE = await import(urlOf('./vendor/three.module.min.js'));
   const RM = await import(urlOf('./js/scene/realmodels.js'));
@@ -34,7 +34,7 @@ try {
   document.body.append(img, label);
   M.setPlanetShine(null, null, 0); M.setEarthLight(null, 0);
   for (const item of IDS) {
-    const [id, bodyM] = item.split('~');
+    const [id, bodyM] = item.split('_');
     const loaded = await RM.loadRealModel({ file: id + '.glb', colour: 'satellite', klass: ['satellite'] });
     if (!loaded) { out.problems.push(`${id}: did not load`); continue; }
     const obj = loaded.clone(true);
