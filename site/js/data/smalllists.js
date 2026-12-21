@@ -135,6 +135,9 @@ export function landingRecords(doc) {
       cite: ref ? ref.label : null,
       // 1.9.0: a row with a model of its own (registry/landing-sites-1-5.yaml `model`) is drawn, not only marked (scene/heroes.js, ui/cards.js)
       ...(row.model ? { markOnly: false, drawn: true } : {}),
+      // layers-4: and a row that also says what its file is of (`model_name`) carries its own route, which scene/realmodels.js wears
+      // (meta.route): the route stays here, off the first visit, instead of in realmodels.js's bySite table
+      ...(row.model && row.modelName ? { route: { build: 'lander', file: `${row.model}.glb`, colour: 'site', name: row.modelName, made: 'dimensions' } } : {}),
     };
     if (Number.isFinite(row.lat) && Number.isFinite(row.lon) && ['moon', 'venus', 'mars'].includes(row.world)) {
       out.push(siteRecord(row, 'landing-sites', 'landing-site', row.world, extra));

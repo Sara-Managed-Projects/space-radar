@@ -102,6 +102,13 @@ for (const [name, year] of [['NAVSTAR 56 (USA 180)', 2004], ['NAVSTAR 71 (USA 25
   const { SMALL_BODIES } = await import(pathToFileURL(join(ROOT, 'site/js/data/smallbodies.js')).href);
   for (const p of Object.values(SMALL_BODIES)) routes.push({ table: 'smallbody', key: p.file, entry: { file: p.file, colour: 'asteroid', name: p.name, generic: true } });
 }
+// layers-4: a landing-sites row that says what its file is of carries its own route (data/smalllists.js meta.route, worn by realModelFor); each is a route here.
+{
+  const { landingRecords } = await import(pathToFileURL(join(ROOT, 'site/js/data/smalllists.js')).href);
+  for (const r of landingRecords(JSON.parse(readFileSync(join(ROOT, 'site/data/lists/landing-sites.json'), 'utf8')))) {
+    if (r.meta && r.meta.route) routes.push({ table: 'landing', key: r.id, entry: realModelFor(r) });
+  }
+}
 check(routes.length > 150, `scene/realmodels.js routes were read (${routes.length})`);
 const routedFiles = new Set(routes.map((r) => r.entry && r.entry.file).filter(Boolean));
 
@@ -848,7 +855,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   }
   // the landers that had a file of their design in the library and wore the generic lander
   const site = (id) => realModelFor({ id, name: id, klass: 'site', meta: { siteShape: 'lander' } });
-  for (const [id, file, generic] of [['luna-20', 'luna-16.glb', false], ['luna-23', 'luna-16.glb', true], ['luna-24', 'luna-16.glb', true],
+  for (const [id, file, generic] of [['luna-20', 'luna-16.glb', false], ['luna-23', 'luna-23.glb', false], ['luna-24', 'luna-24.glb', false], // layers-4: Luna 23 and 24 their own Ye-8-5M files
     ['surveyor-5', 'surveyor.glb', false], ['surveyor-6', 'surveyor.glb', false], ['surveyor-7', 'surveyor-3.glb', false]]) {
     const got = site(id);
     check(got && got.file === file && !!got.generic === generic && got.made === 'dimensions' && /^(Luna|Surveyor) \d+, /.test(got.displayName || ''), `${id} wears ${file}${generic ? ' as the kind of thing' : ''} and keeps its site's title (${JSON.stringify(got)})`);
