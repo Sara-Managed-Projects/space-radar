@@ -1547,7 +1547,7 @@ export function sitePlaceLine(record, tMs) {
     const a = record.ascent;
     if (!(entry && entry.standsOnPad && a && tMs < a.t0Ms)) return null;
     const sun = riseHighestSet('sun', { latDeg: a.padLatDeg, lonDeg: a.padLonDeg }, tMs);
-    return sun && sun.altDeg < PAD_NIGHT_SUN_DEG ? T.sitePlace + COPY.punctuation.separator + T.padNight : T.sitePlace;
+    return sun && sun.altDeg < PAD_NIGHT_SUN_DEG ? T.sitePlace + COPY.punctuation.separator + COPY.padDrawing.padNight : T.sitePlace;
   }
   if (klassOf(record) !== 'site' || record.frame !== 'earth-fixed') return null;
   return entry && entry.file && entry.arrive && entry.arrive.spans > 0 ? T.sitePlace || null : null;

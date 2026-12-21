@@ -1002,7 +1002,6 @@ export const COPY = {
       ers1: "se muestra estable, con sus instrumentos hacia la Tierra, como volaba mientras funcionaba; su misión terminó en 2000 y nadie lo gobierna"
     },
     sitePlace: "de cerca y de día, el terreno a su alrededor (la explanada o la plataforma de hormigón, la carretera, las colinas) es ilustrativo: el tipo de paisaje en el que está, no una imagen del lugar",
-    padNight: "de noche está a oscuras, así que Ir allí muestra la Tierra entera y el borde de la luz del día, no el cohete de cerca. Una plataforma real está iluminada con focos; aquí solo se dibuja la luz del Sol, e Iluminarlo muestra el modelo con nuestra lámpara",
     attitude: {
       lead: "hacia dónde apunta es un modelo, no una medición: {rule}",
       rules: {
@@ -1093,6 +1092,9 @@ export const COPY = {
     worldReliefTrue: "Su relieve viene de {title}: un dibujo de pendientes bajo una luz fija. Las pendientes en la dirección de esa luz se iluminan de nuevo con el Sol donde está ahora; las pendientes transversales a ella no se dibujan.",
     worldReliefBaked: "Sus colinas están sombreadas en este mapa bajo una luz fija, no por el Sol donde está ahora.",
     mount: "el lugar donde lo colgamos en el modelo es una disposición nuestra, y se dibuja mucho más grande de lo que es: a su tamaño real sería demasiado pequeño para verse"
+  },
+  padDrawing: {
+    padNight: "de noche está a oscuras, así que Ir allí muestra la Tierra entera y el borde de la luz del día, no el cohete de cerca. Una plataforma real está iluminada con focos; aquí solo se dibuja la luz del Sol, e Iluminarlo muestra el modelo con nuestra lámpara"
   },
   trip: {
     notEnoughStops: "Ahora mismo solo se pueden encontrar {count} de las paradas de este viaje, y hacen falta {min}.",

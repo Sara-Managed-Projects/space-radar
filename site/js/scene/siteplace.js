@@ -7,6 +7,8 @@
 //   siteKind(record)                          pure: 'arid' | 'steppe' | 'coast' | 'green', from where the site is
 //   daySkyColour(view, sun)                   pure: [r, g, b] linear; the twin of the dome's shader
 //   UNDER_MEASURED                            what each does under the Measured look (scene/exposure.js)
+//   onPadNow(record, real, tMs), padBandFit(viewH, bandPx), PAD_VIEW_SHARE, PAD_BAND_FILL   pure: a launch on its pad (scene/heroes.js)
+//   padFoot(obj, pos, lift), padArrival(ctx, bandPx, arrive, distanceUnits, heightUnits)   its foot on the pad, its arrival
 //   createSitePlace(scene, ctx) -> { frame(site | null), share(), ground(), dispose() }
 //     site: { obj, record, spanM, spanUnits, platform, footY?, sun, camera, mPerUnit }   the selected site, drawn this frame
 //     footY: where the ground is in the model's own units when its origin is not at its foot (a launch on its pad, centred on its middle)
@@ -48,6 +50,43 @@ export function dayShare(sunAltDeg) { return Number.isFinite(sunAltDeg) ? smooth
 export function lowShare(heightKm) { return Number.isFinite(heightKm) ? 1 - smooth(12, 60, heightKm) : 0; }
 /** The ground, by the same height: all of it under 2 km, nothing from 8 km, where the map itself is the ground again. Pure. */
 export function groundShare(heightKm) { return Number.isFinite(heightKm) ? 1 - smooth(2, 8, heightKm) : 0; }
+
+/**
+ * IS THIS LAUNCH STANDING ON ITS PAD NOW? (realmodels.js PAD_ARRIVE): its route says it can (`standsOnPad`, a launch file with a
+ * measured height) and the ascent has not begun at `tMs` (its t0, where propagate/ascent.js phase 'pre' ends). Then it is a thing on the ground: drawn at
+ * its real height, base on the pad, and met low beside it. A launch in flight, inserted, or with no file of its own: false, and it keeps
+ * the pixel rule and the usual arrival. Pure.
+ */
+/**
+ * A LAUNCH ON ITS PAD FITS THE PART OF THE VIEW THAT IS FREE (scene/viewshift.js bandHeightPx). At PAD_ARRIVE's two heights the stack
+ * is PAD_VIEW_SHARE of the view's height (tests/test_pad_arrival.mjs works it out); on a phone the card's sheet and the top bar leave a
+ * band under half of it, and the stack ran under both (look run 50741058727). So the camera stands this many times farther off, until
+ * the stack is PAD_BAND_FILL of the band; never nearer than PAD_ARRIVE says. Pure; 1 with no band known. Both here, with the pad's ground, and not in scene/heroes.js, which the first visit fetches
+ * (registry/budgets.yaml first_visit_bytes); heroes.js asks onPadNow's rule inline before this module is fetched (wantsLowArrival).
+ */
+export const PAD_VIEW_SHARE = 0.62;
+export const PAD_BAND_FILL = 0.85;
+export function padBandFit(viewH, bandPx) {
+  if (!(viewH > 0) || !(bandPx > 0)) return 1;
+  return Math.max(1, (PAD_VIEW_SHARE * viewH) / (PAD_BAND_FILL * bandPx));
+}
+export function onPadNow(record, real, tMs) {
+  return !!(real && real.standsOnPad && record && record.propagator === 'ascent' && record.ascent && tMs < record.ascent.t0Ms);
+}
+
+/** A launch on its pad stands on its foot, not its middle: `lift` (scene units) along the local vertical (the Earth's centre is the stage's origin). */
+const _padUp = new THREE.Vector3();
+export function padFoot(obj, pos, lift) {
+  if (pos.lengthSq() > 0) obj.position.addScaledVector(_padUp.copy(pos).normalize(), -lift);
+}
+/**
+ * A launch on its pad's arrival (scene/heroes.js arrivalOf): `distanceUnits` times padBandFit on the view's free band (ctx.viewShift, or
+ * the last frame's `bandPx`), and `aimUnits`, PAD_ARRIVE's `aim` share of its height (`heightUnits`), where the camera looks.
+ */
+export function padArrival(ctx, bandPx, a, distanceUnits, heightUnits) {
+  const viewH = ctx.renderer && ctx.renderer.domElement ? ctx.renderer.domElement.clientHeight : 0;
+  return { distanceUnits: distanceUnits * padBandFit(viewH, ctx.viewShift ? ctx.viewShift.bandHeightPx() : bandPx), aimUnits: Number(a.aim) > 0 ? Number(a.aim) * heightUnits : 0 };
+}
 
 // --- what kind of country ------------------------------------------------------------------------------------------------------
 

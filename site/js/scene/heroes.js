@@ -318,27 +318,6 @@ export function trueSpanM(record, real) {
   const s = real && Number(real.spanM);
   return s > 0 ? s : 0;
 }
-/**
- * IS THIS LAUNCH STANDING ON ITS PAD NOW? (realmodels.js PAD_ARRIVE): its route says it can (`standsOnPad`, a launch file with a
- * measured height) and the ascent has not begun at `tMs` (its t0, where propagate/ascent.js phase 'pre' ends). Then it is a thing on the ground: drawn at
- * its real height, base on the pad, and met low beside it. A launch in flight, inserted, or with no file of its own: false, and it keeps
- * the pixel rule and the usual arrival. Pure.
- */
-/**
- * A LAUNCH ON ITS PAD FITS THE PART OF THE VIEW THAT IS FREE (scene/viewshift.js bandHeightPx). At PAD_ARRIVE's two heights the stack
- * is PAD_VIEW_SHARE of the view's height (tests/test_pad_arrival.mjs works it out); on a phone the card's sheet and the top bar leave a
- * band under half of it, and the stack ran under both (look run 50741058727). So the camera stands this many times farther off, until
- * the stack is PAD_BAND_FILL of the band; never nearer than PAD_ARRIVE says. Pure; 1 with no band known.
- */
-export const PAD_VIEW_SHARE = 0.62;
-export const PAD_BAND_FILL = 0.85;
-export function padBandFit(viewH, bandPx) {
-  if (!(viewH > 0) || !(bandPx > 0)) return 1;
-  return Math.max(1, (PAD_VIEW_SHARE * viewH) / (PAD_BAND_FILL * bandPx));
-}
-export function onPadNow(record, real, tMs) {
-  return !!(real && real.standsOnPad && record && record.propagator === 'ascent' && record.ascent && tMs < record.ascent.t0Ms);
-}
 /** The scale that draws a model `spanUnits` across (its largest dimension, unscaled) at `spanM` metres. Pure; 0 when either is unknown. */
 export function trueGroundScale(spanM, spanUnits, unitKm) {
   if (!(spanM > 0) || !(spanUnits > 0) || !(unitKm > 0)) return 0;
@@ -532,7 +511,6 @@ export function nextHeroCap(at = {}) {
 const FADE_MS = 200;
 
 const _v = new THREE.Vector3();
-const _padUp = new THREE.Vector3();
 const _camPos = new THREE.Vector3();
 const _arrive = new THREE.Vector3();
 const _climb = new THREE.Vector3();
@@ -842,8 +820,8 @@ export function createHeroes(scene, ctx) {
 
   /** The last update()'s clock, so drawnOpacity() reads the same fade the frame drew. */
   let lastTMs = 0;
-  let bandNow = 0; // the free band's height in CSS pixels, the last frame (padBandFit)
-  let simTMs = NaN; // the clock's instant of the last frame drawn, for onPadNow outside it (wantsLowArrival)
+  let bandNow = 0; // the free band's height in CSS pixels, the last frame (siteplace.js padBandFit)
+  let simTMs = NaN; // the clock's instant of the last frame drawn, for siteplace.js onPadNow's rule outside it (wantsLowArrival)
   let fadeNow = 0; // milliseconds of frames drawn: what the fade-in counts (see update)
   let frameMsNow = 16; // this frame's real length, up to a second: what a change of size is eased by (easedPixels)
   /** id -> {obj, record, fadeStart} */
@@ -1280,13 +1258,13 @@ export function createHeroes(scene, ctx) {
       // The pixel budget candidates() worked out: the selected size or the plain one, by the flight's share, eased.
       const px = c.px > 0 ? c.px : heroPixels(c.record, c.record.id === selectedId, selectedPx, groundPx);
       entry.pxBudget = px;
-      // A launch is at its real height only while it stands on its pad (onPadNow); from liftoff on, the pixel rule as before.
+      // A launch is at its real height only while it stands on its pad (siteplace.js onPadNow); from liftoff on, the pixel rule as before.
       entry.onPad = entry.pad && stage.worldId === 'earth' && !!(c.p && c.p.phase === 'pre');
       const trueS = entry.pad && !entry.onPad ? 0 : trueGroundScale(entry.spanM, entry.spanUnits, stage.unitKm);
       const size = trueS > 0 ? trueS : groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c)), entry.reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits());
       obj.scale.setScalar(size);
       // Its foot on the pad, not its middle: lifted along the local vertical (the Earth's centre is the stage's origin).
-      if (entry.onPad && c.pos.lengthSq() > 0) obj.position.addScaledVector(_padUp.copy(c.pos).normalize(), -entry.footY * size);
+      if (entry.onPad && placeMod) placeMod.padFoot(obj, c.pos, entry.footY * size);
       entry.px = c.d > 0 ? (2 * (entry.reach || 0.5) * size / c.d) * (h / 2) * f : 0;
 
       // The burn signal. propagate() already returned `phase` and `f` for this record a few
@@ -1471,7 +1449,8 @@ export function createHeroes(scene, ctx) {
      */
     /** Does this record's route ask to be met low (realmodels.js `arrive`)? Asked before the flight, so nothing else waits. */
     wantsLowArrival(record) {
-      try { const r = realModelFor(record); return !!(r && r.arrive) && (!r.standsOnPad || onPadNow(record, r, simTMs)); } catch { return false; }
+      // A launch only while still on its pad: siteplace.js onPadNow's rule, inline, as this is asked before that module is fetched.
+      try { const r = realModelFor(record); return !!(r && r.arrive) && (!r.standsOnPad || simTMs < (record.ascent || {}).t0Ms); } catch { return false; }
     },
     arrivalOf(id) {
       const entry = live.get(id);
@@ -1490,11 +1469,10 @@ export function createHeroes(scene, ctx) {
       const offset = new THREE.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)).applyQuaternion(q).normalize();
       // `spans` (public #1722): a site drawn at its real size is met from that many of its own widths, whatever the
       // flight's distance was (the Earth's ground is flown to from 3 000 km, scene/framing.js groundDistanceKm).
-      const viewH = ctx.renderer && ctx.renderer.domElement ? ctx.renderer.domElement.clientHeight : 0;
-      const distanceUnits = Number(a.spans) > 0 && entry.spanM > 0 ? (Number(a.spans) * entry.spanM) / 1000 / stage.unitKm * (entry.pad ? padBandFit(viewH, ctx.viewShift ? ctx.viewShift.bandHeightPx() : bandNow) : 1) : 0;
+      const distanceUnits = Number(a.spans) > 0 && entry.spanM > 0 ? (Number(a.spans) * entry.spanM) / 1000 / stage.unitKm : 0;
       // `aim` (realmodels.js PAD_ARRIVE): the camera looks that share of the height up the stack, not at its foot.
-      const aimUnits = Number(a.aim) > 0 && entry.spanM > 0 ? (Number(a.aim) * entry.spanM) / 1000 / stage.unitKm : 0;
-      return { offset: { x: offset.x, y: offset.y, z: offset.z }, up: { x: up.x, y: up.y, z: up.z }, distanceK: Number(a.distanceK) || 0.6, distanceUnits, aimUnits };
+      // A launch on its pad (siteplace.js padArrival): farther off on a phone, to fit the free band, and aimed up the stack.
+      return { offset: { x: offset.x, y: offset.y, z: offset.z }, up: { x: up.x, y: up.y, z: up.z }, distanceK: Number(a.distanceK) || 0.6, distanceUnits, ...(entry.pad && placeMod && placeMod.padArrival(ctx, bandNow, a, distanceUnits, entry.spanM / 1000 / stage.unitKm)) };
     },
     drawnOpacity(id) {
       const entry = live.get(id);

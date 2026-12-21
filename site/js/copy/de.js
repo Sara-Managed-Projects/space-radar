@@ -1133,7 +1133,6 @@ export const COPY = {
       "ers1": "in ruhiger Lage gezeigt, die Instrumente zur Erde gerichtet, so wie es flog, als es noch arbeitete; seine Mission endete 2000, und niemand steuert es"
     },
     "sitePlace": "aus der Nähe und bei Tag ist der Boden ringsum (der Hof oder das Startvorfeld, die Straße, die Hügel) illustrativ: die Art Landschaft, in der es steht, kein Bild des Ortes",
-    "padNight": "nachts steht sie im Dunkeln, darum zeigt Hinfliegen die ganze Erde und den Rand des Tageslichts, nicht die Rakete aus der Nähe. Eine echte Rampe wird mit Scheinwerfern beleuchtet; hier wird nur Sonnenlicht gezeichnet, und Anleuchten zeigt das Modell mit unserer Lampe",
     "attitude": {
       "lead": "wohin es zeigt, ist modelliert, nicht gemessen: {rule}",
       "rules": {
@@ -1224,6 +1223,9 @@ export const COPY = {
     "worldReliefTrue": "Sein Relief stammt aus {title}: einer Zeichnung der Hänge unter einem festen Licht. Die Hänge entlang dieses Lichts werden von der Sonne, wo sie jetzt steht, neu beleuchtet; Hänge quer dazu werden nicht gezeichnet.",
     "worldReliefBaked": "Seine Hügel sind unter einem festen Licht in diese Karte hineingeschattet, nicht von der Sonne, wo sie jetzt steht.",
     "mount": "wo wir es am Modell anbringen, ist unsere eigene Anordnung, und es ist viel größer gezeichnet, als es ist – in wahrer Größe wäre es zu klein, um es zu sehen"
+  },
+  "padDrawing": {
+    "padNight": "nachts steht sie im Dunkeln, darum zeigt Hinfliegen die ganze Erde und den Rand des Tageslichts, nicht die Rakete aus der Nähe. Eine echte Rampe wird mit Scheinwerfern beleuchtet; hier wird nur Sonnenlicht gezeichnet, und Anleuchten zeigt das Modell mit unserer Lampe"
   },
   "trip": {
     "notEnoughStops": "Nur {count} der Stationen dieser Reise lassen sich gerade finden, und sie braucht {min}.",

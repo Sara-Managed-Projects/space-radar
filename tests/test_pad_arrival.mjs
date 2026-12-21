@@ -1,5 +1,5 @@
 // A launch standing on its pad is met low beside it, at its real height, the ground sites' way (public #1722, #1726): the rule
-// (scene/realmodels.js PAD_ARRIVE, scene/heroes.js onPadNow), the framing it gives at 1440 and at 390, the card's lines by day and by
+// (scene/realmodels.js PAD_ARRIVE, scene/siteplace.js onPadNow), the framing it gives at 1440 and at 390, the card's lines by day and by
 // night (ui/cards.js sitePlaceLine), and the wiring that keeps a launch in flight, or one with no file, as it was.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -13,8 +13,10 @@ const imp = (p) => import(pathToFileURL(join(ROOT, p)).href);
 
 const RM = await imp('site/js/scene/realmodels.js');
 const H = await imp('site/js/scene/heroes.js');
+const P = await imp('site/js/scene/siteplace.js'); // the pad's pure rules live with its ground, out of the first visit
 const C = await imp('site/js/ui/cards.js');
 const { COPY } = await imp('site/js/copy/en.js');
+await imp('site/js/copy/en.later.js'); // COPY.padDrawing, out of the first visit
 
 const DEG = Math.PI / 180;
 // Cape Canaveral SLC-40; a liftoff at 17:00 UTC on 21 Dec 2026 (noon there).
@@ -39,16 +41,16 @@ const ship = RM.launchModelFor(launch('starship', 'Starship V3'));
 if (ship) check(ship.spanM > 100 && ship.standsOnPad, `Starship on its pad at its own height (${ship.spanM} m)`);
 // No file of its own (the procedural stack): no pad rule, the usual arrival and the pixel rule.
 check(RM.launchModelFor(launch('falcon-9', 'Falcon 9 v1.1')) === null, 'a Falcon 9 the file is not keeps the procedural stack');
-check(H.onPadNow(launch('falcon-9', 'Falcon 9 v1.1'), null, T0 - 60e3) === false, 'and is never on the pad by this rule');
+check(P.onPadNow(launch('falcon-9', 'Falcon 9 v1.1'), null, T0 - 60e3) === false, 'and is never on the pad by this rule');
 
 // 2. When: before liftoff only.
-check(H.onPadNow(f9, route, T0 - 15 * 60e3) === true, 'fifteen minutes before liftoff it stands on its pad');
-check(H.onPadNow(f9, route, T0 - 3 * 86400e3) === true, 'and days before');
-check(H.onPadNow(f9, route, T0 + 40e3) === false, '40 s after liftoff it is in flight: the usual arrival and size');
-check(H.onPadNow(f9, route, T0 + 3600e3) === false, 'inserted: the same');
-check(H.onPadNow(f9, { ...route, standsOnPad: false }, T0 - 60e3) === false, 'a route that does not stand on a pad: never');
-check(H.onPadNow({ ...f9, propagator: 'fixed' }, route, T0 - 60e3) === false, 'a record that is not an ascent: never');
-check(H.onPadNow(f9, route, NaN) === false, 'no instant: no');
+check(P.onPadNow(f9, route, T0 - 15 * 60e3) === true, 'fifteen minutes before liftoff it stands on its pad');
+check(P.onPadNow(f9, route, T0 - 3 * 86400e3) === true, 'and days before');
+check(P.onPadNow(f9, route, T0 + 40e3) === false, '40 s after liftoff it is in flight: the usual arrival and size');
+check(P.onPadNow(f9, route, T0 + 3600e3) === false, 'inserted: the same');
+check(P.onPadNow(f9, { ...route, standsOnPad: false }, T0 - 60e3) === false, 'a route that does not stand on a pad: never');
+check(P.onPadNow({ ...f9, propagator: 'fixed' }, route, T0 - 60e3) === false, 'a record that is not an ascent: never');
+check(P.onPadNow(f9, route, NaN) === false, 'no instant: no');
 
 // 3. The framing at 1440 x 900 and 390 x 844: the camera stands `spans` heights off, looking `aim` of the way up, the 45-degree view
 // of scene/renderer.js. The whole stack is in the view, foot to nose, and fills a good part of its height; the camera is above the pad.
@@ -63,13 +65,13 @@ check(H.onPadNow(f9, route, NaN) === false, 'no instant: no');
   check(nose < halfV && -foot < halfV, `foot and nose in the view (${(foot / DEG).toFixed(1)} to ${(nose / DEG).toFixed(1)} degrees of 22.5)`);
   const share = (nose - foot) / (2 * halfV);
   check(share >= 0.45 && share <= 0.85, `the stack fills ${Math.round(share * 100)} % of the view's height`);
-  check(Math.abs(share - H.PAD_VIEW_SHARE) < 0.03, `heroes.js PAD_VIEW_SHARE (${H.PAD_VIEW_SHARE}) is that share (${share.toFixed(3)})`);
+  check(Math.abs(share - P.PAD_VIEW_SHARE) < 0.03, `siteplace.js PAD_VIEW_SHARE (${P.PAD_VIEW_SHARE}) is that share (${share.toFixed(3)})`);
   // The free band (scene/viewshift.js): a desktop's is most of the view, and the arrival is as PAD_ARRIVE says; a phone's, under the
   // top bar and over the card's sheet, is under half of it, and the camera stands back until the stack fits it.
-  check(H.padBandFit(900, 760) === 1, 'at 1440 x 900 the band leaves the distance alone');
-  const k390 = H.padBandFit(844, 300);
-  check(k390 > 1.5 && Math.abs((H.PAD_VIEW_SHARE / k390) * 844 / 300 - H.PAD_BAND_FILL) < 1e-9, `at 390 x 844 with a 300 px band: ${k390.toFixed(2)} times farther, the stack ${Math.round(H.PAD_BAND_FILL * 100)} % of the band`);
-  check(H.padBandFit(844, 0) === 1 && H.padBandFit(0, 300) === 1, 'no band known: as PAD_ARRIVE says');
+  check(P.padBandFit(900, 760) === 1, 'at 1440 x 900 the band leaves the distance alone');
+  const k390 = P.padBandFit(844, 300);
+  check(k390 > 1.5 && Math.abs((P.PAD_VIEW_SHARE / k390) * 844 / 300 - P.PAD_BAND_FILL) < 1e-9, `at 390 x 844 with a 300 px band: ${k390.toFixed(2)} times farther, the stack ${Math.round(P.PAD_BAND_FILL * 100)} % of the band`);
+  check(P.padBandFit(844, 0) === 1 && P.padBandFit(0, 300) === 1, 'no band known: as PAD_ARRIVE says');
   // At 390 x 844 the view is narrower, not shorter: the vertical angle is the same, and a stack 3.7 m across at 140 m is well inside it.
   const halfH390 = Math.atan(Math.tan(halfV) * 390 / 844);
   check(Math.atan(3.66 / 2 / (d * 70)) < halfH390 / 4, 'at 390 the stack sits well inside the width');
@@ -81,16 +83,16 @@ check(H.onPadNow(f9, route, NaN) === false, 'no instant: no');
   check(typeof day === 'string' && /illustrative/.test(day) && !/night/.test(day), `by day the ground is said to be illustrative (${day})`);
   const nightT = Date.parse('2026-12-21T05:00:00Z'); // midnight at the Cape
   const night = C.sitePlaceLine(f9, nightT);
-  check(typeof night === 'string' && night.includes(COPY.drawing.padNight), 'at night the card says it is drawn dark, and names our lamp');
-  check(COPY.drawing.padNight.includes(COPY.flood ? COPY.flood.on : 'Light it'), 'by the lamp switch\'s own name');
+  check(typeof night === 'string' && night.includes(COPY.padDrawing.padNight), 'at night the card says it is drawn dark, and names our lamp');
+  check(COPY.padDrawing.padNight.includes(COPY.flood ? COPY.flood.on : 'Light it'), 'by the lamp switch\'s own name');
   check(C.sitePlaceLine(f9, T0 + 40e3) === null, 'a launch in flight: no pad line');
   check(C.sitePlaceLine(launch('falcon-9', 'Falcon 9 v1.1'), T0 - 60e3) === null, 'a launch with no file: no pad line');
   check(typeof C.sitePlaceLine(f9, T0 - 1) === 'string' && C.sitePlaceLine(f9, T0) === null, 'the card and the scene agree on the instant');
-  check(H.onPadNow(f9, route, T0 - 1) === true && H.onPadNow(f9, route, T0) === false, 'liftoff is the ascent\'s own t0');
+  check(P.onPadNow(f9, route, T0 - 1) === true && P.onPadNow(f9, route, T0) === false, 'liftoff is the ascent\'s own t0');
   const F = await imp('site/js/scene/framing.js');
   check(Math.abs(C.PAD_NIGHT_SUN_DEG - (90 - Math.acos(F.NIGHT_COS) / DEG)) < 1e-9, 'the card\'s night is the flight\'s (framing.js nightGroundPose: the wide view) and where the drawn day sky ends');
-  check(/Fly to it/.test(COPY.drawing.padNight) && /whole Earth/.test(COPY.drawing.padNight), 'and it says what Fly to it shows then');
-  for (const f of readdirSync(join(ROOT, 'site/js/copy')).filter((n) => /^[a-z]{2}\.js$/.test(n))) check(/["']?padNight["']?: ["']/.test(read(`site/js/copy/${f}`)), `copy/${f} says a pad at night is drawn dark`);
+  check(/Fly to it/.test(COPY.padDrawing.padNight) && /whole Earth/.test(COPY.padDrawing.padNight), 'and it says what Fly to it shows then');
+  for (const f of readdirSync(join(ROOT, 'site/js/copy')).filter((n) => /^[a-z]{2}\.js$/.test(n))) check(/["']?padNight["']?: ["']/.test(read(`site/js/copy/${f === 'en.js' ? 'en.later.js' : f}`)), `copy/${f} says a pad at night is drawn dark`);
 }
 
 // 5. Wired: one path, the ground sites' (no second arrival), and nothing for a launch in flight.
@@ -98,11 +100,14 @@ check(H.onPadNow(f9, route, NaN) === false, 'no instant: no');
   const src = read('site/js/scene/heroes.js');
   check(/entry\.onPad = entry\.pad && stage\.worldId === 'earth' && !!\(c\.p && c\.p\.phase === 'pre'\);/.test(src), 'on the pad by the propagator\'s own phase, each frame');
   check(/const trueS = entry\.pad && !entry\.onPad \? 0 : trueGroundScale\(/.test(src), 'a launch in flight keeps the pixel rule');
-  check(/obj\.position\.addScaledVector\(_padUp\.copy\(c\.pos\)\.normalize\(\), -entry\.footY \* size\)/.test(src), 'its foot on the pad, not its middle');
+  check(/if \(entry\.onPad && placeMod\) placeMod\.padFoot\(obj, c\.pos, entry\.footY \* size\);/.test(src), 'its foot on the pad, not its middle');
   check(/placeAt = entry;/.test(src) && /\(!entry\.pad \|\| entry\.onPad\)\) placeAt = entry;/.test(src), 'the day sky and ground only while it stands there');
   check(/if \(entry\.pad && !entry\.onPad\) return null;/.test(src), 'lifted off during the flight: the usual arrival stands');
-  check(/\(entry\.pad \? padBandFit\(viewH, ctx\.viewShift \? ctx\.viewShift\.bandHeightPx\(\) : bandNow\) : 1\)/.test(src), 'the pad\'s arrival fits the free band; a site\'s is as it was');
-  check(/!r\.standsOnPad \|\| onPadNow\(record, r, simTMs\)/.test(src), 'asked before the flight: only a launch still on its pad wants the low arrival');
+  check(/\.\.\.\(entry\.pad && placeMod && placeMod\.padArrival\(ctx, bandNow, a, distanceUnits, entry\.spanM \/ 1000 \/ stage\.unitKm\)\)/.test(src), 'the pad\'s arrival fits the free band and aims up the stack; a site\'s is as it was');
+  const fake = { renderer: { domElement: { clientHeight: 844 } }, viewShift: { bandHeightPx: () => 300 } };
+  const pa = P.padArrival(fake, 0, { aim: 0.5 }, 10, 4);
+  check(Math.abs(pa.distanceUnits - 10 * P.padBandFit(844, 300)) < 1e-12 && pa.aimUnits === 2, 'siteplace.js padArrival: the band fit and the aim');
+  check(/!r\.standsOnPad \|\| simTMs < \(record\.ascent \|\| \{\}\)\.t0Ms\)/.test(src), 'asked before the flight: only a launch still on its pad wants the low arrival');
   check(/if \(!entry\.pad\) addContactShadow\(clone, entry\.reach\);/.test(src), 'no soft disc under a rocket that will fly');
   const main = read('site/js/main.js');
   check((main.match(/function lowArrival\(/g) || []).length === 1, 'one low arrival, the sites\' own');

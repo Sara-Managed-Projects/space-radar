@@ -1122,7 +1122,6 @@ export const COPY = {
       "ers1": "mostrado estável, com os instrumentos voltados para a Terra, como voava enquanto funcionava; a missão terminou em 2000 e ninguém o controla"
     },
     "sitePlace": "de perto e de dia, o terreno à volta (o pátio ou a plataforma de concreto, a estrada, as colinas) é ilustrativo: o tipo de paisagem em que está, não uma imagem do lugar",
-    "padNight": "à noite está no escuro, por isso Voar até lá mostra a Terra inteira e a borda da luz do dia, não o foguete de perto. Uma plataforma real é iluminada por holofotes; aqui só se desenha a luz do Sol, e Iluminar mostra o modelo com a nossa lâmpada",
     "attitude": {
       "lead": "para onde aponta é modelado, não medido: {rule}",
       "rules": {
@@ -1213,6 +1212,9 @@ export const COPY = {
     "worldReliefTrue": "O relevo vem de {title}: um desenho de declives sob uma luz fixa. Os declives na direção dessa luz são iluminados de novo pelo Sol onde ele está agora; os declives transversais a ela não são desenhados.",
     "worldReliefBaked": "As colinas estão sombreadas neste mapa sob uma luz fixa, não pelo Sol onde ele está agora.",
     "mount": "o ponto onde o prendemos ao modelo é arranjo nosso, e ele é desenhado bem maior do que é — no tamanho real seria pequeno demais para ser visto"
+  },
+  "padDrawing": {
+    "padNight": "à noite está no escuro, por isso Voar até lá mostra a Terra inteira e a borda da luz do dia, não o foguete de perto. Uma plataforma real é iluminada por holofotes; aqui só se desenha a luz do Sol, e Iluminar mostra o modelo com a nossa lâmpada"
   },
   "trip": {
     "notEnoughStops": "Só {count} das paradas desta viagem podem ser encontradas agora, e ela precisa de {min}.",

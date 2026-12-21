@@ -1136,7 +1136,6 @@ export const COPY = {
       "ers1": "montré stable, instruments tournés vers la Terre, comme il volait quand il fonctionnait ; sa mission s’est terminée en 2000 et personne ne le dirige"
     },
     "sitePlace": "de près et de jour, le terrain autour (la cour ou l’aire de lancement, la route, les collines) est illustratif : le genre de paysage où il se trouve, pas une image du lieu",
-    "padNight": "la nuit, elle est dans le noir : S’y rendre montre donc la Terre entière et la limite du jour, pas la fusée de près. Un vrai pas de tir est éclairé par des projecteurs ; ici seule la lumière du Soleil est dessinée, et L’éclairer montre le modèle avec notre lampe",
     "attitude": {
       "lead": "son orientation est modélisée, pas mesurée : {rule}",
       "rules": {
@@ -1227,6 +1226,9 @@ export const COPY = {
     "worldReliefTrue": "Son relief, d’après {title}, est un dessin des pentes sous une lumière fixe. Les pentes dans le sens de cette lumière sont rééclairées par le Soleil là où il est maintenant ; les pentes en travers ne sont pas dessinées.",
     "worldReliefBaked": "Ses collines sont ombrées dans cette carte sous une lumière fixe, pas par le Soleil là où il est maintenant.",
     "mount": "la façon dont nous l’accrochons au modèle est de notre cru, et il est dessiné bien plus grand qu’il n’est — à sa vraie taille, il serait trop petit pour être vu"
+  },
+  "padDrawing": {
+    "padNight": "la nuit, elle est dans le noir : S’y rendre montre donc la Terre entière et la limite du jour, pas la fusée de près. Un vrai pas de tir est éclairé par des projecteurs ; ici seule la lumière du Soleil est dessinée, et L’éclairer montre le modèle avec notre lampe"
   },
   "trip": {
     "notEnoughStops": "Seules {count} étapes de ce voyage sont disponibles pour l’instant, et il en faut {min}.",

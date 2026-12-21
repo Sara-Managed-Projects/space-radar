@@ -1839,7 +1839,6 @@ export const COPY = {
     },
     // public #1726: the ground a site is met on by day is made here (scene/siteplace.js); the card says so (ui/cards.js sitePlaceLine).
     sitePlace: 'close up by day, the ground round it (its yard or launch apron, the road, the hills) is illustrative: the kind of country it stands in, not a picture of the place',
-    padNight: 'at night it is in the dark, so Fly to it shows the whole Earth, not the rocket close up. A real pad is floodlit; Light it shows the model with our lamp',
     // 2026-11-16: WHICH WAY IT POINTS. Nobody publishes a craft's attitude, so the model is turned by the rule its kind of craft is
     // flown by (scene/attitude.js), and the card says so and says which rule (ui/cards.js attitudeLine). A file whose own axes are
     // not on record keeps a fixed angle and gets no line.
