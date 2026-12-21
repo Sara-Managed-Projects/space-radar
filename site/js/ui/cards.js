@@ -1542,24 +1542,17 @@ export function sitePlaceLine(record, tMs) {
   let entry = null;
   try { entry = realModelFor(record); } catch { entry = null; }
   // A launch standing on its pad (realmodels.js PAD_ARRIVE) is met low as a site is, and its ground is drawn the same way by day. At
-  // night nothing is added: it is drawn in the light there is, which is dark, and the line says so and names our lamp.
+  // night (the Sun under PAD_NIGHT_SUN_DEG, where framing.js nightGroundPose takes the wide view) the line says what is shown and why.
   if (klassOf(record) === 'rocket') {
-    if (!padStandsNow(record, entry, tMs) || !T.sitePlace) return null;
-    const a = record.ascent || {};
-    const sun = Number.isFinite(a.padLatDeg) && Number.isFinite(a.padLonDeg) ? riseHighestSet('sun', { latDeg: a.padLatDeg, lonDeg: a.padLonDeg }, tMs) : null;
-    const night = sun && Number.isFinite(sun.altDeg) && sun.altDeg < PAD_NIGHT_SUN_DEG && T.padNight;
-    return night ? T.sitePlace + COPY.punctuation.separator + T.padNight : T.sitePlace;
+    const a = record.ascent;
+    if (!(entry && entry.standsOnPad && a && tMs < a.t0Ms)) return null;
+    const sun = riseHighestSet('sun', { latDeg: a.padLatDeg, lonDeg: a.padLonDeg }, tMs);
+    return sun && sun.altDeg < PAD_NIGHT_SUN_DEG ? T.sitePlace + COPY.punctuation.separator + T.padNight : T.sitePlace;
   }
   if (klassOf(record) !== 'site' || record.frame !== 'earth-fixed') return null;
   return entry && entry.file && entry.arrive && entry.arrive.spans > 0 ? T.sitePlace || null : null;
 }
-/** Below this the drawn day sky and ground are gone (scene/siteplace.js dayShare: civil twilight's end). */
 export const PAD_NIGHT_SUN_DEG = -6;
-/** A launch whose file stands on its pad (realmodels.js `standsOnPad`) before its liftoff, as scene/heroes.js onPadNow decides it. Pure. */
-export function padStandsNow(record, entry, tMs) {
-  const t0 = record && record.ascent ? Number(record.ascent.t0Ms) : NaN;
-  return !!(entry && entry.standsOnPad && record.propagator === 'ascent' && Number.isFinite(t0) && Number.isFinite(tMs) && tMs < t0);
-}
 
 export function drawingLine(record, tMs) {
   const md = meta(record);

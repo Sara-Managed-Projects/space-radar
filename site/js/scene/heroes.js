@@ -320,7 +320,7 @@ export function trueSpanM(record, real) {
 }
 /**
  * IS THIS LAUNCH STANDING ON ITS PAD NOW? (realmodels.js PAD_ARRIVE): its route says it can (`standsOnPad`, a launch file with a
- * measured height) and the ascent has not begun at `tMs` (propagate/ascent.js phase 'pre'). Then it is a thing on the ground: drawn at
+ * measured height) and the ascent has not begun at `tMs` (its t0, where propagate/ascent.js phase 'pre' ends). Then it is a thing on the ground: drawn at
  * its real height, base on the pad, and met low beside it. A launch in flight, inserted, or with no file of its own: false, and it keeps
  * the pixel rule and the usual arrival. Pure.
  */
@@ -337,10 +337,7 @@ export function padBandFit(viewH, bandPx) {
   return Math.max(1, (PAD_VIEW_SHARE * viewH) / (PAD_BAND_FILL * bandPx));
 }
 export function onPadNow(record, real, tMs) {
-  if (!real || !real.standsOnPad || !record || record.propagator !== 'ascent' || !Number.isFinite(tMs)) return false;
-  let p = null;
-  try { p = propagate(record, tMs); } catch { p = null; }
-  return !!(p && p.phase === 'pre');
+  return !!(real && real.standsOnPad && record && record.propagator === 'ascent' && record.ascent && tMs < record.ascent.t0Ms);
 }
 /** The scale that draws a model `spanUnits` across (its largest dimension, unscaled) at `spanM` metres. Pure; 0 when either is unknown. */
 export function trueGroundScale(spanM, spanUnits, unitKm) {
