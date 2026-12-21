@@ -271,6 +271,27 @@ for (const [file, name, made, pre, rows] of [
   ['swas.glb', 'SWAS (Submillimeter Wave Astronomy Satellite)', '', '', [[25560, 'SWAS']]],
 ]) for (const [n, c] of rows) M3_ROUTES[n] = { file, colour: 'satellite', name, catalogue: pre + c, ...(made && { made }), axes: 'app' };
 // 0078 r14-m3: end
+// models-milcom-6: begin
+// THE MILITARY AND GOVERNMENT FAMILIES' SIXTH PASS (21 Dec 2026, the 3D-for-every-object brief), BY CATALOGUE NUMBER with CelesTrak's name, as data
+// (as MILCOM_ROUTES). Each file is built in code (tools/flatbox-builder/); its registry/models.yaml row says what is published, what was read off
+// pictures and what is ours. CBAS and ESPASat are ILLUSTRATIVE (no picture of either is public): `generic`, so the card calls them the kind of
+// thing, and no `made`, because their rows are `kind: illustrative`.
+//   milstar-1 / milstar-2   USA 115; USA 157, 164, 169        dscs-3   USA 134, 153, 167, 170       gssap   USA 271, 324, 325
+//   cbas   USA 283, 342      espasat   USA 285, 286          telesat-leo-vantage-1, telesat-leo-3, impulse-mira (LEO EXPRESS 1, 2), impulse-mira-2 (3, 4)
+const MILCOM6_ROUTES = {};
+for (const [file, name, made, generic, rows] of [
+  ['milstar-1.glb', 'Milstar Block I', 'dimensions', false, [[23712, 'USA 115 (MILSTAR-1 2)']]],
+  ['milstar-2.glb', 'Milstar Block II', 'dimensions', false, [[26715, 'USA 157 (MILSTAR-2 2)'], [27168, 'USA 164 (MILSTAR-2 3)'], [27711, 'USA 169 (MILSTAR-2 4)']]],
+  ['dscs-3.glb', 'DSCS III', 'dimensions', false, [[25019, 'USA 134'], [26575, 'USA 153'], [27691, 'USA 167'], [27875, 'USA 170']]],
+  ['gssap.glb', 'GSSAP', 'renders', false, [[41745, 'USA 271'], [51280, 'USA 324'], [51281, 'USA 325']]],
+  ['cbas.glb', 'CBAS, drawn as its bus family (illustrative)', '', true, [[43339, 'USA 283'], [55263, 'USA 342']]],
+  ['espasat.glb', 'ESPASat, drawn as a form factor (illustrative)', '', true, [[43445, 'USA 285'], [43446, 'USA 286']]],
+  ['telesat-leo-vantage-1.glb', 'Telesat LEO Vantage 1', 'dimensions', false, [[43113, 'LEO 1 (LEO VANTAGE 1)']]],
+  ['telesat-leo-3.glb', 'Telesat LEO 3', 'dimensions', false, [[57392, 'LEO 3']]],
+  ['impulse-mira.glb', 'Impulse Space Mira', 'dimensions', false, [[58301, 'LEO EXPRESS 1'], [62673, 'LEO EXPRESS 2']]],
+  ['impulse-mira-2.glb', 'Impulse Space Mira (upgraded)', 'renders', false, [[66687, 'LEO EXPRESS 3'], [101115, 'LEO EXPRESS 4']]],
+]) for (const [n, catalogue] of rows) MILCOM6_ROUTES[n] = { file, colour: 'satellite', name, catalogue, ...(made && { made }), ...(generic && { generic }), axes: 'app' };
+// models-milcom-6: end
 export const REAL_MODELS = {
   // b200-m2-buses: begin -- the two tables of sourced families (scene/realmodels.js GEO_BUSES and CUBESATS above), listed here so that every file has a route that the registry
   // tests (tests/test_real_models.mjs) and scripts/check-model-reach.py can see; realModelFor() reads them through GEO_BUS_OF and CUBESAT_OF, by catalogue number, never by name.
@@ -619,6 +640,7 @@ export const REAL_MODELS = {
     49954: { file: 'ixpe.glb', colour: 'telescope', name: 'IXPE', catalogue: 'IXPE', made: 'dimensions', axes: 'app' },
     58928: { file: 'pace.glb', colour: 'satellite', name: 'PACE', catalogue: 'PACE', made: 'dimensions', axes: 'app' },
     ...M3_ROUTES, // 0078 r14-m3
+    ...MILCOM6_ROUTES, // models-milcom-6
     // NOAA 21 (JPSS-2), public #994. By NUMBER and only this number: NOAA 20 is a different bus and
     // wears NASA's Suomi model (43013, below); the name route's comment further down says why NOAA 21
     // was left on the generic shape until it had one of its own. noaa21.glb: the body generated from

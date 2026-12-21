@@ -566,7 +566,17 @@ export const VISUAL_CLASSES = [
 "debris-boom",
 "debris-tank-skin",
 "debris-dome-piece",
-"debris-nozzle-shard"
+"debris-nozzle-shard",
+"milstar-1",
+"milstar-2",
+"dscs-3",
+"gssap",
+"cbas",
+"espasat",
+"telesat-leo-vantage-1",
+"telesat-leo-3",
+"impulse-mira",
+"impulse-mira-2"
 ],
 "model_kinds": [
 "satellite-iridium",
