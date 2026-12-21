@@ -34,7 +34,7 @@ try {
   sun.position.set(0.6, 0.5, 0.62).multiplyScalar(100);
   scene.add(sun, new THREE.AmbientLight(0x2a3550, 0.35));
   const img = document.createElement('img');
-  Object.assign(img.style, { position: 'fixed', left: '0', top: '0', zIndex: 99999, background: '#0b0e14', maxWidth: '100vw', maxHeight: '100vh' });
+  Object.assign(img.style, { position: 'fixed', left: '0', top: '0', zIndex: 99999, background: '#0b0e14', width: '100vw', height: '100vh', objectFit: 'contain' });  // the whole window, whatever its size: the app's rails never show round the sheet
   const label = document.createElement('div');
   Object.assign(label.style, { position: 'fixed', left: '8px', bottom: '8px', zIndex: 100000, color: '#cfd6e0', font: '14px system-ui, sans-serif' });
   document.body.append(img, label);

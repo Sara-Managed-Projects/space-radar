@@ -922,3 +922,41 @@ export const CUBESAT_XL = [
 68990,
 69931
 ];
+
+/** The forms beyond the 1U-12U set: [the far view's build, the card's name]; realmodels.js makes their entries (file cubesat-<form>.glb). */
+export const CUBESAT_FORMS = {
+"0.5u": [
+"cubesat-1u",
+"a 0.5U CubeSat form"
+],
+"1.5u": [
+"cubesat-1u",
+"a standard 1.5U CubeSat form"
+],
+"4u": [
+"cubesat",
+"a 4U CubeSat form"
+],
+"8u": [
+"cubesat-6u",
+"an 8U CubeSat form"
+],
+"8u-wings": [
+"cubesat-6u",
+"an 8U CubeSat form with two deployed panels"
+],
+"16u": [
+"cubesat-6u",
+"a 16U CubeSat form"
+],
+"16u-wings": [
+"cubesat-6u",
+"a 16U CubeSat form with two deployed panels"
+]
+};
+
+/** What a card adds for a number in CUBESAT_DOUBT or CUBESAT_XL. */
+export const CUBESAT_NOTES = {
+"doubt": " (GCAT marks the form uncertain)",
+"xl": " (an XL craft: the extra volume is not drawn)"
+};

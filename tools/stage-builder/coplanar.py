@@ -26,54 +26,53 @@ def tris_of(model):
     return np.concatenate(P), np.concatenate(N), np.array(C), np.concatenate(A)
 
 
-def inside(pts, tri):
-    """pts (k,3) projected onto tri's plane: barycentric test, with a small margin inward so shared edges do not count."""
-    a, b, c = tri
-    v0, v1, v2 = b - a, c - a, pts - a
-    d00, d01, d11 = v0 @ v0, v0 @ v1, v1 @ v1
-    d20, d21 = v2 @ v0, v2 @ v1
-    den = d00 * d11 - d01 * d01
-    if abs(den) < 1e-18:
-        return np.zeros(len(pts), bool)
-    v = (d11 * d20 - d01 * d21) / den
-    w = (d00 * d21 - d01 * d20) / den
-    e = 1e-3
-    return (v > e) & (w > e) & (v + w < 1 - e)
-
-
-def fights(model, tol=0.003):
+def fights(model, tol=0.003, chunk=2_000_000):
+    """Binned (2026-12-22): faces are binned by (rounded normal, plane offset // tol); only faces of the same normal bin and the same or a
+    neighbouring offset bin are compared, pairs whose boxes (grown by tol) do not overlap are dropped, and the inside test is vectorised over
+    all remaining pairs at once. Near-linear for real models: a few seconds where the first version took minutes."""
     P, N, C, A = tris_of(model)
-    # sample points inside each triangle: the centroid and three points halfway to the corners
+    if not len(P):
+        return {}
+    _, Ci = np.unique(C, return_inverse=True)
     cen = P.mean(axis=1)
-    S = np.stack([cen] + [(cen + P[:, k]) / 2 for k in range(3)], axis=1)  # (n,4,3)
+    S = np.stack([cen] + [(cen + P[:, k]) / 2 for k in range(3)], axis=1)  # (n,4,3): sample points inside each triangle
     D = np.einsum("ij,ij->i", N, P[:, 0])
-    key = np.round(N * 20).astype(int)
-    buckets = defaultdict(list)
-    for i, k in enumerate(map(tuple, key)):
-        buckets[k].append(i)
+    lo, hi = P.min(axis=1) - tol, P.max(axis=1) + tol
+    nk = np.round(N * 20).astype(np.int64)
+    dk = np.floor(D / tol).astype(np.int64)
+    bins = defaultdict(list)
+    for i in range(len(P)):
+        bins[(nk[i, 0], nk[i, 1], nk[i, 2], dk[i])].append(i)
+    bins = {k: np.array(v) for k, v in bins.items()}
     out = defaultdict(float)
-    for idx in buckets.values():
-        if len(idx) < 2:
-            continue
-        idx = np.array(idx)
-        cols = C[idx]
-        if len(set(cols)) < 2:
-            continue
-        for jj, j in enumerate(idx):
-            other = idx[(cols != C[j])]
-            if not len(other):
+    names = np.unique(C)
+    for (x, y, z, d), J in bins.items():
+        I = np.concatenate([bins[k] for k in ((x, y, z, d - 1), (x, y, z, d), (x, y, z, d + 1)) if k in bins])
+        # every ordered pair (i over j): i's sample points tested inside j
+        ii, jj = np.repeat(I, len(J)), np.tile(J, len(I))
+        for s0 in range(0, len(ii), chunk):
+            i, j = ii[s0:s0 + chunk], jj[s0:s0 + chunk]
+            keep = (Ci[i] != Ci[j]) & (np.abs(D[i] - D[j]) < tol) & (np.einsum("ij,ij->i", N[i], N[j]) > 0.995)
+            keep &= (lo[i] <= hi[j]).all(1) & (lo[j] <= hi[i]).all(1)
+            i, j = i[keep], j[keep]
+            if not len(i):
                 continue
-            # planes within tol along j's normal, and normals nearly equal
-            close = other[(np.abs(D[other] - D[j]) < tol) & (N[other] @ N[j] > 0.995)]
-            for i in close:
-                if C[i] <= C[j] and i < j:
-                    pass
-                pts = S[i] - np.outer(S[i] @ N[j] - D[j], N[j])
-                hit = inside(pts, P[j])
-                if hit.any():
-                    pair = tuple(sorted((C[i], C[j])))
-                    out[pair] += A[i] * hit.mean() / 2  # each fight is seen from both sides
-    return dict(out)
+            pts = S[i] - (np.einsum("kpj,kj->kp", S[i], N[j]) - D[j][:, None])[..., None] * N[j][:, None, :]
+            a, b, c = P[j, 0], P[j, 1], P[j, 2]
+            v0, v1, v2 = b - a, c - a, pts - a[:, None]
+            d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1)
+            d20, d21 = np.einsum("kpj,kj->kp", v2, v0), np.einsum("kpj,kj->kp", v2, v1)
+            den = d00 * d11 - d01 * d01
+            ok = np.abs(den) >= 1e-18
+            den = np.where(ok, den, 1.0)[:, None]
+            v = (d11[:, None] * d20 - d01[:, None] * d21) / den
+            w = (d00[:, None] * d21 - d01[:, None] * d20) / den
+            e = 1e-3
+            frac = (((v > e) & (w > e) & (v + w < 1 - e)) & ok[:, None]).mean(1)
+            m = frac > 0
+            for ci, cj, ar in zip(Ci[i[m]], Ci[j[m]], A[i[m]] * frac[m] / 2):  # each fight is seen from both sides
+                out[tuple(sorted((names[ci], names[cj])))] += ar
+    return {(str(a), str(b)): v for (a, b), v in out.items()}
 
 
 if __name__ == "__main__":

@@ -82,7 +82,8 @@ def frame(m, x, y, z):
     # the end plates: aluminium, with a recess frame
     for ez in (-1, 1):
         m.add("end-plate", "body", PLATE, lib.grid((0, 0, ez * (z / 2 + 0.0005)), (1, 0, 0) if ez > 0 else (0, 1, 0), (0, 1, 0) if ez > 0 else (1, 0, 0), x - 2 * RW, y - 2 * RW, 1, 1))
-        m.add("end-recess", "body", RAIL_D, lib.torus((0, 0, ez * (z / 2 + 0.002)), (0, 0, 1), min(x, y) * 0.3, 0.0015, 24, 4))
+        # the ring sits ON the plate's plane, half sunk: it crosses the plate at right angles, never grazes it (a grazing ring speckled)
+        m.add("end-recess", "body", RAIL_D, lib.torus((0, 0, ez * (z / 2 + 0.0005)), (0, 0, 1), min(x, y) * 0.3, 0.0015, 24, 4))
 
 
 def fittings(m, x, y, z):

@@ -197,14 +197,6 @@ const CUBESATS = {
   '6u-wings': { ...CUBE_FAMILY, build: 'cubesat-6u', file: 'cubesat-6u-wings.glb', name: 'a standard 6U CubeSat form with two deployed panels' },
   '12u': { ...CUBE_FAMILY, build: 'cubesat-6u', file: 'cubesat-12u.glb', name: 'a standard 12U CubeSat form' },
   '12u-wings': { ...CUBE_FAMILY, build: 'cubesat-6u', file: 'cubesat-12u-wings.glb', name: 'a standard 12U CubeSat form with two deployed panels' },
-  // smallsat-1 (2026-12-21): the forms GCAT names that the specification does not (0.5U, 4U, 8U, 16U; 1.5U is in it), at the sizes tools/cubesat-builder/cube.py cites
-  '0.5u': { ...CUBE_FAMILY, build: 'cubesat-1u', file: 'cubesat-0.5u.glb', name: 'a 0.5U CubeSat form' },
-  '1.5u': { ...CUBE_FAMILY, build: 'cubesat-1u', file: 'cubesat-1.5u.glb', name: 'a standard 1.5U CubeSat form' },
-  '4u': { ...CUBE_FAMILY, build: 'cubesat', file: 'cubesat-4u.glb', name: 'a 4U CubeSat form' },
-  '8u': { ...CUBE_FAMILY, build: 'cubesat-6u', file: 'cubesat-8u.glb', name: 'an 8U CubeSat form' },
-  '8u-wings': { ...CUBE_FAMILY, build: 'cubesat-6u', file: 'cubesat-8u-wings.glb', name: 'an 8U CubeSat form with two deployed panels' },
-  '16u': { ...CUBE_FAMILY, build: 'cubesat-6u', file: 'cubesat-16u.glb', name: 'a 16U CubeSat form' },
-  '16u-wings': { ...CUBE_FAMILY, build: 'cubesat-6u', file: 'cubesat-16u-wings.glb', name: 'a 16U CubeSat form with two deployed panels' },
 };
 const CUBESAT_OF = new Map(); // filled by fillSourcedTables below
 // THE TWO TABLES LOAD AFTER THE BOOT GRAPH (release 2.0.0): data/geobuses.js and data/cubesats.js are about 7 kB of catalogue numbers, and the deployed boot graph has a
@@ -224,11 +216,11 @@ export function fillSourcedTables(geo, cube) {
     // b200-m4-buses: end
     for (const n of list) GEO_BUS_OF.set(n, entry);
   }
-  // smallsat-1: a form GCAT marks with `?` says so on the card, and a 6U XL or 12U XL says it is drawn as the plain body
-  const doubt = new Set(cube.CUBESAT_DOUBT || []), xl = new Set(cube.CUBESAT_XL || []);
+  for (const [f, [build, name]] of Object.entries(cube.CUBESAT_FORMS || {})) CUBESATS[f] = { ...CUBE_FAMILY, build, file: `cubesat-${f}.glb`, name };
+  const d = new Set(cube.CUBESAT_DOUBT), x = new Set(cube.CUBESAT_XL), t = cube.CUBESAT_NOTES;
   for (const [form, list] of Object.entries(cube.CUBESAT_NORADS)) for (const n of list) {
     const e = CUBESATS[form];
-    CUBESAT_OF.set(n, doubt.has(n) || xl.has(n) ? { ...e, name: e.name + (xl.has(n) ? ' (an XL craft: the extra volume is not drawn)' : '') + (doubt.has(n) ? ' (GCAT marks the form uncertain)' : '') } : e);
+    CUBESAT_OF.set(n, d.has(n) || x.has(n) ? { ...e, name: e.name + (x.has(n) ? t.xl : '') + (d.has(n) ? t.doubt : '') } : e);
   }
 }
 // b200-s5-ci: end
