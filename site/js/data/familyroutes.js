@@ -44,6 +44,16 @@ export const FAMILY_FILES = {
   'yaogan-jb5-form': { file: 'yaogan-jb5-form.glb', name: 'a JB-5 radar satellite', made: 'form', generic: true },
   'yaogan-jb9-form': { file: 'yaogan-jb9-form.glb', name: 'a JB-9 optical satellite', made: 'form', generic: true },
   'yaogan-29-form': { file: 'yaogan-29-form.glb', name: 'a Yaogan-29-class radar satellite', made: 'form', generic: true },
+  'yaogan-jb8-form': { file: 'yaogan-jb8-form.glb', name: 'a JB-8 ocean-surveillance satellite', made: 'form', generic: true },
+  'yaogan-cx5-form': { file: 'yaogan-cx5-form.glb', name: 'a CX-5 satellite', made: 'form', generic: true },
+  'yaogan-phoenix-eye-2-form': { file: 'yaogan-phoenix-eye-2-form.glb', name: 'a Phoenix-Eye-2 optical satellite', made: 'form', generic: true },
+  'yaogan-cast-trio-form': { file: 'yaogan-cast-trio-form.glb', name: 'a CAST Yaogan triplet member of about 300 kg', made: 'form', generic: true },
+  'yaogan-sast-trio-form': { file: 'yaogan-sast-trio-form.glb', name: 'a SAST Yaogan triplet or group member of about 300 kg', made: 'form', generic: true },
+  'yaogan-500kg-form': { file: 'yaogan-500kg-form.glb', name: 'a Yaogan satellite of about 500 kg', made: 'form', generic: true },
+  'yaogan-40-form': { file: 'yaogan-40-form.glb', name: 'a Yaogan-40 group satellite', made: 'form', generic: true },
+  'yaogan-radar-1500kg-form': { file: 'yaogan-radar-1500kg-form.glb', name: 'a Yaogan radar-class satellite of about 1,500 kg', made: 'form', generic: true },
+  'yaogan-1t-form': { file: 'yaogan-1t-form.glb', name: 'a Yaogan satellite of 1,000 to 1,500 kg', made: 'form', generic: true },
+  'yaogan-meo-form': { file: 'yaogan-meo-form.glb', name: 'a Yaogan satellite of 4 to 5 tonnes in a 7,500 km orbit', made: 'form', generic: true },
 };
 
 export const FAMILY_NORADS = {
@@ -105,4 +115,24 @@ export const FAMILY_NORADS = {
   'yaogan-jb9-form': [36121, 38354, 39410, 40275, 40878],
   // Gunter yaogan-29.htm: Yaogan 29, 33-01R, 33-02, 33-03, 33-04 one radar type by SAST, 1,040 kg, 'a different design' from JB-5; GCAT puts them under JB-9 with the optical Yaogan 8 series
   'yaogan-29-form': [41038, 47302, 53698, 57797, 57958],
+  // GCAT bus JB-8 (Yaogan 9-25, maker CAST) and JB-8B (Yaogan 31, maker DFHZ), all 500 kg; Gunter yaogan-9.htm lists Yaogan 9, 16, 17, 20, 25, 31 on one page
+  'yaogan-jb8-form': [36413, 36414, 36415, 39011, 39012, 39013, 39239, 39240, 39241, 40109, 40110, 40111, 40338, 40339, 40340, 43275, 43276, 43277, 47532, 47533, 47536, 47691, 47693, 47695, 47854, 47856, 47857],
+  // GCAT maker SECM for all Yaogan 30-02..30-11 triplets (35 deg); Gunter yaogan-30-01.htm: one series 'CX 5', CAS small satellite centre (Gunter's 30-01..30-10 numbering = CelesTrak 30 02..30 11)
+  'yaogan-cx5-form': [42945, 42946, 42947, 43028, 43029, 43030, 43081, 43082, 43083, 43170, 43171, 43172, 44449, 44450, 44451, 45460, 45461, 45462, 46807, 46808, 46809, 48423, 48424, 48425, 48860, 48861, 48863, 49026, 49028, 49029],
+  // Gunter: Yaogan 12, 21 (JB-10) and 14, 28 (JB-11) on the 'Phoenix-Eye-2 bus', CAST; GCAT JB-10/JB-11 maker CAST 2,700-3,000 kg; Yaogan 26 (GCAT JB-13?, Gunter JB-12, no bus named) a 3 t CAST optical craft of the same orbit class
+  'yaogan-phoenix-eye-2-form': [37875, 40143, 38257, 41026, 40362],
+  // Yaogan 35, 36 and 39 objects whose GCAT maker is DFHZ (CAST's DFH Satellite Co.), each about 300 kg, 'Box + 2 Pan'; Wikipedia lists these 35-degree triplets as ELINT, makers CAST/SAST
+  'yaogan-cast-trio-form': [49390, 49393, 52907, 53318, 53522, 53524, 53526, 53760, 53761, 53763, 53943, 54042, 54043, 54372, 54374, 54746, 54750, 57452, 57456, 57727, 57731, 57886, 57890, 57986, 57990, 58141, 58145, 58557, 58559],
+  // Yaogan 35, 36 and 39 objects whose GCAT maker is SAST, and every Yaogan 43 (GCAT maker SAST for all), each about 300 kg, 'Box + 2 Pan'; Gunter gives Yaogan 43 about 300 kg
+  'yaogan-sast-trio-form': [53320, 53947, 54045, 54376, 54748, 57454, 57728, 57889, 57988, 58143, 58558, 60458, 60459, 60460, 60461, 60462, 60463, 60464, 60465, 60466, 60945, 60946, 60947, 60948, 60949, 60950, 61617, 61618, 61619],
+  // GCAT gives every Yaogan 32 (maker SECM?) and Yaogan 34 (DFHZ/SAST) the same 500 kg and 'Box + 2 Pan'; Gunter: Yaogan 34 optical, about 500 kg
+  'yaogan-500kg-form': [43642, 43643, 49383, 49384, 48340, 52084, 54249],
+  // GCAT: maker DFHZ, bus YG40, 500 kg, 2.0 x 1.5 m, 4.0 m span for 40-01..40-03; Gunter lists 40-04 (24 Sep 2026, 2026-222) as the same series; 100823-100825 are named YAOGAN-40 04A-C by CelesTrak
+  'yaogan-40-form': [57830, 57832, 57833, 63918, 63919, 63920, 65545, 65546, 65547, 100823, 100824, 100825],
+  // GCAT: Yaogan 47 1,500 kg, 3.0 x 2.0 m, 12 m span; Yaogan 50-01/02 1,500 kg, 4.0 x 2.0 m, 10 m span; Wikipedia 'SAR (presumed)' for both; 101149, 101520, 101715 named YAOGAN-50 03/04/05 by CelesTrak, Gunter lists 50-03 and 50-04 as the same series
+  'yaogan-radar-1500kg-form': [66988, 67433, 68196, 101149, 101520, 101715],
+  // GCAT: Yaogan 37 (DFHZ, 1,000 kg) and Yaogan 42-01/02 (SAST, 1,500 kg), all 2.5 x 2.5 m, 5 m span, 'Box + 2 Pan'; Gunter: 42 likely Earth observation, 37 unknown purpose
+  'yaogan-1t-form': [55244, 59395, 59557],
+  // GCAT: Yaogan 45 (SAST, bus FY-4?, 5,000 kg) and Yaogan 46 (CAST, YG46, 4,000 kg), both 5.0 x 2.5 m, 30 m span; Wikipedia/Gunter: both CZ-7A, ~7,500 km, 20 deg, role unknown
+  'yaogan-meo-form': [65563, 66313],
 };

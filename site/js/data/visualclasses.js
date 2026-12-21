@@ -595,7 +595,17 @@ export const VISUAL_CLASSES = [
 "cast2000-form",
 "yaogan-jb5-form",
 "yaogan-jb9-form",
-"yaogan-29-form"
+"yaogan-29-form",
+"yaogan-jb8-form",
+"yaogan-cx5-form",
+"yaogan-phoenix-eye-2-form",
+"yaogan-cast-trio-form",
+"yaogan-sast-trio-form",
+"yaogan-500kg-form",
+"yaogan-40-form",
+"yaogan-radar-1500kg-form",
+"yaogan-1t-form",
+"yaogan-meo-form"
 ],
 "model_kinds": [
 "satellite-iridium",
