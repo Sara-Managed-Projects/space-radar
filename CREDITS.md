@@ -1928,6 +1928,31 @@ KSC-20250303-PH-KLS01_0028; art002e012583; MAF_20230915_CS2_Eng2047Install1).
 `3D model: NASA/JPL-Caltech (Eyes on the Solar System) and NASA (3D Resources)` (`orion-esm.glb`).
 <!-- 0079 c4: end -->
 
+<!-- internal #409: begin -->
+## 3b-launchers. The launch layer's own rockets: Falcon 9, Falcon Heavy, Starship, New Glenn, Long March 5 (2026-12-21)
+
+Internal issues #409 (item 1) and #127. Five files built by Space Radar in code (`tools/launch-builder/`, on the stage builder's
+`stagelib`), each standing as the vehicle stands at liftoff and built to the height of its row in `registry/rockets.yaml`. No published
+mesh and no image-to-3D model was used: NASA 3D Resources has none of these vehicles, and SpaceX, Blue Origin and CASC publish no model
+(read 2026-12-21). The pictures listed in each row of `registry/models.yaml` (`references:`) were looked at only; none was traced,
+copied or shipped. Built from public references.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `falcon9-launch.glb` | Falcon 9 Block 5: nine Merlin 1D, the white tanks with the black raceway, the 6.5 m black interstage, four black legs and four titanium grid fins stowed, the second stage, the 5.2 m fairing | SpaceX's published dimensions (Falcon User's Guide, as `registry/rockets.yaml` cites them); SpaceX's CC0 photographs of Bangabandhu-1, Iridium-2 and the fairing drawing (Martin Jediny, CC0); NASA's photograph of Demo-2 (public domain); a photograph of B1035 by Shujianyang (CC BY 4.0) | 177 KB |
+| `falcon-heavy-launch.glb` | three Block 5 cores 12.2 m across, the side boosters' nose cones, the attach beam and struts | SpaceX's and Wikipedia's dimensions; SpaceX's CC0 photographs of the 2018 demonstration flight; NASA's photographs of the Psyche launch (public domain) | 266 KB |
+| `starship-launch.glb` | Starship V3: Super Heavy with 33 Raptors, two chines, three grid fins and the hot-staging ring; the ship with its black tiles, six engines and four flaps | Wikipedia's figures for V3 (as the row cites them); NASA's photographs of the SpaceX Super Heavy V3 wind-tunnel model (public domain); photographs of flights 5 and 11 by Steve Jurvetson (CC BY 2.0) and Shujianyang (CC BY-SA 4.0); the FAA's drawing of the ship (public domain) | 177 KB |
+| `new-glenn-launch.glb` | New Glenn: seven BE-4, the black aft section, six legs, two strakes, the black interstage with four fins, the second stage, the 7 m fairing | Wikipedia's figures (as the row cites them); U.S. Space Force photographs of the New Glenn launches (public domain); Blue Origin's photograph of a first stage (public domain on Commons) | 120 KB |
+| `long-march-5-launch.glb` | Long March 5: the 5 m core and four 3.35 m boosters with their noses, fins, bands and roll-pattern squares, the second stage, the fairing | Wikipedia's figures (as the row cites them); China News Service video stills of the rollout (CC BY 3.0); a render by Shujianyang (CC BY-SA 4.0), for proportions only | 201 KB |
+
+**Credit lines:** `3D model: built by Space Radar from SpaceX's published dimensions and public pictures (built from public references)` (the Falcon 9, Falcon Heavy
+and Starship files); `3D model: built by Space Radar from Blue Origin's published dimensions and public pictures (built from public references)` (`new-glenn-launch.glb`);
+`3D model: built by Space Radar from CASC's published dimensions and public pictures (built from public references)` (`long-march-5-launch.glb`).
+
+No logo, lettering, flag or insignia is on any of the five. SpaceX, Blue Origin and CASC are named as the makers whose numbers and pictures were used;
+none of them endorses this work.
+<!-- internal #409: end -->
+
 <!-- 1.7.2 sts1: begin -->
 ## 3b-r171. Release 1.7.2: the Shuttle stack without its orbiter, and the orbiter with its doors and gear, for the STS-1 Moment, from NASA's own files (2026-11-03)
 

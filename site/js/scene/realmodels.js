@@ -2290,11 +2290,17 @@ export function routeTitle(entry) {
  * in over the procedural stack (scene/heroes.js), which stays as the instant placeholder and the fallback. The file is built to the row's measured
  * height and stands on +Y like the procedural stack, so the pivot, the plume and the ascent attitude carry over (`keepAttitude`, `keepPlume`). Pure.
  */
+// The launch models built here from published sizes and pictures (registry/models.yaml kind built-from-dimensions, internal #409): the card says so.
+// sls-launch is NASA's own files composed, so it has no `made`.
+const LAUNCH_MADE = { 'falcon9-launch': 'dimensions', 'falcon-heavy-launch': 'dimensions', 'starship-launch': 'dimensions', 'new-glenn-launch': 'dimensions', 'long-march-5-launch': 'dimensions' };
 export function launchModelFor(record) {
   const id = record && record.klass === 'rocket' && record.meta ? record.meta.modelVariant : null;
   const row = id ? ROCKET_BY_ID[id] : null;
   if (!row || !row.model) return null;
-  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: 'a ' + String(row.display || row.id).replace(/^the /i, '') + ' rocket', klass: ['rocket'], keepAttitude: true, keepPlume: true });
+  // `model_names` (internal #409): the file is ONE version of the vehicle (Falcon 9 Block 5, Starship V3), so a launch the row matched by its
+  // family under another name keeps the procedural stack. The configuration name is compared as the rows match, trimmed and case-folded.
+  if (Array.isArray(row.model_names) && !row.model_names.some((n) => String(n).trim().toLowerCase() === String(record.meta.rocket || '').trim().toLowerCase())) return null;
+  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: 'a ' + String(row.display || row.id).replace(/^the /i, '') + ' rocket', klass: ['rocket'], keepAttitude: true, keepPlume: true, ...(LAUNCH_MADE[row.model] ? { made: LAUNCH_MADE[row.model] } : {}) });
 }
 const launchEntries = Object.create(null);
 

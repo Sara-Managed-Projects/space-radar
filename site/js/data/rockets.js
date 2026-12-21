@@ -51,7 +51,11 @@ export const ROCKETS = [
       "interstage": "#1B1D21",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "falcon9-launch",
+    "model_names": [
+      "Falcon 9 Block 5"
+    ]
   },
   {
     "id": "falcon-heavy",
@@ -84,7 +88,11 @@ export const ROCKETS = [
       "interstage": "#1B1D21",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "falcon-heavy-launch",
+    "model_names": [
+      "Falcon Heavy"
+    ]
   },
   {
     "id": "ariane-62",
@@ -310,7 +318,11 @@ export const ROCKETS = [
       "body": "#C6CBD1",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "starship-launch",
+    "model_names": [
+      "Starship V3"
+    ]
   },
   {
     "id": "soyuz-2",
@@ -708,7 +720,11 @@ export const ROCKETS = [
       "pattern": "unknown"
     },
     "livery": "unknown",
-    "class": "measured"
+    "class": "measured",
+    "model": "new-glenn-launch",
+    "model_names": [
+      "New Glenn"
+    ]
   },
   {
     "id": "firefly-alpha",
@@ -966,7 +982,11 @@ export const ROCKETS = [
     },
     "stage1_len_m": 33.16,
     "livery": "unknown",
-    "class": "measured"
+    "class": "measured",
+    "model": "long-march-5-launch",
+    "model_names": [
+      "Long March 5"
+    ]
   },
   {
     "id": "long-march-5b",
