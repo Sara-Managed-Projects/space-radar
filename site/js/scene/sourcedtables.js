@@ -10,14 +10,11 @@
 // hero is never drawn without them, and the first visit does not fetch them.
 import * as GEO from '../data/geobuses.js';
 import * as CUBE from '../data/cubesats.js';
-import * as FAMILY from '../data/familyroutes.js';
-import { fillSourcedTables, REAL_MODELS } from './realmodels.js';
+import { fillSourcedTables, wantFamilyRoutes } from './realmodels.js';
 
 fillSourcedTables(GEO, CUBE);
-// models/cn-gov: begin -- the families routed by number from data/familyroutes.js (its head says why it is not in the boot graph):
-// each number goes into the `norad:` routes unless realmodels.js already names it; every entry is a satellite in the app's axes.
-for (const [id, list] of Object.entries(FAMILY.FAMILY_NORADS)) {
-  const entry = { colour: 'satellite', axes: 'app', ...FAMILY.FAMILY_FILES[id] };
-  for (const n of list) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, n)) REAL_MODELS.norad[n] = entry;
-}
+// models/cn-gov: begin -- the families routed by number (data/familyroutes.js) are NOT filled here in a browser: this module comes with the
+// idle warm-up, and that table waits for the first close-up or card (scene/realmodels.js wantFamilyRoutes). A Node caller (a test, a tool
+// counting what is drawn) has no warm-up and no close-up, so it gets them now.
+if (typeof window === 'undefined') await wantFamilyRoutes();
 // models/cn-gov: end
