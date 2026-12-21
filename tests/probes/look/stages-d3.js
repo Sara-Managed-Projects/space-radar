@@ -52,10 +52,10 @@ if (want === 'sheets') {
         cam.lookAt(target);
       };
       const cells = [];
-      [30, 120, 210, 300].forEach((az, i) => cells.push({ x: i * W, y: 0, w: W, h: H, az, el: 6, target: mid, span: size.y }));
+      [30, 120, 210, 300].forEach((az, i) => cells.push({ x: i * W, y: 0, w: W, h: H, az, el: 6, target: mid, span: Math.max(size.y, size.x * H / W * 1.25, size.z * H / W * 1.25) }));
       const top = new THREE.Vector3(mid.x, box.max.y - size.y * 0.16, mid.z), base = new THREE.Vector3(mid.x, box.min.y + size.y * 0.1, mid.z);
-      cells.push({ x: 4 * W, y: H - CH, w: CW, h: CH, az: 40, el: 12, target: top, span: size.y * 0.34 });
-      cells.push({ x: 4 * W, y: H - 2 * CH - 30, w: CW, h: CH, az: 220, el: -18, target: base, span: size.y * 0.24 });
+      cells.push({ x: 4 * W, y: H - CH, w: CW, h: CH, az: 40, el: 12, target: top, span: Math.max(size.y, size.x, size.z) * 0.34 });
+      cells.push({ x: 4 * W, y: H - 2 * CH - 30, w: CW, h: CH, az: 220, el: -18, target: base, span: Math.max(size.y, size.x, size.z) * 0.24 });
       renderer.setViewport(0, 0, canvas.width, canvas.height); renderer.setScissor(0, 0, canvas.width, canvas.height);
       renderer.setClearColor('#0b0e14'); renderer.clear();
       // The app's loop keeps the shared model uniforms on the map's own scene: the shadow of the world behind the camera there
