@@ -274,6 +274,7 @@ assert.equal(colourRoute(root([])), 'class', 'a model with no materials keeps th
 {
   const { readdirSync, readFileSync } = await import('node:fs');
   const { REAL_MODELS } = await import(join(ROOT, 'site/js/scene/realmodels.js'));
+  await (await import(join(ROOT, 'site/js/scene/sourcedtables.js'))).familyRoutesReady; // models/cn-gov: the families routed by number (data/familyroutes.js) are routes too
   const routed = new Set();
   const walk = (o) => { if (!o || typeof o !== 'object') return; if (typeof o.file === 'string') routed.add(o.file); for (const v of Object.values(o)) walk(v); };
   walk(REAL_MODELS);
