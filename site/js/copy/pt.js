@@ -1122,6 +1122,7 @@ export const COPY = {
       "ers1": "mostrado estável, com os instrumentos voltados para a Terra, como voava enquanto funcionava; a missão terminou em 2000 e ninguém o controla"
     },
     "sitePlace": "de perto e de dia, o terreno à volta (o pátio ou a plataforma de concreto, a estrada, as colinas) é ilustrativo: o tipo de paisagem em que está, não uma imagem do lugar",
+    "padNight": "à noite na plataforma é desenhado com a luz que lá há, por isso fica escuro: uma plataforma real é iluminada por holofotes, e Iluminar mostra o modelo com a nossa lâmpada",
     "attitude": {
       "lead": "para onde aponta é modelado, não medido: {rule}",
       "rules": {

@@ -8,7 +8,8 @@
 //   daySkyColour(view, sun)                   pure: [r, g, b] linear; the twin of the dome's shader
 //   UNDER_MEASURED                            what each does under the Measured look (scene/exposure.js)
 //   createSitePlace(scene, ctx) -> { frame(site | null), share(), ground(), dispose() }
-//     site: { obj, record, spanM, spanUnits, platform, sun, camera, mPerUnit }   the selected site, drawn this frame
+//     site: { obj, record, spanM, spanUnits, platform, footY?, sun, camera, mPerUnit }   the selected site, drawn this frame
+//     footY: where the ground is in the model's own units when its origin is not at its foot (a launch on its pad, centred on its middle)
 //
 // WHEN. Only with the camera within lowShare's height of a site AND the Sun up there (dayShare). Nothing else in the app brings
 // the camera that near the Earth (its clearance is 127 km, scene/camera.js). At night and from space both shares are 0, nothing
@@ -464,6 +465,7 @@ export function createSitePlace(scene, ctx) {
     mesh.renderOrder = 0.8;   // over the globe, its tiles (0.5 and up) and the day sky, with its own depth: the hills hide one another
     mesh.visible = false;
     mesh.scale.setScalar(site.spanUnits / site.spanM);
+    mesh.position.y = site.footY || 0;   // the ground at the model's foot
     // The model's outline, for its shadow: a copy that shares its shapes, all in one flat material.
     const cast = new THREE.Scene();
     const flat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, toneMapped: false });
@@ -478,7 +480,7 @@ export function createSitePlace(scene, ctx) {
     const mid = _box.getCenter(new THREE.Vector3()), half = _box.getSize(new THREE.Vector3()).length() / 2 * 1.02;
     const eye = new THREE.OrthographicCamera(-half, half, half, -half, 0, half * 4);
     site.obj.add(mesh);
-    const g = { mesh, u, cast, flat, eye, mid, half, at: null, perUnit: site.spanM / site.spanUnits };
+    const g = { mesh, u, cast, flat, eye, mid, half, at: null, perUnit: site.spanM / site.spanUnits, footY: site.footY || 0 };
     site.obj.userData.siteGround = g;
     return g;
   }
@@ -504,7 +506,7 @@ export function createSitePlace(scene, ctx) {
     const e = g.eye.matrixWorld.elements, k = g.perUnit;
     g.u.uSx.value.set(e[0], e[1], e[2]);
     g.u.uSy.value.set(e[4], e[5], e[6]);
-    g.u.uSc.value.set(g.mid.x * k, g.mid.y * k, g.mid.z * k, g.half * k);
+    g.u.uSc.value.set(g.mid.x * k, (g.mid.y - g.footY) * k, g.mid.z * k, g.half * k);   // in the ground's own metres
     const back = r.getRenderTarget(), a = r.getClearAlpha(), auto = r.autoClear;
     r.getClearColor(_clear);
     r.setRenderTarget(target);
@@ -541,6 +543,7 @@ export function createSitePlace(scene, ctx) {
     if (!site || !site.obj.visible || !(site.spanM > 0) || !(site.spanUnits > 0) || !site.sun) { off(); return 0; }
     _q.copy(site.obj.quaternion).invert();
     _cam.copy(site.camera.position).sub(site.obj.position).applyQuaternion(_q).multiplyScalar(site.mPerUnit);
+    if (site.footY) _cam.y -= site.footY * site.spanM / site.spanUnits;   // from the ground, not from the model's middle
     _sun.copy(site.sun).normalize().applyQuaternion(_q);
     // The height over the ground under the camera: over the site's level and the Earth's fall away from it.
     const heightKm = (Math.hypot(_cam.x, _cam.y + R_M, _cam.z) - R_M) / 1000;

@@ -1537,11 +1537,28 @@ export function attitudeLine(record) {
 }
 
 /** A site met low by day at its real size stands on ground made here, not seen (scene/siteplace.js, public #1726): the card says so. */
-export function sitePlaceLine(record) {
-  if (klassOf(record) !== 'site' || record.frame !== 'earth-fixed') return null;
+export function sitePlaceLine(record, tMs) {
+  const T = COPY.drawing || {};
   let entry = null;
   try { entry = realModelFor(record); } catch { entry = null; }
-  return entry && entry.file && entry.arrive && entry.arrive.spans > 0 ? (COPY.drawing && COPY.drawing.sitePlace) || null : null;
+  // A launch standing on its pad (realmodels.js PAD_ARRIVE) is met low as a site is, and its ground is drawn the same way by day. At
+  // night nothing is added: it is drawn in the light there is, which is dark, and the line says so and names our lamp.
+  if (klassOf(record) === 'rocket') {
+    if (!padStandsNow(record, entry, tMs) || !T.sitePlace) return null;
+    const a = record.ascent || {};
+    const sun = Number.isFinite(a.padLatDeg) && Number.isFinite(a.padLonDeg) ? riseHighestSet('sun', { latDeg: a.padLatDeg, lonDeg: a.padLonDeg }, tMs) : null;
+    const night = sun && Number.isFinite(sun.altDeg) && sun.altDeg < PAD_NIGHT_SUN_DEG && T.padNight;
+    return night ? T.sitePlace + COPY.punctuation.separator + T.padNight : T.sitePlace;
+  }
+  if (klassOf(record) !== 'site' || record.frame !== 'earth-fixed') return null;
+  return entry && entry.file && entry.arrive && entry.arrive.spans > 0 ? T.sitePlace || null : null;
+}
+/** Below this the drawn day sky and ground are gone (scene/siteplace.js dayShare: civil twilight's end). */
+export const PAD_NIGHT_SUN_DEG = -6;
+/** A launch whose file stands on its pad (realmodels.js `standsOnPad`) before its liftoff, as scene/heroes.js onPadNow decides it. Pure. */
+export function padStandsNow(record, entry, tMs) {
+  const t0 = record && record.ascent ? Number(record.ascent.t0Ms) : NaN;
+  return !!(entry && entry.standsOnPad && record.propagator === 'ascent' && Number.isFinite(t0) && Number.isFinite(tMs) && tMs < t0);
 }
 
 export function drawingLine(record, tMs) {
@@ -3181,7 +3198,7 @@ function moreSections(record, ctx, m, passInfo, rows, time, namedAbove, opts) {
   // Sources for this record: what the drawn shape is, and where the numbers were read.
   const drawn = drawingLine(record, m && m.tMs);
   const pointed = attitudeLine(record);
-  const stands = sitePlaceLine(record);
+  const stands = sitePlaceLine(record, m && m.tMs);
   add('sources', S.sources, null, panelOf([
     drawn ? el('p', 'sr-card__drawn', drawn) : null,
     pointed ? el('p', 'sr-card__drawn', pointed) : null,

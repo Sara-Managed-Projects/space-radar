@@ -1002,6 +1002,7 @@ export const COPY = {
       ers1: "se muestra estable, con sus instrumentos hacia la Tierra, como volaba mientras funcionaba; su misión terminó en 2000 y nadie lo gobierna"
     },
     sitePlace: "de cerca y de día, el terreno a su alrededor (la explanada o la plataforma de hormigón, la carretera, las colinas) es ilustrativo: el tipo de paisaje en el que está, no una imagen del lugar",
+    padNight: "en su plataforma de noche se dibuja con la luz que hay allí, así que está a oscuras: una plataforma real está iluminada con focos, e Iluminarlo muestra el modelo con nuestra lámpara",
     attitude: {
       lead: "hacia dónde apunta es un modelo, no una medición: {rule}",
       rules: {

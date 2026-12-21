@@ -318,6 +318,18 @@ export function trueSpanM(record, real) {
   const s = real && Number(real.spanM);
   return s > 0 ? s : 0;
 }
+/**
+ * IS THIS LAUNCH STANDING ON ITS PAD NOW? (realmodels.js PAD_ARRIVE): its route says it can (`standsOnPad`, a launch file with a
+ * measured height) and the ascent has not begun at `tMs` (propagate/ascent.js phase 'pre'). Then it is a thing on the ground: drawn at
+ * its real height, base on the pad, and met low beside it. A launch in flight, inserted, or with no file of its own: false, and it keeps
+ * the pixel rule and the usual arrival. Pure.
+ */
+export function onPadNow(record, real, tMs) {
+  if (!real || !real.standsOnPad || !record || record.propagator !== 'ascent' || !Number.isFinite(tMs)) return false;
+  let p = null;
+  try { p = propagate(record, tMs); } catch { p = null; }
+  return !!(p && p.phase === 'pre');
+}
 /** The scale that draws a model `spanUnits` across (its largest dimension, unscaled) at `spanM` metres. Pure; 0 when either is unknown. */
 export function trueGroundScale(spanM, spanUnits, unitKm) {
   if (!(spanM > 0) || !(spanUnits > 0) || !(unitKm > 0)) return 0;
@@ -511,6 +523,7 @@ export function nextHeroCap(at = {}) {
 const FADE_MS = 200;
 
 const _v = new THREE.Vector3();
+const _padUp = new THREE.Vector3();
 const _camPos = new THREE.Vector3();
 const _arrive = new THREE.Vector3();
 const _climb = new THREE.Vector3();
@@ -820,6 +833,7 @@ export function createHeroes(scene, ctx) {
 
   /** The last update()'s clock, so drawnOpacity() reads the same fade the frame drew. */
   let lastTMs = 0;
+  let simTMs = NaN; // the clock's instant of the last frame drawn, for onPadNow outside it (wantsLowArrival)
   let fadeNow = 0; // milliseconds of frames drawn: what the fade-in counts (see update)
   let frameMsNow = 16; // this frame's real length, up to a second: what a change of size is eased by (easedPixels)
   /** id -> {obj, record, fadeStart} */
@@ -913,16 +927,20 @@ export function createHeroes(scene, ctx) {
           if (!spinAsked) { spinAsked = true; import('./moonshape.js').then((m) => { spinMod = m; }, () => { spinAsked = false; }); }
         }
         // A ground site of known size (trueSpanM): measured here, unscaled and before any shadow is added, as the reach is.
-        entry.spanM = altitudeCapApplies(record) ? 0 : trueSpanM(record, real);
+        entry.spanM = altitudeCapApplies(record) && !real.standsOnPad ? 0 : trueSpanM(record, real);
         entry.spanUnits = entry.spanM > 0 ? unitSpanOf(clone) : 0;
+        // A launch's file (realmodels.js `standsOnPad`) is centred on its middle: on the pad its foot is this far down, model units.
+        entry.pad = !!real.standsOnPad && entry.spanUnits > 0;
+        entry.footY = entry.pad ? _spanBox.min.y : 0;
         // MEASURED BEFORE THE SCALE IS COPIED ON. unitReachOf() walks world matrices, so asking it
         // after the line below would return a reach already multiplied by the drawn scale -- and
         // the clearance cap would then be computed from a number in the wrong units entirely.
         entry.reach = unitReachOf(clone);
         if (standsOnBareGround(record, clone)) addContactShadow(clone, entry.reach);
         // A site at its real size stands on the Earth's ground too: its shadow under it, or it hangs in the map's haze (#1722).
-        else if (entry.spanM > 0 && entry.obj.userData.attitude === 'up') {
-          addContactShadow(clone, entry.reach);
+        // A launch on its pad too, with no soft disc: it would hang under the rocket once it flies. By day the drawn ground casts its shadow.
+        else if (entry.spanM > 0 && (entry.obj.userData.attitude === 'up' || entry.pad)) {
+          if (!entry.pad) addContactShadow(clone, entry.reach);
           entry.platform = real.file === 'pad.glb'; // a launch platform stands over its trench; a rocket with none of its own, on a mount (siteplace.js)
           entry.placed = true;
           if (!placeAsked) { placeAsked = true; import('./siteplace.js').then((m) => { placeMod = m; }, () => { placeAsked = false; }); }
@@ -1141,6 +1159,7 @@ export function createHeroes(scene, ctx) {
     frameMsNow = Number.isFinite(at.frameMs) && at.frameMs > 0 ? Math.min(at.frameMs, 1000) : 16;
     fadeNow += Math.min(frameMsNow, 100);
     lastTMs = fadeNow;
+    simTMs = tMs;
     const camera = ctx.camera;
     if (!camera) return;
 
@@ -1250,9 +1269,13 @@ export function createHeroes(scene, ctx) {
       // The pixel budget candidates() worked out: the selected size or the plain one, by the flight's share, eased.
       const px = c.px > 0 ? c.px : heroPixels(c.record, c.record.id === selectedId, selectedPx, groundPx);
       entry.pxBudget = px;
-      const trueS = trueGroundScale(entry.spanM, entry.spanUnits, stage.unitKm);
+      // A launch is at its real height only while it stands on its pad (onPadNow); from liftoff on, the pixel rule as before.
+      entry.onPad = entry.pad && stage.worldId === 'earth' && !!(c.p && c.p.phase === 'pre');
+      const trueS = entry.pad && !entry.onPad ? 0 : trueGroundScale(entry.spanM, entry.spanUnits, stage.unitKm);
       const size = trueS > 0 ? trueS : groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c)), entry.reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits());
       obj.scale.setScalar(size);
+      // Its foot on the pad, not its middle: lifted along the local vertical (the Earth's centre is the stage's origin).
+      if (entry.onPad && c.pos.lengthSq() > 0) obj.position.addScaledVector(_padUp.copy(c.pos).normalize(), -entry.footY * size);
       entry.px = c.d > 0 ? (2 * (entry.reach || 0.5) * size / c.d) * (h / 2) * f : 0;
 
       // The burn signal. propagate() already returned `phase` and `f` for this record a few
@@ -1343,7 +1366,7 @@ export function createHeroes(scene, ctx) {
         obj.visible = true;
         entry.fadeStart = fadeNow;
       }
-      if (entry.placed && c.record.id === selectedId) placeAt = entry;
+      if (entry.placed && c.record.id === selectedId && (!entry.pad || entry.onPad)) placeAt = entry;
       // Fade by opacity where the material allows it; a model that pops is the tell that this is
       // a swap rather than an approach.
       if (entry.fadeStart != null) {
@@ -1374,7 +1397,7 @@ export function createHeroes(scene, ctx) {
     if (!place && entry && placeMod) place = placeMod.createSitePlace(scene, ctx);
     if (!place) return;
     const on = entry && sun && root.visible && !(ctx.skyView && ctx.skyView.active);
-    const k = place.frame(on ? { obj: entry.obj, record: entry.record, spanM: entry.spanM, spanUnits: entry.spanUnits, platform: entry.platform, sun, camera: ctx.camera, mPerUnit: stage.unitKm * 1000 } : null);
+    const k = place.frame(on ? { obj: entry.obj, record: entry.record, spanM: entry.spanM, spanUnits: entry.spanUnits, platform: entry.platform, footY: entry.footY || 0, sun, camera: ctx.camera, mPerUnit: stage.unitKm * 1000 } : null);
     ctx.daySky = k;
     const g = place.ground();
     if (g > 0) { const disc = entry.obj.getObjectByName(SHADOW_NAME); if (disc) disc.material.opacity *= 1 - g; }
@@ -1437,7 +1460,7 @@ export function createHeroes(scene, ctx) {
      */
     /** Does this record's route ask to be met low (realmodels.js `arrive`)? Asked before the flight, so nothing else waits. */
     wantsLowArrival(record) {
-      try { const r = realModelFor(record); return !!(r && r.arrive); } catch { return false; }
+      try { const r = realModelFor(record); return !!(r && r.arrive) && (!r.standsOnPad || onPadNow(record, r, simTMs)); } catch { return false; }
     },
     arrivalOf(id) {
       const entry = live.get(id);
@@ -1445,6 +1468,8 @@ export function createHeroes(scene, ctx) {
       // A pad whose rocket is not drawn now (padVehicleShown: only around its listed liftoffs) has nothing to be met low by:
       // the usual arrival and its mark stand (#1722: LC-39A was flown to 555 m over an empty spot).
       if (entry.padHidden) return null;
+      // A launch that has lifted off since the flight began is no longer on the ground: the usual arrival stands.
+      if (entry.pad && !entry.onPad) return null;
       const a = entry.arrive;
       const el = (Number(a.elevationDeg) || 12) * Math.PI / 180;
       const az = (Number(a.fromDeg) || 0) * Math.PI / 180;
@@ -1455,7 +1480,9 @@ export function createHeroes(scene, ctx) {
       // `spans` (public #1722): a site drawn at its real size is met from that many of its own widths, whatever the
       // flight's distance was (the Earth's ground is flown to from 3 000 km, scene/framing.js groundDistanceKm).
       const distanceUnits = Number(a.spans) > 0 && entry.spanM > 0 ? (Number(a.spans) * entry.spanM) / 1000 / stage.unitKm : 0;
-      return { offset: { x: offset.x, y: offset.y, z: offset.z }, up: { x: up.x, y: up.y, z: up.z }, distanceK: Number(a.distanceK) || 0.6, distanceUnits };
+      // `aim` (realmodels.js PAD_ARRIVE): the camera looks that share of the height up the stack, not at its foot.
+      const aimUnits = Number(a.aim) > 0 && entry.spanM > 0 ? (Number(a.aim) * entry.spanM) / 1000 / stage.unitKm : 0;
+      return { offset: { x: offset.x, y: offset.y, z: offset.z }, up: { x: up.x, y: up.y, z: up.z }, distanceK: Number(a.distanceK) || 0.6, distanceUnits, aimUnits };
     },
     drawnOpacity(id) {
       const entry = live.get(id);
