@@ -232,11 +232,15 @@ export function unpackNorads(packed) {
   let n = 0;
   return packed.split(' ').map((step) => (n += parseInt(step, 36)));
 }
+// models-megacon-4: a row may add a catalogue-name PREFIX (a satellite whose name starts with it wears the file with no new number: a
+// constellation that launches every few weeks) and a list of COSPAR launches the prefix is held to (one name, several makers: Guowang).
+const familyByName = [];
 export function fillFamilyRoutes(table) {
-  for (const [id, name, made, generic, packed] of table.FAMILIES) {
+  for (const [id, name, made, generic, packed, prefix, launches] of table.FAMILIES) {
     const entry = { colour: 'satellite', axes: 'app', file: `${id}.glb`, name, made };
     if (generic) entry.generic = true;
     for (const n of unpackNorads(packed)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, n)) REAL_MODELS.norad[n] = entry;
+    if (prefix) familyByName.push([prefix, launches ? new Set(launches.split(' ')) : null, entry]);
   }
   familyIn = true;
 }
@@ -1993,16 +1997,6 @@ export const REAL_MODELS = {
     // A FILE since release 1.9.0 (public #1001): oneweb.glb, the first-generation Arrow box of eoPortal's 1 x 1 x 1.3 m with its two single-panel wings and its
     // two gateway dishes (registry row `oneweb`, kind `built-from-dimensions`; the wings' size is ours). Every ONEWEB name wears it: all 651 in the issue's feed are first generation. A later bus under this name would need its own file.
     oneweb: { build: 'oneweb', file: 'oneweb.glb', colour: 'satellite', name: 'a OneWeb broadband satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' },
-    // models-megacon-1: begin
-    // AMAZON LEO (Project Kuiper until November 2025; internal #75, #886): kuiper.glb, built in code (tools/flatbox-builder/kuiper.py)
-    // from Amazon's own renders of the stowed craft on its dispensers and the deployed layout the brightness study arXiv:2601.07708
-    // drew from Amazon's images and videos (a trapezoidal chassis, three antenna panels unfolded into one nadir face, ONE array on a
-    // mast). Amazon has published no size and no picture of a deployed craft, so every metre is ours (registry row `kuiper`, made
-    // `renders`). Every KUIPER-n is a production craft: the two 2023 prototypes are named KUIPERSAT, which this word does not match,
-    // and both were lowered out of orbit in 2024. 427 records on 2026-12-21, one 23 kB file
-    // of 1 860 triangles and 6 colours, cloned from one cached parse by the pool (heroes.js, at most sixteen at once).
-    kuiper: { file: 'kuiper.glb', colour: 'satellite', name: 'an Amazon Leo (Kuiper) satellite', klass: ['satellite'], generic: true, made: 'renders', axes: 'app' },
-    // models-megacon-1: end
     // A FILE FOR THE FIRST GENERATION since batch five (2026-10-13; public #1000), behind the SAME
     // launch-year gate, which is untouched: starlink-v1.glb, built in code from the bus and array
     // sizes of SpaceX's FCC filing of October 2022 as J. McDowell tabulates it (V1.5: 2.8 x 1.3 m
@@ -2544,6 +2538,10 @@ function modelOf(record) {
   const norad = meta.noradId ?? meta.catalogueNumber;
   if (norad != null && Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, norad)) {
     return REAL_MODELS.norad[norad];
+  }
+  if (record.klass === 'satellite') {
+    const up = String(record.name || '').toUpperCase(), cospar = String(meta.intlDesignator || '').slice(0, 8);
+    for (const [prefix, launches, entry] of familyByName) if (up.startsWith(prefix) && (!launches || launches.has(cospar))) return entry;
   }
   const horizons = meta.horizonsId;
   if (horizons != null && Object.prototype.hasOwnProperty.call(REAL_MODELS.horizons, String(horizons))) {
