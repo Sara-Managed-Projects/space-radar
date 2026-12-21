@@ -148,7 +148,7 @@ def first_stage(seg, raceway_az):
     s.ring("aft-ring", 3.3, RC, 0.1, "#B8BCC1", lift=0.015, seg=seg)
     s.barrel("tanks", 3.3, 31.4, RC, STAGE1, seg=seg, welds=7, weld_col="#CACDD1", panels=4, tint=0.008)
     s.ring("intertank-band", 17.6, RC, 1.4, MIDGREY, lift=0.01, seg=seg)
-    paint_design(s, 3.3, 31.4, RC + 0.12, DESIGN_AZ)   # 12 cm off the tank: closer, the log depth buffer fights it at a distance
+    paint_design(s, 3.3, 31.4, RC + 0.17, DESIGN_AZ)   # 17 cm off the tank: closer, the log depth buffer fights it at sheet distance (12 cm still did)
     s.barrel("fwd-dark", 31.4, 32.3, RC, DARK, seg=seg)
     s.barrel("fwd-skirt", 32.3, Y_STAGE1, RC, RIB, seg=seg, stringers=72, stringer_col="#C4C8CC", stringer_h=0.03, stringer_w=0.06)
     rh, th, up, Rm = frame_at(raceway_az)
