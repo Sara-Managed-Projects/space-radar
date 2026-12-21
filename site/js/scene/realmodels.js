@@ -275,7 +275,7 @@ for (const [file, name, made, pre, rows] of [
 // THE MILITARY AND GOVERNMENT FAMILIES' SIXTH PASS (21 Dec 2026, the 3D-for-every-object brief), BY CATALOGUE NUMBER with CelesTrak's name, as data
 // (as MILCOM_ROUTES). Each file is built in code (tools/flatbox-builder/); its registry/models.yaml row says what is published, what was read off
 // pictures and what is ours. CBAS and ESPASat are ILLUSTRATIVE (no picture of either is public): `generic`, so the card calls them the kind of
-// thing, and no `made`, because their rows are `kind: illustrative`.
+// thing; their rows are built-from-dimensions (GCAT's sizes; CBAS in its 702SP family's layout from Boeing's renders) and say ILLUSTRATIVE.
 //   milstar-1 / milstar-2   USA 115; USA 157, 164, 169        dscs-3   USA 134, 153, 167, 170       gssap   USA 271, 324, 325
 //   cbas   USA 283, 342      espasat   USA 285, 286          telesat-leo-vantage-1, telesat-leo-3, impulse-mira (LEO EXPRESS 1, 2), impulse-mira-2 (3, 4)
 const MILCOM6_ROUTES = {};
@@ -284,8 +284,8 @@ for (const [file, name, made, generic, rows] of [
   ['milstar-2.glb', 'Milstar Block II', 'dimensions', false, [[26715, 'USA 157 (MILSTAR-2 2)'], [27168, 'USA 164 (MILSTAR-2 3)'], [27711, 'USA 169 (MILSTAR-2 4)']]],
   ['dscs-3.glb', 'DSCS III', 'dimensions', false, [[25019, 'USA 134'], [26575, 'USA 153'], [27691, 'USA 167'], [27875, 'USA 170']]],
   ['gssap.glb', 'GSSAP', 'renders', false, [[41745, 'USA 271'], [51280, 'USA 324'], [51281, 'USA 325']]],
-  ['cbas.glb', 'CBAS, drawn as its bus family (illustrative)', '', true, [[43339, 'USA 283'], [55263, 'USA 342']]],
-  ['espasat.glb', 'ESPASat, drawn as a form factor (illustrative)', '', true, [[43445, 'USA 285'], [43446, 'USA 286']]],
+  ['cbas.glb', 'CBAS, drawn as its bus family (illustrative)', 'renders', true, [[43339, 'USA 283'], [55263, 'USA 342']]],
+  ['espasat.glb', 'ESPASat, drawn as a form factor (illustrative)', 'dimensions', true, [[43445, 'USA 285'], [43446, 'USA 286']]],
   ['telesat-leo-vantage-1.glb', 'Telesat LEO Vantage 1', 'dimensions', false, [[43113, 'LEO 1 (LEO VANTAGE 1)']]],
   ['telesat-leo-3.glb', 'Telesat LEO 3', 'dimensions', false, [[57392, 'LEO 3']]],
   ['impulse-mira.glb', 'Impulse Space Mira', 'dimensions', false, [[58301, 'LEO EXPRESS 1'], [62673, 'LEO EXPRESS 2']]],
