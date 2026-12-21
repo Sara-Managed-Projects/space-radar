@@ -129,7 +129,7 @@ def base(st):
     el = V(0.26, y + 0.14, 0.05)
     wr = V(-0.12, y + 0.16, -0.05)
     st.add("arm", "body", SILVER, merge([rod(sh, el, 0.018, 8), rod(el, wr, 0.016, 8)]))
-    st.add("arm-joint", "body", SILVER_D, merge([lib.sphere(p, 0.03, 4, 10) for p in (sh, el, wr)]))
+    st.add("arm-joint", "body", SILVER_D, merge([lib.sphere(p, 0.031, 5, 10) for p in (sh, el, wr)]))
     st.add("arm-head", "body", SILVER, box(tuple(wr + V(-0.06, 0.03, -0.05)), (0.13, 0.08, 0.11), rot("y", 30)))
     st.add("arm-head-lens", "body", BLACK, merge([frustum(wr + V(-0.10, 0.05, -0.11) + V(dx, 0, 0), wr + V(-0.10, 0.05, -0.13) + V(dx, 0, 0), 0.012, 0.012, 8) for dx in (-0.02, 0.03)]))
     st.add("arm-base", "body", SILVER_D, frustum(sh - V(0, 0.12, 0), sh, 0.03, 0.03, 10, caps=True))

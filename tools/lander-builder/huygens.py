@@ -156,7 +156,7 @@ def rim_fittings(st):
     a = 150
     c = at(a, 0.69, 0.22)
     st.add("disr", "body", ALU_D, box(tuple(c), (0.12, 0.10, 0.08), _frame(a)))
-    st.add("disr-window", "body", GLASS, box(tuple(c + out(a) * 0.041), (0.08, 0.05, 0.004), _frame(a)))
+    st.add("disr-window", "body", GLASS, box(tuple(c + out(a) * 0.046), (0.08, 0.05, 0.008), _frame(a)))  # 6 mm proud of the head: no face on its plane
     st.add("disr-lamp", "body", SILVER, frustum(c - V(0, 0.07, 0), c - V(0, 0.04, 0), 0.025, 0.03, 10, caps=True))
     # the blue panel the full-size model shows on the band (OURS: drawn as on the model)
     a = 250
