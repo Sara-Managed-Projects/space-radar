@@ -92,6 +92,10 @@ for (const [name, year] of [['NAVSTAR 56 (USA 180)', 2004], ['NAVSTAR 71 (USA 25
   ['QZS-1R (MICHIBIKI-1R)', 2021], ['QZS-3 (MICHIBIKI-3)', 2017], ['QZS-7 (MICHIBIKI-7)', 2026], ['GSAT0101 (GALILEO-PFM)', 2011]]) { // release 1.8.0: the files of internal #751
   routes.push({ table: 'named', key: `${name}@${year}`, entry: realModelFor({ id: `nav-${name}`, name, klass: 'satellite', layer: 'active', meta: { noradId: 99200, launchYear: year } }) });
 }
+// D3 (spent stages): ARIANE 5 R/B and DELTA 4 R/B pick a stage by catalogue number; each answer is a route here.
+for (const [name, norad] of [['ARIANE 5 R/B', 39510], ['DELTA 4 R/B', 40535], ['DELTA 4H R/B', 32288]]) {
+  routes.push({ table: 'byNumber', key: `${name}#${norad}`, entry: realModelFor({ id: `sat-${norad}`, name, klass: 'rocket', layer: 'active', meta: { noradId: norad } }) });
+}
 // D1 (debris): a fragment picks one of the eleven piece files by its number (data/debrispieces.js); each piece is a route here.
 {
   const { DEBRIS_PIECES } = await import(pathToFileURL(join(ROOT, 'site/js/data/debrispieces.js')).href);

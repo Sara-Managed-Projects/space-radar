@@ -255,6 +255,27 @@ for (const [file, name, made, pre, rows] of [
   ['swas.glb', 'SWAS (Submillimeter Wave Astronomy Satellite)', '', '', [[25560, 'SWAS']]],
 ]) for (const [n, c] of rows) M3_ROUTES[n] = { file, colour: 'satellite', name, catalogue: pre + c, ...(made && { made }), axes: 'app' };
 // 0078 r14-m3: end
+// collection-d3: begin -- which flight left which stage (registry rows ariane5-esca, dcss-4m, dcss-5m). ARIANE5_ECA: every ARIANE 5 R/B launched from
+// 16 Nov 2005 (the first ECA in service) in CelesTrak's satellite catalogue of 20 Dec 2026, less the storable (EPS) stages of the GS flights of 21 Dec 2005,
+// 21 Dec 2007 and 12 Feb 2009 and of the ES flights (ATV and Galileo). DCSS: the Delta IV flights by configuration (Wikipedia 'Delta Cryogenic Second
+// Stage' and the lists of Delta IV launches): Medium and Medium+(4,2) carried the 4 m stage; Heavy and Medium+(5,x) the 5 m.
+const ARIANE5_ECA = new Set([28904, 28948, 29165, 29275, 29498, 29646, 30795, 31308, 32021, 32254, 32295, 32769, 33057, 33156, 33276, 33462, 34939, 35497,
+  35757, 35944, 36034, 36125, 36583, 36746, 36832, 37208, 37239, 37266, 37394, 37607, 37777, 37811, 38333, 38553, 38742, 38780, 38993, 39036, 39080,
+  39218, 39235, 39510, 39618, 40148, 40273, 40334, 40615, 40665, 40734, 40876, 40942, 41030, 41309, 41383, 41593, 41749, 41795, 41905, 41946, 42693,
+  42742, 42816, 42952, 43176, 43274, 43634, 43654, 43825, 44036, 44335, 44477, 44802, 45029, 45248, 46116, 49058, 49335, 50464, 52906, 53766, 54745,
+  56177, 57216]);
+const DCSS_4M = new Set([27555, 27692, 27876, 29156, 29250, 35492, 36412, 36586, 37754, 38834, 39534, 39742, 40102, 40535, 41746]);
+const DCSS_5M = new Set([28546, 32288, 33491, 36109, 37233, 38071, 38529, 39169, 41585, 47238, 57100, 59454]);
+const noradOf = (r) => Number((r && r.meta && (r.meta.noradId ?? r.meta.catalogueNumber)) ?? NaN);
+const STAGE_ESCA = { file: 'ariane5-esca.glb', name: 'an Ariane 5 ESC-A upper stage', generic: false, made: 'dimensions', axes: 'app' };
+const STAGE_DCSS4 = { file: 'dcss-4m.glb', name: 'a Delta IV second stage (4 m)', generic: false, made: 'dimensions', axes: 'app' };
+const STAGE_DCSS5 = { file: 'dcss-5m.glb', name: 'a Delta IV second stage (5 m)', generic: false, made: 'dimensions', axes: 'app' };
+function dcssFor(r) {
+  const n = noradOf(r);
+  return DCSS_4M.has(n) ? STAGE_DCSS4 : DCSS_5M.has(n) ? STAGE_DCSS5 : {};
+}
+// collection-d3: end
+
 export const REAL_MODELS = {
   // b200-m2-buses: begin -- the two tables of sourced families (scene/realmodels.js GEO_BUSES and CUBESATS above), listed here so that every file has a route that the registry
   // tests (tests/test_real_models.mjs) and scripts/check-model-reach.py can see; realModelFor() reads them through GEO_BUS_OF and CUBESAT_OF, by catalogue number, never by name.
@@ -1494,6 +1515,25 @@ export const REAL_MODELS = {
     'cz-4c r/b': { file: 'cz4-stage3.glb', build: 'stage', colour: 'rocket', name: 'a Long March 4C third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
     'sl-3 r/b': { file: 'vostok-blok-e.glb', build: 'stage', colour: 'rocket', name: 'a Vostok Blok E third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
     // b200-m2-buses: end
+    // collection-d3: begin -- COLLECTION D3 (21 Dec 2026): the spent stages most numerous in orbit that still wore the generic stage, built by
+    // tools/stage-builder/stages_d3.py from their published dimensions, with public photographs looked at (registry rows list them). Above `r/b` for the
+    // same reason as their neighbours, and gated to klass `rocket`. Where ONE catalogue name covers two different stages, the stage is chosen by catalogue
+    // number (`resolve`): ARIANE 5 R/B is the ESC-A only on the ECA flights (ARIANE5_ECA), and DELTA 4 R/B is the 4 m or the 5 m DCSS by flight
+    // (DCSS_4M, DCSS_5M); any other number keeps the generic stage. Blok DM-SL and Briz-KM wear the file of the stage they share their plan with, and
+    // their names say so.
+    'sl-6 r/b(2)': { file: 'molniya-blok-l.glb', build: 'stage', colour: 'rocket', name: 'a Molniya fourth stage (Blok L, ML or 2BL)', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'ius r/b(1)': { file: 'ius-stage1.glb', build: 'stage', colour: 'rocket', name: 'an Inertial Upper Stage first stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'ius r/b(2)': { file: 'ius-stage2.glb', build: 'stage', colour: 'rocket', name: 'an Inertial Upper Stage second stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'transtage r/b': { file: 'titan-transtage.glb', build: 'stage', colour: 'rocket', name: 'a Titan III Transtage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'cz-3a r/b': { file: 'cz3-stage3.glb', build: 'stage', colour: 'rocket', name: 'a Long March 3A third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'cz-3b r/b': { file: 'cz3-stage3.glb', build: 'stage', colour: 'rocket', name: 'a Long March 3B third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'cz-3c r/b': { file: 'cz3-stage3.glb', build: 'stage', colour: 'rocket', name: 'a Long March 3C third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'block dm-sl r/b': { file: 'blok-dm.glb', build: 'stage', colour: 'rocket', name: "a Blok DM-SL upper stage (Sea Launch's Blok DM, drawn as Proton's)", klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'breeze-km r/b': { file: 'breezem-core.glb', build: 'stage', colour: 'rocket', name: "a Briz-KM upper stage (drawn as the Briz-M's core, the same central block)", klass: ['rocket'], made: 'dimensions', axes: 'app' },
+    'ariane 5 r/b': { build: 'stage', colour: 'rocket', name: 'a spent rocket stage', klass: ['rocket'], generic: true, resolve: (r) => (ARIANE5_ECA.has(noradOf(r)) ? STAGE_ESCA : {}) },
+    'delta 4h r/b': { build: 'stage', colour: 'rocket', name: 'a spent rocket stage', klass: ['rocket'], generic: true, resolve: (r) => dcssFor(r) },
+    'delta 4 r/b': { build: 'stage', colour: 'rocket', name: 'a spent rocket stage', klass: ['rocket'], generic: true, resolve: (r) => dcssFor(r) },
+    // collection-d3: end
     'r/b': { build: 'stage', colour: 'rocket', name: 'a spent rocket stage', klass: ['rocket'], generic: true },
     'rocket body': { build: 'stage', colour: 'rocket', name: 'a spent rocket stage', klass: ['rocket'], generic: true },
     'upper stage': { build: 'stage', colour: 'rocket', name: 'a spent rocket stage', klass: ['rocket'], generic: true },
