@@ -239,6 +239,18 @@ const GRUS1 = { colour: 'satellite', name: 'GRUS-1', made: 'dimensions', axes: '
 const GRUS3 = { colour: 'satellite', name: 'GRUS-3', made: 'dimensions', axes: 'app' };
 const OG2 = { colour: 'satellite', name: 'ORBCOMM OG2', made: 'dimensions', axes: 'app' };
 // models-families-1: end
+// models-families-3: begin
+// What the routes of the families' third pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
+const SVNEO1 = { colour: 'satellite', name: 'SuperView Neo-1', made: 'dimensions', axes: 'app' };
+const SVNEO2 = { colour: 'satellite', name: 'SuperView Neo-2 (radar)', made: 'dimensions', axes: 'app' };
+const SVNEO3 = { colour: 'satellite', name: 'SuperView Neo-3', made: 'dimensions', axes: 'app' };
+const PIESATA = { colour: 'satellite', name: 'PIESAT (master)', made: 'dimensions', axes: 'app' };
+const PIESATB = { colour: 'satellite', name: 'PIESAT (auxiliary)', made: 'dimensions', axes: 'app' };
+const JLGF03 = { colour: 'satellite', name: 'Jilin-1 Gaofen-03', made: 'dimensions', axes: 'app' };
+const JLGF02 = { colour: 'satellite', name: 'Jilin-1 Gaofen-02', made: 'dimensions', axes: 'app' };
+const JLKF01 = { colour: 'satellite', name: 'Jilin-1 Kuanfu-01', made: 'dimensions', axes: 'app' };
+const JLKF02 = { colour: 'satellite', name: 'Jilin-1 Kuanfu-02', made: 'dimensions', axes: 'app' };
+// models-families-3: end
 
 // 0078 r14-m2: begin
 // Six communications craft by catalogue number (public #1121 to #1123, #1154 to #1156), written compactly because `realmodels.js` is read at boot and every route is the same six
@@ -397,6 +409,59 @@ export const REAL_MODELS = {
     41188: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM117' }, // 2015-081K
     41189: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM116' }, // 2015-081L
     // models-families-1: end
+    // models-families-3: begin
+    52320: { file: 'superview-neo1.glb', ...SVNEO1, catalogue: 'SUPERVIEW NEO-1 01' }, // 2022-043A
+    52322: { file: 'superview-neo1.glb', ...SVNEO1, catalogue: 'SUPERVIEW NEO-1 02' }, // 2022-043C
+    63125: { file: 'superview-neo1.glb', ...SVNEO1, catalogue: 'SUPERVIEW NEO-1 03' }, // 2025-040A
+    63126: { file: 'superview-neo1.glb', ...SVNEO1, catalogue: 'SUPERVIEW NEO-1 04' }, // 2025-040B
+    53128: { file: 'superview-neo2.glb', ...SVNEO2, catalogue: 'SUPERVIEW NEO-2 01' }, // 2022-082A
+    53130: { file: 'superview-neo2.glb', ...SVNEO2, catalogue: 'SUPERVIEW NEO-2 02' }, // 2022-082C
+    62079: { file: 'superview-neo2.glb', ...SVNEO2, catalogue: 'SUPERVIEW NEO-2 03' }, // 2024-218B
+    62080: { file: 'superview-neo2.glb', ...SVNEO2, catalogue: 'SUPERVIEW NEO-2 04' }, // 2024-218C
+    68377: { file: 'superview-neo2.glb', ...SVNEO2, catalogue: 'SUPERVIEW NEO-2 05' }, // 2026-062A
+    68378: { file: 'superview-neo2.glb', ...SVNEO2, catalogue: 'SUPERVIEW NEO-2 06' }, // 2026-062B
+    59510: { file: 'superview-neo3.glb', ...SVNEO3, catalogue: 'SUPERVIEW NEO-3 01' }, // 2024-072A
+    63208: { file: 'superview-neo3.glb', ...SVNEO3, catalogue: 'SUPERVIEW NEO-3 02' }, // 2025-051A
+    56153: { file: 'piesat-1a.glb', ...PIESATA, catalogue: 'PIESAT-1 A' }, // 2023-047A
+    61869: { file: 'piesat-1a.glb', ...PIESATA, catalogue: 'PIESAT-2 A' }, // 2024-203A
+    62333: { file: 'piesat-1a.glb', ...PIESATA, catalogue: 'PIESAT-2 09' }, // 2024-241A
+    100749: { file: 'piesat-1a.glb', ...PIESATA, catalogue: 'PIESAT-2 13' }, // 2026-218A
+    56154: { file: 'piesat-1b.glb', ...PIESATB, catalogue: 'PIESAT-1 B' }, // 2023-047B
+    56155: { file: 'piesat-1b.glb', ...PIESATB, catalogue: 'PIESAT-1 C' }, // 2023-047C
+    56156: { file: 'piesat-1b.glb', ...PIESATB, catalogue: 'PIESAT-1 D' }, // 2023-047D
+    61870: { file: 'piesat-1b.glb', ...PIESATB, catalogue: 'PIESAT-2 B' }, // 2024-203B
+    61871: { file: 'piesat-1b.glb', ...PIESATB, catalogue: 'PIESAT-2 C' }, // 2024-203C
+    61872: { file: 'piesat-1b.glb', ...PIESATB, catalogue: 'PIESAT-2 D' }, // 2024-203D
+    62334: { file: 'piesat-1b.glb', ...PIESATB, catalogue: 'PIESAT-2 10' }, // 2024-241B
+    62335: { file: 'piesat-1b.glb', ...PIESATB, catalogue: 'PIESAT-2 11' }, // 2024-241C
+    62336: { file: 'piesat-1b.glb', ...PIESATB, catalogue: 'PIESAT-2 12' }, // 2024-241D
+    100750: { file: 'piesat-1b.glb', ...PIESATB, catalogue: 'PIESAT-2 14' }, // 2026-218B
+    100751: { file: 'piesat-1b.glb', ...PIESATB, catalogue: 'PIESAT-2 15' }, // 2026-218C
+    100752: { file: 'piesat-1b.glb', ...PIESATB, catalogue: 'PIESAT-2 16' }, // 2026-218D
+    44312: { file: 'jilin1-gf03.glb', ...JLGF03, catalogue: 'JILIN-1 GAOFEN 3A' }, // 2019-032C
+    54251: { file: 'jilin1-gf03.glb', ...JLGF03, catalogue: 'JILIN-1 GAOFEN 03D08' }, // 2022-155A
+    54252: { file: 'jilin1-gf03.glb', ...JLGF03, catalogue: 'JILIN-1 GAOFEN 03D51' }, // 2022-155B
+    54253: { file: 'jilin1-gf03.glb', ...JLGF03, catalogue: 'JILIN-1 GAOFEN 03D53' }, // 2022-155C
+    54255: { file: 'jilin1-gf03.glb', ...JLGF03, catalogue: 'JILIN-1 GAOFEN 03D52' }, // 2022-155E
+    54690: { file: 'jilin1-gf03.glb', ...JLGF03, catalogue: 'JILIN-1 GAOFEN 03D50' }, // 2022-167J
+    54692: { file: 'jilin1-gf03.glb', ...JLGF03, catalogue: 'JILIN-1 GAOFEN 03D47' }, // 2022-167L
+    54694: { file: 'jilin1-gf03.glb', ...JLGF03, catalogue: 'JILIN-1 GAOFEN 03D49' }, // 2022-167N
+    54695: { file: 'jilin1-gf03.glb', ...JLGF03, catalogue: 'JILIN-1 GAOFEN 03D48' }, // 2022-167P
+    44777: { file: 'jilin1-gf02.glb', ...JLGF02, catalogue: 'JILIN-1 GAOFEN 2A' }, // 2019-075A
+    44836: { file: 'jilin1-gf02.glb', ...JLGF02, catalogue: 'JILIN-1 GAOFEN 2B' }, // 2019-086A
+    49256: { file: 'jilin1-gf02.glb', ...JLGF02, catalogue: 'JILIN-1 GAOFEN 2D' }, // 2021-086A
+    49338: { file: 'jilin1-gf02.glb', ...JLGF02, catalogue: 'JILIN-1 GAOFEN 2F' }, // 2021-097A
+    45016: { file: 'jilin1-kuanfu01.glb', ...JLKF01, catalogue: 'JILIN-1 KUANFU 01' }, // 2020-003A
+    49003: { file: 'jilin1-kuanfu01.glb', ...JLKF01, catalogue: 'JILIN-1 KUANFU-01B' }, // 2021-061A
+    52443: { file: 'jilin1-kuanfu01.glb', ...JLKF01, catalogue: 'JILIN-1 KUANFU 01C' }, // 2022-048A
+    57696: { file: 'jilin1-kuanfu02.glb', ...JLKF02, catalogue: 'JILIN-1 KUANFU 02A' }, // 2023-127A
+    61189: { file: 'jilin1-kuanfu02.glb', ...JLKF02, catalogue: 'JILIN-01 KUANFU 02B 1' }, // 2024-169A
+    61190: { file: 'jilin1-kuanfu02.glb', ...JLKF02, catalogue: 'JILIN-01 KUANFU 02B 2' }, // 2024-169B
+    61191: { file: 'jilin1-kuanfu02.glb', ...JLKF02, catalogue: 'JILIN-01 KUANFU 02B 3' }, // 2024-169C
+    61192: { file: 'jilin1-kuanfu02.glb', ...JLKF02, catalogue: 'JILIN-01 KUANFU 02B 4' }, // 2024-169D
+    61193: { file: 'jilin1-kuanfu02.glb', ...JLKF02, catalogue: 'JILIN-01 KUANFU 02B 5' }, // 2024-169E
+    61194: { file: 'jilin1-kuanfu02.glb', ...JLKF02, catalogue: 'JILIN-01 KUANFU 02B 6' }, // 2024-169F
+    // models-families-3: end
     // 0078 r14-m2: begin
     // thuraya (public #1123): 2 craft by number, from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('thuraya.glb', 'THURAYA', 'Thuraya', [[27825, '-2'], [32404, '-3']]),
