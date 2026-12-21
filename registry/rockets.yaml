@@ -127,6 +127,8 @@ rockets:
     engines: {count: 1, pattern: single}
     livery: {body: "#F4F6F8", boosters: unknown, class: measured}
     class: measured
+    model: ariane-62-launch        # internal #409: tools/launch-builder/ariane6.py; Block 2 (P160C boosters, 1 m longer) keeps the procedural stack
+    model_names: ["Ariane 62"]
     source: "ESA Ariane 6 overview (63 m); ESA/Wikipedia P120C: 13.5 m x 3.4 m, 142 t of propellant. ArianeGroup: white is functional -- it reflects sunlight and gives a background for visual anomaly detection"
     note: "the fairing is 14 m or 20 m depending on the flight, so its length is not written down. Booster colour could not be sourced; the orange-brown often claimed is Ariane 5's EAPs."
 
@@ -142,6 +144,8 @@ rockets:
     engines: {count: 1, pattern: single}
     livery: {body: "#F4F6F8", boosters: unknown, class: measured}
     class: measured
+    model: ariane-64-launch        # internal #409: tools/launch-builder/ariane6.py
+    model_names: ["Ariane 64"]
     source: "ESA Ariane 6 overview; ESA/Wikipedia P120C 13.5 m x 3.4 m; ArianeGroup on the white. A62 and A64 are the same 63 m: height tracks the fairing, not the boosters"
 
   - id: ariane-6
@@ -174,6 +178,8 @@ rockets:
     stage1_len_m: 12.1
     livery: {body: "#22262B", class: inferred}
     class: measured
+    model: electron-launch         # internal #409: tools/launch-builder/electron.py
+    model_names: ["Electron"]
     source: "Wikipedia Rocket Lab Electron and Rutherford, reporting the payload user's guide (the PUG itself returns 403): 18 m, 1.2 m, 'eight engines surrounding a central ninth'. Read again 2026-10-08: first stage 12.1 m, second stage 2.4 m, 'The Electron payload Fairing is 2.5 m ... in length with a 1.2 m ... diameter'"
     note: "black is INFERRED from the carbon-composite airframe, which is sourced. Recovery is by parachute and ship retrieval, and most flights are expendable; nothing about recovery is drawn."
 
@@ -241,6 +247,23 @@ rockets:
     source: "Wikipedia Soyuz-2 and RD-107 (46.3 m, 2.95 m, 4 boosters 19.6 m x 2.68 m, RD-108A four main chambers); Arianespace ST fairing 4.11 x 11.4 m; collectSPACE and Space Daily on the 2021 livery change"
     note: "traditional scheme since 1966: white nose, grey transition, orange tail. It is NOT grey-green -- the green in photographs is a photographic artefact. GK Launch Services has flown a blue-and-white scheme since Mar 2021, which this row does not draw."
 
+  - id: soyuz-2-1b-fregat
+    display: "Soyuz-2.1b with Fregat"
+    match: {full_name: ["Soyuz 2.1b Fregat-M"]}
+    stands_for: variant
+    height_m: 46.3
+    core_dia_m: 2.95
+    taper: tube
+    top: {kind: fairing}
+    boosters: {shape: liquid_conical, count: 4, dia_m: 2.68, len_m: 19.6}
+    engines: {count: 4, pattern: quad}
+    livery: {body: "#9AA3AD", nose: "#EEF2F7", tail: "#D2743A", class: measured}
+    class: measured
+    model: soyuz-2-fregat-launch   # internal #409: tools/launch-builder/soyuz2.py
+    model_names: ["Soyuz 2.1b Fregat-M"]
+    source: "Wikipedia Soyuz-2 read 2026-12-21: 46.3 m, core 2.95 m, four boosters 19.6 m x 2.68 m, third stage 6.7 m x 2.66 m, Fregat inside the fairing. The name is Launch Library 2's own (seen in the feed and in its launcher list, read 2026-12-21). Colours: the Ministry of Defence's CC BY 4.0 photographs of the GLONASS-K2 launch"
+    note: "a bare `Soyuz 2.1b` keeps the family's procedural stack: the feed names Progress flights that way too (Progress MS-36), and they fly under another fairing."
+
   - id: vulcan
     display: "a Vulcan Centaur"
     match: {family: ["Vulcan"]}
@@ -268,6 +291,8 @@ rockets:
     engines: {count: 2, pattern: twin}
     livery: unknown
     class: measured
+    model: vulcan-vc2s-launch      # internal #409: tools/launch-builder/vulcan.py
+    model_names: ["Vulcan VC2S"]
     source: "Wikipedia Vulcan Centaur; ULA rocket card. VC2S = 2 GEM 63XL, Short fairing"
 
   - id: vulcan-vc4s
@@ -282,6 +307,8 @@ rockets:
     engines: {count: 2, pattern: twin}
     livery: unknown
     class: measured
+    model: vulcan-vc4s-launch      # internal #409: tools/launch-builder/vulcan.py
+    model_names: ["Vulcan VC4S"]
     source: "Wikipedia Vulcan Centaur; ULA rocket card. VC4S = 4 GEM 63XL, Short fairing"
 
   - id: vulcan-vc4l
@@ -370,7 +397,7 @@ rockets:
     livery: {body: "#D2743A", boosters: "#EEF2F7", class: measured}
     class: measured
     source: "JAXA H3 Launch Vehicle (H3-24L is 63 m); Wikipedia H3 (5.27 m core, SRB-3 2.5 m x 14.6 m); Spaceflight Now on H3 TF-1 for the orange foam insulation on the first stage"
-    note: "the first stage is ORANGE foam insulation, not white -- the same visual family as SLS and Delta IV. H3-30S has no boosters at all; this row draws the two-booster configuration. The 63 m is the L or W fairing; with the S fairing an H3 is 57 m, and LL2's `H3-22` does not say which it flies, so the 57 m is NOT written into a row. The card says the height is the family's."
+    note: "the first stage is ORANGE foam insulation, not white -- the same visual family as SLS and Delta IV. H3-30S has no boosters at all; this row draws the two-booster configuration. The 63 m is the L or W fairing; with the S fairing an H3 is 57 m, and LL2's `H3-22` does not say which it flies; the rows `h3-22` and `h3-30` (internal #409) take 57 m from Wikipedia's launch table, where every 22 and 30 is S. This family row keeps 63 m, and the card says the height is the family's."
 
   - id: h3-24
     display: "H3-24"
@@ -385,6 +412,37 @@ rockets:
     livery: {body: "#D2743A", boosters: "#EEF2F7", class: measured}
     class: measured
     source: "JAXA H3 Launch Vehicle: H3-24 is two LE-9 and four SRB-3; H3-24L is 63 m. Wikipedia H3 for SRB-3 dimensions; Spaceflight Now for the orange foam"
+
+  - id: h3-22
+    display: "H3-22"
+    match: {full_name: ["H3-22"]}
+    stands_for: variant
+    height_m: 57.0
+    core_dia_m: 5.27
+    taper: tube
+    top: {kind: fairing}
+    boosters: {shape: solid_slim, count: 2, dia_m: 2.5, len_m: 15.0}
+    engines: {count: 2, pattern: twin}
+    livery: {body: "#D2743A", boosters: "#EEF2F7", class: measured}
+    class: measured
+    model: h3-22-launch            # internal #409: tools/launch-builder/h3.py
+    model_names: ["H3-22"]
+    source: "Wikipedia H3 (rocket) read 2026-12-21: 57 m with the S fairing; every H3-22 in its launch table (flown and planned) is H3-22S; SRB-3 15 m x 2.5 m; two LE-9. JAXA's fairing page: the L fairing 16.4 m. Spaceflight Now for the orange foam"
+  - id: h3-30
+    display: "H3-30"
+    match: {full_name: ["H3-30"]}
+    stands_for: variant
+    height_m: 57.0
+    core_dia_m: 5.27
+    taper: tube
+    top: {kind: fairing}
+    boosters: {shape: none, count: 0}
+    engines: {count: 3, pattern: unknown}
+    livery: {body: "#D2743A", class: measured}
+    class: measured
+    model: h3-30-launch            # internal #409: tools/launch-builder/h3.py
+    model_names: ["H3-30"]
+    source: "Wikipedia H3 (rocket) read 2026-12-21: three LE-9 and no boosters; its launch table lists the H3-30 as H3-30S (57 m with the S fairing). Spaceflight Now for the orange foam"
 
   - id: sls
     display: "the Space Launch System"
@@ -514,7 +572,7 @@ rockets:
   # ---- Long March: named variants only, because the family spans four different shapes --
   - id: long-march-2d
     display: "Long March 2D"
-    match: {full_name: ["Long March 2D/YZ-3"]}
+    match: {full_name: ["Long March 2D/YZ-3", "Long March 2D"]}   # "Long March 2D": the bare configuration, in the feed since 2026-12 (internal #409)
     stands_for: variant
     height_m: 41.056
     core_dia_m: 3.35
@@ -525,8 +583,47 @@ rockets:
     stage1_len_m: 27.91
     livery: unknown
     class: measured
+    model: long-march-2d-launch    # internal #409: tools/launch-builder/longmarch2.py; the YZ-3 upper stage is not drawn, so that name keeps the procedural stack
+    model_names: ["Long March 2D"]
     source: "Wikipedia Long March 2D: 41.056 m, 3.35 m, YF-21C (four YF-20C chambers). Read again 2026-10-08: first stage 27.91 m, second stage 10.9 m"
     note: "the fairing diameter could not be sourced. LM-2D is widely reported with a fairing NARROWER than its body, which would be a real silhouette feature; without a source it is drawn flush."
+
+  - id: long-march-2c
+    display: "Long March 2C"
+    match: {full_name: ["Long March 2C"]}
+    stands_for: variant
+    height_m: 42.0
+    core_dia_m: 3.35
+    taper: tube
+    top: {kind: fairing, dia_m: 3.35}
+    boosters: {shape: none, count: 0}
+    engines: {count: 4, pattern: quad}
+    stage1_len_m: 25.72
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: long-march-2c-launch    # internal #409: tools/launch-builder/longmarch2.py; the /SMA, /SM, /SD and /YZ-1S upper stages are other names and keep the procedural stack
+    model_names: ["Long March 2C"]
+    source: "Wikipedia Long March 2C read 2026-12-21: 42 m (CGWIC), 3.35 m, first stage 25.72 m on a YF-21C (four chambers), second stage 7.757 m, a 3.35 m or 4.2 m fairing. White: the CC BY-SA model and renders on Commons, and the 2D's flight photographs of the same family. The configuration name is Launch Library 2's own (its launcher list, read 2026-12-21)"
+    note: "the 4.2 m fairing some flights carry is not drawn: the feed does not say which fairing a flight has."
+
+  - id: long-march-3b
+    display: "Long March 3B/E"
+    match: {full_name: ["Long March 3B/E"]}
+    stands_for: variant
+    height_m: 56.3
+    core_dia_m: 3.35
+    taper: tube
+    top: {kind: fairing}
+    boosters: {shape: liquid_conical, count: 4, dia_m: 2.25, len_m: 16.1}
+    engines: {count: 4, pattern: quad}
+    stage1_len_m: 24.76
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: long-march-3b-launch    # internal #409: tools/launch-builder/longmarch3b.py
+    model_names: ["Long March 3B/E"]
+    not_in_feed: "no Long March 3B/E in the feed's next or last launches read on 2026-12-21; the name is Launch Library 2's own, from its launcher list read that day."
+    source: "Wikipedia Long March 3B read 2026-12-21 (citing CGWIC): 3B/E 56.3 m, 3.35 m core, first stage 24.76 m on four YF-21C chambers, four 2.25 m x 16.1 m boosters, second stage 12.92 m, third stage 12.38 m x 3.0 m on two YF-75. The configuration name is Launch Library 2's own (its launcher list, read 2026-12-21; it lists 3B, 3B/E and 3B/YZ-1). White: the launch photograph and the exhibit model on Commons"
+    note: "the fairing's size is not in the article; the model reads it off pictures and says so. `Long March 3B` and `3B/YZ-1` keep the procedural stack: no source read says which of them is the 56.3 m vehicle."
 
   - id: long-march-2f
     display: "Long March 2F"
@@ -1125,6 +1222,10 @@ observed:
   - {seen: "Vulcan VC2S", as: full_name, n: 1}
   - {seen: "Vulcan VC4S", as: full_name, n: 1}
   - {seen: "Vulcan VC6L", as: full_name, n: 1}
+  # read again 2026-12-21 (internal #409), the feed's next and last launches: three configurations the 2026-09-07 read did not have
+  - {seen: "Long March 2C", as: full_name, n: 1}
+  - {seen: "Long March 2D", as: full_name, n: 1}
+  - {seen: "H3-30", as: full_name, n: 1}
   - {seen: "ZERO", as: full_name, n: 1}
   - {seen: "Zéphyr", as: full_name, n: 1}
 

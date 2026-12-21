@@ -126,7 +126,11 @@ export const ROCKETS = [
       "boosters": "unknown",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "ariane-62-launch",
+    "model_names": [
+      "Ariane 62"
+    ]
   },
   {
     "id": "ariane-64",
@@ -160,7 +164,11 @@ export const ROCKETS = [
       "boosters": "unknown",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "ariane-64-launch",
+    "model_names": [
+      "Ariane 64"
+    ]
   },
   {
     "id": "ariane-6",
@@ -226,7 +234,11 @@ export const ROCKETS = [
       "body": "#22262B",
       "class": "inferred"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "electron-launch",
+    "model_names": [
+      "Electron"
+    ]
   },
   {
     "id": "neutron",
@@ -361,6 +373,43 @@ export const ROCKETS = [
     "class": "measured"
   },
   {
+    "id": "soyuz-2-1b-fregat",
+    "display": "Soyuz-2.1b with Fregat",
+    "match": {
+      "full_name": [
+        "Soyuz 2.1b Fregat-M"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 46.3,
+    "core_dia_m": 2.95,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing"
+    },
+    "boosters": {
+      "shape": "liquid_conical",
+      "count": 4,
+      "dia_m": 2.68,
+      "len_m": 19.6
+    },
+    "engines": {
+      "count": 4,
+      "pattern": "quad"
+    },
+    "livery": {
+      "body": "#9AA3AD",
+      "nose": "#EEF2F7",
+      "tail": "#D2743A",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "soyuz-2-fregat-launch",
+    "model_names": [
+      "Soyuz 2.1b Fregat-M"
+    ]
+  },
+  {
     "id": "vulcan",
     "display": "a Vulcan Centaur",
     "match": {
@@ -416,7 +465,11 @@ export const ROCKETS = [
       "pattern": "twin"
     },
     "livery": "unknown",
-    "class": "measured"
+    "class": "measured",
+    "model": "vulcan-vc2s-launch",
+    "model_names": [
+      "Vulcan VC2S"
+    ]
   },
   {
     "id": "vulcan-vc4s",
@@ -445,7 +498,11 @@ export const ROCKETS = [
       "pattern": "twin"
     },
     "livery": "unknown",
-    "class": "measured"
+    "class": "measured",
+    "model": "vulcan-vc4s-launch",
+    "model_names": [
+      "Vulcan VC4S"
+    ]
   },
   {
     "id": "vulcan-vc4l",
@@ -658,6 +715,75 @@ export const ROCKETS = [
       "class": "measured"
     },
     "class": "measured"
+  },
+  {
+    "id": "h3-22",
+    "display": "H3-22",
+    "match": {
+      "full_name": [
+        "H3-22"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 57.0,
+    "core_dia_m": 5.27,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing"
+    },
+    "boosters": {
+      "shape": "solid_slim",
+      "count": 2,
+      "dia_m": 2.5,
+      "len_m": 15.0
+    },
+    "engines": {
+      "count": 2,
+      "pattern": "twin"
+    },
+    "livery": {
+      "body": "#D2743A",
+      "boosters": "#EEF2F7",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "h3-22-launch",
+    "model_names": [
+      "H3-22"
+    ]
+  },
+  {
+    "id": "h3-30",
+    "display": "H3-30",
+    "match": {
+      "full_name": [
+        "H3-30"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 57.0,
+    "core_dia_m": 5.27,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing"
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 3,
+      "pattern": "unknown"
+    },
+    "livery": {
+      "body": "#D2743A",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "h3-30-launch",
+    "model_names": [
+      "H3-30"
+    ]
   },
   {
     "id": "sls",
@@ -905,7 +1031,8 @@ export const ROCKETS = [
     "display": "Long March 2D",
     "match": {
       "full_name": [
-        "Long March 2D/YZ-3"
+        "Long March 2D/YZ-3",
+        "Long March 2D"
       ]
     },
     "stands_for": "variant",
@@ -925,7 +1052,82 @@ export const ROCKETS = [
     },
     "stage1_len_m": 27.91,
     "livery": "unknown",
-    "class": "measured"
+    "class": "measured",
+    "model": "long-march-2d-launch",
+    "model_names": [
+      "Long March 2D"
+    ]
+  },
+  {
+    "id": "long-march-2c",
+    "display": "Long March 2C",
+    "match": {
+      "full_name": [
+        "Long March 2C"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 42.0,
+    "core_dia_m": 3.35,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 3.35
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 4,
+      "pattern": "quad"
+    },
+    "stage1_len_m": 25.72,
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-2c-launch",
+    "model_names": [
+      "Long March 2C"
+    ]
+  },
+  {
+    "id": "long-march-3b",
+    "display": "Long March 3B/E",
+    "match": {
+      "full_name": [
+        "Long March 3B/E"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 56.3,
+    "core_dia_m": 3.35,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing"
+    },
+    "boosters": {
+      "shape": "liquid_conical",
+      "count": 4,
+      "dia_m": 2.25,
+      "len_m": 16.1
+    },
+    "engines": {
+      "count": 4,
+      "pattern": "quad"
+    },
+    "stage1_len_m": 24.76,
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-3b-launch",
+    "model_names": [
+      "Long March 3B/E"
+    ]
   },
   {
     "id": "long-march-2f",

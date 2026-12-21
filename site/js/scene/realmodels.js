@@ -2292,7 +2292,8 @@ export function routeTitle(entry) {
  */
 // The launch models built here from published sizes and pictures (registry/models.yaml kind built-from-dimensions, internal #409): the card says so.
 // sls-launch is NASA's own files composed, so it has no `made`.
-const LAUNCH_MADE = { 'falcon9-launch': 'dimensions', 'falcon-heavy-launch': 'dimensions', 'starship-launch': 'dimensions', 'new-glenn-launch': 'dimensions', 'long-march-5-launch': 'dimensions' };
+const LAUNCH_MADE = { 'falcon9-launch': 'dimensions', 'falcon-heavy-launch': 'dimensions', 'starship-launch': 'dimensions', 'new-glenn-launch': 'dimensions', 'long-march-5-launch': 'dimensions',
+  'electron-launch': 'dimensions', 'long-march-2c-launch': 'dimensions', 'long-march-2d-launch': 'dimensions', 'long-march-3b-launch': 'dimensions', 'ariane-62-launch': 'dimensions', 'ariane-64-launch': 'dimensions', 'vulcan-vc2s-launch': 'dimensions', 'vulcan-vc4s-launch': 'dimensions', 'h3-22-launch': 'dimensions', 'h3-30-launch': 'dimensions', 'soyuz-2-fregat-launch': 'dimensions' };
 export function launchModelFor(record) {
   const id = record && record.klass === 'rocket' && record.meta ? record.meta.modelVariant : null;
   const row = id ? ROCKET_BY_ID[id] : null;
