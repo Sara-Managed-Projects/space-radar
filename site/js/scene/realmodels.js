@@ -219,6 +219,34 @@ export function fillSourcedTables(geo, cube) {
   for (const [form, list] of Object.entries(cube.CUBESAT_NORADS)) for (const n of list) CUBESAT_OF.set(n, CUBESATS[form]);
 }
 // b200-s5-ci: end
+// models/cn-gov: begin -- THE FAMILIES ROUTED BY CATALOGUE NUMBER (data/familyroutes.js). The table is fetched by wantFamilyRoutes(), which the
+// first hero that has no file of its own (scene/heroes.js) and the first card (ui/cards.js) call, never the boot and never the idle warm-up:
+// the first-visit and first-minute byte budgets (registry/budgets.yaml) have no room for routes a visitor may never look at. Until it is
+// here such a number has no family route, and the shape or card it had shows; then the file swaps in. Node callers (tests, tools) have it
+// with scene/sourcedtables.js. A family is [id, card name, made, generic, numbers]: the file is `${id}.glb`, the numbers ascending, each
+// the step from the one before in base 36, space-separated. A number realmodels.js routes itself keeps its own route.
+let familyAsked = null;
+let familyIn = false;
+export const familyRoutesIn = () => familyIn;
+export function unpackNorads(packed) {
+  let n = 0;
+  return packed.split(' ').map((step) => (n += parseInt(step, 36)));
+}
+export function fillFamilyRoutes(table) {
+  for (const [id, name, made, generic, packed] of table.FAMILIES) {
+    const entry = { colour: 'satellite', axes: 'app', file: `${id}.glb`, name, made };
+    if (generic) entry.generic = true;
+    for (const n of unpackNorads(packed)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, n)) REAL_MODELS.norad[n] = entry;
+  }
+  familyIn = true;
+}
+export function wantFamilyRoutes() {
+  return familyAsked || (familyAsked = import('../data/familyroutes.js').then(fillFamilyRoutes).catch((e) => {
+    familyAsked = null;
+    console.warn('the family routes did not load', e && e.message);
+  }));
+}
+// models/cn-gov: end
 /** The sourced CubeSat entry for a record, for the name routes below (Flock, Lemur, Starling) to prefer over their 3U build, or {} to leave them as they were. */
 const cubeResolve = (record) => {
   const meta = record && record.meta ? record.meta : {};
