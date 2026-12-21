@@ -46,7 +46,7 @@ import {
  article, typeWords, NAKED_EYE_LIMIT } from '../copy/en.js';
 import '../copy/en.later.js';
 import { sizeClause, lapClause } from './moonfacts.js'; // 0079 a3
-import { realModelFor, padVehicleShown } from '../scene/realmodels.js';
+import { realModelFor, padVehicleShown, familyRoutesIn, wantFamilyRoutes } from '../scene/realmodels.js';
 import '../scene/sourcedtables.js'; // b200-s5-ci: the sourced bus and CubeSat routes, before the first card
 import { MODEL_FRAMES } from '../data/modelframes.js';
 import { lawFor, ruleKey } from '../scene/attitude.js';
@@ -3716,6 +3716,8 @@ export function showCard(record, ctx, opts = {}) {
   current = { record, ctx, opts };
   subscribe(ctx);
   render(record, ctx, opts);
+  // models/cn-gov: the families routed by number (data/familyroutes.js) come with the first card, not at boot: said again once they are here
+  if (record && !familyRoutesIn()) wantFamilyRoutes().then(() => { if (current && current.record === record) render(record, ctx, opts); });
   if (!wasOpen) takeFocus();
   else if (host) {
     const heading = host.querySelector(`#${CARD_TITLE_ID}`) || host.querySelector(`#${CARD_LEAD_TITLE_ID}`);
