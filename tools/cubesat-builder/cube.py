@@ -78,7 +78,7 @@ def frame(m, x, y, z):
             m.add("rail", "body", RAIL, lib.box((ex * (x / 2 - RW / 2), ey * (y / 2 - RW / 2), 0), (RW, RW, z)))
             # the rail ends stand a hair proud: the dispenser's contact
             for ez in (-1, 1):
-                m.add("rail-end", "body", RAIL_D, lib.box((ex * (x / 2 - RW / 2), ey * (y / 2 - RW / 2), ez * (z / 2 + 0.0015)), (RW * 0.9, RW * 0.9, 0.003)))
+                m.add("rail-end", "body", RAIL_D, lib.box((ex * (x / 2 - RW / 2), ey * (y / 2 - RW / 2), ez * (z / 2 + 0.002)), (RW * 0.9, RW * 0.9, 0.004)))
     # the end plates: aluminium, with a recess frame
     for ez in (-1, 1):
         m.add("end-plate", "body", PLATE, lib.grid((0, 0, ez * (z / 2 + 0.0005)), (1, 0, 0) if ez > 0 else (0, 1, 0), (0, 1, 0) if ez > 0 else (1, 0, 0), x - 2 * RW, y - 2 * RW, 1, 1))
@@ -90,9 +90,9 @@ def fittings(m, x, y, z):
     """The +Z end: an aperture window with a baffle, a patch antenna, a sun sensor; the -Z end: a separation switch, a remove-before-flight pin socket, an access port."""
     zt = z / 2
     s = min(x, y)
-    m.add("aperture", "body", BLACK, lib.frustum((0, 0, zt), (0, 0, zt + 0.012), s * 0.22, s * 0.2, 20, open_top=True))  # open: the glass sits 6 mm down in it, no cap under the glass
+    m.add("aperture", "body", BLACK, lib.frustum((0, 0, zt), (0, 0, zt + 0.012), s * 0.22, s * 0.2, 20))
     m.add("aperture-baffle", "body", GREY, lib.frustum((0, 0, zt + 0.012), (0, 0, zt + 0.03), s * 0.21, s * 0.25, 20, caps=False))
-    m.add("aperture-glass", "body", "#243044", lib.disc((0, 0, zt + 0.006), (0, 0, 1), s * 0.205, 20))
+    m.add("aperture-glass", "body", "#243044", lib.frustum((0, 0, zt + 0.009), (0, 0, zt + 0.016), s * 0.19, s * 0.19, 20))  # a glass puck crossing the barrel's cap, its face 4 mm above it (an open barrel showed through its culled walls)
     m.add("sun-sensor", "body", BLACK, lib.box((s * 0.33, s * 0.33, zt + 0.003), (0.012, 0.012, 0.006)))
     m.add("patch", "body", GOLD, lib.box((-s * 0.27, s * 0.27, zt + 0.003), (0.03, 0.03, 0.004)))  # clear of the rail ends
     zb = -z / 2
