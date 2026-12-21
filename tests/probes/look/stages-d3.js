@@ -10,6 +10,7 @@ look.probe = 'stages-d3';
 const out = { stages: [], problems: [] };
 const urlOf = (path) => new URL(path, document.baseURI).href;
 const RM = await import(urlOf('./js/scene/realmodels.js'));
+await RM.wantFamilyRoutes(); // the stages are routed by number from data/familyroutes.js, which comes late
 const want = (new URLSearchParams(location.search).get('lookSubject') || '').trim();
 const MODELS = ['ariane5-esca', 'molniya-blok-l', 'ius-stage1', 'ius-stage2', 'titan-transtage', 'dcss-4m', 'dcss-5m', 'cz3-stage3'];
 out.sheets = [];

@@ -219,6 +219,34 @@ export function fillSourcedTables(geo, cube) {
   for (const [form, list] of Object.entries(cube.CUBESAT_NORADS)) for (const n of list) CUBESAT_OF.set(n, CUBESATS[form]);
 }
 // b200-s5-ci: end
+// models/cn-gov: begin -- THE FAMILIES ROUTED BY CATALOGUE NUMBER (data/familyroutes.js). The table is fetched by wantFamilyRoutes(), which the
+// first hero that has no file of its own (scene/heroes.js) and the first card (ui/cards.js) call, never the boot and never the idle warm-up:
+// the first-visit and first-minute byte budgets (registry/budgets.yaml) have no room for routes a visitor may never look at. Until it is
+// here such a number has no family route, and the shape or card it had shows; then the file swaps in. Node callers (tests, tools) have it
+// with scene/sourcedtables.js. A family is [id, card name, made, generic, numbers]: the file is `${id}.glb`, the numbers ascending, each
+// the step from the one before in base 36, space-separated. A number realmodels.js routes itself keeps its own route.
+let familyAsked = null;
+let familyIn = false;
+export const familyRoutesIn = () => familyIn;
+export function unpackNorads(packed) {
+  let n = 0;
+  return packed.split(' ').map((step) => (n += parseInt(step, 36)));
+}
+export function fillFamilyRoutes(table) {
+  for (const [id, name, made, generic, packed, stage] of table.FAMILIES.concat(table.STAGES || [])) {
+    const entry = { colour: stage ? 'rocket' : 'satellite', axes: 'app', file: `${id}.glb`, name, made, ...(stage && { build: 'stage', klass: ['rocket'] }) };
+    if (generic) entry.generic = true;
+    for (const n of unpackNorads(packed)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, n)) REAL_MODELS.norad[n] = entry;
+  }
+  familyIn = true;
+}
+export function wantFamilyRoutes() {
+  return familyAsked || (familyAsked = import('../data/familyroutes.js').then(fillFamilyRoutes).catch((e) => {
+    familyAsked = null;
+    console.warn('the family routes did not load', e && e.message);
+  }));
+}
+// models/cn-gov: end
 /** The sourced CubeSat entry for a record, for the name routes below (Flock, Lemur, Starling) to prefer over their 3U build, or {} to leave them as they were. */
 const cubeResolve = (record) => {
   const meta = record && record.meta ? record.meta : {};
@@ -232,12 +260,28 @@ const cubeResolve = (record) => {
 const KINEIS = { colour: 'satellite', name: 'Kinéis', made: 'dimensions', axes: 'app' };
 const QPS_SAR = { colour: 'satellite', name: 'QPS-SAR', made: 'dimensions', axes: 'app' };
 // b200-m3-mid: end
+// models-families-1: begin
+// What the routes of the families' first pass share (forge #174): spread, as the m3-mid block above does, to keep the boot graph small.
+const HAWK360 = { colour: 'satellite', name: 'HawkEye 360 (DEFIANT bus)', made: 'dimensions', axes: 'app' };
+const GRUS1 = { colour: 'satellite', name: 'GRUS-1', made: 'dimensions', axes: 'app' };
+const GRUS3 = { colour: 'satellite', name: 'GRUS-3', made: 'dimensions', axes: 'app' };
+const OG2 = { colour: 'satellite', name: 'ORBCOMM OG2', made: 'dimensions', axes: 'app' };
+// models-families-1: end
 
 // 0078 r14-m2: begin
 // Six communications craft by catalogue number (public #1121 to #1123, #1154 to #1156), written compactly because `realmodels.js` is read at boot and every route is the same six
 // fields: the catalogue name is `cat` + the suffix, as CelesTrak calls the number (the test lists them one by one), and the card says `name` + the suffix.
 const R14M2 = (file, cat, name, rows) => Object.fromEntries(rows.map(([n, s]) => [n, { file, colour: 'satellite', name: name + s, catalogue: cat + s, made: 'dimensions', axes: 'app' }]));
 // 0078 r14-m2: end
+// models-families-2: begin
+// What the routes of the families' second pass share (forge #174), spread to keep the boot graph small.
+const OG1 = { colour: 'satellite', name: 'ORBCOMM OG1', made: 'dimensions', axes: 'app' };
+const ION = { colour: 'satellite', name: 'ION Satellite Carrier', made: 'dimensions', axes: 'app' };
+const CENTI1 = { colour: 'satellite', name: 'CentiSpace-1 (test satellite)', made: 'dimensions', axes: 'app' };
+const CENTI2 = { colour: 'satellite', name: 'CentiSpace', made: 'dimensions', axes: 'app' };
+const TIANQI = { colour: 'satellite', name: 'Tianqi (50 kg series)', made: 'dimensions', axes: 'app' };
+const SHIPIN = { colour: 'satellite', name: 'Jilin-1 Shipin', made: 'dimensions', axes: 'app' };
+// models-families-2: end
 // 0078 r14-m3: begin
 // RELEASE 1.4.0, STAGE M3 (public #1095 to #1100, #1111, #1120): the routes of WGS, AEHF, MUOS, SBIRS GEO, AMSAT-OSCAR 7 and SWAS, BY NUMBER, with
 // the name CelesTrak gives each. The military shapes are drawn ONLY from pictures and numbers the US Air Force, Space Force and Navy and the makers
@@ -255,27 +299,6 @@ for (const [file, name, made, pre, rows] of [
   ['swas.glb', 'SWAS (Submillimeter Wave Astronomy Satellite)', '', '', [[25560, 'SWAS']]],
 ]) for (const [n, c] of rows) M3_ROUTES[n] = { file, colour: 'satellite', name, catalogue: pre + c, ...(made && { made }), axes: 'app' };
 // 0078 r14-m3: end
-// collection-d3: begin -- which flight left which stage (registry rows ariane5-esca, dcss-4m, dcss-5m). ARIANE5_ECA: every ARIANE 5 R/B launched from
-// 16 Nov 2005 (the first ECA in service) in CelesTrak's satellite catalogue of 20 Dec 2026, less the storable (EPS) stages of the GS flights of 21 Dec 2005,
-// 21 Dec 2007 and 12 Feb 2009 and of the ES flights (ATV and Galileo). DCSS: the Delta IV flights by configuration (Wikipedia 'Delta Cryogenic Second
-// Stage' and the lists of Delta IV launches): Medium and Medium+(4,2) carried the 4 m stage; Heavy and Medium+(5,x) the 5 m.
-const ARIANE5_ECA = new Set([28904, 28948, 29165, 29275, 29498, 29646, 30795, 31308, 32021, 32254, 32295, 32769, 33057, 33156, 33276, 33462, 34939, 35497,
-  35757, 35944, 36034, 36125, 36583, 36746, 36832, 37208, 37239, 37266, 37394, 37607, 37777, 37811, 38333, 38553, 38742, 38780, 38993, 39036, 39080,
-  39218, 39235, 39510, 39618, 40148, 40273, 40334, 40615, 40665, 40734, 40876, 40942, 41030, 41309, 41383, 41593, 41749, 41795, 41905, 41946, 42693,
-  42742, 42816, 42952, 43176, 43274, 43634, 43654, 43825, 44036, 44335, 44477, 44802, 45029, 45248, 46116, 49058, 49335, 50464, 52906, 53766, 54745,
-  56177, 57216]);
-const DCSS_4M = new Set([27555, 27692, 27876, 29156, 29250, 35492, 36412, 36586, 37754, 38834, 39534, 39742, 40102, 40535, 41746]);
-const DCSS_5M = new Set([28546, 32288, 33491, 36109, 37233, 38071, 38529, 39169, 41585, 47238, 57100, 59454]);
-const noradOf = (r) => Number((r && r.meta && (r.meta.noradId ?? r.meta.catalogueNumber)) ?? NaN);
-const STAGE_ESCA = { file: 'ariane5-esca.glb', name: 'an Ariane 5 ESC-A upper stage', generic: false, made: 'dimensions', axes: 'app' };
-const STAGE_DCSS4 = { file: 'dcss-4m.glb', name: 'a Delta IV second stage (4 m)', generic: false, made: 'dimensions', axes: 'app' };
-const STAGE_DCSS5 = { file: 'dcss-5m.glb', name: 'a Delta IV second stage (5 m)', generic: false, made: 'dimensions', axes: 'app' };
-function dcssFor(r) {
-  const n = noradOf(r);
-  return DCSS_4M.has(n) ? STAGE_DCSS4 : DCSS_5M.has(n) ? STAGE_DCSS5 : {};
-}
-// collection-d3: end
-
 export const REAL_MODELS = {
   // b200-m2-buses: begin -- the two tables of sourced families (scene/realmodels.js GEO_BUSES and CUBESATS above), listed here so that every file has a route that the registry
   // tests (tests/test_real_models.mjs) and scripts/check-model-reach.py can see; realModelFor() reads them through GEO_BUS_OF and CUBESAT_OF, by catalogue number, never by name.
@@ -339,7 +362,78 @@ export const REAL_MODELS = {
     100243: { file: 'qps-sar.glb', ...QPS_SAR, catalogue: 'QPS-SAR-13 (MIKURA-I)' }, // 2026-180A
     100401: { file: 'qps-sar.glb', ...QPS_SAR, catalogue: 'QPS-SAR-18 (SUSANOO-II)' }, // 2026-191A
     101257: { file: 'qps-sar.glb', ...QPS_SAR, catalogue: 'QPS-SAR-20 (WADATSUMI-II)' }, // 2026-247A
+    101385: { file: 'qps-sar.glb', ...QPS_SAR, catalogue: 'QPS-SAR-19 (YAMATSUMI-II)' }, // 2026-258A
     // b200-m3-mid: end
+    // models-families-1: begin
+    // THE FAMILIES' FIRST PASS (forge #174), by catalogue number with CelesTrak's name, never by name word, one number a line for scripts/check-model-reach.py.
+    // HawkEye 360 clusters 2 to 16, all on SFL's DEFIANT bus (the Pathfinder trio keeps hawkeye360-block1.glb, further down)
+    47502: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-2C' }, // 2021-006CT
+    47505: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-2A' }, // 2021-006CW
+    47508: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-2B' }, // 2021-006CZ
+    48931: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-3B' }, // 2021-059BE
+    48948: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-3C' }, // 2021-059BX
+    48957: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-3A' }, // 2021-059CG
+    52754: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-5C' }, // 2022-057Y
+    52756: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-5B' }, // 2022-057AA
+    52757: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-5A' }, // 2022-057AB
+    55324: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-6B' }, // 2023-011A
+    55326: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-6C' }, // 2023-011C
+    55327: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-6A' }, // 2023-011D
+    56191: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-7A' }, // 2023-054P
+    56193: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-7B' }, // 2023-054R
+    56200: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-7C' }, // 2023-054Y
+    59443: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-8A' }, // 2024-066B
+    59445: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-8B' }, // 2024-066D
+    59446: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-9A' }, // 2024-066E
+    59448: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-9C' }, // 2024-066G
+    59449: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-8C' }, // 2024-066H
+    59450: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-9B' }, // 2024-066J
+    60540: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-10A' }, // 2024-149CA
+    60545: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-10B' }, // 2024-149CF
+    60575: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-10C' }, // 2024-149DM
+    62379: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-11B' }, // 2024-247C
+    62381: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-11C' }, // 2024-247E
+    62382: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-11A' }, // 2024-247F
+    64621: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-12C' }, // 2025-138A
+    64622: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-12B' }, // 2025-138B
+    64623: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-12A' }, // 2025-138C
+    67392: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-13A' }, // 2026-004AF
+    67393: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-13C' }, // 2026-004AG
+    67396: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-13B' }, // 2026-004AK
+    68436: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-14B' }, // 2026-067W
+    68441: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-14C' }, // 2026-067AB
+    68448: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-14A' }, // 2026-067AJ
+    101119: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-15A' }, // 2026-237J
+    101120: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-15B' }, // 2026-237K
+    101121: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-15C' }, // 2026-237L
+    101144: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-16C' }, // 2026-239A
+    101145: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-16B' }, // 2026-239B
+    101146: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-16A' }, // 2026-239C
+    // Axelspace GRUS-1A to 1E
+    43890: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1A' }, // 2018-111Q
+    47933: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1C' }, // 2021-022B
+    47934: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1B' }, // 2021-022C
+    47935: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1E' }, // 2021-022D
+    47936: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1D' }, // 2021-022E
+    // Axelspace GRUS-3 and its forerunner GRUS-3α (the same 960 x 780 x 1 260 mm sheet)
+    64579: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3ALPHA' }, // 2025-135BD
+    69878: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3G' }, // 2026-156K
+    69885: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3A' }, // 2026-156S
+    69891: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3C' }, // 2026-156Y
+    69894: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3F' }, // 2026-156AB
+    69898: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3E' }, // 2026-156AF
+    69918: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3B' }, // 2026-156BB
+    69919: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3D' }, // 2026-156BC
+    // ORBCOMM Generation 2 (FM1xx); the first generation's FM04 to FM32 are held
+    40086: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM109' }, // 2014-040A
+    41182: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM110' }, // 2015-081D
+    41183: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM118' }, // 2015-081E
+    41184: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM112' }, // 2015-081F
+    41185: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM113' }, // 2015-081G
+    41187: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM108' }, // 2015-081J
+    41188: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM117' }, // 2015-081K
+    41189: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM116' }, // 2015-081L
+    // models-families-1: end
     // 0078 r14-m2: begin
     // thuraya (public #1123): 2 craft by number, from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('thuraya.glb', 'THURAYA', 'Thuraya', [[27825, '-2'], [32404, '-3']]),
@@ -354,6 +448,106 @@ export const REAL_MODELS = {
     // o3b-mpower (public #1156): 13 craft by number (F12 added 2026-12-10, it was the one missing), from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('o3b-mpower.glb', 'O3B MPOWER F', 'O3b mPOWER F', [[54755, '1'], [54756, '2'], [56367, '4'], [56368, '3'], [58346, '5'], [58347, '6'], [62362, '7'], [62363, '8'], [64866, '9'], [64867, '10'], [100686, '11'], [100687, '12'], [100688, '13']]),
     // 0078 r14-m2: end
+    // models-families-2: begin
+    // THE FAMILIES' SECOND PASS (forge #174), by catalogue number with CelesTrak's name, never by name word, one number a line for scripts/check-model-reach.py.
+    // ORBCOMM's first generation (MicroStar discs)
+    25118: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM06' }, // 1997-084G
+    25159: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM04' }, // 1998-007C
+    25415: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM19' }, // 1998-046C
+    25416: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM20' }, // 1998-046D
+    25481: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM27' }, // 1998-053G
+    25982: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM32' }, // 1999-065C
+    // D-Orbit's ION Satellite Carrier
+    47504: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-002' }, // 2021-006CV
+    50993: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-004' }, // 2022-002K
+    52761: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-006' }, // 2022-057AF
+    55051: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-008' }, // 2023-001AU
+    55060: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-007' }, // 2023-001BD
+    56192: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-010' }, // 2023-054Q
+    56957: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-011' }, // 2023-084AB
+    58300: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-013' }, // 2023-174AW
+    58469: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-015' }, // 2023-185H
+    60573: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-012' }, // 2024-149DK
+    62628: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-016' }, // 2025-009V
+    62630: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-014' }, // 2025-009X
+    63230: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-017' }, // 2025-052W
+    64545: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-020' }, // 2025-135T
+    64575: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-018' }, // 2025-135AZ
+    66682: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-022' }, // 2025-276S
+    67483: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-021' }, // 2025-276ED
+    68435: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-019 (ASTOUNDING ALEXANDRA)' }, // 2026-067V
+    69876: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-023' }, // 2026-156H
+    100917: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-026' }, // 2026-227AL
+    100919: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-024' }, // 2026-227AN
+    100925: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-025' }, // 2026-227AU
+    // CentiSpace-1 test satellites S1 to S6 (WN-100 bus)
+    43636: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S1' }, // 2018-075A
+    53757: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S3' }, // 2022-108A
+    53758: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S4' }, // 2022-108B
+    54020: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S5' }, // 2022-126A
+    54021: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S6' }, // 2022-126B
+    // CentiSpace production satellites: CENTISPACE-1 S7 to S16, CENTISPACE-2, CENTISPACE-1 GROUP 05
+    62576: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S7' }, // 2025-007B
+    62577: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S8' }, // 2025-007C
+    62578: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S9' }, // 2025-007D
+    62579: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S10' }, // 2025-007E
+    62580: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S11' }, // 2025-007F
+    62581: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S12' }, // 2025-007G
+    62582: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S13' }, // 2025-007H
+    62583: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S14' }, // 2025-007J
+    62584: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S15' }, // 2025-007K
+    62585: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S16' }, // 2025-007L
+    68350: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S1' }, // 2026-060A
+    68351: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S2' }, // 2026-060B
+    68352: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S3' }, // 2026-060C
+    68353: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S4' }, // 2026-060D
+    68354: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S5' }, // 2026-060E
+    68355: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S6' }, // 2026-060F
+    68356: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S7' }, // 2026-060G
+    68357: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S8' }, // 2026-060H
+    68358: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S9' }, // 2026-060J
+    68359: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S10' }, // 2026-060K
+    69582: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT A' }, // 2026-138A
+    69583: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT B' }, // 2026-138B
+    69584: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT C' }, // 2026-138C
+    69585: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT D' }, // 2026-138D
+    69586: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT E' }, // 2026-138E
+    69587: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT F' }, // 2026-138F
+    69588: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT G' }, // 2026-138G
+    69636: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT J' }, // 2026-138J
+    // Tianqi's 50 kg series: Tianqi 12 (photographed sibling Tianqi 11) and 16 to 40; Tianqi 3 (6U), 6 (SAST) and 14, 15 (another drawing) are not routed
+    48426: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-12' }, // 2021-039D
+    57792: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-21' }, // 2023-135A
+    57793: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-22' }, // 2023-135B
+    57794: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-23' }, // 2023-135C
+    57795: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-24' }, // 2023-135D
+    59909: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-25' }, // 2024-102A
+    59910: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-26' }, // 2024-102B
+    59911: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-27' }, // 2024-102C
+    59912: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-28' }, // 2024-102D
+    61195: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-29' }, // 2024-170A
+    61196: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-30' }, // 2024-170B
+    61197: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-31' }, // 2024-170C
+    61198: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-32' }, // 2024-170D
+    62365: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-33' }, // 2024-245A
+    62366: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-34' }, // 2024-245B
+    62367: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-35' }, // 2024-245C
+    62368: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-36' }, // 2024-245D
+    64058: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-16' }, // 2025-105A
+    64059: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-17' }, // 2025-105B
+    64060: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-18' }, // 2025-105C
+    64061: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-20' }, // 2025-105D
+    67476: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-37' }, // 2026-010A
+    67477: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-38' }, // 2026-010B
+    67478: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-39' }, // 2026-010C
+    67479: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-40' }, // 2026-010D
+    // Jilin-1 Shipin 04 to 08
+    43022: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 04' }, // 2017-074A
+    43023: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 05' }, // 2017-074B
+    43024: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 06' }, // 2017-074C
+    43159: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 07' }, // 2018-008E
+    43160: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 08' }, // 2018-008F
+    // models-families-2: end
     25544: { file: 'iss.glb', colour: 'station', name: 'International Space Station', catalogue: 'ISS (ZARYA)' },
     // NAUKA AND POISK ARE PARTS OF THE ISS, catalogued separately because they were launched
     // separately, and their elements track the station they are bolted to. Each used to be drawn as
@@ -1515,25 +1709,6 @@ export const REAL_MODELS = {
     'cz-4c r/b': { file: 'cz4-stage3.glb', build: 'stage', colour: 'rocket', name: 'a Long March 4C third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
     'sl-3 r/b': { file: 'vostok-blok-e.glb', build: 'stage', colour: 'rocket', name: 'a Vostok Blok E third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
     // b200-m2-buses: end
-    // collection-d3: begin -- COLLECTION D3 (21 Dec 2026): the spent stages most numerous in orbit that still wore the generic stage, built by
-    // tools/stage-builder/stages_d3.py from their published dimensions, with public photographs looked at (registry rows list them). Above `r/b` for the
-    // same reason as their neighbours, and gated to klass `rocket`. Where ONE catalogue name covers two different stages, the stage is chosen by catalogue
-    // number (`resolve`): ARIANE 5 R/B is the ESC-A only on the ECA flights (ARIANE5_ECA), and DELTA 4 R/B is the 4 m or the 5 m DCSS by flight
-    // (DCSS_4M, DCSS_5M); any other number keeps the generic stage. Blok DM-SL and Briz-KM wear the file of the stage they share their plan with, and
-    // their names say so.
-    'sl-6 r/b(2)': { file: 'molniya-blok-l.glb', build: 'stage', colour: 'rocket', name: 'a Molniya fourth stage (Blok L, ML or 2BL)', klass: ['rocket'], made: 'dimensions', axes: 'app' },
-    'ius r/b(1)': { file: 'ius-stage1.glb', build: 'stage', colour: 'rocket', name: 'an Inertial Upper Stage first stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
-    'ius r/b(2)': { file: 'ius-stage2.glb', build: 'stage', colour: 'rocket', name: 'an Inertial Upper Stage second stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
-    'transtage r/b': { file: 'titan-transtage.glb', build: 'stage', colour: 'rocket', name: 'a Titan III Transtage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
-    'cz-3a r/b': { file: 'cz3-stage3.glb', build: 'stage', colour: 'rocket', name: 'a Long March 3A third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
-    'cz-3b r/b': { file: 'cz3-stage3.glb', build: 'stage', colour: 'rocket', name: 'a Long March 3B third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
-    'cz-3c r/b': { file: 'cz3-stage3.glb', build: 'stage', colour: 'rocket', name: 'a Long March 3C third stage', klass: ['rocket'], made: 'dimensions', axes: 'app' },
-    'block dm-sl r/b': { file: 'blok-dm.glb', build: 'stage', colour: 'rocket', name: "a Blok DM-SL upper stage (Sea Launch's Blok DM, drawn as Proton's)", klass: ['rocket'], made: 'dimensions', axes: 'app' },
-    'breeze-km r/b': { file: 'breezem-core.glb', build: 'stage', colour: 'rocket', name: "a Briz-KM upper stage (drawn as the Briz-M's core, the same central block)", klass: ['rocket'], made: 'dimensions', axes: 'app' },
-    'ariane 5 r/b': { build: 'stage', colour: 'rocket', name: 'a spent rocket stage', klass: ['rocket'], generic: true, resolve: (r) => (ARIANE5_ECA.has(noradOf(r)) ? STAGE_ESCA : {}) },
-    'delta 4h r/b': { build: 'stage', colour: 'rocket', name: 'a spent rocket stage', klass: ['rocket'], generic: true, resolve: (r) => dcssFor(r) },
-    'delta 4 r/b': { build: 'stage', colour: 'rocket', name: 'a spent rocket stage', klass: ['rocket'], generic: true, resolve: (r) => dcssFor(r) },
-    // collection-d3: end
     'r/b': { build: 'stage', colour: 'rocket', name: 'a spent rocket stage', klass: ['rocket'], generic: true },
     'rocket body': { build: 'stage', colour: 'rocket', name: 'a spent rocket stage', klass: ['rocket'], generic: true },
     'upper stage': { build: 'stage', colour: 'rocket', name: 'a spent rocket stage', klass: ['rocket'], generic: true },
@@ -1818,6 +1993,16 @@ export const REAL_MODELS = {
     // A FILE since release 1.9.0 (public #1001): oneweb.glb, the first-generation Arrow box of eoPortal's 1 x 1 x 1.3 m with its two single-panel wings and its
     // two gateway dishes (registry row `oneweb`, kind `built-from-dimensions`; the wings' size is ours). Every ONEWEB name wears it: all 651 in the issue's feed are first generation. A later bus under this name would need its own file.
     oneweb: { build: 'oneweb', file: 'oneweb.glb', colour: 'satellite', name: 'a OneWeb broadband satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' },
+    // models-megacon-1: begin
+    // AMAZON LEO (Project Kuiper until November 2025; internal #75, #886): kuiper.glb, built in code (tools/flatbox-builder/kuiper.py)
+    // from Amazon's own renders of the stowed craft on its dispensers and the deployed layout the brightness study arXiv:2601.07708
+    // drew from Amazon's images and videos (a trapezoidal chassis, three antenna panels unfolded into one nadir face, ONE array on a
+    // mast). Amazon has published no size and no picture of a deployed craft, so every metre is ours (registry row `kuiper`, made
+    // `renders`). Every KUIPER-n is a production craft: the two 2023 prototypes are named KUIPERSAT, which this word does not match,
+    // and both were lowered out of orbit in 2024. 427 records on 2026-12-21, one 23 kB file
+    // of 1 860 triangles and 6 colours, cloned from one cached parse by the pool (heroes.js, at most sixteen at once).
+    kuiper: { file: 'kuiper.glb', colour: 'satellite', name: 'an Amazon Leo (Kuiper) satellite', klass: ['satellite'], generic: true, made: 'renders', axes: 'app' },
+    // models-megacon-1: end
     // A FILE FOR THE FIRST GENERATION since batch five (2026-10-13; public #1000), behind the SAME
     // launch-year gate, which is untouched: starlink-v1.glb, built in code from the bus and array
     // sizes of SpaceX's FCC filing of October 2022 as J. McDowell tabulates it (V1.5: 2.8 x 1.3 m

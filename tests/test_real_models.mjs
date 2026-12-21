@@ -28,7 +28,7 @@ const { REAL_MODELS, realModelFor } = await import(pathToFileURL(join(ROOT, 'sit
 // D1 (debris): a fragment keeps the debris shape -- the procedural shard or one of the fragment files (data/debrispieces.js), never a ship's file.
 const debrisShape = (e) => e === null || !!(e && e.piece && /^debris-/.test(String(e.file)));
 
-await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href); // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
+await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady; // and the families routed by number (models/cn-gov), which Node gets at once // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
 
 // --- the registry's rows ---------------------------------------------------------------------------
 const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
@@ -91,10 +91,6 @@ for (const year of [2020, 2025]) {
 for (const [name, year] of [['NAVSTAR 56 (USA 180)', 2004], ['NAVSTAR 71 (USA 256)', 2014], ['NAVSTAR 81 (USA 319)', 2021], ['GSAT0210 (GALILEO 13)', 2016], ['QZS-2 (MICHIBIKI-2)', 2017], ['IRNSS-1B', 2014],
   ['QZS-1R (MICHIBIKI-1R)', 2021], ['QZS-3 (MICHIBIKI-3)', 2017], ['QZS-7 (MICHIBIKI-7)', 2026], ['GSAT0101 (GALILEO-PFM)', 2011]]) { // release 1.8.0: the files of internal #751
   routes.push({ table: 'named', key: `${name}@${year}`, entry: realModelFor({ id: `nav-${name}`, name, klass: 'satellite', layer: 'active', meta: { noradId: 99200, launchYear: year } }) });
-}
-// D3 (spent stages): ARIANE 5 R/B and DELTA 4 R/B pick a stage by catalogue number; each answer is a route here.
-for (const [name, norad] of [['ARIANE 5 R/B', 39510], ['DELTA 4 R/B', 40535], ['DELTA 4H R/B', 32288]]) {
-  routes.push({ table: 'byNumber', key: `${name}#${norad}`, entry: realModelFor({ id: `sat-${norad}`, name, klass: 'rocket', layer: 'active', meta: { noradId: norad } }) });
 }
 // D1 (debris): a fragment picks one of the eleven piece files by its number (data/debrispieces.js); each piece is a route here.
 {
@@ -803,12 +799,36 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   // the catalogue's own name, with the family in the "drawn" line
   for (const [norad, name, drawn] of [[41866, 'GOES 16', 'a GOES weather satellite'], [51850, 'GOES 18', 'a GOES weather satellite'], [36411, 'EWS-G2 (GOES 15)', 'a GOES weather satellite'],
     [19548, 'TDRS 3', 'a Tracking and Data Relay Satellite'], [42915, 'TDRS 13', 'a Tracking and Data Relay Satellite'], [8820, 'LAGEOS 1', 'LAGEOS'], [22195, 'LAGEOS 2', 'LAGEOS'],
-    [60084, 'KINEIS-1A', 'Kinéis'], [32258, 'WGS F1 (USA 195)', 'WGS (Wideband Global SATCOM)'], [38755, 'SPOT 6', 'SPOT 6 / SPOT 7'], [2802, 'SL-8 R/B', 'a Kosmos-3M second stage', 'rocket']]) {
+    [60084, 'KINEIS-1A', 'Kinéis'], [47505, 'HAWK-2A', 'HawkEye 360 (DEFIANT bus)'], [43890, 'GRUS-1A', 'GRUS-1'], [69885, 'GRUS-3A', 'GRUS-3'], [40086, 'ORBCOMM FM109', 'ORBCOMM OG2'],
+    [32258, 'WGS F1 (USA 195)', 'WGS (Wideband Global SATCOM)'], [38755, 'SPOT 6', 'SPOT 6 / SPOT 7'], [2802, 'SL-8 R/B', 'a Kosmos-3M second stage', 'rocket']]) {
     const r = sat(norad, name, name.endsWith('R/B') ? 'rocket' : 'satellite');
     const got = realModelFor(r);
     check(displayName(r) === name && labelName(r) === name, `${name} is titled by its own name on the card and the label (card "${displayName(r)}", label "${labelName(r)}")`);
     check(got && got.name === drawn, `${name}: the family's name is what is drawn ("${got && got.name}")`);
   }
+  // the families' first pass (forge #174): each family's own file, by catalogue number; the HawkEye Pathfinder keeps its own, OG1 has none
+  for (const [norad, name, file] of [[47505, 'HAWK-2A', 'hawkeye360-defiant.glb'], [101146, 'HAWK-16A', 'hawkeye360-defiant.glb'], [43765, 'HAWK-A', 'hawkeye360-block1.glb'],
+    [43890, 'GRUS-1A', 'grus-1.glb'], [64579, 'GRUS-3ALPHA', 'grus-3.glb'], [69919, 'GRUS-3D', 'grus-3.glb'], [41189, 'ORBCOMM FM116', 'orbcomm-og2.glb'],
+    [101385, 'QPS-SAR-19 (YAMATSUMI-II)', 'qps-sar.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
+  }
+  check(!(realModelFor(sat(25415, 'ORBCOMM FM19')) || {}).file?.startsWith('orbcomm-og2'), 'ORBCOMM FM19, a first-generation craft, does not wear orbcomm-og2.glb');
+  // the families' second pass (forge #174): each family's own file by catalogue number; the craft of another build are not routed to it
+  for (const [norad, name, file] of [[25118, 'ORBCOMM FM06', 'orbcomm-og1.glb'], [47504, 'ION SCV-002', 'ion-scv.glb'], [43636, 'CENTISPACE-1 S1', 'centispace-1.glb'],
+    [62576, 'CENTISPACE-1 S7', 'centispace-2.glb'], [57795, 'TIANQI-24', 'tianqi.glb'], [43022, 'JILIN-1 04', 'jilin1-shipin.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
+  }
+  for (const [norad, name, file] of [[46810, 'TIANQI-6', 'tianqi.glb'], [41914, 'JILIN-1 03', 'jilin1-shipin.glb']]) {
+    check(!(realModelFor(sat(norad, name)) || {}).file?.startsWith(file.replace('.glb', '')), `${name}, another build, does not wear ${file}`);
+  }
+  // models-megacon-1 (internal #75, #886): every KUIPER-n wears kuiper.glb, made from the maker's renders; the prototypes' KUIPERSAT does not match
+  for (const [norad, name, year] of [[63724, 'KUIPER-00008', 2025], [64000, 'KUIPER-00120', 2025], [101300, 'KUIPER-00726', 2026]]) {
+    const got = realModelFor({ ...sat(norad, name), meta: { noradId: norad, launchYear: year } });
+    check(got && got.file === 'kuiper.glb' && got.made === 'renders' && got.axes === 'app' && got.generic === true && got.name === 'an Amazon Leo (Kuiper) satellite', `${name} wears kuiper.glb as the kind of thing: ${JSON.stringify(got)}`);
+  }
+  check(!(realModelFor(sat(58000, 'KUIPERSAT-1')) || {}).file?.startsWith('kuiper'), 'the 2023 prototype KUIPERSAT-1 does not wear the production file');
   // one object, one route: the name a person uses still titles it
   for (const [norad, name, title] of [[25544, 'ISS (ZARYA)', 'International Space Station'], [20580, 'HST', 'Hubble Space Telescope'], [39084, 'LANDSAT 8', 'Landsat 8']]) {
     check(displayName(sat(norad, name)) === title, `${name} is still titled "${title}" (got "${displayName(sat(norad, name))}")`);
