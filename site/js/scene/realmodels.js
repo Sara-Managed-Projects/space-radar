@@ -232,6 +232,13 @@ const cubeResolve = (record) => {
 const KINEIS = { colour: 'satellite', name: 'Kinéis', made: 'dimensions', axes: 'app' };
 const QPS_SAR = { colour: 'satellite', name: 'QPS-SAR', made: 'dimensions', axes: 'app' };
 // b200-m3-mid: end
+// models-families-1: begin
+// What the routes of the families' first pass share (forge #174): spread, as the m3-mid block above does, to keep the boot graph small.
+const HAWK360 = { colour: 'satellite', name: 'HawkEye 360 (DEFIANT bus)', made: 'dimensions', axes: 'app' };
+const GRUS1 = { colour: 'satellite', name: 'GRUS-1', made: 'dimensions', axes: 'app' };
+const GRUS3 = { colour: 'satellite', name: 'GRUS-3', made: 'dimensions', axes: 'app' };
+const OG2 = { colour: 'satellite', name: 'ORBCOMM OG2', made: 'dimensions', axes: 'app' };
+// models-families-1: end
 
 // 0078 r14-m2: begin
 // Six communications craft by catalogue number (public #1121 to #1123, #1154 to #1156), written compactly because `realmodels.js` is read at boot and every route is the same six
@@ -318,7 +325,78 @@ export const REAL_MODELS = {
     100243: { file: 'qps-sar.glb', ...QPS_SAR, catalogue: 'QPS-SAR-13 (MIKURA-I)' }, // 2026-180A
     100401: { file: 'qps-sar.glb', ...QPS_SAR, catalogue: 'QPS-SAR-18 (SUSANOO-II)' }, // 2026-191A
     101257: { file: 'qps-sar.glb', ...QPS_SAR, catalogue: 'QPS-SAR-20 (WADATSUMI-II)' }, // 2026-247A
+    101385: { file: 'qps-sar.glb', ...QPS_SAR, catalogue: 'QPS-SAR-19 (YAMATSUMI-II)' }, // 2026-258A
     // b200-m3-mid: end
+    // models-families-1: begin
+    // THE FAMILIES' FIRST PASS (forge #174), by catalogue number with CelesTrak's name, never by name word, one number a line for scripts/check-model-reach.py.
+    // HawkEye 360 clusters 2 to 16, all on SFL's DEFIANT bus (the Pathfinder trio keeps hawkeye360-block1.glb, further down)
+    47502: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-2C' }, // 2021-006CT
+    47505: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-2A' }, // 2021-006CW
+    47508: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-2B' }, // 2021-006CZ
+    48931: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-3B' }, // 2021-059BE
+    48948: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-3C' }, // 2021-059BX
+    48957: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-3A' }, // 2021-059CG
+    52754: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-5C' }, // 2022-057Y
+    52756: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-5B' }, // 2022-057AA
+    52757: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-5A' }, // 2022-057AB
+    55324: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-6B' }, // 2023-011A
+    55326: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-6C' }, // 2023-011C
+    55327: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-6A' }, // 2023-011D
+    56191: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-7A' }, // 2023-054P
+    56193: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-7B' }, // 2023-054R
+    56200: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-7C' }, // 2023-054Y
+    59443: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-8A' }, // 2024-066B
+    59445: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-8B' }, // 2024-066D
+    59446: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-9A' }, // 2024-066E
+    59448: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-9C' }, // 2024-066G
+    59449: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-8C' }, // 2024-066H
+    59450: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-9B' }, // 2024-066J
+    60540: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-10A' }, // 2024-149CA
+    60545: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-10B' }, // 2024-149CF
+    60575: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-10C' }, // 2024-149DM
+    62379: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-11B' }, // 2024-247C
+    62381: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-11C' }, // 2024-247E
+    62382: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-11A' }, // 2024-247F
+    64621: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-12C' }, // 2025-138A
+    64622: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-12B' }, // 2025-138B
+    64623: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-12A' }, // 2025-138C
+    67392: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-13A' }, // 2026-004AF
+    67393: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-13C' }, // 2026-004AG
+    67396: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-13B' }, // 2026-004AK
+    68436: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-14B' }, // 2026-067W
+    68441: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-14C' }, // 2026-067AB
+    68448: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-14A' }, // 2026-067AJ
+    101119: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-15A' }, // 2026-237J
+    101120: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-15B' }, // 2026-237K
+    101121: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-15C' }, // 2026-237L
+    101144: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-16C' }, // 2026-239A
+    101145: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-16B' }, // 2026-239B
+    101146: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-16A' }, // 2026-239C
+    // Axelspace GRUS-1A to 1E
+    43890: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1A' }, // 2018-111Q
+    47933: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1C' }, // 2021-022B
+    47934: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1B' }, // 2021-022C
+    47935: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1E' }, // 2021-022D
+    47936: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1D' }, // 2021-022E
+    // Axelspace GRUS-3 and its forerunner GRUS-3α (the same 960 x 780 x 1 260 mm sheet)
+    64579: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3ALPHA' }, // 2025-135BD
+    69878: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3G' }, // 2026-156K
+    69885: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3A' }, // 2026-156S
+    69891: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3C' }, // 2026-156Y
+    69894: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3F' }, // 2026-156AB
+    69898: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3E' }, // 2026-156AF
+    69918: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3B' }, // 2026-156BB
+    69919: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3D' }, // 2026-156BC
+    // ORBCOMM Generation 2 (FM1xx); the first generation's FM04 to FM32 are held
+    40086: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM109' }, // 2014-040A
+    41182: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM110' }, // 2015-081D
+    41183: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM118' }, // 2015-081E
+    41184: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM112' }, // 2015-081F
+    41185: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM113' }, // 2015-081G
+    41187: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM108' }, // 2015-081J
+    41188: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM117' }, // 2015-081K
+    41189: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM116' }, // 2015-081L
+    // models-families-1: end
     // 0078 r14-m2: begin
     // thuraya (public #1123): 2 craft by number, from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('thuraya.glb', 'THURAYA', 'Thuraya', [[27825, '-2'], [32404, '-3']]),

@@ -1195,6 +1195,23 @@ built from public references; no picture is in any file. Sizes as in their secti
 | `kompsat-5.glb` | the three pictures already in its row: KARI's painting (KOGL Type 1), ImpMK's photograph of the structural-thermal model (CC0) and Hunini's photograph of the Jeju model (CC BY-SA 3.0, looked at only) (read 2026-12-21) | as listed |
 | `irnss.glb` | ISRO's drawing already in its row (GODL-India) (read 2026-12-21) | GODL-India |
 
+### The families' first pass (2026-12-21, forge #174)
+
+Four new files for four families of the mid-size list that had no model of their own, built in code (`tools/flatbox-builder/`)
+from published sizes and public references. Every picture was LOOKED AT ONLY; no picture is in any file. Each row in
+`registry/models.yaml` gives every number, where it was read and what is ours; each card says "shape built from published
+dimensions and pictures; details simplified".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `hawkeye360-defiant.glb` | HawkEye 360 clusters 2 to 16 on SFL's DEFIANT bus: a 0.32 x 0.32 x 0.40 m box, two hinged cell panels, a big round patch antenna, a long whip | SFL's DEFIANT data sheet (NASA Rapid IV catalogue, facts); SFL's and HawkEye 360's renderings (<https://sflmissions.com/wp-content/uploads/hawkeye360Constellation.webp>, <https://www.eoportal.org/satellite-missions/hawkeye-360>), looked at only (read 2026-12-21) | the shape is this project's |
+| `grus-1.glb` | Axelspace's GRUS-1: a 600 x 600 x 800 mm aluminium box with cells on its four long faces and a black funnel | Axelspace's GRUS-1 mission sheet (<https://www.axelspace.com/assets/pdf/missions/grus1_en.pdf>, facts; its photograph looked at only) (read 2026-12-21) | the shape is this project's |
+| `grus-3.glb` | Axelspace's GRUS-3 and GRUS-3α: a 960 x 780 x 1 260 mm box of the same kind | Axelspace's GRUS-3 and GRUS-3α sheets (<https://www.axelspace.com/assets/pdf/missions/grus-3_en.pdf>, <https://www.axelspace.com/assets/pdf/missions/grus-3%CE%B1_en.pdf>) and eoPortal's pictures (<https://www.eoportal.org/satellite-missions/grus-3>), looked at only (read 2026-12-21) | the shape is this project's |
+| `orbcomm-og2.glb` | ORBCOMM Generation 2: a gold-foil body with a white radiator, one wing of three panels, a 3.2 m open lattice antenna boom | Wikipedia's OG2 infobox (facts); SNC's rendering as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/orbcomm-2.htm>), looked at only (read 2026-12-21) | the shape is this project's |
+
+**Credit line:**
+`3D model: built by Space Radar from published dimensions (SFL's DEFIANT data sheet; Axelspace's mission sheets; ORBCOMM OG2's published mass and power); layout read from renderings and photographs that were looked at only (SFL, HawkEye 360, Axelspace, SNC)`
+
 ## 3b-9. Four more built from dimensions — MetOp, XMM-Newton, TerraSAR-X, StriX (2026-10-13)
 
 The seventh batch: two European craft that had no shape of their own, and two radar satellites
