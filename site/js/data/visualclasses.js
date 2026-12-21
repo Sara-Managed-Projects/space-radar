@@ -161,7 +161,8 @@ export const VISUAL_CLASSES = [
 "moon-telesto",
 "moon-calypso",
 "moon-helene",
-"moon-hyperion"
+"moon-hyperion",
+"moon-phoebe"
 ]
 }
 },
@@ -259,6 +260,8 @@ export const VISUAL_CLASSES = [
 "asteroid-mithra",
 "asteroid-golevka",
 "asteroid-1996hw1",
+"asteroid-pallas",
+"asteroid-phaethon",
 "smallbody-spinning-top",
 "smallbody-contact-binary",
 "smallbody-elongated",

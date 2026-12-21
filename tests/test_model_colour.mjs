@@ -288,6 +288,7 @@ assert.equal(colourRoute(root([])), 'class', 'a model with no materials keeps th
   // D1 (debris): a fragment picks one of the piece files by its number (data/debrispieces.js debrisPieceFor), not by a table row.
   { const sb = readFileSync(join(ROOT, 'site/js/data/smallbodies.js'), 'utf8'); for (const m of sb.matchAll(/file: '([A-Za-z0-9_.-]+\.glb)'/g)) routed.add(m[1]); } // A1
   { const dp = readFileSync(join(ROOT, 'site/js/data/debrispieces.js'), 'utf8'); for (const m of dp.matchAll(/file: '([A-Za-z0-9_.-]+\.glb)'/g)) routed.add(m[1]); }
+  { const ss = readFileSync(join(ROOT, 'site/js/data/smallshapes.js'), 'utf8'); for (const m of ss.matchAll(/file: '([A-Za-z0-9_.-]+\.glb)'/g)) routed.add(m[1]); } // layers-3: name routes loaded with scene/sourcedtables.js
   const shipped = readdirSync(join(ROOT, 'site/models')).filter((n) => n.endsWith('.glb'));
   const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
   const UNROUTED_ON_PURPOSE = {

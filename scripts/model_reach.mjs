@@ -67,7 +67,8 @@ for (const r of records) {
 // Every file a route names, whether or not today's data has an object for it (a craft that left the list is routed and reaches
 // nothing): read as text from the routing file, the way scripts/check-model-reach.py reads it, because some routes are built by helpers.
 const routing = readFileSync(join(ROOT, 'site/js/scene/realmodels.js'), 'utf8')
-  + readFileSync(join(ROOT, 'site/js/data/geobuses.js'), 'utf8') + readFileSync(join(ROOT, 'site/js/data/cubesats.js'), 'utf8');
+  + readFileSync(join(ROOT, 'site/js/data/geobuses.js'), 'utf8') + readFileSync(join(ROOT, 'site/js/data/cubesats.js'), 'utf8')
+  + readFileSync(join(ROOT, 'site/js/data/smallshapes.js'), 'utf8'); // layers-3
 const routed = [...new Set([...routing.matchAll(/['"`]([a-z0-9][a-z0-9.-]*\.glb)['"`]/g)].map((m) => m[1]))].sort();
 // The Moments (moments/shelf.js): the model ids each story stages, {modelId: [momentId, ...]}.
 const moments = {};

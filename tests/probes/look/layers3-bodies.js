@@ -1,0 +1,106 @@
+// layers3-bodies: THE SMALL BODIES OF BATCH LAYERS-3 IN THEIR PUBLISHED SHAPES (data/smallshapes.js; forge #65, #66): Phoebe (Gaskell's
+// Cassini model), 2 Pallas (Marsset et al. 2020, DAMIT) and 3200 Phaethon (Hanus et al., DAMIT, convex).
+//   1. a contact sheet per file, drawn by the app's own loader and tint into a canvas laid over the page: four sides (azimuth 30, 120,
+//      210, 300) and two close-ups;
+//   2. (not with subject=sheet) the records themselves on the map, selected as a tap selects, the clock held at 2026-10-15 12:00 UTC,
+//      once the file has replaced the stand-in, with the card's text in the summary.
+//   gh workflow run look.yml --ref <branch> -f probe=layers3-bodies -f ref=<branch> -f subject=sheet -f width=1600 -f height=1000
+look.probe = 'layers3-bodies';
+const out = { sheets: [], bodies: [], problems: [] };
+const urlOf = (path) => new URL(path, document.baseURI).href;
+const subject = new URLSearchParams(location.search).get('lookSubject') || '';
+const { SMALL_SHAPES } = await import(urlOf('./js/data/smallshapes.js'));
+const RM = await import(urlOf('./js/scene/realmodels.js'));
+await import(urlOf('./js/scene/sourcedtables.js'));
+
+if (subject !== 'app') {
+  try {
+    const THREE = await import(urlOf('./vendor/three.module.min.js'));
+    const M = await import(urlOf('./js/scene/models.js'));
+    const W = 420, H = 420, CW = 380, CH = 380;
+    const canvas = document.createElement('canvas');
+    canvas.width = W * 2 + CW; canvas.height = H * 2;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(canvas.width, canvas.height, false);
+    renderer.setScissorTest(true);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#0b0e14');
+    M.setSunDirection(new THREE.Vector3(0.6, 0.5, 0.62));
+    const sun = new THREE.DirectionalLight(0xfff4e6, 3.0);
+    sun.position.set(0.6, 0.5, 0.62).multiplyScalar(100);
+    scene.add(sun, new THREE.AmbientLight(0x2a3550, 0.35));
+    const img = document.createElement('img');
+    Object.assign(img.style, { position: 'fixed', left: '0', top: '0', zIndex: 99999, background: '#0b0e14', maxWidth: '100vw', maxHeight: '100vh' });
+    const label = document.createElement('div');
+    Object.assign(label.style, { position: 'fixed', left: '8px', bottom: '8px', zIndex: 100000, color: '#cfd6e0', font: '14px system-ui, sans-serif' });
+    document.body.append(img, label);
+    for (const [key, entry] of Object.entries(SMALL_SHAPES)) {
+      const loaded = await RM.loadRealModel(entry);
+      if (!loaded) { out.problems.push(`${key}: did not load`); continue; }
+      const obj = loaded.clone(true);
+      scene.add(obj);
+      const box = new THREE.Box3().setFromObject(obj);
+      const size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
+      const cam = new THREE.PerspectiveCamera(12, W / H, 0.001, 1000);
+      const view = (az, el, span, aspect) => {
+        cam.aspect = aspect; cam.updateProjectionMatrix();
+        const d = (span / 2) / Math.tan((cam.fov * Math.PI) / 360) * 1.08;
+        const a = (az * Math.PI) / 180, e = (el * Math.PI) / 180;
+        cam.position.set(mid.x + d * Math.cos(e) * Math.sin(a), mid.y + d * Math.sin(e), mid.z + d * Math.cos(e) * Math.cos(a));
+        cam.lookAt(mid);
+      };
+      const big = Math.max(size.x, size.y, size.z) * 1.05;
+      const cells = [];
+      [30, 120, 210, 300].forEach((az, i) => cells.push({ x: (i % 2) * W, y: (1 - Math.floor(i / 2)) * H, w: W, h: H, az, el: [15, 15, -20, 40][i], span: big }));
+      cells.push({ x: 2 * W, y: 2 * H - CH, w: CW, h: CH, az: 40, el: 12, span: big * 0.5 });
+      cells.push({ x: 2 * W, y: 2 * H - 2 * CH - 30, w: CW, h: CH, az: 220, el: -18, span: big * 0.5 });
+      renderer.setViewport(0, 0, canvas.width, canvas.height); renderer.setScissor(0, 0, canvas.width, canvas.height);
+      renderer.setClearColor('#0b0e14'); renderer.clear();
+      M.setPlanetShine(null, null, 0); M.setEarthLight(null, 0);
+      for (const c of cells) {
+        view(c.az, c.el, c.span, c.w / c.h);
+        renderer.setViewport(c.x, c.y, c.w, c.h);
+        renderer.setScissor(c.x, c.y, c.w, c.h);
+        renderer.render(scene, cam);
+      }
+      scene.remove(obj);
+      img.src = canvas.toDataURL('image/png');
+      await new Promise((r) => { img.onload = r; setTimeout(r, 3000); });
+      let tris = 0;
+      obj.traverse((n) => { if (n.isMesh && n.geometry) { const g = n.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
+      label.textContent = `${entry.file}  ${entry.name}  ${Math.round(tris)} triangles  tint ${entry.tint}  (azimuth 30, 120, 210, 300 at elevation 15, 15, -20, 40; two close-ups)`;
+      out.sheets.push({ key, file: entry.file, tris: Math.round(tris), size: [size.x, size.y, size.z].map((v) => +v.toFixed(3)) });
+      await shot(`sheet-${key}`, label.textContent, 800);
+    }
+    img.remove(); label.remove(); renderer.dispose();
+  } catch (e) { out.problems.push('sheets: ' + (e && e.stack || e)); }
+}
+
+if (subject !== 'sheet') {
+  const cardText = () => { const n = [...document.querySelectorAll('[class*="sr-card"]')].find((e) => e.offsetParent && e.innerText && e.innerText.trim().length > 20); return n ? n.innerText.replace(/\s+/g, ' ').slice(0, 900) : ''; };
+  sr.clock.goTo(Date.UTC(2026, 9, 15, 12, 0, 0));
+  sr.clock.setPaused(true);
+  for (const id of ['moons', 'asteroids']) { try { if (!sr.isLayerOn(id)) sr.setLayerOn(id, true); } catch (e) { look.warns.push(`probe: ${id}: ${e}`); } }
+  await until(() => (sr.recordsFor('moons') || []).length > 100 && (sr.recordsFor('asteroids') || []).length > 3, 90000, 500);
+  for (const [id, layer] of [['phoebe', 'moons'], ['asteroid-3200', 'asteroids'], ['asteroid-2', 'asteroids']]) {
+    const rec = sr.recordById(id) || (sr.recordsFor(layer) || []).find((r) => r.id === id);
+    if (!rec) { out.bodies.push({ id, onMap: false }); continue; } // Pallas is a row of the stand-in sample only
+    let upgraded = false;
+    const onUp = (e) => { if (e.detail && e.detail.id === rec.id) upgraded = true; };
+    window.addEventListener('sr:model-upgraded', onUp);
+    sr.select(rec, { fly: true, undo: false });
+    await sleep(10000);
+    await until(() => upgraded, 60000, 500);
+    window.removeEventListener('sr:model-upgraded', onUp);
+    await sleep(2000);
+    const route = RM.realModelFor(rec) || {};
+    out.bodies.push({ id, name: rec.name, onMap: true, file: route.file || null, upgraded, card: cardText() });
+    if (!upgraded) out.problems.push(`${rec.name}: the file did not replace the stand-in in a minute`);
+    await shot(`app-${id}`, `${rec.name} on the map: ${route.file || 'no file'}`, 500);
+  }
+  sr.clock.live();
+}
+
+const fail = out.problems.length ? out.problems.join('; ') : undefined;
+return finish({ ...out, fail });

@@ -13,3 +13,9 @@ import * as CUBE from '../data/cubesats.js';
 import { fillSourcedTables } from './realmodels.js';
 
 fillSourcedTables(GEO, CUBE);
+// models/layers-3: begin -- the small bodies with their own published shapes (data/smallshapes.js, whose head says why it is not in the boot graph):
+// each key goes into the name routes unless realmodels.js already names it.
+import { REAL_MODELS } from './realmodels.js';
+import { SMALL_SHAPES } from '../data/smallshapes.js';
+for (const [key, entry] of Object.entries(SMALL_SHAPES)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.named, key)) REAL_MODELS.named[key] = entry;
+// models/layers-3: end
