@@ -83,6 +83,7 @@ const DEFERRED = {
   'js/scene/sourcedtables.js': 'the sourced bus and CubeSat routes: ui/cards.js and scene/models.js import it',
   'js/data/geobuses.js': 'which bus a geostationary satellite flies: with scene/sourcedtables.js',
   'js/data/cubesats.js': 'which CubeSat form a catalogue number is: with scene/sourcedtables.js',
+  'js/data/familyroutes.js': 'the satellite families routed by catalogue number (models/cn-gov): with scene/sourcedtables.js',
   // b200-s5-ci: end
   'js/scene/exoface.js': 'a drawn face for a planet nobody has seen: scene/systems.js fetches it when a system\'s stage is entered',
   'js/scene/exostage.js': 'the plain star stage of an imagined world: main.js fetches it for `#imagine=`',
