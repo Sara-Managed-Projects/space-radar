@@ -160,11 +160,11 @@ def helix(m, base, axis, length, r, cup=None, label="helix", radome="#D9DBD6", b
 
 
 def array_wing(m, sgn, x0, n, plen, pw, cells, yoke=0.8, gap=0.05, cell_col="#2B4580", frame_col="#2A2D33", back_col="#3A3F48", line_col="#9AA3B2",
-               sada_col="#2A2D33", z=0.0, thick=0.03, label="panel"):
+               sada_col="#2A2D33", z=0.0, thick=0.03, label="panel", sada_r=0.13):
     """One wing out of the +/-X face at x0: a drive, an A-frame yoke, then n panels each a dark frame round a field of cells (the cells
     on +Y), the cell field cut by light lines (`cells` = across, along). Returns the tip's x."""
     s = sgn
-    m.add("sada", "body", sada_col, frustum((x0, 0, z), (x0 + s * 0.22, 0, z), 0.13, 0.11, 12))
+    m.add("sada", "body", sada_col, frustum((x0, 0, z), (x0 + s * 0.22, 0, z), sada_r, sada_r * 0.85, 12))
     xe = x0 + s * (0.22 + yoke)
     for k in (-1, 1):
         m.add("yoke", "body", frame_col, rod((x0 + s * 0.22, 0, z), (xe, 0, z + k * pw * 0.42), 0.025, 6))
