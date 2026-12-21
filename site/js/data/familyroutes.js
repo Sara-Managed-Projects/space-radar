@@ -115,4 +115,20 @@ export const FAMILIES = [
   ['yunhai-1-form', 'a SAST 800 kg environment satellite (Yunhai-1 form)', 'form', 1, 'wap 22q 776 38k'],
   // GCAT S54235 and S59343: SAST, SAST-3000, 1500 kg, 2.0 x 1.5 m; no picture found
   ['yunhai-3-form', 'a SAST-3000 satellite (Yunhai-3 form)', 'form', 1, '15uj 3xw'],
+  // GCAT 2025-103C = Nanchang hangkong 1 / Tianyi-35; one-off craft
+  ['tianyi-35-nchu', 'Tianyi-35 (NCHU-1)', 'dimensions', 0, '1df6'],
+  // GCAT 2025-103D = Nanchang hangkong 2 / Tianyi-42 (300 kg ?); Spacety: TY42 = Shenqi-2, the C-band SAR craft
+  ['tianyi-42-shenqi', 'Tianyi-42 (Shenqi-2)', 'dimensions', 0, '1df7'],
+  // GCAT: the COSPAR 'A' craft of each SJ-6 pair (2004-035A, 2006-046A, 2008-053A, 2010-051A, 2021-122A) are SAST, bus 'FY-1?', 1000 kg, 1.4/1.4/8.6 m; Gunter sj-6.htm gives the 1000 kg craft the FY-1 bus (it labels them 'B', same COSPAR ids). SJ-12 (36596, 2010-027A) has the identical GCAT entry (SAST, FY-1?, 1000 kg, 1.4/1.4/8.6 m) and is routed on that entry only.
+  ['shijian-6-large', 'Shijian-6 (large craft of the pair)', 'renders', 0, 'lx9 uc 30f 2gk g7 9v2'],
+  // GCAT: 2004-035B, 2006-046B, 2008-053B, 2010-051B are DFH/DFHZ, bus CAST-968, 350 kg, 1.0/1.0/4.0 m; Gunter sj-6.htm: CAST968 platform for the 350 kg craft.
+  ['shijian-6-small', 'Shijian-6 (small CAST968 craft of the pair)', 'renders', 0, 'lxa uc 30f 2wr'],
+  // the one craft of the render; GCAT 2005-024A SAST FY-1? 1000 kg 1.4/1.4/8.6 m
+  ['shijian-7', 'Shijian-7', 'renders', 0, 'm69'],
+  // the one craft of the render; GCAT 2004-012A DFH/HARB bus SY 204 kg
+  ['shiyan-1', 'Shiyan-1 (Tansuo-1)', 'renders', 0, 'lrw'],
+  // Gunter sy-3.htm treats SY-3 and SY-4 as one design (2 fixed arrays, 204 kg); GCAT both HARB bus SY 200-237 kg 1.0/1.0/3.0 m
+  ['shiyan-3', 'Shiyan-3 / Shiyan-4', 'renders', 0, 'psp 3gy'],
+  // GCAT: all SECM bus 'CX', 88-100 kg, 0.5 m box; Gunter cx-1.htm and cx-3.htm describe CX-1 and CX-3 in the same words (CAS store-and-forward mini comsat)
+  ['chuangxin-1', 'Chuangxin-1 (CX-1)', 'dimensions', 0, 'lne 45c 3gw zj ps'],
 ];

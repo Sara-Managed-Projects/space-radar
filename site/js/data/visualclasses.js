@@ -616,7 +616,15 @@ export const VISUAL_CLASSES = [
 "tianyi-29-dizhi",
 "tianyi-34-sustech",
 "yunhai-1-form",
-"yunhai-3-form"
+"yunhai-3-form",
+"tianyi-35-nchu",
+"tianyi-42-shenqi",
+"shijian-6-large",
+"shijian-6-small",
+"shijian-7",
+"shiyan-1",
+"shiyan-3",
+"chuangxin-1"
 ],
 "model_kinds": [
 "satellite-iridium",
