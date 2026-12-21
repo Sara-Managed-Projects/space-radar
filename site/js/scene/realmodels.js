@@ -255,6 +255,32 @@ for (const [file, name, made, pre, rows] of [
   ['swas.glb', 'SWAS (Submillimeter Wave Astronomy Satellite)', '', '', [[25560, 'SWAS']]],
 ]) for (const [n, c] of rows) M3_ROUTES[n] = { file, colour: 'satellite', name, catalogue: pre + c, ...(made && { made }), axes: 'app' };
 // 0078 r14-m3: end
+// models-milcom-1: begin
+// THE MILITARY AND GOVERNMENT FAMILIES' FIRST PASS (21 Dec 2026, the 3D-for-every-object brief), BY CATALOGUE NUMBER with CelesTrak's name, written as data
+// (as M3_ROUTES above) to keep the boot graph small. Each file is built in code (tools/flatbox-builder/), its registry/models.yaml row says what is
+// published, what was read off pictures and what is ours. `generic`: the file is a sibling craft on the same bus, and the card says so.
+//   sda-t1tl-york       SDA Tranche 1 Transport Layer by York (LX-CLASS bus): CelesTrak's PRAETORIAN SDA_6nn (2025-203) and SDA_5nn (2026-163)
+//   sda-t1tl-lockheed   the same layer by Lockheed Martin (Terran Orbital bus): SDA_1664 to SDA_1684 (2025-230)
+//   sda-t1tl-northrop   the same layer by Northrop Grumman: SDA-NG-T1TL-401 to 421 (2026-231)
+//   worldview-legion    Maxar's six WorldView Legion imagers
+//   strela-3            the Strela-3 store-and-forward craft (14F13/17F13), COSMOS 2385 to 2481
+//   globalstar-3        Globalstar's replenishment craft by MDA on Rocket Lab's bus (2026-185)
+//   globalstar-1        the three first-generation Globalstar craft still listed (LS-400, the 2007 spares)
+//   gonets-m.glb        Rodnik-S (the military twin of Gonets-M on the same Strela-3M bus) and Kosmos 2467, a Gonets-M: generic for Rodnik-S
+//   tselina2.glb        Kosmos 1833, the Tselina-2 mass-and-size mock-up of the first Zenit flight: generic
+// Rassvet-3 (Bureau 1440) is by name below (`rassvet-3`), because its newer numbers are the catalogue's placeholders.
+const MILCOM_ROUTES = {};
+for (const [file, name, made, generic, rows] of [
+  ['sda-t1tl-york.glb', 'SDA Tranche 1 Transport Layer (York)', 'dimensions', false, [[65565, 'PRAETORIAN SDA_602'], [65566, 'PRAETORIAN SDA_603'], [65567, 'PRAETORIAN SDA_604'], [65568, 'PRAETORIAN SDA_605'], [65569, 'PRAETORIAN SDA_606'], [65570, 'PRAETORIAN SDA_607'], [65571, 'PRAETORIAN SDA_608'], [65572, 'PRAETORIAN SDA_609'], [65573, 'PRAETORIAN SDA_610'], [65574, 'PRAETORIAN SDA_611'], [65575, 'PRAETORIAN SDA_612'], [65576, 'PRAETORIAN SDA_613'], [65577, 'PRAETORIAN SDA_614'], [65578, 'PRAETORIAN SDA_615'], [65579, 'PRAETORIAN SDA_616'], [65580, 'PRAETORIAN SDA_617'], [65581, 'PRAETORIAN SDA_618'], [65582, 'PRAETORIAN SDA_619'], [65583, 'PRAETORIAN SDA_620'], [65584, 'PRAETORIAN SDA_621'], [65585, 'PRAETORIAN SDA_601'], [100059, 'PRAETORIAN SDA_501'], [100060, 'PRAETORIAN SDA_502'], [100061, 'PRAETORIAN SDA_503'], [100062, 'PRAETORIAN SDA_504'], [100063, 'PRAETORIAN SDA_505'], [100064, 'PRAETORIAN SDA_506'], [100065, 'PRAETORIAN SDA_507'], [100066, 'PRAETORIAN SDA_508'], [100067, 'PRAETORIAN SDA_509'], [100068, 'PRAETORIAN SDA_510'], [100069, 'PRAETORIAN SDA_511'], [100070, 'PRAETORIAN SDA_512'], [100071, 'PRAETORIAN SDA_513'], [100072, 'PRAETORIAN SDA_514'], [100073, 'PRAETORIAN SDA_515'], [100074, 'PRAETORIAN SDA_516'], [100075, 'PRAETORIAN SDA_517'], [100076, 'PRAETORIAN SDA_518'], [100077, 'PRAETORIAN SDA_519'], [100078, 'PRAETORIAN SDA_520'], [100079, 'PRAETORIAN SDA_521']]],
+  ['sda-t1tl-lockheed.glb', 'SDA Tranche 1 Transport Layer (Lockheed Martin)', 'renders', false, [[65974, 'SDA_1664'], [65975, 'SDA_1665'], [65976, 'SDA_1666'], [65977, 'SDA_1667'], [65978, 'SDA_1668'], [65979, 'SDA_1669'], [65980, 'SDA_1670'], [65981, 'SDA_1671'], [65982, 'SDA_1672'], [65983, 'SDA_1673'], [65984, 'SDA_1674'], [65985, 'SDA_1675'], [65986, 'SDA_1676'], [65987, 'SDA_1677'], [65988, 'SDA_1678'], [65989, 'SDA_1679'], [65990, 'SDA_1680'], [65991, 'SDA_1681'], [65992, 'SDA_1682'], [65993, 'SDA_1683'], [65994, 'SDA_1684']]],
+  ['sda-t1tl-northrop.glb', 'SDA Tranche 1 Transport Layer (Northrop Grumman)', 'renders', false, [[100983, 'SDA-NG-T1TL-401'], [100984, 'SDA-NG-T1TL-402'], [100985, 'SDA-NG-T1TL-403'], [100986, 'SDA-NG-T1TL-404'], [100987, 'SDA-NG-T1TL-405'], [100988, 'SDA-NG-T1TL-406'], [100989, 'SDA-NG-T1TL-407'], [100990, 'SDA-NG-T1TL-408'], [100991, 'SDA-NG-T1TL-409'], [100992, 'SDA-NG-T1TL-410'], [100993, 'SDA-NG-T1TL-411'], [100994, 'SDA-NG-T1TL-412'], [100995, 'SDA-NG-T1TL-413'], [100996, 'SDA-NG-T1TL-414'], [100997, 'SDA-NG-T1TL-415'], [100998, 'SDA-NG-T1TL-416'], [100999, 'SDA-NG-T1TL-417'], [101000, 'SDA-NG-T1TL-418'], [101001, 'SDA-NG-T1TL-419'], [101002, 'SDA-NG-T1TL-420'], [101003, 'SDA-NG-T1TL-421']]],
+  ['worldview-legion.glb', 'WorldView Legion', 'dimensions', false, [[59625, 'LEGION 1'], [59626, 'LEGION 2'], [60452, 'LEGION 3'], [60453, 'LEGION 4'], [62900, 'LEGION 5'], [62901, 'LEGION 6']]],
+  ['strela-3.glb', 'Strela-3', 'dimensions', false, [[27056, 'COSMOS 2385'], [27057, 'COSMOS 2386'], [27464, 'COSMOS 2390'], [27465, 'COSMOS 2391'], [27868, 'COSMOS 2400'], [27869, 'COSMOS 2401'], [28419, 'COSMOS 2408'], [28420, 'COSMOS 2409'], [32954, 'COSMOS 2437'], [32955, 'COSMOS 2438'], [32956, 'COSMOS 2439'], [35498, 'COSMOS 2451'], [35500, 'COSMOS 2453'], [38733, 'COSMOS 2481']]],
+  ['globalstar-3.glb', 'Globalstar replenishment (MDA)', 'renders', false, [[100325, 'GLOBALSTAR M098'], [100326, 'GLOBALSTAR M102'], [100327, 'GLOBALSTAR M099'], [100328, 'GLOBALSTAR M104'], [100329, 'GLOBALSTAR M106'], [100330, 'GLOBALSTAR M101'], [100331, 'GLOBALSTAR M105'], [100332, 'GLOBALSTAR M100']]],
+  ['globalstar-1.glb', 'Globalstar first generation', 'dimensions', false, [[31573, 'GLOBALSTAR M069'], [31574, 'GLOBALSTAR M072'], [32265, 'GLOBALSTAR M066']]],
+  ['gonets-m.glb', 'Gonets-M', 'dimensions', true, [[28908, 'COSMOS 2416 (RODNIK-S 1)'], [37152, 'COSMOS 2467'], [37154, 'COSMOS 2468 (RODNIK-S 3)'], [39057, 'COSMOS 2482 (RODNIK-S 4)'], [39058, 'COSMOS 2483 (RODNIK-S 5)'], [39059, 'COSMOS 2484 (RODNIK-S 6)'], [39483, 'COSMOS 2488 (RODNIK-S 7)'], [39484, 'COSMOS 2489 (RODNIK-S 8)'], [39485, 'COSMOS 2490 (RODNIK-S 9)'], [39761, 'COSMOS 2496 (RODNIK-S 10)'], [39762, 'COSMOS 2497 (RODNIK-S 11)'], [39763, 'COSMOS 2498 (RODNIK-S 12)'], [40920, 'COSMOS 2507 (RODNIK-S 13)'], [40921, 'COSMOS 2508 (RODNIK-S 14)'], [40922, 'COSMOS 2509 (RODNIK-S 15)'], [43751, 'COSMOS 2530 (RODNIK-S 16)'], [43752, 'COSMOS 2531 (RODNIK-S 17)'], [43753, 'COSMOS 2532 (RODNIK-S 18)'], [63288, 'COSMOS 2585 (RODNIK-S 19)'], [63289, 'COSMOS 2586 (RODNIK-S 20)'], [63290, 'COSMOS 2587 (RODNIK-S 21)'], [66647, 'COSMOS 2597 (RODNIK-S 22)'], [66648, 'COSMOS 2598 (RODNIK-S 23)'], [66649, 'COSMOS 2599 (RODNIK-S 24)']]],
+]) for (const [n, catalogue] of rows) MILCOM_ROUTES[n] = { file, colour: 'satellite', name, catalogue, ...(made && { made }), ...(generic && { generic }), axes: 'app' };
+// models-milcom-1: end
 export const REAL_MODELS = {
   // b200-m2-buses: begin -- the two tables of sourced families (scene/realmodels.js GEO_BUSES and CUBESATS above), listed here so that every file has a route that the registry
   // tests (tests/test_real_models.mjs) and scripts/check-model-reach.py can see; realModelFor() reads them through GEO_BUS_OF and CUBESAT_OF, by catalogue number, never by name.
@@ -432,6 +458,7 @@ export const REAL_MODELS = {
     49954: { file: 'ixpe.glb', colour: 'telescope', name: 'IXPE', catalogue: 'IXPE', made: 'dimensions', axes: 'app' },
     58928: { file: 'pace.glb', colour: 'satellite', name: 'PACE', catalogue: 'PACE', made: 'dimensions', axes: 'app' },
     ...M3_ROUTES, // 0078 r14-m3
+    ...MILCOM_ROUTES, // models-milcom-1
     // NOAA 21 (JPSS-2), public #994. By NUMBER and only this number: NOAA 20 is a different bus and
     // wears NASA's Suomi model (43013, below); the name route's comment further down says why NOAA 21
     // was left on the generic shape until it had one of its own. noaa21.glb: the body generated from
@@ -1003,6 +1030,7 @@ export const REAL_MODELS = {
     // No `generic:` flag: this is the spacecraft, not a family stand-in. Kosmos 1603 and 1656 are
     // the first two of the family and flew on Proton rather than Zenit-2, which changed how they
     // got up and not what they are.
+    17589: { file: 'tselina2.glb', colour: 'satellite', name: 'a Tselina-2 listening satellite', catalogue: 'COSMOS 1833', generic: true }, // models-milcom-1: the Tselina-2 mass-and-size mock-up of the first Zenit flight (GCAT 'Tselina-2 GVM')
     15333: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1603, a Tselina-2 listening satellite', catalogue: 'COSMOS 1603' },
     15755: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1656, a Tselina-2 listening satellite', catalogue: 'COSMOS 1656' },
     17973: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1844, a Tselina-2 listening satellite', catalogue: 'COSMOS 1844' },
@@ -1556,6 +1584,9 @@ export const REAL_MODELS = {
     // 2026-12-10: Iridium NEXT's own model (tools/blender/iridium_next.py), built from the operator's render and the published sizes; the first-generation birds still up
     // share the plan, so one file serves the family and the card still says "an Iridium satellite". The build stays as what is drawn while the file is on its way.
     // 2026-12-10: Gonets-M (23 craft in the catalogue): gonets-m.glb, built in Blender (tools/blender/gonets_m.py) from a photograph of the craft's model at the 2013 Paris Air Show (Commons, CC BY-SA 3.0, looked at only); every size is read off that photograph.
+    // models-milcom-1: Bureau 1440's Rassvet-3 broadband craft (RASSVET-3 1 to 48), by name: every catalogued Rassvet is a Rassvet-3, and the numbers from 2026-165 on are
+    // the catalogue's placeholders (data/parsers.js). rassvet-3.glb is built from the maker's render (registry/models.yaml `rassvet-3`).
+    'rassvet-3': { file: 'rassvet-3.glb', colour: 'satellite', name: 'Rassvet-3', klass: ['satellite'], made: 'renders', axes: 'app' },
     'gonets-m': { file: 'gonets-m.glb', colour: 'satellite', name: 'Gonets-M', klass: ['satellite'], made: 'dimensions', axes: 'app' },
     iridium: { build: 'iridium', file: 'iridium-next.glb', colour: 'satellite', name: 'an Iridium satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' },
     // SIXTY-SEVEN MORE RADAR IMAGERS, by name, and three constellations deliberately left out.

@@ -92,7 +92,7 @@ NAMES = {
     "worldview-3": "WorldView-3", "blacksky-gen2": "BlackSky Gen-2", "satellogic-newsat": "Satellogic NewSat",
     "planet-pelican": "Planet Pelican", "hawkeye360-block1": "HawkEye 360 Block 1", "ghgsat-c": "GHGSat-C", "gaofen-1": "Gaofen-1",
     "cbers-4": "CBERS-4", "cbers-4a": "CBERS-4A", "amazonia-1": "Amazonia-1", "kompsat-3": "KOMPSAT-3", "kompsat-5": "KOMPSAT-5",
-    "cartosat-2": "Cartosat-2", "resourcesat-2": "Resourcesat-2", "eos-06": "EOS-06", "kanopus-v": "Kanopus-V", "resurs-p": "Resurs-P",
+    "cartosat-2": "Cartosat-2", "resourcesat-2": "Resourcesat-2", "eos-06": "EOS-06", "kanopus-v": "Kanopus-V", "sda-t1tl-york": "SDA Tranche 1 Transport (York)", "sda-t1tl-lockheed": "SDA Tranche 1 Transport (Lockheed Martin)", "sda-t1tl-northrop": "SDA Tranche 1 Transport (Northrop Grumman)", "worldview-legion": "WorldView Legion", "strela-3": "Strela-3", "rassvet-3": "Rassvet-3", "globalstar-3": "Globalstar replenishment (MDA)", "globalstar-1": "Globalstar first generation", "resurs-p": "Resurs-P",
     "r7-8k72k": "R-7 (8K72K) core and Blok E", "vostok-3ka": "Vostok 3KA", "voskhod-3kd": "Voskhod 3KD", "leonov-eva": "Leonov's spacewalk",
     "spot-6-7": "SPOT 6 and 7", "beidou-3-meo": "BeiDou-3 MEO", "beidou-3-igso": "BeiDou-3 IGSO", "cheops": "CHEOPS", "hxmt": "HXMT (Insight)",
     "svom": "SVOM", "radarsat-2": "RADARSAT-2", "rcm": "RADARSAT Constellation", "cosmo-skymed": "COSMO-SkyMed",
