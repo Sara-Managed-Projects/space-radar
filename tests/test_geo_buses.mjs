@@ -20,11 +20,12 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const problems = [];
 const check = (ok, what) => { if (!ok) problems.push(what); };
 const { realModelFor, REAL_MODELS } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
-await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href); // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
+await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady; // and the families routed by number (models/cn-gov), which Node gets at once // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
 const { GEO_BUS_NORADS, GEO_BUS_LABELS } = await import(pathToFileURL(join(ROOT, 'site/js/data/geobuses.js')).href);
 // models/cn-gov: a satellite with a model of its own (data/familyroutes.js: Tianlian 1 and 2, Shijian-20) wears it, whatever its bus row says
-const { FAMILY_NORADS, FAMILY_FILES } = await import(pathToFileURL(join(ROOT, 'site/js/data/familyroutes.js')).href);
-const OWN = new Map(Object.entries(FAMILY_NORADS).flatMap(([id, list]) => list.map((n) => [n, FAMILY_FILES[id].file])));
+const { FAMILIES } = await import(pathToFileURL(join(ROOT, 'site/js/data/familyroutes.js')).href);
+const { unpackNorads } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
+const OWN = new Map(FAMILIES.flatMap(([id, , , , packed]) => unpackNorads(packed).map((n) => [n, `${id}.glb`])));
 
 // the registry's rows are one JSON mapping a line, after the dash
 const text = readFileSync(join(ROOT, 'registry/geo-buses.yaml'), 'utf8');

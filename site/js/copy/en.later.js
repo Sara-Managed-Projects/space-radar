@@ -22,6 +22,12 @@ const KEYS_BEFORE = HOOK.localise ? new Set(Object.keys(COPY)) : null;
 // 0077 W1-e: end
 
 Object.assign(COPY, {
+  // models/cn-gov: the card's sentence for an illustrative form of a craft nothing shows (realmodels.js `made: 'form'`, a family of
+  // data/familyroutes.js; ui/cards.js reads it beside COPY.drawing.objectMade). Here and not in copy/en.js: only a card says it.
+  objectMadeLater: {
+    form: 'an illustrative form from the published maker, size and role; no picture of this craft',
+  },
+
   // Jupiter's storms (2026-10-12, spec 0073 req 4; registry/weather.yaml jupiter-eddies, -ovals,
   // -polar-cyclones, -depth), two sentences added to the world's weather line (COPY.weather.worlds,
   // in copy/en.js) where they are worn; scene/weather/index.js reads them. `turning` is said only
