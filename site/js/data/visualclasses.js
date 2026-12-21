@@ -576,7 +576,17 @@ export const VISUAL_CLASSES = [
 "karat-200",
 "ru-14f166",
 "ru-14f166-ss",
-"garpun"
+"garpun",
+"fengyun-4",
+"fengyun-3e",
+"fengyun-3fh",
+"fengyun-3g",
+"haiyang-1b",
+"haiyang-1c",
+"haiyang-2a",
+"haiyang-2c",
+"haiyang-3a",
+"haiyang-4"
 ],
 "model_kinds": [
 "satellite-iridium",
