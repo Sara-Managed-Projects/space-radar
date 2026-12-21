@@ -566,7 +566,15 @@ export const VISUAL_CLASSES = [
 "debris-boom",
 "debris-tank-skin",
 "debris-dome-piece",
-"debris-nozzle-shard"
+"debris-nozzle-shard",
+"tselina-d",
+"parus",
+"bars-m",
+"eks-tundra",
+"lotos-s",
+"pion-nks",
+"blagovest",
+"geo-ik-2"
 ],
 "model_kinds": [
 "satellite-iridium",

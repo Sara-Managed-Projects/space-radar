@@ -271,6 +271,25 @@ for (const [file, name, made, pre, rows] of [
   ['swas.glb', 'SWAS (Submillimeter Wave Astronomy Satellite)', '', '', [[25560, 'SWAS']]],
 ]) for (const [n, c] of rows) M3_ROUTES[n] = { file, colour: 'satellite', name, catalogue: pre + c, ...(made && { made }), axes: 'app' };
 // 0078 r14-m3: end
+// models-milcom-2: begin
+// THE RUSSIAN MILITARY FAMILIES' SECOND PASS (21 Dec 2026, the 3D-for-every-object brief), BY CATALOGUE NUMBER with CelesTrak's name, as data
+// (as M3_ROUTES above) to keep the boot graph small; the families are GCAT's (McDowell), never a COSMOS name word. Each file is built in code
+// (tools/flatbox-builder/); its registry/models.yaml row says what is published, what was read off pictures and what is ours.
+//   tselina-d   Yuzhnoye's Tselina-D ELINT craft     parus      NPO PM's Parus (KAUR-1)        bars-m     the Bars-M imager
+//   eks-tundra  the EKS Tundra missile warning craft  lotos-s    Lotos-S and Lotos-S1 (Liana)   pion-nks   Pion-NKS (Liana)
+//   blagovest   Blagovest (Ekspress-2000 bus, GEO)    geo-ik-2   Geo-IK-2 (Musson-2)
+const MILCOM2_ROUTES = {};
+for (const [file, name, made, rows] of [
+  ['tselina-d.glb', 'Tselina-D', 'dimensions', [[14699, 'COSMOS 1536'], [16719, 'COSMOS 1743'], [18958, 'COSMOS 1933'], [19210, 'COSMOS 1953'], [19573, 'COSMOS 1975'], [20465, 'COSMOS 2058'], [21422, 'COSMOS 2151'], [22236, 'COSMOS 2221'], [22286, 'COSMOS 2228'], [22626, 'COSMOS 2242']]],
+  ['parus.glb', 'Parus', 'dimensions', [[28380, 'COSMOS 2407'], [28521, 'COSMOS 2414'], [36519, 'COSMOS 2463']]],
+  ['bars-m.glb', 'Bars-M', 'dimensions', [[40420, 'COSMOS 2503'], [41394, 'COSMOS 2515'], [52713, 'COSMOS 2556'], [55978, 'COSMOS 2567'], [58614, 'COSMOS 2573'], [61730, 'COSMOS 2579']]],
+  ['eks-tundra.glb', 'EKS Tundra', 'renders', [[41032, 'COSMOS 2510 (EKS 1)'], [42719, 'COSMOS 2518 (EKS 2)'], [44552, 'COSMOS 2541 (EKS 3)'], [45608, 'COSMOS 2546 (EKS 4)'], [49503, 'COSMOS 2552 (EKS 5)'], [54223, 'COSMOS 2563 (EKS 6)']]],
+  ['lotos-s.glb', 'Lotos-S', 'renders', [[36095, 'COSMOS 2455'], [40358, 'COSMOS 2502'], [43032, 'COSMOS 2524'], [43657, 'COSMOS 2528'], [47546, 'COSMOS 2549'], [52202, 'COSMOS 2554'], [54381, 'COSMOS 2565'], [58148, 'COSMOS 2570'], [62216, 'COSMOS 2580']]],
+  ['pion-nks.glb', 'Pion-NKS', 'renders', [[48865, 'COSMOS 2550']]],
+  ['blagovest.glb', 'Blagovest', 'renders', [[42907, 'COSMOS 2520'], [43432, 'COSMOS 2526'], [43867, 'COSMOS 2533'], [44457, 'COSMOS 2539']]],
+  ['geo-ik-2.glb', 'Geo-IK-2', 'renders', [[41579, 'COSMOS 2517 (GEO-IK 2)'], [44517, 'COSMOS 2540']]],
+]) for (const [n, catalogue] of rows) MILCOM2_ROUTES[n] = { file, colour: 'satellite', name, catalogue, made, axes: 'app' };
+// models-milcom-2: end
 export const REAL_MODELS = {
   // b200-m2-buses: begin -- the two tables of sourced families (scene/realmodels.js GEO_BUSES and CUBESATS above), listed here so that every file has a route that the registry
   // tests (tests/test_real_models.mjs) and scripts/check-model-reach.py can see; realModelFor() reads them through GEO_BUS_OF and CUBESAT_OF, by catalogue number, never by name.
@@ -619,6 +638,7 @@ export const REAL_MODELS = {
     49954: { file: 'ixpe.glb', colour: 'telescope', name: 'IXPE', catalogue: 'IXPE', made: 'dimensions', axes: 'app' },
     58928: { file: 'pace.glb', colour: 'satellite', name: 'PACE', catalogue: 'PACE', made: 'dimensions', axes: 'app' },
     ...M3_ROUTES, // 0078 r14-m3
+    ...MILCOM2_ROUTES, // models-milcom-2
     // NOAA 21 (JPSS-2), public #994. By NUMBER and only this number: NOAA 20 is a different bus and
     // wears NASA's Suomi model (43013, below); the name route's comment further down says why NOAA 21
     // was left on the generic shape until it had one of its own. noaa21.glb: the body generated from
