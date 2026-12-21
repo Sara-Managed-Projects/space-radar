@@ -58,27 +58,21 @@ def long_faces(m, x, y, z, cell_rows=None):
         if np.dot(np.cross(u, v), n) < 0:
             u, v, su, sv = v, u, sv, su
         inner_u, inner_v = su - 2 * RW - 0.004, sv - 2 * RW - 0.004
-        m.add("pcb", "body", SIDE, lib.grid(c, u, v, inner_u + 0.004, inner_v + 0.004, 1, 1))
         # cells: columns along the short side of 0.042 pitch, rows 0.082 pitch along the long side
         long_is_u = abs(np.dot(u, V(0, 0, 1))) > 0.5
         lng, sht = (inner_u, inner_v) if long_is_u else (inner_v, inner_u)
         ncol = max(1, int(sht // 0.042))
         nrow = max(2, int(lng // 0.082))
-        cl, cs = lng / nrow - 0.004, sht / ncol - 0.004
-        tiles = []
-        for i in range(nrow):
-            for j in range(ncol):
-                a = -lng / 2 + (i + 0.5) * lng / nrow
-                b = -sht / 2 + (j + 0.5) * sht / ncol
-                pu, pv = (a, b) if long_is_u else (b, a)
-                su_, sv_ = (cl, cs) if long_is_u else (cs, cl)
-                tiles.append(lib.grid(c + n * 0.001 + u * pu + v * pv, u, v, su_, sv_, 1, 1))
-        m.add("cells", "solar-panel", CELL, lib.merge(tiles))
+        # ONE FLUSH FACE (smallsat-1 review): the PCB panel cut into cells and the board between them (lib.tiled_face), no cell layer over the board
+        cells_ = (nrow, ncol) if long_is_u else (ncol, nrow)
+        cm, gm = lib.tiled_face(c, u, v, inner_u + 0.004, inner_v + 0.004, cells_, 0.004, border=0.004)
+        m.add("pcb", "body", SIDE, gm)
+        m.add("cells", "solar-panel", CELL, cm)
 
 
 def frame(m, x, y, z):
     """Four rails (8.5 mm square, the standard's minimum), a frame, two end plates."""
-    m.add("frame", "body", SIDE, lib.box((0, 0, 0), (x - 0.002, y - 0.002, z - 0.002)))
+    m.add("frame", "body", SIDE, lib.box((0, 0, 0), (x - 0.02, y - 0.02, z - 0.02)))  # 10 mm inside the faces and end plates, so nothing is coplanar with them
     for ex in (-1, 1):
         for ey in (-1, 1):
             m.add("rail", "body", RAIL, lib.box((ex * (x / 2 - RW / 2), ey * (y / 2 - RW / 2), 0), (RW, RW, z)))
@@ -121,7 +115,7 @@ def wings(m, x, y, z, panels=3, out=0.095):
         for k in range(panels):
             xc = x0 + sgn * (out * (k + 0.5) + 0.004 * k)
             # the panel: u = Z, v = X so that n = u x v = +Y
-            for role, col, mesh in lib.cell_panel((xc, y / 2 * 0.0, 0), (0, 0, 1), (1, 0, 0), z * 0.96, out, (max(2, round(z / 0.082)), max(1, int(out // 0.042))), 0.003, WING_BACK, cell_col=CELL, thick=0.003, back_col=WING_BACK, border=0.004):
+            for role, col, mesh in lib.cell_panel((xc, y / 2 * 0.0, 0), (0, 0, 1), (1, 0, 0), z * 0.96, out, (max(2, round(z / 0.082)), max(1, int(out // 0.042))), 0.003, WING_BACK, cell_col=CELL, thick=0.003, back_col=WING_BACK, border=0.004, flush=True):
                 m.add("wing-panel", role, col, mesh)
             m.add("wing-hinge", "body", GREY, lib.rod((x0 + sgn * (out * k + 0.004 * k), 0.0, -z * 0.45), (x0 + sgn * (out * k + 0.004 * k), 0.0, z * 0.45), 0.0028, 6))
         m.add("wing-root", "body", RAIL_D, lib.box((x0 - sgn * 0.002, 0, 0), (0.006, 0.012, z * 0.92)))
