@@ -22,7 +22,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const at = (p) => import(pathToFileURL(join(ROOT, p)).href);
 const { realModelFor, REAL_MODELS } = await at('site/js/scene/realmodels.js');
-await at('site/js/scene/sourcedtables.js'); // the CubeSat and bus tables, as the card and the shapes load them
+await (await at('site/js/scene/sourcedtables.js')).familyRoutesReady; // the CubeSat and bus tables, as the card and the shapes load them
 const sample = await at('site/js/data/sample.js');
 await at('site/js/data/deepcraft.later.js'); // the four deep-space craft whose rows load with their layer
 const { parseCelestrakGP } = await at('site/js/data/parsers.js');
@@ -68,7 +68,7 @@ for (const r of records) {
 // nothing): read as text from the routing file, the way scripts/check-model-reach.py reads it, because some routes are built by helpers.
 const routing = readFileSync(join(ROOT, 'site/js/scene/realmodels.js'), 'utf8')
   + readFileSync(join(ROOT, 'site/js/data/geobuses.js'), 'utf8') + readFileSync(join(ROOT, 'site/js/data/cubesats.js'), 'utf8')
-  + readFileSync(join(ROOT, 'site/js/data/familyroutes.js'), 'utf8');
+  + readFileSync(join(ROOT, 'site/js/data/familyroutes.js'), 'utf8').replace(/^ {2}\['([a-z0-9-]+)', /gm, "  ['$1.glb', "); // a family row names its file by its id (data/familyroutes.js)
 const routed = [...new Set([...routing.matchAll(/['"`]([a-z0-9][a-z0-9.-]*\.glb)['"`]/g)].map((m) => m[1]))].sort();
 // The Moments (moments/shelf.js): the model ids each story stages, {modelId: [momentId, ...]}.
 const moments = {};

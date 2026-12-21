@@ -38,6 +38,10 @@ export const RULES = {
 };
 
 export const COPY = {
+  // models/cn-gov: the card's sentence for an illustrative form (machine-drafted; copy/en.later.js objectMadeLater)
+  "objectMadeLater": {
+    "form": "شكل توضيحي مبني على الشركة المصنّعة والحجم والمهمة المنشورة؛ لا توجد صورة لهذه المركبة"
+  },
   "layerSentence": { "pha": "الكويكبات الـ2557 التي تقترب مداراتها من مدار الأرض بأقل من 0.05 وحدة فلكية ويزيد حجمها على نحو 140 مترًا، وكل منها في موضعه اليوم محسوبًا من مدار JPL بتاريخ 9 يونيو 2026. هذا اسم يعتمد على الحجم والمدار، وليس توقعًا." },
   "app": {
     "name": "Space Radar",
@@ -1013,8 +1017,6 @@ export const COPY = {
       "render": "الشكل مبني من تصور فني؛ والنسب تقريبية",
       "dimensions": "الشكل مبني من أبعاد منشورة وصور؛ والتفاصيل مبسّطة",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      // models/cn-gov: an illustrative form (machine-drafted)
-      "form": "شكل توضيحي مبني على الشركة المصنّعة والحجم والمهمة المنشورة؛ لا توجد صورة لهذه المركبة",
       "renders": "الشكل مبني من أبعاد منشورة ورسوم الشركة المصنّعة؛ والتفاصيل تقديرية"
       // b200-m4-buses: end
     },

@@ -39,6 +39,10 @@ export const RULES = {
 };
 
 export const COPY = {
+  // models/cn-gov: the card's sentence for an illustrative form (machine-drafted; copy/en.later.js objectMadeLater)
+  "objectMadeLater": {
+    "form": "प्रकाशित निर्माता, आकार और भूमिका से बना उदाहरण-रूप; इस यान की कोई तस्वीर नहीं"
+  },
   "layerSentence": { "pha": "वे 2557 क्षुद्रग्रह जिनकी कक्षा पृथ्वी की कक्षा से 0.05 AU के भीतर आती है और जो लगभग 140 मीटर से बड़े हैं, हर एक वहाँ दिखाया गया है जहाँ वह आज है, JPL की 9 जून 2026 की कक्षा से गणना करके। यह नाम आकार और कक्षा के लिए है, पूर्वानुमान नहीं।" },
   "app": {
     "name": "Space Radar",
@@ -1014,8 +1018,6 @@ export const COPY = {
       "render": "आकार कलाकार के बनाए चित्र से बनाया गया; अनुपात लगभग",
       "dimensions": "आकार प्रकाशित माप और तस्वीरों से बनाया गया; ब्योरे सरल किए गए",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      // models/cn-gov: an illustrative form (machine-drafted)
-      "form": "प्रकाशित निर्माता, आकार और भूमिका से बना उदाहरण-रूप; इस यान की कोई तस्वीर नहीं",
       "renders": "आकार प्रकाशित माप और निर्माता के चित्रों से बनाया गया; ब्योरे अनुमानित"
       // b200-m4-buses: end
     },

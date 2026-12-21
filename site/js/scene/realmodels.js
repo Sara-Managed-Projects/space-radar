@@ -219,6 +219,34 @@ export function fillSourcedTables(geo, cube) {
   for (const [form, list] of Object.entries(cube.CUBESAT_NORADS)) for (const n of list) CUBESAT_OF.set(n, CUBESATS[form]);
 }
 // b200-s5-ci: end
+// models/cn-gov: begin -- THE FAMILIES ROUTED BY CATALOGUE NUMBER (data/familyroutes.js). The table is fetched by wantFamilyRoutes(), which the
+// first hero that has no file of its own (scene/heroes.js) and the first card (ui/cards.js) call, never the boot and never the idle warm-up:
+// the first-visit and first-minute byte budgets (registry/budgets.yaml) have no room for routes a visitor may never look at. Until it is
+// here such a number has no family route, and the shape or card it had shows; then the file swaps in. Node callers (tests, tools) have it
+// with scene/sourcedtables.js. A family is [id, card name, made, generic, numbers]: the file is `${id}.glb`, the numbers ascending, each
+// the step from the one before in base 36, space-separated. A number realmodels.js routes itself keeps its own route.
+let familyAsked = null;
+let familyIn = false;
+export const familyRoutesIn = () => familyIn;
+export function unpackNorads(packed) {
+  let n = 0;
+  return packed.split(' ').map((step) => (n += parseInt(step, 36)));
+}
+export function fillFamilyRoutes(table) {
+  for (const [id, name, made, generic, packed] of table.FAMILIES) {
+    const entry = { colour: 'satellite', axes: 'app', file: `${id}.glb`, name, made };
+    if (generic) entry.generic = true;
+    for (const n of unpackNorads(packed)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, n)) REAL_MODELS.norad[n] = entry;
+  }
+  familyIn = true;
+}
+export function wantFamilyRoutes() {
+  return familyAsked || (familyAsked = import('../data/familyroutes.js').then(fillFamilyRoutes).catch((e) => {
+    familyAsked = null;
+    console.warn('the family routes did not load', e && e.message);
+  }));
+}
+// models/cn-gov: end
 /** The sourced CubeSat entry for a record, for the name routes below (Flock, Lemur, Starling) to prefer over their 3U build, or {} to leave them as they were. */
 const cubeResolve = (record) => {
   const meta = record && record.meta ? record.meta : {};
@@ -1965,6 +1993,16 @@ export const REAL_MODELS = {
     // A FILE since release 1.9.0 (public #1001): oneweb.glb, the first-generation Arrow box of eoPortal's 1 x 1 x 1.3 m with its two single-panel wings and its
     // two gateway dishes (registry row `oneweb`, kind `built-from-dimensions`; the wings' size is ours). Every ONEWEB name wears it: all 651 in the issue's feed are first generation. A later bus under this name would need its own file.
     oneweb: { build: 'oneweb', file: 'oneweb.glb', colour: 'satellite', name: 'a OneWeb broadband satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' },
+    // models-megacon-1: begin
+    // AMAZON LEO (Project Kuiper until November 2025; internal #75, #886): kuiper.glb, built in code (tools/flatbox-builder/kuiper.py)
+    // from Amazon's own renders of the stowed craft on its dispensers and the deployed layout the brightness study arXiv:2601.07708
+    // drew from Amazon's images and videos (a trapezoidal chassis, three antenna panels unfolded into one nadir face, ONE array on a
+    // mast). Amazon has published no size and no picture of a deployed craft, so every metre is ours (registry row `kuiper`, made
+    // `renders`). Every KUIPER-n is a production craft: the two 2023 prototypes are named KUIPERSAT, which this word does not match,
+    // and both were lowered out of orbit in 2024. 427 records on 2026-12-21, one 23 kB file
+    // of 1 860 triangles and 6 colours, cloned from one cached parse by the pool (heroes.js, at most sixteen at once).
+    kuiper: { file: 'kuiper.glb', colour: 'satellite', name: 'an Amazon Leo (Kuiper) satellite', klass: ['satellite'], generic: true, made: 'renders', axes: 'app' },
+    // models-megacon-1: end
     // A FILE FOR THE FIRST GENERATION since batch five (2026-10-13; public #1000), behind the SAME
     // launch-year gate, which is untouched: starlink-v1.glb, built in code from the bus and array
     // sizes of SpaceX's FCC filing of October 2022 as J. McDowell tabulates it (V1.5: 2.8 x 1.3 m

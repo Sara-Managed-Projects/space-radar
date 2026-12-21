@@ -44,6 +44,10 @@ export const RULES = {
 };
 
 export const COPY = {
+  // models/cn-gov: the card's sentence for an illustrative form (machine-drafted; copy/en.later.js objectMadeLater)
+  "objectMadeLater": {
+    "form": "forma ilustrativa a partir del fabricante, el tamaño y la función publicados; no hay imagen de esta nave"
+  },
   "layerSentence": { "pha": "Los 2557 asteroides cuya órbita pasa a menos de 0.05 UA de la de la Tierra y que miden más de unos 140 metros, cada uno donde está hoy, calculado con la órbita de JPL del 9 de junio de 2026. Es un nombre por su tamaño y su órbita, no una predicción." },
   app: {
     name: "Space Radar",
@@ -993,8 +997,6 @@ export const COPY = {
       render: "forma construida a partir de una recreación artística; proporciones aproximadas",
       dimensions: "forma construida a partir de dimensiones publicadas e imágenes; detalles simplificados",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      // models/cn-gov: an illustrative form (machine-drafted)
-      form: "forma ilustrativa a partir del fabricante, el tamaño y la función publicados; no hay imagen de esta nave",
       renders: "forma construida a partir de dimensiones publicadas y recreaciones del fabricante; detalles estimados"
       // b200-m4-buses: end
     },

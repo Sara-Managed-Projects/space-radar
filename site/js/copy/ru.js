@@ -53,6 +53,10 @@ export const RULES = {
 };
 
 export const COPY = {
+  // models/cn-gov: the card's sentence for an illustrative form (machine-drafted; copy/en.later.js objectMadeLater)
+  "objectMadeLater": {
+    "form": "иллюстративная форма по опубликованным производителю, размеру и назначению; изображений этого аппарата нет"
+  },
   "layerSentence": { "pha": "2557 астероидов, чьи орбиты проходят ближе 0,05 а. е. к орбите Земли и размером больше примерно 140 метров, каждый там, где он находится сегодня, по расчёту от орбиты JPL на 9 июня 2026 года. Это название по размеру и орбите, а не прогноз." },
   "app": {
     "name": "Space Radar",
@@ -1028,8 +1032,6 @@ export const COPY = {
       "render": "форма построена по рисунку художника; пропорции приблизительные",
       "dimensions": "форма построена по опубликованным размерам и изображениям; детали упрощены",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      // models/cn-gov: an illustrative form (machine-drafted)
-      "form": "иллюстративная форма по опубликованным производителю, размеру и назначению; изображений этого аппарата нет",
       "renders": "форма построена по опубликованным размерам и рисункам производителя; детали оценочные"
       // b200-m4-buses: end
     },

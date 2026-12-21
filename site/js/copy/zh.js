@@ -38,6 +38,10 @@ export const RULES = {
 };
 
 export const COPY = {
+  // models/cn-gov: the card's sentence for an illustrative form (machine-drafted; copy/en.later.js objectMadeLater)
+  "objectMadeLater": {
+    "form": "依据公开的制造商、尺寸和用途绘制的示意外形；没有这颗卫星的图片"
+  },
   "layerSentence": { "pha": "共 2557 颗小行星，轨道与地球轨道的距离小于 0.05 天文单位，且大于约 140 米，每颗都画在今天它所在的位置，由 JPL 2026 年 6 月 9 日的轨道推算。这个名称只依据大小和轨道，并不是预测。" },
   "app": {
     "name": "Space Radar",
@@ -1013,8 +1017,6 @@ export const COPY = {
       "render": "外形根据艺术渲染图建成；比例是近似的",
       "dimensions": "外形根据已公布的尺寸和图片建成；细节做了简化",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      // models/cn-gov: an illustrative form (machine-drafted)
-      "form": "依据公开的制造商、尺寸和用途绘制的示意外形；没有这颗卫星的图片",
       "renders": "外形根据已公布的尺寸和制造商的渲染图建成；细节为估计"
       // b200-m4-buses: end
     },

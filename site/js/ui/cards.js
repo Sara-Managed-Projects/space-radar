@@ -46,7 +46,7 @@ import {
  article, typeWords, NAKED_EYE_LIMIT } from '../copy/en.js';
 import '../copy/en.later.js';
 import { sizeClause, lapClause } from './moonfacts.js'; // 0079 a3
-import { realModelFor, padVehicleShown } from '../scene/realmodels.js';
+import { realModelFor, padVehicleShown, familyRoutesIn, wantFamilyRoutes } from '../scene/realmodels.js';
 import '../scene/sourcedtables.js'; // b200-s5-ci: the sourced bus and CubeSat routes, before the first card
 import { MODEL_FRAMES } from '../data/modelframes.js';
 import { lawFor, ruleKey } from '../scene/attitude.js';
@@ -1392,7 +1392,7 @@ function derivedDrawingLine(record, T, tMs) {
     if (Number.isFinite(tMs) && !padVehicleShown(record, tMs) && T.padEmpty) return t(T.padEmpty, { name: String(entry.name) });
     // 2026-10-12 (public #938): a shape nobody published, generated from photographs and cleaned
     // here (realmodels.js `made`), says so after whatever else its line says.
-    const made = entry.made && T.objectMade ? T.objectMade[entry.made] : null;
+    const made = entry.made && T.objectMade ? T.objectMade[entry.made] || (COPY.objectMadeLater || {})[entry.made] || null : null; // models/cn-gov: `form` is a later sentence (copy/en.later.js)
     // 2026-10-13 (public #969): a craft drawn as it WAS (realmodels.js `was`), when what the
     // catalogue tracks is no longer that: Hitomi, intact on the screen and a wreck in orbit.
     const was = entry.was && T.objectWas ? T.objectWas[entry.was] : null;
@@ -3716,6 +3716,8 @@ export function showCard(record, ctx, opts = {}) {
   current = { record, ctx, opts };
   subscribe(ctx);
   render(record, ctx, opts);
+  // models/cn-gov: the families routed by number (data/familyroutes.js) come with the first card, not at boot: said again once they are here
+  if (record && !familyRoutesIn()) wantFamilyRoutes().then(() => { if (current && current.record === record) render(record, ctx, opts); });
   if (!wasOpen) takeFocus();
   else if (host) {
     const heading = host.querySelector(`#${CARD_TITLE_ID}`) || host.querySelector(`#${CARD_LEAD_TITLE_ID}`);

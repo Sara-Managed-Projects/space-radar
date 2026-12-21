@@ -152,6 +152,10 @@ const TYPES = {
 };
 
 export const COPY = {
+  // models/cn-gov: the card's sentence for an illustrative form (machine-drafted; copy/en.later.js objectMadeLater)
+  "objectMadeLater": {
+    "form": "illustrative Form nach veröffentlichtem Hersteller, Größe und Aufgabe; kein Bild dieses Raumfahrzeugs"
+  },
   "layerSentence": { "pha": "Die 2557 Asteroiden, deren Bahn der Erdbahn auf weniger als 0,05 AE nahekommt und die größer als etwa 140 Meter sind, jeder dort, wo er heute steht, gerechnet aus der Bahn von JPL vom 9. Juni 2026. Ein Name für Größe und Bahn, keine Vorhersage." },
   "app": {
     "name": "Space Radar",
@@ -1124,8 +1128,6 @@ export const COPY = {
       "render": "Form nach einer künstlerischen Darstellung gebaut; Proportionen ungefähr",
       "dimensions": "Form aus veröffentlichten Maßen und Bildern gebaut; Einzelheiten vereinfacht",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      // models/cn-gov: an illustrative form (machine-drafted)
-      "form": "illustrative Form nach veröffentlichtem Hersteller, Größe und Aufgabe; kein Bild dieses Raumfahrzeugs",
       "renders": "Form aus veröffentlichten Maßen und Darstellungen des Herstellers gebaut; Einzelheiten geschätzt"
       // b200-m4-buses: end
     },

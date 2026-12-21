@@ -1820,8 +1820,6 @@ export const COPY = {
       render: 'shape built from an artist’s render; proportions approximate',
       dimensions: 'shape built from published dimensions and pictures; details simplified',
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`)
-      // models/cn-gov: an illustrative form of a craft nothing shows (registry kind illustrative, origin built; data/familyroutes.js)
-      form: 'an illustrative form from the published maker, size and role; no picture of this craft',
       renders: 'shape built from published dimensions and the maker’s renders; details estimated',
       // b200-m4-buses: end
     },
