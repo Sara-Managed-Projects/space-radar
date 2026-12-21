@@ -63,6 +63,13 @@ check(H.onPadNow(f9, route, NaN) === false, 'no instant: no');
   check(nose < halfV && -foot < halfV, `foot and nose in the view (${(foot / DEG).toFixed(1)} to ${(nose / DEG).toFixed(1)} degrees of 22.5)`);
   const share = (nose - foot) / (2 * halfV);
   check(share >= 0.45 && share <= 0.85, `the stack fills ${Math.round(share * 100)} % of the view's height`);
+  check(Math.abs(share - H.PAD_VIEW_SHARE) < 0.03, `heroes.js PAD_VIEW_SHARE (${H.PAD_VIEW_SHARE}) is that share (${share.toFixed(3)})`);
+  // The free band (scene/viewshift.js): a desktop's is most of the view, and the arrival is as PAD_ARRIVE says; a phone's, under the
+  // top bar and over the card's sheet, is under half of it, and the camera stands back until the stack fits it.
+  check(H.padBandFit(900, 760) === 1, 'at 1440 x 900 the band leaves the distance alone');
+  const k390 = H.padBandFit(844, 300);
+  check(k390 > 1.5 && Math.abs((H.PAD_VIEW_SHARE / k390) * 844 / 300 - H.PAD_BAND_FILL) < 1e-9, `at 390 x 844 with a 300 px band: ${k390.toFixed(2)} times farther, the stack ${Math.round(H.PAD_BAND_FILL * 100)} % of the band`);
+  check(H.padBandFit(844, 0) === 1 && H.padBandFit(0, 300) === 1, 'no band known: as PAD_ARRIVE says');
   // At 390 x 844 the view is narrower, not shorter: the vertical angle is the same, and a stack 3.7 m across at 140 m is well inside it.
   const halfH390 = Math.atan(Math.tan(halfV) * 390 / 844);
   check(Math.atan(3.66 / 2 / (d * 70)) < halfH390 / 4, 'at 390 the stack sits well inside the width');
@@ -79,7 +86,9 @@ check(H.onPadNow(f9, route, NaN) === false, 'no instant: no');
   check(C.sitePlaceLine(f9, T0 + 40e3) === null, 'a launch in flight: no pad line');
   check(C.sitePlaceLine(launch('falcon-9', 'Falcon 9 v1.1'), T0 - 60e3) === null, 'a launch with no file: no pad line');
   check(C.padStandsNow(f9, route, T0 - 1) === true && C.padStandsNow(f9, route, T0) === false, 'the card and the scene agree on the instant');
-  check(C.PAD_NIGHT_SUN_DEG === -6, 'night is where the drawn day sky ends (siteplace.js dayShare)');
+  const F = await imp('site/js/scene/framing.js');
+  check(Math.abs(C.PAD_NIGHT_SUN_DEG - (90 - Math.acos(F.NIGHT_COS) / DEG)) < 1e-9, 'the card\'s night is the flight\'s (framing.js nightGroundPose: the wide view) and where the drawn day sky ends');
+  check(/Fly to it/.test(COPY.drawing.padNight) && /whole Earth/.test(COPY.drawing.padNight), 'and it says what Fly to it shows then');
   for (const f of readdirSync(join(ROOT, 'site/js/copy')).filter((n) => /^[a-z]{2}\.js$/.test(n))) check(/["']?padNight["']?: ["']/.test(read(`site/js/copy/${f}`)), `copy/${f} says a pad at night is drawn dark`);
 }
 
@@ -91,6 +100,7 @@ check(H.onPadNow(f9, route, NaN) === false, 'no instant: no');
   check(/obj\.position\.addScaledVector\(_padUp\.copy\(c\.pos\)\.normalize\(\), -entry\.footY \* size\)/.test(src), 'its foot on the pad, not its middle');
   check(/placeAt = entry;/.test(src) && /\(!entry\.pad \|\| entry\.onPad\)\) placeAt = entry;/.test(src), 'the day sky and ground only while it stands there');
   check(/if \(entry\.pad && !entry\.onPad\) return null;/.test(src), 'lifted off during the flight: the usual arrival stands');
+  check(/\(entry\.pad \? padBandFit\(viewH, bandNow\) : 1\)/.test(src), 'the pad\'s arrival fits the free band; a site\'s is as it was');
   check(/!r\.standsOnPad \|\| onPadNow\(record, r, simTMs\)/.test(src), 'asked before the flight: only a launch still on its pad wants the low arrival');
   check(/if \(!entry\.pad\) addContactShadow\(clone, entry\.reach\);/.test(src), 'no soft disc under a rocket that will fly');
   const main = read('site/js/main.js');

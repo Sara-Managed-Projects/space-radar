@@ -324,6 +324,18 @@ export function trueSpanM(record, real) {
  * its real height, base on the pad, and met low beside it. A launch in flight, inserted, or with no file of its own: false, and it keeps
  * the pixel rule and the usual arrival. Pure.
  */
+/**
+ * A LAUNCH ON ITS PAD FITS THE PART OF THE VIEW THAT IS FREE (scene/viewshift.js bandHeightPx). At PAD_ARRIVE's two heights the stack
+ * is PAD_VIEW_SHARE of the view's height (tests/test_pad_arrival.mjs works it out); on a phone the card's sheet and the top bar leave a
+ * band under half of it, and the stack ran under both (look run 50741058727). So the camera stands this many times farther off, until
+ * the stack is PAD_BAND_FILL of the band; never nearer than PAD_ARRIVE says. Pure; 1 with no band known.
+ */
+export const PAD_VIEW_SHARE = 0.62;
+export const PAD_BAND_FILL = 0.85;
+export function padBandFit(viewH, bandPx) {
+  if (!(viewH > 0) || !(bandPx > 0)) return 1;
+  return Math.max(1, (PAD_VIEW_SHARE * viewH) / (PAD_BAND_FILL * bandPx));
+}
 export function onPadNow(record, real, tMs) {
   if (!real || !real.standsOnPad || !record || record.propagator !== 'ascent' || !Number.isFinite(tMs)) return false;
   let p = null;
@@ -833,6 +845,7 @@ export function createHeroes(scene, ctx) {
 
   /** The last update()'s clock, so drawnOpacity() reads the same fade the frame drew. */
   let lastTMs = 0;
+  let bandNow = 0; // the free band's height in CSS pixels, the last frame (padBandFit)
   let simTMs = NaN; // the clock's instant of the last frame drawn, for onPadNow outside it (wantsLowArrival)
   let fadeNow = 0; // milliseconds of frames drawn: what the fade-in counts (see update)
   let frameMsNow = 16; // this frame's real length, up to a second: what a change of size is eased by (easedPixels)
@@ -1160,6 +1173,7 @@ export function createHeroes(scene, ctx) {
     fadeNow += Math.min(frameMsNow, 100);
     lastTMs = fadeNow;
     simTMs = tMs;
+    bandNow = Number(at.bandPx) || 0;
     const camera = ctx.camera;
     if (!camera) return;
 
@@ -1479,7 +1493,8 @@ export function createHeroes(scene, ctx) {
       const offset = new THREE.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el)).applyQuaternion(q).normalize();
       // `spans` (public #1722): a site drawn at its real size is met from that many of its own widths, whatever the
       // flight's distance was (the Earth's ground is flown to from 3 000 km, scene/framing.js groundDistanceKm).
-      const distanceUnits = Number(a.spans) > 0 && entry.spanM > 0 ? (Number(a.spans) * entry.spanM) / 1000 / stage.unitKm : 0;
+      const viewH = ctx.renderer && ctx.renderer.domElement ? ctx.renderer.domElement.clientHeight : 0;
+      const distanceUnits = Number(a.spans) > 0 && entry.spanM > 0 ? (Number(a.spans) * entry.spanM) / 1000 / stage.unitKm * (entry.pad ? padBandFit(viewH, bandNow) : 1) : 0;
       // `aim` (realmodels.js PAD_ARRIVE): the camera looks that share of the height up the stack, not at its foot.
       const aimUnits = Number(a.aim) > 0 && entry.spanM > 0 ? (Number(a.aim) * entry.spanM) / 1000 / stage.unitKm : 0;
       return { offset: { x: offset.x, y: offset.y, z: offset.z }, up: { x: up.x, y: up.y, z: up.z }, distanceK: Number(a.distanceK) || 0.6, distanceUnits, aimUnits };

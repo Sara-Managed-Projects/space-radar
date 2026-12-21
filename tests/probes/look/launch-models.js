@@ -185,7 +185,7 @@ if (want === 'pad') {
     };
     const pause = (on) => { try { sr.clock.setPaused && sr.clock.setPaused(on); } catch { /* an older clock */ } };
     const viewH = () => { const c = sr.renderer && sr.renderer.domElement; return (c && c.clientHeight) || innerHeight; };
-    async function meet(rec, at, tag, note) {
+    async function meet(rec, at, tag, note, openSources = false) {
       let upgraded = false;
       const onUp = (e) => { if (e.detail && e.detail.id === rec.id) upgraded = true; };
       window.addEventListener('sr:model-upgraded', onUp);
@@ -195,6 +195,8 @@ if (want === 'pad') {
       await until(() => upgraded || (sr.heroes && sr.heroes.drawnPx(rec.id) > 0), 40000, 500);
       await until(() => { const l = sr.lowArrivalLast; return l && l.id === rec.id && l.what !== 'flying'; }, 20000, 500);
       await sleep(5000);
+      // The card's sources, open: the line that says what is drawn on the pad, by day and by night (ui/cards.js sitePlaceLine).
+      if (openSources) { try { const h = document.querySelector('[data-section="sources"] .sr-disc__head'); if (h && h.getAttribute('aria-expanded') !== 'true') h.click(); const p = document.querySelector('[data-section="sources"]'); if (p) p.scrollIntoView({ block: 'end' }); } catch { /* fine */ } await sleep(800); }
       const px = (() => { try { return sr.heroes.drawnPx(rec.id); } catch { return null; } })();
       const low = sr.lowArrivalLast;
       const row = { tag, id: rec.id, name: rec.name, at: new Date(at).toISOString(), upgraded, px, share: px ? +(px / viewH()).toFixed(2) : null, low: low && low.id === rec.id ? low.what : null, sunDeg: +sunAt(rec, at).toFixed(1) };
@@ -214,7 +216,7 @@ if (want === 'pad') {
     } else out.problems.push('no Starship and none could be made');
     if (f9) {
       const n = hourFor(f9, false);
-      await meet(f9, n.t, 'falcon9-night', `${f9.name}: on its pad at night, drawn in the light there is`);
+      await meet(f9, n.t, 'falcon9-night', `${f9.name}: Fly to it on its pad at night: the wide view, as for any place in the dark (framing.js nightGroundPose); the card's sources open on what it says`, true);
       // The regression: 40 s after liftoff, the usual arrival and size.
       const t0 = t0Of(f9);
       sr.clock.goTo(t0 + 40e3); pause(true); await sleep(3000);

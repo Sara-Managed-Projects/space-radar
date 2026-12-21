@@ -1136,7 +1136,7 @@ export const COPY = {
       "ers1": "montré stable, instruments tournés vers la Terre, comme il volait quand il fonctionnait ; sa mission s’est terminée en 2000 et personne ne le dirige"
     },
     "sitePlace": "de près et de jour, le terrain autour (la cour ou l’aire de lancement, la route, les collines) est illustratif : le genre de paysage où il se trouve, pas une image du lieu",
-    "padNight": "la nuit sur son pas de tir, elle est dessinée dans la lumière qu’il y a, donc sombre : un vrai pas de tir est éclairé par des projecteurs, et L’éclairer montre le modèle avec notre lampe",
+    "padNight": "la nuit, elle est dans le noir : S’y rendre montre donc la Terre entière et la limite du jour, pas la fusée de près. Un vrai pas de tir est éclairé par des projecteurs ; ici seule la lumière du Soleil est dessinée, et L’éclairer montre le modèle avec notre lampe",
     "attitude": {
       "lead": "son orientation est modélisée, pas mesurée : {rule}",
       "rules": {
