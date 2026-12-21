@@ -36,5 +36,5 @@ def build(wings=True):
     if wings:
         pl = round(((SPAN - SX) / 2 - SADA - YOKE - (NP - 1) * GAP) / NP, 2)
         for sgn in (-1, 1):
-            P.wing_straight(m, sgn, sgn * (SX / 2 + 0.07), NP, pl, PW, cells=(8, 12), sada=SADA, yoke=YOKE, gap=GAP)
+            P.wing_straight(m, sgn, sgn * (SX / 2 + 0.07), NP, pl, PW, cells=(4, 7), sada=SADA, yoke=YOKE, gap=GAP)
     return P.finish_palette(m)

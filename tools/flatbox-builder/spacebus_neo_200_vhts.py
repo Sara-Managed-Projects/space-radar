@@ -16,9 +16,11 @@ pale radiator panels above it toward the Earth end. The maker's renders ('konnec
 render on Gunter's Space Page): four deployed reflectors, two off each of the east and west walls, one high and one low, each with a
 pale rim and a spoked backing frame; mirror-silver north and south faces; gold blanket low on the walls and round the aft end; wings
 of five panels of near-black, brown-cast cells, the third panel from the body carrying a panel each side across the wing (a cross).
-OURS (ESTIMATED): the reflectors' 2.9 m, their arms, places and tilts (the six-spoke frame is the renders'; the photograph's cross is
+OURS (ESTIMATED): the central feed array's 1.3 m and 6 x 6 horns (added after the review of #1762, read off 'konnect-vhts_vx-3344'), the reflectors' 2.9 m, their arms, places and tilts (the six-spoke frame is the renders'; the photograph's cross is
 on the stowed one's back, drawn on the low pair); panels of 3.0 x 3.45 m on a 3.0 m yoke; the horn counts; every small part's size.
 """
+import math
+
 import flib
 from flib import *  # noqa: F401,F403
 import spacebus_neo as neo
@@ -34,7 +36,15 @@ def build():
     cl = []
     for sg in (-1, 1):
         cl += [(0.7, sg * (SY / 2 - 0.35), 4, 4, 28), (-0.7, sg * (SY / 2 - 0.35), 4, 5, 20)]
-    neo.deck(m, SX, SY, SZ, cl, omnis=((-1.0, 0.0), (1.1, 0.0)), sensor=(0.0, 0.0))
+    neo.deck(m, SX, SY, SZ, cl, omnis=((-1.0, 0.0), (1.1, 0.0)), sensor=(0.0, 0.85))
+    # the big feed array in the middle of the deck (review of #1762; the maker's render 'konnect-vhts_vx-3344': a round cluster of white
+    # horns in a white ring frame on the Earth face), 1.3 m across: a bench, 6 x 6 horns, a ring round them
+    m.add("array-bench", "body", neo.OSR_D, box((0.0, 0.0, zf + 0.09), (1.25, 1.25, 0.18)))
+    horn_array(m, "array", (0.0, 0.0, zf + 0.18), (0, 0, 1), (1, 0, 0), 6, 6, 0.19, 0.08, 0.34, plate_col=neo.METAL, horn_col=neo.WHITE_F)
+    m.add("array-ring", "body", neo.WHITE_F, torus((0.0, 0.0, zf + 0.5), (0, 0, 1), 0.72, 0.06, 28, 8))
+    for k in range(4):
+        a = math.pi / 4 + k * math.pi / 2
+        m.add("array-post", "body", neo.METAL, rod((0.6 * math.cos(a), 0.6 * math.sin(a), zf + 0.18), (0.72 * math.cos(a), 0.72 * math.sin(a), zf + 0.5), 0.03, 6))
     neo.aft(m, SX, SY, SZ, ring_r=0.83)
     frame = FOIL_SILVER[0]
     for sg in (-1, 1):

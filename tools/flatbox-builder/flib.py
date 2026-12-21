@@ -33,6 +33,18 @@ FOIL_DARKBLUE = ("#2B3142", "#343B4F", "#262B3A")   # germanium-coated black Kap
 TAPE = "#8E959F"
 
 
+def _tape(c, a, b, n, length, w=0.03, tilt=0.21):
+    """A strip of tape along a (length), w wide across b, on a face looking along n: a low ridge whose two faces lean about 12 degrees
+    away from the face's normal, so no face of the tape shares the blanket's plane and normal (coplanar.py, PR #1762 review)."""
+    h = w / 2 * tilt
+    P = np.array([c + a * (s * length / 2) + b * (t * w / 2) + n * (0 if t else h) for s in (-1, 1) for t in (-1, 0, 1)])
+    # P: 0..2 at one end (b- edge, ridge, b+ edge), 3..5 at the other
+    F = np.array([[0, 3, 4], [0, 4, 1], [1, 4, 5], [1, 5, 2]])
+    if np.dot(np.cross(P[3] - P[0], P[4] - P[0]), n) < 0:
+        F = F[:, ::-1]
+    return P, F
+
+
 def blanket(m, label, c, u, v, su, sv, tones, seed=1, cut=0.22, crinkle=0.012, seams=True, lift=0.0, panels=(2, 2)):
     """One face of blanket: `panels` sheets taped together (each its own tone of the film and its own folds), on a face centred on c,
     spanning su along u and sv along v; the face looks along u x v. Seams are thin tape strips over the joins."""
@@ -48,12 +60,11 @@ def blanket(m, label, c, u, v, su, sv, tones, seed=1, cut=0.22, crinkle=0.012, s
             m.add(label, "foil", tones[k % len(tones)], grid(c + u * cu + v * cv + n * lift, u, v, w, h, max(2, int(w / cut)), max(2, int(h / cut)), crinkle=crinkle, seed=seed * 31 + k))
             k += 1
     if seams and (pu > 1 or pv > 1):
-        R = np.column_stack([u, v, n])
         tape = []
         for i in range(1, pu):
-            tape.append(box(c + u * (-su / 2 + su * i / pu) + n * (lift + 0.004), (0.03, sv, 0.004), R, faces="Z"))
+            tape.append(_tape(c + u * (-su / 2 + su * i / pu) + n * (lift + crinkle + 0.012), v, u, n, sv))  # above the crinkle: no depth fight
         for j in range(1, pv):
-            tape.append(box(c + v * (-sv / 2 + sv * j / pv) + n * (lift + 0.004), (su, 0.03, 0.004), R, faces="Z"))
+            tape.append(_tape(c + v * (-sv / 2 + sv * j / pv) + n * (lift + crinkle + 0.012), u, v, n, su))
         m.add(label + "-tape", "body", TAPE, merge(tape))
 
 
@@ -136,7 +147,7 @@ def tracker(m, c, n, up=(0, 0, 1), r=0.045, body_col="#1E2025", baffle_col="#2E3
     m.add(label, "body", body_col, box(c + n * 0.04, (r * 2.6, r * 2.2, 0.08), R))
     m.add(label + "-head", "body", "#9AA1AB", frustum(c + n * 0.08, c + n * 0.12, r * 0.9, r * 0.9, 10))
     m.add(label + "-baffle", "body", baffle_col, frustum(c + n * 0.12, c + n * 0.3, r * 0.95, r * 1.5, 12, caps=False))
-    m.add(label + "-lens", "mirror", "#1A2230", disc(c + n * 0.121, n, r * 0.7, 10))
+    m.add(label + "-lens", "mirror", "#1A2230", disc(c + n * 0.125, n, r * 0.7, 10))  # 5 mm proud of the head: no depth fight
 
 
 FLATBOX = os.path.dirname(os.path.abspath(__file__))

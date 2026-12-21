@@ -28,8 +28,10 @@ from flib import *  # noqa: F401,F403
 
 FILE_ID = "spacebus-neo-100"
 
-GRAPHITE = "#3A342F"        # the reflectors' dark carbon shells, as the clean-room photographs show them
+GRAPHITE = "#3A342F"        # dark carbon, as the clean-room photographs show the reflectors (kept for the parts that are not the dishes)
 GRAPHITE_BACK = "#2E2A27"
+DISH_FRONT = "#6E6A63"      # a reflector's front: graphite as it reads lit in the renders (grey), not the near-black of a shadowed photograph
+DISH_BACK = "#57534C"       # its back shell, a step darker
 OSR = "#C8CFD8"             # mirror-silver OSR tiles
 OSR_D = "#8C96A3"           # their darker tiles and seams
 TAPE_BLUE = "#3C5DA6"       # the blue tape round the radiators (Cannes photographs)
@@ -43,7 +45,7 @@ WHITE_F = "#DEDFDA"         # white-silver blanket on the NEO-200s' reflector fr
 def body(m, SX, SY, SZ, wall=FOIL_SILVER, aft_band=FOIL_GOLD, band=0.3, seed=1):
     """The box: structure, the east and west walls in blanket (the aft `band` fraction in a second film), the aft face in black blanket,
     the deck in silver; north and south faces of OSR tiles edged in blue tape."""
-    m.add("structure", "body", BLACK, box((0, 0, 0), (SX - 0.02, SY - 0.02, SZ - 0.02)))
+    m.add("structure", "body", BLACK, box((0, 0, 0), (SX - 0.12, SY - 0.12, SZ - 0.12), faces="xXzZ"))  # 6 cm inside; no wall faces (the blankets cover them)
     zb = -SZ / 2 + SZ * band
     def wall_sheet(label, sy, z0, z1, tones, sd):
         h = z1 - z0
@@ -74,7 +76,7 @@ def body(m, SX, SY, SZ, wall=FOIL_SILVER, aft_band=FOIL_GOLD, band=0.3, seed=1):
                 c = (x, -SY / 2 + 0.1 + tw * (i + 0.5), -SZ / 2 + 0.15 + th * (j + 0.5))
                 (dark if (i * 7 + j * 3 + (sx > 0)) % 9 == 0 else tiles).append(box(c, (0.02, tw - 0.025, th - 0.025), faces="xX"))
         m.add("radiator", "body", OSR, merge(tiles))
-        m.add("radiator-dark", "body", OSR_D, merge(dark + [box((x - sx * 0.005, 0, 0), (0.01, SY - 0.15, SZ - 0.25), faces="xX")]))
+        m.add("radiator-dark", "body", OSR_D, merge(dark + [box((x - sx * 0.02, 0, 0), (0.01, SY - 0.15, SZ - 0.25), faces="xX")]))
         # blue tape: the outline, and a band across the middle (two radiator panels on a face)
         ed = [box((x + sx * 0.012, 0, s * (SZ / 2 - 0.13)), (0.006, SY - 0.16, 0.05), faces="xX") for s in (-1, 1)]
         ed += [box((x + sx * 0.012, s * (SY / 2 - 0.08), 0), (0.006, 0.05, SZ - 0.26), faces="xX") for s in (-1, 1)]
@@ -135,48 +137,90 @@ def back_point(c, R, r, depth, rho, a, off=0.07):
     return V(c) + p - R[:, 2] * off
 
 
-def side_reflector(m, label, sgn, wall_y, hinge, c, feed, d, style, frame_col, front=GRAPHITE, back=GRAPHITE_BACK, up=(1, 0, 0), aim=0.45):
-    """One deployed reflector off the east (+1) or west (-1) wall: its shell (dark carbon) centred at c, looking between its feed (the
-    horn cluster on the deck edge) and the Earth; the backing frame in blanket (`style`: 'square' = a square frame round a ring, as
-    KONNECT; 'wheel' = rim, inner ring and six spokes, as KONNECT VHTS; 'cross' = rim, inner ring and an X, as EUTELSAT 10B's photographs;
-    'ribs' = a plain ribbed grey dish); a deployment arm from the hinge on the wall to the frame."""
+def dish_shell(c, n, r, depth, up=(1, 0, 0), seg=36, rings=10, th=0.06):
+    """A solid paraboloid dish of radius r opening along n: the front (concave) shell, the back shell `th` behind it with its faces kept
+    per ring and sector so a pattern can be coloured on the shell itself, and the edge band closing the two. Returns
+    (front, back_tris, edge, R): back_tris a list of (rho_mid, angle_mid, P, F) per quad so the caller can sort faces into colours."""
+    R = up_frame(n, up)
+    c = V(c)
+    t = np.linspace(0, 2 * math.pi, seg, endpoint=False)
+    rho = np.linspace(0.0, 1.0, rings + 1)
+    def pt(s, a, off):
+        return c + R @ np.array([s * r * math.cos(a), s * r * math.sin(a), depth * s * s + off])
+    P, F = [], []
+    for s in rho:
+        for a in t:
+            P.append(pt(s, a, 0.0))
+    for k in range(rings):
+        for i in range(seg):
+            j = (i + 1) % seg
+            p0, p1, p2, p3 = k * seg + i, k * seg + j, (k + 1) * seg + j, (k + 1) * seg + i
+            F += [[p0, p1, p2], [p0, p2, p3]]
+    front = (np.array(P), np.array(F, dtype=np.int64))
+    back = []
+    for k in range(rings):
+        for i in range(seg):
+            a0, a1 = t[i], t[i] + 2 * math.pi / seg
+            q = np.array([pt(rho[k], a0, -th), pt(rho[k], a1, -th), pt(rho[k + 1], a1, -th), pt(rho[k + 1], a0, -th)])
+            back.append(((rho[k] + rho[k + 1]) / 2, (a0 + a1) / 2, q, np.array([[0, 2, 1], [0, 3, 2]], dtype=np.int64)))
+    EP, EF = [], []
+    for i in range(seg):
+        EP += [pt(1.0, t[i], 0.0), pt(1.0, t[i], -th)]
+    for i in range(seg):
+        j = (i + 1) % seg
+        a0, b0, a1, b1 = 2 * i, 2 * i + 1, 2 * j, 2 * j + 1
+        EF += [[a0, b0, b1], [a0, b1, a1]]
+    edge = (np.array(EP), np.array(EF, dtype=np.int64))
+    return front, back, edge, R
+
+
+def _near(a, centre, half):
+    d = (a - centre + math.pi) % (2 * math.pi) - math.pi
+    return abs(d) < half
+
+
+def side_reflector(m, label, sgn, wall_y, hinge, c, feed, d, style, frame_col, front=None, back=None, up=(1, 0, 0), aim=0.45):
+    """One deployed reflector off the east (+1) or west (-1) wall, a SOLID shell (review of #1762: a reflector is a shaped graphite shell, not
+    a wire frame): the front in the reflector's colour, looking between its feed (the horn cluster on the deck edge, drawn by deck()) and the
+    Earth; the back a darker shell whose blanketed stiffeners are faces OF THE SHELL in `frame_col` (no rods): `style` 'square' = an outer
+    band and four ribs to it (KONNECT's square-framed backs, read as their ring), 'wheel' = rim band, inner ring and six spokes (KONNECT VHTS),
+    'cross' = rim band, inner ring and an X (EUTELSAT 10B's photographs), 'ribs' = ten plain radial ribs (a ribbed grey dish); a hub and a
+    deployment arm from the hinge on the wall."""
+    front = front or DISH_FRONT
+    back = back or DISH_BACK
     c, feed = V(c), V(feed)
     n = unit(unit(feed - c) * (1 - aim) + V(0, 0, 1) * aim)
     r, depth = d / 2, d * 0.1
-    reflector(m, label, c, n, r, r, depth, up=up, arm_from=None, feed=False, ribs=0, back_col=back, front_col=front, foil=frame_col, seg=22)
-    R = up_frame(n, up)
-    parts = []
-    if style == "ribs":
-        for k in range(10):
-            a = 2 * math.pi * k / 10
-            parts.append(rod(back_point(c, R, r, depth, 0.1, a, 0.03), back_point(c, R, r, depth, 0.98, a, 0.02), 0.018, 4))
-        m.add(label + "-rib", "body", METAL, merge(parts))
-    else:
-        parts.append(frame_ring(c, R, r, depth, 0.97, 24, 0.055))
-        if style == "square":
-            parts.append(frame_ring(c, R, r, depth, 0.62, 16, 0.045))
-            sq = [back_point(c, R, r, depth, 1.0, math.pi / 4 + k * math.pi / 2, 0.08) for k in range(4)]
-            sq = [c + (p - c) * 1.0 for p in sq]
-            for k in range(4):
-                parts.append(rod(sq[k], sq[(k + 1) % 4], 0.06, 6))
-                parts.append(rod(sq[k], back_point(c, R, r, depth, 0.62, math.pi / 4 + k * math.pi / 2), 0.04, 5))
-        elif style == "wheel":
-            parts.append(frame_ring(c, R, r, depth, 0.45, 14, 0.05))
-            for k in range(6):
-                a = k * math.pi / 3
-                parts.append(rod(back_point(c, R, r, depth, 0.45, a), back_point(c, R, r, depth, 0.97, a), 0.05, 6))
-        elif style == "cross":
-            parts.append(frame_ring(c, R, r, depth, 0.55, 16, 0.05))
-            for k in range(4):
-                a = math.pi / 4 + k * math.pi / 2
-                parts.append(rod(back_point(c, R, r, depth, 0.0, a, 0.09), back_point(c, R, r, depth, 0.97, a), 0.05, 6))
-        m.add(label + "-frame", "foil", frame_col, merge(parts))
-    hub = back_point(c, R, r, depth, 0.0, 0.0, 0.12)
-    m.add(label + "-hub", "body", METAL, frustum(c - n * 0.02, hub, 0.12, 0.1, 10))
+    fr, bk, edge, R = dish_shell(c, n, r, depth, up)
+    m.add(label + "-front", "body", front, fr)
+    rib_w = 0.07 * 2.2 / d          # a rib about 7 cm of arc at the rim, whatever the dish's size
+    plain, pattern = [], []
+    for rm, am, q, f in bk:
+        if style == "ribs":
+            on = rm > 0.15 and any(_near(am, 2 * math.pi * k / 10, max(rib_w, math.pi / 36)) for k in range(10))
+        else:
+            on = rm > 0.92
+            if style == "square":
+                on = on or (rm > 0.2 and any(_near(am, math.pi / 4 + k * math.pi / 2, max(rib_w, math.pi / 36)) for k in range(4)))
+            elif style == "wheel":
+                on = on or (0.42 < rm < 0.52) or (rm > 0.45 and any(_near(am, k * math.pi / 3, max(rib_w, math.pi / 36)) for k in range(6)))
+            elif style == "cross":
+                on = on or (0.5 < rm < 0.6) or (any(_near(am, math.pi / 4 + k * math.pi / 2, max(rib_w, math.pi / 36)) for k in range(4)))
+        (pattern if on else plain).append((q, f))
+    def cat(lst):
+        Ps, Fs, o = [], [], 0
+        for q, f in lst:
+            Ps.append(q); Fs.append(f + o); o += len(q)
+        return (np.concatenate(Ps), np.concatenate(Fs))
+    m.add(label + "-back", "body", back, cat(plain))
+    m.add(label + "-stiffener", "foil" if style != "ribs" else "body", frame_col if style != "ribs" else METAL, cat(pattern))
+    m.add(label + "-edge", "body", back, edge)
+    hub = c - n * 0.18
+    m.add(label + "-hub", "body", METAL, frustum(c - n * 0.03, hub, 0.13, 0.1, 10))
     hinge = V(hinge)
     mid = hinge + V(0, sgn * 0.3, 0)
     m.add(label + "-hinge", "body", METAL, box(hinge, (0.2, 0.14, 0.2)))
-    m.add(label + "-arm", "foil", frame_col, merge([rod(hinge, mid, 0.045, 6), rod(mid, hub, 0.045, 6)]))
+    m.add(label + "-arm", "foil", frame_col, merge([rod(hinge, mid, 0.05, 6), rod(mid, hub, 0.05, 6)]))
 
 
 def neo_wing(m, sgn, x0, n, plen, pw, cells, yoke, sada=0.4, gap=0.06, z=0.0, cross_at=None, thick=0.035):

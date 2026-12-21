@@ -40,5 +40,5 @@ def build(wings=True):
     P.aft_end(m, SX, SY, SZ)
     if wings:
         for sgn in (-1, 1):
-            P.wing_cross(m, sgn, sgn * (SX / 2 + 0.07), INLINE, CROSSED, PL, PW, cells=(7, 9), sada=SADA, yoke=YOKE, gap=GAP)
+            P.wing_cross(m, sgn, sgn * (SX / 2 + 0.07), INLINE, CROSSED, PL, PW, cells=(4, 6), sada=SADA, yoke=YOKE, gap=GAP)
     return P.finish_palette(m)

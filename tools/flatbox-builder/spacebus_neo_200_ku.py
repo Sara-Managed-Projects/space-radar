@@ -17,7 +17,8 @@ renders ('eutelsat-10b_1100_va_1' of 2022 and 'Eutelsat 10B deploye complet' of 
 sizes, a large one high on a long arm, square-framed ones lower, a plain grey ribbed one; the aft face with its dark launch ring and four
 gold thruster pods round it; long wings on a grey tapering yoke, the 2019 render with a panel each side across the wing next to the tip.
 The renders draw the frames gold; the photographs of the flight craft show white-silver blanket, which is what is drawn.
-OURS (ESTIMATED): the reflectors' 3.0, 2.4, 2.4 and 1.8 m, their arms, places and tilts; panels of 3.0 x 3.45 m on a 3.0 m yoke; the
+OURS (ESTIMATED): three reflectors of 2.3, 1.9 and 1.4 m (cut down after the review of #1762 so 10B reads as the smaller craft beside
+KONNECT VHTS; the renders show four or five dishes of mixed sizes, so the count and the sizes here are ours), their arms, places and tilts; panels of 3.0 x 3.45 m on a 3.0 m yoke; the
 horn counts; every small part's size.
 """
 import flib
@@ -33,21 +34,20 @@ def build():
     zf = SZ / 2
     neo.body(m, SX, SY, SZ, wall=FOIL_SILVER, aft_band=FOIL_GOLD, band=0.15, seed=7)
     yi = SY / 2 - 0.35
-    cl = [(0.7, yi, 4, 4, 30), (-0.7, yi, 3, 4, 20), (0.7, -yi, 3, 4, 24), (-0.7, -yi, 2, 3, 18), (0.0, -0.4, 3, 3, 0)]
+    cl = [(0.7, yi, 4, 4, 30), (0.7, -yi, 3, 4, 24), (-0.7, -yi, 2, 3, 18), (0.0, -0.4, 3, 3, 0)]
     neo.deck(m, SX, SY, SZ, cl, omnis=((-1.0, 0.5), (1.1, 0.5)), sensor=(0.0, 0.5))
     # a single wide-beam horn standing on the deck (the 2022 render's dark cone beside the clusters)
     m.add("cband-horn", "body", neo.METAL, frustum((1.0, -0.6, zf + 0.02), (1.0, -0.6, zf + 0.75), 0.1, 0.3, 16, caps=False))
     m.add("cband-horn-mouth", "body", BLACK, disc((1.0, -0.6, zf + 0.74), (0, 0, 1), 0.28, 16))
     neo.aft(m, SX, SY, SZ, ring_r=0.83)
     frame = FOIL_SILVER[0]
-    # east (+Y): the large high reflector on its long arm, and a square-framed one lower
+    # three dishes, smaller than KONNECT VHTS's four of 2.9 m (review of #1762; the count and sizes are ours, see the head): the largest high
+    # on the east wall on its long arm, a square-framed one high on the west, the small ribbed wide-beam dish low on the west
     y0 = SY / 2
-    neo.side_reflector(m, "reflector-high", 1, y0, (0.7, y0 + 0.08, zf - 0.4), (0.5, y0 + 3.4, zf + 0.9), (0.7, yi, zf + 0.5), 3.0, "cross", frame)
-    neo.side_reflector(m, "reflector-low", 1, y0, (-0.7, y0 + 0.08, zf - 2.8), (-0.9, y0 + 1.7, zf - 2.6), (-0.7, yi, zf + 0.5), 2.4, "square", frame)
-    # west (-Y): a square-framed one high, the grey ribbed (wide-beam) dish low
+    neo.side_reflector(m, "reflector-high", 1, y0, (0.7, y0 + 0.08, zf - 0.4), (0.5, y0 + 2.9, zf + 0.9), (0.7, yi, zf + 0.5), 2.3, "cross", frame)
     y0 = -SY / 2
-    neo.side_reflector(m, "reflector-high", -1, y0, (0.7, y0 - 0.08, zf - 0.6), (0.8, y0 - 2.4, zf + 0.2), (0.7, -yi, zf + 0.5), 2.4, "square", frame)
-    neo.side_reflector(m, "reflector-c", -1, y0, (-0.7, y0 - 0.08, zf - 3.0), (-0.8, y0 - 1.4, zf - 3.0), (-0.7, -yi, zf + 0.5), 1.8, "ribs", frame,
+    neo.side_reflector(m, "reflector-high", -1, y0, (0.7, y0 - 0.08, zf - 0.6), (0.8, y0 - 2.1, zf + 0.2), (0.7, -yi, zf + 0.5), 1.9, "square", frame)
+    neo.side_reflector(m, "reflector-c", -1, y0, (-0.7, y0 - 0.08, zf - 3.0), (-0.8, y0 - 1.3, zf - 3.0), (-0.7, -yi, zf + 0.5), 1.4, "ribs", frame,
                        front=neo.OSR, back=neo.METAL)
     for sg in (-1, 1):
         neo.neo_wing(m, sg, sg * (SX / 2 + 0.04), 5, 3.45, 3.0, (8, 9), 3.0, sada=0.5, z=0.6, cross_at=3)

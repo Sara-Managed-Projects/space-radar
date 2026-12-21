@@ -42,7 +42,7 @@ LINE = "#8F97A3"
 def body(m, radiator_tiles=22, seed=0):
     """The box: gold east and west faces, silver north and south radiators with their Earth-end corners cut, gold deck and aft end."""
     zc = (Z0 + Z1) / 2
-    m.add("structure", "body", DARK, box((0, 0, zc), (BX - 0.02, BY - 0.02, Z1 - Z0 - 0.02)))
+    m.add("structure", "body", DARK, box((0, 0, zc), (BX - 0.12, BY - 0.12, Z1 - Z0 - 0.12), faces="xX"))  # 6 cm inside; only the faces under the radiators (the blankets cover the rest)
     for sy in (-1, 1):
         u, v = ((1, 0, 0), (0, 0, 1)) if sy < 0 else ((0, 0, 1), (1, 0, 0))
         su, sv = (BX, Z1 - Z0) if sy < 0 else (Z1 - Z0, BX)
@@ -55,15 +55,17 @@ def body(m, radiator_tiles=22, seed=0):
         h = BY / 2 + 0.02
         out = [V(x, -h, Z0 + 0.05), V(x, h, Z0 + 0.05), V(x, h, Z1 - 0.55), V(x, h - 0.55, Z1 + 0.05), V(x, -h + 0.55, Z1 + 0.05), V(x, -h, Z1 - 0.55)]
         m.add("radiator", "body", OSR, plate(out, 0.03, (sx, 0, 0)))
-        m.add("radiator-edge", "body", FRAME, merge([rod(out[i], out[(i + 1) % len(out)], 0.02, 4) for i in range(len(out))]))
+        # each edge rod runs 5 cm past its corners, so its end cap stands clear of the mirror plate's side faces (coplanar.py, #1762 review)
+        ends = [(out[i], out[(i + 1) % len(out)]) for i in range(len(out))]
+        m.add("radiator-edge", "body", FRAME, merge([rod(a - unit(b - a) * 0.05, b + unit(b - a) * 0.05, 0.05, 4) for a, b in ends]))
         # the small grey squares scattered on the mirrors, and seams of the mirror tiles
         sq = []
         for k in range(radiator_tiles):
             y, z = rng.uniform(-h + 0.25, h - 0.25), rng.uniform(Z0 + 0.3, Z1 - 0.7)
             s = rng.choice([0.08, 0.12, 0.16])
-            sq.append(box((x + sx * 0.017, y, z), (0.004, s, s * rng.choice([1.0, 1.5]))))
+            sq.append(box((x + sx * 0.03, y, z), (0.008, s, s * rng.choice([1.0, 1.5]))))  # 1 cm proud of the mirror
         m.add("radiator-tile", "body", TILE, merge(sq))
-        m.add("radiator-seam", "body", FRAME, merge([box((x + sx * 0.016, 0, z), (0.003, 2 * h - 0.1, 0.012)) for z in np.linspace(Z0 + 0.6, Z1 - 0.9, 7)]))
+        m.add("radiator-seam", "body", FRAME, merge([box((x + sx * 0.022, 0, z), (0.006, 2 * h - 0.1, 0.012)) for z in np.linspace(Z0 + 0.6, Z1 - 0.9, 7)]))  # 4 mm proud
         lugs(m, "lug", [V(x, y, z) for y in (-1.0, 1.0) for z in (-2.2, -0.4, 1.4)], (sx, 0, 0), size=(0.1, 0.08, 0.06), colour=DARK)
         harness(m, [(x + sx * 0.03, -1.3, Z0 + 0.2), (x + sx * 0.03, -1.3, 0.2), (x + sx * 0.03, -0.7, 1.0), (x + sx * 0.03, -0.7, Z1 - 0.8)], r=0.014, colour=FRAME)
     # the launch adapter (a 1666 ring) at the aft end
@@ -122,7 +124,7 @@ def dps_arm(m, sy, sx=-1):
     for k in (-1, 1):
         q = wr + d * 0.14 + R[:, 0] * k * 0.16
         m.add("thruster", "body", WHITE, frustum(q, q + d * 0.2, 0.13, 0.13, 14))
-        m.add("thruster-exit", "body", DARK, disc(q + d * 0.201, d, 0.1, 14))
+        m.add("thruster-exit", "body", DARK, disc(q + d * 0.206, d, 0.1, 14))
     # the selfie camera at the tip of one arm
     if sy > 0:
         m.add("camera", "body", DARK, box(wr + V(0, sy * 0.18, 0.05), (0.1, 0.12, 0.1)))
@@ -134,7 +136,7 @@ def deck(m, dish=True):
     if dish:
         gimbal_dish(m, "spot", (0.0, 0.0, fz), (0, 0, 1), 0.5, 0.12, arm=0.4, dish_col=WHITE, back_col=WHITE, arm_col=DARK, seg=20)
     m.add("earth-sensor", "body", WHITE, merge([box((x, 0.75, fz + 0.07), (0.18, 0.18, 0.14)) for x in (-0.5, 0.5)]))
-    m.add("earth-sensor-eye", "body", DARK, merge([disc((x, 0.75, fz + 0.141), (0, 0, 1), 0.05, 8) for x in (-0.5, 0.5)]))
+    m.add("earth-sensor-eye", "body", DARK, merge([disc((x, 0.75, fz + 0.146), (0, 0, 1), 0.05, 8) for x in (-0.5, 0.5)]))
     for x in (-1.1, 1.1):
         m.add("omni", "body", FRAME, rod((x, -0.9, fz), (x, -0.9, fz + 0.35), 0.02, 5))
         m.add("omni-tip", "body", WHITE, frustum((x, -0.9, fz + 0.35), (x, -0.9, fz + 0.5), 0.05, 0.0, 8, caps=False))
@@ -143,7 +145,7 @@ def deck(m, dish=True):
         p = V(x, -BY / 2 - 0.02, Z1 - 0.35)
         d = unit(V(0.2, -1, 0.7))
         m.add("star-tracker", "body", WHITE, frustum(p, p + d * 0.3, 0.09, 0.11, 12))
-        m.add("star-tracker-lens", "body", DARK, disc(p + d * 0.301, d, 0.08, 12))
+        m.add("star-tracker-lens", "body", DARK, disc(p + d * 0.306, d, 0.08, 12))
 
 
 def wing(m, sgn, zw=-0.5, PL=3.9, PW=2.3, GAP=0.06, YOKE=1.9, ranks=3):
@@ -160,16 +162,18 @@ def wing(m, sgn, zw=-0.5, PL=3.9, PW=2.3, GAP=0.06, YOKE=1.9, ranks=3):
         cs += [(xs + sgn * PL / 2, zw + k * (PW + GAP) / 2) for k in (-1, 1)]
         xs += sgn * (PL + GAP)
     for xc, z in cs:
-        m.add("panel-frame", "body", DARK, box((xc, 0, z), (PL, 0.03, PW), faces="xXzZY"))
+        # FLUSH (coplanar review of #1762): the +Y face is one plane cut into the dark frame border, the grey lines between the cells and
+        # the cells themselves; the substrate box has no +Y face, so nothing lies on anything
+        m.add("panel-frame", "body", DARK, box((xc, 0, z), (PL, 0.03, PW), faces="xXzZ"))
         m.add("panel-back", "body", CARBON, box((xc, 0, z), (PL, 0.03, PW), faces="y"))
-        tiles = []
-        na, nb = 3, 6
-        cw, ch = (PW - 0.08) / na, (PL - 0.08) / nb
-        for a in range(na):
-            for b in range(nb):
-                tiles.append(grid((xc - PL / 2 + 0.04 + ch * (b + 0.5), 0.02, z - PW / 2 + 0.04 + cw * (a + 0.5)), (0, 0, 1), (1, 0, 0), cw - 0.025, ch - 0.025))
-        m.add("solar-panel", "solar-panel", CELL, merge(tiles))
-        m.add("panel-line", "body", LINE, box((xc, 0.016, z), (PL - 0.08, 0.002, PW - 0.08), faces="Y"))
+        fy = 0.015
+        bw = 0.04 - 0.0125
+        ring = [grid((xc, fy, z + k * (PW / 2 - bw / 2)), (0, 0, 1), (1, 0, 0), bw, PL) for k in (-1, 1)]
+        ring += [grid((xc + k * (PL / 2 - bw / 2), fy, z), (0, 0, 1), (1, 0, 0), PW - 2 * bw, bw) for k in (-1, 1)]
+        m.add("panel-frame", "body", DARK, merge(ring))
+        cm, gm = tiled_face((xc, fy, z), (0, 0, 1), (1, 0, 0), PW - 2 * bw, PL - 2 * bw, (3, 4), 0.025, 0.0125)
+        m.add("solar-panel", "solar-panel", CELL, cm)
+        m.add("panel-line", "body", LINE, gm)
     hs = [box((xe + sgn * (PL + GAP / 2), 0, zw + k * 0.6), (GAP + 0.05, 0.05, 0.12)) for k in (-1, 1)]
     xs = xe + sgn * (PL + GAP)
     for i in range(ranks - 1):
@@ -207,3 +211,36 @@ def build():
 
 if __name__ == "__main__":
     flib.finish(build(), FILE_ID)
+
+
+def tiled_face(c, u, v, su, sv, cells, gap, border=None):
+    """A FLUSH cell face (as the smallsat-1 review's lib.tiled_face, kept here so this module does not wait for it): the rectangle centred on
+    c (face u x v) cut along every cell edge, so the cells and the gaps between them are separate, non-overlapping faces of one plane.
+    Returns (cells mesh, gaps mesh)."""
+    c, u, v = V(c), unit(u), unit(v)
+    nu, nv = cells
+    bd = gap if border is None else border
+    cu = (su - 2 * bd - (nu - 1) * gap) / nu
+    cv = (sv - 2 * bd - (nv - 1) * gap) / nv
+
+    def cuts(s, n, cl):
+        xs, kinds = [-s / 2], []
+        x = -s / 2 + bd
+        xs.append(x); kinds.append(False)
+        for i in range(n):
+            x += cl; xs.append(x); kinds.append(True)
+            if i < n - 1:
+                x += gap; xs.append(x); kinds.append(False)
+        xs.append(s / 2); kinds.append(False)
+        return xs, kinds
+    us, uk = cuts(su, nu, cu)
+    vs, vk = cuts(sv, nv, cv)
+    cell, rest = [], []
+    for i in range(len(uk)):
+        for j in range(len(vk)):
+            w, h = us[i + 1] - us[i], vs[j + 1] - vs[j]
+            if w <= 1e-9 or h <= 1e-9:
+                continue
+            q = grid(c + u * (us[i] + w / 2) + v * (vs[j] + h / 2), u, v, w, h)
+            (cell if uk[i] and vk[j] else rest).append(q)
+    return merge(cell), merge(rest)

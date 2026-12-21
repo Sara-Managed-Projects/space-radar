@@ -31,7 +31,7 @@ PANEL_BACK = "#24272E"
 
 def box_body(m, sx, sy, sz, seed=5):
     """The box: a dark structure; east and west walls and the aft end in taped gold blanket; OSR radiators north and south."""
-    m.add("structure", "body", gp.STRUCT, box((0, 0, 0), (sx - 0.02, sy - 0.02, sz - 0.02)))
+    m.add("structure", "body", gp.STRUCT, box((0, 0, 0), (sx - 0.12, sy - 0.12, sz - 0.12), faces="xX"))  # 6 cm inside; only under the radiators (blankets and the deck foil cover the rest)
     flib.blanket_box(m, "blanket", (0, 0, 0), (sx, sy, sz), GOLD_T, faces="yYz", seed=seed, cut=0.25, crinkle=0.02,
                      panels=None, pad=0.012)
     gp.radiators(m, sx, sy, sz, face=OSR_BLUE, seam=OSR_SEAM, over=0.0, wide=0.0, tiles=(5, 14), zc=0.0)
@@ -77,10 +77,15 @@ def wall_dish(m, label, sgn, sy, x, z, d, look=(0.35, 0.94)):
 
 
 def _panel(m, c, pl, pw, cells, thick=0.035):
-    """One panel of cells centred on c, along X (pl) and Z (pw), cells to +Y, the back dark."""
-    for role, col, mesh in lib.cell_panel(c, (0, 0, 1), (1, 0, 0), pw, pl, cells, 0.012, gp.SILVER_D, cell_col=gp.CELL,
-                                          thick=thick, back_col=PANEL_BACK, border=0.03):
-        m.add("panel", role, col, mesh)
+    """One panel of cells centred on c, along X (pl) and Z (pw), cells to +Y, the back dark. FLUSH (coplanar review of #1762): the +Y face is
+    cut into cells and the silver gaps between them, the substrate box has no +Y face, so nothing lies on anything."""
+    c = V(c)
+    n = V(0, 1, 0)
+    R = np.column_stack([V(0, 0, 1), V(1, 0, 0), n])
+    m.add("panel", "body", PANEL_BACK, box(c, (pw, pl, thick), R, faces="xXyYz"))
+    cm, gm = tiled_face(c + n * (thick / 2), (0, 0, 1), (1, 0, 0), pw, pl, cells, 0.012, 0.03)
+    m.add("panel", "solar-panel", gp.CELL, cm)
+    m.add("panel", "body", gp.SILVER_D, gm)
 
 
 def _drive(m, sgn, x0, sada, yoke, pw, z=0.0):
@@ -97,9 +102,9 @@ def _drive(m, sgn, x0, sada, yoke, pw, z=0.0):
 def _hinges(m, x, z, pw, gap, along=True):
     """Two hinge blocks across a gap: between panels in line (along X) or between a centre panel and a side one (along Z)."""
     if along:
-        m.add("hinge", "body", gp.GREY, merge([box((x, 0, z + k * pw * 0.3), (gap + 0.03, 0.05, 0.09)) for k in (-1, 1)]))
+        m.add("hinge", "body", gp.GREY, merge([box((x, 0, z + k * pw * 0.3), (gap + 0.03, 0.062, 0.09)) for k in (-1, 1)]))
     else:
-        m.add("hinge", "body", gp.GREY, merge([box((x + k * pw * 0.3, 0, z), (0.09, 0.05, gap + 0.03)) for k in (-1, 1)]))
+        m.add("hinge", "body", gp.GREY, merge([box((x + k * pw * 0.3, 0, z), (0.09, 0.062, gap + 0.03)) for k in (-1, 1)]))
 
 
 def wing_straight(m, sgn, x0, n, pl, pw, cells=(8, 12), sada=0.4, yoke=2.2, gap=0.07):
@@ -108,7 +113,7 @@ def wing_straight(m, sgn, x0, n, pl, pw, cells=(8, 12), sada=0.4, yoke=2.2, gap=
         xc = xs + sgn * pl / 2
         _panel(m, (xc, 0, 0), pl, pw, cells)
         for k in (-1, 1):
-            m.add("panel-rail", "body", gp.SILVER_D, box((xc, 0, k * pw / 2), (pl, 0.05, 0.035)))
+            m.add("panel-rail", "body", gp.SILVER_D, box((xc, 0, k * pw / 2), (pl - 0.012, 0.05, 0.035)))
         if i < n - 1:
             _hinges(m, xs + sgn * (pl + gap / 2), 0, pw, gap)
         xs += sgn * (pl + gap)
@@ -133,7 +138,7 @@ def wing_cross(m, sgn, x0, inline, crossed, pl, pw, cells=(7, 9), sada=0.4, yoke
     # the tie-down rails along the line's two long edges
     x_in = x0 + sgn * (sada + yoke)
     for k in (-1, 1):
-        m.add("panel-rail", "body", gp.SILVER_D, box(((x_in + xs) / 2, 0, k * pw / 2), (abs(xs - x_in) - gap, 0.05, 0.03)))
+        m.add("panel-rail", "body", gp.SILVER_D, box(((x_in + xs) / 2, 0, k * pw / 2), (abs(xs - x_in) - gap, 0.05, 0.024)))  # thinner than the hinges' reach: no shared face
     return xs
 
 
@@ -146,3 +151,36 @@ FOLDS = {**gp.COMMON_FOLDS, (None, gp.SILVER): gp.SILVER_D, (None, gp.OSR_D): OS
 
 def finish_palette(m):
     return gp.palette(m, FOLDS)
+
+
+def tiled_face(c, u, v, su, sv, cells, gap, border=None):
+    """A FLUSH cell face (as the smallsat-1 review's lib.tiled_face, kept here so this module does not wait for it): the rectangle centred on
+    c (face u x v) cut along every cell edge, so the cells and the gaps between them are separate, non-overlapping faces of one plane.
+    Returns (cells mesh, gaps mesh)."""
+    c, u, v = V(c), unit(u), unit(v)
+    nu, nv = cells
+    bd = gap if border is None else border
+    cu = (su - 2 * bd - (nu - 1) * gap) / nu
+    cv = (sv - 2 * bd - (nv - 1) * gap) / nv
+
+    def cuts(s, n, cl):
+        xs, kinds = [-s / 2], []
+        x = -s / 2 + bd
+        xs.append(x); kinds.append(False)
+        for i in range(n):
+            x += cl; xs.append(x); kinds.append(True)
+            if i < n - 1:
+                x += gap; xs.append(x); kinds.append(False)
+        xs.append(s / 2); kinds.append(False)
+        return xs, kinds
+    us, uk = cuts(su, nu, cu)
+    vs, vk = cuts(sv, nv, cv)
+    cell, rest = [], []
+    for i in range(len(uk)):
+        for j in range(len(vk)):
+            w, h = us[i + 1] - us[i], vs[j + 1] - vs[j]
+            if w <= 1e-9 or h <= 1e-9:
+                continue
+            q = grid(c + u * (us[i] + w / 2) + v * (vs[j] + h / 2), u, v, w, h)
+            (cell if uk[i] and vk[j] else rest).append(q)
+    return merge(cell), merge(rest)
