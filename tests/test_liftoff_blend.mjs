@@ -52,9 +52,20 @@ check(H.blendScale(0, early, 0.3) === early && H.blendScale(trueS, 0, 0.3) === t
   check(!H.padHolder(late, parent, toScene).visible, 'first drawn after its liftoff: no ground (it never stood on its pad here)');
 }
 
+// 2c. Off its pad, no taller than CLIMB_BAND_FILL of the free band, so a phone's top bar never covers its nose.
+{
+  const F = H.CLIMB_BAND_FILL, f = 1 / Math.tan((50 * Math.PI / 180) / 2), h = 844, d = 0.004, reach = 0.5;
+  const drawn = (scale) => (2 * reach * scale / d) * (h / 2) * f;
+  check(F > 0.4 && F < H.PAD_BAND_FILL, `a share of the band under the pad's own fill (${F})`);
+  check(Math.abs(drawn(H.climbCap(330, reach, d, h, f)) - F * 330) < 1e-6, 'at the cap, that share of a 330 px band (390 px phone, look run 50925615396)');
+  check(drawn(H.climbCap(330, reach, d, h, f)) < 0.31 * h, "smaller than the rule's 31 % of the whole view there");
+  check(H.climbCap(0, reach, d, h, f) === Infinity && H.climbCap(330, reach, 0, h, f) === Infinity, 'no band or no distance known: no cap');
+}
+
 // 3. Wired.
 const src = read('site/js/scene/heroes.js');
 check(/entry\.climbK = !entry\.pad \|\| entry\.onPad \? 0 : c\.p && c\.p\.phase === 'ascent' && placeMod \? placeMod\.liftoffShare\(\(tMs - c\.record\.ascent\.t0Ms\) \/ 1000\) : 1;/.test(src), 'the share from the launch\'s own t0, only for a launch that stood on its pad');
+check(/const rule = \(\) => entry\.pad && placeMod \? Math\.min\(ruled\(\), placeMod\.climbCap\(bandNow, entry\.reach, c\.d, h, f\)\) : ruled\(\);/.test(src), 'the rule capped by the band for a launch off its pad, through the blend and after it');
 check(/entry\.climbK > 0 \? placeMod\.blendScale\(trueS, rule\(\), entry\.climbK\) : trueS/.test(src), 'the size blended between the two rules');
 check(/entry\.lift = entry\.footY && entry\.climbK < 1 \? -entry\.footY \* size \* \(1 - entry\.climbK\) : 0;/.test(src), 'its foot leaves the pad by the same share');
 check(/entry\.mid = entry\.pad && entry\.climbK < 1 \? entry\.lift \+ entry\.midY \* size : 0;/.test(src) && /entry\.midY = entry\.pad \? \(_spanBox\.min\.y \+ _spanBox\.max\.y\) \/ 2 : 0;/.test(src), 'its drawn middle, whatever the file\'s own origin');

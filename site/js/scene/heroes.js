@@ -1270,7 +1270,9 @@ export function createHeroes(scene, ctx) {
       // there; 0 on the pad and for anything that never stood on one.
       entry.climbK = !entry.pad || entry.onPad ? 0 : c.p && c.p.phase === 'ascent' && placeMod ? placeMod.liftoffShare((tMs - c.record.ascent.t0Ms) / 1000) : 1;
       const trueS = entry.climbK >= 1 ? 0 : trueGroundScale(entry.spanM, entry.spanUnits, stage.unitKm);
-      const rule = () => groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c)), entry.reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits());
+      const ruled = () => groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c)), entry.reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits());
+      // Off its pad, no taller than the free band above a phone's card leaves room for (siteplace.js climbCap).
+      const rule = () => entry.pad && placeMod ? Math.min(ruled(), placeMod.climbCap(bandNow, entry.reach, c.d, h, f)) : ruled();
       const size = !(trueS > 0) ? rule() : entry.climbK > 0 ? placeMod.blendScale(trueS, rule(), entry.climbK) : trueS;
       obj.scale.setScalar(size);
       // Its foot on the pad, not its middle (siteplace.js padFoot), less as it climbs.

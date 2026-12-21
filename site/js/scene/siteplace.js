@@ -10,7 +10,8 @@
 //   onPadNow(record, real, tMs), padBandFit(viewH, bandPx), PAD_VIEW_SHARE, PAD_BAND_FILL   pure: a launch on its pad (scene/heroes.js)
 //   padFoot(obj, pos, lift), padArrival(ctx, bandPx, arrive, distanceUnits, heightUnits)   its foot on the pad, its arrival
 //   liftoffShare(sinceS), blendScale(trueS, ruleS, k), LIFTOFF_BLEND_S   pure: a launch from its real height to the pixel rule
-//   padHolder(entry, parent)                  the holder a launch's pad ground stands on
+//   padHolder(entry, parent, toScene)         the holder a launch's pad ground stands on, earth-fixed
+//   climbCap(bandPx, reach, d, h, f), CLIMB_BAND_FILL   a launch off its pad no taller than the band leaves room for
 //   createSitePlace(scene, ctx) -> { frame(site | null), share(), ground(), dispose() }
 //     site: { obj, record, spanM, spanUnits, platform, footY?, sun, camera, mPerUnit }   the selected site, drawn this frame
 //     shape: what casts the shadow when `obj` is only the ground's holder (a launch's pad, scene/heroes.js padGround); noShadow: none
@@ -116,6 +117,17 @@ export function padArrival(ctx, bandPx, a, distanceUnits, heightUnits) {
  * at Cape Canaveral, and a holder left where the pad was in the scene's frame stood the ground 23 km away at T0 (look run 50923056416).
  * A launch first drawn after its liftoff never stood on its pad here: no ground. heroes.js puts the holder away with the model.
  */
+/**
+ * A launch off its pad is at most CLIMB_BAND_FILL of the free band tall (scene/heroes.js, the pixel rule's size): the camera follows
+ * its middle to the band's middle (scene/viewshift.js), and on a phone the rule's 31 % of the whole view was 0.8 of the band, its
+ * nose under the Back button and the label at T+10 and T+40 (look run 50925615396). The largest scale, or Infinity with no band
+ * known; `reach` the model's half span in its own units, `d` the camera's distance, `h` the view's height, `f` 1 / tan(fovY / 2).
+ */
+export const CLIMB_BAND_FILL = 0.6;
+export function climbCap(bandPx, reach, d, h, f) {
+  const per = d > 0 ? (2 * (reach || 0.5) / d) * (h / 2) * f : 0;
+  return bandPx > 0 && per > 0 ? (CLIMB_BAND_FILL * bandPx) / per : Infinity;
+}
 export function padHolder(entry, parent, toScene) {
   let a = entry.padAnchor;
   if (!a) { a = entry.padAnchor = new THREE.Object3D(); a.name = 'pad-ground'; a.visible = false; parent.add(a); }
