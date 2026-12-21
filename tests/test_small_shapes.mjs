@@ -6,6 +6,7 @@
 // 2. Each body wears its own shape once scene/sourcedtables.js is in, and only a record of its klass does: "Phoebe" the moon, never a craft or a comet.
 // 3. Before the table is in (the boot), realmodels.js names none of them: the table adds no route to the first visit.
 // 4. The card has a sentence for each `seen` (copy/en.later.js objectSeenLater), and each `spin` is the IAU form scene/moonshape.js reads.
+// 5. The card's drawing line names the published model, for a moon too.
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -75,6 +76,21 @@ for (const [k, e] of Object.entries(SMALL_SHAPES)) {
   check(s && [s.poleRaDeg, s.poleDecDeg, s.w0Deg, s.wDegPerDay].every(Number.isFinite) && Math.abs(s.poleDecDeg) <= 90 && s.poleRaDeg >= 0 && s.poleRaDeg < 360,
     `${k}: spin is not a pole (RA 0-360, Dec -90-90), a W0 and a rate`);
   check(e.spinWords === 'spin' && e.world === true && Array.isArray(e.klass), `${k}: spinWords 'spin', world and a klass gate, like the other measured small bodies`);
+}
+
+// 5. The card's drawing line names the model and its sentence. A moon drawn from its own shape (Phoebe, and Saturn's small moons since
+// 1.9.0) used to say "drawn as a point on its orbit" (ui/cards.js returned the moons layer's own line before it looked at the route).
+{
+  const { drawingLine } = await import(pathToFileURL(join(ROOT, 'site/js/ui/cards.js')).href);
+  const POINT = 'drawn as a point on its orbit';
+  for (const [id, name, klass] of [['phoebe', 'Phoebe', 'moon'], ['janus', 'Janus', 'moon'], ['asteroid-3200', 'Phaethon', 'asteroid'], ['asteroid-2', 'Pallas', 'asteroid']]) {
+    const line = String(drawingLine({ id, name, klass, layer: klass === 'moon' ? 'moons' : 'asteroids', meta: { drawn: POINT, diameterKm: 100 } }, Date.UTC(2026, 9, 15)) || '');
+    check(line.startsWith('drawn from a published model of') && !line.includes(POINT), `${name}: the card says ${JSON.stringify(line.slice(0, 120))}`);
+  }
+  const convex = String(drawingLine({ id: 'asteroid-3200', name: 'Phaethon', klass: 'asteroid', layer: 'asteroids', meta: {} }, Date.UTC(2026, 9, 15)));
+  check(/convex fit/.test(convex), 'Phaethon\'s card says its shape is a convex fit');
+  const himalia = String(drawingLine({ id: 'himalia', name: 'Himalia', klass: 'moon', layer: 'moons', meta: { drawn: POINT, diameterKm: 140 } }, Date.UTC(2026, 9, 15)));
+  check(/the kind of thing/.test(himalia), `a minor moon with no shape of its own still says it is the kind of thing (${himalia.slice(0, 80)})`);
 }
 
 if (problems.length) {

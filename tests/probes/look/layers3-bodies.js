@@ -43,7 +43,7 @@ if (subject !== 'app') {
       const box = new THREE.Box3().setFromObject(obj);
       const size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
       const cam = new THREE.PerspectiveCamera(12, W / H, 0.001, 1000);
-      // A close-up looks at the upper limb on the Sun's side (`edge`), where the relief stands against the sky and the terminator.
+      // The close-ups look along the terminator (the Sun 90 degrees to the side), where the relief throws shadows; `edge` shifts the view toward a limb.
       const view = (az, el, span, aspect, edge = 0) => {
         cam.aspect = aspect; cam.updateProjectionMatrix();
         const d = (span / 2) / Math.tan((cam.fov * Math.PI) / 360) * 1.08;
@@ -55,8 +55,8 @@ if (subject !== 'app') {
       const big = Math.max(size.x, size.y, size.z) * 1.05;
       const cells = [];
       [30, 120, 210, 300].forEach((az, i) => cells.push({ x: (i % 2) * W, y: (1 - Math.floor(i / 2)) * H, w: W, h: H, az, el: [15, 15, -20, 40][i], span: big }));
-      cells.push({ x: 2 * W, y: 2 * H - CH, w: CW, h: CH, az: 315, el: 10, span: big * 0.45, edge: big * 0.3 });
-      cells.push({ x: 2 * W, y: 2 * H - 2 * CH - 30, w: CW, h: CH, az: 0, el: 35, span: big * 0.45, edge: big * 0.3 });
+      cells.push({ x: 2 * W, y: 2 * H - CH, w: CW, h: CH, az: 134, el: 5, span: big * 0.5, edge: 0 });
+      cells.push({ x: 2 * W, y: 2 * H - 2 * CH - 30, w: CW, h: CH, az: 160, el: 25, span: big * 0.5, edge: -big * 0.2 });
       renderer.setViewport(0, 0, canvas.width, canvas.height); renderer.setScissor(0, 0, canvas.width, canvas.height);
       renderer.setClearColor('#0b0e14'); renderer.clear();
       M.setPlanetShine(null, null, 0); M.setEarthLight(null, 0);
@@ -71,7 +71,7 @@ if (subject !== 'app') {
       await new Promise((r) => { img.onload = r; setTimeout(r, 3000); });
       let tris = 0;
       obj.traverse((n) => { if (n.isMesh && n.geometry) { const g = n.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
-      label.textContent = `${entry.file}  ${entry.name}  ${Math.round(tris)} triangles  tint ${entry.tint}  (azimuth 30, 120, 210, 300 at elevation 15, 15, -20, 40; two close-ups of the limb)`;
+      label.textContent = `${entry.file}  ${entry.name}  ${Math.round(tris)} triangles  tint ${entry.tint}  (azimuth 30, 120, 210, 300 at elevation 15, 15, -20, 40; two close-ups on the terminator)`;
       out.sheets.push({ key, file: entry.file, tris: Math.round(tris), size: [size.x, size.y, size.z].map((v) => +v.toFixed(3)) });
       await shot(`sheet-${key}`, label.textContent, 800);
     }

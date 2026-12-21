@@ -1377,7 +1377,8 @@ function derivedDrawingLine(record, T, tMs) {
     let route = null;
     try { route = realModelFor(record); } catch { route = null; }
     if (route && route.file && route.generic && route.name && T.objectFamily) return t(T.objectFamily, { name: String(route.name) });
-    return pick(meta(record), 'drawn') || null;
+    // layers-3: a moon drawn from its own shape model (Saturn's small moons, Phoebe) says so below, as a small body does, and not "a point on its orbit"
+    if (!(route && route.file && route.name)) return pick(meta(record), 'drawn') || null;
   }
   if (klass === 'site' && pick(meta(record), 'siteKind') === 'feature' && T.feature) return T.feature; // 0077 W3-d: a named place, nothing standing on it
   if (klass === 'site' && pick(meta(record), 'noPlace') === true && T.noPlace) return T.noPlace; // 0079 a6
