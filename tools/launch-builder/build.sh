@@ -9,7 +9,7 @@ export PATH=$HOME/space-radar-handoff/seed/bin:$PATH
 : "${GLTFKIT:?set GLTFKIT to a directory whose node_modules holds @gltf-transform/core, extensions, functions and meshoptimizer}"
 OUT="${OUT:-$HERE/out}"
 mkdir -p "$OUT"
-for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long-march-2c long-march-2d long-march-3b ariane-62 ariane-64 vulcan-vc2s vulcan-vc4s h3-22 h3-30 soyuz-2-fregat}; do
+for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long-march-2c long-march-2d long-march-3b ariane-62 ariane-64 vulcan-vc2s vulcan-vc4s h3-22 h3-30 soyuz-2-fregat vulcan-vc4l ariane-62-block-2 ariane-64-block-2 h3-24}; do
   case $m in
     falcon9) py=falcon.py; id=falcon9-launch ;;
     falcon-heavy) py=falcon.py; id=falcon-heavy-launch ;;
@@ -24,6 +24,10 @@ for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long
     ariane-64) py=ariane6.py; id=ariane-64-launch ;;
     vulcan-vc2s) py=vulcan.py; id=vulcan-vc2s-launch ;;
     vulcan-vc4s) py=vulcan.py; id=vulcan-vc4s-launch ;;
+    vulcan-vc4l) py=vulcan.py; id=vulcan-vc4l-launch ;;
+    ariane-62-block-2) py=ariane6.py; id=ariane-62-block-2-launch ;;
+    ariane-64-block-2) py=ariane6.py; id=ariane-64-block-2-launch ;;
+    h3-24) py=h3.py; id=h3-24-launch ;;
     h3-22) py=h3.py; id=h3-22-launch ;;
     h3-30) py=h3.py; id=h3-30-launch ;;
     soyuz-2-fregat) py=soyuz2.py; id=soyuz-2-fregat-launch ;;

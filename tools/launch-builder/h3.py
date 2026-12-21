@@ -1,7 +1,7 @@
 """H3 as it stands at liftoff, for the launch layer: H3-22S (two LE-9, two SRB-3) and H3-30S (three LE-9, no boosters), each
 one file built to 57 m, +Y up the vehicle, the engine exits on y = 0.
 
-  python3 h3.py <outdir> [h3-22|h3-30]   writes h3-22-launch.json and/or h3-30-launch.json (vlib.Vehicle.export);
+  python3 h3.py <outdir> [h3-22|h3-30|h3-24]   writes <kind>-launch.json (vlib.Vehicle.export); the H3-24 with the L fairing, 63 m;
                                           write-glb-parts.mjs turns each into site/models/<id>.glb
 
 PUBLISHED (read 2026-12-21):
@@ -41,6 +41,8 @@ TOTAL = 57.0             # with the S fairing (Wikipedia)
 R = 5.27 / 2
 Y_S1_TOP = 37.0          # the first stage (JAXA's launch plan via Wikipedia)
 FAIRING_LEN = 10.4       # 16.4 m L fairing less 6 m (derived)
+FAIRING_LEN_L = 16.4     # the L fairing (JAXA)
+TOTAL_L = 63.0           # with the L or W fairing (Wikipedia)
 Y_FAIRING = TOTAL - FAIRING_LEN
 Y_INTER_TOP = 39.5       # ours: the yellow-green interstage
 SRB_R = 1.25
@@ -114,12 +116,12 @@ def second_stage(seg):
     return s
 
 
-def fairing(seg):
+def fairing(seg, length=None):
     s = Stage("fairing")
     base = Y_FAIRING
-    length = FAIRING_LEN
+    length = length or FAIRING_LEN
     rf = R - 0.03
-    cyl = 5.0
+    cyl = length - 5.4      # the same 5.4 m ogive on both fairings (ours); the L fairing has 6 m more cylinder
     d_end, r_end, cap_h = 5.15, 0.55, 0.25
     L = 5.6
     rho = (rf * rf + L * L) / (2 * rf)
@@ -188,16 +190,27 @@ def srb(az, seg):
     return s
 
 
+KINDS = {   # LE-9s, SRB-3 azimuths, fairing length, height
+    "h3-22": (2, (0, 180), FAIRING_LEN, TOTAL),
+    "h3-30": (3, (), FAIRING_LEN, TOTAL),
+    # H3-24 with the L fairing: 16.4 m (JAXA) and 63 m (Wikipedia). The four SRB-3 in two pairs 45 degrees either side of
+    # the H3-22's line, as JAXA's 1/20 models in the Kakamigahara Air and Space Museum carry them (Wikimedia Commons
+    # "H3rocket ModelatKakamigaharaAirandSpaceMuseum" and "H3 rocket model in Kakamigahara ... 01", CC BY-SA 4.0, looked at
+    # only): ours.
+    "h3-24": (2, (45, 135, 225, 315), FAIRING_LEN_L, TOTAL_L),
+}
+
+
 def build(kind, seg=56):
     vid = kind + "-launch"
+    engines, azs, flen, _ = KINDS[kind]
     veh = Vehicle(vid)
-    veh.add("stage1", first_stage(seg, 2 if kind == "h3-22" else 3), (0.0, 18.0, 0.0))
+    veh.add("stage1", first_stage(seg, engines), (0.0, 18.0, 0.0))
     veh.add("stage2", second_stage(seg), (0.0, (Y_S1_TOP + Y_FAIRING) / 2, 0.0))
-    veh.add("fairing", fairing(seg), (0.0, Y_FAIRING + 4.0, 0.0))
-    if kind == "h3-22":
-        for k, az in enumerate((0, 180)):
-            rh = V(math.cos(math.radians(az)), 0, math.sin(math.radians(az)))
-            veh.add("srb-%s" % "ab"[k], srb(az, 32), tuple((rh * SRB_DIST + V(0, 7.5, 0)).tolist()))
+    veh.add("fairing", fairing(seg, flen), (0.0, Y_FAIRING + 4.0, 0.0))
+    for k, az in enumerate(azs):
+        rh = V(math.cos(math.radians(az)), 0, math.sin(math.radians(az)))
+        veh.add("srb-%s" % "abcd"[k], srb(az, 32 if len(azs) == 2 else 24), tuple((rh * SRB_DIST + V(0, 7.5, 0)).tolist()))
     return veh
 
 
@@ -211,8 +224,8 @@ def check_height(veh, want):
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out")
     os.makedirs(out, exist_ok=True)
-    kinds = sys.argv[2:] or ["h3-22", "h3-30"]
+    kinds = sys.argv[2:] or list(KINDS)
     for kind in kinds:
         v = build(kind)
-        check_height(v, TOTAL)
+        check_height(v, KINDS[kind][3])
         v.export(os.path.join(out, kind + "-launch.json"))

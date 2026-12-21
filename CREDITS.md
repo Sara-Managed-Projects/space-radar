@@ -2024,6 +2024,25 @@ with Rocket Lab, CASC, ArianeGroup, United Launch Alliance, JAXA and RKTs Progre
 No logo, lettering, flag or insignia is on any of the eleven. The makers are named as the sources of numbers and pictures; none of them endorses this work.
 <!-- internal #409, batch 2: end -->
 
+<!-- internal #409, batch 3: begin -->
+## 3c-launchers-3. The launch layer's held variants and the Vulcan's paint (2026-12-21)
+
+Internal issue #409, third batch. Four files built by Space Radar in code with the same builders as batch 2 (`tools/launch-builder/`).
+The Vulcan files were changed: the first stage is now light grey, with its red and dark-grey painted design drawn as colour
+regions of the tank's own faces (no second layer). No lettering, flag or logo is drawn. The pictures listed in each row of `registry/models.yaml` were looked at only;
+none was traced, copied or shipped. Built from public references.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `vulcan-vc4l-launch.glb` | Vulcan Centaur with four GEM 63XL and the long fairing | ULA's and Wikipedia's figures; NASA's and the U.S. Space Force's photographs (public domain) | 152 KB |
+| `ariane-62-block-2-launch.glb`, `ariane-64-block-2-launch.glb` | Ariane 6 with two and four P160C boosters | Wikipedia's figures citing Arianespace; as batch 2's Ariane 6 | 128 and 151 KB |
+| `h3-24-launch.glb` | H3 with four SRB-3 and the L fairing | JAXA's and Wikipedia's figures; as batch 2's H3, and JAXA's 1/20 models photographed by テレストレラッソ and Hunini (CC BY-SA 4.0) | 176 KB |
+| `vulcan-vc2s-launch.glb`, `vulcan-vc4s-launch.glb` (changed) | the painted design on the first stage | NASA's rollout photograph and the U.S. Space Force's launch and hangar photographs (public domain) | 135 and 153 KB |
+
+**Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
+with United Launch Alliance, ArianeGroup and JAXA as the makers. None of them endorses this work.
+<!-- internal #409, batch 3: end -->
+
 <!-- 1.7.2 sts1: begin -->
 ## 3b-r171. Release 1.7.2: the Shuttle stack without its orbiter, and the orbiter with its doors and gear, for the STS-1 Moment, from NASA's own files (2026-11-03)
 
