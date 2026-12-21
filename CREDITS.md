@@ -1967,6 +1967,32 @@ No logo, lettering, flag or insignia is on any of the five. SpaceX, Blue Origin 
 none of them endorses this work.
 <!-- internal #409: end -->
 
+<!-- internal #409, batch 2: begin -->
+## 3b-launchers-2. More of the launch layer's rockets: Electron, Long March 2C, 2D and 3B/E, Ariane 62 and 64, Vulcan VC2S and VC4S, H3-22 and H3-30, Soyuz-2.1b with Fregat (2026-12-21)
+
+Internal issue #409. Eleven files built by Space Radar in code (`tools/launch-builder/`, on the stage builder's `stagelib`),
+each standing as the vehicle stands at liftoff and built to its published height. No published mesh and no image-to-3D
+model was used; none of the makers publishes a model of these vehicles (read 2026-12-21). The pictures listed in each row of
+`registry/models.yaml` (`references:`) were looked at only; none was traced, copied or shipped. Built from public references.
+Where a size was read off a picture rather than a published figure, the row's `dimensions:` says it is ours.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `electron-launch.glb` | Electron: nine Rutherfords, the carbon stages, the bare-metal bands, the 1.2 m fairing | Wikipedia's figures from Rocket Lab's payload user's guide; NASA's PREFIRE photographs (public domain); a photograph by Blervis (CC0); a drawing by UnknownM1 (CC BY-SA 4.0) | 67 KB |
+| `long-march-2c-launch.glb` | Long March 2C with the 3.35 m fairing: the flared skirt and fins, the open truss between the stages, the navy bands | Wikipedia's figures (CGWIC); renders by Shujianyang (CC BY-SA 4.0); an exhibit model by 风之清扬 (CC BY-SA 3.0); photographs of the 2D by Cristóbal Alvarado Minic (CC BY 2.0) | 108 KB |
+| `long-march-2d-launch.glb` | Long March 2D: as the 2C, longer, with its red roll marks | Wikipedia's figures; photographs by Cristóbal Alvarado Minic (CC BY 2.0); a render by Shujianyang and a model photographed by Pline (CC BY-SA 4.0) | 111 KB |
+| `long-march-3b-launch.glb` | Long March 3B/E: the core, four boosters with their noses, fins and checker, three stages, the 4 m fairing | Wikipedia's figures (CGWIC); a render by Shujianyang (CC BY-SA 4.0); a launch photograph by AAxanderr (public domain); an exhibit model by 风之清扬 (CC BY-SA 3.0) | 169 KB |
+| `ariane-62-launch.glb`, `ariane-64-launch.glb` | Ariane 6 with two and four P120C boosters, the Vulcain 2.1, the upper stage and the long fairing | ESA's figures; a drawing by SkywalkerPL (CC BY 3.0); ESA's photographs (CC BY-SA 3.0 IGO); DLR's photograph of the upper stage (CC BY 3.0 DE) | 128 and 152 KB |
+| `vulcan-vc2s-launch.glb`, `vulcan-vc4s-launch.glb` | Vulcan Centaur with two and four GEM 63XL, the first stage, Centaur V, the standard fairing | ULA's and Wikipedia's figures; NASA's and the U.S. Space Force's photographs (public domain) | 134 and 154 KB |
+| `h3-22-launch.glb`, `h3-30-launch.glb` | H3 with the S fairing: two SRB-3 and two LE-9, or no boosters and three LE-9; the orange foam | JAXA's and Wikipedia's figures; photographs by nvs-live.com (CC BY 4.0); a model photographed by Syced (CC0) and by テレストレラッソ (CC BY-SA 4.0) | 153 and 124 KB |
+| `soyuz-2-fregat-launch.glb` | Soyuz-2.1b with Fregat under its fairing: four boosters with their four chambers and verniers, the core, the lattice, the third stage | Wikipedia's figures; the Russian Ministry of Defence's photographs of a GLONASS-K2 launch (CC BY 4.0); NASA's photograph of a rollout (public domain) | 181 KB |
+
+**Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
+with Rocket Lab, CASC, ArianeGroup, United Launch Alliance, JAXA and RKTs Progress as the makers.
+
+No logo, lettering, flag or insignia is on any of the eleven. The makers are named as the sources of numbers and pictures; none of them endorses this work.
+<!-- internal #409, batch 2: end -->
+
 <!-- 1.7.2 sts1: begin -->
 ## 3b-r171. Release 1.7.2: the Shuttle stack without its orbiter, and the orbiter with its doors and gear, for the STS-1 Moment, from NASA's own files (2026-11-03)
 

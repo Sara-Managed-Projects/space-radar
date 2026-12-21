@@ -5,6 +5,8 @@
 
 /** The look each file is drawn in, where its row states one (scene/pbr.js lookOf decides the rest). */
 export const MODEL_LOOKS = {
+  "ariane-62-launch.glb": "pbr",
+  "ariane-64-launch.glb": "pbr",
   "atlas5-centaur.glb": "pbr",
   "biomass.glb": "pbr",
   "blacksky-gen2.glb": "pbr",
@@ -35,6 +37,7 @@ export const MODEL_LOOKS = {
   "dampe.glb": "pbr",
   "delta2-stage.glb": "pbr",
   "earthcare.glb": "pbr",
+  "electron-launch.glb": "pbr",
   "falcon-heavy-launch.glb": "pbr",
   "falcon9-launch.glb": "pbr",
   "falcon9-stage1.glb": "pbr",
@@ -50,6 +53,8 @@ export const MODEL_LOOKS = {
   "gk2a.glb": "pbr",
   "gk2b.glb": "pbr",
   "h2a-stage2.glb": "pbr",
+  "h3-22-launch.glb": "pbr",
+  "h3-30-launch.glb": "pbr",
   "hawkeye360-block1.glb": "pbr",
   "hitomi.glb": "pbr",
   "hubble-sts31.glb": "pbr",
@@ -61,6 +66,9 @@ export const MODEL_LOOKS = {
   "kineis.glb": "pbr",
   "kosmos3m-stage2.glb": "pbr",
   "leonov-eva.glb": "pbr",
+  "long-march-2c-launch.glb": "pbr",
+  "long-march-2d-launch.glb": "pbr",
+  "long-march-3b-launch.glb": "pbr",
   "long-march-5-launch.glb": "pbr",
   "meteor-m2.glb": "pbr",
   "meteosat-msg.glb": "pbr",
@@ -86,6 +94,7 @@ export const MODEL_LOOKS = {
   "sert-2.glb": "pbr",
   "shuttle-rms.glb": "pbr",
   "slim.glb": "pbr",
+  "soyuz-2-fregat-launch.glb": "pbr",
   "sputnik-1.glb": "pbr",
   "starship-launch.glb": "pbr",
   "swarm.glb": "pbr",
@@ -97,6 +106,8 @@ export const MODEL_LOOKS = {
   "vostok-blok-e.glb": "pbr",
   "vostok-chutes.glb": "pbr",
   "vostok-seat.glb": "pbr",
+  "vulcan-vc2s-launch.glb": "pbr",
+  "vulcan-vc4s-launch.glb": "pbr",
   "worldview-3.glb": "pbr",
   "xrism.glb": "pbr",
   "zenit2-stage2.glb": "pbr"
