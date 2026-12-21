@@ -65,7 +65,7 @@ export function warmModels() {
   }
   return modelsAsked || Promise.resolve(null);
 }
-import { realModelFor, loadRealModel, padVehicleShown } from './realmodels.js';
+import { realModelFor, loadRealModel, padVehicleShown, familyRoutesIn, wantFamilyRoutes } from './realmodels.js';
 import { propagate } from '../propagate/index.js';
 import { stage } from './stage.js';
 import { parseFrame } from '../propagate/frames.js';
@@ -870,8 +870,7 @@ export function createHeroes(scene, ctx) {
 
     // If NASA publishes this exact object, fetch it and swap it in when it arrives. The procedural
     // model is on screen in the meantime, so nothing waits and nothing pops into an empty orbit.
-    const real = early;
-    if (real && real.file) {
+    const upgradeTo = (real) => {
       entry.upgrading = true;
       loadRealModel(real).then((loaded) => {
         entry.upgrading = false;
@@ -980,7 +979,11 @@ export function createHeroes(scene, ctx) {
           detail: { id: record.id, name: real.name },
         }));
       });
-    }
+    };
+    if (early && early.file) upgradeTo(early);
+    // models/cn-gov: a satellite routed by its family's number (data/familyroutes.js) is not routed until that table is here, and it is
+    // fetched by the first close-up that might need it, never at boot: the shape above shows until then, and the file swaps in as any does.
+    else if (!familyRoutesIn() && record.meta && record.meta.noradId) wantFamilyRoutes().then(() => { const r = live.get(record.id) === entry && !entry.upgrading && realModelFor(record); if (r && r.file) upgradeTo(r); });
     return entry;
   }
 

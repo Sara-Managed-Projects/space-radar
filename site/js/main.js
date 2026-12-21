@@ -3525,7 +3525,10 @@ function startLoop({ ctx, resize, render, worlds, glyphLayers, cameraRig, starfi
     }
     // 0079 a8: begin
     {
-      const cometsOn = !isLadderStage(stage.worldId) && ctx.isLayerDrawable(layerRec('comets'));
+      // perf/boot-headroom: on a heliocentric stage only, as this field's head and the import above say. It was asked for on the Earth's
+      // stage too (the first screen), where the comets' orbits round the Sun are not what is looked at, and so it was 17 kB of every
+      // first visit (registry/budgets.yaml first_visit_bytes) that the visitor had not reached.
+      const cometsOn = !isLadderStage(stage.worldId) && (STAGES[stage.worldId] || {}).frame === SUN_INERTIAL && ctx.isLayerDrawable(layerRec('comets'));
       if (ctx.cometField) ctx.cometField.update(ctx.camera, ctx.renderer, cometsOn, t, ctx.selected() ? ctx.selected().id : null);
       else if (cometsOn) ctx.wantCometField();
     }
