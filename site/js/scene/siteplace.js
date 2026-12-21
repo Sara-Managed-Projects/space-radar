@@ -111,12 +111,25 @@ export function padArrival(ctx, bandPx, a, distanceUnits, heightUnits) {
 }
 /**
  * The pad's ground stands on its own holder, where the rocket stood the last frame it was on the pad (scene/heroes.js entry): the
- * rocket climbs out of it and the ground and sky stay. heroes.js puts the holder away with the model.
+ * rocket climbs out of it and the ground and sky stay. The place is kept earth-fixed (`entry.padP`, propagate/ascent.js's pad, put in
+ * the scene by `toScene` at the frame's instant) and the holder turns with the Earth: a minute of clock is 28 km of the Earth's turn
+ * at Cape Canaveral, and a holder left where the pad was in the scene's frame stood the ground 23 km away at T0 (look run 50923056416).
+ * A launch first drawn after its liftoff never stood on its pad here: no ground. heroes.js puts the holder away with the model.
  */
-export function padHolder(entry, parent) {
+export function padHolder(entry, parent, toScene) {
   let a = entry.padAnchor;
-  if (!a) { a = entry.padAnchor = new THREE.Object3D(); a.name = 'pad-ground'; parent.add(a); }
-  if (entry.onPad) { a.position.copy(entry.obj.position); a.quaternion.copy(entry.obj.quaternion); a.scale.copy(entry.obj.scale); }
+  if (!a) { a = entry.padAnchor = new THREE.Object3D(); a.name = 'pad-ground'; a.visible = false; parent.add(a); }
+  const u = a.userData;
+  if (entry.onPad) {
+    a.position.copy(entry.obj.position); a.quaternion.copy(entry.obj.quaternion); a.scale.copy(entry.obj.scale);
+    const at = entry.padP ? toScene(entry.padP) : null;
+    u.fixed = at ? entry.padP : null;
+    if (at) (u.off || (u.off = new THREE.Vector3())).copy(a.position).sub(at);
+    a.visible = true;
+  } else if (u.fixed) {
+    const at = toScene(u.fixed);
+    if (at) a.position.copy(at).add(u.off);
+  }
   return a;
 }
 

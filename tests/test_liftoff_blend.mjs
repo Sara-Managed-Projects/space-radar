@@ -34,6 +34,24 @@ for (let t = 0; t < B + 2; t += 1 / 30) { // a frame at 30 fps
 check(worst < 0.03, `no frame changes the size by more than 3 % (worst ${(100 * (Math.exp(worst) - 1)).toFixed(2)} %); the old jump was ${(trueS / early).toFixed(0)} times`);
 check(H.blendScale(0, early, 0.3) === early && H.blendScale(trueS, 0, 0.3) === trueS, 'a size not known: the other');
 
+// 2b. The pad's ground turns with the Earth: a clock jumped from T-60 to T0 leaves it at the pad, not where the pad was a minute ago.
+{
+  const THREE = await import(pathToFileURL(join(ROOT, 'site/vendor/three.module.min.js')).href);
+  let turn = 0; // radians the Earth has turned; the pad is earth-fixed on the x axis, 6.371 units out
+  const toScene = (p) => new THREE.Vector3(p.x * Math.cos(turn), 0, -p.x * Math.sin(turn));
+  const parent = new THREE.Object3D();
+  const obj = new THREE.Object3D(); obj.position.set(6.371 + 3e-5, 0, 0); obj.scale.setScalar(7e-5);
+  const entry = { obj, onPad: true, padP: { x: 6.371, frame: 'earth-fixed' } };
+  const a = H.padHolder(entry, parent, toScene);
+  check(a.visible && Math.abs(a.position.x - (6.371 + 3e-5)) < 1e-12, 'on its pad: the holder where the rocket stands');
+  entry.onPad = false; turn = 60 * 7.292e-5; obj.position.set(9, 9, 9);
+  H.padHolder(entry, parent, toScene);
+  const want = toScene(entry.padP).add(new THREE.Vector3(3e-5, 0, 0));
+  check(a.position.distanceTo(want) < 1e-9, `a minute on: the holder at the pad as the Earth has turned it (${(a.position.distanceTo(want) * 1000).toFixed(6)} km off)`);
+  const late = { obj: new THREE.Object3D(), onPad: false };
+  check(!H.padHolder(late, parent, toScene).visible, 'first drawn after its liftoff: no ground (it never stood on its pad here)');
+}
+
 // 3. Wired.
 const src = read('site/js/scene/heroes.js');
 check(/entry\.climbK = !entry\.pad \|\| entry\.onPad \? 0 : c\.p && c\.p\.phase === 'ascent' && placeMod \? placeMod\.liftoffShare\(\(tMs - c\.record\.ascent\.t0Ms\) \/ 1000\) : 1;/.test(src), 'the share from the launch\'s own t0, only for a launch that stood on its pad');
@@ -43,9 +61,10 @@ check(/entry\.mid = entry\.pad && entry\.climbK < 1 \? entry\.lift \+ entry\.mid
 check((read('site/js/main.js').match(/padAim\(record, positionOfRecord\(record\)\)/g) || []).length >= 2, 'followed by its middle whether or not it stands on a world the rig re-teaches (look run 50775804941: at T0 the camera fell to the foot)');
 check(/const lift = heroes\.padLift\(record\.id\), k = lift != null \? lift : lowFloor\.aim;/.test(read('site/js/main.js')), 'the camera aims at the drawn stack’s middle as it climbs and shrinks, so it stays in the free band (look run 50753005975 at 390: its base ran under the card)');
 check(/\(!entry\.pad \|\| entry\.climbK < 1\)\) placeAt = entry;/.test(src), 'the ground and sky stay through the blend');
-check(/obj: entry\.pad \? placeMod\.padHolder\(entry, root\) : entry\.obj, shape: entry\.obj, noShadow: entry\.pad && !entry\.onPad/.test(src), 'held at the pad, the rocket\'s shadow gone with it');
+check(/obj: entry\.pad \? placeMod\.padHolder\(entry, root, toPad\) : entry\.obj, shape: entry\.obj, noShadow: entry\.pad && !entry\.onPad/.test(src), 'held at the pad, the rocket\'s shadow gone with it');
 const place0 = read('site/js/scene/siteplace.js');
-check(/if \(entry\.onPad\) \{ a\.position\.copy\(entry\.obj\.position\);/.test(place0), 'the holder moves with the rocket only while it is on the pad');
+check(/if \(entry\.onPad\) \{\s+a\.position\.copy\(entry\.obj\.position\);/.test(place0), 'the holder moves with the rocket only while it is on the pad');
+check(/if \(entry\.onPad\) entry\.padP = c\.p;/.test(src) && /const toPad = \(p\) => stage\.toScene\(p, p\.frame, simTMs\);/.test(src), "the pad kept earth-fixed and put in the scene at the frame's instant");
 check(!/liftoffShare|blendScale|padHolder/.test(src.replace(/placeMod\.(liftoffShare|blendScale|padHolder)/g, '').replace(/\/\/[^\n]*/g, '')), 'none of it in heroes.js, which the first minute fetches (budgets.yaml after_first_visit_bytes)');
 check(/if \(entry\.padAnchor\) \{ root\.remove\(entry\.padAnchor\); M\.disposeModels\(entry\.padAnchor\); \}/.test(src), 'and is put away with the model');
 const place = read('site/js/scene/siteplace.js');

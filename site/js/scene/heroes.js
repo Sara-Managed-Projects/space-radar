@@ -1265,6 +1265,7 @@ export function createHeroes(scene, ctx) {
       entry.pxBudget = px;
       // A launch is at its real height only while it stands on its pad (siteplace.js onPadNow); from liftoff on, the pixel rule as before.
       entry.onPad = entry.pad && stage.worldId === 'earth' && !!(c.p && c.p.phase === 'pre');
+      if (entry.onPad) entry.padP = c.p; // its pad, earth-fixed, for the ground it leaves behind (siteplace.js padHolder)
       // A launch just lifted off: the share of the way from its real height to the pixel rule (siteplace.js liftoffShare), 1 once
       // there; 0 on the pad and for anything that never stood on one.
       entry.climbK = !entry.pad || entry.onPad ? 0 : c.p && c.p.phase === 'ascent' && placeMod ? placeMod.liftoffShare((tMs - c.record.ascent.t0Ms) / 1000) : 1;
@@ -1393,11 +1394,12 @@ export function createHeroes(scene, ctx) {
   // A SITE MET LOW BY DAY HAS A SKY AND A GROUND (public #1726, scene/siteplace.js): the selected one, after its model is placed. The
   // soft disc under it gives way to the shadow the ground draws. Nothing at night and from space: the shares are 0 there.
   let place = null;
+  const toPad = (p) => stage.toScene(p, p.frame, simTMs);
   function sitePlace(entry, sun) {
     if (!place && entry && placeMod) place = placeMod.createSitePlace(scene, ctx);
     if (!place) return;
     const on = entry && sun && root.visible && !(ctx.skyView && ctx.skyView.active);
-    const k = place.frame(on ? { obj: entry.pad ? placeMod.padHolder(entry, root) : entry.obj, shape: entry.obj, noShadow: entry.pad && !entry.onPad, record: entry.record, spanM: entry.spanM, spanUnits: entry.spanUnits, platform: entry.platform, footY: entry.footY || 0, sun, camera: ctx.camera, mPerUnit: stage.unitKm * 1000 } : null);
+    const k = place.frame(on ? { obj: entry.pad ? placeMod.padHolder(entry, root, toPad) : entry.obj, shape: entry.obj, noShadow: entry.pad && !entry.onPad, record: entry.record, spanM: entry.spanM, spanUnits: entry.spanUnits, platform: entry.platform, footY: entry.footY || 0, sun, camera: ctx.camera, mPerUnit: stage.unitKm * 1000 } : null);
     ctx.daySky = k;
     const g = place.ground();
     if (g > 0) { const disc = entry.obj.getObjectByName(SHADOW_NAME); if (disc) disc.material.opacity *= 1 - g; }
@@ -1460,13 +1462,6 @@ export function createHeroes(scene, ctx) {
      */
     /** How far over its record's place the drawn middle of a launch on or just off its pad is (main.js padAim); 0 once it has climbed to the pixel rule; null: not drawn. */
     padLift(id) { const e = live.get(id); return e && e.pad && e.obj ? e.mid || 0 : null; },
-    /** The look probe's view of a launch's pad (tests/probes/look/launch-models.js): on it, its climb, the ground holder's distance from the model, the drawn ground's share. */
-    padState(id) {
-      const e = live.get(id);
-      if (!e || !e.pad) return null;
-      const a = e.padAnchor;
-      return { onPad: !!e.onPad, climbK: e.climbK, upgraded: !!e.upgraded, anchorAt: a ? a.position.distanceTo(e.obj.position) : null, anchorLen: a ? a.position.length() : null, ground: place ? place.ground() : null, sky: place ? place.share() : null };
-    },
     /** Does this record's route ask to be met low (realmodels.js `arrive`)? Asked before the flight, so nothing else waits. */
     wantsLowArrival(record) {
       // A launch only while still on its pad: siteplace.js onPadNow's rule, inline, as this is asked before that module is fetched.
