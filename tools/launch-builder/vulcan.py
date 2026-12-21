@@ -134,7 +134,7 @@ def paint_design(s, y0, y1, r, az0):
             ("paint-grey", GREY_BAND, 0.0, 0.56, 20, GREY, 34),
             ("paint-red-2", RED_TONGUE, 0.14, 0.44, None, RED, 18)):
         ya, yb = y0 + (y1 - y0) * vmin, y0 + (y1 - y0) * vmax
-        mesh = _shell(ya, yb, r + (0.006 if name == "paint-grey" else 0.0), rows, span(table, vmin, vmax, width))
+        mesh = _shell(ya, yb, r + (0.03 if name == "paint-grey" else 0.0), rows, span(table, vmin, vmax, width))
         s.add(name, "body", col, mesh)
 
 
@@ -148,7 +148,7 @@ def first_stage(seg, raceway_az):
     s.ring("aft-ring", 3.3, RC, 0.1, "#B8BCC1", lift=0.015, seg=seg)
     s.barrel("tanks", 3.3, 31.4, RC, STAGE1, seg=seg, welds=7, weld_col="#CACDD1", panels=4, tint=0.008)
     s.ring("intertank-band", 17.6, RC, 1.4, MIDGREY, lift=0.01, seg=seg)
-    paint_design(s, 3.3, 31.4, RC + 0.04, DESIGN_AZ)
+    paint_design(s, 3.3, 31.4, RC + 0.12, DESIGN_AZ)   # 12 cm off the tank: closer, the log depth buffer fights it at a distance
     s.barrel("fwd-dark", 31.4, 32.3, RC, DARK, seg=seg)
     s.barrel("fwd-skirt", 32.3, Y_STAGE1, RC, RIB, seg=seg, stringers=72, stringer_col="#C4C8CC", stringer_h=0.03, stringer_w=0.06)
     rh, th, up, Rm = frame_at(raceway_az)
