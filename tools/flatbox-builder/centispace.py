@@ -47,5 +47,5 @@ def build(m, BX, BY, BZ, plen, pw, nwing, cells, laser=False, camera=False):
     zw = -BZ * 0.25
     for s in (-1, 1):
         flib.array_wing(m, s, s * BX / 2, nwing, plen, pw, cells, yoke=0.14, gap=0.025, cell_col=CELL, frame_col="#C9CED4", back_col="#3A3F48",
-                        line_col="#8C96B0", sada_col=DARK, z=zw, thick=0.025)
+                        line_col="#8C96B0", sada_col=DARK, z=zw, thick=0.025, sada_r=0.05)
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#3A3F48"): DARK, (None, "#8E959F"): SILVER, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK})
