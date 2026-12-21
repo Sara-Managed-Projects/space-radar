@@ -10,7 +10,7 @@ look.probe = 'sat-sheets-nadir';
 const out = { sheets: [], problems: [] };
 const urlOf = (path) => new URL(path, document.baseURI).href;
 const want = (new URLSearchParams(location.search).get('lookSubject') || 'kuiper').trim();
-const IDS = want.split('.').filter(Boolean);
+const IDS = want.split(/\.(?=[a-z])/i).filter(Boolean); // a dot before a letter: kuiper~3.2.qianfan
 try {
   const THREE = await import(urlOf('./vendor/three.module.min.js'));
   const RM = await import(urlOf('./js/scene/realmodels.js'));
