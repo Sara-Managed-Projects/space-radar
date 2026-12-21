@@ -1,51 +1,40 @@
-// data/familyroutes.js -- satellite families routed BY CATALOGUE NUMBER, loaded after the boot graph (models/cn-gov, 21 Dec 2026).
+// data/familyroutes.js -- satellite families routed BY CATALOGUE NUMBER, fetched when first wanted (models/cn-gov, 21 Dec 2026).
 //
-// WHY A TABLE OF ITS OWN. Hundreds of numbers (the Chinese government, science and experimental families: Yaogan, Shiyan, Shijian,
-// TJS, Fengyun, Haiyang, Tianlian...) as one line each in scene/realmodels.js would be tens of kilobytes in every first visit, and the
-// boot graph has a byte budget (registry/budgets.yaml deployed_boot_js_bytes). Like data/geobuses.js and data/cubesats.js, this table
-// comes with scene/sourcedtables.js, which ui/cards.js and scene/models.js import, so no card and no model shape is drawn without it.
-// scene/sourcedtables.js copies every number into REAL_MODELS.norad, after the routes that realmodels.js itself names (a number that
-// already has a route keeps it).
+// WHY A TABLE OF ITS OWN, AND WHY IT COMES SO LATE. Hundreds of numbers (the Chinese government, science and experimental families:
+// Yaogan, Shiyan, Shijian, TJS, Fengyun, Haiyang, Tianlian...) as rows of scene/realmodels.js would be in every first visit, and both the
+// first visit and its first minute have a byte budget (registry/budgets.yaml) with almost no room. So this table is fetched by
+// scene/realmodels.js wantFamilyRoutes() when the first hero without a file of its own is drawn close up or the first card opens, and
+// never at boot or in the idle warm-up. Until then such a number keeps the shape it had; then its file swaps in as any file does.
+//
+// THE FORM. One row a family: [id, the card's name, made, generic, numbers]. The file is `${id}.glb` and the route is a satellite in the
+// app's axes; `made` picks the card's sentence (COPY.drawing.objectMade); generic 1 makes the card say "drawn as <name>, the kind of thing,
+// not this exact one" (the name then starts with "a" or "an"). The numbers are the catalogue numbers in ascending order, each written as
+// its step from the one before in base 36, space-separated (scene/realmodels.js unpackNorads): about three characters a satellite. A
+// number that realmodels.js routes itself keeps its own route.
 //
 // HONEST ROUTING. A family's file goes only to the numbers listed under it, each checked against its name in the catalogue copy of
-// 2026-12-21 and, for the split of a name that covers several kinds of craft (Yaogan), against the bus or maker that J. McDowell's
-// GCAT (satcat.tsv of 2026-12-20, CC BY 4.0) and the pages cited in each family's registry row give. `generic: true` makes the card say
-// "drawn as {name} -- the kind of thing, not this exact one": the file is the bus family's form, not this satellite's own payload.
-// `made` picks the card's sentence and must agree with the row's `honesty:` in registry/models.yaml (tests/test_real_models.mjs).
-//
-// Each key is the registry/models.yaml id of the file; tests/test_family_routes.mjs checks every number, file and row.
-export const FAMILY_FILES = {
-  'fengyun-4': { file: 'fengyun-4.glb', name: 'Fengyun-4', made: 'dimensions' },
-  'fengyun-3e': { file: 'fengyun-3e.glb', name: 'Fengyun-3E', made: 'renders' },
-  'fengyun-3fh': { file: 'fengyun-3fh.glb', name: 'Fengyun-3F / 3H', made: 'renders' },
-  'fengyun-3g': { file: 'fengyun-3g.glb', name: 'Fengyun-3G', made: 'renders' },
-  'haiyang-1b': { file: 'haiyang-1b.glb', name: 'Haiyang-1B', made: 'renders' },
-  'haiyang-1c': { file: 'haiyang-1c.glb', name: 'Haiyang-1C / 1D', made: 'renders' },
-  'haiyang-2a': { file: 'haiyang-2a.glb', name: 'Haiyang-2A / 2B', made: 'dimensions' },
-  'haiyang-2c': { file: 'haiyang-2c.glb', name: 'Haiyang-2C / 2D / 2E', made: 'renders' },
-  'haiyang-3a': { file: 'haiyang-3a.glb', name: 'Haiyang-3A', made: 'renders' },
-  'haiyang-4': { file: 'haiyang-4.glb', name: 'Haiyang-4', made: 'renders' },
-};
-
-export const FAMILY_NORADS = {
+// 2026-12-21 and, for the split of a name that covers several kinds of craft (Yaogan), against the bus or maker that J. McDowell's GCAT
+// (satcat.tsv of 2026-12-20, CC BY 4.0) and the pages cited in each family's registry row give. The comment above each row says why.
+// tests/test_family_routes.mjs holds all of this.
+export const FAMILIES = [
   // GCAT bus FY-4 (maker SISE/SAST) for all three; Gunter fy-4.htm: SAST-5000 bus. The TJS craft GCAT marks 'FY-4?' are not here: McDowell's own doubt
-  'fengyun-4': [41882, 48808, 67246],
+  ['fengyun-4', 'Fengyun-4', 'dimensions', 0, 'wbe 5ce e86'],
   // GCAT S49008 FY-3 bus by SISE/SAST; NSMC and CMA show FY-3E with WindRAD's gabled radar and no MWRI reflector, so it looks different from 3F/3H and from 3A-3D
-  'fengyun-3e': [49008],
+  ['fengyun-3e', 'Fengyun-3E', 'renders', 0, '11tc'],
   // GCAT S57490, S65815 FY-3 bus by SISE/SAST; NSMC's FY-3F photograph and renders of FY-3F and FY-3H show the same gold layout with the MWRI-2 reflector above the top end
-  'fengyun-3fh': [57490, 65815],
+  ['fengyun-3fh', 'Fengyun-3F / 3H', 'renders', 0, '18cy 6f9'],
   // GCAT S56232 SAST-3000 bus, 3850 kg, 5.2 m; Gunter 'Feng Yun 3G, 3I' a different craft from the FY-3 series (two arrays, rain radar)
-  'fengyun-3g': [56232],
+  ['fengyun-3g', 'Fengyun-3G', 'renders', 0, '17e0'],
   // GCAT S31113 CAST-968; Gunter 'HY 1A, 1B' (CAST968 box with twin wings); HY-1C/1D are a different bus (CAST2000) and look different
-  'haiyang-1b': [31113],
+  ['haiyang-1b', 'Haiyang-1B', 'renders', 0, 'o09'],
   // Gunter 'HY 1C, 1D' one design on the CAST-2000 bus (GCAT says CAST-968 for both); one render for both
-  'haiyang-1c': [43609, 45721],
+  ['haiyang-1c', 'Haiyang-1C / 1D', 'renders', 0, 'xnd 1mo'],
   // Gunter 'HY 2A, 2B' one design with the microwave radiometer and ONE array; eoPortal CAST968 platform; GCAT CAST-968? for both
-  'haiyang-2a': [37781, 43655],
+  ['haiyang-2a', 'Haiyang-2A / 2B', 'dimensions', 0, 't5h 4j6'],
   // Gunter 'HY 2C, ..., 2G' lists HY-2C, 2D and 2E (launched 2026-07-01) as one modified design without the radiometer and with two arrays; HY-2E's 99.3 deg orbit matches eoPortal's plan for 2E-2H
-  'haiyang-2c': [46469, 48621, 69737],
+  ['haiyang-2c', 'Haiyang-2C / 2D / 2E', 'renders', 0, 'zut 1ns gak'],
   // Gunter 'HY 3A, 3B' (CAST2000 bus, W-SAR) with CAST's render; GCAT CAST-968?; only one object
-  'haiyang-3a': [58349],
+  ['haiyang-3a', 'Haiyang-3A', 'renders', 0, '190t'],
   // Gunter 'HY 4A' with its render; GCAT CAST-968?; only one object
-  'haiyang-4': [61936],
-};
+  ['haiyang-4', 'Haiyang-4', 'renders', 0, '1bsg'],
+];
