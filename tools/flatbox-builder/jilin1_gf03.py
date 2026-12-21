@@ -25,7 +25,7 @@ def build():
     # the camera's aperture at the foot (+Z), the horns at the top (-Z), the copper fitting on -X
     m.add("aperture-ring", "body", DARK, frustum((0, -0.02, BZ / 2), (0, -0.02, BZ / 2 + 0.03), 0.13, 0.13, 20, caps=False))
     m.add("aperture", "mirror", "#1A2230", disc((0, -0.02, BZ / 2 + 0.02), (0, 0, 1), 0.12, 20))
-    m.add("horns", "foil", "#D9B45A", merge([frustum((x, -0.05, -BZ / 2), (x, -0.05, -BZ / 2 - 0.1), 0.03, 0.045, 10) for x in (-0.08, 0.06)]))
+    m.add("horns", "foil", "#D9B45A", merge([frustum((x, -0.05, -BZ / 2 - 0.02), (x, -0.05, -BZ / 2 - 0.12), 0.03, 0.045, 10) for x in (-0.08, 0.06)]))
     m.add("horn-base", "body", DARK, box((-0.01, -0.05, -BZ / 2 - 0.01), (0.22, 0.1, 0.02)))
     m.add("fitting", "body", "#B07A4A", box((-BX / 2 - 0.03, 0, 0.25), (0.05, 0.08, 0.08)))
     tracker(m, (BX / 2 - 0.08, -BY / 2 - 0.01, -BZ / 2 + 0.12), (0.2, -1, -0.4), up=(0, 0, 1), r=0.03)

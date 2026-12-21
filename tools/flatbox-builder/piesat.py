@@ -29,15 +29,13 @@ def craft(name, panels, bx):
     m.add("end-strut", "body", "#8E959E", merge([rod((bx / 2, sy * BY / 2, -BZ / 2), (bx / 2 + 0.12, 0, -0.1), 0.012, 4) for sy in (-1, 1)]))
     # the radar antenna: a pale panel of tiles on a light frame under the box, longer and wider than it
     L, W, a0 = bx + 0.9, BY + 0.35, BZ / 2 + 0.1
-    m.add("sar-frame", "body", "#D8DADB", box((0.1, 0, a0), (L, W, 0.05)))
-    t = []
-    nu = 10
-    for i in range(nu):
-        for j in range(2):
-            t.append(grid((0.1 - L / 2 + 0.02 + (L - 0.04) / nu * (i + 0.5), -W / 2 + 0.02 + (W - 0.04) / 2 * (j + 0.5), a0 + 0.026), (1, 0, 0), (0, 1, 0),
-                          (L - 0.04) / nu - 0.012, (W - 0.04) / 2 - 0.012))
-    m.add("sar-tiles", "body", "#B9BEC4", merge(t))
-    m.add("sar-underside", "body", "#7E858E", box((0.1, 0, a0 - 0.026), (L - 0.02, W - 0.02, 0.002), faces="z"))
+    # the frame's sides, its underside and its top cut into tiles and the light gaps between them, all one surface (flib.flush_cells): flush, so
+    # no tile stands on the frame and nothing fights under the app's log depth buffer
+    m.add("sar-frame", "body", "#D8DADB", box((0.1, 0, a0), (L, W, 0.05), faces="xXyY"))
+    tiles, gaps, rim = flush_cells((0.1, 0, a0 + 0.025), (1, 0, 0), (0, 1, 0), L, W, (10, 2), 0.012, 0.026)
+    m.add("sar-tiles", "body", "#B9BEC4", tiles)
+    m.add("sar-frame", "body", "#D8DADB", merge([gaps, rim]))
+    m.add("sar-underside", "body", "#7E858E", box((0.1, 0, a0), (L, W, 0.05), faces="z"))
     # the domes and fittings along the box's foot (both long sides)
     m.add("foot-domes", "body", "#3A3F48", merge([sphere((x, sy * (BY / 2 + 0.04), BZ / 2 - 0.02), 0.045, 6, 10) for x in (-0.35, -0.1, 0.15) for sy in (-1, 1)]))
     m.add("foot-boxes", "body", "#E4E6E3", merge([box((x, sy * (BY / 2 + 0.03), BZ / 2 + 0.02), (0.1, 0.06, 0.06)) for x in (-bx / 2 + 0.1, bx / 2 - 0.12) for sy in (-1, 1)]))
@@ -46,6 +44,6 @@ def craft(name, panels, bx):
     m.add("gnss", "body", "#E4E6E3", box((0.0, 0.1, -BZ / 2 - 0.01), (0.1, 0.1, 0.02)))
     tracker(m, (bx / 2 - 0.15, -0.2, -BZ / 2 - 0.01), (0.3, -0.3, -1), up=(1, 0, 0), r=0.035)
     for s in (-1, 1):
-        flib.array_wing(m, s, s * bx / 2, panels, 0.95, 0.9, (9, 12), yoke=0.12, gap=0.03, cell_col=CELL, frame_col="#C9CED4", back_col="#3A3F48",
+        flib.array_wing(m, s, s * bx / 2, panels, 0.95, 0.9, (6, 8), yoke=0.12, gap=0.03, cell_col=CELL, frame_col="#C9CED4", back_col="#3A3F48",
                         line_col="#8FA6C9", sada_col=DARK, z=-0.05, thick=0.025, sada_r=0.06)
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#3A3F48"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK})

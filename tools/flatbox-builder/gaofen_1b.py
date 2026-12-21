@@ -39,7 +39,7 @@ def build():
     m.add("antennas", "body", DARK, merge([frustum((x, y, -BZ / 2 - 0.02), (x, y, -BZ / 2 - 0.12), 0.025, 0.015, 8) for x, y in ((0.4, 0.4), (-0.45, -0.4))]))
     tracker(m, (0.45, -BY / 2 - 0.01, -0.3), (0.3, -1, -0.3), up=(0, 0, 1), r=0.04)
     for s in (-1, 1):
-        flib.array_wing(m, s, s * BX / 2, 3, 1.0, 0.8, (8, 10), yoke=0.45, gap=0.04, cell_col=CELL, frame_col="#C9CED4", back_col="#3A3F48",
+        flib.array_wing(m, s, s * BX / 2, 3, 1.0, 0.8, (7, 8), yoke=0.45, gap=0.04, cell_col=CELL, frame_col="#C9CED4", back_col="#3A3F48",
                         line_col="#6A78A8", sada_col=DARK, z=0.0, thick=0.025, sada_r=0.07)
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#3A3F48"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK})
 

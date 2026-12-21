@@ -22,16 +22,15 @@ CELL = "#22359A"
 def build():
     m = Model("superview-neo2")
     flib.blanket_box(m, "body-foil", (0, 0, 0), (BX, BY, BZ), FOIL_GOLD, seed=22, panels=(3, 2))
-    m.add("belt", "body", FOIL_GOLD[1], box((0, 0, 0.05), (BX + 0.03, BY + 0.03, 0.03), faces="xXyY"))
+    m.add("belt", "body", FOIL_GOLD[1], box((0, 0, 0.05), (BX + 0.08, BY + 0.08, 0.03), faces="xXyYzZ"))
     m.add("fittings", "body", DARK, merge([box((x, sy * (BY / 2 + 0.02), BZ / 2 - 0.06), (0.16, 0.04, 0.1)) for x in (-0.6, 0.6) for sy in (-1, 1)]))
     # the radar antenna: a silver panel of tiles on a thin dark frame, standing off the Earth face on brackets
     a0 = BZ / 2 + 0.07
-    m.add("sar-frame", "body", DARK, box((0, 0, a0), (2.1, 0.9, 0.05)))
-    t = []
-    for i in range(8):
-        for j in range(3):
-            t.append(grid((-1.05 + 0.02 + (2.06 / 8) * (i + 0.5), -0.45 + 0.02 + (0.86 / 3) * (j + 0.5), a0 + 0.026), (1, 0, 0), (0, 1, 0), 2.06 / 8 - 0.012, 0.86 / 3 - 0.012))
-    m.add("sar-tiles", "body", SILVER, merge(t))
+    # its top is one surface cut into tiles and the frame between them (flib.flush_cells): no tile stands on the frame, so nothing fights
+    m.add("sar-frame", "body", DARK, box((0, 0, a0), (2.1, 0.9, 0.05), faces="xXyYz"))
+    tiles, gaps, rim = flush_cells((0, 0, a0 + 0.025), (1, 0, 0), (0, 1, 0), 2.1, 0.9, (8, 3), 0.012, 0.026)
+    m.add("sar-tiles", "body", SILVER, tiles)
+    m.add("sar-frame", "body", DARK, merge([gaps, rim]))
     m.add("sar-brackets", "body", DARK, merge([box((x, y, BZ / 2 + 0.02), (0.06, 0.06, 0.04)) for x in (-0.8, 0, 0.8) for y in (-0.3, 0.3)]))
     # the top: small antennas, a GNSS patch, the star trackers
     m.add("antennas", "body", DARK, merge([frustum((x, y, -BZ / 2), (x, y, -BZ / 2 - 0.08), 0.02, 0.012, 8) for x, y in ((0.2, 0.2), (0.45, -0.2), (-0.3, 0.25), (-0.6, -0.15))]))

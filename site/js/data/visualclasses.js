@@ -563,6 +563,7 @@ export const VISUAL_CLASSES = [
 "centispace-2",
 "tianqi",
 "jilin1-shipin",
+"kuiper",
 "bus-eurostar-e3000",
 "bus-boeing-702",
 "bus-boeing-702sp",

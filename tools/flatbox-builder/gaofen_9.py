@@ -27,15 +27,15 @@ def build():
     m.add("barrel", "foil", SPECK[0], frustum((0, 0, 1.2), (0, 0, 0.0), 0.66, 0.66, 8, caps=True))
     m.add("barrel-band", "foil", SPECK[1], frustum((0, 0, 0.55), (0, 0, 0.65), 0.672, 0.672, 8, caps=False))
     flib.blanket_box(m, "box-blanket", (0, 0, -0.55), (1.3, 1.3, 1.1), SPECK, faces="xXyYz", seed=53, panels=(2, 2))
-    m.add("radiators", "body", WHITE, merge([box((0.66, 0, 0.6), (0.01, 0.7, 0.8), faces="X"), box((0, -0.66, -0.5), (0.8, 0.01, 0.6), faces="y")]))
+    m.add("radiators", "body", WHITE, merge([box((0.66, 0, 0.6), (0.01, 0.7, 0.8), faces="X"), box((0, -0.69, -0.5), (0.8, 0.02, 0.6), faces="yxXzZ")]))
     # the side strip of light-blue cells
     m.add("side-cells", "solar-panel", "#8FA6D9", merge([grid((-0.665, -0.25 + 0.17 * j, 0.3 + 0.2 * i), (0, 1, 0), (0, 0, 1), 0.15, 0.18) for i in range(4) for j in range(3)]))
     m.add("aperture", "mirror", "#1A2230", disc((0, 0, 1.205), (0, 0, 1), 0.5, 24))
     m.add("aperture-ring", "body", DARK, torus((0, 0, 1.205), (0, 0, 1), 0.55, 0.025, 24, 4))
     # the white shroud ring round the far end, with antennas
     m.add("shroud", "body", WHITE, frustum((0, 0, -1.1), (0, 0, -1.4), 0.95, 0.85, 32, caps=False))
-    m.add("shroud-deck", "body", "#D7D9D6", disc((0, 0, -1.12), (0, 0, -1), 0.95, 32))
-    m.add("antennas", "body", DARK, merge([frustum((x, y, -1.12), (x, y, -1.3), 0.02, 0.012, 8) for x, y in ((0.3, 0.3), (-0.35, 0.2), (0.1, -0.4))]))
+    m.add("shroud-deck", "body", "#D7D9D6", disc((0, 0, -1.15), (0, 0, -1), 0.95, 32))
+    m.add("antennas", "body", DARK, merge([frustum((x, y, -1.15), (x, y, -1.3), 0.02, 0.012, 8) for x, y in ((0.3, 0.3), (-0.35, 0.2), (0.1, -0.4))]))
     tracker(m, (0.6, 0.6, -0.9), (1, 1, -0.5), up=(0, 0, 1), r=0.045)
     # three single wings out of the far end, at 120 degrees, cells away from the Earth (-Z)
     for k in range(3):

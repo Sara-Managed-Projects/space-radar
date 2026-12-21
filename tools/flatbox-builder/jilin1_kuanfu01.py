@@ -43,7 +43,7 @@ def build():
         u = d
         v = V(-d[1], d[0], 0)
         c = d * (0.99 + 0.08 + 0.7) + V(0, 0, -0.6)
-        jilin.panel(m, c, v, u, 1.25, 1.4, (14, 16), CELL)
+        jilin.panel(m, c, v, u, 1.25, 1.4, (9, 10), CELL)
         m.add("panel-arm", "body", "#C9CED4", rod(d * 0.95 + V(0, 0, -0.6), d * (0.99 + 0.08) + V(0, 0, -0.6), 0.02, 6))
     return jilin.fold(m)
 

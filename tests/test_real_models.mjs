@@ -841,6 +841,12 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   for (const [norad, name, file] of [[46810, 'TIANQI-6', 'tianqi.glb'], [41914, 'JILIN-1 03', 'jilin1-shipin.glb']]) {
     check(!(realModelFor(sat(norad, name)) || {}).file?.startsWith(file.replace('.glb', '')), `${name}, another build, does not wear ${file}`);
   }
+  // models-megacon-1 (internal #75, #886): every KUIPER-n wears kuiper.glb, made from the maker's renders; the prototypes' KUIPERSAT does not match
+  for (const [norad, name, year] of [[63724, 'KUIPER-00008', 2025], [64000, 'KUIPER-00120', 2025], [101300, 'KUIPER-00726', 2026]]) {
+    const got = realModelFor({ ...sat(norad, name), meta: { noradId: norad, launchYear: year } });
+    check(got && got.file === 'kuiper.glb' && got.made === 'renders' && got.axes === 'app' && got.generic === true && got.name === 'an Amazon Leo (Kuiper) satellite', `${name} wears kuiper.glb as the kind of thing: ${JSON.stringify(got)}`);
+  }
+  check(!(realModelFor(sat(58000, 'KUIPERSAT-1')) || {}).file?.startsWith('kuiper'), 'the 2023 prototype KUIPERSAT-1 does not wear the production file');
   // one object, one route: the name a person uses still titles it
   for (const [norad, name, title] of [[25544, 'ISS (ZARYA)', 'International Space Station'], [20580, 'HST', 'Hubble Space Telescope'], [39084, 'LANDSAT 8', 'Landsat 8']]) {
     check(displayName(sat(norad, name)) === title, `${name} is still titled "${title}" (got "${displayName(sat(norad, name))}")`);

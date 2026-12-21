@@ -13,17 +13,14 @@ def panel(m, c, u, v, lu, lv, cells, cell_col, frame_col="#C9CED4", back_col="#3
     c, u, v = V(c), unit(u), unit(v)
     n = np.cross(u, v)
     R = np.stack([u, v, n], axis=1)
-    m.add(label + "-frame", "body", frame_col, box(c, (lu, lv, thick), R, faces="xXyYZ"))
+    m.add(label + "-frame", "body", frame_col, box(c, (lu, lv, thick), R, faces="xXyY"))
     m.add(label + "-back", "body", back_col, box(c, (lu, lv, thick), R, faces="z"))
-    nu, nv = cells
-    cu, cv = (lu - 2 * bd) / nu, (lv - 2 * bd) / nv
-    tiles = []
-    for a in range(nu):
-        for b in range(nv):
-            tiles.append(grid(c + n * (thick / 2 + 0.004) + u * (-lu / 2 + bd + cu * (a + 0.5)) + v * (-lv / 2 + bd + cv * (b + 0.5)), u, v, cu - 0.01, cv - 0.01))
-    m.add("solar-panel", "solar-panel", cell_col, merge(tiles))
-    m.add(label + "-line", "body", line_col, grid(c + n * (thick / 2 + 0.002), u, v, lu - 2 * bd, lv - 2 * bd))
-
+    # the +n face itself cut into cells, lines and border (flib.flush_cells): flush, so nothing fights under the log depth buffer
+    cm, lm, bm = flush_cells(c + n * (thick / 2), u, v, lu, lv, cells, 0.01, bd + 0.005)
+    m.add("solar-panel", "solar-panel", cell_col, cm)
+    if lm is not None:
+        m.add(label + "-line", "body", line_col, lm)
+    m.add(label + "-frame", "body", frame_col, bm)
 
 def fold(m):
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#3A3F48"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK})
