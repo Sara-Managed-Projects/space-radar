@@ -257,6 +257,15 @@ const JLKF02 = { colour: 'satellite', name: 'Jilin-1 Kuanfu-02', made: 'dimensio
 // fields: the catalogue name is `cat` + the suffix, as CelesTrak calls the number (the test lists them one by one), and the card says `name` + the suffix.
 const R14M2 = (file, cat, name, rows) => Object.fromEntries(rows.map(([n, s]) => [n, { file, colour: 'satellite', name: name + s, catalogue: cat + s, made: 'dimensions', axes: 'app' }]));
 // 0078 r14-m2: end
+// models-families-2: begin
+// What the routes of the families' second pass share (forge #174), spread to keep the boot graph small.
+const OG1 = { colour: 'satellite', name: 'ORBCOMM OG1', made: 'dimensions', axes: 'app' };
+const ION = { colour: 'satellite', name: 'ION Satellite Carrier', made: 'dimensions', axes: 'app' };
+const CENTI1 = { colour: 'satellite', name: 'CentiSpace-1 (test satellite)', made: 'dimensions', axes: 'app' };
+const CENTI2 = { colour: 'satellite', name: 'CentiSpace', made: 'dimensions', axes: 'app' };
+const TIANQI = { colour: 'satellite', name: 'Tianqi (50 kg series)', made: 'dimensions', axes: 'app' };
+const SHIPIN = { colour: 'satellite', name: 'Jilin-1 Shipin', made: 'dimensions', axes: 'app' };
+// models-families-2: end
 // 0078 r14-m3: begin
 // RELEASE 1.4.0, STAGE M3 (public #1095 to #1100, #1111, #1120): the routes of WGS, AEHF, MUOS, SBIRS GEO, AMSAT-OSCAR 7 and SWAS, BY NUMBER, with
 // the name CelesTrak gives each. The military shapes are drawn ONLY from pictures and numbers the US Air Force, Space Force and Navy and the makers
@@ -476,6 +485,106 @@ export const REAL_MODELS = {
     // o3b-mpower (public #1156): 13 craft by number (F12 added 2026-12-10, it was the one missing), from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('o3b-mpower.glb', 'O3B MPOWER F', 'O3b mPOWER F', [[54755, '1'], [54756, '2'], [56367, '4'], [56368, '3'], [58346, '5'], [58347, '6'], [62362, '7'], [62363, '8'], [64866, '9'], [64867, '10'], [100686, '11'], [100687, '12'], [100688, '13']]),
     // 0078 r14-m2: end
+    // models-families-2: begin
+    // THE FAMILIES' SECOND PASS (forge #174), by catalogue number with CelesTrak's name, never by name word, one number a line for scripts/check-model-reach.py.
+    // ORBCOMM's first generation (MicroStar discs)
+    25118: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM06' }, // 1997-084G
+    25159: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM04' }, // 1998-007C
+    25415: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM19' }, // 1998-046C
+    25416: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM20' }, // 1998-046D
+    25481: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM27' }, // 1998-053G
+    25982: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM32' }, // 1999-065C
+    // D-Orbit's ION Satellite Carrier
+    47504: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-002' }, // 2021-006CV
+    50993: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-004' }, // 2022-002K
+    52761: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-006' }, // 2022-057AF
+    55051: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-008' }, // 2023-001AU
+    55060: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-007' }, // 2023-001BD
+    56192: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-010' }, // 2023-054Q
+    56957: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-011' }, // 2023-084AB
+    58300: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-013' }, // 2023-174AW
+    58469: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-015' }, // 2023-185H
+    60573: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-012' }, // 2024-149DK
+    62628: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-016' }, // 2025-009V
+    62630: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-014' }, // 2025-009X
+    63230: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-017' }, // 2025-052W
+    64545: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-020' }, // 2025-135T
+    64575: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-018' }, // 2025-135AZ
+    66682: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-022' }, // 2025-276S
+    67483: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-021' }, // 2025-276ED
+    68435: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-019 (ASTOUNDING ALEXANDRA)' }, // 2026-067V
+    69876: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-023' }, // 2026-156H
+    100917: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-026' }, // 2026-227AL
+    100919: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-024' }, // 2026-227AN
+    100925: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-025' }, // 2026-227AU
+    // CentiSpace-1 test satellites S1 to S6 (WN-100 bus)
+    43636: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S1' }, // 2018-075A
+    53757: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S3' }, // 2022-108A
+    53758: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S4' }, // 2022-108B
+    54020: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S5' }, // 2022-126A
+    54021: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S6' }, // 2022-126B
+    // CentiSpace production satellites: CENTISPACE-1 S7 to S16, CENTISPACE-2, CENTISPACE-1 GROUP 05
+    62576: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S7' }, // 2025-007B
+    62577: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S8' }, // 2025-007C
+    62578: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S9' }, // 2025-007D
+    62579: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S10' }, // 2025-007E
+    62580: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S11' }, // 2025-007F
+    62581: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S12' }, // 2025-007G
+    62582: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S13' }, // 2025-007H
+    62583: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S14' }, // 2025-007J
+    62584: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S15' }, // 2025-007K
+    62585: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S16' }, // 2025-007L
+    68350: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S1' }, // 2026-060A
+    68351: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S2' }, // 2026-060B
+    68352: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S3' }, // 2026-060C
+    68353: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S4' }, // 2026-060D
+    68354: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S5' }, // 2026-060E
+    68355: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S6' }, // 2026-060F
+    68356: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S7' }, // 2026-060G
+    68357: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S8' }, // 2026-060H
+    68358: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S9' }, // 2026-060J
+    68359: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S10' }, // 2026-060K
+    69582: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT A' }, // 2026-138A
+    69583: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT B' }, // 2026-138B
+    69584: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT C' }, // 2026-138C
+    69585: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT D' }, // 2026-138D
+    69586: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT E' }, // 2026-138E
+    69587: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT F' }, // 2026-138F
+    69588: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT G' }, // 2026-138G
+    69636: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT J' }, // 2026-138J
+    // Tianqi's 50 kg series: Tianqi 12 (photographed sibling Tianqi 11) and 16 to 40; Tianqi 3 (6U), 6 (SAST) and 14, 15 (another drawing) are not routed
+    48426: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-12' }, // 2021-039D
+    57792: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-21' }, // 2023-135A
+    57793: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-22' }, // 2023-135B
+    57794: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-23' }, // 2023-135C
+    57795: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-24' }, // 2023-135D
+    59909: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-25' }, // 2024-102A
+    59910: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-26' }, // 2024-102B
+    59911: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-27' }, // 2024-102C
+    59912: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-28' }, // 2024-102D
+    61195: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-29' }, // 2024-170A
+    61196: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-30' }, // 2024-170B
+    61197: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-31' }, // 2024-170C
+    61198: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-32' }, // 2024-170D
+    62365: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-33' }, // 2024-245A
+    62366: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-34' }, // 2024-245B
+    62367: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-35' }, // 2024-245C
+    62368: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-36' }, // 2024-245D
+    64058: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-16' }, // 2025-105A
+    64059: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-17' }, // 2025-105B
+    64060: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-18' }, // 2025-105C
+    64061: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-20' }, // 2025-105D
+    67476: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-37' }, // 2026-010A
+    67477: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-38' }, // 2026-010B
+    67478: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-39' }, // 2026-010C
+    67479: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-40' }, // 2026-010D
+    // Jilin-1 Shipin 04 to 08
+    43022: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 04' }, // 2017-074A
+    43023: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 05' }, // 2017-074B
+    43024: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 06' }, // 2017-074C
+    43159: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 07' }, // 2018-008E
+    43160: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 08' }, // 2018-008F
+    // models-families-2: end
     25544: { file: 'iss.glb', colour: 'station', name: 'International Space Station', catalogue: 'ISS (ZARYA)' },
     // NAUKA AND POISK ARE PARTS OF THE ISS, catalogued separately because they were launched
     // separately, and their elements track the station they are bolted to. Each used to be drawn as

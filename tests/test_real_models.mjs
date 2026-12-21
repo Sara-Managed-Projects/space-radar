@@ -824,6 +824,15 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }
   check(!(realModelFor(sat(25415, 'ORBCOMM FM19')) || {}).file?.startsWith('orbcomm-og2'), 'ORBCOMM FM19, a first-generation craft, does not wear orbcomm-og2.glb');
+  // the families' second pass (forge #174): each family's own file by catalogue number; the craft of another build are not routed to it
+  for (const [norad, name, file] of [[25118, 'ORBCOMM FM06', 'orbcomm-og1.glb'], [47504, 'ION SCV-002', 'ion-scv.glb'], [43636, 'CENTISPACE-1 S1', 'centispace-1.glb'],
+    [62576, 'CENTISPACE-1 S7', 'centispace-2.glb'], [57795, 'TIANQI-24', 'tianqi.glb'], [43022, 'JILIN-1 04', 'jilin1-shipin.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
+  }
+  for (const [norad, name, file] of [[46810, 'TIANQI-6', 'tianqi.glb'], [41914, 'JILIN-1 03', 'jilin1-shipin.glb']]) {
+    check(!(realModelFor(sat(norad, name)) || {}).file?.startsWith(file.replace('.glb', '')), `${name}, another build, does not wear ${file}`);
+  }
   // one object, one route: the name a person uses still titles it
   for (const [norad, name, title] of [[25544, 'ISS (ZARYA)', 'International Space Station'], [20580, 'HST', 'Hubble Space Telescope'], [39084, 'LANDSAT 8', 'Landsat 8']]) {
     check(displayName(sat(norad, name)) === title, `${name} is still titled "${title}" (got "${displayName(sat(norad, name))}")`);
