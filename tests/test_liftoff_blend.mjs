@@ -62,6 +62,20 @@ check(H.blendScale(0, early, 0.3) === early && H.blendScale(trueS, 0, 0.3) === t
   check(H.climbCap(0, reach, d, h, f) === Infinity && H.climbCap(330, reach, 0, h, f) === Infinity, 'no band or no distance known: no cap');
 }
 
+// 2d. Its name clears the stack: placed from the drawn middle (heroes.padLift), not from its foot on the place (ui/labels.js).
+{
+  const L = await import(pathToFileURL(join(ROOT, 'site/js/ui/labels.js')).href);
+  const foot = 600, tall = 280, top = foot - tall, bw = 180, bh = 40; // a 280 px stack on a 390 x 844 phone, as at T0 (look run 50927517961)
+  const at = (y) => L.placeLabel({ x: 195, y, r: tall / 2 }, bw, bh, 390, 844);
+  const boxBottom = (p) => p.y - 1.4 * bh + bh;
+  const mid = at(foot - tall / 2), old = at(foot);
+  check(mid.side === 'above' && boxBottom(mid) <= top - L.LABEL_MODEL_GAP + 1e-9, `from the middle: above the nose with a margin (box ends ${boxBottom(mid).toFixed(0)} px, nose at ${top})`);
+  check(boxBottom(old) > top, 'from the foot, as before: across the stack');
+  const lsrc = read('site/js/ui/labels.js');
+  check(/const lift = ctx\.heroes && typeof ctx\.heroes\.padLift === 'function' \? ctx\.heroes\.padLift\(record\.id\) : null;\s+if \(lift > 0\) pos\.addScaledVector\(camera\.up, lift\);/.test(lsrc), 'labels.js lifts the anchor by padLift, along the camera up padAim uses');
+  check(lsrc.indexOf('pos.addScaledVector(camera.up, lift)') < lsrc.indexOf('pos.project(camera)'), 'before it is projected');
+}
+
 // 3. Wired.
 const src = read('site/js/scene/heroes.js');
 check(/entry\.climbK = !entry\.pad \|\| entry\.onPad \? 0 : c\.p && c\.p\.phase === 'ascent' && placeMod \? placeMod\.liftoffShare\(\(tMs - c\.record\.ascent\.t0Ms\) \/ 1000\) : 1;/.test(src), 'the share from the launch\'s own t0, only for a launch that stood on its pad');

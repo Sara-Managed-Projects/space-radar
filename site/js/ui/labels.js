@@ -734,6 +734,10 @@ export function createLabels(ctx, host) {
     if (behindWorld(camera.position, pos, spheres, record.klass === 'world' || (ctx.starDisc && record.klass === 'star') ? record.id : null)) return null;
     // From the ground the air lifts a satellite's dot (scene/glyphs.js); its name goes with it (internal #418).
     if (ctx.skyView && ctx.skyView.ownsSky && ctx.skyView.apparent) ctx.skyView.apparent(pos);
+    // A launch met low, on its pad or climbing, is drawn standing on its place, not round it: its name is placed from the drawn
+    // stack's middle (scene/heroes.js padLift, as main.js padAim aims), so it clears the nose and is not printed across the stack.
+    const lift = ctx.heroes && typeof ctx.heroes.padLift === 'function' ? ctx.heroes.padLift(record.id) : null;
+    if (lift > 0) pos.addScaledVector(camera.up, lift);
     const dist = pos.distanceTo(camera.position);
     // Its reach on screen (placeLabel puts the name clear of it): a world's or a star's drawn disc, with
     // its rings, or a spacecraft's model when it is drawn as one.
