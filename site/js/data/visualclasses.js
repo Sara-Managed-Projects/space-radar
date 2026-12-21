@@ -572,8 +572,6 @@ export const VISUAL_CLASSES = [
 "milstar-2",
 "dscs-3",
 "gssap",
-"cbas",
-"espasat",
 "telesat-leo-vantage-1",
 "telesat-leo-3",
 "impulse-mira",

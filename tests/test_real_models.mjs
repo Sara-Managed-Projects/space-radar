@@ -863,22 +863,20 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(debrisShape(realModelFor(sat(70011, 'BLUEWALKER-3 DEB', 'debris'))), 'its debris keeps the debris shape');
 }
 
-// models-milcom-6: begin -- Milstar, DSCS III, GSSAP, Telesat LEO, Mira by catalogue number; CBAS and ESPASat as illustrative stand-ins
-// (generic); a USA number not in the table wears none of these files.
+// models-milcom-6: begin -- Milstar, DSCS III, GSSAP, Telesat LEO, Mira by catalogue number; a USA number not in the table wears none of these files.
 {
   const sat = (norad, name, klass = 'satellite') => ({ id: `sat-${norad}`, name, klass, layer: 'active', meta: { noradId: norad } });
   for (const [norad, name, file, made, generic] of [
     [23712, 'USA 115 (MILSTAR-1 2)', 'milstar-1.glb', 'dimensions', false], [27711, 'USA 169 (MILSTAR-2 4)', 'milstar-2.glb', 'dimensions', false],
     [25019, 'USA 134', 'dscs-3.glb', 'dimensions', false], [27875, 'USA 170', 'dscs-3.glb', 'dimensions', false],
     [41745, 'USA 271', 'gssap.glb', 'renders', false], [51281, 'USA 325', 'gssap.glb', 'renders', false],
-    [43339, 'USA 283', 'cbas.glb', 'renders', true], [43446, 'USA 286', 'espasat.glb', 'dimensions', true],
     [43113, 'LEO 1 (LEO VANTAGE 1)', 'telesat-leo-vantage-1.glb', 'dimensions', false], [57392, 'LEO 3', 'telesat-leo-3.glb', 'dimensions', false],
     [62673, 'LEO EXPRESS 2', 'impulse-mira.glb', 'dimensions', false], [101115, 'LEO EXPRESS 4', 'impulse-mira-2.glb', 'renders', false]]) {
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.made === made && !!got.generic === generic && got.catalogue === name, `${name} (${norad}) wears ${file}${generic ? ' as the kind of thing' : ' as itself'}: ${JSON.stringify(got)}`);
   }
   const other = realModelFor(sat(99779, 'USA 115'));
-  check(!other || !['milstar-1.glb', 'milstar-2.glb', 'dscs-3.glb', 'gssap.glb', 'cbas.glb', 'espasat.glb'].includes(other.file), `a USA name under another number wears none of these files: ${JSON.stringify(other)}`);
+  check(!other || !['milstar-1.glb', 'milstar-2.glb', 'dscs-3.glb', 'gssap.glb'].includes(other.file), `a USA name under another number wears none of these files: ${JSON.stringify(other)}`);
   const deb = realModelFor(sat(99780, 'LEO EXPRESS 1 DEB', 'debris'));
   check(!deb || !/^impulse-mira/.test(String(deb.file)), `Mira debris is not drawn as the craft: ${JSON.stringify(deb)}`);
 }

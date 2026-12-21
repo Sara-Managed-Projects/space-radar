@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build the flat-box second pass (internal #411): json (python, here) -> .glb (node, tools/stage-builder/write-glb.mjs) in site/models/.
-#   GLTFKIT=<dir with node_modules/@gltf-transform/{core,extensions,functions} and meshoptimizer> tools/flatbox-builder/build.sh starlink_v1 gps_iir gps_iif gps_iii galileo_foc glonass_k sentinel_2 sentinel_3 iceye himawari pace eos_06 kompsat_5 irnss hawkeye360_defiant grus_1 grus_3 orbcomm_og2 orbcomm_og1 ion_scv centispace_1 centispace_2 tianqi jilin1_shipin kuiper  (grus.py and centispace.py are shared parts) milstar_1 milstar_2 dscs_3 gssap cbas espasat telesat_leo_vantage_1 telesat_leo_3 impulse_mira impulse_mira_2
+#   GLTFKIT=<dir with node_modules/@gltf-transform/{core,extensions,functions} and meshoptimizer> tools/flatbox-builder/build.sh starlink_v1 gps_iir gps_iif gps_iii galileo_foc glonass_k sentinel_2 sentinel_3 iceye himawari pace eos_06 kompsat_5 irnss hawkeye360_defiant grus_1 grus_3 orbcomm_og2 orbcomm_og1 ion_scv centispace_1 centispace_2 tianqi jilin1_shipin kuiper  (grus.py and centispace.py are shared parts) milstar_1 milstar_2 dscs_3 gssap telesat_leo_vantage_1 telesat_leo_3 impulse_mira impulse_mira_2
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
