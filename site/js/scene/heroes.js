@@ -920,6 +920,7 @@ export function createHeroes(scene, ctx) {
         // A launch's file (realmodels.js `standsOnPad`) is centred on its middle: on the pad its foot is this far down, model units.
         entry.pad = !!real.standsOnPad && entry.spanUnits > 0;
         entry.footY = entry.pad ? _spanBox.min.y : 0;
+        entry.midY = entry.pad ? (_spanBox.min.y + _spanBox.max.y) / 2 : 0;
         // MEASURED BEFORE THE SCALE IS COPIED ON. unitReachOf() walks world matrices, so asking it
         // after the line below would return a reach already multiplied by the drawn scale -- and
         // the clearance cap would then be computed from a number in the wrong units entirely.
@@ -1271,6 +1272,7 @@ export function createHeroes(scene, ctx) {
       // Its foot on the pad, not its middle (siteplace.js padFoot), less as it climbs.
       entry.lift = entry.footY && entry.climbK < 1 ? -entry.footY * size * (1 - entry.climbK) : 0;
       if (entry.lift && placeMod) placeMod.padFoot(obj, c.pos, -entry.lift);
+      entry.mid = entry.pad && entry.climbK < 1 ? entry.lift + entry.midY * size : 0; // its drawn middle over its place (main.js padAim)
       entry.px = c.d > 0 ? (2 * (entry.reach || 0.5) * size / c.d) * (h / 2) * f : 0;
 
       // The burn signal. propagate() already returned `phase` and `f` for this record a few
@@ -1453,9 +1455,9 @@ export function createHeroes(scene, ctx) {
      * @param {string} id
      * @returns {{offset: {x:number,y:number,z:number}, up: {x:number,y:number,z:number}, distanceK: number}|null}
      */
+    /** How far over its record's place the drawn middle of a launch on or just off its pad is (main.js padAim); 0 once it has climbed to the pixel rule; null: not drawn. */
+    padLift(id) { const e = live.get(id); return e && e.pad && e.obj ? e.mid || 0 : null; },
     /** Does this record's route ask to be met low (realmodels.js `arrive`)? Asked before the flight, so nothing else waits. */
-    /** How far up from its record's place a launch on or just off its pad is drawn round its middle (main.js padAim); null: not drawn. */
-    padLift(id) { const e = live.get(id); return e ? e.lift || 0 : null; },
     wantsLowArrival(record) {
       // A launch only while still on its pad: siteplace.js onPadNow's rule, inline, as this is asked before that module is fetched.
       try { const r = realModelFor(record); return !!(r && r.arrive) && (!r.standsOnPad || simTMs < (record.ascent || {}).t0Ms); } catch { return false; }
