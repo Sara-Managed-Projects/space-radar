@@ -35,6 +35,11 @@ WHITE = "#E6E9EE"
 DIMS = {  # units -> (x, y, z) in metres
     "1u": (0.1, 0.1, 0.1135), "2u": (0.1, 0.1, 0.227), "3u": (0.1, 0.1, 0.3405),
     "6u": (0.2263, 0.1, 0.366), "12u": (0.2263, 0.2263, 0.366),
+    # smallsat-1 (2026-12-21): the forms McDowell's GCAT names that the specification does not draw. 1.5U is in CDS rev. 14.1 (170.25 mm); 0.5U (56.75 mm) and 16U
+    # (226.3 x 226.3 x 488 mm) are the community figures the cubesat-specs package tabulates (0.2.1, 2026-03-01) and marks as not in the specification; 4U is four 1U pitches (454 mm,
+    # ours); 8U is two by four units, one unit high, as GomSpace's NanoStructure 8U datasheet (2025) draws it, at the 6U's 226.3 mm width and four 1U pitches long (ours).
+    "0.5u": (0.1, 0.1, 0.05675), "1.5u": (0.1, 0.1, 0.17025), "4u": (0.1, 0.1, 0.454),
+    "8u": (0.2263, 0.1, 0.454), "16u": (0.2263, 0.2263, 0.488),
 }
 RW = 0.0085  # rail width, the standard's minimum
 
