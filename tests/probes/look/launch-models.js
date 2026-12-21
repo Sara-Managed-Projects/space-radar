@@ -97,24 +97,41 @@ if (want !== 'sheets') {
       let upgraded = false;
       const onUp = (e) => { if (e.detail && e.detail.id === rec.id) upgraded = true; };
       window.addEventListener('sr:model-upgraded', onUp);
+      // The clock goes to the launch's own day (a number of ms, as sr.clock.goTo takes it): a rocket on a pad in the dark draws black.
+      const t0 = Number.isFinite(rec.meta.netMs) ? rec.meta.netMs : Date.parse(rec.meta.netIso || '');
+      const pause = (on) => { try { sr.clock.setPaused && sr.clock.setPaused(on); } catch { /* an older clock */ } };
+      if (Number.isFinite(t0)) { sr.clock.goTo(t0 - 15 * 60e3); pause(true); await sleep(3000); }
       sr.select(rec, { fly: true, undo: false });
       await sleep(8000);
       await until(() => upgraded, 40000, 500);
       const tag = rec.meta.modelVariant;
-      await shot(`map-${tag}-pad`, `${rec.name} (${tag}, ${route.file}) as the app frames it; upgraded: ${upgraded}`, 1500);
-      const t0 = Number.isFinite(rec.meta.netMs) ? rec.meta.netMs : Date.parse(rec.meta.netIso || '');
+      const px = () => { try { return sr.heroes.drawnPx(rec.id); } catch { return null; } };
+      await sleep(2500);
+      const padPx = px();
+      await shot(`map-${tag}-pad`, `${rec.name} (${tag}, ${route.file}) on the pad 15 min before liftoff, as the app frames it; upgraded: ${upgraded}; drawn ${padPx} px`, 1500);
+      // And nearer: the rig flown in to six times the drawn model's reach (scene/heroes.js drawnReach), as a visitor's zoom would.
+      try {
+        const reach = sr.heroes.drawnReach(rec.id);
+        if (reach > 0 && sr.cameraRig && sr.cameraRig.flyTo) {
+          sr.cameraRig.flyTo({ distance: reach * 6, ms: 0 });
+          await sleep(3500);
+          await shot(`map-${tag}-pad-near`, `${rec.name} on the pad, the camera at six times the model's drawn reach; drawn ${px()} px`, 1500);
+        }
+      } catch (e) { out.problems.push('near: ' + (e && e.message || e)); }
+      let climbPx = null;
       if (Number.isFinite(t0)) {
-        sr.clock.goTo(new Date(t0 + 40e3));
-        sr.clock.setPaused(true);
+        sr.clock.goTo(t0 + 40e3);
+        pause(true);
         await sleep(4000);
         sr.select(rec, { fly: true, undo: false });
-        await sleep(7000);
-        await shot(`map-${tag}-climb`, `${rec.name} 40 s after liftoff`, 1500);
-        sr.clock.live && sr.clock.live();
-        sr.clock.setPaused(false);
+        await sleep(9000);
+        climbPx = px();
+        await shot(`map-${tag}-climb`, `${rec.name} 40 s after liftoff; drawn ${climbPx} px`, 1500);
+        pause(false);
+        try { sr.clock.live && sr.clock.live(); } catch { /* fine */ }
       }
       window.removeEventListener('sr:model-upgraded', onUp);
-      out.launches.push({ id: rec.id, name: rec.name, variant: tag, file: route.file, upgraded, t0: Number.isFinite(t0) ? new Date(t0).toISOString() : null });
+      out.launches.push({ id: rec.id, name: rec.name, variant: tag, file: route.file, upgraded, padPx, climbPx, t0: Number.isFinite(t0) ? new Date(t0).toISOString() : null });
       sr.deselect();
       await sleep(2000);
     }
