@@ -184,6 +184,13 @@ jobs:
                   except Exception as e:
                       print(f"no     {sid}: {e}"); left_out.append(sid)
                   continue
+              # Internal #409: the launch-models probe photographs launches on the launch layer, which reads the upcoming launches (1.7 MB).
+              if os.environ.get("PROBE") == "launch-models" and sid == "ll2-upcoming" and isinstance(size, int) and size <= 4_000_000:
+                  try:
+                      open(dest + sid + ".json", "wb").write(get(sid + ".json", 120)); print(f"saved  {sid} ({size} B, for the launch-models probe)")
+                  except Exception as e:
+                      print(f"no     {sid}: {e}"); left_out.append(sid)
+                  continue
               if not isinstance(size, int) or size > 1_200_000:
                   # THE MODEL PROBE LOOKS AT ONE SATELLITE, and most satellites worth a model are on the
                   # layer "Satellites worth knowing", which is read from the catalogue of every active
