@@ -95,4 +95,24 @@ export const FAMILIES = [
   ['yaogan-1t-form', 'a Yaogan satellite of 1,000 to 1,500 kg', 'form', 1, '16mk 37b 4i'],
   // GCAT: Yaogan 45 (SAST, bus FY-4?, 5,000 kg) and Yaogan 46 (CAST, YG46, 4,000 kg), both 5.0 x 2.5 m, 30 m span; Wikipedia/Gunter: both CZ-7A, ~7,500 km, 20 deg, role unknown
   ['yaogan-meo-form', 'a Yaogan satellite of 4 to 5 tonnes in a 7,500 km orbit', 'form', 1, '1el7 ku'],
+  // GCAT bus Tianmu, maker TIANMU for all twenty; Gunter tianmu-1.htm lists 01-22 as one constellation by one contractor (Shenzhen Mofang)
+  ['tianmu-1-form', 'a GNSS radio-occultation smallsat of about 50 kg', 'form', 1, '176t 1 1 1 13j 1 1 1 yj 1 1 1 c 1 1 1 11 1 1 1'],
+  // GCAT bus YH-2 for all twelve; Gunter yunhai-2.htm: identical satellites, two clusters of six
+  ['yunhai-2', 'Yunhai-2', 'renders', 0, 'xvp 1 1 1 1 2 but 1 1 1 1 1'],
+  // GCAT bus NX-1 maker DFHZ for all ten; Gunter zhongzi.htm lists 1-01..1-05 and 2-01..2-05 as one series by DFH Satellite Co.
+  ['ningxia-1', 'Ningxia-1 (Zhongzi)', 'dimensions', 0, 'yjv 1 1 1 1 39n 1 1 1 1'],
+  // GCAT bus YY-1 for all nine; Gunter yunyao-1-18.htm lists the whole Yunyao-1 series as one design
+  ['yunyao-1', 'Yunyao-1', 'dimensions', 0, '19c6 1 1 3jc 1 1 1 1 1'],
+  // GCAT 2025-103E = Beiyou-2/Tianyi-45, 2025-103F = Beiyou-3/Tianyi-46; Spacety's note: twin craft with the same payloads, photographed side by side
+  ['tianyi-45-bupt', 'Tianyi-45 / Tianyi-46 (BUPT-2, BUPT-3)', 'dimensions', 0, '1df8 1'],
+  // GCAT: 2B and 2C both made by Zhejiang University (ZJUNI), 30 kg, 0.3 m, same row values; 2A has another maker and size (held)
+  ['tianping-2-zju', 'Tianping-2B / Tianping-2C', 'renders', 0, '148r 1'],
+  // GCAT 2025-103A = Dizhi-1 / Tianyi-29; one-off craft
+  ['tianyi-29-dizhi', 'Tianyi-29 (Dizhi-1)', 'dimensions', 0, '1df4'],
+  // GCAT 2025-103B = Nankeda-1 / Tianyi-34 (12 m span = the electric-field antenna); one-off craft
+  ['tianyi-34-sustech', 'Tianyi-34 (SUSTech-1)', 'dimensions', 0, '1df5'],
+  // GCAT bus 'Yunhai-1' by SAST, 800 kg, 2.0 x 1.5 m for all four; Gunter lists 01-04 as one series; no picture of any of them found (Gunter's image is commented out on its page)
+  ['yunhai-1-form', 'a SAST 800 kg environment satellite (Yunhai-1 form)', 'form', 1, 'wap 22q 776 38k'],
+  // GCAT S54235 and S59343: SAST, SAST-3000, 1500 kg, 2.0 x 1.5 m; no picture found
+  ['yunhai-3-form', 'a SAST-3000 satellite (Yunhai-3 form)', 'form', 1, '15uj 3xw'],
 ];

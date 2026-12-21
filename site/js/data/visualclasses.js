@@ -606,7 +606,17 @@ export const VISUAL_CLASSES = [
 "yaogan-40-form",
 "yaogan-radar-1500kg-form",
 "yaogan-1t-form",
-"yaogan-meo-form"
+"yaogan-meo-form",
+"tianmu-1-form",
+"yunhai-2",
+"ningxia-1",
+"yunyao-1",
+"tianyi-45-bupt",
+"tianping-2-zju",
+"tianyi-29-dizhi",
+"tianyi-34-sustech",
+"yunhai-1-form",
+"yunhai-3-form"
 ],
 "model_kinds": [
 "satellite-iridium",
