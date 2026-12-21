@@ -857,5 +857,23 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(debrisShape(realModelFor(sat(70011, 'BLUEWALKER-3 DEB', 'debris'))), 'its debris keeps the debris shape');
 }
 
+// models-milcom-5: begin -- Eutelsat's Spacebus 4000C, Spacebus NEO and Eurostar Neo craft wear their own builds by number, as themselves;
+// the families' other members wear two of these files as the kind of thing (tests/test_geo_buses.mjs), and a name alone routes nothing.
+{
+  const geoRec = (norad, name, klass = 'satellite') => ({ id: `sat-${norad}`, name, klass, layer: 'active', meta: { noradId: norad, meanMotion: 1.0027, eccentricity: 0.0002, inclinationDeg: 0.05 } });
+  for (const [norad, name, file] of [[38992, 'EUTELSAT 21B', 'spacebus-4000c-straight.glb'], [40875, 'EUTELSAT 8 WEST B', 'spacebus-4000c-straight.glb'],
+    [28924, 'EUTELSAT 174A', 'spacebus-4000c-cross.glb'], [37836, 'EUTELSAT 16A', 'spacebus-4000c-cross.glb'], [36101, 'EUTELSAT 36B', 'spacebus-4000c-cross7.glb'],
+    [45027, 'EUTELSAT KONNECT', 'spacebus-neo-100.glb'], [53765, 'EUTELSAT KONNECT VHTS', 'spacebus-neo-200-vhts.glb'], [54259, 'EUTELSAT 10B', 'spacebus-neo-200-ku.glb'],
+    [54048, 'EUTELSAT HOTBIRD 13F', 'eurostar-neo-hotbird.glb'], [54225, 'EUTELSAT HOTBIRD 13G', 'eurostar-neo-hotbird.glb'], [59346, 'EUTELSAT 36D', 'eurostar-neo-36d.glb']]) {
+    const got = realModelFor(geoRec(norad, name));
+    check(got && got.file === file && got.made === 'renders' && !got.generic && got.catalogue === name && got.axes === 'app' && !got.sourcedBus, `${name} (${norad}) wears ${file} as itself: ${JSON.stringify(got)}`);
+  }
+  const other = realModelFor(geoRec(28526, 'NSS-10'));
+  check(other && !/^spacebus-4000c/.test(other.file), `a Spacebus 4000C without a build of its own keeps the stand-in (the family is held): ${JSON.stringify(other)}`);
+  const renamed = realModelFor(geoRec(99779, 'EUTELSAT 21B'));
+  check(!renamed || renamed.file !== 'spacebus-4000c-straight.glb', `the name EUTELSAT 21B under another number wears none of these files: ${JSON.stringify(renamed)}`);
+}
+// models-milcom-5: end
+
 if (problems.length) { console.error('real models FAILED:\n  ' + problems.slice(0, 40).join('\n  ') + (problems.length > 40 ? `\n  ... and ${problems.length - 40} more` : '')); process.exit(1); }
 console.log(`real models ok: ${rows.length} models on disc are binary glTF 2 with meshes (${triangles} triangles in all), each worn by a route (${rows.filter(waiting).map((r) => r.id).join(', ') || 'none'} waiting, and saying so) and each route's file a row; ${own} craft with a route of their own get it from realModelFor, none a generic shape (${generic} routes are a class's shape and say so)`);

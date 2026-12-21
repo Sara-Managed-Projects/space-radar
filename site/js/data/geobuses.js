@@ -203,13 +203,15 @@ export const GEO_BUS_NORADS = {
 "eurostar-e3000:gcat": [
 50319
 ],
-"eurostar-neo:gcat": [
+"eurostar-neo": [
 54048,
 54225,
 56757,
 59346,
-62483,
 62852
+],
+"eurostar-neo:gcat": [
+62483
 ],
 "eurostar-other:gcat": [
 26107,
@@ -339,7 +341,7 @@ export const GEO_BUS_NORADS = {
 58995,
 61910
 ],
-"spacebus-neo:gcat": [
+"spacebus-neo": [
 45027,
 49332,
 49333,
@@ -527,5 +529,15 @@ export const GEO_BUS_DRAWN = {
 "file": "bus-i-2k.glb",
 "name": "an ISRO I-2K satellite",
 "made": "dimensions"
+},
+"spacebus-neo": {
+"file": "spacebus-neo-200-ku.glb",
+"name": "a Thales Alenia Space Spacebus NEO satellite",
+"made": "renders"
+},
+"eurostar-neo": {
+"file": "eurostar-neo-hotbird.glb",
+"name": "an Airbus Eurostar Neo satellite",
+"made": "renders"
 }
 };

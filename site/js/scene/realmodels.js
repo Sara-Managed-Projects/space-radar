@@ -271,6 +271,24 @@ for (const [file, name, made, pre, rows] of [
   ['swas.glb', 'SWAS (Submillimeter Wave Astronomy Satellite)', '', '', [[25560, 'SWAS']]],
 ]) for (const [n, c] of rows) M3_ROUTES[n] = { file, colour: 'satellite', name, catalogue: pre + c, ...(made && { made }), axes: 'app' };
 // 0078 r14-m3: end
+// models-milcom-5: begin
+// EUTELSAT'S SPACEBUS 4000C, SPACEBUS NEO AND EUROSTAR NEO SATELLITES (21 Dec 2026, the 3D-for-every-object brief), each by catalogue
+// number with CelesTrak's name, as data (as M3_ROUTES above). A number route wins over the geostationary bus table, so these twelve wear their
+// own builds; registry/geo-buses.yaml points the Spacebus NEO and Eurostar Neo families at two of these files for their other members, as
+// the kind of thing. The Spacebus 4000C family stays held there: its members' wings differ and no source says which the others fly.
+// Built in code (tools/flatbox-builder/), from published sizes and the makers' pictures: registry/models.yaml has what is ours.
+const MILCOM5_ROUTES = {};
+for (const [file, name, rows] of [
+  ['spacebus-4000c-straight.glb', 'Spacebus 4000C (straight wings)', [[38992, 'EUTELSAT 21B'], [39163, 'EUTELSAT 7B'], [40875, 'EUTELSAT 8 WEST B']]],
+  ['spacebus-4000c-cross.glb', 'Spacebus 4000C (cross-shaped wings)', [[28924, 'EUTELSAT 174A'], [37836, 'EUTELSAT 16A']]],
+  ['spacebus-4000c-cross7.glb', 'Spacebus 4000C4 (Eutelsat 36B)', [[36101, 'EUTELSAT 36B']]],
+  ['spacebus-neo-100.glb', 'Spacebus NEO-100 (Eutelsat Konnect)', [[45027, 'EUTELSAT KONNECT']]],
+  ['spacebus-neo-200-vhts.glb', 'Spacebus NEO-200 (Eutelsat Konnect VHTS)', [[53765, 'EUTELSAT KONNECT VHTS']]],
+  ['spacebus-neo-200-ku.glb', 'Spacebus NEO-200 (Eutelsat 10B)', [[54259, 'EUTELSAT 10B']]],
+  ['eurostar-neo-hotbird.glb', 'Eurostar Neo (Hotbird 13F and 13G)', [[54048, 'EUTELSAT HOTBIRD 13F'], [54225, 'EUTELSAT HOTBIRD 13G']]],
+  ['eurostar-neo-36d.glb', 'Eurostar Neo (Eutelsat 36D)', [[59346, 'EUTELSAT 36D']]],
+]) for (const [n, catalogue] of rows) MILCOM5_ROUTES[n] = { file, colour: 'satellite', name, catalogue, made: 'renders', axes: 'app' };
+// models-milcom-5: end
 export const REAL_MODELS = {
   // b200-m2-buses: begin -- the two tables of sourced families (scene/realmodels.js GEO_BUSES and CUBESATS above), listed here so that every file has a route that the registry
   // tests (tests/test_real_models.mjs) and scripts/check-model-reach.py can see; realModelFor() reads them through GEO_BUS_OF and CUBESAT_OF, by catalogue number, never by name.
@@ -619,6 +637,7 @@ export const REAL_MODELS = {
     49954: { file: 'ixpe.glb', colour: 'telescope', name: 'IXPE', catalogue: 'IXPE', made: 'dimensions', axes: 'app' },
     58928: { file: 'pace.glb', colour: 'satellite', name: 'PACE', catalogue: 'PACE', made: 'dimensions', axes: 'app' },
     ...M3_ROUTES, // 0078 r14-m3
+    ...MILCOM5_ROUTES, // models-milcom-5
     // NOAA 21 (JPSS-2), public #994. By NUMBER and only this number: NOAA 20 is a different bus and
     // wears NASA's Suomi model (43013, below); the name route's comment further down says why NOAA 21
     // was left on the generic shape until it had one of its own. noaa21.glb: the body generated from

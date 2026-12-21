@@ -566,7 +566,15 @@ export const VISUAL_CLASSES = [
 "debris-boom",
 "debris-tank-skin",
 "debris-dome-piece",
-"debris-nozzle-shard"
+"debris-nozzle-shard",
+"spacebus-4000c-straight",
+"spacebus-4000c-cross",
+"spacebus-4000c-cross7",
+"spacebus-neo-100",
+"spacebus-neo-200-vhts",
+"spacebus-neo-200-ku",
+"eurostar-neo-hotbird",
+"eurostar-neo-36d"
 ],
 "model_kinds": [
 "satellite-iridium",
