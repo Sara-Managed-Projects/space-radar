@@ -5,7 +5,9 @@
 
 /** The look each file is drawn in, where its row states one (scene/pbr.js lookOf decides the rest). */
 export const MODEL_LOOKS = {
+  "ariane-62-block-2-launch.glb": "pbr",
   "ariane-62-launch.glb": "pbr",
+  "ariane-64-block-2-launch.glb": "pbr",
   "ariane-64-launch.glb": "pbr",
   "atlas5-centaur.glb": "pbr",
   "biomass.glb": "pbr",
@@ -54,6 +56,7 @@ export const MODEL_LOOKS = {
   "gk2b.glb": "pbr",
   "h2a-stage2.glb": "pbr",
   "h3-22-launch.glb": "pbr",
+  "h3-24-launch.glb": "pbr",
   "h3-30-launch.glb": "pbr",
   "hawkeye360-block1.glb": "pbr",
   "hitomi.glb": "pbr",
@@ -107,6 +110,7 @@ export const MODEL_LOOKS = {
   "vostok-chutes.glb": "pbr",
   "vostok-seat.glb": "pbr",
   "vulcan-vc2s-launch.glb": "pbr",
+  "vulcan-vc4l-launch.glb": "pbr",
   "vulcan-vc4s-launch.glb": "pbr",
   "worldview-3.glb": "pbr",
   "xrism.glb": "pbr",

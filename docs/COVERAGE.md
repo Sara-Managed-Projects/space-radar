@@ -24,16 +24,16 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | catalogues | 6 | 110 193 |
 | other_light | 4 | 4 |
 | sites | 63 | 63 |
-| real_models | 375 | 375 |
+| real_models | 379 | 379 |
 | model_kinds | 52 | 52 |
 | small_bodies | 22 | 22 |
 | probes | 52 | 52 |
 | reentries | 3 | 3 |
-| rockets | 65 | 65 |
+| rockets | 67 | 67 |
 | oddities | 8 | 8 |
 | weather | 23 | 23 |
 | layers | 40 | 40 |
-| **all** | **1321** | **111 508** |
+| **all** | **1327** | **111 514** |
 
 | class | records | renderer | honesty (default) | heroes |
 |---|---:|---|---|---|
@@ -50,7 +50,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | [ASTEROID](#asteroid) | 37 | `models.js`, `realmodels.js`, `glyphs.js`, `kepler.js`, `moonshape.js` | modelled | - |
 | [COMET](#comet) | 9 | `models.js`, `glyphs.js`, `kepler.js` | modelled | - |
 | [ARTIFICIAL_SATELLITE](#artificial_satellite) | 274 | `sgp4.js`, `glyphs.js`, `realmodels.js`, `models.js` | measured | - |
-| [LAUNCH_AND_ROCKET](#launch_and_rocket) | 116 | `models.js`, `ascent.js`, `realmodels.js` | illustrative | - |
+| [LAUNCH_AND_ROCKET](#launch_and_rocket) | 122 | `models.js`, `ascent.js`, `realmodels.js` | illustrative | - |
 | [SPACE_PROBE](#space_probe) | 97 | `sampled.js`, `realmodels.js`, `models.js`, `glyphs.js` | measured | - |
 | [LANDING_SITE](#landing_site) | 77 | `models.js`, `realmodels.js`, `shadow.js` | measured | - |
 | [EXOPLANET](#exoplanet) | 185 | `systems.js`, `systemextras.js`, `exoface.js`, `exostage.js` | modelled | - |
@@ -84,7 +84,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 
 **Unresolved records: 0.** Every record has one class.
 
-Honesty over the 1321 records: 421 measured, 498 modelled, 402 illustrative.
+Honesty over the 1327 records: 421 measured, 502 modelled, 404 illustrative.
 
 ## The classes
 
@@ -309,11 +309,11 @@ Honesty over the 1321 records: 421 measured, 498 modelled, 402 illustrative.
 - **Measured, modelled or reconstructed:** Measured: the pad, the time, the vehicle's dimensions. Illustrative: the ascent arc (the real track is not published; the launches layer says so) and the procedural rocket's details.
 - **Rights:** LL2 free to 15 requests an hour, no published licence; NASA models free and without copyright; facts cited.
 - **What is missing is tracked in:** #867 (a real launch replayed on its event clock)
-- **Records (116):**
+- **Records (122):**
   - sites (4): `saturn-v-lc-39a`, `shuttle-lc-39b`, `baikonur-site-1`, `spacex-slc-40`
-  - real_models (42): `saturn-v`, `shuttle-stack`, `shuttle-sts-stack`, `shuttle-orbiter`, `shuttle-rms`, `delta2-stage`, `atlas5-centaur`, `centaur-d`, `falcon9-stage2`, `falcon9-stage1`, `falcon9-upper`, `h2a-stage2`, `pslv-ps4`, `kosmos3m-stage2`, `zenit2-stage2`, `tsyklon3-stage3`, `cz2c-stage2`, `cz2d-stage2`, `fregat`, `cz4-stage3`, `blok-dm`, `breezem-core`, `r7-8k72k`, `sls-block1`, `vostok-blok-e`, `sls-launch`, `falcon9-launch`, `falcon-heavy-launch`, `starship-launch`, `new-glenn-launch`, `long-march-5-launch`, `electron-launch`, `long-march-2c-launch`, `long-march-2d-launch`, `long-march-3b-launch`, `ariane-62-launch`, `ariane-64-launch`, `vulcan-vc2s-launch`, `vulcan-vc4s-launch`, `h3-22-launch`, `h3-30-launch`, `soyuz-2-fregat-launch`
+  - real_models (46): `saturn-v`, `shuttle-stack`, `shuttle-sts-stack`, `shuttle-orbiter`, `shuttle-rms`, `delta2-stage`, `atlas5-centaur`, `centaur-d`, `falcon9-stage2`, `falcon9-stage1`, `falcon9-upper`, `h2a-stage2`, `pslv-ps4`, `kosmos3m-stage2`, `zenit2-stage2`, `tsyklon3-stage3`, `cz2c-stage2`, `cz2d-stage2`, `fregat`, `cz4-stage3`, `blok-dm`, `breezem-core`, `r7-8k72k`, `sls-block1`, `vostok-blok-e`, `sls-launch`, `falcon9-launch`, `falcon-heavy-launch`, `starship-launch`, `new-glenn-launch`, `long-march-5-launch`, `electron-launch`, `long-march-2c-launch`, `long-march-2d-launch`, `long-march-3b-launch`, `ariane-62-launch`, `ariane-64-launch`, `vulcan-vc2s-launch`, `vulcan-vc4s-launch`, `h3-22-launch`, `h3-30-launch`, `soyuz-2-fregat-launch`, `vulcan-vc4l-launch`, `ariane-62-block-2-launch`, `ariane-64-block-2-launch`, `h3-24-launch`
   - model_kinds (3): `rocket-upper-stage`, `rocket-spent-stage`, `pad-generic`
-  - rockets (65): `falcon-9`, `falcon-heavy`, `ariane-62`, `ariane-64`, `ariane-6`, `electron`, `neutron`, `spectrum`, `starship`, `soyuz-2`, `soyuz-2-1b-fregat`, `vulcan`, `vulcan-vc2s`, `vulcan-vc4s`, `vulcan-vc4l`, `vulcan-vc6l`, `vega-c`, `vega`, `atlas-v`, `h3`, `h3-24`, `h3-22`, `h3-30`, `sls`, `new-glenn`, `firefly-alpha`, `terran-r`, `pslv`, `pslv-ca`, `gslv-mk2`, `lvm3`, `long-march-2d`, `long-march-2c`, `long-march-3b`, `long-march-2f`, `long-march-5`, `long-march-5b`, `long-march-8a`, `long-march-10`, `long-march-12a`, `nuri`, `themis`, `hanbit-nano`, `angara-12`, `minotaur-iv`, `delta-iv-heavy`, `proton-m`, `angara-a5`, `zhuque-2e`, `gravity-1`, `gravity-2`, `kinetica-1`, `kuaizhou-1a`, `minotaur-i`, `orbex-prime`, `skyrora-xl`, `rfa-one`, `latitude-zephyr`, `nebula-1`, `maia`, `miura-5`, `epsilon-s`, `sslv`, `hyperbola-3`, `small-commercial-orbital`
+  - rockets (67): `falcon-9`, `falcon-heavy`, `ariane-62`, `ariane-62-block-2`, `ariane-64`, `ariane-64-block-2`, `ariane-6`, `electron`, `neutron`, `spectrum`, `starship`, `soyuz-2`, `soyuz-2-1b-fregat`, `vulcan`, `vulcan-vc2s`, `vulcan-vc4s`, `vulcan-vc4l`, `vulcan-vc6l`, `vega-c`, `vega`, `atlas-v`, `h3`, `h3-24`, `h3-22`, `h3-30`, `sls`, `new-glenn`, `firefly-alpha`, `terran-r`, `pslv`, `pslv-ca`, `gslv-mk2`, `lvm3`, `long-march-2d`, `long-march-2c`, `long-march-3b`, `long-march-2f`, `long-march-5`, `long-march-5b`, `long-march-8a`, `long-march-10`, `long-march-12a`, `nuri`, `themis`, `hanbit-nano`, `angara-12`, `minotaur-iv`, `delta-iv-heavy`, `proton-m`, `angara-a5`, `zhuque-2e`, `gravity-1`, `gravity-2`, `kinetica-1`, `kuaizhou-1a`, `minotaur-i`, `orbex-prime`, `skyrora-xl`, `rfa-one`, `latitude-zephyr`, `nebula-1`, `maia`, `miura-5`, `epsilon-s`, `sslv`, `hyperbola-3`, `small-commercial-orbital`
   - layers (2): `launches`, `ground-sites`
 
 ### SPACE_PROBE
