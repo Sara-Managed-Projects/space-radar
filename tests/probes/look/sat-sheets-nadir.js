@@ -1,12 +1,12 @@
-// sat-sheets: A WHOLE-MODEL SHEET FOR A SATELLITE FILE, framed on its own (the mega-constellations, internal #75, #886, #58, #173).
+// sat-sheets-nadir: A WHOLE-MODEL SHEET FOR A SATELLITE FILE, framed on its own (the mega-constellations, internal #75, #886, #58, #173).
 // The in-app pictures of the `model` probe frame a craft against the Earth, and a long array leaves its body at the picture's edge
 // and its Earth face in shade. This draws each named file by the app's own loader (scene/realmodels.js loadRealModel) into a canvas
 // laid over the page, alone on dark, in the app's axes turned so the Earth face is DOWN: four sides of the whole model (azimuth 30,
 // 120, 210, 300, a little above), the Earth face straight on from below, and a close-up of the body. One picture a file.
-//   gh workflow run look.yml --ref <branch> -f probe=sat-sheets -f ref=<branch> -f subject=kuiper.qianfan -f width=1700 -f height=1150
+//   gh workflow run look.yml --ref <branch> -f probe=sat-sheets-nadir -f ref=<branch> -f subject=kuiper.qianfan -f width=1700 -f height=1150
 // `subject`: file ids (site/models/<id>.glb) joined by a dot. The close-up looks at the file's own origin (a builder's body centre),
 // as many metres across as an id written id~3.5 says (default: a third of the model's largest side).
-look.probe = 'sat-sheets';
+look.probe = 'sat-sheets-nadir';
 const out = { sheets: [], problems: [] };
 const urlOf = (path) => new URL(path, document.baseURI).href;
 const want = (new URLSearchParams(location.search).get('lookSubject') || 'kuiper').trim();
