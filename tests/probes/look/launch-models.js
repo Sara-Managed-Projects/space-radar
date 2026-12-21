@@ -60,6 +60,9 @@ if (want !== 'map') {
       cells.push({ x: 4 * W, y: H - 2 * CH - 30, w: CW, h: CH, az: 220, el: -18, target: base, span: size.y * 0.24 });
       renderer.setViewport(0, 0, canvas.width, canvas.height); renderer.setScissor(0, 0, canvas.width, canvas.height);
       renderer.setClearColor('#0b0e14'); renderer.clear();
+      // The app's loop keeps the shared model uniforms on the map's own scene: the shadow of the world behind the camera there
+      // (setPlanetShine) would fall across this sheet, whose model stands at the origin. Off for these renders, which run synchronously.
+      M.setPlanetShine(null, null, 0); M.setEarthLight(null, 0);
       for (const c of cells) {
         view(c.az, c.el, c.target, c.span, c.w / c.h);
         renderer.setViewport(c.x, c.y, c.w, c.h);
