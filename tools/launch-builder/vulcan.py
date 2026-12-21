@@ -17,8 +17,8 @@ the dark ring at the top of the first stage, the ribbed interstage and forward s
 across it, the fairing's 6.5 m of cylinder and 9.1 m ogive, the row of vents near its base, the boosters' 3.4 m noses, their
 place 3.7 m from the core's axis, the pairs of the VC4S at 35 degrees either side, the struts, the BE-4 nozzles' visible size.
 WHITE, NOT ORANGE: no orange foam is visible on any of the photographs. The first stage reads light grey beside the white
-Centaur and fairing, and carries a large red and dark-grey painted design, drawn here as colour regions on its photographed
-side only (see paint_design; internal #409, third batch). The same design is drawn on the VC4S and VC4L: the photographs
+Centaur and fairing, and carries a large red and dark-grey painted design, drawn here as colour regions of the tank's own surface on its photographed
+side only (see painted_tank; internal #409, third batch). The same design is drawn on the VC4S and VC4L: the photographs
 read here are of VC2S flights.
 VC4L: the long fairing, 21.3 m, the stack 67.3 m (both published); its cylinder is 5.7 m longer than the standard one's.
 No logo, flag or lettering is drawn.
@@ -58,7 +58,7 @@ VARIANTS = {             # boosters' azimuths, total height
 
 WHITE = "#EDEEF0"
 STAGE1 = "#D7DADE"       # the first stage reads light grey beside the white Centaur and fairing in every daylight photograph
-RED = "#C1272D"          # the painted design on the first stage (see paint_design)
+RED = "#C1272D"          # the painted design on the first stage (see painted_tank)
 GREY = "#5D6168"
 MIDGREY = "#A4A8AE"      # the intertank band
 FOAM = "#E8E9EA"
@@ -70,7 +70,7 @@ METAL = "#8E939A"
 GOLD = "#B09A6A"
 
 
-# THE PAINTED DESIGN on the first stage, as colour regions on a thin shell over the tank: no lettering, flag or logo.
+# THE PAINTED DESIGN on the first stage, as colour regions of the tank's own faces (painted_tank): no lettering, flag or logo.
 # Read off two public-domain photographs (looked at only): NASA's "CLPS PM-1 Astrobotic-ULA Rollout for Launch
 # (KSC-20240105-PH-CSH01 0040)", the side facing its camera in daylight, and the U.S. Space Force's "ULA's Vulcan VC2S rocket
 # launch (8192438)", a later flight showing the same red shape. Coordinates: v from 0 at the top of the aft band to 1 at the
@@ -99,58 +99,99 @@ def _interp(table, v):
     return rows[-1][1:]
 
 
-def _shell(y0, y1, r, rows, interval, step=10.0):
-    """A strip of the cylinder of radius r between heights y0..y1 whose edges follow interval(v) -> (az_left, az_right),
-    in degrees; rows bands of height, each split into enough columns to keep a column under `step` degrees."""
-    Vs, Fs = [], []
-    vs = [i / rows for i in range(rows + 1)]
-    for i in range(rows):
-        lo, hi = interval(vs[i]), interval(vs[i + 1])
-        if lo is None or hi is None:
-            continue
-        n = max(1, int(math.ceil(max(lo[1] - lo[0], hi[1] - hi[0]) / step)))
-        base = len(Vs)
-        for v, (a0, a1) in ((vs[i], lo), (vs[i + 1], hi)):
-            y = y0 + (y1 - y0) * v
-            for k in range(n + 1):
-                a = math.radians(a0 + (a1 - a0) * k / n)
-                Vs.append((r * math.cos(a), y, r * math.sin(a)))
-        for k in range(n):
-            p, q = base + k, base + n + 1 + k
-            Fs += [[p, q, q + 1], [p, q + 1, p + 1]]
-    return np.array(Vs, dtype=float), np.array(Fs, dtype=np.int64)
+RED_DARK = "#8F1F26"     # the red where it crosses the intertank band (the rollout photograph)
+BAND = (16.9, 18.3)      # the intertank band, mid grey (ours)
 
 
-def paint_design(s, y0, y1, r, az0):
-    def span(table, vmin, vmax, width=None):
-        def f(v):
-            v = vmin + (vmax - vmin) * v
-            e = _interp(table, v)
-            a, b = (e[0] - width / 2, e[0] + width / 2) if width else e
-            return (az0 - b, az0 - a)   # the azimuths in the tables grow to the photograph's right, the model's grow the other way
-        return f
-    for name, table, vmin, vmax, width, col, rows in (
-            ("paint-red", RED_FLAME, 0.33, 0.86, None, RED, 30),
-            ("paint-grey", GREY_BAND, 0.0, 0.56, 20, GREY, 34),
-            ("paint-red-2", RED_TONGUE, 0.14, 0.44, None, RED, 18)):
-        ya, yb = y0 + (y1 - y0) * vmin, y0 + (y1 - y0) * vmax
-        mesh = _shell(ya, yb, r + (0.03 if name == "paint-grey" else 0.0), rows, span(table, vmin, vmax, width))
-        s.add(name, "body", col, mesh)
+def _table_az(table_val, az0):
+    return az0 - table_val      # the tables' azimuths grow to the photograph's right, the model's the other way
+
+
+def painted_tank(s, y0, y1, r, az0, seg=40, rows=30):
+    """The first stage's tank as one surface, its faces split along the painted design's outline and each coloured red,
+    dark grey, mid grey (the intertank band) or the stage's light grey: no second layer for the depth buffer to fight.
+    Each row of faces runs between two heights; across it, every edge of the design (a curve of azimuth against height)
+    cuts the row, the pieces between neighbouring edges are faces, each coloured by what lies at its middle; pieces wider
+    than 360/seg degrees are split again so the tank stays round."""
+    def v_of(y):
+        return (y - y0) / (y1 - y0)
+
+    SHAPES = (("red", RED_FLAME, 0.33, 0.86), ("grey", GREY_BAND, 0.0, 0.56), ("red2", RED_TONGUE, 0.14, 0.44))
+
+    def edges(name, table, v):
+        if name == "grey":
+            c = _interp(GREY_BAND, v)[0]
+            return [c - 10, c + 10]
+        return list(_interp(table, v))
+
+    def colour(v, t, y):
+        # t: the design's azimuth (degrees, -180..180), v: 0..1 up the tank, y: metres
+        band = BAND[0] <= y <= BAND[1]
+        if 0.0 <= v <= 0.56:
+            c = _interp(GREY_BAND, v)[0]
+            if abs(t - c) <= 10:
+                return GREY
+        for table, lo, hi in ((RED_FLAME, 0.33, 0.86), (RED_TONGUE, 0.14, 0.44)):
+            if lo <= v <= hi:
+                l, rr = _interp(table, v)
+                if l <= t <= rr:
+                    return RED_DARK if band else RED
+        return MIDGREY if band else STAGE1
+
+    # row heights: `rows` even rows up to the design's top (v 0.86), one row above it; the band's edges and the design's
+    # tips are row edges too
+    ytop = y0 + (y1 - y0) * 0.86
+    ys = set(y0 + (ytop - y0) * i / rows for i in range(rows + 1)) | {y1}
+    ys |= set(BAND) | {y0 + (y1 - y0) * v for v in (0.14, 0.33, 0.44, 0.56, 0.86)}
+    ys = sorted(ys)
+    step = 360.0 / seg
+    faces = {}
+    for ya, yb in zip(ys[:-1], ys[1:]):
+        va, vb, vm = v_of(ya), v_of(yb), v_of((ya + yb) / 2)
+        ea, eb = [], []
+        for name, table, lo, hi in SHAPES:
+            if not (lo < vm < hi):
+                continue
+            # a shape whose tip falls inside this row keeps the middle's edges at both ends (a short vertical cut)
+            a_ = edges(name, table, va) if lo <= va <= hi else edges(name, table, vm)
+            b_ = edges(name, table, vb) if lo <= vb <= hi else edges(name, table, vm)
+            ea += a_; eb += b_
+        # model azimuths, sorted the same at both ends, plus the seam
+        # (measured from the azimuth opposite the design, so no edge crosses the seam: the design spans 92..300 degrees here)
+        seam = az0 + 180.0
+        A = sorted((_table_az(t, az0) - seam) % 360 for t in ea)
+        B = sorted((_table_az(t, az0) - seam) % 360 for t in eb)
+        A, B = [0.0] + A + [360.0], [0.0] + B + [360.0]
+        for (a0, a1), (b0, b1) in zip(zip(A[:-1], A[1:]), zip(B[:-1], B[1:])):
+            n = max(1, int(math.ceil(max(a1 - a0, b1 - b0) / step - 1e-9)))
+            for k in range(n):
+                p0, p1 = a0 + (a1 - a0) * k / n, a0 + (a1 - a0) * (k + 1) / n
+                q0, q1 = b0 + (b1 - b0) * k / n, b0 + (b1 - b0) * (k + 1) / n
+                p0, p1, q0, q1 = p0 + seam, p1 + seam, q0 + seam, q1 + seam
+                mid = (p0 + p1 + q0 + q1) / 4
+                t = ((az0 - mid) + 180) % 360 - 180
+                col = colour(vm, t, (ya + yb) / 2)
+                Vs, Fs = faces.setdefault(col, ([], []))
+                base = len(Vs)
+                for ang, y in ((p0, ya), (p1, ya), (q1, yb), (q0, yb)):
+                    a = math.radians(ang)
+                    Vs.append((r * math.cos(a), y, r * math.sin(a)))
+                Fs += [[base, base + 3, base + 2], [base, base + 2, base + 1]]
+    for col, (Vs, Fs) in faces.items():
+        s.add("tank", "body", col, (np.array(Vs, dtype=float), np.array(Fs, dtype=np.int64)))
 
 
 def first_stage(seg, raceway_az):
     s = Stage("first-stage")
     # two BE-4, their nozzles below the aft heat shield
     for x in (-1.15, 1.15):
-        s.bell("be4", 2.0, 0.32, 0.92, 2.0, NOZ, x=x, z=0.0, seg=28, n=10, p=1.7, ribs=3, inner_col="#26282C")
+        s.bell("be4", 2.0, 0.32, 0.92, 2.0, NOZ, x=x, z=0.0, seg=24, n=8, p=1.7, ribs=3, inner_col="#26282C")
     s.plate_disc("heat-shield", 1.75, RC - 0.05, DARK, up=False, seg=seg)
     s.barrel("aft-band", 1.75, 3.3, RC, AFT, seg=seg, welds=1, weld_col="#3C3F44")
     s.ring("aft-ring", 3.3, RC, 0.1, "#B8BCC1", lift=0.015, seg=seg)
-    s.barrel("tanks", 3.3, 31.4, RC, STAGE1, seg=seg, welds=7, weld_col="#CACDD1", panels=4, tint=0.008)
-    s.ring("intertank-band", 17.6, RC, 1.4, MIDGREY, lift=0.01, seg=seg)
-    paint_design(s, 3.3, 31.4, RC + 0.17, DESIGN_AZ)   # 17 cm off the tank: closer, the log depth buffer fights it at sheet distance (12 cm still did)
+    painted_tank(s, 3.3, 31.4, RC, DESIGN_AZ)
     s.barrel("fwd-dark", 31.4, 32.3, RC, DARK, seg=seg)
-    s.barrel("fwd-skirt", 32.3, Y_STAGE1, RC, RIB, seg=seg, stringers=72, stringer_col="#C4C8CC", stringer_h=0.03, stringer_w=0.06)
+    s.barrel("fwd-skirt", 32.3, Y_STAGE1, RC, RIB, seg=seg, stringers=48, stringer_col="#C4C8CC", stringer_h=0.03, stringer_w=0.06)
     rh, th, up, Rm = frame_at(raceway_az)
     s.body("raceway", "#DCDFE2", box(rh * (RC + 0.06) + up * 17.4, (0.3, 27.6, 0.12), Rm))
     for y in (6.0, 29.0):
@@ -162,7 +203,7 @@ def first_stage(seg, raceway_az):
 def centaur(seg):
     s = Stage("centaur")
     y0 = Y_STAGE1
-    s.barrel("interstage", y0, y0 + 1.8, RC, RIB, seg=seg, stringers=72, stringer_col="#C4C8CC", stringer_h=0.03, stringer_w=0.06)
+    s.barrel("interstage", y0, y0 + 1.8, RC, RIB, seg=seg, stringers=48, stringer_col="#C4C8CC", stringer_h=0.03, stringer_w=0.06)
     s.ring("interstage-ring", y0 + 1.85, RC, 0.12, GOLD, lift=0.02, seg=seg)
     s.barrel("centaur-tank", y0 + 1.9, Y_FAIRING - 1.4, RC, FOAM, seg=seg, welds=3, weld_col="#DFE0E2", panels=3, tint=0.01)
     # the boxes and the line across the tank (the photograph of the rollout shows them low on the stage)
@@ -171,7 +212,7 @@ def centaur(seg):
         s.pad("centaur-box", y0 + 2.7, a, RC + 0.05, (0.7, 0.55, 0.12), "#E1E3E5")
     s.pad("centaur-dome-cover", y0 + 3.4, 70, RC + 0.05, (0.35, 0.55, 0.25), "#E3E5E7")
     s.ring("fwd-ring", Y_FAIRING - 1.35, RC, 0.1, GOLD, lift=0.02, seg=seg)
-    s.barrel("fwd-skirt", Y_FAIRING - 1.3, Y_FAIRING, RC, RIB, seg=seg, stringers=72, stringer_col="#C4C8CC", stringer_h=0.03, stringer_w=0.06)
+    s.barrel("fwd-skirt", Y_FAIRING - 1.3, Y_FAIRING, RC, RIB, seg=seg, stringers=48, stringer_col="#C4C8CC", stringer_h=0.03, stringer_w=0.06)
     return s
 
 
