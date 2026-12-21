@@ -908,6 +908,8 @@ jobs:
         run: node tests/test_debris_pieces.mjs
       - name: The spent stages of collection D2 each on its own catalogue name, each file at its row's length
         run: node tests/test_stages_d2.mjs
+      - name: Five far craft of batch layers-2 (TGO, Euclid, Chandrayaan-2, Danuri, MMX) on their Horizons numbers, at their cited sizes, flown by their rows' laws
+        run: node tests/test_deepcraft_l2.mjs
       # Round three, package 5 (2026-10-07): the passport and the home's first line.
       - name: The passport, kept in this browser only (spec 0041, public #240)
         run: node tests/test_passport.mjs
