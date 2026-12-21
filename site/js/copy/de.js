@@ -8559,3 +8559,10 @@ COPY.stageKey = {
     "inferred": "Galaxie mit erschlossener, nicht gemessener Entfernung"
   }
 };
+
+// models/layers-3: what of a small body's shape was measured (copy/en.later.js objectSeenLater), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.objectSeenLater = {
+  "phoebe": "die Form beruht auf Cassinis Bildern vom Vorbeiflug im Juni 2004; diese hier vereinfachte Fassung zeigt Formen von einigen Kilometern und nichts Feineres, und was Cassini nicht gesehen hat, stammt aus der Anpassung, nicht aus Fotos",
+  "pallas": "die Form beruht auf Bildern, die von der Erde aus mit der adaptiven Optik des Very Large Telescope aufgenommen wurden, angepasst an seine Helligkeitsschwankungen: die großen Krater sind gesehen, feinere Einzelheiten nicht",
+  "convex": "die Form ist an seine Helligkeitsschwankungen beim Drehen angepasst, nicht fotografiert: eine konvexe Anpassung, daher ist keine Mulde gezeichnet, die er haben mag; skaliert auf seine gemessene Größe"
+};
