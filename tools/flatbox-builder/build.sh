@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build the flat-box second pass (internal #411): json (python, here) -> .glb (node, tools/stage-builder/write-glb.mjs) in site/models/.
-#   GLTFKIT=<dir with node_modules/@gltf-transform/{core,extensions,functions} and meshoptimizer> tools/flatbox-builder/build.sh starlink_v1 gps_iir gps_iif gps_iii galileo_foc glonass_k sentinel_2 sentinel_3 iceye himawari pace eos_06 kompsat_5 irnss hawkeye360_defiant grus_1 grus_3 orbcomm_og2  (grus.py is their shared part)
+#   GLTFKIT=<dir with node_modules/@gltf-transform/{core,extensions,functions} and meshoptimizer> tools/flatbox-builder/build.sh starlink_v1 gps_iir gps_iif gps_iii galileo_foc glonass_k sentinel_2 sentinel_3 iceye himawari pace eos_06 kompsat_5 irnss hawkeye360_defiant grus_1 grus_3 orbcomm_og2 orbcomm_og1 ion_scv centispace_1 centispace_2 tianqi jilin1_shipin  (grus.py and centispace.py are shared parts)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
