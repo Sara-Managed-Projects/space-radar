@@ -28,7 +28,7 @@ const { REAL_MODELS, realModelFor } = await import(pathToFileURL(join(ROOT, 'sit
 // D1 (debris): a fragment keeps the debris shape -- the procedural shard or one of the fragment files (data/debrispieces.js), never a ship's file.
 const debrisShape = (e) => e === null || !!(e && e.piece && /^debris-/.test(String(e.file)));
 
-await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href); // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
+await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady; // and the families routed by number (models/cn-gov), which Node gets at once // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
 
 // --- the registry's rows ---------------------------------------------------------------------------
 const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
@@ -863,7 +863,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(debrisShape(realModelFor(sat(70011, 'BLUEWALKER-3 DEB', 'debris'))), 'its debris keeps the debris shape');
 }
 
-// models-milcom-6: begin -- Milstar, DSCS III, GSSAP, Telesat LEO, Mira by catalogue number; a USA number not in the table wears none of these files.
+// models-milcom-6: begin -- Milstar, DSCS III, GSSAP, Telesat LEO, Mira by catalogue number (data/familyroutes.js); a USA number not in the table wears none of these files.
 {
   const sat = (norad, name, klass = 'satellite') => ({ id: `sat-${norad}`, name, klass, layer: 'active', meta: { noradId: norad } });
   for (const [norad, name, file, made, generic] of [
@@ -873,7 +873,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     [43113, 'LEO 1 (LEO VANTAGE 1)', 'telesat-leo-vantage-1.glb', 'dimensions', false], [57392, 'LEO 3', 'telesat-leo-3.glb', 'dimensions', false],
     [62673, 'LEO EXPRESS 2', 'impulse-mira.glb', 'dimensions', false], [101115, 'LEO EXPRESS 4', 'impulse-mira-2.glb', 'renders', false]]) {
     const got = realModelFor(sat(norad, name));
-    check(got && got.file === file && got.made === made && !!got.generic === generic && got.catalogue === name, `${name} (${norad}) wears ${file}${generic ? ' as the kind of thing' : ' as itself'}: ${JSON.stringify(got)}`);
+    check(got && got.file === file && got.made === made && !!got.generic === generic && got.axes === 'app', `${name} (${norad}) wears ${file}${generic ? ' as the kind of thing' : ' as itself'}: ${JSON.stringify(got)}`);
   }
   const other = realModelFor(sat(99779, 'USA 115'));
   check(!other || !['milstar-1.glb', 'milstar-2.glb', 'dscs-3.glb', 'gssap.glb'].includes(other.file), `a USA name under another number wears none of these files: ${JSON.stringify(other)}`);
