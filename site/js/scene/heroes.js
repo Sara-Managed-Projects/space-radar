@@ -1019,6 +1019,7 @@ export function createHeroes(scene, ctx) {
     setLift(entry, false);   // the shared materials back first, so disposeModels frees a procedural body's own and never a copy's orphan
     root.remove(entry.obj);
     M.disposeModels(entry.obj);
+    if (entry.padAnchor) { root.remove(entry.padAnchor); M.disposeModels(entry.padAnchor); }
     live.delete(id);
   }
 
@@ -1260,11 +1261,16 @@ export function createHeroes(scene, ctx) {
       entry.pxBudget = px;
       // A launch is at its real height only while it stands on its pad (siteplace.js onPadNow); from liftoff on, the pixel rule as before.
       entry.onPad = entry.pad && stage.worldId === 'earth' && !!(c.p && c.p.phase === 'pre');
-      const trueS = entry.pad && !entry.onPad ? 0 : trueGroundScale(entry.spanM, entry.spanUnits, stage.unitKm);
-      const size = trueS > 0 ? trueS : groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c)), entry.reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits());
+      // A launch just lifted off: the share of the way from its real height to the pixel rule (siteplace.js liftoffShare), 1 once
+      // there; 0 on the pad and for anything that never stood on one.
+      entry.climbK = !entry.pad || entry.onPad ? 0 : c.p && c.p.phase === 'ascent' && placeMod ? placeMod.liftoffShare((tMs - c.record.ascent.t0Ms) / 1000) : 1;
+      const trueS = entry.climbK >= 1 ? 0 : trueGroundScale(entry.spanM, entry.spanUnits, stage.unitKm);
+      const rule = () => groundCap(heroScale(px, c.d, h, f, altitudeCapApplies(c.record) ? c.pos : null, entry.reach, nearAlt(c)), entry.reach, stage.unitKm, !altitudeCapApplies(c.record), c.d, stageRadiusUnits());
+      const size = !(trueS > 0) ? rule() : entry.climbK > 0 ? placeMod.blendScale(trueS, rule(), entry.climbK) : trueS;
       obj.scale.setScalar(size);
-      // Its foot on the pad, not its middle: lifted along the local vertical (the Earth's centre is the stage's origin).
-      if (entry.onPad && placeMod) placeMod.padFoot(obj, c.pos, entry.footY * size);
+      // Its foot on the pad, not its middle (siteplace.js padFoot), less as it climbs.
+      entry.lift = entry.footY && entry.climbK < 1 ? -entry.footY * size * (1 - entry.climbK) : 0;
+      if (entry.lift && placeMod) placeMod.padFoot(obj, c.pos, -entry.lift);
       entry.px = c.d > 0 ? (2 * (entry.reach || 0.5) * size / c.d) * (h / 2) * f : 0;
 
       // The burn signal. propagate() already returned `phase` and `f` for this record a few
@@ -1355,7 +1361,7 @@ export function createHeroes(scene, ctx) {
         obj.visible = true;
         entry.fadeStart = fadeNow;
       }
-      if (entry.placed && c.record.id === selectedId && (!entry.pad || entry.onPad)) placeAt = entry;
+      if (entry.placed && c.record.id === selectedId && (!entry.pad || entry.climbK < 1)) placeAt = entry;
       // Fade by opacity where the material allows it; a model that pops is the tell that this is
       // a swap rather than an approach.
       if (entry.fadeStart != null) {
@@ -1386,7 +1392,7 @@ export function createHeroes(scene, ctx) {
     if (!place && entry && placeMod) place = placeMod.createSitePlace(scene, ctx);
     if (!place) return;
     const on = entry && sun && root.visible && !(ctx.skyView && ctx.skyView.active);
-    const k = place.frame(on ? { obj: entry.obj, record: entry.record, spanM: entry.spanM, spanUnits: entry.spanUnits, platform: entry.platform, footY: entry.footY || 0, sun, camera: ctx.camera, mPerUnit: stage.unitKm * 1000 } : null);
+    const k = place.frame(on ? { obj: entry.pad ? placeMod.padHolder(entry, root) : entry.obj, shape: entry.obj, noShadow: entry.pad && !entry.onPad, record: entry.record, spanM: entry.spanM, spanUnits: entry.spanUnits, platform: entry.platform, footY: entry.footY || 0, sun, camera: ctx.camera, mPerUnit: stage.unitKm * 1000 } : null);
     ctx.daySky = k;
     const g = place.ground();
     if (g > 0) { const disc = entry.obj.getObjectByName(SHADOW_NAME); if (disc) disc.material.opacity *= 1 - g; }
@@ -1448,6 +1454,8 @@ export function createHeroes(scene, ctx) {
      * @returns {{offset: {x:number,y:number,z:number}, up: {x:number,y:number,z:number}, distanceK: number}|null}
      */
     /** Does this record's route ask to be met low (realmodels.js `arrive`)? Asked before the flight, so nothing else waits. */
+    /** How far up from its record's place a launch on or just off its pad is drawn round its middle (main.js padAim); null: not drawn. */
+    padLift(id) { const e = live.get(id); return e ? e.lift || 0 : null; },
     wantsLowArrival(record) {
       // A launch only while still on its pad: siteplace.js onPadNow's rule, inline, as this is asked before that module is fetched.
       try { const r = realModelFor(record); return !!(r && r.arrive) && (!r.standsOnPad || simTMs < (record.ascent || {}).t0Ms); } catch { return false; }

@@ -2196,7 +2196,9 @@ export async function boot({ setStatus } = {}) {
   // keepFloor holds to the pad's own vertical. Anything else, and that launch once the floor is back: the record's own position.
   function padAim(record, p) {
     if (!p || !lowFloor || lowFloor.record !== record || !(lowFloor.aim > 0)) return p;
-    return { x: p.x + camera.up.x * lowFloor.aim, y: p.y + camera.up.y * lowFloor.aim, z: p.z + camera.up.z * lowFloor.aim };
+    // The drawn stack's middle (heroes.padLift): half its real height on the pad, less as it climbs and shrinks to the pixel rule.
+    const lift = heroes.padLift(record.id), k = lift != null ? lift : lowFloor.aim;
+    return { x: p.x + camera.up.x * k, y: p.y + camera.up.y * k, z: p.z + camera.up.z * k };
   }
   function restoreSiteUp() {
     restoreFloor(); // a site met at its real size lowered it (lowArrival)
