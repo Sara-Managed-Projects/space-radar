@@ -2214,11 +2214,15 @@ export async function boot({ setStatus } = {}) {
     said('flying');
     return (reason, used) => {
       if (reason !== 'done' || typeof requestAnimationFrame !== 'function') { said('arrived: ' + reason); return; }
-      let tries = 0;
+      let tries = 0, steady = 0, bandWas = -1;
       const step = () => {
         if (selected !== record) { said('left'); return; }
         const a = heroes.arrivalOf(record.id);
         if (!a || cameraRig.state.flying) { if (++tries < 600) requestAnimationFrame(step); else said('no file'); return; }
+        // A launch on its pad is fitted to the free band (heroes.js padBandFit): wait for the card's sheet to stop moving first.
+        const band = a.aimUnits > 0 && ctx.viewShift ? ctx.viewShift.bandHeightPx() : 0;
+        if (band !== bandWas) { bandWas = band; steady = 0; }
+        if (a.aimUnits > 0 && ++steady < 20 && ++tries < 600) { requestAnimationFrame(step); return; }
         let at = positionOfRecord(record);
         if (!at) { said('no position'); return; }
         if (!siteUp) siteUp = camera.up.clone();

@@ -1494,7 +1494,7 @@ export function createHeroes(scene, ctx) {
       // `spans` (public #1722): a site drawn at its real size is met from that many of its own widths, whatever the
       // flight's distance was (the Earth's ground is flown to from 3 000 km, scene/framing.js groundDistanceKm).
       const viewH = ctx.renderer && ctx.renderer.domElement ? ctx.renderer.domElement.clientHeight : 0;
-      const distanceUnits = Number(a.spans) > 0 && entry.spanM > 0 ? (Number(a.spans) * entry.spanM) / 1000 / stage.unitKm * (entry.pad ? padBandFit(viewH, bandNow) : 1) : 0;
+      const distanceUnits = Number(a.spans) > 0 && entry.spanM > 0 ? (Number(a.spans) * entry.spanM) / 1000 / stage.unitKm * (entry.pad ? padBandFit(viewH, ctx.viewShift ? ctx.viewShift.bandHeightPx() : bandNow) : 1) : 0;
       // `aim` (realmodels.js PAD_ARRIVE): the camera looks that share of the height up the stack, not at its foot.
       const aimUnits = Number(a.aim) > 0 && entry.spanM > 0 ? (Number(a.aim) * entry.spanM) / 1000 / stage.unitKm : 0;
       return { offset: { x: offset.x, y: offset.y, z: offset.z }, up: { x: up.x, y: up.y, z: up.z }, distanceK: Number(a.distanceK) || 0.6, distanceUnits, aimUnits };
