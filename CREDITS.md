@@ -1181,6 +1181,25 @@ LOOKED AT ONLY and the files were built from public references; no picture is in
 | `iceye.glb` | the two renders by Defensie Nederland already named in its row (CC BY-SA 4.0) (read 2026-12-21) | share-alike: looked at only, not in the file |
 | `himawari.glb` | JMA's artist's view of Himawari-8 and -9 (<https://www.data.jma.go.jp/mscweb/en/general/img/Himawari89.jpg>) and its labelled sketch (read 2026-12-21) | JMA's website terms: looked at only, not in the file |
 
+### The families' second pass (2026-12-21, forge #174)
+
+Six new files for families of the mid-size list that had no model of their own, built in code (`tools/flatbox-builder/`) from
+published facts and the operators' renditions and photographs. Every picture was LOOKED AT ONLY; no picture is in any file. Where no
+size is published the row says every size is ours; each card says "shape built from published dimensions and pictures; details
+simplified".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `orbcomm-og1.glb` | ORBCOMM's first generation: a 1 m gold disc, two round panels, a 2.6 m gateway boom | Microwave Journal's description (facts); ORBCOMM's rendering as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/orbcomm.htm>), looked at only (read 2026-12-21) | the shape is this project's |
+| `ion-scv.glb` | D-Orbit's ION Satellite Carrier: an aluminium box, two black cell panels, a dispenser bank, the separation ring | D-Orbit's renditions as eoPortal prints them (<https://www.eoportal.org/other-space-activities/d-orbit>), looked at only (read 2026-12-21) | the shape is this project's |
+| `centispace-1.glb` | CentiSpace-1's test satellites on the WN-100 bus: a tall gold box, two short wings | Future Navigation's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/centispace-1.htm>), looked at only (read 2026-12-21) | the shape is this project's |
+| `centispace-2.glb` | CentiSpace's production satellites: a squat gold box, two long wings, a laser terminal | Future Navigation's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/centispace-2.htm>), looked at only (read 2026-12-21) | the shape is this project's |
+| `tianqi.glb` | Tianqi's 50 kg series: a gold box with red brackets, a frame box and a green cage, four flat panels | the photograph of Tianqi 11 as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/tianqi-10.htm>), looked at only (read 2026-12-21) | the shape is this project's |
+| `jilin1-shipin.glb` | Jilin-1 Shipin 04 to 08: a blue box with one face of cells, the telescope's broad barrel and a second one | Chang Guang's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/jilin-1-shipin-04.htm>), looked at only (read 2026-12-21) | the shape is this project's |
+
+**Credit line:**
+`3D model: built by Space Radar from published facts and public references (renditions and photographs by ORBCOMM, D-Orbit, Future Navigation, Guodian Gaoke and Chang Guang, looked at only)`
+
 ### The flat-box fourth pass (2026-12-21, internal #411 and #79)
 
 `pace.glb`, `eos-06.glb`, `kompsat-5.glb` and `irnss.glb` were rebuilt in code (`tools/flatbox-builder/`) the same way as the
