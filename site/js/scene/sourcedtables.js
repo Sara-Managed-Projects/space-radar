@@ -10,9 +10,20 @@
 // hero is never drawn without them, and the first visit does not fetch them.
 import * as GEO from '../data/geobuses.js';
 import * as CUBE from '../data/cubesats.js';
-import { fillSourcedTables, wantFamilyRoutes } from './realmodels.js';
+import { fillSourcedTables, wantFamilyRoutes, REAL_MODELS } from './realmodels.js';
 
 fillSourcedTables(GEO, CUBE);
+// layers-2: begin -- five far craft by their JPL Horizons numbers, here and not in realmodels.js, off the boot graph (its byte budget has no
+// room): only a hero's shape (scene/models.js) and a card read them, and both import this module. The TGO's file is NASA's; the other four
+// are built in tools/bus-builder/ (`made: 'dimensions'`). Each file's axes and law are its registry/models.yaml `attitude:` row.
+Object.assign(REAL_MODELS.horizons, {
+  '-143': { file: 'tgo.glb', colour: 'probe', name: 'ExoMars Trace Gas Orbiter' },
+  '-680': { file: 'euclid.glb', colour: 'telescope', name: 'Euclid', made: 'dimensions' },
+  '-152': { file: 'chandrayaan2-orbiter.glb', colour: 'probe', name: 'Chandrayaan-2 orbiter', made: 'dimensions' },
+  '-155': { file: 'danuri.glb', colour: 'probe', name: 'Danuri (KPLO)', made: 'dimensions' },
+  '-239': { file: 'mmx.glb', colour: 'probe', name: 'MMX (Martian Moons eXploration)', made: 'dimensions' },
+});
+// layers-2: end
 // models/cn-gov: begin -- the families routed by number (data/familyroutes.js) are NOT filled here in a browser: this module comes with the
 // idle warm-up, and that table waits for the first close-up or card (scene/realmodels.js wantFamilyRoutes). A Node caller (a test, a tool
 // counting what is drawn) has no warm-up and no close-up: it awaits this promise (no top-level await: the minifier's target is es2020).

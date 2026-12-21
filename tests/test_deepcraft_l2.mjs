@@ -1,4 +1,4 @@
-// tests/test_deepcraft_l2.mjs -- five far craft of batch layers-2 (scene/realmodels.js `horizons`, registry/models.yaml, data/modelframes.js):
+// tests/test_deepcraft_l2.mjs -- five far craft of batch layers-2 (scene/sourcedtables.js, into realmodels.js `horizons`, registry/models.yaml, data/modelframes.js):
 // the ExoMars TGO, Euclid, the Chandrayaan-2 orbiter, Danuri and MMX each wear their own file by their JPL Horizons number, each file is at
 // the size its row cites, and each flies by the law its row names (the TGO's file is NASA's, in its own axes; the four built here are in the
 // app's: +Z the face the law points, the wings along X).
@@ -10,6 +10,9 @@ import { readFileSync, readFileSync as readBin } from 'node:fs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { realModelFor } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
+// Off the boot graph: the routes come with scene/sourcedtables.js (a card's and a hero's shape import it), so before it they are absent.
+const BEFORE = realModelFor({ id: 'deep-tgo', name: 'deep-tgo', klass: 'probe', layer: 'deep', meta: { horizonsId: -143 } });
+await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href);
 const { MODEL_FRAMES } = await import(pathToFileURL(join(ROOT, 'site/js/data/modelframes.js')).href);
 const problems = [];
 /** The longest side of a .glb in metres: every node's scale times its mesh's position bounds (min/max of the accessor). */
@@ -53,6 +56,7 @@ for (const [id, hz, file, law, built, len] of WANT) {
   const longest = glbLongest(join(ROOT, 'site/models', file));
   check(longest && Math.abs(longest - len) / len < 0.1, `${file}'s longest side is ${longest && longest.toFixed(2)} m against ${len} m cited`);
 }
+check(!BEFORE || BEFORE.file !== 'tgo.glb', 'the TGO route is in scene/realmodels.js itself: it belongs in scene/sourcedtables.js, off the boot graph');
 if (problems.length) {
   console.error(problems.map((p) => `FAIL ${p}`).join('\n'));
   process.exit(1);
