@@ -1987,8 +1987,8 @@ export const REAL_MODELS = {
     // drew from Amazon's images and videos (a trapezoidal chassis, three antenna panels unfolded into one nadir face, ONE array on a
     // mast). Amazon has published no size and no picture of a deployed craft, so every metre is ours (registry row `kuiper`, made
     // `renders`). Every KUIPER-n is a production craft: the two 2023 prototypes are named KUIPERSAT, which this word does not match,
-    // and both were lowered out of orbit in 2024. 427 records on 2026-12-21, one 23 kB file
-    // of 1 860 triangles and 6 colours, cloned from one cached parse by the pool (heroes.js, at most sixteen at once).
+    // and both were lowered out of orbit in 2024. 427 records on 2026-12-21, one 25 kB file
+    // of 2 194 triangles and 6 colours, cloned from one cached parse by the pool (heroes.js, at most sixteen at once).
     kuiper: { file: 'kuiper.glb', colour: 'satellite', name: 'an Amazon Leo (Kuiper) satellite', klass: ['satellite'], generic: true, made: 'renders', axes: 'app' },
     // models-megacon-1: end
     // models-megacon-2: begin
@@ -1997,7 +1997,7 @@ export const REAL_MODELS = {
     // arXiv:2409.20432 reprints: a long white plate with gold-wrapped units, two dishes and a black unit at one end, ONE wing of dark
     // panels at the other. No size and no photograph is published, so every metre is ours (registry row `qianfan`, made `renders`).
     // Every QIANFAN-n and QIANFAN n OBJECT x is a flat-panel craft of the same published design ('eighteen flat panel satellites' a
-    // launch); `generic` because two makers build them. 275 records on 2026-12-21, one 30 kB file of 2 612 triangles and 7 colours.
+    // launch); `generic` because two makers build them. 275 records on 2026-12-21, one 29 kB file of 2 650 triangles and 7 colours.
     qianfan: { file: 'qianfan.glb', colour: 'satellite', name: 'a Qianfan (Thousand Sails) satellite', klass: ['satellite'], generic: true, made: 'renders', axes: 'app' },
     // models-megacon-2: end
     // models-megacon-3: begin

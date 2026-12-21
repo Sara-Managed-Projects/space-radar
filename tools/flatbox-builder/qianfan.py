@@ -43,22 +43,22 @@ def build():
     m.add("tank", "foil", GOLD, lathe((-0.2, -PW / 2 + 0.16, zt + 0.13), (1, 0, 0),
                                        [(0, 0.0), (0.04, 0.08), (0.1, 0.12), (0.62, 0.12), (0.68, 0.08), (0.72, 0.0)], 14))
     m.add("tank-saddle", "body", GREY, merge([box((x, -PW / 2 + 0.16, zt + 0.03), (0.05, 0.2, 0.06)) for x in (-0.05, 0.35)]))
-    m.add("drum", "foil", GOLD, frustum((-0.75, -0.25, zt), (-0.75, -0.25, zt + 0.32), 0.15, 0.15, 14))
-    m.add("drum-top", "body", GREY, disc((-0.75, -0.25, zt + 0.321), (0, 0, 1), 0.12, 12))
+    m.add("drum", "foil", GOLD, frustum((-0.75, -0.25, zt), (-0.75, -0.25, zt + 0.32), 0.15, 0.15, 14, caps=False))
+    m.add("drum-top", "body", GREY, disc((-0.75, -0.25, zt + 0.32), (0, 0, 1), 0.15, 14))
     m.add("radiator-plate", "foil", GOLD, box((0.45, 0.15, zt + 0.015), (0.5, 0.42, 0.03)))
     m.add("radiator-line", "body", DARK, merge([box((0.45 + dx, 0.15, zt + 0.032), (0.012, 0.38, 0.004), faces="Z") for dx in (-0.15, -0.05, 0.05, 0.15)]))
     for x, y in ((-0.4, 0.35), (0.0, 0.42), (0.95, -0.35), (1.15, 0.3), (-1.05, 0.4), (0.6, -0.42), (-0.25, 0.1)):
-        m.add("stud", "foil", GOLD, frustum((x, y, zt), (x, y, zt + 0.09), 0.04, 0.035, 8))
-        m.add("stud-cap", "body", GREY, disc((x, y, zt + 0.091), (0, 0, 1), 0.03, 8))
+        m.add("stud", "foil", GOLD, frustum((x, y, zt), (x, y, zt + 0.09), 0.04, 0.035, 8, caps=False))
+        m.add("stud-cap", "body", GREY, disc((x, y, zt + 0.09), (0, 0, 1), 0.035, 8))
     m.add("box-unit", "body", WHITE, merge([box((x, y, zt + 0.06), (0.22, 0.16, 0.12)) for x, y in ((0.95, 0.35), (-0.35, -0.2), (0.15, -0.3))]))
     # --- the -X end: two gimballed dishes and a black unit (the animation's)
     gimbal_dish(m, "dish", (-PL / 2 + 0.25, 0.3, zt), (-0.3, 0.2, 1), 0.23, 0.08, arm=0.18, dish_col=SILVER, back_col=WHITE, arm_col=BLACK, mirror=True)
     gimbal_dish(m, "dish", (-PL / 2 + 0.3, -0.25, zt), (-0.4, -0.3, 1), 0.2, 0.07, arm=0.24, dish_col=SILVER, back_col=WHITE, arm_col=BLACK, mirror=True)
     m.add("end-unit", "body", BLACK, box((-PL / 2 - 0.08, 0, 0.0), (0.16, 0.36, 0.24)))
-    m.add("end-unit-face", "body", GREY, box((-PL / 2 - 0.161, 0, 0.0), (0.002, 0.28, 0.16), faces="x"))
+    m.add("end-unit-face", "body", GREY, box((-PL / 2 - 0.164, 0, 0.0), (0.008, 0.28, 0.16), faces="xyYzZ"))
     # star trackers and the thruster on the sky face's edge
-    tracker(m, (-0.9, PW / 2 - 0.12, -zt), (0.0, 0.5, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
-    tracker(m, (-0.6, PW / 2 - 0.12, -zt), (0.3, 0.5, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
+    tracker_clear(m, (-0.9, PW / 2 - 0.12, -zt), (0.0, 0.5, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
+    tracker_clear(m, (-0.6, PW / 2 - 0.12, -zt), (0.3, 0.5, -1), up=(1, 0, 0), body_col=BLACK, baffle_col=BLACK)
     m.add("thruster", "body", BLACK, frustum((-0.2, -PW / 2, -0.01), (-0.2, -PW / 2 - 0.1, -0.01), 0.05, 0.07, 12))
     m.add("thruster-ring", "body", GREY, torus((-0.2, -PW / 2 - 0.1, -0.01), (0, 1, 0), 0.07, 0.012, 12, 4))
     lugs(m, "release-lug", [(sx * (PL / 2 - 0.1), sy * (PW / 2 - 0.06), -zt) for sx in (-1, 1) for sy in (-1, 1)], (0, 0, -1), size=(0.08, 0.08, 0.05), colour=BLACK)
@@ -68,18 +68,15 @@ def build():
     m.add("wing-drive", "body", GREY, frustum((x0 + 0.12, 0, 0), (x0 + 0.3, 0, 0), 0.08, 0.07, 12))
     n, pl, ph, gap = 4, 1.15, 2.8, 0.04
     xs = x0 + 0.3 + 0.45
-    m.add("wing-yoke", "body", GREY, merge([rod((x0 + 0.3, 0, 0), (xs, 0, k * ph * 0.4), 0.022, 6) for k in (-1, 1)] +
-                                          [rod((xs, 0, -ph * 0.45), (xs, 0, ph * 0.45), 0.02, 6)]))
+    m.add("wing-yoke", "body", GREY, merge([rod((x0 + 0.3, 0, 0), (xs - 0.03, 0, k * ph * 0.4), 0.022, 6) for k in (-1, 1)] +
+                                          [rod((xs - 0.03, 0, -ph * 0.45), (xs - 0.03, 0, ph * 0.45), 0.02, 6)]))  # 3 cm short of the panel: no rod face along it
     frames, cells, backs = [], [], []
     for i in range(n):
         xc = xs + pl / 2 + i * (pl + gap)
-        frames.append(box((xc, 0, 0), (pl, 0.03, ph), faces="xXzZY"))
+        frames.append(box((xc, 0, 0), (pl, 0.03, ph), faces="xXzZ"))
         backs.append(box((xc, 0, 0), (pl, 0.03, ph), faces="y"))
-        nu, nv = 3, 8
-        cw, ch = (pl - 0.08) / nu, (ph - 0.08) / nv
-        for a in range(nu):
-            for b in range(nv):
-                cells.append(grid((xc - pl / 2 + 0.04 + cw * (a + 0.5), 0.019, -ph / 2 + 0.04 + ch * (b + 0.5)), (0, 0, 1), (1, 0, 0), ch - 0.016, cw - 0.016))
+        el, fr = flush_field((xc, 0.015, 0), (0, 0, 1), (1, 0, 0), ph, pl, 8, 3, margin=0.04, gap=0.016)   # cells and frame, one plane
+        cells.append(el); frames.append(fr)
     m.add("wing-frame", "body", DARK, merge(frames + backs))
     m.add("solar-panel", "solar-panel", CELL, merge(cells))
     m.add("wing-hinge", "body", BLACK, merge([box((xs + (i + 1) * (pl + gap) - gap / 2, 0, k * 0.9), (0.06, 0.05, 0.12)) for i in range(n - 1) for k in (-1, 1)]))
