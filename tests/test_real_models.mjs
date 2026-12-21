@@ -806,6 +806,12 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     check(displayName(r) === name && labelName(r) === name, `${name} is titled by its own name on the card and the label (card "${displayName(r)}", label "${labelName(r)}")`);
     check(got && got.name === drawn, `${name}: the family's name is what is drawn ("${got && got.name}")`);
   }
+  // the families' sixth pass (forge #174): the single craft that look different from their family's file
+  for (const [norad, name, file] of [[43099, 'SUPERVIEW-1 03', 'superview-1.glb'], [41914, 'JILIN-1 03', 'jilin1-shipin03.glb'], [43946, 'JILIN-1 10', 'jilin1-guangpu.glb'],
+    [48864, 'TIANQI-14', 'tianqi-8.glb'], [49027, 'TIANQI-15', 'tianqi-8.glb'], [46810, 'TIANQI-6', 'tianqi-6.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
+  }
   // the families' first pass (forge #174): each family's own file, by catalogue number; the HawkEye Pathfinder keeps its own, OG1 has none
   for (const [norad, name, file] of [[47505, 'HAWK-2A', 'hawkeye360-defiant.glb'], [101146, 'HAWK-16A', 'hawkeye360-defiant.glb'], [43765, 'HAWK-A', 'hawkeye360-block1.glb'],
     [43890, 'GRUS-1A', 'grus-1.glb'], [64579, 'GRUS-3ALPHA', 'grus-3.glb'], [69919, 'GRUS-3D', 'grus-3.glb'], [41189, 'ORBCOMM FM116', 'orbcomm-og2.glb'],
@@ -821,7 +827,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }
   for (const [norad, name, file] of [[46810, 'TIANQI-6', 'tianqi.glb'], [41914, 'JILIN-1 03', 'jilin1-shipin.glb']]) {
-    check(!(realModelFor(sat(norad, name)) || {}).file?.startsWith(file.replace('.glb', '')), `${name}, another build, does not wear ${file}`);
+    check((realModelFor(sat(norad, name)) || {}).file !== file, `${name}, another build, does not wear ${file}`);
   }
   // one object, one route: the name a person uses still titles it
   for (const [norad, name, title] of [[25544, 'ISS (ZARYA)', 'International Space Station'], [20580, 'HST', 'Hubble Space Telescope'], [39084, 'LANDSAT 8', 'Landsat 8']]) {

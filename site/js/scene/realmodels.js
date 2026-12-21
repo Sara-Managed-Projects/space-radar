@@ -239,6 +239,14 @@ const GRUS1 = { colour: 'satellite', name: 'GRUS-1', made: 'dimensions', axes: '
 const GRUS3 = { colour: 'satellite', name: 'GRUS-3', made: 'dimensions', axes: 'app' };
 const OG2 = { colour: 'satellite', name: 'ORBCOMM OG2', made: 'dimensions', axes: 'app' };
 // models-families-1: end
+// models-families-6: begin
+// What the routes of the families' sixth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
+const SV1 = { colour: 'satellite', name: 'SuperView-1', made: 'dimensions', axes: 'app' };
+const SHIPIN03 = { colour: 'satellite', name: 'Jilin-1 Shipin-03', made: 'dimensions', axes: 'app' };
+const GUANGPU = { colour: 'satellite', name: 'Jilin-1 Guangpu', made: 'dimensions', axes: 'app' };
+const TIANQI8 = { colour: 'satellite', name: 'Tianqi (7 to 15 drawing)', made: 'dimensions', axes: 'app' };
+const TIANQI6 = { colour: 'satellite', name: 'Tianqi-6', made: 'dimensions', axes: 'app' };
+// models-families-6: end
 
 // 0078 r14-m2: begin
 // Six communications craft by catalogue number (public #1121 to #1123, #1154 to #1156), written compactly because `realmodels.js` is read at boot and every route is the same six
@@ -406,6 +414,15 @@ export const REAL_MODELS = {
     41188: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM117' }, // 2015-081K
     41189: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM116' }, // 2015-081L
     // models-families-1: end
+    // models-families-6: begin
+    43099: { file: 'superview-1.glb', ...SV1, catalogue: 'SUPERVIEW-1 03' }, // 2018-002A
+    41914: { file: 'jilin1-shipin03.glb', ...SHIPIN03, catalogue: 'JILIN-1 03' }, // 2017-002B
+    43943: { file: 'jilin1-guangpu.glb', ...GUANGPU, catalogue: 'JILIN-1 09' }, // 2019-005B
+    43946: { file: 'jilin1-guangpu.glb', ...GUANGPU, catalogue: 'JILIN-1 10' }, // 2019-005E
+    48864: { file: 'tianqi-8.glb', ...TIANQI8, catalogue: 'TIANQI-14' }, // 2021-055E
+    49027: { file: 'tianqi-8.glb', ...TIANQI8, catalogue: 'TIANQI-15' }, // 2021-065B
+    46810: { file: 'tianqi-6.glb', ...TIANQI6, catalogue: 'TIANQI-6' }, // 2020-076D
+    // models-families-6: end
     // 0078 r14-m2: begin
     // thuraya (public #1123): 2 craft by number, from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('thuraya.glb', 'THURAYA', 'Thuraya', [[27825, '-2'], [32404, '-3']]),
