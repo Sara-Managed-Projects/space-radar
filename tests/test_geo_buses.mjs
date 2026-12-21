@@ -22,6 +22,9 @@ const check = (ok, what) => { if (!ok) problems.push(what); };
 const { realModelFor, REAL_MODELS } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
 await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href); // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
 const { GEO_BUS_NORADS, GEO_BUS_LABELS } = await import(pathToFileURL(join(ROOT, 'site/js/data/geobuses.js')).href);
+// models/cn-gov: a satellite with a model of its own (data/familyroutes.js: Tianlian 1 and 2, Shijian-20) wears it, whatever its bus row says
+const { FAMILY_NORADS, FAMILY_FILES } = await import(pathToFileURL(join(ROOT, 'site/js/data/familyroutes.js')).href);
+const OWN = new Map(Object.entries(FAMILY_NORADS).flatMap(([id, list]) => list.map((n) => [n, FAMILY_FILES[id].file])));
 
 // the registry's rows are one JSON mapping a line, after the dash
 const text = readFileSync(join(ROOT, 'registry/geo-buses.yaml'), 'utf8');
@@ -78,6 +81,7 @@ const busOf = new Map(buses.map((b) => [b.id, b]));
 let ssl = 0; let named = 0;
 for (const s of sats) {
   const got = realModelFor(rec(s.norad, s.name));
+  if (OWN.has(s.norad)) { check(got && got.file === OWN.get(s.norad), `${s.name} (${s.norad}): has a model of its own (${OWN.get(s.norad)}), got ${got && got.file}`); continue; }
   // b200-m4-buses: begin -- a drawn family's row wears its file (a `stand_in` row keeps the stand-in and names its bus, below)
   if (drawn.has(s.bus) && !s.stand_in) {
     const b = drawn.get(s.bus);

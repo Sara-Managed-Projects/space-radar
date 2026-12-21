@@ -25,6 +25,15 @@ export const FAMILY_FILES = {
   'haiyang-2c': { file: 'haiyang-2c.glb', name: 'Haiyang-2C / 2D / 2E', made: 'renders' },
   'haiyang-3a': { file: 'haiyang-3a.glb', name: 'Haiyang-3A', made: 'renders' },
   'haiyang-4': { file: 'haiyang-4.glb', name: 'Haiyang-4', made: 'renders' },
+  'tianlian-1': { file: 'tianlian-1.glb', name: 'Tianlian 1', made: 'renders' },
+  'tianlian-2': { file: 'tianlian-2.glb', name: 'Tianlian 2', made: 'renders' },
+  'shijian-20': { file: 'shijian-20.glb', name: 'Shijian-20 (DFH-5)', made: 'renders' },
+  'shijian-17': { file: 'shijian-17.glb', name: 'Shijian-17', made: 'renders' },
+  'tjs-qianshao-3': { file: 'tjs-qianshao-3.glb', name: 'TJS-1, 4 and 9', made: 'renders' },
+  'tjs-sast-5000': { file: 'tjs-sast-5000.glb', name: 'TJS-2, 5, 6 and 13', made: 'renders' },
+  'shijian-25': { file: 'shijian-25.glb', name: 'Shijian-25', made: 'renders' },
+  'shijian-26': { file: 'shijian-26.glb', name: 'Shijian-26', made: 'dimensions' },
+  'zhongxing-9': { file: 'zhongxing-9.glb', name: 'Zhongxing-9 (ChinaSat 9)', made: 'renders' },
 };
 
 export const FAMILY_NORADS = {
@@ -48,4 +57,22 @@ export const FAMILY_NORADS = {
   'haiyang-3a': [58349],
   // Gunter 'HY 4A' with its render; GCAT CAST-968?; only one object
   'haiyang-4': [61936],
+  // Gunter tl-1 lists Tianlian-1 01 to 05 as one DFH-3 series (2016-072A, 2021-063A); GCAT S41869, S49011 CAST DFH-3, 'Box + 2 Pan + Dish'
+  'tianlian-1': [41869, 49011],
+  // Gunter tl-2 lists Tianlian-2 01 to 06 as one DFH-4 series (2019-017A, 2021-124A, 2022-078A, 2025-062A, 2025-084A, 2026-169A); GCAT CAST DFH-4 for 01-05 (06 not yet in GCAT)
+  'tianlian-2': [44076, 50005, 53100, 63361, 63662, 100140],
+  // Gunter sj-20 'Configuration: DFH-5 Bus'; GCAT S44910 CAST DFH-5
+  'shijian-20': [44910],
+  // its own render (Gunter sj-17, DFH-4S bus); GCAT S41838 CAST
+  'shijian-17': [41838],
+  // Gunter tjs-1 lists TJS 1, 4, 9 as one CAST series; GCAT S40892, S44637, S50574 CAST 'DFH-4?' 4,000 kg 'Box+ 2 panels +dish'
+  'tjs-qianshao-3': [40892, 44637, 50574],
+  // Gunter tjs-2 lists TJS 2, 5, 6, 13 as one SAST series ('SAST-5000 ?'); GCAT SISE for all (bus FY-4? for 2/5/6, TJS13 for 13)
+  'tjs-sast-5000': [41911, 44978, 47613, 62188],
+  // its own Gunter page (sj-25, SAST, docking and refuelling), illustrated by SAST's exhibition model of the refuelling vehicle; GCAT S62485
+  'shijian-25': [62485],
+  // its own photograph in orbit (Gunter sj-26); GCAT S64199 HARB/DFH
+  'shijian-26': [64199],
+  // its own render on Gunter zx-9 (Spacebus-4000C2); GCAT S33051 THALES Spacebus 4000C1
+  'zhongxing-9': [33051],
 };
