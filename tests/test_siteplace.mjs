@@ -111,7 +111,7 @@ for (const [id, lat, lon, kind, want] of [['DSS-14', 35.4259, -116.8895, 'dish',
 {
   const heroes = read('site/js/scene/heroes.js'), main = read('site/js/main.js'), labels = read('site/js/ui/labels.js');
   check(/import\('\.\/siteplace\.js'\)/.test(heroes) && !/from '\.\/siteplace\.js'/.test(heroes + main), 'fetched with a site\'s file, not at boot');
-  check(/if \(entry\.placed && c\.record\.id === selectedId\) placeAt = entry;/.test(heroes), 'the selected site only');
+  check(/if \(entry\.placed && c\.record\.id === selectedId && \(!entry\.pad \|\| entry\.onPad\)\) placeAt = entry;/.test(heroes), 'the selected site only (a launch only while on its pad: tests/test_pad_arrival.mjs)');
   check(/ctx\.daySky = k;/.test(heroes), 'the sky\'s share is told to the rest');
   const m = main.match(/ctx\.dayHides = (\(layer\) => [^\n]*);/);
   check(!!m, 'ctx.dayHides');

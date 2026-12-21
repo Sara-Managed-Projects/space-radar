@@ -2115,7 +2115,7 @@ export async function boot({ setStatus } = {}) {
       : record.klass === 'world'
         // A chosen world: the rig slows a hand's turn low over it (scene/camera.js nearTurnScale), by its drawn radius now.
         ? () => { cameraRig.setSubjectRadius(worlds.drawnRadiusUnits(record.id)); return positionOfRecord(record); }
-        : () => positionOfRecord(record), spinOf(on || (record.klass === 'world' ? record.id : null)));
+        : () => padAim(record, positionOfRecord(record)), spinOf(on || (record.klass === 'world' ? record.id : null)));
     return !!pos;
   }
 
@@ -2192,6 +2192,12 @@ export async function boot({ setStatus } = {}) {
   // the small bodies and the far probes. Their marks and names go too; what goes round the Earth keeps its own.
   ctx.dayHides = (layer) => ctx.daySky > 0.5 && !!layer && (layer.group === 'beyond' || layer.group === 'solar-system');
   ctx.keepFloor = keepFloor; // frame() lives in another block: it calls this through ctx
+  // A launch met low on its pad (lowArrival): the point looked at and followed is `aim` up its stack along the screen's up, which
+  // keepFloor holds to the pad's own vertical. Anything else, and that launch once the floor is back: the record's own position.
+  function padAim(record, p) {
+    if (!p || !lowFloor || lowFloor.record !== record || !(lowFloor.aim > 0)) return p;
+    return { x: p.x + camera.up.x * lowFloor.aim, y: p.y + camera.up.y * lowFloor.aim, z: p.z + camera.up.z * lowFloor.aim };
+  }
   function restoreSiteUp() {
     restoreFloor(); // a site met at its real size lowered it (lowArrival)
     if (!siteUp) return;
@@ -2208,12 +2214,16 @@ export async function boot({ setStatus } = {}) {
     said('flying');
     return (reason, used) => {
       if (reason !== 'done' || typeof requestAnimationFrame !== 'function') { said('arrived: ' + reason); return; }
-      let tries = 0;
+      let tries = 0, steady = 0, bandWas = -1;
       const step = () => {
         if (selected !== record) { said('left'); return; }
         const a = heroes.arrivalOf(record.id);
         if (!a || cameraRig.state.flying) { if (++tries < 600) requestAnimationFrame(step); else said('no file'); return; }
-        const at = positionOfRecord(record);
+        // A launch on its pad is fitted to the free band (heroes.js padBandFit): wait for the card's sheet to stop moving first.
+        const band = a.aimUnits > 0 && ctx.viewShift ? ctx.viewShift.bandHeightPx() : 0;
+        if (band !== bandWas) { bandWas = band; steady = 0; }
+        if (a.aimUnits > 0 && ++steady < 20 && ++tries < 600) { requestAnimationFrame(step); return; }
+        let at = positionOfRecord(record);
         if (!at) { said('no position'); return; }
         if (!siteUp) siteUp = camera.up.clone();
         camera.up.set(a.up.x, a.up.y, a.up.z);
@@ -2222,8 +2232,10 @@ export async function boot({ setStatus } = {}) {
         if (a.distanceUnits > 0 && cameraRig.setWorldClearance && cameraRig.state.worldRadius > 0) {
           const c = worlds.drawnPositionOf(teachRigWorld(record) || stage.worldId);
           const fromCentre = c ? Math.hypot(at.x - c.x, at.y - c.y, at.z - c.z) : 0;
-          if (fromCentre > 0) { cameraRig.setWorldClearance((fromCentre - 0.03 / stage.unitKm) / cameraRig.state.worldRadius); lowFloor = { record, stageId: stage.worldId }; }
+          if (fromCentre > 0) { cameraRig.setWorldClearance((fromCentre - 0.03 / stage.unitKm) / cameraRig.state.worldRadius); lowFloor = { record, stageId: stage.worldId, aim: a.aimUnits > 0 ? a.aimUnits : 0 }; }
         }
+        // A launch on its pad is looked at halfway up (heroes.js arrivalOf `aimUnits`), and followed there (padAim).
+        if (lowFloor && lowFloor.aim > 0) at = padAim(record, at);
         cameraRig.flyTo({ targetScene: at, distance: a.distanceUnits > 0 ? a.distanceUnits : used * a.distanceK, offset: a.offset, ms: 900, targetDelay: 0 });
         said('low');
       };
