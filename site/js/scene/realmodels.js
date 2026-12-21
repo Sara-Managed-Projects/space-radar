@@ -271,6 +271,27 @@ for (const [file, name, made, pre, rows] of [
   ['swas.glb', 'SWAS (Submillimeter Wave Astronomy Satellite)', '', '', [[25560, 'SWAS']]],
 ]) for (const [n, c] of rows) M3_ROUTES[n] = { file, colour: 'satellite', name, catalogue: pre + c, ...(made && { made }), axes: 'app' };
 // 0078 r14-m3: end
+// models-milcom-3: begin
+// THE MILITARY FAMILIES' SECOND COSMOS PASS (21 Dec 2026, the 3D-for-every-object brief), BY CATALOGUE NUMBER with CelesTrak's name; the
+// families come from GCAT, never from a COSMOS name word. Each file is built in code (tools/flatbox-builder/); registry/models.yaml has its row.
+//   emka.glb      VNIIEM's experimental EMKA: worn by the EMKA craft and, in the family's heritage form, by the OO-MKA (their look is not published)
+//   plazma-a.glb  COSMOS 1867, the TOPAZ reactor test craft; oko-us-k.glb  COSMOS 2084, an Oko missile-warning satellite
+//   ILLUSTRATIVE (registry kind illustrative, no `made` and so no `axes`, worn as the kind of thing and named "an illustrative ..." on the card): the Nivelir
+//   inspectors, the SKRL-756 spheres, Nivelir-L on Karat-200, 14F166A and its subsatellite, Garpun. No picture of any of them is public.
+const MILCOM3_ROUTES = {};
+for (const [file, name, made, generic, rows] of [
+  ['emka.glb', 'an EMKA small imaging satellite', 'renders', true, [[54109, 'COSMOS 2561'], [58929, 'COSMOS 2575'], [62902, 'COSMOS 2581'], [62903, 'COSMOS 2582'], [62904, 'COSMOS 2583'], [67674, 'COSMOS 2600']]],
+  ['emka.glb', 'an EMKA-family satellite (the heritage form; the OO-MKA look is not published)', 'renders', true, [[65267, 'COSMOS 2591'], [65268, 'COSMOS 2592'], [65269, 'COSMOS 2593'], [65270, 'COSMOS 2594'], [68826, 'COSMOS 2615'], [68827, 'COSMOS 2616'], [68828, 'COSMOS 2617'], [68829, 'COSMOS 2618']]],
+  ['plazma-a.glb', 'Plazma-A, the TOPAZ reactor test craft', 'dimensions', false, [[18187, 'COSMOS 1867']]],
+  ['oko-us-k.glb', 'Oko (US-K), a missile-warning satellite', 'dimensions', false, [[20663, 'COSMOS 2084']]],
+  ['nivelir.glb', 'an illustrative Nivelir inspector', '', true, [[40555, 'COSMOS 2504'], [44424, 'COSMOS 2538']]],
+  ['skrl-756.glb', 'an illustrative SKRL-756 calibration sphere', '', true, [[39490, 'COSMOS 2493 (SKRL-756 1)'], [39491, 'COSMOS 2494 (SKRL-756 2)']]],
+  ['karat-200.glb', 'an illustrative Nivelir-L inspector on the Karat-200 bus', '', true, [[59773, 'COSMOS 2576'], [64095, 'COSMOS 2588']]],
+  ['ru-14f166.glb', 'an illustrative 14F166A craft', '', true, [[64467, 'COSMOS 2589']]],
+  ['ru-14f166-ss.glb', 'an illustrative subsatellite of 14F166A', '', true, [[64527, 'COSMOS 2590']]],
+  ['garpun.glb', 'an illustrative Garpun data-relay satellite', '', true, [[41121, 'COSMOS 2513']]],
+]) for (const [n, catalogue] of rows) MILCOM3_ROUTES[n] = { file, colour: 'satellite', name, catalogue, ...(made && { made, axes: 'app' }), ...(generic && { generic }) }; // an illustrative file is no `made` and so no `axes`
+// models-milcom-3: end
 export const REAL_MODELS = {
   // b200-m2-buses: begin -- the two tables of sourced families (scene/realmodels.js GEO_BUSES and CUBESATS above), listed here so that every file has a route that the registry
   // tests (tests/test_real_models.mjs) and scripts/check-model-reach.py can see; realModelFor() reads them through GEO_BUS_OF and CUBESAT_OF, by catalogue number, never by name.
@@ -619,6 +640,7 @@ export const REAL_MODELS = {
     49954: { file: 'ixpe.glb', colour: 'telescope', name: 'IXPE', catalogue: 'IXPE', made: 'dimensions', axes: 'app' },
     58928: { file: 'pace.glb', colour: 'satellite', name: 'PACE', catalogue: 'PACE', made: 'dimensions', axes: 'app' },
     ...M3_ROUTES, // 0078 r14-m3
+    ...MILCOM3_ROUTES, // models-milcom-3
     // NOAA 21 (JPSS-2), public #994. By NUMBER and only this number: NOAA 20 is a different bus and
     // wears NASA's Suomi model (43013, below); the name route's comment further down says why NOAA 21
     // was left on the generic shape until it had one of its own. noaa21.glb: the body generated from

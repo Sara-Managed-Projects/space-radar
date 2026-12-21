@@ -857,5 +857,26 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(debrisShape(realModelFor(sat(70011, 'BLUEWALKER-3 DEB', 'debris'))), 'its debris keeps the debris shape');
 }
 
+// models-milcom-3: begin -- EMKA, Plazma-A and Oko, and six illustrative builds, by catalogue number. The illustrative files carry no `made`
+// (no made row claims them) and are worn as the kind of thing; a COSMOS name under another number wears none of them.
+{
+  const sat = (norad, name, klass = 'satellite') => ({ id: `sat-${norad}`, name, klass, layer: 'active', meta: { noradId: norad } });
+  for (const [norad, name, file, made, generic] of [
+    [54109, 'COSMOS 2561', 'emka.glb', 'renders', true], [65267, 'COSMOS 2591', 'emka.glb', 'renders', true],
+    [18187, 'COSMOS 1867', 'plazma-a.glb', 'dimensions', false], [20663, 'COSMOS 2084', 'oko-us-k.glb', 'dimensions', false],
+    [40555, 'COSMOS 2504', 'nivelir.glb', undefined, true], [39490, 'COSMOS 2493 (SKRL-756 1)', 'skrl-756.glb', undefined, true],
+    [64095, 'COSMOS 2588', 'karat-200.glb', undefined, true], [64467, 'COSMOS 2589', 'ru-14f166.glb', undefined, true],
+    [64527, 'COSMOS 2590', 'ru-14f166-ss.glb', undefined, true], [41121, 'COSMOS 2513', 'garpun.glb', undefined, true]]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.made === made && !!got.generic === generic && got.catalogue === name && (made || /^an illustrative /.test(got.name)),
+      `${name} (${norad}) wears ${file}${generic ? ' as the kind of thing' : ' as itself'}${made ? '' : ', named illustrative'}: ${JSON.stringify(got)}`);
+  }
+  const plain = realModelFor(sat(99779, 'COSMOS 2504'));
+  check(!plain || !['nivelir.glb', 'emka.glb', 'garpun.glb'].includes(plain.file), `a COSMOS name under another number wears none of these files: ${JSON.stringify(plain)}`);
+  const deb = realModelFor(sat(99780, 'COSMOS 2589 DEB', 'debris'));
+  check(!deb || deb.file !== 'ru-14f166.glb', `14F166A debris is not drawn as the craft: ${JSON.stringify(deb)}`);
+}
+// models-milcom-3: end
+
 if (problems.length) { console.error('real models FAILED:\n  ' + problems.slice(0, 40).join('\n  ') + (problems.length > 40 ? `\n  ... and ${problems.length - 40} more` : '')); process.exit(1); }
 console.log(`real models ok: ${rows.length} models on disc are binary glTF 2 with meshes (${triangles} triangles in all), each worn by a route (${rows.filter(waiting).map((r) => r.id).join(', ') || 'none'} waiting, and saying so) and each route's file a row; ${own} craft with a route of their own get it from realModelFor, none a generic shape (${generic} routes are a class's shape and say so)`);

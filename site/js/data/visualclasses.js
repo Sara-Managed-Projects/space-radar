@@ -566,7 +566,16 @@ export const VISUAL_CLASSES = [
 "debris-boom",
 "debris-tank-skin",
 "debris-dome-piece",
-"debris-nozzle-shard"
+"debris-nozzle-shard",
+"emka",
+"plazma-a",
+"oko-us-k",
+"nivelir",
+"skrl-756",
+"karat-200",
+"ru-14f166",
+"ru-14f166-ss",
+"garpun"
 ],
 "model_kinds": [
 "satellite-iridium",
