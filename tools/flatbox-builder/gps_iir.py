@@ -5,7 +5,7 @@ Metres, the app's axes, kept from the first build: +Z the antenna face (the Eart
 PUBLISHED (cited in the registry row, unchanged): the body 2.1 x 2.0 x 2.1 m and the span 11.4 m, the same for IIR and IIR-M (eoPortal's
 table); the UHF crosslink between craft (eoPortal); eight helices in a circle round four (Lockheed Martin's words for the legacy panel).
 READ OFF PICTURES, LOOKED AT ONLY (US Air Force paintings of IIR and IIR-M, public domain, on Wikimedia Commons: 'GPS-IIR', 'GPS-IIRM'):
-a box in crinkled copper-to-amber blanket, its panels taped, with silver radiator windows on the two faces the wings do not stand on;
+a box in rumpled copper blanket, its panels taped, with silver radiator windows on the two faces the wings do not stand on;
 the helices under the box, the outer ones fat and banded red and white; an apogee nozzle on the far side; two lattice antennas (a grid of
 crossed rods) on long booms square to the wing axis, one toward the Earth's side and one away; two panels a wing.
 OURS (not published): which body number lies along which axis (as before), every helix's and window's size, the booms' 2.2 m, the lattice
@@ -42,8 +42,11 @@ def build():
     m = Model("gps-iir")
     zf = BZ / 2
     m.add("structure", "body", DARK, box((0, 0, 0), (BX - 0.02, BY - 0.02, BZ - 0.02)))
-    tones = (FOIL_AMBER[0], FOIL_AMBER[1], "#B5673A")
-    blanket_box(m, "blanket", (0, 0, 0), (BX, BY, BZ), tones, faces="xXyYz", seed=5, cut=0.18, crinkle=0.018)
+    # three close copper tones and shallow, broad folds: rumpled film read as one blanket, not as patches (review of #1739). The hue
+    # is held under 18 degrees on purpose: there the app's look (scene/pbr.js finishOf) gives copper film its softer `foil` finish,
+    # not the gold-foil one whose stronger metal and folds lit the blanket in bright patches
+    tones = ("#B3613F", "#A85B3B", "#B66442")
+    blanket_box(m, "blanket", (0, 0, 0), (BX, BY, BZ), tones, faces="xXyYz", seed=5, cut=0.3, crinkle=0.008)
     # silver radiator windows on the two Y faces, each in a dark frame
     for sy in (-1, 1):
         for x, z, w, h in ((-0.5, -0.35, 0.7, 0.9), (0.45, 0.1, 0.6, 1.2)):
