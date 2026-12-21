@@ -799,12 +799,21 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   // the catalogue's own name, with the family in the "drawn" line
   for (const [norad, name, drawn] of [[41866, 'GOES 16', 'a GOES weather satellite'], [51850, 'GOES 18', 'a GOES weather satellite'], [36411, 'EWS-G2 (GOES 15)', 'a GOES weather satellite'],
     [19548, 'TDRS 3', 'a Tracking and Data Relay Satellite'], [42915, 'TDRS 13', 'a Tracking and Data Relay Satellite'], [8820, 'LAGEOS 1', 'LAGEOS'], [22195, 'LAGEOS 2', 'LAGEOS'],
-    [60084, 'KINEIS-1A', 'Kinéis'], [32258, 'WGS F1 (USA 195)', 'WGS (Wideband Global SATCOM)'], [38755, 'SPOT 6', 'SPOT 6 / SPOT 7'], [2802, 'SL-8 R/B', 'a Kosmos-3M second stage', 'rocket']]) {
+    [60084, 'KINEIS-1A', 'Kinéis'], [47505, 'HAWK-2A', 'HawkEye 360 (DEFIANT bus)'], [43890, 'GRUS-1A', 'GRUS-1'], [69885, 'GRUS-3A', 'GRUS-3'], [40086, 'ORBCOMM FM109', 'ORBCOMM OG2'],
+    [32258, 'WGS F1 (USA 195)', 'WGS (Wideband Global SATCOM)'], [38755, 'SPOT 6', 'SPOT 6 / SPOT 7'], [2802, 'SL-8 R/B', 'a Kosmos-3M second stage', 'rocket']]) {
     const r = sat(norad, name, name.endsWith('R/B') ? 'rocket' : 'satellite');
     const got = realModelFor(r);
     check(displayName(r) === name && labelName(r) === name, `${name} is titled by its own name on the card and the label (card "${displayName(r)}", label "${labelName(r)}")`);
     check(got && got.name === drawn, `${name}: the family's name is what is drawn ("${got && got.name}")`);
   }
+  // the families' first pass (forge #174): each family's own file, by catalogue number; the HawkEye Pathfinder keeps its own, OG1 has none
+  for (const [norad, name, file] of [[47505, 'HAWK-2A', 'hawkeye360-defiant.glb'], [101146, 'HAWK-16A', 'hawkeye360-defiant.glb'], [43765, 'HAWK-A', 'hawkeye360-block1.glb'],
+    [43890, 'GRUS-1A', 'grus-1.glb'], [64579, 'GRUS-3ALPHA', 'grus-3.glb'], [69919, 'GRUS-3D', 'grus-3.glb'], [41189, 'ORBCOMM FM116', 'orbcomm-og2.glb'],
+    [101385, 'QPS-SAR-19 (YAMATSUMI-II)', 'qps-sar.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
+  }
+  check(!(realModelFor(sat(25415, 'ORBCOMM FM19')) || {}).file?.startsWith('orbcomm-og2'), 'ORBCOMM FM19, a first-generation craft, does not wear orbcomm-og2.glb');
   // the families' second pass (forge #174): each family's own file by catalogue number; the craft of another build are not routed to it
   for (const [norad, name, file] of [[25118, 'ORBCOMM FM06', 'orbcomm-og1.glb'], [47504, 'ION SCV-002', 'ion-scv.glb'], [43636, 'CENTISPACE-1 S1', 'centispace-1.glb'],
     [62576, 'CENTISPACE-1 S7', 'centispace-2.glb'], [57795, 'TIANQI-24', 'tianqi.glb'], [43022, 'JILIN-1 04', 'jilin1-shipin.glb']]) {
