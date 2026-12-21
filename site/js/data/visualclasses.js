@@ -566,7 +566,14 @@ export const VISUAL_CLASSES = [
 "debris-boom",
 "debris-tank-skin",
 "debris-dome-piece",
-"debris-nozzle-shard"
+"debris-nozzle-shard",
+"ekspress-1000n",
+"ekspress-103",
+"ekspress-at",
+"ekspress-am8",
+"ekspress-2000",
+"ekspress-am6",
+"eutelsat-quantum"
 ],
 "model_kinds": [
 "satellite-iridium",

@@ -271,6 +271,24 @@ for (const [file, name, made, pre, rows] of [
   ['swas.glb', 'SWAS (Submillimeter Wave Astronomy Satellite)', '', '', [[25560, 'SWAS']]],
 ]) for (const [n, c] of rows) M3_ROUTES[n] = { file, colour: 'satellite', name, catalogue: pre + c, ...(made && { made }), axes: 'app' };
 // 0078 r14-m3: end
+// models-milcom-4: begin
+// THE EKSPRESS AND EUTELSAT QUANTUM GEOSTATIONARY SATELLITES (21 Dec 2026, the 3D-for-every-object brief), BY CATALOGUE NUMBER with
+// CelesTrak's name. Each file is built in code (tools/flatbox-builder/), its registry/models.yaml row says what is published, what was
+// read off pictures and what is ours. These routes win over GEO_BUS_OF, whose ekspress-1000 and ekspress-2000 buses stay held (no
+// file): the maker shows several layouts on each bus, so one file is not the bus. `generic`: AMU-3 and AMU-7 wear Ekspress 80's layout,
+// which their operator's drawings show.
+const MILCOM4_ROUTES = {};
+for (const [file, name, generic, rows] of [
+  ['ekspress-at.glb', 'Ekspress-AT', false, [[39612, 'EXPRESS-AT1'], [39613, 'EXPRESS-AT2']]],
+  ['ekspress-am8.glb', 'Ekspress-AM8', false, [[40895, 'EXPRESS-AM8']]],
+  ['ekspress-103.glb', 'Ekspress 103', false, [[45985, 'EXPRESS 103']]],
+  ['ekspress-1000n.glb', 'Ekspress 80', false, [[45986, 'EXPRESS 80']]],
+  ['ekspress-1000n.glb', 'an Ekspress-1000N satellite', true, [[50001, 'EXPRESS AMU-7'], [50002, 'EXPRESS AMU-3']]],
+  ['ekspress-2000.glb', 'Ekspress-AM5', false, [[39487, 'EXPRESS-AM5']]],
+  ['ekspress-am6.glb', 'Ekspress-AM6 (Eutelsat 53A)', false, [[40277, 'EUTELSAT 53A']]],
+  ['eutelsat-quantum.glb', 'EUTELSAT QUANTUM', false, [[49056, 'EUTELSAT QUANTUM']]],
+]) for (const [n, catalogue] of rows) MILCOM4_ROUTES[n] = { file, colour: 'satellite', name, catalogue, made: 'dimensions', ...(generic && { generic }), axes: 'app' };
+// models-milcom-4: end
 export const REAL_MODELS = {
   // b200-m2-buses: begin -- the two tables of sourced families (scene/realmodels.js GEO_BUSES and CUBESATS above), listed here so that every file has a route that the registry
   // tests (tests/test_real_models.mjs) and scripts/check-model-reach.py can see; realModelFor() reads them through GEO_BUS_OF and CUBESAT_OF, by catalogue number, never by name.
@@ -619,6 +637,7 @@ export const REAL_MODELS = {
     49954: { file: 'ixpe.glb', colour: 'telescope', name: 'IXPE', catalogue: 'IXPE', made: 'dimensions', axes: 'app' },
     58928: { file: 'pace.glb', colour: 'satellite', name: 'PACE', catalogue: 'PACE', made: 'dimensions', axes: 'app' },
     ...M3_ROUTES, // 0078 r14-m3
+    ...MILCOM4_ROUTES, // models-milcom-4
     // NOAA 21 (JPSS-2), public #994. By NUMBER and only this number: NOAA 20 is a different bus and
     // wears NASA's Suomi model (43013, below); the name route's comment further down says why NOAA 21
     // was left on the generic shape until it had one of its own. noaa21.glb: the body generated from
