@@ -239,6 +239,16 @@ const GRUS1 = { colour: 'satellite', name: 'GRUS-1', made: 'dimensions', axes: '
 const GRUS3 = { colour: 'satellite', name: 'GRUS-3', made: 'dimensions', axes: 'app' };
 const OG2 = { colour: 'satellite', name: 'ORBCOMM OG2', made: 'dimensions', axes: 'app' };
 // models-families-1: end
+// models-families-4: begin
+// What the routes of the families' fourth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
+const GF1B = { colour: 'satellite', name: 'Gaofen-1 02 to 04', made: 'dimensions', axes: 'app' };
+const GF5 = { colour: 'satellite', name: 'Gaofen-5', made: 'dimensions', axes: 'app' };
+const GF7 = { colour: 'satellite', name: 'Gaofen-7', made: 'dimensions', axes: 'app' };
+const GF9 = { colour: 'satellite', name: 'Gaofen-9', made: 'dimensions', axes: 'app' };
+const GF11 = { colour: 'satellite', name: 'Gaofen-11', made: 'dimensions', axes: 'app' };
+const GF13 = { colour: 'satellite', name: 'Gaofen-13', made: 'dimensions', axes: 'app' };
+const GF14 = { colour: 'satellite', name: 'Gaofen-14', made: 'dimensions', axes: 'app' };
+// models-families-4: end
 
 // 0078 r14-m2: begin
 // Six communications craft by catalogue number (public #1121 to #1123, #1154 to #1156), written compactly because `realmodels.js` is read at boot and every route is the same six
@@ -406,6 +416,29 @@ export const REAL_MODELS = {
     41188: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM117' }, // 2015-081K
     41189: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM116' }, // 2015-081L
     // models-families-1: end
+    // models-families-4: begin
+    43259: { file: 'gaofen-1b.glb', ...GF1B, catalogue: 'GAOFEN-1 02' }, // 2018-031A
+    43260: { file: 'gaofen-1b.glb', ...GF1B, catalogue: 'GAOFEN-1 03' }, // 2018-031B
+    43262: { file: 'gaofen-1b.glb', ...GF1B, catalogue: 'GAOFEN-1 04' }, // 2018-031D
+    43461: { file: 'gaofen-5.glb', ...GF5, catalogue: 'GAOFEN-5 01' }, // 2018-043A
+    49122: { file: 'gaofen-5.glb', ...GF5, catalogue: 'GAOFEN-5 02' }, // 2021-079A
+    44703: { file: 'gaofen-7.glb', ...GF7, catalogue: 'GAOFEN-7 01' }, // 2019-072A
+    101644: { file: 'gaofen-7.glb', ...GF7, catalogue: 'GAOFEN-7 02' }, // 2026-280A
+    40894: { file: 'gaofen-9.glb', ...GF9, catalogue: 'GAOFEN-9 01' }, // 2015-047A
+    45625: { file: 'gaofen-9.glb', ...GF9, catalogue: 'GAOFEN-9 02' }, // 2020-034B
+    45794: { file: 'gaofen-9.glb', ...GF9, catalogue: 'GAOFEN-9 03' }, // 2020-039A
+    46025: { file: 'gaofen-9.glb', ...GF9, catalogue: 'GAOFEN-9 04' }, // 2020-054A
+    46232: { file: 'gaofen-9.glb', ...GF9, catalogue: 'GAOFEN-9 05' }, // 2020-058A
+    43585: { file: 'gaofen-11.glb', ...GF11, catalogue: 'GAOFEN-11 01' }, // 2018-063A
+    46396: { file: 'gaofen-11.glb', ...GF11, catalogue: 'GAOFEN-11 02' }, // 2020-064A
+    49492: { file: 'gaofen-11.glb', ...GF11, catalogue: 'GAOFEN-11 03' }, // 2021-107A
+    54818: { file: 'gaofen-11.glb', ...GF11, catalogue: 'GAOFEN-11 04' }, // 2022-176A
+    60249: { file: 'gaofen-11.glb', ...GF11, catalogue: 'GAOFEN-11 05' }, // 2024-130A
+    46610: { file: 'gaofen-13.glb', ...GF13, catalogue: 'GAOFEN-13 01' }, // 2020-071A
+    55912: { file: 'gaofen-13.glb', ...GF13, catalogue: 'GAOFEN-13 02' }, // 2023-036A
+    47231: { file: 'gaofen-14.glb', ...GF14, catalogue: 'GAOFEN-14 01' }, // 2020-092A
+    66175: { file: 'gaofen-14.glb', ...GF14, catalogue: 'GAOFEN-14 02' }, // 2025-242A
+    // models-families-4: end
     // 0078 r14-m2: begin
     // thuraya (public #1123): 2 craft by number, from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('thuraya.glb', 'THURAYA', 'Thuraya', [[27825, '-2'], [32404, '-3']]),
