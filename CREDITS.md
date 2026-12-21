@@ -1212,6 +1212,21 @@ dimensions and pictures; details simplified".
 **Credit line:**
 `3D model: built by Space Radar from published dimensions (SFL's DEFIANT data sheet; Axelspace's mission sheets; ORBCOMM OG2's published mass and power); layout read from renderings and photographs that were looked at only (SFL, HawkEye 360, Axelspace, SNC)`
 
+### The mega-constellations, first file: Amazon Leo (2026-12-21, internal #75, #886)
+
+One new file for the 427 production satellites of Amazon Leo (Project Kuiper), built in code (`tools/flatbox-builder/kuiper.py`).
+Amazon publishes no size and no picture of a deployed craft, so the file is built from Amazon's own renders of the stowed
+satellites and the deployed layout a published brightness study drew from Amazon's images and videos; every size is ours.
+Every picture was LOOKED AT ONLY; no picture is in any file. The card says "shape built from published dimensions and the
+maker’s renders; details estimated".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `kuiper.glb` | Amazon Leo's production satellite: a trapezoidal chassis with bright metal sides, three light tiled antenna panels unfolded into one Earth face, units and laser terminals on the sky face, one array of seven panels on a mast | Amazon's renders of the stacks on their dispensers (<https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates>, <https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-florida-satellite-facility>), looked at only; the layout in Figure 4 of Mallama, Cole and others, arXiv:2601.07708 (read); eoPortal's Project Kuiper page (words) (read 2026-12-21) | the shape is this project's |
+
+**Credit line:**
+`3D model: built by Space Radar from Amazon's renders of the stowed satellite and the deployed layout drawn in a published brightness study (built from public references); every size is ours`
+
 ## 3b-9. Four more built from dimensions — MetOp, XMM-Newton, TerraSAR-X, StriX (2026-10-13)
 
 The seventh batch: two European craft that had no shape of their own, and two radar satellites
