@@ -51,7 +51,7 @@ CREAM = "#E9E4D3"
 
 SEG = 48
 R = 0.29                 # the ball: 58 cm (cited)
-YC = 0.30                # its middle above the ground: OURS, so that the opened petals stand on the ground
+YC = 0.30                # its middle above the ground: the ball rests on its lower half (OURS)
 
 
 def sweep(points, r, seg=4):
@@ -178,7 +178,7 @@ def _rot_axis(axis, deg):
 
 
 def petals(st, face_col, back_col):
-    """The four petals, opened out until their tips rest on the ground (OURS: 128 degrees from closed)."""
+    """The four petals, opened out and down, their tips a little above the ground (OURS: 128 degrees from closed)."""
     faces, backs, rims, hinges = [], [], [], []
     for k in range(4):
         a = 90.0 * k
