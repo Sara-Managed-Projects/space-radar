@@ -636,7 +636,15 @@ export const VISUAL_CLASSES = [
 "cn-high-orbit-test-sat-form",
 "cn-microsat-100kg-form",
 "cn-smallsat-80kg-widewing-form",
-"shiyan-27-form"
+"shiyan-27-form",
+"hj-1ab",
+"hj-2ab",
+"hj-2ef",
+"zy-3",
+"zy-1-02c",
+"zy-1-02d",
+"zy-1-02e",
+"aso-s"
 ],
 "model_kinds": [
 "satellite-iridium",

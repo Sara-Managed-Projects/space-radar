@@ -156,5 +156,21 @@ export const FAMILIES = [
   ['cn-smallsat-80kg-widewing-form', 'a Chinese experimental smallsat of about 80 kg', 'form', 1, '1996 1 1 5ym 1'],
   // one launch of six identical-listed craft: GCAT CAST bus SW27 300 kg 0.3/3.0/10.0 m 'Box+pan'; Gunter sy-27.htm one page
   ['shiyan-27-form', 'a Shiyan-27 group satellite', 'form', 1, '1d2n 1 1 1 1 1'],
+  // the pair of the render; one file for both (they differ in one instrument)
+  ['hj-1ab', 'HJ-1A / HJ-1B', 'dimensions', 0, 'ppk 1'],
+  // the optical pair of CAST's render
+  ['hj-2ab', 'HJ-2A / HJ-2B', 'renders', 0, 'zv2 1'],
+  // the S-band radar pair of CAST's renders
+  ['hj-2ef', 'HJ-2E / HJ-2F (S-SAR)', 'dimensions', 0, '15oz 2os'],
+  // the stereo mapping series on one CAST platform (GCAT: same maker, bus, size)
+  ['zy-3', 'Ziyuan-3 (ZY-3)', 'renders', 0, 'w2c 3dr gco'],
+  // the one craft of CAST's render
+  ['zy-1-02c', 'Ziyuan-1 02C', 'renders', 0, 'tcm'],
+  // the one craft of CAST's render
+  ['zy-1-02d', 'Ziyuan-1 02D', 'renders', 0, 'ycw'],
+  // the one craft of CAST's render
+  ['zy-1-02e', 'Ziyuan-1 02E', 'renders', 0, '12xt'],
+  // the one craft
+  ['aso-s', 'ASO-S (Kuafu-1)', 'dimensions', 0, '15ot'],
   // models/cn-gov (familyroutes): end
 ];
