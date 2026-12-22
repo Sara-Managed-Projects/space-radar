@@ -99,21 +99,21 @@ def penetrometer(st, a=318.0):
     st.add("arm-rungs", "body", STEEL, merge(rungs))
     st.add("arm-stamp", "body", STEEL_D, frustum(end + V(0, -0.01, 0), end + V(0, 0.04, 0), 0.075, 0.075, 18, caps=True))
     st.add("arm-stamp-face", "body", CREAM_L, frustum(end + V(0, 0.04, 0), end + V(0, 0.046, 0), 0.06, 0.06, 18, caps=True))
-    st.add("arm-block", "body", CREAM, box(tuple(end + V(0, 0.07, 0) - o * 0.09), (0.09, 0.06, 0.12), frame_at(a)))
+    st.add("arm-block", "body", CREAM, box(tuple(end + V(0, 0.065, 0) - o * 0.09), (0.09, 0.06, 0.12), frame_at(a)))  # its foot 5 mm into the stamp
 
 
 def chart(st, a=12.0):
     """The colour chart on the ring, in the cameras' view: a cream board with a strip of grey, red and blue squares on a post."""
     o = out(a)
     base = az(a, 0.80, 0.153)
-    st.add("chart-post", "body", STEEL, rod(base, base + V(0, 0.14, 0), 0.008, 6))
+    st.add("chart-post", "body", STEEL, rod(base, base + V(0, 0.15, 0), 0.008, 6))  # into the board
     c = base + V(0, 0.19, 0)
     R = frame_at(a)
     st.add("chart-board", "body", CREAM_L, box(tuple(c), (0.16, 0.10, 0.008), R))
     t = V(-math.sin(math.radians(a)), 0, math.cos(math.radians(a)))
     for k, col in enumerate((BLACK, STEEL_D, RED, BLUE)):
-        p = c + o * 0.0045 + t * (-0.054 + 0.036 * k) + V(0, -0.02, 0)
-        st.add("chart-square", "body", col, box(tuple(p), (0.03, 0.03, 0.002), R))
+        p = c + o * 0.006 + t * (-0.054 + 0.036 * k) + V(0, -0.02, 0)
+        st.add("chart-square", "body", col, box(tuple(p), (0.03, 0.03, 0.008), R))  # 6 mm proud of the board: no face on its plane
 
 
 def lens_cover(st, a=30.0, r=1.12):
@@ -138,7 +138,43 @@ def fittings(st):
         st.add("probe-end", "body", BLACK, frustum(p + t * ln / 2, p + t * (ln / 2 + 0.012), 0.022, 0.022, 8, caps=True))
     st.add("cable", "body", CABLE, V9.tube([az(20, 0.55, 0.9), az(20, 0.62, 0.7), az(18, 0.72, 0.4), az(16, 0.78, 0.17)], 0.0075, 5))
     for a, sz in ((150, (0.14, 0.08, 0.10)), (200, (0.18, 0.10, 0.12)), (95, (0.12, 0.07, 0.10))):
-        st.add("ring-box", "body", CREAM_D, box(tuple(az(a, 0.76, 0.153 + sz[1] / 2)), sz, frame_at(a)))
+        st.add("ring-box", "body", CREAM_D, box(tuple(az(a, 0.76, 0.140 + sz[1] / 2)), sz, frame_at(a)))  # sunk 13 mm into the ring
+
+
+def unfight(st):
+    """No coplanar faces (the 'No coplanar layers' rule, 21 Dec): two of venera.py's parts lie on another part's surface, so
+    here they are drawn standing proud of it instead (venera-9.glb, built by venera.py, is left as it is):
+      * the cream face of the drag plate, a disc laid on the plate's top: now a ring 6 mm proud, with its own edges;
+      * the copper-brown ribs of the cylinder, whose outer faces lay against the spiral band: set 2.5 cm in, under it;
+      * the plate's cream boxes, the legs' bolts, the cameras' glass and the gauge eyes' centres, which ended on a face of the
+        part they stand on: each now reaches 5 mm or more into or past it."""
+    # and the small parts that ended on a face of another: drawn again, each reaching 5 mm or more past that face
+    eyes = [p for p in st.m.parts if p[0] == "eye-centre"]
+    keep = [p for p in st.m.parts if p[0] not in ("disc-face", "cyl-ribs", "face-box", "leg-bolts", "cam-glass", "eye-centre")]
+    st.m.parts = keep
+    n40 = out(40)
+    for e in eyes:
+        p = np.asarray(e[3][0]).mean(axis=0) - n40 * 0.012
+        st.add("eye-centre", "body", BLACK, frustum(p + n40 * 0.011, p + n40 * 0.018, 0.013, 0.013, 12, caps=True))
+    for a in (172, 352):
+        n = out(a)
+        base = az(a, 0.93, V9.Y_DISC + 0.04)
+        st.add("cam-glass", "body", BLACK, frustum(base + V(0, 0.07, 0) + n * 0.100, base + V(0, 0.07, 0) + n * 0.111, 0.026, 0.026, 12, caps=True))
+    for a, r in ((60, 0.58), (238, 0.60), (300, 0.56)):
+        st.add("face-box", "body", CREAM_D, box(tuple(az(a, r, V9.Y_DISC + 0.065)), (0.11, 0.07, 0.09), frame_at(a)))
+    bolts = []
+    for k in range(18):
+        foot = az(20.0 * k + 10.0, 0.775, 0.156)
+        bolts.append(frustum(foot + V(0, 0.020, 0), foot + V(0, 0.040, 0), 0.016, 0.014, 8, caps=True))
+    st.add("leg-bolts", "body", BRASS, merge(bolts))
+    y0, y1 = V9.Y_DISC + 0.040, V9.Y_DISC + 0.046
+    st.add("disc-face", "body", CREAM_L, lib.lathe((0, 0, 0), (0, 1, 0), [(0.43, y0), (0.43, y1), (0.72, y1), (0.72, y0)], V9.SEG))
+    parts = []
+    for k in range(10):
+        a = 36.0 * k + 8
+        c = az(a, V9.R_CYL - 0.035, (V9.Y_CYL0 + V9.Y_CYL1) / 2)
+        parts.append(box(tuple(c), (0.075, V9.Y_CYL1 - V9.Y_CYL0 - 0.05, 0.045), frame_at(a)))
+    st.add("cyl-ribs", "body", V9.BROWN, merge(parts))
 
 
 def strip_cameras(st):
@@ -154,6 +190,7 @@ def build(which):
     V9.build_neck(st)
     V9.build_disc(st)
     V9.build_cylinder(st)
+    unfight(st)
     fittings(st)
     drill(st)
     if which == "venera-13":

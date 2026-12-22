@@ -78,6 +78,7 @@ def is_drill_arm(lo, hi):
 def descent_stage(st, src):
     d = json.load(open(src))
     dropped = 0
+    groups = []
     for g in d["groups"]:
         P = np.array(g["positions"], float).reshape(-1, 3)
         F = np.array(g["indices"], np.int64).reshape(-1, 3)
@@ -89,8 +90,71 @@ def descent_stage(st, src):
             if is_drill_arm(Q.min(0), Q.max(0)):
                 keep[m] = False
                 dropped += int(m.sum())
-        st.add("descent-stage", g["role"], g["colour"], (P, F[keep]))
+        groups.append([g["role"], g["colour"], P, F[keep]])
+    for _ in range(4):   # a face moved out may land on another plane: look again, at most four times
+        if not unfight(groups):
+            break
+    for role, col, P, F in groups:
+        st.add("descent-stage", role, col, (P, F))
     return dropped
+
+
+def unfight(groups, tol=0.003, lift=0.005):
+    """No coplanar faces (the 'No coplanar layers' rule, 21 Dec): luna-16.glb has a few faces of one colour lying on a face of
+    another (about 20 cm2 in all: a dark plate on a grey one, a foil patch on a tank). Each such face of the smaller part is
+    moved 5 mm out along its own normal, on vertices of its own, so the two no longer share a plane."""
+    T = []   # (group index, face index, a, b, c, normal, plane offset)
+    for gi, (_, col, P, F) in enumerate(groups):
+        t = P[F]
+        n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+        a = np.linalg.norm(n, axis=1)
+        for fi in np.nonzero(a > 1e-12)[0]:
+            nn = n[fi] / a[fi]
+            T.append((gi, fi, t[fi], nn, float(nn @ t[fi][0]), a[fi] / 2))
+    buckets = {}
+    for k, (gi, fi, tri, nn, d, ar) in enumerate(T):
+        buckets.setdefault(tuple(np.round(nn * 5).astype(int)), []).append(k)
+
+    def inside(p, tri):
+        a, b, c = tri
+        v0, v1, v2 = b - a, c - a, p - a
+        d00, d01, d11, d20, d21 = v0 @ v0, v0 @ v1, v1 @ v1, v2 @ v0, v2 @ v1
+        den = d00 * d11 - d01 * d01
+        if abs(den) < 1e-18:
+            return False
+        v = (d11 * d20 - d01 * d21) / den
+        w = (d00 * d21 - d01 * d20) / den
+        return v > 1e-3 and w > 1e-3 and v + w < 1 - 1e-3
+
+    move = set()
+    near = [(a, b, c) for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1)]
+    for key, idx in buckets.items():
+        others = [j for o in near for j in buckets.get((key[0] + o[0], key[1] + o[1], key[2] + o[2]), [])]
+        for i in idx:
+            gi, fi, ti, ni, di, ai = T[i]
+            for j in others:
+                gj, fj, tj, nj, dj, aj = T[j]
+                if groups[gi][1] == groups[gj][1] or ni @ nj < 0.995 or abs(di - dj) >= tol:
+                    continue
+                pts = [tj.mean(0)] + [(tj.mean(0) + tj[k]) / 2 for k in range(3)]
+                if any(inside(p - ni * (p @ ni - di), ti) for p in pts):
+                    move.add((gj, fj) if aj <= ai else (gi, fi))
+    for gi in range(len(groups)):
+        mine = sorted(fi for g, fi in move if g == gi)
+        if not mine:
+            continue
+        P, F = groups[gi][2], groups[gi][3].copy()
+        extra = []
+        for fi in mine:
+            t = P[F[fi]]
+            n = np.cross(t[1] - t[0], t[2] - t[0])
+            n = n / np.linalg.norm(n)
+            base = len(P) + len(extra)
+            extra.extend(list(t + n * lift))
+            F[fi] = [base, base + 1, base + 2]
+        groups[gi][2] = np.vstack([P, np.array(extra)])
+        groups[gi][3] = F
+    return len(move)
 
 
 def drill_rig(st):
@@ -132,7 +196,7 @@ def ascent_stage(st, y0=1.20):
         st.add("asc-tank-end", "body", CREAM, lib.dome(tuple(c + V(0, 0, 0.48 * s)), 0.25, (0, 0, s), 5, 28, 0.13))
     st.add("asc-bands", "body", SILVER, merge([torus(c + V(0, 0, z), V(0, 0, 1), 0.255, 0.012, 28, 4) for z in (-0.30, 0.0, 0.30)]))
     # the cradle under it
-    st.add("asc-cradle", "body", GREY, merge([box((x, y0 + 0.12, 0), (0.05, 0.20, 0.7)) for x in (-0.22, 0.22)]))
+    st.add("asc-cradle", "body", GREY, merge([box((x, y0 + 0.11, 0), (0.05, 0.20, 0.7)) for x in (-0.22, 0.22)]))  # 1 cm into the stage's cradle
     # four spheres on top of the tank
     sph = []
     for x in (-0.19, 0.19):
@@ -165,6 +229,12 @@ def build(which, src):
         st.m.transform(R=rot("x", 72.0))
         lo = min(m[0][:, 1].min() for _, _, _, m in st.m.parts)
         st.m.transform(t=(0, -lo, 0))
+    # and once more over the whole, as it finally lies (the turn moves faces between the normal buckets)
+    parts = [[p[1], p[2], np.asarray(p[3][0], float), np.asarray(p[3][1], np.int64)] for p in st.m.parts]
+    for _ in range(4):
+        if not unfight(parts):
+            break
+    st.m.parts = [(p[0], q[0], q[1], (q[2], q[3])) for p, q in zip(st.m.parts, parts)]
     veh = Vehicle(which)
     veh.add(which, st, (0.0, 0.6, 0.0))
     return veh
