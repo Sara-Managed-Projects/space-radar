@@ -86,8 +86,8 @@ export const FAMILIES = [
   ['yaogan-cast-trio-form', 'a CAST Yaogan triplet member of about 300 kg', 'form', 1, '123y 3 2pm bf 5o 2 2 6i 1 2 50 2r 1 95 2 ac 4 232 4 7j 4 4b 4 2o 4 47 4 bg 2'],
   // Yaogan 35, 36 and 39 objects whose GCAT maker is SAST, and every Yaogan 43 (GCAT maker SAST for all), each about 300 kg, 'Box + 2 Pan'; Gunter gives Yaogan 43 about 300 kg
   ['yaogan-sast-trio-form', 'a SAST Yaogan triplet or group member of about 300 kg', 'form', 1, '1554 hf 2q 97 ac 236 7m 4h 2r 4b bj 1gs 1 1 1 1 1 1 1 1 db 1 1 1 1 1 ij 1 1'],
-  // GCAT gives every Yaogan 32 (maker SECM?) and Yaogan 34 (DFHZ/SAST) the same 500 kg and 'Box + 2 Pan'; Gunter: Yaogan 34 optical, about 500 kg
-  ['yaogan-500kg-form', 'a Yaogan satellite of about 500 kg', 'form', 1, 'xoa 1 3mh sz 1 230 1o5'],
+  // GCAT gives every Yaogan 32 (maker SECM?) and Yaogan 34 (DFHZ/SAST) the same 500 kg and 'Box + 2 Pan'; Gunter: Yaogan 34 optical, about 500 kg; 2023-048A: GCAT names it Yaogan 34-04, SAST, 500 kg, Box + 2 Pan, like the other Yaogan 34s
+  ['yaogan-500kg-form', 'a Yaogan satellite of about 500 kg', 'form', 1, 'xoa 1 3mh sz 1 230 1o5 1h0'],
   // GCAT: maker DFHZ, bus YG40, 500 kg, 2.0 x 1.5 m, 4.0 m span for 40-01..40-03; Gunter lists 40-04 (24 Sep 2026, 2026-222) as the same series; 100823-100825 are named YAOGAN-40 04A-C by CelesTrak
   ['yaogan-40-form', 'a Yaogan-40 group satellite', 'form', 1, '18me 2 1 4p1 1 1 195 1 1 r7w 1 1'],
   // GCAT: Yaogan 47 1,500 kg, 3.0 x 2.0 m, 12 m span; Yaogan 50-01/02 1,500 kg, 4.0 x 2.0 m, 10 m span; Wikipedia 'SAR (presumed)' for both; 101149, 101520, 101715 named YAOGAN-50 03/04/05 by CelesTrak, Gunter lists 50-03 and 50-04 as the same series
@@ -272,5 +272,23 @@ export const FAMILIES = [
   ['jtsy-form', 'a 100 kg test satellite', 'form', 1, '121y'],
   // no picture from a usable source; GCAT names 2023-189A Tianyan-16
   ['tianyan-16-form', 'an MN50-bus satellite', 'form', 1, '1952'],
+  // no picture from a usable source
+  ['lingqiao-form', 'a university communications test satellite', 'form', 1, 'uyw'],
+  // no picture from a usable source
+  ['bnu-1-form', 'a 16 kg university smallsat', 'form', 1, 'ycx'],
+  // no picture from a usable source
+  ['taurus-1-form', 'a 3U cubesat with a drag sail', 'form', 1, 'ycy'],
+  // no picture from a usable source
+  ['beijing-3-form', 'a large commercial imaging satellite', 'form', 1, '11or'],
+  // no picture from a usable source
+  ['tianping-2a-form', 'a calibration smallsat', 'form', 1, '148p'],
+  // no picture from a usable source
+  ['xingyun-vdes-form', 'a maritime data satellite', 'form', 1, '164c'],
+  // no picture from a usable source
+  ['enshi-form', 'a 10 kg cubesat', 'form', 1, '1e4i'],
+  // no picture from a usable source
+  ['yinhe-8-form', 'a flat-panel broadband test satellite', 'form', 1, '18b4'],
+  // no picture from a usable source
+  ['hongkou-fuxing-form', 'a 100 kg broadband smallsat', 'form', 1, '18b6'],
   // models/cn-gov (familyroutes): end
 ];
