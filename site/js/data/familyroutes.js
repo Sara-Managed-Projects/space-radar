@@ -293,4 +293,29 @@ export const FAMILIES = [
   // THEOS (2008): no usable picture, so an illustrative form at its published size (Wikipedia)
   ['theos', 'a THEOS satellite', 'form', 1, 'pro'],
   // models-families-9: end
+  // models-families-10: begin -- forge #174, the families' tenth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22
+  // PRISMA (ASI; OHB Italia, 2019)
+  ['prisma', 'PRISMA', 'renders', 0, 'y08'],
+  // GOSAT-2 "IBUKI-2" (JAXA; Mitsubishi Electric, 2018): not the 2009 GOSAT
+  ['gosat-2', 'GOSAT-2', 'dimensions', 0, 'xp4'],
+  // ARIRANG-2 (KOMPSAT-2) (KARI; EADS Astrium, 2006): not KOMPSAT-3's bus
+  ['kompsat-2', 'KOMPSAT-2', 'dimensions', 0, 'ml0'],
+  // SARAL, SCATSAT 1 and HYSIS (ISRO's IMS-2 bus): each its own payload, so each its own file
+  ['saral', 'SARAL', 'renders', 0, 'u5q'],
+  ['scatsat-1', 'SCATSAT-1', 'renders', 0, 'w8u'],
+  ['hysis', 'HySIS', 'renders', 0, 'xqf'],
+  // EOS-04 (ISRO's RISAT-1A, 2022)
+  ['eos-04', 'EOS-04', 'renders', 0, '13uw'],
+  // Oceansat-2 (ISRO, 2009)
+  ['oceansat-2', 'Oceansat-2', 'renders', 0, 'rq3'],
+  // Cartosat-1 (IRS-P5, 2005)
+  ['cartosat-1', 'Cartosat-1', 'renders', 0, 'm3t'],
+  // Muon Space's Condor-M: FireSat (the protoflight and the first three) and SNC's Vindlér 2.0, each its own payload
+  ['firesat', 'FireSat', 'renders', 0, '1ct4 53t d 4'],
+  // MuSat-2 and MuSat-3 / VanZyl-2: GCAT gives both as Muon-built on Muon's bus (67 kg, 130 kg); no picture used, so a form
+  ['muon-sat', 'a Muon satellite', 'form', 1, '19ln 482'],
+  ['vindler', 'Vindlér 2.0', 'renders', 0, '1guc 2 2'],
+  // Tianfu Dongpo 08/09/10 (CGSTL): GCAT (2026-12-20) gives them as Jilin-1 GaoFen 03D-44/45/46 on the JL-1 bus, 42 kg, launched with 03D-47..50
+  ['jilin1-gf03', 'Jilin-1 Gaofen-03D (Tianfu Dongpo)', 'dimensions', 0, '1671 1 3'],
+  // models-families-10: end
 ];
