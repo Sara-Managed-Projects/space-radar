@@ -37,8 +37,8 @@ def bus(m):
     for k in range(5):
         z = 0.0 + k * 0.6
         for s in (-1, 1):
-            ribs.append(box((s * 1.37, 0, z), (0.04, 2.5, 0.08)))
-            ribs.append(box((0, s * 1.37, z), (2.5, 0.04, 0.08)))
+            ribs.append(box((s * 1.37, 0, z), (0.1, 2.5, 0.08)))          # through the blanket's crinkles, not on them
+            ribs.append(box((0, s * 1.37, z), (2.5, 0.1, 0.08)))
     m.add("ribs", "body", DARK, merge(ribs))
     # the sky face: the separation ring, a star tracker pair, the GPS patch
     m.add("ring", "body", SILVER, torus((0, 0, -3.24), (0, 0, 1), 0.6, 0.04, 36, 6))
