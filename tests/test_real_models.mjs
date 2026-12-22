@@ -875,7 +875,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }
   check((realModelFor(sat(39150, 'GAOFEN-1')) || {}).file === 'gaofen-1.glb', 'GAOFEN-1 keeps gaofen-1.glb');
-  check(!(realModelFor(sat(54640, 'GAOFEN-5 01A')) || {}).file?.startsWith('gaofen-5'), 'GAOFEN-5 01A, another build, does not wear gaofen-5.glb');
+  check((realModelFor(sat(54640, 'GAOFEN-5 01A')) || {}).file !== 'gaofen-5.glb', 'GAOFEN-5 01A, another build, does not wear gaofen-5.glb'); // big-3: it wears its own form, gaofen-5-01a.glb
   // the families' fifth pass (forge #174): the one-of-a-kind Gaofen craft by catalogue number
   for (const [norad, name, file] of [[40118, 'GAOFEN-2', 'gaofen-2.glb'], [41194, 'GAOFEN-4', 'gaofen-4.glb'], [43484, 'GAOFEN-6', 'gaofen-6.glb'],
     [40701, 'GAOFEN-8', 'gaofen-8.glb'], [45856, 'GAOFEN DUOMO (GFDM)', 'gaofen-dm.glb']]) {
