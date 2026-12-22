@@ -11,7 +11,7 @@ sensors, two GPS antennas, a magnetometer, three reaction wheels, a magnetic rod
 READ OFF THE DRAWINGS (looked at only): the open grey frame and its side plates; the wings' orange backs; the dark cell panel on -Z;
 the trackers' silver baffles and the two round orange GPS antennas on the -X end; the camera's orange hood; the data-transmission
 antenna an orange disc; the separation device a pierced box on a square flange; the TT&C whips.
-OURS: the frame's 0.32 m width (so that the deployed wings make the paper's 920 mm), the wings hinged at the -Z edges so that they lie
+OURS: the trackers' size (scaled to the drawing), the frame's 0.32 m width (so that the deployed wings make the paper's 920 mm), the wings hinged at the -Z edges so that they lie
 in the -Z panel's plane, every small size."""
 import math
 import flib
@@ -56,8 +56,13 @@ def build():
     m.add("cam-holder", "body", ALU, frustum(cam, cam + V(0, 0, 0.03), 0.085, 0.085, 18))
     m.add("cam-hood", "body", ORANGE, frustum(cam + V(0, 0, 0.03), cam + V(0, 0, 0.13), 0.07, 0.09, 18))
     m.add("cam-lens", "mirror", "#1A2230", disc(cam + V(0, 0, 0.134), (0, 0, 1), 0.075, 18))
+    # the two star trackers at the drawing's size: a 5 cm head and a short silver baffle (flib.tracker's 30 cm baffle is a big craft's)
     for x, d in ((-0.09, (-0.3, -1, 0.5)), (0.09, (0.3, -1, 0.4))):
-        tracker(m, V(x, ye - 0.01, BZ / 2 - 0.08), d, r=0.016)
+        n = flib.unit(V(d))
+        b = V(x, ye - 0.006, BZ / 2 - 0.08)
+        m.add("tracker", "body", "#1E2025", frustum(b, b + n * 0.04, 0.022, 0.022, 10))
+        m.add("tracker-baffle", "body", "#C5CCD6", frustum(b + n * 0.04, b + n * 0.09, 0.022, 0.032, 12, caps=False))
+        m.add("tracker-lens", "mirror", "#1A2230", disc(b + n * 0.047, n, 0.02, 10))
     for x in (-0.08, 0.08):
         p = V(x, ye - 0.006, -0.08)
         m.add("gps-ant", "body", ORANGE, frustum(p, p + V(0, -0.05, 0), 0.06, 0.06, 18))

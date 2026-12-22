@@ -58,7 +58,7 @@ def phased_array(m, c, su, sv, rows, cols, n=(0, 0, 1), u=(1, 0, 0)):
     """A flat phased-array antenna face: the frame, the grey radome tiles and the gaps between them, flush (flib.flush_cells)."""
     c, n, u = V(c), flib.unit(V(n)), flib.unit(V(u))
     v = np.cross(n, u)
-    m.add("array-back", "body", DARK, box(c - n * 0.03, (su, sv, 0.05)) if abs(n[2]) > 0.9 else box(c - n * 0.03, (0.05, sv, su)))
+    m.add("array-back", "body", DARK, box(c - n * 0.03, (su, sv, 0.05), np.column_stack([u, v, n])))
     cells, lines, border = flib.flush_cells(c, u, v, su, sv, (cols, rows), 0.012, 0.03)
     m.add("array-tile", "body", "#B9BEC6", cells)
     m.add("array-gap", "body", "#6C737E", merge([p for p in (lines, border) if p is not None]))
@@ -96,3 +96,34 @@ def body_cells(m, c, n, u, su, sv, cells, label="body-cells"):
 PALETTE = {(None, "#3A3F48"): DARK, (None, "#2A2D33"): DARK, (None, "#2E3238"): DARK, (None, "#1E2025"): DARK, (None, "#9AA1AB"): GREY,
            (None, "#C9C6BC"): WHITE, (None, "#C5CCD6"): "#B9BEC6", (None, "#D2D5D8"): "#E2E5E8", (None, "#E9EBEE"): "#E2E5E8",
            (None, "#6C737E"): "#8E959F"}
+
+
+def hexbody(m, r, length, foil=FOIL_GOLD, seed=451, ends=FOIL_SILVER):
+    """A hexagonal-prism bus along Z (`r` the corner radius, `length` along Z): the core, a crinkled blanket on each of the six walls,
+    the ends in their own film, and rails at the six corner edges standing off the walls."""
+    a = r * math.cos(math.pi / 6)  # the walls' distance from the axis
+    s = r  # a wall's width
+    m.add("structure", "body", DARK, frustum(V(0, 0, -length / 2 + 0.01), V(0, 0, length / 2 - 0.01), r - 0.012, r - 0.012, 6))
+    for k in range(6):
+        t = (k + 0.5) * math.pi / 3
+        n = V(math.cos(t), math.sin(t), 0)
+        u = V(-math.sin(t), math.cos(t), 0)
+        flib.blanket(m, "blanket", n * a, u, (0, 0, 1), s, length, foil, seed=seed + k, cut=0.24, crinkle=0.018, panels=(1, 3))
+    for zz, sg in ((length / 2 + 0.012, 1), (-length / 2 - 0.012, -1)):
+        m.add("end-core", "body", "#2E3238", frustum(V(0, 0, zz - sg * 0.01), V(0, 0, zz), r * 0.995, r * 0.995, 6, caps=True))
+    rails = []
+    for k in range(6):
+        t = k * math.pi / 3
+        rails.append(rod(V((r + 0.03) * math.cos(t), (r + 0.03) * math.sin(t), -length / 2), V((r + 0.03) * math.cos(t), (r + 0.03) * math.sin(t), length / 2), 0.018, 6))
+    m.add("edge-rail", "body", "#D7DBDF", merge(rails))
+    # the dress: a radiator with its joint lines on the -Y wall, two equipment boxes in film on the +Y wall, a harness run with clips
+    radiator(m, V(0, -a - 0.045, -length * 0.08), (0, -1, 0), (1, 0, 0), s * 0.75, length * 0.55, nl=5)
+    from flib import harness, FOIL_SILVER as SIL
+    for k, z in enumerate((-length * 0.2, length * 0.18)):
+        c = V(0.0 + (k - 0.5) * s * 0.3, a + 0.015 + 0.06, z)
+        m.add("equip-core", "body", DARK, box(c, (0.2, 0.1, 0.16)))
+        blanket_box(m, "equip-film", c, (0.22, 0.12, 0.18), SIL, faces="xXYzZ", seed=seed + 20 + k, cut=0.2, crinkle=0.006, panels=(1, 1))
+    t = 1.5 * math.pi / 3
+    n = V(math.cos(t + math.pi / 3), math.sin(t + math.pi / 3), 0)
+    harness(m, [n * (a + 0.025) + V(0, 0, -length / 2 + 0.1), n * (a + 0.025) + V(0, 0, length / 2 - 0.1)], 0.012, "#C9C6BC")
+    return a
