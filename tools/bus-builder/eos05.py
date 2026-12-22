@@ -7,8 +7,9 @@ WHAT IS PUBLISHED, AND USED AS THE SIZE: Wikipedia (GEO Imaging Satellite; EOS-0
 I-2K bus, about 2 300 kg. ISRO (GSAT-6 page): the I-2K's overall size 2.1 x 2.5 x 4.1 m.
 THE PICTURES, LOOKED AT ONLY (nothing of them is in the file): ISRO's drawing of GISAT-1 in its deployed configuration and its clean-room photograph (Wikimedia
 Commons, File:I-2K based GISAT-1 spacecraft in deployed configuration..png and File:GISAT-1 spacecraft in the cleanroom before encapsulation.jpg). They show: a
-gold box, the telescope as a BLACK BARREL with a PALE BAFFLE TUBE out of one face, a radiator box beside it, a pale top deck with sensors, and ONE WING of three
-panels.
+gold box, the telescope as a BLACK BARREL with a PALE BAFFLE TUBE out of one face, a radiator box beside it, a top deck with sensors, and ONE WING of three
+panels. The drawing's flat CAD colours (a pale-blue deck, magenta spheres, a copper box) are not hardware colours, so they are drawn as the
+flight hardware would be: the deck in gold blanket like the walls, the spheres as silver sensor heads, the box as a white radiator.
 WHAT IS OURS (ESTIMATED): the box's 2.0 x 2.2 x 2.4 m, the barrel's 1.0 m and the baffle's 0.95 m by 1.2 m, the single wing's 2.0 m panels.
 """
 import os
@@ -19,7 +20,7 @@ from photofam import *  # noqa: F401,F403,E402
 
 FILE_ID = "eos-05"
 SX, SY, SZ = 2.0, 2.2, 2.4
-P = {"id": FILE_ID, "box": (SX, SY, SZ), "wall": "#D6C04A", "tape": "#A8902E", "deck": "#9FD0E0", "aft": "#D6C04A",
+P = {"id": FILE_ID, "box": (SX, SY, SZ), "wall": "#D6C04A", "tape": "#A8902E", "deck": "#C9A93E", "aft": "#D6C04A",
      "rad_tiles": (3, 4), "crinkle": 0.03}
 
 
@@ -33,9 +34,9 @@ def build(wings=True):
     m.add("baffle", "body", "#C8A27A", lib.frustum((0.1, 0.0, zf + 1.18), (0.1, 0.0, zf + 2.35), 0.47, 0.47, 24, caps=False))
     m.add("baffle-lip", "body", "#A9845E", lib.torus((0.1, 0.0, zf + 2.35), (0, 0, 1), 0.48, 0.04, 24, 5))
     m.add("baffle-in", "body", BLACK, lib.disc((0.1, 0.0, zf + 1.17), (0, 0, 1), 0.45, 24))
-    m.add("radiator-box", "foil", "#C98B5A", lib.box((-0.55, 0.75, zf + 0.35), (0.6, 0.5, 0.7), crinkle=0.015, seed=3, div=0.2, faces="xXyYZ"))
+    m.add("radiator-box", "foil", "#D5DAE1", lib.box((-0.55, 0.75, zf + 0.35), (0.6, 0.5, 0.7), crinkle=0.015, seed=3, div=0.2, faces="xXyYZ"))
     for y in (-0.6, -0.2):
-        m.add("sensor-sphere", "body", "#B0469E", lib.sphere((0.75, y - 0.3, zf + 0.2), 0.16, 12, 8))
+        m.add("sensor-sphere", "body", "#C9CDD3", lib.sphere((0.75, y - 0.3, zf + 0.2), 0.16, 12, 8))
     omni(m, (0.8, 0.9, zf), (0, 0, 1), 0.4)
     aft(m, {"box": (SX, SY, SZ), "ring": 0.6})
     if wings:
