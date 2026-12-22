@@ -7,6 +7,9 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { modelFor, modelVariants, disposeModels } = await import(join(ROOT, 'site/js/scene/models.js'));
 const { realModelFor } = await import(join(ROOT, 'site/js/scene/realmodels.js'));
+// The family routes by catalogue number (data/familyroutes.js) load late in the app; a Node caller awaits them, so this
+// test sees what a card sees, here and in CI alike.
+await (await import(join(ROOT, 'site/js/scene/sourcedtables.js'))).familyRoutesReady;
 const { GEO_RING } = await import(join(ROOT, 'site/js/data/parsers.js'));
 // D1 (debris): a fragment keeps the debris shape -- the procedural shard or one of the fragment files (data/debrispieces.js), never a ship's file.
 const debrisShape = (e) => e === null || !!(e && e.piece && /^debris-/.test(String(e.file)));
@@ -236,13 +239,16 @@ check(realModelFor({ id: 'ic2', name: 'ICESAT-2', klass: 'satellite', layer: 'no
 // Tselina-2, and the thing the mapping must NOT do. Four of the eighteen COSMOS records on the
 // `visual` layer are Tselina-2; seven others are its predecessor Tselina-D -- a different bus at a
 // different inclination -- and "also COSMOS, also Soviet, also ELINT" is not a reason to draw them
-// as this spacecraft. 1933 and 2221 are Tselina-D (Tsyklon-3, 82.5 deg) and must stay generic.
+// as this spacecraft. 1933 and 2221 are Tselina-D (Tsyklon-3, 82.5 deg) and must never wear Tselina-2's file.
 for (const [id, name] of [[17973, 'COSMOS 1844'], [22219, 'COSMOS 2219'], [23087, 'COSMOS 2278'], [31792, 'COSMOS 2428'], [15333, 'COSMOS 1603'], [26069, 'COSMOS 2369']]) {
   const e = realModelFor({ id: `t-${id}`, name, klass: 'satellite', layer: 'visual', meta: { noradId: id } });
   check(e?.file === 'tselina2.glb' && !e.generic, `${name} is drawn as the Tselina-2 it is, not as a stand-in`);
 }
+// Since models-milcom-2 they wear Tselina-D's own file (data/familyroutes.js, by catalogue number), never Tselina-2's.
 for (const [id, name] of [[18958, 'COSMOS 1933'], [22236, 'COSMOS 2221'], [14699, 'COSMOS 1536']]) {
-  check(realModelFor({ id: `td-${id}`, name, klass: 'satellite', layer: 'visual', meta: { noradId: id } }) === null, `${name} is a Tselina-D and keeps the generic shape`);
+  const e = realModelFor({ id: `td-${id}`, name, klass: 'satellite', layer: 'visual', meta: { noradId: id } });
+  check(e?.file !== 'tselina2.glb', `${name} is a Tselina-D and is never drawn as Tselina-2`);
+  check(e?.file === 'tselina-d.glb', `${name} is a Tselina-D and wears tselina-d.glb (got ${e?.file})`);
 }
 check(debrisShape(realModelFor({ id: 'tdeb', name: 'COSMOS 2219 DEB', klass: 'debris', layer: 'active', meta: { noradId: 99901 } })), 'Tselina-2 debris keeps the debris shape');
 // The NASA science set task 9f left open. Every id here was wrong, missing or called uncertain in

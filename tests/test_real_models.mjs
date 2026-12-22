@@ -914,6 +914,24 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(!other || !/^(cbas|espasat)\.glb$/.test(other.file || ''), `USA 284 wears neither CBAS nor ESPASat (${JSON.stringify(other)})`);
 }
 // models-milcom-7: end
+// models-milcom-2: begin -- the Russian military families' second pass, by catalogue number (data/familyroutes.js, fetched late: awaited
+// here as a Node caller must); a COSMOS name under another number routes nothing.
+{
+  await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
+  const sat = (norad, name, klass = 'satellite') => ({ id: `sat-${norad}`, name, klass, layer: 'active', meta: { noradId: norad } });
+  for (const [norad, file, made] of [
+    [14699, 'tselina-d.glb', 'dimensions'], [22626, 'tselina-d.glb', 'dimensions'], [36519, 'parus.glb', 'dimensions'], [61730, 'bars-m.glb', 'dimensions'],
+    [41032, 'eks-tundra.glb', 'renders'], [54223, 'eks-tundra.glb', 'renders'], [36095, 'lotos-s.glb', 'renders'], [62216, 'lotos-s.glb', 'renders'],
+    [48865, 'pion-nks.glb', 'renders'], [42907, 'blagovest.glb', 'renders'], [44517, 'geo-ik-2.glb', 'renders']]) {
+    const got = realModelFor(sat(norad, `OBJECT ${norad}`));
+    check(got && got.file === file && got.made === made && !got.generic && got.axes === 'app', `${norad} wears ${file} as itself: ${JSON.stringify(got)}`);
+  }
+  for (const name of ['COSMOS 2550', 'COSMOS 2520', 'COSMOS 2510 (EKS 1)']) {
+    const got = realModelFor(sat(99779, name));
+    check(!got || !['pion-nks.glb', 'blagovest.glb', 'eks-tundra.glb'].includes(got.file), `${name} under another number wears none of these files: ${JSON.stringify(got)}`);
+  }
+}
+// models-milcom-2: end
 // models-milcom-1: begin -- the military and government families' first pass: by catalogue number from data/familyroutes.js (fetched late,
 // so awaited here), Kosmos 1833 by number in scene/realmodels.js; a COSMOS or RASSVET name alone routes nothing.
 {
