@@ -253,7 +253,8 @@ export const FAMILIES = [
   // Airbus's four CO3D stereo imagers, launched together on 2025-156 (Gunter co3d.htm: S250 bus, about 300 kg, two arrays)
   ['co3d', 'CO3D', 'dimensions', 0, '1e2s 1 1 1'],
   // SSTL's three DMC3-FM1 to FM3, launched together on 2015-032 (Gunter uk-dmc-3.htm: SSTL-300 S1, 447 kg)
-  ['dmc3', 'DMC3 (TripleSat)', 'dimensions', 0, 'vez 1 1'],
+  // and SSTL S1-4 (NORAD 43618, 2018), SSTL's own SSTL-300S1 imager on the same platform (SSTL's DMC3 page)
+  ['dmc3', 'DMC3 (TripleSat)', 'dimensions', 0, 'vez 1 1 28l'],
   // KARI's twins with the AEISS-C imager (Gunter cas500-1.htm: about 500 kg, four arrays); CAS500-3 and -4 carry other payloads and have files of their own
   ['cas500-1', 'CAS500-1 and -2', 'dimensions', 0, '10zg g9l'],
   // KARI's CAS500-3 on the same bus with a payload of its own (Gunter cas500-3.htm)
@@ -464,8 +465,8 @@ export const FAMILIES = [
   ['yaogan-cast-trio-form', 'a CAST Yaogan triplet member of about 300 kg', 'form', 1, '123y 3 2pm bf 5o 2 2 6i 1 2 50 2r 1 95 2 ac 4 232 4 7j 4 4b 4 2o 4 47 4 bg 2'],
   // Yaogan 35, 36 and 39 objects whose GCAT maker is SAST, and every Yaogan 43 (GCAT maker SAST for all), each about 300 kg, 'Box + 2 Pan'; Gunter gives Yaogan 43 about 300 kg
   ['yaogan-sast-trio-form', 'a SAST Yaogan triplet or group member of about 300 kg', 'form', 1, '1554 hf 2q 97 ac 236 7m 4h 2r 4b bj 1gs 1 1 1 1 1 1 1 1 db 1 1 1 1 1 ij 1 1'],
-  // GCAT gives every Yaogan 32 (maker SECM?) and Yaogan 34 (DFHZ/SAST) the same 500 kg and 'Box + 2 Pan'; Gunter: Yaogan 34 optical, about 500 kg
-  ['yaogan-500kg-form', 'a Yaogan satellite of about 500 kg', 'form', 1, 'xoa 1 3mh sz 1 230 1o5'],
+  // GCAT gives every Yaogan 32 (maker SECM?) and Yaogan 34 (DFHZ/SAST) the same 500 kg and 'Box + 2 Pan'; Gunter: Yaogan 34 optical, about 500 kg; 2023-048A: GCAT names it Yaogan 34-04, SAST, 500 kg, Box + 2 Pan, like the other Yaogan 34s
+  ['yaogan-500kg-form', 'a Yaogan satellite of about 500 kg', 'form', 1, 'xoa 1 3mh sz 1 230 1o5 1h0'],
   // GCAT: maker DFHZ, bus YG40, 500 kg, 2.0 x 1.5 m, 4.0 m span for 40-01..40-03; Gunter lists 40-04 (24 Sep 2026, 2026-222) as the same series; 100823-100825 are named YAOGAN-40 04A-C by CelesTrak
   ['yaogan-40-form', 'a Yaogan-40 group satellite', 'form', 1, '18me 2 1 4p1 1 1 195 1 1 r7w 1 1'],
   // GCAT: Yaogan 47 1,500 kg, 3.0 x 2.0 m, 12 m span; Yaogan 50-01/02 1,500 kg, 4.0 x 2.0 m, 10 m span; Wikipedia 'SAR (presumed)' for both; 101149, 101520, 101715 named YAOGAN-50 03/04/05 by CelesTrak, Gunter lists 50-03 and 50-04 as the same series
@@ -474,8 +475,8 @@ export const FAMILIES = [
   ['yaogan-1t-form', 'a Yaogan satellite of 1,000 to 1,500 kg', 'form', 1, '16mk 37b 4i'],
   // GCAT: Yaogan 45 (SAST, bus FY-4?, 5,000 kg) and Yaogan 46 (CAST, YG46, 4,000 kg), both 5.0 x 2.5 m, 30 m span; Wikipedia/Gunter: both CZ-7A, ~7,500 km, 20 deg, role unknown
   ['yaogan-meo-form', 'a Yaogan satellite of 4 to 5 tonnes in a 7,500 km orbit', 'form', 1, '1el7 ku'],
-  // GCAT bus Tianmu, maker TIANMU for all twenty; Gunter tianmu-1.htm lists 01-22 as one constellation by one contractor (Shenzhen Mofang)
-  ['tianmu-1-form', 'a GNSS radio-occultation smallsat of about 50 kg', 'form', 1, '176t 1 1 1 13j 1 1 1 yj 1 1 1 c 1 1 1 11 1 1 1'],
+  // GCAT bus Tianmu, maker TIANMU for all twenty; Gunter tianmu-1.htm lists 01-22 as one constellation by one contractor (Shenzhen Mofang); 2023-003C and 2023-003E: GCAT names them Tianmu-1 qixiang xingzou 01 and 02, maker TIANMU, the Tianmu bus
+  ['tianmu-1-form', 'a GNSS radio-occultation smallsat of about 50 kg', 'form', 1, '16jj 2 n8 1 1 1 13j 1 1 1 yj 1 1 1 c 1 1 1 11 1 1 1'],
   // GCAT bus YH-2 for all twelve; Gunter yunhai-2.htm: identical satellites, two clusters of six
   ['yunhai-2', 'Yunhai-2', 'renders', 0, 'xvp 1 1 1 1 2 but 1 1 1 1 1'],
   // GCAT bus NX-1 maker DFHZ for all ten; Gunter zhongzi.htm lists 1-01..1-05 and 2-01..2-05 as one series by DFH Satellite Co.
@@ -566,8 +567,8 @@ export const FAMILIES = [
   ['luojia-1', 'Luojia-1 01', 'renders', 0, 'xjx'],
   // no picture from a usable source
   ['taijing-2-form', 'a MinoSpace MN50 optical satellite', 'form', 1, '19dw'],
-  // no picture from a usable source
-  ['taijing-3-form', 'a MinoSpace MN200 optical satellite', 'form', 1, '19dy'],
+  // no picture from a usable source; 2025-108B: GCAT names it Taijing-3 04, MN200 bus, 350 kg, like 58822
+  ['taijing-3-form', 'a MinoSpace MN200 optical satellite', 'form', 1, '19dy 42a'],
   // no picture from a usable source
   ['taijing-4-form', 'a MinoSpace radar satellite', 'form', 1, '19dz'],
   // no picture from a usable source
@@ -610,6 +611,79 @@ export const FAMILIES = [
   ['jiaotong-vdes-form', 'a maritime VHF data-exchange satellite', 'form', 1, '1fmp 1'],
   // no picture from a usable source; the pair share bus and size (GCAT)
   ['aomen-kexue-1-form', 'a geomagnetic survey satellite', 'form', 1, '17rv 1'],
+  // no picture from a usable source
+  ['zy-2c-form', 'a CAST ZY-2 imaging satellite', 'form', 1, 'lyu'],
+  // no picture from a usable source
+  ['tansat-form', 'a carbon-dioxide monitoring satellite', 'form', 1, 'wbu'],
+  // no picture from a usable source
+  ['sdgsat-1-form', 'a CAS Earth-science satellite', 'form', 1, '123v'],
+  // no picture from a usable source
+  ['hongyun-1-form', 'a broadband test satellite', 'form', 1, 'xun'],
+  // no picture from a usable source
+  ['taiji-1-form', 'a gravitational-wave technology test satellite', 'form', 1, 'yco'],
+  // no picture from a usable source
+  ['yinhe-1-form', 'a broadband test satellite', 'form', 1, 'yqo'],
+  // no picture from a usable source
+  // no picture from a usable source
+  ['haishao-1-form', 'an ocean-observation satellite', 'form', 1, '1bzi'],
+  // no picture from a usable source
+  ['goumang-form', 'a carbon-monitoring satellite', 'form', 1, '155u'],
+  // no picture from a usable source
+  ['beijing-3b-form', 'a large commercial imaging satellite', 'form', 1, '15cj'],
+  // no picture from a usable source; GCAT gives all six 2.5 to 11 kg boxes of 0.1 to 0.3 m with no wings
+  ['cn-pico-box-form', 'a Chinese picosatellite', 'form', 1, 'soe 1 2vx 1qt 32 33s'],
+  // no picture from a usable source; GCAT gives all five about 50 kg, 0.5 m long, 0.3 to 0.5 m across, about 1 m span; PAYLOAD B (2021-076): GCAT gives a 50 kg CAST test satellite, 0.5 / 0.5 / 1.0 m, Box + 2 Pan
+  ['cn-smallsat-50kg-form', 'a 50 kg Chinese smallsat', 'form', 1, '11w9 7aa v8 1 4tv 1'],
+  // no picture from a usable source
+  ['beijing-1-form', 'a DMC microsatellite', 'form', 1, 'mai'],
+  // no picture from a usable source
+  ['longjiang-3-form', 'a HIT small satellite', 'form', 1, '17vu'],
+  // no picture from a usable source
+  ['qiankun-1-form', 'a flat-box small satellite', 'form', 1, '18b2'],
+  // no picture from a usable source
+  ['dear-5-form', 'a 300 kg commercial satellite', 'form', 1, '1fr2'],
+  // no picture from a usable source; YUXING-3 06 (2026-052): GCAT gives a 50 kg MOFANG YX3 box (its 1.5 / 1.0 / 1.5 m reads as a placeholder for a 50 kg craft), so it takes this 40 to 50 kg cube form
+  ['shikongxing-form', 'a 40 kg cube satellite', 'form', 1, '1epc 1x3'],
+  // no picture from a usable source
+  ['naxing-3-form', 'a university nanosatellite', 'form', 1, '1ab1'],
+  // no picture from a usable source; GCAT names 2021-091D JTSY
+  ['jtsy-form', 'a 100 kg test satellite', 'form', 1, '121y'],
+  // no picture from a usable source; GCAT names 2023-189A Tianyan-16
+  ['tianyan-16-form', 'an MN50-bus satellite', 'form', 1, '1952'],
+  // no picture from a usable source
+  ['lingqiao-form', 'a university communications test satellite', 'form', 1, 'uyw'],
+  // no picture from a usable source
+  ['bnu-1-form', 'a 16 kg university smallsat', 'form', 1, 'ycx'],
+  // no picture from a usable source
+  ['taurus-1-form', 'a 3U cubesat with a drag sail', 'form', 1, 'ycy'],
+  // no picture from a usable source
+  ['beijing-3-form', 'a large commercial imaging satellite', 'form', 1, '11or'],
+  // no picture from a usable source
+  ['tianping-2a-form', 'a calibration smallsat', 'form', 1, '148p'],
+  // no picture from a usable source
+  ['xingyun-vdes-form', 'a maritime data satellite', 'form', 1, '164c'],
+  // no picture from a usable source
+  ['enshi-form', 'a 10 kg cubesat', 'form', 1, '1e4i'],
+  // no picture from a usable source
+  ['yinhe-8-form', 'a flat-panel broadband test satellite', 'form', 1, '18b4'],
+  // no picture from a usable source
+  ['hongkou-fuxing-form', 'a 100 kg broadband smallsat', 'form', 1, '18b6'],
+  // no picture from a usable source
+  ['cx-26-form', 'a 10 tonne satellite of unstated role', 'form', 1, '1hzo'],
+  // no picture from a usable source; GCAT names 68412 on the IMICAS Qingzhou bus (its catalogue name is XINZHENGCHENG-01)
+  ['qingzhou-proto-form', 'a cargo-spacecraft prototype', 'form', 1, '1gsc'],
+  // no picture from a usable source
+  ['xzc-01-form', 'a 100 kg drum-shaped test satellite', 'form', 1, '1gse'],
+  // no picture from a usable source; GCAT does not name its maker
+  ['tianshi-01-form', 'a 100 kg box satellite', 'form', 1, '1gsf'],
+  // no picture from a usable source; GCAT names 2024-110A TEE-01B, CGSTL, JL1GF4 bus
+  ['tee-01b-form', 'a 112 kg test satellite', 'form', 1, '1ab0'],
+  // no picture from a usable source; GCAT names them Qianfan DTC 01 (SECM) and Zhongguo Yidong 02 (GalaxySpace), both 300 kg, 0.3 / 3.0 / 10 m, Box+pan
+  ['dtc-test-form', 'a direct-to-cell test satellite', 'form', 1, '1hls 1'],
+  // no picture from a usable source; GCAT names 2023-005C the Apstar 6E PKM, CAST YT-PKM
+  ['yt-pkm-form', 'a kick stage', 'form', 1, '16s7'],
+  // the public catalogue names say only that these objects belong to a Yaogan launch; GCAT has no entry for them, so the form makes no claim on maker, size or role
+  ['yaogan-military-form', 'a Chinese military satellite', 'form', 1, '261r 1 1 1 1 2 3i 1 1 6d 1 1 3d 1 1 1 1 1'],
   // models/cn-gov (familyroutes): end
 ];
 

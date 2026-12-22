@@ -2381,7 +2381,7 @@ export const COPY = {
       ],
       [
         "Um mapa sobre um modelo",
-        "Planetas e luas são globos vestidos com mapas feitos de imagens de sondas, alguns suavizados por um artista. As espaçonaves são modelos 3D, a maioria de arquivos publicados pela NASA. A luz sobre eles é calculada para o momento mostrado."
+        "Planetas e luas são globos vestidos com mapas feitos de imagens de sondas, alguns suavizados por um artista. As espaçonaves são modelos 3D: os arquivos publicados pela NASA quando existem, e modelos nossos feitos a partir de medidas e imagens publicadas. Cada cartão diz qual. A luz sobre eles é calculada para o momento mostrado."
       ],
       [
         "Uma concepção artística",

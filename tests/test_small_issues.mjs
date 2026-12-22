@@ -184,7 +184,7 @@ const tour = (id) => TOURS.find((t) => t.id === id);
   const R = COPY.realLook;
   check(R && R.title === 'Is this what space looks like?' && R.kinds.length === 3, 'the card has its question and three kinds of picture');
   const words = [R.lead, ...R.kinds.flat(), R.foot].join(' ').split(/\s+/).length;
-  check(words <= 170, `it is short (${words} words)`);
+  check(words <= 190, `it is short (${words} words)`); // 170 until merge train batch 6, whose lead-decided Sources sentence (own builds, each card says which) adds 14 words
   check(/R\.kinds/.test(src('site/js/ui/status.js')) && /sr-status__look/.test(src('site/js/ui/status.js')), 'the Sources sheet draws it');
   // Each sentence against the tree.
   const { NEBULAE } = await import(join(JS, 'data/nebulae.js'));
@@ -194,8 +194,13 @@ const tour = (id) => TOURS.find((t) => t.id === id);
   check(heroYaml.length >= 20 && heroYaml.every((f) => /\nsources:\n  - /.test(src(`registry/deepsky-heroes/${f}`))), `"3D models built from published measurements": ${heroYaml.length} hero profiles, each with its sources`);
   const models = src('registry/models.yaml');
   const real = [...models.matchAll(/^  - \{id: [\w-]+, file: site\/models\/[^\n]*$/gm)].map((m) => m[0]);
-  const nasa = real.filter((r) => /nasa/i.test(r)).length;
-  check(real.length >= 60 && nasa / real.length > 0.5, `"most from NASA's published files": ${nasa} of ${real.length} model files name NASA as their source`);
+  // merge train batch 6 (lead decision, 22 Dec 2026): no share of NASA files is claimed any more, since any fraction goes stale as builds land.
+  // The sentence says "NASA's published files where they exist, and our own builds ... Each card says which": so every model file either
+  // names NASA, is an agency's own file (origin: official), or is one of ours whose kind the card states (built from dimensions, renders, or illustrative).
+  const said = (r) => /nasa/i.test(r) || /origin: official\b/.test(r) || /kind: (built-from-dimensions|built-from-renders|built|illustrative)\b/.test(r) || /origin: built\b/.test(r);
+  const unsaid = real.filter((r) => !said(r)).map((r) => r.match(/id: ([\w-]+)/)[1]);
+  check(real.length >= 60 && unsaid.length === 0, `"NASA's published files where they exist, and our own builds": ${unsaid.length} of ${real.length} model files are neither NASA's, an agency's own, nor a build whose kind a card states (${unsaid.slice(0, 8).join(', ')})`);
+  check(!/most from NASA/.test(JSON.stringify(R)), 'the Sources sheet no longer says "most from NASA"');
   check(/Artist.s impression/.test(src('site/js/scene/systems.js')) && existsSync(join(JS, 'scene/exoface.js')), '"imagined ... and their cards say so": a faced exoplanet\'s line begins "Artist\'s impression"');
   check(/artist/i.test(JSON.stringify(COPY.worldFace || {})), '"some of them smoothed by an artist": the world-face notes say which maps are an artist\'s');
 }

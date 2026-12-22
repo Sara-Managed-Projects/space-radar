@@ -2392,7 +2392,7 @@ export const COPY = {
       ],
       [
         "Eine Karte auf einem Modell",
-        "Planeten und Monde sind Kugeln mit Karten, die aus Bildern von Raumsonden gemacht sind, manche davon von einem Künstler geglättet. Raumfahrzeuge sind 3D-Modelle, die meisten aus den veröffentlichten Dateien der NASA. Das Licht darauf ist für den gezeigten Moment berechnet."
+        "Planeten und Monde sind Kugeln mit Karten, die aus Bildern von Raumsonden gemacht sind, manche davon von einem Künstler geglättet. Raumfahrzeuge sind 3D-Modelle: die veröffentlichten Dateien der NASA, wo es sie gibt, und eigene Nachbauten nach veröffentlichten Maßen und Bildern. Jede Karte sagt, welches. Das Licht darauf ist für den gezeigten Moment berechnet."
       ],
       [
         "Eine künstlerische Darstellung",
