@@ -422,7 +422,7 @@ export const FAMILIES = [
   ['korsat', 'a South Korean military reconnaissance satellite (KORSAT)', 'form', 1, '193z rh 299 yt 21z'],
   ['aerospacelab-vsp', 'a small satellite on the VSP bus (Aerospacelab)', 'form', 1, '19mc b 1 1 5vv'],
   ['jackal', 'a Jackal autonomous orbital vehicle (True Anomaly)', 'form', 1, '19mf 7 2i4 54a'],
-  ['apex-aries', 'a satellite on the Aries bus (Apex)', 'form', 1, '19mh 8am'],
+  ['apex-aries', 'a satellite on the Aries bus (Apex)', 'dimensions', 1, '19mh 8am'],
   ['astrosat-1000', 'an Astrosat-1000 imaging satellite', 'form', 1, 'x6l js 2ph'],
   ['aist-2t', 'a Russian AIST-2T stereo imaging satellite', 'form', 1, '1fw5 1'],
   // big-2 (2026-12-22): Chinese craft of 200 kg and more still generic; all forms
@@ -432,7 +432,7 @@ export const FAMILIES = [
   ['yinhe-flat', 'a Chinese flat-panel broadband test satellite (Galaxy Space)', 'form', 1, '18b4'],
   ['sast-test-500', 'a Chinese SAST experimental satellite', 'form', 1, '17bx'],
   ['cast3000e-test', 'a Chinese CAST-3000E experimental satellite', 'form', 1, '11or'],
-  ['chase', 'a Chinese solar telescope satellite (CHASE)', 'form', 1, '121w'],
+  ['chase', 'CHASE (Xihe)', 'dimensions', 0, '121w'],
   ['sdgsat-1', 'a Chinese Earth-science satellite (SDGSAT-1)', 'form', 1, '123v'],
   ['tecms', 'a Chinese technology test satellite (TECMS)', 'form', 1, '155u'],
   ['beijing-3b', 'a Chinese commercial imaging satellite (Beijing-3B)', 'form', 1, '15cj'],
