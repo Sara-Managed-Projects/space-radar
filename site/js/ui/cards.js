@@ -3204,6 +3204,7 @@ function moreSections(record, ctx, m, passInfo, rows, time, namedAbove, opts) {
     pick(meta(record), 'sourceNote') ? el('p', 'sr-card__source', String(pick(meta(record), 'sourceNote'))) : null,
     // A rover that still drives: which of NASA's waypoints it stands at, by sol and day.
     positionAsOfLine(record) ? el('p', 'sr-card__source', positionAsOfLine(record)) : null,
+    modelCreditsBox(record),
   ]));
 
   // How we know (internal spec 0076 W1-c): the legend of the honesty line's words, last, straight above
@@ -3215,6 +3216,20 @@ function moreSections(record, ctx, m, passInfo, rows, time, namedAbove, opts) {
   if (truthHead) truthHead.addEventListener('click', () => { if (truthHead.getAttribute('aria-expanded') === 'true') truth.fill(); });
 
   return more;
+}
+
+/**
+ * The drawn model's own credit and its open sources (ui/modelcredits.js, site/data/model-credits.json), filled when the
+ * table arrives: the owner's licence rule of 22 Dec 2026 credits every open source wherever a model appears. Null when no
+ * file is drawn for this record.
+ */
+function modelCreditsBox(record) {
+  let entry = null;
+  try { entry = realModelFor(record); } catch { entry = null; }
+  if (!entry || !entry.file) return null;
+  const box = el('div', 'sr-card__modelcredits');
+  import('./modelcredits.js').then((mod) => mod.fillCredits(box, entry.file, COPY.card, el)).catch(() => { /* the card is whole without it */ });
+  return box;
 }
 
 /**

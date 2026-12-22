@@ -3146,6 +3146,20 @@ html.sr-trip-mode .sr-scenenote { display: none; }
   text-decoration: underline;
 }
 
+/* The drawn model's credit and its open sources (ui/modelcredits.js), under "Sources for this record". */
+.sr-card__modelsources {
+  margin: 0 0 var(--sp-2);
+  padding: 0 0 0 var(--sp-4);
+  font-size: var(--sr-fs-sm);
+  line-height: 18px;
+  color: var(--sr-text-dim);
+}
+
+.sr-card__modelsources a {
+  color: var(--sr-text-soft);
+  text-decoration: underline;
+}
+
 
 /* The tracked object's HUD (spec 0047, ui/hud.js) ---------------------------------------------- */
 

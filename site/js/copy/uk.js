@@ -654,6 +654,8 @@ export const COPY = {
   },
   "card": {
     "photoCredit": "{credit} · {licence}",
+    "modelCredit": "Модель: {credit} · {licence}",
+    "modelSources": "Відкриті знімки й сторінки, за якими її малювали або з якими звіряли:",
     "close": "Закрити",
     "closeTitle": "Закрити цю картку (Escape)",
     "it": "Це",

@@ -645,6 +645,8 @@ export const COPY = {
   },
   "card": {
     "photoCredit": "{credit} · {licence}",
+    "modelCredit": "模型：{credit} · {licence}",
+    "modelSources": "绘制或比对时参考的开放图片和页面：",
     "close": "关闭",
     "closeTitle": "关闭这张卡片（Esc）",
     "it": "它",

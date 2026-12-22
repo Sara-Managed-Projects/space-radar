@@ -652,6 +652,8 @@ export const COPY = {
   },
   "card": {
     "photoCredit": "{credit} · {licence}",
+    "modelCredit": "מודל: {credit} · {licence}",
+    "modelSources": "תמונות ודפים פתוחים שלפיהם צויר או שאליהם הושווה:",
     "close": "סגירה",
     "closeTitle": "סגירת הכרטיס הזה (Escape)",
     "it": "זה",

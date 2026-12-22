@@ -3871,6 +3871,60 @@ def check_model_kind(m: dict, where: str) -> None:
         fail(where, "`modified:` of a generated model must say whether a mirror or symmetry pass was made (\"no mirror pass\" is an answer)")
 
 
+def check_model_licence() -> None:
+    """The owner's licence rule (22 Dec 2026, scripts/model_licence.py): every `real_models` row says whether its file may
+    appear in a Pro or Ultra feature (`paid_ok:`, `paid_why:`), and the two agree with what its kind and licence say; the
+    files that may not are exactly the ones the map leaves out of every paid export (site/js/data/safe.js SAFE.modelFiles,
+    held by ui/mapapi.js during srMap.record and srMap.picture and refused by srMap.offline.keep); every row has a credit;
+    and no row cites a source that is not open beyond the shrinking baseline (scripts/model_licence_baseline.txt)."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import model_licence as ml
+    rows = (load("models.yaml").get("real_models") or [])
+    blocked = set()
+    citing = set()
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        where = f"models.yaml[real_models/{r.get('id')}]"
+        try:
+            cls = ml.file_class(r)
+        except ValueError as e:
+            fail(where, f"{e}: add the licence's class to scripts/model_licence.py before the row ships")
+            continue
+        if r.get("paid_ok") is not ml.PAID_OK[cls] or r.get("paid_why") != cls:
+            fail(where, f"`paid_ok: {str(ml.PAID_OK[cls]).lower()}, paid_why: {cls}` is what its kind and licence say "
+                        f"(it has paid_ok: {r.get('paid_ok')!r}, paid_why: {r.get('paid_why')!r}); scripts/model_licence.py derives them")
+        if not str(r.get("credit") or "").strip():
+            fail(where, "no `credit:` -- every model is credited wherever it appears")
+        if r.get("paid_ok") is False:
+            blocked.add(str(r.get("file") or "").rsplit("/", 1)[-1])
+        if ml.non_open_citations(r):
+            citing.add(str(r.get("id")))
+    safe_js = (ROOT / "site" / "js" / "data" / "safe.js").read_text(encoding="utf-8")
+    m = re.search(r"modelFiles:\s*Object\.freeze\(\[([^\]]*)\]\)", safe_js)
+    listed = set(re.findall(r"'([^']+)'", m.group(1))) if m else set()
+    if listed != blocked:
+        fail("site/js/data/safe.js", f"SAFE.modelFiles must be exactly the files whose row says paid_ok: false, so no paid "
+                                     f"export draws one: missing {sorted(blocked - listed)}, extra {sorted(listed - blocked)}")
+    text = (ROOT / "scripts" / "model_licence_baseline.txt").read_text(encoding="utf-8")
+    base = {ln.strip() for ln in text.splitlines() if ln.strip() and not ln.startswith("#")}
+    for rid in sorted(citing - base):
+        fail(f"models.yaml[real_models/{rid}]", "cites a source that is not open (Gunter's Space Page or ESA eoPortal): cite the "
+                                                "operator, Wikipedia/Commons, NASA, ESA's main site, GCAT or Launch Library instead")
+    for rid in sorted(base - citing):
+        fail("scripts/model_licence_baseline.txt", f"`{rid}` no longer cites a non-open source: remove it from the baseline")
+    for name, label in (("geo-buses.yaml", "geo-buses.yaml \"by\": \"gunter\" cites"), ("rockets.yaml", "rockets.yaml non-open mentions")):
+        cap = re.search(re.escape(label) + r":\s*(\d+)", text)
+        body = (REG / name).read_text(encoding="utf-8")
+        n = len(re.findall(r'"by": "gunter"', body)) if name == "geo-buses.yaml" else sum(len(p.findall(body)) for _, p in ml.NON_OPEN_SOURCES)
+        if not cap:
+            fail("scripts/model_licence_baseline.txt", f"no ceiling line for {label}")
+        elif n > int(cap.group(1)):
+            fail(name, f"{n} {label.split(' ', 1)[1]}, over the ceiling of {cap.group(1)}: no new non-open citation")
+        elif n < int(cap.group(1)):
+            fail("scripts/model_licence_baseline.txt", f"{label} is {n} now: lower its ceiling from {cap.group(1)} to {n}")
+
+
 ASSET_SOURCE_FIELDS = ("id", "name", "match", "url", "licence", "licence_read", "licence_url", "account", "cost")
 
 
@@ -5569,6 +5623,7 @@ def main() -> int:
     systems = check_systems()
     generated_systems = check_generated_systems()
     check_asset_sources()
+    check_model_licence()
     budgets = check_budgets()
     audio = check_audio()
     check_autopilot({l.get("id") for l in layers})

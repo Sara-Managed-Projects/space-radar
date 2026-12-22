@@ -759,6 +759,8 @@ export const COPY = {
   },
   "card": {
     "photoCredit": "{credit} · {licence}",
+    "modelCredit": "Modell: {credit} · {licence}",
+    "modelSources": "Offene Bilder und Seiten, nach denen es gezeichnet oder mit denen es verglichen wurde:",
     "close": "Schließen",
     "closeTitle": "Diesen Steckbrief schließen (Esc)",
     "it": "Es",

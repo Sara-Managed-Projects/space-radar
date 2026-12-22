@@ -762,6 +762,8 @@ export const COPY = {
   },
   "card": {
     "photoCredit": "{credit} · {licence}",
+    "modelCredit": "Modèle : {credit} · {licence}",
+    "modelSources": "Images et pages libres d’après lesquelles il a été dessiné ou avec lesquelles il a été comparé :",
     "close": "Fermer",
     "closeTitle": "Fermer cette fiche (Échap)",
     "it": "Ceci",

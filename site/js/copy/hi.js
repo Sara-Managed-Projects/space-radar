@@ -646,6 +646,8 @@ export const COPY = {
   },
   "card": {
     "photoCredit": "{credit} · {licence}",
+    "modelCredit": "मॉडल: {credit} · {licence}",
+    "modelSources": "खुले चित्र और पन्ने, जिनसे इसे बनाया गया या जिनसे इसकी तुलना की गई:",
     "close": "बंद करें",
     "closeTitle": "यह कार्ड बंद करें (Escape)",
     "it": "यह",

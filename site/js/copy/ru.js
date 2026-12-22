@@ -660,6 +660,8 @@ export const COPY = {
   },
   "card": {
     "photoCredit": "{credit} · {licence}",
+    "modelCredit": "Модель: {credit} · {licence}",
+    "modelSources": "Открытые снимки и страницы, по которым её рисовали или с которыми сверяли:",
     "close": "Закрыть",
     "closeTitle": "Закрыть карточку (Esc)",
     "it": "Это",

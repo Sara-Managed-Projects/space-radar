@@ -61,6 +61,8 @@ jobs:
       # list of spacecraft.
       - name: The colour-keys mirror matches the registry (spec 0026 req 11)
         run: python3 scripts/gen_colorkeys_js.py --check
+      - name: "The models' open-source credits (site/data/model-credits.json and CREDITS.md) match registry/models.yaml"
+        run: python3 scripts/gen_model_credits.py --check
       - name: The black-body colour table's mirror matches the registry (internal #279)
         run: python3 scripts/gen_blackbody_js.py --check
       - name: The layers mirror matches the registry (spec 0026 req 8)
@@ -929,6 +931,8 @@ jobs:
         run: node tests/test_mapapi.mjs
       - name: "The commercial-safe view: off by default, every layer, hero, model and voice it leaves out is real, and every hook reads it"
         run: node tests/test_safe.mjs
+      - name: "The model licence rule: paid_ok files are left out of every paid export and offline pack, and the card credits each model's open sources"
+        run: node tests/test_model_licence.mjs
       - name: Two bright things close together in your sky, worked out in a worker (internal #359)
         run: node tests/test_conjunctions.mjs
       - name: One true sentence on the home (public #395, #450)
