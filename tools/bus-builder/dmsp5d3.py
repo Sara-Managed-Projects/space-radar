@@ -53,7 +53,7 @@ def build(wings=True):
         n = V((math.cos(t), 0, -math.sin(t)))
         v = V((0, 1, 0))
         u = unit(np.cross(v, n))
-        R = np.column_stack([u, n, v])
+        R = np.column_stack([-u, n, v])  # right-handed, so the back faces keep their winding
         boom(m, [(0, -SY / 2, 0.2), (0, -SY / 2 - 0.6, 0.2), (0.3, -SY / 2 - 0.9, 0.2)], r=0.05, col=SILVER_D, label="array-mast")
         pw, pl = 1.0, 1.1
         c0 = V((0.45, -SY / 2 - 0.9, 0.2))
