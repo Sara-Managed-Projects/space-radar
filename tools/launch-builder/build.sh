@@ -9,7 +9,7 @@ export PATH=$HOME/space-radar-handoff/seed/bin:$PATH
 : "${GLTFKIT:?set GLTFKIT to a directory whose node_modules holds @gltf-transform/core, extensions, functions and meshoptimizer}"
 OUT="${OUT:-$HERE/out}"
 mkdir -p "$OUT"
-for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long-march-2c long-march-2d long-march-3b ariane-62 ariane-64 vulcan-vc2s vulcan-vc4s h3-22 h3-30 soyuz-2-fregat vulcan-vc4l ariane-62-block-2 ariane-64-block-2 h3-24}; do
+for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long-march-2c long-march-2d long-march-3b ariane-62 ariane-64 vulcan-vc2s vulcan-vc4s h3-22 h3-30 soyuz-2-fregat vulcan-vc4l ariane-62-block-2 ariane-64-block-2 h3-24 eris-block-1 zero stoke-nova long-march-10a astra-rocket-4 gaganyaan-tv-d1 callisto hyimpulse-sl1}; do
   case $m in
     falcon9) py=falcon.py; id=falcon9-launch ;;
     falcon-heavy) py=falcon.py; id=falcon-heavy-launch ;;
@@ -31,6 +31,14 @@ for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long
     h3-22) py=h3.py; id=h3-22-launch ;;
     h3-30) py=h3.py; id=h3-30-launch ;;
     soyuz-2-fregat) py=soyuz2.py; id=soyuz-2-fregat-launch ;;
+    eris-block-1) py=newcomer_more.py; id=eris-block-1-launch ;;
+    zero) py=newcomer_more.py; id=zero-launch ;;
+    stoke-nova) py=newcomer_more.py; id=stoke-nova-launch ;;
+    long-march-10a) py=newcomer_more.py; id=long-march-10a-launch ;;
+    astra-rocket-4) py=newcomer_more.py; id=astra-rocket-4-launch ;;
+    gaganyaan-tv-d1) py=newcomer_more.py; id=gaganyaan-tv-d1-launch ;;
+    callisto) py=newcomer_more.py; id=callisto-launch ;;
+    hyimpulse-sl1) py=newcomer_more.py; id=hyimpulse-sl1-launch ;;
     *) echo "unknown rocket $m" >&2; exit 2 ;;
   esac
   python3 "$HERE/$py" "$OUT" "$m"

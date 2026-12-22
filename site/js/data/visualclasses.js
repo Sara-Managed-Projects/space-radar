@@ -826,7 +826,15 @@ export const VISUAL_CLASSES = [
 "vulcan-vc4l-launch",
 "ariane-62-block-2-launch",
 "ariane-64-block-2-launch",
-"h3-24-launch"
+"h3-24-launch",
+"eris-block-1-launch",
+"zero-launch",
+"stoke-nova-launch",
+"long-march-10a-launch",
+"astra-rocket-4-launch",
+"gaganyaan-tv-d1-launch",
+"callisto-launch",
+"hyimpulse-sl1-launch"
 ],
 "model_kinds": [
 "rocket-upper-stage",
@@ -900,6 +908,14 @@ export const VISUAL_CLASSES = [
 "epsilon-s",
 "sslv",
 "hyperbola-3",
+"eris-block-1",
+"zero",
+"stoke-nova",
+"long-march-10a",
+"astra-rocket-4",
+"gaganyaan-tv-d1",
+"callisto",
+"hyimpulse-sl1",
 "small-commercial-orbital"
 ],
 "layers": [
