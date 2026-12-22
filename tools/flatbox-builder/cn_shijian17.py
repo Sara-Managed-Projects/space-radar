@@ -45,7 +45,7 @@ def build():
     shell = k.lib.lathe(c, -n, prof, 30)
     m.add("shell", "body", "#ECEDEF", (shell[0], shell[1][:, ::-1]))
     m.add("shell-in", "body", "#D2D5D8", k.lib.lathe(c + n * 0.01, -n, prof, 30))
-    seams = [k.rod(c - n * 0.45 * (i / 6) ** 2 + (math.cos(t) * u + math.sin(t) * v) * 1.05 * i / 6, c - n * 0.45 * ((i + 1) / 6) ** 2 + (math.cos(t) * u + math.sin(t) * v) * 1.05 * (i + 1) / 6, 0.008, 3)
+    seams = [k.rod(c - n * 0.45 * (i / 6) ** 2 + (math.cos(t) * u + math.sin(t) * v) * 1.05 * i / 6, c - n * 0.45 * ((i + 1) / 6) ** 2 + (math.cos(t) * u + math.sin(t) * v) * 1.05 * (i + 1) / 6, 0.008, 5)
              for t in [j * math.pi / 4 for j in range(8)] for i in range(6)]
     seams += [k.torus(c - n * 0.45 * (i / 6) ** 2, -n, 1.05 * i / 6 + 0.004, 0.008, 28, 3) for i in (2, 4, 6)]
     m.add("shell-seam", "body", "#B9BEC6", k.merge(seams))

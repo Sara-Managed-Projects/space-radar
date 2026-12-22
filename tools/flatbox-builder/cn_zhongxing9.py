@@ -26,10 +26,10 @@ OSR_BLUE = "#AFC3D6"
 def build():
     m = k.Model(FILE_ID)
     zf = SZ / 2
-    k.gp.blanket_box(m, SX, SY, SZ, k.GOLD, patch=(k.GOLD_L, k.GOLD_D), seed=141, seams=(3, 5))
-    k.gp.radiators(m, SX, SY, SZ, face=OSR_BLUE, tiles=(5, 10))
+    k.blanket_box(m, SX, SY, SZ, k.GOLD, patch=(k.GOLD_L, k.GOLD_D), seed=141, seams=(3, 5), rails=False)
+    k.radiators(m, SX, SY, SZ, face=OSR_BLUE, tiles=(5, 10))
     k.aft_light(m, SX, SY, SZ, engine_r=(0.08, 0.3, 0.7), ring=0.55)
-    k.gp.earth_deck(m, SX, SY, SZ, k.GOLD, horns=((0.45, -0.6, 2, 2),), omnis=((-0.7, -0.9), (0.7, -0.9)), sensor=(0.0, -0.95))
+    k.earth_deck(m, SX, SY, SZ, k.GOLD, horns=((0.45, -0.6, 2, 2),), omnis=((-0.7, -0.9), (0.7, -0.9)), sensor=(0.0, -0.95))
     # the deck reflector, tilted east, on a tower
     m.add("deck-tower", "foil", k.GOLD_D, k.lib.box((0.0, 0.2, zf + 0.4), (0.9, 0.8, 0.8), crinkle=0.02, seed=9, div=0.25))
     k.gp.reflector(m, "deck-reflector", (0.0, 0.5, zf + 1.1), (0, 0.45, 0.89), 1.0, 1.0, 0.2, up=(1, 0, 0), arm_from=(0.0, 0.3, zf + 0.8), feed=False, ribs=8)
@@ -39,6 +39,7 @@ def build():
     pl = round(((SPAN - SX) / 2 - 0.05 - 0.4 - 1.0 - 3 * 0.07) / 4, 2)
     for sgn in (-1, 1):
         k.cross_wing(m, sgn, sgn * (SX / 2 + 0.05), 4, pl, 2.4, (5, 7), at=1, yoke=1.0, sada=0.4)
+    k.open_arm_ends(m)
     return palette(m, {**FOLDS})
 
 
