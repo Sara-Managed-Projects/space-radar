@@ -728,7 +728,15 @@ export const VISUAL_CLASSES = [
 "vulcan-vc4l-launch",
 "ariane-62-block-2-launch",
 "ariane-64-block-2-launch",
-"h3-24-launch"
+"h3-24-launch",
+"vulcan-vc6l-launch",
+"delta-iv-heavy-launch",
+"proton-m-launch",
+"angara-a5-launch",
+"angara-12-launch",
+"minotaur-i-launch",
+"minotaur-iv-launch",
+"firefly-alpha-launch"
 ],
 "model_kinds": [
 "rocket-upper-stage",

@@ -24,7 +24,9 @@ const SECOND = ['electron-launch', 'long-march-2c-launch', 'long-march-2d-launch
   'vulcan-vc2s-launch', 'vulcan-vc4s-launch', 'h3-22-launch', 'h3-30-launch', 'soyuz-2-fregat-launch'];
 // `-f subject=sheets3`: the third batch (internal #409): the held variants and the Vulcan's paint.
 const THIRD = ['vulcan-vc2s-launch', 'vulcan-vc4s-launch', 'vulcan-vc4l-launch', 'ariane-62-block-2-launch', 'ariane-64-block-2-launch', 'h3-24-launch'];
-const MODELS = want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2));
+// `-f subject=sheets7`: the seventh batch (internal #409): Vulcan VC6L, Delta IV Heavy, Proton-M, Angara A5 and 1.2, Minotaur I and IV, Firefly Alpha Block 2.
+const SEVENTH = ['vulcan-vc6l-launch', 'delta-iv-heavy-launch', 'proton-m-launch', 'angara-a5-launch', 'angara-12-launch', 'minotaur-i-launch', 'minotaur-iv-launch', 'firefly-alpha-launch'];
+const MODELS = want === 'sheets7' ? SEVENTH : want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2), SEVENTH);
 
 if (want !== 'map' && want !== 'pad' && want !== 'liftoff') {
   try {
@@ -93,7 +95,7 @@ if (want !== 'map' && want !== 'pad' && want !== 'liftoff') {
   } catch (e) { out.problems.push('sheets: ' + (e && e.stack || e)); }
 }
 
-if (want !== 'sheets' && want !== 'sheets2' && want !== 'sheets3' && want !== 'pad' && want !== 'liftoff') {
+if (want !== 'sheets' && want !== 'sheets2' && want !== 'sheets3' && want !== 'sheets7' && want !== 'pad' && want !== 'liftoff') {
   try {
     const RM = await import(urlOf('./js/scene/realmodels.js'));
     sr.setLayerOn('launches', true);

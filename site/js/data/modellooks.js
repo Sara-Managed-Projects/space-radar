@@ -5,6 +5,8 @@
 
 /** The look each file is drawn in, where its row states one (scene/pbr.js lookOf decides the rest). */
 export const MODEL_LOOKS = {
+  "angara-12-launch.glb": "pbr",
+  "angara-a5-launch.glb": "pbr",
   "ariane-62-block-2-launch.glb": "pbr",
   "ariane-62-launch.glb": "pbr",
   "ariane-64-block-2-launch.glb": "pbr",
@@ -37,6 +39,7 @@ export const MODEL_LOOKS = {
   "cz2d-stage2.glb": "pbr",
   "cz4-stage3.glb": "pbr",
   "dampe.glb": "pbr",
+  "delta-iv-heavy-launch.glb": "pbr",
   "delta2-stage.glb": "pbr",
   "earthcare.glb": "pbr",
   "electron-launch.glb": "pbr",
@@ -46,6 +49,7 @@ export const MODEL_LOOKS = {
   "falcon9-stage2.glb": "pbr",
   "falcon9-upper.glb": "pbr",
   "fengyun-2.glb": "pbr",
+  "firefly-alpha-launch.glb": "pbr",
   "formosat-7.glb": "pbr",
   "fregat.glb": "pbr",
   "gaofen-1.glb": "pbr",
@@ -77,6 +81,8 @@ export const MODEL_LOOKS = {
   "meteosat-msg.glb": "pbr",
   "metop-sg-a.glb": "pbr",
   "midori-2.glb": "pbr",
+  "minotaur-i-launch.glb": "pbr",
+  "minotaur-iv-launch.glb": "pbr",
   "msl-descent-stage.glb": "pbr",
   "msl-entry.glb": "pbr",
   "mtg-i.glb": "pbr",
@@ -88,6 +94,7 @@ export const MODEL_LOOKS = {
   "proba-3-csc.glb": "pbr",
   "proba-3-osc.glb": "pbr",
   "proba-v.glb": "pbr",
+  "proton-m-launch.glb": "pbr",
   "pslv-ps4.glb": "pbr",
   "qps-sar.glb": "pbr",
   "r7-8k72k.glb": "pbr",
@@ -112,6 +119,7 @@ export const MODEL_LOOKS = {
   "vulcan-vc2s-launch.glb": "pbr",
   "vulcan-vc4l-launch.glb": "pbr",
   "vulcan-vc4s-launch.glb": "pbr",
+  "vulcan-vc6l-launch.glb": "pbr",
   "worldview-3.glb": "pbr",
   "xrism.glb": "pbr",
   "zenit2-stage2.glb": "pbr"

@@ -2144,6 +2144,29 @@ none was traced, copied or shipped. Built from public references.
 with United Launch Alliance, ArianeGroup and JAXA as the makers. None of them endorses this work.
 <!-- internal #409, batch 3: end -->
 
+<!-- internal #409, batch 7: begin -->
+## 3c-launchers-7. Eight more launchers: Delta IV Heavy, Proton-M, Angara, Minotaur, Alpha Block 2 and the Vulcan VC6L (2026-12-22)
+
+Internal issue #409, seventh batch. Eight files built by Space Radar in code (`tools/launch-builder/heavy_more.py`, and
+`vulcan.py` for the VC6L). The pictures listed in each row of `registry/models.yaml` were looked at only; none was traced,
+copied or shipped. Built from public references. Firefly Alpha Block 2 has not flown: its stations are Block 1's, stretched
+as Firefly published. No lettering, flag or logo is drawn.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `vulcan-vc6l-launch.glb` | Vulcan Centaur with six GEM 63XL and the long fairing | as the VC4L: ULA's and Wikipedia's figures; NASA's and the U.S. Space Force's photographs (public domain) | 165 KB |
+| `delta-iv-heavy-launch.glb` | Delta IV Heavy: three orange Common Booster Cores, the white second stage and 5 m fairing | Wikipedia's figures; Tomáš Hruška's scale drawing (public domain) | 71 KB |
+| `proton-m-launch.glb` | Proton-M: the silver core with six outboard tanks, the lattice interstage, the 4.35 m fairing | Wikipedia's figures; photographs by alexpgp (CC BY-SA 2.0) and Pavel Kolotilov (CC BY-SA 3.0) | 76 KB |
+| `angara-a5-launch.glb` | Angara A5: five URM-1 with black aft ends, the wider URM-2, the fairing | Wikipedia's figures; Niklitov's photograph of a model (CC BY-SA 4.0) and Andrei Morgunov's launch photograph (CC BY 4.0) | 56 KB |
+| `angara-12-launch.glb` | Angara 1.2: one URM-1 and the wider URM-2 under the fairing | Wikipedia's figures; as the Angara A5 | 35 KB |
+| `minotaur-i-launch.glb` | Minotaur I: the olive Minuteman first stage, the tan SR19, the white upper stages and fairing | Wikipedia's figures; NASA's photograph (public domain) | 46 KB |
+| `minotaur-iv-launch.glb` | Minotaur IV: four white solid stages, the 2.34 m fairing | Wikipedia's figures; the U.S. Space Force's photograph (public domain) | 28 KB |
+| `firefly-alpha-launch.glb` | Firefly Alpha Block 2: four Reaver, the dark interstage band, the white finish | Firefly's figures and its Flight 7 photograph, looked at only | 57 KB |
+
+**Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
+with United Launch Alliance, Khrunichev, Northrop Grumman and Firefly Aerospace as the makers. None of them endorses this work.
+<!-- internal #409, batch 7: end -->
+
 <!-- models/cn-gov: begin -->
 ## 3c-cn-gov. Chinese government, science and experimental satellites built in code (2026-12-21)
 

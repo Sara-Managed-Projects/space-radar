@@ -9,7 +9,7 @@ export PATH=$HOME/space-radar-handoff/seed/bin:$PATH
 : "${GLTFKIT:?set GLTFKIT to a directory whose node_modules holds @gltf-transform/core, extensions, functions and meshoptimizer}"
 OUT="${OUT:-$HERE/out}"
 mkdir -p "$OUT"
-for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long-march-2c long-march-2d long-march-3b ariane-62 ariane-64 vulcan-vc2s vulcan-vc4s h3-22 h3-30 soyuz-2-fregat vulcan-vc4l ariane-62-block-2 ariane-64-block-2 h3-24}; do
+for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long-march-2c long-march-2d long-march-3b ariane-62 ariane-64 vulcan-vc2s vulcan-vc4s h3-22 h3-30 soyuz-2-fregat vulcan-vc4l ariane-62-block-2 ariane-64-block-2 h3-24 vulcan-vc6l delta-iv-heavy proton-m angara-a5 angara-12 minotaur-i minotaur-iv firefly-alpha}; do
   case $m in
     falcon9) py=falcon.py; id=falcon9-launch ;;
     falcon-heavy) py=falcon.py; id=falcon-heavy-launch ;;
@@ -31,6 +31,14 @@ for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long
     h3-22) py=h3.py; id=h3-22-launch ;;
     h3-30) py=h3.py; id=h3-30-launch ;;
     soyuz-2-fregat) py=soyuz2.py; id=soyuz-2-fregat-launch ;;
+    vulcan-vc6l) py=vulcan.py; id=vulcan-vc6l-launch ;;
+    delta-iv-heavy) py=heavy_more.py; id=delta-iv-heavy-launch ;;
+    proton-m) py=heavy_more.py; id=proton-m-launch ;;
+    angara-a5) py=heavy_more.py; id=angara-a5-launch ;;
+    angara-12) py=heavy_more.py; id=angara-12-launch ;;
+    minotaur-i) py=heavy_more.py; id=minotaur-i-launch ;;
+    minotaur-iv) py=heavy_more.py; id=minotaur-iv-launch ;;
+    firefly-alpha) py=heavy_more.py; id=firefly-alpha-launch ;;
     *) echo "unknown rocket $m" >&2; exit 2 ;;
   esac
   python3 "$HERE/$py" "$OUT" "$m"
