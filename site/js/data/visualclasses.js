@@ -838,7 +838,13 @@ export const VISUAL_CLASSES = [
 "vulcan-vc4l-launch",
 "ariane-62-block-2-launch",
 "ariane-64-block-2-launch",
-"h3-24-launch"
+"h3-24-launch",
+"long-march-4b-launch",
+"long-march-2f-launch",
+"long-march-6a-launch",
+"long-march-6c-launch",
+"long-march-8a-launch",
+"long-march-12-launch"
 ],
 "model_kinds": [
 "rocket-upper-stage",
@@ -882,6 +888,10 @@ export const VISUAL_CLASSES = [
 "long-march-2d",
 "long-march-2c",
 "long-march-3b",
+"long-march-4b",
+"long-march-6a",
+"long-march-6c",
+"long-march-12",
 "long-march-2f",
 "long-march-5",
 "long-march-5b",
