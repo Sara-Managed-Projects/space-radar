@@ -44,7 +44,6 @@ glonass-k
 fengyun-3
 himawari
 gcom-w
-dampe
 proba-3-csc
 proba-3-osc
 proba-v
@@ -89,7 +88,6 @@ resurs-dk1
 worldview-3
 blacksky-gen2
 satellogic-newsat
-planet-pelican
 hawkeye360-block1
 gaofen-1
 cbers-4
