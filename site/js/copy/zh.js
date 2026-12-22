@@ -8469,3 +8469,10 @@ COPY.stageKey = {
     "inferred": "距离是推断而非测量的星系"
   }
 };
+
+// models/layers-3: what of a small body's shape was measured (copy/en.later.js objectSeenLater), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.objectSeenLater = {
+  "phoebe": "形状由卡西尼号 2004 年 6 月飞掠时拍摄的照片构建；这里简化后的版本只显示几公里大小的地形，更细的看不到；卡西尼号没拍到的部分是拟合出来的，不是照片",
+  "pallas": "形状由甚大望远镜的自适应光学从地球上拍摄的照片构建，并按它的亮度变化拟合：大陨石坑看得到，更细的细节看不到",
+  "convex": "形状按它自转时的亮度变化拟合，并非拍摄：这是凸形拟合，所以它可能有的凹陷都没有画出，尺寸按测量值缩放"
+};
