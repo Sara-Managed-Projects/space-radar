@@ -102,8 +102,10 @@ const field = sr.recordsFor('debris-field') || [];
 out.field = field.length;
 if (field.length < 1000) return finish({ ...out, fail: `the debris field did not load (${field.length} records): is celestrak-satcat saved?` });
 
-const NAMES = [['ARIANE 1 R/B', 'ariane1-h8.glb'], ['ARIANE 3 R/B', 'ariane23-h10.glb'], ['ATLAS AGENA B R/B', 'agena-b.glb'], ['MINOTAUR 4 R/B', 'minotaur4-stage4.glb'],
-  ['TITAN 3E CENTAUR R/B(1)', 'centaur-d1t.glb'], ['ATLAS 2AS CENTAUR R/B', 'centaur-2.glb'], ['SATURN 5 R/B', 's-ivb.glb'], ['GSLV R/B', 'gslv-cus.glb'],
+// The S-IVB, the Centaur D-1T and the Atlas Agena B's Agena B are all in solar or lunar orbit (CelesTrak ORBIT_CENTER SU or EM), so the map
+// has no element set to draw them: they are in the sheets only. The Agena B is photographed under THOR AGENA B R/B, which is in Earth orbit.
+const NAMES = [['ARIANE 1 R/B', 'ariane1-h8.glb'], ['ARIANE 3 R/B', 'ariane23-h10.glb'], ['THOR AGENA B R/B', 'agena-b.glb'], ['MINOTAUR 4 R/B', 'minotaur4-stage4.glb'],
+  ['ATLAS 2AS CENTAUR R/B', 'centaur-2.glb'], ['GSLV R/B', 'gslv-cus.glb'],
   ['FREGAT R/B', 'soyuz2-blok-i.glb'], ['SL-12 R/B(AUX MOTOR)', 'soz-motor-form.glb'], ['SL-24 R/B', 'dnepr-stage3-form.glb'], ['YZ-1 R/B', 'yz-form.glb'],
   ['CZ-5 R/B', 'liquid-large-form.glb']];
 for (const [name, file] of NAMES) {
