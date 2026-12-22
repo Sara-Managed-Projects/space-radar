@@ -4,12 +4,14 @@ site/js/data/familyroutes.js, drawn in models/highorbit (2026-12-22) TO THE MAKE
 Metres, the app's axes: +Z the docking end (the end that meets the client), +X the wing axis, +Y the side the cells face.
 
 WHAT IS PUBLISHED, AND USED AS THE SIZE: McDowell's GCAT (CC BY 4.0, satcat.tsv of 2026-12-20): 'Length' 5.0 m, 'Diameter' 2.5 m, 'Span' 25 m, 2 326 kg, bus 'Geostar-3'.
-Gunter's Space Page (MEV 1, 2): based on the GEOStar-3 bus, a low-risk docking system that attaches to features existing on a customer's satellite. Northrop Grumman
+NASA ('NASA Partnership Gives Satellites a New Lease on Life', 2019): Northrop Grumman's MEV extends the life of satellites in geostationary orbit. Northrop Grumman
 (news, 2020): MEV docks by putting a probe into its client's apogee engine and holding the client's launch-adapter ring.
-THE PICTURES, LOOKED AT ONLY (nothing of them is in the file): Northrop Grumman's render of MEV-1 (Orbital ATK, on Gunter's Space Page, space.skyrocket.de/doc_sdat/mev-1.htm)
-and its SpaceLogistics renders of MEV docked to a client (northropgrumman.com, spacelogistics-mev-hero). They show: a box in CRINKLED SILVER BLANKET; at the aft end
+THE PICTURES (nothing of them is in the file): Northrop Grumman's render of MEV as NASA publishes it (Wikimedia Commons 'Mev render.jpg', public domain,
+NASA), OPEN; and its SpaceLogistics renders (all rights reserved, looked at only) of MEV docked to a client (northropgrumman.com, spacelogistics-mev-hero). They show: a box in CRINKLED SILVER BLANKET; at the aft end
 a LARGE DARK RING with a gold rim and TWO LONG GIMBALLED THRUSTER BOOMS splaying out from it; small dishes on stalks at the corners; two LONG wings of FIVE panels
 on A-frame yokes; no communications reflectors. The docking end carries the capture probe and the stanchions that hold the client's ring.
+REDRAWN 22 Dec 2026 (the licence rule): the render on a source this repository no longer uses is no longer drawn from; the shape is checked against NASA's
+public-domain render and is unchanged.
 WHAT IS OURS (ESTIMATED): the box's 2.0 x 2.2 x 3.0 m inside GCAT's envelope, the ring's 1.5 m, the booms' 2.6 m, the probe's 1.3 m, the stanchions, the 2.0 m
 panel width.
 """

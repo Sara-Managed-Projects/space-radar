@@ -28,7 +28,7 @@ import { COPY } from '../copy/en.js';
 import '../copy/en.make.js';
 import { icon, iconFrom } from './icons.js';
 import { loadCss } from './latercss.js';
-import { safeOn } from '../data/safe.js';
+import { safeOn, holdExport, SAFE } from '../data/safe.js';
 import { TOOL_PLACES } from './toolslot.js';
 
 export const VERSION = 1;
@@ -183,6 +183,15 @@ export function offlineRoute(url, base) {
   if (rel.startsWith('data/v1/')) return { cache: SW_CACHES.data, key };
   if (ASSET_DIRS.some((d) => rel.startsWith(d)) && rel.length > 0 && !rel.endsWith('/')) return { cache: SW_CACHES.asset, key };
   return null;
+}
+
+/** Whether `url` is a model file of the map's own that is not cleared for paid use (SAFE.modelFiles). Pure. */
+export function paidBlocked(url, base, files = SAFE.modelFiles) {
+  let u, b;
+  try { u = new URL(String(url), base); b = new URL(base); } catch { return false; }
+  if (u.origin !== b.origin || !u.pathname.startsWith(b.pathname)) return false;
+  const rel = u.pathname.slice(b.pathname.length);
+  return rel.startsWith('models/') && (files || []).includes(rel.slice('models/'.length));
 }
 
 /**
@@ -390,19 +399,44 @@ export function createMapApi(ctx, win = typeof window !== 'undefined' ? window :
   // -- recording (ui/mapapirecord.js, fetched on first use) ----------------------------------------------------------
   let recMod = null;
   const wantRec = () => recMod || (recMod = import('./mapapirecord.js').catch((e) => { recMod = null; throw e; }));
+  // THE EXPORT HOLD (data/safe.js holdExport): these are the paths the Pro and Ultra tools export through (the 4K clip, the
+  // timelapse's frames, the print poster), so for as long as one runs every model file not cleared for paid use
+  // (registry/models.yaml `paid_ok: false`, SAFE.modelFiles) is left out: none is placed, and one already on screen is
+  // hidden and put back after. The free Record (ui/recorder.js) does not come through here.
+  const holdForExport = () => {
+    const release = holdExport();
+    const hidden = [];
+    const files = new Set(SAFE.modelFiles || []);
+    safe(() => {
+      if (ctx.scene && typeof ctx.scene.traverse === 'function' && files.size) {
+        ctx.scene.traverse((o) => { if (o.visible && o.userData && files.has(o.userData.modelFile)) { o.visible = false; hidden.push(o); } });
+      }
+    });
+    let done = false;
+    return () => { if (done) return; done = true; for (const o of hidden) o.visible = true; release(); };
+  };
   const record = {
     can: () => safe(() => {
       const g = win || {};
       const live = typeof g.MediaRecorder === 'function' && !!(doc && doc.createElement('canvas').captureStream);
       return { live, frames: typeof g.VideoEncoder === 'function' || live };
     }, { live: false, frames: false }),
-    start: async (opts = {}) => (await wantRec()).startLive(ctx, opts, win),
+    start: async (opts = {}) => {
+      const release = holdForExport();
+      let handle;
+      try { handle = await (await wantRec()).startLive(ctx, opts, win); } catch (e) { release(); throw e; }
+      if (!handle || typeof handle.stop !== 'function') { release(); return handle; }
+      const stop = handle.stop.bind(handle);
+      handle.stop = async (...a) => { try { return await stop(...a); } finally { release(); } };
+      return handle;
+    },
     frames: async (opts = {}) => (await wantRec()).createFrameEncoder(opts, win),
   };
   /** One still frame of the scene at any size (no chrome, no lines): a canvas. Orbit view only. */
   const picture = async (opts = {}) => {
     if (groundUp() || skyUp()) throw new Error('a picture is of the orbit view');
-    return (await wantRec()).picture(ctx, opts, win);
+    const release = holdForExport();
+    try { return await (await wantRec()).picture(ctx, opts, win); } finally { release(); }
   };
 
   // -- the drift (ui/drift.js), loaded on the first ask ----------------------------------------------------------------
@@ -483,7 +517,8 @@ export function createMapApi(ctx, win = typeof window !== 'undefined' ? window :
       const out = { kept: 0, already: 0, failed: 0, refused: 0, bytes: 0 };
       if (!cachesOk()) { out.refused = Array.isArray(urls) ? urls.length : 0; return out; }
       const list = (Array.isArray(urls) ? urls : []).slice(0, 20000);
-      const routes = list.map((u) => offlineRoute(u, pageBase()));
+      // An offline pack (Pro) keeps no model file that is not cleared for paid use (data/safe.js EXPORT HOLD): refused.
+      const routes = list.map((u) => (paidBlocked(u, pageBase()) ? null : offlineRoute(u, pageBase())));
       let done = 0;
       const queue = routes.map((r, i) => [r, i]);
       const work = async () => {

@@ -1,32 +1,38 @@
 """Plazma-A (COSMOS 1818 and COSMOS 1867, 1987; Arsenal with Krasnaya Zvezda): the US-A/US-PM-derived test craft that flew the TOPAZ
 (Topol) thermionic nuclear reactor and six SPT-70 plasma thrusters.
 
-Metres, the app's axes: the craft's long axis along X (the reactor end to +X, the instrument end to -X), its two long booms along Y,
-+Z the Earth face. The origin is near the middle of the 9.3 m length (the thrusters on the end plate to the reactor's drums).
+Metres, the app's axes: the craft's long axis along X (the reactor end to +X, the far end of the bus to -X), the beam out of the far
+end along -X, +Z the Earth face. The origin is the middle of the 9.315 m body.
 
-PUBLISHED: 980 kg, 9.3 m long, 1.3 m across, 16.5 m span, "Cyl + Ant" (J. McDowell, GCAT satcat, COSMOS 1867, 1987-060A); the
-TOPAZ reactor about 320 kg, thermionic, NaK-cooled (Wikipedia "TOPAZ nuclear reactor"); six SPT-70 stationary plasma thrusters, the
-Topaz-1 reactor on the US bus (Gunter's Space Page, space.skyrocket.de/doc_sdat/plasma-a.htm).
-READ OFF PICTURES, LOOKED AT ONLY: the TOPAZ reactor-and-radiator model in a Moscow museum (Wikimedia Commons "Topaz nuclear
-reactor.jpg", photograph): a long black faceted cone of radiator panels with seams, widening toward the craft, a cage of tubes at
-its wide end, at its narrow end a silver shield block with copper coolant pipes, then the dark reactor drum and its white control
-drums; Gunter's drawing of the Plasma-A craft (plasma-a__1.jpg): a long pale cylinder, the dark instrument end with an octagonal
-silver end plate and a dark centre, white bottles and small pods round it and long thin rod antennas.
-OURS (not published): every length along the axis (instrument end 1.2 m, pale cylinder 2.7 m, radiator 4.04 m, shield and reactor
-1.1 m), the radiator's two tapers and 12 facets, the thruster pods' place (two of three on the end plate), the tanks, the booms'
-place (the 16.5 m span read as two 7.6 m booms), the small sensors and whips, every colour.
+PUBLISHED: 980 kg, 9.3 m long, 1.3 m across, 16.5 m span, "Cyl + Ant" (J. McDowell, GCAT satcat, COSMOS 1867, 1987-060A, CC BY 4.0);
+the TOPAZ reactor about 320 kg, thermionic, NaK-cooled, six SPT-70 stationary plasma thrusters (Wikipedia "TOPAZ nuclear reactor",
+"Kosmos 1818"). NASA's Orbital Debris Quarterly News 13-1 (2009), its drawing of Cosmos 1818 and 1867 (public domain; Wikimedia
+Commons "Illustration of Cosmos 1818 and Cosmos 1867.jpg"): 9 315 mm overall, the nuclear power source (reactor, shield and
+radiator cone) 4 620 mm, a short pale instrument bay at the radiator's wide end, then the long grey cylinder of the bus, and a
+7 080 mm beam out of the far end along the axis (so the 16.5 m span is the body and the beam in line).
+READ OFF PICTURES: that NASA drawing (open, public domain) for the layout and every length above; the TOPAZ reactor-and-radiator
+model in a Moscow museum (Wikimedia Commons "Topaz nuclear reactor.jpg", CC BY-SA 3.0, a photograph): a long black faceted cone of
+radiator panels with seams, widening toward the craft, a cage of tubes at its wide end, at its narrow end a silver shield block with
+copper coolant pipes, then the dark reactor drum and its white control drums.
+REDRAWN 22 Dec 2026 (the licence rule): from the NASA drawing. The earlier build read the span as two side booms and drew an
+instrument end with bottles, pods and whips off a drawing from a source this repository no longer uses; now one beam runs out of the
+far end along the axis, the instrument bay is the pale band at the radiator, and the far end is a plain plate with the thrusters.
+OURS (not published): the radiator's two tapers and 12 facets, the shield and reactor's split of the 4.62 m, the bands, the far
+plate and the two pods of three thrusters on it (their place is not published), the beam's root and tip, the sensors, every colour.
 """
 import flib
 from flib import *  # noqa: F401,F403
 
 FILE_ID = "plazma-a"
-L = 9.3
+L = 9.315                 # NASA ODQN 13-1 drawing
 R = 0.65
-X0 = -L / 2               # the instrument end
-XC = X0 + 1.2             # instrument end -> pale cylinder
-XR = XC + 2.7             # pale cylinder -> radiator (its wide end)
-XS = XR + 4.04            # radiator's narrow end -> shield
-XE = XS + 1.1             # the reactor's end
+X0 = -L / 2               # the far end of the bus (the beam's root)
+XE = L / 2                # the reactor's end
+XR = XE - 4.62            # the nuclear power source's 4 620 mm: the radiator's wide end (the cage)
+XC = XR - 0.45            # the pale instrument bay, XC..XR
+XS = XE - 1.1             # radiator's narrow end -> shield
+BEAM = 7.08               # the beam, 7 080 mm, along the axis
+BUSGREY = "#A9AFB8"
 BLACK = "#1C1E22"
 SEAM = "#3A3E46"
 CREAM = "#D9D3C0"
@@ -41,59 +47,35 @@ def build():
     m = Model("plazma-a")
     X = V(1, 0, 0)
 
-    # --- the instrument end: a dark drum, the octagonal silver end plate with its dark sensor window, gold-wrapped boxes
-    m.add("instrument-drum", "body", DARK, frustum((X0 + 0.06, 0, 0), (XC, 0, 0), R, R, 24, caps=False))
-    m.add("end-plate", "body", SILVER, prism((X0 + 0.06, 0, 0), -X, 8, 1.22, 0.06, start=(0, 0, 1)))
-    m.add("end-window", "mirror", "#1A2230", disc((X0 - 0.005, 0, 0), -X, 0.22, 16))
-    m.add("end-window-rim", "body", DARK, frustum((X0, 0, 0), (X0 - 0.04, 0, 0), 0.26, 0.26, 16, caps=False))
-    m.add("drum-ring", "body", SILVER, merge([torus((x, 0, 0), X, R + 0.01, 0.02, 32, 4) for x in (X0 + 0.1, XC - 0.04)]))
-    # equipment boxes on the drum in gold blanket (four sides of the drum)
-    for k, t in enumerate((0.0, 1.5708, 3.1416, 4.7124)):
-        n = V(0, math.cos(t), math.sin(t))
-        u = np.cross(X, n)
-        c = V(X0 + 0.62, 0, 0) + n * (R + 0.09)
-        m.add("box", "body", DARK, box(c, (0.42, 0.34, 0.18), np.column_stack([X, u, n])))
-        blanket(m, "blanket", c + n * 0.095, u, X, 0.34, 0.42, FOIL_GOLD[:2], seed=11 + k, cut=0.12, crinkle=0.008, panels=(1, 2))
-    # the xenon bottles: white spheres between the boxes
-    for t in (0.785, 2.356, 3.927, 5.498):
-        n = V(0, math.cos(t), math.sin(t))
-        m.add("tank", "body", WHITE, sphere(V(X0 + 0.55, 0, 0) + n * (R + 0.12), 0.15, 6, 12, axis=n))
-        m.add("tank-strap", "body", GREY, rod(V(X0 + 0.55, 0, 0) + n * R, V(X0 + 0.55, 0, 0) + n * (R + 0.06), 0.03, 6))
-    # six SPT-70 thrusters: two pods of three on the end plate, each a short drum with a dark annular exit and a cathode
+    # --- the far end of the bus: a plain silver plate, the two pods of three SPT-70 thrusters (place ours), the beam along -X
+    m.add("end-plate", "body", SILVER, frustum((X0 + 0.04, 0, 0), (X0 - 0.02, 0, 0), R + 0.01, R - 0.04, 28))
     for s in (-1, 1):
-        p = V(X0 - 0.02, s * 0.42, -0.12)
+        p = V(X0 - 0.02, s * 0.36, -0.1)
         m.add("spt-pod", "body", GREY, box(p + V(-0.04, 0, 0), (0.08, 0.2, 0.46)))
         for k in (-1, 0, 1):
             q = p + V(-0.08, 0, k * 0.15)
             m.add("spt", "body", SILVER, frustum(q, q + V(-0.1, 0, 0), 0.06, 0.06, 12, caps=False))
             m.add("spt-exit", "body", BLACK, disc(q + V(-0.1, 0, 0), -X, 0.058, 12, r_in=0.025))
             m.add("spt-core", "body", SILVER, disc(q + V(-0.1, 0, 0), -X, 0.025, 8))
-            m.add("spt-cathode", "body", WHITE, rod(q + V(-0.06, 0, 0.065), q + V(-0.16, 0, 0.065), 0.012, 5))
-    # sun and Earth sensors and the attitude thruster blocks
-    m.add("sensor", "body", WHITE, merge([box((X0 + 0.3, s * 0.3, R + 0.06), (0.14, 0.12, 0.12)) for s in (-1, 1)]))
-    m.add("sensor-eye", "mirror", "#1A2230", merge([disc((X0 + 0.3, s * 0.3, R + 0.121), (0, 0, 1), 0.035, 8) for s in (-1, 1)]))
-    m.add("earth-sensor", "body", SILVER, frustum((X0 + 0.95, 0, R), (X0 + 0.95, 0, R + 0.2), 0.09, 0.06, 12))
-    m.add("earth-sensor-eye", "body", BLACK, disc((X0 + 0.95, 0, R + 0.201), (0, 0, 1), 0.05, 10))
-    for s in (-1, 1):
-        p = V(X0 + 1.0, s * (R + 0.08), -0.35)
-        m.add("rcs", "body", WHITE, sphere(p, 0.08, 5, 10, axis=(0, s, 0)))
-        m.add("rcs-nozzle", "body", BLACK, merge([frustum(p + V(0, s * 0.06, dz), p + V(0, s * 0.13, dz), 0.015, 0.03, 8, caps=False) for dz in (-0.04, 0.04)]))
-    # the long booms (span 16.5 m, cited), each with its sensor head; rod whips off the end plate as in the drawing
-    for s in (-1, 1):
-        a = V(X0 + 0.35, s * (R + 0.02), 0.25)
-        b = V(X0 + 0.35, s * 8.03, 0.25)
-        m.add("boom-root", "body", GREY, box(a + V(0, s * 0.06, 0), (0.12, 0.12, 0.12)))
-        m.add("boom", "body", SILVER, rod(a, b, 0.018, 6))
-        m.add("boom-head", "body", DARK, frustum(b, b + V(0, s * 0.22, 0), 0.05, 0.05, 10))
-    m.add("whip", "body", SILVER, merge([rod((X0 + 0.02, s * 0.3, 0.45), (X0 - 0.05, s * 1.7, 1.4), 0.01, 4) for s in (-1, 1)]
-                                         + [rod((X0 + 0.2, 0, -R), (X0 - 0.05, 0, -1.8), 0.01, 4)]))
+    zb = R - 0.16
+    m.add("beam-root", "body", DARK, box((X0 - 0.1, 0, zb), (0.16, 0.16, 0.16)))
+    m.add("beam", "body", SILVER, rod((X0 - 0.18, 0, zb), (X0 - BEAM, 0, zb), 0.022, 6))
+    m.add("beam-collar", "body", GREY, merge([frustum((x, 0, zb), (x - 0.05, 0, zb), 0.034, 0.034, 6) for x in (X0 - 1.5, X0 - 3.5, X0 - 5.5)]))
+    m.add("beam-tip", "body", DARK, frustum((X0 - BEAM, 0, zb), (X0 - BEAM - 0.2, 0, zb), 0.06, 0.04, 10))
+    # small sensors on the bus near the instrument bay
+    m.add("earth-sensor", "body", SILVER, frustum((XC - 0.3, 0, R - 0.02), (XC - 0.3, 0, R + 0.18), 0.09, 0.06, 12))
+    m.add("earth-sensor-eye", "body", BLACK, disc((XC - 0.3, 0, R + 0.186), (0, 0, 1), 0.05, 10))
+    m.add("sensor", "body", WHITE, merge([box((XC - 0.6, s * 0.3, R + 0.03), (0.14, 0.12, 0.12)) for s in (-1, 1)]))
+    m.add("sensor-eye", "mirror", "#1A2230", merge([disc((XC - 0.6, s * 0.3, R + 0.096), (0, 0, 1), 0.035, 8) for s in (-1, 1)]))
 
-    # --- the pale cylinder of the US bus: bands, a cable trunk along its top, small brackets
-    m.add("bus", "body", CREAM, frustum((XC, 0, 0), (XR, 0, 0), R - 0.02, R - 0.02, 28, caps=False))
-    m.add("bus-band", "body", GREY, merge([torus((x, 0, 0), X, R - 0.01, 0.015, 32, 4) for x in (XC + 0.9, XC + 1.8)]))
-    m.add("cable-trunk", "body", SEAM, box(((XC + XR) / 2, 0.0, R + 0.02), (XR - XC, 0.08, 0.05)))
-    harness(m, [(XC + 0.1, -0.2, R + 0.02), (XC + 0.6, -0.25, R + 0.04), (XR - 0.3, -0.25, R + 0.04), (XR + 0.4, -0.2, R)], r=0.012, colour=COPPER)
-    m.add("bracket", "body", SILVER, merge([box((x, s * (R + 0.02), 0), (0.16, 0.06, 0.1)) for x in (XC + 0.5, XR - 0.5) for s in (-1, 1)]))
+    # --- the long grey cylinder of the US bus, then the pale instrument bay at the radiator (the NASA drawing)
+    m.add("bus", "body", BUSGREY, frustum((X0 + 0.04, 0, 0), (XC, 0, 0), R - 0.02, R - 0.02, 28, caps=False))
+    m.add("bus-band", "body", GREY, merge([torus((x, 0, 0), X, R - 0.01, 0.015, 32, 4) for x in (X0 + 1.4, X0 + 2.8)]))
+    m.add("cable-trunk", "body", SEAM, box(((X0 + 0.3 + XC) / 2, 0.0, R + 0.0), (XC - X0 - 0.3, 0.08, 0.05)))
+    m.add("instrument-bay", "body", CREAM, frustum((XC, 0, 0), (XR, 0, 0), R, R, 28, caps=False))
+    m.add("bay-ring", "body", SILVER, merge([torus((x, 0, 0), X, R + 0.005, 0.02, 32, 4) for x in (XC, XR - 0.04)]))
+    harness(m, [(XC - 0.2, -0.2, R + 0.0), (XC + 0.2, -0.25, R + 0.04), (XR + 0.4, -0.2, R)], r=0.012, colour=COPPER)
+    m.add("bracket", "body", SILVER, merge([box((x, s * (R + 0.0), 0), (0.16, 0.06, 0.1)) for x in (X0 + 0.8, XC - 1.2) for s in (-1, 1)]))
 
     # --- the cage of tubes at the radiator's wide end (the museum model): a zigzag of rods between two rings
     xa, xb = XR - 0.05, XR + 0.3
@@ -108,7 +90,7 @@ def build():
     m.add("cage", "body", SILVER, merge(rods))
 
     # --- the radiator: a long black faceted cone (12 panels) in two tapers, with silver seams at the joins
-    xm = XR + 1.6
+    xm = XR + 1.3
     r0, r1, r2 = R - 0.04, R - 0.12, 0.28
     m.add("radiator", "body", BLACK, prism((XR + 0.25, 0, 0), X, 12, 2 * r0, xm - XR - 0.25, start=(0, 0, 1), across_end=2 * r1))
     m.add("radiator", "body", BLACK, prism((xm, 0, 0), X, 12, 2 * r1, XS - xm, start=(0, 0, 1), across_end=2 * r2))

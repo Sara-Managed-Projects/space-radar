@@ -1,9 +1,12 @@
 """CAS500-1 and CAS500-2 (KARI; KAI built the second): forge #174 (families). Twins with the AEISS-C imager.
 
-PUBLISHED: see cas500.py; the AEISS-C imager, 0.5 m panchromatic and 2 m multispectral.
-READ OFF A PICTURE, LOOKED AT ONLY (KARI's rendition of CAS500-1 as Gunter's Space Page prints it): the imager's black barrel on the
-Earth end, held off the box on a ring of struts, its dark mouth and a silver lip; a white sun shade on one side of the mouth.
-OURS (not published): the barrel's 0.36 m radius and 0.75 m length, the struts.
+REDRAWN 22 Dec 2026 (the owner's licence rule) from KARI's own photographs of the CAS500-1 flight model (Korea Open Government Licence
+Type 1, Wikimedia Commons, Category:CAS500; credit: Korea Aerospace Research Institute): see cas500.py for the bus.
+READ OFF THE PHOTOGRAPHS: the imager is enclosed: the payload module is the eight-sided box in copper blanket on the Earth end, its end a
+deck with the round aperture (dark, in a bright rim; its black flight cover, marked to be removed, is not drawn), two star
+trackers in white hoods at its rim and a thin post with a white cap on its top.
+PUBLISHED: the AEISS-C imager, 0.5 m panchromatic and 2 m multispectral (KARI; Wikipedia 'CAS500').
+OURS (not published): the aperture's 0.34 m radius, the post.
 """
 import flib
 import cas500
@@ -12,17 +15,22 @@ from cas500 import *  # noqa: F401,F403
 FILE_ID = "cas500-1"
 
 
+def aperture(m, ztop, r=0.34, x=0.0, y=0.0):
+    """The aperture on the deck: a dark disc 6 mm proud of it (the opening seen from outside), a bright rim round it."""
+    c = V(x, y, ztop)
+    m.add("aperture-rim", "body", SILVER, torus(c + V(0, 0, 0.02), (0, 0, 1), r + 0.02, 0.022, 32, 6))
+    m.add("aperture-collar", "body", SILVER, frustum(c, c + V(0, 0, 0.02), r + 0.02, r + 0.02, 32, caps=False))
+    m.add("aperture", "mirror", "#0B0E13", disc(c + V(0, 0, 0.006), (0, 0, 1), r, 32))
+
+
 def build():
     m = Model("cas500-1")
     cas500.bus(m, 51)
-    z0 = cas500.H / 2 + 0.12
-    m.add("barrel", "body", "#1E2126", frustum((0, 0, z0), (0, 0, z0 + 0.75), 0.36, 0.36, 24, caps=False))
-    m.add("barrel-base", "body", DARK, disc((0, 0, z0), (0, 0, -1), 0.36, 24))
-    m.add("barrel-lip", "body", SILVER, disc((0, 0, z0 + 0.75), (0, 0, 1), 0.36, 24, r_in=0.3))
-    m.add("mouth", "mirror", "#0E1116", disc((0, 0, z0 + 0.7), (0, 0, 1), 0.3, 24))
-    m.add("struts", "body", "#B9A060", merge([rod((0.42 * math.cos(a), 0.42 * math.sin(a), cas500.H / 2 + 0.02), (0.34 * math.cos(a + 0.5), 0.34 * math.sin(a + 0.5), z0 + 0.05), 0.012, 4)
-                                            for a in [i * math.pi / 3 for i in range(6)]]))
-    m.add("shade", "body", WHITE, box((0.4, 0, z0 + 0.6), (0.03, 0.4, 0.3), faces="xXyYzZ"))
+    ztop = cas500.payload_module(m, 61)
+    aperture(m, ztop)
+    cas500.payload_trackers(m, ztop)
+    m.add("post", "body", SILVER, rod((-0.36, -0.3, ztop), (-0.36, -0.3, ztop + 0.22), 0.012, 6))
+    m.add("post-cap", "body", WHITE, box((-0.36, -0.3, ztop + 0.24), (0.06, 0.06, 0.04)))
     return cas500.finish_palette(m)
 
 

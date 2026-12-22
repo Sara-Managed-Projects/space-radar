@@ -1996,6 +1996,10 @@ export const COPY = {
     "short": "一片黑暗：处于{planet}的阴影中，直到你当地时间{time}。",
     "shortLong": "一片黑暗：处于{planet}的阴影中。"
   },
+  "modelCredits": {
+    "line": "模型：{credit} · {licence}",
+    "sources": "绘制或比对时参考的开放图片和页面：",
+  },
   "frame": {
     "label": "随它转动",
     "title": "按下时，镜头随这个世界一起转动，同一片地面始终在视野中。未按下时，镜头相对恒星保持不动。"

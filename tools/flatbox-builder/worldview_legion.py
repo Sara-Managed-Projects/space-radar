@@ -11,7 +11,7 @@ telescope packs more punch", now on vantor.com); the solar arrays deployed short
 READ OFF PICTURES, LOOKED AT ONLY: Maxar's photograph of a flight craft in the clean room with its aperture cover (vantor.com blog,
 Maxar copyright): a square-ended body in white beta-cloth blankets held by small round snaps, gold film showing at the side seams, the
 round black aperture taking most of the end face, the white-faced cover hinged at one side of the rim, black baffle vanes deep inside;
-Maxar's 2024 artist's rendering (as reproduced by airport-technology.com and Gunter's Space Page, Maxar copyright): a tall box, the
+Maxar's 2024 artist's rendering (as reproduced by airport-technology.com, Maxar copyright): a tall box, the
 telescope's short barrel standing out of the Earth end with the cover swung open beside it (its inside face black), one large flat
 wing on a white boom with a black back, body-mounted cell panels on the zenith end and the upper part of one side, a large white domed
 housing with a smaller drum beside it near the zenith end, two small trackers at the zenith corners, a gimballed dish on a short arm

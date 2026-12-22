@@ -156,7 +156,7 @@ const R14_SAT = { ...W3B, file: 'satellogic-newsat.glb', name: 'Satellogic NewSa
 const R14_PEL = { ...W3B, file: 'planet-pelican.glb', name: 'Planet Pelican' };
 const R14_HAWK = { ...W3B, file: 'hawkeye360-block1.glb', name: 'HawkEye 360 Pathfinder' };
 const R14_GHG = { ...W3B, file: 'ghgsat-c.glb', name: 'GHGSat-C' };
-const R14_GF1 = { ...W3B, file: 'gaofen-1.glb', name: 'Gaofen-1' };
+const R14_GF1 = { ...W3B, file: 'gaofen-1.glb', name: 'a Gaofen optical satellite', generic: true };
 const R178_SPOT = { colour: 'satellite', made: 'dimensions', axes: 'app', file: 'spot67.glb', name: 'SPOT 6 / SPOT 7' };
 const R178_SKY = { ...W3B, file: 'skysat.glb', name: 'SkySat' }; // release 1.7.8 craft part B (public #975): SkySat C series
 // 0078 r14-m5: end
@@ -284,21 +284,21 @@ const FAM = (file, base, pre, rows) => Object.fromEntries(rows.map(([n, c]) => [
 // models-families-3: end
 // models-families-4: begin
 // What the routes of the families' fourth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
-const GF1B = { colour: 'satellite', name: 'Gaofen-1 02 to 04', made: 'dimensions', axes: 'app' };
-const GF5 = { colour: 'satellite', name: 'Gaofen-5', made: 'dimensions', axes: 'app' };
+const GF1B = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
+const GF5 = { colour: 'satellite', name: 'a Gaofen environment satellite', made: 'dimensions', axes: 'app', generic: true };
 const GF7 = { colour: 'satellite', name: 'Gaofen-7', made: 'dimensions', axes: 'app' };
-const GF9 = { colour: 'satellite', name: 'Gaofen-9', made: 'dimensions', axes: 'app' };
-const GF11 = { colour: 'satellite', name: 'Gaofen-11', made: 'dimensions', axes: 'app' };
-const GF13 = { colour: 'satellite', name: 'Gaofen-13', made: 'dimensions', axes: 'app' };
-const GF14 = { colour: 'satellite', name: 'Gaofen-14', made: 'dimensions', axes: 'app' };
+const GF9 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
+const GF11 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
+const GF13 = { colour: 'satellite', name: 'a Gaofen geostationary imager', made: 'dimensions', axes: 'app', generic: true };
+const GF14 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
 // models-families-4: end
 // models-families-5: begin
 // What the routes of the families' fifth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
-const GF2 = { colour: 'satellite', name: 'Gaofen-2', made: 'dimensions', axes: 'app' };
-const GF4 = { colour: 'satellite', name: 'Gaofen-4', made: 'dimensions', axes: 'app' };
+const GF2 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
+const GF4 = { colour: 'satellite', name: 'a Gaofen geostationary imager', made: 'dimensions', axes: 'app', generic: true };
 const GF6 = { colour: 'satellite', name: 'Gaofen-6', made: 'dimensions', axes: 'app' };
-const GF8 = { colour: 'satellite', name: 'Gaofen-8', made: 'dimensions', axes: 'app' };
-const GFDM = { colour: 'satellite', name: 'Gaofen Duomo', made: 'dimensions', axes: 'app' };
+const GF8 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
+const GFDM = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
 // models-families-5: end
 // models-megacon-3: begin
 // Guowang's launches by maker (Gunter's Space Page, hwd-01/-04/-07.htm, read 2026-12-21: Type 1 CAST, Type 2 SECM, Type 3 Galaxy Space):
@@ -317,11 +317,11 @@ const guowangResolve = (record) => {
 // models-megacon-3: end
 // models-families-6: begin
 // What the routes of the families' sixth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
-const SV1 = { colour: 'satellite', name: 'SuperView-1', made: 'dimensions', axes: 'app' };
+const SV1 = { colour: 'satellite', name: 'a SuperView optical satellite', made: 'dimensions', axes: 'app', generic: true };
 const SHIPIN03 = { colour: 'satellite', name: 'Jilin-1 Shipin-03', made: 'dimensions', axes: 'app' };
 const GUANGPU = { colour: 'satellite', name: 'Jilin-1 Guangpu', made: 'dimensions', axes: 'app' };
-const TIANQI8 = { colour: 'satellite', name: 'Tianqi (7 to 15 drawing)', made: 'dimensions', axes: 'app' };
-const TIANQI6 = { colour: 'satellite', name: 'Tianqi-6', made: 'dimensions', axes: 'app' };
+const TIANQI8 = { colour: 'satellite', name: 'a Tianqi IoT satellite', made: 'dimensions', axes: 'app', generic: true };
+const TIANQI6 = { colour: 'satellite', name: 'a Tianqi IoT satellite', made: 'dimensions', axes: 'app', generic: true };
 // models-families-6: end
 
 // 0078 r14-m2: begin
@@ -964,9 +964,8 @@ export const REAL_MODELS = {
     // so no one angle is how it flies.
     // ROLL (internal #78): eoPortal's ALOS-2 page (read 2026-11-14) says "ALOS-2 has a body pointing function of +-30 degrees in the roll axis" and "it is pointing 30 degrees
     // sideways when observing". Drawn rolled 30 degrees to the right of the track (`roll`, scene/models.js rollAboutHeading); it flies either side, and the page names no nominal one.
-    // 2026-12-10: ALOS-4 (DAICHI-4) has its own file: alos-4.glb, built in Blender (tools/blender/alos4.py) from JAXA's render as shown on eoPortal and the numbers there
-    // (2 990 kg, 10 x 20 x 6.4 m): a gold bus, PALSAR-3 (five gold panels, 10 m) UNDER it with the face to the Earth, two solar paddles of three panels, 20 m tip to tip.
-    // Same axes as ALOS-2 below. The `radar` build stays as what is drawn while the file is on its way.
+    // ALOS-4 (DAICHI-4): alos-4.glb (tools/flatbox-builder/alos4.py, redrawn 2026-12-22 from JAXA's page and its numbers): PALSAR-3 under
+    // the bus, face to the Earth, two four-panel wings. Same axes as ALOS-2. The `radar` build is drawn while the file loads.
     60182: { build: 'radar', file: 'alos-4.glb', colour: 'satellite', name: 'ALOS-4 (DAICHI-4)', catalogue: 'ALOS-4 (DAICHI-4)', made: 'dimensions', axes: 'app' },
     39766: { build: 'radar', file: 'alos-2.glb', colour: 'satellite', name: 'ALOS-2', catalogue: 'ALOS-2', made: 'dimensions', axes: 'app', roll: 30 },
     // SAOCOM 1A AND 1B HAVE A FILE OF THEIR OWN since batch six (2026-10-13; public #978): saocom.glb,
@@ -1901,7 +1900,7 @@ export const REAL_MODELS = {
     // characterised the constellation photometrically declined to give any, noting only that the
     // bus has "a more complex prismatic shape" than a Starlink. What is NOT approximate is the
     // silhouette, which is the half that carries recognition and the half that was wrong.
-    // A FILE since release 1.9.0 (public #1001): oneweb.glb, the first-generation Arrow box of eoPortal's 1 x 1 x 1.3 m with its two single-panel wings and its
+    // A FILE since release 1.9.0 (public #1001): oneweb.glb, the first-generation Arrow box with its two single-panel wings and its
     // two gateway dishes (registry row `oneweb`, kind `built-from-dimensions`; the wings' size is ours). Every ONEWEB name wears it: all 651 in the issue's feed are first generation. A later bus under this name would need its own file.
     oneweb: { build: 'oneweb', file: 'oneweb.glb', colour: 'satellite', name: 'a OneWeb broadband satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' },
     // models-megacon-3: begin
@@ -2841,6 +2840,7 @@ export function loadRealModel(entry, { keepMaterials = false } = {}) {
             const row = kit.frames[entry.file];
             const q = row && kit.frameQuat ? kit.frameQuat(row) : null;
             if (q) out.userData.fileFrame = { law: row.law, q, ...(row.spinS > 0 && { spinS: row.spinS }), ...(row.cells != null && { cells: true }) };
+            out.userData.modelFile = entry.file; // data/safe.js holdExport(): an export finds a file not cleared for paid use by this
             return out;
           };
           if (keepMaterials) return resolve(framed(normalise(top)));
@@ -2848,7 +2848,7 @@ export function loadRealModel(entry, { keepMaterials = false } = {}) {
           // The map first, then the material: a body shown plain and then repainted would flash.
           // A map that does not arrive leaves the body in its class colour, as it was before.
           const done = (tex) => {
-            try { applyToon(scene, entry.colour, tex); resolve(normalise(scene)); }
+            try { applyToon(scene, entry.colour, tex); const out = normalise(scene); out.userData.modelFile = entry.file; resolve(out); }
             catch (err) { console.warn(`real model ${entry.file}: ${err.message}`); resolve(null); }
           };
           new THREE.TextureLoader().load(new URL(entry.map, TEXTURES).href, (tex) => {

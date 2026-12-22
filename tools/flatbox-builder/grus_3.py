@@ -1,10 +1,9 @@
 """GRUS-3 (Axelspace), GRUS-3α (2025) and the seven GRUS-3 of 2026: forge #174 (families).
 
-PUBLISHED: W 960 x D 780 x H 1 260 mm, about 150 kg (Axelspace's GRUS-3 and GRUS-3α sheets, the same numbers); a deployable de-orbit
-sail (eoPortal), stowed and not drawn.
+PUBLISHED: W 960 x D 780 x H 1 260 mm, about 150 kg (Axelspace's GRUS-3 and GRUS-3α sheets, the same numbers); launched on Falcon 9 on
+7 July 2026 (the GRUS-3 sheet).
 READ OFF PICTURES: see grus.py; the GRUS-3 sheets' photograph and Axelspace's clean-room photograph: a taller box, an upper field of
-cells and a lower one below an aluminium band, the black funnel on the sky end; Axelspace's rendition with the sail shows one big
-dark aperture on the Earth end.
+cells and a lower one below an aluminium band, the black funnel on the sky end; the one big dark aperture on the Earth end is ours.
 OURS (not published): the cell counts, the band's height, the funnel's and the aperture's sizes.
 """
 import flib

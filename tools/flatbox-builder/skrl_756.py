@@ -1,14 +1,14 @@
 """SKRL-756 No.1 and No.2: the two Russian radar calibration spheres launched with Aist-1 on the first Soyuz-2-1v (28 December 2013,
-Plesetsk), COSMOS 2493 and 2494 on the map (Gunter's Space Page numbers them 2492 and 2493).
+Plesetsk), COSMOS 2493 and 2494 on the map (GCAT lists them as Kosmos-2493 and Kosmos-2494).
 ILLUSTRATIVE (level 4): no picture of a bare SKRL-756 sphere is public; this is a form-factor model of what is published.
 
 Metres, the app's axes: the sphere's centre at the origin, the mounting interface on -Y (the face that sat against the adaptor).
 
-PUBLISHED: GCAT (J. McDowell): a 0.8 m sphere, about 50 kg; Gunter's Space Page (space.skyrocket.de/doc_sdat/skrl-756.htm): "radar
-calibration spheres", about 50 kg (marked uncertain), side-mounted on the large cylindrical adaptor that carried Aist-1 on top.
-READ OFF PICTURES, LOOKED AT ONLY: the payload-stack photograph on Gunter's page (skrl-756__2.jpg, credited kosmonavtika.com): the two
-spheres are two bulges on opposite sides of the adaptor, under the stack's silver blanket, so the sphere's own surface is not seen.
-OURS (not published): the bare polished-aluminium skin, the two hemispheres' equatorial weld band, the mounting boss with its
+PUBLISHED: J. McDowell's GCAT (planet4589.org, CC BY 4.0, satcat rows 39490/39491): bus 'SKRL', a 0.8 m sphere, 0.8 m
+across, 50 kg, launched with Aist 1 on the Soyuz-2-1v's first flight.
+REDRAWN 22 Dec 2026 (the licence rule): the earlier note leaned on a stack photograph and facts on a source this repository no longer
+uses; no picture is used now. The model is the published sphere and nothing more is claimed for it.
+OURS (not published): the face that sat against the adaptor (-Y) and the bare polished-aluminium skin, the two hemispheres' equatorial weld band, the mounting boss with its
 separation pads and the small ring around it, the antipodal fill port.
 """
 import flib

@@ -7,11 +7,12 @@ WHAT IS PUBLISHED, AND USED AS THE SIZE: McDowell's GCAT (CC BY 4.0, satcat.tsv 
 1.8 to 3.6, median 2.5; 'Span' 21 to 27 m, median 26.9. Wikipedia 'JCSAT-3A' (read 2026-11-07): '27 x 9 m with solar panels and antennas deployed'. Wikipedia 'A2100' (read
 2026-11-07): the central propellant tank and the LEROS apogee engine. Drawn: a body 2.2 (north-south) x 2.5 (east-west) x 4.9 m, 6.0 m with the deck tower; 26.9 m over the
 wings; 8.9 m across the deployed reflectors.
-WHAT IS READ OFF PICTURES: Lockheed Martin's renders on Gunter's Space Page (AMC-15, Astra 1KR, Astra 1L, GE-1A; looked at only), which agree with one another: a tall box in
+WHAT THE LAYOUT IS: REDRAWN 22 Dec 2026 (the licence rule): the maker's renders on a source this repository no longer uses are no longer drawn from, and no other
+picture of an A2100AX was reachable (Commons, NASA, Wikipedia's articles, searched 2026-12-22). The layout is now OURS, a bus-family layout at GCAT's sizes, unchanged: a tall box in
 crinkled SILVER blanket; on the north and south faces broad silvered OSR radiator panels (mirrors: dark in the renders, where they show black space; drawn as the silver metal they are) standing out from the box; one large deployed reflector on each of the east
 and west walls, swung out on its arm from the Earth end, and a dual reflector on a tower on the Earth deck; BROAD wings of four near-square panels, each wing standing off the
 body on a long triangular yoke of struts (the stand-off the m2 draft left out). There is no photograph of a flown commercial A2100 under a free licence (Commons, NASA, searched
-2026-11-07): the card says the shape is drawn from the maker's renders.
+2026-11-07): the card says the shape is built from published dimensions (geo-buses `made: dimensions`).
 WHAT IS OURS (ESTIMATED): the reflectors' 3.0 m (from JCSAT-3A's 9 m width) and the deck reflector's 1.5 m, their arms and tilts; the panel size (2.6 x 2.55 m, four a wing,
 from the span and the renders' proportions); the yoke's 2.2 m; the horn clusters and feeds; the radiator tile pattern.
 """

@@ -187,6 +187,8 @@ def main() -> int:
         shutil.copytree(ROOT / "harvest", work / "harvest",
                         ignore=shutil.ignore_patterns("__pycache__", "sources.json"))
         (work / "site/js/data").mkdir(parents=True, exist_ok=True)
+        # The validator holds SAFE.modelFiles equal to the registry's paid_ok: false files (the licence rule, 22 Dec 2026).
+        shutil.copy2(ROOT / "site/js/data/safe.js", work / "site/js/data/safe.js")
         for mirror, _, _ in MIRRORS:
             if (ROOT / mirror).is_dir():
                 shutil.copytree(ROOT / mirror, work / mirror)

@@ -20,7 +20,7 @@
 // CC BY-SA 4.0 licence and is named in the same request to ESA.
 //
 // Contract: SAFE (what is left out, by kind), GAIA_HOLD, held(kind, id), safeOn(), setSafe(on), onSafe(fn) -> unsubscribe,
-// hides(kind, id).
+// hides(kind, id), EXPORT_KINDS, holdExport() -> release, exportHeld().
 // Nothing here imports anything: the scene modules that read it stay on their own load path. Never stored: a page
 // opens with it off unless its address says ?safe=1 (a render job, a creator's bookmark).
 
@@ -82,7 +82,23 @@ export function onSafe(fn) { subs.add(fn); return () => subs.delete(fn); }
  *  a boolean kind. Pure but for the state. */
 export function hides(kind, id) {
   if (held(kind, id)) return true;
+  if (exportHolds > 0 && EXPORT_KINDS.includes(kind)) { const k = SAFE[kind]; if (Array.isArray(k) && k.includes(id)) return true; }
   if (!on) return false;
   const k = SAFE[kind];
   return k === true || (Array.isArray(k) && k.includes(id));
 }
+
+// THE EXPORT HOLD (22 Dec 2026, the owner's licence rule). A Pro or Ultra export (the 4K clip, the timelapse, the print
+// poster: srMap.record.start and srMap.picture, ui/mapapi.js) may draw a model only when its file is ours or under a licence
+// that allows commercial use (registry/models.yaml `paid_ok:`, derived by scripts/model_licence.py). SAFE.modelFiles is
+// exactly the files whose row says `paid_ok: false` (scripts/check_registry.py holds the two equal), and while an export
+// runs they are left out whether the safe view is on or not. holdExport() -> release(); several may overlap.
+export const EXPORT_KINDS = Object.freeze(['modelFiles']);
+let exportHolds = 0;
+export function holdExport() {
+  exportHolds += 1;
+  let done = false;
+  return () => { if (!done) { done = true; exportHolds = Math.max(0, exportHolds - 1); } };
+}
+/** Whether an export is running (holdExport() not yet released). */
+export function exportHeld() { return exportHolds > 0; }

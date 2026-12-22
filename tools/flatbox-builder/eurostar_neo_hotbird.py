@@ -5,18 +5,20 @@ radiator faces the wings leave from), +Y the side the cells face; the two gold f
 the reflectors. The origin is the body's centre.
 
 PUBLISHED: the Eurostar Neo bus, launch mass about 4.5 t, about 22 kW, all-electric (electric orbit raising in under five months),
-Ku band (Gunter's Space Page, space.skyrocket.de/doc_sdat/hotbird-13f.htm; Airbus press of 2022-09 and 2023-03, airbus.com); the plasma
+Ku band (Airbus press of 2022-09 and 2023-03, airbus.com); the plasma
 thrusters ride on robotic deployment and pointing arms, one with a camera at its tip (Airbus, "Geo eye spy", 2023-03); 7.0 m long,
 3.0 m across, 40 m span (J. McDowell's GCAT).
 READ OFF PICTURES, LOOKED AT ONLY (Airbus/ESA photographs of 13F and 13G in the Toulouse mechanical test hall and finished, 2022-07 and
 2022-09, esa.int multimedia; ESA/Airbus photograph of the deployment and pointing arm, 2020; Eutelsat/Airbus in-orbit selfies of 13F and
-13G, 2023, as reproduced by asdnews.com; Airbus's artist's view as shown by Gunter's Space Page): a tall box, gold blanket on the east and
+13G, 2023, as reproduced by asdnews.com; all rights reserved, looked at only): a tall box, gold blanket on the east and
 west faces, broad silver radiators on the north and south faces carrying small grey squares, their Earth-end corners cut off; on each
 gold face a stowed dark-grey carbon reflector held in a gold-wrapped square frame; in orbit three large round reflectors to each side,
 white sunshields on their fronts, fanned round the body; the feeds as white-capped horns on the deck edges; two gold-wrapped arms at the
 aft end, each ending in a plate with two plasma thrusters (white drums); white star trackers at the top of a gold face; the wings
-deployed as an inner panel and then pairs of panels side by side (the artist's view), near-black cells cut by grey lines; a white
-A-frame yoke.
+near-black cells cut by grey lines on a white A-frame yoke.
+REDRAWN 22 Dec 2026 (the licence rule): an artist's view on a source this repository no longer uses is no longer drawn from. The wings'
+deployed form (an inner panel and then pairs of panels side by side) is OURS now, the stowed stack the photographs show opened out; the
+rest stands on the photographs; the shape is unchanged.
 OURS (not published): the body 2.8 x 3.0 x 6.0 m inside the cited envelope, every reflector's size (2.6 m), place and tilt, the arms'
 lengths and pose, the radiators' outline and the squares on them, the deck's dish, horns and sensors, the panels 3.9 x 2.3 m (an inner
 one and three pairs, so the span is the cited 40 m), the harness.

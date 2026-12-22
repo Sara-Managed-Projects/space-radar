@@ -6,8 +6,9 @@ Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y ea
 WHAT IS PUBLISHED, AND USED AS THE SIZE: McDowell's GCAT (CC BY 4.0, satcat.tsv of 2026-11-07), the 27 satellites: 'Length' 3.2 to 5.6 m (median 4.7, with the stowed antennas),
 'Diameter' 2.0 to 3.4 m (median 2.3), 'Span' 17.0 to 25.6 m (median 22.4), launch mass 2 000 to 3 300 kg: the SMALLEST of the drawn buses. Drawn: a box 1.8 (north-south) x 2.3
 (east-west) x 3.2 m, 4.4 m with the deck antennas; 22.4 m over the wings.
-WHAT IS READ OFF PICTURES: Orbital ATK's and Northrop Grumman's renders on Gunter's Space Page (Amazonas 4A, Azerspace-1, Eutelsat 5 West B, Galaxy 30, Horizons-2, Hylas 2; looked at
-only), which agree with one another: a small box in mottled silver and dark blanket; two large shaped reflectors, one off each of the east and west walls, swung up high beside the deck;
+WHAT IS READ OFF PICTURES: Orbital Sciences' render of Azerspace-1 (a GEOStar-2.4) as Voice of America published it (Wikimedia Commons 'Azərbaycan peyki - VOA.jpg',
+public domain, VOA), OPEN. REDRAWN 22 Dec 2026 (the licence rule): the renders on a source this repository no longer uses are no longer drawn from; the shape is checked
+against this one and is unchanged. It shows: a small box in mottled silver and dark blanket; two large shaped reflectors, one off each of the east and west walls, swung up high beside the deck;
 long narrow wings of three panels, each with a pale end panel and the deployment cables running along its edges, on a short yoke. No photograph of a flown GEOStar-2 under a free licence
 was found (Commons by every satellite's name; NASA's library), so the card says the shape is built from published sizes and the maker's renders.
 WHAT IS OURS (ESTIMATED): the reflectors' 2.4 m and their arms and tilts; three panels of 2.15 x 2.6 m and a 0.7 m pale end panel a wing (the end panel's purpose is not published: it

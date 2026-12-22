@@ -5,16 +5,12 @@ picture of any of them: it is the platform's known look with a generic Earth-obs
 Metres, the app's axes: the Earth deck on +Z, the wings along X, the cells to +Y.
 
 PUBLISHED: GCAT (McDowell, CC BY 4.0) gives the bus as "CAST-2000" (Yaogan 4, 7) or "CAST-2000?" (Yaogan 2, 11, 24, 30-01, every
-Shijian 11, Tianhui 6 and 7), the makers DFH Satellite Co. (DFHZ) or CAST, 300 to 1,000 kg; Gunter's Space Page: Yaogan 2, 4, 7, 11,
-24, 30 are the JB-6 series, "CAST2000 bus ?", 700 to 800 kg, two deployable solar arrays (yaogan-2.htm); Shijian 11 by DFH Satellite
-Co., two deployable solar arrays, purpose undisclosed (sj-11.htm); Tianhui 6 and 7 built by DFH Satellite Co. (tianhui-6.htm,
-tianhui-7.htm).
-THE PLATFORM'S LOOK (from craft that are shown, looked at only): CAST's photograph of the Tianhui-1 display model (Gunter, th-1a__1.jpg)
-and the operator's pictures of Gaofen-1 (eoPortal; this project's gaofen-1 build): a near-cubic gold-wrapped body with grey edge
-rails, a dark adapter cylinder on the far face, two wings of three panels on A-frame yokes from mid-height. The CCTV stills Gunter
-shows for Yaogan 11 and Shijian 11 (gold bodies, wings of several panels) are not detailed enough to draw from and are not drawn.
+Shijian 11, Tianhui 6 and 7), the makers DFH Satellite Co. (DFHZ) or CAST, 300 to 1,000 kg.
+THE PLATFORM'S LOOK (from craft that are shown, looked at only): CNSA's render of Gaofen-1, a CAST2000 craft (cnsa.gov.cn, the
+high-resolution Earth observation page, all rights reserved, read 2026-12-22; this project's gaofen-1 build): a near-cubic gold-wrapped body with grey edge
+rails, a dark adapter cylinder on the far face, two wings of three panels on A-frame yokes from mid-height. 
 OURS (not published): everything on the deck (one camera barrel, a small payload box, an X-band dish on a mast, star trackers) is a
-generic Earth-observation fit, the platform's size is Tianhui-1's (1.5 x 1.4 x 1.3 m).
+generic Earth-observation fit, the platform's 1.5 x 1.4 x 1.3 m is ours, inside GCAT's sizes.
 """
 import flib
 from flib import *  # noqa: F401,F403

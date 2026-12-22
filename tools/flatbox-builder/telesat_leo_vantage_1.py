@@ -4,13 +4,12 @@ Metres, the app's axes: +Z the Earth face (the end with the Ka-band horns), +X a
 radiator side. The origin is the middle of the box.
 
 PUBLISHED: 168 kg; an SSTL-built Ka-band payload; hydrazine propulsion for orbit raising and de-orbit (SSTL mission page,
-https://www.sstl.co.uk/space-portfolio/launched-missions/2010-2019/telesat-leo-phase-1-satellite-launched-2018); the SSTL-42 bus
-(Gunter's Space Page, https://space.skyrocket.de/doc_sdat/leo-vantage-1.htm); GCAT: 0.7 x 0.7 m, span 1.0 m.
+https://www.sstl.co.uk/space-portfolio/launched-missions/2010-2019/telesat-leo-phase-1-satellite-launched-2018); GCAT (J. McDowell, CC BY 4.0): the SSTL-42 bus, 0.7 x 0.7 m, span 1.0 m.
 READ OFF PICTURES, LOOKED AT ONLY: SSTL's clean-room photograph (credit SSTL / Kathryn Graham, on the mission page above): a tall box
 with silver corner rails; one side a sheet of second-surface mirrors, the next covered in dark cells on a copper substrate in a short
-upper field and a long lower field split by a bracket bar, red-tagged hold-down points at the rails. Telesat's render (eoPortal,
-Telesat Lightspeed, figure 1) and SSTL's render on Gunter's page: cells on copper on three sides, the cell rows broken round small
-cut-outs; gold horns and a small thruster on the Earth end.
+upper field and a long lower field split by a bracket bar, red-tagged hold-down points at the rails. REDRAWN 22 Dec 2026 (the licence rule): renders on
+sources this repository no longer uses are no longer drawn from; the photograph shows two sides, and the third cell-covered side and the
+Earth end's horns and thruster (the Ka-band payload and the hydrazine propulsion are published) are drawn the same as before, now OURS.
 OURS (not published): the height 1.0 m (read as the span, matching the photograph's proportions), the cell rows' count and layout,
 the horns' count and size, the star trackers, the GPS patch, the thruster and every small part on the two ends.
 """

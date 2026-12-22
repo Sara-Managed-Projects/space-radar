@@ -2071,6 +2071,10 @@ export const COPY = {
     "short": "No escuro: na sombra de {planet} até {time}, horário local.",
     "shortLong": "No escuro: na sombra de {planet}."
   },
+  "modelCredits": {
+    "line": "Modelo: {credit} · {licence}",
+    "sources": "Imagens e páginas abertas a partir das quais foi desenhado ou com as quais foi comparado:",
+  },
   "frame": {
     "label": "Girar junto",
     "title": "Ativado, a câmera gira com este mundo e o mesmo chão continua à vista. Desativado, a câmera fica parada em relação às estrelas."

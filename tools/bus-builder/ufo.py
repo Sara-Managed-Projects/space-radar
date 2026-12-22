@@ -6,8 +6,10 @@ Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y ea
 WHAT IS PUBLISHED, AND USED AS THE SIZE: McDowell's GCAT (CC BY 4.0, satcat.tsv of 2026-12-20): 'Length' 4.0 m, 'Diameter' 3.0 m, 'Span' 18.3 m, 3 023 kg (F4), bus
 'HS-601'. Wikipedia (UHF Follow-On satellite): the arrays span 18.4 m; satellites 4 to 11 carry an EHF package with an Earth-coverage beam and a steerable spot
 beam; 8 to 10 carry Global Broadcast Service Ka-band antennas (not drawn).
-THE PICTURES, LOOKED AT ONLY (nothing of them is in the file): Hughes's renders of UFO Block 1 and Block 2 on Gunter's Space Page (space.skyrocket.de/doc_sdat/ufo-1.htm,
-ufo-4.htm) and the artist's impression on Wikipedia's article. They show: on the Earth face, the LARGE WHITE LATTICE of the UHF transmit antenna, a rounded square
+THE PICTURES, OPEN (public domain, US Navy; looked at, nothing of them is in the file): Wikimedia Commons 'UFO satellite.jpg' (the Block 1 artist's
+impression on Wikipedia's article) and 'UFO satellite 2.jpg' (the Navy's later graphic, PEO Space Systems). REDRAWN 22 Dec 2026 (the licence rule): the maker's
+renders on a source this repository no longer uses are no longer drawn from; the shape is checked against these two and is unchanged (the later graphic draws four
+panels a wing, the Block 1 picture three: the three of Block 1 are kept). They show: on the Earth face, the LARGE WHITE LATTICE of the UHF transmit antenna, a rounded square
 cup of triangulated struts round a white array; a WHITE FLAT PANEL hanging below it; a DARK-BLUE LATTICE on the east corner and, from Block 2, TWO SMALL EHF
 DISHES beside it; a gold box; gold yokes; two wings of three panels with red string lines.
 WHAT IS OURS (ESTIMATED): the box's 2.4 x 2.6 x 2.4 m, the lattice's 2.7 m and 0.9 m depth, the flat panel's 0.8 x 1.5 m, the EHF dishes' 0.65 and 0.5 m, the
