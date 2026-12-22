@@ -16,7 +16,7 @@ const problems = [];
 const check = (ok, what) => { if (!ok) problems.push(what); };
 const { realModelFor, REAL_MODELS } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
 await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href); // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
-const { CUBESAT_NORADS, CUBESAT_DOUBT, CUBESAT_XL } = await import(pathToFileURL(join(ROOT, 'site/js/data/cubesats.js')).href);
+const { CUBESAT_NORADS, CUBESAT_DOUBT, CUBESAT_XL, CUBESAT_PIECE } = await import(pathToFileURL(join(ROOT, 'site/js/data/cubesats.js')).href);
 
 const rows = readFileSync(join(ROOT, 'registry/cubesats.yaml'), 'utf8').split('\n').filter((l) => /^  - \{/.test(l)).map((l) => JSON.parse(l.slice(4)));
 check(rows.length >= 500, `registry/cubesats.yaml was read (${rows.length} rows)`);
@@ -47,12 +47,16 @@ for (const r of rows) {
   const got = realModelFor(rec(r.norad, r.name));
   check(got && got.file === want && got.generic === true, `${r.name} (${r.norad}): wears ${got && (got.file || got.build)}, the registry says ${want}`);
   if (got) check(/uncertain/.test(got.name) === !!r.doubt && /XL/.test(got.name) === !!r.xl, `${r.name}: the card's name '${got.name}' does not say what the row says (doubt ${!!r.doubt}, xl ${!!r.xl})`);
+  if (got) check(/launch piece/.test(got.name) === !!r.piece && (!r.piece || got.name.includes(r.payload)), `${r.name}: the card's name '${got.name}' does not say the payload is named by its launch piece (${r.piece || 'none'})`);
+  // smallsat-4: a launch-piece row is only an unidentified rideshare object whose own designator is the piece
+  if (r.piece) check((/\bOBJECT [A-Z]{1,3}$/.test(r.name) || r.name === r.piece) && /^\d{4}-\d{3}[A-Z]{1,3}$/.test(r.piece) && String(r.payload || '').length > 0, `${r.name}: a launch-piece row must be an OBJECT X (or a bare designator) with a piece and GCAT's payload name`);
   const odd = realModelFor(rec(r.norad, 'SOMETHING ELSE ENTIRELY'));
   check(odd && odd.file === want, `${r.name}: the form follows the number, and a renamed object lost it`);
 }
 for (const [k, v] of Object.entries(counts)) check(JSON.stringify(CUBESAT_NORADS[k]) === JSON.stringify(rows.filter((r) => r.form + (r.wings ? '-wings' : '') === k).map((r) => r.norad).sort((a, b) => a - b)), `data/cubesats.js disagrees with the registry about ${k} (${v})`);
 
 check(JSON.stringify(CUBESAT_DOUBT) === JSON.stringify(rows.filter((r) => r.doubt).map((r) => r.norad).sort((a, b) => a - b)), 'data/cubesats.js CUBESAT_DOUBT disagrees with the registry');
+check(JSON.stringify(CUBESAT_PIECE) === JSON.stringify(rows.filter((r) => r.piece).map((r) => r.norad).sort((a, b) => a - b)), 'data/cubesats.js CUBESAT_PIECE disagrees with the registry');
 check(JSON.stringify(CUBESAT_XL) === JSON.stringify(rows.filter((r) => r.xl).map((r) => r.norad).sort((a, b) => a - b)), 'data/cubesats.js CUBESAT_XL disagrees with the registry');
 
 // 3. the name routes

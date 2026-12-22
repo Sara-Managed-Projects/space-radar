@@ -28,7 +28,8 @@ EXTRA_FORMS = {
     "16u": ["cubesat-6u", "a 16U CubeSat form"],
     "16u-wings": ["cubesat-6u", "a 16U CubeSat form with two deployed panels"],
 }
-NOTES = {"doubt": " (GCAT marks the form uncertain)", "xl": " (an XL craft: the extra volume is not drawn)"}
+NOTES = {"doubt": " (GCAT marks the form uncertain)", "xl": " (an XL craft: the extra volume is not drawn)",
+         "piece": " (GCAT names this launch piece {payload}, not yet by this catalogue number)"}
 
 
 def render(doc: dict) -> list:
@@ -36,6 +37,8 @@ def render(doc: dict) -> list:
     seen: set = set()
     doubt: list = []
     xl: list = []
+    piece: list = []
+    note_of: dict = {}
     for row in doc.get("satellites") or []:
         n = int(row["norad"])
         if n in seen:
@@ -53,11 +56,19 @@ def render(doc: dict) -> list:
             doubt.append(n)
         if row.get("xl"):
             xl.append(n)
+        if row.get("piece"):
+            if not row.get("payload"):
+                raise SystemExit(f"registry/cubesats.yaml: {row.get('name')} ({n}) is matched by launch piece but names no payload")
+            piece.append(n)
+        note = (NOTES["xl"] if row.get("xl") else "") + (NOTES["doubt"] if row.get("doubt") else "") + (NOTES["piece"].format(payload=row.get("payload")) if row.get("piece") else "")
+        if note:
+            note_of[str(n)] = note
     return [("Catalogue numbers by the CubeSat file that draws them, from McDowell's GCAT (registry/cubesats.yaml).", "CUBESAT_NORADS", {k: sorted(v) for k, v in sorted(groups.items())}),
             ("Of those, the numbers whose form or shape GCAT marks with its own `?` (the card says the form is uncertain).", "CUBESAT_DOUBT", sorted(doubt)),
             ("Of those, the 6U XL and 12U XL craft, drawn as the 6U or 12U body (the XL's extra volume depends on the dispenser and is not drawn).", "CUBESAT_XL", sorted(xl)),
             ("The forms beyond the 1U-12U set: [the far view's build, the card's name]; realmodels.js makes their entries (file cubesat-<form>.glb).", "CUBESAT_FORMS", EXTRA_FORMS),
-            ("What a card adds for a number in CUBESAT_DOUBT or CUBESAT_XL.", "CUBESAT_NOTES", NOTES)]
+            ("Of those, the rideshare objects still called OBJECT X, matched by their international designator to the payload GCAT names for that launch piece (smallsat-4).", "CUBESAT_PIECE", sorted(piece)),
+            ("What a card adds to the form's name, by catalogue number: the notes for CUBESAT_XL, CUBESAT_DOUBT and CUBESAT_PIECE in that order.", "CUBESAT_NOTE_OF", dict(sorted(note_of.items(), key=lambda kv: int(kv[0]))))]
 
 
 HEADER = """// GENERATED from registry/cubesats.yaml by scripts/gen_cubesats_js.py. Do not edit.
