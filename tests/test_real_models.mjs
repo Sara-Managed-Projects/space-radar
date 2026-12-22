@@ -781,10 +781,10 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(debrisShape(ir(70002, 'ONEWEB-0012 DEB', 'debris')), 'OneWeb debris keeps the debris shape');
 }
 
-// THE FAMILIES' NINTH PASS (forge #174): Satrec's SI-300 (DubaiSat-2, Deimos-2), DubaiSat-1 and KhalifaSat by catalogue number from data/familyroutes.js
+// THE FAMILIES' NINTH PASS (forge #174): Satrec's SI-300 (DubaiSat-2, Deimos-2), DubaiSat-1, KhalifaSat and Göktürk-2 by catalogue number from data/familyroutes.js
 {
   const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
-  for (const [norad, name, file] of [[39419, 'DUBAISAT-2', 'si-300.glb'], [40013, 'DEIMOS-2', 'si-300.glb'], [35682, 'DUBAISAT-1', 'dubaisat-1.glb'], [43676, 'KHALIFASAT', 'khalifasat.glb']]) {
+  for (const [norad, name, file] of [[39419, 'DUBAISAT-2', 'si-300.glb'], [40013, 'DEIMOS-2', 'si-300.glb'], [35682, 'DUBAISAT-1', 'dubaisat-1.glb'], [43676, 'KHALIFASAT', 'khalifasat.glb'], [39030, 'GOKTURK 2', 'gokturk-2.glb']]) {
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }

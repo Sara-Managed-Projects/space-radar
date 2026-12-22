@@ -39,6 +39,19 @@ def body(m, R, Hb, col=SILVER, seam=SEAM):
     return ap
 
 
+def body_blanket(m, R, Hb, tones, seed=1, end_col=None):
+    """The six-sided body wrapped in rumpled blanket (Goktürk-2's copper), each upright face its own sheet; the ends flat."""
+    ap = R * math.cos(math.pi / 6)
+    for i in range(6):
+        a0, a1 = math.radians(60 * i), math.radians(60 * (i + 1))
+        p0, p1 = V(R * math.cos(a0), R * math.sin(a0), 0), V(R * math.cos(a1), R * math.sin(a1), 0)
+        out = V(math.cos(math.radians(30 + 60 * i)), math.sin(math.radians(30 + 60 * i)), 0)
+        m.add("body-blanket", "foil", tones[i % len(tones)], quad(p0 + V(0, 0, -Hb / 2), p1 + V(0, 0, -Hb / 2), p1 + V(0, 0, Hb / 2), p0 + V(0, 0, Hb / 2), 4, 6,
+                                                                crinkle=0.03, seed=seed + i, outward=out))
+    m.add("body-ends", "foil", end_col or tones[0], merge([disc((0, 0, s * Hb / 2), (0, 0, s), R, 6) for s in (-1, 1)]))
+    return ap
+
+
 def panels(m, R, Hb, faces, L, W, lean_deg, cells, cell_col=CELL, line_col="#2C313B"):
     """Flat panels hinged at the sky-end edge of the named faces (0..5), opening `lean_deg` from the body's axis towards the sky side."""
     ap = R * math.cos(math.pi / 6)
@@ -63,14 +76,17 @@ def panels(m, R, Hb, faces, L, W, lean_deg, cells, cell_col=CELL, line_col="#2C3
         m.add("hinges", "foil", GOLD, merge([box(hinge + side * k * W * 0.3 + along * 0.02, (0.06, 0.06, 0.06)) for k in (-1, 1)]))
 
 
-def camera(m, Hb, r, length, strut_r, plate_r=None):
+def camera(m, Hb, r, length, strut_r, plate_r=None, struts=True):
     """The camera's dark barrel standing off the Earth end on six struts; on SI-300 a flat grey baffle plate round its mouth."""
-    z0 = Hb / 2 + 0.06
+    z0 = Hb / 2 + (0.06 if struts else 0.03)
+    if not struts:      # set straight onto the end in a short dark collar
+        m.add("barrel-collar", "body", DARK, frustum((0, 0, Hb / 2), (0, 0, z0 + 0.05), r * 1.18, r * 1.04, 24, caps=False))
     m.add("barrel", "body", "#2B2E34", frustum((0, 0, z0), (0, 0, z0 + length), r, r, 24, caps=False))
     m.add("barrel-base", "body", DARK, disc((0, 0, z0), (0, 0, -1), r, 24))
     m.add("mouth", "mirror", "#0E1116", disc((0, 0, z0 + length - 0.05), (0, 0, 1), r * 0.92, 24))
-    m.add("struts", "body", "#4A4F57", merge([rod((strut_r * math.cos(t), strut_r * math.sin(t), Hb / 2 + 0.01), (r * 1.15 * math.cos(t + 0.6), r * 1.15 * math.sin(t + 0.6), z0 + length * 0.7), 0.014, 4)
-                                            for t in [k * math.pi / 3 for k in range(6)]]))
+    if struts:
+        m.add("struts", "body", "#4A4F57", merge([rod((strut_r * math.cos(t), strut_r * math.sin(t), Hb / 2 + 0.01), (r * 1.15 * math.cos(t + 0.6), r * 1.15 * math.sin(t + 0.6), z0 + length * 0.7), 0.014, 4)
+                                                for t in [k * math.pi / 3 for k in range(6)]]))
     if plate_r:
         m.add("baffle-plate", "body", "#9AA1AB", frustum((0, 0, z0 + length), (0, 0, z0 + length + 0.02), plate_r, plate_r, 28, caps=False))
         m.add("baffle-plate", "body", "#9AA1AB", merge([disc((0, 0, z0 + length + d), (0, 0, s), plate_r, 28, r_in=r * 1.02) for d, s in ((0.0, -1), (0.02, 1))]))

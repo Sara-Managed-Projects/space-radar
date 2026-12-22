@@ -544,6 +544,7 @@ export const VISUAL_CLASSES = [
 "si-300",
 "dubaisat-1",
 "khalifasat",
+"gokturk-2",
 "superview-neo1",
 "superview-neo2",
 "superview-neo3",

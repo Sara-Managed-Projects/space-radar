@@ -1247,14 +1247,15 @@ maker’s renders; details estimated".
 `3D model: built by Space Radar from Amazon's renders of the stowed satellite and the deployed layout drawn in a published brightness study (built from public references); every size is ours`
 ### The families' ninth pass (2026-12-22, forge #174)
 
-Three new files for four craft that had no model of their own, built in code (`tools/flatbox-builder/`, the shared parts in
-`satreci.py`) from figures Wikipedia and MBRSC publish. Two CAD renderings on Wikimedia Commons (CC BY-SA 3.0) and MBRSC's own
+Four new files for five craft that had no model of their own, built in code (`tools/flatbox-builder/`, the shared parts in
+`satreci.py`) from figures Wikipedia and MBRSC publish. Two CAD renderings on Wikimedia Commons (CC BY-SA 3.0), a photograph of a full-size model there (CC BY-SA 4.0) and MBRSC's own
 rendition were LOOKED AT ONLY for the layout; no picture is in any file. Routed by catalogue number from `site/js/data/familyroutes.js`.
 
 | File | What | What it was drawn from or compared with | Terms |
 |---|---|---|---|
 | `si-300.glb` | DubaiSat-2 and Deimos-2 (Satrec SI-300): a six-sided silver body, four panels, the camera on struts with a baffle plate | Wikipedia (DubaiSat-2, Deimos-2): about 300 kg, 1,500 x 1,950 mm, four panels; EIAST's rendering <https://commons.wikimedia.org/wiki/File:DubaiSat-2.jpg>, looked at only | figures: facts; rendering CC BY-SA 3.0, Emirates Institution for Advanced Science and Technology, not copied |
 | `dubaisat-1.glb` | DubaiSat-1 (Satrec SI-200): a six-sided silver body, three panels, a short camera | Wikipedia (DubaiSat-1): 190 kg, 1,200 x 1,200 mm, three panels; MBRSC's rendering <https://commons.wikimedia.org/wiki/File:DubaiSat-1.jpg>, looked at only | figures: facts; rendering CC BY-SA 3.0, Mohammed Bin Rashid Space Centre, not copied |
+| `gokturk-2.glb` | Göktürk-2 (TÜBİTAK UZAY and TUSAŞ): a six-sided copper-blanket body, three black panels, the short wide camera barrel | Wikipedia (Göktürk-2): 400 kg, three panels; a photograph of a full-size model at IDEF 2015 <https://commons.wikimedia.org/wiki/File:TaiIDEF2015_(8).JPG>, looked at only | figures: facts; photograph CC BY-SA 4.0, CeeGee, not copied |
 | `khalifasat.glb` | KhalifaSat (MBRSC): a six-sided gold-brown body, four blue panels spread flat, the camera in a sun shade | MBRSC (<https://www.mbrsc.ae/satellites>): 330 kg, 1.5 m x 2 m; MBRSC's rendition, looked at only | figures: facts; rendition all rights reserved, looked at only |
 
 **Credit line:**

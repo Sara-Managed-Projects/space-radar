@@ -80,5 +80,7 @@ export const FAMILIES = [
   ['dubaisat-1', 'DubaiSat-1', 'dimensions', 0, 'rj6'],
   // KHALIFASAT: MBRSC's own build (mbrsc.ae)
   ['khalifasat', 'KhalifaSat', 'dimensions', 0, 'xp8'],
+  // GOKTURK 2: TÜBİTAK UZAY and TUSAŞ (Wikipedia); Göktürk-1A next to it is a different, Italian-built craft
+  ['gokturk-2', 'Göktürk-2', 'dimensions', 0, 'u46'],
   // models-families-9: end
 ];
