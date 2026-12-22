@@ -256,7 +256,7 @@ export const FAMILIES = [
   // models-families-8: begin -- forge #174, the families' eighth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22
   // Airbus's four CO3D stereo imagers, launched together on 26 July 2025 (CNES: about 250 kg each)
   ['co3d', 'CO3D', 'dimensions', 0, '1e2s 1 1 1'],
-  // SSTL's three DMC3-FM1 to FM3, launched together on 2015-032 (Gunter uk-dmc-3.htm: SSTL-300 S1, 447 kg)
+  // SSTL's three DMC3-FM1 to FM3, launched together on 2015-032 (SSTL: SSTL-300S1, 440 kg)
   // and SSTL S1-4 (NORAD 43618, 2018), SSTL's own SSTL-300S1 imager on the same platform (SSTL's DMC3 page)
   ['dmc3', 'DMC3 (TripleSat)', 'dimensions', 0, 'vez 1 1 28l'],
   // KARI's twins with the AEISS-C imager (KARI's photographs, KOGL Type 1); CAS500-3 and -4 carry other payloads and have files of their own
@@ -265,7 +265,7 @@ export const FAMILIES = [
   ['cas500-3', 'CAS500-3', 'dimensions', 0, '1ffj'],
   // KARI's CAS500-4, a wide-area imager, on the same bus with a payload of its own
   ['cas500-4', 'CAS500-4', 'dimensions', 0, '1hwt'],
-  // every GLOBAL-31 and later in the catalogue of 2026-12-22: BlackSky's third generation (Gunter blacksky-global-g3.htm: 138 kg, 35 cm); Gen-2 keeps blacksky-gen2
+  // every GLOBAL-31 and later in the catalogue of 2026-12-22: BlackSky's third generation (BlackSky: 35 cm, SWIR); Gen-2 keeps blacksky-gen2
   ['blacksky-gen3', 'BlackSky Gen-3', 'dimensions', 0, '1cmr xg 1sj 16w p54 ro'],
   // models-families-8: end
   // models-milcom-5: begin -- Eutelsat's Spacebus 4000C, Spacebus NEO and Eurostar Neo craft, each its own build from the makers' renders and

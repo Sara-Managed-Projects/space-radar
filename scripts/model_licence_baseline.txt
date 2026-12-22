@@ -120,8 +120,6 @@ hawkeye360-defiant
 defiant-bus
 orbcomm-og2
 geesat
-dmc3
-blacksky-gen3
 orbcomm-og1
 ion-scv
 kuiper
@@ -212,9 +210,6 @@ head-1
 gnomes
 sda-t1tl-lockheed
 sda-t1tl-northrop
-worldview-legion
-globalstar-3
-globalstar-1
 emka
 nivelir
 karat-200
