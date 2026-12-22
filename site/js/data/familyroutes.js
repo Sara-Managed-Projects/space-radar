@@ -303,14 +303,15 @@ export const FAMILIES = [
   ['aws', 'Arctic Weather Satellite', 'renders', 0, '1apr'],
   // NSPO's FORMOSAT-5 (2017)
   ['formosat5', 'FORMOSAT-5', 'renders', 0, 'x48'],
-  // Planet's EDDA-1 (2026): GCAT gives it Planet's Pelican bus, the platform planet-pelican.glb draws
-  ['planet-pelican', 'Planet Pelican', 'dimensions', 0, '1h95'],
+  // Planet's EDDA-1 (2026): GCAT gives it Planet's Pelican bus, the platform planet-pelican.glb draws; and PELICAN-12 (2026), a Pelican
+  ['planet-pelican', 'Planet Pelican', 'dimensions', 0, '1h95 orz'],
   // models-families-13: end
   // models-families-14: begin -- forge #174, the families' fourteenth pass
   // DLR's Eu:CROPIS (2018), the spinning biology satellite
   ['eucropis', 'Eu:CROPIS', 'dimensions', 0, 'xsv'],
-  // Planet's Tanager-1 (2024), the hyperspectral satellite with Carbon Mapper and NASA JPL
-  ['tanager1', 'Tanager-1', 'dimensions', 0, '1aor'],
+  // Planet's Tanager-1 (2024), the hyperspectral satellite with Carbon Mapper and NASA JPL, and Tanager-2 (2026), the second of the same
+  // design (Planet Labs' Wikipedia page: the Tanager and Pelican satellites share one modular bus); the name is the design's
+  ['tanager1', 'Planet Tanager', 'dimensions', 0, '1aor v5n'],
   // SSTL's TechDemoSat-1 (2014)
   ['tds1', 'TechDemoSat-1', 'dimensions', 0, 'ux8'],
   // models-families-14: end
@@ -348,4 +349,15 @@ export const FAMILIES = [
   // TASA's FORMOSAT-7R / TRITON (2023): no usable picture, so an illustrative form at GCAT's size
   ['formosat7r', 'a FORMOSAT-7R satellite', 'form', 1, '18rl'],
   // models-families-18: end
+  // models-families-19: begin -- forge #174, the families' nineteenth pass
+  // Satellogic's NUSAT-56, -57 and -64 (2026): Satellogic flies one form factor, the one satellogic-newsat.glb draws (its registry row)
+  ['satellogic-newsat', 'Satellogic NewSat', 'dimensions', 0, '25uo b 5c'],
+  // ESA's FLEX (2026), the FLuorescence EXplorer on Thales Alenia Space's Myriade bus: no published size, so an illustrative form laid
+  // out after ESA's rendering
+  ['flex', 'a FLEX satellite', 'form', 1, '25ox'],
+  // Satrec Initiative's SpaceEye-T1 (2025): no usable picture, so an illustrative form at GCAT's size
+  ['spaceeyet', 'a SpaceEye-T satellite', 'form', 1, '1csd'],
+  // EOS Data Analytics' EOS SAT-1 (2023, Dragonfly Aerospace): no usable picture, so an illustrative form at GCAT's size
+  ['eossat1', 'an EOS SAT-1 satellite', 'form', 1, '16h9'],
+  // models-families-19: end
 ];
