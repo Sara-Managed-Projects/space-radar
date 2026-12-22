@@ -190,6 +190,24 @@ export const PBR_RIM = 0.15;
  * turned into fine diagonal stripes. */
 export const CRINKLE_PERIODS = 6;
 export const GRID_PERIODS = 110;
+/** THE FOLDS FOLLOW THE BLANKET, NOT THE WINGS (forge #174, 2026-12-22). The fold period was the model's
+ * longest side over CRINKLE_PERIODS, so a small craft with a long wing (XPoSat 4.0 m across its wings, a
+ * 1.2 m bus) got under two folds on a face of blanket and read as a smooth yellow slab. The folds are now
+ * spread over the blanket's own extent (the box round the parts whose role is foil), but never more finely
+ * than over a third of the model's longest side: a GEO bus with 40 m of wings keeps folds the screen can
+ * draw (CRINKLE_PERIODS above: 3 px facets turn into stripes). A model with no foil parts is unchanged. */
+export const FOLD_SPAN_MIN_SHARE = 1 / 3;
+
+/**
+ * The length the folds are spread over: the foil parts' longest side, held between a third of the model's
+ * longest side and the whole of it; the model's own longest side when it has no foil parts. Pure.
+ * @param {number} longest the model's longest side
+ * @param {number} foilLongest the longest side of the box round its foil parts (0 when it has none)
+ */
+export function foldSpan(longest, foilLongest) {
+  if (!(foilLongest > 0) || !(longest > 0)) return longest;
+  return Math.min(longest, Math.max(foilLongest, longest * FOLD_SPAN_MIN_SHARE));
+}
 /** The slope of the folds, as a multiple of the height field's own (crinkleTexture: up to 0.35). */
 export const CRINKLE_DEPTH = 1.0;
 
