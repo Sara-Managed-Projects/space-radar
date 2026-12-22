@@ -1,10 +1,11 @@
 #!/bin/bash
 # Build the landers of batch layers-4 (2026-12-21): json (python, here) -> .glb (node, tools/vostok-builder/write-glb-parts.mjs) in site/models/.
 #   luna-9, luna-13 (luna9.py), huygens (huygens.py), beagle-2 (beagle2.py), venera-7 (venera7.py), luna-24, luna-23 (luna24.py, from site/models/luna-16.glb)
+#   luna-16 (batch layers-7: luna16.py moves the shipped file's coplanar faces 5 mm out; run by name only, it rewrites its own source)
 #   GLTFKIT=<dir with node_modules/@gltf-transform/{core,extensions,functions} and meshoptimizer> tools/lander-builder/build.sh [name ...]
 set -euo pipefail
 if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ]; then
-  echo "usage: GLTFKIT=<dir with node_modules> tools/lander-builder/build.sh [luna-9 luna-13 huygens beagle-2 venera-7 luna-24 luna-23]   (writes site/models/<name>.glb)"
+  echo "usage: GLTFKIT=<dir with node_modules> tools/lander-builder/build.sh [luna-9 luna-13 huygens beagle-2 venera-7 luna-24 luna-23 luna-16]   (writes site/models/<name>.glb)"
   exit 0
 fi
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -24,6 +25,9 @@ for n in "${NAMES[@]}"; do
     luna-24|luna-23)
       [ -f "$OUT/luna16.json" ] || (cd "$GLTFKIT" && node "$HERE/glb-to-json.mjs" "$ROOT/site/models/luna-16.glb" "$OUT/luna16.json")
       python3 "$HERE/luna24.py" "$n" "$OUT/luna16.json" "$OUT/$n.json" ;;
+    luna-16)
+      (cd "$GLTFKIT" && node "$HERE/glb-to-json.mjs" "$ROOT/site/models/luna-16.glb" "$OUT/luna16-shipped.json")
+      python3 "$HERE/luna16.py" "$OUT/luna16-shipped.json" "$OUT/$n.json" ;;
     *) echo "unknown model: $n" >&2; exit 2 ;;
   esac
   (cd "$GLTFKIT" && node "$ROOT/tools/vostok-builder/write-glb-parts.mjs" "$OUT/$n.json" "$ROOT/site/models/$n.glb")
