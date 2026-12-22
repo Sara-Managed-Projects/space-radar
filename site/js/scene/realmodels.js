@@ -713,6 +713,8 @@ export const REAL_MODELS = {
     // built to one design, so it wears NASA's model of the first, as Spirit wears Opportunity's, and
     // says it is the twin. Read in the live saved data that day: `SENTINEL-6B`, 66514, 2025-264A.
     66514: { file: 'sentinel6.glb', colour: 'satellite', name: 'a Sentinel-6 ocean altimeter, the twin of Sentinel-6 Michael Freilich', catalogue: 'SENTINEL-6B', generic: true },
+    // TITANIA (2026-227T, In-Space Missions): GCAT gives it Azalea's P10 bus, 140 kg, 'Trunc pyramid'; no picture, so the kind (smallsat-6).
+    100900: { file: 'bae-azalea.glb', colour: 'satellite', axes: 'app', name: 'a P10 satellite like BAE Systems\u2019 Azalea', catalogue: 'TITANIA', made: 'renders', generic: true },
     43613: { file: 'icesat2.glb', colour: 'satellite', name: 'ICESat-2', catalogue: 'ICESAT-2' },
     // JASON-3 HAS ITS OWN MODEL since 2026-10-15 (batch eleven, public #1077): JPL's "Jason-3 3D
     // Model" (sealevel.jpl.nasa.gov/resources/94/), turned to the app's axes before the bake (the
