@@ -1284,6 +1284,22 @@ says so. Every picture was LOOKED AT ONLY; no picture is in any file.
 
 **Credit line:**
 `3D model: built by Space Radar from public references (renditions as Gunter's Space Page prints them, looked at only; published masses)`
+### The families' fifth pass (2026-12-21, forge #174)
+
+Five new files for the Gaofen craft that fly one of a kind, built in code (`tools/flatbox-builder/`) from published masses and the
+renditions, broadcast frames and one engineering drawing Gunter's Space Page prints. No dimensions are published, so every size is
+ours; each row in `registry/models.yaml` says so. Every picture was LOOKED AT ONLY; no picture is in any file.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `gaofen-2.glb` | Gaofen 2: a tall gold box, two camera barrels, four legs, two wings of two panels | the picture as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-2.htm>), looked at only; 2 100 kg | ours; facts quoted |
+| `gaofen-4.glb` | Gaofen 4 (geostationary): a box in blue blanket, a long yellow-green telescope barrel, two wings of two panels | the picture as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-4.htm>), looked at only; 4 600 kg | ours; facts quoted |
+| `gaofen-6.glb` | Gaofen 6: a gold box, a camera housing on the deck, two wings of three panels (from an engineering drawing; colours ours) | the picture as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-6.htm>), looked at only; 1 064 kg | ours; facts quoted |
+| `gaofen-8.glb` | Gaofen 8: a yellow box, a grey telescope housing, a red-brown dish, two wings of three panels | the picture as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-8.htm>), looked at only; about 2 400 kg | ours; facts quoted |
+| `gaofen-dm.glb` | Gaofen Duomo: a yellow-green box of units on a grey drum with three legs, two wings of three panels | the picture as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-dm.htm>), looked at only; about 2 400 kg | ours; facts quoted |
+
+**Credit line:**
+`3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
 
 ### The mega-constellations, second file: Qianfan (2026-12-21, internal #58)
 

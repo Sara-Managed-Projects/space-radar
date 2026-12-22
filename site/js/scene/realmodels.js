@@ -296,6 +296,14 @@ const GF11 = { colour: 'satellite', name: 'Gaofen-11', made: 'dimensions', axes:
 const GF13 = { colour: 'satellite', name: 'Gaofen-13', made: 'dimensions', axes: 'app' };
 const GF14 = { colour: 'satellite', name: 'Gaofen-14', made: 'dimensions', axes: 'app' };
 // models-families-4: end
+// models-families-5: begin
+// What the routes of the families' fifth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
+const GF2 = { colour: 'satellite', name: 'Gaofen-2', made: 'dimensions', axes: 'app' };
+const GF4 = { colour: 'satellite', name: 'Gaofen-4', made: 'dimensions', axes: 'app' };
+const GF6 = { colour: 'satellite', name: 'Gaofen-6', made: 'dimensions', axes: 'app' };
+const GF8 = { colour: 'satellite', name: 'Gaofen-8', made: 'dimensions', axes: 'app' };
+const GFDM = { colour: 'satellite', name: 'Gaofen Duomo', made: 'dimensions', axes: 'app' };
+// models-families-5: end
 // models-megacon-3: begin
 // Guowang's launches by maker (Gunter's Space Page, hwd-01/-04/-07.htm, read 2026-12-21: Type 1 CAST, Type 2 SECM, Type 3 Galaxy Space):
 // [COSPAR launch, first and last catalogue number of its HULIANWANG DIGUI craft on 2026-12-21, maker]. A launch not in this list wears
@@ -434,6 +442,13 @@ export const REAL_MODELS = {
     ...FAM('gaofen-13.glb', GF13, 'GAOFEN-13 0', [[46610, '1'], [55912, '2']]),
     ...FAM('gaofen-14.glb', GF14, 'GAOFEN-14 0', [[47231, '1'], [66175, '2']]),
     // models-families-4: end
+    // models-families-5: begin
+    ...FAM('gaofen-2.glb', GF2, '', [[40118, 'GAOFEN-2']]),
+    ...FAM('gaofen-4.glb', GF4, '', [[41194, 'GAOFEN-4']]),
+    ...FAM('gaofen-6.glb', GF6, '', [[43484, 'GAOFEN-6']]),
+    ...FAM('gaofen-8.glb', GF8, '', [[40701, 'GAOFEN-8']]),
+    ...FAM('gaofen-dm.glb', GFDM, '', [[45856, 'GAOFEN DUOMO (GFDM)']]),
+    // models-families-5: end
     // 0078 r14-m2: begin
     // thuraya (public #1123): 2 craft by number, from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('thuraya.glb', 'THURAYA', 'Thuraya', [[27825, '-2'], [32404, '-3']]),
