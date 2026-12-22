@@ -6,6 +6,9 @@
 //   2. (not with subject=sheet) the records themselves on the map, selected as a tap selects, the clock held at 2026-10-15 12:00 UTC,
 //      with the card's text in the summary.
 //   gh workflow run look.yml --ref <branch> -f probe=layers11-bodies -f ref=<branch> -f subject=sheet -f width=1600 -f height=1000
+// models/layers-14 (data/smallaxes.js): subject=axes draws the bodies at their published three axes instead: one sheet with every one of
+// them side by side, a four-side sheet for Nix, Kerberos, Amalthea, Proteus and ʻOumuamua (scene/models.js buildMeasuredAxes, through the
+// same records the map draws), then Nix, Kerberos and Proteus on the map with the card's text. subject=axes-sheet stops after the sheets.
 look.probe = 'layers11-bodies';
 const out = { sheets: [], bodies: [], problems: [] };
 const urlOf = (path) => new URL(path, document.baseURI).href;
@@ -13,6 +16,103 @@ const subject = new URLSearchParams(location.search).get('lookSubject') || '';
 const { SMALL_SHAPES } = await import(urlOf('./js/data/smallshapes.js'));
 const RM = await import(urlOf('./js/scene/realmodels.js'));
 await import(urlOf('./js/scene/sourcedtables.js'));
+
+// models/layers-14: begin
+if (subject === 'axes' || subject === 'axes-sheet') {
+  const { SMALL_AXES } = await import(urlOf('./js/data/smallaxes.js'));
+  try {
+    const THREE = await import(urlOf('./vendor/three.module.min.js'));
+    const M = await import(urlOf('./js/scene/models.js'));
+    const { farBodies } = await import(urlOf('./js/data/sample.js'));
+    const recordOf = (k) => (k === 'oumuamua' ? farBodies().find((r) => r.id === 'interstellar-1i')
+      : { id: k, name: SMALL_AXES[k].name, klass: 'moon', layer: 'moons', meta: {} }); // data/moons.js gives each moon its lower-case name as its id
+    const build = (k) => { const rec = recordOf(k); return M.modelFor(M.builderKlass(rec.klass, 'axes'), 'axes', { record: rec }); };
+    const canvas = document.createElement('canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setScissorTest(true);
+    const scene = new THREE.Scene();
+    M.setSunDirection(new THREE.Vector3(0.6, 0.5, 0.62));
+    const sun = new THREE.DirectionalLight(0xfff4e6, 3.0);
+    sun.position.set(0.6, 0.5, 0.62).multiplyScalar(100);
+    scene.add(sun, new THREE.AmbientLight(0x2a3550, 0.35));
+    M.setPlanetShine(null, null, 0); M.setEarthLight(null, 0);
+    const img = document.createElement('img');
+    Object.assign(img.style, { position: 'fixed', left: '0', top: '0', zIndex: 99999, background: '#0b0e14', maxWidth: '100vw', maxHeight: '100vh' });
+    const label = document.createElement('div');
+    Object.assign(label.style, { position: 'fixed', left: '8px', bottom: '8px', zIndex: 100000, color: '#cfd6e0', font: '14px system-ui, sans-serif', whiteSpace: 'pre-line' });
+    document.body.append(img, label);
+    const cam = new THREE.PerspectiveCamera(12, 1, 0.001, 1000);
+    const view = (az, el, span, aspect) => {
+      cam.aspect = aspect; cam.updateProjectionMatrix();
+      const d = (span / 2) / Math.tan((cam.fov * Math.PI) / 360) * 1.08;
+      const a = (az * Math.PI) / 180, e = (el * Math.PI) / 180;
+      cam.position.set(d * Math.cos(e) * Math.sin(a), d * Math.sin(e), d * Math.cos(e) * Math.cos(a));
+      cam.lookAt(0, 0, 0);
+    };
+    const draw = async (cells, W, H, name, text) => {
+      canvas.width = W; canvas.height = H;
+      renderer.setSize(W, H, false);
+      renderer.setViewport(0, 0, W, H); renderer.setScissor(0, 0, W, H);
+      renderer.setClearColor('#0b0e14'); renderer.clear();
+      for (const c of cells) {
+        scene.add(c.obj);
+        view(c.az, c.el, c.span, c.w / c.h);
+        renderer.setViewport(c.x, H - c.y - c.h, c.w, c.h); renderer.setScissor(c.x, H - c.y - c.h, c.w, c.h);
+        renderer.render(scene, cam);
+        scene.remove(c.obj);
+      }
+      img.src = canvas.toDataURL('image/png');
+      await new Promise((r) => { img.onload = r; setTimeout(r, 3000); });
+      label.textContent = text;
+      await shot(name, text.split('\n')[0], 800);
+    };
+    // 1. all of them, each to the scale of the largest in its own system (so Nix beside Hydra reads true), one view along the middle axis
+    const keys = Object.keys(SMALL_AXES);
+    const COLS = 8, CELL = 200; // 1600 x 800: the look viewport, so the names line up with the cells unscaled
+    const rows = Math.ceil(keys.length / COLS);
+    const cells = keys.map((k, i) => ({ obj: build(k), x: (i % COLS) * CELL, y: Math.floor(i / COLS) * CELL, w: CELL, h: CELL - 22, az: 20, el: 25, span: 1.15 }));
+    const names = document.createElement('div');
+    Object.assign(names.style, { position: 'fixed', left: '0', top: '0', zIndex: 100001, width: `${COLS * CELL}px`, display: 'grid', gridTemplateColumns: `repeat(${COLS}, ${CELL}px)`, gridAutoRows: `${CELL}px`, color: '#cfd6e0', font: '12px system-ui, sans-serif', pointerEvents: 'none' });
+    for (const k of keys) { const d = document.createElement('div'); Object.assign(d.style, { display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }); const a = SMALL_AXES[k].axesKm; d.textContent = `${SMALL_AXES[k].name}  ${SMALL_AXES[k].ratioOnly ? `${a.join(' : ')} (a ratio)` : `${a.join(' x ')} km`}`; names.append(d); }
+    document.body.append(names);
+    await draw(cells, COLS * CELL, rows * CELL, 'sheet-axes-all', `data/smallaxes.js: ${keys.length} bodies at their published three axes, each one unit long here (the surface is ours)\nscene/models.js buildMeasuredAxes, 2 000 triangles each`);
+    names.remove();
+    out.sheets.push({ key: 'axes-all', n: keys.length });
+    // 2. four sides of five of them
+    for (const k of ['nix', 'kerberos', 'amalthea', 'proteus', 'oumuamua']) {
+      const W = 420, H = 420;
+      const quad = [30, 120, 210, 300].map((az, i) => ({ obj: build(k), x: (i % 2) * W, y: Math.floor(i / 2) * H, w: W, h: H, az, el: [15, 15, -20, 40][i], span: 1.1 }));
+      const e = SMALL_AXES[k];
+      await draw(quad, 2 * W, 2 * H, `sheet-axes-${k}`, `${e.name}: ${e.ratioOnly ? `${e.axesKm.join(' : ')}, a ratio` : `${e.axesKm.join(' x ')} km`}, tint ${e.tint}\nazimuth 30, 120, 210, 300 at elevation 15, 15, -20, 40`);
+      out.sheets.push({ key: k, axesKm: e.axesKm });
+    }
+    img.remove(); label.remove(); renderer.dispose();
+  } catch (e) { out.problems.push('axes sheets: ' + (e && e.stack || e)); }
+  if (subject === 'axes') {
+    const cardText = () => { const n = [...document.querySelectorAll('[class*="sr-card"]')].find((e) => e.offsetParent && e.innerText && e.innerText.trim().length > 20); return n ? n.innerText.replace(/\s+/g, ' ').slice(0, 900) : ''; };
+    sr.clock.goTo(Date.UTC(2026, 9, 15, 12, 0, 0));
+    sr.clock.setPaused(true);
+    try { if (!sr.isLayerOn('moons')) sr.setLayerOn('moons', true); } catch (e) { look.warns.push(`probe: moons: ${e}`); }
+    await until(() => (sr.recordsFor('moons') || []).length > 100, 90000, 500);
+    for (const id of ['nix', 'kerberos', 'proteus']) {
+      const rec = sr.recordById(id) || (sr.recordsFor('moons') || []).find((r) => r.id === id);
+      if (!rec) { out.bodies.push({ id, onMap: false }); out.problems.push(`${id}: not on the moons layer`); continue; }
+      sr.select(rec, { fly: true, undo: false });
+      await sleep(12000);
+      const route = RM.realModelFor(rec) || {};
+      let drawn = null;
+      try { drawn = (await import(urlOf('./js/ui/cards.js'))).drawingLine(rec, Date.UTC(2026, 9, 15, 12, 0, 0)); } catch (e) { drawn = 'drawingLine: ' + e; }
+      out.bodies.push({ id, name: rec.name, onMap: true, build: route.build || null, axesKm: route.axesKm || null, drawn, card: cardText() });
+      if (route.build !== 'axes') out.problems.push(`${rec.name}: not routed to its axes (${route.build})`);
+      await shot(`app-${id}`, `${rec.name} on the map, at its published axes`, 500);
+    }
+    sr.clock.live();
+  }
+  const fail = out.problems.length ? out.problems.join('; ') : undefined;
+  return finish({ ...out, fail });
+}
+// models/layers-14: end
 
 if (subject !== 'app') {
   try {

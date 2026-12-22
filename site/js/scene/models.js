@@ -38,6 +38,7 @@ import { dwarfLook, buildDwarf } from './dwarfs.js'; // 0077 W1-f: each far dwar
 import { ROCKET_BY_ID, GENERIC_ROCKET } from '../data/rocketmatch.js';
 import { attachedOdditiesFor } from '../data/attached.js';
 import './sourcedtables.js'; // b200-s5-ci: the sourced bus and CubeSat routes, before the first hero is built
+import { realModelFor } from './realmodels.js'; // models/layers-14: a body's three axes are on its route (buildMeasuredAxes)
 // The laws a craft is pointed by, and the turn from a file's own axes to the app's (scene/attitude.js, pure). Handed on to
 // scene/heroes.js and scene/realmodels.js through this module, which both load on first use: nothing of it is in the boot graph.
 import { attitudeAxes, DEFAULT_SPIN_S } from './attitude.js';
@@ -2980,6 +2981,104 @@ function buildAsteroid(variant, opts = {}) {
   return g;
 }
 
+// models/layers-14: begin -- A SMALL BODY AT ITS PUBLISHED THREE AXES (data/smallaxes.js: about thirty minor moons, and ʻOumuamua).
+//
+// What is measured of these is the size along three axes and nothing else, so that is what this draws exactly: a closed, smooth
+// lumpy rock whose bounding box is the three axes, longest along +X, shortest along +Z, in the body's own grey on the smooth ramp of
+// the real shape models. The lumps and the craters are OURS, seeded by the record's id (the same on every machine), and kept broad
+// (swellings of up to about a tenth of the radius, bowls of a few per cent) so the proportions read as the measurement's. Kerberos's two lobes (`lobes`, their sizes in km) are two
+// overlapping spheres joined along +X before the box is fitted. The card says all of it (copy/en.later.js objectSeenLater).
+// One mesh, one material, 2 000 triangles: a geodesic sphere of detail 9, its vertices shared so the normals are smooth with no seam.
+export const MEASURED_AXES_DETAIL = 9;
+export function measuredAxesGeometry(axesKm, lobes = null, seed = 1) {
+  const src = new THREE.IcosahedronGeometry(1, MEASURED_AXES_DETAIL);
+  const sp = src.attributes.position;
+  // share the corners (IcosahedronGeometry repeats them per face): an indexed sphere has one normal per corner
+  const at = new Map();
+  const pos = [];
+  const index = [];
+  for (let i = 0; i < sp.count; i++) {
+    const x = sp.getX(i), y = sp.getY(i), z = sp.getZ(i);
+    const key = `${Math.round(x * 1e5)},${Math.round(y * 1e5)},${Math.round(z * 1e5)}`;
+    let k = at.get(key);
+    if (k === undefined) { k = pos.length / 3; at.set(key, k); pos.push(x, y, z); }
+    index.push(k);
+  }
+  src.dispose();
+  // OURS: fourteen broad swellings and hollows in seeded directions, and seven shallow bowl craters with low rims
+  const rnd = (n) => hash01(seed + n * 7919);
+  const dirOf = (n) => {
+    const u = rnd(n), w = rnd(n + 1);
+    const th = Math.acos(2 * u - 1), ph = 2 * Math.PI * w;
+    return [Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph), Math.cos(th)];
+  };
+  const swells = [];
+  for (let i = 0; i < 14; i++) swells.push({ d: dirOf(10 + i * 3), w: 0.4 + 0.5 * rnd(40 + i), a: (rnd(60 + i) - 0.45) * 0.28 });
+  const craters = [];
+  for (let i = 0; i < 7; i++) craters.push({ d: dirOf(100 + i * 3), r: 0.18 + 0.3 * rnd(140 + i), depth: 0.04 + 0.04 * rnd(160 + i) });
+  // the two lobes of a contact pair, radii in the ratio given, overlapping by a fifth of the smaller, the origin where they meet;
+  // where they meet the surface is a smooth maximum of the two (no crease: a contact pair's neck is filled with rubble)
+  let spheres = null;
+  if (Array.isArray(lobes) && lobes.length === 2) {
+    const r1 = 1, r2 = lobes[1] / lobes[0];
+    const gap = 0.2 * r2;
+    spheres = [{ c: -(r1 - gap / 2), r: r1 }, { c: r2 - gap / 2, r: r2 }];
+  }
+  const NECK = 0.5;
+  for (let i = 0; i < pos.length; i += 3) {
+    const n = [pos[i], pos[i + 1], pos[i + 2]];
+    const l = Math.hypot(n[0], n[1], n[2]) || 1;
+    n[0] /= l; n[1] /= l; n[2] /= l;
+    let base = 1;
+    if (spheres) {
+      // the far side of each sphere along this ray (both hold the origin, so each ray leaves each once), joined by a smooth maximum
+      const out = spheres.map((s) => { const b = n[0] * s.c; return b + Math.sqrt(Math.max(0, b * b - (s.c * s.c - s.r * s.r))); });
+      base = (out[0] + out[1] + Math.sqrt((out[0] - out[1]) ** 2 + NECK * NECK)) / 2;
+    }
+    let r = 1;
+    for (const w of swells) {
+      const cosA = n[0] * w.d[0] + n[1] * w.d[1] + n[2] * w.d[2];
+      const ang = Math.acos(Math.max(-1, Math.min(1, cosA)));
+      r += w.a * Math.exp(-(ang * ang) / (w.w * w.w));
+    }
+    for (const c of craters) {
+      const cosA = n[0] * c.d[0] + n[1] * c.d[1] + n[2] * c.d[2];
+      const ang = Math.acos(Math.max(-1, Math.min(1, cosA)));
+      const t = ang / c.r;
+      if (t < 1) r -= c.depth * (0.5 + 0.5 * Math.cos(Math.PI * t)) - c.depth * 0.15 * t * t;
+      else if (t < 1.4) r += c.depth * 0.15 * (1 - (t - 1) / 0.4) ** 2;
+    }
+    pos[i] = n[0] * base * r; pos[i + 1] = n[1] * base * r; pos[i + 2] = n[2] * base * r;
+  }
+  // the box: exactly the measured axes, in the proportions of the longest (the model is one unit long, as every model here is)
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < pos.length; i++) { const a = i % 3; if (pos[i] < lo[a]) lo[a] = pos[i]; if (pos[i] > hi[a]) hi[a] = pos[i]; }
+  const sorted = [...axesKm].map(Number).sort((a, b) => b - a);
+  const scale = [0, 1, 2].map((a) => sorted[a] / sorted[0] / (hi[a] - lo[a]));
+  for (let i = 0; i < pos.length; i++) { const a = i % 3; pos[i] = (pos[i] - (lo[a] + hi[a]) / 2) * scale[a]; }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setIndex(index);
+  geo.computeVertexNormals();
+  geo.computeBoundingSphere();
+  return geo;
+}
+
+function buildMeasuredAxes(variant, opts = {}) {
+  const record = opts.record || null;
+  let route = null;
+  try { route = record ? realModelFor(record) : null; } catch { route = null; }
+  const axes = route && Array.isArray(route.axesKm) && route.axesKm.length === 3 && route.axesKm.every((v) => Number(v) > 0) ? route.axesKm : null;
+  // a record with no row of three axes (none is routed here without one) is drawn as the asteroids are
+  if (!axes) return buildAsteroid(null, opts);
+  const g = new THREE.Group();
+  // ʻOumuamua's row is a ratio, not a size: 500 m is OURS, inside the 100 to 1000 m published
+  g.userData.realSizeM = route.ratioOnly ? 500 : Math.max(...axes.map(Number)) * 1000;
+  g.add(mesh(measuredAxesGeometry(axes, route.lobes || null, seedOf(`axes:${record.id}`)), route.tint || CLASS_COLOURS.asteroid, 'world', 'body'));
+  return g;
+}
+// models/layers-14: end
+
 // --------------------------------------------------------------------------------------- comet
 
 // ONE NUCLEUS PER COMET. The same miss as the asteroids: this took a seed, nothing passed one, and
@@ -4115,7 +4214,7 @@ const BUILDERS = {
   rocket: rocketVariants(),
   probe: { default: buildProbe, 'new-horizons': buildNewHorizons, 'solar-orbiter': buildSolarOrbiter, 'mars-2020-cruise': buildMars2020Cruise },
   telescope: { default: buildTelescope, tube: buildTelescope, hex: buildJwst, jwst: buildJwst, gaia: buildGaia },
-  asteroid: { default: buildAsteroid, smallbody: buildAsteroid }, // `smallbody`: the stand-in while a small-body file loads (data/smallbodies.js)
+  asteroid: { default: buildAsteroid, smallbody: buildAsteroid, axes: buildMeasuredAxes }, // `smallbody`: the stand-in while a small-body file loads (data/smallbodies.js); `axes` (layers-14): a body at its published three axes (data/smallaxes.js)
   comet: { default: buildComet },
   site: {
     default: buildSitePad,
