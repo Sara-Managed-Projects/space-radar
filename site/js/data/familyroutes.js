@@ -382,5 +382,17 @@ export const FAMILIES = [
   ['shiyan-6', 'Shiyan-6', 'renders', 0, 'xq7 1no 1ru'],
   // the one craft of the image
   ['shiyan-33', 'Shiyan-33', 'dimensions', 0, '1gs5'],
+  // no picture of any; all LEO test craft of 300-1000 kg listed as box + 2 panels with 1.0-2.5 m bodies and 2.5-5 m spans (GCAT); makers SAST, CAST/DFH, CAS Microsat (GCAT, Gunter)
+  ['cn-leo-test-sat-form', 'a Chinese experimental satellite of 300 to 1,000 kg', 'form', 1, 'u94 2 8ao vo 5nf 1 1 26 xz 4q3 1 2l go 1 1 188 1 pob'],
+  // no picture of any; GCAT gives all five 2.5 m long, 2.5 m across, 5.0 m span, 'Box + 2 Pan' (500-2000 kg)
+  ['cn-leo-large-test-sat-form', 'a large Chinese experimental satellite', 'form', 1, '15ty dh 1 7r9 d5'],
+  // no picture of any; all large high-orbit (GEO / HEO) test craft listed as box + 2 panels, 1150-5000 kg (GCAT, Gunter)
+  ['cn-high-orbit-test-sat-form', 'a Chinese high-orbit experimental satellite', 'form', 1, '10x7 133 tj 1 3ik 86o'],
+  // no picture of any; GCAT gives all ~100 kg, 1.0 m long, 0.5 m across, 2.0 m span
+  ['cn-microsat-100kg-form', 'a Chinese experimental microsatellite of about 100 kg', 'form', 1, '15ci 82 oc ut wy'],
+  // no picture of any; GCAT gives all 80 kg, 1.5/1.5 m, 8.0 m span, 'Box+panels'
+  ['cn-smallsat-80kg-widewing-form', 'a Chinese experimental smallsat of about 80 kg', 'form', 1, '1996 1 1 5ym 1'],
+  // one launch of six identical-listed craft: GCAT CAST bus SW27 300 kg 0.3/3.0/10.0 m 'Box+pan'; Gunter sy-27.htm one page
+  ['shiyan-27-form', 'a Shiyan-27 group satellite', 'form', 1, '1d2n 1 1 1 1 1'],
   // models/cn-gov (familyroutes): end
 ];
