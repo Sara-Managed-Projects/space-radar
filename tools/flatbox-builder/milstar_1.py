@@ -68,8 +68,9 @@ def osr(m, label, c, u, v, su, sv, nu, nv):
 def module_box(m, name, y0, y1, w, h, seed, osr_faces, z0=0.0):
     """One of the three boxes: a dark core, gold blanket on the faces that are not radiators, radiators ruled in tiles."""
     cy, ly = (y0 + y1) / 2, y1 - y0
-    m.add(name + "-core", "body", DARK, box((0, cy, z0), (w - 0.02, ly - 0.02, h - 0.02)))
     foil = "".join(f for f in "xXzZ" if f not in osr_faces)
+    # NO LAYERS: the core has no face under the blanket (a crinkled blanket's tilted panels would fight a flat face behind it)
+    m.add(name + "-core", "body", DARK, box((0, cy, z0), (w - 0.06, ly - 0.06, h - 0.06), faces="".join(f for f in "xXyYzZ" if f not in foil)))
     blanket_box(m, "blanket", (0, cy, z0), (w, ly, h), GOLD, faces=foil, seed=seed, cut=0.32, crinkle=0.014,
                 panels=None)
     for f in osr_faces:
@@ -88,7 +89,7 @@ def module_box(m, name, y0, y1, w, h, seed, osr_faces, z0=0.0):
             rings.append(box((sx * (w / 2 + 0.03), y, z0), (0.05, 0.06, h + 0.1)))
         for sz in (-1, 1):
             rings.append(box((0, y, z0 + sz * (h / 2 + 0.03)), (w + 0.1, 0.06, 0.05)))
-    m.add("frame", "body", TRUSS, merge(rings))
+    m.add("truss", "body", TRUSS, merge(rings))
 
 
 def thruster_cluster(m, p, d, side):
@@ -150,24 +151,24 @@ def make(block=1):
     dish(m, "xlink-dish", hub + V(0, -0.2, 0), (0, 1, 0), 1.2, 0.38)
     # UNDER THE MIDDLE (THE EARTH SIDE): the earth-coverage horns in white drums, the spot-beam dishes, the long UHF helix
     zc = -0.2 + HC / 2
-    m.add("payload-deck", "body", WHITE, box((0, -0.6, zc + 0.03), (WC - 0.1, 2.6, 0.06)))
+    m.add("payload-deck", "body", WHITE, box((0, -0.6, zc + 0.05), (WC - 0.1, 2.6, 0.06)))
     for x, y in ((-0.5, -1.4), (0.5, -1.4)):
-        p = V(x, y, zc + 0.06)
+        p = V(x, y, zc + 0.08)
         m.add("ec-drum", "body", WHITE, frustum(p, p + V(0, 0, 0.55), 0.42, 0.42, 18))
         m.add("ec-drum-band", "body", GREY, frustum(p + V(0, 0, 0.2), p + V(0, 0, 0.25), 0.43, 0.43, 18, caps=False))
         m.add("ec-horn", "body", SILVER, frustum(p + V(0, 0, 0.55), p + V(0, 0, 0.75), 0.12, 0.3, 14, caps=False))
         m.add("ec-horn-in", "body", DARK, disc(p + V(0, 0, 0.7), (0, 0, 1), 0.26, 14))
     for x, y, r in ((-0.6, 0.35, 0.45), (0.6, 0.35, 0.45), (0.0, 0.65, 0.3)):
-        gimbal_dish(m, "spot", (x, y, zc + 0.06), (0, 0, 1), r, r * 0.35, arm=0.3, dish_col=WHITE, back_col=WHITE, arm_col=DARK, seg=16)
+        gimbal_dish(m, "spot", (x, y, zc + 0.08), (0, 0, 1), r, r * 0.35, arm=0.3, dish_col=WHITE, back_col=WHITE, arm_col=DARK, seg=16)
     # agile beam horns: a small row of gold-rimmed horns
     for k in range(5):
-        p = V(-0.8 + 0.4 * k, -0.15, zc + 0.06)
+        p = V(-0.8 + 0.4 * k, -0.15, zc + 0.08)
         m.add("agile-horn", "body", SILVER, frustum(p, p + V(0, 0, 0.3), 0.06, 0.13, 10, caps=False))
         m.add("agile-horn-in", "body", DARK, disc(p + V(0, 0, 0.28), (0, 0, 1), 0.12, 10))
-    helix(m, (0.0, -0.6, zc + 0.06), (0, 0, 1), 2.6, 0.08, radome=SILVER, band=DARK, cup_col=GREY, bands=10, seg=8, label="uhf-helix")
+    helix(m, (0.0, -0.6, zc + 0.08), (0, 0, 1), 2.6, 0.08, radome=SILVER, band=DARK, cup_col=GREY, bands=10, seg=8, label="uhf-helix", band_r=1.15)
     # OVER THE MIDDLE (ANTI-EARTH): the helix mast with a disc on top
     zt = -0.2 - HC / 2
-    helix(m, (-0.5, -1.2, zt), (0, 0, -1), 1.6, 0.07, radome=SILVER, band=DARK, cup_col=GREY, bands=7, seg=8, tip=False, label="top-helix")
+    helix(m, (-0.5, -1.2, zt), (0, 0, -1), 1.6, 0.07, radome=SILVER, band=DARK, cup_col=GREY, bands=7, seg=8, tip=False, label="top-helix", band_r=1.15)
     m.add("top-disc", "body", WHITE, merge([disc(V(-0.5, -1.2, zt - 1.62), (0, 0, -1), 0.55, 18), disc(V(-0.5, -1.2, zt - 1.6), (0, 0, 1), 0.55, 18)]))
     m.add("top-strut", "body", TRUSS, merge([rod((-0.5 + 0.5 * math.cos(t), -1.2 + 0.5 * math.sin(t), zt), (-0.5 + 0.45 * math.cos(t), -1.2 + 0.45 * math.sin(t), zt - 1.6), 0.015, 4) for t in (0.5, 2.6, 4.7)]))
     if block == 2:

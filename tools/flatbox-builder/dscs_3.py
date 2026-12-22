@@ -53,7 +53,7 @@ def build():
     m = Model("dscs-3")
     zf = BZ / 2
     # THE BODY: structure, gold blanket on the E/W faces and the anti-Earth face, the deck in gold too; radiators N and S.
-    m.add("structure", "body", DARK, box((0, 0, 0), (BX - 0.02, BY - 0.02, BZ - 0.02)))
+    m.add("structure", "body", DARK, box((0, 0, 0), (BX - 0.06, BY - 0.06, BZ - 0.06)))
     blanket_box(m, "blanket", (0, 0, 0), (BX, BY, BZ), GOLD, faces="yYzZ", seed=3, cut=0.3, crinkle=0.014)
     for sx in (-1, 1):
         x = sx * (BX / 2 + 0.01)
@@ -78,7 +78,7 @@ def build():
     m.add("adapter", "body", SILVER, frustum((0, 0, zb), (0, 0, zb - 0.2), 0.78, 0.74, 24, caps=False))
     m.add("adapter-in", "body", DARK, frustum((0, 0, zb - 0.2), (0, 0, zb), 0.72, 0.76, 24, caps=False))
     m.add("adapter-lip", "body", GREY, disc((0, 0, zb - 0.2), (0, 0, -1), 0.8, 24, r_in=0.72))
-    m.add("adapter-fit", "body", DARK, merge([box((0.76 * math.cos(a), 0.76 * math.sin(a), zb - 0.1), (0.1, 0.1, 0.2)) for a in [k * math.pi / 4 for k in range(8)]]))
+    m.add("adapter-fit", "body", DARK, merge([box((0.76 * math.cos(a), 0.76 * math.sin(a), zb - 0.095), (0.1, 0.1, 0.19)) for a in [k * math.pi / 4 for k in range(8)]]))
     for sx in (-1, 1):
         for sy in (-1, 1):
             p = V(sx * (BX / 2 - 0.12), sy * (BY / 2 - 0.12), zb)

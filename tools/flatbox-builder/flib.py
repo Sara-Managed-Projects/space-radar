@@ -174,7 +174,7 @@ def finish(model, fid):
     return wlib.finish(model, fid, out=os.path.join(FLATBOX, "out"))
 
 
-def helix(m, base, axis, length, r, cup=None, label="helix", radome="#D9DBD6", band="#8E8A80", cup_col="#B9BEC6", tip=True, bands=3, seg=10):
+def helix(m, base, axis, length, r, cup=None, label="helix", radome="#D9DBD6", band="#8E8A80", cup_col="#B9BEC6", tip=True, bands=3, seg=10, band_r=1.04):
     """A navigation helix: a cup on the deck, the radome over the winding (pale, with darker bands where the winding shows), a pointed tip."""
     b, w = V(base), unit(V(axis))
     cr = cup if cup is not None else r * 1.9
@@ -182,7 +182,7 @@ def helix(m, base, axis, length, r, cup=None, label="helix", radome="#D9DBD6", b
     m.add(label, "body", radome, frustum(b + w * 0.05, b + w * length, r, r * 0.9, seg, caps=not tip))
     for k in range(bands):
         s = 0.05 + (length - 0.05) * (k + 0.6) / (bands + 0.4)
-        m.add(label + "-band", "body", band, frustum(b + w * s, b + w * (s + 0.025), r * 1.04, r * 1.04, seg, caps=False))
+        m.add(label + "-band", "body", band, frustum(b + w * s, b + w * (s + 0.025), r * band_r, r * band_r, seg, caps=False))
     if tip:
         m.add(label, "body", radome, frustum(b + w * length, b + w * (length + r * 1.6), r * 0.9, 0.0, seg, caps=False))
 

@@ -106,18 +106,18 @@ def wing(m, sgn):
 def build():
     m = Model("gssap")
     # --- the body: a dark core in gold blanket on every face, edge rails along the corners
-    m.add("structure", "body", DARK, box((0, 0, 0), (S - 0.02, S - 0.02, S - 0.02)))
+    m.add("structure", "body", DARK, box((0, 0, 0), (S - 0.06, S - 0.06, S - 0.06)))
     blanket_box(m, "blanket", (0, 0, 0), (S, S, S), FOIL_GOLD, seed=11, cut=0.2, crinkle=0.014, panels=(2, 2))
     rails = []
     for a in (-1, 1):
         for b in (-1, 1):
-            rails.append(box((0, a * (H + 0.005), b * (H + 0.005)), (S, 0.035, 0.035)))
-            rails.append(box((a * (H + 0.005), 0, b * (H + 0.005)), (0.035, S, 0.035)))
-            rails.append(box((a * (H + 0.005), b * (H + 0.005), 0), (0.035, 0.035, S)))
+            rails.append(box((0, a * (H + 0.03), b * (H + 0.03)), (S + 0.06, 0.035, 0.035)))
+            rails.append(box((a * (H + 0.03), 0, b * (H + 0.03)), (0.035, S + 0.06, 0.035)))
+            rails.append(box((a * (H + 0.03), b * (H + 0.03), 0), (0.035, 0.035, S + 0.06)))
     m.add("edge-rail", "foil", FOIL_GOLD[1], merge(rails))
     # taped outlines stepping across the wing faces (the pictures' panel seams)
     for sx in (-1, 1):
-        x = sx * (H + 0.02)
+        x = sx * (H + 0.032)
         steps = [((0.45, 0.5), (0.45, 0.1)), ((0.45, 0.1), (0.2, 0.1)), ((0.2, 0.1), (0.2, -0.25)), ((0.2, -0.25), (-0.1, -0.25)),
                  ((-0.1, -0.25), (-0.1, -0.6)), ((-0.35, 0.6), (-0.35, 0.3)), ((-0.35, 0.3), (-0.6, 0.3)), ((0.6, -0.4), (0.3, -0.4)), ((0.3, -0.4), (0.3, -0.7))]
         tape = []
@@ -144,15 +144,15 @@ def build():
     spokes = [rod(rc + V(0.47 * math.cos(t), 0.06, 0.47 * math.sin(t)), hub, 0.014, 5) for t in (0.5, 2.1, 3.6, 5.2)]
     m.add("spoke", "body", SILVER, merge(spokes))
     m.add("ring-box", "body", WHITE, box(hub + V(0, 0.08, 0), (0.2, 0.16, 0.15)))
-    m.add("ring-box-lens", "mirror", "#1A2230", disc(hub + V(0.101, 0.08, 0), (1, 0, 0), 0.04, 10))
+    m.add("ring-box-lens", "mirror", "#1A2230", frustum(hub + V(0.1, 0.08, 0), hub + V(0.115, 0.08, 0), 0.04, 0.04, 10))
     nz = hub + V(-0.16, 0.1, -0.05)
     m.add("red-cap", "body", RED, frustum(nz, nz + V(-0.1, 0.02, -0.04), 0.035, 0.065, 10))
     m.add("red-cap-stem", "body", SILVER, rod(nz, hub + V(-0.1, 0.08, 0), 0.012, 5))
     # a tilted silver sun sensor below the ring, a stalk off the bottom edge
     m.add("sun-sensor", "body", SILVER, plate([V(0.3, y0 + 0.03, -0.66), V(0.48, y0 + 0.06, -0.62), V(0.46, y0 + 0.06, -0.5), V(0.28, y0 + 0.03, -0.54)], 0.02))
     m.add("sun-sensor-eye", "body", DARK, disc(V(0.38, y0 + 0.06, -0.58), (0, 0.97, 0.24), 0.025, 8))
-    m.add("stalk", "body", SILVER, rod((-0.55, H + 0.05, -H - 0.01), (-0.55, H + 0.05, -H - 0.28), 0.014, 5))
-    m.add("stalk-cap", "body", WHITE, box((-0.55, H + 0.05, -H - 0.3), (0.05, 0.05, 0.05)))
+    m.add("stalk", "body", SILVER, rod((-0.55, H + 0.065, -H - 0.01), (-0.55, H + 0.065, -H - 0.28), 0.014, 5))
+    m.add("stalk-cap", "body", WHITE, box((-0.55, H + 0.065, -H - 0.3), (0.05, 0.05, 0.05)))
 
     # --- the Earth face (+Z): a raised band along the wing axis, white blocks with twin stalks on its corners, a ribbed whip, a dome
     zt = H + 0.02

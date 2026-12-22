@@ -73,7 +73,7 @@ Sputnik 1 to the first Falcon 9 landing.
 408 spacecraft and shape models: 270 built by us from published dimensions and photographs, 18 more
 shapes of ours for a kind of object, and 120 files from NASA and other space agencies, used where an
 agency has published one. Select the ISS, Tiangong, Hubble or a Starlink and it is drawn
-where it is now, lit by the Sun as it is now. The 270 we built are free to use at
+where it is now, lit by the Sun as it is now. The 252 we built are free to use at
 <a href="https://models.spaceradar.ai">models.spaceradar.ai</a>.
 </td>
 </tr>
