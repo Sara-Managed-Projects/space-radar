@@ -155,14 +155,14 @@ def dish_shell(c, n, r, depth, up=(1, 0, 0), seg=36, rings=10, th=0.06):
         for i in range(seg):
             j = (i + 1) % seg
             p0, p1, p2, p3 = k * seg + i, k * seg + j, (k + 1) * seg + j, (k + 1) * seg + i
-            F += [[p0, p1, p2], [p0, p2, p3]]
+            F += [[p0, p2, p1], [p0, p3, p2]]  # facing n, the concave side (glTF faces are one-sided)
     front = (np.array(P), np.array(F, dtype=np.int64))
     back = []
     for k in range(rings):
         for i in range(seg):
             a0, a1 = t[i], t[i] + 2 * math.pi / seg
             q = np.array([pt(rho[k], a0, -th), pt(rho[k], a1, -th), pt(rho[k + 1], a1, -th), pt(rho[k + 1], a0, -th)])
-            back.append(((rho[k] + rho[k + 1]) / 2, (a0 + a1) / 2, q, np.array([[0, 2, 1], [0, 3, 2]], dtype=np.int64)))
+            back.append(((rho[k] + rho[k + 1]) / 2, (a0 + a1) / 2, q, np.array([[0, 1, 2], [0, 2, 3]], dtype=np.int64)))  # facing -n, away from the feed
     EP, EF = [], []
     for i in range(seg):
         EP += [pt(1.0, t[i], 0.0), pt(1.0, t[i], -th)]
@@ -215,8 +215,9 @@ def side_reflector(m, label, sgn, wall_y, hinge, c, feed, d, style, frame_col, f
     m.add(label + "-back", "body", back, cat(plain))
     m.add(label + "-stiffener", "foil" if style != "ribs" else "body", frame_col if style != "ribs" else METAL, cat(pattern))
     m.add(label + "-edge", "body", back, edge)
-    hub = c - n * 0.18
-    m.add(label + "-hub", "body", METAL, frustum(c - n * 0.03, hub, 0.13, 0.1, 10))
+    hub = c - n * 0.2
+    # the hub: a cone from inside the shell's thickness, open (no end discs, which would share planes with the shell; coplanar.py)
+    m.add(label + "-hub", "body", METAL, frustum(c - n * 0.04, hub, 0.13, 0.04, 10, caps=False))
     hinge = V(hinge)
     mid = hinge + V(0, sgn * 0.3, 0)
     m.add(label + "-hinge", "body", METAL, box(hinge, (0.2, 0.14, 0.2)))
