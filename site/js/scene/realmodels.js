@@ -715,6 +715,9 @@ export const REAL_MODELS = {
     66514: { file: 'sentinel6.glb', colour: 'satellite', name: 'a Sentinel-6 ocean altimeter, the twin of Sentinel-6 Michael Freilich', catalogue: 'SENTINEL-6B', generic: true },
     // TITANIA (2026-227T, In-Space Missions): GCAT gives it Azalea's P10 bus, 140 kg, 'Trunc pyramid'; no picture, so the kind (smallsat-6).
     100900: { file: 'bae-azalea.glb', colour: 'satellite', axes: 'app', name: 'a P10 satellite like BAE Systems\u2019 Azalea', catalogue: 'TITANIA', made: 'renders', generic: true },
+    // HORUS 1 and 2 (2023-025A, 2023-033A, Egyptian Space Agency, built by DFH): GCAT gives them MisrSat-2's maker, bus class, size and 'Box + 2 Pan'; no picture, so the kind (smallsat-8).
+    55690: { file: 'misrsat-2.glb', colour: 'satellite', axes: 'app', name: 'an Earth-observation satellite like MisrSat-2', catalogue: 'HORUS 1', made: 'renders', generic: true },
+    55844: { file: 'misrsat-2.glb', colour: 'satellite', axes: 'app', name: 'an Earth-observation satellite like MisrSat-2', catalogue: 'HORUS 2', made: 'renders', generic: true },
     43613: { file: 'icesat2.glb', colour: 'satellite', name: 'ICESat-2', catalogue: 'ICESAT-2' },
     // JASON-3 HAS ITS OWN MODEL since 2026-10-15 (batch eleven, public #1077): JPL's "Jason-3 3D
     // Model" (sealevel.jpl.nasa.gov/resources/94/), turned to the app's axes before the bake (the

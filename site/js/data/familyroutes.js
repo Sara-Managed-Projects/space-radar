@@ -71,7 +71,7 @@ export const FAMILIES = [
   // GCAT: maker KEPLER/UTIAS SFL, bus Aether, 'Box + 2 pan', 125 kg, 0.5 m, span 2.0 m: an earlier, different craft from AETHER-3 to -12
   ['kepler-aether-2', "Kepler AETHER-2 (pathfinder)", 'dimensions', 0, '18zf'],
   // SpaceQuest's 25 cm cubes; eoPortal and SpaceQuest show AprizeSat 3 to 10 as one design; GCAT 11-14 kg. AprizeSat 1 and 2 (2004) are left out: no picture of them
-  ['aprizesat', "AprizeSat", 'dimensions', 0, 'rj8 2 1mi 1 193 9 gh 1'],
+  ['aprizesat', "AprizeSat", 'dimensions', 0, 'lau 6 ky 6 5n4 2 1mi 1 193 9 gh 1'],
   // the ten Lockheed Martin Tranche 0 Transport Layer satellites on Terran Orbital buses, launched together on 2 Sep 2023 (2023-133); GCAT 300 kg, 1.0 m
   ['sda-t0-lockheed', "SDA Tranche 0 Transport (Lockheed Martin)", 'renders', 0, '18kc 2 3 2 1 1 1 1 1 1'],
   // KAIST SaTReC's ~100 kg optical microsatellites of one design; GCAT 100 kg, 1.0 m, 'Box+Cyl+ 4 pan' for all seven
@@ -103,6 +103,30 @@ export const FAMILIES = [
   ['alsat-1b', "AlSat-1B", 'dimensions', 0, 'w8p'],
   // UTIAS Space Flight Laboratory's formation-flying pair on its Generic Nanosatellite Bus; GCAT: 7 kg, 0.2 m, 'Box+antennae'; identical craft
   ['canx-gnb', "CanX-4 and CanX-5 (SFL GNB)", 'dimensions', 0, 'uwn 1'],
+  // Skykraft's space-based air traffic management satellites (2023-001, 2025-154); GCAT names each, maker Skykraft; the Block II form is matched to the operator's labelled diagram and renders, and the 2025 craft are assumed to share it (only a stowed picture of them exists)
+  ['skykraft', "Skykraft air-traffic satellite", 'renders', 0, '16ha 7 7kj o 1 1 95'],
+  // Lynk Global's satellite-to-phone towers; GCAT gives all six the 'Lynk Shannon' bus, 1.0 x 1.0 x 0.15 m, 'Box', 80-85 kg; towers 3 and 4 are matched to Lynk's flight photograph, the later four share the filed form factor (no picture of them)
+  ['lynk-tower', "Lynk Tower", 'dimensions', 0, '16gq c 357 2 7mh 1'],
+  // TU Berlin's formation of four identical nanosatellites on its TUBiX10 bus (2018-014); GCAT: 0.24 m cube, 8 kg, 'Box'
+  ['tu-berlin-s-net', "S-NET (TU Berlin)", 'dimensions', 0, 'xbm 1 1 1'],
+  // Norway's NorSat-1 (2017-042), built by UTIAS Space Flight Laboratory: AIS, the CLARA radiometer and four Langmuir probes
+  ['norsat-1', "NorSat-1", 'dimensions', 0, 'x1m'],
+  // Norway's NorSat-2 (2017-042), built by UTIAS Space Flight Laboratory, carrying the large crossed VDES Yagi
+  ['norsat-2', "NorSat-2", 'dimensions', 0, 'x1o'],
+  // Norway's NorSat-3 (2021), built by UTIAS Space Flight Laboratory, carrying a navigation-radar detector on a large flat antenna plate; no flight photograph was found
+  ['norsat-3', "NorSat-3", 'renders', 0, '118w'],
+  // Norway's NorSat-4 (2025) on SFL's 35 kg DEFIANT bus, carrying a ship-tracking camera
+  ['norsat-4', "NorSat-4", 'dimensions', 0, '1cdq'],
+  // KACST's SaudiSat 2 (2004-025); GCAT: bus Saudisat, 35 kg, 0.5 x 0.3 m, 'Box'
+  ['saudisat-2', "SaudiSat 2", 'dimensions', 0, 'lw3'],
+  // KACST's SaudiSat 3 (2007-012); GCAT: bus Saudisat, 'Box'
+  ['saudisat-3', "SaudiSat 3", 'dimensions', 0, 'o0e'],
+  // KACST's SaudiSat 4 (2014-033), which carried NASA Ames' UV-LED charge-management experiment; GCAT: bus Saudisat, 100 kg, 'Box'
+  ['saudisat-4', "SaudiSat 4", 'dimensions', 0, 'uvk'],
+  // Egypt's EgyptSat-A (2019-008), built by RKK Energia on its 559GK bus (GCAT's row for it repeats EgyptSat-1's; the sizes are GCAT's for EgyptSat-2, the same 559GK design)
+  ['egyptsat-a', "EgyptSat-A", 'renders', 0, 'xzj'],
+  // Egypt's MisrSat-2 (2023), built with China (GCAT maker NCSC/DFHZ, bus 'CAST-2000?', 'Box + 2 Pan', span 4.0 m)
+  ['misrsat-2', "MisrSat-2", 'renders', 0, '194x'],
   // MIT Lincoln Laboratory's 1.1 m hollow aluminium radar calibration spheres (1965 and 1971, the second ejected from OV1-21); GCAT bus LCS, 'Sphere', 34-38 kg
   ['lincoln-calibration-sphere', "Lincoln Calibration Sphere", 'dimensions', 0, '11t 345'],
   // Polar Orbiting Passive Atmospheric Calibration Spheres, launched 2013 with CASSIOPE; GCAT bus POPACS, 'Sphere', 0.1 m; POPACS 1 has re-entered
