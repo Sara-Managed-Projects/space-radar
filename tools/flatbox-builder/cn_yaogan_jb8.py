@@ -3,14 +3,14 @@ electronic-intelligence groups, after the broadcast animation of the type. It is
 
 Metres, the app's axes: the receiving antennas on the Earth face (+Z), the wings along X, the cells to +Y.
 
-PUBLISHED: Yaogan 9 and its successors are triplets of satellites flown together at 63.4 degrees, "likely military ocean
-surveillance satellites" like the US NOSS; built by CAST; about 500 kg each; two deployable solar arrays; "the satellites beginning
-with Yaogan 31 are probably a next generation" (Gunter's Space Page, yaogan-9.htm). GCAT (McDowell, CC BY 4.0): JB-8 (maker CAST)
+PUBLISHED: Yaogan 9, 16, 17, 20 and 25 are triplets (one primary and two sub-satellites) at 63.4 degrees that reportedly perform an
+ocean or naval surveillance mission, built by CAST on the CAST2000 bus (en.wikipedia.org Yaogan, CC BY-SA 4.0). GCAT (McDowell, CC BY 4.0): JB-8 (maker CAST)
 for Yaogan 9 to 25, JB-8B (maker DFH Satellite Co.) for Yaogan 31, 500 kg for both; no source shows how the JB-8B differs, so both
 take this one form and the lead may split Yaogan 31 off if a picture turns up.
-LOOKED AT ONLY: the animation still Gunter shows for Yaogan 9 (img_sat/yaogan-9__1.jpg; broadcast, copyright its maker): three
+LOOKED AT ONLY: the broadcast animation still of the Yaogan 9 group on Sina Military (mil.news.sina.com.cn, 27 Nov 2017, all rights
+reserved; read 2026-12-22): three
 gold-orange cube bodies, each with two long narrow solar wings, linked by beams drawn to ships below. Not detailed enough to measure.
-OURS (not published): the body's 1.0 x 0.9 x 1.1 m, the wings' one 2.0 x 0.6 m panel each, the receiving antennas (spiral discs,
+OURS (not published): the body's 1.0 x 0.9 x 1.1 m, the wings' one 2.0 x 0.6 m panel each (two deployable arrays read off the still), the receiving antennas (spiral discs,
 helices, a dipole row: the general fit of a radio-intercept craft), the crosslink patch, trackers and thrusters.
 """
 import flib

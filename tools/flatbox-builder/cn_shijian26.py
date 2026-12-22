@@ -1,11 +1,11 @@
-"""Shijian-26 (SJ-26), an Earth-observation craft of 2025 in a sun-synchronous low orbit, built by the Harbin Institute of Technology.
+"""Shijian-26 (SJ-26), an Earth-observation craft of 2025 in a sun-synchronous low orbit (GCAT's maker: HARB/DFH).
 
 Metres, the app's axes: +Z the Earth face with the camera, the wings along X, the cells to +Y.
 
-PUBLISHED: maker and operator the Harbin Institute of Technology, an optical imager, deployable arrays, about 1,500 kg (Gunter's Space Page
-sj-26); McDowell's GCAT (CC BY 4.0, S64199): maker HARB/DFH, bus 'CAST-968?', 1,500 kg, 3.0 m long, 2.0 m across, 12 m over the wings.
-READ OFF PICTURES, LOOKED AT ONLY: the photograph of SJ-26 in orbit taken by a commercial imaging satellite (on Gunter's Space Page sj-26,
-sj-26__1, credited to Maxar, copyright held by its owner): a compact box wrapped in bright gold and silver foil, an instrument housing with
+PUBLISHED: Earth observation and environmental management, launched 29 May 2025 to a sun-synchronous orbit (en.wikipedia.org Shijian,
+CC BY-SA 4.0); McDowell's GCAT (CC BY 4.0, S64199): maker HARB/DFH, bus 'CAST-968?', 1,500 kg, 3.0 m long, 2.0 m across, 12 m over the wings.
+READ OFF PICTURES, LOOKED AT ONLY: the photograph of SJ-26 in orbit taken by a commercial imaging satellite (Maxar's WorldView
+Legion image of 3 Jun 2025, as leonarddavid.com reproduces it, all rights reserved, read 2026-12-22): a compact box wrapped in bright gold and silver foil, an instrument housing with
 silver blanket on its top; two wings of two dark panels, each panel cut into three rows of two modules by light frames, held off the box by
 thin V-shaped yokes.
 OURS (not published): the box's 1.6 x 1.8 x 2.0 m, the camera housing's size and its round aperture, the panels' 2.0 x 2.3 m (the length
