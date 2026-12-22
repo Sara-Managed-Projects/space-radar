@@ -265,4 +265,32 @@ export const FAMILIES = [
   // 59346 EUTELSAT 36D: Eurostar Neo with its own taller body and antenna farm
   ['eurostar-neo-36d', 'Eurostar Neo (Eutelsat 36D)', 'renders', 0, '19si'],
   // models-milcom-5: end
+  // models-families-9: begin -- forge #174, the families' ninth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22
+  // DUBAISAT-2 and DEIMOS-2: Wikipedia says Deimos-2 is built on the DubaiSat-2 platform (SI-300)
+  ['si-300', 'Satrec SI-300 (DubaiSat-2, Deimos-2)', 'dimensions', 0, 'uez gi'],
+  // DUBAISAT-1: SI-200 (Wikipedia); Deimos-1 next to it in the catalogue is an SSTL craft and looks different
+  ['dubaisat-1', 'DubaiSat-1', 'dimensions', 0, 'rj6'],
+  // KHALIFASAT: MBRSC's own build (mbrsc.ae)
+  ['khalifasat', 'KhalifaSat', 'dimensions', 0, 'xp8'],
+  // GOKTURK 2: TÜBİTAK UZAY and TUSAŞ (Wikipedia); Göktürk-1A next to it is a different, Italian-built craft
+  ['gokturk-2', 'Göktürk-2', 'dimensions', 0, 'u46'],
+  // THEOS-2 (T2V): GISTDA's AstroBus-S imager (Wikipedia); THEOS (2008) and the SSTL-built THEOS-2A small satellite are different craft
+  ['theos-2', 'THEOS-2', 'dimensions', 0, '18rk'],
+  // TELEOS-2: ST Engineering's SAR satellite (ISRO, ST Engineering); TeLEOS-1 is an optical craft and looks different
+  ['teleos-2', 'TeLEOS-2', 'renders', 0, '17g6'],
+  // PERUSAT 1: CONIDA's AstroBus-S imager (Airbus)
+  ['perusat-1', 'PerúSAT-1', 'renders', 0, 'w8a'],
+  // KAZEOSAT 1: Airbus's AstroSat-250 imager (formerly DZZ-HR); KazEOSat 2 is an SSTL craft and looks different
+  ['kazeosat-1', 'KazEOSat-1', 'renders', 0, 'unn'],
+  // NIGERIASAT-2: SSTL-300 (SSTL); NigeriaSat-X beside it is an SSTL-100 and looks different
+  ['nigeriasat-2', 'NigeriaSat-2', 'dimensions', 0, 't5p'],
+  // KAZEOSAT 2: SSTL's KazMRES (SSTL), not KazEOSat 1's Airbus build
+  ['kazeosat-2', 'KazEOSat-2', 'dimensions', 0, 'uve'],
+  // PLEIADES NEO 3 and 4 (Airbus, 2021): not the older Pleiades 1A/1B pair; Neo 5 and 6 were lost at launch
+  ['pleiades-neo', 'Pléiades Neo', 'renders', 0, '118s ma'],
+  // ENMAP (DLR; OHB, 2022)
+  ['enmap', 'EnMAP', 'dimensions', 0, '148v'],
+  // THEOS (2008): no usable picture, so an illustrative form at its published size (Wikipedia)
+  ['theos', 'a THEOS satellite', 'form', 1, 'pro'],
+  // models-families-9: end
 ];
