@@ -30,7 +30,7 @@ const FOURTH = ['long-march-4b-launch', 'long-march-2f-launch', 'long-march-6a-l
 const FIFTH = ['atlas-v-n22-launch', 'atlas-v-551-launch', 'pslv-xl-launch', 'pslv-ca-launch', 'lvm3-launch', 'gslv-mk2-launch', 'sslv-launch', 'vega-c-launch'];
 const MODELS = want === 'sheets5' ? FIFTH : want === 'sheets4' ? FOURTH : want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2), FOURTH, FIFTH);
 
-if (want !== 'map' && want !== 'pad') {
+if (want !== 'map' && want !== 'pad' && want !== 'liftoff') {
   try {
     const THREE = await import(urlOf('./vendor/three.module.min.js'));
     const RM = await import(urlOf('./js/scene/realmodels.js'));
@@ -97,7 +97,7 @@ if (want !== 'map' && want !== 'pad') {
   } catch (e) { out.problems.push('sheets: ' + (e && e.stack || e)); }
 }
 
-if (want !== 'sheets' && want !== 'sheets2' && want !== 'sheets3' && want !== 'sheets4' && want !== 'sheets5' && want !== 'pad') {
+if (want !== 'sheets' && want !== 'sheets2' && want !== 'sheets3' && want !== 'sheets4' && want !== 'sheets5' && want !== 'pad' && want !== 'liftoff') {
   try {
     const RM = await import(urlOf('./js/scene/realmodels.js'));
     sr.setLayerOn('launches', true);
@@ -158,7 +158,7 @@ if (want !== 'sheets' && want !== 'sheets2' && want !== 'sheets3' && want !== 's
   } catch (e) { out.problems.push('map: ' + (e && e.stack || e)); }
 }
 
-if (want === 'pad') {
+if (want === 'pad' || want === 'liftoff') {
   out.pad = [];
   try {
     const RM = await import(urlOf('./js/scene/realmodels.js'));
@@ -189,7 +189,7 @@ if (want === 'pad') {
     };
     const pause = (on) => { try { sr.clock.setPaused && sr.clock.setPaused(on); } catch { /* an older clock */ } };
     const viewH = () => { const c = sr.renderer && sr.renderer.domElement; return (c && c.clientHeight) || innerHeight; };
-    async function meet(rec, at, tag, note, openSources = false) {
+    async function meet(rec, at, tag, note, openSources = false, keep = false) {
       let upgraded = false;
       const onUp = (e) => { if (e.detail && e.detail.id === rec.id) upgraded = true; };
       window.addEventListener('sr:model-upgraded', onUp);
@@ -207,18 +207,36 @@ if (want === 'pad') {
       out.pad.push(row);
       await shot(`pad-${tag}`, `${note}; drawn ${px} px tall (${Math.round((row.share || 0) * 100)} % of the view); arrival: ${row.low}; Sun ${row.sunDeg} degrees`, 1500);
       window.removeEventListener('sr:model-upgraded', onUp);
+      if (keep) return row;
       sr.deselect(); await sleep(1500); await until(() => !rig.state.flying, 15000, 250);
       return row;
     }
-    if (f9) {
+    if (want === 'liftoff') {
+      // LIFTOFF SEEN FROM BESIDE THE PAD (scene/siteplace.js liftoffShare): a Falcon 9 met low on its pad a minute before a liftoff
+      // in daylight, then the clock moved on with the card open and the camera following: T+0, T+10 s, T+40 s.
+      const dayT0 = list.filter((r) => onPadRoute(r) && r.meta.modelVariant === 'falcon-9').sort((a, b) => sunAt(b, t0Of(b)) - sunAt(a, t0Of(a)))[0];
+      if (!dayT0) out.problems.push('no Falcon 9 launch on the layer today');
+      else {
+        const t0 = t0Of(dayT0);
+        const row = await meet(dayT0, t0 - 60e3, 'liftoff-t-60', `${dayT0.name}: met low on its pad a minute before liftoff`, false, true);
+        for (const s of [0, 10, 40]) {
+          sr.clock.goTo(t0 + s * 1000); pause(true); await sleep(4000);
+          const px = (() => { try { return sr.heroes.drawnPx(dayT0.id); } catch { return null; } })();
+          out.pad.push({ tag: 'liftoff-t' + s, px, share: px ? +(px / viewH()).toFixed(2) : null, sunDeg: +sunAt(dayT0, t0).toFixed(1), from: row.px, lift: (() => { try { return sr.heroes.padLift(dayT0.id); } catch (e) { return String(e); } })(), low: sr.lowArrivalLast || null });
+          await shot(`liftoff-t${s}`, `${dayT0.name} at T+${s} s, the camera following it up from beside the pad: drawn ${px} px tall (${Math.round((px || 0) / viewH() * 100)} % of the view); the Sun ${sunAt(dayT0, t0).toFixed(0)} degrees up at liftoff`, 1500);
+        }
+        sr.deselect();
+      }
+    }
+    if (f9 && want === 'pad') {
       const d = hourFor(f9, true);
       await meet(f9, d.t, 'falcon9-day', `${f9.name}: Fly to it on its pad by day, ${Math.round((t0Of(f9) - d.t) / 3600e3)} h before liftoff`);
-    } else out.problems.push('no Falcon 9 launch on the layer today');
-    if (starship) {
+    } else if (want === 'pad') out.problems.push('no Falcon 9 launch on the layer today');
+    if (starship && want === 'pad') {
       const d = hourFor(starship, true);
       await meet(starship, d.t, 'starship-day', `${starship.name}${madeUp ? ' (no Starship in the feed today: a Falcon 9 record renamed and put on Starbase\'s pad, for this picture only)' : ''}: on its pad by day`);
-    } else out.problems.push('no Starship and none could be made');
-    if (f9) {
+    } else if (want === 'pad') out.problems.push('no Starship and none could be made');
+    if (f9 && want === 'pad') {
       const n = hourFor(f9, false);
       await meet(f9, n.t, 'falcon9-night', `${f9.name}: Fly to it on its pad at night: the wide view, as for any place in the dark (framing.js nightGroundPose); the card's sources open on what it says`, true);
       // The regression: 40 s after liftoff, the usual arrival and size.
