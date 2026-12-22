@@ -1,49 +1,86 @@
-"""CO3D (Airbus for CNES and Airbus), the four stereo imagers CO3D 1 to 4 launched together in July 2025: forge #174 (families).
+"""CO3D (Airbus for CNES and Airbus), the four stereo imagers CO3D 1 to 4 launched together on 26 July 2025: forge #174 (families).
 
-Metres, the app's axes for a satellite: the telescope's aperture on the Earth face (+Z), the two wings along X with their cells on +Y.
-
-PUBLISHED (Gunter's Space Page, read 2026-12-22): Airbus's S250 optical bus, the first agile all-electric platform derived from the
-OneWeb bus; about 300 kg; two deployable solar arrays and batteries; an optical stereo imager of 50 cm resolution.
-READ OFF A PICTURE, LOOKED AT ONLY (Airbus's rendition as Gunter's Space Page prints it; not free, in no file): a box wrapped in
-black blanket, a field of cells on one upright face, the telescope's round aperture with a silver rim at the Earth end, a dark
-radiator on the sky end, and two wings of one long dark panel each, straight out of opposite faces on short arms.
-OURS (not published): every size: the 0.8 x 0.8 x 1.0 m box, the 1.3 x 0.8 m panels, the aperture's 0.24 m radius.
-No coplanar layers: the cell field is the face itself (flib.flush_cells) and every fitting stands clear of the crinkled blanket.
+REDRAWN 22 Dec 2026 (the owner's licence rule): the first drawing took its layout from a picture on a site whose terms forbid reuse.
+This one is read off CNES's own illustrations on its project page, LOOKED AT ONLY (cnes.fr/en/projects/co3d, credit CNES/REACTIVE PROD
+2025; nothing of them is in the file).
+READ OFF THE ILLUSTRATIONS: a long box in silver blanket with lighter panels set in its long faces; one long face carries a copper plate a
+little larger than the box, with a dark patch of cells, small fittings at its corners, and the two wings: one dark panel each side, flat
+in the plate's own plane and as long as the box; a thin gold strut from each wing back to the box; the instrument's end in copper, a frame
+round two dark windows, a round sensor and a dark radiator below them.
+PUBLISHED (CNES's page, read 2026-12-22): four satellites, 'Around 250 kg : mass of each satellite', 50 cm resolution, launched on Vega C
+on 26 July 2025 (UTC), 502 km, built by Airbus Defence and Space. OURS: every size: the 0.9 x 0.8 x 1.3 m box, the 1.1 x 1.4 m plate, the
+1.2 x 1.3 m wings, the windows.
+Metres, the app's axes: the instrument's end to the Earth (+Z), the plate on +Y with the wings along X, cells on +Y.
+No coplanar layers: every cell field is the face itself (flib.flush_cells), fittings stand clear of the blanket.
 """
 import flib
 from flib import *  # noqa: F401,F403
 
 FILE_ID = "co3d"
-B, H = 0.8, 1.0
-BLACK = ["#1B1D21", "#24272C", "#2D3036"]
-SILVER = "#B9BEC4"
-DARK = "#2A2D33"
-CELL = "#24345A"
+BX, BY, BZ = 0.9, 0.8, 1.3
+SILVER = ["#C9CCD0", "#B8BCC1", "#D8DADC"]
+COPPER = ["#B4703A", "#C27F46", "#A36433"]
+DARK = "#25282E"
+CELL = "#1E2A4A"
+LINE = "#3A4458"
+GOLD = "#C9A55A"
+FRAME = "#8E7048"
+
+
+def flat_panel(m, label, c, su, sv, cells, back_col, frame_col, thick=0.03):
+    """A flat panel in the X-Z plane, its +Y face cells, lines and border cut flush."""
+    c = V(c)
+    m.add(label + "-back", "body", back_col, box(c, (su, thick, sv), faces="xXzZy"))
+    cm, lm, bm = flush_cells(c + V(0, thick / 2, 0), (1, 0, 0), (0, 0, 1), su, sv, cells, 0.008, 0.03)
+    m.add("solar-panel", "solar-panel", CELL, cm)
+    m.add(label + "-line", "body", LINE, lm)
+    m.add(label + "-frame", "body", frame_col, bm)
 
 
 def build():
-    m = Model("co3d")
-    # the box in black blanket on every face but -Y, where the body's cell field is the face itself
-    flib.blanket_box(m, "body-foil", (0, 0, 0), (B, B, H), BLACK, faces="xXYzZ", seed=41, panels=(2, 2))
-    m.add("body-frame", "body", DARK, box((0, 0, 0), (B, B, H), faces="y"))
-    cm, lm, bm = flush_cells((0, -B / 2 - 0.004, 0), (-1, 0, 0), (0, 0, 1), B - 0.04, H - 0.04, (6, 8), 0.01, 0.03)
-    m.add("body-cells", "solar-panel", CELL, cm)
-    m.add("body-frame", "body", DARK, merge([lm, bm]))
-    # the telescope's aperture on the Earth face: a short silver rim round a dark mouth, and its sun-shade lip
-    ac = V(0.06, 0.04, H / 2 + 0.02)
-    m.add("aperture-rim", "body", SILVER, frustum(ac, ac + V(0, 0, 0.1), 0.26, 0.26, 28, caps=False))
-    m.add("aperture-lip", "body", SILVER, disc(ac + V(0, 0, 0.1), (0, 0, 1), 0.28, 28, r_in=0.24))
-    m.add("aperture", "mirror", "#101318", disc(ac + V(0, 0, 0.04), (0, 0, 1), 0.24, 28))
-    m.add("fittings", "body", SILVER, merge([box((x, y, H / 2 + 0.04), (0.08, 0.06, 0.06)) for x, y in ((-0.3, 0.3), (-0.3, -0.28))]))
-    # the sky end: a dark radiator plate held off the blanket, the separation ring
-    m.add("radiator", "body", "#3A4250", box((0, 0.05, -H / 2 - 0.035), (0.5, 0.36, 0.02)))
-    m.add("adapter", "body", DARK, frustum((0, 0, -H / 2 - 0.02), (0, 0, -H / 2 - 0.07), 0.12, 0.11, 18, caps=False))
-    flib.tracker_clear(m, (0.3, 0.3, -H / 2 - 0.04), (0.3, 0.4, -1), up=(1, 0, 0), r=0.03)
-    # two wings of one long dark panel each, straight out of +/-X on short arms
+    m = Model(FILE_ID)
+    zi = BZ / 2 - 0.3          # where the copper instrument end begins
+    # the box: silver blanket on the -Y, +-X faces and the sky end; lighter panels set in the long faces stand clear
+    flib.blanket_box(m, "body-foil", (0, 0, (zi - BZ / 2) / 2), (BX, BY, zi + BZ / 2), SILVER, faces="xXyZ", seed=31, panels=(2, 3))
+    for sx in (-1, 1):
+        m.add("side-panel", "body", "#9EA3AA", box((sx * (BX / 2 + 0.012), -0.08, -0.15), (0.012, 0.36, 0.5)))
+    m.add("side-panel", "body", "#9EA3AA", box((0.15, -BY / 2 - 0.012, -0.2), (0.4, 0.012, 0.42)))
+    # the instrument's end in copper
+    flib.blanket_box(m, "end-foil", (0, 0, zi + 0.15), (BX, BY, 0.3), COPPER, faces="xXyYz", seed=37, panels=(2, 1))
+    # the frame round two dark windows, standing out of the +Z face
+    fc = V(0, 0.12, BZ / 2 + 0.06)
+    m.add("window-frame", "body", FRAME, box(fc, (0.62, 0.34, 0.1), faces="xXyYz"))
+    wm, sm = flib.flush_field(fc + V(0, 0, 0.05), (1, 0, 0), (0, 1, 0), 0.62, 0.34, 2, 1, margin=0.05, gap=0.06)
+    m.add("windows", "mirror", "#0E1116", wm)
+    m.add("window-frame", "body", FRAME, sm)
+    m.add("sensor", "body", "#AEB3BA", frustum((-0.3, -0.22, BZ / 2 + 0.01), (-0.3, -0.22, BZ / 2 + 0.07), 0.07, 0.065, 16))
+    m.add("radiator", "body", DARK, box((0.18, -0.24, BZ / 2 + 0.02), (0.36, 0.22, 0.02)))
+    m.add("foot", "body", FRAME, box((-0.12, -0.3, BZ / 2 + 0.05), (0.1, 0.08, 0.08)))
+    # the plate on +Y: copper, a little larger than the box, a dark patch of cells, corner fittings
+    PX, PZ = 1.1, 1.4
+    py = BY / 2 + 0.03
+    m.add("plate-edge", "body", "#9C5F30", box((0, py, 0), (PX, 0.04, PZ), faces="xXzZY"))
+    cm, lm, bm = flush_cells((0, py + 0.02, 0.15), (1, 0, 0), (0, 0, 1), 0.36, 0.5, (4, 6), 0.008, 0.02)
+    m.add("solar-panel", "solar-panel", CELL, cm)
+    m.add("plate-line", "body", LINE, merge([lm, bm]))
+    for a0, a1, b0, b1 in ((-PX / 2, PX / 2, -PZ / 2, -0.1), (-PX / 2, PX / 2, 0.4, PZ / 2), (-PX / 2, -0.18, -0.1, 0.4), (0.18, PX / 2, -0.1, 0.4)):
+        flib.blanket(m, "plate-foil", ((a0 + a1) / 2, py + 0.02, (b0 + b1) / 2), (1, 0, 0), (0, 0, 1), a1 - a0, b1 - b0, COPPER,
+                     seed=int(a0 * 10 + b0 * 7) + 50, panels=(1, 1), crinkle=0.0, seams=False)
+    m.add("fittings", "body", "#D9DBDE", merge([frustum((sx * 0.46, py + 0.026, sz * 0.6), (sx * 0.46, py + 0.1, sz * 0.6), 0.025, 0.02, 8)
+                                                for sx in (-1, 1) for sz in (-1, 1)]))
+    m.add("fittings", "body", "#D9DBDE", merge([box((x, py + 0.045, -0.4), (0.06, 0.04, 0.06)) for x in (-0.25, 0.0, 0.25)]))
+    # the two wings, flat in the plate's plane, each held by a thin gold strut back to the box
+    WX, WZ = 1.2, 1.3
     for s in (-1, 1):
-        flib.array_wing(m, s, s * (B / 2 + 0.02), 1, 1.3, 0.8, (8, 6), yoke=0.22, gap=0.03, cell_col=CELL, frame_col="#3A3F48",
-                        back_col="#2A2D33", line_col="#3E4A66", sada_col=SILVER, z=0.15, thick=0.025, sada_r=0.05, flush=True)
-    return palette(m, {(None, "#1E2025"): DARK, (None, "#2E3238"): DARK})
+        cx = s * (PX / 2 + 0.03 + WX / 2)
+        flat_panel(m, "wing", (cx, py - 0.005, 0), WX, WZ, (10, 11), "#2E3138", DARK)
+        m.add("hinge", "body", DARK, merge([box((s * (PX / 2 + 0.015), py - 0.005, z), (0.05, 0.04, 0.1)) for z in (-0.4, 0.4)]))
+        m.add("strut", "body", GOLD, rod((cx + s * 0.3, py - 0.03, -0.45), (s * BX / 2, -BY / 2 + 0.05, -BZ / 2 + 0.1), 0.012, 6))
+    # the sky end: the separation ring
+    m.add("adapter", "body", "#9EA3AA", frustum((0, 0, -BZ / 2 - 0.01), (0, 0, -BZ / 2 - 0.07), 0.2, 0.19, 24, caps=False))
+    m.add("adapter", "body", "#9EA3AA", disc((0, 0, -BZ / 2 - 0.07), (0, 0, -1), 0.19, 24, r_in=0.14))
+    fold = {"#AEB3BA": "#B8BCC1", "#9EA3AA": "#B8BCC1", "#9C5F30": FRAME, "#2E3138": DARK, "#D9DBDE": "#B8BCC1"}
+    return palette(m, {(None, k): v for k, v in fold.items()})
 
 
 if __name__ == "__main__":
