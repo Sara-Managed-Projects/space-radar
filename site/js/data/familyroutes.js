@@ -428,6 +428,9 @@ export const FAMILIES = [
   ['gaofen-5-01a', 'a Chinese hyperspectral satellite (Gaofen-5 01A)', 'form', 1, '165s'],
   ['prc-spaceplane', 'a Chinese reusable test spacecraft', 'form', 1, '1g89'],
   ['malligyong-1', 'a North Korean reconnaissance satellite (Malligyong-1)', 'form', 1, '1928'],
+  // big-4 (2026-12-22): craft of 200 kg and more, built to their operators' pictures
+  ['gosat-gw', 'GOSAT-GW (IBUKI GW)', 'dimensions', 0, '1dx2'],
+  ['apex-nova', 'NOVA-1 (Apex Nova)', 'dimensions', 0, '1hy9'],
   ['astrosat-1000', 'an Astrosat-1000 imaging satellite', 'form', 1, 'x6l js 2ph'],
   ['aist-2t', 'a Russian AIST-2T stereo imaging satellite', 'form', 1, '1fw5 1'],
   // big-2 (2026-12-22): CHASE to its overview paper's pictures (replaces the chase-form route)

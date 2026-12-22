@@ -742,6 +742,8 @@ export const VISUAL_CLASSES = [
 "gaofen-5-01a",
 "prc-spaceplane",
 "malligyong-1",
+"gosat-gw",
+"apex-nova",
 "astrosat-1000",
 "aist-2t",
 "chase",
