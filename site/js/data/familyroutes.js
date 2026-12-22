@@ -405,6 +405,17 @@ export const FAMILIES = [
   ['astex', 'a US Space Test Program experiment carrier (ASTEX)', 'form', 1, '4ag'],
   ['auos', 'a Yuzhnoye AUOS research satellite (Intercosmos)', 'form', 1, 'fmt 17a'],
   ['okean-oe', 'a Soviet Okean ocean-observation satellite', 'form', 1, 'gid'],
+  // transfer-1 (2026-12-22): transfer vehicles and hosted buses; DiskSat built to pictures, the rest forms
+  ['vigoride', 'a Momentus Vigoride orbital service vehicle', 'form', 1, '14pk 1rs acp'],
+  ['sherpa-fx', 'a Spaceflight Sherpa free-flying carrier', 'form', 1, '10n2 14w 2xp'],
+  ['sherpa-ltc', 'a Spaceflight Sherpa-LTC carrier with chemical propulsion', 'form', 1, '15h6'],
+  ['corvus-xl', 'a small satellite on the Corvus-XL bus (Astro Digital)', 'form', 1, '11qj 1 17 akx 1h5 36'],
+  ['corvus-micro', 'a small satellite on the Corvus-Micro bus (Astro Digital)', 'form', 1, '1csf 1 2db 2s1 5'],
+  ['launcher-orbiter', 'a Launcher Orbiter transfer vehicle', 'form', 1, '17y8'],
+  ['mp42', 'a small satellite on the MP42 bus (NanoAvionics)', 'form', 1, '18zb 3tp zq s 1 2z5 gb'],
+  ['otter-pup', 'a docking demonstrator (Starfish Space Otter Pup)', 'form', 1, '1dsp'],
+  ['argonaut', 'a water-propelled transfer vehicle (Argo Space Argonaut)', 'form', 1, '1hxb'],
+  ['disksat', 'DiskSat', 'dimensions', 0, '1fv7 1 1 1'],
   ['okean-o', 'Okean-O', 'dimensions', 0, 'jyc'],
   ['helios-1', 'Helios 1', 'dimensions', 0, 'k1l'],
   // models-families-10: begin -- forge #174, the families' tenth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22
