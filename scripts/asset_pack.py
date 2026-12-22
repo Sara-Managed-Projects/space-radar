@@ -98,7 +98,7 @@ NAMES = {
     "svom": "SVOM", "radarsat-2": "RADARSAT-2", "rcm": "RADARSAT Constellation", "cosmo-skymed": "COSMO-SkyMed",
     "csg": "COSMO-SkyMed Second Generation", "elektro-l": "Elektro-L", "astrosat": "AstroSat", "gosat": "GOSAT", "microcarb": "MicroCarb",
     "cubesat-1u": "CubeSat 1U", "cubesat-2u": "CubeSat 2U", "cubesat-3u": "CubeSat 3U", "cubesat-3u-wings": "CubeSat 3U with wings",
-    "cubesat-6u": "CubeSat 6U", "cubesat-6u-wings": "CubeSat 6U with wings", "cubesat-12u": "CubeSat 12U",
+    "cubesat-6u": "CubeSat 6U", "defiant-bus": "DEFIANT bus (generic)", "ims2-bus": "IMS-2 bus (generic)", "cubesat-6u-wings": "CubeSat 6U with wings", "cubesat-12u": "CubeSat 12U",
     "cubesat-12u-wings": "CubeSat 12U with wings", "vostok-blok-e": "Vostok Blok E", "qps-sar": "QPS-SAR", "xrism": "XRISM",
     "slim": "SLIM", "swarm": "Swarm", "hope": "Hope (Emirates Mars Mission)", "lunokhod-1": "Lunokhod 1", "lunokhod-2": "Lunokhod 2",
     "luna-16": "Luna 16", "mars-3": "Mars 3", "venera-9": "Venera 9", "sputnik-1": "Sputnik 1", "mariner-2": "Mariner 2",

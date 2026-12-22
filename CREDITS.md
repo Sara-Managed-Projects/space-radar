@@ -1189,6 +1189,17 @@ LOOKED AT ONLY and the files were built from public references; no picture is in
 | `iceye.glb` | the two renders by Defensie Nederland already named in its row (CC BY-SA 4.0) (read 2026-12-21) | share-alike: looked at only, not in the file |
 | `himawari.glb` | JMA's artist's view of Himawari-8 and -9 (<https://www.data.jma.go.jp/mscweb/en/general/img/Himawari89.jpg>) and its labelled sketch (read 2026-12-21) | JMA's website terms: looked at only, not in the file |
 
+### The families' twentieth pass (2026-12-22, forge #174)
+
+Catalogue numbers routed from `site/js/data/familyroutes.js` onto files that draw their design or their kind, and two files for it, both
+byte-for-byte copies of this project's own files under names that do not claim another operator or mission, so that craft on the
+same bus can wear the shape as the kind of thing (generic).
+
+| File | What | Figures from | Licence |
+|---|---|---|---|
+| `defiant-bus.glb` | a copy of `hawkeye360-defiant.glb` for craft on SFL's DEFIANT bus that are not HawkEye 360's (JAY-C, -D1, -D2) | as `hawkeye360-defiant.glb`; GCAT (bus, 35 kg; CC BY 4.0) | this repository's |
+| `ims2-bus.glb` | a copy of `hysis.glb` for craft on ISRO's IMS-2 bus that are not HySIS (EMISAT) | as `hysis.glb`; GCAT (SSB-2 bus, 436 kg; CC BY 4.0) | this repository's |
+
 ### The families' second pass (2026-12-21, forge #174)
 
 Six new files for families of the mid-size list that had no model of their own, built in code (`tools/flatbox-builder/`) from
