@@ -28,7 +28,7 @@ const { REAL_MODELS, realModelFor } = await import(pathToFileURL(join(ROOT, 'sit
 // D1 (debris): a fragment keeps the debris shape -- the procedural shard or one of the fragment files (data/debrispieces.js), never a ship's file.
 const debrisShape = (e) => e === null || !!(e && e.piece && /^debris-/.test(String(e.file)));
 
-await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href); // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
+await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady; // and the families routed by number (models/cn-gov), which Node gets at once // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
 
 // --- the registry's rows ---------------------------------------------------------------------------
 const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
@@ -863,17 +863,18 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(debrisShape(realModelFor(sat(70011, 'BLUEWALKER-3 DEB', 'debris'))), 'its debris keeps the debris shape');
 }
 
-// models-milcom-4: begin -- the Ekspress and EUTELSAT QUANTUM satellites, by catalogue number; AMU-3 and AMU-7 wear Ekspress 80's
-// layout as the kind of thing; another Ekspress-1000 (LUCH-5A, its bus held) does not wear these files.
+// models-milcom-4: begin -- the Ekspress and EUTELSAT QUANTUM satellites, by catalogue number from data/familyroutes.js (fetched late, so
+// awaited here); another Ekspress-1000 (LUCH-5A, its bus held) and the name alone under another number do not wear these files.
 {
+  await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
   const sat = (norad, name, klass = 'satellite') => ({ id: `sat-${norad}`, name, klass, layer: 'active', meta: { noradId: norad } });
-  for (const [norad, name, file, generic] of [
-    [39612, 'EXPRESS-AT1', 'ekspress-at.glb', false], [39613, 'EXPRESS-AT2', 'ekspress-at.glb', false], [40895, 'EXPRESS-AM8', 'ekspress-am8.glb', false],
-    [45985, 'EXPRESS 103', 'ekspress-103.glb', false], [45986, 'EXPRESS 80', 'ekspress-1000n.glb', false], [50001, 'EXPRESS AMU-7', 'ekspress-1000n.glb', true],
-    [50002, 'EXPRESS AMU-3', 'ekspress-1000n.glb', true], [39487, 'EXPRESS-AM5', 'ekspress-2000.glb', false], [40277, 'EUTELSAT 53A', 'ekspress-am6.glb', false],
-    [49056, 'EUTELSAT QUANTUM', 'eutelsat-quantum.glb', false]]) {
+  for (const [norad, name, file] of [
+    [39612, 'EXPRESS-AT1', 'ekspress-at.glb'], [39613, 'EXPRESS-AT2', 'ekspress-at.glb'], [40895, 'EXPRESS-AM8', 'ekspress-am8.glb'],
+    [45985, 'EXPRESS 103', 'ekspress-103.glb'], [45986, 'EXPRESS 80', 'ekspress-1000n.glb'], [50001, 'EXPRESS AMU-7', 'ekspress-1000n.glb'],
+    [50002, 'EXPRESS AMU-3', 'ekspress-1000n.glb'], [39487, 'EXPRESS-AM5', 'ekspress-2000.glb'], [40277, 'EUTELSAT 53A', 'ekspress-am6.glb'],
+    [49056, 'EUTELSAT QUANTUM', 'eutelsat-quantum.glb']]) {
     const got = realModelFor(sat(norad, name));
-    check(got && got.file === file && got.made === 'dimensions' && !!got.generic === generic && got.catalogue === name && got.axes === 'app', `${name} (${norad}) wears ${file}${generic ? ' as the kind of thing' : ' as itself'}: ${JSON.stringify(got)}`);
+    check(got && got.file === file && got.made === 'dimensions' && !got.generic && got.axes === 'app', `${name} (${norad}) wears ${file} as itself: ${JSON.stringify(got)}`);
   }
   const luch = realModelFor(sat(37951, 'LUCH-5A'));
   check(!luch || !/^(ekspress-|eutelsat-quantum)/.test(String(luch.file)), `LUCH-5A (an Ekspress-1000 whose bus is held) wears none of these files: ${JSON.stringify(luch)}`);

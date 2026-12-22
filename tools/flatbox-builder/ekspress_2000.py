@@ -24,8 +24,10 @@ on a 5.3 m yoke (so ten panels make the cited 84/88 m2 and the span is over 33 m
 """
 import flib
 from flib import *  # noqa: F401,F403
+from flatface import blanket, tracker  # noqa: E402 (flush versions)
 from glib import dish_parts
 from clib import dish
+from flatface import flush_panel
 
 FILE_ID = "ekspress-2000"
 BX, BY = 2.2, 2.4
@@ -51,7 +53,7 @@ def fixed_dish(m, c, n, r, foot, col=WHITE, label="deck-dish"):
 def build(am6=False):
     m = Model("ekspress-am6" if am6 else FILE_ID)
     zc = (Z0 + Z1) / 2
-    m.add("structure", "body", DARK, box((0, 0, zc), (BX - 0.02, BY - 0.02, Z1 - Z0 - 0.02)))
+    m.add("structure", "body", DARK, box((0, 0, zc), (BX - 0.08, BY - 0.08, Z1 - Z0 - 0.08), faces="xX"))   # the blankets cover the rest
     # --- gold blanket: east and west faces (payload and service modules, a band where they meet), the far end, the Earth deck
     blanket_box(m, "blanket", (0, 0, (ZM + Z1) / 2), (BX, BY, Z1 - ZM), GOLD2, faces="yYZ", seed=3, cut=0.24, crinkle=0.016, panels=(2, 2))
     blanket_box(m, "blanket", (0, 0, (Z0 + ZM) / 2), (BX, BY, ZM - Z0), GOLD2, faces="yYz", seed=9, cut=0.24, crinkle=0.016, panels=(2, 2))
@@ -64,9 +66,9 @@ def build(am6=False):
         x = sx * (BX / 2 + 0.02)
         out = [V(x, -RY, Z0 + 0.05), V(x, RY, Z0 + 0.05), V(x, RY, Z1 + 0.05), V(x, RY - 0.3, Z1 + 0.5), V(x, -RY + 0.3, Z1 + 0.5), V(x, -RY, Z1 + 0.05)]
         m.add("radiator", "body", OSR, plate(out, 0.025, (sx, 0, 0)))
-        fr = [rod(out[i], out[(i + 1) % len(out)], 0.022, 4) for i in range(len(out))]
-        fr += [rod(V(x + sx * 0.015, -RY, z), V(x + sx * 0.015, RY, z), 0.012, 4) for z in (-1.7, -0.9, ZM, 0.5, 1.4)]
-        fr += [rod(V(x + sx * 0.015, y, Z0 + 0.05), V(x + sx * 0.015, y, Z1 + 0.05), 0.008, 4) for y in (-0.6, 0.6)]
+        fr = [rod(out[i] + V(sx * 0.03, 0, 0), out[(i + 1) % len(out)] + V(sx * 0.03, 0, 0), 0.022, 4) for i in range(len(out))]
+        fr += [rod(V(x + sx * 0.035, -RY, z), V(x + sx * 0.035, RY, z), 0.012, 4) for z in (-1.7, -0.9, ZM, 0.5, 1.4)]
+        fr += [rod(V(x + sx * 0.035, y, Z0 + 0.05), V(x + sx * 0.035, y, Z1 + 0.05), 0.008, 4) for y in (-0.6, 0.6)]
         m.add("radiator-frame", "body", FRAME, merge(fr))
         m.add("radiator-unit", "body", DARK, merge([box(V(x + sx * 0.06, y, z), (0.1, 0.22, 0.18)) for y, z in ((-0.45, 1.0), (0.4, 1.8), (0.55, -1.5), (-0.6, -2.1))]))
         lugs(m, "lug", [V(x + sx * 0.02, y * (RY - 0.08), z) for y in (-1, 1) for z in (-2.1, -0.3, 1.6)], (sx, 0, 0), colour=DARK)
@@ -82,7 +84,7 @@ def build(am6=False):
             for k in (-1, 1):
                 q = p + V(k * 0.08, 0, -0.14)
                 m.add("spt", "body", WHITE, frustum(q, q + d * 0.12, 0.055, 0.06, 10))
-                m.add("spt-exit", "body", DARK, disc(q + d * 0.121, d, 0.04, 10))
+                m.add("spt-exit", "body", DARK, disc(q + d * 0.127, d, 0.04, 10))
     harness(m, [(-0.8, -BY / 2 - 0.03, Z0 + 0.1), (-0.8, -BY / 2 - 0.03, ZM), (-0.35, -BY / 2 - 0.03, ZM + 0.6), (-0.35, -BY / 2 - 0.03, 1.2)], r=0.018, colour=FRAME)
     for sy in (-1, 1):
         y = sy * (BY / 2 + 0.02)
@@ -126,11 +128,11 @@ def build(am6=False):
     m.add("horn-cover", "foil", FOIL_SILVER[1], frustum(hc + V(0, 0, 0.7), hc + V(0, 0, 0.78), 0.2, 0.12, 6))
     fixed_dish(m, V(-0.7, -0.7, fz + 0.6), (-0.2, -0.4, 1), 0.38, (-0.7, -0.5, fz))
     m.add("earth-sensor", "body", WHITE, merge([box((x, 0.0, fz + 0.07), (0.16, 0.16, 0.14)) for x in (-0.3, 0.3)]))
-    m.add("earth-sensor-eye", "body", DARK, merge([disc((x, 0.0, fz + 0.141), (0, 0, 1), 0.045, 8) for x in (-0.3, 0.3)]))
+    m.add("earth-sensor-eye", "body", DARK, merge([disc((x, 0.0, fz + 0.147), (0, 0, 1), 0.045, 8) for x in (-0.3, 0.3)]))
     tracker(m, (0.95, -1.05, fz), (0.3, -0.4, 1), up=(0, 1, 0))
     tracker(m, (-0.95, -1.05, fz), (-0.3, -0.4, 1), up=(0, 1, 0))
-    m.add("omni", "body", FRAME, rod((0.0, 1.0, fz), (0.0, 1.0, fz + 0.4), 0.02, 5))
-    m.add("omni-tip", "body", WHITE, frustum((0.0, 1.0, fz + 0.4), (0.0, 1.0, fz + 0.55), 0.05, 0.0, 8, caps=False))
+    m.add("omni", "body", FRAME, rod((0.6, 1.0, fz), (0.6, 1.0, fz + 0.4), 0.02, 6))
+    m.add("omni-tip", "body", WHITE, frustum((0.6, 1.0, fz + 0.4), (0.6, 1.0, fz + 0.55), 0.05, 0.0, 8, caps=False))
 
     # --- two wings: a drive, a long slender V yoke, a cross of five panels (three in line, two flanking the middle one)
     zw = -0.6
@@ -148,15 +150,7 @@ def build(am6=False):
                 cs += [(xs + sgn * PL / 2, zw + k * (PW + GAP)) for k in (-1, 1)]
             xs += sgn * (PL + GAP)
         for xc, z in cs:
-            m.add("panel-frame", "body", DARK, box((xc, 0, z), (PL, 0.03, PW), faces="xXzZy"))
-            tiles = []
-            na, nb = 4, 5
-            cw, ch = (PW - 0.08) / na, (PL - 0.08) / nb
-            for a in range(na):
-                for b in range(nb):
-                    tiles.append(grid((xc - PL / 2 + 0.04 + ch * (b + 0.5), 0.02, z - PW / 2 + 0.04 + cw * (a + 0.5)), (0, 0, 1), (1, 0, 0), cw - 0.025, ch - 0.025))
-            m.add("solar-panel", "solar-panel", CELL, merge(tiles))
-            m.add("panel-line", "body", FRAME, box((xc, 0.016, z), (PL - 0.08, 0.002, PW - 0.08), faces="Y"))
+            flush_panel(m, xc, z, PL, PW, (4, 5), CELL, FRAME, DARK, DARK, line=0.025, label="panel")
         mid = xe + sgn * (PL + GAP + PL / 2)
         hs = [box((xe + sgn * (j * PL + (j - 0.5) * GAP), 0, zw + k * PW * 0.3), (GAP + 0.04, 0.04, 0.1)) for j in (1, 2) for k in (-1, 1)]
         hs += [box((mid + j * PL * 0.3, 0, zw + k * (PW + GAP) / 2), (0.1, 0.04, GAP + 0.04)) for j in (-1, 1) for k in (-1, 1)]

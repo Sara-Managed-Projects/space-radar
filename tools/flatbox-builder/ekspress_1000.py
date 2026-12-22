@@ -27,8 +27,10 @@ import math
 
 import flib
 from flib import *  # noqa: F401,F403
+from flatface import blanket, tracker  # noqa: E402 (flush versions)
 from glib import dish_parts
 from clib import dish
+from flatface import flush_wing
 
 BX, BY = 2.0, 2.1
 Z0, Z1 = -1.4, 1.4            # far end, Earth deck
@@ -48,7 +50,7 @@ def body(m):
     """The box: black blanket on the east, west, deck and far faces (taped panels, a band where the modules meet), silver radiators
     north and south in a frame, the adapter ring and the plasma thruster blocks at the far end."""
     zc = (Z0 + Z1) / 2
-    m.add("structure", "body", DARK, box((0, 0, zc), (BX - 0.02, BY - 0.02, Z1 - Z0 - 0.02)))
+    m.add("structure", "body", DARK, box((0, 0, zc), (BX - 0.08, BY - 0.08, Z1 - Z0 - 0.08)))
     for sy in (-1, 1):
         for z0, z1, s in ((Z0, ZM, 1), (ZM, Z1, 2)):
             u, v = ((1, 0, 0), (0, 0, 1)) if sy < 0 else ((0, 0, 1), (1, 0, 0))
@@ -83,7 +85,7 @@ def body(m):
             d = unit(V(sx * 0.2, sy * 0.5, -1))
             q = p + V(0, sy * 0.06, -0.08)
             m.add("spt", "body", WHITE, frustum(q, q + d * 0.13, 0.06, 0.065, 10))
-            m.add("spt-exit", "body", DARK, disc(q + d * 0.131, d, 0.045, 10))
+            m.add("spt-exit", "body", DARK, disc(q + d * 0.137, d, 0.045, 10))
     # on the east and west faces: gold blanket squares over units, release lugs for the stowed reflectors, small brackets
     for sy in (-1, 1):
         y = sy * (BY / 2 + 0.03)
@@ -150,14 +152,14 @@ def deck(m, ku_dish=True, lband=True, extra=None):
     tracker(m, (0.72, -0.82, fz), (0.3, -0.35, 1), up=(0, 1, 0))
     tracker(m, (0.45, -0.85, fz), (-0.1, -0.45, 1), up=(0, 1, 0))
     m.add("sun-sensor", "body", WHITE, box((-0.8, -0.85, fz + 0.06), (0.12, 0.12, 0.12)))
-    m.add("sun-sensor-eye", "body", DARK, disc((-0.8, -0.85, fz + 0.121), (0, 0, 1), 0.04, 8))
+    m.add("sun-sensor-eye", "body", DARK, disc((-0.8, -0.85, fz + 0.127), (0, 0, 1), 0.04, 8))
     if lband:
-        for k, (x, y) in enumerate(((-0.45, -0.15), (0.35, 0.2))):
+        for k, (x, y) in enumerate(((-0.45, -0.15), (0.35, 0.5))):
             m.add("lband-post", "body", FRAME, merge([rod((x + a, y + b, fz), (x + a, y + b, fz + 0.18), 0.015, 4) for a in (-0.2, 0.2) for b in (-0.2, 0.2)]))
             m.add("lband-plate", "body", DARK, box((x, y, fz + 0.2), (0.5, 0.5, 0.03)))
             m.add("lband-patch", "body", FRAME, merge([box((x + a, y + b, fz + 0.219), (0.12, 0.12, 0.006)) for a in (-0.12, 0.12) for b in (-0.12, 0.12)]))
     m.add("earth-sensor", "body", WHITE, merge([box((x, 0.55, fz + 0.07), (0.15, 0.15, 0.14)) for x in (-0.75, 0.75)]))
-    m.add("earth-sensor-eye", "body", DARK, merge([disc((x, 0.55, fz + 0.141), (0, 0, 1), 0.045, 8) for x in (-0.75, 0.75)]))
+    m.add("earth-sensor-eye", "body", DARK, merge([disc((x, 0.55, fz + 0.147), (0, 0, 1), 0.045, 8) for x in (-0.75, 0.75)]))
     if ku_dish:
         p = V(0.05, -0.55, fz)
         gimbal_dish(m, "ku-dish", p, (0.0, -0.3, 1), 0.3, 0.09, arm=0.3, dish_col=WHITE, back_col=FRAME, arm_col=DARK)
@@ -175,7 +177,7 @@ def deck(m, ku_dish=True, lband=True, extra=None):
 def wings(m, panels=3):
     """Two wings out of the radiator faces: a drive, a V yoke, `panels` panels in line, dark cells cut by pale lines, dark backs."""
     for sgn in (-1, 1):
-        array_wing(m, sgn, sgn * (BX / 2 + 0.03), panels, 1.85, 3.45, (6, 4), yoke=0.6, gap=0.05, cell_col=CELL, frame_col=DARK,
+        flush_wing(m, sgn, sgn * (BX / 2 + 0.03), panels, 1.85, 3.45, (6, 4), yoke=0.6, gap=0.05, cell_col=CELL, frame_col=DARK,
                    back_col=DARK, line_col=LINE, sada_col=DARK, z=0.0, thick=0.03)
 
 

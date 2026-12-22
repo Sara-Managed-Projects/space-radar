@@ -21,7 +21,9 @@ and thrusters, the panels 2.0 x 1.7 m on a 0.9 m yoke (so the span is about the 
 """
 import flib
 from flib import *  # noqa: F401,F403
+from flatface import blanket, tracker  # noqa: E402 (flush versions)
 from glib import dish_parts, engine, thrusters
+from flatface import flush_panel
 
 FILE_ID = "eutelsat-quantum"
 BX, BY = 2.4, 2.4
@@ -42,7 +44,7 @@ def build():
     m = Model(FILE_ID)
     zc = (Z0 + Z1) / 2
     H = Z1 - Z0
-    m.add("structure", "body", DARK, box((0, 0, zc), (BX - 0.02, BY - 0.02, H - 0.02)))
+    m.add("structure", "body", DARK, box((0, 0, zc), (BX - 0.08, BY - 0.08, H - 0.08)))
     # gold east and west faces and aft end; silver north and south radiators with dark fittings
     for sy in (-1, 1):
         u, v = ((1, 0, 0), (0, 0, 1)) if sy < 0 else ((0, 0, 1), (1, 0, 0))
@@ -59,12 +61,12 @@ def build():
                 p = V(x + sx * 0.03, y, z)
                 fit += [box(p, (0.03, 0.16, 0.03)), box(p, (0.03, 0.03, 0.16))]
         m.add("radiator-fitting", "body", DARK, merge(fit))
-        m.add("radiator-seam", "body", FRAME, merge([box((x + sx * 0.016, 0, z), (0.003, BY, 0.012)) for z in np.linspace(Z0 + 0.4, Z1 - 0.4, 4)]))
+        m.add("radiator-seam", "body", FRAME, merge([box((x + sx * 0.022, 0, z), (0.003, BY, 0.012)) for z in np.linspace(Z0 + 0.4, Z1 - 0.4, 4)]))
         lugs(m, "lug", [V(x, y, z) for y in (-0.9, 0.9) for z in (Z0 + 0.3, Z1 - 0.3)], (sx, 0, 0), size=(0.08, 0.06, 0.05), colour=DARK)
     harness(m, [(BX / 2 + 0.05, -1.0, Z0 + 0.1), (BX / 2 + 0.05, -1.0, zc), (BX / 2 + 0.05, -0.5, Z1 - 0.1)], r=0.014, colour=FRAME)
 
     # the payload block on the deck, gold, the ELSA+ active array on its Earth face
-    m.add("payload", "body", DARK, box((0, 0, (Z1 + ZP) / 2), (1.88, 1.88, ZP - Z1 - 0.02)))
+    m.add("payload", "body", DARK, box((0, 0, (Z1 + ZP) / 2), (1.82, 1.82, ZP - Z1 - 0.08)))
     blanket_box(m, "blanket", (0, 0, (Z1 + ZP) / 2), (1.9, 1.9, ZP - Z1), GOLD2, faces="xXyYZ", seed=21, cut=0.2, crinkle=0.012)
     ez = ZP + 0.03
     m.add("elsa-plate", "body", ELSA, box((0.1, 0, ez), (1.0, 0.9, 0.05)))
@@ -84,7 +86,7 @@ def build():
         front, back, rim, R = dish_parts(c, n, 0.9, 0.9, 0.2, up=(1, 0, 0), seg=24, rings=4)
         m.add("reflector", "body", WHITE, back)        # the concave face (see eurostar_neo_hotbird.reflector)
         m.add("reflector-back", "foil", FOIL_BLACK[0], front)
-        m.add("reflector-rim", "body", FRAME, rim)
+        m.add("reflector-rim", "foil", FOIL_BLACK[0], rim)   # the rim in the back's film: a pale rim fought the back at its edge
         foot = V(-0.25 * sy, sy * (BY / 2 + 0.03), Z1 - 0.4)
         b = c - n * 0.1
         d = foot - c
@@ -140,15 +142,7 @@ def build():
         xs = xe
         for i in range(3):
             xc = xs + sgn * PL / 2
-            m.add("panel-frame", "body", LINE, box((xc, 0, zw), (PL, 0.03, PW), faces="xXzZY"))
-            m.add("panel-back", "body", DARK, box((xc, 0, zw), (PL, 0.03, PW), faces="y"))
-            t_ = []
-            na, nb = 3, 4
-            cw, ch = (PW - 0.06) / na, (PL - 0.06) / nb
-            for a_ in range(na):
-                for b_ in range(nb):
-                    t_.append(grid((xc - PL / 2 + 0.03 + ch * (b_ + 0.5), 0.02, zw - PW / 2 + 0.03 + cw * (a_ + 0.5)), (0, 0, 1), (1, 0, 0), cw - 0.02, ch - 0.02))
-            m.add("solar-panel", "solar-panel", CELL, merge(t_))
+            flush_panel(m, xc, zw, PL, PW, (3, 4), CELL, LINE, LINE, DARK, border=0.03, line=0.02, label="panel")
             if i < 2:
                 m.add("hinge", "body", DARK, merge([box((xs + sgn * (PL + GAP / 2), 0, zw + k * PW * 0.3), (GAP + 0.04, 0.04, 0.08)) for k in (-1, 1)]))
             xs += sgn * (PL + GAP)
