@@ -23,9 +23,9 @@ def build():
     flib.blanket_box(m, "tall-foil", (0, -0.15, 0), (0.36, 0.3, 0.62), FOIL_GOLD, seed=131, panels=(1, 2))
     flib.blanket_box(m, "short-foil", (0, 0.15, 0.13), (0.36, 0.3, 0.36), FOIL_GOLD, seed=132, panels=(1, 1))
     # cell boards: the tall box's -X face, the short box's -X face
-    jilin.panel(m, (-0.19, -0.15, 0), (0, -1, 0), (0, 0, 1), 0.3, 0.62, (9, 7), CELL, frame_col=GREEN, back_col=GREEN, line_col="#4AA868", thick=0.012, bd=0.015)
-    jilin.panel(m, (-0.19, 0.15, 0.13), (0, -1, 0), (0, 0, 1), 0.3, 0.36, (3, 4), CELL, frame_col=GREEN, back_col=GREEN, line_col="#4AA868", thick=0.012, bd=0.015)
-    jilin.panel(m, (0, -0.307, 0), (1, 0, 0), (0, 0, 1), 0.36, 0.62, (4, 7), CELL, frame_col=GREEN, back_col=GREEN, line_col="#4AA868", thick=0.012, bd=0.015)
+    jilin.panel(m, (-0.2, -0.15, 0), (0, -1, 0), (0, 0, 1), 0.3, 0.62, (9, 7), CELL, frame_col=GREEN, back_col=GREEN, line_col="#4AA868", thick=0.012, bd=0.015)
+    jilin.panel(m, (-0.2, 0.15, 0.13), (0, -1, 0), (0, 0, 1), 0.3, 0.36, (3, 4), CELL, frame_col=GREEN, back_col=GREEN, line_col="#4AA868", thick=0.012, bd=0.015)
+    jilin.panel(m, (0, -0.32, 0), (1, 0, 0), (0, 0, 1), 0.36, 0.62, (4, 7), CELL, frame_col=GREEN, back_col=GREEN, line_col="#4AA868", thick=0.012, bd=0.015)
     # the short box's Earth end: patches, a grey port, a square
     z = 0.315
     m.add("patches", "foil", "#D9B45A", merge([frustum((x, y, z), (x, y, z + 0.015), 0.035, 0.03, 12) for x, y in ((-0.1, 0.22), (0.1, 0.08))]))
