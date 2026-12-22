@@ -2527,7 +2527,19 @@ export function launchModelFor(record) {
   // `model_names` (internal #409): the file is ONE version of the vehicle (Falcon 9 Block 5, Starship V3), so a launch the row matched by its
   // family under another name keeps the procedural stack. The configuration name is compared as the rows match, trimmed and case-folded.
   if (Array.isArray(row.model_names) && !row.model_names.some((n) => String(n).trim().toLowerCase() === String(record.meta.rocket || '').trim().toLowerCase())) return null;
-  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: 'a ' + String(row.display || row.id).replace(/^the /i, '') + ' rocket', klass: ['rocket'], keepAttitude: true, keepPlume: true, ...(LAUNCH_MADE[row.model] ? { made: LAUNCH_MADE[row.model] } : {}) });
+  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: 'a ' + String(row.display || row.id).replace(/^the /i, '') + ' rocket', klass: ['rocket'], keepAttitude: true, keepPlume: true, ...(LAUNCH_MADE[row.model] ? { made: LAUNCH_MADE[row.model] } : {}), ...padStand(row) });
+}
+/**
+ * A LAUNCH ON ITS PAD IS MET LOW, AT ITS REAL HEIGHT (the ground sites' way, public #1722 and #1726). Before liftoff the vehicle stands
+ * on the ground: scene/heroes.js draws it at the row's measured height (`spanM`, its largest dimension), base on the pad, and main.js
+ * lowArrival meets it from beside the pad (`arrive`), aimed `aim` of its height up so the whole stack is in the view. From liftoff on,
+ * none of this applies (heroes.js onPadNow): a launch in flight keeps the pixel rule and the usual arrival. `fromDeg` is in the stack's
+ * own frame, whose -Z is the Sun's side (scene/models.js `ascent`): 240 stands a third of the way round from the Sun, so a pad by day
+ * is seen lit from the side and not against the light. Pure.
+ */
+export const PAD_ARRIVE = Object.freeze({ elevationDeg: 10, fromDeg: 240, spans: 2, aim: 0.5 });
+function padStand(row) {
+  return Number(row.height_m) > 0 ? { spanM: Number(row.height_m), standsOnPad: true, arrive: PAD_ARRIVE } : {};
 }
 const launchEntries = Object.create(null);
 

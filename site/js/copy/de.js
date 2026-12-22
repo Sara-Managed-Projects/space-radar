@@ -1224,6 +1224,9 @@ export const COPY = {
     "worldReliefBaked": "Seine Hügel sind unter einem festen Licht in diese Karte hineingeschattet, nicht von der Sonne, wo sie jetzt steht.",
     "mount": "wo wir es am Modell anbringen, ist unsere eigene Anordnung, und es ist viel größer gezeichnet, als es ist – in wahrer Größe wäre es zu klein, um es zu sehen"
   },
+  "padDrawing": {
+    "padNight": "nachts steht sie im Dunkeln, darum zeigt Hinfliegen die ganze Erde und den Rand des Tageslichts, nicht die Rakete aus der Nähe. Eine echte Rampe wird mit Scheinwerfern beleuchtet; hier wird nur Sonnenlicht gezeichnet, und Anleuchten zeigt das Modell mit unserer Lampe"
+  },
   "trip": {
     "notEnoughStops": "Nur {count} der Stationen dieser Reise lassen sich gerade finden, und sie braucht {min}.",
     "heldBody": "Diese Station ließ sich gerade nicht finden. Alles andere auf der Reise funktioniert weiter.",
