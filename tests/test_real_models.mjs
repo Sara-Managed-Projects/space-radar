@@ -802,7 +802,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
 // THE FAMILIES' EIGHTH PASS (forge #174): CO3D, DMC3, CAS500 and BlackSky Gen-3 by catalogue number from data/familyroutes.js
 {
   const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
-  for (const [norad, name, file] of [[64903, 'CO3D 1', 'co3d.glb'], [40717, 'DMC3-FM3', 'dmc3.glb'], [47932, 'CAS500-1', 'cas500-1.glb'], [69013, 'CAS500-2', 'cas500-1.glb'],
+  for (const [norad, name, file] of [[64903, 'CO3D 1', 'co3d.glb'], [40717, 'DMC3-FM3', 'dmc3.glb'], [43618, 'SSTL S1-4', 'dmc3.glb'], [47932, 'CAS500-1', 'cas500-1.glb'], [69013, 'CAS500-2', 'cas500-1.glb'],
     [66655, 'CAS500-3', 'cas500-3.glb'], [69869, 'CAS500-4', 'cas500-4.glb'], [63027, 'GLOBAL-31', 'blacksky-gen3.glb'], [101678, 'GLOBAL-37', 'blacksky-gen3.glb']]) {
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);

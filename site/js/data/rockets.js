@@ -340,7 +340,11 @@ export const ROCKETS = [
       "class": "inferred"
     },
     "disputed_height": "Wikipedia 42.8 m; Rocket Lab quotes 40 m of length for the tapered composite structure",
-    "class": "measured"
+    "class": "measured",
+    "model": "neutron-launch",
+    "model_names": [
+      "Neutron"
+    ]
   },
   {
     "id": "spectrum",
@@ -366,10 +370,14 @@ export const ROCKETS = [
       "pattern": "unknown"
     },
     "livery": {
-      "body": "#22262B",
-      "class": "inferred"
+      "body": "#26323B",
+      "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "spectrum-launch",
+    "model_names": [
+      "Spectrum"
+    ]
   },
   {
     "id": "starship",
@@ -640,7 +648,11 @@ export const ROCKETS = [
       "pattern": "twin"
     },
     "livery": "unknown",
-    "class": "measured"
+    "class": "measured",
+    "model": "vulcan-vc6l-launch",
+    "model_names": [
+      "Vulcan VC6L"
+    ]
   },
   {
     "id": "vega-c",
@@ -667,8 +679,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "vega-c-launch",
+    "model_names": [
+      "Vega-C"
+    ]
   },
   {
     "id": "vega",
@@ -696,6 +715,44 @@ export const ROCKETS = [
     },
     "livery": "unknown",
     "class": "measured"
+  },
+  {
+    "id": "atlas-v-551",
+    "display": "Atlas V 551",
+    "match": {
+      "full_name": [
+        "Atlas V 551"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 59.7,
+    "core_dia_m": 3.81,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 5.4,
+      "len_m": 26.5
+    },
+    "boosters": {
+      "shape": "solid_slim",
+      "count": 5,
+      "dia_m": 1.6,
+      "len_m": 20.1
+    },
+    "engines": {
+      "count": 2,
+      "pattern": "twin"
+    },
+    "livery": {
+      "body": "#C4A68B",
+      "boosters": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "atlas-v-551-launch",
+    "model_names": [
+      "Atlas V 551"
+    ]
   },
   {
     "id": "atlas-v",
@@ -727,8 +784,16 @@ export const ROCKETS = [
       "count": 2,
       "pattern": "twin"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#C4A68B",
+      "boosters": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "atlas-v-n22-launch",
+    "model_names": [
+      "Atlas V N22"
+    ]
   },
   {
     "id": "h3",
@@ -963,7 +1028,11 @@ export const ROCKETS = [
       "body": "#EEF2F7",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "firefly-alpha-launch",
+    "model_names": [
+      "Firefly Alpha Block 2"
+    ]
   },
   {
     "id": "terran-r",
@@ -991,8 +1060,53 @@ export const ROCKETS = [
       "count": 13,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#B8BFC4",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "terran-r-launch",
+    "model_names": [
+      "Terran R"
+    ]
+  },
+  {
+    "id": "pslv-xl",
+    "display": "PSLV XL",
+    "match": {
+      "full_name": [
+        "PSLV XL",
+        "PSLV-XL"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 44.0,
+    "core_dia_m": 2.8,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 3.2
+    },
+    "boosters": {
+      "shape": "solid_slim",
+      "count": 6,
+      "dia_m": 1.0,
+      "len_m": 13.5
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "pslv-xl-launch",
+    "model_names": [
+      "PSLV XL",
+      "PSLV-XL"
+    ]
   },
   {
     "id": "pslv",
@@ -1047,8 +1161,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "pslv-ca-launch",
+    "model_names": [
+      "PSLV-CA"
+    ]
   },
   {
     "id": "gslv-mk2",
@@ -1075,8 +1196,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "gslv-mk2-launch",
+    "model_names": [
+      "GSLV Mk. II"
+    ]
   },
   {
     "id": "lvm3",
@@ -1105,8 +1233,15 @@ export const ROCKETS = [
       "count": 2,
       "pattern": "twin"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "lvm3-launch",
+    "model_names": [
+      "Launch Vehicle Mark-3 (GSLV Mk III)"
+    ]
   },
   {
     "id": "long-march-2d",
@@ -1443,8 +1578,16 @@ export const ROCKETS = [
       "count": 2,
       "pattern": "twin"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "boosters": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-5b-launch",
+    "model_names": [
+      "Long March 5B"
+    ]
   },
   {
     "id": "long-march-8a",
@@ -1510,8 +1653,15 @@ export const ROCKETS = [
       "count": 7,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-10-launch",
+    "model_names": [
+      "Long March 10"
+    ]
   },
   {
     "id": "long-march-12a",
@@ -1540,9 +1690,16 @@ export const ROCKETS = [
       "count": 7,
       "pattern": "unknown"
     },
-    "livery": "unknown",
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
     "disputed_height": "Wikipedia about 69 m with the 4.2 m fairing; SpaceNews 70.4 m",
-    "class": "measured"
+    "class": "measured",
+    "model": "long-march-12a-launch",
+    "model_names": [
+      "Long March 12A"
+    ]
   },
   {
     "id": "nuri",
@@ -1578,8 +1735,15 @@ export const ROCKETS = [
       "count": 4,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "nuri-launch",
+    "model_names": [
+      "KSLV-2 Nuri"
+    ]
   },
   {
     "id": "themis",
@@ -1604,9 +1768,16 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
+    "livery": {
+      "body": "#C4C8CC",
+      "class": "measured"
+    },
     "disputed_height": "ESA 28 m; ArianeGroup 30 m standing on its legs",
-    "class": "measured"
+    "class": "measured",
+    "model": "themis-launch",
+    "model_names": [
+      "Themis Demonstrator"
+    ]
   },
   {
     "id": "hanbit-nano",
@@ -1635,8 +1806,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#E8EAEC",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "hanbit-nano-launch",
+    "model_names": [
+      "HANBIT-Nano"
+    ]
   },
   {
     "id": "angara-12",
@@ -1665,8 +1843,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "angara-12-launch",
+    "model_names": [
+      "Angara 1.2"
+    ]
   },
   {
     "id": "minotaur-iv",
@@ -1695,8 +1880,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "minotaur-iv-launch",
+    "model_names": [
+      "Minotaur IV"
+    ]
   },
   {
     "id": "delta-iv-heavy",
@@ -1729,7 +1921,11 @@ export const ROCKETS = [
       "body": "#C96A2E",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "delta-iv-heavy-launch",
+    "model_names": [
+      "Delta IV Heavy"
+    ]
   },
   {
     "id": "proton-m",
@@ -1756,8 +1952,15 @@ export const ROCKETS = [
       "count": 6,
       "pattern": "ring"
     },
-    "livery": "unknown",
-    "class": "inferred"
+    "livery": {
+      "body": "#C3C8CE",
+      "class": "measured"
+    },
+    "class": "inferred",
+    "model": "proton-m-launch",
+    "model_names": [
+      "Proton-M"
+    ]
   },
   {
     "id": "angara-a5",
@@ -1783,8 +1986,120 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "angara-a5-launch",
+    "model_names": [
+      "Angara A5"
+    ]
+  },
+  {
+    "id": "kuaizhou-11",
+    "display": "Kuaizhou-11",
+    "match": {
+      "full_name": [
+        "Kuaizhou 11",
+        "Kuaizhou-11"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 25.0,
+    "core_dia_m": 2.2,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 2.2
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "kuaizhou-11-launch",
+    "model_names": [
+      "Kuaizhou 11",
+      "Kuaizhou-11"
+    ]
+  },
+  {
+    "id": "ceres-1",
+    "display": "Ceres-1",
+    "match": {
+      "full_name": [
+        "Ceres-1"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 20.0,
+    "core_dia_m": 1.4,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 1.4
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "disputed_height": "Wikipedia Ceres-1's infobox 20 m; its lead and the Galactic Energy article about 19 m",
+    "class": "measured",
+    "model": "ceres-1-launch",
+    "model_names": [
+      "Ceres-1"
+    ]
+  },
+  {
+    "id": "zhuque-2",
+    "display": "Zhuque-2",
+    "match": {
+      "full_name": [
+        "Zhuque-2"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 49.5,
+    "core_dia_m": 3.35,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 3.35
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 4,
+      "pattern": "unknown"
+    },
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "zhuque-2-launch",
+    "model_names": [
+      "Zhuque-2"
+    ]
   },
   {
     "id": "zhuque-2e",
@@ -1810,8 +2125,15 @@ export const ROCKETS = [
       "count": 4,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "zhuque-2e-launch",
+    "model_names": [
+      "Zhuque-2E"
+    ]
   },
   {
     "id": "gravity-1",
@@ -1838,8 +2160,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "inferred"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "inferred",
+    "model": "gravity-1-launch",
+    "model_names": [
+      "Gravity-1"
+    ]
   },
   {
     "id": "gravity-2",
@@ -1865,8 +2194,15 @@ export const ROCKETS = [
       "count": 9,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "gravity-2-launch",
+    "model_names": [
+      "Gravity-2"
+    ]
   },
   {
     "id": "kinetica-1",
@@ -1891,8 +2227,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "kinetica-1-launch",
+    "model_names": [
+      "Kinetica-1"
+    ]
   },
   {
     "id": "kuaizhou-1a",
@@ -1918,8 +2261,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "kuaizhou-1a-launch",
+    "model_names": [
+      "Kuaizhou-1A"
+    ]
   },
   {
     "id": "minotaur-i",
@@ -1945,8 +2295,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#6F7458",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "minotaur-i-launch",
+    "model_names": [
+      "Minotaur I"
+    ]
   },
   {
     "id": "orbex-prime",
@@ -1971,8 +2328,15 @@ export const ROCKETS = [
       "count": 6,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#141414",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "orbex-prime-launch",
+    "model_names": [
+      "Orbex Prime"
+    ]
   },
   {
     "id": "skyrora-xl",
@@ -1997,8 +2361,15 @@ export const ROCKETS = [
       "count": 9,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#E6EEF5",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "skyrora-xl-launch",
+    "model_names": [
+      "Skyrora XL"
+    ]
   },
   {
     "id": "rfa-one",
@@ -2023,8 +2394,15 @@ export const ROCKETS = [
       "count": 9,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#B5ACA5",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "rfa-one-launch",
+    "model_names": [
+      "RFA One"
+    ]
   },
   {
     "id": "latitude-zephyr",
@@ -2049,8 +2427,15 @@ export const ROCKETS = [
       "count": 7,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#5A1424",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "latitude-zephyr-launch",
+    "model_names": [
+      "Zéphyr"
+    ]
   },
   {
     "id": "nebula-1",
@@ -2083,8 +2468,15 @@ export const ROCKETS = [
       "count": 9,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "nebula-1-launch",
+    "model_names": [
+      "Nebula-1"
+    ]
   },
   {
     "id": "maia",
@@ -2109,8 +2501,15 @@ export const ROCKETS = [
       "count": 3,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#FFFFFF",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "maia-launch",
+    "model_names": [
+      "Maia"
+    ]
   },
   {
     "id": "miura-5",
@@ -2136,8 +2535,15 @@ export const ROCKETS = [
       "pattern": "unknown"
     },
     "stage1_len_m": 26.3,
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#F4F4F2",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "miura-5-launch",
+    "model_names": [
+      "Miura 5"
+    ]
   },
   {
     "id": "epsilon-s",
@@ -2162,8 +2568,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "inferred"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "inferred",
+    "model": "epsilon-s-launch",
+    "model_names": [
+      "Epsilon S"
+    ]
   },
   {
     "id": "sslv",
@@ -2189,8 +2602,15 @@ export const ROCKETS = [
       "pattern": "single"
     },
     "stage1_len_m": 22.5,
-    "livery": "unknown",
-    "class": "inferred"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "inferred",
+    "model": "sslv-launch",
+    "model_names": [
+      "SSLV"
+    ]
   },
   {
     "id": "hyperbola-3",
@@ -2201,7 +2621,7 @@ export const ROCKETS = [
       ]
     },
     "stands_for": "variant",
-    "height_m": 69.6,
+    "height_m": 77.8,
     "core_dia_m": 4.2,
     "taper": "hammerhead",
     "top": {
@@ -2216,8 +2636,293 @@ export const ROCKETS = [
       "count": 9,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#D9DADC",
+      "class": "measured"
+    },
+    "disputed_height": "i-Space's own Products page, read 2026-12-22: 77.8 m; Launch Library 2 and Next Spaceflight 69.6 m; Wikipedia 69 m",
+    "class": "measured",
+    "model": "hyperbola-3-launch",
+    "model_names": [
+      "Hyperbola-3"
+    ]
+  },
+  {
+    "id": "eris-block-1",
+    "display": "Eris Block 1",
+    "match": {
+      "full_name": [
+        "Eris Block 1"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 25.0,
+    "core_dia_m": 2.0,
+    "taper": "stepped",
+    "sections": [
+      {
+        "dia_m": 2.0
+      },
+      {
+        "dia_m": 1.5
+      }
+    ],
+    "top": {
+      "kind": "fairing",
+      "dia_m": 1.5
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 4,
+      "pattern": "quad"
+    },
+    "livery": {
+      "body": "#ECEBE8",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "eris-block-1-launch",
+    "model_names": [
+      "Eris Block 1"
+    ]
+  },
+  {
+    "id": "zero",
+    "display": "ZERO",
+    "match": {
+      "full_name": [
+        "ZERO"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 32.0,
+    "core_dia_m": 2.3,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 2.3,
+      "len_m": 5.0
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 9,
+      "pattern": "ring"
+    },
+    "livery": {
+      "body": "#C9CBD1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "zero-launch",
+    "model_names": [
+      "ZERO"
+    ]
+  },
+  {
+    "id": "stoke-nova",
+    "display": "Nova",
+    "match": {
+      "full_name": [
+        "Nova"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 40.2,
+    "core_dia_m": 3.81,
+    "taper": "tapered",
+    "top": {
+      "kind": "fairing"
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 7,
+      "pattern": "ring"
+    },
+    "livery": {
+      "body": "#B4B8BC",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "stoke-nova-launch",
+    "model_names": [
+      "Nova"
+    ]
+  },
+  {
+    "id": "long-march-10a",
+    "display": "Long March 10A",
+    "match": {
+      "full_name": [
+        "Long March 10A"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 67.4,
+    "core_dia_m": 5.0,
+    "taper": "tube",
+    "top": {
+      "kind": "capsule_tower"
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 7,
+      "pattern": "ring"
+    },
+    "livery": {
+      "body": "#EEEEEE",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-10a-launch",
+    "model_names": [
+      "Long March 10A"
+    ]
+  },
+  {
+    "id": "astra-rocket-4",
+    "display": "Astra Rocket 4",
+    "match": {
+      "full_name": [
+        "Astra Rocket 4"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 18.9,
+    "core_dia_m": 1.8,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 1.7
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 2,
+      "pattern": "twin"
+    },
+    "livery": {
+      "body": "#B1AEA8",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "astra-rocket-4-launch",
+    "model_names": [
+      "Astra Rocket 4"
+    ]
+  },
+  {
+    "id": "gaganyaan-tv-d1",
+    "display": "the Gaganyaan abort-test booster",
+    "match": {
+      "full_name": [
+        "Gaganyaan Abort Test Booster"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 34.954,
+    "core_dia_m": 2.1,
+    "taper": "tube",
+    "top": {
+      "kind": "capsule_tower",
+      "dia_m": 4.05
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#E8E5DE",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "gaganyaan-tv-d1-launch",
+    "model_names": [
+      "Gaganyaan Abort Test Booster"
+    ]
+  },
+  {
+    "id": "callisto",
+    "display": "Callisto",
+    "match": {
+      "full_name": [
+        "Callisto"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 13.5,
+    "core_dia_m": 1.1,
+    "taper": "tube",
+    "top": {
+      "kind": "none"
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#EDEDED",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "callisto-launch",
+    "model_names": [
+      "Callisto"
+    ]
+  },
+  {
+    "id": "hyimpulse-sl1",
+    "display": "SL1",
+    "match": {
+      "full_name": [
+        "SL1"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 33.0,
+    "core_dia_m": 2.2,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing"
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 8,
+      "pattern": "unknown"
+    },
+    "livery": {
+      "body": "#EFEFEF",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "hyimpulse-sl1-launch",
+    "model_names": [
+      "SL1"
+    ]
   },
   {
     "id": "small-commercial-orbital",
