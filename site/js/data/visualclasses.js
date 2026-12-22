@@ -571,7 +571,17 @@ export const VISUAL_CLASSES = [
 "debris-boom",
 "debris-tank-skin",
 "debris-dome-piece",
-"debris-nozzle-shard"
+"debris-nozzle-shard",
+"fengyun-4",
+"fengyun-3e",
+"fengyun-3fh",
+"fengyun-3g",
+"haiyang-1b",
+"haiyang-1c",
+"haiyang-2a",
+"haiyang-2c",
+"haiyang-3a",
+"haiyang-4"
 ],
 "model_kinds": [
 "satellite-iridium",
