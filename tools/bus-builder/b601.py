@@ -1,5 +1,5 @@
 """Boeing (Hughes) 601 and 601HP: the geostationary satellites of the catalogue whose bus the sources name as an HS-601 or 601HP (registry/geo-buses.yaml, bus
-`boeing-601`), drawn in models/highorbit (2026-12-22) as an ILLUSTRATIVE FAMILY FORM (`made: form`). The UFO follow-ons fly the bus under a UHF payload this file does not
+`boeing-601`), drawn in models/highorbit (2026-12-22) as an ILLUSTRATIVE FAMILY FORM (generic, no `made`). The UFO follow-ons fly the bus under a UHF payload this file does not
 draw: they are `stand_in` rows.
 
 Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y east-west (the side the cells face).
@@ -9,7 +9,7 @@ antennas, 'Diameter' 3.0 to 3.6 m, 'Span' 18.3 m (601) and 26.0 to 26.2 m (601HP
 3.2 m, 26.0 m over the wings (the 601HP, three of the four commercial satellites here).
 WHAT IS A FORM, NOT A PICTURE: a cubic box in gold blanket with white radiators north and south, a large reflector off each of the east and west walls hinged at the
 Earth end, horns and a small reflector on the deck, and two wings of four panels: GCAT's 'Box + 2 Pan' at the family's size. No photograph or drawing of a single
-satellite was traced; the card says the shape is illustrative.
+satellite was traced; the card names it as the kind of thing, not this exact one.
 WHAT IS OURS (ESTIMATED): the box's sizes inside GCAT's envelope, the reflectors' 2.4 m and their places, the 2.4 m panel width, the deck reflector, the horns.
 """
 import os

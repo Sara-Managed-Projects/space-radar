@@ -532,18 +532,15 @@ export const GEO_BUS_DRAWN = {
 },
 "a2100": {
 "file": "bus-a2100a.glb",
-"name": "a Lockheed Martin A2100 satellite",
-"made": "form"
+"name": "a Lockheed Martin A2100 satellite"
 },
 "lm2100": {
 "file": "bus-lm2100.glb",
-"name": "a Lockheed Martin LM 2100 satellite",
-"made": "form"
+"name": "a Lockheed Martin LM 2100 satellite"
 },
 "ds2000": {
 "file": "bus-ds2000.glb",
-"name": "a Mitsubishi DS2000 satellite",
-"made": "form"
+"name": "a Mitsubishi DS2000 satellite"
 },
 "i-3k": {
 "file": "bus-i-3k.glb",
@@ -557,12 +554,10 @@ export const GEO_BUS_DRAWN = {
 },
 "boeing-601": {
 "file": "bus-boeing-601.glb",
-"name": "a Boeing 601 satellite",
-"made": "form"
+"name": "a Boeing 601 satellite"
 },
 "geostar-3": {
 "file": "bus-geostar-3.glb",
-"name": "a GEOStar-3 satellite",
-"made": "form"
+"name": "a GEOStar-3 satellite"
 }
 };

@@ -1,5 +1,5 @@
 """Mitsubishi Electric DS2000: the geostationary satellites of the catalogue whose bus the sources name as a DS2000 (registry/geo-buses.yaml, bus `ds2000`),
-drawn in models/highorbit (2026-12-22) as an ILLUSTRATIVE FAMILY FORM: the card says the shape is illustrative (`made: form`), not one satellite.
+drawn in models/highorbit (2026-12-22) as an ILLUSTRATIVE FAMILY FORM (generic, no `made`), not one satellite.
 
 Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y east-west (the side the cells face).
 
