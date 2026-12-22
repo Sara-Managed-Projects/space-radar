@@ -25,7 +25,7 @@ def build(wings=True):
     m = Model(FILE_ID)
     wb, wt, d, h = 0.80, 1.00, 1.10, 0.55  # X width at the payload end and at the ring end, Y depth, Z height
     zb, zt = h / 2, -h / 2  # payload end (+Z), ring end (-Z)
-    m.add("core", "body", BLACK, lib.frustum((0, 0, zt + 0.03), (0, 0, zb - 0.03), 0.5, 0.5, 4))  # hidden, well inside
+    m.add("core", "body", BLACK, lib.box((0, 0, 0), (wb - 0.06, d - 0.06, h - 0.06)))  # hidden, inside the narrow end
     # leaning X walls: panels with lines, bolts
     for s in (-1, 1):
         a = math.atan2((wt - wb) / 2, h)
@@ -45,8 +45,8 @@ def build(wings=True):
         y = s * d / 2
         u, v = ((0, 0, 1), (1, 0, 0)) if s > 0 else ((1, 0, 0), (0, 0, 1))
         su, sv = (h, wb) if s > 0 else (wb, h)
-        yp = s * (d / 2 - 0.012)
-        m.add("wall-plate", "body", "#AEB4BD", lib.plate([(-wb / 2 + 0.012, yp, zb - 0.01), (wb / 2 - 0.012, yp, zb - 0.01), (wt / 2 - 0.012, yp, zt + 0.01), (-wt / 2 + 0.012, yp, zt + 0.01)], 0.008, n=(0, s, 0)))
+        yp = s * (d / 2 - 0.008)
+        m.add("wall-plate", "body", "#B9BEC6", lib.quad((-wt / 2 + 0.006, yp, zt + 0.006), (wt / 2 - 0.006, yp, zt + 0.006), (wb / 2 - 0.006, yp, zb - 0.006), (-wb / 2 + 0.006, yp, zb - 0.006), 1, 1, outward=(0, s, 0)))
         el, st = flush_field((0, y, 0), u, v, su, sv, 2, 2, margin=0.012, gap=0.008)
         m.add("wall", "body", AL, el)
         m.add("wall-lines", "body", "#7C838E", st)
