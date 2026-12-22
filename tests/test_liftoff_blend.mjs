@@ -104,6 +104,7 @@ check(H.blendScale(0, early, 0.3) === early && H.blendScale(trueS, 0, 0.3) === t
   check(!U.underPanel(p, wrapped, panelsHere), 'and that place is under no panel');
   check(U.underPanel({ x: 20, y: 120 }, wrapped, panelsHere), 'a place under the Back button is seen as under it');
   const hsrc = read('site/js/ui/hud.js');
+  check(/panels = rects\.filter\(\(k\) => k\.right - k\.left < 0\.9 \* vw\);/.test(hsrc), 'checked against the narrow panels only: a phone\'s sheet spans the view and is in the area already (look run 50984738182)');
   check(/if \(!place \|\| place\.side === 'centre' \|\| underPanel\(place, tagSize, panels\)\) place = tagPlacement\(px, stack \|\| \(framing \? side : 0\)/.test(hsrc), 'not beside it: placed as before');
   check(/if \(pad\) _p\.addScaledVector\(cam\.up, lift\);/.test(hsrc) && hsrc.indexOf('if (pad) _p.addScaledVector') < hsrc.indexOf('_view.copy(_p)'), 'the box and the tag from the stack middle, before the projection');
   check(/place = stack \? tagPlacement\(px, stack, tagSize, vw, vh, LEADER_PX, EDGE_PX, wide\) : null;/.test(hsrc), 'the tag placed round the drawn stack');

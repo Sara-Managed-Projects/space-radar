@@ -384,7 +384,7 @@ export function createHud(ctx, host) {
   let vh = 0;
   let mode = 'off';               // 'off' | 'on' (reticle and tag) | 'chevron'
   let area = null;                // the view less the panels, refreshed at 4 Hz
-  let panels = [];                // the panels' boxes themselves, at the same 4 Hz (a launch's tag beside its stack)
+  let panels = [];                // the narrower panels' boxes, at the same 4 Hz (a launch's tag beside its stack)
   let last = {};                  // what the last frame drew, for state() and the probes
   const shown = new Map();        // node -> is it shown, so a class is written only on a change
   const cache = new Map();        // node -> last transform string / class values
@@ -532,8 +532,10 @@ export function createHud(ctx, host) {
   function slow(tMs) {
     const t0 = performance.now();
     // Read before anything below writes: the rects cost one layout only if something else dirtied it.
-    panels = panelRects();
-    area = openArea(panels, vw, vh);
+    const rects = panelRects();
+    area = openArea(rects, vw, vh);
+    // The narrow ones: a bar the width of the view (a phone's sheet, its top bar) is in `area` already, as its top or bottom.
+    panels = rects.filter((k) => k.right - k.left < 0.9 * vw);
     spheres = occluders();
     velOk = false;
     if (sel.klass !== 'world' && !(ctx.systems && ctx.systems.active && ctx.systems.drawnPositionOf(sel.id))) {
