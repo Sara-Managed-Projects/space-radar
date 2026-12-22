@@ -163,6 +163,8 @@ const rows = [...yaml.matchAll(/^ {2}- \{id: ([\w-]+), file: site\/models\/([\w.
 check(rows.length >= 28, `registry/models.yaml rows with an attitude were read (${rows.length})`);
 check(rows.length === Object.keys(MODEL_FRAMES).length, `data/modelframes.js has one entry a row (${Object.keys(MODEL_FRAMES).length} against ${rows.length}): run python3 scripts/gen_model_frames_js.py`);
 const { REAL_MODELS } = await import(at('site/js/scene/realmodels.js'));
+// The routes a card or a hero adds (scene/sourcedtables.js: the Horizons craft of batch layers-2, the families by number) count too.
+await (await import(at('site/js/scene/sourcedtables.js'))).familyRoutesReady;
 const routed = new Map(); // file -> [route]
 for (const table of Object.values(REAL_MODELS)) for (const e of Object.values(table)) if (e && e.file) routed.set(e.file, (routed.get(e.file) || []).concat(e));
 for (const row of rows) {
