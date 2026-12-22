@@ -84,7 +84,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 
 **Unresolved records: 0.** Every record has one class.
 
-Honesty over the 1371 records: 421 measured, 533 modelled, 417 illustrative.
+Honesty over the 1371 records: 421 measured, 537 modelled, 413 illustrative.
 
 ## The classes
 
