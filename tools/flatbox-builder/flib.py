@@ -250,6 +250,111 @@ def array_wing(m, sgn, x0, n, plen, pw, cells, yoke=0.8, gap=0.05, cell_col="#2B
     return xs
 
 
+# models-milcom-6: begin -- NO LAYERS for the flat-box builders (the coplanar rule of 21 Dec, tools/stage-builder/coplanar.py)
+def inlay(c, u, v, a0, a1, b0, b1, groups):
+    """ONE PLANE, NO LAYERS: the rectangle [a0, a1] x [b0, b1] of the plane through c (coordinates along u and v, face u x v) cut along
+    every edge of the rectangles in `groups` (a list of lists of (a0, a1, b0, b1)). Returns [base, group 1, group 2, ...] as meshes on
+    that one plane: each piece belongs to the first group whose rectangle holds it, or to the base. Cells on a board, a patch on a
+    deck, a plate on a face: each colour a face of the surface itself, none over another."""
+    c, u, v = V(c), unit(V(u)), unit(V(v))
+    As = sorted({a0, a1} | {min(max(r[0], a0), a1) for g in groups for r in g} | {min(max(r[1], a0), a1) for g in groups for r in g})
+    Bs = sorted({b0, b1} | {min(max(r[2], b0), b1) for g in groups for r in g} | {min(max(r[3], b0), b1) for g in groups for r in g})
+    out = [[] for _ in range(len(groups) + 1)]
+    for i in range(len(As) - 1):
+        for j in range(len(Bs) - 1):
+            w, h = As[i + 1] - As[i], Bs[j + 1] - Bs[j]
+            if w <= 1e-9 or h <= 1e-9:
+                continue
+            ma, mb = (As[i] + As[i + 1]) / 2, (Bs[j] + Bs[j + 1]) / 2
+            k = next((g + 1 for g, rs in enumerate(groups) if any(r[0] < ma < r[1] and r[2] < mb < r[3] for r in rs)), 0)
+            out[k].append(grid(c + u * ma + v * mb, u, v, w, h))
+    return [merge(p) for p in out]
+
+
+def add_some(m, label, role, colour, mesh):
+    """m.add, skipping an empty mesh (an inlay group with no piece)."""
+    if mesh is not None and len(mesh[1]):
+        m.add(label, role, colour, mesh)
+
+
+def cell_rects(a0, a1, b0, b1, nu, nv, gap):
+    """nu x nv cells filling [a0, a1] x [b0, b1] with `gap` between them, as rectangles for inlay()."""
+    cw, ch = (a1 - a0 - (nu - 1) * gap) / nu, (b1 - b0 - (nv - 1) * gap) / nv
+    return [(a0 + i * (cw + gap), a0 + i * (cw + gap) + cw, b0 + j * (ch + gap), b0 + j * (ch + gap) + ch) for i in range(nu) for j in range(nv)]
+
+
+def array_wing_flush(m, sgn, x0, n, plen, pw, cells, yoke=0.8, gap=0.05, cell_col="#2B4580", frame_col="#2A2D33", back_col="#3A3F48",
+                     line_col="#9AA3B2", sada_col="#2A2D33", z=0.0, thick=0.03, label="panel", sada_r=0.13):
+    """array_wing() with no layers: each panel's +Y face is the dark border, the light lines and the cells cut from one plane (inlay)."""
+    s = sgn
+    m.add("sada", "body", sada_col, frustum((x0, 0, z), (x0 + s * 0.22, 0, z), sada_r, sada_r * 0.85, 12))
+    xe = x0 + s * (0.22 + yoke)
+    for k in (-1, 1):
+        m.add("yoke", "body", frame_col, rod((x0 + s * 0.22, 0, z), (xe, 0, z + k * pw * 0.42), 0.025, 6))
+    m.add("yoke", "body", frame_col, rod((xe, 0, z - pw * 0.45), (xe, 0, z + pw * 0.45), 0.022, 6))
+    xs = xe
+    bd = 0.04
+    for i in range(n):
+        xc = xs + s * plen / 2
+        m.add(label + "-frame", "body", frame_col, box((xc, 0, z), (plen, thick, pw), faces="xXzZ"))
+        m.add(label + "-back", "body", back_col, box((xc, 0, z), (plen, thick, pw), faces="y"))
+        nu, nv = cells
+        inner = [(-pw / 2 + bd, pw / 2 - bd, -plen / 2 + bd, plen / 2 - bd)]
+        border, cellm, linem = inlay((xc, thick / 2, z), (0, 0, 1), (1, 0, 0), -pw / 2, pw / 2, -plen / 2, plen / 2,
+                                   [cell_rects(-pw / 2 + bd + 0.006, pw / 2 - bd - 0.006, -plen / 2 + bd + 0.006, plen / 2 - bd - 0.006, nu, nv, 0.012), inner])
+        add_some(m, label + "-frame", "body", frame_col, border)
+        add_some(m, label + "-line", "body", line_col, linem)
+        add_some(m, "solar-panel", "solar-panel", cell_col, cellm)
+        if i < n - 1:
+            m.add("hinge", "body", frame_col, merge([box((xs + s * (plen + gap / 2), 0, z + k * pw * 0.3), (gap + 0.02, thick * 1.4, 0.08)) for k in (-1, 1)]))
+        xs += s * (plen + gap)
+    return xs
+
+def inlay_poly(c, u, v, poly, groups):
+    """inlay() inside a CONVEX outline: `poly` the outline's corners (a, b) along u and v, in either turn. Each piece of the cut is
+    clipped to the outline. Returns [base, group 1, ...] as meshes on the one plane, each face looking along u x v."""
+    c, u, v = V(c), unit(V(u)), unit(V(v))
+    P = [tuple(map(float, q)) for q in poly]
+    area = sum(P[i][0] * P[(i + 1) % len(P)][1] - P[(i + 1) % len(P)][0] * P[i][1] for i in range(len(P)))
+    if area < 0:
+        P = P[::-1]
+
+    def clip(pts):
+        for i in range(len(P)):
+            (ax, ay), (bx, by) = P[i], P[(i + 1) % len(P)]
+            side = lambda q: (bx - ax) * (q[1] - ay) - (by - ay) * (q[0] - ax)
+            out, n = [], len(pts)
+            for k in range(n):
+                p0, p1 = pts[k], pts[(k + 1) % n]
+                s0, s1 = side(p0), side(p1)
+                if s0 >= 0:
+                    out.append(p0)
+                if (s0 >= 0) != (s1 >= 0):
+                    t = s0 / (s0 - s1)
+                    out.append((p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t))
+            pts = out
+            if not pts:
+                break
+        return pts
+    a0, a1 = min(q[0] for q in P), max(q[0] for q in P)
+    b0, b1 = min(q[1] for q in P), max(q[1] for q in P)
+    As = sorted({a0, a1} | {min(max(x, a0), a1) for g in groups for r in g for x in r[:2]})
+    Bs = sorted({b0, b1} | {min(max(y, b0), b1) for g in groups for r in g for y in r[2:]})
+    out = [[] for _ in range(len(groups) + 1)]
+    for i in range(len(As) - 1):
+        for j in range(len(Bs) - 1):
+            if As[i + 1] - As[i] <= 1e-9 or Bs[j + 1] - Bs[j] <= 1e-9:
+                continue
+            ma, mb = (As[i] + As[i + 1]) / 2, (Bs[j] + Bs[j + 1]) / 2
+            k = next((g + 1 for g, rs in enumerate(groups) if any(r[0] < ma < r[1] and r[2] < mb < r[3] for r in rs)), 0)
+            q = clip([(As[i], Bs[j]), (As[i + 1], Bs[j]), (As[i + 1], Bs[j + 1]), (As[i], Bs[j + 1])])
+            if len(q) < 3:
+                continue
+            Vv = np.array([c + u * x + v * y for x, y in q])
+            F = np.array([[0, t, t + 1] for t in range(1, len(q) - 1)], dtype=np.int64)
+            out[k].append((Vv, F))
+    return [merge(p) for p in out]
+# models-milcom-6: end
 def flat_cells(c, u, v, su, sv, cells, gap, border):
     """One flat face (centre c, spanning su along u and sv along v, facing u x v) cut into three NON-OVERLAPPING meshes: the border ring,
     the cells (cells = (along u, along v)) and the lines between them. For a cell field with no layer over another (the no-coplanar rule)."""
