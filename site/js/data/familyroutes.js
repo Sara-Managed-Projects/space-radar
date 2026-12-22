@@ -785,9 +785,9 @@ export const FAMILIES = [
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
   ['smallsat-box2pan-s', "a small box-shaped satellite with two solar panels", null, 1, '1eeh rhb'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box2pan-m', "a box-shaped microsatellite with two solar panels", null, 1, 'm8a 5kr 11k qe 13o 1 6r 4 vz 1ad nf 41h 3fr i5 3ar n5 2p9 1x 3 6 e9 11x cz 7c 1 2 2g0 9 e7 dp aw d 7 nx2 l 5 5h 3 c8'],
+  ['smallsat-box2pan-m', "a box-shaped microsatellite with two solar panels", null, 1, 'm8a 5kr 11k qe 13o 1 6r 4 vz 1ad nf 41h 3xw 3ar n5 2p9 1x 3 6 e9 11x kb 1 2 2g0 9 e7 dp aw d 7 nx2 l 5 5h 3 c8'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter 1.2 to 3 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box2pan-l', "a box-shaped satellite with two solar panels", null, 1, 's8c g4d 8hy olb es 3 1 1'],
+  ['smallsat-box2pan-l', "a box-shaped satellite with two solar panels", null, 1, 's8c 1d7m es 3 1 1'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 3 pan' or 'Box + 4 pan' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
   ['smallsat-box4pan-s', "a small box-shaped satellite with four solar panels", null, 1, 'uvg'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 3 pan' or 'Box + 4 pan' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it

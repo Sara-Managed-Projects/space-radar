@@ -225,13 +225,10 @@ for (const n of ['CAPELLA-11 (ACADIA-1)', 'UMBRA-07', 'QPS-SAR-5 (TSUKUYOMI-I)',
 { const o = modelFor('satellite', 'spacemobile'); check(!o.userData.generic && tris(o) <= budgetOf('satellite-spacemobile') && Math.abs(o.userData.realSizeM - 8.02) < 0.01, `spacemobile builds inside budget at 8.02 m (${tris(o)} tris)`); disposeModels(o); }
 // The nine live catalogue names as of 2026-09-12, and the two things that must NOT take the shape. The numbers are made up and on no
 // list of data/familyroutes.js (12 and 16, used before, are Vanguard R/B on collection D7's lists).
-for (const n of ['SPACEMOBILE-001', 'SPACEMOBILE-006', 'SPACEMOBILE-010']) {
-  check(realModelFor({ id: `sm-${n}`, name: n, klass: 'satellite', layer: 'visual', meta: { noradId: 99990 } })?.build === 'spacemobile', `${n} gets the BlueBird shape`);
-// The nine live catalogue names as of 2026-09-12, and the two things that must NOT take the shape.
 // models/layers-17: a SPACEMOBILE- name the family table does not list by number wears the Block 2 file (data/familyroutes.js, the prefix: AST
 // launches only Block 2 now); the procedural BlueBird is what the name route draws before that table is in, and what BLUEWALKER-3 keeps.
 for (const n of ['SPACEMOBILE-001', 'SPACEMOBILE-006', 'SPACEMOBILE-010']) {
-  check(realModelFor({ id: `sm-${n}`, name: n, klass: 'satellite', layer: 'visual', meta: { noradId: 16 } })?.file === 'bluebird-block2.glb', `${n} with a number the table does not list gets the Block 2 file`);
+  check(realModelFor({ id: `sm-${n}`, name: n, klass: 'satellite', layer: 'visual', meta: { noradId: 99990 } })?.file === 'bluebird-block2.glb', `${n} with a number the table does not list gets the Block 2 file`);
 }
 check(debrisShape(realModelFor({ id: 'smd', name: 'SPACEMOBILE-001 DEB', klass: 'debris', layer: 'active', meta: { noradId: 17 } })), 'SpaceMobile debris keeps the debris shape');
 check(realModelFor({ id: 'smr', name: 'FALCON 9 R/B', klass: 'rocket', layer: 'visual', meta: { noradId: 18 } })?.build === 'stage', 'the BlueBird launcher stage stays a rocket body');
