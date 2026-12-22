@@ -103,4 +103,10 @@ export const FAMILIES = [
   ['alsat-1b', "AlSat-1B", 'dimensions', 0, 'w8p'],
   // UTIAS Space Flight Laboratory's formation-flying pair on its Generic Nanosatellite Bus; GCAT: 7 kg, 0.2 m, 'Box+antennae'; identical craft
   ['canx-gnb', "CanX-4 and CanX-5 (SFL GNB)", 'dimensions', 0, 'uwn 1'],
+  // MIT Lincoln Laboratory's 1.1 m hollow aluminium radar calibration spheres (1965 and 1971, the second ejected from OV1-21); GCAT bus LCS, 'Sphere', 34-38 kg
+  ['lincoln-calibration-sphere', "Lincoln Calibration Sphere", 'dimensions', 0, '11t 345'],
+  // Polar Orbiting Passive Atmospheric Calibration Spheres, launched 2013 with CASSIOPE; GCAT bus POPACS, 'Sphere', 0.1 m; POPACS 1 has re-entered
+  ['popacs', "POPACS", 'dimensions', 0, 'uat 1'],
+  // Russia's laser-ranging sphere of 2003 (2003-042F) by IPIE: 60 corner cubes in a brass body; GCAT 'Sphere'
+  ['larets', "LARETS", 'dimensions', 0, 'lk8'],
 ];
