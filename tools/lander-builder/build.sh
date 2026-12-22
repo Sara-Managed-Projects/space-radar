@@ -2,10 +2,12 @@
 # Build the landers of batch layers-4 (2026-12-21): json (python, here) -> .glb (node, tools/vostok-builder/write-glb-parts.mjs) in site/models/.
 #   luna-9, luna-13 (luna9.py), huygens (huygens.py), beagle-2 (beagle2.py), venera-7 (venera7.py), luna-24, luna-23 (luna24.py, from site/models/luna-16.glb)
 #   luna-16 (batch layers-7: luna16.py moves the shipped file's coplanar faces 5 mm out; run by name only, it rewrites its own source)
+#   luna-17 (batch layers-9: luna17.py, the Ye-8 landing stage of Luna 17 and 21 with its ramps down, from site/models/luna-16.glb)
+#   pioneer-venus-small (batch layers-9: pvday.py, the Pioneer Venus Day Probe)
 #   GLTFKIT=<dir with node_modules/@gltf-transform/{core,extensions,functions} and meshoptimizer> tools/lander-builder/build.sh [name ...]
 set -euo pipefail
 if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ]; then
-  echo "usage: GLTFKIT=<dir with node_modules> tools/lander-builder/build.sh [luna-9 luna-13 huygens beagle-2 venera-7 luna-24 luna-23 luna-16]   (writes site/models/<name>.glb)"
+  echo "usage: GLTFKIT=<dir with node_modules> tools/lander-builder/build.sh [luna-9 luna-13 huygens beagle-2 venera-7 luna-24 luna-23 luna-17 pioneer-venus-small luna-16]   (writes site/models/<name>.glb)"
   exit 0
 fi
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -15,7 +17,7 @@ export PATH=$HOME/space-radar-handoff/seed/bin:$PATH
 OUT="$HERE/out"
 mkdir -p "$OUT"
 NAMES=("$@")
-[ ${#NAMES[@]} -eq 0 ] && NAMES=(luna-9 luna-13 huygens beagle-2 venera-7 luna-24 luna-23)
+[ ${#NAMES[@]} -eq 0 ] && NAMES=(luna-9 luna-13 huygens beagle-2 venera-7 luna-24 luna-23 luna-17 pioneer-venus-small)
 for n in "${NAMES[@]}"; do
   case "$n" in
     luna-9|luna-13) python3 "$HERE/luna9.py" "$n" "$OUT/$n.json" ;;
@@ -25,6 +27,10 @@ for n in "${NAMES[@]}"; do
     luna-24|luna-23)
       [ -f "$OUT/luna16.json" ] || (cd "$GLTFKIT" && node "$HERE/glb-to-json.mjs" "$ROOT/site/models/luna-16.glb" "$OUT/luna16.json")
       python3 "$HERE/luna24.py" "$n" "$OUT/luna16.json" "$OUT/$n.json" ;;
+    luna-17)
+      [ -f "$OUT/luna16.json" ] || (cd "$GLTFKIT" && node "$HERE/glb-to-json.mjs" "$ROOT/site/models/luna-16.glb" "$OUT/luna16.json")
+      python3 "$HERE/luna17.py" "$OUT/luna16.json" "$OUT/$n.json" ;;
+    pioneer-venus-small) python3 "$HERE/pvday.py" "$OUT/$n.json" ;;
     luna-16)
       (cd "$GLTFKIT" && node "$HERE/glb-to-json.mjs" "$ROOT/site/models/luna-16.glb" "$OUT/luna16-shipped.json")
       python3 "$HERE/luna16.py" "$OUT/luna16-shipped.json" "$OUT/$n.json" ;;

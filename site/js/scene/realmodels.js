@@ -2303,6 +2303,9 @@ export const REAL_MODELS = {
     'saturn-v-lc-39a': { file: 'saturn-v.glb', colour: 'rocket', name: 'Saturn V', displayName: 'Launch Complex 39A', spanM: 111, arrive: { elevationDeg: 18, fromDeg: 200, spans: 5 } },
     // `spanM` (#1722): Wikipedia, "Space Shuttle", read 2026-12-15, the infobox: "Height 56 m (184 ft) (stacked vehicle height)".
     'shuttle-lc-39b': { spanM: 56, arrive: { elevationDeg: 18, fromDeg: 200, spans: 6 }, file: 'shuttle-stack.glb', colour: 'rocket', name: 'Space Shuttle', displayName: 'Launch Complex 39B' },
+    // layers-9: the two generic pads, each its own pad with no rocket (registry/models.yaml `baikonur-site-1`, `slc-40`); spanM is the file's own largest side.
+    'baikonur-site-1': { file: 'baikonur-site-1.glb', colour: 'site', name: "Gagarin's Start, no rocket on it, its 45 m pit drawn 4 m deep", made: 'dimensions', spanM: 288, arrive: { elevationDeg: 18, fromDeg: 200, spans: 1.4 } },
+    'spacex-slc-40': { file: 'slc-40.glb', colour: 'site', name: 'SLC-40, no rocket on it, its erector lowered, no hangar drawn', made: 'dimensions', spanM: 246, arrive: { elevationDeg: 18, fromDeg: 200, spans: 1.6 } },
     'apollo-11': { file: 'lunar-module.glb', colour: 'site', name: 'Apollo 11 lunar module' },
     // 14 and 16 arrived with the odd-things layer -- registry/oddities.yaml anchors the golf
     // balls and Duke's photograph on them -- and fell through to BUILDERS.site.default, which is
