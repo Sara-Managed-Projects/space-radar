@@ -84,5 +84,7 @@ export const FAMILIES = [
   ['gokturk-2', 'Göktürk-2', 'dimensions', 0, 'u46'],
   // THEOS-2 (T2V): GISTDA's AstroBus-S imager (Wikipedia); THEOS (2008) and the SSTL-built THEOS-2A small satellite are different craft
   ['theos-2', 'THEOS-2', 'dimensions', 0, '18rk'],
+  // TELEOS-2: ST Engineering's SAR satellite (ISRO, ST Engineering); TeLEOS-1 is an optical craft and looks different
+  ['teleos-2', 'TeLEOS-2', 'renders', 0, '17g6'],
   // models-families-9: end
 ];
