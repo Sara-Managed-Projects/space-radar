@@ -114,7 +114,7 @@ export const FAMILIES = [
   // NSSDCA describes Calsphere 4A (1965-065H) as 'a white, 14-inch diameter sphere', 2 kg; GCAT bus 'NRL 14"', 'Sphere'. No photograph
   ['nrl-calsphere-white', "a white 14-inch NRL calibration sphere", 'form', 1, '168'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box-s', "a small box-shaped satellite", null, 1, 'fru 1u7 29g yn 50f 3cm yq 98 gl 1f 1c t4 h5 145 u5 1ol 9l6 10n 16h 24o j 23g 1u6 7r g 1 n9q mc 16 3'],
+  ['smallsat-box-s', "a small box-shaped satellite", null, 1, 'jvh yn 50f 3cm yq 98 gl 1f 1c t4 h5 145 u5 1ol 9l6 10n 16h 24o j 23g 1u6 7r g 1 n9q mc 16 3'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
   ['smallsat-box-m', "a box-shaped microsatellite", null, 1, 'jlh 17d ol 1fu 5xb b6 102 pq 1q hu ol 54 1jg 9 r 1w8 2ep 1 2 1 1 2p1 19 zs mq z3 hq 7 116 31 1s 2 9r w 3u 26 7 r 9j ta a fq 17f k 9 fr 1 10b 7 v 36 18o 4 1 c6 97 4w 2 4 3s ts 1 9 136 l 5 d nil dt a 1 q 4m i 89'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter 1.2 to 3 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
