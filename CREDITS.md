@@ -1262,6 +1262,22 @@ Every picture was LOOKED AT ONLY; no picture is in any file. They are routed by 
 
 **Credit line:**
 `3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
+### The families' eighteenth pass (2026-12-22, forge #174)
+
+Six new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`); routed by catalogue number from
+`site/js/data/familyroutes.js`. GeoEye-1 is built from its data sheet's figures with the data sheet's renderings LOOKED AT ONLY; no
+picture is in any file. For Sapphire, STSAT-3, LAPAN-A3, the Flying Laptop and FORMOSAT-7R no picture from a source this project may
+use was found, so they are illustrative forms at GCAT's size (made 'form', generic: their cards say so).
+
+| File | What | Figures from | Licence |
+|---|---|---|---|
+| `geoeye1.glb` | GeoEye-1: a hexagonal silver housing round the telescope, a gold-blanket body, two wings | the GeoEye-1 data sheet (4186 lb, 4.34 m); GCAT (2.7 m, 5.0 m span; CC BY 4.0); the data sheet's renderings, looked at only | this repository's |
+| `sapphire.glb` | an illustrative form of Sapphire | GCAT (148 kg, 0.5 m; CC BY 4.0) | this repository's |
+| `stsat3.glb` | an illustrative form of STSAT-3 | GCAT (170 kg, 0.9 m, 0.6 m, 1.8 m span; CC BY 4.0) | this repository's |
+| `lapana3.glb` | an illustrative form of LAPAN-A3 | GCAT (120 kg, 0.5 m; CC BY 4.0) | this repository's |
+| `flp.glb` | an illustrative form of the Flying Laptop | GCAT (120 kg, 0.6 m, 2.1 m span; CC BY 4.0) | this repository's |
+| `formosat7r.glb` | an illustrative form of FORMOSAT-7R / TRITON | GCAT (241 kg, 1.3 m, 1.0 m, 3.5 m span; CC BY 4.0) | this repository's |
+
 ### The families' seventeenth pass (2026-12-22, forge #174)
 
 One new file for a craft that had no model of its own, built in code (`tools/flatbox-builder/`) from GCAT's size, with MBRSC's
