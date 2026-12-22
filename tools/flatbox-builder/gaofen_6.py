@@ -22,12 +22,12 @@ CELL = "#1E2230"
 def build():
     m = Model("gaofen-6")
     flib.blanket_box(m, "body-foil", (0, 0, 0.1), (1.3, 1.1, 0.9), FOIL_GOLD, seed=96, panels=(2, 2))
-    m.add("bay", "body", "#3A3F48", box((0, -0.3, 0.555), (1.0, 0.4, 0.02), faces="Z"))
+    m.add("bay", "body", "#3A3F48", box((0, -0.3, 0.585), (1.0, 0.4, 0.02), faces="ZxXyY"))
     # the camera housings on the deck (-Z side is the deck here: the cameras look down through the bay, housings stand up into -Z)
     flib.blanket_box(m, "camera-blanket", (-0.05, 0.05, -0.65), (0.55, 0.6, 0.6), FOIL_SILVER, seed=97, panels=(1, 1))
     flib.blanket_box(m, "wide-blanket", (0.45, 0.1, -0.5), (0.3, 0.5, 0.3), FOIL_SILVER, seed=98, panels=(1, 1))
     m.add("hoods", "body", "#9AA1AB", merge([frustum((x, y, -0.95), (x, y, -1.1), 0.06, 0.08, 10) for x, y in ((-0.15, 0.1), (0.05, 0.15))]))
-    m.add("apertures", "mirror", "#1A2230", merge([disc((x, -0.3, 0.57), (0, 0, 1), 0.12, 14) for x in (-0.25, 0.2)]))
+    m.add("apertures", "mirror", "#1A2230", merge([disc((x, -0.3, 0.6), (0, 0, 1), 0.12, 14) for x in (-0.25, 0.2)]))
     for x in (-0.35, 0.3):
         m.add("leg", "body", "#9AA1AB", rod((x, -0.25, 0.55), (x, -0.3, 0.95), 0.03, 6))
         m.add("pad", "body", "#B07A3A", disc((x, -0.3, 0.96), (0, 0, 1), 0.1, 12))

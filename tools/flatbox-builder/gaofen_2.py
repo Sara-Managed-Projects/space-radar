@@ -21,7 +21,7 @@ def build():
     m = Model("gaofen-2")
     flib.blanket_box(m, "body-foil", (0, 0, 0), (1.4, 1.3, 1.6), FOIL_GOLD, faces="xXyYZ", seed=91, panels=(2, 2))
     m.add("deck", "body", "#3A3F48", box((0, 0, -0.81), (1.4, 1.3, 0.02), faces="z"))
-    m.add("grey-patches", "body", "#9AA1AB", merge([box((0.705, y, z), (0.01, 0.3, 0.25), faces="X") for y, z in ((-0.3, -0.4), (0.35, 0.1))]))
+    m.add("grey-patches", "body", "#9AA1AB", merge([box((0.735, y, z), (0.02, 0.3, 0.25), faces="XyYzZ") for y, z in ((-0.3, -0.4), (0.35, 0.1))]))
     for x in (-0.28, 0.28):
         b = V(x, 0.1, 0.8)
         m.add("camera-barrel", "foil", FOIL_GOLD[2], frustum(b, b + V(0, 0, 0.35), 0.24, 0.24, 18, caps=False))
@@ -33,7 +33,7 @@ def build():
     m.add("antennas", "body", DARK, merge([frustum((x, y, -0.82), (x, y, -0.95), 0.025, 0.015, 8) for x, y in ((0.4, 0.4), (-0.45, -0.4))]))
     tracker(m, (0.5, -0.66, -0.5), (0.3, -1, -0.3), up=(0, 0, 1), r=0.04)
     for s in (-1, 1):
-        flib.array_wing(m, s, s * 0.7, 2, 2.0, 1.6, (10, 12), yoke=0.3, gap=0.04, cell_col=CELL, frame_col="#C9CED4", back_col="#3A3F48",
+        flib.array_wing(m, s, s * 0.7, 2, 2.0, 1.6, (9, 11), yoke=0.3, gap=0.04, cell_col=CELL, frame_col="#C9CED4", back_col="#3A3F48",
                         line_col="#6A84C8", sada_col=DARK, z=-0.3, thick=0.03, sada_r=0.08)
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#3A3F48"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK})
 

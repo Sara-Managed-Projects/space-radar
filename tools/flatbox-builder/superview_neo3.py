@@ -30,7 +30,7 @@ def build():
     m.add("secondary", "foil", FOIL_GOLD[0], frustum(h0 + V(0, 0, 0.02), h0 + V(0, 0, 0.09), 0.08, 0.09, 16))
     m.add("vanes", "body", DARK, merge([rod(h0 + V(0, 0, 0.06), h0 + V(0.31 * math.cos(a), 0.31 * math.sin(a), 0.06), 0.006, 4) for a in (0.5, 2.6, 4.7)]))
     m.add("barrel-foil", "foil", FOIL_GOLD[2], frustum(V(-0.05, 0.05, -B / 2), V(-0.05, 0.05, -B / 2 - 0.55), 0.42, 0.42, 24))
-    m.add("radiator", "body", WHITE, box((B / 2 + 0.006, -B / 2 + 0.12, 0), (0.01, 0.2, B - 0.04)))
+    m.add("radiator", "body", WHITE, box((B / 2 + 0.035, -B / 2 + 0.12, 0), (0.02, 0.2, B - 0.04), faces="XyYzZ"))  # clear of the crinkled foil
     m.add("fittings", "body", "#D6D8D4", merge([box((sx * (B / 2 - 0.06), sy * (B / 2 - 0.06), B / 2 + 0.015), (0.08, 0.08, 0.03)) for sx in (-1, 1) for sy in (-1, 1)]))
     tracker(m, (-B / 2 - 0.01, 0.3, 0.3), (-1, 0.3, 0.4), up=(0, 0, 1), r=0.035)
     # one wing out of +X on a truss: array_wing with a long yoke, then two struts back to the box's corners

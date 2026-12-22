@@ -22,7 +22,7 @@ def build():
     m.add("box", "body", "#C8D040", box((0, 0, -0.5), (1.5, 1.3, 1.0)))
     m.add("units", "body", "#A9B0B8", merge([box((x, sy * 0.66, z), (0.3, 0.06, 0.25)) for x, z in ((-0.45, -0.75), (0.0, -0.4), (0.45, -0.7), (-0.3, -0.25)) for sy in (-1, 1)]))
     m.add("units-green", "body", "#6CB04A", merge([box((x, 0.67, z), (0.18, 0.04, 0.16)) for x, z in ((0.3, -0.25), (-0.55, -0.45))]))
-    m.add("red-unit", "body", "#C03A3A", box((0.15, 0.67, -0.55), (0.12, 0.04, 0.12)))
+    m.add("red-unit", "body", "#C03A3A", box((0.15, 0.68, -0.55), (0.12, 0.06, 0.12)))
     m.add("deck-rails", "body", "#5A6070", merge([box((0, y, -1.01), (1.5, 0.05, 0.02)) for y in (-0.4, 0, 0.4)]))
     m.add("drum", "body", "#B9BEC4", frustum((0, 0, 0.0), (0, 0, 1.2), 0.6, 0.6, 20, caps=False))
     m.add("drum-bands", "body", "#9AA1AB", merge([frustum((0, 0, z), (0, 0, z + 0.04), 0.61, 0.61, 20, caps=False) for z in (0.35, 0.8)]))

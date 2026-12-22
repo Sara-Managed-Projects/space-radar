@@ -22,7 +22,7 @@ CELL = "#2830C8"
 def build():
     m = Model("gaofen-4")
     flib.blanket_box(m, "body-blanket", (0, 0, 0), (2.2, 1.8, 2.4), BLUE, seed=92, panels=(2, 2), crinkle=0.01)
-    m.add("pale-panels", "body", "#8FCFA8", merge([box((1.105, y, z), (0.01, 0.35, 0.35), faces="X") for y, z in ((-0.4, -0.6), (0.3, -0.3), (-0.2, 0.4))]))
+    m.add("pale-panels", "body", "#8FCFA8", merge([box((1.14, y, z), (0.02, 0.35, 0.35), faces="XyYzZ") for y, z in ((-0.4, -0.6), (0.3, -0.3), (-0.2, 0.4))]))
     b = V(0, 0.1, 1.2)
     m.add("barrel", "body", "#D8E04A", frustum(b, b + V(0, 0, 1.8), 0.45, 0.45, 20, caps=False))
     m.add("barrel-cap", "body", "#C8D03E", disc(b + V(0, 0, 1.8), (0, 0, 1), 0.45, 20))
@@ -32,7 +32,7 @@ def build():
         m.add("dish", "body", "#1C1E22", frustum((x, -0.4, 1.45), (x, -0.4, 1.6), 0.08, 0.28, 16))
     tracker(m, (0.8, 0.7, -1.21), (0.3, 0.3, -1), up=(1, 0, 0), r=0.05)
     for s in (-1, 1):
-        flib.array_wing(m, s, s * 1.1, 2, 2.4, 2.4, (10, 10), yoke=0.9, gap=0.06, cell_col=CELL, frame_col="#C9CED4", back_col="#3A3F48",
+        flib.array_wing(m, s, s * 1.1, 2, 2.4, 2.4, (9, 9), yoke=0.9, gap=0.06, cell_col=CELL, frame_col="#C9CED4", back_col="#3A3F48",
                         line_col="#7A86E0", sada_col=DARK, z=0.0, thick=0.03, sada_r=0.1)
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#3A3F48"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK})
 
