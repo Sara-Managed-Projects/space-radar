@@ -12,7 +12,7 @@ this is a new drawing from open pictures only:
 PUBLISHED (Wikipedia 'Eutelsat OneWeb', read 2026-12-22): built by OneWeb Satellites, Airbus's joint venture with OneWeb; about 150 kg
 (first planned at 125 kg, then '140 kg-satellites'); Ku-band user beams and Ka-band gateway links (Wikipedia, same article).
 OURS (read off the two pictures, no dimensions of the craft being published in an open source): the box 1.0 x 1.05 x 0.9 m, each slat
-0.56 x 0.085 m, each fan's spread of 22 degrees, the dishes' 0.36 m, each wing's single panel 1.25 x 0.9 m on a 0.55 m boom.
+0.56 x 0.11 m, each fan's spread of 38 degrees, the dishes' 0.36 m, each wing's single panel 1.25 x 0.9 m on a 0.55 m boom.
 Metres, the app's axes for a satellite: +Z the Earth face, +X the wing axis, the cells to +Y.
 No coplanar layers: slots, cells, tiles and seams are cut from their faces (flib.flush_field, flib.array_wing_flush).
 """
@@ -32,7 +32,7 @@ GOLD = "#C9A24A"
 DISH = "#C9A85A"
 
 
-def slat(m, c, along, up, length=0.56, height=0.085, thick=0.03):
+def slat(m, c, along, up, length=0.56, height=0.11, thick=0.03):
     """One ribbed slat of the user antenna: a thin bright plate standing on edge, a row of dark slots cut flush in each face."""
     along, up = unit(V(along)), unit(V(up))
     n = np.cross(along, up)
@@ -48,13 +48,13 @@ def fan(m, x0, flip, z0):
     """Eight slats on the Earth deck, narrow at one end (y = -0.42 * flip) and spread at the other, each leaned a little outward."""
     for k in range(8):
         f = (k - 3.5) / 3.5
-        a = math.radians(11 * f)
+        a = math.radians(19 * f)
         along = V(math.sin(a), flip * math.cos(a), 0)
-        root = V(x0 + 0.03 * f, -flip * 0.27, z0)
+        root = V(x0 + 0.07 * f, -flip * 0.27, z0)
         lean = math.radians(14 * f)
         side = unit(np.cross(V(0, 0, 1), along))
         up = unit(V(0, 0, 1) * math.cos(lean) + side * math.sin(lean))
-        slat(m, root + along * 0.28 + up * 0.05, along, up)
+        slat(m, root + along * 0.28 + up * 0.06, along, up)
     m.add("fan-foot", "body", FRAME, box((x0, -flip * 0.29, z0 + 0.01), (0.2, 0.05, 0.02)))
 
 
@@ -76,7 +76,7 @@ def build():
     for sx in (-1, 1):
         tiles, lines = flib.flush_field((sx * (BX / 2 + 0.004), 0, 0), (0, sx, 0), (0, 0, 1), BY - 0.06, BZ - 0.06, 4, 4, margin=0.05, gap=0.012)
         m.add("radiator", "body", RAD, tiles)
-        m.add("radiator-lines", "body", GOLD, lines)
+        m.add("radiator-lines", "body", "#A9AEB5", lines)
         # hold-down cups for the stowed panel at the corners
         m.add("holddowns", "body", FRAME, merge([box((sx * (BX / 2 + 0.03), sy * (BY / 2 - 0.08), sz * (BZ / 2 - 0.08)), (0.05, 0.06, 0.06))
                                                  for sy in (-1, 1) for sz in (-1, 1)]))
@@ -102,11 +102,11 @@ def build():
         flib.tracker_clear(m, (sx * 0.3, 0.3, -BZ / 2 - 0.01), (sx * 0.3, 0.3, -1), up=(1, 0, 0), r=0.03)
     # the two wings: a drive, a long thin boom and ONE panel each (the model's layout), cells on +Y, gold-taped edges
     for s in (-1, 1):
-        flib.array_wing_flush(m, s, BX / 2 + 0.01, 1, 1.25, 0.9, (8, 12), yoke=0.55, gap=0.03, cell_col=CELL, frame_col=GOLD, back_col="#2E3138",
+        flib.array_wing_flush(m, s, BX / 2 + 0.01, 1, 1.25, 0.9, (8, 12), yoke=0.55, gap=0.03, cell_col=CELL, frame_col=FRAME, back_col="#2E3138",
                               line_col="#6E7686", sada_col=DARK, z=0.0, thick=0.025, sada_r=0.07)
     # 13 colours on purpose: the near-blacks to DARK, the small greys to the frame's metal, the wing's lines to the slots' grey
     fold = {"#1E2025": DARK, "#2E3238": DARK, "#2A2D33": DARK, "#3A3F48": DARK, "#2E3138": DARK, "#8F97A3": FRAME, "#9AA1AB": FRAME,
-            "#E9EBEE": FRAME, "#B9BEC6": FRAME, "#8E959F": FRAME, "#6E7686": SLOT}
+            "#E9EBEE": FRAME, "#B9BEC6": FRAME, "#8E959F": FRAME, "#6E7686": SLOT, "#A9AEB5": RAD}
     return palette(m, {(None, k): v for k, v in fold.items()})
 
 

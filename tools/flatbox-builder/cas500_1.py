@@ -3,10 +3,10 @@
 REDRAWN 22 Dec 2026 (the owner's licence rule) from KARI's own photographs of the CAS500-1 flight model (Korea Open Government Licence
 Type 1, Wikimedia Commons, Category:CAS500; credit: Korea Aerospace Research Institute): see cas500.py for the bus.
 READ OFF THE PHOTOGRAPHS: the imager is enclosed: the payload module is the eight-sided box in copper blanket on the Earth end, its end a
-deck with the round aperture (a dark well under a bright rim; its black flight cover, marked to be removed, is not drawn), two star
+deck with the round aperture (dark, in a bright rim; its black flight cover, marked to be removed, is not drawn), two star
 trackers in white hoods at its rim and a thin post with a white cap on its top.
 PUBLISHED: the AEISS-C imager, 0.5 m panchromatic and 2 m multispectral (KARI; Wikipedia 'CAS500').
-OURS (not published): the aperture's 0.34 m radius and its 0.12 m well, the post.
+OURS (not published): the aperture's 0.34 m radius, the post.
 """
 import flib
 import cas500
@@ -15,11 +15,12 @@ from cas500 import *  # noqa: F401,F403
 FILE_ID = "cas500-1"
 
 
-def aperture(m, ztop, r=0.34, well=0.12, x=0.0, y=0.0):
+def aperture(m, ztop, r=0.34, x=0.0, y=0.0):
+    """The aperture on the deck: a dark disc 6 mm proud of it (the opening seen from outside), a bright rim round it."""
     c = V(x, y, ztop)
     m.add("aperture-rim", "body", SILVER, torus(c + V(0, 0, 0.02), (0, 0, 1), r + 0.02, 0.022, 32, 6))
-    m.add("aperture-well", "body", "#15181D", frustum(c + V(0, 0, 0.02), c + V(0, 0, 0.02 - well), r, r * 0.92, 32, caps=False))
-    m.add("aperture-mirror", "mirror", "#0B0E13", disc(c + V(0, 0, 0.02 - well), (0, 0, 1), r * 0.92, 32))
+    m.add("aperture-collar", "body", SILVER, frustum(c, c + V(0, 0, 0.02), r + 0.02, r + 0.02, 32, caps=False))
+    m.add("aperture", "mirror", "#0B0E13", disc(c + V(0, 0, 0.006), (0, 0, 1), r, 32))
 
 
 def build():

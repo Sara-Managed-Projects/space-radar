@@ -20,7 +20,7 @@ def build():
     m = Model("cas500-4")
     cas500.bus(m, 54)
     ztop = cas500.payload_module(m, 64, height=0.7)
-    cas500_1.aperture(m, ztop, r=0.22, well=0.1, x=0.12, y=-0.08)
+    cas500_1.aperture(m, ztop, r=0.22, x=0.12, y=-0.08)
     cas500.payload_trackers(m, ztop)
     return cas500.finish_palette(m)
 

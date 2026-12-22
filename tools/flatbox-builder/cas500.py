@@ -33,6 +33,7 @@ SILVER = "#C3C8CE"
 DARK = "#22252B"
 CELL = "#1C2436"
 TRACK = "#B8964A"
+LINE = "#3A3F4A"
 BACK = "#E9EAE6"
 DOT = "#9EA3AA"
 RIM = "#C9A24A"
@@ -78,7 +79,7 @@ def panel(m, k, lean=15.0):
     # the cell face, cut flush: 11 rows along, 12 across, the border and the gold tracks between
     cm, lm, bm = flib.flush_cells(c + n * (T / 2), along, side, L, W, (11, 12), 0.012, 0.045)
     m.add("cells", "solar-panel", CELL, cm)
-    m.add("panel-tracks", "body", TRACK, lm)
+    m.add("panel-lines", "body", LINE, lm)
     m.add("panel-border", "body", DARK, bm)
     # the back: white, a field of grey dots cut flush (the dots and the white between them on one plane)
     dots, white = flib.flush_field(c - n * (T / 2), side, along, W, L, 14, 12, margin=0.05, gap=0.05)
@@ -95,7 +96,7 @@ def panel(m, k, lean=15.0):
 
 def bus(m, seed):
     """The bus from z = -H (the sky end) to z = 0 (where the payload module stands), its skirt, ring and four panels."""
-    flib.blanket_box(m, "bus-foil", (0, 0, -H / 2), (B, B, H), COPPER, faces="xXyY", seed=seed, panels=(2, 2))
+    flib.blanket_box(m, "bus-foil", (0, 0, -H / 2), (B, B, H), COPPER, faces="xXyYZ", seed=seed, panels=(2, 2))
     # white radiator tiles on each side (as on the photographs taken before the panels were stowed), with a grey frame
     for k in range(4):
         a = math.radians(90 * k)
@@ -153,5 +154,5 @@ def finish_palette(m):
     MIRROR, the bright golds to TRACK, the tape to the dots' grey, the tracker head to SILVER."""
     fold = {"#1E2025": DARK, "#2E3238": DARK, "#2A2D33": DARK, "#5A5F66": DARK, "#3A3A36": DARK, "#15181D": DARK, "#1E2126": DARK,
             "#1A2230": MIRROR, "#12161D": MIRROR, "#0B0E13": MIRROR, "#9AA1AB": SILVER, "#8F9399": SILVER, "#C9A24A": TRACK,
-            "#B49A5E": TRACK, "#8E959F": DOT, "#D9D6CC": WHITE}
+            "#B49A5E": TRACK, "#8E959F": DOT, "#D9D6CC": WHITE, "#1E2126": DARK}
     return palette(m, {(None, k): v for k, v in fold.items()})
