@@ -28,22 +28,17 @@ const THIRD = ['vulcan-vc2s-launch', 'vulcan-vc4s-launch', 'vulcan-vc4l-launch',
 // `-f subject=sheets5`: the fifth: Atlas V N22 and 551, PSLV XL and CA, LVM3, GSLV Mk II, SSLV and Vega-C.
 const FOURTH = ['long-march-4b-launch', 'long-march-2f-launch', 'long-march-6a-launch', 'long-march-6c-launch', 'long-march-8a-launch', 'long-march-12-launch'];
 const FIFTH = ['atlas-v-n22-launch', 'atlas-v-551-launch', 'pslv-xl-launch', 'pslv-ca-launch', 'lvm3-launch', 'gslv-mk2-launch', 'sslv-launch', 'vega-c-launch'];
-const MODELS = want === 'sheets5' ? FIFTH : want === 'sheets4' ? FOURTH : want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2), FOURTH, FIFTH);
 // `-f subject=sheets6`: the sixth batch (internal #409): Epsilon S, Kuaizhou-1A and -11, Ceres-1, Zhuque-2 and -2E, Long March 5B and 12A, Nuri.
 const SIXTH = ['epsilon-s-launch', 'kuaizhou-1a-launch', 'kuaizhou-11-launch', 'ceres-1-launch', 'zhuque-2-launch', 'zhuque-2e-launch', 'long-march-5b-launch', 'long-march-12a-launch', 'nuri-launch'];
-const MODELS = want === 'sheets6' ? SIXTH : want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2), SIXTH);
 // `-f subject=sheets7`: the seventh batch (internal #409): Vulcan VC6L, Delta IV Heavy, Proton-M, Angara A5 and 1.2, Minotaur I and IV, Firefly Alpha Block 2.
 const SEVENTH = ['vulcan-vc6l-launch', 'delta-iv-heavy-launch', 'proton-m-launch', 'angara-a5-launch', 'angara-12-launch', 'minotaur-i-launch', 'minotaur-iv-launch', 'firefly-alpha-launch'];
-const MODELS = want === 'sheets7' ? SEVENTH : want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2), SEVENTH);
 // `-f subject=sheets8`: the eighth batch (internal #409): Neutron, Terran R, Spectrum, Long March 10, Gravity-1 and -2, Kinetica-1, Hyperbola-3, Nebula-1.
 const EIGHTH = ['neutron-launch', 'terran-r-launch', 'spectrum-launch', 'long-march-10-launch', 'gravity-1-launch', 'gravity-2-launch', 'kinetica-1-launch', 'hyperbola-3-launch', 'nebula-1-launch'];
-const MODELS = want === 'sheets8' ? EIGHTH : want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2), EIGHTH);
 // `-f subject=sheets9`: the ninth batch (internal #409): Themis, HANBIT-Nano, Orbex Prime, Skyrora XL, RFA One, Zéphyr, Maia, Miura 5.
 const NINTH = ['themis-launch', 'hanbit-nano-launch', 'orbex-prime-launch', 'skyrora-xl-launch', 'rfa-one-launch', 'latitude-zephyr-launch', 'maia-launch', 'miura-5-launch'];
-const MODELS = want === 'sheets9' ? NINTH : want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2), NINTH);
 // `-f subject=sheets10`: the tenth batch (internal #409): Eris Block 1, ZERO, Nova, Long March 10A, Astra Rocket 4, the Gaganyaan abort-test booster, Callisto, SL1.
 const TENTH = ['eris-block-1-launch', 'zero-launch', 'stoke-nova-launch', 'long-march-10a-launch', 'astra-rocket-4-launch', 'gaganyaan-tv-d1-launch', 'callisto-launch', 'hyimpulse-sl1-launch'];
-const MODELS = want === 'sheets10' ? TENTH : want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2), TENTH);
+const MODELS = ({ sheets: FIRST, sheets2: SECOND, sheets3: THIRD, sheets4: FOURTH, sheets5: FIFTH, sheets6: SIXTH, sheets7: SEVENTH, sheets8: EIGHTH, sheets9: NINTH, sheets10: TENTH })[want] || FIRST.concat(SECOND, THIRD.slice(2), FOURTH, FIFTH, SIXTH, SEVENTH, EIGHTH, NINTH, TENTH);
 
 if (want !== 'map' && want !== 'pad' && want !== 'liftoff') {
   try {
@@ -112,7 +107,7 @@ if (want !== 'map' && want !== 'pad' && want !== 'liftoff') {
   } catch (e) { out.problems.push('sheets: ' + (e && e.stack || e)); }
 }
 
-if (want !== 'sheets' && want !== 'sheets2' && want !== 'sheets3' && want !== 'sheets10' 'sheets9' 'sheets8' 'sheets7' 'sheets6' 'sheets4' && want !== 'sheets5' && want !== 'pad' && want !== 'liftoff') {
+if (!['sheets', 'sheets2', 'sheets3', 'sheets4', 'sheets5', 'sheets6', 'sheets7', 'sheets8', 'sheets9', 'sheets10', 'pad', 'liftoff'].includes(want)) {
   try {
     const RM = await import(urlOf('./js/scene/realmodels.js'));
     sr.setLayerOn('launches', true);
