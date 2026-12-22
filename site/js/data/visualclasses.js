@@ -564,6 +564,7 @@ export const VISUAL_CLASSES = [
 "cartosat-1",
 "firesat",
 "vindler",
+"muon-sat",
 "theos",
 "superview-neo1",
 "superview-neo2",

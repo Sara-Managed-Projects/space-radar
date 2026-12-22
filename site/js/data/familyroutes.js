@@ -120,6 +120,8 @@ export const FAMILIES = [
   ['cartosat-1', 'Cartosat-1', 'renders', 0, 'm3t'],
   // Muon Space's Condor-M: FireSat (the protoflight and the first three) and SNC's Vindlér 2.0, each its own payload
   ['firesat', 'FireSat', 'renders', 0, '1ct4 53t d 4'],
+  // MuSat-2 and MuSat-3 / VanZyl-2: GCAT gives both as Muon-built on Muon's bus (67 kg, 130 kg); no picture used, so a form
+  ['muon-sat', 'a Muon satellite', 'form', 1, '19ln 482'],
   ['vindler', 'Vindlér 2.0', 'renders', 0, '1guc 2 2'],
   // Tianfu Dongpo 08/09/10 (CGSTL): GCAT (2026-12-20) gives them as Jilin-1 GaoFen 03D-44/45/46 on the JL-1 bus, 42 kg, launched with 03D-47..50
   ['jilin1-gf03', 'Jilin-1 Gaofen-03D (Tianfu Dongpo)', 'dimensions', 0, '1671 1 3'],
