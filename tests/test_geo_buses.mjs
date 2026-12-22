@@ -1,7 +1,7 @@
 // tests/test_geo_buses.mjs -- which bus a geostationary satellite flies, sourced, and what its card says (release 2.0.0, batch m2-buses; forge #117).
 //
 // 466 geostationary satellites wore one SSL-1300 (the NASA model) whatever they were. registry/geo-buses.yaml now names the bus of 363 of them, each with its citations
-// (Wikidata's `spacecraft bus`, the Wikipedia infobox, Gunter's Space Page, McDowell's GCAT), found by catalogue number and never by name. Only the SSL-1300 has a file (NASA's own
+// (Wikidata's `spacecraft bus`, the Wikipedia infobox, McDowell's GCAT), found by catalogue number and never by name. Only the SSL-1300 has a file (NASA's own
 // model); eight families built in tools/bus-builder were HELD, so their satellites keep the stand-in and their card NAMES THE BUS and whose word it is. Held here, with no browser:
 //   1. Every row cites at least one source, with a reference and the words it says; no catalogue number is listed twice; every row's bus is a bus of the table, with a label.
 //   2. A bus with a file has it on disc and a route; a bus without one says why (`note`, beginning `held:`), and no file of a held family is in site/models.
@@ -38,7 +38,7 @@ for (const line of text.split('\n')) {
 check(buses.length >= 20 && sats.length >= 300, `registry/geo-buses.yaml was read (${buses.length} buses, ${sats.length} satellites)`);
 
 // 1
-const SOURCES = new Set(['wikidata', 'wikipedia', 'gunter', 'gcat']);
+const SOURCES = new Set(['wikidata', 'wikipedia', 'gcat']);
 const seen = new Set(); const ids = new Set(buses.map((b) => b.id));
 for (const s of sats) {
   check(Number.isInteger(s.norad) && !seen.has(s.norad), `${s.name}: ${s.norad} is listed twice or is not a number`);
@@ -77,7 +77,7 @@ for (const id of OURS) {
 // 3
 const orbit = { meanMotion: 1.0027, eccentricity: 0.0002, inclinationDeg: 0.05 };
 const rec = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad, ...orbit } });
-const BY = { gcat: 'GCAT', gunter: 'Gunter\u2019s Space Page', wikipedia: 'Wikipedia', wikidata: 'Wikidata' };
+const BY = { gcat: 'GCAT', wikipedia: 'Wikipedia', wikidata: 'Wikidata' };
 const busOf = new Map(buses.map((b) => [b.id, b]));
 let ssl = 0; let named = 0; let mine = 0; // models-milcom-5: `mine`, the rows with a build of their own
 for (const s of sats) {
@@ -137,7 +137,7 @@ check(!notSat || (!notSat.sourcedBus && notSat.file !== 'bus-ssl1300.glb'), 'a d
 
 // 5
 const fromRegistry = {};
-const PREF = ['gcat', 'gunter', 'wikipedia', 'wikidata'];
+const PREF = ['gcat', 'wikipedia', 'wikidata'];
 for (const s of sats) {
   const key = drawn.has(s.bus) && !s.stand_in ? s.bus : `${s.bus}:${PREF.find((p) => s.cite.some((c) => c.by === p))}`; // b200-m4-buses: a stand_in row is keyed as held
   (fromRegistry[key] ||= []).push(s.norad);
