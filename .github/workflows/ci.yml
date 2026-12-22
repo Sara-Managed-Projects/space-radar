@@ -1333,6 +1333,8 @@ jobs:
         run: node tests/test_real_models.mjs
       - name: "the families routed by catalogue number (data/familyroutes.js): each number wears its family's file, has one route, and its row says how it was made (models/cn-gov)"
         run: node tests/test_family_routes.mjs
+      - name: "the satellites of models/layers-17: the Block 1 and Block 2 BlueBirds, ALOS, Koronas-Foton, DUPLEX and KNACKSAT-2 on their own files, Kosmos 1833's honest card"
+        run: node tests/test_sats_l17.mjs
       - name: "the landers of batch layers-4: Huygens, Luna 9, 13, 23 and 24, Venera 7 and 13, VEGA and Beagle 2, each its own file under 20 000 triangles and 14 colours, worn by its sites and no other"
         run: node tests/test_landers_l4.mjs
       - name: "the ground objects of batch layers-9: the Luna 17 and 21 landing stages, the Pioneer Venus Day Probe, Gagarin's Start and SLC-40, each its own file within its row's budget, worn by its rows and no other"

@@ -950,7 +950,6 @@ export const REAL_MODELS = {
     44873: { build: 'radar', file: 'csg.glb', colour: 'satellite', name: 'CSG-1', catalogue: 'CSG-1', made: 'dimensions', axes: 'app' },
     51444: { build: 'radar', file: 'csg.glb', colour: 'satellite', name: 'CSG-2', catalogue: 'CSG-2', made: 'dimensions', axes: 'app' },
     67304: { build: 'radar', file: 'csg.glb', colour: 'satellite', name: 'CSG-3', catalogue: 'CSG-3', made: 'dimensions', axes: 'app' },
-    28931: { build: 'radar', colour: 'satellite', name: 'a radar-imaging satellite', catalogue: 'ALOS (DAICHI)', generic: true },
     // ALOS-2 HAS A FILE OF ITS OWN since batch nine (2026-10-14; public #977): alos-2.glb, built in
     // code from JAXA's numbers as eoPortal gives them (registry/models.yaml row `alos-2`): PALSAR-2,
     // 9.9 m by 2.9 m of five panels, UNDER a gold body, two solar paddles of three panels across the
@@ -1129,7 +1128,7 @@ export const REAL_MODELS = {
     // No `generic:` flag: this is the spacecraft, not a family stand-in. Kosmos 1603 and 1656 are
     // the first two of the family and flew on Proton rather than Zenit-2, which changed how they
     // got up and not what they are.
-    17589: { file: 'tselina2.glb', colour: 'satellite', name: 'a Tselina-2 listening satellite', catalogue: 'COSMOS 1833', generic: true }, // models-milcom-1: the Tselina-2 mass-and-size mock-up of the first Zenit flight (GCAT 'Tselina-2 GVM')
+    17589: { file: 'tselina2.glb', colour: 'satellite', name: 'a Tselina-2 or its mass mock-up', catalogue: 'COSMOS 1833', generic: true }, // models-milcom-1, layers-17: GCAT 'Tselina-2 GVM', its mass-and-size mock-up on the first Zenit-2 to orbit; Wikipedia lists it with the Tselina-2s unmarked
     15333: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1603, a Tselina-2 listening satellite', catalogue: 'COSMOS 1603' },
     15755: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1656, a Tselina-2 listening satellite', catalogue: 'COSMOS 1656' },
     17973: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1844, a Tselina-2 listening satellite', catalogue: 'COSMOS 1844' },

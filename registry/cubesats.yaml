@@ -23,6 +23,8 @@
 # SMALLSAT-7 (2026-12-22): MORE SHAPE WORDS, drawn as generic dress on the standard body (`"dress"`): 'Box+4 pan' on 3U to 16U (four panels in a cross at the -Z end; on 16U two wings of two
 # panels, as Spire's Lemur 16U), 'Box+3 pan' on 6U, one panel ('Box+pan', 'Box+1 pan', 'Box+panel') on 3U to 12U, 'Box+boom' on 2U to 4U and 'Box+sail' on 1U and 12U. NOT DRAWN: a 6U
 # 'Box+sail' (GCAT's only ones are PREFIRE 1 and 2, which carry no sail), and ACS3, which keeps its own solar-sail build by name.
+# models/layers-17 (2026-12-22): DUPLEX (66906, 6U) and KNACKSAT-2 (67683, 3U) are left out: each has a file of its own, built to its operator's
+# photographs (registry/models.yaml rows duplex and knacksat-2, routed from site/js/data/familyroutes.js).
 version: 1
 satellites:
   - {"norad": 27844, "name": "CUTE-1 (CO-55)", "jcat": "S27844", "form": "1u", "wings": false, "shape": "Box"}
