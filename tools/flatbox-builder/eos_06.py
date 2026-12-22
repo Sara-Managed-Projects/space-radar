@@ -3,8 +3,8 @@
 Metres, the app's axes, kept from the first build: the payload deck and the scatterometer's dish on +Z (the Earth), the wings
 along X, the cells to +Y.
 
-PUBLISHED (cited in the registry row, unchanged): 1117 kg, a main platform and a secondary platform of aluminium honeycomb
-(eoPortal); OSCAT-3 scans with two conical beams (eoPortal).
+PUBLISHED (cited in the registry row): 1117 kg (ISRO's EOS-06 page); the IRS-1 bus (Wikipedia, Oceansat-3); the main and the
+secondary platform are read off the pictures below.
 READ OFF PICTURES, LOOKED AT ONLY (GODL-India, ISRO, Wikimedia Commons): ISRO's photograph of the craft on the PSLV's fourth
 stage, its photograph of the encapsulation and its drawing of the craft deployed: the main platform a box in crinkled gold
 blanket with white radiator panels; the secondary platform a deck above it on a short cylinder; on the deck the scatterometer's
