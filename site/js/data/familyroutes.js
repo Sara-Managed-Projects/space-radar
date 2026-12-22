@@ -925,4 +925,10 @@ export const STAGES = [
   // YZ-1, YZ-1S and YZ-2 R/B that GCAT names Yuanzheng
   ['yz-form', 'a Yuanzheng upper stage (form; its size is not published)', 'form', 1, 'vfz fp ek 2h tu 2y 2t 12 9c l k p 1m n8 6z 1z an2 1ae nv 454', 1],
   // collection D7: end
+  // models-families-16: begin -- forge #174, the families' sixteenth pass
+  // TASA's FORMOSAT-8A (2025), the first of Taiwan's FORMOSAT-8 constellation
+  ['formosat8a', 'FORMOSAT-8A', 'dimensions', 0, '1ffu'],
+  // ABAE's VRSS-1 'Francisco de Miranda' (2012), on CAST's CAST-2000 bus
+  ['vrss1', 'VRSS-1', 'dimensions', 0, 'txa'],
+  // models-families-16: end
 ];
