@@ -17,7 +17,9 @@ const { realModelFor, unpackNorads } = await import(pathToFileURL(join(ROOT, 'si
 await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
 const { STAGES, FAMILIES } = await import(pathToFileURL(join(ROOT, 'site/js/data/familyroutes.js')).href);
 const D7_AT = STAGES.findIndex(([id]) => id === 'ariane1-h8');
-const D7_ROWS = D7_AT < 0 ? [] : STAGES.slice(D7_AT);
+const D8_AT = STAGES.findIndex(([id]) => id === 'centaur-v');   // collection D8 (tests/test_stages_d8.mjs) follows
+const D7_ROWS = D7_AT < 0 ? [] : STAGES.slice(D7_AT, D8_AT < 0 ? undefined : D8_AT);
+const FROM_D7 = D7_AT < 0 ? [] : STAGES.slice(D7_AT);           // a form's numbers, D8's Lijian-2 row on the medium liquid form included
 const problems = [];
 /** The longest side of a .glb in metres: every node's scale times its mesh's position bounds (min/max of the accessor). */
 function glbLongest(path) {
@@ -58,7 +60,7 @@ const WANT = [
   ['SATURN 5 R/B', 4226, 's-ivb.glb', 18.74, 5],
 ];
 const lists = {};
-for (const [id, , , , packed] of D7_ROWS) (lists[id] ||= []).push(...unpackNorads(packed));
+for (const [id, , , , packed] of FROM_D7) (lists[id] ||= []).push(...unpackNorads(packed));
 for (const [name, norad, file, len, count] of WANT) {
   const id = file.replace('.glb', '');
   const got = rb(norad, name);

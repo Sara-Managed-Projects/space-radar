@@ -924,6 +924,8 @@ jobs:
         run: node tests/test_stages_d6.mjs
       - name: The spent stages of collection D7 (every rocket body in orbit that still wore the generic stage) on their catalogue numbers matched by GCAT, the builds at their rows' lengths, the forms illustrative, FREGAT R/B 101574 on the Blok I, no number on two lists
         run: node tests/test_stages_d7.mjs
+      - name: The spent stages of collection D8 (the liquid upper stages that wore the D7 size-class forms) on their own files at their rows' lengths, matched by GCAT, LIJIAN-2 R/B 101282 on the medium liquid form as its second stage, no number on two lists
+        run: node tests/test_stages_d8.mjs
       # Round three, package 5 (2026-10-07): the passport and the home's first line.
       - name: The passport, kept in this browser only (spec 0041, public #240)
         run: node tests/test_passport.mjs

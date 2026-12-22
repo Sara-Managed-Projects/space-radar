@@ -107,7 +107,7 @@ if (field.length < 1000) return finish({ ...out, fail: `the debris field did not
 const NAMES = [['ARIANE 1 R/B', 'ariane1-h8.glb'], ['ARIANE 3 R/B', 'ariane23-h10.glb'], ['THOR AGENA B R/B', 'agena-b.glb'], ['MINOTAUR 4 R/B', 'minotaur4-stage4.glb'],
   ['ATLAS 2AS CENTAUR R/B', 'centaur-2.glb'], ['GSLV R/B', 'gslv-cus.glb'],
   ['FREGAT R/B', 'soyuz2-blok-i.glb'], ['SL-12 R/B(AUX MOTOR)', 'soz-motor-form.glb'], ['SL-24 R/B', 'dnepr-stage3-form.glb'], ['YZ-1 R/B', 'yz-form.glb'],
-  ['CZ-5 R/B', 'liquid-large-form.glb']];
+  ['CZ-10B R/B', 'liquid-large-form.glb']];
 for (const [name, file] of NAMES) {
   const list = field.filter((r) => r.klass === 'rocket' && String(r.name || '').toUpperCase() === name && (RM.realModelFor(r) || {}).file === file).slice(0, 8);
   let done = false;
