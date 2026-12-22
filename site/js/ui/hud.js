@@ -89,12 +89,27 @@ export function reticleFit(side, vw, vh, isWorld = false) {
 }
 
 /**
+ * The width a launch met low's tag wraps to, so it fits beside the stack (`halfX` its drawn half width, px): the wider free side,
+ * or 0 when that side is under TAG_BESIDE_MIN_PX (then it is placed as before). On a 390 px phone the stack is centred and the
+ * tag's three lines ran 205 px, more than either side leaves: it was printed across the stack (public #1775). Pure.
+ */
+export const TAG_BESIDE_MIN_PX = 120;
+export function besideWidth(px, halfX, vw, leader = LEADER_PX, margin = EDGE_PX, area = null) {
+  const a = area || { left: 0, right: vw };
+  const free = Math.floor(Math.max(a.right - margin - (px.x + halfX + leader), px.x - halfX - leader - (a.left + margin)));
+  return free >= TAG_BESIDE_MIN_PX ? free : 0;
+}
+
+/**
  * Where the tag goes (req 3): up and to the right of the box by preference, flipped left when it
  * would leave the right edge and down when it would leave the top. `area` is the part of the view
  * no panel covers (default: all of it): measured 2026-09-29 at 1440 x 900, the ISS's tag went up and
  * right from a 350 px box straight under the card's rail. When neither side has room (a big box
  * between two rails), the tag goes above or below the box, centred on it (`side: 'centre'`), and in
  * the last resort it is slid inside the area. `px` is the box centre, `tag` the tag's size.
+ *
+ * `box` is the box's side, or `{ w, h }` for a box that is not square: a launch met low, a stack narrow and tall (padBox), whose
+ * tag goes beside it, not above a square as wide as it is tall (public #1775).
  *
  * @returns {{side: 'right'|'left'|'centre', vert: 'up'|'down', x: number, y: number}} x, y: top left
  */
@@ -104,11 +119,12 @@ export function tagPlacement(px, box, tag, vw, vh, leader = LEADER_PX, margin = 
   const R = a.right - margin;
   const T = a.top + margin;
   const B = a.bottom - margin;
-  const half = box / 2;
+  const halfX = (box && typeof box === 'object' ? box.w : box) / 2;
+  const half = (box && typeof box === 'object' ? box.h : box) / 2;
   const w = tag && tag.w > 0 ? tag.w : 0;
   const h = tag && tag.h > 0 ? tag.h : 0;
-  const fitsRight = px.x + half + leader + w <= R;
-  const fitsLeft = px.x - half - leader - w >= L;
+  const fitsRight = px.x + halfX + leader + w <= R;
+  const fitsLeft = px.x - halfX - leader - w >= L;
   let side;
   let vert;
   let x;
@@ -118,7 +134,7 @@ export function tagPlacement(px, box, tag, vw, vh, leader = LEADER_PX, margin = 
     const fitsUp = px.y - half - leader - h >= T;
     const fitsDown = px.y + half + leader + h <= B;
     vert = fitsUp || !fitsDown ? 'up' : 'down';
-    x = side === 'right' ? px.x + half + leader : px.x - half - leader - w;
+    x = side === 'right' ? px.x + halfX + leader : px.x - halfX - leader - w;
     y = vert === 'up' ? px.y - half - leader - h : px.y + half + leader;
   } else {
     side = 'centre';
@@ -581,6 +597,11 @@ export function createHud(ctx, host) {
     // name does (ui/labels.js; internal #418). One helper for all three: skyView.apparent.
     if (ctx.skyView && ctx.skyView.ownsSky && typeof ctx.skyView.apparent === 'function') ctx.skyView.apparent(_p);
     if (wall - lastSlow >= READOUT_MS) { lastSlow = wall; slow(tMs); }
+    // A launch met low stands on its place: the box and the tag go round the drawn stack, from its middle (heroes padLift, as
+    // main.js padAim aims), and the tag beside it (padBox), not across it (public #1775).
+    const lift = ctx.heroes && typeof ctx.heroes.padLift === 'function' ? ctx.heroes.padLift(sel.id) : null;
+    const pad = lift > 0 && typeof ctx.heroes.padBox === 'function' ? ctx.heroes.padBox(sel.id) : null;
+    if (pad) _p.addScaledVector(cam.up, lift);
 
     // One projection, in two halves so the sign of w is known: behind the eye is view-space z >= 0.
     _view.copy(_p).applyMatrix4(cam.matrixWorldInverse);
@@ -669,7 +690,13 @@ export function createHud(ctx, host) {
     show(tag, hasTag);
     let place = null;
     if (hasTag) {
-      place = tagPlacement(px, framing ? side : 0, tagSize, vw, vh, LEADER_PX, EDGE_PX, area);
+      const f = cam.projectionMatrix.elements[5];
+      const stack = pad ? { w: projectedDiameterPx(pad.halfW, dist, f, vh), h: projectedDiameterPx(pad.halfH, dist, f, vh) } : null;
+      // Wrapped to the free side's width when it would not fit there whole; all three lines kept (the last is the honesty line).
+      const wrap = stack ? besideWidth(px, stack.w / 2, vw, LEADER_PX, EDGE_PX, area) : 0;
+      const cap = wrap ? `${wrap}px` : '';
+      if (tag.style.maxWidth !== cap) { tag.style.maxWidth = cap; tag.toggleAttribute('data-wrap', !!wrap); measureTag = true; }
+      place = tagPlacement(px, stack || (framing ? side : 0), tagSize, vw, vh, LEADER_PX, EDGE_PX, area);
       setData(tag, 'side', place.side);
       setData(tag, 'vert', place.vert);
       setTransform(tag, `translate3d(${place.x.toFixed(1)}px, ${place.y.toFixed(1)}px, 0)`);

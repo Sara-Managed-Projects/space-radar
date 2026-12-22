@@ -3257,6 +3257,11 @@ html.sr-trip-mode .sr-scenenote { display: none; }
   white-space: nowrap;
 }
 
+/* A launch met low: wrapped to the free width beside its stack (ui/hud.js besideWidth, public #1775). */
+.sr-tag[data-wrap] {
+  white-space: normal;
+}
+
 .sr-tag.is-over-world {
   background: var(--sr-glass);
 }

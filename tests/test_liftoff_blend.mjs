@@ -76,6 +76,27 @@ check(H.blendScale(0, early, 0.3) === early && H.blendScale(trueS, 0, 0.3) === t
   check(lsrc.indexOf('pos.addScaledVector(camera.up, lift)') < lsrc.indexOf('pos.project(camera)'), 'before it is projected');
 }
 
+// 2e. The tag (ui/hud.js) goes beside the drawn stack, wrapped to the free side when it would not fit whole, not across it.
+{
+  const U = await import(pathToFileURL(join(ROOT, 'site/js/ui/hud.js')).href);
+  const vw = 390, vh = 844, area = { left: 0, top: 110, right: 390, bottom: 440 }; // a phone: the top bar above, the card's sheet below
+  const px = { x: 195, y: 275 }, stack = { w: 14, h: 245 }, tag = { w: 205, h: 66 }; // T+10 at 390 (look run 50927517961)
+  const wrap = U.besideWidth(px, stack.w / 2, vw, U.LEADER_PX, U.EDGE_PX, area);
+  check(wrap >= U.TAG_BESIDE_MIN_PX && wrap < tag.w, `the three lines wrap to the free side, ${wrap} px`);
+  const wrapped = { w: wrap, h: 2 * tag.h };
+  const p = U.tagPlacement(px, stack, wrapped, vw, vh, U.LEADER_PX, U.EDGE_PX, area);
+  const clearX = p.side === 'right' ? p.x >= px.x + stack.w / 2 : p.x + wrapped.w <= px.x - stack.w / 2;
+  check((p.side === 'right' || p.side === 'left') && clearX, `beside the stack (${p.side}, x ${p.x.toFixed(0)}), not across it`);
+  const square = U.tagPlacement(px, stack.h, tag, vw, vh, U.LEADER_PX, U.EDGE_PX, area);
+  check(square.side === 'centre', 'as before, round a square as tall as the stack: no side fits, so centred over it');
+  check(U.besideWidth({ x: 195 }, 150, vw) === 0, 'no side worth wrapping to: 0, placed as before');
+  check(U.tagPlacement(px, 40, tag, 1440, 900).x === U.tagPlacement(px, { w: 40, h: 40 }, tag, 1440, 900).x, 'a square box as a number or as { w, h }: the same');
+  const hsrc = read('site/js/ui/hud.js');
+  check(/if \(pad\) _p\.addScaledVector\(cam\.up, lift\);/.test(hsrc) && hsrc.indexOf('if (pad) _p.addScaledVector') < hsrc.indexOf('_view.copy(_p)'), 'the box and the tag from the stack middle, before the projection');
+  check(/tagPlacement\(px, stack \|\| \(framing \? side : 0\)/.test(hsrc), 'the tag placed round the drawn stack');
+  check(/\.sr-tag\[data-wrap\] \{\s+white-space: normal;/.test(read('site/css/ui.css')), 'the stylesheet lets a wrapped tag wrap');
+}
+
 // 3. Wired.
 const src = read('site/js/scene/heroes.js');
 check(/entry\.climbK = !entry\.pad \|\| entry\.onPad \? 0 : c\.p && c\.p\.phase === 'ascent' && placeMod \? placeMod\.liftoffShare\(\(tMs - c\.record\.ascent\.t0Ms\) \/ 1000\) : 1;/.test(src), 'the share from the launch\'s own t0, only for a launch that stood on its pad');
