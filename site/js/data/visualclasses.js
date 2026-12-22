@@ -552,6 +552,7 @@ export const VISUAL_CLASSES = [
 "nigeriasat-2",
 "kazeosat-2",
 "pleiades-neo",
+"enmap",
 "theos",
 "superview-neo1",
 "superview-neo2",
