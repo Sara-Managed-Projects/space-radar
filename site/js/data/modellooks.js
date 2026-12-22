@@ -5,6 +5,8 @@
 
 /** The look each file is drawn in, where its row states one (scene/pbr.js lookOf decides the rest). */
 export const MODEL_LOOKS = {
+  "ao10.glb": "pbr",
+  "arase.glb": "pbr",
   "ariane-62-block-2-launch.glb": "pbr",
   "ariane-62-launch.glb": "pbr",
   "ariane-64-block-2-launch.glb": "pbr",
@@ -65,6 +67,7 @@ export const MODEL_LOOKS = {
   "falcon9-stage2.glb": "pbr",
   "falcon9-upper.glb": "pbr",
   "fengyun-2.glb": "pbr",
+  "fltsatcom.glb": "pbr",
   "formosat-7.glb": "pbr",
   "fregat.glb": "pbr",
   "gaofen-1.glb": "pbr",
@@ -103,6 +106,8 @@ export const MODEL_LOOKS = {
   "msl-entry.glb": "pbr",
   "mtg-i.glb": "pbr",
   "mtg-s.glb": "pbr",
+  "nasa-image.glb": "pbr",
+  "nasa-polar.glb": "pbr",
   "navigator-arktika-m.glb": "pbr",
   "new-glenn-launch.glb": "pbr",
   "oao-2.glb": "pbr",
@@ -120,6 +125,7 @@ export const MODEL_LOOKS = {
   "sert-2.glb": "pbr",
   "shuttle-rms.glb": "pbr",
   "slim.glb": "pbr",
+  "smile.glb": "pbr",
   "soyuz-2-fregat-launch.glb": "pbr",
   "sputnik-1.glb": "pbr",
   "starship-launch.glb": "pbr",
