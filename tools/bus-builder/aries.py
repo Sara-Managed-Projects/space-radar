@@ -30,7 +30,7 @@ def build(wings=True):
     for s in (-1, 1):
         a = math.atan2((wt - wb) / 2, h)
         xc = s * (wb + wt) / 4
-        n = V((s * math.cos(a), 0, -math.sin(a)))
+        n = V((s * math.cos(a), 0, math.sin(a)))  # the wall narrows towards the payload end, so its normal tilts to +Z
         u = V((0, 1, 0)) if s > 0 else V((0, -1, 0))
         v = unit(V(np.cross(n, u)))
         L = math.hypot(h, (wt - wb) / 2)
@@ -46,7 +46,7 @@ def build(wings=True):
         u, v = ((0, 0, 1), (1, 0, 0)) if s > 0 else ((1, 0, 0), (0, 0, 1))
         su, sv = (h, wb) if s > 0 else (wb, h)
         yp = s * (d / 2 - 0.012)
-        m.add("wall-plate", "body", "#AEB4BD", lib.plate([(-wb / 2, yp, zb), (wb / 2, yp, zb), (wt / 2, yp, zt), (-wt / 2, yp, zt)], 0.008, n=(0, s, 0)))
+        m.add("wall-plate", "body", "#AEB4BD", lib.plate([(-wb / 2 + 0.012, yp, zb - 0.01), (wb / 2 - 0.012, yp, zb - 0.01), (wt / 2 - 0.012, yp, zt + 0.01), (-wt / 2 + 0.012, yp, zt + 0.01)], 0.008, n=(0, s, 0)))
         el, st = flush_field((0, y, 0), u, v, su, sv, 2, 2, margin=0.012, gap=0.008)
         m.add("wall", "body", AL, el)
         m.add("wall-lines", "body", "#7C838E", st)
@@ -58,7 +58,7 @@ def build(wings=True):
             m.add("port", "body", "#EEF0F2", lib.box((x, y + s * 0.008, z), (0.07, 0.016, 0.07)))
         m.add("connector-bay", "body", "#2A2C31", lib.box((0.0, y + s * 0.006, -0.17), (0.1, 0.012, 0.1)))
     # payload deck (+Z) and ring deck (-Z)
-    el, st = flush_field((0, 0, zb), (0, 1, 0), (1, 0, 0), d, wb, 4, 3, margin=0.012, gap=0.008)
+    el, st = flush_field((0, 0, zb), (1, 0, 0), (0, 1, 0), wb, d, 3, 4, margin=0.012, gap=0.008)
     m.add("payload-deck", "body", "#B9BEC6", el)
     m.add("payload-deck-lines", "body", "#7C838E", st)
     for (x, y) in ((0.2, 0.3), (-0.2, -0.3), (0.2, -0.3), (-0.2, 0.3)):
