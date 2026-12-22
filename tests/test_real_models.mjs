@@ -791,12 +791,12 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   const theos = realModelFor(sat(33396, 'THEOS'));
   check(theos && theos.file === 'theos.glb' && theos.made === 'form' && !!theos.generic, `THEOS (33396) wears the illustrative theos.glb, made 'form' and generic (${JSON.stringify(theos)})`);
 }
-// THE FAMILIES' TENTH PASS (forge #174): PRISMA by catalogue number from data/familyroutes.js
+// THE FAMILIES' TENTH PASS (forge #174): PRISMA and GOSAT-2 by catalogue number from data/familyroutes.js
 {
   const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
-  for (const [norad, name, file] of [[44072, 'PRISMA', 'prisma.glb']]) {
+  for (const [norad, name, file, made] of [[44072, 'PRISMA', 'prisma.glb', 'renders'], [43672, 'GOSAT 2 (IBUKI 2)', 'gosat-2.glb', 'dimensions']]) {
     const got = realModelFor(sat(norad, name));
-    check(got && got.file === file && got.axes === 'app' && got.made === 'renders', `${name} (${norad}) wears ${file}, made 'renders' (${JSON.stringify(got && got.file)})`);
+    check(got && got.file === file && got.axes === 'app' && got.made === made, `${name} (${norad}) wears ${file}, made '${made}' (${JSON.stringify(got && got.file)})`);
   }
 }
 // REVIEW OF 2026-11-16: A ROUTE NEVER GIVES TWO OBJECTS ONE TITLE. 149 satellites in 17 families were titled by their family's route name (six GOES all "GOES weather

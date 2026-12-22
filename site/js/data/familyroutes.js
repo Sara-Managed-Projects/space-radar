@@ -104,5 +104,7 @@ export const FAMILIES = [
   // models-families-10: begin -- forge #174, the families' tenth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22
   // PRISMA (ASI; OHB Italia, 2019)
   ['prisma', 'PRISMA', 'renders', 0, 'y08'],
+  // GOSAT-2 "IBUKI-2" (JAXA; Mitsubishi Electric, 2018): not the 2009 GOSAT
+  ['gosat-2', 'GOSAT-2', 'dimensions', 0, 'xp4'],
   // models-families-10: end
 ];
