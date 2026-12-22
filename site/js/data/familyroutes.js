@@ -132,5 +132,17 @@ export const FAMILIES = [
   ['shiyan-3', 'Shiyan-3 / Shiyan-4', 'renders', 0, 'psp 3gy'],
   // GCAT: all SECM bus 'CX', 88-100 kg, 0.5 m box; Gunter cx-1.htm and cx-3.htm describe CX-1 and CX-3 in the same words (CAS store-and-forward mini comsat)
   ['chuangxin-1', 'Chuangxin-1 (CX-1)', 'dimensions', 0, 'lne 45c 3gw zj ps'],
+  // the one craft; Gunter sj-9a.htm CAST-2000, ~790 kg; GCAT 2012-056A SAST CAST-2000 800 kg
+  ['shijian-9a', 'Shijian-9A', 'renders', 0, 'tzg'],
+  // the one craft; Gunter sj-9b.htm CAST-100 260 kg LWIR camera; GCAT 2012-056B DFHZ CAST-100
+  ['shijian-9b', 'Shijian-9B', 'renders', 0, 'tzh'],
+  // the one craft; Gunter sy-5.htm CAST1000 700 kg one array; GCAT 2013-068A 'CAST-3000?' 700 kg 'Box + 1 Pan'
+  ['shiyan-5', 'Shiyan-5 (Tansuo-5)', 'renders', 0, 'ufz'],
+  // GCAT: both SISE bus SJ-16 2000 kg 4.0/2.0/10.0 m; Gunter sj-16.htm one page for 16-01 and 16-02
+  ['shijian-16', 'Shijian-16', 'renders', 0, 'uda 1r8'],
+  // GCAT: all three DFHS (CAS Microsat) bus SW6; Gunter sy-6.htm one series page
+  ['shiyan-6', 'Shiyan-6', 'renders', 0, 'xq7 1no 1ru'],
+  // the one craft of the image
+  ['shiyan-33', 'Shiyan-33', 'dimensions', 0, '1gs5'],
   // models/cn-gov (familyroutes): end
 ];

@@ -624,7 +624,13 @@ export const VISUAL_CLASSES = [
 "shijian-7",
 "shiyan-1",
 "shiyan-3",
-"chuangxin-1"
+"chuangxin-1",
+"shijian-9a",
+"shijian-9b",
+"shiyan-5",
+"shijian-16",
+"shiyan-6",
+"shiyan-33"
 ],
 "model_kinds": [
 "satellite-iridium",
