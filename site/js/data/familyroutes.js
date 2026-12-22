@@ -101,4 +101,8 @@ export const FAMILIES = [
   // THEOS (2008): no usable picture, so an illustrative form at its published size (Wikipedia)
   ['theos', 'a THEOS satellite', 'form', 1, 'pro'],
   // models-families-9: end
+  // models-families-10: begin -- forge #174, the families' tenth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22
+  // PRISMA (ASI; OHB Italia, 2019)
+  ['prisma', 'PRISMA', 'renders', 0, 'y08'],
+  // models-families-10: end
 ];

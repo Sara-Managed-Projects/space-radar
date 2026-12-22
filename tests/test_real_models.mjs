@@ -791,6 +791,14 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   const theos = realModelFor(sat(33396, 'THEOS'));
   check(theos && theos.file === 'theos.glb' && theos.made === 'form' && !!theos.generic, `THEOS (33396) wears the illustrative theos.glb, made 'form' and generic (${JSON.stringify(theos)})`);
 }
+// THE FAMILIES' TENTH PASS (forge #174): PRISMA by catalogue number from data/familyroutes.js
+{
+  const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
+  for (const [norad, name, file] of [[44072, 'PRISMA', 'prisma.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.axes === 'app' && got.made === 'renders', `${name} (${norad}) wears ${file}, made 'renders' (${JSON.stringify(got && got.file)})`);
+  }
+}
 // REVIEW OF 2026-11-16: A ROUTE NEVER GIVES TWO OBJECTS ONE TITLE. 149 satellites in 17 families were titled by their family's route name (six GOES all "GOES weather
 // satellite", 25 Kinéis, LAGEOS 1 and 2). The card and the label take a route's title from routeTitle(): the object's own name unless the route is for that one object.
 {

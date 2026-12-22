@@ -553,6 +553,7 @@ export const VISUAL_CLASSES = [
 "kazeosat-2",
 "pleiades-neo",
 "enmap",
+"prisma",
 "theos",
 "superview-neo1",
 "superview-neo2",

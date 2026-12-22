@@ -1245,6 +1245,16 @@ maker’s renders; details estimated".
 
 **Credit line:**
 `3D model: built by Space Radar from Amazon's renders of the stowed satellite and the deployed layout drawn in a published brightness study (built from public references); every size is ours`
+### The families' tenth pass (2026-12-22, forge #174)
+
+New files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from published figures; the makers' renders
+and photographs were LOOKED AT ONLY for the layout, and no picture is in any file. Routed by catalogue number from
+`site/js/data/familyroutes.js`.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `prisma.glb` | PRISMA (ASI; OHB Italia): a long silver box, the instrument housing with its slanted front, one rigid panel on struts; only the overall size is published, so the details are estimated | Wikipedia <https://en.wikipedia.org/wiki/PRISMA_(spacecraft)> (830 kg; 1.75 x 1.54 x 3.4 m); ASI's render <https://www.asi.it/en/earth-science/prisma/>, looked at only | figures: facts; render all rights reserved, ASI, looked at only |
+
 ### The families' ninth pass (2026-12-22, forge #174)
 
 Thirteen new files for fifteen craft (one, THEOS, an illustrative form) that had no model of their own, built in code (`tools/flatbox-builder/`, the shared parts in
