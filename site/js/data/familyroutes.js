@@ -452,5 +452,23 @@ export const FAMILIES = [
   ['tianhui-4-form', 'a Tianhui-4 satellite', 'form', 1, '130s 1'],
   // no picture from a usable source; the five share bus and size (GCAT)
   ['gjz-form', 'a HIT flat-bus laser satellite', 'form', 1, '1c2a 1 1 1 1'],
+  // no picture from a usable source; GCAT gives all five the same 300 kg, 2.5 / 0.8 / 2.5 m, Box + 2 Pan
+  ['cn-flat-test-sat-form', 'a flat communication test satellite', 'form', 1, '11w8 2 2s3 7b0 1'],
+  // no picture from a usable source; the four share bus and size (GCAT)
+  ['tianping-3-form', 'a Tianping-3 calibration satellite', 'form', 1, '1bji 1 1 1eg'],
+  // no picture from a usable source; GCAT gives the three one maker and size
+  ['spark-form', 'an SECM 2016 small imaging satellite', 'form', 1, 'wbv 1 1'],
+  // no picture from a usable source; the pair share bus and size (GCAT)
+  ['lt-1-sar-form', 'an L-band radar satellite', 'form', 1, '13kk ey'],
+  // no picture from a usable source; GCAT gives Daqi-1 and Daqi-2 one bus and size
+  ['daqi-form', 'an atmospheric-monitoring satellite', 'form', 1, '14bl cqf'],
+  // no picture from a usable source; the pair share bus and size (GCAT)
+  ['chutian-2-form', 'a CASIC Chutian small satellite', 'form', 1, '1f8p 1'],
+  // no picture from a usable source; the pair share bus and size (GCAT)
+  ['xingchi-1-form', 'a MinoSpace MN35 small satellite', 'form', 1, '194w 2'],
+  // no picture from a usable source; the pair share maker and size (GCAT)
+  ['jiaotong-vdes-form', 'a maritime VHF data-exchange satellite', 'form', 1, '1fmp 1'],
+  // no picture from a usable source; the pair share bus and size (GCAT)
+  ['aomen-kexue-1-form', 'a geomagnetic survey satellite', 'form', 1, '17rv 1'],
   // models/cn-gov (familyroutes): end
 ];
