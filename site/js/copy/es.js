@@ -8339,3 +8339,10 @@ COPY.stageKey = {
     "inferred": "Galaxia de distancia deducida, no medida"
   }
 };
+
+// models/layers-3: what of a small body's shape was measured (copy/en.later.js objectSeenLater), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.objectSeenLater = {
+  "phoebe": "la forma se construyó a partir de las imágenes de Cassini de su sobrevuelo de junio de 2004; esta versión, simplificada aquí, muestra detalles de unos pocos kilómetros y nada más fino, y la parte que Cassini no vio es del ajuste, no fotografiada",
+  "pallas": "la forma se construyó con imágenes tomadas desde la Tierra con la óptica adaptativa del Very Large Telescope y se ajustó a sus cambios de brillo: se ven sus grandes cráteres, no su detalle más fino",
+  "convex": "la forma se ajustó a sus cambios de brillo al girar, no se fotografió: es un ajuste convexo, así que no se dibuja ninguna hondonada que tenga, y está escalada a su tamaño medido"
+};
