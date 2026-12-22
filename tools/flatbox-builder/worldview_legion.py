@@ -73,7 +73,7 @@ def build():
     L = Z1 - Z0
     # --- THE BODY: a dark core in white beta cloth on its four sides and the zenith end, gold film showing at two seams
     m.add("structure", "body", DARK, box((0, 0, zc), (BX - 0.06, BY - 0.06, L - 0.02), faces="xXyYz"))
-    blanket_box(m, "blanket", (0, 0, zc), (BX, BY, L), WHITE_CLOTH, faces="xXyY", seed=5, cut=0.2, crinkle=0.012, panels=(2, 3))
+    blanket_box(m, "blanket", (0, 0, zc), (BX, BY, L), WHITE_CLOTH, faces="xXyY", seed=8, cut=0.2, crinkle=0.012, panels=(2, 3))
     # the Earth face round the aperture, white cloth
     m.add("blanket", "foil", WHITE_CLOTH[1], square_ring(Z1 + 0.012, BX / 2 + 0.01, BY / 2 + 0.01, AC, RA + 0.06, per_side=10))
     # gold film where the cloth parts (the photograph's side seams)

@@ -50,8 +50,8 @@ def build():
     # silver radiator windows on the two Y faces, each in a dark frame
     for sy in (-1, 1):
         for x, z, w, h in ((-0.5, -0.35, 0.7, 0.9), (0.45, 0.1, 0.6, 1.2)):
-            m.add("radiator", "body", SILVER, box((x, sy * (BY / 2 + 0.03), z), (w, 0.02, h)))
-            m.add("radiator-frame", "body", DARK, box((x, sy * (BY / 2 + 0.022), z), (w + 0.06, 0.012, h + 0.06)))
+            m.add("radiator", "body", SILVER, box((x, sy * (BY / 2 + 0.06), z), (w, 0.02, h)))
+            m.add("radiator-frame", "body", DARK, box((x, sy * (BY / 2 + 0.045), z), (w + 0.06, 0.02, h + 0.06), faces="xXzZY"))  # above the blanket's folds
     # the far face: the apogee nozzle in a gold sleeve, thrusters at the corners
     engine(m, (0, 0, -zf - 0.03), r_throat=0.08, r_exit=0.26, length=0.5, foil=FOIL_GOLD[0])
     for sx in (-1, 1):

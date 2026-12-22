@@ -32,12 +32,12 @@ SILVER = "#C7CCD2"
 
 def build():
     m = Model("himawari")
-    m.add("structure", "body", DARK, box((0, 0, 0), (BX - 0.02, BY - 0.02, BZ - 0.02)))
+    m.add("structure", "body", DARK, box((0, 0, 0), (BX - 0.07, BY - 0.07, BZ - 0.07)))  # 35 mm inside the blanket
     blanket_box(m, "blanket", (0, 0, 0), (BX, BY, BZ), NAVY, faces="xXyYZ", seed=21, cut=0.24, crinkle=0.016)
     blanket_box(m, "blanket-far", (0, 0, 0), (BX, BY, BZ), GREENS, faces="z", seed=23, cut=0.24, crinkle=0.014)
     # pale radiator tiles (mirrors) on the two faces square to the array, in a loose grid as the artist's view shows them
     for sy in (-1, 1):
-        y = sy * (BY / 2 + 0.03)
+        y = sy * (BY / 2 + 0.06)   # standing on the blanket's folds, not in them
         tiles = [box((-0.55 + 0.55 * i, y, 0.6 - 0.7 * j), (0.48, 0.02, 0.6)) for i in range(3) for j in range(3) if (i, j) != (0, 2)]
         m.add("radiator", "body", TILE, merge(tiles))
     # the far face: the launch ring, the engine, two thrusters

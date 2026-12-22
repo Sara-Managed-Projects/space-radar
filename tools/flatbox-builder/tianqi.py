@@ -41,8 +41,8 @@ def build():
     # the aluminium frame box with round holes, then the green fibreglass cage
     f0 = z0 + BZ / 2 + 0.08
     m.add("frame-box", "body", ALU, box((0, 0, f0), (BX - 0.04, BY - 0.04, 0.16)))
-    m.add("frame-holes", "body", DARK, merge([disc((sx * ((BX - 0.04) / 2 + 0.002), y, f0), (sx, 0, 0), 0.022, 12) for sx in (-1, 1) for y in (-0.1, 0.1)] +
-                                             [disc((x, sy * ((BY - 0.04) / 2 + 0.002), f0), (0, sy, 0), 0.022, 12) for sy in (-1, 1) for x in (-0.12, 0.12)]))
+    m.add("frame-holes", "body", DARK, merge([disc((sx * ((BX - 0.04) / 2 + 0.006), y, f0), (sx, 0, 0), 0.022, 12) for sx in (-1, 1) for y in (-0.1, 0.1)] +
+                                             [disc((x, sy * ((BY - 0.04) / 2 + 0.006), f0), (0, sy, 0), 0.022, 12) for sy in (-1, 1) for x in (-0.12, 0.12)]))
     c0 = f0 + 0.08 + 0.07
     cage = []
     for sx in (-1, 1):
@@ -53,7 +53,7 @@ def build():
     for sy in (-1, 1):
         cage.append(box((0, sy * 0.14, c0 + 0.06), (0.36, 0.025, 0.025)))
     m.add("cage", "body", GREEN, merge(cage))
-    m.add("cage-holes", "body", DARK, merge([disc((sx * 0.175, y, c0 - 0.02), (sx, 0, 0), 0.025, 12) for sx in (-1, 1) for y in (-0.06, 0.06)]))
+    m.add("cage-holes", "body", DARK, merge([disc((sx * 0.179, y, c0 - 0.02), (sx, 0, 0), 0.025, 12) for sx in (-1, 1) for y in (-0.06, 0.06)]))
     m.add("cones", "body", GOLDROD, merge([frustum((sx * 0.17, sy * 0.14, c0 + 0.075), (sx * 0.17, sy * 0.14, c0 + 0.13), 0.022, 0.0, 10) for sx, sy in ((-1, -1), (1, -1), (-1, 1))]))
     m.add("rod", "body", GOLDROD, rod((0.2, 0.17, f0 + 0.06), (0.42, 0.34, f0 + 0.36), 0.009, 6))
     m.add("red-tag", "body", "#C2332B", box((0.12, 0.14, c0 + 0.1), (0.07, 0.004, 0.04)))
@@ -69,7 +69,7 @@ def build():
         t = []
         for i in range(5):
             for j in range(4):
-                t.append(grid(c + V(0, 0, -0.008) + a * (-l / 2 + 0.03 + (l - 0.06) * (i + 0.5) / 5) + side * (-w / 2 + 0.03 + (w - 0.06) * (j + 0.5) / 4),
+                t.append(grid(c + V(0, 0, -0.013) + a * (-l / 2 + 0.03 + (l - 0.06) * (i + 0.5) / 5) + side * (-w / 2 + 0.03 + (w - 0.06) * (j + 0.5) / 4),
                               *((side, a) if np.cross(side, a)[2] < 0 else (a, side)), *(((w - 0.06) / 4 - 0.008, (l - 0.06) / 5 - 0.008) if np.cross(side, a)[2] < 0 else ((l - 0.06) / 5 - 0.008, (w - 0.06) / 4 - 0.008))))
         mm = merge(t)
         m.add("solar-panel", "solar-panel", CELL, mm)

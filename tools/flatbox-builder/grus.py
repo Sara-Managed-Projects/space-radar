@@ -25,13 +25,11 @@ def cell_field(m, c, u, v, su, sv, nu, nv, rows_split=0):
     c, u, v = V(c), unit(u), unit(v)
     n = np.cross(u, v)
     R = np.column_stack([u, v, n])
-    m.add("cell-back", "body", GOLDLINE, box(c, (su, sv, 0.003), R, faces="Z"))
-    t = []
     cu, cv = su / nu, sv / nv
-    for i in range(nu):
-        for j in range(nv):
-            t.append(grid(c + n * 0.002 + u * (-su / 2 + cu * (i + 0.5)) + v * (-sv / 2 + cv * (j + 0.5)), u, v, cu - 0.008, cv - 0.008))
-    m.add("solar-panel", "solar-panel", CELL, merge(t))
+    # one plane cut into the cells and the gold lines round them (flib.flush_field): no layer over another
+    ce, st = flush_field(c + n * 0.0015, u, v, su, sv, nu, nv, margin=0.004, gap=0.008)
+    m.add("cell-back", "body", GOLDLINE, st)
+    m.add("solar-panel", "solar-panel", CELL, ce)
     if rows_split:
         s = []
         for j in range(rows_split, nv, rows_split):

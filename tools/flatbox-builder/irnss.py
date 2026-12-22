@@ -32,9 +32,9 @@ def build():
     # the wing faces: grey mirror radiators in a grid of tiles, a gold blanket border at the top and bottom
     for s in (-1, 1):
         x = s * (BX / 2 + 0.006)
-        m.add("radiator", "body", OSR, box((x, 0, 0), (0.012, BY - 0.1, BZ - 0.3)))
-        m.add("radiator-lines", "body", GREY, merge([box((x + s * 0.007, -BY / 2 + 0.05 + (BY - 0.1) * k / 6, 0), (0.004, 0.012, BZ - 0.3)) for k in range(1, 6)] +
-                                                    [box((x + s * 0.007, 0, -BZ / 2 + 0.15 + (BZ - 0.3) * k / 5), (0.004, BY - 0.1, 0.012)) for k in range(1, 5)]))
+        m.add("radiator", "body", OSR, box((x, 0, 0), (0.012, BY - 0.1, BZ - 0.3), faces="XyYzZ" if s > 0 else "xyYzZ"))  # no face against the box
+        m.add("radiator-lines", "body", GREY, merge([box((x + s * 0.011, -BY / 2 + 0.05 + (BY - 0.1) * k / 6, 0), (0.004, 0.012, BZ - 0.31)) for k in range(1, 6)] +
+                                                    [box((x + s * 0.011, 0, -BZ / 2 + 0.15 + (BZ - 0.3) * k / 5), (0.004, BY - 0.11, 0.012)) for k in range(1, 5)]))
         blanket(m, "edge-blanket", (s * (BX / 2 + 0.01), 0, (BZ / 2 - 0.075)), (0, s, 0), (0, 0, 1), BY, 0.15, FOIL_GOLD, seed=13 + s, panels=(2, 1), crinkle=0.012)
         blanket(m, "edge-blanket", (s * (BX / 2 + 0.01), 0, -(BZ / 2 - 0.075)), (0, s, 0), (0, 0, 1), BY, 0.15, FOIL_GOLD, seed=17 + s, panels=(2, 1), crinkle=0.012)
     zt = BZ / 2 + 0.02
@@ -50,7 +50,7 @@ def build():
         c = ac + p + V(0, 0, 0.04)
         cups.append(frustum(c, c + V(0, 0, 0.05), 0.045, 0.06, 10, caps=False))
         coils.append(frustum(c + V(0, 0, 0.01), c + V(0, 0, 0.13), 0.025, 0.02, 8))
-        tops.append(disc(c + V(0, 0, 0.131), (0, 0, 1), 0.02, 8))
+        tops.append(frustum(c + V(0, 0, 0.13), c + V(0, 0, 0.136), 0.02, 0.02, 8))  # a proud cap, not a disc on the coil's end
     m.add("helix-cup", "body", COPPER, merge(cups))
     m.add("helix", "body", "#5A3A24", merge(coils))
     m.add("helix-top", "body", "#2E3238", merge(tops))
@@ -69,7 +69,7 @@ def build():
     u, v = lib.frame(rn)
     for k in range(7):
         q = V(0, 0, 0) if k == 6 else (u * math.cos(k * math.pi / 3) + v * math.sin(k * math.pi / 3)) * 0.085
-        cubes.append(disc(rc + rn * 0.032 + q, rn, 0.035, 6))
+        cubes.append(disc(rc + rn * 0.037 + q, rn, 0.035, 6))
     m.add("ccrr-cubes", "mirror", "#1A2230", merge(cubes))
     m.add("earth-sensor", "body", "#2E3238", box((-0.1, 0.62, zt + 0.06), (0.18, 0.12, 0.12)))
     # THE DOME on +Y in its cage: a pale half-dome on a ring, four bars round it (the drawing's caged dome)

@@ -19,8 +19,8 @@ CELL = "#2B3F8C"
 def build(m, BX, BY, BZ, plen, pw, nwing, cells, laser=False, camera=False):
     flib.blanket_box(m, "body-foil", (0, 0, 0), (BX, BY, BZ), FOIL_GOLD, faces="xXyYzZ", seed=9, panels=(2, 3))
     # silver bands round the box and the dark edge rails
-    m.add("bands", "body", SILVER, merge([box((0, 0, z), (BX + 0.024, BY + 0.024, 0.04), faces="xXyY") for z in (-BZ * 0.18, BZ * 0.22)]))
-    m.add("rails", "body", DARK, merge([box((sx * BX / 2, sy * BY / 2, 0), (0.02, 0.02, BZ + 0.01)) for sx in (-1, 1) for sy in (-1, 1)]))
+    m.add("bands", "body", SILVER, merge([box((0, 0, z), (BX + 0.07, BY + 0.07, 0.04), faces="xXyY") for z in (-BZ * 0.18, BZ * 0.22)]))
+    m.add("rails", "body", DARK, merge([box((sx * BX / 2, sy * BY / 2, 0), (0.052, 0.052, BZ + 0.01)) for sx in (-1, 1) for sy in (-1, 1)]))
     # the sky end: a pale dome on a short drum (the GNSS antenna), a small black box beside it
     s0 = V(0, 0, -BZ / 2 - 0.012)
     m.add("dome-drum", "body", SILVER, frustum(s0, s0 + V(0, 0, -0.05), 0.12, 0.12, 20))

@@ -33,6 +33,14 @@ FOIL_DARKBLUE = ("#2B3142", "#343B4F", "#262B3A")   # germanium-coated black Kap
 TAPE = "#8E959F"
 
 
+def folds_out(mesh, p, n):
+    """A crinkled sheet's folds turned to stand out of its plane (through p, normal n) only: a vertex below the plane is mirrored above it,
+    so the film lies between its plane and its plane + crinkle and never dips into the face under it (no coplanar layers, 2026-12-22)."""
+    P, F = mesh
+    d = (P - V(p)) @ n
+    return P + np.outer(np.abs(d) - d, n), F
+
+
 def blanket(m, label, c, u, v, su, sv, tones, seed=1, cut=0.22, crinkle=0.012, seams=True, lift=0.0, panels=(2, 2)):
     """One face of blanket: `panels` sheets taped together (each its own tone of the film and its own folds), on a face centred on c,
     spanning su along u and sv along v; the face looks along u x v. Seams are thin tape strips over the joins."""
@@ -51,7 +59,7 @@ def blanket(m, label, c, u, v, su, sv, tones, seed=1, cut=0.22, crinkle=0.012, s
             v0 = -sv / 2 + sv * j / pv + (t if j > 0 else 0)
             v1 = -sv / 2 + sv * (j + 1) / pv - (t if j < pv - 1 else 0)
             w, h = u1 - u0, v1 - v0
-            m.add(label, "foil", tones[k % len(tones)], grid(c + u * (u0 + w / 2) + v * (v0 + h / 2) + n * lift, u, v, w, h, max(2, int(w / cut)), max(2, int(h / cut)), crinkle=crinkle, seed=seed * 31 + k))
+            m.add(label, "foil", tones[k % len(tones)], folds_out(grid(c + u * (u0 + w / 2) + v * (v0 + h / 2) + n * lift, u, v, w, h, max(2, int(w / cut)), max(2, int(h / cut)), crinkle=crinkle, seed=seed * 31 + k), c + n * lift, n))
             k += 1
     if seams and (pu > 1 or pv > 1):
         tape = []
@@ -166,15 +174,9 @@ def flush_field(c, u, v, su, sv, nu, nv, margin=0.04, gap=0.016):
     return merge(cells), merge(strips)
 
 
-def tracker_clear(m, c, n, up=(0, 0, 1), r=0.045, body_col="#1E2025", baffle_col="#2E3238", label="star-tracker"):
-    """tracker() with no layers: the optical head's outer cap is left open and the lens is the head's end, so no two faces lie on one
-    plane (tracker() puts its lens 1 mm over the head's cap, which coplanar.py reports)."""
-    c, n = V(c), unit(V(n))
-    R = up_frame(n, up)
-    m.add(label, "body", body_col, box(c + n * 0.04, (r * 2.6, r * 2.2, 0.08), R))
-    m.add(label + "-head", "body", "#9AA1AB", frustum(c + n * 0.08, c + n * 0.12, r * 0.9, r * 0.9, 10, caps=False))
-    m.add(label + "-baffle", "body", baffle_col, frustum(c + n * 0.12, c + n * 0.3, r * 0.95, r * 1.5, 12, caps=False))
-    m.add(label + "-lens", "mirror", "#1A2230", disc(c + n * 0.12, n, r * 0.9, 10))
+# tracker() itself is the form with no layers (its head's outer cap open, the lens the head's end); the old name stays for its callers
+tracker_clear = tracker
+
 
 FLUSH_TRACKER = False  # kept so the milcom-1 modules that set it still import; tracker() is flush for every model since main's own fix
 FLATBOX = os.path.dirname(os.path.abspath(__file__))
@@ -197,10 +199,11 @@ def helix(m, base, axis, length, r, cup=None, label="helix", radome="#D9DBD6", b
         m.add(label, "body", radome, frustum(b + w * length, b + w * (length + r * 1.6), r * 0.9, 0.0, seg, caps=False))
 
 
-def flush_cells(c, u, v, su, sv, cells, gap, bd):
+def flush_cells(c, u, v, su, sv, cells, gap, bd, skip=()):
     """A FLUSH cell face (no coplanar layers, 2026-12-21): the su x sv rectangle centred on c, in the plane u x v, cut into three meshes that
     never overlap: the cells, the lines between them, and the border round the field. Cut in strips (a row of cells and the short lines
-    between them, then one long line to the next row), so a field of nu x nv cells costs 2 nu nv + nv + 3 quads. Returns (cells, lines, border)."""
+    between them, then one long line to the next row), so a field of nu x nv cells costs 2 nu nv + nv + 3 quads. Cells (a, b) in `skip` are
+    left bare, drawn in the lines' colour (a notch, a bare strip). Returns (cells, lines, border)."""
     c, u, v = V(c), unit(u), unit(v)
     nu, nv = cells
     cu = (su - 2 * bd - (nu - 1) * gap) / nu
@@ -215,7 +218,7 @@ def flush_cells(c, u, v, su, sv, cells, gap, bd):
         v0 = V0 + b * (cv + gap)
         for a in range(nu):
             u0 = U0 + a * (cu + gap)
-            cl.append(q(u0, u0 + cu, v0, v0 + cv))
+            (ln if (a, b) in skip else cl).append(q(u0, u0 + cu, v0, v0 + cv))
             if a < nu - 1:
                 ln.append(q(u0 + cu, u0 + cu + gap, v0, v0 + cv))
         if b < nv - 1:

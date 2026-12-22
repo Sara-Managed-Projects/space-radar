@@ -53,9 +53,9 @@ def build():
     # cable runs over the face (white), clamped at their corners
     z = zt + 0.045
     runs = [[(-1.35, 0.55), (-0.75, 0.56), (-0.7, 0.2), (-0.15, 0.18), (-0.12, -0.3), (0.6, -0.32), (0.66, -0.58)],
-            [(-1.3, -0.5), (-0.8, -0.52), (-0.72, -0.1), (-0.2, -0.12), (0.1, 0.3), (0.7, 0.28), (1.3, 0.5)],
+            [(-1.3, -0.5), (-0.8, -0.52), (-0.72, -0.1), (-0.2, -0.12), (0.1, 0.3), (0.71, 0.28), (1.3, 0.5)],
             [(-0.2, 0.55), (-0.18, 0.3), (0.25, 0.32), (0.3, -0.05), (1.25, -0.1), (1.3, -0.5)],
-            [(-1.35, 0.0), (-0.75, -0.3), (-0.2, -0.45), (0.15, -0.55)],
+            [(-1.35, 0.0), (-0.76, -0.3), (-0.2, -0.45), (0.15, -0.55)],
             [(0.15, 0.58), (0.72, 0.55), (0.75, -0.2), (1.32, -0.3)]]
     for k, r in enumerate(runs):
         harness(m, [(x, y, z) for x, y in r], r=0.011 if k % 2 else 0.009, colour=CABLE, clips="#9AA0A8")
@@ -71,9 +71,10 @@ def build():
     tracker(m, (1.4, 0.35, 0.0), (1, 0, -0.6), up=(0, 1, 0))
     m.add("thruster-box", "body", BLACK, box((-1.47, 0.25, 0.0), (0.14, 0.2, 0.16)))
     m.add("thruster-ring", "body", "#8F97A3", torus((-1.545, 0.25, 0.0), (1, 0, 0), 0.06, 0.012, 14, 4))
-    m.add("thruster-face", "body", "#3A2E2A", disc((-1.542, 0.25, 0.0), (-1, 0, 0), 0.05, 12))
+    m.add("thruster-face", "body", "#3A2E2A", disc((-1.546, 0.25, 0.0), (-1, 0, 0), 0.05, 12))
     m.add("reaction-unit", "body", BLACK, merge([box((x, y * (CY / 2 + 0.04), 0.0), (0.22, 0.08, 0.14)) for x, y in ((-0.6, 1), (0.5, 1), (-0.2, -1), (0.9, -1))]))
-    lugs(m, "bracket", [(sx * (CX / 2 - 0.08), sy * (CY / 2 - 0.08), sz * zt) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)], (0, 0, 1), size=(0.1, 0.1, 0.05), colour=BLACK)
+    for sz in (-1, 1):  # standing out of each face, not sunk into the zenith one
+        lugs(m, "bracket", [(sx * (CX / 2 - 0.08), sy * (CY / 2 - 0.08), sz * zt) for sx in (-1, 1) for sy in (-1, 1)], (0, 0, sz), size=(0.1, 0.1, 0.05), colour=BLACK)
 
     # --- the wing: on the -Y long edge, square to the chassis, away from the Earth; 2 columns of 14 panels, cells to +Y
     yw = -CY / 2 - 0.06
@@ -84,15 +85,11 @@ def build():
     rows, cols, gap = 14, 2, 0.03
     ph = (L - (rows - 1) * gap) / rows
     pw = (W - gap) / cols
-    m.add("wing-line", "body", LINE, box((0, yw, z0 - L / 2), (W, 0.012, L), faces="Y"))
     m.add("wing-back", "body", BACK, box((0, yw, z0 - L / 2), (W, 0.012, L), faces="yxXzZ"))
-    tiles = []
-    for i in range(cols):
-        for j in range(rows):
-            cx = -W / 2 + pw / 2 + i * (pw + gap)
-            cz = z0 - ph / 2 - j * (ph + gap)
-            tiles.append(grid((cx, yw + 0.008, cz), (0, 0, 1), (1, 0, 0), ph - 0.02, pw - 0.02))
-    m.add("solar-panel", "solar-panel", CELL, merge(tiles))
+    # the +Y face itself cut into the cells and the lines and border round them (flib.flush_cells): no layers to fight
+    cells, lines, border = flush_cells((0, yw + 0.006, z0 - L / 2), (0, 0, 1), (1, 0, 0), L, W, (rows, cols), gap + 0.02, 0.01)
+    m.add("wing-line", "body", LINE, merge([lines, border]))
+    m.add("solar-panel", "solar-panel", CELL, cells)
     lug_pts = [(sx * (W / 2 + 0.02), yw, z0 - (j + 0.5) * (ph + gap)) for sx in (-1, 1) for j in range(rows)]
     m.add("wing-lug", "body", BLACK, merge([box(p, (0.05, 0.05, 0.08)) for p in lug_pts]))
     m.add("wing-tip", "body", "#2A2D33", box((0, yw, z0 - L - 0.02), (W, 0.04, 0.04)))

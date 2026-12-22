@@ -39,9 +39,9 @@ def build():
     zc = (zt - zf) / 2
     CH0, CH1, DEP = -BX / 2 + 0.15, -BX / 2 + 0.75, 0.24
     for x0, x1, dy in ((-BX / 2, CH0, 0), (CH0, CH1, DEP), (CH1, BX / 2, 0)):
-        m.add("structure", "body", DARK, box(((x0 + x1) / 2, 0, zc), (x1 - x0 - 0.01, BY - 0.02 - 2 * dy, LZ - 0.02)))
+        m.add("structure", "body", DARK, box(((x0 + x1) / 2, 0, zc), (x1 - x0 - 0.07, BY - 0.07 - 2 * dy, LZ - 0.07)))  # 30 mm inside the blanket
     m.add("skirt", "body", WHITE, box((0, 0, zt + ZW / 2), (BX + 0.02, BY + 0.02, ZW)))
-    m.add("skirt-seam", "body", GREY, box((0, 0, zt + 0.01), (BX + 0.04, BY + 0.04, 0.02)))
+    m.add("skirt-seam", "body", GREY, box((0, 0, zt + 0.02), (BX + 0.04, BY + 0.04, 0.02)))
     # bronze blanket, glinting: three close tones light enough to keep the shape at map distance (review of #1739)
     tones = ("#7E6650", "#8E7359", "#735D4A")
     blanket_box(m, "blanket", (0, 0, zc), (BX, BY, LZ), tones, faces="xXz", seed=9, cut=0.25, crinkle=0.012)
@@ -52,8 +52,8 @@ def build():
             blanket(m, "blanket", ((x0 + x1) / 2, sy * (BY / 2 + 0.01), zc), u, v, su, sv, tones, seed=11 + int(x0 * 10) + sy, cut=0.25, crinkle=0.012,
                     panels=(max(1, round(su / 0.9)), max(1, round(sv / 0.9))))
         yb = sy * (BY / 2 - DEP)
-        m.add("channel-wall", "body", WHITE, merge([box((x, sy * (BY / 2 - DEP / 2), zc), (0.02, DEP, LZ)) for x in (CH0 + 0.01, CH1 - 0.01)]))
-        m.add("channel-back", "body", SILVER, box(((CH0 + CH1) / 2, yb + sy * 0.005, zc), (CH1 - CH0, 0.01, LZ)))
+        m.add("channel-wall", "body", WHITE, merge([box((x, sy * (BY / 2 - DEP / 2 - 0.0025), zc), (0.02, DEP + 0.005, LZ)) for x in (CH0 + 0.01, CH1 - 0.01)]))
+        m.add("channel-back", "body", SILVER, box(((CH0 + CH1) / 2, yb + sy * 0.005, zc), (CH1 - CH0, 0.01, LZ), faces="yY"))
         cx, cy = (CH0 + CH1) / 2, yb + sy * 0.2
         za, zb = -zf + 0.25, zt - 0.2
         m.add("channel-cylinder", "body", WHITE, merge([frustum((cx, cy, za), (cx, cy, zb), 0.19, 0.19, 14, caps=False),
@@ -72,7 +72,7 @@ def build():
     # the Earth end: a pale deck wider than the box, the helices, short gold rods, a mast, a canister, the retroreflector, sensors
     fz = zf + 0.05
     m.add("deck", "body", WHITE, box((0, 0, zf + 0.025), (BX + 0.2, BY + 0.2, 0.05)))
-    m.add("deck-edge", "body", GREY, box((0, 0, zf + 0.005), (BX + 0.24, BY + 0.24, 0.012)))
+    m.add("deck-edge", "body", GREY, box((0, 0, zf + 0.025), (BX + 0.24, BY + 0.24, 0.03)))
     m.add("antenna-plate", "body", SILVER, prism((0, 0, fz), (0, 0, 1), 8, 1.45, 0.03, start=(1, 0, 0)))
     for k in range(8):
         a = math.radians(22.5 + 45 * k)
@@ -81,12 +81,12 @@ def build():
         a = math.radians(45 + 90 * k)
         helix(m, (0.2 * math.sin(a), 0.2 * math.cos(a), fz + 0.03), (0, 0, 1), 0.5, 0.035, radome=WHITE, band=GREY, cup_col=GREY, bands=2, seg=8)
     m.add("rod", "body", FOIL_GOLD[0], merge([rod((0.78 * math.cos(math.radians(a)), 1.0 * math.sin(math.radians(a)), fz), (0.78 * math.cos(math.radians(a)), 1.0 * math.sin(math.radians(a)), fz + 0.3), 0.012, 5) for a in (10, 70, 110, 190, 250, 290)]))
-    m.add("mast", "body", GREY, frustum((0, 0, fz), (0, 0, fz + 0.9), 0.03, 0.012, 8))
+    m.add("mast", "body", GREY, frustum((0, 0, fz + 0.015), (0, 0, fz + 0.9), 0.03, 0.012, 8))
     # the long vertical helix standing off the deck, in copper, longer than every other part there
     helix(m, (-0.25, 0.35, fz + 0.03), (0, 0, 1), 1.25, 0.04, radome="#8A5A36", band="#5E3B24", cup_col=GREY, bands=5, seg=8, label="long-helix")
     m.add("canister", "body", DARK, frustum((-0.6, -0.95, fz), (-0.6, -0.95, fz + 0.4), 0.09, 0.09, 12))
     m.add("lrr-plate", "body", DARK, box((0.6, -1.0, fz + 0.02), (0.36, 0.3, 0.04)))
-    m.add("lrr-cubes", "mirror", "#B7C1CF", merge([disc((0.6 - 0.14 + 0.07 * i, -1.0 - 0.1 + 0.067 * j, fz + 0.042), (0, 0, 1), 0.028, 6) for i in range(5) for j in range(4)]))
+    m.add("lrr-cubes", "mirror", "#B7C1CF", merge([disc((0.6 - 0.14 + 0.07 * i, -1.0 - 0.1 + 0.067 * j, fz + 0.047), (0, 0, 1), 0.028, 6) for i in range(5) for j in range(4)]))
     for sx in (-1, 1):
         p = V(sx * 0.75, 1.0, fz)
         m.add("earth-sensor", "body", DARK, box(p + V(0, 0, 0.06), (0.12, 0.12, 0.12)))
