@@ -23,7 +23,7 @@ CELL = "#2A1E24"
 def build():
     m = Model("jilin1-shipin03")
     m.add("body", "body", WHITE, box((0, 0, 0), (0.8, 0.6, 1.0)))
-    m.add("rails", "body", "#C9CED4", merge([box((sx * 0.405, sy * 0.305, 0), (0.02, 0.02, 1.0)) for sx in (-1, 1) for sy in (-1, 1)]))
+    m.add("rails", "body", "#C9CED4", merge([box((sx * 0.405, sy * 0.305, 0), (0.02, 0.02, 0.98)) for sx in (-1, 1) for sy in (-1, 1)]))
     # the broad face of cells on +Y, and a narrow panel hinged out each side in its plane
     jilin.panel(m, (0, 0.315, 0), (1, 0, 0), (0, 0, -1), 0.78, 0.98, (6, 10), CELL, frame_col=OLIVE, back_col=WHITE, line_col="#A8A070")
     for s in (-1, 1):

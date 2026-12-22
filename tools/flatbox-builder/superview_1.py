@@ -26,7 +26,7 @@ def build():
     m.add("aperture", "mirror", "#1A2230", disc((0.05, 0, 1.14), (0, 0, 1), 0.3, 20))
     m.add("ring", "body", "#C9CED4", torus((0, 0, -0.47), (0, 0, -1), 0.3, 0.025, 24, 4))
     m.add("dome", "body", "#E4E6E3", sphere((0, 0, -0.45), 0.24, 6, 16, top=True, axis=(0, 0, -1)))
-    m.add("side-panel", "body", "#E4E6E3", box((0.1, -0.555, 0.15), (0.6, 0.01, 0.35), faces="y"))
+    m.add("side-panel", "body", "#E4E6E3", box((0.1, -0.585, 0.15), (0.6, 0.02, 0.35), faces="yxXzZ"))
     m.add("ports", "body", "#1C1E22", merge([box((x, -0.57, 0.2), (0.14, 0.04, 0.14)) for x in (-0.05, 0.3)]))
     m.add("whip", "body", "#E4E6E3", frustum((0.45, -0.5, 0.45), (0.5, -0.55, 0.6), 0.03, 0.05, 8))
     tracker(m, (-0.45, 0.45, -0.46), (-0.3, 0.3, -1), up=(1, 0, 0), r=0.04)
