@@ -23,11 +23,9 @@ BX, BY, BZ = 1.8, 1.8, 1.6
 
 def build():
     m = Model(FILE_ID)
-    e.body(m, BX, BY, BZ, faces="xXYz", seed=261, top=FOIL_GOLD)
+    e.body(m, BX, BY, BZ, faces="xXyYz", seed=261, top=FOIL_GOLD)
     for i, z in enumerate((0.45, 0.0, -0.45)):
-        radiator(m, V(0, -BY / 2 - 0.012, z), (0, -1, 0), (1, 0, 0), BX - 0.2, 0.3, nl=4, label="strip")
-    for i, (z, h) in enumerate(((0.7, 0.2), (0.225, 0.15), (-0.225, 0.15), (-0.7, 0.2))):
-        blanket(m, "y-film", V(0, -BY / 2 - 0.012, z), (1, 0, 0), (0, 0, -1), BX, h, FOIL_GOLD, seed=263 + i, cut=0.2, crinkle=0.0, panels=(2, 1))
+        radiator(m, V(0, -BY / 2 - 0.045, z), (0, -1, 0), (1, 0, 0), BX - 0.2, 0.3, nl=4, label="strip")
     top = BZ / 2
     for x, lab in ((-0.38, "vnir"), (0.38, "hsi")):
         hb = V(x, 0.15, top + 0.39)

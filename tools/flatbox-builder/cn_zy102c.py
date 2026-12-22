@@ -23,9 +23,8 @@ BX, BY, BZ = 1.8, 2.0, 1.9
 
 def build():
     m = Model(FILE_ID)
-    e.body(m, BX, BY, BZ, faces="xXYz", seed=251, top=FOIL_GOLD)
-    radiator(m, V(0, -BY / 2 - 0.012, 0.35), (0, -1, 0), (1, 0, 0), 1.0, 0.7, nl=4)
-    blanket(m, "y-film", V(0, -BY / 2 - 0.012, -0.45), (1, 0, 0), (0, 0, -1), BX, BZ - 1.0, FOIL_GOLD, seed=253, cut=0.2, crinkle=0.01, panels=(2, 1))
+    e.body(m, BX, BY, BZ, faces="xXyYz", seed=251, top=FOIL_GOLD)
+    radiator(m, V(0, -BY / 2 - 0.045, 0.35), (0, -1, 0), (1, 0, 0), 1.0, 0.7, nl=4)
     bot = -BZ / 2
     m.add("ring", "body", "#2A2D33", torus(V(0, 0.1, bot - 0.03), (0, 0, -1), 0.42, 0.03, 32, 6))
     top = BZ / 2

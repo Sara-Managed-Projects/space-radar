@@ -25,9 +25,9 @@ BX, BY, BZ = 2.0, 2.0, 2.2
 
 def build():
     m = Model(FILE_ID)
-    e.body(m, BX, BY, BZ, faces="xXYz", seed=241, top=FOIL_SILVER)
-    radiator(m, V(0, -BY / 2 - 0.012, 0.45), (0, -1, 0), (1, 0, 0), BX - 0.3, 0.8, nl=5)
-    radiator(m, V(0, -BY / 2 - 0.012, -0.6), (0, -1, 0), (1, 0, 0), BX - 0.3, 0.6, nl=4)
+    e.body(m, BX, BY, BZ, faces="xXyYz", seed=241, top=FOIL_SILVER)
+    radiator(m, V(0, -BY / 2 - 0.045, 0.45), (0, -1, 0), (1, 0, 0), BX - 0.3, 0.8, nl=5)
+    radiator(m, V(0, -BY / 2 - 0.045, -0.6), (0, -1, 0), (1, 0, 0), BX - 0.3, 0.6, nl=4)
     top = BZ / 2
     # the three-line camera on its frame: nadir upright, forward and backward leaning 22 degrees along Y
     fr = V(-0.2, 0.0, top + 0.06)
