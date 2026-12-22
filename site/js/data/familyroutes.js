@@ -82,5 +82,7 @@ export const FAMILIES = [
   ['khalifasat', 'KhalifaSat', 'dimensions', 0, 'xp8'],
   // GOKTURK 2: TÜBİTAK UZAY and TUSAŞ (Wikipedia); Göktürk-1A next to it is a different, Italian-built craft
   ['gokturk-2', 'Göktürk-2', 'dimensions', 0, 'u46'],
+  // THEOS-2 (T2V): GISTDA's AstroBus-S imager (Wikipedia); THEOS (2008) and the SSTL-built THEOS-2A small satellite are different craft
+  ['theos-2', 'THEOS-2', 'dimensions', 0, '18rk'],
   // models-families-9: end
 ];
