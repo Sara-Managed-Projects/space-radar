@@ -133,7 +133,7 @@ export const GEO_BUS_NORADS = {
 "ds2000:gcat": [
 47202
 ],
-"ekspress-1000:gcat": [
+"ekspress-1000": [
 37951,
 38977,
 38978,
@@ -147,12 +147,10 @@ export const GEO_BUS_NORADS = {
 50002,
 54033
 ],
-"ekspress-2000:gcat": [
+"ekspress-2000": [
 39487,
 40277,
-40345
-],
-"ekspress-2000:gunter": [
+40345,
 42907,
 43432,
 43867,
@@ -326,7 +324,7 @@ export const GEO_BUS_NORADS = {
 44475,
 57213
 ],
-"spacebus-4000:gcat": [
+"spacebus-4000": [
 28526,
 28924,
 29349,
@@ -340,9 +338,7 @@ export const GEO_BUS_NORADS = {
 40617,
 40875,
 42692,
-42814
-],
-"spacebus-4000:wikipedia": [
+42814,
 44307
 ],
 "spacebus-4000b": [
@@ -534,6 +530,10 @@ export const GEO_BUS_DRAWN = {
 "name": "an Airbus Eurostar E3000 satellite",
 "made": "renders"
 },
+"spacebus-4000": {
+"file": "bus-spacebus-4000c.glb",
+"name": "a Thales Alenia Space Spacebus 4000C satellite"
+},
 "spacebus-4000b": {
 "file": "bus-spacebus-4000b.glb",
 "name": "a Thales Alenia Space Spacebus 4000B satellite",
@@ -585,6 +585,14 @@ export const GEO_BUS_DRAWN = {
 "file": "bus-i-2k.glb",
 "name": "an ISRO I-2K satellite",
 "made": "dimensions"
+},
+"ekspress-1000": {
+"file": "bus-ekspress-1000.glb",
+"name": "an ISS Reshetnev Ekspress-1000 satellite"
+},
+"ekspress-2000": {
+"file": "bus-ekspress-2000.glb",
+"name": "an ISS Reshetnev Ekspress-2000 satellite"
 },
 "boeing-601": {
 "file": "bus-boeing-601.glb",
