@@ -2158,6 +2158,28 @@ none was traced, copied or shipped. Built from public references.
 with United Launch Alliance, ArianeGroup and JAXA as the makers. None of them endorses this work.
 <!-- internal #409, batch 3: end -->
 
+<!-- internal #409, batch 9: begin -->
+## 3c-launchers-9. Eight more launchers: Europe's and Korea's small and new rockets (2026-12-22)
+
+Internal issue #409, ninth batch. Eight files built by Space Radar in code (`tools/launch-builder/small_more.py`). The pictures
+listed in each row of `registry/models.yaml` were looked at only; none was traced, copied or shipped. Built from public
+references. Most have not flown: those built from their makers' renders say so on their cards. No lettering, flag or logo is drawn.
+
+| File | What | Pictures from | Size |
+|---|---|---|---|
+| `themis-launch.glb` | Themis: ESA's reusable hop-test stage on four splayed legs, the flat top (not an orbital rocket) | ESA | 30 KB |
+| `hanbit-nano-launch.glb` | HANBIT-Nano: two white stages and the fairing (from the maker's poster) | Artvill | 34 KB |
+| `orbex-prime-launch.glb` | Orbex Prime: black carbon, six engines, the white nose | Orbex; Orbex | 46 KB |
+| `skyrora-xl-launch.glb` | Skyrora XL: the flared aft skirt and strakes, the blue fairing (from the maker's render) | Jim Hartson (Skyrora) | 61 KB |
+| `rfa-one-launch.glb` | RFA One: the stainless first stage, the black bands and fairing, nine Helix (from the maker's render) | Rocket Factory Augsburg | 46 KB |
+| `latitude-zephyr-launch.glb` | Zéphyr: the burgundy first stage, the narrower white second stage (from the maker's render) | Latitude; Latitude | 59 KB |
+| `maia-launch.glb` | Maia: three Prometheus, stowed legs, grid fins, the dark fairing (from a drawing and the maker's render) | Artvill; MaiaSpace | 59 KB |
+| `miura-5-launch.glb` | Miura 5: the white stages, the black engine bay and interstage, the flag bands | Artvill | 58 KB |
+
+**Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
+with ESA and ArianeGroup, Innospace, Orbex, Skyrora, RFA, Latitude, MaiaSpace and PLD Space as the makers. None of them endorses this work.
+<!-- internal #409, batch 9: end -->
+
 <!-- models/cn-gov: begin -->
 ## 3c-cn-gov. Chinese government, science and experimental satellites built in code (2026-12-21)
 

@@ -779,8 +779,10 @@ rockets:
     top: {kind: none}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#C4C8CC", class: measured}
     class: measured
+    model: themis-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["Themis Demonstrator"]
     disputed_height: "ESA 28 m; ArianeGroup 30 m standing on its legs"
     source: "ESA Themis; Wikipedia Themis programme: one Prometheus methalox engine, stainless steel tanks, hop tests at Esrange"
     note: "NOT an orbital launch vehicle. A single-engine hop-test article with no fairing, no payload and no upper stage -- which is why `top: none`. Drawing a fairing on it would be the app asserting a rocket that does not exist."
@@ -795,8 +797,10 @@ rockets:
     top: {kind: fairing, dia_m: 1.4}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#E8EAEC", class: measured}
     class: measured
+    model: hanbit-nano-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["HANBIT-Nano"]
     source: "Wikipedia Innospace HANBIT-NANO: 21.8 m, 1.4 m, one 25-tf hybrid engine (paraffin grain plus LOX), carbon-composite fairing"
     note: "hybrid propulsion, which almost nothing else flying uses."
 
@@ -980,8 +984,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 6, pattern: unknown}
-    livery: unknown
+    livery: {body: "#141414", class: measured}
     class: measured
+    model: orbex-prime-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["Orbex Prime"]
     source: "Wikipedia Prime (rocket), read 2026-11-04: 19 m, 1.45 m for both stages, six gas-generator-cycle engines on the first stage; no strap-on boosters in the infobox"
     note: "the same page says the project was cancelled in February 2026 when Orbex ceased operations; the feed of 2026-09-07 still lists the name. The fairing diameter is not given and is left out."
 
@@ -995,8 +1001,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 9, pattern: unknown}
-    livery: unknown
+    livery: {body: "#E6EEF5", class: measured}
     class: measured
+    model: skyrora-xl-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["Skyrora XL"]
     source: "Skyrora, skyrora.com/skyrora-xl, read 2026-11-04: length 22.7 m, diameter 2.2 m, three stages, 9 x Skyforce engines on the first stage; no strap-on boosters listed"
     note: "the page gives no fairing diameter, so none is written."
 
@@ -1010,8 +1018,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 9, pattern: unknown}
-    livery: unknown
+    livery: {body: "#B5ACA5", class: measured}
     class: measured
+    model: rfa-one-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["RFA One"]
     source: "Wikipedia RFA One, read 2026-11-04: 30 m long, 2 m diameter, three stages, 9 x Helix on the first stage; no strap-on boosters in the infobox"
 
   - id: latitude-zephyr
@@ -1024,8 +1034,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 7, pattern: unknown}
-    livery: unknown
+    livery: {body: "#5A1424", class: measured}
     class: measured
+    model: latitude-zephyr-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["Zéphyr"]
     source: "Latitude, latitude.eu/zephyr, read 2026-11-04: length 30 m, diameter 2 m, two stages, a first-stage cluster of seven Navier Sea Level engines; no strap-on boosters listed"
     note: "the feed spells the name with an accent. The page gives fairing heights (2.3 m and 3.2 m) and no fairing diameter, so none is written."
 
@@ -1055,8 +1067,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 3, pattern: unknown}
-    livery: unknown
+    livery: {body: "#FFFFFF", class: measured}
     class: measured
+    model: maia-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["Maia"]
     source: "Wikipedia Maia (rocket), read 2026-11-04: 50 m, 3.5 m, two stages plus an optional third, 3 x Prometheus on the first stage; no strap-on boosters in the infobox"
     note: "the page gives one diameter and does not say whether it is the body or the fairing, so it is the body's and no fairing diameter is written."
 
@@ -1071,8 +1085,10 @@ rockets:
     boosters: {shape: none, count: 0}
     engines: {count: 5, pattern: unknown}
     stage1_len_m: 26.3
-    livery: unknown
+    livery: {body: "#F4F4F2", class: measured}
     class: measured
+    model: miura-5-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["Miura 5"]
     source: "Wikipedia Miura 5, read 2026-11-04: 35.7 m, 2.0 m, first stage 26.3 m, 5 x TEPREL-C on the first stage; no strap-on boosters in the infobox"
     note: "the page disagrees with itself: its text says one TEPREL-C engine, its infobox says five. Five is used because alicanteplaza.es/pld-space-como-sera-miura-5, read 2026-11-04, says 5 motores TEPREL-C for the first stage. That page gives 34 m and 2 m for the first version, against 35.7 m here; the height is the Wikipedia figure, which cites a post by the maker's chief executive."
 
