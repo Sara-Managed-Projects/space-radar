@@ -31,7 +31,7 @@ def flat_panel(m, label, c, su, sv, cells, back_col, frame_col, thick=0.03):
     """A flat panel in the X-Z plane, its +Y face cells, lines and border cut flush."""
     c = V(c)
     m.add(label + "-back", "body", back_col, box(c, (su, thick, sv), faces="xXzZy"))
-    cm, lm, bm = flush_cells(c + V(0, thick / 2, 0), (1, 0, 0), (0, 0, 1), su, sv, cells, 0.008, 0.03)
+    cm, lm, bm = flush_cells(c + V(0, thick / 2, 0), (0, 0, 1), (1, 0, 0), sv, su, (cells[1], cells[0]), 0.008, 0.03)  # face +Y
     m.add("solar-panel", "solar-panel", CELL, cm)
     m.add(label + "-line", "body", LINE, lm)
     m.add(label + "-frame", "body", frame_col, bm)
@@ -59,12 +59,12 @@ def build():
     # the plate on +Y: copper, a little larger than the box, a dark patch of cells, corner fittings
     PX, PZ = 1.1, 1.4
     py = BY / 2 + 0.03
-    m.add("plate-edge", "body", "#9C5F30", box((0, py, 0), (PX, 0.04, PZ), faces="xXzZY"))
-    cm, lm, bm = flush_cells((0, py + 0.02, 0.15), (1, 0, 0), (0, 0, 1), 0.36, 0.5, (4, 6), 0.008, 0.02)
+    m.add("plate-edge", "body", "#9C5F30", box((0, py, 0), (PX, 0.04, PZ), faces="xXzZy"))
+    cm, lm, bm = flush_cells((0, py + 0.02, 0.15), (0, 0, 1), (1, 0, 0), 0.5, 0.36, (6, 4), 0.008, 0.02)
     m.add("solar-panel", "solar-panel", CELL, cm)
     m.add("plate-line", "body", LINE, merge([lm, bm]))
     for a0, a1, b0, b1 in ((-PX / 2, PX / 2, -PZ / 2, -0.1), (-PX / 2, PX / 2, 0.4, PZ / 2), (-PX / 2, -0.18, -0.1, 0.4), (0.18, PX / 2, -0.1, 0.4)):
-        flib.blanket(m, "plate-foil", ((a0 + a1) / 2, py + 0.02, (b0 + b1) / 2), (1, 0, 0), (0, 0, 1), a1 - a0, b1 - b0, COPPER,
+        flib.blanket(m, "plate-foil", ((a0 + a1) / 2, py + 0.02, (b0 + b1) / 2), (0, 0, 1), (1, 0, 0), b1 - b0, a1 - a0, COPPER,
                      seed=int(a0 * 10 + b0 * 7) + 50, panels=(1, 1), crinkle=0.0, seams=False)
     m.add("fittings", "body", "#D9DBDE", merge([frustum((sx * 0.46, py + 0.026, sz * 0.6), (sx * 0.46, py + 0.1, sz * 0.6), 0.025, 0.02, 8)
                                                 for sx in (-1, 1) for sz in (-1, 1)]))
