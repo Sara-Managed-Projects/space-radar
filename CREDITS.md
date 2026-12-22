@@ -1246,6 +1246,20 @@ maker’s renders; details estimated".
 **Credit line:**
 `3D model: built by Space Radar from Amazon's renders of the stowed satellite and the deployed layout drawn in a published brightness study (built from public references); every size is ours`
 
+### The mega-constellations, second file: Qianfan (2026-12-21, internal #58)
+
+One new file for the 275 satellites of Qianfan (Thousand Sails), built in code (`tools/flatbox-builder/qianfan.py`). No size and
+no photograph is published: the layout is read off two frames of the maker's animation as Chinese television showed it (reprinted
+in a brightness study), the rest from published words; every size is ours. Every picture was LOOKED AT ONLY; no picture is in any
+file. The card says "shape built from published dimensions and the maker’s renders; details estimated".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `qianfan.glb` | Qianfan's flat-panel satellite: a long white plate with gold-wrapped units, two gimballed dishes at one end, one wing of four dark panels at the other | Figure 5 of Mallama and others, arXiv:2409.20432 (two frames of the television animation), looked at only, and its words; China in Space's report of the eighth group and Wikipedia's Qianfan page (words) (read 2026-12-21) | the shape is this project's |
+
+**Credit line:**
+`3D model: built by Space Radar from the maker's animation shown on Chinese television and published words (built from public references); every size is ours`
+
 ## 3b-9. Four more built from dimensions — MetOp, XMM-Newton, TerraSAR-X, StriX (2026-10-13)
 
 The seventh batch: two European craft that had no shape of their own, and two radar satellites
