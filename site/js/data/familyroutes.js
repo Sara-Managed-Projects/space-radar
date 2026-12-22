@@ -745,6 +745,8 @@ export const STAGES = [
   ['inta-nanosat', "INTA Nanosat", 'dimensions', 0, 'lzh 5js'],
   // TU Berlin's TUBiX20 technology satellite (2017); GCAT 18 kg, octagonal cylinder
   ['technosat', "TechnoSat", 'renders', 0, 'x1p'],
+  // AMSAT's 23 cm Microsat cubes of 1990 and 1993 (GCAT bus Microsat, 10 to 12 kg); the catalogue names 22826 ITAMSAT, where GCAT puts ITAMSAT at 22827 and Healthsat 2 at 22826: the catalogue's name is the one shown
+  ['amsat-microsat', "AMSAT Microsat", 'dimensions', 0, 'fru 1u7 1'],
   // MIT Lincoln Laboratory's 1.1 m hollow aluminium radar calibration spheres (1965 and 1971, the second ejected from OV1-21); GCAT bus LCS, 'Sphere', 34-38 kg
   ['lincoln-calibration-sphere', "Lincoln Calibration Sphere", 'dimensions', 0, '11t 345'],
   // Polar Orbiting Passive Atmospheric Calibration Spheres, launched 2013 with CASSIOPE; GCAT bus POPACS, 'Sphere', 0.1 m; POPACS 1 has re-entered
