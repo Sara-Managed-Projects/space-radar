@@ -37,6 +37,14 @@ def build(wings=True):
     m.add("aperture-ring", "body", "#8F97A3", lib.frustum((0, 0, -0.905), (0, 0, -1.02), 0.3, 0.3, 32))
     m.add("aperture-rim", "body", "#B0303A", lib.torus((0, 0, -1.02), (0, 0, 1), 0.3, 0.015, 32, 5))
     m.add("aperture", "body", "#15171C", lib.disc((0, 0, -1.028), (0, 0, -1), 0.27, 32))
+    # the bus's Earth deck: two star trackers with baffles, S-band and GPS patches, a thruster-free reaction-wheel bus's sun sensors
+    for x in (-0.25, 0.25):
+        m.add("star-tracker", "body", "#2A2C31", lib.box((x, 0.25, 0.56), (0.12, 0.12, 0.07)))
+        m.add("tracker-baffle", "body", BLACK, lib.frustum((x, 0.25, 0.595), (x, 0.25, 0.7), 0.04, 0.07, 12, caps=False))
+    for (x, y, col) in ((-0.3, -0.25, WHITE), (0.3, -0.25, "#E6E9EE")):
+        m.add("patch", "body", col, lib.box((x, y, 0.535), (0.12, 0.12, 0.02)))
+    for (x, y) in ((0.0, -0.4), (0.0, 0.4)):
+        m.add("sun-sensor", "body", "#2A2C31", lib.box((x, y, 0.545), (0.06, 0.06, 0.04)))
     m.add("red-cover", "body", "#B0303A", lib.box((-0.25, -0.42, 0.03), (0.12, 0.08, 0.08)))
     # the small blue panel on the -Y face of the housing
     pad(m, (0, -0.417, -0.4), (0, -1, -0.133), (1, 0, 0), 0.45, 0.4, 0.015, "#2B4FA0", "front-panel", role="solar-panel")

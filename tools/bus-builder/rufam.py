@@ -96,7 +96,7 @@ def smallsat_detail(m, size, deck=GOLD, rail="#B9BEC6", seed=0, gps=True, thrust
 
 
 def side_panels(m, size, pl, pw, n=1, z=0.0, cells=(3, 4), cell=CELL, frame=SILVER_D, back=BLACK, sides=(-1, 1)):
-    """Deployed panels hinged at the box's +/-X edges: n panels of pl (along X) x pw (along Z) per side, cells facing +Y, closed backs, hinge blocks."""
+    """Deployed panels hinged at the box's +/-X edges: n panels of pl (along X) x pw (along Z) per side, cells facing +Y, closed backs with substrate tiles and a frame, hinge blocks."""
     sx = size[0]
     for s in sides:
         x = s * (sx / 2 + 0.03)
@@ -106,6 +106,7 @@ def side_panels(m, size, pl, pw, n=1, z=0.0, cells=(3, 4), cell=CELL, frame=SILV
             el, st = flush_field((xc, 0.0125, z), (0, 0, 1), (1, 0, 0), pw, pl, cells[1], cells[0], margin=0.02, gap=0.015)
             m.add("cells", "solar-panel", cell, el)
             m.add("cell-frame", "body", frame, st)
+            panel_back(m, (xc, 0, z), (0, 1, 0), (0, 0, 1), (1, 0, 0), pw, pl, 0.025, max(1, round(pw / 0.5)), max(1, round(pl / 0.5)))
             hx = x + s * (i * (pl + 0.03)) - s * 0.015
             for k in (-1, 1):
                 m.add("hinge", "body", GREY, lib.box((hx, -0.03, z + k * pw * 0.3), (0.03, 0.03, 0.05)))

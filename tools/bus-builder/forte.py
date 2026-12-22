@@ -32,7 +32,7 @@ def build(wings=True):
     truss(m, (0, 0, -0.1), (0, 0, 9.0), w=0.25, bay=0.45, r=0.012, col=ORANGE, label="boom")
     for k in range(9):
         z = 0.5 + k * 0.95
-        m.add("ring", "body", "#9AA1AC", lib.frustum((0, 0, z - 0.06), (0, 0, z + 0.06), 0.3, 0.3, 16, caps=False))
+        m.add("ring", "body", "#9AA1AC", lib.torus((0, 0, z), (0, 0, 1), 0.3, 0.035, 16, 6))
         L = 5.0 * (1 - k / 11)
         a = k * math.pi / 2 % math.pi
         dx, dy = math.cos(a), math.sin(a)
