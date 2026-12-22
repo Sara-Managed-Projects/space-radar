@@ -87,6 +87,8 @@ check(H.blendScale(0, early, 0.3) === early && H.blendScale(trueS, 0, 0.3) === t
   const p = U.tagPlacement(px, stack, wrapped, vw, vh, U.LEADER_PX, U.EDGE_PX, area);
   const clearX = p.side === 'right' ? p.x >= px.x + stack.w / 2 : p.x + wrapped.w <= px.x - stack.w / 2;
   check((p.side === 'right' || p.side === 'left') && clearX, `beside the stack (${p.side}, x ${p.x.toFixed(0)}), not across it`);
+  check(p.vert === 'mid' && Math.abs(p.y + wrapped.h / 2 - px.y) < 1e-9, 'level with the stack\'s middle');
+  check(/\.sr-tag\[data-wrap\] \{\s+box-sizing: border-box;/.test(read('site/css/ui.css')), 'its padding inside the wrapped width, or it overruns the side by it');
   const square = U.tagPlacement(px, stack.h, tag, vw, vh, U.LEADER_PX, U.EDGE_PX, area);
   check(square.side === 'centre', 'as before, round a square as tall as the stack: no side fits, so centred over it');
   check(U.besideWidth({ x: 195 }, 150, vw) === 0, 'no side worth wrapping to: 0, placed as before');
@@ -94,7 +96,7 @@ check(H.blendScale(0, early, 0.3) === early && H.blendScale(trueS, 0, 0.3) === t
   const hsrc = read('site/js/ui/hud.js');
   check(/if \(pad\) _p\.addScaledVector\(cam\.up, lift\);/.test(hsrc) && hsrc.indexOf('if (pad) _p.addScaledVector') < hsrc.indexOf('_view.copy(_p)'), 'the box and the tag from the stack middle, before the projection');
   check(/tagPlacement\(px, stack \|\| \(framing \? side : 0\)/.test(hsrc), 'the tag placed round the drawn stack');
-  check(/\.sr-tag\[data-wrap\] \{\s+white-space: normal;/.test(read('site/css/ui.css')), 'the stylesheet lets a wrapped tag wrap');
+  check(/\.sr-tag\[data-wrap\] \{[^}]*white-space: normal;/.test(read('site/css/ui.css')), 'the stylesheet lets a wrapped tag wrap');
 }
 
 // 3. Wired.

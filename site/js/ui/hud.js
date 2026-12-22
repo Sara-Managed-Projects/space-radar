@@ -111,7 +111,7 @@ export function besideWidth(px, halfX, vw, leader = LEADER_PX, margin = EDGE_PX,
  * `box` is the box's side, or `{ w, h }` for a box that is not square: a launch met low, a stack narrow and tall (padBox), whose
  * tag goes beside it, not above a square as wide as it is tall (public #1775).
  *
- * @returns {{side: 'right'|'left'|'centre', vert: 'up'|'down', x: number, y: number}} x, y: top left
+ * @returns {{side: 'right'|'left'|'centre', vert: 'up'|'down'|'mid', x: number, y: number}} x, y: top left
  */
 export function tagPlacement(px, box, tag, vw, vh, leader = LEADER_PX, margin = EDGE_PX, area = null) {
   const a = area || { left: 0, top: 0, right: vw, bottom: vh };
@@ -136,6 +136,8 @@ export function tagPlacement(px, box, tag, vw, vh, leader = LEADER_PX, margin = 
     vert = fitsUp || !fitsDown ? 'up' : 'down';
     x = side === 'right' ? px.x + halfX + leader : px.x - halfX - leader - w;
     y = vert === 'up' ? px.y - half - leader - h : px.y + half + leader;
+    // A stack taller than its tag (`{ w, h }`): beside its middle, level with it, not off a corner far above or below.
+    if (halfX < half && h < 2 * half) { vert = 'mid'; y = px.y - h / 2; }
   } else {
     side = 'centre';
     const fitsUp = px.y - half - leader - h >= T;

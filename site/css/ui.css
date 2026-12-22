@@ -3259,6 +3259,7 @@ html.sr-trip-mode .sr-scenenote { display: none; }
 
 /* A launch met low: wrapped to the free width beside its stack (ui/hud.js besideWidth, public #1775). */
 .sr-tag[data-wrap] {
+  box-sizing: border-box;
   white-space: normal;
 }
 
@@ -3280,6 +3281,10 @@ html.sr-trip-mode .sr-scenenote { display: none; }
 .sr-tag[data-side='right'][data-vert='down'] .sr-tag__leader { left: 0; top: 0; transform: rotate(-135deg); }
 .sr-tag[data-side='left'][data-vert='up'] .sr-tag__leader { left: 100%; top: 100%; transform: rotate(45deg); }
 .sr-tag[data-side='left'][data-vert='down'] .sr-tag__leader { left: 100%; top: 0; transform: rotate(-45deg); }
+/* Beside a tall stack's middle (a launch met low, ui/hud.js tagPlacement): level, back to the stack's side. */
+.sr-tag[data-vert='mid'] .sr-tag__leader { width: 24px; top: 50%; }
+.sr-tag[data-side='right'][data-vert='mid'] .sr-tag__leader { left: 0; transform: rotate(180deg); }
+.sr-tag[data-side='left'][data-vert='mid'] .sr-tag__leader { left: 100%; }
 /* No room on either side (a big box between two rails): straight up or down from the box's edge. */
 .sr-tag[data-side='centre'] .sr-tag__leader { width: 24px; left: 50%; }
 .sr-tag[data-side='centre'][data-vert='up'] .sr-tag__leader { top: 100%; transform: rotate(90deg); }
