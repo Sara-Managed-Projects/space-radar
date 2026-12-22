@@ -119,5 +119,22 @@ for (const id of ['venera-4', 'venera-5', 'venera-6', 'pioneer-venus-night', 'ma
   check(r && !r.meta.drawn && !r.meta.route, `${id} stays a mark`);
 }
 
+// layers-18: a lander's route names the drawing, not the site (scene/realmodels.js routeTitle). Every routed landing-sites row is titled,
+// labelled and carded by its own row name ("Luna 17 landing site", not "Luna 17's landing stage, Lunokhod 1 gone…"), and its card's
+// drawing line still names the model. The same for the two sites.yaml landers with no `displayName` of their own, Luna 13 and Huygens.
+const { routeTitle } = await mod('scene/realmodels.js');
+const { labelName } = await mod('ui/labels.js');
+const { displayName: cardName } = await mod('ui/cardfacts.js');
+const { drawingLine } = await mod('ui/cards.js');
+const { handKeptSites } = await mod('data/sample.js');
+const titled = [...rec.filter((r) => r.meta.route), ...handKeptSites().filter((r) => ['luna-13', 'huygens'].includes(r.id))];
+check(titled.length >= 15, `the routed landing-sites rows and Luna 13 and Huygens are all checked (${titled.length})`);
+for (const r of titled) {
+  const e = realModelFor(r);
+  const want = r.meta.displayName || r.name;
+  check(e && routeTitle(e) === '' && labelName(r) === want && cardName(r) === want, `${r.id}: label and card title are its own name "${want}" (label "${labelName(r)}", card "${cardName(r)}")`);
+  check(e && drawingLine(r, Date.UTC(2026, 11, 22)).includes(`drawn as ${e.name}`), `${r.id}: its card still says it is drawn as "${e && e.name}"`);
+}
+
 if (problems.length) { console.error('landers layers-4 FAILED:\n  ' + problems.join('\n  ')); process.exit(1); }
 console.log(`landers layers-4 ok: ${Object.keys(FILES).length} files under 20 000 triangles and 14 colours, ${wear.size} landing-sites rows and 4 sites worn by them`);

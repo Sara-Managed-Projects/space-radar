@@ -2406,12 +2406,13 @@ export function padVehicleShown(record, tMs) {
  * REVIEW OF 2026-11-16: 149 satellites in 17 families shared a title, because a family's route name replaced the catalogue's: six GOES were all "GOES weather
  * satellite", 25 Kinéis "Kinéis", LAGEOS 1 and 2 "LAGEOS", and every SL-8 stage "a Kosmos-3M second stage". So a name does not title when it is a class's
  * ("a ...", "an ..."), when the route is `generic`, or when two routes share it; `displayName` always does. Pure.
+ * layers-18: nor a lander's (`build: 'lander'`, a landing-sites row's meta.route too): its name is the drawing ("Luna 17's landing stage, Lunokhod 1 gone…"), the site keeps its own.
  */
 let sharedNames = null;
 export function routeTitle(entry) {
   if (!entry) return '';
   if (entry.displayName) return String(entry.displayName).trim();
-  const name = entry.generic || !entry.name ? '' : String(entry.name).trim();
+  const name = entry.generic || entry.build === 'lander' || !entry.name ? '' : String(entry.name).trim();
   if (!name || /^an? /i.test(name)) return '';
   if (!sharedNames) {
     const seen = new Set();
