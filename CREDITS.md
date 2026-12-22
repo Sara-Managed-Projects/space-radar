@@ -1262,6 +1262,20 @@ Every picture was LOOKED AT ONLY; no picture is in any file. They are routed by 
 
 **Credit line:**
 `3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
+### The families' fifteenth pass (2026-12-22, forge #174)
+
+Four new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`); routed by catalogue number from
+`site/js/data/familyroutes.js`. Etihad-SAT is built from GCAT's size with MBRSC's photographs LOOKED AT ONLY; no picture is in any file.
+For PakTES-1A, KazSTSat and ESEO no picture from a source this project may use could be reached, so they are illustrative forms at
+GCAT's size (made 'form', generic: their cards say so).
+
+| File | What | Figures from | Licence |
+|---|---|---|---|
+| `etihadsat.glb` | MBRSC's Etihad-SAT: a 5 m radar antenna, the bus behind it in copper-coloured blanket, one panel on a post | GCAT (220 kg, 1.0 m, 5.0 m span; CC BY 4.0); MBRSC's photographs, looked at only | this repository's |
+| `paktes1a.glb` | an illustrative form of PakTES-1A: a gold-blanket box, an imager's barrel, a panel each side | GCAT (285 kg, 1.5 m, 1.9 m, 4.0 m span; CC BY 4.0) | this repository's |
+| `kazstsat.glb` | an illustrative form of KazSTSat: a 0.5 m box with cells on its sides | GCAT (110 kg, 0.5 m; CC BY 4.0); SSTL's page (105 kg) | this repository's |
+| `eseo.glb` | an illustrative form of ESEO: a box with cells on its sides and four whips | GCAT (120 kg, 0.7 x 0.6 x 0.6 m; CC BY 4.0) | this repository's |
+
 ### The families' fourteenth pass (2026-12-22, forge #174)
 
 Three new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from published sizes, with the

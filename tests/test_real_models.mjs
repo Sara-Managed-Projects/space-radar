@@ -805,9 +805,13 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }
-  for (const [norad, name, file] of [[58694, 'XPOSAT', 'xposat.glb'], [60454, 'EOS-08', 'eos08.glb'], [60543, 'AWS', 'aws.glb'], [42920, 'FORMOSAT 5', 'formosat5.glb'], [69017, 'EDDA-1', 'planet-pelican.glb'], [43807, 'EU:CROPIS', 'eucropis.glb'], [60507, 'TANAGER-1', 'tanager1.glb'], [40076, 'TDS-1', 'tds1.glb']]) {
+  for (const [norad, name, file] of [[58694, 'XPOSAT', 'xposat.glb'], [60454, 'EOS-08', 'eos08.glb'], [60543, 'AWS', 'aws.glb'], [42920, 'FORMOSAT 5', 'formosat5.glb'], [69017, 'EDDA-1', 'planet-pelican.glb'], [43807, 'EU:CROPIS', 'eucropis.glb'], [60507, 'TANAGER-1', 'tanager1.glb'], [40076, 'TDS-1', 'tds1.glb'], [63226, 'ETIHAD-SAT', 'etihadsat.glb']]) {
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
+  }
+  for (const [norad, name, file] of [[43529, 'PAKTES-1A', 'paktes1a.glb'], [43783, 'KAZSTSAT', 'kazstsat.glb'], [43792, 'ESEO', 'eseo.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.made === 'form' && !!got.generic, `${name} (${norad}) wears the illustrative ${file}, made 'form' and generic (${JSON.stringify(got)})`);
   }
   const theos = realModelFor(sat(33396, 'THEOS'));
   check(theos && theos.file === 'theos.glb' && theos.made === 'form' && !!theos.generic, `THEOS (33396) wears the illustrative theos.glb, made 'form' and generic (${JSON.stringify(theos)})`);

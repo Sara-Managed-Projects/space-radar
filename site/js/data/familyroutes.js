@@ -314,4 +314,14 @@ export const FAMILIES = [
   // SSTL's TechDemoSat-1 (2014)
   ['tds1', 'TechDemoSat-1', 'dimensions', 0, 'ux8'],
   // models-families-14: end
+  // models-families-15: begin -- forge #174, the families' fifteenth pass
+  // MBRSC's Etihad-SAT (2025), the UAE's first radar satellite, with Satrec Initiative
+  ['etihadsat', 'Etihad-SAT', 'dimensions', 0, '1csa'],
+  // SUPARCO's PakTES-1A (2018): no usable picture, so an illustrative form at GCAT's size
+  ['paktes1a', 'a PakTES-1A satellite', 'form', 1, 'xl5'],
+  // SSTL's and Ghalam's KazSTSat (2018): no usable picture, so an illustrative form at GCAT's size
+  ['kazstsat', 'a KazSTSat satellite', 'form', 1, 'xs7'],
+  // ESA's ESEO (2018): no usable picture reachable, so an illustrative form at GCAT's size
+  ['eseo', 'an ESEO satellite', 'form', 1, 'xsg'],
+  // models-families-15: end
 ];
