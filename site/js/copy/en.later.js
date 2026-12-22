@@ -565,7 +565,7 @@ Object.assign(COPY, {
     lead: 'Where things are, and how they move, is measured or computed. How they look comes from three kinds of picture.',
     kinds: [
       ['A 3D model', 'The nebulae and galaxies are 3D models built from published measurements, their light taken from telescope photographs (long exposures); one without a model yet is a soft glow of its size. To the eye the same gas is a faint grey glow. A card can show the photograph beside its model.'], // 0078 r14-neb-b
-      ['A map on a model', 'Planets and moons are globes wearing maps made from spacecraft pictures, some of them smoothed by an artist. Spacecraft are 3D models, most from NASA\u2019s published files. The light on them is computed for the moment shown.'],
+      ['A map on a model', 'Planets and moons are globes wearing maps made from spacecraft pictures, some of them smoothed by an artist. Spacecraft are 3D models: NASA\u2019s published files where they exist, and our own builds from published measurements and pictures. Each card says which. The light on them is computed for the moment shown.'],
       ['An artist\u2019s impression', 'Nobody has seen the surface of a planet of another star. Those faces are imagined from a measured size and temperature, and their cards say so.'],
     ],
     foot: 'Sizes and distances are sometimes changed so that a thing can be seen at all. Where they are, the card or the picture says so.',

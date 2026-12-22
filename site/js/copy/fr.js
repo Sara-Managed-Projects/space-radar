@@ -2395,7 +2395,7 @@ export const COPY = {
       ],
       [
         "Une carte sur un modèle",
-        "Les planètes et les lunes sont des globes habillés de cartes faites à partir d’images de sondes, certaines lissées par un artiste. Les engins spatiaux sont des modèles 3D, la plupart tirés de fichiers publiés par la NASA. La lumière qui les éclaire est calculée pour le moment affiché."
+        "Les planètes et les lunes sont des globes habillés de cartes faites à partir d’images de sondes, certaines lissées par un artiste. Les engins spatiaux sont des modèles 3D : les fichiers publiés par la NASA quand ils existent, et nos propres modèles construits d’après des mesures et des images publiées. Chaque fiche dit lequel. La lumière qui les éclaire est calculée pour le moment affiché."
       ],
       [
         "Une vue d’artiste",

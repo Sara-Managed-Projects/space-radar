@@ -2729,6 +2729,136 @@ copied or shipped. Built from public references. No lettering, flag or logo is d
 | `jamx01.glb` | a gold cube with two wings, navigation lights and amateur whips: the kind of thing, every detail ours | photographs or pictures, looked at only: IARU satellite frequency coordination, JAMX01; GCAT satcat, JAMX01 row (span 1.0 m) | 26 KB |
 <!-- models/smallsat: end -->
 
+<!-- internal #409, batch 5: begin -->
+## 3c-launchers-5. Atlas V N22 and 551, PSLV XL and CA, LVM3, GSLV Mk II, SSLV, Vega-C (2026-12-22)
+
+Internal issue #409, fifth batch. Eight files built by Space Radar in code with three new builders (`tools/launch-builder/atlas.py`,
+`tools/launch-builder/isro.py`, `tools/launch-builder/vega.py`), from the makers' figures as Wikipedia and Launch Library 2 give them,
+NASA's and ESA's photographs and a scale model on Wikimedia Commons, and the vehicle pictures in ISRO's own mission brochures.
+No lettering, flag or logo is drawn. The pictures listed in each row of `registry/models.yaml` were looked at only; none was traced, copied or shipped. Built from public references.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `atlas-v-n22-launch.glb` | Atlas V N22: the tan core, two solid boosters, the Centaur section and Starliner | ULA's and Wikipedia's figures; NASA's pad photographs (public domain) | 65 KB |
+| `atlas-v-551-launch.glb` | Atlas V 551: five GEM 63 boosters, the 5.4 m long fairing | ULA's and Launch Library 2's figures; NASA's pad photograph of the core (public domain) | 92 KB |
+| `pslv-xl-launch.glb` | PSLV XL: six strap-ons, the maroon ribbed sections, the SITVC tanks | Wikipedia's figures; ISRO's PSLV-C62 brochure and a pad photograph (GODL-India) | 127 KB |
+| `pslv-ca-launch.glb` | PSLV-CA: the core alone | Wikipedia's figures; ISRO's PSLV-C62 brochure (GODL-India) | 69 KB |
+| `lvm3-launch.glb` | LVM3: two S200 boosters, the black equipment bay, the 5 m fairing | Wikipedia's figures; ISRO's LVM3-M6 brochure and a pad photograph (GODL-India) | 91 KB |
+| `gslv-mk2-launch.glb` | GSLV Mk II: four liquid strap-ons, the black interstages, the 3.4 m fairing | Wikipedia's figures; ISRO's GSLV-F17 brochure and a pad photograph (GODL-India) | 81 KB |
+| `sslv-launch.glb` | SSLV: the blue bands, the lattice interstage, the red aft skirt and fins | Wikipedia's figures; ISRO's SSLV-D3 brochure (GODL-India) | 60 KB |
+| `vega-c-launch.glb` | Vega-C: the P120C, the narrower upper stages, the 3.3 m fairing | ESA's and Wikipedia's figures; a scale model photographed by Pline (CC BY-SA 4.0) and an ESA launch picture (CC BY-SA 3.0 IGO) | 50 KB |
+
+**Credit lines:** `3D model: built by Space Radar from ULA's and Boeing's published dimensions and public pictures (built from public
+references)`; `3D model: built by Space Radar from ISRO's published dimensions and public pictures (built from public references)`;
+`3D model: built by Space Radar from ESA's and Avio's published dimensions and public pictures (built from public references)`.
+None of the makers endorses this work.
+<!-- internal #409, batch 5: end -->
+<!-- internal #409, batch 6: begin -->
+## 3c-launchers-6. Nine more launchers: Japan, Korea and China's small and new rockets (2026-12-22)
+
+Internal issue #409, sixth batch. Nine files built by Space Radar in code (`tools/launch-builder/asia_more.py`, on the batch 2
+builders). The pictures listed in each row of `registry/models.yaml` were looked at only; none was traced, copied or shipped.
+Built from public references. Epsilon S has not flown: it is built from JAXA's own drawing and figures, and its row says so.
+No lettering, flag or logo is drawn.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `epsilon-s-launch.glb` | Epsilon S: the SRB-3 first stage, the exposed upper stages, the short fairing (not yet flown) | JAXA's figures and its side drawing; Commons photographs by 海人 (CC BY-SA 4.0) and Blervis (CC BY 4.0) | 42 KB |
+| `kuaizhou-1a-launch.glb` | Kuaizhou-1A: three solid stages and the liquid fourth under a short fairing, the dark green bands | Wikipedia's figures; China News Service's photograph (CC BY 4.0) | 39 KB |
+| `kuaizhou-11-launch.glb` | Kuaizhou-11: the 2.2 m solid stages, the grey band, the fairing and its nose spike | China Daily's and Wikipedia's figures; China News Service's photograph (CC BY 4.0) | 36 KB |
+| `ceres-1-launch.glb` | Ceres-1: four stages on 1.4 m, the red bands, the small base fins | Wikipedia's figures; China News Service's photograph (CC BY 4.0) | 39 KB |
+| `zhuque-2-launch.glb` | Zhuque-2: four TQ-12 and four fins, the side fairings, the inline fairing | Wikipedia's and Launch Library 2's figures; Shujianyang's render (CC BY-SA 4.0) | 62 KB |
+| `zhuque-2e-launch.glb` | Zhuque-2E: the 4.2 m fairing on its boat-tail, the ribbed interstage | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) | 73 KB |
+| `long-march-5b-launch.glb` | Long March 5B: the Long March 5 core and boosters under the long 5.2 m fairing, no second stage | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0); the Long March 5 file's own sources | 153 KB |
+| `long-march-12a-launch.glb` | Long March 12A: seven engines, four stowed legs and T-tail fins, the interstage fins, the 4.2 m fairing | Wikipedia's figures; China Daily's launch photograph, looked at only | 88 KB |
+| `nuri-launch.glb` | Nuri (KSLV-II): four KRE-075, the 3.5 m first stage stepping to 2.6 m, the interstage pods | Wikipedia's figures; a replica photographed by ImpMK (CC0) and KARI's renders (KOGL Type 1) | 70 KB |
+
+**Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
+with JAXA and IHI Aerospace, ExPace, Galactic Energy, LandSpace, CALT, SAST and KARI as the makers. None of them endorses this work.
+<!-- internal #409, batch 6: end -->
+<!-- internal #409, batch 7: begin -->
+## 3c-launchers-7. Eight more launchers: Delta IV Heavy, Proton-M, Angara, Minotaur, Alpha Block 2 and the Vulcan VC6L (2026-12-22)
+
+Internal issue #409, seventh batch. Eight files built by Space Radar in code (`tools/launch-builder/heavy_more.py`, and
+`vulcan.py` for the VC6L). The pictures listed in each row of `registry/models.yaml` were looked at only; none was traced,
+copied or shipped. Built from public references. Firefly Alpha Block 2 has not flown: its stations are Block 1's, stretched
+as Firefly published. No lettering, flag or logo is drawn.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `vulcan-vc6l-launch.glb` | Vulcan Centaur with six GEM 63XL and the long fairing | as the VC4L: ULA's and Wikipedia's figures; NASA's and the U.S. Space Force's photographs (public domain) | 165 KB |
+| `delta-iv-heavy-launch.glb` | Delta IV Heavy: three orange Common Booster Cores, the white second stage and 5 m fairing | Wikipedia's figures; Tomáš Hruška's scale drawing (public domain) | 71 KB |
+| `proton-m-launch.glb` | Proton-M: the silver core with six outboard tanks, the lattice interstage, the 4.35 m fairing | Wikipedia's figures; photographs by alexpgp (CC BY-SA 2.0) and Pavel Kolotilov (CC BY-SA 3.0) | 76 KB |
+| `angara-a5-launch.glb` | Angara A5: five URM-1 with black aft ends, the wider URM-2, the fairing | Wikipedia's figures; Niklitov's photograph of a model (CC BY-SA 4.0) and Andrei Morgunov's launch photograph (CC BY 4.0) | 56 KB |
+| `angara-12-launch.glb` | Angara 1.2: one URM-1 and the wider URM-2 under the fairing | Wikipedia's figures; as the Angara A5 | 35 KB |
+| `minotaur-i-launch.glb` | Minotaur I: the olive Minuteman first stage, the tan SR19, the white upper stages and fairing | Wikipedia's figures; NASA's photograph (public domain) | 46 KB |
+| `minotaur-iv-launch.glb` | Minotaur IV: four white solid stages, the 2.34 m fairing | Wikipedia's figures; the U.S. Space Force's photograph (public domain) | 28 KB |
+| `firefly-alpha-launch.glb` | Firefly Alpha Block 2: four Reaver, the dark interstage band, the white finish | Firefly's figures and its Flight 7 photograph, looked at only | 57 KB |
+
+**Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
+with United Launch Alliance, Khrunichev, Northrop Grumman and Firefly Aerospace as the makers. None of them endorses this work.
+<!-- internal #409, batch 7: end -->
+<!-- internal #409, batch 8: begin -->
+## 3c-launchers-8. Nine more launchers: new and reusable rockets (2026-12-22)
+
+Internal issue #409, eighth batch. Nine files built by Space Radar in code (`tools/launch-builder/new_more.py`). The pictures
+listed in each row of `registry/models.yaml` were looked at only; none was traced, copied or shipped. Built from public
+references. Neutron, Terran R, Gravity-2 and Hyperbola-3 are built from their makers' own renders, and their cards say so;
+the Long March 10 from its museum mockup. No lettering, flag or logo is drawn.
+
+| File | What | Pictures from | Size |
+|---|---|---|---|
+| `neutron-launch.glb` | Neutron: the 7 m base tapering to 5 m, the Hungry Hippo fairing, four leg fins, nine Archimedes (not yet flown; from the maker's render) | CaglayanKutay, after Rocket Lab | 57 KB |
+| `terran-r-launch.glb` | Terran R: the silver body with its black engine section, legs, strakes, grid fins and gold rings (not yet flown; from the maker's render) | Relativity Space | 92 KB |
+| `spectrum-launch.glb` | Spectrum: the dark stages, the white skirt and interstage, nine Aquila | Flight Atlas | 61 KB |
+| `long-march-10-launch.glb` | Long March 10: three 5 m bodies, the boosters' cones and fins, the escape tower (not yet flown; from the museum mockup) | Shujianyang | 79 KB |
+| `gravity-1-launch.glb` | Gravity-1: the hammerhead fairing, the narrow upper stage, four short strap-ons | China News Service | 78 KB |
+| `gravity-2-launch.glb` | Gravity-2: the single reusable core, legs, navy grid fins, the 5.2 m fairing (not yet flown; from the maker's render) | Orienspace | 90 KB |
+| `kinetica-1-launch.glb` | Kinetica-1: four white solid stages, the ribbed rings, the narrow upper module | CAS Space | 50 KB |
+| `hyperbola-3-launch.glb` | Hyperbola-3: the 77.8 m stack, legs, grid fins, the 5.2 m fairing (from the maker's renders) | i-Space | 86 KB |
+| `nebula-1-launch.glb` | Nebula-1: the blue engine bay and tapered interstage, grid fins, nine Thunder-R in a 3 x 3 grid | China in Space | 62 KB |
+
+**Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
+with Rocket Lab, Relativity Space, Isar Aerospace, CALT, Orienspace, CAS Space, i-Space and Deep Blue Aerospace as the makers. None of them endorses this work.
+<!-- internal #409, batch 8: end -->
+<!-- internal #409, batch 9: begin -->
+## 3c-launchers-9. Eight more launchers: Europe's and Korea's small and new rockets (2026-12-22)
+
+Internal issue #409, ninth batch. Eight files built by Space Radar in code (`tools/launch-builder/small_more.py`). The pictures
+<!-- internal #409, batch 10: begin -->
+## 3c-launchers-10. Eight more launchers: the newcomers and test vehicles (2026-12-22)
+
+Internal issue #409, tenth batch. Eight files built by Space Radar in code (`tools/launch-builder/newcomer_more.py`). The pictures
+listed in each row of `registry/models.yaml` were looked at only; none was traced, copied or shipped. Built from public
+references. Most have not flown: those built from their makers' renders say so on their cards. No lettering, flag or logo is drawn.
+
+| File | What | Pictures from | Size |
+|---|---|---|---|
+| `themis-launch.glb` | Themis: ESA's reusable hop-test stage on four splayed legs, the flat top (not an orbital rocket) | ESA | 30 KB |
+| `hanbit-nano-launch.glb` | HANBIT-Nano: two white stages and the fairing (from the maker's poster) | Artvill | 34 KB |
+| `orbex-prime-launch.glb` | Orbex Prime: black carbon, six engines, the white nose | Orbex; Orbex | 46 KB |
+| `skyrora-xl-launch.glb` | Skyrora XL: the flared aft skirt and strakes, the blue fairing (from the maker's render) | Jim Hartson (Skyrora) | 61 KB |
+| `rfa-one-launch.glb` | RFA One: the stainless first stage, the black bands and fairing, nine Helix (from the maker's render) | Rocket Factory Augsburg | 46 KB |
+| `latitude-zephyr-launch.glb` | Zéphyr: the burgundy first stage, the narrower white second stage (from the maker's render) | Latitude; Latitude | 59 KB |
+| `maia-launch.glb` | Maia: three Prometheus, stowed legs, grid fins, the dark fairing (from a drawing and the maker's render) | Artvill; MaiaSpace | 59 KB |
+| `miura-5-launch.glb` | Miura 5: the white stages, the black engine bay and interstage, the flag bands | Artvill | 58 KB |
+
+**Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
+with ESA and ArianeGroup, Innospace, Orbex, Skyrora, RFA, Latitude, MaiaSpace and PLD Space as the makers. None of them endorses this work.
+<!-- internal #409, batch 9: end -->
+| `eris-block-1-launch.glb` | Eris Block 1: the white stack, the taper from 2 m to 1.5 m, four Sirius | Gilmour Space Technologies; Gilmour Space Technologies | 42 KB |
+| `zero-launch.glb` | ZERO: the silver first stage, the black aft section, interstage, second stage and fairing (not yet flown; from the maker's renders) | Interstellar Technologies; Interstellar Technologies | 71 KB |
+| `stoke-nova-launch.glb` | Nova: the steel first stage and its legs, the white tapered second stage on its heat shield, the metal fairing (not yet flown; from the maker's renders) | Stoke Space; Stoke Space | 87 KB |
+| `long-march-10a-launch.glb` | Long March 10A: the single 5 m core, grid fins and capture hooks, Mengzhou's shroud and escape tower (second stage estimated) | Shujianyang; Shujianyang | 50 KB |
+| `astra-rocket-4-launch.glb` | Astra Rocket 4: silver, two engines, the white band and fairing (not yet flown; from the maker's pictures) | Astra; Astra | 40 KB |
+| `gaganyaan-tv-d1-launch.glb` | Gaganyaan's abort-test booster: one stage with four fins, the crew-escape fairing, its escape motors and tower | Indian Space Research Organisation; Indian Space Research Organisation | 56 KB |
+| `callisto-launch.glb` | Callisto: the reusable-stage demonstrator on its four legs, four fins, the dark nose (not yet flown; from DLR's render) | DLR; Artvill | 31 KB |
+| `hyimpulse-sl1-launch.glb` | SL1: the square aft section and flare, the white stack (not yet flown; shape estimated) | Alpha2221; HyImpulse | 41 KB |
+
+**Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
+with Gilmour Space, Interstellar Technologies, Stoke Space, CALT, Astra, ISRO, CNES/DLR/JAXA and HyImpulse as the makers. None of them endorses this work.
+<!-- internal #409, batch 10: end -->
+
 <!-- models/cn-gov: begin -->
 ## 3c-cn-gov. Chinese government, science and experimental satellites built in code (2026-12-21)
 
@@ -2846,6 +2976,43 @@ traced, copied or shipped. Built from public references. Where nothing shows a c
 | `xingchi-1-form.glb` | an illustrative form: a 0.3 x 0.3 x 0.5 m bus in black film, a small camera, two single-panel wings | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 31 KB |
 | `jiaotong-vdes-form.glb` | an illustrative form: a 0.6 x 0.5 x 0.5 m bus in gold film, crossed VHF antennas, a patch, two single-panel wings | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 30 KB |
 | `aomen-kexue-1-form.glb` | an illustrative form: a 1.0 x 1.0 x 1.5 m bus in gold film, a folding boom with two magnetometer heads, two wings of two panels | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 33 KB |
+| `zy-2c-form.glb` | an illustrative form: a 2.0 x 1.8 x 1.8 m bus in gold film, a large camera and an instrument box, one wing of three panels | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 34 KB |
+| `tansat-form.glb` | an illustrative form: a 1.5 x 1.5 x 1.8 m bus in gold film, a spectrometer box and an imager barrel, two wings of two panels | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 35 KB |
+| `sdgsat-1-form.glb` | an illustrative form: a 1.0 x 1.0 x 2.0 m bus in gold film, three instrument barrels, one wing of two panels | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 33 KB |
+| `hongyun-1-form.glb` | an illustrative form: a 0.6 x 0.6 x 1.5 m bus in gold film, a phased-array face, two wings of two panels | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 32 KB |
+| `taiji-1-form.glb` | an illustrative form: a 0.6 x 0.6 x 1.0 m bus in gold film, side thruster clusters, an optical window, two wings of two panels | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 33 KB |
+| `yinhe-1-form.glb` | an illustrative form: a 1.0 x 1.0 x 1.2 m bus in gold film, a phased-array face, one wing of three panels | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 33 KB |
+| `chase-form.glb` | an illustrative form: a 1.2 x 1.0 x 2.0 m bus in gold film, a solar telescope on the sunward side, two wings of two panels | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 34 KB |
+| `haishao-1-form.glb` | an illustrative form: a 1.0 m bus in gold film, a camera and an instrument box, one wing of three panels | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 32 KB |
+| `goumang-form.glb` | an illustrative form: a 1.4 x 1.2 x 1.4 m bus in gold film, a lidar telescope and two imager barrels, two single-panel wings | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 35 KB |
+| `beijing-3b-form.glb` | an illustrative form: a hexagonal 2.0 x 3.0 m bus in gold film, a large camera, one wing of three panels | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 30 KB |
+| `cn-pico-box-form.glb` | an illustrative form: a 0.2 m cube with cells on four walls, a frame, a small camera and whips | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 11 KB |
+| `cn-smallsat-50kg-form.glb` | an illustrative form: a 0.4 x 0.4 x 0.6 m bus in black film, a camera and patch, two single-panel wings | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 31 KB |
+| `beijing-1-form.glb` | an illustrative form: a 0.9 x 0.8 x 0.9 m box with cells on its walls, two cameras, a patch | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 30 KB |
+| `longjiang-3-form.glb` | an illustrative form: a 1.0 x 1.0 x 1.4 m box in gold film with body cells, a camera and patch | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 31 KB |
+| `qiankun-1-form.glb` | an illustrative form: a flat 1.4 x 0.5 x 1.4 m box in gold film with body cells, a camera and patch | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 31 KB |
+| `dear-5-form.glb` | an illustrative form: a 1.0 m bus in gold film, a camera and patch plate, two wings of two panels | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 34 KB |
+| `shikongxing-form.glb` | an illustrative form: a 0.5 m cube in black film with body cells, a GNSS patch and small camera | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 29 KB |
+| `naxing-3-form.glb` | an illustrative form: a 0.4 m cube in silver film with body cells, a small camera and patch | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 29 KB |
+| `jtsy-form.glb` | an illustrative form: a 1.0 x 0.5 x 1.0 m box in gold film with body cells, a patch plate and horn | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 29 KB |
+| `tianyan-16-form.glb` | an illustrative form: a 0.9 x 0.9 x 1.0 m bus in gold film, a camera and horn, two wings of two panels | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 33 KB |
+| `lingqiao-form.glb` | an illustrative form: a 0.8 x 0.8 x 1.0 m box in gold film, two short wings, a patch plate, a horn and whips | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 31 KB |
+| `bnu-1-form.glb` | an illustrative form: a 0.22 x 0.34 x 0.3 m bus in black film, two single-panel wings, a small camera | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 31 KB |
+| `taurus-1-form.glb` | an illustrative form: a 3U cube with cells on its walls and a 1.0 m square sail on four booms | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 9 KB |
+| `beijing-3-form.glb` | an illustrative form: a 2.0 m box in gold film, a large camera barrel, two wings of three panels | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 38 KB |
+| `tianping-2a-form.glb` | an illustrative form: a 0.4 m cube in silver film, two single-panel wings, laser retroreflectors and a patch | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 30 KB |
+| `xingyun-vdes-form.glb` | an illustrative form: a 1.0 x 1.0 x 1.5 m bus in gold film, two wings, crossed VHF dipoles and a patch | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 31 KB |
+| `enshi-form.glb` | an illustrative form: a 0.2 x 0.12 x 0.3 m box in black film, two single-panel wings, a small camera | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 31 KB |
+| `yinhe-8-form.glb` | an illustrative form: a flat 3.4 x 1.8 x 0.3 m body with a phased-array face and one long wing | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 33 KB |
+| `hongkou-fuxing-form.glb` | an illustrative form: a 0.4 x 0.4 x 0.5 m bus in gold film, two single-panel wings, a patch and a horn | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 30 KB |
+| `cx-26-form.glb` | an illustrative form: a 5.0 x 4.0 x 7.0 m box in gold film, two wings of three large panels, trackers and a small dish; no payload is drawn | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 55 KB |
+| `qingzhou-proto-form.glb` | an illustrative form: a 3.5 m wide, 5 m long cylinder with ten cell panels, ribs, radiators, RCS quads, a docking cone and ring, an engine | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 39 KB |
+| `xzc-01-form.glb` | an illustrative form: a 1.0 m wide, 0.5 m tall cylinder with a cell band, a patch, a camera and whips | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 14 KB |
+| `tianshi-01-form.glb` | an illustrative form: a 1.0 x 0.5 x 1.0 m box in gold film with body cells, a patch and whips | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 28 KB |
+| `tee-01b-form.glb` | an illustrative form: a 0.9 x 0.9 x 1.0 m box in black film with body cells, a camera barrel and an X-band horn | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 31 KB |
+| `dtc-test-form.glb` | an illustrative form: a flat 3.0 x 1.6 x 0.3 m body with a large phased-array face and one long wing | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 35 KB |
+| `yt-pkm-form.glb` | an illustrative form: a 2.5 m wide stage: skirt, deck, four tanks, truss, avionics, engine bell and thrusters | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 25 KB |
+| `yaogan-military-form.glb` | an illustrative form: an assumed mid-size satellite, a 1.2 x 1.2 x 1.4 m box, a round aperture and a horn, two 3-panel wings | an illustrative form from published facts; no picture of the craft: Yaogan (Wikipedia list of Yaogan satellites) | 35 KB |
 
 **Credit lines:** `3D model: built by Space Radar from published dimensions and public references`, naming each row's sources in
 `registry/models.yaml`. None of the operators or makers endorses this work.
