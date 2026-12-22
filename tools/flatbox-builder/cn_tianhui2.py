@@ -13,6 +13,7 @@ antennas (a horn and patches on +-Y), the wings' two 1.0 x 1.1 m panels each, tr
 """
 import flib
 from flib import *  # noqa: F401,F403
+import cn_clear  # noqa: E402
 
 FILE_ID = "tianhui-2-form"
 BX, BY, BZ = 1.3, 1.3, 1.3
@@ -28,14 +29,14 @@ def build():
     m = Model(FILE_ID)
     bc = V(0, 0, BZ / 2)
     m.add("structure", "body", DARK, box(bc, (BX - 0.02, BY - 0.02, BZ - 0.02)))
-    blanket_box(m, "blanket", bc, (BX, BY, BZ), FOIL_SILVER, faces="xXz", seed=14, cut=0.2, crinkle=0.016)
+    blanket_box(m, "blanket", bc, (BX, BY, BZ), FOIL_SILVER, faces="xXz", seed=14, cut=0.2, crinkle=0.012)
     # the pale painted panels on +-Y (the still's pale bodies), with radiator lines
     for s in (-1, 1):
         m.add("side-panel", "body", WHITE, box((0, s * BY / 2, BZ / 2), (BX, 0.02, BZ)))
         m.add("side-lines", "body", GREY, merge([box((-BX / 2 + BX * k / 4, s * (BY / 2 + 0.012), BZ / 2), (0.012, 0.008, BZ - 0.1)) for k in range(1, 4)]))
-    e = 0.035
-    rails = [box((sx * BX / 2, sy * BY / 2, BZ / 2), (e, e, BZ + e)) for sx in (-1, 1) for sy in (-1, 1)]
-    rails += [box((sx * BX / 2, 0, z), (e, BY + e, e)) for sx in (-1, 1) for z in (0, BZ)]
+    e = 0.07
+    rails = [cn_clear.rail((sx * BX / 2, sy * BY / 2, BZ / 2), (e, e, BZ + e)) for sx in (-1, 1) for sy in (-1, 1)]
+    rails += [cn_clear.rail((sx * BX / 2, 0, z), (e, BY + e, e)) for sx in (-1, 1) for z in (0, BZ)]
     m.add("frame", "body", GREY, merge(rails))
     # THE RADAR: a plate 3.2 x 1.0 m on the Earth face, long along the flight, tilted 15 degrees to -X (side-looking), on a frame
     tilt = math.radians(15)
@@ -71,6 +72,7 @@ def build():
     for sgn in (-1, 1):
         array_wing(m, sgn, sgn * BX / 2, 2, 1.0, 1.1, (4, 4), yoke=0.35, cell_col=CELL, frame_col="#2A2D33", back_col=DARK,
                    line_col="#9AA3B2", z=BZ * 0.45, gap=0.04)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#9AA1AB"): GREY, (None, "#C9C6BC"): WHITE,
                        (None, "#9AA3B2"): GREY, (None, "#1A2230"): CELL})
 

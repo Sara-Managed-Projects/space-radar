@@ -24,13 +24,13 @@ YELLOW = ("#D9B23A", "#CFA632", "#E2BE48")
 def build():
     m = Model(FILE_ID)
     zt = BZ / 2
-    m.add("structure", "body", DARK, box(V(0, 0, 0), (BX - 0.03, BY - 0.03, BZ - 0.03)))
+    m.add("structure", "body", DARK, box(V(0, 0, 0), (BX - 0.06, BY - 0.06, BZ - 0.06)))
     blanket_box(m, "foil", V(0, 0, 0), (BX, BY, BZ), YELLOW, faces="xXyYzZ", seed=5, cut=0.15, crinkle=0.02, panels=(2, 2))
     # the Earth face: dark slot windows (COCTS, CZI, UVI) and the white square window (SCS), an AIS stub
     m.add("slot", "body", APER, merge([box(V(x, y, zt + 0.03), (w, 0.07, 0.02)) for (x, y, w) in ((-0.2, 0.3, 0.45), (0.15, 0.05, 0.5), (-0.1, -0.2, 0.35), (0.25, -0.35, 0.3))]))
     m.add("slot-hood", "foil", YELLOW[1], merge([box(V(x, y + 0.06, zt + 0.06), (w, 0.03, 0.08)) for (x, y, w) in ((-0.2, 0.3, 0.45), (0.15, 0.05, 0.5))]))
     m.add("scs-window", "body", WHITE, box(V(-0.3, 0.0, zt + 0.03), (0.22, 0.22, 0.02)))
-    m.add("scs-frame", "body", DARK, box(V(-0.3, 0.0, zt + 0.025), (0.26, 0.26, 0.015)))
+    m.add("scs-frame", "body", DARK, box(V(-0.3, 0.0, zt + 0.02), (0.26, 0.26, 0.015)))
     m.add("ais", "body", WHITE, rod(V(0.45, 0.4, zt), V(0.45, 0.4, zt + 0.35), 0.012, 5))
     # side windows on +Y (the render's dark bars on the near face)
     m.add("side-slot", "body", APER, merge([box(V(x, BY / 2 + 0.02, z), (w, 0.02, 0.06)) for (x, z, w) in ((-0.1, 0.35, 0.5), (0.1, 0.0, 0.4), (-0.15, -0.3, 0.45))]))

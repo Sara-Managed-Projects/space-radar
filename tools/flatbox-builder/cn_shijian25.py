@@ -31,13 +31,13 @@ def build():
     m.add("structure", "foil", k.GOLD, (body[0] @ rot8.T, body[1]))
     # crinkled blanket over the front and back faces
     for sgn in (-1, 1):
-        k.flib.blanket(m, "blanket", V(0, sgn * (DY / 2 + 0.015), 0), (1, 0, 0) if sgn < 0 else (0, 0, 1), (0, 0, 1) if sgn < 0 else (1, 0, 0),
-                       2.0, 2.0, k.flib.FOIL_GOLD, seed=90 + sgn, cut=0.22, crinkle=0.02)
+        k.flib.blanket(m, "blanket", V(0, sgn * (DY / 2 + 0.03), 0), (1, 0, 0) if sgn < 0 else (0, 0, 1), (0, 0, 1) if sgn < 0 else (1, 0, 0),
+                       2.0, 2.0, k.flib.FOIL_GOLD, seed=90 + sgn, cut=0.22, crinkle=0.0)
     for a in range(8):
         t = math.radians(22.5 + 45 * a)
-        m.add("rail", "body", k.SILVER_D, k.box(V(R8 * math.cos(t) * 0.99, 0, R8 * math.sin(t) * 0.99), (0.05, DY, 0.05)))
+        m.add("rail", "body", k.SILVER_D, k.box(V(R8 * math.cos(t) * 0.99, 0, R8 * math.sin(t) * 0.99), (0.05, DY - 0.012, 0.05)))
     # the docking cone and its mechanism on the front face
-    y0 = DY / 2 + 0.03
+    y0 = DY / 2 + 0.05
     m.add("dock-cone", "body", SILVER, k.frustum(V(0, y0, 0), V(0, y0 + 0.45, 0), 0.6, 1.0, 32, caps=False, open_top=True))
     inner = k.frustum(V(0, y0 + 0.01, 0), V(0, y0 + 0.44, 0), 0.58, 0.98, 32, caps=False, open_top=True)
     m.add("dock-cone-in", "body", "#A9B0B9", (inner[0], inner[1][:, ::-1]))
