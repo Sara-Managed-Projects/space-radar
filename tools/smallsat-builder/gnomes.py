@@ -141,9 +141,12 @@ def solar(m):
     for role, col, mesh in lib.cell_panel(c, u, v, SPX, SPW, (10, 8), 0.006, SUB, cell_col=CELL, thick=0.014, back_col=RING, border=0.018, flush=True):
         m.add("solar", role, col, mesh)
     # the bare strip with two hold-down bolts, across the middle, and a small window off it (as the render shows)
-    m.add("solar-strip", "body", SUB, lib.merge([lib.grid(c + n * 0.0125 + u * 0.03, u, v, 0.14, SPW * 0.78),
-                                                 lib.grid(c + n * 0.0125 + u * 0.12 + v * 0.06, u, v, 0.10, 0.10)]))
-    m.add("solar-bolts", "body", ALU_D, lib.merge([lib.frustum(c + n * 0.013 + u * 0.03 + v * dv, c + n * 0.022 + u * 0.03 + v * dv, 0.012, 0.01, 12)
+    # the bare strip with two hold-down bolts, across the middle, and a small window off it (as the render shows): plates standing 12 mm proud of the cells
+    # (a sheet 5.5 mm over the cells broke up on the runner's sheet into a ghost pattern)
+    top = 0.014 / 2 + 0.012
+    m.add("solar-strip", "body", SUB, lib.merge([lib.box(c + n * (top - 0.006) + u * 0.03, (0.14, SPW * 0.78, 0.012), np.column_stack([u, v, n]), faces="xXyYZ"),
+                                                 lib.box(c + n * (top - 0.006) + u * 0.12 + v * 0.06, (0.10, 0.10, 0.012), np.column_stack([u, v, n]), faces="xXyYZ")]))
+    m.add("solar-bolts", "body", ALU_D, lib.merge([lib.frustum(c + n * top + u * 0.03 + v * dv, c + n * (top + 0.012) + u * 0.03 + v * dv, 0.012, 0.01, 12)
                                                    for dv in (-0.12, 0.12)]))
     # hinge arms from the body edge to the panel
     arms = [lib.rod(V(x, -BY / 2 + 0.005, -BZ / 2 + 0.01), V(x, hinge[1], hinge[2]) + w * 0.03, 0.008, 6) for x in (-0.19, 0.15)]
@@ -156,17 +159,17 @@ def details(m):
     # front (+Y): two red-wrapped sensor boxes and the round GPS patch (photograph), the dark 2 x 2 window, placard and sun sensors (render)
     m.add("red-boxes", "body", RED, lib.merge([lib.box((x, y + 0.016, -0.06), (0.055, 0.032, 0.05), faces="xXYzZ") for x in (0.07, 0.15)]))
     m.add("gps-patch", "body", GREEN, lib.frustum((0.10, y, 0.0), (0.10, y + 0.006, 0.0), 0.022, 0.022, 18))
-    m.add("gps-element", "body", FRAME, lib.box((0.10, y + 0.008, 0.0), (0.022, 0.004, 0.022), faces="xXYzZ"))
-    # window panes and placard: thin plates standing 4 mm proud of the skin (no decal lying on it), no back face
-    m.add("window", "body", DARK, lib.merge([lib.box((0.0 + dx, y + 0.002, 0.02 + dz), (0.045, 0.004, 0.045), faces="xXYzZ") for dx in (-0.026, 0.026) for dz in (-0.026, 0.026)]))
-    m.add("placard", "body", FRAME, lib.box((-0.11, y + 0.002, 0.0), (0.07, 0.004, 0.05), faces="xXYzZ"))
+    m.add("gps-element", "body", FRAME, lib.box((0.10, y + 0.012, 0.0), (0.022, 0.012, 0.022), faces="xXYzZ"))
+    # window panes and placard: plates standing 12 mm proud of the skin (4 mm broke up on the runner's sheet), no back face
+    m.add("window", "body", DARK, lib.merge([lib.box((0.0 + dx, y + 0.006, 0.02 + dz), (0.045, 0.012, 0.045), faces="xXYzZ") for dx in (-0.026, 0.026) for dz in (-0.026, 0.026)]))
+    m.add("placard", "body", FRAME, lib.box((-0.11, y + 0.006, 0.0), (0.07, 0.012, 0.05), faces="xXYzZ"))
     sens = [lib.box((x, y + 0.009, z), (0.032, 0.018, 0.032)) for x, z in ((-0.12, 0.09), (0.18, 0.06))]
     sens += [lib.box((sx * (BX / 2 + 0.009), -0.12 * sx, 0.08), (0.018, 0.03, 0.03)) for sx in (-1, 1)]
     m.add("sun-sensors", "body", NAVY, lib.merge(sens))
-    m.add("sensor-lenses", "body", DARK, lib.merge([lib.frustum((x, y + 0.018, z), (x, y + 0.022, z), 0.008, 0.008, 10) for x, z in ((-0.12, 0.09), (0.18, 0.06))]))   # lenses stand 4 mm proud
+    m.add("sensor-lenses", "body", DARK, lib.merge([lib.frustum((x, y + 0.018, z), (x, y + 0.030, z), 0.008, 0.008, 10) for x, z in ((-0.12, 0.09), (0.18, 0.06))]))   # lenses stand 12 mm proud
     # the pink box at the top of the -X end, the yellow cylinder on the back under the hinge (ion thruster, our reading)
     m.add("pink-box", "body", PINK, lib.box((-BX / 2 + 0.05, -0.06, -BZ / 2 - 0.03), (0.07, 0.07, 0.06)))
-    m.add("pink-lens", "body", DARK, lib.box((-BX / 2 + 0.05, -0.06, -BZ / 2 - 0.062), (0.05, 0.05, 0.004), faces="xXyYz"))   # 4 mm proud of the box
+    m.add("pink-lens", "body", DARK, lib.box((-BX / 2 + 0.05, -0.06, -BZ / 2 - 0.066), (0.05, 0.05, 0.012), faces="xXyYz"))   # 12 mm proud of the box
     # the cylinder's end is open: a yellow rim (annulus) and the dark face (disc) share the end plane without overlapping
     m.add("thruster", "body", YELLOW, lib.merge([lib.frustum((-0.16, -BY / 2, -0.02), (-0.16, -BY / 2 - 0.05, -0.02), 0.03, 0.03, 18, open_top=True),
                                                  lib.disc((-0.16, -BY / 2 - 0.05, -0.02), (0, -1, 0), 0.03, 18, r_in=0.022)]))
@@ -174,8 +177,8 @@ def details(m):
     # Earth face (+Z): the X- and S-band patch antennas and a connector plate
     ez = BZ / 2
     m.add("xs-patches", "body", FRAME, lib.merge([lib.box((x, 0.04, ez + 0.006), (0.06, 0.06, 0.012)) for x in (-0.08, 0.08)]))
-    m.add("xs-radomes", "body", ALU_D, lib.merge([lib.frustum((x, 0.04, ez + 0.012), (x, 0.04, ez + 0.016), 0.02, 0.016, 12) for x in (-0.08, 0.08)]))
-    m.add("connector-plate", "body", ALU_D, lib.box((0.12, -0.08, ez + 0.004), (0.1, 0.07, 0.008)))
+    m.add("xs-radomes", "body", ALU_D, lib.merge([lib.frustum((x, 0.04, ez + 0.012), (x, 0.04, ez + 0.024), 0.02, 0.016, 12) for x in (-0.08, 0.08)]))
+    m.add("connector-plate", "body", ALU_D, lib.box((0.12, -0.08, ez + 0.006), (0.1, 0.07, 0.012)))
 
 
 def build():
