@@ -758,4 +758,12 @@ export const STAGES = [
   ['espace-calistus', "an E-Space Calistus satellite", 'form', 1, '1edt 1 1 2 1'],
   // NearSpace Launch's RAPSat-1A slice (2025-052), GCAT's payload for that launch piece: bus 'Thinsat', 3.2 kg, 0.03 x 0.3 m, 'Box'; no picture of it, so drawn as the kind from NSL's sister slices
   ['nsl-thinsat', "a ThinSat slice", 'form', 1, '1csc'],
+  // models-families-14: begin -- forge #174, the families' fourteenth pass
+  // DLR's Eu:CROPIS (2018), the spinning biology satellite
+  ['eucropis', 'Eu:CROPIS', 'dimensions', 0, 'xsv'],
+  // Planet's Tanager-1 (2024), the hyperspectral satellite with Carbon Mapper and NASA JPL
+  ['tanager1', 'Tanager-1', 'dimensions', 0, '1aor'],
+  // SSTL's TechDemoSat-1 (2014)
+  ['tds1', 'TechDemoSat-1', 'dimensions', 0, 'ux8'],
+  // models-families-14: end
 ];
