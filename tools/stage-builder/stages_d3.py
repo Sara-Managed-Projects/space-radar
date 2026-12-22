@@ -89,9 +89,9 @@ def blok_l():
     s.bell("11d33-bell", yt, 0.08, 0.4, yt, "#C2C6CB", seg=40, n=14, p=1.6, ribs=0, inner_col="#9DA2A8")
     s.struts("engine-frame", [polar(0.25, a, yt + 0.3) for a in ang_ring(6)], [polar(0.9, a + 30, 1.25) for a in ang_ring(6)], "#8E949B", r=0.04)
     s.dome("aft-dome", 1.25, R, 0.4, "#CFC9BB", up=False, seg=56, n=8, cap_r=0.55)
-    s.barrel("body", 1.25, 2.6, R, "#D8D2C4", seg=64, welds=4, weld_col="#A58463", panels=4, tint=0.03)
-    s.foil_patches("quilt", 1.3, 2.55, R, "#CBC3B2", 14, seed=11, size=(0.7, 0.45), amp=0.02)
-    s.foil_patches("scorch", 1.35, 2.5, R + 0.006, "#8E6A4A", 6, seed=12, size=(0.35, 0.25), amp=0.01)
+    s.barrel("body", 1.25, 2.6, R, "#D8D2C4", seg=64, panels=4, tint=0.03)  # no weld rings: the quilt covers the seams
+    s.foil_patches("quilt", 1.3, 2.55, R, "#CBC3B2", 14, seed=11, size=(0.7, 0.45), amp=0.0, lift=0.02)  # flat: the app's foil look crinkles it
+    s.foil_patches("scorch", 1.35, 2.5, R + 0.02, "#8E6A4A", 6, seed=12, size=(0.35, 0.25), amp=0.0)
     s.ring("fwd-ring", 2.6, R, 0.08, "#9AA0A8", lift=0.03, seg=64)
     s.cone("adapter", 2.6, 2.8, R, 0.95, "#B9BDC2", seg=56)
     s.plate_disc("adapter-plate", 2.8, 0.95, "#3A3D43", seg=56)
@@ -121,7 +121,7 @@ def ius1():
     s.dome("srm1-aft-dome", 1.45, 1.17, 0.5, "#E9EAEB", up=False, seg=56, n=8, cap_r=0.36)
     s.barrel("aft-skirt", 0.95, 1.75, R, "#E4E6E8", seg=72, stringers=24, stringer_col="#C9CCCF")
     s.ring("aft-ring", 0.95, R, 0.08, "#9AA0A8", lift=0.03, seg=72)
-    s.foil_patches("aft-blanket", 1.05, 1.7, R, GOLD, 12, seed=21, size=(0.9, 0.45), amp=0.02)
+    s.foil_patches("aft-blanket", 1.05, 1.7, R, GOLD, 12, seed=21, size=(0.9, 0.45), amp=0.0, lift=0.025)  # flat: the app's foil look crinkles it
     s.barrel("gold-band", 1.75, 2.15, R, "#C79B3B", role="foil", seg=72)
     s.barrel("interstage", 2.15, 3.45, R, "#EDEEEF", seg=72, welds=1, stringers=36, stringer_col="#D3D6D9")
     inner(s, "interstage-in", 2.3, 3.45, R, "#C9CCCF")
@@ -188,7 +188,7 @@ def transtage():
     for a in (100, 280):
         s.bottle("he", polar(1.15, a, 2.0), 0.24, "#D6D8DA")
     s.struts("tank-struts", [polar(1.45, a, 1.62) for a in ang_ring(8)], [polar(1.45, a + 22, 3.05) for a in ang_ring(8)], "#B4B9BF", r=0.035)
-    s.pipe("feed", [V(0.35, 1.4, 0.2), V(0.1, 1.55, 0.0), V(-0.62, yt + 0.25, 0.0)], 0.05, "#A9AEB5")
+    s.pipe("feed", [V(0.35, 1.4, 0.2), V(0.1, 1.55, 0.0), V(-0.5, yt + 0.32, 0.0)], 0.05, "#A9AEB5")
     s.pipe("feed2", [V(-0.75, 1.65, -0.45), V(0.62, yt + 0.25, -0.1)], 0.045, "#A9AEB5")
     s.ring("mid-ring", 3.05, R, 0.08, "#9AA0A8", lift=0.02, seg=72)
     s.barrel("control-module", 3.05, 4.57, R, "#BFC3C7", seg=72)
@@ -221,8 +221,8 @@ def dcss(width):
     # the equipment shelf and the LOX tank
     ylox = 5.75
     s.sphere("lox-tank", (0, ylox, 0), 1.6, "#CBCED2", role="foil", nlat=14, seg=56, squash=0.72)
-    s.foil_patches("lox-blanket", ylox - 0.6, ylox + 0.6, 1.6, "#DDE0E3", 10, seed=31, size=(0.9, 0.5), amp=0.025)
-    s.ring("lox-equator", ylox, 1.6, 0.12, "#A9844A", lift=0.04, seg=64)
+    s.foil_patches("lox-blanket", ylox - 0.6, ylox + 0.6, 1.6, "#DDE0E3", 10, seed=31, size=(0.9, 0.5), amp=0.0, lift=0.02)  # flat: the app's foil look crinkles it
+    s.ring("lox-equator", ylox, 1.6, 0.12, "#A9844A", lift=0.05, seg=64)
     s.plate_disc("equipment-shelf", ylox - 0.95, 1.25, "#B9BDC2", up=False, seg=56)
     for k, a in enumerate(ang_ring(10, 5)):
         s.add("shelf-box-%d" % k, "body", "#D9DBDD" if k % 2 else "#4A4E54",
