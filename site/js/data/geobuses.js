@@ -31,10 +31,12 @@ export const GEO_BUS_NORADS = {
 "alphabus:gcat": [
 39215
 ],
-"amos:gcat": [
-32794,
+"amos-4000": [
 39237,
 64784
+],
+"amos:gcat": [
+32794
 ],
 "boeing-601": [
 27718,
@@ -80,7 +82,7 @@ export const GEO_BUS_NORADS = {
 53960,
 53961
 ],
-"dfh-3:gcat": [
+"dfh-3": [
 41034,
 41869,
 42662,
@@ -214,7 +216,7 @@ export const GEO_BUS_NORADS = {
 62483,
 62852
 ],
-"eurostar-other:gcat": [
+"eurostar-other": [
 26107,
 27811,
 29526
@@ -306,7 +308,7 @@ export const GEO_BUS_NORADS = {
 44186,
 45245
 ],
-"smallgeo:gcat": [
+"smallgeo": [
 41942,
 44475,
 57213
@@ -483,9 +485,10 @@ export const GEO_BUS_LABELS = {
 "dfh-3": "CAST DFH-3",
 "smallgeo": "OHB SmallGEO (Luxor)",
 "amos": "IAI AMOS",
+"amos-4000": "IAI AMOS-4000",
 "alphabus": "Alphabus",
 "geostar-1": "GEOStar-1",
-"eurostar-other": "Airbus Eurostar (an earlier variant)",
+"eurostar-other": "Airbus Eurostar 2000+",
 "ekspress-other": "ISS Reshetnev (Ekspress)",
 "i-1k": "ISRO I-1K",
 "i-4k": "ISRO I-4K",
@@ -559,5 +562,21 @@ export const GEO_BUS_DRAWN = {
 "geostar-3": {
 "file": "bus-geostar-3.glb",
 "name": "a GEOStar-3 satellite"
+},
+"dfh-3": {
+"file": "bus-dfh-3.glb",
+"name": "a CAST DFH-3 satellite"
+},
+"smallgeo": {
+"file": "bus-smallgeo.glb",
+"name": "an OHB SmallGEO (Luxor) satellite"
+},
+"amos-4000": {
+"file": "bus-amos-4000.glb",
+"name": "an IAI AMOS-4000 satellite"
+},
+"eurostar-other": {
+"file": "bus-eurostar-2000-plus.glb",
+"name": "an Airbus Eurostar 2000+ satellite"
 }
 };
