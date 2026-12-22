@@ -50,7 +50,7 @@ export const MOONS = {
   // axis, to the 6.83 x 5.70 x 4.42 km Jorda et al. 2012 measured from Rosetta's pictures), both CC BY 4.0; and 67P as an illustrative form of ours from ESA's lobe sizes (scripts/comet_67p_form.py).
   lutetia: { out: 'asteroid-lutetia', file: 'shape.obj', tris: null },
   steins: { out: 'asteroid-steins', file: 'shape.obj', tris: null, axes: [6.83, 5.70, 4.42] },
-  comet67p: { out: 'comet-67p', file: 'form.obj', tris: null },
+  comet67p: { out: 'comet-67p', file: 'form.obj', tris: 19000 },
 };
 
 function readObj(path) {

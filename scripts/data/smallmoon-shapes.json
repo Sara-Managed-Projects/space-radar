@@ -58,11 +58,11 @@
  },
  "comet67p": {
   "file": "comet-67p.glb",
-  "bytes": 95120,
-  "tris": 20480,
-  "verts": 10242,
+  "bytes": 89288,
+  "tris": 19000,
+  "verts": 9502,
   "source_tris": 20480,
-  "volume_km3": 18.237622354080383,
+  "volume_km3": 18.23717859851165,
   "source_volume_km3": 18.237622354080383,
   "extent_km": [
    4.701,
