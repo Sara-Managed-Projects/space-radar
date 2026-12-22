@@ -41,7 +41,7 @@ check(H.trueGroundScale(0, 1, 1) === 0 && H.trueGroundScale(70, 0, 1) === 0, 'un
 
 // 3. Wired: measured at the upgrade, used by both scale sites, only for things on the ground.
 const src = readFileSync(join(ROOT, 'site/js/scene/heroes.js'), 'utf8');
-check(/entry\.spanM = altitudeCapApplies\(record\) \? 0 : trueSpanM\(record, real\);/.test(src), 'only a thing on the ground gets a true size');
+check(/entry\.spanM = altitudeCapApplies\(record\) && !real\.standsOnPad \? 0 : trueSpanM\(record, real\);/.test(src), 'only a thing on the ground gets a true size (a launch on its pad too: tests/test_pad_arrival.mjs)');
 check((src.match(/trueGroundScale\(/g) || []).length >= 3, 'both scale sites read the true size');
 check(/entry\.padHidden = true;\s*\n\s*if \(!padVehicleShown\(c\.record, tMs\)\) \{ obj\.visible = false; continue; \}\s*\n\s*entry\.padHidden = false;/.test(src) && /if \(entry\.padHidden\) return null;/.test(src), 'a pad whose rocket is not drawn now is not met low (LC-39A outside its liftoffs)');
 
@@ -78,7 +78,7 @@ check(/entry\.padHidden = true;\s*\n\s*if \(!padVehicleShown\(c\.record, tMs\)\)
   check(/if \(selected !== lowFloor\.record \|\| stage\.worldId !== lowFloor\.stageId\) \{ restoreFloor\(\); return; \}/.test(main), 'a new selection or stage by any route puts the floor back');
   check(/camera\.up\.set\(ux \/ n, uy \/ n, uz \/ n\)/.test(main), 'while it is low, the screen\'s up follows the site\'s own as its world turns');
   check(/function restoreSiteUp\(\) \{\s*\n\s*restoreFloor\(\);/.test(main), 'and every flight to a record and every deselect');
-  check(/lowFloor = \{ record, stageId: stage\.worldId \}/.test(main), 'the lowered floor names its site and stage');
+  check(/lowFloor = \{ record, stageId: stage\.worldId(, aim: [^}]+)? \}/.test(main), 'the lowered floor names its site and stage');
   check(/selected = record;\s*\n\s*if \(ctx\.keepFloor\) ctx\.keepFloor\(\);/.test(main), 'select() puts it back as it changes the selection, not a frame later');
   check(/selected = null;\s*\n\s*if \(ctx\.keepFloor\) ctx\.keepFloor\(\);/.test(main), 'and deselect()');
   check(/ctx\.setStage = \(stageId\) => \{\s*\n\s*if \(ctx\.keepFloor\) queueMicrotask/.test(main), 'and a stage change');
