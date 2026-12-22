@@ -106,5 +106,7 @@ export const FAMILIES = [
   ['prisma', 'PRISMA', 'renders', 0, 'y08'],
   // GOSAT-2 "IBUKI-2" (JAXA; Mitsubishi Electric, 2018): not the 2009 GOSAT
   ['gosat-2', 'GOSAT-2', 'dimensions', 0, 'xp4'],
+  // ARIRANG-2 (KOMPSAT-2) (KARI; EADS Astrium, 2006): not KOMPSAT-3's bus
+  ['kompsat-2', 'KOMPSAT-2', 'dimensions', 0, 'ml0'],
   // models-families-10: end
 ];

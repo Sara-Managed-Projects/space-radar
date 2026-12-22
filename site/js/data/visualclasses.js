@@ -555,6 +555,7 @@ export const VISUAL_CLASSES = [
 "enmap",
 "prisma",
 "gosat-2",
+"kompsat-2",
 "theos",
 "superview-neo1",
 "superview-neo2",

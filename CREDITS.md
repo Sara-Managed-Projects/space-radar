@@ -1255,6 +1255,7 @@ and photographs were LOOKED AT ONLY for the layout, and no picture is in any fil
 |---|---|---|---|
 | `prisma.glb` | PRISMA (ASI; OHB Italia): a long silver box, the instrument housing with its slanted front, one rigid panel on struts; only the overall size is published, so the details are estimated | Wikipedia <https://en.wikipedia.org/wiki/PRISMA_(spacecraft)> (830 kg; 1.75 x 1.54 x 3.4 m); ASI's render <https://www.asi.it/en/earth-science/prisma/>, looked at only | figures: facts; render all rights reserved, ASI, looked at only |
 | `gosat-2.glb` | GOSAT-2 "IBUKI-2" (JAXA; Mitsubishi Electric): a long gold-blanket body, the FTS-2's box with its white mirror housing, two wings of three panels; built to JAXA's published size | JAXA <https://global.jaxa.jp/projects/sat/gosat2/> (1,800 kg; 5.3 x 2.0 x 2.8 m stowed, 16.5 m across; its renders looked at only) | figures: facts; renders all rights reserved, JAXA, looked at only |
+| `kompsat-2.glb` | KOMPSAT-2 "Arirang-2" (KARI; EADS Astrium): a six-sided gold-framed body with cells on its faces, two wings of three panels, the camera at the Earth end; built to Wikipedia's published size | Wikipedia <https://en.wikipedia.org/wiki/KOMPSAT-2> (800 kg; 1.85 x 2.6 m, 6.8 m deployed); KARI's rendering on Wikimedia Commons (File:G_SA_KOMPSAT-2_01.jpg), looked at only | figures: facts; rendering KOGL Type 1, KARI, looked at only |
 
 ### The families' ninth pass (2026-12-22, forge #174)
 
