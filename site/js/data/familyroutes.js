@@ -86,6 +86,8 @@ export const FAMILIES = [
   ['theos-2', 'THEOS-2', 'dimensions', 0, '18rk'],
   // TELEOS-2: ST Engineering's SAR satellite (ISRO, ST Engineering); TeLEOS-1 is an optical craft and looks different
   ['teleos-2', 'TeLEOS-2', 'renders', 0, '17g6'],
+  // PERUSAT 1: CONIDA's AstroBus-S imager (Airbus)
+  ['perusat-1', 'PerúSAT-1', 'renders', 0, 'w8a'],
   // THEOS (2008): no usable picture, so an illustrative form at its published size (Wikipedia)
   ['theos', 'a THEOS satellite', 'form', 1, 'pro'],
   // models-families-9: end
