@@ -13,6 +13,7 @@ const SETS = {
   smallsat12: ['espace-calistus', 'nsl-thinsat'],
   smallsat14: ['radix', 'etrss-1', 'prsc-eo1'],
   smallsat15: ['ada-computing', 'tianyan-01', 'tianyan-02', 'tianyan-23', 'tianqin-1', 'by70-4', 'bufeng-1', 'wt-1b', 'shuntian', 'weilai-1r', 'xingshidai-20', 'jamx01'],
+  smallsat16: ['poppy-block3', 'sinah-1', 'ssot', 'eos-sat-1', 'umka-1', 'inversion-ray', 'xona-pts', 'canx-2', 'nee-pegaso', 'range-cubesat', 'elo-alpha', 'snap-3', 'monolith', 'cz11-stage4-cas2t', 'apogeo-pico', 'hunity', 'oresat0-5', 'k-hero', 'sedna', 'r5-s10', 'buccaneer-mm', 'origamisat-2', 'lusiada', 'daejeonsat-1'],
   smallsat3: ['aprizesat', 'sda-t0-lockheed', 'neonsat', 'saudicomsat', 'saudisat-1c', 'head-1', 'gnomes'],
   cubedress: ['cubesat-12u-1pan', 'cubesat-12u-4pan', 'cubesat-12u-sail', 'cubesat-16u-4pan', 'cubesat-1u-sail', 'cubesat-2u-boom', 'cubesat-3u-1pan', 'cubesat-3u-4pan', 'cubesat-3u-boom', 'cubesat-4u-boom', 'cubesat-6u-1pan', 'cubesat-6u-3pan', 'cubesat-6u-4pan', 'cubesat-8u-1pan', 'cubesat-8u-4pan'],
   pocketqubes: ['cubesat-1p', 'cubesat-1p-ant', 'cubesat-1.5p', 'cubesat-3p-wings'],
