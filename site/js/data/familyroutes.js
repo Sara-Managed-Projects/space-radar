@@ -231,4 +231,18 @@ export const FAMILIES = [
   ['ekspress-am6', 'Ekspress-AM6 (Eutelsat 53A)', 'dimensions', 0, 'v2t'],
   // ESA and Gunter 'EUTELSAT QUANTUM': SSTL GMP-T platform, Airbus ELSA+ payload; ESA/Airbus photographs
   ['eutelsat-quantum', 'EUTELSAT QUANTUM', 'dimensions', 0, '11uo'],
+  // models-families-8: begin -- forge #174, the families' eighth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22
+  // Airbus's four CO3D stereo imagers, launched together on 2025-156 (Gunter co3d.htm: S250 bus, about 300 kg, two arrays)
+  ['co3d', 'CO3D', 'dimensions', 0, '1e2s 1 1 1'],
+  // SSTL's three DMC3-FM1 to FM3, launched together on 2015-032 (Gunter uk-dmc-3.htm: SSTL-300 S1, 447 kg)
+  ['dmc3', 'DMC3 (TripleSat)', 'dimensions', 0, 'vez 1 1'],
+  // KARI's twins with the AEISS-C imager (Gunter cas500-1.htm: about 500 kg, four arrays); CAS500-3 and -4 carry other payloads and have files of their own
+  ['cas500-1', 'CAS500-1 and -2', 'dimensions', 0, '10zg g9l'],
+  // KARI's CAS500-3 on the same bus with a payload of its own (Gunter cas500-3.htm)
+  ['cas500-3', 'CAS500-3', 'dimensions', 0, '1ffj'],
+  // KARI's CAS500-4, the agricultural imager, on the same bus with a payload of its own (Gunter cas500-4.htm)
+  ['cas500-4', 'CAS500-4', 'dimensions', 0, '1hwt'],
+  // every GLOBAL-31 and later in the catalogue of 2026-12-22: BlackSky's third generation (Gunter blacksky-global-g3.htm: 138 kg, 35 cm); Gen-2 keeps blacksky-gen2
+  ['blacksky-gen3', 'BlackSky Gen-3', 'dimensions', 0, '1cmr xg 1sj 16w p54 ro'],
+  // models-families-8: end
 ];
