@@ -31,10 +31,10 @@ BLACKK = "#24272D"
 def build():
     m = Model(FILE_ID)
     zt = BZ / 2
-    m.add("structure", "body", DARK, box(V(0, 0, 0), (BX - 0.04, BY - 0.04, BZ - 0.04)))
+    m.add("structure", "body", DARK, box(V(0, 0, 0), (BX - 0.02, BY - 0.02, BZ - 0.02), faces="y"))  # only the face no blanket covers
     # white blanket on the Earth face, the -X side and the top; black film on +X and the sky face (the render's dark sides)
-    blanket_box(m, "foil-white", V(0, 0, 0), (BX, BY, BZ), FOIL_SILVER, faces="xZY", seed=3, cut=0.26, crinkle=0.018)
-    blanket_box(m, "foil-black", V(0, 0, 0), (BX, BY, BZ), FOIL_BLACK, faces="Xz", seed=5, cut=0.26, crinkle=0.018)
+    blanket_box(m, "foil-white", V(0, 0, 0), (BX, BY, BZ), FOIL_SILVER, faces="xZY", seed=3, cut=0.26, crinkle=0.012)
+    blanket_box(m, "foil-black", V(0, 0, 0), (BX, BY, BZ), FOIL_BLACK, faces="Xz", seed=5, cut=0.26, crinkle=0.012)
     # the blue patches and white radiator plates on the -X face (the photograph)
     xf_ = -BX / 2 - 0.03
     m.add("blue-patch", "body", BLUE, merge([box(V(xf_, y, z), (0.02, h, w)) for (y, z, h, w) in
@@ -53,9 +53,9 @@ def build():
     slotted_panel(m, "pmr-ka", V(0.2, 1.05, zt + 0.51), (1, 0, 0), (0, 1, 0), 1.0, 0.95, 10, thick=0.03)
     foil_block(m, "mersi-rm", V(-0.75, 1.0, zt + 0.22), (0.55, 0.6, 0.44), FOIL_GOLD, faces="xXyYZ", seed=13, panels=(1, 1))
     m.add("mersi-rm-eye", "body", APER, box(V(-0.75, 1.0, zt + 0.445), (0.25, 0.2, 0.01)))
-    foil_block(m, "pmai", V(-0.8, 1.8, zt + 0.15), (0.4, 0.35, 0.3), FOIL_GOLD, faces="xXyYZ", seed=15, panels=(1, 1))
-    m.add("pmai-lens", "body", APER, merge([disc(V(-0.8 + dx, 1.8, zt + 0.301), (0, 0, 1), 0.05, 10) for dx in (-0.1, 0.1)]))
-    patch_grid(m, "gnos", V(0.75, 2.2, zt + 0.02), (0, 0, 1), (1, 0, 0), 2, 3, 0.14, 0.1)
+    foil_block(m, "pmai", V(-0.8, 1.8, zt + 0.15), (0.4, 0.35, 0.3), FOIL_GOLD, faces="xXyY", seed=15, panels=(1, 1))
+    m.add("pmai-lens", "body", APER, merge([disc(V(-0.8 + dx, 1.8, zt + 0.297), (0, 0, 1), 0.05, 10) for dx in (-0.1, 0.1)]))
+    patch_grid(m, "gnos", V(0.75, 2.2, zt + 0.045), (0, 0, 1), (1, 0, 0), 2, 3, 0.14, 0.1)
     # THE TOP END (+Y): MWRI-RM, a silver drum, a tripod of dark struts and the gold offset reflector looking to the Earth at a slant
     dc = V(0, BY / 2 + 0.3, 0.3)
     foil_block(m, "mwri-drum", dc, (1.1, 0.6, 0.9), FOIL_SILVER, faces="xXYzZ", seed=21, panels=(1, 1))
