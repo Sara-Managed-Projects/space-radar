@@ -50,7 +50,7 @@ def render(doc: dict) -> list:
         ("The name a card prints for each bus.", "GEO_BUS_LABELS", {i: b["label"] for i, b in buses.items()}),
         # b200-m4-buses: begin -- each family drawn by a file of this project's (all but NASA's SSL-1300): the file, the card's name and how the shape was made
         ("Each drawn family's file, name and `made` (scene/realmodels.js adds the rest of the route).", "GEO_BUS_DRAWN",
-         {i: {"file": b["file"], "name": b["name"], "made": b["made"]} for i, b in buses.items() if b.get("file") and i != "ssl-1300"}),
+         {i: {"file": b["file"], "name": b["name"], **({"made": b["made"]} if b.get("made") else {})} for i, b in buses.items() if b.get("file") and i != "ssl-1300"}),
         # b200-m4-buses: end
     ]
 
