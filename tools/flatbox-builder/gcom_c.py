@@ -51,10 +51,10 @@ def build():
     # white radiators on -Y and +Y standing clear of the blanket, cut into tiles
     for s in (-1, 1):
         uv = ((0, 0, 1), (1, 0, 0), 1.2, 1.5, 2, 3) if s > 0 else ((1, 0, 0), (0, 0, 1), 1.5, 1.2, 3, 2)  # each faces out
-        el, ln = flib.flush_field((0, s * (B / 2 + 0.03), -0.3), *uv, margin=0.03, gap=0.02)
+        el, ln = flib.flush_field((0, s * (B / 2 + 0.045), -0.3), *uv, margin=0.03, gap=0.02)   # clear of the crinkles
         m.add("radiator", "body", WHITE, el)
         m.add("radiator-line", "body", GREY, ln)
-        m.add("radiator-edge", "body", GREY, box((0, s * (B / 2 + 0.015), -0.3), (1.5, 0.03, 1.2), faces="xXzZ"))
+        m.add("radiator-edge", "body", GREY, box((0, s * (B / 2 + 0.0225), -0.3), (1.5, 0.045, 1.2), faces="xXzZ"))
     instruments(m)
     # the sky end: the launch ring and two star trackers
     m.add("ring", "body", GREY, frustum((0, 0, -H / 2 - 0.02), (0, 0, -H / 2 - 0.12), 0.6, 0.58, 32, caps=False))
