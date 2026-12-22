@@ -78,6 +78,9 @@ source, 3D model, texture, picture, tile set, sound or font that ships without i
 <!-- b190-probes: begin -->
 | The shape of the Venera 9 and 10 landers | built by us in code from published dimensions | CC BY 4.0 where a picture was compared, public domain for two more; ours | [3b-b190-probes](#3b-b190-probes-the-venera-9-and-10-landers-built-from-dimensions-2026-11-05) |
 <!-- b190-probes: end -->
+<!-- layers-4: begin -->
+| The shapes of Huygens on Titan, Luna 9 and 13, Luna 23 and 24, the Venera 7 and 13 landers, the VEGA landers and Beagle 2 | built by us in code from published dimensions | CC0, CC BY 4.0 or public domain where a picture was compared, share-alike pictures looked at only; ours | [3b-layers-4](#3b-layers-4-landers-and-probes-on-surfaces-built-from-dimensions--huygens-luna-9-13-23-and-24-venera-7-and-13-vega-beagle-2-2026-12-21) |
+<!-- layers-4: end -->
 <!-- 0077 W3-a: begin -->
 | The shapes of IRIS, TIMED, TRACERS, SERT 2 on its Agena and ISIS 1, and Hubble rebuilt | built by us in code from published dimensions | public domain or CC0 where a picture was used, CC BY 4.0 for one paper's figures; ours | [3b-16](#3b-16-nasa-science-craft-built-from-dimensions--iris-timed-tracers-sert-2-isis-1-2026-10-20) |
 | The shapes of ten national Earth-observation craft (CBERS-4 and 4A, Amazonia-1, KOMPSAT-3, 3A and 5, Cartosat-2, Resourcesat-2, EOS-06, Kanopus-V, Resurs-P) | built by us in code from published dimensions | public domain, CC0, KOGL Type 1, GODL-India or INPE's attribution licence where a picture was used; ours | [3b-17](#3b-17-ten-national-earth-observation-craft-built-from-dimensions--cbers-4-and-4a-amazonia-1-kompsat-3-and-3a-kompsat-5-cartosat-2-resourcesat-2-and-2a-eos-06-kanopus-v-resurs-p-2026-10-27) | <!-- 0078 r14-m6 -->
@@ -1959,6 +1962,37 @@ built from published dimensions and pictures; details simplified".
 NASA, the Tsiolkovsky Museum and the pictures' authors do not endorse Space Radar, and none of them made or approved this shape.
 
 <!-- b190-probes: end -->
+<!-- layers-4: begin -->
+## 3b-layers-4. Landers and probes on surfaces built from dimensions — Huygens, Luna 9, 13, 23 and 24, Venera 7 and 13, VEGA, Beagle 2 (2026-12-21)
+
+Batch layers-4 (forge #125 for Huygens). **No agency publishes a free model of these craft as they are on the ground**: NASA's 3D Resources
+on GitHub (read 2026-12-21) has Huygens only as the closed entry assembly inside the Cassini model (a 660-triangle gold cone; the descent
+module that landed is not in it), and none of the Lunas, Veneras, VEGA or Beagle 2. Each file was built in code, part by part, from cited
+numbers and from photographs of museum replicas and the craft's own pictures, and is drawn **as it is on the ground**: Huygens's descent
+module without the heat shield it dropped; Luna 9 and 13 with their petals open (Luna 13 with its two booms out); Luna 24's descent stage
+with its drill rig and Luna 23 lying on its side with its ascent stage, both started from our own `luna-16.glb`; Beagle 2 partly opened,
+two arrays out (which two is not resolved by HiRISE, and the card says so). Venera 8 wears Venera 7's capsule, Venera 14 Venera 13's lander,
+VEGA 2 VEGA 1's and Venera 11 and 12 the Venera 9 file, each under a name that says whose design it is. No image-to-3D model was used and no
+picture is in a file. No logo and no lettering is on a mesh. Photographs under a share-alike licence were looked at only: nothing was traced
+from them. Each card says "shape built from published dimensions and pictures; details simplified".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `huygens.glb` (75 KB) | ESA's Huygens descent module on Titan: the 1.3 m fore dome and its spin vanes, the riveted after cone, the parachute box, cones, vents and bridles on top, the radar horns, the two HASI booms, the DISR head | Wikipedia's "Huygens (spacecraft)" for the 1.3 m and the 2.7 m shield (not drawn); ESA's cut-away of the platform and NASA/JPL's view of the probe (public domain); David Monniaux's photograph of the full-size model (CC BY-SA 3.0, looked at only) | this project's shape from facts; the pictures looked at, credited in the row |
+| `luna-9.glb` (75 KB) | Luna 9's 58 cm capsule, its four petals open, four whip antennas and four rods up, the camera turret | Wikipedia's "Luna 9" for the 58 cm, the 99 kg and the four petals; Stolbovsky's photograph of the replica in Moscow (CC BY 4.0); two more replicas' photographs (CC BY-SA 4.0, looked at only) | the same |
+| `luna-13.glb` (76 KB) | Luna 13's capsule: the same, under its quilted blanket, with two camera turrets and the two spring booms laid out (the penetrometer, the densitometer) | Wikipedia's "Luna 13" for the 113 kg, the two booms and the two cameras; the photographs as for `luna-9.glb`, and one of the Luna 13 type (CC BY-SA 4.0, looked at only) | the same |
+| `luna-24.glb` (132 KB) | Luna 24's descent stage, Luna 16's drill arm taken off and the Ye-8-5M's tall drill rig at its side, the ascent stage gone | our `luna-16.glb`; Wikipedia's "Luna 24" and "Luna 23" for the 3.96 m, the 50 cm capsule and the 2.5 m drill; the Memorial Museum of Cosmonautics' photograph of the replica (CC0); LROC's picture of Mare Crisium (public domain); a Prague photograph (CC BY-SA 4.0, looked at only) | the same |
+| `luna-23.glb` (155 KB) | Luna 23 lying on its side: the same stage and rig with the ascent stage still on it, its tank, spheres, instrument drum and 50 cm capsule | the same as `luna-24.glb`; Wikipedia's "Luna 23" for 'lying on its side' | the same |
+| `venera-7.glb` (44 KB) | The 3MV landing capsule of Venera 7 (and of Venera 8's design): a 1 m near-sphere in its dark coat, the red rim, the blue deck, the striped dome of the helical antenna, the ladder antenna, handles and straps | Wikipedia's "Venera 4" for the family's 1 m, "Venera 7" and "Venera 8" for the rest; the photographs of two museum models (CC BY-SA 4.0, looked at only) | the same |
+| `venera-13.glb` (180 KB) | The Venera 13 and 14 lander: the Venera 9 lander's parts with the toothed ring, the drill and sampler, the penetrometer's arm laid out, the colour chart and a lens cover on the ground | the `venera-9.glb` sources; Wikipedia's "Venera 13"; Venera 13's own panorama and the U.S. Navy photograph of the cut-away (public domain) | the same |
+| `vega.glb` (167 KB) | The VEGA 1 and 2 lander: the Venera 9 lander's parts with the drill and sampler, no cameras (it landed at night) | the `venera-9.glb` sources; Wikipedia's "Vega 1"; the U.S. Navy photograph of the cut-away (public domain); the Zhytomyr replica's photograph (CC BY-SA 4.0, looked at only) | the same |
+| `beagle-2.glb` (45 KB) | Beagle 2 partly opened: the 1 m gold base with its arm stowed, the lid laid back, two disc arrays out and two folded | Wikipedia's "Beagle 2" for the 1 m, the 0.25 m, the 33.2 kg and the arrays; HiRISE's picture (NASA/JPL-Caltech/University of Arizona/University of Leicester, public domain); the Science Museum replica's photograph (CC BY-SA 4.0, looked at only) | the same |
+
+**Credit line:**
+`3D model: built by Space Radar from published dimensions and pictures` (each row of registry/models.yaml names its own pictures and their authors).
+
+NASA, ESA, the museums and the pictures' authors do not endorse Space Radar, and none of them made or approved these shapes.
+<!-- layers-4: end -->
 <!-- 0077 W3-a: begin -->
 ## 3b-16. NASA science craft built from dimensions — IRIS, TIMED, TRACERS, SERT 2, ISIS 1 (2026-10-20)
 

@@ -45,7 +45,7 @@ CABLE = "#34383E"
 GLASS = "#9FB2B8"
 ALU = "#B4B8B6"          # the drag plate's face
 
-SEG = 72
+SEG = int(os.environ.get("VENERA_SEG", "72"))  # tools/venera-builder/venera13.py draws the later landers at 48, under their 20 000-triangle cap
 YC, A_L, B_L = 0.72, 0.545, 0.60     # the lower shell: an ellipsoid, centre height and its two half-axes
 Y_BOT = YC - B_L                     # 0.12: the shell's lowest point, above the ring's underside
 Y_BELT0, Y_BELT1 = 0.80, 0.93        # the plain belt where the replica carries its lettering

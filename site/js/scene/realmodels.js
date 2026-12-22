@@ -2272,8 +2272,12 @@ export const REAL_MODELS = {
     // read 2026-11-16), so it wears the file as its own. Luna 24 and Luna 23 are the Ye-8-5M, changed to drill 2.5 m deep (en.wikipedia.org/wiki/Luna_24, /Luna_23, read the same day),
     // and Luna 23 "tipped over on its side" and sent nothing home, so its ascent stage is still on it: for those two the file is `generic`, the kind of thing, and the name says what differs.
     'luna-20': { build: 'lander', file: 'luna-16.glb', colour: 'site', name: "Luna 20's descent stage, of Luna 16's design, the ascent stage gone", displayName: 'Luna 20, Apollonius highlands', made: 'dimensions' },
-    'luna-24': { build: 'lander', file: 'luna-16.glb', colour: 'site', name: "Luna 16's descent stage; Luna 24 was the later type with a deeper drill", displayName: 'Luna 24, Mare Crisium', made: 'dimensions', generic: true },
-    'luna-23': { build: 'lander', file: 'luna-16.glb', colour: 'site', name: "Luna 16's descent stage, standing; Luna 23 fell on its side and kept its ascent stage", displayName: 'Luna 23, Mare Crisium', made: 'dimensions', generic: true },
+    // layers-4 (2026-12-21): each now its own Ye-8-5M file (registry/models.yaml `luna-24`, `luna-23`): the tall drill rig, and Luna 23 on its side with its ascent stage.
+    'luna-24': { build: 'lander', file: 'luna-24.glb', colour: 'site', name: "Luna 24's descent stage and drill rig, the ascent stage gone", displayName: 'Luna 24, Mare Crisium', made: 'dimensions' },
+    'luna-23': { build: 'lander', file: 'luna-23.glb', colour: 'site', name: 'Luna 23, on its side, its ascent stage still on it', displayName: 'Luna 23, Mare Crisium', made: 'dimensions' },
+    // layers-4: Luna 13 (the E-6M) and Huygens wore the generic lander (registry/models.yaml `luna-13`, `huygens`).
+    'luna-13': { build: 'lander', file: 'luna-13.glb', colour: 'site', name: 'the Luna 13 capsule, its petals and booms out', made: 'dimensions' },
+    huygens: { build: 'lander', file: 'huygens.glb', colour: 'site', name: "Huygens's descent module, its heat shield gone", made: 'dimensions' },
     'mars-pathfinder': { build: 'lander', file: 'pathfinder.glb', colour: 'site', name: 'Mars Pathfinder, with Sojourner beside it', displayName: 'Mars Pathfinder, Ares Vallis', made: 'dimensions' },
     phoenix: { build: 'lander', file: 'phoenix.glb', colour: 'site', name: 'Phoenix, both arrays open', displayName: 'Phoenix, Vastitas Borealis', made: 'dimensions' },
     'mars-3': { build: 'lander', file: 'mars-3.glb', colour: 'site', name: 'the Mars 3 landing capsule, its petals open', displayName: 'Mars 3, Ptolemaeus crater', made: 'dimensions' },
@@ -2466,6 +2470,7 @@ function modelOf(record) {
   if (Object.prototype.hasOwnProperty.call(REAL_MODELS.bySite, record.id)) {
     return REAL_MODELS.bySite[record.id];
   }
+  if (meta.route) return meta.route; // layers-4: a landing-sites row's own route (data/smalllists.js)
   // The row's own shape first: a landing site's class is `surface`, which says where it is and
   // nothing about what stands there.
   const siteClass = meta.siteShape || meta.siteKind || meta.siteClass || record.siteClass;

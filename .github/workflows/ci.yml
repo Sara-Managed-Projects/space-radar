@@ -1319,6 +1319,8 @@ jobs:
         run: node tests/test_real_models.mjs
       - name: "the families routed by catalogue number (data/familyroutes.js): each number wears its family's file, has one route, and its row says how it was made (models/cn-gov)"
         run: node tests/test_family_routes.mjs
+      - name: "the landers of batch layers-4: Huygens, Luna 9, 13, 23 and 24, Venera 7 and 13, VEGA and Beagle 2, each its own file under 20 000 triangles and 14 colours, worn by its sites and no other"
+        run: node tests/test_landers_l4.mjs
       # 0079 c2: begin
       - name: "the Vostok models of the Moments: every part is its own named node at the origin its registry row gives, in a surface role, within its budget (internal spec 0079, #1051)"
         run: node tests/test_vostok_models.mjs
