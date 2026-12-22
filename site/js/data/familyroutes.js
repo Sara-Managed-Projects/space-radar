@@ -293,4 +293,9 @@ export const FAMILIES = [
   // THEOS (2008): no usable picture, so an illustrative form at its published size (Wikipedia)
   ['theos', 'a THEOS satellite', 'form', 1, 'pro'],
   // models-families-9: end
+  // models-families-12: begin -- forge #174, the families' twelfth pass
+  // ISRO's XPoSat (2024, IMS-2 bus) and EOS-08 (2024, IMS-1 bus)
+  ['xposat', 'XPoSat', 'dimensions', 0, '19ae'],
+  ['eos08', 'EOS-08', 'dimensions', 0, '1ana'],
+  // models-families-12: end
 ];

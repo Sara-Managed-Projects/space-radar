@@ -1262,6 +1262,17 @@ Every picture was LOOKED AT ONLY; no picture is in any file. They are routed by 
 
 **Credit line:**
 `3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
+### The families' twelfth pass (2026-12-22, forge #174)
+
+Two new files for ISRO craft that had no model of their own, built in code (`tools/flatbox-builder/`) at the sizes GCAT publishes, with
+ISRO's photographs and drawing LOOKED AT ONLY for the layout; no picture is in any file. Routed by catalogue number from
+`site/js/data/familyroutes.js`.
+
+| File | What | Figures from | Licence |
+|---|---|---|---|
+| `xposat.glb` | XPoSat (ISRO, IMS-2): a gold-blanket box, two one-panel wings, POLIX and XSPECT on the sky deck | GCAT (469 kg, 4.0 m span; CC BY 4.0); ISRO's XPoSat page and gallery photograph <https://www.isro.gov.in/XpoSat_Gallery.html>, looked at only | figures: facts; the shape is ours |
+| `eos08.glb` | EOS-08 (ISRO, IMS-1): a copper-blanket box, the EOIR camera and GNSS-R antenna on its deck, two three-panel wings | GCAT (176 kg, 0.6 m box, 3.0 m span; CC BY 4.0); ISRO's EOS-08 page, drawing and photographs <https://www.isro.gov.in/EOS-08_Mission.html>, looked at only | figures: facts; the shape is ours |
+
 ### The families' ninth pass (2026-12-22, forge #174)
 
 Thirteen new files for fifteen craft (one, THEOS, an illustrative form) that had no model of their own, built in code (`tools/flatbox-builder/`, the shared parts in

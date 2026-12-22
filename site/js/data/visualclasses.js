@@ -561,6 +561,8 @@ export const VISUAL_CLASSES = [
 "pleiades-neo",
 "enmap",
 "theos",
+"xposat",
+"eos08",
 "superview-neo1",
 "superview-neo2",
 "superview-neo3",
