@@ -108,5 +108,8 @@ export const FAMILIES = [
   ['gosat-2', 'GOSAT-2', 'dimensions', 0, 'xp4'],
   // ARIRANG-2 (KOMPSAT-2) (KARI; EADS Astrium, 2006): not KOMPSAT-3's bus
   ['kompsat-2', 'KOMPSAT-2', 'dimensions', 0, 'ml0'],
+  // SARAL and SCATSAT 1 (ISRO's IMS-2 bus): each its own payload, so each its own file
+  ['saral', 'SARAL', 'renders', 0, 'u5q'],
+  ['scatsat-1', 'SCATSAT-1', 'renders', 0, 'w8u'],
   // models-families-10: end
 ];
