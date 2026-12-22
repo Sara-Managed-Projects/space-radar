@@ -17,6 +17,48 @@
 // (satcat.tsv of 2026-12-20, CC BY 4.0) and the pages cited in each family's registry row give. The comment above each row says why.
 // tests/test_family_routes.mjs holds all of this.
 export const FAMILIES = [
+  // models-families-routes: begin
+  // The families' first to third passes (forge #174), moved here from scene/realmodels.js's FAM blocks (2026-12-22): each number checked against
+  // its CelesTrak name when its pass was made; the registry row of each file says which names it covers.
+  // the first pass: 42 HawkEye 360 (DEFIANT bus)
+  ['hawkeye360-defiant', 'HawkEye 360 (DEFIANT bus)', 'dimensions', 0, '10ni 3 3 13j h 9 2xh 2 1 1zb 2 1 o0 2 7 2i3 2 1 2 1 1 ua 5 u 1e4 2 1 1q7 1 1 24x 1 3 sw 5 7 p7j 1 1 n 1 1'],
+  // the first pass: 5 GRUS-1
+  ['grus-1', 'GRUS-1', 'dimensions', 0, 'xv6 34b 1 1 1'],
+  // the first pass: 8 GRUS-3
+  ['grus-3', 'GRUS-3', 'dimensions', 0, '1dtv 437 7 6 3 4 k 1'],
+  // the first pass: 8 ORBCOMM OG2
+  ['orbcomm-og2', 'ORBCOMM OG2', 'dimensions', 0, 'uxi ug 1 1 1 2 1 1'],
+  // the second pass: 6 ORBCOMM OG1
+  ['orbcomm-og1', 'ORBCOMM OG1', 'dimensions', 0, 'jdq 15 74 1 1t dx'],
+  // the second pass: 22 ION Satellite Carrier
+  ['ion-scv', 'ION Satellite Carrier', 'dimensions', 0, '10nk 2ox 1d4 1rm 9 vg l9 11b 4p 1mg 1l3 2 go 10j u 1mj m9 qg 141 ny9 2 6'],
+  // the second pass: 5 CentiSpace-1 (test satellite)
+  ['centispace-1', 'CentiSpace-1 (test satellite)', 'dimensions', 0, 'xo4 7t5 1 7a 1'],
+  // the second pass: 28 CentiSpace
+  ['centispace-2', 'CentiSpace', 'dimensions', 0, '1ca8 1 1 1 1 1 1 1 1 1 4g5 1 1 1 1 1 1 1 1 1 xz 1 1 1 1 1 1 1c'],
+  // the second pass: 25 Tianqi (50 kg series)
+  ['tianqi', 'Tianqi (50 kg series)', 'dimensions', 0, '11d6 786 1 1 1 1mq 1 1 1 zn 1 1 1 wf 1 1 1 1ay 1 1 1 2mv 1 1 1'],
+  // the second pass: 5 Jilin-1 Shipin
+  ['jilin1-shipin', 'Jilin-1 Shipin', 'dimensions', 0, 'x72 1 1 3r 1'],
+  // the third pass: 4 SuperView Neo-1
+  ['superview-neo1', 'SuperView Neo-1', 'dimensions', 0, '14dc 2 8c3 1'],
+  // the third pass: 6 SuperView Neo-2 (radar)
+  ['superview-neo2', 'SuperView Neo-2 (radar)', 'dimensions', 0, '14zs 2 6wl 1 4ux 1'],
+  // the third pass: 2 SuperView Neo-3
+  ['superview-neo3', 'SuperView Neo-3', 'dimensions', 0, '19x2 2uq'],
+  // the third pass: 4 PIESAT (master)
+  ['piesat-1a', 'PIESAT (master)', 'dimensions', 0, '17bt 4es cw tn4'],
+  // the third pass: 12 PIESAT (auxiliary)
+  ['piesat-1b', 'PIESAT (auxiliary)', 'dimensions', 0, '17bu 1 1 4eq 1 1 cu 1 1 tn2 1 1'],
+  // the third pass: 9 Jilin-1 Gaofen-03
+  ['jilin1-gf03', 'Jilin-1 Gaofen-03', 'dimensions', 0, 'y6w 7o3 1 1 2 c3 2 2 1'],
+  // the third pass: 4 Jilin-1 Gaofen-02
+  ['jilin1-gf02', 'Jilin-1 Gaofen-02', 'dimensions', 0, 'yjt 1n 3es 2a'],
+  // the third pass: 3 Jilin-1 Kuanfu-01
+  ['jilin1-kuanfu01', 'Jilin-1 Kuanfu-01', 'dimensions', 0, 'yqg 32r 2nk'],
+  // the third pass: 7 Jilin-1 Kuanfu-02
+  ['jilin1-kuanfu02', 'Jilin-1 Kuanfu-02', 'dimensions', 0, '18io 2p1 1 1 1 1 1'],
+  // models-families-routes: end
   // GCAT bus FY-4 (maker SISE/SAST) for all three; Gunter fy-4.htm: SAST-5000 bus. The TJS craft GCAT marks 'FY-4?' are not here: McDowell's own doubt
   ['fengyun-4', 'Fengyun-4', 'dimensions', 0, 'wbe 5ce e86'],
   // GCAT S49008 FY-3 bus by SISE/SAST; NSMC and CMA show FY-3E with WindRAD's gabled radar and no MWRI reflector, so it looks different from 3F/3H and from 3A-3D
