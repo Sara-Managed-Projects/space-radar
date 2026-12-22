@@ -6,14 +6,14 @@ their cells toward +Y. The origin is the middle of the drum.
 
 PUBLISHED: 1250 kg, 4.0 m long, 2.0 m across, 5.0 m span, "Cyl + 2 Pan" (J. McDowell, GCAT satcat, COSMOS 2084, 1990-055A); a drum
 2 m long and 1.7 m across, a 350 kg infrared telescope pointing at the Earth under a conical sunshield (Wikipedia "US-K", after
-P. Podvig); two fixed deployable solar arrays (Gunter's Space Page, space.skyrocket.de/doc_sdat/us-k.htm).
+P. Podvig); two fixed deployable solar arrays (RussianSpaceWeb, oko.html).
 READ OFF PICTURES, LOOKED AT ONLY: the full-size exhibition craft photographed by A. Zak (RussianSpaceWeb, oko.html: oko_sil_1.jpg and
 oko_front_2.jpg): a white drum with horizontal ribs and vertical seams inside a cage of silver rails, two white bottles lying under
 it, a beige deck carrying the black ribbed sunshade on a white slatted base, two white sensor drums beside it, a white stack with a
 red band and a three-pronged antenna, sensor heads on outriggers, and an umbrella dish (beige cloth on ribs alternately gold and dark
 red) on an arm with its feed on a mast; each wing six columns of near-black cells in silver frames, in two blocks of three columns
-and two rows, the outer block one row nearer the telescope than the inner; the deployed drawing (oko_front_2.jpg, Gunter's us-k
-drawing): the sunshade out to about one and a half drum lengths, flaring a little.
+and two rows, the outer block one row nearer the telescope than the inner; the deployed drawing (RussianSpaceWeb oko_deployed_2.jpg; REDRAWN 22 Dec 2026 under the
+licence rule: the same drawing on a source this repository no longer uses is no longer cited, the shape is unchanged): the sunshade out to about one and a half drum lengths, flaring a little.
 SPAN FROM GCAT; PROPORTIONS FROM THE PICTURES: the cells' column width and row height were read off the pictures as 0.5 x 1.05 m (a
 span of 8.86 m); a published figure beats a size read off a picture, so WING scales the wings, and only the wings (the drum's 1.7 m is
 published too), to GCAT's 5.0 m tip to tip, keeping the wings' proportions. OURS (not published): the sunshade's

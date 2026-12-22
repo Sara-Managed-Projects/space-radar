@@ -5,16 +5,16 @@ Metres, the app's axes: the stack's axis along Z with the nadir platform at +Z (
 the two radar reflectors out to +-Y. The origin is near the stack's middle.
 
 PUBLISHED: GCAT (J. McDowell, planet4589.org, satcat row of COSMOS 2550): 7231 kg, 8.0 m long, 2.7 m across, span 8.5 m, shape
-"Cyl + 2 Pan"; Gunter's Space Page (space.skyrocket.de/doc_sdat/pion-nks.htm): TsSKB-Progress bus (Yantar), KB Arsenal payload,
-ELINT sensors and an active radar, two deployable solar arrays (and that, from amateur imaging, likely only one radar antenna
-deployed in orbit); RussianSpaceWeb (russianspaceweb.com/liana.html): the radar antenna by NPO Vega, the craft carries two radar
+"Cyl + 2 Pan"; the TsSKB-Progress bus of the Yantar family, KB Arsenal's payload, ELINT sensors and an
+active radar (RussianSpaceWeb, liana.html); RussianSpaceWeb (russianspaceweb.com/liana.html): the radar antenna by NPO Vega, the craft carries two radar
 antennas and deployable panels with receiving sensors like Lotos-S's.
-READ OFF PICTURES, LOOKED AT ONLY (no licence for reuse; nothing of them is in the file): KB Arsenal's render of Pion-NKS (Gunter's
-page, pion-nks__2.jpg; RussianSpaceWeb pion_nks_2.jpg): the Lotos-S stack of white drums but longer, a wing of panels a side from
+READ OFF PICTURES, LOOKED AT ONLY (no licence for reuse; nothing of them is in the file): KB Arsenal's render of Pion-NKS
+(RussianSpaceWeb pion_nks_2.jpg): the Lotos-S stack of white drums but longer, a wing of panels a side from
 the top drum, two large faceted mesh reflectors (dark olive) on deep white truss backs held out on lattice booms either side of the
 body, and four long jointed tube booms from the nadir end that run out and bend back up, each with a long green panel at its tip;
 TsNIRTI's promotional image (pion_2.jpg): one large lattice reflector beside a white cylinder. The Lotos-S pictures for the shared
-stack (see lotos_s.py).
+stack, among them the open photograph of KB Arsenal's Lotos-S model at MAKS-2021 (see lotos_s.py). REDRAWN 22 Dec 2026 (the licence
+rule): no picture from a source this repository no longer uses is drawn from; the shape is unchanged.
 OURS (not published): the sections' lengths below the 2.7 m top drum (the lower drum stretched to make the 8.0 m), both reflectors
 deployed (3.0 x 3.6 m each, 0.3 m deep, tilted 37 deg off nadir, placed so the pair spans the published 8.5 m), their truss and
 booms, the nadir booms' lengths and bends and the tip panels' sizes, the wings (as on lotos_s.py), the colours.
