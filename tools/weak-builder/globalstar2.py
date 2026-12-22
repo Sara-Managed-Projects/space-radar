@@ -2,12 +2,13 @@
 
 Metres, the app's axes: +Z the Earth face (the two big S/L-band array antennas), +X the wing axis, +Y the side the cells face.
 
-PUBLISHED: McDowell's GCAT (CC BY 4.0): 'Length 4.0, Diameter 2.0, Span 12.0' m, shape 'Trap Cyl + 2 Pan', 715 kg; Gunter's Space Page: ELiTeBus-1000,
-two deployable arrays of 2.4 kW (BOL), 16 C-to-S and 16 L-to-C transponders; Wikipedia: 'two body-mounted, Earth-facing array antennas'.
-READ OFF THE ARTIST'S RENDER ON GUNTER'S PAGE (looked at only; the one picture of this craft there is; no photograph of the flight hardware
-is on any free page): a flat TRAPEZOIDAL slab edged in gold foil with a white face, on the Earth face one large black PLEATED conical array dish
-and one smaller one (each with a silver feed at its middle and a gold rim), a copper-coloured hexagonal panel, two small white round horns,
-black whip antennas standing along the edges, gold foil on the end faces, wings of THREE long panels each on a short yoke from the two ends.
+PUBLISHED: McDowell's GCAT (CC BY 4.0): 'Length 4.0, Diameter 2.0, Span 12.0' m, shape 'Trap Cyl + 2 Pan', 715 kg, maker Thales Alenia
+Space; Wikipedia: 'two body-mounted, Earth-facing array antennas'.
+READ OFF THE MAKER'S RENDER AS SATNEWS PRINTS IT (2011-02-21; all rights reserved, looked at only, nothing of it in the file; re-cited
+22 Dec 2026 instead of a copy on a site whose terms forbid reuse; no photograph of the flight hardware is on any free page): a flat
+TRAPEZOIDAL slab edged in gold foil with a pale face, on the Earth face one large dark PLEATED conical array dish and one smaller one
+(each with a feed at its middle), a hexagonal panel, small fittings, gold foil on the end faces, wings of THREE long panels each
+on a short yoke from the two ends. The whip antennas along the edges and the two small horns are kept but are OURS (not clear on it).
 OURS (not published): the body's thickness and taper, every antenna's size and place, the panels' width (1.25 m), the cell grid.
 The 2.0 m 'Diameter' is taken as the body's long edge along the wing axis; the 12 m span then fixes each panel's length at 1.47 m.
 """

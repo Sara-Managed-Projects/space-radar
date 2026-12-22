@@ -15,7 +15,6 @@ nisar
 ixpe
 pace
 starlink-v1
-starlink-v2mini
 umbra
 iceye
 gps-iir
@@ -45,7 +44,6 @@ glonass-k
 fengyun-3
 himawari
 gcom-w
-dampe
 proba-3-csc
 proba-3-osc
 proba-v
@@ -70,8 +68,6 @@ yutu
 change-5
 iris
 molniya-blok-l
-globalstar-2
-iridium-next
 o3b-mpower
 wgs
 aehf
@@ -88,9 +84,7 @@ resurs-dk1
 worldview-3
 blacksky-gen2
 satellogic-newsat
-planet-pelican
 hawkeye360-block1
-ghgsat-c
 cbers-4
 cbers-4a
 amazonia-1
@@ -114,7 +108,6 @@ csg
 astrosat
 gosat
 microcarb
-capella-acadia
 qps-sar
 kuiper
 guowang-cast
