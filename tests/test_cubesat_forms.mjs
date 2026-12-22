@@ -49,7 +49,7 @@ for (const r of rows) {
   if (got) check(/uncertain/.test(got.name) === !!r.doubt && /XL/.test(got.name) === !!r.xl, `${r.name}: the card's name '${got.name}' does not say what the row says (doubt ${!!r.doubt}, xl ${!!r.xl})`);
   if (got) check(/launch piece/.test(got.name) === !!r.piece && (!r.piece || got.name.includes(r.payload)), `${r.name}: the card's name '${got.name}' does not say the payload is named by its launch piece (${r.piece || 'none'})`);
   // smallsat-4: a launch-piece row is only an unidentified rideshare object whose own designator is the piece
-  if (r.piece) check(/\bOBJECT [A-Z]{1,3}$/.test(r.name) && /^\d{4}-\d{3}[A-Z]{1,3}$/.test(r.piece) && String(r.payload || '').length > 0, `${r.name}: a launch-piece row must be an OBJECT X with a piece and GCAT's payload name`);
+  if (r.piece) check((/\bOBJECT [A-Z]{1,3}$/.test(r.name) || r.name === r.piece) && /^\d{4}-\d{3}[A-Z]{1,3}$/.test(r.piece) && String(r.payload || '').length > 0, `${r.name}: a launch-piece row must be an OBJECT X (or a bare designator) with a piece and GCAT's payload name`);
   const odd = realModelFor(rec(r.norad, 'SOMETHING ELSE ENTIRELY'));
   check(odd && odd.file === want, `${r.name}: the form follows the number, and a renamed object lost it`);
 }

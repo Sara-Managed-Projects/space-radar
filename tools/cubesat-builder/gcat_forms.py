@@ -4,7 +4,7 @@
 
 For every satellite in the catalogue copy (the site's own data/v1/celestrak-*.json) that registry/cubesats.yaml does not list yet, GCAT's row is found by catalogue number (its
 `Satcat` column: where GCAT writes NNA there, it does not agree which object carries that number). One exception (smallsat-4): an object the catalogue still calls
-`<LAUNCH> OBJECT X` is matched by its international designator to GCAT's row for that launch piece, when that row's `Satcat` is NNA; the row records `"piece"` and GCAT's payload
+`<LAUNCH> OBJECT X`, or an object the catalogue names only by its own international designator (`2023-091C`), is matched by its international designator to GCAT's row for that launch piece, when that row's `Satcat` is NNA; the row records `"piece"` and GCAT's payload
 name, and the card says the payload is named by its launch piece. A row is added when:
   - `Bus` names a CubeSat form drawn here: 0.5U, 1U, 1.5U, 2U, 3U, 4U, 6U, 8U, 12U, 16U (16U with a maker's suffix such as `M16P`, `MP16`, `EPIC` or `MP42` is still a 16U), and
     6UXL or 12UXL, drawn as the 6U or 12U body (`"xl": true`: the XL's extra volume depends on the dispenser and is not drawn);
@@ -87,7 +87,8 @@ def main():
             continue
         d = by_num.get(n)
         piece = None
-        if not d and re.search(r"\bOBJECT [A-Z]{1,3}$", o["OBJECT_NAME"].upper()):
+        bare = o["OBJECT_NAME"].strip() == (o.get("OBJECT_ID") or "").strip()  # a payload the catalogue names only by its designator (smallsat-4, 22 Dec)
+        if not d and (re.search(r"\bOBJECT [A-Z]{1,3}$", o["OBJECT_NAME"].upper()) or bare):
             # a rideshare object the catalogue still calls OBJECT X: GCAT may name the payload of that launch piece while it writes NNA for the number
             # (smallsat-4, 2026-12-22). Used only when the piece is the catalogue's own international designator and GCAT gives that piece no other number.
             q = by_piece.get((o.get("OBJECT_ID") or "").strip())
