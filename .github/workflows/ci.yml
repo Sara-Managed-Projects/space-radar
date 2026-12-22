@@ -1317,6 +1317,8 @@ jobs:
         run: node tests/test_landers_l4.mjs
       - name: "the ground objects of batch layers-9: the Luna 17 and 21 landing stages, the Pioneer Venus Day Probe, Gagarin's Start and SLC-40, each its own file within its row's budget, worn by its rows and no other"
         run: node tests/test_ground_l9.mjs
+      - name: "the launch pads of batch layers-12: LC-39A, SLC-41, SLC-4E and ELA-4 in their own files and Launch Library's SLC-40 and 31/6 in layers-9's, routed off the first visit; the 70 m dishes and Spirit say a published model of their own design"
+        run: node tests/test_pads_l12.mjs
       # 0079 c2: begin
       - name: "the Vostok models of the Moments: every part is its own named node at the origin its registry row gives, in a surface role, within its budget (internal spec 0079, #1051)"
         run: node tests/test_vostok_models.mjs

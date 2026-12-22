@@ -70,3 +70,38 @@ def slab_with_hole(x0, x1, z0, z1, y0, y1, hx0, hx1, hz0, hz1):
              box(((hx0 + hx1) / 2, yc, (z0 + hz0) / 2), (hx1 - hx0, t, hz0 - z0)),       # beside it, one way
              box(((hx0 + hx1) / 2, yc, (hz1 + z1) / 2), (hx1 - hx0, t, z1 - hz1))]       # and the other
     return merge(parts)
+
+
+# ---- batch layers-12 (2026-12-22): solids between two outlines (berms, ramps, buildings) and wires -----------------------------
+def loft(lo, hi, caps=True):
+    """A solid between two convex outlines of the same count (lists of (x, y, z), in order round each): side faces, and the two
+    ends when `caps`. Each face is turned to face away from the solid's centre (both outlines convex, so that is outward)."""
+    lo = [np.asarray(p, float) for p in lo]
+    hi = [np.asarray(p, float) for p in hi]
+    n = len(lo)
+    P = np.vstack(lo + hi)
+    F = []
+    for i in range(n):
+        j = (i + 1) % n
+        F += [[i, j, n + j], [i, n + j, n + i]]
+    if caps:
+        for k in range(1, n - 1):
+            F += [[0, k + 1, k], [n, n + k, n + k + 1]]
+    c = P.mean(axis=0)
+    out = []
+    for f in F:
+        a, b, d = P[f[0]], P[f[1]], P[f[2]]
+        nrm = np.cross(b - a, d - a)
+        out.append(f if np.dot(nrm, (a + b + d) / 3 - c) >= 0 else [f[0], f[2], f[1]])
+    return P, np.array(out, dtype=np.int64)
+
+
+def rect(x0, x1, z0, z1, y):
+    return [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)]
+
+
+def wire(a, b, sag, r=0.06, n=10):
+    """A hanging wire from a to b: n straight rods along a parabola `sag` metres deep at its middle."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    pts = [a + (b - a) * t - np.array([0, sag * 4 * t * (1 - t), 0]) for t in np.linspace(0, 1, n + 1)]
+    return merge([bar(pts[i], pts[i + 1], r, 3) for i in range(n)])

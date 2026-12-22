@@ -84,6 +84,9 @@ source, 3D model, texture, picture, tile set, sound or font that ships without i
 <!-- layers-9: begin -->
 | The shapes of the Luna 17 and 21 landing stages, the Pioneer Venus Day Probe, Gagarin's Start and Space Launch Complex 40 | built by us in code from published dimensions | public domain or CC0 where a picture was compared, share-alike pictures looked at only; ours | [3b-layers-9](#3b-layers-9-ground-objects-built-from-dimensions--the-luna-17-and-21-landing-stages-the-pioneer-venus-day-probe-gagarins-start-slc-40-2026-12-22) |
 <!-- layers-9: end -->
+<!-- layers-12: begin -->
+| The shapes of four launch pads as they stand between launches: Launch Complex 39A, SLC-41, SLC-4E and ELA-4 | built by us in code from published dimensions | public domain where a picture was compared, share-alike pictures looked at only; ours | [3b-layers-12](#3b-layers-12-launch-pads-built-from-dimensions--lc-39a-slc-41-slc-4e-ela-4-2026-12-22) |
+<!-- layers-12: end -->
 <!-- 0077 W3-a: begin -->
 | The shapes of IRIS, TIMED, TRACERS, SERT 2 on its Agena and ISIS 1, and Hubble rebuilt | built by us in code from published dimensions | public domain or CC0 where a picture was used, CC BY 4.0 for one paper's figures; ours | [3b-16](#3b-16-nasa-science-craft-built-from-dimensions--iris-timed-tracers-sert-2-isis-1-2026-10-20) |
 | The shapes of ten national Earth-observation craft (CBERS-4 and 4A, Amazonia-1, KOMPSAT-3, 3A and 5, Cartosat-2, Resourcesat-2, EOS-06, Kanopus-V, Resurs-P) | built by us in code from published dimensions | public domain, CC0, KOGL Type 1, GODL-India or INPE's attribution licence where a picture was used; ours | [3b-17](#3b-17-ten-national-earth-observation-craft-built-from-dimensions--cbers-4-and-4a-amazonia-1-kompsat-3-and-3a-kompsat-5-cartosat-2-resourcesat-2-and-2a-eos-06-kanopus-v-resurs-p-2026-10-27) | <!-- 0078 r14-m6 -->
@@ -2001,6 +2004,34 @@ and pictures; details simplified".
 
 NASA, the FAA, SpaceX, Roscosmos, ICOMOS, the IAU and the pictures' authors do not endorse Space Radar, and none of them made or approved these shapes.
 <!-- layers-9: end -->
+<!-- layers-12: begin -->
+## 3b-layers-12. Launch pads built from dimensions — LC-39A, SLC-41, SLC-4E, ELA-4 (2026-12-22)
+
+Batch layers-12: four of the busiest pads in Launch Library's list, each of which was drawn as the generic launch platform. **No
+agency or operator publishes a free model of any of them** (none was found from NASA, SpaceX, ULA, the Space Force, ESA or CNES).
+Each file was built in code, part by part, from cited numbers and from pictures, and is drawn **as it stands between launches, with
+no rocket on it**: LC-39A without its crew access arm (removed in February 2026) and without the erector, which waits in the hangar;
+SLC-41 without the launch platform, which waits in the Vertical Integration Facility; SLC-4E with its erector lowered; ELA-4 with its
+mobile gantry rolled back. ELA-4's flame trenches are 28.5 m deep below the rocket; the map stands a ground model's lowest point on its
+ground, so they are drawn as shallow channels, and the card says so. No image-to-3D model was used and no picture is in a file. No
+logo and no lettering is on a mesh. Photographs under a share-alike licence were looked at only: nothing was traced from them. Each
+card says "shape built from published dimensions and pictures; details simplified".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `lc-39a.glb` (45 KB) | Launch Complex 39A today: the raised hardstand and its mound, the flame trench and deflector, the launch mount, the fixed service structure with its 80 ft lightning mast and cable (347 ft), the 290 ft water tower | NASA's KSC fact sheet "Launch Complex 39-A & 39-B" (2004) for the hardstand, the FSS, the mast, the trench and the water tower; collectSPACE (2018) for the crew level; Development Today and Spaceflight Now (February 2026) for the arm's removal; NASA's photograph of the Axiom-3 launch (public domain); a Commons photograph of the pad in 2026 (looked at only) | built by Space Radar; ours |
+| `slc-41.glb` (78 KB) | Space Launch Complex 41 between launches: the hardstand, the exhaust duct, the platform's pedestals and rails, the 200 ft crew access tower and its arm, four lightning towers and their wires | Space.com and collectSPACE (2015) for the tower's 200 ft, the clean pad and its four lightning towers; NASA's aerial photograph before the Boeing Crew Flight Test (public domain) | the same |
+| `slc-4e.glb` (29 KB) | Space Launch Complex 4E with no rocket: the deck, the duct's opening, the mount, the rust-brown transporter-erector lowered with its A-frame foot, floodlight masts, the earth banks | Wikipedia's "Falcon 9" (70 m) and "Vandenberg Space Launch Complex 4"; NASA's photographs of SPHEREx and PUNCH on the pad, March 2025 (public domain) | the same |
+| `ela-4.glb` (81 KB) | ELA-4 with no rocket: the launch table and its deflector cages, the two flame trenches (drawn shallow), the mast and its yellow arms folded, the 90 m mobile gantry rolled back 120 m, four lightning masts, the 92 m water tower | ESA's "Ariane 6: the launch zone" for the 90 m, 120 m, 13 m and 92 m; ESA's launch pad infographic (2024); ESA's photograph of ELA-4 in 2023 (Commons, CC BY-SA 3.0 IGO, looked at only) | the same |
+
+Launch Library's Space Launch Complex 40 and Baikonur Site 31/6 rows wear layers-9's `slc-40.glb` and `baikonur-site-1.glb` (31/6 as
+the R-7 pad it was built after; its card says its own pit and service platform are not drawn). No new file for either.
+
+**Credit line:**
+`3D model: built by Space Radar from published dimensions and pictures` (each row of registry/models.yaml names its own pictures and their authors).
+
+NASA, ULA, SpaceX, the Space Force, ESA, CNES, Arianespace and the pictures' authors do not endorse Space Radar, and none of them made or approved these shapes.
+<!-- layers-12: end -->
 <!-- 0077 W3-a: begin -->
 ## 3b-16. NASA science craft built from dimensions — IRIS, TIMED, TRACERS, SERT 2, ISIS 1 (2026-10-20)
 

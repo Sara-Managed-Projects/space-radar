@@ -1120,6 +1120,10 @@ export const VISUAL_CLASSES = [
 "pioneer-venus-small",
 "baikonur-site-1",
 "slc-40",
+"lc-39a",
+"slc-41",
+"slc-4e",
+"ela-4",
 "phoenix",
 "pathfinder"
 ],

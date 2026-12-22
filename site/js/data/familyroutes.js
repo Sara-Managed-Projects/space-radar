@@ -294,3 +294,28 @@ export const FAMILIES = [
   ['theos', 'a THEOS satellite', 'form', 1, 'pro'],
   // models-families-9: end
 ];
+
+// layers-12: begin -- LAUNCH LIBRARY'S PADS WITH A FILE OF THEIR OWN (layer ground-sites; data/parsers.js names each `pad-ll2-<LL2 id>`). They
+// were all the generic launch platform (scene/realmodels.js bySiteClass.pad). Here and not in realmodels.js for the first visit's bytes, as
+// the families are; scene/heroes.js holds a Launch Library pad's file until this table is in, so the platform never shows first and swaps.
+// [file (`${id}.glb`, as a family row names it), LL2 pad id, the pad's own title (realmodels.js routeTitle), the card's name (what the file is and how it differs), spanM (the file's
+// largest side, metres: scene/heroes.js draws it at that size), arrive spans]. Every file is built from published dimensions
+// (registry/models.yaml, kind built-from-dimensions; the card's `made: 'dimensions'` sentence). Each id is checked against its pad's name
+// in Launch Library's upcoming list of 2026-12-22 (tests/test_pads_l12.mjs).
+export const PADS = [
+  // 'Launch Complex 39A', Kennedy Space Center (registry/models.yaml `lc-39a`)
+  ['lc-39a', 87, 'Launch Complex 39A, Kennedy Space Center', 'LC-39A as it stands today, no rocket on it, its crew access arm gone (removed in 2026), no erector, ramp or hangar drawn', 222, 1.6],
+  // 'Space Launch Complex 40', Cape Canaveral: the file layers-9 built for the hand-kept SLC-40 row (`spacex-slc-40`), the same pad
+  ['slc-40', 80, 'Space Launch Complex 40', 'SLC-40, no rocket on it, its erector lowered, no hangar drawn', 246, 1.6],
+  // 'Space Launch Complex 41', Cape Canaveral (`slc-41`)
+  ['slc-41', 29, 'Space Launch Complex 41', 'SLC-41 between launches, no rocket or launch platform on it (they wait in the VIF), no tanks or water tower drawn', 252, 1.6],
+  // 'Space Launch Complex 4E', Vandenberg (`slc-4e`)
+  ['slc-4e', 16, 'Space Launch Complex 4E', 'SLC-4E, no rocket on it, its erector lowered, no hangar drawn', 132, 2],
+  // 'Ariane Launch Area 4', Kourou (`ela-4`)
+  ['ela-4', 67, 'Ariane Launch Area 4 (ELA-4)', 'ELA-4, no rocket on it, its mobile gantry rolled back, its flame trenches drawn shallow', 230, 1.6],
+  // '31/6', Baikonur: drawn with Gagarin's Start's file (`baikonur-site-1`). Site 31/6 was built in 1958 to 1960 as the R-7's second launch
+  // complex, on 'the experience gained during the construction of Site 1/5', with 'The flame trench ... scaled down' (Wikipedia, 'Baikonur
+  // Cosmodrome Site 31', read 2026-12-22): the same kind of R-7 launch system, not this pad's own pit and service platform. The name says so.
+  ['baikonur-site-1', 20, 'Baikonur Site 31/6', "Gagarin's Start (Site 1), the R-7 pad Site 31/6 was built after: its own smaller pit and service platform are not drawn", 288, 1.4],
+];
+// layers-12: end
