@@ -47,7 +47,9 @@ const WANT = [
 ];
 const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
 const lists = {};
-for (const [id, , made, generic, packed, stage] of STAGES) (lists[id] ||= []).push(...unpackNorads(packed));
+// Rows of a later collection that put other names on a D4 file say so in their card name (Minotaur I and Taurus fourth stages that reuse the
+// Pegasus third stage, a Pegasus third stage catalogued as APEX R/B: collection D6) and are counted by their own test, tests/test_stages_d6.mjs.
+for (const [id, name, made, generic, packed, stage] of STAGES) if (!/reuses|catalogued as/.test(name)) (lists[id] ||= []).push(...unpackNorads(packed));
 for (const [name, norad, file, len, count] of WANT) {
   const id = file.replace('.glb', '');
   const got = rb(norad, name);

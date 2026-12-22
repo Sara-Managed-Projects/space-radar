@@ -579,4 +579,33 @@ export const STAGES = [
   // Planet's EDDA-1 (2026): GCAT gives it Planet's Pelican bus, the platform planet-pelican.glb draws
   ['planet-pelican', 'Planet Pelican', 'dimensions', 0, '1h95'],
   // models-families-13: end
+  // collection D5: end
+  // collection D6 (models/layers-8, 22 Dec 2026): begin -- the same form; the `visual` layer's rocket bodies that wore the generic stage and their siblings;
+  // lists from CelesTrak's satellite catalogue of 20 Dec 2026 (decayed objects left out, and the numbers GCAT has reentered), each number matched to its
+  // stage by GCAT (satcat.tsv of 2026-12-20: Name, PLName, Bus); tests/test_stages_d6.mjs holds them, and no number is on two lists
+  // ARIANE 40, 42L, 42P, 44L, 44LP, 44P R/B and their '+' and '+3' forms, and IDEFIX & ARIANE 42P R/B (the stage that carried the IDEFIX microsatellites), that GCAT names Ariane H10, H10+ or H10-3: the Ariane 4 third stage with its equipment bay (the Ariane 2 and 3 H10 under another equipment bay, and the H8 of Ariane 1, keep the generic stage)
+  ['ariane4-h10', 'an Ariane 4 third stage (H10) with its equipment bay', 'dimensions', 0, 'f6x dd 42 3j 7m e2 ar 39 2g 7c g0 1y 2x 2b 5y 1e o 9d n 1b t y g t g y 29 j 2c jk 6m a9 jy 39 5n 59 2 2t 2x 5p b2 3f 52', 1],
+  // ATLAS AGENA D R/B, ATLAS AGENA R/B, THOR AGENA D R/B, THORAD AGENA D R/B, TITAN 34B AGENA D R/B, TITAN 34B AGENA R/B and TITAN 34B R/B that GCAT names Agena D (the Agena B, a payload GCAT finds under THOR AGENA D R/B and an apogee motor under ATLAS AGENA R/B(2) keep the generic stage)
+  ['agena-d', 'an Agena D upper stage', 'dimensions', 0, 'kd 2a 3j 8f oz 33 3w by l 1q rc 7f 5s 40 f3 hd hr 122 7o p8 b3 13e 131 9s 1ds rh 8w 1ig 7xi 1 1', 1],
+  // TITAN 4B R/B that GCAT names 'Titan 4B-nn Stage 2': the Titan IV core's second stage (GCAT has the TITAN 4 and 4A R/B second stages reentered)
+  ['titan4-stage2', 'a Titan IV core second stage', 'dimensions', 0, 'kfe 1od', 1],
+  // TITAN 4, 401 and 4B CENTAUR R/B that GCAT names Centaur T: the Titan IV Centaur
+  ['centaur-t', 'a Titan IV Centaur upper stage (Centaur T)', 'dimensions', 0, 'hql 76 8x 16 2v 100 94 c ag rj cl f3 6a', 1],
+  // GSLV R/B that GCAT names CUS15: the GSLV Mk II cryogenic upper stage
+  ['gslv-cus', 'a GSLV Mk II cryogenic upper stage (CUS)', 'dimensions', 0, '17so 1pz 2z8 1p7 rfm h9', 1],
+  // GSLV R/B and LVM3 R/B that GCAT names C25: the LVM3 cryogenic upper stage (the GSLV R/B of LVM3-M2 flies under the GSLV name)
+  ['lvm3-c25', 'an LVM3 cryogenic upper stage (C25)', 'dimensions', 0, '15s5 a3g', 1],
+  // SL-4 R/B that GCAT names Soyuz-U Blok-I: the Soyuz-U third stage with the RD-0110
+  ['soyuz-blok-i', 'a Soyuz-U third stage (Blok I, RD-0110)', 'dimensions', 0, 'um7', 1],
+  // SL-4 R/B that GCAT names Soyuz-2-1b Blok-I: the Soyuz-2.1b third stage with the RD-0124
+  ['soyuz2-blok-i', 'a Soyuz-2.1b third stage (Blok I, RD-0124)', 'dimensions', 0, '1h1t', 1],
+  // MINOTAUR R/B and MINOTAUR 1 R/B that GCAT names Orion 38 (Minotaur I stage 4): Pegasus's Orion 38 third stage, which the Minotaur I flies as its fourth (the Minotaur IV's, on its 2.3 m guidance ring, keep the generic stage)
+  ['pegasus-stage3', 'a Minotaur I fourth stage (Orion 38, drawn as the Pegasus third stage it reuses)', 'dimensions', 0, 'k42 1zf 6qg 8v0', 1],
+  // TAURUS R/B that GCAT names Orion 38 (Taurus stage 4, 1.0 m across): Pegasus's Orion 38 third stage, which the Taurus flies as its fourth (Taurus 3's, 1.6 m across in GCAT, keeps the generic stage)
+  ['pegasus-stage3', 'a Taurus fourth stage (Orion 38, drawn as the Pegasus third stage it reuses)', 'dimensions', 0, 'k53 1ns', 1],
+  // APEX R/B, which GCAT names Pegasus F07 Stage 3: a Pegasus third stage under another name
+  ['pegasus-stage3', 'a Pegasus third stage (Orion 38, catalogued as APEX R/B)', 'dimensions', 0, 'hwe', 1],
+  // SL-6 R/B that GCAT names Blok-2BL: a Molniya fourth stage under the R/B name of another stage
+  ['molniya-blok-l', 'a Molniya fourth stage (Blok 2BL)', 'dimensions', 0, 'ibt', 1],
+  // collection D6: end
 ];
