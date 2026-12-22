@@ -84,4 +84,10 @@ export const FAMILIES = [
   ['cn-geo-sast', 'a large Chinese geostationary satellite', 'form', 1, '1afn bv 1d4 1aw'],
   ['tjs-21', 'a Chinese communications test satellite with a large deck dish (TJS-21)', 'form', 1, '1fdm'],
   ['zhihui-tianwang', 'a Chinese GEO communications satellite (Zhihui Tianwang)', 'form', 1, '1a2h 1'],
+  // highorbit-10 (2026-12-22): the high-orbit craft still generic after highorbit-9; WFOV built to its photograph, the rest forms
+  ['tianlian-3', 'a Chinese data relay satellite with two large dishes (Tianlian-3)', 'form', 1, '25ak'],
+  ['kosmos-2589', 'a Russian military satellite (Kosmos-2589)', 'form', 1, '1dqr'],
+  ['kosmos-2590', 'a small Russian satellite (Kosmos-2590)', 'form', 1, '1dsf'],
+  ['mozhaets-6', 'a small military-academy satellite (Mozhaets-6)', 'form', 1, '1elx'],
+  ['wfov', 'WFOV (USA 332)', 'dimensions', 0, '14uk'],
 ];
