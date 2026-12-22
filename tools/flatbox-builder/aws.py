@@ -13,17 +13,17 @@ import flib
 from flib import *  # noqa: F401,F403
 
 FILE_ID = "aws"
-GOLD = flib.FOIL_GOLD
+GOLD = ("#C9A24A", "#E3C062", "#AE8833", "#D6B255")  # wider than FOIL_GOLD so the sheets read at the sheet scale
 BX, BY, BZ = 0.9, 0.7, 0.8
 PL, PW = 1.1, 0.75           # one panel: out along +Y, along X
 
 
 def build():
     m = Model("aws")
-    flib.blanket_box(m, "bus-blanket", (0, 0, 0), (BX, BY, BZ), GOLD, faces="xXyYzZ", seed=101, cut=0.22, crinkle=0.022, panels=(2, 2))
+    flib.blanket_box(m, "bus-blanket", (0, 0, 0), (BX, BY, BZ), GOLD, faces="xXyYzZ", seed=101, cut=0.11, crinkle=0.03, panels=(3, 3))
     # the radiometer on the Earth face: a stepped housing round a drum with an opening, a white unit beside
-    flib.blanket_box(m, "radiometer", (0.1, 0, BZ / 2 + 0.03 + 0.2), (0.62, 0.5, 0.4), GOLD, faces="xXyYZ", seed=103, cut=0.16, crinkle=0.018, panels=(1, 1))
-    flib.blanket_box(m, "radiometer-step", (0.18, 0, BZ / 2 + 0.03 + 0.4 + 0.012 + 0.11), (0.4, 0.4, 0.22), GOLD, faces="xXyYZ", seed=107, cut=0.16, crinkle=0.016, panels=(1, 1))
+    flib.blanket_box(m, "radiometer", (0.1, 0, BZ / 2 + 0.03 + 0.2), (0.62, 0.5, 0.4), GOLD, faces="xXyYZ", seed=103, cut=0.11, crinkle=0.024, panels=(2, 2))
+    flib.blanket_box(m, "radiometer-step", (0.18, 0, BZ / 2 + 0.03 + 0.4 + 0.012 + 0.11), (0.4, 0.4, 0.22), GOLD, faces="xXyYZ", seed=107, cut=0.11, crinkle=0.02, panels=(2, 1))
     zd = BZ / 2 + 0.25
     m.add("drum", "body", "#B9BEC6", frustum((-0.21 - 0.02, 0, zd), (-0.21 - 0.14, 0, zd), 0.17, 0.17, 18))
     m.add("drum-opening", "body", "#14171C", box((-0.21 - 0.145, 0, zd), (0.012, 0.16, 0.2), faces="x"))
