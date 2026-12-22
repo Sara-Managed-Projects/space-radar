@@ -80,26 +80,26 @@ sites:
   - {id: jason-crater, display: "Jason", class: surface, world: phoebe, lat: 16.20, lon: 42.30, doing: "The largest crater on Phoebe, 101 km across, photographed by Cassini in 2004."}
 
 # A rocket must be a row too (registry/rockets.yaml). Two rows, because there are two ways a row
-# earns its keys: `eris-block-1` refines an existing family stand-in with a full_name the live feed
-# really returns (the observed rows list it; it was `pslv-xl` until that vehicle got a real row), and `ariane-5` is a vehicle the feed CANNOT return, which is legal only because
+# earns its keys: `soyuz-2-1b` refines an existing family stand-in with a full_name the live feed
+# really returns (the observed rows list it; the registry keeps a bare `Soyuz 2.1b` on the family on purpose, so no real row will take this id -- it was `pslv-xl` until that vehicle got a real row), and `ariane-5` is a vehicle the feed CANNOT return, which is legal only because
 # it says `not_in_feed:` and why. If either needed a change to scene/models.js, the parser or the
 # card, the architecture regressed -- the drawing composes from these fields and nothing else.
 # (A row keyed on a string the feed has not yet returned adds an `observed:` row alongside it;
 # that section is a growth target too.)
 rockets:
-  - id: eris-block-1
-    display: "Eris Block 1"
-    match: {full_name: ["Eris Block 1"]}
+  - id: soyuz-2-1b
+    display: "Soyuz 2.1b"
+    match: {full_name: ["Soyuz 2.1b"]}
     stands_for: variant
-    height_m: 25.0
-    core_dia_m: 2.0
+    height_m: 46.3
+    core_dia_m: 2.95
     taper: tube
-    top: {kind: fairing, dia_m: 1.5}
-    boosters: {shape: none, count: 0}
+    top: {kind: fairing, dia_m: 4.11, len_m: 11.4}
+    boosters: {shape: liquid_conical, count: 4, dia_m: 2.68, len_m: 19.6}
     engines: {count: 4, pattern: quad}
     livery: unknown
     class: measured
-    source: "Wikipedia Eris (rocket): 25 m, a 2 m first stage, a 1.5 m fairing, four Sirius hybrid engines on the first stage"
+    source: "Wikipedia Soyuz-2: 46.3 m, a 2.95 m core, four 19.6 m x 2.68 m boosters"
 
   - id: ariane-5
     display: "Ariane 5"
