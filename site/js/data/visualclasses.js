@@ -672,6 +672,7 @@ export const VISUAL_CLASSES = [
 "pcsat",
 "inta-nanosat",
 "technosat",
+"amsat-microsat",
 "sda-t1tl-york",
 "sda-t1tl-lockheed",
 "sda-t1tl-northrop",
