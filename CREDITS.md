@@ -1245,6 +1245,16 @@ maker’s renders; details estimated".
 
 **Credit line:**
 `3D model: built by Space Radar from Amazon's renders of the stowed satellite and the deployed layout drawn in a published brightness study (built from public references); every size is ours`
+### The families' eleventh pass (2026-12-22, forge #174)
+
+Illustrative forms (made 'form', generic) for craft with no usable picture, built in code (`tools/flatbox-builder/`) at the size GCAT
+publishes; the parts are ours. Routed by catalogue number from `site/js/data/familyroutes.js`.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `jilin1-gxa.glb` | an illustrative form of Jilin-1 Optical-A (CGSTL, 2015): a box at GCAT's size with cells and a telescope; not photo-matched | GCAT (J. McDowell, CC BY 4.0: 420 kg, 2.0 x 1.5 m); Wikipedia (Jilin-1) | facts |
+| `jilin1-gf07.glb` | an illustrative form of the Jilin-1 Gaofen-07 satellites (CGSTL, 2026): a box at GCAT's size with cells and a camera; not photo-matched | GCAT (J. McDowell, CC BY 4.0: GF07A/B/C, 50 kg, 1.5 x 1.0 m) | facts |
+
 ### The families' tenth pass (2026-12-22, forge #174)
 
 New files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from published figures; the makers' renders

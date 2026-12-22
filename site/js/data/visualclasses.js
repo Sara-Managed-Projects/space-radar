@@ -565,6 +565,8 @@ export const VISUAL_CLASSES = [
 "firesat",
 "vindler",
 "muon-sat",
+"jilin1-gxa",
+"jilin1-gf07",
 "theos",
 "superview-neo1",
 "superview-neo2",

@@ -124,6 +124,12 @@ export const FAMILIES = [
   ['muon-sat', 'a Muon satellite', 'form', 1, '19ln 482'],
   ['vindler', 'Vindlér 2.0', 'renders', 0, '1guc 2 2'],
   // Tianfu Dongpo 08/09/10 (CGSTL): GCAT (2026-12-20) gives them as Jilin-1 GaoFen 03D-44/45/46 on the JL-1 bus, 42 kg, launched with 03D-47..50
-  ['jilin1-gf03', 'Jilin-1 Gaofen-03D (Tianfu Dongpo)', 'dimensions', 0, '1671 1 3'],
+  // and JILIN-1 GAOFEN 3F (46458), which GCAT gives as Jilin-1 GaoFen 03B-05 (JL-1 bus, 42 kg)
+  ['jilin1-gf03', 'Jilin-1 Gaofen-03', 'dimensions', 0, 'zui 6cj 1 3'],
   // models-families-10: end
+  // models-families-11: begin
+  // Jilin-1 Optical-A (JILIN-1, 2015) and the eight Gaofen-07 (JILIN GAOFEN OBJECT A-H, 2026; GCAT: GF07A/B/C): no picture, so forms
+  ['jilin1-gxa', 'a Jilin-1 Optical-A satellite', 'form', 1, 'vlt'],
+  ['jilin1-gf07', 'a Jilin-1 Gaofen-07 satellite', 'form', 1, '1h03 1 1 1 1 1 1 1'],
+  // models-families-11: end
 ];
