@@ -597,7 +597,15 @@ export const VISUAL_CLASSES = [
 "haiyang-2a",
 "haiyang-2c",
 "haiyang-3a",
-"haiyang-4"
+"haiyang-4",
+"sda-t1tl-york",
+"sda-t1tl-lockheed",
+"sda-t1tl-northrop",
+"worldview-legion",
+"strela-3",
+"rassvet-3",
+"globalstar-3",
+"globalstar-1"
 ],
 "model_kinds": [
 "satellite-iridium",
