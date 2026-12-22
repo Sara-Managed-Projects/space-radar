@@ -27,6 +27,7 @@ import flib
 from flib import *  # noqa: F401,F403
 
 FILE_ID = "globalstar-1"
+flib.FLUSH_TRACKER = True  # the no-coplanar rule: flush star-tracker lenses
 LX = 1.4                  # along the wing axis
 WT, WB, H = 1.5, 0.6, 0.85  # the Earth deck's width (Y), the anti-Earth face's width, the depth (Z)
 ZT, ZB = H / 2, -H / 2
@@ -85,10 +86,10 @@ def build():
         m.add("blanket", "foil", FOIL_GOLD[1], q)
         s = unit(b - a)
         L = np.linalg.norm(b - a)
-        c = (a + b) / 2 + n * 0.02
+        c = (a + b) / 2 + n * 0.04   # clear of the crinkled blanket under it (the no-coplanar rule)
         R = np.column_stack([V(1, 0, 0), s, n])
-        m.add("radiator", "body", WHITE, box(c, (LX - 0.3, L - 0.24, 0.012), R))
-        m.add("radiator-seam", "body", GREY, merge([box(c + V(1, 0, 0) * xx + n * 0.007, (0.012, L - 0.24, 0.004), R) for xx in (-0.37, 0.0, 0.37)]))
+        m.add("radiator", "body", WHITE, box(c, (LX - 0.3, L - 0.24, 0.012), R, faces="xXyYZ"))  # no face toward the blanket under it
+        m.add("radiator-seam", "body", GREY, merge([box(c + V(1, 0, 0) * xx + n * 0.009, (0.012, L - 0.24, 0.004), R) for xx in (-0.37, 0.0, 0.37)]))
         # the stowed wing's hold-down cups along the side's edges
         lugs(m, "holddown", [a + s * 0.07 + V(xx, 0, 0) + o for xx in (-0.55, 0.55)] + [b - s * 0.07 + V(xx, 0, 0) + o for xx in (-0.55, 0.55)], n, size=(0.06, 0.05, 0.04), colour=GREY)
     # the anti-Earth face: gold blanket, the five thrusters (four at the corners, one in the middle), four separation lugs
@@ -121,7 +122,7 @@ def build():
     m.add("sband-frame", "body", WHITE, plate(hex_points(cs + V(0, 0, 0.025), RA + 0.035), 0.05))
     m.add("sband", "body", DARK, plate(hex_points(cs + V(0, 0, 0.051), RA - 0.01), 0.006))
     sp2 = (RA - 0.02) * 0.95 / 5.6
-    m.add("sband-element", "body", SILVER, merge([disc(cs + V(a * sp2, b * sp2, 0.056), (0, 0, 1), sp2 * 0.28, 6) for a, b in hex_lattice(5)]))
+    m.add("sband-element", "body", SILVER, merge([disc(cs + V(a * sp2, b * sp2, 0.059), (0, 0, 1), sp2 * 0.28, 6) for a, b in hex_lattice(5)]))
     # the C-band feeder-link horns: two pairs of small round white horns at the deck's ends, between the arrays
     for sx in (-1, 1):
         for sy in (-1, 1):

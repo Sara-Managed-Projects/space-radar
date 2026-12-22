@@ -26,6 +26,7 @@ import flib
 from flib import *  # noqa: F401,F403
 
 FILE_ID = "globalstar-3"
+flib.FLUSH_TRACKER = True  # the no-coplanar rule: flush star-tracker lenses
 BX, BY, BZ = 1.4, 1.05, 1.0
 SILVER = "#C3C8CF"
 ALU = "#9DA4AE"
@@ -74,10 +75,10 @@ def wing(m, sgn):
                     x = xc - PANEL / 2 + bd + off + cw * (b + 0.5)
                     if abs(x - xc) > PANEL / 2 - bd - cw * 0.45:
                         continue
-                    tiles.append(grid((x, 0.0145, zc - PANEL / 2 + bd + ch * (a + 0.5)), (0, 0, 1), (1, 0, 0), ch - 0.014, cw - 0.012))
+                    tiles.append(grid((x, 0.0175, zc - PANEL / 2 + bd + ch * (a + 0.5)), (0, 0, 1), (1, 0, 0), ch - 0.014, cw - 0.012))
             # the white bands across each panel (the strings' busbars, as the render shows)
-            bands.append(box((xc, 0.0135, zc), (PANEL - 0.06, 0.002, 0.03), faces="Y"))
-            bands.append(box((xc, 0.0135, zc + j * PANEL * 0.25), (PANEL - 0.06, 0.002, 0.02), faces="Y"))
+            bands.append(box((xc, 0.0205, zc), (PANEL - 0.06, 0.006, 0.03), faces="xXzZY"))
+            bands.append(box((xc, 0.0205, zc + j * PANEL * 0.25), (PANEL - 0.06, 0.006, 0.02), faces="xXzZY"))
         if i == 0:
             m.add("hinge", "body", DARK, merge([box((xc + sgn * (PANEL / 2 + gap / 2), 0, z), (gap + 0.03, 0.04, 0.07)) for z in (-0.7, -0.25, 0.25, 0.7)]))
     m.add("panel-frame", "body", SILVER, merge(frames + bands))
@@ -87,12 +88,12 @@ def wing(m, sgn):
 
 def build():
     m = Model(FILE_ID)
-    m.add("structure", "body", DARK, box((0, 0, 0), (BX - 0.02, BY - 0.02, BZ - 0.02)))
+    m.add("structure", "body", DARK, box((0, 0, 0), (BX - 0.06, BY - 0.06, BZ - 0.06)))  # well inside the crinkled blankets
     # --- blankets: gold on the ends and the zenith face, black (gold-trimmed) on the sun-side face, gold round the Earth face's rim
     blanket_box(m, "blanket", (0, 0, 0), (BX, BY, BZ), GOLD, faces="xXz", seed=3, cut=0.16, crinkle=0.016)
     blanket(m, "blanket-black", (0, BY / 2 + 0.01, 0), (0, 0, 1), (1, 0, 0), BZ, BX, BLACK, seed=11, cut=0.2, crinkle=0.01, panels=(1, 2), seams=False)
-    trim = [box((sx * (BX / 2 + 0.01), BY / 2 + 0.012, 0), (0.035, 0.012, BZ + 0.02)) for sx in (-1, 1)]
-    trim += [box((0, BY / 2 + 0.012, sz * (BZ / 2 + 0.01)), (BX + 0.02, 0.012, 0.035)) for sz in (-1, 1)]
+    trim = [box((sx * (BX / 2 + 0.01), BY / 2 + 0.028, 0), (0.035, 0.012, BZ + 0.02)) for sx in (-1, 1)]
+    trim += [box((0, BY / 2 + 0.028, sz * (BZ / 2 + 0.01)), (BX + 0.02, 0.012, 0.035)) for sz in (-1, 1)]
     trim += [box((sx * (BX / 2 + 0.01), 0, sz * (BZ / 2 + 0.01)), (0.03, BY, 0.03)) for sx in (-1, 1) for sz in (-1, 1)]
     m.add("trim", "foil", GOLD[1], merge(trim))
     # the dispenser side (-Y): a bare silver deck, its four separation fittings and a few boxes
@@ -107,7 +108,7 @@ def build():
         c = V(x, -0.05, -BZ / 2 - 0.03)
         m.add("thruster", "body", SILVER, box(c + V(0, 0, -0.02), (0.17, 0.17, 0.07)))
         m.add("thruster-ring", "body", ALU, frustum(c + V(0, 0, -0.055), c + V(0, 0, -0.075), 0.06, 0.06, 14))
-        m.add("thruster-core", "body", DARK, disc(c + V(0, 0, -0.0755), (0, 0, -1), 0.035, 12))
+        m.add("thruster-core", "body", DARK, frustum(c + V(0, 0, -0.075), c + V(0, 0, -0.083), 0.035, 0.035, 12))
     for x in (-0.55, 0.55):
         b = V(x, 0.35, -BZ / 2 - 0.02)
         m.add("post", "body", SILVER, frustum(b, b + V(0, 0, -0.28), 0.025, 0.025, 10))
@@ -122,16 +123,16 @@ def build():
     blanket(m, "blanket", (0, 0, zf + 0.004), (1, 0, 0), (0, 1, 0), BX + 0.02, BY + 0.02, GOLD, seed=21, cut=0.3, crinkle=0.006, panels=(1, 1), seams=False)
     cu = V(0.3, 0.0, zf + 0.02)
     cells = hexgrid(4, 0.1)
-    m.add("s-array", "body", COPPER, merge([prism(cu + V(a, b, 0), (0, 0, 1), 6, 0.084, 0.08, start=(1, 0, 0)) for a, b in cells]))
+    m.add("s-array", "body", COPPER, merge([prism(cu + V(a, b, 0.02), (0, 0, 1), 6, 0.084, 0.06, start=(1, 0, 0)) for a, b in cells]))
     m.add("s-array-base", "body", COPPER_D, prism(cu, (0, 0, 1), 6, 0.9, 0.02, start=(0, 1, 0)))
     dk = V(-0.38, 0.0, zf + 0.02)
     m.add("l-array-base", "body", ALU, box(dk + V(0, 0, 0.01), (0.56, 0.62, 0.02)))
-    m.add("l-array", "body", "#33373F", merge([prism(dk + V(a, b, 0.02), (0, 0, 1), 6, 0.075, 0.012, start=(0, 1, 0)) for a, b in hexgrid(3, 0.08) if abs(b) < 0.27 and abs(a) < 0.25]))
+    m.add("l-array", "body", "#33373F", merge([prism(dk + V(a, b, 0.016), (0, 0, 1), 6, 0.075, 0.016, start=(0, 1, 0)) for a, b in hexgrid(3, 0.08) if abs(b) < 0.27 and abs(a) < 0.25]))
     for y in (-0.42, 0.42):
         b = V(-0.6, y, zf + 0.02)
         m.add("c-horn", "body", SILVER, frustum(b, b + V(0, 0, 0.05), 0.04, 0.04, 12))
         m.add("c-horn", "body", COPPER_D, frustum(b + V(0, 0, 0.05), b + V(0, 0, 0.15), 0.035, 0.065, 12, caps=False))
-    m.add("radiator", "body", WHITE, merge([box((sx * (BX / 2 - 0.06), 0, zf + 0.03), (0.06, BY - 0.2, 0.02)) for sx in (-1, 1)]))
+    m.add("radiator", "body", WHITE, merge([box((sx * (BX / 2 - 0.06), 0, zf + 0.035), (0.06, BY - 0.2, 0.02)) for sx in (-1, 1)]))
 
     # --- the folded-panel hinges' brackets on the ends, then the wings
     for sx in (-1, 1):

@@ -14,14 +14,15 @@ black cone of stepped rings; on the top end a gold-blanketed terminal on a silve
 white drum with a black cap; at the bottom (bus) end small patches of blue body-mounted cells; on a side face the stowed wing.
 Terran Orbital's render of the T1TL bus (satellitetoday.com, 23 Sep 2025): two wings of four violet cell panels each with small gold
 fittings, out of the box's narrow sides on short yokes.
-OURS (not published): every size (the box 0.8 x 1.2 x 0.9 m and the panels 0.5 x 0.85 m scaled from the people beside the craft and
-from the render; the span this gives, about 5 m, is larger than GCAT's 3.6 m), the rails' layout, the antennas' steps, which antenna
+OURS (not published): every proportion (the box 0.8 x 1.2 x 0.9 m and the panels 0.5 x 0.85 m as read from the people beside the craft
+and from the render, a 5.98 m span), then the whole craft scaled as one to GCAT's 3.6 m span: span from GCAT; proportions from the maker's render), the rails' layout, the antennas' steps, which antenna
 is Ka-band and which Link 16 (not said), the terminals' exact shapes, the star trackers, thrusters, GPS patch and separation ring.
 """
 import flib
 from flib import *  # noqa: F401,F403
 
 FILE_ID = "sda-t1tl-lockheed"
+flib.FLUSH_TRACKER = True  # the no-coplanar rule: flush star-tracker lenses
 BX, BY, BZ = 0.80, 1.20, 0.90
 YB = -0.28                 # the seam between the Terran Orbital bus (below) and the payload section
 ALU = "#B9C0C9"
@@ -110,7 +111,7 @@ def build():
     m.add("oct-block", "body", ALU, box((0.18, ty + 0.07, -0.2), (0.28, 0.14, 0.26)))
     blanket_box(m, "oct-blanket", (0.18, ty + 0.24, -0.2), (0.26, 0.18, 0.24), FOIL_GOLD, faces="xXzZY", seed=5, cut=0.08, crinkle=0.012, panels=(1, 1))
     m.add("oct-drum", "body", ALU_D, frustum((0.18, ty + 0.14, 0.03), (0.18, ty + 0.26, 0.03), 0.1, 0.1, 16))
-    m.add("oct-drum", "body", DARK, disc((0.18, ty + 0.262, 0.03), (0, 1, 0), 0.06, 12))
+    m.add("oct-drum", "body", DARK, frustum((0.18, ty + 0.26, 0.03), (0.18, ty + 0.27, 0.03), 0.06, 0.06, 12))  # a raised black cap, not a disc on the end
     # the large silver telescope lying across the top on its fork
     tc = V(-0.12, ty + 0.17, 0.18)
     m.add("oct-fork", "body", ALU_D, merge([box(tc + V(dx, -0.09, 0), (0.03, 0.16, 0.08)) for dx in (-0.15, 0.15)]))
@@ -127,15 +128,23 @@ def build():
     for s in (-1, 1):
         xs = s * (BX / 2) + s * 0.22 + s * 0.25
         array_wing(m, s, s * BX / 2, 4, 0.5, 0.85, (6, 8), yoke=0.25, gap=0.04, cell_col=CELL, frame_col=DARK, back_col=DARK, line_col=ALU_D,
-                   sada_col=DARK, thick=0.025)
+                   sada_col=DARK, thick=0.025, flush=True)
         fit = []
         for i in range(4):
             xc = xs + s * (0.25 + 0.54 * i)
             for dx, dz in ((-0.1, -0.2), (0.1, 0.2), (0.0, 0.0)):
                 fit.append(box((xc + dx, 0.025, dz), (0.045, 0.01, 0.045)))
         m.add("panel-fitting", "body", GOLD, merge(fit))
-    return palette(m, {(None, "#9AA1AB"): ALU_D, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#1A2230"): BLACK, (None, "#3A3F48"): DARK,
+    m = palette(m, {(None, "#9AA1AB"): ALU_D, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#1A2230"): BLACK, (None, "#3A3F48"): DARK,
                        (None, "#8E959F"): ALU_D, (None, "#9AA3B2"): ALU_D, (None, FOIL_GOLD[1]): FOIL_GOLD[0], (None, FOIL_GOLD[2]): FOIL_GOLD[0]})
+    # SPAN FROM GCAT, PROPORTIONS FROM THE MAKER'S RENDER (the lead, 21 Dec 2026): a published figure beats a size read off a picture,
+    # so the whole craft, drawn above at the render's proportions (5.98 m tip to tip), is scaled as one so its deployed span is GCAT's 3.6 m.
+    k = SPAN / (max(float(Vv[:, 0].max()) for _, _, _, (Vv, _) in m.parts) - min(float(Vv[:, 0].min()) for _, _, _, (Vv, _) in m.parts))
+    m.parts[:] = [(label, role, colour, (Vv * k, F)) for label, role, colour, (Vv, F) in m.parts]
+    return m
+
+
+SPAN = 3.6  # GCAT (J. McDowell, satcat.tsv of 2026-12-20, CC BY 4.0): span 3.6 m
 
 
 if __name__ == "__main__":

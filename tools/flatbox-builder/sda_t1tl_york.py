@@ -23,6 +23,7 @@ import flib
 from flib import *  # noqa: F401,F403
 
 FILE_ID = "sda-t1tl-york"
+flib.FLUSH_TRACKER = True  # the no-coplanar rule: flush star-tracker lenses
 W, D = 0.86, 0.8              # box: 0.86 x 0.86 (published), 0.8 deep along Z (ours)
 ALU = "#B9BEC6"
 GREY = "#8F97A3"
@@ -67,21 +68,21 @@ def build():
         for sy in (-1, 1):
             tape.append(box((sx * h, sy * h, 0), (0.025, 0.025, D + 0.01)))
         for sz in (-1, 1):
-            tape.append(box((sx * h, 0, sz * zt), (0.025, W, 0.025)))
-            tape.append(box((0, sx * h, sz * zt), (W, 0.025, 0.025)))
+            tape.append(box((sx * h, 0, sz * zt), (0.025, W + 0.025, 0.025)))
+            tape.append(box((0, sx * h, sz * zt), (W + 0.025, 0.025, 0.025)))
     m.add("tape", "body", GOLD, merge(tape))
     # panel seams on the bare faces
-    m.add("seam", "body", GREY, merge([box((0, s * (h + 0.002), z), (W - 0.04, 0.004, 0.012)) for s in (-1, 1) for z in (-0.15, 0.2)]
-                                     + [box((-h - 0.002, 0, z), (0.004, W - 0.04, 0.012)) for z in (-0.15, 0.2)]))
+    m.add("seam", "body", GREY, merge([box((0, s * (h + 0.002), z), (W - 0.04, 0.004, 0.012), faces="xXzZ" + ("Y" if s > 0 else "y")) for s in (-1, 1) for z in (-0.15, 0.2)]
+                                     + [box((-h - 0.002, 0, z), (0.004, W - 0.04, 0.012), faces="xyYzZ") for z in (-0.15, 0.2)]))
     # radiator patches on +/-Y (ours): white, with a dark seam
     for s in (-1, 1):
-        m.add("radiator", "body", WHITE, box((-0.1, s * (h + 0.004), -0.12), (0.5, 0.008, 0.42)))
+        m.add("radiator", "body", WHITE, box((-0.1, s * (h + 0.004), -0.12), (0.5, 0.008, 0.42), faces="xXzZ" + ("Y" if s > 0 else "y")))
     # --- THE EARTH FACE: the Link 16 array, a grey ground plate turned 45 degrees with a 4 x 4 field of gold lattice towers
     R45 = rot((0, 0, 1), 45)
     side = 0.6
-    m.add("link16-plate", "body", PLATE, box((0, 0, zt + 0.015), (side, side, 0.03), R45))
-    m.add("link16-rim", "body", GOLD, xf(merge([box((0, k * side / 2, zt + 0.031), (side, 0.012, 0.004)) for k in (-1, 1)]
-                                                + [box((k * side / 2, 0, zt + 0.031), (0.012, side, 0.004)) for k in (-1, 1)]), R45))
+    m.add("link16-plate", "body", PLATE, box((0, 0, zt + 0.015), (side, side, 0.03), R45, faces="xXyYZ"))
+    m.add("link16-rim", "body", GOLD, xf(merge([box((0, k * side / 2, zt + 0.035), (side, 0.012, 0.01)) for k in (-1, 1)]
+                                                + [box((k * side / 2, 0, zt + 0.035), (0.012, side, 0.01)) for k in (-1, 1)]), R45))
     towers = []
     for i in range(4):
         for j in range(4):
@@ -106,10 +107,10 @@ def build():
     # two small grey sensor boxes on the +Y top edge (as the clean-room photo)
     for x in (-0.12, 0.08):
         m.add("sensor", "body", GREY, box((x, h - 0.05, ze + 0.04), (0.09, 0.07, 0.08)))
-        m.add("sensor-eye", "body", DARK, disc((x, h - 0.05, ze + 0.081), (0, 0, 1), 0.022, 8))
+        m.add("sensor-eye", "body", DARK, disc((x, h - 0.05, ze + 0.086), (0, 0, 1), 0.022, 8))
     # --- THE SIDES: two amber-wrapped optical terminals at the +X edge (the stack's amber corner units), harness
     for sy in (-1, 1):
-        c = V(h - 0.02, sy * (h + 0.09), zt - 0.12)
+        c = V(h - 0.02, sy * (h + 0.095), zt - 0.12)
         blanket_box(m, "amber-terminal", c, (0.16, 0.14, 0.16), AMBER, faces="xXyYzZ", seed=9 + sy, cut=0.06, crinkle=0.012, panels=(1, 1), pad=0.004)
         m.add("terminal-bracket", "body", GREY, box(c + V(0, -sy * 0.08, 0), (0.12, 0.03, 0.12)))
         dome = c + V(0, sy * 0.08, 0.04)
@@ -127,28 +128,25 @@ def build():
     m.add("tank", "body", ALU, sphere((0, 0, zb - 0.02), 0.13, 5, 14, top=90, axis=(0, 0, -1)))
     hall = V(0.28, -0.28, zb)
     m.add("thruster", "body", DARK, frustum(hall, hall - V(0, 0, 0.08), 0.07, 0.07, 14))
-    m.add("thruster-ring", "body", GREY, disc(hall - V(0, 0, 0.081), (0, 0, -1), 0.06, 14, r_in=0.03))
+    m.add("thruster-ring", "body", GREY, disc(hall - V(0, 0, 0.086), (0, 0, -1), 0.06, 14, r_in=0.03))
     m.add("thruster-cathode", "body", GREY, rod(hall - V(0.07, 0, 0.04), hall - V(0.09, 0, 0.1), 0.012, 6))
     tracker(m, (-0.3, -0.3, zb), (-0.3, -0.3, -1), up=(1, 0, 0), r=0.035)
     tracker(m, (-0.3, 0.3, zb), (-0.3, 0.3, -1), up=(1, 0, 0), r=0.035)
     # --- THE WING: three panels 0.95 x 0.8 m, hinged at the +X+Y edge, swung out flat along +X, cells to +Y
     pl, pw, gap = 0.95, 0.8, 0.03
     yw = h + 0.03
-    m.add("hinge", "body", DARK, merge([box((h + 0.01, yw - 0.01, z), (0.05, 0.05, 0.08)) for z in (-0.25, 0.25)]))
+    m.add("hinge", "body", DARK, merge([box((h + 0.0385, yw - 0.01, z), (0.05, 0.06, 0.08)) for z in (-0.12, 0.12)]))
     x = h + 0.03
     for k in range(3):
         xc = x + pl / 2
-        m.add("panel-frame", "body", DARK, box((xc, yw, 0), (pl, 0.025, pw)))
-        tiles = []
-        nx, nz = 14, 9
-        cx, cz = (pl - 0.04) / nx, (pw - 0.04) / nz
-        for a in range(nx):
-            for b in range(nz):
-                tiles.append(grid((xc - pl / 2 + 0.02 + cx * (a + 0.5), yw + 0.0135, -pw / 2 + 0.02 + cz * (b + 0.5)), (0, 0, 1), (1, 0, 0), cz - 0.008, cx - 0.008))
-        m.add("solar-panel", "solar-panel", CELL, merge(tiles))
-        m.add("cell-lines", "body", GREY, grid((xc, yw + 0.0128, 0), (0, 0, 1), (1, 0, 0), pw - 0.04, pl - 0.04))
+        # flush: the +Y face cut into the frame's border, the cells and the lines between them (flib.flat_cells), no layer over another
+        m.add("panel-frame", "body", DARK, box((xc, yw, 0), (pl, 0.025, pw), faces="xXyzZ"))
+        ring, cel, lines = flat_cells((xc, yw + 0.0125, 0), (0, 0, 1), (1, 0, 0), pw, pl, (9, 14), 0.008, 0.02)
+        m.add("panel-frame", "body", DARK, ring)
+        m.add("solar-panel", "solar-panel", CELL, cel)
+        m.add("cell-lines", "body", GREY, lines)
         m.add("panel-edge", "body", GOLD, merge([box((xc, yw, s * (pw / 2 + 0.006)), (pl, 0.026, 0.012)) for s in (-1, 1)]))
-        m.add("panel-mark", "body", GOLD, box((xc, yw + 0.015, 0.05), (0.06, 0.002, 0.012)))
+        m.add("panel-mark", "body", GOLD, box((xc, yw + 0.0175, 0.05), (0.06, 0.01, 0.012)))
         if k < 2:
             m.add("hinge", "body", DARK, merge([box((x + pl + gap / 2, yw, s * 0.25), (gap + 0.02, 0.035, 0.06)) for s in (-1, 1)]))
         x += pl + gap

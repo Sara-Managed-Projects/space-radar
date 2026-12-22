@@ -121,7 +121,7 @@ def build():
     ZM = TIP_E - 7.0          # the far end of the end mass
     zb = ZM + 0.34
     m.add("boom", "body", GREY, rod((0, 0, Z0 - 0.2), (0, 0, zb + 0.05), 0.011, 6))
-    m.add("boom-collar", "body", LINE, merge([frustum((0, 0, z), (0, 0, z - 0.04), 0.018, 0.018, 6) for z in (Z0 - 0.2, -2.2, -3.6, zb + 0.09)]))
+    m.add("boom-collar", "body", LINE, merge([frustum((0, 0, z), (0, 0, z - 0.04), 0.018, 0.018, 6) for z in (Z0 - 0.21, -2.2, -3.6, zb + 0.1)]))
     m.add("end-mass", "body", WHITE, lathe((0, 0, zb + 0.05), (0, 0, -1), [(0.0, 0.0), (0.0, 0.05), (0.03, 0.075), (0.17, 0.08), (0.22, 0.07), (0.39, 0.0)], 16))
 
     # --- the Earth end: an open dark ring, a gold hub, two small white plates, struts to the two conical spiral antennas

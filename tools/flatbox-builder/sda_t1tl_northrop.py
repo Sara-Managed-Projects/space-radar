@@ -26,6 +26,7 @@ import flib
 from flib import *  # noqa: F401,F403
 
 FILE_ID = "sda-t1tl-northrop"
+flib.FLUSH_TRACKER = True  # the no-coplanar rule: flush star-tracker lenses
 LX, LY, LZ = 2.1, 1.25, 1.15
 ZT, ZB = -LZ / 2, LZ / 2           # zenith deck (the photographs' top), Earth face
 ZM = 0.0                           # where the gold lower half meets the radiator band (Z grows toward the Earth)
@@ -43,7 +44,7 @@ def laser_head(m, c, tall=0.0, face=(1, 0, 0)):
     c = V(c)
     f = unit(V(face))
     up = V(0, 0, -1)
-    m.add("oct-base", "body", WHITE, box(c + up * (0.11 + tall / 2), (0.32, 0.3, 0.22 + tall)))
+    m.add("oct-base", "body", WHITE, box(c + up * (0.024 + (0.196 + tall) / 2), (0.32, 0.3, 0.196 + tall)))  # standing on the plinth, not through it
     m.add("oct-plinth", "body", SILVER, box(c + up * 0.012, (0.36, 0.34, 0.024)))
     t0 = c + up * (0.22 + tall)
     m.add("oct-turret", "body", SILVER, frustum(t0, t0 + up * 0.05, 0.12, 0.12, 14))
@@ -52,8 +53,9 @@ def laser_head(m, c, tall=0.0, face=(1, 0, 0)):
     R = up_frame(f, (0, 0, -1))
     m.add("oct-head", "body", WHITE, box(h, (0.2, 0.22, 0.2), R))
     m.add("oct-head", "body", WHITE, prism(h + f * 0.1, f, 8, 0.2, 0.05, across_end=0.16))
-    m.add("oct-window", "mirror", "#1A2230", disc(h + f * 0.151, f, 0.055, 12))
-    m.add("oct-window-rim", "body", SILVER, disc(h + f * 0.152, f, 0.07, 12, r_in=0.055))
+    # the window a short dark lens standing out of the head's end, the rim a collar round it (no disc lies on another face)
+    m.add("oct-window", "mirror", "#1A2230", frustum(h + f * 0.15, h + f * 0.16, 0.055, 0.055, 12))
+    m.add("oct-window-rim", "body", SILVER, frustum(h + f * 0.15, h + f * 0.168, 0.07, 0.07, 12, caps=False))
     side = np.cross(f, up)
     m.add("oct-label", "body", "#E8C21E", box(h + side * 0.111, (0.05, 0.002, 0.05), up_frame(side, (0, 0, -1)), faces="Z"))
 
@@ -93,7 +95,7 @@ def wing(m, sgn):
 def build():
     m = Model(FILE_ID)
     # --- the body: a dark core, gold blanket on the lower half and the ends, white radiators framed in gold on the long sides above
-    m.add("structure", "body", DARK, box((0, 0, 0), (LX - 0.02, LY - 0.02, LZ - 0.02)))
+    m.add("structure", "body", DARK, box((0, 0, 0), (LX - 0.1, LY - 0.1, LZ - 0.06)))  # well inside the crinkled blankets (no face within a crinkle of a blanket)
     hz = ZB - ZM
     blanket(m, "blanket", (0, LY / 2 + 0.01, (ZM + ZB) / 2), (0, 0, 1), (1, 0, 0), hz, LX, GOLD, seed=3, cut=0.16, crinkle=0.026, panels=(1, 3))
     blanket(m, "blanket", (0, -LY / 2 - 0.01, (ZM + ZB) / 2), (1, 0, 0), (0, 0, 1), LX, hz, GOLD, seed=4, cut=0.16, crinkle=0.026, panels=(3, 1))
@@ -119,7 +121,7 @@ def build():
         for x in (-0.55, -0.2, 0.15, 0.5):
             c = V(x, sy * 0.5, ZT - 0.01)
             m.add("cup", "body", DARK, frustum(c, c + V(0, 0, -0.1), 0.045, 0.045, 10))
-            m.add("cup-band", "body", ORANGE, frustum(c + V(0, 0, -0.04), c + V(0, 0, -0.065), 0.047, 0.047, 10, caps=False))
+            m.add("cup-band", "body", ORANGE, frustum(c + V(0, 0, -0.04), c + V(0, 0, -0.065), 0.05, 0.05, 10, caps=False))
     # four laser heads at the deck's corners; the one at the front taller, each looking out over its quarter
     for (sx, sy, tall) in ((1, -1, 0.12), (1, 1, 0.0), (-1, 1, 0.06), (-1, -1, 0.0)):
         laser_head(m, (sx * (LX / 2 - 0.2), sy * (LY / 2 - 0.2), ZT - 0.02), tall=tall, face=(sx, sy, 0))

@@ -25,6 +25,7 @@ from flib import *  # noqa: F401,F403
 from lib import dome, cell_panel  # noqa: E402
 
 FILE_ID = "worldview-legion"
+flib.FLUSH_TRACKER = True  # the no-coplanar rule: flush star-tracker lenses
 BX, BY = 1.5, 1.5          # body across (X, Y)
 Z0, Z1 = -1.45, 1.25       # zenith end, Earth end
 RA = 0.62                  # aperture opening radius (the barrel's inside)
@@ -71,12 +72,12 @@ def build():
     zc = (Z0 + Z1) / 2
     L = Z1 - Z0
     # --- THE BODY: a dark core in white beta cloth on its four sides and the zenith end, gold film showing at two seams
-    m.add("structure", "body", DARK, box((0, 0, zc), (BX - 0.02, BY - 0.02, L - 0.02), faces="xXyYz"))
+    m.add("structure", "body", DARK, box((0, 0, zc), (BX - 0.06, BY - 0.06, L - 0.02), faces="xXyYz"))
     blanket_box(m, "blanket", (0, 0, zc), (BX, BY, L), WHITE_CLOTH, faces="xXyY", seed=5, cut=0.2, crinkle=0.012, panels=(2, 3))
     # the Earth face round the aperture, white cloth
     m.add("blanket", "foil", WHITE_CLOTH[1], square_ring(Z1 + 0.012, BX / 2 + 0.01, BY / 2 + 0.01, AC, RA + 0.06, per_side=10))
     # gold film where the cloth parts (the photograph's side seams)
-    for x, y, n, u in ((-BX / 2 - 0.022, -0.45, (-1, 0, 0), (0, 1, 0)), (0.35, -BY / 2 - 0.022, (0, -1, 0), (1, 0, 0))):
+    for x, y, n, u in ((-BX / 2 - 0.032, -0.45, (-1, 0, 0), (0, 1, 0)), (0.35, -BY / 2 - 0.032, (0, -1, 0), (1, 0, 0))):
         blanket(m, "blanket-gold", V(x, y, 0.15), (0, 0, 1), np.cross((0, 0, 1), n) * -1, 1.4, 0.16, GOLD, seed=11, cut=0.12, crinkle=0.01, panels=(2, 1))
     # small round snaps of the cloth, in rows along the vertical edges
     snaps = []
@@ -84,8 +85,8 @@ def build():
         for sy in (-1, 1):
             for k in range(7):
                 z = Z0 + 0.2 + k * (L - 0.4) / 6
-                snaps.append(disc((sx * (BX / 2 + 0.024), sy * (BY / 2 - 0.08), z), (sx, 0, 0), 0.016, 5))
-                snaps.append(disc((sx * (BX / 2 - 0.08), sy * (BY / 2 + 0.024), z), (0, sy, 0), 0.016, 5))
+                snaps.append(disc((sx * (BX / 2 + 0.036), sy * (BY / 2 - 0.08), z), (sx, 0, 0), 0.016, 5))
+                snaps.append(disc((sx * (BX / 2 - 0.08), sy * (BY / 2 + 0.036), z), (0, sy, 0), 0.016, 5))
     m.add("blanket-snap", "body", GREY, merge(snaps))
 
     # --- THE TELESCOPE: the barrel standing out of the Earth end (white cloth outside, a dark rim), black inside with baffle rings,
@@ -100,7 +101,7 @@ def build():
     m.add("primary-hub", "body", BLACK, disc(a + V(0, 0, -1.075), (0, 0, 1), 0.14, 12))
     sc = a + V(0, 0, -0.05)
     m.add("secondary", "body", DARK, frustum(sc + V(0, 0, -0.12), sc, 0.15, 0.13, 16))
-    m.add("secondary-mirror", "mirror", "#2A3448", disc(sc + V(0, 0, -0.121), (0, 0, -1), 0.12, 16))
+    m.add("secondary-mirror", "mirror", "#2A3448", frustum(sc + V(0, 0, -0.12), sc + V(0, 0, -0.128), 0.12, 0.12, 16))
     vanes = []
     for k in range(3):
         t = 2 * math.pi * k / 3 + 0.5
@@ -115,7 +116,7 @@ def build():
     m.add("cover-black", "body", BLACK, disc(cc - nrm * 0.022, -nrm, RA + 0.08, 48))
     m.add("cover-cloth", "foil", WHITE_CLOTH[2], disc(cc + nrm * 0.022, nrm, RA + 0.08, 48))
     m.add("cover-edge", "body", GREY, frustum(cc - nrm * 0.022, cc + nrm * 0.022, RA + 0.08, RA + 0.08, 48, caps=False))
-    m.add("cover-snap", "body", GREY, merge([disc(cc + nrm * 0.024 + (R @ V(math.cos(t), math.sin(t), 0)) * r, nrm, 0.015, 5)
+    m.add("cover-snap", "body", GREY, merge([disc(cc + nrm * 0.028 + (R @ V(math.cos(t), math.sin(t), 0)) * r, nrm, 0.015, 5)
                                             for r in (0.3, 0.55) for t in np.linspace(0, 2 * math.pi, 7 if r < 0.4 else 11, endpoint=False)]))
     m.add("cover-hinge", "body", DARK, merge([box(hinge + V(x, -0.04, -0.03), (0.12, 0.1, 0.08)) for x in (-0.35, 0.35)] +
                                              [rod(hinge + V(-0.45, 0, 0), hinge + V(0.45, 0, 0), 0.02, 6)]))
@@ -131,7 +132,7 @@ def build():
     m.add("cmg-dome", "foil", WHITE_CLOTH[2], dome(dc + V(-0.08, 0, 0), 0.34, axis=(-1, 0, 0), nlat=7, nlon=28, height=0.22))
     dc2 = V(-BX / 2, -0.4, Z0 + 0.95)
     m.add("cmg-drum", "body", WHITE, frustum(dc2, dc2 + V(-0.22, -0.05, 0.05), 0.2, 0.2, 20))
-    m.add("cmg-drum-end", "body", GREY, disc(dc2 + V(-0.221, -0.05, 0.05), unit(V(-0.22, -0.05, 0.05)), 0.17, 20))
+    m.add("cmg-drum-end", "body", GREY, frustum(dc2 + V(-0.22, -0.05, 0.05), dc2 + V(-0.22, -0.05, 0.05) + unit(V(-0.22, -0.05, 0.05)) * 0.008, 0.17, 0.17, 20))
     # two star trackers at the zenith corners, leaning out
     for sy in (-1, 1):
         tracker(m, (0.55, sy * (BY / 2 - 0.05), Z0 - 0.02), (0.35, sy * 0.45, -1), up=(1, 0, 0), r=0.05)
@@ -143,7 +144,7 @@ def build():
             if sx > 0:
                 p = V(sx * (BX / 2 - 0.1), sy * (BY / 2 - 0.25), Z0 - 0.02)
             noz.append(frustum(p, p + V(0, 0, -0.08), 0.02, 0.045, 10, caps=False))
-            noz.append(box(p + V(0, 0, 0.01), (0.08, 0.08, 0.04)))
+            noz.append(box(p + V(0, 0, 0.01), (0.07, 0.07, 0.04)))
     m.add("thruster", "body", GREY, merge(noz))
 
     # --- THE SOLAR WING: a drive in a cloth-covered housing low on +X, a white boom, two panels with the cells to +Y and a black back
@@ -162,7 +163,7 @@ def build():
         xc = x0 + PL / 2 + i * (PL + 0.04)
         m.add("panel-frame", "body", DARK, box((xc, 0, zw), (PL, 0.035, PH), faces="xXzZY"))
         m.add("panel-back", "body", BLACK, box((xc, 0, zw), (PL, 0.035, PH), faces="y"))
-        m.add("panel-dots", "body", GREY, merge([disc((xc + dx, -0.019, zw + dz), (0, -1, 0), 0.02, 6) for dx in (-0.45, 0.45) for dz in (-1.0, 0.0, 1.0)]))
+        m.add("panel-dots", "body", GREY, merge([disc((xc + dx, -0.0225, zw + dz), (0, -1, 0), 0.02, 6) for dx in (-0.45, 0.45) for dz in (-1.0, 0.0, 1.0)]))
         tiles = []
         nu, nv = 4, 9
         cw, ch = (PL - 0.08) / nu, (PH - 0.08) / nv

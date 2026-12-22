@@ -134,11 +134,18 @@ def tracker(m, c, n, up=(0, 0, 1), r=0.045, body_col="#1E2025", baffle_col="#2E3
     c, n = V(c), unit(V(n))
     R = up_frame(n, up)
     m.add(label, "body", body_col, box(c + n * 0.04, (r * 2.6, r * 2.2, 0.08), R))
+    if FLUSH_TRACKER:
+        # no lens disc over the head's end (the no-coplanar rule): the head is an open tube and the lens is its end
+        m.add(label + "-head", "body", "#9AA1AB", frustum(c + n * 0.08, c + n * 0.12, r * 0.9, r * 0.9, 10, caps=False))
+        m.add(label + "-baffle", "body", baffle_col, frustum(c + n * 0.12, c + n * 0.3, r * 0.95, r * 1.5, 12, caps=False))
+        m.add(label + "-lens", "mirror", "#1A2230", disc(c + n * 0.12, n, r * 0.9, 10))
+        return
     m.add(label + "-head", "body", "#9AA1AB", frustum(c + n * 0.08, c + n * 0.12, r * 0.9, r * 0.9, 10))
     m.add(label + "-baffle", "body", baffle_col, frustum(c + n * 0.12, c + n * 0.3, r * 0.95, r * 1.5, 12, caps=False))
     m.add(label + "-lens", "mirror", "#1A2230", disc(c + n * 0.121, n, r * 0.7, 10))
 
 
+FLUSH_TRACKER = False  # a module sets flib.FLUSH_TRACKER = True for the flush form (other models keep their built files unchanged)
 FLATBOX = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -160,7 +167,7 @@ def helix(m, base, axis, length, r, cup=None, label="helix", radome="#D9DBD6", b
 
 
 def array_wing(m, sgn, x0, n, plen, pw, cells, yoke=0.8, gap=0.05, cell_col="#2B4580", frame_col="#2A2D33", back_col="#3A3F48", line_col="#9AA3B2",
-               sada_col="#2A2D33", z=0.0, thick=0.03, label="panel", sada_r=0.13):
+               sada_col="#2A2D33", z=0.0, thick=0.03, label="panel", sada_r=0.13, flush=False):
     """One wing out of the +/-X face at x0: a drive, an A-frame yoke, then n panels each a dark frame round a field of cells (the cells
     on +Y), the cell field cut by light lines (`cells` = across, along). Returns the tip's x."""
     s = sgn
@@ -172,10 +179,23 @@ def array_wing(m, sgn, x0, n, plen, pw, cells, yoke=0.8, gap=0.05, cell_col="#2B
     xs = xe
     for i in range(n):
         xc = xs + s * plen / 2
-        m.add(label + "-frame", "body", frame_col, box((xc, 0, z), (plen, thick, pw), faces="xXzZY"))
-        m.add(label + "-back", "body", back_col, box((xc, 0, z), (plen, thick, pw), faces="y"))
         nu, nv = cells
         bd = 0.04
+        if flush:
+            # FLUSH (models-milcom-1, the no-coplanar rule of 21 Dec 2026): the +Y face is one plane cut into the dark border, the light lines
+            # and the cells as separate faces that do not overlap (flat_cells), so nothing lies a few mm over anything else to fight it.
+            m.add(label + "-frame", "body", frame_col, box((xc, 0, z), (plen, thick, pw), faces="xXzZ"))
+            m.add(label + "-back", "body", back_col, box((xc, 0, z), (plen, thick, pw), faces="y"))
+            ring, cel, lines = flat_cells((xc, thick / 2, z), (0, 0, 1), (1, 0, 0), pw, plen, (nu, nv), 0.012, bd)
+            m.add(label + "-frame", "body", frame_col, ring)
+            m.add("solar-panel", "solar-panel", cell_col, cel)
+            m.add(label + "-line", "body", line_col, lines)
+            if i < n - 1:
+                m.add("hinge", "body", frame_col, merge([box((xs + s * (plen + gap / 2), 0, z + k * pw * 0.3), (gap + 0.02, thick * 1.4, 0.08)) for k in (-1, 1)]))
+            xs += s * (plen + gap)
+            continue
+        m.add(label + "-frame", "body", frame_col, box((xc, 0, z), (plen, thick, pw), faces="xXzZY"))
+        m.add(label + "-back", "body", back_col, box((xc, 0, z), (plen, thick, pw), faces="y"))
         cw, ch = (pw - 2 * bd) / nu, (plen - 2 * bd) / nv
         tiles = []
         for a in range(nu):
@@ -187,3 +207,31 @@ def array_wing(m, sgn, x0, n, plen, pw, cells, yoke=0.8, gap=0.05, cell_col="#2B
             m.add("hinge", "body", frame_col, merge([box((xs + s * (plen + gap / 2), 0, z + k * pw * 0.3), (gap + 0.02, thick * 1.4, 0.08)) for k in (-1, 1)]))
         xs += s * (plen + gap)
     return xs
+
+
+def flat_cells(c, u, v, su, sv, cells, gap, border):
+    """One flat face (centre c, spanning su along u and sv along v, facing u x v) cut into three NON-OVERLAPPING meshes: the border ring,
+    the cells (cells = (along u, along v)) and the lines between them. For a cell field with no layer over another (the no-coplanar rule)."""
+    c, u, v = V(c), unit(u), unit(v)
+    nu, nv = cells
+    iu, iv = su - 2 * border, sv - 2 * border
+    cu, cv = (iu - (nu + 1) * gap) / nu, (iv - (nv + 1) * gap) / nv
+    ring = merge([grid(c + v * (sv / 2 - border / 2), u, v, su, border), grid(c - v * (sv / 2 - border / 2), u, v, su, border),
+                  grid(c + u * (su / 2 - border / 2), u, v, border, iv), grid(c - u * (su / 2 - border / 2), u, v, border, iv)])
+    def cuts(span, n, cl):
+        xs, k = [-span / 2], []
+        x = -span / 2
+        for i in range(n):
+            x += gap; xs.append(x); k.append(False)
+            x += cl; xs.append(x); k.append(True)
+        xs.append(span / 2); k.append(False)
+        return xs, k
+    us, uk = cuts(iu, nu, cu)
+    vs, vk = cuts(iv, nv, cv)
+    cel, rest = [], []
+    for a in range(len(uk)):
+        for b in range(len(vk)):
+            w, h = us[a + 1] - us[a], vs[b + 1] - vs[b]
+            if w > 1e-9 and h > 1e-9:
+                (cel if uk[a] and vk[b] else rest).append(grid(c + u * (us[a] + w / 2) + v * (vs[b] + h / 2), u, v, w, h))
+    return ring, merge(cel), merge(rest)

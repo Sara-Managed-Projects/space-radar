@@ -29,6 +29,7 @@ import flib
 from flib import *  # noqa: F401,F403
 
 FILE_ID = "rassvet-3"
+flib.FLUSH_TRACKER = True  # the no-coplanar rule: flush star-tracker lenses
 CX, CY, CZ = 2.7, 1.3, 0.32
 WHITE = "#E4E5E2"        # the chassis, white paint / pale machined metal
 PALE = "#C9CDD1"         # the machined grey of the face, the dishes' backs
@@ -52,8 +53,8 @@ def build():
     # --- the Earth face: two white boxes with gold ends (user-link antennas, ours), the lying tank between them, a gold-mesh square
     for sx in (-1, 1):
         x = sx * 0.72
-        m.add("link-box", "body", WHITE, box((x, 0, zt + 0.17), (0.5, 0.55, 0.3), faces="xXyYZ"))
-        blanket_box(m, "link-foil", (x, 0, zt + 0.17), (0.5, 0.55, 0.3), FOIL_GOLD, faces="Z", panels=(1, 1), cut=0.25)
+        m.add("link-box", "body", WHITE, box((x, 0, zt + 0.17), (0.5, 0.55, 0.3), faces="xXyY"))  # its top is the gold blanket itself
+        blanket_box(m, "link-foil", (x, 0, zt + 0.17), (0.5, 0.55, 0.3), FOIL_GOLD, faces="Z", panels=(1, 1), cut=0.25, pad=0.0)
         m.add("link-aperture", "body", GOLD, box((x, 0, zt + 0.36), (0.36, 0.4, 0.06)))
     tank = lathe((-0.3, 0, zt + 0.15), (1, 0, 0), [(0, 0.0), (0.04, 0.1), (0.12, 0.14), (0.48, 0.14), (0.56, 0.1), (0.6, 0.0)], 14)
     m.add("tank", "body", SILVER, tank)
@@ -62,7 +63,7 @@ def build():
     # upright white cylinders at the ends of the front long side, through the chassis and below it
     m.add("upright", "body", WHITE, merge([frustum((sx * 1.15, -CY / 2 - 0.09, -zt - 0.02), (sx * 1.15, -CY / 2 - 0.09, zt + 0.3), 0.08, 0.08, 12)
                                            for sx in (-1, 1)]))
-    m.add("upright-cap", "body", GREY, merge([disc((sx * 1.15, -CY / 2 - 0.09, zt + 0.301), (0, 0, 1), 0.06, 10) for sx in (-1, 1)]))
+    m.add("upright-cap", "body", GREY, merge([frustum((sx * 1.15, -CY / 2 - 0.09, zt + 0.3), (sx * 1.15, -CY / 2 - 0.09, zt + 0.308), 0.06, 0.06, 10) for sx in (-1, 1)]))
     # the krypton thruster on the -X end, low (ours), and a black unit on the +X end
     m.add("thruster-box", "body", BLACK, box((-CX / 2 - 0.07, 0.3, 0.02), (0.14, 0.24, 0.2)))
     m.add("thruster-ring", "body", GREY, torus((-CX / 2 - 0.15, 0.3, 0.02), (1, 0, 0), 0.075, 0.014, 14, 4))
@@ -116,9 +117,9 @@ def build():
             nu, nv = 8, 4
             for a in range(nu):
                 for b in range(nv):
-                    cells.append(grid((cx - fw / 2 + fw * (a + 0.5) / nu, yw + 0.017, cz - fh / 2 + fh * (b + 0.5) / nv), (0, 0, 1), (1, 0, 0),
+                    cells.append(grid((cx - fw / 2 + fw * (a + 0.5) / nu, yw + 0.02, cz - fh / 2 + fh * (b + 0.5) / nv), (0, 0, 1), (1, 0, 0),
                                       fh / nv - 0.007, fw / nu - 0.007))
-            backs.append(grid((cx, yw - 0.016, cz), (1, 0, 0), (0, 0, 1), pw - 0.04, ph - 0.04))
+            backs.append(grid((cx, yw - 0.02, cz), (1, 0, 0), (0, 0, 1), pw - 0.04, ph - 0.04))
             dots += [(cx + sx * (pw / 2 - 0.05), yw + 0.02, cz + sz * (ph / 2 - 0.05)) for sx in (-1, 1) for sz in (-1, 1)]
         if j < rows - 1:
             zh = cz - ph / 2 - gap / 2
