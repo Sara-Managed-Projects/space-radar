@@ -916,6 +916,8 @@ jobs:
         run: node tests/test_stages_d3.mjs
       - name: The spent stages of collection D4 on their catalogue numbers, each file at its row's length, the Ariane 5 split between ESC-A and EPS
         run: node tests/test_stages_d4.mjs
+      - name: The spent stages of collection D5 on their catalogue numbers matched by GCAT, each file at its row's length, no number on two family lists
+        run: node tests/test_stages_d5.mjs
       # Round three, package 5 (2026-10-07): the passport and the home's first line.
       - name: The passport, kept in this browser only (spec 0041, public #240)
         run: node tests/test_passport.mjs
