@@ -799,4 +799,130 @@ export const STAGES = [
   ['etrss-1', "a small Earth-observation box", 'form', 1, 'ymo'],
   // Pakistan's PRSC-EO1 (January 2025, Long March 2D); the catalogue names 62725 PRSC-EO1, GCAT puts it at 62726: the catalogue's name is the one shown; GCAT: 500 kg, 2.0 x 1.5 m, span 8.0 m; no picture of the craft found, so the kind, not the craft
   ['prsc-eo1', "an Earth-observation satellite with two wings", 'form', 1, '1ced'],
+  // collection D7 (models/layers-10, 22 Dec 2026): begin -- the same form; every rocket body in orbit that still wore the generic stage after D6.
+  // Lists from CelesTrak's satellite catalogue of 20 Dec 2026 (decayed objects left out), each number matched to its stage by GCAT (satcat.tsv
+  // and satcat100k.tsv of 2026-12-22: Name, PLName, Bus). Rows on a form file (registry kind illustrative) are generic: made 'form' where
+  // no picture or size of that stage is published, no `made` (no sentence) where pictures exist but nothing here is built to them.
+  // tests/test_stages_d7.mjs holds them, and no number is on two lists.
+  // ARIANE 1 R/B that GCAT names Ariane H8
+  ['ariane1-h8', 'an Ariane 1 third stage (H8) with its equipment bay', 'dimensions', 0, 'c90 kj', 1],
+  // ARIANE 2 and 3 R/B that GCAT names Ariane H10 (S/N T13-T27)
+  ['ariane23-h10', 'an Ariane 2 or 3 third stage (H10) with its equipment bay', 'dimensions', 0, 'bvg 4u uf 1rs 4p dw 47 43', 1],
+  // ATLAS AGENA B R/B and THOR AGENA B R/B that GCAT names Agena B 6nnn
+  ['agena-b', 'an Agena B upper stage', 'dimensions', 0, '66 1o 2l 1t 8d 2u 6s 5v e5 a7', 1],
+  // MINOTAUR 4 R/B that GCAT names GCA/Orion 38 (2.3-2.4 m across)
+  ['minotaur4-stage4', 'a Minotaur IV fourth stage (Orion 38 in its guidance skirt)', 'dimensions', 0, 'sq4 6o9 do9 3vt', 1],
+  // TITAN 3E CENTAUR R/B and R/B(1) that GCAT names Centaur D-1T
+  ['centaur-d1t', 'a Titan IIIE Centaur upper stage (Centaur D-1T)', 'dimensions', 0, '69b 4h 8n 1ax 1e', 1],
+  // ATLAS 2, 2A and 2AS CENTAUR R/B (and their (1) forms, ATLAS 2A R/B) that GCAT names Centaur II or IIA
+  ['centaur-2', 'an Atlas II Centaur upper stage (Centaur II or IIA)', 'dimensions', 0, 'gto 1a8 3e 13 2q 35 3k jn 7a 5w 9t cy 2d j 8t 6v 66 1c 17 vv 1n', 1],
+  // SATURN 5 R/B that GCAT names Saturn S-IVB-50n
+  ['s-ivb', 'a Saturn V third stage (S-IVB) with its instrument unit', 'dimensions', 0, '2sr 3z 4t 2p 56', 1],
+  // ATLAS AGENA D R/B and ATLAS AGENA R/B(1) that GCAT names Agena D
+  ['agena-d', 'an Agena D upper stage', 'dimensions', 0, '7q9 do 7r', 1],
+  // SCOUT A, A-1 and X-4 R/B that GCAT names Altair 2 X-258
+  ['altair-x258', 'a Scout fourth stage (Altair 2, X-258)', 'dimensions', 0, 'k1 2g 1q 10 q bt al 24 1e 2g 4n 1o 6h 9i 1k 4c 4q 12a 1uj', 1],
+  // SCOUT G-1, B-1, D-1 and ATLAS 28E R/B that GCAT names Star 20 (Altair III): the Altair 2's successor; the kind of thing
+  ['altair-x258', 'a Scout fourth stage (Star 20, Altair III)', 'dimensions', 1, '6u5 18h 2ul 1dj vh zw jp 9p vq qt wj', 1],
+  // the Atlas D, OV1 and Scout X-1 bodies that GCAT names Altair X-248 or X-258: the kind of thing
+  ['altair-x258', 'an Altair motor', 'dimensions', 1, '2a 16m e3 1 5o 85 1', 1],
+  // ARIANE 44P R/B that GCAT names Ariane H10-3
+  ['ariane4-h10', 'an Ariane 4 third stage (H10) with its equipment bay', 'dimensions', 0, 'jn9', 1],
+  // ATLAS 3B CENTAUR R/B that GCAT names Centaur IIIB SEC: the Atlas V Centaur's parent; the kind of thing
+  ['atlas5-centaur', 'an Atlas III Centaur upper stage (Centaur III)', 'dimensions', 1, 'm0q', 1],
+  // ATLAS V CENTAUR R/B that GCAT names Centaur AV-057
+  ['atlas5-centaur', 'an Atlas V Centaur upper stage', 'dimensions', 0, 'vw1', 1],
+  // SL-12 R/B that GCAT names 11S824F (Blok D): the Blok DM's forerunner; the kind of thing
+  ['blok-dm', 'a Blok D upper stage', 'dimensions', 1, 'evm', 1],
+  // SL-23 R/B that GCAT names Blok DM-SLB: the Land Launch Blok DM-SL; the kind of thing
+  ['blok-dm', 'a Blok DM-SLB upper stage (Land Launch)', 'dimensions', 1, 'pib t9 yr 1wo 12z', 1],
+  // SL-19 R/B that GCAT names Briz-K/Naryad-V: the Breeze-KM's forerunner; the kind of thing
+  ['breezem-core', 'a Breeze-K upper stage', 'dimensions', 1, 'i34', 1],
+  // SL-19 R/B that GCAT names Briz-KM 14S45
+  ['breezem-core', 'a Breeze-KM upper stage (Rokot)', 'dimensions', 0, 'lnh xk 4t4 ey fa fq 5s', 1],
+  // ATLAS 1 CENTAUR R/B that GCAT names Centaur I: the Centaur D-1A family, 0.9 m shorter than the Centaur II; the kind of thing
+  ['centaur-d', 'an Atlas I Centaur upper stage (Centaur I)', 'dimensions', 1, 'fzd x6', 1],
+  // TITAN 4A CENTAUR R/B that GCAT names Centaur TC-16
+  ['centaur-t', 'a Titan IV Centaur upper stage (Centaur T)', 'dimensions', 0, 'jbf', 1],
+  // CZ-2F R/B that GCAT names CZ-2F Stage 2: the Long March 2C's 3.35 m stage lengthened; the kind of thing
+  ['cz2c-stage2', 'a Long March 2F second stage', 'dimensions', 1, '1g8a', 1],
+  // CZ-3 R/B that GCAT names CZ-3 Stage 3: the first Long March 3's narrower stage; the kind of thing
+  ['cz3-stage3', 'a Long March 3 third stage', 'dimensions', 1, 'bhw 198 31m 2d', 1],
+  // CZ-7A R/B that GCAT names CZ-7A Stage 3 (bus CZ-3A Stage 3)
+  ['cz3-stage3', 'a Long March 7A third stage (the Long March 3A third stage)', 'dimensions', 0, '16jg 6w3 2i0 pd2', 1],
+  // CZ-4 R/B that GCAT names CZ-4 Stage 3
+  ['cz4-stage3', 'a Long March 4 third stage', 'dimensions', 0, 'f0s 10r', 1],
+  // DELTA 4 R/B(2) that GCAT names DCSS-5
+  ['dcss-5m', 'a Delta IV 5 m upper stage', 'dimensions', 0, 'xmx', 1],
+  // LUNAR PHOTON (the R/B of Electron 27) that GCAT names Electron Kick Stage
+  ['electron-kick', 'an Electron kick stage', 'dimensions', 0, '14tw', 1],
+  // FALCON HEAVY R/B that GCAT names Falcon Heavy-nnn Stage 2 (bus F9St2)
+  ['falcon9-stage2', 'a Falcon Heavy second stage (the Falcon 9 second stage)', 'dimensions', 0, 'y7t 7mc t0 us ur fu 1lw 126 5p6 oev', 1],
+  // SL-26 R/B that GCAT names Fregat 14S44
+  ['fregat', 'a Fregat upper stage', 'dimensions', 0, 'spp', 1],
+  // SCOUT B, B-1, D-1, THOR ALTAIR and OV1 R/B that GCAT names FW4S: the FW-4D's sibling; the kind of thing
+  ['fw4d', 'an FW-4S motor', 'dimensions', 1, '17z hb qz z 3l di 18r km t4', 1],
+  // H-2 R/B and R/B(2) that GCAT names H-II Stage 2 (LE-5A): the H-IIA second stage's parent; the kind of thing
+  ['h2a-stage2', 'an H-II second stage', 'dimensions', 1, 'hqc f3 l0', 1],
+  // TOS R/B and TITAN 3 R/B(2) that GCAT names Orbus 21 or 21S: the IUS first stage's motor; the kind of thing
+  ['ius-stage1', 'an Orbus 21 stage (TOS)', 'dimensions', 1, 'fy5 14t ib', 1],
+  // MINOTAUR R/B that GCAT names Minotaur IV ISA (Orion 38, 1.0 m across, no guidance skirt): the kind of thing
+  ['pegasus-stage3', 'a Minotaur IV Orion 38 with its interstage adapter (drawn as the Pegasus third stage it reuses)', 'dimensions', 1, 'x4d', 1],
+  // TAURUS R/B that GCAT names Taurus 1 Stage 4 (Orion 38, 1.0 m across)
+  ['pegasus-stage3', 'a Taurus fourth stage (Orion 38, drawn as the Pegasus third stage it reuses)', 'dimensions', 0, 'hrs', 1],
+  // IRS-P2 R/B that GCAT names PS4
+  ['pslv-ps4', 'a PSLV fourth stage (PS4)', 'dimensions', 0, 'hzw', 1],
+  // FREGAT R/B that GCAT names Soyuz-2-1b Blok-I
+  ['soyuz2-blok-i', 'a Soyuz-2.1b third stage (Blok I, RD-0124)', 'dimensions', 0, '26di', 1],
+  // the Titan IIIE, Atlas F and N-II bodies that GCAT names Star 37E: the Delta's Star 37E third stage; the kind of thing
+  ['star37e', 'a Star 37E motor', 'dimensions', 1, '5u9 s7 1ax 1e fv 6w fn u2', 1],
+  // THORAD DELTA 1 R/B(2) that GCAT names Star 37E S/N 40029
+  ['star37e', 'a Star 37E third stage (Delta)', 'dimensions', 0, '776', 1],
+  // MARS ODYSSEY R/B [PAM-D] that GCAT names Star 48B: the Delta II third stage
+  ['star48b-pamd', 'a Delta II third stage (Star 48B, PAM-D)', 'dimensions', 0, 'kmn', 1],
+  // the PAM-D, PAM-S, Atlas E, Atlas V and Delta IV bodies that GCAT names Star 48, Star 48B or Star 48BV: the Delta II PAM-D's motor; the kind of thing
+  ['star48b-pamd', 'a Star 48 motor (PAM-D)', 'dimensions', 1, 'aje 8 d1 1 1i 9a k1 1 q 37 75 58 4 1 4f b 3m 4c 1 3g6 29 5o 2u 26 4l 5tc bbc', 1],
+  // TITAN 4, 4A and 4B R/B that GCAT names LR91AJ11A 45K-n or Titan 4 Stage 2 (GCAT has several of them reentered; CelesTrak still lists them in orbit)
+  ['titan4-stage2', 'a Titan IV core second stage', 'dimensions', 0, 'fhf fz vi d8 ww 85 61 kf 2om ka', 1],
+  // TITAN 34D R/B, R/B(1) and TITAN 2 R/B that GCAT names a Titan 34D or Titan 23G second stage (LR91): the kind of thing
+  ['titan4-stage2', 'a Titan second stage', 'dimensions', 1, 'f0j 2 4l 9r 6s 1c1', 1],
+  // the bodies GCAT names the multi-satellite dispenser's plume shield (MSD-PS), an SSU cover, the SPELDA, an Ariane 6 payload adapter, a Scout adapter and an SJ-23 adapter: the kind of thing
+  ['adapter-form', 'a dispenser, adapter or shield', '', 1, '15q 5n9 1at xt 1mp 7r 1wv 132 798 lfm 3wj', 1],
+  // THOR BURNER 2 R/B and ATLAS F BURNER 2 R/B that GCAT names Burner II (Star 37B)
+  ['burner2-form', 'a Burner II upper stage (form; its size is not published)', 'form', 1, '1va 8v 5j 19 7y 6z em 7w 51 c9 z4', 1],
+  // DELTA 1 R/B, THORAD DELTA 1 R/B and N-2 R/B that GCAT names DSV-3E, DSV-3N, DSV-3P or AJ10-118FJ (Ablestar line)
+  ['delta-dsv3-form', 'a Delta second stage of the DSV-3 generation (form; its size is not published)', 'form', 1, '2ky 7i jm 1e5 32 1x h3 gz 7po', 1],
+  // SL-24 R/B, SS-18 R/B and DNEPR 1 R/B that GCAT names Dnepr Stage 3 or DS (bus 15A18-BR)
+  ['dnepr-stage3-form', 'a Dnepr third stage (form; its size is not published)', 'form', 1, 'jtr nr tg l1 cc 1s8 g0 190 26 1rn mt 2p 20u mr 74 6m', 1],
+  // PEGASUS R/B(2) and HAPS R/B that GCAT names HAPS
+  ['haps-form', 'a Pegasus HAPS stage (form; its size is not published)', 'form', 1, 'jnw 929', 1],
+  // IABS R/B and ATLAS 2 CENTAUR R/B(2) that GCAT names IABS
+  ['iabs-form', 'a DSCS III apogee boost stage (IABS)', '', 1, 'gvp 3q k7 4y kc 125 sp ej v0 54', 1],
+  // the PAM-D2 and Optus bodies that GCAT names Star 63D or 63F
+  ['kick-large-form', 'a Star 63 motor (PAM-D2; form, its size is not published)', 'form', 1, 'ckn 58 30x 1at vo', 1],
+  // TAURUS R/B that GCAT names Taurus 3 Stage 4 (Orion 38, 1.6 m across)
+  ['kick-large-form', 'a Taurus fourth stage (Orion 38 on its 1.6 m structure; form, its size is not published)', 'form', 1, 'jo2', 1],
+  // the large solid motors and stages GCAT names TU-882 (Leasat PKM), FG-46, KM-V, M-40, MAGE 1S, Start, and the CZ-11, Jielong-3, Lijian-1 (ZK-1A), Kuaizhou-11 and Yinli-1 upper stages: the kind of thing
+  ['kick-large-form', 'a large solid kick motor or upper stage', '', 1, '3ye ac 7ms gz 6c 36b 1v fd y9 8y 17 wb v 19c 10j ur 8tx 21e z4 jr baj 4b6 1 1if 9y 1du dh bg ny4 fw ng 3t', 1],
+  // THOR BURNER 2 and 2A R/B that GCAT names Star 26B (Burner IIA)
+  ['kick-small-form', 'a Burner IIA second stage (Star 26B; form, its size is not published)', 'form', 1, '4ac 9o ac e8 bz 5d b9', 1],
+  // the small solid motors GCAT names Star 13, 17, 24 or 27, SVM, MAGE 1, Shanxi AKM, FW-5, Waxwing, KM, Rubis, the Vanguard and ATS kick motors, the Qaem-100, Chollima-1 and Hyunmoo SLV upper stages and a CANYON apogee motor: the kind of thing
+  ['kick-small-form', 'a small solid kick motor', '', 1, 'c 4 1dp 5w e8 3y b 5f 1xy 56 1le qg 49 1 1x wo sm q6 1ht 4i 11l 17 3n ad 3cs 3q 9o 1 1 y 2 3h 2i no a2 no ba 1et 76 l9 2c 1kf t dc hu 2wi 1p 1k 3if 1rt 2ac 4k bi0 2s 8t wf u6', 1],
+  // the large liquid stages GCAT names Long March 5 and 10B Stage 2, Centaur V, ICPS, Ariane 6 ULPM and H3 Stage 2: the kind of thing
+  ['liquid-large-form', 'a large liquid upper stage', '', 1, 'zg0 6f6 3c5 4p 7h 2z4 1rh 1jj 1u ev 1pg ndl 78 g3', 1],
+  // CZ-12B R/B that GCAT names CZ-12B Stage 2
+  ['liquid-medium-form', 'a Long March 12B second stage (form; its size is not published)', 'form', 1, '1hhr', 1],
+  // the medium liquid stages GCAT names H-I Stage 2 (LE-5), Zhuque-2E, Long March 6C and Lijian-2 Stage 2: the kind of thing
+  ['liquid-medium-form', 'a medium liquid upper stage', '', 1, 'ft7 11ue nvb mi 6s', 1],
+  // the small liquid stages GCAT names Falcon 1, Firefly Alpha and Electron Stage 2, KSLV-II and Long March 6 Stage 3, AVUM and Volga: the kind of thing
+  ['liquid-small-form', 'a small liquid upper stage', '', 1, 'rgb 3y7 35i 39r 12 ba 2n9 2z2 2o4 22v 2we 14p hg out 81 3k 85', 1],
+  // the bodies GCAT names a payload, subsatellite, attached experiment, piece of debris or a spurious or unidentified entry: the kind of thing
+  ['small-piece-form', 'a small object catalogued as a rocket body', '', 1, 'bu 8d 1qc 196 5h 4sk lu 3y6 p20 7b2 204 1ff 96 26g', 1],
+  // SL-12 R/B(AUX MOTOR) that GCAT names SOZ
+  ['soz-motor-form', 'a Proton Blok D/DM ullage motor (SOZ; form, its size is GCAT\'s)', 'form', 1, '3p1 1 20i vu 3wm 1 ik 1 95 1 cd 1 5v 1 1x 3 ag 1 1m 1 in 1 1hk 1 m2 1 a5 2 62 2t 69 1 f8 1 al 1 5r 6 nc 114 1 19u 1 2re 7z 1 l4 2 206 1 39 1 rd 1 2f 1 21e 1 82 1 kg 1', 1],
+  // DELTA 1 R/B and R/B(2), N-1 R/B and DELTA 2 R/B(2) that GCAT names Star 37D, 37C, 37N or 37FM
+  ['star37-form', 'a Star 37 motor (form; this variant\'s size is not published)', 'form', 1, '2k3 q0 1b 1k n em tu pj 14g 9y 1il 1jo mm 99u 31 dr lf', 1],
+  // YZ-1, YZ-1S and YZ-2 R/B that GCAT names Yuanzheng
+  ['yz-form', 'a Yuanzheng upper stage (form; its size is not published)', 'form', 1, 'vfz fp ek 2h tu 2y 2t 12 9c l k p 1m n8 6z 1z an2 1ae nv 454', 1],
+  // collection D7: end
 ];

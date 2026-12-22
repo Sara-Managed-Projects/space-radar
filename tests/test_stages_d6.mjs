@@ -16,6 +16,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { realModelFor, unpackNorads } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
 await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
 const { STAGES, FAMILIES } = await import(pathToFileURL(join(ROOT, 'site/js/data/familyroutes.js')).href);
+// Collection D7's rows (models/layers-10, from the row of ariane1-h8 on) are held by tests/test_stages_d7.mjs; this test counts the rows before them.
+const D7_AT = STAGES.findIndex(([id]) => id === 'ariane1-h8');
+const BEFORE_D7 = D7_AT < 0 ? STAGES : STAGES.slice(0, D7_AT);
 const problems = [];
 /** The longest side of a .glb in metres: every node's scale times its mesh's position bounds (min/max of the accessor). */
 function glbLongest(path) {
@@ -56,7 +59,7 @@ const WANT = [
 const D6 = ['ariane4-h10', 'agena-d', 'titan4-stage2', 'centaur-t', 'gslv-cus', 'lvm3-c25', 'soyuz-blok-i', 'soyuz2-blok-i'];
 const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
 const lists = {};
-for (const [id, , , , packed] of STAGES) (lists[id] ||= []).push(...unpackNorads(packed));
+for (const [id, , , , packed] of BEFORE_D7) (lists[id] ||= []).push(...unpackNorads(packed));
 for (const [name, norad, file, len, count] of WANT) {
   const id = file.replace('.glb', '');
   const got = rb(norad, name);
@@ -78,12 +81,14 @@ for (const [name, norad, file, re] of [['MINOTAUR R/B', 26066, 'pegasus-stage3.g
   const got = rb(norad, name);
   check(got && got.file === file && got.build === 'stage' && re.test(got.name || ''), `${name} ${norad} wears ${file} under its own name: ${JSON.stringify(got)}`);
 }
-// THE STAGES LEFT OUT keep the generic stage: the Ariane 3 H10 (another equipment bay) and the Agena B, a payload GCAT finds under THOR AGENA D R/B,
+const OWN = new Set(['ariane4-h10.glb', 'agena-d.glb', 'titan4-stage2.glb', 'centaur-t.glb', 'gslv-cus.glb', 'lvm3-c25.glb', 'soyuz-blok-i.glb', 'soyuz2-blok-i.glb']);
+// THE STAGES LEFT OUT (they kept the generic stage until collection D7): the Ariane 3 H10 (another equipment bay) and the Agena B, a payload GCAT finds under THOR AGENA D R/B,
 // an apogee motor under ATLAS AGENA R/B(2), the Minotaur IV fourth stage on its 2.3 m guidance ring and Taurus 3's, a TITAN 4 R/B GCAT has reentered.
 for (const [name, norad] of [['ARIANE 3 R/B', 15388], ['ATLAS AGENA B R/B', 222], ['THOR AGENA D R/B', 727], ['ATLAS AGENA R/B(2)', 15422],
-  ['MINOTAUR 4 R/B', 37228], ['TAURUS R/B', 25490], ['TITAN 4 R/B', 20642]]) {
+  ['MINOTAUR 4 R/B', 37228], ['TAURUS R/B', 25490]]) {  // TITAN 4 R/B 20642 (reentered in GCAT, in orbit in CelesTrak) wears titan4-stage2.glb from collection D7
   const got = rb(norad, name);
-  check(got && !got.file && got.generic === true && got.build === 'stage', `${name} (${norad}) keeps the generic stage: ${JSON.stringify(got)}`);
+  // since collection D7 (tests/test_stages_d7.mjs) each wears a file or form of its own: here, only that it wears none of this collection's files
+  check(got && got.build === 'stage' && !OWN.has(got.file), `${name} (${norad}) wears none of this collection's files: ${JSON.stringify(got)}`);
 }
 // NO NUMBER ON TWO LISTS: across every family and stage row of data/familyroutes.js (a second row would never be reached: the first wins).
 const owner = new Map();
@@ -105,4 +110,4 @@ if (problems.length) {
   console.error(problems.map((p) => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`ok: ${listed} catalogue numbers on the eight D6 stage lists, each on its own file at its row's length; the Minotaur I, Taurus and APEX Orion 38 stages wear the Pegasus third stage and the Blok 2BL the Molniya fourth stage under their own names; the stages left out stay generic; ${owner.size} numbers in data/familyroutes.js, none on two lists`);
+console.log(`ok: ${listed} catalogue numbers on the eight D6 stage lists, each on its own file at its row's length; the Minotaur I, Taurus and APEX Orion 38 stages wear the Pegasus third stage and the Blok 2BL the Molniya fourth stage under their own names; the stages left out wear none of D6's files; ${owner.size} numbers in data/familyroutes.js, none on two lists`);

@@ -16,6 +16,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { realModelFor, unpackNorads } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
 await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
 const { STAGES, FAMILIES } = await import(pathToFileURL(join(ROOT, 'site/js/data/familyroutes.js')).href);
+// Collection D7's rows (models/layers-10, from the row of ariane1-h8 on) are held by tests/test_stages_d7.mjs; this test counts the rows before them.
+const D7_AT = STAGES.findIndex(([id]) => id === 'ariane1-h8');
+const BEFORE_D7 = D7_AT < 0 ? STAGES : STAGES.slice(0, D7_AT);
 const problems = [];
 /** The longest side of a .glb in metres: every node's scale times its mesh's position bounds (min/max of the accessor). */
 function glbLongest(path) {
@@ -53,7 +56,7 @@ const WANT = [
 const D5 = ['star48b-pamd', 'delta-p-stage', 'altair-x258', 'fw4d', 'star37e', 'cz12-stage2'];
 const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
 const lists = {};
-for (const [id, , made, generic, packed, stage] of STAGES) (lists[id] ||= []).push(...unpackNorads(packed));
+for (const [id, , made, generic, packed, stage] of BEFORE_D7) (lists[id] ||= []).push(...unpackNorads(packed));
 for (const [name, norad, file, len, count] of WANT) {
   const id = file.replace('.glb', '');
   const got = rb(norad, name);
@@ -73,12 +76,14 @@ for (const n of [15202, 20323]) {
   const got = rb(n, 'DELTA 1 R/B');
   check(got && got.file === 'delta2-stage.glb' && /Delta K/.test(got.name || ''), `DELTA 1 R/B ${n} (Delta K) wears the Delta II second stage under its own name: ${JSON.stringify(got)}`);
 }
-// THE STAGES LEFT OUT keep the generic stage: the Star 37FM third stages of DELTA 2 R/B(2), the Star 37C/37D/37N, Improved Delta and Delta-F
+const OWN = new Set(['star48b-pamd.glb', 'delta-p-stage.glb', 'altair-x258.glb', 'fw4d.glb', 'star37e.glb', 'cz12-stage2.glb']);
+// THE STAGES LEFT OUT (they kept the generic stage until collection D7): the Star 37FM third stages of DELTA 2 R/B(2), the Star 37C/37D/37N, Improved Delta and Delta-F
 // stages and GCAT's unidentified objects among DELTA 1 R/B, and CZ-12B R/B.
 for (const [name, norad] of [['DELTA 2 R/B(2)', 25511], ['DELTA 2 R/B(2)', 26115], ['DELTA 1 R/B', 3315], ['DELTA 1 R/B(2)', 6896], ['DELTA 1 R/B(2)', 12679],
   ['DELTA 1 R/B', 3346], ['DELTA 1 R/B', 6127], ['DELTA 1 R/B(2)', 2971], ['DELTA 1 R/B(2)', 11792], ['CZ-12B R/B', 69327]]) {
   const got = rb(norad, name);
-  check(got && !got.file && got.generic === true && got.build === 'stage', `${name} (${norad}) keeps the generic stage: ${JSON.stringify(got)}`);
+  // since collection D7 (tests/test_stages_d7.mjs) each wears a file or form of its own: here, only that it wears none of this collection's files
+  check(got && got.build === 'stage' && !OWN.has(got.file), `${name} (${norad}) wears none of this collection's files: ${JSON.stringify(got)}`);
 }
 // NO NUMBER ON TWO LISTS: across every family and stage row of data/familyroutes.js (a second row would never be reached: the first wins).
 const owner = new Map();
@@ -105,4 +110,4 @@ if (problems.length) {
   console.error(problems.map((p) => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`ok: ${listed} catalogue numbers on the six D5 stage lists, each on its own file at its row's length; the Delta K wears the Delta II second stage; the stages left out stay generic; ${owner.size} numbers in data/familyroutes.js, none on two lists`);
+console.log(`ok: ${listed} catalogue numbers on the six D5 stage lists, each on its own file at its row's length; the Delta K wears the Delta II second stage; the stages left out wear none of D5's files; ${owner.size} numbers in data/familyroutes.js, none on two lists`);
