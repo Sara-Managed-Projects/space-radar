@@ -598,7 +598,6 @@ export const VISUAL_CLASSES = [
 "haiyang-2c",
 "haiyang-3a",
 "haiyang-4",
-"geesat",
 "iride-hawk",
 "iride-eaglet",
 "yam-arrow",
