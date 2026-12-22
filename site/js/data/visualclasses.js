@@ -630,7 +630,13 @@ export const VISUAL_CLASSES = [
 "shiyan-5",
 "shijian-16",
 "shiyan-6",
-"shiyan-33"
+"shiyan-33",
+"cn-leo-test-sat-form",
+"cn-leo-large-test-sat-form",
+"cn-high-orbit-test-sat-form",
+"cn-microsat-100kg-form",
+"cn-smallsat-80kg-widewing-form",
+"shiyan-27-form"
 ],
 "model_kinds": [
 "satellite-iridium",
