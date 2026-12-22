@@ -19,7 +19,7 @@ WL, WW = 1.35, 1.05            # one wing: out along X, along Y (2 x 1.35 + 1.2 
 
 def build():
     m = Model("xposat")
-    flib.blanket_box(m, "bus", (0, 0, 0), (BX, BY, BZ), FOIL_GOLD, faces="yYzZ", seed=81, cut=0.1, crinkle=0.028, panels=(2, 3))
+    flib.blanket_box(m, "bus", (0, 0, 0), (BX, BY, BZ), FOIL_GOLD, faces="yYzZ", seed=81, cut=0.22, crinkle=0.028, panels=(2, 3))
     # the two stowing sides (+-X): dark, with the wing's yoke
     m.add("wing-sides", "body", "#3A3F48", merge([box((s * (BX / 2 - 0.01), 0, 0), (0.02, BY - 0.02, BZ - 0.02), faces="xX") for s in (-1, 1)]))
     for s in (-1, 1):
@@ -32,9 +32,9 @@ def build():
         m.add("yoke", "body", "#B9BEC6", rod((s * BX / 2, 0, -0.1), (x0, 0, -0.1), 0.03, 6))
     # sky deck (-Z): POLIX (a tall collimator box over its counters) and XSPECT, with smaller gold-wrapped units
     zt = -BZ / 2
-    flib.blanket_box(m, "polix", (0.18, -0.15, zt - 0.3), (0.5, 0.5, 0.6), FOIL_GOLD, faces="xXyYz", seed=82, cut=0.09, crinkle=0.02, panels=(1, 2))
+    flib.blanket_box(m, "polix", (0.18, -0.15, zt - 0.3), (0.5, 0.5, 0.6), FOIL_GOLD, faces="xXyYz", seed=82, cut=0.18, crinkle=0.02, panels=(1, 2))
     m.add("polix-collimator", "body", "#2A2D33", box((0.18, -0.15, zt - 0.63), (0.4, 0.4, 0.01), faces="z"))
-    flib.blanket_box(m, "xspect", (-0.3, 0.25, zt - 0.17), (0.4, 0.35, 0.34), FOIL_GOLD, faces="xXyYz", seed=83, cut=0.09, crinkle=0.018, panels=(1, 1))
+    flib.blanket_box(m, "xspect", (-0.3, 0.25, zt - 0.17), (0.4, 0.35, 0.34), FOIL_GOLD, faces="xXyYz", seed=83, cut=0.18, crinkle=0.018, panels=(1, 1))
     m.add("xspect-window", "body", "#2A2D33", box((-0.3, 0.25, zt - 0.37), (0.26, 0.22, 0.01), faces="z"))
     m.add("deck-units", "body", "#E8E6DE", merge([box((-0.4, -0.35, zt - 0.06), (0.16, 0.16, 0.12), faces="xXyYz"),
                                                   box((0.38, 0.38, zt - 0.05), (0.14, 0.14, 0.1), faces="xXyYz")]))
