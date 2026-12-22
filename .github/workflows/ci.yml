@@ -932,6 +932,8 @@ jobs:
         run: node tests/test_stages_d8.mjs
       - name: The spent stages of collection D9 (the kick and apogee motors that wore the D7 size-class forms, and three rocket bodies that wore a near relative's file) on their own files at their rows' lengths or under cards naming the motor, matched by GCAT, the siblings' cards honest, no number on two lists
         run: node tests/test_stages_d9.mjs
+      - name: Rocket stages, collection D10 (the ICPS, the H-I second stage, the Long March 6 third stage and Volga forms; no number on two lists)
+        run: node tests/test_stages_d10.mjs
       # Round three, package 5 (2026-10-07): the passport and the home's first line.
       - name: The passport, kept in this browser only (spec 0041, public #240)
         run: node tests/test_passport.mjs

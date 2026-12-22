@@ -1250,17 +1250,12 @@ export const STAGES = [
   // CANYON apogee motor (the Star 24, 26B and 27 have their own files since collection D9, and the SVM, MAGE 1, FG-36, KM, Rubis and other
   // named motors have rows of their own there): the kind of thing
   ['kick-small-form', 'a small solid kick motor', '', 1, 'c 4 1xt 9o 1xy 56 7ld x5v 2s 8t 1ql', 1],
-  // the large liquid stages GCAT names the SLS ICPS and Long March 10B Stage 2 (the Long March 5 and H3 second stages, the Centaur V and the
-  // Ariane 6 ULPM have their own files since collection D8): the kind of thing
-  ['liquid-large-form', 'a large liquid upper stage', '', 1, '15v6 c4k', 1],
+  // the large liquid stages GCAT names (the SLS ICPS, the Long March 10B second stage) are on rows of their own in collection D10
   // CZ-12B R/B that GCAT names CZ-12B Stage 2
   ['liquid-medium-form', 'a Long March 12B second stage (form; its size is not published)', 'form', 1, '1hhr', 1],
-  // the medium liquid stages GCAT names H-I Stage 2 (LE-5), Zhuque-2E and Long March 6C Stage 2 (the Lijian-2 second stage has its own row
-  // in collection D8): the kind of thing
-  ['liquid-medium-form', 'a medium liquid upper stage', '', 1, 'ft7 11ue nvb ta', 1],
-  // the small liquid stages GCAT names Falcon 1 Stage 2, Long March 6 Stage 3 and Volga (the Electron and Firefly Alpha second stages, the KSLV-II
-  // third stage and the AVUM have their own files since collection D8): the kind of thing
-  ['liquid-small-form', 'a small liquid upper stage', '', 1, 'rgb 73p 39r 12 aok 4ij', 1],
+  // the medium liquid stages GCAT names (H-I Stage 2, Zhuque-2E and Long March 6C Stage 2) are on rows of their own in collection D10, the
+  // Lijian-2 second stage in collection D8
+  // the small liquid stages GCAT names (Falcon 1 Stage 2, Long March 6 Stage 3, Volga) are on rows of their own in collection D10
   // the bodies GCAT names a payload, subsatellite, attached experiment, piece of debris or a spurious or unidentified entry: the kind of thing
   ['small-piece-form', 'a small object catalogued as a rocket body', '', 1, 'bu 8d 1qc 196 5h 4sk lu 3y6 p20 7b2 204 1ff 96 26g', 1],
   // SL-12 R/B(AUX MOTOR) that GCAT names SOZ
@@ -1365,6 +1360,29 @@ export const STAGES = [
   // YINLI-1 R/B and GRAVITY-1 R/B that GCAT names YL-1 Yn Stage 3; only the vehicle's width is published
   ['kick-large-form', 'a Gravity-1 third stage (form; its length is not published)', 'form', 1, '259m fw', 1],
   // collection D9: end
+  // collection D10 (models/layers-19, 22 Dec 2026): begin -- the same form; the liquid upper stages that still wore the D7 size-class forms
+  // (liquid-small-form, liquid-medium-form, liquid-large-form): on files of their own where the stage's size is published in an open source
+  // (tools/stage-builder/stages_d10.py: the SLS ICPS and the H-I second stage built from dimensions; the Long March 6 third stage and the
+  // Volga as forms at their published size, no open picture of either being public), and on the form under a card that names the stage
+  // where its size is not published. Lists from CelesTrak's satellite catalogue of 20 Dec 2026, each number matched to its stage by GCAT
+  // (satcat.tsv of 2026-12-22). tests/test_stages_d10.mjs holds them, and no number is on two lists.
+  // SLS R/B 54258 that GCAT names ICPS 01 (bus ICPS, RL10B-2; in solar orbit by GCAT, CelesTrak still lists it), with its Orion stage adapter
+  ['icps', 'an SLS upper stage (ICPS) with its Orion stage adapter', 'dimensions', 0, '15v6', 1],
+  // H-1 R/B 20491 that GCAT names H-I-21F Stage 2 (LE-5; 10.3 m by 2.5 m)
+  ['h1-stage2', 'an H-I second stage', 'dimensions', 0, 'ft7', 1],
+  // CZ-6 R/B that GCAT names CZ-6 Yn Stage 3 (bus CZ-6 Stage 3): 0.786 m by 2.25 m published, no open picture
+  ['cz6-stage3-form', 'a Long March 6 third stage (form at its published size; no picture of it is public)', 'form', 1, 'yk0 39r 12', 1],
+  // VOLGA R/B that GCAT names Volga 14S46 No. 9 and No. 10 (bus Volga): 1.025 m by 2.72 m published, no open picture
+  ['volga-form', 'a Soyuz-2.1v Volga upper stage (form at its published size; no open picture of it)', 'form', 1, '1cjd 4ij', 1],
+  // CZ-10B R/B 69974 that GCAT names CZ-10B Stage 2 (GCAT's 20 m is flagged uncertain; only the 5 m width is published)
+  ['liquid-large-form', 'a Long March 10B second stage (form; its size is not published)', 'form', 1, '1hzq', 1],
+  // ZHUQUE-2E R/B 69537 that GCAT names Zhuque-2E Y6 Stage 2 (only the vehicle's 3.35 m width is published)
+  ['liquid-medium-form', 'a Zhuque-2E second stage (form; its length is not published)', 'form', 1, '1hnl', 1],
+  // CZ-6C R/B that GCAT names CZ-6C Yn Stage 2 (only its 2.9 m width is published; GCAT's 8.0 m is flagged uncertain)
+  ['liquid-medium-form', 'a Long March 6C second stage (form; its length is not published)', 'form', 1, '25iw ta', 1],
+  // FALCON 1 R/B 35579 that GCAT names Falcon 1 F005 Stage 2 (only the vehicle's 1.7 m width is published; GCAT's 4.5 m is flagged uncertain)
+  ['liquid-small-form', 'a Falcon 1 second stage (form; its length is not published)', 'form', 1, 'rgb', 1],
+  // collection D10: end
 ];
 
 // layers-12: begin -- LAUNCH LIBRARY'S PADS WITH A FILE OF THEIR OWN (layer ground-sites; data/parsers.js names each `pad-ll2-<LL2 id>`). They
