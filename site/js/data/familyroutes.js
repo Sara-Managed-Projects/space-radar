@@ -72,4 +72,18 @@ export const FAMILIES = [
   ['kepler-aether', "Kepler AETHER (tranche 1)", 'dimensions', 0, '1fzi 1 1 1 1 1 1 1 1 1'],
   // GCAT: maker KEPLER/UTIAS SFL, bus Aether, 'Box + 2 pan', 125 kg, 0.5 m, span 2.0 m: an earlier, different craft from AETHER-3 to -12
   ['kepler-aether-2', "Kepler AETHER-2 (pathfinder)", 'dimensions', 0, '18zf'],
+  // SpaceQuest's 25 cm cubes; eoPortal and SpaceQuest show AprizeSat 3 to 10 as one design; GCAT 11-14 kg. AprizeSat 1 and 2 (2004) are left out: no picture of them
+  ['aprizesat', "AprizeSat", 'dimensions', 0, 'rj8 2 1mi 1 193 9 gh 1'],
+  // the ten Lockheed Martin Tranche 0 Transport Layer satellites on Terran Orbital buses, launched together on 2 Sep 2023 (2023-133); GCAT 300 kg, 1.0 m
+  ['sda-t0-lockheed', "SDA Tranche 0 Transport (Lockheed Martin)", 'renders', 0, '18kc 2 3 2 1 1 1 1 1 1'],
+  // KAIST SaTReC's ~100 kg optical microsatellites of one design; GCAT 100 kg, 1.0 m, 'Box+Cyl+ 4 pan' for all seven
+  ['neonsat', "NEONSAT", 'dimensions', 0, '19z7 66z pq5 6 1 1 5'],
+  // KACST's 12 kg store-and-forward cubes, 2 on Dnepr in 2004 and 5 in 2007, one design in KACST's photographs; GCAT 'Box', about 0.2 m
+  ['saudicomsat', "SaudiComsat", 'dimensions', 0, 'lw1 1 24d 2 3 1 2'],
+  // the one SaudiSat 1C, KACST's 10 kg amateur-radio cube of 2002
+  ['saudisat-1c', "SaudiSat 1C (SO-50)", 'dimensions', 0, 'lav'],
+  // HEAD Aerospace's first AIS satellite (2017-072B), built by SAST with HEAD; the operator's own specification table gives its size
+  ['head-1', "HEAD-1", 'dimensions', 0, 'x6r'],
+  // PlanetiQ's first-generation radio-occultation microsatellites on Blue Canyon's XSat bus; GNOMES-10 and -11 are a later, different design and are left out
+  ['gnomes', "GNOMES", 'dimensions', 0, 'zp6 4jo 4v4 1mo'],
 ];
