@@ -555,6 +555,7 @@ export const VISUAL_CLASSES = [
 "tianqi",
 "jilin1-shipin",
 "kuiper",
+"qianfan",
 "bus-eurostar-e3000",
 "bus-boeing-702",
 "bus-boeing-702sp",

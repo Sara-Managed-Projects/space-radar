@@ -2004,10 +2004,19 @@ export const REAL_MODELS = {
     // drew from Amazon's images and videos (a trapezoidal chassis, three antenna panels unfolded into one nadir face, ONE array on a
     // mast). Amazon has published no size and no picture of a deployed craft, so every metre is ours (registry row `kuiper`, made
     // `renders`). Every KUIPER-n is a production craft: the two 2023 prototypes are named KUIPERSAT, which this word does not match,
-    // and both were lowered out of orbit in 2024. 427 records on 2026-12-21, one 23 kB file
-    // of 1 860 triangles and 6 colours, cloned from one cached parse by the pool (heroes.js, at most sixteen at once).
+    // and both were lowered out of orbit in 2024. 427 records on 2026-12-21, one 25 kB file
+    // of 2 194 triangles and 6 colours, cloned from one cached parse by the pool (heroes.js, at most sixteen at once).
     kuiper: { file: 'kuiper.glb', colour: 'satellite', name: 'an Amazon Leo (Kuiper) satellite', klass: ['satellite'], generic: true, made: 'renders', axes: 'app' },
     // models-megacon-1: end
+    // models-megacon-2: begin
+    // QIANFAN (Thousand Sails, Shanghai Spacesail's G60 constellation; internal #58): qianfan.glb, built in code (tools/flatbox-builder/
+    // qianfan.py) from the maker's animation as China Central Television showed it, two frames of which the brightness study
+    // arXiv:2409.20432 reprints: a long white plate with gold-wrapped units, two dishes and a black unit at one end, ONE wing of dark
+    // panels at the other. No size and no photograph is published, so every metre is ours (registry row `qianfan`, made `renders`).
+    // Every QIANFAN-n and QIANFAN n OBJECT x is a flat-panel craft of the same published design ('eighteen flat panel satellites' a
+    // launch); `generic` because two makers build them. 275 records on 2026-12-21, one 29 kB file of 2 650 triangles and 7 colours.
+    qianfan: { file: 'qianfan.glb', colour: 'satellite', name: 'a Qianfan (Thousand Sails) satellite', klass: ['satellite'], generic: true, made: 'renders', axes: 'app' },
+    // models-megacon-2: end
     // A FILE FOR THE FIRST GENERATION since batch five (2026-10-13; public #1000), behind the SAME
     // launch-year gate, which is untouched: starlink-v1.glb, built in code from the bus and array
     // sizes of SpaceX's FCC filing of October 2022 as J. McDowell tabulates it (V1.5: 2.8 x 1.3 m
@@ -2532,7 +2541,19 @@ export function launchModelFor(record) {
   // `model_names` (internal #409): the file is ONE version of the vehicle (Falcon 9 Block 5, Starship V3), so a launch the row matched by its
   // family under another name keeps the procedural stack. The configuration name is compared as the rows match, trimmed and case-folded.
   if (Array.isArray(row.model_names) && !row.model_names.some((n) => String(n).trim().toLowerCase() === String(record.meta.rocket || '').trim().toLowerCase())) return null;
-  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: 'a ' + String(row.display || row.id).replace(/^the /i, '') + ' rocket', klass: ['rocket'], keepAttitude: true, keepPlume: true, ...(LAUNCH_MADE[row.model] ? { made: LAUNCH_MADE[row.model] } : {}) });
+  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: 'a ' + String(row.display || row.id).replace(/^the /i, '') + ' rocket', klass: ['rocket'], keepAttitude: true, keepPlume: true, ...(LAUNCH_MADE[row.model] ? { made: LAUNCH_MADE[row.model] } : {}), ...padStand(row) });
+}
+/**
+ * A LAUNCH ON ITS PAD IS MET LOW, AT ITS REAL HEIGHT (the ground sites' way, public #1722 and #1726). Before liftoff the vehicle stands
+ * on the ground: scene/heroes.js draws it at the row's measured height (`spanM`, its largest dimension), base on the pad, and main.js
+ * lowArrival meets it from beside the pad (`arrive`), aimed `aim` of its height up so the whole stack is in the view. From liftoff on,
+ * none of this applies (heroes.js onPadNow): a launch in flight keeps the pixel rule and the usual arrival. `fromDeg` is in the stack's
+ * own frame, whose -Z is the Sun's side (scene/models.js `ascent`): 240 stands a third of the way round from the Sun, so a pad by day
+ * is seen lit from the side and not against the light. Pure.
+ */
+export const PAD_ARRIVE = Object.freeze({ elevationDeg: 10, fromDeg: 240, spans: 2, aim: 0.5 });
+function padStand(row) {
+  return Number(row.height_m) > 0 ? { spanM: Number(row.height_m), standsOnPad: true, arrive: PAD_ARRIVE } : {};
 }
 const launchEntries = Object.create(null);
 
