@@ -50,7 +50,8 @@ def build():
     flib.blanket_box(m, "bus-foil", (0, 0, 0), (B, B, H), FOIL_GOLD, faces="xXyYzZ", seed=61, panels=(3, 3), crinkle=0.02)
     # white radiators on -Y and +Y standing clear of the blanket, cut into tiles
     for s in (-1, 1):
-        el, ln = flib.flush_field((0, s * (B / 2 + 0.03), -0.3), (1, 0, 0), (0, 0, 1), 1.5, 1.2, 3, 2, margin=0.03, gap=0.02)
+        uv = ((0, 0, 1), (1, 0, 0), 1.2, 1.5, 2, 3) if s > 0 else ((1, 0, 0), (0, 0, 1), 1.5, 1.2, 3, 2)  # each faces out
+        el, ln = flib.flush_field((0, s * (B / 2 + 0.03), -0.3), *uv, margin=0.03, gap=0.02)
         m.add("radiator", "body", WHITE, el)
         m.add("radiator-line", "body", GREY, ln)
         m.add("radiator-edge", "body", GREY, box((0, s * (B / 2 + 0.015), -0.3), (1.5, 0.03, 1.2), faces="xXzZ"))
