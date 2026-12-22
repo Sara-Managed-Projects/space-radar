@@ -102,7 +102,7 @@ def build():
         flib.tracker_clear(m, (sx * 0.3, 0.3, -BZ / 2 - 0.01), (sx * 0.3, 0.3, -1), up=(1, 0, 0), r=0.03)
     # the two wings: a drive, a long thin boom and ONE panel each (the model's layout), cells on +Y, gold-taped edges
     for s in (-1, 1):
-        flib.array_wing_flush(m, s, BX / 2 + 0.01, 1, 1.25, 0.9, (8, 12), yoke=0.55, gap=0.03, cell_col=CELL, frame_col=FRAME, back_col="#2E3138",
+        flib.array_wing_flush(m, s, s * (BX / 2 + 0.01), 1, 1.25, 0.9, (8, 12), yoke=0.55, gap=0.03, cell_col=CELL, frame_col=FRAME, back_col="#2E3138",
                               line_col="#6E7686", sada_col=DARK, z=0.0, thick=0.025, sada_r=0.07)
     # 13 colours on purpose: the near-blacks to DARK, the small greys to the frame's metal, the wing's lines to the slots' grey
     fold = {"#1E2025": DARK, "#2E3238": DARK, "#2A2D33": DARK, "#3A3F48": DARK, "#2E3138": DARK, "#8F97A3": FRAME, "#9AA1AB": FRAME,
