@@ -131,11 +131,5 @@ export const FAMILIES = [
   // Jilin-1 Optical-A (JILIN-1, 2015) and the eight Gaofen-07 (JILIN GAOFEN OBJECT A-H, 2026; GCAT: GF07A/B/C): no picture, so forms
   ['jilin1-gxa', 'a Jilin-1 Optical-A satellite', 'form', 1, 'vlt'],
   ['jilin1-gf07', 'a Jilin-1 Gaofen-07 satellite', 'form', 1, '1h03 1 1 1 1 1 1 1'],
-  // SSTL-300S1: DMC3 / TripleSat FM1-3 and SSTL S1-4 (SSTL: the same platform)
-  ['dmc3', 'DMC3 / TripleSat', 'renders', 0, 'vez 1 1 28l'],
-  // KARI's CAS500-1, -2 and -4 (CAS500-3 carries science payloads: not routed)
-  ['cas500', 'CAS500', 'renders', 0, '10zg g9l ns'],
-  // CNES and Airbus's CO3D 1-4
-  ['co3d', 'CO3D', 'renders', 0, '1e2s 1 1 1'],
   // models-families-11: end
 ];
