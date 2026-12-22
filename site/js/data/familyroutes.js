@@ -118,5 +118,8 @@ export const FAMILIES = [
   ['oceansat-2', 'Oceansat-2', 'renders', 0, 'rq3'],
   // Cartosat-1 (IRS-P5, 2005)
   ['cartosat-1', 'Cartosat-1', 'renders', 0, 'm3t'],
+  // Muon Space's Condor-M: FireSat (the protoflight and the first three) and SNC's Vindlér 2.0, each its own payload
+  ['firesat', 'FireSat', 'renders', 0, '1ct4 53t d 4'],
+  ['vindler', 'Vindlér 2.0', 'renders', 0, '1guc 2 2'],
   // models-families-10: end
 ];

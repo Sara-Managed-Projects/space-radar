@@ -791,10 +791,10 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   const theos = realModelFor(sat(33396, 'THEOS'));
   check(theos && theos.file === 'theos.glb' && theos.made === 'form' && !!theos.generic, `THEOS (33396) wears the illustrative theos.glb, made 'form' and generic (${JSON.stringify(theos)})`);
 }
-// THE FAMILIES' TENTH PASS (forge #174): PRISMA, GOSAT-2, KOMPSAT-2, SARAL, SCATSAT-1, HySIS, EOS-04, Oceansat-2 and Cartosat-1 by catalogue number from data/familyroutes.js
+// THE FAMILIES' TENTH PASS (forge #174): PRISMA, GOSAT-2, KOMPSAT-2, SARAL, SCATSAT-1, HySIS, EOS-04, Oceansat-2, Cartosat-1, FireSat and Vindlér by catalogue number from data/familyroutes.js
 {
   const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
-  for (const [norad, name, file, made] of [[44072, 'PRISMA', 'prisma.glb', 'renders'], [43672, 'GOSAT 2 (IBUKI 2)', 'gosat-2.glb', 'dimensions'], [29268, 'ARIRANG-2 (KOMPSAT-2)', 'kompsat-2.glb', 'dimensions'], [39086, 'SARAL', 'saral.glb', 'renders'], [41790, 'SCATSAT 1', 'scatsat-1.glb', 'renders'], [43719, 'HYSIS', 'hysis.glb', 'renders'], [51656, 'EOS-4', 'eos-04.glb', 'renders'], [35931, 'OCEANSAT-2', 'oceansat-2.glb', 'renders'], [28649, 'IRS-P5 (CARTOSAT-1)', 'cartosat-1.glb', 'renders']]) {
+  for (const [norad, name, file, made] of [[44072, 'PRISMA', 'prisma.glb', 'renders'], [43672, 'GOSAT 2 (IBUKI 2)', 'gosat-2.glb', 'dimensions'], [29268, 'ARIRANG-2 (KOMPSAT-2)', 'kompsat-2.glb', 'dimensions'], [39086, 'SARAL', 'saral.glb', 'renders'], [41790, 'SCATSAT 1', 'scatsat-1.glb', 'renders'], [43719, 'HYSIS', 'hysis.glb', 'renders'], [51656, 'EOS-4', 'eos-04.glb', 'renders'], [35931, 'OCEANSAT-2', 'oceansat-2.glb', 'renders'], [28649, 'IRS-P5 (CARTOSAT-1)', 'cartosat-1.glb', 'renders'], [63256, 'FIRESAT 0', 'firesat.glb', 'renders'], [69886, 'FIRESAT1', 'firesat.glb', 'renders'], [68484, 'VINDLER 2.2', 'vindler.glb', 'renders']]) {
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app' && got.made === made, `${name} (${norad}) wears ${file}, made '${made}' (${JSON.stringify(got && got.file)})`);
   }
