@@ -38,7 +38,9 @@ const EIGHTH = ['neutron-launch', 'terran-r-launch', 'spectrum-launch', 'long-ma
 const NINTH = ['themis-launch', 'hanbit-nano-launch', 'orbex-prime-launch', 'skyrora-xl-launch', 'rfa-one-launch', 'latitude-zephyr-launch', 'maia-launch', 'miura-5-launch'];
 // `-f subject=sheets10`: the tenth batch (internal #409): Eris Block 1, ZERO, Nova, Long March 10A, Astra Rocket 4, the Gaganyaan abort-test booster, Callisto, SL1.
 const TENTH = ['eris-block-1-launch', 'zero-launch', 'stoke-nova-launch', 'long-march-10a-launch', 'astra-rocket-4-launch', 'gaganyaan-tv-d1-launch', 'callisto-launch', 'hyimpulse-sl1-launch'];
-const MODELS = ({ sheets: FIRST, sheets2: SECOND, sheets3: THIRD, sheets4: FOURTH, sheets5: FIFTH, sheets6: SIXTH, sheets7: SEVENTH, sheets8: EIGHTH, sheets9: NINTH, sheets10: TENTH })[want] || FIRST.concat(SECOND, THIRD.slice(2), FOURTH, FIFTH, SIXTH, SEVENTH, EIGHTH, NINTH, TENTH);
+// `-f subject=sheets16`: batch layers-16: Smart Dragon 3, KAIROS, the small launcher's form.
+const L16 = ['jielong-3-launch', 'kairos-launch', 'small-launcher-form-launch'];
+const MODELS = ({ sheets: FIRST, sheets2: SECOND, sheets3: THIRD, sheets4: FOURTH, sheets5: FIFTH, sheets6: SIXTH, sheets7: SEVENTH, sheets8: EIGHTH, sheets9: NINTH, sheets10: TENTH, sheets16: L16 })[want] || FIRST.concat(SECOND, THIRD.slice(2), FOURTH, FIFTH, SIXTH, SEVENTH, EIGHTH, NINTH, TENTH, L16);
 
 if (want !== 'map' && want !== 'pad' && want !== 'liftoff') {
   try {
@@ -107,7 +109,7 @@ if (want !== 'map' && want !== 'pad' && want !== 'liftoff') {
   } catch (e) { out.problems.push('sheets: ' + (e && e.stack || e)); }
 }
 
-if (!['sheets', 'sheets2', 'sheets3', 'sheets4', 'sheets5', 'sheets6', 'sheets7', 'sheets8', 'sheets9', 'sheets10', 'pad', 'liftoff'].includes(want)) {
+if (!['sheets', 'sheets2', 'sheets3', 'sheets4', 'sheets5', 'sheets6', 'sheets7', 'sheets8', 'sheets9', 'sheets10', 'sheets16', 'pad', 'liftoff'].includes(want)) {
   try {
     const RM = await import(urlOf('./js/scene/realmodels.js'));
     sr.setLayerOn('launches', true);

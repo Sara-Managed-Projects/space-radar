@@ -2578,6 +2578,9 @@ with ESA and ArianeGroup, Innospace, Orbex, Skyrora, RFA, Latitude, MaiaSpace an
 | `gaganyaan-tv-d1-launch.glb` | Gaganyaan's abort-test booster: one stage with four fins, the crew-escape fairing, its escape motors and tower | Indian Space Research Organisation; Indian Space Research Organisation | 56 KB |
 | `callisto-launch.glb` | Callisto: the reusable-stage demonstrator on its four legs, four fins, the dark nose (not yet flown; from DLR's render) | DLR; Artvill | 31 KB |
 | `hyimpulse-sl1-launch.glb` | SL1: the square aft section and flare, the white stack (not yet flown; shape estimated) | Alpha2221; HyImpulse | 41 KB |
+| `jielong-3-launch.glb` | Smart Dragon 3 (Jielong-3): the white solid stack, its narrower upper-stage neck and the wide blunt fairing (built from published dimensions and a launch photograph) | China News Service | 40 KB |
+| `kairos-launch.glb` | KAIROS: the white solid stack, its gold bands and the fairing a little wider than the body (built from published dimensions and Space One's render) | Space One; Takagi9640 | 29 KB |
+| `small-launcher-form-launch.glb` | a small commercial launcher: an illustrative two-stage form for the class, not any one vehicle | Space Radar (ours) | 36 KB |
 
 **Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
 with Gilmour Space, Interstellar Technologies, Stoke Space, CALT, Astra, ISRO, CNES/DLR/JAXA and HyImpulse as the makers. None of them endorses this work.
