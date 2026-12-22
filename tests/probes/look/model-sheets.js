@@ -14,6 +14,7 @@ const SETS = {
   cubedress: ['cubesat-12u-1pan', 'cubesat-12u-4pan', 'cubesat-12u-sail', 'cubesat-16u-4pan', 'cubesat-1u-sail', 'cubesat-2u-boom', 'cubesat-3u-1pan', 'cubesat-3u-4pan', 'cubesat-3u-boom', 'cubesat-4u-boom', 'cubesat-6u-1pan', 'cubesat-6u-3pan', 'cubesat-6u-4pan', 'cubesat-8u-1pan', 'cubesat-8u-4pan'],
   pocketqubes: ['cubesat-1p', 'cubesat-1p-ant', 'cubesat-1.5p', 'cubesat-3p-wings'],
   smallsat6: ['punch-wfi', 'punch-nfi', 'xona-pulsar', 'orbital-sidekick-ghost', 'ionosfera-m', 'bae-azalea', 'alsat-2', 'alsat-1b', 'canx-gnb', 'lincoln-calibration-sphere', 'popacs', 'larets'],
+  smallsat8: ['skykraft', 'lynk-tower', 'tu-berlin-s-net', 'norsat-1', 'norsat-2', 'norsat-3', 'norsat-4', 'saudisat-2', 'saudisat-3', 'saudisat-4', 'egyptsat-a', 'misrsat-2'],
   smallsat2: ['iride-hawk', 'iride-eaglet', 'yam-arrow', 'yam-leostella', 'kepler-aether', 'kepler-aether-2'],
   cubesats: ['cubesat-0.5u', 'cubesat-1u', 'cubesat-1.5u', 'cubesat-2u', 'cubesat-3u', 'cubesat-3u-wings', 'cubesat-4u', 'cubesat-6u', 'cubesat-6u-wings', 'cubesat-8u', 'cubesat-8u-wings', 'cubesat-12u', 'cubesat-12u-wings', 'cubesat-16u', 'cubesat-16u-wings'],
 };
