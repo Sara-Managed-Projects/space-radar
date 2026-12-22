@@ -271,6 +271,21 @@ const GRUS1 = { colour: 'satellite', name: 'GRUS-1', made: 'dimensions', axes: '
 const GRUS3 = { colour: 'satellite', name: 'GRUS-3', made: 'dimensions', axes: 'app' };
 const OG2 = { colour: 'satellite', name: 'ORBCOMM OG2', made: 'dimensions', axes: 'app' };
 // models-families-1: end
+// models-megacon-3: begin
+// Guowang's launches by maker (Gunter's Space Page, hwd-01/-04/-07.htm, read 2026-12-21: Type 1 CAST, Type 2 SECM, Type 3 Galaxy Space):
+// [COSPAR launch, first and last catalogue number of its HULIANWANG DIGUI craft on 2026-12-21, maker]. A launch not in this list wears
+// no file: which maker built it is not known here, and a guess would put one maker's shape on another's craft.
+const GUOWANG_LAUNCHES = [['2024-240', 62323, 62332, 'c'], ['2025-030', 62971, 62979, 'c'], ['2025-086', 63687, 63696, 'c'], ['2025-121', 64283, 64287, 's'], ['2025-159', 64956, 64960, 'c'], ['2025-162', 65043, 65051, 's'], ['2025-168', 65106, 65114, 'g'], ['2025-174', 65164, 65173, 'c'], ['2025-178', 65228, 65232, 'c'], ['2025-187', 65305, 65313, 's'], ['2025-220', 65817, 65821, 's'], ['2025-231', 65995, 66003, 'c'], ['2025-258', 66412, 66420, 's'], ['2025-285', 66915, 66923, 'c'], ['2025-287', 66953, 66957, 'c'], ['2025-295', 67059, 67067, 's'], ['2025-311', 67236, 67244, 'c'], ['2026-007', 67435, 67443, 'c'], ['2026-013', 67522, 67530, 'g'], ['2026-047', 68129, 68137, 'c'], ['2026-076', 68656, 68660, 's'], ['2026-137', 69572, 69580, 'g'], ['2026-176', 100203, 100211, 'c'], ['2026-187', 100356, 100364, 'g'], ['2026-213', 100714, 100722, 'g'], ['2026-221', 100791, 100799, 'c'], ['2026-230', 100973, 100981, 'g'], ['2026-243', 101185, 101193, 'c'], ['2026-253', 101320, 101328, 'g'], ['2026-260', 101416, 101424, 'c'], ['2026-284', 101668, 101676, 'g']];
+const GUOWANG_FILE = { c: { file: 'guowang-cast.glb', name: 'a Guowang satellite of CAST’s kind' }, s: { file: 'guowang-secm.glb', name: 'a Guowang satellite of SECM’s kind' }, g: { file: 'guowang-galaxy.glb', name: 'a Guowang satellite of Galaxy Space’s kind' } };
+const guowangResolve = (record) => {
+  const meta = (record && record.meta) || {};
+  const intl = String(meta.intlDesignator || '').slice(0, 8);
+  const norad = Number(meta.noradId ?? meta.catalogueNumber);
+  const row = GUOWANG_LAUNCHES.find((r) => r[0] === intl) || GUOWANG_LAUNCHES.find((r) => norad >= r[1] && norad <= r[2]);
+  if (!row) return { file: undefined, name: undefined, generic: undefined };
+  return GUOWANG_FILE[row[3]];
+};
+// models-megacon-3: end
 
 // 0078 r14-m2: begin
 // Six communications craft by catalogue number (public #1121 to #1123, #1154 to #1156), written compactly because `realmodels.js` is read at boot and every route is the same six
@@ -1997,6 +2012,14 @@ export const REAL_MODELS = {
     // A FILE since release 1.9.0 (public #1001): oneweb.glb, the first-generation Arrow box of eoPortal's 1 x 1 x 1.3 m with its two single-panel wings and its
     // two gateway dishes (registry row `oneweb`, kind `built-from-dimensions`; the wings' size is ours). Every ONEWEB name wears it: all 651 in the issue's feed are first generation. A later bus under this name would need its own file.
     oneweb: { build: 'oneweb', file: 'oneweb.glb', colour: 'satellite', name: 'a OneWeb broadband satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' },
+    // models-megacon-3: begin
+    // GUOWANG (China SatNet; the catalogue's HULIANWANG DIGUI; internal #173): THREE ILLUSTRATIVE FORM-FACTOR FILES, one a maker, chosen
+    // by launch (GUOWANG_LAUNCHES above). Nobody has published a picture or a size of any Guowang satellite, so each file is the kind of
+    // satellite its maker builds (CAST: a box with two wings; SECM: the flat plate of its Qianfan craft; Galaxy Space: its flat
+    // stackable plate with a flexible wing), registry rows of kind `illustrative`, no `made`, and `generic`: the card says 'the kind of
+    // thing, not this exact one'. The test craft (HULIANWANG JISHU SHIYAN) are other designs and are not matched by these two words.
+    'hulianwang digui': { colour: 'satellite', klass: ['satellite'], generic: true, axes: 'app', resolve: guowangResolve },
+    // models-megacon-3: end
     // A FILE FOR THE FIRST GENERATION since batch five (2026-10-13; public #1000), behind the SAME
     // launch-year gate, which is untouched: starlink-v1.glb, built in code from the bus and array
     // sizes of SpaceX's FCC filing of October 2022 as J. McDowell tabulates it (V1.5: 2.8 x 1.3 m
@@ -2521,7 +2544,19 @@ export function launchModelFor(record) {
   // `model_names` (internal #409): the file is ONE version of the vehicle (Falcon 9 Block 5, Starship V3), so a launch the row matched by its
   // family under another name keeps the procedural stack. The configuration name is compared as the rows match, trimmed and case-folded.
   if (Array.isArray(row.model_names) && !row.model_names.some((n) => String(n).trim().toLowerCase() === String(record.meta.rocket || '').trim().toLowerCase())) return null;
-  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: 'a ' + String(row.display || row.id).replace(/^the /i, '') + ' rocket', klass: ['rocket'], keepAttitude: true, keepPlume: true, ...(LAUNCH_MADE[row.model] ? { made: LAUNCH_MADE[row.model] } : {}) });
+  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: 'a ' + String(row.display || row.id).replace(/^the /i, '') + ' rocket', klass: ['rocket'], keepAttitude: true, keepPlume: true, ...(LAUNCH_MADE[row.model] ? { made: LAUNCH_MADE[row.model] } : {}), ...padStand(row) });
+}
+/**
+ * A LAUNCH ON ITS PAD IS MET LOW, AT ITS REAL HEIGHT (the ground sites' way, public #1722 and #1726). Before liftoff the vehicle stands
+ * on the ground: scene/heroes.js draws it at the row's measured height (`spanM`, its largest dimension), base on the pad, and main.js
+ * lowArrival meets it from beside the pad (`arrive`), aimed `aim` of its height up so the whole stack is in the view. From liftoff on,
+ * none of this applies (heroes.js onPadNow): a launch in flight keeps the pixel rule and the usual arrival. `fromDeg` is in the stack's
+ * own frame, whose -Z is the Sun's side (scene/models.js `ascent`): 240 stands a third of the way round from the Sun, so a pad by day
+ * is seen lit from the side and not against the light. Pure.
+ */
+export const PAD_ARRIVE = Object.freeze({ elevationDeg: 10, fromDeg: 240, spans: 2, aim: 0.5 });
+function padStand(row) {
+  return Number(row.height_m) > 0 ? { spanM: Number(row.height_m), standsOnPad: true, arrive: PAD_ARRIVE } : {};
 }
 const launchEntries = Object.create(null);
 

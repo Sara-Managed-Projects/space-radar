@@ -1246,6 +1246,37 @@ maker’s renders; details estimated".
 **Credit line:**
 `3D model: built by Space Radar from Amazon's renders of the stowed satellite and the deployed layout drawn in a published brightness study (built from public references); every size is ours`
 
+### The mega-constellations, second file: Qianfan (2026-12-21, internal #58)
+
+One new file for the 275 satellites of Qianfan (Thousand Sails), built in code (`tools/flatbox-builder/qianfan.py`). No size and
+no photograph is published: the layout is read off two frames of the maker's animation as Chinese television showed it (reprinted
+in a brightness study), the rest from published words; every size is ours. Every picture was LOOKED AT ONLY; no picture is in any
+file. The card says "shape built from published dimensions and the maker’s renders; details estimated".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `qianfan.glb` | Qianfan's flat-panel satellite: a long white plate with gold-wrapped units, two gimballed dishes at one end, one wing of four dark panels at the other | Figure 5 of Mallama and others, arXiv:2409.20432 (two frames of the television animation), looked at only, and its words; China in Space's report of the eighth group and Wikipedia's Qianfan page (words) (read 2026-12-21) | the shape is this project's |
+
+**Credit line:**
+`3D model: built by Space Radar from the maker's animation shown on Chinese television and published words (built from public references); every size is ours`
+
+### The mega-constellations, third to fifth files: Guowang by maker, illustrative (2026-12-21, internal #173)
+
+Three new files for the satellites of Guowang (China SatNet; HULIANWANG DIGUI in the catalogue), built in code
+(`tools/flatbox-builder/guowang_cast.py`, `guowang_secm.py`, `guowang_galaxy.py`, sharing `guowang.py`). NOBODY HAS PUBLISHED A
+PICTURE, A DRAWING OR A SIZE OF ANY GUOWANG SATELLITE, so these are ILLUSTRATIVE FORM-FACTOR shapes (`kind: illustrative`): the kind
+of satellite each maker builds, picked by launch from Gunter's Space Page's list of which maker's type each launch carried. The card
+says "the kind of thing, not this exact one". No picture was used.
+
+| File | What | What it was drawn from | Terms |
+|---|---|---|---|
+| `guowang-cast.glb` | Type 1 (CAST): a box with phased-array faces and two wings of three panels | Gunter's Space Page hwd-01 (the launches, the maker); a tracking site's unsourced 'a box-shaped body with two deployable solar panels', about 3 m by 1 m and 10 m across (KeepTrack) | ours, MIT; words read |
+| `guowang-secm.glb` | Type 2 (SECM): a flat plate with units on its Earth face and one wing of five panels | Gunter's Space Page hwd-04; the form of SECM's Qianfan plate (`qianfan.glb` above), larger | ours, MIT; words read |
+| `guowang-galaxy.glb` | Type 3 (Galaxy Space): a flat plate with a phased-array face and one thin flexible wing of 9 x 2.5 m | Gunter's Space Page hwd-07; Xinhua (2022-12-23) on Galaxy Space's stackable flat satellites with flexible wings, and Xinhua via People's Daily (2023-07-24) on its Lingxi-03's wing | ours, MIT; words read |
+
+**Credit line:**
+`Shapes are ours and illustrative: the kind of satellite each Guowang maker builds (built from public references); not these craft's look, which nobody has shown`
+
 ## 3b-9. Four more built from dimensions — MetOp, XMM-Newton, TerraSAR-X, StriX (2026-10-13)
 
 The seventh batch: two European craft that had no shape of their own, and two radar satellites
