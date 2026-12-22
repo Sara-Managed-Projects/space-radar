@@ -609,6 +609,8 @@ export const VISUAL_CLASSES = [
 "haiyang-2c",
 "haiyang-3a",
 "haiyang-4",
+"cbas",
+"espasat",
 "sda-t1tl-york",
 "sda-t1tl-lockheed",
 "sda-t1tl-northrop",

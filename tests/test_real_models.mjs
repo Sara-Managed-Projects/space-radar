@@ -902,6 +902,18 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(debrisShape(realModelFor(sat(70011, 'BLUEWALKER-3 DEB', 'debris'))), 'its debris keeps the debris shape');
 }
 
+// models-milcom-7: begin -- CBAS and ESPASat by catalogue number (data/familyroutes.js) as ILLUSTRATIVE forms: generic, made 'form', a name
+// that says a kind; a USA number not listed wears neither file.
+{
+  const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
+  for (const [norad, name, file] of [[43339, 'USA 283', 'cbas.glb'], [55263, 'USA 342', 'cbas.glb'], [43445, 'USA 285', 'espasat.glb'], [43446, 'USA 286', 'espasat.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.generic === true && got.made === 'form' && got.axes === 'app' && /^an? /.test(got.name || ''), `${name} (${norad}) wears ${file} as an illustrative form (${JSON.stringify(got)})`);
+  }
+  const other = realModelFor(sat(43340, 'USA 284'));
+  check(!other || !/^(cbas|espasat)\.glb$/.test(other.file || ''), `USA 284 wears neither CBAS nor ESPASat (${JSON.stringify(other)})`);
+}
+// models-milcom-7: end
 // models-milcom-1: begin -- the military and government families' first pass: by catalogue number from data/familyroutes.js (fetched late,
 // so awaited here), Kosmos 1833 by number in scene/realmodels.js; a COSMOS or RASSVET name alone routes nothing.
 {
