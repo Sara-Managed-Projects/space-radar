@@ -1300,6 +1300,17 @@ and photographs were LOOKED AT ONLY for the layout, and no picture is in any fil
 | `firesat.glb` | FireSat (Muon Space for Earth Fire Alliance; Condor-M): a dark box, the infrared imager's gold block and teal lens, two wings of four panels; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | Muon Space <https://www.muonspace.com/muon-space-deploys-first-three-operational-firesat-satellites-for-earth-fire-alliance/>; its Condor-M render <https://www.muonspace.com/spacecraft/>, looked at only | facts; render all rights reserved, Muon Space, looked at only |
 | `vindler.glb` | Vindlér 2.0 (SNC; built by Muon Space on Condor-M): the same bus in silver-white with red radio antennas; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | Muon Space <https://www.muonspace.com/vindler-launch/> (its clean-room photograph, looked at only); its Condor-M render, looked at only | facts; pictures all rights reserved, Muon Space, looked at only |
 | `muon-sat.glb` | an illustrative form of a Muon Space satellite (MuSat-2, VanZyl-2): firesat.glb's Condor-M bus with a generic instrument; not photo-matched | GCAT (J. McDowell, CC BY 4.0: maker and bus Muon, 67 and 130 kg); Muon's Condor-M render, looked at only | facts; render all rights reserved, Muon Space, looked at only |
+### The families' thirteenth pass (2026-12-22, forge #174)
+
+Two new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from published sizes, with the
+renderings below LOOKED AT ONLY for the layout; no picture is in any file. EDDA-1 (GCAT: Planet's Pelican bus) wears `planet-pelican.glb`.
+Routed by catalogue number from `site/js/data/familyroutes.js`.
+
+| File | What | Figures from | Licence |
+|---|---|---|---|
+| `aws.glb` | ESA's Arctic Weather Satellite (OHB Sweden, InnoSat): a gold-blanket box, the radiometer's stepped housing and drum, one two-panel wing | Wikipedia (120 kg); GCAT (CC BY 4.0); ESA's rendering on Wikimedia Commons (CC BY-SA 3.0 IGO), looked at only | figures: facts; the shape is ours |
+| `formosat5.glb` | NSPO's FORMOSAT-5: a gold-blanket octagonal prism, a dark rim at the Earth end, two square panels | Wikipedia (2.8 m by 1.6 m, 475 kg); GCAT (4.5 m span; CC BY 4.0); an artist's concept by Y.-C. Tsai on Wikimedia Commons (CC BY-SA 4.0), looked at only | figures: facts; the shape is ours |
+
 ### The families' twelfth pass (2026-12-22, forge #174)
 
 Two new files for ISRO craft that had no model of their own, built in code (`tools/flatbox-builder/`) at the sizes GCAT publishes, with
