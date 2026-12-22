@@ -200,5 +200,19 @@ export const FAMILIES = [
   ['zhixing-2a-form', 'a Zhixing 50 kg cube satellite', 'form', 1, '19gq'],
   // no picture from a usable source; GCAT: Hope-OSCAR-68, XW-1
   ['xw-1-form', 'an amateur radio microsatellite', 'form', 1, 'rve'],
+  // the one craft
+  ['xw-3', 'XW-3 (CAS-9)', 'renders', 0, '12xu'],
+  // the one craft
+  ['cfosat', 'CFOSAT', 'renders', 0, 'xou'],
+  // no picture from a usable source; the four share bus and size (GCAT)
+  ['lkw-form', 'an LKW land-survey satellite', 'form', 1, 'x7e 1a 1u 2i'],
+  // no picture from a usable source; GCAT names 2024-094A to D Beijing-3C 01 to 04, one bus and size
+  ['beijing-3c-form', 'a Beijing-3C imaging satellite', 'form', 1, '1a59 1 1 1'],
+  // no picture from a usable source; the four share bus and size (GCAT)
+  ['tianhui-5-form', 'a Tianhui-5 mapping satellite', 'form', 1, '18wn 2 1ju 1'],
+  // no picture from a usable source; the pair share bus and size (GCAT)
+  ['tianhui-4-form', 'a Tianhui-4 satellite', 'form', 1, '130s 1'],
+  // no picture from a usable source; the five share bus and size (GCAT)
+  ['gjz-form', 'a HIT flat-bus laser satellite', 'form', 1, '1c2a 1 1 1 1'],
   // models/cn-gov (familyroutes): end
 ];
