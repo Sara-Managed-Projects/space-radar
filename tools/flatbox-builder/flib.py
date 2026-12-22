@@ -176,6 +176,7 @@ def tracker_clear(m, c, n, up=(0, 0, 1), r=0.045, body_col="#1E2025", baffle_col
     m.add(label + "-baffle", "body", baffle_col, frustum(c + n * 0.12, c + n * 0.3, r * 0.95, r * 1.5, 12, caps=False))
     m.add(label + "-lens", "mirror", "#1A2230", disc(c + n * 0.12, n, r * 0.9, 10))
 
+FLUSH_TRACKER = False  # kept so the milcom-1 modules that set it still import; tracker() is flush for every model since main's own fix
 FLATBOX = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -223,7 +224,7 @@ def flush_cells(c, u, v, su, sv, cells, gap, bd):
 
 
 def array_wing(m, sgn, x0, n, plen, pw, cells, yoke=0.8, gap=0.05, cell_col="#2B4580", frame_col="#2A2D33", back_col="#3A3F48", line_col="#9AA3B2",
-               sada_col="#2A2D33", z=0.0, thick=0.03, label="panel", sada_r=0.13):
+               sada_col="#2A2D33", z=0.0, thick=0.03, label="panel", sada_r=0.13, flush=False):
     """One wing out of the +/-X face at x0: a drive, an A-frame yoke, then n panels each a dark frame round a field of cells (the cells
     on +Y), the cell field cut by light lines (`cells` = across, along). Returns the tip's x."""
     s = sgn
@@ -247,3 +248,31 @@ def array_wing(m, sgn, x0, n, plen, pw, cells, yoke=0.8, gap=0.05, cell_col="#2B
             m.add("hinge", "body", frame_col, merge([box((xs + s * (plen + gap / 2), 0, z + k * pw * 0.3), (gap + 0.02, thick * 1.4, 0.08)) for k in (-1, 1)]))
         xs += s * (plen + gap)
     return xs
+
+
+def flat_cells(c, u, v, su, sv, cells, gap, border):
+    """One flat face (centre c, spanning su along u and sv along v, facing u x v) cut into three NON-OVERLAPPING meshes: the border ring,
+    the cells (cells = (along u, along v)) and the lines between them. For a cell field with no layer over another (the no-coplanar rule)."""
+    c, u, v = V(c), unit(u), unit(v)
+    nu, nv = cells
+    iu, iv = su - 2 * border, sv - 2 * border
+    cu, cv = (iu - (nu + 1) * gap) / nu, (iv - (nv + 1) * gap) / nv
+    ring = merge([grid(c + v * (sv / 2 - border / 2), u, v, su, border), grid(c - v * (sv / 2 - border / 2), u, v, su, border),
+                  grid(c + u * (su / 2 - border / 2), u, v, border, iv), grid(c - u * (su / 2 - border / 2), u, v, border, iv)])
+    def cuts(span, n, cl):
+        xs, k = [-span / 2], []
+        x = -span / 2
+        for i in range(n):
+            x += gap; xs.append(x); k.append(False)
+            x += cl; xs.append(x); k.append(True)
+        xs.append(span / 2); k.append(False)
+        return xs, k
+    us, uk = cuts(iu, nu, cu)
+    vs, vk = cuts(iv, nv, cv)
+    cel, rest = [], []
+    for a in range(len(uk)):
+        for b in range(len(vk)):
+            w, h = us[a + 1] - us[a], vs[b + 1] - vs[b]
+            if w > 1e-9 and h > 1e-9:
+                (cel if uk[a] and vk[b] else rest).append(grid(c + u * (us[a] + w / 2) + v * (vs[b] + h / 2), u, v, w, h))
+    return ring, merge(cel), merge(rest)
