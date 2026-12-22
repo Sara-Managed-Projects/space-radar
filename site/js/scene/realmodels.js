@@ -2841,6 +2841,7 @@ export function loadRealModel(entry, { keepMaterials = false } = {}) {
             const row = kit.frames[entry.file];
             const q = row && kit.frameQuat ? kit.frameQuat(row) : null;
             if (q) out.userData.fileFrame = { law: row.law, q, ...(row.spinS > 0 && { spinS: row.spinS }), ...(row.cells != null && { cells: true }) };
+            out.userData.modelFile = entry.file; // data/safe.js holdExport(): an export finds a file not cleared for paid use by this
             return out;
           };
           if (keepMaterials) return resolve(framed(normalise(top)));
@@ -2848,7 +2849,7 @@ export function loadRealModel(entry, { keepMaterials = false } = {}) {
           // The map first, then the material: a body shown plain and then repainted would flash.
           // A map that does not arrive leaves the body in its class colour, as it was before.
           const done = (tex) => {
-            try { applyToon(scene, entry.colour, tex); resolve(normalise(scene)); }
+            try { applyToon(scene, entry.colour, tex); const out = normalise(scene); out.userData.modelFile = entry.file; resolve(out); }
             catch (err) { console.warn(`real model ${entry.file}: ${err.message}`); resolve(null); }
           };
           new THREE.TextureLoader().load(new URL(entry.map, TEXTURES).href, (tex) => {

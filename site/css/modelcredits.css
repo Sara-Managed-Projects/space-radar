@@ -1,0 +1,15 @@
+/* css/modelcredits.css -- the drawn model's credit and its open sources under the card's "Sources for this record"
+   (ui/modelcredits.js; the owner's licence rule of 22 Dec 2026). Fetched with the module (ui/latercss.js), never on a
+   first visit. Every credit is visible at the 13 px floor, never in a tooltip. */
+.sr-card__modelsources {
+  margin: 0 0 var(--sp-2);
+  padding: 0 0 0 var(--sp-4);
+  font-size: var(--sr-fs-sm);
+  line-height: 18px;
+  color: var(--sr-text-dim);
+}
+
+.sr-card__modelsources a {
+  color: var(--sr-text-soft);
+  text-decoration: underline;
+}

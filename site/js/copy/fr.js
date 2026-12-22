@@ -2085,6 +2085,10 @@ export const COPY = {
     "short": "Dans le noir : dans l’ombre de {planet} jusqu’à {time}, heure locale.",
     "shortLong": "Dans le noir : dans l’ombre de {planet}."
   },
+  "modelCredits": {
+    "line": "Modèle : {credit} · {licence}",
+    "sources": "Images et pages libres d’après lesquelles il a été dessiné ou avec lesquelles il a été comparé :",
+  },
   "frame": {
     "label": "Tourner avec",
     "title": "Activé, la caméra tourne avec ce monde : le même sol reste en vue. Désactivé, elle reste fixe par rapport aux étoiles."

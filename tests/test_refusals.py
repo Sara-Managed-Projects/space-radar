@@ -276,6 +276,11 @@ CASES: list[tuple[str, str, str, str]] = [
      "models.yaml", 'licence: "MIT (this project)", budget_tris: 1500', "budget_tris: 1500"),
     # --- a real model GENERATED FROM PHOTOGRAPHS (2026-10-12, public #938, internal spec 0064). Nobody
     # published such a mesh, so its row is the only place its sources can be, and each is refused when missing.
+    # --- the owner's licence rule (22 Dec 2026, scripts/model_licence.py): paid_ok is derived, and nothing not open is cited.
+    ("a model whose paid_ok disagrees with its licence (a no-licence file let into paid exports)",
+     "models.yaml", 'a faintly red hue.", paid_ok: false, paid_why: no-licence}', 'a faintly red hue.", paid_ok: true, paid_why: no-licence}'),
+    ("a model row that cites Gunter's Space Page outside the shrinking baseline",
+     "models.yaml", '3D Models/Polar Operational Environmental Satellite (POES)"', '3D Models/Polar Operational Environmental Satellite (POES); compared with space.skyrocket.de"'),
     ("a generated model's kind is a word the checker does not know",
      "models.yaml", "class: station, kind: derived-from-images,", "class: station, kind: scanned,"),
     ("a model row carries the generated-model fields and does not say it is one",
