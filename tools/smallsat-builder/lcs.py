@@ -32,7 +32,8 @@ import calsphere  # noqa: E402
 
 FILE = "lincoln-calibration-sphere"
 
-ALU = "#CDD2D8"        # mirror-polished aluminium (the app's mirror role)
+ALU = "#B8BEC6"        # polished aluminium, opaque: a structure part of a light grey, which the app draws as bare metal
+                       # (pbr.js bare-metal). Not the mirror role: in a black sky that drew it as a glass bubble.
 SEAM = "#8E959E"       # the girth seam and its ring of screw heads
 
 R = 1.12 / 2
@@ -41,5 +42,5 @@ SEAM_W = 0.008
 
 def build():
     m = Model("lincoln-calibration-sphere")
-    calsphere.ball(m, R, 30, 48, ALU, seam=SEAM, seam_w=SEAM_W, role="mirror", seam_role="body")
+    calsphere.ball(m, R, 30, 48, ALU, seam=SEAM, seam_w=SEAM_W, role="body", seam_role="body")
     return m
