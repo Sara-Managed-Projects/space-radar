@@ -2,7 +2,7 @@
 (four, the long fairing), one builder, three files, each built to the height of its row in registry/rockets.yaml, +Y up the vehicle, the
 BE-4 exits on y = 0.
 
-  python3 vulcan.py <outdir> [vulcan-vc2s|vulcan-vc4s|vulcan-vc4l]   writes <variant>-launch.json
+  python3 vulcan.py <outdir> [vulcan-vc2s|vulcan-vc4s|vulcan-vc4l|vulcan-vc6l]   writes <variant>-launch.json
 
 PUBLISHED (rockets.yaml `vulcan-vc2s`/`vulcan-vc4s`; Wikipedia "Vulcan Centaur", read 2026-12-21, citing ULA's poster and the
 Northrop Grumman propulsion catalogue): 61.6 m with the standard fairing and 67.3 m with the long one, whose length is 21.3 m
@@ -54,6 +54,7 @@ VARIANTS = {             # boosters' azimuths, total height
     "vulcan-vc2s": ((0, 180), TOTAL),
     "vulcan-vc4s": ((35, 145, 215, 325), TOTAL),
     "vulcan-vc4l": ((35, 145, 215, 325), TOTAL_LONG),
+    "vulcan-vc6l": ((325, 0, 35, 145, 180, 215), TOTAL_LONG),   # six GEM 63XL, three each side of the raceways (ours)
 }
 
 WHITE = "#EDEEF0"
@@ -212,7 +213,7 @@ def centaur(seg):
         s.pad("centaur-box", y0 + 2.7, a, RC + 0.05, (0.7, 0.55, 0.12), "#E1E3E5")
     s.pad("centaur-dome-cover", y0 + 3.4, 70, RC + 0.05, (0.35, 0.55, 0.25), "#E3E5E7")
     s.ring("fwd-ring", Y_FAIRING - 1.35, RC, 0.1, GOLD, lift=0.02, seg=seg)
-    s.barrel("fwd-skirt", Y_FAIRING - 1.3, Y_FAIRING, RC, RIB, seg=seg, stringers=48, stringer_col="#C4C8CC", stringer_h=0.03, stringer_w=0.06)
+    s.barrel("fwd-skirt", Y_FAIRING - 1.29, Y_FAIRING - 0.01, RC, RIB, seg=seg, stringers=48, stringer_col="#C4C8CC", stringer_h=0.03, stringer_w=0.06)
     return s
 
 
@@ -228,7 +229,7 @@ def fairing(seg, total):
         strip = [rod(nrm * (ra + 0.01) + V(0, base + ya, 0), nrm * (rb + 0.01) + V(0, base + yb, 0), 0.018, 4)
                  for (ya, ra), (yb, rb) in zip(pts[:-1], pts[1:])]
         s.body("fairing-seam", "#B6BABF", merge(strip))
-    s.ring("fairing-base-ring", base + 0.1, RC + 0.03, 0.2, GOLD, lift=0.01, seg=seg)
+    s.ring("fairing-base-ring", base + 0.11, RC + 0.03, 0.2, GOLD, lift=0.01, seg=seg)   # 1 cm clear of the skirt's stringers (coplanar.py)
     for a in range(0, 360, 20):
         s.pad("fairing-vent", base + 0.9, a + 10, RC + 0.03, (0.08, 0.2, 0.03), "#4F5359")
     return s
@@ -260,13 +261,15 @@ def booster(az, seg):
 
 def build(variant, seg=48):
     azs, total = VARIANTS[variant]
+    if len(azs) == 6:            # six boosters: the Centaur and fairing at 32 sides keeps the file under the 20000-triangle cap
+        seg = min(seg, 32)
     veh = Vehicle(variant + "-launch")
     veh.add("first-stage", first_stage(seg, 90), (0.0, 16.0, 0.0))
     veh.add("centaur", centaur(seg), (0.0, 40.0, 0.0))
     veh.add("fairing", fairing(seg, total), (0.0, Y_FAIRING + 6.0, 0.0))
     for k, az in enumerate(azs):
         rh = V(math.cos(math.radians(az)), 0, math.sin(math.radians(az)))
-        veh.add("booster-%s" % "abcd"[k], booster(az, 24 if len(azs) == 2 else 16), tuple((rh * B_DIST + V(0, 11.0, 0)).tolist()))
+        veh.add("booster-%s" % "abcdef"[k], booster(az, 24 if len(azs) == 2 else 16 if len(azs) == 4 else 14), tuple((rh * B_DIST + V(0, 11.0, 0)).tolist()))
     return veh
 
 

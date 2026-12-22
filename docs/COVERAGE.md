@@ -24,16 +24,16 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | catalogues | 6 | 110 193 |
 | other_light | 4 | 4 |
 | sites | 63 | 63 |
-| real_models | 790 | 790 |
+| real_models | 840 | 840 |
 | model_kinds | 52 | 52 |
 | small_bodies | 22 | 22 |
 | probes | 52 | 52 |
 | reentries | 3 | 3 |
-| rockets | 71 | 71 |
+| rockets | 84 | 84 |
 | oddities | 8 | 8 |
 | weather | 23 | 23 |
 | layers | 40 | 40 |
-| **all** | **1742** | **111 929** |
+| **all** | **1805** | **111 992** |
 
 | class | records | renderer | honesty (default) | heroes |
 |---|---:|---|---|---|
@@ -50,7 +50,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | [ASTEROID](#asteroid) | 39 | `models.js`, `realmodels.js`, `glyphs.js`, `kepler.js`, `moonshape.js` | modelled | - |
 | [COMET](#comet) | 9 | `models.js`, `glyphs.js`, `kepler.js` | modelled | - |
 | [ARTIFICIAL_SATELLITE](#artificial_satellite) | 647 | `sgp4.js`, `glyphs.js`, `realmodels.js`, `models.js` | measured | - |
-| [LAUNCH_AND_ROCKET](#launch_and_rocket) | 152 | `models.js`, `ascent.js`, `realmodels.js` | illustrative | - |
+| [LAUNCH_AND_ROCKET](#launch_and_rocket) | 215 | `models.js`, `ascent.js`, `realmodels.js` | illustrative | - |
 | [SPACE_PROBE](#space_probe) | 97 | `sampled.js`, `realmodels.js`, `models.js`, `glyphs.js` | measured | - |
 | [LANDING_SITE](#landing_site) | 86 | `models.js`, `realmodels.js`, `shadow.js` | measured | - |
 | [EXOPLANET](#exoplanet) | 185 | `systems.js`, `systemextras.js`, `exoface.js`, `exostage.js` | modelled | - |
@@ -84,7 +84,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 
 **Unresolved records: 0.** Every record has one class.
 
-Honesty over the 1742 records: 424 measured, 727 modelled, 591 illustrative.
+Honesty over the 1805 records: 424 measured, 777 modelled, 604 illustrative.
 
 ## The classes
 
@@ -309,11 +309,11 @@ Honesty over the 1742 records: 424 measured, 727 modelled, 591 illustrative.
 - **Measured, modelled or reconstructed:** Measured: the pad, the time, the vehicle's dimensions. Illustrative: the ascent arc (the real track is not published; the launches layer says so) and the procedural rocket's details.
 - **Rights:** LL2 free to 15 requests an hour, no published licence; NASA models free and without copyright; facts cited.
 - **What is missing is tracked in:** #867 (a real launch replayed on its event clock)
-- **Records (152):**
+- **Records (215):**
   - sites (4): `saturn-v-lc-39a`, `shuttle-lc-39b`, `baikonur-site-1`, `spacex-slc-40`
-  - real_models (72): `saturn-v`, `shuttle-stack`, `shuttle-sts-stack`, `shuttle-orbiter`, `shuttle-rms`, `delta2-stage`, `atlas5-centaur`, `centaur-d`, `falcon9-stage2`, `falcon9-stage1`, `falcon9-upper`, `h2a-stage2`, `pslv-ps4`, `kosmos3m-stage2`, `zenit2-stage2`, `tsyklon3-stage3`, `cz2c-stage2`, `cz2d-stage2`, `fregat`, `cz4-stage3`, `blok-dm`, `breezem-core`, `ariane5-esca`, `molniya-blok-l`, `ius-stage1`, `ius-stage2`, `titan-transtage`, `dcss-4m`, `dcss-5m`, `cz3-stage3`, `electron-kick`, `ariane5-eps`, `pegasus-stage3`, `cz6a-stage2`, `cz8a-stage2`, `thor-ablestar`, `star48b-pamd`, `delta-p-stage`, `altair-x258`, `fw4d`, `star37e`, `cz12-stage2`, `r7-8k72k`, `sls-block1`, `vostok-blok-e`, `sls-launch`, `falcon9-launch`, `falcon-heavy-launch`, `starship-launch`, `new-glenn-launch`, `long-march-5-launch`, `electron-launch`, `long-march-2c-launch`, `long-march-2d-launch`, `long-march-3b-launch`, `ariane-62-launch`, `ariane-64-launch`, `vulcan-vc2s-launch`, `vulcan-vc4s-launch`, `h3-22-launch`, `h3-30-launch`, `soyuz-2-fregat-launch`, `vulcan-vc4l-launch`, `ariane-62-block-2-launch`, `ariane-64-block-2-launch`, `h3-24-launch`, `long-march-4b-launch`, `long-march-2f-launch`, `long-march-6a-launch`, `long-march-6c-launch`, `long-march-8a-launch`, `long-march-12-launch`
+  - real_models (122): `saturn-v`, `shuttle-stack`, `shuttle-sts-stack`, `shuttle-orbiter`, `shuttle-rms`, `delta2-stage`, `atlas5-centaur`, `centaur-d`, `falcon9-stage2`, `falcon9-stage1`, `falcon9-upper`, `h2a-stage2`, `pslv-ps4`, `kosmos3m-stage2`, `zenit2-stage2`, `tsyklon3-stage3`, `cz2c-stage2`, `cz2d-stage2`, `fregat`, `cz4-stage3`, `blok-dm`, `breezem-core`, `ariane5-esca`, `molniya-blok-l`, `ius-stage1`, `ius-stage2`, `titan-transtage`, `dcss-4m`, `dcss-5m`, `cz3-stage3`, `electron-kick`, `ariane5-eps`, `pegasus-stage3`, `cz6a-stage2`, `cz8a-stage2`, `thor-ablestar`, `star48b-pamd`, `delta-p-stage`, `altair-x258`, `fw4d`, `star37e`, `cz12-stage2`, `r7-8k72k`, `sls-block1`, `vostok-blok-e`, `sls-launch`, `falcon9-launch`, `falcon-heavy-launch`, `starship-launch`, `new-glenn-launch`, `long-march-5-launch`, `electron-launch`, `long-march-2c-launch`, `long-march-2d-launch`, `long-march-3b-launch`, `ariane-62-launch`, `ariane-64-launch`, `vulcan-vc2s-launch`, `vulcan-vc4s-launch`, `h3-22-launch`, `h3-30-launch`, `soyuz-2-fregat-launch`, `vulcan-vc4l-launch`, `ariane-62-block-2-launch`, `ariane-64-block-2-launch`, `h3-24-launch`, `long-march-4b-launch`, `long-march-2f-launch`, `long-march-6a-launch`, `long-march-6c-launch`, `long-march-8a-launch`, `long-march-12-launch`, `atlas-v-n22-launch`, `pslv-xl-launch`, `pslv-ca-launch`, `lvm3-launch`, `atlas-v-551-launch`, `gslv-mk2-launch`, `sslv-launch`, `vega-c-launch`, `eris-block-1-launch`, `zero-launch`, `stoke-nova-launch`, `long-march-10a-launch`, `astra-rocket-4-launch`, `gaganyaan-tv-d1-launch`, `callisto-launch`, `hyimpulse-sl1-launch`, `neutron-launch`, `terran-r-launch`, `spectrum-launch`, `long-march-10-launch`, `gravity-1-launch`, `gravity-2-launch`, `kinetica-1-launch`, `hyperbola-3-launch`, `nebula-1-launch`, `themis-launch`, `hanbit-nano-launch`, `orbex-prime-launch`, `skyrora-xl-launch`, `rfa-one-launch`, `latitude-zephyr-launch`, `maia-launch`, `miura-5-launch`, `epsilon-s-launch`, `kuaizhou-1a-launch`, `kuaizhou-11-launch`, `ceres-1-launch`, `zhuque-2-launch`, `zhuque-2e-launch`, `long-march-5b-launch`, `long-march-12a-launch`, `nuri-launch`, `vulcan-vc6l-launch`, `delta-iv-heavy-launch`, `proton-m-launch`, `angara-a5-launch`, `angara-12-launch`, `minotaur-i-launch`, `minotaur-iv-launch`, `firefly-alpha-launch`
   - model_kinds (3): `rocket-upper-stage`, `rocket-spent-stage`, `pad-generic`
-  - rockets (71): `falcon-9`, `falcon-heavy`, `ariane-62`, `ariane-62-block-2`, `ariane-64`, `ariane-64-block-2`, `ariane-6`, `electron`, `neutron`, `spectrum`, `starship`, `soyuz-2`, `soyuz-2-1b-fregat`, `vulcan`, `vulcan-vc2s`, `vulcan-vc4s`, `vulcan-vc4l`, `vulcan-vc6l`, `vega-c`, `vega`, `atlas-v`, `h3`, `h3-24`, `h3-22`, `h3-30`, `sls`, `new-glenn`, `firefly-alpha`, `terran-r`, `pslv`, `pslv-ca`, `gslv-mk2`, `lvm3`, `long-march-2d`, `long-march-2c`, `long-march-3b`, `long-march-4b`, `long-march-6a`, `long-march-6c`, `long-march-12`, `long-march-2f`, `long-march-5`, `long-march-5b`, `long-march-8a`, `long-march-10`, `long-march-12a`, `nuri`, `themis`, `hanbit-nano`, `angara-12`, `minotaur-iv`, `delta-iv-heavy`, `proton-m`, `angara-a5`, `zhuque-2e`, `gravity-1`, `gravity-2`, `kinetica-1`, `kuaizhou-1a`, `minotaur-i`, `orbex-prime`, `skyrora-xl`, `rfa-one`, `latitude-zephyr`, `nebula-1`, `maia`, `miura-5`, `epsilon-s`, `sslv`, `hyperbola-3`, `small-commercial-orbital`
+  - rockets (84): `falcon-9`, `falcon-heavy`, `ariane-62`, `ariane-62-block-2`, `ariane-64`, `ariane-64-block-2`, `ariane-6`, `electron`, `neutron`, `spectrum`, `starship`, `soyuz-2`, `soyuz-2-1b-fregat`, `vulcan`, `vulcan-vc2s`, `vulcan-vc4s`, `vulcan-vc4l`, `vulcan-vc6l`, `vega-c`, `vega`, `atlas-v-551`, `atlas-v`, `h3`, `h3-24`, `h3-22`, `h3-30`, `sls`, `new-glenn`, `firefly-alpha`, `terran-r`, `pslv-xl`, `pslv`, `pslv-ca`, `gslv-mk2`, `lvm3`, `long-march-2d`, `long-march-2c`, `long-march-3b`, `long-march-4b`, `long-march-6a`, `long-march-6c`, `long-march-12`, `long-march-2f`, `long-march-5`, `long-march-5b`, `long-march-8a`, `long-march-10`, `long-march-12a`, `nuri`, `themis`, `hanbit-nano`, `angara-12`, `minotaur-iv`, `delta-iv-heavy`, `proton-m`, `angara-a5`, `kuaizhou-11`, `ceres-1`, `zhuque-2`, `zhuque-2e`, `gravity-1`, `gravity-2`, `kinetica-1`, `kuaizhou-1a`, `minotaur-i`, `orbex-prime`, `skyrora-xl`, `rfa-one`, `latitude-zephyr`, `nebula-1`, `maia`, `miura-5`, `epsilon-s`, `sslv`, `hyperbola-3`, `eris-block-1`, `zero`, `stoke-nova`, `long-march-10a`, `astra-rocket-4`, `gaganyaan-tv-d1`, `callisto`, `hyimpulse-sl1`, `small-commercial-orbital`
   - layers (2): `launches`, `ground-sites`
 
 ### SPACE_PROBE
