@@ -425,17 +425,8 @@ export const FAMILIES = [
   ['apex-aries', 'a satellite on the Aries bus (Apex)', 'dimensions', 1, '19mh 8am'],
   ['astrosat-1000', 'an Astrosat-1000 imaging satellite', 'form', 1, 'x6l js 2ph'],
   ['aist-2t', 'a Russian AIST-2T stereo imaging satellite', 'form', 1, '1fw5 1'],
-  // big-2 (2026-12-22): Chinese craft of 200 kg and more still generic; all forms
-  ['zy-2c', 'a Chinese reconnaissance satellite (ZY-2)', 'form', 1, 'lyu'],
-  ['hongyun-1', 'a Chinese broadband test satellite (Hongyun-1)', 'form', 1, 'xun'],
-  ['yinhe-1', 'a Chinese LEO broadband test satellite (Yinhe-1)', 'form', 1, 'yqo'],
-  ['yinhe-flat', 'a Chinese flat-panel broadband test satellite (Galaxy Space)', 'form', 1, '18b4'],
-  ['sast-test-500', 'a Chinese SAST experimental satellite', 'form', 1, '17bx'],
-  ['cast3000e-test', 'a Chinese CAST-3000E experimental satellite', 'form', 1, '11or'],
+  // big-2 (2026-12-22): CHASE to its overview paper's pictures (replaces the chase-form route)
   ['chase', 'CHASE (Xihe)', 'dimensions', 0, '121w'],
-  ['sdgsat-1', 'a Chinese Earth-science satellite (SDGSAT-1)', 'form', 1, '123v'],
-  ['tecms', 'a Chinese technology test satellite (TECMS)', 'form', 1, '155u'],
-  ['beijing-3b', 'a Chinese commercial imaging satellite (Beijing-3B)', 'form', 1, '15cj'],
   ['okean-o', 'Okean-O', 'dimensions', 0, 'jyc'],
   ['helios-1', 'Helios 1', 'dimensions', 0, 'k1l'],
   // models-families-10: begin -- forge #174, the families' tenth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22
