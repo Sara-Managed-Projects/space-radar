@@ -79,10 +79,14 @@ const orbit = { meanMotion: 1.0027, eccentricity: 0.0002, inclinationDeg: 0.05 }
 const rec = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad, ...orbit } });
 const BY = { gcat: 'GCAT', gunter: 'Gunter\u2019s Space Page', wikipedia: 'Wikipedia', wikidata: 'Wikidata' };
 const busOf = new Map(buses.map((b) => [b.id, b]));
-let ssl = 0; let named = 0;
+let ssl = 0; let named = 0; let mine = 0;
 for (const s of sats) {
   const got = realModelFor(rec(s.norad, s.name));
   if (OWN.has(s.norad)) { check(got && got.file === OWN.get(s.norad), `${s.name} (${s.norad}): has a model of its own (${OWN.get(s.norad)}), got ${got && got.file}`); continue; }
+  // models-milcom-6: a number with a file of its own, routed by number (realmodels.js or data/familyroutes.js: GSSAP's USA 324 and 325 on
+  // GEOStar-1), wears that file; the bus table is for the craft that have none
+  const own = REAL_MODELS.norad[s.norad];
+  if (own && own.file && !/^bus-/.test(own.file) && got && got.file === own.file) { mine += 1; continue; }
   // b200-m4-buses: begin -- a drawn family's row wears its file (a `stand_in` row keeps the stand-in and names its bus, below)
   if (drawn.has(s.bus) && !s.stand_in) {
     const b = drawn.get(s.bus);

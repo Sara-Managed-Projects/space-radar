@@ -135,6 +135,22 @@ export const FAMILIES = [
   // its own render on Gunter zx-9 (Spacebus-4000C2); GCAT S33051 THALES Spacebus 4000C1
   ['zhongxing-9', 'Zhongxing-9 (ChinaSat 9)', 'renders', 0, 'pi3'],
   // models/cn-gov (familyroutes): end
+  // models-milcom-6: GCAT and the Space Force fact sheet: Milstar Block I (Lockheed Martin); USA 115 is Milstar-1 2 (DFS-2), the only Block I left in the catalogue copy
+  ['milstar-1', 'Milstar Block I', 'dimensions', 0, 'iao'],
+  // models-milcom-6: Block II (the MDR payload): USA 157, 164, 169 are Milstar-2 2, 3, 4 (GCAT; the catalogue names say so)
+  ['milstar-2', 'Milstar Block II', 'dimensions', 0, 'km3 cl f3'],
+  // models-milcom-6: GCAT DSCS III B13, B11, A3, B6 (one design, drawn alike: the flown craft all wear the white lens shields)
+  ['dscs-3', 'DSCS III', 'dimensions', 0, 'jaz 178 v0 54'],
+  // models-milcom-6: GCAT and Gunter: GSSAP 4, 5, 6 (Orbital ATK / Northrop Grumman GEOStar-1); 41745 is USA 271, 51280/51281 USA 324/325
+  ['gssap', 'GSSAP', 'renders', 0, 'w7l 7cv 1'],
+  // models-milcom-6: Telesat's Phase 1 LEO test satellite (SSTL-42), CelesTrak 'LEO 1 (LEO VANTAGE 1)'
+  ['telesat-leo-vantage-1', 'Telesat LEO Vantage 1', 'dimensions', 0, 'x9l'],
+  // models-milcom-6: Telesat LEO 3 (SFL DEFIANT, 2023), CelesTrak 'LEO 3'
+  ['telesat-leo-3', 'Telesat LEO 3', 'dimensions', 0, '18a8'],
+  // models-milcom-6: Impulse Space Mira, the fixed-array form: CelesTrak 'LEO EXPRESS 1' and '2' (Impulse's mission pages)
+  ['impulse-mira', 'Impulse Space Mira', 'dimensions', 0, '18zh 3dg'],
+  // models-milcom-6: Impulse Space Mira, the upgraded form with deployable wings: 'LEO EXPRESS 3' and '4' (Impulse's upgrade page; Gunter lists 3 and 4 together)
+  ['impulse-mira-2', 'Impulse Space Mira (upgraded)', 'renders', 0, '1fgf qkc'],
   // models-milcom-1: begin -- the military and government families' first pass (registry/models.yaml rows of the same ids)
   // SDA Tranche 1 Transport Layer by York Space Systems (LX-CLASS bus): CelesTrak's PRAETORIAN SDA_6nn (2025-203) and SDA_5nn (2026-163); GCAT maker York
   ['sda-t1tl-york', 'SDA Tranche 1 Transport Layer (York)', 'dimensions', 0, '1el9 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 qlm 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1'],
