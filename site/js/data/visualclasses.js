@@ -849,7 +849,15 @@ export const VISUAL_CLASSES = [
 "zhuque-2e-launch",
 "long-march-5b-launch",
 "long-march-12a-launch",
-"nuri-launch"
+"nuri-launch",
+"vulcan-vc6l-launch",
+"delta-iv-heavy-launch",
+"proton-m-launch",
+"angara-a5-launch",
+"angara-12-launch",
+"minotaur-i-launch",
+"minotaur-iv-launch",
+"firefly-alpha-launch"
 ],
 "model_kinds": [
 "rocket-upper-stage",

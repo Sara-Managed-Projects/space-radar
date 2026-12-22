@@ -640,7 +640,11 @@ export const ROCKETS = [
       "pattern": "twin"
     },
     "livery": "unknown",
-    "class": "measured"
+    "class": "measured",
+    "model": "vulcan-vc6l-launch",
+    "model_names": [
+      "Vulcan VC6L"
+    ]
   },
   {
     "id": "vega-c",
@@ -1016,7 +1020,11 @@ export const ROCKETS = [
       "body": "#EEF2F7",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "firefly-alpha-launch",
+    "model_names": [
+      "Firefly Alpha Block 2"
+    ]
   },
   {
     "id": "terran-r",
@@ -1799,8 +1807,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "angara-12-launch",
+    "model_names": [
+      "Angara 1.2"
+    ]
   },
   {
     "id": "minotaur-iv",
@@ -1829,8 +1844,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "minotaur-iv-launch",
+    "model_names": [
+      "Minotaur IV"
+    ]
   },
   {
     "id": "delta-iv-heavy",
@@ -1863,7 +1885,11 @@ export const ROCKETS = [
       "body": "#C96A2E",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "delta-iv-heavy-launch",
+    "model_names": [
+      "Delta IV Heavy"
+    ]
   },
   {
     "id": "proton-m",
@@ -1890,8 +1916,15 @@ export const ROCKETS = [
       "count": 6,
       "pattern": "ring"
     },
-    "livery": "unknown",
-    "class": "inferred"
+    "livery": {
+      "body": "#C3C8CE",
+      "class": "measured"
+    },
+    "class": "inferred",
+    "model": "proton-m-launch",
+    "model_names": [
+      "Proton-M"
+    ]
   },
   {
     "id": "angara-a5",
@@ -1917,8 +1950,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "angara-a5-launch",
+    "model_names": [
+      "Angara A5"
+    ]
   },
   {
     "id": "kuaizhou-11",
@@ -2198,8 +2238,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#6F7458",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "minotaur-i-launch",
+    "model_names": [
+      "Minotaur I"
+    ]
   },
   {
     "id": "orbex-prime",

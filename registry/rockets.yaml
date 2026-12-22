@@ -371,6 +371,8 @@ rockets:
     engines: {count: 2, pattern: twin}
     livery: unknown
     class: measured
+    model: vulcan-vc6l-launch    # internal #409, seventh batch: tools/launch-builder/vulcan.py
+    model_names: ["Vulcan VC6L"]
     source: "Wikipedia Vulcan Centaur; Space.com on GEM 63XL; ULA rocket card. VC6L is the tallest and most powerful configuration"
 
   - id: vega-c
@@ -549,6 +551,8 @@ rockets:
     engines: {count: 4, pattern: quad}
     livery: {body: "#EEF2F7", class: measured}
     class: measured
+    model: firefly-alpha-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Firefly Alpha Block 2"]
     source: "Firefly Aerospace, Alpha Block II announcement for Flight 8 (13 Jan 2026): the length increases 'from approximately 97 feet to 104 feet'. 31.7 m is 104 ft. Alpha PUG 5.2, Table 1, for the 2.2 m maximum diameter and the four Reaver; NASASpaceflight, Aug 2026, on Block 2 going WHITE as part of an upgraded thermal protection system"
     note: "PUG 5.2's 29.48 m (96.7 ft) is BLOCK 1 and is the number this row used to carry -- 2.2 m short, and across the size band the card reads out. The 7 ft stretch is the first stage; the 2.2 m maximum diameter is unchanged. Block 1 was black carbon fibre with a phoenix motif; Block 2 is white, and every Alpha in the feed is a Block 2. Wikipedia's 1.82 m is the tank body, not the 2.2 m maximum."
 
@@ -932,8 +936,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: angara-12-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Angara 1.2"]
     source: "Wikipedia Angara (rocket family): Angara 1.2 is 41.5 m on one 2.9 m URM-1 with a single RD-191"
 
   - id: minotaur-iv
@@ -946,8 +952,10 @@ rockets:
     top: {kind: fairing, dia_m: 2.34}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: minotaur-iv-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Minotaur IV"]
     source: "Wikipedia Minotaur IV: 23.88 m, 2.34 m, four all-solid stages (Peacekeeper SR-118/SR-119/SR-120 plus Orion 38), 2.34 m carbon fairing"
 
   # ---- in the registry for completeness, and declared as absent from the feed ----------
@@ -964,6 +972,8 @@ rockets:
     engines: {count: 1, pattern: single}
     livery: {body: "#C96A2E", class: measured}
     class: measured
+    model: delta-iv-heavy-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Delta IV Heavy"]
     source: "Wikipedia Delta IV Heavy: 70.7 m, 15.3 m across, three RS-68A one per common booster core, orange foam insulation"
 
   - id: proton-m
@@ -977,8 +987,10 @@ rockets:
     top: {kind: fairing, dia_m: 4.35}
     boosters: {shape: flared_base, count: 6, dia_m: 1.65}
     engines: {count: 6, pattern: ring}
-    livery: unknown
+    livery: {body: "#C3C8CE", class: measured}
     class: inferred
+    model: proton-m-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Proton-M"]
     source: "Wikipedia Proton-M: 58.2 m, 4.1 m upper body, 7.4 m maximum diameter, six outboard tanks each with its own RD-275M, 4.35 m fairing"
     note: "the outboard tank diameter is not published; 1.65 m is arithmetic from the 7.4 m maximum across and the 4.1 m body, which is why the row is inferred. The flared six-lobed base is unique to Proton."
 
@@ -993,8 +1005,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: liquid_core_clone, count: 4, dia_m: 2.9}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: angara-a5-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Angara A5"]
     source: "Wikipedia Angara (rocket family): 55.4 m, 8.86 m span, four URM-1 modules identical to the core, one RD-191 each"
 
   - id: kuaizhou-11
@@ -1144,8 +1158,10 @@ rockets:
     top: {kind: fairing, dia_m: 1.67}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#6F7458", class: measured}
     class: measured
+    model: minotaur-i-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Minotaur I"]
     source: "Wikipedia Minotaur I: 19.21 m, 1.67 m, Minuteman II M55A1 and SR19 under Orion 50XL and Orion 38"
 
   # ---- Release 1.8.0: nine launchers that were in the feed with no row. Each row is from ONE page,
