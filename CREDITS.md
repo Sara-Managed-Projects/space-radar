@@ -779,6 +779,11 @@ than counted by hand.
 | `moon-helene.glb` | Shape model: Thomas, P., Joseph, J. and Ansty, T. (2018), Saturn Small Moon Shape Models V1.0, NASA Planetary Data System, doi:10.26033/ewy3-jy61, from Cassini ISS images. Source: https://sbn.psi.edu/pds/shape-models/ (the OBJ copy of the plate model). Licence: public domain (NASA PDS data; CC0 under NASA's science data policy) | Helene, Saturn | 79 KB |
 | `moon-hyperion.glb` | Shape model: Thomas, P., Joseph, J. and Ansty, T. (2018), Saturn Small Moon Shape Models V1.0, NASA Planetary Data System, doi:10.26033/ewy3-jy61, from Cassini ISS images. Source: https://sbn.psi.edu/pds/shape-models/ (the OBJ copy of the plate model). Licence: public domain (NASA PDS data; CC0 under NASA's science data policy) | Hyperion, Saturn | 79 KB |
 <!-- 0079 B2: end -->
+<!-- models/layers-3: begin -->
+| `moon-phoebe.glb` | Shape model: Gaskell, R. W., Phoebe shape model (the 64q version), NASA Planetary Data System (Small Bodies Node), from Cassini ISS images of the June 2004 flyby. Source: https://sbn.psi.edu/pds/shape-models/ (the OBJ copy of the plate model). Licence: public domain (NASA PDS data; CC0 under NASA's science data policy) | Phoebe, Saturn | 100 KB |
+| `asteroid-pallas.glb` | Shape model: Marsset, M. et al. (2020), The violent collisional history of aqueously evolved (2) Pallas, Nature Astronomy 4, 569-576, from VLT/SPHERE adaptive-optics images and light curves. Source: DAMIT (Durech, Sidorin and Kaasalainen 2010, A&A 513, A46), https://damit.cuni.cz/projects/damit/, asteroid model 4395. Licence: CC BY 4.0 | 2 Pallas | 18 KB |
+| `asteroid-phaethon.glb` | Shape model: Hanus, J. et al. (2016), A&A 592, A34, and Hanus, J. et al. (2018), A&A 620, L8, a convex model from light curves. Source: DAMIT (Durech, Sidorin and Kaasalainen 2010, A&A 513, A46), https://damit.cuni.cz/projects/damit/, asteroid model 4394. Licence: CC BY 4.0 | 3200 Phaethon | 13 KB |
+<!-- models/layers-3: end -->
 
 **The shapes of Phobos and Deimos** are not `.glb` files: `site/js/data/moonshapes.js` holds a radius
 every 5 degrees for each, which `site/js/scene/moonshape.js` bends the moon's sphere to

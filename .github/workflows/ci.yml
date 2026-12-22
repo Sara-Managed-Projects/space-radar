@@ -906,6 +906,8 @@ jobs:
         run: node tests/test_moon_hero_gate.mjs
       - name: An asteroid or a minor moon with no shape of its own is one of six kinds of small body, in its albedo's grey (collection A1)
         run: node tests/test_small_bodies.mjs
+      - name: Phoebe, Pallas and Phaethon wear their published shapes, routed by name from a table off the boot graph (models/layers-3)
+        run: node tests/test_small_shapes.mjs
       - name: The selected small body alone gets a faint rim floor; the unselected stay albedo-dark (collection A1 follow-up)
         run: node tests/test_hero_lift.mjs
       - name: A fragment drawn as one kind of piece its parent would leave, tumbling (collection D1, debris)

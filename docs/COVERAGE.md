@@ -24,7 +24,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | catalogues | 6 | 110 193 |
 | other_light | 4 | 4 |
 | sites | 63 | 63 |
-| real_models | 566 | 566 |
+| real_models | 569 | 569 |
 | model_kinds | 52 | 52 |
 | small_bodies | 22 | 22 |
 | probes | 52 | 52 |
@@ -33,7 +33,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | oddities | 8 | 8 |
 | weather | 23 | 23 |
 | layers | 40 | 40 |
-| **all** | **1518** | **111 705** |
+| **all** | **1521** | **111 708** |
 
 | class | records | renderer | honesty (default) | heroes |
 |---|---:|---|---|---|
@@ -43,11 +43,11 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | [ICE_GIANT](#ice_giant) | 7 | `worlds.js`, `worldweather.js` | measured | - |
 | [RINGS](#rings) | 1 | `worlds.js`, `ringgrains.js` | modelled | - |
 | [VOLCANIC_MOON](#volcanic_moon) | 1 | `worlds.js` | measured | - |
-| [ICY_MOON](#icy_moon) | 27 | `worlds.js` | measured | - |
+| [ICY_MOON](#icy_moon) | 28 | `worlds.js` | measured | - |
 | [TITAN](#titan) | 2 | `worlds.js`, `atmosphere.js` | measured | - |
 | [AIRLESS_MOON](#airless_moon) | 13 | `worlds.js`, `tiles.js`, `moonshape.js` | measured | - |
 | [DWARF_PLANET](#dwarf_planet) | 9 | `worlds.js`, `glyphs.js`, `models.js`, `dwarfs.js` | measured | - |
-| [ASTEROID](#asteroid) | 37 | `models.js`, `realmodels.js`, `glyphs.js`, `kepler.js`, `moonshape.js` | modelled | - |
+| [ASTEROID](#asteroid) | 39 | `models.js`, `realmodels.js`, `glyphs.js`, `kepler.js`, `moonshape.js` | modelled | - |
 | [COMET](#comet) | 9 | `models.js`, `glyphs.js`, `kepler.js` | modelled | - |
 | [ARTIFICIAL_SATELLITE](#artificial_satellite) | 426 | `sgp4.js`, `glyphs.js`, `realmodels.js`, `models.js` | measured | - |
 | [LAUNCH_AND_ROCKET](#launch_and_rocket) | 152 | `models.js`, `ascent.js`, `realmodels.js` | illustrative | - |
@@ -84,7 +84,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 
 **Unresolved records: 0.** Every record has one class.
 
-Honesty over the 1518 records: 421 measured, 666 modelled, 431 illustrative.
+Honesty over the 1521 records: 424 measured, 666 modelled, 431 illustrative.
 
 ## The classes
 
@@ -191,9 +191,9 @@ Honesty over the 1518 records: 421 measured, 666 modelled, 431 illustrative.
 - **Measured, modelled or reconstructed:** Measured: the maps. Black-and-white mosaics tinted with the flat colour (said in CREDITS.md section 2); nothing drawn where nobody has looked.
 - **Rights:** USGS, NASA/JPL-Caltech, LPI and JHUAPL/SwRI works, public domain.
 - **What is missing is tracked in:** #862 (Enceladus and Triton plumes, W2-c)
-- **Records (27):**
+- **Records (28):**
   - worlds (16): `europa`, `ganymede`, `callisto`, `enceladus`, `triton`, `charon`, `mimas`, `tethys`, `dione`, `rhea`, `iapetus`, `miranda`, `ariel`, `umbriel`, `titania`, `oberon`
-  - real_models (11): `moon-pan`, `moon-daphnis`, `moon-atlas`, `moon-prometheus`, `moon-pandora`, `moon-epimetheus`, `moon-janus`, `moon-telesto`, `moon-calypso`, `moon-helene`, `moon-hyperion`
+  - real_models (12): `moon-pan`, `moon-daphnis`, `moon-atlas`, `moon-prometheus`, `moon-pandora`, `moon-epimetheus`, `moon-janus`, `moon-telesto`, `moon-calypso`, `moon-helene`, `moon-hyperion`, `moon-phoebe`
 
 ### TITAN
 
@@ -255,8 +255,8 @@ Honesty over the 1518 records: 421 measured, 666 modelled, 431 illustrative.
 - **Measured, modelled or reconstructed:** Measured: orbits, sizes, the real shapes. Modelled: positions propagated from elements. Illustrative: the seeded rock for any asteroid without a shape (labelled generic).
 - **Rights:** NASA/JPL data and PDS products public domain.
 - **What is missing is tracked in:** #866 (done in 1.3.0, 0077 W3-d: Ryugu, Itokawa, Didymos and Dimorphos in their shapes, turning about their measured poles; the phase of a turn and Dimorphos's place on its orbit illustrative); internal #1065 (1.5.0, 0079 B1: Lutetia, Steins, Donaldjohanson and Arrokoth from their missions' shape models, turning about their measured poles, with the relief of the full model baked on; Toutatis, Geographos, Kleopatra, Mithra, Golevka and 1996 HW1 from radar models, not turned; the phase of every turn illustrative)
-- **Records (37):**
-  - real_models (23): `asteroid-bennu`, `asteroid-vesta`, `asteroid-eros`, `dwarf-ceres`, `asteroid-ryugu`, `asteroid-itokawa`, `asteroid-didymos`, `asteroid-lutetia`, `asteroid-steins`, `asteroid-donaldjohanson`, `asteroid-arrokoth`, `asteroid-toutatis`, `asteroid-geographos`, `asteroid-kleopatra`, `asteroid-mithra`, `asteroid-golevka`, `asteroid-1996hw1`, `smallbody-spinning-top`, `smallbody-contact-binary`, `smallbody-elongated`, `smallbody-cratered`, `smallbody-diamond`, `smallbody-wedge`
+- **Records (39):**
+  - real_models (25): `asteroid-bennu`, `asteroid-vesta`, `asteroid-eros`, `dwarf-ceres`, `asteroid-ryugu`, `asteroid-itokawa`, `asteroid-didymos`, `asteroid-lutetia`, `asteroid-steins`, `asteroid-donaldjohanson`, `asteroid-arrokoth`, `asteroid-toutatis`, `asteroid-geographos`, `asteroid-kleopatra`, `asteroid-mithra`, `asteroid-golevka`, `asteroid-1996hw1`, `asteroid-pallas`, `asteroid-phaethon`, `smallbody-spinning-top`, `smallbody-contact-binary`, `smallbody-elongated`, `smallbody-cratered`, `smallbody-diamond`, `smallbody-wedge`
   - model_kinds (1): `asteroid-generic`
   - small_bodies (12): `asteroid-99942`, `asteroid-101955`, `asteroid-433`, `asteroid-162173`, `asteroid-4`, `asteroid-65803`, `asteroid-25143`, `asteroid-2`, `asteroid-3200`, `interstellar-1i`, `interstellar-2i`, `interstellar-3i`
   - layers (1): `asteroids`
