@@ -301,7 +301,7 @@ const GF8 = { colour: 'satellite', name: 'Gaofen-8', made: 'dimensions', axes: '
 const GFDM = { colour: 'satellite', name: 'Gaofen Duomo', made: 'dimensions', axes: 'app' };
 // models-families-5: end
 // models-megacon-3: begin
-// Guowang's launches by maker (Gunter's Space Page, hwd-01/-04/-07.htm, read 2026-12-21: Type 1 CAST, Type 2 SECM, Type 3 Galaxy Space):
+// Guowang's launches by maker (Type 1 CAST, Type 2 SECM, Type 3 Galaxy Space; GCAT names the maker of the launches it lists, read 2026-12-22):
 // [COSPAR launch, first and last catalogue number of its HULIANWANG DIGUI craft on 2026-12-21, maker]. A launch not in this list wears
 // no file: which maker built it is not known here, and a guess would put one maker's shape on another's craft.
 const GUOWANG_LAUNCHES = [['2024-240', 62323, 62332, 'c'], ['2025-030', 62971, 62979, 'c'], ['2025-086', 63687, 63696, 'c'], ['2025-121', 64283, 64287, 's'], ['2025-159', 64956, 64960, 'c'], ['2025-162', 65043, 65051, 's'], ['2025-168', 65106, 65114, 'g'], ['2025-174', 65164, 65173, 'c'], ['2025-178', 65228, 65232, 'c'], ['2025-187', 65305, 65313, 's'], ['2025-220', 65817, 65821, 's'], ['2025-231', 65995, 66003, 'c'], ['2025-258', 66412, 66420, 's'], ['2025-285', 66915, 66923, 'c'], ['2025-287', 66953, 66957, 'c'], ['2025-295', 67059, 67067, 's'], ['2025-311', 67236, 67244, 'c'], ['2026-007', 67435, 67443, 'c'], ['2026-013', 67522, 67530, 'g'], ['2026-047', 68129, 68137, 'c'], ['2026-076', 68656, 68660, 's'], ['2026-137', 69572, 69580, 'g'], ['2026-176', 100203, 100211, 'c'], ['2026-187', 100356, 100364, 'g'], ['2026-213', 100714, 100722, 'g'], ['2026-221', 100791, 100799, 'c'], ['2026-230', 100973, 100981, 'g'], ['2026-243', 101185, 101193, 'c'], ['2026-253', 101320, 101328, 'g'], ['2026-260', 101416, 101424, 'c'], ['2026-284', 101668, 101676, 'g']];
@@ -1416,7 +1416,7 @@ export const REAL_MODELS = {
     // 0078 r14-m6: end
     // b190-earthsci: begin (release 1.9.0)
     // ASTROSAT HAS ITS OWN SHAPE since release 1.9.0 (public #970): astrosat.glb was BUILT HERE, in code, from ISRO's cited metres (the cuboid bus 1.96 x 1.75 x 1.30 m, two wings of two
-    // 1.4 x 1.8 m panels) and eoPortal's instrument sizes, and read off ISRO's CAD view and clean-room photographs (GODL-India, looked at; registry/models.yaml row `astrosat`,
+    // 1.4 x 1.8 m panels) and the instrument sizes of the AstroSat Observatory paper (arXiv:2203.04610), and read off ISRO's CAD view and clean-room photographs (GODL-India, looked at; registry/models.yaml row `astrosat`,
     // kind `built-from-dimensions`): the gold bus, the stack of two UVIT tubes, the SXT, three LAXPC, the CZTI and the SSM plates, the side hardware, the adapter and four
     // panels. `axes: 'app'`: +X the array axis, the stack at -Z (the telescope rule: it looks away from the Earth), the cells toward +Y (the arrays turned 90 degrees about their
     // drive from ISRO's flat deployed pose, as the real drive turns them to the Sun). Not `generic`: it is this craft.

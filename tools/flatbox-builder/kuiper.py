@@ -7,9 +7,9 @@ WHAT IS PUBLISHED, and it is little: Amazon has not published the satellite's si
   - Amazon's own renders of the stowed craft on their dispensers (aboutamazon.com, the launch-vehicle line-up with a person for scale,
     and the stack leaving its upper stage): a TRAPEZOIDAL box about 2.3 m tall on the dispenser, its two broad faces one a light panel
     tiled with rows of small square elements and one a dark panel cut by a maze of lines, its narrow side faces bright metal;
-  - eoPortal's Project Kuiper page: 'a trapezoidal bus with deployable solar arrays', a mass of about 537 to 571 kg (Ars Technica's
-    estimate from ULA's figure of about 15.4 t for the first stack of 27), Hall-effect thrusters on krypton, laser links between craft,
-    a dielectric mirror film to cut its brightness;
+  - Amazon (aboutamazon.com): a dielectric mirror film that scatters reflected sunlight, optical inter-satellite links, electric
+    propulsion, krypton loaded at the Florida facility; Wikipedia (Project Kuiper): Hall-effect thrusters, laser links between craft;
+    McDowell's GCAT (CC BY 4.0, S63724): 490 kg;
   - the brightness study of Mallama, Cole and others (arXiv:2601.07708, 2026), section 5 and its Figure 4, drawn by its authors from
     Amazon's images and videos as of November 2025: a chassis with auxiliary units on it, three antenna panels that are folded at
     launch and deploy to form a large nadir-facing panel, partly mirror-faced, and ONE solar array that turns about its long axis;
@@ -23,7 +23,7 @@ from flib import *  # noqa: F401,F403
 
 FILE_ID = "kuiper"
 L, WN, WZ, D = 2.3, 1.1, 0.76, 0.9      # the chassis: long side (X), nadir width, zenith width, depth (Z); ours from the render
-SILVER = "#C9CED6"      # the bright metal / mirror film of the chassis's side faces (Amazon's render; eoPortal's mirror film)
+SILVER = "#C9CED6"      # the bright metal / mirror film of the chassis's side faces (Amazon's render; Amazon's dielectric mirror film)
 PANEL = "#D6D8DA"       # the light antenna faces, tiled
 LINE = "#4A4F57"        # the lines between the tiles, the dark maze on the array's back, frames
 CELL = "#26324F"        # the cells

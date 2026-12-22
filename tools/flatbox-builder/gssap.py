@@ -4,9 +4,9 @@ pairs from 2014: on the map USA 271 (2016-052B, 41745, GSSAP 4 "Hornet 4"), USA 
 
 Metres, the app's axes: +Z the Earth face, +X the wing axis, +Y the side the cells face. The origin is the body's centre.
 
-PUBLISHED: about 500 kg each, the GEOStar-1 configuration, electro-optical sensors, two deployable solar arrays and batteries
-(Gunter's Space Page, space.skyrocket.de/doc_sdat/gssap-1.htm); the launches and USA numbers (the same page, and
-designation-systems.net/dusrm/app3/gssap.html); a span of about 5 m and a body of about 2.0 x 2.0 m (GCAT, J. McDowell).
+PUBLISHED: about 500 kg each, the GeoStar-1 bus, 'Box + 2 pan?', a span of about 5 m and a body of about 2.0 x 2.0 m (GCAT,
+J. McDowell, CC BY 4.0); the first two built by Orbital Sciences, later ones by Northrop Grumman (Wikipedia); the launches and USA
+numbers (GCAT and designation-systems.net/dusrm/app3/gssap.html).
 READ OFF PICTURES, LOOKED AT ONLY (both US government works, public domain): the US Air Force artist's rendering of two GSSAP craft
 (commons.wikimedia.org/wiki/File:Geosynchronous_Space_Situational_Awareness_Program.jpg, from the AFSPC fact sheet, 2014) and the
 US Space Force line drawing of 2023 (commons.wikimedia.org/wiki/File:GSSAP_satellite_for_National_Coloring_Book_Day_(7946913).jpg):

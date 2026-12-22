@@ -3,7 +3,8 @@
 Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y east-west (the side the cells face).
 
 WHAT IS PUBLISHED, AND USED AS THE SIZE: McDowell's GCAT (CC BY 4.0, satcat.tsv of 2026-12-20): 'Length' 7.1 m, 'Diameter' 2.5 m, 'Span' 40 m, 6 650 kg, shape
-'Box+2 pan+dish'. Gunter's Space Page ('Alphasat'): 'a 12-meter aperture antenna reflector'.
+'Box+2 pan+dish'. ESA (the Alphasat contract): 'a large deployable reflector (12 metres in diameter)'
+(ESA's in-orbit report: 11 m deployed).
 Drawn: a box 2.6 x 2.8 x 5.0 m; one 12 m reflector off the east wall; 40.0 m over the wings.
 WHAT IS A FORM, NOT A PICTURE: a tall box in silver blanket taped in black, white radiators north and south, the big
 reflector on its boom with a feed array below it on the wall, a deck reflector, and two wings of five panels. The card names it as the
@@ -22,7 +23,7 @@ FILE_ID = "bus-alphabus"
 def extra(m, P):
     sx, sy, sz = P["box"]
     y0 = sy / 2
-    # the 12 m reflector (Gunter's Space Page: '12-meter aperture') on a boom off the east wall, its feed array low on that wall
+    # the 12 m reflector (ESA's contract page: '12 metres in diameter') on a boom off the east wall, its feed array low on that wall
     dish(m, "l-band-reflector", (0.0, y0 + 6.7, 2.4), (0, -0.45, 0.89), 12.0, (0.0, y0 + 0.06, 1.6), ribs=16)
     m.add("reflector-boom", "body", GREY, lib.rod((0.0, y0 + 0.06, 1.0), (0.0, y0 + 3.0, 1.9), 0.05, 8))
     horn_array(m, "l-feed", (0.0, y0 + 0.22, -0.8), (0, 0.5, 0.86), (1, 0, 0), 4, 4, 0.3, 0.1, 0.3, plate_col=SILVER_D, horn_col=WHITE)
