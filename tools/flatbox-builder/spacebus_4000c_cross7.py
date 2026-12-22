@@ -1,16 +1,18 @@
 """Thales Alenia Space Spacebus 4000C4 with wide CROSS-SHAPED wings of seven panels: EUTELSAT 36B (ex W7, 36101).
 Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y east-west.
 
-PUBLISHED (the size): Gunter's Space Page: W7 5627 kg, Spacebus-4000C4, 70 Ku-band transponders, S400 engine and 4 x SPT-100 plasma
-thrusters, '2 deployable solar arrays', 'a configuration of high-performance fixed and steerable beams' (Eutelsat's words there), 12 kW
-of payload power. McDowell's GCAT (satcat.tsv of 2026-12-20), Eutelsat W7: Length 7.5 m, Diameter 2.6 m, Span 34.0 m;
+PUBLISHED (the size): Wikipedia 'Eutelsat 36B': Spacebus-4000C4, up to 70 Ku-band transponders, 12 kW, 5,627 kg; Eutelsat's
+five fixed and steerable beams (Eutelsat's launch statement, 2009). McDowell's GCAT (satcat.tsv of 2026-12-20), Eutelsat W7: Length 7.5 m, Diameter 2.6 m, Span 34.0 m;
 Arianespace's VA225 kit gives the C4 box of Eutelsat 8 West B as 5.5 x 2 x 2.2 m. Drawn: a box 2.0 (wing axis) x 2.2 (east-west)
 x 5.5 m, 8.2 m with the high reflectors, the deck dish and the adapter (GCAT's 7.5 m); 33.7 m over the wings.
-READ OFF PICTURES (looked at only; nothing traced or copied): Thales Alenia Space's render of Eutelsat W7 on Gunter's Space Page
-(img_sat/eutelsat-w7__1.jpg): each wing three panels in line, the second and the third each carrying one more panel on both long edges,
-so a wing is seven broad panels, a cross widened outboard; the box's north and south faces blue-silver OSR, the walls gold; two large
-white reflectors high beside the Earth deck, one off each wall; a large reflector lower on the west wall and a smaller one near the aft
-end; a small steerable dish on the Earth deck.
+READ OFF PICTURES (looked at only; nothing traced or copied; all rights reserved): Thales Alenia Space's photographs of W7 in
+its Cannes clean room as Airport Technology prints them (airport-technology.com/projects/eutelsat_w7): the gold-wrapped box, two large
+white reflectors stowed on the walls, a reflector lower on the west wall and a smaller one near the aft end, a small dish on the deck,
+the stowed wings' black-and-silver panel stacks; OPEN, compared with: the Commons photograph of a 1/10 Spacebus 4000C3 model ('Eutelsat
+w3b.JPG', CC BY-SA 3.0) for the family's look.
+REDRAWN 22 Dec 2026 (the licence rule): the deployed render on a source this repository no longer uses is no longer drawn from. The
+body and the antennas stand on the photographs above; the wing's form (three panels in line, the second and third each with one more
+panel on both long edges, so seven) is OURS, the C3 cross of spacebus_4000c_cross.py widened to the C4's larger array.
 OURS (ESTIMATED): the reflectors' sizes and places, the panels' 4.2 x 2.8 m, the 2.6 m yoke, horns and feeds.
 Honesty: built from published dimensions and the maker's render (level 3, `renders`).
 """

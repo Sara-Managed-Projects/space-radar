@@ -7,14 +7,16 @@ face; the gold faces square to Y carry the two reflectors. The origin is the bod
 PUBLISHED: about 3.5 t at launch, a Ku-band payload of about 5 kW with eight independently reconfigurable beams, the ELSA+ active
 (electronically steerable) antenna built by Airbus in Madrid, the platform built by SSTL in Guildford on its GMP-T bus with conventional
 (chemical) propulsion (ESA articles "Reprogrammable satellite takes shape" 2019, "Active antenna ready to ship" 2019, "Reprogrammable
-satellite completes radio-frequency tests" 2020, esa.int; Gunter's Space Page, space.skyrocket.de/doc_sdat/eutelsat-quantum.htm);
+satellite completes radio-frequency tests" 2020, esa.int);
 2.5 m long, 2.5 m across, 17 m span (J. McDowell's GCAT).
 READ OFF PICTURES, LOOKED AT ONLY (ESA/Airbus photographs: the satellite after mating of payload and service modules, 2019; in the
-radio-frequency test chamber, whole and in detail, 2020, esa.int multimedia; the artist's view as shown by Gunter's Space Page): a box with
+radio-frequency test chamber, whole and in detail, 2020, esa.int multimedia, ESA Standard Licence, looked at only): a box with
 broad silver radiators on the north and south faces carrying small dark fittings, gold blanket elsewhere; on the Earth deck a gold-wrapped
 payload block whose face carries the ELSA+ array, a grey square of tiles; two hexagonal clusters of nineteen bronze horns on the deck
 feeding two deployed reflectors, one each side, white sunshields on their fronts and black crinkled blanket on their backs, on white
 support frames; a gold-wrapped mast with an antenna at the deck's corner; two wings of three panels, blue cells, gold edge lines.
+REDRAWN 22 Dec 2026 (the licence rule): an artist's view on a source this repository no longer uses is no longer drawn from; the
+wings' deployed form (three panels a side) is OURS now, sized to GCAT's span; the shape is unchanged.
 OURS (not published): the body 2.4 x 2.4 x 2.0 m and the payload block 1.9 x 1.9 x 0.5 m (inside the cited 2.5 m), the array's
 1.0 x 0.9 m and its 8 x 7 tiles, the reflectors' 1.8 m and their places, the horn clusters' places and aim, the mast, the apogee engine
 and thrusters, the panels 2.0 x 1.7 m on a 0.9 m yoke (so the span is about the cited 17 m).
