@@ -8,8 +8,9 @@ Metres, the app's axes: +Z the Earth face (the dishes), +X the wing axis, +Y the
 WHAT IS PUBLISHED, AND USED AS THE SIZE: McDowell's GCAT (CC BY 4.0): 'Length 4.0, Diameter 2.0, Span 12.0' m, 'Box trap + 2 pan', 700 kg,
 maker Thales Alenia Space; Wikipedia 'O3b': twelve fully steerable Ka-band antennas (two beams for gateways, ten for remotes), about 700 kg;
 two solar arrays and a lithium-ion battery (SES and Thales Alenia Space, as Wikipedia cites them).
-NO PICTURE IS USED: no open picture of an O3b craft was found (Wikimedia Commons, NASA, searched 2026-12-22). THE LAYOUT IS OURS: a gold
-box 4.0 m long; the twelve dishes in two rows of six on the Earth face, each on a gimbal post and leaning a little outward (a steerable
+THE PICTURE, LOOKED AT ONLY (all rights reserved; nothing of it is in the file): O3b Networks' illustration of the constellation as Space
+Safety Magazine printed it (2013): each craft a small GOLD box with two short wings. No open picture and no close view was found (Wikimedia
+Commons, NASA, the operator's and maker's pages, searched 2026-12-22). THE REST OF THE LAYOUT IS OURS: the box 4.0 m long; the twelve dishes in two rows of six on the Earth face, each on a gimbal post and leaning a little outward (a steerable
 dish is pointed somewhere); a wing of two panels on each long side's end.
 WHAT IS OURS (ESTIMATED): the box's 1.7 x 1.3 m section (GCAT's 2.0 m read as the box with its drives), the dishes' 0.55 m and their
 lean, the panels' 1.8 m width (their length follows from the span), the yokes, the thrusters and the telemetry antenna.

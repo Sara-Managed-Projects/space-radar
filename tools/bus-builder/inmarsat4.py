@@ -10,10 +10,11 @@ WHAT IS PUBLISHED, AND USED AS THE SIZE: Astrium's 2005 press kit ('First Inmars
 metres'; Northrop Grumman's Astro Aerospace: 'three 9-meter AstroMesh reflectors' (one a craft; the maker of the reflector wins, 9 m is
 drawn); McDowell's GCAT (CC BY 4.0): 'Length 7.0, Diameter 2.9, Span 45.0' m, 'Box + 2 Pan + Dish', 5 959 kg (F1); the Eurostar E3000
 bus (GCAT; Wikipedia 'Inmarsat-4').
-NO PICTURE IS USED: no open picture of an Inmarsat-4 was found (Wikimedia Commons, NASA, searched 2026-12-22). THE LAYOUT IS OURS, the
-usual one for a large-reflector L-band craft of this bus: the 9 m ring-truss reflector on a jointed boom off the -Y wall's Earth end,
-tilted to look down at the Earth past a feed array of horns on that wall; gold walls and white radiators of the E3000 family
-(tools/bus-builder/e3000.py); five panels a wing (the panel count and width are not published).
+THE PICTURES, LOOKED AT ONLY (all rights reserved; nothing of them is in the file): ILS's mission poster for Inmarsat-4 F3 (ilslaunch.com):
+the gold box, the round gold-mesh reflector with its rim truss held high above the Earth end on a long boom, two long dark-blue wings;
+Astrium's clean-room photograph of an Inmarsat-4 (as Sky Brokers prints it): the box in crinkled gold blanket with white radiator panels.
+No open picture was found (Wikimedia Commons, NASA, searched 2026-12-22). OURS: the feed array of horns on the -Y wall facing the
+reflector; five panels a wing (the panel count and width are not published).
 WHAT IS OURS (ESTIMATED): the reflector's place, tilt, 0.8 m truss and boom; the feed array of 6 x 5 horns; the panels' 1.8 m width and
 five a wing (their length follows from the 45 m span); the deck's C-band horn and TT&C antennas; the engine and thrusters.
 """
@@ -35,10 +36,10 @@ def build(wings=True):
     body(m, P)
     zf = SZ / 2
     # the 9 m L-band reflector off the -Y wall's Earth end, looking down at the Earth and back at the feed array
-    c = V(0.0, -SY / 2 - 5.2, zf + 1.6)
-    n = unit(V(0.0, 0.55, -0.62))
+    c = V(0.0, -SY / 2 - 3.6, zf + 4.4)
+    n = unit(V(0.0, 0.5, -0.75))
     hub = mesh_reflector(m, "l-band-reflector", c, n, 9.0, up=(1, 0, 0), kind="ring", ribs=20, truss_h=0.8, seg=28, mesh="#C7A14E", mesh_back="#9C7A35", frame="#D9C27A")
-    boom(m, [(0.0, -SY / 2 + 0.002, zf - 0.6), (0.0, -SY / 2 - 0.9, zf + 0.4), hub], r=0.06)
+    boom(m, [(0.0, -SY / 2 + 0.002, zf - 0.6), (0.0, -SY / 2 - 0.9, zf + 0.8), hub], r=0.06)
     # the L-band feed array on the -Y wall near the Earth end, facing the reflector
     horn_array(m, "l-band-feed", (0.0, -SY / 2 - 0.002, zf - 1.6), unit((0, -0.85, 0.52)), (1, 0, 0), 5, 6, 0.36, 0.15, 0.32, plate_col=GOLD_D, horn_col=WHITE)
     # the Earth deck: a C-band horn and two TT&C antennas

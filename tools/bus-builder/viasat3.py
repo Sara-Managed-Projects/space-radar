@@ -8,11 +8,13 @@ Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y ea
 WHAT IS PUBLISHED, AND USED AS THE SIZE: Viasat ('ViaSat-3 Achieves Flight Configuration', 2022): 'eight panels with an overall wingspan
 of 144 feet', the reflectors 'some of the largest ever sent to space'; McDowell's GCAT (CC BY 4.0): 'Length 7.0, Diameter 3.0, Span 44.0' m,
 'Box + 2 pan', 6 418, 6 400 and 6 500 kg, bus BSS-702MP+.
-NO PICTURE IS USED: no open picture of a ViaSat-3 was found (Wikimedia Commons, NASA, searched 2026-12-22). THE LAYOUT IS OURS: a box in
-gold blanket with white radiators; each wing two rows of four panels (eight a wing, read as Viasat's 'eight panels'; their layout is not
-published); the reflector at the end of a long jointed boom off the -Y wall, looking back at a feed array of horns on that wall.
+THE PICTURE, LOOKED AT ONLY (all rights reserved; nothing of it is in the file): Viasat's photograph of a ViaSat-3 wing deployed in
+Boeing's factory, on the 'Flight Configuration' page above: ONE ROW of tall panels, near-black cells on a copper-red substrate in a fine grid,
+and the body beyond in BLACK blanket. No open picture was found (Wikimedia Commons, NASA, searched 2026-12-22). THE REST OF THE LAYOUT IS
+OURS: the reflector at the end of a long jointed boom off the -Y wall, looking back at a feed array of horns on that wall.
 WHAT IS OURS (ESTIMATED): the body's 2.8 x 2.4 x 4.0 m, the reflector's 8 m (not published), its place, tilt and the boom, the 7 x 5
-horns, the panels' 2.4 m width (their length follows from the span), the engine and thrusters.
+horns, the panels' 4.2 m height read off the photograph's proportions (their length follows from the span: eight a wing in one row), the
+engine and thrusters.
 """
 import os
 import sys
@@ -22,7 +24,7 @@ from photofam import *  # noqa: F401,F403,E402
 
 FILE_ID = "viasat-3"
 SX, SY, SZ = 2.8, 2.4, 4.0
-P = {"id": FILE_ID, "box": (SX, SY, SZ), "wall": GOLD, "tape": GOLD_D, "deck": GOLD_L, "aft": GOLD, "rad_tiles": (4, 6), "crinkle": 0.05}
+P = {"id": FILE_ID, "box": (SX, SY, SZ), "wall": BLACK, "tape": "#3A3F48", "deck": GOLD_L, "aft": GOLD, "rad_tiles": (4, 6), "crinkle": 0.05}
 
 
 def build(wings=True):
@@ -38,6 +40,5 @@ def build(wings=True):
     m.add("omni", "body", WHITE, lib.frustum((-0.9, 0.8, zf + 0.6), (-0.9, 0.8, zf + 0.8), 0.07, 0.02, 10))
     aft(m, {"box": (SX, SY, SZ), "ring": 0.7})
     if wings:
-        for z in (-1.25, 1.25):
-            wing_set(m, SX, 44.0, 4, 2.4, z=z, kind="v", yoke=1.2, cells=(5, 6), cell_col=CELL)
-    return palette(m, {**COMMON_FOLDS})
+        wing_set(m, SX, 44.0, 8, 4.2, kind="a", yoke=1.4, cells=(8, 4), cell_col="#1C2129", frame="#8A4A32", back=BLACK)
+    return palette(m, {**COMMON_FOLDS, (None, "#A97F34"): GOLD, (None, "#AEB5C0"): SILVER_D, (None, "#DADFE6"): WHITE})  # 14 colours at most
