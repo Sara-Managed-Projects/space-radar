@@ -2470,6 +2470,10 @@ with Rocket Lab, Relativity Space, Isar Aerospace, CALT, Orienspace, CAS Space, 
 ## 3c-launchers-9. Eight more launchers: Europe's and Korea's small and new rockets (2026-12-22)
 
 Internal issue #409, ninth batch. Eight files built by Space Radar in code (`tools/launch-builder/small_more.py`). The pictures
+<!-- internal #409, batch 10: begin -->
+## 3c-launchers-10. Eight more launchers: the newcomers and test vehicles (2026-12-22)
+
+Internal issue #409, tenth batch. Eight files built by Space Radar in code (`tools/launch-builder/newcomer_more.py`). The pictures
 listed in each row of `registry/models.yaml` were looked at only; none was traced, copied or shipped. Built from public
 references. Most have not flown: those built from their makers' renders say so on their cards. No lettering, flag or logo is drawn.
 
@@ -2487,6 +2491,18 @@ references. Most have not flown: those built from their makers' renders say so o
 **Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
 with ESA and ArianeGroup, Innospace, Orbex, Skyrora, RFA, Latitude, MaiaSpace and PLD Space as the makers. None of them endorses this work.
 <!-- internal #409, batch 9: end -->
+| `eris-block-1-launch.glb` | Eris Block 1: the white stack, the taper from 2 m to 1.5 m, four Sirius | Gilmour Space Technologies; Gilmour Space Technologies | 42 KB |
+| `zero-launch.glb` | ZERO: the silver first stage, the black aft section, interstage, second stage and fairing (not yet flown; from the maker's renders) | Interstellar Technologies; Interstellar Technologies | 71 KB |
+| `stoke-nova-launch.glb` | Nova: the steel first stage and its legs, the white tapered second stage on its heat shield, the metal fairing (not yet flown; from the maker's renders) | Stoke Space; Stoke Space | 87 KB |
+| `long-march-10a-launch.glb` | Long March 10A: the single 5 m core, grid fins and capture hooks, Mengzhou's shroud and escape tower (second stage estimated) | Shujianyang; Shujianyang | 50 KB |
+| `astra-rocket-4-launch.glb` | Astra Rocket 4: silver, two engines, the white band and fairing (not yet flown; from the maker's pictures) | Astra; Astra | 40 KB |
+| `gaganyaan-tv-d1-launch.glb` | Gaganyaan's abort-test booster: one stage with four fins, the crew-escape fairing, its escape motors and tower | Indian Space Research Organisation; Indian Space Research Organisation | 56 KB |
+| `callisto-launch.glb` | Callisto: the reusable-stage demonstrator on its four legs, four fins, the dark nose (not yet flown; from DLR's render) | DLR; Artvill | 31 KB |
+| `hyimpulse-sl1-launch.glb` | SL1: the square aft section and flare, the white stack (not yet flown; shape estimated) | Alpha2221; HyImpulse | 41 KB |
+
+**Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
+with Gilmour Space, Interstellar Technologies, Stoke Space, CALT, Astra, ISRO, CNES/DLR/JAXA and HyImpulse as the makers. None of them endorses this work.
+<!-- internal #409, batch 10: end -->
 
 <!-- models/cn-gov: begin -->
 ## 3c-cn-gov. Chinese government, science and experimental satellites built in code (2026-12-21)

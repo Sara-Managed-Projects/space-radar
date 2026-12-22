@@ -2648,6 +2648,283 @@ export const ROCKETS = [
     ]
   },
   {
+    "id": "eris-block-1",
+    "display": "Eris Block 1",
+    "match": {
+      "full_name": [
+        "Eris Block 1"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 25.0,
+    "core_dia_m": 2.0,
+    "taper": "stepped",
+    "sections": [
+      {
+        "dia_m": 2.0
+      },
+      {
+        "dia_m": 1.5
+      }
+    ],
+    "top": {
+      "kind": "fairing",
+      "dia_m": 1.5
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 4,
+      "pattern": "quad"
+    },
+    "livery": {
+      "body": "#ECEBE8",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "eris-block-1-launch",
+    "model_names": [
+      "Eris Block 1"
+    ]
+  },
+  {
+    "id": "zero",
+    "display": "ZERO",
+    "match": {
+      "full_name": [
+        "ZERO"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 32.0,
+    "core_dia_m": 2.3,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 2.3,
+      "len_m": 5.0
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 9,
+      "pattern": "ring"
+    },
+    "livery": {
+      "body": "#C9CBD1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "zero-launch",
+    "model_names": [
+      "ZERO"
+    ]
+  },
+  {
+    "id": "stoke-nova",
+    "display": "Nova",
+    "match": {
+      "full_name": [
+        "Nova"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 40.2,
+    "core_dia_m": 3.81,
+    "taper": "tapered",
+    "top": {
+      "kind": "fairing"
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 7,
+      "pattern": "ring"
+    },
+    "livery": {
+      "body": "#B4B8BC",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "stoke-nova-launch",
+    "model_names": [
+      "Nova"
+    ]
+  },
+  {
+    "id": "long-march-10a",
+    "display": "Long March 10A",
+    "match": {
+      "full_name": [
+        "Long March 10A"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 67.4,
+    "core_dia_m": 5.0,
+    "taper": "tube",
+    "top": {
+      "kind": "capsule_tower"
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 7,
+      "pattern": "ring"
+    },
+    "livery": {
+      "body": "#EEEEEE",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-10a-launch",
+    "model_names": [
+      "Long March 10A"
+    ]
+  },
+  {
+    "id": "astra-rocket-4",
+    "display": "Astra Rocket 4",
+    "match": {
+      "full_name": [
+        "Astra Rocket 4"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 18.9,
+    "core_dia_m": 1.8,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 1.7
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 2,
+      "pattern": "twin"
+    },
+    "livery": {
+      "body": "#B1AEA8",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "astra-rocket-4-launch",
+    "model_names": [
+      "Astra Rocket 4"
+    ]
+  },
+  {
+    "id": "gaganyaan-tv-d1",
+    "display": "the Gaganyaan abort-test booster",
+    "match": {
+      "full_name": [
+        "Gaganyaan Abort Test Booster"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 34.954,
+    "core_dia_m": 2.1,
+    "taper": "tube",
+    "top": {
+      "kind": "capsule_tower",
+      "dia_m": 4.05
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#E8E5DE",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "gaganyaan-tv-d1-launch",
+    "model_names": [
+      "Gaganyaan Abort Test Booster"
+    ]
+  },
+  {
+    "id": "callisto",
+    "display": "Callisto",
+    "match": {
+      "full_name": [
+        "Callisto"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 13.5,
+    "core_dia_m": 1.1,
+    "taper": "tube",
+    "top": {
+      "kind": "none"
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#EDEDED",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "callisto-launch",
+    "model_names": [
+      "Callisto"
+    ]
+  },
+  {
+    "id": "hyimpulse-sl1",
+    "display": "SL1",
+    "match": {
+      "full_name": [
+        "SL1"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 33.0,
+    "core_dia_m": 2.2,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing"
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 8,
+      "pattern": "unknown"
+    },
+    "livery": {
+      "body": "#EFEFEF",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "hyimpulse-sl1-launch",
+    "model_names": [
+      "SL1"
+    ]
+  },
+  {
     "id": "small-commercial-orbital",
     "display": "a small commercial launcher",
     "match": {

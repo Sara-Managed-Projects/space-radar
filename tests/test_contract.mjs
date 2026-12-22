@@ -786,12 +786,13 @@ for (const file of allFiles) {
       problems.push(`HONESTY  'Orbex Unnamed' should match by provider; got ${byProvider.drawnVia}`);
     } else {
       if (byProvider.drawsAs === 'variant') problems.push('HONESTY  a provider match claims an exact vehicle');
-      // Its row's own source reads "NOT this vehicle: no source was read for SL1 or ZERO".
+      // Its row's own source reads "NOT any one vehicle".
       if (byProvider.sizeM !== null) {
         problems.push(`HONESTY  the provider stand-in states a height (${byProvider.sizeM} m) for a vehicle it says it cannot size`);
       }
     }
-    const generic = metaOf(launch('Nova', ['Nova'], 'Firefly Aerospace'));
+    // A name, family and provider no row knows. (It was 'Nova', until Stoke's Nova got a row of its own.)
+    const generic = metaOf(launch('Unnamed Test Vehicle', ['Unnamed Test'], 'No Such Provider'));
     if (generic.drawsAs !== 'generic' || generic.sizeM !== null) {
       problems.push(`HONESTY  an unmatched launch should be generic with no height; got ${generic.drawsAs}/${generic.sizeM}`);
     }
