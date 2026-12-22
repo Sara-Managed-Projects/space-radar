@@ -49,7 +49,6 @@ gcom-w
 gcom-c
 dampe
 cses
-scisat
 proba-3-csc
 proba-3-osc
 proba-v
@@ -80,7 +79,6 @@ viasat-3
 o3b
 globalstar-2
 iridium-next
-oneweb
 o3b-mpower
 wgs
 aehf
@@ -135,9 +133,6 @@ orbcomm-og2
 geesat
 co3d
 dmc3
-cas500-1
-cas500-3
-cas500-4
 blacksky-gen3
 superview-neo1
 superview-neo2

@@ -256,11 +256,11 @@ export const FAMILIES = [
   // SSTL's three DMC3-FM1 to FM3, launched together on 2015-032 (Gunter uk-dmc-3.htm: SSTL-300 S1, 447 kg)
   // and SSTL S1-4 (NORAD 43618, 2018), SSTL's own SSTL-300S1 imager on the same platform (SSTL's DMC3 page)
   ['dmc3', 'DMC3 (TripleSat)', 'dimensions', 0, 'vez 1 1 28l'],
-  // KARI's twins with the AEISS-C imager (Gunter cas500-1.htm: about 500 kg, four arrays); CAS500-3 and -4 carry other payloads and have files of their own
+  // KARI's twins with the AEISS-C imager (KARI's photographs, KOGL Type 1); CAS500-3 and -4 carry other payloads and have files of their own
   ['cas500-1', 'CAS500-1 and -2', 'dimensions', 0, '10zg g9l'],
-  // KARI's CAS500-3 on the same bus with a payload of its own (Gunter cas500-3.htm)
+  // KARI's CAS500-3 on the same bus with a payload of its own (science instruments)
   ['cas500-3', 'CAS500-3', 'dimensions', 0, '1ffj'],
-  // KARI's CAS500-4, the agricultural imager, on the same bus with a payload of its own (Gunter cas500-4.htm)
+  // KARI's CAS500-4, a wide-area imager, on the same bus with a payload of its own
   ['cas500-4', 'CAS500-4', 'dimensions', 0, '1hwt'],
   // every GLOBAL-31 and later in the catalogue of 2026-12-22: BlackSky's third generation (Gunter blacksky-global-g3.htm: 138 kg, 35 cm); Gen-2 keeps blacksky-gen2
   ['blacksky-gen3', 'BlackSky Gen-3', 'dimensions', 0, '1cmr xg 1sj 16w p54 ro'],
