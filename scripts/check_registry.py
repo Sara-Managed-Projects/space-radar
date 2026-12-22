@@ -3900,10 +3900,13 @@ def check_model_licence() -> None:
             blocked.add(str(r.get("file") or "").rsplit("/", 1)[-1])
         if ml.non_open_citations(r):
             citing.add(str(r.get("id")))
-    safe_js = (ROOT / "site" / "js" / "data" / "safe.js").read_text(encoding="utf-8")
-    m = re.search(r"modelFiles:\s*Object\.freeze\(\[([^\]]*)\]\)", safe_js)
+    # A test's partial copy of the repo may carry no site/js (the refusal and draft-trip trees): the same equality is held by
+    # tests/test_model_licence.mjs on the real tree, so it is only skipped where the file is not there to read.
+    safe_path = ROOT / "site" / "js" / "data" / "safe.js"
+    safe_js = safe_path.read_text(encoding="utf-8") if safe_path.exists() else None
+    m = re.search(r"modelFiles:\s*Object\.freeze\(\[([^\]]*)\]\)", safe_js) if safe_js is not None else None
     listed = set(re.findall(r"'([^']+)'", m.group(1))) if m else set()
-    if listed != blocked:
+    if safe_js is not None and listed != blocked:
         fail("site/js/data/safe.js", f"SAFE.modelFiles must be exactly the files whose row says paid_ok: false, so no paid "
                                      f"export draws one: missing {sorted(blocked - listed)}, extra {sorted(listed - blocked)}")
     text = (ROOT / "scripts" / "model_licence_baseline.txt").read_text(encoding="utf-8")
