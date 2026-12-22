@@ -383,8 +383,10 @@ rockets:
     top: {kind: fairing, dia_m: 3.3}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: vega-c-launch    # internal #409, fifth batch: tools/launch-builder/vega.py
+    model_names: ["Vega-C"]
     source: "ESA Vega-C ('nearly 35 metres'); Wikipedia Vega-C: P120C first stage 3.4 m, single body, one nozzle"
     note: "a single body with no strap-ons at all, which is most of what distinguishes it at a glance."
 
@@ -403,6 +405,23 @@ rockets:
     source: "ESA Vega-C; Wikipedia Vega-C"
     note: "covers Vega-E, whose changes are to the upper stage and do not show in the outline."
 
+  - id: atlas-v-551
+    display: "Atlas V 551"
+    match: {full_name: ["Atlas V 551"]}
+    stands_for: variant
+    height_m: 59.7
+    core_dia_m: 3.81
+    taper: tube
+    top: {kind: fairing, dia_m: 5.4, len_m: 26.5}
+    boosters: {shape: solid_slim, count: 5, dia_m: 1.6, len_m: 20.1}
+    engines: {count: 2, pattern: twin}
+    livery: {body: "#C4A68B", boosters: "#EEF0F1", class: measured}
+    class: measured
+    model: atlas-v-551-launch    # internal #409, fifth batch: tools/launch-builder/atlas.py
+    model_names: ["Atlas V 551"]
+    source: "Launch Library 2's configuration Atlas V 551 read 2026-12-22: 59.7 m, 3.8 m. Wikipedia Atlas V: five GEM 63 1.6 m x 20.1 m, RUAG's 5.4 m fairing 20.7, 23.4 or 26.5 m long (the long one drawn)"
+    note: "no 551 is left to fly (the last, Amazon Leo LA-08, 2 July 2026), but the map draws the feed's recent launches too, and four 551s flew in the twelve months to 2026-12-22."
+
   - id: atlas-v
     display: "Atlas V N22"
     match: {full_name: ["Atlas V N22"], family: ["Atlas V", "Atlas"]}
@@ -413,8 +432,10 @@ rockets:
     top: {kind: capsule, dia_m: 4.56}
     boosters: {shape: solid_slim, count: 2, dia_m: 1.6, len_m: 17.0}
     engines: {count: 2, pattern: twin}
-    livery: unknown
+    livery: {body: "#C4A68B", boosters: "#EEF0F1", class: measured}
     class: measured
+    model: atlas-v-n22-launch    # internal #409, fifth batch: tools/launch-builder/atlas.py
+    model_names: ["Atlas V N22"]
     source: "ULA on the Atlas V Starliner missions: the stack 'stands 172 feet tall' (52.4 m). Wikipedia Atlas V (3.8 m core, N22 = 2 AJ-60A and NO fairing, one RD-180); Wikipedia AJ-60A (1.6 m x 17.0 m); Wikipedia Boeing Starliner (4.56 m capsule)"
     note: "Wikipedia's 'up to 58.3 m' is the 551 with the long fairing, a configuration that no longer flies; this row used to carry it and drew every remaining Atlas V 11% too tall. Every Atlas V left flies as the N22 for Starliner, which carries the capsule instead of a fairing. Now `stands_for: variant`, because the 52.4 m and the capsule-instead-of-fairing ARE the N22 and the full_name says N22. A bare `Atlas V` or `Atlas` family match still lands here and still gets the family sentence -- the match level caps the claim, in data/parsers.js. The RD-180 is one engine with two thrust chambers, which is why the base has two nozzles."
 
@@ -546,6 +567,22 @@ rockets:
     source: "Wikipedia Terran R: 87 m, 5.4 m, two stages, thirteen Aeon R on the first stage"
     note: "has not flown. The thirteen engines are sourced; their arrangement is not."
 
+  - id: pslv-xl
+    display: "PSLV XL"
+    match: {full_name: ["PSLV XL", "PSLV-XL"]}
+    stands_for: variant
+    height_m: 44.0
+    core_dia_m: 2.8
+    taper: tube
+    top: {kind: fairing, dia_m: 3.2}
+    boosters: {shape: solid_slim, count: 6, dia_m: 1.0, len_m: 13.5}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: pslv-xl-launch    # internal #409, fifth batch: tools/launch-builder/isro.py
+    model_names: ["PSLV XL", "PSLV-XL"]
+    source: "Wikipedia PSLV: 44 m, 2.8 m core, 3.2 m fairing, the XL's six PSOM-XL strap-ons 1 m x 13.5 m. Read 2026-12-21"
+
   - id: pslv
     display: "a PSLV"
     match: {family: ["PSLV"]}
@@ -571,8 +608,10 @@ rockets:
     top: {kind: fairing, dia_m: 3.2}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: pslv-ca-launch    # internal #409, fifth batch: tools/launch-builder/isro.py
+    model_names: ["PSLV-CA"]
     source: "Wikipedia PSLV: the CA (core alone) configuration carries no strap-on boosters"
 
   # ---- GSLV is NOT matched at the family level: Mk II and LVM-3 are different rockets --
@@ -586,8 +625,10 @@ rockets:
     top: {kind: fairing, dia_m: 3.4}
     boosters: {shape: liquid_cylindrical, count: 4, dia_m: 2.1}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: gslv-mk2-launch    # internal #409, fifth batch: tools/launch-builder/isro.py
+    model_names: ["GSLV Mk. II"]
     source: "Wikipedia GSLV: 49.13 m, 2.8 m S139 solid core, four L40H LIQUID strap-ons of 2.1 m, 3.4 m fairing"
     note: "unusual: liquid strap-ons around a solid core. Strap-on length is not published and is not written down."
 
@@ -601,8 +642,10 @@ rockets:
     top: {kind: fairing, dia_m: 5.0, len_m: 10.75}
     boosters: {shape: solid_fat, count: 2, dia_m: 3.2, len_m: 25.0}
     engines: {count: 2, pattern: twin}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: lvm3-launch    # internal #409, fifth batch: tools/launch-builder/isro.py
+    model_names: ["Launch Vehicle Mark-3 (GSLV Mk III)"]
     source: "Wikipedia LVM3: 43.43 m, 4.0 m L110 core with two Vikas, two S200 boosters of 3.2 m x 25 m, 5 m x 10.75 m fairing"
     note: "short and stubby, and the boosters are LARGER than the core stage -- they dominate the outline."
 
@@ -1175,8 +1218,10 @@ rockets:
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
     stage1_len_m: 22.5
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: inferred
+    model: sslv-launch    # internal #409, fifth batch: tools/launch-builder/isro.py
+    model_names: ["SSLV"]
     source: "Wikipedia Small Satellite Launch Vehicle, read 2026-11-04: 34 m, 2 m, first stage (SS1) 22.5 m, three solid stages and a fourth velocity-trimming module; no strap-on boosters in the infobox"
     note: "inferred: the infobox names one first-stage motor, S85, and gives no count, so one solid motor is taken."
 
@@ -1272,6 +1317,7 @@ observed:
   - {seen: "Firefly Alpha Block 2", as: full_name, n: 7}
   - {seen: "Launch Vehicle Mark-3 (GSLV Mk III)", as: full_name, n: 7}
   - {seen: "Atlas V N22", as: full_name, n: 6}
+  - {seen: "Atlas V 551", as: full_name, n: 4}   # 2026-12-22: Amazon Leo LA-05 to LA-08 in the feed's recent launches
   - {seen: "New Glenn", as: full_name, n: 6}
   - {seen: "Ariane 6", as: full_name, n: 5}
   - {seen: "GSLV Mk. II", as: full_name, n: 5}
@@ -1315,6 +1361,7 @@ observed:
   - {seen: "Nova", as: full_name, n: 1}
   - {seen: "Orbex Prime", as: full_name, n: 1}
   - {seen: "PSLV XL", as: full_name, n: 1}
+  - {seen: "PSLV-XL", as: full_name, n: 2}   # 2026-12-21: EOS-10 and TDS-01, upcoming in the feed
   - {seen: "PSLV-CA", as: full_name, n: 1}
   - {seen: "RFA One", as: full_name, n: 1}
   - {seen: "SL1", as: full_name, n: 1}

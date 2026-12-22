@@ -667,8 +667,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "vega-c-launch",
+    "model_names": [
+      "Vega-C"
+    ]
   },
   {
     "id": "vega",
@@ -696,6 +703,44 @@ export const ROCKETS = [
     },
     "livery": "unknown",
     "class": "measured"
+  },
+  {
+    "id": "atlas-v-551",
+    "display": "Atlas V 551",
+    "match": {
+      "full_name": [
+        "Atlas V 551"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 59.7,
+    "core_dia_m": 3.81,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 5.4,
+      "len_m": 26.5
+    },
+    "boosters": {
+      "shape": "solid_slim",
+      "count": 5,
+      "dia_m": 1.6,
+      "len_m": 20.1
+    },
+    "engines": {
+      "count": 2,
+      "pattern": "twin"
+    },
+    "livery": {
+      "body": "#C4A68B",
+      "boosters": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "atlas-v-551-launch",
+    "model_names": [
+      "Atlas V 551"
+    ]
   },
   {
     "id": "atlas-v",
@@ -727,8 +772,16 @@ export const ROCKETS = [
       "count": 2,
       "pattern": "twin"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#C4A68B",
+      "boosters": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "atlas-v-n22-launch",
+    "model_names": [
+      "Atlas V N22"
+    ]
   },
   {
     "id": "h3",
@@ -995,6 +1048,44 @@ export const ROCKETS = [
     "class": "measured"
   },
   {
+    "id": "pslv-xl",
+    "display": "PSLV XL",
+    "match": {
+      "full_name": [
+        "PSLV XL",
+        "PSLV-XL"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 44.0,
+    "core_dia_m": 2.8,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 3.2
+    },
+    "boosters": {
+      "shape": "solid_slim",
+      "count": 6,
+      "dia_m": 1.0,
+      "len_m": 13.5
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "pslv-xl-launch",
+    "model_names": [
+      "PSLV XL",
+      "PSLV-XL"
+    ]
+  },
+  {
     "id": "pslv",
     "display": "a PSLV",
     "match": {
@@ -1047,8 +1138,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "pslv-ca-launch",
+    "model_names": [
+      "PSLV-CA"
+    ]
   },
   {
     "id": "gslv-mk2",
@@ -1075,8 +1173,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "gslv-mk2-launch",
+    "model_names": [
+      "GSLV Mk. II"
+    ]
   },
   {
     "id": "lvm3",
@@ -1105,8 +1210,15 @@ export const ROCKETS = [
       "count": 2,
       "pattern": "twin"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "lvm3-launch",
+    "model_names": [
+      "Launch Vehicle Mark-3 (GSLV Mk III)"
+    ]
   },
   {
     "id": "long-march-2d",
@@ -2189,8 +2301,15 @@ export const ROCKETS = [
       "pattern": "single"
     },
     "stage1_len_m": 22.5,
-    "livery": "unknown",
-    "class": "inferred"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "inferred",
+    "model": "sslv-launch",
+    "model_names": [
+      "SSLV"
+    ]
   },
   {
     "id": "hyperbola-3",

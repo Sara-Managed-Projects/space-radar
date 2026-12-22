@@ -2098,6 +2098,31 @@ public references.
 CASC does not endorse this work.
 <!-- internal #409, batch 4: end -->
 
+<!-- internal #409, batch 5: begin -->
+## 3c-launchers-5. Atlas V N22 and 551, PSLV XL and CA, LVM3, GSLV Mk II, SSLV, Vega-C (2026-12-22)
+
+Internal issue #409, fifth batch. Eight files built by Space Radar in code with three new builders (`tools/launch-builder/atlas.py`,
+`tools/launch-builder/isro.py`, `tools/launch-builder/vega.py`), from the makers' figures as Wikipedia and Launch Library 2 give them,
+NASA's and ESA's photographs and a scale model on Wikimedia Commons, and the vehicle pictures in ISRO's own mission brochures.
+No lettering, flag or logo is drawn. The pictures listed in each row of `registry/models.yaml` were looked at only; none was traced, copied or shipped. Built from public references.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `atlas-v-n22-launch.glb` | Atlas V N22: the tan core, two solid boosters, the Centaur section and Starliner | ULA's and Wikipedia's figures; NASA's pad photographs (public domain) | 65 KB |
+| `atlas-v-551-launch.glb` | Atlas V 551: five GEM 63 boosters, the 5.4 m long fairing | ULA's and Launch Library 2's figures; NASA's pad photograph of the core (public domain) | 92 KB |
+| `pslv-xl-launch.glb` | PSLV XL: six strap-ons, the maroon ribbed sections, the SITVC tanks | Wikipedia's figures; ISRO's PSLV-C62 brochure and a pad photograph (GODL-India) | 127 KB |
+| `pslv-ca-launch.glb` | PSLV-CA: the core alone | Wikipedia's figures; ISRO's PSLV-C62 brochure (GODL-India) | 69 KB |
+| `lvm3-launch.glb` | LVM3: two S200 boosters, the black equipment bay, the 5 m fairing | Wikipedia's figures; ISRO's LVM3-M6 brochure and a pad photograph (GODL-India) | 91 KB |
+| `gslv-mk2-launch.glb` | GSLV Mk II: four liquid strap-ons, the black interstages, the 3.4 m fairing | Wikipedia's figures; ISRO's GSLV-F17 brochure and a pad photograph (GODL-India) | 81 KB |
+| `sslv-launch.glb` | SSLV: the blue bands, the lattice interstage, the red aft skirt and fins | Wikipedia's figures; ISRO's SSLV-D3 brochure (GODL-India) | 60 KB |
+| `vega-c-launch.glb` | Vega-C: the P120C, the narrower upper stages, the 3.3 m fairing | ESA's and Wikipedia's figures; a scale model photographed by Pline (CC BY-SA 4.0) and an ESA launch picture (CC BY-SA 3.0 IGO) | 50 KB |
+
+**Credit lines:** `3D model: built by Space Radar from ULA's and Boeing's published dimensions and public pictures (built from public
+references)`; `3D model: built by Space Radar from ISRO's published dimensions and public pictures (built from public references)`;
+`3D model: built by Space Radar from ESA's and Avio's published dimensions and public pictures (built from public references)`.
+None of the makers endorses this work.
+<!-- internal #409, batch 5: end -->
+
 <!-- 1.7.2 sts1: begin -->
 ## 3b-r171. Release 1.7.2: the Shuttle stack without its orbiter, and the orbiter with its doors and gear, for the STS-1 Moment, from NASA's own files (2026-11-03)
 

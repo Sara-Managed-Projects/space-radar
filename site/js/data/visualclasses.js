@@ -703,7 +703,15 @@ export const VISUAL_CLASSES = [
 "long-march-6a-launch",
 "long-march-6c-launch",
 "long-march-8a-launch",
-"long-march-12-launch"
+"long-march-12-launch",
+"atlas-v-n22-launch",
+"pslv-xl-launch",
+"pslv-ca-launch",
+"lvm3-launch",
+"atlas-v-551-launch",
+"gslv-mk2-launch",
+"sslv-launch",
+"vega-c-launch"
 ],
 "model_kinds": [
 "rocket-upper-stage",
@@ -731,6 +739,7 @@ export const VISUAL_CLASSES = [
 "vulcan-vc6l",
 "vega-c",
 "vega",
+"atlas-v-551",
 "atlas-v",
 "h3",
 "h3-24",
@@ -740,6 +749,7 @@ export const VISUAL_CLASSES = [
 "new-glenn",
 "firefly-alpha",
 "terran-r",
+"pslv-xl",
 "pslv",
 "pslv-ca",
 "gslv-mk2",
