@@ -4,7 +4,7 @@
 //   2. A family row (a bare "Ariane 6", "Vulcan", "H3", "PSLV", "Vega", "Soyuz 2.1a") is drawn as the version its row says it
 //      draws (`model_as`), and the card's name says which version that is.
 //   3. The spellings the feed uses that the gates missed: "Kuaizhou 1A", "Soyuz 2.1b Fregat", "Vega-C Block 2".
-//   4. "a small commercial launcher" wears an illustrative form, made 'form' and generic, so the card says it is the kind of thing.
+//   4. "a small commercial launcher" wears an illustrative form, generic with no made, so the card gives the class sentence: the kind of thing.
 //   5. A launch's card name has one article, the right one ("an H3-22 rocket", "a HANBIT-Nano rocket", never "a a ...").
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -64,8 +64,12 @@ check(wears(launch('Starship', ['Starship'], 'SpaceX')) === null, 'a plain "Star
 {
   for (const [name, prov] of [['SR75', 'HyImpulse'], ['Mir', 'Agency for Defense Development']]) {
     const e = launchModelFor(launch(name, [], prov));
-    check(e && e.file === 'small-launcher-form-launch.glb' && e.made === 'form' && e.generic === true && e.name === 'a small commercial launcher', `${name} (${prov}) wears the small launcher's form as the kind of thing: ${JSON.stringify(e)}`);
+    check(e && e.file === 'small-launcher-form-launch.glb' && !e.made && e.generic === true && e.name === 'a small commercial launcher', `${name} (${prov}) wears the small launcher's form as the kind of thing: ${JSON.stringify(e)}`);
   }
+  // The card gives the generic class sentence, not the form clause ("no picture of it is public"): pictures of these launchers exist.
+  const { drawingLine } = await imp('site/js/ui/cards.js');
+  const line = drawingLine(launch('SR75', [], 'HyImpulse'));
+  check(typeof line === 'string' && line.includes('the kind of thing') && !/no picture/.test(line), `the small launcher's card says it is the kind of thing: ${line}`);
 }
 
 // 5. one article, the right one

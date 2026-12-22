@@ -2455,7 +2455,7 @@ const LAUNCH_MADE = { 'falcon9-launch': 'dimensions', 'falcon-heavy-launch': 'di
   'gravity-2-launch': 'renders', 'kinetica-1-launch': 'dimensions', 'hyperbola-3-launch': 'renders', 'nebula-1-launch': 'dimensions', 'themis-launch': 'dimensions', 'hanbit-nano-launch': 'renders', 'orbex-prime-launch': 'dimensions', 'skyrora-xl-launch': 'renders',
   'rfa-one-launch': 'renders', 'latitude-zephyr-launch': 'renders', 'maia-launch': 'renders', 'miura-5-launch': 'dimensions', 'eris-block-1-launch': 'dimensions', 'zero-launch': 'renders', 'stoke-nova-launch': 'renders', 'long-march-10a-launch': 'dimensions',
   'astra-rocket-4-launch': 'renders', 'gaganyaan-tv-d1-launch': 'dimensions', 'callisto-launch': 'renders', 'hyimpulse-sl1-launch': 'renders',
-  'jielong-3-launch': 'dimensions', 'kairos-launch': 'renders', 'small-launcher-form-launch': 'form' };
+  'jielong-3-launch': 'dimensions', 'kairos-launch': 'renders', 'small-launcher-form-launch': 'g' }; // 'g': a class stand-in, the generic sentence ('the kind of thing'), no made
 export function launchModelFor(record) {
   const id = record && record.klass === 'rocket' && record.meta ? record.meta.modelVariant : null;
   let row = id ? ROCKET_BY_ID[id] : null;
@@ -2468,7 +2468,7 @@ export function launchModelFor(record) {
   else if (Array.isArray(row.model_names) && !row.model_names.some((n) => String(n).trim().toLowerCase() === String(record.meta.rocket || '').trim().toLowerCase())) return null;
   if (!row || !row.model) return null;
   const d = String(row.display || row.id).replace(/^(the|an?) /i, ''), made = LAUNCH_MADE[row.model];
-  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: (/^[AEIOU]|^[FHLMNRSX][A-Z0-9]{0,3}\b/.test(d) ? 'an ' : 'a ') + d + (/\b(rocket|launcher|booster|demonstrator)\b/i.test(d) ? '' : ' rocket'), klass: ['rocket'], keepAttitude: true, keepPlume: true, ...(made ? { made } : {}), ...(made === 'form' ? { generic: true } : {}), ...padStand(row) });
+  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: (/^[AEIOU]|^[FHLMNRSX][A-Z0-9]{0,3}\b/.test(d) ? 'an ' : 'a ') + d + (/\b(rocket|launcher|booster|demonstrator)\b/i.test(d) ? '' : ' rocket'), klass: ['rocket'], keepAttitude: true, keepPlume: true, ...(made === 'g' ? { generic: true } : made ? { made } : {}), ...padStand(row) });
 }
 /**
  * A LAUNCH ON ITS PAD IS MET LOW, AT ITS REAL HEIGHT (the ground sites' way, public #1722 and #1726). Before liftoff the vehicle stands

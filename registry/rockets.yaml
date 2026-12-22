@@ -1550,7 +1550,7 @@ rockets:
     engines: {count: 1, pattern: unknown}
     livery: unknown
     class: inferred
-    model: small-launcher-form-launch    # layers-16: an illustrative form for the class (tools/launch-builder/l16_more.py), made: form
+    model: small-launcher-form-launch    # layers-16: an illustrative form for the class (tools/launch-builder/l16_more.py); the card gives the generic class sentence, no made
     source: "class-typical dimensions for a small commercial orbital launcher. NOT any one vehicle: SL1, ZERO and Eris Block 1 have rows of their own, which win before this one"
     note: "the card says this is a family shape, so a reader is told the drawing is a class and not the rocket. Providers whose vehicles are not small -- Stoke Space, i-Space, Orienspace, Relativity, MaiaSpace -- are deliberately absent and fall to the generic rocket, except for the vehicles that have a row of their own (Maia, Gravity-2)."
 
