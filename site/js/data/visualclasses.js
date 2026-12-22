@@ -1115,6 +1115,9 @@ export const VISUAL_CLASSES = [
 "gaganyaan-tv-d1-launch",
 "callisto-launch",
 "hyimpulse-sl1-launch",
+"jielong-3-launch",
+"kairos-launch",
+"small-launcher-form-launch",
 "neutron-launch",
 "terran-r-launch",
 "spectrum-launch",
@@ -1239,6 +1242,8 @@ export const VISUAL_CLASSES = [
 "gaganyaan-tv-d1",
 "callisto",
 "hyimpulse-sl1",
+"smart-dragon-3",
+"kairos",
 "small-commercial-orbital"
 ],
 "layers": [
