@@ -114,8 +114,6 @@ export const MODEL_LOOKS = {
   "jam-e-jam-1.glb": "pbr",
   "jwst.glb": "pbr",
   "kineis.glb": "pbr",
-  "kosmos-2589.glb": "pbr",
-  "kosmos-2590.glb": "pbr",
   "kosmos3m-stage2.glb": "pbr",
   "ldpe.glb": "pbr",
   "leonov-eva.glb": "pbr",
