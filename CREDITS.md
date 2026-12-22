@@ -1277,6 +1277,26 @@ says "the kind of thing, not this exact one". No picture was used.
 **Credit line:**
 `Shapes are ours and illustrative: the kind of satellite each Guowang maker builds (built from public references); not these craft's look, which nobody has shown`
 
+### The military catalogue's unpictured craft: illustrative forms (models/milcom-8, 2026-12-22)
+
+Eight new files for craft of which nothing is published but J. McDowell's GCAT sizes and outline (satcat.tsv of 2026-12-20, CC BY 4.0), built in code
+(`tools/flatbox-builder/`, sharing `milcom_forms.py`). These are ILLUSTRATIVE FORM-FACTOR shapes (`kind: illustrative`): the card says "the kind of thing,
+not this exact one". No picture was used, because none is public.
+
+| File | What | What it was drawn from | Terms |
+|---|---|---|---|
+| `persona.glb` (20 KB) | Persona (illustrative): Russia's Persona electro-optical reconnaissance satellites COSMOS 2486 (2013) and COSMOS 2506 (2015), a stand-in | GCAT's size and mass for Persona and the published account of its Yantar-derived bus and telescope; no picture of a Persona is public; built from public references by Space Radar in code (tools/flatbox-builder/persona.py) | illustrative |
+| `naprazheniye.glb` (10 KB) | Naprazheniye (illustrative): COSMOS 2523, the small craft released in 2017 from COSMOS 2521 (itself released from COSMOS 2519), a stand-in | GCAT's size and mass for COSMOS 2523; no picture of it is public; built from public references by Space Radar in code (tools/flatbox-builder/naprazheniye.py) | illustrative |
+| `lotos-subsat.glb` (7 KB) | Lotos subsatellite (illustrative): the two Lotos subsatellites COSMOS 2566 and COSMOS 2571, launched with the Lotos-S1 satellites COSMOS 2565 and 2570, a stand-in | GCAT's size and mass for the two Lotos subsatellites; no picture of either is public; built from public references by Space Radar in code (tools/flatbox-builder/lotos_subsat.py) | illustrative |
+| `mozhaets-6.glb` (7 KB) | Mozhaets-6 (illustrative): COSMOS 2595 (Mozhaets-6), the Mozhaisky Military Space Academy's small training satellite, a stand-in | GCAT's size and mass for Mozhaets-6; no picture of the flight craft is public; built from public references by Space Radar in code (tools/flatbox-builder/mozhaets_6.py) | illustrative |
+| `ru-unk-a.glb` (11 KB) | Unidentified Russian craft of 2026-023 (illustrative): the eight unidentified Russian craft of launch 2026-023, COSMOS 2601 to 2608, a stand-in | GCAT's uncertain size and mass for the eight craft of 2026-023; nothing else about them is published; built from public references by Space Radar in code (tools/flatbox-builder/ru_unk_a.py) | illustrative |
+| `ru-unk-b.glb` (13 KB) | Unidentified Russian craft of 2026-083 (illustrative): the six unidentified Russian craft of launch 2026-083, COSMOS 2609 to 2614, a stand-in | GCAT's size for the six craft of 2026-083; nothing else about them is published; built from public references by Space Radar in code (tools/flatbox-builder/ru_unk_b.py) | illustrative |
+| `usa-p11.glb` (8 KB) | P-11 subsatellite (illustrative): USA 81 (1992), a US signals-intelligence subsatellite of the P-11 series, a stand-in | GCAT's uncertain size for USA 81; no picture of it is public; built from public references by Space Radar in code (tools/flatbox-builder/usa_p11.py) | illustrative |
+| `usa-sldcom.glb` (7 KB) | SLDCOM (illustrative): USA 119 (1996), the craft GCAT calls SLDCOM 4, launched with a NOSS pair, a stand-in | GCAT's uncertain size for USA 119; no picture of it is public; built from public references by Space Radar in code (tools/flatbox-builder/usa_sldcom.py) | illustrative |
+
+**Credit line:**
+`Shapes are ours and illustrative, at GCAT's published sizes (built from public references); not these craft's look, which nobody has shown`
+
 ## 3b-9. Four more built from dimensions — MetOp, XMM-Newton, TerraSAR-X, StriX (2026-10-13)
 
 The seventh batch: two European craft that had no shape of their own, and two radar satellites

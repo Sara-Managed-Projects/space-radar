@@ -37,4 +37,22 @@ export const FAMILIES = [
   ['haiyang-3a', 'Haiyang-3A', 'renders', 0, '190t'],
   // Gunter 'HY 4A' with its render; GCAT CAST-968?; only one object
   ['haiyang-4', 'Haiyang-4', 'renders', 0, '1bsg'],
+  // models-milcom-8: begin -- the military catalogue's unpictured craft, illustrative forms at GCAT's sizes (registry/models.yaml rows of the same ids)
+  // models-milcom-8: Persona (GCAT bus Persona-1, TsSKB-Progress, 7 t, 6.3 x 2.7 m): COSMOS 2486 and 2506. No picture is public: a form at GCAT's size (kind: illustrative)
+  ['persona', 'a Persona-class reconnaissance satellite', 'form', 1, 'u89 16a'],
+  // models-milcom-8: COSMOS 2523 (GCAT 'Naprazheniye No. 1?', 47 kg, 0.4 x 0.2 m box), released from COSMOS 2521. No picture: a form at GCAT's size (kind: illustrative)
+  ['naprazheniye', 'a small released inspector craft', 'form', 1, 'x62'],
+  // models-milcom-8: the Lotos subsatellites (GCAT 'Lotos subsat 1/2', about 10 kg, 0.3 x 0.2 m): COSMOS 2566 and 2571. No picture: a form at GCAT's size (kind: illustrative)
+  ['lotos-subsat', 'a Lotos subsatellite', 'form', 1, '15yn 2x9'],
+  // models-milcom-8: Mozhaets-6 (GCAT: NPO PM, about 20 kg, 0.3 x 0.1 m, bus 'Cubesat?'): COSMOS 2595. No picture: a form at GCAT's size (kind: illustrative)
+  ['mozhaets-6', 'a Mozhaets training satellite', 'form', 1, '1elx'],
+  // models-milcom-8: 2026-023 B to J (GCAT 'RU UNK A1' to 'A8', maker unknown, about 500 kg, 3.0 x 1.3 m, 'Cyl + 2 Pan?'): COSMOS 2601 to 2608. A form at GCAT's size (kind: illustrative)
+  ['ru-unk-a', 'an unidentified Russian satellite', 'form', 1, '1g7v 1 1 1 1 1 1 1'],
+  // models-milcom-8: 2026-083 (GCAT 'Unk 1' to 'Unk 6', maker unknown, 6.3 x 2.7 m, 'Cyl + 2 Pan'): COSMOS 2609 to 2614. A form at GCAT's size (kind: illustrative)
+  ['ru-unk-b', 'an unidentified Russian satellite', 'form', 1, '1h1u 4 1 3 1 1'],
+  // models-milcom-8: USA 81 (GCAT 'P-11 No. 5105', LMSC/Motorola, 'Cyl + Ant', span 10 m?). No picture: a form at GCAT's size (kind: illustrative)
+  ['usa-p11', 'a P-11-class subsatellite', 'form', 1, 'gxp'],
+  // models-milcom-8: USA 119 (GCAT 'SLDCOM 4', bus 'NOSS B', 3 t, 3.0 x 4.0 m 'Cyl'). No picture: a form at GCAT's size (kind: illustrative)
+  ['usa-sldcom', 'an SLDCOM-class satellite', 'form', 1, 'ifp'],
+  // models-milcom-8: end
 ];
