@@ -5199,6 +5199,12 @@ Built in code by this project (`tools/bus-builder/geofam.py`, models/highorbit) 
 | `mev.glb` (51 KB) | A silver box taped in black with white radiators and no communications reflectors, a docking probe with three capture arms off the aft end, a small dish on the deck, two wings of three panels, 25.0 m | GCAT (sizes); an illustrative form, no picture traced | built by us; numbers are facts |
 | `meridian.glb` (62 KB) | A 1.8 x 2.0 x 3.0 m box in dark blanket, white radiators, two steerable dishes on masts and a horn cluster on the Earth deck, two wings of two panels, 10.0 m | GCAT (sizes); an illustrative form, no picture traced | built by us; numbers are facts |
 | `astranis-microgeo.glb` (50 KB) | A small 1.3 x 1.4 x 1.3 m box in silver blanket, white radiators, a 1.0 m reflector on the Earth deck, two wings of two panels, 10.0 m | GCAT (sizes); an illustrative form, no picture traced | built by us; numbers are facts |
+| `nasa-polar.glb` (24 KB) | A 24-sided drum 2.4 m across covered in cells, a despun platform with instrument boxes, two axial booms; the four 65 m wire antennas are not drawn | GCAT (sizes); an illustrative form, no picture traced | built by us; numbers are facts |
+| `nasa-image.glb` (14 KB) | An eight-sided drum 2.3 m across covered in cells, three imagers on the top deck, two axial masts; the four 250 m wire antennas are not drawn | GCAT (sizes); an illustrative form, no picture traced | built by us; numbers are facts |
+| `arase.glb` (13 KB) | A 1.5 x 1.5 x 1.7 m gold box, four panels in a cross, four 15 m wire antennas, two magnetometer masts and two axial antennas | GCAT (sizes); an illustrative form, no picture traced | built by us; numbers are facts |
+| `ao10.glb` (10 KB) | A three-armed star 1.3 m across and 0.4 m thick, cells on the arms, whips at the tips, a motor nozzle under the hub | GCAT (sizes); an illustrative form, no picture traced | built by us; numbers are facts |
+| `fltsatcom.glb` (37 KB) | A hexagonal body 2.4 m across, a 4.0 m UHF dish on a mast, a helix antenna, two wings of two panels, 13.2 m | GCAT (sizes); an illustrative form, no picture traced | built by us; numbers are facts |
+| `smile.glb` (42 KB) | A 2.4 x 2.6 x 3.0 m gold box, the soft X-ray imager's barrel and a UV imager on the top deck, a magnetometer boom, two wings of two panels, 9.8 m | GCAT (sizes); an illustrative form, no picture traced | built by us; numbers are facts |
 <!-- models/highorbit: end -->
 
 

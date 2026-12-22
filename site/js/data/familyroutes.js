@@ -48,4 +48,17 @@ export const FAMILIES = [
   ['meridian', 'a Meridian communications satellite', 'form', 1, 'v3c 37h m9 5bf coa'],
   // GCAT bus 'MicroGEO' (maker Astranis): Arcturus, UtilitySat, NuView Alpha and Bravo, Agila
   ['astranis-microgeo', 'an Astranis MicroGEO satellite', 'form', 1, '17hv 4oz 1 1 1'],
+  // highorbit-6 (2026-12-22): one-off high-orbit science, amateur and naval craft, each an illustrative form at GCAT's sizes (tools/bus-builder on scifam.py)
+  // GCAT bus 'Wind', shape 'Cyl + Ant': NASA's POLAR (1996-013A)
+  ['nasa-polar', 'a spinning magnetospheric observatory (POLAR)', 'form', 1, 'id6'],
+  // GCAT bus 'LM100', shape 'Oct Cyl + 4 Ant': NASA's IMAGE (2000-017A)
+  ['nasa-image', 'a spinning magnetospheric imager (IMAGE)', 'form', 1, 'k5d'],
+  // GCAT bus 'SPRINT-B', shape 'Box+4 pan+6 ant': JAXA's Arase (2016-080A)
+  ['arase', 'a radiation-belt satellite (Arase)', 'form', 1, 'wbs'],
+  // GCAT bus 'AMSAT Phase 3', shape 'Star': AO-10 (1983-058B)
+  ['ao10', 'an amateur-radio satellite (AMSAT Phase 3B)', 'form', 1, 'awh'],
+  // GCAT bus 'FLTSATCOM', shape 'Hex Cyl + Dish + 2 Pan': FLTSATCOM 8 (1989-077A)
+  ['fltsatcom', 'a Fleet Satellite Communications (FLTSATCOM) satellite', 'form', 1, 'fml'],
+  // GCAT shape 'Box + 2 panels': ESA and CAS's SMILE (2026-109A)
+  ['smile', 'a magnetosphere-imaging explorer (SMILE)', 'form', 1, '1hc3'],
 ];
