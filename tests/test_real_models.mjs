@@ -831,6 +831,14 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   for (const [norad, name] of [[46458, 'JILIN-1 GAOFEN 3F'], [68691, 'JILIN GAOFEN OBJECT A'], [43099, 'SUPERVIEW-1 03']]) {
     check(!(realModelFor(sat(norad, name)) || {}).file?.match(/^(jilin1-|superview-neo)/), `${name}, a generation not drawn, wears none of the third pass's files`);
   }
+  // the families' fourth pass (forge #174): the Gaofen generations by catalogue number; Gaofen-1 itself and 5 01A keep what they had
+  for (const [norad, name, file] of [[43260, 'GAOFEN-1 03', 'gaofen-1b.glb'], [49122, 'GAOFEN-5 02', 'gaofen-5.glb'], [101644, 'GAOFEN-7 02', 'gaofen-7.glb'],
+    [40894, 'GAOFEN-9 01', 'gaofen-9.glb'], [60249, 'GAOFEN-11 05', 'gaofen-11.glb'], [55912, 'GAOFEN-13 02', 'gaofen-13.glb'], [66175, 'GAOFEN-14 02', 'gaofen-14.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
+  }
+  check((realModelFor(sat(39150, 'GAOFEN-1')) || {}).file === 'gaofen-1.glb', 'GAOFEN-1 keeps gaofen-1.glb');
+  check(!(realModelFor(sat(54640, 'GAOFEN-5 01A')) || {}).file?.startsWith('gaofen-5'), 'GAOFEN-5 01A, another build, does not wear gaofen-5.glb');
   // the families' first pass (forge #174): each family's own file, by catalogue number; the HawkEye Pathfinder keeps its own, OG1 has none
   for (const [norad, name, file] of [[47505, 'HAWK-2A', 'hawkeye360-defiant.glb'], [101146, 'HAWK-16A', 'hawkeye360-defiant.glb'], [43765, 'HAWK-A', 'hawkeye360-block1.glb'],
     [43890, 'GRUS-1A', 'grus-1.glb'], [64579, 'GRUS-3ALPHA', 'grus-3.glb'], [69919, 'GRUS-3D', 'grus-3.glb'], [41189, 'ORBCOMM FM116', 'orbcomm-og2.glb'],

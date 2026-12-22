@@ -286,6 +286,16 @@ const JLGF02 = { colour: 'satellite', name: 'Jilin-1 Gaofen-02', made: 'dimensio
 const JLKF01 = { colour: 'satellite', name: 'Jilin-1 Kuanfu-01', made: 'dimensions', axes: 'app' };
 const JLKF02 = { colour: 'satellite', name: 'Jilin-1 Kuanfu-02', made: 'dimensions', axes: 'app' };
 // models-families-3: end
+// models-families-4: begin
+// What the routes of the families' fourth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
+const GF1B = { colour: 'satellite', name: 'Gaofen-1 02 to 04', made: 'dimensions', axes: 'app' };
+const GF5 = { colour: 'satellite', name: 'Gaofen-5', made: 'dimensions', axes: 'app' };
+const GF7 = { colour: 'satellite', name: 'Gaofen-7', made: 'dimensions', axes: 'app' };
+const GF9 = { colour: 'satellite', name: 'Gaofen-9', made: 'dimensions', axes: 'app' };
+const GF11 = { colour: 'satellite', name: 'Gaofen-11', made: 'dimensions', axes: 'app' };
+const GF13 = { colour: 'satellite', name: 'Gaofen-13', made: 'dimensions', axes: 'app' };
+const GF14 = { colour: 'satellite', name: 'Gaofen-14', made: 'dimensions', axes: 'app' };
+// models-families-4: end
 // models-megacon-3: begin
 // Guowang's launches by maker (Gunter's Space Page, hwd-01/-04/-07.htm, read 2026-12-21: Type 1 CAST, Type 2 SECM, Type 3 Galaxy Space):
 // [COSPAR launch, first and last catalogue number of its HULIANWANG DIGUI craft on 2026-12-21, maker]. A launch not in this list wears
@@ -415,6 +425,15 @@ export const REAL_MODELS = {
     ...FAM('jilin1-kuanfu01.glb', JLKF01, 'JILIN-1 KUANFU', [[45016, ' 01'], [49003, '-01B'], [52443, ' 01C']]),
     ...FAM('jilin1-kuanfu02.glb', JLKF02, 'JILIN-', [[57696, '1 KUANFU 02A'], [61189, '01 KUANFU 02B 1'], [61190, '01 KUANFU 02B 2'], [61191, '01 KUANFU 02B 3'], [61192, '01 KUANFU 02B 4'], [61193, '01 KUANFU 02B 5'], [61194, '01 KUANFU 02B 6']]),
     // models-families-3: end
+    // models-families-4: begin
+    ...FAM('gaofen-1b.glb', GF1B, 'GAOFEN-1 0', [[43259, '2'], [43260, '3'], [43262, '4']]),
+    ...FAM('gaofen-5.glb', GF5, 'GAOFEN-5 0', [[43461, '1'], [49122, '2']]),
+    ...FAM('gaofen-7.glb', GF7, 'GAOFEN-7 0', [[44703, '1'], [101644, '2']]),
+    ...FAM('gaofen-9.glb', GF9, 'GAOFEN-9 0', [[40894, '1'], [45625, '2'], [45794, '3'], [46025, '4'], [46232, '5']]),
+    ...FAM('gaofen-11.glb', GF11, 'GAOFEN-11 0', [[43585, '1'], [46396, '2'], [49492, '3'], [54818, '4'], [60249, '5']]),
+    ...FAM('gaofen-13.glb', GF13, 'GAOFEN-13 0', [[46610, '1'], [55912, '2']]),
+    ...FAM('gaofen-14.glb', GF14, 'GAOFEN-14 0', [[47231, '1'], [66175, '2']]),
+    // models-families-4: end
     // 0078 r14-m2: begin
     // thuraya (public #1123): 2 craft by number, from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('thuraya.glb', 'THURAYA', 'Thuraya', [[27825, '-2'], [32404, '-3']]),

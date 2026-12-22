@@ -1266,6 +1266,24 @@ published dimensions and pictures; details simplified".
 
 **Credit line:**
 `3D model: built by Space Radar from public references (the operators' renditions, looked at only; published masses)`
+### The families' fourth pass (2026-12-21, forge #174)
+
+Seven new files for the Gaofen (CHEOS) generations, built in code (`tools/flatbox-builder/`) from published masses and the renditions
+Gunter's Space Page prints. No dimensions are published for any of them, so every size is ours; each row in `registry/models.yaml`
+says so. Every picture was LOOKED AT ONLY; no picture is in any file.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `gaofen-1b.glb` | Gaofen 1-02 to 04: a gold box, two black camera barrels, two wings of three panels | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-1-02.htm>), looked at only; 805 kg | ours; facts quoted |
+| `gaofen-5.glb` | Gaofen 5 and 5-02: a box crowded with instruments, one wing of four panels on a truss | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-5.htm>), looked at only; 2 700 kg | ours; facts quoted |
+| `gaofen-7.glb` | Gaofen 7: a big yellow-gold box, a camera module with two lenses, two wings of four dark panels | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-7.htm>), looked at only; 2 400 kg | ours; facts quoted |
+| `gaofen-9.glb` | Gaofen 9: a long pale-gold body, a white shroud ring, three single wings | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-9.htm>), looked at only; about 1 700 kg | ours; facts quoted |
+| `gaofen-11.glb` | Gaofen 11: a long grey column under a wider box, two square panels | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-11.htm>), looked at only; 3 000 kg | ours; facts quoted |
+| `gaofen-13.glb` | Gaofen 13 (geostationary): a long orange-gold octagonal column, two wings | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-13.htm>), looked at only; 4 600 kg | ours; facts quoted |
+| `gaofen-14.glb` | Gaofen 14: a gold octagonal column, four lenses, two long wings | the rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-14.htm>), looked at only; about 6 500 kg | ours; facts quoted |
+
+**Credit line:**
+`3D model: built by Space Radar from public references (renditions as Gunter's Space Page prints them, looked at only; published masses)`
 
 ### The mega-constellations, second file: Qianfan (2026-12-21, internal #58)
 
