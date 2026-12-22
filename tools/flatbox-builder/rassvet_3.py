@@ -4,16 +4,14 @@ Plesetsk from 23 March 2026 (the map's RASSVET-3 1 to 48): a new build for the m
 Metres, the app's axes, as starlink_v1.py: +Z the Earth face, the one wing along -Z (it stands up from the chassis's zenith face,
 square to it, away from the Earth), its cells to +Y, the chassis's long side along X. Origin at the chassis's centre.
 
-PUBLISHED: the mass, 370 kg (Gunter's Space Page, space.skyrocket.de/doc_sdat/rassvet-3.htm; RussianSpaceWeb,
-russianspaceweb.com/spacecraft-2026-0323.html); krypton electric thrusters, laser intersatellite terminals, solar arrays and batteries
-(Gunter's); sixteen to a launch, released as a cluster from the Soyuz third stage (RussianSpaceWeb). Ukraine's Defence Intelligence,
+PUBLISHED: RussianSpaceWeb (russianspaceweb.com/spacecraft-2026-0323.html): around 370 kg each, sixteen to a launch, released as a cluster from the Soyuz third stage (RussianSpaceWeb). Ukraine's Defence Intelligence,
 as reported by Janes (Dec 2026), gives about 280 kg and 2.7 x 1.8 x 0.6 m: an outside estimate, taken here as the stowed envelope
 (the chassis's 2.7 m length; its 1.8 m and 0.6 m as the chassis plus the folded wing and the stowed dishes).
 READ OFF PICTURES, LOOKED AT ONLY (nothing traced, no picture in a file):
-  - Bureau 1440's render on Gunter's page (img_sat/rassvet-3__1.jpg): a long white slab chassis; one wing standing up from the
-    middle of its zenith face on three thin posts, four rows of two panels, black cell fields in gold frames with clipped outer
-    corners and dark hinge points; a row of dark dome-like units along the wing's foot; at each short end a white dish on a jointed
-    arm; under the chassis two white boxes with gold ends, a lying silver tank between them and white upright cylinders at the ends;
+  - Bureau 1440's clean-room photograph on its own site (1440.space, 'file_KUvxYP5.FACikh', all rights reserved, looked at only):
+    the stowed craft upright on its stand, the Earth face out: two white boxes with gold-wrapped ends and red discs (the user-link
+    antennas), a gold-blanketed middle with cable runs and small boxes, a large red-faced dish disc stowed at one end, the folded
+    cell stack on top;
   - Bureau 1440's clean-room photograph (RussianSpaceWeb, buro1440_rassvet3_1.jpg, 'Pre-launch processing of a Rassvet-3
     satellite'): the stowed craft, a slab with the folded wing's black cells over one broad face, gold film round the panel edges,
     thick gold cable bundles looping round the ends, a white disc (a stowed dish) at the end;
@@ -22,8 +20,11 @@ READ OFF PICTURES, LOOKED AT ONLY (nothing traced, no picture in a file):
     reflectors under the ends.
 OURS (not published): the chassis's 2.7 x 1.3 x 0.32 m, the wing's 2.6 x 4.1 m and its 0.35 m posts, the panels' cell pattern, the
 dishes' 0.5 m and arms, the domes' and boxes' sizes, which Earth-face unit does what (the two gold-ended boxes read as the user-link
-antennas, the tank as the krypton tank, the small nozzle on the -X end as the thruster), the trackers and the harness runs.
-The deployed shape follows the maker's render (honesty level 3, made from renders, with the clean-room photo for the stowed body).
+antennas, the tank as the propellant tank of an electric thruster, the small nozzle on the -X end as the thruster), the trackers and the harness runs.
+REDRAWN 22 Dec 2026 (the licence rule): a render on a source this repository no longer uses is no longer drawn from. The body and the
+Earth-face units stand on the maker's photographs above; the deployed wing (one wing standing from the zenith face on posts, four rows
+of two panels, a row of dark domes at its foot) and the dishes on jointed arms are OURS, the usual form for a flat-packed broadband
+craft, unfolded from the stowed cell stack the photographs show.
 """
 import flib
 from flib import *  # noqa: F401,F403
@@ -64,7 +65,7 @@ def build():
     m.add("upright", "body", WHITE, merge([frustum((sx * 1.15, -CY / 2 - 0.09, -zt - 0.02), (sx * 1.15, -CY / 2 - 0.09, zt + 0.3), 0.08, 0.08, 12)
                                            for sx in (-1, 1)]))
     m.add("upright-cap", "body", GREY, merge([frustum((sx * 1.15, -CY / 2 - 0.09, zt + 0.3), (sx * 1.15, -CY / 2 - 0.09, zt + 0.308), 0.06, 0.06, 10) for sx in (-1, 1)]))
-    # the krypton thruster on the -X end, low (ours), and a black unit on the +X end
+    # the electric thruster on the -X end, low (ours), and a black unit on the +X end
     m.add("thruster-box", "body", BLACK, box((-CX / 2 - 0.07, 0.3, 0.02), (0.14, 0.24, 0.2)))
     m.add("thruster-ring", "body", GREY, torus((-CX / 2 - 0.15, 0.3, 0.02), (1, 0, 0), 0.075, 0.014, 14, 4))
     m.add("thruster-face", "body", BLACK, disc((-CX / 2 - 0.148, 0.3, 0.02), (-1, 0, 0), 0.065, 12))

@@ -51,7 +51,7 @@ def deck(m, sx, sy, sz, horns=((0.0, -0.45, 2, 3),), sensor=(0.55, 0.55)):
 
 def aft_end(m, sx, sy, sz):
     """The aft end: the adapter cone and ring, the apogee engine, thruster pairs, star trackers, and the two plasma thrusters'
-    pods (Gunter's Space Page lists four SPT-100 on AMC-23 and W7) on the north and south radiator edges."""
+    pods (plasma station-keeping thrusters; their number and place are ours) on the north and south radiator edges."""
     gp.aft(m, sx, sy, sz, foil=GOLD_T[0], engine_r=(0.08, 0.3, 0.7), ring=0.6)
     za = -sz / 2
     for sgn in (-1, 1):

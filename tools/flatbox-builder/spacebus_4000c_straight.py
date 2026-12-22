@@ -7,7 +7,7 @@ PUBLISHED (the size): Arianespace's launch kit VA210 (2012) for Eutelsat 21B: 'D
 EUTELSAT 3D 7.0 x 2.6 m, Span 30.0.
 Drawn: a box 2.0 (wing axis) x 2.2 (east-west) x 5.3 m (between the two kits' 5.1 and 5.5), 37.0 m over the wings.
 READ OFF PICTURES (looked at only; nothing traced or copied): Thales Alenia Space's render of Eutelsat 3D (SatNews, 15 May 2013,
-'ThalesAS_Eutelsat-3D.jpg') and the same render as Arianespace's VA225 kit and Gunter's Space Page print it for Eutelsat 8 West B; the
+'ThalesAS_Eutelsat-3D.jpg') and the same render as Arianespace's VA225 kit prints it for Eutelsat 8 West B (all rights reserved, looked at only); the
 render of Eutelsat 21B in Arianespace's VA210 kit. They agree: a tall box, its north and south faces bright blue-silver OSR, its east
 and west walls and the deck gold; straight wings of five long panels on long V yokes; two large white reflectors high beside the Earth
 deck (one off each wall) and two low (one off each wall), and a smaller fixed dish on the east wall.

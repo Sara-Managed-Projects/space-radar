@@ -5,10 +5,10 @@ Metres, the app's axes for a satellite: +Z the Earth deck, +X the wing axis (the
 face; the gold faces square to Y are the east and west faces. The origin is the body's centre.
 
 PUBLISHED: the Eurostar Neo bus, launch mass about 5 t, 18 kW, 70 Ku-band transponders, all-electric, the fourth Eurostar Neo in orbit
-(Airbus, "EUTELSAT 36D Airbus-built satellite successfully launched", 2024-04, airbus.com; Gunter's Space Page,
-space.skyrocket.de/doc_sdat/eutelsat-36d.htm); 8.0 m long, 3.0 m across, 40 m span (J. McDowell's GCAT).
-READ OFF PICTURES, LOOKED AT ONLY (Airbus's artist's view of 36D as shown by Gunter's Space Page; for the bus itself the Airbus/ESA
-photographs of its sister HOTBIRD 13F/13G, see eurostar_neo_hotbird.py): a taller box than the HOTBIRD twins with broad silver
+(Airbus, "EUTELSAT 36D Airbus-built satellite successfully launched", 2024-04, airbus.com); 8.0 m long, 3.0 m across, 40 m span (J. McDowell's GCAT).
+READ OFF PICTURES, LOOKED AT ONLY (all rights reserved; for the bus the Airbus/ESA photographs of its sister HOTBIRD 13F/13G, see
+eurostar_neo_hotbird.py; REDRAWN 22 Dec 2026 under the licence rule: an artist's view of 36D on a source this repository no longer uses
+is no longer drawn from, so 36D's own antenna farm below is OURS, sized to GCAT's longer body; the shape is unchanged): a taller box than the HOTBIRD twins with broad silver
 radiators, gold east and west faces; two pale reflectors to each side deployed nearly flat, close to the body near its Earth end, and a
 fifth over the deck; a long gold-wrapped boom from the Earth deck's corner carrying a small antenna; the wings as an inner panel then
 pairs of panels side by side.
