@@ -168,4 +168,53 @@ export const FAMILIES = [
   ['xingshidai-20', "a small box satellite with three solar panels", 'form', 1, '19gm'],
   // the Jing'an Dream Star student satellite (August 2026, Long March 6C); about 350 mm, about 50 kg; no picture of the craft found, so the kind, not the craft
   ['jamx01', "a cube-shaped student microsatellite with two solar wings", 'form', 1, '25iu'],
+  // smallsat-16 (2026-12-22): more small satellites from the free pool, built in tools/smallsat-builder; each number checked against its name in the catalogue copy of 2026-12-21 and GCAT
+  // NRL's PL153, a 27 inch Block III POPPY electronic-intelligence satellite of POPPY 5 (1967); GCAT bus NRL MULTI, 77 kg; no photograph of PL153 itself, so it is drawn to the Block III photographs
+  ['poppy-block3', "NRL POPPY Block III", 'dimensions', 0, '27u'],
+  // Iran's Sina-1, built by Polyot (2005, Kosmos-3M); no picture of the craft found, so the kind, not the craft
+  ['sinah-1', "a box-shaped Earth-observation microsatellite with two solar wings", 'form', 1, 'mal'],
+  // Chile's SSOT / FASat-Charlie on Astrium's AstroSat-100 (2011, Soyuz); the body and NAOMI telescope follow the CC0 integration photograph, but no picture of the deployed craft was found, so the wings are ours
+  ['ssot', "an AstroSat-100 Earth-imaging microsatellite", 'form', 1, 'tbv'],
+  // EOS Data Analytics' first imaging satellite on Dragonfly Aerospace's bus (January 2023, Transporter-6), 178 kg
+  ['eos-sat-1', "EOS SAT-1", 'dimensions', 0, '16h9'],
+  // Space-Pi's school-built OrbiCraft-Pro 3U with a small telescope (2023, Soyuz)
+  ['umka-1', "UmKA-1", 'dimensions', 0, '1844'],
+  // Inversion Space's Ray return-capsule demonstrator (January 2025, Transporter-12), 44 kg
+  ['inversion-ray', "Inversion Space Ray", 'dimensions', 0, '1cbn'],
+  // Xona Space's two in-house Pulsar test satellites (2026); no picture of the craft found, so the kind, not the craft beyond a factory photograph of the flat body
+  ['xona-pts', "a flat-panel LEO navigation test satellite with two solar wings", 'form', 1, '2612 b'],
+  // UTIAS Space Flight Laboratory's 3U CanX-2 (2008, PSLV)
+  ['canx-2', "CanX-2", 'dimensions', 0, 'pau'],
+  // Ecuador's EXA 1U CubeSats (2013), with their long wings; Krysaor is drawn as Pegaso's twin on EXA's word
+  ['nee-pegaso', "NEE-01 Pegaso", 'dimensions', 0, 'u7j 82'],
+  // Georgia Tech's twin 1.5U laser-ranging CubeSats (2018, SSO-A)
+  ['range-cubesat', "RANGE CubeSat", 'renders', 0, 'xrx'],
+  // Tyvak International's 6U ELO Alpha for Eutelsat (2020, Vega VV16/18)
+  ['elo-alpha', "ELO Alpha", 'dimensions', 0, '118v'],
+  // the US Army SMDC's SNaP-3 (2015, Atlas V); no picture of the craft found, so the kind, not the craft
+  ['snap-3', "an SMDC SNaP-3 3U CubeSat", 'form', 1, 'vm7'],
+  // the US Space Force STP-27RM Monolith built by SDL (2021, Electron); no picture of the craft found, so the kind, not the craft
+  ['monolith', "a 12U CubeSat with a deployed sensor on a truss", 'form', 1, '11uk'],
+  // the Long March 11 Y2 fourth stage (2016) with CAMSAT's CAS-2T and KCHT's KS-1Q, which never separated from it; no picture of the craft found, so the kind, not the craft
+  ['cz11-stage4-cas2t', "a Long March 11 fourth stage with two attached CubeSats", 'form', 1, 'waf'],
+  // Apogeo Space's 0.3U PicoSats for its IoT constellation (2023, 2024)
+  ['apogeo-pico', "Apogeo Space PicoSat", 'dimensions', 0, '1906 1pg'],
+  // BME's 3P PocketQube HUNITY (2025)
+  ['hunity', "HUNITY", 'dimensions', 0, '1ffy'],
+  // the Portland State Aerospace Society's 1.5U OreSat0.5 (2024)
+  ['oresat0-5', "OreSat0.5", 'dimensions', 0, '1ap9'],
+  // KAIST's 3U Hall-thruster demonstrator (2025, Nuri); GCAT may swap it with Sejong-4 on the same launch: the catalogue's name is the one shown
+  ['k-hero', "K-HERO", 'dimensions', 0, '1ffo'],
+  // AAC SpaceQuest's 4U Sedna AIS satellites (Sedna-2, January 2025, Transporter-12)
+  ['sedna', "AAC SpaceQuest Sedna", 'dimensions', 0, '1cq9'],
+  // NASA Johnson's R5-S10 6U XL inspection CubeSat (2026)
+  ['r5-s10', "NASA R5-S10", 'dimensions', 0, '25s1'],
+  // UNSW Canberra and DSTG's 6U Buccaneer Main Mission for over-the-horizon radar calibration (2025)
+  ['buccaneer-mm', "Buccaneer Main Mission", 'dimensions', 0, '1cst'],
+  // Science Tokyo's 3U deployable-membrane demonstrator (2026)
+  ['origamisat-2', "OrigamiSat-2", 'renders', 0, '1h2z'],
+  // LusoSpace's 8U Lusiada VDES satellites on AAC's platform (Torga is Lusiada-7, 2026); the deployed VDES antenna is our guess, as no picture of it is public
+  ['lusiada', "LusoSpace Lusiada", 'dimensions', 0, '25s2'],
+  // Daejeon's 16U-class, about 23.6 kg satellite (2026); GCAT may swap pieces on this launch: the catalogue's name is the one shown
+  ['daejeonsat-1', "DaejeonSat-1", 'dimensions', 0, '25wn'],
 ];
