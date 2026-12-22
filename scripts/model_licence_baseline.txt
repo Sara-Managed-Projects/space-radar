@@ -122,10 +122,6 @@ microcarb
 capella-acadia
 gaofen-3
 qps-sar
-hawkeye360-defiant
-defiant-bus
-orbcomm-og2
-geesat
 superview-neo1
 superview-neo2
 superview-neo3
@@ -152,8 +148,6 @@ jilin1-shipin03
 jilin1-guangpu
 tianqi-8
 tianqi-6
-orbcomm-og1
-ion-scv
 centispace-1
 centispace-2
 tianqi

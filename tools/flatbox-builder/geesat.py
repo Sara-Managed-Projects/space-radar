@@ -2,11 +2,13 @@
 
 Metres, the app's axes for a satellite: the Earth face on +Z with its round aperture, the two wings along X, their cells on +Y.
 
-PUBLISHED: Geespace (Zhejiang Geely Holding Group) builds and operates them; 130 kg; two deployable solar arrays and batteries;
-six batches of nine to eleven since 2022, one specification for the whole family (Gunter's Space Page, GeeSAT 1, ..., 6).
-READ OFF A PICTURE, LOOKED AT ONLY (Geespace's rendition as Gunter's Space Page prints it; not free, in no file): a box wrapped in
-bright gold foil (its four upright edges are cut off at an angle; drawn square here); two wings of three blue panels each, out of opposite faces on
-white arms; a pale round plate and small gold fittings on the Earth face; small cylinders and an antenna under it.
+PUBLISHED: Geespace (Zhejiang Geely Holding Group) builds and operates them; the first nine (2022) about 100 kg, the eleven of
+February 2024 about 130 kg (CircleID, 'Geely Geespace update', 2024-07-14; NASASpaceflight, 2022-06 and 2024-02); six batches of
+nine to eleven since 2022; one file serves the whole family.
+READ OFF A PICTURE, LOOKED AT ONLY (Geespace's rendition as SatNews prints it, 2024-02-04, all rights reserved; nothing of it is in
+the file; re-cited 22 Dec 2026 instead of a copy on a site whose terms forbid reuse): a tall box wrapped in bright gold foil (its
+upright edges cut off at an angle; drawn square here); two wings of three blue panels each, out of opposite faces on white arms;
+round pale fittings on one broad face; small cylinders and an antenna under it.
 OURS (not published): every size: the 0.62 x 0.62 x 0.72 m box, the 0.62 x 0.48 m panels, the arms, the plate's 0.14 m radius.
 No coplanar layers: every patch stands clear of the crinkled foil (tools/stage-builder/coplanar.py reports it clean).
 """
