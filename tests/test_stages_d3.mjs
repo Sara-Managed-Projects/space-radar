@@ -63,17 +63,21 @@ for (const [name, norad, file] of SHARED) {
   const got = rb(norad, name);
   check(got && got.file === file && /drawn as/.test(got.name || ''), `${name} wears ${file} and its name says whose file it is: ${JSON.stringify(got)}`);
 }
-// THE ONE NAME, TWO STAGES: an Ariane 5 stage of a GS, G or ES flight (an EPS), and a Delta IV number not on either list, keep the generic stage.
+// THE ONE NAME, TWO STAGES: an Ariane 5 stage of a GS, G or ES flight (an EPS) never wears the ESC-A (since collection D4 it wears its own
+// EPS file, held by tests/test_stages_d4.mjs), and a Delta IV number not on either list keeps the generic stage.
 for (const [name, norad] of [['ARIANE 5 R/B', 25990], ['ARIANE 5 R/B', 41863], ['ARIANE 5 R/B', 28913], ['DELTA 4 R/B', 99999]]) {
   const got = rb(norad, name);
-  check(got && !got.file && got.generic === true && got.build === 'stage', `${name} (${norad}) keeps the generic stage: ${JSON.stringify(got)}`);
+  const eps = name === 'ARIANE 5 R/B' && got && got.file === 'ariane5-eps.glb';
+  check(got && got.build === 'stage' && (eps || (!got.file && got.generic === true)), `${name} (${norad}) keeps the generic stage or wears the EPS: ${JSON.stringify(got)}`);
 }
 // Every listed number wears its stage by number, whatever name it is given (the lists were checked against CelesTrak's names when made).
-const NAMES = { 'ariane5-esca': /^ARIANE 5 R\/B$/, 'dcss-4m': /^DELTA 4 R\/B$/, 'dcss-5m': /^DELTA 4H? R\/B$/, 'cz3-stage3': /^CZ-3[ABC] R\/B$/,
+const NAMES = { 'ariane5-esca': /^ARIANE 5 R\/B$/, 'dcss-4m': /^DELTA 4 R\/B$/, 'dcss-5m': /^DELTA 4H? R\/B$/, 'cz3-stage3': /^CZ-(3[ABC]|8) R\/B$/,
   'molniya-blok-l': /^SL-6 R\/B\(2\)$/, 'ius-stage1': /^IUS R\/B\(1\)$/, 'ius-stage2': /^(TITAN 34D )?IUS R\/B\(2\)$/, 'titan-transtage': /^TITAN 3[AC4D]* TRANSTAGE R\/B$/,
   'blok-dm': /^BLOCK DM-SL R\/B$/, 'breezem-core': /^BREEZE-KM R\/B$/ };
 let listed = 0;
-for (const [id, , made, generic, packed, stage] of STAGES) {
+// collection D4's own files (models/layers-5) are held by tests/test_stages_d4.mjs
+const D4 = new Set(['electron-kick', 'ariane5-eps', 'pegasus-stage3', 'cz6a-stage2', 'cz8a-stage2', 'thor-ablestar']);
+for (const [id, , made, generic, packed, stage] of STAGES.filter(([id]) => !D4.has(id))) {
   check(stage === 1 && made === 'dimensions' && !generic && NAMES[id], `${id}: a stage row [id, name, 'dimensions', 0, numbers, 1]`);
   for (const n of unpackNorads(packed)) {
     listed++;
@@ -85,4 +89,4 @@ if (problems.length) {
   console.error(problems.map((p) => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`ok: ${listed} catalogue numbers on ${STAGES.length} stage lists; ${WANT.length} names and numbers of the spent stages of collection D3 each on its own file at its row's length; ${SHARED.length} shared files named; the EPS and unlisted stages stay generic`);
+console.log(`ok: ${listed} catalogue numbers on ${STAGES.length} stage lists; ${WANT.length} names and numbers of the spent stages of collection D3 each on its own file at its row's length; ${SHARED.length} shared files named; the EPS never wears the ESC-A and unlisted Delta IV stages stay generic`);
