@@ -67,8 +67,11 @@ def build():
     # the bus's Earth face: the X-band spiral antenna (a gold disc in rings), the S-band cone, two boxes, the GNSS patch
     ac = V(0.35, YB0 + 0.6, ZBE + 0.02)
     m.add("xband-post", "body", GREY, frustum(ac, ac + V(0, 0, 0.12), 0.08, 0.08, 10))
-    m.add("xband-disc", "body", "#E2D9B0", disc(ac + V(0, 0, 0.125), (0, 0, 1), 0.24, 28))
-    m.add("xband-rings", "body", "#8A6A3A", merge([disc(ac + V(0, 0, 0.128), (0, 0, 1), r, 28, r_in=r - 0.012) for r in (0.07, 0.11, 0.15, 0.19, 0.23)]))
+    # the disc and its rings are one flat face cut into annuli (no ring laid over the disc)
+    rs = (0.07, 0.11, 0.15, 0.19, 0.23)
+    m.add("xband-disc", "body", "#E2D9B0", merge([disc(ac + V(0, 0, 0.125), (0, 0, 1), rs[0] - 0.012, 28)] +
+                                                [disc(ac + V(0, 0, 0.125), (0, 0, 1), r1 - 0.012, 28, r_in=r0) for r0, r1 in zip(rs, rs[1:] + (0.252,))]))
+    m.add("xband-rings", "body", "#8A6A3A", merge([disc(ac + V(0, 0, 0.125), (0, 0, 1), r, 28, r_in=r - 0.012) for r in rs]))
     m.add("sband", "body", WHITE, frustum((-0.5, YB0 + 0.35, ZBE + 0.02), (-0.5, YB0 + 0.35, ZBE + 0.2), 0.07, 0.03, 10))
     m.add("box", "body", "#D8DADC", merge([box((-0.45, YB0 + 1.1, ZBE + 0.08), (0.35, 0.3, 0.14)), box((0.4, YB1 - 0.35, ZBE + 0.07), (0.3, 0.25, 0.12))]))
     # the bus's sky face: the laser terminal (a white drum and its dark dome), two small navigation patches, a sun sensor
