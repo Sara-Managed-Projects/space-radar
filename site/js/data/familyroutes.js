@@ -290,5 +290,19 @@ export const FAMILIES = [
   ['yinhe-8-form', 'a flat-panel broadband test satellite', 'form', 1, '18b4'],
   // no picture from a usable source
   ['hongkou-fuxing-form', 'a 100 kg broadband smallsat', 'form', 1, '18b6'],
+  // no picture from a usable source
+  ['cx-26-form', 'a 10 tonne satellite of unstated role', 'form', 1, '1hzo'],
+  // no picture from a usable source; GCAT names 68412 on the IMICAS Qingzhou bus (its catalogue name is XINZHENGCHENG-01)
+  ['qingzhou-proto-form', 'a cargo-spacecraft prototype', 'form', 1, '1gsc'],
+  // no picture from a usable source
+  ['xzc-01-form', 'a 100 kg drum-shaped test satellite', 'form', 1, '1gse'],
+  // no picture from a usable source; GCAT does not name its maker
+  ['tianshi-01-form', 'a 100 kg box satellite', 'form', 1, '1gsf'],
+  // no picture from a usable source; GCAT names 2024-110A TEE-01B, CGSTL, JL1GF4 bus
+  ['tee-01b-form', 'a 112 kg test satellite', 'form', 1, '1ab0'],
+  // no picture from a usable source; GCAT names them Qianfan DTC 01 (SECM) and Zhongguo Yidong 02 (GalaxySpace), both 300 kg, 0.3 / 3.0 / 10 m, Box+pan
+  ['dtc-test-form', 'a direct-to-cell test satellite', 'form', 1, '1hls 1'],
+  // no picture from a usable source; GCAT names 2023-005C the Apstar 6E PKM, CAST YT-PKM
+  ['yt-pkm-form', 'a kick stage', 'form', 1, '16s7'],
   // models/cn-gov (familyroutes): end
 ];

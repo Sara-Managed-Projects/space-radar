@@ -703,7 +703,14 @@ export const VISUAL_CLASSES = [
 "xingyun-vdes-form",
 "enshi-form",
 "yinhe-8-form",
-"hongkou-fuxing-form"
+"hongkou-fuxing-form",
+"cx-26-form",
+"qingzhou-proto-form",
+"xzc-01-form",
+"tianshi-01-form",
+"tee-01b-form",
+"dtc-test-form",
+"yt-pkm-form"
 ],
 "model_kinds": [
 "satellite-iridium",
