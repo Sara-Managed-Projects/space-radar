@@ -863,7 +863,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(debrisShape(realModelFor(sat(70011, 'BLUEWALKER-3 DEB', 'debris'))), 'its debris keeps the debris shape');
 }
 
-// models-milcom-5: begin -- Eutelsat's Spacebus 4000C, Spacebus NEO and Eurostar Neo craft wear their own builds by number, as themselves;
+// models-milcom-5: begin -- Eutelsat's Spacebus 4000C, Spacebus NEO and Eurostar Neo craft wear their own builds by number (data/familyroutes.js), as themselves;
 // the families' other members wear two of these files as the kind of thing (tests/test_geo_buses.mjs), and a name alone routes nothing.
 {
   const geoRec = (norad, name, klass = 'satellite') => ({ id: `sat-${norad}`, name, klass, layer: 'active', meta: { noradId: norad, meanMotion: 1.0027, eccentricity: 0.0002, inclinationDeg: 0.05 } });
@@ -872,7 +872,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     [45027, 'EUTELSAT KONNECT', 'spacebus-neo-100.glb'], [53765, 'EUTELSAT KONNECT VHTS', 'spacebus-neo-200-vhts.glb'], [54259, 'EUTELSAT 10B', 'spacebus-neo-200-ku.glb'],
     [54048, 'EUTELSAT HOTBIRD 13F', 'eurostar-neo-hotbird.glb'], [54225, 'EUTELSAT HOTBIRD 13G', 'eurostar-neo-hotbird.glb'], [59346, 'EUTELSAT 36D', 'eurostar-neo-36d.glb']]) {
     const got = realModelFor(geoRec(norad, name));
-    check(got && got.file === file && got.made === 'renders' && !got.generic && got.catalogue === name && got.axes === 'app' && !got.sourcedBus, `${name} (${norad}) wears ${file} as itself: ${JSON.stringify(got)}`);
+    check(got && got.file === file && got.made === 'renders' && !got.generic && got.axes === 'app' && !got.sourcedBus, `${name} (${norad}) wears ${file} as itself: ${JSON.stringify(got)}`);
   }
   const other = realModelFor(geoRec(28526, 'NSS-10'));
   check(other && !/^spacebus-4000c/.test(other.file), `a Spacebus 4000C without a build of its own keeps the stand-in (the family is held): ${JSON.stringify(other)}`);

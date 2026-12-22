@@ -20,7 +20,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const problems = [];
 const check = (ok, what) => { if (!ok) problems.push(what); };
 const { realModelFor, REAL_MODELS } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
-await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href); // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
+await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady; // and the families routed by number (data/familyroutes.js); the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
 const { GEO_BUS_NORADS, GEO_BUS_LABELS } = await import(pathToFileURL(join(ROOT, 'site/js/data/geobuses.js')).href);
 
 // the registry's rows are one JSON mapping a line, after the dash
@@ -78,7 +78,7 @@ const busOf = new Map(buses.map((b) => [b.id, b]));
 let ssl = 0; let named = 0; let mine = 0; // models-milcom-5: `mine`, the rows with a build of their own
 for (const s of sats) {
   const got = realModelFor(rec(s.norad, s.name));
-  // models-milcom-5: begin -- a satellite with a build of its own, by number (scene/realmodels.js REAL_MODELS.norad), wears it and not its
+  // models-milcom-5: begin -- a satellite with a build of its own, by number (data/familyroutes.js, filled into scene/realmodels.js REAL_MODELS.norad), wears it and not its
   // family's file nor the stand-in: the number route is checked first, as for GOES and TDRS. Twelve Eutelsat craft since models-milcom-5.
   const own = REAL_MODELS.norad[s.norad];
   if (own && own.file && !own.generic) {
