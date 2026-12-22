@@ -51,6 +51,9 @@ try {
     const view = (az, el, target, s, aspect) => {
       cam.aspect = aspect; cam.updateProjectionMatrix();
       const d = (s / 2) / Math.tan((cam.fov * Math.PI) / 360) * 1.15;
+      // near and far hug the model: this renderer has a plain depth buffer, and a near plane of 0.0001 m with the camera metres away left only ~15 mm of
+      // depth resolution, so parts a centimetre proud broke up and far faces showed through near ones on every sheet (smallsat, 22 Dec)
+      cam.near = d * 0.1; cam.far = d * 10; cam.updateProjectionMatrix();
       const a = (az * Math.PI) / 180, e = (el * Math.PI) / 180;
       cam.position.set(target.x + d * Math.cos(e) * Math.sin(a), target.y + d * Math.sin(e), target.z + d * Math.cos(e) * Math.cos(a));
       cam.lookAt(target);
