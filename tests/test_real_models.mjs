@@ -774,10 +774,10 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(debrisShape(ir(70002, 'ONEWEB-0012 DEB', 'debris')), 'OneWeb debris keeps the debris shape');
 }
 
-// THE FAMILIES' SEVENTH PASS (forge #174): GeeSAT and Rassvet-3 by catalogue number from data/familyroutes.js, the first and last of each
+// THE FAMILIES' SEVENTH PASS (forge #174): GeeSAT by catalogue number from data/familyroutes.js, the first and last of each
 {
   const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
-  for (const [norad, name, file] of [[52785, 'GEESAT-1 01', 'geesat.glb'], [65723, 'GEESAT-6 11', 'geesat.glb'], [68360, 'RASSVET-3 1', 'rassvet-3.glb'], [101573, 'RASSVET-3 48', 'rassvet-3.glb']]) {
+  for (const [norad, name, file] of [[52785, 'GEESAT-1 01', 'geesat.glb'], [65723, 'GEESAT-6 11', 'geesat.glb']]) {
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }

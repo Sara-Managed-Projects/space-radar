@@ -39,7 +39,5 @@ export const FAMILIES = [
   ['haiyang-4', 'Haiyang-4', 'renders', 0, '1bsg'],
   // models-families-7: begin -- forge #174. Every GEESAT-n nn of the catalogue of 2026-12-21: Gunter's Space Page gives one specification (Geespace, 130 kg, two arrays) for all six batches
   ['geesat', 'GeeSAT', 'dimensions', 0, '14q9 1 1 1 1 1 1 1 1 4ps 1 1 1 1 1 1 1 1 1 1 1m8 1 1 1 1 1 1 1 1 1 35v 1 1 1 1 1 1 1 1 1 1 bp 1 1 1 1 1 1 1 1 1 1 49 1 1 1 1 1 1 1 1 1 1'],
-  // every RASSVET-3 n of the catalogue of 2026-12-21: Byuro 1440's Rassvet Gen 1 (Gunter's Space Page, 370 kg), three batches of sixteen in 2026, one rendition
-  ['rassvet-3', 'Rassvet-3', 'dimensions', 0, '1gqw 1 1 2 1 1 1 1 1 1 1 1 1 1 1 ogt 1 1 1 1 1 1 1 1 1 1 1 1 1 1 14k 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1'],
   // models-families-7: end
 ];

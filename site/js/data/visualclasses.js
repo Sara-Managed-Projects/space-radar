@@ -542,7 +542,6 @@ export const VISUAL_CLASSES = [
 "grus-3",
 "orbcomm-og2",
 "geesat",
-"rassvet-3",
 "orbcomm-og1",
 "ion-scv",
 "centispace-1",
