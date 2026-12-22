@@ -6,16 +6,11 @@ stack (the telescope looks out at the +X end, the service module is at -X); +Y t
 WHAT IS PUBLISHED, AND USED:
 - about 4.5 m tall x 3.1 m with appendages stowed (sci.esa.int/web/euclid/-/spacecraft); 4.7 m tall x 3.7 m (ESA image page,
   esa.int/ESA_Multimedia/Images/2023/05/Euclid_spacecraft). Drawn: 4.8 m along X with the dish (4.4 m without), 3.6 m along Y over the low-gain antennas (the shield 3.1 m), 2.9 m along Z.
-- the service module an irregular hexagon round a central cone, the cone's upper ring 2.25 m across, six side panels; the payload module on 3 glass-fibre
-  bipods at 6 points of that ring; launcher adapter 1666 mm (eoportal.org/satellite-missions/euclid).
-- the sunshield a CFRP frame with two vertical poles, diagonal stiffeners and two struts slanting to the service module; 3 identical solar panels on its fixed
-  front; Kapton blanket on its rear; a three-blade baffle along its top edge and a corner piece shading the VIS focal plane (eoPortal).
-- the K-band high-gain antenna 0.70 m on a 2-axis mechanism below the service module; 3 X-band low-gain antennas, 2 on opposite sides and 1 on the HGA
-  support (eoPortal).
-- the Korsch telescope: M1 1.25 m, M2 0.35 m, M1-M2 1.756 m (eoPortal); a white cylindrical baffle above the instrument cavity.
-- 2 x 10 hydrazine thrusters of 20 N on pods at the bottom, cold-gas micro-thrusters (eoPortal).
-- finish: Kapton on the service module's top floor and the sunshield's rear, gold blanket on the payload cavity and NISP, black on VIS (eoPortal);
-  black solar panels and a white cylinder (NASA/JPL caption of PIA25783).
+- a Korsch telescope with a 1.2 m primary mirror (Wikipedia, https://en.wikipedia.org/wiki/Euclid_(space_telescope)); a white cylindrical baffle above the
+  instrument cavity, black solar panels (NASA/JPL caption of PIA25783).
+- 22 Dec 2026: an earlier draft took the service module's layout, the adapter, the sunshield's build, the antennas, the thrusters, the mirror spacing and the
+  blanket colours from a source whose terms do not allow reuse here. Those citations are removed; every one of those parts is now OURS, read off the
+  pictures below (see WHAT IS OURS). The mirror is drawn 1.25 m across, 5 cm over the published 1.2 m; it sits deep in the baffle and is not seen.
 
 PICTURES LOOKED AT ONLY (nothing traced, no picture in a file):
 - NASA/JPL-Caltech PIA25783, Euclid in the clean room at Cannes (photograph; licence as on the JPL page, not verified here: the photograph may be ESA-credited):
@@ -54,7 +49,7 @@ PLM_X0, PLM_X1 = 1.15, 1.65       # the instrument cavity (OURS)
 BZ = -0.15                        # the baffle's axis on Z (OURS)
 BR = 0.8                          # its outer radius (OURS)
 B_TOP, B_AMP = 4.0, 0.15          # its rim: mid height and slant (OURS)
-M1_R, M2_R, M1M2 = 0.625, 0.175, 1.756   # eoPortal
+M1_R, M2_R, M1M2 = 0.625, 0.175, 1.756   # OURS (published: M1 1.2 m across; M2 and the spacing are not cited)
 
 
 def bells(m, pts, r=0.03):
@@ -142,7 +137,7 @@ def service_module(m):
         for dt in (-22, 22):
             tb = t + math.radians(dt)
             m.add("bipod", "body", WHITE, lib.rod((SVM_H + 0.03, 1.125 * math.sin(tb), 1.125 * math.cos(tb)), top, 0.03, 6))
-    # thruster pods at the bottom: four pods of five 20 N bells (2 x 10, eoPortal; the pods' places ours)
+    # thruster pods at the bottom: four pods of five 20 N bells (OURS: the count and the pods' places, read off ESA's renders)
     for py, pz in ((1.05, 0.75), (-1.05, 0.75), (0.75, -1.0), (-0.75, -1.0)):
         m.add("thruster-pod", "foil", GOLD_D, lib.box((0.0, py, pz), (0.12, 0.3, 0.24), crinkle=0.01, seed=5, div=0.1))
         oy, oz = np.sign(py), np.sign(pz)

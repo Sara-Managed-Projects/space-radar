@@ -9,7 +9,6 @@ WHAT IS CITED
   attitude thrusters (ACT); two star trackers; KMAG on a 1.2 m boom with three magnetometers, MAG1 at the tip: KARI/NASA KPLO launch press kit,
   August 2022, pp. 2-3 and 7 (https://shadowcam.im-ldi.com/KPLO_english_press_kit.pdf). 6.3 m is drawn as the wing span (X); which of 3.18 and
   2.67 is Z and which Y is OURS (Z = 3.18, HGA top to KMAG tip; Y = 2.67).
-- "Cubic shape with two solar panel wings and a parabolic antenna mounted on a boom": eoPortal, https://www.eoportal.org/satellite-missions/kplo
 - ShadowCam about 1.18 m long and 0.27 m across, with a sunshade, an orange thermal blanket and a radiator at the back: the press kit p. 6
   (ShadowCam/MSSS photographs of the flight instrument and the labelled ShadowCam drawing) and the caller's brief.
 - KMAG deployed at 135 degrees from the top floor, nadir-pointing in orbit: the caller's brief and the press kit p. 7.

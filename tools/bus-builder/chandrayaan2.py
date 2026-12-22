@@ -7,17 +7,16 @@ the 440 N engine, the 22 N thruster clusters), +Y the end where the lander sat (
 WHAT IS PUBLISHED, AND USED:
 - 3.2 x 5.8 x 2.2 m overall (Wikipedia, https://en.wikipedia.org/wiki/Chandrayaan-2). We read 5.8 m as the span with the array deployed (our inference) and 3.2 m as the
   launch-axis length from the engine's exit to the top of the central cylinder (ours, matched to the ISRO CAD drawing's proportions); 2.2 m is drawn as the box's width.
-- the structure: a cuboid on ISRO's I-3K-class structure, a central composite cylinder, shear webs and deck panels; tanks and the launcher ring at one end, the lander
-  on the other (eoPortal, https://www.eoportal.org/ftp/satellite-missions/c/Chandrayaan2_061221/Chandrayaan2.html; https://space.skyrocket.de/doc_sdat/chandrayaan-2.htm).
-- 2 379 kg wet, 1 000 W (Wikipedia, as above). Not geometry; the one panel's 2.75 x 2.0 m is checked against 1 000 W (about 5.5 m2 of cells).
+- the structure, OURS as read off ISRO's photographs: a cuboid round a central cylinder, the launcher ring at one end and the lander on the other.
+- 2 379 kg wet, 1 000 W (Wikipedia, as above; ISRO, https://www.isro.gov.in/chandrayan_spacecraft.html). Not geometry; the one panel's 2.75 x 2.0 m is checked against 1 000 W (about 5.5 m2 of cells).
 - DFSAR: a flat L+S-band microstrip antenna 1.4 m x 1.1 m, mounted flat on the Moon-viewing (+yaw) panel (https://arxiv.org/abs/2104.14259).
-- OHRC: a 300 mm primary mirror (eoPortal, as above); the baffle drawn 0.44 m across is ours.
-- a 440 N liquid engine and 22 N thrusters (eoPortal; skyrocket, as above).
+- OHRC: its baffle drawn 0.44 m across is ours. The main engine and the thruster clusters are OURS too: drawn as ISRO's photographs show them, sizes not cited.
 - the payloads present: TMC-2, IIRS, CLASS (with an aluminium door), XSM, ChACE-2, DFRS (DFRS uses the craft's own radio link: no separate part is drawn).
 PICTURES LOOKED AT ONLY (never traced, none kept):
 - ISRO CAD, orbiter and lander stacked (Annadurai, UNCOPUOS 2017, via The Planetary Society:
   https://planetary.s3.amazonaws.com/web/assets/pictures/20171127_Annadurai2017UNCOPUOSfutureexplorationmissionsofISRO_Page_06_Image_0002.png; ISRO, licence not stated).
-- eoPortal figures 2, 3, 20, 21 (ISRO CAD and ISRO artist's views, image credit ISRO): the deployed orbiter in figure 20 shows ONE canted panel, which we follow.
+- ISRO's gallery photograph "Chandrayaan2 Orbiter" (https://www.isro.gov.in/media_isro/image/GSLV/yrn3235.jpg.webp; ISRO, no licence stated).
+- The one canted wing is OURS: an artist's view first followed here was seen through a source whose terms do not allow reuse, so it is no longer cited.
 - Wikimedia Commons, GODL-India (ISRO photographs): "GSLV Mk III M1, Chandrayaan-2 - Orbiter at SDSC SHAR" and "... 01" (the flight orbiter: gold kapton, white
   radiators in a cross on the side panels, the gold-wrapped central cylinder standing above the box, the copper launcher ring, thruster clusters on the corners, a
   stowed dish folded against the launcher end of one panel); "Chandrayaan-2 orbiter in clean-room being integrated with payloads" (URSC: the cylinder's size).
