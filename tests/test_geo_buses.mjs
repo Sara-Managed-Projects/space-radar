@@ -122,7 +122,7 @@ for (const s of sats) {
     named += 1;
   }
 }
-check(ssl >= 240 && named >= 3, `the table covers ${ssl} satellites of drawn families and ${named} of other buses`); // batch-6: with main's Spacebus Neo and Eurostar Neo drawn too, 4 named rows stay on other buses (was >= 20, and >= 60 before highorbit-8); b200-m4-buses: 94 SSL-1300s and the four families of ours; models/big-6: 3, LUCAS (JDRS-1) wears its own file now
+check(ssl >= 240 && named >= 1, `the table covers ${ssl} satellites of drawn families and ${named} of other buses`); // batch-6: with main's Spacebus Neo and Eurostar Neo drawn too, 4 named rows stay on other buses (was >= 20, and >= 60 before highorbit-8); b200-m4-buses: 94 SSL-1300s and the four families of ours; models/big-6: 3, LUCAS (JDRS-1) wears its own file now; models/big-8: 1, AMOS-3 (held AMOS bus) and Thuraya 4-NGS (stand_in) wear theirs
 
 // 4. the name decides nothing
 const listed = sats.find((s) => (!drawn.has(s.bus) || s.stand_in) && !REAL_MODELS.norad[s.norad]); // models/highorbit: not a stand_in row with a route of its own (UFO, MEV)

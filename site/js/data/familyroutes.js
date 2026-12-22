@@ -445,6 +445,9 @@ export const FAMILIES = [
   ['eros-c3', 'EROS C3', 'renders', 0, '16cg'],
   ['asnaro-1', 'ASNARO', 'dimensions', 0, 'v3e'],
   ['naos', 'NAOS (LUXEOSys)', 'dimensions', 0, '1eed'],
+  // big-8 (2026-12-22): craft of 200 kg and more, built to their makers' renderings
+  ['amos-3', 'AMOS-3', 'dimensions', 0, 'pay'],
+  ['thuraya-4', 'Thuraya 4-NGS', 'dimensions', 0, '1c7n'],
   // big-7 (2026-12-22): craft of 200 kg and more, built to launch-agency, operator and news pictures
   ['ds-eo', 'DS-EO', 'dimensions', 0, '14uf'],
   ['ds-sar', 'DS-SAR', 'dimensions', 0, '18cp'],
