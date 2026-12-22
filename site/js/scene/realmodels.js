@@ -317,7 +317,7 @@ const guowangResolve = (record) => {
 // models-megacon-3: end
 // models-families-6: begin
 // What the routes of the families' sixth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
-const SV1 = { colour: 'satellite', name: 'SuperView-1', made: 'dimensions', axes: 'app' };
+const SV1 = { colour: 'satellite', name: 'a SuperView optical satellite', made: 'dimensions', axes: 'app', generic: true };
 const SHIPIN03 = { colour: 'satellite', name: 'Jilin-1 Shipin-03', made: 'dimensions', axes: 'app' };
 const GUANGPU = { colour: 'satellite', name: 'Jilin-1 Guangpu', made: 'dimensions', axes: 'app' };
 const TIANQI8 = { colour: 'satellite', name: 'a Tianqi IoT satellite', made: 'dimensions', axes: 'app', generic: true };

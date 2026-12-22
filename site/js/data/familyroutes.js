@@ -47,11 +47,11 @@ export const FAMILIES = [
   // 1.5 m by 1.0 m, as Shipin 4
   ['jilin1-shipin', 'Jilin-1 Shipin', 'dimensions', 0, 'vlr 1 1la 1 1 3r 1'],
   // the third pass: 4 SuperView Neo-1
-  ['superview-neo1', 'SuperView Neo-1', 'dimensions', 0, '14dc 2 8c3 1'],
+  ['superview-neo1', 'a SuperView optical satellite', 'dimensions', 1, '14dc 2 8c3 1'],
   // the third pass: 6 SuperView Neo-2 (radar)
-  ['superview-neo2', 'SuperView Neo-2 (radar)', 'dimensions', 0, '14zs 2 6wl 1 4ux 1'],
+  ['superview-neo2', 'a SuperView radar satellite', 'dimensions', 1, '14zs 2 6wl 1 4ux 1'],
   // the third pass: 2 SuperView Neo-3
-  ['superview-neo3', 'SuperView Neo-3', 'dimensions', 0, '19x2 2uq'],
+  ['superview-neo3', 'a SuperView optical satellite', 'dimensions', 1, '19x2 2uq'],
   // the third pass: 4 PIESAT (master)
   ['piesat-1a', 'a PIESAT radar satellite', 'dimensions', 1, '17bt 4es cw tn4'],
   // the third pass: 12 PIESAT (auxiliary)
@@ -64,6 +64,9 @@ export const FAMILIES = [
   ['jilin1-kuanfu01', 'Jilin-1 Kuanfu-01', 'dimensions', 0, 'yqg 32r 2nk'],
   // the third pass: 7 Jilin-1 Kuanfu-02; and 2025-226A, which GCAT names Jixing Kuanfu-02B 07 (CGSTL, JL-1 bus)
   ['jilin1-kuanfu02', 'Jilin-1 Kuanfu-02', 'dimensions', 0, '18io 2p1 1 1 1 1 1 3ns'],
+  ['jilin1-kuanfu01', 'a Jilin-1 wide-swath imager', 'dimensions', 1, 'yqg 32r 2nk'],
+  // the third pass: 7 Jilin-1 Kuanfu-02
+  ['jilin1-kuanfu02', 'Jilin-1 Kuanfu-02', 'dimensions', 0, '18io 2p1 1 1 1 1 1'],
   // models-families-routes: end
   // models/cn-gov (familyroutes): begin -- Chinese government, science and experimental families (registry/models.yaml rows of the same ids)
   // GCAT bus FY-4 (maker SISE/SAST) for all three; Gunter fy-4.htm: SAST-5000 bus. The TJS craft GCAT marks 'FY-4?' are not here: McDowell's own doubt
