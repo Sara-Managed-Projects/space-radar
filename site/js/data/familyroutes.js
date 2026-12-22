@@ -205,8 +205,6 @@ export const FAMILIES = [
   ['naprazheniye', 'a small released inspector craft', 'form', 1, 'x62'],
   // models-milcom-8: the Lotos subsatellites (GCAT 'Lotos subsat 1/2', about 10 kg, 0.3 x 0.2 m): COSMOS 2566 and 2571. No picture: a form at GCAT's size (kind: illustrative)
   ['lotos-subsat', 'a Lotos subsatellite', 'form', 1, '15yn 2x9'],
-  // models-milcom-8: Mozhaets-6 (GCAT: NPO PM, about 20 kg, 0.3 x 0.1 m, bus 'Cubesat?'): COSMOS 2595. No picture: a form at GCAT's size (kind: illustrative)
-  ['mozhaets-6', 'a Mozhaets training satellite', 'form', 1, '1elx'],
   // models-milcom-8: 2026-023 B to J (GCAT 'RU UNK A1' to 'A8', maker unknown, about 500 kg, 3.0 x 1.3 m, 'Cyl + 2 Pan?'): COSMOS 2601 to 2608. A form at GCAT's size (kind: illustrative)
   ['ru-unk-a', 'an unidentified Russian satellite', 'form', 1, '1g7v 1 1 1 1 1 1 1'],
   // models-milcom-8: 2026-083 (GCAT 'Unk 1' to 'Unk 6', maker unknown, 6.3 x 2.7 m, 'Cyl + 2 Pan'): COSMOS 2609 to 2614. A form at GCAT's size (kind: illustrative)
@@ -315,6 +313,57 @@ export const FAMILIES = [
   // THEOS (2008): no usable picture, so an illustrative form at its published size (Wikipedia)
   ['theos', 'a THEOS satellite', 'form', 1, 'pro'],
   // models-families-9: end
+  // models/highorbit (2026-12-22): the high-orbit long tail, each family checked by name against the catalogue copy of 2026-12-21 and by bus against GCAT
+  // (satcat.tsv of 2026-12-20). GCAT 'AS4000', INMARSAT III F-1/F-2/F-3/F-5: built to Lockheed Martin's render (tools/bus-builder/inmarsat3.py)
+  ['inmarsat-3', 'Inmarsat-3', 'dimensions', 0, 'ie7 d0 a7 db'],
+  // GCAT 'HS-601', UHF F/O F2, F4, F10, F11 (geo-buses.yaml stand_in rows): built to Hughes's renders, the UHF lattice and EHF dishes (ufo.py)
+  ['ufo', 'UHF Follow-On (UFO)', 'dimensions', 0, 'hkz iw 1xg 1nq'],
+  // GCAT 'Geostar-3', MEV-1 and MEV-2: servicing vehicles, no communications payload (geo-buses.yaml stand_in rows): built to Northrop Grumman's renders (mev.py)
+  ['mev', 'Mission Extension Vehicle (MEV)', 'dimensions', 0, 'yfl 15c'],
+  // GCAT bus 'Meridian' (ISS Reshetnev), Meridian No. 17L to Meridian-M No. 21L, Molniya-type orbits
+  ['meridian', 'a Meridian communications satellite', 'form', 1, 'v3c 37h m9 5bf coa'],
+  // GCAT bus 'MicroGEO' (maker Astranis): Arcturus, UtilitySat, NuView Alpha and Bravo, Agila: built to Astranis's renders (microgeo.py)
+  ['astranis-microgeo', 'Astranis MicroGEO', 'dimensions', 0, '17hv 4oz 1 1 1'],
+  // highorbit-6 (2026-12-22): one-off high-orbit science, amateur and naval craft, each built to its agency's or maker's pictures at GCAT's sizes (tools/bus-builder on scifam.py), made 'dimensions'
+  // GCAT bus 'Wind', shape 'Cyl + Ant': NASA's POLAR (1996-013A)
+  ['nasa-polar', 'POLAR', 'dimensions', 0, 'id6'],
+  // GCAT bus 'LM100', shape 'Oct Cyl + 4 Ant': NASA's IMAGE (2000-017A)
+  ['nasa-image', 'IMAGE', 'dimensions', 0, 'k5d'],
+  // GCAT bus 'SPRINT-B', shape 'Box+4 pan+6 ant': JAXA's Arase (2016-080A)
+  ['arase', 'Arase (ERG)', 'dimensions', 0, 'wbs'],
+  // GCAT bus 'AMSAT Phase 3', shape 'Star': AO-10 (1983-058B)
+  ['ao10', 'AMSAT-OSCAR 10 (Phase 3B)', 'dimensions', 0, 'awh'],
+  // GCAT bus 'FLTSATCOM', shape 'Hex Cyl + Dish + 2 Pan': FLTSATCOM 8 (1989-077A)
+  ['fltsatcom', 'FLTSATCOM 8', 'dimensions', 0, 'fml'],
+  // GCAT shape 'Box + 2 panels': ESA and CAS's SMILE (2026-109A)
+  ['smile', 'SMILE', 'dimensions', 0, '1hc3'],
+  // highorbit-7 (2026-12-22): the giant-reflector craft that wore their bus's file without the reflector (geo-buses.yaml stand_in rows), now drawn with it
+  ['morelos-3', 'Morelos 3 (MEXSAT-2)', 'dimensions', 0, 'vle'],
+  ['inmarsat-6', 'Inmarsat-6 F1', 'dimensions', 0, '12tr'],
+  ['gsat-6', 'GSAT-6', 'dimensions', 0, 'vjk'],
+  ['eos-05', 'EOS-05 (GISAT-1A)', 'dimensions', 0, '25mn'],
+  ['skyterra-1', 'a Boeing 702 Geomobile satellite (SkyTerra 1)', 'form', 1, 'spu'],
+  ['tiantong-1', 'a DFH-4 mobile satellite with a large S-band reflector (Tiantong-1)', 'form', 1, 'w71 407 b9'],
+  // highorbit-9 (2026-12-22): the high-orbit craft with no family and no usable picture, as illustrative forms at GCAT's sizes
+  ['raduga-1m', 'Raduga-1M', 'dimensions', 0, 'udr'],
+  ['olymp-k-2', 'a Russian relay and inspection satellite (Luch-5X, Olymp-K 2)', 'form', 1, '1735'],
+  ['skif-d', 'a small broadband demonstrator (Skif-D)', 'form', 1, '15s9'],
+  ['dummy-sat', 'a mass simulator flown on a rocket test (Dummy Sat)', 'form', 1, '19w7'],
+  ['les-5', 'LES-5', 'dimensions', 0, '27m'],
+  ['s5-podsat', 'a small GEO experiment (S5)', 'form', 1, 'y01'],
+  ['dsx', 'DSX', 'dimensions', 0, 'y7s'],
+  ['stpsat-6', 'STPSat-6', 'dimensions', 0, '12ft'],
+  ['ldpe', 'a propulsive ESPA ring carrying payloads (LDPE)', 'form', 1, '15u3'],
+  ['nts-3', 'NTS-3', 'dimensions', 0, '1ea0'],
+  ['jam-e-jam-1', 'a small communications satellite (Jam-e Jam 1)', 'form', 1, '1ga5'],
+  ['ludi-tance-4', 'a geosynchronous radar satellite with a large mesh antenna (Ludi Tance-4)', 'form', 1, '18go'],
+  ['cn-geo-sast', 'a large Chinese geostationary satellite', 'form', 1, '1afn bv 1d4 1aw'],
+  ['tjs-21', 'a Chinese communications test satellite with a large deck dish (TJS-21)', 'form', 1, '1fdm'],
+  ['zhihui-tianwang', 'a Chinese GEO communications satellite (Zhihui Tianwang)', 'form', 1, '1a2h 1'],
+  // highorbit-10 (2026-12-22): the high-orbit craft still generic after highorbit-9; WFOV built to its photograph, the rest forms
+  ['tianlian-3', 'a Chinese data relay satellite with two large dishes (Tianlian-3)', 'form', 1, '25ak'],
+  ['mozhaets-6', 'a small military-academy satellite (Mozhaets-6)', 'form', 1, '1elx'],
+  ['wfov', 'WFOV (USA 332)', 'dimensions', 0, '14uk'],
   // models-families-10: begin -- forge #174, the families' tenth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22
   // PRISMA (ASI; OHB Italia, 2019)
   ['prisma', 'PRISMA', 'renders', 0, 'y08'],
