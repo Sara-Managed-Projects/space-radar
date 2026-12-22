@@ -64,7 +64,7 @@ for (const b of buses) {
 }
 for (const id of Object.keys(REAL_MODELS.geoBus)) check(drawn.has(id), `scene/realmodels.js has a bus ${id} that the registry does not draw`);
 // b200-m4-buses: begin -- nine families are drawn by files of ours since batch m4-buses, each `made: 'renders'` (from the maker's renders) or `'dimensions'` (from photographs: the I-3K and I-2K); any other bus file in site/models is a held one and must not ship
-const OURS = ['eurostar-e3000', 'boeing-702', 'boeing-702sp', 'a2100ax', 'spacebus-4000b', 'geostar-2', 'dfh-4', 'i-3k', 'i-2k', 'ds2000', 'boeing-601', 'a2100', 'lm2100', 'geostar-3', 'smallgeo', 'eurostar-other', 'amos-4000', 'dfh-3', 'alphabus', 'i-6k', 'i-4k', 'i-1k', 'navigator', 'arsat-3k', 'turksat-6', 'yamal', 'ssl-500', 'star-1', 'spacebus-4000', 'ekspress-1000', 'ekspress-2000']; 'star-1']; 'navigator']; 'dfh-3']; 'geostar-3']; 'spacebus-neo', 'eurostar-neo']; // models/highorbit: models-milcom-5: the last five are illustrative family forms (no `made`) two
+const OURS = ['eurostar-e3000', 'boeing-702', 'boeing-702sp', 'a2100ax', 'spacebus-4000b', 'geostar-2', 'dfh-4', 'i-3k', 'i-2k', 'ds2000', 'boeing-601', 'a2100', 'lm2100', 'geostar-3', 'smallgeo', 'eurostar-other', 'amos-4000', 'dfh-3', 'alphabus', 'i-6k', 'i-4k', 'i-1k', 'navigator', 'arsat-3k', 'turksat-6', 'yamal', 'ssl-500', 'star-1', 'spacebus-4000', 'ekspress-1000', 'ekspress-2000', 'spacebus-neo', 'eurostar-neo']; // models/highorbit: the highorbit families are illustrative family forms (no `made`); models-milcom-5: spacebus-neo and eurostar-neo
 check(drawn.size === 1 + OURS.length && drawn.has('ssl-1300') && OURS.every((id) => drawn.has(id)), `the drawn families are NASA's SSL-1300 and ${OURS.join(', ')} (${[...drawn.keys()].join(', ')})`);
 const shipped = new Set([...drawn.values()].map((b) => b.file));
 for (const f of readdirSync(join(ROOT, 'site/models'))) check(!/^bus-/.test(f) || shipped.has(f), `site/models/${f} is a held bus file and must not ship`);
@@ -96,8 +96,7 @@ for (const s of sats) {
   // GEOStar-1), wears that file; the bus table is for the craft that have none
   if (own && own.file && !/^bus-/.test(own.file) && got && got.file === own.file) { mine += 1; continue; }
   // b200-m4-buses: begin -- a drawn family's row wears its file (a `stand_in` row keeps the stand-in and names its bus, below)
-  // models/highorbit: a stand_in row whose satellite has a file of its own (data/familyroutes.js: UFO, MEV) wears that file, which wins over any bus
-  const own = REAL_MODELS.norad[s.norad];
+  // models/highorbit: a stand_in row whose satellite has a file of its own (data/familyroutes.js: UFO, MEV) wears that file, which wins over any bus (`own` above)
   // models/highorbit-10: so does a held family's row whose satellite has its own file (WFOV, on the held GEOStar-1)
   if (own && own.file && (s.stand_in || !drawn.has(s.bus))) {
     check(got && got.file === own.file && !got.sourcedBus, `${s.name} (${s.norad}): a stand_in or held-family row with its own route wears ${own.file}; got ${got && got.file}`);
