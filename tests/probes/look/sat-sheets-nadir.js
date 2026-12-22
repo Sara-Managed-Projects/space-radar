@@ -73,6 +73,9 @@ try {
     renderer.setViewport(0, 0, canvas.width, canvas.height); renderer.setScissor(0, 0, canvas.width, canvas.height);
     renderer.setClearColor('#0b0e14'); renderer.clear();
     cells.forEach((c, i) => {
+      // The app's loop sets the shared model uniforms again between files (the world's shadow, its light): off before each cell,
+      // or the second file of a sheet run draws dark with a shadow edge across its wing.
+      M.setPlanetShine(null, null, 0); M.setEarthLight(null, 0);
       lightFrom(...c.sun);
       view(c.az, c.el, c.t, c.r);
       const x = (i % 3) * C, y = (1 - Math.floor(i / 3)) * C;   // GL's y runs up: the first row on top

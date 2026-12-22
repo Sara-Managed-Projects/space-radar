@@ -32,16 +32,11 @@ GREY = "#8F97A3"        # fittings: hinges, mast, brackets
 
 
 def tiles(m, c, u, v, su, sv, nu, nv, n):
-    """Thin dark lines over a light face: an nu x nv field of square elements, as the render's light panel shows."""
-    c, u, v, n = V(c), unit(V(u)), unit(V(v)), unit(V(n))
-    R = np.column_stack([u, v, n])
-    out = []
-    for i in range(1, nu):
-        out.append(box(c + u * (-su / 2 + su * i / nu) + n * 0.003, (0.012, sv, 0.004), R, faces="Z"))
-    for j in range(1, nv):
-        out.append(box(c + v * (-sv / 2 + sv * j / nv) + n * 0.003, (su, 0.012, 0.004), R, faces="Z"))
-    out.append(box(c + n * 0.003, (su, sv, 0.004), R, faces="xXyY"))
-    m.add("antenna-tile-line", "body", LINE, merge(out))
+    """The light tiled antenna face, as the render's light panel shows it: an nu x nv field of light elements and the dark lines
+    between them, ONE plane (flib.flush_field; no line lies over the face, so nothing fights in the app's depth buffer)."""
+    el, lines = flush_field(c, u, v, su, sv, nu, nv, margin=0.012, gap=0.012)
+    m.add("antenna", "body", PANEL, el)
+    m.add("antenna-tile-line", "body", LINE, lines)
 
 
 def build():
@@ -51,25 +46,23 @@ def build():
     outline = [(-L / 2, -WN / 2, zn), (-L / 2, WN / 2, zn), (-L / 2, WZ / 2, zz), (-L / 2, -WZ / 2, zz)]
     m.add("chassis", "mirror", SILVER, _prism_x(outline, L))
     # the nadir face: the middle antenna panel, light and tiled
-    m.add("antenna", "body", PANEL, box((0, 0, zn + 0.02), (L - 0.04, WN - 0.04, 0.04), faces="Z"))
-    tiles(m, (0, 0, zn + 0.04), (1, 0, 0), (0, 1, 0), L - 0.1, WN - 0.1, 12, 6, (0, 0, 1))
+    tiles(m, (0, 0, zn + 0.04), (1, 0, 0), (0, 1, 0), L - 0.04, WN - 0.04, 9, 4, (0, 0, 1))
+    m.add("antenna-back", "body", LINE, box((0, 0, zn + 0.02), (L - 0.04, WN - 0.04, 0.04), faces="xXyY"))
     # the two side panels, unfolded on hinges along the long edges, flush with the middle one (the study's panels 1 and 2)
     pw = 1.0
     for s in (-1, 1):
         yc = s * (WN / 2 + 0.03 + pw / 2)
-        m.add("antenna", "body", PANEL, box((0, yc, zn + 0.02), (L - 0.04, pw, 0.04), faces="Z"))
         m.add("antenna-back", "body", LINE, box((0, yc, zn + 0.02), (L - 0.04, pw, 0.04), faces="zxXyY"))
-        tiles(m, (0, yc, zn + 0.04), (1, 0, 0), (0, 1, 0), L - 0.12, pw - 0.06, 12, 5, (0, 0, 1))
+        tiles(m, (0, yc, zn + 0.04), (1, 0, 0), (0, 1, 0), L - 0.04, pw, 9, 3, (0, 0, 1))
         m.add("hinge", "body", GREY, merge([box((x, s * (WN / 2 + 0.015), zn + 0.02), (0.14, 0.05, 0.05)) for x in (-0.8, 0.0, 0.8)]))
     # the third panel, unfolded off the +X short end (the study's panel 3)
     xc = L / 2 + 0.03 + 0.5
-    m.add("antenna", "body", PANEL, box((xc, 0, zn + 0.02), (1.0, WN - 0.04, 0.04), faces="Z"))
     m.add("antenna-back", "body", LINE, box((xc, 0, zn + 0.02), (1.0, WN - 0.04, 0.04), faces="zxXyY"))
-    tiles(m, (xc, 0, zn + 0.04), (1, 0, 0), (0, 1, 0), 0.94, WN - 0.1, 5, 6, (0, 0, 1))
+    tiles(m, (xc, 0, zn + 0.04), (1, 0, 0), (0, 1, 0), 1.0, WN - 0.04, 4, 4, (0, 0, 1))
     m.add("hinge", "body", GREY, merge([box((L / 2 + 0.015, y, zn + 0.02), (0.05, 0.14, 0.05)) for y in (-0.3, 0.3)]))
     # frame rails along the chassis's edges
-    m.add("rail", "body", GREY, merge([box((0, s * (WN / 2 - 0.01), zn - 0.02), (L, 0.03, 0.04)) for s in (-1, 1)] +
-                                      [box((0, s * (WZ / 2 - 0.01), zz + 0.02), (L, 0.03, 0.04)) for s in (-1, 1)]))
+    m.add("rail", "body", GREY, merge([box((0, s * (WN / 2 - 0.01), zn - 0.02), (L - 0.02, 0.03, 0.04), faces="yYz") for s in (-1, 1)] +
+                                      [box((0, s * (WZ / 2 - 0.01), zz + 0.02), (L - 0.02, 0.03, 0.04), faces="yYZ") for s in (-1, 1)]))
     # ribs on the bright side faces (the render's side faces show them), and the maze of lines on the array's back
     for s_ in (-1, 1):
         yb = s_ * (WN + WZ) / 4 + s_ * 0.012
@@ -84,11 +77,11 @@ def build():
         m.add("unit", "body", BLACK, box((x, y, zz - 0.09), (0.5, 0.26, 0.18)))
         m.add("unit-lid", "body", GREY, box((x, y, zz - 0.18), (0.42, 0.2, 0.01), faces="z"))
     for x in (0.85, -0.05):
-        m.add("laser-base", "body", GREY, frustum((x, 0, zz), (x, 0, zz - 0.12), 0.11, 0.09, 12))
+        m.add("laser-base", "body", GREY, frustum((x, 0, zz), (x, 0, zz - 0.12), 0.11, 0.09, 12, caps=False))
         m.add("laser-head", "body", BLACK, sphere((x, 0, zz - 0.2), 0.1, 6, 12, axis=(0, 0, -1)))
         m.add("laser-window", "mirror", SILVER, disc((x + 0.07, 0, zz - 0.22), (1, 0, -0.4), 0.045, 10))
-    tracker(m, (0.95, -0.3, zz + 0.1), (0.4, -1, -0.6), up=(0, 0, -1), body_col=BLACK, baffle_col=BLACK)
-    tracker(m, (0.95, 0.3, zz + 0.1), (0.4, 1, -0.6), up=(0, 0, -1), body_col=BLACK, baffle_col=BLACK)
+    tracker_clear(m, (0.95, -0.3, zz + 0.1), (0.4, -1, -0.6), up=(0, 0, -1), body_col=BLACK, baffle_col=BLACK)
+    tracker_clear(m, (0.95, 0.3, zz + 0.1), (0.4, 1, -0.6), up=(0, 0, -1), body_col=BLACK, baffle_col=BLACK)
     # the Hall thruster at the -X end, on a gimbal plate
     m.add("thruster-plate", "body", GREY, box((-L / 2 - 0.02, 0, 0.05), (0.04, 0.4, 0.4)))
     m.add("thruster", "body", BLACK, frustum((-L / 2 - 0.04, 0, 0.05), (-L / 2 - 0.16, 0, 0.05), 0.1, 0.1, 14))
@@ -109,18 +102,16 @@ def build():
     for i in range(n):
         xcp = x0 - pl / 2 - i * (pl + gap)
         backs.append(box((xcp, 0, zc), (pl, 0.03, ph), faces="yxXzZ"))
-        frames.append(box((xcp, 0.017, zc), (pl, 0.004, ph), faces="Y"))
-        maze.append(merge([box((xcp + dx, -0.018, zc + dz), (wx, 0.004, wz), faces="y") for dx, dz, wx, wz in
+        el, fr = flush_field((xcp, 0.015, zc), (0, 0, 1), (1, 0, 0), ph, pl, 5, 2, margin=0.04, gap=0.02)
+        cells.append(el); frames.append(fr)
+        maze.append(merge([box((xcp + dx, -0.022, zc + dz), (wx, 0.004, wz), faces="y") for dx, dz, wx, wz in
                            ((-0.25, 0.5, 0.4, 0.02), (0.1, -0.2, 0.02, 0.9), (0.2, 0.7, 0.5, 0.02), (-0.3, -0.6, 0.02, 0.6), (0.0, 0.0, 0.7, 0.02), (0.3, -0.75, 0.3, 0.02))]))
-        for a in range(2):
-            for b in range(6):
-                cw, chh = (pl - 0.08) / 2, (ph - 0.08) / 6
-                cells.append(grid((xcp - pl / 2 + 0.04 + cw * (a + 0.5), 0.021, zc - ph / 2 + 0.04 + chh * (b + 0.5)), (0, 0, 1), (1, 0, 0), chh - 0.02, cw - 0.02))
     m.add("array-back", "body", LINE, merge(backs + frames))
     m.add("solar-panel", "solar-panel", CELL, merge(cells))
     m.add("array-back-line", "body", GREY, merge(maze))
     m.add("array-hinge", "body", GREY, merge([box((x0 - (i + 1) * (pl + gap) + gap / 2, 0, zc + k * 0.7), (0.06, 0.05, 0.12)) for i in range(n - 1) for k in (-1, 1)]))
-    m.add("array-yoke", "body", GREY, merge([rod((xm, 0, mast_top - 0.05), (x0 - 0.05, 0, zc + k * 0.8), 0.02, 6) for k in (-1, 1)]))
+    # the yoke runs down the array's back (dark side, -Y), 5 cm behind it, so no rod face lies along a panel face
+    m.add("array-yoke", "body", GREY, merge([rod((xm, -0.05, mast_top - 0.05), (x0 - 0.05, -0.05, zc + k * 0.8), 0.02, 6) for k in (-1, 1)]))
     return palette(m, {("mirror", "#1A2230"): SILVER, (None, "#9AA1AB"): GREY})
 
 
