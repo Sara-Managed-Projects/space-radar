@@ -28,13 +28,20 @@ SUB = "#5A3A2A"
 def octo_panel(m, c, pl, pw):
     """One panel of dark octagonal cells (drawn as squares with the corners cut, flush) on a brown substrate, cells facing +Y."""
     x, y, z = c
-    m.add("panel-back", "body", SUB, lib.box((x, y, z), (pl, 0.03, pw), faces="xXyzZ"))
+    m.add("panel-back", "body", SUB, lib.box((x, y, z), (pl, 0.03, pw)))
+    # the back: an aluminium frame and two hinge lines, 5 mm off the substrate
+    for zz in (z - pw / 2 + 0.02, z + pw / 2 - 0.02):
+        m.add("back-frame", "body", "#9AA1AC", lib.box((x, y - 0.026, zz), (pl, 0.012, 0.04)))
+    for xx in (x - pl / 2 + 0.02, x + pl / 2 - 0.02):
+        m.add("back-frame", "body", "#9AA1AC", lib.box((xx, y - 0.026, z), (0.04, 0.012, pw - 0.08)))
+    for xx in (x - pl / 6, x + pl / 6):
+        m.add("back-hinge-line", "body", GREY, lib.box((xx, y - 0.024, z), (0.02, 0.008, pw - 0.1)))
     n_u, n_v = 6, 5
     du, dv = pl / n_u, pw / n_v
     for i in range(n_u):
         for j in range(n_v):
             cx, cz = x - pl / 2 + du * (i + 0.5), z - pw / 2 + dv * (j + 0.5)
-            m.add("cells", "solar-panel", OCT, lib.prism((cx, y + 0.015, cz), (0, 1, 0), 8, min(du, dv) * 0.86, 0.004))
+            m.add("cells", "solar-panel", OCT, lib.prism((cx, y + 0.019, cz), (0, 1, 0), 8, min(du, dv) * 0.86, 0.004))
 
 
 def build(wings=True):
