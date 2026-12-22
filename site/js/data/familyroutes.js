@@ -57,7 +57,7 @@ export const FAMILIES = [
   // the third pass: 12 PIESAT (auxiliary)
   ['piesat-1b', 'PIESAT (auxiliary)', 'dimensions', 0, '17bu 1 1 4eq 1 1 cu 1 1 tn2 1 1'],
   // the third pass: 9 Jilin-1 Gaofen-03
-  ['jilin1-gf03', 'Jilin-1 Gaofen-03', 'dimensions', 0, 'y6w 7o3 1 1 2 by 1 3 1 2 2 1'], // with Tianfu Dongpo 08/09/10 (models-families-10)
+  ['jilin1-gf03', 'Jilin-1 Gaofen-03', 'dimensions', 0, 'y6w 1nm 60h 1 1 2 by 1 3 1 2 2 1'], // with Tianfu Dongpo 08/09/10 (models-families-10)
   // the third pass: 4 Jilin-1 Gaofen-02
   ['jilin1-gf02', 'Jilin-1 Gaofen-02', 'dimensions', 0, 'yjt 1n 3es 2a'],
   // the third pass: 3 Jilin-1 Kuanfu-01
@@ -694,9 +694,8 @@ export const FAMILIES = [
   // the public catalogue names say only that these objects belong to a Yaogan launch; GCAT has no entry for them, so the form makes no claim on maker, size or role
   ['yaogan-military-form', 'a Chinese military satellite', 'form', 1, '261r 1 1 1 1 2 3i 1 1 6d 1 1 3d 1 1 1 1 1'],
   // models/cn-gov (familyroutes): end
-  // Tianfu Dongpo 08/09/10 (CGSTL): GCAT (2026-12-20) gives them as Jilin-1 GaoFen 03D-44/45/46 on the JL-1 bus, 42 kg, launched with 03D-47..50
-  // and JILIN-1 GAOFEN 3F (46458), which GCAT gives as Jilin-1 GaoFen 03B-05 (JL-1 bus, 42 kg)
-  ['jilin1-gf03', 'Jilin-1 Gaofen-03', 'dimensions', 0, 'zui 6cj 1 3'],
+  // Tianfu Dongpo 08/09/10 (CGSTL): GCAT (2026-12-20) gives them as Jilin-1 GaoFen 03D-44/45/46 on the JL-1 bus, 42 kg, launched with 03D-47..50;
+  // and JILIN-1 GAOFEN 3F (46458), which GCAT gives as Jilin-1 GaoFen 03B-05 (JL-1 bus, 42 kg): both on the jilin1-gf03 row near the top (merge train batch 8)
   // models-families-10: end
   // models-families-11: begin
   // Jilin-1 Optical-A (JILIN-1, 2015) and the eight Gaofen-07 (JILIN GAOFEN OBJECT A-H, 2026; GCAT: GF07A/B/C): no picture, so forms
@@ -714,7 +713,6 @@ export const FAMILIES = [
   // NSPO's FORMOSAT-5 (2017)
   ['formosat5', 'FORMOSAT-5', 'renders', 0, 'x48'],
   // Planet's EDDA-1 (2026): GCAT gives it Planet's Pelican bus, the platform planet-pelican.glb draws
-  ['planet-pelican', 'Planet Pelican', 'dimensions', 0, '1h95'],
   // collection D6: end
   // smallsat-2 (2026-12-22): small-satellite families, built in tools/smallsat-builder; each number checked against its name in the catalogue copy of 2026-12-21 and GCAT
   // GCAT: maker ARGOT, bus HAWK, 'Box+2 pan', 65 kg for every IRIDE-MS2-HEO
@@ -744,8 +742,6 @@ export const FAMILIES = [
   // PlanetiQ's first-generation radio-occultation microsatellites on Blue Canyon's XSat bus; GNOMES-10 and -11 are a later, different design and are left out
   ['gnomes', "GNOMES", 'dimensions', 0, 'zp6 4jo 4v4 1mo'],
   // smallsat-5 (2026-12-22): illustrative forms (generic): four craft with no photograph to match (made 'form'), then nine generic forms by GCAT shape and size (no made: the kind of thing)
-  // HEAD Aerospace's five VDES/AIS microsatellites of 2023-121 on IMICAS's WN100 bus; GCAT 40 kg, 'Box + 2 Pan'; no picture of the craft or the bus is public
-  ['head-wn100', "a HEAD-3 satellite (WN100 bus)", 'form', 1, '18gq 1 1 1 1'],
   // the nine York-built Tranche 0 Transport Layer satellites on the S-CLASS bus (2023-050 and 2023-133); GCAT 300 kg, 1.0 m; no deployed picture of the craft is public
   ['sda-t0-york', "an SDA Tranche 0 Transport satellite by York", 'form', 1, '17c2 1 1 1 1 1 1 1 189'],
   // KACST's 425 kg Earth-observation pair of 2018 (2018-102); only one operator render from one side is public
@@ -757,23 +753,23 @@ export const FAMILIES = [
   // NSSDCA describes Calsphere 4A (1965-065H) as 'a white, 14-inch diameter sphere', 2 kg; GCAT bus 'NRL 14"', 'Sphere'. No photograph
   ['nrl-calsphere-white', "a white 14-inch NRL calibration sphere", 'form', 1, '168'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box-s', "a small box-shaped satellite", null, 1, 'jvh yn 50f 3cm yq 98 gl 1f 1c t4 h5 145 u5 1ol 9l6 10n 16h 24o j 23g 1u6 7r g 1 n9q mc 16 3'],
+  ['smallsat-box-s', "a small box-shaped satellite", null, 1, 'ku4 50f 3cm yq 98 gl 2r t4 h5 1ya 1ol 9l6 10n 16h 24o j 23g 21x g 1 n9q mc 16 3'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box-m', "a box-shaped microsatellite", null, 1, 'jlh 17d ol 1fu 5xb b6 102 pq 1q hu ol 54 1jg 9 r 1w8 2ep 1 2 1 1 2p1 19 zs mq z3 hq 7 116 31 1s 2 9r w 3u 26 7 r 9j ta a fq 17f k 9 fr 1 10b 7 v 36 18o 4 1 c6 97 4w 2 4 3s ts 1 9 136 l 5 d nil dt a 1 q 4m i 89'],
+  ['smallsat-box-m', "a box-shaped microsatellite", null, 1, 'ksu ol 1fu 5xb b6 1ps jk tp 3go 2ep 1 2 1 1 2p1 19 zs mq z3 hq 7 15z 2 9r w 3u 26 13r a fq 17f k 1gc 7 1cp 5 c6 97 52 3s ts 1 13f 13 nil e3 r 54 89'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter 1.2 to 3 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box-l', "a box-shaped satellite", null, 1, '1950 76 1 1 1j6 1 dq 1 i4 2 2 2 2 2 mx 1 1 1 fj 1 1 1 1 1 1c 1 1 1 1 1 1nh rc7 ab 30'],
+  ['smallsat-box-l', "a box-shaped satellite", null, 1, '1950 1qe 1 dq 1 i4 2 2 2 2 2 mx 1 1 1 fj 1 1 1 1 1 1oy rc7 ab 30'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box2pan-s', "a small box-shaped satellite with two solar panels", null, 1, '1ccp 3 1 g7 zq s 1 ky rhb'],
+  ['smallsat-box2pan-s', "a small box-shaped satellite with two solar panels", null, 1, '1eeh rhb'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box2pan-m', "a box-shaped microsatellite with two solar panels", null, 1, 'm8a 5kr 11k qe u3 9l 1 6r 4 vz 1a3 6 4 nf 41h 2yt gy i5 sp 2hz 3 my 3 2 2 3 1 1 1 hu 1 1 ip 2h 1ez 72 1x 3 6 e9 3 u zl 5 v f cz 7c 1 2 142 1a4 1o 2 2 2 9 e7 1 1 dn aa 6 7 1 3 5 d 7 6 nww l 5 5h 3 c8'],
+  ['smallsat-box2pan-m', "a box-shaped microsatellite with two solar panels", null, 1, 'm8a 5kr 11k qe 13o 1 6r 4 vz 1ad nf 41h 3fr i5 3ar n5 2p9 1x 3 6 e9 11x cz 7c 1 2 2g0 9 e7 dp aw d 7 nx2 l 5 5h 3 c8'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter 1.2 to 3 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box2pan-l', "a box-shaped satellite with two solar panels", null, 1, 'm3t 5ma i9 1oy 8g 234 wc g0 59 9z 9s6 k5 xp 1ed 19b 3hs gb 1 64 4s nl ei o6t 8z 5h c 3 1 1 69'],
+  ['smallsat-box2pan-l', "a box-shaped satellite with two solar panels", null, 1, 's8c g4d 8hy olb es 3 1 1'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 3 pan' or 'Box + 4 pan' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
   ['smallsat-box4pan-s', "a small box-shaped satellite with four solar panels", null, 1, 'uvg'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 3 pan' or 'Box + 4 pan' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box4pan-m', "a box-shaped microsatellite with four solar panels", null, 1, 'tvb 4ce fud 1gg 1'],
+  ['smallsat-box4pan-m', "a box-shaped microsatellite with four solar panels", null, 1, 'y7p hat 1'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Cyl' and a larger of length and diameter 0.5 to 1.5 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-cyl-m', "a cylindrical microsatellite", null, 1, 'hcq 2bq 5qx 23s 2 69o et 1ht xl cr s5 2xp rj 2h2 1o8 4 2ib nm 12q 6s 1t8 1 1 1'],
+  ['smallsat-cyl-m', "a cylindrical microsatellite", null, 1, 'rj5 2 86a 1ac 8mn 4 2ib nm'],
   // smallsat-6 (2026-12-22): more small-satellite families, built in tools/smallsat-builder; each number checked against its name in the catalogue copy of 2026-12-21 and GCAT
   // NASA/SwRI PUNCH (2025-047), the three Wide Field Imager observatories; GCAT: maker SWRI, bus Punch, 64 kg, 1.0 m, 'Box+panel'; identical craft
   ['punch-wfi', "PUNCH Wide Field Imager", 'dimensions', 0, '1cqz 1 1'],
@@ -910,7 +906,6 @@ export const FAMILIES = [
   // Ethiopia's first satellite (2019, Long March 4B), built with Chinese partners; GCAT: 70 kg, 0.5 x 0.3 m, span 0.5 m, 'Box + 2 pan'; no picture of the craft found, so the kind, not the craft
   ['etrss-1', "a small Earth-observation box", 'form', 1, 'ymo'],
   // Pakistan's PRSC-EO1 (January 2025, Long March 2D); the catalogue names 62725 PRSC-EO1, GCAT puts it at 62726: the catalogue's name is the one shown; GCAT: 500 kg, 2.0 x 1.5 m, span 8.0 m; no picture of the craft found, so the kind, not the craft
-  ['prsc-eo1', "an Earth-observation satellite with two wings", 'form', 1, '1ced'],
   // collection D7: end
   // models-families-16: begin -- forge #174, the families' sixteenth pass
   // TASA's FORMOSAT-8A (2025), the first of Taiwan's FORMOSAT-8 constellation

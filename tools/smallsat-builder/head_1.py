@@ -1,6 +1,6 @@
 """HEAD-1 (smallsat batch, 21 Dec 2026): HEAD Aerospace's first AIS satellite (GCAT 2017-072B, launched 15 Nov 2017 on a Long March 4C
 with FY-3D; built by SAST with HEAD), on the part library of tools/stage-builder/lib.py. Also the shared parts of the HEAD family:
-tools/smallsat-builder/head_wn100.py (HEAD-3A..3E) builds on `craft()` here.
+(HEAD-3A..3E's builder, head_wn100.py, was dropped in merge train batch 8 for main's head-3-form.)
 
 WHAT MAKES IT HEAD-1 (written down before building, and read off the operator's CAD view, its booth model and its two renders):
   1. a long box (876 x 410 x 436 mm) in gold foil, one end of it a pale grey module with the white sun-shade tube of a star tracker;

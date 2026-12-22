@@ -89,8 +89,9 @@ check(realModelFor({ id: 'sl-ir', name: 'IRIDIUM 167', klass: 'satellite', layer
 for (const [id, name] of [[40482, 'MMS 1'], [40483, 'MMS 2'], [40484, 'MMS 3'], [40485, 'MMS 4']]) {
   check(realModelFor({ id: `m-${id}`, name, klass: 'satellite', layer: 'active', meta: { noradId: id } })?.file === 'mms.glb', `${name} gets the MMS model by id`);
 }
-check(realModelFor({ id: 'm-elara', name: 'ELARASAT MMS-1', klass: 'satellite', layer: 'active', meta: { noradId: 64539 } }) === null,
-  'ELARASAT MMS-1 is not NASA\'s MMS and gets no model');
+// (merge train batch 8: with the family routes awaited above, smallsat-5's GCAT-generic box reaches 64539, so the check is that it is not MMS.)
+check(realModelFor({ id: 'm-elara', name: 'ELARASAT MMS-1', klass: 'satellite', layer: 'active', meta: { noradId: 64539 } })?.file !== 'mms.glb',
+  'ELARASAT MMS-1 is not NASA\'s MMS and does not get its model');
 // The navigation satellites: 130 by name, 29 GLONASS by id, and the thirteen that must NOT match.
 { const o = modelFor('satellite', 'navigation'); check(!o.userData.generic && tris(o) <= budgetOf('satellite-navigation') && Math.abs(o.userData.realSizeM - 13) < 0.01, `navigation builds inside budget at Galileo's 13 m span (${tris(o)} tris)`); disposeModels(o); }
 for (const n of ['BEIDOU-3 M1', 'GSAT0210 (GALILEO 15)', 'GPS BIIR-5  (PRN 22)', 'NAVSTAR 81 (USA 319)', 'IRNSS-1A', 'QZS-2 (QZSS/PRN 194)']) {

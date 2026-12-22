@@ -961,7 +961,6 @@ export const VISUAL_CLASSES = [
 "saudisat-1c",
 "head-1",
 "gnomes",
-"head-wn100",
 "sda-t0-york",
 "saudisat-5",
 "gnomes-v2",
