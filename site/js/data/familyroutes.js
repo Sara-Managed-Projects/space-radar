@@ -1231,10 +1231,10 @@ export const STAGES = [
   // the large solid motors GCAT names a TJS-19 apogee motor (64094), and ZK-1A R/B 66053, which this GCAT copy does not have yet (the Leasat
   // PKM, FG-46, KM-V, M-40, MAGE 1S, Start and the Chinese solid launchers' upper stages have rows of their own in collection D9): the kind of thing
   ['kick-large-form', 'a large solid kick motor or upper stage', '', 1, '1dge 1if', 1],
-  // the small solid motors GCAT names Star 13A, Waxwing, the Vanguard kick motor, the Qaem-100, Chollima-1 and Hyunmoo SLV upper stages and a
-  // CANYON apogee motor (the Star 24, 26B and 27 have their own files since collection D9, and the SVM, MAGE 1, FG-36, KM, Rubis and other
+  // the small solid motors GCAT names Star 13A, the Vanguard kick motor, the Qaem-100, Chollima-1 and Hyunmoo SLV upper stages and a
+  // CANYON apogee motor (the Waxwing has its own file since layers-20; the Star 24, 26B and 27 have their own files since collection D9, and the SVM, MAGE 1, FG-36, KM, Rubis and other
   // named motors have rows of their own there): the kind of thing
-  ['kick-small-form', 'a small solid kick motor', '', 1, 'c 4 1xt 9o 1xy 56 7ld x5v 2s 8t 1ql', 1],
+  ['kick-small-form', 'a small solid kick motor', '', 1, 'c 4 1xt 9o 1xy 7qj x5v 2s 8t 1ql', 1],
   // the large liquid stages GCAT names (the SLS ICPS, the Long March 10B second stage) are on rows of their own in collection D10
   // CZ-12B R/B that GCAT names CZ-12B Stage 2
   ['liquid-medium-form', 'a Long March 12B second stage (form; its size is not published)', 'form', 1, '1hhr', 1],
@@ -1368,6 +1368,9 @@ export const STAGES = [
   ['liquid-medium-form', 'a Long March 6C second stage (form; its length is not published)', 'form', 1, '25iw ta', 1],
   // FALCON 1 R/B 35579 that GCAT names Falcon 1 F005 Stage 2 (only the vehicle's 1.7 m width is published; GCAT's 4.5 m is flagged uncertain)
   ['liquid-small-form', 'a Falcon 1 second stage (form; its length is not published)', 'form', 1, 'rgb', 1],
+  // BLACK ARROW R/B 5581 that GCAT names Waxwing R-3 (bus Waxwing), the third stage that put Prospero in orbit: 1.22 m by 0.69 m published
+  // (layers-20, 23 Dec 2026)
+  ['waxwing', 'a Waxwing motor, the Black Arrow third stage', 'dimensions', 0, '4b1', 1],
   // collection D10: end
 ];
 

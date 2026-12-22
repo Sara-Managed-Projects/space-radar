@@ -1317,6 +1317,7 @@ export const VISUAL_CLASSES = [
 "cz6-stage3-form",
 "volga-form",
 "zq2e-stage2",
+"waxwing",
 "r7-8k72k",
 "sls-block1",
 "vostok-blok-e",

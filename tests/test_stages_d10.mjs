@@ -1,7 +1,7 @@
 // tests/test_stages_d10.mjs -- the spent stages of collection D10 (tools/stage-builder/stages_d10.py, data/familyroutes.js, registry/models.yaml):
-// the liquid upper stages that still wore the D7 size-class forms (liquid-small-form, liquid-medium-form, liquid-large-form). Held here: the three
+// the liquid upper stages that still wore the D7 size-class forms (liquid-small-form, liquid-medium-form, liquid-large-form). Held here: the four
 // builds (the SLS ICPS with its Orion stage adapter and the H-I second stage from published dimensions, the Zhuque-2E second stage at GCAT's
-// 12.0 m by 3.4 m, layers-20) and the two forms at their published size
+// 12.0 m by 3.4 m, and the Black Arrow's Waxwing, layers-20) and the two forms at their published size
 // (the Long March 6 third stage, the Volga) each wear their own file at their row's size, with OURS, mirror-pass, coplanar, GCAT and paid_ok
 // words in the row; every number on a D10 row wears that row's file and card; the stages whose size is not published stay on the liquid forms
 // under a card that names the stage and says it is a form; the numbers moved here are off the generic form rows; and NO CATALOGUE NUMBER IS ON
@@ -57,6 +57,8 @@ const WANT = [
   ['volga-form.glb', 'illustrative', 'form', 1.025, 2.72, [62905, 68756], /ru\.wikipedia\.org/],
   // layers-20: built at GCAT's size (the maker and Wikipedia publish no length for the stage), its row saying the size is GCAT's
   ['zq2e-stage2.glb', 'built-from-dimensions', 'dimensions', 12.0, 3.4, [69537], /commons\.wikimedia\.org\/wiki\/File:Zhuque-2E\.png/],
+  // layers-20 (the gap pass): the Black Arrow's Waxwing third stage, off the small kick form
+  ['waxwing.glb', 'built-from-dimensions', 'dimensions', 1.22, 0.69, [5581], /en\.wikipedia\.org\/wiki\/Waxwing_\(rocket_motor\)/],
 ];
 {
   const row = rowOf('zq2e-stage2.glb') || '';
@@ -123,8 +125,8 @@ for (const [f, n] of [['liquid-small-form', 1], ['liquid-medium-form', 4], ['liq
   check((rowOf(`${f}.glb`) || '').includes(`a NORAD list of the ${n} in orbit`), `${f}: its row counts ${n}`);
 }
 // MOVED OFF THE FORMS: the ICPS, the H-I second stage, the Long March 6 third stages and the Volgas.
-for (const n of [54258, 20491, 44784, 49023, 49061, 62905, 68756, 69537]) {
-  check(!STAGES.some(([f, , , , packed]) => /^liquid-(small|medium|large)-form$/.test(f) && unpackNorads(packed).includes(n)), `${n} is off the liquid forms`);
+for (const n of [54258, 20491, 44784, 49023, 49061, 62905, 68756, 69537, 5581]) {
+  check(!STAGES.some(([f, , , , packed]) => /^(liquid-(small|medium|large)|kick-small)-form$/.test(f) && unpackNorads(packed).includes(n)), `${n} is off the liquid and kick forms`);
 }
 
 // NO NUMBER ON TWO LISTS, across FAMILIES and STAGES.
@@ -139,4 +141,4 @@ if (problems.length) {
   console.error(problems.map((p) => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`ok: ${listed} catalogue numbers on ${D10_ROWS.length} D10 stage rows, each wearing its row's file and card; ${WANT.length} files at their rows' sizes (3 built, the Zhuque-2E at GCAT's size; 2 forms at the published size); ${LEFT.length} stages whose size is not published named on the liquid forms; ${owner.size} numbers in data/familyroutes.js (FAMILIES and STAGES), none on two lists`);
+console.log(`ok: ${listed} catalogue numbers on ${D10_ROWS.length} D10 stage rows, each wearing its row's file and card; ${WANT.length} files at their rows' sizes (4 built, the Zhuque-2E at GCAT's size; 2 forms at the published size); ${LEFT.length} stages whose size is not published named on the liquid forms; ${owner.size} numbers in data/familyroutes.js (FAMILIES and STAGES), none on two lists`);

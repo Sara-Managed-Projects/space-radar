@@ -11,7 +11,8 @@ BUILT FROM PUBLISHED DIMENSIONS AND OPEN PICTURES (kind built-from-dimensions):
 
 BUILT AT GCAT'S SIZE (kind built-from-dimensions; layers-20, 23 Dec 2026, approved by the layers lead): the Zhuque-2E second stage, 12.0 m by
 3.4 m from GCAT (the maker and Wikipedia publish only the vehicle's width), laid out from the Commons rendering and LandSpace's own launch
-photographs, looked at only; its red phoenix is the skin's own faces (painted_barrel).
+photographs, looked at only; its red phoenix is the skin's own faces (painted_barrel). And the Black Arrow's Waxwing third stage (the final
+3D gap pass), from Wikipedia's numbers and the flight-standard motors on Commons; its saw-teeth are the drum's own faces (saw_drum).
 
 FORMS AT THEIR PUBLISHED SIZE (kind illustrative): the stage's height and width are published, but no open picture of it is (the
 Long March 6 third stage: Chinese Wikipedia's infobox; the Soyuz-2.1v's Volga: Russian Wikipedia's infobox, whose only picture is a
@@ -300,8 +301,68 @@ def zq2e_stage2():
     return s
 
 
+def saw_drum(s, label, y0, y1, r, col, tooth_col, teeth=24, slices=8, top=0.9):
+    """A drum painted with a ring of saw-teeth as its own faces (tools/stage-builder/coplanar.py): each tooth a right triangle standing
+    on the aft rim, its upright edge at the tooth's end; every slice of the drum is cut along the tooth's edge into a painted quad below
+    and a plain one above, so the edge is exact at any slice count."""
+    import numpy as np
+    out = {col: [], tooth_col: []}
+    n = teeth * slices
+    for i in range(n):
+        a0, a1 = 360.0 * i / n, 360.0 * (i + 1) / n
+        t0, t1 = (i % slices) / slices, (i % slices + 1) / slices
+        h0 = y0 + (y1 - y0) * top * (1.0 - t0)
+        h1 = y0 + (y1 - y0) * top * (1.0 - t1)
+        out[tooth_col].append((polar(r, a0, y0), polar(r, a1, y0), polar(r, a1, h1), polar(r, a0, h0)))
+        out[col].append((polar(r, a0, h0), polar(r, a1, h1), polar(r, a1, y1), polar(r, a0, y1)))
+    for c, quads in out.items():
+        Vv = np.array([p for q in quads for p in q], dtype=float)
+        F = []
+        for k in range(len(quads)):
+            b = 4 * k
+            F += [(b, b + 3, b + 2), (b, b + 2, b + 1)]
+        s.add(label, "body", c, (Vv, np.array(F, dtype=np.int64)))
+
+
+# ============================================================================================ Waxwing (Black Arrow third stage)
+def waxwing():
+    """The Waxwing solid motor, the Black Arrow's third stage (catalogue BLACK ARROW R/B 5581, which GCAT names Waxwing R-3, bus Waxwing:
+    the stage that put Prospero in orbit on 28 October 1971): 1.22 m long with its nozzle and 0.69 m across, a spherical case, the nozzle
+    0.56 m long and 0.46 m across at its exit, 87 kg empty (Wikipedia 'Waxwing (rocket motor)'; GCAT 1.3 m by 0.7 m). Finish from the
+    flight-standard motors on Commons, looked at only: 'Waxwing rocket motor science museum 2012.JPG' and 'Waxwing rocket motor science
+    museum.JPG' (Geni, CC BY-SA 4.0), 'Waxwing upper stage.jpg' (Andy Dingley, CC BY-SA 3.0) and 'Waxwing engine.jpg' (James Humphreys,
+    CC BY-SA 3.0): the white spherical case with the silver igniter boss on its forward pole; the dark metal ring round its middle with
+    boxes and cabling in its bays, its bolted forward flange with four studs and two small connectors; the white aft drum with a ring of
+    black saw-teeth; the long copper-red nozzle. OURS: the split of the length (the nozzle 0.56 m, the drum 0.26 m, the ring 0.2 m), the
+    number of teeth (24), of boxes and studs."""
+    s = Stage("waxwing")
+    R = 0.345
+    s.bell("nozzle", 0.6, 0.075, 0.23, 0.6, "#8C4A30", seg=48, n=10, p=1.15, ribs=0, inner_col="#3A2620")
+    s.add("nozzle-root", "body", "#9AA0A8", frustum((0, 0.58, 0), (0, 0.66, 0), 0.105, 0.13, 32, caps=False))
+    ya, yb = 0.6, 0.86                            # the aft drum: white, with a ring of black saw-teeth (photographs)
+    s.plate_disc("aft-deck", ya, R - 0.004, "#BFC3C8", up=False, seg=96, r_in=0.13)
+    saw_drum(s, "aft-drum", ya, yb, R, "#ECEDEE", "#1E1F21", teeth=24, slices=8, top=0.9)
+    s.ring("aft-rim", ya + 0.012, R, 0.024, "#B5BAC1", lift=0.008, seg=96)
+    yr0, yr1 = yb, yb + 0.2                        # the dark metal ring with its bays
+    s.ring("ring-aft-flange", yr0, R, 0.02, "#8E9399", lift=0.012, seg=96)
+    s.barrel("ring", yr0, yr1, R, "#4E4F52", seg=96)
+    inner(s, "ring-in", yr0, yr1, R, "#3A3B3E", seg=96)
+    for k, a in enumerate(ang_ring(8, 10)):
+        s.pad("bay-box", yr0 + 0.1, a, R, (0.12, 0.09, 0.05), "#9AA0A8" if k % 2 else "#6E7278", lift=0.02)
+    s.ring("fwd-flange", yr1, R + 0.012, 0.022, "#8E9399", lift=0.012, seg=96)
+    for a in ang_ring(4, 45):                      # the four studs standing forward of the flange
+        s.add("stud", "body", "#C9CCCF", frustum(polar(R + 0.005, a, yr1 + 0.008), polar(R + 0.005, a, yr1 + 0.07), 0.014, 0.014, 10, caps=True))
+    for a in (100, 112):                           # the two small connectors on the flange
+        s.add("connector", "body", "#5E8C4A", box(polar(R - 0.01, a, yr1 + 0.035), (0.03, 0.05, 0.03), frame_at(a)))
+    yc = 1.195 - 0.33                              # the spherical case: its forward pole at 1.195 m, the igniter to 1.22 m
+    s.sphere("case", (0, yc, 0), 0.33, "#EEEEEC", nlat=18, seg=72)
+    s.add("igniter-boss", "body", "#B5BAC1", frustum((0, 1.185, 0), (0, 1.207, 0), 0.075, 0.07, 32, caps=True))
+    s.add("igniter-cap", "body", "#8E9399", box((0, 1.2125, 0), (0.05, 0.015, 0.05)))
+    return s
+
+
 BUILDERS = {"icps": icps, "h1-stage2": h1_stage2, "cz6-stage3-form": cz6_stage3_form, "volga-form": volga_form,
-            "zq2e-stage2": zq2e_stage2}
+            "zq2e-stage2": zq2e_stage2, "waxwing": waxwing}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(BUILDERS)

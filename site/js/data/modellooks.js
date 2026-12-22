@@ -391,6 +391,7 @@ export const MODEL_LOOKS = {
   "vulcan-vc4l-launch.glb": "pbr",
   "vulcan-vc4s-launch.glb": "pbr",
   "vulcan-vc6l-launch.glb": "pbr",
+  "waxwing.glb": "pbr",
   "wfov.glb": "pbr",
   "worldview-3.glb": "pbr",
   "wsf-m.glb": "pbr",
