@@ -1,7 +1,8 @@
 // stages-d10: REAL CATALOGUED SPENT STAGES OF COLLECTION D10, EACH IN ITS OWN SHAPE (tools/stage-builder/stages_d10.py, data/familyroutes.js).
 // A copy of stages-d9.js for the D10 files: the SLS ICPS with its Orion stage adapter and the H-I second stage, built from published dimensions,
 // and the Long March 6 third stage and the Volga as forms at their published size, all of which wore the D7 liquid size-class forms; and, on
-// the forms, the Falcon 1 and Zhuque-2E second stages under their new cards. The ICPS is in solar orbit, which the debris field does not draw:
+// the forms, the Falcon 1 second stage under its new card; layers-20 adds the Zhuque-2E second stage (at GCAT's size) and the Black Arrow's
+// Waxwing, each on its own file. The ICPS is in solar orbit, which the debris field does not draw:
 // it shows on the sheets only.
 // Each record is picked by the file it wears. The debris field (CelesTrak's whole catalogue; look.yml saves it for this probe) is turned on,
 // and for each file the first sunlit rocket body is selected and photographed as the app frames it, twice a few seconds apart (it tumbles);
@@ -16,7 +17,7 @@ const urlOf = (path) => new URL(path, document.baseURI).href;
 const RM = await import(urlOf('./js/scene/realmodels.js'));
 await RM.wantFamilyRoutes(); // the stages are routed by number from data/familyroutes.js, which comes late
 const want = (new URLSearchParams(location.search).get('lookSubject') || '').trim();
-const MODELS = ['icps', 'h1-stage2', 'cz6-stage3-form', 'volga-form'];
+const MODELS = ['icps', 'h1-stage2', 'cz6-stage3-form', 'volga-form', 'zq2e-stage2', 'waxwing'];   // layers-20: the Zhuque-2E second stage and the Waxwing
 out.sheets = [];
 if (want === 'sheets') {
   try {
@@ -104,7 +105,7 @@ if (field.length < 1000) return finish({ ...out, fail: `the debris field did not
 
 // Every D10 file in Earth orbit has a record there (the ICPS is in solar orbit); and two records under their new cards on the liquid forms.
 const NAMES = [['H-1 R/B', 'h1-stage2.glb'], ['CZ-6 R/B', 'cz6-stage3-form.glb'], ['VOLGA R/B', 'volga-form.glb'],
-  ['FALCON 1 R/B', 'liquid-small-form.glb'], ['ZHUQUE-2E R/B', 'liquid-medium-form.glb']];
+  ['FALCON 1 R/B', 'liquid-small-form.glb'], ['ZHUQUE-2E R/B', 'zq2e-stage2.glb'], ['BLACK ARROW R/B', 'waxwing.glb']];
 for (const [name, file] of NAMES) {
   const list = field.filter((r) => r.klass === 'rocket' && String(r.name || '').toUpperCase() === name && (RM.realModelFor(r) || {}).file === file).slice(0, 8);
   let done = false;
