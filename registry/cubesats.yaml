@@ -616,7 +616,6 @@ satellites:
   - {"norad": 66786, "name": "LEMUR-2-HOTSPUR-TOM", "jcat": "S66786", "form": "3u", "wings": true, "shape": "Box+ 2 pan"}
   - {"norad": 66787, "name": "LEMUR-2-MYRA", "jcat": "S66787", "form": "4u", "wings": false, "shape": "Box"}
   - {"norad": 66788, "name": "FOSSASA-2E23", "jcat": "S66788", "form": "3u", "wings": true, "shape": "Box + 2 pan"}
-  - {"norad": 66906, "name": "DUPLEX", "jcat": "S66906", "form": "6u", "wings": false, "shape": "Box"}
   - {"norad": 66993, "name": "SPNEX", "jcat": "S66993", "form": "6u", "wings": false, "shape": "Box + 4 pan", "dress": "4pan"}
   - {"norad": 67069, "name": "XIWANG-5 02", "jcat": "S67069", "form": "6u", "wings": true, "shape": "Box + 2 pan", "bus": "Cubesat 6U?", "doubt": true}
   - {"norad": 67252, "name": "ZORKIY-2M-VPE", "jcat": "S67252", "form": "12u", "wings": false, "shape": "Box"}
@@ -665,7 +664,6 @@ satellites:
   - {"norad": 67402, "name": "CONNECTA IOT-15", "jcat": "S67402", "form": "6u", "wings": false, "shape": "Box"}
   - {"norad": 67556, "name": "MR-2", "jcat": "S67556", "form": "12u", "wings": false, "shape": "Box", "bus": "Cubesat 12U?", "doubt": true}
   - {"norad": 67557, "name": "MR-1", "jcat": "S67557", "form": "12u", "wings": false, "shape": "Box", "bus": "Cubesat 12U?", "doubt": true}
-  - {"norad": 67683, "name": "KNACKSAT-2", "jcat": "S67683", "form": "3u", "wings": false, "shape": "Box"}
   - {"norad": 67685, "name": "GXIBA-1", "jcat": "S67685", "form": "1u", "wings": false, "shape": "Box"}
   - {"norad": 67688, "name": "HMU-SAT2", "jcat": "S67688", "form": "1u", "wings": false, "shape": "Box"}
   - {"norad": 68261, "name": "TEN-KOH 2", "jcat": "S68261", "form": "6u", "wings": false, "shape": "Box"}
