@@ -21,6 +21,7 @@ sizes and the 25 degree stereo tilt's drawing, every antenna, tracker, thruster 
 """
 import flib
 from flib import *  # noqa: F401,F403
+import cn_clear  # noqa: E402
 
 FILE_ID = "tianhui-1"
 WHITE = "#E6E8E6"
@@ -37,18 +38,18 @@ def cast2000_bus(m, BX=1.5, BY=1.4, BZ=1.3, panels=3, plen=0.85, pw=1.11, foil=N
     foil = foil or FOIL_GOLD
     bc = V(0, 0, BZ / 2)
     m.add("structure", "body", DARK, box(bc, (BX - 0.02, BY - 0.02, BZ - 0.02)))
-    blanket_box(m, "blanket", bc, (BX, BY, BZ), foil, faces="xXyYz", seed=seed, cut=0.2, crinkle=0.018)
-    # the grey edge rails of the frame (the frame shows at every corner of the display model)
-    e = 0.035
-    rails = [box((sx * BX / 2, sy * BY / 2, BZ / 2), (e, e, BZ + e)) for sx in (-1, 1) for sy in (-1, 1)]
-    rails += [box((0, sy * BY / 2, z), (BX + e, e, e)) for sy in (-1, 1) for z in (0, BZ)]
-    rails += [box((sx * BX / 2, 0, z), (e, BY + e, e)) for sx in (-1, 1) for z in (0, BZ)]
+    blanket_box(m, "blanket", bc, (BX, BY, BZ), foil, faces="xXyYz", seed=seed, cut=0.2, crinkle=0.012)
+    # the grey edge rails of the frame (the frame shows at every corner of the display model), thick enough to stand clear of the folds
+    e = 0.07
+    rails = [cn_clear.rail((sx * BX / 2, sy * BY / 2, BZ / 2), (e, e, BZ + e)) for sx in (-1, 1) for sy in (-1, 1)]
+    rails += [cn_clear.rail((0, sy * BY / 2, z), (BX + e, e, e)) for sy in (-1, 1) for z in (0, BZ)]
+    rails += [cn_clear.rail((sx * BX / 2, 0, z), (e, BY + e, e)) for sx in (-1, 1) for z in (0, BZ)]
     m.add("frame", "body", GREY, merge(rails))
     # white radiator panels on +-Y, framed
     for s in (-1, 1):
         y = s * (BY / 2 + 0.03)
         m.add("radiator", "body", WHITE, box((0.15 * s, y, BZ * 0.45), (BX * 0.5, 0.015, BZ * 0.5)))
-        m.add("radiator-lines", "body", GREY, merge([box((0.15 * s - BX * 0.25 + BX * 0.5 * k / 4, y + s * 0.01, BZ * 0.45), (0.012, 0.01, BZ * 0.5)) for k in range(1, 4)]))
+        m.add("radiator-lines", "body", GREY, merge([box((0.15 * s - BX * 0.25 + BX * 0.5 * k / 4, y + s * 0.01, BZ * 0.45), (0.012, 0.01, BZ * 0.5 - 0.02)) for k in range(1, 4)]))
     # THE FAR FACE (-Z): the black adapter cylinder with its flange and a separation-ring band, four thrusters, a sun sensor
     m.add("adapter", "body", DARK, frustum((0, 0, -0.005), (0, 0, -0.28), 0.42, 0.44, 28, caps=False))
     m.add("adapter-flange", "body", GREY, disc((0, 0, -0.28), (0, 0, -1), 0.46, 28, r_in=0.36))
@@ -95,7 +96,7 @@ def build():
     # the CCD camera's white barrel and two white star-tracker baffles (the display model's white cylinders)
     m.add("ccd-barrel", "body", WHITE, frustum((0.4, 0.25, top), (0.4, 0.25, top + 0.55), 0.16, 0.16, 18))
     m.add("ccd-ring", "body", GREY, merge([torus((0.4, 0.25, top + z), (0, 0, 1), 0.165, 0.01, 18, 4) for z in (0.15, 0.4)]))
-    m.add("ccd-lens", "mirror", "#1A2230", disc((0.4, 0.25, top + 0.552), (0, 0, 1), 0.12, 18))
+    m.add("ccd-lens", "mirror", "#1A2230", disc((0.4, 0.25, top + 0.557), (0, 0, 1), 0.12, 18))
     for (p, n) in (((0.1, 0.55, top), (0.2, 0.5, 1)), ((0.65, -0.62, top - 0.15), (0.5, -0.6, 0.6))):
         tracker(m, p, n, up=(1, 0, 0), r=0.045, body_col=DARK, baffle_col=WHITE)
     # the gold antenna cluster on a post at the +X, +Y corner: small gold cones on short arms (TT&C and navigation receivers)
@@ -116,6 +117,7 @@ def build():
     m.add("xband-gimbal", "body", DARK, box(xc + V(0, 0, 0.06), (0.1, 0.1, 0.12)))
     m.add("xband-horn", "body", WHITE, frustum(xc + V(0, 0, 0.12), xc + V(0, 0, 0.26), 0.03, 0.07, 12, caps=False))
     harness(m, [(BX / 2 - 0.12, BY / 2 - 0.12, top + 0.02), (0.05, BY / 2 - 0.12, top + 0.02), (0.05, 0.5, top + 0.02)], 0.012, "#C9C6BC", clips=GREY)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#9AA1AB"): GREY, (None, "#B9BEC6"): GREY,
                        (None, "#C9C6BC"): WHITE, (None, "#3A3F48"): DARK, (None, "#1A2230"): "#1A2230"})
 

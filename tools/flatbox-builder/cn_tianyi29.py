@@ -17,6 +17,7 @@ craft (not seen).
 import flib
 from flib import *  # noqa: F401,F403
 from lib import cell_panel
+import cn_clear  # noqa: E402
 
 FILE_ID = "tianyi-29-dizhi"
 BX, BY, BZ = 0.50, 0.42, 0.48
@@ -40,7 +41,7 @@ def build():
     blanket_box(m, "blanket", (0, 0, 0), (BX, BY, BZ), FILM_BLUE, faces="yY", seed=4, cut=0.08, crinkle=0.008, panels=(1, 1))
     blanket_box(m, "blanket-gold", (0, 0, 0), (BX, BY, BZ), FOIL_GOLD, faces="xXzZ", seed=6, cut=0.08, crinkle=0.008, panels=(1, 1))
     # gold tape along the body's vertical edges
-    m.add("edge-tape", "foil", FOIL_GOLD[0], merge([box((sx * BX / 2, sy * BY / 2, 0), (0.03, 0.03, BZ + 0.01)) for sx in (-1, 1) for sy in (-1, 1)]))
+    m.add("edge-tape", "foil", FOIL_GOLD[0], merge([cn_clear.rail((sx * BX / 2, sy * BY / 2, 0), (0.03, 0.03, BZ + 0.01)) for sx in (-1, 1) for sy in (-1, 1)]))
     # the face (+Y): a big square of blue-silver film framed in copper-gold film, its top edge flared
     fy = BY / 2 + 0.012
     m.add("face-frame", "foil", COPPER, merge([box((0, fy, 0.13), (0.4, 0.012, 0.03)), box((0, fy, -0.12), (0.34, 0.012, 0.03)),

@@ -20,13 +20,16 @@ CELL = "#24346E"
 NOZ = "#6E6458"
 
 
-def foil_block(m, label, c, size, tones, faces="xXyYzZ", seed=1, core=DARK, cut=0.16, crinkle=0.018, panels=(1, 1)):
+def foil_block(m, label, c, size, tones, faces="xXyYzZ", seed=1, core=DARK, cut=0.16, crinkle=0.012, panels=(1, 1)):
     """An instrument or equipment box in blanket on the named faces, over a dark core."""
-    m.add(label + "-core", "body", core, box(c, tuple(s - 0.02 for s in size)))
+    # the core only where no blanket hides it (a face under a blanket would lie a few cm under its folds: coplanar.py)
+    bare = "".join(f for f in "xXyYzZ" if f not in faces)
+    if bare:
+        m.add(label + "-core", "body", core, box(c, tuple(s - 0.02 for s in size), faces=bare))
     blanket_box(m, label, c, size, tones, faces=faces, seed=seed, cut=cut, crinkle=crinkle, panels=panels)
 
 
-def plate_panel(m, label, c, size, colour=WHITE, frame=GREY, ribs=0, axis=0, R=None):
+def plate_panel(m, label, c, size, colour=WHITE, frame=GREY, ribs=0, axis=0, R=None, side=1):
     """A flat radiator or cover plate with a thin frame and optional ribs (along `axis`, 0 = x, 1 = y, 2 = z of the plate)."""
     m.add(label, "body", colour, box(c, size, R))
     if ribs:
@@ -41,7 +44,7 @@ def plate_panel(m, label, c, size, colour=WHITE, frame=GREY, ribs=0, axis=0, R=N
                 continue
             off[axis] = -s[axis] / 2 + s[axis] * (k + 0.5) / ribs
             span[axis] = 0.02
-            off[thin] = s[thin] / 2 + 0.005
+            off[thin] = side * (s[thin] / 2 + 0.005)
             span[thin] = 0.012
             rib.append(box(c + V(*off) if R is None else c + R @ V(*off), tuple(span), R))
         m.add(label + "-rib", "body", frame, merge(rib))
@@ -68,8 +71,8 @@ def slotted_panel(m, label, c, u, v, su, sv, slots, colour="#EDEEEA", slot_col="
     m.add(label, "body", colour, box(c, (su, sv, thick), R))
     m.add(label + "-slot", "body", slot_col, merge([box(c + v * (-sv / 2 + sv * (k + 0.5) / slots) + n * (thick / 2 + 0.003), (su * 0.94, 0.018, 0.006), R)
                                                     for k in range(slots)]))
-    m.add(label + "-rim", "body", rim, merge([box(c + v * s * sv / 2, (su, 0.03, thick + 0.02), R) for s in (-1, 1)] +
-                                             [box(c + u * s * su / 2, (0.03, sv, thick + 0.02), R) for s in (-1, 1)]))
+    m.add(label + "-rim", "body", rim, merge([box(c + v * s * sv / 2, (su + 0.03, 0.03, thick + 0.02), R) for s in (-1, 1)] +
+                                             [box(c + u * s * su / 2, (0.03, sv + 0.03, thick + 0.02), R) for s in (-1, 1)]))
 
 
 def offset_reflector(m, label, vertex, axis, r, depth, colour=WHITE, back=LIGHT, seg=24, squash=1.0):

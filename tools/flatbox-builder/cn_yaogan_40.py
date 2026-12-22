@@ -17,6 +17,7 @@ import math
 
 import flib
 from flib import *  # noqa: F401,F403
+import cn_clear  # noqa: E402
 
 FILE_ID = "yaogan-40-form"
 BX, BY, BZ = 1.5, 1.5, 2.0
@@ -54,8 +55,8 @@ def build():
     for (x, y) in ((0.5, -0.45), (0.5, 0.0)):
         c = V(x, y, top + 0.04)
         m.add("spiral-cup", "body", GREY, frustum(c, c + V(0, 0, 0.07), 0.15, 0.16, 14))
-        m.add("spiral-radome", "body", WHITE, disc(c + V(0, 0, 0.071), (0, 0, 1), 0.145, 14))
-        m.add("spiral-arm", "body", DARK, merge([box(c + V(0, 0, 0.073), (0.24, 0.012, 0.004), R=rot((0, 0, 1), a)) for a in (30, 120)]))
+        m.add("spiral-radome", "body", WHITE, disc(c + V(0, 0, 0.077), (0, 0, 1), 0.145, 14))
+        m.add("spiral-arm", "body", DARK, merge([box(c + V(0, 0, 0.083), (0.24, 0.012, 0.004), R=rot((0, 0, 1), a)) for a in (30, 120)]))
     m.add("downlink-horn", "body", GREY, frustum((0.5, 0.5, top + 0.04), (0.5, 0.5, top + 0.2), 0.04, 0.09, 12, caps=False))
     m.add("horn-throat", "body", DARK, disc((0.5, 0.5, top + 0.06), (0, 0, 1), 0.04, 12))
     # sides: trackers, sun sensors, harness, a GNSS patch underneath
@@ -76,6 +77,7 @@ def build():
     for sgn in (-1, 1):
         array_wing(m, sgn, sgn * BX / 2, 1, 0.9, 1.3, (5, 4), yoke=0.12, cell_col="#22335F", frame_col="#3A3F48", back_col=DARK,
                    line_col="#8F97A3", z=BZ * 0.5)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#9AA1AB"): GREY, (None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#3A3F48"): PLATE, (None, "#B9BEC6"): GREY,
                        (None, "#C9C6BC"): WHITE, (None, "#D9DBD6"): WHITE, (None, "#8E8A80"): GREY, (None, "#1A2230"): DARK, (None, "#E8E6DE"): WHITE,
                        (None, "#33373F"): FOIL_BLACK[0], (None, "#24272D"): FOIL_BLACK[0]})
