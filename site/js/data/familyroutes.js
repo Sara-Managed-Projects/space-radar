@@ -445,6 +445,14 @@ export const FAMILIES = [
   ['eros-c3', 'EROS C3', 'renders', 0, '16cg'],
   ['asnaro-1', 'ASNARO', 'dimensions', 0, 'v3e'],
   ['naos', 'NAOS (LUXEOSys)', 'dimensions', 0, '1eed'],
+  // big-7 (2026-12-22): craft of 200 kg and more, built to launch-agency, operator and news pictures
+  ['ds-eo', 'DS-EO', 'dimensions', 0, '14uf'],
+  ['ds-sar', 'DS-SAR', 'dimensions', 0, '18cp'],
+  ['khayyam', 'Khayyam', 'dimensions', 0, '156i'],
+  ['arab-satellite-813', 'The Arab Satellite 813', 'dimensions', 0, '1foy'],
+  // big-7 (2026-12-22): craft of 200 kg and more with no picture this project may use; forms
+  ['gravitas', 'a large commercial demonstration satellite (Gravitas)', 'form', 1, '1gun'],
+  ['prsc-s1', 'a Pakistani radar satellite (PRSC-S1)', 'form', 1, '1e73'],
   ['astrosat-1000', 'an Astrosat-1000 imaging satellite', 'form', 1, 'x6l js 2ph'],
   ['aist-2t', 'a Russian AIST-2T stereo imaging satellite', 'form', 1, '1fw5 1'],
   // big-2 (2026-12-22): CHASE to its overview paper's pictures (replaces the chase-form route)
