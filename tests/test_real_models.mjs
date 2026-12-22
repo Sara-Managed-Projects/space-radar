@@ -781,10 +781,10 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(debrisShape(ir(70002, 'ONEWEB-0012 DEB', 'debris')), 'OneWeb debris keeps the debris shape');
 }
 
-// THE FAMILIES' NINTH PASS (forge #174): Satrec's SI-300 (DubaiSat-2, Deimos-2), DubaiSat-1, KhalifaSat, Göktürk-2, THEOS-2, TeLEOS-2, PerúSAT-1, KazEOSat-1 and 2, NigeriaSat-2 and THEOS (an illustrative form) by catalogue number from data/familyroutes.js
+// THE FAMILIES' NINTH PASS (forge #174): Satrec's SI-300 (DubaiSat-2, Deimos-2), DubaiSat-1, KhalifaSat, Göktürk-2, THEOS-2, TeLEOS-2, PerúSAT-1, KazEOSat-1 and 2, NigeriaSat-2, Pléiades Neo and THEOS (an illustrative form) by catalogue number from data/familyroutes.js
 {
   const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
-  for (const [norad, name, file] of [[39419, 'DUBAISAT-2', 'si-300.glb'], [40013, 'DEIMOS-2', 'si-300.glb'], [35682, 'DUBAISAT-1', 'dubaisat-1.glb'], [43676, 'KHALIFASAT', 'khalifasat.glb'], [39030, 'GOKTURK 2', 'gokturk-2.glb'], [58016, 'THEOS-2 (T2V)', 'theos-2.glb'], [56310, 'TELEOS-2', 'teleos-2.glb'], [41770, 'PERUSAT 1', 'perusat-1.glb'], [39731, 'KAZEOSAT 1', 'kazeosat-1.glb'], [37789, 'NIGERIASAT-2', 'nigeriasat-2.glb'], [40010, 'KAZEOSAT 2', 'kazeosat-2.glb']]) {
+  for (const [norad, name, file] of [[39419, 'DUBAISAT-2', 'si-300.glb'], [40013, 'DEIMOS-2', 'si-300.glb'], [35682, 'DUBAISAT-1', 'dubaisat-1.glb'], [43676, 'KHALIFASAT', 'khalifasat.glb'], [39030, 'GOKTURK 2', 'gokturk-2.glb'], [58016, 'THEOS-2 (T2V)', 'theos-2.glb'], [56310, 'TELEOS-2', 'teleos-2.glb'], [41770, 'PERUSAT 1', 'perusat-1.glb'], [39731, 'KAZEOSAT 1', 'kazeosat-1.glb'], [37789, 'NIGERIASAT-2', 'nigeriasat-2.glb'], [40010, 'KAZEOSAT 2', 'kazeosat-2.glb'], [48268, 'PLEIADES NEO 3', 'pleiades-neo.glb'], [49070, 'PLEIADES NEO 4', 'pleiades-neo.glb']]) {
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }

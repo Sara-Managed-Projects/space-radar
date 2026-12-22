@@ -94,6 +94,8 @@ export const FAMILIES = [
   ['nigeriasat-2', 'NigeriaSat-2', 'dimensions', 0, 't5p'],
   // KAZEOSAT 2: SSTL's KazMRES (SSTL), not KazEOSat 1's Airbus build
   ['kazeosat-2', 'KazEOSat-2', 'dimensions', 0, 'uve'],
+  // PLEIADES NEO 3 and 4 (Airbus, 2021): not the older Pleiades 1A/1B pair; Neo 5 and 6 were lost at launch
+  ['pleiades-neo', 'Pléiades Neo', 'renders', 0, '118s ma'],
   // THEOS (2008): no usable picture, so an illustrative form at its published size (Wikipedia)
   ['theos', 'a THEOS satellite', 'form', 1, 'pro'],
   // models-families-9: end
