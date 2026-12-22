@@ -1014,8 +1014,10 @@ export const COPY = {
       "render": "आकार कलाकार के बनाए चित्र से बनाया गया; अनुपात लगभग",
       "dimensions": "आकार प्रकाशित माप और तस्वीरों से बनाया गया; ब्योरे सरल किए गए",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "आकार प्रकाशित माप और निर्माता के चित्रों से बनाया गया; ब्योरे अनुमानित"
+      "renders": "आकार प्रकाशित माप और निर्माता के चित्रों से बनाया गया; ब्योरे अनुमानित",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "उदाहरण के लिए बनाया गया आकार; इसकी कोई तस्वीर सार्वजनिक नहीं है"
     },
     "objectWas": {
       "hitomi": "पूरा दिखाया गया है, जैसा फ़रवरी 2016 में छोड़ा गया था; पाँच हफ़्ते बाद यह टूट गया, और यहाँ जिसे ट्रैक किया जा रहा है वह सौर पैनल के बिना उसका मुख्य हिस्सा है",
@@ -8463,4 +8465,11 @@ COPY.stageKey = {
     "typed": "आकाशगंगा, प्रकार के रंग में: गर्म, सफ़ेद, नीला",
     "inferred": "आकाशगंगा जिसकी दूरी अनुमानित है, मापी नहीं गई"
   }
+};
+
+// models/layers-3: what of a small body's shape was measured (copy/en.later.js objectSeenLater), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.objectSeenLater = {
+  "phoebe": "आकार जून 2004 में कैसिनी के पास से गुज़रने के समय के चित्रों से बना है; यहाँ सरल किया गया यह रूप कुछ किलोमीटर तक की बनावट दिखाता है, उससे बारीक नहीं, और जो हिस्सा कैसिनी ने नहीं देखा वह फ़िट से है, चित्र से नहीं",
+  "pallas": "आकार पृथ्वी से वेरी लार्ज टेलीस्कोप के अनुकूली प्रकाशिकी से लिए गए चित्रों से बना है और इसकी चमक के बदलावों से मिलाया गया है: बड़े गड्ढे दिखते हैं, बारीक ब्योरा नहीं",
+  "convex": "आकार घूमते समय इसकी चमक के बदलावों से मिलाया गया है, चित्र नहीं लिया गया: यह उत्तल फ़िट है, इसलिए इसमें कोई गड्ढा हो तो वह नहीं बना है; आकार मापे गए माप के अनुसार है"
 };

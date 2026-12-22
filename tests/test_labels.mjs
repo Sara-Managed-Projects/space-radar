@@ -232,8 +232,8 @@ check(labelName({ name: 'A'.repeat(60), meta: {} }).length <= 34, 'a long name i
   // the list says "ISS (Zarya)" and "CSS (Tianhe)"; the routes are better and must win
   check(labelName(row('ISS (ZARYA)', 'station', 25544, 'ISS (Zarya)')) === 'International Space Station', 'the list must not outrank the ISS route');
   check(labelName(row('CSS (TIANHE)', 'station', 48274, 'CSS (Tianhe)')) === 'Tiangong space station', 'the list must not outrank the Tiangong route');
-  // and a record the list does not know keeps the catalogue's string
-  check(labelName(row('COSMOS 1933', 'satellite', 18187, undefined)) === 'COSMOS 1933', 'no list name, no rename');
+  // and a record the list does not know keeps the catalogue's string (a made-up catalogue number that no route uses)
+  check(labelName(row('COSMOS 1933', 'satellite', 99781, undefined)) === 'COSMOS 1933', 'no list name, no rename');
 }
 
 // On a ladder stage the Solar System is one pixel, and the Sun names it (measured 2026-09-22: the

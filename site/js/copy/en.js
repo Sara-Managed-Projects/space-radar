@@ -1822,6 +1822,8 @@ export const COPY = {
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`)
       renders: 'shape built from published dimensions and the maker’s renders; details estimated',
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      form: 'illustrative form; no picture of it is public',
     },
     // 2026-10-13 (public #969): a craft drawn as it was, not as it is (scene/realmodels.js `was`).
     // Hitomi spun itself apart on 26 March 2016; catalogue object 41337 is its main body, and JAXA
