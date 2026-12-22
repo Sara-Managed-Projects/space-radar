@@ -33,38 +33,35 @@ FOIL_DARKBLUE = ("#2B3142", "#343B4F", "#262B3A")   # germanium-coated black Kap
 TAPE = "#8E959F"
 
 
-def _tape(c, a, b, n, length, w=0.03, tilt=0.21):
-    """A strip of tape along a (length), w wide across b, on a face looking along n: a low ridge whose two faces lean about 12 degrees
-    away from the face's normal, so no face of the tape shares the blanket's plane and normal (coplanar.py, PR #1762 review)."""
-    h = w / 2 * tilt
-    P = np.array([c + a * (s * length / 2) + b * (t * w / 2) + n * (0 if t else h) for s in (-1, 1) for t in (-1, 0, 1)])
-    # P: 0..2 at one end (b- edge, ridge, b+ edge), 3..5 at the other
-    F = np.array([[0, 3, 4], [0, 4, 1], [1, 4, 5], [1, 5, 2]])
-    if np.dot(np.cross(P[3] - P[0], P[4] - P[0]), n) < 0:
-        F = F[:, ::-1]
-    return P, F
-
-
 def blanket(m, label, c, u, v, su, sv, tones, seed=1, cut=0.22, crinkle=0.012, seams=True, lift=0.0, panels=(2, 2)):
     """One face of blanket: `panels` sheets taped together (each its own tone of the film and its own folds), on a face centred on c,
     spanning su along u and sv along v; the face looks along u x v. Seams are thin tape strips over the joins."""
     c, u, v = V(c), unit(u), unit(v)
     n = np.cross(u, v)
     pu, pv = panels
+    # The tape is FLUSH (no coplanar layers, 2026-12-21): each sheet stops 15 mm short of a seam, and the 30 mm tape fills the strip between
+    # sheets in the sheets' own plane (where the crinkle is zero, at a sheet's edge), so no tape lies over a sheet. Where two tapes cross
+    # they are one square.
+    t = 0.015 if seams else 0.0
     k = 0
     for i in range(pu):
         for j in range(pv):
-            cu = -su / 2 + su * (i + 0.5) / pu
-            cv = -sv / 2 + sv * (j + 0.5) / pv
-            w, h = su / pu, sv / pv
-            m.add(label, "foil", tones[k % len(tones)], grid(c + u * cu + v * cv + n * lift, u, v, w, h, max(2, int(w / cut)), max(2, int(h / cut)), crinkle=crinkle, seed=seed * 31 + k))
+            u0 = -su / 2 + su * i / pu + (t if i > 0 else 0)
+            u1 = -su / 2 + su * (i + 1) / pu - (t if i < pu - 1 else 0)
+            v0 = -sv / 2 + sv * j / pv + (t if j > 0 else 0)
+            v1 = -sv / 2 + sv * (j + 1) / pv - (t if j < pv - 1 else 0)
+            w, h = u1 - u0, v1 - v0
+            m.add(label, "foil", tones[k % len(tones)], grid(c + u * (u0 + w / 2) + v * (v0 + h / 2) + n * lift, u, v, w, h, max(2, int(w / cut)), max(2, int(h / cut)), crinkle=crinkle, seed=seed * 31 + k))
             k += 1
     if seams and (pu > 1 or pv > 1):
         tape = []
         for i in range(1, pu):
-            tape.append(_tape(c + u * (-su / 2 + su * i / pu) + n * (lift + crinkle + 0.012), v, u, n, sv))  # above the crinkle: no depth fight
+            tape.append(grid(c + u * (-su / 2 + su * i / pu) + n * lift, u, v, 2 * t, sv))
         for j in range(1, pv):
-            tape.append(_tape(c + v * (-sv / 2 + sv * j / pv) + n * (lift + crinkle + 0.012), u, v, n, su))
+            for i in range(pu):  # along v's seams, cut at the u seams so the strips never overlap
+                u0 = -su / 2 + su * i / pu + (t if i > 0 else 0)
+                u1 = -su / 2 + su * (i + 1) / pu - (t if i < pu - 1 else 0)
+                tape.append(grid(c + u * ((u0 + u1) / 2) + v * (-sv / 2 + sv * j / pv) + n * lift, u, v, u1 - u0, 2 * t))
         m.add(label + "-tape", "body", TAPE, merge(tape))
 
 
@@ -145,9 +142,10 @@ def tracker(m, c, n, up=(0, 0, 1), r=0.045, body_col="#1E2025", baffle_col="#2E3
     c, n = V(c), unit(V(n))
     R = up_frame(n, up)
     m.add(label, "body", body_col, box(c + n * 0.04, (r * 2.6, r * 2.2, 0.08), R))
-    m.add(label + "-head", "body", "#9AA1AB", frustum(c + n * 0.08, c + n * 0.12, r * 0.9, r * 0.9, 10))
+    # the head is an open tube and the lens is its top (no cap under the lens): a disc 1 mm over a cap fought it in the app's depth buffer
+    m.add(label + "-head", "body", "#9AA1AB", frustum(c + n * 0.08, c + n * 0.12, r * 0.9, r * 0.9, 10, caps=False))
     m.add(label + "-baffle", "body", baffle_col, frustum(c + n * 0.12, c + n * 0.3, r * 0.95, r * 1.5, 12, caps=False))
-    m.add(label + "-lens", "mirror", "#1A2230", disc(c + n * 0.125, n, r * 0.7, 10))  # 5 mm proud of the head: no depth fight
+    m.add(label + "-lens", "mirror", "#1A2230", disc(c + n * 0.12, n, r * 0.9, 10))
 
 
 
@@ -198,6 +196,32 @@ def helix(m, base, axis, length, r, cup=None, label="helix", radome="#D9DBD6", b
         m.add(label, "body", radome, frustum(b + w * length, b + w * (length + r * 1.6), r * 0.9, 0.0, seg, caps=False))
 
 
+def flush_cells(c, u, v, su, sv, cells, gap, bd):
+    """A FLUSH cell face (no coplanar layers, 2026-12-21): the su x sv rectangle centred on c, in the plane u x v, cut into three meshes that
+    never overlap: the cells, the lines between them, and the border round the field. Cut in strips (a row of cells and the short lines
+    between them, then one long line to the next row), so a field of nu x nv cells costs 2 nu nv + nv + 3 quads. Returns (cells, lines, border)."""
+    c, u, v = V(c), unit(u), unit(v)
+    nu, nv = cells
+    cu = (su - 2 * bd - (nu - 1) * gap) / nu
+    cv = (sv - 2 * bd - (nv - 1) * gap) / nv
+
+    def q(u0, u1, v0, v1):
+        return grid(c + u * ((u0 + u1) / 2) + v * ((v0 + v1) / 2), u, v, u1 - u0, v1 - v0)
+    U0, U1, V0, V1 = -su / 2 + bd, su / 2 - bd, -sv / 2 + bd, sv / 2 - bd
+    border = [q(-su / 2, su / 2, -sv / 2, V0), q(-su / 2, su / 2, V1, sv / 2), q(-su / 2, U0, V0, V1), q(U1, su / 2, V0, V1)]
+    cl, ln = [], []
+    for b in range(nv):
+        v0 = V0 + b * (cv + gap)
+        for a in range(nu):
+            u0 = U0 + a * (cu + gap)
+            cl.append(q(u0, u0 + cu, v0, v0 + cv))
+            if a < nu - 1:
+                ln.append(q(u0 + cu, u0 + cu + gap, v0, v0 + cv))
+        if b < nv - 1:
+            ln.append(q(U0, U1, v0 + cv, v0 + cv + gap))
+    return merge(cl), (merge(ln) if ln else None), merge(border)
+
+
 def array_wing(m, sgn, x0, n, plen, pw, cells, yoke=0.8, gap=0.05, cell_col="#2B4580", frame_col="#2A2D33", back_col="#3A3F48", line_col="#9AA3B2",
                sada_col="#2A2D33", z=0.0, thick=0.03, label="panel", sada_r=0.13):
     """One wing out of the +/-X face at x0: a drive, an A-frame yoke, then n panels each a dark frame round a field of cells (the cells
@@ -211,17 +235,14 @@ def array_wing(m, sgn, x0, n, plen, pw, cells, yoke=0.8, gap=0.05, cell_col="#2B
     xs = xe
     for i in range(n):
         xc = xs + s * plen / 2
-        m.add(label + "-frame", "body", frame_col, box((xc, 0, z), (plen, thick, pw), faces="xXzZY"))
+        m.add(label + "-frame", "body", frame_col, box((xc, 0, z), (plen, thick, pw), faces="xXzZ"))
         m.add(label + "-back", "body", back_col, box((xc, 0, z), (plen, thick, pw), faces="y"))
-        nu, nv = cells
-        bd = 0.04
-        cw, ch = (pw - 2 * bd) / nu, (plen - 2 * bd) / nv
-        tiles = []
-        for a in range(nu):
-            for b in range(nv):
-                tiles.append(grid((xc - plen / 2 + bd + ch * (b + 0.5), thick / 2 + 0.004, z - pw / 2 + bd + cw * (a + 0.5)), (0, 0, 1), (1, 0, 0), cw - 0.012, ch - 0.012))
-        m.add("solar-panel", "solar-panel", cell_col, merge(tiles))
-        m.add(label + "-line", "body", line_col, box((xc, thick / 2 + 0.002, z), (plen - 2 * bd, 0.002, pw - 2 * bd), faces="Y"))
+        # the +Y face itself cut into cells, light lines and the dark border (flush_cells): nothing stands on anything, so nothing fights
+        cm, lm, bm = flush_cells((xc, thick / 2, z), (0, 0, 1), (1, 0, 0), pw, plen, cells, 0.012, 0.046)
+        m.add("solar-panel", "solar-panel", cell_col, cm)
+        if lm is not None:
+            m.add(label + "-line", "body", line_col, lm)
+        m.add(label + "-frame", "body", frame_col, bm)
         if i < n - 1:
             m.add("hinge", "body", frame_col, merge([box((xs + s * (plen + gap / 2), 0, z + k * pw * 0.3), (gap + 0.02, thick * 1.4, 0.08)) for k in (-1, 1)]))
         xs += s * (plen + gap)
