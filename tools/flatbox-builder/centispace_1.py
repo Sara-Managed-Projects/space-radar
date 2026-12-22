@@ -1,9 +1,8 @@
-"""CentiSpace-1 S1 to S6, Future Navigation's test satellites on CAS Microspace's WN-100 bus: forge #174 (families).
+"""a CentiSpace navigation satellite: CentiSpace-1 S1, S3 to S6, the test satellites (GCAT: Xiangrikui 1 and Weili Kongjian 1-S3 to S6; IMICAS, WN100 bus, 97 kg); forge #174 (families), REDRAWN 22 Dec 2026.
 
-PUBLISHED (Gunter's Space Page, read 2026-12-21): 97 kg, built by CAS Microspace on its WN-100 bus, two deployable solar arrays;
-S1 launched 2018, S3 and S4 in September 2022, S5 and S6 in October 2022 (S2 failed to reach orbit).
-READ OFF A PICTURE: see centispace.py; the S1 rendition: a tall box, short wings of three panels, a white camera barrel on a side.
-OURS (not published): the 0.46 x 0.42 x 0.86 m box, the panels' 0.5 x 0.32 m, every antenna's size.
+PUBLISHED (GCAT, J. McDowell, CC BY 4.0, read 2026-12-22): 1.0 m long, 0.5 m across, 2.0 m span, a box and two panels. Role: Future
+Navigation's low-orbit GNSS augmentation (UNOOSA ICG papers; Sensors 23(12) 5704, CC BY 4.0, facts only).
+NO PICTURE: see centispace.py; our own illustrative form of that envelope.
 """
 import flib
 import centispace
@@ -13,7 +12,7 @@ FILE_ID = "centispace-1"
 
 
 def build():
-    return centispace.build(Model("centispace-1"), 0.46, 0.42, 0.86, plen=0.5, pw=0.32, nwing=3, cells=(4, 7), camera=True)
+    return centispace.build(Model("centispace-1"), seed=11)
 
 
 if __name__ == "__main__":

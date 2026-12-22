@@ -38,11 +38,11 @@ export const FAMILIES = [
   // the second pass: 22 ION Satellite Carrier
   ['ion-scv', 'ION Satellite Carrier', 'dimensions', 0, '10nk 2ox 1d4 1rm 9 vg l9 11b 4p 1mg 1l3 2 go 10j u 1mj m9 qg 141 ny9 2 6'],
   // the second pass: 5 CentiSpace-1 (test satellite)
-  ['centispace-1', 'CentiSpace-1 (test satellite)', 'dimensions', 0, 'xo4 7t5 1 7a 1'],
+  ['centispace-1', 'a CentiSpace navigation satellite', 'dimensions', 1, 'xo4 7t5 1 7a 1'],
   // the second pass: 28 CentiSpace
-  ['centispace-2', 'CentiSpace', 'dimensions', 0, '1ca8 1 1 1 1 1 1 1 1 1 4g5 1 1 1 1 1 1 1 1 1 xz 1 1 1 1 1 1 1c'],
-  // the second pass: 25 Tianqi (50 kg series)
-  ['tianqi', 'Tianqi (50 kg series)', 'dimensions', 0, '11d6 786 1 1 1 1mq 1 1 1 zn 1 1 1 wf 1 1 1 1ay 1 1 1 2mv 1 1 1'],
+  ['centispace-2', 'a CentiSpace navigation satellite', 'dimensions', 1, '1ca8 1 1 1 1 1 1 1 1 1 4g5 1 1 1 1 1 1 1 1 1 xz 1 1 1 1 1 1 1c'],
+  // the second pass: 25 Tianqi (50 kg series); redrawn 22 Dec 2026 as our own form from GCAT's figures (no open picture), so generic
+  ['tianqi', 'a Tianqi IoT satellite', 'dimensions', 1, '11d6 786 1 1 1 1mq 1 1 1 zn 1 1 1 wf 1 1 1 1ay 1 1 1 2mv 1 1 1'],
   // the second pass: 5 Jilin-1 Shipin; the twentieth adds LINGQIAO VIDEO A and B (2015), GCAT's Jilin-1 Shipin 1 and 2: JL-1 bus, 95 kg,
   // 1.5 m by 1.0 m, as Shipin 4
   ['jilin1-shipin', 'Jilin-1 Shipin', 'dimensions', 0, 'vlr 1 1la 1 1 3r 1'],
@@ -53,9 +53,9 @@ export const FAMILIES = [
   // the third pass: 2 SuperView Neo-3
   ['superview-neo3', 'SuperView Neo-3', 'dimensions', 0, '19x2 2uq'],
   // the third pass: 4 PIESAT (master)
-  ['piesat-1a', 'PIESAT (master)', 'dimensions', 0, '17bt 4es cw tn4'],
+  ['piesat-1a', 'a PIESAT radar satellite', 'dimensions', 1, '17bt 4es cw tn4'],
   // the third pass: 12 PIESAT (auxiliary)
-  ['piesat-1b', 'PIESAT (auxiliary)', 'dimensions', 0, '17bu 1 1 4eq 1 1 cu 1 1 tn2 1 1'],
+  ['piesat-1b', 'a PIESAT radar satellite', 'dimensions', 1, '17bu 1 1 4eq 1 1 cu 1 1 tn2 1 1'],
   // the third pass: 9 Jilin-1 Gaofen-03
   ['jilin1-gf03', 'Jilin-1 Gaofen-03', 'dimensions', 0, 'y6w 1nm 60h 1 1 2 by 1 3 1 2 2 1'], // with Tianfu Dongpo 08/09/10 (models-families-10)
   // the third pass: 4 Jilin-1 Gaofen-02
