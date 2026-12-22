@@ -550,6 +550,7 @@ export const VISUAL_CLASSES = [
 "perusat-1",
 "kazeosat-1",
 "nigeriasat-2",
+"kazeosat-2",
 "theos",
 "superview-neo1",
 "superview-neo2",
