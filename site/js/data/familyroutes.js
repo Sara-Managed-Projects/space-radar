@@ -635,4 +635,35 @@ export const STAGES = [
   ['head-1', "HEAD-1", 'dimensions', 0, 'x6r'],
   // PlanetiQ's first-generation radio-occultation microsatellites on Blue Canyon's XSat bus; GNOMES-10 and -11 are a later, different design and are left out
   ['gnomes', "GNOMES", 'dimensions', 0, 'zp6 4jo 4v4 1mo'],
+  // smallsat-5 (2026-12-22): illustrative forms (generic): four craft with no photograph to match (made 'form'), then nine generic forms by GCAT shape and size (no made: the kind of thing)
+  // HEAD Aerospace's five VDES/AIS microsatellites of 2023-121 on IMICAS's WN100 bus; GCAT 40 kg, 'Box + 2 Pan'; no picture of the craft or the bus is public
+  ['head-wn100', "a HEAD-3 satellite (WN100 bus)", 'form', 1, '18gq 1 1 1 1'],
+  // the nine York-built Tranche 0 Transport Layer satellites on the S-CLASS bus (2023-050 and 2023-133); GCAT 300 kg, 1.0 m; no deployed picture of the craft is public
+  ['sda-t0-york', "an SDA Tranche 0 Transport satellite by York", 'form', 1, '17c2 1 1 1 1 1 1 1 189'],
+  // KACST's 425 kg Earth-observation pair of 2018 (2018-102); only one operator render from one side is public
+  ['saudisat-5', "a SaudiSat 5", 'form', 1, 'xtj 2'],
+  // PlanetiQ's second-generation radio-occultation craft on a Muon Space bus (October 2026); no sizes are published, so the scale is ours
+  ['gnomes-v2', "a second-generation GNOMES", 'form', 1, '25ux 66'],
+  // the US Naval Research Laboratory's 14-inch (0.356 m) calibration spheres of 1964-67: GCAT bus 'NRL 14"' (OPS 5712 P/L 160 and SURCAL 159 with GCAT's '?'; GCAT gives P/L 160 0.5 m); NSSDCA: 14-inch spheres, 1 to 10 kg; Zimmer et al. (AMOS 2018): Calsphere 2 is a 0.355 m bare aluminium sphere, still shiny. No photograph of a Calsphere is public, and the finish of Tempsat 1, SURCAL 159 and P/L 160 is not published
+  ['nrl-calsphere', "a 14-inch NRL calibration sphere", 'form', 1, 'p0 2 gy 10i 1a'],
+  // NSSDCA describes Calsphere 4A (1965-065H) as 'a white, 14-inch diameter sphere', 2 kg; GCAT bus 'NRL 14"', 'Sphere'. No photograph
+  ['nrl-calsphere-white', "a white 14-inch NRL calibration sphere", 'form', 1, '168'],
+  // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
+  ['smallsat-box-s', "a small box-shaped satellite", null, 1, 'jvh yn 50f 3cm yq 98 gl 1f 1c t4 h5 145 u5 1ol 9l6 10n 16h 24o j 23g 1u6 7r g 1 n9q mc 16 3'],
+  // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
+  ['smallsat-box-m', "a box-shaped microsatellite", null, 1, 'jlh 17d ol 1fu 5xb b6 102 pq 1q hu ol 54 1jg 9 r 1w8 2ep 1 2 1 1 2p1 19 zs mq z3 hq 7 116 31 1s 2 9r w 3u 26 7 r 9j ta a fq 17f k 9 fr 1 10b 7 v 36 18o 4 1 c6 97 4w 2 4 3s ts 1 9 136 l 5 d nil dt a 1 q 4m i 89'],
+  // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter 1.2 to 3 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
+  ['smallsat-box-l', "a box-shaped satellite", null, 1, '1950 76 1 1 1j6 1 dq 1 i4 2 2 2 2 2 mx 1 1 1 fj 1 1 1 1 1 1c 1 1 1 1 1 1nh rc7 ab 30'],
+  // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
+  ['smallsat-box2pan-s', "a small box-shaped satellite with two solar panels", null, 1, '1ccp 3 1 g7 zq s 1 ky rhb'],
+  // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
+  ['smallsat-box2pan-m', "a box-shaped microsatellite with two solar panels", null, 1, 'm8a 5kr 11k qe u3 9l 1 6r 4 vz 1a3 6 4 nf 41h 2yt gy i5 sp 2hz 3 my 3 2 2 3 1 1 1 hu 1 1 ip 2h 1ez 72 1x 3 6 e9 3 u zl 5 v f cz 7c 1 2 142 1a4 1o 2 2 2 9 e7 1 1 dn aa 6 7 1 3 5 d 7 6 nww l 5 5h 3 c8'],
+  // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter 1.2 to 3 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
+  ['smallsat-box2pan-l', "a box-shaped satellite with two solar panels", null, 1, 'm3t 5ma i9 1oy 8g 234 wc g0 59 9z 9s6 k5 xp 1ed 19b 3hs gb 1 64 4s 2u kr 9g 52 o6t 8z 5h c 3 1 1 69'],
+  // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 3 pan' or 'Box + 4 pan' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
+  ['smallsat-box4pan-s', "a small box-shaped satellite with four solar panels", null, 1, 'uvg'],
+  // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 3 pan' or 'Box + 4 pan' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
+  ['smallsat-box4pan-m', "a box-shaped microsatellite with four solar panels", null, 1, 'tvb 4ce fud 1gg 1'],
+  // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Cyl' and a larger of length and diameter 0.5 to 1.5 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
+  ['smallsat-cyl-m', "a cylindrical microsatellite", null, 1, 'hcq 2bq 5qx 23s 2 69o et 1ht xl cr s5 2xp rj 2h2 1o8 4 2ib nm 12q 6s 1t8 1 1 1'],
 ];
