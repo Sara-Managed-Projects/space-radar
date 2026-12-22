@@ -4,12 +4,13 @@ The shared parts and their head note (what is published, read off pictures, ours
 
 PUBLISHED: two deployable reflectors 2.4 m and 2.2 m across (one Ku multi-beam, one C/Ku) and L-band arrays on AMU3/AMU7; 6.3 kW, 40 m2
 of arrays (RussianSpaceWeb, russianspaceweb.com/ekspress-amu3-amu7.html); Ekspress 80: Ekspress-1000N, 16 C, 20 Ku, 2 L transponders,
-2,110 kg (Gunter's Space Page, space.skyrocket.de/doc_sdat/ekspress-80.htm).
-READ OFF PICTURES, LOOKED AT ONLY: ISS Reshetnev's render of Ekspress 80 (Gunter's Space Page img_sat/ekspress-80__1.jpg: one large
-reflector deployed past each east/west face, three panels a wing); RSCC's drawings of AMU3 and AMU7 (img_sat/ekspress-amu-3__2.jpg,
-ekspress-amu-7__1.jpg: the same two-reflector layout); Reshetnev's AMU3/AMU7 cut-away (RussianSpaceWeb ekspress_amu3_7_design_silo_1.jpg:
+2,110 kg (GCAT, CC BY 4.0; Wikipedia 'Ekspress-80').
+READ OFF PICTURES, LOOKED AT ONLY: Reshetnev's AMU3/AMU7 cut-away (RussianSpaceWeb ekspress_amu3_7_design_silo_1.jpg:
 a large disc on each side face, the deck's antenna cluster with two dark square plates, sun sensor, star trackers); the Roskosmos and
 Reshetnev photographs of AMU3 on Briz-M and in the anechoic chamber (black blanket, dark carbon reflector with gold arm and cups).
+REDRAWN 22 Dec 2026 (the licence rule): checked against the maker's cut-away and the open photograph of the family's full-size
+mock-up (Wikimedia Commons, CC BY-SA 4.0); the two-reflector layout stands on those, and no picture from a source this repository no
+longer uses is drawn from.
 OURS: both reflectors' deployed places and tilts; the rest as ekspress_1000.py.
 """
 import ekspress_1000 as e

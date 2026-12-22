@@ -10,10 +10,12 @@ PUBLISHED: the bus mass 1,300 to 2,300 kg; 4.0 m long, 2.0 m across, 15 m span, 
 arrays of Reshetnev panels with NPP Kvant gallium-arsenide cells, 40 square metres in all on Ekspress-AMU3/AMU7; two deployable
 reflectors 2.4 and 2.2 m across on AMU3/AMU7, one multi-beam Ku-band, one C/Ku, and dedicated L-band arrays; a central load-bearing
 lattice cylinder through a service module (below) and a payload module (above); orbit-correction plasma engines (two SPD-100V on
-Ekspress 80/103) (RussianSpaceWeb, russianspaceweb.com/ekspress-amu3-amu7.html, ekspress-80-103.html, ekspress1000n.html; Gunter's
-Space Page, space.skyrocket.de/doc_sdat/ekspress-*.htm).
+Ekspress 80/103) (RussianSpaceWeb, russianspaceweb.com/ekspress-amu3-amu7.html, ekspress-80-103.html, ekspress1000n.html); the masses,
+bus names and sizes per catalogue number (GCAT, CC BY 4.0).
 READ OFF PICTURES, LOOKED AT ONLY (ISS Reshetnev's and Roskosmos's clean-room photographs reproduced on RussianSpaceWeb, Reshetnev's
-cut-away drawing of AMU3/AMU7, the maker's renders on Gunter's Space Page): a tall box in black blanket on every face but the two
+cut-away drawing of AMU3/AMU7, the maker's render of Ekspress-AM8 reproduced there) and, OPEN, Wikimedia Commons' photograph of
+Ekspress-AM8's full-size mock-up in Krasnoyarsk airport (CC BY-SA 4.0: the box, the mirror radiator face, the reflectors past the side
+faces, three panels a wing on a V yoke): a tall box in black blanket on every face but the two
 radiator faces; silver mirror radiators on the north and south faces; the large reflectors dark grey carbon, stowed flat against the
 east and west faces with a gold-taped Y-shaped arm and three or four gold hold-down cups on their backs, deployed beside the box and
 tipped toward the Earth past the deck; the Earth deck crowded with gold-wrapped feed assemblies, two dark L-band patch plates, a sun
