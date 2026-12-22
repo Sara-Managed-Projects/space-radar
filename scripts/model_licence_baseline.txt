@@ -245,14 +245,8 @@ yaogan-radar-1500kg-form
 yaogan-1t-form
 yaogan-meo-form
 tianmu-1-form
-yunhai-2
-yunyao-1
-tianping-2-zju
 yunhai-1-form
 yunhai-3-form
-shiyan-1
-shiyan-3
-chuangxin-1
 cn-leo-test-sat-form
 cn-leo-large-test-sat-form
 cn-high-orbit-test-sat-form

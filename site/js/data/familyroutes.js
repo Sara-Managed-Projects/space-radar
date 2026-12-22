@@ -492,17 +492,16 @@ export const FAMILIES = [
   ['yaogan-meo-form', 'a Yaogan satellite of 4 to 5 tonnes in a 7,500 km orbit', 'form', 1, '1el7 ku'],
   // GCAT bus Tianmu, maker TIANMU for all twenty; Gunter tianmu-1.htm lists 01-22 as one constellation by one contractor (Shenzhen Mofang); 2023-003C and 2023-003E: GCAT names them Tianmu-1 qixiang xingzou 01 and 02, maker TIANMU, the Tianmu bus
   ['tianmu-1-form', 'a GNSS radio-occultation smallsat of about 50 kg', 'form', 1, '16jj 2 n8 1 1 1 13j 1 1 1 yj 1 1 1 c 1 1 1 11 1 1 1'],
-  // GCAT bus YH-2 for all twelve; Gunter yunhai-2.htm: identical satellites, two clusters of six
-  ['yunhai-2', 'Yunhai-2', 'renders', 0, 'xvp 1 1 1 1 2 but 1 1 1 1 1'],
+  // GCAT bus YH-2 maker DFHS for all twelve; no picture of the craft followed: generic
+  ['yunhai-2', 'a GNSS radio-occultation smallsat of about 100 kg', 'dimensions', 1, 'xvp 1 1 1 1 2 but 1 1 1 1 1'],
   // GCAT bus NX-1 maker DFHZ for all ten; drawn after Xinhua's stills of the craft (2019)
   ['ningxia-1', 'Ningxia-1 (Zhongzi)', 'dimensions', 0, 'yjv 1 1 1 1 39n 1 1 1 1'],
-  // GCAT bus YY-1 for all nine; Gunter yunyao-1-18.htm lists the whole Yunyao-1 series as one design. The twentieth pass adds 2024-105C
-  // and 2024-105E (GCAT's Zhangjiang Gaoke and Yunyao-1 26, both YY-1 bus, 50 kg, as the rest of the launch)
-  ['yunyao-1', 'Yunyao-1', 'dimensions', 0, '19c6 1 1 w7 2 2n3 1 1 1 1 1'],
+  // GCAT bus YY-1 maker CGSTL for all, including 2024-105E (GCAT's Zhangjiang Gaoke and Yunyao-1 26, both YY-1, 50 kg); no picture: generic
+  ['yunyao-1', 'a GNSS radio-occultation weather smallsat of about 50 kg', 'dimensions', 1, '19c6 1 1 w7 2 2n3 1 1 1 1 1'],
   // GCAT 2025-103E = Beiyou-2/Tianyi-45, 2025-103F = Beiyou-3/Tianyi-46; Spacety's note: twin craft with the same payloads, photographed side by side
   ['tianyi-45-bupt', 'Tianyi-45 / Tianyi-46 (BUPT-2, BUPT-3)', 'dimensions', 0, '1df8 1'],
-  // GCAT: 2B and 2C both made by Zhejiang University (ZJUNI), 30 kg, 0.3 m, same row values; 2A has another maker and size (held)
-  ['tianping-2-zju', 'Tianping-2B / Tianping-2C', 'renders', 0, '148r 1'],
+  // GCAT: 2B and 2C both ZJUNI, 30 kg, 0.3 m (2A has another maker and size, held); no picture: generic
+  ['tianping-2-zju', 'a 30 kg calibration microsatellite', 'dimensions', 1, '148r 1'],
   // GCAT 2025-103A = Dizhi-1 / Tianyi-29; one-off craft
   ['tianyi-29-dizhi', 'Tianyi-29 (Dizhi-1)', 'dimensions', 0, '1df4'],
   // GCAT 2025-103B = Nankeda-1 / Tianyi-34 (12 m span = the electric-field antenna); one-off craft
@@ -523,10 +522,10 @@ export const FAMILIES = [
   ['shijian-7', 'a SAST experimental satellite of about 1 t', 'dimensions', 1, 'm69'],
   // the one craft of the render; GCAT 2004-012A DFH/HARB bus SY 204 kg
   ['shiyan-1', 'Shiyan-1 (Tansuo-1)', 'renders', 0, 'lrw'],
-  // Gunter sy-3.htm treats SY-3 and SY-4 as one design (2 fixed arrays, 204 kg); GCAT both HARB bus SY 200-237 kg 1.0/1.0/3.0 m
-  ['shiyan-3', 'Shiyan-3 / Shiyan-4', 'renders', 0, 'psp 3gy'],
-  // GCAT: all SECM bus 'CX', 88-100 kg, 0.5 m box; Gunter cx-1.htm and cx-3.htm describe CX-1 and CX-3 in the same words (CAS store-and-forward mini comsat)
-  ['chuangxin-1', 'Chuangxin-1 (CX-1)', 'dimensions', 0, 'lne 45c 3gw zj ps'],
+  // GCAT: SY-3 and SY-4 both HARB bus SY, 200-237 kg; no picture followed: generic
+  ['shiyan-3', 'a Harbin experimental imaging microsatellite', 'dimensions', 1, 'psp 3gy'],
+  // GCAT: all SECM bus 'CX', 88-100 kg, 0.5 m box; no picture of the craft followed: generic
+  ['chuangxin-1', 'a store-and-forward microsatellite', 'dimensions', 1, 'lne 45c 3gw zj ps'],
   // GCAT 2012-056A SAST CAST-2000 800 kg; no picture of the craft followed: generic
   ['shijian-9a', 'a CAST2000 technology satellite', 'dimensions', 1, 'tzg'],
   // GCAT 2012-056B DFHZ CAST-100 260 kg; no picture of the craft followed: generic
