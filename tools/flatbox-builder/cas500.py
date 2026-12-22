@@ -102,14 +102,14 @@ def bus(m, seed):
         a = math.radians(90 * k)
         out = V(math.cos(a), math.sin(a), 0)
         side = V(-math.sin(a), math.cos(a), 0)
-        c = out * (B / 2 + 0.03) + V(0, 0, -H / 2 + 0.05)
+        c = out * (B / 2 + 0.045) + V(0, 0, -H / 2 + 0.05)          # clear of the blanket's crinkles
         Rm = np.column_stack([side, V(0, 0, 1), out])
         tiles = ((-0.2, 0.18, 0.32, 0.3), (0.2, 0.18, 0.32, 0.3), (-0.2, -0.2, 0.32, 0.36), (0.2, -0.2, 0.32, 0.36))
         for (du, dv, su, sv) in tiles[: 4 if k % 2 == 0 else 3]:
             t_, f_ = flib.flush_field(c + side * du + V(0, 0, dv), side, (0, 0, 1), su, sv, 3, 3, margin=0.02, gap=0.012)
             m.add("radiator", "body", WHITE, t_)
             m.add("radiator-frame", "body", "#B9BCB8", f_)
-            m.add("radiator-edge", "body", "#8F9399", box(c + side * du + V(0, 0, dv) - out * 0.012, (su, sv, 0.024), Rm, faces="xXyY"))
+            m.add("radiator-edge", "body", "#8F9399", box(c + side * du + V(0, 0, dv) - out * 0.02, (su, sv, 0.04), Rm, faces="xXyY"))
         # the bus's corner posts, bare aluminium
         m.add("corner-posts", "body", SILVER, box((out + side) * (B / 2) + V(0, 0, -H / 2), (0.045, 0.045, H)))
     # the sky end: a crinkled skirt, sun-sensor heads and thruster fittings, the separation ring
