@@ -88,3 +88,87 @@ def star_wings(m, n, z, r0, pl, pw, cells=(4, 3), tilt=0.0, label="wing"):
         m.add(label + "-cell-frame", "body", SILVER_D, st)
         panel_back(m, tuple(c), (0, 0, -1), tuple(v), tuple(u), pw, pl, 0.025, 1, 2)
         m.add(label + "-hinge", "body", "#9AA1AC", lib.rod(tuple(u * (r0 - 0.08) + np.array([0, 0, z])), tuple(u * r0 + np.array([0, 0, z])), 0.02, 6))
+
+
+def standard(m, P):
+    """A form from a short spec (models/big-2 on): body, finishes, Earth-deck payloads, aft-end parts and wings; every face carries
+    panels, blanket, tiles or a radiator, every small part sits at least 5 mm proud of what it stands on.
+    P: body ('box', (sx, sy, sz)) | ('prism', n, r, h); white: faces in panels; mli: (faces, colour); payload: list of
+    ('camera', x, y, r, l) | ('sar', w, l) | ('array', w, l, nu, nv) | ('dish', x, y, r) | ('box', x, y, (a, b, c), colour) | ('dome', x, y, r);
+    wings: ('side', pl, pw, n, (cu, cv)[, sides]) | ('star', n, pl, pw) | None; engine: True for a main engine aft."""
+    kind = P["body"][0]
+    if kind == "box":
+        S = P["body"][1]
+        sx, sy, sz = S
+        m.add("core", "body", BLACK, lib.box((0, 0, 0), (sx - 0.06, sy - 0.06, sz - 0.06)))
+        tile = P.get("tile", max(0.2, min(sx, sy, sz) / 3))
+        if P.get("white"):
+            panelled(m, S, P["white"], P.get("wall", "#E9EBEE"), tile=tile, label="panels")
+        if P.get("mli"):
+            quilt(m, S, P["mli"][0], P["mli"][1], "#7A5E22" if P["mli"][1] == "#C9A23A" else "#5A606A", cushion=tile, crinkle=0.012, seed=5, label="mli")
+        for f in P.get("cells", ""):
+            n_, u_, v_ = (V(q) for q in AX[f])
+            half = abs(n_ @ V(S)) / 2 + 0.006
+            su, sv = abs(u_ @ V(S)), abs(v_ @ V(S))
+            el, st = flush_field(tuple(n_ * half), tuple(u_), tuple(v_), su, sv, max(1, round(su / 0.25)), max(1, round(sv / 0.25)), margin=0.02, gap=0.012)
+            m.add("body-cells", "solar-panel", CELL, el)
+            m.add("body-cell-frame", "body", SILVER_D, st)
+        if "Y" in P.get("white", ""):
+            radiator(m, (0, sy / 2 + 0.006, 0), (0, 1, 0), (0, 0, 1), (1, 0, 0), sz * 0.7, sx * 0.7, nu=4, pipes=4)
+        top, bot, rx, ry = sz / 2, -sz / 2, sx / 2, sy / 2
+        for (x, y) in ((rx + 0.012, ry + 0.012), (-rx - 0.012, ry + 0.012), (rx + 0.012, -ry - 0.012), (-rx - 0.012, -ry - 0.012)):
+            m.add("corner-rail", "body", "#B9BEC6", lib.box((x, y, 0), (0.024, 0.024, sz)))
+        m.add("earth-deck", "body", "#8F97A3", lib.box((0, 0, top + 0.006), (sx, sy, 0.012)))
+        m.add("aft-deck", "body", "#8F97A3", lib.box((0, 0, bot - 0.006), (sx, sy, 0.012)))
+        top, bot = top + 0.012, bot - 0.012
+    else:
+        _, n, r, h = P["body"]
+        prism(m, n, r, h, z0=0.0, mli=P.get("mli", (None, None))[1], tile=P.get("tile", max(0.3, h / 4)))
+        sx = sy = 2 * r
+        sz = h
+        top, bot, rx, ry = h / 2 + 0.008, -h / 2 - 0.008, r * 0.7, r * 0.7
+    for p in P.get("payload", []):
+        t = p[0]
+        if t == "camera":
+            _, x, y, r_, l_ = p
+            m.add("camera-barrel", "body", "#E9EBEE", lib.frustum((x, y, top), (x, y, top + l_), r_, r_, 18))
+            m.add("camera-baffle", "body", BLACK, lib.frustum((x, y, top + l_), (x, y, top + l_ + r_ * 0.3), r_, r_ * 1.1, 18, caps=False))
+            m.add("barrel-ring", "body", "#9AA1AC", lib.torus((x, y, top + l_ * 0.5), (0, 0, 1), r_ + 0.006, 0.012, 18, 4))
+        elif t == "sar":
+            _, w, l_ = p
+            m.add("sar-back", "body", "#3A3F48", lib.box((0, 0, top + 0.2), (w, l_, 0.06), faces="xXyYz"))
+            el, st = flush_field((0, 0, top + 0.232), (1, 0, 0), (0, 1, 0), w, l_, max(2, round(w / 0.35)), max(2, round(l_ / 0.35)), margin=0.02, gap=0.012)
+            m.add("sar-tiles", "body", "#C3C9D0", el)
+            m.add("sar-tile-lines", "body", "#5A606A", st)
+            for (x, y) in ((rx * 0.6, ry * 0.6), (-rx * 0.6, ry * 0.6), (rx * 0.6, -ry * 0.6), (-rx * 0.6, -ry * 0.6)):
+                m.add("sar-strut", "body", "#9AA1AC", lib.rod((x, y, top), (x, y, top + 0.17), 0.025, 6))
+        elif t == "array":
+            _, w, l_, nu, nv = p
+            el, st = flush_field((0, 0, top + 0.006), (1, 0, 0), (0, 1, 0), w, l_, nu, nv, margin=0.02, gap=0.012)
+            m.add("array-tiles", "body", "#2A2C31", el)
+            m.add("array-frame", "body", "#9AA1AC", st)
+        elif t == "dish":
+            _, x, y, r_ = p
+            m.add("dish-boom", "body", "#9AA1AC", lib.rod((x, y, top), (x, y, top + r_ * 1.2), 0.02, 6))
+            m.add("dish", "body", WHITE, lib.frustum((x, y, top + r_ * 1.2), (x, y, top + r_ * 1.5), 0.04, r_, 16, caps=False))
+        elif t == "box":
+            _, x, y, size, col = p
+            m.add("instrument", "foil" if col == "#C9A23A" else "body", col, lib.box((x, y, top + size[2] / 2), size, crinkle=0.006 if col == "#C9A23A" else 0.0, seed=4))
+        elif t == "dome":
+            _, x, y, r_ = p
+            m.add("dome", "body", WHITE, lib.sphere((x, y, top), r_, 6, 12))
+    # the aft end: two star trackers with baffles, two thruster pods, a GPS patch, a whip, a main engine if asked
+    for (x, y) in ((rx * 0.5, ry * 0.5), (-rx * 0.5, ry * 0.5)):
+        m.add("star-tracker", "body", "#2A2C31", lib.box((x, y, bot - 0.05), (0.1, 0.1, 0.1)))
+        m.add("tracker-baffle", "body", BLACK, lib.frustum((x, y, bot - 0.1), (x, y, bot - 0.2), 0.035, 0.06, 10, caps=False))
+    for (x, y) in ((rx * 0.6, -ry * 0.6), (-rx * 0.6, -ry * 0.6)):
+        pod(m, (x, y, bot - 0.045), (0, 0, -1), w=0.09)
+    m.add("gps-patch", "body", WHITE, lib.box((0.0, -ry * 0.3, bot - 0.006), (0.08, 0.08, 0.012)))
+    whip(m, (0.0, ry * 0.5, bot), (0.0, ry * 0.5, bot - 0.5), r=0.004)
+    if P.get("engine"):
+        m.add("engine", "body", "#3A3F48", lib.frustum((0, 0, bot), (0, 0, bot - 0.25), 0.06, 0.15, 12, caps=False))
+    w = P.get("wings")
+    if w and w[0] == "side":
+        side_panels(m, (sx, sy, sz), w[1], w[2], n=w[3], cells=w[4], sides=w[5] if len(w) > 5 else (-1, 1))
+    elif w and w[0] == "star":
+        star_wings(m, w[1], bot - 0.3, max(sx, sy) / 2 + 0.05, w[2], w[3], cells=(6, 3))
