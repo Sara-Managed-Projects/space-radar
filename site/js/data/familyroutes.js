@@ -156,8 +156,8 @@ export const FAMILIES = [
   ['sast-geo-form', 'a SAST geostationary satellite (SAST-5000 class)', 'form', 1, 'xuq 41l 5z 6ui 3js 9t 6o 3j b4 2d6 8o 1hp 9b 2w'],
   // GCAT S55131 'CAST?' 'DFH-4E?' 5,000 kg; S66549 CAST 'SJ28' 4,000 kg; both 5.0 x 2.5 m, span 30 m; no picture
   ['cast-geo-form', 'a CAST geostationary satellite (DFH-4 size class)', 'form', 1, '16jf 8t6'],
-  // GCAT CAST, 10,000-12,000 kg, 7.0 x 4.0 m (TJS-11/20/23/25 bus 'TJS11'; Yaogan-41 'YG41'); no picture
-  ['cast-heavy-form', 'a CAST geostationary satellite of 10-12 t', 'form', 1, '197a c6 5hu u4 1qg'],
+  // GCAT CAST, 10,000-12,000 kg, 7.0 x 4.0 m (TJS-11/20/23/25 bus 'TJS11'; Yaogan-41 'YG41'); body after the clean-room photo of Shijian-20
+  ['cast-heavy-form', 'a CAST heavy geostationary satellite', 'dimensions', 1, '197a c6 5hu u4 1qg'],
   // GCAT S67403 SECM 1,000 kg 1.0 x 1.5 m span 5 m; no picture
   ['secm-small-form', 'a small SECM satellite of about 1 t', 'form', 1, '1g0b'],
   // GCAT bus CAST-2000? maker DFHZ; the series is one design (only 1-04 is in this group); no picture of the craft followed: generic, on the CAST2000 layout
