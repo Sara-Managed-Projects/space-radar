@@ -104,14 +104,15 @@ for (const [id, , , generic, packed] of D8_ROWS) {
   const rows = STAGES.filter(([, , , , packed]) => unpackNorads(packed).includes(101282));
   check(rows.length === 1 && rows[0][1] === 'a Lijian-2 second stage (form; its size is not published)', `101282 is on one row, the Lijian-2 second stage's: ${JSON.stringify(rows.map((r) => r[1]))}`);
   const row = rowOf('liquid-medium-form.glb');
-  check(!!row && row.includes('LIJIAN-2 R/B (its second stage') && row.includes('a NORAD list of the 6 in orbit'), 'liquid-medium-form.glb: its row names the Lijian-2 second stage and counts 6');
+  check(!!row && row.includes('LIJIAN-2 R/B (its second stage') && row.includes('a NORAD list of the 5 in orbit'), 'liquid-medium-form.glb: its row names the Lijian-2 second stage and counts 5 (D10 moved the H-I second stage off)');
 }
 
 // WHAT STAYS ON THE LIQUID FORMS: the stages nothing here builds, generic ('the kind of thing'); the rows count them.
 const LEFT = {
-  'liquid-small-form': [[35579, 'FALCON 1 R/B'], [44784, 'CZ-6 R/B'], [49023, 'CZ-6 R/B'], [49061, 'CZ-6 R/B'], [62905, 'VOLGA R/B'], [68756, 'VOLGA R/B']],
-  'liquid-medium-form': [[20491, 'H-1 R/B'], [69537, 'ZHUQUE-2E R/B'], [100472, 'CZ-6C R/B'], [101526, 'CZ-6C R/B'], [69327, 'CZ-12B R/B'], [101282, 'LIJIAN-2 R/B']],
-  'liquid-large-form': [[54258, 'SLS R/B'], [69974, 'CZ-10B R/B']],
+  // collection D10 moved the ICPS, the H-I second stage, the Long March 6 third stages and the Volgas onto files of their own
+  'liquid-small-form': [[35579, 'FALCON 1 R/B']],
+  'liquid-medium-form': [[69537, 'ZHUQUE-2E R/B'], [100472, 'CZ-6C R/B'], [101526, 'CZ-6C R/B'], [69327, 'CZ-12B R/B'], [101282, 'LIJIAN-2 R/B']],
+  'liquid-large-form': [[69974, 'CZ-10B R/B']],
 };
 for (const [id, items] of Object.entries(LEFT)) {
   for (const [n, name] of items) {
