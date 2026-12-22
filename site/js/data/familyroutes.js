@@ -61,4 +61,11 @@ export const FAMILIES = [
   ['fltsatcom', 'FLTSATCOM 8', 'dimensions', 0, 'fml'],
   // GCAT shape 'Box + 2 panels': ESA and CAS's SMILE (2026-109A)
   ['smile', 'SMILE', 'dimensions', 0, '1hc3'],
+  // highorbit-7 (2026-12-22): the giant-reflector craft that wore their bus's file without the reflector (geo-buses.yaml stand_in rows), now drawn with it
+  ['morelos-3', 'Morelos 3 (MEXSAT-2)', 'dimensions', 0, 'vle'],
+  ['inmarsat-6', 'Inmarsat-6 F1', 'dimensions', 0, '12tr'],
+  ['gsat-6', 'GSAT-6', 'dimensions', 0, 'vjk'],
+  ['eos-05', 'EOS-05 (GISAT-1A)', 'dimensions', 0, '25mn'],
+  ['skyterra-1', 'a Boeing 702 Geomobile satellite (SkyTerra 1)', 'form', 1, 'spu'],
+  ['tiantong-1', 'a DFH-4 mobile satellite with a large S-band reflector (Tiantong-1)', 'form', 1, 'w71 407 b9'],
 ];
