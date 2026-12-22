@@ -40,8 +40,18 @@ const ids = new Set();
 let numbers = 0;
 check(Array.isArray(FAM.FAMILIES) && FAM.FAMILIES.length > 0, 'FAMILIES is empty');
 for (const fam of FAM.FAMILIES) {
-  const [id, name, how, generic, packed] = fam;
-  check(fam.length === 5 && typeof id === 'string' && typeof packed === 'string', `a family row is [id, name, made, generic, numbers]: ${JSON.stringify(fam).slice(0, 80)}`);
+  const [id, name, how, generic, packed, prefix, launches] = fam;
+  check(fam.length >= 5 && fam.length <= 7 && typeof id === 'string' && typeof packed === 'string', `a family row is [id, name, made, generic, numbers, prefix?, launches?]: ${JSON.stringify(fam).slice(0, 80)}`);
+  // models-megacon-4: the optional name prefix and the COSPAR launches it is held to
+  if (fam.length >= 6) {
+    check(typeof prefix === 'string' && /^[A-Z0-9][A-Z0-9 -]{3,}$/.test(prefix), `${id}: the prefix is a catalogue name's start, in capitals: ${JSON.stringify(prefix)}`);
+    if (fam.length === 7) check(typeof launches === 'string' && /^\d{4}-\d{3}( \d{4}-\d{3})*$/.test(launches), `${id}: the launches are COSPAR launches (YYYY-NNN), space-separated`);
+    const lone = launches ? launches.split(' ')[0] : null;
+    const got = RM.realModelFor({ id: `pre-${id}`, name: `${prefix}99999`, klass: 'satellite', layer: 'active', meta: { noradId: 999990, ...(lone && { intlDesignator: `${lone}Z` }) } });
+    check(got && got.file === `${id}.glb` && got.made === how, `${id}: a new satellite named ${prefix}... (a number not in the table) wears ${id}.glb: ${JSON.stringify(got)}`);
+    if (lone) check((RM.realModelFor({ id: `pre-${id}-x`, name: `${prefix}99999`, klass: 'satellite', layer: 'active', meta: { noradId: 999991, intlDesignator: '1999-001A' } }) || {}).file !== `${id}.glb`, `${id}: the prefix is held to its launches`);
+    check((RM.realModelFor({ id: `pre-${id}-deb`, name: `${prefix}99999 DEB`, klass: 'debris', layer: 'debris', meta: { noradId: 999992 } }) || {}).file !== `${id}.glb`, `${id}: the prefix routes satellites only`);
+  }
   check(!ids.has(id), `${id} is two rows`);
   ids.add(id);
   const file = `${id}.glb`;
@@ -50,7 +60,7 @@ for (const fam of FAM.FAMILIES) {
   if (row) check(row.file === file, `${id}: the row's file is ${row.file}, not ${file}`);
   check(existsSync(join(ROOT, 'site/models', file)), `${id}: site/models/${file} is not on disc`);
   if (row && row.illustrative) {
-    check(how === 'form' && generic === 1 && typeof made.form === 'string', `${id}: an illustrative form says made 'form' and is generic`);
+    check(how === 'form' && generic === 1 && typeof made.form === 'string', `${id}: an illustrative form says made 'form' (COPY.drawing.objectMade.form) and is generic`);
   } else {
     check(typeof made[how] === 'string', `${id}: made ${JSON.stringify(how)} is not one of the card's sentences`);
     if (row) check(made[how] === row.honesty, `${id}: made ${how} prints "${made[how]}", the row's honesty is "${row.honesty}"`);

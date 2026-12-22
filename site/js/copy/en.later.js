@@ -2712,6 +2712,16 @@ Object.assign(COPY, {
   },
 });
 
+// models/layers-3: what of a small body's shape was measured, for the shapes routed from data/smallshapes.js (realmodels.js `seen`):
+// the same kind of sentence as COPY.drawing.objectSeen in copy/en.js, kept here because only the card (ui/cards.js) reads it.
+Object.assign(COPY, {
+  objectSeenLater: {
+    phoebe: 'the shape is built from Cassini’s pictures of its flyby in June 2004; this version of it, thinned here, shows features of a few kilometres and nothing finer, and any part Cassini did not see is the fit’s, not photographed',
+    pallas: 'the shape is built from pictures taken from Earth by the Very Large Telescope’s adaptive optics and fitted to its changes in brightness: its big craters are seen, its finer detail is not',
+    convex: 'the shape is fitted to its changes in brightness as it turns, not photographed: a convex fit, so any hollow it has is not drawn, scaled to its measured size',
+  },
+});
+
 // A launch on its pad at night (public #1745): added to the card's sitePlace line (copy/en.js drawing) by ui/cards.js sitePlaceLine.
 // Here and not beside that line, so a first visit does not carry it.
 Object.assign(COPY, {

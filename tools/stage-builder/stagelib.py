@@ -103,8 +103,8 @@ class Stage:
                 R = np.column_stack([np.array([-math.sin(a), 0, math.cos(a)]), np.array([0, 1, 0]), n])
                 rm = (r + r_top) / 2
                 self.add(label + "-stringer", role, sc,
-                         box(n * (rm + stringer_h / 2) + np.array([0, (y0 + y1) / 2, 0]),
-                             (stringer_w, y1 - y0, stringer_h), R))
+                         box(n * (rm + stringer_h / 2 - 0.003) + np.array([0, (y0 + y1) / 2, 0]),
+                             (stringer_w, y1 - y0, stringer_h + 0.006), R))  # its foot sunk in the skin, not on it (coplanar.py)
 
     def ring(self, label, y, r, h, col, role="body", lift=0.02, seg=64, r_in=None):
         """A flange or band: `h` tall, standing `lift` proud of radius r."""
@@ -211,7 +211,7 @@ class Stage:
         for k in range(lines):
             a = 2 * math.pi * (k + 0.3) / lines
             c0 = V(x + math.cos(a) * r * 0.95, y + h * 0.55, z + math.sin(a) * r * 0.95)
-            self.body(label + "-pump", pc, frustum(c0 - V(0, h * 0.35, 0), c0 + V(0, h * 0.45, 0), r * 0.22, r * 0.22, 10, caps=True))
+            self.body(label + "-pump", pc, frustum(c0 - V(0, h * 0.35, 0), c0 + V(0, h * 0.43, 0), r * 0.22, r * 0.22, 10, caps=True))  # its top below the head's (coplanar.py)
         lc = line_col or shade(col, 1.15)
         for k in range(lines):
             a = 2 * math.pi * (k + 0.8) / lines
@@ -279,7 +279,7 @@ class Stage:
         self.body(label, col, box(nn * (r + d / 2 - 0.01) + np.array([0, y, 0]), (w, h, d), R))
         for k in range(n):
             off = (k - (n - 1) / 2) * spread
-            base = nn * (r + d - 0.01) + t * off + np.array([0, y, 0])
+            base = nn * (r + d - 0.02) + t * off + np.array([0, y, 0])  # its cap inside the pod, not on the pod's face (coplanar.py)
             self.body(label + "-n", nozzle_col, frustum(base, base + nn * 0.09, 0.022, 0.04, 8, caps=True))
 
     def foil_patches(self, label, y0, y1, r, col, count, seed=1, size=(0.5, 0.4), amp=0.012, lift=0.012, ang_span=(0, 360),
@@ -299,7 +299,7 @@ class Stage:
                     a = a0 + da * (i / seg_u - 0.5)
                     y = yc + hv * (j / seg_v - 0.5)
                     edge = i in (0, seg_u) or j in (0, seg_v)
-                    rr = r + lift + (0 if edge else rng.uniform(-1, 1) * amp)
+                    rr = r + lift + (0 if edge else abs(rng.uniform(-1, 1)) * amp)  # wrinkles outward only: never back onto the skin (coplanar.py)
                     P.append([rr * math.cos(a), y, rr * math.sin(a)])
             F = []
             for i in range(seg_u):

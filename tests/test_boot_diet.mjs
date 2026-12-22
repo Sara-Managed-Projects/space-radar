@@ -83,6 +83,7 @@ const DEFERRED = {
   'js/scene/sourcedtables.js': 'the sourced bus and CubeSat routes: ui/cards.js and scene/models.js import it',
   'js/data/geobuses.js': 'which bus a geostationary satellite flies: with scene/sourcedtables.js',
   'js/data/cubesats.js': 'which CubeSat form a catalogue number is: with scene/sourcedtables.js',
+  'js/data/smallshapes.js': 'the small bodies with their own published shapes, routed by name: with scene/sourcedtables.js',
   'js/data/familyroutes.js': 'the satellite families routed by catalogue number (models/cn-gov): fetched by the first close-up or card (scene/realmodels.js wantFamilyRoutes)',
   // b200-s5-ci: end
   'js/scene/exoface.js': 'a drawn face for a planet nobody has seen: scene/systems.js fetches it when a system\'s stage is entered',

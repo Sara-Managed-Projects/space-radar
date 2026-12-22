@@ -1377,7 +1377,8 @@ function derivedDrawingLine(record, T, tMs) {
     let route = null;
     try { route = realModelFor(record); } catch { route = null; }
     if (route && route.file && route.generic && route.name && T.objectFamily) return t(T.objectFamily, { name: String(route.name) });
-    return pick(meta(record), 'drawn') || null;
+    // layers-3: a moon drawn from its own shape model (Saturn's small moons, Phoebe) says so below, as a small body does, and not "a point on its orbit"
+    if (!(route && route.file && route.name)) return pick(meta(record), 'drawn') || null;
   }
   if (klass === 'site' && pick(meta(record), 'siteKind') === 'feature' && T.feature) return T.feature; // 0077 W3-d: a named place, nothing standing on it
   if (klass === 'site' && pick(meta(record), 'noPlace') === true && T.noPlace) return T.noPlace; // 0079 a6
@@ -1414,7 +1415,7 @@ function derivedDrawingLine(record, T, tMs) {
     // 0077 W3-d: a small body turning as measured (realmodels.js `spin`) says what of the turn is measured and what is not.
     const turning = entry.spinWords && T.objectSpin ? T.objectSpin[entry.spinWords] : null;
     // 0079 B1: begin -- what of a small body was seen, and the relief baked on its simplified shape (realmodels.js `seen`, `relief`)
-    const seen = entry.seen && T.objectSeen ? T.objectSeen[entry.seen] : null;
+    const seen = entry.seen && T.objectSeen ? T.objectSeen[entry.seen] || (COPY.objectSeenLater || {})[entry.seen] : null; // layers-3: data/smallshapes.js's words in copy/en.later.js
     const relief = entry.relief && T.objectRelief ? T.objectRelief : null;
     if (seen || relief) return said([line, seen, relief, turning].filter(Boolean).join(COPY.punctuation.separator));
     // 0079 B1: end

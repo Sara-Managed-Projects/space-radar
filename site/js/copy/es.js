@@ -993,8 +993,10 @@ export const COPY = {
       render: "forma construida a partir de una recreación artística; proporciones aproximadas",
       dimensions: "forma construida a partir de dimensiones publicadas e imágenes; detalles simplificados",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      renders: "forma construida a partir de dimensiones publicadas y recreaciones del fabricante; detalles estimados"
+      renders: "forma construida a partir de dimensiones publicadas y recreaciones del fabricante; detalles estimados",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      form: "forma ilustrativa; no hay ninguna imagen pública de este objeto"
     },
     objectWas: {
       hitomi: "se muestra entero, tal como se lanzó en febrero de 2016; se rompió cinco semanas después, y lo que se sigue aquí es su cuerpo principal, sin los paneles solares",
@@ -8336,4 +8338,11 @@ COPY.stageKey = {
     "typed": "Galaxia, coloreada por tipo: cálida, blanca, azul",
     "inferred": "Galaxia de distancia deducida, no medida"
   }
+};
+
+// models/layers-3: what of a small body's shape was measured (copy/en.later.js objectSeenLater), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.objectSeenLater = {
+  "phoebe": "la forma se construyó a partir de las imágenes de Cassini de su sobrevuelo de junio de 2004; esta versión, simplificada aquí, muestra detalles de unos pocos kilómetros y nada más fino, y la parte que Cassini no vio es del ajuste, no fotografiada",
+  "pallas": "la forma se construyó con imágenes tomadas desde la Tierra con la óptica adaptativa del Very Large Telescope y se ajustó a sus cambios de brillo: se ven sus grandes cráteres, no su detalle más fino",
+  "convex": "la forma se ajustó a sus cambios de brillo al girar, no se fotografió: es un ajuste convexo, así que no se dibuja ninguna hondonada que tenga, y está escalada a su tamaño medido"
 };
