@@ -30,8 +30,10 @@ Pictures, looked at only (nothing traced, nothing shipped):
     the whip layout and the boom-up attitude.
 Sizes: 0.69 m (27 in) across the flats: Wikipedia 'Poppy (satellite)' (read 22 Dec 2026). 0.8 m long, 77 kg, 18 m span: GCAT (above).
 WHAT IS OURS: the facet profile (we fit 12 facets and four rings of slope to the museum photograph), the cell-block layout per facet,
-the antennas' sizes and azimuths, the whips' length (0.85 m) and splay, the tripod and paddle sizes, the boom's length (16.6 m, so that
-the craft spans GCAT's 18 m with the whips; GCAT itself flags that figure) and the end mass. The museum craft may differ in small parts
+the antennas' sizes and azimuths, the whips' length (0.85 m) and splay, the tripod and paddle sizes, the boom's length and the end mass.
+BOOM LENGTH UNCERTAIN: drawn 3.0 m. No source documents PL153's own boom: GCAT's 18 m span for it is flagged uncertain, and the
+documented 18 m (60 ft) booms belong to other craft (GGSE-4, Wikipedia 'GGSE-4'; NRL 164, NASA CR-2516). At 18 m the body is a dot
+on the map, so the boom is drawn short, as a sign that one is there, not at its length. The museum craft may differ in small parts
 from PL153, which has no photograph of its own.
 Metres, the app's axes: gravity-gradient attitude, so the Earth end (bottom plate, lower whips) is +Z and the boom goes to the zenith
 (-Z); the horn faces +X, the cell facets face every way.
@@ -65,7 +67,7 @@ R_MID = 0.345         # half of 27 in across the flats
 PROF = [(0.400, 0.17), (0.330, 0.285), (0.215, 0.345), (0.075, R_MID), (-0.075, R_MID), (-0.215, 0.345), (-0.330, 0.285), (-0.400, 0.16)]
 CELL_BANDS = {0, 1, 4, 5, 6}   # bands (between PROF[k] and PROF[k+1]) that carry cells; band 3 is the bare waist, 2 the antenna band
 WHIP_L = 0.85
-BOOM_L = 16.6
+BOOM_L = 3.0  # boom length uncertain: see the docstring
 
 
 def ring_pt(z, r, k):
