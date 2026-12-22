@@ -410,5 +410,19 @@ export const FAMILIES = [
   ['zy-1-02e', 'Ziyuan-1 02E', 'renders', 0, '12xt'],
   // the one craft
   ['aso-s', 'ASO-S (Kuafu-1)', 'dimensions', 0, '15ot'],
+  // no deployed picture from a usable source; OVS-2 and OVS-3 (GCAT: the 2019 group's 03E) share the OVS-1 bus and size
+  ['zhuhai-1-ovs-form', 'a Zhuhai-1 video satellite', 'form', 1, 'xio uj'],
+  // no deployed picture from a usable source; the OHS craft of 2018 and 2019 share the OHS-1 bus and size (GCAT)
+  ['zhuhai-1-ohs-form', 'a Zhuhai-1 hyperspectral satellite', 'form', 1, 'xip uf 2'],
+  // no picture from a usable source; the pair share bus and size (GCAT)
+  ['xingyun-2-form', 'a Xingyun-2 IoT test satellite', 'form', 1, 'z6q 1'],
+  // no picture from a usable source
+  ['hongyan-1-form', 'a Hongyan constellation test satellite', 'form', 1, 'xvu'],
+  // no picture from a usable source; the pair share maker and size (GCAT)
+  ['guangchuan-form', 'a Guangchuan laser-relay satellite', 'form', 1, '1bxb 1'],
+  // no picture from a usable source; the five share bus and size (GCAT)
+  ['head-3-form', 'a HEAD-3 AIS satellite', 'form', 1, '18gq 1 1 1 1'],
+  // the one craft
+  ['luojia-1', 'Luojia-1 01', 'renders', 0, 'xjx'],
   // models/cn-gov (familyroutes): end
 ];
