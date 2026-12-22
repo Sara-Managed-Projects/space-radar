@@ -119,7 +119,6 @@ export const MODEL_LOOKS = {
   "gaofen-1.glb": "pbr",
   "gcom-c.glb": "pbr",
   "gcom-w.glb": "pbr",
-  "ghgsat-c.glb": "pbr",
   "gk2a.glb": "pbr",
   "gk2b.glb": "pbr",
   "gravity-1-launch.glb": "pbr",

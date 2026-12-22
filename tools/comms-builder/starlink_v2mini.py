@@ -10,16 +10,16 @@ WHAT IS PUBLISHED, AND READ (sources and read dates in registry/models.yaml row 
   Hall thrusters', 'more powerful phased array antennas', E-band backhaul). SpaceX's 'Second generation Starlink satellites' (2023):
   dielectric mirror film 'on many surfaces' and a low-reflectivity black paint 'for angled surfaces'.
 WHAT IS READ OFF PICTURES, AGAINST THOSE METRES (looked at, nothing traced or reproduced):
-  SpaceX's render of a deployed V2 Mini (eoPortal figure 3; Gunter's Space Page): the flat bus, its sky face two long dark panels either
-  side of a bright spine along the bus's LONG axis, bright rails on the long edges, round antennas standing proud of the corners; each
-  wing hangs off a LONG EDGE on two thin struts, a bright root bar as wide as the bus is long, then fifteen panels between bright hinge
-  lines with a faint line down the middle. SpaceX's render of the direct-to-cell variant (eoPortal figure 4): the sky face's spine and
-  fittings, the struts as a V from the bus to the wing's root, the wings turned about the span. SpaceX's photograph of the first stack
+  (22 Dec 2026: SpaceX's renders of a deployed V2 Mini and of the direct-to-cell variant were read off copies on sites whose terms
+  forbid reuse; no other copy was found, so what came only from them is now OURS, a form: the sky face's two long dark panels either
+  side of a bright spine along the LONG axis, the bright rails on the long edges, each wing off a LONG EDGE on two thin struts in a V,
+  the bright root bar, fifteen panels a wing between bright hinge lines.)
+  SpaceX's photograph of the first stack
   (2023-02, the Gen2 page) and the deployment video (2023-02-28): a dark bus of black frames round grids of dark tiles, round
   stack fittings, gateway dishes on the edges. HEO Robotics' image of STARLINK-30058 a week after deployment: two wings IN LINE either
   side of a bright bus, no third.
 WHAT IS OURS (NOT PUBLISHED): the bus's thickness (0.22 m); the struts' length (0.85 m: the press's 'about 30 m' span less the filing's
-  2.7 + 2 x 12.8); fifteen panels per wing, two cells across, six by three cells a half-panel (read off the render); the Earth face's
+  2.7 + 2 x 12.8); fifteen panels per wing, two cells across, six by three cells a half-panel; the Earth face's
   layout (four phased-array tiles, four Ka gateway dishes, two E-band dishes, three laser terminals: their count and places), the
   two argon Hall thrusters' place on a short edge; every colour.
 THE WINGS STAND SQUARE TO THE BUS, cells to +Y, as every file built to the app's axes does: the real wings turn about the span to follow

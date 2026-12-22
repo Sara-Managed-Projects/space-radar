@@ -15,7 +15,6 @@ nisar
 ixpe
 pace
 starlink-v1
-starlink-v2mini
 umbra
 iceye
 gps-iir
@@ -74,8 +73,6 @@ thuraya
 inmarsat-4
 viasat-3
 o3b
-globalstar-2
-iridium-next
 o3b-mpower
 wgs
 aehf
@@ -94,7 +91,6 @@ blacksky-gen2
 satellogic-newsat
 planet-pelican
 hawkeye360-block1
-ghgsat-c
 gaofen-1
 cbers-4
 cbers-4a
@@ -119,7 +115,6 @@ csg
 astrosat
 gosat
 microcarb
-capella-acadia
 gaofen-3
 qps-sar
 superview-neo1
