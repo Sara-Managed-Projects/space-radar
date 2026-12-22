@@ -599,7 +599,15 @@ export const VISUAL_CLASSES = [
 "tjs-sast-5000",
 "shijian-25",
 "shijian-26",
-"zhongxing-9"
+"zhongxing-9",
+"sda-t1tl-york",
+"sda-t1tl-lockheed",
+"sda-t1tl-northrop",
+"worldview-legion",
+"strela-3",
+"rassvet-3",
+"globalstar-3",
+"globalstar-1"
 ],
 "model_kinds": [
 "satellite-iridium",
