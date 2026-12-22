@@ -1113,8 +1113,10 @@ export const COPY = {
       "render": "forma construída a partir de uma concepção artística; proporções aproximadas",
       "dimensions": "forma construída a partir de dimensões e imagens publicadas; detalhes simplificados",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "forma construída a partir de dimensões publicadas e de concepções do fabricante; detalhes estimados"
+      "renders": "forma construída a partir de dimensões publicadas e de concepções do fabricante; detalhes estimados",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (data/familyroutes.js made 'form'), machine-drafted
+      "form": "forma ilustrativa; não há nenhuma imagem pública dele"
     },
     "objectWas": {
       "hitomi": "mostrado inteiro, como foi lançado em fevereiro de 2016; ele se partiu cinco semanas depois, e o que se acompanha aqui é o corpo principal, sem os painéis solares",

@@ -1127,8 +1127,10 @@ export const COPY = {
       "render": "forme construite d’après une vue d’artiste ; proportions approximatives",
       "dimensions": "forme construite à partir de dimensions et d’images publiées ; détails simplifiés",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "forme construite à partir de dimensions publiées et de vues du constructeur ; détails estimés"
+      "renders": "forme construite à partir de dimensions publiées et de vues du constructeur ; détails estimés",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (data/familyroutes.js made 'form'), machine-drafted
+      "form": "forme illustrative ; aucune image publique n’en existe"
     },
     "objectWas": {
       "hitomi": "montré entier, tel qu’il a été lancé en février 2016 ; il s’est brisé cinq semaines plus tard, et ce qui est suivi ici est son corps principal sans les panneaux solaires",

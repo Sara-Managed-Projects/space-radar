@@ -1013,8 +1013,10 @@ export const COPY = {
       "render": "الشكل مبني من تصور فني؛ والنسب تقريبية",
       "dimensions": "الشكل مبني من أبعاد منشورة وصور؛ والتفاصيل مبسّطة",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "الشكل مبني من أبعاد منشورة ورسوم الشركة المصنّعة؛ والتفاصيل تقديرية"
+      "renders": "الشكل مبني من أبعاد منشورة ورسوم الشركة المصنّعة؛ والتفاصيل تقديرية",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (data/familyroutes.js made 'form'), machine-drafted
+      "form": "شكل توضيحي؛ لا توجد صورة منشورة له"
     },
     "objectWas": {
       "hitomi": "معروض سليمًا، كما أُطلق في فبراير 2016؛ وانكسر بعد خمسة أسابيع، وما يُتتبع هنا هو جسمه الرئيسي دون الألواح الشمسية",

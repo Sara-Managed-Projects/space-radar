@@ -1013,8 +1013,10 @@ export const COPY = {
       "render": "外形根据艺术渲染图建成；比例是近似的",
       "dimensions": "外形根据已公布的尺寸和图片建成；细节做了简化",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "外形根据已公布的尺寸和制造商的渲染图建成；细节为估计"
+      "renders": "外形根据已公布的尺寸和制造商的渲染图建成；细节为估计",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (data/familyroutes.js made 'form'), machine-drafted
+      "form": "示意外形；没有公开的图像"
     },
     "objectWas": {
       "hitomi": "画的是 2016 年 2 月发射时完整的样子；五周后它解体了，这里追踪的是它没有太阳能板的主体",
