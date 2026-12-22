@@ -114,5 +114,7 @@ export const FAMILIES = [
   ['hysis', 'HySIS', 'renders', 0, 'xqf'],
   // EOS-04 (ISRO's RISAT-1A, 2022)
   ['eos-04', 'EOS-04', 'renders', 0, '13uw'],
+  // Oceansat-2 (ISRO, 2009)
+  ['oceansat-2', 'Oceansat-2', 'renders', 0, 'rq3'],
   // models-families-10: end
 ];
