@@ -1264,10 +1264,10 @@ Every picture was LOOKED AT ONLY; no picture is in any file. They are routed by 
 `3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
 ### The families' nineteenth pass (2026-12-22, forge #174)
 
-Three new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`); routed by catalogue number from
-`site/js/data/familyroutes.js`. All three are illustrative forms (made 'form', generic: their cards say so). For FLEX no size is
-published, so it is laid out after ESA's rendering, LOOKED AT ONLY; no picture is in any file. For SpaceEye-T1 and EOS SAT-1 no picture
-from a source this project may use was found, so they are drawn at GCAT's size. The same pass routes four more numbers onto files that
+Two new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`); routed by catalogue number from
+`site/js/data/familyroutes.js`. Both are illustrative forms (made 'form', generic: their cards say so). For FLEX no size is
+published, so it is laid out after ESA's rendering, LOOKED AT ONLY; no picture is in any file. For SpaceEye-T1 no picture
+from a source this project may use was found, so it is drawn at GCAT's size. The same pass routes four more numbers onto files that
 draw their designs: PELICAN-12 onto `planet-pelican.glb`, TANAGER-2 onto `tanager1.glb`, and NUSAT-56, -57 and -64 and TSAT-1A onto
 `satellogic-newsat.glb`.
 
@@ -1275,7 +1275,6 @@ draw their designs: PELICAN-12 onto `planet-pelican.glb`, TANAGER-2 onto `tanage
 |---|---|---|---|
 | `flex.glb` | an illustrative form of FLEX | Wikipedia's FLEX (satellite) (425 kg, Myriade bus); ESA's rendering on Wikimedia Commons (CC BY-SA 3.0 IGO), looked at only | this repository's |
 | `spaceeyet.glb` | an illustrative form of SpaceEye-T1 | GCAT (700 kg, 3.5 m, 1.5 m, 8.0 m span; CC BY 4.0) | this repository's |
-| `eossat1.glb` | an illustrative form of EOS SAT-1 | GCAT (178 kg, 0.5 m; CC BY 4.0) | this repository's |
 
 ### The families' eighteenth pass (2026-12-22, forge #174)
 
@@ -1328,7 +1327,7 @@ GCAT's size (made 'form', generic: their cards say so).
 
 ### The families' fourteenth pass (2026-12-22, forge #174)
 
-Three new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from published sizes, with the
+Two new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from published sizes, with the
 pictures below LOOKED AT ONLY for the layout; no picture is in any file. Routed by catalogue number from `site/js/data/familyroutes.js`.
 
 | File | What | Figures from | Licence |

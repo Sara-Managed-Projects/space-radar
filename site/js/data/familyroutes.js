@@ -358,7 +358,5 @@ export const FAMILIES = [
   ['flex', 'a FLEX satellite', 'form', 1, '25ox'],
   // Satrec Initiative's SpaceEye-T1 (2025): no usable picture, so an illustrative form at GCAT's size
   ['spaceeyet', 'a SpaceEye-T satellite', 'form', 1, '1csd'],
-  // EOS Data Analytics' EOS SAT-1 (2023, Dragonfly Aerospace): no usable picture, so an illustrative form at GCAT's size
-  ['eossat1', 'an EOS SAT-1 satellite', 'form', 1, '16h9'],
   // models-families-19: end
 ];

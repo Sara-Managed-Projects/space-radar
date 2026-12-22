@@ -809,7 +809,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }
-  for (const [norad, name, file] of [[43529, 'PAKTES-1A', 'paktes1a.glb'], [43783, 'KAZSTSAT', 'kazstsat.glb'], [43792, 'ESEO', 'eseo.glb'], [39088, 'SAPPHIRE', 'sapphire.glb'], [39422, 'STSAT-3', 'stsat3.glb'], [41603, 'LAPAN-A3', 'lapana3.glb'], [42831, 'FLP', 'flp.glb'], [58017, 'FORMOSAT-7R', 'formosat7r.glb'], [100689, 'FLEX', 'flex.glb'], [63229, 'SPACEEYE-T1', 'spaceeyet.glb'], [55053, 'EOSSAT-1', 'eossat1.glb']]) {
+  for (const [norad, name, file] of [[43529, 'PAKTES-1A', 'paktes1a.glb'], [43783, 'KAZSTSAT', 'kazstsat.glb'], [43792, 'ESEO', 'eseo.glb'], [39088, 'SAPPHIRE', 'sapphire.glb'], [39422, 'STSAT-3', 'stsat3.glb'], [41603, 'LAPAN-A3', 'lapana3.glb'], [42831, 'FLP', 'flp.glb'], [58017, 'FORMOSAT-7R', 'formosat7r.glb'], [100689, 'FLEX', 'flex.glb'], [63229, 'SPACEEYE-T1', 'spaceeyet.glb']]) {
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.made === 'form' && !!got.generic, `${name} (${norad}) wears the illustrative ${file}, made 'form' and generic (${JSON.stringify(got)})`);
   }
