@@ -24,7 +24,11 @@ const SECOND = ['electron-launch', 'long-march-2c-launch', 'long-march-2d-launch
   'vulcan-vc2s-launch', 'vulcan-vc4s-launch', 'h3-22-launch', 'h3-30-launch', 'soyuz-2-fregat-launch'];
 // `-f subject=sheets3`: the third batch (internal #409): the held variants and the Vulcan's paint.
 const THIRD = ['vulcan-vc2s-launch', 'vulcan-vc4s-launch', 'vulcan-vc4l-launch', 'ariane-62-block-2-launch', 'ariane-64-block-2-launch', 'h3-24-launch'];
-const MODELS = want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2));
+// `-f subject=sheets4`: the fourth batch (internal #409): six more Long Marches.
+// `-f subject=sheets5`: the fifth: Atlas V N22 and 551, PSLV XL and CA, LVM3, GSLV Mk II, SSLV and Vega-C.
+const FOURTH = ['long-march-4b-launch', 'long-march-2f-launch', 'long-march-6a-launch', 'long-march-6c-launch', 'long-march-8a-launch', 'long-march-12-launch'];
+const FIFTH = ['atlas-v-n22-launch', 'atlas-v-551-launch', 'pslv-xl-launch', 'pslv-ca-launch', 'lvm3-launch', 'gslv-mk2-launch', 'sslv-launch', 'vega-c-launch'];
+const MODELS = want === 'sheets5' ? FIFTH : want === 'sheets4' ? FOURTH : want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2), FOURTH, FIFTH);
 
 if (want !== 'map' && want !== 'pad' && want !== 'liftoff') {
   try {
@@ -93,7 +97,7 @@ if (want !== 'map' && want !== 'pad' && want !== 'liftoff') {
   } catch (e) { out.problems.push('sheets: ' + (e && e.stack || e)); }
 }
 
-if (want !== 'sheets' && want !== 'sheets2' && want !== 'sheets3' && want !== 'pad' && want !== 'liftoff') {
+if (want !== 'sheets' && want !== 'sheets2' && want !== 'sheets3' && want !== 'sheets4' && want !== 'sheets5' && want !== 'pad' && want !== 'liftoff') {
   try {
     const RM = await import(urlOf('./js/scene/realmodels.js'));
     sr.setLayerOn('launches', true);

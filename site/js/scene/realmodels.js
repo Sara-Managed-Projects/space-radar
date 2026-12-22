@@ -2413,7 +2413,8 @@ export function routeTitle(entry) {
 // sls-launch is NASA's own files composed, so it has no `made`.
 const LAUNCH_MADE = { 'falcon9-launch': 'dimensions', 'falcon-heavy-launch': 'dimensions', 'starship-launch': 'dimensions', 'new-glenn-launch': 'dimensions', 'long-march-5-launch': 'dimensions',
   'electron-launch': 'dimensions', 'long-march-2c-launch': 'dimensions', 'long-march-2d-launch': 'dimensions', 'long-march-3b-launch': 'dimensions', 'ariane-62-launch': 'dimensions', 'ariane-64-launch': 'dimensions', 'vulcan-vc2s-launch': 'dimensions', 'vulcan-vc4s-launch': 'dimensions', 'h3-22-launch': 'dimensions', 'h3-30-launch': 'dimensions', 'soyuz-2-fregat-launch': 'dimensions',
-  'vulcan-vc4l-launch': 'dimensions', 'ariane-62-block-2-launch': 'dimensions', 'ariane-64-block-2-launch': 'dimensions', 'h3-24-launch': 'dimensions' };
+  'vulcan-vc4l-launch': 'dimensions', 'ariane-62-block-2-launch': 'dimensions', 'ariane-64-block-2-launch': 'dimensions', 'h3-24-launch': 'dimensions',
+  'long-march-4b-launch': 'dimensions', 'long-march-2f-launch': 'dimensions', 'long-march-6a-launch': 'dimensions', 'long-march-6c-launch': 'dimensions', 'long-march-8a-launch': 'dimensions', 'long-march-12-launch': 'dimensions', 'atlas-v-n22-launch': 'dimensions', 'atlas-v-551-launch': 'dimensions', 'pslv-xl-launch': 'dimensions', 'pslv-ca-launch': 'dimensions', 'lvm3-launch': 'dimensions', 'gslv-mk2-launch': 'dimensions', 'sslv-launch': 'dimensions', 'vega-c-launch': 'dimensions' };
 export function launchModelFor(record) {
   const id = record && record.klass === 'rocket' && record.meta ? record.meta.modelVariant : null;
   const row = id ? ROCKET_BY_ID[id] : null;

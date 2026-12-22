@@ -2353,6 +2353,52 @@ none was traced, copied or shipped. Built from public references.
 with United Launch Alliance, ArianeGroup and JAXA as the makers. None of them endorses this work.
 <!-- internal #409, batch 3: end -->
 
+<!-- internal #409, batch 4: begin -->
+## 3c-launchers-4. Six more Long Marches (2026-12-21)
+
+Internal issue #409, fourth batch. Six files built by Space Radar in code with one new builder (`tools/launch-builder/longmarch_more.py`),
+from CASC's figures as Wikipedia gives them and side renders and launch photographs on Wikimedia Commons. No lettering, flag or logo
+is drawn. The pictures listed in each row of `registry/models.yaml` were looked at only; none was traced, copied or shipped. Built from
+public references.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `long-march-4b-launch.glb` | Long March 4B: three stages, the open truss, the narrower third stage | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) and the Institute of High Energy Physics' launch photograph (CC BY 4.0) | 119 KB |
+| `long-march-2f-launch.glb` | Long March 2F/G: four boosters, Shenzhou's fairing, its flaps and the escape tower | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) | 181 KB |
+| `long-march-6a-launch.glb` | Long March 6A: four solid boosters, the red-and-navy checker | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) and a China News Service pad picture (CC BY 4.0) | 168 KB |
+| `long-march-6c-launch.glb` | Long March 6C: two stages, the narrower second | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) and a China News Service pad picture (CC BY 4.0) | 83 KB |
+| `long-march-8a-launch.glb` | Long March 8A: two boosters, the 5.2 m fairing | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) and a China News Service launch picture (CC BY 3.0) | 110 KB |
+| `long-march-12-launch.glb` | Long March 12: 3.8 m across, the 5.2 m fairing, the raceway | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) | 100 KB |
+
+**Credit lines:** `3D model: built by Space Radar from CASC's published dimensions and public pictures (built from public references)`.
+CASC does not endorse this work.
+<!-- internal #409, batch 4: end -->
+
+<!-- internal #409, batch 5: begin -->
+## 3c-launchers-5. Atlas V N22 and 551, PSLV XL and CA, LVM3, GSLV Mk II, SSLV, Vega-C (2026-12-22)
+
+Internal issue #409, fifth batch. Eight files built by Space Radar in code with three new builders (`tools/launch-builder/atlas.py`,
+`tools/launch-builder/isro.py`, `tools/launch-builder/vega.py`), from the makers' figures as Wikipedia and Launch Library 2 give them,
+NASA's and ESA's photographs and a scale model on Wikimedia Commons, and the vehicle pictures in ISRO's own mission brochures.
+No lettering, flag or logo is drawn. The pictures listed in each row of `registry/models.yaml` were looked at only; none was traced, copied or shipped. Built from public references.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `atlas-v-n22-launch.glb` | Atlas V N22: the tan core, two solid boosters, the Centaur section and Starliner | ULA's and Wikipedia's figures; NASA's pad photographs (public domain) | 65 KB |
+| `atlas-v-551-launch.glb` | Atlas V 551: five GEM 63 boosters, the 5.4 m long fairing | ULA's and Launch Library 2's figures; NASA's pad photograph of the core (public domain) | 92 KB |
+| `pslv-xl-launch.glb` | PSLV XL: six strap-ons, the maroon ribbed sections, the SITVC tanks | Wikipedia's figures; ISRO's PSLV-C62 brochure and a pad photograph (GODL-India) | 127 KB |
+| `pslv-ca-launch.glb` | PSLV-CA: the core alone | Wikipedia's figures; ISRO's PSLV-C62 brochure (GODL-India) | 69 KB |
+| `lvm3-launch.glb` | LVM3: two S200 boosters, the black equipment bay, the 5 m fairing | Wikipedia's figures; ISRO's LVM3-M6 brochure and a pad photograph (GODL-India) | 91 KB |
+| `gslv-mk2-launch.glb` | GSLV Mk II: four liquid strap-ons, the black interstages, the 3.4 m fairing | Wikipedia's figures; ISRO's GSLV-F17 brochure and a pad photograph (GODL-India) | 81 KB |
+| `sslv-launch.glb` | SSLV: the blue bands, the lattice interstage, the red aft skirt and fins | Wikipedia's figures; ISRO's SSLV-D3 brochure (GODL-India) | 60 KB |
+| `vega-c-launch.glb` | Vega-C: the P120C, the narrower upper stages, the 3.3 m fairing | ESA's and Wikipedia's figures; a scale model photographed by Pline (CC BY-SA 4.0) and an ESA launch picture (CC BY-SA 3.0 IGO) | 50 KB |
+
+**Credit lines:** `3D model: built by Space Radar from ULA's and Boeing's published dimensions and public pictures (built from public
+references)`; `3D model: built by Space Radar from ISRO's published dimensions and public pictures (built from public references)`;
+`3D model: built by Space Radar from ESA's and Avio's published dimensions and public pictures (built from public references)`.
+None of the makers endorses this work.
+<!-- internal #409, batch 5: end -->
+
 <!-- models/cn-gov: begin -->
 ## 3c-cn-gov. Chinese government, science and experimental satellites built in code (2026-12-21)
 
