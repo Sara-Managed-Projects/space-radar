@@ -44,7 +44,7 @@ def boom(m, a, d, length, r=0.028, ball=0.075, bands=5):
 
 def build():
     m = Model(FILE_ID)
-    flib.blanket_box(m, "body-foil", (0, 0, 0), (B, B, B), SIDE, faces="xXyYz", seed=81, panels=(2, 2), crinkle=0.006)
+    flib.blanket_box(m, "body-foil", (0, 0, 0), (B, B, B), SIDE, faces="xXyY", seed=81, panels=(2, 2), crinkle=0.006)
     # the top deck (the sky face): its plate cut into tiles and lines, flush
     el, ln = flib.flush_field((0, 0, -B / 2 - 0.02), (1, 0, 0), (0, -1, 0), B, B, 3, 3, margin=0.03, gap=0.02)
     m.add("deck", "body", DECK, el)
