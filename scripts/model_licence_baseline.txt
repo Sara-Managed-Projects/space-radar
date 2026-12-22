@@ -124,7 +124,6 @@ astrosat
 gosat
 microcarb
 capella-acadia
-gaofen-3
 qps-sar
 hawkeye360-defiant
 defiant-bus
@@ -138,10 +137,6 @@ cas500-1
 cas500-3
 cas500-4
 blacksky-gen3
-gaofen-5
-gaofen-13
-gaofen-14
-gaofen-4
 orbcomm-og1
 ion-scv
 kuiper
