@@ -324,4 +324,10 @@ export const FAMILIES = [
   // ESA's ESEO (2018): no usable picture reachable, so an illustrative form at GCAT's size
   ['eseo', 'an ESEO satellite', 'form', 1, 'xsg'],
   // models-families-15: end
+  // models-families-16: begin -- forge #174, the families' sixteenth pass
+  // TASA's FORMOSAT-8A (2025), the first of Taiwan's FORMOSAT-8 constellation
+  ['formosat8a', 'FORMOSAT-8A', 'dimensions', 0, '1ffu'],
+  // ABAE's VRSS-1 'Francisco de Miranda' (2012), on CAST's CAST-2000 bus
+  ['vrss1', 'VRSS-1', 'dimensions', 0, 'txa'],
+  // models-families-16: end
 ];

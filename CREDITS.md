@@ -1262,6 +1262,16 @@ Every picture was LOOKED AT ONLY; no picture is in any file. They are routed by 
 
 **Credit line:**
 `3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
+### The families' sixteenth pass (2026-12-22, forge #174)
+
+Two new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from GCAT's sizes, with the
+pictures below LOOKED AT ONLY for the layout; no picture is in any file. Routed by catalogue number from `site/js/data/familyroutes.js`.
+
+| File | What | Figures from | Licence |
+|---|---|---|---|
+| `formosat8a.glb` | TASA's FORMOSAT-8A: a gold box, a ring round the telescope's opening, two flat wings | GCAT (380 kg, 1.6 m, 1.2 m, 4.4 m span; CC BY 4.0); a picture of the spacecraft model by Tiouraren on Wikimedia Commons (CC BY-SA 4.0), looked at only | this repository's |
+| `vrss1.glb` | ABAE's VRSS-1: a gold box, rod antennas, a camera ring, a wing of three panels each side | GCAT (880 kg, 1.9 m, 1.5 m, 4.0 m span; CC BY 4.0); a photograph of a display model by Cristóbal Alvarado Minic on Wikimedia Commons (CC BY 2.0), looked at only | this repository's |
+
 ### The families' fifteenth pass (2026-12-22, forge #174)
 
 Four new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`); routed by catalogue number from
