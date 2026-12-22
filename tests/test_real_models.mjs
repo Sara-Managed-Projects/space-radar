@@ -193,6 +193,9 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     }
   }
   // models-milcom-7: `form` is an illustrative row's word (data/familyroutes.js); test_family_routes.mjs holds it to a kind: illustrative row
+  // models/cn-gov: `form`, an illustrative form of a craft nothing shows, is worn only from a row of kind illustrative (origin built), and says the card's own sentence
+  const formRow = (file) => new RegExp(`^ {2}- \\{id: [\\w-]+, file: site/models/${file.replace(/\./g, '\\.')},[^\\n]*kind: illustrative, origin: built`, 'm').test(section);
+  for (const r of routes) if (r.entry && r.entry.made === 'form') check(formRow(r.entry.file) && r.entry.generic === true && typeof ((COPY.drawing || {}).objectMade || {}).form === 'string', `${r.table}[${r.key}] says made: 'form': ${r.entry.file} must be a row of kind illustrative, origin built, and the route generic`);
   for (const r of routes) if (r.entry && r.entry.made && r.entry.made !== 'form') check(made.some((row) => row.file === r.entry.file), `${r.table}[${r.key}] says made: '${r.entry.made}' and ${r.entry.file} has no row of a made kind`);
   // The Cygnus route itself: the ship gets the file, and the Swan's other namesakes do not.
   const ship = realModelFor({ id: 'sat-68689', name: 'CYGNUS NG-24', klass: 'satellite', layer: 'stations', meta: { noradId: 68689 } });
