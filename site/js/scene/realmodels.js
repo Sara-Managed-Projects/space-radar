@@ -267,6 +267,21 @@ const GRUS1 = { colour: 'satellite', name: 'GRUS-1', made: 'dimensions', axes: '
 const GRUS3 = { colour: 'satellite', name: 'GRUS-3', made: 'dimensions', axes: 'app' };
 const OG2 = { colour: 'satellite', name: 'ORBCOMM OG2', made: 'dimensions', axes: 'app' };
 // models-families-1: end
+// models-megacon-3: begin
+// Guowang's launches by maker (Gunter's Space Page, hwd-01/-04/-07.htm, read 2026-12-21: Type 1 CAST, Type 2 SECM, Type 3 Galaxy Space):
+// [COSPAR launch, first and last catalogue number of its HULIANWANG DIGUI craft on 2026-12-21, maker]. A launch not in this list wears
+// no file: which maker built it is not known here, and a guess would put one maker's shape on another's craft.
+const GUOWANG_LAUNCHES = [['2024-240', 62323, 62332, 'c'], ['2025-030', 62971, 62979, 'c'], ['2025-086', 63687, 63696, 'c'], ['2025-121', 64283, 64287, 's'], ['2025-159', 64956, 64960, 'c'], ['2025-162', 65043, 65051, 's'], ['2025-168', 65106, 65114, 'g'], ['2025-174', 65164, 65173, 'c'], ['2025-178', 65228, 65232, 'c'], ['2025-187', 65305, 65313, 's'], ['2025-220', 65817, 65821, 's'], ['2025-231', 65995, 66003, 'c'], ['2025-258', 66412, 66420, 's'], ['2025-285', 66915, 66923, 'c'], ['2025-287', 66953, 66957, 'c'], ['2025-295', 67059, 67067, 's'], ['2025-311', 67236, 67244, 'c'], ['2026-007', 67435, 67443, 'c'], ['2026-013', 67522, 67530, 'g'], ['2026-047', 68129, 68137, 'c'], ['2026-076', 68656, 68660, 's'], ['2026-137', 69572, 69580, 'g'], ['2026-176', 100203, 100211, 'c'], ['2026-187', 100356, 100364, 'g'], ['2026-213', 100714, 100722, 'g'], ['2026-221', 100791, 100799, 'c'], ['2026-230', 100973, 100981, 'g'], ['2026-243', 101185, 101193, 'c'], ['2026-253', 101320, 101328, 'g'], ['2026-260', 101416, 101424, 'c'], ['2026-284', 101668, 101676, 'g']];
+const GUOWANG_FILE = { c: { file: 'guowang-cast.glb', name: 'a Guowang satellite of CAST’s kind' }, s: { file: 'guowang-secm.glb', name: 'a Guowang satellite of SECM’s kind' }, g: { file: 'guowang-galaxy.glb', name: 'a Guowang satellite of Galaxy Space’s kind' } };
+const guowangResolve = (record) => {
+  const meta = (record && record.meta) || {};
+  const intl = String(meta.intlDesignator || '').slice(0, 8);
+  const norad = Number(meta.noradId ?? meta.catalogueNumber);
+  const row = GUOWANG_LAUNCHES.find((r) => r[0] === intl) || GUOWANG_LAUNCHES.find((r) => norad >= r[1] && norad <= r[2]);
+  if (!row) return { file: undefined, name: undefined, generic: undefined };
+  return GUOWANG_FILE[row[3]];
+};
+// models-megacon-3: end
 
 // 0078 r14-m2: begin
 // Six communications craft by catalogue number (public #1121 to #1123, #1154 to #1156), written compactly because `realmodels.js` is read at boot and every route is the same six
@@ -1999,10 +2014,27 @@ export const REAL_MODELS = {
     // drew from Amazon's images and videos (a trapezoidal chassis, three antenna panels unfolded into one nadir face, ONE array on a
     // mast). Amazon has published no size and no picture of a deployed craft, so every metre is ours (registry row `kuiper`, made
     // `renders`). Every KUIPER-n is a production craft: the two 2023 prototypes are named KUIPERSAT, which this word does not match,
-    // and both were lowered out of orbit in 2024. 427 records on 2026-12-21, one 23 kB file
-    // of 1 860 triangles and 6 colours, cloned from one cached parse by the pool (heroes.js, at most sixteen at once).
+    // and both were lowered out of orbit in 2024. 427 records on 2026-12-21, one 25 kB file
+    // of 2 194 triangles and 6 colours, cloned from one cached parse by the pool (heroes.js, at most sixteen at once).
     kuiper: { file: 'kuiper.glb', colour: 'satellite', name: 'an Amazon Leo (Kuiper) satellite', klass: ['satellite'], generic: true, made: 'renders', axes: 'app' },
     // models-megacon-1: end
+    // models-megacon-2: begin
+    // QIANFAN (Thousand Sails, Shanghai Spacesail's G60 constellation; internal #58): qianfan.glb, built in code (tools/flatbox-builder/
+    // qianfan.py) from the maker's animation as China Central Television showed it, two frames of which the brightness study
+    // arXiv:2409.20432 reprints: a long white plate with gold-wrapped units, two dishes and a black unit at one end, ONE wing of dark
+    // panels at the other. No size and no photograph is published, so every metre is ours (registry row `qianfan`, made `renders`).
+    // Every QIANFAN-n and QIANFAN n OBJECT x is a flat-panel craft of the same published design ('eighteen flat panel satellites' a
+    // launch); `generic` because two makers build them. 275 records on 2026-12-21, one 29 kB file of 2 650 triangles and 7 colours.
+    qianfan: { file: 'qianfan.glb', colour: 'satellite', name: 'a Qianfan (Thousand Sails) satellite', klass: ['satellite'], generic: true, made: 'renders', axes: 'app' },
+    // models-megacon-2: end
+    // models-megacon-3: begin
+    // GUOWANG (China SatNet; the catalogue's HULIANWANG DIGUI; internal #173): THREE ILLUSTRATIVE FORM-FACTOR FILES, one a maker, chosen
+    // by launch (GUOWANG_LAUNCHES above). Nobody has published a picture or a size of any Guowang satellite, so each file is the kind of
+    // satellite its maker builds (CAST: a box with two wings; SECM: the flat plate of its Qianfan craft; Galaxy Space: its flat
+    // stackable plate with a flexible wing), registry rows of kind `illustrative`, no `made`, and `generic`: the card says 'the kind of
+    // thing, not this exact one'. The test craft (HULIANWANG JISHU SHIYAN) are other designs and are not matched by these two words.
+    'hulianwang digui': { colour: 'satellite', klass: ['satellite'], generic: true, axes: 'app', resolve: guowangResolve },
+    // models-megacon-3: end
     // A FILE FOR THE FIRST GENERATION since batch five (2026-10-13; public #1000), behind the SAME
     // launch-year gate, which is untouched: starlink-v1.glb, built in code from the bus and array
     // sizes of SpaceX's FCC filing of October 2022 as J. McDowell tabulates it (V1.5: 2.8 x 1.3 m
