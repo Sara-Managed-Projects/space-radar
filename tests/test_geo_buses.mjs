@@ -20,7 +20,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const problems = [];
 const check = (ok, what) => { if (!ok) problems.push(what); };
 const { realModelFor, REAL_MODELS } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
-await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href); // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
+await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady; // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
 const { GEO_BUS_NORADS, GEO_BUS_LABELS } = await import(pathToFileURL(join(ROOT, 'site/js/data/geobuses.js')).href);
 
 // the registry's rows are one JSON mapping a line, after the dash
@@ -79,6 +79,12 @@ let ssl = 0; let named = 0;
 for (const s of sats) {
   const got = realModelFor(rec(s.norad, s.name));
   // b200-m4-buses: begin -- a drawn family's row wears its file (a `stand_in` row keeps the stand-in and names its bus, below)
+  // models/highorbit: a stand_in row whose satellite has a file of its own (data/familyroutes.js: UFO, MEV) wears that file, which wins over any bus
+  const own = REAL_MODELS.norad[s.norad];
+  if (s.stand_in && own && own.file) {
+    check(got && got.file === own.file && !got.sourcedBus, `${s.name} (${s.norad}): a stand_in row with its own route wears ${own.file}; got ${got && got.file}`);
+    continue;
+  }
   if (drawn.has(s.bus) && !s.stand_in) {
     const b = drawn.get(s.bus);
     check(got && got.file === b.file && got.generic === true && got.name === b.name && !got.sourcedBus, `${s.name} (${s.norad}): a ${s.bus} wears ${got && got.file}, not ${b.file}`);
