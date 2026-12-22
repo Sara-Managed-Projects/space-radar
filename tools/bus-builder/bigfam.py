@@ -83,3 +83,25 @@ def helix(m, c, axis, r, h, turns=4, col="#C9A23A", label="helix"):
     a = unit(V(axis))
     u = V((1, 0, 0)) if abs(a[0]) < 0.9 else V((0, 1, 0))
     turn(m, k0, R=basis(u - a * (a @ u), np.cross(a, u - a * (a @ u))), t=c)
+
+
+def hexbody(m, r, z0, z1, col="#C9A23A", seam="#7A5E22", cushion=0.4, seed=0, ends=("#8F97A3", "#8F97A3"), label="hex"):
+    """A six-sided body along Z (flat-to-flat radius r, from z0 to z1): a dark core and every wall in quilted blanket (crinkled tiles and
+    seams on the wall's own plane), with end decks."""
+    n = 6
+    h = z1 - z0
+    zc = (z0 + z1) / 2
+    side = 2 * r * math.tan(math.pi / n)
+    R = lib.rot("z", 180.0 / n)
+    m.add(label + "-core", "body", BLACK, lib.xf(lib.frustum((0, 0, z0 + 0.02), (0, 0, z1 - 0.02), (r - 0.04) / math.cos(math.pi / n), (r - 0.04) / math.cos(math.pi / n), n), R=R))
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        nrm = np.array([math.cos(a), math.sin(a), 0.0])
+        t = np.array([-math.sin(a), math.cos(a), 0.0])
+        el, st = flush_field(tuple(nrm * r + np.array([0, 0, zc])), tuple(t), (0, 0, 1), side - 0.01, h - 0.01, max(1, round(side / cushion)), max(1, round(h / cushion)),
+                             margin=0.01, gap=0.016, crinkle=0.014, seed=seed + k * 13, div=3)
+        m.add(label + "-mli", "foil", col, el)
+        m.add(label + "-seams", "foil", seam, st)
+    for z, s, cz in ((z1, 1, ends[0]), (z0, -1, ends[1])):
+        if cz:
+            m.add(label + "-deck", "body", cz, lib.xf(lib.disc((0, 0, z + s * 0.006), (0, 0, s), r / math.cos(math.pi / n), n), R=R))
