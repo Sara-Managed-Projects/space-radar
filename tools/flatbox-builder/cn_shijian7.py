@@ -1,64 +1,45 @@
-"""Shijian-7 (2005), a SAST experimental satellite of about 1000 kg, drawn from the one published render.
+"""Shijian-7 (SJ-7, 2005), a SAST experimental satellite of about 1,000 kg: drawn as A SAST experimental satellite of about 1 t, the kind
+of thing and not this exact one, for no picture of the craft was found that this project may follow.
 
-Metres, the app's axes: the Earth face on +Z, the two wings along X, the cells to +Y.
+Metres, the app's axes: +Z the Earth face, the wings along X, the cells to +Y.
 
-PUBLISHED: Gunter's Space Page (sj-7.htm): an experimental scientific satellite, "2 deployable solar arrays", about 1000 kg,
-547 x 570 km at 97.6 degrees. GCAT (McDowell, CC BY 4.0), 2005-024A: SAST, bus "FY-1?", 1000 kg, 1.4 m long, 1.4 m across, 8.6 m
-span, "Box + 2 Pan".
-READ OFF PICTURES, LOOKED AT ONLY: the render on Gunter's Space Page (sj-7__1.jpg, credited XSCC): a near-cubic box, its sides
-pale blue panels framed in grey with a yellow band round the top edge, a short round open drum on the Earth face (a sensor with
-its hood), small red-capped thruster nozzles on the corners top and bottom, and on each side ONE long undivided panel of dark cells
-in four rows on a short arm.
-OURS (not published): the body 1.35 x 1.35 x 1.25 m, the wings' 3.4 x 0.9 m, the drum's size, the sensors, whips and adapter.
+PUBLISHED: GCAT (McDowell, CC BY 4.0, S28737): maker SAST, bus 'FY-1?', 1,000 kg, 1.4 m long, 1.4 m across, 8.6 m over the wings,
+'Box + 2 Pan'; GCAT's other name Tansuo-2. Wikipedia (CC BY-SA, Shijian): its function is not published.
+OURS (not published; no picture followed): the body's 1.4 m cube in gold blanket with a white Earth deck and white side radiators;
+on the deck an Earth sensor, a small dish and whips; on each side a wing of three 1.0 x 1.2 m panels on a V yoke to GCAT's 8.6 m;
+the adapter ring and thrusters below; every size and place. No payload is drawn, for none is published.
 """
 import flib
 from flib import *  # noqa: F401,F403
-from cn_syparts import panel, whip, thrusters, sensor, ring, CELL, WHITE, GREY, DARK
+from cn_syparts import wing, whip, thrusters, sensor, ring, radiator, WHITE, GREY, DARK
+from clib import dish
+import cn_clear  # noqa: E402
 
 FILE_ID = "shijian-7"
-BX, BY, BZ = 1.35, 1.35, 1.25
-BLUE = "#8FB3D3"
-YELLOW = "#D9C24A"
-RED = "#B23A30"
+B = 1.4
 
 
 def build():
     m = Model(FILE_ID)
-    m.add("structure", "body", GREY, box((0, 0, 0), (BX, BY, BZ)))
-    # pale blue side panels set in grey frames, two per face
-    pan = []
-    for (n, u) in (((1, 0, 0), (0, 1, 0)), ((-1, 0, 0), (0, 1, 0)), ((0, 1, 0), (1, 0, 0)), ((0, -1, 0), (1, 0, 0))):
-        n, u = V(n), V(u)
-        R = np.column_stack([u, np.cross(n, u), n])
-        for k in (-1, 1):
-            c = n * (BX / 2 + 0.006) + u * k * BX * 0.24 + V(0, 0, -0.05)
-            pan.append(box(c, (BX * 0.44, BZ * 0.78, 0.012), R, faces="Z"))
-    m.add("side-panel", "body", BLUE, merge(pan))
-    m.add("top-band", "body", YELLOW, merge([box((0, s * (BY / 2 + 0.008), BZ / 2 - 0.06), (BX + 0.02, 0.012, 0.12)) for s in (-1, 1)] +
-                [box((s * (BX / 2 + 0.008), 0, BZ / 2 - 0.06), (0.012, BY + 0.02, 0.12)) for s in (-1, 1)]))
-    # the Earth face: a grey deck, the open drum with its dark inside, a box and patch antennas
-    top = BZ / 2
-    m.add("deck", "body", "#B9BEC6", box((0, 0, top + 0.01), (BX, BY, 0.02)))
-    d = V(0.05, 0.05, top + 0.02)
-    m.add("drum", "body", "#D7DBDF", frustum(d, d + V(0, 0, 0.3), 0.36, 0.36, 24, caps=False))
-    m.add("drum-inside", "body", DARK, frustum(d + V(0, 0, 0.3), d + V(0, 0, 0.02), 0.34, 0.34, 24, caps=False))
-    m.add("drum-floor", "mirror", "#2A3240", disc(d + V(0, 0, 0.03), (0, 0, 1), 0.34, 24))
-    m.add("drum-rim", "body", GREY, torus(d + V(0, 0, 0.3), (0, 0, 1), 0.36, 0.015, 24, 4))
-    m.add("eq-box", "body", WHITE, box((-0.45, -0.45, top + 0.1), (0.3, 0.3, 0.16)))
-    whip(m, V(0.58, -0.58, top), (0.2, -0.2, 1), 0.55)
-    whip(m, V(-0.58, 0.58, -top), (-0.2, 0.2, -1), 0.55)
-    sensor(m, V(0.5, 0.55, top + 0.02), (0, 0.3, 1), r=0.04)
-    # red-capped thrusters on the corners, top and bottom
-    pts = [V(sx * (BX / 2 + 0.02), sy * (BY / 2 - 0.08), sz * (BZ / 2 - 0.05)) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
-    m.add("thruster", "body", RED, merge([box(p, (0.05, 0.05, 0.07)) for p in pts]))
-    ring(m, -BZ / 2, 0.45, 0.08)
-    # THE WINGS: one long undivided panel a side, four rows of cells, on a short arm
+    m.add("structure", "body", DARK, box((0, 0, 0), (B - 0.02, B - 0.02, B - 0.02)))
+    blanket_box(m, "blanket", (0, 0, 0), (B, B, B), FOIL_GOLD, faces="xX", seed=31, cut=0.24, crinkle=0.016, panels=(2, 2))
+    for sy in (-1, 1):
+        radiator(m, V(0, sy * (B / 2 + 0.002), 0), (0, sy, 0), (1, 0, 0), B - 0.06, B - 0.06, col="#DADDE0", nl=4)
+    top = B / 2
+    m.add("deck", "body", "#E2E4E2", box((0, 0, top + 0.004), (B, B, 0.014)))
+    m.add("earth-sensor", "body", GREY, frustum((0.0, 0.0, top + 0.004), (0.0, 0.0, top + 0.12), 0.12, 0.1, 16))
+    m.add("earth-sensor-face", "mirror", "#0B0D10", disc((0.0, 0.0, top + 0.13), (0, 0, 1), 0.08, 16))
+    m.add("dish", "body", WHITE, dish(V(0.4, 0.4, top + 0.2), (0.2, 0.2, 1), 0.22, 0.07, seg=16))
+    m.add("dish-post", "body", GREY, rod((0.4, 0.4, top), (0.4, 0.4, top + 0.2), 0.03, 6))
+    for x, y in ((-0.55, 0.55), (0.55, -0.55)):
+        whip(m, V(x, y, top), (0.2 * (1 if x > 0 else -1), 0.2 * (1 if y > 0 else -1), 1), 0.55)
+    tracker(m, V(-0.45, -0.45, top), (-0.3, -0.4, 1), r=0.045)
+    ring(m, -B / 2 - 0.01, 0.45, 0.1)
+    thrusters(m, [V(sx * 0.6, sy * 0.6, -B / 2 - 0.01) for sx in (-1, 1) for sy in (-1, 1)], (0, 0, -1), r=0.022)
     for s in (-1, 1):
-        x0 = s * BX / 2
-        m.add("sada", "body", DARK, frustum((x0, 0, 0.1), (x0 + s * 0.12, 0, 0.1), 0.07, 0.06, 10))
-        m.add("arm", "body", GREY, rod((x0 + s * 0.12, 0, 0.1), (x0 + s * 0.45, 0, 0.1), 0.025, 6))
-        panel(m, (x0 + s * (0.45 + 1.6), 0, 0.1), (1, 0, 0), (0, 0, -1), 3.2, 0.9, (22, 4), cell_col=CELL)
-    return palette(m, {(None, "#3A3F48"): DARK, (None, "#2A2D33"): DARK, (None, "#2A3240"): DARK})
+        wing(m, s, s * B / 2, 3, 1.0, 1.2, (5, 6), yoke=0.45, gap=0.05)
+    cn_clear.hidden(m)
+    return palette(m, {(None, "#3A3F48"): DARK, (None, "#2A2D33"): DARK, (None, "#2E3238"): DARK, (None, "#1E2025"): DARK, (None, "#9AA1AB"): GREY})
 
 
 if __name__ == "__main__":

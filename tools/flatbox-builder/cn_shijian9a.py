@@ -1,61 +1,39 @@
-"""Shijian-9A (2012), SAST/CAST's technology satellite on the CAST2000 bus (electric propulsion and control tests), drawn from a render.
+"""Shijian-9A (SJ-9A, 2012), a technology satellite on CAST's CAST2000 bus: drawn as A CAST2000 technology satellite, the kind of thing
+and not this exact one, for no picture of the craft was found that this project may follow.
 
-Metres, the app's axes: the Earth face on +Z, the two wings along X, the cells to +Y.
+Metres, the app's axes: +Z the Earth face, the wings along X, the cells to +Y.
 
-PUBLISHED: Gunter's Space Page (sj-9a.htm): "based on the CAST-2000 bus", about 790 kg, a LIPS-200 ion thruster and HET-40 Hall
-thrusters, "2 deployable solar arrays", Earth-observation instruments for technology tests. GCAT (McDowell, CC BY 4.0), 2012-056A:
-SAST, bus CAST-2000, 800 kg, 2.9 m long, 2.5 m across (the launch envelope), 8.6 m span, "Box + 2 Pan".
-READ OFF PICTURES, LOOKED AT ONLY: the render on Gunter's Space Page (sj-9a__1.jpg): a box in gold film, a short wide gold drum
-standing out of one side with a dark round centre and a red ring (the camera's mouth), a white top deck with a few small red and
-white parts, a wing of three pale panels on each side on a thin rod arm.
-OURS (not published): the body 1.4 x 1.3 x 1.5 m, the drum's 0.9 m, the panels 0.95 x 1.3 m, the ion and Hall thrusters' place on
-the anti-Earth end, every small part.
+PUBLISHED: GCAT (McDowell, CC BY 4.0, S38860): maker SAST, bus 'CAST-2000', 800 kg, 2.9 m long, 2.5 m across, 8.6 m over the wings,
+'Box + 2 Pan'. Wikipedia (CC BY-SA, Shijian): optical imaging and environmental monitoring; flew with Shijian-9B.
+THE BUS'S LOOK, LOOKED AT ONLY (all rights reserved; nothing of it is in any file): CNSA's render of Gaofen-1, the CAST2000 platform
+(as for the cast2000-form row): a gold-wrapped box, two wings of three panels on A-frame yokes.
+OURS (not published; no picture followed): the body's 1.7 x 1.5 x 1.4 m (shared CAST2000 bus code, cn_tianhui1.cast2000_bus), three
+1.0 x 1.2 m panels a wing to GCAT's 8.6 m; on the Earth face one camera barrel with its hood and a data horn; every size and place.
 """
 import flib
 from flib import *  # noqa: F401,F403
-from cn_syparts import wing, whip, thrusters, sensor, ring, radiator, WHITE, GREY, DARK
+from cn_tianhui1 import cast2000_bus, WHITE, DARK, GREY, BLACKLENS
+import cn_clear  # noqa: E402
 
 FILE_ID = "shijian-9a"
-BX, BY, BZ = 1.4, 1.3, 1.5
-RED = "#B23A30"
 
 
 def build():
     m = Model(FILE_ID)
-    m.add("structure", "body", DARK, box((0, 0, 0), (BX - 0.02, BY - 0.02, BZ - 0.02)))
-    blanket_box(m, "blanket", (0, 0, 0), (BX, BY, BZ), FOIL_GOLD, faces="xXyYz", seed=31, cut=0.2, crinkle=0.016, panels=(2, 2))
-    top = BZ / 2
-    m.add("deck", "body", WHITE, box((0, 0, top + 0.01), (BX, BY, 0.02)))
-    # the drum out of the -Y side: the camera's mouth
-    d0 = V(0.1, -BY / 2 - 0.02, 0.05)
-    m.add("drum", "foil", FOIL_GOLD[2], frustum(d0, d0 + V(0, -0.45, 0), 0.45, 0.45, 28, caps=False))
-    m.add("drum-face", "body", FOIL_GOLD[1], disc(d0 + V(0, -0.45, 0), (0, -1, 0), 0.45, 28, r_in=0.2))
-    m.add("drum-ring", "body", RED, torus(d0 + V(0, -0.46, 0), (0, -1, 0), 0.2, 0.025, 20, 4))
-    m.add("drum-mouth", "mirror", "#1A2230", disc(d0 + V(0, -0.40, 0), (0, -1, 0), 0.19, 20))
-    m.add("drum-inside", "body", DARK, frustum(d0 + V(0, -0.46, 0), d0 + V(0, -0.40, 0), 0.19, 0.19, 20, caps=False))
-    # the top deck: small red and white parts, a dish, whips
-    m.add("red-box", "body", RED, merge([box(V(x, y, top + 0.07), (0.1, 0.1, 0.1)) for x, y in ((-0.45, 0.4), (0.4, 0.35), (-0.1, -0.4))]))
-    m.add("white-can", "body", WHITE, merge([frustum(V(x, y, top + 0.02), V(x, y, top + 0.2), 0.05, 0.04, 10) for x, y in ((0.0, 0.3), (0.45, -0.35))]))
-    whip(m, V(-0.6, -0.55, top), (-0.2, -0.2, 1), 0.5)
-    whip(m, V(0.6, 0.55, top), (0.2, 0.2, 1), 0.5)
-    sensor(m, V(-0.4, 0.0, top + 0.02), (0, 0, 1), r=0.05)
-    tracker(m, V(0.55, -0.1, top + 0.02), (0.3, -0.3, 1), r=0.04)
-    radiator(m, V(BX / 2 + 0.01, 0, -0.3), (1, 0, 0), (0, 1, 0), 0.9, 0.6, nl=3)
-    # the anti-Earth end: adapter, the ion thruster (a gridded disc) and two Hall thrusters
-    ring(m, -BZ / 2 - 0.01, 0.5, 0.1)
-    ion = V(0.35, 0.3, -BZ / 2 - 0.02)
-    m.add("ion", "body", GREY, frustum(ion, ion + V(0, 0, -0.16), 0.13, 0.13, 16))
-    m.add("ion-grid", "mirror", "#2A3240", disc(ion + V(0, 0, -0.167), (0, 0, -1), 0.11, 16))
-    m.add("hall", "body", "#B9BEC6", merge([frustum(V(x, -0.35, -BZ / 2 - 0.02), V(x, -0.35, -BZ / 2 - 0.1), 0.06, 0.06, 12) for x in (-0.4, 0.4)]))
-    m.add("hall-face", "body", DARK, merge([disc(V(x, -0.35, -BZ / 2 - 0.107), (0, 0, -1), 0.05, 12, r_in=0.02) for x in (-0.4, 0.4)]))
-    thrusters(m, [V(sx * 0.6, sy * 0.55, -BZ / 2 - 0.01) for sx in (-1, 1) for sy in (-1, 1)], (0, 0, -1), r=0.016)
-    # THE WINGS: three pale panels a side on a thin rod arm
-    for s in (-1, 1):
-        x0 = s * BX / 2
-        m.add("arm", "body", GREY, rod((x0, 0, 0.1), (x0 + s * 0.35, 0, 0.1), 0.02, 6))
-        wing(m, s, x0 + s * 0.35, 3, 0.95, 1.3, (6, 8), z=0.1, yoke=0.15, cell_col="#5D6F95", frame_col="#9AA3B2", back_col="#3A3F48", sada_r=0.05)
-    return palette(m, {(None, "#3A3F48"): DARK, (None, "#2E3238"): DARK, (None, "#1E2025"): DARK, (None, "#9AA1AB"): GREY,
-                       (None, "#C5CCD6"): WHITE, (None, "#2A3240"): "#1A2230", (None, "#B9BEC6"): "#9AA3B2"})
+    BX, BY, BZ = 1.7, 1.5, 1.4
+    top = cast2000_bus(m, BX, BY, BZ, panels=3, plen=1.0, pw=1.2, foil=FOIL_GOLD, seed=21, cells=(5, 5))
+    blanket(m, "deck", V(0, 0, top + 0.012), (1, 0, 0), (0, 1, 0), BX, BY, FOIL_SILVER, seed=23, cut=0.22, crinkle=0.01, panels=(2, 2))
+    # the camera: a short wide barrel in black blanket with a white hood ring, off centre
+    c = V(-0.25, 0.1, top)
+    blanket_box(m, "camera", c + V(0, 0, 0.25), (0.62, 0.62, 0.5), FOIL_BLACK, faces="xXyY", seed=25, cut=0.2, crinkle=0.012, panels=(1, 1))
+    m.add("camera-core", "body", DARK, box(c + V(0, 0, 0.25), (0.6, 0.6, 0.5)))
+    m.add("camera-hood", "body", WHITE, frustum(c + V(0, 0, 0.5), c + V(0, 0, 0.66), 0.27, 0.3, 20, caps=False))
+    m.add("camera-mouth", "mirror", BLACKLENS, disc(c + V(0, 0, 0.51), (0, 0, 1), 0.26, 20))
+    tracker(m, V(0.5, -0.55, top), (0.3, -0.5, 1), up=(1, 0, 0), r=0.05, body_col=DARK, baffle_col=WHITE)
+    m.add("xband-horn", "body", WHITE, frustum((0.55, 0.5, top), (0.55, 0.5, top + 0.18), 0.04, 0.08, 12, caps=False))
+    cn_clear.hidden(m)
+    return palette(m, {(None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#9AA1AB"): GREY, (None, "#B9BEC6"): GREY,
+                       (None, "#3A3F48"): DARK, (None, "#33373F"): DARK, (None, "#24272D"): DARK, (None, "#B1B8C1"): "#C3C9D0", (None, "#D1D6DC"): "#C3C9D0"})
 
 
 if __name__ == "__main__":

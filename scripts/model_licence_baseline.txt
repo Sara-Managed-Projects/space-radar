@@ -250,16 +250,9 @@ yunyao-1
 tianping-2-zju
 yunhai-1-form
 yunhai-3-form
-shijian-6-large
-shijian-6-small
-shijian-7
 shiyan-1
 shiyan-3
 chuangxin-1
-shijian-9a
-shijian-9b
-shiyan-5
-shiyan-6
 cn-leo-test-sat-form
 cn-leo-large-test-sat-form
 cn-high-orbit-test-sat-form
