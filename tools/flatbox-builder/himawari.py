@@ -5,7 +5,7 @@ Metres, the app's axes, kept from the first build: the Earth face on +Z, the arr
 
 PUBLISHED (cited in the registry row, unchanged): the deployed craft 5.2 x 8.0 x 5.3 m on the DS-2000 bus; 2.6 kW; the imager AHI on
 an imager bench, the UHF and Ku-band antennas, a star tracker, the Ka-band antenna for the data downlink, the space-environment
-monitor SEDA, one array of two panels (eoPortal; JMA's labelled sketch).
+monitor SEDA, one array of two panels (JMA's leaflet, Wikipedia; JMA's labelled sketch).
 READ OFF PICTURES, LOOKED AT ONLY (JMA's artist's view and labelled sketch on its Himawari page, in no file): a tall box in dark navy
 blanket; the imager's housing with its sunshade on the Earth face beside the white tapered UHF stack, the Ku-band horn and the star
 tracker; pale radiator tiles on the two faces square to the array; a big dark ribbed Ka-band dish on an arm off one side, pointed at

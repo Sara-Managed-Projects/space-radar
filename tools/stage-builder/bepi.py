@@ -124,7 +124,7 @@ def build_mpo():
     m.add("mga-dish", "body", DISH, dish(mga, max_, 0.36, 0.06, seg=18, n=4))
     m.add("lga", "body", DISH, merge([frustum(V(x, y, zz), V(x, y, zz - 0.16), 0.05, 0.1, seg=10) for x, y in ((0.0, -0.4), (-0.3, 0.55))]))
 
-    # THE MAGNETOMETER BOOM: 'The 2.5 m long boom carrying the magnetometer sensors' (eoPortal; ESA's
+    # THE MAGNETOMETER BOOM: 'The 2.5 m long boom carrying the magnetometer sensors' (ESA's news of it; ESA's
     # spacecraft page gives 3.2 m, and this follows the report of its deployment), off the -X face, with the
     # two sensors on it.
     b0, b1 = V(-BX / 2, 0.3, -0.5), V(-BX / 2 - 2.5, 0.3, -0.5)
