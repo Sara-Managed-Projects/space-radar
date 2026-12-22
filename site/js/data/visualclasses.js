@@ -755,6 +755,8 @@ export const VISUAL_CLASSES = [
 "eros-c3",
 "asnaro-1",
 "naos",
+"amos-3",
+"thuraya-4",
 "ds-eo",
 "ds-sar",
 "khayyam",
