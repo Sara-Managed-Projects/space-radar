@@ -319,6 +319,14 @@ const guowangResolve = (record) => {
   return GUOWANG_FILE[row[3]];
 };
 // models-megacon-3: end
+// models-families-6: begin
+// What the routes of the families' sixth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
+const SV1 = { colour: 'satellite', name: 'SuperView-1', made: 'dimensions', axes: 'app' };
+const SHIPIN03 = { colour: 'satellite', name: 'Jilin-1 Shipin-03', made: 'dimensions', axes: 'app' };
+const GUANGPU = { colour: 'satellite', name: 'Jilin-1 Guangpu', made: 'dimensions', axes: 'app' };
+const TIANQI8 = { colour: 'satellite', name: 'Tianqi (7 to 15 drawing)', made: 'dimensions', axes: 'app' };
+const TIANQI6 = { colour: 'satellite', name: 'Tianqi-6', made: 'dimensions', axes: 'app' };
+// models-families-6: end
 
 // 0078 r14-m2: begin
 // Six communications craft by catalogue number (public #1121 to #1123, #1154 to #1156), written compactly because `realmodels.js` is read at boot and every route is the same six
@@ -449,6 +457,13 @@ export const REAL_MODELS = {
     ...FAM('gaofen-8.glb', GF8, '', [[40701, 'GAOFEN-8']]),
     ...FAM('gaofen-dm.glb', GFDM, '', [[45856, 'GAOFEN DUOMO (GFDM)']]),
     // models-families-5: end
+    // models-families-6: begin
+    ...FAM('superview-1.glb', SV1, '', [[43099, 'SUPERVIEW-1 03']]),
+    ...FAM('jilin1-shipin03.glb', SHIPIN03, '', [[41914, 'JILIN-1 03']]),
+    ...FAM('jilin1-guangpu.glb', GUANGPU, 'JILIN-1 ', [[43943, '09'], [43946, '10']]),
+    ...FAM('tianqi-8.glb', TIANQI8, 'TIANQI-1', [[48864, '4'], [49027, '5']]),
+    ...FAM('tianqi-6.glb', TIANQI6, '', [[46810, 'TIANQI-6']]),
+    // models-families-6: end
     // 0078 r14-m2: begin
     // thuraya (public #1123): 2 craft by number, from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('thuraya.glb', 'THURAYA', 'Thuraya', [[27825, '-2'], [32404, '-3']]),

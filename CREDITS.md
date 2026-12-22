@@ -1297,6 +1297,19 @@ ours; each row in `registry/models.yaml` says so. Every picture was LOOKED AT ON
 | `gaofen-6.glb` | Gaofen 6: a gold box, a camera housing on the deck, two wings of three panels (from an engineering drawing; colours ours) | the picture as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-6.htm>), looked at only; 1 064 kg | ours; facts quoted |
 | `gaofen-8.glb` | Gaofen 8: a yellow box, a grey telescope housing, a red-brown dish, two wings of three panels | the picture as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-8.htm>), looked at only; about 2 400 kg | ours; facts quoted |
 | `gaofen-dm.glb` | Gaofen Duomo: a yellow-green box of units on a grey drum with three legs, two wings of three panels | the picture as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gf-dm.htm>), looked at only; about 2 400 kg | ours; facts quoted |
+### The families' sixth pass (2026-12-21, forge #174)
+
+Five new files for the single craft of the families that the earlier passes left out because they look different, built in code
+(`tools/flatbox-builder/`) from published masses and the pictures Gunter's Space Page prints. No dimensions are published, so every
+size is ours; each row in `registry/models.yaml` says so. Every picture was LOOKED AT ONLY; no picture is in any file.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `superview-1.glb` | SuperView-1 03: a yellow-gold box, a black camera barrel, a white dome, two wings of two panels | CAST's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/gaojing-1.htm>), looked at only; 560 kg | ours; facts quoted |
+| `jilin1-shipin03.glb` | Jilin-1 Shipin-03: a white box, a face of cells with a narrow panel out each side, a ribbed camera barrel, a red dish | Chang Guang's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/jilin-1-shipin-03.htm>), looked at only; 165 kg | ours; facts quoted |
+| `jilin1-guangpu.glb` | Jilin-1 Guangpu-01 and 02 (JILIN-1 09, 10): a flat box under a deck of cells, two yellow camera housings | Chang Guang's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/jilin-1-guanpu-01.htm>), looked at only; 95 kg | ours; facts quoted |
+| `tianqi-8.glb` | Tianqi 14 and 15: a half-dark box, an amber deck, two square panels on arms | an engineering drawing as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/tianqi-8.htm>), looked at only; about 50 kg | ours; facts quoted |
+| `tianqi-6.glb` | Tianqi 6: an L of two gold boxes with green circuit-board cell panels | a photograph as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/tianqi-6.htm>), looked at only; 50 kg | ours; facts quoted |
 
 **Credit line:**
 `3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`

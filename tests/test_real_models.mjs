@@ -845,6 +845,12 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }
+  // the families' sixth pass (forge #174): the single craft that look different from their family's file
+  for (const [norad, name, file] of [[43099, 'SUPERVIEW-1 03', 'superview-1.glb'], [41914, 'JILIN-1 03', 'jilin1-shipin03.glb'], [43946, 'JILIN-1 10', 'jilin1-guangpu.glb'],
+    [48864, 'TIANQI-14', 'tianqi-8.glb'], [49027, 'TIANQI-15', 'tianqi-8.glb'], [46810, 'TIANQI-6', 'tianqi-6.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
+  }
   // the families' first pass (forge #174): each family's own file, by catalogue number; the HawkEye Pathfinder keeps its own, OG1 has none
   for (const [norad, name, file] of [[47505, 'HAWK-2A', 'hawkeye360-defiant.glb'], [101146, 'HAWK-16A', 'hawkeye360-defiant.glb'], [43765, 'HAWK-A', 'hawkeye360-block1.glb'],
     [43890, 'GRUS-1A', 'grus-1.glb'], [64579, 'GRUS-3ALPHA', 'grus-3.glb'], [69919, 'GRUS-3D', 'grus-3.glb'], [41189, 'ORBCOMM FM116', 'orbcomm-og2.glb'],
@@ -860,7 +866,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }
   for (const [norad, name, file] of [[46810, 'TIANQI-6', 'tianqi.glb'], [41914, 'JILIN-1 03', 'jilin1-shipin.glb']]) {
-    check(!(realModelFor(sat(norad, name)) || {}).file?.startsWith(file.replace('.glb', '')), `${name}, another build, does not wear ${file}`);
+    check((realModelFor(sat(norad, name)) || {}).file !== file, `${name}, another build, does not wear ${file}`);
   }
   // models-megacon-1 (internal #75, #886): every KUIPER-n wears kuiper.glb, made from the maker's renders; the prototypes' KUIPERSAT does not match
   for (const [norad, name, year] of [[63724, 'KUIPER-00008', 2025], [64000, 'KUIPER-00120', 2025], [101300, 'KUIPER-00726', 2026]]) {
