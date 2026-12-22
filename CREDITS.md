@@ -2398,6 +2398,29 @@ references)`; `3D model: built by Space Radar from ISRO's published dimensions a
 `3D model: built by Space Radar from ESA's and Avio's published dimensions and public pictures (built from public references)`.
 None of the makers endorses this work.
 <!-- internal #409, batch 5: end -->
+<!-- internal #409, batch 6: begin -->
+## 3c-launchers-6. Nine more launchers: Japan, Korea and China's small and new rockets (2026-12-22)
+
+Internal issue #409, sixth batch. Nine files built by Space Radar in code (`tools/launch-builder/asia_more.py`, on the batch 2
+builders). The pictures listed in each row of `registry/models.yaml` were looked at only; none was traced, copied or shipped.
+Built from public references. Epsilon S has not flown: it is built from JAXA's own drawing and figures, and its row says so.
+No lettering, flag or logo is drawn.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `epsilon-s-launch.glb` | Epsilon S: the SRB-3 first stage, the exposed upper stages, the short fairing (not yet flown) | JAXA's figures and its side drawing; Commons photographs by 海人 (CC BY-SA 4.0) and Blervis (CC BY 4.0) | 42 KB |
+| `kuaizhou-1a-launch.glb` | Kuaizhou-1A: three solid stages and the liquid fourth under a short fairing, the dark green bands | Wikipedia's figures; China News Service's photograph (CC BY 4.0) | 39 KB |
+| `kuaizhou-11-launch.glb` | Kuaizhou-11: the 2.2 m solid stages, the grey band, the fairing and its nose spike | China Daily's and Wikipedia's figures; China News Service's photograph (CC BY 4.0) | 36 KB |
+| `ceres-1-launch.glb` | Ceres-1: four stages on 1.4 m, the red bands, the small base fins | Wikipedia's figures; China News Service's photograph (CC BY 4.0) | 39 KB |
+| `zhuque-2-launch.glb` | Zhuque-2: four TQ-12 and four fins, the side fairings, the inline fairing | Wikipedia's and Launch Library 2's figures; Shujianyang's render (CC BY-SA 4.0) | 62 KB |
+| `zhuque-2e-launch.glb` | Zhuque-2E: the 4.2 m fairing on its boat-tail, the ribbed interstage | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) | 73 KB |
+| `long-march-5b-launch.glb` | Long March 5B: the Long March 5 core and boosters under the long 5.2 m fairing, no second stage | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0); the Long March 5 file's own sources | 153 KB |
+| `long-march-12a-launch.glb` | Long March 12A: seven engines, four stowed legs and T-tail fins, the interstage fins, the 4.2 m fairing | Wikipedia's figures; China Daily's launch photograph, looked at only | 88 KB |
+| `nuri-launch.glb` | Nuri (KSLV-II): four KRE-075, the 3.5 m first stage stepping to 2.6 m, the interstage pods | Wikipedia's figures; a replica photographed by ImpMK (CC0) and KARI's renders (KOGL Type 1) | 70 KB |
+
+**Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
+with JAXA and IHI Aerospace, ExPace, Galactic Energy, LandSpace, CALT, SAST and KARI as the makers. None of them endorses this work.
+<!-- internal #409, batch 6: end -->
 
 <!-- models/cn-gov: begin -->
 ## 3c-cn-gov. Chinese government, science and experimental satellites built in code (2026-12-21)

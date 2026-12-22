@@ -9,7 +9,7 @@ export PATH=$HOME/space-radar-handoff/seed/bin:$PATH
 : "${GLTFKIT:?set GLTFKIT to a directory whose node_modules holds @gltf-transform/core, extensions, functions and meshoptimizer}"
 OUT="${OUT:-$HERE/out}"
 mkdir -p "$OUT"
-for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long-march-2c long-march-2d long-march-3b ariane-62 ariane-64 vulcan-vc2s vulcan-vc4s h3-22 h3-30 soyuz-2-fregat vulcan-vc4l ariane-62-block-2 ariane-64-block-2 h3-24 long-march-4b long-march-2f long-march-6a long-march-6c long-march-8a long-march-12 atlas-v-n22 atlas-v-551 pslv-xl pslv-ca lvm3 gslv-mk2 sslv vega-c}; do
+for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long-march-2c long-march-2d long-march-3b ariane-62 ariane-64 vulcan-vc2s vulcan-vc4s h3-22 h3-30 soyuz-2-fregat vulcan-vc4l ariane-62-block-2 ariane-64-block-2 h3-24 epsilon-s kuaizhou-1a kuaizhou-11 ceres-1 zhuque-2 zhuque-2e long-march-5b long-march-12a nuri long-march-4b long-march-2f long-march-6a long-march-6c long-march-8a long-march-12 atlas-v-n22 atlas-v-551 pslv-xl pslv-ca lvm3 gslv-mk2 sslv vega-c}; do
   case $m in
     falcon9) py=falcon.py; id=falcon9-launch ;;
     falcon-heavy) py=falcon.py; id=falcon-heavy-launch ;;
@@ -45,6 +45,15 @@ for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long
     gslv-mk2) py=isro.py; id=gslv-mk2-launch ;;
     sslv) py=isro.py; id=sslv-launch ;;
     vega-c) py=vega.py; id=vega-c-launch ;;
+    epsilon-s) py=asia_more.py; id=epsilon-s-launch ;;
+    kuaizhou-1a) py=asia_more.py; id=kuaizhou-1a-launch ;;
+    kuaizhou-11) py=asia_more.py; id=kuaizhou-11-launch ;;
+    ceres-1) py=asia_more.py; id=ceres-1-launch ;;
+    zhuque-2) py=asia_more.py; id=zhuque-2-launch ;;
+    zhuque-2e) py=asia_more.py; id=zhuque-2e-launch ;;
+    long-march-5b) py=asia_more.py; id=long-march-5b-launch ;;
+    long-march-12a) py=asia_more.py; id=long-march-12a-launch ;;
+    nuri) py=asia_more.py; id=nuri-launch ;;
     *) echo "unknown rocket $m" >&2; exit 2 ;;
   esac
   python3 "$HERE/$py" "$OUT" "$m"

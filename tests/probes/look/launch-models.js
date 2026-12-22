@@ -29,6 +29,9 @@ const THIRD = ['vulcan-vc2s-launch', 'vulcan-vc4s-launch', 'vulcan-vc4l-launch',
 const FOURTH = ['long-march-4b-launch', 'long-march-2f-launch', 'long-march-6a-launch', 'long-march-6c-launch', 'long-march-8a-launch', 'long-march-12-launch'];
 const FIFTH = ['atlas-v-n22-launch', 'atlas-v-551-launch', 'pslv-xl-launch', 'pslv-ca-launch', 'lvm3-launch', 'gslv-mk2-launch', 'sslv-launch', 'vega-c-launch'];
 const MODELS = want === 'sheets5' ? FIFTH : want === 'sheets4' ? FOURTH : want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2), FOURTH, FIFTH);
+// `-f subject=sheets6`: the sixth batch (internal #409): Epsilon S, Kuaizhou-1A and -11, Ceres-1, Zhuque-2 and -2E, Long March 5B and 12A, Nuri.
+const SIXTH = ['epsilon-s-launch', 'kuaizhou-1a-launch', 'kuaizhou-11-launch', 'ceres-1-launch', 'zhuque-2-launch', 'zhuque-2e-launch', 'long-march-5b-launch', 'long-march-12a-launch', 'nuri-launch'];
+const MODELS = want === 'sheets6' ? SIXTH : want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2), SIXTH);
 
 if (want !== 'map' && want !== 'pad' && want !== 'liftoff') {
   try {
@@ -97,7 +100,7 @@ if (want !== 'map' && want !== 'pad' && want !== 'liftoff') {
   } catch (e) { out.problems.push('sheets: ' + (e && e.stack || e)); }
 }
 
-if (want !== 'sheets' && want !== 'sheets2' && want !== 'sheets3' && want !== 'sheets4' && want !== 'sheets5' && want !== 'pad' && want !== 'liftoff') {
+if (want !== 'sheets' && want !== 'sheets2' && want !== 'sheets3' && want !== 'sheets6' 'sheets4' && want !== 'sheets5' && want !== 'pad' && want !== 'liftoff') {
   try {
     const RM = await import(urlOf('./js/scene/realmodels.js'));
     sr.setLayerOn('launches', true);
