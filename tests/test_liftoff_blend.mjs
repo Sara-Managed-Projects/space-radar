@@ -62,6 +62,55 @@ check(H.blendScale(0, early, 0.3) === early && H.blendScale(trueS, 0, 0.3) === t
   check(H.climbCap(0, reach, d, h, f) === Infinity && H.climbCap(330, reach, 0, h, f) === Infinity, 'no band or no distance known: no cap');
 }
 
+// 2d. Its name clears the stack: placed from the drawn middle (heroes.padLift), not from its foot on the place (ui/labels.js).
+{
+  const L = await import(pathToFileURL(join(ROOT, 'site/js/ui/labels.js')).href);
+  const foot = 600, tall = 280, top = foot - tall, bw = 180, bh = 40; // a 280 px stack on a 390 x 844 phone, as at T0 (look run 50927517961)
+  const at = (y) => L.placeLabel({ x: 195, y, r: tall / 2 }, bw, bh, 390, 844);
+  const boxBottom = (p) => p.y - 1.4 * bh + bh;
+  const mid = at(foot - tall / 2), old = at(foot);
+  check(mid.side === 'above' && boxBottom(mid) <= top - L.LABEL_MODEL_GAP + 1e-9, `from the middle: above the nose with a margin (box ends ${boxBottom(mid).toFixed(0)} px, nose at ${top})`);
+  check(boxBottom(old) > top, 'from the foot, as before: across the stack');
+  const lsrc = read('site/js/ui/labels.js');
+  check(/const lift = ctx\.heroes && typeof ctx\.heroes\.padLift === 'function' \? ctx\.heroes\.padLift\(record\.id\) : null;\s+if \(lift > 0\) pos\.addScaledVector\(camera\.up, lift\);/.test(lsrc), 'labels.js lifts the anchor by padLift, along the camera up padAim uses');
+  check(lsrc.indexOf('pos.addScaledVector(camera.up, lift)') < lsrc.indexOf('pos.project(camera)'), 'before it is projected');
+}
+
+// 2e. The tag (ui/hud.js) goes beside the drawn stack, wrapped to the free side when it would not fit whole, not across it.
+{
+  const U = await import(pathToFileURL(join(ROOT, 'site/js/ui/hud.js')).href);
+  const vw = 390, vh = 844, area = { left: 0, top: 110, right: 390, bottom: 440 }; // a phone: the top bar above, the card's sheet below
+  const px = { x: 195, y: 275 }, stack = { w: 14, h: 245 }, tag = { w: 205, h: 66 }; // T+10 at 390 (look run 50927517961)
+  const wrap = U.besideWidth(px, stack.w / 2, vw, U.LEADER_PX, U.EDGE_PX, area);
+  check(wrap >= U.TAG_BESIDE_MIN_PX && wrap < tag.w, `the three lines wrap to the free side, ${wrap} px`);
+  const wrapped = { w: wrap, h: 2 * tag.h };
+  const p = U.tagPlacement(px, stack, wrapped, vw, vh, U.LEADER_PX, U.EDGE_PX, area);
+  const nudged = U.tagPlacement({ x: px.x + 0.5, y: px.y }, { w: stack.w + 0.6, h: stack.h }, wrapped, vw, vh, U.LEADER_PX, U.EDGE_PX, area);
+  check(nudged.side === p.side, 'still beside it when the stack has moved half a pixel since the width was measured');
+  const clearX = p.side === 'right' ? p.x >= px.x + stack.w / 2 : p.x + wrapped.w <= px.x - stack.w / 2;
+  check((p.side === 'right' || p.side === 'left') && clearX, `beside the stack (${p.side}, x ${p.x.toFixed(0)}), not across it`);
+  check(p.vert === 'mid' && Math.abs(p.y + wrapped.h / 2 - px.y) < 1e-9, 'level with the stack\'s middle');
+  check(/\.sr-tag\[data-wrap\] \{\s+box-sizing: border-box;/.test(read('site/css/ui.css')), 'its padding inside the wrapped width, or it overruns the side by it');
+  const square = U.tagPlacement(px, stack.h, tag, vw, vh, U.LEADER_PX, U.EDGE_PX, area);
+  check(square.side === 'centre', 'as before, round a square as tall as the stack: no side fits, so centred over it');
+  check(U.besideWidth({ x: 195 }, 150, vw) === 0, 'no side worth wrapping to: 0, placed as before');
+  check(U.tagPlacement(px, 40, tag, 1440, 900).x === U.tagPlacement(px, { w: 40, h: 40 }, tag, 1440, 900).x, 'a square box as a number or as { w, h }: the same');
+  // On a phone openArea reads the Back button (left) and the top bar's icons (right) as rails: beside the middle the whole width counts.
+  const railed = { left: 94, top: 110, right: 280, bottom: 440 };
+  check(U.besideWidth(px, stack.w / 2, vw, U.LEADER_PX, U.EDGE_PX, railed) === 0, 'within the railed area no side is free (look run 50935864029)');
+  const wide = { left: 0, right: vw, top: railed.top, bottom: railed.bottom };
+  check(U.besideWidth(px, stack.w / 2, vw, U.LEADER_PX, U.EDGE_PX, wide) === wrap, 'the whole width beside the middle: the same wrap');
+  const panelsHere = [{ left: 14, top: 116, right: 94, bottom: 160 }, { left: 0, top: 440, right: 390, bottom: 844 }];
+  check(!U.underPanel(p, wrapped, panelsHere), 'and that place is under no panel');
+  check(U.underPanel({ x: 20, y: 120 }, wrapped, panelsHere), 'a place under the Back button is seen as under it');
+  const hsrc = read('site/js/ui/hud.js');
+  check(/panels = rects\.filter\(\(k\) => k\.right - k\.left < 0\.9 \* vw\);/.test(hsrc), 'checked against the narrow panels only: a phone\'s sheet spans the view and is in the area already (look run 50984738182)');
+  check(/if \(!place \|\| place\.side === 'centre' \|\| underPanel\(place, tagSize, panels\)\) place = tagPlacement\(px, stack \|\| \(framing \? side : 0\)/.test(hsrc), 'not beside it: placed as before');
+  check(/if \(pad\) _p\.addScaledVector\(cam\.up, lift\);/.test(hsrc) && hsrc.indexOf('if (pad) _p.addScaledVector') < hsrc.indexOf('_view.copy(_p)'), 'the box and the tag from the stack middle, before the projection');
+  check(/place = stack \? tagPlacement\(px, stack, tagSize, vw, vh, LEADER_PX, EDGE_PX, wide\) : null;/.test(hsrc), 'the tag placed round the drawn stack');
+  check(/\.sr-tag\[data-wrap\] \{[^}]*white-space: normal;/.test(read('site/css/ui.css')), 'the stylesheet lets a wrapped tag wrap');
+}
+
 // 3. Wired.
 const src = read('site/js/scene/heroes.js');
 check(/entry\.climbK = !entry\.pad \|\| entry\.onPad \? 0 : c\.p && c\.p\.phase === 'ascent' && placeMod \? placeMod\.liftoffShare\(\(tMs - c\.record\.ascent\.t0Ms\) \/ 1000\) : 1;/.test(src), 'the share from the launch\'s own t0, only for a launch that stood on its pad');

@@ -920,6 +920,8 @@ export function createHeroes(scene, ctx) {
         entry.pad = !!real.standsOnPad && entry.spanUnits > 0;
         entry.footY = entry.pad ? _spanBox.min.y : 0;
         entry.midY = entry.pad ? (_spanBox.min.y + _spanBox.max.y) / 2 : 0;
+        entry.halfW = entry.pad ? Math.max(-_spanBox.min.x, _spanBox.max.x, -_spanBox.min.z, _spanBox.max.z) : 0; // ui/labels.js, beside it
+        entry.halfH = entry.pad ? (_spanBox.max.y - _spanBox.min.y) / 2 : 0;
         // MEASURED BEFORE THE SCALE IS COPIED ON. unitReachOf() walks world matrices, so asking it
         // after the line below would return a reach already multiplied by the drawn scale -- and
         // the clearance cap would then be computed from a number in the wrong units entirely.
@@ -1466,6 +1468,8 @@ export function createHeroes(scene, ctx) {
      */
     /** How far over its record's place the drawn middle of a launch on or just off its pad is (main.js padAim); 0 once it has climbed to the pixel rule; null: not drawn. */
     padLift(id) { const e = live.get(id); return e && e.pad && e.obj ? e.mid || 0 : null; },
+    /** A launch met low's drawn half width and half height, scene units, while padLift is above 0 (ui/labels.js names it beside the stack); null otherwise. */
+    padBox(id) { const e = live.get(id); return e && e.pad && e.obj && e.mid > 0 ? { halfW: e.halfW * e.obj.scale.x, halfH: e.halfH * e.obj.scale.x } : null; },
     /** Does this record's route ask to be met low (realmodels.js `arrive`)? Asked before the flight, so nothing else waits. */
     wantsLowArrival(record) {
       // A launch only while still on its pad: siteplace.js onPadNow's rule, inline, as this is asked before that module is fetched.
