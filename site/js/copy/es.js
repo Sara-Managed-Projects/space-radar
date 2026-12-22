@@ -2234,7 +2234,7 @@ export const COPY = {
       ],
       [
         "Un mapa sobre un modelo",
-        "Los planetas y las lunas son globos que llevan mapas hechos con imágenes de naves, algunos suavizados por un artista. Las naves son modelos 3D, la mayoría a partir de archivos publicados por la NASA. La luz que reciben se calcula para el momento mostrado."
+        "Los planetas y las lunas son globos que llevan mapas hechos con imágenes de naves, algunos suavizados por un artista. Las naves son modelos 3D: los archivos publicados por la NASA cuando existen, y modelos nuestros hechos a partir de medidas e imágenes publicadas. Cada tarjeta dice cuál. La luz que reciben se calcula para el momento mostrado."
       ],
       [
         "Una recreación artística",
