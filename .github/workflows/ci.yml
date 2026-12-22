@@ -926,6 +926,8 @@ jobs:
         run: node tests/test_stages_d7.mjs
       - name: Five far craft of batch layers-2 (TGO, Euclid, Chandrayaan-2, Danuri, MMX) on their Horizons numbers, at their cited sizes, flown by their rows' laws
         run: node tests/test_deepcraft_l2.mjs
+      - name: The spent stages of collection D8 (the liquid upper stages that wore the D7 size-class forms) on their own files at their rows' lengths, matched by GCAT, LIJIAN-2 R/B 101282 on the medium liquid form as its second stage, no number on two lists
+        run: node tests/test_stages_d8.mjs
       # Round three, package 5 (2026-10-07): the passport and the home's first line.
       - name: The passport, kept in this browser only (spec 0041, public #240)
         run: node tests/test_passport.mjs

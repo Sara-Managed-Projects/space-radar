@@ -178,7 +178,7 @@ jobs:
           for sid, row in sorted(idx.get("snapshots", {}).items()):
               size = row.get("bytes") if isinstance(row, dict) else None
               # D1 and D2 (debris): the debris and stage probes photograph REAL catalogued fragments and rocket bodies, which the debris field reads from CelesTrak's whole catalogue (6.8 MB).
-              if os.environ.get("PROBE") in ("debris-d1", "stages-d2", "stages-d3", "stages-d4", "stages-d5", "stages-d6", "stages-d7") and sid == "celestrak-satcat" and isinstance(size, int) and size <= 12_000_000:
+              if os.environ.get("PROBE") in ("debris-d1", "stages-d2", "stages-d3", "stages-d4", "stages-d5", "stages-d6", "stages-d7", "stages-d8") and sid == "celestrak-satcat" and isinstance(size, int) and size <= 12_000_000:
                   try:
                       open(dest + sid + ".json", "wb").write(get(sid + ".json", 180)); print(f"saved  {sid} ({size} B, for the debris probe)")
                   except Exception as e:

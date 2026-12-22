@@ -1160,14 +1160,17 @@ export const STAGES = [
   ['kick-small-form', 'a Burner IIA second stage (Star 26B; form, its size is not published)', 'form', 1, '4ac 9o ac e8 bz 5d b9', 1],
   // the small solid motors GCAT names Star 13, 17, 24 or 27, SVM, MAGE 1, Shanxi AKM, FW-5, Waxwing, KM, Rubis, the Vanguard and ATS kick motors, the Qaem-100, Chollima-1 and Hyunmoo SLV upper stages and a CANYON apogee motor: the kind of thing
   ['kick-small-form', 'a small solid kick motor', '', 1, 'c 4 1dp 5w e8 3y b 5f 1xy 56 1le qg 49 1 1x wo sm q6 1ht 4i 11l 17 3n ad 3cs 3q 9o 1 1 y 2 3h 2i no a2 no ba 1et 76 l9 2c 1kf t dc hu 2wi 1p 1k 3if 1rt 2ac 4k bi0 2s 8t wf u6', 1],
-  // the large liquid stages GCAT names Long March 5 and 10B Stage 2, Centaur V, ICPS, Ariane 6 ULPM and H3 Stage 2: the kind of thing
-  ['liquid-large-form', 'a large liquid upper stage', '', 1, 'zg0 6f6 3c5 4p 7h 2z4 1rh 1jj 1u ev 1pg ndl 78 g3', 1],
+  // the large liquid stages GCAT names the SLS ICPS and Long March 10B Stage 2 (the Long March 5 and H3 second stages, the Centaur V and the
+  // Ariane 6 ULPM have their own files since collection D8): the kind of thing
+  ['liquid-large-form', 'a large liquid upper stage', '', 1, '15v6 c4k', 1],
   // CZ-12B R/B that GCAT names CZ-12B Stage 2
   ['liquid-medium-form', 'a Long March 12B second stage (form; its size is not published)', 'form', 1, '1hhr', 1],
-  // the medium liquid stages GCAT names H-I Stage 2 (LE-5), Zhuque-2E, Long March 6C and Lijian-2 Stage 2: the kind of thing
-  ['liquid-medium-form', 'a medium liquid upper stage', '', 1, 'ft7 11ue nvb mi 6s', 1],
-  // the small liquid stages GCAT names Falcon 1, Firefly Alpha and Electron Stage 2, KSLV-II and Long March 6 Stage 3, AVUM and Volga: the kind of thing
-  ['liquid-small-form', 'a small liquid upper stage', '', 1, 'rgb 3y7 35i 39r 12 ba 2n9 2z2 2o4 22v 2we 14p hg out 81 3k 85', 1],
+  // the medium liquid stages GCAT names H-I Stage 2 (LE-5), Zhuque-2E and Long March 6C Stage 2 (the Lijian-2 second stage has its own row
+  // in collection D8): the kind of thing
+  ['liquid-medium-form', 'a medium liquid upper stage', '', 1, 'ft7 11ue nvb ta', 1],
+  // the small liquid stages GCAT names Falcon 1 Stage 2, Long March 6 Stage 3 and Volga (the Electron and Firefly Alpha second stages, the KSLV-II
+  // third stage and the AVUM have their own files since collection D8): the kind of thing
+  ['liquid-small-form', 'a small liquid upper stage', '', 1, 'rgb 73p 39r 12 aok 4ij', 1],
   // the bodies GCAT names a payload, subsatellite, attached experiment, piece of debris or a spurious or unidentified entry: the kind of thing
   ['small-piece-form', 'a small object catalogued as a rocket body', '', 1, 'bu 8d 1qc 196 5h 4sk lu 3y6 p20 7b2 204 1ff 96 26g', 1],
   // SL-12 R/B(AUX MOTOR) that GCAT names SOZ
@@ -1177,6 +1180,32 @@ export const STAGES = [
   // YZ-1, YZ-1S and YZ-2 R/B that GCAT names Yuanzheng
   ['yz-form', 'a Yuanzheng upper stage (form; its size is not published)', 'form', 1, 'vfz fp ek 2h tu 2y 2t 12 9c l k p 1m n8 6z 1z an2 1ae nv 454', 1],
   // models-families-19: end
+  // collection D7: end
+  // collection D8 (models/layers-13, 22 Dec 2026): begin -- the same form; the liquid upper stages that wore the D7 size-class forms
+  // (liquid-small-form, liquid-large-form) on their own files, built from published dimensions (tools/stage-builder/stages_d8.py), and the
+  // Lijian-2 R/B on a row of its own. Lists from CelesTrak's satellite catalogue of 20 Dec 2026, each number matched to its stage by GCAT
+  // (satcat.tsv and satcat100k.tsv of 2026-12-22). tests/test_stages_d8.mjs holds them, and no number is on two lists.
+  // VULCAN CENTAUR R/B that GCAT names Centaur V-001, -003 and -005 (bus Centaur V; V-001 is in solar orbit by GCAT, CelesTrak still lists it)
+  ['centaur-v', 'a Vulcan upper stage (Centaur V)', 'dimensions', 0, '19c0 4y2 208', 1],
+  // ARIANE 6 R/B that GCAT names Ariane 60nn ULPM (bus ULPM)
+  ['ariane6-ulpm', 'an Ariane 6 upper stage (ULPM)', 'dimensions', 0, '1ftl pqy', 1],
+  // H3 R/B that GCAT names H3 Fn Stage 2 (F10's is in solar orbit by GCAT, CelesTrak still lists it)
+  ['h3-stage2', 'an H3 second stage', 'dimensions', 0, '1cil suq nb', 1],
+  // CZ-5 R/B that GCAT names CZ-5 Yn Stage 2 (bus CZ-5 H5-2; Y4's, of Tianwen-1, is in solar orbit by GCAT, CelesTrak still lists it)
+  ['cz5-stage2', 'a Long March 5 second stage', 'dimensions', 0, 'zg0 9rb c6 6by', 1],
+  // ELECTRON R/B that GCAT names Electron nn Stage 2 (bus Electron St2)
+  ['electron-stage2', 'an Electron second stage', 'dimensions', 0, '264q 3k 85', 1],
+  // FIREFLY ALPHA R/B that GCAT names Alpha FLTA00n Stage 2 (bus Firefly A2)
+  ['firefly-alpha-stage2', 'a Firefly Alpha second stage', 'dimensions', 0, '1agi 63y', 1],
+  // KSLV-II R/B that GCAT names KSLV-II No. n Stage 3
+  ['nuri-stage3', 'a Nuri third stage (KSLV-II)', 'dimensions', 0, '14tc 2z2 7nd qgy', 1],
+  // AVUM R/B that GCAT names Vega AVUM VVnn (bus AVUM)
+  ['vega-avum', 'a Vega fourth stage (AVUM)', 'dimensions', 0, 'vei 6rl', 1],
+  // LIJIAN-2 R/B 101282, which GCAT names Lijian-2 Stage 2 (piece 2026-248B, type R2) in a 529 x 790 km orbit: the second stage, 3.35 m across
+  // with one YF-102V (Wikipedia 'Kinetica-2'), whose length is not published. GCAT's 26 m, 3.4 m and 17 t and its bus 'LK-2 S1' are the
+  // first stage's entry; a first stage cannot reach orbit, so the medium liquid form, 3.35 m across, stands in for the second stage
+  ['liquid-medium-form', 'a Lijian-2 second stage (form; its size is not published)', 'form', 1, '265e', 1],
+  // collection D8: end
 ];
 
 // layers-12: begin -- LAUNCH LIBRARY'S PADS WITH A FILE OF THEIR OWN (layer ground-sites; data/parsers.js names each `pad-ll2-<LL2 id>`). They
