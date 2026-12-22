@@ -622,6 +622,8 @@ export const VISUAL_CLASSES = [
 "sda-t0-york",
 "saudisat-5",
 "gnomes-v2",
+"nrl-calsphere",
+"nrl-calsphere-white",
 "smallsat-box-s",
 "smallsat-box-m",
 "smallsat-box-l",

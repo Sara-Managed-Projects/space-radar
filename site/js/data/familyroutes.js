@@ -109,6 +109,10 @@ export const FAMILIES = [
   ['saudisat-5', "a SaudiSat 5", 'form', 1, 'xtj 2'],
   // PlanetiQ's second-generation radio-occultation craft on a Muon Space bus (October 2026); no sizes are published, so the scale is ours
   ['gnomes-v2', "a second-generation GNOMES", 'form', 1, '25ux 66'],
+  // the US Naval Research Laboratory's 14-inch (0.356 m) calibration spheres of 1964-67: GCAT bus 'NRL 14"' (OPS 5712 P/L 160 and SURCAL 159 with GCAT's '?'; GCAT gives P/L 160 0.5 m); NSSDCA: 14-inch spheres, 1 to 10 kg; Zimmer et al. (AMOS 2018): Calsphere 2 is a 0.355 m bare aluminium sphere, still shiny. No photograph of a Calsphere is public, and the finish of Tempsat 1, SURCAL 159 and P/L 160 is not published
+  ['nrl-calsphere', "a 14-inch NRL calibration sphere", 'form', 1, 'p0 2 gy 10i 1a'],
+  // NSSDCA describes Calsphere 4A (1965-065H) as 'a white, 14-inch diameter sphere', 2 kg; GCAT bus 'NRL 14"', 'Sphere'. No photograph
+  ['nrl-calsphere-white', "a white 14-inch NRL calibration sphere", 'form', 1, '168'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
   ['smallsat-box-s', "a small box-shaped satellite", null, 1, 'fru 1u7 29g yn 50f 3cm yq 98 gl 1f 1c t4 h5 12y 1 1 1 14 u5 1ol 1dd 87t 10n 16h px 1er j 23g 1u6 7r g 1 n9q mc 16 3'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
