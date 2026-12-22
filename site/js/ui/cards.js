@@ -46,7 +46,7 @@ import {
  article, typeWords, NAKED_EYE_LIMIT } from '../copy/en.js';
 import '../copy/en.later.js';
 import { sizeClause, lapClause } from './moonfacts.js'; // 0079 a3
-import { realModelFor, padVehicleShown } from '../scene/realmodels.js';
+import { realModelFor, padVehicleShown, familyRoutesIn, wantFamilyRoutes } from '../scene/realmodels.js';
 import '../scene/sourcedtables.js'; // b200-s5-ci: the sourced bus and CubeSat routes, before the first card
 import { MODEL_FRAMES } from '../data/modelframes.js';
 import { lawFor, ruleKey } from '../scene/attitude.js';
@@ -1537,12 +1537,22 @@ export function attitudeLine(record) {
 }
 
 /** A site met low by day at its real size stands on ground made here, not seen (scene/siteplace.js, public #1726): the card says so. */
-export function sitePlaceLine(record) {
-  if (klassOf(record) !== 'site' || record.frame !== 'earth-fixed') return null;
+export function sitePlaceLine(record, tMs) {
+  const T = COPY.drawing || {};
   let entry = null;
   try { entry = realModelFor(record); } catch { entry = null; }
-  return entry && entry.file && entry.arrive && entry.arrive.spans > 0 ? (COPY.drawing && COPY.drawing.sitePlace) || null : null;
+  // A launch standing on its pad (realmodels.js PAD_ARRIVE) is met low as a site is, and its ground is drawn the same way by day. At
+  // night (the Sun under PAD_NIGHT_SUN_DEG, where framing.js nightGroundPose takes the wide view) the line says what is shown and why.
+  if (klassOf(record) === 'rocket') {
+    const a = record.ascent;
+    if (!(entry && entry.standsOnPad && a && tMs < a.t0Ms)) return null;
+    const sun = riseHighestSet('sun', { latDeg: a.padLatDeg, lonDeg: a.padLonDeg }, tMs);
+    return sun && sun.altDeg < PAD_NIGHT_SUN_DEG ? T.sitePlace + COPY.punctuation.separator + COPY.padDrawing.padNight : T.sitePlace;
+  }
+  if (klassOf(record) !== 'site' || record.frame !== 'earth-fixed') return null;
+  return entry && entry.file && entry.arrive && entry.arrive.spans > 0 ? T.sitePlace || null : null;
 }
+export const PAD_NIGHT_SUN_DEG = -6;
 
 export function drawingLine(record, tMs) {
   const md = meta(record);
@@ -3181,7 +3191,7 @@ function moreSections(record, ctx, m, passInfo, rows, time, namedAbove, opts) {
   // Sources for this record: what the drawn shape is, and where the numbers were read.
   const drawn = drawingLine(record, m && m.tMs);
   const pointed = attitudeLine(record);
-  const stands = sitePlaceLine(record);
+  const stands = sitePlaceLine(record, m && m.tMs);
   add('sources', S.sources, null, panelOf([
     drawn ? el('p', 'sr-card__drawn', drawn) : null,
     pointed ? el('p', 'sr-card__drawn', pointed) : null,
@@ -3716,6 +3726,8 @@ export function showCard(record, ctx, opts = {}) {
   current = { record, ctx, opts };
   subscribe(ctx);
   render(record, ctx, opts);
+  // models/cn-gov: the families routed by number (data/familyroutes.js) come with the first card, not at boot: said again once they are here
+  if (record && !familyRoutesIn()) wantFamilyRoutes().then(() => { if (current && current.record === record) render(record, ctx, opts); });
   if (!wasOpen) takeFocus();
   else if (host) {
     const heading = host.querySelector(`#${CARD_TITLE_ID}`) || host.querySelector(`#${CARD_LEAD_TITLE_ID}`);
