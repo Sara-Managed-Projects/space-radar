@@ -17,7 +17,7 @@ fillSourcedTables(GEO, CUBE);
 // room): only a hero's shape (scene/models.js) and a card read them, and both import this module. The TGO's file is NASA's; the other four
 // are built in tools/bus-builder/ (`made: 'dimensions'`). Each file's axes and law are its registry/models.yaml `attitude:` row.
 Object.assign(REAL_MODELS.horizons, {
-  '-143': { file: 'tgo.glb', colour: 'probe', name: 'ExoMars Trace Gas Orbiter', axes: 'app' },
+  '-143': { file: 'tgo.glb', colour: 'probe', name: 'ExoMars Trace Gas Orbiter' },
   '-680': { file: 'euclid.glb', colour: 'telescope', name: 'Euclid', made: 'dimensions', axes: 'app' },
   '-152': { file: 'chandrayaan2-orbiter.glb', colour: 'probe', name: 'Chandrayaan-2 orbiter', made: 'dimensions', axes: 'app' },
   '-155': { file: 'danuri.glb', colour: 'probe', name: 'Danuri (KPLO)', made: 'dimensions', axes: 'app' },
