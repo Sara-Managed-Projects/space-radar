@@ -915,6 +915,25 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(!other || other.file !== 'rassvet-3.glb', `a RASSVET-3 name under a number not listed is not drawn as the craft: ${JSON.stringify(other)}`);
 }
 // models-milcom-1: end
+// models-milcom-4: begin -- the Ekspress and EUTELSAT QUANTUM satellites, by catalogue number from data/familyroutes.js (fetched late, so
+// awaited here); another Ekspress-1000 (LUCH-5A, its bus held) and the name alone under another number do not wear these files.
+{
+  await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
+  const sat = (norad, name, klass = 'satellite') => ({ id: `sat-${norad}`, name, klass, layer: 'active', meta: { noradId: norad } });
+  for (const [norad, name, file] of [
+    [39612, 'EXPRESS-AT1', 'ekspress-at.glb'], [39613, 'EXPRESS-AT2', 'ekspress-at.glb'], [40895, 'EXPRESS-AM8', 'ekspress-am8.glb'],
+    [45985, 'EXPRESS 103', 'ekspress-103.glb'], [45986, 'EXPRESS 80', 'ekspress-1000n.glb'], [50001, 'EXPRESS AMU-7', 'ekspress-1000n.glb'],
+    [50002, 'EXPRESS AMU-3', 'ekspress-1000n.glb'], [39487, 'EXPRESS-AM5', 'ekspress-2000.glb'], [40277, 'EUTELSAT 53A', 'ekspress-am6.glb'],
+    [49056, 'EUTELSAT QUANTUM', 'eutelsat-quantum.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.made === 'dimensions' && !got.generic && got.axes === 'app', `${name} (${norad}) wears ${file} as itself: ${JSON.stringify(got)}`);
+  }
+  const luch = realModelFor(sat(37951, 'LUCH-5A'));
+  check(!luch || !/^(ekspress-|eutelsat-quantum)/.test(String(luch.file)), `LUCH-5A (an Ekspress-1000 whose bus is held) wears none of these files: ${JSON.stringify(luch)}`);
+  const named = realModelFor(sat(99779, 'EXPRESS-AM8'));
+  check(!named || named.file !== 'ekspress-am8.glb', `the name EXPRESS-AM8 under another number does not wear ekspress-am8.glb: ${JSON.stringify(named)}`);
+}
+// models-milcom-4: end
 
 if (problems.length) { console.error('real models FAILED:\n  ' + problems.slice(0, 40).join('\n  ') + (problems.length > 40 ? `\n  ... and ${problems.length - 40} more` : '')); process.exit(1); }
 console.log(`real models ok: ${rows.length} models on disc are binary glTF 2 with meshes (${triangles} triangles in all), each worn by a route (${rows.filter(waiting).map((r) => r.id).join(', ') || 'none'} waiting, and saying so) and each route's file a row; ${own} craft with a route of their own get it from realModelFor, none a generic shape (${generic} routes are a class's shape and say so)`);
