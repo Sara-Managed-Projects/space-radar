@@ -136,4 +136,11 @@ export const FAMILIES = [
   ['espace-calistus', "an E-Space Calistus satellite", 'form', 1, '1edt 1 1 2 1'],
   // NearSpace Launch's RAPSat-1A slice (2025-052), GCAT's payload for that launch piece: bus 'Thinsat', 3.2 kg, 0.03 x 0.3 m, 'Box'; no picture of it, so drawn as the kind from NSL's sister slices
   ['nsl-thinsat', "a ThinSat slice", 'form', 1, '1csc'],
+  // smallsat-14 (2026-12-22): more illustrative small-satellite forms, built in tools/smallsat-builder; each number checked against its name in the catalogue copy of 2026-12-21 and GCAT
+  // Fortastra's twin Watchdog V0 rendezvous craft (Transporter-18, 2026); GCAT: 25 kg, hexagonal cylinder 0.4 x 0.2 m, span 1.0 m; no usable picture of the flight craft, so the kind, not the craft
+  ['radix', "a hexagonal rendezvous smallsat", 'form', 1, '25vw 1'],
+  // Ethiopia's first satellite (2019, Long March 4B), built with Chinese partners; GCAT: 70 kg, 0.5 x 0.3 m, span 0.5 m, 'Box + 2 pan'; no picture of the craft found, so the kind, not the craft
+  ['etrss-1', "a small Earth-observation box", 'form', 1, 'ymo'],
+  // Pakistan's PRSC-EO1 (January 2025, Long March 2D); the catalogue names 62725 PRSC-EO1, GCAT puts it at 62726: the catalogue's name is the one shown; GCAT: 500 kg, 2.0 x 1.5 m, span 8.0 m; no picture of the craft found, so the kind, not the craft
+  ['prsc-eo1', "an Earth-observation satellite with two wings", 'form', 1, '1ced'],
 ];

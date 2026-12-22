@@ -2197,6 +2197,9 @@ copied or shipped. Built from public references. No lettering, flag or logo is d
 | `smallsat-cyl-m.glb` | a cylindrical microsatellite (0.5 to 1.5 m): the kind of thing, not any one craft | illustrative generic form of ours by GCAT shape word and size class (no picture) | 20 KB |
 | `espace-calistus.glb` | a small box, long axis to the Earth, one deployed wing of two panels each side, a flat patch array on the Earth face and two whips: the kind of thing, every detail ours | photographs or pictures, looked at only: GCAT satcat, rows 65297 to 65302 | 33 KB |
 | `nsl-thinsat.glb` | a thin 3U x 2U slab a quarter unit thick, grey rim and green boards, body cells with a row of test coupons, two patch antennas: the kind of thing | photographs or pictures, looked at only: Pushing the Boundaries with the ThinSat and TROOP Platforms (Dailey et al., NearSpace Launch, SmallSat 2025, SSC25-F3-07) | 18 KB |
+| `radix.glb` | a hexagonal body with two single panels, a camera and lidar at the front and thrusters at the back: the kind of thing, every detail ours | photographs or pictures, looked at only: GCAT satcat, rows S100940 and S100941 (Watchdog V0); Autonomy Global, Fortastra deploys twin spacecraft | 16 KB |
+| `etrss-1.glb` | a gold-foil box with two narrow fixed panels, a camera barrel, a star sensor and a separation ring: the kind of thing, every detail ours | photographs or pictures, looked at only: GCAT satcat, row 44880; On-orbit Performance of the ETRSS-1 AOCS, IJASAR 10(1) | 18 KB |
+| `prsc-eo1.glb` | a foil box with a telescope barrel, two wings of three panels, an X-band dish, star trackers and a separation ring: the kind of thing, every detail ours | photographs or pictures, looked at only: GCAT satcat, rows 62725 and 62726; CGWIC news, 17 Jan 2025 | 39 KB |
 <!-- models/smallsat: end -->
 
 <!-- models/cn-gov: begin -->
