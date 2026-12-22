@@ -5133,7 +5133,7 @@ No logo, lettering, flag or insignia is on any of them. Airbus, Boeing, Lockheed
 <!-- models/highorbit: begin -->
 ## 3c-highorbit. Five more geostationary bus families, as illustrative forms (2026-12-22)
 
-Built in code by this project (`tools/bus-builder/geofam.py`, models/highorbit) at the sizes McDowell's GCAT (CC BY 4.0) gives for the satellites mapped to each family. Each family's renders disagree, or no single satellite's picture was traced, so each file is an ILLUSTRATIVE FORM of the family and its card says so: built from public references, not any one satellite's look. No picture is in any file, and no logo or lettering is on the meshes.
+Built in code by this project (`tools/bus-builder/geofam.py`, models/highorbit) at the sizes McDowell's GCAT (CC BY 4.0) gives for the satellites mapped to each family. Each family's renders disagree, or no single satellite's picture was traced, so each file is an ILLUSTRATIVE FORM of the family, and its card names it as the kind of thing, not this exact one: built from public references, not any one satellite's look. No picture is in any file, and no logo or lettering is on the meshes.
 
 | File | What | What it was drawn from or compared with | Terms |
 |---|---|---|---|

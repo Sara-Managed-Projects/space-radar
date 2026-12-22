@@ -30,7 +30,7 @@ app's own renderer and its physically based look (`tools/shape-sheet.html?look=p
 ## Drawn as illustrative family forms (models/highorbit, 2026-12-22)
 
 Five more families ship, each one dict of sizes, colours and reflector places for `geofam.family()`. Their renders disagree or no single satellite's picture was traced, so
-each is an ILLUSTRATIVE FORM at GCAT's sizes (`made: form`; the card says so): `ds2000.py` (`bus-ds2000.glb`), `b601.py` (`bus-boeing-601.glb`), `a2100a.py`
+each is an ILLUSTRATIVE FORM at GCAT's sizes (generic, no `made`: the card says the kind of thing, not this exact one): `ds2000.py` (`bus-ds2000.glb`), `b601.py` (`bus-boeing-601.glb`), `a2100a.py`
 (`bus-a2100a.glb`, the small A2100 and A2100A), `lm2100.py` (`bus-lm2100.glb`, the large LM 2100 and A2100TR) and `geostar3.py` (`bus-geostar-3.glb`).
 `geofam.py` rebuilds the parts of `geoparts.py` so that no two colours share a plane (`tools/stage-builder/coplanar.py` is clean on all five): wall blankets and their
 tape, radiator tiles and their seams, cells and their frame are each cut from one plane (`flush_field`); the core box sits 5 cm inside every face.

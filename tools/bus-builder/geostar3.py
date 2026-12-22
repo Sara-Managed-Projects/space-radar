@@ -1,5 +1,5 @@
 """Northrop Grumman GEOStar-3: the geostationary communications satellites of the catalogue whose bus the sources name as a GEOStar-3 (registry/geo-buses.yaml, bus
-`geostar-3`), drawn in models/highorbit (2026-12-22) as an ILLUSTRATIVE FAMILY FORM (`made: form`). MEV-1 and MEV-2 fly the bus as servicing vehicles with no
+`geostar-3`), drawn in models/highorbit (2026-12-22) as an ILLUSTRATIVE FAMILY FORM (generic, no `made`). MEV-1 and MEV-2 fly the bus as servicing vehicles with no
 communications payload: they are `stand_in` rows.
 
 Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y east-west (the side the cells face).
@@ -8,8 +8,8 @@ WHAT IS PUBLISHED, AND USED AS THE SIZE: McDowell's GCAT (CC BY 4.0, satcat.tsv 
 'Diameter' 2.0 to 3.1 m (2.5 for most), 'Span' 18 to 23 m, launch mass 3 600 to 4 050 kg, shape 'Box + 2 pan'. Drawn: a box 2.2 x 2.5 x 3.8 m, 5.0 m with the deck tower
 and its reflector; 23.0 m over the wings.
 WHAT IS A FORM, NOT A PICTURE: the GEOStar-2 file's layout (geostar2.py) at the larger bus's size: a box in silver blanket taped in black, white radiators north and
-south, a large reflector swung up beside the deck off each of the east and west walls, a deck tower and reflector, and two wings of three panels. The card says the
-shape is illustrative.
+south, a large reflector swung up beside the deck off each of the east and west walls, a deck tower and reflector, and two wings of three panels. The card names it as the
+kind of thing, not this exact one.
 WHAT IS OURS (ESTIMATED): the box's sizes inside GCAT's envelope, the reflectors' 2.5 m, the 2.5 m panel width, the tower.
 """
 import os
