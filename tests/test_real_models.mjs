@@ -106,6 +106,13 @@ for (const [norad, intl] of [[62323, '2024-240A'], [64283, '2025-121A'], [65106,
   const { SMALL_BODIES } = await import(pathToFileURL(join(ROOT, 'site/js/data/smallbodies.js')).href);
   for (const p of Object.values(SMALL_BODIES)) routes.push({ table: 'smallbody', key: p.file, entry: { file: p.file, colour: 'asteroid', name: p.name, generic: true } });
 }
+// layers-4: a landing-sites row that says what its file is of carries its own route (data/smalllists.js meta.route, worn by realModelFor); each is a route here.
+{
+  const { landingRecords } = await import(pathToFileURL(join(ROOT, 'site/js/data/smalllists.js')).href);
+  for (const r of landingRecords(JSON.parse(readFileSync(join(ROOT, 'site/data/lists/landing-sites.json'), 'utf8')))) {
+    if (r.meta && r.meta.route) routes.push({ table: 'landing', key: r.id, entry: realModelFor(r) });
+  }
+}
 check(routes.length > 150, `scene/realmodels.js routes were read (${routes.length})`);
 const routedFiles = new Set(routes.map((r) => r.entry && r.entry.file).filter(Boolean));
 
@@ -811,6 +818,14 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   const theos = realModelFor(sat(33396, 'THEOS'));
   check(theos && theos.file === 'theos.glb' && theos.made === 'form' && !!theos.generic, `THEOS (33396) wears the illustrative theos.glb, made 'form' and generic (${JSON.stringify(theos)})`);
 }
+// THE FAMILIES' TENTH PASS (forge #174): PRISMA, GOSAT-2, KOMPSAT-2, SARAL, SCATSAT-1, HySIS, EOS-04, Oceansat-2, Cartosat-1, FireSat and Vindlér by catalogue number from data/familyroutes.js
+{
+  const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
+  for (const [norad, name, file, made] of [[44072, 'PRISMA', 'prisma.glb', 'renders'], [43672, 'GOSAT 2 (IBUKI 2)', 'gosat-2.glb', 'dimensions'], [29268, 'ARIRANG-2 (KOMPSAT-2)', 'kompsat-2.glb', 'dimensions'], [39086, 'SARAL', 'saral.glb', 'renders'], [41790, 'SCATSAT 1', 'scatsat-1.glb', 'renders'], [43719, 'HYSIS', 'hysis.glb', 'renders'], [51656, 'EOS-4', 'eos-04.glb', 'renders'], [35931, 'OCEANSAT-2', 'oceansat-2.glb', 'renders'], [28649, 'IRS-P5 (CARTOSAT-1)', 'cartosat-1.glb', 'renders'], [63256, 'FIRESAT 0', 'firesat.glb', 'renders'], [69886, 'FIRESAT1', 'firesat.glb', 'renders'], [68484, 'VINDLER 2.2', 'vindler.glb', 'renders'], [54686, 'DONGPO 08', 'jilin1-gf03.glb', 'dimensions'], [59099, 'MUSAT-2', 'muon-sat.glb', 'form']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.axes === 'app' && got.made === made, `${name} (${norad}) wears ${file}, made '${made}' (${JSON.stringify(got && got.file)})`);
+  }
+}
 // REVIEW OF 2026-11-16: A ROUTE NEVER GIVES TWO OBJECTS ONE TITLE. 149 satellites in 17 families were titled by their family's route name (six GOES all "GOES weather
 // satellite", 25 Kinéis, LAGEOS 1 and 2). The card and the label take a route's title from routeTitle(): the object's own name unless the route is for that one object.
 {
@@ -929,7 +944,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   }
   // the landers that had a file of their design in the library and wore the generic lander
   const site = (id) => realModelFor({ id, name: id, klass: 'site', meta: { siteShape: 'lander' } });
-  for (const [id, file, generic] of [['luna-20', 'luna-16.glb', false], ['luna-23', 'luna-16.glb', true], ['luna-24', 'luna-16.glb', true],
+  for (const [id, file, generic] of [['luna-20', 'luna-16.glb', false], ['luna-23', 'luna-23.glb', false], ['luna-24', 'luna-24.glb', false], // layers-4: Luna 23 and 24 their own Ye-8-5M files
     ['surveyor-5', 'surveyor.glb', false], ['surveyor-6', 'surveyor.glb', false], ['surveyor-7', 'surveyor-3.glb', false]]) {
     const got = site(id);
     check(got && got.file === file && !!got.generic === generic && got.made === 'dimensions' && /^(Luna|Surveyor) \d+, /.test(got.displayName || ''), `${id} wears ${file}${generic ? ' as the kind of thing' : ''} and keeps its site's title (${JSON.stringify(got)})`);

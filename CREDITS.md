@@ -78,6 +78,9 @@ source, 3D model, texture, picture, tile set, sound or font that ships without i
 <!-- b190-probes: begin -->
 | The shape of the Venera 9 and 10 landers | built by us in code from published dimensions | CC BY 4.0 where a picture was compared, public domain for two more; ours | [3b-b190-probes](#3b-b190-probes-the-venera-9-and-10-landers-built-from-dimensions-2026-11-05) |
 <!-- b190-probes: end -->
+<!-- layers-4: begin -->
+| The shapes of Huygens on Titan, Luna 9 and 13, Luna 23 and 24, the Venera 7 and 13 landers, the VEGA landers and Beagle 2 | built by us in code from published dimensions | CC0, CC BY 4.0 or public domain where a picture was compared, share-alike pictures looked at only; ours | [3b-layers-4](#3b-layers-4-landers-and-probes-on-surfaces-built-from-dimensions--huygens-luna-9-13-23-and-24-venera-7-and-13-vega-beagle-2-2026-12-21) |
+<!-- layers-4: end -->
 <!-- 0077 W3-a: begin -->
 | The shapes of IRIS, TIMED, TRACERS, SERT 2 on its Agena and ISIS 1, and Hubble rebuilt | built by us in code from published dimensions | public domain or CC0 where a picture was used, CC BY 4.0 for one paper's figures; ours | [3b-16](#3b-16-nasa-science-craft-built-from-dimensions--iris-timed-tracers-sert-2-isis-1-2026-10-20) |
 | The shapes of ten national Earth-observation craft (CBERS-4 and 4A, Amazonia-1, KOMPSAT-3, 3A and 5, Cartosat-2, Resourcesat-2, EOS-06, Kanopus-V, Resurs-P) | built by us in code from published dimensions | public domain, CC0, KOGL Type 1, GODL-India or INPE's attribution licence where a picture was used; ours | [3b-17](#3b-17-ten-national-earth-observation-craft-built-from-dimensions--cbers-4-and-4a-amazonia-1-kompsat-3-and-3a-kompsat-5-cartosat-2-resourcesat-2-and-2a-eos-06-kanopus-v-resurs-p-2026-10-27) | <!-- 0078 r14-m6 -->
@@ -776,6 +779,11 @@ than counted by hand.
 | `moon-helene.glb` | Shape model: Thomas, P., Joseph, J. and Ansty, T. (2018), Saturn Small Moon Shape Models V1.0, NASA Planetary Data System, doi:10.26033/ewy3-jy61, from Cassini ISS images. Source: https://sbn.psi.edu/pds/shape-models/ (the OBJ copy of the plate model). Licence: public domain (NASA PDS data; CC0 under NASA's science data policy) | Helene, Saturn | 79 KB |
 | `moon-hyperion.glb` | Shape model: Thomas, P., Joseph, J. and Ansty, T. (2018), Saturn Small Moon Shape Models V1.0, NASA Planetary Data System, doi:10.26033/ewy3-jy61, from Cassini ISS images. Source: https://sbn.psi.edu/pds/shape-models/ (the OBJ copy of the plate model). Licence: public domain (NASA PDS data; CC0 under NASA's science data policy) | Hyperion, Saturn | 79 KB |
 <!-- 0079 B2: end -->
+<!-- models/layers-3: begin -->
+| `moon-phoebe.glb` | Shape model: Gaskell, R. W., Phoebe shape model (the 64q version), NASA Planetary Data System (Small Bodies Node), from Cassini ISS images of the June 2004 flyby. Source: https://sbn.psi.edu/pds/shape-models/ (the OBJ copy of the plate model). Licence: public domain (NASA PDS data; CC0 under NASA's science data policy) | Phoebe, Saturn | 100 KB |
+| `asteroid-pallas.glb` | Shape model: Marsset, M. et al. (2020), The violent collisional history of aqueously evolved (2) Pallas, Nature Astronomy 4, 569-576, from VLT/SPHERE adaptive-optics images and light curves. Source: DAMIT (Durech, Sidorin and Kaasalainen 2010, A&A 513, A46), https://damit.cuni.cz/projects/damit/, asteroid model 4395. Licence: CC BY 4.0 | 2 Pallas | 18 KB |
+| `asteroid-phaethon.glb` | Shape model: Hanus, J. et al. (2016), A&A 592, A34, and Hanus, J. et al. (2018), A&A 620, L8, a convex model from light curves. Source: DAMIT (Durech, Sidorin and Kaasalainen 2010, A&A 513, A46), https://damit.cuni.cz/projects/damit/, asteroid model 4394. Licence: CC BY 4.0 | 3200 Phaethon | 13 KB |
+<!-- models/layers-3: end -->
 
 **The shapes of Phobos and Deimos** are not `.glb` files: `site/js/data/moonshapes.js` holds a radius
 every 5 degrees for each, which `site/js/scene/moonshape.js` bends the moon's sphere to
@@ -1262,6 +1270,27 @@ Every picture was LOOKED AT ONLY; no picture is in any file. They are routed by 
 
 **Credit line:**
 `3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
+### The families' tenth pass (2026-12-22, forge #174)
+
+New files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from published figures; the makers' renders
+and photographs were LOOKED AT ONLY for the layout, and no picture is in any file. Routed by catalogue number from
+`site/js/data/familyroutes.js`.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `prisma.glb` | PRISMA (ASI; OHB Italia): a long silver box, the instrument housing with its slanted front, one rigid panel on struts; only the overall size is published, so the details are estimated | Wikipedia <https://en.wikipedia.org/wiki/PRISMA_(spacecraft)> (830 kg; 1.75 x 1.54 x 3.4 m); ASI's render <https://www.asi.it/en/earth-science/prisma/>, looked at only | figures: facts; render all rights reserved, ASI, looked at only |
+| `gosat-2.glb` | GOSAT-2 "IBUKI-2" (JAXA; Mitsubishi Electric): a long gold-blanket body, the FTS-2's box with its white mirror housing, two wings of three panels; built to JAXA's published size | JAXA <https://global.jaxa.jp/projects/sat/gosat2/> (1,800 kg; 5.3 x 2.0 x 2.8 m stowed, 16.5 m across; its renders looked at only) | figures: facts; renders all rights reserved, JAXA, looked at only |
+| `kompsat-2.glb` | KOMPSAT-2 "Arirang-2" (KARI; EADS Astrium): a six-sided gold-framed body with cells on its faces, two wings of three panels, the camera at the Earth end; built to Wikipedia's published size | Wikipedia <https://en.wikipedia.org/wiki/KOMPSAT-2> (800 kg; 1.85 x 2.6 m, 6.8 m deployed); KARI's rendering on Wikimedia Commons (File:G_SA_KOMPSAT-2_01.jpg), looked at only | figures: facts; rendering KOGL Type 1, KARI, looked at only |
+| `saral.glb` | SARAL (ISRO, CNES; IMS-2 bus): a gold-blanket box, AltiKa's tilted reflector, two wings; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | ISRO <https://www.isro.gov.in/SARAL.html> (407 kg); ISRO's PSLV-C20 gallery photographs, looked at only | figures: facts; photographs all rights reserved, ISRO, looked at only |
+| `scatsat-1.glb` | SCATSAT-1 (ISRO; IMS-2 bus): the same box, the scatterometer's dark reflector on its spinning drive; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | ISRO <https://www.isro.gov.in/SCATSAT_1.html> (371 kg); ISRO's PSLV-C35 gallery photographs, looked at only | figures: facts; photographs all rights reserved, ISRO, looked at only |
+| `hysis.glb` | HySIS (ISRO; IMS-2 bus): the same box in gold and copper blanket, the imager's two camera blocks; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | ISRO <https://www.isro.gov.in/HysIS.html> (about 380 kg); ISRO's PSLV-C43 gallery photographs, looked at only | figures: facts; photographs all rights reserved, ISRO, looked at only |
+| `eos-04.glb` | EOS-04 (ISRO): a gold-blanket box, the SAR's three 2 m panels in a row, two wings; the antenna is built to its published 6 x 2 m, the body and wings scaled by eye, details estimated | Wikipedia <https://en.wikipedia.org/wiki/EOS-04> (1,710 kg; SAR 6 x 2 m); ISRO's drawing in its PSLV-C52 gallery, looked at only | figures: facts; drawing all rights reserved, ISRO, looked at only |
+| `oceansat-2.glb` | Oceansat-2 (ISRO): a tall gold-blanket box, the scatterometer's reflector, the colour monitor's cameras, two wings; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | ISRO <https://www.isro.gov.in/Oceansat_2.html> (960 kg; 15 sq m of panels); ISRO's PSLV-C14 gallery photograph, looked at only | figures: facts; photograph all rights reserved, ISRO, looked at only |
+| `cartosat-1.glb` | Cartosat-1 (IRS-P5; ISRO): a tall gold-blanket box, the twin PAN cameras leaning fore and aft, two wings; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | ISRO <https://www.isro.gov.in/CARTOSAT_1.html> (1,560 kg; 15 sq m array); the photographs and render in ISRO's PSLV-C6 brochure, looked at only | figures: facts; pictures all rights reserved, ISRO, looked at only |
+| `firesat.glb` | FireSat (Muon Space for Earth Fire Alliance; Condor-M): a dark box, the infrared imager's gold block and teal lens, two wings of four panels; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | Muon Space <https://www.muonspace.com/muon-space-deploys-first-three-operational-firesat-satellites-for-earth-fire-alliance/>; its Condor-M render <https://www.muonspace.com/spacecraft/>, looked at only | facts; render all rights reserved, Muon Space, looked at only |
+| `vindler.glb` | Vindlér 2.0 (SNC; built by Muon Space on Condor-M): the same bus in silver-white with red radio antennas; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | Muon Space <https://www.muonspace.com/vindler-launch/> (its clean-room photograph, looked at only); its Condor-M render, looked at only | facts; pictures all rights reserved, Muon Space, looked at only |
+| `muon-sat.glb` | an illustrative form of a Muon Space satellite (MuSat-2, VanZyl-2): firesat.glb's Condor-M bus with a generic instrument; not photo-matched | GCAT (J. McDowell, CC BY 4.0: maker and bus Muon, 67 and 130 kg); Muon's Condor-M render, looked at only | facts; render all rights reserved, Muon Space, looked at only |
+
 ### The families' ninth pass (2026-12-22, forge #174)
 
 Thirteen new files for fifteen craft (one, THEOS, an illustrative form) that had no model of their own, built in code (`tools/flatbox-builder/`, the shared parts in
@@ -1938,6 +1967,37 @@ built from published dimensions and pictures; details simplified".
 NASA, the Tsiolkovsky Museum and the pictures' authors do not endorse Space Radar, and none of them made or approved this shape.
 
 <!-- b190-probes: end -->
+<!-- layers-4: begin -->
+## 3b-layers-4. Landers and probes on surfaces built from dimensions — Huygens, Luna 9, 13, 23 and 24, Venera 7 and 13, VEGA, Beagle 2 (2026-12-21)
+
+Batch layers-4 (forge #125 for Huygens). **No agency publishes a free model of these craft as they are on the ground**: NASA's 3D Resources
+on GitHub (read 2026-12-21) has Huygens only as the closed entry assembly inside the Cassini model (a 660-triangle gold cone; the descent
+module that landed is not in it), and none of the Lunas, Veneras, VEGA or Beagle 2. Each file was built in code, part by part, from cited
+numbers and from photographs of museum replicas and the craft's own pictures, and is drawn **as it is on the ground**: Huygens's descent
+module without the heat shield it dropped; Luna 9 and 13 with their petals open (Luna 13 with its two booms out); Luna 24's descent stage
+with its drill rig and Luna 23 lying on its side with its ascent stage, both started from our own `luna-16.glb`; Beagle 2 partly opened,
+two arrays out (which two is not resolved by HiRISE, and the card says so). Venera 8 wears Venera 7's capsule, Venera 14 Venera 13's lander,
+VEGA 2 VEGA 1's and Venera 11 and 12 the Venera 9 file, each under a name that says whose design it is. No image-to-3D model was used and no
+picture is in a file. No logo and no lettering is on a mesh. Photographs under a share-alike licence were looked at only: nothing was traced
+from them. Each card says "shape built from published dimensions and pictures; details simplified".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `huygens.glb` (75 KB) | ESA's Huygens descent module on Titan: the 1.3 m fore dome and its spin vanes, the riveted after cone, the parachute box, cones, vents and bridles on top, the radar horns, the two HASI booms, the DISR head | Wikipedia's "Huygens (spacecraft)" for the 1.3 m and the 2.7 m shield (not drawn); ESA's cut-away of the platform and NASA/JPL's view of the probe (public domain); David Monniaux's photograph of the full-size model (CC BY-SA 3.0, looked at only) | this project's shape from facts; the pictures looked at, credited in the row |
+| `luna-9.glb` (75 KB) | Luna 9's 58 cm capsule, its four petals open, four whip antennas and four rods up, the camera turret | Wikipedia's "Luna 9" for the 58 cm, the 99 kg and the four petals; Stolbovsky's photograph of the replica in Moscow (CC BY 4.0); two more replicas' photographs (CC BY-SA 4.0, looked at only) | the same |
+| `luna-13.glb` (76 KB) | Luna 13's capsule: the same, under its quilted blanket, with two camera turrets and the two spring booms laid out (the penetrometer, the densitometer) | Wikipedia's "Luna 13" for the 113 kg, the two booms and the two cameras; the photographs as for `luna-9.glb`, and one of the Luna 13 type (CC BY-SA 4.0, looked at only) | the same |
+| `luna-24.glb` (132 KB) | Luna 24's descent stage, Luna 16's drill arm taken off and the Ye-8-5M's tall drill rig at its side, the ascent stage gone | our `luna-16.glb`; Wikipedia's "Luna 24" and "Luna 23" for the 3.96 m, the 50 cm capsule and the 2.5 m drill; the Memorial Museum of Cosmonautics' photograph of the replica (CC0); LROC's picture of Mare Crisium (public domain); a Prague photograph (CC BY-SA 4.0, looked at only) | the same |
+| `luna-23.glb` (155 KB) | Luna 23 lying on its side: the same stage and rig with the ascent stage still on it, its tank, spheres, instrument drum and 50 cm capsule | the same as `luna-24.glb`; Wikipedia's "Luna 23" for 'lying on its side' | the same |
+| `venera-7.glb` (44 KB) | The 3MV landing capsule of Venera 7 (and of Venera 8's design): a 1 m near-sphere in its dark coat, the red rim, the blue deck, the striped dome of the helical antenna, the ladder antenna, handles and straps | Wikipedia's "Venera 4" for the family's 1 m, "Venera 7" and "Venera 8" for the rest; the photographs of two museum models (CC BY-SA 4.0, looked at only) | the same |
+| `venera-13.glb` (180 KB) | The Venera 13 and 14 lander: the Venera 9 lander's parts with the toothed ring, the drill and sampler, the penetrometer's arm laid out, the colour chart and a lens cover on the ground | the `venera-9.glb` sources; Wikipedia's "Venera 13"; Venera 13's own panorama and the U.S. Navy photograph of the cut-away (public domain) | the same |
+| `vega.glb` (167 KB) | The VEGA 1 and 2 lander: the Venera 9 lander's parts with the drill and sampler, no cameras (it landed at night) | the `venera-9.glb` sources; Wikipedia's "Vega 1"; the U.S. Navy photograph of the cut-away (public domain); the Zhytomyr replica's photograph (CC BY-SA 4.0, looked at only) | the same |
+| `beagle-2.glb` (45 KB) | Beagle 2 partly opened: the 1 m gold base with its arm stowed, the lid laid back, two disc arrays out and two folded | Wikipedia's "Beagle 2" for the 1 m, the 0.25 m, the 33.2 kg and the arrays; HiRISE's picture (NASA/JPL-Caltech/University of Arizona/University of Leicester, public domain); the Science Museum replica's photograph (CC BY-SA 4.0, looked at only) | the same |
+
+**Credit line:**
+`3D model: built by Space Radar from published dimensions and pictures` (each row of registry/models.yaml names its own pictures and their authors).
+
+NASA, ESA, the museums and the pictures' authors do not endorse Space Radar, and none of them made or approved these shapes.
+<!-- layers-4: end -->
 <!-- 0077 W3-a: begin -->
 ## 3b-16. NASA science craft built from dimensions — IRIS, TIMED, TRACERS, SERT 2, ISIS 1 (2026-10-20)
 
@@ -1995,6 +2055,26 @@ number and says what is ours. Pictures whose licence is CC BY-SA were looked at 
 | `cz4-stage3.glb` (50 KB) | Two YF-40 engines side by side under a conical aft skirt, a white tank with two dark-blue bands (ours, after the 2C and 2D), a forward cone and adapter ring; the stage length is uncertain (collection D2) | CZ-4 launch vehicle model.JPG (Wikimedia Commons contributor) | ours, from published dimensions; the pictures above only looked at |
 | `blok-dm.glb` (89 KB) | A spherical oxygen tank in a conical shell on a toroidal fuel tank, two open truss rings, the 11D58M with its nozzle extension, and thruster pods (collection D2) | Block-D.jpg (CGI) (Eberhard Marx) | ours, from published dimensions; the pictures above only looked at |
 | `breezem-core.glb` (61 KB) | The domed core with its 14D30 recessed into the fuel tank and its nozzle extension below, a gold-blanketed waist, eight equipment hatches, helium bottles and thruster clusters on the aft bulkhead, the 2.49 m payload adapter ring on top (collection D2) | Maquettes étages Briz M et KM.jpg (Pline) | ours, from published dimensions; the pictures above only looked at |
+| `ariane5-esca.glb` (75 KB) | The HM7B's bell below a white aft skirt, the LOX tank and its struts inside it, the white LH2 tank with its welds, the dark VEB-C with its boxes and two antennas, the cone to the 2 624 mm interface, the two hydrogen thruster clusters (collection D3) | Webb's Ariane 5 gains upper stage (51688480721).jpg (ESA, CNES, Arianespace) | ours, from published dimensions; the pictures above only looked at |
+| `molniya-blok-l.glb` (50 KB) | A short drum under a quilted pale blanket with scorched seams, the 11D33's plain metal bell in its strut frame, feed lines over the blanket, two attitude pods and the adapter ring (collection D3) | Block L.jpg (Memorial Museum of Cosmonautics) (Wikimedia Commons contributor); Block L and 2MV planetary probe.jpg (Wikimedia Commons contributor) | ours, from published dimensions; the pictures above only looked at |
+| `ius-stage1.glb` (56 KB) | A white 2.9 m drum, its aft skirt under a gold blanket, the SRM-1's dark nozzle below, the open interstage showing the motor's white forward dome (collection D3) | IUS rocket stage.jpg (NASA); Preparation of an Inertial Upper Stage.jpg (NASA); IUS in preparation for Chandra launch.jpg (NASA) | ours, from published dimensions; the pictures above only looked at |
+| `ius-stage2.glb` (55 KB) | The SRM-2's white case and its black carbon exit cone, deployed, under a white equipment ring hung with avionics boxes, hydrazine tanks and thruster pairs, the 3.05 m payload ring on top (collection D3) | Preparation of an Inertial Upper Stage.jpg (NASA); Nozzle of an IUS.jpg (NASA) | ours, from published dimensions; the pictures above only looked at |
+| `titan-transtage.glb` (78 KB) | The forward control module in its checkerboard of dark and silver panels, the open propulsion module with a large and a small tank under gold foil, helium bottles and struts, two AJ10-138 bells in blue with green bands (collection D3) | Transtage rocket stage.jpg (US Air Force); Titan III Transtage burn.jpg (US Air Force) | ours, from published dimensions; the pictures above only looked at |
+| `dcss-4m.glb` (89 KB) | The white foam-covered LH2 tank, the black truss to the silver-blanketed LOX tank with its bronze ring, the red helium bottles and the equipment shelf, the RL10B-2 with its dark carbon extension deployed (collection D3) | Second stage of a Delta IV Medium rocket.jpg (NASA); DCSS Upper Stage at the Discovery Cube.jpg (Wikimedia Commons contributor) | ours, from published dimensions; the pictures above only looked at |
+| `dcss-5m.glb` (89 KB) | The 4 m stage's plan on a 5 m LH2 tank (collection D3) | Second stage of a Delta IV Heavy rocket.jpg (NASA); Second stage of a Delta IV Medium rocket.jpg (NASA) | ours, from published dimensions; the pictures above only looked at |
+| `cz3-stage3.glb` (74 KB) | Two YF-75 bells side by side in their frame, the short LOX tank and the long white LH2 tank, a navy band, the equipment bay with its boxes, the conical adapter (collection D3) | CZ-3B rendering.jpg (Wikimedia Commons contributor); Long March rockets Paris Air Show 2015.JPG (Wikimedia Commons contributor) | ours, from published dimensions; the pictures above only looked at |
+| `electron-kick.glb` (38 KB) | A short black carbon drum 1.2 m across under a pale ring and the round payload plate with its bolt bosses and boxes, the Curie's small bell underneath, two cold-gas pods on the drum (collection D4) | Electron small launch vehicle of the Rocket Lab Mission to Venus.webp (R. French, C. Mandy, R. Hunter, E. Mosleh, D. Sinclair, P. Beck et al.) | ours, from published dimensions; the pictures above only looked at |
+| `ariane5-eps.glb` (78 KB) | The EPS's bare aluminium cone to the 2 624 mm interface over four round-ended tanks, two black helium spheres, black struts and the Aestus bell, inside the white 5.4 m equipment-bay ring with its boxes and two hydrazine attitude modules (collection D4) | Ariane 5 EPS Upper Stage.jpg (SkywalkerPL); Ariane EPS 5 Oberstufe.JPG (Claus Ableiter) | ours, from published dimensions; the pictures above only looked at |
+| `pegasus-stage3.glb` (46 KB) | The Orion 38's dark case between two pale domes and its dark nozzle, under the grey avionics section with boxes, a nitrogen bottle and four cold-gas thruster pairs (collection D4) | 20180328 Pegasus XL Udvar-Hazy.jpg (Balon Greyjoy) | ours, from published dimensions; the pictures above only looked at |
+| `cz6a-stage2.glb` (59 KB) | One YF-115 under its thrust frame and an open aft skirt, the white tank barrel with the red-and-white roll stripe and a cable tunnel, the equipment bay with its boxes and navy band, the payload adapter (collection D4) | CZ-6A rendering.png (Shujianyang) | ours, from published dimensions; the pictures above only looked at |
+| `cz8a-stage2.glb` (74 KB) | Two YF-75H bells in their frame, a short LOX tank and the long white LH2 tank 3.35 m across with its cable tunnel, the equipment bay and the conical adapter (collection D4) | CZ-8A rendering.jpg (Shujianyang); 长征八号甲运载火箭（遥三）起飞.jpg (China News Service) | ours, from published dimensions; the pictures above only looked at |
+| `thor-ablestar.glb` (52 KB) | The AJ10-104 bell under a short open skirt, the pale tank section with its welds and a raceway, the guidance section with its boxes and two nitrogen jet pairs, the adapter on top (collection D4) | Thor Able Star with Transit 3A Nov 30 1960 pad.jpg (US Air Force); Thor Able Star with NNS O-1 Oct 6 1964.jpg (US Air Force) | ours, from published dimensions; the pictures above only looked at |
+| `star48b-pamd.glb` (51 KB) | The Star 48B's bare grey titanium case with lighter bands and aluminium flanges, its tan exit cone, the dark 3712A fitting with its clamp ring, white-blanketed and gold-foiled boxes, the nutation-control tank and thruster arm and two yo-weights (collection D5) | MESSENGER on the Delta II 7925 H third stage.jpg (NASA); KSC-04pd1463 (NASA); PAM-D rocket stage.jpg (US Air Force) | ours, from published dimensions; the pictures above only looked at |
+| `delta-p-stage.glb` (60 KB) | The TR-201 with its dark columbium extension under a short skirt, the bare aluminium tanks with a raceway and two retro nozzles, the dark guidance section with boxes and four nitrogen jet pairs, the 2.44 m ring and the white spin table with its eight rockets on top (collection D5) | GOES-A encapsulation.jpg (NASA) | ours, from published dimensions; the pictures above only looked at |
+| `altair-x258.glb` (27 KB) | The Altair's olive-yellow glass-fibre case with hemispherical domes and brass bands, the aluminium boss, a brass collar and the brown phenolic exit cone with its aluminium lip (collection D5) | Altair X248-A2 rocket stage.jpg (Smithsonian National Air and Space Museum) | ours, from published dimensions; the pictures above only looked at |
+| `fw4d.glb` (27 KB) | The FW-4D's pale glass-fibre case with hemispherical domes and grey bands, the aluminium boss and the dark exit cone (collection D5; no photograph found, the finish is ours) | none: no free photograph of it was found | ours, from published dimensions; the pictures above only looked at |
+| `star37e.glb` (35 KB) | The Star 37E's bare grey titanium case, two hemispheres and a short cylinder between two bright flange bands with a ring of bolts, a raceway, the dark exit cone with its pale ring (collection D5) | TE-M-364 Rocket Engine USAF.jpg (US Air Force) | ours, from published dimensions; the pictures above only looked at |
+| `cz12-stage2.glb` (78 KB) | Two YF-115 under their thrust frame and an open aft skirt with a dark blue band, the white tank barrel 3.8 m across with its cable tunnel and grey ports, the equipment bay with boxes and a dark blue band, the payload adapter (collection D5) | CZ-12 rendering.jpg (Shujianyang); 长征十二号运载火箭（遥二）点火起飞.jpg (China News Service) | ours, from published dimensions; the pictures above only looked at |
 
 **Credit lines:** `3D model: built by Space Radar from published dimensions; compared with ...` (each row's `credit:`).
 <!-- 0078 r14-m1: end -->
@@ -2352,6 +2432,27 @@ none was traced, copied or shipped. Built from public references.
 **Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
 with United Launch Alliance, ArianeGroup and JAXA as the makers. None of them endorses this work.
 <!-- internal #409, batch 3: end -->
+
+<!-- internal #409, batch 4: begin -->
+## 3c-launchers-4. Six more Long Marches (2026-12-21)
+
+Internal issue #409, fourth batch. Six files built by Space Radar in code with one new builder (`tools/launch-builder/longmarch_more.py`),
+from CASC's figures as Wikipedia gives them and side renders and launch photographs on Wikimedia Commons. No lettering, flag or logo
+is drawn. The pictures listed in each row of `registry/models.yaml` were looked at only; none was traced, copied or shipped. Built from
+public references.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `long-march-4b-launch.glb` | Long March 4B: three stages, the open truss, the narrower third stage | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) and the Institute of High Energy Physics' launch photograph (CC BY 4.0) | 119 KB |
+| `long-march-2f-launch.glb` | Long March 2F/G: four boosters, Shenzhou's fairing, its flaps and the escape tower | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) | 181 KB |
+| `long-march-6a-launch.glb` | Long March 6A: four solid boosters, the red-and-navy checker | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) and a China News Service pad picture (CC BY 4.0) | 168 KB |
+| `long-march-6c-launch.glb` | Long March 6C: two stages, the narrower second | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) and a China News Service pad picture (CC BY 4.0) | 83 KB |
+| `long-march-8a-launch.glb` | Long March 8A: two boosters, the 5.2 m fairing | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) and a China News Service launch picture (CC BY 3.0) | 110 KB |
+| `long-march-12-launch.glb` | Long March 12: 3.8 m across, the 5.2 m fairing, the raceway | Wikipedia's figures; Shujianyang's render (CC BY-SA 4.0) | 100 KB |
+
+**Credit lines:** `3D model: built by Space Radar from CASC's published dimensions and public pictures (built from public references)`.
+CASC does not endorse this work.
+<!-- internal #409, batch 4: end -->
 
 <!-- models/cn-gov: begin -->
 ## 3c-cn-gov. Chinese government, science and experimental satellites built in code (2026-12-21)
