@@ -261,12 +261,42 @@ const KINEIS = { colour: 'satellite', name: 'Kinéis', made: 'dimensions', axes:
 const QPS_SAR = { colour: 'satellite', name: 'QPS-SAR', made: 'dimensions', axes: 'app' };
 // b200-m3-mid: end
 // models-families-1: begin
+// FAM (forge #174, the families' passes): one family's routes as data, because this file is in the boot graph and every byte of it is a byte of the first visit
+// (registry/budgets.yaml first_visit_bytes): each object is its number and the end of its CelesTrak name; the card says the family's `name`.
+const FAM = (file, base, pre, rows) => Object.fromEntries(rows.map(([n, c]) => [n, { file, ...base, catalogue: pre + c }]));
 // What the routes of the families' first pass share (forge #174): spread, as the m3-mid block above does, to keep the boot graph small.
 const HAWK360 = { colour: 'satellite', name: 'HawkEye 360 (DEFIANT bus)', made: 'dimensions', axes: 'app' };
 const GRUS1 = { colour: 'satellite', name: 'GRUS-1', made: 'dimensions', axes: 'app' };
 const GRUS3 = { colour: 'satellite', name: 'GRUS-3', made: 'dimensions', axes: 'app' };
 const OG2 = { colour: 'satellite', name: 'ORBCOMM OG2', made: 'dimensions', axes: 'app' };
 // models-families-1: end
+// models-families-3: begin
+// What the routes of the families' third pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
+const SVNEO1 = { colour: 'satellite', name: 'SuperView Neo-1', made: 'dimensions', axes: 'app' };
+const SVNEO2 = { colour: 'satellite', name: 'SuperView Neo-2 (radar)', made: 'dimensions', axes: 'app' };
+const SVNEO3 = { colour: 'satellite', name: 'SuperView Neo-3', made: 'dimensions', axes: 'app' };
+const PIESATA = { colour: 'satellite', name: 'PIESAT (master)', made: 'dimensions', axes: 'app' };
+const PIESATB = { colour: 'satellite', name: 'PIESAT (auxiliary)', made: 'dimensions', axes: 'app' };
+const JLGF03 = { colour: 'satellite', name: 'Jilin-1 Gaofen-03', made: 'dimensions', axes: 'app' };
+const JLGF02 = { colour: 'satellite', name: 'Jilin-1 Gaofen-02', made: 'dimensions', axes: 'app' };
+const JLKF01 = { colour: 'satellite', name: 'Jilin-1 Kuanfu-01', made: 'dimensions', axes: 'app' };
+const JLKF02 = { colour: 'satellite', name: 'Jilin-1 Kuanfu-02', made: 'dimensions', axes: 'app' };
+// models-families-3: end
+// models-megacon-3: begin
+// Guowang's launches by maker (Gunter's Space Page, hwd-01/-04/-07.htm, read 2026-12-21: Type 1 CAST, Type 2 SECM, Type 3 Galaxy Space):
+// [COSPAR launch, first and last catalogue number of its HULIANWANG DIGUI craft on 2026-12-21, maker]. A launch not in this list wears
+// no file: which maker built it is not known here, and a guess would put one maker's shape on another's craft.
+const GUOWANG_LAUNCHES = [['2024-240', 62323, 62332, 'c'], ['2025-030', 62971, 62979, 'c'], ['2025-086', 63687, 63696, 'c'], ['2025-121', 64283, 64287, 's'], ['2025-159', 64956, 64960, 'c'], ['2025-162', 65043, 65051, 's'], ['2025-168', 65106, 65114, 'g'], ['2025-174', 65164, 65173, 'c'], ['2025-178', 65228, 65232, 'c'], ['2025-187', 65305, 65313, 's'], ['2025-220', 65817, 65821, 's'], ['2025-231', 65995, 66003, 'c'], ['2025-258', 66412, 66420, 's'], ['2025-285', 66915, 66923, 'c'], ['2025-287', 66953, 66957, 'c'], ['2025-295', 67059, 67067, 's'], ['2025-311', 67236, 67244, 'c'], ['2026-007', 67435, 67443, 'c'], ['2026-013', 67522, 67530, 'g'], ['2026-047', 68129, 68137, 'c'], ['2026-076', 68656, 68660, 's'], ['2026-137', 69572, 69580, 'g'], ['2026-176', 100203, 100211, 'c'], ['2026-187', 100356, 100364, 'g'], ['2026-213', 100714, 100722, 'g'], ['2026-221', 100791, 100799, 'c'], ['2026-230', 100973, 100981, 'g'], ['2026-243', 101185, 101193, 'c'], ['2026-253', 101320, 101328, 'g'], ['2026-260', 101416, 101424, 'c'], ['2026-284', 101668, 101676, 'g']];
+const GUOWANG_FILE = { c: { file: 'guowang-cast.glb', name: 'a Guowang satellite of CAST’s kind' }, s: { file: 'guowang-secm.glb', name: 'a Guowang satellite of SECM’s kind' }, g: { file: 'guowang-galaxy.glb', name: 'a Guowang satellite of Galaxy Space’s kind' } };
+const guowangResolve = (record) => {
+  const meta = (record && record.meta) || {};
+  const intl = String(meta.intlDesignator || '').slice(0, 8);
+  const norad = Number(meta.noradId ?? meta.catalogueNumber);
+  const row = GUOWANG_LAUNCHES.find((r) => r[0] === intl) || GUOWANG_LAUNCHES.find((r) => norad >= r[1] && norad <= r[2]);
+  if (!row) return { file: undefined, name: undefined, generic: undefined };
+  return GUOWANG_FILE[row[3]];
+};
+// models-megacon-3: end
 
 // 0078 r14-m2: begin
 // Six communications craft by catalogue number (public #1121 to #1123, #1154 to #1156), written compactly because `realmodels.js` is read at boot and every route is the same six
@@ -365,75 +395,22 @@ export const REAL_MODELS = {
     101385: { file: 'qps-sar.glb', ...QPS_SAR, catalogue: 'QPS-SAR-19 (YAMATSUMI-II)' }, // 2026-258A
     // b200-m3-mid: end
     // models-families-1: begin
-    // THE FAMILIES' FIRST PASS (forge #174), by catalogue number with CelesTrak's name, never by name word, one number a line for scripts/check-model-reach.py.
-    // HawkEye 360 clusters 2 to 16, all on SFL's DEFIANT bus (the Pathfinder trio keeps hawkeye360-block1.glb, further down)
-    47502: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-2C' }, // 2021-006CT
-    47505: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-2A' }, // 2021-006CW
-    47508: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-2B' }, // 2021-006CZ
-    48931: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-3B' }, // 2021-059BE
-    48948: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-3C' }, // 2021-059BX
-    48957: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-3A' }, // 2021-059CG
-    52754: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-5C' }, // 2022-057Y
-    52756: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-5B' }, // 2022-057AA
-    52757: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-5A' }, // 2022-057AB
-    55324: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-6B' }, // 2023-011A
-    55326: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-6C' }, // 2023-011C
-    55327: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-6A' }, // 2023-011D
-    56191: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-7A' }, // 2023-054P
-    56193: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-7B' }, // 2023-054R
-    56200: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-7C' }, // 2023-054Y
-    59443: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-8A' }, // 2024-066B
-    59445: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-8B' }, // 2024-066D
-    59446: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-9A' }, // 2024-066E
-    59448: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-9C' }, // 2024-066G
-    59449: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-8C' }, // 2024-066H
-    59450: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-9B' }, // 2024-066J
-    60540: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-10A' }, // 2024-149CA
-    60545: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-10B' }, // 2024-149CF
-    60575: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-10C' }, // 2024-149DM
-    62379: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-11B' }, // 2024-247C
-    62381: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-11C' }, // 2024-247E
-    62382: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-11A' }, // 2024-247F
-    64621: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-12C' }, // 2025-138A
-    64622: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-12B' }, // 2025-138B
-    64623: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-12A' }, // 2025-138C
-    67392: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-13A' }, // 2026-004AF
-    67393: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-13C' }, // 2026-004AG
-    67396: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-13B' }, // 2026-004AK
-    68436: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-14B' }, // 2026-067W
-    68441: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-14C' }, // 2026-067AB
-    68448: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-14A' }, // 2026-067AJ
-    101119: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-15A' }, // 2026-237J
-    101120: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-15B' }, // 2026-237K
-    101121: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-15C' }, // 2026-237L
-    101144: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-16C' }, // 2026-239A
-    101145: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-16B' }, // 2026-239B
-    101146: { file: 'hawkeye360-defiant.glb', ...HAWK360, catalogue: 'HAWK-16A' }, // 2026-239C
-    // Axelspace GRUS-1A to 1E
-    43890: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1A' }, // 2018-111Q
-    47933: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1C' }, // 2021-022B
-    47934: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1B' }, // 2021-022C
-    47935: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1E' }, // 2021-022D
-    47936: { file: 'grus-1.glb', ...GRUS1, catalogue: 'GRUS-1D' }, // 2021-022E
-    // Axelspace GRUS-3 and its forerunner GRUS-3α (the same 960 x 780 x 1 260 mm sheet)
-    64579: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3ALPHA' }, // 2025-135BD
-    69878: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3G' }, // 2026-156K
-    69885: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3A' }, // 2026-156S
-    69891: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3C' }, // 2026-156Y
-    69894: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3F' }, // 2026-156AB
-    69898: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3E' }, // 2026-156AF
-    69918: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3B' }, // 2026-156BB
-    69919: { file: 'grus-3.glb', ...GRUS3, catalogue: 'GRUS-3D' }, // 2026-156BC
-    // ORBCOMM Generation 2 (FM1xx); the first generation's FM04 to FM32 are held
-    40086: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM109' }, // 2014-040A
-    41182: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM110' }, // 2015-081D
-    41183: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM118' }, // 2015-081E
-    41184: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM112' }, // 2015-081F
-    41185: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM113' }, // 2015-081G
-    41187: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM108' }, // 2015-081J
-    41188: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM117' }, // 2015-081K
-    41189: { file: 'orbcomm-og2.glb', ...OG2, catalogue: 'ORBCOMM FM116' }, // 2015-081L
+    ...FAM('hawkeye360-defiant.glb', HAWK360, 'HAWK-', [[47502, '2C'], [47505, '2A'], [47508, '2B'], [48931, '3B'], [48948, '3C'], [48957, '3A'], [52754, '5C'], [52756, '5B'], [52757, '5A'], [55324, '6B'], [55326, '6C'], [55327, '6A'], [56191, '7A'], [56193, '7B'], [56200, '7C'], [59443, '8A'], [59445, '8B'], [59446, '9A'], [59448, '9C'], [59449, '8C'], [59450, '9B'], [60540, '10A'], [60545, '10B'], [60575, '10C'], [62379, '11B'], [62381, '11C'], [62382, '11A'], [64621, '12C'], [64622, '12B'], [64623, '12A'], [67392, '13A'], [67393, '13C'], [67396, '13B'], [68436, '14B'], [68441, '14C'], [68448, '14A'], [101119, '15A'], [101120, '15B'], [101121, '15C'], [101144, '16C'], [101145, '16B'], [101146, '16A']]),
+    ...FAM('grus-1.glb', GRUS1, 'GRUS-1', [[43890, 'A'], [47933, 'C'], [47934, 'B'], [47935, 'E'], [47936, 'D']]),
+    ...FAM('grus-3.glb', GRUS3, 'GRUS-3', [[64579, 'ALPHA'], [69878, 'G'], [69885, 'A'], [69891, 'C'], [69894, 'F'], [69898, 'E'], [69918, 'B'], [69919, 'D']]),
+    ...FAM('orbcomm-og2.glb', OG2, 'ORBCOMM FM1', [[40086, '09'], [41182, '10'], [41183, '18'], [41184, '12'], [41185, '13'], [41187, '08'], [41188, '17'], [41189, '16']]),
     // models-families-1: end
+    // models-families-3: begin
+    ...FAM('superview-neo1.glb', SVNEO1, 'SUPERVIEW NEO-1 0', [[52320, '1'], [52322, '2'], [63125, '3'], [63126, '4']]),
+    ...FAM('superview-neo2.glb', SVNEO2, 'SUPERVIEW NEO-2 0', [[53128, '1'], [53130, '2'], [62079, '3'], [62080, '4'], [68377, '5'], [68378, '6']]),
+    ...FAM('superview-neo3.glb', SVNEO3, 'SUPERVIEW NEO-3 0', [[59510, '1'], [63208, '2']]),
+    ...FAM('piesat-1a.glb', PIESATA, 'PIESAT-', [[56153, '1 A'], [61869, '2 A'], [62333, '2 09'], [100749, '2 13']]),
+    ...FAM('piesat-1b.glb', PIESATB, 'PIESAT-', [[56154, '1 B'], [56155, '1 C'], [56156, '1 D'], [61870, '2 B'], [61871, '2 C'], [61872, '2 D'], [62334, '2 10'], [62335, '2 11'], [62336, '2 12'], [100750, '2 14'], [100751, '2 15'], [100752, '2 16']]),
+    ...FAM('jilin1-gf03.glb', JLGF03, 'JILIN-1 GAOFEN ', [[44312, '3A'], [54251, '03D08'], [54252, '03D51'], [54253, '03D53'], [54255, '03D52'], [54690, '03D50'], [54692, '03D47'], [54694, '03D49'], [54695, '03D48']]),
+    ...FAM('jilin1-gf02.glb', JLGF02, 'JILIN-1 GAOFEN 2', [[44777, 'A'], [44836, 'B'], [49256, 'D'], [49338, 'F']]),
+    ...FAM('jilin1-kuanfu01.glb', JLKF01, 'JILIN-1 KUANFU', [[45016, ' 01'], [49003, '-01B'], [52443, ' 01C']]),
+    ...FAM('jilin1-kuanfu02.glb', JLKF02, 'JILIN-', [[57696, '1 KUANFU 02A'], [61189, '01 KUANFU 02B 1'], [61190, '01 KUANFU 02B 2'], [61191, '01 KUANFU 02B 3'], [61192, '01 KUANFU 02B 4'], [61193, '01 KUANFU 02B 5'], [61194, '01 KUANFU 02B 6']]),
+    // models-families-3: end
     // 0078 r14-m2: begin
     // thuraya (public #1123): 2 craft by number, from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('thuraya.glb', 'THURAYA', 'Thuraya', [[27825, '-2'], [32404, '-3']]),
@@ -449,104 +426,12 @@ export const REAL_MODELS = {
     ...R14M2('o3b-mpower.glb', 'O3B MPOWER F', 'O3b mPOWER F', [[54755, '1'], [54756, '2'], [56367, '4'], [56368, '3'], [58346, '5'], [58347, '6'], [62362, '7'], [62363, '8'], [64866, '9'], [64867, '10'], [100686, '11'], [100687, '12'], [100688, '13']]),
     // 0078 r14-m2: end
     // models-families-2: begin
-    // THE FAMILIES' SECOND PASS (forge #174), by catalogue number with CelesTrak's name, never by name word, one number a line for scripts/check-model-reach.py.
-    // ORBCOMM's first generation (MicroStar discs)
-    25118: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM06' }, // 1997-084G
-    25159: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM04' }, // 1998-007C
-    25415: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM19' }, // 1998-046C
-    25416: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM20' }, // 1998-046D
-    25481: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM27' }, // 1998-053G
-    25982: { file: 'orbcomm-og1.glb', ...OG1, catalogue: 'ORBCOMM FM32' }, // 1999-065C
-    // D-Orbit's ION Satellite Carrier
-    47504: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-002' }, // 2021-006CV
-    50993: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-004' }, // 2022-002K
-    52761: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-006' }, // 2022-057AF
-    55051: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-008' }, // 2023-001AU
-    55060: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-007' }, // 2023-001BD
-    56192: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-010' }, // 2023-054Q
-    56957: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-011' }, // 2023-084AB
-    58300: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-013' }, // 2023-174AW
-    58469: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-015' }, // 2023-185H
-    60573: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-012' }, // 2024-149DK
-    62628: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-016' }, // 2025-009V
-    62630: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-014' }, // 2025-009X
-    63230: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-017' }, // 2025-052W
-    64545: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-020' }, // 2025-135T
-    64575: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-018' }, // 2025-135AZ
-    66682: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-022' }, // 2025-276S
-    67483: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-021' }, // 2025-276ED
-    68435: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-019 (ASTOUNDING ALEXANDRA)' }, // 2026-067V
-    69876: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-023' }, // 2026-156H
-    100917: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-026' }, // 2026-227AL
-    100919: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-024' }, // 2026-227AN
-    100925: { file: 'ion-scv.glb', ...ION, catalogue: 'ION SCV-025' }, // 2026-227AU
-    // CentiSpace-1 test satellites S1 to S6 (WN-100 bus)
-    43636: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S1' }, // 2018-075A
-    53757: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S3' }, // 2022-108A
-    53758: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S4' }, // 2022-108B
-    54020: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S5' }, // 2022-126A
-    54021: { file: 'centispace-1.glb', ...CENTI1, catalogue: 'CENTISPACE-1 S6' }, // 2022-126B
-    // CentiSpace production satellites: CENTISPACE-1 S7 to S16, CENTISPACE-2, CENTISPACE-1 GROUP 05
-    62576: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S7' }, // 2025-007B
-    62577: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S8' }, // 2025-007C
-    62578: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S9' }, // 2025-007D
-    62579: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S10' }, // 2025-007E
-    62580: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S11' }, // 2025-007F
-    62581: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S12' }, // 2025-007G
-    62582: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S13' }, // 2025-007H
-    62583: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S14' }, // 2025-007J
-    62584: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S15' }, // 2025-007K
-    62585: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 S16' }, // 2025-007L
-    68350: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S1' }, // 2026-060A
-    68351: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S2' }, // 2026-060B
-    68352: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S3' }, // 2026-060C
-    68353: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S4' }, // 2026-060D
-    68354: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S5' }, // 2026-060E
-    68355: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S6' }, // 2026-060F
-    68356: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S7' }, // 2026-060G
-    68357: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S8' }, // 2026-060H
-    68358: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S9' }, // 2026-060J
-    68359: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-2 S10' }, // 2026-060K
-    69582: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT A' }, // 2026-138A
-    69583: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT B' }, // 2026-138B
-    69584: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT C' }, // 2026-138C
-    69585: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT D' }, // 2026-138D
-    69586: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT E' }, // 2026-138E
-    69587: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT F' }, // 2026-138F
-    69588: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT G' }, // 2026-138G
-    69636: { file: 'centispace-2.glb', ...CENTI2, catalogue: 'CENTISPACE-1 GROUP 05 OBJECT J' }, // 2026-138J
-    // Tianqi's 50 kg series: Tianqi 12 (photographed sibling Tianqi 11) and 16 to 40; Tianqi 3 (6U), 6 (SAST) and 14, 15 (another drawing) are not routed
-    48426: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-12' }, // 2021-039D
-    57792: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-21' }, // 2023-135A
-    57793: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-22' }, // 2023-135B
-    57794: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-23' }, // 2023-135C
-    57795: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-24' }, // 2023-135D
-    59909: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-25' }, // 2024-102A
-    59910: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-26' }, // 2024-102B
-    59911: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-27' }, // 2024-102C
-    59912: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-28' }, // 2024-102D
-    61195: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-29' }, // 2024-170A
-    61196: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-30' }, // 2024-170B
-    61197: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-31' }, // 2024-170C
-    61198: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-32' }, // 2024-170D
-    62365: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-33' }, // 2024-245A
-    62366: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-34' }, // 2024-245B
-    62367: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-35' }, // 2024-245C
-    62368: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-36' }, // 2024-245D
-    64058: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-16' }, // 2025-105A
-    64059: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-17' }, // 2025-105B
-    64060: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-18' }, // 2025-105C
-    64061: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-20' }, // 2025-105D
-    67476: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-37' }, // 2026-010A
-    67477: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-38' }, // 2026-010B
-    67478: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-39' }, // 2026-010C
-    67479: { file: 'tianqi.glb', ...TIANQI, catalogue: 'TIANQI-40' }, // 2026-010D
-    // Jilin-1 Shipin 04 to 08
-    43022: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 04' }, // 2017-074A
-    43023: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 05' }, // 2017-074B
-    43024: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 06' }, // 2017-074C
-    43159: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 07' }, // 2018-008E
-    43160: { file: 'jilin1-shipin.glb', ...SHIPIN, catalogue: 'JILIN-1 08' }, // 2018-008F
+    ...FAM('orbcomm-og1.glb', OG1, 'ORBCOMM FM', [[25118, '06'], [25159, '04'], [25415, '19'], [25416, '20'], [25481, '27'], [25982, '32']]),
+    ...FAM('ion-scv.glb', ION, 'ION SCV-0', [[47504, '02'], [50993, '04'], [52761, '06'], [55051, '08'], [55060, '07'], [56192, '10'], [56957, '11'], [58300, '13'], [58469, '15'], [60573, '12'], [62628, '16'], [62630, '14'], [63230, '17'], [64545, '20'], [64575, '18'], [66682, '22'], [67483, '21'], [68435, '19 (ASTOUNDING ALEXANDRA)'], [69876, '23'], [100917, '26'], [100919, '24'], [100925, '25']]),
+    ...FAM('centispace-1.glb', CENTI1, 'CENTISPACE-1 S', [[43636, '1'], [53757, '3'], [53758, '4'], [54020, '5'], [54021, '6']]),
+    ...FAM('centispace-2.glb', CENTI2, 'CENTISPACE-', [[62576, '1 S7'], [62577, '1 S8'], [62578, '1 S9'], [62579, '1 S10'], [62580, '1 S11'], [62581, '1 S12'], [62582, '1 S13'], [62583, '1 S14'], [62584, '1 S15'], [62585, '1 S16'], [68350, '2 S1'], [68351, '2 S2'], [68352, '2 S3'], [68353, '2 S4'], [68354, '2 S5'], [68355, '2 S6'], [68356, '2 S7'], [68357, '2 S8'], [68358, '2 S9'], [68359, '2 S10'], [69582, '1 GROUP 05 OBJECT A'], [69583, '1 GROUP 05 OBJECT B'], [69584, '1 GROUP 05 OBJECT C'], [69585, '1 GROUP 05 OBJECT D'], [69586, '1 GROUP 05 OBJECT E'], [69587, '1 GROUP 05 OBJECT F'], [69588, '1 GROUP 05 OBJECT G'], [69636, '1 GROUP 05 OBJECT J']]),
+    ...FAM('tianqi.glb', TIANQI, 'TIANQI-', [[48426, '12'], [57792, '21'], [57793, '22'], [57794, '23'], [57795, '24'], [59909, '25'], [59910, '26'], [59911, '27'], [59912, '28'], [61195, '29'], [61196, '30'], [61197, '31'], [61198, '32'], [62365, '33'], [62366, '34'], [62367, '35'], [62368, '36'], [64058, '16'], [64059, '17'], [64060, '18'], [64061, '20'], [67476, '37'], [67477, '38'], [67478, '39'], [67479, '40']]),
+    ...FAM('jilin1-shipin.glb', SHIPIN, 'JILIN-1 0', [[43022, '4'], [43023, '5'], [43024, '6'], [43159, '7'], [43160, '8']]),
     // models-families-2: end
     25544: { file: 'iss.glb', colour: 'station', name: 'International Space Station', catalogue: 'ISS (ZARYA)' },
     // NAUKA AND POISK ARE PARTS OF THE ISS, catalogued separately because they were launched
@@ -2012,6 +1897,14 @@ export const REAL_MODELS = {
     // launch); `generic` because two makers build them. 275 records on 2026-12-21, one 29 kB file of 2 650 triangles and 7 colours.
     qianfan: { file: 'qianfan.glb', colour: 'satellite', name: 'a Qianfan (Thousand Sails) satellite', klass: ['satellite'], generic: true, made: 'renders', axes: 'app' },
     // models-megacon-2: end
+    // models-megacon-3: begin
+    // GUOWANG (China SatNet; the catalogue's HULIANWANG DIGUI; internal #173): THREE ILLUSTRATIVE FORM-FACTOR FILES, one a maker, chosen
+    // by launch (GUOWANG_LAUNCHES above). Nobody has published a picture or a size of any Guowang satellite, so each file is the kind of
+    // satellite its maker builds (CAST: a box with two wings; SECM: the flat plate of its Qianfan craft; Galaxy Space: its flat
+    // stackable plate with a flexible wing), registry rows of kind `illustrative`, no `made`, and `generic`: the card says 'the kind of
+    // thing, not this exact one'. The test craft (HULIANWANG JISHU SHIYAN) are other designs and are not matched by these two words.
+    'hulianwang digui': { colour: 'satellite', klass: ['satellite'], generic: true, axes: 'app', resolve: guowangResolve },
+    // models-megacon-3: end
     // A FILE FOR THE FIRST GENERATION since batch five (2026-10-13; public #1000), behind the SAME
     // launch-year gate, which is untouched: starlink-v1.glb, built in code from the bus and array
     // sizes of SpaceX's FCC filing of October 2022 as J. McDowell tabulates it (V1.5: 2.8 x 1.3 m

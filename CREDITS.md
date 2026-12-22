@@ -1245,6 +1245,27 @@ maker’s renders; details estimated".
 
 **Credit line:**
 `3D model: built by Space Radar from Amazon's renders of the stowed satellite and the deployed layout drawn in a published brightness study (built from public references); every size is ours`
+### The families' third pass (2026-12-21, forge #174)
+
+Nine new files for SuperView Neo, PIESAT and the Jilin-1 Gaofen and Kuanfu families, built in code (`tools/flatbox-builder/`) from
+published masses and the operators' renditions. No dimensions are published for any of them, so every size is ours; each row in
+`registry/models.yaml` says so. Every picture was LOOKED AT ONLY; no picture is in any file. Each card says "shape built from
+published dimensions and pictures; details simplified".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `superview-neo1.glb` | China Siwei's SuperView Neo-1: a gold box, the telescope's gold barrel, two wings of two dark panels on struts | CAST's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/siwei-gaojing-1.htm>), looked at only; 540 kg | ours; facts quoted |
+| `superview-neo2.glb` | SuperView Neo-2, the radar craft: a long gold box on a flat radar antenna, one panel out of each end | CAST's rendition (<https://space.skyrocket.de/doc_sdat/siwei-gaojing-2.htm>), looked at only | ours; facts quoted |
+| `superview-neo3.glb` | SuperView Neo-3: a gold box with the telescope's black hood, one wing of three panels on a truss | CAST's rendition (<https://space.skyrocket.de/doc_sdat/siwei-gaojing-3.htm>), looked at only | ours; facts quoted |
+| `piesat-1a.glb` | PIESAT (Hongtu-1) master: a speckled box on a long X-band radar antenna, three panels a wing | GalaxySpace's rendition (<https://space.skyrocket.de/doc_sdat/piesat-1a.htm>), looked at only; about 320 kg | ours; facts quoted |
+| `piesat-1b.glb` | PIESAT auxiliary craft: as the master, two panels a wing | GalaxySpace's rendition (<https://space.skyrocket.de/doc_sdat/piesat-1b.htm>), looked at only; about 270 kg | ours; facts quoted |
+| `jilin1-gf03.glb` | Jilin-1 Gaofen-03 (3A and the 03D series): a gold-foil body, one panel on its face and one hinged out beside it | Chang Guang's rendition (<https://space.skyrocket.de/doc_sdat/jilin-1-gaofen-03a.htm>), looked at only; 42 kg | ours; facts quoted |
+| `jilin1-gf02.glb` | Jilin-1 Gaofen-02: a tall gold body, a raised ring on the top deck, one long panel a side | Chang Guang's rendition (<https://space.skyrocket.de/doc_sdat/jilin-1-gaofen-02a.htm>), looked at only; 230 kg | ours; facts quoted |
+| `jilin1-kuanfu01.glb` | Jilin-1 Kuanfu-01: a gold wedge body, a white band, four panels in an X round the top deck | Chang Guang's rendition (<https://space.skyrocket.de/doc_sdat/jilin-1-kuanfu-01.htm>), looked at only; about 1 250 kg | ours; facts quoted |
+| `jilin1-kuanfu02.glb` | Jilin-1 Kuanfu-02A and 02B: a yellow body, a white top block, two flat wings of two panels | Chang Guang's rendition (<https://space.skyrocket.de/doc_sdat/jilin-1-kuanfu-02.htm>), looked at only; about 230 kg | ours; facts quoted |
+
+**Credit line:**
+`3D model: built by Space Radar from public references (the operators' renditions, looked at only; published masses)`
 
 ### The mega-constellations, second file: Qianfan (2026-12-21, internal #58)
 
@@ -1259,6 +1280,23 @@ file. The card says "shape built from published dimensions and the maker’s ren
 
 **Credit line:**
 `3D model: built by Space Radar from the maker's animation shown on Chinese television and published words (built from public references); every size is ours`
+
+### The mega-constellations, third to fifth files: Guowang by maker, illustrative (2026-12-21, internal #173)
+
+Three new files for the satellites of Guowang (China SatNet; HULIANWANG DIGUI in the catalogue), built in code
+(`tools/flatbox-builder/guowang_cast.py`, `guowang_secm.py`, `guowang_galaxy.py`, sharing `guowang.py`). NOBODY HAS PUBLISHED A
+PICTURE, A DRAWING OR A SIZE OF ANY GUOWANG SATELLITE, so these are ILLUSTRATIVE FORM-FACTOR shapes (`kind: illustrative`): the kind
+of satellite each maker builds, picked by launch from Gunter's Space Page's list of which maker's type each launch carried. The card
+says "the kind of thing, not this exact one". No picture was used.
+
+| File | What | What it was drawn from | Terms |
+|---|---|---|---|
+| `guowang-cast.glb` | Type 1 (CAST): a box with phased-array faces and two wings of three panels | Gunter's Space Page hwd-01 (the launches, the maker); a tracking site's unsourced 'a box-shaped body with two deployable solar panels', about 3 m by 1 m and 10 m across (KeepTrack) | ours, MIT; words read |
+| `guowang-secm.glb` | Type 2 (SECM): a flat plate with units on its Earth face and one wing of five panels | Gunter's Space Page hwd-04; the form of SECM's Qianfan plate (`qianfan.glb` above), larger | ours, MIT; words read |
+| `guowang-galaxy.glb` | Type 3 (Galaxy Space): a flat plate with a phased-array face and one thin flexible wing of 9 x 2.5 m | Gunter's Space Page hwd-07; Xinhua (2022-12-23) on Galaxy Space's stackable flat satellites with flexible wings, and Xinhua via People's Daily (2023-07-24) on its Lingxi-03's wing | ours, MIT; words read |
+
+**Credit line:**
+`Shapes are ours and illustrative: the kind of satellite each Guowang maker builds (built from public references); not these craft's look, which nobody has shown`
 
 ## 3b-9. Four more built from dimensions — MetOp, XMM-Newton, TerraSAR-X, StriX (2026-10-13)
 
