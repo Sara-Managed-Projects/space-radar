@@ -683,8 +683,6 @@ export const VISUAL_CLASSES = [
 "tjs-21",
 "zhihui-tianwang",
 "tianlian-3",
-"kosmos-2589",
-"kosmos-2590",
 "mozhaets-6",
 "wfov",
 "bus-spacebus-4000c",
