@@ -84,31 +84,31 @@ export const FAMILIES = [
   ['head-1', "HEAD-1", 'dimensions', 0, 'x6r'],
   // PlanetiQ's first-generation radio-occultation microsatellites on Blue Canyon's XSat bus; GNOMES-10 and -11 are a later, different design and are left out
   ['gnomes', "GNOMES", 'dimensions', 0, 'zp6 4jo 4v4 1mo'],
-  // smallsat-5 (2026-12-22): illustrative forms (made 'form', generic): four craft with no photograph to match, then nine generic forms by GCAT shape and size
+  // smallsat-5 (2026-12-22): illustrative forms (generic): four craft with no photograph to match (made 'form'), then nine generic forms by GCAT shape and size (no made: the kind of thing)
   // HEAD Aerospace's five VDES/AIS microsatellites of 2023-121 on IMICAS's WN100 bus; GCAT 40 kg, 'Box + 2 Pan'; no picture of the craft or the bus is public
-  ['head-wn100', "HEAD-3 (WN100 bus)", 'form', 1, '18gq 1 1 1 1'],
+  ['head-wn100', "a HEAD-3 satellite (WN100 bus)", 'form', 1, '18gq 1 1 1 1'],
   // the nine York-built Tranche 0 Transport Layer satellites on the S-CLASS bus (2023-050 and 2023-133); GCAT 300 kg, 1.0 m; no deployed picture of the craft is public
-  ['sda-t0-york', "SDA Tranche 0 Transport (York)", 'form', 1, '17c2 1 1 1 1 1 1 1 189'],
+  ['sda-t0-york', "an SDA Tranche 0 Transport satellite by York", 'form', 1, '17c2 1 1 1 1 1 1 1 189'],
   // KACST's 425 kg Earth-observation pair of 2018 (2018-102); only one operator render from one side is public
-  ['saudisat-5', "SaudiSat 5", 'form', 1, 'xtj 2'],
+  ['saudisat-5', "a SaudiSat 5", 'form', 1, 'xtj 2'],
   // PlanetiQ's second-generation radio-occultation craft on a Muon Space bus (October 2026); no sizes are published, so the scale is ours
-  ['gnomes-v2', "GNOMES second generation", 'form', 1, '25ux 66'],
+  ['gnomes-v2', "a second-generation GNOMES", 'form', 1, '25ux 66'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box-s', "a small box-shaped satellite", 'form', 1, 'fru 1u7 29g yn 50f 3cm yq 98 gl 1f 1c t4 h5 12y 1 1 1 14 2iq 1dd 87t 10n 16h px 1er j 23g 1u6 7r g 1 n9q mc 16 3'],
+  ['smallsat-box-s', "a small box-shaped satellite", null, 1, 'fru 1u7 29g yn 50f 3cm yq 98 gl 1f 1c t4 h5 12y 1 1 1 14 2iq 1dd 87t 10n 16h px 1er j 23g 1u6 7r g 1 n9q mc 16 3'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box-m', "a box-shaped microsatellite", 'form', 1, 'jlh 17d ol eo 116 135 4u6 b6 102 pq 2 1o hu ol 54 1jg 9 r 1w8 2ep 1 2 1 1 2p1 19 zs mf b 1 8 7 yn hq 7 116 a 2r 1s 2 9r w 3u 26 7 r m 2 8v ta a fq 17f k 9 9 fi 1 10b 7 v 36 51 o 1 1 95 ts 4 1 c6 97 4w 2 4 3s ts 1 9 er 1 oe l 5 d nil dt a 1 q 4m g 2 89'],
+  ['smallsat-box-m', "a box-shaped microsatellite", null, 1, 'jlh 17d ol eo 116 135 4u6 b6 102 pq 2 1o hu ol 54 1jg 9 r 1w8 2ep 1 2 1 1 2p1 19 zs mf b 1 8 7 yn hq 7 116 a 2r 1s 2 9r w 3u 26 7 r m 2 8v ta a fq 17f k 9 9 fi 1 10b 7 v 36 51 o 1 1 95 ts 4 1 c6 97 4w 2 4 3s ts 1 9 er 1 oe l 5 d nil dt a 1 q 4m g 2 89'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter 1.2 to 3 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box-l', "a box-shaped satellite", 'form', 1, '1950 wqd db'],
+  ['smallsat-box-l', "a box-shaped satellite", null, 1, '1950 wqd db'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box2pan-s', "a small box-shaped satellite with two solar panels", 'form', 1, 'x1m 2 fb1 3 1 g7 zq s 1 ky rhb'],
+  ['smallsat-box2pan-s', "a small box-shaped satellite with two solar panels", null, 1, 'x1m 2 fb1 3 1 g7 zq s 1 ky rhb'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box2pan-m', "a box-shaped microsatellite with two solar panels", 'form', 1, 'm8a 5kr 11k qe u3 9l 1 6r 4 vz 1a3 6 4 nf 41h 2yt gy i5 sp 1sw p3 3 my 3 2 2 3 1 1 1 hu 1 1 ip 2h 1ez 72 1x 3 6 e9 3 u zl 5 v f 8o 1 1 1 48 7c 1 2 142 1a4 1o 2 2 2 9 e7 1 1 dn aa 6 7 1 3 5 d 7 6 nww l 5 5h 3 c8'],
+  ['smallsat-box2pan-m', "a box-shaped microsatellite with two solar panels", null, 1, 'm8a 5kr 11k qe u3 9l 1 6r 4 vz 1a3 6 4 nf 41h 2yt gy i5 sp 1sw p3 3 my 3 2 2 3 1 1 1 hu 1 1 ip 2h 1ez 72 1x 3 6 e9 3 u zl 5 v f 8o 1 1 1 48 7c 1 2 142 1a4 1o 2 2 2 9 e7 1 1 dn aa 6 7 1 3 5 d 7 6 nww l 5 5h 3 c8'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter 1.2 to 3 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box2pan-l', "a box-shaped satellite with two solar panels", 'form', 1, 'm3t 5ma i9 1nx 11 8g 234 wc g0 59 9z 8yk 4a pc k5 ev dd 5h 1ed 19b op xg 1sj 34 gb 1 64 4s 2u 9q b1 9g 52 o6t 8s 7 5h c 3 1 1 69 fa'],
+  ['smallsat-box2pan-l', "a box-shaped satellite with two solar panels", null, 1, 'm3t 5ma i9 1nx 11 8g 234 wc g0 59 9z 8yk 4a pc k5 ev dd 5h 1ed 19b op xg 1sj 34 gb 1 64 4s 2u 9q b1 9g 52 o6t 8s 7 5h c 3 1 1 69 fa'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 3 pan' or 'Box + 4 pan' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box4pan-s', "a small box-shaped satellite with four solar panels", 'form', 1, 'uvg'],
+  ['smallsat-box4pan-s', "a small box-shaped satellite with four solar panels", null, 1, 'uvg'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 3 pan' or 'Box + 4 pan' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box4pan-m', "a box-shaped microsatellite with four solar panels", 'form', 1, 'tvb 448 86 fud 1gg 1'],
+  ['smallsat-box4pan-m', "a box-shaped microsatellite with four solar panels", null, 1, 'tvb 448 86 fud 1gg 1'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Cyl' and a larger of length and diameter 0.5 to 1.5 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-cyl-m', "a cylindrical microsatellite", 'form', 1, 'hcq 2bq 5qx 23s 1 1 2vs gi 2tr 3n et 1ht xl cr s5 2xp rj 2h2 1o8 4 2ib nm 12q 6s 1t8 1 1 1'],
+  ['smallsat-cyl-m', "a cylindrical microsatellite", null, 1, 'hcq 2bq 5qx 23s 1 1 2vs gi 2tr 3n et 1ht xl cr s5 2xp rj 2h2 1o8 4 2ib nm 12q 6s 1t8 1 1 1'],
 ];
