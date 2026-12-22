@@ -20,7 +20,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const problems = [];
 const check = (ok, what) => { if (!ok) problems.push(what); };
 const { realModelFor, REAL_MODELS } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
-await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href); // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
+await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady; // and the families routed by number (data/familyroutes.js), awaited so Node sees what a card sees // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
 const { GEO_BUS_NORADS, GEO_BUS_LABELS } = await import(pathToFileURL(join(ROOT, 'site/js/data/geobuses.js')).href);
 
 // the registry's rows are one JSON mapping a line, after the dash
@@ -87,7 +87,8 @@ for (const s of sats) {
     check(false, `${s.name} (${s.norad}): an SSL-1300 may not be a stand_in row`);
   // b200-m4-buses: end
   // models-milcom-4: begin -- a satellite with a model of its own, by number (data/familyroutes.js), wears it over its held bus's stand-in
-  } else if (got && got.file && !/^bus-/.test(got.file) && !got.generic && got.made) {
+  // an illustrative form of ours (made 'form', always generic: models-milcom-9's Yakhta and AM44 forms) counts as its own model too
+  } else if (got && got.file && !/^bus-/.test(got.file) && got.made && (!got.generic || got.made === 'form')) {
     check(existsSync(join(ROOT, 'site/models', got.file)), `${s.name} (${s.norad}): its own model ${got.file} is not in site/models`);
   // models-milcom-4: end
   } else {
