@@ -14,10 +14,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geofam import *  # noqa: F401,F403,E402
 
 
-def odish(m, label, c, n, rx, ry, arm_from=None, up=(1, 0, 0), ribs=8, front=DISH_FRONT, back=DISH_BACK, depth=None, drop_hub=True, arm_col=GOLD):
+def odish(m, label, c, n, rx, ry, arm_from=None, up=(1, 0, 0), ribs=8, front=DISH_FRONT, back=DISH_BACK, depth=None, drop_hub=True, arm_col=GOLD, seg=28):
     """An offset (elliptical) reflector: geofam.dish's rules (the rim in the front's tone, no hub cap in the shell's vertex, the hinge a collar)."""
     k0 = len(m.parts)
-    reflector(m, label, c, n, rx, ry, depth if depth is not None else max(rx, ry) * 0.22, up=up, arm_from=None, feed=False, ribs=ribs, front_col=front, back_col=back)
+    reflector(m, label, c, n, rx, ry, depth if depth is not None else max(rx, ry) * 0.22, up=up, arm_from=None, feed=False, ribs=ribs, front_col=front, back_col=back, seg=seg)
     m.parts[k0:] = [(lb, rl, front if lb == label + "-rim" else col, mesh) for lb, rl, col, mesh in m.parts[k0:]]
     if drop_hub:
         m.parts[k0:] = [p for p in m.parts[k0:] if p[0] != label + "-hub"]
@@ -123,3 +123,49 @@ def pad(m, c, n, u, su, sv, t, col, label, role="foil", crinkle=0.0, seed=0):
     v = np.cross(n, u)
     R = np.column_stack([u, v, n])
     m.add(label, role, col, lib.box(tuple(c + n * (t / 2)), (su, sv, t), R=R, faces="xXyYZ", crinkle=crinkle, seed=seed, div=0.3 if crinkle else None))
+
+
+def mesh_reflector(m, label, c, n, d, up=(1, 0, 0), kind="ring", ribs=12, mesh=GOLD_L, mesh_back=GOLD_D, frame=SILVER_D, truss_h=None, depth=None, seg=36):
+    """A large deployable mesh reflector: the mesh as a shallow shell (front and back in their own tones). kind 'ring': a perimeter truss (two rims,
+    verticals and diagonals) round the mesh, as the ring-truss reflectors of the makers' renders; 'umbrella': radial ribs on the back running past the
+    rim a little, as the unfurlable rib reflectors. Returns the hub point (the back of the shell's vertex)."""
+    c, n = V(c), unit(V(n))
+    r = d / 2
+    dep = depth if depth is not None else d * 0.09
+    front, back, rim, R = dish_parts(c, n, r, r, dep, up, seg, rings=6)
+    m.add(label + "-mesh", "body", mesh, front)
+    m.add(label + "-mesh-back", "body", mesh_back, back)
+    rim_pts = [(np.array([math.cos(a) * r, math.sin(a) * r, dep]) @ R.T) + c for a in np.linspace(0, 2 * math.pi, seg, endpoint=False)]
+    rods = []
+    if kind == "ring":
+        th = truss_h if truss_h is not None else d * 0.08
+        nb = ribs
+        top = [(np.array([math.cos(a) * r * 1.01, math.sin(a) * r * 1.01, dep + 0.02]) @ R.T) + c for a in np.linspace(0, 2 * math.pi, nb, endpoint=False)]
+        bot = [p - n * th for p in top]
+        for i in range(nb):
+            j = (i + 1) % nb
+            rods += [lib.rod(top[i], top[j], d * 0.0025 + 0.01, 4), lib.rod(bot[i], bot[j], d * 0.0025 + 0.01, 4), lib.rod(top[i], bot[i], d * 0.002 + 0.008, 4),
+                     lib.rod(top[i], bot[j], d * 0.0015 + 0.006, 4)]
+    else:
+        for k in range(ribs):
+            a = 2 * math.pi * k / ribs
+            pts = []
+            for s in np.linspace(0.05, 1.04, 7):
+                pts.append((np.array([math.cos(a) * r * s, math.sin(a) * r * s, dep * s * s]) @ R.T) + c - n * 0.09)
+            for i in range(len(pts) - 1):
+                rods.append(lib.rod(pts[i], pts[i + 1], d * 0.003 + 0.01, 4))
+        for i in range(len(rim_pts)):
+            rods.append(lib.rod(rim_pts[i] + n * 0.01, rim_pts[(i + 1) % len(rim_pts)] + n * 0.01, 0.015, 4))
+    m.add(label + "-frame", "body", frame, lib.merge(rods))
+    hub = c - n * 0.12
+    m.add(label + "-hub", "body", GREY, lib.frustum(hub, c - n * 0.35, max(0.12, d * 0.012), max(0.1, d * 0.01), 12))
+    return c - n * 0.35
+
+
+def boom(m, pts, r=0.05, col=SILVER_D, label="boom"):
+    """A jointed boom through the points, with a hinge at every joint."""
+    pts = [V(p) for p in pts]
+    for i in range(len(pts) - 1):
+        m.add(label, "body", col, lib.rod(pts[i], pts[i + 1], r, 8))
+    for p in pts[1:-1]:
+        m.add(label + "-hinge", "body", GREY, lib.box(p, (r * 3.2, r * 3.2, r * 3.2)))
