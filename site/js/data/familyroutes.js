@@ -165,6 +165,22 @@ export const FAMILIES = [
   ['technosat', "TechnoSat", 'renders', 0, 'x1p'],
   // AMSAT's 23 cm Microsat cubes of 1990 and 1993 (GCAT bus Microsat, 10 to 12 kg); the catalogue names 22826 ITAMSAT, where GCAT puts ITAMSAT at 22827 and Healthsat 2 at 22826: the catalogue's name is the one shown
   ['amsat-microsat', "AMSAT Microsat", 'dimensions', 0, 'fru 1u7 1'],
+  // NASA/JPL and the University of Wisconsin's two identical 6U CubeSats (2024, Electron) on Blue Canyon buses, each carrying a TIRS thermal-infrared spectrometer; GCAT's 'Box+sail, 12.7 m' for them is ACS3's data and was not used
+  ['prefire', "PREFIRE", 'dimensions', 0, '1a7d 2c'],
+  // CU Boulder LASP's second Miniature X-ray Solar Spectrometer, a 3U CubeSat (2018, SSO-A)
+  ['minxss-2', "MinXSS-2", 'dimensions', 0, 'xri'],
+  // Kagawa University's tethered pair (2009, H-IIA), drawn docked as it flew: the tether only ever came out a few centimetres to tens of centimetres
+  ['stars-kukai', "STARS (KUKAI), docked", 'dimensions', 0, 'pui'],
+  // Shizuoka University's tethered debris-capture demonstrator (2026), drawn as the docked pair launched; whether the halves have split in orbit is not published
+  ['stars-x', "STARS-X, docked", 'renders', 0, '1hmm'],
+  // Skybox Imaging's first two SkySats (Dnepr, 2013 and 2014): shorter than the C series, no propulsion band, three stacked cell panels a face; the C series keeps skysat.glb
+  ['skysat-ab', "SkySat-A and -B", 'dimensions', 0, 'uey i6'],
+  // Azista BST Aerospace's first satellite, 'ABA First Runner' (Transporter-8, June 2023, on Exolaunch's CarboNIX); 80 kg
+  ['afr-1', "ABA First Runner", 'dimensions', 0, '17yc'],
+  // Meridian Space's first communications payload on a Kongsberg NanoAvionics MP42 bus (Transporter-18, 2026); GCAT's 'Disk + 2 pan' size does not fit the flight photograph, which was followed; unrelated to the Russian Meridian
+  ['meridian-fcl', "Meridian Space First Customer Link", 'dimensions', 0, '25un'],
+  // Orbitworks' (Marlan Space and Loft Orbital) first UAE-built commercial satellite on the Longbow bus (Transporter-18, 2026); no dimensions published
+  ['altair-1', "Orbitworks Altair-1", 'renders', 0, '25up'],
   // MIT Lincoln Laboratory's 1.1 m hollow aluminium radar calibration spheres (1965 and 1971, the second ejected from OV1-21); GCAT bus LCS, 'Sphere', 34-38 kg
   ['lincoln-calibration-sphere', "Lincoln Calibration Sphere", 'dimensions', 0, '11t 345'],
   // Polar Orbiting Passive Atmospheric Calibration Spheres, launched 2013 with CASSIOPE; GCAT bus POPACS, 'Sphere', 0.1 m; POPACS 1 has re-entered
