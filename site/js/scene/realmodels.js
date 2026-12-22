@@ -2673,10 +2673,15 @@ function applyToon(root, colourToken, surface = null, file = null, entry = null)
   // The folds and the cell grid are drawn in each part's own coordinates, so their period is worked out
   // per part from its scale against the model's longest side (pbr.js CRINKLE_PERIODS, GRID_PERIODS).
   let longest = 1;
+  let folds = 1; // pbr.js foldSpan: the folds are spread over the blanket's own extent, not the wings'
   if (look === 'pbr') {
     root.updateMatrixWorld(true);
     const size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());
     longest = Math.max(size.x, size.y, size.z) || 1;
+    const foil = new THREE.Box3();
+    root.traverse((n) => { if (n.isMesh && kit.pbr.roleOf(n.name) === 'foil') foil.expandByObject(n); });
+    const fs = foil.isEmpty() ? null : foil.getSize(new THREE.Vector3());
+    folds = kit.pbr.foldSpan ? kit.pbr.foldSpan(longest, fs ? Math.max(fs.x, fs.y, fs.z) : 0) : longest;
   }
   // 0077 W2-pbr: end
   // A pool PER MODEL, not the shared one. models.js explains why: the hero layer fades a model in
@@ -2749,7 +2754,7 @@ function applyToon(root, colourToken, surface = null, file = null, entry = null)
         const s = n.matrixWorld.getMaxScaleOnAxis() / (root.matrixWorld.getMaxScaleOnAxis() || 1);
         const finish = kit.pbr.finishOf(kit.pbr.roleOf(name) || 'body', tint);
         kit.pbr.pairLooks(n, replacement, () => kit.pbr.pbrMaterial(tint, finish, {
-          foldScale: (kit.pbr.CRINKLE_PERIODS * s) / longest,
+          foldScale: (kit.pbr.CRINKLE_PERIODS * s) / folds,
           gridScale: (kit.pbr.GRID_PERIODS * s) / longest,
           side: replacement.side,
         }));
