@@ -156,7 +156,7 @@ const R14_SAT = { ...W3B, file: 'satellogic-newsat.glb', name: 'Satellogic NewSa
 const R14_PEL = { ...W3B, file: 'planet-pelican.glb', name: 'Planet Pelican' };
 const R14_HAWK = { ...W3B, file: 'hawkeye360-block1.glb', name: 'HawkEye 360 Pathfinder' };
 const R14_GHG = { ...W3B, file: 'ghgsat-c.glb', name: 'GHGSat-C' };
-const R14_GF1 = { ...W3B, file: 'gaofen-1.glb', name: 'Gaofen-1' };
+const R14_GF1 = { ...W3B, file: 'gaofen-1.glb', name: 'a Gaofen optical satellite', generic: true };
 const R178_SPOT = { colour: 'satellite', made: 'dimensions', axes: 'app', file: 'spot67.glb', name: 'SPOT 6 / SPOT 7' };
 const R178_SKY = { ...W3B, file: 'skysat.glb', name: 'SkySat' }; // release 1.7.8 craft part B (public #975): SkySat C series
 // 0078 r14-m5: end
@@ -284,21 +284,21 @@ const FAM = (file, base, pre, rows) => Object.fromEntries(rows.map(([n, c]) => [
 // models-families-3: end
 // models-families-4: begin
 // What the routes of the families' fourth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
-const GF1B = { colour: 'satellite', name: 'Gaofen-1 02 to 04', made: 'dimensions', axes: 'app' };
+const GF1B = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
 const GF5 = { colour: 'satellite', name: 'Gaofen-5', made: 'dimensions', axes: 'app' };
 const GF7 = { colour: 'satellite', name: 'Gaofen-7', made: 'dimensions', axes: 'app' };
-const GF9 = { colour: 'satellite', name: 'Gaofen-9', made: 'dimensions', axes: 'app' };
-const GF11 = { colour: 'satellite', name: 'Gaofen-11', made: 'dimensions', axes: 'app' };
+const GF9 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
+const GF11 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
 const GF13 = { colour: 'satellite', name: 'Gaofen-13', made: 'dimensions', axes: 'app' };
 const GF14 = { colour: 'satellite', name: 'Gaofen-14', made: 'dimensions', axes: 'app' };
 // models-families-4: end
 // models-families-5: begin
 // What the routes of the families' fifth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
-const GF2 = { colour: 'satellite', name: 'Gaofen-2', made: 'dimensions', axes: 'app' };
+const GF2 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
 const GF4 = { colour: 'satellite', name: 'Gaofen-4', made: 'dimensions', axes: 'app' };
 const GF6 = { colour: 'satellite', name: 'Gaofen-6', made: 'dimensions', axes: 'app' };
-const GF8 = { colour: 'satellite', name: 'Gaofen-8', made: 'dimensions', axes: 'app' };
-const GFDM = { colour: 'satellite', name: 'Gaofen Duomo', made: 'dimensions', axes: 'app' };
+const GF8 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
+const GFDM = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
 // models-families-5: end
 // models-megacon-3: begin
 // Guowang's launches by maker (Gunter's Space Page, hwd-01/-04/-07.htm, read 2026-12-21: Type 1 CAST, Type 2 SECM, Type 3 Galaxy Space):

@@ -185,3 +185,17 @@ def eo_imager(m, BX, BY, BZ, barrel_r=0.3, barrel_len=0.7, wings=2, plen=0.9, pw
         for s in (-1, 1):
             flib.array_wing(m, s, s * (BX / 2 + 0.015), wings, plen, pw, (7, 6), yoke=0.25, gap=0.035, cell_col=CELL, frame_col=FRAME, back_col="#3A3F48",
                             line_col=LINE, sada_col=DARK, z=-BZ * 0.15, thick=0.025, sada_r=0.05)
+
+
+def small_cams(m, zE, spots, r=0.07, L=0.16, tilt=0.0, label="wide-cams"):
+    """Small camera barrels on the Earth face: each a frame-coloured tube with a dark lens, tipped outward by `tilt` (radians) so a
+    row of them can fan across the swath."""
+    parts, lenses = [], []
+    for x, y in spots:
+        out = V(np.sign(x) * np.sin(tilt) if x else 0, 0, np.cos(tilt) if x else 1)
+        b = V(x, y, zE)
+        parts.append(frustum(b, b + out * L, r, r * 0.95, 12, caps=False))
+        parts.append(box(b + V(0, 0, 0.025), (r * 2.4, r * 2.4, 0.04)))
+        lenses.append(disc(b + out * (L - 0.02), out, r * 0.8, 12))
+    m.add(label, "body", "#E4E6E3", merge(parts))
+    m.add(label + "-lens", "mirror", "#1A2230", merge(lenses))
