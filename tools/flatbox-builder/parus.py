@@ -6,15 +6,14 @@ Metres, the app's axes: the drum's axis is Z, +Z the Earth end (the equipment sk
 gravity-gradient boom and its end mass toward the zenith (-Z). The origin is the centre of the drum. A drum has no wing: the cells wrap
 round it, so there is no +X/+Y wing to lay.
 
-PUBLISHED: J. McDowell's GCAT (planet4589.org): 820 kg, 5.0 m long, 2.0 m across, span 17 m, shape "Cyl + Ant"; Gunter's Space Page
-(space.skyrocket.de/doc_sdat/parus.htm): KAUR-1 bus, 820 kg, solar cells and batteries, NPO PM; RussianSpaceWeb (russianspaceweb.com/
+PUBLISHED: J. McDowell's GCAT (planet4589.org): 820 kg, 5.0 m long, 2.0 m across, span 17 m, shape "Cyl + Ant"; Wikipedia 'Parus
+(satellite)' (CC BY-SA 4.0 text): NPO PM, the KAUR-1 bus; RussianSpaceWeb (russianspaceweb.com/
 parus.html): a "standard drum-shape satellite bus, known as KAUR-1"; Wikipedia's KAUR article: KAUR-1 a pressurised cylinder 2 m across
 and about 3 m long, no propulsion, passive magnetic and gravity-gradient attitude control.
 READ OFF PICTURES, LOOKED AT ONLY: RussianSpaceWeb's photograph of a Parus during assembly at ISS Reshetnev (parus_processing_2.jpg) and
 of the declassified Tsyklon/Parus shown at VDNKh (vdnkha_1.jpg, ISS Reshetnev); ISS Reshetnev's rendering of Tsyklon (tsyklon_2.jpg);
-and, for the shared bus, labelled so, the civil twins on Gunter's pages: the photograph of Nadezhda in the clean room (img_sat/
-nadezhda__2.jpg), the painting of Parus/Nadezhda (img_sat/nadezhda__1.jpg) and the rendering of Tsikada (img_sat/tsikada__1.jpg). They
-show: a squat drum wholly clad in dark blue cells in narrow upright strips, cut by two thin light bands; the zenith deck rimmed by a red
+(REDRAWN 22 Dec 2026 under the licence rule: pictures of the civil twins on a source this repository
+no longer uses are no longer drawn from; the shape stands on these three, unchanged). They show: a squat drum wholly clad in dark blue cells in narrow upright strips, cut by two thin light bands; the zenith deck rimmed by a red
 flange with a hub, a tapering lattice tower of red and white members carrying short rods, the long thin boom out of the tower's top to a
 small end mass; thin whips slanting out from the zenith rim; at the Earth end a silver skirt over a smaller equipment section, short
 arms slanting down from the lower rim with small disc antennas, and a thin mast down the axis.

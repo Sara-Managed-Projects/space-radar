@@ -5,10 +5,11 @@ the cells face. The origin is near the middle of the pressurised cylinder.
 
 PUBLISHED: a pressurised container about 1.3 m across and 1.3 m long, thermal control by shutters and honeycomb radiator panels, a
 three-axis-stabilised bus sharing power and thruster units with Uragan-M (GLONASS-M), the SADKO-3 radar altimeter (Thales Alenia
-Space), laser retroreflectors ("two-cone", ILRS) and a GLONASS/GPS receiver (Gunter's Space Page geo-ik-2.htm; ILRS gik2_general;
-RussianSpaceWeb geo-ik-2-3.html); GCAT: 900 kg, 3.0 m long, 1.3 m across.
-READ OFF PICTURES, LOOKED AT ONLY (two ISS Reshetnev renders: the circa-2015 "deployed, sans thermal protection" view on
-RussianSpaceWeb and ILRS, and the older view on Gunter's Space Page): a grey cylinder with a drum of round shutter holes near its
+Space), laser retroreflectors ("two-cone", ILRS) and a GLONASS/GPS receiver (ILRS gik2_general; RussianSpaceWeb geo-ik-2-3.html;
+Wikipedia 'Geo-IK-2'); GCAT: 900 kg, 3.0 m long, 1.3 m across.
+READ OFF PICTURES, LOOKED AT ONLY (ISS Reshetnev's circa-2015 "deployed, sans thermal
+protection" render on RussianSpaceWeb and ILRS; REDRAWN 22 Dec 2026 under the licence rule: an older view on a source this repository no
+longer uses is no longer drawn from, and the shape stands on this render alone, unchanged): a grey cylinder with a drum of round shutter holes near its
 far end and tall flat grey radiator panels standing off its sides; a gold-wrapped instrument section at the Earth end carrying a
 large black shallow dish with a feed on thin struts; two wings of three square panels of deep blue cells on yokes from the cylinder's
 far half; a green drum on a frame at the far end with small boxes and short masts; an orange-and-white striped cone and a perforated

@@ -157,11 +157,6 @@ inmarsat-3
 ufo
 mev
 bus-alphabus
-tselina-d
-parus
-lotos-s
-pion-nks
-geo-ik-2
 milstar-1
 milstar-2
 dscs-3
@@ -246,13 +241,10 @@ espasat
 sda-t1tl-lockheed
 sda-t1tl-northrop
 worldview-legion
-strela-3
 rassvet-3
 globalstar-3
 globalstar-1
 emka
-plazma-a
-oko-us-k
 nivelir
 skrl-756
 karat-200
