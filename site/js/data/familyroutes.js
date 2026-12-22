@@ -254,7 +254,8 @@ export const FAMILIES = [
   // Airbus's four CO3D stereo imagers, launched together on 2025-156 (Gunter co3d.htm: S250 bus, about 300 kg, two arrays)
   ['co3d', 'CO3D', 'dimensions', 0, '1e2s 1 1 1'],
   // SSTL's three DMC3-FM1 to FM3, launched together on 2015-032 (Gunter uk-dmc-3.htm: SSTL-300 S1, 447 kg)
-  ['dmc3', 'DMC3 (TripleSat)', 'dimensions', 0, 'vez 1 1'],
+  // and SSTL S1-4 (NORAD 43618, 2018), SSTL's own SSTL-300S1 imager on the same platform (SSTL's DMC3 page)
+  ['dmc3', 'DMC3 (TripleSat)', 'dimensions', 0, 'vez 1 1 28l'],
   // KARI's twins with the AEISS-C imager (Gunter cas500-1.htm: about 500 kg, four arrays); CAS500-3 and -4 carry other payloads and have files of their own
   ['cas500-1', 'CAS500-1 and -2', 'dimensions', 0, '10zg g9l'],
   // KARI's CAS500-3 on the same bus with a payload of its own (Gunter cas500-3.htm)
