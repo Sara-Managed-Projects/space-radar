@@ -60,7 +60,7 @@ for (const fam of FAM.FAMILIES) {
   if (row) check(row.file === file, `${id}: the row's file is ${row.file}, not ${file}`);
   check(existsSync(join(ROOT, 'site/models', file)), `${id}: site/models/${file} is not on disc`);
   if (row && row.illustrative) {
-    check(how === 'form' && generic === 1 && typeof made.form === 'string', `${id}: an illustrative form says made 'form' and is generic`);
+    check(how === 'form' && generic === 1 && typeof made.form === 'string', `${id}: an illustrative form says made 'form' (COPY.drawing.objectMade.form) and is generic`);
   } else {
     check(typeof made[how] === 'string', `${id}: made ${JSON.stringify(how)} is not one of the card's sentences`);
     if (row) check(made[how] === row.honesty, `${id}: made ${how} prints "${made[how]}", the row's honesty is "${row.honesty}"`);
