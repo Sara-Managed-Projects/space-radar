@@ -133,4 +133,15 @@ export const FAMILIES = [
   ['fastsat', 'FASTSAT', 'dimensions', 0, 'sq1'],
   ['pandora', 'Pandora', 'dimensions', 0, '1g03'],
   ['forte', 'FORTE', 'dimensions', 0, 'j88'],
+  // old-1 (2026-12-22): craft launched before 2000; Okean-O and Helios 1 built to pictures, the rest forms
+  ['scd', 'a Brazilian SCD data-collection satellite', 'form', 1, 'hcq 2bq'],
+  ['techsat', 'an Israeli university small satellite (TechSat)', 'form', 1, 'jlh'],
+  ['dlr-tubsat', 'a Berlin university small satellite (DLR-TUBSAT)', 'form', 1, 'jvh'],
+  ['astex', 'a US Space Test Program experiment carrier (ASTEX)', 'form', 1, '4ag'],
+  ['plasma-a', 'a Soviet reactor test satellite (Plasma-A)', 'form', 1, 'e17'],
+  ['auos', 'a Yuzhnoye AUOS research satellite (Intercosmos)', 'form', 1, 'fmt 17a'],
+  ['okean-oe', 'a Soviet Okean ocean-observation satellite', 'form', 1, 'gid'],
+  ['oko', 'a Soviet Oko early-warning satellite', 'form', 1, 'fxz'],
+  ['okean-o', 'Okean-O', 'dimensions', 0, 'jyc'],
+  ['helios-1', 'Helios 1', 'dimensions', 0, 'k1l'],
 ];
