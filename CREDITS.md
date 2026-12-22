@@ -2521,6 +2521,22 @@ public references.
 **Credit lines:** `3D model: built by Space Radar from CASC's published dimensions and public pictures (built from public references)`.
 CASC does not endorse this work.
 <!-- internal #409, batch 4: end -->
+<!-- models/smallsat: begin -->
+## 3d-smallsat. Small-satellite families built in code (2026-12-22)
+
+Built by Space Radar in code (`tools/smallsat-builder/*.py`) from published sizes (J. McDowell's GCAT, <https://planet4589.org/space/gcat/>,
+satcat.tsv of 2026-12-20, CC BY 4.0; the operators' and makers' pages) and public pictures, which were looked at only: none was traced,
+copied or shipped. Built from public references. No lettering, flag or logo is drawn.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `iride-hawk.glb` | a bare-aluminium box with screwed seams, one big round camera opening in the dark segmented separation ring on the Earth end, two wings of two panels in the plane of the cell-covered top, a raised silver X-band block, thrusters and patches on the back | photographs or pictures, looked at only: Argotec HAWK for Earth Observation (HEO) datasheet, NASA RSDO Rapid IV catalogue; IRIDE Pathfinder Hawk satellite (ESA); IRIDE HEO constellation in the cleanroom (ESA, June 2025) | 51 KB |
+| `iride-eaglet.glb` | a tall 16U-class box with silver rails, black foil on two long faces and silver plates with star trackers on the others, two wings of two long panels opened flat with copper traces, the imager's round drum on the Earth end, the separation ring below and four AIS rods | photographs or pictures, looked at only: Italy's IRIDE programme prepares Eaglet II satellites (ESA, photograph OHB); Italy's IRIDE Eaglet II satellites with multispectral sensors (ESA video poster, OHB render); IRIDE Eaglet II (Gunter's Space Page) | 39 KB |
+| `yam-arrow.glb` | a trapezoid body in white beta cloth with stitched seams, star trackers and a gold radiator, silver leaning sides, two long single-panel wings on booms, a cluster of imager barrels between four wrapped posts and a tapered mast on the Earth end | photographs or pictures, looked at only: YAC-1 (EDC-01) in thermal test (spaceq.ca / satellitetoday.com, April 2025, credit Loft Orbital); Loft Orbital newsroom: YAM-8, YAM-9 and the Longbow render (2025-2026); YAM-8 and EarthDaily 1 (Gunter's Space Page) | 43 KB |
+| `yam-leostella.glb` | an upright box, a riveted aluminium bus below and a gold Kapton payload hub above with its black window, two tall fixed panels leaning out at the sides on a strut, horn antennas, a radiator strip and the separation ring | photographs or pictures, looked at only: YAM 7 / VanZyl 1 (Gunter's Space Page, photograph); Hydrosat VanZyl-1 announcement render (satnews.com, 19 Aug 2024); YAM-6: the rise of the virtual mission (Loft Orbital) | 28 KB |
+| `kepler-aether.glb` | a wide flat copper-Kapton slab with trapezoid ends, a white antenna tile on a black gimbal held up by a gold tripod, leaning silver optical terminals with red covers, white housings at the corners and two wings of four panels with hold-down bosses | photographs or pictures, looked at only: Kepler AETHER testing (SpaceQ, 9 Jan 2026; newspace.im); Kepler AETHER integration photographs (newspace.im) | 60 KB |
+| `kepler-aether-2.glb` | a near-cubic bare aluminium body, two gold circuit-board panels with clipped-corner cells, a silver optical terminal lying on its side with a black aperture ring beside a gold box, a white sensor head, and two thin silver plates in a V | photographs or pictures, looked at only: Kepler AETHER-2 pathfinder photographs (newspace.im) | 32 KB |
+<!-- models/smallsat: end -->
 
 <!-- models/cn-gov: begin -->
 ## 3c-cn-gov. Chinese government, science and experimental satellites built in code (2026-12-21)
