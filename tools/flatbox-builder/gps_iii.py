@@ -2,8 +2,8 @@
 
 Metres, the app's axes, kept from the first build: +Z the antenna face (the Earth), +X the wing axis, +Y the side the cells face.
 
-PUBLISHED (cited in the registry row, unchanged): the body 1.8 x 2.5 x 3.4 m and the span 15 m (eoPortal's table); an apogee propulsion
-system, unlike IIF; the UHF crosslink and TT&C (eoPortal); laser retroreflector arrays delivered for SV09 and SV10 (US Space Force photograph
+PUBLISHED (cited in the registry row, unchanged): a liquid apogee engine, unlike IIF (Lockheed Martin); the body 1.8 x 2.5 x 3.4 m and the
+span 15 m are ours, kept (their source is dropped); laser retroreflector arrays delivered for SV09 and SV10 (US Space Force photograph
 'Laser Retroflector Arrays, for GPS III SV9 and SV10, delivered to Lockheed Martin', public domain, looked at).
 READ OFF PICTURES, LOOKED AT ONLY (the US Air Force's render 'GPS Block IIIA', public domain, on Wikimedia Commons): a tall box under dark,
 glinting bronze blanket, taped in panels, with a long recessed radiator channel and a white cylinder down it on a narrow face, a white

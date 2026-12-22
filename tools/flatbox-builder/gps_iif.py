@@ -2,9 +2,9 @@
 
 Metres, the app's axes, kept from the first build: +Z the antenna face (the Earth), +X the wing axis, +Y the side the cells face.
 
-PUBLISHED (cited in the registry row, unchanged): the body 2.5 x 2.1 x 1.8 m and the span 13.11 m (eoPortal's table, Air & Space Forces
-Magazine); the navigation antenna of twelve helices in two circles, the four inner ones at 22.5, 112.5, 202.5 and 292.5 degrees from +Y
-(ESA, Dilssner and others, IGS Workshop 2012). No apogee motor (eoPortal: the launchers put IIF straight into its orbit).
+PUBLISHED (cited in the registry row, unchanged): the body 2.5 x 2.1 x 1.8 m (ours, kept: its source is dropped) and the span 13.11 m (Air &
+Space Forces Magazine: 43.1 ft); the navigation antenna of twelve helices in two circles, the four inner ones at 22.5, 112.5, 202.5 and 292.5 degrees from +Y
+(ESA, Dilssner and others, IGS Workshop 2012). No apogee motor (Wikipedia: the launchers put IIF straight into its orbit).
 READ OFF PICTURES, LOOKED AT ONLY (both US Air Force paintings of Block IIF, public domain, on Wikimedia Commons: 'GPS Satellite NASA art-iif'
 and 'Navstar-2F'): a box in gold-to-amber blanket, crinkled and taped in panels, with white trim along its far edges and small white units
 on its upper corners; the helices stand in a dark frame under the box, each a pale radome with a pointed tip; a long antenna at the
