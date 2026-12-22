@@ -45,7 +45,7 @@ def radiators(m, sx, sy, sz, face=WHITE_OSR, seam=WHITE_OSR_SEAM, over=0.0, wide
         m.add("osr", "body", face, lib.grid((x + sgn * 0.025, 0, zc), u, v, w if sgn > 0 else h, h if sgn > 0 else w, 1, 1))
         m.add("osr-seam", "body", seam, lib.seams_on_face((x + sgn * 0.03, 0, zc), (sgn, 0, 0), (0, 1, 0), w, h, tiles[0], tiles[1], width=0.012, lift=0.0))
         for k in (-1, 1):
-            m.add("radiator-edge", "body", SILVER_D, lib.box((x, k * w / 2, zc), (0.07, 0.035, h)))
+            m.add("radiator-edge", "body", SILVER_D, lib.box((x, k * w / 2, zc), (0.07, 0.035, h + 0.012)))
 
 
 def earth_deck(m, sx, sy, sz, foil, horns=((0.0, -0.35, 2, 3),), omnis=((-0.6, 0.6), (0.6, 0.6)), sensor=(0.0, 0.7)):

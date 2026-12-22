@@ -33,7 +33,7 @@ BLACKBAFFLE = "#101216"
 def build():
     m = Model("fengyun-4")
     bc = V(0, 0, BZ / 2)
-    m.add("structure", "body", DARK, box(bc, (BX - 0.02, BY - 0.02, BZ - 0.02)))
+    m.add("structure", "body", DARK, box(bc, (BX - 0.12, BY - 0.12, BZ - 0.12)))
     # gold blanket on +X, +Y, -Z; -Y and -X carry the radiator grid in a grey frame (the render's grey side)
     blanket_box(m, "blanket", bc, (BX, BY, BZ), FOIL_GOLD, faces="XYz", seed=7, cut=0.24, crinkle=0.024)
     # -Y face
@@ -90,7 +90,7 @@ def build():
         m.add("dish-feed", "body", GREY, rod(p + V(0, 0, 0.35), p + V(0, 0, 0.35) + ax * r * 0.8, 0.012, 4))
     m.add("rod-antenna", "body", WHITE, rod(V(0.3, -0.95, top), V(0.35, -1.0, top + 0.6), 0.012, 4))
     m.add("ttc-cylinder", "body", WHITE, frustum(V(-BX / 2 - 0.15, -BY / 2 + 0.2, 0.6), V(-BX / 2 - 0.15, -BY / 2 + 0.2, 1.1), 0.09, 0.09, 12))
-    m.add("ttc-bracket", "body", GREY, box(V(-BX / 2 - 0.07, -BY / 2 + 0.2, 0.85), (0.14, 0.06, 0.06)))
+    m.add("ttc-bracket", "body", GREY, box(V(-BX / 2 - 0.09, -BY / 2 + 0.2, 0.85), (0.14, 0.06, 0.06)))
     # the far end (-Z): adapter ring, apogee engine, thrusters
     m.add("adapter", "body", "#9AA1AB", frustum((0, 0, -0.01), (0, 0, -0.18), 0.6, 0.6, 32, caps=False))
     m.add("adapter-flange", "body", GREY, disc((0, 0, -0.18), (0, 0, -1), 0.63, 32, r_in=0.52))
@@ -112,7 +112,7 @@ def build():
     b0 = V(-BX / 2, 0.3, BZ - 0.4)
     b1 = b0 + V(-5.2, 0, 0.5)
     m.add("boom", "body", "#C9CDD2", rod(b0, b1, 0.025, 6))
-    m.add("boom-hinge", "body", DARK, box(b0 + V(-0.08, 0, 0), (0.16, 0.14, 0.14)))
+    m.add("boom-hinge", "body", DARK, box(b0 + V(-0.09, 0, 0), (0.16, 0.14, 0.14)))
     m.add("boom-sensor", "body", "#D7DBDF", merge([frustum(b0 + (b1 - b0) * t - V(0.06, 0, 0), b0 + (b1 - b0) * t + V(0.06, 0, 0), 0.045, 0.045, 8) for t in (0.45, 0.7, 1.0)]))
     harness(m, [(BX / 2 - 0.1, 0.9, BZ + 0.02), (0.6, 0.95, BZ + 0.02), (0.6, 0.6, BZ + 0.02)], 0.015, "#C9C6BC", clips=GREY)
     return palette(m, {(None, "#9AA1AB"): GREY, (None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#C9C6BC"): WHITE,

@@ -46,7 +46,7 @@ def curved_reflector(c, u, v, su, sv, sag, nu=10, nv=6):
 def build():
     m = Model(FILE_ID)
     zt = BZ / 2
-    m.add("structure", "body", DARK, box(V(0, 0, 0), (BX - 0.03, BY - 0.03, BZ - 0.03)))
+    m.add("structure", "body", DARK, box(V(0, 0, 0), (BX - 0.06, BY - 0.06, BZ - 0.06)))
     blanket_box(m, "foil", V(0, 0, 0), (BX, BY, BZ), FOIL_GOLD, faces="xXyYzZ", seed=5, cut=0.2, crinkle=0.024)
     plate_panel(m, "side-plate", V(0.2, -BY / 2 - 0.03, 0.0), (1.1, 0.03, 1.0), "#B9BEC6", GREY, ribs=4, axis=0)
     # THE Y OF ARMS on the Earth face: three light-blue lattice beams 2.6 m long at 120 degrees, a hub, the receivers along them
