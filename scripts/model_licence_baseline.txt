@@ -116,12 +116,6 @@ gosat
 microcarb
 capella-acadia
 qps-sar
-hawkeye360-defiant
-defiant-bus
-orbcomm-og2
-geesat
-orbcomm-og1
-ion-scv
 kuiper
 guowang-cast
 guowang-secm
