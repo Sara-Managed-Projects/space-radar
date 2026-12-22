@@ -182,7 +182,7 @@ export const FAMILIES = [
   // Maxar's six WorldView Legion imagers (2024-081, 2024-146, 2025-025)
   ['worldview-legion', 'WorldView Legion', 'dimensions', 0, '1a09 1 my 1 1vz 1'],
   // GCAT's Strela-3 rows (14F13/17F13): COSMOS 2385 to 2481; the Strela-3M (Rodnik-S) rows are under gonets-m
-  ['strela-3', 'Strela-3', 'dimensions', 0, 'kvk 1 bb 1 b7 1 fa 1 3hy 1 1 1ym 2 2ht'],
+  ['strela-3', 'Strela-3', 'dimensions', 0, 'kvk 1 bb 1 b7 1 fa 1 3hy 1 1 1ym 2 19x 17w'],
   // Bureau 1440's Rassvet-3 broadband craft: every RASSVET-3 in the catalogue copy (2026-061, 2026-165, 2026-275)
   ['rassvet-3', 'Rassvet-3', 'renders', 0, '1gqw 1 1 2 1 1 1 1 1 1 1 1 1 1 1 ogt 1 1 1 1 1 1 1 1 1 1 1 1 1 1 14k 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1'],
   // the eight MDA / Rocket Lab replenishment craft launched together on 2026-08-16 (2026-185)
@@ -200,7 +200,6 @@ export const FAMILIES = [
   // models-milcom-9: end
   // models-milcom-8: begin -- the military catalogue's unpictured craft, illustrative forms at GCAT's sizes (registry/models.yaml rows of the same ids)
   // models-milcom-8: Persona (GCAT bus Persona-1, TsSKB-Progress, 7 t, 6.3 x 2.7 m): COSMOS 2486 and 2506. No picture is public: a form at GCAT's size (kind: illustrative)
-  ['persona', 'a Persona-class reconnaissance satellite', 'form', 1, 'u89 16a'],
   // models-milcom-8: COSMOS 2523 (GCAT 'Naprazheniye No. 1?', 47 kg, 0.4 x 0.2 m box), released from COSMOS 2521. No picture: a form at GCAT's size (kind: illustrative)
   ['naprazheniye', 'a small released inspector craft', 'form', 1, 'x62'],
   // models-milcom-8: the Lotos subsatellites (GCAT 'Lotos subsat 1/2', about 10 kg, 0.3 x 0.2 m): COSMOS 2566 and 2571. No picture: a form at GCAT's size (kind: illustrative)
@@ -222,7 +221,7 @@ export const FAMILIES = [
   // COSMOS 2084, an Oko (US-K) missile-warning satellite (GCAT)
   ['oko-us-k', 'Oko (US-K), a missile-warning satellite', 'dimensions', 0, 'fxz'],
   // the Nivelir inspectors COSMOS 2504 and 2538 (GCAT 14F150); no picture is public (kind: illustrative)
-  ['nivelir', 'an illustrative Nivelir inspector', 'form', 1, 'vaj 2zh'],
+  ['nivelir', 'an illustrative Nivelir inspector', 'form', 1, 'vaj 2zh fl7'],
   // the SKRL-756 calibration spheres COSMOS 2493 and 2494 (kind: illustrative)
   ['skrl-756', 'an illustrative SKRL-756 calibration sphere', 'form', 1, 'ugy 1'],
   // Nivelir-L on the Karat-200 bus, COSMOS 2576 and 2588 (kind: illustrative)
@@ -364,6 +363,62 @@ export const FAMILIES = [
   ['tianlian-3', 'a Chinese data relay satellite with two large dishes (Tianlian-3)', 'form', 1, '25ak'],
   ['mozhaets-6', 'a small military-academy satellite (Mozhaets-6)', 'form', 1, '1elx'],
   ['wfov', 'WFOV (USA 332)', 'dimensions', 0, '14uk'],
+  // rumil-1 (2026-12-22): Russian military and government craft in low orbit; Kondor-FKA and Persona built to pictures, the rest forms
+  ['ru-msat-500', 'a Russian military small satellite', 'form', 1, '1b7g'],
+  ['yubileiny', 'a Russian university satellite (Yubileiny)', 'form', 1, 'pfd'],
+  ['strela-1m', 'a Russian amateur radio satellite (Strela-1M class)', 'form', 1, 'i33 3h0'],
+  ['marafon', 'a Russian Internet-of-Things satellite (Marafon-IoT)', 'form', 1, '19kw 6b5 2'],
+  ['dx-1', 'a Russian demonstration microsatellite (DX1)', 'form', 1, 'ux3'],
+  ['mka-pn1', 'a Russian small satellite (MKA-PN1)', 'form', 1, 'tvb'],
+  ['rassvet-2', 'a Russian broadband test satellite (Rassvet-2)', 'form', 1, '1a4j 1 1'],
+  ['kondor-fka', 'Kondor-FKA', 'dimensions', 0, '17sk 45i'],
+  ['persona', 'Persona', 'dimensions', 0, 'u89 16a'],
+  // usmil-1 (2026-12-22): US military and government craft; DMSP 5D-3, SPHEREx, Coriolis and TacSat-4 built to pictures, the rest forms
+  ['wsf-m', 'a US Space Force weather satellite (WSF-M)', 'form', 1, '19w9'],
+  ['sbss', 'a US space surveillance satellite (SBSS)', 'form', 1, 'sog'],
+  ['sda-tracking-t0', 'a US missile-tracking demonstration satellite', 'form', 1, '19hn 1 1 1 1 1'],
+  ['starshield-bb', 'a US Space Development Agency demonstration satellite', 'form', 1, '17ca 1 182 3'],
+  ['blackjack-aces', 'a DARPA Blackjack demonstration satellite', 'form', 1, '17xy 5 1'],
+  ['dmsp-5d3', 'DMSP Block 5D-3', 'dimensions', 0, 'lna 14s 4yl'],
+  ['spherex', 'SPHEREx', 'dimensions', 0, '1cr2'],
+  ['coriolis', 'Coriolis', 'dimensions', 0, 'lbs'],
+  ['tacsat-4', 'TacSat-4', 'dimensions', 0, 't6i'],
+  // usmil-2 (2026-12-22): more US military and government craft; FASTSAT, Pandora and FORTE built to pictures, the rest forms
+  ['ors-5', 'a US space-surveillance satellite (ORS-5)', 'form', 1, 'x49'],
+  ['stpsat-5', 'a US Space Test Program satellite (STPSat-5)', 'form', 1, 'xrm'],
+  ['stpsat-7', 'a US Space Test Program satellite (STPSat-7)', 'form', 1, '1gye'],
+  ['falconsat-6', 'a US Air Force Academy satellite (FalconSAT-6)', 'form', 1, 'xt3'],
+  ['falconsat-10', 'a US Air Force Academy satellite (FalconSAT-10)', 'form', 1, '18z7'],
+  ['npsat1', 'a US Naval Postgraduate School satellite (NPSAT1)', 'form', 1, 'y7o'],
+  ['prox-1', 'a Georgia Tech proximity-operations satellite (Prox-1)', 'form', 1, 'y7n'],
+  ['hisat', 'a NovaWurks HiSat cell satellite', 'form', 1, 'xt7 g8s'],
+  ['podsat', 'a DARPA small satellite (PODSAT)', 'form', 1, 'xct'],
+  ['pext', 'a US polar experiment satellite (PEXT)', 'form', 1, '1e22'],
+  ['york-s-class', 'a US Space Development Agency demonstration satellite (T1DES)', 'form', 1, '1dsu'],
+  ['photon-puma', 'a Rocket Lab Photon satellite (Victus Haze)', 'form', 1, '1hqm'],
+  ['fastsat', 'FASTSAT', 'dimensions', 0, 'sq1'],
+  ['pandora', 'Pandora', 'dimensions', 0, '1g03'],
+  ['forte', 'FORTE', 'dimensions', 0, 'j88'],
+  // old-1 (2026-12-22): craft launched before 2000; Okean-O and Helios 1 built to pictures, the rest forms
+  ['scd', 'a Brazilian SCD data-collection satellite', 'form', 1, 'hcq 2bq'],
+  ['techsat', 'an Israeli university small satellite (TechSat)', 'form', 1, 'jlh'],
+  ['dlr-tubsat', 'a Berlin university small satellite (DLR-TUBSAT)', 'form', 1, 'jvh'],
+  ['astex', 'a US Space Test Program experiment carrier (ASTEX)', 'form', 1, '4ag'],
+  ['auos', 'a Yuzhnoye AUOS research satellite (Intercosmos)', 'form', 1, 'fmt 17a'],
+  ['okean-oe', 'a Soviet Okean ocean-observation satellite', 'form', 1, 'gid'],
+  // transfer-1 (2026-12-22): transfer vehicles and hosted buses; DiskSat built to pictures, the rest forms
+  ['vigoride', 'a Momentus Vigoride orbital service vehicle', 'form', 1, '14pk 1rs acp'],
+  ['sherpa-fx', 'a Spaceflight Sherpa free-flying carrier', 'form', 1, '10n2 14w 2xp'],
+  ['sherpa-ltc', 'a Spaceflight Sherpa-LTC carrier with chemical propulsion', 'form', 1, '15h6'],
+  ['corvus-xl', 'a small satellite on the Corvus-XL bus (Astro Digital)', 'form', 1, '11qj 1 17 akx 1h5 36'],
+  ['corvus-micro', 'a small satellite on the Corvus-Micro bus (Astro Digital)', 'form', 1, '1csf 1 2db 2s1 5'],
+  ['launcher-orbiter', 'a Launcher Orbiter transfer vehicle', 'form', 1, '17y8'],
+  ['mp42', 'a small satellite on the MP42 bus (NanoAvionics)', 'form', 1, '18zb 3tp zq s 1 2z5 gb'],
+  ['otter-pup', 'a docking demonstrator (Starfish Space Otter Pup)', 'form', 1, '1dsp'],
+  ['argonaut', 'a water-propelled transfer vehicle (Argo Space Argonaut)', 'form', 1, '1hxb'],
+  ['disksat', 'DiskSat', 'dimensions', 0, '1fv7 1 1 1'],
+  ['okean-o', 'Okean-O', 'dimensions', 0, 'jyc'],
+  ['helios-1', 'Helios 1', 'dimensions', 0, 'k1l'],
   // models-families-10: begin -- forge #174, the families' tenth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22
   // PRISMA (ASI; OHB Italia, 2019)
   ['prisma', 'PRISMA', 'renders', 0, 'y08'],

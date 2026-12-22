@@ -1090,7 +1090,12 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
   const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
   const files = /^(persona|naprazheniye|lotos-subsat|mozhaets-6|ru-unk-a|ru-unk-b|usa-p11|usa-sldcom)\.glb$/;
-  for (const [norad, name, file] of [[39177, 'COSMOS 2486', 'persona.glb'], [40699, 'COSMOS 2506', 'persona.glb'], [42986, 'COSMOS 2523', 'naprazheniye.glb'],
+  // rumil-1: the two Persona craft wear the build to the Persona drawing, made 'dimensions', not the earlier form
+  for (const [norad, name] of [[39177, 'COSMOS 2486'], [40699, 'COSMOS 2506']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === 'persona.glb' && got.made === 'dimensions', `${name} (${norad}) wears persona.glb built to dimensions (${JSON.stringify(got)})`);
+  }
+  for (const [norad, name, file] of [[42986, 'COSMOS 2523', 'naprazheniye.glb'],
     [54383, 'COSMOS 2566', 'lotos-subsat.glb'], [58172, 'COSMOS 2571', 'lotos-subsat.glb'], [65589, 'COSMOS 2595 (MOZHAETS 6)', 'mozhaets-6.glb'],
     [67675, 'COSMOS 2601', 'ru-unk-a.glb'], [67682, 'COSMOS 2608', 'ru-unk-a.glb'], [68754, 'COSMOS 2609', 'ru-unk-b.glb'], [68764, 'COSMOS 2614', 'ru-unk-b.glb'],
     [21949, 'USA 81', 'usa-p11.glb'], [23893, 'USA 119', 'usa-sldcom.glb']]) {
