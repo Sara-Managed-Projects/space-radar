@@ -313,8 +313,8 @@ const guowangResolve = (record) => {
 const SV1 = { colour: 'satellite', name: 'SuperView-1', made: 'dimensions', axes: 'app' };
 const SHIPIN03 = { colour: 'satellite', name: 'Jilin-1 Shipin-03', made: 'dimensions', axes: 'app' };
 const GUANGPU = { colour: 'satellite', name: 'Jilin-1 Guangpu', made: 'dimensions', axes: 'app' };
-const TIANQI8 = { colour: 'satellite', name: 'Tianqi (7 to 15 drawing)', made: 'dimensions', axes: 'app' };
-const TIANQI6 = { colour: 'satellite', name: 'Tianqi-6', made: 'dimensions', axes: 'app' };
+const TIANQI8 = { colour: 'satellite', name: 'a Tianqi IoT satellite', made: 'dimensions', axes: 'app', generic: true };
+const TIANQI6 = { colour: 'satellite', name: 'a Tianqi IoT satellite', made: 'dimensions', axes: 'app', generic: true };
 // models-families-6: end
 
 // 0078 r14-m2: begin

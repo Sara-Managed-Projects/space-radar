@@ -142,8 +142,6 @@ blacksky-gen3
 superview-neo1
 superview-neo2
 superview-neo3
-piesat-1a
-piesat-1b
 jilin1-kuanfu01
 gaofen-1b
 gaofen-5
@@ -156,13 +154,8 @@ gaofen-4
 gaofen-8
 gaofen-dm
 superview-1
-tianqi-8
-tianqi-6
 orbcomm-og1
 ion-scv
-centispace-1
-centispace-2
-tianqi
 kuiper
 guowang-cast
 guowang-secm
