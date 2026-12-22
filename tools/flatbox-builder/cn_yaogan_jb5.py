@@ -16,6 +16,7 @@ OURS (not published): the body's 1.4 x 3.0 x 1.4 m, the radar plate's 5.0 x 2.0 
 """
 import flib
 from flib import *  # noqa: F401,F403
+import cn_clear  # noqa: E402
 
 FILE_ID = "yaogan-jb5-form"
 BX, BY, BZ = 1.4, 3.0, 1.4
@@ -37,7 +38,7 @@ def build():
     for s in (-1, 1):
         x = s * (BX / 2 + 0.01)
         m.add("radiator", "body", WHITE, box((x, -0.6, BZ / 2), (0.012, 1.4, 1.0)))
-        m.add("radiator-lines", "body", GREY, merge([box((x + s * 0.008, -0.6 - 0.7 + 1.4 * k / 6, BZ / 2), (0.008, 0.012, 1.0)) for k in range(1, 6)]))
+        m.add("radiator-lines", "body", GREY, merge([box((x + s * 0.008, -0.6 - 0.7 + 1.4 * k / 6, BZ / 2), (0.008, 0.012, 0.98)) for k in range(1, 6)]))
     e = 0.04
     rails = [box((sx * BX / 2, 0, sz * BZ / 2 + BZ / 2), (e, BY + e, e)) for sx in (-1, 1) for sz in (-1, 1)]
     rails += [box((sx * BX / 2, sy * BY / 2, BZ / 2), (e, e, BZ)) for sx in (-1, 1) for sy in (-1, 1)]
@@ -98,6 +99,7 @@ def build():
     # THE WING: one wing of five tall panels from the +X face, standing off on the drive's yoke, cells to +Y
     array_wing(m, 1, BX / 2, 5, 1.0, 2.2, (6, 4), yoke=0.5, cell_col=CELL, frame_col="#C9CDD2", back_col=DARK, line_col="#8F97A3",
                z=BZ / 2, gap=0.04)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#9AA1AB"): GREY, (None, "#C9C6BC"): WHITE,
                        (None, "#C9CDD2"): "#B9BEC6", (None, "#1A2230"): CELL})
 

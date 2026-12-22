@@ -14,6 +14,7 @@ array, the wings' two 0.7 x 0.6 m panels each, the trackers, thrusters and adapt
 """
 import flib
 from flib import *  # noqa: F401,F403
+import cn_clear  # noqa: E402
 
 FILE_ID = "yaogan-cx5-form"
 BX, BY, BZ = 0.9, 0.8, 1.0
@@ -30,9 +31,9 @@ def build():
     m.add("structure", "body", WHITE, box(bc, (BX, BY, BZ)))
     blanket(m, "blanket", V(0, 0, -0.012), (0, 1, 0), (1, 0, 0), BY, BX, FOIL_BLACK, seed=3, cut=0.2, crinkle=0.01, panels=(1, 1))
     e = 0.03
-    rails = [box((sx * BX / 2, sy * BY / 2, BZ / 2), (e, e, BZ + e)) for sx in (-1, 1) for sy in (-1, 1)]
-    rails += [box((0, sy * BY / 2, z), (BX + e, e, e)) for sy in (-1, 1) for z in (0, BZ)]
-    rails += [box((sx * BX / 2, 0, z), (e, BY + e, e)) for sx in (-1, 1) for z in (0, BZ)]
+    rails = [cn_clear.rail((sx * BX / 2, sy * BY / 2, BZ / 2), (e, e, BZ + e)) for sx in (-1, 1) for sy in (-1, 1)]
+    rails += [cn_clear.rail((0, sy * BY / 2, z), (BX + e, e, e)) for sy in (-1, 1) for z in (0, BZ)]
+    rails += [cn_clear.rail((sx * BX / 2, 0, z), (e, BY + e, e)) for sx in (-1, 1) for z in (0, BZ)]
     m.add("frame", "body", GREY, merge(rails))
     m.add("panel-seams", "body", GREY, merge([box((0, s * (BY / 2 + 0.004), BZ * k / 3), (BX, 0.008, 0.012)) for s in (-1, 1) for k in (1, 2)]))
     blanket(m, "side-blanket", V(0, -BY / 2 - 0.012, BZ * 0.5), (1, 0, 0), (0, 0, 1), BX * 0.55, BZ * 0.3, FOIL_BLACK, seed=7, cut=0.15, crinkle=0.008, panels=(1, 1))
@@ -62,6 +63,7 @@ def build():
     for sgn in (-1, 1):
         array_wing(m, sgn, sgn * BX / 2, 2, 0.7, 0.6, (3, 3), yoke=0.2, cell_col=CELL, frame_col="#2A2D33", back_col=DARK,
                    line_col="#9AA3B2", z=BZ * 0.55, gap=0.03)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#9AA1AB"): GREY,
                        (None, "#9AA3B2"): GREY, (None, "#D9DBD6"): WHITE, (None, "#8E8A80"): GREY, (None, "#B9BEC6"): GREY, (None, "#1A2230"): CELL,
                        (None, "#D7DBDF"): "#C9CDD2"})

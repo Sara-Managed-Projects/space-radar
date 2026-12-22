@@ -15,6 +15,7 @@ antennas a signals craft implies; star tracker, thrusters, separation ring. None
 """
 import flib
 from flib import *  # noqa: F401,F403
+import cn_clear  # noqa: E402
 
 FILE_ID = "yaogan-sast-trio-form"
 BX, BY, BZ = 0.9, 0.9, 1.5
@@ -66,6 +67,7 @@ def build():
     for sgn in (-1, 1):
         array_wing(m, sgn, sgn * BX / 2, 3, 0.65, 0.8, (4, 3), yoke=0.18, cell_col="#1F2C55", frame_col="#3A3F48", back_col=DARK,
                    line_col="#8F97A3", z=BZ * 0.62)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#9AA1AB"): GREY, (None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#3A3F48"): PLATE, (None, "#B9BEC6"): GREY,
                        (None, "#C9C6BC"): WHITE, (None, "#D9DBD6"): WHITE, (None, "#8E8A80"): GREY, (None, "#1A2230"): DARK, (None, "#E8E6DE"): WHITE,
                        (None, "#33373F"): FOIL_BLACK[0], (None, "#24272D"): FOIL_BLACK[0]})

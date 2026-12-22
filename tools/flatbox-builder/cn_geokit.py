@@ -26,12 +26,115 @@ FOLDS = {**gp.COMMON_FOLDS, (None, gp.WHITE_OSR_SEAM): gp.OSR_D, (None, gp.BROWN
          (None, "#E2E5E8"): gp.WHITE_OSR, (None, "#1A2230"): BLACK, (None, "#1E2025"): BLACK, (None, "#2E3238"): BLACK}
 
 
+# ---- flush parts (no coplanar layers, 21 Dec) -------------------------------------------------------------------------------------
+# geoparts.py lays seams, patches, OSR tiles and cell fields a few millimetres over the face they sit on; in the app's log depth buffer two
+# faces of different colours that close flicker at map distance. These are the same parts drawn so that no two faces of different colours
+# lie in one plane: every pattern is cut INTO its face (flib.blanket, flib.flush_cells), and parts that meet keep their faces apart.
+# tools/stage-builder/coplanar.py passes each model of this pass.
+
+
+def blanket_box(m, sx, sy, sz, colour, patch=(GOLD_L, GOLD_D), seed=3, seams=(3, 5), crinkle=0.012, rails=True):
+    """geoparts.blanket_box, flush: the inside structure set well back, the east and west walls and the aft end as taped sheets in the
+    film's tones (the tape in the sheets' plane), and corner rails where no radiator edge stands."""
+    m.add("structure", "body", gp.STRUCT, lib.box((0, 0, 0), (sx - 0.1, sy - 0.1, sz - 0.1)))
+    tones = (colour, patch[0], colour, patch[1], colour)
+    for sgn in (-1, 1):
+        y = sgn * (sy / 2 + 0.02)
+        u, v = ((0, 0, 1), (1, 0, 0)) if sgn > 0 else ((1, 0, 0), (0, 0, 1))
+        su, sv = (sz, sx) if sgn > 0 else (sx, sz)
+        pu, pv = (seams[1], seams[0]) if sgn > 0 else seams
+        flib.blanket(m, "blanket", (0, y, 0), u, v, su * 0.99, sv * 0.99, tones, seed=seed + sgn, crinkle=crinkle, panels=(pu, pv))
+    flib.blanket(m, "aft-blanket", (0, 0, -sz / 2 - 0.01), (0, 1, 0), (1, 0, 0), sy * 0.98, sx * 0.98, tones, seed=seed + 9, crinkle=crinkle, panels=(2, 2))
+    if rails:
+        for ex in (-1, 1):
+            for ey in (-1, 1):
+                m.add("rail", "body", SILVER_D, lib.box((ex * (sx / 2 + 0.01), ey * (sy / 2 + 0.01), 0), (0.05, 0.05, sz)))
+
+
+def radiators(m, sx, sy, sz, face=WHITE_OSR, seam=gp.WHITE_OSR_SEAM, over=0.0, wide=0.0, tiles=(5, 10), zc=0.0):
+    """geoparts.radiators, flush: the OSR tiles and the lines between them are one face 5 mm off the panel, the edge frame stands clear."""
+    for sgn in (-1, 1):
+        x = sgn * (sx / 2 + 0.05)
+        w, h = sy + wide, sz + over
+        m.add("radiator-panel", "body", gp.STRUCT, lib.box((x, 0, zc), (0.04, w, h)))
+        if sgn > 0:
+            cl, ln, bd = flib.flush_cells((x + 0.025, 0, zc), (0, 1, 0), (0, 0, 1), w, h, tiles, 0.012, 0.012)
+        else:
+            cl, ln, bd = flib.flush_cells((x - 0.025, 0, zc), (0, 0, 1), (0, 1, 0), h, w, (tiles[1], tiles[0]), 0.012, 0.012)
+        m.add("osr", "body", face, cl)
+        m.add("osr-seam", "body", seam, merge([p for p in (ln, bd) if p is not None]))
+        for k in (-1, 1):
+            m.add("radiator-edge", "body", SILVER_D, lib.box((x, k * w / 2, zc), (0.07, 0.035, h + 0.04)))
+
+
+def earth_deck(m, sx, sy, sz, foil, horns=((0.0, -0.35, 2, 3),), omnis=((-0.6, 0.6), (0.6, 0.6)), sensor=(0.0, 0.7)):
+    """geoparts.earth_deck over blanket_box's set-back structure (the deck's folds no longer reach a face under them)."""
+    gp.earth_deck(m, sx, sy, sz, foil, horns=horns, omnis=omnis, sensor=sensor)
+
+
+def panel(m, c, pw, pl, cells, back=gp.CELL_BACK, frame=SILVER_D, thick=0.03, cell_gap=0.012, border=0.03, label="panel"):
+    """A solar panel whose cell face is cut flush (cells, the lines between them, the frame) on its +Y face; cells across Z, along X."""
+    c = V(c)
+    R = np.column_stack([V(0, 0, 1), V(1, 0, 0), V(0, 1, 0)])
+    m.add(label, "body", back, lib.box(c, (pw, pl, thick), R, faces="xXyYz"))
+    cl, ln, bd = flib.flush_cells(c + V(0, thick / 2, 0), (0, 0, 1), (1, 0, 0), pw, pl, cells, cell_gap, border)
+    m.add("solar-panel", "solar-panel", CELL, cl)
+    m.add(label, "body", frame, merge([p for p in (ln, bd) if p is not None]))
+
+
+def wing(m, sgn, x0, n_panels, panel_len, panel_w, cells, yoke_len=0.9, gap=0.07, thick=0.03, z=0.0, sada_r=0.17, sada_len=0.5, rails=True):
+    """glib.wing with flush panels (panel()), rails a little short of a panel's ends and hinges thicker than the rails."""
+    s = sgn
+    m.add("sada", "body", GREY, lib.frustum((x0, 0, z), (x0 + s * sada_len, 0, z), sada_r, sada_r, 14))
+    m.add("sada-foil", "foil", GOLD, lib.frustum((x0 + s * 0.08, 0, z), (x0 + s * (sada_len - 0.08), 0, z), sada_r + 0.02, sada_r + 0.02, 14, caps=False))
+    m.add("sada-ring", "body", SILVER_D, lib.torus((x0 + s * sada_len, 0, z), (1, 0, 0), sada_r * 0.9, 0.03, 18, 6))
+    xe = x0 + s * (sada_len + yoke_len)
+    for k in (-1, 1):
+        m.add("yoke", "body", SILVER_D, lib.rod((x0 + s * sada_len, 0, z + k * 0.08), (xe, 0, z + k * panel_w * 0.38), 0.03, 6))
+    m.add("yoke-brace", "body", SILVER_D, lib.rod((xe, 0, z - panel_w * 0.38), (xe, 0, z + panel_w * 0.38), 0.025, 6))
+    xs = xe
+    for i in range(n_panels):
+        xc = xs + s * (panel_len / 2)
+        panel(m, (xc, 0, z), panel_w, panel_len, cells, thick=thick)
+        if rails:
+            for k in (-1, 1):
+                m.add("panel-rail", "body", SILVER_D, lib.box((xc, 0, z + k * (panel_w / 2)), (panel_len - 0.012, thick * 1.5, 0.035)))
+        if i < n_panels - 1:
+            m.add("hinge", "body", GREY, lib.box((xs + s * (panel_len + gap / 2), 0, z), (gap, thick * 2.2, panel_w * 0.96)))
+        xs = xs + s * (panel_len + gap)
+    return xs
+
+
+def xbrace(m, sgn, x0, x1, w, z=0.0):
+    """geoparts.xbrace set 6 cm behind the yoke's plane, so the crossing struts never run inside a yoke tube."""
+    for k in (-1, 1):
+        m.add("yoke-x", "body", SILVER_D, lib.rod((x0, -0.07, z - k * w * 0.18), (x1, -0.07, z + k * w * 0.42), 0.028, 6))
+
+
+def open_arm_ends(m, suffix="-arm"):
+    """glib.reflector's hinge arm is a rod whose end cap lies in the plane of the hinge's cap at the body: drop each arm's two end caps (the
+    hinge and the hub close those ends), so the two caps no longer fight. Call it once, after the reflectors."""
+    out = []
+    for label, role, colour, (Vv, F) in m.parts:
+        if label.endswith(suffix) and len(F):
+            ax = np.linalg.svd(Vv - Vv.mean(axis=0), full_matrices=False)[2][0]
+            t = Vv[F]
+            nrm = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+            nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-12)
+            F = F[np.abs(nrm @ ax) < 0.95]
+        out.append((label, role, colour, (Vv, F)))
+    m.parts = out
+
+
+radiators_, xbrace_ = radiators, xbrace  # the names bus() and wings() take, so their own arguments can keep the old names
+
+
 def bus(m, sx, sy, sz, foil=GOLD, patch=(GOLD_L, GOLD_D), seed=31, rad_tiles=(5, 8), engine_r=(0.08, 0.3, 0.7), ring=0.55, radiators=True, light=False):
     """A geostationary box: blanketed east and west walls and aft end, OSR radiators north and south, the aft adapter, engine and thrusters
     (`light`: the lighter aft end of aft_light, for forms drawn many times)."""
-    gp.blanket_box(m, sx, sy, sz, foil, patch=patch, seed=seed, seams=(3, 5))
+    blanket_box(m, sx, sy, sz, foil, patch=patch, seed=seed, seams=(3, 5), rails=not radiators)
     if radiators:
-        gp.radiators(m, sx, sy, sz, tiles=rad_tiles)
+        radiators_(m, sx, sy, sz, tiles=rad_tiles)
     if light:
         aft_light(m, sx, sy, sz, engine_r=engine_r, ring=min(ring, min(sx, sy) * 0.42))
     else:
@@ -50,7 +153,7 @@ def aft_light(m, sx, sy, sz, engine_r=(0.08, 0.3, 0.7), ring=0.55):
 
 
 def deck(m, sx, sy, sz, foil=GOLD, omnis=((-0.6, 0.6), (0.6, 0.6)), sensor=(0.0, 0.7), horns=()):
-    gp.earth_deck(m, sx, sy, sz, foil, horns=horns, omnis=omnis, sensor=sensor)
+    earth_deck(m, sx, sy, sz, foil, horns=horns, omnis=omnis, sensor=sensor)
 
 
 def wings(m, sx, span, n, pw, cells, yoke=1.0, sada=0.4, xbrace=False, z=0.0, gap=0.07):
@@ -58,22 +161,21 @@ def wings(m, sx, span, n, pw, cells, yoke=1.0, sada=0.4, xbrace=False, z=0.0, ga
     pl = gp.panel_len(span, sx, n, yoke=yoke, sada=sada, gap=gap)
     for sgn in (-1, 1):
         x0 = sgn * (sx / 2 + 0.05)
-        gp.wing(m, sgn, x0, n, pl, pw, cells, yoke_len=yoke, sada_len=sada, z=z, sada_r=0.17, gap=gap)
+        wing(m, sgn, x0, n, pl, pw, cells, yoke_len=yoke, sada_len=sada, z=z, sada_r=0.17, gap=gap)
         if xbrace:
-            gp.xbrace(m, sgn, x0 + sgn * sada, x0 + sgn * (sada + yoke), pw, z=z)
+            xbrace_(m, sgn, x0 + sgn * sada, x0 + sgn * (sada + yoke), pw, z=z)
     return pl
 
 
 def cross_wing(m, sgn, x0, n, pl, pw, cells, at, yoke=1.2, sada=0.4, z=0.0, gap=0.07):
     """A wing of n panels in line with two more panels hinged off the long sides of panel `at` (0-based): the cross shape of the DFH-5's wings."""
-    gp.wing(m, sgn, x0, n, pl, pw, cells, yoke_len=yoke, sada_len=sada, z=z, sada_r=0.2, gap=gap)
+    wing(m, sgn, x0, n, pl, pw, cells, yoke_len=yoke, sada_len=sada, z=z, sada_r=0.2, gap=gap)
     xc = x0 + sgn * (sada + yoke + at * (pl + gap) + pl / 2)
     for k in (-1, 1):
         zc = z + k * (pw / 2 + gap + pw / 2)
-        for role, col, mesh in lib.cell_panel((xc, 0, zc), (0, 0, 1), (1, 0, 0), pw, pl, cells, 0.012, SILVER_D, cell_col=CELL, thick=0.03, back_col=gp.CELL_BACK, border=0.03):
-            m.add("panel", role, col, mesh)
-        m.add("hinge", "body", GREY, box((xc, 0, z + k * (pw / 2 + gap / 2)), (pl * 0.96, 0.048, gap)))
-        m.add("panel-rail", "body", SILVER_D, box((xc, 0, zc + k * pw / 2), (pl, 0.045, 0.035)))
+        panel(m, (xc, 0, zc), pw, pl, cells)
+        m.add("hinge", "body", GREY, box((xc, 0, z + k * (pw / 2 + gap / 2)), (pl * 0.96, 0.066, gap)))
+        m.add("panel-rail", "body", SILVER_D, box((xc, 0, zc + k * pw / 2), (pl - 0.012, 0.045, 0.035)))
 
 
 def relay_dish(m, label, base, axis, r, depth, mast=0.6, ribs=12, front="#E9EBEE", back="#D2D5D8"):

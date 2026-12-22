@@ -16,6 +16,7 @@ panel a side (about 5 m span, the GCAT span); star trackers, thrusters, separati
 """
 import flib
 from flib import *  # noqa: F401,F403
+import cn_clear  # noqa: E402
 
 FILE_ID = "yaogan-1t-form"
 BX, BY, BZ = 1.6, 1.6, 2.0
@@ -66,6 +67,7 @@ def build():
     for sgn in (-1, 1):
         array_wing(m, sgn, sgn * BX / 2, 1, 1.4, 1.5, (6, 6), yoke=0.15, cell_col="#22335F", frame_col="#3A3F48", back_col=DARK,
                    line_col="#8F97A3", z=BZ * 0.45)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#9AA1AB"): GREY, (None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#3A3F48"): PLATE, (None, "#B9BEC6"): GREY,
                        (None, "#C9C6BC"): WHITE, (None, "#1A2230"): "#2A3240", (None, "#E9EBEE"): WHITE, (None, "#C9CED6"): WHITE, (None, "#2E3238"): PLATE,
                        (None, "#33373F"): FOIL_BLACK[0], (None, "#24272D"): FOIL_BLACK[0], (None, "#101216"): BAFFLE, (None, "#B1B8C1"): FOIL_SILVER[0]})

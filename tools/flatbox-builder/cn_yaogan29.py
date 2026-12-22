@@ -18,6 +18,7 @@ import flib
 from flib import *  # noqa: F401,F403
 from clib import dish
 from cn_yaogan_jb9 import sast_body, WHITE, DARK, GREY
+import cn_clear  # noqa: E402
 
 FILE_ID = "yaogan-29-form"
 TILE = "#3A3F48"
@@ -34,10 +35,11 @@ def build():
     m.add("platform-core", "body", DARK, box(pc, (PX - 0.02, PY - 0.02, PT - 0.02)))
     blanket_box(m, "platform", pc, (PX, PY, PT), FOIL_GOLD, faces="xXyYz", seed=23, cut=0.2, crinkle=0.016, panels=(2, 1))
     zf = BZ + PT + 0.02
-    m.add("sar-face", "body", SAR, box(V(0, 0, zf + 0.01), (PX, PY, 0.02)))
-    tiles = [grid(V(-PX / 2 + 0.06 + (PX - 0.12) * (i + 0.5) / 12, -PY / 2 + 0.06 + (PY - 0.12) * (j + 0.5) / 4, zf + 0.022), (1, 0, 0), (0, 1, 0),
-                  (PX - 0.12) / 12 - 0.025, (PY - 0.12) / 4 - 0.025) for i in range(12) for j in range(4)]
-    m.add("sar-tiles", "body", TILE, merge(tiles))
+    # the radar's face cut flush: the 12 x 4 tiles and the frame and lines round them are one face (no layer over another)
+    m.add("sar-face", "body", SAR, box(V(0, 0, zf + 0.01), (PX, PY, 0.02), faces="xXyYz"))
+    tl, ln, bd = flib.flush_cells(V(0, 0, zf + 0.02), (1, 0, 0), (0, 1, 0), PX, PY, (12, 4), 0.025, 0.0725)
+    m.add("sar-tiles", "body", TILE, tl)
+    m.add("sar-face", "body", SAR, merge([ln, bd]))
     m.add("sar-seams", "body", GREY, merge([box(V(-PX / 2 + PX * k / 3, 0, zf + 0.024), (0.03, PY, 0.006)) for k in (1, 2)]))
     # the folded arm from the platform's -Y edge, two links and an elbow, a small dish at its end (the illustration's arm)
     a0 = V(0.5, -PY / 2, BZ + PT / 2)
@@ -55,6 +57,7 @@ def build():
     tracker(m, (BX / 2, 0.3, BZ - 0.15), (1, 0.3, 0.5), up=(0, 0, 1), r=0.04)
     m.add("gps-patch", "body", WHITE, frustum((0.3, 0.3, -0.005), (0.3, 0.3, -0.045), 0.07, 0.06, 10))
     harness(m, [(-BX / 2 - 0.02, 0.4, 0.2), (-BX / 2 - 0.02, 0.4, BZ - 0.1), (-BX / 2 - 0.02, 0.1, BZ)], 0.012, "#C9C6BC", clips=GREY)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#9AA1AB"): GREY, (None, "#C9C6BC"): WHITE,
                        (None, "#9AA3B2"): GREY, (None, "#B9BEC6"): GREY})
 

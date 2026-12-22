@@ -11,6 +11,7 @@ span), the small antennas, the star tracker and the adapter ring.
 """
 import cn_geokit as k
 from cn_geokit import V, palette, FOLDS
+import cn_clear  # noqa: E402
 
 FILE_ID = "secm-small-form"
 SX, SY, SZ = 1.3, 1.5, 1.2
@@ -30,6 +31,7 @@ def build():
     m.add("adapter", "body", k.SILVER_D, k.frustum((0, 0, -zf), (0, 0, -zf - 0.1), 0.42, 0.42, 20, caps=False))
     m.add("thruster", "body", k.GREY, k.merge([k.frustum((sx * 0.45, sy * 0.55, -zf), (sx * 0.47, sy * 0.57, -zf - 0.08), 0.02, 0.04, 6, caps=False) for sx in (-1, 1) for sy in (-1, 1)]))
     k.wings(m, SX, 5.0, 1, 1.0, (4, 5), yoke=0.3, sada=0.12)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {**FOLDS})
 
 

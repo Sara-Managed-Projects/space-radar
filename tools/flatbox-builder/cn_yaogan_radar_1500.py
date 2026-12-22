@@ -19,6 +19,7 @@ import math
 
 import flib
 from flib import *  # noqa: F401,F403
+import cn_clear  # noqa: E402
 
 FILE_ID = "yaogan-radar-1500kg-form"
 BX, BY, BZ = 1.8, 1.6, 2.2
@@ -91,6 +92,7 @@ def build():
     for sgn in (-1, 1):
         array_wing(m, sgn, sgn * BX / 2, 2, 1.7, 1.5, (6, 5), yoke=0.4, cell_col="#22335F", frame_col="#3A3F48", back_col=DARK,
                    line_col="#8F97A3", z=BZ * 0.45)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#B9BEC6"): GREY, (None, "#C9C6BC"): WHITE, (None, "#1A2230"): DARK,
                        (None, "#E9EBEE"): WHITE, (None, "#C9CED6"): WHITE, (None, "#3A3F48"): SARBACK, (None, "#2E3238"): PLATE,
                        (None, "#33373F"): FOIL_BLACK[0], (None, "#24272D"): FOIL_BLACK[0]})

@@ -33,8 +33,8 @@ def build():
     # the ion thrusters on the aft corners (Gunter: LIPS-300)
     for sx in (-1, 1):
         p = V(sx * (SX / 2 - 0.35), 0.0, -zf - 0.05)
-        m.add("ion-thruster", "body", k.GREY, k.frustum(p, p + V(0, 0, -0.18), 0.17, 0.17, 16))
-        m.add("ion-grid", "body", k.BLACK, k.disc(p + V(0, 0, -0.181), (0, 0, -1), 0.15, 16))
+        m.add("ion-thruster", "body", k.GREY, k.frustum(p, p + V(0, 0, -0.18), 0.17, 0.17, 16, caps=False))
+        m.add("ion-grid", "body", k.BLACK, k.disc(p + V(0, 0, -0.18), (0, 0, -1), 0.17, 16))
     pl, pw = 3.87, 3.0
     for sgn in (-1, 1):
         k.cross_wing(m, sgn, sgn * (SX / 2 + 0.05), 4, pl, pw, (6, 7), at=2, yoke=1.4, sada=0.4)
