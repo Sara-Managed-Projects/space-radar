@@ -61,12 +61,9 @@ export const FAMILIES = [
   // the third pass: 4 Jilin-1 Gaofen-02
   ['jilin1-gf02', 'Jilin-1 Gaofen-02', 'dimensions', 0, 'yjt 1n 3es 2a'],
   // the third pass: 3 Jilin-1 Kuanfu-01
-  ['jilin1-kuanfu01', 'Jilin-1 Kuanfu-01', 'dimensions', 0, 'yqg 32r 2nk'],
+  ['jilin1-kuanfu01', 'a Jilin-1 wide-swath imager', 'dimensions', 1, 'yqg 32r 2nk'],
   // the third pass: 7 Jilin-1 Kuanfu-02; and 2025-226A, which GCAT names Jixing Kuanfu-02B 07 (CGSTL, JL-1 bus)
   ['jilin1-kuanfu02', 'Jilin-1 Kuanfu-02', 'dimensions', 0, '18io 2p1 1 1 1 1 1 3ns'],
-  ['jilin1-kuanfu01', 'a Jilin-1 wide-swath imager', 'dimensions', 1, 'yqg 32r 2nk'],
-  // the third pass: 7 Jilin-1 Kuanfu-02
-  ['jilin1-kuanfu02', 'Jilin-1 Kuanfu-02', 'dimensions', 0, '18io 2p1 1 1 1 1 1'],
   // models-families-routes: end
   // models/cn-gov (familyroutes): begin -- Chinese government, science and experimental families (registry/models.yaml rows of the same ids)
   // GCAT bus FY-4 (maker SISE/SAST) for all three. The TJS craft GCAT marks 'FY-4?' are not here: McDowell's own doubt
