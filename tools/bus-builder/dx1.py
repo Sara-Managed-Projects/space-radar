@@ -3,8 +3,8 @@
 Metres, the app's axes: +Z the Earth deck, +X the wing axis, +Y the side the cells face.
 
 WHAT IS PUBLISHED, AND USED AS THE SIZE: GCAT S40071: 21 kg, 0.2 m, bus 'DX-1', shape 'Box'.
-WHAT IS A FORM, NOT A PICTURE: a 0.2 m cube with cells on four faces and a whip.
-WHAT IS OURS (ESTIMATED): the cells and the whip.
+WHAT IS A FORM, NOT A PICTURE: a 0.2 m cube with cells on four faces, corner rails, a green top board with a GPS patch, an antenna base and sun sensors, a star tracker, a thruster and two whips aft.
+WHAT IS OURS (ESTIMATED): every part inside GCAT's envelope: the cells' layout, the rails, the deck and its sensors, the aft parts, the finishes.
 """
 import math
 import os
@@ -19,6 +19,8 @@ FILE_ID = "dx-1"
 
 def build(wings=True):
     m = Model(FILE_ID)
-    cellbox(m, (0, 0, 0), (0.2, 0.2, 0.2), "xXyY", "#8F97A3", cells=(2, 2))
-    whip(m, (0.06, 0.06, 0.1), (0.06, 0.06, 0.4), r=0.004)
+    cellbox(m, (0, 0, 0), (0.2, 0.2, 0.2), "xXyY", "#8F97A3", cells=(3, 3))
+    smallsat_detail(m, (0.2, 0.2, 0.2), deck="#2F5D3A", mag=False)
+    for s in (-1, 1):
+        whip(m, (s * 0.09, 0, -0.1), (s * 0.3, 0, -0.16), r=0.003)
     return palette(m, {**COMMON_FOLDS})
