@@ -74,10 +74,6 @@ yutu
 change-5
 iris
 molniya-blok-l
-thuraya
-inmarsat-4
-viasat-3
-o3b
 globalstar-2
 iridium-next
 oneweb
