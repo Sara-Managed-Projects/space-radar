@@ -908,6 +908,8 @@ jobs:
         run: node tests/test_small_bodies.mjs
       - name: Phoebe, Pallas and Phaethon wear their published shapes, routed by name from a table off the boot graph (models/layers-3)
         run: node tests/test_small_shapes.mjs
+      - name: Small worlds at their published three axes (models/layers-14)
+        run: node tests/test_small_worlds_l14.mjs
       - name: The selected small body alone gets a faint rim floor; the unselected stay albedo-dark (collection A1 follow-up)
         run: node tests/test_hero_lift.mjs
       - name: A fragment drawn as one kind of piece its parent would leave, tumbling (collection D1, debris)

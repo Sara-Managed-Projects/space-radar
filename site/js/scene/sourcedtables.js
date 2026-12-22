@@ -19,6 +19,11 @@ import { REAL_MODELS } from './realmodels.js';
 import { SMALL_SHAPES } from '../data/smallshapes.js';
 for (const [key, entry] of Object.entries(SMALL_SHAPES)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.named, key)) REAL_MODELS.named[key] = entry;
 // models/layers-3: end
+// models/layers-14: begin -- the minor moons drawn at their published three axes, and ʻOumuamua at its light curve's proportions
+// (data/smallaxes.js, scene/models.js buildMeasuredAxes): the same rule, a name realmodels.js or the table above already holds keeps its route.
+import { SMALL_AXES } from '../data/smallaxes.js';
+for (const [key, entry] of Object.entries(SMALL_AXES)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.named, key)) REAL_MODELS.named[key] = entry;
+// models/layers-14: end
 // models/cn-gov: begin -- the families routed by number (data/familyroutes.js) are NOT filled here in a browser: this module comes with the
 // idle warm-up, and that table waits for the first close-up or card (scene/realmodels.js wantFamilyRoutes). A Node caller (a test, a tool
 // counting what is drawn) has no warm-up and no close-up: it awaits this promise (no top-level await: the minifier's target is es2020).

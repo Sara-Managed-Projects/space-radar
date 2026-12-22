@@ -1378,7 +1378,8 @@ function derivedDrawingLine(record, T, tMs) {
     try { route = realModelFor(record); } catch { route = null; }
     if (route && route.file && route.generic && route.name && T.objectFamily) return t(T.objectFamily, { name: String(route.name) });
     // layers-3: a moon drawn from its own shape model (Saturn's small moons, Phoebe) says so below, as a small body does, and not "a point on its orbit"
-    if (!(route && route.file && route.name)) return pick(meta(record), 'drawn') || null;
+    // models/layers-14: and one drawn at its published three axes (data/smallaxes.js `axesKm`, a build with no file)
+    if (!(route && (route.file || route.axesKm) && route.name)) return pick(meta(record), 'drawn') || null;
   }
   if (klass === 'site' && pick(meta(record), 'siteKind') === 'feature' && T.feature) return T.feature; // 0077 W3-d: a named place, nothing standing on it
   if (klass === 'site' && pick(meta(record), 'noPlace') === true && T.noPlace) return T.noPlace; // 0079 a6
@@ -1568,7 +1569,10 @@ export function drawingLine(record, tMs) {
     // The derived line, plus a row's own `departure` where the drawing knowingly differs: Haumea
     // is drawn round and is an egg; nobody has seen 'Oumuamua's shape at all.
     const derived = derivedDrawingLine(record, T, tMs);
-    const departure = pick(md, 'departure');
+    // models/layers-14: a route whose own sentence replaces the record's (data/smallaxes.js ʻOumuamua, `ownDeparture`) drops the record's
+    let own = null;
+    try { own = realModelFor(record); } catch { own = null; }
+    const departure = own && own.ownDeparture ? null : pick(md, 'departure');
     return derived && departure ? derived + COPY.punctuation.separator + String(departure) : derived;
   }
   const rocket = pick(md, 'rocket');
