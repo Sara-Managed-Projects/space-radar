@@ -47,7 +47,7 @@ fittings and whip. ILLUSTRATIVE: each is the common layout of its kind, not any 
      Corner-to-corner span from GCAT: 1u 0.6 m (WASEDA-SAT-ZERO-II), 12u 1.5 m (Ernst). ACS3 (12U, a 9 m solar sail) has its own procedural shape and is not this form. 6u-sail is
      NOT drawn: GCAT's only 6U 'Box+sail' rows are PREFIRE 1 and 2, with ACS3's exact 12.7 m span; PREFIRE is a 6U Earth-science CubeSat carrying a spectrometer, with no sail (NASA Small Satellite Missions blog), so
      the rows look copied from ACS3 and should not be routed to a sail.
-  The -Z end plate of these forms is sized along its own axes (frame(true_aft_plate=True)); the forms above keep their bytes, and on 6U and 8U their -Z plate stands out of the end.
+  Every form's -Z end plate is sized along its own axes (smallsat-9 fixed the 6U and 8U forms, whose -Z plate stood out of the end).
 """
 import math
 import os
@@ -111,10 +111,10 @@ def long_faces(m, x, y, z, cell_rows=None):
         m.add("cells", "solar-panel", CELL, cm)
 
 
-def frame(m, x, y, z, true_aft_plate=False):
+def frame(m, x, y, z):
     """Four rails (8.5 mm square, the standard's minimum), a frame, two end plates.
-    `true_aft_plate` (smallsat-7): the -Z plate's sizes follow its swapped axes. Without it (the forms built before, kept byte for byte) the -Z plate of a body that is not square
-    across (6U, 8U) is drawn turned 90 degrees and stands out of the body's end; the new variants pass True."""
+    The -Z plate's sizes follow its own (swapped) axes, so on a body that is not square across (6U, 8U) it lies inside the end instead of standing out of it
+    (fixed in smallsat-9; before, the -Z plate of the 6U and 8U forms was drawn turned 90 degrees)."""
     m.add("frame", "body", SIDE, lib.box((0, 0, 0), (x - 0.02, y - 0.02, z - 0.02)))  # 10 mm inside the faces and end plates, so nothing is coplanar with them
     for ex in (-1, 1):
         for ey in (-1, 1):
@@ -124,7 +124,7 @@ def frame(m, x, y, z, true_aft_plate=False):
                 m.add("rail-end", "body", RAIL_D, lib.box((ex * (x / 2 - RW / 2), ey * (y / 2 - RW / 2), ez * (z / 2 + 0.002)), (RW * 0.9, RW * 0.9, 0.004)))
     # the end plates: aluminium, with a recess frame
     for ez in (-1, 1):
-        su, sv = (x - 2 * RW, y - 2 * RW) if (ez > 0 or not true_aft_plate) else (y - 2 * RW, x - 2 * RW)
+        su, sv = (x - 2 * RW, y - 2 * RW) if ez > 0 else (y - 2 * RW, x - 2 * RW)
         m.add("end-plate", "body", PLATE, lib.grid((0, 0, ez * (z / 2 + 0.0005)), (1, 0, 0) if ez > 0 else (0, 1, 0), (0, 1, 0) if ez > 0 else (1, 0, 0), su, sv, 1, 1))
         # the ring sits ON the plate's plane, half sunk: it crosses the plate at right angles, never grazes it (a grazing ring speckled)
         m.add("end-recess", "body", RAIL_D, lib.torus((0, 0, ez * (z / 2 + 0.0005)), (0, 0, 1), min(x, y) * 0.3, 0.0015, 24, 4))
@@ -238,7 +238,7 @@ def build_variant(units, var):
     assert units in VARIANTS[var], (units, var)
     X, Y, Z = DIMS[units]
     m = Model("cubesat-%s-%s" % (units, var))
-    frame(m, X, Y, Z, true_aft_plate=True)
+    frame(m, X, Y, Z)
     long_faces(m, X, Y, Z)
     fittings(m, X, Y, Z)
     if var != "sail":

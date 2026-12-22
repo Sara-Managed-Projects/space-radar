@@ -10,13 +10,13 @@ WHAT MAKES IT APRIZESAT (written down before building, and read off the photogra
      short tan whips canted outward along the diagonals (an X seen from the side);
   4. under the bottom face a wider base flange with four conical feet (the launch-adapter interface), and the bottom panel's seven cells round a
      yellow centre with a connector.
-Photographs, looked at only (nothing traced or shipped), all SpaceQuest's: eoPortal 'AprizeSat-3 and -4' Figure 1 (AprizeSat-3, three-quarter view,
-studio), Figure 2 (bare tray stack), Figure 3 (bottom solar panel), Figure 9 (AprizeSat-3 and -4 on the Dnepr head module, 2009); SpaceQuest's own
-'AprizeSat-9-10' picture (clean room, 2014; archived spacequest.com); Gunter's Space Page 'AprizeSat 3 [SpaceQuest]' (the Figure 1 photograph).
-Sizes: the 25 cm cube and 13 kg are eoPortal's (SpaceQuest's) and Wikipedia's 250 x 250 x 250 mm; SpaceQuest's 2009 launch release says '10 inch
-cubes' of 25 lb; GCAT gives 11 to 14 kg. Cells: four side panels of two strings of seven UTJ cells and one string each on top and bottom (eoPortal),
-which is the 14 cells + 1 Kapton plate of each side in the photographs and the 7 cells of the bottom photograph; a UTJ cell is about 40 x 70 mm.
-Antennas: eoPortal lists two AIS monopoles and four UHF antennas combined into one circular UHF antenna.
+Photographs, looked at only (nothing traced or shipped): SpaceQuest's 'AprizeSat-9-10' picture (clean room, 2014; archived spacequest.com);
+the 2002 LatinSat pair and the 2004 pair on their Dnepr adapters (launch-site photographs on AMSAT members' pages, qsl.net/eb3fym and
+sunsunsun.net/kd4app, and Claude Lafleur's 2004 launch list); Aprize's own artist's picture (via Claude Lafleur's list). Re-sourced in smallsat-9.
+Sizes: Wikipedia's 250 x 250 x 250 mm and 13 kg; the Czech Academy of Sciences' launch log (lib.cas.cz, 2002-058H and 2004-025G) gives a 0.25 m cube
+of 10 to 12 kg covered in cells; SpaceQuest's 2009 launch release says '10 inch cubes' of 25 lb; GCAT gives the Aprize bus, 11 to 14 kg, 0.2 m,
+'Box + Ant'. Cells: read off the photographs, 14 cells and one non-cell plate in a 3 x 5 field on each side and 7 cells on the bottom; a UTJ
+cell is about 40 x 70 mm. Antennas: the artist's picture shows one long monopole and short whips.
 WHAT IS OURS: the monopoles' length (0.46 m, a quarter wave at the AIS 162 MHz; the photographs crop it), the second AIS monopole put on the bottom
 face's centre connector (the photographs never show the bottom in flight trim), the whips' length (0.18 m, about a quarter wave at UHF, matching
 their projection against the cube in the photographs) and 40-degree cant, the GPS puck's size (about 70 mm across, from the photograph), the
