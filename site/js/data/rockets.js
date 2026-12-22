@@ -274,7 +274,8 @@ export const ROCKETS = [
       "boosters": "unknown",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model_as": "ariane-62"
   },
   {
     "id": "electron",
@@ -450,7 +451,8 @@ export const ROCKETS = [
       "tail": "#D2743A",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model_as": "soyuz-2-1b-fregat"
   },
   {
     "id": "soyuz-2-1b-fregat",
@@ -458,7 +460,8 @@ export const ROCKETS = [
     "match": {
       "full_name": [
         "Soyuz 2.1b Fregat-M",
-        "Soyuz 2.1a Fregat-M"
+        "Soyuz 2.1a Fregat-M",
+        "Soyuz 2.1b Fregat"
       ]
     },
     "stands_for": "variant",
@@ -488,7 +491,8 @@ export const ROCKETS = [
     "model": "soyuz-2-fregat-launch",
     "model_names": [
       "Soyuz 2.1b Fregat-M",
-      "Soyuz 2.1a Fregat-M"
+      "Soyuz 2.1a Fregat-M",
+      "Soyuz 2.1b Fregat"
     ]
   },
   {
@@ -518,7 +522,8 @@ export const ROCKETS = [
       "pattern": "twin"
     },
     "livery": "unknown",
-    "class": "measured"
+    "class": "measured",
+    "model_as": "vulcan-vc2s"
   },
   {
     "id": "vulcan-vc2s",
@@ -686,7 +691,8 @@ export const ROCKETS = [
     "class": "measured",
     "model": "vega-c-launch",
     "model_names": [
-      "Vega-C"
+      "Vega-C",
+      "Vega-C Block 2"
     ]
   },
   {
@@ -714,7 +720,8 @@ export const ROCKETS = [
       "pattern": "single"
     },
     "livery": "unknown",
-    "class": "measured"
+    "class": "measured",
+    "model_as": "vega-c"
   },
   {
     "id": "atlas-v-551",
@@ -825,7 +832,8 @@ export const ROCKETS = [
       "boosters": "#EEF2F7",
       "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model_as": "h3-22"
   },
   {
     "id": "h3-24",
@@ -1135,7 +1143,8 @@ export const ROCKETS = [
       "pattern": "single"
     },
     "livery": "unknown",
-    "class": "measured"
+    "class": "measured",
+    "model_as": "pslv-xl"
   },
   {
     "id": "pslv-ca",
@@ -2242,7 +2251,8 @@ export const ROCKETS = [
     "display": "Kuaizhou-1A",
     "match": {
       "full_name": [
-        "Kuaizhou-1A"
+        "Kuaizhou-1A",
+        "Kuaizhou 1A"
       ]
     },
     "stands_for": "variant",
@@ -2268,7 +2278,8 @@ export const ROCKETS = [
     "class": "measured",
     "model": "kuaizhou-1a-launch",
     "model_names": [
-      "Kuaizhou-1A"
+      "Kuaizhou-1A",
+      "Kuaizhou 1A"
     ]
   },
   {
@@ -2925,6 +2936,77 @@ export const ROCKETS = [
     ]
   },
   {
+    "id": "smart-dragon-3",
+    "display": "Smart Dragon 3",
+    "match": {
+      "full_name": [
+        "Smart Dragon 3"
+      ],
+      "family": [
+        "Smart Dragon"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 31.0,
+    "core_dia_m": 2.65,
+    "taper": "hammerhead",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 3.35
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "jielong-3-launch",
+    "model_names": [
+      "Smart Dragon 3"
+    ]
+  },
+  {
+    "id": "kairos",
+    "display": "KAIROS",
+    "match": {
+      "full_name": [
+        "Kii-based Advanced & Instant ROcket System"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 18.0,
+    "core_dia_m": 1.35,
+    "taper": "hammerhead",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 1.5
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "kairos-launch",
+    "model_names": [
+      "Kii-based Advanced & Instant ROcket System"
+    ]
+  },
+  {
     "id": "small-commercial-orbital",
     "display": "a small commercial launcher",
     "match": {
@@ -2956,6 +3038,7 @@ export const ROCKETS = [
       "pattern": "unknown"
     },
     "livery": "unknown",
-    "class": "inferred"
+    "class": "inferred",
+    "model": "small-launcher-form-launch"
   }
 ];

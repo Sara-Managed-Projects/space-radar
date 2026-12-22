@@ -192,6 +192,7 @@ rockets:
     engines: {count: 1, pattern: single}
     livery: {body: "#F4F6F8", boosters: unknown, class: measured}
     class: measured
+    model_as: ariane-62    # layers-16: the bare `Ariane 6` is drawn as the two-booster Ariane 62, as this row says
     source: "ESA Ariane 6 overview; ESA/Wikipedia P120C 13.5 m x 3.4 m; ArianeGroup"
     note: "the bare `Ariane 6` configuration does not say how many boosters, so it is drawn as the two-booster A62 and the card says the drawing is the family."
 
@@ -280,12 +281,13 @@ rockets:
     engines: {count: 4, pattern: quad}
     livery: {body: "#9AA3AD", nose: "#EEF2F7", tail: "#D2743A", class: measured}
     class: measured
+    model_as: soyuz-2-1b-fregat    # layers-16: a Soyuz 2.1a or 2.1b with no upper stage named: the same core, boosters, third stage and fairing outside (Fregat is inside the fairing and not drawn); the card names the file drawn
     source: "Wikipedia Soyuz-2 and RD-107 (46.3 m, 2.95 m, 4 boosters 19.6 m x 2.68 m, RD-108A four main chambers); Arianespace ST fairing 4.11 x 11.4 m; collectSPACE and Space Daily on the 2021 livery change"
     note: "traditional scheme since 1966: white nose, grey transition, orange tail. It is NOT grey-green -- the green in photographs is a photographic artefact. GK Launch Services has flown a blue-and-white scheme since Mar 2021, which this row does not draw."
 
   - id: soyuz-2-1b-fregat
     display: "Soyuz-2.1 with Fregat"
-    match: {full_name: ["Soyuz 2.1b Fregat-M", "Soyuz 2.1a Fregat-M"]}
+    match: {full_name: ["Soyuz 2.1b Fregat-M", "Soyuz 2.1a Fregat-M", "Soyuz 2.1b Fregat"]}
     stands_for: variant
     height_m: 46.3
     core_dia_m: 2.95
@@ -296,7 +298,7 @@ rockets:
     livery: {body: "#9AA3AD", nose: "#EEF2F7", tail: "#D2743A", class: measured}
     class: measured
     model: soyuz-2-fregat-launch   # internal #409: tools/launch-builder/soyuz2.py
-    model_names: ["Soyuz 2.1b Fregat-M", "Soyuz 2.1a Fregat-M"]   # the 2.1a: the same core, boosters, lattice, third-stage tank and fairing outside; its third stage's engine differs, under the lattice
+    model_names: ["Soyuz 2.1b Fregat-M", "Soyuz 2.1a Fregat-M", "Soyuz 2.1b Fregat"]   # layers-16: the feed also spells it "Soyuz 2.1b Fregat" (22 Dec 2026). the 2.1a: the same core, boosters, lattice, third-stage tank and fairing outside; its third stage's engine differs, under the lattice
     source: "Wikipedia Soyuz-2 read 2026-12-21: 46.3 m, core 2.95 m, four boosters 19.6 m x 2.68 m, third stage 6.7 m x 2.66 m, Fregat inside the fairing. The name is Launch Library 2's own (seen in the feed and in its launcher list, read 2026-12-21). Colours: the Ministry of Defence's CC BY 4.0 photographs of the GLONASS-K2 launch"
     note: "a bare `Soyuz 2.1b` keeps the family's procedural stack: the feed names Progress flights that way too (Progress MS-36), and they fly under another fairing. A bare `Soyuz 2.1a` keeps it too: the feed names crewed Soyuz (with the escape tower), Progress and other flights that way."
 
@@ -312,6 +314,7 @@ rockets:
     engines: {count: 2, pattern: twin}
     livery: unknown
     class: measured
+    model_as: vulcan-vc2s    # layers-16: the two-booster short-fairing vehicle this row draws
     source: "Wikipedia Vulcan Centaur and ULA's Vulcan Centaur rocket card: VCxS 61.6 m, VCxL 67.3 m, 5.4 m core, GEM 63XL 1.6 m x 21.9 m, two BE-4"
     note: "a bare `Vulcan` config name does not say how many boosters. Drawn as the two-booster short-fairing vehicle; the named VC2S/VC4S/VC4L/VC6L rows win before this one."
 
@@ -392,7 +395,7 @@ rockets:
     livery: {body: "#EEF0F1", class: measured}
     class: measured
     model: vega-c-launch    # internal #409, fifth batch: tools/launch-builder/vega.py
-    model_names: ["Vega-C"]
+    model_names: ["Vega-C", "Vega-C Block 2"]   # layers-16: Block 2 (Space Rider) is about a metre longer on the P160C; the card says the file is the Vega-C
     source: "ESA Vega-C ('nearly 35 metres'); Wikipedia Vega-C: P120C first stage 3.4 m, single body, one nozzle"
     note: "a single body with no strap-ons at all, which is most of what distinguishes it at a glance."
 
@@ -408,6 +411,7 @@ rockets:
     engines: {count: 1, pattern: single}
     livery: unknown
     class: measured
+    model_as: vega-c    # layers-16: Vega-E, the only family launch in the feed: its changes are to the upper stage, as this row's note says, and the card names the Vega-C file drawn
     source: "ESA Vega-C; Wikipedia Vega-C"
     note: "covers Vega-E, whose changes are to the upper stage and do not show in the outline."
 
@@ -457,6 +461,7 @@ rockets:
     engines: {count: 2, pattern: twin}
     livery: {body: "#D2743A", boosters: "#EEF2F7", class: measured}
     class: measured
+    model_as: h3-22    # layers-16: the two-booster configuration this row draws; the file is the H3-22 at 57 m with the S fairing, and the card names it
     source: "JAXA H3 Launch Vehicle (H3-24L is 63 m); Wikipedia H3 (5.27 m core, SRB-3 2.5 m x 14.6 m); Spaceflight Now on H3 TF-1 for the orange foam insulation on the first stage"
     note: "the first stage is ORANGE foam insulation, not white -- the same visual family as SLS and Delta IV. H3-30S has no boosters at all; this row draws the two-booster configuration. The 63 m is the L or W fairing; with the S fairing an H3 is 57 m, and LL2's `H3-22` does not say which it flies; the rows `h3-22` and `h3-30` (internal #409) take 57 m from Wikipedia's launch table, where every 22 and 30 is S. This family row keeps 63 m, and the card says the height is the family's."
 
@@ -605,6 +610,7 @@ rockets:
     engines: {count: 1, pattern: single}
     livery: unknown
     class: measured
+    model_as: pslv-xl    # layers-16: the six-booster XL this row draws
     source: "Wikipedia PSLV: 44 m, 2.8 m core, 3.2 m fairing, PSOM strap-ons 1 m x 12 m; XL carries six, QL four, DL two, CA none"
     note: "drawn as the six-booster XL, which is the workhorse. PSLV-CA has its own row because a PSLV with no strap-ons is a different outline."
 
@@ -1149,7 +1155,7 @@ rockets:
 
   - id: kuaizhou-1a
     display: "Kuaizhou-1A"
-    match: {full_name: ["Kuaizhou-1A"]}
+    match: {full_name: ["Kuaizhou-1A", "Kuaizhou 1A"]}
     not_in_feed: "no Kuaizhou in the upcoming feed on 2026-09-07."
     stands_for: variant
     height_m: 19.4
@@ -1161,7 +1167,7 @@ rockets:
     livery: {body: "#EEF0F1", class: measured}
     class: measured
     model: kuaizhou-1a-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
-    model_names: ["Kuaizhou-1A"]
+    model_names: ["Kuaizhou-1A", "Kuaizhou 1A"]   # layers-16: the feed spells it "Kuaizhou 1A" (22 Dec 2026)
     source: "Wikipedia Kuaizhou: the 1A is 19.4 m on 1.4 m, three solid stages and a liquid fourth, launched from a road-mobile transporter-erector"
     note: "Kuaizhou-11 has its own row (25 m from China Daily, 2.2 m)."
 
@@ -1495,6 +1501,40 @@ rockets:
     source: "Launch Library 2 launcher configuration 531 (HyImpulse SL1), read 2026-12-22: 33.0 m, 2.2 m, three hybrid stages; hyimpulse.de/sl1 for the 2.2 m; European Spaceflight (8 April 2024) on the 33 m redesign and its squared-off aft section"
     note: "not yet flown. Neither source says whether 2.2 m is the upper body or the aft section, and a side drawing of the current design does not fit both 33 m and a 2.2 m upper body: the model keeps 33 m and 2.2 m and draws the square aft section 2.6 m across, and the card says the shape is estimated. The engine count of the current design is not published."
 
+  - id: smart-dragon-3
+    display: "Smart Dragon 3"
+    match: {full_name: ["Smart Dragon 3"], family: ["Smart Dragon"]}
+    stands_for: variant
+    height_m: 31.0
+    core_dia_m: 2.65
+    taper: hammerhead
+    top: {kind: fairing, dia_m: 3.35}
+    boosters: {shape: none, count: 0}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: jielong-3-launch    # layers-16: tools/launch-builder/l16_more.py
+    model_names: ["Smart Dragon 3"]
+    source: "Wikipedia Smart Dragon 3, read 2026-12-22: 31 m, 2.64 m (2.65 m in its text), four solid stages, a 3.35 m fairing, launched from a converted barge; the maiden launch on Commons (Jielong-3 Carrier Rocket Maidan Flight (cropped).png) for the white livery"
+    note: "CALT's and China Rocket's Jielong-3, sea-launched. Launch Library calls it Smart Dragon 3 (seen in the feed 22 Dec 2026)."
+
+  - id: kairos
+    display: "KAIROS"
+    match: {full_name: ["Kii-based Advanced & Instant ROcket System"]}
+    stands_for: variant
+    height_m: 18.0
+    core_dia_m: 1.35
+    taper: hammerhead
+    top: {kind: fairing, dia_m: 1.5}
+    boosters: {shape: none, count: 0}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: kairos-launch    # layers-16: tools/launch-builder/l16_more.py
+    model_names: ["Kii-based Advanced & Instant ROcket System"]
+    source: "Wikipedia KAIROS (rocket) and ja.wikipedia カイロス (ロケット), read 2026-12-22: about 18 m, a 1.35 m representative diameter, three solid stages and a liquid post-boost stage, a 1.5 m fairing (1.55 m in the Japanese infobox); Space One's side render of the vehicle (space-one.co.jp) for the white livery and gold bands"
+    note: "Space One's rocket, launched from Spaceport Kii. Launch Library's configuration name is the acronym spelled out (seen in the feed 22 Dec 2026)."
+
   # ---- last resort before generic: a provider whose vehicles we cannot name ------------
   - id: small-commercial-orbital
     display: "a small commercial launcher"
@@ -1510,6 +1550,7 @@ rockets:
     engines: {count: 1, pattern: unknown}
     livery: unknown
     class: inferred
+    model: small-launcher-form-launch    # layers-16: an illustrative form for the class (tools/launch-builder/l16_more.py), made: form
     source: "class-typical dimensions for a small commercial orbital launcher. NOT any one vehicle: SL1, ZERO and Eris Block 1 have rows of their own, which win before this one"
     note: "the card says this is a family shape, so a reader is told the drawing is a class and not the rocket. Providers whose vehicles are not small -- Stoke Space, i-Space, Orienspace, Relativity, MaiaSpace -- are deliberately absent and fall to the generic rocket, except for the vehicles that have a row of their own (Maia, Gravity-2)."
 
@@ -1684,3 +1725,9 @@ observed:
   - {seen: "Stoke Space", as: provider, n: 1}
   - {seen: "Virgin Galactic", as: provider, n: 1}
   - {seen: "i-Space", as: provider, n: 1}
+  # layers-16: configuration names first seen in the feed of 22 Dec 2026 (all 473 upcoming launches read, in five pages of 100)
+  - {seen: "Smart Dragon 3", as: full_name, n: 1}
+  - {seen: "Smart Dragon", as: family, n: 1}
+  - {seen: "Kii-based Advanced & Instant ROcket System", as: full_name, n: 1}
+  - {seen: "Kuaizhou 1A", as: full_name, n: 1}
+  - {seen: "Soyuz 2.1b Fregat", as: full_name, n: 1}

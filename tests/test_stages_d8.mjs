@@ -17,7 +17,8 @@ const { realModelFor, unpackNorads } = await import(pathToFileURL(join(ROOT, 'si
 await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
 const { STAGES, FAMILIES } = await import(pathToFileURL(join(ROOT, 'site/js/data/familyroutes.js')).href);
 const D8_AT = STAGES.findIndex(([id]) => id === 'centaur-v');
-const D8_ROWS = D8_AT < 0 ? [] : STAGES.slice(D8_AT);
+const D9_AT = STAGES.findIndex(([id]) => id === 'star27');   // collection D9 (tests/test_stages_d9.mjs) follows
+const D8_ROWS = D8_AT < 0 ? [] : STAGES.slice(D8_AT, D9_AT < 0 ? undefined : D9_AT);
 const problems = [];
 const check = (ok, msg) => { if (!ok) problems.push(msg); };
 check(D8_ROWS.length > 0, 'the D8 rows start at centaur-v');
