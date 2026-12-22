@@ -185,7 +185,8 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
       check((how === 'dimensions' || how === 'renders') === (row.kind === 'built-from-dimensions'), `${row.id}: made: '${how}' on a row of kind ${row.kind}`); // b200-m4-buses: `renders`, a bus built from sizes and the maker's renders
     }
   }
-  for (const r of routes) if (r.entry && r.entry.made) check(made.some((row) => row.file === r.entry.file), `${r.table}[${r.key}] says made: '${r.entry.made}' and ${r.entry.file} has no row of a made kind`);
+  // models-milcom-7: `form` is an illustrative row's word (data/familyroutes.js); test_family_routes.mjs holds it to a kind: illustrative row
+  for (const r of routes) if (r.entry && r.entry.made && r.entry.made !== 'form') check(made.some((row) => row.file === r.entry.file), `${r.table}[${r.key}] says made: '${r.entry.made}' and ${r.entry.file} has no row of a made kind`);
   // The Cygnus route itself: the ship gets the file, and the Swan's other namesakes do not.
   const ship = realModelFor({ id: 'sat-68689', name: 'CYGNUS NG-24', klass: 'satellite', layer: 'stations', meta: { noradId: 68689 } });
   check(ship && ship.file === 'cygnus.glb' && ship.build === 'cygnus' && ship.generic === true && ship.made === 'images', `CYGNUS NG-24 wears cygnus.glb over the procedural shape, as the kind of thing: ${JSON.stringify(ship)}`);
@@ -916,5 +917,19 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
 }
 // models-milcom-1: end
 
+// models-milcom-9: begin -- Ekspress-MD2 and KazSat-2 (the Yakhta bus) and Ekspress-AM44 (its bus disputed) by catalogue number
+// (data/familyroutes.js, fetched late, so awaited here) as ILLUSTRATIVE forms; their family route outranks the geostationary bus table.
+{
+  await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
+  const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
+  for (const [norad, name, file] of [[38745, 'EXPRESS-MD2', 'ekspress-md2.glb'], [37749, 'KAZSAT-2', 'ekspress-md2.glb'], [33595, 'EXPRESS-AM44', 'ekspress-am44.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.generic === true && got.made === 'form' && got.axes === 'app' && /^an? /.test(got.name || ''), `${name} (${norad}) wears ${file} as an illustrative form (${JSON.stringify(got)})`);
+  }
+  check(/disagree/.test((realModelFor(sat(33595, 'EXPRESS-AM44')) || {}).name || ''), 'Ekspress-AM44\'s card name says the sources disagree on its bus');
+  const other = realModelFor(sat(39487, 'EXPRESS-AM5'));
+  check(!other || !/^ekspress-(md2|am44)\.glb$/.test(other.file || ''), `Express-AM5 wears neither milcom-9 file (${JSON.stringify(other)})`);
+}
+// models-milcom-9: end
 if (problems.length) { console.error('real models FAILED:\n  ' + problems.slice(0, 40).join('\n  ') + (problems.length > 40 ? `\n  ... and ${problems.length - 40} more` : '')); process.exit(1); }
 console.log(`real models ok: ${rows.length} models on disc are binary glTF 2 with meshes (${triangles} triangles in all), each worn by a route (${rows.filter(waiting).map((r) => r.id).join(', ') || 'none'} waiting, and saying so) and each route's file a row; ${own} craft with a route of their own get it from realModelFor, none a generic shape (${generic} routes are a class's shape and say so)`);

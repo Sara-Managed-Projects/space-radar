@@ -561,6 +561,8 @@ export const VISUAL_CLASSES = [
 "guowang-cast",
 "guowang-secm",
 "guowang-galaxy",
+"ekspress-md2",
+"ekspress-am44",
 "bus-eurostar-e3000",
 "bus-boeing-702",
 "bus-boeing-702sp",

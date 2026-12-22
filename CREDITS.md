@@ -1298,6 +1298,20 @@ says "the kind of thing, not this exact one". No picture was used.
 **Credit line:**
 `Shapes are ours and illustrative: the kind of satellite each Guowang maker builds (built from public references); not these craft's look, which nobody has shown`
 
+### Ekspress-MD2, KazSat-2 and Ekspress-AM44: illustrative geostationary forms (models/milcom-9, 2026-12-22)
+
+Two new files at J. McDowell's GCAT sizes and outline (satcat.tsv of 2026-12-20, CC BY 4.0) and the published accounts of their buses, built in code
+(`tools/flatbox-builder/ekspress_md2.py` and `ekspress_am44.py`, sharing `geo_forms.py`). They are ILLUSTRATIVE FORM-FACTOR shapes (`kind: illustrative`): the card says "the kind of thing,
+not this exact one". No picture was used, because none is public.
+
+| File | What | What it was drawn from | Terms |
+|---|---|---|---|
+| `ekspress-md2.glb` (24 KB) | Ekspress-MD2 and KazSat-2 (illustrative, Yakhta bus): KazSat-2 (2011, Kazakhstan; GCAT and Wikipedia: Yakhta modified, the same bus) and Ekspress-MD2, the small Russian geostationary communications satellite on Khrunichev's Yakhta bus left in a useless orbit by its Briz-M's failure in August 2012, a stand-in | GCAT's size and mass for Ekspress-MD2 and the published account of the Yakhta bus it shares with KazSat-2; no picture was used; built from public references by Space Radar in code (tools/flatbox-builder/ekspress_md2.py) | illustrative |
+| `ekspress-am44.glb` (34 KB) | Ekspress-AM44 (illustrative; its bus is disputed): Ekspress-AM44 (2009), a Russian geostationary communications satellite, a stand-in | GCAT's size and mass for Ekspress-AM44 and Wikipedia's MSS-2500-GSO bus; GCAT names a different bus, Ekspress-2000, so the sources disagree; no picture was used; built from public references by Space Radar in code (tools/flatbox-builder/ekspress_am44.py) | illustrative |
+
+**Credit line:**
+`Shapes are ours and illustrative, at GCAT's published sizes (built from public references); not these craft's look, which we have not drawn from any picture; for Ekspress-AM44 the sources disagree on the bus`
+
 ## 3b-9. Four more built from dimensions — MetOp, XMM-Newton, TerraSAR-X, StriX (2026-10-13)
 
 The seventh batch: two European craft that had no shape of their own, and two radar satellites
