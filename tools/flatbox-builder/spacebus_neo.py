@@ -30,8 +30,8 @@ FILE_ID = "spacebus-neo-100"
 
 GRAPHITE = "#3A342F"        # dark carbon, as the clean-room photographs show the reflectors (kept for the parts that are not the dishes)
 GRAPHITE_BACK = "#2E2A27"
-DISH_FRONT = "#6E6A63"      # a reflector's front: graphite as it reads lit in the renders (grey), not the near-black of a shadowed photograph
-DISH_BACK = "#57534C"       # its back shell, a step darker
+DISH_FRONT = "#9A968E"      # a reflector's front: shaped graphite as the renders show it lit, a light warm grey (a darker one read as a hole on the sheet)
+DISH_BACK = "#827E76"       # its back shell, a step darker, light enough to read as a solid disc against space
 OSR = "#C8CFD8"             # mirror-silver OSR tiles
 OSR_D = "#8C96A3"           # their darker tiles and seams
 TAPE_BLUE = "#3C5DA6"       # the blue tape round the radiators (Cannes photographs)
@@ -213,7 +213,7 @@ def side_reflector(m, label, sgn, wall_y, hinge, c, feed, d, style, frame_col, f
             Ps.append(q); Fs.append(f + o); o += len(q)
         return (np.concatenate(Ps), np.concatenate(Fs))
     m.add(label + "-back", "body", back, cat(plain))
-    m.add(label + "-stiffener", "foil" if style != "ribs" else "body", frame_col if style != "ribs" else METAL, cat(pattern))
+    m.add(label + "-stiffener", "body", METAL, cat(pattern))  # the ribs in the shell's own metal grey: a white or gold pattern on the back read as a wire wheel
     m.add(label + "-edge", "body", back, edge)
     hub = c - n * 0.2
     # the hub: a cone from inside the shell's thickness, open (no end discs, which would share planes with the shell; coplanar.py)
