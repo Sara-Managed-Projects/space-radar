@@ -428,10 +428,15 @@ def kerosene_aft(s, y_top, r, seg, n_eng, ring, bell=(0.24, 0.62, 1.25), skirt_c
     for a, b, c in cuts:
         if b - a < 1e-6:
             continue
-        s.barrel("aft-skirt", a, b, r, c, seg=seg, stringers=48, stringer_col="#CFD2D6" if c != NAVY else "#2A3666", stringer_h=0.02, stringer_w=0.05)
+        s.barrel("aft-skirt", a, b, r, c, seg=seg, stringers=seg, stringer_col="#CFD2D6" if c != NAVY else "#2A3666", stringer_h=0.02, stringer_w=0.05)
+
+
+# The 6A's four boosters at 20 sides and its core at 40: the whole stack under the 20000-triangle cap for one file.
+BSEG, CSEG = 20, 40
 
 
 def lm6a(seg):
+    seg = min(seg, CSEG)
     R, RB, RF = 1.675, 1.0, 2.1
     st = {}
     s1 = Stage("stage1")
@@ -444,7 +449,7 @@ def lm6a(seg):
     band(s1, "s1-navy", 30.8, 0.3, R, NAVY, seg)
     st["stage1"] = s1
     s2 = Stage("stage2")
-    s2.barrel("interstage", 30.95, 32.6, R, RIB, seg=seg, stringers=48, stringer_col="#CFD2D6", stringer_h=0.02, stringer_w=0.05)
+    s2.barrel("interstage", 30.95, 32.6, R, RIB, seg=seg, stringers=seg, stringer_col="#CFD2D6", stringer_h=0.02, stringer_w=0.05)
     tube(s2, "s2-tank", 32.6, 39.0, R, WHITE, seg, welds=1)
     band(s2, "s2-navy", 34.6, 0.22, R, NAVY, seg)
     for a in (0, 180):
@@ -459,7 +464,7 @@ def lm6a(seg):
     st["fairing"] = f
     for k, az in enumerate((45, 135, 225, 315)):
         b = Stage("booster-%s" % "abcd"[k])
-        booster(b, az, R + RB + 0.15, RB, 0.35, 1.8, 16.5, 18.5, 24, nozzle=(0.22, 0.5, 1.45), flare=(0.8, 1.8, RB + 0.18),
+        booster(b, az, R + RB + 0.15, RB, 0.35, 1.8, 16.5, 18.5, BSEG, nozzle=(0.22, 0.5, 1.45), flare=(0.8, 1.8, RB + 0.18),
                 fin=(0.85, 2.4, 0.75), bands=((1.95, 0.3), (16.35, 0.25)), chk=(2.6, 16.0), struts=(2.4, 15.5))
         st[b.name] = b
     return st, top
