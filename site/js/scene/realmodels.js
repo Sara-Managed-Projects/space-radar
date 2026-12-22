@@ -174,14 +174,14 @@ const GEO_BUS = { file: 'bus-ssl1300.glb', colour: 'satellite', name: 'a geostat
 
 // b200-m2-buses: begin
 // WHICH BUS A GEOSTATIONARY SATELLITE FLIES (release 2.0.0; forge #117). GEO_BUS above is the stand-in for a geostationary satellite whose bus nobody has named. A satellite whose bus a source
-// names (registry/geo-buses.yaml cites each: Wikidata's `spacecraft bus`, the Wikipedia infobox, McDowell's GCAT; mirrored into data/geobuses.js by
+// names (registry/geo-buses.yaml cites each: Wikidata's `spacecraft bus`, the Wikipedia infobox, the operator's page, McDowell's GCAT; mirrored into data/geobuses.js by
 // scripts/gen_geo_buses_js.py) is routed by CATALOGUE NUMBER, never by name (INTELSAT, ASTRA, JCSAT and GALAXY each fly several makers' buses):
 //   - an SSL-1300 wears NASA's own SSL-1300 model, `generic` (a class's shape) and with no `made`: it is the right bus, not a stand-in;
 //   - every other sourced bus KEEPS THE STAND-IN, and the entry carries `sourcedBus: { name, by }` so that the card says which bus it is and whose word that is
 //     ("Bus: Eurostar E3000 (GCAT). Drawn with a stand-in bus."). Eight families were built in tools/bus-builder and HELD (registry/geo-buses.yaml `note`): side by side with the
 //     makers' renders they were one template recoloured, and a family needs clean-room drawings or flight photographs before it replaces the stand-in.
 const GEO_SSL1300 = { file: 'bus-ssl1300.glb', colour: 'satellite', name: 'an SSL-1300 satellite', generic: true };
-const GEO_SOURCE_NAMES = { gcat: 'GCAT', wikipedia: 'Wikipedia', wikidata: 'Wikidata' };
+const GEO_SOURCE_NAMES = { gcat: 'GCAT', wikipedia: 'Wikipedia', wikidata: 'Wikidata', operator: 'the operator' };
 const GEO_BUS_OF = new Map(); // filled by fillSourcedTables below
 // CUBESATS (forge #118): a catalogued CubeSat is drawn as the form factor McDowell's GCAT names for it (registry/cubesats.yaml, mirrored into data/cubesats.js by
 // scripts/gen_cubesats_js.py), at the CubeSat Design Specification's own size (tools/cubesat-builder/cube.py), with two deployed wings where GCAT's `Shape` says two panels.
