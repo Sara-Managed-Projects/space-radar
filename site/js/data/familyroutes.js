@@ -935,4 +935,18 @@ export const STAGES = [
   // YZ-1, YZ-1S and YZ-2 R/B that GCAT names Yuanzheng
   ['yz-form', 'a Yuanzheng upper stage (form; its size is not published)', 'form', 1, 'vfz fp ek 2h tu 2y 2t 12 9c l k p 1m n8 6z 1z an2 1ae nv 454', 1],
   // models-families-17: end
+  // models-families-18: begin -- forge #174, the families' eighteenth pass
+  // GeoEye-1 (2008), on General Dynamics' SA-200HP bus
+  ['geoeye1', 'GeoEye-1', 'renders', 0, 'ppv'],
+  // Canada's Sapphire (2013): no usable picture, so an illustrative form at GCAT's size
+  ['sapphire', 'a Sapphire satellite', 'form', 1, 'u5s'],
+  // KARI's STSAT-3 (2013): no usable picture, so an illustrative form at GCAT's size
+  ['stsat3', 'an STSAT-3 satellite', 'form', 1, 'uf2'],
+  // LAPAN's LAPAN-A3 (2016): no usable picture, so an illustrative form at GCAT's size
+  ['lapana3', 'a LAPAN-A3 satellite', 'form', 1, 'w3n'],
+  // Stuttgart's Flying Laptop (2017): no usable picture, so an illustrative form at GCAT's size
+  ['flp', 'a Flying Laptop satellite', 'form', 1, 'x1r'],
+  // TASA's FORMOSAT-7R / TRITON (2023): no usable picture, so an illustrative form at GCAT's size
+  ['formosat7r', 'a FORMOSAT-7R satellite', 'form', 1, '18rl'],
+  // models-families-18: end
 ];

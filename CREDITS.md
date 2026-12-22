@@ -1304,6 +1304,22 @@ and photographs were LOOKED AT ONLY for the layout, and no picture is in any fil
 | `firesat.glb` | FireSat (Muon Space for Earth Fire Alliance; Condor-M): a dark box, the infrared imager's gold block and teal lens, two wings of four panels; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | Muon Space <https://www.muonspace.com/muon-space-deploys-first-three-operational-firesat-satellites-for-earth-fire-alliance/>; its Condor-M render <https://www.muonspace.com/spacecraft/>, looked at only | facts; render all rights reserved, Muon Space, looked at only |
 | `vindler.glb` | Vindlér 2.0 (SNC; built by Muon Space on Condor-M): the same bus in silver-white with red radio antennas; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | Muon Space <https://www.muonspace.com/vindler-launch/> (its clean-room photograph, looked at only); its Condor-M render, looked at only | facts; pictures all rights reserved, Muon Space, looked at only |
 | `muon-sat.glb` | an illustrative form of a Muon Space satellite (MuSat-2, VanZyl-2): firesat.glb's Condor-M bus with a generic instrument; not photo-matched | GCAT (J. McDowell, CC BY 4.0: maker and bus Muon, 67 and 130 kg); Muon's Condor-M render, looked at only | facts; render all rights reserved, Muon Space, looked at only |
+### The families' eighteenth pass (2026-12-22, forge #174)
+
+Six new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`); routed by catalogue number from
+`site/js/data/familyroutes.js`. GeoEye-1 is built from its data sheet's figures with the data sheet's renderings LOOKED AT ONLY; no
+picture is in any file. For Sapphire, STSAT-3, LAPAN-A3, the Flying Laptop and FORMOSAT-7R no picture from a source this project may
+use was found, so they are illustrative forms at GCAT's size (made 'form', generic: their cards say so).
+
+| File | What | Figures from | Licence |
+|---|---|---|---|
+| `geoeye1.glb` | GeoEye-1: a hexagonal silver housing round the telescope, a gold-blanket body, two wings | the GeoEye-1 data sheet (4186 lb, 4.34 m); GCAT (2.7 m, 5.0 m span; CC BY 4.0); the data sheet's renderings, looked at only | this repository's |
+| `sapphire.glb` | an illustrative form of Sapphire | GCAT (148 kg, 0.5 m; CC BY 4.0) | this repository's |
+| `stsat3.glb` | an illustrative form of STSAT-3 | GCAT (170 kg, 0.9 m, 0.6 m, 1.8 m span; CC BY 4.0) | this repository's |
+| `lapana3.glb` | an illustrative form of LAPAN-A3 | GCAT (120 kg, 0.5 m; CC BY 4.0) | this repository's |
+| `flp.glb` | an illustrative form of the Flying Laptop | GCAT (120 kg, 0.6 m, 2.1 m span; CC BY 4.0) | this repository's |
+| `formosat7r.glb` | an illustrative form of FORMOSAT-7R / TRITON | GCAT (241 kg, 1.3 m, 1.0 m, 3.5 m span; CC BY 4.0) | this repository's |
+
 ### The families' seventeenth pass (2026-12-22, forge #174)
 
 One new file for a craft that had no model of its own, built in code (`tools/flatbox-builder/`) from GCAT's size, with MBRSC's

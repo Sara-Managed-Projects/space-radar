@@ -815,11 +815,11 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }
-  for (const [norad, name, file] of [[58694, 'XPOSAT', 'xposat.glb'], [60454, 'EOS-08', 'eos08.glb'], [60543, 'AWS', 'aws.glb'], [42920, 'FORMOSAT 5', 'formosat5.glb'], [69017, 'EDDA-1', 'planet-pelican.glb'], [43807, 'EU:CROPIS', 'eucropis.glb'], [60507, 'TANAGER-1', 'tanager1.glb'], [40076, 'TDS-1', 'tds1.glb'], [63226, 'ETIHAD-SAT', 'etihadsat.glb'], [66666, 'FORMOSAT-8A', 'formosat8a.glb'], [38782, 'VRSS-1', 'vrss1.glb'], [62626, 'MBZSAT', 'mbzsat.glb']]) {
+  for (const [norad, name, file] of [[58694, 'XPOSAT', 'xposat.glb'], [60454, 'EOS-08', 'eos08.glb'], [60543, 'AWS', 'aws.glb'], [42920, 'FORMOSAT 5', 'formosat5.glb'], [69017, 'EDDA-1', 'planet-pelican.glb'], [43807, 'EU:CROPIS', 'eucropis.glb'], [60507, 'TANAGER-1', 'tanager1.glb'], [40076, 'TDS-1', 'tds1.glb'], [63226, 'ETIHAD-SAT', 'etihadsat.glb'], [66666, 'FORMOSAT-8A', 'formosat8a.glb'], [38782, 'VRSS-1', 'vrss1.glb'], [62626, 'MBZSAT', 'mbzsat.glb'], [33331, 'GEOEYE 1', 'geoeye1.glb']]) {
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }
-  for (const [norad, name, file] of [[43529, 'PAKTES-1A', 'paktes1a.glb'], [43783, 'KAZSTSAT', 'kazstsat.glb'], [43792, 'ESEO', 'eseo.glb']]) {
+  for (const [norad, name, file] of [[43529, 'PAKTES-1A', 'paktes1a.glb'], [43783, 'KAZSTSAT', 'kazstsat.glb'], [43792, 'ESEO', 'eseo.glb'], [39088, 'SAPPHIRE', 'sapphire.glb'], [39422, 'STSAT-3', 'stsat3.glb'], [41603, 'LAPAN-A3', 'lapana3.glb'], [42831, 'FLP', 'flp.glb'], [58017, 'FORMOSAT-7R', 'formosat7r.glb']]) {
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.made === 'form' && !!got.generic, `${name} (${norad}) wears the illustrative ${file}, made 'form' and generic (${JSON.stringify(got)})`);
   }
