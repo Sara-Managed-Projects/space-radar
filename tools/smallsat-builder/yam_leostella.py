@@ -83,10 +83,14 @@ def hub(m):
     zf = BZ / 2 + 0.012  # the frame's face 16 mm above the flat foil, 10 mm above its highest wrinkle (6 mm broke up on the runner's sheet)
     # the window: a black rectangle in a pale frame, toward the hub's +X side as in the photograph
     wc = V(0.06, YH + hh * 0.52, zf)
-    m.add("window-frame", "body", ALU, lib.box(wc, (0.22, 0.29, 0.012)))
-    m.add("window", "body", DARK, lib.box(wc + V(0, 0, 0.004), (0.19, 0.26, 0.012)))
+    # the frame is four bars round the window, both 12 mm deep, so no face of one lies over a face of the other (a window 4 mm proud of a whole plate still broke up on the runner)
+    fw, fh, ww, wh = 0.22, 0.29, 0.19, 0.26
+    bars = [lib.box(wc + V(sx * (ww + fw) / 4, 0, 0), ((fw - ww) / 2, fh, 0.012)) for sx in (-1, 1)] + \
+           [lib.box(wc + V(0, sy * (wh + fh) / 4, 0), (ww, (fh - wh) / 2, 0.012)) for sy in (-1, 1)]
+    m.add("window-frame", "body", ALU, lib.merge(bars))
+    m.add("window", "body", DARK, lib.box(wc, (ww, wh, 0.012)))
     # radiator strip on +X, star tracker at its top Earth-side corner
-    m.add("radiator", "body", WHITE, lib.box((BX / 2 + 0.006, YH + hh / 2, 0.05), (0.01, hh - 0.04, 0.16)))
+    m.add("radiator", "body", WHITE, lib.box((BX / 2 + 0.016, YH + hh / 2, 0.05), (0.01, hh - 0.04, 0.16)))  # its inner face 5 mm clear of the foil's highest wrinkle
     st = V(BX / 2 - 0.02, YH + hh - 0.02, BZ / 2 - 0.05)
     m.add("tracker", "body", WHITE, lib.frustum(st, st + V(0.04, 0.05, 0.03), 0.035, 0.04, 14, open_top=True))  # open: the eye disc closes it
     m.add("tracker-eye", "body", DARK, lib.disc(st + V(0.0405, 0.0505, 0.0305), (0.04, 0.05, 0.03), 0.03, 14))
@@ -105,7 +109,7 @@ def earth_face_bus(m):
     m.add("connectors", "body", ALU_D, lib.merge([lib.frustum((x, Y0 + 0.33, z), (x, Y0 + 0.33, z + 0.05), 0.014, 0.014, 8) for x in (0.0, 0.05)] +
                                                 [lib.box((0.02, Y0 + 0.20, z + 0.015), (0.12, 0.13, 0.03))]))
     m.add("patch-array", "body", WHITE, lib.box((0.20, Y0 + 0.14, z + 0.01), (0.10, 0.11, 0.02)))
-    m.add("patches", "body", ALU_D, lib.merge([lib.box((0.20 + 0.03 * i, Y0 + 0.14 + 0.033 * j, z + 0.022), (0.02, 0.022, 0.004)) for i in (-1, 0, 1) for j in (-1, 0, 1)]))
+    m.add("patches", "body", ALU_D, lib.merge([lib.box((0.20 + 0.03 * i, Y0 + 0.14 + 0.033 * j, z + 0.026), (0.02, 0.022, 0.016)) for i in (-1, 0, 1) for j in (-1, 0, 1)]))
     m.add("sensor", "body", DARK, lib.box((0.10, Y0 + 0.09, z + 0.01), (0.07, 0.07, 0.02)))
     # monopole: from the bottom Earth-side edge, slanting down and out
     p = V(-0.05, Y0 + 0.04, z)
