@@ -11,7 +11,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rufam import *  # noqa: F401,F403,E402
+from tvfam import *  # noqa: F401,F403,E402
 from scifam import drum, mast  # noqa: E402
 
 FILE_ID = "vigoride"
@@ -19,26 +19,39 @@ FILE_ID = "vigoride"
 
 def build(wings=True):
     m = Model(FILE_ID)
-    m.add("core", "body", BLACK, lib.box((0, 0, 0), (1.18, 0.98, 0.48)))
-    m.add("walls", "body", "#C3C9D0", lib.box((0, 0, 0), (1.2, 1.0, 0.5), faces="xXyY"))
-    el, st = flush_field((0, 0, -0.252), (0, 1, 0), (1, 0, 0), 0.96, 1.16, 4, 6, margin=0.03, gap=0.015)
+    S = (1.2, 1.0, 0.5)
+    m.add("core", "body", BLACK, lib.box((0, 0, 0), (1.16, 0.96, 0.46)))
+    panelled(m, S, "xX", "#E9EBEE", tile=0.25, label="white-panels")
+    quilt(m, S, "y", "#C9A23A", "#7A5E22", cushion=0.25, crinkle=0.012, seed=11, label="mli")
+    radiator(m, (0, 0.5, 0), (0, 1, 0), (1, 0, 0), (0, 0, 1), 1.1, 0.42, nu=4, pipes=4)
+    el, st = flush_field((0, 0, -0.25), (0, 1, 0), (1, 0, 0), 0.96, 1.16, 4, 6, margin=0.03, gap=0.015)
     m.add("body-cells", "solar-panel", CELL, el)
     m.add("body-cell-frame", "body", SILVER_D, st)
-    # the payload deck (+Z): dispenser boxes with doors
-    for (x, y, s) in ((-0.35, -0.25, 0.3), (0.0, -0.25, 0.3), (0.35, -0.25, 0.3), (-0.2, 0.25, 0.4), (0.25, 0.25, 0.35)):
-        m.add("dispenser", "body", "#8F97A3", lib.box((x, y, 0.25 + s / 2), (s - 0.02, 0.4, s)))
-        m.add("dispenser-door", "body", "#2A2C31", lib.box((x, y - 0.205, 0.25 + s / 2), (s - 0.06, 0.01, s - 0.04)))
-    m.add("water-tank", "body", "#E6E9EE", lib.frustum((0, 0.505, 0), (0, 0.72, 0), 0.18, 0.18, 14))
-    m.add("met-thruster", "body", "#6C737E", lib.frustum((0.3, -0.5, 0), (0.3, -0.62, 0), 0.05, 0.05, 12))
-    m.add("met-horn", "body", "#3A3F48", lib.frustum((0.3, -0.62, 0), (0.3, -0.78, 0), 0.05, 0.11, 12, caps=False))
+    m.add("payload-plate", "body", "#8F97A3", lib.box((0, 0, 0.256), (1.16, 0.96, 0.012)))
+    # the payload deck (+Z): dispensers with doors, hinges and release springs, and two ports
+    for (x, y, s) in ((-0.38, -0.22, 0.28), (0.0, -0.22, 0.28), (0.38, -0.22, 0.28)):
+        m.add("dispenser", "body", "#5A606A", lib.box((x, y, 0.262 + s / 2), (s - 0.03, 0.42, s)))
+        m.add("dispenser-rail", "body", "#B9BEC6", lib.box((x - s / 2 + 0.01, y, 0.262 + s / 2), (0.012, 0.44, s + 0.01)))
+        m.add("dispenser-door", "body", "#C3C9D0", lib.box((x, y - 0.216, 0.262 + s / 2), (s - 0.06, 0.008, s - 0.04)))
+        m.add("door-hinge", "body", "#2A2C31", lib.box((x, y - 0.227, 0.262 + 0.02), (s - 0.06, 0.012, 0.016)))
+    for x in (-0.25, 0.25):
+        port(m, (x, 0.25, 0.262), (0, 0, 1), 0.12)
+    # the propulsion end (-Y): the water tank in blanket, the MET thruster and its horn, two cold-gas pods
+    m.add("water-tank", "body", "#C9A23A", lib.frustum((0, 0.53, 0), (0, 0.72, 0), 0.17, 0.17, 14))
+    m.add("tank-band", "body", "#7A5E22", lib.torus((0, 0.625, 0), (0, 1, 0), 0.172, 0.008, 14, 4))
+    m.add("met-thruster", "body", "#8F97A3", lib.frustum((0.3, -0.505, 0), (0.3, -0.6, 0), 0.06, 0.06, 12))
+    m.add("met-horn", "body", "#3A3F48", lib.frustum((0.3, -0.6, 0), (0.3, -0.78, 0), 0.05, 0.11, 12, caps=False))
+    pod(m, (-0.45, -0.54, 0.15), (0, -1, 0))
+    pod(m, (-0.45, -0.54, -0.15), (0, -1, 0))
     for (x, y) in ((0.6, 0.5), (-0.6, 0.5), (0.6, -0.5), (-0.6, -0.5)):
-        m.add("corner-rail", "body", "#9AA1AC", lib.box((x, y, 0), (0.025, 0.025, 0.5)))
+        m.add("corner-rail", "body", "#9AA1AC", lib.box((x, y, 0), (0.025, 0.025, 0.52)))
     m.add("star-tracker", "body", "#2A2C31", lib.box((-0.4, 0.3, -0.3), (0.1, 0.1, 0.08)))
     m.add("tracker-baffle", "body", BLACK, lib.frustum((-0.4, 0.3, -0.34), (-0.4, 0.3, -0.44), 0.035, 0.06, 12, caps=False))
+    m.add("gps-patch", "body", WHITE, lib.box((0.35, -0.3, -0.258), (0.08, 0.08, 0.01)))
     whip(m, (0.5, 0.45, -0.25), (0.5, 0.45, -0.75), r=0.004)
     if wings:
         for s in (-1, 1):
-            m.add("mandrel", "body", "#8F97A3", lib.frustum((s * 0.6, -0.3, 0.0), (s * 0.6, 0.3, 0.0), 0.05, 0.05, 12))
+            m.add("mandrel", "body", "#8F97A3", lib.frustum((s * 0.62, -0.3, 0.0), (s * 0.62, 0.3, 0.0), 0.05, 0.05, 12))
             c = (s * 1.95, 0, 0.0)
             m.add("blanket-back", "body", "#3A3F48", lib.box(c, (2.6, 0.012, 0.56), faces="xXyzZ"))
             el, st = flush_field((c[0], 0.006, 0.0), (0, 0, 1), (1, 0, 0), 0.56, 2.6, 2, 12, margin=0.02, gap=0.012)

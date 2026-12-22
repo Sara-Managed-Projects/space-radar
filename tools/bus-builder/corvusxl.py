@@ -11,7 +11,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rufam import *  # noqa: F401,F403,E402
+from tvfam import *  # noqa: F401,F403,E402
 from scifam import drum, mast  # noqa: E402
 
 FILE_ID = "corvus-xl"
@@ -19,10 +19,16 @@ FILE_ID = "corvus-xl"
 
 def build(wings=True):
     m = Model(FILE_ID)
-    cellbox(m, (0, 0, 0), (0.5, 0.5, 0.6), "xX", "#C3C9D0", cells=(3, 4))
-    pad(m, (0, -0.25, 0), (0, -1, 0), (1, 0, 0), 0.44, 0.54, 0.004, "#2B2E35", "side-blanket", role="foil")
-    smallsat_detail(m, (0.5, 0.5, 0.6), deck="#8F97A3")
-    m.add("payload-aperture", "body", "#2A2C31", lib.frustum((0.1, 0.1, 0.31), (0.1, 0.1, 0.38), 0.06, 0.07, 14, caps=False))
+    S = (0.5, 0.5, 0.6)
+    cellbox(m, (0, 0, 0), S, "xX", "#C3C9D0", cells=(3, 4))
+    panelled(m, S, "Y", "#E9EBEE", tile=0.2, out=0.006, label="white-panels")
+    quilt(m, S, "y", "#2B2E35", "#5A606A", cushion=0.2, crinkle=0.01, seed=21, c=(0, -0.008, 0), label="side-blanket")
+    radiator(m, (0, 0.264, 0), (0, 1, 0), (1, 0, 0), (0, 0, 1), 0.36, 0.3, nu=3, pipes=3)
+    smallsat_detail(m, S, deck="#8F97A3")
+    m.add("payload-aperture", "body", "#2A2C31", lib.frustum((0.1, 0.1, 0.31), (0.1, 0.1, 0.4), 0.065, 0.075, 14, caps=False))
+    m.add("lens", "body", "#3A4A6A", lib.disc((0.1, 0.1, 0.32), (0, 0, 1), 0.058, 14))
+    m.add("payload-mli", "foil", "#C9A23A", lib.box((-0.02, -0.14, 0.34), (0.14, 0.14, 0.07), crinkle=0.008, seed=5))
+    pod(m, (0.18, -0.18, -0.335), (0, 0, -1), w=0.06)
     if wings:
-        side_panels(m, (0.5, 0.5, 0.6), 0.6, 0.55, n=1, cells=(3, 3), sides=(1,))
+        side_panels(m, S, 0.6, 0.55, n=1, cells=(3, 3), sides=(1,))
     return palette(m, {**COMMON_FOLDS})
