@@ -124,7 +124,7 @@ export const FAMILIES = [
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
   ['smallsat-box2pan-m', "a box-shaped microsatellite with two solar panels", null, 1, 'm8a 5kr 11k qe u3 9l 1 6r 4 vz 1a3 6 4 nf 41h 2yt gy i5 sp 2hz 3 my 3 2 2 3 1 1 1 hu 1 1 ip 2h 1ez 72 1x 3 6 e9 3 u zl 5 v f cz 7c 1 2 142 1a4 1o 2 2 2 9 e7 1 1 dn aa 6 7 1 3 5 d 7 6 nww l 5 5h 3 c8'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter 1.2 to 3 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box2pan-l', "a box-shaped satellite with two solar panels", null, 1, 'm3t 5ma i9 1oy 8g 234 wc g0 59 9z 9s6 k5 xp 1ed 19b 3hs gb 1 64 4s 2u kr 9g 52 o6t 8z 5h c 3 1 1 69'],
+  ['smallsat-box2pan-l', "a box-shaped satellite with two solar panels", null, 1, 'm3t 5ma i9 1oy 8g 234 wc g0 59 9z 9s6 k5 xp 1ed 19b 3hs gb 1 64 4s nl ei o6t 8z 5h c 3 1 1 69'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 3 pan' or 'Box + 4 pan' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
   ['smallsat-box4pan-s', "a small box-shaped satellite with four solar panels", null, 1, 'uvg'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 3 pan' or 'Box + 4 pan' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
@@ -142,5 +142,30 @@ export const FAMILIES = [
   // Ethiopia's first satellite (2019, Long March 4B), built with Chinese partners; GCAT: 70 kg, 0.5 x 0.3 m, span 0.5 m, 'Box + 2 pan'; no picture of the craft found, so the kind, not the craft
   ['etrss-1', "a small Earth-observation box", 'form', 1, 'ymo'],
   // Pakistan's PRSC-EO1 (January 2025, Long March 2D); the catalogue names 62725 PRSC-EO1, GCAT puts it at 62726: the catalogue's name is the one shown; GCAT: 500 kg, 2.0 x 1.5 m, span 8.0 m; no picture of the craft found, so the kind, not the craft
-  ['prsc-eo1', "an Earth-observation satellite with two wings", 'form', 1, '1ced'],
+  ['prsc-eo1', "an Earth-observation satellite with two wings", 'form', 1, '1ced 3vj u7'],
+  // smallsat-15 (2026-12-22): small satellites from Chinese launches, built in tools/smallsat-builder; each number checked against its name in the catalogue copy of 2026-12-21 and GCAT
+  // the first 12 satellites of the Three-Body Computing Constellation (ADA Space with Zhejiang Lab, Long March 2D, 14 May 2025); ten are of this type and two are a larger type, and no public source says which letters those two are, so all twelve wear this file
+  ['ada-computing', "ADA Space computing satellite", 'dimensions', 0, '1dda 1 1 1 1 1 1 1 1 1 1 1'],
+  // MinoSpace's Yizheng-1, 72 kg, sub-metre imager (2019, Long March 4B); GCAT gives 44881 to TianQin-1 and Yizheng-1 to an unnumbered piece: the catalogue's name is the one shown
+  ['tianyan-01', "Tianyan-01 (Yizheng-1)", 'renders', 0, 'ymp'],
+  // MinoSpace's StarTime-8, a 10 kg 6U imager (2019, Long March 4B)
+  ['tianyan-02', "Tianyan-02 (StarTime-8)", 'renders', 0, 'ymq'],
+  // a 100 kg imager launched in March 2025 (GCAT owner TLCJ/ZZQY, 'Box + 2 pan?'); no picture of the craft found, so the kind, not the craft, drawn in the maker's current MN50 form
+  ['tianyan-23', "a 100 kg Earth-imaging microsatellite", 'form', 1, '1crt'],
+  // Sun Yat-sen University's TianQin-1 gravitational-wave technology test satellite, about 103 kg, carrying CAMSAT's CAS-6 amateur payload (2019, Long March 4B)
+  ['tianqin-1', "TianQin-1 (CAS-6)", 'dimensions', 0, 'ymn'],
+  // Harbin Institute of Technology's 19 kg amateur and education satellite (August 2026, Long March 6C)
+  ['by70-4', "BY70-4", 'dimensions', 0, '25it'],
+  // the Bufeng-1 sea-surface wind pair (2019, Long March 11 from the sea); no picture of the craft found, so the kind, not the craft
+  ['bufeng-1', "a small GNSS-reflectometry wind satellite", 'form', 1, 'y6u 1'],
+  // CETC's Zhongdian Wangtong 1B / Tianxiang 2 Ka-band test satellite (2019, Long March 11 from the sea); no picture of the craft found, so the kind, not the craft
+  ['wt-1b', "a box-shaped communications test microsatellite", 'form', 1, 'y70'],
+  // the Shuntian test satellite (2019, Long March 4B); no picture of the craft found, so the kind, not the craft
+  ['shuntian', "a box-shaped microsatellite with body-mounted cells", 'form', 1, 'ymu'],
+  // the Weilai-1R satellite (2019, Long March 4B); no picture of the craft found, so the kind, not the craft
+  ['weilai-1r', "a box-shaped microsatellite with two solar wings", 'form', 1, 'yms'],
+  // ADA Space's Xingshidai 20 (February 2024, Jielong-3); no picture of the craft found, so the kind, not the craft
+  ['xingshidai-20', "a small box satellite with three solar panels", 'form', 1, '19gm'],
+  // the Jing'an Dream Star student satellite (August 2026, Long March 6C); about 350 mm, about 50 kg; no picture of the craft found, so the kind, not the craft
+  ['jamx01', "a cube-shaped student microsatellite with two solar wings", 'form', 1, '25iu'],
 ];
