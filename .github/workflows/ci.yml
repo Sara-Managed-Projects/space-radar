@@ -930,6 +930,8 @@ jobs:
         run: node tests/test_deepcraft_l2.mjs
       - name: The spent stages of collection D8 (the liquid upper stages that wore the D7 size-class forms) on their own files at their rows' lengths, matched by GCAT, LIJIAN-2 R/B 101282 on the medium liquid form as its second stage, no number on two lists
         run: node tests/test_stages_d8.mjs
+      - name: The spent stages of collection D9 (the kick and apogee motors that wore the D7 size-class forms, and three rocket bodies that wore a near relative's file) on their own files at their rows' lengths or under cards naming the motor, matched by GCAT, the siblings' cards honest, no number on two lists
+        run: node tests/test_stages_d9.mjs
       # Round three, package 5 (2026-10-07): the passport and the home's first line.
       - name: The passport, kept in this browser only (spec 0041, public #240)
         run: node tests/test_passport.mjs
@@ -1438,6 +1440,8 @@ jobs:
         run: node tests/test_card_honesty_words.mjs
       - name: "the launch chip: which launch, what it says, the Starlink train's pass, no chase camera (public #289)"
         run: node tests/test_launchchip.mjs
+      - name: "the launch layer's gaps (layers-16): Smart Dragon 3 and KAIROS wear their files, family rows wear a named version the card names, the feed's other spellings route, the small launcher is a form"
+        run: node tests/test_launch_l16.mjs
       - name: "the research train (forge #544, #546, #547, #548): Gaia DR4 in days not hours, NOAA's Kp measured and forecast apart from a frozen feed, no YouTube before the press, every part of the day card sourced"
         run: node tests/test_research_live.mjs
       - name: "the catalogues' shared view (research train, forge #551 #553 #560 #564): Find's table and the Lab's chips, the saved copy first, a door on each tab, the words in eleven languages"

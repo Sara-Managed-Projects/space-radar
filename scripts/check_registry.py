@@ -5662,6 +5662,16 @@ def main() -> int:
                     if str(n).strip().lower() not in own:
                         fail(where, f"`model_names` entry {n!r} is not one of the row's match.full_name strings")
 
+        # layers-16: `model_as` draws a family row as one named version of it: that row must exist and carry a model, and this row
+        # may not have its own (the two would disagree about which file it wears).
+        if r.get("model_as") is not None:
+            to = next((x for x in rockets if isinstance(x, dict) and x.get("id") == r["model_as"]), None)
+            if to is None or not to.get("model"):
+                fail(where, f"`model_as: {r['model_as']}` names no rocket row with a `model:`")
+            if r.get("model") is not None or r.get("model_names") is not None:
+                fail(where, "`model_as` with its own `model:` or `model_names` -- a row wears one file")
+            if to is not None and to.get("model_as"):
+                fail(where, f"`model_as: {r['model_as']}` names a row that is itself drawn as another")
         # 2. a row nothing can match is a row that never draws
         match = r.get("match")
         if not isinstance(match, dict) or not match:
