@@ -19,7 +19,7 @@ def build():
     satreci.body(m, R, HB)
     satreci.panels(m, R, HB, (0, 1, 3, 4), 1.5, 0.62, 50, (8, 4))
     satreci.camera(m, HB, 0.3, 0.62, 0.45, plate_r=0.5)
-    flib.tracker_clear(m, (0.2, -0.3, -HB / 2 - 0.05), (0.3, -0.3, -1), up=(1, 0, 0), r=0.035)
+    satreci.details(m, R, HB, trackers=2, sun_faces=(2, 5))
     return satreci.finish_palette(m)
 
 

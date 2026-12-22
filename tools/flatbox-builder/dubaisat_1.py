@@ -22,7 +22,7 @@ def build():
     satreci.camera(m, HB, 0.22, 0.35, 0.36)
     m.add("thrusters", "foil", satreci.GOLD, merge([frustum((0.45 * math.cos(t), 0.45 * math.sin(t), HB / 2 + 0.02), (0.45 * math.cos(t), 0.45 * math.sin(t), HB / 2 + 0.12), 0.02, 0.05, 10, caps=False)
                                                   for t in (1.2, 3.3)]))
-    flib.tracker_clear(m, (0.2, -0.25, -HB / 2 - 0.05), (0.3, -0.3, -1), up=(1, 0, 0), r=0.03)
+    satreci.details(m, R, HB, sun_faces=(1, 3))
     return satreci.finish_palette(m)
 
 

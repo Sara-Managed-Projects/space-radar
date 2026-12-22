@@ -16,12 +16,12 @@ from satreci import *  # noqa: F401,F403
 
 FILE_ID = "gokturk-2"
 R, HB = 0.7, 1.3
-COPPER = ("#C8682C", "#B85A24", "#D47838")
+COPPER = ("#8E5530", "#7E4A2A", "#9C6238")
 
 
 def build():
     m = Model("gokturk-2")
-    satreci.body_blanket(m, R, HB, COPPER, seed=40, end_col="#8A4A22")
+    satreci.body_blanket(m, R, HB, COPPER, seed=40, end_col="#6E4226", panels=(1, 2), cut=0.22, crinkle=0.03)
     satreci.panels(m, R, HB, (0, 2, 4), 1.3, 0.9, 55, (7, 5), cell_col="#15181E", line_col="#2A2E36")
     satreci.camera(m, HB, 0.28, 0.34, 0.0, struts=False)
     ap = R * math.cos(math.pi / 6)
@@ -36,7 +36,7 @@ def build():
         Rm = np.column_stack([u, V(0, 0, 1), o])
         wins.append(box(o * (ap + 0.045) + V(0, 0, z), (0.16, 0.16, 0.05), Rm, faces="xXyYZ"))
     m.add("sensor-blocks", "body", "#D9DCDF", merge(wins))
-    flib.tracker_clear(m, (0.15, -0.3, -HB / 2 - 0.05), (0.3, -0.3, -1), up=(1, 0, 0), r=0.035)
+    satreci.details(m, R, HB, sun_faces=(0, 2))
     return satreci.finish_palette(m)
 
 

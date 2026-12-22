@@ -18,12 +18,13 @@ BRONZE = "#A88B5A"
 
 def build():
     m = Model("khalifasat")
-    satreci.body(m, R, HB, col=BRONZE, seam="#7E6A48")
-    satreci.panels(m, R, HB, (0, 1, 3, 4), 1.2, 0.8, 80, (8, 6), cell_col="#3B44C8", line_col="#A9B4D8")
+    satreci.body_blanket(m, R, HB, flib.FOIL_GOLD, seed=70, end_col="#B8913E", panels=(1, 2), cut=0.22, crinkle=0.03)
+    satreci.panels(m, R, HB, (0, 1, 3, 4), 1.2, 0.8, 80, (7, 5), cell_col="#3B44C8", line_col="#A9B4D8")
     m.add("sky-plate", "body", "#9AA1AB", frustum((0, 0, -HB / 2 - 0.04), (0, 0, -HB / 2 - 0.09), 0.5, 0.5, 28, caps=False))
     m.add("sky-plate", "body", "#9AA1AB", disc((0, 0, -HB / 2 - 0.09), (0, 0, -1), 0.5, 28, r_in=0.16))
     m.add("sky-plate-hub", "body", DARK, disc((0, 0, -HB / 2 - 0.09), (0, 0, -1), 0.16, 20))
     satreci.camera(m, HB, 0.32, 0.55, 0.45)
+    satreci.details(m, R, HB, sun_faces=(2, 5))
     # the sun shade round the camera's mouth (slanted on the picture; drawn square here)
     z1 = HB / 2 + 0.06 + 0.55
     m.add("shade", "body", "#C3C8CE", frustum((0, 0, z1 - 0.1), (0, 0, z1 + 0.2), 0.4, 0.44, 24, caps=False))
