@@ -965,6 +965,20 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
 }
 // models-milcom-4: end
 
+// models-milcom-9: begin -- Ekspress-MD2 and KazSat-2 (the Yakhta bus) and Ekspress-AM44 (its bus disputed) by catalogue number
+// (data/familyroutes.js, fetched late, so awaited here) as ILLUSTRATIVE forms; their family route outranks the geostationary bus table.
+{
+  await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
+  const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
+  for (const [norad, name, file] of [[38745, 'EXPRESS-MD2', 'ekspress-md2.glb'], [37749, 'KAZSAT-2', 'ekspress-md2.glb'], [33595, 'EXPRESS-AM44', 'ekspress-am44.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.generic === true && got.made === 'form' && got.axes === 'app' && /^an? /.test(got.name || ''), `${name} (${norad}) wears ${file} as an illustrative form (${JSON.stringify(got)})`);
+  }
+  check(/disagree/.test((realModelFor(sat(33595, 'EXPRESS-AM44')) || {}).name || ''), 'Ekspress-AM44\'s card name says the sources disagree on its bus');
+  const other = realModelFor(sat(39487, 'EXPRESS-AM5'));
+  check(!other || !/^ekspress-(md2|am44)\.glb$/.test(other.file || ''), `Express-AM5 wears neither milcom-9 file (${JSON.stringify(other)})`);
+}
+// models-milcom-9: end
 // models-milcom-8: begin -- the military catalogue's unpictured craft by catalogue number (data/familyroutes.js, fetched late, so awaited
 // here) as ILLUSTRATIVE forms: generic, made 'form', a name that says a kind; a neighbouring number wears none of these files.
 {

@@ -562,6 +562,8 @@ export const VISUAL_CLASSES = [
 "guowang-cast",
 "guowang-secm",
 "guowang-galaxy",
+"ekspress-md2",
+"ekspress-am44",
 "persona",
 "naprazheniye",
 "lotos-subsat",
