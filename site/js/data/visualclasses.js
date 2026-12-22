@@ -651,7 +651,14 @@ export const VISUAL_CLASSES = [
 "hongyan-1-form",
 "guangchuan-form",
 "head-3-form",
-"luojia-1"
+"luojia-1",
+"taijing-2-form",
+"taijing-3-form",
+"taijing-4-form",
+"tiankun-2-form",
+"pujiang-2-form",
+"zhixing-2a-form",
+"xw-1-form"
 ],
 "model_kinds": [
 "satellite-iridium",

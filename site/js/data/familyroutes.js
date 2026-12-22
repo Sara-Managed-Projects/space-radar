@@ -186,5 +186,19 @@ export const FAMILIES = [
   ['head-3-form', 'a HEAD-3 AIS satellite', 'form', 1, '18gq 1 1 1 1'],
   // the one craft
   ['luojia-1', 'Luojia-1 01', 'renders', 0, 'xjx'],
+  // no picture from a usable source
+  ['taijing-2-form', 'a MinoSpace MN50 optical satellite', 'form', 1, '19dw'],
+  // no picture from a usable source
+  ['taijing-3-form', 'a MinoSpace MN200 optical satellite', 'form', 1, '19dy'],
+  // no picture from a usable source
+  ['taijing-4-form', 'a MinoSpace radar satellite', 'form', 1, '19dz'],
+  // no picture from a usable source
+  ['tiankun-2-form', 'a CASIC Tiankun small satellite', 'form', 1, '148m'],
+  // no picture from a usable source
+  ['pujiang-2-form', 'a SAST remote-sensing satellite', 'form', 1, '148n'],
+  // no picture from a usable source; GCAT names this number Jinan Kechuang, the ZX-2A craft
+  ['zhixing-2a-form', 'a Zhixing 50 kg cube satellite', 'form', 1, '19gq'],
+  // no picture from a usable source; GCAT: Hope-OSCAR-68, XW-1
+  ['xw-1-form', 'an amateur radio microsatellite', 'form', 1, 'rve'],
   // models/cn-gov (familyroutes): end
 ];
