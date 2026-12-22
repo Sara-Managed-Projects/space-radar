@@ -229,16 +229,12 @@ haiyang-2a
 haiyang-2c
 haiyang-3a
 haiyang-4
-shijian-20
 shijian-17
 tjs-qianshao-3
 tjs-sast-5000
-shijian-25
 zhongxing-9
 cast-geo-form
-cast-heavy-form
 secm-small-form
-tianhui-1
 tianhui-2-form
 yaogan-jb5-form
 yaogan-jb9-form
@@ -270,7 +266,6 @@ shijian-9b
 shiyan-5
 shijian-16
 shiyan-6
-shiyan-33
 cn-leo-test-sat-form
 cn-leo-large-test-sat-form
 cn-high-orbit-test-sat-form

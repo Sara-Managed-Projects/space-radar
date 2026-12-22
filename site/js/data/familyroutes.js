@@ -121,7 +121,7 @@ export const FAMILIES = [
   ['tianlian-1', 'Tianlian 1', 'renders', 0, 'wb1 5ie'],
   // Wikipedia's Tianlian names Tianlian II on the DFH-4 bus; GCAT CAST DFH-4 for 01-05 (06 not yet in GCAT)
   ['tianlian-2', 'Tianlian 2', 'renders', 0, 'y0c 4kp 2dz 7x1 8d s5a'],
-  // Gunter sj-20 'Configuration: DFH-5 Bus'; GCAT S44910 CAST DFH-5
+  // GCAT S44910 CAST DFH-5; CAST: the DFH-5 platform's first flight
   ['shijian-20', 'Shijian-20 (DFH-5)', 'renders', 0, 'yni'],
   // its own render (Gunter sj-17, DFH-4S bus); GCAT S41838 CAST
   ['shijian-17', 'Shijian-17', 'renders', 0, 'wa6'],
@@ -129,7 +129,7 @@ export const FAMILIES = [
   ['tjs-qianshao-3', 'TJS-1, 4 and 9', 'renders', 0, 'vjw 2w1 4kx'],
   // Gunter tjs-2 lists TJS 2, 5, 6, 13 as one SAST series ('SAST-5000 ?'); GCAT SISE for all (bus FY-4? for 2/5/6, TJS13 for 13)
   ['tjs-sast-5000', 'TJS-2, 5, 6 and 13', 'renders', 0, 'wc7 2d7 217 b8v'],
-  // its own Gunter page (sj-25, SAST, docking and refuelling), illustrated by SAST's exhibition model of the refuelling vehicle; GCAT S62485
+  // GCAT S62485 (SAST?, bus SJ21); Xinhua: refuelling and life-extension servicing; drawn after SAST's exhibition model of its refuelling vehicle (Global Times, 2021)
   ['shijian-25', 'Shijian-25', 'renders', 0, '1c7p'],
   // its own photograph in orbit (Maxar, 3 Jun 2025); GCAT S64199 HARB/DFH
   ['shijian-26', 'Shijian-26', 'dimensions', 0, '1djb'],
@@ -156,12 +156,12 @@ export const FAMILIES = [
   ['sast-geo-form', 'a SAST geostationary satellite (SAST-5000 class)', 'form', 1, 'xuq 41l 5z 6ui 3js 9t 6o 3j b4 2d6 8o 1hp 9b 2w'],
   // GCAT S55131 'CAST?' 'DFH-4E?' 5,000 kg; S66549 CAST 'SJ28' 4,000 kg; both 5.0 x 2.5 m, span 30 m; no picture
   ['cast-geo-form', 'a CAST geostationary satellite (DFH-4 size class)', 'form', 1, '16jf 8t6'],
-  // GCAT CAST, 10,000-12,000 kg, 7.0 x 4.0 m (TJS-11/20/23/25 bus 'TJS11'; Yaogan-41 'YG41'); Gunter tjs-11 one series; no picture
+  // GCAT CAST, 10,000-12,000 kg, 7.0 x 4.0 m (TJS-11/20/23/25 bus 'TJS11'; Yaogan-41 'YG41'); no picture
   ['cast-heavy-form', 'a CAST geostationary satellite of 10-12 t', 'form', 1, '197a c6 5hu u4 1qg'],
   // GCAT S67403 SECM 1,000 kg 1.0 x 1.5 m span 5 m; no picture
   ['secm-small-form', 'a small SECM satellite of about 1 t', 'form', 1, '1g0b'],
-  // GCAT bus CAST-2000? maker DFHZ; Gunter tianhui-1.htm lists Tianhui 1-01 to 1-04 as one design (only 1-04 is in this group)
-  ['tianhui-1', 'Tianhui-1', 'renders', 0, '11uh'],
+  // GCAT bus CAST-2000? maker DFHZ; the series is one design (only 1-04 is in this group); no picture of the craft followed: generic, on the CAST2000 layout
+  ['tianhui-1', 'a Tianhui-1 mapping satellite', 'dimensions', 1, '11uh'],
   // Gunter tianhui-2.htm: two identical X-band InSAR satellites per group (2-01, 2-02); GCAT same maker/bus/mass for all four
   ['tianhui-2-form', 'a Tianhui-2 radar satellite', 'form', 1, 'y3z 2 3r2 1'],
   // GCAT bus CAST-2000 (Yaogan 4, 7) or CAST-2000? (Yaogan 2, 11, 24, 30-01, all Shijian 11, Tianhui 6A/6B, Tianhui 7)
