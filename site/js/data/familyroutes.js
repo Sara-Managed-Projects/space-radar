@@ -48,7 +48,4 @@ export const FAMILIES = [
   ['meridian', 'a Meridian communications satellite', 'form', 1, 'v3c 37h m9 5bf coa'],
   // GCAT bus 'MicroGEO' (maker Astranis): Arcturus, UtilitySat, NuView Alpha and Bravo, Agila
   ['astranis-microgeo', 'an Astranis MicroGEO satellite', 'form', 1, '17hv 4oz 1 1 1'],
-  // GCAT bus 'Navigator' (NPO Lavochkin) for Arktika-M No. 1 and 2: the Elektro-L design (Wikipedia 'Arktika-M': 'based on the Navigator Bus', 'based on the equipment of Elektro-L satellites') flown in a
-  // Molniya-type orbit, so they wear Elektro-L's file as the kind of thing (registry row elektro-l)
-  ['elektro-l', 'an Arktika-M weather satellite (the Elektro-L design)', 'dimensions', 1, '10tj 8dt'],
 ];
