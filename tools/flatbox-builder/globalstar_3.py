@@ -56,7 +56,7 @@ def wing(m, sgn):
             zc = j * (PANEL + gap) / 2
             frames.append(box((xc, 0, zc), (PANEL, 0.025, PANEL), faces="xXzZ"))
             backs.append(box((xc, 0, zc), (PANEL, 0.025, PANEL), faces="y"))
-            cm, lm, bm = flush_cells((xc, 0.0125, zc), (1, 0, 0), (0, 0, 1), PANEL, PANEL, (6, 6), 0.012, 0.045)
+            cm, lm, bm = flush_cells((xc, 0.0125, zc), (0, 0, 1), (1, 0, 0), PANEL, PANEL, (6, 6), 0.012, 0.045)  # face +Y
             tiles.append(cm)
             bands += [lm, bm]
         if i == 0:

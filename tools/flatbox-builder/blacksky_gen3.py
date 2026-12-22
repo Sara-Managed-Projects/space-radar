@@ -92,7 +92,7 @@ def panel(m, s, z0, z1, x1):
     x0 = s * 0.255
     cx, cz, w, l = (x0 + s * x1) / 2, (z0 + z1) / 2, x1 - 0.255, z1 - z0
     m.add("panel-edge", "body", ORANGE_D, box((cx, 0, cz), (w, 0.02, l), faces="xXzZy"))
-    cm, lm, bm = flush_cells((cx, 0.01, cz), (1, 0, 0), (0, 0, 1), w, l, (6, 7), 0.008, 0.02)
+    cm, lm, bm = flush_cells((cx, 0.01, cz), (0, 0, 1), (1, 0, 0), l, w, (7, 6), 0.008, 0.02)  # face +Y
     m.add("cells", "solar-panel", CELL, cm)
     m.add("panel-lines", "body", LINE, merge([lm, bm]))
     m.add("strut", "body", GREY, rod((s * (x1 - 0.05), -0.012, cz + s * 0.1), (s * 0.2, -0.36, cz), 0.008, 6))
@@ -103,7 +103,7 @@ def build():
     m = Model(FILE_ID)
     # the deck: orange, its -Y face (the barrel's side) cut into tiles, edges and +Y face plain
     m.add("deck", "body", ORANGE_D, box((0, 0, 0.17), (0.5, 0.02, 1.15), faces="xXzZY"))
-    el, ln = flib.flush_field((0, -0.01, 0.17), (0, 0, 1), (1, 0, 0), 1.15, 0.5, 3, 1, margin=0.01, gap=0.01)
+    el, ln = flib.flush_field((0, -0.01, 0.17), (1, 0, 0), (0, 0, 1), 0.5, 1.15, 1, 3, margin=0.01, gap=0.01)  # face -Y
     m.add("deck-face", "body", ORANGE, el)
     m.add("deck-lines", "body", ORANGE_D, ln)
     barrel(m)
