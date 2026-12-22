@@ -1304,6 +1304,20 @@ and photographs were LOOKED AT ONLY for the layout, and no picture is in any fil
 | `firesat.glb` | FireSat (Muon Space for Earth Fire Alliance; Condor-M): a dark box, the infrared imager's gold block and teal lens, two wings of four panels; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | Muon Space <https://www.muonspace.com/muon-space-deploys-first-three-operational-firesat-satellites-for-earth-fire-alliance/>; its Condor-M render <https://www.muonspace.com/spacecraft/>, looked at only | facts; render all rights reserved, Muon Space, looked at only |
 | `vindler.glb` | Vindlér 2.0 (SNC; built by Muon Space on Condor-M): the same bus in silver-white with red radio antennas; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | Muon Space <https://www.muonspace.com/vindler-launch/> (its clean-room photograph, looked at only); its Condor-M render, looked at only | facts; pictures all rights reserved, Muon Space, looked at only |
 | `muon-sat.glb` | an illustrative form of a Muon Space satellite (MuSat-2, VanZyl-2): firesat.glb's Condor-M bus with a generic instrument; not photo-matched | GCAT (J. McDowell, CC BY 4.0: maker and bus Muon, 67 and 130 kg); Muon's Condor-M render, looked at only | facts; render all rights reserved, Muon Space, looked at only |
+### The families' nineteenth pass (2026-12-22, forge #174)
+
+Two new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`); routed by catalogue number from
+`site/js/data/familyroutes.js`. Both are illustrative forms (made 'form', generic: their cards say so). For FLEX no size is
+published, so it is laid out after ESA's rendering, LOOKED AT ONLY; no picture is in any file. For SpaceEye-T1 no picture
+from a source this project may use was found, so it is drawn at GCAT's size. The same pass routes four more numbers onto files that
+draw their designs: PELICAN-12 onto `planet-pelican.glb`, TANAGER-2 onto `tanager1.glb`, and NUSAT-56, -57 and -64 and TSAT-1A onto
+`satellogic-newsat.glb`.
+
+| File | What | Figures from | Licence |
+|---|---|---|---|
+| `flex.glb` | an illustrative form of FLEX | Wikipedia's FLEX (satellite) (425 kg, Myriade bus); ESA's rendering on Wikimedia Commons (CC BY-SA 3.0 IGO), looked at only | this repository's |
+| `spaceeyet.glb` | an illustrative form of SpaceEye-T1 | GCAT (700 kg, 3.5 m, 1.5 m, 8.0 m span; CC BY 4.0) | this repository's |
+
 ### The families' eighteenth pass (2026-12-22, forge #174)
 
 Six new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`); routed by catalogue number from
@@ -1355,7 +1369,7 @@ GCAT's size (made 'form', generic: their cards say so).
 
 ### The families' fourteenth pass (2026-12-22, forge #174)
 
-Three new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from published sizes, with the
+Two new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from published sizes, with the
 pictures below LOOKED AT ONLY for the layout; no picture is in any file. Routed by catalogue number from `site/js/data/familyroutes.js`.
 
 | File | What | Figures from | Licence |

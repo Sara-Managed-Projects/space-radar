@@ -626,6 +626,8 @@ export const VISUAL_CLASSES = [
 "lapana3",
 "flp",
 "formosat7r",
+"flex",
+"spaceeyet",
 "superview-neo1",
 "superview-neo2",
 "superview-neo3",
