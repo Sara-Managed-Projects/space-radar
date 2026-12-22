@@ -1245,6 +1245,24 @@ maker’s renders; details estimated".
 
 **Credit line:**
 `3D model: built by Space Radar from Amazon's renders of the stowed satellite and the deployed layout drawn in a published brightness study (built from public references); every size is ours`
+### The families' eighth pass (2026-12-22, forge #174)
+
+Six new files for four families that had no model, built in code (`tools/flatbox-builder/`) from published masses and the renditions
+Gunter's Space Page prints. No dimensions are published, so every size is ours; each row in `registry/models.yaml` says so.
+Every picture was LOOKED AT ONLY; no picture is in any file. They are routed by catalogue number from `site/js/data/familyroutes.js`.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `co3d.glb` | CO3D 1 to 4 (Airbus): a box in black blanket, a cell face, a round aperture, two long dark panels | Airbus's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/co3d.htm>), looked at only; about 300 kg | all rights reserved; looked at only |
+| `dmc3.glb` | DMC3-FM1 to FM3 (SSTL, TripleSat): a six-sided bus with cells, the telescope's barrel in gold blanket | SSTL's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/uk-dmc-3.htm>), looked at only; 447 kg | all rights reserved; looked at only |
+| `cas500-1.glb` | CAS500-1 and -2 (KARI): a gold box, four white-backed panels, the imager's black barrel | KARI's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/cas500-1.htm>), looked at only; about 500 kg | all rights reserved; looked at only |
+| `cas500-3.glb` | CAS500-3 (KARI): the same bus, a black payload box with two apertures | KARI's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/cas500-3.htm>), looked at only | all rights reserved; looked at only |
+| `cas500-4.glb` | CAS500-4 (KARI): the same bus, a larger black payload box with one aperture | KARI's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/cas500-4.htm>), looked at only | all rights reserved; looked at only |
+| `blacksky-gen3.glb` | BlackSky Global 31 onward: a pale box, a gold sky end, the barrel in silver blanket, a hinged panel | BlackSky's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/blacksky-global-g3.htm>), looked at only; 138 kg | all rights reserved; looked at only |
+
+**Credit line:**
+`3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
+
 ### The families' third pass (2026-12-21, forge #174)
 
 Nine new files for SuperView Neo, PIESAT and the Jilin-1 Gaofen and Kuanfu families, built in code (`tools/flatbox-builder/`) from
