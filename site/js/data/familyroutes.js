@@ -495,6 +495,26 @@ export const FAMILIES = [
   ['jiaotong-vdes-form', 'a maritime VHF data-exchange satellite', 'form', 1, '1fmp 1'],
   // no picture from a usable source; the pair share bus and size (GCAT)
   ['aomen-kexue-1-form', 'a geomagnetic survey satellite', 'form', 1, '17rv 1'],
+  // no picture from a usable source
+  ['zy-2c-form', 'a CAST ZY-2 imaging satellite', 'form', 1, 'lyu'],
+  // no picture from a usable source
+  ['tansat-form', 'a carbon-dioxide monitoring satellite', 'form', 1, 'wbu'],
+  // no picture from a usable source
+  ['sdgsat-1-form', 'a CAS Earth-science satellite', 'form', 1, '123v'],
+  // no picture from a usable source
+  ['hongyun-1-form', 'a broadband test satellite', 'form', 1, 'xun'],
+  // no picture from a usable source
+  ['taiji-1-form', 'a gravitational-wave technology test satellite', 'form', 1, 'yco'],
+  // no picture from a usable source
+  ['yinhe-1-form', 'a broadband test satellite', 'form', 1, 'yqo'],
+  // no picture from a usable source
+  ['chase-form', 'a solar-observing satellite', 'form', 1, '121w'],
+  // no picture from a usable source
+  ['haishao-1-form', 'an ocean-observation satellite', 'form', 1, '1bzi'],
+  // no picture from a usable source
+  ['goumang-form', 'a carbon-monitoring satellite', 'form', 1, '155u'],
+  // no picture from a usable source
+  ['beijing-3b-form', 'a large commercial imaging satellite', 'form', 1, '15cj'],
   // models/cn-gov (familyroutes): end
 ];
 
