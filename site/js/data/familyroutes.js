@@ -112,5 +112,7 @@ export const FAMILIES = [
   ['saral', 'SARAL', 'renders', 0, 'u5q'],
   ['scatsat-1', 'SCATSAT-1', 'renders', 0, 'w8u'],
   ['hysis', 'HySIS', 'renders', 0, 'xqf'],
+  // EOS-04 (ISRO's RISAT-1A, 2022)
+  ['eos-04', 'EOS-04', 'renders', 0, '13uw'],
   // models-families-10: end
 ];
