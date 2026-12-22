@@ -115,6 +115,10 @@ astrosat
 gosat
 microcarb
 capella-acadia
+cubesat-8u
+cubesat-8u-wings
+cubesat-8u-1pan
+cubesat-8u-4pan
 qps-sar
 hawkeye360-defiant
 defiant-bus
