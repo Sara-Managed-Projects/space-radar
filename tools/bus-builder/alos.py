@@ -33,7 +33,7 @@ BLACKF = "#2A2C31"
 
 def build(wings=True):
     m = Model(FILE_ID)
-    m.add("core", "body", BLACK, lib.box((0, 0, 0), (SX - 0.1, SY - 0.1, SZ - 0.1)))
+    m.add("core", "body", BLACK, lib.box((0, 0, 0), (SX - 0.2, SY - 0.2, SZ - 0.2)))
     # the blanket, as the Tsukuba exhibit wears it: crinkled gold on the front half (PRISM's end, +Y) and the front face, silver on the aft half
     # and the aft face, black on the -X side where PALSAR stows
     quilt(m, (SX, SY / 2, SZ), "XzZ", GOLDF, "#9C7A34", cushion=0.7, crinkle=0.02, seed=11, c=(0, SY / 4, 0), label="gold-blanket")
@@ -57,14 +57,14 @@ def build(wings=True):
     m.add("avnir2-mirror", "body", "#9AA1AC", lib.box((0.95, 2.78, SZ / 2 + 0.4), (0.5, 0.06, 0.5)))
     # star trackers on a bracket over PRISM, the GPS antennas, the thruster pods
     for x in (-1.0, -0.2):
-        m.add("tracker", "body", "#2A2C31", lib.box((x, SY / 2 + 0.15, SZ / 2 - 0.2), (0.25, 0.3, 0.25)))
+        m.add("tracker", "body", "#2A2C31", lib.box((x, SY / 2 + 0.16, SZ / 2 - 0.2), (0.25, 0.3, 0.25)))
         m.add("tracker-baffle", "body", BLACK, lib.frustum((x, SY / 2 + 0.3, SZ / 2 - 0.2), (x, SY / 2 + 0.6, SZ / 2 - 0.35), 0.1, 0.16, 12, caps=False))
     for y in (-1.0, 0.4):
-        omni(m, (0.6, y, -SZ / 2), (0, 0, -1), 0.25)
+        omni(m, (0.6, y, -SZ / 2 - 0.01), (0, 0, -1), 0.25)
     for (x, y) in ((1.4, -3.1), (-1.4, -3.1), (1.4, 3.1), (-1.4, 3.1)):
         m.add("thruster", "body", "#5A606A", lib.frustum((x, y, SZ / 2), (x, y, SZ / 2 + 0.15), 0.03, 0.07, 10, caps=False))
     # the data-relay antenna: a dish on a mast over the aft top
-    mast(m, (0.6, -2.4, -SZ / 2), (0.6, -2.4, -SZ / 2 - 0.6), r=0.06, col=SILVER_D)
+    mast(m, (0.6, -2.4, -SZ / 2 - 0.01), (0.6, -2.4, -SZ / 2 - 0.6), r=0.06, col=SILVER_D)
     m.add("drts-gimbal", "foil", GOLDF, lib.box((0.6, -2.4, -SZ / 2 - 0.7), (0.35, 0.35, 0.25), crinkle=0.01, seed=23))
     odish(m, "drts-dish", (0.6, -2.8, -SZ / 2 - 0.85), (0, -1, -0.35), 0.4, 0.4, arm_from=(0.6, -2.4, -SZ / 2 - 0.75), up=(1, 0, 0), arm_col=SILVER_D)
     # PALSAR: the long antenna on the -X side, hinged at the body's lower edge and tilted to look 34 degrees off nadir
@@ -88,7 +88,7 @@ def build(wings=True):
         # the paddle: a boom from the +X face, nine panels of 2.3 x 3.0 m, cells to the sky (-Z), a white square on each as the drawing shows
         z = -0.6
         m.add("paddle-boom", "body", SILVER_D, lib.rod((SX / 2 + 0.25, 0, z), (SX / 2 + 0.6, 0, z), 0.08, 8))
-        m.add("paddle-drive", "body", GREY, lib.frustum((SX / 2, 0, z), (SX / 2 + 0.25, 0, z), 0.22, 0.2, 12))
+        m.add("paddle-drive", "body", GREY, lib.frustum((SX / 2 + 0.01, 0, z), (SX / 2 + 0.25, 0, z), 0.22, 0.2, 12))
         for i in range(9):
             xc = SX / 2 + 0.6 + 1.15 + i * 2.33
             c = (xc, 0, z)
