@@ -90,6 +90,8 @@ export const FAMILIES = [
   ['perusat-1', 'PerúSAT-1', 'renders', 0, 'w8a'],
   // KAZEOSAT 1: Airbus's AstroSat-250 imager (formerly DZZ-HR); KazEOSat 2 is an SSTL craft and looks different
   ['kazeosat-1', 'KazEOSat-1', 'renders', 0, 'unn'],
+  // NIGERIASAT-2: SSTL-300 (SSTL); NigeriaSat-X beside it is an SSTL-100 and looks different
+  ['nigeriasat-2', 'NigeriaSat-2', 'dimensions', 0, 't5p'],
   // THEOS (2008): no usable picture, so an illustrative form at its published size (Wikipedia)
   ['theos', 'a THEOS satellite', 'form', 1, 'pro'],
   // models-families-9: end
