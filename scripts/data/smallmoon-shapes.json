@@ -1,4 +1,23 @@
 {
+ "apophis": {
+  "file": "asteroid-apophis.glb",
+  "bytes": 9796,
+  "tris": 1536,
+  "verts": 768,
+  "source_tris": 1536,
+  "volume_km3": 0.03796699641726426,
+  "source_volume_km3": 0.03796699641726426,
+  "extent_km": [
+   0.547,
+   0.432,
+   0.357
+  ],
+  "source_extent_km": [
+   0.547,
+   0.432,
+   0.357
+  ]
+ },
  "atlas": {
   "file": "moon-atlas.glb",
   "bytes": 76128,
@@ -132,6 +151,25 @@
    153.238
   ]
  },
+ "pallas": {
+  "file": "asteroid-pallas.glb",
+  "bytes": 18688,
+  "tris": 3200,
+  "verts": 1602,
+  "source_tris": 3200,
+  "volume_km3": 70572543.84006153,
+  "source_volume_km3": 70572543.84006153,
+  "extent_km": [
+   559.586,
+   523.486,
+   432.785
+  ],
+  "source_extent_km": [
+   559.586,
+   523.486,
+   432.785
+  ]
+ },
  "pan": {
   "file": "moon-pan.glb",
   "bytes": 77980,
@@ -168,6 +206,44 @@
    112.365,
    82.721,
    66.047
+  ]
+ },
+ "phaethon": {
+  "file": "asteroid-phaethon.glb",
+  "bytes": 12872,
+  "tris": 2036,
+  "verts": 1020,
+  "source_tris": 2036,
+  "volume_km3": 69.4558999211878,
+  "source_volume_km3": 69.4558999211878,
+  "extent_km": [
+   5.691,
+   5.955,
+   4.853
+  ],
+  "source_extent_km": [
+   5.691,
+   5.955,
+   4.853
+  ]
+ },
+ "phoebe": {
+  "file": "moon-phoebe.glb",
+  "bytes": 102240,
+  "tris": 20000,
+  "verts": 10002,
+  "source_tris": 49152,
+  "volume_km3": 5068218.102306474,
+  "source_volume_km3": 5068434.239763896,
+  "extent_km": [
+   225.987,
+   228.356,
+   208.938
+  ],
+  "source_extent_km": [
+   225.987,
+   228.356,
+   208.984
   ]
  },
  "prometheus": {

@@ -6,45 +6,53 @@
 
 /** Catalogue numbers by bus, one key a drawn bus and `bus:source` for a held one (registry/geo-buses.yaml). */
 export const GEO_BUS_NORADS = {
-"a2100:gcat": [
+"a2100": [
 25924,
 32767,
 37207,
 37776,
-38332,
-44034,
-44186,
-45245
+38332
 ],
 "a2100ax": [
 26554,
 26580,
 27632,
 28446,
+28935,
 29045,
 29055,
 29272,
 31306,
 32299,
+32708,
 35755,
 38331
 ],
-"alphabus:gcat": [
+"alphabus": [
 39215
 ],
-"amos:gcat": [
-32794,
+"amos-4000": [
 39237,
 64784
+],
+"amos:gcat": [
+32794
+],
+"arsat-3k": [
+40272,
+40941
+],
+"boeing-601": [
+26857,
+27718,
+27954,
+34941
 ],
 "boeing-601:gcat": [
 22787,
 23467,
 25967,
-27718,
-27954,
-28117,
-34941
+28117
 ],
 "boeing-702": [
 27445,
@@ -79,7 +87,7 @@ export const GEO_BUS_NORADS = {
 53960,
 53961
 ],
-"dfh-3:gcat": [
+"dfh-3": [
 41034,
 41869,
 42662,
@@ -101,12 +109,17 @@ export const GEO_BUS_NORADS = {
 44067,
 45863,
 49062,
+49125,
 49505,
 52255,
 53813,
+54230,
 55686,
 58253,
+59069,
 59915,
+60327,
+61503,
 63075,
 64470
 ],
@@ -122,17 +135,19 @@ export const GEO_BUS_NORADS = {
 "dfh-5:gcat": [
 44910
 ],
-"ds2000:gcat": [
+"ds2000": [
 33274,
 37606,
 39522,
 40984,
 43271,
 43700,
-47202,
 61733
 ],
-"ekspress-1000:gcat": [
+"ds2000:gcat": [
+47202
+],
+"ekspress-1000": [
 37951,
 38977,
 38978,
@@ -146,12 +161,12 @@ export const GEO_BUS_NORADS = {
 50002,
 54033
 ],
-"ekspress-2000:gcat": [
+"ekspress-2000": [
 39487,
+39727,
 40277,
-40345
-],
-"ekspress-2000:gunter": [
+40345,
+41121,
 42907,
 43432,
 43867,
@@ -201,13 +216,15 @@ export const GEO_BUS_NORADS = {
 42741,
 42967,
 43175,
+43488,
 44333,
 44800,
 45920,
 47306,
 50212,
 52904,
-57214
+57214,
+62006
 ],
 "eurostar-e3000:gcat": [
 50319
@@ -222,7 +239,7 @@ export const GEO_BUS_NORADS = {
 "eurostar-neo:gcat": [
 62483
 ],
-"eurostar-other:gcat": [
+"eurostar-other": [
 26107,
 27811,
 29526
@@ -260,19 +277,23 @@ export const GEO_BUS_NORADS = {
 40664,
 41552,
 44624,
-46114
+46114,
+54026,
+54027
+],
+"geostar-3": [
+43174,
+43272,
+55970,
+55971,
+60422,
+60423
 ],
 "geostar-3:gcat": [
-43272,
 44625,
-46113,
-55970,
-55971
+46113
 ],
-"geostar-3:gunter": [
-43174
-],
-"i-1k:gcat": [
+"i-1k": [
 47256
 ],
 "i-2k": [
@@ -301,20 +322,31 @@ export const GEO_BUS_NORADS = {
 45026,
 52903
 ],
-"i-4k:gcat": [
+"i-4k": [
+62028,
 66311
 ],
-"i-6k:gcat": [
+"i-6k": [
 43824
 ],
-"smallgeo:gcat": [
+"lm2100": [
+44034,
+44186,
+45245
+],
+"navigator": [
+47719,
+58584
+],
+"smallgeo": [
 41942,
 44475,
 57213
 ],
-"spacebus-4000:gcat": [
+"spacebus-4000": [
 28526,
 28924,
+29349,
 36101,
 37836,
 38107,
@@ -325,9 +357,7 @@ export const GEO_BUS_NORADS = {
 40617,
 40875,
 42692,
-42814
-],
-"spacebus-4000:wikipedia": [
+42814,
 44307
 ],
 "spacebus-4000b": [
@@ -455,6 +485,18 @@ export const GEO_BUS_NORADS = {
 64290,
 68126,
 69728
+],
+"ssl-500": [
+58698
+],
+"star-1": [
+26720
+],
+"turksat-6": [
+60233
+],
+"yamal": [
+28089
 ]
 };
 
@@ -470,21 +512,29 @@ export const GEO_BUS_LABELS = {
 "geostar-2": "Northrop Grumman GEOStar-2",
 "dfh-4": "CAST DFH-4",
 "a2100": "Lockheed Martin A2100",
+"lm2100": "Lockheed Martin LM 2100",
 "ds2000": "Mitsubishi Electric DS2000",
 "i-3k": "ISRO I-3K",
 "i-2k": "ISRO I-2K",
-"ekspress-1000": "ISS Reshetnev Ekspress-1000",
-"ekspress-2000": "ISS Reshetnev Ekspress-2000",
 "spacebus-neo": "Thales Alenia Space Spacebus NEO",
 "eurostar-neo": "Airbus Eurostar Neo",
+"ekspress-1000": "ISS Reshetnev Ekspress-1000",
+"ekspress-2000": "ISS Reshetnev Ekspress-2000",
 "boeing-601": "Boeing 601",
 "geostar-3": "Northrop Grumman GEOStar-3",
 "dfh-3": "CAST DFH-3",
 "smallgeo": "OHB SmallGEO (Luxor)",
 "amos": "IAI AMOS",
+"amos-4000": "IAI AMOS-4000",
 "alphabus": "Alphabus",
+"navigator": "NPO Lavochkin Navigator",
+"arsat-3k": "INVAP ARSAT-3K",
+"turksat-6": "TUSAS Turksat 6",
+"yamal": "RKK Energia Yamal",
+"ssl-500": "Maxar (SSL) 500",
+"star-1": "Orbital Sciences STAR-1",
 "geostar-1": "GEOStar-1",
-"eurostar-other": "Airbus Eurostar (an earlier variant)",
+"eurostar-other": "Airbus Eurostar 2000+",
 "ekspress-other": "ISS Reshetnev (Ekspress)",
 "i-1k": "ISRO I-1K",
 "i-4k": "ISRO I-4K",
@@ -498,6 +548,10 @@ export const GEO_BUS_DRAWN = {
 "file": "bus-eurostar-e3000.glb",
 "name": "an Airbus Eurostar E3000 satellite",
 "made": "renders"
+},
+"spacebus-4000": {
+"file": "bus-spacebus-4000c.glb",
+"name": "a Thales Alenia Space Spacebus 4000C satellite"
 },
 "spacebus-4000b": {
 "file": "bus-spacebus-4000b.glb",
@@ -529,6 +583,18 @@ export const GEO_BUS_DRAWN = {
 "name": "a CAST DFH-4 satellite",
 "made": "renders"
 },
+"a2100": {
+"file": "bus-a2100a.glb",
+"name": "a Lockheed Martin A2100 satellite"
+},
+"lm2100": {
+"file": "bus-lm2100.glb",
+"name": "a Lockheed Martin LM 2100 satellite"
+},
+"ds2000": {
+"file": "bus-ds2000.glb",
+"name": "a Mitsubishi DS2000 satellite"
+},
 "i-3k": {
 "file": "bus-i-3k.glb",
 "name": "an ISRO I-3K satellite",
@@ -548,5 +614,77 @@ export const GEO_BUS_DRAWN = {
 "file": "eurostar-neo-hotbird.glb",
 "name": "an Airbus Eurostar Neo satellite",
 "made": "renders"
+},
+"ekspress-1000": {
+"file": "bus-ekspress-1000.glb",
+"name": "an ISS Reshetnev Ekspress-1000 satellite"
+},
+"ekspress-2000": {
+"file": "bus-ekspress-2000.glb",
+"name": "an ISS Reshetnev Ekspress-2000 satellite"
+},
+"boeing-601": {
+"file": "bus-boeing-601.glb",
+"name": "a Boeing 601 satellite"
+},
+"geostar-3": {
+"file": "bus-geostar-3.glb",
+"name": "a GEOStar-3 satellite"
+},
+"dfh-3": {
+"file": "bus-dfh-3.glb",
+"name": "a CAST DFH-3 satellite"
+},
+"smallgeo": {
+"file": "bus-smallgeo.glb",
+"name": "an OHB SmallGEO (Luxor) satellite"
+},
+"amos-4000": {
+"file": "bus-amos-4000.glb",
+"name": "an IAI AMOS-4000 satellite"
+},
+"alphabus": {
+"file": "bus-alphabus.glb",
+"name": "a Thales Alenia Space and Airbus Alphabus satellite"
+},
+"navigator": {
+"file": "navigator-arktika-m.glb",
+"name": "an NPO Lavochkin Navigator satellite"
+},
+"arsat-3k": {
+"file": "bus-arsat-3k.glb",
+"name": "an INVAP ARSAT-3K satellite"
+},
+"turksat-6": {
+"file": "bus-turksat-6.glb",
+"name": "a Turksat 6 satellite"
+},
+"yamal": {
+"file": "bus-yamal-200.glb",
+"name": "an RKK Energia Yamal satellite"
+},
+"ssl-500": {
+"file": "bus-ssl-500.glb",
+"name": "a Maxar (SSL) 500 satellite"
+},
+"star-1": {
+"file": "bus-star-1.glb",
+"name": "an Orbital STAR-1 satellite"
+},
+"eurostar-other": {
+"file": "bus-eurostar-2000-plus.glb",
+"name": "an Airbus Eurostar 2000+ satellite"
+},
+"i-1k": {
+"file": "bus-i-1k.glb",
+"name": "an ISRO I-1K satellite"
+},
+"i-4k": {
+"file": "bus-i-4k.glb",
+"name": "an ISRO I-4K satellite"
+},
+"i-6k": {
+"file": "bus-i-6k.glb",
+"name": "an ISRO I-6K satellite"
 }
 };

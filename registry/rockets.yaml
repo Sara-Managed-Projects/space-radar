@@ -192,6 +192,7 @@ rockets:
     engines: {count: 1, pattern: single}
     livery: {body: "#F4F6F8", boosters: unknown, class: measured}
     class: measured
+    model_as: ariane-62    # layers-16: the bare `Ariane 6` is drawn as the two-booster Ariane 62, as this row says
     source: "ESA Ariane 6 overview; ESA/Wikipedia P120C 13.5 m x 3.4 m; ArianeGroup"
     note: "the bare `Ariane 6` configuration does not say how many boosters, so it is drawn as the two-booster A62 and the card says the drawing is the family."
 
@@ -227,6 +228,8 @@ rockets:
     engines: {count: 9, pattern: unknown}
     livery: {body: "#22262B", class: inferred}
     class: measured
+    model: neutron-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Neutron"]
     disputed_height: "Wikipedia 42.8 m; Rocket Lab quotes 40 m of length for the tapered composite structure"
     source: "Wikipedia Rocket Lab Neutron; Rocket Lab's Neutron architecture reveal -- tapered wide base, no landing legs, hinged 'Hungry Hippo' fairing that stays with the first stage"
     note: "has not flown; NET Q4 2026. Black is inferred from the carbon composite, which is sourced. The nine Archimedes engines are sourced; their arrangement is not."
@@ -241,8 +244,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 9, pattern: unknown}
-    livery: {body: "#22262B", class: inferred}
+    livery: {body: "#26323B", class: measured}
     class: measured
+    model: spectrum-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Spectrum"]
     source: "Wikipedia Isar Aerospace Spectrum: 28 m, 2 m, two stages, nine Aquila engines, a single-part carbon composite structure"
     note: "black is inferred from the carbon composite, the same reasoning as Electron. The arrangement of the nine engines is not sourced."
 
@@ -276,12 +281,13 @@ rockets:
     engines: {count: 4, pattern: quad}
     livery: {body: "#9AA3AD", nose: "#EEF2F7", tail: "#D2743A", class: measured}
     class: measured
+    model_as: soyuz-2-1b-fregat    # layers-16: a Soyuz 2.1a or 2.1b with no upper stage named: the same core, boosters, third stage and fairing outside (Fregat is inside the fairing and not drawn); the card names the file drawn
     source: "Wikipedia Soyuz-2 and RD-107 (46.3 m, 2.95 m, 4 boosters 19.6 m x 2.68 m, RD-108A four main chambers); Arianespace ST fairing 4.11 x 11.4 m; collectSPACE and Space Daily on the 2021 livery change"
     note: "traditional scheme since 1966: white nose, grey transition, orange tail. It is NOT grey-green -- the green in photographs is a photographic artefact. GK Launch Services has flown a blue-and-white scheme since Mar 2021, which this row does not draw."
 
   - id: soyuz-2-1b-fregat
     display: "Soyuz-2.1 with Fregat"
-    match: {full_name: ["Soyuz 2.1b Fregat-M", "Soyuz 2.1a Fregat-M"]}
+    match: {full_name: ["Soyuz 2.1b Fregat-M", "Soyuz 2.1a Fregat-M", "Soyuz 2.1b Fregat"]}
     stands_for: variant
     height_m: 46.3
     core_dia_m: 2.95
@@ -292,7 +298,7 @@ rockets:
     livery: {body: "#9AA3AD", nose: "#EEF2F7", tail: "#D2743A", class: measured}
     class: measured
     model: soyuz-2-fregat-launch   # internal #409: tools/launch-builder/soyuz2.py
-    model_names: ["Soyuz 2.1b Fregat-M", "Soyuz 2.1a Fregat-M"]   # the 2.1a: the same core, boosters, lattice, third-stage tank and fairing outside; its third stage's engine differs, under the lattice
+    model_names: ["Soyuz 2.1b Fregat-M", "Soyuz 2.1a Fregat-M", "Soyuz 2.1b Fregat"]   # layers-16: the feed also spells it "Soyuz 2.1b Fregat" (22 Dec 2026). the 2.1a: the same core, boosters, lattice, third-stage tank and fairing outside; its third stage's engine differs, under the lattice
     source: "Wikipedia Soyuz-2 read 2026-12-21: 46.3 m, core 2.95 m, four boosters 19.6 m x 2.68 m, third stage 6.7 m x 2.66 m, Fregat inside the fairing. The name is Launch Library 2's own (seen in the feed and in its launcher list, read 2026-12-21). Colours: the Ministry of Defence's CC BY 4.0 photographs of the GLONASS-K2 launch"
     note: "a bare `Soyuz 2.1b` keeps the family's procedural stack: the feed names Progress flights that way too (Progress MS-36), and they fly under another fairing. A bare `Soyuz 2.1a` keeps it too: the feed names crewed Soyuz (with the escape tower), Progress and other flights that way."
 
@@ -308,6 +314,7 @@ rockets:
     engines: {count: 2, pattern: twin}
     livery: unknown
     class: measured
+    model_as: vulcan-vc2s    # layers-16: the two-booster short-fairing vehicle this row draws
     source: "Wikipedia Vulcan Centaur and ULA's Vulcan Centaur rocket card: VCxS 61.6 m, VCxL 67.3 m, 5.4 m core, GEM 63XL 1.6 m x 21.9 m, two BE-4"
     note: "a bare `Vulcan` config name does not say how many boosters. Drawn as the two-booster short-fairing vehicle; the named VC2S/VC4S/VC4L/VC6L rows win before this one."
 
@@ -371,6 +378,8 @@ rockets:
     engines: {count: 2, pattern: twin}
     livery: unknown
     class: measured
+    model: vulcan-vc6l-launch    # internal #409, seventh batch: tools/launch-builder/vulcan.py
+    model_names: ["Vulcan VC6L"]
     source: "Wikipedia Vulcan Centaur; Space.com on GEM 63XL; ULA rocket card. VC6L is the tallest and most powerful configuration"
 
   - id: vega-c
@@ -383,8 +392,10 @@ rockets:
     top: {kind: fairing, dia_m: 3.3}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: vega-c-launch    # internal #409, fifth batch: tools/launch-builder/vega.py
+    model_names: ["Vega-C", "Vega-C Block 2"]   # layers-16: Block 2 (Space Rider) is about a metre longer on the P160C; the card says the file is the Vega-C
     source: "ESA Vega-C ('nearly 35 metres'); Wikipedia Vega-C: P120C first stage 3.4 m, single body, one nozzle"
     note: "a single body with no strap-ons at all, which is most of what distinguishes it at a glance."
 
@@ -400,8 +411,26 @@ rockets:
     engines: {count: 1, pattern: single}
     livery: unknown
     class: measured
+    model_as: vega-c    # layers-16: Vega-E, the only family launch in the feed: its changes are to the upper stage, as this row's note says, and the card names the Vega-C file drawn
     source: "ESA Vega-C; Wikipedia Vega-C"
     note: "covers Vega-E, whose changes are to the upper stage and do not show in the outline."
+
+  - id: atlas-v-551
+    display: "Atlas V 551"
+    match: {full_name: ["Atlas V 551"]}
+    stands_for: variant
+    height_m: 59.7
+    core_dia_m: 3.81
+    taper: tube
+    top: {kind: fairing, dia_m: 5.4, len_m: 26.5}
+    boosters: {shape: solid_slim, count: 5, dia_m: 1.6, len_m: 20.1}
+    engines: {count: 2, pattern: twin}
+    livery: {body: "#C4A68B", boosters: "#EEF0F1", class: measured}
+    class: measured
+    model: atlas-v-551-launch    # internal #409, fifth batch: tools/launch-builder/atlas.py
+    model_names: ["Atlas V 551"]
+    source: "Launch Library 2's configuration Atlas V 551 read 2026-12-22: 59.7 m, 3.8 m. Wikipedia Atlas V: five GEM 63 1.6 m x 20.1 m, RUAG's 5.4 m fairing 20.7, 23.4 or 26.5 m long (the long one drawn)"
+    note: "no 551 is left to fly (the last, Amazon Leo LA-08, 2 July 2026), but the map draws the feed's recent launches too, and four 551s flew in the twelve months to 2026-12-22."
 
   - id: atlas-v
     display: "Atlas V N22"
@@ -413,8 +442,10 @@ rockets:
     top: {kind: capsule, dia_m: 4.56}
     boosters: {shape: solid_slim, count: 2, dia_m: 1.6, len_m: 17.0}
     engines: {count: 2, pattern: twin}
-    livery: unknown
+    livery: {body: "#C4A68B", boosters: "#EEF0F1", class: measured}
     class: measured
+    model: atlas-v-n22-launch    # internal #409, fifth batch: tools/launch-builder/atlas.py
+    model_names: ["Atlas V N22"]
     source: "ULA on the Atlas V Starliner missions: the stack 'stands 172 feet tall' (52.4 m). Wikipedia Atlas V (3.8 m core, N22 = 2 AJ-60A and NO fairing, one RD-180); Wikipedia AJ-60A (1.6 m x 17.0 m); Wikipedia Boeing Starliner (4.56 m capsule)"
     note: "Wikipedia's 'up to 58.3 m' is the 551 with the long fairing, a configuration that no longer flies; this row used to carry it and drew every remaining Atlas V 11% too tall. Every Atlas V left flies as the N22 for Starliner, which carries the capsule instead of a fairing. Now `stands_for: variant`, because the 52.4 m and the capsule-instead-of-fairing ARE the N22 and the full_name says N22. A bare `Atlas V` or `Atlas` family match still lands here and still gets the family sentence -- the match level caps the claim, in data/parsers.js. The RD-180 is one engine with two thrust chambers, which is why the base has two nozzles."
 
@@ -430,6 +461,7 @@ rockets:
     engines: {count: 2, pattern: twin}
     livery: {body: "#D2743A", boosters: "#EEF2F7", class: measured}
     class: measured
+    model_as: h3-22    # layers-16: the two-booster configuration this row draws; the file is the H3-22 at 57 m with the S fairing, and the card names it
     source: "JAXA H3 Launch Vehicle (H3-24L is 63 m); Wikipedia H3 (5.27 m core, SRB-3 2.5 m x 14.6 m); Spaceflight Now on H3 TF-1 for the orange foam insulation on the first stage"
     note: "the first stage is ORANGE foam insulation, not white -- the same visual family as SLS and Delta IV. H3-30S has no boosters at all; this row draws the two-booster configuration. The 63 m is the L or W fairing; with the S fairing an H3 is 57 m, and LL2's `H3-22` does not say which it flies; the rows `h3-22` and `h3-30` (internal #409) take 57 m from Wikipedia's launch table, where every 22 and 30 is S. This family row keeps 63 m, and the card says the height is the family's."
 
@@ -528,6 +560,8 @@ rockets:
     engines: {count: 4, pattern: quad}
     livery: {body: "#EEF2F7", class: measured}
     class: measured
+    model: firefly-alpha-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Firefly Alpha Block 2"]
     source: "Firefly Aerospace, Alpha Block II announcement for Flight 8 (13 Jan 2026): the length increases 'from approximately 97 feet to 104 feet'. 31.7 m is 104 ft. Alpha PUG 5.2, Table 1, for the 2.2 m maximum diameter and the four Reaver; NASASpaceflight, Aug 2026, on Block 2 going WHITE as part of an upgraded thermal protection system"
     note: "PUG 5.2's 29.48 m (96.7 ft) is BLOCK 1 and is the number this row used to carry -- 2.2 m short, and across the size band the card reads out. The 7 ft stretch is the first stage; the 2.2 m maximum diameter is unchanged. Block 1 was black carbon fibre with a phoenix motif; Block 2 is white, and every Alpha in the feed is a Block 2. Wikipedia's 1.82 m is the tank body, not the 2.2 m maximum."
 
@@ -541,10 +575,28 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 13, pattern: unknown}
-    livery: unknown
+    livery: {body: "#B8BFC4", class: measured}
     class: measured
+    model: terran-r-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Terran R"]
     source: "Wikipedia Terran R: 87 m, 5.4 m, two stages, thirteen Aeon R on the first stage"
     note: "has not flown. The thirteen engines are sourced; their arrangement is not."
+
+  - id: pslv-xl
+    display: "PSLV XL"
+    match: {full_name: ["PSLV XL", "PSLV-XL"]}
+    stands_for: variant
+    height_m: 44.0
+    core_dia_m: 2.8
+    taper: tube
+    top: {kind: fairing, dia_m: 3.2}
+    boosters: {shape: solid_slim, count: 6, dia_m: 1.0, len_m: 13.5}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: pslv-xl-launch    # internal #409, fifth batch: tools/launch-builder/isro.py
+    model_names: ["PSLV XL", "PSLV-XL"]
+    source: "Wikipedia PSLV: 44 m, 2.8 m core, 3.2 m fairing, the XL's six PSOM-XL strap-ons 1 m x 13.5 m. Read 2026-12-21"
 
   - id: pslv
     display: "a PSLV"
@@ -558,6 +610,7 @@ rockets:
     engines: {count: 1, pattern: single}
     livery: unknown
     class: measured
+    model_as: pslv-xl    # layers-16: the six-booster XL this row draws
     source: "Wikipedia PSLV: 44 m, 2.8 m core, 3.2 m fairing, PSOM strap-ons 1 m x 12 m; XL carries six, QL four, DL two, CA none"
     note: "drawn as the six-booster XL, which is the workhorse. PSLV-CA has its own row because a PSLV with no strap-ons is a different outline."
 
@@ -571,8 +624,10 @@ rockets:
     top: {kind: fairing, dia_m: 3.2}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: pslv-ca-launch    # internal #409, fifth batch: tools/launch-builder/isro.py
+    model_names: ["PSLV-CA"]
     source: "Wikipedia PSLV: the CA (core alone) configuration carries no strap-on boosters"
 
   # ---- GSLV is NOT matched at the family level: Mk II and LVM-3 are different rockets --
@@ -586,8 +641,10 @@ rockets:
     top: {kind: fairing, dia_m: 3.4}
     boosters: {shape: liquid_cylindrical, count: 4, dia_m: 2.1}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: gslv-mk2-launch    # internal #409, fifth batch: tools/launch-builder/isro.py
+    model_names: ["GSLV Mk. II"]
     source: "Wikipedia GSLV: 49.13 m, 2.8 m S139 solid core, four L40H LIQUID strap-ons of 2.1 m, 3.4 m fairing"
     note: "unusual: liquid strap-ons around a solid core. Strap-on length is not published and is not written down."
 
@@ -601,8 +658,10 @@ rockets:
     top: {kind: fairing, dia_m: 5.0, len_m: 10.75}
     boosters: {shape: solid_fat, count: 2, dia_m: 3.2, len_m: 25.0}
     engines: {count: 2, pattern: twin}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: lvm3-launch    # internal #409, fifth batch: tools/launch-builder/isro.py
+    model_names: ["Launch Vehicle Mark-3 (GSLV Mk III)"]
     source: "Wikipedia LVM3: 43.43 m, 4.0 m L110 core with two Vikas, two S200 boosters of 3.2 m x 25 m, 5 m x 10.75 m fairing"
     note: "short and stubby, and the boosters are LARGER than the core stage -- they dominate the outline."
 
@@ -661,6 +720,75 @@ rockets:
     source: "Wikipedia Long March 3B read 2026-12-21 (citing CGWIC): 3B/E 56.3 m, 3.35 m core, first stage 24.76 m on four YF-21C chambers, four 2.25 m x 16.1 m boosters, second stage 12.92 m, third stage 12.38 m x 3.0 m on two YF-75. The configuration name is Launch Library 2's own (its launcher list, read 2026-12-21; it lists 3B, 3B/E and 3B/YZ-1). White: the launch photograph and the exhibit model on Commons"
     note: "the fairing's size is not in the article; the model reads it off pictures and says so. `Long March 3B` and `3B/YZ-1` keep the procedural stack: no source read says which of them is the 56.3 m vehicle, and the feed's last ten Long March 3B launches (read 2026-12-21) are all `Long March 3B/E`."
 
+  - id: long-march-4b
+    display: "Long March 4B"
+    match: {full_name: ["Long March 4B"]}
+    stands_for: variant
+    height_m: 44.1
+    core_dia_m: 3.35
+    taper: tube
+    top: {kind: fairing}
+    boosters: {shape: none, count: 0}
+    engines: {count: 4, pattern: quad}
+    stage1_len_m: 27.91
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: long-march-4b-launch    # internal #409, fourth batch: tools/launch-builder/longmarch_more.py
+    model_names: ["Long March 4B"]
+    source: "Wikipedia Long March 4B read 2026-12-21: 44.1 m, 3.35 m, three stages: 27.91 m on four YF-21C chambers, 10.9 m (YF-22C and four YF-23C verniers), the third 2.9 m across on two YF-40. White with navy bands and red roll marks: CC BY-SA renders and launch photographs on Commons"
+    note: "the fairing's size is not in the article; the model reads it off pictures."
+
+  - id: long-march-6a
+    display: "Long March 6A"
+    match: {full_name: ["Long March 6A"]}
+    stands_for: variant
+    height_m: 50.0
+    core_dia_m: 3.35
+    taper: tube
+    top: {kind: fairing, dia_m: 4.2}
+    boosters: {shape: solid_slim, count: 4, dia_m: 2.0, len_m: 15.1}
+    engines: {count: 2, pattern: twin}
+    stage1_len_m: 30.5
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: long-march-6a-launch    # internal #409, fourth batch: tools/launch-builder/longmarch_more.py
+    model_names: ["Long March 6A"]
+    source: "Wikipedia Long March 6A read 2026-12-21: 50 m (52 m with the long fairing), 3.35 m, four FG-112 solid boosters 15.1 m x 2.0 m, first stage 30.5 m on two YF-100, second stage on one YF-115. White with navy bands and a red-and-navy checker: CC BY-SA render and a pad photograph on Commons"
+    note: "the 4.2 m fairing is read off the render; the long fairing (52 m) is not drawn, as the feed does not say which a flight has."
+
+  - id: long-march-6c
+    display: "Long March 6C"
+    match: {full_name: ["Long March 6C"]}
+    stands_for: variant
+    height_m: 43.0
+    core_dia_m: 3.35
+    taper: tube
+    top: {kind: fairing, dia_m: 3.35}
+    boosters: {shape: none, count: 0}
+    engines: {count: 2, pattern: twin}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: long-march-6c-launch    # internal #409, fourth batch: tools/launch-builder/longmarch_more.py
+    model_names: ["Long March 6C"]
+    source: "Wikipedia Long March 6C read 2026-12-21: 43 m, 3.35 m, first stage on two YF-100, second stage 2.9 m across on one YF-115. White with navy bands: CC BY-SA render and the first flight's photograph on Commons"
+
+  - id: long-march-12
+    display: "Long March 12"
+    match: {full_name: ["Long March 12"]}
+    stands_for: variant
+    height_m: 62.0
+    core_dia_m: 3.8
+    taper: hammerhead
+    top: {kind: fairing, dia_m: 5.2}
+    boosters: {shape: none, count: 0}
+    engines: {count: 4, pattern: quad}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: long-march-12-launch    # internal #409, fourth batch: tools/launch-builder/longmarch_more.py, with the 5.2 m fairing
+    model_names: ["Long March 12"]
+    source: "Wikipedia Long March 12 read 2026-12-21: 62 m, 3.8 m (a first for China), first stage on four YF-100K, second on two YF-115, a 5.2 m or 4.2 m fairing. White with navy bands: CC BY-SA render on Commons"
+    note: "before this row the feed's bare `Long March 12` fell to the 12A's row by its family and was drawn 69 m tall. The 4.2 m fairing is not drawn: the feed does not say which a flight has."
+
   - id: long-march-2f
     display: "Long March 2F"
     match: {full_name: ["Long March 2F/G"]}
@@ -671,8 +799,10 @@ rockets:
     top: {kind: capsule_tower}
     boosters: {shape: liquid_cylindrical, count: 4, dia_m: 2.25, len_m: 15.33}
     engines: {count: 4, pattern: quad}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: long-march-2f-launch    # internal #409, fourth batch: tools/launch-builder/longmarch_more.py, with Shenzhou's fairing and escape tower
+    model_names: ["Long March 2F/G"]
     source: "Wikipedia Long March 2F: 58.34 m, 3.35 m core, four 2.25 m x 15.33 m liquid strap-ons, four YF-20B on the core plus one per booster, Shenzhou and its escape tower on top"
     note: "the crewed vehicle: a capsule and an escape tower, not a fairing. It is the reason there is no `Long March 2` family row -- 2D is a bare tube."
 
@@ -703,8 +833,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: liquid_cylindrical, count: 4, dia_m: 3.35, len_m: 27.6}
     engines: {count: 2, pattern: twin}
-    livery: unknown
+    livery: {body: "#EEF0F1", boosters: "#EEF0F1", class: measured}
     class: measured
+    model: long-march-5b-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Long March 5B"]
     source: "Wikipedia Long March 5: the 5B is 53.66 m and drops the second stage; same core and boosters"
 
   - id: long-march-8a
@@ -717,8 +849,10 @@ rockets:
     top: {kind: fairing, dia_m: 5.2}
     boosters: {shape: liquid_cylindrical, count: 2, dia_m: 2.25, len_m: 26.9}
     engines: {count: 2, pattern: twin}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: long-march-8a-launch    # internal #409, fourth batch: tools/launch-builder/longmarch_more.py; a bare `Long March 8` (its family) keeps the procedural stack
+    model_names: ["Long March 8A"]
     source: "Wikipedia Long March 8: 50.5 m, 3.35 m core, two 2.25 m x 26.9 m boosters with one YF-100 each, 5.2 m fairing option"
     note: "a 5.2 m fairing over a 3.35 m body: a pronounced hammerhead."
 
@@ -732,10 +866,12 @@ rockets:
     top: {kind: capsule_tower, dia_m: 5.0}
     boosters: {shape: liquid_core_clone, count: 2, dia_m: 5.0}
     engines: {count: 7, pattern: unknown}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: long-march-10-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Long March 10"]
     source: "Wikipedia Long March 10: 92.5 m, 5 m core, two side boosters identical to the core, seven YF-100K per body, three stages, crew escape tower"
-    note: "Long March 10A is the single-stick variant with no boosters; its height could not be sourced, so it has no row and falls to the generic rocket."
+    note: "Long March 10A, the single-core variant with no boosters, has its own row (long-march-10a)."
 
   - id: long-march-12a
     display: "Long March 12A"
@@ -747,8 +883,10 @@ rockets:
     top: {kind: fairing, dia_m: 4.2}
     boosters: {shape: none, count: 0}
     engines: {count: 7, pattern: unknown}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: long-march-12a-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Long March 12A"]
     disputed_height: "Wikipedia about 69 m with the 4.2 m fairing; SpaceNews 70.4 m"
     source: "Wikipedia Long March 12A; SpaceNews on the first reusable landing attempt, 23 Dec 2025 (failed, about 2 km off)"
     note: "the engine count is disputed too: Wikipedia says seven Longyun-70+, SpaceNews reports the same flight with no count. No individual bells are drawn."
@@ -764,8 +902,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 4, pattern: unknown}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: nuri-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["KSLV-2 Nuri"]
     source: "Wikipedia Nuri (47.2 m, four KRE-075 on stage 1); Gunter's Space Page KSLV-2 for the per-stage diameters -- both sources agree stages 2 and 3 are 2.6 m"
     note: "the step from 3.5 m to 2.6 m is real whichever first-stage figure wins, which is why it is drawn. The two sources AGREE on the 47.2 m height and differ only on the first stage diameter (Wikipedia 3.5 m, Gunter's 3.3 m), so there is no `disputed_height:` here -- the card would have read that disagreement out as a height dispute. Section lengths are not published."
 
@@ -779,8 +919,10 @@ rockets:
     top: {kind: none}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#C4C8CC", class: measured}
     class: measured
+    model: themis-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["Themis Demonstrator"]
     disputed_height: "ESA 28 m; ArianeGroup 30 m standing on its legs"
     source: "ESA Themis; Wikipedia Themis programme: one Prometheus methalox engine, stainless steel tanks, hop tests at Esrange"
     note: "NOT an orbital launch vehicle. A single-engine hop-test article with no fairing, no payload and no upper stage -- which is why `top: none`. Drawing a fairing on it would be the app asserting a rocket that does not exist."
@@ -795,8 +937,10 @@ rockets:
     top: {kind: fairing, dia_m: 1.4}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#E8EAEC", class: measured}
     class: measured
+    model: hanbit-nano-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["HANBIT-Nano"]
     source: "Wikipedia Innospace HANBIT-NANO: 21.8 m, 1.4 m, one 25-tf hybrid engine (paraffin grain plus LOX), carbon-composite fairing"
     note: "hybrid propulsion, which almost nothing else flying uses."
 
@@ -810,8 +954,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: angara-12-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Angara 1.2"]
     source: "Wikipedia Angara (rocket family): Angara 1.2 is 41.5 m on one 2.9 m URM-1 with a single RD-191"
 
   - id: minotaur-iv
@@ -824,8 +970,10 @@ rockets:
     top: {kind: fairing, dia_m: 2.34}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: minotaur-iv-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Minotaur IV"]
     source: "Wikipedia Minotaur IV: 23.88 m, 2.34 m, four all-solid stages (Peacekeeper SR-118/SR-119/SR-120 plus Orion 38), 2.34 m carbon fairing"
 
   # ---- in the registry for completeness, and declared as absent from the feed ----------
@@ -842,6 +990,8 @@ rockets:
     engines: {count: 1, pattern: single}
     livery: {body: "#C96A2E", class: measured}
     class: measured
+    model: delta-iv-heavy-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Delta IV Heavy"]
     source: "Wikipedia Delta IV Heavy: 70.7 m, 15.3 m across, three RS-68A one per common booster core, orange foam insulation"
 
   - id: proton-m
@@ -855,8 +1005,10 @@ rockets:
     top: {kind: fairing, dia_m: 4.35}
     boosters: {shape: flared_base, count: 6, dia_m: 1.65}
     engines: {count: 6, pattern: ring}
-    livery: unknown
+    livery: {body: "#C3C8CE", class: measured}
     class: inferred
+    model: proton-m-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Proton-M"]
     source: "Wikipedia Proton-M: 58.2 m, 4.1 m upper body, 7.4 m maximum diameter, six outboard tanks each with its own RD-275M, 4.35 m fairing"
     note: "the outboard tank diameter is not published; 1.65 m is arithmetic from the 7.4 m maximum across and the 4.1 m body, which is why the row is inferred. The flared six-lobed base is unique to Proton."
 
@@ -871,9 +1023,65 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: liquid_core_clone, count: 4, dia_m: 2.9}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: angara-a5-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Angara A5"]
     source: "Wikipedia Angara (rocket family): 55.4 m, 8.86 m span, four URM-1 modules identical to the core, one RD-191 each"
+
+  - id: kuaizhou-11
+    display: "Kuaizhou-11"
+    match: {full_name: ["Kuaizhou 11", "Kuaizhou-11"]}
+    not_in_feed: "no Kuaizhou in the upcoming feed on 2026-12-22."
+    stands_for: variant
+    height_m: 25.0
+    core_dia_m: 2.2
+    taper: tube
+    top: {kind: fairing, dia_m: 2.2}
+    boosters: {shape: none, count: 0}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: kuaizhou-11-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Kuaizhou 11", "Kuaizhou-11"]
+    source: "China Daily, 7 Dec 2022 ('25 meters tall', 'a diameter of 2.2 meters'); Wikipedia Kuaizhou: 2.2 m, 78 t, a 2.2 to 2.6 m fairing; Launch Library 2's configuration Kuaizhou 11 read 2026-12-22: 2.2 m, no length"
+    note: "three solid stages and a liquid upper stage under the fairing; the 2.2 m inline fairing is drawn (a 2.65 m one first flew in 2025)."
+
+  - id: ceres-1
+    display: "Ceres-1"
+    match: {full_name: ["Ceres-1"]}
+    not_in_feed: "no Galactic Energy launch in the upcoming feed on 2026-12-22."
+    stands_for: variant
+    height_m: 20.0
+    core_dia_m: 1.4
+    taper: tube
+    top: {kind: fairing, dia_m: 1.4}
+    boosters: {shape: none, count: 0}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    disputed_height: "Wikipedia Ceres-1's infobox 20 m; its lead and the Galactic Energy article about 19 m"
+    model: ceres-1-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Ceres-1"]
+    source: "Wikipedia Ceres-1 (20 m, 1.4 m, three solid stages and a hydrazine fourth stage), read 2026-12-22"
+    note: "Ceres-1S, the sea-launched version, keeps its own configuration in the feed and is not matched here."
+
+  - id: zhuque-2
+    display: "Zhuque-2"
+    match: {full_name: ["Zhuque-2"]}
+    not_in_feed: "no Zhuque-2 has flown since 2023; none in the upcoming feed on 2026-12-22."
+    stands_for: variant
+    height_m: 49.5
+    core_dia_m: 3.35
+    taper: tube
+    top: {kind: fairing, dia_m: 3.35}
+    boosters: {shape: none, count: 0}
+    engines: {count: 4, pattern: unknown}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: zhuque-2-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Zhuque-2"]
+    source: "Wikipedia Zhuque-2 (49.5 m, 3.35 m, four TQ-12 on the first stage); Launch Library 2's configuration Zhuque-2 read 2026-12-22 (49.5 m, 3.35 m)"
 
   - id: zhuque-2e
     display: "Zhuque-2E"
@@ -886,8 +1094,10 @@ rockets:
     top: {kind: fairing, dia_m: 4.2}
     boosters: {shape: none, count: 0}
     engines: {count: 4, pattern: unknown}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: zhuque-2e-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Zhuque-2E"]
     source: "Wikipedia Zhuque-2: the 2E is 55.9 m on a 3.35 m body with a 4.2 m fairing and four TQ-12A methalox engines"
 
   - id: gravity-1
@@ -901,8 +1111,10 @@ rockets:
     top: {kind: fairing, dia_m: 4.2}
     boosters: {shape: solid_clustered, count: 4, dia_m: 1.4}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: inferred
+    model: gravity-1-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Gravity-1"]
     source: "Wikipedia Gravity-1: 29.4 m, 2.65 m core, four ground-lit solid strap-ons, 4.2 m fairing, sea-launched from the Yellow Sea"
     note: "the strap-on diameter is not published; 1.4 m is inferred from the 2.65 m core inside the 4.2 m fairing envelope, which is why the row is inferred."
 
@@ -916,8 +1128,10 @@ rockets:
     top: {kind: fairing, dia_m: 5.2}
     boosters: {shape: none, count: 0}
     engines: {count: 9, pattern: unknown}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: gravity-2-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Gravity-2"]
     source: "Orienspace, the operator's Gravity rockets page, https://www.orienspace.com/productPage, read 2026-12-02, Gravity-2 (引力二号) 参数概览: 高度 70 米, 芯直径 4.2 米, 整流罩直径 5.2 米, 起飞重量 715 吨, 起飞推力 990 吨; '芯一级可实现回收复用，采用9台公司自研的原力-110液氧煤油发动机，芯二级采用1台原力-110真空版液氧煤油发动机' (a reusable first core stage with nine Yuanli-110 kerolox engines and a second core stage with one vacuum Yuanli-110: two stages, no strap-ons named)"
     note: "the 5.2 m fairing on the 4.2 m core is the hammerhead. The page names no strap-on boosters for Gravity-2 (it gives Gravity-1 four), so none are drawn; other sites that describe solid strap-ons are not the operator's figures. The arrangement of the nine engines, the first stage's length, the fairing's length and the landing gear are not on the page, so pattern is unknown and the rest are left out. Not flown when read."
 
@@ -932,14 +1146,16 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: kinetica-1-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Kinetica-1"]
     source: "Wikipedia Kinetica 1: 29.7 m, 2.65 m, four all-solid stages"
     note: "near-identical in height and diameter to Gravity-1. The four strap-ons are the only reliable discriminator, which is exactly why both rows exist."
 
   - id: kuaizhou-1a
     display: "Kuaizhou-1A"
-    match: {full_name: ["Kuaizhou-1A"]}
+    match: {full_name: ["Kuaizhou-1A", "Kuaizhou 1A"]}
     not_in_feed: "no Kuaizhou in the upcoming feed on 2026-09-07."
     stands_for: variant
     height_m: 19.4
@@ -948,10 +1164,12 @@ rockets:
     top: {kind: fairing, dia_m: 1.4}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: kuaizhou-1a-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Kuaizhou-1A", "Kuaizhou 1A"]   # layers-16: the feed spells it "Kuaizhou 1A" (22 Dec 2026)
     source: "Wikipedia Kuaizhou: the 1A is 19.4 m on 1.4 m, three solid stages and a liquid fourth, launched from a road-mobile transporter-erector"
-    note: "Kuaizhou-11 has no row: its overall height is absent from the source that covers the rest of the family."
+    note: "Kuaizhou-11 has its own row (25 m from China Daily, 2.2 m)."
 
   - id: minotaur-i
     display: "Minotaur I"
@@ -964,8 +1182,10 @@ rockets:
     top: {kind: fairing, dia_m: 1.67}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#6F7458", class: measured}
     class: measured
+    model: minotaur-i-launch    # internal #409, seventh batch: tools/launch-builder/heavy_more.py
+    model_names: ["Minotaur I"]
     source: "Wikipedia Minotaur I: 19.21 m, 1.67 m, Minuteman II M55A1 and SR19 under Orion 50XL and Orion 38"
 
   # ---- Release 1.8.0: nine launchers that were in the feed with no row. Each row is from ONE page,
@@ -980,8 +1200,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 6, pattern: unknown}
-    livery: unknown
+    livery: {body: "#141414", class: measured}
     class: measured
+    model: orbex-prime-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["Orbex Prime"]
     source: "Wikipedia Prime (rocket), read 2026-11-04: 19 m, 1.45 m for both stages, six gas-generator-cycle engines on the first stage; no strap-on boosters in the infobox"
     note: "the same page says the project was cancelled in February 2026 when Orbex ceased operations; the feed of 2026-09-07 still lists the name. The fairing diameter is not given and is left out."
 
@@ -995,8 +1217,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 9, pattern: unknown}
-    livery: unknown
+    livery: {body: "#E6EEF5", class: measured}
     class: measured
+    model: skyrora-xl-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["Skyrora XL"]
     source: "Skyrora, skyrora.com/skyrora-xl, read 2026-11-04: length 22.7 m, diameter 2.2 m, three stages, 9 x Skyforce engines on the first stage; no strap-on boosters listed"
     note: "the page gives no fairing diameter, so none is written."
 
@@ -1010,8 +1234,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 9, pattern: unknown}
-    livery: unknown
+    livery: {body: "#B5ACA5", class: measured}
     class: measured
+    model: rfa-one-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["RFA One"]
     source: "Wikipedia RFA One, read 2026-11-04: 30 m long, 2 m diameter, three stages, 9 x Helix on the first stage; no strap-on boosters in the infobox"
 
   - id: latitude-zephyr
@@ -1024,8 +1250,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 7, pattern: unknown}
-    livery: unknown
+    livery: {body: "#5A1424", class: measured}
     class: measured
+    model: latitude-zephyr-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["Zéphyr"]
     source: "Latitude, latitude.eu/zephyr, read 2026-11-04: length 30 m, diameter 2 m, two stages, a first-stage cluster of seven Navier Sea Level engines; no strap-on boosters listed"
     note: "the feed spells the name with an accent. The page gives fairing heights (2.3 m and 3.2 m) and no fairing diameter, so none is written."
 
@@ -1040,8 +1268,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 9, pattern: unknown}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: nebula-1-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Nebula-1"]
     source: "Wikipedia Nebula-1, read 2026-11-04: 30.2 m, 3.35 m first stage and 2.25 m second stage, two stages, 9 x Thunder-R on the first stage; no strap-on boosters in the infobox"
     note: "the page calls the first stage partly recoverable but names no legs or grid fins, so no `recovery` is written."
 
@@ -1055,8 +1285,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 3, pattern: unknown}
-    livery: unknown
+    livery: {body: "#FFFFFF", class: measured}
     class: measured
+    model: maia-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["Maia"]
     source: "Wikipedia Maia (rocket), read 2026-11-04: 50 m, 3.5 m, two stages plus an optional third, 3 x Prometheus on the first stage; no strap-on boosters in the infobox"
     note: "the page gives one diameter and does not say whether it is the body or the fairing, so it is the body's and no fairing diameter is written."
 
@@ -1071,8 +1303,10 @@ rockets:
     boosters: {shape: none, count: 0}
     engines: {count: 5, pattern: unknown}
     stage1_len_m: 26.3
-    livery: unknown
+    livery: {body: "#F4F4F2", class: measured}
     class: measured
+    model: miura-5-launch    # internal #409, ninth batch: tools/launch-builder/small_more.py
+    model_names: ["Miura 5"]
     source: "Wikipedia Miura 5, read 2026-11-04: 35.7 m, 2.0 m, first stage 26.3 m, 5 x TEPREL-C on the first stage; no strap-on boosters in the infobox"
     note: "the page disagrees with itself: its text says one TEPREL-C engine, its infobox says five. Five is used because alicanteplaza.es/pld-space-como-sera-miura-5, read 2026-11-04, says 5 motores TEPREL-C for the first stage. That page gives 34 m and 2 m for the first version, against 35.7 m here; the height is the Wikipedia figure, which cites a post by the maker's chief executive."
 
@@ -1086,8 +1320,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: inferred
+    model: epsilon-s-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Epsilon S"]
     source: "Wikipedia Epsilon (rocket), read 2026-11-04: 27.2 m for Epsilon S (26.8 m for Block 1), 2.5 m, first stage SRB-3; no strap-on boosters in the infobox"
     note: "inferred: the infobox names one first-stage motor, SRB-3, and gives no count, so one solid motor is taken. The page gives a fairing diameter only for the Enhanced Epsilon, so none is written."
 
@@ -1102,8 +1338,10 @@ rockets:
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
     stage1_len_m: 22.5
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: inferred
+    model: sslv-launch    # internal #409, fifth batch: tools/launch-builder/isro.py
+    model_names: ["SSLV"]
     source: "Wikipedia Small Satellite Launch Vehicle, read 2026-11-04: 34 m, 2 m, first stage (SS1) 22.5 m, three solid stages and a fourth velocity-trimming module; no strap-on boosters in the infobox"
     note: "inferred: the infobox names one first-stage motor, S85, and gives no count, so one solid motor is taken."
 
@@ -1112,16 +1350,190 @@ rockets:
     display: "Hyperbola-3"
     match: {full_name: ["Hyperbola-3"]}
     stands_for: variant
-    height_m: 69.6
+    height_m: 77.8
     core_dia_m: 4.2
     taper: hammerhead
     top: {kind: fairing, dia_m: 5.2}
     boosters: {shape: none, count: 0}
     engines: {count: 9, pattern: unknown}
-    livery: unknown
+    livery: {body: "#D9DADC", class: measured}
     class: measured
+    model: hyperbola-3-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Hyperbola-3"]
+    disputed_height: "i-Space's own Products page, read 2026-12-22: 77.8 m; Launch Library 2 and Next Spaceflight 69.6 m; Wikipedia 69 m"
     source: "Launch Library 2 (ll.thespacedevs.com/2.3.0/launcher_configurations/543, the feed this list is built from): 69.6 m, 4.2 m, two stages; Next Spaceflight (nextspaceflight.com/rockets/309): 5.2 m fairing, 0 boosters; Wikipedia I-Space (Chinese company): nine Focus-2 methalox engines on a two-stage rocket"
     note: "three pages, each read, because none gives all of it. The height is not agreed: Wikipedia says 69 m and Launch Library 2 and Next Spaceflight 69.6 m; the two that agree are used. The 5.2 m fairing is wider than the 4.2 m body, hence the hammerhead. The 3-core Hyperbola-3B that Wikipedia mentions is a separate planned vehicle and is not this row. The arrangement of the nine engines is not published in anything read."
+
+  - id: eris-block-1
+    display: "Eris Block 1"
+    match: {full_name: ["Eris Block 1"]}
+    stands_for: variant
+    height_m: 25.0
+    core_dia_m: 2.0
+    taper: stepped
+    sections: [{dia_m: 2.0}, {dia_m: 1.5}]
+    top: {kind: fairing, dia_m: 1.5}
+    boosters: {shape: none, count: 0}
+    engines: {count: 4, pattern: quad}
+    livery: {body: "#ECEBE8", class: measured}
+    class: measured
+    model: eris-block-1-launch    # internal #409, tenth batch: tools/launch-builder/newcomer_more.py
+    model_names: ["Eris Block 1"]
+    source: "Wikipedia Eris (rocket) and gspace.com/launch, read 2026-12-22: 25 m, a 2 m first stage narrowing to 1.5 m for stages 2 and 3, a 1.5 m fairing, four Sirius hybrid motors on the first stage; the flown vehicle on its pad (Gilmour Space, 2025) for the white livery"
+    note: "flew once, 30 July 2025 from Bowen, and failed about 14 s after liftoff. Gilmour's 2020 render shows a black livery that never flew."
+
+  - id: zero
+    display: "ZERO"
+    match: {full_name: ["ZERO"]}
+    stands_for: variant
+    height_m: 32.0
+    core_dia_m: 2.3
+    taper: tube
+    top: {kind: fairing, dia_m: 2.3, len_m: 5.0}
+    boosters: {shape: none, count: 0}
+    engines: {count: 9, pattern: ring}
+    livery: {body: "#C9CBD1", class: measured}
+    class: measured
+    model: zero-launch    # internal #409, tenth batch: tools/launch-builder/newcomer_more.py
+    model_names: ["ZERO"]
+    source: "Interstellar Technologies, istellartech.com/en/launch/zero, read 2026-12-22: 32 m, a 5.0 m fairing, two methane stages, nine COSMOS engines on the first stage (ja.wikipedia ZERO); 2.3 m from the maker's press material (ja.wikipedia's table still gives the old design's 1.7 m)"
+    note: "not yet flown: the shape is read off Interstellar's own renders (brushed-silver first stage, black aft section, interstage, second stage and fairing), and the card says so."
+
+  - id: stoke-nova
+    display: "Nova"
+    match: {full_name: ["Nova"]}
+    stands_for: variant
+    height_m: 40.2
+    core_dia_m: 3.81
+    taper: tapered
+    top: {kind: fairing}
+    boosters: {shape: none, count: 0}
+    engines: {count: 7, pattern: ring}
+    livery: {body: "#B4B8BC", class: measured}
+    class: measured
+    model: stoke-nova-launch    # internal #409, tenth batch: tools/launch-builder/newcomer_more.py
+    model_names: ["Nova"]
+    source: "Wikipedia Stoke Space Nova, read 2026-12-22: 40.2 m, a 27.1 m first stage of 3.81 m with seven Zenith engines, a 13.1 m second stage of 4.2 m with the Andromeda engine's 24 chambers round a heat shield; Stoke's renders and stage photographs (stokespace.com/nova, 24 Nov 2026)"
+    note: "not yet flown (the first stage reached SLC-14 in November 2026). Stoke publishes no dimensions; Wikipedia's text and infobox disagree on the second stage (6.1 m and 4.0 m against 13.1 m and 4.2 m), and older listings give 28.5 m and 30.5 m overall. The model is drawn at the infobox's 40.2 m and its card says the shape is read off the maker's renders."
+
+  - id: long-march-10a
+    display: "Long March 10A"
+    match: {full_name: ["Long March 10A"]}
+    stands_for: variant
+    height_m: 67.4
+    core_dia_m: 5.0
+    taper: tube
+    top: {kind: capsule_tower}
+    boosters: {shape: none, count: 0}
+    engines: {count: 7, pattern: ring}
+    livery: {body: "#EEEEEE", class: measured}
+    class: measured
+    model: long-march-10a-launch    # internal #409, tenth batch: tools/launch-builder/newcomer_more.py
+    model_names: ["Long March 10A"]
+    source: "Space Launch Now (vehicle 537) and Next Spaceflight, read 2026-12-22: 67.4 m; Global Times (Aug 2025): 'maximum height of 67 meters', 5 m; Wikipedia Long March 10: the single-core variant, seven YF-100K on the first stage, Mengzhou and its escape tower on top, grid fins and capture hooks for a net catch"
+    note: "the first stage and the top are read off the 11 February 2026 test (a fan render after it, and China News Service's footage). No picture of the orbital rocket with its second stage exists: that stage is drawn at the three-core rocket's second-stage length, and the card says the shape is estimated."
+
+  - id: astra-rocket-4
+    display: "Astra Rocket 4"
+    match: {full_name: ["Astra Rocket 4"]}
+    stands_for: variant
+    height_m: 18.9
+    core_dia_m: 1.8
+    taper: tube
+    top: {kind: fairing, dia_m: 1.7}
+    boosters: {shape: none, count: 0}
+    engines: {count: 2, pattern: twin}
+    livery: {body: "#B1AEA8", class: measured}
+    class: measured
+    model: astra-rocket-4-launch    # internal #409, tenth batch: tools/launch-builder/newcomer_more.py
+    model_names: ["Astra Rocket 4"]
+    source: "Astra, astra.com/launch-services and the Launch System 2 update, read 2026-12-22: 18.9 m (62 ft), 1.8 m (72 in), two stages, two first-stage engines, a 1.7 m x 3.4 m fairing envelope"
+    note: "not yet flown (first flight aimed at 2027). Drawn after the 2026 display article: silver, one white band at the top of the stack, a white fairing. Astra's 2022 diagram has more white and is not to scale."
+
+  - id: gaganyaan-tv-d1
+    display: "the Gaganyaan abort-test booster"
+    match: {full_name: ["Gaganyaan Abort Test Booster"]}
+    stands_for: variant
+    height_m: 34.954
+    core_dia_m: 2.1
+    taper: tube
+    top: {kind: capsule_tower, dia_m: 4.05}
+    boosters: {shape: none, count: 0}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#E8E5DE", class: measured}
+    class: measured
+    model: gaganyaan-tv-d1-launch    # internal #409, tenth batch: tools/launch-builder/newcomer_more.py
+    model_names: ["Gaganyaan Abort Test Booster"]
+    source: "ISRO, Gaganyaan TV-D1 mission page, read 2026-12-22: 34.954 m, a 2.1 m single liquid stage (a modified L40 with one Vikas), the crew escape system's 4.05 m fairing over the crew module, the escape tower; Wikipedia Test Vehicle Abort Mission-1 agrees"
+    note: "a test vehicle, not an orbital launcher: one stage that carries the crew module and escape system high enough to test an abort. Flew 21 October 2023 (TV-D1); later TV flights use the same outline."
+
+  - id: callisto
+    display: "Callisto"
+    match: {full_name: ["Callisto"]}
+    stands_for: variant
+    height_m: 13.5
+    core_dia_m: 1.1
+    taper: tube
+    top: {kind: none}
+    boosters: {shape: none, count: 0}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#EDEDED", class: measured}
+    class: measured
+    model: callisto-launch    # internal #409, tenth batch: tools/launch-builder/newcomer_more.py
+    model_names: ["Callisto"]
+    source: "Wikipedia CALLISTO and DLR's IAC-21 paper (elib.dlr.de/147143), read 2026-12-22: 13.5 m (the infobox gives 13 m), 1.1 m, one LOX/LH2 engine, four fins and four landing legs"
+    note: "NOT an orbital launcher: CNES, DLR and JAXA's reusable-stage demonstrator. It has no fairing and no payload, so `top: none`; the nose is part of the vehicle. Not yet flown. The model stands on its four legs, its feet on the ground."
+
+  - id: hyimpulse-sl1
+    display: "SL1"
+    match: {full_name: ["SL1"]}
+    stands_for: variant
+    height_m: 33.0
+    core_dia_m: 2.2
+    taper: tube
+    top: {kind: fairing}
+    boosters: {shape: none, count: 0}
+    engines: {count: 8, pattern: unknown}
+    livery: {body: "#EFEFEF", class: measured}
+    class: measured
+    model: hyimpulse-sl1-launch    # internal #409, tenth batch: tools/launch-builder/newcomer_more.py
+    model_names: ["SL1"]
+    source: "Launch Library 2 launcher configuration 531 (HyImpulse SL1), read 2026-12-22: 33.0 m, 2.2 m, three hybrid stages; hyimpulse.de/sl1 for the 2.2 m; European Spaceflight (8 April 2024) on the 33 m redesign and its squared-off aft section"
+    note: "not yet flown. Neither source says whether 2.2 m is the upper body or the aft section, and a side drawing of the current design does not fit both 33 m and a 2.2 m upper body: the model keeps 33 m and 2.2 m and draws the square aft section 2.6 m across, and the card says the shape is estimated. The engine count of the current design is not published."
+
+  - id: smart-dragon-3
+    display: "Smart Dragon 3"
+    match: {full_name: ["Smart Dragon 3"], family: ["Smart Dragon"]}
+    stands_for: variant
+    height_m: 31.0
+    core_dia_m: 2.65
+    taper: hammerhead
+    top: {kind: fairing, dia_m: 3.35}
+    boosters: {shape: none, count: 0}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: jielong-3-launch    # layers-16: tools/launch-builder/l16_more.py
+    model_names: ["Smart Dragon 3"]
+    source: "Wikipedia Smart Dragon 3, read 2026-12-22: 31 m, 2.64 m (2.65 m in its text), four solid stages, a 3.35 m fairing, launched from a converted barge; the maiden launch on Commons (Jielong-3 Carrier Rocket Maidan Flight (cropped).png) for the white livery"
+    note: "CALT's and China Rocket's Jielong-3, sea-launched. Launch Library calls it Smart Dragon 3 (seen in the feed 22 Dec 2026)."
+
+  - id: kairos
+    display: "KAIROS"
+    match: {full_name: ["Kii-based Advanced & Instant ROcket System"]}
+    stands_for: variant
+    height_m: 18.0
+    core_dia_m: 1.35
+    taper: hammerhead
+    top: {kind: fairing, dia_m: 1.5}
+    boosters: {shape: none, count: 0}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: kairos-launch    # layers-16: tools/launch-builder/l16_more.py
+    model_names: ["Kii-based Advanced & Instant ROcket System"]
+    source: "Wikipedia KAIROS (rocket) and ja.wikipedia カイロス (ロケット), read 2026-12-22: about 18 m, a 1.35 m representative diameter, three solid stages and a liquid post-boost stage, a 1.5 m fairing (1.55 m in the Japanese infobox); Space One's side render of the vehicle (space-one.co.jp) for the white livery and gold bands"
+    note: "Space One's rocket, launched from Spaceport Kii. Launch Library's configuration name is the acronym spelled out (seen in the feed 22 Dec 2026)."
 
   # ---- last resort before generic: a provider whose vehicles we cannot name ------------
   - id: small-commercial-orbital
@@ -1138,7 +1550,8 @@ rockets:
     engines: {count: 1, pattern: unknown}
     livery: unknown
     class: inferred
-    source: "class-typical dimensions for a small commercial orbital launcher. NOT this vehicle: no source was read for SL1 or ZERO"
+    model: small-launcher-form-launch    # layers-16: an illustrative form for the class (tools/launch-builder/l16_more.py), made: form
+    source: "class-typical dimensions for a small commercial orbital launcher. NOT any one vehicle: SL1, ZERO and Eris Block 1 have rows of their own, which win before this one"
     note: "the card says this is a family shape, so a reader is told the drawing is a class and not the rocket. Providers whose vehicles are not small -- Stoke Space, i-Space, Orienspace, Relativity, MaiaSpace -- are deliberately absent and fall to the generic rocket, except for the vehicles that have a row of their own (Maia, Gravity-2)."
 
 # Every distinct value the live LL2 2.3.0 upcoming feed returned on 2026-09-07, with the number
@@ -1199,6 +1612,7 @@ observed:
   - {seen: "Firefly Alpha Block 2", as: full_name, n: 7}
   - {seen: "Launch Vehicle Mark-3 (GSLV Mk III)", as: full_name, n: 7}
   - {seen: "Atlas V N22", as: full_name, n: 6}
+  - {seen: "Atlas V 551", as: full_name, n: 4}   # 2026-12-22: Amazon Leo LA-05 to LA-08 in the feed's recent launches
   - {seen: "New Glenn", as: full_name, n: 6}
   - {seen: "Ariane 6", as: full_name, n: 5}
   - {seen: "GSLV Mk. II", as: full_name, n: 5}
@@ -1242,6 +1656,7 @@ observed:
   - {seen: "Nova", as: full_name, n: 1}
   - {seen: "Orbex Prime", as: full_name, n: 1}
   - {seen: "PSLV XL", as: full_name, n: 1}
+  - {seen: "PSLV-XL", as: full_name, n: 2}   # 2026-12-21: EOS-10 and TDS-01, upcoming in the feed
   - {seen: "PSLV-CA", as: full_name, n: 1}
   - {seen: "RFA One", as: full_name, n: 1}
   - {seen: "SL1", as: full_name, n: 1}
@@ -1264,6 +1679,11 @@ observed:
   - {seen: "H3-30", as: full_name, n: 1}
   # read 2026-12-21 in the feed's launch history (internal #409, third batch): the last ten Long March 3B launches
   - {seen: "Long March 3B/E", as: full_name, n: 10}
+  # read 2026-12-21 in the feed's next 50 and last 100 launches (internal #409, fourth batch)
+  - {seen: "Long March 4B", as: full_name, n: 5}
+  - {seen: "Long March 6A", as: full_name, n: 4}
+  - {seen: "Long March 6C", as: full_name, n: 2}
+  - {seen: "Long March 12", as: full_name, n: 5}
   - {seen: "ZERO", as: full_name, n: 1}
   - {seen: "Zéphyr", as: full_name, n: 1}
 
@@ -1305,3 +1725,9 @@ observed:
   - {seen: "Stoke Space", as: provider, n: 1}
   - {seen: "Virgin Galactic", as: provider, n: 1}
   - {seen: "i-Space", as: provider, n: 1}
+  # layers-16: configuration names first seen in the feed of 22 Dec 2026 (all 473 upcoming launches read, in five pages of 100)
+  - {seen: "Smart Dragon 3", as: full_name, n: 1}
+  - {seen: "Smart Dragon", as: family, n: 1}
+  - {seen: "Kii-based Advanced & Instant ROcket System", as: full_name, n: 1}
+  - {seen: "Kuaizhou 1A", as: full_name, n: 1}
+  - {seen: "Soyuz 2.1b Fregat", as: full_name, n: 1}

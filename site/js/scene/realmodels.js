@@ -216,7 +216,12 @@ export function fillSourcedTables(geo, cube) {
     // b200-m4-buses: end
     for (const n of list) GEO_BUS_OF.set(n, entry);
   }
-  for (const [form, list] of Object.entries(cube.CUBESAT_NORADS)) for (const n of list) CUBESAT_OF.set(n, CUBESATS[form]);
+  for (const [f, [build, name]] of Object.entries(cube.CUBESAT_FORMS || {})) CUBESATS[f] = { ...CUBE_FAMILY, build, file: `cubesat-${f}.glb`, name };
+  const d = new Set(cube.CUBESAT_DOUBT), x = new Set(cube.CUBESAT_XL), t = cube.CUBESAT_NOTES;
+  for (const [form, list] of Object.entries(cube.CUBESAT_NORADS)) for (const n of list) {
+    const e = CUBESATS[form];
+    CUBESAT_OF.set(n, d.has(n) || x.has(n) ? { ...e, name: e.name + (x.has(n) ? t.xl : '') + (d.has(n) ? t.doubt : '') } : e);
+  }
 }
 // b200-s5-ci: end
 // models/cn-gov: begin -- THE FAMILIES ROUTED BY CATALOGUE NUMBER (data/familyroutes.js). The table is fetched by wantFamilyRoutes(), which the
@@ -236,11 +241,13 @@ export function unpackNorads(packed) {
 // constellation that launches every few weeks) and a list of COSPAR launches the prefix is held to (one name, several makers: Guowang).
 const familyByName = [];
 export function fillFamilyRoutes(table) {
-  for (const [id, name, made, generic, packed, prefix, launches] of table.FAMILIES) {
-    const entry = { colour: 'satellite', axes: 'app', file: `${id}.glb`, name, made };
+  // a FAMILIES row's sixth and seventh fields are a name prefix and its launches; a STAGES row's sixth is 1, the route is a rocket stage (models/layers-1)
+  const rows = table.FAMILIES.map((r) => [r, false]).concat((table.STAGES || []).map((r) => [r, true]));
+  for (const [[id, name, made, generic, packed, prefix, launches], stage] of rows) {
+    const entry = { colour: stage ? 'rocket' : 'satellite', axes: 'app', file: `${id}.glb`, name, made, ...(stage && { build: 'stage', klass: ['rocket'] }) };
     if (generic) entry.generic = true;
     for (const n of unpackNorads(packed)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, n)) REAL_MODELS.norad[n] = entry;
-    if (prefix) familyByName.push([prefix, launches ? new Set(launches.split(' ')) : null, entry]);
+    if (!stage && prefix) familyByName.push([prefix, launches ? new Set(launches.split(' ')) : null, entry]);
   }
   // layers-12: a Launch Library pad (layer ground-sites, id `pad-ll2-<its LL2 id>`) with a file of its own (data/familyroutes.js PADS)
   for (const [f, n, displayName, name, spanM, spans] of table.PADS || []) REAL_MODELS.bySite['pad-ll2-' + n] = { file: f + '.glb', colour: 'site', displayName, name, made: 'dimensions', spanM, arrive: { elevationDeg: 18, fromDeg: 200, spans } };
@@ -722,6 +729,11 @@ export const REAL_MODELS = {
     // built to one design, so it wears NASA's model of the first, as Spirit wears Opportunity's, and
     // says it is the twin. Read in the live saved data that day: `SENTINEL-6B`, 66514, 2025-264A.
     66514: { file: 'sentinel6.glb', colour: 'satellite', name: 'a Sentinel-6 ocean altimeter, the twin of Sentinel-6 Michael Freilich', catalogue: 'SENTINEL-6B', generic: true },
+    // TITANIA (2026-227T, In-Space Missions): GCAT gives it Azalea's P10 bus, 140 kg, 'Trunc pyramid'; no picture, so the kind (smallsat-6).
+    100900: { file: 'bae-azalea.glb', colour: 'satellite', axes: 'app', name: 'a P10 satellite like BAE Systems\u2019 Azalea', catalogue: 'TITANIA', made: 'renders', generic: true },
+    // HORUS 1 and 2 (2023-025A, 2023-033A, Egyptian Space Agency, built by DFH): GCAT gives them MisrSat-2's maker, bus class, size and 'Box + 2 Pan'; no picture, so the kind (smallsat-8).
+    55690: { file: 'misrsat-2.glb', colour: 'satellite', axes: 'app', name: 'an Earth-observation satellite like MisrSat-2', catalogue: 'HORUS 1', made: 'renders', generic: true },
+    55844: { file: 'misrsat-2.glb', colour: 'satellite', axes: 'app', name: 'an Earth-observation satellite like MisrSat-2', catalogue: 'HORUS 2', made: 'renders', generic: true },
     43613: { file: 'icesat2.glb', colour: 'satellite', name: 'ICESat-2', catalogue: 'ICESAT-2' },
     // JASON-3 HAS ITS OWN MODEL since 2026-10-15 (batch eleven, public #1077): JPL's "Jason-3 3D
     // Model" (sealevel.jpl.nasa.gov/resources/94/), turned to the app's axes before the bake (the
@@ -2433,17 +2445,30 @@ export function routeTitle(entry) {
  */
 // The launch models built here from published sizes and pictures (registry/models.yaml kind built-from-dimensions, internal #409): the card says so.
 // sls-launch is NASA's own files composed, so it has no `made`.
-const LAUNCH_MADE = { 'falcon9-launch': 'dimensions', 'falcon-heavy-launch': 'dimensions', 'starship-launch': 'dimensions', 'new-glenn-launch': 'dimensions', 'long-march-5-launch': 'dimensions',
-  'electron-launch': 'dimensions', 'long-march-2c-launch': 'dimensions', 'long-march-2d-launch': 'dimensions', 'long-march-3b-launch': 'dimensions', 'ariane-62-launch': 'dimensions', 'ariane-64-launch': 'dimensions', 'vulcan-vc2s-launch': 'dimensions', 'vulcan-vc4s-launch': 'dimensions', 'h3-22-launch': 'dimensions', 'h3-30-launch': 'dimensions', 'soyuz-2-fregat-launch': 'dimensions',
-  'vulcan-vc4l-launch': 'dimensions', 'ariane-62-block-2-launch': 'dimensions', 'ariane-64-block-2-launch': 'dimensions', 'h3-24-launch': 'dimensions' };
+const LAUNCH_MADE = { 'falcon9-launch': 'dimensions', 'falcon-heavy-launch': 'dimensions', 'starship-launch': 'dimensions', 'new-glenn-launch': 'dimensions', 'long-march-5-launch': 'dimensions', 'electron-launch': 'dimensions', 'long-march-2c-launch': 'dimensions', 'long-march-2d-launch': 'dimensions',
+  'long-march-3b-launch': 'dimensions', 'ariane-62-launch': 'dimensions', 'ariane-64-launch': 'dimensions', 'vulcan-vc2s-launch': 'dimensions', 'vulcan-vc4s-launch': 'dimensions', 'h3-22-launch': 'dimensions', 'h3-30-launch': 'dimensions', 'soyuz-2-fregat-launch': 'dimensions',
+  'vulcan-vc4l-launch': 'dimensions', 'ariane-62-block-2-launch': 'dimensions', 'ariane-64-block-2-launch': 'dimensions', 'h3-24-launch': 'dimensions', 'long-march-4b-launch': 'dimensions', 'long-march-2f-launch': 'dimensions', 'long-march-6a-launch': 'dimensions', 'long-march-6c-launch': 'dimensions',
+  'long-march-8a-launch': 'dimensions', 'long-march-12-launch': 'dimensions', 'atlas-v-n22-launch': 'dimensions', 'atlas-v-551-launch': 'dimensions', 'pslv-xl-launch': 'dimensions', 'pslv-ca-launch': 'dimensions', 'lvm3-launch': 'dimensions', 'gslv-mk2-launch': 'dimensions',
+  'sslv-launch': 'dimensions', 'vega-c-launch': 'dimensions', 'epsilon-s-launch': 'renders', 'kuaizhou-1a-launch': 'dimensions', 'kuaizhou-11-launch': 'dimensions', 'ceres-1-launch': 'dimensions', 'zhuque-2-launch': 'dimensions', 'zhuque-2e-launch': 'dimensions',
+  'long-march-5b-launch': 'dimensions', 'long-march-12a-launch': 'dimensions', 'nuri-launch': 'dimensions', 'vulcan-vc6l-launch': 'dimensions', 'delta-iv-heavy-launch': 'dimensions', 'proton-m-launch': 'dimensions', 'angara-a5-launch': 'dimensions', 'angara-12-launch': 'dimensions',
+  'minotaur-i-launch': 'dimensions', 'minotaur-iv-launch': 'dimensions', 'firefly-alpha-launch': 'dimensions', 'neutron-launch': 'renders', 'terran-r-launch': 'renders', 'spectrum-launch': 'dimensions', 'long-march-10-launch': 'dimensions', 'gravity-1-launch': 'dimensions',
+  'gravity-2-launch': 'renders', 'kinetica-1-launch': 'dimensions', 'hyperbola-3-launch': 'renders', 'nebula-1-launch': 'dimensions', 'themis-launch': 'dimensions', 'hanbit-nano-launch': 'renders', 'orbex-prime-launch': 'dimensions', 'skyrora-xl-launch': 'renders',
+  'rfa-one-launch': 'renders', 'latitude-zephyr-launch': 'renders', 'maia-launch': 'renders', 'miura-5-launch': 'dimensions', 'eris-block-1-launch': 'dimensions', 'zero-launch': 'renders', 'stoke-nova-launch': 'renders', 'long-march-10a-launch': 'dimensions',
+  'astra-rocket-4-launch': 'renders', 'gaganyaan-tv-d1-launch': 'dimensions', 'callisto-launch': 'renders', 'hyimpulse-sl1-launch': 'renders',
+  'jielong-3-launch': 'dimensions', 'kairos-launch': 'renders', 'small-launcher-form-launch': 'form' };
 export function launchModelFor(record) {
   const id = record && record.klass === 'rocket' && record.meta ? record.meta.modelVariant : null;
-  const row = id ? ROCKET_BY_ID[id] : null;
-  if (!row || !row.model) return null;
+  let row = id ? ROCKET_BY_ID[id] : null;
+  if (!row) return null;
+  // layers-16: `model_as` -- a family row (a bare "Vulcan", "H3", "PSLV") is drawn as the named version its own row says it draws, wearing
+  // that version's file, height and card name ("drawn as a Vulcan VC2S rocket").
+  if (row.model_as) row = ROCKET_BY_ID[row.model_as];
   // `model_names` (internal #409): the file is ONE version of the vehicle (Falcon 9 Block 5, Starship V3), so a launch the row matched by its
   // family under another name keeps the procedural stack. The configuration name is compared as the rows match, trimmed and case-folded.
-  if (Array.isArray(row.model_names) && !row.model_names.some((n) => String(n).trim().toLowerCase() === String(record.meta.rocket || '').trim().toLowerCase())) return null;
-  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: 'a ' + String(row.display || row.id).replace(/^the /i, '') + ' rocket', klass: ['rocket'], keepAttitude: true, keepPlume: true, ...(LAUNCH_MADE[row.model] ? { made: LAUNCH_MADE[row.model] } : {}), ...padStand(row) });
+  else if (Array.isArray(row.model_names) && !row.model_names.some((n) => String(n).trim().toLowerCase() === String(record.meta.rocket || '').trim().toLowerCase())) return null;
+  if (!row || !row.model) return null;
+  const d = String(row.display || row.id).replace(/^(the|an?) /i, ''), made = LAUNCH_MADE[row.model];
+  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: (/^[AEIOU]|^[FHLMNRSX][A-Z0-9]{0,3}\b/.test(d) ? 'an ' : 'a ') + d + (/\b(rocket|launcher|booster|demonstrator)\b/i.test(d) ? '' : ' rocket'), klass: ['rocket'], keepAttitude: true, keepPlume: true, ...(made ? { made } : {}), ...(made === 'form' ? { generic: true } : {}), ...padStand(row) });
 }
 /**
  * A LAUNCH ON ITS PAD IS MET LOW, AT ITS REAL HEIGHT (the ground sites' way, public #1722 and #1726). Before liftoff the vehicle stands
@@ -2688,10 +2713,15 @@ function applyToon(root, colourToken, surface = null, file = null, entry = null)
   // The folds and the cell grid are drawn in each part's own coordinates, so their period is worked out
   // per part from its scale against the model's longest side (pbr.js CRINKLE_PERIODS, GRID_PERIODS).
   let longest = 1;
+  let folds = 1; // pbr.js foldSpan: the folds are spread over the blanket's own extent, not the wings'
   if (look === 'pbr') {
     root.updateMatrixWorld(true);
     const size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());
     longest = Math.max(size.x, size.y, size.z) || 1;
+    const foil = new THREE.Box3();
+    root.traverse((n) => { if (n.isMesh && kit.pbr.roleOf(n.name) === 'foil') foil.expandByObject(n); });
+    const fs = foil.isEmpty() ? null : foil.getSize(new THREE.Vector3());
+    folds = kit.pbr.foldSpan ? kit.pbr.foldSpan(longest, fs ? Math.max(fs.x, fs.y, fs.z) : 0) : longest;
   }
   // 0077 W2-pbr: end
   // A pool PER MODEL, not the shared one. models.js explains why: the hero layer fades a model in
@@ -2764,7 +2794,7 @@ function applyToon(root, colourToken, surface = null, file = null, entry = null)
         const s = n.matrixWorld.getMaxScaleOnAxis() / (root.matrixWorld.getMaxScaleOnAxis() || 1);
         const finish = kit.pbr.finishOf(kit.pbr.roleOf(name) || 'body', tint);
         kit.pbr.pairLooks(n, replacement, () => kit.pbr.pbrMaterial(tint, finish, {
-          foldScale: (kit.pbr.CRINKLE_PERIODS * s) / longest,
+          foldScale: (kit.pbr.CRINKLE_PERIODS * s) / folds,
           gridScale: (kit.pbr.GRID_PERIODS * s) / longest,
           side: replacement.side,
         }));

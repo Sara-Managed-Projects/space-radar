@@ -2392,7 +2392,7 @@ export const COPY = {
       ],
       [
         "Eine Karte auf einem Modell",
-        "Planeten und Monde sind Kugeln mit Karten, die aus Bildern von Raumsonden gemacht sind, manche davon von einem Künstler geglättet. Raumfahrzeuge sind 3D-Modelle, die meisten aus den veröffentlichten Dateien der NASA. Das Licht darauf ist für den gezeigten Moment berechnet."
+        "Planeten und Monde sind Kugeln mit Karten, die aus Bildern von Raumsonden gemacht sind, manche davon von einem Künstler geglättet. Raumfahrzeuge sind 3D-Modelle: die veröffentlichten Dateien der NASA, wo es sie gibt, und eigene Nachbauten nach veröffentlichten Maßen und Bildern. Jede Karte sagt, welches. Das Licht darauf ist für den gezeigten Moment berechnet."
       ],
       [
         "Eine künstlerische Darstellung",
@@ -8563,4 +8563,17 @@ COPY.stageKey = {
     "typed": "Galaxie, nach Typ gefärbt: warm, weiß, blau",
     "inferred": "Galaxie mit erschlossener, nicht gemessener Entfernung"
   }
+};
+
+// models/layers-3: what of a small body's shape was measured (copy/en.later.js objectSeenLater), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.objectSeenLater = {
+  "phoebe": "die Form beruht auf Cassinis Bildern vom Vorbeiflug im Juni 2004; diese hier vereinfachte Fassung zeigt Formen von einigen Kilometern und nichts Feineres, und was Cassini nicht gesehen hat, stammt aus der Anpassung, nicht aus Fotos",
+  "pallas": "die Form beruht auf Bildern, die von der Erde aus mit der adaptiven Optik des Very Large Telescope aufgenommen wurden, angepasst an seine Helligkeitsschwankungen: die großen Krater sind gesehen, feinere Einzelheiten nicht",
+  "convex": "die Form ist an seine Helligkeitsschwankungen beim Drehen angepasst, nicht fotografiert: eine konvexe Anpassung, daher ist keine Mulde gezeichnet, die er haben mag; skaliert auf seine gemessene Größe",
+  "apophis": "die Form ist an seine Helligkeitsschwankungen angepasst, nicht fotografiert: eine konvexe Anpassung, daher ist keine Mulde gezeichnet, die er haben mag. Apophis taumelt, mit zwei Perioden von etwa 27,4 und 262 Stunden; hier ist er still gezeichnet, in den Achsen seines Modells",
+  "halley": "gezeichnet als ein Kometenkern – die Art von Ding, nicht genau dieser: die Proportionen sind die des Halley, etwa 15 mal 8 mal 8 km, die Form ist unsere. Halleys eigene Form, aus den Bildern von Giotto und Vega von 1986 vermessen, ist hier nicht gezeichnet",
+  "axes": "seine gemessene Größe und seine Proportionen, die drei Achsen wie veröffentlicht; die Oberfläche ist unsere, ebenso die Ausrichtung",
+  "axesProlate": "seine gemessene Größe und seine Proportionen: Länge und Breite wie veröffentlicht, die Dicke gleich der Breite gesetzt, wie es die Messung tat; die Oberfläche ist unsere, ebenso die Ausrichtung",
+  "axesLobes": "seine gemessene Größe und seine Proportionen und die zwei Teile, die New Horizons sah, in ihren Größen; die Oberfläche ist unsere, ebenso die Stelle, an der sich die Teile berühren, und die Ausrichtung",
+  "oumuamua": "gezeichnet als langer, dünner Felsen, sechsmal so lang wie breit: die Form ist aus dem Steigen und Fallen seines Lichts beim Drehen erschlossen, nicht gesehen. Es kann auch eine flache Scheibe sein, und es ist irgendwo zwischen 100 und 1000 m lang; die Oberfläche ist unsere"
 };

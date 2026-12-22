@@ -2,6 +2,8 @@
 // 0079 B2 (internal #1066): the shapes of Saturn's small moons, as small .glb files, from the shape models the Cassini imaging
 // team delivered to the Planetary Data System.
 //
+// The same pipeline also makes Phoebe and two asteroids with published shapes (MOONS below, models/layers-3).
+//
 //   cd "$(mktemp -d)" && npm i --silent meshoptimizer@1.3.0
 //   MESHOPT_DIR=<that directory>/node_modules/meshoptimizer node scripts/gen_smallmoon_shapes.mjs [--only name ...] [--src DIR] [--out DIR]
 //
@@ -32,9 +34,20 @@ export const MOONS = {
   pandora: { out: 'moon-pandora', file: 'pandora_30k_plt.tab.obj', tris: 16000 },
   prometheus: { out: 'moon-prometheus', file: 'prometheus_30k_plt.tab.obj', tris: 16000 },
   telesto: { out: 'moon-telesto', file: 'telesto_30k_plt.tab.obj', tris: 16000 },
+  // models/layers-3 (forge #65, #66): Phoebe from Gaskell's stereophotoclinometry model (the 64q version, 49 152 plates, on sbn.psi.edu/pds/shape-models/files/phoebe/),
+  // and two asteroids from DAMIT (damit.cuni.cz, CC BY 4.0): Pallas, Marsset et al. 2020's model (DAMIT asteroid model 4395, its generated shape.obj), and Phaethon,
+  // Hanus et al. 2016 and 2018's convex model (DAMIT 4394). DAMIT's own body frame has +z the spin axis, as these files are written.
+  phoebe: { out: 'moon-phoebe', file: 'phoebe_ver64q.tab.obj', tris: 20000 },
+  pallas: { out: 'asteroid-pallas', file: 'shape.obj', tris: null },
+  phaethon: { out: 'asteroid-phaethon', file: 'shape.obj', tris: null },
+  // models/layers-11: 99942 Apophis from DAMIT's tumbler model 6 (Durech et al. 2026, with Broz et al. 2026; CC BY 4.0), a convex fit to its light curves in
+  // its principal-axis frame. DAMIT's generated OBJ of a tumbler is empty (read 2026-12-22), so this reads the model's own shape.txt: the vertex and facet counts,
+  // then the vertices in kilometres, then the facets numbered from 1 (DAMIT's documented format).
+  apophis: { out: 'asteroid-apophis', file: 'shape.txt', tris: null },
 };
 
 function readObj(path) {
+  if (path.endsWith('.txt')) return readDamit(path);
   const v = [];
   const f = [];
   for (const ln of readFileSync(path, 'utf8').split('\n')) {
@@ -42,6 +55,16 @@ function readObj(path) {
     if (p[0] === 'v') v.push(+p[1], +p[2], +p[3]);
     else if (p[0] === 'f') f.push(...p.slice(1, 4).map((x) => parseInt(x, 10) - 1));
   }
+  return { v: Float64Array.from(v), f: Uint32Array.from(f) };
+}
+
+/** DAMIT's shape.txt: "nv nf", nv lines of x y z, nf lines of three 1-based vertex numbers. */
+function readDamit(path) {
+  const ln = readFileSync(path, 'utf8').trim().split('\n').map((l) => l.trim().split(/\s+/).map(Number));
+  const [nv, nf] = ln[0];
+  const v = ln.slice(1, 1 + nv).flat();
+  const f = ln.slice(1 + nv, 1 + nv + nf).flat().map((i) => i - 1);
+  if (v.length !== 3 * nv || f.length !== 3 * nf || !v.every(Number.isFinite) || !f.every((i) => i >= 0 && i < nv)) throw new Error(`${path}: not a DAMIT shape.txt`);
   return { v: Float64Array.from(v), f: Uint32Array.from(f) };
 }
 

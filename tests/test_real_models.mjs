@@ -193,6 +193,9 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     }
   }
   // models-milcom-7: `form` is an illustrative row's word (data/familyroutes.js); test_family_routes.mjs holds it to a kind: illustrative row
+  // models/cn-gov: `form`, an illustrative form of a craft nothing shows, is worn only from a row of kind illustrative (origin built), and says the card's own sentence
+  const formRow = (file) => new RegExp(`^ {2}- \\{id: [\\w-]+, file: site/models/${file.replace(/\./g, '\\.')},[^\\n]*kind: illustrative, origin: built`, 'm').test(section);
+  for (const r of routes) if (r.entry && r.entry.made === 'form') check(formRow(r.entry.file) && r.entry.generic === true && typeof ((COPY.drawing || {}).objectMade || {}).form === 'string', `${r.table}[${r.key}] says made: 'form': ${r.entry.file} must be a row of kind illustrative, origin built, and the route generic`);
   for (const r of routes) if (r.entry && r.entry.made && r.entry.made !== 'form') check(made.some((row) => row.file === r.entry.file), `${r.table}[${r.key}] says made: '${r.entry.made}' and ${r.entry.file} has no row of a made kind`);
   // The Cygnus route itself: the ship gets the file, and the Swan's other namesakes do not.
   const ship = realModelFor({ id: 'sat-68689', name: 'CYGNUS NG-24', klass: 'satellite', layer: 'stations', meta: { noradId: 68689 } });
@@ -738,7 +741,14 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     check(got && got.file === file && got.made === 'dimensions' && got.axes === 'app' && !got.generic, `${name} (${norad}) wears ${file}, made: 'dimensions', as itself: ${JSON.stringify(got)}`);
   }
   // the craft that share a name or a bus but are not these files
-  for (const [norad, name, file, klass] of [[42825, 'KANOPUS-V-IK', 'kanopus-v.glb'], [29228, 'RESURS-DK 1', 'resurs-p.glb'], [28649, 'IRS-P5 (CARTOSAT-1)', 'cartosat-2.glb'], [44804, 'CARTOSAT-3', 'cartosat-2.glb'],
+  // KANOPUS-V-IK (other cameras, same bus) may wear the series' file only as the kind of thing (generic; the families' twentieth pass)
+  // the families' twentieth pass: renamed generic copies, each as the kind of thing
+  for (const [norad, name, file] of [[62668, 'JAY-C', 'defiant-bus.glb'], [44078, 'EMISAT', 'ims2-bus.glb'], [42825, 'KANOPUS-V-IK', 'kanopus-v.glb']]) {
+    const got = sat6(norad, name);
+    check(got && got.file === file && !!got.generic && /^an? /.test(got.name), `${name} (${norad}) wears ${file} as generic, named as a kind: ${JSON.stringify(got)}`);
+  }
+  { const ik = sat6(42825, 'KANOPUS-V-IK'); check(!ik || ik.file !== 'kanopus-v.glb' || !!ik.generic, `KANOPUS-V-IK (42825) wears kanopus-v.glb only as generic: ${JSON.stringify(ik)}`); }
+  for (const [norad, name, file, klass] of [[29228, 'RESURS-DK 1', 'resurs-p.glb'], [28649, 'IRS-P5 (CARTOSAT-1)', 'cartosat-2.glb'], [44804, 'CARTOSAT-3', 'cartosat-2.glb'],
     [29268, 'ARIRANG-2 (KOMPSAT-2)', 'kompsat-3.glb'], [43823, 'GEO-KOMPSAT-2A', 'kompsat-3.glb'], [99010, 'CBERS 4 DEB', 'cbers-4.glb', 'debris'], [99011, 'RESURS-P 4 R/B', 'resurs-p.glb', 'rocket'],
     [35931, 'OCEANSAT-2', 'resourcesat-2.glb'], [35931, 'OCEANSAT-2', 'eos-06.glb'], [54361, 'EOS-6 (OCEANSAT-3)', 'resourcesat-2.glb'], [37387, 'RESOURCESAT-2', 'eos-06.glb']]) {
     const got = sat6(norad, name, klass || 'satellite');
@@ -799,7 +809,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
 // THE FAMILIES' EIGHTH PASS (forge #174): CO3D, DMC3, CAS500 and BlackSky Gen-3 by catalogue number from data/familyroutes.js
 {
   const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
-  for (const [norad, name, file] of [[64903, 'CO3D 1', 'co3d.glb'], [40717, 'DMC3-FM3', 'dmc3.glb'], [47932, 'CAS500-1', 'cas500-1.glb'], [69013, 'CAS500-2', 'cas500-1.glb'],
+  for (const [norad, name, file] of [[64903, 'CO3D 1', 'co3d.glb'], [40717, 'DMC3-FM3', 'dmc3.glb'], [43618, 'SSTL S1-4', 'dmc3.glb'], [47932, 'CAS500-1', 'cas500-1.glb'], [69013, 'CAS500-2', 'cas500-1.glb'],
     [66655, 'CAS500-3', 'cas500-3.glb'], [69869, 'CAS500-4', 'cas500-4.glb'], [63027, 'GLOBAL-31', 'blacksky-gen3.glb'], [101678, 'GLOBAL-37', 'blacksky-gen3.glb']]) {
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
@@ -812,8 +822,24 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }
+  for (const [norad, name, file] of [[58694, 'XPOSAT', 'xposat.glb'], [60454, 'EOS-08', 'eos08.glb'], [60543, 'AWS', 'aws.glb'], [42920, 'FORMOSAT 5', 'formosat5.glb'], [69017, 'EDDA-1', 'planet-pelican.glb'], [43807, 'EU:CROPIS', 'eucropis.glb'], [60507, 'TANAGER-1', 'tanager1.glb'], [40076, 'TDS-1', 'tds1.glb'], [63226, 'ETIHAD-SAT', 'etihadsat.glb'], [66666, 'FORMOSAT-8A', 'formosat8a.glb'], [38782, 'VRSS-1', 'vrss1.glb'], [62626, 'MBZSAT', 'mbzsat.glb'], [33331, 'GEOEYE 1', 'geoeye1.glb'], [101128, 'PELICAN-12', 'planet-pelican.glb'], [100886, 'TANAGER-2', 'tanager1.glb'], [100896, 'NUSAT-56 (E MALLADA)', 'satellogic-newsat.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
+  }
+  for (const [norad, name, file] of [[43529, 'PAKTES-1A', 'paktes1a.glb'], [43783, 'KAZSTSAT', 'kazstsat.glb'], [43792, 'ESEO', 'eseo.glb'], [39088, 'SAPPHIRE', 'sapphire.glb'], [39422, 'STSAT-3', 'stsat3.glb'], [41603, 'LAPAN-A3', 'lapana3.glb'], [42831, 'FLP', 'flp.glb'], [58017, 'FORMOSAT-7R', 'formosat7r.glb'], [100689, 'FLEX', 'flex.glb'], [63229, 'SPACEEYE-T1', 'spaceeyet.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.made === 'form' && !!got.generic, `${name} (${norad}) wears the illustrative ${file}, made 'form' and generic (${JSON.stringify(got)})`);
+  }
   const theos = realModelFor(sat(33396, 'THEOS'));
   check(theos && theos.file === 'theos.glb' && theos.made === 'form' && !!theos.generic, `THEOS (33396) wears the illustrative theos.glb, made 'form' and generic (${JSON.stringify(theos)})`);
+}
+// THE FAMILIES' TENTH PASS (forge #174): PRISMA, GOSAT-2, KOMPSAT-2, SARAL, SCATSAT-1, HySIS, EOS-04, Oceansat-2, Cartosat-1, FireSat and Vindlér by catalogue number from data/familyroutes.js
+{
+  const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
+  for (const [norad, name, file, made] of [[44072, 'PRISMA', 'prisma.glb', 'renders'], [43672, 'GOSAT 2 (IBUKI 2)', 'gosat-2.glb', 'dimensions'], [29268, 'ARIRANG-2 (KOMPSAT-2)', 'kompsat-2.glb', 'dimensions'], [39086, 'SARAL', 'saral.glb', 'renders'], [41790, 'SCATSAT 1', 'scatsat-1.glb', 'renders'], [43719, 'HYSIS', 'hysis.glb', 'renders'], [51656, 'EOS-4', 'eos-04.glb', 'renders'], [35931, 'OCEANSAT-2', 'oceansat-2.glb', 'renders'], [28649, 'IRS-P5 (CARTOSAT-1)', 'cartosat-1.glb', 'renders'], [63256, 'FIRESAT 0', 'firesat.glb', 'renders'], [69886, 'FIRESAT1', 'firesat.glb', 'renders'], [68484, 'VINDLER 2.2', 'vindler.glb', 'renders'], [54686, 'DONGPO 08', 'jilin1-gf03.glb', 'dimensions'], [59099, 'MUSAT-2', 'muon-sat.glb', 'form'], [46458, 'JILIN-1 GAOFEN 3F', 'jilin1-gf03.glb', 'dimensions'], [40961, 'JILIN-1', 'jilin1-gxa.glb', 'form'], [68691, 'JILIN GAOFEN OBJECT A', 'jilin1-gf07.glb', 'form']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.axes === 'app' && got.made === made, `${name} (${norad}) wears ${file}, made '${made}' (${JSON.stringify(got && got.file)})`);
+  }
 }
 // REVIEW OF 2026-11-16: A ROUTE NEVER GIVES TWO OBJECTS ONE TITLE. 149 satellites in 17 families were titled by their family's route name (six GOES all "GOES weather
 // satellite", 25 Kinéis, LAGEOS 1 and 2). The card and the label take a route's title from routeTitle(): the object's own name unless the route is for that one object.
@@ -854,7 +880,8 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     const got = realModelFor(sat(norad, name));
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }
-  for (const [norad, name] of [[46458, 'JILIN-1 GAOFEN 3F'], [68691, 'JILIN GAOFEN OBJECT A'], [43099, 'SUPERVIEW-1 03']]) {
+  // (JILIN-1 GAOFEN 3F and the GAOFEN OBJECTs left this list in the families' eleventh pass: GCAT gives them as 03B-05 and GF07)
+  for (const [norad, name] of [[43099, 'SUPERVIEW-1 03']]) {
     check(!(realModelFor(sat(norad, name)) || {}).file?.match(/^(jilin1-|superview-neo)/), `${name}, a generation not drawn, wears none of the third pass's files`);
   }
   // the families' fourth pass (forge #174): the Gaofen generations by catalogue number; Gaofen-1 itself and 5 01A keep what they had
@@ -864,7 +891,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
   }
   check((realModelFor(sat(39150, 'GAOFEN-1')) || {}).file === 'gaofen-1.glb', 'GAOFEN-1 keeps gaofen-1.glb');
-  check(!(realModelFor(sat(54640, 'GAOFEN-5 01A')) || {}).file?.startsWith('gaofen-5'), 'GAOFEN-5 01A, another build, does not wear gaofen-5.glb');
+  check((realModelFor(sat(54640, 'GAOFEN-5 01A')) || {}).file !== 'gaofen-5.glb', 'GAOFEN-5 01A, another build, does not wear gaofen-5.glb'); // big-3: it wears its own form, gaofen-5-01a.glb
   // the families' fifth pass (forge #174): the one-of-a-kind Gaofen craft by catalogue number
   for (const [norad, name, file] of [[40118, 'GAOFEN-2', 'gaofen-2.glb'], [41194, 'GAOFEN-4', 'gaofen-4.glb'], [43484, 'GAOFEN-6', 'gaofen-6.glb'],
     [40701, 'GAOFEN-8', 'gaofen-8.glb'], [45856, 'GAOFEN DUOMO (GFDM)', 'gaofen-dm.glb']]) {
@@ -913,7 +940,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     check(got && got.file === file && !got.made && got.axes === 'app' && got.generic === true && /^a Guowang satellite of /.test(got.name), `${name} wears ${file} as the kind of thing: ${JSON.stringify(got)}`);
   }
   check(!(realModelFor({ ...sat(999990, 'HULIANWANG DIGUI-999'), meta: { noradId: 999990, intlDesignator: '2027-001A' } }) || {}).file, 'a Guowang launch whose maker is not in the list wears no file');
-  check(!(realModelFor(sat(57288, 'HULIANWANG JISHU SHIYAN 1A')) || {}).file, 'a Hulianwang test craft wears no Guowang file');
+  check(!/^guowang-/.test((realModelFor(sat(57288, 'HULIANWANG JISHU SHIYAN 1A')) || {}).file || ''), 'a Hulianwang test craft wears no Guowang file'); // big-1: it wears hlw-jss.glb, its own illustrative form
   // one object, one route: the name a person uses still titles it
   for (const [norad, name, title] of [[25544, 'ISS (ZARYA)', 'International Space Station'], [20580, 'HST', 'Hubble Space Telescope'], [39084, 'LANDSAT 8', 'Landsat 8']]) {
     check(displayName(sat(norad, name)) === title, `${name} is still titled "${title}" (got "${displayName(sat(norad, name))}")`);
@@ -1079,7 +1106,12 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
   const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
   const files = /^(persona|naprazheniye|lotos-subsat|mozhaets-6|ru-unk-a|ru-unk-b|usa-p11|usa-sldcom)\.glb$/;
-  for (const [norad, name, file] of [[39177, 'COSMOS 2486', 'persona.glb'], [40699, 'COSMOS 2506', 'persona.glb'], [42986, 'COSMOS 2523', 'naprazheniye.glb'],
+  // rumil-1: the two Persona craft wear the build to the Persona drawing, made 'dimensions', not the earlier form
+  for (const [norad, name] of [[39177, 'COSMOS 2486'], [40699, 'COSMOS 2506']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === 'persona.glb' && got.made === 'dimensions', `${name} (${norad}) wears persona.glb built to dimensions (${JSON.stringify(got)})`);
+  }
+  for (const [norad, name, file] of [[42986, 'COSMOS 2523', 'naprazheniye.glb'],
     [54383, 'COSMOS 2566', 'lotos-subsat.glb'], [58172, 'COSMOS 2571', 'lotos-subsat.glb'], [65589, 'COSMOS 2595 (MOZHAETS 6)', 'mozhaets-6.glb'],
     [67675, 'COSMOS 2601', 'ru-unk-a.glb'], [67682, 'COSMOS 2608', 'ru-unk-a.glb'], [68754, 'COSMOS 2609', 'ru-unk-b.glb'], [68764, 'COSMOS 2614', 'ru-unk-b.glb'],
     [21949, 'USA 81', 'usa-p11.glb'], [23893, 'USA 119', 'usa-sldcom.glb']]) {

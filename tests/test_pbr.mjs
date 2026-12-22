@@ -40,6 +40,14 @@ check(P.lookOf({ stated: 'toon', route: 'own', roles: true }) === 'toon', 'look:
 check(P.lookOf({ stated: 'pbr', route: 'class', roles: false }) === 'pbr', 'look: pbr is obeyed');
 check(P.lookOf({ stated: 'pbr', route: 'own', roles: true, surface: true }) === 'toon', 'a world with a map of its surface is never physically based');
 check(P.lookOf({ stated: 'shiny', route: 'own', roles: true }) === 'pbr', 'a look that is neither word is ignored (the generator refuses it)');
+// THE FOLDS FOLLOW THE BLANKET (pbr.js foldSpan): over the foil parts' extent, held between a third of the
+// model's longest side and the whole of it; a model with no foil parts keeps its longest side.
+check(P.foldSpan(4, 0) === 4, 'a model with no foil parts spreads its folds over its longest side, as before');
+check(P.foldSpan(4, 1.86) === 1.86, 'a small bus on long wings spreads its folds over the blanket (XPoSat: 1.86 m, not 4.0 m)');
+check(Math.abs(P.foldSpan(40, 3) - 40 / 3) < 1e-9, 'a big bus on 40 m of wings is held at a third of its longest side, so the facets stay drawable');
+check(P.foldSpan(2.9, 2.9) === 2.9, 'a model that is all blanket (a Jilin form) is unchanged');
+check(P.foldSpan(2, 2.5) === 2, 'the span is never longer than the model');
+check(/foldScale: \(kit\.pbr\.CRINKLE_PERIODS \* s\) \/ folds/.test(readFileSync(join(JS, 'scene/realmodels.js'), 'utf8')), 'realmodels.js spreads the folds over foldSpan, the grid still over the longest side');
 for (const [name, role] of [['foil', 'foil'], ['foil_3', 'foil'], ['solar-panel', 'panel'], ['solar-panel_1', 'panel'], ['body_12', 'body'], ['Mesh.016', null], ['Default.008', null],
   ['mirror', 'mirror'], ['mirror_1', 'mirror']]) { // 0077 W3-a: the mirror role
   check(P.roleOf(name) === role, `the part ${name} has the role ${role} (got ${P.roleOf(name)})`);

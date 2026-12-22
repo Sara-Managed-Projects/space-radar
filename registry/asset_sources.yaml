@@ -133,6 +133,20 @@ sources:
     offline: shipped
     checked: 2026-10-09
 
+  # models/layers-3: begin -- Pallas and Phaethon from DAMIT's inversion models
+  - id: damit
+    name: DAMIT, Database of Asteroid Models from Inversion Techniques (Astronomical Institute of the Charles University)
+    match: ["https://damit.cuni.cz/projects/damit/"]
+    url: https://damit.cuni.cz/projects/damit/
+    licence: CC BY 4.0
+    licence_read: "Except where otherwise stated, content on this site is licensed under a Creative Commons Attribution 4.0 International License."
+    licence_url: https://damit.cuni.cz/projects/damit/
+    account: none
+    cost: none
+    offline: shipped
+    checked: 2026-12-21
+  # models/layers-3: end
+
   # 0079 B1: begin -- Donaldjohanson's shape, from the Lucy SPICE bundle at NASA's Navigation and Ancillary Information Facility
   - id: nasa-naif-pds-spice
     name: NASA Navigation and Ancillary Information Facility (NAIF), PDS4 SPICE bundles (Lucy's DSK shape kernel of Donaldjohanson)

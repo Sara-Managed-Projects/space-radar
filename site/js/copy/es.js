@@ -2234,7 +2234,7 @@ export const COPY = {
       ],
       [
         "Un mapa sobre un modelo",
-        "Los planetas y las lunas son globos que llevan mapas hechos con imágenes de naves, algunos suavizados por un artista. Las naves son modelos 3D, la mayoría a partir de archivos publicados por la NASA. La luz que reciben se calcula para el momento mostrado."
+        "Los planetas y las lunas son globos que llevan mapas hechos con imágenes de naves, algunos suavizados por un artista. Las naves son modelos 3D: los archivos publicados por la NASA cuando existen, y modelos nuestros hechos a partir de medidas e imágenes publicadas. Cada tarjeta dice cuál. La luz que reciben se calcula para el momento mostrado."
       ],
       [
         "Una recreación artística",
@@ -8338,4 +8338,17 @@ COPY.stageKey = {
     "typed": "Galaxia, coloreada por tipo: cálida, blanca, azul",
     "inferred": "Galaxia de distancia deducida, no medida"
   }
+};
+
+// models/layers-3: what of a small body's shape was measured (copy/en.later.js objectSeenLater), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.objectSeenLater = {
+  "phoebe": "la forma se construyó a partir de las imágenes de Cassini de su sobrevuelo de junio de 2004; esta versión, simplificada aquí, muestra detalles de unos pocos kilómetros y nada más fino, y la parte que Cassini no vio es del ajuste, no fotografiada",
+  "pallas": "la forma se construyó con imágenes tomadas desde la Tierra con la óptica adaptativa del Very Large Telescope y se ajustó a sus cambios de brillo: se ven sus grandes cráteres, no su detalle más fino",
+  "convex": "la forma se ajustó a sus cambios de brillo al girar, no se fotografió: es un ajuste convexo, así que no se dibuja ninguna hondonada que tenga, y está escalada a su tamaño medido",
+  "apophis": "la forma se ajustó a sus cambios de brillo, no se fotografió: es un ajuste convexo, así que no se dibuja ninguna hondonada que tenga. Apophis da tumbos, con dos periodos de unas 27,4 y 262 horas; aquí se dibuja quieto, en los ejes de su propio modelo",
+  "halley": "dibujado como un núcleo de cometa — el tipo de cosa, no este exactamente: sus proporciones son las del Halley, unos 15 por 8 por 8 km, y la forma es nuestra. La forma propia del Halley, trazada con las imágenes de Giotto y de las Vega de 1986, no se dibuja aquí",
+  "axes": "su tamaño y sus proporciones medidos, sus tres ejes tal como se publicaron; la superficie es nuestra, y también hacia dónde mira",
+  "axesProlate": "su tamaño y sus proporciones medidos: su largo y su ancho tal como se publicaron, y su grosor tomado igual al ancho, como hizo la medición; la superficie es nuestra, y también hacia dónde mira",
+  "axesLobes": "su tamaño y sus proporciones medidos, y los dos lóbulos que vio New Horizons, con sus tamaños; la superficie es nuestra, y también dónde se unen los lóbulos y hacia dónde mira",
+  "oumuamua": "dibujado como una roca larga y delgada, seis veces más larga que ancha: la forma se deduce de cómo subía y bajaba su brillo al girar, no se ha visto. Puede ser un disco plano, y mide entre 100 y 1000 m de largo; la superficie es nuestra"
 };

@@ -565,7 +565,7 @@ Object.assign(COPY, {
     lead: 'Where things are, and how they move, is measured or computed. How they look comes from three kinds of picture.',
     kinds: [
       ['A 3D model', 'The nebulae and galaxies are 3D models built from published measurements, their light taken from telescope photographs (long exposures); one without a model yet is a soft glow of its size. To the eye the same gas is a faint grey glow. A card can show the photograph beside its model.'], // 0078 r14-neb-b
-      ['A map on a model', 'Planets and moons are globes wearing maps made from spacecraft pictures, some of them smoothed by an artist. Spacecraft are 3D models, most from NASA\u2019s published files. The light on them is computed for the moment shown.'],
+      ['A map on a model', 'Planets and moons are globes wearing maps made from spacecraft pictures, some of them smoothed by an artist. Spacecraft are 3D models: NASA\u2019s published files where they exist, and our own builds from published measurements and pictures. Each card says which. The light on them is computed for the moment shown.'],
       ['An artist\u2019s impression', 'Nobody has seen the surface of a planet of another star. Those faces are imagined from a measured size and temperature, and their cards say so.'],
     ],
     foot: 'Sizes and distances are sometimes changed so that a thing can be seen at all. Where they are, the card or the picture says so.',
@@ -2709,6 +2709,24 @@ Object.assign(COPY, {
     row: 'Pictures and news',
     loading: 'Gathering what we hold…',
     failed: 'The list did not load. Close this row and open it again.',
+  },
+});
+
+// models/layers-3: what of a small body's shape was measured, for the shapes routed from data/smallshapes.js (realmodels.js `seen`):
+// the same kind of sentence as COPY.drawing.objectSeen in copy/en.js, kept here because only the card (ui/cards.js) reads it.
+Object.assign(COPY, {
+  objectSeenLater: {
+    phoebe: 'the shape is built from Cassini’s pictures of its flyby in June 2004; this version of it, thinned here, shows features of a few kilometres and nothing finer, and any part Cassini did not see is the fit’s, not photographed',
+    pallas: 'the shape is built from pictures taken from Earth by the Very Large Telescope’s adaptive optics and fitted to its changes in brightness: its big craters are seen, its finer detail is not',
+    convex: 'the shape is fitted to its changes in brightness as it turns, not photographed: a convex fit, so any hollow it has is not drawn, scaled to its measured size',
+    // models/layers-11
+    apophis: 'the shape is fitted to its changes in brightness, not photographed: a convex fit, so any hollow it has is not drawn. Apophis tumbles, with two periods of about 27.4 and 262 hours; it is drawn still here, in its model’s own axes',
+    halley: 'drawn as a comet nucleus, the kind of thing, not this exact one: its proportions are Halley’s, about 15 by 8 by 8 km, and its shape is ours. Halley’s own shape, mapped from the Giotto and Vega pictures of 1986, is not drawn here',
+    // models/layers-14: a minor moon at its published three axes, and ʻOumuamua (data/smallaxes.js)
+    axes: 'its measured size and proportions, its three axes as published; the surface is ours, and so is the way it faces',
+    axesProlate: 'its measured size and proportions: its length and width as published, its depth taken as its width, as the measurement did; the surface is ours, and so is the way it faces',
+    axesLobes: 'its measured size and proportions, and the two lobes New Horizons saw, in their sizes; the surface is ours, and so are where the lobes meet and the way it faces',
+    oumuamua: 'drawn as a long, thin rock six times as long as it is wide: the shape is inferred from how its light rose and fell as it turned, not seen. It may be a flat disc instead, and it is somewhere between 100 and 1000 m long; the surface is ours',
   },
 });
 
