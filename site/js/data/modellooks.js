@@ -5,6 +5,7 @@
 
 /** The look each file is drawn in, where its row states one (scene/pbr.js lookOf decides the rest). */
 export const MODEL_LOOKS = {
+  "altair-x258.glb": "pbr",
   "ariane-62-block-2-launch.glb": "pbr",
   "ariane-62-launch.glb": "pbr",
   "ariane-64-block-2-launch.glb": "pbr",
@@ -35,6 +36,7 @@ export const MODEL_LOOKS = {
   "cubesat-3u.glb": "pbr",
   "cubesat-6u-wings.glb": "pbr",
   "cubesat-6u.glb": "pbr",
+  "cz12-stage2.glb": "pbr",
   "cz2c-stage2.glb": "pbr",
   "cz2d-stage2.glb": "pbr",
   "cz3-stage3.glb": "pbr",
@@ -44,6 +46,7 @@ export const MODEL_LOOKS = {
   "dampe.glb": "pbr",
   "dcss-4m.glb": "pbr",
   "dcss-5m.glb": "pbr",
+  "delta-p-stage.glb": "pbr",
   "delta2-stage.glb": "pbr",
   "earthcare.glb": "pbr",
   "electron-kick.glb": "pbr",
@@ -56,6 +59,7 @@ export const MODEL_LOOKS = {
   "fengyun-2.glb": "pbr",
   "formosat-7.glb": "pbr",
   "fregat.glb": "pbr",
+  "fw4d.glb": "pbr",
   "gaofen-1.glb": "pbr",
   "gcom-c.glb": "pbr",
   "gcom-w.glb": "pbr",
@@ -111,6 +115,8 @@ export const MODEL_LOOKS = {
   "slim.glb": "pbr",
   "soyuz-2-fregat-launch.glb": "pbr",
   "sputnik-1.glb": "pbr",
+  "star37e.glb": "pbr",
+  "star48b-pamd.glb": "pbr",
   "starship-launch.glb": "pbr",
   "swarm.glb": "pbr",
   "thor-ablestar.glb": "pbr",
