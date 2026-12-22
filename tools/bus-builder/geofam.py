@@ -107,12 +107,14 @@ def deck(m, P):
         dish(m, "deck-reflector", (x, y, zf + hgt), n, d, (x, y + 0.3 * (1 if y < 0 else -1), zf + (tw[4] if tw else 0.05)))
 
 
-def dish(m, label, c, n, d, arm_from, ribs=8, front=DISH_FRONT, back=DISH_BACK):
+def dish(m, label, c, n, d, arm_from, ribs=8, front=DISH_FRONT, back=DISH_BACK, hub_back=False):
     """glib.reflector with its rim in the front's tone, its hinge as a collar round the arm (no cap against the arm's end) and the hub kept off the shell's vertex."""
     k0 = len(m.parts)
     reflector(m, label, c, n, d / 2, d / 2, d * 0.11, up=(1, 0, 0), arm_from=None, feed=False, ribs=ribs, front_col=front, back_col=back)
     # the rim rod in the front's tone: it touches the shell's edge, so two tones there would fight
     m.parts[k0:] = [(lb, rl, front if lb == label + "-rim" else col, mesh) for lb, rl, col, mesh in m.parts[k0:]]
+    if hub_back:  # a small, deep dish: the hub's cap lies on the shell's back, so it takes the back's tone (models/highorbit, i1k)
+        m.parts[k0:] = [(lb, rl, back if lb == label + "-hub" else col, mesh) for lb, rl, col, mesh in m.parts[k0:]]
     hub = V(c) - unit(V(n)) * 0.04
     ap = V(arm_from)
     w = unit(hub - ap)
@@ -130,7 +132,7 @@ def side_dishes(m, P):
         for i, (x, out, z, d, tilt) in enumerate(P.get("reflectors", ())):
             n = (0, -sgn * math.sin(math.radians(tilt)), math.cos(math.radians(tilt)))
             c = (x, y0 + sgn * out, z)
-            dish(m, "reflector", c, n, d, (x, y0 + sgn * 0.06, min(z, zf - 0.2)), ribs=10)
+            dish(m, "reflector", c, n, d, (x, y0 + sgn * 0.06, min(z, zf - 0.2)), ribs=10, front=P.get("dish_front", DISH_FRONT), back=P.get("dish_back", DISH_BACK), hub_back=P.get("hub_back", False))
             m.add("reflector-brace", "body", GREY, lib.rod((x, y0 + sgn * 0.06, min(z, zf - 0.2) - 0.9), (x, y0 + sgn * out * 0.7, z - 0.15), 0.022, 5))
             fz = -zf + 0.7 + 0.9 * i
             horn_array(m, "feed", (x * 0.5, y0 + sgn * 0.22, fz), (0, sgn * 0.5, 0.86), (1, 0, 0), 2, 3, 0.2, 0.08, 0.26, plate_col=SILVER_D, horn_col=WHITE)

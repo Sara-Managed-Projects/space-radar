@@ -28,7 +28,7 @@ export const GEO_BUS_NORADS = {
 35755,
 38331
 ],
-"alphabus:gcat": [
+"alphabus": [
 39215
 ],
 "amos-4000": [
@@ -268,7 +268,7 @@ export const GEO_BUS_NORADS = {
 44625,
 46113
 ],
-"i-1k:gcat": [
+"i-1k": [
 47256
 ],
 "i-2k": [
@@ -297,16 +297,20 @@ export const GEO_BUS_NORADS = {
 45026,
 52903
 ],
-"i-4k:gcat": [
+"i-4k": [
 66311
 ],
-"i-6k:gcat": [
+"i-6k": [
 43824
 ],
 "lm2100": [
 44034,
 44186,
 45245
+],
+"navigator": [
+47719,
+58584
 ],
 "smallgeo": [
 41942,
@@ -487,6 +491,7 @@ export const GEO_BUS_LABELS = {
 "amos": "IAI AMOS",
 "amos-4000": "IAI AMOS-4000",
 "alphabus": "Alphabus",
+"navigator": "NPO Lavochkin Navigator",
 "geostar-1": "GEOStar-1",
 "eurostar-other": "Airbus Eurostar 2000+",
 "ekspress-other": "ISS Reshetnev (Ekspress)",
@@ -575,8 +580,28 @@ export const GEO_BUS_DRAWN = {
 "file": "bus-amos-4000.glb",
 "name": "an IAI AMOS-4000 satellite"
 },
+"alphabus": {
+"file": "bus-alphabus.glb",
+"name": "a Thales Alenia Space and Airbus Alphabus satellite"
+},
+"navigator": {
+"file": "navigator-arktika-m.glb",
+"name": "an NPO Lavochkin Navigator satellite"
+},
 "eurostar-other": {
 "file": "bus-eurostar-2000-plus.glb",
 "name": "an Airbus Eurostar 2000+ satellite"
+},
+"i-1k": {
+"file": "bus-i-1k.glb",
+"name": "an ISRO I-1K satellite"
+},
+"i-4k": {
+"file": "bus-i-4k.glb",
+"name": "an ISRO I-4K satellite"
+},
+"i-6k": {
+"file": "bus-i-6k.glb",
+"name": "an ISRO I-6K satellite"
 }
 };
