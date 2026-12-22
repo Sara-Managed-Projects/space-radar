@@ -644,7 +644,14 @@ export const VISUAL_CLASSES = [
 "zy-1-02c",
 "zy-1-02d",
 "zy-1-02e",
-"aso-s"
+"aso-s",
+"zhuhai-1-ovs-form",
+"zhuhai-1-ohs-form",
+"xingyun-2-form",
+"hongyan-1-form",
+"guangchuan-form",
+"head-3-form",
+"luojia-1"
 ],
 "model_kinds": [
 "satellite-iridium",
