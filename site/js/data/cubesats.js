@@ -762,7 +762,6 @@ export const CUBESAT_NORADS = {
 101399
 ],
 "6u-1pan": [
-43485,
 59289,
 59290,
 59291

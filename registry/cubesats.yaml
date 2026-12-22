@@ -86,7 +86,6 @@ satellites:
   - {"norad": 42847, "name": "CORVUS BC1", "jcat": "S42847", "form": "6u", "wings": true, "shape": "Box+2 pan"}
   - {"norad": 43016, "name": "MAKERSAT 0", "jcat": "S43016", "form": "1u", "wings": false, "shape": "Box"}
   - {"norad": 43017, "name": "RADFXSAT (FOX-1B)", "jcat": "S43017", "form": "1u", "wings": false, "shape": "Box"}
-  - {"norad": 43485, "name": "LUOJIA-1 01", "jcat": "S43485", "form": "6u", "wings": false, "shape": "Box+pan", "dress": "1pan"}
   - {"norad": 43679, "name": "STARS-AO", "jcat": "S43679", "form": "1u", "wings": false, "shape": "Box"}
   - {"norad": 43681, "name": "AUTCUBE 2", "jcat": "S43681", "form": "1u", "wings": false, "shape": "Box"}
   - {"norad": 43759, "name": "SIRION PATHFINDER-2", "jcat": "S43759", "form": "6u", "wings": true, "shape": "Box+2 pan"}
