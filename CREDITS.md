@@ -1247,7 +1247,7 @@ maker’s renders; details estimated".
 `3D model: built by Space Radar from Amazon's renders of the stowed satellite and the deployed layout drawn in a published brightness study (built from public references); every size is ours`
 ### The families' ninth pass (2026-12-22, forge #174)
 
-Eight new files for nine craft (one, THEOS, an illustrative form) that had no model of their own, built in code (`tools/flatbox-builder/`, the shared parts in
+Nine new files for ten craft (one, THEOS, an illustrative form) that had no model of their own, built in code (`tools/flatbox-builder/`, the shared parts in
 `satreci.py`) from figures Wikipedia and MBRSC publish (THEOS-2's photographs are Airbus's and TeLEOS-2's render ISRO's, looked at only). Two CAD renderings on Wikimedia Commons (CC BY-SA 3.0), a photograph of a full-size model there (CC BY-SA 4.0) and MBRSC's own
 rendition were LOOKED AT ONLY for the layout; no picture is in any file. Routed by catalogue number from `site/js/data/familyroutes.js`.
 
@@ -1259,6 +1259,7 @@ rendition were LOOKED AT ONLY for the layout; no picture is in any file. Routed 
 | `theos-2.glb` | THEOS-2 (GISTDA, Airbus AstroBus-S): a copper-blanket box, the round aperture, two panels | Wikipedia (THEOS-2): 1.2 m x 1.2 m x 1.8 m, about 455 kg; Airbus's press photographs <https://www.airbus.com/en/newsroom/press-releases/2023-10-theos-2-airbus-built-satellite-for-thailand-successfully-launched>, looked at only | figures: facts; photographs all rights reserved, Airbus, looked at only |
 | `teleos-2.glb` | TeLEOS-2 (ST Engineering): a long gold-blanket box, a 3 m dish reflector, two zig-zag wings; NO SIZE IS PUBLISHED, so every size is ours | ISRO's PSLV-C55 brochure <https://www.isro.gov.in/media_isro/pdf/Missions/PSLVC55/PSLVC55TeLEOS.pdf> (741 kg; its render looked at only); ST Engineering's launch release (about 750 kg) | figures: facts; render all rights reserved, ISRO, looked at only |
 | `perusat-1.glb` | PerúSAT-1 (CONIDA, Airbus AstroBus-S): a gold-over-silver blanket box, two panels, the imager; NO SIZE IS PUBLISHED, so every size is ours | Airbus's PerúSAT page <https://www.airbus.com/en/products-services/space/earth-observation/earth-observation-systems/perusat> (its render looked at only) and launch release (about 430 kg) | figures: facts; render all rights reserved, Airbus, looked at only |
+| `kazeosat-1.glb` | KazEOSat-1 (Airbus AstroSat-250): a six-sided gold-blanket body, three panels on struts, the telescope and a small dish; NO SIZE IS PUBLISHED, so every size is ours | Airport Technology <https://www.airport-technology.com/projects/kazeosat-1-earth-observation-satellite/> (918 kg, 1.2 kW fixed array; Airbus's rendition looked at only) | figures: facts; rendition all rights reserved, Airbus, looked at only |
 | `theos.glb` | THEOS (GISTDA, EADS Astrium): an ILLUSTRATIVE FORM, a gold-blanket box at the published size, one two-panel wing, a telescope barrel | Wikipedia (THEOS (satellite)): 2.1 m x 2.1 m x 2.4 m, 715 kg; no picture was available | figures: facts; the shape is ours |
 | `khalifasat.glb` | KhalifaSat (MBRSC): a six-sided gold-brown body, four blue panels spread flat, the camera in a sun shade | MBRSC (<https://www.mbrsc.ae/satellites>): 330 kg, 1.5 m x 2 m; MBRSC's rendition, looked at only | figures: facts; rendition all rights reserved, looked at only |
 

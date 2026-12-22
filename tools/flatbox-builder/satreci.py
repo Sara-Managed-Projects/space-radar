@@ -52,7 +52,7 @@ def body_blanket(m, R, Hb, tones, seed=1, end_col=None):
     return ap
 
 
-def panels(m, R, Hb, faces, L, W, lean_deg, cells, cell_col=CELL, line_col="#2C313B"):
+def panels(m, R, Hb, faces, L, W, lean_deg, cells, cell_col=CELL, line_col="#2C313B", back_col=PANEL, struts=False):
     """Flat panels hinged at the sky-end edge of the named faces (0..5), opening `lean_deg` from the body's axis towards the sky side."""
     ap = R * math.cos(math.pi / 6)
     lean = math.radians(lean_deg)
@@ -72,7 +72,10 @@ def panels(m, R, Hb, faces, L, W, lean_deg, cells, cell_col=CELL, line_col="#2C3
         m.add("cells", "solar-panel", cell_col, cm)
         m.add("panel-lines", "body", line_col, merge([lm, bm]))
         Rm = np.column_stack([u, v, np.cross(u, v)])
-        m.add("panel-back", "body", PANEL, box(c, (su, sv, 0.022), Rm, faces="xXyYz"))
+        m.add("panel-back", "body", back_col, box(c, (su, sv, 0.022), Rm, faces="xXyYz"))
+        if struts:      # a tripod of struts from the body's side to the panel's back
+            foot = out * (ap - 0.3) + V(0, 0, -Hb / 2 - 0.01)
+            m.add("panel-struts", "body", "#8A9099", merge([rod(foot + side * k * 0.2, c - n * 0.012 + side * k * W * 0.2, 0.012, 4) for k in (-1, 1)]))
         m.add("hinges", "foil", GOLD, merge([box(hinge + side * k * W * 0.3 + along * 0.02, (0.06, 0.06, 0.06)) for k in (-1, 1)]))
 
 

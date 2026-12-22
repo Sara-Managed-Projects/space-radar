@@ -88,6 +88,8 @@ export const FAMILIES = [
   ['teleos-2', 'TeLEOS-2', 'renders', 0, '17g6'],
   // PERUSAT 1: CONIDA's AstroBus-S imager (Airbus)
   ['perusat-1', 'PerúSAT-1', 'renders', 0, 'w8a'],
+  // KAZEOSAT 1: Airbus's AstroSat-250 imager (formerly DZZ-HR); KazEOSat 2 is an SSTL craft and looks different
+  ['kazeosat-1', 'KazEOSat-1', 'renders', 0, 'unn'],
   // THEOS (2008): no usable picture, so an illustrative form at its published size (Wikipedia)
   ['theos', 'a THEOS satellite', 'form', 1, 'pro'],
   // models-families-9: end
