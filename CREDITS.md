@@ -1298,6 +1298,19 @@ says "the kind of thing, not this exact one". No picture was used.
 **Credit line:**
 `Shapes are ours and illustrative: the kind of satellite each Guowang maker builds (built from public references); not these craft's look, which nobody has shown`
 
+### The families' seventh pass (2026-12-22, forge #174)
+
+One new file for a constellation that had no model, built in code (`tools/flatbox-builder/`) from published masses and the
+renditions Gunter's Space Page prints. No dimensions are published, so every size is ours; each row in `registry/models.yaml` says so.
+Every picture was LOOKED AT ONLY; no picture is in any file. It is routed by catalogue number from `site/js/data/familyroutes.js`.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `geesat.glb` | GeeSAT (Geely), 63 craft: a gold-foil box, two wings of three blue panels, a pale round plate on the Earth face | Geespace's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/geesat-1.htm>), looked at only; 130 kg | ours; facts quoted |
+
+**Credit line:**
+`3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
+
 ## 3b-9. Four more built from dimensions — MetOp, XMM-Newton, TerraSAR-X, StriX (2026-10-13)
 
 The seventh batch: two European craft that had no shape of their own, and two radar satellites
