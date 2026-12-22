@@ -14,6 +14,7 @@ them (the owner's licence rule of 22 Dec 2026, scripts/model_licence.py rule 1):
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -72,7 +73,9 @@ def markdown(table: dict) -> str:
 
 
 def main(argv: list[str]) -> int:
-    check = "--check" in argv
+    ap = argparse.ArgumentParser(description="Write site/data/model-credits.json and the CREDITS.md model-credits section from registry/models.yaml.")
+    ap.add_argument("--check", action="store_true", help="exit 1 if either file is out of date, writing nothing")
+    check = ap.parse_args(argv).check
     table = build(yaml.safe_load(REGISTRY.read_text(encoding="utf-8")))
     js = json.dumps(table, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n"
     credits = CREDITS.read_text(encoding="utf-8")

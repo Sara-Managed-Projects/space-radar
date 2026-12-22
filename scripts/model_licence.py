@@ -144,7 +144,7 @@ def write_fields(text: str, doc: dict) -> str:
             continue
         r = by[m.group(1).strip().strip('"')]
         c = file_class(r)
-        ln = re.sub(r", paid_ok: (true|false), paid_why: [a-z-]+", "", ln)
+        ln = re.sub(r", paid_ok: (true|false), paid_why: [a-z0-9-]+", "", ln)
         end = re.search(r"\}(\s*#[^\"]*)?\s*$", ln)
         if not end:
             raise ValueError(f"{r.get('id')}: the row does not end in }} on its line")
@@ -162,7 +162,11 @@ if __name__ == "__main__":
     path = Path(__file__).resolve().parent.parent / "registry" / "models.yaml"
     text = path.read_text(encoding="utf-8")
     doc = yaml.safe_load(text)
-    if "--write" in sys.argv:
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Report each real_models row's file class, or write its paid_ok and paid_why.")
+    ap.add_argument("--write", action="store_true", help="rewrite registry/models.yaml with every row's paid_ok and paid_why")
+    if ap.parse_args().write:
         new = write_fields(text, doc)
         if new != text:
             path.write_text(new, encoding="utf-8")
