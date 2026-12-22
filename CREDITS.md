@@ -1119,15 +1119,15 @@ were only looked at are recorded in the registry and are not reproduced anywhere
 - `jason.glb`: 3D model: NASA (public domain)
 - `jiaotong-vdes-form.glb`: 3D model: an illustrative form built by Space Radar from published facts (maker, mass, size, role: McDowell's GCAT), not from any picture of this craft: a maritime VHF data-exchange satellite (MIT or CC BY 4.0 (Space Radar)). Sources: Jonathan C. McDowell, GCAT (CC BY 4.0), https://planet4589.org/space/gcat/
 - `jielong-3-launch.glb`: 3D model: built by Space Radar from published dimensions and a public photograph (built from public references) (MIT or CC BY 4.0 (Space Radar)). Sources: China News Service (CC BY 4.0), https://commons.wikimedia.org/wiki/File:Jielong-3_Carrier_Rocket_Maidan_Flight_(cropped).png
-- `jilin1-gf02.glb`: 3D model: built by Space Radar from public references (Chang Guang's rendition, looked at only) (MIT or CC BY 4.0 (Space Radar))
-- `jilin1-gf03.glb`: 3D model: built by Space Radar from public references (Chang Guang's rendition, looked at only) (MIT or CC BY 4.0 (Space Radar))
+- `jilin1-gf02.glb`: 3D model: built by Space Radar from Chang Guang Satellite Technology's own published renditions (looked at only) and published figures (MIT or CC BY 4.0 (Space Radar))
+- `jilin1-gf03.glb`: 3D model: built by Space Radar from Chang Guang Satellite Technology's own published renditions (looked at only) and published figures (MIT or CC BY 4.0 (Space Radar))
 - `jilin1-gf07.glb`: Shape is ours and illustrative: built from the size and mass GCAT publishes; no picture of the craft was available, so it is not photo-matched (MIT or CC BY 4.0 (Space Radar))
-- `jilin1-guangpu.glb`: 3D model: built by Space Radar from public references (Chang Guang's rendition, looked at only) (MIT or CC BY 4.0 (Space Radar))
+- `jilin1-guangpu.glb`: 3D model: built by Space Radar from Chang Guang Satellite Technology's own published renditions (looked at only) and published figures (MIT or CC BY 4.0 (Space Radar))
 - `jilin1-gxa.glb`: Shape is ours and illustrative: built from the size and mass GCAT publishes; no picture of the craft was available, so it is not photo-matched (MIT or CC BY 4.0 (Space Radar))
 - `jilin1-kuanfu01.glb`: 3D model: built by Space Radar from public references (Chang Guang's rendition, looked at only) (MIT or CC BY 4.0 (Space Radar))
-- `jilin1-kuanfu02.glb`: 3D model: built by Space Radar from public references (Chang Guang's rendition, looked at only) (MIT or CC BY 4.0 (Space Radar))
-- `jilin1-shipin.glb`: 3D model: built by Space Radar from public references (Chang Guang's rendition, looked at only) (MIT or CC BY 4.0 (Space Radar))
-- `jilin1-shipin03.glb`: 3D model: built by Space Radar from public references (Chang Guang's rendition, looked at only) (MIT or CC BY 4.0 (Space Radar))
+- `jilin1-kuanfu02.glb`: 3D model: built by Space Radar from Chang Guang Satellite Technology's own published renditions (looked at only) and published figures (MIT or CC BY 4.0 (Space Radar))
+- `jilin1-shipin.glb`: 3D model: built by Space Radar from Chang Guang Satellite Technology's own published renditions (looked at only) and published figures; a photograph by China News Service (CC BY 4.0), looked at (MIT or CC BY 4.0 (Space Radar)). Sources: China News Service (中国新闻社), via Wikimedia Commons (CC BY 4.0), https://commons.wikimedia.org/wiki/File:Jilin-1_Smart_Video_(Shipin)_Satellite.png
+- `jilin1-shipin03.glb`: 3D model: built by Space Radar from Chang Guang Satellite Technology's own published renditions (looked at only) and published figures (MIT or CC BY 4.0 (Space Radar))
 - `jtsy-form.glb`: 3D model: an illustrative form built by Space Radar from published facts (maker, mass, size, role: McDowell's GCAT), not from any picture of this craft: a 100 kg test satellite (MIT or CC BY 4.0 (Space Radar)). Sources: Jonathan C. McDowell, GCAT (CC BY 4.0), https://planet4589.org/space/gcat/
 - `juice.glb`: 3D model: built by Space Radar from ESA's published dimensions (no free picture of the craft) (MIT or CC BY 4.0 (Space Radar)). Sources: ESA (acknowledgement: ATG Europe) (CC BY-SA 3.0 IGO), https://commons.wikimedia.org/wiki/File:Juice_flyby_of_Callisto_artists_impression.jpg; ESA (CC BY-SA 3.0 IGO), https://commons.wikimedia.org/wiki/File:Juice_launch_kit_cover_close-up.png
 - `juno.glb`: 3D model: NASA (public domain)
