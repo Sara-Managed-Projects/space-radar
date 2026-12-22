@@ -6,7 +6,7 @@ Metres, the app's axes: +Z the Earth deck, +Y the flight direction (the sensor e
 WHAT IS PUBLISHED, AND USED AS THE SIZE: McDowell's GCAT (CC BY 4.0, satcat.tsv of 2026-12-20): 1 145-1 217 kg, 'Length' 4.4 m (6.1 m for F16 with its
 longer sensor set), 'Diameter' 1.2 m, 'Span' 6.6 m, bus 'Block 5D', shape 'Box + Pan'.
 WHAT IS READ OFF PICTURES (LOOKED AT ONLY, nothing of them is in the file): the US Air Force's Block 5D-2 and Block 5D artworks on Wikimedia Commons (public
-domain): a long box in orange blanket quilted into square cushions, a silver equipment end with cylinders and boxes, the sensor platform at the front with the
+domain): a long box in gold blanket quilted into square cushions (black cushions on top in the 5D-3 artwork), silver boxes and harness strapped along it, a silver equipment end with cylinders and boxes, the sensor platform at the front with the
 OLS telescope and a conical microwave scanner on top, and one large array of cells on a mast off the aft end, tilted to the Sun.
 WHAT IS OURS (ESTIMATED): the box's 1.2 x 3.0 x 1.2 m, the platform, the scanner's 0.8 m, the array's 2 x 5 panels of 1.1 x 1.0 m, the mast.
 """
@@ -17,22 +17,25 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rufam import *  # noqa: F401,F403,E402
 
 FILE_ID = "dmsp-5d3"
-QUILT = "#D98A3A"
+QUILT = "#C8963E"
 
 
 def build(wings=True):
     m = Model(FILE_ID)
     SX, SY, SZ = 1.2, 3.0, 1.2
     m.add("structure", "body", BLACK, lib.box((0, 0, 0), (SX - 0.1, SY - 0.1, SZ - 0.1)))
-    # quilted blanket: a grid of cushions on the four long faces
-    for f in "xXzZ":
-        n, u, v = (V(a) for a in AX[f])
-        half = {"x": SX, "z": SZ}[f.lower()] / 2
-        su = abs(u @ V((SX, SY, SZ)))
-        sv = abs(v @ V((SX, SY, SZ)))
-        el, st = flush_field(tuple(n * half), tuple(u), tuple(v), su, sv, max(2, round(su / 0.4)), max(2, round(sv / 0.4)), margin=0.02, gap=0.03, crinkle=0.012, seed=2)
-        m.add("quilt", "foil", QUILT, el)
-        m.add("quilt-seams", "foil", "#8C5424", st)
+    # quilted blanket (the artworks): gold cushions on the sides and the Earth face, black cushions on top
+    quilt(m, (SX, SY, SZ), "xXz", QUILT, "#6E4A1E", cushion=0.4, crinkle=0.025, seed=2)
+    quilt(m, (SX, SY, SZ), "Z", "#26282D", "#55595F", cushion=0.4, crinkle=0.025, seed=3, label="black-quilt")
+    # equipment the artworks show strapped along the body: silver boxes, harness runs, a sun-sensor pair
+    for (y, z, w, h) in ((-0.9, 0.25, 0.35, 0.3), (-0.3, -0.2, 0.3, 0.4), (0.5, 0.2, 0.4, 0.25)):
+        m.add("side-box", "body", "#C3C9D0", lib.box((SX / 2 + 0.07, y, z), (0.1, w, h)))
+    m.add("harness", "body", "#8C7A55", lib.box((SX / 2 + 0.03, 0.0, -0.45), (0.04, 2.6, 0.04)))
+    m.add("harness", "body", "#8C7A55", lib.box((-SX / 2 - 0.03, 0.0, 0.45), (0.04, 2.6, 0.04)))
+    for y in (-1.0, 0.0, 1.0):
+        m.add("strap", "body", "#9AA1AC", lib.box((0, y, SZ / 2 + 0.03), (SX - 0.1, 0.04, 0.02)))
+    for x in (-0.3, 0.3):
+        m.add("sun-sensor", "body", "#2A2C31", lib.box((x, -1.3, SZ / 2 + 0.05), (0.08, 0.08, 0.06)))
     m.add("aft-end", "foil", SILVER_FOIL, lib.box((0, -SY / 2, 0), (SX, 0.001, SZ), faces="y"))
     # the silver equipment end and the sensor platform (front, +Y)
     m.add("equipment-bay", "body", "#C3C9D0", lib.box((0, SY / 2 + 0.35, 0), (1.0, 0.7, 1.0)))
@@ -64,5 +67,6 @@ def build(wings=True):
                 el, st = flush_field(tuple(c + n * 0.015), tuple(u), tuple(v), pw, pl, 4, 4, margin=0.03, gap=0.02)
                 m.add("cells", "solar-panel", "#1F2A55", el)
                 m.add("cell-frame", "body", SILVER_D, st)
+                panel_back(m, c, n, u, v, pw, pl, 0.03, 2, 2)
         m.add("array-spar", "body", GREY, lib.rod(tuple(c0 - n * 0.06), tuple(c0 - n * 0.06 - v * 5.8), 0.03, 6))
     return palette(m, {**COMMON_FOLDS})
