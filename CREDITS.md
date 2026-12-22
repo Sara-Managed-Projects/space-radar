@@ -1262,6 +1262,17 @@ Every picture was LOOKED AT ONLY; no picture is in any file. They are routed by 
 
 **Credit line:**
 `3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
+### The families' fourteenth pass (2026-12-22, forge #174)
+
+Three new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from published sizes, with the
+pictures below LOOKED AT ONLY for the layout; no picture is in any file. Routed by catalogue number from `site/js/data/familyroutes.js`.
+
+| File | What | Figures from | Licence |
+|---|---|---|---|
+| `eucropis.glb` | DLR's Eu:CROPIS: a silver cylinder, a brushed end plate, four square panels in its plane | Wikipedia (1.0 m by 1.13 m, 2.88 m across, 250 kg); DLR's rendering on Wikimedia Commons (CC BY 3.0), looked at only | this repository's |
+| `tanager1.glb` | Planet's Tanager-1: a tall box in silver blanket, five panels in one plane, the spectrometer at the Earth end | GCAT (2.3 m, 0.6 m, 3.0 m span; CC BY 4.0); Planet's photographs, looked at only | this repository's |
+| `tds1.glb` | SSTL's TechDemoSat-1: a silver-framed box with side cells, a gold sky deck, the spiral GNSS-R antenna, a blanketed beam | GCAT (1.0 m by 1.0 m; CC BY 4.0); SSTL's photograph, looked at only | this repository's |
+
 ### The families' thirteenth pass (2026-12-22, forge #174)
 
 Two new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from published sizes, with the

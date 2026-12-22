@@ -306,4 +306,12 @@ export const FAMILIES = [
   // Planet's EDDA-1 (2026): GCAT gives it Planet's Pelican bus, the platform planet-pelican.glb draws
   ['planet-pelican', 'Planet Pelican', 'dimensions', 0, '1h95'],
   // models-families-13: end
+  // models-families-14: begin -- forge #174, the families' fourteenth pass
+  // DLR's Eu:CROPIS (2018), the spinning biology satellite
+  ['eucropis', 'Eu:CROPIS', 'dimensions', 0, 'xsv'],
+  // Planet's Tanager-1 (2024), the hyperspectral satellite with Carbon Mapper and NASA JPL
+  ['tanager1', 'Tanager-1', 'dimensions', 0, '1aor'],
+  // SSTL's TechDemoSat-1 (2014)
+  ['tds1', 'TechDemoSat-1', 'dimensions', 0, 'ux8'],
+  // models-families-14: end
 ];
