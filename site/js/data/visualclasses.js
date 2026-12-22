@@ -665,7 +665,16 @@ export const VISUAL_CLASSES = [
 "beijing-3c-form",
 "tianhui-5-form",
 "tianhui-4-form",
-"gjz-form"
+"gjz-form",
+"cn-flat-test-sat-form",
+"tianping-3-form",
+"spark-form",
+"lt-1-sar-form",
+"daqi-form",
+"chutian-2-form",
+"xingchi-1-form",
+"jiaotong-vdes-form",
+"aomen-kexue-1-form"
 ],
 "model_kinds": [
 "satellite-iridium",
