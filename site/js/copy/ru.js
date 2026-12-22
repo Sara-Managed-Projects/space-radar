@@ -1030,8 +1030,8 @@ export const COPY = {
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
       "renders": "форма построена по опубликованным размерам и рисункам производителя; детали оценочные",
       // b200-m4-buses: end
-      // models-milcom-7: an illustrative form of ours (data/familyroutes.js made 'form'), machine-drafted
-      "form": "иллюстративная форма; его изображений в открытом доступе нет"
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "условная форма; ни одного изображения этого аппарата не опубликовано"
     },
     "objectWas": {
       "hitomi": "показан целым, каким был при запуске в феврале 2016 года; через пять недель он распался, и здесь отслеживается его главный корпус без солнечных панелей",

@@ -1016,8 +1016,8 @@ export const COPY = {
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
       "renders": "आकार प्रकाशित माप और निर्माता के चित्रों से बनाया गया; ब्योरे अनुमानित",
       // b200-m4-buses: end
-      // models-milcom-7: an illustrative form of ours (data/familyroutes.js made 'form'), machine-drafted
-      "form": "दृष्टांत आकृति; इसकी कोई सार्वजनिक तस्वीर नहीं है"
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "उदाहरण के लिए बनाया गया आकार; इसकी कोई तस्वीर सार्वजनिक नहीं है"
     },
     "objectWas": {
       "hitomi": "पूरा दिखाया गया है, जैसा फ़रवरी 2016 में छोड़ा गया था; पाँच हफ़्ते बाद यह टूट गया, और यहाँ जिसे ट्रैक किया जा रहा है वह सौर पैनल के बिना उसका मुख्य हिस्सा है",
