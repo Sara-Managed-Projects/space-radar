@@ -33,17 +33,17 @@ def build():
     # THE BODY: the payload module (YS..+BY/2) in gold, the service module (-BY/2..YS) in white and silver
     ly = BY / 2 - YS
     pc = V(0, (YS + BY / 2) / 2, 0)
-    m.add("structure", "body", DARK, box(V(0, 0, 0), (BX - 0.04, BY - 0.04, BZ - 0.04)))
+    m.add("structure", "body", DARK, box(V(0, 0, 0), (BX - 0.07, BY - 0.07, BZ - 0.07)))  # 35 mm inside the blanket
     blanket_box(m, "payload-foil", pc, (BX, ly, BZ), FOIL_GOLD, faces="xXYzZ", seed=5, cut=0.24, crinkle=0.024)
     sy = 1.4
     sc = V(0, -BY / 2 + sy / 2, 0)
     blanket_box(m, "service-foil", sc, (BX, sy, BZ), FOIL_SILVER, faces="xXz", seed=9, cut=0.24, crinkle=0.02)
     m.add("service-plate", "body", WHITE, box(sc + V(0, 0, zt + 0.015), (BX - 0.06, sy - 0.06, 0.03)))
     m.add("service-end", "body", WHITE, box(V(0, -BY / 2 - 0.015, 0), (BX - 0.06, 0.03, BZ - 0.06)))
-    m.add("service-cover", "body", LIGHT, merge([disc(sc + V(x, y, zt + 0.032), (0, 0, 1), 0.17, 16) for (x, y) in ((-0.55, 0.3), (0.5, 0.3), (-0.55, -0.35))]))
-    m.add("service-cover-hub", "body", GREY, merge([frustum(sc + V(x, y, zt + 0.032), sc + V(x, y, zt + 0.08), 0.05, 0.04, 10) for (x, y) in ((-0.55, 0.3), (0.5, 0.3), (-0.55, -0.35))]))
+    m.add("service-cover", "body", LIGHT, merge([disc(sc + V(x, y, zt + 0.037), (0, 0, 1), 0.17, 16) for (x, y) in ((-0.55, 0.3), (0.5, 0.3), (-0.55, -0.35))]))
+    m.add("service-cover-hub", "body", GREY, merge([frustum(sc + V(x, y, zt + 0.037), sc + V(x, y, zt + 0.08), 0.05, 0.04, 10) for (x, y) in ((-0.55, 0.3), (0.5, 0.3), (-0.55, -0.35))]))
     m.add("service-hatch", "body", LIGHT, box(sc + V(0.05, -0.2, zt + 0.035), (0.6, 0.35, 0.02)))
-    m.add("belt", "body", GREY, box(V(0, YS, 0), (BX + 0.04, 0.05, BZ + 0.04)))
+    m.add("belt", "body", GREY, box(V(0, YS, 0), (BX + 0.1, 0.05, BZ + 0.1)))  # proud of the folds
     # cone thrusters at the corners of the lower end, two along -Y and two out to the sides
     thruster_cones(m, [V(sx * 0.82, -BY / 2, sz * 0.82) for sx in (-1, 1) for sz in (-1, 1)], (0, -1, 0), r=0.06, length=0.16)
     thruster_cones(m, [V(sx * BX / 2, -BY / 2 + 0.15, zt - 0.1) for sx in (-1, 1)], (0, 0, 1), r=0.05, length=0.12)
@@ -53,7 +53,7 @@ def build():
     # MERSI-3: a gold box with its dark aperture and a gold shade plate stepping out past -X
     foil_block(m, "mersi", V(-0.35, YS + 0.55, zt + 0.32), (1.1, 0.8, 0.64), FOIL_GOLD, faces="xXyYZ", seed=21)
     foil_block(m, "mersi-shade", V(-BX / 2 - 0.25, YS + 0.55, zt + 0.1), (0.6, 0.85, 0.2), FOIL_GOLD, faces="xyYZz", seed=23, panels=(1, 1))
-    m.add("mersi-aperture", "body", APER, box(V(-0.35, YS + 0.55, zt + 0.645), (0.42, 0.3, 0.01)))
+    m.add("mersi-aperture", "body", APER, box(V(-0.35, YS + 0.55, zt + 0.68), (0.42, 0.3, 0.01)))  # above the block's folds
     m.add("mersi-hood", "body", DARK, merge([box(V(-0.35 + s * 0.22, YS + 0.55, zt + 0.7), (0.02, 0.34, 0.12)) for s in (-1, 1)]))
     # HIRAS-II: the larger gold box higher up, its cooler shield plate stepping out past -X, a white radiator on it
     foil_block(m, "hiras", V(-0.3, YS + 1.55, zt + 0.3), (1.2, 0.95, 0.6), FOIL_GOLD, faces="xXyYZ", seed=31)
@@ -63,10 +63,10 @@ def build():
     # MWTS-3 and MWHS-II: boxes with round scanning drums (dark mouths) on the +X half
     foil_block(m, "mwts", V(0.55, YS + 0.5, zt + 0.25), (0.7, 0.7, 0.5), FOIL_GOLD, faces="xXyYZ", seed=41)
     m.add("mwts-drum", "body", WHITE, frustum(V(0.92, YS + 0.5, zt + 0.25), V(1.12, YS + 0.5, zt + 0.25), 0.2, 0.2, 18))
-    m.add("mwts-mouth", "body", APER, disc(V(1.121, YS + 0.5, zt + 0.25), (1, 0, 0), 0.15, 18))
+    m.add("mwts-mouth", "body", APER, disc(V(1.126, YS + 0.5, zt + 0.25), (1, 0, 0), 0.15, 18))
     foil_block(m, "mwhs", V(0.55, YS + 1.35, zt + 0.22), (0.7, 0.6, 0.44), FOIL_GOLD, faces="xXyYZ", seed=43)
     m.add("mwhs-drum", "body", WHITE, merge([frustum(V(0.55 + dx, YS + 1.35, zt + 0.44), V(0.55 + dx, YS + 1.35, zt + 0.6), 0.13, 0.13, 16) for dx in (-0.17, 0.17)]))
-    m.add("mwhs-mouth", "body", APER, merge([disc(V(0.55 + dx, YS + 1.35, zt + 0.601), (0, 0, 1), 0.1, 16) for dx in (-0.17, 0.17)]))
+    m.add("mwhs-mouth", "body", APER, merge([disc(V(0.55 + dx, YS + 1.35, zt + 0.606), (0, 0, 1), 0.1, 16) for dx in (-0.17, 0.17)]))
     # the ionospheric photometers and a radiation sensor between the boxes
     foil_block(m, "erm", V(-0.55, YS + 2.4, zt + 0.15), (0.45, 0.4, 0.3), FOIL_GOLD, faces="xXyYZ", seed=53, panels=(1, 1))
     m.add("erm-eye", "body", APER, frustum(V(-0.55, YS + 2.4, zt + 0.3), V(-0.55, YS + 2.4, zt + 0.38), 0.08, 0.1, 12, caps=False))
@@ -99,7 +99,7 @@ def build():
     # SIM-II and SSIM in gold boxes
     foil_block(m, "xeuvi", V(BX / 2 + 0.2, YS + 1.9, zt - 0.3), (0.4, 0.35, 0.35), FOIL_GOLD, faces="XyYzZ", seed=81, panels=(1, 1))
     m.add("xeuvi-tube", "foil", FOIL_GOLD[1], frustum(V(BX / 2 + 0.4, YS + 1.9, zt - 0.3), V(BX / 2 + 0.75, YS + 1.9, zt - 0.3), 0.12, 0.12, 14))
-    m.add("xeuvi-door", "body", DARK, disc(V(BX / 2 + 0.751, YS + 1.9, zt - 0.3), (1, 0, 0), 0.1, 14))
+    m.add("xeuvi-door", "body", DARK, disc(V(BX / 2 + 0.756, YS + 1.9, zt - 0.3), (1, 0, 0), 0.1, 14))
     foil_block(m, "sim", V(BX / 2 + 0.15, YS + 2.45, zt - 0.2), (0.3, 0.3, 0.3), FOIL_GOLD, faces="XyYzZ", seed=83, panels=(1, 1))
     m.add("sim-eye", "body", APER, merge([frustum(V(BX / 2 + 0.3, YS + 2.45 + dy, zt - 0.2), V(BX / 2 + 0.4, YS + 2.45 + dy, zt - 0.2), 0.04, 0.04, 10) for dy in (-0.08, 0.08)]))
     m.add("dark-strip", "body", DARK, box(V(BX / 2 + 0.02, YS + 1.2, -BZ / 2 + 0.12), (0.04, 2.2, 0.12)))

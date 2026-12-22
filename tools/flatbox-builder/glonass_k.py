@@ -41,37 +41,37 @@ def build():
     out = body_outline()
     # --- the body: a prism of the outline along X, in gold blanket on every face
     # the outline is not convex (the flare), so the core is a box and a three-sided plate
-    m.add("structure", "body", DARK, box((0, 0, (Z0 + Z1) / 2), (DX - 0.02, DY - 0.02, LZ - 0.02)))
-    m.add("structure", "body", DARK, plate([V(0, 0.8, Z1 - FLARE), V(0, -0.8 + YW, Z1), V(0, 0.8, Z1)], DX - 0.02, (1, 0, 0)))
-    blanket(m, "blanket", (DX / 2 + 0.01, 0, (Z0 + Z1) / 2), (0, 1, 0), (0, 0, 1), DY, LZ, FOIL_GOLD, seed=3, cut=0.2, crinkle=0.014, panels=(2, 3))
+    m.add("structure", "body", DARK, box((0, 0, (Z0 + Z1) / 2), (DX - 0.07, DY - 0.07, LZ - 0.07)))  # 35 mm inside the blanket
+    m.add("structure", "body", DARK, plate([V(0, 0.8, Z1 - FLARE), V(0, -0.8 + YW, Z1), V(0, 0.8, Z1)], DX - 0.07, (1, 0, 0)))
+    blanket(m, "blanket", (DX / 2 + 0.01, 0, (Z0 + Z1) / 2), (0, 1, 0), (0, 0, 1), DY, LZ, FOIL_GOLD, seed=3, cut=0.18, crinkle=0.014, panels=(2, 3))
     blanket(m, "blanket", (-DX / 2 - 0.01, 0, (Z0 + Z1) / 2), (0, 0, 1), (0, 1, 0), LZ, DY, FOIL_GOLD, seed=4, cut=0.2, crinkle=0.014, panels=(3, 2))
     blanket(m, "blanket", (0, -0.8 - 0.01, (Z0 + Z1) / 2), (1, 0, 0), (0, 0, 1), DX, LZ, FOIL_GOLD, seed=5, cut=0.2, crinkle=0.014, panels=(1, 3))
     blanket(m, "blanket", (0, 0.8 + 0.01, (Z0 + Z1 - FLARE) / 2), (0, 0, 1), (1, 0, 0), LZ - FLARE, DX, FOIL_GOLD, seed=6, cut=0.2, crinkle=0.014, panels=(3, 1))
     blanket(m, "blanket", (0, 0, Z0 - 0.01), (0, 1, 0), (1, 0, 0), DY, DX, FOIL_GOLD, seed=7, cut=0.2, crinkle=0.014, panels=(2, 1))
     # the flare's sloping face and its two side triangles (gold), the Earth face (gold under the instruments)
     a, b = V(0, 0.8, Z1 - FLARE), V(0, -0.8 + YW, Z1)
-    o = unit(V(0, 0.25, -0.58)) * 0.014  # the flare face's outward normal
+    o = unit(V(0, 0.25, -0.58)) * 0.03  # the flare face's outward normal (30 mm out: its folds clear the core)
     q = quad(a + o + V(-DX / 2, 0, 0), a + o + V(DX / 2, 0, 0), b + o + V(DX / 2, 0, 0), b + o + V(-DX / 2, 0, 0), 3, 2, crinkle=0.008, seed=8)
     m.add("blanket", "foil", FOIL_GOLD[1], merge([q, (q[0], q[1][:, ::-1])]))  # both sides: the sheet is seen from outside whichever way it was wound
     for sx in (-1, 1):
-        m.add("blanket", "foil", FOIL_GOLD[2], plate([V(sx * (DX / 2 + 0.01), 0.8, Z1 - FLARE), V(sx * (DX / 2 + 0.01), -0.8 + YW, Z1), V(sx * (DX / 2 + 0.01), 0.8, Z1)], 0.004, (sx, 0, 0)))
-    blanket(m, "blanket", (0, (-0.8 + (-0.8 + YW)) / 2, Z1 + 0.01), (1, 0, 0), (0, 1, 0), DX, YW, FOIL_GOLD, seed=9, cut=0.2, crinkle=0.01, panels=(1, 2))
+        m.add("blanket", "foil", FOIL_GOLD[2], plate([V(sx * (DX / 2 + 0.01), 0.8, Z1 - FLARE) + o, V(sx * (DX / 2 + 0.01), -0.8 + YW, Z1) + o, V(sx * (DX / 2 + 0.01), 0.8, Z1)], 0.004, (sx, 0, 0)))
+    blanket(m, "blanket", (0, (-0.8 + (-0.8 + YW)) / 2, Z1 + 0.01), (1, 0, 0), (0, 1, 0), DX, YW, FOIL_GOLD, seed=9, cut=0.18, crinkle=0.01, panels=(1, 2))
     # the broad faces: large white radiator panels notched at their corners, dark-centred triangular brackets on them
     for sx in (-1, 1):
-        x = sx * (DX / 2 + 0.025)
+        x = sx * (DX / 2 + 0.05)   # above the blanket's folds
         for yc, zc, w, h in ((0.0, 0.55, 1.3, 1.05), (0.0, -0.75, 1.3, 0.95)):
             m.add("radiator", "body", WHITE, plate([V(x, yc + p * w / 2 - p * 0.12 * (q > 0), zc + q * h / 2) for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 0.02, (sx, 0, 0)))
             for py, pz in ((-0.4, 0.3), (0.4, -0.3)):
                 c = V(x + sx * 0.02, yc + py * w / 2, zc + pz * h / 2)
                 m.add("bracket", "body", GREY, prism(c, (sx, 0, 0), 3, 0.11, 0.03))
-                m.add("bracket-eye", "body", DARK, disc(c + V(sx * 0.031, 0, 0), (sx, 0, 0), 0.02, 8))
+                m.add("bracket-eye", "body", DARK, disc(c + V(sx * 0.036, 0, 0), (sx, 0, 0), 0.02, 8))
     m.add("sep-ring", "body", GREY, torus((0, 0, Z0 - 0.03), (0, 0, 1), 0.33, 0.025, 24, 5))
 
     # --- the Earth face: the white drum of the retroreflector panel (633 mm across, 158 mm deep), its rim of cube corners, the helices
     fz = Z1 + 0.015
     c = V(0, -0.006, fz)
     m.add("drum", "body", WHITE, frustum(c, c + V(0, 0, 0.158), 0.3165, 0.3165, 28))
-    m.add("lrr-cubes", "mirror", "#B7C1CF", merge([disc(c + V(0.285 * math.cos(t), 0.285 * math.sin(t), 0.16), (0, 0, 1), 0.022, 6) for t in [2 * math.pi * k / 24 for k in range(24)]]))
+    m.add("lrr-cubes", "mirror", "#B7C1CF", merge([disc(c + V(0.285 * math.cos(t), 0.285 * math.sin(t), 0.165), (0, 0, 1), 0.022, 6) for t in [2 * math.pi * k / 24 for k in range(24)]]))
     for k in range(12):
         t = 2 * math.pi * (k + 0.5) / 12
         p = c + V(0.2 * math.cos(t), 0.2 * math.sin(t), 0.158)
@@ -97,7 +97,7 @@ def build():
         for k in (0, 1):
             p = V(sx * (DX / 2 - 0.12), -0.8 - 0.09, Z1 - 0.18 - 0.2 * k)
             m.add("thruster-drum", "body", WHITE, frustum(p + V(0, 0.08, 0), p + V(0, -0.06, 0), 0.085, 0.085, 14))
-            m.add("thruster-nozzle", "body", DARK, merge([disc(p + V(dx, -0.061, 0), (0, -1, 0), 0.022, 8) for dx in (-0.035, 0.035)]))
+            m.add("thruster-nozzle", "body", DARK, merge([disc(p + V(dx, -0.066, 0), (0, -1, 0), 0.022, 8) for dx in (-0.035, 0.035)]))
 
     # --- two wings (cited): a V of two struts 905 mm long, then two panels 1.6 x 2.65 m, 4.205 m from the body to the tip
     zc = -0.15
@@ -108,17 +108,16 @@ def build():
         for k in (-1, 1):
             m.add("yoke", "body", GREY, rod((x0 + sgn * 0.12, 0, zc), (xe, 0, zc + k * 1.1), 0.022, 6))
         m.add("yoke", "body", GREY, rod((xe, 0, zc - 1.25), (xe, 0, zc + 1.25), 0.02, 6))
-        xs = xe
+        xs = xe + sgn * 0.03   # clear of the yoke's cross rod
         for i in range(2):
             xc = xs + sgn * 0.8
-            m.add("panel-frame", "body", "#5C626C", box((xc, 0, zc), (1.6, 0.03, 2.65), faces="xXzZY"))
+            m.add("panel-frame", "body", "#5C626C", box((xc, 0, zc), (1.6, 0.03, 2.65), faces="xXzZ"))
             m.add("panel-back", "body", "#3A3F48", box((xc, 0, zc), (1.6, 0.03, 2.65), faces="y"))
-            m.add("panel-line", "body", "#9AA3B2", box((xc, 0.017, zc), (1.54, 0.002, 2.59), faces="Y"))
-            tiles = []
-            for a in range(6):
-                for b in range(4):
-                    tiles.append(grid((xc - 0.77 + 0.385 * (b + 0.5), 0.02, zc - 1.295 + 0.4317 * (a + 0.5)), (0, 0, 1), (1, 0, 0), 0.42, 0.372))
-            m.add("solar-panel", "solar-panel", "#1F3A86", merge(tiles))
+            # the +Y face itself cut into the cells, the lines between them and the frame's border (flib.flush_cells): no layers
+            cm, lm, bm = flush_cells((xc, 0.015, zc), (0, 0, 1), (1, 0, 0), 2.65, 1.6, (6, 4), 0.012, 0.036)
+            m.add("solar-panel", "solar-panel", "#1F3A86", cm)
+            m.add("panel-line", "body", "#9AA3B2", lm)
+            m.add("panel-frame", "body", "#5C626C", bm)
             xs += sgn * 1.6
     return palette(m, {(None, "#5C626C"): GREY, (None, "#9AA3B2"): GREY, (None, "#8E959F"): GREY, (None, "#3A3F48"): DARK})
 

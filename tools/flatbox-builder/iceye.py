@@ -32,7 +32,7 @@ def build():
         xc = -AL / 2 + el * (k + 0.5)
         m.add("antenna", "body", ALU, box((xc, 0, 0), (el - 0.012, AW, AT)))
         m.add("antenna-tiles", "body", ALU_D, merge([box((xc - el / 2 + 0.04 + (el - 0.08) * (i + 0.5) / 8, 0, AT / 2 + 0.002), ((el - 0.08) / 8 - 0.02, AW - 0.06, 0.003)) for i in range(8)]))
-        m.add("antenna-back-rib", "body", ALU_D, merge([box((xc, s * (AW / 2 - 0.03), -AT / 2 - 0.01), (el - 0.04, 0.02, 0.02)) for s in (-1, 1)]))
+        m.add("antenna-back-rib", "body", ALU_D, merge([box((xc, s * (AW / 2 - 0.03), -AT / 2 - 0.01), (el - 0.05, 0.02, 0.02)) for s in (-1, 1)]))
     m.add("hinge", "body", DARK, merge([box((-AL / 2 + el * k, s * 0.14, -AT / 2), (0.03, 0.05, 0.03)) for k in (1, 2, 3, 4) for s in (-1, 1)]))
     # THE BUS behind the middle element, in gold blanket, its top face a dark radiator, a star tracker, a magnetorquer
     bc = V(0, 0.02, -AT / 2 - 0.3)

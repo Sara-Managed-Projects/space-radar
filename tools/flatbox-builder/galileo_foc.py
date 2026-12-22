@@ -44,7 +44,7 @@ def build():
         m.add("unit", "body", WHITE, merge([box((sx * (BX / 2 + 0.05), y, z), (0.09, 0.14, 0.12)) for y, z in ((0.25, -0.35), (-0.45, 0.38), (1.05, -0.3))]))
     # the clock end (Galileo's +X, the app's -Y): a pale radiator panel with seams; the far face (-Z): the separation ring
     m.add("clock-radiator", "body", SILVER, box((0, -BY / 2 - 0.025, 0), (BX * 0.86, 0.02, BZ * 0.8)))
-    m.add("clock-seam", "body", GREY, lib.seams_on_face((0, -BY / 2 - 0.036, 0), (0, -1, 0), (1, 0, 0), BX * 0.86, BZ * 0.8, 3, 2, width=0.015, lift=0.0))
+    m.add("clock-seam", "body", GREY, lib.seams_on_face((0, -BY / 2 - 0.036, 0), (0, -1, 0), (1, 0, 0), BX * 0.86 - 0.01, BZ * 0.8 - 0.01, 3, 2, width=0.015, lift=0.0))
     m.add("sep-ring", "body", GREY, torus((0, 0, -zf - 0.03), (0, 0, 1), 0.4, 0.025, 28, 5))
     # --- the Earth face: the navigation antenna, gold rings packed edge to edge on a twelve-sided plate, overhanging the box
     fz = zf + 0.03
@@ -58,17 +58,17 @@ def build():
             y = j * pitch * 0.866
             if x * x + y * y > 0.62 ** 2:
                 continue
-            p = ca + V(x, y, 0.052)
+            p = ca + V(x, y, 0.058)   # 8 mm proud of the plate; the hole fills the ring's middle in the ring's own plane, no overlap
             rings.append(disc(p, (0, 0, 1), 0.07, 12, r_in=0.032))
-            holes.append(disc(p - V(0, 0, 0.001), (0, 0, 1), 0.033, 8))
+            holes.append(disc(p, (0, 0, 1), 0.031, 8))
     m.add("nav-ring", "body", GOLD, merge(rings))
     m.add("nav-ring-hole", "body", COPPER, merge(holes))
     # the laser retroreflector (a grey honeycomb plate) and two white Earth sensors beside the antenna, toward -Y
     rp = V(0.3, -1.05, fz)
-    m.add("lrr-plate", "body", "#6C737E", box(rp + V(0, 0, 0.02), (0.34, 0.3, 0.04)))
+    m.add("lrr-plate", "body", "#6C737E", box(rp + V(0, 0, 0.02), (0.34, 0.3, 0.04), faces="xXyYZ"))
     m.add("lrr-cells", "body", SILVER, hex_cells(rp + V(0, 0, 0.042), (0, 0, 1), (1, 0, 0), 0.15, 0.05, 0.008, shape=lambda x, y: abs(x) < 0.15 and abs(y) < 0.13))
     for x in (-0.35, -0.12):
-        m.add("earth-sensor", "body", WHITE, box((x, -1.05, fz + 0.07), (0.16, 0.14, 0.14)))
+        m.add("earth-sensor", "body", WHITE, box((x, -1.05, fz + 0.07), (0.16, 0.14, 0.14), faces="xXyYZ"))
         m.add("earth-sensor-eye", "body", DARK, frustum((x, -1.05, fz + 0.14), (x, -1.05, fz + 0.18), 0.03, 0.04, 8, caps=False))
     # the far end (+Y): the white disc on its post among five gold ribbed helices (the search-and-rescue antenna)
     hc = V(0.0, 0.85, fz)

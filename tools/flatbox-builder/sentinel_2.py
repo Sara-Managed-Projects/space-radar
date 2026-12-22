@@ -36,8 +36,8 @@ def build():
     bs = (W, YB1 - YB0, ZBE - ZS)
     ic = V(0, (YI0 + YI1) / 2, (ZS + ZIE) / 2)
     isz = (W - 0.1, YI1 - YI0, ZIE - ZS)
-    m.add("structure", "body", DARK, box(bc, (bs[0] - 0.02, bs[1] - 0.02, bs[2] - 0.02)))
-    m.add("structure", "body", DARK, box(ic, (isz[0] - 0.02, isz[1] - 0.02, isz[2] - 0.02)))
+    m.add("structure", "body", DARK, box(bc + V(0, 0.025, 0), (bs[0] - 0.07, bs[1] - 0.07, bs[2] - 0.07)))  # 35 mm inside the blanket; its open +Y face where it was
+    m.add("structure", "body", DARK, box(ic, (isz[0] - 0.07, isz[1] - 0.07, isz[2] - 0.07)))
     # gold blanket on both boxes: the bus taped in panels, the instrument more deeply rumpled (it is in the photographs)
     blanket_box(m, "blanket", bc, bs, FOIL_GOLD, faces="xXzZy", seed=3, cut=0.22, crinkle=0.014)
     blanket_box(m, "blanket", ic, isz, FOIL_GOLD, faces="xXzZyY", seed=5, cut=0.18, crinkle=0.022)
@@ -59,10 +59,10 @@ def build():
     # the instrument's -X side: the calibration-diffuser door, a shallow dark box
     m.add("cal-door", "body", DARK, box((-isz[0] / 2 - 0.03, yc + 0.15, 0.3), (0.05, 0.6, 0.7)))
     # THE BUS: the wide perforated radiator on the side away from the wing, in a frame, with its holes as a field of rows
-    rx = -W / 2 - 0.02
+    rx = -W / 2 - 0.045   # on the blanket's folds, not in them
     m.add("radiator", "body", MESH, box((rx, (YB0 + YB1) / 2 + 0.1, 0.05), (0.02, 1.5, 1.55)))
     m.add("radiator-frame", "body", GREY, merge([box((rx - 0.005, (YB0 + YB1) / 2 + 0.1 + s * 0.76, 0.05), (0.02, 0.03, 1.6)) for s in (-1, 1)] +
-                                                [box((rx - 0.005, (YB0 + YB1) / 2 + 0.1, 0.05 + s * 0.79), (0.02, 1.55, 0.03)) for s in (-1, 1)]))
+                                                [box((rx - 0.005, (YB0 + YB1) / 2 + 0.1, 0.05 + s * 0.79), (0.02, 1.52, 0.03)) for s in (-1, 1)]))
     m.add("radiator-holes", "body", GREY, merge([box((rx - 0.012, (YB0 + YB1) / 2 + 0.1, 0.05 - 0.7 + 1.4 * k / 9), (0.004, 1.4, 0.012)) for k in range(10)]))
     # the bus's Earth face: the X-band spiral antenna (a gold disc in rings), the S-band cone, two boxes, the GNSS patch
     ac = V(0.35, YB0 + 0.6, ZBE + 0.02)

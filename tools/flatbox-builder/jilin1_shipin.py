@@ -41,19 +41,15 @@ def build():
         m.add("blue-panels", "body", BLUE, merge(t))
     # the cell face on +Y: olive board, yellow edge, 9 x 11 cells with a notch at the Earth end
     c = V(0, BY / 2 + 0.008, 0)
-    m.add("cell-board", "body", OLIVE, box(c, (BX + 0.02, 0.012, BZ + 0.02)))
-    m.add("cell-edge", "body", YELLOW, merge([box(c + V(sx * (BX / 2 + 0.012), 0, 0), (0.012, 0.016, BZ + 0.04)) for sx in (-1, 1)] +
-                                             [box(c + V(0, 0, sz * (BZ / 2 + 0.012)), (BX + 0.04, 0.016, 0.012)) for sz in (-1, 1)]))
-    t = []
-    for i in range(9):
-        for j in range(11):
-            x, z = -BX / 2 + 0.05 + i * (BX - 0.1) / 8, -BZ / 2 + 0.05 + j * (BZ - 0.1) / 10
-            if j == 10 and 3 <= i <= 4:
-                continue  # the notch
-            if (i, j) in ((4, 5), (4, 6)):
-                continue  # the bare strip in the middle
-            t.append(grid((x, BY / 2 + 0.0145, z), (-1, 0, 0), (0, 0, 1), 0.082, 0.072))
-    m.add("solar-panel", "solar-panel", CELL, merge(t))
+    m.add("cell-board", "body", OLIVE, box(c, (BX + 0.02, 0.012, BZ + 0.02), faces="xXyzZ"))
+    m.add("cell-edge", "body", YELLOW, merge([box(c + V(sx * (BX / 2 + 0.012), 0, 0), (0.012, 0.024, BZ + 0.04)) for sx in (-1, 1)] +
+                                             [box(c + V(0, 0, sz * (BZ / 2 + 0.012)), (BX + 0.04, 0.024, 0.012)) for sz in (-1, 1)]))
+    # the board's outer face itself, cut into the 9 x 11 cells (flib.flush_cells): the notch at the Earth end and the bare strip in the middle
+    # are cells left bare in the board's olive, nothing laid on the board
+    ce, ln, bd = flush_cells(c + V(0, 0.006, 0), (-1, 0, 0), (0, 0, 1), BX + 0.02, BZ + 0.02, (9, 11), 0.008, 0.02,
+                             skip={(4, 10), (5, 10), (4, 5), (4, 6)})
+    m.add("solar-panel", "solar-panel", CELL, ce)
+    m.add("cell-board", "body", OLIVE, merge([ln, bd]))
     # the Earth end (+Z): a dark plate, the telescope's broad barrel with bands and a white end ring, the second barrel, the fins
     e = BZ / 2
     m.add("earth-plate", "body", DARK, box((0, 0, e + 0.005), (BX - 0.02, BY - 0.02, 0.01)))

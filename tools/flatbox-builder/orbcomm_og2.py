@@ -46,7 +46,7 @@ def build():
     m.add("y-face", "body", "#C9A24A", box((0, -BY / 2, 0), (BX, 0.01, BZ)))
     m.add("radiator", "body", WHITE, box((0.03, -BY / 2 - 0.009, -0.02), (0.44, 0.008, 0.40)))
     m.add("radiator-frame", "body", GREY, box((0.03, -BY / 2 - 0.007, -0.02), (0.48, 0.006, 0.44), faces="y"))
-    m.add("port", "body", DARK, disc((0.12, -BY / 2 - 0.011, 0.08), (0, -1, 0), 0.018, 12))
+    m.add("port", "body", DARK, disc((0.12, -BY / 2 - 0.018, 0.08), (0, -1, 0), 0.018, 12))
     # grey fittings at the corners (the separation interface, sensors) and the yellow-gold edge brackets
     m.add("corner-fittings", "body", GREY, merge([box((sx * (BX / 2 - 0.04), sy * (BY / 2 - 0.04), sz * (BZ / 2 + 0.012)), (0.07, 0.07, 0.024))
                                                  for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]))

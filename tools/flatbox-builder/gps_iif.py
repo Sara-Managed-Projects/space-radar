@@ -30,14 +30,14 @@ def build():
     m = Model("gps-iif")
     zf = BZ / 2
     # --- the box: a dark core in gold-to-amber blanket, each face taped panels in three tones
-    m.add("structure", "body", DARK, box((0, 0, 0), (BX - 0.02, BY - 0.02, BZ - 0.02)))
+    m.add("structure", "body", DARK, box((0, 0, 0), (BX - 0.07, BY - 0.07, BZ - 0.07)))  # 35 mm inside the blanket
     tones = (FOIL_GOLD[0], FOIL_GOLD[1], FOIL_AMBER[2])
     blanket_box(m, "blanket", (0, 0, 0), (BX, BY, BZ), tones, faces="xXyY", seed=3, cut=0.2, crinkle=0.016, panels=None)
     # the far face: a white radiator with seams; white trim along the far edges; white units on the upper corners
     m.add("radiator", "body", WHITE, box((0, 0, -zf - 0.01), (BX, BY, 0.02)))
-    m.add("radiator-seam", "body", GREY, lib.seams_on_face((0, 0, -zf - 0.02), (0, 0, -1), (1, 0, 0), BX, BY, 3, 4, width=0.02, lift=0.0))
-    trim = [box((0, sy * (BY / 2 + 0.012), -zf + 0.08), (BX + 0.03, 0.03, 0.16)) for sy in (-1, 1)]
-    trim += [box((sx * (BX / 2 + 0.012), 0, -zf + 0.08), (0.03, BY + 0.03, 0.16)) for sx in (-1, 1)]
+    m.add("radiator-seam", "body", GREY, lib.seams_on_face((0, 0, -zf - 0.022), (0, 0, -1), (1, 0, 0), BX - 0.01, BY - 0.01, 3, 4, width=0.02, lift=0.0))
+    trim = [box((0, sy * (BY / 2 + 0.03), -zf + 0.08), (BX + 0.06, 0.04, 0.16)) for sy in (-1, 1)]  # standing proud of the blanket's folds
+    trim += [box((sx * (BX / 2 + 0.03), 0, -zf + 0.08), (0.04, BY + 0.06, 0.16)) for sx in (-1, 1)]
     m.add("trim", "body", WHITE, merge(trim))
     m.add("corner-unit", "body", WHITE, merge([box((sx * (BX / 2 - 0.25), sy * (BY / 2 + 0.08), -zf + 0.35), (0.22, 0.14, 0.2)) for sx, sy in ((-1, 1), (1, 1), (-1, -1))]))
     m.add("corner-unit-face", "body", DARK, merge([box((sx * (BX / 2 - 0.25), sy * (BY / 2 + 0.152), -zf + 0.35), (0.12, 0.01, 0.1)) for sx, sy in ((-1, 1), (1, 1), (-1, -1))]))
@@ -53,14 +53,14 @@ def build():
     fz = zf + 0.02
     h = 0.32
     frame = []
-    oct_r = 0.95
+    oct_r = 0.97
     pts = [V(oct_r * math.cos(math.radians(22.5 + 45 * k)), oct_r * math.sin(math.radians(22.5 + 45 * k)), 0) for k in range(8)]
     for k in range(8):
         a, b = pts[k], pts[(k + 1) % 8]
         for zz in (fz + 0.02, fz + h):
             frame.append(rod(a + V(0, 0, zz), b + V(0, 0, zz), 0.03, 4))
-        frame.append(rod(a + V(0, 0, fz), a + V(0, 0, fz + h), 0.035, 4))
-        frame.append(rod(a + V(0, 0, fz), b + V(0, 0, fz + h), 0.018, 4))
+        frame.append(rod(a + V(0, 0, fz + 0.015), a + V(0, 0, fz + h), 0.035, 4))
+        frame.append(rod(a + V(0, 0, fz + 0.015), b + V(0, 0, fz + h), 0.018, 4))
     m.add("antenna-frame", "body", "#3A3F48", merge(frame))
     m.add("antenna-plate", "body", "#6C737E", prism((0, 0, fz), (0, 0, 1), 8, 1.8, 0.03, start=(1, 0, 0)))
     # twelve helices: four inner at 22.5 + 90k from +Y, eight outer between them (ESA's numbers for the inner ones; the radii ours)
@@ -71,7 +71,7 @@ def build():
         a = math.radians(45 * k)
         helix(m, (0.72 * math.sin(a), 0.72 * math.cos(a), fz + 0.03), (0, 0, 1), 0.36, 0.045)
     # the long antenna at the middle, a white box at the deck's corner, two Earth sensors
-    m.add("mast", "body", GREY, frustum((0, 0, fz), (0, 0, fz + 1.05), 0.03, 0.012, 8))
+    m.add("mast", "body", GREY, frustum((0, 0, fz + 0.015), (0, 0, fz + 1.05), 0.03, 0.012, 8))
     m.add("mast-tip", "body", RADOME, frustum((0, 0, fz + 0.75), (0, 0, fz + 1.1), 0.05, 0.0, 8, caps=False))
     m.add("lband-box", "body", WHITE, box((BX / 2 - 0.2, -BY / 2 + 0.22, fz + 0.12), (0.3, 0.3, 0.24)))
     m.add("lband-face", "body", "#6C737E", box((BX / 2 - 0.2, -BY / 2 + 0.22, fz + 0.245), (0.22, 0.22, 0.01)))

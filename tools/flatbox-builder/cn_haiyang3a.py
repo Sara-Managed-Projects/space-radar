@@ -27,9 +27,9 @@ def build():
     blanket(m, "foil-top", V(0, 0, zt + 0.012), (1, 0, 0), (0, 1, 0), BX, BY, FOIL_GOLD, seed=4, cut=0.2, crinkle=0.016)
     # the payload stack: a lower block with a gridded radiator face, an upper block, a side plate, the round-ended turret
     foil_block(m, "stack-lower", V(0.05, 0.0, zt + 0.25), (1.2, 1.1, 0.5), FOIL_GOLD, faces="xXyYZ", seed=11, panels=(1, 1))
-    plate_panel(m, "grid-face", V(0.05, -0.57, zt + 0.25), (1.0, 0.02, 0.4), LIGHT, GREY, ribs=8, axis=0)
+    plate_panel(m, "grid-face", V(0.05, -0.61, zt + 0.25), (1.0, 0.02, 0.4), LIGHT, GREY, ribs=8, axis=0)
     foil_block(m, "stack-upper", V(-0.1, 0.1, zt + 0.7), (0.8, 0.75, 0.4), FOIL_SILVER, faces="xXyYZ", seed=13, panels=(1, 1))
-    plate_panel(m, "grid-face", V(-0.1, -0.29, zt + 0.7), (0.65, 0.02, 0.32), LIGHT, GREY, ribs=6, axis=0)
+    plate_panel(m, "grid-face", V(-0.1, -0.325, zt + 0.7), (0.65, 0.02, 0.32), LIGHT, GREY, ribs=6, axis=0)
     m.add("side-plate", "body", WHITE, box(V(0.62, 0.15, zt + 0.75), (0.03, 0.6, 0.5)))
     m.add("turret", "body", LIGHT, frustum(V(-0.3, 0.25, zt + 0.9), V(-0.3, 0.25, zt + 1.15), 0.16, 0.16, 16))
     m.add("turret-cap", "body", WHITE, frustum(V(-0.3, 0.25, zt + 1.15), V(-0.3, 0.25, zt + 1.22), 0.16, 0.1, 16))

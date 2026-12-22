@@ -44,15 +44,18 @@ def build():
     # the two cell panels on +/-Y: a dark substrate, cells in a 10 x 8 grid with two bare strips, cells on +Y and -Y
     for s in (-1, 1):
         c = V(0, s * (BY / 2 + 0.012), 0)
-        m.add("panel", "body", DARK, box(c, (BX - 0.04, 0.016, BZ - 0.04)))
-        t = []
-        for i in range(10):
-            for j in range(8):
-                if i == 4:
-                    continue
-                t.append(grid(c + V(-0.44 + i * 0.098, s * 0.0095, -0.33 + j * 0.094), V(-s, 0, 0), V(0, 0, 1), 0.088, 0.084))
-        m.add("solar-panel", "solar-panel", CELL, merge(t))
-        m.add("panel-strip", "body", "#8E959F", box(c + V(-0.44 + 4 * 0.098, s * 0.009, 0), (0.05, 0.004, BZ - 0.06)))
+        m.add("panel", "body", DARK, box(c, (BX - 0.04, 0.016, BZ - 0.04), faces="xXyzZ" if s > 0 else "xXYzZ"))
+        # the outer face itself cut into the cells, the dark lines between them and the bare strip (flib.flush_field): no layers
+        f, W, H = c + V(0, s * 0.008, 0), BX - 0.04, BZ - 0.04
+        p = W / 10
+        cells, dark = [], []
+        for x0, x1, nu in ((-W / 2, -W / 2 + 4 * p, 4), (-W / 2 + 5 * p, W / 2, 5)):
+            ce, st = flush_field(f + V((x0 + x1) / 2, 0, 0), V(-s, 0, 0), V(0, 0, 1), x1 - x0, H, nu, 8, margin=0.005, gap=0.01)
+            cells.append(ce)
+            dark.append(st)
+        m.add("solar-panel", "solar-panel", CELL, merge(cells))
+        m.add("panel", "body", DARK, merge(dark))
+        m.add("panel-strip", "body", "#8E959F", grid(f + V(-W / 2 + 4.5 * p, 0, 0), V(-s, 0, 0), V(0, 0, 1), p, H))
         m.add("panel-clamps", "body", ALU, merge([box(c + V(x, s * 0.012, z), (0.04, 0.012, 0.03)) for x in (-0.44, 0.44) for z in (-0.34, 0.34)]))
     # the dispenser bank on the sky face (-Z): six boxes, gold and silver doors with hinges and a dark latch
     for i in range(3):

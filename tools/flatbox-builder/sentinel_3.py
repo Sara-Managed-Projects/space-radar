@@ -33,12 +33,12 @@ BLACKS = ("#2C2E33", "#36383D", "#26282C")   # black blanket, a little lifted so
 
 def build():
     m = Model("sentinel-3")
-    m.add("structure", "body", DARK, box((0, 0, 0), (WX - 0.02, LY - 0.02, DZ - 0.02)))
+    m.add("structure", "body", DARK, box((0, 0, 0), (WX - 0.07, LY - 0.07, DZ - 0.07)))  # 35 mm inside the blanket
     blanket_box(m, "blanket", (0, 0, 0), (WX, LY, DZ), BLACKS, faces="xXyYzZ", seed=13, cut=0.22, crinkle=0.016)
     fz = ZE + 0.02
     # THE ALTIMETER: the 1.2 m dish in silver blanket at the bottom of the Earth face, its feed on three struts
     dc = V(0.1, Y0 + 0.75, fz + 0.06)
-    m.add("sral-mount", "body", DARK, frustum(dc - V(0, 0, 0.06), dc, 0.25, 0.2, 16))
+    m.add("sral-mount", "body", DARK, frustum(dc - V(0, 0, 0.09), dc, 0.25, 0.2, 16, caps=False))  # its foot in the box, its top under the dish
     m.add("sral-dish", "foil", SILVER, dish(dc, (0, 0, 1), 0.6, 0.21, seg=28, rim=0.02))
     feed = dc + V(0, 0, 0.21 + 0.43 - 0.21)
     m.add("sral-feed", "body", GREY, frustum(feed, feed + V(0, 0, -0.14), 0.05, 0.08, 12))
@@ -79,13 +79,13 @@ def build():
     m.add("mwr", "foil", GOLDR, dish(mc + V(0, 0.08, 0.15), n, 0.3, 0.06, seg=22))
     m.add("mwr-feed", "body", WHITE, merge([frustum(mc + V(-0.1 + 0.2 * k, -0.15, 0.1), mc + V(-0.1 + 0.2 * k, -0.05, 0.2), 0.03, 0.05, 8) for k in range(2)]))
     # THE SIDE AWAY FROM THE WING: six pale radiator tiles in a frame
-    rx = -WX / 2 - 0.02
+    rx = -WX / 2 - 0.045   # on the blanket's folds, not in them
     tiles = [box((rx, -1.0 + 1.0 * j, -0.5 + 1.0 * i), (0.02, 0.9, 0.9)) for i in range(2) for j in range(3)]
     m.add("radiator", "body", "#DADDE0", merge(tiles))
     m.add("radiator-frame", "body", GREY, merge([box((rx - 0.004, -1.5 + 1.0 * j, 0), (0.02, 0.04, 1.95)) for j in range(4)] +
                                                 [box((rx - 0.004, 0, -1.0 + 1.0 * i), (0.02, 3.0, 0.04)) for i in range(3)]))
     # THE SKY FACE: a radiator, two star trackers, the GNSS patches
-    m.add("sky-radiator", "body", "#DADDE0", box((-0.3, 0.6, ZS - 0.02), (1.1, 1.4, 0.02)))
+    m.add("sky-radiator", "body", "#DADDE0", box((-0.3, 0.6, ZS - 0.045), (1.1, 1.4, 0.02)))
     tracker(m, (0.55, 1.2, ZS - 0.01), (0.3, 0.3, -1), up=(0, 1, 0))
     tracker(m, (0.7, 0.6, ZS - 0.01), (0.4, -0.2, -1), up=(0, 1, 0))
     m.add("gnss", "body", WHITE, merge([frustum((x, Y0 + 0.4, ZS - 0.02), (x, Y0 + 0.4, ZS - 0.07), 0.07, 0.06, 12) for x in (-0.5, 0.5)]))

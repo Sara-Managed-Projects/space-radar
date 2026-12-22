@@ -53,20 +53,20 @@ def build():
     # THE SERVICE MODULE in pale gold panels, a copper wrap at its middle; THE PAYLOAD MODULE in copper-amber blanket
     hex_faces(m, "service-blanket", Z0, ZM, FOIL_GOLD, 3)
     hex_faces(m, "payload-blanket", ZM, Z1, FOIL_AMBER, 11, crinkle=0.026)
-    m.add("joint-band", "body", "#5A3A24", prism((0, 0, ZM - 0.04), (0, 0, 1), 6, AF + 0.05, 0.08, start=(1, 0, 0)))
+    m.add("joint-band", "body", "#5A3A24", prism((0, 0, ZM - 0.04), (0, 0, 1), 6, AF + 0.14, 0.08, start=(1, 0, 0)))  # proud of both blankets' folds
     # the end decks: the far end grey with the launch ring, the Earth end in amber blanket
     m.add("far-deck", "body", GREY, prism((0, 0, Z0 - 0.02), (0, 0, 1), 6, AF + 0.01, 0.02, start=(1, 0, 0)))
     blanket(m, "end-blanket", (0, 0, Z1 + 0.012), (1, 0, 0), (0, 1, 0), AF * 0.95, AF * 0.8, FOIL_AMBER, seed=41, cut=0.18, crinkle=0.02, panels=(2, 1))
     # white radiators on the payload module's faces (the photographs: pale plates in the copper), each framed, the service module's two
     for k, z, w, h in ((1, 1.9, 0.6, 0.8), (2, 1.85, 0.55, 0.7), (4, 1.9, 0.6, 0.8), (5, 0.55, 0.6, 0.6), (2, 0.55, 0.6, 0.6)):
-        c, n, u = face(k, z, 0.03)
+        c, n, u = face(k, z, 0.08)   # on the blanket's folds, not in them
         R = np.column_stack([u, V(0, 0, 1), n])
         m.add("radiator", "body", WHITE, box(c, (w, h, 0.015), R))
         m.add("radiator-frame", "body", GREY, merge([box(c + u * s * w / 2 + n * 0.005, (0.025, h + 0.02, 0.015), R) for s in (-1, 1)] +
-                                                    [box(c + V(0, 0, s * h / 2) + n * 0.005, (w, 0.025, 0.015), R) for s in (-1, 1)]))
+                                                    [box(c + V(0, 0, s * h / 2) + n * 0.005, (w + 0.02, 0.025, 0.015), R) for s in (-1, 1)]))
     # yellow-gold radiators on the service module (the STM's yellow windows), and the thin copper wraps round its edges
     for k in (1, 4):
-        c, n, u = face(k, 0.55, 0.03)
+        c, n, u = face(k, 0.55, 0.07)
         R = np.column_stack([u, V(0, 0, 1), n])
         m.add("window", "body", "#D8B840", box(c, (0.5, 0.7, 0.012), R))
     # star trackers on the Earth end, looking away from the antenna; a GPS patch and a laser retro-reflector
@@ -74,7 +74,7 @@ def build():
     tracker(m, (-0.1, 0.5, Z1 + 0.02), (0.3, 0.6, 1), up=(1, 0, 0))
     m.add("gps", "body", WHITE, merge([frustum((x, -0.1, Z1 + 0.02), (x, -0.1, Z1 + 0.07), 0.07, 0.06, 12) for x in (0.3, 0.55)]))
     m.add("lrr", "body", GREY, frustum((0.1, 0.45, Z1 + 0.02), (0.1, 0.45, Z1 + 0.08), 0.06, 0.06, 8))
-    m.add("lrr-cubes", "mirror", "#1A2230", disc((0.1, 0.45, Z1 + 0.081), (0, 0, 1), 0.05, 8))
+    m.add("lrr-cubes", "mirror", "#1A2230", disc((0.1, 0.45, Z1 + 0.086), (0, 0, 1), 0.05, 8))
     # THE FAR END: the launch ring and flange, four thrusters, the tank's dome
     m.add("launch-ring", "body", SAR, frustum((0, 0, Z0 - 0.02), (0, 0, Z0 - 0.17), 0.5, 0.48, 30, caps=False))
     m.add("launch-ring-flange", "body", GREY, disc((0, 0, Z0 - 0.17), (0, 0, -1), 0.53, 30, r_in=0.44))
@@ -112,8 +112,8 @@ def build():
         c = base + n * 0.25 + V(0, -0.35, 0)
         m.add("xband-mast", "body", GREY, rod(base + V(0, -0.35, 0), c, 0.02, 6))
         ax = V(0, -1, 0)
-        m.add("xband-disc", "foil", FOIL_GOLD[2], disc(c + ax * 0.02, ax, 0.17, 20))
-        m.add("xband-rings", "body", "#8A6A3A", merge([disc(c + ax * 0.023, ax, r, 20, r_in=r - 0.01) for r in (0.05, 0.09, 0.13)]))
+        m.add("xband-disc", "foil", FOIL_GOLD[2], disc(c + ax * 0.03, ax, 0.17, 20))
+        m.add("xband-rings", "body", "#8A6A3A", merge([disc(c + ax * 0.036, ax, r, 20, r_in=r - 0.01) for r in (0.05, 0.09, 0.13)]))
         sp = []
         for k in range(24):
             a = 2 * math.pi * k / 24

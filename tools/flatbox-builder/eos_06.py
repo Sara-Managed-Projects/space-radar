@@ -33,11 +33,11 @@ def build():
     m.add("structure", "body", DARK, box(bc, (BX - 0.02, BY - 0.02, BZ - 0.02)))
     blanket_box(m, "blanket", bc, (BX, BY, BZ), FOIL_GOLD, faces="xXyYzZ", seed=11, cut=0.2, crinkle=0.02)
     # the platform's white radiator panels: two on -Y, one on +Y, each in a grey frame (ISRO's photograph: white plates on the gold)
-    for (y, x, w, h) in ((-BY / 2 - 0.03, -0.35, 0.55, 0.7), (-BY / 2 - 0.03, 0.4, 0.4, 0.75), (BY / 2 + 0.03, 0.1, 0.9, 0.6)):
+    for (y, x, w, h) in ((-BY / 2 - 0.065, -0.35, 0.55, 0.7), (-BY / 2 - 0.065, 0.4, 0.4, 0.75), (BY / 2 + 0.065, 0.1, 0.9, 0.6)):  # on the folds
         m.add("radiator", "body", WHITE, box((x, y, BZ / 2 + 0.05), (w, 0.02, h)))
         s = 1 if y > 0 else -1
         m.add("radiator-frame", "body", GREY, merge([box((x + k * w / 2, y + s * 0.006, BZ / 2 + 0.05), (0.025, 0.02, h + 0.02)) for k in (-1, 1)] +
-                                                    [box((x, y + s * 0.006, BZ / 2 + 0.05 + k * h / 2), (w, 0.02, 0.025)) for k in (-1, 1)]))
+                                                    [box((x, y + s * 0.006, BZ / 2 + 0.05 + k * h / 2), (w + 0.02, 0.02, 0.025)) for k in (-1, 1)]))
     # -X SIDE: the long white horn standing up beside the wing root, flared at its foot, the white disc antenna low down
     hx = -BX / 2 - 0.12
     m.add("horn", "body", WHITE, frustum((hx, -0.35, 0.15), (hx, -0.35, 0.85), 0.08, 0.07, 12))
@@ -63,19 +63,19 @@ def build():
     m.add("strut", "body", GREY, merge([rod((sx * 0.8, sy * 0.7, BZ), (sx * 0.55, sy * 0.5, ZD - 0.05), 0.02, 6) for sx in (-1, 1) for sy in (-1, 1)]))
     dc = V(0, -0.05, ZD - 0.025)
     m.add("deck", "body", "#D8DADC", box(dc, (BX + 0.1, BY - 0.2, 0.05)))
-    blanket(m, "deck-blanket", dc + V(0, 0, 0.03), (1, 0, 0), (0, 1, 0), BX + 0.1, BY - 0.2, FOIL_GOLD, seed=4, cut=0.2, crinkle=0.012, panels=(2, 2))
+    blanket(m, "deck-blanket", dc + V(0, 0, 0.04), (1, 0, 0), (0, 1, 0), BX + 0.1, BY - 0.2, FOIL_GOLD, seed=4, cut=0.2, crinkle=0.012, panels=(2, 2))
     # ON THE DECK. The colour camera's block (OCM-3) at -X: a gold box, its finned black radiator on the outer side, two dark
     # apertures looking down to the Earth (+Z here is the Earth: they look up the deck's normal)
     oc = V(-0.55, -0.35, ZD + 0.27)
     blanket_box(m, "ocm", oc, (0.75, 0.75, 0.5), FOIL_GOLD, faces="XyYZ", seed=21, cut=0.15, crinkle=0.022, panels=(1, 1))
-    m.add("ocm-core", "body", DARK, box(oc, (0.73, 0.73, 0.48)))
+    m.add("ocm-core", "body", DARK, box(oc + V(-0.015, 0, -0.005), (0.70, 0.68, 0.47)))  # 30-50 mm inside the blanket
     m.add("ocm-fin-plate", "body", FIN, box((oc[0] - 0.39, oc[1], oc[2]), (0.03, 0.72, 0.46)))
     m.add("ocm-fins", "body", "#2A2D33", merge([box((oc[0] - 0.46, oc[1], oc[2] - 0.2 + 0.4 * k / 6), (0.12, 0.7, 0.018)) for k in range(7)]))
     m.add("ocm-aperture", "body", "#0B0D10", merge([frustum(oc + V(dx, 0.1, 0.26), oc + V(dx, 0.1, 0.34), 0.08, 0.09, 14, caps=False) for dx in (-0.15, 0.15)]))
     m.add("ocm-lens", "mirror", "#1A2230", merge([disc(oc + V(dx, 0.1, 0.262), (0, 0, 1), 0.075, 14) for dx in (-0.15, 0.15)]))
     # the sea-surface radiometer's box (SSTM) and the two star trackers beside the camera
     blanket_box(m, "sstm", (-0.45, 0.4, ZD + 0.15), (0.45, 0.35, 0.3), FOIL_GOLD, faces="xXyYZ", seed=27, cut=0.12, crinkle=0.02, panels=(1, 1))
-    m.add("sstm-port", "body", "#0B0D10", box((-0.45, 0.4, ZD + 0.31), (0.2, 0.14, 0.01)))
+    m.add("sstm-port", "body", "#0B0D10", box((-0.45, 0.4, ZD + 0.335), (0.2, 0.14, 0.03)))  # proud of the folds
     tracker(m, (0.15, -0.65, ZD + 0.03), (0.2, -0.4, 1), up=(1, 0, 0))
     tracker(m, (0.4, -0.65, ZD + 0.03), (-0.2, -0.4, 1), up=(1, 0, 0))
     # the tall white radiator at the +X edge of the deck, standing up in its frame, ribbed

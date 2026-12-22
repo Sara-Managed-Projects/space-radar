@@ -22,7 +22,11 @@ NOZ = "#6E6458"
 
 def foil_block(m, label, c, size, tones, faces="xXyYzZ", seed=1, core=DARK, cut=0.16, crinkle=0.018, panels=(1, 1)):
     """An instrument or equipment box in blanket on the named faces, over a dark core."""
-    m.add(label + "-core", "body", core, box(c, tuple(s - 0.02 for s in size)))
+    # the core stands 40 mm inside each face that is in blanket (the folds never reach it) and 10 mm inside each bare face, as before
+    c = V(c)
+    lo = [-s / 2 + (0.04 if f in faces else 0.01) for s, f in zip(size, "xyz")]
+    hi = [s / 2 - (0.04 if f in faces else 0.01) for s, f in zip(size, "XYZ")]
+    m.add(label + "-core", "body", core, box(c + V([(a + b) / 2 for a, b in zip(lo, hi)]), tuple(b - a for a, b in zip(lo, hi))))
     blanket_box(m, label, c, size, tones, faces=faces, seed=seed, cut=cut, crinkle=crinkle, panels=panels)
 
 
@@ -68,8 +72,8 @@ def slotted_panel(m, label, c, u, v, su, sv, slots, colour="#EDEEEA", slot_col="
     m.add(label, "body", colour, box(c, (su, sv, thick), R))
     m.add(label + "-slot", "body", slot_col, merge([box(c + v * (-sv / 2 + sv * (k + 0.5) / slots) + n * (thick / 2 + 0.003), (su * 0.94, 0.018, 0.006), R)
                                                     for k in range(slots)]))
-    m.add(label + "-rim", "body", rim, merge([box(c + v * s * sv / 2, (su, 0.03, thick + 0.02), R) for s in (-1, 1)] +
-                                             [box(c + u * s * su / 2, (0.03, sv, thick + 0.02), R) for s in (-1, 1)]))
+    m.add(label + "-rim", "body", rim, merge([box(c + v * s * sv / 2, (su + 0.03, 0.03, thick + 0.02), R) for s in (-1, 1)] +
+                                             [box(c + u * s * su / 2, (0.03, sv - 0.03, thick + 0.02), R) for s in (-1, 1)]))  # overlapping corners: no end on the plate's faces
 
 
 def offset_reflector(m, label, vertex, axis, r, depth, colour=WHITE, back=LIGHT, seg=24, squash=1.0):

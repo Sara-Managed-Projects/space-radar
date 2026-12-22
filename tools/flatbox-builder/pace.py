@@ -34,12 +34,12 @@ def build():
     blanket_box(m, "blanket", bc, bs, FOIL_SILVER, faces="xXyYz", seed=7, cut=0.2, crinkle=0.02)
     # white radiator plates on +X (the photographs: tall white plates on one side), in grey frames
     for y, z, w, h in ((-0.35, -0.2, 0.5, 1.4), (0.3, -0.45, 0.45, 0.9), (0.3, 0.35, 0.45, 0.45)):
-        x = B / 2 + 0.02
+        x = B / 2 + 0.045   # on the blanket's folds, not in them
         m.add("radiator", "body", WHITE, box((x, y, z), (0.015, w, h)))
         m.add("radiator-frame", "body", GREY, merge([box((x + 0.004, y + s * w / 2, z), (0.015, 0.02, h + 0.02)) for s in (-1, 1)] +
-                                                    [box((x + 0.004, y, z + s * h / 2), (0.015, w, 0.02)) for s in (-1, 1)]))
+                                                    [box((x + 0.004, y, z + s * h / 2), (0.015, w + 0.02, 0.02)) for s in (-1, 1)]))
     # small boxes and sensors on +X near the top: two sun sensors, the GNSS boxes
-    m.add("sensor-box", "foil", FOIL_SILVER[2], merge([box((B / 2 + 0.06, y, 0.55), (0.1, 0.18, 0.14)) for y in (-0.55, 0.55)]))
+    m.add("sensor-box", "foil", FOIL_SILVER[2], merge([box((B / 2 + 0.1, y, 0.55), (0.1, 0.18, 0.14)) for y in (-0.55, 0.55)]))
     m.add("sun-sensor", "body", "#2E3238", merge([box((B / 2 + 0.12, y, 0.55), (0.02, 0.08, 0.06)) for y in (-0.55, 0.55)]))
     # -Y: THE KA-BAND DISH on its arm low on the side, white, looking out; the arm's hinge and a boxed drive
     hb = V(-0.25, -B / 2 - 0.02, ZB0 + 0.55)
@@ -77,9 +77,9 @@ def build():
     blanket_box(m, "sca", oc + V(osz[0] / 2 + 0.12, -0.25, 0.1), (0.24, 0.3, 0.3), FOIL_GOLD, faces="xXyYZ", seed=41, cut=0.12, crinkle=0.018, panels=(1, 1))
     # THE POLARIMETERS on the Earth deck's corners: HARP2 a small box with its wide-angle lens, SPEXone a box with two eyes
     m.add("harp2", "foil", FOIL_SILVER[1], box((0.55, -0.6, ZB1 + 0.18), (0.22, 0.22, 0.24)))
-    m.add("harp2-lens", "mirror", "#1A2230", disc((0.55, -0.6, ZB1 + 0.301), (0, 0, 1), 0.07, 14))
+    m.add("harp2-lens", "mirror", "#1A2230", disc((0.55, -0.6, ZB1 + 0.306), (0, 0, 1), 0.07, 14))
     m.add("spexone", "foil", FOIL_BLACK[1], box((0.55, -0.15, ZB1 + 0.15), (0.2, 0.28, 0.18)))
-    m.add("spexone-eyes", "mirror", "#1A2230", merge([disc((0.55, y, ZB1 + 0.241), (0, 0, 1), 0.035, 10) for y in (-0.22, -0.08)]))
+    m.add("spexone-eyes", "mirror", "#1A2230", merge([disc((0.55, y, ZB1 + 0.246), (0, 0, 1), 0.035, 10) for y in (-0.22, -0.08)]))
     # the star trackers on the deck, looking away from the shield
     tracker(m, (-0.6, -0.62, ZB1 + 0.06), (-0.3, -0.6, 1), up=(1, 0, 0))
     tracker(m, (-0.35, -0.68, ZB1 + 0.06), (0.3, -0.6, 1), up=(1, 0, 0))
@@ -89,8 +89,8 @@ def build():
     za, zb = ZB1 - 0.1, ZT + 0.05
     for x in (-0.55, 0.55):
         m.add("shield-wall", "body", WHITE, plate([(x, y0, za), (x, y0, zb), (x, y1, zb)], 0.02, n=(1, 0, 0)))
-        m.add("shield-brace", "body", "#2E3238", rod((x, y0 + 0.02, za + 0.05), (x, y1 - 0.05, zb - 0.04), 0.015, 5))
-    m.add("shield-top", "body", WHITE, box((0, (y0 + y1) / 2, zb), (1.12, y1 - y0, 0.02)))
+        m.add("shield-brace", "body", "#2E3238", rod((x * 1.055, y0 + 0.02, za + 0.05), (x * 1.055, y1 - 0.05, zb - 0.04), 0.015, 5))  # outside the wall
+    m.add("shield-top", "body", WHITE, box((0, (y0 + y1) / 2, zb), (1.1, y1 - y0, 0.02)))
     flo = unit(V(0, y1 - y0, zb - za))
     m.add("shield-floor", "body", "#C7CCD2", box((0, (y0 + y1) / 2, (za + zb) / 2), (1.1, np.linalg.norm([y1 - y0, zb - za]), 0.015),
                                                    np.column_stack([V(1, 0, 0), flo, np.cross(V(1, 0, 0), flo)])))
