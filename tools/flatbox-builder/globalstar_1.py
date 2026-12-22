@@ -7,12 +7,11 @@ PUBLISHED: Starsem's 'Globalstar launch kit' (May 2007, starsem.com/news/images/
 two solar arrays, and a boom-mounted magnetometer', about 450 kg, the body of aluminium honeycomb, trapezoidal so that several fit
 under one fairing, five hydrazine thrusters, sun and Earth sensors, 1,100 W from two sun-tracking arrays, the antennas 'mounted on the
 Earth deck, which is the larger of the two rectangular faces', C-band antennas for the gateways and L- and S-band phased arrays for
-the users. Gunter's Space Page (globalstar.htm): LS-400 bus, 450 kg wet, the payload antennas phased arrays on the body. McDowell's
-GCAT (CC BY 4.0): body 1.5 and 0.6 m, span 12 m, 'Box + 2 Pan'.
+the users. McDowell's GCAT (CC BY 4.0): body 1.5 and 0.6 m, span 12 m, 'Box + 2 Pan'.
 READ OFF PICTURES, LOOKED AT ONLY: the launch kit's clean-room photograph (a 2007 spare in Starsem's PPF, seen end-on): the body a
 trapezoid in section, the wide face up, all in gold-orange blanket with a few small white squares on the end face, the folded wings
 lying flat against the two sloping sides; its photograph of the spares on the dispenser: a white hexagonal array on the wide face,
-the wings' frames folded over it; Starsem's and Gunter's maker painting (the same picture): a white and orange body, a long thin boom
+the wings' frames folded over it; Starsem's maker painting in the launch kit: a white and orange body, a long thin boom
 off one top corner with a small red head, each wing on a big white frame that narrows to the body (a 'D' of flat bars) and four
 dark panels; the first-generation painting in Ilcev's article (Microwave Journal, Oct 2022, fig. 4a): on the Earth deck two
 hexagonal arrays side by side across the wings, one white with small round horns at its corners, one black in a white surround,

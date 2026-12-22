@@ -126,8 +126,6 @@ hawkeye360-defiant
 defiant-bus
 orbcomm-og2
 geesat
-dmc3
-blacksky-gen3
 superview-neo1
 superview-neo2
 superview-neo3
@@ -273,11 +271,8 @@ cbas
 espasat
 sda-t1tl-lockheed
 sda-t1tl-northrop
-worldview-legion
 strela-3
 rassvet-3
-globalstar-3
-globalstar-1
 emka
 plazma-a
 oko-us-k

@@ -2,11 +2,12 @@
 
 Metres, the app's axes for a satellite: the telescope to the Earth (+Z), the bus on the sky end above it.
 
-PUBLISHED (Gunter's Space Page, UK-DMC 3; SSTL): SSTL-300 S1 bus, 447 kg; 1 m panchromatic and 4 m multispectral imager; body-mounted
-solar cells.
-READ OFF A PICTURE, LOOKED AT ONLY (SSTL's rendition as Gunter's Space Page prints it; not free, in no file): a six-sided bus with cells
-on its upright faces and silver frames at its ends; the telescope's long barrel wrapped in crinkled gold blanket, its dark round mouth at
-the far end; two small thruster pods on the barrel and small fittings round the bus's lower rim.
+PUBLISHED (SSTL's DMC3/TripleSat mission page, read 2026-12-22): three SSTL-300S1 platforms, 1 metre imagery, 45 degree off-pointing,
+440 kg, launched 10 July 2015 on PSLV from Sriharikota.
+READ OFF A PICTURE, LOOKED AT ONLY (SSTL's own photograph of the three flight craft in its clean room, on the same page; all rights
+reserved; nothing of it is in the file; redrawn 22 Dec 2026 to cite it instead of a copy on a site whose terms forbid reuse): the bus
+with dark cells on its upright faces in silver frames; the telescope's long barrel standing on it, wrapped in crinkled gold blanket, white
+tabs round its open end; small fittings round the bus's rim where the barrel meets it.
 OURS (not published): every size: the bus's 0.62 m corner radius and 0.75 m height, the barrel's 0.36 m radius and 1.1 m length.
 The barrel's crinkle is drawn as a ring of facets in three gold tones, not as a blanket box.
 No coplanar layers: each cell face is cut flush (flib.flush_cells) and the bus's own core sits behind it.
