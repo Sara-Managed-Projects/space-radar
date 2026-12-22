@@ -43,8 +43,9 @@ export const FAMILIES = [
   ['centispace-2', 'CentiSpace', 'dimensions', 0, '1ca8 1 1 1 1 1 1 1 1 1 4g5 1 1 1 1 1 1 1 1 1 xz 1 1 1 1 1 1 1c'],
   // the second pass: 25 Tianqi (50 kg series)
   ['tianqi', 'Tianqi (50 kg series)', 'dimensions', 0, '11d6 786 1 1 1 1mq 1 1 1 zn 1 1 1 wf 1 1 1 1ay 1 1 1 2mv 1 1 1'],
-  // the second pass: 5 Jilin-1 Shipin
-  ['jilin1-shipin', 'Jilin-1 Shipin', 'dimensions', 0, 'x72 1 1 3r 1'],
+  // the second pass: 5 Jilin-1 Shipin; the twentieth adds LINGQIAO VIDEO A and B (2015), GCAT's Jilin-1 Shipin 1 and 2: JL-1 bus, 95 kg,
+  // 1.5 m by 1.0 m, as Shipin 4
+  ['jilin1-shipin', 'Jilin-1 Shipin', 'dimensions', 0, 'vlr 1 1la 1 1 3r 1'],
   // the third pass: 4 SuperView Neo-1
   ['superview-neo1', 'SuperView Neo-1', 'dimensions', 0, '14dc 2 8c3 1'],
   // the third pass: 6 SuperView Neo-2 (radar)
@@ -470,8 +471,9 @@ export const FAMILIES = [
   ['yunhai-2', 'Yunhai-2', 'renders', 0, 'xvp 1 1 1 1 2 but 1 1 1 1 1'],
   // GCAT bus NX-1 maker DFHZ for all ten; Gunter zhongzi.htm lists 1-01..1-05 and 2-01..2-05 as one series by DFH Satellite Co.
   ['ningxia-1', 'Ningxia-1 (Zhongzi)', 'dimensions', 0, 'yjv 1 1 1 1 39n 1 1 1 1'],
-  // GCAT bus YY-1 for all nine; Gunter yunyao-1-18.htm lists the whole Yunyao-1 series as one design
-  ['yunyao-1', 'Yunyao-1', 'dimensions', 0, '19c6 1 1 3jc 1 1 1 1 1'],
+  // GCAT bus YY-1 for all nine; Gunter yunyao-1-18.htm lists the whole Yunyao-1 series as one design. The twentieth pass adds 2024-105C
+  // and 2024-105E (GCAT's Zhangjiang Gaoke and Yunyao-1 26, both YY-1 bus, 50 kg, as the rest of the launch)
+  ['yunyao-1', 'Yunyao-1', 'dimensions', 0, '19c6 1 1 w7 2 2n3 1 1 1 1 1'],
   // GCAT 2025-103E = Beiyou-2/Tianyi-45, 2025-103F = Beiyou-3/Tianyi-46; Spacety's note: twin craft with the same payloads, photographed side by side
   ['tianyi-45-bupt', 'Tianyi-45 / Tianyi-46 (BUPT-2, BUPT-3)', 'dimensions', 0, '1df8 1'],
   // GCAT: 2B and 2C both made by Zhejiang University (ZJUNI), 30 kg, 0.3 m, same row values; 2A has another maker and size (held)
@@ -675,6 +677,17 @@ export const FAMILIES = [
   // the public catalogue names say only that these objects belong to a Yaogan launch; GCAT has no entry for them, so the form makes no claim on maker, size or role
   ['yaogan-military-form', 'a Chinese military satellite', 'form', 1, '261r 1 1 1 1 2 3i 1 1 6d 1 1 3d 1 1 1 1 1'],
   // models/cn-gov (familyroutes): end
+  // models-families-20: begin -- forge #174, the families' twentieth pass: numbers onto files that draw their design or their kind
+  // Roscosmos's Kanopus-V-IK (2017), the infrared craft of the Kanopus-V series on the same VNIIEM bus (GCAT: 'Kanopus', as Kanopus-V 3 to 6);
+  // its cameras differ (registry row kanopus-v), so it wears the series' file as the kind of thing (generic), not as its own
+  ['kanopus-v', 'a Kanopus-V series satellite', 'dimensions', 1, 'x1l'],
+  // JAY-C, JAY-D1, JAY-D2 (2025; GCAT: UTIAS, SFL's 'Defiant' bus, 35 kg): the HawkEye 360 DEFIANT shape under a name that does not claim the
+  // operator (defiant-bus.glb, a copy of hawkeye360-defiant.glb), as the kind of thing
+  ['defiant-bus', "a craft on SFL's DEFIANT bus", 'dimensions', 1, '1ccp 3 1'],
+  // EMISAT (2019; GCAT: ISRO, SSB-2 bus, 436 kg, the size of HySIS): HySIS's shape under a name that does not claim the mission (ims2-bus.glb,
+  // a copy of hysis.glb), as the kind of thing
+  ['ims2-bus', "a satellite on ISRO's IMS-2 bus", 'renders', 1, 'y0e'],
+  // models-families-20: end
 ];
 
 // collection D3 (models/layers-1, 21 Dec 2026): SPENT STAGES BY CATALOGUE NUMBER, the same form with a sixth field, 1: the route is a rocket

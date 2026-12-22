@@ -741,7 +741,14 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     check(got && got.file === file && got.made === 'dimensions' && got.axes === 'app' && !got.generic, `${name} (${norad}) wears ${file}, made: 'dimensions', as itself: ${JSON.stringify(got)}`);
   }
   // the craft that share a name or a bus but are not these files
-  for (const [norad, name, file, klass] of [[42825, 'KANOPUS-V-IK', 'kanopus-v.glb'], [29228, 'RESURS-DK 1', 'resurs-p.glb'], [28649, 'IRS-P5 (CARTOSAT-1)', 'cartosat-2.glb'], [44804, 'CARTOSAT-3', 'cartosat-2.glb'],
+  // KANOPUS-V-IK (other cameras, same bus) may wear the series' file only as the kind of thing (generic; the families' twentieth pass)
+  // the families' twentieth pass: renamed generic copies, each as the kind of thing
+  for (const [norad, name, file] of [[62668, 'JAY-C', 'defiant-bus.glb'], [44078, 'EMISAT', 'ims2-bus.glb'], [42825, 'KANOPUS-V-IK', 'kanopus-v.glb']]) {
+    const got = sat6(norad, name);
+    check(got && got.file === file && !!got.generic && /^an? /.test(got.name), `${name} (${norad}) wears ${file} as generic, named as a kind: ${JSON.stringify(got)}`);
+  }
+  { const ik = sat6(42825, 'KANOPUS-V-IK'); check(!ik || ik.file !== 'kanopus-v.glb' || !!ik.generic, `KANOPUS-V-IK (42825) wears kanopus-v.glb only as generic: ${JSON.stringify(ik)}`); }
+  for (const [norad, name, file, klass] of [[29228, 'RESURS-DK 1', 'resurs-p.glb'], [28649, 'IRS-P5 (CARTOSAT-1)', 'cartosat-2.glb'], [44804, 'CARTOSAT-3', 'cartosat-2.glb'],
     [29268, 'ARIRANG-2 (KOMPSAT-2)', 'kompsat-3.glb'], [43823, 'GEO-KOMPSAT-2A', 'kompsat-3.glb'], [99010, 'CBERS 4 DEB', 'cbers-4.glb', 'debris'], [99011, 'RESURS-P 4 R/B', 'resurs-p.glb', 'rocket'],
     [35931, 'OCEANSAT-2', 'resourcesat-2.glb'], [35931, 'OCEANSAT-2', 'eos-06.glb'], [54361, 'EOS-6 (OCEANSAT-3)', 'resourcesat-2.glb'], [37387, 'RESOURCESAT-2', 'eos-06.glb']]) {
     const got = sat6(norad, name, klass || 'satellite');
