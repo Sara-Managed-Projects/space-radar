@@ -1013,8 +1013,10 @@ export const COPY = {
       "render": "外形根据艺术渲染图建成；比例是近似的",
       "dimensions": "外形根据已公布的尺寸和图片建成；细节做了简化",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "外形根据已公布的尺寸和制造商的渲染图建成；细节为估计"
+      "renders": "外形根据已公布的尺寸和制造商的渲染图建成；细节为估计",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "示意外形；此物体没有公开的图片"
     },
     "objectWas": {
       "hitomi": "画的是 2016 年 2 月发射时完整的样子；五周后它解体了，这里追踪的是它没有太阳能板的主体",
@@ -8466,4 +8468,11 @@ COPY.stageKey = {
     "typed": "星系，按类型着色：暖色、白色、蓝色",
     "inferred": "距离是推断而非测量的星系"
   }
+};
+
+// models/layers-3: what of a small body's shape was measured (copy/en.later.js objectSeenLater), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.objectSeenLater = {
+  "phoebe": "形状由卡西尼号 2004 年 6 月飞掠时拍摄的照片构建；这里简化后的版本只显示几公里大小的地形，更细的看不到；卡西尼号没拍到的部分是拟合出来的，不是照片",
+  "pallas": "形状由甚大望远镜的自适应光学从地球上拍摄的照片构建，并按它的亮度变化拟合：大陨石坑看得到，更细的细节看不到",
+  "convex": "形状按它自转时的亮度变化拟合，并非拍摄：这是凸形拟合，所以它可能有的凹陷都没有画出，尺寸按测量值缩放"
 };

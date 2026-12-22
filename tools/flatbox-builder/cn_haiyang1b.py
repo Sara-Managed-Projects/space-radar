@@ -24,7 +24,7 @@ RED = "#A8322B"
 def build():
     m = Model(FILE_ID)
     zt = BZ / 2
-    m.add("structure", "body", DARK, box(V(0, 0, 0), (BX - 0.03, BY - 0.03, BZ - 0.03)))
+    m.add("structure", "body", DARK, box(V(0, 0, 0), (BX - 0.06, BY - 0.06, BZ - 0.06)))
     blanket_box(m, "foil", V(0, 0, 0), (BX, BY, BZ), FOIL_SILVER, faces="xXyYzZ", seed=3, cut=0.16, crinkle=0.014, panels=(2, 2))
     # the Earth face: COCTS's scan window (a dark slot with a hood), CZI's two dark windows, a white sensor block, a small gold box
     m.add("cocts", "body", LIGHT, box(V(-0.2, 0.15, zt + 0.08), (0.45, 0.35, 0.16)))
@@ -38,7 +38,7 @@ def build():
     # the far end: adapter, thrusters, the S-band patch
     adapter_ring(m, V(0, 0, -BZ / 2 - 0.01), (0, 0, -1), r=0.3, depth=0.06)
     thruster_cones(m, [V(sx * 0.45, sy * 0.4, -BZ / 2) for sx in (-1, 1) for sy in (-1, 1)], (0, 0, -1), r=0.025, length=0.06)
-    m.add("cyan-dot", "body", "#4FB3C4", disc(V(0.15, -BY / 2 - 0.02, -0.35), (0, -1, 0), 0.04, 10))
+    m.add("cyan-dot", "body", "#4FB3C4", disc(V(0.15, -BY / 2 - 0.035, -0.35), (0, -1, 0), 0.04, 10))
     # THE WINGS: three panels a side on an arm, the red harness running out along the arm
     for s in (-1, 1):
         x0 = s * BX / 2

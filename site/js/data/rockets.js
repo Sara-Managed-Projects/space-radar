@@ -1212,6 +1212,145 @@ export const ROCKETS = [
     ]
   },
   {
+    "id": "long-march-4b",
+    "display": "Long March 4B",
+    "match": {
+      "full_name": [
+        "Long March 4B"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 44.1,
+    "core_dia_m": 3.35,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing"
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 4,
+      "pattern": "quad"
+    },
+    "stage1_len_m": 27.91,
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-4b-launch",
+    "model_names": [
+      "Long March 4B"
+    ]
+  },
+  {
+    "id": "long-march-6a",
+    "display": "Long March 6A",
+    "match": {
+      "full_name": [
+        "Long March 6A"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 50.0,
+    "core_dia_m": 3.35,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 4.2
+    },
+    "boosters": {
+      "shape": "solid_slim",
+      "count": 4,
+      "dia_m": 2.0,
+      "len_m": 15.1
+    },
+    "engines": {
+      "count": 2,
+      "pattern": "twin"
+    },
+    "stage1_len_m": 30.5,
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-6a-launch",
+    "model_names": [
+      "Long March 6A"
+    ]
+  },
+  {
+    "id": "long-march-6c",
+    "display": "Long March 6C",
+    "match": {
+      "full_name": [
+        "Long March 6C"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 43.0,
+    "core_dia_m": 3.35,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 3.35
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 2,
+      "pattern": "twin"
+    },
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-6c-launch",
+    "model_names": [
+      "Long March 6C"
+    ]
+  },
+  {
+    "id": "long-march-12",
+    "display": "Long March 12",
+    "match": {
+      "full_name": [
+        "Long March 12"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 62.0,
+    "core_dia_m": 3.8,
+    "taper": "hammerhead",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 5.2
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 4,
+      "pattern": "quad"
+    },
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-12-launch",
+    "model_names": [
+      "Long March 12"
+    ]
+  },
+  {
     "id": "long-march-2f",
     "display": "Long March 2F",
     "match": {
@@ -1236,8 +1375,15 @@ export const ROCKETS = [
       "count": 4,
       "pattern": "quad"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-2f-launch",
+    "model_names": [
+      "Long March 2F/G"
+    ]
   },
   {
     "id": "long-march-5",
@@ -1329,8 +1475,15 @@ export const ROCKETS = [
       "count": 2,
       "pattern": "twin"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-8a-launch",
+    "model_names": [
+      "Long March 8A"
+    ]
   },
   {
     "id": "long-march-10",

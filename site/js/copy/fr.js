@@ -1127,8 +1127,10 @@ export const COPY = {
       "render": "forme construite d’après une vue d’artiste ; proportions approximatives",
       "dimensions": "forme construite à partir de dimensions et d’images publiées ; détails simplifiés",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "forme construite à partir de dimensions publiées et de vues du constructeur ; détails estimés"
+      "renders": "forme construite à partir de dimensions publiées et de vues du constructeur ; détails estimés",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "forme illustrative ; aucune image publique de cet objet"
     },
     "objectWas": {
       "hitomi": "montré entier, tel qu’il a été lancé en février 2016 ; il s’est brisé cinq semaines plus tard, et ce qui est suivi ici est son corps principal sans les panneaux solaires",
@@ -8564,4 +8566,11 @@ COPY.stageKey = {
     "typed": "Galaxie, colorée selon son type : chaude, blanche, bleue",
     "inferred": "Galaxie à distance déduite, non mesurée"
   }
+};
+
+// models/layers-3: what of a small body's shape was measured (copy/en.later.js objectSeenLater), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.objectSeenLater = {
+  "phoebe": "la forme est construite à partir des images de Cassini lors de son survol de juin 2004 ; cette version, simplifiée ici, montre des reliefs de quelques kilomètres et rien de plus fin, et la partie que Cassini n’a pas vue vient de l’ajustement, pas d’une photo",
+  "pallas": "la forme est construite à partir d’images prises depuis la Terre avec l’optique adaptative du Very Large Telescope et ajustée à ses variations d’éclat : ses grands cratères sont vus, ses détails plus fins ne le sont pas",
+  "convex": "la forme est ajustée à ses variations d’éclat pendant qu’il tourne, pas photographiée : c’est un ajustement convexe, donc aucun creux éventuel n’est dessiné, à l’échelle de sa taille mesurée"
 };
