@@ -93,9 +93,18 @@ check(H.blendScale(0, early, 0.3) === early && H.blendScale(trueS, 0, 0.3) === t
   check(square.side === 'centre', 'as before, round a square as tall as the stack: no side fits, so centred over it');
   check(U.besideWidth({ x: 195 }, 150, vw) === 0, 'no side worth wrapping to: 0, placed as before');
   check(U.tagPlacement(px, 40, tag, 1440, 900).x === U.tagPlacement(px, { w: 40, h: 40 }, tag, 1440, 900).x, 'a square box as a number or as { w, h }: the same');
+  // On a phone openArea reads the Back button (left) and the top bar's icons (right) as rails: beside the middle the whole width counts.
+  const railed = { left: 94, top: 110, right: 280, bottom: 440 };
+  check(U.besideWidth(px, stack.w / 2, vw, U.LEADER_PX, U.EDGE_PX, railed) === 0, 'within the railed area no side is free (look run 50935864029)');
+  const wide = { left: 0, right: vw, top: railed.top, bottom: railed.bottom };
+  check(U.besideWidth(px, stack.w / 2, vw, U.LEADER_PX, U.EDGE_PX, wide) === wrap, 'the whole width beside the middle: the same wrap');
+  const panelsHere = [{ left: 14, top: 116, right: 94, bottom: 160 }, { left: 0, top: 440, right: 390, bottom: 844 }];
+  check(!U.underPanel(p, wrapped, panelsHere), 'and that place is under no panel');
+  check(U.underPanel({ x: 20, y: 120 }, wrapped, panelsHere), 'a place under the Back button is seen as under it');
   const hsrc = read('site/js/ui/hud.js');
+  check(/if \(!place \|\| place\.side === 'centre' \|\| underPanel\(place, tagSize, panels\)\) place = tagPlacement\(px, stack \|\| \(framing \? side : 0\)/.test(hsrc), 'not beside it: placed as before');
   check(/if \(pad\) _p\.addScaledVector\(cam\.up, lift\);/.test(hsrc) && hsrc.indexOf('if (pad) _p.addScaledVector') < hsrc.indexOf('_view.copy(_p)'), 'the box and the tag from the stack middle, before the projection');
-  check(/tagPlacement\(px, stack \|\| \(framing \? side : 0\)/.test(hsrc), 'the tag placed round the drawn stack');
+  check(/place = stack \? tagPlacement\(px, stack, tagSize, vw, vh, LEADER_PX, EDGE_PX, wide\) : null;/.test(hsrc), 'the tag placed round the drawn stack');
   check(/\.sr-tag\[data-wrap\] \{[^}]*white-space: normal;/.test(read('site/css/ui.css')), 'the stylesheet lets a wrapped tag wrap');
 }
 

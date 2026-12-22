@@ -100,6 +100,12 @@ export function besideWidth(px, halfX, vw, leader = LEADER_PX, margin = EDGE_PX,
   return free >= TAG_BESIDE_MIN_PX ? free : 0;
 }
 
+/** Does a tag at `place` (its top left) of `size` overlap any of the `panels`' boxes? Pure. */
+export function underPanel(place, size, panels) {
+  const r = place.x + size.w, b = place.y + size.h;
+  return (panels || []).some((k) => place.x < k.right && r > k.left && place.y < k.bottom && b > k.top);
+}
+
 /**
  * Where the tag goes (req 3): up and to the right of the box by preference, flipped left when it
  * would leave the right edge and down when it would leave the top. `area` is the part of the view
@@ -376,6 +382,7 @@ export function createHud(ctx, host) {
   let vh = 0;
   let mode = 'off';               // 'off' | 'on' (reticle and tag) | 'chevron'
   let area = null;                // the view less the panels, refreshed at 4 Hz
+  let panels = [];                // the panels' boxes themselves, at the same 4 Hz (a launch's tag beside its stack)
   let last = {};                  // what the last frame drew, for state() and the probes
   const shown = new Map();        // node -> is it shown, so a class is written only on a change
   const cache = new Map();        // node -> last transform string / class values
@@ -523,7 +530,8 @@ export function createHud(ctx, host) {
   function slow(tMs) {
     const t0 = performance.now();
     // Read before anything below writes: the rects cost one layout only if something else dirtied it.
-    area = openArea(panelRects(), vw, vh);
+    panels = panelRects();
+    area = openArea(panels, vw, vh);
     spheres = occluders();
     velOk = false;
     if (sel.klass !== 'world' && !(ctx.systems && ctx.systems.active && ctx.systems.drawnPositionOf(sel.id))) {
@@ -695,10 +703,14 @@ export function createHud(ctx, host) {
       const f = cam.projectionMatrix.elements[5];
       const stack = pad ? { w: projectedDiameterPx(pad.halfW, dist, f, vh), h: projectedDiameterPx(pad.halfH, dist, f, vh) } : null;
       // Wrapped to the free side's width when it would not fit there whole; all three lines kept (the last is the honesty line).
-      const wrap = stack ? besideWidth(px, stack.w / 2, vw, LEADER_PX, EDGE_PX, area) : 0;
+      // On a phone the Back button and the top bar's icons hug the edges and read as rails (openArea), which left no side
+      // beside a centred stack: beside its middle the whole width counts, and the place is kept only if it is under no panel.
+      const wide = stack && area ? { left: 0, right: vw, top: area.top, bottom: area.bottom } : area;
+      const wrap = stack ? besideWidth(px, stack.w / 2, vw, LEADER_PX, EDGE_PX, wide) : 0;
       const cap = wrap ? `${wrap}px` : '';
       if (tag.style.maxWidth !== cap) { tag.style.maxWidth = cap; tag.toggleAttribute('data-wrap', !!wrap); measureTag = true; }
-      place = tagPlacement(px, stack || (framing ? side : 0), tagSize, vw, vh, LEADER_PX, EDGE_PX, area);
+      place = stack ? tagPlacement(px, stack, tagSize, vw, vh, LEADER_PX, EDGE_PX, wide) : null;
+      if (!place || place.side === 'centre' || underPanel(place, tagSize, panels)) place = tagPlacement(px, stack || (framing ? side : 0), tagSize, vw, vh, LEADER_PX, EDGE_PX, area);
       setData(tag, 'side', place.side);
       setData(tag, 'vert', place.vert);
       setTransform(tag, `translate3d(${place.x.toFixed(1)}px, ${place.y.toFixed(1)}px, 0)`);
