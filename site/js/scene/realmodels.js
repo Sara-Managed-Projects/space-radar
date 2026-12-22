@@ -272,15 +272,6 @@ const FAM = (file, base, pre, rows) => Object.fromEntries(rows.map(([n, c]) => [
 // models-families-1: end
 // models-families-3: begin
 // What the routes of the families' third pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
-const SVNEO1 = { colour: 'satellite', name: 'SuperView Neo-1', made: 'dimensions', axes: 'app' };
-const SVNEO2 = { colour: 'satellite', name: 'SuperView Neo-2 (radar)', made: 'dimensions', axes: 'app' };
-const SVNEO3 = { colour: 'satellite', name: 'SuperView Neo-3', made: 'dimensions', axes: 'app' };
-const PIESATA = { colour: 'satellite', name: 'PIESAT (master)', made: 'dimensions', axes: 'app' };
-const PIESATB = { colour: 'satellite', name: 'PIESAT (auxiliary)', made: 'dimensions', axes: 'app' };
-const JLGF03 = { colour: 'satellite', name: 'Jilin-1 Gaofen-03', made: 'dimensions', axes: 'app' };
-const JLGF02 = { colour: 'satellite', name: 'Jilin-1 Gaofen-02', made: 'dimensions', axes: 'app' };
-const JLKF01 = { colour: 'satellite', name: 'Jilin-1 Kuanfu-01', made: 'dimensions', axes: 'app' };
-const JLKF02 = { colour: 'satellite', name: 'Jilin-1 Kuanfu-02', made: 'dimensions', axes: 'app' };
 // models-families-3: end
 // models-families-4: begin
 // What the routes of the families' fourth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
@@ -412,21 +403,8 @@ export const REAL_MODELS = {
     101385: { file: 'qps-sar.glb', ...QPS_SAR, catalogue: 'QPS-SAR-19 (YAMATSUMI-II)' }, // 2026-258A
     // b200-m3-mid: end
     // models-families-1: begin
-    ...FAM('hawkeye360-defiant.glb', HAWK360, 'HAWK-', [[47502, '2C'], [47505, '2A'], [47508, '2B'], [48931, '3B'], [48948, '3C'], [48957, '3A'], [52754, '5C'], [52756, '5B'], [52757, '5A'], [55324, '6B'], [55326, '6C'], [55327, '6A'], [56191, '7A'], [56193, '7B'], [56200, '7C'], [59443, '8A'], [59445, '8B'], [59446, '9A'], [59448, '9C'], [59449, '8C'], [59450, '9B'], [60540, '10A'], [60545, '10B'], [60575, '10C'], [62379, '11B'], [62381, '11C'], [62382, '11A'], [64621, '12C'], [64622, '12B'], [64623, '12A'], [67392, '13A'], [67393, '13C'], [67396, '13B'], [68436, '14B'], [68441, '14C'], [68448, '14A'], [101119, '15A'], [101120, '15B'], [101121, '15C'], [101144, '16C'], [101145, '16B'], [101146, '16A']]),
-    ...FAM('grus-1.glb', GRUS1, 'GRUS-1', [[43890, 'A'], [47933, 'C'], [47934, 'B'], [47935, 'E'], [47936, 'D']]),
-    ...FAM('grus-3.glb', GRUS3, 'GRUS-3', [[64579, 'ALPHA'], [69878, 'G'], [69885, 'A'], [69891, 'C'], [69894, 'F'], [69898, 'E'], [69918, 'B'], [69919, 'D']]),
-    ...FAM('orbcomm-og2.glb', OG2, 'ORBCOMM FM1', [[40086, '09'], [41182, '10'], [41183, '18'], [41184, '12'], [41185, '13'], [41187, '08'], [41188, '17'], [41189, '16']]),
     // models-families-1: end
     // models-families-3: begin
-    ...FAM('superview-neo1.glb', SVNEO1, 'SUPERVIEW NEO-1 0', [[52320, '1'], [52322, '2'], [63125, '3'], [63126, '4']]),
-    ...FAM('superview-neo2.glb', SVNEO2, 'SUPERVIEW NEO-2 0', [[53128, '1'], [53130, '2'], [62079, '3'], [62080, '4'], [68377, '5'], [68378, '6']]),
-    ...FAM('superview-neo3.glb', SVNEO3, 'SUPERVIEW NEO-3 0', [[59510, '1'], [63208, '2']]),
-    ...FAM('piesat-1a.glb', PIESATA, 'PIESAT-', [[56153, '1 A'], [61869, '2 A'], [62333, '2 09'], [100749, '2 13']]),
-    ...FAM('piesat-1b.glb', PIESATB, 'PIESAT-', [[56154, '1 B'], [56155, '1 C'], [56156, '1 D'], [61870, '2 B'], [61871, '2 C'], [61872, '2 D'], [62334, '2 10'], [62335, '2 11'], [62336, '2 12'], [100750, '2 14'], [100751, '2 15'], [100752, '2 16']]),
-    ...FAM('jilin1-gf03.glb', JLGF03, 'JILIN-1 GAOFEN ', [[44312, '3A'], [54251, '03D08'], [54252, '03D51'], [54253, '03D53'], [54255, '03D52'], [54690, '03D50'], [54692, '03D47'], [54694, '03D49'], [54695, '03D48']]),
-    ...FAM('jilin1-gf02.glb', JLGF02, 'JILIN-1 GAOFEN 2', [[44777, 'A'], [44836, 'B'], [49256, 'D'], [49338, 'F']]),
-    ...FAM('jilin1-kuanfu01.glb', JLKF01, 'JILIN-1 KUANFU', [[45016, ' 01'], [49003, '-01B'], [52443, ' 01C']]),
-    ...FAM('jilin1-kuanfu02.glb', JLKF02, 'JILIN-', [[57696, '1 KUANFU 02A'], [61189, '01 KUANFU 02B 1'], [61190, '01 KUANFU 02B 2'], [61191, '01 KUANFU 02B 3'], [61192, '01 KUANFU 02B 4'], [61193, '01 KUANFU 02B 5'], [61194, '01 KUANFU 02B 6']]),
     // models-families-3: end
     // models-families-4: begin
     ...FAM('gaofen-1b.glb', GF1B, 'GAOFEN-1 0', [[43259, '2'], [43260, '3'], [43262, '4']]),
