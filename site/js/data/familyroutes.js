@@ -298,4 +298,12 @@ export const FAMILIES = [
   ['xposat', 'XPoSat', 'dimensions', 0, '19ae'],
   ['eos08', 'EOS-08', 'dimensions', 0, '1ana'],
   // models-families-12: end
+  // models-families-13: begin -- forge #174, the families' thirteenth pass
+  // ESA's and EUMETSAT's Arctic Weather Satellite (OHB Sweden's InnoSat, 2024)
+  ['aws', 'Arctic Weather Satellite', 'renders', 0, '1apr'],
+  // NSPO's FORMOSAT-5 (2017)
+  ['formosat5', 'FORMOSAT-5', 'renders', 0, 'x48'],
+  // Planet's EDDA-1 (2026): GCAT gives it Planet's Pelican bus, the platform planet-pelican.glb draws
+  ['planet-pelican', 'Planet Pelican', 'dimensions', 0, '1h95'],
+  // models-families-13: end
 ];

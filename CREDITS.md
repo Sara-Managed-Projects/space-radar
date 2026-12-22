@@ -1262,6 +1262,17 @@ Every picture was LOOKED AT ONLY; no picture is in any file. They are routed by 
 
 **Credit line:**
 `3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
+### The families' thirteenth pass (2026-12-22, forge #174)
+
+Two new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from published sizes, with the
+renderings below LOOKED AT ONLY for the layout; no picture is in any file. EDDA-1 (GCAT: Planet's Pelican bus) wears `planet-pelican.glb`.
+Routed by catalogue number from `site/js/data/familyroutes.js`.
+
+| File | What | Figures from | Licence |
+|---|---|---|---|
+| `aws.glb` | ESA's Arctic Weather Satellite (OHB Sweden, InnoSat): a gold-blanket box, the radiometer's stepped housing and drum, one two-panel wing | Wikipedia (120 kg); GCAT (CC BY 4.0); ESA's rendering on Wikimedia Commons (CC BY-SA 3.0 IGO), looked at only | figures: facts; the shape is ours |
+| `formosat5.glb` | NSPO's FORMOSAT-5: a gold-blanket octagonal prism, a dark rim at the Earth end, two square panels | Wikipedia (2.8 m by 1.6 m, 475 kg); GCAT (4.5 m span; CC BY 4.0); an artist's concept by Y.-C. Tsai on Wikimedia Commons (CC BY-SA 4.0), looked at only | figures: facts; the shape is ours |
+
 ### The families' twelfth pass (2026-12-22, forge #174)
 
 Two new files for ISRO craft that had no model of their own, built in code (`tools/flatbox-builder/`) at the sizes GCAT publishes, with

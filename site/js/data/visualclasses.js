@@ -563,6 +563,8 @@ export const VISUAL_CLASSES = [
 "theos",
 "xposat",
 "eos08",
+"aws",
+"formosat5",
 "superview-neo1",
 "superview-neo2",
 "superview-neo3",
