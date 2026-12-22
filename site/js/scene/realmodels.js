@@ -1122,6 +1122,7 @@ export const REAL_MODELS = {
     // No `generic:` flag: this is the spacecraft, not a family stand-in. Kosmos 1603 and 1656 are
     // the first two of the family and flew on Proton rather than Zenit-2, which changed how they
     // got up and not what they are.
+    17589: { file: 'tselina2.glb', colour: 'satellite', name: 'a Tselina-2 listening satellite', catalogue: 'COSMOS 1833', generic: true }, // models-milcom-1: the Tselina-2 mass-and-size mock-up of the first Zenit flight (GCAT 'Tselina-2 GVM')
     15333: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1603, a Tselina-2 listening satellite', catalogue: 'COSMOS 1603' },
     15755: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1656, a Tselina-2 listening satellite', catalogue: 'COSMOS 1656' },
     17973: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1844, a Tselina-2 listening satellite', catalogue: 'COSMOS 1844' },
