@@ -56,3 +56,51 @@ def sci_model(fid):
 
 def finish(m, folds=None):
     return palette(m, {**COMMON_FOLDS, **(folds or {})})
+
+
+def truss(m, a, b, w=0.2, bay=0.5, r=0.012, col=SILVER_D, label="truss"):
+    """A triangular lattice boom from a to b: three longerons, a batten triangle at every bay and one diagonal per side per bay."""
+    a, b = np.array(a, float), np.array(b, float)
+    L = float(np.linalg.norm(b - a))
+    d = (b - a) / L
+    u, v = lib.frame(d)
+    rr = w / math.sqrt(3)
+    corners = [rr * (math.cos(t) * u + math.sin(t) * v) for t in (0.0, 2 * math.pi / 3, 4 * math.pi / 3)]
+    n = max(1, int(round(L / bay)))
+    rods = []
+    for c in corners:
+        rods.append(lib.rod(tuple(a + c), tuple(b + c), r * 1.3, 4))
+    for i in range(n + 1):
+        p = a + d * (L * i / n)
+        for k in range(3):
+            rods.append(lib.rod(tuple(p + corners[k]), tuple(p + corners[(k + 1) % 3]), r, 4))
+        if i < n:
+            q = a + d * (L * (i + 1) / n)
+            for k in range(3):
+                rods.append(lib.rod(tuple(p + corners[k]), tuple(q + corners[(k + 1) % 3]), r * 0.8, 4))
+    m.add(label, "body", col, lib.merge(rods))
+
+
+def helix(m, a, b, R, turns, r=0.012, col=GOLD, seg=8, label="helix", R2=None):
+    """A wire helix round the axis a->b, radius R (tapering to R2), made of short rods."""
+    a, b = np.array(a, float), np.array(b, float)
+    L = float(np.linalg.norm(b - a))
+    d = (b - a) / L
+    u, v = lib.frame(d)
+    R2 = R if R2 is None else R2
+    N = int(turns * seg)
+    pts = []
+    for i in range(N + 1):
+        t = i / N
+        ang = 2 * math.pi * turns * t
+        rad = R + (R2 - R) * t
+        pts.append(a + d * (L * t) + rad * (math.cos(ang) * u + math.sin(ang) * v))
+    m.add(label, "body", col, lib.merge([lib.rod(tuple(pts[i]), tuple(pts[i + 1]), r, 4) for i in range(N)]))
+
+
+def pad(m, c, n, u, su, sv, t, col, label, role="foil", crinkle=0.0, seed=0):
+    """A thin plate lying on a surface: its back face is left open and sits on the surface, its front is t proud of it (never in its plane)."""
+    c, n, u = np.array(c, float), unit(V(n)), unit(V(u))
+    v = np.cross(n, u)
+    R = np.column_stack([u, v, n])
+    m.add(label, role, col, lib.box(tuple(c + n * (t / 2)), (su, sv, t), R=R, faces="xXyYZ", crinkle=crinkle, seed=seed, div=0.3 if crinkle else None))
