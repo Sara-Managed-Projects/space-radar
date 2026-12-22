@@ -35,6 +35,11 @@ WHITE = "#E6E9EE"
 DIMS = {  # units -> (x, y, z) in metres
     "1u": (0.1, 0.1, 0.1135), "2u": (0.1, 0.1, 0.227), "3u": (0.1, 0.1, 0.3405),
     "6u": (0.2263, 0.1, 0.366), "12u": (0.2263, 0.2263, 0.366),
+    # smallsat-1 (2026-12-21): the forms McDowell's GCAT names that the specification does not draw. 1.5U is in CDS rev. 14.1 (170.25 mm); 0.5U (56.75 mm) and 16U
+    # (226.3 x 226.3 x 488 mm) are the community figures the cubesat-specs package tabulates (0.2.1, 2026-03-01) and marks as not in the specification; 4U is four 1U pitches (454 mm,
+    # ours); 8U is two by four units, one unit high, as GomSpace's NanoStructure 8U datasheet (2025) draws it, at the 6U's 226.3 mm width and four 1U pitches long (ours).
+    "0.5u": (0.1, 0.1, 0.05675), "1.5u": (0.1, 0.1, 0.17025), "4u": (0.1, 0.1, 0.454),
+    "8u": (0.2263, 0.1, 0.454), "16u": (0.2263, 0.2263, 0.488),
 }
 RW = 0.0085  # rail width, the standard's minimum
 
@@ -53,37 +58,32 @@ def long_faces(m, x, y, z, cell_rows=None):
         if np.dot(np.cross(u, v), n) < 0:
             u, v, su, sv = v, u, sv, su
         inner_u, inner_v = su - 2 * RW - 0.004, sv - 2 * RW - 0.004
-        m.add("pcb", "body", SIDE, lib.grid(c, u, v, inner_u + 0.004, inner_v + 0.004, 1, 1))
         # cells: columns along the short side of 0.042 pitch, rows 0.082 pitch along the long side
         long_is_u = abs(np.dot(u, V(0, 0, 1))) > 0.5
         lng, sht = (inner_u, inner_v) if long_is_u else (inner_v, inner_u)
         ncol = max(1, int(sht // 0.042))
         nrow = max(2, int(lng // 0.082))
-        cl, cs = lng / nrow - 0.004, sht / ncol - 0.004
-        tiles = []
-        for i in range(nrow):
-            for j in range(ncol):
-                a = -lng / 2 + (i + 0.5) * lng / nrow
-                b = -sht / 2 + (j + 0.5) * sht / ncol
-                pu, pv = (a, b) if long_is_u else (b, a)
-                su_, sv_ = (cl, cs) if long_is_u else (cs, cl)
-                tiles.append(lib.grid(c + n * 0.001 + u * pu + v * pv, u, v, su_, sv_, 1, 1))
-        m.add("cells", "solar-panel", CELL, lib.merge(tiles))
+        # ONE FLUSH FACE (smallsat-1 review): the PCB panel cut into cells and the board between them (lib.tiled_face), no cell layer over the board
+        cells_ = (nrow, ncol) if long_is_u else (ncol, nrow)
+        cm, gm = lib.tiled_face(c, u, v, inner_u + 0.004, inner_v + 0.004, cells_, 0.004, border=0.004)
+        m.add("pcb", "body", SIDE, gm)
+        m.add("cells", "solar-panel", CELL, cm)
 
 
 def frame(m, x, y, z):
     """Four rails (8.5 mm square, the standard's minimum), a frame, two end plates."""
-    m.add("frame", "body", SIDE, lib.box((0, 0, 0), (x - 0.002, y - 0.002, z - 0.002)))
+    m.add("frame", "body", SIDE, lib.box((0, 0, 0), (x - 0.02, y - 0.02, z - 0.02)))  # 10 mm inside the faces and end plates, so nothing is coplanar with them
     for ex in (-1, 1):
         for ey in (-1, 1):
             m.add("rail", "body", RAIL, lib.box((ex * (x / 2 - RW / 2), ey * (y / 2 - RW / 2), 0), (RW, RW, z)))
             # the rail ends stand a hair proud: the dispenser's contact
             for ez in (-1, 1):
-                m.add("rail-end", "body", RAIL_D, lib.box((ex * (x / 2 - RW / 2), ey * (y / 2 - RW / 2), ez * (z / 2 + 0.0015)), (RW * 0.9, RW * 0.9, 0.003)))
+                m.add("rail-end", "body", RAIL_D, lib.box((ex * (x / 2 - RW / 2), ey * (y / 2 - RW / 2), ez * (z / 2 + 0.002)), (RW * 0.9, RW * 0.9, 0.004)))
     # the end plates: aluminium, with a recess frame
     for ez in (-1, 1):
         m.add("end-plate", "body", PLATE, lib.grid((0, 0, ez * (z / 2 + 0.0005)), (1, 0, 0) if ez > 0 else (0, 1, 0), (0, 1, 0) if ez > 0 else (1, 0, 0), x - 2 * RW, y - 2 * RW, 1, 1))
-        m.add("end-recess", "body", RAIL_D, lib.torus((0, 0, ez * (z / 2 + 0.002)), (0, 0, 1), min(x, y) * 0.3, 0.0015, 24, 4))
+        # the ring sits ON the plate's plane, half sunk: it crosses the plate at right angles, never grazes it (a grazing ring speckled)
+        m.add("end-recess", "body", RAIL_D, lib.torus((0, 0, ez * (z / 2 + 0.0005)), (0, 0, 1), min(x, y) * 0.3, 0.0015, 24, 4))
 
 
 def fittings(m, x, y, z):
@@ -91,10 +91,13 @@ def fittings(m, x, y, z):
     zt = z / 2
     s = min(x, y)
     m.add("aperture", "body", BLACK, lib.frustum((0, 0, zt), (0, 0, zt + 0.012), s * 0.22, s * 0.2, 20))
-    m.add("aperture-baffle", "body", GREY, lib.frustum((0, 0, zt + 0.012), (0, 0, zt + 0.03), s * 0.21, s * 0.25, 20, caps=False))
-    m.add("aperture-glass", "body", "#243044", lib.disc((0, 0, zt + 0.013), (0, 0, 1), s * 0.19, 20))
+    # the baffle is a wall with two sides: its inside drawn as its own faces turned inward (one-sided, the far wall vanished and the end looked broken)
+    bo = lib.frustum((0, 0, zt + 0.012), (0, 0, zt + 0.03), s * 0.21, s * 0.25, 20, caps=False)
+    bi = lib.frustum((0, 0, zt + 0.012), (0, 0, zt + 0.03), s * 0.21 - 0.0015, s * 0.25 - 0.0015, 20, caps=False)
+    m.add("aperture-baffle", "body", GREY, lib.merge([bo, (bi[0], bi[1][:, ::-1].copy())]))
+    m.add("aperture-glass", "body", "#243044", lib.frustum((0, 0, zt + 0.009), (0, 0, zt + 0.016), s * 0.19, s * 0.19, 20))  # a glass puck crossing the barrel's cap, its face 4 mm above it (an open barrel showed through its culled walls)
     m.add("sun-sensor", "body", BLACK, lib.box((s * 0.33, s * 0.33, zt + 0.003), (0.012, 0.012, 0.006)))
-    m.add("patch", "body", GOLD, lib.box((-s * 0.3, s * 0.3, zt + 0.003), (0.03, 0.03, 0.004)))
+    m.add("patch", "body", GOLD, lib.box((-s * 0.27, s * 0.27, zt + 0.003), (0.03, 0.03, 0.004)))  # clear of the rail ends
     zb = -z / 2
     m.add("rbf-socket", "body", RAIL_D, lib.frustum((s * 0.28, 0, zb), (s * 0.28, 0, zb - 0.008), 0.007, 0.007, 12))
     m.add("rbf-pin-flag", "body", "#B33A3A", lib.box((s * 0.28, 0, zb - 0.012), (0.03, 0.008, 0.002)))
@@ -112,14 +115,18 @@ def whip(m, x, y, z, length=0.17):
 def wings(m, x, y, z, panels=3, out=0.095):
     """Two wings of `panels` hinged panels, each `out` m out by the body's length, on hinges along the +/-X rails. Cells face +Y, the pale back -Y."""
     for sgn in (-1, 1):
-        x0 = sgn * (x / 2 + 0.002)
+        # the panels start 8 mm off the body face; the root block fills 2.5 to 7.5 mm, so no face of one lies on a face of another
+        x0 = sgn * (x / 2 + 0.008)
         for k in range(panels):
             xc = x0 + sgn * (out * (k + 0.5) + 0.004 * k)
             # the panel: u = Z, v = X so that n = u x v = +Y
-            for role, col, mesh in lib.cell_panel((xc, y / 2 * 0.0, 0), (0, 0, 1), (1, 0, 0), z * 0.96, out, (max(2, round(z / 0.082)), max(1, int(out // 0.042))), 0.003, WING_BACK, cell_col=CELL, thick=0.003, back_col=WING_BACK, border=0.004):
+            for role, col, mesh in lib.cell_panel((xc, y / 2 * 0.0, 0), (0, 0, 1), (1, 0, 0), z * 0.96, out, (max(2, round(z / 0.082)), max(1, int(out // 0.042))), 0.003, WING_BACK, cell_col=CELL, thick=0.003, back_col=WING_BACK, border=0.004, flush=True):
                 m.add("wing-panel", role, col, mesh)
-            m.add("wing-hinge", "body", GREY, lib.rod((x0 + sgn * (out * k + 0.004 * k), 0.0, -z * 0.45), (x0 + sgn * (out * k + 0.004 * k), 0.0, z * 0.45), 0.0028, 6))
-        m.add("wing-root", "body", RAIL_D, lib.box((x0 - sgn * 0.002, 0, 0), (0.006, 0.012, z * 0.92)))
+            # the hinge on the pale back, clear of the panel (rod axis 4.5 mm behind its mid-plane)
+            hx = x0 + sgn * (out * k + 0.004 * k - 0.002)
+            if k:  # the first hinge is the root block itself
+                m.add("wing-hinge", "body", GREY, lib.rod((hx, -0.0045, -z * 0.45), (hx, -0.0045, z * 0.45), 0.0028, 6))
+        m.add("wing-root", "body", RAIL_D, lib.box((sgn * (x / 2 + 0.005), 0, 0), (0.005, 0.012, z * 0.92)))
 
 
 def build(units="3u", with_wings=False):

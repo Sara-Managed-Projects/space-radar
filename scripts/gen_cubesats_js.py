@@ -15,12 +15,27 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _genmirror import Mirror  # noqa: E402
 
-FORMS = ("1u", "2u", "3u", "6u", "12u")
+FORMS = ("0.5u", "1u", "1.5u", "2u", "3u", "4u", "6u", "8u", "12u", "16u")  # smallsat-1 (2026-12-21): 0.5U, 1.5U, 4U, 8U and 16U added
+WINGED = ("3u", "6u", "8u", "12u", "16u")
+# smallsat-1: the forms GCAT names beyond the 1U-12U set, as [far-view build, card name]. Their entries are made here, off the boot graph
+# (BRIEF-3D-ALL, 21 Dec: the first visit has about 0.1 % of its byte budget left), and realmodels.js adds them when this file loads.
+EXTRA_FORMS = {
+    "0.5u": ["cubesat-1u", "a 0.5U CubeSat form"],
+    "1.5u": ["cubesat-1u", "a standard 1.5U CubeSat form"],
+    "4u": ["cubesat", "a 4U CubeSat form"],
+    "8u": ["cubesat-6u", "an 8U CubeSat form"],
+    "8u-wings": ["cubesat-6u", "an 8U CubeSat form with two deployed panels"],
+    "16u": ["cubesat-6u", "a 16U CubeSat form"],
+    "16u-wings": ["cubesat-6u", "a 16U CubeSat form with two deployed panels"],
+}
+NOTES = {"doubt": " (GCAT marks the form uncertain)", "xl": " (an XL craft: the extra volume is not drawn)"}
 
 
 def render(doc: dict) -> list:
     groups: dict = {}
     seen: set = set()
+    doubt: list = []
+    xl: list = []
     for row in doc.get("satellites") or []:
         n = int(row["norad"])
         if n in seen:
@@ -31,10 +46,18 @@ def render(doc: dict) -> list:
             raise SystemExit(f"registry/cubesats.yaml: {row.get('name')} has form {form!r}, not one of {list(FORMS)}")
         if not row.get("jcat") or not row.get("shape"):
             raise SystemExit(f"registry/cubesats.yaml: {row.get('name')} ({n}) has no GCAT citation (jcat and shape): a form is never guessed")
-        if row.get("wings") and form not in ("3u", "6u", "12u"):
+        if row.get("wings") and form not in WINGED:
             raise SystemExit(f"registry/cubesats.yaml: {row.get('name')} is a {form} with wings, which has no file")
         groups.setdefault(form + ("-wings" if row.get("wings") else ""), []).append(n)
-    return [("Catalogue numbers by the CubeSat file that draws them, from McDowell's GCAT (registry/cubesats.yaml).", "CUBESAT_NORADS", {k: sorted(v) for k, v in sorted(groups.items())})]
+        if row.get("doubt"):
+            doubt.append(n)
+        if row.get("xl"):
+            xl.append(n)
+    return [("Catalogue numbers by the CubeSat file that draws them, from McDowell's GCAT (registry/cubesats.yaml).", "CUBESAT_NORADS", {k: sorted(v) for k, v in sorted(groups.items())}),
+            ("Of those, the numbers whose form or shape GCAT marks with its own `?` (the card says the form is uncertain).", "CUBESAT_DOUBT", sorted(doubt)),
+            ("Of those, the 6U XL and 12U XL craft, drawn as the 6U or 12U body (the XL's extra volume depends on the dispenser and is not drawn).", "CUBESAT_XL", sorted(xl)),
+            ("The forms beyond the 1U-12U set: [the far view's build, the card's name]; realmodels.js makes their entries (file cubesat-<form>.glb).", "CUBESAT_FORMS", EXTRA_FORMS),
+            ("What a card adds for a number in CUBESAT_DOUBT or CUBESAT_XL.", "CUBESAT_NOTES", NOTES)]
 
 
 HEADER = """// GENERATED from registry/cubesats.yaml by scripts/gen_cubesats_js.py. Do not edit.

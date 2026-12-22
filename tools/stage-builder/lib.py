@@ -310,12 +310,49 @@ def nozzle(top, axis, length, r_throat, r_exit, seg=20):
     return outer, inner
 
 
-def cell_panel(c, u, v, su, sv, cells, gap, frame_col, cell_col=CELL, thick=0.03, back_col=None, border=None):
+def tiled_face(c, u, v, su, sv, cells, gap, border=None):
+    """A FLUSH cell face (smallsat-1 review, 2026-12-21): the rectangle centred on c (face u x v) cut along every cell edge, so that the cells and
+    the gaps between them are separate, NON-OVERLAPPING faces of one plane. Returns (cells mesh, gaps mesh). Nothing lies on top of anything,
+    so no depth fight can speckle a cell grid at any distance (a cell layer a few mm over its board fought it under the log depth buffer)."""
+    c, u, v = V(c), unit(u), unit(v)
+    nu, nv = cells
+    bd = gap if border is None else border
+    cu = (su - 2 * bd - (nu - 1) * gap) / nu
+    cv = (sv - 2 * bd - (nv - 1) * gap) / nv
+
+    def cuts(s, n, cl):
+        xs, kinds = [-s / 2], []
+        x = -s / 2 + bd
+        xs.append(x); kinds.append(False)
+        for i in range(n):
+            x += cl; xs.append(x); kinds.append(True)
+            if i < n - 1:
+                x += gap; xs.append(x); kinds.append(False)
+        xs.append(s / 2); kinds.append(False)
+        return xs, kinds
+    us, uk = cuts(su, nu, cu)
+    vs, vk = cuts(sv, nv, cv)
+    cell, rest = [], []
+    for i in range(len(uk)):
+        for j in range(len(vk)):
+            w, h = us[i + 1] - us[i], vs[j + 1] - vs[j]
+            if w <= 1e-9 or h <= 1e-9:
+                continue
+            q = grid(c + u * (us[i] + w / 2) + v * (vs[j] + h / 2), u, v, w, h)
+            (cell if uk[i] and vk[j] else rest).append(q)
+    return merge(cell), merge(rest) if rest else (np.zeros((0, 3)), None)
+
+
+def cell_panel(c, u, v, su, sv, cells, gap, frame_col, cell_col=CELL, thick=0.03, back_col=None, border=None, flush=False):
     """A solar panel: a substrate box and a grid of cell tiles standing a little proud of it on the +n face
     (n = u x v). Returns [(role, colour, mesh), ...]."""
     c, u, v = V(c), unit(u), unit(v)
     n = np.cross(u, v)
     R = np.column_stack([u, v, n])
+    if flush:
+        # the substrate without its +n face, and the +n face itself cut into cells and gaps (tiled_face): no tile stands on another face
+        cells_m, gaps_m = tiled_face(c + n * (thick / 2), u, v, su, sv, cells, gap, border)
+        return [("body", back_col or frame_col, box(c, (su, sv, thick), R, faces="xXyYz")), ("solar-panel", cell_col, cells_m), ("body", frame_col, gaps_m)]
     out = [("body", back_col or frame_col, box(c, (su, sv, thick), R))]
     nu, nv = cells
     bd = gap if border is None else border
