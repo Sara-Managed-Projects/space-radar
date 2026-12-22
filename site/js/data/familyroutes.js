@@ -127,6 +127,42 @@ export const FAMILIES = [
   ['egyptsat-a', "EgyptSat-A", 'renders', 0, 'xzj'],
   // Egypt's MisrSat-2 (2023), built with China (GCAT maker NCSC/DFHZ, bus 'CAST-2000?', 'Box + 2 Pan', span 4.0 m)
   ['misrsat-2', "MisrSat-2", 'renders', 0, '194x'],
+  // KLEO Connect's Ka-band test pairs built by the CAS Innovation Academy for Microsatellites (GCAT owner KLEO/YUANX, bus KLA, 1.0 x 0.5 m, span 3.0 m, 'Box+pan'); matched to the builder's concept picture of KL-Beta, and KL-Alpha drawn the same (same bus and sizes in GCAT, no picture of it)
+  ['kleo-connect', "KLEO Connect test satellite (KLA bus)", 'renders', 0, 'yk1 1 3ap 1'],
+  // NearSpace Launch's 0.5U Dream Big ThinSat kits (2026-067); GCAT: bus 'Thinsat 0.5U', 0.5 kg, 0.05 x 0.1 m, span 0.3 m, 'Box+2 pan'; TRANSPORTER-16 OBJECT Y is GCAT's DB-BECON-2-VU by its launch piece
+  ['nsl-thinsat-half', "NSL ThinSat (0.5U Dream Big)", 'renders', 0, '1gt2 5 2 a 4 7'],
+  // SatVu's thermal-imaging satellites built by SSTL on its Carbonite platform (GCAT bus DarkCarb, 130 kg, 'Box+cone+1 pan?'); matched to SSTL's photographs and render of HotSat-1, which SSTL and ESA give the same design
+  ['satvu-hotsat', "SatVu HotSat", 'dimensions', 0, '1gtt p1n'],
+  // SSTL and Oxford Space Systems' X-band radar demonstrator on the Carbonite platform with a 3 m Wrapped Rib reflector (2026); GCAT 100 kg, 0.7 x 0.7 m, 'Box+Dish'
+  ['sstl-carbsar', "SSTL CarbSAR", 'dimensions', 0, '1g05'],
+  // the Canadian Space Agency's CASSIOPE (2013), carrying e-POP (now ESA's Swarm-Echo); GCAT MAC-200 bus, 481 kg, 'Hex prism+antennae'
+  ['cassiope', "CASSIOPE", 'dimensions', 0, 'uap'],
+  // the Canadian Space Agency's asteroid and space-surveillance microsatellite (2013), on a MOST-type bus; GCAT 74 kg, 'Box + 1 pan'
+  ['neossat', "NEOSSat", 'dimensions', 0, 'u5t'],
+  // exactEarth's AIS satellite on SSTL's SSTL-100 platform (2012); GCAT 95 kg, 0.6 x 0.6 m, 'Box+ 1 pan'
+  ['exactview-1', "exactView-1", 'dimensions', 0, 'tv9'],
+  // KAIST SaTReC's NEXTSat-1 (2018); GCAT 100 kg, 0.92 x 0.6 m, span 2.0 m
+  ['nextsat-1', "NEXTSat-1", 'dimensions', 0, 'xsz'],
+  // KAIST SaTReC's small X-band radar satellite (2023, Nuri); GCAT 180 kg, span 5.2 m; no photograph, matched to KAIST's drawing and render
+  ['nextsat-2', "NEXTSat-2", 'renders', 0, '17s7'],
+  // TUBITAK UZAY's Earth-observation microsatellite (2011); GCAT MS-100 bus, 95 kg, 0.6 m, 'Box + Ant'
+  ['rasat', "RASAT", 'dimensions', 0, 't5r'],
+  // JAXA's extreme-ultraviolet planetary telescope (2013) on NEC's NEXTAR bus; GCAT 340 kg, 4.0 x 1.0 m, span 6.0 m
+  ['hisaki', "Hisaki (SPRINT-A)", 'dimensions', 0, 'uad'],
+  // the Japan Amateur Radio League's 26-face amateur satellite of 1996; GCAT 50 kg, 'Poly + Ant'
+  ['jas-2', "JAS-2 (Fuji-OSCAR 29)", 'renders', 0, 'iqe'],
+  // Kyutech's space-weather microsatellite (2018, with GOSAT-2); GCAT 22.3 kg, 0.5 m polyhedron
+  ['ten-koh', "Ten-Koh", 'dimensions', 0, 'xp9'],
+  // Tohoku and Hokkaido Universities' 50 cm microsatellite (2014, with ALOS-2); GCAT 43 kg, 0.5 m
+  ['rising-2', "RISING-2", 'dimensions', 0, 'uop'],
+  // the University of Surrey's second satellite (1984), still in orbit; GCAT 60 kg, 0.6 x 0.4 m, span 6.5 m, 'Box + Ant'
+  ['uosat-2', "UoSAT-2 (UoSAT-OSCAR 11)", 'dimensions', 0, 'bel'],
+  // the US Naval Academy's 10-inch amateur satellite (2001); GCAT 10 kg, 'Box + Ant'
+  ['pcsat', "PCSat (Navy-OSCAR 44)", 'dimensions', 0, 'ks3'],
+  // INTA's two 14-face nanosatellites (2004, 2009); GCAT 20 and 22 kg, 0.5 m, 'Poly'
+  ['inta-nanosat', "INTA Nanosat", 'dimensions', 0, 'lzh 5js'],
+  // TU Berlin's TUBiX20 technology satellite (2017); GCAT 18 kg, octagonal cylinder
+  ['technosat', "TechnoSat", 'renders', 0, 'x1p'],
   // MIT Lincoln Laboratory's 1.1 m hollow aluminium radar calibration spheres (1965 and 1971, the second ejected from OV1-21); GCAT bus LCS, 'Sphere', 34-38 kg
   ['lincoln-calibration-sphere', "Lincoln Calibration Sphere", 'dimensions', 0, '11t 345'],
   // Polar Orbiting Passive Atmospheric Calibration Spheres, launched 2013 with CASSIOPE; GCAT bus POPACS, 'Sphere', 0.1 m; POPACS 1 has re-entered
