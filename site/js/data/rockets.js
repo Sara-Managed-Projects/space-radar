@@ -340,7 +340,11 @@ export const ROCKETS = [
       "class": "inferred"
     },
     "disputed_height": "Wikipedia 42.8 m; Rocket Lab quotes 40 m of length for the tapered composite structure",
-    "class": "measured"
+    "class": "measured",
+    "model": "neutron-launch",
+    "model_names": [
+      "Neutron"
+    ]
   },
   {
     "id": "spectrum",
@@ -366,10 +370,14 @@ export const ROCKETS = [
       "pattern": "unknown"
     },
     "livery": {
-      "body": "#22262B",
-      "class": "inferred"
+      "body": "#26323B",
+      "class": "measured"
     },
-    "class": "measured"
+    "class": "measured",
+    "model": "spectrum-launch",
+    "model_names": [
+      "Spectrum"
+    ]
   },
   {
     "id": "starship",
@@ -1052,8 +1060,15 @@ export const ROCKETS = [
       "count": 13,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#B8BFC4",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "terran-r-launch",
+    "model_names": [
+      "Terran R"
+    ]
   },
   {
     "id": "pslv-xl",
@@ -1638,8 +1653,15 @@ export const ROCKETS = [
       "count": 7,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-10-launch",
+    "model_names": [
+      "Long March 10"
+    ]
   },
   {
     "id": "long-march-12a",
@@ -2124,8 +2146,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "inferred"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "inferred",
+    "model": "gravity-1-launch",
+    "model_names": [
+      "Gravity-1"
+    ]
   },
   {
     "id": "gravity-2",
@@ -2151,8 +2180,15 @@ export const ROCKETS = [
       "count": 9,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "gravity-2-launch",
+    "model_names": [
+      "Gravity-2"
+    ]
   },
   {
     "id": "kinetica-1",
@@ -2177,8 +2213,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "kinetica-1-launch",
+    "model_names": [
+      "Kinetica-1"
+    ]
   },
   {
     "id": "kuaizhou-1a",
@@ -2383,8 +2426,15 @@ export const ROCKETS = [
       "count": 9,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "nebula-1-launch",
+    "model_names": [
+      "Nebula-1"
+    ]
   },
   {
     "id": "maia",
@@ -2515,7 +2565,7 @@ export const ROCKETS = [
       ]
     },
     "stands_for": "variant",
-    "height_m": 69.6,
+    "height_m": 77.8,
     "core_dia_m": 4.2,
     "taper": "hammerhead",
     "top": {
@@ -2530,8 +2580,16 @@ export const ROCKETS = [
       "count": 9,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#D9DADC",
+      "class": "measured"
+    },
+    "disputed_height": "i-Space's own Products page, read 2026-12-22: 77.8 m; Launch Library 2 and Next Spaceflight 69.6 m; Wikipedia 69 m",
+    "class": "measured",
+    "model": "hyperbola-3-launch",
+    "model_names": [
+      "Hyperbola-3"
+    ]
   },
   {
     "id": "small-commercial-orbital",

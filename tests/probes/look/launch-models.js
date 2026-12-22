@@ -35,6 +35,9 @@ const MODELS = want === 'sheets6' ? SIXTH : want === 'sheets3' ? THIRD : want ==
 // `-f subject=sheets7`: the seventh batch (internal #409): Vulcan VC6L, Delta IV Heavy, Proton-M, Angara A5 and 1.2, Minotaur I and IV, Firefly Alpha Block 2.
 const SEVENTH = ['vulcan-vc6l-launch', 'delta-iv-heavy-launch', 'proton-m-launch', 'angara-a5-launch', 'angara-12-launch', 'minotaur-i-launch', 'minotaur-iv-launch', 'firefly-alpha-launch'];
 const MODELS = want === 'sheets7' ? SEVENTH : want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2), SEVENTH);
+// `-f subject=sheets8`: the eighth batch (internal #409): Neutron, Terran R, Spectrum, Long March 10, Gravity-1 and -2, Kinetica-1, Hyperbola-3, Nebula-1.
+const EIGHTH = ['neutron-launch', 'terran-r-launch', 'spectrum-launch', 'long-march-10-launch', 'gravity-1-launch', 'gravity-2-launch', 'kinetica-1-launch', 'hyperbola-3-launch', 'nebula-1-launch'];
+const MODELS = want === 'sheets8' ? EIGHTH : want === 'sheets3' ? THIRD : want === 'sheets2' ? SECOND : want === 'sheets' ? FIRST : FIRST.concat(SECOND, THIRD.slice(2), EIGHTH);
 
 if (want !== 'map' && want !== 'pad' && want !== 'liftoff') {
   try {
@@ -103,7 +106,7 @@ if (want !== 'map' && want !== 'pad' && want !== 'liftoff') {
   } catch (e) { out.problems.push('sheets: ' + (e && e.stack || e)); }
 }
 
-if (want !== 'sheets' && want !== 'sheets2' && want !== 'sheets3' && want !== 'sheets7' 'sheets6' 'sheets4' && want !== 'sheets5' && want !== 'pad' && want !== 'liftoff') {
+if (want !== 'sheets' && want !== 'sheets2' && want !== 'sheets3' && want !== 'sheets8' 'sheets7' 'sheets6' 'sheets4' && want !== 'sheets5' && want !== 'pad' && want !== 'liftoff') {
   try {
     const RM = await import(urlOf('./js/scene/realmodels.js'));
     sr.setLayerOn('launches', true);
