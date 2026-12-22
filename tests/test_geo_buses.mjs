@@ -86,6 +86,10 @@ for (const s of sats) {
   } else if (drawn.has(s.bus) && s.bus === 'ssl-1300') {
     check(false, `${s.name} (${s.norad}): an SSL-1300 may not be a stand_in row`);
   // b200-m4-buses: end
+  // models-milcom-4: begin -- a satellite with a model of its own, by number (data/familyroutes.js), wears it over its held bus's stand-in
+  } else if (got && got.file && !/^bus-/.test(got.file) && !got.generic && got.made) {
+    check(existsSync(join(ROOT, 'site/models', got.file)), `${s.name} (${s.norad}): its own model ${got.file} is not in site/models`);
+  // models-milcom-4: end
   } else {
     const label = busOf.get(s.bus).label;
     const cited = s.cite.map((c) => BY[c.by]);
