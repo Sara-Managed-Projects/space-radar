@@ -578,6 +578,8 @@ export const VISUAL_CLASSES = [
 "jilin1-gxa",
 "jilin1-gf07",
 "theos",
+"xposat",
+"eos08",
 "superview-neo1",
 "superview-neo2",
 "superview-neo3",

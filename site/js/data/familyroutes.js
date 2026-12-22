@@ -566,4 +566,9 @@ export const STAGES = [
   ['jilin1-gxa', 'a Jilin-1 Optical-A satellite', 'form', 1, 'vlt'],
   ['jilin1-gf07', 'a Jilin-1 Gaofen-07 satellite', 'form', 1, '1h03 1 1 1 1 1 1 1'],
   // models-families-11: end
+  // models-families-12: begin -- forge #174, the families' twelfth pass
+  // ISRO's XPoSat (2024, IMS-2 bus) and EOS-08 (2024, IMS-1 bus)
+  ['xposat', 'XPoSat', 'dimensions', 0, '19ae'],
+  ['eos08', 'EOS-08', 'dimensions', 0, '1ana'],
+  // models-families-12: end
 ];
