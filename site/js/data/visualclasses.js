@@ -728,7 +728,16 @@ export const VISUAL_CLASSES = [
 "vulcan-vc4l-launch",
 "ariane-62-block-2-launch",
 "ariane-64-block-2-launch",
-"h3-24-launch"
+"h3-24-launch",
+"epsilon-s-launch",
+"kuaizhou-1a-launch",
+"kuaizhou-11-launch",
+"ceres-1-launch",
+"zhuque-2-launch",
+"zhuque-2e-launch",
+"long-march-5b-launch",
+"long-march-12a-launch",
+"nuri-launch"
 ],
 "model_kinds": [
 "rocket-upper-stage",
@@ -786,6 +795,9 @@ export const VISUAL_CLASSES = [
 "delta-iv-heavy",
 "proton-m",
 "angara-a5",
+"kuaizhou-11",
+"ceres-1",
+"zhuque-2",
 "zhuque-2e",
 "gravity-1",
 "gravity-2",

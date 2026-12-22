@@ -1297,8 +1297,16 @@ export const ROCKETS = [
       "count": 2,
       "pattern": "twin"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "boosters": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "long-march-5b-launch",
+    "model_names": [
+      "Long March 5B"
+    ]
   },
   {
     "id": "long-march-8a",
@@ -1387,9 +1395,16 @@ export const ROCKETS = [
       "count": 7,
       "pattern": "unknown"
     },
-    "livery": "unknown",
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
     "disputed_height": "Wikipedia about 69 m with the 4.2 m fairing; SpaceNews 70.4 m",
-    "class": "measured"
+    "class": "measured",
+    "model": "long-march-12a-launch",
+    "model_names": [
+      "Long March 12A"
+    ]
   },
   {
     "id": "nuri",
@@ -1425,8 +1440,15 @@ export const ROCKETS = [
       "count": 4,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "nuri-launch",
+    "model_names": [
+      "KSLV-2 Nuri"
+    ]
   },
   {
     "id": "themis",
@@ -1634,6 +1656,111 @@ export const ROCKETS = [
     "class": "measured"
   },
   {
+    "id": "kuaizhou-11",
+    "display": "Kuaizhou-11",
+    "match": {
+      "full_name": [
+        "Kuaizhou 11",
+        "Kuaizhou-11"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 25.0,
+    "core_dia_m": 2.2,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 2.2
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "kuaizhou-11-launch",
+    "model_names": [
+      "Kuaizhou 11",
+      "Kuaizhou-11"
+    ]
+  },
+  {
+    "id": "ceres-1",
+    "display": "Ceres-1",
+    "match": {
+      "full_name": [
+        "Ceres-1"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 20.0,
+    "core_dia_m": 1.4,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 1.4
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 1,
+      "pattern": "single"
+    },
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "disputed_height": "Wikipedia Ceres-1's infobox 20 m; its lead and the Galactic Energy article about 19 m",
+    "class": "measured",
+    "model": "ceres-1-launch",
+    "model_names": [
+      "Ceres-1"
+    ]
+  },
+  {
+    "id": "zhuque-2",
+    "display": "Zhuque-2",
+    "match": {
+      "full_name": [
+        "Zhuque-2"
+      ]
+    },
+    "stands_for": "variant",
+    "height_m": 49.5,
+    "core_dia_m": 3.35,
+    "taper": "tube",
+    "top": {
+      "kind": "fairing",
+      "dia_m": 3.35
+    },
+    "boosters": {
+      "shape": "none",
+      "count": 0
+    },
+    "engines": {
+      "count": 4,
+      "pattern": "unknown"
+    },
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "zhuque-2-launch",
+    "model_names": [
+      "Zhuque-2"
+    ]
+  },
+  {
     "id": "zhuque-2e",
     "display": "Zhuque-2E",
     "match": {
@@ -1657,8 +1784,15 @@ export const ROCKETS = [
       "count": 4,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "zhuque-2e-launch",
+    "model_names": [
+      "Zhuque-2E"
+    ]
   },
   {
     "id": "gravity-1",
@@ -1765,8 +1899,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "kuaizhou-1a-launch",
+    "model_names": [
+      "Kuaizhou-1A"
+    ]
   },
   {
     "id": "minotaur-i",
@@ -2009,8 +2150,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "inferred"
+    "livery": {
+      "body": "#EEF0F1",
+      "class": "measured"
+    },
+    "class": "inferred",
+    "model": "epsilon-s-launch",
+    "model_names": [
+      "Epsilon S"
+    ]
   },
   {
     "id": "sslv",

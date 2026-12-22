@@ -703,8 +703,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: liquid_cylindrical, count: 4, dia_m: 3.35, len_m: 27.6}
     engines: {count: 2, pattern: twin}
-    livery: unknown
+    livery: {body: "#EEF0F1", boosters: "#EEF0F1", class: measured}
     class: measured
+    model: long-march-5b-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Long March 5B"]
     source: "Wikipedia Long March 5: the 5B is 53.66 m and drops the second stage; same core and boosters"
 
   - id: long-march-8a
@@ -747,8 +749,10 @@ rockets:
     top: {kind: fairing, dia_m: 4.2}
     boosters: {shape: none, count: 0}
     engines: {count: 7, pattern: unknown}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: long-march-12a-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Long March 12A"]
     disputed_height: "Wikipedia about 69 m with the 4.2 m fairing; SpaceNews 70.4 m"
     source: "Wikipedia Long March 12A; SpaceNews on the first reusable landing attempt, 23 Dec 2025 (failed, about 2 km off)"
     note: "the engine count is disputed too: Wikipedia says seven Longyun-70+, SpaceNews reports the same flight with no count. No individual bells are drawn."
@@ -764,8 +768,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 4, pattern: unknown}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: nuri-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["KSLV-2 Nuri"]
     source: "Wikipedia Nuri (47.2 m, four KRE-075 on stage 1); Gunter's Space Page KSLV-2 for the per-stage diameters -- both sources agree stages 2 and 3 are 2.6 m"
     note: "the step from 3.5 m to 2.6 m is real whichever first-stage figure wins, which is why it is drawn. The two sources AGREE on the 47.2 m height and differ only on the first stage diameter (Wikipedia 3.5 m, Gunter's 3.3 m), so there is no `disputed_height:` here -- the card would have read that disagreement out as a height dispute. Section lengths are not published."
 
@@ -875,6 +881,60 @@ rockets:
     class: measured
     source: "Wikipedia Angara (rocket family): 55.4 m, 8.86 m span, four URM-1 modules identical to the core, one RD-191 each"
 
+  - id: kuaizhou-11
+    display: "Kuaizhou-11"
+    match: {full_name: ["Kuaizhou 11", "Kuaizhou-11"]}
+    not_in_feed: "no Kuaizhou in the upcoming feed on 2026-12-22."
+    stands_for: variant
+    height_m: 25.0
+    core_dia_m: 2.2
+    taper: tube
+    top: {kind: fairing, dia_m: 2.2}
+    boosters: {shape: none, count: 0}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: kuaizhou-11-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Kuaizhou 11", "Kuaizhou-11"]
+    source: "China Daily, 7 Dec 2022 ('25 meters tall', 'a diameter of 2.2 meters'); Wikipedia Kuaizhou: 2.2 m, 78 t, a 2.2 to 2.6 m fairing; Launch Library 2's configuration Kuaizhou 11 read 2026-12-22: 2.2 m, no length"
+    note: "three solid stages and a liquid upper stage under the fairing; the 2.2 m inline fairing is drawn (a 2.65 m one first flew in 2025)."
+
+  - id: ceres-1
+    display: "Ceres-1"
+    match: {full_name: ["Ceres-1"]}
+    not_in_feed: "no Galactic Energy launch in the upcoming feed on 2026-12-22."
+    stands_for: variant
+    height_m: 20.0
+    core_dia_m: 1.4
+    taper: tube
+    top: {kind: fairing, dia_m: 1.4}
+    boosters: {shape: none, count: 0}
+    engines: {count: 1, pattern: single}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    disputed_height: "Wikipedia Ceres-1's infobox 20 m; its lead and the Galactic Energy article about 19 m"
+    model: ceres-1-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Ceres-1"]
+    source: "Wikipedia Ceres-1 (20 m, 1.4 m, three solid stages and a hydrazine fourth stage), read 2026-12-22"
+    note: "Ceres-1S, the sea-launched version, keeps its own configuration in the feed and is not matched here."
+
+  - id: zhuque-2
+    display: "Zhuque-2"
+    match: {full_name: ["Zhuque-2"]}
+    not_in_feed: "no Zhuque-2 has flown since 2023; none in the upcoming feed on 2026-12-22."
+    stands_for: variant
+    height_m: 49.5
+    core_dia_m: 3.35
+    taper: tube
+    top: {kind: fairing, dia_m: 3.35}
+    boosters: {shape: none, count: 0}
+    engines: {count: 4, pattern: unknown}
+    livery: {body: "#EEF0F1", class: measured}
+    class: measured
+    model: zhuque-2-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Zhuque-2"]
+    source: "Wikipedia Zhuque-2 (49.5 m, 3.35 m, four TQ-12 on the first stage); Launch Library 2's configuration Zhuque-2 read 2026-12-22 (49.5 m, 3.35 m)"
+
   - id: zhuque-2e
     display: "Zhuque-2E"
     match: {full_name: ["Zhuque-2E"]}
@@ -886,8 +946,10 @@ rockets:
     top: {kind: fairing, dia_m: 4.2}
     boosters: {shape: none, count: 0}
     engines: {count: 4, pattern: unknown}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: zhuque-2e-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Zhuque-2E"]
     source: "Wikipedia Zhuque-2: the 2E is 55.9 m on a 3.35 m body with a 4.2 m fairing and four TQ-12A methalox engines"
 
   - id: gravity-1
@@ -948,10 +1010,12 @@ rockets:
     top: {kind: fairing, dia_m: 1.4}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: kuaizhou-1a-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Kuaizhou-1A"]
     source: "Wikipedia Kuaizhou: the 1A is 19.4 m on 1.4 m, three solid stages and a liquid fourth, launched from a road-mobile transporter-erector"
-    note: "Kuaizhou-11 has no row: its overall height is absent from the source that covers the rest of the family."
+    note: "Kuaizhou-11 has its own row (25 m from China Daily, 2.2 m)."
 
   - id: minotaur-i
     display: "Minotaur I"
@@ -1086,8 +1150,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: inferred
+    model: epsilon-s-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
+    model_names: ["Epsilon S"]
     source: "Wikipedia Epsilon (rocket), read 2026-11-04: 27.2 m for Epsilon S (26.8 m for Block 1), 2.5 m, first stage SRB-3; no strap-on boosters in the infobox"
     note: "inferred: the infobox names one first-stage motor, SRB-3, and gives no count, so one solid motor is taken. The page gives a fairing diameter only for the Enhanced Epsilon, so none is written."
 
