@@ -18,6 +18,7 @@ width), the dish's 1.2 m, the radiators' outlines, the drum, every small part's 
 """
 import flib
 from flib import *  # noqa: F401,F403
+from milcom_flush import array_wing, tracker, blanket, blanket_box  # noqa: E402  (flush faces: models-milcom-2)
 
 FILE_ID = "geo-ik-2"
 R = 0.65                 # the cylinder's radius (1.3 m across, published)
@@ -59,7 +60,7 @@ def build():
     for k in range(8):
         t = 2 * math.pi * k / 8
         n = V(math.cos(t), math.sin(t), 0)
-        blanket(m, "blanket", ic + n * 0.66, (0, 0, 1), np.cross(n, (0, 0, 1)), 0.4, 0.52, FOIL_GOLD, seed=k + 2, cut=0.14, crinkle=0.01, seams=False, panels=(1, 1))
+        blanket(m, "blanket", ic + n * 0.675, (0, 0, 1), np.cross(n, (0, 0, 1)), 0.4, 0.52, FOIL_GOLD, seed=k + 2, cut=0.14, crinkle=0.01, seams=False, panels=(1, 1))
     zd = Z_BOT + 0.42
     rd, dep = 0.6, 0.13
     m.add("dish", "body", DISH, lathe((0, 0, zd), (0, 0, 1), [(dep * (k / 6) ** 2, rd * k / 6) for k in range(7)], 32))

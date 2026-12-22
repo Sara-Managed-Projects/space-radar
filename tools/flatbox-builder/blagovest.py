@@ -21,6 +21,7 @@ Earth deck's horns, sensors and trackers, the thruster blocks (Reshetnev's plasm
 """
 import flib
 from flib import *  # noqa: F401,F403
+from milcom_flush import tracker, blanket, blanket_box, flush_cells  # noqa: E402  (flush faces: models-milcom-2)
 from glib import dish_parts
 from clib import dish
 
@@ -48,14 +49,14 @@ def deck_dish(m, c, n, r, foot, label):
 def build():
     m = Model(FILE_ID)
     zc = (Z0 + Z1) / 2
-    m.add("structure", "body", DARK, box((0, 0, zc), (BX - 0.02, BY - 0.02, BZ - 0.02)))
+    m.add("structure", "body", DARK, box((0, 0, zc), (BX - 0.07, BY - 0.07, BZ - 0.07)))  # 35 mm inside the blankets
     # --- gold blanket on the east and west faces (two modules, a taped band where they meet), the far end and the Earth deck
     for sy in (-1, 1):
         for z0, z1, s in ((Z0, ZM, 1), (ZM, Z1, 2)):
             u, v = ((1, 0, 0), (0, 0, 1)) if sy < 0 else ((0, 0, 1), (1, 0, 0))
             su, sv = (BX, z1 - z0) if sy < 0 else (z1 - z0, BX)
             pn = (2, 2) if sy < 0 else (2, 2)
-            blanket(m, "blanket", (0, sy * (BY / 2 + 0.01), (z0 + z1) / 2), u, v, su, sv, GOLD2, seed=11 * s + sy, cut=0.24, crinkle=0.016, panels=pn)
+            blanket(m, "blanket", (0, sy * (BY / 2 + 0.01), (z0 + z1) / 2), u, v, su, sv, GOLD2, seed=11 * s + sy, cut=0.24, crinkle=0.016, panels=pn, seams=False)
         m.add("module-band", "body", FRAME, box((0, sy * (BY / 2 + 0.02), ZM), (BX + 0.02, 0.03, 0.08)))
     blanket(m, "blanket", (0, 0, Z1 + 0.01), (1, 0, 0), (0, 1, 0), BX, BY, GOLD2, seed=31, cut=0.24, crinkle=0.012, panels=(2, 2))
     blanket(m, "blanket", (0, 0, Z0 - 0.01), (0, 1, 0), (1, 0, 0), BY, BX, GOLD2, seed=37, cut=0.24, crinkle=0.012, panels=(2, 2))
@@ -67,9 +68,9 @@ def build():
         out = [V(x, -RY, Z0 + 0.05), V(x, RY, Z0 + 0.05), V(x, RY, Z1 + 0.05), V(x, RY - 0.25, Z1 + 0.55), V(x, -RY + 0.25, Z1 + 0.55), V(x, -RY, Z1 + 0.05)]
         m.add("radiator", "body", OSR, plate(out, 0.025, (sx, 0, 0)))
         # the frame round it and the ribs across it (heat pipes under the mirrors)
-        fr = [rod(out[i], out[(i + 1) % len(out)], 0.022, 4) for i in range(len(out))]
-        fr += [rod(V(x + sx * 0.015, -RY, z), V(x + sx * 0.015, RY, z), 0.012, 4) for z in (-1.5, -0.6, ZM, 0.6, 1.5)]
-        fr += [rod(V(x + sx * 0.015, y, Z0 + 0.05), V(x + sx * 0.015, y, Z1 + 0.05), 0.008, 4) for y in (-0.6, 0.6)]
+        fr = [rod(out[i] - unit(out[(i + 1) % len(out)] - out[i]) * 0.03, out[(i + 1) % len(out)] + unit(out[(i + 1) % len(out)] - out[i]) * 0.03, 0.03, 4) for i in range(len(out))]  # past the corners: no end cap in an edge's plane  # thick enough that no facet lies within mm of the plate
+        fr += [rod(V(x + sx * 0.015, -RY + 0.03, z), V(x + sx * 0.015, RY - 0.03, z), 0.012, 4) for z in (-1.5, -0.6, ZM, 0.6, 1.5)]  # ending inside the outline rods
+        fr += [rod(V(x + sx * 0.015, y, Z0 + 0.08), V(x + sx * 0.015, y, Z1 + 0.02), 0.008, 4) for y in (-0.6, 0.6)]
         m.add("radiator-frame", "body", FRAME, merge(fr))
         # small dark units and brackets on the radiator, as the artist's view shows them
         m.add("radiator-unit", "body", DARK, merge([box(V(x + sx * 0.06, y, z), (0.1, 0.22, 0.18)) for y, z in ((-0.35, 0.9), (-0.2, 1.15), (0.5, -1.4))]))
@@ -85,8 +86,9 @@ def build():
             d = unit(V(sx * 0.3, sy * 0.2, -1))
             for k in (-1, 1):
                 q = p + V(k * 0.08, 0, -0.14)
-                m.add("spt", "body", WHITE, frustum(q, q + d * 0.12, 0.055, 0.06, 10))
-                m.add("spt-exit", "body", DARK, disc(q + d * 0.121, d, 0.04, 10))
+                m.add("spt", "body", WHITE, frustum(q, q + d * 0.12, 0.055, 0.06, 10, open_top=True))
+                m.add("spt", "body", WHITE, disc(q + d * 0.12, d, 0.06, 10, r_in=0.04))  # the thruster's end face: a ring round its exit
+                m.add("spt-exit", "body", DARK, disc(q + d * 0.12, d, 0.04, 10))
     # on the gold faces: the stowed reflectors' hold-down points, small dark units, brackets
     for sy in (-1, 1):
         y = sy * (BY / 2 + 0.02)
@@ -109,7 +111,7 @@ def build():
         m.add("deck-horn", "body", WHITE, frustum(p, p + V(0, 0, 0.45), 0.08, 0.22, 12, caps=False))
         m.add("deck-feed", "body", DARK, disc(p + V(0, 0, 0.02), (0, 0, 1), 0.08, 10))
     m.add("earth-sensor", "body", WHITE, merge([box((x, 0.0, fz + 0.07), (0.16, 0.16, 0.14)) for x in (-0.35, 0.35)]))
-    m.add("earth-sensor-eye", "body", DARK, merge([disc((x, 0.0, fz + 0.141), (0, 0, 1), 0.045, 8) for x in (-0.35, 0.35)]))
+    m.add("earth-sensor-eye", "body", DARK, merge([frustum((x, 0.0, fz + 0.14), (x, 0.0, fz + 0.155), 0.045, 0.04, 8) for x in (-0.35, 0.35)]))  # a raised lens
     tracker(m, (0.75, -0.95, fz), (0.3, -0.4, 1), up=(0, 1, 0))
     tracker(m, (-0.75, -0.95, fz), (-0.3, -0.4, 1), up=(0, 1, 0))
     m.add("omni", "body", FRAME, rod((0.0, -0.9, fz), (0.0, -0.9, fz + 0.4), 0.02, 5))
@@ -129,7 +131,7 @@ def build():
         # its feed: a horn on the deck edge looking down into it
         f = V(0.0, sy * (BY / 2 - 0.12), fz)
         m.add("reflector-feed", "body", WHITE, frustum(f, f + V(0, sy * 0.15, 0.3), 0.07, 0.19, 12, caps=False))
-        m.add("reflector-feed-in", "body", DARK, disc(f + V(0, 0, 0.02), (0, 0, 1), 0.07, 10))
+        m.add("reflector-feed-in", "body", DARK, disc(f + V(0, sy * 0.03, 0.06), (0, 0, 1), 0.07, 10))  # in the horn's throat, clear of the deck blanket's tape
 
     # --- two wings out of the radiator faces: a drive, a long slender V yoke, a cross of five panels (three in line, two flanking the middle)
     zw = 0.0
@@ -149,16 +151,10 @@ def build():
                 cs += [(xs + sgn * PL / 2, zw + k * (PW + GAP)) for k in (-1, 1)]
             xs += sgn * (PL + GAP)
         for xc, z in cs:
-            m.add("panel-frame", "body", DARK, box((xc, 0, z), (PL, 0.03, PW), faces="xXzZY"))
+            m.add("panel-frame", "body", DARK, box((xc, 0, z), (PL, 0.03, PW), faces="xXzZ"))
             m.add("panel-back", "body", "#3A3F48", box((xc, 0, z), (PL, 0.03, PW), faces="y"))
-            tiles = []
-            na, nb = 4, 5
-            cw, ch = (PW - 0.08) / na, (PL - 0.08) / nb
-            for a in range(na):
-                for b in range(nb):
-                    tiles.append(grid((xc - PL / 2 + 0.04 + ch * (b + 0.5), 0.02, z - PW / 2 + 0.04 + cw * (a + 0.5)), (0, 0, 1), (1, 0, 0), cw - 0.025, ch - 0.025))
-            m.add("solar-panel", "solar-panel", CELL, merge(tiles))
-            m.add("panel-line", "body", LINE, box((xc, 0.016, z), (PL - 0.08, 0.002, PW - 0.08), faces="Y"))
+            # the cell side FLUSH on the panel's own +Y face (models-milcom-2): cells, light lines and the dark rim in one plane
+            flush_cells(m, (xc, 0.015, z), (0, 0, 1), (1, 0, 0), PW, PL, (4, 5), 0.025, 0.0525, CELL, LINE, rim_col=DARK)
         # hinges: in line, and the two flank panels' hinges to the middle one
         mid = xe + sgn * (PL + GAP + PL / 2)
         hs = [box((xe + sgn * (PL + GAP / 2), 0, zw + k * PW * 0.3), (GAP + 0.04, 0.04, 0.1)) for k in (-1, 1)]

@@ -37,7 +37,7 @@ def stack(m, top, lower_len, cross_r=3.15, cross=True):
     top_deck(m, z)
     # the upper drum, 2.7 m across: white rims, the orange-gold blanket band
     drum(m, z, z + 0.95, R_TOP)
-    foil_band(m, z + 0.18, z + 0.72, R_TOP + 0.012, seed=2, panels=4, rows=2)
+    foil_band(m, z + 0.18, z + 0.72, R_TOP + 0.03, seed=2, panels=4, rows=2, crinkle=0.018)
     ring(m, z + 0.18, R_TOP)
     ring(m, z + 0.72, R_TOP)
     thrusters(m, z + 0.85, R_TOP)
@@ -48,7 +48,7 @@ def stack(m, top, lower_len, cross_r=3.15, cross=True):
     # the middle drum: radiators round it and a gold band
     drum(m, z, z + 1.3, 1.22)
     radiators(m, z + 0.08, z + 0.8, 1.22, 8, 0.62, start=math.pi / 8)
-    foil_band(m, z + 0.88, z + 1.22, 1.232, tones=(GOLD,), seed=3, panels=4, rows=1)
+    foil_band(m, z + 0.88, z + 1.22, 1.245, tones=(GOLD,), seed=3, panels=4, rows=1)
     ring(m, z, 1.25)
     z += 1.3
     # the cone down to the long lower drum
@@ -56,7 +56,7 @@ def stack(m, top, lower_len, cross_r=3.15, cross=True):
     ring(m, z + 0.5, 0.85)
     z += 0.5
     drum(m, z, z + lower_len, 0.85, seg=28)
-    foil_band(m, z + 0.45, z + 1.05, 0.862, seed=4, panels=4, rows=2)
+    foil_band(m, z + 0.45, z + 1.05, 0.875, seed=4, panels=4, rows=2)
     for k, a in enumerate((0.3, 2.2, 4.0)):
         n = V(math.cos(a), math.sin(a), 0)
         blanket_box(m, "unit", n * 0.97 + V(0, 0, z + 1.5 + 0.2 * k), (0.24, 0.24, 0.34), (GOLD, AMBER), faces="xXyYzZ", seed=10 + k, cut=0.2, crinkle=0.006, panels=(1, 1))

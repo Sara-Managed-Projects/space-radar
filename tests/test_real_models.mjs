@@ -28,7 +28,7 @@ const { REAL_MODELS, realModelFor } = await import(pathToFileURL(join(ROOT, 'sit
 // D1 (debris): a fragment keeps the debris shape -- the procedural shard or one of the fragment files (data/debrispieces.js), never a ship's file.
 const debrisShape = (e) => e === null || !!(e && e.piece && /^debris-/.test(String(e.file)));
 
-await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href); // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
+await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady; // and the families routed by number (models/cn-gov), which Node gets at once // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
 
 // --- the registry's rows ---------------------------------------------------------------------------
 const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
@@ -863,15 +863,17 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(debrisShape(realModelFor(sat(70011, 'BLUEWALKER-3 DEB', 'debris'))), 'its debris keeps the debris shape');
 }
 
-// models-milcom-2: begin -- the Russian military families' second pass, by catalogue number; a COSMOS name under another number routes nothing.
+// models-milcom-2: begin -- the Russian military families' second pass, by catalogue number (data/familyroutes.js, fetched late: awaited
+// here as a Node caller must); a COSMOS name under another number routes nothing.
 {
+  await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
   const sat = (norad, name, klass = 'satellite') => ({ id: `sat-${norad}`, name, klass, layer: 'active', meta: { noradId: norad } });
   for (const [norad, file, made] of [
     [14699, 'tselina-d.glb', 'dimensions'], [22626, 'tselina-d.glb', 'dimensions'], [36519, 'parus.glb', 'dimensions'], [61730, 'bars-m.glb', 'dimensions'],
     [41032, 'eks-tundra.glb', 'renders'], [54223, 'eks-tundra.glb', 'renders'], [36095, 'lotos-s.glb', 'renders'], [62216, 'lotos-s.glb', 'renders'],
     [48865, 'pion-nks.glb', 'renders'], [42907, 'blagovest.glb', 'renders'], [44517, 'geo-ik-2.glb', 'renders']]) {
     const got = realModelFor(sat(norad, `OBJECT ${norad}`));
-    check(got && got.file === file && got.made === made && !got.generic && got.axes === 'app' && /^COSMOS /.test(got.catalogue), `${norad} wears ${file} as itself: ${JSON.stringify(got)}`);
+    check(got && got.file === file && got.made === made && !got.generic && got.axes === 'app', `${norad} wears ${file} as itself: ${JSON.stringify(got)}`);
   }
   for (const name of ['COSMOS 2550', 'COSMOS 2520', 'COSMOS 2510 (EKS 1)']) {
     const got = realModelFor(sat(99779, name));

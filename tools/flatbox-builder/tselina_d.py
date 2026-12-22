@@ -27,6 +27,7 @@ import math
 
 import flib
 from flib import *  # noqa: F401,F403
+from milcom_flush import flush_cells, blanket, blanket_box  # noqa: E402  (flush faces: models-milcom-2)
 
 FILE_ID = "tselina-d"
 R = 0.65                 # the body's radius (1.3 m across, GCAT)
@@ -78,14 +79,13 @@ def petal(m, t, k):
         u = d if sgn > 0 else s
         v = s if sgn > 0 else d
         blanket(m, "petal-foil", c + nz * (T / 2 + 0.004), u, v, *((L - 0.04, W - 0.04) if sgn > 0 else (W - 0.04, L - 0.04)),
-                GOLD, seed=40 + 5 * k + sgn, cut=0.3, crinkle=0.01, seams=True, panels=(3, 1) if sgn > 0 else (1, 3))
-    # the stitched centre line on the zenith face, the hinge and the root strut to the body
-    m.add("petal-seam", "body", WHITE, box(c + V(0, 0, -T / 2 - 0.012), (L - 0.1, 0.05, 0.006), Rm, faces="z"))
-    m.add("petal-hinge", "body", DARK, box(d * (r0 + 0.02) + V(0, 0, z), (0.12, 0.22, 0.12), Rm))
+                GOLD, seed=40 + 5 * k + sgn, cut=0.3, crinkle=0.01, seams=False, panels=(3, 1) if sgn > 0 else (1, 3))  # sheets without tape (models-milcom-2)
+    # the hinge and the root strut to the body
+    m.add("petal-hinge", "body", DARK, box(d * (r0 + 0.02) + V(0, 0, z), (0.12, 0.22, 0.14), Rm))
     m.add("petal-strut", "body", GREY, rod(d * (R * 0.95) + V(0, 0, 0.55), c - d * (L * 0.15) + V(0, 0, -T / 2), 0.015, 5))
     # the box at the tip and its whip, slanting down and out
     tip = d * (r0 + L) + V(0, 0, z)
-    m.add("petal-tip", "body", WHITE, box(tip - d * 0.08, (0.16, 0.2, 0.12), Rm))
+    m.add("petal-tip", "body", WHITE, box(tip - d * 0.06, (0.16, 0.2, 0.12), Rm))  # past the frame's end, so no face shares its plane
     whip(m, tip + V(0, 0, 0.05), d * 0.75 + V(0, 0, 0.66), 1.1)
 
 
@@ -96,7 +96,7 @@ def wing(m, sx):
     root = V(sx * (R - 0.02), 0, zc)
     spine = V(sx * 1.05, 0, zc)
     m.add("wing-strut", "body", GREY, rod(root, spine, 0.03, 6))
-    m.add("wing-drive", "body", DARK, frustum(root, root + V(sx * 0.12, 0, 0), 0.08, 0.07, 10))
+    m.add("wing-drive", "body", DARK, frustum(root - V(sx * 0.01, 0, 0), root + V(sx * 0.12, 0, 0), 0.08, 0.07, 10))
     m.add("wing-hinge", "body", DARK, rod(spine + V(0, 0, -0.78), spine + V(0, 0, 0.78), 0.025, 6))
     PW, PH, TH = 1.1, 1.5, 0.03
     for k in range(2):
@@ -109,16 +109,8 @@ def wing(m, sx):
         c = base + dirn * (PW / 2 + 0.02)
         Rp = np.column_stack([dirn, nrm, np.cross(dirn, nrm)])  # right-handed on both sides
         m.add("panel-frame", "body", DARK, box(c, (PW, TH, PH), Rp, faces="xXzZy"))
-        nu, nv = 6, 8
-        bd = 0.04
-        cw, ch = (PW - 2 * bd) / nu, (PH - 2 * bd) / nv
-        tiles = []
-        for i in range(nu):
-            for j in range(nv):
-                tiles.append(grid(c + nrm * (TH / 2 + 0.004) + dirn * (-PW / 2 + bd + cw * (i + 0.5)) + V(0, 0, -PH / 2 + bd + ch * (j + 0.5)),
-                                  dirn, np.cross(nrm, dirn), cw - 0.012, ch - 0.012))
-        m.add("solar-panel", "solar-panel", CELL, merge(tiles))
-        m.add("panel-line", "body", LINE, box(c + nrm * (TH / 2 + 0.002), (PW - 2 * bd, 0.002, PH - 2 * bd), Rp, faces="Y"))
+        # the cell side flush on the panel's own face (models-milcom-2: no layer over the board; milcom_flush.py)
+        flush_cells(m, c + nrm * (TH / 2), dirn, np.cross(nrm, dirn), PW, PH, (6, 8), 0.012, 0.04, CELL, LINE)
         if k == 1:
             m.add("panel-hinge", "body", GREY, rod(base + V(0, 0, -0.6), base + V(0, 0, 0.6), 0.018, 5))
 
@@ -127,7 +119,7 @@ def build():
     m = Model(FILE_ID)
     # --- the body: a dark core, the gold blankets on the cylinder, the taper and the neck, white bands between them
     prof = PROFILE
-    m.add("core", "body", DARK, lathe((0, 0, 0), (0, 0, -1), [(-z, r - 0.02) for z, r in prof], N))
+    m.add("core", "body", DARK, lathe((0, 0, 0), (0, 0, -1), [(-z, r - 0.035) for z, r in prof], N))
     for i in range(len(prof) - 1):
         (z0, r0), (z1, r1) = prof[i], prof[i + 1]
         if i == 3:
@@ -177,7 +169,7 @@ def build():
     ZM = 1.96 - 13.1   # 1.96: the petal whips' tips, the lowest point toward the Earth
     zb = ZM + 0.42
     m.add("boom", "body", GREY, rod((0, 0, -2.05), (0, 0, zb), 0.016, 6))
-    m.add("boom-collar", "body", LINE, merge([frustum((0, 0, z), (0, 0, z - 0.05), 0.026, 0.026, 6) for z in (-2.05, -4.5, -7.0, -9.4, zb + 0.05)]))
+    m.add("boom-collar", "body", LINE, merge([frustum((0, 0, z + 0.01), (0, 0, z - 0.04), 0.026, 0.026, 6) for z in (-2.05, -4.5, -7.0, -9.4, zb + 0.05)]))
     m.add("end-mass", "body", WHITE, lathe((0, 0, zb), (0, 0, -1), [(0.0, 0.0), (0.0, 0.07), (0.05, 0.11), (0.25, 0.12), (0.3, 0.1), (0.42, 0.0)], 14))
     m.add("end-mass-band", "body", GOLD[0], frustum((0, 0, zb - 0.12), (0, 0, zb - 0.2), 0.125, 0.125, 14, caps=False))
     return palette(m, {(None, TAPE): GREY})

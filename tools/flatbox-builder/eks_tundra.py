@@ -24,6 +24,7 @@ array's sizes and places, the vane count, the bus's star trackers and separation
 """
 import flib
 from flib import *  # noqa: F401,F403
+from milcom_flush import array_wing, tracker, blanket, blanket_box, gimbal_dish  # noqa: E402  (flush faces: models-milcom-2)
 
 FILE_ID = "eks-tundra"
 B = 1.9                     # the box across
@@ -42,15 +43,15 @@ def build():
     m = Model(FILE_ID)
     h = B / 2
     # --- the box: a dark core, the bus in gold blanket, sections A and B in silver blanket, white radiator panels on their faces
-    m.add("structure", "body", DARK, box((0, 0, (Z0 + Z1) / 2), (B - 0.03, B - 0.03, Z1 - Z0 - 0.02)))
-    blanket_box(m, "bus-blanket", (0, 0, (Z0 + ZA) / 2), (B, B, ZA - Z0), FOIL_GOLD, faces="xXyYz", seed=11, panels=(2, 1))
-    blanket_box(m, "pm-blanket", (0, 0, (ZA + Z1) / 2), (B, B, Z1 - ZA), FOIL_SILVER, faces="xXyYZ", seed=21, panels=(2, 2))
-    m.add("frame", "body", GREY, merge([box((0, 0, z), (B + 0.05, B + 0.05, 0.04), faces="xXyY") for z in (ZA, ZB, Z1 - 0.02)]))
-    m.add("frame", "body", GREY, merge([box((sx * (h + 0.012), sy * (h + 0.012), (Z0 + Z1) / 2), (0.05, 0.05, Z1 - Z0)) for sx in (-1, 1) for sy in (-1, 1)]))
+    m.add("structure", "body", DARK, box((0, 0, (Z0 + Z1) / 2), (B - 0.07, B - 0.07, Z1 - Z0 - 0.06)))  # 35 mm inside the blankets
+    blanket_box(m, "bus-blanket", (0, 0, (Z0 + ZA) / 2), (B, B, ZA - Z0), FOIL_GOLD, faces="xXyYz", seed=11, panels=(2, 1), crinkle=0.006)
+    blanket_box(m, "pm-blanket", (0, 0, (ZA + Z1) / 2), (B, B, Z1 - ZA), FOIL_SILVER, faces="xXyYZ", seed=21, panels=(2, 2), crinkle=0.006)
+    m.add("frame", "body", GREY, merge([box((0, 0, z), (B + 0.1, B + 0.1, 0.04), faces="xXyY") for z in (ZA, ZB, Z1 - 0.02)]))
+    m.add("frame", "body", GREY, merge([box((sx * (h + 0.05), sy * (h + 0.05), (Z0 + Z1) / 2), (0.05, 0.05, Z1 - Z0)) for sx in (-1, 1) for sy in (-1, 1)]))
     rads = []
     for zc, hh in (((ZB + Z1) / 2, 0.85), ((ZA + ZB) / 2, 0.6)):
         for n, u in (((1, 0, 0), (0, 1, 0)), ((-1, 0, 0), (0, 1, 0)), ((0, 1, 0), (1, 0, 0)), ((0, -1, 0), (1, 0, 0))):
-            c = V(n) * (h + 0.035) + V(0, 0, zc)
+            c = V(n) * (h + 0.045) + V(0, 0, zc)
             for k in (-1, 1):
                 rads.append(plate([c + V(u) * (k * 0.44 + s * 0.41) + V(0, 0, t * hh / 2) for s, t in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 0.02, n))
     m.add("radiator", "body", WHITE, merge(rads))
@@ -107,7 +108,8 @@ def build():
     m.add("afar-hinge", "body", DARK, rod(elbow, ac - n * 0.05, 0.03, 6))
     m.add("afar", "body", WHITE, box(ac, (1.2, 1.0, 0.06), R))
     m.add("afar-edge", "body", GREY, box(ac - n * 0.035, (1.24, 1.04, 0.01), R, faces="z"))
-    els = [disc(ac + n * 0.032 + u * (-0.52 + 0.104 * i) + v * (-0.42 + 0.105 * j), n, 0.03, 6) for i in range(11) for j in range(9)]
+    # each element a short raised stud on the plate (models-milcom-2: not a disc 2 mm over it)
+    els = [frustum(ac + n * 0.03 + u * (-0.52 + 0.104 * i) + v * (-0.42 + 0.105 * j), ac + n * 0.04 + u * (-0.52 + 0.104 * i) + v * (-0.42 + 0.105 * j), 0.03, 0.03, 6) for i in range(11) for j in range(9)]
     m.add("afar-elements", "body", RED, merge(els))
     # MNA BKUPI: red bent low-gain antennas on +X and -X near the top
     for sx in (-1, 1):

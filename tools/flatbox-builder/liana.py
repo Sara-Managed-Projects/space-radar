@@ -11,6 +11,7 @@ import numpy as np
 
 import flib
 from flib import *  # noqa: F401,F403
+from milcom_flush import array_wing, tracker, blanket, blanket_box, gimbal_dish  # noqa: E402  (flush faces: models-milcom-2)
 from lib import dome  # noqa: E402
 
 WHITE = "#E4E6E2"
@@ -34,7 +35,7 @@ def foil_band(m, z0, z1, r, tones=(GOLD, AMBER), seg=32, panels=4, rows=2, crink
         P = []
         for i, z in enumerate(zs):
             for j, a in enumerate(t):
-                d = 0.0 if i in (0, rows) or j in (0, per) else rng.uniform(-1, 1) * crinkle
+                d = 0.0 if i in (0, rows) or j in (0, per) else (1 + rng.uniform(-1, 1)) * crinkle  # folds only outward (models-milcom-2)
                 P.append((math.cos(a) * (r + d), math.sin(a) * (r + d), z))
         F = []
         for i in range(rows):
@@ -44,7 +45,7 @@ def foil_band(m, z0, z1, r, tones=(GOLD, AMBER), seg=32, panels=4, rows=2, crink
                 F += [[p0, p1, p2], [p0, p2, p3]]
         m.add(label, "foil", tones[k % len(tones)], (np.array(P), np.array(F, dtype=np.int64)))
     a = [2 * math.pi * k / panels for k in range(panels)]
-    m.add(label + "-tape", "body", GREY, merge([box((math.cos(q) * (r + 0.004), math.sin(q) * (r + 0.004), (z0 + z1) / 2), (0.006, 0.03, z1 - z0),
+    m.add(label + "-tape", "body", GREY, merge([box((math.cos(q) * (r + 2 * crinkle + 0.006), math.sin(q) * (r + 2 * crinkle + 0.006), (z0 + z1) / 2), (0.006, 0.03, z1 - z0),
                                                    up_frame((math.cos(q), math.sin(q), 0), (0, 0, 1))) for q in a]))
 
 
@@ -75,7 +76,7 @@ def top_deck(m, z, r=R_TOP):
     m.add("hatch-rim", "body", GREY, torus((0, 0.35, z - 0.01), (0, 0, 1), 0.42, 0.02, 20, 4))
     for sx in (-1, 1):
         c = V(sx * 0.55, -0.45, z)
-        m.add("sensor-housing", "body", WHITE, frustum(c, c + V(0, 0, -0.32), 0.17, 0.17, 14))
+        m.add("sensor-housing", "body", WHITE, frustum(c, c + V(0, 0, -0.32), 0.17, 0.17, 14, caps=False))  # its ends: the deck and the dome
         m.add("sensor-housing", "body", WHITE, dome(c + V(0, 0, -0.32), 0.17, axis=(0, 0, -1), nlat=3, nlon=14))
         m.add("sensor-eye", "body", DARK, disc(c + V(0, -0.171, -0.2), (0, -1, 0), 0.06, 8))
         m.add("sensor-foot", "body", GREY, box(c + V(0, 0, -0.03), (0.42, 0.42, 0.06)))
@@ -124,8 +125,8 @@ def horn_cluster(m, z, r):
            (0.45, -0.3, 0.11, 0.3), (-0.15, 0.48, 0.12, 0.24)]
     for x, y, rr, h in pts:
         b = V(x, y, z + 0.06)
-        m.add("horn-drum", "body", WHITE, frustum(b, b + V(0, 0, h), rr, rr * 0.92, 14))
-        m.add("horn-face", "body", DARK, disc(b + V(0, 0, h + 0.002), (0, 0, 1), rr * 0.78, 14))
+        m.add("horn-drum", "body", WHITE, frustum(b, b + V(0, 0, h), rr, rr * 0.92, 14, open_top=True))
+        m.add("horn-face", "body", DARK, disc(b + V(0, 0, h), (0, 0, 1), rr * 0.92, 14))  # the drum's own top face (models-milcom-2)
         m.add("horn-rim", "body", GREY, torus(b + V(0, 0, h), (0, 0, 1), rr * 0.86, 0.015, 12, 3))
     for x, y in ((0.55, 0.45), (-0.58, -0.05), (0.62, -0.1)):
         b = V(x, y, z + 0.06)

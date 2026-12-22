@@ -23,6 +23,7 @@ and rib count, the wing's 3.2 x 1.8 m and its truss, every instrument's size and
 """
 import flib
 from flib import *  # noqa: F401,F403
+from milcom_flush import tracker, blanket, blanket_box, flush_cells  # noqa: E402  (flush faces: models-milcom-2)
 
 FILE_ID = "bars-m"
 H = 1.15                 # half-width of the square body (2.3 m across)
@@ -135,9 +136,9 @@ def wing(m, sgn):
     m.add("sada", "body", DGREY, frustum(root, root + V(sgn * 0.3, 0, 0), 0.07, 0.06, 10))
     hub = root + V(sgn * 0.3, 0, 0)
     for k in (-1, 1):
-        m.add("strut", "body", GREY, rod(hub, V(xr, 0, zc + k * 0.75), 0.022, 6))
-    m.add("strut", "body", GREY, rod(V(xr, 0, zc - 0.85), V(xr, 0, zc + 0.85), 0.02, 6))
-    m.add("strut", "body", GREY, rod(hub, V(xr, 0, zc), 0.018, 6))
+        m.add("strut", "body", GREY, rod(hub, V(xr - sgn * 0.02, 0, zc + k * 0.75), 0.022, 6))
+    m.add("strut", "body", GREY, rod(V(xr - sgn * 0.02, 0, zc - 0.85), V(xr - sgn * 0.02, 0, zc + 0.85), 0.02, 6))  # along the root edge, not inside it
+    m.add("strut", "body", GREY, rod(hub, V(xr - sgn * 0.02, 0, zc), 0.018, 6))
     xc = xr + sgn * L / 2
     m.add("panel-back", "body", BACK, box((xc, 0, zc), (L, T, W), faces="xXzZy"))
     # the back's frames: ribs across and along
@@ -145,21 +146,18 @@ def wing(m, sgn):
     fr += [box((xc, -T / 2 - 0.012, zc + k * W / 2 * 0.98), (L, 0.025, 0.03)) for k in (-1, 0, 1)]
     fr += [rod(V(xr + sgn * L * i / 4, -T / 2 - 0.02, zc - W / 2), V(xr + sgn * L * (i + 1) / 4, -T / 2 - 0.02, zc + W / 2), 0.008, 4) for i in range(4)]
     m.add("panel-frame", "body", GREY, merge(fr))
-    m.add("panel-face", "body", DGREY, box((xc, 0, zc), (L, T, W), faces="Y"))
-    tiles = []
-    for i in range(4):          # four folded sections
-        for col in (-1, 1):     # two columns of cells
-            for r in range(9):
-                x = xr + sgn * (L * i / 4 + 0.03 + (L / 4 - 0.06) * (r + 0.5) / 9)
-                tiles.append(grid((x, T / 2 + 0.003, zc + col * W / 4), (0, 0, 1), (1, 0, 0), W / 2 - 0.08, (L / 4 - 0.06) / 9 - 0.012))
-    m.add("solar-panel", "solar-panel", CELL, merge(tiles))
-    m.add("panel-line", "body", "#9AA3B2", box((xc, T / 2 + 0.004, zc), (L, 0.002, 0.025), faces="Y"))
+    # the cell side FLUSH on the panel's own +Y face, section by section (models-milcom-2: no cell layer over a face plate), and the
+    # light centre line as a thin round wire lying on it
+    for i in range(4):
+        xs = xr + sgn * (L * i / 4 + L / 8)
+        flush_cells(m, (xs, T / 2, zc), (0, 0, 1), (1, 0, 0), W, L / 4, (2, 9), (0.08, 0.012), (0.04, 0.03), CELL, DGREY, label="panel-face")
+    m.add("panel-line", "body", "#9AA3B2", rod(V(xr, T / 2 + 0.012, zc), V(xr + sgn * L, T / 2 + 0.012, zc), 0.006, 6))
 
 
 def build():
     m = Model(FILE_ID)
     # --- the core: an eight-sided prism (dark, under the film)
-    m.add("structure", "body", DARK, plate([V(x, y, 0) for x, y in octa(H - 0.01, C)], Z1 - Z0 - 0.01, (0, 0, 1)))
+    m.add("structure", "body", DARK, plate([V(x, y, 0) for x, y in octa(H - 0.045, C)], Z1 - Z0 - 0.07, (0, 0, 1)))  # 35 mm inside the film
     # --- the MSS: radiators on the straight faces, film on the cut corners, a gold collar above the radiators
     zr0, zr1 = Z0 + 0.12, ZM - 0.12
     for i, (n, d, w, straight) in enumerate(faces()):
@@ -182,7 +180,7 @@ def build():
     m.add("handrail", "body", "#B9BEC6", merge(rails))
 
     # --- the bottom bulkhead (-Z): grey plate, a raised rounded panel, the telemetry disc, the SVIT engines
-    oc = octa()
+    oc = octa(H - 0.04, C)   # inside the side film's folds
     m.add("bulkhead", "body", DGREY, plate([V(x, y, Z0 - 0.01) for x, y in oc], 0.02, (0, 0, -1)))
     m.add("bulkhead", "body", GREY, plate([V(x * 0.82, y * 0.82, Z0 - 0.05) for x, y in octa(H, 0.5)], 0.06, (0, 0, -1)))
     ring = [box((0.95 * math.cos(t), 0.95 * math.sin(t), Z0 - 0.03), (0.04, 0.04, 0.04)) for t in np.linspace(0, 2 * math.pi, 12, endpoint=False)]
@@ -214,14 +212,14 @@ def build():
 
     # --- the Earth face (+Z): film, the Karat's lens port and laser emitter, the aperture cover, boxes, four dishes
     end_blanket(m, Z1 + 0.012, 1, 80)
-    end_blanket(m, Z0 + 0.002, -1, 90)
+    # (no film on the bottom end: the bulkhead plate is that end)
     zf = Z1 + 0.015
     lc = V(0.15, 0.2, zf)
     m.add("karat-rim", "body", GREY, frustum(lc, lc + V(0, 0, 0.06), 0.3, 0.29, 24, open_top=True))
     m.add("karat-lens", "mirror", "#141A24", disc(lc + V(0, 0, 0.03), (0, 0, 1), 0.26, 24))
     le = V(0.15, -0.3, zf)
-    m.add("laser", "body", GREY, frustum(le, le + V(0, 0, 0.14), 0.08, 0.07, 12))
-    m.add("laser-lens", "mirror", "#141A24", disc(le + V(0, 0, 0.142), (0, 0, 1), 0.045, 10))
+    m.add("laser", "body", GREY, frustum(le, le + V(0, 0, 0.14), 0.08, 0.07, 12, open_top=True))
+    m.add("laser-lens", "mirror", "#141A24", disc(le + V(0, 0, 0.14), (0, 0, 1), 0.07, 12))  # the lens is the barrel's own end face
     # the aperture cover: a tall white flap standing at the face's +Y edge, hinged, slightly leaning out
     hb = V(0.15, 0.55, zf)
     m.add("cover-hinge", "body", GREY, rod(hb - V(0.32, 0, 0), hb + V(0.32, 0, 0), 0.025, 6))

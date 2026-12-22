@@ -26,6 +26,7 @@ import math
 
 import flib
 from flib import *  # noqa: F401,F403
+from milcom_flush import tracker, blanket, blanket_box  # noqa: E402  (flush faces: models-milcom-2)
 
 FILE_ID = "parus"
 R = 1.0             # the drum's radius (2.0 m across, GCAT)
@@ -147,6 +148,6 @@ def build():
     ZM = ZE - 17.0
     zb = ZM + 0.36
     m.add("boom", "body", GREY, rod((0, 0, zt - 0.06), (0, 0, zb), 0.014, 6))
-    m.add("boom-collar", "body", LINE, merge([frustum((0, 0, z), (0, 0, z - 0.05), 0.024, 0.024, 6) for z in (zt - 0.06, -6.0, -9.0, -12.0, zb + 0.05)]))
+    m.add("boom-collar", "body", LINE, merge([frustum((0, 0, z + 0.01), (0, 0, z - 0.04), 0.024, 0.024, 6) for z in (zt - 0.06, -6.0, -9.0, -12.0, zb + 0.05)]))
     m.add("end-mass", "body", WHITE, lathe((0, 0, zb), (0, 0, -1), [(0.0, 0.0), (0.0, 0.06), (0.04, 0.1), (0.24, 0.1), (0.28, 0.08), (0.36, 0.0)], 14))
     return palette(m, {(None, TAPE): GREY})
