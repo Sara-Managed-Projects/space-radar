@@ -46,6 +46,27 @@ def strip_wing(m, x0, s, y, z, length, width, n_strips, gap, cells=(10, 2), cell
         m.add(label + "-frame", "body", frame, st)
 
 
+def panel_back(m, c, n, u, v, su, sv, t, nu=2, nv=2, sub="#3A3F48", frame="#9AA1AC"):
+    """The back of a panel whose front is the field (c, u, v) with normal n: substrate tiles and an aluminium frame 5 mm off its back face, so a wing
+    seen from behind shows its frame, hinge lines and tiles, not a black slab."""
+    c, n = V(c), unit(V(n))
+    el, st = flush_field(tuple(c - n * (t / 2 + 0.005)), tuple(v), tuple(u), sv, su, nv, nu, margin=0.04, gap=0.03)
+    m.add("substrate", "body", sub, el)
+    m.add("back-frame", "body", frame, st)
+
+
+def quilt(m, size, faces, col, seam, cushion=0.35, crinkle=0.02, seed=0, c=(0, 0, 0), label="quilt"):
+    """Blanket quilted into cushions on the chosen faces of a box: each cushion is subdivided so its crinkle puffs it, the seams stay on the plane."""
+    for f in faces:
+        n, u, v = (V(a) for a in AX[f])
+        half = abs(n @ V(size)) / 2
+        su, sv = abs(u @ V(size)), abs(v @ V(size))
+        el, st = flush_field(tuple(V(c) + n * half), tuple(u), tuple(v), su, sv, max(1, round(su / cushion)), max(1, round(sv / cushion)),
+                             margin=0.02, gap=0.025, crinkle=crinkle, seed=seed + ord(f), div=3)
+        m.add(label, "foil", col, el)
+        m.add(label + "-seams", "foil", seam, st)
+
+
 def smallsat_detail(m, size, deck=GOLD, rail="#B9BEC6", seed=0, gps=True, thruster=True, tracker=True, mag=True):
     """The small parts every small satellite carries, for a box of `size` centred on the origin: four corner rails just outside the faces (running 1 cm
     past each end), a board on the +Z deck with a GPS patch, an antenna base and two sun sensors; on the -Z deck a star tracker with its baffle, a
