@@ -425,6 +425,10 @@ export const FAMILIES = [
   ['aerospacelab-vsp', 'a small satellite on the VSP bus (Aerospacelab)', 'form', 1, '19mc b 1 1 5vv'],
   ['jackal', 'a Jackal autonomous orbital vehicle (True Anomaly)', 'form', 1, '19mf 7 2i4 54a'],
   ['apex-aries', 'a satellite on the Aries bus (Apex)', 'dimensions', 1, '19mh 8am'],
+  // big-3 (2026-12-22): craft of 200 kg and more still generic, no picture found; forms
+  ['gaofen-5-01a', 'a Chinese hyperspectral satellite (Gaofen-5 01A)', 'form', 1, '165s'],
+  ['prc-spaceplane', 'a Chinese reusable test spacecraft', 'form', 1, '1g89'],
+  ['malligyong-1', 'a North Korean reconnaissance satellite (Malligyong-1)', 'form', 1, '1928'],
   ['astrosat-1000', 'an Astrosat-1000 imaging satellite', 'form', 1, 'x6l js 2ph'],
   ['aist-2t', 'a Russian AIST-2T stereo imaging satellite', 'form', 1, '1fw5 1'],
   // big-2 (2026-12-22): CHASE to its overview paper's pictures (replaces the chase-form route)
