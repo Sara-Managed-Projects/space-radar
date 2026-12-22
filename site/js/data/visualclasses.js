@@ -640,8 +640,6 @@ export const VISUAL_CLASSES = [
 "rassvet-2",
 "kondor-fka",
 "persona",
-"noss-3",
-"nro-t2",
 "wsf-m",
 "sbss",
 "sda-tracking-t0",
