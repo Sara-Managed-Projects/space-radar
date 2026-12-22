@@ -285,17 +285,17 @@ const FAM = (file, base, pre, rows) => Object.fromEntries(rows.map(([n, c]) => [
 // models-families-4: begin
 // What the routes of the families' fourth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
 const GF1B = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
-const GF5 = { colour: 'satellite', name: 'Gaofen-5', made: 'dimensions', axes: 'app' };
+const GF5 = { colour: 'satellite', name: 'a Gaofen environment satellite', made: 'dimensions', axes: 'app', generic: true };
 const GF7 = { colour: 'satellite', name: 'Gaofen-7', made: 'dimensions', axes: 'app' };
 const GF9 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
 const GF11 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
-const GF13 = { colour: 'satellite', name: 'Gaofen-13', made: 'dimensions', axes: 'app' };
-const GF14 = { colour: 'satellite', name: 'Gaofen-14', made: 'dimensions', axes: 'app' };
+const GF13 = { colour: 'satellite', name: 'a Gaofen geostationary imager', made: 'dimensions', axes: 'app', generic: true };
+const GF14 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
 // models-families-4: end
 // models-families-5: begin
 // What the routes of the families' fifth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
 const GF2 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
-const GF4 = { colour: 'satellite', name: 'Gaofen-4', made: 'dimensions', axes: 'app' };
+const GF4 = { colour: 'satellite', name: 'a Gaofen geostationary imager', made: 'dimensions', axes: 'app', generic: true };
 const GF6 = { colour: 'satellite', name: 'Gaofen-6', made: 'dimensions', axes: 'app' };
 const GF8 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
 const GFDM = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
