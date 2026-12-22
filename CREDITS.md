@@ -1302,6 +1302,10 @@ says "the kind of thing, not this exact one". No picture was used.
 
 Two new files at J. McDowell's GCAT sizes and outline (satcat.tsv of 2026-12-20, CC BY 4.0) and the published accounts of their buses, built in code
 (`tools/flatbox-builder/ekspress_md2.py` and `ekspress_am44.py`, sharing `geo_forms.py`). They are ILLUSTRATIVE FORM-FACTOR shapes (`kind: illustrative`): the card says "the kind of thing,
+### The military catalogue's unpictured craft: illustrative forms (models/milcom-8, 2026-12-22)
+
+Eight new files for craft of which nothing is published but J. McDowell's GCAT sizes and outline (satcat.tsv of 2026-12-20, CC BY 4.0), built in code
+(`tools/flatbox-builder/`, sharing `milcom_forms.py`). These are ILLUSTRATIVE FORM-FACTOR shapes (`kind: illustrative`): the card says "the kind of thing,
 not this exact one". No picture was used, because none is public.
 
 | File | What | What it was drawn from | Terms |
@@ -1311,6 +1315,29 @@ not this exact one". No picture was used, because none is public.
 
 **Credit line:**
 `Shapes are ours and illustrative, at GCAT's published sizes (built from public references); not these craft's look, which we have not drawn from any picture; for Ekspress-AM44 the sources disagree on the bus`
+| `persona.glb` (20 KB) | Persona (illustrative): Russia's Persona electro-optical reconnaissance satellites COSMOS 2486 (2013) and COSMOS 2506 (2015), a stand-in | GCAT's size and mass for Persona and the published account of its Yantar-derived bus and telescope; no picture of a Persona is public; built from public references by Space Radar in code (tools/flatbox-builder/persona.py) | illustrative |
+| `naprazheniye.glb` (10 KB) | Naprazheniye (illustrative): COSMOS 2523, the small craft released in 2017 from COSMOS 2521 (itself released from COSMOS 2519), a stand-in | GCAT's size and mass for COSMOS 2523; no picture of it is public; built from public references by Space Radar in code (tools/flatbox-builder/naprazheniye.py) | illustrative |
+| `lotos-subsat.glb` (7 KB) | Lotos subsatellite (illustrative): the two Lotos subsatellites COSMOS 2566 and COSMOS 2571, launched with the Lotos-S1 satellites COSMOS 2565 and 2570, a stand-in | GCAT's size and mass for the two Lotos subsatellites; no picture of either is public; built from public references by Space Radar in code (tools/flatbox-builder/lotos_subsat.py) | illustrative |
+| `mozhaets-6.glb` (7 KB) | Mozhaets-6 (illustrative): COSMOS 2595 (Mozhaets-6), the Mozhaisky Military Space Academy's small training satellite, a stand-in | GCAT's size and mass for Mozhaets-6; no picture of the flight craft is public; built from public references by Space Radar in code (tools/flatbox-builder/mozhaets_6.py) | illustrative |
+| `ru-unk-a.glb` (11 KB) | Unidentified Russian craft of 2026-023 (illustrative): the eight unidentified Russian craft of launch 2026-023, COSMOS 2601 to 2608, a stand-in | GCAT's uncertain size and mass for the eight craft of 2026-023; nothing else about them is published; built from public references by Space Radar in code (tools/flatbox-builder/ru_unk_a.py) | illustrative |
+| `ru-unk-b.glb` (13 KB) | Unidentified Russian craft of 2026-083 (illustrative): the six unidentified Russian craft of launch 2026-083, COSMOS 2609 to 2614, a stand-in | GCAT's size for the six craft of 2026-083; nothing else about them is published; built from public references by Space Radar in code (tools/flatbox-builder/ru_unk_b.py) | illustrative |
+| `usa-p11.glb` (8 KB) | P-11 subsatellite (illustrative): USA 81 (1992), a US signals-intelligence subsatellite of the P-11 series, a stand-in | GCAT's uncertain size for USA 81; no picture of it is public; built from public references by Space Radar in code (tools/flatbox-builder/usa_p11.py) | illustrative |
+| `usa-sldcom.glb` (7 KB) | SLDCOM (illustrative): USA 119 (1996), the craft GCAT calls SLDCOM 4, launched with a NOSS pair, a stand-in | GCAT's uncertain size for USA 119; no picture of it is public; built from public references by Space Radar in code (tools/flatbox-builder/usa_sldcom.py) | illustrative |
+
+**Credit line:**
+`Shapes are ours and illustrative, at GCAT's published sizes (built from public references); not these craft's look, which nobody has shown`
+### The families' seventh pass (2026-12-22, forge #174)
+
+One new file for a constellation that had no model, built in code (`tools/flatbox-builder/`) from published masses and the
+renditions Gunter's Space Page prints. No dimensions are published, so every size is ours; each row in `registry/models.yaml` says so.
+Every picture was LOOKED AT ONLY; no picture is in any file. It is routed by catalogue number from `site/js/data/familyroutes.js`.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `geesat.glb` | GeeSAT (Geely), 63 craft: a gold-foil box, two wings of three blue panels, a pale round plate on the Earth face | Geespace's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/geesat-1.htm>), looked at only; 130 kg | ours; facts quoted |
+
+**Credit line:**
+`3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
 
 ## 3b-9. Four more built from dimensions — MetOp, XMM-Newton, TerraSAR-X, StriX (2026-10-13)
 
@@ -1947,6 +1974,35 @@ The military and government families' first pass (models-milcom, 21 Dec 2026): t
 | `globalstar-3.glb` (55 KB) | Globalstar replenishment (MDA, Rocket Lab bus): a gold and black box, a copper hexagonal array and a dark receive array on its Earth face, two wings of 2 x 2 panels, 6.1 m | MDA Space's photograph, SpaceX's deployment frame and Rocket Lab's render (looked at only); built from public references by Space Radar in code (tools/flatbox-builder/globalstar_3.py) | no dimensions are published; the pictures are looked at only |
 | `globalstar-1.glb` (52 KB) | Globalstar first generation (LS-400): a gold trapezoidal box, two hexagonal phased arrays on its Earth deck, white D-shaped frames holding two wings of four panels, 12 m | Starsem's 2007 launch kit (photographs and painting), Globalstar's painting via Gunter's Space Page and a Microwave Journal drawing (looked at only); published mass and GCAT's sizes; built from public references by Space Radar in code (tools/flatbox-builder/globalstar_1.py) | sizes are facts; the pictures are looked at only |
 <!-- models-milcom-1: end -->
+<!-- models-milcom-3: begin -->
+The military and government families' second COSMOS pass (models-milcom, 21 Dec 2026): EMKA, Plazma-A and Oko built from published facts and pictures, and six ILLUSTRATIVE form-factor models (Nivelir, SKRL-756, Nivelir-L on Karat-200, 14F166A and its subsatellite, Garpun) for craft whose look was never published, each labelled so on its card: built in code (`tools/flatbox-builder/`) from published facts and pictures that were LOOKED AT ONLY; no picture and no mesh of anyone else's is in a file. `registry/models.yaml` has a row for each with what is published, what was read off pictures and what is ours, and the card says which of "published dimensions and pictures", "the maker's renders" or "illustrative" it is.
+
+| File | What | What it was drawn from | Terms |
+|---|---|---|---|
+| `emka.glb` (39 KB) | EMKA (VNIIEM): a box clad in dark-blue cells with yellow edges, a camera hood at the Earth end, star trackers at the other; worn by the EMKA and OO-MKA craft as the kind of thing | VNIIEM's render, SKTB Plastik's drawings and A. Zak's illustration on RussianSpaceWeb (looked at only); VNIIEM's published size; built from public references by Space Radar in code (tools/flatbox-builder/emka.py) | sizes are facts; the pictures are looked at only |
+| `plazma-a.glb` (53 KB) | Plazma-A (TOPAZ reactor test craft): a long pale cylinder, the black faceted radiator cone, the reactor and its control drums, two long booms, 16.5 m | a museum photograph of the TOPAZ model on Wikimedia Commons and Gunter's drawing (looked at only); GCAT's sizes; built from public references by Space Radar in code (tools/flatbox-builder/plazma_a.py) | sizes are facts; the pictures are looked at only |
+| `oko-us-k.glb` (65 KB) | Oko (US-K): a white ribbed drum in a rail cage, the telescope's long black sunshade, an umbrella dish, two wings, 5.0 m (GCAT's span) | A. Zak's photographs of the exhibition craft (RussianSpaceWeb) and Gunter's drawing (looked at only); GCAT's and Podvig's sizes; built from public references by Space Radar in code (tools/flatbox-builder/oko_us_k.py) | sizes are facts; the pictures are looked at only |
+| `nivelir.glb` (15 KB) | Nivelir (illustrative): a cell-clad hexagonal cylinder with a camera and rangefinder | published numbers only: no picture of the craft is public; built from public references by Space Radar in code (tools/flatbox-builder/nivelir.py) | illustrative; sizes are facts |
+| `skrl-756.glb` (13 KB) | SKRL-756 (illustrative): a 0.8 m polished calibration sphere | published numbers; a stack photograph on Gunter's Space Page (looked at only); built from public references by Space Radar in code (tools/flatbox-builder/skrl_756.py) | illustrative; sizes are facts |
+| `karat-200.glb` (31 KB) | Nivelir-L on Karat-200 (illustrative): a gold octagonal bus with radiators, an optical payload end, two wings of three panels | NPO Lavochkin's renders of Arka on the same bus (looked at only); published numbers; built from public references by Space Radar in code (tools/flatbox-builder/karat_200.py) | illustrative; sizes are facts |
+| `ru-14f166.glb` (30 KB) | 14F166A (illustrative): a flared cell-clad drum with a sensor end and an empty subsatellite cradle | published numbers only: no picture of the craft is public; built from public references by Space Radar in code (tools/flatbox-builder/ru_14f166.py) | illustrative; sizes are facts |
+| `ru-14f166-ss.glb` (13 KB) | the 14F166A subsatellite (illustrative): a 0.5 m cell-clad box | published numbers only: no picture of it is public; built from public references by Space Radar in code (tools/flatbox-builder/ru_14f166_ss.py) | illustrative; sizes are facts |
+| `garpun.glb` (42 KB) | Garpun (illustrative): an Ekspress-2000-family box with two large steerable relay dishes and two wings | ISS Reshetnev's views of the same bus family (looked at only); published numbers; built from public references by Space Radar in code (tools/flatbox-builder/garpun.py) | illustrative; sizes are facts |
+<!-- models-milcom-3: end -->
+
+<!-- models-milcom-4: begin -->
+The Ekspress and EUTELSAT QUANTUM geostationary satellites (models-milcom, 21 Dec 2026): ISS Reshetnev's Ekspress-1000 in four looks, Ekspress-AM5 and -AM6 on the Ekspress-2000 bus, and EUTELSAT QUANTUM: built in code (`tools/flatbox-builder/`) from published facts and pictures that were LOOKED AT ONLY; no picture and no mesh of anyone else's is in a file. `registry/models.yaml` has a row for each with what is published, what was read off pictures and what is ours, and the card says which of "published dimensions and pictures", "the maker's renders" or "illustrative" it is.
+
+| File | What | What it was drawn from | Terms |
+|---|---|---|---|
+| `ekspress-1000n.glb` (60 KB) | Ekspress-1000N (Ekspress 80, AMU3, AMU7): a black-blanketed box, two dark reflectors one each side, two wings of three panels, 15 m | ISS Reshetnev's render and RSCC's drawings (via Gunter's Space Page) and the photographs on RussianSpaceWeb (looked at only); GCAT's and RussianSpaceWeb's figures; built from public references by Space Radar in code (tools/flatbox-builder/ekspress_1000n.py) | sizes are facts; the pictures are looked at only and are not in the file |
+| `ekspress-103.glb` (69 KB) | Ekspress 103: the Ekspress-1000N box with three dark reflectors (two on one side), two wings of three panels, 15 m | ISS Reshetnev's render (via Gunter's Space Page) and photographs on RussianSpaceWeb (looked at only); built from public references by Space Radar in code (tools/flatbox-builder/ekspress_103.py) | sizes are facts; the pictures are looked at only and are not in the file |
+| `ekspress-at.glb` (61 KB) | Ekspress-AT1 and -AT2: the Ekspress-1000 box with one large reflector and one small dish, two wings of three panels, 15 m | ISS Reshetnev's renders (via Gunter's Space Page) and Roskosmos's photographs on RussianSpaceWeb (looked at only); built from public references by Space Radar in code (tools/flatbox-builder/ekspress_at.py) | sizes are facts; the pictures are looked at only and are not in the file |
+| `ekspress-am8.glb` (70 KB) | Ekspress-AM8: the Ekspress-1000 box with three dark reflectors and a dish on a truss tower, two wings of three panels, 15 m | ISS Reshetnev's renders and photographs (via Gunter's Space Page and RussianSpaceWeb; looked at only); built from public references by Space Radar in code (tools/flatbox-builder/ekspress_am8.py) | sizes are facts; the pictures are looked at only and are not in the file |
+| `ekspress-2000.glb` (75 KB) | Ekspress-AM5 (Ekspress-2000): a long gold box, two large side reflectors, a crowded Earth deck, two wings of five panels in a cross, over 33 m | ISS Reshetnev's renders and Khrunichev's photographs (via Gunter's Space Page and RussianSpaceWeb; looked at only); RussianSpaceWeb's figures; built from public references by Space Radar in code (tools/flatbox-builder/ekspress_2000.py) | sizes are facts; the pictures are looked at only |
+| `ekspress-am6.glb` (76 KB) | Ekspress-AM6 (Ekspress-2000): Ekspress-AM5's shape with a second steerable Ku dish on the deck and longer panels | ISS Reshetnev's renders and Khrunichev's photographs (via RussianSpaceWeb; looked at only); RussianSpaceWeb's figures; built from public references by Space Radar in code (tools/flatbox-builder/ekspress_am6.py) | sizes are facts; the pictures are looked at only |
+| `eutelsat-quantum.glb` (70 KB) | EUTELSAT QUANTUM: a gold and silver box, the ELSA+ tile array, two horn clusters feeding two reflectors, two wings of three panels, 17 m | ESA's and Airbus's photographs (looked at only); ESA's figures and GCAT's sizes; built from public references by Space Radar in code (tools/flatbox-builder/eutelsat_quantum.py) | sizes are facts; the pictures are looked at only |
+<!-- models-milcom-4: end -->
 
 **Credit lines:**
 `3D model: built by Space Radar from published dimensions (McDowell's GCAT, CC BY 4.0; no free picture of the craft)`;
