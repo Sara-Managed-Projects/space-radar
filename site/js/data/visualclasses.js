@@ -710,7 +710,8 @@ export const VISUAL_CLASSES = [
 "tianshi-01-form",
 "tee-01b-form",
 "dtc-test-form",
-"yt-pkm-form"
+"yt-pkm-form",
+"yaogan-military-form"
 ],
 "model_kinds": [
 "satellite-iridium",

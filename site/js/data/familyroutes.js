@@ -304,5 +304,7 @@ export const FAMILIES = [
   ['dtc-test-form', 'a direct-to-cell test satellite', 'form', 1, '1hls 1'],
   // no picture from a usable source; GCAT names 2023-005C the Apstar 6E PKM, CAST YT-PKM
   ['yt-pkm-form', 'a kick stage', 'form', 1, '16s7'],
+  // the public catalogue names say only that these objects belong to a Yaogan launch; GCAT has no entry for them, so the form makes no claim on maker, size or role
+  ['yaogan-military-form', 'a Chinese military satellite', 'form', 1, '261r 1 1 1 1 2 3i 1 1 6d 1 1 3d 1 1 1 1 1'],
   // models/cn-gov (familyroutes): end
 ];
