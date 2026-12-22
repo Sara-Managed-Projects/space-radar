@@ -150,6 +150,34 @@ def tracker(m, c, n, up=(0, 0, 1), r=0.045, body_col="#1E2025", baffle_col="#2E3
     m.add(label + "-lens", "mirror", "#1A2230", disc(c + n * 0.125, n, r * 0.7, 10))  # 5 mm proud of the head: no depth fight
 
 
+
+def flush_field(c, u, v, su, sv, nu, nv, margin=0.04, gap=0.016):
+    """ONE PLANE, NO LAYERS (the coplanar rule of 21 Dec): a face su x sv (normal u x v) cut into an nu x nv field of elements and the
+    strips around and between them, none overlapping. Returns (elements, strips) as two meshes on the same plane, to be added in two
+    colours: cells and their frame, tiles and their lines. tools/stage-builder/coplanar.py finds nothing to fight between them."""
+    c, u, v = V(c), unit(V(u)), unit(V(v))
+    ew, eh = (su - 2 * margin - (nu - 1) * gap) / nu, (sv - 2 * margin - (nv - 1) * gap) / nv
+    us = [-su / 2 + margin + i * (ew + gap) for i in range(nu)]
+    vs = [-sv / 2 + margin + j * (eh + gap) for j in range(nv)]
+    rect = lambda a0, a1, b0, b1: grid(c + u * ((a0 + a1) / 2) + v * ((b0 + b1) / 2), u, v, a1 - a0, b1 - b0)
+    cells = [rect(a, a + ew, b, b + eh) for a in us for b in vs]
+    a0, a1, b0, b1 = -su / 2 + margin, su / 2 - margin, -sv / 2 + margin, sv / 2 - margin
+    strips = [rect(-su / 2, su / 2, -sv / 2, b0), rect(-su / 2, su / 2, b1, sv / 2), rect(-su / 2, a0, b0, b1), rect(a1, su / 2, b0, b1)]
+    strips += [rect(a0, a1, vs[j] + eh, vs[j + 1]) for j in range(nv - 1)]
+    strips += [rect(us[i] + ew, us[i + 1], b, b + eh) for b in vs for i in range(nu - 1)]
+    return merge(cells), merge(strips)
+
+
+def tracker_clear(m, c, n, up=(0, 0, 1), r=0.045, body_col="#1E2025", baffle_col="#2E3238", label="star-tracker"):
+    """tracker() with no layers: the optical head's outer cap is left open and the lens is the head's end, so no two faces lie on one
+    plane (tracker() puts its lens 1 mm over the head's cap, which coplanar.py reports)."""
+    c, n = V(c), unit(V(n))
+    R = up_frame(n, up)
+    m.add(label, "body", body_col, box(c + n * 0.04, (r * 2.6, r * 2.2, 0.08), R))
+    m.add(label + "-head", "body", "#9AA1AB", frustum(c + n * 0.08, c + n * 0.12, r * 0.9, r * 0.9, 10, caps=False))
+    m.add(label + "-baffle", "body", baffle_col, frustum(c + n * 0.12, c + n * 0.3, r * 0.95, r * 1.5, 12, caps=False))
+    m.add(label + "-lens", "mirror", "#1A2230", disc(c + n * 0.12, n, r * 0.9, 10))
+
 FLATBOX = os.path.dirname(os.path.abspath(__file__))
 
 
