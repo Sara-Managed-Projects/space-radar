@@ -88,7 +88,7 @@ def build():
     # the ion thruster on the -X end
     tc = V(-L / 2 - 0.01, 0, 0.06)
     m.add("thruster", "body", GREY, frustum(tc, tc + V(-0.07, 0, 0), 0.045, 0.05, 14))
-    m.add("thruster-grid", "body", DARK, disc(tc + V(-0.071, 0, 0), (-1, 0, 0), 0.042, 14))
+    m.add("thruster-grid", "body", DARK, disc(tc + V(-0.077, 0, 0), (-1, 0, 0), 0.042, 14))
     # the separation plate and four feet on the bottom (-Z)
     m.add("sep-plate", "body", SILVER, box((0, 0, -H / 2 - 0.012), (L - 0.04, W - 0.06, 0.016)))
     m.add("feet", "body", GREY, merge([frustum((sx * 0.25, sy * 0.15, -H / 2 - 0.02), (sx * 0.25, sy * 0.15, -H / 2 - 0.06), 0.025, 0.025, 8) for sx in (-1, 1) for sy in (-1, 1)]))

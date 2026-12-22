@@ -18,6 +18,7 @@ that would claim one.
 import flib
 from flib import *  # noqa: F401,F403
 from cn_syparts import panel, wing, whip, thrusters, sensor, ring, radiator, CELL, WHITE, GREY, DARK
+import cn_clear  # noqa: E402
 
 FILE_ID = "shijian-6-large"
 BX, BY, BZ = 1.4, 1.4, 1.2
@@ -55,6 +56,7 @@ def build():
     # THE WINGS: three panels a side, each 1.0 m along by 1.25 m across, cells to +Y; span 8.6 m
     for s in (-1, 1):
         wing(m, s, s * BX / 2, 3, 1.0, 1.25, (6, 8), z=0.05, yoke=0.28, cell_col=CELL)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#C9C6BC"): WHITE, (None, "#3A3F48"): DARK, (None, "#2A2D33"): DARK, (None, "#C5CCD6"): FOIL_SILVER[1]})
 
 

@@ -55,12 +55,12 @@ def build():
         for k in range(2):
             xc = s * (BX / 2 + 0.04 + pw / 2 + k * (pw + 0.02))
             panel(m, (xc, 0.0, 0.0), (1, 0, 0), (0, 0, -1), pw, ph, (5, 3))
-            cups += [box((xc + dx * pw * 0.48, 0.01, dz * ph * 0.42), (0.02, 0.014, 0.025)) for dx in (-1, 1) for dz in (-1, 0, 1)]
+            cups += [box((xc + dx * pw * 0.48, 0.02, dz * ph * 0.42), (0.02, 0.014, 0.025)) for dx in (-1, 1) for dz in (-1, 0, 1)]
         m.add("hinge", "body", BRASS, merge([box((s * (BX / 2 + 0.02 + k * (pw + 0.02)), 0, dz), (0.03, 0.025, 0.05)) for k in (0, 1) for dz in (-0.1, 0.1)]))
     m.add("holddown", "body", WHITE, merge(cups))
     # THE ELECTRIC-FIELD ANTENNA: two wire booms along +/-Y from small deployer drums, a probe at each tip
     for sy in (-1, 1):
-        b = V(0.0, sy * (BY / 2), -0.08)
+        b = V(0.0, sy * (BY / 2 + 0.008), -0.08)
         m.add("deployer", "body", GREY, frustum(b, b + V(0, sy * 0.05, 0), 0.03, 0.03, 10))
         m.add("efield-boom", "body", "#D7DBDF", rod(b + V(0, sy * 0.05, 0), b + V(0, sy * 6.0, 0), 0.006, 4))
         m.add("efield-probe", "body", DARK, frustum(b + V(0, sy * 5.85, 0), b + V(0, sy * 6.05, 0), 0.02, 0.02, 8))

@@ -20,6 +20,7 @@ import flib
 from flib import *  # noqa: F401,F403
 from clib import dish
 from cn_tianhui1 import cast2000_bus, WHITE, DARK, GREY, BLACKLENS
+import cn_clear  # noqa: E402
 
 FILE_ID = "cast2000-form"
 
@@ -52,6 +53,7 @@ def build():
     tracker(m, (-0.6, 0.55, top), (-0.4, 0.4, 1), up=(1, 0, 0), r=0.04)
     m.add("gps-patch", "body", WHITE, frustum((0.65, 0.6, top), (0.65, 0.6, top + 0.04), 0.07, 0.06, 10))
     harness(m, [(-0.1, 0.35, top + 0.02), (0.15, 0.35, top + 0.02), (0.15, 0.1, top + 0.02)], 0.012, "#C9C6BC", clips=GREY)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#9AA1AB"): GREY, (None, "#B9BEC6"): GREY,
                        (None, "#C9C6BC"): WHITE, (None, "#3A3F48"): DARK})
 

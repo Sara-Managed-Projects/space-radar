@@ -17,6 +17,7 @@ craft (not seen).
 import flib
 from flib import *  # noqa: F401,F403
 from lib import cell_panel
+import cn_clear  # noqa: E402
 
 FILE_ID = "tianyi-35-nchu"
 BX, BY, BZ = 0.46, 0.40, 0.72
@@ -38,7 +39,7 @@ def build():
     m.add("structure", "body", DARK, box((0, 0, 0), (BX - 0.02, BY - 0.02, BZ - 0.02)))
     blanket_box(m, "blanket", (0, 0, 0), (BX, BY, BZ), FOIL_SILVER, faces="yYzZ", seed=4, cut=0.08, crinkle=0.01, panels=(1, 2))
     blanket_box(m, "blanket-gold", (0, 0, 0), (BX, BY, BZ), FOIL_GOLD, faces="xX", seed=6, cut=0.08, crinkle=0.01, panels=(1, 2))
-    m.add("edge-tape", "foil", FOIL_GOLD[0], merge([box((sx * BX / 2, sy * BY / 2, 0), (0.035, 0.03, BZ + 0.01)) for sx in (-1, 1) for sy in (-1, 1)]))
+    m.add("edge-tape", "foil", FOIL_GOLD[0], merge([cn_clear.rail((sx * BX / 2, sy * BY / 2, 0), (0.035, 0.03, BZ + 0.01)) for sx in (-1, 1) for sy in (-1, 1)]))
     # the face (+Y): the open square frame of machined bars with corner brackets
     fy = BY / 2 + 0.012
     zc, a = 0.06, 0.3

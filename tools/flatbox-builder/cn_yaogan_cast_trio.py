@@ -40,15 +40,15 @@ def build():
     for (x, y) in ((-0.28, -0.24), (0.28, -0.24), (-0.28, 0.2), (0.28, 0.2)):
         c = V(x, y, top + 0.04)
         m.add("spiral-cup", "body", GREY, frustum(c, c + V(0, 0, 0.08), 0.13, 0.14, 14))
-        m.add("spiral-radome", "body", WHITE, disc(c + V(0, 0, 0.081), (0, 0, 1), 0.125, 14))
-        m.add("spiral-arm", "body", DARK, merge([box(c + V(0, 0, 0.083), (0.2, 0.012, 0.004), R=rot((0, 0, 1), a)) for a in (20, 110)]))
+        m.add("spiral-radome", "body", WHITE, disc(c + V(0, 0, 0.087), (0, 0, 1), 0.125, 14))
+        m.add("spiral-arm", "body", DARK, merge([box(c + V(0, 0, 0.093), (0.2, 0.012, 0.004), R=rot((0, 0, 1), a)) for a in (20, 110)]))
     helix(m, (0.0, -0.3, top + 0.04), (0, 0, 1), 0.32, 0.035, label="helix")
     helix(m, (0.0, 0.32, top + 0.04), (0, 0, 1), 0.32, 0.035, label="helix")
     m.add("downlink-horn", "body", GREY, frustum((0.0, 0.0, top + 0.04), (0.0, 0.0, top + 0.18), 0.04, 0.09, 12, caps=False))
     m.add("horn-throat", "body", DARK, disc((0.0, 0.0, top + 0.06), (0, 0, 1), 0.04, 12))
     # side: star tracker on the -X upper corner, a magnetometer stub, harness
     tracker(m, (-BX / 2 - 0.01, -0.3, BZ - 0.25), (-1, -0.3, 0.5), up=(0, 0, 1), r=0.035)
-    m.add("sun-sensor", "body", PLATE, merge([box((sx * (BX / 2 + 0.02), 0.35, BZ - 0.1), (0.04, 0.08, 0.06)) for sx in (-1, 1)]))
+    m.add("sun-sensor", "body", PLATE, merge([box((sx * (BX / 2 + 0.04), 0.35, BZ - 0.1), (0.04, 0.08, 0.06)) for sx in (-1, 1)]))
     harness(m, [(BX / 2 - 0.08, BY / 2 + 0.02, 0.2), (BX / 2 - 0.08, BY / 2 + 0.02, BZ - 0.1), (0.2, BY / 2 + 0.02, BZ - 0.05)], 0.012, "#C9C6BC", clips=GREY)
     # underneath: separation ring, a small tank dome, four thrusters
     m.add("adapter", "body", "#9AA1AB", frustum((0, 0, -0.01), (0, 0, -0.1), 0.3, 0.3, 24, caps=False))

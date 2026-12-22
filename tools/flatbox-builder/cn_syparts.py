@@ -24,17 +24,13 @@ def panel(m, c, u, v, su, sv, cells, cell_col=CELL, frame_col=FRAME, back_col=BA
     c, u, v = V(c), unit(V(u)), unit(V(v))
     n = np.cross(u, v)
     R = np.column_stack([u, v, n])
-    m.add(label + "-frame", "body", frame_col, box(c, (su, sv, thick), R, faces="xXyYZ"))
+    # the cell face is cut flush (flib.flush_cells: cells, the lines between them, the frame round them, all in the panel's own face), so no
+    # layer lies over another (the coplanar rule of 21 Dec)
+    m.add(label + "-frame", "body", frame_col, box(c, (su, sv, thick), R, faces="xXyY"))
     m.add(label + "-back", "body", back_col, box(c, (su, sv, thick), R, faces="z"))
-    nu, nv = cells
-    cu = (su - 2 * border - (nu - 1) * gap) / nu
-    cv = (sv - 2 * border - (nv - 1) * gap) / nv
-    tiles = []
-    for i in range(nu):
-        for j in range(nv):
-            p = c + u * (-su / 2 + border + cu / 2 + i * (cu + gap)) + v * (-sv / 2 + border + cv / 2 + j * (cv + gap)) + n * (thick / 2 + 0.004)
-            tiles.append(grid(p, u, v, cu, cv))
-    m.add("solar-panel", "solar-panel", cell_col, merge(tiles))
+    cl, ln, bd = flib.flush_cells(c + n * (thick / 2), u, v, su, sv, cells, gap, border)
+    m.add("solar-panel", "solar-panel", cell_col, cl)
+    m.add(label + "-frame", "body", frame_col, merge([p for p in (ln, bd) if p is not None]))
 
 
 def wing(m, sgn, x0, n, plen, pw, cells, z=0.0, y=0.0, yoke=0.3, gap=0.05, cell_col=CELL, frame_col=FRAME, back_col=BACK, sada_col=DARK, sada_r=0.08):
@@ -70,8 +66,9 @@ def thrusters(m, pts, n, r=0.018, length=0.06, col=GREY):
 def sensor(m, c, n, r=0.05, h=0.05, body_col=WHITE, face_col=DARK, label="sun-sensor"):
     """A small round sensor (sun or earth sensor): a short drum and its dark face."""
     c, n = V(c), unit(V(n))
-    m.add(label, "body", body_col, frustum(c, c + n * h, r, r * 0.85, 10))
-    m.add(label + "-face", "mirror", face_col, disc(c + n * (h + 0.001), n, r * 0.6, 10))
+    m.add(label, "body", body_col, frustum(c, c + n * h, r, r * 0.85, 10, caps=False))
+    m.add(label, "body", body_col, disc(c + n * h, n, r * 0.85, 10, r_in=r * 0.6))  # the drum's top round the face, in one plane with it
+    m.add(label + "-face", "mirror", face_col, disc(c + n * h, n, r * 0.6, 10))
 
 
 def ring(m, z, r, h=0.08, col=GREY, label="adapter"):
@@ -85,8 +82,11 @@ def radiator(m, c, n, u, su, sv, col="#C5CCD6", line_col=GREY, nl=4, label="radi
     c, n, u = V(c), unit(V(n)), unit(V(u))
     v = np.cross(n, u)
     R = np.column_stack([u, v, n])
-    m.add(label, "body", col, box(c + n * 0.006, (su, sv, 0.012), R, faces="Z"))
-    m.add(label + "-line", "body", line_col, merge([box(c + n * 0.014 + u * (-su / 2 + su * k / nl), (0.012, sv, 0.004), R, faces="Z") for k in range(1, nl)]))
+    # the plate's face and the joint lines in one plane (flib.flush_cells with no border)
+    cl, ln, _bd = flib.flush_cells(c + n * 0.012, u, v, su, sv, (nl, 1), 0.012, 0.0)
+    m.add(label, "body", col, cl)
+    if ln is not None:
+        m.add(label + "-line", "body", line_col, ln)
 
 
 def counts(m):

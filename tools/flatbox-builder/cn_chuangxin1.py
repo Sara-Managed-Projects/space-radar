@@ -44,9 +44,9 @@ def build():
     top = BZ / 2
     m.add("top", "body", "#B9BEC6", box((0, 0, top + 0.005), (BX + 0.01, BY + 0.01, 0.01)))
     panel(m, V(0, 0, top + 0.012), (1, 0, 0), (0, 1, 0), BX - 0.08, BY - 0.08, (5, 5), cell_col=CELLD, frame_col=FRAMEC, back_col=FRAMEC, thick=0.004, gap=0.006, border=0.012, label="top-cells")
-    whip(m, V(0.18, 0.2, top), (0.1, 0.1, 1), 0.32)
-    whip(m, V(-0.18, 0.2, top), (-0.1, 0.1, 1), 0.32)
-    m.add("post", "body", WHITE, frustum(V(0.0, -0.18, top), V(0.0, -0.18, top + 0.09), 0.02, 0.02, 8))
+    whip(m, V(0.18, 0.2, top + 0.016), (0.1, 0.1, 1), 0.32)
+    whip(m, V(-0.18, 0.2, top + 0.016), (-0.1, 0.1, 1), 0.32)
+    m.add("post", "body", WHITE, frustum(V(0.0, -0.18, top + 0.016), V(0.0, -0.18, top + 0.09), 0.02, 0.02, 8))
     m.add("post-cap", "body", WHITE, lib.sphere(V(0.0, -0.18, top + 0.09), 0.03, 4, 8))
     # the far end: the separation ring on a spider of struts
     bot = -BZ / 2

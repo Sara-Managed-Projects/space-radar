@@ -15,6 +15,7 @@ helices, a dipole row: the general fit of a radio-intercept craft), the crosslin
 """
 import flib
 from flib import *  # noqa: F401,F403
+import cn_clear  # noqa: E402
 
 FILE_ID = "yaogan-jb8-form"
 BX, BY, BZ = 1.0, 0.9, 1.1
@@ -30,8 +31,8 @@ def build():
     m.add("structure", "body", DARK, box(bc, (BX - 0.02, BY - 0.02, BZ - 0.02)))
     blanket_box(m, "blanket", bc, (BX, BY, BZ), FOIL_AMBER, faces="xXyYz", seed=4, cut=0.22, crinkle=0.016, panels=(1, 1))
     e = 0.03
-    rails = [box((sx * BX / 2, sy * BY / 2, BZ / 2), (e, e, BZ + e)) for sx in (-1, 1) for sy in (-1, 1)]
-    rails += [box((0, sy * BY / 2, z), (BX + e, e, e)) for sy in (-1, 1) for z in (0, BZ)]
+    rails = [cn_clear.rail((sx * BX / 2, sy * BY / 2, BZ / 2), (e, e, BZ + e)) for sx in (-1, 1) for sy in (-1, 1)]
+    rails += [cn_clear.rail((0, sy * BY / 2, z), (BX + e, e, e)) for sy in (-1, 1) for z in (0, BZ)]
     m.add("frame", "body", GREY, merge(rails))
     m.add("radiator", "body", WHITE, merge([box((0, s * (BY / 2 + 0.02), BZ * 0.6), (BX * 0.6, 0.012, BZ * 0.45)) for s in (-1, 1)]))
     # THE EARTH FACE: a silver deck; two flat spiral discs (wide-band receivers), a row of four short dipoles, two helices

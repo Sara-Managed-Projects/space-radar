@@ -19,6 +19,7 @@ m, the dish, the tanks, trackers and thrusters.
 import flib
 from flib import *  # noqa: F401,F403
 from clib import dish
+import cn_clear  # noqa: E402
 
 FILE_ID = "yaogan-phoenix-eye-2-form"
 BX, BY, BZ = 2.0, 1.8, 2.4
@@ -33,17 +34,17 @@ def build():
     m = Model(FILE_ID)
     bc = V(0, 0, BZ / 2)
     m.add("structure", "body", DARK, box(bc, (BX - 0.02, BY - 0.02, BZ - 0.02)))
-    blanket_box(m, "blanket", bc, (BX, BY, BZ), FOIL_GOLD, faces="xXyYz", seed=12, cut=0.24, crinkle=0.024)
-    e = 0.04
-    rails = [box((sx * BX / 2, sy * BY / 2, BZ / 2), (e, e, BZ + e)) for sx in (-1, 1) for sy in (-1, 1)]
-    rails += [box((0, sy * BY / 2, z), (BX + e, e, e)) for sy in (-1, 1) for z in (0, BZ, BZ * 0.42)]
-    rails += [box((sx * BX / 2, 0, z), (e, BY + e, e)) for sx in (-1, 1) for z in (0, BZ, BZ * 0.42)]
+    blanket_box(m, "blanket", bc, (BX, BY, BZ), FOIL_GOLD, faces="xXyYz", seed=12, cut=0.24, crinkle=0.012)
+    e = 0.07
+    rails = [cn_clear.rail((sx * BX / 2, sy * BY / 2, BZ / 2), (e, e, BZ + e)) for sx in (-1, 1) for sy in (-1, 1)]
+    rails += [cn_clear.rail((0, sy * BY / 2, z), (BX + e, e, e)) for sy in (-1, 1) for z in (0, BZ, BZ * 0.42)]
+    rails += [cn_clear.rail((sx * BX / 2, 0, z), (e, BY + e, e)) for sx in (-1, 1) for z in (0, BZ, BZ * 0.42)]
     m.add("frame", "body", GREY, merge(rails))
     # white radiators on +-Y of the upper (payload) module
     for s in (-1, 1):
         y = s * (BY / 2 + 0.03)
         m.add("radiator", "body", WHITE, box((0, y, BZ * 0.72), (BX * 0.7, 0.015, BZ * 0.4)))
-        m.add("radiator-lines", "body", GREY, merge([box((-BX * 0.35 + BX * 0.7 * k / 5, y + s * 0.01, BZ * 0.72), (0.014, 0.01, BZ * 0.4)) for k in range(1, 5)]))
+        m.add("radiator-lines", "body", GREY, merge([box((-BX * 0.35 + BX * 0.7 * k / 5, y + s * 0.01, BZ * 0.72), (0.014, 0.01, BZ * 0.4 - 0.02)) for k in range(1, 5)]))
     # THE TELESCOPE: a silver-wrapped barrel standing out of the Earth face, a black sunshade with a slanted cut, a collar
     top = BZ
     blanket(m, "deck", V(0, 0, top + 0.012), (1, 0, 0), (0, 1, 0), BX, BY, FOIL_SILVER, seed=6, cut=0.25, crinkle=0.01, panels=(2, 2))
@@ -79,6 +80,7 @@ def build():
     for sgn in (-1, 1):
         array_wing(m, sgn, sgn * BX / 2, 3, 1.4, 1.7, (6, 5), yoke=0.6, cell_col=CELL, frame_col="#2A2D33", back_col=DARK,
                    line_col="#9AA3B2", z=BZ * 0.4, gap=0.04)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#9AA1AB"): GREY, (None, "#C9C6BC"): WHITE,
                        (None, "#9AA3B2"): GREY, (None, "#B9BEC6"): GREY, (None, "#3A3F48"): DARK, (None, "#C9CED6"): WHITE,
                        (None, "#E9EBEE"): WHITE})

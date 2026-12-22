@@ -15,6 +15,7 @@ deck's dishes, omnis and tower.
 """
 import cn_geokit as k
 from cn_geokit import palette, FOLDS
+import cn_clear  # noqa: E402
 
 FILE_ID = "cast-heavy-form"
 
@@ -23,6 +24,7 @@ def build():
     m = k.Model(FILE_ID)
     k.geo_form(m, 3.0, 3.2, 5.6, 34.0, 4, 3.0, (7, 9), yoke=1.4, xbrace=True, seed=131, foil="#C27A34",
                dishes=((-0.3, -0.3, 0.6), (0.35, 0.3, 0.45), (0.35, -0.35, 0.3)))
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {**FOLDS})
 
 

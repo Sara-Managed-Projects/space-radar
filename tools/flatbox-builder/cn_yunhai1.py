@@ -16,6 +16,7 @@ occultation patch arrays looking fore and aft and a small particle-detector bloc
 import flib
 from flib import *  # noqa: F401,F403
 from cn_civil_kit import *  # noqa: F401,F403
+import cn_clear  # noqa: E402
 
 FILE_ID = "yunhai-1-form"
 
@@ -28,10 +29,10 @@ def sast_form(m, BX, BY, BZ, side_tones, top_tones, panels, plen, pw, yoke, cell
     plate_panel(m, "radiator", V(BX * 0.1, -BY / 2 - 0.03, 0.0), (BX * 0.6, 0.03, BZ * 0.6), WHITE, GREY, ribs=5, axis=0)
     plate_panel(m, "radiator", V(-BX * 0.1, BY / 2 + 0.03, 0.0), (BX * 0.6, 0.03, BZ * 0.5), WHITE, GREY, ribs=5, axis=0)
     # the Earth face: a wide-field imager block with a dark window, a microwave sounder drum, a particle-detector block
-    foil_block(m, "imager", V(-BX * 0.2, -BY * 0.15, zt + 0.2), (BX * 0.4, BY * 0.35, 0.4), FOIL_GOLD, faces="xXyYZ", seed=11, panels=(1, 1))
-    m.add("imager-window", "body", APER, box(V(-BX * 0.2, -BY * 0.15, zt + 0.405), (BX * 0.25, BY * 0.12, 0.01)))
+    foil_block(m, "imager", V(-BX * 0.2, -BY * 0.15, zt + 0.2), (BX * 0.4, BY * 0.35, 0.4), FOIL_GOLD, faces="xXyY", seed=11, panels=(1, 1))
+    m.add("imager-window", "body", APER, box(V(-BX * 0.2, -BY * 0.15, zt + 0.395), (BX * 0.25, BY * 0.12, 0.01)))
     m.add("sounder-drum", "body", WHITE, frustum(V(BX * 0.22, BY * 0.15, zt), V(BX * 0.22, BY * 0.15, zt + 0.3), 0.22, 0.22, 18))
-    m.add("sounder-mouth", "body", APER, disc(V(BX * 0.22, BY * 0.15, zt + 0.301), (0, 0, 1), 0.17, 18))
+    m.add("sounder-mouth", "body", APER, disc(V(BX * 0.22, BY * 0.15, zt + 0.307), (0, 0, 1), 0.17, 18))
     m.add("particle", "body", LIGHT, box(V(BX * 0.3, -BY * 0.35, zt + 0.08), (0.2, 0.2, 0.16)))
     m.add("particle-eye", "body", APER, frustum(V(BX * 0.3, -BY * 0.35, zt + 0.16), V(BX * 0.3, -BY * 0.35, zt + 0.21), 0.04, 0.05, 10, caps=False))
     if dish:
@@ -57,6 +58,7 @@ FOLDS = {(None, FOIL_GOLD[2]): FOIL_GOLD[0], (None, FOIL_SILVER[2]): FOIL_SILVER
 def build():
     m = Model(FILE_ID)
     sast_form(m, 1.5, 1.5, 2.0, FOIL_DARKBLUE, FOIL_GOLD, 1, 1.0, 1.8, 0.1, CELL)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, FOLDS)
 
 

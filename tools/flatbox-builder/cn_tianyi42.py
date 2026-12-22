@@ -20,6 +20,7 @@ antenna's 6 cm thickness, every small part.
 import flib
 from flib import *  # noqa: F401,F403
 from lib import cell_panel
+import cn_clear  # noqa: E402
 
 FILE_ID = "tianyi-42-shenqi"
 AL, AW, AT = 4.0, 0.64, 0.06
@@ -52,7 +53,7 @@ def build():
     m.add("bus", "body", DARK, box(bc, (BX - 0.02, BY - 0.02, BZ - 0.02)))
     blanket_box(m, "blanket", bc, (BX, BY, BZ), FOIL_SILVER, faces="xXyY", seed=3, cut=0.1, crinkle=0.012, panels=(2, 1))
     blanket(m, "blanket", bc + V(0, 0, -BZ / 2 - 0.01), (0, 1, 0), (1, 0, 0), BY - 0.1, BX * 0.5, FOIL_SILVER, seed=8, cut=0.1, crinkle=0.012, panels=(1, 2))
-    m.add("radiator", "body", WHITE, box(bc + V(BX * 0.32, 0, -BZ / 2 - 0.006), (BX * 0.32, BY - 0.08, 0.012)))
+    m.add("radiator", "body", WHITE, box(bc + V(BX * 0.32, 0, -BZ / 2 - 0.015), (BX * 0.32, BY - 0.08, 0.03)))
     m.add("posts", "body", GREY, merge([box(bc + V(sx * (BX / 2 - 0.03), sy * (BY / 2 - 0.03), -0.04), (0.04, 0.04, BZ + 0.1)) for sx in (-1, 1) for sy in (-1, 1)]))
     tracker(m, bc + V(-0.4, -0.2, -BZ / 2), (-0.3, -0.5, -1), up=(1, 0, 0), r=0.03)
     m.add("gnss", "body", WHITE, box(bc + V(-0.15, 0.1, -BZ / 2 - 0.02), (0.1, 0.1, 0.02)))
@@ -68,6 +69,7 @@ def build():
     for role, col, mesh in cell_panel(c, V(1, 0, 0), up, pw, ph, (12, 7), 0.01, SUB, cell_col=CELL, thick=0.02, back_col=SUB, border=0.025):
         m.add("solar-panel" if role == "solar-panel" else "panel-frame", role, col, mesh)
     m.add("panel-strut", "body", GREY, merge([rod(base + V(s * 0.45, 0, 0), c + V(s * 0.45, 0, 0) - up * 0.3 - nrm * 0.02, 0.012, 5) for s in (-1, 1)]))
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#9AA1AB"): GREY, (None, "#1A2230"): CELL})
 
 

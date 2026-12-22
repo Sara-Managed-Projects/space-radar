@@ -16,6 +16,7 @@ facts (mass, shape) are the same; it does not claim the two look alike, and it i
 """
 import flib
 from flib import *  # noqa: F401,F403
+import cn_clear  # noqa: E402
 
 FILE_ID = "yaogan-500kg-form"
 BX, BY, BZ = 1.2, 1.2, 1.3
@@ -67,6 +68,7 @@ def build():
     for sgn in (-1, 1):
         array_wing(m, sgn, sgn * BX / 2, 3, 0.75, 0.9, (4, 3), yoke=0.2, cell_col="#24305E", frame_col="#3A3F48", back_col=DARK,
                    line_col="#8F97A3", z=BZ * 0.5)
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#9AA1AB"): GREY, (None, "#2A2D33"): DARK, (None, "#1E2025"): DARK, (None, "#3A3F48"): PLATE, (None, "#B9BEC6"): GREY,
                        (None, "#C9C6BC"): WHITE, (None, "#1A2230"): "#2A3240", (None, "#E8E6DE"): WHITE, (None, "#2E3238"): PLATE, (None, "#101216"): BAFFLE})
 

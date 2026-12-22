@@ -35,9 +35,9 @@ def build():
     gold = []
     for sz in (-1, 1):
         for sy in (-1, 1):
-            gold.append(box((0, sy * (BY / 2 - 0.01), sz * (BZ / 2 + 0.012)), (BX, 0.035, 0.006)))
+            gold.append(box((0, sy * (BY / 2 - 0.01), sz * (BZ / 2 + 0.02)), (BX, 0.035, 0.006)))
     for sx in (-1, 1):
-        gold.append(box((sx * (BX / 2 - 0.02), 0, BZ / 2 + 0.012), (0.04, BY, 0.006)))
+        gold.append(box((sx * (BX / 2 - 0.02), 0, BZ / 2 + 0.02), (0.04, BY, 0.006)))
         gold.append(box((sx * (BX / 2 - 0.02), -BY / 2 - 0.012, 0), (0.04, 0.006, BZ)))
     m.add("gold-edge", "foil", FOIL_GOLD[0], merge(gold))
     m.add("gold-patch", "foil", FOIL_GOLD[2], box((0.25, -BY / 2 - 0.014, 0.05), (0.25, 0.006, 0.2)))

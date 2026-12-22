@@ -37,7 +37,7 @@ def build():
         whip(m, V(x, y, top), d, 0.45)
     whip(m, V(0.4, -0.45, -top), (0.2, -0.3, -1), 0.4)
     m.add("port", "body", "#7B6A55", frustum(V(0.2, -BY / 2, -0.1), V(0.2, -BY / 2 - 0.03, -0.1), 0.06, 0.06, 12))
-    m.add("port-face", "mirror", "#1A2230", disc(V(0.2, -BY / 2 - 0.031, -0.1), (0, -1, 0), 0.045, 12))
+    m.add("port-face", "mirror", "#1A2230", disc(V(0.2, -BY / 2 - 0.037, -0.1), (0, -1, 0), 0.045, 12))
     sensor(m, V(-0.3, -BY / 2 - 0.01, 0.2), (0, -1, 0.2), r=0.035)
     thrusters(m, [V(sx * (BX / 2 + 0.01), sy * 0.35, -0.3) for sx in (-1, 1) for sy in (-1, 1)], (0, 0, -1), r=0.014)
     ring(m, -BZ / 2 - 0.01, 0.25, 0.06)

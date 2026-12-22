@@ -15,6 +15,7 @@ OURS (not published): the body's 0.3 x 0.3 x 0.5 m, cells on both broad faces (o
 import flib
 from flib import *  # noqa: F401,F403
 from lib import cell_panel
+import cn_clear  # noqa: E402
 
 FILE_ID = "tianping-2-zju"
 BX, BY, BZ = 0.3, 0.3, 0.5
@@ -44,6 +45,7 @@ def build():
     m.add("patch", "body", GRIDW, box((0.04, 0.04, BZ / 2 + 0.006), (0.1, 0.1, 0.012)))
     m.add("whip", "body", GRIDW, rod((-0.1, -0.1, BZ / 2), (-0.1, -0.1, BZ / 2 + 0.2), 0.004, 4))
     m.add("sensor", "body", GREY, frustum((-0.08, 0.08, BZ / 2), (-0.08, 0.08, BZ / 2 + 0.04), 0.02, 0.025, 10))
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {})
 
 

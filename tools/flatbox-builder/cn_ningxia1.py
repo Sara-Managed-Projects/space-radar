@@ -18,6 +18,7 @@ panel is seen stowed; GCAT gives two), the antennas on the Earth deck (not seen)
 import flib
 from flib import *  # noqa: F401,F403
 from lib import cell_panel
+import cn_clear  # noqa: E402
 
 FILE_ID = "ningxia-1"
 BX, BY, BZ = 0.55, 0.6, 1.25
@@ -38,7 +39,7 @@ def build():
     m.add("radiator", "body", WHITE, box((0, fy, 0), (BX - 0.02, 0.014, BZ - 0.02)))
     bolts = [box((-BX / 2 + 0.06 + (BX - 0.12) * i / 5, fy - 0.009, -BZ / 2 + 0.08 + (BZ - 0.16) * j / 11), (0.012, 0.006, 0.012)) for i in range(6) for j in range(12)]
     m.add("bolts", "body", BOLT, merge(bolts))
-    m.add("rad-box", "body", GREY, merge([box((0.12, fy - 0.03, z), (0.07, 0.05, 0.07)) for z in (0.05, -0.08)]))
+    m.add("rad-box", "body", GREY, merge([box((0.12, fy - 0.04, z), (0.07, 0.05, 0.07)) for z in (0.05, -0.08)]))
     # -X side: the white rounded antenna high up, a gold-wrapped box low down
     a = V(-BX / 2 - 0.01, -0.08, 0.32)
     m.add("antenna-mount", "body", GREY, box(a + V(-0.04, 0, 0), (0.08, 0.16, 0.16)))
@@ -64,6 +65,7 @@ def build():
         for role, col, mesh in cell_panel((xe + s * (pw / 2 + 0.01), y0, 0.0), (1, 0, 0), (0, 0, -1), pw, ph, (6, 11), 0.008, SUB, cell_col=CELL, thick=0.02, back_col=SUB, border=0.03):
             m.add("solar-panel" if role == "solar-panel" else "panel-frame", role, col, mesh)
         m.add("panel-holddown", "body", WHITE, merge([box((xe + s * (pw / 2 + 0.01) + dx, y0 + 0.014, dz), (0.04, 0.012, 0.04)) for dx in (-0.25, 0.25) for dz in (-0.5, 0.5)]))
+    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
     return palette(m, {(None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#9AA1AB"): GREY, (None, "#1A2230"): CELL, (None, "#C9CED6"): WHITE})
 
 
