@@ -10,6 +10,7 @@ const urlOf = (path) => new URL(path, document.baseURI).href;
 const SETS = {
   smallsat1: ['cubesat-0.5u', 'cubesat-1.5u', 'cubesat-4u', 'cubesat-8u', 'cubesat-8u-wings', 'cubesat-16u', 'cubesat-16u-wings'],
   smallsat3: ['aprizesat', 'sda-t0-lockheed', 'neonsat', 'saudicomsat', 'saudisat-1c', 'head-1', 'gnomes'],
+  pocketqubes: ['cubesat-1p', 'cubesat-1p-ant', 'cubesat-1.5p', 'cubesat-3p-wings'],
   smallsat6: ['punch-wfi', 'punch-nfi', 'xona-pulsar', 'orbital-sidekick-ghost', 'ionosfera-m', 'bae-azalea', 'alsat-2', 'alsat-1b', 'canx-gnb'],
   smallsat2: ['iride-hawk', 'iride-eaglet', 'yam-arrow', 'yam-leostella', 'kepler-aether', 'kepler-aether-2'],
   cubesats: ['cubesat-0.5u', 'cubesat-1u', 'cubesat-1.5u', 'cubesat-2u', 'cubesat-3u', 'cubesat-3u-wings', 'cubesat-4u', 'cubesat-6u', 'cubesat-6u-wings', 'cubesat-8u', 'cubesat-8u-wings', 'cubesat-12u', 'cubesat-12u-wings', 'cubesat-16u', 'cubesat-16u-wings'],

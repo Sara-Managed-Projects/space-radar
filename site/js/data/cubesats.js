@@ -10,6 +10,10 @@ export const CUBESAT_NORADS = {
 40046,
 62395
 ],
+"1.5p": [
+101101,
+101102
+],
 "1.5u": [
 40965,
 40966,
@@ -106,6 +110,21 @@ export const CUBESAT_NORADS = {
 69024,
 69903
 ],
+"1p": [
+101092,
+101093,
+101095,
+101096,
+101097,
+101098,
+101103
+],
+"1p-ant": [
+66668,
+66669,
+66671,
+68446
+],
 "1u": [
 27844,
 27848,
@@ -200,6 +219,11 @@ export const CUBESAT_NORADS = {
 68798,
 69794,
 100908
+],
+"3p-wings": [
+58727,
+68475,
+68477
 ],
 "3u": [
 37224,
@@ -952,6 +976,22 @@ export const CUBESAT_FORMS = {
 "16u-wings": [
 "cubesat-6u",
 "a 16U CubeSat form with two deployed panels"
+],
+"1p": [
+"cubesat-1u",
+"a 1P PocketQube form"
+],
+"1p-ant": [
+"cubesat-1u",
+"a 1P PocketQube form with two antennas"
+],
+"1.5p": [
+"cubesat-1u",
+"a 1.5P PocketQube form"
+],
+"3p-wings": [
+"cubesat-1u",
+"a 3P PocketQube form with two deployed panels"
 ]
 };
 
