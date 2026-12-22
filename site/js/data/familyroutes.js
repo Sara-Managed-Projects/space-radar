@@ -131,4 +131,9 @@ export const FAMILIES = [
   ['smallsat-box4pan-m', "a box-shaped microsatellite with four solar panels", null, 1, 'tvb 4ce fud 1gg 1'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Cyl' and a larger of length and diameter 0.5 to 1.5 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
   ['smallsat-cyl-m', "a cylindrical microsatellite", null, 1, 'hcq 2bq 5qx 23s 2 69o et 1ht xl cr s5 2xp rj 2h2 1o8 4 2ib nm 12q 6s 1t8 1 1 1'],
+  // smallsat-12 (2026-12-22): illustrative small-satellite forms, built in tools/smallsat-builder; each number checked against its name in the catalogue copy of 2026-12-21 and GCAT
+  // E-Space's five Calistus satellites (2025-185, Electron); GCAT: owner and maker ESPACE, bus Calistus, 30 kg, 0.6 x 0.4 m, span 2.0 m, 'Box+ pan'; no public picture of the craft, so the kind, not any one craft
+  ['espace-calistus', "an E-Space Calistus satellite", 'form', 1, '1edt 1 1 2 1'],
+  // NearSpace Launch's RAPSat-1A slice (2025-052), GCAT's payload for that launch piece: bus 'Thinsat', 3.2 kg, 0.03 x 0.3 m, 'Box'; no picture of it, so drawn as the kind from NSL's sister slices
+  ['nsl-thinsat', "a ThinSat slice", 'form', 1, '1csc'],
 ];

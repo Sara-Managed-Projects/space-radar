@@ -633,6 +633,8 @@ export const VISUAL_CLASSES = [
 "smallsat-box4pan-s",
 "smallsat-box4pan-m",
 "smallsat-cyl-m",
+"espace-calistus",
+"nsl-thinsat",
 "sda-t1tl-york",
 "sda-t1tl-lockheed",
 "sda-t1tl-northrop",

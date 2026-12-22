@@ -2195,6 +2195,8 @@ copied or shipped. Built from public references. No lettering, flag or logo is d
 | `smallsat-box4pan-s.glb` | a small box-shaped satellite with four solar panels (under 0.45 m): the kind of thing, not any one craft | illustrative generic form of ours by GCAT shape word and size class (no picture) | 29 KB |
 | `smallsat-box4pan-m.glb` | a box-shaped microsatellite with four solar panels (0.45 to 1.2 m): the kind of thing, not any one craft | illustrative generic form of ours by GCAT shape word and size class (no picture) | 29 KB |
 | `smallsat-cyl-m.glb` | a cylindrical microsatellite (0.5 to 1.5 m): the kind of thing, not any one craft | illustrative generic form of ours by GCAT shape word and size class (no picture) | 20 KB |
+| `espace-calistus.glb` | a small box, long axis to the Earth, one deployed wing of two panels each side, a flat patch array on the Earth face and two whips: the kind of thing, every detail ours | photographs or pictures, looked at only: GCAT satcat, rows 65297 to 65302 | 33 KB |
+| `nsl-thinsat.glb` | a thin 3U x 2U slab a quarter unit thick, grey rim and green boards, body cells with a row of test coupons, two patch antennas: the kind of thing | photographs or pictures, looked at only: Pushing the Boundaries with the ThinSat and TROOP Platforms (Dailey et al., NearSpace Launch, SmallSat 2025, SSC25-F3-07) | 18 KB |
 <!-- models/smallsat: end -->
 
 <!-- models/cn-gov: begin -->
