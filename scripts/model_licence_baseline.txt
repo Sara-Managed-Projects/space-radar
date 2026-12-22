@@ -49,7 +49,6 @@ gcom-w
 gcom-c
 dampe
 cses
-scisat
 proba-3-csc
 proba-3-osc
 proba-v
@@ -76,7 +75,6 @@ iris
 molniya-blok-l
 globalstar-2
 iridium-next
-oneweb
 o3b-mpower
 wgs
 aehf
@@ -129,9 +127,6 @@ orbcomm-og2
 geesat
 co3d
 dmc3
-cas500-1
-cas500-3
-cas500-4
 blacksky-gen3
 orbcomm-og1
 ion-scv
