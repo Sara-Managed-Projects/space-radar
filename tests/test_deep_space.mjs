@@ -704,7 +704,9 @@ function horizonsText(t0Ms, r, v) {
 // spacecraft, STEREO-A and LRO are published under their own names. A model of the craft itself is
 // not borrowing, so they leave this loop and are held to the opposite claim below it.
 // 2026-10-15, batch eleven (public #1075): Europa Clipper wears NASA's own model of itself.
-const OWN_MODEL = { 'deep-osiris-apex': 'osiris-rex.glb', 'deep-stereo-a': 'stereo.glb', 'deep-lro': 'lro.glb', 'deep-europa-clipper': 'europa-clipper.glb' };
+const OWN_MODEL = { 'deep-osiris-apex': 'osiris-rex.glb', 'deep-stereo-a': 'stereo.glb', 'deep-lro': 'lro.glb', 'deep-europa-clipper': 'europa-clipper.glb',
+  // 2026-12-21, batch layers-2: the ExoMars TGO wears NASA's own model of itself (routed from scene/sourcedtables.js).
+  'deep-tgo': 'tgo.glb' };
 for (const [id, file] of Object.entries(OWN_MODEL)) {
   const rec = byId.get(id);
   const entry = realModelFor(rec);
@@ -722,6 +724,9 @@ const MADE_HERE = { 'deep-psyche': ['psyche.glb', 'Psyche'], 'deep-lucy': ['lucy
   // 2026-10-20, release 1.3.0 W1-b (public #1085, #1087, #1088): three more built here, until then the generic probe.
   'deep-mars-express': ['mars-express.glb', 'Mars Express'], 'deep-hayabusa2': ['hayabusa2.glb', 'Hayabusa2'], 'deep-hope': ['hope.glb', 'Hope (Emirates Mars Mission)'],
   // 0077 W1-b: end
+  // 2026-12-21, batch layers-2: four more built here, routed from scene/sourcedtables.js.
+  'deep-euclid': ['euclid.glb', 'Euclid'], 'deep-chandrayaan-2': ['chandrayaan2-orbiter.glb', 'Chandrayaan-2 orbiter'], 'deep-danuri': ['danuri.glb', 'Danuri (KPLO)'],
+  'deep-mmx': ['mmx.glb', 'MMX (Martian Moons eXploration)'],
 };
 for (const [id, [file, name]] of Object.entries(MADE_HERE)) {
   const rec = byId.get(id);

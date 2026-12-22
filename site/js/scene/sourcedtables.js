@@ -17,11 +17,11 @@ fillSourcedTables(GEO, CUBE);
 // room): only a hero's shape (scene/models.js) and a card read them, and both import this module. The TGO's file is NASA's; the other four
 // are built in tools/bus-builder/ (`made: 'dimensions'`). Each file's axes and law are its registry/models.yaml `attitude:` row.
 Object.assign(REAL_MODELS.horizons, {
-  '-143': { file: 'tgo.glb', colour: 'probe', name: 'ExoMars Trace Gas Orbiter' },
-  '-680': { file: 'euclid.glb', colour: 'telescope', name: 'Euclid', made: 'dimensions' },
-  '-152': { file: 'chandrayaan2-orbiter.glb', colour: 'probe', name: 'Chandrayaan-2 orbiter', made: 'dimensions' },
-  '-155': { file: 'danuri.glb', colour: 'probe', name: 'Danuri (KPLO)', made: 'dimensions' },
-  '-239': { file: 'mmx.glb', colour: 'probe', name: 'MMX (Martian Moons eXploration)', made: 'dimensions' },
+  '-143': { file: 'tgo.glb', colour: 'probe', name: 'ExoMars Trace Gas Orbiter', axes: 'app' },
+  '-680': { file: 'euclid.glb', colour: 'telescope', name: 'Euclid', made: 'dimensions', axes: 'app' },
+  '-152': { file: 'chandrayaan2-orbiter.glb', colour: 'probe', name: 'Chandrayaan-2 orbiter', made: 'dimensions', axes: 'app' },
+  '-155': { file: 'danuri.glb', colour: 'probe', name: 'Danuri (KPLO)', made: 'dimensions', axes: 'app' },
+  '-239': { file: 'mmx.glb', colour: 'probe', name: 'MMX (Martian Moons eXploration)', made: 'dimensions', axes: 'app' },
 });
 // layers-2: end
 // models/cn-gov: begin -- the families routed by number (data/familyroutes.js) are NOT filled here in a browser: this module comes with the
