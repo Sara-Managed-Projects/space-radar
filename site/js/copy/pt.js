@@ -1213,6 +1213,9 @@ export const COPY = {
     "worldReliefBaked": "As colinas estão sombreadas neste mapa sob uma luz fixa, não pelo Sol onde ele está agora.",
     "mount": "o ponto onde o prendemos ao modelo é arranjo nosso, e ele é desenhado bem maior do que é — no tamanho real seria pequeno demais para ser visto"
   },
+  "padDrawing": {
+    "padNight": "à noite está no escuro, por isso Voar até lá mostra a Terra inteira e a borda da luz do dia, não o foguete de perto. Uma plataforma real é iluminada por holofotes; aqui só se desenha a luz do Sol, e Iluminar mostra o modelo com a nossa lâmpada"
+  },
   "trip": {
     "notEnoughStops": "Só {count} das paradas desta viagem podem ser encontradas agora, e ela precisa de {min}.",
     "heldBody": "Não conseguimos encontrar esta agora. Todo o resto da viagem continua funcionando.",

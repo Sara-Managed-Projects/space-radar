@@ -28,6 +28,7 @@ Run:  python3 scripts/gen_tours_js.py           # write it
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from datetime import date, datetime, timezone
@@ -256,8 +257,10 @@ def trip_of(trip: dict, defaults: dict) -> dict:
     return out
 
 
-def render(doc: dict) -> list[tuple[str, str, object]]:
+def render(doc: dict, resolved: bool = False) -> list[tuple[str, str, object]]:
+    """`resolved`: every default in every row (the index and the words read the rows as they run), not the lean rows tours.js holds."""
     defaults = doc.get("defaults") or {}
+    keep = (lambda t, d: t) if resolved else lean
     return [
         (
             "The shared settings a trip row may leave out. Already applied to every row below; "
@@ -272,11 +275,31 @@ def render(doc: dict) -> list[tuple[str, str, object]]:
             [pick(g, GROUP_FIELDS) for g in (doc.get("groups") or [])],
         ),
         (
-            "Every trip, with every default resolved and every dwell computed.",
+            "Every trip, with every dwell computed. A trip or stop setting equal to its default is left out here and "
+            "put back by the loop at the end of this file, as the module loads.",
             "TOURS",
-            [trip_of(t, defaults) for t in (doc.get("tours") or [])],
+            [keep(trip_of(t, defaults), defaults) for t in (doc.get("tours") or [])],
         ),
     ]
+
+
+# EACH DEFAULT ONCE (perf/boot-headroom, 21 Dec 2026). Resolved into every stop, the defaults were 29 kB of this file's 151, and
+# the file rides the first minute (registry/budgets.yaml after_first_visit_bytes), which had no room left. So a trip's or a stop's
+# setting that equals its default is left out of the rows, and FILL, generated below the rows, puts it back as the module loads:
+# every reader (ui/trip.js, the tests) still sees every field filled in, and the values that run are the ones resolved above.
+def lean(trip: dict, defaults: dict) -> dict:
+    out = {k: v for k, v in trip.items() if not (k in TRIP_DEFAULTS and k in defaults and v == defaults[k])}
+    out["stops"] = [{k: v for k, v in s.items() if not (k in STOP_DEFAULTS and k in defaults and v == defaults[k])} for s in trip["stops"]]
+    return out
+
+
+FILL = (
+    "\n/** The defaults put back where a row leaves them out (scripts/gen_tours_js.py lean): TRIP on a trip, STOP on each stop. */\n"
+    "for (const t of TOURS) {\n"
+    f"  for (const k of {json.dumps(list(TRIP_DEFAULTS))}) if (!(k in t) && k in TOUR_DEFAULTS) t[k] = TOUR_DEFAULTS[k];\n"
+    f"  for (const s of t.stops) for (const k of {json.dumps(list(STOP_DEFAULTS))}) if (!(k in s) && k in TOUR_DEFAULTS) s[k] = TOUR_DEFAULTS[k];\n"
+    "}\n"
+)
 
 
 HEADER = """// GENERATED from registry/tours.yaml by scripts/gen_tours_js.py. Do not edit.
@@ -285,16 +308,22 @@ HEADER = """// GENERATED from registry/tours.yaml by scripts/gen_tours_js.py. Do
 // edit here is an edit that will be reverted. Change the YAML.
 //
 // A TRIP IS A CHAIN OF SHOTS, and a stop is one shot plus the words that go under it. Every
-// default from the YAML's `defaults:` block is already resolved into every stop here, and every
-// `dwell_ms` is already computed from its own card's word count -- so this file is exactly what
-// runs, and the number on the intro card is the number the browser spends.
+// default from the YAML's `defaults:` block is in TOUR_DEFAULTS once and put into every trip and
+// stop that leaves it out by the loop at the end of this file, as the module loads; every
+// `dwell_ms` is already computed from its own card's word count -- so this file is what runs, and
+// the number on the intro card is the number the browser spends.
 //
 // The state machine that flies these is hand-written next door in ui/trip.js. Generated data and
 // hand-written code never share a file, which is what makes `--check` a plain byte comparison.
 """
 
 
-MIRROR = Mirror(
+class ToursMirror(Mirror):
+    def text(self) -> str:
+        return super().text() + FILL
+
+
+MIRROR = ToursMirror(
     source="registry/tours.yaml",
     target="site/js/data/tours.js",
     header=HEADER,
@@ -345,7 +374,7 @@ def index_row(trip: dict) -> dict:
 
 
 def render_index(doc: dict) -> list[tuple[str, str, object]]:
-    full = render(doc)
+    full = render(doc, resolved=True)
     groups = next(row for row in full if row[1] == "TOUR_GROUPS")
     tours = next(row for row in full if row[1] == "TOURS")[2]
     return [
@@ -402,7 +431,7 @@ def words_row(trip: dict) -> str:
 
 
 def render_words(doc: dict) -> list[tuple[str, str, object]]:
-    tours = next(row for row in render(doc) if row[1] == "TOURS")[2]
+    tours = next(row for row in render(doc, resolved=True) if row[1] == "TOURS")[2]
     return [
         (
             "A trip's id -> the words of its stops' titles, lower-cased, each once.",

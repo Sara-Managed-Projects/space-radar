@@ -2722,5 +2722,13 @@ Object.assign(COPY, {
   },
 });
 
+// A launch on its pad at night (public #1745): added to the card's sitePlace line (copy/en.js drawing) by ui/cards.js sitePlaceLine.
+// Here and not beside that line, so a first visit does not carry it.
+Object.assign(COPY, {
+  padDrawing: {
+    padNight: 'at night it is in the dark, so Fly to it shows the whole Earth, not the rocket close up. A real pad is floodlit; Light it shows the model with our lamp',
+  },
+});
+
 if (HOOK.localise) HOOK.localise({ COPY }, Object.keys(COPY).filter((k) => !KEYS_BEFORE.has(k)));
 // 0077 W1-e: end
