@@ -606,7 +606,16 @@ export const VISUAL_CLASSES = [
 "strela-3",
 "rassvet-3",
 "globalstar-3",
-"globalstar-1"
+"globalstar-1",
+"emka",
+"plazma-a",
+"oko-us-k",
+"nivelir",
+"skrl-756",
+"karat-200",
+"ru-14f166",
+"ru-14f166-ss",
+"garpun"
 ],
 "model_kinds": [
 "satellite-iridium",

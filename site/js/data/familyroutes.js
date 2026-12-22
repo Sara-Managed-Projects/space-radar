@@ -60,6 +60,26 @@ export const FAMILIES = [
   // GCAT's Rodnik-S (Strela-3M, the military twin of Gonets-M on the same bus), and COSMOS 2467, a Gonets-M under a COSMOS name: the kind of thing
   ['gonets-m', 'a Gonets-M', 'dimensions', 1, 'mb0 6d0 2 1gv 1 1 bs 1 1 7o 1 1 w5 1 1 26l 1 1 f2n 1 1 2l9 1 1'],
   // models-milcom-1: end
+  // models-milcom-3: begin -- the military families' second COSMOS pass, by catalogue number from GCAT, never by a COSMOS name word (registry/models.yaml rows of the same ids)
+  // VNIIEM's EMKA (GCAT): the EMKA craft COSMOS 2561, 2575, 2581-2583, 2600, and in the family's heritage form the OO-MKA craft COSMOS 2591-2594 and 2615-2618, whose own look is not published
+  ['emka', 'an EMKA-family small imaging satellite', 'renders', 1, '15r1 3pw 32d 1 1 1tn 1 1 1 1us w0 1 1 1'],
+  // COSMOS 1867, Plazma-A, the TOPAZ reactor test craft (GCAT)
+  ['plazma-a', 'Plazma-A, the TOPAZ reactor test craft', 'dimensions', 0, 'e17'],
+  // COSMOS 2084, an Oko (US-K) missile-warning satellite (GCAT)
+  ['oko-us-k', 'Oko (US-K), a missile-warning satellite', 'dimensions', 0, 'fxz'],
+  // the Nivelir inspectors COSMOS 2504 and 2538 (GCAT 14F150); no picture is public (kind: illustrative)
+  ['nivelir', 'an illustrative Nivelir inspector', 'form', 1, 'vaj 2zh'],
+  // the SKRL-756 calibration spheres COSMOS 2493 and 2494 (kind: illustrative)
+  ['skrl-756', 'an illustrative SKRL-756 calibration sphere', 'form', 1, 'ugy 1'],
+  // Nivelir-L on the Karat-200 bus, COSMOS 2576 and 2588 (kind: illustrative)
+  ['karat-200', 'an illustrative Nivelir-L inspector on the Karat-200 bus', 'form', 1, '1a4d 3c2'],
+  // 14F166A, COSMOS 2589 (kind: illustrative)
+  ['ru-14f166', 'an illustrative 14F166A craft', 'form', 1, '1dqr'],
+  // the subsatellite of 14F166A, COSMOS 2590 (kind: illustrative)
+  ['ru-14f166-ss', 'an illustrative subsatellite of 14F166A', 'form', 1, '1dsf'],
+  // Garpun (14F136), COSMOS 2513 (kind: illustrative)
+  ['garpun', 'an illustrative Garpun data-relay satellite', 'form', 1, 'vq9'],
+  // models-milcom-3: end
   // models-milcom-4 (21 Dec 2026): the Ekspress and EUTELSAT QUANTUM geostationary satellites, each number checked against its name and bus.
   // The ekspress-1000 and ekspress-2000 rows of registry/geo-buses.yaml stay held: the maker shows several layouts on each bus.
   // GCAT and Wikidata: Ekspress-1000N for Ekspress 80 (45986), Ekspress-1000 for AMU-3/AMU-7 (50002, 50001); ISS Reshetnev's render of 80 and RSCC's drawings of AMU3/AMU7 show the same two-reflector layout
