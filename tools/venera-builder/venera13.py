@@ -168,7 +168,7 @@ def unfight(st):
         bolts.append(frustum(foot + V(0, 0.020, 0), foot + V(0, 0.040, 0), 0.016, 0.014, 8, caps=True))
     st.add("leg-bolts", "body", BRASS, merge(bolts))
     y0, y1 = V9.Y_DISC + 0.040, V9.Y_DISC + 0.046
-    st.add("disc-face", "body", CREAM_L, lib.lathe((0, 0, 0), (0, 1, 0), [(0.43, y0), (0.43, y1), (0.72, y1), (0.72, y0)], V9.SEG))
+    st.add("disc-face", "body", CREAM_L, lib.lathe((0, 0, 0), (0, 1, 0), [(y0, 0.43), (y1, 0.43), (y1, 0.72), (y0, 0.72)], V9.SEG))  # (y, r) pairs
     parts = []
     for k in range(10):
         a = 36.0 * k + 8
