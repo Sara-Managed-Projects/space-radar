@@ -60,7 +60,6 @@ const fakeScene = () => {
   return { objs, traverse(fn) { for (const o of objs) fn(o); } };
 };
 await ok('srMap.picture holds the export and hides a blocked model already on screen', async () => {
-  if (!S.SAFE.modelFiles.length) return; // nothing is blocked: nothing to hide
   const scene = fakeScene();
   let seen = null;
   const ctx = { scene, stage: { current: () => 'earth' } };
@@ -69,7 +68,7 @@ await ok('srMap.picture holds the export and hides a blocked model already on sc
   await assert.rejects(api.picture({ width: 100, height: 100 }));
   assert.ok(seen, 'the picture reached the renderer');
   assert.equal(seen.held, true, 'the export hold was on while the picture drew');
-  assert.deepEqual(seen.vis, [false, true], 'the blocked model was hidden, the cleared one not');
+  assert.deepEqual(seen.vis, [!S.SAFE.modelFiles.length, true], 'a blocked model (when there is one) was hidden, the cleared one not');
   assert.deepEqual(scene.objs.map((o) => o.visible), [true, true], 'both are back after');
   assert.equal(S.exportHeld(), false, 'the hold is released after');
 });

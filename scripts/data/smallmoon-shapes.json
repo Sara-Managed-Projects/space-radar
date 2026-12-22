@@ -56,6 +56,25 @@
    13.707
   ]
  },
+ "comet67p": {
+  "file": "comet-67p.glb",
+  "bytes": 95120,
+  "tris": 20480,
+  "verts": 10242,
+  "source_tris": 20480,
+  "volume_km3": 18.237622354080383,
+  "source_volume_km3": 18.237622354080383,
+  "extent_km": [
+   4.701,
+   3.299,
+   3.267
+  ],
+  "source_extent_km": [
+   4.701,
+   3.299,
+   3.267
+  ]
+ },
  "daphnis": {
   "file": "moon-daphnis.glb",
   "bytes": 76344,
@@ -149,6 +168,25 @@
    206.705,
    189.81,
    153.238
+  ]
+ },
+ "lutetia": {
+  "file": "asteroid-lutetia.glb",
+  "bytes": 4640,
+  "tris": 512,
+  "verts": 258,
+  "source_tris": 512,
+  "volume_km3": 513325.4024977164,
+  "source_volume_km3": 513325.4024977164,
+  "extent_km": [
+   103.307,
+   125.906,
+   85.169
+  ],
+  "source_extent_km": [
+   103.307,
+   125.906,
+   85.169
   ]
  },
  "pallas": {
@@ -263,6 +301,25 @@
    142.708,
    83.446,
    58.89
+  ]
+ },
+ "steins": {
+  "file": "asteroid-steins.glb",
+  "bytes": 8104,
+  "tris": 1142,
+  "verts": 573,
+  "source_tris": 1142,
+  "volume_km3": 80.85158336841057,
+  "source_volume_km3": 80.85158336841057,
+  "extent_km": [
+   6.83,
+   5.7,
+   4.42
+  ],
+  "source_extent_km": [
+   6.83,
+   5.7,
+   4.42
   ]
  },
  "telesto": {

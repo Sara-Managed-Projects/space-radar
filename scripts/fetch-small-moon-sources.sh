@@ -23,6 +23,10 @@ get pallas shape.obj https://damit.cuni.cz/projects/damit/generated_files/open/A
 get phaethon shape.obj https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/4394/shape.obj
 # models/layers-11: Apophis, DAMIT tumbler 6 (its stored shape.txt: the generated OBJ of a tumbler was empty when read, 2026-12-22).
 get apophis shape.txt https://damit.cuni.cz/projects/damit/stored_files/open/130626/shape.txt
+# The licence rule (22 Dec 2026): Lutetia and Steins from DAMIT (CC BY 4.0) in place of the Rosetta datasets that state no licence;
+# 67P's form is ours, written by scripts/comet_67p_form.py into comet67p/form.obj (nothing to fetch).
+get lutetia shape.obj https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/282/shape.obj
+get steins shape.obj https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/17481/shape.obj
 for m in atlas calypso daphnis epimetheus helene hyperion janus pan pandora prometheus telesto; do
   get "$m" "${m}_30k_plt.tab.obj" "$U/${m}_30k_plt.tab.obj"
 done

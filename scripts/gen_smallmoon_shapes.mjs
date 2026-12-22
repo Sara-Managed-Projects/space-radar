@@ -44,6 +44,13 @@ export const MOONS = {
   // its principal-axis frame. DAMIT's generated OBJ of a tumbler is empty (read 2026-12-22), so this reads the model's own shape.txt: the vertex and facet counts,
   // then the vertices in kilometres, then the facets numbered from 1 (DAMIT's documented format).
   apophis: { out: 'asteroid-apophis', file: 'shape.txt', tris: null },
+  // The licence rule (22 Dec 2026): the three Rosetta shape models (ESA archive data with no licence stated) are replaced. 21 Lutetia
+  // from DAMIT model 282 (Carry et al. 2010, A&A 523, A94: adaptive-optics images and light curves, before the flyby; size calibrated,
+  // 99 km), 2867 Steins from DAMIT model 17481 (a convex fit to its light curves, unscaled: `axes` stretches it, the shortest along the spin
+  // axis, to the 6.83 x 5.70 x 4.42 km Jorda et al. 2012 measured from Rosetta's pictures), both CC BY 4.0; and 67P as an illustrative form of ours from ESA's lobe sizes (scripts/comet_67p_form.py).
+  lutetia: { out: 'asteroid-lutetia', file: 'shape.obj', tris: null },
+  steins: { out: 'asteroid-steins', file: 'shape.obj', tris: null, axes: [6.83, 5.70, 4.42] },
+  comet67p: { out: 'comet-67p', file: 'form.obj', tris: null },
 };
 
 function readObj(path) {
@@ -232,7 +239,16 @@ async function main(argv) {
   const report = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) : {};
   for (const [key, spec] of Object.entries(MOONS)) {
     if (only && !only.includes(key)) continue;
-    const oriented = orient(weld(readObj(join(src, key, spec.file))));
+    const read = readObj(join(src, key, spec.file));
+    if (spec.axes) { // an unscaled model stretched to measured extents (kilometres)
+      const e = extent(read.v), span = e.hi.map((x, i) => x - e.lo[i]);
+      // the shortest along the spin axis (+z), as a body that spins steadily turns about its shortest axis; the longer of x and y the longest
+      const xy = span[0] >= span[1] ? [0, 1] : [1, 0];
+      const k = [0, 0, 0];
+      k[xy[0]] = spec.axes[0] / span[xy[0]]; k[xy[1]] = spec.axes[1] / span[xy[1]]; k[2] = spec.axes[2] / span[2];
+      for (let i = 0; i < read.v.length; i += 1) read.v[i] *= k[i % 3];
+    }
+    const oriented = orient(weld(read));
     let m = oriented.m;
     const vol0 = volume(m), ext0 = extent(m.v), tris0 = m.f.length / 3;
     if (spec.tris && spec.tris < tris0) {

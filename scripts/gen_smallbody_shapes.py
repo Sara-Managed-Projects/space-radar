@@ -538,10 +538,9 @@ def write_glb(path: Path, name: str, v, n, f, uv=None, normal_webp: bytes | None
 
 # --------------------------------------------------------------------------------------------- the bodies
 # kind, file in SRC/<dir>, hi-res file (normals), triangles after simplification (None: keep the source's), map size
+# Not here since 2026-12-22 (the licence rule): 67P, Lutetia and Steins, whose Rosetta datasets state no licence. Lutetia and
+# Steins are DAMIT's CC BY 4.0 models and 67P a form of ours, all built by scripts/gen_smallmoon_shapes.mjs.
 BODIES = {
-    "67p": dict(out="comet-67p", dir="67p", file="cg_spc_shap5_199k_cart.wrl", hires=("67p-hi", "cg_spc_shap5_788k_cart.wrl"), tris=40000, tex=2048),
-    "lutetia": dict(out="asteroid-lutetia", dir="lutetia", file="lutetia_098k_cart.wrl", hires=("lutetia-hi", "lutetia_780k_cart.wrl"), tris=24000, tex=1024),
-    "steins": dict(out="asteroid-steins", dir="steins", file="steins_cart.wrl", tris=None),
     "donaldjohanson": dict(out="asteroid-donaldjohanson", dir="donj", file="lcy_donj_k548_iso20m_v10.bds", hires="self", tris=14000, tex=1024),
     # New Horizons' own texture coordinates and albedo map (Porter et al. 2024); the colour is the map's relative brightness
     # carried to Arrokoth's published geometric albedo and its measured red slope (see albedo_map)

@@ -277,8 +277,8 @@ CASES: list[tuple[str, str, str, str]] = [
     # --- a real model GENERATED FROM PHOTOGRAPHS (2026-10-12, public #938, internal spec 0064). Nobody
     # published such a mesh, so its row is the only place its sources can be, and each is refused when missing.
     # --- the owner's licence rule (22 Dec 2026, scripts/model_licence.py): paid_ok is derived, and nothing not open is cited.
-    ("a model whose paid_ok disagrees with its licence (a no-licence file let into paid exports)",
-     "models.yaml", 'a faintly red hue.", paid_ok: false, paid_why: no-licence}', 'a faintly red hue.", paid_ok: true, paid_why: no-licence}'),
+    ("a model whose paid_ok disagrees with its licence (a CC BY file kept out of paid exports for no reason the registry states)",
+     "models.yaml", 'a neutral hue for a B-type.", paid_ok: true, paid_why: cc-by}', 'a neutral hue for a B-type.", paid_ok: false, paid_why: cc-by}'),
     ("a model row that cites Gunter's Space Page outside the shrinking baseline",
      "models.yaml", '3D Models/Polar Operational Environmental Satellite (POES)"', '3D Models/Polar Operational Environmental Satellite (POES); compared with space.skyrocket.de"'),
     ("a generated model's kind is a word the checker does not know",
