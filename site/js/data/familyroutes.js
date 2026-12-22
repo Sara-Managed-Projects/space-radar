@@ -184,8 +184,6 @@ export const FAMILIES = [
   ['naprazheniye', 'a small released inspector craft', 'form', 1, 'x62'],
   // models-milcom-8: the Lotos subsatellites (GCAT 'Lotos subsat 1/2', about 10 kg, 0.3 x 0.2 m): COSMOS 2566 and 2571. No picture: a form at GCAT's size (kind: illustrative)
   ['lotos-subsat', 'a Lotos subsatellite', 'form', 1, '15yn 2x9'],
-  // models-milcom-8: Mozhaets-6 (GCAT: NPO PM, about 20 kg, 0.3 x 0.1 m, bus 'Cubesat?'): COSMOS 2595. No picture: a form at GCAT's size (kind: illustrative)
-  ['mozhaets-6', 'a Mozhaets training satellite', 'form', 1, '1elx'],
   // models-milcom-8: 2026-023 B to J (GCAT 'RU UNK A1' to 'A8', maker unknown, about 500 kg, 3.0 x 1.3 m, 'Cyl + 2 Pan?'): COSMOS 2601 to 2608. A form at GCAT's size (kind: illustrative)
   ['ru-unk-a', 'an unidentified Russian satellite', 'form', 1, '1g7v 1 1 1 1 1 1 1'],
   // models-milcom-8: 2026-083 (GCAT 'Unk 1' to 'Unk 6', maker unknown, 6.3 x 2.7 m, 'Cyl + 2 Pan'): COSMOS 2609 to 2614. A form at GCAT's size (kind: illustrative)
@@ -340,4 +338,10 @@ export const FAMILIES = [
   ['cn-geo-sast', 'a large Chinese geostationary satellite', 'form', 1, '1afn bv 1d4 1aw'],
   ['tjs-21', 'a Chinese communications test satellite with a large deck dish (TJS-21)', 'form', 1, '1fdm'],
   ['zhihui-tianwang', 'a Chinese GEO communications satellite (Zhihui Tianwang)', 'form', 1, '1a2h 1'],
+  // highorbit-10 (2026-12-22): the high-orbit craft still generic after highorbit-9; WFOV built to its photograph, the rest forms
+  ['tianlian-3', 'a Chinese data relay satellite with two large dishes (Tianlian-3)', 'form', 1, '25ak'],
+  ['kosmos-2589', 'a Russian military satellite (Kosmos-2589)', 'form', 1, '1dqr'],
+  ['kosmos-2590', 'a small Russian satellite (Kosmos-2590)', 'form', 1, '1dsf'],
+  ['mozhaets-6', 'a small military-academy satellite (Mozhaets-6)', 'form', 1, '1elx'],
+  ['wfov', 'WFOV (USA 332)', 'dimensions', 0, '14uk'],
 ];

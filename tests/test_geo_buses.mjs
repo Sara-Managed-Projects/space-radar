@@ -98,8 +98,9 @@ for (const s of sats) {
   // b200-m4-buses: begin -- a drawn family's row wears its file (a `stand_in` row keeps the stand-in and names its bus, below)
   // models/highorbit: a stand_in row whose satellite has a file of its own (data/familyroutes.js: UFO, MEV) wears that file, which wins over any bus
   const own = REAL_MODELS.norad[s.norad];
-  if (s.stand_in && own && own.file) {
-    check(got && got.file === own.file && !got.sourcedBus, `${s.name} (${s.norad}): a stand_in row with its own route wears ${own.file}; got ${got && got.file}`);
+  // models/highorbit-10: so does a held family's row whose satellite has its own file (WFOV, on the held GEOStar-1)
+  if (own && own.file && (s.stand_in || !drawn.has(s.bus))) {
+    check(got && got.file === own.file && !got.sourcedBus, `${s.name} (${s.norad}): a stand_in or held-family row with its own route wears ${own.file}; got ${got && got.file}`);
     continue;
   }
   if (drawn.has(s.bus) && !s.stand_in) {
