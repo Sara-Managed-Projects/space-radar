@@ -105,4 +105,16 @@ export const FAMILIES = [
   ['rassvet-2', 'a Russian broadband test satellite (Rassvet-2)', 'form', 1, '1a4j 1 1'],
   ['kondor-fka', 'Kondor-FKA', 'dimensions', 0, '17sk 45i'],
   ['persona', 'Persona', 'dimensions', 0, 'u89 16a'],
+  // usmil-1 (2026-12-22): US military and government craft; DMSP 5D-3, SPHEREx, Coriolis and TacSat-4 built to pictures, the rest forms
+  ['noss-3', 'a US naval ocean surveillance satellite (NOSS)', 'form', 1, 'ifp'],
+  ['nro-t2', 'a US reconnaissance satellite (USA 81)', 'form', 1, 'gxp'],
+  ['wsf-m', 'a US Space Force weather satellite (WSF-M)', 'form', 1, '19w9'],
+  ['sbss', 'a US space surveillance satellite (SBSS)', 'form', 1, 'sog'],
+  ['sda-tracking-t0', 'a US missile-tracking demonstration satellite', 'form', 1, '19hn 1 1 1 1 1'],
+  ['starshield-bb', 'a US Space Development Agency demonstration satellite', 'form', 1, '17ca 1 182 3'],
+  ['blackjack-aces', 'a DARPA Blackjack demonstration satellite', 'form', 1, '17xy 5 1'],
+  ['dmsp-5d3', 'DMSP Block 5D-3', 'dimensions', 0, 'lna 14s 4yl'],
+  ['spherex', 'SPHEREx', 'dimensions', 0, '1cr2'],
+  ['coriolis', 'Coriolis', 'dimensions', 0, 'lbs'],
+  ['tacsat-4', 'TacSat-4', 'dimensions', 0, 't6i'],
 ];
