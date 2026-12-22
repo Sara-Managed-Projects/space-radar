@@ -402,5 +402,6 @@ export const MODEL_LOOKS = {
   "zero-launch.glb": "pbr",
   "zhihui-tianwang.glb": "pbr",
   "zhuque-2-launch.glb": "pbr",
-  "zhuque-2e-launch.glb": "pbr"
+  "zhuque-2e-launch.glb": "pbr",
+  "zq2e-stage2.glb": "pbr"
 };

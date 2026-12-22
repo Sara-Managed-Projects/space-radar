@@ -1361,8 +1361,9 @@ export const STAGES = [
   ['volga-form', 'a Soyuz-2.1v Volga upper stage (form at its published size; no open picture of it)', 'form', 1, '1cjd 4ij', 1],
   // CZ-10B R/B 69974 that GCAT names CZ-10B Stage 2 (GCAT's 20 m is flagged uncertain; only the 5 m width is published)
   ['liquid-large-form', 'a Long March 10B second stage (form; its size is not published)', 'form', 1, '1hzq', 1],
-  // ZHUQUE-2E R/B 69537 that GCAT names Zhuque-2E Y6 Stage 2 (only the vehicle's 3.35 m width is published)
-  ['liquid-medium-form', 'a Zhuque-2E second stage (form; its length is not published)', 'form', 1, '1hnl', 1],
+  // ZHUQUE-2E R/B 69537 that GCAT names Zhuque-2E Y6 Stage 2 (bus ZQ-2 St 2): built at GCAT's 12.0 m by 3.4 m (layers-20, 23 Dec 2026),
+  // laid out from the Commons rendering and LandSpace's photographs; the other Zhuque-2E second stages GCAT lists have re-entered
+  ['zq2e-stage2', "a Zhuque-2E second stage (built at GCAT's size; its own length is not published)", 'dimensions', 0, '1hnl', 1],
   // CZ-6C R/B that GCAT names CZ-6C Yn Stage 2 (only its 2.9 m width is published; GCAT's 8.0 m is flagged uncertain)
   ['liquid-medium-form', 'a Long March 6C second stage (form; its length is not published)', 'form', 1, '25iw ta', 1],
   // FALCON 1 R/B 35579 that GCAT names Falcon 1 F005 Stage 2 (only the vehicle's 1.7 m width is published; GCAT's 4.5 m is flagged uncertain)
