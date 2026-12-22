@@ -141,40 +141,7 @@ def fittings(st):
         st.add("ring-box", "body", CREAM_D, box(tuple(az(a, 0.76, 0.140 + sz[1] / 2)), sz, frame_at(a)))  # sunk 13 mm into the ring
 
 
-def unfight(st):
-    """No coplanar faces (the 'No coplanar layers' rule, 21 Dec): two of venera.py's parts lie on another part's surface, so
-    here they are drawn standing proud of it instead (venera-9.glb, built by venera.py, is left as it is):
-      * the cream face of the drag plate, a disc laid on the plate's top: now a ring 6 mm proud, with its own edges;
-      * the copper-brown ribs of the cylinder, whose outer faces lay against the spiral band: set 2.5 cm in, under it;
-      * the plate's cream boxes, the legs' bolts, the cameras' glass and the gauge eyes' centres, which ended on a face of the
-        part they stand on: each now reaches 5 mm or more into or past it."""
-    # and the small parts that ended on a face of another: drawn again, each reaching 5 mm or more past that face
-    eyes = [p for p in st.m.parts if p[0] == "eye-centre"]
-    keep = [p for p in st.m.parts if p[0] not in ("disc-face", "cyl-ribs", "face-box", "leg-bolts", "cam-glass", "eye-centre")]
-    st.m.parts = keep
-    n40 = out(40)
-    for e in eyes:
-        p = np.asarray(e[3][0]).mean(axis=0) - n40 * 0.012
-        st.add("eye-centre", "body", BLACK, frustum(p + n40 * 0.011, p + n40 * 0.018, 0.013, 0.013, 12, caps=True))
-    for a in (172, 352):
-        n = out(a)
-        base = az(a, 0.93, V9.Y_DISC + 0.04)
-        st.add("cam-glass", "body", BLACK, frustum(base + V(0, 0.07, 0) + n * 0.100, base + V(0, 0.07, 0) + n * 0.111, 0.026, 0.026, 12, caps=True))
-    for a, r in ((60, 0.58), (238, 0.60), (300, 0.56)):
-        st.add("face-box", "body", CREAM_D, box(tuple(az(a, r, V9.Y_DISC + 0.065)), (0.11, 0.07, 0.09), frame_at(a)))
-    bolts = []
-    for k in range(18):
-        foot = az(20.0 * k + 10.0, 0.775, 0.156)
-        bolts.append(frustum(foot + V(0, 0.020, 0), foot + V(0, 0.040, 0), 0.016, 0.014, 8, caps=True))
-    st.add("leg-bolts", "body", BRASS, merge(bolts))
-    y0, y1 = V9.Y_DISC + 0.040, V9.Y_DISC + 0.046
-    st.add("disc-face", "body", CREAM_L, lib.lathe((0, 0, 0), (0, 1, 0), [(y0, 0.43), (y1, 0.43), (y1, 0.72), (y0, 0.72)], V9.SEG))  # (y, r) pairs
-    parts = []
-    for k in range(10):
-        a = 36.0 * k + 8
-        c = az(a, V9.R_CYL - 0.035, (V9.Y_CYL0 + V9.Y_CYL1) / 2)
-        parts.append(box(tuple(c), (0.075, V9.Y_CYL1 - V9.Y_CYL0 - 0.05, 0.045), frame_at(a)))
-    st.add("cyl-ribs", "body", V9.BROWN, merge(parts))
+unfight = V9.unfight   # moved to venera.py (batch layers-7), where venera-9 uses it too
 
 
 def strip_cameras(st):

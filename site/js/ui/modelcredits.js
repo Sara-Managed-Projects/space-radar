@@ -9,6 +9,8 @@
 // Contract: creditsFor(file) -> Promise<{m, l, r} | null>   fillCredits(box, file, copy, el) -> Promise<boolean>
 // Pure, for tests/test_model_credits.mjs: creditNodes(entry, copy, make)
 
+import { loadCss } from './latercss.js';
+
 let table = null;
 
 /** The row of `file` ('comet-67p.glb' or 'models/comet-67p.glb'), or null. */
@@ -31,10 +33,10 @@ const https = (u) => (typeof u === 'string' && /^https:\/\/[^\s"<>]+$/.test(u) ?
 export function creditNodes(entry, copy, make) {
   if (!entry || !copy) return [];
   const out = [];
-  if (entry.m) out.push(make('p', 'sr-card__source sr-card__modelcredit', fill(copy.modelCredit, { credit: entry.m, licence: entry.l || '' })));
+  if (entry.m) out.push(make('p', 'sr-card__source sr-card__modelcredit', fill(copy.line, { credit: entry.m, licence: entry.l || '' })));
   const refs = Array.isArray(entry.r) ? entry.r.filter((x) => Array.isArray(x) && x[0]) : [];
   if (refs.length) {
-    out.push(make('p', 'sr-card__source', copy.modelSources));
+    out.push(make('p', 'sr-card__source', copy.sources));
     const list = make('ul', 'sr-card__modelsources', null);
     for (const [credit, licence, url] of refs) {
       const li = make('li', null, null);
@@ -56,6 +58,7 @@ export function creditNodes(entry, copy, make) {
 
 /** Fetch the entry of `file` and append its nodes to `box`; resolves whether anything was added. */
 export async function fillCredits(box, file, copy, make) {
+  loadCss('modelcredits');
   const entry = await creditsFor(file);
   const nodes = creditNodes(entry, copy, make);
   for (const n of nodes) box.appendChild(n);

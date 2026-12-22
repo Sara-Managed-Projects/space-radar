@@ -128,6 +128,30 @@ def short_licence(text: str) -> str:
     return ""
 
 
+def write_fields(text: str, doc: dict) -> str:
+    """`text` (registry/models.yaml) with every `real_models` row's `paid_ok:` and `paid_why:` set to what file_class says:
+    added at the row's end where missing, replaced where present. Each row is one line (a flow mapping, maybe followed by
+    a comment). `python3 scripts/model_licence.py --write` runs it; a merge that brings new rows runs it again."""
+    by = {str(r.get("id")): r for r in doc.get("real_models") or [] if isinstance(r, dict)}
+    lines = text.split("\n")
+    start = next(i for i, ln in enumerate(lines) if ln.startswith("real_models:"))
+    for i in range(start + 1, len(lines)):
+        ln = lines[i]
+        if re.match(r"^[a-z_]+:", ln):
+            break
+        m = re.match(r"  - \{id: ([^,]+),", ln)
+        if not m:
+            continue
+        r = by[m.group(1).strip().strip('"')]
+        c = file_class(r)
+        ln = re.sub(r", paid_ok: (true|false), paid_why: [a-z-]+", "", ln)
+        end = re.search(r"\}(\s*#[^\"]*)?\s*$", ln)
+        if not end:
+            raise ValueError(f"{r.get('id')}: the row does not end in }} on its line")
+        lines[i] = ln[:end.start()] + f", paid_ok: {'true' if PAID_OK[c] else 'false'}, paid_why: {c}}}" + (end.group(1) or "")
+    return "\n".join(lines)
+
+
 if __name__ == "__main__":
     import collections
     import sys
@@ -135,7 +159,15 @@ if __name__ == "__main__":
 
     import yaml
 
-    doc = yaml.safe_load((Path(__file__).resolve().parent.parent / "registry" / "models.yaml").read_text())
+    path = Path(__file__).resolve().parent.parent / "registry" / "models.yaml"
+    text = path.read_text(encoding="utf-8")
+    doc = yaml.safe_load(text)
+    if "--write" in sys.argv:
+        new = write_fields(text, doc)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+        print("model_licence: paid_ok and paid_why written for every real_models row")
+        doc = yaml.safe_load(new)
     rows = doc.get("real_models") or []
     print(collections.Counter(file_class(r) for r in rows))
     for r in rows:

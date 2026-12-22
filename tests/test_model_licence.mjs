@@ -86,7 +86,7 @@ await ok('the export paths in ui/mapapi.js go through the hold', () => {
 
 await ok('the card credits a model and its open sources, each a link', () => {
   const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null && text !== '') n.textContent = String(text); return n; };
-  const copy = { modelCredit: 'Model: {credit} · {licence}', modelSources: 'Sources:' };
+  const copy = { line: 'Model: {credit} · {licence}', sources: 'Sources:' };
   const nodes = C.creditNodes({ m: '3D model: NASA', l: 'public domain', r: [['IHEP/CAS', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Yutu_rover.jpg'], ['x', '', 'javascript:alert(1)']] }, copy, make);
   assert.equal(nodes.length, 3);
   assert.equal(nodes[0].textContent, 'Model: 3D model: NASA · public domain');
@@ -105,12 +105,14 @@ await ok('the credits table covers every model file, and every open source the r
   assert.ok(credits.includes('## 3b-credits. Every open source our 3D models draw on'), 'CREDITS.md carries the list');
 });
 
-await ok('every language says the two lines', () => {
-  for (const lang of ['en', 'de', 'es', 'fr', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar']) {
+await ok('every language says the two lines, and English keeps them off the first visit (copy/en.later.js)', () => {
+  assert.ok(!/modelCredits/.test(readFileSync(new URL('site/js/copy/en.js', ROOT), 'utf8')), 'copy/en.js is in the boot graph');
+  assert.match(readFileSync(new URL('site/js/copy/en.later.js', ROOT), 'utf8'), /modelCredits: \{\n\s+line: '[^']*\{credit\}[^']*\{licence\}[^']*',\n\s+sources: '/);
+  for (const lang of ['de', 'es', 'fr', 'pt', 'ru', 'uk', 'zh', 'hi', 'he', 'ar']) {
     const src = readFileSync(new URL(`site/js/copy/${lang}.js`, ROOT), 'utf8');
-    assert.match(src, /"?modelCredit"?: ['"][^'"]*\{credit\}[^'"]*\{licence\}/, `${lang} modelCredit`);
-    assert.match(src, /"?modelSources"?: ['"]/, `${lang} modelSources`);
+    assert.match(src, /"?modelCredits"?: \{\n\s+"?line"?: "[^"]*\{credit\}[^"]*\{licence\}[^"]*",\n\s+"?sources"?: "/, `${lang} modelCredits`);
   }
+  assert.match(readFileSync(new URL('site/js/ui/cards.js', ROOT), 'utf8'), /import\('\.\/modelcredits\.js'\)/, 'the card fetches the credits module on use');
 });
 
 if (failed) { console.log(`${failed} failed`); process.exit(1); }

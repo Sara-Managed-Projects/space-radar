@@ -126,8 +126,11 @@ for (const id of ['himalia', 'pasiphae', 'phoebe', 'nix', 'sycorax', 'dysnomia',
     const kind = route.file && route.generic;
     // layers-3: a moon with its own published shape (Phoebe, data/smallshapes.js) names the model instead
     const own = route.file && !route.generic;
-    const said = own ? /^drawn from a published model of/.test(line) : kind ? /the kind of thing, not this exact one/.test(line) : /point/.test(line);
-    check(said, `${id}: ${own ? 'drawn from its own published shape' : kind ? 'drawn as a kind of small body' : 'drawn as a point'}, and says so: ${line}`);
+    // layers-14: a moon at its published three axes (Nix, data/smallaxes.js) names the dimensions and says its surface is ours
+    const axes = !route.file && route.build === 'axes';
+    const said = own ? /^drawn from a published model of/.test(line) : axes ? /^drawn from published dimensions for .*the surface is ours/.test(line)
+      : kind ? /the kind of thing, not this exact one/.test(line) : /point/.test(line);
+    check(said, `${id}: ${own ? 'drawn from its own published shape' : axes ? 'drawn at its published axes' : kind ? 'drawn as a kind of small body' : 'drawn as a point'}, and says so: ${line}`);
   }
 }
 const him = one('himalia');

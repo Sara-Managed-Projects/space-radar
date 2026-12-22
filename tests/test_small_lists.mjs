@@ -130,7 +130,7 @@ const say = (r) => C.firstSentence(r, {}, m, null);
     check(existsSync(join(ROOT, 'site/models/venera-9.glb')), 'site/models/venera-9.glb is in the tree');
     // layers-4 (2026-12-21): Luna 9, Venera 7, 8 and 11 to 14, the VEGA landers and Beagle 2 are drawn too (tests/test_landers_l4.mjs checks their routes)
     const drawn = rec.filter((r) => r.meta.drawn).map((r) => r.id).join();
-    check(drawn === 'moon-luna-9,venera-7,venera-8,venera-9,venera-10,venera-11,venera-12,venera-13,venera-14,vega-1,vega-2,beagle-2', `only the landers with a model are drawn; the rest of the list is marks (${drawn})`);
+    check(drawn === 'moon-luna-9,moon-luna-17,moon-luna-21,venera-7,venera-8,venera-9,venera-10,venera-11,venera-12,venera-13,venera-14,vega-1,vega-2,pioneer-venus-day,beagle-2', `only the landers with a model are drawn; the rest of the list is marks (${drawn})`);
     check(rec.filter((r) => r.meta.world === 'venus' && !r.meta.drawn).every((r) => r.meta.markOnly === true), 'every other Venus site is a mark');
     check(SITE_BODIES.has('venus'), 'Venus is cut finely, so a lander stands on its ground');
   }

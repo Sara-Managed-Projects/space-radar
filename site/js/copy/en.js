@@ -1307,8 +1307,6 @@ export const COPY = {
     // credit "in a clear and readable manner ... with the wording unaltered", so this is one line
     // under the picture and not a tooltip: {credit} is whose it is, {licence} the terms.
     photoCredit: '{credit} · {licence}',
-    modelCredit: 'Model: {credit} · {licence}',
-    modelSources: 'Open pictures and pages it was drawn from or compared with:',
     close: 'Close',
     closeTitle: 'Close this card (Escape)',
     // Under a stop title that already named the object, its first sentence does not name it again.

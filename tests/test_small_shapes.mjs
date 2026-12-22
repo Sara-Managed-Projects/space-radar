@@ -7,6 +7,8 @@
 // 3. Before the table is in (the boot), realmodels.js names none of them: the table adds no route to the first visit.
 // 4. The card has a sentence for each `seen` (copy/en.later.js objectSeenLater), and each `spin` is the IAU form scene/moonshape.js reads.
 // 5. The card's drawing line names the published model, for a moon too.
+// 6. (models/layers-11) Apophis, a tumbler, has no single pole: no `spin`, and its sentence says it is drawn still. Halley's entry has no file and
+//    no build (the scene draws buildComet's illustrative nucleus as before, in NASA's 15 x 8 x 8 km proportions); its card says it is illustrative.
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -21,7 +23,9 @@ const keys = Object.keys(SMALL_SHAPES);
 check(keys.length >= 3, `data/smallshapes.js was read (${keys.length} entries)`);
 
 // 3, before the table is loaded
-const BODIES = { phoebe: ['Phoebe', 'moon'], pallas: ['Pallas', 'asteroid'], phaethon: ['Phaethon', 'asteroid'] };
+const BODIES = { phoebe: ['Phoebe', 'moon'], pallas: ['Pallas', 'asteroid'], phaethon: ['Phaethon', 'asteroid'], apophis: ['Apophis', 'asteroid'] };
+const FILELESS = Object.keys(SMALL_SHAPES).filter((k) => !SMALL_SHAPES[k].file);
+check(FILELESS.join() === 'halley', `the entries with no file are Halley's alone (${FILELESS.join()})`);
 for (const k of keys) check(!Object.prototype.hasOwnProperty.call(REAL_MODELS.named, k), `scene/realmodels.js names ${k} itself: its route belongs in data/smallshapes.js, off the boot graph`);
 for (const [k, [name, klass]] of Object.entries(BODIES)) {
   const before = realModelFor({ id: `t-${k}`, name, klass, layer: klass === 'moon' ? 'moons' : 'asteroids', meta: {} });
@@ -41,6 +45,7 @@ function trianglesOf(path) {
   return n;
 }
 for (const [k, e] of Object.entries(SMALL_SHAPES)) {
+  if (!e.file) { check(e.generic === true && !e.build && !e.world, `${k}: an entry with no file must be generic and name no build, so the scene draws what it drew`); continue; }
   const path = join(ROOT, 'site/models', e.file);
   const id = e.file.replace(/\.glb$/, '');
   const row = yaml.split('\n').find((l) => l.startsWith(`  - {id: ${id}, file: site/models/${e.file},`));
@@ -72,7 +77,9 @@ const later = readFileSync(join(ROOT, 'site/js/copy/en.later.js'), 'utf8');
 const section = later.slice(later.indexOf('objectSeenLater: {'));
 for (const [k, e] of Object.entries(SMALL_SHAPES)) {
   check(new RegExp(`\\n\\s+${e.seen}: '`).test(section.slice(0, section.indexOf('\n  },'))), `${k}: seen '${e.seen}' has no sentence in copy/en.later.js objectSeenLater`);
+  if (!e.file) continue;
   const s = e.spin;
+  if (k === 'apophis') { check(!s && !e.spinWords && e.world === true && Array.isArray(e.klass), 'apophis: a tumbler, no single pole: no spin and no spin words'); continue; }
   check(s && [s.poleRaDeg, s.poleDecDeg, s.w0Deg, s.wDegPerDay].every(Number.isFinite) && Math.abs(s.poleDecDeg) <= 90 && s.poleRaDeg >= 0 && s.poleRaDeg < 360,
     `${k}: spin is not a pole (RA 0-360, Dec -90-90), a W0 and a rate`);
   check(e.spinWords === 'spin' && e.world === true && Array.isArray(e.klass), `${k}: spinWords 'spin', world and a klass gate, like the other measured small bodies`);
@@ -93,8 +100,28 @@ for (const [k, e] of Object.entries(SMALL_SHAPES)) {
   check(/the kind of thing/.test(himalia), `a minor moon with no shape of its own still says it is the kind of thing (${himalia.slice(0, 80)})`);
 }
 
+// 6
+{
+  const { drawingLine } = await import(pathToFileURL(join(ROOT, 'site/js/ui/cards.js')).href);
+  const apophis = String(drawingLine({ id: 'asteroid-99942', name: 'Apophis', klass: 'asteroid', layer: 'asteroids', meta: { diameterKm: 0.34 } }, Date.UTC(2026, 9, 15)));
+  check(apophis.startsWith('drawn from a published model of 99942 Apophis') && /convex fit/.test(apophis) && /tumbles/.test(apophis) && /drawn still/.test(apophis),
+    `Apophis's card names its model, says it is a convex fit and that it tumbles and is drawn still: ${apophis.slice(0, 200)}`);
+  const halleyRecord = { id: 'comet-1P', name: '1P/Halley', klass: 'comet', layer: 'comets', meta: {} };
+  const route = realModelFor(halleyRecord);
+  check(route === SMALL_SHAPES.halley, `1P/Halley takes data/smallshapes.js's halley entry (${route && JSON.stringify(route).slice(0, 80)})`);
+  const halley = String(drawingLine(halleyRecord, Date.UTC(2026, 9, 15)));
+  check(/^drawn as a comet nucleus/.test(halley) && /not this exact one/.test(halley) && /15 by 8 by 8 km/.test(halley) && /not drawn here/.test(halley),
+    `Halley's card says its nucleus is illustrative, in its proportions, and that its own shape is not drawn: ${halley.slice(0, 200)}`);
+  for (const [name, klass] of [['2688 Halley', 'asteroid'], ['Halley', 'crater'], ['Halley', 'satellite']]) {
+    const o = realModelFor({ id: `t-${klass}`, name, klass, layer: 'asteroids', meta: {} });
+    check(o !== SMALL_SHAPES.halley, `a ${klass} named ${name} takes the comet's route`);
+  }
+  const models = readFileSync(join(ROOT, 'site/js/scene/models.js'), 'utf8');
+  check(/1P\\\/[^\n]*axes: \[1, 8 \/ 15, 8 \/ 15\], km: 15 \}/.test(models), "scene/models.js buildComet draws Halley's nucleus in NASA's 15 x 8 x 8 km proportions");
+}
+
 if (problems.length) {
   console.error(`small shapes: ${problems.length} problem(s)\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`small shapes ok: ${keys.length} bodies routed by name from data/smallshapes.js, each with its file, row, budget, card sentence and spin`);
+console.log(`small shapes ok: ${keys.length} bodies routed by name from data/smallshapes.js, each with its file, row, budget, card sentence and spin (or why not), and Halley's card`);

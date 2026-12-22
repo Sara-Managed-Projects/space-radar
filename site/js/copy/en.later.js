@@ -190,6 +190,13 @@ Object.assign(COPY, {
   },
 
   // The frame kept round a followed world (scene/frame.js, internal #668): pressed, the camera turns with the ground.
+  // The drawn model's credit and its open sources, under the card's "Sources for this record" (ui/modelcredits.js; the
+  // owner's licence rule of 22 Dec 2026). Here, not in copy/en.js, so a first visit does not carry them.
+  modelCredits: {
+    line: 'Model: {credit} · {licence}',
+    sources: 'Open pictures and pages it was drawn from or compared with:',
+  },
+
   frame: {
     label: 'Turn with it',
     title: 'Pressed, the camera turns with this world, so the same ground stays in view. Not pressed, the camera holds still against the stars.',
@@ -2719,6 +2726,14 @@ Object.assign(COPY, {
     phoebe: 'the shape is built from Cassini’s pictures of its flyby in June 2004; this version of it, thinned here, shows features of a few kilometres and nothing finer, and any part Cassini did not see is the fit’s, not photographed',
     pallas: 'the shape is built from pictures taken from Earth by the Very Large Telescope’s adaptive optics and fitted to its changes in brightness: its big craters are seen, its finer detail is not',
     convex: 'the shape is fitted to its changes in brightness as it turns, not photographed: a convex fit, so any hollow it has is not drawn, scaled to its measured size',
+    // models/layers-11
+    apophis: 'the shape is fitted to its changes in brightness, not photographed: a convex fit, so any hollow it has is not drawn. Apophis tumbles, with two periods of about 27.4 and 262 hours; it is drawn still here, in its model’s own axes',
+    halley: 'drawn as a comet nucleus, the kind of thing, not this exact one: its proportions are Halley’s, about 15 by 8 by 8 km, and its shape is ours. Halley’s own shape, mapped from the Giotto and Vega pictures of 1986, is not drawn here',
+    // models/layers-14: a minor moon at its published three axes, and ʻOumuamua (data/smallaxes.js)
+    axes: 'its measured size and proportions, its three axes as published; the surface is ours, and so is the way it faces',
+    axesProlate: 'its measured size and proportions: its length and width as published, its depth taken as its width, as the measurement did; the surface is ours, and so is the way it faces',
+    axesLobes: 'its measured size and proportions, and the two lobes New Horizons saw, in their sizes; the surface is ours, and so are where the lobes meet and the way it faces',
+    oumuamua: 'drawn as a long, thin rock six times as long as it is wide: the shape is inferred from how its light rose and fell as it turned, not seen. It may be a flat disc instead, and it is somewhere between 100 and 1000 m long; the surface is ours',
   },
 });
 

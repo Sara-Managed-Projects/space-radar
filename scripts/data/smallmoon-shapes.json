@@ -1,4 +1,23 @@
 {
+ "apophis": {
+  "file": "asteroid-apophis.glb",
+  "bytes": 9796,
+  "tris": 1536,
+  "verts": 768,
+  "source_tris": 1536,
+  "volume_km3": 0.03796699641726426,
+  "source_volume_km3": 0.03796699641726426,
+  "extent_km": [
+   0.547,
+   0.432,
+   0.357
+  ],
+  "source_extent_km": [
+   0.547,
+   0.432,
+   0.357
+  ]
+ },
  "atlas": {
   "file": "moon-atlas.glb",
   "bytes": 76128,

@@ -126,6 +126,10 @@ gosat
 microcarb
 capella-acadia
 gaofen-3
+cubesat-8u
+cubesat-8u-wings
+cubesat-8u-1pan
+cubesat-8u-4pan
 qps-sar
 hawkeye360-defiant
 defiant-bus
@@ -280,6 +284,13 @@ cn-high-orbit-test-sat-form
 cn-microsat-100kg-form
 cn-smallsat-80kg-widewing-form
 shiyan-27-form
+iride-eaglet
+yam-arrow
+yam-leostella
+saudicomsat
+saudisat-1c
+head-1
+gnomes
 cbas
 espasat
 sda-t1tl-lockheed
