@@ -227,6 +227,8 @@ rockets:
     engines: {count: 9, pattern: unknown}
     livery: {body: "#22262B", class: inferred}
     class: measured
+    model: neutron-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Neutron"]
     disputed_height: "Wikipedia 42.8 m; Rocket Lab quotes 40 m of length for the tapered composite structure"
     source: "Wikipedia Rocket Lab Neutron; Rocket Lab's Neutron architecture reveal -- tapered wide base, no landing legs, hinged 'Hungry Hippo' fairing that stays with the first stage"
     note: "has not flown; NET Q4 2026. Black is inferred from the carbon composite, which is sourced. The nine Archimedes engines are sourced; their arrangement is not."
@@ -241,8 +243,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 9, pattern: unknown}
-    livery: {body: "#22262B", class: inferred}
+    livery: {body: "#26323B", class: measured}
     class: measured
+    model: spectrum-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Spectrum"]
     source: "Wikipedia Isar Aerospace Spectrum: 28 m, 2 m, two stages, nine Aquila engines, a single-part carbon composite structure"
     note: "black is inferred from the carbon composite, the same reasoning as Electron. The arrangement of the nine engines is not sourced."
 
@@ -541,8 +545,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 13, pattern: unknown}
-    livery: unknown
+    livery: {body: "#B8BFC4", class: measured}
     class: measured
+    model: terran-r-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Terran R"]
     source: "Wikipedia Terran R: 87 m, 5.4 m, two stages, thirteen Aeon R on the first stage"
     note: "has not flown. The thirteen engines are sourced; their arrangement is not."
 
@@ -732,8 +738,10 @@ rockets:
     top: {kind: capsule_tower, dia_m: 5.0}
     boosters: {shape: liquid_core_clone, count: 2, dia_m: 5.0}
     engines: {count: 7, pattern: unknown}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: long-march-10-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Long March 10"]
     source: "Wikipedia Long March 10: 92.5 m, 5 m core, two side boosters identical to the core, seven YF-100K per body, three stages, crew escape tower"
     note: "Long March 10A is the single-stick variant with no boosters; its height could not be sourced, so it has no row and falls to the generic rocket."
 
@@ -901,8 +909,10 @@ rockets:
     top: {kind: fairing, dia_m: 4.2}
     boosters: {shape: solid_clustered, count: 4, dia_m: 1.4}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: inferred
+    model: gravity-1-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Gravity-1"]
     source: "Wikipedia Gravity-1: 29.4 m, 2.65 m core, four ground-lit solid strap-ons, 4.2 m fairing, sea-launched from the Yellow Sea"
     note: "the strap-on diameter is not published; 1.4 m is inferred from the 2.65 m core inside the 4.2 m fairing envelope, which is why the row is inferred."
 
@@ -916,8 +926,10 @@ rockets:
     top: {kind: fairing, dia_m: 5.2}
     boosters: {shape: none, count: 0}
     engines: {count: 9, pattern: unknown}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: gravity-2-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Gravity-2"]
     source: "Orienspace, the operator's Gravity rockets page, https://www.orienspace.com/productPage, read 2026-12-02, Gravity-2 (引力二号) 参数概览: 高度 70 米, 芯直径 4.2 米, 整流罩直径 5.2 米, 起飞重量 715 吨, 起飞推力 990 吨; '芯一级可实现回收复用，采用9台公司自研的原力-110液氧煤油发动机，芯二级采用1台原力-110真空版液氧煤油发动机' (a reusable first core stage with nine Yuanli-110 kerolox engines and a second core stage with one vacuum Yuanli-110: two stages, no strap-ons named)"
     note: "the 5.2 m fairing on the 4.2 m core is the hammerhead. The page names no strap-on boosters for Gravity-2 (it gives Gravity-1 four), so none are drawn; other sites that describe solid strap-ons are not the operator's figures. The arrangement of the nine engines, the first stage's length, the fairing's length and the landing gear are not on the page, so pattern is unknown and the rest are left out. Not flown when read."
 
@@ -932,8 +944,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 1, pattern: single}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: kinetica-1-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Kinetica-1"]
     source: "Wikipedia Kinetica 1: 29.7 m, 2.65 m, four all-solid stages"
     note: "near-identical in height and diameter to Gravity-1. The four strap-ons are the only reliable discriminator, which is exactly why both rows exist."
 
@@ -1040,8 +1054,10 @@ rockets:
     top: {kind: fairing}
     boosters: {shape: none, count: 0}
     engines: {count: 9, pattern: unknown}
-    livery: unknown
+    livery: {body: "#EEF0F1", class: measured}
     class: measured
+    model: nebula-1-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Nebula-1"]
     source: "Wikipedia Nebula-1, read 2026-11-04: 30.2 m, 3.35 m first stage and 2.25 m second stage, two stages, 9 x Thunder-R on the first stage; no strap-on boosters in the infobox"
     note: "the page calls the first stage partly recoverable but names no legs or grid fins, so no `recovery` is written."
 
@@ -1112,14 +1128,17 @@ rockets:
     display: "Hyperbola-3"
     match: {full_name: ["Hyperbola-3"]}
     stands_for: variant
-    height_m: 69.6
+    height_m: 77.8
     core_dia_m: 4.2
     taper: hammerhead
     top: {kind: fairing, dia_m: 5.2}
     boosters: {shape: none, count: 0}
     engines: {count: 9, pattern: unknown}
-    livery: unknown
+    livery: {body: "#D9DADC", class: measured}
     class: measured
+    model: hyperbola-3-launch    # internal #409, eighth batch: tools/launch-builder/new_more.py
+    model_names: ["Hyperbola-3"]
+    disputed_height: "i-Space's own Products page, read 2026-12-22: 77.8 m; Launch Library 2 and Next Spaceflight 69.6 m; Wikipedia 69 m"
     source: "Launch Library 2 (ll.thespacedevs.com/2.3.0/launcher_configurations/543, the feed this list is built from): 69.6 m, 4.2 m, two stages; Next Spaceflight (nextspaceflight.com/rockets/309): 5.2 m fairing, 0 boosters; Wikipedia I-Space (Chinese company): nine Focus-2 methalox engines on a two-stage rocket"
     note: "three pages, each read, because none gives all of it. The height is not agreed: Wikipedia says 69 m and Launch Library 2 and Next Spaceflight 69.6 m; the two that agree are used. The 5.2 m fairing is wider than the 4.2 m body, hence the hammerhead. The 3-core Hyperbola-3B that Wikipedia mentions is a separate planned vehicle and is not this row. The arrangement of the nine engines is not published in anything read."
 

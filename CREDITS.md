@@ -2158,6 +2158,30 @@ none was traced, copied or shipped. Built from public references.
 with United Launch Alliance, ArianeGroup and JAXA as the makers. None of them endorses this work.
 <!-- internal #409, batch 3: end -->
 
+<!-- internal #409, batch 8: begin -->
+## 3c-launchers-8. Nine more launchers: new and reusable rockets (2026-12-22)
+
+Internal issue #409, eighth batch. Nine files built by Space Radar in code (`tools/launch-builder/new_more.py`). The pictures
+listed in each row of `registry/models.yaml` were looked at only; none was traced, copied or shipped. Built from public
+references. Neutron, Terran R, Gravity-2 and Hyperbola-3 are built from their makers' own renders, and their cards say so;
+the Long March 10 from its museum mockup. No lettering, flag or logo is drawn.
+
+| File | What | Pictures from | Size |
+|---|---|---|---|
+| `neutron-launch.glb` | Neutron: the 7 m base tapering to 5 m, the Hungry Hippo fairing, four leg fins, nine Archimedes (not yet flown; from the maker's render) | CaglayanKutay, after Rocket Lab | 57 KB |
+| `terran-r-launch.glb` | Terran R: the silver body with its black engine section, legs, strakes, grid fins and gold rings (not yet flown; from the maker's render) | Relativity Space | 92 KB |
+| `spectrum-launch.glb` | Spectrum: the dark stages, the white skirt and interstage, nine Aquila | Flight Atlas | 61 KB |
+| `long-march-10-launch.glb` | Long March 10: three 5 m bodies, the boosters' cones and fins, the escape tower (not yet flown; from the museum mockup) | Shujianyang | 79 KB |
+| `gravity-1-launch.glb` | Gravity-1: the hammerhead fairing, the narrow upper stage, four short strap-ons | China News Service | 78 KB |
+| `gravity-2-launch.glb` | Gravity-2: the single reusable core, legs, navy grid fins, the 5.2 m fairing (not yet flown; from the maker's render) | Orienspace | 90 KB |
+| `kinetica-1-launch.glb` | Kinetica-1: four white solid stages, the ribbed rings, the narrow upper module | CAS Space | 50 KB |
+| `hyperbola-3-launch.glb` | Hyperbola-3: the 77.8 m stack, legs, grid fins, the 5.2 m fairing (from the maker's renders) | i-Space | 86 KB |
+| `nebula-1-launch.glb` | Nebula-1: the blue engine bay and tapered interstage, grid fins, nine Thunder-R in a 3 x 3 grid | China in Space | 62 KB |
+
+**Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
+with Rocket Lab, Relativity Space, Isar Aerospace, CALT, Orienspace, CAS Space, i-Space and Deep Blue Aerospace as the makers. None of them endorses this work.
+<!-- internal #409, batch 8: end -->
+
 <!-- models/cn-gov: begin -->
 ## 3c-cn-gov. Chinese government, science and experimental satellites built in code (2026-12-21)
 
