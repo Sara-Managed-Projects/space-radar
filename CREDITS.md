@@ -1248,12 +1248,15 @@ maker’s renders; details estimated".
 ### The families' eleventh pass (2026-12-22, forge #174)
 
 Illustrative forms (made 'form', generic) for craft with no usable picture, built in code (`tools/flatbox-builder/`) at the size GCAT
-publishes; the parts are ours. Routed by catalogue number from `site/js/data/familyroutes.js`.
+publishes (the parts are ours), and new files built from the makers' published figures with their pictures LOOKED AT ONLY. Routed by catalogue number from `site/js/data/familyroutes.js`.
 
 | File | What | What it was drawn from or compared with | Terms |
 |---|---|---|---|
 | `jilin1-gxa.glb` | an illustrative form of Jilin-1 Optical-A (CGSTL, 2015): a box at GCAT's size with cells and a telescope; not photo-matched | GCAT (J. McDowell, CC BY 4.0: 420 kg, 2.0 x 1.5 m); Wikipedia (Jilin-1) | facts |
 | `jilin1-gf07.glb` | an illustrative form of the Jilin-1 Gaofen-07 satellites (CGSTL, 2026): a box at GCAT's size with cells and a camera; not photo-matched | GCAT (J. McDowell, CC BY 4.0: GF07A/B/C, 50 kg, 1.5 x 1.0 m) | facts |
+| `dmc3.glb` | DMC3 / TripleSat and SSTL S1-4 (SSTL-300S1): a box with cells on its sides and the imager's gold-blanket barrel; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | SSTL <https://sstl.co.uk/space-portfolio/launched-missions/2010-2019/dmc3-triplesat-constellation-launched-2015> (440 kg; its photograph, looked at only) | facts; photograph all rights reserved, SSTL, looked at only |
+| `cas500.glb` | KARI's CAS500-1, -2, -4: a copper-blanket bus and camera housing, four panels; NO SIZE IS PUBLISHED, so every size is scaled by eye; the deployed panels are ours | Wikipedia (CAS500, about 500 kg); KARI's photograph of CAS500-1 on Wikimedia Commons (KOGL Type 1), looked at only | facts; photograph KOGL Type 1, looked at only |
+| `co3d.glb` | CO3D 1-4 (CNES, Airbus): a silver box, a copper instrument face, two wings in a shallow V; NO SIZE IS PUBLISHED, so every size is scaled by eye and the details are estimated | Airbus's press release (285 kg); CNES's illustration <https://cnes.fr/en/projects/co3d>, looked at only | facts; illustration (c) CNES/REACTIVE PROD, looked at only |
 
 ### The families' tenth pass (2026-12-22, forge #174)
 
