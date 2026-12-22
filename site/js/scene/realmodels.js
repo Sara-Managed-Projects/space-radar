@@ -217,11 +217,8 @@ export function fillSourcedTables(geo, cube) {
     for (const n of list) GEO_BUS_OF.set(n, entry);
   }
   for (const [f, [build, name]] of Object.entries(cube.CUBESAT_FORMS || {})) CUBESATS[f] = { ...CUBE_FAMILY, build, file: `cubesat-${f}.glb`, name };
-  const d = new Set(cube.CUBESAT_DOUBT), x = new Set(cube.CUBESAT_XL), t = cube.CUBESAT_NOTES;
-  for (const [form, list] of Object.entries(cube.CUBESAT_NORADS)) for (const n of list) {
-    const e = CUBESATS[form];
-    CUBESAT_OF.set(n, d.has(n) || x.has(n) ? { ...e, name: e.name + (x.has(n) ? t.xl : '') + (d.has(n) ? t.doubt : '') } : e);
-  }
+  const t = cube.CUBESAT_NOTE_OF;
+  for (const [form, list] of Object.entries(cube.CUBESAT_NORADS)) for (const n of list) CUBESAT_OF.set(n, t[n] ? { ...CUBESATS[form], name: CUBESATS[form].name + t[n] } : CUBESATS[form]);
 }
 // b200-s5-ci: end
 // models/cn-gov: begin -- THE FAMILIES ROUTED BY CATALOGUE NUMBER (data/familyroutes.js). The table is fetched by wantFamilyRoutes(), which the
