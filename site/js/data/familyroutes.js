@@ -432,6 +432,13 @@ export const FAMILIES = [
   // big-4 (2026-12-22): craft of 200 kg and more, built to their operators' pictures
   ['gosat-gw', 'GOSAT-GW (IBUKI GW)', 'dimensions', 0, '1dx2'],
   ['apex-nova', 'NOVA-1 (Apex Nova)', 'dimensions', 0, '1hy9'],
+  // big-5 (2026-12-22): craft of 200 kg and more, built to their operators' or public pictures
+  ['sar-lupe', 'SAR-Lupe 2', 'dimensions', 0, 'oj9'],
+  ['asnaro-2', 'ASNARO-2', 'dimensions', 0, 'xao'],
+  ['imece', 'IMECE', 'dimensions', 0, '17ci'],
+  ['koronas-foton', 'Koronas-Foton', 'dimensions', 0, 'puo'],
+  ['kompsat-7', 'KOMPSAT-7 (Arirang-7)', 'dimensions', 0, '1fk4'],
+  ['obzor-r', 'Obzor-R 1', 'dimensions', 0, '1fvm'],
   ['astrosat-1000', 'an Astrosat-1000 imaging satellite', 'form', 1, 'x6l js 2ph'],
   ['aist-2t', 'a Russian AIST-2T stereo imaging satellite', 'form', 1, '1fw5 1'],
   // big-2 (2026-12-22): CHASE to its overview paper's pictures (replaces the chase-form route)
