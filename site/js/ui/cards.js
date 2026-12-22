@@ -1392,7 +1392,7 @@ function derivedDrawingLine(record, T, tMs) {
     if (Number.isFinite(tMs) && !padVehicleShown(record, tMs) && T.padEmpty) return t(T.padEmpty, { name: String(entry.name) });
     // 2026-10-12 (public #938): a shape nobody published, generated from photographs and cleaned
     // here (realmodels.js `made`), says so after whatever else its line says.
-    const made = entry.made && T.objectMade ? T.objectMade[entry.made] || (COPY.objectMadeLater || {})[entry.made] || null : null; // models/cn-gov: `form` is a later sentence (copy/en.later.js)
+    const made = entry.made && T.objectMade ? T.objectMade[entry.made] : null;
     // 2026-10-13 (public #969): a craft drawn as it WAS (realmodels.js `was`), when what the
     // catalogue tracks is no longer that: Hitomi, intact on the screen and a wreck in orbit.
     const was = entry.was && T.objectWas ? T.objectWas[entry.was] : null;
@@ -1537,12 +1537,22 @@ export function attitudeLine(record) {
 }
 
 /** A site met low by day at its real size stands on ground made here, not seen (scene/siteplace.js, public #1726): the card says so. */
-export function sitePlaceLine(record) {
-  if (klassOf(record) !== 'site' || record.frame !== 'earth-fixed') return null;
+export function sitePlaceLine(record, tMs) {
+  const T = COPY.drawing || {};
   let entry = null;
   try { entry = realModelFor(record); } catch { entry = null; }
-  return entry && entry.file && entry.arrive && entry.arrive.spans > 0 ? (COPY.drawing && COPY.drawing.sitePlace) || null : null;
+  // A launch standing on its pad (realmodels.js PAD_ARRIVE) is met low as a site is, and its ground is drawn the same way by day. At
+  // night (the Sun under PAD_NIGHT_SUN_DEG, where framing.js nightGroundPose takes the wide view) the line says what is shown and why.
+  if (klassOf(record) === 'rocket') {
+    const a = record.ascent;
+    if (!(entry && entry.standsOnPad && a && tMs < a.t0Ms)) return null;
+    const sun = riseHighestSet('sun', { latDeg: a.padLatDeg, lonDeg: a.padLonDeg }, tMs);
+    return sun && sun.altDeg < PAD_NIGHT_SUN_DEG ? T.sitePlace + COPY.punctuation.separator + COPY.padDrawing.padNight : T.sitePlace;
+  }
+  if (klassOf(record) !== 'site' || record.frame !== 'earth-fixed') return null;
+  return entry && entry.file && entry.arrive && entry.arrive.spans > 0 ? T.sitePlace || null : null;
 }
+export const PAD_NIGHT_SUN_DEG = -6;
 
 export function drawingLine(record, tMs) {
   const md = meta(record);
@@ -3181,7 +3191,7 @@ function moreSections(record, ctx, m, passInfo, rows, time, namedAbove, opts) {
   // Sources for this record: what the drawn shape is, and where the numbers were read.
   const drawn = drawingLine(record, m && m.tMs);
   const pointed = attitudeLine(record);
-  const stands = sitePlaceLine(record);
+  const stands = sitePlaceLine(record, m && m.tMs);
   add('sources', S.sources, null, panelOf([
     drawn ? el('p', 'sr-card__drawn', drawn) : null,
     pointed ? el('p', 'sr-card__drawn', pointed) : null,

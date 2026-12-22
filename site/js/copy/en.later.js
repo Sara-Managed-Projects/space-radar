@@ -22,12 +22,6 @@ const KEYS_BEFORE = HOOK.localise ? new Set(Object.keys(COPY)) : null;
 // 0077 W1-e: end
 
 Object.assign(COPY, {
-  // models/cn-gov: the card's sentence for an illustrative form of a craft nothing shows (realmodels.js `made: 'form'`, a family of
-  // data/familyroutes.js; ui/cards.js reads it beside COPY.drawing.objectMade). Here and not in copy/en.js: only a card says it.
-  objectMadeLater: {
-    form: 'an illustrative form from the published maker, size and role; no picture of this craft',
-  },
-
   // Jupiter's storms (2026-10-12, spec 0073 req 4; registry/weather.yaml jupiter-eddies, -ovals,
   // -polar-cyclones, -depth), two sentences added to the world's weather line (COPY.weather.worlds,
   // in copy/en.js) where they are worn; scene/weather/index.js reads them. `turning` is said only
@@ -2715,6 +2709,14 @@ Object.assign(COPY, {
     row: 'Pictures and news',
     loading: 'Gathering what we hold…',
     failed: 'The list did not load. Close this row and open it again.',
+  },
+});
+
+// A launch on its pad at night (public #1745): added to the card's sitePlace line (copy/en.js drawing) by ui/cards.js sitePlaceLine.
+// Here and not beside that line, so a first visit does not carry it.
+Object.assign(COPY, {
+  padDrawing: {
+    padNight: 'at night it is in the dark, so Fly to it shows the whole Earth, not the rocket close up. A real pad is floodlit; Light it shows the model with our lamp',
   },
 });
 

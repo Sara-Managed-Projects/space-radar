@@ -155,10 +155,6 @@ export const RULES = {
 };
 
 export const COPY = {
-  // models/cn-gov: the card's sentence for an illustrative form (machine-drafted; copy/en.later.js objectMadeLater)
-  "objectMadeLater": {
-    "form": "forme illustrative d’après le constructeur, la taille et le rôle publiés ; aucune image de cet engin"
-  },
   "layerSentence": { "pha": "Les 2 557 astéroïdes dont l’orbite passe à moins de 0,05 ua de celle de la Terre et qui font plus de 140 mètres environ, chacun là où il est aujourd’hui, calculé d’après l’orbite de JPL du 9 juin 2026. Un nom donné pour une taille et une orbite, pas une prévision." },
   "app": {
     "name": "Space Radar",
@@ -1131,8 +1127,10 @@ export const COPY = {
       "render": "forme construite d’après une vue d’artiste ; proportions approximatives",
       "dimensions": "forme construite à partir de dimensions et d’images publiées ; détails simplifiés",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "forme construite à partir de dimensions publiées et de vues du constructeur ; détails estimés"
+      "renders": "forme construite à partir de dimensions publiées et de vues du constructeur ; détails estimés",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "forme illustrative ; aucune image publique de cet objet"
     },
     "objectWas": {
       "hitomi": "montré entier, tel qu’il a été lancé en février 2016 ; il s’est brisé cinq semaines plus tard, et ce qui est suivi ici est son corps principal sans les panneaux solaires",
@@ -1230,6 +1228,9 @@ export const COPY = {
     "worldReliefTrue": "Son relief, d’après {title}, est un dessin des pentes sous une lumière fixe. Les pentes dans le sens de cette lumière sont rééclairées par le Soleil là où il est maintenant ; les pentes en travers ne sont pas dessinées.",
     "worldReliefBaked": "Ses collines sont ombrées dans cette carte sous une lumière fixe, pas par le Soleil là où il est maintenant.",
     "mount": "la façon dont nous l’accrochons au modèle est de notre cru, et il est dessiné bien plus grand qu’il n’est — à sa vraie taille, il serait trop petit pour être vu"
+  },
+  "padDrawing": {
+    "padNight": "la nuit, elle est dans le noir : S’y rendre montre donc la Terre entière et la limite du jour, pas la fusée de près. Un vrai pas de tir est éclairé par des projecteurs ; ici seule la lumière du Soleil est dessinée, et L’éclairer montre le modèle avec notre lampe"
   },
   "trip": {
     "notEnoughStops": "Seules {count} étapes de ce voyage sont disponibles pour l’instant, et il en faut {min}.",

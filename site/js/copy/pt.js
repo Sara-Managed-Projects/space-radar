@@ -141,10 +141,6 @@ export const RULES = {
 };
 
 export const COPY = {
-  // models/cn-gov: the card's sentence for an illustrative form (machine-drafted; copy/en.later.js objectMadeLater)
-  "objectMadeLater": {
-    "form": "forma ilustrativa a partir do fabricante, do tamanho e da função publicados; não há imagem desta nave"
-  },
   "layerSentence": { "pha": "Os 2 557 asteroides cuja órbita passa a menos de 0,05 UA da órbita da Terra e que têm mais de cerca de 140 metros, cada um onde está hoje, calculado com a órbita do JPL de 9 de junho de 2026. Um nome por tamanho e órbita, não uma previsão." },
   "app": {
     "name": "Space Radar",
@@ -1117,8 +1113,10 @@ export const COPY = {
       "render": "forma construída a partir de uma concepção artística; proporções aproximadas",
       "dimensions": "forma construída a partir de dimensões e imagens publicadas; detalhes simplificados",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "forma construída a partir de dimensões publicadas e de concepções do fabricante; detalhes estimados"
+      "renders": "forma construída a partir de dimensões publicadas e de concepções do fabricante; detalhes estimados",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "forma ilustrativa; não há nenhuma imagem pública deste objeto"
     },
     "objectWas": {
       "hitomi": "mostrado inteiro, como foi lançado em fevereiro de 2016; ele se partiu cinco semanas depois, e o que se acompanha aqui é o corpo principal, sem os painéis solares",
@@ -1216,6 +1214,9 @@ export const COPY = {
     "worldReliefTrue": "O relevo vem de {title}: um desenho de declives sob uma luz fixa. Os declives na direção dessa luz são iluminados de novo pelo Sol onde ele está agora; os declives transversais a ela não são desenhados.",
     "worldReliefBaked": "As colinas estão sombreadas neste mapa sob uma luz fixa, não pelo Sol onde ele está agora.",
     "mount": "o ponto onde o prendemos ao modelo é arranjo nosso, e ele é desenhado bem maior do que é — no tamanho real seria pequeno demais para ser visto"
+  },
+  "padDrawing": {
+    "padNight": "à noite está no escuro, por isso Voar até lá mostra a Terra inteira e a borda da luz do dia, não o foguete de perto. Uma plataforma real é iluminada por holofotes; aqui só se desenha a luz do Sol, e Iluminar mostra o modelo com a nossa lâmpada"
   },
   "trip": {
     "notEnoughStops": "Só {count} das paradas desta viagem podem ser encontradas agora, e ela precisa de {min}.",

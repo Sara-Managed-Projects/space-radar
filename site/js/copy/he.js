@@ -45,10 +45,6 @@ export const RULES = {
 };
 
 export const COPY = {
-  // models/cn-gov: the card's sentence for an illustrative form (machine-drafted; copy/en.later.js objectMadeLater)
-  "objectMadeLater": {
-    "form": "צורה להמחשה לפי היצרן, הגודל והתפקיד שפורסמו; אין תמונה של כלי זה"
-  },
   "layerSentence": { "pha": "2557 האסטרואידים שמסלולם מתקרב למסלול כדור הארץ עד פחות מ-0.05 יחידות אסטרונומיות ושגודלם עולה על כ-140 מטר, כל אחד במקום שבו הוא נמצא היום, מחושב מהמסלול של JPL מ-9 ביוני 2026. זה שם לפי גודל ומסלול, לא תחזית." },
   "app": {
     "name": "Space Radar",
@@ -1024,8 +1020,10 @@ export const COPY = {
       "render": "הצורה נבנתה מהדמיית אמן; היחסים בערך",
       "dimensions": "הצורה נבנתה ממידות ותמונות שפורסמו; הפרטים פושטו",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "הצורה נבנתה ממידות שפורסמו ומהדמיות היצרן; הפרטים משוערים"
+      "renders": "הצורה נבנתה ממידות שפורסמו ומהדמיות היצרן; הפרטים משוערים",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "צורה להמחשה; אין תמונה ציבורית שלו"
     },
     "objectWas": {
       "hitomi": "מוצג שלם, כפי ששוגר בפברואר 2016; הוא התפרק כעבור חמישה שבועות, ומה שעוקבים אחריו כאן הוא הגוף הראשי שלו בלי לוחות השמש",
@@ -1141,6 +1139,9 @@ export const COPY = {
     "worldReliefTrue": "הבליטה שלו היא מ-{title}: ציור של שיפועים תחת אור קבוע אחד. השיפועים לאורך האור הזה מוארים מחדש על ידי השמש היכן שהיא עכשיו; השיפועים לרוחבו לא מצוירים.",
     "worldReliefBaked": "הגבעות שלו מוצללות במפה הזאת תחת אור קבוע, לא על ידי השמש היכן שהיא עכשיו.",
     "mount": "המקום שבו אנחנו תולים אותו על המודל הוא סידור שלנו, והוא מצויר גדול בהרבה ממה שהוא — בגודל אמיתי הוא קטן מכדי לראות"
+  },
+  "padDrawing": {
+    "padNight": "בלילה היא עומדת בחושך, ולכן „לעוף אליו” מראה את כדור הארץ כולו ואת קצה אור היום, לא את הטיל מקרוב. כן שיגור אמיתי מואר בזרקורים; כאן מצויר רק אור השמש, ו„להאיר” מראה את המודל עם המנורה שלנו"
   },
   "trip": {
     "notEnoughStops": "רק {count} מהתחנות במסע הזה אפשר למצוא כרגע, והוא צריך {min}.",

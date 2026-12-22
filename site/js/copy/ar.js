@@ -38,10 +38,6 @@ export const RULES = {
 };
 
 export const COPY = {
-  // models/cn-gov: the card's sentence for an illustrative form (machine-drafted; copy/en.later.js objectMadeLater)
-  "objectMadeLater": {
-    "form": "شكل توضيحي مبني على الشركة المصنّعة والحجم والمهمة المنشورة؛ لا توجد صورة لهذه المركبة"
-  },
   "layerSentence": { "pha": "الكويكبات الـ2557 التي تقترب مداراتها من مدار الأرض بأقل من 0.05 وحدة فلكية ويزيد حجمها على نحو 140 مترًا، وكل منها في موضعه اليوم محسوبًا من مدار JPL بتاريخ 9 يونيو 2026. هذا اسم يعتمد على الحجم والمدار، وليس توقعًا." },
   "app": {
     "name": "Space Radar",
@@ -1017,8 +1013,10 @@ export const COPY = {
       "render": "الشكل مبني من تصور فني؛ والنسب تقريبية",
       "dimensions": "الشكل مبني من أبعاد منشورة وصور؛ والتفاصيل مبسّطة",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "الشكل مبني من أبعاد منشورة ورسوم الشركة المصنّعة؛ والتفاصيل تقديرية"
+      "renders": "الشكل مبني من أبعاد منشورة ورسوم الشركة المصنّعة؛ والتفاصيل تقديرية",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "شكل توضيحي؛ لا توجد صورة منشورة لهذا الجسم"
     },
     "objectWas": {
       "hitomi": "معروض سليمًا، كما أُطلق في فبراير 2016؛ وانكسر بعد خمسة أسابيع، وما يُتتبع هنا هو جسمه الرئيسي دون الألواح الشمسية",
@@ -1134,6 +1132,9 @@ export const COPY = {
     "worldReliefTrue": "تضاريسه من {title}: رسم للمنحدرات تحت ضوء ثابت واحد. والمنحدرات في اتجاه ذلك الضوء يضيئها من جديد موضع الشمس الآن؛ أما المنحدرات المتعامدة معه فلا تُرسم.",
     "worldReliefBaked": "تلاله مظلّلة في هذه الخريطة تحت ضوء ثابت، وليس بالشمس حيث هي الآن.",
     "mount": "المكان الذي نعلّقه فيه على النموذج ترتيب من عندنا، ويُرسم أكبر بكثير مما هو — وبحجمه الحقيقي سيكون أصغر من أن يُرى"
+  },
+  "padDrawing": {
+    "padNight": "في الليل تقف في الظلام، لذا يُظهر «طِر إليه» الأرض كلها وحافة ضوء النهار، لا الصاروخ عن قرب. المنصة الحقيقية تُضاء بالكشافات؛ وهنا يُرسم ضوء الشمس وحده، و«أضئه» يُظهر النموذج بمصباحنا"
   },
   "trip": {
     "notEnoughStops": "لا يمكن الآن العثور إلا على {count} من محطات هذه الرحلة، وهي تحتاج إلى {min}.",

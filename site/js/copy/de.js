@@ -152,10 +152,6 @@ const TYPES = {
 };
 
 export const COPY = {
-  // models/cn-gov: the card's sentence for an illustrative form (machine-drafted; copy/en.later.js objectMadeLater)
-  "objectMadeLater": {
-    "form": "illustrative Form nach veröffentlichtem Hersteller, Größe und Aufgabe; kein Bild dieses Raumfahrzeugs"
-  },
   "layerSentence": { "pha": "Die 2557 Asteroiden, deren Bahn der Erdbahn auf weniger als 0,05 AE nahekommt und die größer als etwa 140 Meter sind, jeder dort, wo er heute steht, gerechnet aus der Bahn von JPL vom 9. Juni 2026. Ein Name für Größe und Bahn, keine Vorhersage." },
   "app": {
     "name": "Space Radar",
@@ -1128,8 +1124,10 @@ export const COPY = {
       "render": "Form nach einer künstlerischen Darstellung gebaut; Proportionen ungefähr",
       "dimensions": "Form aus veröffentlichten Maßen und Bildern gebaut; Einzelheiten vereinfacht",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "Form aus veröffentlichten Maßen und Darstellungen des Herstellers gebaut; Einzelheiten geschätzt"
+      "renders": "Form aus veröffentlichten Maßen und Darstellungen des Herstellers gebaut; Einzelheiten geschätzt",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "veranschaulichende Form; kein Bild davon ist veröffentlicht"
     },
     "objectWas": {
       "hitomi": "ganz gezeigt, so wie im Februar 2016 gestartet; fünf Wochen später brach es auseinander, und was hier verfolgt wird, ist sein Hauptkörper ohne die Solarflügel",
@@ -1227,6 +1225,9 @@ export const COPY = {
     "worldReliefTrue": "Sein Relief stammt aus {title}: einer Zeichnung der Hänge unter einem festen Licht. Die Hänge entlang dieses Lichts werden von der Sonne, wo sie jetzt steht, neu beleuchtet; Hänge quer dazu werden nicht gezeichnet.",
     "worldReliefBaked": "Seine Hügel sind unter einem festen Licht in diese Karte hineingeschattet, nicht von der Sonne, wo sie jetzt steht.",
     "mount": "wo wir es am Modell anbringen, ist unsere eigene Anordnung, und es ist viel größer gezeichnet, als es ist – in wahrer Größe wäre es zu klein, um es zu sehen"
+  },
+  "padDrawing": {
+    "padNight": "nachts steht sie im Dunkeln, darum zeigt Hinfliegen die ganze Erde und den Rand des Tageslichts, nicht die Rakete aus der Nähe. Eine echte Rampe wird mit Scheinwerfern beleuchtet; hier wird nur Sonnenlicht gezeichnet, und Anleuchten zeigt das Modell mit unserer Lampe"
   },
   "trip": {
     "notEnoughStops": "Nur {count} der Stationen dieser Reise lassen sich gerade finden, und sie braucht {min}.",

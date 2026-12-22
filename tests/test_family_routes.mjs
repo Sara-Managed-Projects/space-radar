@@ -25,8 +25,6 @@ await (await at('site/js/scene/sourcedtables.js')).familyRoutesReady; // in Node
 check(RM.familyRoutesIn(), 'scene/sourcedtables.js in Node did not bring the family routes');
 const { COPY } = await at('site/js/copy/en.js');
 const made = (COPY.drawing && COPY.drawing.objectMade) || {};
-await at('site/js/copy/en.later.js'); // the illustrative form's sentence is a card's only (COPY.objectMadeLater)
-const later = COPY.objectMadeLater || {};
 
 const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
 const rowOf = (id) => {
@@ -52,7 +50,7 @@ for (const fam of FAM.FAMILIES) {
   if (row) check(row.file === file, `${id}: the row's file is ${row.file}, not ${file}`);
   check(existsSync(join(ROOT, 'site/models', file)), `${id}: site/models/${file} is not on disc`);
   if (row && row.illustrative) {
-    check(how === 'form' && generic === 1 && typeof later.form === 'string' && !('form' in made), `${id}: an illustrative form says made 'form' (copy/en.later.js objectMadeLater, not the boot's copy) and is generic`);
+    check(how === 'form' && generic === 1 && typeof made.form === 'string', `${id}: an illustrative form says made 'form' (COPY.drawing.objectMade.form) and is generic`);
   } else {
     check(typeof made[how] === 'string', `${id}: made ${JSON.stringify(how)} is not one of the card's sentences`);
     if (row) check(made[how] === row.honesty, `${id}: made ${how} prints "${made[how]}", the row's honesty is "${row.honesty}"`);

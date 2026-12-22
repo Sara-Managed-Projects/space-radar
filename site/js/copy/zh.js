@@ -38,10 +38,6 @@ export const RULES = {
 };
 
 export const COPY = {
-  // models/cn-gov: the card's sentence for an illustrative form (machine-drafted; copy/en.later.js objectMadeLater)
-  "objectMadeLater": {
-    "form": "依据公开的制造商、尺寸和用途绘制的示意外形；没有这颗卫星的图片"
-  },
   "layerSentence": { "pha": "共 2557 颗小行星，轨道与地球轨道的距离小于 0.05 天文单位，且大于约 140 米，每颗都画在今天它所在的位置，由 JPL 2026 年 6 月 9 日的轨道推算。这个名称只依据大小和轨道，并不是预测。" },
   "app": {
     "name": "Space Radar",
@@ -1017,8 +1013,10 @@ export const COPY = {
       "render": "外形根据艺术渲染图建成；比例是近似的",
       "dimensions": "外形根据已公布的尺寸和图片建成；细节做了简化",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "外形根据已公布的尺寸和制造商的渲染图建成；细节为估计"
+      "renders": "外形根据已公布的尺寸和制造商的渲染图建成；细节为估计",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "示意外形；此物体没有公开的图片"
     },
     "objectWas": {
       "hitomi": "画的是 2016 年 2 月发射时完整的样子；五周后它解体了，这里追踪的是它没有太阳能板的主体",
@@ -1134,6 +1132,9 @@ export const COPY = {
     "worldReliefTrue": "它的起伏取自 {title}：这是在一个固定光源下画出的坡度图。沿着光线方向的坡，由现在所在位置的太阳重新照亮；垂直于光线的坡没有画出。",
     "worldReliefBaked": "它的山丘是在固定光源下做进这张地图里的阴影，不是由现在所在位置的太阳照出来的。",
     "mount": "我们把它挂在模型上的位置，是我们自己的安排，而且画得比实际大得多——按真实大小它会小得看不见"
+  },
+  "padDrawing": {
+    "padNight": "夜里它立在黑暗中，所以“飞向它”显示的是整个地球和昼夜交界，而不是近处的火箭。真实的发射台有泛光灯照明；这里只画阳光，点“补光”可以用我们的灯看清模型"
   },
   "trip": {
     "notEnoughStops": "这个旅程里的站点，现在只能找到 {count} 个，而它至少需要 {min} 个。",
