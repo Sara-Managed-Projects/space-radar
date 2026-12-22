@@ -110,11 +110,11 @@ export const FAMILIES = [
   // PlanetiQ's second-generation radio-occultation craft on a Muon Space bus (October 2026); no sizes are published, so the scale is ours
   ['gnomes-v2', "a second-generation GNOMES", 'form', 1, '25ux 66'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box-s', "a small box-shaped satellite", null, 1, 'fru 1u7 29g yn 50f 3cm yq 98 gl 1f 1c t4 h5 12y 1 1 1 14 2iq 1dd 87t 10n 16h px 1er j 23g 1u6 7r g 1 n9q mc 16 3'],
+  ['smallsat-box-s', "a small box-shaped satellite", null, 1, 'fru 1u7 29g yn 50f 3cm yq 98 gl 1f 1c t4 h5 12y 1 1 1 14 u5 1ol 1dd 87t 10n 16h px 1er j 23g 1u6 7r g 1 n9q mc 16 3'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
   ['smallsat-box-m', "a box-shaped microsatellite", null, 1, 'jlh 17d ol eo 116 135 4u6 b6 102 pq 2 1o hu ol 54 1jg 9 r 1w8 2ep 1 2 1 1 2p1 19 zs mf b 1 8 7 yn hq 7 116 31 1s 2 9r w 3u 26 7 r m 2 8v ta a fq 17f k 9 fr 1 10b 7 v 36 51 o 1 1 95 ts 4 1 c6 97 4w 2 4 3s ts 1 9 er 1 oe l 5 d nil dt a 1 q 4m i 89'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box' and a larger of length and diameter 1.2 to 3 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box-l', "a box-shaped satellite", null, 1, '1950 wqd db'],
+  ['smallsat-box-l', "a box-shaped satellite", null, 1, '1950 76 1 1 3jc 1 1 1 1 1 szo db'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
   ['smallsat-box2pan-s', "a small box-shaped satellite with two solar panels", null, 1, 'x1m 2 fb1 3 1 g7 zq s 1 ky rhb'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
