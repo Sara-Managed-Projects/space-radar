@@ -98,9 +98,9 @@ check(P.onPadNow(f9, route, NaN) === false, 'no instant: no');
 {
   const src = read('site/js/scene/heroes.js');
   check(/entry\.onPad = entry\.pad && stage\.worldId === 'earth' && !!\(c\.p && c\.p\.phase === 'pre'\);/.test(src), 'on the pad by the propagator\'s own phase, each frame');
-  check(/const trueS = entry\.pad && !entry\.onPad \? 0 : trueGroundScale\(/.test(src), 'a launch in flight keeps the pixel rule');
-  check(/if \(entry\.onPad && placeMod\) placeMod\.padFoot\(obj, c\.pos, entry\.footY \* size\);/.test(src), 'its foot on the pad, not its middle');
-  check(/placeAt = entry;/.test(src) && /\(!entry\.pad \|\| entry\.onPad\)\) placeAt = entry;/.test(src), 'the day sky and ground only while it stands there');
+  check(/const trueS = entry\.climbK >= 1 \? 0 : trueGroundScale\(/.test(src), 'a launch in flight keeps the pixel rule (after the liftoff blend: tests/test_liftoff_blend.mjs)');
+  check(/entry\.lift = entry\.footY && entry\.climbK < 1 \? -entry\.footY \* size \* \(1 - entry\.climbK\) : 0;/.test(src) && /if \(entry\.lift && placeMod\) placeMod\.padFoot\(obj, c\.pos, -entry\.lift\);/.test(src), 'its foot on the pad, not its middle, less as it climbs');
+  check(/placeAt = entry;/.test(src) && /\(!entry\.pad \|\| entry\.climbK < 1\)\) placeAt = entry;/.test(src), 'the day sky and ground only while it stands there, and through the liftoff blend');
   check(/if \(entry\.pad && !entry\.onPad\) return null;/.test(src), 'lifted off during the flight: the usual arrival stands');
   check(/if \(entry\.pad && !placeMod\) return null;/.test(src), 'no pad arrival before siteplace.js is here: without it the camera looked at the foot (look run 50769139432)');
   check(/\.\.\.\(entry\.pad && placeMod && placeMod\.padArrival\(ctx, bandNow, a, distanceUnits, entry\.spanM \/ 1000 \/ stage\.unitKm\)\)/.test(src), 'the pad\'s arrival fits the free band and aims up the stack; a site\'s is as it was');
