@@ -29,7 +29,7 @@ BX, BY, BZ = 2.0, 2.2, 1.6
 def hy2(m, second_batch=False):
     """The HY-2 body and Earth face; `second_batch` (HY-2C on): no radiometer, two wings."""
     zt = BZ / 2
-    m.add("structure", "body", DARK, box(V(0, 0, 0), (BX - 0.04, BY - 0.04, BZ - 0.04)))
+    m.add("structure", "body", DARK, box(V(0, 0, 0), (BX - 0.06, BY - 0.06, BZ - 0.06)))
     blanket_box(m, "foil", V(0, 0, 0), (BX, BY, BZ), FOIL_GOLD, faces="xXyYzZ", seed=7, cut=0.22, crinkle=0.026)
     # the altimeter: the 1.4 m white dish low on the Earth face, its feed on four struts
     ac = V(-0.25, -0.35, zt + 0.12)
@@ -51,8 +51,8 @@ def hy2(m, second_batch=False):
     offset_reflector(m, "cmr-dish", cp + V(0, 0, 0.12), unit(V(0.2, 0, 1)), 0.2, 0.06, WHITE, GREY, seg=16)
     # the white plate low on the Earth face, the laser retroreflector, the DORIS antenna (a gold cylinder on a bracket, the model)
     m.add("white-plate", "body", WHITE, box(V(0.45, -0.1, zt + 0.02), (0.45, 0.35, 0.02)))
-    m.add("lra", "body", GREY, frustum(V(-0.75, 0.75, zt), V(-0.75, 0.75, zt + 0.08), 0.1, 0.08, 10))
-    m.add("lra-cube", "mirror", "#2A3240", merge([disc(V(-0.75 + 0.04 * math.cos(t), 0.75 + 0.04 * math.sin(t), zt + 0.081), (0, 0, 1), 0.025, 6) for t in (0, 2.1, 4.2)]))
+    m.add("lra", "body", GREY, frustum(V(-0.8, 0.35, zt), V(-0.8, 0.35, zt + 0.08), 0.1, 0.08, 10))
+    m.add("lra-cube", "mirror", "#2A3240", merge([disc(V(-0.8 + 0.04 * math.cos(t), 0.35 + 0.04 * math.sin(t), zt + 0.086), (0, 0, 1), 0.025, 6) for t in (0, 2.1, 4.2)]))
     dp = V(-BX / 2 - 0.2, -0.5, zt - 0.25)
     m.add("doris-bracket", "body", GREY, box(V(-BX / 2 - 0.1, -0.5, zt - 0.25), (0.2, 0.08, 0.08)))
     m.add("doris", "foil", FOIL_GOLD[2], frustum(dp, dp + V(0, 0, 0.45), 0.09, 0.09, 12))

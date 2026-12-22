@@ -232,11 +232,17 @@ export function unpackNorads(packed) {
   let n = 0;
   return packed.split(' ').map((step) => (n += parseInt(step, 36)));
 }
+// models-megacon-4: a row may add a catalogue-name PREFIX (a satellite whose name starts with it wears the file with no new number: a
+// constellation that launches every few weeks) and a list of COSPAR launches the prefix is held to (one name, several makers: Guowang).
+const familyByName = [];
 export function fillFamilyRoutes(table) {
-  for (const [id, name, made, generic, packed] of table.FAMILIES) {
-    const entry = { colour: 'satellite', axes: 'app', file: `${id}.glb`, name, made };
+  // a FAMILIES row's sixth and seventh fields are a name prefix and its launches; a STAGES row's sixth is 1, the route is a rocket stage (models/layers-1)
+  const rows = table.FAMILIES.map((r) => [r, false]).concat((table.STAGES || []).map((r) => [r, true]));
+  for (const [[id, name, made, generic, packed, prefix, launches], stage] of rows) {
+    const entry = { colour: stage ? 'rocket' : 'satellite', axes: 'app', file: `${id}.glb`, name, made, ...(stage && { build: 'stage', klass: ['rocket'] }) };
     if (generic) entry.generic = true;
     for (const n of unpackNorads(packed)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, n)) REAL_MODELS.norad[n] = entry;
+    if (!stage && prefix) familyByName.push([prefix, launches ? new Set(launches.split(' ')) : null, entry]);
   }
   familyIn = true;
 }
@@ -263,25 +269,30 @@ const QPS_SAR = { colour: 'satellite', name: 'QPS-SAR', made: 'dimensions', axes
 // models-families-1: begin
 // FAM (forge #174, the families' passes): one family's routes as data, because this file is in the boot graph and every byte of it is a byte of the first visit
 // (registry/budgets.yaml first_visit_bytes): each object is its number and the end of its CelesTrak name; the card says the family's `name`.
+// The first to third passes' routes now live in data/familyroutes.js (fetched late); FAM stays for the passes still open until they move too.
 const FAM = (file, base, pre, rows) => Object.fromEntries(rows.map(([n, c]) => [n, { file, ...base, catalogue: pre + c }]));
-// What the routes of the families' first pass share (forge #174): spread, as the m3-mid block above does, to keep the boot graph small.
-const HAWK360 = { colour: 'satellite', name: 'HawkEye 360 (DEFIANT bus)', made: 'dimensions', axes: 'app' };
-const GRUS1 = { colour: 'satellite', name: 'GRUS-1', made: 'dimensions', axes: 'app' };
-const GRUS3 = { colour: 'satellite', name: 'GRUS-3', made: 'dimensions', axes: 'app' };
-const OG2 = { colour: 'satellite', name: 'ORBCOMM OG2', made: 'dimensions', axes: 'app' };
 // models-families-1: end
 // models-families-3: begin
 // What the routes of the families' third pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
-const SVNEO1 = { colour: 'satellite', name: 'SuperView Neo-1', made: 'dimensions', axes: 'app' };
-const SVNEO2 = { colour: 'satellite', name: 'SuperView Neo-2 (radar)', made: 'dimensions', axes: 'app' };
-const SVNEO3 = { colour: 'satellite', name: 'SuperView Neo-3', made: 'dimensions', axes: 'app' };
-const PIESATA = { colour: 'satellite', name: 'PIESAT (master)', made: 'dimensions', axes: 'app' };
-const PIESATB = { colour: 'satellite', name: 'PIESAT (auxiliary)', made: 'dimensions', axes: 'app' };
-const JLGF03 = { colour: 'satellite', name: 'Jilin-1 Gaofen-03', made: 'dimensions', axes: 'app' };
-const JLGF02 = { colour: 'satellite', name: 'Jilin-1 Gaofen-02', made: 'dimensions', axes: 'app' };
-const JLKF01 = { colour: 'satellite', name: 'Jilin-1 Kuanfu-01', made: 'dimensions', axes: 'app' };
-const JLKF02 = { colour: 'satellite', name: 'Jilin-1 Kuanfu-02', made: 'dimensions', axes: 'app' };
 // models-families-3: end
+// models-families-4: begin
+// What the routes of the families' fourth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
+const GF1B = { colour: 'satellite', name: 'Gaofen-1 02 to 04', made: 'dimensions', axes: 'app' };
+const GF5 = { colour: 'satellite', name: 'Gaofen-5', made: 'dimensions', axes: 'app' };
+const GF7 = { colour: 'satellite', name: 'Gaofen-7', made: 'dimensions', axes: 'app' };
+const GF9 = { colour: 'satellite', name: 'Gaofen-9', made: 'dimensions', axes: 'app' };
+const GF11 = { colour: 'satellite', name: 'Gaofen-11', made: 'dimensions', axes: 'app' };
+const GF13 = { colour: 'satellite', name: 'Gaofen-13', made: 'dimensions', axes: 'app' };
+const GF14 = { colour: 'satellite', name: 'Gaofen-14', made: 'dimensions', axes: 'app' };
+// models-families-4: end
+// models-families-5: begin
+// What the routes of the families' fifth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
+const GF2 = { colour: 'satellite', name: 'Gaofen-2', made: 'dimensions', axes: 'app' };
+const GF4 = { colour: 'satellite', name: 'Gaofen-4', made: 'dimensions', axes: 'app' };
+const GF6 = { colour: 'satellite', name: 'Gaofen-6', made: 'dimensions', axes: 'app' };
+const GF8 = { colour: 'satellite', name: 'Gaofen-8', made: 'dimensions', axes: 'app' };
+const GFDM = { colour: 'satellite', name: 'Gaofen Duomo', made: 'dimensions', axes: 'app' };
+// models-families-5: end
 // models-megacon-3: begin
 // Guowang's launches by maker (Gunter's Space Page, hwd-01/-04/-07.htm, read 2026-12-21: Type 1 CAST, Type 2 SECM, Type 3 Galaxy Space):
 // [COSPAR launch, first and last catalogue number of its HULIANWANG DIGUI craft on 2026-12-21, maker]. A launch not in this list wears
@@ -297,21 +308,20 @@ const guowangResolve = (record) => {
   return GUOWANG_FILE[row[3]];
 };
 // models-megacon-3: end
+// models-families-6: begin
+// What the routes of the families' sixth pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
+const SV1 = { colour: 'satellite', name: 'SuperView-1', made: 'dimensions', axes: 'app' };
+const SHIPIN03 = { colour: 'satellite', name: 'Jilin-1 Shipin-03', made: 'dimensions', axes: 'app' };
+const GUANGPU = { colour: 'satellite', name: 'Jilin-1 Guangpu', made: 'dimensions', axes: 'app' };
+const TIANQI8 = { colour: 'satellite', name: 'Tianqi (7 to 15 drawing)', made: 'dimensions', axes: 'app' };
+const TIANQI6 = { colour: 'satellite', name: 'Tianqi-6', made: 'dimensions', axes: 'app' };
+// models-families-6: end
 
 // 0078 r14-m2: begin
 // Six communications craft by catalogue number (public #1121 to #1123, #1154 to #1156), written compactly because `realmodels.js` is read at boot and every route is the same six
 // fields: the catalogue name is `cat` + the suffix, as CelesTrak calls the number (the test lists them one by one), and the card says `name` + the suffix.
 const R14M2 = (file, cat, name, rows) => Object.fromEntries(rows.map(([n, s]) => [n, { file, colour: 'satellite', name: name + s, catalogue: cat + s, made: 'dimensions', axes: 'app' }]));
 // 0078 r14-m2: end
-// models-families-2: begin
-// What the routes of the families' second pass share (forge #174), spread to keep the boot graph small.
-const OG1 = { colour: 'satellite', name: 'ORBCOMM OG1', made: 'dimensions', axes: 'app' };
-const ION = { colour: 'satellite', name: 'ION Satellite Carrier', made: 'dimensions', axes: 'app' };
-const CENTI1 = { colour: 'satellite', name: 'CentiSpace-1 (test satellite)', made: 'dimensions', axes: 'app' };
-const CENTI2 = { colour: 'satellite', name: 'CentiSpace', made: 'dimensions', axes: 'app' };
-const TIANQI = { colour: 'satellite', name: 'Tianqi (50 kg series)', made: 'dimensions', axes: 'app' };
-const SHIPIN = { colour: 'satellite', name: 'Jilin-1 Shipin', made: 'dimensions', axes: 'app' };
-// models-families-2: end
 // 0078 r14-m3: begin
 // RELEASE 1.4.0, STAGE M3 (public #1095 to #1100, #1111, #1120): the routes of WGS, AEHF, MUOS, SBIRS GEO, AMSAT-OSCAR 7 and SWAS, BY NUMBER, with
 // the name CelesTrak gives each. The military shapes are drawn ONLY from pictures and numbers the US Air Force, Space Force and Navy and the makers
@@ -395,22 +405,32 @@ export const REAL_MODELS = {
     101385: { file: 'qps-sar.glb', ...QPS_SAR, catalogue: 'QPS-SAR-19 (YAMATSUMI-II)' }, // 2026-258A
     // b200-m3-mid: end
     // models-families-1: begin
-    ...FAM('hawkeye360-defiant.glb', HAWK360, 'HAWK-', [[47502, '2C'], [47505, '2A'], [47508, '2B'], [48931, '3B'], [48948, '3C'], [48957, '3A'], [52754, '5C'], [52756, '5B'], [52757, '5A'], [55324, '6B'], [55326, '6C'], [55327, '6A'], [56191, '7A'], [56193, '7B'], [56200, '7C'], [59443, '8A'], [59445, '8B'], [59446, '9A'], [59448, '9C'], [59449, '8C'], [59450, '9B'], [60540, '10A'], [60545, '10B'], [60575, '10C'], [62379, '11B'], [62381, '11C'], [62382, '11A'], [64621, '12C'], [64622, '12B'], [64623, '12A'], [67392, '13A'], [67393, '13C'], [67396, '13B'], [68436, '14B'], [68441, '14C'], [68448, '14A'], [101119, '15A'], [101120, '15B'], [101121, '15C'], [101144, '16C'], [101145, '16B'], [101146, '16A']]),
-    ...FAM('grus-1.glb', GRUS1, 'GRUS-1', [[43890, 'A'], [47933, 'C'], [47934, 'B'], [47935, 'E'], [47936, 'D']]),
-    ...FAM('grus-3.glb', GRUS3, 'GRUS-3', [[64579, 'ALPHA'], [69878, 'G'], [69885, 'A'], [69891, 'C'], [69894, 'F'], [69898, 'E'], [69918, 'B'], [69919, 'D']]),
-    ...FAM('orbcomm-og2.glb', OG2, 'ORBCOMM FM1', [[40086, '09'], [41182, '10'], [41183, '18'], [41184, '12'], [41185, '13'], [41187, '08'], [41188, '17'], [41189, '16']]),
     // models-families-1: end
     // models-families-3: begin
-    ...FAM('superview-neo1.glb', SVNEO1, 'SUPERVIEW NEO-1 0', [[52320, '1'], [52322, '2'], [63125, '3'], [63126, '4']]),
-    ...FAM('superview-neo2.glb', SVNEO2, 'SUPERVIEW NEO-2 0', [[53128, '1'], [53130, '2'], [62079, '3'], [62080, '4'], [68377, '5'], [68378, '6']]),
-    ...FAM('superview-neo3.glb', SVNEO3, 'SUPERVIEW NEO-3 0', [[59510, '1'], [63208, '2']]),
-    ...FAM('piesat-1a.glb', PIESATA, 'PIESAT-', [[56153, '1 A'], [61869, '2 A'], [62333, '2 09'], [100749, '2 13']]),
-    ...FAM('piesat-1b.glb', PIESATB, 'PIESAT-', [[56154, '1 B'], [56155, '1 C'], [56156, '1 D'], [61870, '2 B'], [61871, '2 C'], [61872, '2 D'], [62334, '2 10'], [62335, '2 11'], [62336, '2 12'], [100750, '2 14'], [100751, '2 15'], [100752, '2 16']]),
-    ...FAM('jilin1-gf03.glb', JLGF03, 'JILIN-1 GAOFEN ', [[44312, '3A'], [54251, '03D08'], [54252, '03D51'], [54253, '03D53'], [54255, '03D52'], [54690, '03D50'], [54692, '03D47'], [54694, '03D49'], [54695, '03D48']]),
-    ...FAM('jilin1-gf02.glb', JLGF02, 'JILIN-1 GAOFEN 2', [[44777, 'A'], [44836, 'B'], [49256, 'D'], [49338, 'F']]),
-    ...FAM('jilin1-kuanfu01.glb', JLKF01, 'JILIN-1 KUANFU', [[45016, ' 01'], [49003, '-01B'], [52443, ' 01C']]),
-    ...FAM('jilin1-kuanfu02.glb', JLKF02, 'JILIN-', [[57696, '1 KUANFU 02A'], [61189, '01 KUANFU 02B 1'], [61190, '01 KUANFU 02B 2'], [61191, '01 KUANFU 02B 3'], [61192, '01 KUANFU 02B 4'], [61193, '01 KUANFU 02B 5'], [61194, '01 KUANFU 02B 6']]),
     // models-families-3: end
+    // models-families-4: begin
+    ...FAM('gaofen-1b.glb', GF1B, 'GAOFEN-1 0', [[43259, '2'], [43260, '3'], [43262, '4']]),
+    ...FAM('gaofen-5.glb', GF5, 'GAOFEN-5 0', [[43461, '1'], [49122, '2']]),
+    ...FAM('gaofen-7.glb', GF7, 'GAOFEN-7 0', [[44703, '1'], [101644, '2']]),
+    ...FAM('gaofen-9.glb', GF9, 'GAOFEN-9 0', [[40894, '1'], [45625, '2'], [45794, '3'], [46025, '4'], [46232, '5']]),
+    ...FAM('gaofen-11.glb', GF11, 'GAOFEN-11 0', [[43585, '1'], [46396, '2'], [49492, '3'], [54818, '4'], [60249, '5']]),
+    ...FAM('gaofen-13.glb', GF13, 'GAOFEN-13 0', [[46610, '1'], [55912, '2']]),
+    ...FAM('gaofen-14.glb', GF14, 'GAOFEN-14 0', [[47231, '1'], [66175, '2']]),
+    // models-families-4: end
+    // models-families-5: begin
+    ...FAM('gaofen-2.glb', GF2, '', [[40118, 'GAOFEN-2']]),
+    ...FAM('gaofen-4.glb', GF4, '', [[41194, 'GAOFEN-4']]),
+    ...FAM('gaofen-6.glb', GF6, '', [[43484, 'GAOFEN-6']]),
+    ...FAM('gaofen-8.glb', GF8, '', [[40701, 'GAOFEN-8']]),
+    ...FAM('gaofen-dm.glb', GFDM, '', [[45856, 'GAOFEN DUOMO (GFDM)']]),
+    // models-families-5: end
+    // models-families-6: begin
+    ...FAM('superview-1.glb', SV1, '', [[43099, 'SUPERVIEW-1 03']]),
+    ...FAM('jilin1-shipin03.glb', SHIPIN03, '', [[41914, 'JILIN-1 03']]),
+    ...FAM('jilin1-guangpu.glb', GUANGPU, 'JILIN-1 ', [[43943, '09'], [43946, '10']]),
+    ...FAM('tianqi-8.glb', TIANQI8, 'TIANQI-1', [[48864, '4'], [49027, '5']]),
+    ...FAM('tianqi-6.glb', TIANQI6, '', [[46810, 'TIANQI-6']]),
+    // models-families-6: end
     // 0078 r14-m2: begin
     // thuraya (public #1123): 2 craft by number, from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('thuraya.glb', 'THURAYA', 'Thuraya', [[27825, '-2'], [32404, '-3']]),
@@ -425,14 +445,6 @@ export const REAL_MODELS = {
     // o3b-mpower (public #1156): 13 craft by number (F12 added 2026-12-10, it was the one missing), from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('o3b-mpower.glb', 'O3B MPOWER F', 'O3b mPOWER F', [[54755, '1'], [54756, '2'], [56367, '4'], [56368, '3'], [58346, '5'], [58347, '6'], [62362, '7'], [62363, '8'], [64866, '9'], [64867, '10'], [100686, '11'], [100687, '12'], [100688, '13']]),
     // 0078 r14-m2: end
-    // models-families-2: begin
-    ...FAM('orbcomm-og1.glb', OG1, 'ORBCOMM FM', [[25118, '06'], [25159, '04'], [25415, '19'], [25416, '20'], [25481, '27'], [25982, '32']]),
-    ...FAM('ion-scv.glb', ION, 'ION SCV-0', [[47504, '02'], [50993, '04'], [52761, '06'], [55051, '08'], [55060, '07'], [56192, '10'], [56957, '11'], [58300, '13'], [58469, '15'], [60573, '12'], [62628, '16'], [62630, '14'], [63230, '17'], [64545, '20'], [64575, '18'], [66682, '22'], [67483, '21'], [68435, '19 (ASTOUNDING ALEXANDRA)'], [69876, '23'], [100917, '26'], [100919, '24'], [100925, '25']]),
-    ...FAM('centispace-1.glb', CENTI1, 'CENTISPACE-1 S', [[43636, '1'], [53757, '3'], [53758, '4'], [54020, '5'], [54021, '6']]),
-    ...FAM('centispace-2.glb', CENTI2, 'CENTISPACE-', [[62576, '1 S7'], [62577, '1 S8'], [62578, '1 S9'], [62579, '1 S10'], [62580, '1 S11'], [62581, '1 S12'], [62582, '1 S13'], [62583, '1 S14'], [62584, '1 S15'], [62585, '1 S16'], [68350, '2 S1'], [68351, '2 S2'], [68352, '2 S3'], [68353, '2 S4'], [68354, '2 S5'], [68355, '2 S6'], [68356, '2 S7'], [68357, '2 S8'], [68358, '2 S9'], [68359, '2 S10'], [69582, '1 GROUP 05 OBJECT A'], [69583, '1 GROUP 05 OBJECT B'], [69584, '1 GROUP 05 OBJECT C'], [69585, '1 GROUP 05 OBJECT D'], [69586, '1 GROUP 05 OBJECT E'], [69587, '1 GROUP 05 OBJECT F'], [69588, '1 GROUP 05 OBJECT G'], [69636, '1 GROUP 05 OBJECT J']]),
-    ...FAM('tianqi.glb', TIANQI, 'TIANQI-', [[48426, '12'], [57792, '21'], [57793, '22'], [57794, '23'], [57795, '24'], [59909, '25'], [59910, '26'], [59911, '27'], [59912, '28'], [61195, '29'], [61196, '30'], [61197, '31'], [61198, '32'], [62365, '33'], [62366, '34'], [62367, '35'], [62368, '36'], [64058, '16'], [64059, '17'], [64060, '18'], [64061, '20'], [67476, '37'], [67477, '38'], [67478, '39'], [67479, '40']]),
-    ...FAM('jilin1-shipin.glb', SHIPIN, 'JILIN-1 0', [[43022, '4'], [43023, '5'], [43024, '6'], [43159, '7'], [43160, '8']]),
-    // models-families-2: end
     25544: { file: 'iss.glb', colour: 'station', name: 'International Space Station', catalogue: 'ISS (ZARYA)' },
     // NAUKA AND POISK ARE PARTS OF THE ISS, catalogued separately because they were launched
     // separately, and their elements track the station they are bolted to. Each used to be drawn as
@@ -1103,6 +1115,7 @@ export const REAL_MODELS = {
     // No `generic:` flag: this is the spacecraft, not a family stand-in. Kosmos 1603 and 1656 are
     // the first two of the family and flew on Proton rather than Zenit-2, which changed how they
     // got up and not what they are.
+    17589: { file: 'tselina2.glb', colour: 'satellite', name: 'a Tselina-2 listening satellite', catalogue: 'COSMOS 1833', generic: true }, // models-milcom-1: the Tselina-2 mass-and-size mock-up of the first Zenit flight (GCAT 'Tselina-2 GVM')
     15333: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1603, a Tselina-2 listening satellite', catalogue: 'COSMOS 1603' },
     15755: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1656, a Tselina-2 listening satellite', catalogue: 'COSMOS 1656' },
     17973: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1844, a Tselina-2 listening satellite', catalogue: 'COSMOS 1844' },
@@ -1878,25 +1891,6 @@ export const REAL_MODELS = {
     // A FILE since release 1.9.0 (public #1001): oneweb.glb, the first-generation Arrow box of eoPortal's 1 x 1 x 1.3 m with its two single-panel wings and its
     // two gateway dishes (registry row `oneweb`, kind `built-from-dimensions`; the wings' size is ours). Every ONEWEB name wears it: all 651 in the issue's feed are first generation. A later bus under this name would need its own file.
     oneweb: { build: 'oneweb', file: 'oneweb.glb', colour: 'satellite', name: 'a OneWeb broadband satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' },
-    // models-megacon-1: begin
-    // AMAZON LEO (Project Kuiper until November 2025; internal #75, #886): kuiper.glb, built in code (tools/flatbox-builder/kuiper.py)
-    // from Amazon's own renders of the stowed craft on its dispensers and the deployed layout the brightness study arXiv:2601.07708
-    // drew from Amazon's images and videos (a trapezoidal chassis, three antenna panels unfolded into one nadir face, ONE array on a
-    // mast). Amazon has published no size and no picture of a deployed craft, so every metre is ours (registry row `kuiper`, made
-    // `renders`). Every KUIPER-n is a production craft: the two 2023 prototypes are named KUIPERSAT, which this word does not match,
-    // and both were lowered out of orbit in 2024. 427 records on 2026-12-21, one 25 kB file
-    // of 2 194 triangles and 6 colours, cloned from one cached parse by the pool (heroes.js, at most sixteen at once).
-    kuiper: { file: 'kuiper.glb', colour: 'satellite', name: 'an Amazon Leo (Kuiper) satellite', klass: ['satellite'], generic: true, made: 'renders', axes: 'app' },
-    // models-megacon-1: end
-    // models-megacon-2: begin
-    // QIANFAN (Thousand Sails, Shanghai Spacesail's G60 constellation; internal #58): qianfan.glb, built in code (tools/flatbox-builder/
-    // qianfan.py) from the maker's animation as China Central Television showed it, two frames of which the brightness study
-    // arXiv:2409.20432 reprints: a long white plate with gold-wrapped units, two dishes and a black unit at one end, ONE wing of dark
-    // panels at the other. No size and no photograph is published, so every metre is ours (registry row `qianfan`, made `renders`).
-    // Every QIANFAN-n and QIANFAN n OBJECT x is a flat-panel craft of the same published design ('eighteen flat panel satellites' a
-    // launch); `generic` because two makers build them. 275 records on 2026-12-21, one 29 kB file of 2 650 triangles and 7 colours.
-    qianfan: { file: 'qianfan.glb', colour: 'satellite', name: 'a Qianfan (Thousand Sails) satellite', klass: ['satellite'], generic: true, made: 'renders', axes: 'app' },
-    // models-megacon-2: end
     // models-megacon-3: begin
     // GUOWANG (China SatNet; the catalogue's HULIANWANG DIGUI; internal #173): THREE ILLUSTRATIVE FORM-FACTOR FILES, one a maker, chosen
     // by launch (GUOWANG_LAUNCHES above). Nobody has published a picture or a size of any Guowang satellite, so each file is the kind of
@@ -2278,8 +2272,12 @@ export const REAL_MODELS = {
     // read 2026-11-16), so it wears the file as its own. Luna 24 and Luna 23 are the Ye-8-5M, changed to drill 2.5 m deep (en.wikipedia.org/wiki/Luna_24, /Luna_23, read the same day),
     // and Luna 23 "tipped over on its side" and sent nothing home, so its ascent stage is still on it: for those two the file is `generic`, the kind of thing, and the name says what differs.
     'luna-20': { build: 'lander', file: 'luna-16.glb', colour: 'site', name: "Luna 20's descent stage, of Luna 16's design, the ascent stage gone", displayName: 'Luna 20, Apollonius highlands', made: 'dimensions' },
-    'luna-24': { build: 'lander', file: 'luna-16.glb', colour: 'site', name: "Luna 16's descent stage; Luna 24 was the later type with a deeper drill", displayName: 'Luna 24, Mare Crisium', made: 'dimensions', generic: true },
-    'luna-23': { build: 'lander', file: 'luna-16.glb', colour: 'site', name: "Luna 16's descent stage, standing; Luna 23 fell on its side and kept its ascent stage", displayName: 'Luna 23, Mare Crisium', made: 'dimensions', generic: true },
+    // layers-4 (2026-12-21): each now its own Ye-8-5M file (registry/models.yaml `luna-24`, `luna-23`): the tall drill rig, and Luna 23 on its side with its ascent stage.
+    'luna-24': { build: 'lander', file: 'luna-24.glb', colour: 'site', name: "Luna 24's descent stage and drill rig, the ascent stage gone", displayName: 'Luna 24, Mare Crisium', made: 'dimensions' },
+    'luna-23': { build: 'lander', file: 'luna-23.glb', colour: 'site', name: 'Luna 23, on its side, its ascent stage still on it', displayName: 'Luna 23, Mare Crisium', made: 'dimensions' },
+    // layers-4: Luna 13 (the E-6M) and Huygens wore the generic lander (registry/models.yaml `luna-13`, `huygens`).
+    'luna-13': { build: 'lander', file: 'luna-13.glb', colour: 'site', name: 'the Luna 13 capsule, its petals and booms out', made: 'dimensions' },
+    huygens: { build: 'lander', file: 'huygens.glb', colour: 'site', name: "Huygens's descent module, its heat shield gone", made: 'dimensions' },
     'mars-pathfinder': { build: 'lander', file: 'pathfinder.glb', colour: 'site', name: 'Mars Pathfinder, with Sojourner beside it', displayName: 'Mars Pathfinder, Ares Vallis', made: 'dimensions' },
     phoenix: { build: 'lander', file: 'phoenix.glb', colour: 'site', name: 'Phoenix, both arrays open', displayName: 'Phoenix, Vastitas Borealis', made: 'dimensions' },
     'mars-3': { build: 'lander', file: 'mars-3.glb', colour: 'site', name: 'the Mars 3 landing capsule, its petals open', displayName: 'Mars 3, Ptolemaeus crater', made: 'dimensions' },
@@ -2421,7 +2419,8 @@ export function routeTitle(entry) {
 // sls-launch is NASA's own files composed, so it has no `made`.
 const LAUNCH_MADE = { 'falcon9-launch': 'dimensions', 'falcon-heavy-launch': 'dimensions', 'starship-launch': 'dimensions', 'new-glenn-launch': 'dimensions', 'long-march-5-launch': 'dimensions',
   'electron-launch': 'dimensions', 'long-march-2c-launch': 'dimensions', 'long-march-2d-launch': 'dimensions', 'long-march-3b-launch': 'dimensions', 'ariane-62-launch': 'dimensions', 'ariane-64-launch': 'dimensions', 'vulcan-vc2s-launch': 'dimensions', 'vulcan-vc4s-launch': 'dimensions', 'h3-22-launch': 'dimensions', 'h3-30-launch': 'dimensions', 'soyuz-2-fregat-launch': 'dimensions',
-  'vulcan-vc4l-launch': 'dimensions', 'ariane-62-block-2-launch': 'dimensions', 'ariane-64-block-2-launch': 'dimensions', 'h3-24-launch': 'dimensions' };
+  'vulcan-vc4l-launch': 'dimensions', 'ariane-62-block-2-launch': 'dimensions', 'ariane-64-block-2-launch': 'dimensions', 'h3-24-launch': 'dimensions',
+  'long-march-4b-launch': 'dimensions', 'long-march-2f-launch': 'dimensions', 'long-march-6a-launch': 'dimensions', 'long-march-6c-launch': 'dimensions', 'long-march-8a-launch': 'dimensions', 'long-march-12-launch': 'dimensions' };
 export function launchModelFor(record) {
   const id = record && record.klass === 'rocket' && record.meta ? record.meta.modelVariant : null;
   const row = id ? ROCKET_BY_ID[id] : null;
@@ -2459,6 +2458,10 @@ function modelOf(record) {
   if (norad != null && Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, norad)) {
     return REAL_MODELS.norad[norad];
   }
+  if (record.klass === 'satellite') {
+    const up = String(record.name || '').toUpperCase(), cospar = String(meta.intlDesignator || '').slice(0, 8);
+    for (const [prefix, launches, entry] of familyByName) if (up.startsWith(prefix) && (!launches || launches.has(cospar))) return entry;
+  }
   const horizons = meta.horizonsId;
   if (horizons != null && Object.prototype.hasOwnProperty.call(REAL_MODELS.horizons, String(horizons))) {
     return REAL_MODELS.horizons[String(horizons)];
@@ -2467,6 +2470,7 @@ function modelOf(record) {
   if (Object.prototype.hasOwnProperty.call(REAL_MODELS.bySite, record.id)) {
     return REAL_MODELS.bySite[record.id];
   }
+  if (meta.route) return meta.route; // layers-4: a landing-sites row's own route (data/smalllists.js)
   // The row's own shape first: a landing site's class is `surface`, which says where it is and
   // nothing about what stands there.
   const siteClass = meta.siteShape || meta.siteKind || meta.siteClass || record.siteClass;

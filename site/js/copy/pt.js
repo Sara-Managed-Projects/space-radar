@@ -1113,8 +1113,10 @@ export const COPY = {
       "render": "forma construída a partir de uma concepção artística; proporções aproximadas",
       "dimensions": "forma construída a partir de dimensões e imagens publicadas; detalhes simplificados",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "forma construída a partir de dimensões publicadas e de concepções do fabricante; detalhes estimados"
+      "renders": "forma construída a partir de dimensões publicadas e de concepções do fabricante; detalhes estimados",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "forma ilustrativa; não há nenhuma imagem pública deste objeto"
     },
     "objectWas": {
       "hitomi": "mostrado inteiro, como foi lançado em fevereiro de 2016; ele se partiu cinco semanas depois, e o que se acompanha aqui é o corpo principal, sem os painéis solares",
@@ -8550,4 +8552,11 @@ COPY.stageKey = {
     "typed": "Galáxia, colorida por tipo: quente, branca, azul",
     "inferred": "Galáxia com distância deduzida, não medida"
   }
+};
+
+// models/layers-3: what of a small body's shape was measured (copy/en.later.js objectSeenLater), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.objectSeenLater = {
+  "phoebe": "a forma foi construída a partir das imagens da Cassini no sobrevoo de junho de 2004; esta versão, simplificada aqui, mostra detalhes de poucos quilómetros e nada mais fino, e a parte que a Cassini não viu é do ajuste, não fotografada",
+  "pallas": "a forma foi construída com imagens tiradas da Terra pela ótica adaptativa do Very Large Telescope e ajustada às suas variações de brilho: as grandes crateras veem-se, o detalhe mais fino não",
+  "convex": "a forma foi ajustada às suas variações de brilho ao girar, não fotografada: é um ajuste convexo, por isso nenhuma depressão que tenha é desenhada, e está à escala do seu tamanho medido"
 };

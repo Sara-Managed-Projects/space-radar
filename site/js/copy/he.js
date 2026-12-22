@@ -1020,8 +1020,10 @@ export const COPY = {
       "render": "הצורה נבנתה מהדמיית אמן; היחסים בערך",
       "dimensions": "הצורה נבנתה ממידות ותמונות שפורסמו; הפרטים פושטו",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "הצורה נבנתה ממידות שפורסמו ומהדמיות היצרן; הפרטים משוערים"
+      "renders": "הצורה נבנתה ממידות שפורסמו ומהדמיות היצרן; הפרטים משוערים",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "צורה להמחשה; אין תמונה ציבורית שלו"
     },
     "objectWas": {
       "hitomi": "מוצג שלם, כפי ששוגר בפברואר 2016; הוא התפרק כעבור חמישה שבועות, ומה שעוקבים אחריו כאן הוא הגוף הראשי שלו בלי לוחות השמש",
@@ -8473,4 +8475,11 @@ COPY.stageKey = {
     "typed": "גלקסיה, צבועה לפי סוג: חם, לבן, כחול",
     "inferred": "גלקסיה שמרחקה הוסק ולא נמדד"
   }
+};
+
+// models/layers-3: what of a small body's shape was measured (copy/en.later.js objectSeenLater), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.objectSeenLater = {
+  "phoebe": "הצורה נבנתה מתמונות של קאסיני בחלוף לידו ביוני 2004; הגרסה המפושטת כאן מראה פרטים בגודל של כמה קילומטרים ולא עדינים מזה, ומה שקאסיני לא ראה בא מההתאמה ולא מתצלום",
+  "pallas": "הצורה נבנתה מתמונות שצולמו מכדור הארץ באופטיקה המסתגלת של הטלסקופ הגדול מאוד והותאמה לשינויי הבהירות שלו: המכתשים הגדולים נראים, הפרטים העדינים יותר לא",
+  "convex": "הצורה הותאמה לשינויי הבהירות שלו בזמן שהוא מסתובב ולא צולמה: זו התאמה קמורה, ולכן שקע שאולי יש בו אינו מצויר; הגודל הוא הגודל שנמדד"
 };

@@ -1124,8 +1124,10 @@ export const COPY = {
       "render": "Form nach einer künstlerischen Darstellung gebaut; Proportionen ungefähr",
       "dimensions": "Form aus veröffentlichten Maßen und Bildern gebaut; Einzelheiten vereinfacht",
       // b200-m4-buses: begin -- a geostationary bus built here from published sizes and the maker's renders (registry/geo-buses.yaml `made: renders`), machine-drafted
-      "renders": "Form aus veröffentlichten Maßen und Darstellungen des Herstellers gebaut; Einzelheiten geschätzt"
+      "renders": "Form aus veröffentlichten Maßen und Darstellungen des Herstellers gebaut; Einzelheiten geschätzt",
       // b200-m4-buses: end
+      // models-milcom-7: an illustrative form of ours (registry kind: illustrative, origin: built; data/familyroutes.js made 'form', always generic)
+      "form": "veranschaulichende Form; kein Bild davon ist veröffentlicht"
     },
     "objectWas": {
       "hitomi": "ganz gezeigt, so wie im Februar 2016 gestartet; fünf Wochen später brach es auseinander, und was hier verfolgt wird, ist sein Hauptkörper ohne die Solarflügel",
@@ -8561,4 +8563,11 @@ COPY.stageKey = {
     "typed": "Galaxie, nach Typ gefärbt: warm, weiß, blau",
     "inferred": "Galaxie mit erschlossener, nicht gemessener Entfernung"
   }
+};
+
+// models/layers-3: what of a small body's shape was measured (copy/en.later.js objectSeenLater), machine-drafted, agent-reviewed (not native-reviewed)
+COPY.objectSeenLater = {
+  "phoebe": "die Form beruht auf Cassinis Bildern vom Vorbeiflug im Juni 2004; diese hier vereinfachte Fassung zeigt Formen von einigen Kilometern und nichts Feineres, und was Cassini nicht gesehen hat, stammt aus der Anpassung, nicht aus Fotos",
+  "pallas": "die Form beruht auf Bildern, die von der Erde aus mit der adaptiven Optik des Very Large Telescope aufgenommen wurden, angepasst an seine Helligkeitsschwankungen: die großen Krater sind gesehen, feinere Einzelheiten nicht",
+  "convex": "die Form ist an seine Helligkeitsschwankungen beim Drehen angepasst, nicht fotografiert: eine konvexe Anpassung, daher ist keine Mulde gezeichnet, die er haben mag; skaliert auf seine gemessene Größe"
 };
