@@ -43,8 +43,12 @@ check(has(drawingLine(plain), 'generic satellite'), `the procedural shape admits
 // got a real lunar-module model, so the honest line is now the specific one -- and a DSN dish is
 // the class-default case: one 70 m antenna model stands in for every dish.
 check(has(drawingLine(apollo), 'lunar module'), `a site with a real model says which: ${drawingLine(apollo)}`);
-const dish = { id: 'dss-14', name: 'Goldstone DSS-14', klass: 'site', layer: 'hand-kept-sites', siteClass: 'dish', meta: { siteKind: 'dish' } };
+// layers-12: the 70 m dishes (DSS-14, 43, 63) wear NASA's 70 m antenna as their own design now, so the class default is shown on a dish
+// that has no route of its own.
+const dish = { id: 'dss-99', name: 'A dish', klass: 'site', layer: 'hand-kept-sites', siteClass: 'dish', meta: { siteKind: 'dish' } };
 check(has(drawingLine(dish), 'Deep Space Network antenna') && has(drawingLine(dish), 'not this exact one'), `a class-default site model admits it: ${drawingLine(dish)}`);
+const dss14 = { ...dish, id: 'dss-14', name: 'Goldstone DSS-14' };
+check(has(drawingLine(dss14), 'published model') && !has(drawingLine(dss14), 'not this exact one'), `a 70 m dish says the model is its own design: ${drawingLine(dss14)}`);
 check(drawingLine(world) === null, 'a world has no drawing line');
 const star = { id: 'hip-32349', name: 'Sirius', klass: 'star', layer: 'stars', propagator: 'static', frame: 'sun-inertial', pos: { x: 1, y: 0, z: 0 }, meta: { distLy: 8.6 } };
 const exo = { id: 'exo-proxima-cen-b', name: 'Proxima Cen b', klass: 'exoplanet', layer: 'exoplanets', propagator: 'static', frame: 'sun-inertial', pos: { x: 1, y: 0, z: 0 }, meta: { distLy: 4.24 } };

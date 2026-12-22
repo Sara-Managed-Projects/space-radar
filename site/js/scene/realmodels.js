@@ -249,6 +249,8 @@ export function fillFamilyRoutes(table) {
     for (const n of unpackNorads(packed)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, n)) REAL_MODELS.norad[n] = entry;
     if (!stage && prefix) familyByName.push([prefix, launches ? new Set(launches.split(' ')) : null, entry]);
   }
+  // layers-12: a Launch Library pad (layer ground-sites, id `pad-ll2-<its LL2 id>`) with a file of its own (data/familyroutes.js PADS)
+  for (const [f, n, displayName, name, spanM, spans] of table.PADS || []) REAL_MODELS.bySite['pad-ll2-' + n] = { file: f + '.glb', colour: 'site', displayName, name, made: 'dimensions', spanM, arrive: { elevationDeg: 18, fromDeg: 200, spans } };
   familyIn = true;
 }
 export function wantFamilyRoutes() {
@@ -344,6 +346,8 @@ for (const [file, name, made, pre, rows] of [
   ['swas.glb', 'SWAS (Submillimeter Wave Astronomy Satellite)', '', '', [[25560, 'SWAS']]],
 ]) for (const [n, c] of rows) M3_ROUTES[n] = { file, colour: 'satellite', name, catalogue: pre + c, ...(made && { made }), axes: 'app' };
 // 0078 r14-m3: end
+// layers-12: NASA's model of the 70 m Deep Space Network antenna, worn as their own by the three 70 m dishes (REAL_MODELS.bySite below).
+const DSN70 = { file: 'dsn70.glb', colour: 'site', tint: '#D9DDE2', name: 'a 70-metre Deep Space Network antenna, the design DSS-14, DSS-43 and DSS-63 share', arrive: { elevationDeg: 18, fromDeg: 200, spans: 8 } };
 export const REAL_MODELS = {
   // b200-m2-buses: begin -- the two tables of sourced families (scene/realmodels.js GEO_BUSES and CUBESATS above), listed here so that every file has a route that the registry
   // tests (tests/test_real_models.mjs) and scripts/check-model-reach.py can see; realModelFor() reads them through GEO_BUS_OF and CUBESAT_OF, by catalogue number, never by name.
@@ -2204,9 +2208,13 @@ export const REAL_MODELS = {
     ingenuity: { file: 'ingenuity.glb', colour: 'site', name: 'Ingenuity' },
     gale: { file: 'curiosity.glb', colour: 'site', name: 'Curiosity' },
     // NASA's Mars Exploration Rover model is Opportunity (MER-B). Spirit was its twin, built to the
-    // same drawings, so it wears the same file and says it is the kind of thing.
+    // same drawings, so it wears the same file.
+    // layers-12: and is not `generic` any more. The file IS Spirit's design (the two were built to one design), so the card says
+    // "drawn from a published model of a Mars Exploration Rover, of Opportunity's and Spirit's one design" and not "the kind of thing,
+    // not this exact one", which is for a stand-in of another design. The name starts with "a", so it does not retitle the site
+    // (routeTitle).
     opportunity: { file: 'mer.glb', colour: 'site', name: 'Opportunity' },
-    spirit: { file: 'mer.glb', colour: 'site', name: 'a Mars Exploration Rover, the twin of Opportunity', generic: true },
+    spirit: { file: 'mer.glb', colour: 'site', name: 'a Mars Exploration Rover, of Opportunity\u2019s and Spirit\u2019s one design' },
     // InSight as it stood on Elysium Planitia: NASA's "arm deployed" variant, both fans open.
     elysium: { file: 'insight.glb', colour: 'site', name: 'InSight' },
     'viking-1': { file: 'viking-lander.glb', colour: 'site', name: 'Viking 1 lander' },
@@ -2215,6 +2223,11 @@ export const REAL_MODELS = {
     // the two antennas do not look alike and the card names the size.
     // Its 34 m from registry/sites.yaml `diameter_m` (scene/heroes.js trueSpanM), met as the 70 m dish is (#1722).
     'dss-25': { file: 'dsn34.glb', colour: 'site', name: 'a 34-metre Deep Space Network antenna', arrive: { elevationDeg: 18, fromDeg: 200, spans: 8 } },
+    // layers-12: the three 70 m antennas wear NASA's model of the 70 m antenna (registry/models.yaml `dsn70`), which is their own
+    // design: DSS-14 (1966), DSS-43 and DSS-63 (1973) were built as 64 m dishes of one design and all three enlarged to 70 m in the 1980s. So their card
+    // says "drawn from a published model of" it and not "the kind of thing", which the class default (bySiteClass.dish) still says for
+    // a dish of another kind. One object for the three (a shared name never retitles, routeTitle); the name starts with "a" as well.
+    'dss-14': DSN70, 'dss-43': DSN70, 'dss-63': DSN70,
     // 0077 W1-c: begin
     // SURVEYOR IS A FILE OF ITS OWN since release 1.3.0 (public #267): built in code from NSSDCA's metres
     // and Apollo 12's photographs of Surveyor 3 (registry/models.yaml `surveyor`, `surveyor-3`). The
@@ -2314,8 +2327,9 @@ export const REAL_MODELS = {
     // `spanM` (#1722): Wikipedia, "Space Shuttle", read 2026-12-15, the infobox: "Height 56 m (184 ft) (stacked vehicle height)".
     'shuttle-lc-39b': { spanM: 56, arrive: { elevationDeg: 18, fromDeg: 200, spans: 6 }, file: 'shuttle-stack.glb', colour: 'rocket', name: 'Space Shuttle', displayName: 'Launch Complex 39B' },
     // layers-9: the two generic pads, each its own pad with no rocket (registry/models.yaml `baikonur-site-1`, `slc-40`); spanM is the file's own largest side.
-    'baikonur-site-1': { file: 'baikonur-site-1.glb', colour: 'site', name: "Gagarin's Start, no rocket on it, its 45 m pit drawn 4 m deep", made: 'dimensions', spanM: 288, arrive: { elevationDeg: 18, fromDeg: 200, spans: 1.4 } },
-    'spacex-slc-40': { file: 'slc-40.glb', colour: 'site', name: 'SLC-40, no rocket on it, its erector lowered, no hangar drawn', made: 'dimensions', spanM: 246, arrive: { elevationDeg: 18, fromDeg: 200, spans: 1.6 } },
+    // layers-12: each keeps its own name as its title (`displayName`, the sites.yaml `display`): without it the label read the card's "SLC-40, no rocket on it, its erec…" (routeTitle).
+    'baikonur-site-1': { file: 'baikonur-site-1.glb', colour: 'site', displayName: "Baikonur Site 1, Gagarin's Start", name: "Gagarin's Start, no rocket on it, its 45 m pit drawn 4 m deep", made: 'dimensions', spanM: 288, arrive: { elevationDeg: 18, fromDeg: 200, spans: 1.4 } },
+    'spacex-slc-40': { file: 'slc-40.glb', colour: 'site', displayName: 'Space Launch Complex 40, Cape Canaveral (Falcon 9)', name: 'SLC-40, no rocket on it, its erector lowered, no hangar drawn', made: 'dimensions', spanM: 246, arrive: { elevationDeg: 18, fromDeg: 200, spans: 1.6 } },
     'apollo-11': { file: 'lunar-module.glb', colour: 'site', name: 'Apollo 11 lunar module' },
     // 14 and 16 arrived with the odd-things layer -- registry/oddities.yaml anchors the golf
     // balls and Duke's photograph on them -- and fell through to BUILDERS.site.default, which is
