@@ -123,18 +123,18 @@ export const FAMILIES = [
   ['tianlian-2', 'Tianlian 2', 'renders', 0, 'y0c 4kp 2dz 7x1 8d s5a'],
   // GCAT S44910 CAST DFH-5; CAST: the DFH-5 platform's first flight
   ['shijian-20', 'Shijian-20 (DFH-5)', 'renders', 0, 'yni'],
-  // its own render (Gunter sj-17, DFH-4S bus); GCAT S41838 CAST
-  ['shijian-17', 'Shijian-17', 'renders', 0, 'wa6'],
-  // Gunter tjs-1 lists TJS 1, 4, 9 as one CAST series; GCAT S40892, S44637, S50574 CAST 'DFH-4?' 4,000 kg 'Box+ 2 panels +dish'
-  ['tjs-qianshao-3', 'TJS-1, 4 and 9', 'renders', 0, 'vjw 2w1 4kx'],
-  // Gunter tjs-2 lists TJS 2, 5, 6, 13 as one SAST series ('SAST-5000 ?'); GCAT SISE for all (bus FY-4? for 2/5/6, TJS13 for 13)
-  ['tjs-sast-5000', 'TJS-2, 5, 6 and 13', 'renders', 0, 'wc7 2d7 217 b8v'],
+  // GCAT S41838 CAST 'DFH-4?' 3,000 kg; no picture of the craft followed: generic
+  ['shijian-17', 'a CAST geostationary technology satellite', 'dimensions', 1, 'wa6'],
+  // GCAT S40892, S44637, S50574 CAST 'DFH-4?' 4,000 kg 'Box+ 2 panels +dish'; no picture: generic
+  ['tjs-qianshao-3', 'a CAST geostationary satellite with a large dish', 'dimensions', 1, 'vjw 2w1 4kx'],
+  // GCAT SISE 4,000 kg 'Box+ 2 panels' for TJS 2, 5, 6, 13; no picture: generic
+  ['tjs-sast-5000', 'a SAST geostationary test satellite', 'dimensions', 1, 'wc7 2d7 217 b8v'],
   // GCAT S62485 (SAST?, bus SJ21); Xinhua: refuelling and life-extension servicing; drawn after SAST's exhibition model of its refuelling vehicle (Global Times, 2021)
   ['shijian-25', 'Shijian-25', 'renders', 0, '1c7p'],
   // its own photograph in orbit (Maxar, 3 Jun 2025); GCAT S64199 HARB/DFH
   ['shijian-26', 'Shijian-26', 'dimensions', 0, '1djb'],
-  // its own render on Gunter zx-9 (Spacebus-4000C2); GCAT S33051 THALES Spacebus 4000C1
-  ['zhongxing-9', 'Zhongxing-9 (ChinaSat 9)', 'renders', 0, 'pi3'],
+  // GCAT S33051 THALES Spacebus 4000C1; no picture of the craft followed: generic, on the bus family's layout
+  ['zhongxing-9', 'a Spacebus 4000 Ku broadcast satellite', 'dimensions', 1, 'pi3'],
   // models/cn-gov (familyroutes): end
   // models-milcom-6: GCAT and the Space Force fact sheet: Milstar Block I (Lockheed Martin); USA 115 is Milstar-1 2 (DFS-2), the only Block I left in the catalogue copy
   ['milstar-1', 'Milstar Block I', 'dimensions', 0, 'iao'],
@@ -511,7 +511,7 @@ export const FAMILIES = [
   ['tianmu-1-form', 'a GNSS radio-occultation smallsat of about 50 kg', 'form', 1, '16jj 2 n8 1 1 1 13j 1 1 1 yj 1 1 1 c 1 1 1 11 1 1 1'],
   // GCAT bus YH-2 for all twelve; Gunter yunhai-2.htm: identical satellites, two clusters of six
   ['yunhai-2', 'Yunhai-2', 'renders', 0, 'xvp 1 1 1 1 2 but 1 1 1 1 1'],
-  // GCAT bus NX-1 maker DFHZ for all ten; Gunter zhongzi.htm lists 1-01..1-05 and 2-01..2-05 as one series by DFH Satellite Co.
+  // GCAT bus NX-1 maker DFHZ for all ten; drawn after Xinhua's stills of the craft (2019)
   ['ningxia-1', 'Ningxia-1 (Zhongzi)', 'dimensions', 0, 'yjv 1 1 1 1 39n 1 1 1 1'],
   // GCAT bus YY-1 for all nine; Gunter yunyao-1-18.htm lists the whole Yunyao-1 series as one design. The twentieth pass adds 2024-105C
   // and 2024-105E (GCAT's Zhangjiang Gaoke and Yunyao-1 26, both YY-1 bus, 50 kg, as the rest of the launch)
@@ -550,8 +550,8 @@ export const FAMILIES = [
   ['shijian-9b', 'Shijian-9B', 'renders', 0, 'tzh'],
   // the one craft; Gunter sy-5.htm CAST1000 700 kg one array; GCAT 2013-068A 'CAST-3000?' 700 kg 'Box + 1 Pan'
   ['shiyan-5', 'Shiyan-5 (Tansuo-5)', 'renders', 0, 'ufz'],
-  // GCAT: both SISE bus SJ-16 2000 kg 4.0/2.0/10.0 m; Gunter sj-16.htm one page for 16-01 and 16-02
-  ['shijian-16', 'Shijian-16', 'renders', 0, 'uda 1r8'],
+  // GCAT: both SISE bus SJ-16 2,000 kg; no picture of the craft followed: generic
+  ['shijian-16', 'a SISE space-environment satellite', 'dimensions', 1, 'uda 1r8'],
   // GCAT: all three DFHS (CAS Microsat) bus SW6; Gunter sy-6.htm one series page
   ['shiyan-6', 'Shiyan-6', 'renders', 0, 'xq7 1no 1ru'],
   // the one craft of the image

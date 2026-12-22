@@ -1,72 +1,69 @@
-"""Ningxia-1 (Zhongzi 1-01..1-05 and 2-01..2-05), Ningxia Jingui Information Technology's radio-spectrum monitoring smallsats,
-built by DFH Satellite Co. (CAST) and launched five at a time on Long March 6 in November 2019 and July 2021.
+"""Ningxia-1 (Zhongzi 1-01..1-05, launched 13 Nov 2019 on a Long March 6), Ningxia Jingui Information Technology's smallsats built by DFH
+Satellite Co., drawn from Xinhua's video of their final assembly and encapsulation.
 
-Metres, the app's axes: the tall body along Z (+Z the Earth face, the top of the photographed craft), the two wings along X, the
-cells to +Y (the stowed panel lies on that face before launch), the white bolted radiator to -Y.
+Metres, the app's axes: +Z the top (the end that faced up on the dispenser), the stowed-panel back on -Y, the wings along X, cells to +Y.
 
-PUBLISHED: Gunter's Space Page (zhongzi.htm): ten craft of one design, built by DFH Satellite Co. Ltd of CAST for Ningxia Jingui,
-reported as a commercial RF spectrum monitoring system; solar array and batteries; mass 100 kg ?. GCAT (McDowell, CC BY 4.0):
-maker DFHZ, bus NX-1, 100 kg, "Box + 2 pan?".
-READ OFF PICTURES, LOOKED AT ONLY: two hall photographs on Gunter's page (a row of the craft in the clean room, and the stack being
-encapsulated on the dispenser): a tall box, its broad face a white radiator plate dotted with bolt heads and two small grey boxes,
-its side faces in crinkled gold blanket; a white rounded antenna sticking out of the upper side; a gold-wrapped box low on the
-same side; on the back the stowed solar panel, black cells in a white hold-down frame with a yoke; a white bracket on the top;
-the craft stand about as tall as the people round them.
-OURS (not published): the body's 0.55 x 0.6 x 1.25 m read against the people, the two wings of one 0.6 x 1.1 m panel each (one
-panel is seen stowed; GCAT gives two), the antennas on the Earth deck (not seen), every part's size and place.
+PUBLISHED: GCAT (McDowell, CC BY 4.0; S44779-S44783 and the second group): maker DFHZ, bus 'NX-1', 100 kg, 'Box + 2 pan?' (its 0.5 x
+0.2 m and 1.0 m span are marked doubtful and are not used). Xinhua's video of the launch (13 Nov 2019): 'mainly used for remote
+sensing detection'.
+READ OFF PICTURES, LOOKED AT ONLY (all rights reserved, Xinhua / New China TV; nothing of them is in any file): the video stills as
+newspace.im reproduces them -- four craft on trolleys in the clean room, the stack round the dispenser's black column, the
+fairing closing. Each craft a tall box about as high as a person's chest: its front and one side in crinkled gold blanket, a white
+square plate high on the front and an octagonal patch antenna with a grey cross low on it; the other side a silver honeycomb plate
+with rows of holes and small grey boxes; a white faceted antenna cover standing out from an upper corner of each side; a gold box
+low on the side; a white bar of patches slanted across the top; the back (on the dispenser) black, with the stowed panels in white
+and gold frames.
+OURS (not published): the body's 0.62 x 0.52 x 1.05 m (against the people beside it), the wings' deployed state (one 0.95 x 0.62 m
+panel each side, hinged off the back's edges), every part's size and place.
 """
 import flib
 from flib import *  # noqa: F401,F403
-from lib import cell_panel
+from cn_syparts import panel, whip, sensor, ring, radiator, WHITE, GREY, DARK
 import cn_clear  # noqa: E402
 
 FILE_ID = "ningxia-1"
-BX, BY, BZ = 0.55, 0.6, 1.25
-WHITE = "#E6E8E6"
-DARK = "#1E2126"
-GREY = "#8F97A3"
-CELL = "#1A1F2C"
-SUB = "#2A2D33"
-BOLT = "#6F7680"
+BX, BY, BZ = 0.62, 0.52, 1.05
+
+
+def faceted(m, c, out, r=0.13):
+    """The white faceted antenna cover: an eight-sided drum standing out of a side, its end bevelled."""
+    c, out = V(c), unit(V(out))
+    m.add("ant-cover", "body", WHITE, frustum(c, c + out * 0.16, r, r, 8))
+    m.add("ant-cover", "body", WHITE, frustum(c + out * 0.16, c + out * 0.22, r, r * 0.7, 8))
 
 
 def build():
     m = Model(FILE_ID)
     m.add("structure", "body", DARK, box((0, 0, 0), (BX - 0.02, BY - 0.02, BZ - 0.02)))
-    blanket_box(m, "blanket", (0, 0, 0), (BX, BY, BZ), FOIL_GOLD, faces="xXY", seed=5, cut=0.14, crinkle=0.016, panels=(1, 2))
-    # -Y: the white radiator plate dotted with bolt heads, two small grey boxes
-    fy = -BY / 2 - 0.008
-    m.add("radiator", "body", WHITE, box((0, fy, 0), (BX - 0.02, 0.014, BZ - 0.02)))
-    bolts = [box((-BX / 2 + 0.06 + (BX - 0.12) * i / 5, fy - 0.009, -BZ / 2 + 0.08 + (BZ - 0.16) * j / 11), (0.012, 0.006, 0.012)) for i in range(6) for j in range(12)]
-    m.add("bolts", "body", BOLT, merge(bolts))
-    m.add("rad-box", "body", GREY, merge([box((0.12, fy - 0.04, z), (0.07, 0.05, 0.07)) for z in (0.05, -0.08)]))
-    # -X side: the white rounded antenna high up, a gold-wrapped box low down
-    a = V(-BX / 2 - 0.01, -0.08, 0.32)
-    m.add("antenna-mount", "body", GREY, box(a + V(-0.04, 0, 0), (0.08, 0.16, 0.16)))
-    m.add("antenna-radome", "body", WHITE, frustum(a + V(-0.08, 0, 0), a + V(-0.3, 0, 0), 0.15, 0.13, 16))
-    m.add("antenna-cap", "body", WHITE, sphere(a + V(-0.3, 0, 0), 0.13, 5, 16, top=90, axis=(-1, 0, 0)))
-    m.add("side-box", "foil", FOIL_GOLD[2], box((-BX / 2 - 0.1, -0.12, -0.42), (0.2, 0.26, 0.2)))
-    # the Earth deck (+Z): silver blanket, the white bracket, patch antennas and an omni
-    blanket(m, "deck", (0, 0, BZ / 2 + 0.01), (1, 0, 0), (0, 1, 0), BX - 0.04, BY - 0.04, FOIL_SILVER, seed=11, cut=0.1, crinkle=0.008, panels=(1, 1))
-    m.add("bracket", "body", WHITE, merge([box((sx * 0.18, 0.2, BZ / 2 + 0.06), (0.03, 0.04, 0.1)) for sx in (-1, 1)] + [box((0, 0.2, BZ / 2 + 0.11), (0.39, 0.04, 0.03))]))
-    m.add("patch", "body", "#C9CED6", merge([box((sx * 0.13, -0.12, BZ / 2 + 0.025), (0.13, 0.13, 0.015)) for sx in (-1, 1)]))
-    m.add("omni", "body", WHITE, rod((0.2, -0.24, BZ / 2), (0.2, -0.24, BZ / 2 + 0.25), 0.01, 5))
-    tracker(m, V(-0.2, -0.25, BZ / 2 - 0.05), (-0.4, -0.6, -1), up=(1, 0, 0), r=0.03)
-    # the far end (-Z): separation ring, thruster
-    m.add("sep-ring", "body", GREY, frustum((0, 0, -BZ / 2 - 0.005), (0, 0, -BZ / 2 - 0.06), 0.17, 0.17, 20, caps=False))
-    m.add("sep-ring", "body", GREY, disc((0, 0, -BZ / 2 - 0.06), (0, 0, -1), 0.19, 20, r_in=0.15))
-    # THE WINGS: one panel each side on a short yoke from the +Y edge, cells to +Y
-    pw, ph = 0.6, 1.1
+    blanket_box(m, "blanket", (0, 0, 0), (BX, BY, BZ), FOIL_GOLD, faces="xYZ", seed=101, cut=0.16, crinkle=0.016, panels=(1, 2))
+    # +X: the silver honeycomb plate with its rows of holes (flush cells) and small grey boxes
+    radiator(m, V(BX / 2 + 0.002, 0, 0), (1, 0, 0), (0, 1, 0), BY - 0.03, BZ - 0.03, col="#C9CDD2", line_col="#8F97A3", nl=6, label="honeycomb")
+    m.add("side-box", "body", GREY, merge([box(V(BX / 2 + 0.04, dy, dz), (0.06, 0.1, 0.08)) for dy, dz in ((-0.12, 0.05), (0.1, -0.2), (-0.05, -0.32))]))
+    # +Y front: the white square plate high, the octagonal patch antenna low
+    radiator(m, V(0.06, BY / 2 + 0.002, 0.22), (0, 1, 0), (1, 0, 0), 0.3, 0.3, col="#E4E6E8", nl=1, label="plate")
+    m.add("patch-oct", "body", "#C9CDD2", frustum((-0.1, BY / 2, -0.2), (-0.1, BY / 2 + 0.03, -0.2), 0.1, 0.1, 8))
+    m.add("patch-cross", "body", GREY, merge([box((-0.1, BY / 2 + 0.032, -0.2), (0.18, 0.004, 0.02)), box((-0.1, BY / 2 + 0.032, -0.2), (0.02, 0.004, 0.18))]))
+    # the faceted antenna covers at the upper corners of both sides, the gold box low on -X
+    faceted(m, V(BX / 2 + 0.01, 0.12, BZ / 2 - 0.16), (1, 0.2, 0))
+    faceted(m, V(-BX / 2 - 0.01, 0.12, BZ / 2 - 0.16), (-1, 0.2, 0))
+    blanket_box(m, "low-box", V(-BX / 2 - 0.07, 0.05, -BZ / 2 + 0.12), (0.14, 0.22, 0.16), FOIL_GOLD, faces="xyYZ", seed=103, cut=0.1, crinkle=0.01, panels=(1, 1))
+    m.add("low-box-core", "body", DARK, box(V(-BX / 2 - 0.07, 0.05, -BZ / 2 + 0.12), (0.13, 0.21, 0.15)))
+    m.add("sensor-sq", "body", WHITE, box((-0.15, BY / 2 + 0.03, BZ / 2 - 0.1), (0.07, 0.05, 0.07)))
+    # the white bar of patches slanted across the top
+    R = rot((1, 0, 0), -25)
+    m.add("patch-bar", "body", WHITE, box(V(0, -0.02, BZ / 2 + 0.07), (0.14, 0.42, 0.04), R=R))
+    m.add("patch", "body", "#C9CDD2", merge([box(V(0, -0.15 + 0.13 * k, BZ / 2 + 0.07) + R @ V(0, 0, 0.022), (0.1, 0.08, 0.004), R=R) for k in range(3)]))
+    m.add("bar-post", "body", GREY, merge([rod((0, y, BZ / 2), (0, y, BZ / 2 + 0.06), 0.012, 5) for y in (-0.12, 0.08)]))
+    # the black back with its interface; the separation fittings
+    m.add("back", "body", "#22252B", box((0, -BY / 2 - 0.002, 0), (BX, 0.016, BZ)))
+    m.add("sep-fitting", "body", GREY, merge([box((dx, -BY / 2 - 0.025, dz), (0.08, 0.04, 0.08)) for dx in (-0.2, 0.2) for dz in (-0.4, 0.4)]))
+    # THE WINGS (deployed state ours): one panel a side, hinged off the back's edges, in white and gold frames, cells to +Y
     for s in (-1, 1):
-        x0 = s * (BX / 2 + 0.02)
-        y0 = BY / 2 - 0.05
-        xe = x0 + s * 0.18
-        m.add("yoke", "body", WHITE, merge([rod((x0, y0, dz), (xe, y0, dz * 1.8), 0.014, 5) for dz in (-0.18, 0.18)] + [rod((xe, y0, -0.35), (xe, y0, 0.35), 0.012, 5)]))
-        for role, col, mesh in cell_panel((xe + s * (pw / 2 + 0.01), y0, 0.0), (1, 0, 0), (0, 0, -1), pw, ph, (6, 11), 0.008, SUB, cell_col=CELL, thick=0.02, back_col=SUB, border=0.03):
-            m.add("solar-panel" if role == "solar-panel" else "panel-frame", role, col, mesh)
-        m.add("panel-holddown", "body", WHITE, merge([box((xe + s * (pw / 2 + 0.01) + dx, y0 + 0.014, dz), (0.04, 0.012, 0.04)) for dx in (-0.25, 0.25) for dz in (-0.5, 0.5)]))
-    cn_clear.hidden(m)  # the inside faces a blanket covers (the coplanar rule; cn_clear.py)
-    return palette(m, {(None, "#1E2025"): DARK, (None, "#2E3238"): DARK, (None, "#9AA1AB"): GREY, (None, "#1A2230"): CELL, (None, "#C9CED6"): WHITE})
+        m.add("hinge", "body", WHITE, merge([box((s * (BX / 2 + 0.03), -BY / 2 + 0.02, dz), (0.06, 0.04, 0.06)) for dz in (-0.3, 0.3)]))
+        panel(m, V(s * (BX / 2 + 0.06 + 0.475), -BY / 2 + 0.02, 0), (s, 0, 0), (0, 0, -s), 0.95, 0.62, (4, 3), cell_col="#1B1E26", frame_col="#E6E8E6", back_col="#C9A24A")
+    cn_clear.hidden(m)
+    return palette(m, {(None, "#3A3F48"): DARK, (None, "#2A2D33"): DARK, (None, "#2E3238"): DARK, (None, "#1E2025"): DARK, (None, "#9AA1AB"): GREY,
+                       (None, "#8F97A3"): GREY})
 
 
 if __name__ == "__main__":
