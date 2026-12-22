@@ -4,9 +4,10 @@ look with three large reflectors (two on one side) and a dish on an open truss t
 The shared parts and their head note (what is published, read off pictures, ours) are in ekspress_1000.py.
 
 PUBLISHED: Ekspress-1000NTB (1000NTV in Reshetnev's wording), 2,100 to 2,163 kg, 5.9 kW end of life, 24 C / 12 Ku / 2 L transponders
-(Gunter's Space Page, space.skyrocket.de/doc_sdat/ekspress-am-8.htm; RussianSpaceWeb, russianspaceweb.com/ekspress-am8.html).
-READ OFF PICTURES, LOOKED AT ONLY: ISS Reshetnev's renders (Gunter's Space Page img_sat/ekspress-am-8__1.jpg and RussianSpaceWeb
-satellite_main_1.jpg: one large reflector past one side face, two past the other, a small dish raised on the deck, three panels a
+(GCAT, CC BY 4.0; Wikipedia 'Ekspress-AM8'; RussianSpaceWeb, russianspaceweb.com/ekspress-am8.html).
+OPEN PHOTOGRAPH, COMPARED WITH: the full-size mock-up of Ekspress-AM8 in Krasnoyarsk airport (Wikimedia Commons, 'Экспресс АМ8.jpg',
+TreasureWounds, CC BY-SA 4.0): the box, three panels a wing on a V yoke, the reflectors past the side faces, a dish raised on the deck.
+READ OFF PICTURES, LOOKED AT ONLY: ISS Reshetnev's render (RussianSpaceWeb satellite_main_1.jpg: one large reflector past one side face, two past the other, a small dish raised on the deck, three panels a
 wing, the radiator faces dark mirrors); ISS Reshetnev's and Roskosmos's photographs (RussianSpaceWeb sat_horizontal, folded: silver
 mirror radiators with small units and heat-pipe runs, black blanket, a dish on an open triangular truss tower on the deck, a stowed
 reflector on the side face).

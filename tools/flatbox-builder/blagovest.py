@@ -5,10 +5,14 @@ radiator faces the wings leave from), +Y the side the cells face; the two gold f
 the large reflectors. The origin is the body's centre.
 
 PUBLISHED: launch mass 3162 kg, the Ekspress-2000 bus, two deployable arrays, a 15-year life, Ka-, Q- and C-band (?) payload
-(Gunter's Space Page, space.skyrocket.de/doc_sdat/blagovest-1.htm; RussianSpaceWeb, russianspaceweb.com/blagovest.html: "a large
+(GCAT, CC BY 4.0; RussianSpaceWeb, russianspaceweb.com/blagovest.html: "a large
 expansion of the payload module and enlarged radiators" against the plain Ekspress-2000, fixed antennas only); 6.0 m long, 2.0 m across,
 27 m span, "Cyl + 2 Pan" (J. McDowell's GCAT).
-READ OFF PICTURES, LOOKED AT ONLY (ISS Reshetnev's artist's view as shown by Gunter's Space Page and RussianSpaceWeb, and the maker's
+OPEN PHOTOGRAPH, COMPARED WITH: the maker's scale model of Blagovest at the Armiya 2021 exhibition (Wikimedia Commons, Kirill
+Borisenko, CC BY-SA 4.0): the long gold box, the framed mirror radiators, the cluster of three small dishes at the Earth end, a large
+reflector past a gold face, each wing a cross of five panels on a long V yoke. REDRAWN 22 Dec 2026 (the licence rule): checked against
+it; no picture from a source this repository no longer uses is drawn from.
+READ OFF PICTURES, LOOKED AT ONLY (ISS Reshetnev's artist's view as shown by RussianSpaceWeb, and the maker's
 clean-room photographs reproduced on RussianSpaceWeb: initial assembly, antenna testing in March 2016, the vacuum chamber in 2017): a long
 box, gold blanket on the east, west and end faces cut across the middle where the payload module meets the service module; broad silver
 radiator panels on the north and south faces, framed, larger than the box and flaring past it at the Earth end; a cluster of three pale

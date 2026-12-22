@@ -6,18 +6,23 @@ Metres, the app's axes for a satellite: +Z the Earth deck (the bus's long axis, 
 radiator faces the wings leave from), +Y the side the cells face; the two gold faces square to Y are the east and west faces that carry
 the two large deployable reflectors. The origin is the body's centre.
 
-PUBLISHED: the Ekspress-2000 bus by ISS Reshetnev with an MDA payload, two deployable arrays, plasma thrusters (Gunter's Space Page,
-space.skyrocket.de/doc_sdat/ekspress-am-5.htm and ekspress-am-6.htm); AM5: 3,400 kg, a 1,070 kg payload of C-, Ku-, Ka- and L-band
+PUBLISHED: the Ekspress-2000 bus by ISS Reshetnev with an MDA payload, two deployable arrays, plasma thrusters (GCAT, CC BY 4.0;
+Wikipedia 'Ekspress AM5' and 'Ekspress-AM6'); AM5: 3,400 kg, a 1,070 kg payload of C-, Ku-, Ka- and L-band
 transponders, "five-section solar panels" of 84 m2 spanning more than 33 m, four SPD-100V thrusters, about 7.7 m tall stowed
 (RussianSpaceWeb, russianspaceweb.com/proton_ekspress_am5.html); AM6: 3,358 kg, 72 transponders, 11 antennas among them "a three-mirror
 dish" for the Ka-band and "two steerable antennas (one more than on Ekspress-AM5)" for the Ku-band, 88 m2 of arrays, more than 33 m span,
 7,702.5 mm tall (russianspaceweb.com/ekspress-am6.html); 6.0 m long, 2.0 m across, 27 m span, "Cyl + 2 Pan" (J. McDowell's GCAT).
-READ OFF PICTURES, LOOKED AT ONLY: ISS Reshetnev's renders of AM5 and AM6 in orbit (shown on Gunter's Space Page and RussianSpaceWeb,
-iss_render_2.jpg), A. Zak's model picture (RussianSpaceWeb orbit_1.jpg), Reshetnev's AM5 assembly photograph and Khrunichev's photographs
+READ OFF PICTURES, LOOKED AT ONLY: ISS Reshetnev's render of AM6 in orbit (RussianSpaceWeb iss_render_2.jpg), A. Zak's model picture (RussianSpaceWeb orbit_1.jpg), Reshetnev's AM5 assembly photograph and Khrunichev's photographs
 of AM5 on the Briz-M and AM6 before encapsulation (RussianSpaceWeb): a long box, gold blanket on the east, west and end faces, silver
 radiators on the north and south faces; a large pale reflector beside each gold face on a hinged arm (one stowed with a gold-taped frame
 on its back); on the Earth deck a crowd of smaller pale dishes, a gold-wrapped tower and a faceted silver horn cover; each wing on a long
 slender V yoke, then three panels in line with two more flanking the middle one (a cross), deep blue cells; a dark lattice adapter cone.
+OPEN PHOTOGRAPHS, COMPARED WITH: the maker's display model of Ekspress-AM5 at Madrid, 2011 (Wikimedia Commons, 'Express-AM5
+Satellite.jpg', Andrzej Olchawa, CC BY-SA 2.0) and the same model at CeBIT 2011 (Commons, 'CeBIT 2011 Samstag PD 104.JPG', CC BY-SA
+3.0): the long box, the cross-shaped five-panel wings, the deck crowd of horns and dishes. The display model carries four large
+reflectors, two past each side face; the maker's later render of the flight craft shows one past each, and the render is followed.
+REDRAWN 22 Dec 2026 (the licence rule): checked against those pictures; no picture from a source this repository no longer uses is
+drawn from.
 OURS (not published): the body 2.2 x 2.4 x 5.0 m (the 6 m and 7.7 m include the deck antennas), the radiators' outlines, every antenna's
 size and place (the side reflectors 2.4 m, the steerable dishes 1.1 m, the Ka three-mirror set), the panels 3.4 x 2.5 m (3.5 m on AM6)
 on a 5.3 m yoke (so ten panels make the cited 84/88 m2 and the span is over 33 m), the trackers, sensors, thruster blocks and harness.
