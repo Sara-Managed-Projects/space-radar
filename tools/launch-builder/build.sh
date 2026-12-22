@@ -9,7 +9,7 @@ export PATH=$HOME/space-radar-handoff/seed/bin:$PATH
 : "${GLTFKIT:?set GLTFKIT to a directory whose node_modules holds @gltf-transform/core, extensions, functions and meshoptimizer}"
 OUT="${OUT:-$HERE/out}"
 mkdir -p "$OUT"
-for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long-march-2c long-march-2d long-march-3b ariane-62 ariane-64 vulcan-vc2s vulcan-vc4s h3-22 h3-30 soyuz-2-fregat vulcan-vc4l ariane-62-block-2 ariane-64-block-2 h3-24 neutron terran-r spectrum long-march-10 gravity-1 gravity-2 kinetica-1 hyperbola-3 nebula-1 vulcan-vc6l delta-iv-heavy proton-m angara-a5 angara-12 minotaur-i minotaur-iv firefly-alpha epsilon-s kuaizhou-1a kuaizhou-11 ceres-1 zhuque-2 zhuque-2e long-march-5b long-march-12a nuri long-march-4b long-march-2f long-march-6a long-march-6c long-march-8a long-march-12 atlas-v-n22 atlas-v-551 pslv-xl pslv-ca lvm3 gslv-mk2 sslv vega-c}; do
+for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long-march-2c long-march-2d long-march-3b ariane-62 ariane-64 vulcan-vc2s vulcan-vc4s h3-22 h3-30 soyuz-2-fregat vulcan-vc4l ariane-62-block-2 ariane-64-block-2 h3-24 themis hanbit-nano orbex-prime skyrora-xl rfa-one latitude-zephyr maia miura-5 neutron terran-r spectrum long-march-10 gravity-1 gravity-2 kinetica-1 hyperbola-3 nebula-1 vulcan-vc6l delta-iv-heavy proton-m angara-a5 angara-12 minotaur-i minotaur-iv firefly-alpha epsilon-s kuaizhou-1a kuaizhou-11 ceres-1 zhuque-2 zhuque-2e long-march-5b long-march-12a nuri long-march-4b long-march-2f long-march-6a long-march-6c long-march-8a long-march-12 atlas-v-n22 atlas-v-551 pslv-xl pslv-ca lvm3 gslv-mk2 sslv vega-c}; do
   case $m in
     falcon9) py=falcon.py; id=falcon9-launch ;;
     falcon-heavy) py=falcon.py; id=falcon-heavy-launch ;;
@@ -71,6 +71,14 @@ for m in ${@:-falcon9 falcon-heavy starship new-glenn long-march-5 electron long
     kinetica-1) py=new_more.py; id=kinetica-1-launch ;;
     hyperbola-3) py=new_more.py; id=hyperbola-3-launch ;;
     nebula-1) py=new_more.py; id=nebula-1-launch ;;
+    themis) py=small_more.py; id=themis-launch ;;
+    hanbit-nano) py=small_more.py; id=hanbit-nano-launch ;;
+    orbex-prime) py=small_more.py; id=orbex-prime-launch ;;
+    skyrora-xl) py=small_more.py; id=skyrora-xl-launch ;;
+    rfa-one) py=small_more.py; id=rfa-one-launch ;;
+    latitude-zephyr) py=small_more.py; id=latitude-zephyr-launch ;;
+    maia) py=small_more.py; id=maia-launch ;;
+    miura-5) py=small_more.py; id=miura-5-launch ;;
     *) echo "unknown rocket $m" >&2; exit 2 ;;
   esac
   python3 "$HERE/$py" "$OUT" "$m"

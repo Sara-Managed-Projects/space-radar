@@ -1768,9 +1768,16 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
+    "livery": {
+      "body": "#C4C8CC",
+      "class": "measured"
+    },
     "disputed_height": "ESA 28 m; ArianeGroup 30 m standing on its legs",
-    "class": "measured"
+    "class": "measured",
+    "model": "themis-launch",
+    "model_names": [
+      "Themis Demonstrator"
+    ]
   },
   {
     "id": "hanbit-nano",
@@ -1799,8 +1806,15 @@ export const ROCKETS = [
       "count": 1,
       "pattern": "single"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#E8EAEC",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "hanbit-nano-launch",
+    "model_names": [
+      "HANBIT-Nano"
+    ]
   },
   {
     "id": "angara-12",
@@ -2314,8 +2328,15 @@ export const ROCKETS = [
       "count": 6,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#141414",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "orbex-prime-launch",
+    "model_names": [
+      "Orbex Prime"
+    ]
   },
   {
     "id": "skyrora-xl",
@@ -2340,8 +2361,15 @@ export const ROCKETS = [
       "count": 9,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#E6EEF5",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "skyrora-xl-launch",
+    "model_names": [
+      "Skyrora XL"
+    ]
   },
   {
     "id": "rfa-one",
@@ -2366,8 +2394,15 @@ export const ROCKETS = [
       "count": 9,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#B5ACA5",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "rfa-one-launch",
+    "model_names": [
+      "RFA One"
+    ]
   },
   {
     "id": "latitude-zephyr",
@@ -2392,8 +2427,15 @@ export const ROCKETS = [
       "count": 7,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#5A1424",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "latitude-zephyr-launch",
+    "model_names": [
+      "Zéphyr"
+    ]
   },
   {
     "id": "nebula-1",
@@ -2459,8 +2501,15 @@ export const ROCKETS = [
       "count": 3,
       "pattern": "unknown"
     },
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#FFFFFF",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "maia-launch",
+    "model_names": [
+      "Maia"
+    ]
   },
   {
     "id": "miura-5",
@@ -2486,8 +2535,15 @@ export const ROCKETS = [
       "pattern": "unknown"
     },
     "stage1_len_m": 26.3,
-    "livery": "unknown",
-    "class": "measured"
+    "livery": {
+      "body": "#F4F4F2",
+      "class": "measured"
+    },
+    "class": "measured",
+    "model": "miura-5-launch",
+    "model_names": [
+      "Miura 5"
+    ]
   },
   {
     "id": "epsilon-s",
