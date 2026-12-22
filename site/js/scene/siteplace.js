@@ -7,8 +7,15 @@
 //   siteKind(record)                          pure: 'arid' | 'steppe' | 'coast' | 'green', from where the site is
 //   daySkyColour(view, sun)                   pure: [r, g, b] linear; the twin of the dome's shader
 //   UNDER_MEASURED                            what each does under the Measured look (scene/exposure.js)
+//   onPadNow(record, real, tMs), padBandFit(viewH, bandPx), PAD_VIEW_SHARE, PAD_BAND_FILL   pure: a launch on its pad (scene/heroes.js)
+//   padFoot(obj, pos, lift), padArrival(ctx, bandPx, arrive, distanceUnits, heightUnits)   its foot on the pad, its arrival
+//   liftoffShare(sinceS), blendScale(trueS, ruleS, k), LIFTOFF_BLEND_S   pure: a launch from its real height to the pixel rule
+//   padHolder(entry, parent, toScene)         the holder a launch's pad ground stands on, earth-fixed
+//   climbCap(bandPx, reach, d, h, f), CLIMB_BAND_FILL   a launch off its pad no taller than the band leaves room for
 //   createSitePlace(scene, ctx) -> { frame(site | null), share(), ground(), dispose() }
-//     site: { obj, record, spanM, spanUnits, platform, sun, camera, mPerUnit }   the selected site, drawn this frame
+//     site: { obj, record, spanM, spanUnits, platform, footY?, sun, camera, mPerUnit }   the selected site, drawn this frame
+//     shape: what casts the shadow when `obj` is only the ground's holder (a launch's pad, scene/heroes.js padGround); noShadow: none
+//     footY: where the ground is in the model's own units when its origin is not at its foot (a launch on its pad, centred on its middle)
 //
 // WHEN. Only with the camera within lowShare's height of a site AND the Sun up there (dayShare). Nothing else in the app brings
 // the camera that near the Earth (its clearance is 127 km, scene/camera.js). At night and from space both shares are 0, nothing
@@ -47,6 +54,96 @@ export function dayShare(sunAltDeg) { return Number.isFinite(sunAltDeg) ? smooth
 export function lowShare(heightKm) { return Number.isFinite(heightKm) ? 1 - smooth(12, 60, heightKm) : 0; }
 /** The ground, by the same height: all of it under 2 km, nothing from 8 km, where the map itself is the ground again. Pure. */
 export function groundShare(heightKm) { return Number.isFinite(heightKm) ? 1 - smooth(2, 8, heightKm) : 0; }
+
+/**
+ * LIFTOFF, SEEN FROM BESIDE THE PAD (the lead's review of public #1745): a launch on its pad is drawn at its real height and the
+ * same launch in flight by the pixel rule, whose altitude cap draws a rocket a few metres up a few metres tall, so at T0 it
+ * vanished. Over its first LIFTOFF_BLEND_S seconds of climb it goes from the one size to the other (liftoffShare, eased; the scale
+ * blended in its log by blendScale), its foot lifted off the pad by the same share, and the drawn ground and sky it stood in stay
+ * where they were while the camera, following it, climbs away from them. Pure. Here, not in scene/heroes.js: this module comes
+ * only with a site met low, and the map's first minute stays as it was (registry/budgets.yaml after_first_visit_bytes).
+ */
+export const LIFTOFF_BLEND_S = 20;
+export function liftoffShare(sinceS) {
+  if (!(sinceS > 0)) return 0;
+  const t = Math.min(1, sinceS / LIFTOFF_BLEND_S);
+  return t * t * (3 - 2 * t);
+}
+export function blendScale(trueS, ruleS, k) {
+  if (!(trueS > 0) || !(k < 1)) return ruleS;
+  if (!(ruleS > 0) || !(k > 0)) return trueS;
+  return Math.exp(Math.log(trueS) * (1 - k) + Math.log(ruleS) * k);
+}
+/**
+ * IS THIS LAUNCH STANDING ON ITS PAD NOW? (realmodels.js PAD_ARRIVE): its route says it can (`standsOnPad`, a launch file with a
+ * measured height) and the ascent has not begun at `tMs` (its t0, where propagate/ascent.js phase 'pre' ends). Then it is a thing on the ground: drawn at
+ * its real height, base on the pad, and met low beside it. A launch in flight, inserted, or with no file of its own: false, and it keeps
+ * the pixel rule and the usual arrival. Pure.
+ */
+/**
+ * A LAUNCH ON ITS PAD FITS THE PART OF THE VIEW THAT IS FREE (scene/viewshift.js bandHeightPx). At PAD_ARRIVE's two heights the stack
+ * is PAD_VIEW_SHARE of the view's height (tests/test_pad_arrival.mjs works it out); on a phone the card's sheet and the top bar leave a
+ * band under half of it, and the stack ran under both (look run 50741058727). So the camera stands this many times farther off, until
+ * the stack is PAD_BAND_FILL of the band; never nearer than PAD_ARRIVE says. Pure; 1 with no band known. Both here, with the pad's ground, and not in scene/heroes.js, which the first visit fetches
+ * (registry/budgets.yaml first_visit_bytes); heroes.js asks onPadNow's rule inline before this module is fetched (wantsLowArrival).
+ */
+export const PAD_VIEW_SHARE = 0.62;
+export const PAD_BAND_FILL = 0.85;
+export function padBandFit(viewH, bandPx) {
+  if (!(viewH > 0) || !(bandPx > 0)) return 1;
+  return Math.max(1, (PAD_VIEW_SHARE * viewH) / (PAD_BAND_FILL * bandPx));
+}
+export function onPadNow(record, real, tMs) {
+  return !!(real && real.standsOnPad && record && record.propagator === 'ascent' && record.ascent && tMs < record.ascent.t0Ms);
+}
+
+/** A launch on its pad stands on its foot, not its middle: `lift` (scene units) along the local vertical (the Earth's centre is the stage's origin). */
+const _padUp = new THREE.Vector3();
+export function padFoot(obj, pos, lift) {
+  if (pos.lengthSq() > 0) obj.position.addScaledVector(_padUp.copy(pos).normalize(), -lift);
+}
+/**
+ * A launch on its pad's arrival (scene/heroes.js arrivalOf): `distanceUnits` times padBandFit on the view's free band (ctx.viewShift, or
+ * the last frame's `bandPx`), and `aimUnits`, PAD_ARRIVE's `aim` share of its height (`heightUnits`), where the camera looks.
+ */
+export function padArrival(ctx, bandPx, a, distanceUnits, heightUnits) {
+  const viewH = ctx.renderer && ctx.renderer.domElement ? ctx.renderer.domElement.clientHeight : 0;
+  return { distanceUnits: distanceUnits * padBandFit(viewH, ctx.viewShift ? ctx.viewShift.bandHeightPx() : bandPx), aimUnits: Number(a.aim) > 0 ? Number(a.aim) * heightUnits : 0 };
+}
+/**
+ * The pad's ground stands on its own holder, where the rocket stood the last frame it was on the pad (scene/heroes.js entry): the
+ * rocket climbs out of it and the ground and sky stay. The place is kept earth-fixed (`entry.padP`, propagate/ascent.js's pad, put in
+ * the scene by `toScene` at the frame's instant) and the holder turns with the Earth: a minute of clock is 28 km of the Earth's turn
+ * at Cape Canaveral, and a holder left where the pad was in the scene's frame stood the ground 23 km away at T0 (look run 50923056416).
+ * A launch first drawn after its liftoff never stood on its pad here: no ground. heroes.js puts the holder away with the model.
+ */
+/**
+ * A launch off its pad is at most CLIMB_BAND_FILL of the free band tall (scene/heroes.js, the pixel rule's size): the camera follows
+ * its middle to the band's middle (scene/viewshift.js), and on a phone the rule's 31 % of the whole view was 0.8 of the band, its
+ * nose under the Back button and the label at T+10 and T+40 (look run 50925615396). The largest scale, or Infinity with no band
+ * known; `reach` the model's half span in its own units, `d` the camera's distance, `h` the view's height, `f` 1 / tan(fovY / 2).
+ */
+export const CLIMB_BAND_FILL = 0.6;
+export function climbCap(bandPx, reach, d, h, f) {
+  const per = d > 0 ? (2 * (reach || 0.5) / d) * (h / 2) * f : 0;
+  return bandPx > 0 && per > 0 ? (CLIMB_BAND_FILL * bandPx) / per : Infinity;
+}
+export function padHolder(entry, parent, toScene) {
+  let a = entry.padAnchor;
+  if (!a) { a = entry.padAnchor = new THREE.Object3D(); a.name = 'pad-ground'; a.visible = false; parent.add(a); }
+  const u = a.userData;
+  if (entry.onPad) {
+    a.position.copy(entry.obj.position); a.quaternion.copy(entry.obj.quaternion); a.scale.copy(entry.obj.scale);
+    const at = entry.padP ? toScene(entry.padP) : null;
+    u.fixed = at ? entry.padP : null;
+    if (at) (u.off || (u.off = new THREE.Vector3())).copy(a.position).sub(at);
+    a.visible = true;
+  } else if (u.fixed) {
+    const at = toScene(u.fixed);
+    if (at) a.position.copy(at).add(u.off);
+  }
+  return a;
+}
 
 // --- what kind of country ------------------------------------------------------------------------------------------------------
 
@@ -464,10 +561,11 @@ export function createSitePlace(scene, ctx) {
     mesh.renderOrder = 0.8;   // over the globe, its tiles (0.5 and up) and the day sky, with its own depth: the hills hide one another
     mesh.visible = false;
     mesh.scale.setScalar(site.spanUnits / site.spanM);
+    mesh.position.y = site.footY || 0;   // the ground at the model's foot
     // The model's outline, for its shadow: a copy that shares its shapes, all in one flat material.
     const cast = new THREE.Scene();
     const flat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, toneMapped: false });
-    const copy = site.obj.clone(true);
+    const copy = (site.shape || site.obj).clone(true);
     copy.position.set(0, 0, 0); copy.quaternion.identity(); copy.scale.setScalar(1); copy.visible = true;
     const drop = [];
     copy.traverse((n) => { if (n.userData.noReach || n.isLine || n.isPoints || n.isSprite) drop.push(n); else if (n.isMesh) n.material = flat; });
@@ -478,7 +576,7 @@ export function createSitePlace(scene, ctx) {
     const mid = _box.getCenter(new THREE.Vector3()), half = _box.getSize(new THREE.Vector3()).length() / 2 * 1.02;
     const eye = new THREE.OrthographicCamera(-half, half, half, -half, 0, half * 4);
     site.obj.add(mesh);
-    const g = { mesh, u, cast, flat, eye, mid, half, at: null, perUnit: site.spanM / site.spanUnits };
+    const g = { mesh, u, cast, flat, eye, mid, half, at: null, perUnit: site.spanM / site.spanUnits, footY: site.footY || 0 };
     site.obj.userData.siteGround = g;
     return g;
   }
@@ -504,7 +602,7 @@ export function createSitePlace(scene, ctx) {
     const e = g.eye.matrixWorld.elements, k = g.perUnit;
     g.u.uSx.value.set(e[0], e[1], e[2]);
     g.u.uSy.value.set(e[4], e[5], e[6]);
-    g.u.uSc.value.set(g.mid.x * k, g.mid.y * k, g.mid.z * k, g.half * k);
+    g.u.uSc.value.set(g.mid.x * k, (g.mid.y - g.footY) * k, g.mid.z * k, g.half * k);   // in the ground's own metres
     const back = r.getRenderTarget(), a = r.getClearAlpha(), auto = r.autoClear;
     r.getClearColor(_clear);
     r.setRenderTarget(target);
@@ -541,6 +639,7 @@ export function createSitePlace(scene, ctx) {
     if (!site || !site.obj.visible || !(site.spanM > 0) || !(site.spanUnits > 0) || !site.sun) { off(); return 0; }
     _q.copy(site.obj.quaternion).invert();
     _cam.copy(site.camera.position).sub(site.obj.position).applyQuaternion(_q).multiplyScalar(site.mPerUnit);
+    if (site.footY) _cam.y -= site.footY * site.spanM / site.spanUnits;   // from the ground, not from the model's middle
     _sun.copy(site.sun).normalize().applyQuaternion(_q);
     // The height over the ground under the camera: over the site's level and the Earth's fall away from it.
     const heightKm = (Math.hypot(_cam.x, _cam.y + R_M, _cam.z) - R_M) / 1000;
@@ -569,7 +668,8 @@ export function createSitePlace(scene, ctx) {
     if (last && last !== g) last.mesh.visible = false;
     last = g;
     if (!g) return k;
-    castShadow(g, _sun);
+    if (site.noShadow) { g.u.uSc.value.set(1e9, 1e9, 1e9, 1); drawnFor = null; }   // it has left the pad: its outline is not on it
+    else castShadow(g, _sun);
     const u = g.u, flat = Math.max(1e-3, Math.hypot(_sun.x, _sun.z)), day = aerialDaylight(Math.max(0, _sun.y));
     // The eye is open for the day as it is: a low Sun's ground is darker than noon's, by less than the light is.
     const open = 1 / (0.42 + 0.58 * Math.max(0, _sun.y));

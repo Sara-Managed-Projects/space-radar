@@ -1245,6 +1245,58 @@ maker’s renders; details estimated".
 
 **Credit line:**
 `3D model: built by Space Radar from Amazon's renders of the stowed satellite and the deployed layout drawn in a published brightness study (built from public references); every size is ours`
+### The families' third pass (2026-12-21, forge #174)
+
+Nine new files for SuperView Neo, PIESAT and the Jilin-1 Gaofen and Kuanfu families, built in code (`tools/flatbox-builder/`) from
+published masses and the operators' renditions. No dimensions are published for any of them, so every size is ours; each row in
+`registry/models.yaml` says so. Every picture was LOOKED AT ONLY; no picture is in any file. Each card says "shape built from
+published dimensions and pictures; details simplified".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `superview-neo1.glb` | China Siwei's SuperView Neo-1: a gold box, the telescope's gold barrel, two wings of two dark panels on struts | CAST's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/siwei-gaojing-1.htm>), looked at only; 540 kg | ours; facts quoted |
+| `superview-neo2.glb` | SuperView Neo-2, the radar craft: a long gold box on a flat radar antenna, one panel out of each end | CAST's rendition (<https://space.skyrocket.de/doc_sdat/siwei-gaojing-2.htm>), looked at only | ours; facts quoted |
+| `superview-neo3.glb` | SuperView Neo-3: a gold box with the telescope's black hood, one wing of three panels on a truss | CAST's rendition (<https://space.skyrocket.de/doc_sdat/siwei-gaojing-3.htm>), looked at only | ours; facts quoted |
+| `piesat-1a.glb` | PIESAT (Hongtu-1) master: a speckled box on a long X-band radar antenna, three panels a wing | GalaxySpace's rendition (<https://space.skyrocket.de/doc_sdat/piesat-1a.htm>), looked at only; about 320 kg | ours; facts quoted |
+| `piesat-1b.glb` | PIESAT auxiliary craft: as the master, two panels a wing | GalaxySpace's rendition (<https://space.skyrocket.de/doc_sdat/piesat-1b.htm>), looked at only; about 270 kg | ours; facts quoted |
+| `jilin1-gf03.glb` | Jilin-1 Gaofen-03 (3A and the 03D series): a gold-foil body, one panel on its face and one hinged out beside it | Chang Guang's rendition (<https://space.skyrocket.de/doc_sdat/jilin-1-gaofen-03a.htm>), looked at only; 42 kg | ours; facts quoted |
+| `jilin1-gf02.glb` | Jilin-1 Gaofen-02: a tall gold body, a raised ring on the top deck, one long panel a side | Chang Guang's rendition (<https://space.skyrocket.de/doc_sdat/jilin-1-gaofen-02a.htm>), looked at only; 230 kg | ours; facts quoted |
+| `jilin1-kuanfu01.glb` | Jilin-1 Kuanfu-01: a gold wedge body, a white band, four panels in an X round the top deck | Chang Guang's rendition (<https://space.skyrocket.de/doc_sdat/jilin-1-kuanfu-01.htm>), looked at only; about 1 250 kg | ours; facts quoted |
+| `jilin1-kuanfu02.glb` | Jilin-1 Kuanfu-02A and 02B: a yellow body, a white top block, two flat wings of two panels | Chang Guang's rendition (<https://space.skyrocket.de/doc_sdat/jilin-1-kuanfu-02.htm>), looked at only; about 230 kg | ours; facts quoted |
+
+**Credit line:**
+`3D model: built by Space Radar from public references (the operators' renditions, looked at only; published masses)`
+
+### The mega-constellations, second file: Qianfan (2026-12-21, internal #58)
+
+One new file for the 275 satellites of Qianfan (Thousand Sails), built in code (`tools/flatbox-builder/qianfan.py`). No size and
+no photograph is published: the layout is read off two frames of the maker's animation as Chinese television showed it (reprinted
+in a brightness study), the rest from published words; every size is ours. Every picture was LOOKED AT ONLY; no picture is in any
+file. The card says "shape built from published dimensions and the maker’s renders; details estimated".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `qianfan.glb` | Qianfan's flat-panel satellite: a long white plate with gold-wrapped units, two gimballed dishes at one end, one wing of four dark panels at the other | Figure 5 of Mallama and others, arXiv:2409.20432 (two frames of the television animation), looked at only, and its words; China in Space's report of the eighth group and Wikipedia's Qianfan page (words) (read 2026-12-21) | the shape is this project's |
+
+**Credit line:**
+`3D model: built by Space Radar from the maker's animation shown on Chinese television and published words (built from public references); every size is ours`
+
+### The mega-constellations, third to fifth files: Guowang by maker, illustrative (2026-12-21, internal #173)
+
+Three new files for the satellites of Guowang (China SatNet; HULIANWANG DIGUI in the catalogue), built in code
+(`tools/flatbox-builder/guowang_cast.py`, `guowang_secm.py`, `guowang_galaxy.py`, sharing `guowang.py`). NOBODY HAS PUBLISHED A
+PICTURE, A DRAWING OR A SIZE OF ANY GUOWANG SATELLITE, so these are ILLUSTRATIVE FORM-FACTOR shapes (`kind: illustrative`): the kind
+of satellite each maker builds, picked by launch from Gunter's Space Page's list of which maker's type each launch carried. The card
+says "the kind of thing, not this exact one". No picture was used.
+
+| File | What | What it was drawn from | Terms |
+|---|---|---|---|
+| `guowang-cast.glb` | Type 1 (CAST): a box with phased-array faces and two wings of three panels | Gunter's Space Page hwd-01 (the launches, the maker); a tracking site's unsourced 'a box-shaped body with two deployable solar panels', about 3 m by 1 m and 10 m across (KeepTrack) | ours, MIT; words read |
+| `guowang-secm.glb` | Type 2 (SECM): a flat plate with units on its Earth face and one wing of five panels | Gunter's Space Page hwd-04; the form of SECM's Qianfan plate (`qianfan.glb` above), larger | ours, MIT; words read |
+| `guowang-galaxy.glb` | Type 3 (Galaxy Space): a flat plate with a phased-array face and one thin flexible wing of 9 x 2.5 m | Gunter's Space Page hwd-07; Xinhua (2022-12-23) on Galaxy Space's stackable flat satellites with flexible wings, and Xinhua via People's Daily (2023-07-24) on its Lingxi-03's wing | ours, MIT; words read |
+
+**Credit line:**
+`Shapes are ours and illustrative: the kind of satellite each Guowang maker builds (built from public references); not these craft's look, which nobody has shown`
 
 ## 3b-9. Four more built from dimensions — MetOp, XMM-Newton, TerraSAR-X, StriX (2026-10-13)
 
@@ -1867,6 +1919,20 @@ launch photographs and logos), which each row says.
 | `iridium-next.glb` (50 KB) | Iridium NEXT (Thales Alenia Space ELiTeBus-1000): a gold-foil trapezoidal bus, a copper L-band phased-array face, two Ka feeder dishes on booms, four crosslink horns, a cluster of white horns, two wings of two panels, 9.4 m across | Iridium Satellite Communications' render (eoPortal, read 2026-12-10, looked at only) and the published sizes (launch mass 860 kg, 3.1 x 2.4 x 1.5 m, 9.4 m span); built from public references by Space Radar in Blender (tools/blender/iridium_next.py) | the sizes are facts; the render is looked at only and is not in the file |
 | `o3b-mpower.glb` (64 KB) | O3b mPOWER: a tall box with a black phased-array Earth face, white radiator sides with brackets, two gold discs on an end, white radiators on the back, and two four-panel wings on pairs of struts, 27 m tip to tip | J. McDowell, General Catalog of Artificial Space Objects (GCAT), <https://planet4589.org/space/gcat/>, CC BY 4.0, satcat.tsv of 2026-10-26 (read 2026-10-27); Gunter's Space Page, O3b mPOWER (<https://space.skyrocket.de/doc_sdat/o3b-mpower1.htm>, read 2026-10-27 and 2026-11-17, its render looked at only); Wikipedia, O3b mPOWER; "O3b mPower Satellite Model" by Blervis (<https://commons.wikimedia.org/wiki/File:O3b_mPower_Satellite_Model.jpg>), a photograph of a desk model, CC0 (read 2026-10-27). The face's elements and the panels' width are ours | numbers are facts (GCAT is CC BY 4.0, credited here); the render is looked at only and is not in the file |
 
+<!-- models-milcom-1: begin -->
+The military and government families' first pass (models-milcom, 21 Dec 2026): the SDA Tranche 1 Transport Layer by York, Lockheed Martin and Northrop Grumman, WorldView Legion, Strela-3, Rassvet-3 and two Globalstar generations: built in code (`tools/flatbox-builder/`) from published facts and pictures that were LOOKED AT ONLY; no picture and no mesh of anyone else's is in a file. `registry/models.yaml` has a row for each with what is published, what was read off pictures and what is ours, and the card says which of "published dimensions and pictures", "the maker's renders" or "illustrative" it is.
+
+| File | What | What it was drawn from | Terms |
+|---|---|---|---|
+| `sda-t1tl-york.glb` (62 KB) | SDA Tranche 1 Transport Layer (York LX-CLASS): an aluminium box with a 4 x 4 field of gold Link 16 towers on its Earth face, optical terminals, a Ka dish, one wing of three panels | York Space Systems' photographs of the T1TL stacks (Satellite Today 2025, The Defense Post and Spaceflight Now 2026; looked at only) and York's published LX-CLASS size; built from public references by Space Radar in code (tools/flatbox-builder/sda_t1tl_york.py) | sizes are facts; the photographs are looked at only and are not in the file |
+| `sda-t1tl-lockheed.glb` (72 KB) | SDA Tranche 1 Transport Layer (Lockheed Martin, Terran Orbital bus): a ribbed aluminium box, an Earth plate of six stepped cone antennas, optical terminals on top, two wings of four violet panels, 3.6 m (span from GCAT; proportions from the maker's render) | Lockheed Martin's clean-room photographs and Terran Orbital's render (looked at only); GCAT's mass; built from public references by Space Radar in code (tools/flatbox-builder/sda_t1tl_lockheed.py) | the pictures are looked at only and are not in the file |
+| `sda-t1tl-northrop.glb` (47 KB) | SDA Tranche 1 Transport Layer (Northrop Grumman): a gold and white box, four laser-terminal heads on its deck, a Ka dish, two wings of four panels, 11.7 m | Northrop Grumman's photographs of the flight craft (looked at only); Northrop Grumman's published stack figures; built from public references by Space Radar in code (tools/flatbox-builder/sda_t1tl_northrop.py) | the photographs are looked at only and are not in the file; the deployed wing is inferred |
+| `worldview-legion.glb` (47 KB) | WorldView Legion (Maxar 500-series bus): a tall white beta-cloth body, the telescope's black opening and its open cover at the Earth end, one wing of two panels on a boom | Maxar's clean-room photograph and 2024 rendering (looked at only); the L3Harris/Maxar data sheet's sizes; built from public references by Space Radar in code (tools/flatbox-builder/worldview_legion.py) | sizes are facts; the pictures are looked at only |
+| `strela-3.glb` (46 KB) | Strela-3: a cell-clad cylinder with a gold band, two striped conical spiral antennas at the Earth end, whips and a 4.3 m gravity-gradient boom, 7.0 m in all | ISS Reshetnev's rendering and a photograph of a Gonets-D1 model, both on Gunter's Space Page (looked at only); GCAT's sizes; built from public references by Space Radar in code (tools/flatbox-builder/strela_3.py) | sizes are facts; the pictures are looked at only |
+| `rassvet-3.glb` (45 KB) | Rassvet-3 (Bureau 1440): a flat white slab with one tall standing wing of eight panels, laser-terminal domes, a dish on an arm at each end | Bureau 1440's render and photographs (via Gunter's Space Page and RussianSpaceWeb; looked at only); published mass; built from public references by Space Radar in code (tools/flatbox-builder/rassvet_3.py) | no dimensions are published; the pictures are looked at only |
+| `globalstar-3.glb` (55 KB) | Globalstar replenishment (MDA, Rocket Lab bus): a gold and black box, a copper hexagonal array and a dark receive array on its Earth face, two wings of 2 x 2 panels, 6.1 m | MDA Space's photograph, SpaceX's deployment frame and Rocket Lab's render (looked at only); built from public references by Space Radar in code (tools/flatbox-builder/globalstar_3.py) | no dimensions are published; the pictures are looked at only |
+| `globalstar-1.glb` (52 KB) | Globalstar first generation (LS-400): a gold trapezoidal box, two hexagonal phased arrays on its Earth deck, white D-shaped frames holding two wings of four panels, 12 m | Starsem's 2007 launch kit (photographs and painting), Globalstar's painting via Gunter's Space Page and a Microwave Journal drawing (looked at only); published mass and GCAT's sizes; built from public references by Space Radar in code (tools/flatbox-builder/globalstar_1.py) | sizes are facts; the pictures are looked at only |
+<!-- models-milcom-1: end -->
 <!-- models-milcom-3: begin -->
 The military and government families' second COSMOS pass (models-milcom, 21 Dec 2026): EMKA, Plazma-A and Oko built from published facts and pictures, and six ILLUSTRATIVE form-factor models (Nivelir, SKRL-756, Nivelir-L on Karat-200, 14F166A and its subsatellite, Garpun) for craft whose look was never published, each labelled so on its card: built in code (`tools/flatbox-builder/`) from published facts and pictures that were LOOKED AT ONLY; no picture and no mesh of anyone else's is in a file. `registry/models.yaml` has a row for each with what is published, what was read off pictures and what is ours, and the card says which of "published dimensions and pictures", "the maker's renders" or "illustrative" it is.
 
@@ -2092,6 +2158,31 @@ none was traced, copied or shipped. Built from public references.
 **Credit lines:** `3D model: built by Space Radar from <maker>'s published dimensions and public pictures (built from public references)`,
 with United Launch Alliance, ArianeGroup and JAXA as the makers. None of them endorses this work.
 <!-- internal #409, batch 3: end -->
+
+<!-- models/cn-gov: begin -->
+## 3c-cn-gov. Chinese government, science and experimental satellites built in code (2026-12-21)
+
+Built by Space Radar in code (`tools/flatbox-builder/cn_*.py`) from published sizes (J. McDowell's GCAT, <https://planet4589.org/space/gcat/>,
+satcat.tsv of 2026-12-20, CC BY 4.0; Gunter's Space Page; the operators' pages) and public pictures, which were looked at only: none was
+traced, copied or shipped. Built from public references. Where nothing shows a craft, the file is its bus family's form and the card says
+"the kind of thing, not this exact one". No lettering, flag or logo is drawn.
+
+| File | What | From | Size |
+|---|---|---|---|
+| `fengyun-4.glb` | a tall gold box with a grey radiator side, the imager AGRI and the sounder GIIRS in black sun shields on the Earth face, the lightning imager's two gold barrels, two small dishes, ONE wing of three panels on a long arm and a long magnetometer boom | photographs or pictures, looked at only: FY-4A (NSMC, Introduction of FY-4); Feng Yun 4A, 4B (FY-4) (Gunter's Space Page) | 46 KB |
+| `fengyun-3e.glb` | FY-3E: SAST's 4.4 m FY-3 box in gold over a white lower module, WindRAD's gable of two slotted radar panels on a gold rotary base at the top of the Earth face, HIRAS-II and MERSI-LL boxes stepping out to the side, sounder drums, Sun instruments (X-EUVI, SIM-II), an open lattice on the back, GNOS patches, one four-panel wing on a truss | the maker's or operator's renders, looked at only: FY-3E satellite page and gallery (NSMC); Zhang et al., FY-3E presentation, ITSC-24 (2023); Yuan et al., FY-3E WindRAD instrument status (IOVWST 2023) | 61 KB |
+| `fengyun-3fh.glb` | FY-3F and FY-3H: SAST's 4.4 m FY-3 box in gold over a white lower module with round covers and cone thrusters, MERSI-3 and HIRAS-II boxes with shade plates stepping out to the side, sounder drums, the ozone/gas sounder box, the MWRI-2 drum with its white offset reflector on a tripod above the top end, one four-panel wing on a truss | the maker's or operator's renders, looked at only: FY-3F satellite page and gallery (NSMC); FY-3H satellite page and gallery (NSMC); FY-3D satellite page and gallery (NSMC) | 52 KB |
+| `fengyun-3g.glb` | FY-3G: a tall 5.2 m box in white and black blanket with blue patches and white radiators, the PMR's Ku slotted square array and Ka array on the Earth face, MERSI-RM and PMAI boxes, MWRI-RM's drum, tripod and gold offset reflector above the top end, the dark lower end with its adapter and cross, two wings of four panels | the maker's or operator's renders, looked at only: FY-3G satellite page and gallery (NSMC); Feng Yun 3G, 3I (Gunter's Space Page); GCAT satcat (J. McDowell), rows S56232 | 54 KB |
+| `haiyang-1b.glb` | HY-1B: a small CAST968 box in silver blanket with the ocean colour scanner's and coastal imager's dark windows on the Earth face, two wings of three blue panels with light frames on arms, red harness | the maker's or operator's renders, looked at only: HY 1A, 1B (Gunter's Space Page); GCAT satcat (J. McDowell), rows S31113 | 25 KB |
+| `haiyang-1c.glb` | HY-1C and HY-1D: a 1.4 m box in bright yellow-gold blanket with dark slot windows and a white calibration window, gold thruster bells on corner brackets, two wings of three dark panels with white lines | the maker's or operator's renders, looked at only: HY 1C, 1D (Gunter's Space Page); GCAT satcat (J. McDowell), rows S43609, S45721 | 26 KB |
+| `haiyang-2a.glb` | HY-2A and HY-2B: a gold-blanketed CAST968 box with the 1.4 m white altimeter dish, the rotating scatterometer dish on a pedestal, the radiometer's silver reflector on its drum, a calibration radiometer dish, DORIS's gold cylinder, a side boom, one wing of two panels on two struts | photographs or pictures, looked at only: 海洋卫星（1：3）.jpg (a 1:3 model of the HY-2 ocean satellite at an exhibition); HY 2A, 2B (Gunter's Space Page); HY-2A (HaiYang-2A), eoPortal | 39 KB |
+| `haiyang-2c.glb` | HY-2C, 2D and 2E: the HY-2 gold box with a stepped recess, the altimeter dish, the scatterometer dish on its pedestal, the calibration dish, DORIS cylinder and a GNSS patch plate in place of the radiometer, two wings of two grey panels with dark cell patches | the maker's or operator's renders, looked at only: HY 2C, ..., 2G (Gunter's Space Page); 海洋卫星（1：3）.jpg (a 1:3 model of the HY-2 ocean satellite at an exhibition); HY-2A (HaiYang-2A), eoPortal | 39 KB |
+| `haiyang-3a.glb` | HY-3A: a silver box with a gold Earth face carrying a stepped payload stack (gridded radiator faces, a side plate, a round-ended turret), feet at the far corners, two wings of three panels | the maker's or operator's renders, looked at only: HY 3A, 3B (Gunter's Space Page); GCAT satcat (J. McDowell), rows S58349 | 34 KB |
+| `haiyang-4.glb` | HY-4 01: a gold box with a Y of three light-blue lattice radiometer arms on the Earth face, a large curved blue-grey reflector with a yellow rim on an arm above one end, a grey side plate, one long wing of five panels | the maker's or operator's renders, looked at only: HY 4A (Gunter's Space Page); GCAT satcat (J. McDowell), rows S61936 | 44 KB |
+
+**Credit lines:** `3D model: built by Space Radar from published dimensions and public references`, naming each row's sources in
+`registry/models.yaml`. None of the operators or makers endorses this work.
+<!-- models/cn-gov: end -->
 
 <!-- 1.7.2 sts1: begin -->
 ## 3b-r171. Release 1.7.2: the Shuttle stack without its orbiter, and the orbiter with its doors and gear, for the STS-1 Moment, from NASA's own files (2026-11-03)
