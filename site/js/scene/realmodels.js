@@ -238,6 +238,8 @@ const familyByName = [];
 export function fillFamilyRoutes(table) {
   for (const [id, name, made, generic, packed, prefix, launches] of table.FAMILIES) {
     const entry = { colour: 'satellite', axes: 'app', file: `${id}.glb`, name, made };
+  for (const [id, name, made, generic, packed, stage] of table.FAMILIES.concat(table.STAGES || [])) {
+    const entry = { colour: stage ? 'rocket' : 'satellite', axes: 'app', file: `${id}.glb`, name, made, ...(stage && { build: 'stage', klass: ['rocket'] }) };
     if (generic) entry.generic = true;
     for (const n of unpackNorads(packed)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, n)) REAL_MODELS.norad[n] = entry;
     if (prefix) familyByName.push([prefix, launches ? new Set(launches.split(' ')) : null, entry]);
