@@ -51,6 +51,7 @@ FIELDS = (
     "class",
     "model",
     "model_names",
+    "model_as",
 )
 
 HEADER = """// GENERATED from registry/rockets.yaml by scripts/gen_rockets_js.py. Do not edit.
