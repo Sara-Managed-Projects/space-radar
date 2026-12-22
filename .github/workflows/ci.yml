@@ -908,6 +908,8 @@ jobs:
         run: node tests/test_small_bodies.mjs
       - name: Phoebe, Pallas and Phaethon wear their published shapes, routed by name from a table off the boot graph (models/layers-3)
         run: node tests/test_small_shapes.mjs
+      - name: Small worlds at their published three axes (models/layers-14)
+        run: node tests/test_small_worlds_l14.mjs
       - name: The selected small body alone gets a faint rim floor; the unselected stay albedo-dark (collection A1 follow-up)
         run: node tests/test_hero_lift.mjs
       - name: A fragment drawn as one kind of piece its parent would leave, tumbling (collection D1, debris)
@@ -920,6 +922,14 @@ jobs:
         run: node tests/test_stages_d4.mjs
       - name: The spent stages of collection D5 on their catalogue numbers matched by GCAT, each file at its row's length, no number on two family lists
         run: node tests/test_stages_d5.mjs
+      - name: The spent stages of collection D6 (the visual layer's rocket bodies and their siblings) on their catalogue numbers matched by GCAT, each file at its row's length, no number on two family lists
+        run: node tests/test_stages_d6.mjs
+      - name: The spent stages of collection D7 (every rocket body in orbit that still wore the generic stage) on their catalogue numbers matched by GCAT, the builds at their rows' lengths, the forms illustrative, FREGAT R/B 101574 on the Blok I, no number on two lists
+        run: node tests/test_stages_d7.mjs
+      - name: Five far craft of batch layers-2 (TGO, Euclid, Chandrayaan-2, Danuri, MMX) on their Horizons numbers, at their cited sizes, flown by their rows' laws
+        run: node tests/test_deepcraft_l2.mjs
+      - name: The spent stages of collection D8 (the liquid upper stages that wore the D7 size-class forms) on their own files at their rows' lengths, matched by GCAT, LIJIAN-2 R/B 101282 on the medium liquid form as its second stage, no number on two lists
+        run: node tests/test_stages_d8.mjs
       # Round three, package 5 (2026-10-07): the passport and the home's first line.
       - name: The passport, kept in this browser only (spec 0041, public #240)
         run: node tests/test_passport.mjs
@@ -1323,6 +1333,10 @@ jobs:
         run: node tests/test_family_routes.mjs
       - name: "the landers of batch layers-4: Huygens, Luna 9, 13, 23 and 24, Venera 7 and 13, VEGA and Beagle 2, each its own file under 20 000 triangles and 14 colours, worn by its sites and no other"
         run: node tests/test_landers_l4.mjs
+      - name: "the ground objects of batch layers-9: the Luna 17 and 21 landing stages, the Pioneer Venus Day Probe, Gagarin's Start and SLC-40, each its own file within its row's budget, worn by its rows and no other"
+        run: node tests/test_ground_l9.mjs
+      - name: "the launch pads of batch layers-12: LC-39A, SLC-41, SLC-4E and ELA-4 in their own files and Launch Library's SLC-40 and 31/6 in layers-9's, routed off the first visit; the 70 m dishes and Spirit say a published model of their own design"
+        run: node tests/test_pads_l12.mjs
       # 0079 c2: begin
       - name: "the Vostok models of the Moments: every part is its own named node at the origin its registry row gives, in a surface role, within its budget (internal spec 0079, #1051)"
         run: node tests/test_vostok_models.mjs

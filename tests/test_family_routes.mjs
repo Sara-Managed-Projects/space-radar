@@ -60,7 +60,9 @@ for (const fam of FAM.FAMILIES) {
   if (row) check(row.file === file, `${id}: the row's file is ${row.file}, not ${file}`);
   check(existsSync(join(ROOT, 'site/models', file)), `${id}: site/models/${file} is not on disc`);
   if (row && row.illustrative) {
-    check(how === 'form' && generic === 1 && typeof made.form === 'string', `${id}: an illustrative form says made 'form' (COPY.drawing.objectMade.form) and is generic`);
+    // an illustrative form of one unpictured craft says made 'form'; a generic form for a kind of satellite (smallsat-5) says no made at all, so the card says only
+    // "drawn as ... the kind of thing, not this exact one" (some of the craft it reaches have pictures we did not match)
+    check(generic === 1 && (how === null ? /^smallsat-/.test(id) : how === 'form' && typeof made.form === 'string'), `${id}: an illustrative form is generic and says made 'form' (one unpictured craft) or no made (a generic smallsat- form)`);
   } else {
     check(typeof made[how] === 'string', `${id}: made ${JSON.stringify(how)} is not one of the card's sentences`);
     if (row) check(made[how] === row.honesty, `${id}: made ${how} prints "${made[how]}", the row's honesty is "${row.honesty}"`);

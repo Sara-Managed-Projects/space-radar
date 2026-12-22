@@ -8558,5 +8558,11 @@ COPY.stageKey = {
 COPY.objectSeenLater = {
   "phoebe": "a forma foi construída a partir das imagens da Cassini no sobrevoo de junho de 2004; esta versão, simplificada aqui, mostra detalhes de poucos quilómetros e nada mais fino, e a parte que a Cassini não viu é do ajuste, não fotografada",
   "pallas": "a forma foi construída com imagens tiradas da Terra pela ótica adaptativa do Very Large Telescope e ajustada às suas variações de brilho: as grandes crateras veem-se, o detalhe mais fino não",
-  "convex": "a forma foi ajustada às suas variações de brilho ao girar, não fotografada: é um ajuste convexo, por isso nenhuma depressão que tenha é desenhada, e está à escala do seu tamanho medido"
+  "convex": "a forma foi ajustada às suas variações de brilho ao girar, não fotografada: é um ajuste convexo, por isso nenhuma depressão que tenha é desenhada, e está à escala do seu tamanho medido",
+  "apophis": "a forma foi ajustada às suas variações de brilho, não fotografada: um ajuste convexo, por isso nenhuma cavidade que tenha é desenhada. O Apophis rodopia, com dois períodos de cerca de 27,4 e 262 horas; aqui é desenhado parado, nos eixos do seu modelo",
+  "halley": "desenhado como um núcleo de cometa — o tipo de coisa, não este exemplar exato: as proporções são as do Halley, cerca de 15 por 8 por 8 km, e a forma é nossa. A forma própria do Halley, mapeada a partir das imagens da Giotto e das Vega de 1986, não é desenhada aqui",
+  "axes": "o seu tamanho e as suas proporções medidos, os três eixos como publicados; a superfície é nossa, assim como a direção para onde olha",
+  "axesProlate": "o seu tamanho e as suas proporções medidos: o comprimento e a largura como publicados, a espessura tomada igual à largura, como fez a medição; a superfície é nossa, assim como a direção para onde olha",
+  "axesLobes": "o seu tamanho e as suas proporções medidos, e os dois lóbulos que a New Horizons viu, com os seus tamanhos; a superfície é nossa, assim como o ponto onde os lóbulos se encontram e a direção para onde olha",
+  "oumuamua": "desenhado como uma rocha longa e fina, seis vezes mais comprida do que larga: a forma é deduzida de como a sua luz subia e descia ao girar, não foi vista. Pode ser um disco achatado, e tem entre 100 e 1000 m de comprimento; a superfície é nossa"
 };

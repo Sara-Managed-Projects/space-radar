@@ -13,6 +13,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { realModelFor, unpackNorads } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
 await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
 const { STAGES } = await import(pathToFileURL(join(ROOT, 'site/js/data/familyroutes.js')).href);
+// Collection D7's rows (models/layers-10, from the row of ariane1-h8 on) are held by tests/test_stages_d7.mjs; this test counts the rows before them.
+const D7_AT = STAGES.findIndex(([id]) => id === 'ariane1-h8');
+const BEFORE_D7 = D7_AT < 0 ? STAGES : STAGES.slice(0, D7_AT);
 const problems = [];
 /** The longest side of a .glb in metres: every node's scale times its mesh's position bounds (min/max of the accessor). */
 function glbLongest(path) {
@@ -76,10 +79,12 @@ const NAMES = { 'ariane5-esca': /^ARIANE 5 R\/B$/, 'dcss-4m': /^DELTA 4 R\/B$/, 
   'blok-dm': /^BLOCK DM-SL R\/B$/, 'breezem-core': /^BREEZE-KM R\/B$/ };
 let listed = 0;
 // collection D4's own files (models/layers-5) are held by tests/test_stages_d4.mjs, collection D5's (models/layers-6, with the Delta K on
-// delta2-stage) by tests/test_stages_d5.mjs
+// delta2-stage) by tests/test_stages_d5.mjs, collection D6's (models/layers-8) by tests/test_stages_d6.mjs
 const D4 = new Set(['electron-kick', 'ariane5-eps', 'pegasus-stage3', 'cz6a-stage2', 'cz8a-stage2', 'thor-ablestar',
-  'star48b-pamd', 'delta-p-stage', 'delta2-stage', 'altair-x258', 'fw4d', 'star37e', 'cz12-stage2']);
-for (const [id, , made, generic, packed, stage] of STAGES.filter(([id]) => !D4.has(id))) {
+  'star48b-pamd', 'delta-p-stage', 'delta2-stage', 'altair-x258', 'fw4d', 'star37e', 'cz12-stage2',
+  // collection D6's (models/layers-8) by tests/test_stages_d6.mjs; its Blok 2BL row on molniya-blok-l stays here
+  'ariane4-h10', 'agena-d', 'titan4-stage2', 'centaur-t', 'gslv-cus', 'lvm3-c25', 'soyuz-blok-i', 'soyuz2-blok-i']);
+for (const [id, , made, generic, packed, stage] of BEFORE_D7.filter(([id]) => !D4.has(id))) {
   check(stage === 1 && made === 'dimensions' && !generic && NAMES[id], `${id}: a stage row [id, name, 'dimensions', 0, numbers, 1]`);
   for (const n of unpackNorads(packed)) {
     listed++;

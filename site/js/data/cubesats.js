@@ -5,6 +5,24 @@
 
 /** Catalogue numbers by the CubeSat file that draws them, from McDowell's GCAT (registry/cubesats.yaml). */
 export const CUBESAT_NORADS = {
+"0.5u": [
+40045,
+40046,
+62395
+],
+"1.5p": [
+101101,
+101102
+],
+"1.5u": [
+40965,
+40966,
+41852,
+41853,
+60473,
+60474,
+60526
+],
 "12u": [
 44859,
 51287,
@@ -22,8 +40,22 @@ export const CUBESAT_NORADS = {
 67268,
 67285,
 67295,
+67556,
+67557,
 68423,
-68989
+68989,
+100911,
+100958
+],
+"12u-1pan": [
+68408
+],
+"12u-4pan": [
+58025,
+64559
+],
+"12u-sail": [
+60528
 ],
 "12u-wings": [
 48892,
@@ -43,7 +75,73 @@ export const CUBESAT_NORADS = {
 66774,
 69880,
 69924,
-69937
+69931,
+69937,
+100954,
+101067
+],
+"16u": [
+44408,
+44634,
+56372,
+56934,
+58259,
+58323,
+58336,
+58340,
+59098,
+59117,
+62388,
+64878,
+66771,
+67284,
+67293,
+68421,
+68428,
+68434,
+68628,
+68633,
+69932,
+69940,
+100950,
+101391
+],
+"16u-4pan": [
+59146,
+60471,
+64562,
+64565,
+64592,
+64840
+],
+"16u-wings": [
+51060,
+58321,
+62611,
+62612,
+62653,
+62671,
+64544,
+66756,
+67394,
+68409,
+69024,
+69903
+],
+"1p": [
+101092,
+101093,
+101095,
+101096,
+101097,
+101098,
+101103
+],
+"1p-ant": [
+66668,
+66669,
+66671,
+68446
 ],
 "1u": [
 27844,
@@ -53,6 +151,7 @@ export const CUBESAT_NORADS = {
 35932,
 35933,
 35935,
+36799,
 39417,
 39444,
 39446,
@@ -92,11 +191,13 @@ export const CUBESAT_NORADS = {
 63238,
 63239,
 66675,
+67263,
 67287,
 67290,
 67291,
 67685,
 67688,
+68419,
 68427,
 68437,
 68792,
@@ -109,7 +210,15 @@ export const CUBESAT_NORADS = {
 69799,
 69917,
 69920,
-69935
+69935,
+100080,
+100610,
+100893,
+101555,
+101556
+],
+"1u-sail": [
+68797
 ],
 "2u": [
 32785,
@@ -129,7 +238,16 @@ export const CUBESAT_NORADS = {
 64528,
 66657,
 68798,
-69794
+69794,
+100908
+],
+"2u-boom": [
+43784
+],
+"3p-wings": [
+58727,
+68475,
+68477
 ],
 "3u": [
 37224,
@@ -170,6 +288,7 @@ export const CUBESAT_NORADS = {
 55112,
 56996,
 57175,
+57176,
 57178,
 57180,
 57182,
@@ -178,12 +297,27 @@ export const CUBESAT_NORADS = {
 57187,
 57189,
 57191,
+57192,
+57193,
+57194,
 57195,
+57199,
+57201,
 57202,
 57203,
+57204,
+57208,
 57217,
 58334,
 58997,
+59066,
+59067,
+59068,
+59071,
+59776,
+59777,
+59778,
+59809,
 60209,
 60476,
 60530,
@@ -191,17 +325,36 @@ export const CUBESAT_NORADS = {
 60554,
 60555,
 60580,
+61737,
+61738,
+61739,
+61740,
+61741,
+61742,
+61743,
 61745,
 61746,
 61747,
 61749,
+61752,
+61758,
+61759,
 61763,
 61764,
+61771,
+61773,
+61778,
+61780,
 61784,
 61785,
+61786,
+61788,
+61789,
+61790,
 62616,
 62619,
 62684,
+63240,
 63242,
 63243,
 63489,
@@ -211,6 +364,7 @@ export const CUBESAT_NORADS = {
 64533,
 64535,
 64549,
+64564,
 64589,
 64875,
 64879,
@@ -245,6 +399,7 @@ export const CUBESAT_NORADS = {
 67683,
 68416,
 68417,
+68430,
 68431,
 68458,
 68478,
@@ -252,6 +407,7 @@ export const CUBESAT_NORADS = {
 68994,
 69000,
 69002,
+69009,
 69014,
 69015,
 69023,
@@ -259,12 +415,43 @@ export const CUBESAT_NORADS = {
 69872,
 69899,
 69906,
+69911,
 69912,
 69913,
 69914,
 69936,
 69938,
-69939
+69939,
+100081,
+100612,
+100892,
+100899,
+100909,
+100956,
+100957,
+101140,
+101392,
+101393,
+101394,
+101395
+],
+"3u-1pan": [
+40074
+],
+"3u-4pan": [
+39467,
+43820,
+58020,
+58989,
+60243,
+63216,
+69877
+],
+"3u-boom": [
+38764,
+52899,
+64558,
+67364
 ],
 "3u-wings": [
 41849,
@@ -420,7 +607,40 @@ export const CUBESAT_NORADS = {
 68492,
 68493,
 68627,
-69916
+69916,
+100938,
+100948,
+100970,
+101071,
+101072,
+101073,
+101074,
+101104,
+101105,
+101106,
+101108,
+101143,
+101195,
+101227,
+101287,
+101288,
+101289,
+101290,
+101357,
+101576
+],
+"4u": [
+64841,
+65403,
+66781,
+66782,
+66785,
+66787,
+68467
+],
+"4u-boom": [
+68498,
+68635
 ],
 "6u": [
 40037,
@@ -440,6 +660,8 @@ export const CUBESAT_NORADS = {
 52897,
 55011,
 56970,
+57188,
+57196,
 57197,
 58264,
 58276,
@@ -455,6 +677,7 @@ export const CUBESAT_NORADS = {
 61753,
 61754,
 61779,
+62688,
 62695,
 62703,
 62709,
@@ -477,6 +700,9 @@ export const CUBESAT_NORADS = {
 64555,
 64557,
 64561,
+66294,
+66297,
+66298,
 66679,
 66749,
 66757,
@@ -484,6 +710,7 @@ export const CUBESAT_NORADS = {
 66767,
 66770,
 66772,
+66777,
 66906,
 67289,
 67390,
@@ -498,11 +725,15 @@ export const CUBESAT_NORADS = {
 68444,
 68454,
 68456,
+68460,
 68468,
+68470,
 68471,
 68491,
 68505,
 68506,
+68629,
+68632,
 68634,
 69006,
 69016,
@@ -515,7 +746,39 @@ export const CUBESAT_NORADS = {
 69928,
 69930,
 69933,
-69934
+69934,
+100400,
+100611,
+100935,
+100942,
+100943,
+100951,
+101107,
+101134,
+101135,
+101388,
+101390,
+101398,
+101399
+],
+"6u-1pan": [
+59289,
+59290,
+59291
+],
+"6u-3pan": [
+43768,
+43808,
+49261,
+49262,
+67389,
+69022
+],
+"6u-4pan": [
+66650,
+66993,
+68429,
+68503
 ],
 "6u-wings": [
 42846,
@@ -537,6 +800,8 @@ export const CUBESAT_NORADS = {
 57387,
 57388,
 57389,
+58021,
+58022,
 58024,
 58258,
 58262,
@@ -584,6 +849,7 @@ export const CUBESAT_NORADS = {
 66683,
 66685,
 66693,
+67069,
 67369,
 67386,
 67398,
@@ -591,10 +857,282 @@ export const CUBESAT_NORADS = {
 68482,
 68487,
 68501,
+68980,
+68990,
 69506,
 69888,
 69897,
 69900,
-69929
+69929,
+100888,
+100890,
+100891,
+100915,
+100926,
+100944,
+100945,
+100952,
+101116,
+101132,
+101133,
+101141
+],
+"8u": [
+59107,
+59108,
+59175,
+60551,
+60553,
+62401,
+62654,
+62682,
+64550,
+66672,
+66674,
+66741,
+66766,
+67283,
+68422,
+68474,
+68481,
+68507,
+68836,
+68988,
+68998,
+68999,
+69001,
+69007,
+69020,
+69021,
+69504,
+69874,
+69875,
+69881,
+69896,
+69902,
+69907,
+69927,
+100000,
+100139,
+100529,
+100642,
+100885,
+100887,
+100916,
+101396,
+101397
+],
+"8u-1pan": [
+62610,
+100932
+],
+"8u-4pan": [
+68472
+],
+"8u-wings": [
+63235,
+63351,
+63352,
+63353,
+63354,
+63355,
+63356,
+63357,
+63358,
+64624
 ]
+};
+
+/** Of those, the numbers whose form or shape GCAT marks with its own `?` (the card says the form is uncertain). */
+export const CUBESAT_DOUBT = [
+57176,
+57188,
+57192,
+57193,
+57194,
+57196,
+57199,
+57201,
+57204,
+57208,
+58989,
+59066,
+59067,
+59068,
+59071,
+59289,
+59290,
+59291,
+59776,
+59777,
+59778,
+59809,
+61737,
+61738,
+61739,
+61740,
+61741,
+61742,
+61743,
+61752,
+61758,
+61759,
+61771,
+61773,
+61778,
+61780,
+61786,
+61788,
+61789,
+61790,
+63240,
+64564,
+66294,
+66297,
+66298,
+66777,
+67069,
+67263,
+67556,
+67557,
+68419,
+68430,
+68470,
+68629,
+68632,
+69009,
+100081,
+100911,
+100951,
+101067,
+101116,
+101141,
+101390,
+101398,
+101399
+];
+
+/** Of those, the 6U XL and 12U XL craft, drawn as the 6U or 12U body (the XL's extra volume depends on the dispenser and is not drawn). */
+export const CUBESAT_XL = [
+58021,
+58022,
+62688,
+68460,
+68980,
+68990,
+69931
+];
+
+/** The forms beyond the 1U-12U set: [the far view's build, the card's name]; realmodels.js makes their entries (file cubesat-<form>.glb). */
+export const CUBESAT_FORMS = {
+"0.5u": [
+"cubesat-1u",
+"a 0.5U CubeSat form"
+],
+"1.5u": [
+"cubesat-1u",
+"a standard 1.5U CubeSat form"
+],
+"4u": [
+"cubesat",
+"a 4U CubeSat form"
+],
+"8u": [
+"cubesat-6u",
+"an 8U CubeSat form"
+],
+"8u-wings": [
+"cubesat-6u",
+"an 8U CubeSat form with two deployed panels"
+],
+"16u": [
+"cubesat-6u",
+"a 16U CubeSat form"
+],
+"16u-wings": [
+"cubesat-6u",
+"a 16U CubeSat form with two deployed panels"
+],
+"1p": [
+"cubesat-1u",
+"a 1P PocketQube form"
+],
+"1p-ant": [
+"cubesat-1u",
+"a 1P PocketQube form with two antennas"
+],
+"1.5p": [
+"cubesat-1u",
+"a 1.5P PocketQube form"
+],
+"3p-wings": [
+"cubesat-1u",
+"a 3P PocketQube form with two deployed panels"
+],
+"3u-4pan": [
+"cubesat",
+"a 3U CubeSat form with four deployed panels"
+],
+"6u-4pan": [
+"cubesat-6u",
+"a 6U CubeSat form with four deployed panels"
+],
+"8u-4pan": [
+"cubesat-6u",
+"an 8U CubeSat form with four deployed panels"
+],
+"12u-4pan": [
+"cubesat-6u",
+"a 12U CubeSat form with four deployed panels"
+],
+"16u-4pan": [
+"cubesat-6u",
+"a 16U CubeSat form with four deployed panels"
+],
+"6u-3pan": [
+"cubesat-6u",
+"a 6U CubeSat form with three deployed panels"
+],
+"3u-1pan": [
+"cubesat",
+"a 3U CubeSat form with one deployed panel"
+],
+"6u-1pan": [
+"cubesat-6u",
+"a 6U CubeSat form with one deployed panel"
+],
+"8u-1pan": [
+"cubesat-6u",
+"an 8U CubeSat form with one deployed panel"
+],
+"12u-1pan": [
+"cubesat-6u",
+"a 12U CubeSat form with one deployed panel"
+],
+"2u-boom": [
+"cubesat-1u",
+"a 2U CubeSat form with a deployed boom"
+],
+"3u-boom": [
+"cubesat",
+"a 3U CubeSat form with a deployed boom"
+],
+"4u-boom": [
+"cubesat",
+"a 4U CubeSat form with a deployed boom"
+],
+"1u-sail": [
+"cubesat-1u",
+"a 1U CubeSat form with a drag sail"
+],
+"12u-sail": [
+"cubesat-6u",
+"a 12U CubeSat form with a drag sail"
+]
+};
+
+/** What a card adds for a number in CUBESAT_DOUBT or CUBESAT_XL. */
+export const CUBESAT_NOTES = {
+"doubt": " (GCAT marks the form uncertain)",
+"xl": " (an XL craft: the extra volume is not drawn)"
 };

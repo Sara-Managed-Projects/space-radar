@@ -408,7 +408,7 @@ def build_fittings(st):
         p = az(a, 0.76, 0.19)
         t = V(-math.sin(math.radians(a)), 0, math.cos(math.radians(a)))
         st.add("probe", "body", STEEL, frustum(p - t * ln / 2, p + t * ln / 2, 0.034, 0.034, 12, caps=True))
-        st.add("probe-band", "body", STEEL_D, frustum(p - t * 0.05, p - t * 0.035, 0.037, 0.037, 12, caps=True))
+        st.add("probe-band", "body", STEEL_D, frustum(p - t * 0.05, p - t * 0.035, 0.040, 0.040, 12, caps=True))  # 6 mm proud of the probe
         st.add("probe-end", "body", BLACK, frustum(p + t * ln / 2, p + t * (ln / 2 + 0.012), 0.022, 0.022, 10, caps=True))
     # cable run: a black wire from the shell down to the ring, with a spring
     st.add("cable", "body", CABLE, tube([az(20, 0.55, 0.9), az(20, 0.62, 0.7), az(18, 0.72, 0.4), az(16, 0.78, 0.17)], 0.0075, 5))
@@ -418,10 +418,55 @@ def build_fittings(st):
         parts.append(lib.sphere(az(20, 0.64, 0.30) + V(0.012 * math.cos(a0), 0.012 * k * 0.5 - 0.03, 0.012 * math.sin(a0)), 0.011, 3, 6))
     st.add("spring", "body", STEEL_D, merge(parts))
     # the two small grey sensors on the ring's flange, by the left lamps (a flat plate with a dark window)
-    st.add("sensor-plate", "body", CREAM_D, box(tuple(az(150, 0.78, 0.160)), (0.12, 0.012, 0.09), frame_at(150)))
-    st.add("sensor-window", "body", BLACK, box(tuple(az(150, 0.78, 0.168)), (0.06, 0.005, 0.045), frame_at(150)))
+    # (sunk 6 mm into the flange, so its underside is not on the leg shoe's underside; the window 5 mm proud of it)
+    st.add("sensor-plate", "body", CREAM_D, box(tuple(az(150, 0.78, 0.152)), (0.12, 0.012, 0.09), frame_at(150)))
+    st.add("sensor-window", "body", BLACK, box(tuple(az(150, 0.78, 0.161)), (0.06, 0.005, 0.045), frame_at(150)))
     # the underside bottle: a small cream bottle under the shell (the ring's other face)
     st.add("bottle", "body", CREAM_L, lib.sphere(az(95, 0.74, 0.20), 0.045, 5, 12))
+
+
+def unfight(st):
+    """No coplanar faces (the 'No coplanar layers' rule, 21 Dec): some of the parts above lie on another part's surface, so
+    here they are drawn standing proud of it instead (batch layers-4 for venera13.py; batch layers-7 for venera-9 itself):
+      * the cream face of the drag plate, a disc laid on the plate's top: now a ring 6 mm proud, with its own edges;
+      * the copper-brown ribs of the cylinder, whose outer faces lay against the spiral band: set 2.5 cm in, under it;
+      * the plate's cream boxes, the legs' bolts, the cameras' glass and the gauge eyes' centres, which ended on a face of the
+        part they stand on: each now reaches 5 mm or more into or past it."""
+    # and the small parts that ended on a face of another: drawn again, each reaching 5 mm or more past that face
+    eyes = [p for p in st.m.parts if p[0] == "eye-centre"]
+    keep = [p for p in st.m.parts if p[0] not in ("disc-face", "cyl-ribs", "face-box", "leg-bolts", "cam-glass", "eye-centre")]
+    st.m.parts = keep
+    n40 = out(40)
+    for e in eyes:
+        p = np.asarray(e[3][0]).mean(axis=0) - n40 * 0.012
+        st.add("eye-centre", "body", BLACK, frustum(p + n40 * 0.011, p + n40 * 0.018, 0.013, 0.013, 12, caps=True))
+    for a in (172, 352):
+        n = out(a)
+        base = az(a, 0.93, Y_DISC + 0.04)
+        st.add("cam-glass", "body", BLACK, frustum(base + V(0, 0.07, 0) + n * 0.100, base + V(0, 0.07, 0) + n * 0.111, 0.026, 0.026, 12, caps=True))
+    for a, r in ((60, 0.58), (238, 0.60), (300, 0.56)):
+        st.add("face-box", "body", CREAM_D, box(tuple(az(a, r, Y_DISC + 0.065)), (0.11, 0.07, 0.09), frame_at(a)))
+    bolts = []
+    for k in range(18):
+        foot = az(20.0 * k + 10.0, 0.775, 0.156)
+        bolts.append(frustum(foot + V(0, 0.020, 0), foot + V(0, 0.040, 0), 0.016, 0.014, 8, caps=True))
+    st.add("leg-bolts", "body", BRASS, merge(bolts))
+    y0, y1 = Y_DISC + 0.040, Y_DISC + 0.046
+    st.add("disc-face", "body", CREAM_L, lib.lathe((0, 0, 0), (0, 1, 0), [(y0, 0.43), (y1, 0.43), (y1, 0.72), (y0, 0.72)], SEG))  # (y, r) pairs
+    parts = []
+    for k in range(10):
+        a = 36.0 * k + 8
+        c = az(a, R_CYL - 0.035, (Y_CYL0 + Y_CYL1) / 2)
+        parts.append(box(tuple(c), (0.075, Y_CYL1 - Y_CYL0 - 0.05, 0.045), frame_at(a)))
+    st.add("cyl-ribs", "body", BROWN, merge(parts))
+
+
+def proud_pipe_mouths(st):
+    """At 72 segments the belt rib's faces come within 3 mm of the pipe mouths' ends: the mouths are drawn again reaching 6 mm
+    farther out (venera13.py draws the rib at 48 segments, where they were clear, and keeps the shorter mouths)."""
+    st.m.parts = [p for p in st.m.parts if p[0] != "pipe-mouth"]
+    for aa in (352, 12):
+        st.add("pipe-mouth", "body", BLACK, frustum(az(aa, 0.535, 0.93) - out(aa) * 0.03, az(aa, 0.535, 0.93) + out(aa) * 0.014, 0.028, 0.028, 10, caps=True))
 
 
 def build_vehicle():
@@ -432,6 +477,8 @@ def build_vehicle():
     build_neck(st)
     build_disc(st)
     build_cylinder(st)
+    unfight(st)
+    proud_pipe_mouths(st)
     build_fittings(st)
     veh = Vehicle("venera-9")
     veh.add("venera-9", st, (0.0, 0.85, 0.0))

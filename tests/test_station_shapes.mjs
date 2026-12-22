@@ -89,8 +89,9 @@ check(realModelFor({ id: 'sl-ir', name: 'IRIDIUM 167', klass: 'satellite', layer
 for (const [id, name] of [[40482, 'MMS 1'], [40483, 'MMS 2'], [40484, 'MMS 3'], [40485, 'MMS 4']]) {
   check(realModelFor({ id: `m-${id}`, name, klass: 'satellite', layer: 'active', meta: { noradId: id } })?.file === 'mms.glb', `${name} gets the MMS model by id`);
 }
-check(realModelFor({ id: 'm-elara', name: 'ELARASAT MMS-1', klass: 'satellite', layer: 'active', meta: { noradId: 64539 } }) === null,
-  'ELARASAT MMS-1 is not NASA\'s MMS and gets no model');
+// (merge train batch 8: with the family routes awaited above, smallsat-5's GCAT-generic box reaches 64539, so the check is that it is not MMS.)
+check(realModelFor({ id: 'm-elara', name: 'ELARASAT MMS-1', klass: 'satellite', layer: 'active', meta: { noradId: 64539 } })?.file !== 'mms.glb',
+  'ELARASAT MMS-1 is not NASA\'s MMS and does not get its model');
 // The navigation satellites: 130 by name, 29 GLONASS by id, and the thirteen that must NOT match.
 { const o = modelFor('satellite', 'navigation'); check(!o.userData.generic && tris(o) <= budgetOf('satellite-navigation') && Math.abs(o.userData.realSizeM - 13) < 0.01, `navigation builds inside budget at Galileo's 13 m span (${tris(o)} tris)`); disposeModels(o); }
 for (const n of ['BEIDOU-3 M1', 'GSAT0210 (GALILEO 15)', 'GPS BIIR-5  (PRN 22)', 'NAVSTAR 81 (USA 319)', 'IRNSS-1A', 'QZS-2 (QZSS/PRN 194)']) {
@@ -221,15 +222,16 @@ for (const n of ['CAPELLA-11 (ACADIA-1)', 'UMBRA-07', 'QPS-SAR-5 (TSUKUYOMI-I)',
   check(e?.build === 'starlink-v1', 'and it gets the Starlink its name says it is');
 }
 { const o = modelFor('satellite', 'spacemobile'); check(!o.userData.generic && tris(o) <= budgetOf('satellite-spacemobile') && Math.abs(o.userData.realSizeM - 8.02) < 0.01, `spacemobile builds inside budget at 8.02 m (${tris(o)} tris)`); disposeModels(o); }
-// The nine live catalogue names as of 2026-09-12, and the two things that must NOT take the shape.
+// The nine live catalogue names as of 2026-09-12, and the two things that must NOT take the shape. The numbers are made up and on no
+// list of data/familyroutes.js (12 and 16, used before, are Vanguard R/B on collection D7's lists).
 for (const n of ['SPACEMOBILE-001', 'SPACEMOBILE-006', 'SPACEMOBILE-010']) {
-  check(realModelFor({ id: `sm-${n}`, name: n, klass: 'satellite', layer: 'visual', meta: { noradId: 16 } })?.build === 'spacemobile', `${n} gets the BlueBird shape`);
+  check(realModelFor({ id: `sm-${n}`, name: n, klass: 'satellite', layer: 'visual', meta: { noradId: 99990 } })?.build === 'spacemobile', `${n} gets the BlueBird shape`);
 }
 check(debrisShape(realModelFor({ id: 'smd', name: 'SPACEMOBILE-001 DEB', klass: 'debris', layer: 'active', meta: { noradId: 17 } })), 'SpaceMobile debris keeps the debris shape');
 check(realModelFor({ id: 'smr', name: 'FALCON 9 R/B', klass: 'rocket', layer: 'visual', meta: { noradId: 18 } })?.build === 'stage', 'the BlueBird launcher stage stays a rocket body');
 check(debrisShape(realModelFor({ id: 'i2', name: 'IRIDIUM 33 DEB', klass: 'debris', layer: 'active', meta: { noradId: 15 } })), 'Iridium 33 debris keeps the debris shape');
 check(realModelFor({ id: 'd1', name: 'CREW DRAGON 12', klass: 'satellite', layer: 'stations', meta: { noradId: 11 } })?.build === 'dragon', 'a Crew Dragon gets its shape');
-check(realModelFor({ id: 'd2', name: 'DRAGON CRS-33', klass: 'satellite', layer: 'stations', meta: { noradId: 12 } })?.build === 'dragon-cargo', 'a cargo Dragon gets its own shape, without the crew vehicle\'s pods and fins');
+check(realModelFor({ id: 'd2', name: 'DRAGON CRS-33', klass: 'satellite', layer: 'stations', meta: { noradId: 99991 } })?.build === 'dragon-cargo', 'a cargo Dragon gets its own shape, without the crew vehicle\'s pods and fins');
 check(realModelFor({ id: 's6', name: 'SENTINEL-6A', klass: 'satellite', layer: 'notable', meta: { noradId: 46984 } })?.file === 'sentinel6.glb', 'Sentinel-6A gets its own file by id');
 check(realModelFor({ id: 'oco', name: 'OCO 2', klass: 'satellite', layer: 'active', meta: { noradId: 21 } })?.file === 'oco2.glb', 'OCO 2 gets its model by name');
 check(debrisShape(realModelFor({ id: 'ocod', name: 'OCO 2 DEB', klass: 'debris', layer: 'active', meta: { noradId: 22 } })), 'OCO 2 debris keeps the debris shape');
@@ -635,11 +637,15 @@ check(realModelFor({ id: 'y', name: 'SOYUZ-MS 28', klass: 'satellite', layer: 's
     // 2026-10-20, release 1.3.0 W1-b (public #1085, #1087, #1088): the last three generic probes, built here from published dimensions.
     'deep-mars-express': 'mars-express.glb', 'deep-hayabusa2': 'hayabusa2.glb', 'deep-hope': 'hope.glb',
     // 0077 W1-b: end
+    // 2026-12-21, batch layers-2 (internal #119, #121): NASA's own TGO, and four built here from published dimensions,
+    // routed by Horizons number from scene/sourcedtables.js.
+    'deep-tgo': 'tgo.glb', 'deep-euclid': 'euclid.glb', 'deep-chandrayaan-2': 'chandrayaan2-orbiter.glb', 'deep-danuri': 'danuri.glb', 'deep-mmx': 'mmx.glb',
   };
   // The 2026-09-22 twelve, less those above: generic on purpose, and never another craft's shape.
   // 2026-11-14 (internal #112): Euclid has a record and a path but no model yet (its model is internal #119: an agency model with a clear licence, or a photo-matched build).
   // 2026-12-02 (internal #112): TGO, Chandrayaan-2, Danuri and MMX likewise: no official or photo-matched model ships yet (TGO's is internal #121).
-  const generic = new Set(['deep-euclid', 'deep-tgo', 'deep-chandrayaan-2', 'deep-danuri', 'deep-mmx']);
+  // 2026-12-21: all five now have their own (batch layers-2, above); the set stays for the next craft that arrives without one.
+  const generic = new Set([]);
   for (const r of rows) {
     const e = realModelFor(r);
     const got = e && e.file ? e.file : e && e.build ? `build:${e.build}` : null;

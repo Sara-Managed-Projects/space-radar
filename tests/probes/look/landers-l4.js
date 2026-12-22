@@ -1,11 +1,13 @@
 // landers-l4: THE LANDERS OF BATCH LAYERS-4 (Huygens, Luna 9, 13, 23 and 24, Venera 7 and 13, the VEGA landers, Beagle 2;
 // built in tools/lander-builder/ and tools/venera-builder/): a contact sheet per file, drawn by the app's own loader and look into a canvas laid over the page, four
 // sides (azimuth 30, 120, 210, 300) and two close-ups of the body.
-//   gh workflow run look.yml --ref <branch> -f probe=landers-l4 -f ref=<branch> -f width=1600 -f height=1000
+//   gh workflow run look.yml --ref <branch> -f probe=landers-l4 -f ref=<branch> -f width=1600 -f height=1000 [-f subject=venera-9_luna-16]
 look.probe = 'landers-l4';
 const out = { sheets: [], problems: [] };
 const urlOf = (path) => new URL(path, document.baseURI).href;
-const MODELS = ['huygens', 'luna-9', 'luna-13', 'luna-24', 'luna-23', 'venera-7', 'venera-13', 'vega', 'beagle-2'];
+// `-f subject=venera-9_luna-16` (any model files' names joined by an underscore): those files instead (batch layers-7).
+const PICK = (new URLSearchParams(location.search).get('lookSubject') || '').split('_').filter((s) => /^[a-z0-9-]+$/.test(s));
+const MODELS = PICK.length ? PICK : ['huygens', 'luna-9', 'luna-13', 'luna-24', 'luna-23', 'venera-7', 'venera-13', 'vega', 'beagle-2'];
 const COLOUR = {};
 {
   try {

@@ -21,6 +21,9 @@ version: 1
 # row of this file below says the same with the same two keys. Such a row is drawn, not only marked (data/smalllists.js).
 nssdca_models:
   moon-luna-9: {model: luna-9, model_name: "the Luna 9 landing capsule, its petals open"}
+  # layers-9 (2026-12-22): the Ye-8 landing stages Lunokhod 1 and 2 drove off (registry/models.yaml `luna-17`); the rovers are rows of registry/sites.yaml, where each stopped.
+  moon-luna-17: {model: luna-17, model_name: "Luna 17's landing stage, Lunokhod 1 gone and both pairs of ramps drawn down (that both went down is not known)"}
+  moon-luna-21: {model: luna-17, model_name: "Luna 21's landing stage, of Luna 17's design, Lunokhod 2 gone and both pairs of ramps drawn down (that both went down is not known)"}
 
 references:
   nssdca-moon:
@@ -87,7 +90,7 @@ sites:
   - {id: vega-2, display: "VEGA 2 lander", world: venus, lat: -7.14, lon: 177.67, kind: landing, date: 1985-06-15, approx_deg: 2, source: wikipedia-geodata, model: vega, model_name: "the VEGA 2 lander, of VEGA 1's design", aliases: ["Vega 2"], doing: "Landed four days after VEGA 1 and analysed the soil. Two figures for the place, two degrees apart, are in print."}
   - {id: pioneer-venus-large, display: "Pioneer Venus Large Probe, entry", world: venus, lat: 4.4, lon: 304, kind: descent, date: 1978-12-09, approx_deg: 1, source: wikipedia-geodata, doing: "The big probe of Pioneer Venus, 315 kg, sent data all the way down through the air; it was not built to land."}
   - {id: pioneer-venus-north, display: "Pioneer Venus North Probe, entry", world: venus, lat: 59.3, lon: 4.8, kind: descent, date: 1978-12-09, approx_deg: 1, source: wikipedia-geodata, doing: "A small probe sent into the high northern air of Venus, one of four dropped on one day."}
-  - {id: pioneer-venus-day, display: "Pioneer Venus Day Probe, landing", world: venus, lat: -31.3, lon: 317, kind: landing, date: 1978-12-09, approx_deg: 1, source: wikipedia-geodata, doing: "Not built to land, it kept sending for more than an hour after it hit the ground."}
+  - {id: pioneer-venus-day, display: "Pioneer Venus Day Probe, landing", world: venus, lat: -31.3, lon: 317, kind: landing, date: 1978-12-09, approx_deg: 1, source: wikipedia-geodata, model: pioneer-venus-small, model_name: "the Pioneer Venus Day Probe, drawn upright on its heat shield's nose as it fell (how it came to rest is not known)", doing: "Not built to land, it kept sending for more than an hour after it hit the ground."}
   - {id: pioneer-venus-night, display: "Pioneer Venus Night Probe, entry", world: venus, lat: -28.7, lon: 56.7, kind: descent, date: 1978-12-09, approx_deg: 1, source: wikipedia-geodata, doing: "A small probe sent into the night side of Venus. Like the others except the Day Probe, it was not built to survive the ground."}
 
   # --- Mars: crashes and lost landers the sites.yaml rows do not have ---------------------------------------------------------------

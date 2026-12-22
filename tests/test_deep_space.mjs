@@ -704,7 +704,9 @@ function horizonsText(t0Ms, r, v) {
 // spacecraft, STEREO-A and LRO are published under their own names. A model of the craft itself is
 // not borrowing, so they leave this loop and are held to the opposite claim below it.
 // 2026-10-15, batch eleven (public #1075): Europa Clipper wears NASA's own model of itself.
-const OWN_MODEL = { 'deep-osiris-apex': 'osiris-rex.glb', 'deep-stereo-a': 'stereo.glb', 'deep-lro': 'lro.glb', 'deep-europa-clipper': 'europa-clipper.glb' };
+const OWN_MODEL = { 'deep-osiris-apex': 'osiris-rex.glb', 'deep-stereo-a': 'stereo.glb', 'deep-lro': 'lro.glb', 'deep-europa-clipper': 'europa-clipper.glb',
+  // 2026-12-21, batch layers-2: the ExoMars TGO wears NASA's own model of itself (routed from scene/sourcedtables.js).
+  'deep-tgo': 'tgo.glb' };
 for (const [id, file] of Object.entries(OWN_MODEL)) {
   const rec = byId.get(id);
   const entry = realModelFor(rec);
@@ -731,6 +733,17 @@ for (const [id, [file, name]] of Object.entries(MADE_HERE)) {
   check(typeof line === 'string' && line.startsWith(`drawn as ${name}`) && line.includes('shape built from published dimensions') && !line.includes('a published model') && !line.includes('generic'),
     `${id}: the card says it is drawn as ${name}, built from published dimensions: ${line}`);
 }
+// 2026-12-21, batch layers-2: four more built here, routed from scene/sourcedtables.js. Their rows carry an `attitude:`, so the
+// frame comes from data/modelframes.js and the route does not say axes: 'app' (tests/test_attitude.mjs: one or the other).
+for (const [id, [file, name]] of Object.entries({ 'deep-euclid': ['euclid.glb', 'Euclid'], 'deep-chandrayaan-2': ['chandrayaan2-orbiter.glb', 'Chandrayaan-2 orbiter'],
+  'deep-danuri': ['danuri.glb', 'Danuri (KPLO)'], 'deep-mmx': ['mmx.glb', 'MMX (Martian Moons eXploration)'] })) {
+  const rec = byId.get(id);
+  const entry = realModelFor(rec);
+  check(entry && entry.file === file && entry.made === 'dimensions' && !entry.axes && !entry.generic && !entry.build, `${id} is drawn with ${file}, built here, its frame from its row: ${JSON.stringify(entry)}`);
+  const line = drawingLine(rec);
+  check(typeof line === 'string' && line.startsWith(`drawn as ${name}`) && line.includes('shape built from published dimensions') && !line.includes('generic'),
+    `${id}: the card says it is drawn as ${name}, built from published dimensions: ${line}`);
+}
 // 0077 W1-b: begin
 // Gaia (public #1086): built here too, and the one built file that keeps a procedural build, as JWST's does: buildGaia is what
 // is drawn while gaia.glb is in flight. The card says it is drawn as Gaia, built from published dimensions.
@@ -743,7 +756,7 @@ for (const [id, [file, name]] of Object.entries(MADE_HERE)) {
     `deep-gaia: the card says it is drawn as Gaia, built from published dimensions: ${line}`);
 }
 // 0077 W1-b: end
-for (const id of [...ADDED.filter((x) => x !== 'deep-gaia'), 'deep-mars-express', 'deep-lro', ...ADDED_ROUND].filter((x) => !OWN_MODEL[x] && !MADE_HERE[x])) {
+for (const id of [...ADDED.filter((x) => x !== 'deep-gaia'), 'deep-mars-express', 'deep-lro', ...ADDED_ROUND].filter((x) => !OWN_MODEL[x] && !MADE_HERE[x] && !['deep-euclid', 'deep-chandrayaan-2', 'deep-danuri', 'deep-mmx'].includes(x))) {
   const rec = byId.get(id);
   // No model of its own in the repository, so the generic probe -- and the card says so. (Gaia,
   // in the osculating table since 2026-09-22, keeps the one scene/models.js builds for it.)

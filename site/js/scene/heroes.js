@@ -980,10 +980,12 @@ export function createHeroes(scene, ctx) {
         }));
       });
     };
-    if (early && early.file) upgradeTo(early);
+    // layers-12: a Launch Library pad waits for that table too (data/familyroutes.js PADS): its own file or, if it has none, the class's.
+    const padWait = !familyRoutesIn() && record.meta && record.meta.ll2Id != null;
+    if (early && early.file && !padWait) upgradeTo(early);
     // models/cn-gov: a satellite routed by its family's number (data/familyroutes.js) is not routed until that table is here, and it is
     // fetched by the first close-up that might need it, never at boot: the shape above shows until then, and the file swaps in as any does.
-    else if (!familyRoutesIn() && record.meta && record.meta.noradId) wantFamilyRoutes().then(() => { const r = live.get(record.id) === entry && !entry.upgrading && realModelFor(record); if (r && r.file) upgradeTo(r); });
+    else if (!familyRoutesIn() && record.meta && (record.meta.noradId || padWait)) wantFamilyRoutes().then(() => { const r = live.get(record.id) === entry && !entry.upgrading && realModelFor(record); if (r && r.file) upgradeTo(r); });
     return entry;
   }
 

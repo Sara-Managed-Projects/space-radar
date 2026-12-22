@@ -21,10 +21,22 @@ export const MODEL_FRAMES = {
     "face": "-y",
     "panel": "-x"
   },
+  "chandrayaan2-orbiter.glb": {
+    "law": "nadir",
+    "face": "+z",
+    "panel": "x",
+    "cells": "+y"
+  },
   "clementine.glb": {
     "law": "sun",
     "face": "+y",
     "panel": "x"
+  },
+  "danuri.glb": {
+    "law": "nadir",
+    "face": "+z",
+    "panel": "x",
+    "cells": "+y"
   },
   "dawn.glb": {
     "law": "sun",
@@ -34,6 +46,11 @@ export const MODEL_FRAMES = {
   "deep-space-1.glb": {
     "law": "sun",
     "face": "+y",
+    "panel": "x"
+  },
+  "euclid.glb": {
+    "law": "sun",
+    "face": "+z",
     "panel": "x"
   },
   "galileo.glb": {
@@ -104,6 +121,12 @@ export const MODEL_FRAMES = {
     "law": "sun",
     "face": "+y",
     "panel": "z"
+  },
+  "mmx.glb": {
+    "law": "earth",
+    "face": "+z",
+    "panel": "x",
+    "cells": "+y"
   },
   "mro.glb": {
     "law": "nadir",
@@ -191,6 +214,12 @@ export const MODEL_FRAMES = {
     "law": "nadir",
     "face": "-y",
     "panel": "z"
+  },
+  "tgo.glb": {
+    "law": "nadir",
+    "face": "-y",
+    "panel": "x",
+    "cells": "-z"
   },
   "ulysses.glb": {
     "law": "earth",

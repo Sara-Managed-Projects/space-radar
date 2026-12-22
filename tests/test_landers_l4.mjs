@@ -104,7 +104,9 @@ for (const [id, file] of wear) {
   check(r.meta.drawn === true && r.meta.markOnly === false, `${id}: drawn, not only marked`);
   check(e && e.file === file && e.made === 'dimensions' && e.build === 'lander' && /\w/.test(e.name || ''), `${id}: wears ${file} under a name of its own (${JSON.stringify(e)})`);
 }
-const routed = rec.filter((r) => r.meta.route).map((r) => r.id).sort();
+// layers-9 (tests/test_ground_l9.mjs) routes three more: the Luna 17 and 21 landing stages and the Pioneer Venus Day Probe
+const LATER = new Set(['moon-luna-17', 'moon-luna-21', 'pioneer-venus-day']);
+const routed = rec.filter((r) => r.meta.route && !LATER.has(r.id)).map((r) => r.id).sort();
 check(routed.join() === [...wear.keys()].sort().join(), `only the rows this batch drew carry a route (${routed.join()})`);
 // what differs is said: Venera 8's capsule is Venera 7's design, Venera 11 and 12 are Venera 9's, Beagle 2 is partly open
 const nameOf = (id) => realModelFor(rec.find((x) => x.id === id)).name;
@@ -112,7 +114,7 @@ check(/Venera 7's design/.test(nameOf('venera-8')) && /Venera 9's design/.test(n
 check(/two of its four arrays open/.test(nameOf('beagle-2')), 'Beagle 2 is named as partly opened');
 check(/heat shield gone/.test(REAL_MODELS.bySite.huygens.name), "Huygens's name says its heat shield is not there");
 // no other record of the list is caught by the new files: the Venus descents and the Pioneer Venus probes stay marks
-for (const id of ['venera-4', 'venera-5', 'venera-6', 'pioneer-venus-day', 'mars-2', 'schiaparelli', 'moon-luna-17']) {
+for (const id of ['venera-4', 'venera-5', 'venera-6', 'pioneer-venus-night', 'mars-2', 'schiaparelli']) {
   const r = rec.find((x) => x.id === id);
   check(r && !r.meta.drawn && !r.meta.route, `${id} stays a mark`);
 }
