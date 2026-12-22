@@ -53,6 +53,9 @@ export const FAMILIES = [
   ['blagovest', 'Blagovest', 'renders', 0, 'x3v el c3 ge'],
   // models-milcom-2: GCAT bus 'Geo-IK-2 14F31', payload 'Musson-2 No. 12L, 13L': COSMOS 2517, 2540
   ['geo-ik-2', 'Geo-IK-2', 'renders', 0, 'w2z 29m'],
+  // models-families-7: begin -- forge #174. Every GEESAT-n nn of the catalogue of 2026-12-21: Gunter's Space Page gives one specification (Geespace, 130 kg, two arrays) for all six batches
+  ['geesat', 'GeeSAT', 'dimensions', 0, '14q9 1 1 1 1 1 1 1 1 4ps 1 1 1 1 1 1 1 1 1 1 1m8 1 1 1 1 1 1 1 1 1 35v 1 1 1 1 1 1 1 1 1 1 bp 1 1 1 1 1 1 1 1 1 1 49 1 1 1 1 1 1 1 1 1 1'],
+  // models-families-7: end
   // models-milcom-1: begin -- the military and government families' first pass (registry/models.yaml rows of the same ids)
   // SDA Tranche 1 Transport Layer by York Space Systems (LX-CLASS bus): CelesTrak's PRAETORIAN SDA_6nn (2025-203) and SDA_5nn (2026-163); GCAT maker York
   ['sda-t1tl-york', 'SDA Tranche 1 Transport Layer (York)', 'dimensions', 0, '1el9 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 qlm 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1'],
@@ -73,4 +76,58 @@ export const FAMILIES = [
   // GCAT's Rodnik-S (Strela-3M, the military twin of Gonets-M on the same bus), and COSMOS 2467, a Gonets-M under a COSMOS name: the kind of thing
   ['gonets-m', 'a Gonets-M', 'dimensions', 1, 'mb0 6d0 2 1gv 1 1 bs 1 1 7o 1 1 w5 1 1 26l 1 1 f2n 1 1 2l9 1 1'],
   // models-milcom-1: end
+  // models-milcom-8: begin -- the military catalogue's unpictured craft, illustrative forms at GCAT's sizes (registry/models.yaml rows of the same ids)
+  // models-milcom-8: Persona (GCAT bus Persona-1, TsSKB-Progress, 7 t, 6.3 x 2.7 m): COSMOS 2486 and 2506. No picture is public: a form at GCAT's size (kind: illustrative)
+  ['persona', 'a Persona-class reconnaissance satellite', 'form', 1, 'u89 16a'],
+  // models-milcom-8: COSMOS 2523 (GCAT 'Naprazheniye No. 1?', 47 kg, 0.4 x 0.2 m box), released from COSMOS 2521. No picture: a form at GCAT's size (kind: illustrative)
+  ['naprazheniye', 'a small released inspector craft', 'form', 1, 'x62'],
+  // models-milcom-8: the Lotos subsatellites (GCAT 'Lotos subsat 1/2', about 10 kg, 0.3 x 0.2 m): COSMOS 2566 and 2571. No picture: a form at GCAT's size (kind: illustrative)
+  ['lotos-subsat', 'a Lotos subsatellite', 'form', 1, '15yn 2x9'],
+  // models-milcom-8: Mozhaets-6 (GCAT: NPO PM, about 20 kg, 0.3 x 0.1 m, bus 'Cubesat?'): COSMOS 2595. No picture: a form at GCAT's size (kind: illustrative)
+  ['mozhaets-6', 'a Mozhaets training satellite', 'form', 1, '1elx'],
+  // models-milcom-8: 2026-023 B to J (GCAT 'RU UNK A1' to 'A8', maker unknown, about 500 kg, 3.0 x 1.3 m, 'Cyl + 2 Pan?'): COSMOS 2601 to 2608. A form at GCAT's size (kind: illustrative)
+  ['ru-unk-a', 'an unidentified Russian satellite', 'form', 1, '1g7v 1 1 1 1 1 1 1'],
+  // models-milcom-8: 2026-083 (GCAT 'Unk 1' to 'Unk 6', maker unknown, 6.3 x 2.7 m, 'Cyl + 2 Pan'): COSMOS 2609 to 2614. A form at GCAT's size (kind: illustrative)
+  ['ru-unk-b', 'an unidentified Russian satellite', 'form', 1, '1h1u 4 1 3 1 1'],
+  // models-milcom-8: USA 81 (GCAT 'P-11 No. 5105', LMSC/Motorola, 'Cyl + Ant', span 10 m?). No picture: a form at GCAT's size (kind: illustrative)
+  ['usa-p11', 'a P-11-class subsatellite', 'form', 1, 'gxp'],
+  // models-milcom-8: USA 119 (GCAT 'SLDCOM 4', bus 'NOSS B', 3 t, 3.0 x 4.0 m 'Cyl'). No picture: a form at GCAT's size (kind: illustrative)
+  ['usa-sldcom', 'an SLDCOM-class satellite', 'form', 1, 'ifp'],
+  // models-milcom-8: end
+  // models-milcom-3: begin -- the military families' second COSMOS pass, by catalogue number from GCAT, never by a COSMOS name word (registry/models.yaml rows of the same ids)
+  // VNIIEM's EMKA (GCAT): the EMKA craft COSMOS 2561, 2575, 2581-2583, 2600, and in the family's heritage form the OO-MKA craft COSMOS 2591-2594 and 2615-2618, whose own look is not published
+  ['emka', 'an EMKA-family small imaging satellite', 'renders', 1, '15r1 3pw 32d 1 1 1tn 1 1 1 1us w0 1 1 1'],
+  // COSMOS 1867, Plazma-A, the TOPAZ reactor test craft (GCAT)
+  ['plazma-a', 'Plazma-A, the TOPAZ reactor test craft', 'dimensions', 0, 'e17'],
+  // COSMOS 2084, an Oko (US-K) missile-warning satellite (GCAT)
+  ['oko-us-k', 'Oko (US-K), a missile-warning satellite', 'dimensions', 0, 'fxz'],
+  // the Nivelir inspectors COSMOS 2504 and 2538 (GCAT 14F150); no picture is public (kind: illustrative)
+  ['nivelir', 'an illustrative Nivelir inspector', 'form', 1, 'vaj 2zh'],
+  // the SKRL-756 calibration spheres COSMOS 2493 and 2494 (kind: illustrative)
+  ['skrl-756', 'an illustrative SKRL-756 calibration sphere', 'form', 1, 'ugy 1'],
+  // Nivelir-L on the Karat-200 bus, COSMOS 2576 and 2588 (kind: illustrative)
+  ['karat-200', 'an illustrative Nivelir-L inspector on the Karat-200 bus', 'form', 1, '1a4d 3c2'],
+  // 14F166A, COSMOS 2589 (kind: illustrative)
+  ['ru-14f166', 'an illustrative 14F166A craft', 'form', 1, '1dqr'],
+  // the subsatellite of 14F166A, COSMOS 2590 (kind: illustrative)
+  ['ru-14f166-ss', 'an illustrative subsatellite of 14F166A', 'form', 1, '1dsf'],
+  // Garpun (14F136), COSMOS 2513 (kind: illustrative)
+  ['garpun', 'an illustrative Garpun data-relay satellite', 'form', 1, 'vq9'],
+  // models-milcom-3: end
+  // models-milcom-4 (21 Dec 2026): the Ekspress and EUTELSAT QUANTUM geostationary satellites, each number checked against its name and bus.
+  // The ekspress-1000 and ekspress-2000 rows of registry/geo-buses.yaml stay held: the maker shows several layouts on each bus.
+  // GCAT and Wikidata: Ekspress-1000N for Ekspress 80 (45986), Ekspress-1000 for AMU-3/AMU-7 (50002, 50001); ISS Reshetnev's render of 80 and RSCC's drawings of AMU3/AMU7 show the same two-reflector layout
+  ['ekspress-1000n', 'Ekspress-1000N (Ekspress 80, AMU-3, AMU-7)', 'dimensions', 0, 'zhe 33j 1'],
+  // Gunter 'Ekspress 103' (Ekspress-1000N, 2 280 kg); its render shows three reflectors, against its twin Ekspress 80's two
+  ['ekspress-103', 'Ekspress 103', 'dimensions', 0, 'zhd'],
+  // Gunter 'Ekspress-AT1', RussianSpaceWeb: AT1 Ekspress-1000NTB, AT2 Ekspress-1000K; the maker's renders of both show one look
+  ['ekspress-at', 'Ekspress-AT', 'dimensions', 0, 'ukc 1'],
+  // Gunter 'Ekspress-AM8' (Ekspress-1000NTB), its render and photographs: three reflectors and a dish on a truss tower
+  ['ekspress-am8', 'Ekspress-AM8', 'dimensions', 0, 'vjz'],
+  // Gunter 'Ekspress-AM5' and RussianSpaceWeb: Ekspress-2000 with an MDA payload; the maker's renders
+  ['ekspress-2000', 'Ekspress-AM5', 'dimensions', 0, 'ugv'],
+  // RussianSpaceWeb 'Ekspress-AM6' (EUTELSAT 53A): AM5's bus with a second steerable Ku dish and 88 m2 of arrays
+  ['ekspress-am6', 'Ekspress-AM6 (Eutelsat 53A)', 'dimensions', 0, 'v2t'],
+  // ESA and Gunter 'EUTELSAT QUANTUM': SSTL GMP-T platform, Airbus ELSA+ payload; ESA/Airbus photographs
+  ['eutelsat-quantum', 'EUTELSAT QUANTUM', 'dimensions', 0, '11uo'],
 ];
