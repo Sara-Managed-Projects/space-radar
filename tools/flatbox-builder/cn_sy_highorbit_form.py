@@ -4,11 +4,8 @@ unpictured Shiyan-9, Shiyan-10, Shiyan-12 and Shiyan-29; NOT a picture of any of
 Metres, the app's axes (those of the geostationary-bus builders): the Earth deck on +Z, the wings along X (north-south), the cells
 to +Y.
 
-WHY A FORM: no photograph, render or drawing of these craft has been published (Gunter's Space Page's sy-9.htm, sy-10.htm,
-sy-12.htm and sy-29.htm carry none, read 2026-12-21).
-PUBLISHED: Gunter's Space Page: SY-9 (2021, CZ-7A) about 5000 kg, DFH of CAST "?"; SY-10 01 and 02 (2021, 2022) SAST, about 4600
-kg, the first left in a 177 x 40 104 km orbit; SY-12 01 and 02 (2021) about 3000 kg, "High Orbit Test Satellite", GEO; SY-29
-(2025) CAS Microsat, "based on the SECM-3000 platform", about 1150 kg. GCAT (McDowell, CC BY 4.0): SY-9 CAST 5000 kg 5.0 / 3.0 /
+WHY A FORM: no photograph, render or drawing of these craft has been published (searched, 2026-12-21).
+PUBLISHED: GCAT (McDowell, CC BY 4.0): SY-9 CAST 5000 kg 5.0 / 3.0 /
 9.0 m; SY-12 CAST 3000 kg 5.0 / 3.0 / 9.0 m; SY-10 SAST 4600 kg 5.0 / 2.5 / 30.0 m; SY-29 CAS Microsat 1150 kg 2.5 / 1.7 /
 10.0 m (length / diameter / span), all "Box + 2 Pan".
 DRAWN: the general look of a Chinese geostationary-class bus (the DFH-4 / SAST-5000 class as their makers' published pictures show

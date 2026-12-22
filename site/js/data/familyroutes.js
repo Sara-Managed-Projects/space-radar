@@ -72,19 +72,19 @@ export const FAMILIES = [
   ['fengyun-3e', 'Fengyun-3E', 'renders', 0, '11tc'],
   // GCAT S57490, S65815 FY-3 bus by SISE/SAST; NSMC's FY-3F photograph and renders of FY-3F and FY-3H show the same gold layout with the MWRI-2 reflector above the top end
   ['fengyun-3fh', 'Fengyun-3F / 3H', 'renders', 0, '18cy 6f9'],
-  // GCAT S56232 SAST-3000 bus, 3850 kg, 5.2 m; Gunter 'Feng Yun 3G, 3I' a different craft from the FY-3 series (two arrays, rain radar)
+  // GCAT S56232 SAST-3000 bus, 3850 kg, 5.2 m; NSMC's FY-3G page lists the rain radar PMR and its pictures show two wings, a different craft from the FY-3 series
   ['fengyun-3g', 'Fengyun-3G', 'renders', 0, '17e0'],
-  // GCAT S31113 CAST-968; Gunter 'HY 1A, 1B' (CAST968 box with twin wings); HY-1C/1D are a different bus (CAST2000) and look different
+  // GCAT S31113 CAST-968; Wikipedia's Haiyang: HY-1A and 1B carry COCTS and CZI on the CAST968 bus, HY-1A with two solar arrays; HY-1C/1D look different
   ['haiyang-1b', 'Haiyang-1B', 'renders', 0, 'o09'],
-  // Gunter 'HY 1C, 1D' one design on the CAST-2000 bus (GCAT says CAST-968 for both); one render for both
+  // GCAT S43609 and S45721 give both DFHZ, CAST-968, 442 kg; Wikipedia's Haiyang gives both the same five instruments (and HY-1D the CAST2000 bus); one form for both
   ['haiyang-1c', 'Haiyang-1C / 1D', 'renders', 0, 'xnd 1mo'],
-  // Gunter 'HY 2A, 2B' one design with the microwave radiometer and ONE array; eoPortal CAST968 platform; GCAT CAST-968? for both
+  // Wikipedia's Haiyang gives HY-2A and 2B the same instruments, the microwave radiometer among them; GCAT CAST-968? and 1500 kg for both; ONE wing as the 1:3 model shows
   ['haiyang-2a', 'Haiyang-2A / 2B', 'dimensions', 0, 't5h 4j6'],
-  // Gunter 'HY 2C, ..., 2G' lists HY-2C, 2D and 2E (launched 2026-07-01) as one modified design without the radiometer and with two arrays; HY-2E's 99.3 deg orbit matches eoPortal's plan for 2E-2H
+  // GCAT S46469, S48621, S69737 (SISE, CAST-968?, 1500 kg); Wikipedia's Haiyang: 2C and 2D at 66 deg, 2E launched 1 Jul 2026 (UTC) into 99.3 deg; drawn as one design with two wings and no radiometer drum, which no open source supports: Wikipedia and Xinhua's HY-2E report list a microwave radiometer
   ['haiyang-2c', 'Haiyang-2C / 2D / 2E', 'renders', 0, 'zut 1ns gak'],
-  // Gunter 'HY 3A, 3B' (CAST2000 bus, W-SAR) with CAST's render; GCAT CAST-968?; only one object
+  // GCAT S58349 (DFHS, CAST-968?, 1500 kg); only one object; its bus is not published in an open source (Wikipedia's Haiyang lists SAR, the launch report names ocean-colour imagers)
   ['haiyang-3a', 'Haiyang-3A', 'renders', 0, '190t'],
-  // Gunter 'HY 4A' with its render; GCAT CAST-968?; only one object
+  // GCAT S61936 (CAST, CAST-968?, 1500 kg); Xinhua: a synthetic aperture radiometer and active/passive sensors; the shape from a render no longer cited (no open page with it was found); only one object
   ['haiyang-4', 'Haiyang-4', 'renders', 0, '1bsg'],
   // models-milcom-7: CBAS (Boeing 702SP; GCAT 3 200 kg, 7.0 m, span 35 m): USA 283 and USA 342. No picture of either is public, so the file is
   // the 702SP family's form at GCAT's size (registry kind: illustrative, origin: built) and the card says so
@@ -478,19 +478,19 @@ export const FAMILIES = [
   ['yaogan-phoenix-eye-2-form', 'a Phoenix-Eye-2 optical satellite', 'form', 1, 't83 am 1ge 63 ig'],
   // Yaogan 35, 36 and 39 objects whose GCAT maker is DFHZ (CAST's DFH Satellite Co.), each about 300 kg, 'Box + 2 Pan'; Wikipedia lists these 35-degree triplets as ELINT, makers CAST/SAST
   ['yaogan-cast-trio-form', 'a CAST Yaogan triplet member of about 300 kg', 'form', 1, '123y 3 2pm bf 5o 2 2 6i 1 2 50 2r 1 95 2 ac 4 232 4 7j 4 4b 4 2o 4 47 4 bg 2'],
-  // Yaogan 35, 36 and 39 objects whose GCAT maker is SAST, and every Yaogan 43 (GCAT maker SAST for all), each about 300 kg, 'Box + 2 Pan'; Gunter gives Yaogan 43 about 300 kg
+  // Yaogan 35, 36 and 39 objects whose GCAT maker is SAST, and every Yaogan 43 (GCAT maker SAST for all), each about 300 kg, 'Box + 2 Pan'; Wikipedia lists the Yaogan 43 groups at 35 deg, makers CAST, SAST and others
   ['yaogan-sast-trio-form', 'a SAST Yaogan triplet or group member of about 300 kg', 'form', 1, '1554 hf 2q 97 ac 236 7m 4h 2r 4b bj 1gs 1 1 1 1 1 1 1 1 db 1 1 1 1 1 ij 1 1'],
   // GCAT gives every Yaogan 32 (maker SECM?) and Yaogan 34 (DFHZ/SAST) the same 500 kg and 'Box + 2 Pan'; Gunter: Yaogan 34 optical, about 500 kg; 2023-048A: GCAT names it Yaogan 34-04, SAST, 500 kg, Box + 2 Pan, like the other Yaogan 34s
   ['yaogan-500kg-form', 'a Yaogan satellite of about 500 kg', 'form', 1, 'xoa 1 3mh sz 1 230 1o5 1h0'],
-  // GCAT: maker DFHZ, bus YG40, 500 kg, 2.0 x 1.5 m, 4.0 m span for 40-01..40-03; Gunter lists 40-04 (24 Sep 2026, 2026-222) as the same series; 100823-100825 are named YAOGAN-40 04A-C by CelesTrak
+  // GCAT: maker DFHZ, bus YG40, 500 kg, 2.0 x 1.5 m, 4.0 m span for 40-01..40-03; Wikipedia's Yaogan lists 40-04 (24 Sep 2026, ELINT, CAST, CZ-6A) like the others; 100823-100825 are named YAOGAN-40 04A-C by CelesTrak
   ['yaogan-40-form', 'a Yaogan-40 group satellite', 'form', 1, '18me 2 1 4p1 1 1 195 1 1 r7w 1 1'],
-  // GCAT: Yaogan 47 1,500 kg, 3.0 x 2.0 m, 12 m span; Yaogan 50-01/02 1,500 kg, 4.0 x 2.0 m, 10 m span; Wikipedia 'SAR (presumed)' for both; 101149, 101520, 101715 named YAOGAN-50 03/04/05 by CelesTrak, Gunter lists 50-03 and 50-04 as the same series
+  // GCAT: Yaogan 47 1,500 kg, 3.0 x 2.0 m, 12 m span; Yaogan 50-01/02 1,500 kg, 4.0 x 2.0 m, 10 m span; Wikipedia 'SAR (presumed)' for both; 101149, 101520, 101715 named YAOGAN-50 03/04/05 by CelesTrak, Wikipedia lists 50-03 and 50-04 in 50-01's orbit
   ['yaogan-radar-1500kg-form', 'a Yaogan radar-class satellite of about 1,500 kg', 'form', 1, '1fos cd l7 pfd ab 5f'],
-  // GCAT: Yaogan 37 (DFHZ, 1,000 kg) and Yaogan 42-01/02 (SAST, 1,500 kg), all 2.5 x 2.5 m, 5 m span, 'Box + 2 Pan'; Gunter: 42 likely Earth observation, 37 unknown purpose
+  // GCAT: Yaogan 37 (DFHZ, 1,000 kg) and Yaogan 42-01/02 (SAST, 1,500 kg), all 2.5 x 2.5 m, 5 m span, 'Box + 2 Pan'; Wikipedia: roles unknown for both
   ['yaogan-1t-form', 'a Yaogan satellite of 1,000 to 1,500 kg', 'form', 1, '16mk 37b 4i'],
-  // GCAT: Yaogan 45 (SAST, bus FY-4?, 5,000 kg) and Yaogan 46 (CAST, YG46, 4,000 kg), both 5.0 x 2.5 m, 30 m span; Wikipedia/Gunter: both CZ-7A, ~7,500 km, 20 deg, role unknown
+  // GCAT: Yaogan 45 (SAST, bus FY-4?, 5,000 kg) and Yaogan 46 (CAST, YG46, 4,000 kg), both 5.0 x 2.5 m, 30 m span; Wikipedia: both CZ-7A from Wenchang, ~7,500 km, 20 deg, role unknown
   ['yaogan-meo-form', 'a Yaogan satellite of 4 to 5 tonnes in a 7,500 km orbit', 'form', 1, '1el7 ku'],
-  // GCAT bus Tianmu, maker TIANMU for all twenty; Gunter tianmu-1.htm lists 01-22 as one constellation by one contractor (Shenzhen Mofang); 2023-003C and 2023-003E: GCAT names them Tianmu-1 qixiang xingzou 01 and 02, maker TIANMU, the Tianmu bus
+  // GCAT bus Tianmu, maker TIANMU for all twenty; Shenzhen Daily: the constellation built by Shenzhen MagicCube; 2023-003C and 2023-003E: GCAT names them Tianmu-1 qixiang xingzou 01 and 02, maker TIANMU, the Tianmu bus
   ['tianmu-1-form', 'a GNSS radio-occultation smallsat of about 50 kg', 'form', 1, '16jj 2 n8 1 1 1 13j 1 1 1 yj 1 1 1 c 1 1 1 11 1 1 1'],
   // GCAT bus YH-2 for all twelve; Gunter yunhai-2.htm: identical satellites, two clusters of six
   ['yunhai-2', 'Yunhai-2', 'renders', 0, 'xvp 1 1 1 1 2 but 1 1 1 1 1'],
@@ -507,7 +507,7 @@ export const FAMILIES = [
   ['tianyi-29-dizhi', 'Tianyi-29 (Dizhi-1)', 'dimensions', 0, '1df4'],
   // GCAT 2025-103B = Nankeda-1 / Tianyi-34 (12 m span = the electric-field antenna); one-off craft
   ['tianyi-34-sustech', 'Tianyi-34 (SUSTech-1)', 'dimensions', 0, '1df5'],
-  // GCAT bus 'Yunhai-1' by SAST, 800 kg, 2.0 x 1.5 m for all four; Gunter lists 01-04 as one series; no picture of any of them found (Gunter's image is commented out on its page)
+  // GCAT bus 'Yunhai-1' by SAST, 800 kg, 2.0 x 1.5 m for all four; Xinhua (via CGTN): SAST-built, for the atmospheric, marine and space environment; no picture of any of them found
   ['yunhai-1-form', 'a SAST 800 kg environment satellite (Yunhai-1 form)', 'form', 1, 'wap 22q 776 38k'],
   // GCAT S54235 and S59343: SAST, SAST-3000, 1500 kg, 2.0 x 1.5 m; no picture found
   ['yunhai-3-form', 'a SAST-3000 satellite (Yunhai-3 form)', 'form', 1, '15uj 3xw'],
@@ -539,17 +539,17 @@ export const FAMILIES = [
   ['shiyan-6', 'Shiyan-6', 'renders', 0, 'xq7 1no 1ru'],
   // the one craft of the image
   ['shiyan-33', 'Shiyan-33', 'dimensions', 0, '1gs5'],
-  // no picture of any; all LEO test craft of 300-1000 kg listed as box + 2 panels with 1.0-2.5 m bodies and 2.5-5 m spans (GCAT); makers SAST, CAST/DFH, CAS Microsat (GCAT, Gunter)
+  // no picture of any; all LEO test craft of 300-1000 kg listed as box + 2 panels with 1.0-2.5 m bodies and 2.5-5 m spans (GCAT); makers SAST, CAST/DFH, CAS Microsat, SECM (GCAT)
   ['cn-leo-test-sat-form', 'a Chinese experimental satellite of 300 to 1,000 kg', 'form', 1, 'u94 2 8ao vo 5nf 1 1 26 xz 4q3 1 2l go 1 1 188 1 pob'],
   // no picture of any; GCAT gives all five 2.5 m long, 2.5 m across, 5.0 m span, 'Box + 2 Pan' (500-2000 kg)
   ['cn-leo-large-test-sat-form', 'a large Chinese experimental satellite', 'form', 1, '15ty dh 1 7r9 d5'],
-  // no picture of any; all large high-orbit (GEO / HEO) test craft listed as box + 2 panels, 1150-5000 kg (GCAT, Gunter)
+  // no picture of any; all large high-orbit (GEO / HEO) test craft listed as box + 2 panels, 1150-5000 kg (GCAT)
   ['cn-high-orbit-test-sat-form', 'a Chinese high-orbit experimental satellite', 'form', 1, '10x7 133 tj 1 3ik 86o'],
   // no picture of any; GCAT gives all ~100 kg, 1.0 m long, 0.5 m across, 2.0 m span
   ['cn-microsat-100kg-form', 'a Chinese experimental microsatellite of about 100 kg', 'form', 1, '15ci 82 oc ut wy'],
   // no picture of any; GCAT gives all 80 kg, 1.5/1.5 m, 8.0 m span, 'Box+panels'
   ['cn-smallsat-80kg-widewing-form', 'a Chinese experimental smallsat of about 80 kg', 'form', 1, '1996 1 1 5ym 1'],
-  // one launch of six identical-listed craft: GCAT CAST bus SW27 300 kg 0.3/3.0/10.0 m 'Box+pan'; Gunter sy-27.htm one page
+  // one launch of six identical-listed craft: GCAT CAST bus SW27 300 kg 0.3/3.0/10.0 m 'Box+pan'
   ['shiyan-27-form', 'a Shiyan-27 group satellite', 'form', 1, '1d2n 1 1 1 1 1'],
   // no picture of either from a usable source; the pair, same maker, bus and size (GCAT)
   ['hj-1-form', 'an HJ-1 environment satellite', 'form', 1, 'ppk 1'],

@@ -5,9 +5,8 @@ Metres, the app's axes: the Earth face and its antennas on +Z, the two wings alo
 PUBLISHED: Yaogan 35, 36 and 39 are launched three at a time on CZ-2D rockets from Xichang into 35 degree orbits near 500 km;
 Wikipedia's Yaogan list gives their role as ELINT for most groups and their makers as CAST/SAST (en.wikipedia.org/wiki/Yaogan).
 J. McDowell's GCAT (CC BY 4.0) gives per object the maker DFHZ (DFH Satellite Co., a CAST company) for the two of each triplet
-drawn here, about 300 kg, and the shape "Box + 2 Pan"; Gunter's Space Page lists the series without a configuration.
-NOTHING PUBLIC SHOWS THESE CRAFT: no photograph, render or patch of the satellites themselves was found (Gunter's pages carry no
-picture of them).
+drawn here, about 300 kg, and the shape "Box + 2 Pan".
+NOTHING PUBLIC SHOWS THESE CRAFT: no photograph, render or patch of the satellites themselves was found.
 OURS (not published, a form of the published mass and shape only): a 1.1 x 1.0 x 1.3 m box in gold blanket, the size a 300 kg
 small satellite of this maker's family takes; two wings of two 0.85 x 0.9 m panels (about 5 m span, the GCAT span); on the Earth
 face the kind of receive antennas a signals craft implies -- four cavity-backed spirals on a dark plate, two short helixes and a

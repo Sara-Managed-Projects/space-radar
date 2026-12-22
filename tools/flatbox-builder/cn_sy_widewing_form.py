@@ -3,10 +3,8 @@ Shiyan-32 02-03), NOT a picture of any of them.
 
 Metres, the app's axes: the Earth face on +Z, the two long wings along X, the cells to +Y.
 
-WHY A FORM: no photograph, render or drawing of these craft has been published (Gunter's Space Page's sy-24.htm and sy-32.htm carry
-none of them, read 2026-12-21).
-PUBLISHED: Gunter's Space Page: SY-24C 01-03 (2023, on a Kinetica-1 ride-share) about 80 kg; SY-32 01-03 (2025, CZ-11H from a sea
-platform) about 80 kg, "solar arrays, batteries"; SY-32 02 deployed a subsatellite. GCAT (McDowell, CC BY 4.0): SY-24C 01-03
+WHY A FORM: no photograph, render or drawing of these craft has been published (searched, 2026-12-21).
+PUBLISHED: GCAT (McDowell, CC BY 4.0): SY-24C 01-03
 (2023-206A-C) "SECM?", SY-32 02 (2025-255C) CAS Microsat, SY-32 03 (2025-255D) "SISE?": all 80 kg, 1.5 m long, 1.5 m across, 8.0 m
 span, "Box+panels".
 DRAWN: a small box (0.7 x 0.65 x 0.6 m) in gold and black film with an Earth deck carrying a small port, patches and whips, and the

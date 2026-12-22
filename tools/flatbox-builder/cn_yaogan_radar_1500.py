@@ -6,9 +6,8 @@ cells to +Y.
 PUBLISHED: J. McDowell's GCAT (CC BY 4.0): Yaogan 47 about 1,500 kg, 3.0 m long, 2.0 m across, 12 m span (maker not known); Yaogan
 50-01 (SAST) and 50-02 (CAST) about 1,500 kg, 4.0 m long, 2.0 m across, 10 m span, a bus of their own (YG50); all "Box + 2 Pan".
 Wikipedia's Yaogan list gives "SAR (presumed)" for both series: Yaogan 47 in a 97.5 degree orbit of 297 x 492 km (CZ-4B, 9 Dec 2025),
-Yaogan 50 in a 142 degree retrograde orbit near 960 km (CZ-6A from Taiyuan, 2026) (en.wikipedia.org/wiki/Yaogan). Gunter's Space
-Page: Yaogan 50 "possibly radar", about 1,500 kg, four launches in 2026 (space.skyrocket.de/doc_sdat/yaogan-50.htm); Yaogan 47
-about 1,500 kg (space.skyrocket.de/doc_sdat/yaogan-47.htm).
+Yaogan 50 in a 142 degree retrograde orbit near 960 km (CZ-6A from Taiyuan, 2026) (en.wikipedia.org/wiki/Yaogan), which lists
+Yaogan 50-01 to 50-04 (2026) in the same orbit.
 NOTHING PUBLIC SHOWS THESE CRAFT: no photograph, render or patch of either series was found.
 OURS (not published, a form of the published mass, size and presumed role): a 1.8 x 1.6 x 2.2 m box in gold blanket with white
 radiators; on the Earth face a 4.0 x 1.2 m planar radar antenna of four hinged segments (the GCAT length), tilted 20 degrees to

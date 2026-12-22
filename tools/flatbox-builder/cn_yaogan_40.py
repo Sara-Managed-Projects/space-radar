@@ -3,11 +3,10 @@
 Metres, the app's axes: the Earth face and its antennas on +Z, the two wings along X, the cells to +Y.
 
 PUBLISHED: J. McDowell's GCAT (CC BY 4.0) gives every Yaogan 40 it lists the maker DFHZ (DFH Satellite Co., a CAST company), a bus of
-its own (YG40), about 500 kg, 2.0 m long, 1.5 m across, 4.0 m span, "Box + 2 Pan". Gunter's Space Page: military satellites of
-unknown purpose, possibly signals intelligence, launched three at a time on CZ-6A rockets from Taiyuan (10 Sep 2023, 11 May 2025,
-6 Sep 2025, 24 Sep 2026) (space.skyrocket.de/doc_sdat/yaogan-40.htm); Wikipedia's Yaogan list gives ELINT as their role
+its own (YG40), about 500 kg, 2.0 m long, 1.5 m across, 4.0 m span, "Box + 2 Pan". Wikipedia's Yaogan list: launched three at a
+time on CZ-6A rockets from Taiyuan (10 Sep 2023, 11 May 2025, 6 Sep 2025, 24 Sep 2026), maker CAST, role ELINT
 (en.wikipedia.org/wiki/Yaogan).
-NOTHING PUBLIC SHOWS THESE CRAFT: no photograph, render or patch of the satellites was found (Gunter's page shows a stand-in).
+NOTHING PUBLIC SHOWS THESE CRAFT: no photograph, render or patch of the satellites was found.
 OURS (not published, a form of the published size only): the 1.5 x 1.5 x 2.0 m box (the GCAT length and width), in gold blanket
 with a black band and a white radiator side; one 0.9 x 1.3 m panel a side on a short yoke (the 4.0 m GCAT span); on the Earth face
 the kind of receive antennas a signals craft implies -- a ring of six short helixes round a dark conical log-spiral, two

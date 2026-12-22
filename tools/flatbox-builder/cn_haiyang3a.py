@@ -1,11 +1,11 @@
-"""Haiyang-3A (CAST, launched 2023-11-16): the first of the HY-3 ocean series, on the CAST2000 bus, carrying an X-band SAR
-(W-SAR: 1, 5 or 10 m resolution over a 40, 80 or 150 km swath) and ocean-colour instruments.
+"""Haiyang-3A (CAST, launched 2023-11-16): the first of the HY-3 ocean series. Its bus is not published in an open
+source; Wikipedia's Haiyang lists a SAR, the launch report (gmw.cn, 16 Nov 2023) three ocean-colour imagers.
 
 Metres, the app's axes: +Z the Earth face (the payload stack), the wings along X, the cells to +Y.
 
-PUBLISHED: Gunter's Space Page 'HY 3A, 3B' (CAST2000 bus, deployable solar arrays, 1500 kg with a query, the W-SAR figures above);
-GCAT (J. McDowell, CC BY 4.0) S58349: DFHS, CAST-968?, 1500 kg.
-READ OFF PICTURES, LOOKED AT ONLY: CAST's render on Gunter's Space Page: a box in silver and gold blanket, a stepped payload stack
+PUBLISHED: en.wikipedia.org Haiyang (satellite) (CC BY-SA 4.0); Guangming Daily, gmw.cn (facts only): launched 16 Nov 2023 from
+Jiuquan, three imagers, 8-year life; GCAT (J. McDowell, CC BY 4.0) S58349: DFHS, CAST-968?, 1500 kg.
+READ OFF PICTURES, LOOKED AT ONLY: a CAST render (no longer cited: no open page carrying it was found, 2026-12-22): a box in silver and gold blanket, a stepped payload stack
 on its Earth face (two blocks with gridded radiator faces, a side plate, a round-ended turret on top), small feet at the far corners,
 and two wings of three panels each on short arms.
 OURS (not published): the body's 1.7 x 1.5 x 1.4 m, the stack's sizes, the panels' 1.3 x 1.3 m (to about 10 m span), every

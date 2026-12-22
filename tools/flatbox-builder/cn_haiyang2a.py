@@ -4,17 +4,15 @@ calibration radiometer, DORIS and a laser retroreflector, and ONE wing.
 
 Metres, the app's axes: +Z the Earth face (the altimeter's dish and the scatterometer), the wing along +X, the cells to +Y.
 
-PUBLISHED: eoPortal 'HY-2A' (three-axis stabilised on the CAST968 platform, about 1500 kg; the altimeter's antenna 1.4 m; the
-scatterometer a rotating Ku-band pencil-beam instrument with an inner and an outer beam); Gunter's Space Page 'HY 2A, 2B' (the
-instruments; a deployable solar array); GCAT (J. McDowell, CC BY 4.0) S37781, S43655: SISE, CAST-968?, 1500 kg.
+PUBLISHED: en.wikipedia.org Haiyang (satellite) (CC BY-SA 4.0): the instruments of both (ALT, CMR, DORIS, LRA, MWRI, SCAT); GCAT (J. McDowell, CC BY 4.0) S37781, S43655: SISE, CAST-968?, 1500 kg.
 READ OFF PICTURES, LOOKED AT ONLY: a visitor's photograph of the 1:3 model of the Haiyang satellite at an exhibition (Wikimedia
 Commons, '海洋卫星（1：3）.jpg'): a tall box, a large dish low on the Earth face, a second dish on a short mount at the upper corner, a
 small dish to one side, a white square plate, a gold cylinder on a bracket and a small boom out of the side, ONE wing of two wide
-panels on two struts; CAST's render on Gunter's Space Page (the box in crinkled gold, the white altimeter dish, a silver round
+panels on two struts; a CAST render (no longer cited: no open page carrying it was found, 2026-12-22) (the box in crinkled gold, the white altimeter dish, a silver round
 reflector above (the radiometer's), a smaller reflector beside it, gold horn-like cylinders on the side, a white plate, one wing of
 three panels on a truss).
-OURS (not published): the body's 2.0 x 2.2 x 1.6 m, the wing's two panels of 1.9 x 2.2 m, every instrument's size and place except
-the altimeter's 1.4 m, thrusters, trackers.
+OURS (not published): the body's 2.0 x 2.2 x 1.6 m, the wing's two panels of 1.9 x 2.2 m, every instrument's size and place (the
+altimeter's 1.4 m too: no open source for it was found), thrusters, trackers.
 """
 import math
 

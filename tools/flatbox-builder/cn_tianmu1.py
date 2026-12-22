@@ -5,8 +5,7 @@ NOT drawn from any picture of a Tianmu-1 craft: none of the craft itself has bee
 Metres, the app's axes: +Z the Earth face, the two wings along X, the cells to +Y, the occultation antenna arrays fore and aft on
 +/-Y.
 
-PUBLISHED: Gunter's Space Page (tianmu-1.htm): a commercial meteorological constellation using GNSS radio occultation; contractor
-Shenzhen Mofang (MagicCubeSat); deployable solar arrays and batteries. Shenzhen Daily / sznews.com (21 Jul 2023, 7 Jan 2024): built
+PUBLISHED: Shenzhen Daily / sznews.com (21 Jul 2023, 7 Jan 2024): built
 by Shenzhen MagicCube; BeiDou/GNSS remote-sensing craft for the ionosphere, the sea-surface wind field and the thermosphere; on orbit
 each "completed solar wing deployment and Earth-pointing attitude". A CJSS paper (2025): multi-GNSS (BeiDou, GPS, Galileo, GLONASS)
 occultation. GCAT (McDowell, CC BY 4.0): maker TIANMU, bus Tianmu, 50 kg, "Box" (1.5 x 1.0 m, 1.5 m span).
