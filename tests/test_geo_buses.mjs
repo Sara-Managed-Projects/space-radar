@@ -20,7 +20,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const problems = [];
 const check = (ok, what) => { if (!ok) problems.push(what); };
 const { realModelFor, REAL_MODELS } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
-await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady; // and the families routed by number (models/cn-gov), which Node gets at once // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
+await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady; // and the families routed by number (data/familyroutes.js); (models/cn-gov), which Node gets at once // the CubeSat and bus tables come with the card and the shapes, not the boot (scene/sourcedtables.js)
 const { GEO_BUS_NORADS, GEO_BUS_LABELS } = await import(pathToFileURL(join(ROOT, 'site/js/data/geobuses.js')).href);
 // models/cn-gov: a satellite with a model of its own (data/familyroutes.js: Tianlian 1 and 2, Shijian-20) wears it, whatever its bus row says
 const { FAMILIES } = await import(pathToFileURL(join(ROOT, 'site/js/data/familyroutes.js')).href);
@@ -64,7 +64,7 @@ for (const b of buses) {
 }
 for (const id of Object.keys(REAL_MODELS.geoBus)) check(drawn.has(id), `scene/realmodels.js has a bus ${id} that the registry does not draw`);
 // b200-m4-buses: begin -- nine families are drawn by files of ours since batch m4-buses, each `made: 'renders'` (from the maker's renders) or `'dimensions'` (from photographs: the I-3K and I-2K); any other bus file in site/models is a held one and must not ship
-const OURS = ['eurostar-e3000', 'boeing-702', 'boeing-702sp', 'a2100ax', 'spacebus-4000b', 'geostar-2', 'dfh-4', 'i-3k', 'i-2k'];
+const OURS = ['eurostar-e3000', 'boeing-702', 'boeing-702sp', 'a2100ax', 'spacebus-4000b', 'geostar-2', 'dfh-4', 'i-3k', 'i-2k', 'spacebus-neo', 'eurostar-neo']; // models-milcom-5: the last two
 check(drawn.size === 1 + OURS.length && drawn.has('ssl-1300') && OURS.every((id) => drawn.has(id)), `the drawn families are NASA's SSL-1300 and ${OURS.join(', ')} (${[...drawn.keys()].join(', ')})`);
 const shipped = new Set([...drawn.values()].map((b) => b.file));
 for (const f of readdirSync(join(ROOT, 'site/models'))) check(!/^bus-/.test(f) || shipped.has(f), `site/models/${f} is a held bus file and must not ship`);
@@ -87,6 +87,18 @@ for (const s of sats) {
   // GEOStar-1), wears that file; the bus table is for the craft that have none
   const own = REAL_MODELS.norad[s.norad];
   if (own && own.file && !/^bus-/.test(own.file) && got && got.file === own.file) { mine += 1; continue; }
+let ssl = 0; let named = 0; let mine = 0; // models-milcom-5: `mine`, the rows with a build of their own
+for (const s of sats) {
+  const got = realModelFor(rec(s.norad, s.name));
+  // models-milcom-5: begin -- a satellite with a build of its own, by number (data/familyroutes.js, filled into scene/realmodels.js REAL_MODELS.norad), wears it and not its
+  // family's file nor the stand-in: the number route is checked first, as for GOES and TDRS. Twelve Eutelsat craft since models-milcom-5.
+  const own = REAL_MODELS.norad[s.norad];
+  if (own && own.file && !own.generic) {
+    check(got === own && !got.sourcedBus, `${s.name} (${s.norad}): wears its own ${own.file}, by number (${JSON.stringify(got)})`);
+    mine += 1;
+    continue;
+  }
+  // models-milcom-5: end
   // b200-m4-buses: begin -- a drawn family's row wears its file (a `stand_in` row keeps the stand-in and names its bus, below)
   if (drawn.has(s.bus) && !s.stand_in) {
     const b = drawn.get(s.bus);
