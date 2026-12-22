@@ -91,7 +91,10 @@ def fittings(m, x, y, z):
     zt = z / 2
     s = min(x, y)
     m.add("aperture", "body", BLACK, lib.frustum((0, 0, zt), (0, 0, zt + 0.012), s * 0.22, s * 0.2, 20))
-    m.add("aperture-baffle", "body", GREY, lib.frustum((0, 0, zt + 0.012), (0, 0, zt + 0.03), s * 0.21, s * 0.25, 20, caps=False))
+    # the baffle is a wall with two sides: its inside drawn as its own faces turned inward (one-sided, the far wall vanished and the end looked broken)
+    bo = lib.frustum((0, 0, zt + 0.012), (0, 0, zt + 0.03), s * 0.21, s * 0.25, 20, caps=False)
+    bi = lib.frustum((0, 0, zt + 0.012), (0, 0, zt + 0.03), s * 0.21 - 0.0015, s * 0.25 - 0.0015, 20, caps=False)
+    m.add("aperture-baffle", "body", GREY, lib.merge([bo, (bi[0], bi[1][:, ::-1].copy())]))
     m.add("aperture-glass", "body", "#243044", lib.frustum((0, 0, zt + 0.009), (0, 0, zt + 0.016), s * 0.19, s * 0.19, 20))  # a glass puck crossing the barrel's cap, its face 4 mm above it (an open barrel showed through its culled walls)
     m.add("sun-sensor", "body", BLACK, lib.box((s * 0.33, s * 0.33, zt + 0.003), (0.012, 0.012, 0.006)))
     m.add("patch", "body", GOLD, lib.box((-s * 0.27, s * 0.27, zt + 0.003), (0.03, 0.03, 0.004)))  # clear of the rail ends
