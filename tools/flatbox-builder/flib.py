@@ -34,7 +34,8 @@ TAPE = "#8E959F"
 
 
 def folds_out(mesh, p, n):
-    """A crinkled sheet's folds turned to stand out of its plane (through p, normal n) only: a vertex below the plane is mirrored above it."""
+    """A crinkled sheet's folds turned to stand out of its plane (through p, normal n) only: a vertex below the plane is mirrored above it,
+    so the film lies between its plane and its plane + crinkle and never dips into the face under it (no coplanar layers, 2026-12-22)."""
     P, F = mesh
     d = (P - V(p)) @ n
     return P + np.outer(np.abs(d) - d, n), F
@@ -46,8 +47,6 @@ def blanket(m, label, c, u, v, su, sv, tones, seed=1, cut=0.22, crinkle=0.012, s
     c, u, v = V(c), unit(u), unit(v)
     n = np.cross(u, v)
     pu, pv = panels
-    # The folds stand OUT only (no coplanar layers): a fold that grid() pushes below the sheet's plane is turned over to stand above it,
-    # so the film lies between `lift` and `lift + crinkle` and never dips into the face under it, which fought it in the depth buffer.
     # The tape is FLUSH (no coplanar layers, 2026-12-21): each sheet stops 15 mm short of a seam, and the 30 mm tape fills the strip between
     # sheets in the sheets' own plane (where the crinkle is zero, at a sheet's edge), so no tape lies over a sheet. Where two tapes cross
     # they are one square.
@@ -175,10 +174,11 @@ def flush_field(c, u, v, su, sv, nu, nv, margin=0.04, gap=0.016):
     return merge(cells), merge(strips)
 
 
-# tracker() itself is now the form with no layers (its head's outer cap open, the lens the head's end); the old name stays for its callers
+# tracker() itself is the form with no layers (its head's outer cap open, the lens the head's end); the old name stays for its callers
 tracker_clear = tracker
 
 
+FLUSH_TRACKER = False  # kept so the milcom-1 modules that set it still import; tracker() is flush for every model since main's own fix
 FLATBOX = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -227,7 +227,7 @@ def flush_cells(c, u, v, su, sv, cells, gap, bd, skip=()):
 
 
 def array_wing(m, sgn, x0, n, plen, pw, cells, yoke=0.8, gap=0.05, cell_col="#2B4580", frame_col="#2A2D33", back_col="#3A3F48", line_col="#9AA3B2",
-               sada_col="#2A2D33", z=0.0, thick=0.03, label="panel", sada_r=0.13):
+               sada_col="#2A2D33", z=0.0, thick=0.03, label="panel", sada_r=0.13, flush=False):
     """One wing out of the +/-X face at x0: a drive, an A-frame yoke, then n panels each a dark frame round a field of cells (the cells
     on +Y), the cell field cut by light lines (`cells` = across, along). Returns the tip's x."""
     s = sgn
@@ -251,3 +251,31 @@ def array_wing(m, sgn, x0, n, plen, pw, cells, yoke=0.8, gap=0.05, cell_col="#2B
             m.add("hinge", "body", frame_col, merge([box((xs + s * (plen + gap / 2), 0, z + k * pw * 0.3), (gap + 0.02, thick * 1.4, 0.08)) for k in (-1, 1)]))
         xs += s * (plen + gap)
     return xs
+
+
+def flat_cells(c, u, v, su, sv, cells, gap, border):
+    """One flat face (centre c, spanning su along u and sv along v, facing u x v) cut into three NON-OVERLAPPING meshes: the border ring,
+    the cells (cells = (along u, along v)) and the lines between them. For a cell field with no layer over another (the no-coplanar rule)."""
+    c, u, v = V(c), unit(u), unit(v)
+    nu, nv = cells
+    iu, iv = su - 2 * border, sv - 2 * border
+    cu, cv = (iu - (nu + 1) * gap) / nu, (iv - (nv + 1) * gap) / nv
+    ring = merge([grid(c + v * (sv / 2 - border / 2), u, v, su, border), grid(c - v * (sv / 2 - border / 2), u, v, su, border),
+                  grid(c + u * (su / 2 - border / 2), u, v, border, iv), grid(c - u * (su / 2 - border / 2), u, v, border, iv)])
+    def cuts(span, n, cl):
+        xs, k = [-span / 2], []
+        x = -span / 2
+        for i in range(n):
+            x += gap; xs.append(x); k.append(False)
+            x += cl; xs.append(x); k.append(True)
+        xs.append(span / 2); k.append(False)
+        return xs, k
+    us, uk = cuts(iu, nu, cu)
+    vs, vk = cuts(iv, nv, cv)
+    cel, rest = [], []
+    for a in range(len(uk)):
+        for b in range(len(vk)):
+            w, h = us[a + 1] - us[a], vs[b + 1] - vs[b]
+            if w > 1e-9 and h > 1e-9:
+                (cel if uk[a] and vk[b] else rest).append(grid(c + u * (us[a] + w / 2) + v * (vs[b] + h / 2), u, v, w, h))
+    return ring, merge(cel), merge(rest)
