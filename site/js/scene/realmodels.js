@@ -267,12 +267,8 @@ const QPS_SAR = { colour: 'satellite', name: 'QPS-SAR', made: 'dimensions', axes
 // models-families-1: begin
 // FAM (forge #174, the families' passes): one family's routes as data, because this file is in the boot graph and every byte of it is a byte of the first visit
 // (registry/budgets.yaml first_visit_bytes): each object is its number and the end of its CelesTrak name; the card says the family's `name`.
+// The first to third passes' routes now live in data/familyroutes.js (fetched late); FAM stays for the passes still open until they move too.
 const FAM = (file, base, pre, rows) => Object.fromEntries(rows.map(([n, c]) => [n, { file, ...base, catalogue: pre + c }]));
-// What the routes of the families' first pass share (forge #174): spread, as the m3-mid block above does, to keep the boot graph small.
-const HAWK360 = { colour: 'satellite', name: 'HawkEye 360 (DEFIANT bus)', made: 'dimensions', axes: 'app' };
-const GRUS1 = { colour: 'satellite', name: 'GRUS-1', made: 'dimensions', axes: 'app' };
-const GRUS3 = { colour: 'satellite', name: 'GRUS-3', made: 'dimensions', axes: 'app' };
-const OG2 = { colour: 'satellite', name: 'ORBCOMM OG2', made: 'dimensions', axes: 'app' };
 // models-families-1: end
 // models-families-3: begin
 // What the routes of the families' third pass share (forge #174): spread, as the blocks above do, to keep the boot graph small.
@@ -333,15 +329,6 @@ const TIANQI6 = { colour: 'satellite', name: 'Tianqi-6', made: 'dimensions', axe
 // fields: the catalogue name is `cat` + the suffix, as CelesTrak calls the number (the test lists them one by one), and the card says `name` + the suffix.
 const R14M2 = (file, cat, name, rows) => Object.fromEntries(rows.map(([n, s]) => [n, { file, colour: 'satellite', name: name + s, catalogue: cat + s, made: 'dimensions', axes: 'app' }]));
 // 0078 r14-m2: end
-// models-families-2: begin
-// What the routes of the families' second pass share (forge #174), spread to keep the boot graph small.
-const OG1 = { colour: 'satellite', name: 'ORBCOMM OG1', made: 'dimensions', axes: 'app' };
-const ION = { colour: 'satellite', name: 'ION Satellite Carrier', made: 'dimensions', axes: 'app' };
-const CENTI1 = { colour: 'satellite', name: 'CentiSpace-1 (test satellite)', made: 'dimensions', axes: 'app' };
-const CENTI2 = { colour: 'satellite', name: 'CentiSpace', made: 'dimensions', axes: 'app' };
-const TIANQI = { colour: 'satellite', name: 'Tianqi (50 kg series)', made: 'dimensions', axes: 'app' };
-const SHIPIN = { colour: 'satellite', name: 'Jilin-1 Shipin', made: 'dimensions', axes: 'app' };
-// models-families-2: end
 // 0078 r14-m3: begin
 // RELEASE 1.4.0, STAGE M3 (public #1095 to #1100, #1111, #1120): the routes of WGS, AEHF, MUOS, SBIRS GEO, AMSAT-OSCAR 7 and SWAS, BY NUMBER, with
 // the name CelesTrak gives each. The military shapes are drawn ONLY from pictures and numbers the US Air Force, Space Force and Navy and the makers
@@ -478,14 +465,6 @@ export const REAL_MODELS = {
     // o3b-mpower (public #1156): 13 craft by number (F12 added 2026-12-10, it was the one missing), from the issue's own table of the live saved data of 2026-10-12
     ...R14M2('o3b-mpower.glb', 'O3B MPOWER F', 'O3b mPOWER F', [[54755, '1'], [54756, '2'], [56367, '4'], [56368, '3'], [58346, '5'], [58347, '6'], [62362, '7'], [62363, '8'], [64866, '9'], [64867, '10'], [100686, '11'], [100687, '12'], [100688, '13']]),
     // 0078 r14-m2: end
-    // models-families-2: begin
-    ...FAM('orbcomm-og1.glb', OG1, 'ORBCOMM FM', [[25118, '06'], [25159, '04'], [25415, '19'], [25416, '20'], [25481, '27'], [25982, '32']]),
-    ...FAM('ion-scv.glb', ION, 'ION SCV-0', [[47504, '02'], [50993, '04'], [52761, '06'], [55051, '08'], [55060, '07'], [56192, '10'], [56957, '11'], [58300, '13'], [58469, '15'], [60573, '12'], [62628, '16'], [62630, '14'], [63230, '17'], [64545, '20'], [64575, '18'], [66682, '22'], [67483, '21'], [68435, '19 (ASTOUNDING ALEXANDRA)'], [69876, '23'], [100917, '26'], [100919, '24'], [100925, '25']]),
-    ...FAM('centispace-1.glb', CENTI1, 'CENTISPACE-1 S', [[43636, '1'], [53757, '3'], [53758, '4'], [54020, '5'], [54021, '6']]),
-    ...FAM('centispace-2.glb', CENTI2, 'CENTISPACE-', [[62576, '1 S7'], [62577, '1 S8'], [62578, '1 S9'], [62579, '1 S10'], [62580, '1 S11'], [62581, '1 S12'], [62582, '1 S13'], [62583, '1 S14'], [62584, '1 S15'], [62585, '1 S16'], [68350, '2 S1'], [68351, '2 S2'], [68352, '2 S3'], [68353, '2 S4'], [68354, '2 S5'], [68355, '2 S6'], [68356, '2 S7'], [68357, '2 S8'], [68358, '2 S9'], [68359, '2 S10'], [69582, '1 GROUP 05 OBJECT A'], [69583, '1 GROUP 05 OBJECT B'], [69584, '1 GROUP 05 OBJECT C'], [69585, '1 GROUP 05 OBJECT D'], [69586, '1 GROUP 05 OBJECT E'], [69587, '1 GROUP 05 OBJECT F'], [69588, '1 GROUP 05 OBJECT G'], [69636, '1 GROUP 05 OBJECT J']]),
-    ...FAM('tianqi.glb', TIANQI, 'TIANQI-', [[48426, '12'], [57792, '21'], [57793, '22'], [57794, '23'], [57795, '24'], [59909, '25'], [59910, '26'], [59911, '27'], [59912, '28'], [61195, '29'], [61196, '30'], [61197, '31'], [61198, '32'], [62365, '33'], [62366, '34'], [62367, '35'], [62368, '36'], [64058, '16'], [64059, '17'], [64060, '18'], [64061, '20'], [67476, '37'], [67477, '38'], [67478, '39'], [67479, '40']]),
-    ...FAM('jilin1-shipin.glb', SHIPIN, 'JILIN-1 0', [[43022, '4'], [43023, '5'], [43024, '6'], [43159, '7'], [43160, '8']]),
-    // models-families-2: end
     25544: { file: 'iss.glb', colour: 'station', name: 'International Space Station', catalogue: 'ISS (ZARYA)' },
     // NAUKA AND POISK ARE PARTS OF THE ISS, catalogued separately because they were launched
     // separately, and their elements track the station they are bolted to. Each used to be drawn as
