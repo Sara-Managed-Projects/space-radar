@@ -3,7 +3,7 @@
 # scripts/check_registry.py check_model_licence: a row NOT listed here that cites one fails, and a row listed here that
 # no longer cites one fails too, so the list only shrinks: remove a row's id when its citations are replaced.
 # The two counts are ceilings that only fall, the same way: lower them when cites are replaced.
-#   geo-buses.yaml "by": "gunter" cites: 151
+#   geo-buses.yaml "by": "gunter" cites: 140
 #   rockets.yaml non-open mentions: 1
 nustar
 noaa21
@@ -146,22 +146,17 @@ guowang-galaxy
 bus-eurostar-e3000
 bus-boeing-702
 bus-boeing-702sp
-bus-a2100ax
 bus-spacebus-4000b
-bus-geostar-2
 bus-dfh-4
 bus-i-3k
 bus-i-2k
 bus-lm2100
 inmarsat-3
-ufo
-mev
 bus-alphabus
 milstar-1
 milstar-2
 dscs-3
 gssap
-telesat-leo-vantage-1
 impulse-mira-2
 spacebus-neo-100
 spacebus-neo-200-vhts
@@ -230,8 +225,6 @@ saudicomsat
 saudisat-1c
 head-1
 gnomes
-cbas
-espasat
 sda-t1tl-lockheed
 sda-t1tl-northrop
 worldview-legion

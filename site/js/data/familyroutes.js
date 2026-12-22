@@ -89,9 +89,9 @@ export const FAMILIES = [
   ['haiyang-3a', 'Haiyang-3A', 'renders', 0, '190t'],
   // Gunter 'HY 4A' with its render; GCAT CAST-968?; only one object
   ['haiyang-4', 'Haiyang-4', 'renders', 0, '1bsg'],
-  // models-milcom-7: CBAS (Boeing 702SP; GCAT 3 200 kg, 7.0 m, span 35 m): USA 283 and USA 342. No picture of either is public, so the file is
-  // the 702SP family's form at GCAT's size (registry kind: illustrative, origin: built) and the card says so
-  ['cbas', 'a 702SP-family relay', 'form', 1, 'xfv 978'],
+  // models-milcom-7: CBAS (GCAT 3 200 kg, 7.0 m, span 35 m; maker and bus undisclosed): USA 283 and USA 342. No picture of either is public, so
+  // the file is a generic geostationary relay at GCAT's size (registry kind: illustrative, origin: built) and the card says so
+  ['cbas', 'a geostationary military relay', 'form', 1, 'xfv 978'],
   // models-milcom-7: ESPASat 1 and 2 (Orbital ATK, about 100 kg, 0.7 x 0.6 m; GCAT): USA 285 and USA 286, off the EAGLE ESPA ring of AFSPC-11.
   // No picture is public: a form factor at the published size (kind: illustrative, origin: built)
   ['espasat', 'an ESPA-class free-flyer', 'form', 1, 'xit 1'],

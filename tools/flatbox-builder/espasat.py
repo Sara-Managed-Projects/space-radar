@@ -5,12 +5,12 @@ ILLUSTRATIVE (level 4): no picture of an ESPASat is public; this is a form-facto
 Metres, the app's axes: the box's long side along Z (+Z the sensor face, toward the Earth), the one wing along +X with its cells toward
 +Y, the separation ring (the ESPA port face) on -X. The origin is the box's centre.
 
-PUBLISHED: GCAT (J. McDowell): "ESPASat 1/2", about 100 kg, a 0.7 x 0.6 m box; Gunter's Space Page (space.skyrocket.de/doc_sdat/
-mycroft.htm): Orbital ATK's ESPASat bus, about 100 kg, a deployable solar array, geostationary; satnews (15 April 2018, after Orbital
+PUBLISHED: GCAT (J. McDowell): "ESPASat 1/2", about 100 kg, a 0.7 x 0.6 m box; satnews (15 April 2018, after Orbital
 ATK's release): ESPASat "an affordable GEO bus that can be launched as a secondary payload from an ESPAStar platform"; Mycroft a
 separable fly-away space situational awareness experiment (AFRL). The ESPA port is 15 in (381 mm) across (Wikipedia, ESPA ring).
 READ OFF PICTURES, LOOKED AT ONLY: Orbital ATK's render of the ESPAStar ring (satnews, "Image of ESPA is courtesy of Orbital ATK"): small
 boxy payloads in silver and white blanket mounted radially on the ring's ports; it does not show an ESPASat on its own.
+REDRAWN 22 Dec 2026 (the licence rule): facts from a source this repository no longer uses are dropped; the shape is unchanged.
 OURS (not published): the blanket tones, the one wing of two 0.6 x 0.55 m panels on a short yoke, the 15 in separation ring on -X,
 the sensor head (a camera with a long baffle, as an SSA craft would carry), the patch and whip antennas, the four thrusters, the tracker.
 """
