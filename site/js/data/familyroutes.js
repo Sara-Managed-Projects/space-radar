@@ -116,5 +116,7 @@ export const FAMILIES = [
   ['eos-04', 'EOS-04', 'renders', 0, '13uw'],
   // Oceansat-2 (ISRO, 2009)
   ['oceansat-2', 'Oceansat-2', 'renders', 0, 'rq3'],
+  // Cartosat-1 (IRS-P5, 2005)
+  ['cartosat-1', 'Cartosat-1', 'renders', 0, 'm3t'],
   // models-families-10: end
 ];

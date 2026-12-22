@@ -561,6 +561,7 @@ export const VISUAL_CLASSES = [
 "hysis",
 "eos-04",
 "oceansat-2",
+"cartosat-1",
 "theos",
 "superview-neo1",
 "superview-neo2",
