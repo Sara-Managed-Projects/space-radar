@@ -17,6 +17,10 @@ set -e
 R=${SPACERADAR_SRC:-$HOME/.cache/spaceradar-src/b2/raw}
 U=https://sbn.psi.edu/pds/shape-models/files/SATURN_SMALL_MOONS
 get() { d=$R/$1; mkdir -p "$d"; [ -s "$d/$2" ] || curl -s -f -m 900 -o "$d/$2" "$3"; echo "$1/$2 $(wc -c < "$d/$2") bytes"; }
+# models/layers-3: Phoebe (Gaskell, 64q) from the same node, and Pallas and Phaethon from DAMIT (damit.cuni.cz, CC BY 4.0, which answers plainly).
+get phoebe phoebe_ver64q.tab.obj https://sbn.psi.edu/pds/shape-models/files/phoebe/phoebe_ver64q.tab.obj
+get pallas shape.obj https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/4395/shape.obj
+get phaethon shape.obj https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/4394/shape.obj
 for m in atlas calypso daphnis epimetheus helene hyperion janus pan pandora prometheus telesto; do
   get "$m" "${m}_30k_plt.tab.obj" "$U/${m}_30k_plt.tab.obj"
 done

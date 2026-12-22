@@ -13,6 +13,12 @@ import * as CUBE from '../data/cubesats.js';
 import { fillSourcedTables, wantFamilyRoutes } from './realmodels.js';
 
 fillSourcedTables(GEO, CUBE);
+// models/layers-3: begin -- the small bodies with their own published shapes (data/smallshapes.js, whose head says why it is not in the boot graph):
+// each key goes into the name routes unless realmodels.js already names it.
+import { REAL_MODELS } from './realmodels.js';
+import { SMALL_SHAPES } from '../data/smallshapes.js';
+for (const [key, entry] of Object.entries(SMALL_SHAPES)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.named, key)) REAL_MODELS.named[key] = entry;
+// models/layers-3: end
 // models/cn-gov: begin -- the families routed by number (data/familyroutes.js) are NOT filled here in a browser: this module comes with the
 // idle warm-up, and that table waits for the first close-up or card (scene/realmodels.js wantFamilyRoutes). A Node caller (a test, a tool
 // counting what is drawn) has no warm-up and no close-up: it awaits this promise (no top-level await: the minifier's target is es2020).

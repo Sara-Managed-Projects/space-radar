@@ -455,6 +455,11 @@ def build_landing_sites(refresh: bool) -> None:
         rows.append(row)
     nmoon = len(rows)
     extra = yaml.safe_load((ROOT / "registry/landing-sites-1-5.yaml").read_text(encoding="utf-8"))
+    # layers-4: a model for a row of NSSDCA's table (registry/landing-sites-1-5.yaml `nssdca_models`, by the row's id)
+    for r in rows:
+        m = (extra.get("nssdca_models") or {}).get(r["id"])
+        if m:
+            r["model"], r["modelName"] = m["model"], m["model_name"]
     refs = {}
     for k, v in extra["references"].items():
         refs[k] = {"label": v["label"], "url": v["url"], "says": re.sub(r"\s+", " ", v["says"])}
@@ -477,6 +482,8 @@ def build_landing_sites(refresh: bool) -> None:
             row["aliases"] = s["aliases"]
         if s.get("model"):
             row["model"] = s["model"]
+        if s.get("model_name"):
+            row["modelName"] = s["model_name"]
         rows.append(row)
     for r in rows:
         if r.get("src") is None:

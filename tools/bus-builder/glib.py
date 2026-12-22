@@ -160,7 +160,7 @@ def reflector(m, label, c, n, rx, ry, depth, up=(0, 0, 1), arm_from=None, feed=T
     m.add(label + "-hub", "body", GREY, lib.frustum(c, hub, 0.1, 0.08, 10))
     if arm_from is not None:
         ap = V(arm_from)
-        m.add(label + "-arm", "foil", foil, lib.rod(ap, hub, 0.035, 8))
+        m.add(label + "-arm", "foil", foil, lib.rod(ap + unit(hub - ap) * 0.06, hub, 0.035, 8))  # from inside the hinge: its end is not on the hinge's face
         m.add(label + "-hinge", "body", GREY, lib.frustum(ap, ap + unit(hub - ap) * 0.12, 0.06, 0.05, 10))
     if feed:
         side = R[:, 0]

@@ -68,6 +68,7 @@ for (const r of records) {
 // nothing): read as text from the routing file, the way scripts/check-model-reach.py reads it, because some routes are built by helpers.
 const routing = readFileSync(join(ROOT, 'site/js/scene/realmodels.js'), 'utf8')
   + readFileSync(join(ROOT, 'site/js/data/geobuses.js'), 'utf8') + readFileSync(join(ROOT, 'site/js/data/cubesats.js'), 'utf8')
+  + readFileSync(join(ROOT, 'site/js/data/smallshapes.js'), 'utf8')  // layers-3
   + readFileSync(join(ROOT, 'site/js/data/familyroutes.js'), 'utf8').replace(/^ {2}\['([a-z0-9-]+)', /gm, "  ['$1.glb', "); // a family row names its file by its id (data/familyroutes.js)
 const routed = [...new Set([...routing.matchAll(/['"`]([a-z0-9][a-z0-9.-]*\.glb)['"`]/g)].map((m) => m[1]))].sort();
 // The Moments (moments/shelf.js): the model ids each story stages, {modelId: [momentId, ...]}.
