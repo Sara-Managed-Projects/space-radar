@@ -1246,6 +1246,20 @@ maker’s renders; details estimated".
 **Credit line:**
 `3D model: built by Space Radar from Amazon's renders of the stowed satellite and the deployed layout drawn in a published brightness study (built from public references); every size is ours`
 
+### The families' seventh pass (2026-12-22, forge #174)
+
+Two new files for two constellations that had no model, built in code (`tools/flatbox-builder/`) from published masses and the
+renditions Gunter's Space Page prints. No dimensions are published, so every size is ours; each row in `registry/models.yaml` says so.
+Every picture was LOOKED AT ONLY; no picture is in any file. Both are routed by catalogue number from `site/js/data/familyroutes.js`.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `geesat.glb` | GeeSAT (Geely), 63 craft: a gold-foil box, two wings of three blue panels, a pale round plate on the Earth face | Geespace's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/geesat-1.htm>), looked at only; 130 kg | ours; facts quoted |
+| `rassvet-3.glb` | Rassvet-3 (Byuro 1440), 46 craft: a long flat white chassis, one array of eight dark panels in a gold frame above it, booms with small dishes | the rendition Gunter's Space Page prints (<https://space.skyrocket.de/doc_sdat/rassvet-3.htm>), looked at only; 370 kg | ours; facts quoted |
+
+**Credit line:**
+`3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
+
 ## 3b-9. Four more built from dimensions — MetOp, XMM-Newton, TerraSAR-X, StriX (2026-10-13)
 
 The seventh batch: two European craft that had no shape of their own, and two radar satellites
