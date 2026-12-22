@@ -420,7 +420,7 @@ export const FAMILIES = [
   ['disksat', 'DiskSat', 'dimensions', 0, '1fv7 1 1 1'],
   // big-1 (2026-12-22): craft of 200 kg and more still generic; all forms
   ['hlw-jss', 'a Chinese satellite-internet test satellite', 'form', 1, '187c 1 12y 1 1 3nk 1 1 1oq 1 1 1 2d7 40 1 1 1 di 1 1 1'],
-  ['gaofen-12-form', 'a Chinese radar imaging satellite (Gaofen-12)', 'form', 1, 'yfi 5h 2ik 7dz 30t'],
+  ['gaofen-12-form', 'a Chinese radar imaging satellite (Gaofen-12)', 'form', 1, 'yfi 5h 2ik 3q9 3nq 30t'], // with GAOFEN-12 03 (52912; GCAT S52912 the same bus and size, models/named-1)
   ['korsat', 'a South Korean military reconnaissance satellite (KORSAT)', 'form', 1, '193z rh 299 yt 21z'],
   ['aerospacelab-vsp', 'a small satellite on the VSP bus (Aerospacelab)', 'form', 1, '19mc b 1 1 5vv'],
   ['jackal', 'a Jackal autonomous orbital vehicle (True Anomaly)', 'form', 1, '19mf 7 2i4 54a'],
@@ -1350,6 +1350,22 @@ export const STAGES = [
   // YINLI-1 R/B and GRAVITY-1 R/B that GCAT names YL-1 Yn Stage 3; only the vehicle's width is published
   ['kick-large-form', 'a Gravity-1 third stage (form; its length is not published)', 'form', 1, '259m fw', 1],
   // collection D9: end
+  // models/named-1: begin -- the last named satellites without a file of their own (the final gap pass of 2026-12-22); each row's registry entry cites its sources
+  // ISRO's Cartosat-3 (IRS-2 bus, 1 625 kg), to ISRO's own drawing of it deployed (URSC, GODL-India); not the Cartosat-2 craft, which look different
+  ['cartosat-3', 'Cartosat-3', 'dimensions', 0, 'ykk'],
+  // MDA's CHORUS-C (GCAT bus 'Radarsat', 2 200 kg), to MDA's renderings; CHORUS-X (ICEYE) is another craft and keeps its own route
+  ['chorus-c', 'CHORUS-C', 'renders', 0, '26dl'],
+  // Hongqing's Honghu-03 test satellite (GCAT bus 'HQ', 500 kg), to the rendering published with its launch report; Honghu-1 and -2 (50 kg) are other craft
+  ['honghu-3', 'Honghu-03', 'renders', 0, '25g2'],
+  // Zhiwei's Haidian-1, DEAR-6 and DEAR-11 joined (about 1 400 kg), to Zhiwei's photograph of the stack
+  ['haidian-1', 'Haidian-1 (DEAR-6 and DEAR-11)', 'dimensions', 0, '26d1'],
+  // OHB Sweden's GMS-T on its InnoSat platform (50 kg), to the picture in OHB Sweden's InnoSat data sheet
+  ['gms-t', 'GMS-T', 'renders', 0, '10j6'],
+  // Xiguang-4 01 (GCAT 200 kg, 3.0 m, 7.0 m span): no picture of the craft, so GCAT's size with an imaging smallsat's layout, the kind and not the craft
+  ['xiguang-4', 'a sub-metre imaging satellite with three cameras', 'dimensions', 1, '261i'],
+  // TJS-27A (CAST) and TJS-27B (SAST): GCAT gives both 4.0 m, 2.0 m and 10 m; nothing of either is public, so one form for both
+  ['tjs-27-form', 'a Chinese communications test satellite', 'form', 1, '25am 2'],
+  // models/named-1: end
 ];
 
 // layers-12: begin -- LAUNCH LIBRARY'S PADS WITH A FILE OF THEIR OWN (layer ground-sites; data/parsers.js names each `pad-ll2-<LL2 id>`). They
