@@ -106,8 +106,6 @@ export const FAMILIES = [
   ['kondor-fka', 'Kondor-FKA', 'dimensions', 0, '17sk 45i'],
   ['persona', 'Persona', 'dimensions', 0, 'u89 16a'],
   // usmil-1 (2026-12-22): US military and government craft; DMSP 5D-3, SPHEREx, Coriolis and TacSat-4 built to pictures, the rest forms
-  ['noss-3', 'a US naval ocean surveillance satellite (NOSS)', 'form', 1, 'ifp'],
-  ['nro-t2', 'a US reconnaissance satellite (USA 81)', 'form', 1, 'gxp'],
   ['wsf-m', 'a US Space Force weather satellite (WSF-M)', 'form', 1, '19w9'],
   ['sbss', 'a US space surveillance satellite (SBSS)', 'form', 1, 'sog'],
   ['sda-tracking-t0', 'a US missile-tracking demonstration satellite', 'form', 1, '19hn 1 1 1 1 1'],
