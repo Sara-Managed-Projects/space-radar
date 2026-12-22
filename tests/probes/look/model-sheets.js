@@ -10,6 +10,7 @@ const urlOf = (path) => new URL(path, document.baseURI).href;
 const SETS = {
   smallsat1: ['cubesat-0.5u', 'cubesat-1.5u', 'cubesat-4u', 'cubesat-8u', 'cubesat-8u-wings', 'cubesat-16u', 'cubesat-16u-wings'],
   smallsat3: ['aprizesat', 'sda-t0-lockheed', 'neonsat', 'saudicomsat', 'saudisat-1c', 'head-1', 'gnomes'],
+  cubedress: ['cubesat-12u-1pan', 'cubesat-12u-4pan', 'cubesat-12u-sail', 'cubesat-16u-4pan', 'cubesat-1u-sail', 'cubesat-2u-boom', 'cubesat-3u-1pan', 'cubesat-3u-4pan', 'cubesat-3u-boom', 'cubesat-4u-boom', 'cubesat-6u-1pan', 'cubesat-6u-3pan', 'cubesat-6u-4pan', 'cubesat-8u-1pan', 'cubesat-8u-4pan'],
   pocketqubes: ['cubesat-1p', 'cubesat-1p-ant', 'cubesat-1.5p', 'cubesat-3p-wings'],
   smallsat6: ['punch-wfi', 'punch-nfi', 'xona-pulsar', 'orbital-sidekick-ghost', 'ionosfera-m', 'bae-azalea', 'alsat-2', 'alsat-1b', 'canx-gnb', 'lincoln-calibration-sphere', 'popacs', 'larets'],
   smallsat2: ['iride-hawk', 'iride-eaglet', 'yam-arrow', 'yam-leostella', 'kepler-aether', 'kepler-aether-2'],

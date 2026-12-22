@@ -47,6 +47,16 @@ export const CUBESAT_NORADS = {
 100911,
 100958
 ],
+"12u-1pan": [
+68408
+],
+"12u-4pan": [
+58025,
+64559
+],
+"12u-sail": [
+60528
+],
 "12u-wings": [
 48892,
 52157,
@@ -95,6 +105,14 @@ export const CUBESAT_NORADS = {
 69940,
 100950,
 101391
+],
+"16u-4pan": [
+59146,
+60471,
+64562,
+64565,
+64592,
+64840
 ],
 "16u-wings": [
 51060,
@@ -199,6 +217,9 @@ export const CUBESAT_NORADS = {
 101555,
 101556
 ],
+"1u-sail": [
+68797
+],
 "2u": [
 32785,
 39430,
@@ -219,6 +240,9 @@ export const CUBESAT_NORADS = {
 68798,
 69794,
 100908
+],
+"2u-boom": [
+43784
 ],
 "3p-wings": [
 58727,
@@ -411,6 +435,24 @@ export const CUBESAT_NORADS = {
 101394,
 101395
 ],
+"3u-1pan": [
+40074
+],
+"3u-4pan": [
+39467,
+43820,
+58020,
+58989,
+60243,
+63216,
+69877
+],
+"3u-boom": [
+38764,
+52899,
+64558,
+67364
+],
 "3u-wings": [
 41849,
 42844,
@@ -596,6 +638,10 @@ export const CUBESAT_NORADS = {
 66787,
 68467
 ],
+"4u-boom": [
+68498,
+68635
+],
 "6u": [
 40037,
 40039,
@@ -714,6 +760,26 @@ export const CUBESAT_NORADS = {
 101390,
 101398,
 101399
+],
+"6u-1pan": [
+43485,
+59289,
+59290,
+59291
+],
+"6u-3pan": [
+43768,
+43808,
+49261,
+49262,
+67389,
+69022
+],
+"6u-4pan": [
+66650,
+66993,
+68429,
+68503
 ],
 "6u-wings": [
 42846,
@@ -857,6 +923,13 @@ export const CUBESAT_NORADS = {
 101396,
 101397
 ],
+"8u-1pan": [
+62610,
+100932
+],
+"8u-4pan": [
+68472
+],
 "8u-wings": [
 63235,
 63351,
@@ -883,10 +956,14 @@ export const CUBESAT_DOUBT = [
 57201,
 57204,
 57208,
+58989,
 59066,
 59067,
 59068,
 59071,
+59289,
+59290,
+59291,
 59776,
 59777,
 59778,
@@ -992,6 +1069,66 @@ export const CUBESAT_FORMS = {
 "3p-wings": [
 "cubesat-1u",
 "a 3P PocketQube form with two deployed panels"
+],
+"3u-4pan": [
+"cubesat",
+"a 3U CubeSat form with four deployed panels"
+],
+"6u-4pan": [
+"cubesat-6u",
+"a 6U CubeSat form with four deployed panels"
+],
+"8u-4pan": [
+"cubesat-6u",
+"an 8U CubeSat form with four deployed panels"
+],
+"12u-4pan": [
+"cubesat-6u",
+"a 12U CubeSat form with four deployed panels"
+],
+"16u-4pan": [
+"cubesat-6u",
+"a 16U CubeSat form with four deployed panels"
+],
+"6u-3pan": [
+"cubesat-6u",
+"a 6U CubeSat form with three deployed panels"
+],
+"3u-1pan": [
+"cubesat",
+"a 3U CubeSat form with one deployed panel"
+],
+"6u-1pan": [
+"cubesat-6u",
+"a 6U CubeSat form with one deployed panel"
+],
+"8u-1pan": [
+"cubesat-6u",
+"an 8U CubeSat form with one deployed panel"
+],
+"12u-1pan": [
+"cubesat-6u",
+"a 12U CubeSat form with one deployed panel"
+],
+"2u-boom": [
+"cubesat-1u",
+"a 2U CubeSat form with a deployed boom"
+],
+"3u-boom": [
+"cubesat",
+"a 3U CubeSat form with a deployed boom"
+],
+"4u-boom": [
+"cubesat",
+"a 4U CubeSat form with a deployed boom"
+],
+"1u-sail": [
+"cubesat-1u",
+"a 1U CubeSat form with a drag sail"
+],
+"12u-sail": [
+"cubesat-6u",
+"a 12U CubeSat form with a drag sail"
 ]
 };
 

@@ -24,6 +24,30 @@ side, the side board itself hinged along its +Y edge and swung out flat, cells t
 Foundation's QUBIK photograph (libre.space/projects/qubik, CC BY-SA 4.0), TU Delft's Delfi-PQ renders (tudelft.nl/lr/delfi-space/delfi-pq), Alba Orbital's photograph of a 3P
 PocketQube in its clean room (albaorbital.com/pocketqube-standard) and Clara Marques's photograph of the Orbital Temple PocketQube (Wikimedia Commons, CC BY-SA 4.0): black boards
 with rows of small cells and gold-plated edges and pads, the backplate standing out under the body as a flange.
+
+MORE GCAT SHAPES (smallsat-7, 2026-12-22): generic forms for the `Shape` words the forms above do not draw, files cubesat-<units>-<variant>.glb, on the same body, rails, end
+fittings and whip. ILLUSTRATIVE: each is the common layout of its kind, not any one craft. Read in GCAT (planet4589.org satcat, 2026-12-22) for the CubeSat rows of each shape.
+  -4pan ('Box+4 pan'; 3u 6u 8u 12u 16u): THE CROSS. Each long face's panel, as long as the body and as wide as the face between its rails, hinged at the -Z end and swung out
+     90 degrees, the four lying in one plane across the end, cells on the panel's outer (stowed) face, now facing -Z (away from the +Z aperture), the bare board facing +Z. Looked at
+     only: USC ISI's MAVERIC render (isi.edu/centers-serc/research/nanosatellites/maveric, read 2026-12-22, all rights reserved) and the CSUM picture of ROBUSTA-3A in orbit
+     (csum.umontpellier.fr, 'Robusta-3A celebrates 2 years in orbit', all rights reserved): four full-length panels in a cross at one end. Read: ALBus (Guzik et al., ESMATS 2018,
+     esmats.eu/amspapers/pastpapers/pdfs/2018/guzik.pdf: four panels the body's length deployed along a short side); SAMSON (SmallSat 2012 SSC12-VII-2: a 6U with four deployable panels, two 30 x 20 cm
+     and two 30 x 10 cm, i.e. one per long face). 16u-4pan is NOT the cross: all seven GCAT 16U 'Box+4 pan' rows are Spire LEMUR 16U craft (Lemur-2 JohnnyTruong, Rocinante,
+     TomatoKechup; Hubble Network's Lilo, Stitch, Scooby, Shaggy), and Spire's own 16U render (spire.com/space-services/lemur-space-platform, looked at, all rights reserved)
+     shows two wings of two body-length panels, hinged on the long rails: drawn so, panels as wide as the face between its rails (0.209 m).
+  -3pan ('Box+3 pan'; 6u): NO PHOTOGRAPH of AISTECHSAT 2, Hydra 2/3 or Polar Scout (Yukon, Kodiak) was found. AISTECHSAT 2 and the Hydra craft are Aistech's, whose platforms GomSpace
+     builds; GomSpace's NanoPower DSP datasheet (rev. 3.2, 2025-08-25, gomspace.com, looked at) mounts its wings only on a 6U's 3U sides, each with up to two deployed panels of the
+     side's width. OURS: three 0.095 m panels the body's length, two on +X and one on -X, hinged on the rails and laid flat, cells +Y (the wings above): span 0.52 m, near GCAT's 0.5 m.
+  -1pan ('Box+pan', 'Box+1 pan', 'Box+panel'; 3u 6u 8u 12u): one wing of one panel off +X, cells +Y; on a 3U 0.095 m wide, on the wider forms as wide as the 226 mm face between its
+     rails (0.209 m; EnduroSat's 6U deployable array is 209 x 342 mm stowed, endurosat.com, read 2026-12-22).
+  -boom ('Box+boom'; 2u 3u 4u): one boom along -Z from a canister on the -Z end (STACER-like, 11 to 7 mm across), a 25 mm sensor box at its tip. Lengths: 2u 0.5 m (SNUGLITE: 100 x 100 x
+     227 mm stowed, 727 mm with the boom out, gnss.snu.ac.kr/projects/snuglite-i and Applied Sciences 10(7):2507, 2020); 3u 1.0 m (CINEMA's magnetometer boom, 'a 1 m boom', UC Berkeley
+     EECS-2010-83 and Berkeley News 2012-07-31); 4u 0.75 m (IO-1: GCAT span 1.2 m less the 0.454 m body; ours).
+  -sail ('Box+sail'; 1u 12u): a square drag sail across the -Z end, four booms along its diagonals from a hub, the film's edges slack between the boom tips; both sides drawn.
+     Corner-to-corner span from GCAT: 1u 0.6 m (WASEDA-SAT-ZERO-II), 12u 1.5 m (Ernst). ACS3 (12U, a 9 m solar sail) has its own procedural shape and is not this form. 6u-sail is
+     NOT drawn: GCAT's only 6U 'Box+sail' rows are PREFIRE 1 and 2, with ACS3's exact 12.7 m span; PREFIRE is a 6U Earth-science CubeSat carrying a spectrometer, with no sail (NASA Small Satellite Missions blog), so
+     the rows look copied from ACS3 and should not be routed to a sail.
+  The -Z end plate of these forms is sized along its own axes (frame(true_aft_plate=True)); the forms above keep their bytes, and on 6U and 8U their -Z plate stands out of the end.
 """
 import math
 import os
@@ -87,8 +111,10 @@ def long_faces(m, x, y, z, cell_rows=None):
         m.add("cells", "solar-panel", CELL, cm)
 
 
-def frame(m, x, y, z):
-    """Four rails (8.5 mm square, the standard's minimum), a frame, two end plates."""
+def frame(m, x, y, z, true_aft_plate=False):
+    """Four rails (8.5 mm square, the standard's minimum), a frame, two end plates.
+    `true_aft_plate` (smallsat-7): the -Z plate's sizes follow its swapped axes. Without it (the forms built before, kept byte for byte) the -Z plate of a body that is not square
+    across (6U, 8U) is drawn turned 90 degrees and stands out of the body's end; the new variants pass True."""
     m.add("frame", "body", SIDE, lib.box((0, 0, 0), (x - 0.02, y - 0.02, z - 0.02)))  # 10 mm inside the faces and end plates, so nothing is coplanar with them
     for ex in (-1, 1):
         for ey in (-1, 1):
@@ -98,7 +124,8 @@ def frame(m, x, y, z):
                 m.add("rail-end", "body", RAIL_D, lib.box((ex * (x / 2 - RW / 2), ey * (y / 2 - RW / 2), ez * (z / 2 + 0.002)), (RW * 0.9, RW * 0.9, 0.004)))
     # the end plates: aluminium, with a recess frame
     for ez in (-1, 1):
-        m.add("end-plate", "body", PLATE, lib.grid((0, 0, ez * (z / 2 + 0.0005)), (1, 0, 0) if ez > 0 else (0, 1, 0), (0, 1, 0) if ez > 0 else (1, 0, 0), x - 2 * RW, y - 2 * RW, 1, 1))
+        su, sv = (x - 2 * RW, y - 2 * RW) if (ez > 0 or not true_aft_plate) else (y - 2 * RW, x - 2 * RW)
+        m.add("end-plate", "body", PLATE, lib.grid((0, 0, ez * (z / 2 + 0.0005)), (1, 0, 0) if ez > 0 else (0, 1, 0), (0, 1, 0) if ez > 0 else (1, 0, 0), su, sv, 1, 1))
         # the ring sits ON the plate's plane, half sunk: it crosses the plate at right angles, never grazes it (a grazing ring speckled)
         m.add("end-recess", "body", RAIL_D, lib.torus((0, 0, ez * (z / 2 + 0.0005)), (0, 0, 1), min(x, y) * 0.3, 0.0015, 24, 4))
 
@@ -129,9 +156,9 @@ def whip(m, x, y, z, length=0.17):
     m.add("whip", "foil", RAIL, lib.rod(p + V(0, 0, -0.008), p + V(x * 0.55, y * 0.2, -0.008 - length * 0.6), 0.0012, 4))
 
 
-def wings(m, x, y, z, panels=3, out=0.095):
-    """Two wings of `panels` hinged panels, each `out` m out by the body's length, on hinges along the +/-X rails. Cells face +Y, the pale back -Y."""
-    for sgn in (-1, 1):
+def wings(m, x, y, z, panels=3, out=0.095, sides=(-1, 1)):
+    """Two wings (or the wings on `sides` only) of `panels` hinged panels, each `out` m out by the body's length, on hinges along the +/-X rails. Cells face +Y, the pale back -Y."""
+    for sgn in sides:
         # the panels start 8 mm off the body face; the root block fills 2.5 to 7.5 mm, so no face of one lies on a face of another
         x0 = sgn * (x / 2 + 0.008)
         for k in range(panels):
@@ -144,6 +171,93 @@ def wings(m, x, y, z, panels=3, out=0.095):
             if k:  # the first hinge is the root block itself
                 m.add("wing-hinge", "body", GREY, lib.rod((hx, -0.0045, -z * 0.45), (hx, -0.0045, z * 0.45), 0.0028, 6))
         m.add("wing-root", "body", RAIL_D, lib.box((sgn * (x / 2 + 0.005), 0, 0), (0.005, 0.012, z * 0.92)))
+
+
+# ---- more GCAT shapes (smallsat-7) -------------------------------------------------------------------------------------------------------------------------------
+PANEL_T = 0.003
+
+
+def cross(m, x, y, z, faces=("+x", "-x", "+y", "-y")):
+    """End-hinged panels (the 'cross'): each long face's panel, as long as the body and as wide as the face between its rails, hinged at the -Z end and swung
+    out 90 degrees, so that the panels lie in one plane across the body's end. Cells on the panel's outer (stowed) face, which now faces -Z; the bare board's back faces +Z.
+    The panel's back is flush with the end (z = -Z/2), its root 3 mm off the long face; two hinge blocks a panel sit on its back, 1.5 mm clear of it."""
+    n = V(0, 0, -1)
+    L = z * 0.96
+    for f in faces:
+        d = V(1, 0, 0) if f[1] == "x" else V(0, 1, 0)
+        d = d * (1 if f[0] == "+" else -1)
+        half, w = (x / 2, y - 2 * RW) if f[1] == "x" else (y / 2, x - 2 * RW)
+        c = d * (half + 0.003 + L / 2) + V(0, 0, -z / 2 - PANEL_T / 2)
+        u, v = d, np.cross(n, d)  # u x v = n
+        cells_ = (max(2, int(L // 0.082)), max(1, int(w // 0.042)))
+        for role, col, mesh in lib.cell_panel(c, u, v, L, w, cells_, 0.003, SIDE, cell_col=CELL, thick=PANEL_T, back_col=SIDE, border=0.004, flush=True):
+            m.add("cross-panel", role, col, mesh)
+        for s in (-1, 1):
+            m.add("cross-hinge", "body", GREY, lib.box(d * (half + 0.0045) + v * (s * w * 0.3) + V(0, 0, -z / 2 + 0.0045), (0.005, 0.012, 0.006) if f[1] == "x" else (0.012, 0.005, 0.006)))
+
+
+def boom(m, x, y, z, length):
+    """One deployable boom along -Z from a canister on the -Z end (clear of the end's fittings), a tapered STACER-like rod, a small sensor box at its tip."""
+    p = V(x * 0.25, -y * 0.25, -z / 2)
+    m.add("boom-canister", "body", GREY, lib.frustum(p, p + V(0, 0, -0.02), 0.009, 0.008, 12))
+    m.add("boom", "body", RAIL, lib.frustum(p + V(0, 0, -0.02), p + V(0, 0, -0.02 - length), 0.0055, 0.0035, 8, caps=True))
+    m.add("boom-tip", "body", BLACK, lib.box(p + V(0, 0, -0.02 - length - 0.0115), (0.025, 0.025, 0.025)))
+
+
+SAIL = "#D2D6DC"         # aluminised film
+
+
+def sail(m, x, y, z, diag):
+    """A square drag sail across the -Z end: a deployer hub, four booms along the sail's diagonals, four film quadrants between them (both sides drawn).
+    `diag` is the sail's corner-to-corner span, as GCAT's `Span` gives it."""
+    s = min(x, y)
+    hb = s * 0.3
+    zs = -z / 2 - 0.02
+    m.add("sail-hub", "body", GREY, lib.box((0, 0, -z / 2 - 0.015), (hb, hb, 0.026)))
+    R = diag / 2
+    corners = [V(R * cx / math.sqrt(2), R * cy / math.sqrt(2), zs) for cx, cy in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
+    # each edge slack between its two boom tips: its middle drawn 8% of the half-diagonal in towards the hub (the film's scalloped edge)
+    mids = [(corners[k] + corners[(k + 1) % 4]) / 2 for k in range(4)]
+    mids = [V(p_[0], p_[1], 0) * (1 - 0.08 * math.sqrt(2)) + V(0, 0, zs) for p_ in mids]
+    Vv = np.array([V(0, 0, zs)] + corners + mids)
+    F = np.array([f for k in range(4) for f in ([0, 1 + k, 5 + k], [0, 5 + k, 1 + (k + 1) % 4])], dtype=np.int64)
+    m.add("sail", "body", SAIL, lib.merge([(Vv, F), (Vv.copy(), F[:, ::-1].copy())]))
+    for cn in corners:
+        dxy = unit(V(cn[0], cn[1], 0))
+        a = V(0, 0, zs + 0.006) + dxy * (hb / 2 * math.sqrt(2))
+        m.add("sail-boom", "body", RAIL_D, lib.rod(a, V(cn[0], cn[1], zs + 0.006), 0.002, 6))
+
+
+# variant -> how it is drawn; see the module docstring for the layouts and where they come from
+BOOM_LEN = {"2u": 0.5, "3u": 1.0, "4u": 0.75}
+SAIL_DIAG = {"1u": 0.6, "12u": 1.5}
+VARIANTS = {"4pan": ("3u", "6u", "8u", "12u", "16u"), "3pan": ("6u",), "1pan": ("3u", "6u", "8u", "12u"), "boom": ("2u", "3u", "4u"), "sail": ("1u", "12u")}
+
+
+def build_variant(units, var):
+    assert units in VARIANTS[var], (units, var)
+    X, Y, Z = DIMS[units]
+    m = Model("cubesat-%s-%s" % (units, var))
+    frame(m, X, Y, Z, true_aft_plate=True)
+    long_faces(m, X, Y, Z)
+    fittings(m, X, Y, Z)
+    if var != "sail":
+        whip(m, X, Y, Z)
+    if var == "4pan":
+        if units == "16u":
+            wings(m, X, Y, Z, panels=2, out=X - 2 * RW)   # Spire's LEMUR 16U: two wings of two panels
+        else:
+            cross(m, X, Y, Z)
+    elif var == "3pan":
+        wings(m, X, Y, Z, panels=2, sides=(1,))
+        wings(m, X, Y, Z, panels=1, sides=(-1,))
+    elif var == "1pan":
+        wings(m, X, Y, Z, panels=1, out=0.095 if X < 0.15 else X - 2 * RW, sides=(1,))
+    elif var == "boom":
+        boom(m, X, Y, Z, BOOM_LEN[units])
+    elif var == "sail":
+        sail(m, X, Y, Z, SAIL_DIAG[units])
+    return m
 
 
 # ---- PocketQubes (smallsat-6) ------------------------------------------------------------------------------------------------------------------------------------
@@ -221,6 +335,8 @@ def build_pq(n, ant=False, with_wings=False):
 
 
 def build(units="3u", with_wings=False):
+    if "-" in units and units.split("-", 1)[1] in VARIANTS:
+        return build_variant(*units.split("-", 1))
     if units.endswith("p") or units.endswith("p-ant"):
         return build_pq(float(units.split("p")[0]), ant=units.endswith("-ant"), with_wings=with_wings)
     X, Y, Z = DIMS[units]

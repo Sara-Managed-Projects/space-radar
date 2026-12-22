@@ -25,7 +25,9 @@ check(rows.length >= 500, `registry/cubesats.yaml was read (${rows.length} rows)
 const FORMS = ['0.5u', '1u', '1.5u', '2u', '3u', '4u', '6u', '8u', '12u', '16u', '1p', '1.5p', '3p']; // smallsat-1 (2026-12-21): 0.5U, 1.5U, 4U, 8U, 16U; smallsat-6: PocketQubes
 const WINGED = ['3u', '6u', '8u', '12u', '16u', '3p'];
 const ANTENNAS = ['1p']; // smallsat-6: GCAT's 'Box+2 ant' on a 1P
-const keyOf = (r) => r.form + (r.wings ? '-wings' : '') + (r.ant ? '-ant' : '');
+const DRESSED = { '4pan': ['3u', '6u', '8u', '12u', '16u'], '3pan': ['6u'], '1pan': ['3u', '6u', '8u', '12u'], boom: ['2u', '3u', '4u'], sail: ['1u', '12u'] }; // smallsat-7
+const DRESS_SHAPE = { '4pan': /^Box\s*\+\s*4\s*pan\??$/i, '3pan': /^Box\s*\+\s*3\s*pan\??$/i, '1pan': /^Box\s*\+\s*(1\s*)?pan(el)?\??$/i, boom: /^Box\s*\+\s*boom\??$/i, sail: /^Box\s*\+\s*sail\??$/i };
+const keyOf = (r) => r.form + (r.wings ? '-wings' : '') + (r.ant ? '-ant' : '') + (r.dress ? '-' + r.dress : '');
 const seen = new Set(); const counts = {};
 for (const r of rows) {
   check(Number.isInteger(r.norad) && !seen.has(r.norad), `${r.name}: ${r.norad} is listed twice`);
@@ -38,7 +40,8 @@ for (const r of rows) {
   check(!!r.ant === ant && (!ant || ANTENNAS.includes(r.form)), `${r.name}: ant=${r.ant} does not follow GCAT's shape '${r.shape}' on a ${r.form}`);
   // a `?` in GCAT's bus or shape is GCAT's doubt, and the row must say so (smallsat-1)
   check(!!r.doubt === (/\?/.test(String(r.bus || '')) || /\?/.test(String(r.shape))), `${r.name}: doubt=${r.doubt} does not follow GCAT's '${r.bus || ''}' / '${r.shape}'`);
-  check(r.wings === two && (r.wings || plain || ant), `${r.name}: wings=${r.wings} does not follow GCAT's shape '${r.shape}'`);
+  if (r.dress) check(!!DRESSED[r.dress] && DRESSED[r.dress].includes(r.form) && DRESS_SHAPE[r.dress].test(String(r.shape).trim()), `${r.name}: dress ${r.dress} does not follow GCAT's shape '${r.shape}' on a ${r.form}`);
+  check(r.wings === two && (r.wings || plain || ant || !!r.dress), `${r.name}: wings=${r.wings} does not follow GCAT's shape '${r.shape}'`);
   if (r.wings) check(WINGED.includes(r.form), `${r.name}: a ${r.form} with wings has no file`);
   const key = keyOf(r);
   counts[key] = (counts[key] || 0) + 1;
@@ -81,7 +84,7 @@ const dims = { '1u': [0.1, 0.1, 0.1135], '2u': [0.1, 0.1, 0.227], '3u': [0.1, 0.
   '1p': [0.05, 0.05, 0.05], '1.5p': [0.05, 0.05, 0.082], '3p': [0.05, 0.05, 0.178] }; // smallsat-6: the PocketQube Standard's bodies without the backplate (1.5P extended on its 64 mm unit step)
 for (const key of Object.keys(REAL_MODELS.cubeForm)) {
   const row = new RegExp(`id: cubesat-${key.replace('.', '-')}, .*?body_x_m: ([\\d.]+), body_y_m: ([\\d.]+), body_z_m: ([\\d.]+)`).exec(yaml);
-  check(!!row && [1, 2, 3].every((i) => Math.abs(Number(row[i]) - dims[key.replace('-wings', '').replace('-ant', '')][i - 1]) < 1e-9), `cubesat-${key}: the registry row's body is not the standard's size`);
+  check(!!row && [1, 2, 3].every((i) => Math.abs(Number(row[i]) - dims[key.replace(/-(wings|ant|4pan|3pan|1pan|boom|sail)$/, '')][i - 1]) < 1e-9), `cubesat-${key}: the registry row's body is not the standard's size`);
 }
 
 if (problems.length) { console.error('cubesat forms FAILED:\n  ' + problems.slice(0, 40).join('\n  ')); process.exit(1); }
