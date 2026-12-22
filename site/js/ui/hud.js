@@ -96,7 +96,9 @@ export function reticleFit(side, vw, vh, isWorld = false) {
 export const TAG_BESIDE_MIN_PX = 120;
 export function besideWidth(px, halfX, vw, leader = LEADER_PX, margin = EDGE_PX, area = null) {
   const a = area || { left: 0, right: vw };
-  const free = Math.floor(Math.max(a.right - margin - (px.x + halfX + leader), px.x - halfX - leader - (a.left + margin)));
+  // 2 px under the side: the width is measured a frame later and the stack's edge moves by a fraction (look run 50937105519:
+  // wrapped to exactly the side, 1e-9 px over it, and placed across the stack again).
+  const free = Math.floor(Math.max(a.right - margin - (px.x + halfX + leader), px.x - halfX - leader - (a.left + margin))) - 2;
   return free >= TAG_BESIDE_MIN_PX ? free : 0;
 }
 

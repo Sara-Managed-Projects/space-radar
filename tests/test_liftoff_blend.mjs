@@ -85,6 +85,8 @@ check(H.blendScale(0, early, 0.3) === early && H.blendScale(trueS, 0, 0.3) === t
   check(wrap >= U.TAG_BESIDE_MIN_PX && wrap < tag.w, `the three lines wrap to the free side, ${wrap} px`);
   const wrapped = { w: wrap, h: 2 * tag.h };
   const p = U.tagPlacement(px, stack, wrapped, vw, vh, U.LEADER_PX, U.EDGE_PX, area);
+  const nudged = U.tagPlacement({ x: px.x + 0.5, y: px.y }, { w: stack.w + 0.6, h: stack.h }, wrapped, vw, vh, U.LEADER_PX, U.EDGE_PX, area);
+  check(nudged.side === p.side, 'still beside it when the stack has moved half a pixel since the width was measured');
   const clearX = p.side === 'right' ? p.x >= px.x + stack.w / 2 : p.x + wrapped.w <= px.x - stack.w / 2;
   check((p.side === 'right' || p.side === 'left') && clearX, `beside the stack (${p.side}, x ${p.x.toFixed(0)}), not across it`);
   check(p.vert === 'mid' && Math.abs(p.y + wrapped.h / 2 - px.y) < 1e-9, 'level with the stack\'s middle');
