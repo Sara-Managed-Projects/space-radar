@@ -724,9 +724,6 @@ const MADE_HERE = { 'deep-psyche': ['psyche.glb', 'Psyche'], 'deep-lucy': ['lucy
   // 2026-10-20, release 1.3.0 W1-b (public #1085, #1087, #1088): three more built here, until then the generic probe.
   'deep-mars-express': ['mars-express.glb', 'Mars Express'], 'deep-hayabusa2': ['hayabusa2.glb', 'Hayabusa2'], 'deep-hope': ['hope.glb', 'Hope (Emirates Mars Mission)'],
   // 0077 W1-b: end
-  // 2026-12-21, batch layers-2: four more built here, routed from scene/sourcedtables.js.
-  'deep-euclid': ['euclid.glb', 'Euclid'], 'deep-chandrayaan-2': ['chandrayaan2-orbiter.glb', 'Chandrayaan-2 orbiter'], 'deep-danuri': ['danuri.glb', 'Danuri (KPLO)'],
-  'deep-mmx': ['mmx.glb', 'MMX (Martian Moons eXploration)'],
 };
 for (const [id, [file, name]] of Object.entries(MADE_HERE)) {
   const rec = byId.get(id);
@@ -734,6 +731,17 @@ for (const [id, [file, name]] of Object.entries(MADE_HERE)) {
   check(entry && entry.file === file && entry.made === 'dimensions' && entry.axes === 'app' && !entry.generic && !entry.build, `${id} is drawn with ${file}, built here, to the app's axes: ${JSON.stringify(entry)}`);
   const line = drawingLine(rec);
   check(typeof line === 'string' && line.startsWith(`drawn as ${name}`) && line.includes('shape built from published dimensions') && !line.includes('a published model') && !line.includes('generic'),
+    `${id}: the card says it is drawn as ${name}, built from published dimensions: ${line}`);
+}
+// 2026-12-21, batch layers-2: four more built here, routed from scene/sourcedtables.js. Their rows carry an `attitude:`, so the
+// frame comes from data/modelframes.js and the route does not say axes: 'app' (tests/test_attitude.mjs: one or the other).
+for (const [id, [file, name]] of Object.entries({ 'deep-euclid': ['euclid.glb', 'Euclid'], 'deep-chandrayaan-2': ['chandrayaan2-orbiter.glb', 'Chandrayaan-2 orbiter'],
+  'deep-danuri': ['danuri.glb', 'Danuri (KPLO)'], 'deep-mmx': ['mmx.glb', 'MMX (Martian Moons eXploration)'] })) {
+  const rec = byId.get(id);
+  const entry = realModelFor(rec);
+  check(entry && entry.file === file && entry.made === 'dimensions' && !entry.axes && !entry.generic && !entry.build, `${id} is drawn with ${file}, built here, its frame from its row: ${JSON.stringify(entry)}`);
+  const line = drawingLine(rec);
+  check(typeof line === 'string' && line.startsWith(`drawn as ${name}`) && line.includes('shape built from published dimensions') && !line.includes('generic'),
     `${id}: the card says it is drawn as ${name}, built from published dimensions: ${line}`);
 }
 // 0077 W1-b: begin
@@ -748,7 +756,7 @@ for (const [id, [file, name]] of Object.entries(MADE_HERE)) {
     `deep-gaia: the card says it is drawn as Gaia, built from published dimensions: ${line}`);
 }
 // 0077 W1-b: end
-for (const id of [...ADDED.filter((x) => x !== 'deep-gaia'), 'deep-mars-express', 'deep-lro', ...ADDED_ROUND].filter((x) => !OWN_MODEL[x] && !MADE_HERE[x])) {
+for (const id of [...ADDED.filter((x) => x !== 'deep-gaia'), 'deep-mars-express', 'deep-lro', ...ADDED_ROUND].filter((x) => !OWN_MODEL[x] && !MADE_HERE[x] && !['deep-euclid', 'deep-chandrayaan-2', 'deep-danuri', 'deep-mmx'].includes(x))) {
   const rec = byId.get(id);
   // No model of its own in the repository, so the generic probe -- and the card says so. (Gaia,
   // in the osculating table since 2026-09-22, keeps the one scene/models.js builds for it.)
