@@ -121,5 +121,7 @@ export const FAMILIES = [
   // Muon Space's Condor-M: FireSat (the protoflight and the first three) and SNC's Vindlér 2.0, each its own payload
   ['firesat', 'FireSat', 'renders', 0, '1ct4 53t d 4'],
   ['vindler', 'Vindlér 2.0', 'renders', 0, '1guc 2 2'],
+  // Tianfu Dongpo 08/09/10 (CGSTL): GCAT (2026-12-20) gives them as Jilin-1 GaoFen 03D-44/45/46 on the JL-1 bus, 42 kg, launched with 03D-47..50
+  ['jilin1-gf03', 'Jilin-1 Gaofen-03D (Tianfu Dongpo)', 'dimensions', 0, '1671 1 3'],
   // models-families-10: end
 ];
