@@ -37,7 +37,7 @@ def box_body(m, sx, sy, sz, seed=5):
     gp.radiators(m, sx, sy, sz, face=OSR_BLUE, seam=OSR_SEAM, over=0.0, wide=0.0, tiles=(5, 14), zc=0.0)
     for ex in (-1, 1):
         for ey in (-1, 1):
-            m.add("rail", "body", gp.SILVER_D, box((ex * (sx / 2 + 0.01), ey * (sy / 2 + 0.01), 0), (0.05, 0.05, sz)))
+            m.add("rail", "body", gp.SILVER_D, box((ex * (sx / 2 + 0.01), ey * (sy / 2 + 0.01), 0), (0.06, 0.06, sz - 0.08)))  # faces and ends clear of the crinkled blankets
     # equipment bands across the walls: the gold is broken by thin silver seams where the payload shelves meet the walls
     for k in (-0.25, 0.1, 0.35):
         for sgn in (-1, 1):
