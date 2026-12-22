@@ -14,6 +14,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { realModelFor, unpackNorads } = await import(pathToFileURL(join(ROOT, 'site/js/scene/realmodels.js')).href);
 await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
 const { STAGES } = await import(pathToFileURL(join(ROOT, 'site/js/data/familyroutes.js')).href);
+// Collection D7's rows (models/layers-10, from the row of ariane1-h8 on) are held by tests/test_stages_d7.mjs; this test counts the rows before them.
+const D7_AT = STAGES.findIndex(([id]) => id === 'ariane1-h8');
+const BEFORE_D7 = D7_AT < 0 ? STAGES : STAGES.slice(0, D7_AT);
 const problems = [];
 /** The longest side of a .glb in metres: every node's scale times its mesh's position bounds (min/max of the accessor). */
 function glbLongest(path) {
@@ -49,7 +52,7 @@ const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
 const lists = {};
 // Rows of a later collection that put other names on a D4 file say so in their card name (Minotaur I and Taurus fourth stages that reuse the
 // Pegasus third stage, a Pegasus third stage catalogued as APEX R/B: collection D6) and are counted by their own test, tests/test_stages_d6.mjs.
-for (const [id, name, made, generic, packed, stage] of STAGES) if (!/reuses|catalogued as/.test(name)) (lists[id] ||= []).push(...unpackNorads(packed));
+for (const [id, name, made, generic, packed, stage] of BEFORE_D7) if (!/reuses|catalogued as/.test(name)) (lists[id] ||= []).push(...unpackNorads(packed));
 for (const [name, norad, file, len, count] of WANT) {
   const id = file.replace('.glb', '');
   const got = rb(norad, name);
@@ -72,10 +75,12 @@ for (const n of [59277, 63177, 68654, 69122, 69419]) {
   const got = rb(n, 'CZ-8 R/B');
   check(got && got.file === 'cz3-stage3.glb' && /Long March 8/.test(got.name || ''), `CZ-8 R/B ${n} wears the Long March 3 third stage under its own name: ${JSON.stringify(got)}`);
 }
-// The names this collection left out keep the generic stage.
+// The names this collection left out (they kept the generic stage until collection D7).
+const OWN = new Set(['electron-kick.glb', 'ariane5-eps.glb', 'pegasus-stage3.glb', 'cz6a-stage2.glb', 'cz8a-stage2.glb', 'thor-ablestar.glb']);
 for (const [name, norad] of [['PEGASUS R/B(2)', 25484], ['HAPS R/B', 37229]]) {
   const got = rb(norad, name);
-  check(got && !got.file && got.generic === true && got.build === 'stage', `${name} (${norad}) keeps the generic stage: ${JSON.stringify(got)}`);
+  // since collection D7 (tests/test_stages_d7.mjs) each wears a file or form of its own: here, only that it wears none of this collection's files
+  check(got && got.build === 'stage' && !OWN.has(got.file), `${name} (${norad}) wears none of this collection's files: ${JSON.stringify(got)}`);
 }
 let listed = 0;
 for (const id of ['electron-kick', 'ariane5-eps', 'pegasus-stage3', 'cz6a-stage2', 'cz8a-stage2', 'thor-ablestar']) {
@@ -89,4 +94,4 @@ if (problems.length) {
   console.error(problems.map((p) => `FAIL ${p}`).join('\n'));
   process.exit(1);
 }
-console.log(`ok: ${listed} catalogue numbers on the six D4 stage lists, each on its own file at its row's length; the Ariane 5 split holds; the CZ-8 wears the Long March 3 third stage; PEGASUS R/B(2) and HAPS stay generic`);
+console.log(`ok: ${listed} catalogue numbers on the six D4 stage lists, each on its own file at its row's length; the Ariane 5 split holds; the CZ-8 wears the Long March 3 third stage; PEGASUS R/B(2) and HAPS wear none of D4's files`);

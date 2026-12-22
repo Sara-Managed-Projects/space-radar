@@ -237,27 +237,33 @@ def gslv_cus():
     9.9 m long with 15 t of propellant, the CUS12 of the earlier flights 8.7 m (Wikipedia 'Geosynchronous Satellite Launch
     Vehicle'; GCAT 9.9 m by 2.8 m), one CE-7.5, 2.14 m long and 1.56 m across, and its two steering engines (Wikipedia 'CE-7.5';
     ISRO 'GSLV' page). Pictures: ISRO's photograph 'Indigenous Cryogenic Upper Stage of GSLV-F09 at Stage Preparation Facility.jpg'
-    (Commons, GODL-India, looked at): the open aft end with its white insulated rim, the dark nozzle inside the skirt, two
-    steering-engine chambers and white-blanketed boxes, the tanks' grey-silver insulation panels with long lines along them.
-    OURS: the split of the length (aft skirt 2.6 m round the engine, tanks 6.4 m, equipment bay 0.9 m), the nozzle's exit (1.4 m across, its lip
-    0.15 m inside the skirt's rim), the lines' and boxes' places, the equipment bay's finish."""
+    (Commons, GODL-India, looked at): the CE-7.5's dark bell and its two steering-engine chambers standing below a short white
+    insulated aft rim and white-blanketed boxes, the tanks' grey-silver insulation panels with long lines along them.
+    Collection D7 (models/layers-10): the aft skirt no longer runs from 0 to 2.6 m round the engine (it hid the CE-7.5 from the side
+    and from below); it is a short thrust-frame skirt from 1.95 to 2.6 m, so the engine, its bell and the steering engines show as
+    the photographs show them. OURS: the split of the length (aft skirt 0.65 m above the engine, tanks 6.4 m, equipment bay 0.9 m),
+    the bell's length (1.5 m of the engine's 2.14 m), the lines' and boxes' places, the equipment bay's finish."""
     s = Stage("gslv-cus")
     R = 1.4
     YA = 2.6                                     # the top of the aft skirt, the oxygen tank's lower ring
-    s.barrel("aft-skirt", 0.0, YA, R, "#8E9399", seg=80, stringers=20, stringer_col="#7D8288")
-    inner(s, "aft-skirt-in", 0.0, YA, R, "#2C2E32", seg=80)
-    s.barrel("aft-rim", 0.0, 0.22, R + 0.012, "#ECEDEE", seg=80)
-    s.plate_disc("aft-rim-face", 0.0, R + 0.012, "#D9DBDD", up=False, seg=80, r_in=R - 0.14)
-    yt = 1.75
-    s.engine_head("ce75", yt, 0.2, 0.3, "#6F747B", line_col="#B5BAC1")
-    s.bell("ce75-bell", yt, 0.1, 0.7, yt - 0.15, "#3E3C3A", seg=48, n=16, p=1.7, ribs=6, inner_col="#1F1F21")
-    for a in (0, 180):                            # the two steering engines, gimballed beside the main one
-        c = polar(0.95, a)
-        s.bell("steering", 1.25, 0.04, 0.11, 0.38, "#8C9299", x=c[0], z=c[2], seg=20, n=8, p=1.6, inner_col="#2A2C30")
-        s.add("steering-head", "body", "#6F747B", frustum(V(c[0], 1.25, c[2]), V(c[0], 1.5, c[2]), 0.06, 0.05, 12, caps=True))
-    for k, a in enumerate(ang_ring(4, 45)):       # white-blanketed boxes in the skirt
-        s.add("skirt-box", "body", "#E6E7E8", box(polar(1.05, a, 1.6), (0.34, 0.34, 0.22), frame_at(a)))
-    s.struts("thrust-frame", [polar(0.22, a, yt + 0.2) for a in ang_ring(6)], [polar(1.3, a + 30, 2.3) for a in ang_ring(6)], "#8E949B", r=0.04)
+    YS = 1.95                                    # the skirt's lower rim (D7: was 0, round the whole engine)
+    s.barrel("aft-skirt", YS, YA, R, "#8E9399", seg=80, stringers=20, stringer_col="#7D8288")
+    inner(s, "aft-skirt-in", YS, YA, R, "#2C2E32", seg=80)
+    s.barrel("aft-rim", YS, YS + 0.22, R + 0.012, "#ECEDEE", seg=80)
+    s.plate_disc("aft-rim-face", YS, R + 0.012, "#D9DBDD", up=False, seg=80, r_in=R - 0.14)
+    yt = 1.5                                     # the CE-7.5's throat plane; the exit at 0
+    s.engine_head("ce75", yt, 0.22, 0.45, "#6F747B", line_col="#B5BAC1")
+    s.bell("ce75-bell", yt, 0.1, 0.76, yt, "#3E3C3A", seg=56, n=18, p=1.7, ribs=8, inner_col="#1F1F21")
+    s.pipe("ce75-turbine-exhaust", [V(0.25, yt + 0.3, 0.1), V(0.55, yt - 0.1, 0.12), V(0.7, 0.75, 0.14)], 0.05, "#9A938A")
+    s.bottle("ce75-gas-generator", V(-0.3, yt + 0.25, -0.25), 0.12, "#8C9299")
+    for a in (90, 270):                           # the two steering engines, gimballed beside the main one, hung from the skirt
+        c = polar(1.0, a)
+        s.bell("steering", 1.45, 0.04, 0.12, 0.42, "#8C9299", x=c[0], z=c[2], seg=20, n=8, p=1.6, inner_col="#2A2C30")
+        s.add("steering-head", "body", "#6F747B", frustum(V(c[0], 1.45, c[2]), V(c[0], 1.75, c[2]), 0.07, 0.06, 12, caps=True))
+        s.struts("steering-mount", [V(c[0], 1.74, c[2] + d) for d in (-0.05, 0.05)], [polar(R - 0.08, a + d, YS + 0.05) for d in (-8, 8)], "#8E949B", r=0.025)
+    for k, a in enumerate(ang_ring(4, 45)):       # white-blanketed boxes on the thrust frame inside the skirt
+        s.add("skirt-box", "body", "#E6E7E8", box(polar(1.0, a, 2.3), (0.34, 0.3, 0.22), frame_at(a)))
+    s.struts("thrust-frame", [polar(0.24, a, yt + 0.47) for a in ang_ring(6)], [polar(1.3, a + 30, 2.05) for a in ang_ring(6)], "#8E949B", r=0.04)
     dome_c(s, "lox-aft-dome", YA, R - 0.012, 0.5, "#A9AEB5", up=False, seg=72, n=8, cap_r=0.35)
     s.ring("aft-ring", YA, R, 0.06, "#6F747B", lift=0.014, seg=80)
     s.barrel("tanks", YA, 9.0, R, "#A2A7AD", seg=80, welds=4, weld_col="#868B91", weld_w=0.03, panels=6, tint=0.035)
