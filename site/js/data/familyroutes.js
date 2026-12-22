@@ -350,8 +350,9 @@ export const FAMILIES = [
   ['formosat7r', 'a FORMOSAT-7R satellite', 'form', 1, '18rl'],
   // models-families-18: end
   // models-families-19: begin -- forge #174, the families' nineteenth pass
-  // Satellogic's NUSAT-56, -57 and -64 (2026): Satellogic flies one form factor, the one satellogic-newsat.glb draws (its registry row)
-  ['satellogic-newsat', 'Satellogic NewSat', 'dimensions', 0, '25uo b 5c'],
+  // Satellogic's NUSAT-56, -57 and -64 (2026) and TSAT-1A (2024, Satellogic's NewSat Mark V for Urugus, GCAT's 'Newsat V' bus): Satellogic
+  // flies one form factor, the one satellogic-newsat.glb draws (its registry row)
+  ['satellogic-newsat', 'Satellogic NewSat', 'dimensions', 0, '19v6 vzi b 5c'],
   // ESA's FLEX (2026), the FLuorescence EXplorer on Thales Alenia Space's Myriade bus: no published size, so an illustrative form laid
   // out after ESA's rendering
   ['flex', 'a FLEX satellite', 'form', 1, '25ox'],

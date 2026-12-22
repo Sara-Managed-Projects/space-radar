@@ -1268,7 +1268,7 @@ Three new files for craft that had no model of their own, built in code (`tools/
 `site/js/data/familyroutes.js`. All three are illustrative forms (made 'form', generic: their cards say so). For FLEX no size is
 published, so it is laid out after ESA's rendering, LOOKED AT ONLY; no picture is in any file. For SpaceEye-T1 and EOS SAT-1 no picture
 from a source this project may use was found, so they are drawn at GCAT's size. The same pass routes four more numbers onto files that
-draw their designs: PELICAN-12 onto `planet-pelican.glb`, TANAGER-2 onto `tanager1.glb`, and NUSAT-56, -57 and -64 onto
+draw their designs: PELICAN-12 onto `planet-pelican.glb`, TANAGER-2 onto `tanager1.glb`, and NUSAT-56, -57 and -64 and TSAT-1A onto
 `satellogic-newsat.glb`.
 
 | File | What | Figures from | Licence |
