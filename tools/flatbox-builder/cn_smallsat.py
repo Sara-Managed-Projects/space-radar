@@ -144,3 +144,44 @@ def sar_smallsat(m, BX, BY, BZ, ant=(0.9, 0.9), wings=2, plen=0.6, pw=0.7, seed=
     for s in (-1, 1):
         flib.array_wing(m, s, s * (BX / 2 + 0.015), wings, plen, pw, (6, 5), yoke=0.15, gap=0.03, cell_col=CELL, frame_col=FRAME, back_col="#3A3F48",
                         line_col=LINE, sada_col=DARK, z=-0.05, thick=0.025, sada_r=0.04)
+
+
+def eo_imager(m, BX, BY, BZ, barrel_r=0.3, barrel_len=0.7, wings=2, plen=0.9, pw=0.8, foil=FOIL_GOLD, seed=1, body_cells_faces=False):
+    """An agile optical imager: a box in foil in an aluminium frame, a telescope barrel standing on the Earth face (+Z) with a sunshade
+    cut on a slant and a dark baffle inside, two star trackers on the barrel, X-band downlink horns on gimbals, GNSS patches on the sky
+    end; two wings (wings=0: cells on the body's two broad sides instead)."""
+    flib.blanket_box(m, "body-foil", (0, 0, 0), (BX, BY, BZ), foil, faces="xXyY" if not body_cells_faces else "xX", seed=seed, panels=(2, 1), crinkle=0.014)
+    m.add("ends", "body", FACE, box((0, 0, 0), (BX - 0.01, BY - 0.01, BZ), faces="zZ" if not body_cells_faces else "zZyY"))
+    rails(m, BX + 0.03, BY + 0.03, BZ, w=0.024)
+    if body_cells_faces:
+        for n in (1, -1):
+            body_cells(m, V(0, n * (BY / 2 + 0.008), 0), V(-n, 0, 0), V(0, 0, 1), BX - 0.06, BZ - 0.06, (max(4, int(BX / 0.12)), max(4, int(BZ / 0.12))))
+    zE, zS = BZ / 2, -BZ / 2
+    # the telescope: a stepped barrel in foil, a slanted sunshade, the dark baffle and the secondary's spider seen inside
+    r, L = barrel_r, barrel_len
+    m.add("barrel-base", "body", FRAME, frustum((0, 0, zE), (0, 0, zE + 0.06), r * 1.25, r * 1.2, 24))
+    segs = 12
+    for k in range(segs):
+        a0, a1 = 2 * np.pi * k / segs, 2 * np.pi * (k + 1) / segs
+        p0, p1 = V(np.cos(a0) * r, np.sin(a0) * r, zE + 0.06), V(np.cos(a1) * r, np.sin(a1) * r, zE + 0.06)
+        h0, h1 = L * (1 + 0.25 * np.sin(a0)), L * (1 + 0.25 * np.sin(a1))   # the slant: longer on +Y
+        m.add("barrel", "foil", foil[k % 3], quad(p0, p1, p1 + V(0, 0, h1), p0 + V(0, 0, h0), 1, 3, crinkle=0.008, seed=seed * 20 + k, outward=(p0 + p1) * V(1, 1, 0)))
+        q0, q1 = p0 * V(0.92, 0.92, 1), p1 * V(0.92, 0.92, 1)
+        m.add("baffle", "body", "#14171C", quad(q0 + V(0, 0, h0 * 0.98), q1 + V(0, 0, h1 * 0.98), q1 + V(0, 0, 0.1), q0 + V(0, 0, 0.1), 1, 1, outward=-(p0 + p1) * V(1, 1, 0)))
+        m.add("barrel-rim", "body", FRAME, quad(q0 + V(0, 0, h0 * 0.98), q1 + V(0, 0, h1 * 0.98), p1 + V(0, 0, h1), p0 + V(0, 0, h0), 1, 1, outward=(0, 0, 1)))
+    m.add("primary", "mirror", "#1A2230", disc((0, 0, zE + 0.16), (0, 0, 1), r * 0.88, 24))
+    m.add("spider", "body", DARK, merge([box((0, 0, zE + 0.16 + L * 0.45), (r * 1.8, 0.012, 0.012)), box((0, 0, zE + 0.16 + L * 0.45), (0.012, r * 1.8, 0.012)),
+                                          frustum((0, 0, zE + 0.16 + L * 0.4), (0, 0, zE + 0.16 + L * 0.5), r * 0.22, r * 0.22, 12)]))
+    for a in (0.6, 2.5):
+        c = V(np.cos(a) * (r + 0.05), np.sin(a) * (r + 0.05), zE + 0.06 + L * 0.35)
+        m.add("star-trackers", "body", DARK, merge([box(c, (0.07, 0.07, 0.09)), frustum(c + V(0, 0, 0.045), c + V(np.cos(a) * 0.04, np.sin(a) * 0.04, 0.16), 0.03, 0.045, 10, caps=False)]))
+    # two X-band downlink horns on short gimbal posts at the Earth face's corners
+    for x, y in ((BX * 0.38, -BY * 0.36), (-BX * 0.38, -BY * 0.36)):
+        m.add("x-band-post", "body", FRAME, rod((x, y, zE), (x, y, zE + 0.1), 0.02, 6))
+        m.add("x-band-horn", "body", "#E4E6E3", frustum((x, y, zE + 0.1), (x, y, zE + 0.19), 0.03, 0.055, 10, caps=False))
+    for x in (-1, 1):
+        patch(m, (x * BX * 0.3, BY * 0.25, zS), (0, 0, -1), 0.09, label="gnss-patch")
+    if wings:
+        for s in (-1, 1):
+            flib.array_wing(m, s, s * (BX / 2 + 0.015), wings, plen, pw, (7, 6), yoke=0.25, gap=0.035, cell_col=CELL, frame_col=FRAME, back_col="#3A3F48",
+                            line_col=LINE, sada_col=DARK, z=-BZ * 0.15, thick=0.025, sada_r=0.05)
