@@ -574,6 +574,7 @@ export const VISUAL_CLASSES = [
 "eseo",
 "formosat8a",
 "vrss1",
+"mbzsat",
 "superview-neo1",
 "superview-neo2",
 "superview-neo3",

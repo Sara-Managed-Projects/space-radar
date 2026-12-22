@@ -1262,6 +1262,15 @@ Every picture was LOOKED AT ONLY; no picture is in any file. They are routed by 
 
 **Credit line:**
 `3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
+### The families' seventeenth pass (2026-12-22, forge #174)
+
+One new file for a craft that had no model of its own, built in code (`tools/flatbox-builder/`) from GCAT's size, with MBRSC's
+rendering LOOKED AT ONLY for the layout; no picture is in the file. Routed by catalogue number from `site/js/data/familyroutes.js`.
+
+| File | What | Figures from | Licence |
+|---|---|---|---|
+| `mbzsat.glb` | MBRSC's MBZ-SAT: a tall gold-blanket body, a hexagonal deck, four two-panel wings in an X | GCAT (750 kg, 3.0 m across, 5.0 m span; CC BY 4.0); MBRSC's rendering, looked at only | this repository's |
+
 ### The families' sixteenth pass (2026-12-22, forge #174)
 
 Two new files for craft that had no model of their own, built in code (`tools/flatbox-builder/`) from GCAT's sizes, with the

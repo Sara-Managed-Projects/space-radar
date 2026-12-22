@@ -330,4 +330,8 @@ export const FAMILIES = [
   // ABAE's VRSS-1 'Francisco de Miranda' (2012), on CAST's CAST-2000 bus
   ['vrss1', 'VRSS-1', 'dimensions', 0, 'txa'],
   // models-families-16: end
+  // models-families-17: begin -- forge #174, the families' seventeenth pass
+  // MBRSC's MBZ-SAT (2025), the UAE's high-resolution imaging satellite
+  ['mbzsat', 'MBZ-SAT', 'renders', 0, '1cbm'],
+  // models-families-17: end
 ];
