@@ -22,8 +22,10 @@ const rows = readFileSync(join(ROOT, 'registry/cubesats.yaml'), 'utf8').split('\
 check(rows.length >= 500, `registry/cubesats.yaml was read (${rows.length} rows)`);
 
 // 1
-const FORMS = ['0.5u', '1u', '1.5u', '2u', '3u', '4u', '6u', '8u', '12u', '16u']; // smallsat-1 (2026-12-21): 0.5U, 1.5U, 4U, 8U, 16U
-const WINGED = ['3u', '6u', '8u', '12u', '16u'];
+const FORMS = ['0.5u', '1u', '1.5u', '2u', '3u', '4u', '6u', '8u', '12u', '16u', '1p', '1.5p', '3p']; // smallsat-1 (2026-12-21): 0.5U, 1.5U, 4U, 8U, 16U; smallsat-6: PocketQubes
+const WINGED = ['3u', '6u', '8u', '12u', '16u', '3p'];
+const ANTENNAS = ['1p']; // smallsat-6: GCAT's 'Box+2 ant' on a 1P
+const keyOf = (r) => r.form + (r.wings ? '-wings' : '') + (r.ant ? '-ant' : '');
 const seen = new Set(); const counts = {};
 for (const r of rows) {
   check(Number.isInteger(r.norad) && !seen.has(r.norad), `${r.name}: ${r.norad} is listed twice`);
@@ -32,25 +34,27 @@ for (const r of rows) {
   check(/^S\d+/.test(String(r.jcat || '')) && String(r.shape || '').length > 0, `${r.name}: no GCAT citation (jcat, shape)`);
   const two = /^Box\s*\+\s*2\s*pan\??$/i.test(String(r.shape).trim());
   const plain = /^(Box\??|Cube)$/i.test(String(r.shape).trim());
+  const ant = /^Box\s*\+\s*2\s*ant\??$/i.test(String(r.shape).trim());
+  check(!!r.ant === ant && (!ant || ANTENNAS.includes(r.form)), `${r.name}: ant=${r.ant} does not follow GCAT's shape '${r.shape}' on a ${r.form}`);
   // a `?` in GCAT's bus or shape is GCAT's doubt, and the row must say so (smallsat-1)
   check(!!r.doubt === (/\?/.test(String(r.bus || '')) || /\?/.test(String(r.shape))), `${r.name}: doubt=${r.doubt} does not follow GCAT's '${r.bus || ''}' / '${r.shape}'`);
-  check(r.wings === two && (r.wings || plain), `${r.name}: wings=${r.wings} does not follow GCAT's shape '${r.shape}'`);
+  check(r.wings === two && (r.wings || plain || ant), `${r.name}: wings=${r.wings} does not follow GCAT's shape '${r.shape}'`);
   if (r.wings) check(WINGED.includes(r.form), `${r.name}: a ${r.form} with wings has no file`);
-  const key = r.form + (r.wings ? '-wings' : '');
+  const key = keyOf(r);
   counts[key] = (counts[key] || 0) + 1;
 }
 
 // 2
 const rec = (norad, name, klass = 'satellite') => ({ id: `sat-${norad}`, name, klass, layer: 'active', meta: { noradId: norad } });
 for (const r of rows) {
-  const want = `cubesat-${r.form}${r.wings ? '-wings' : ''}.glb`;
+  const want = `cubesat-${keyOf(r)}.glb`;
   const got = realModelFor(rec(r.norad, r.name));
   check(got && got.file === want && got.generic === true, `${r.name} (${r.norad}): wears ${got && (got.file || got.build)}, the registry says ${want}`);
   if (got) check(/uncertain/.test(got.name) === !!r.doubt && /XL/.test(got.name) === !!r.xl, `${r.name}: the card's name '${got.name}' does not say what the row says (doubt ${!!r.doubt}, xl ${!!r.xl})`);
   const odd = realModelFor(rec(r.norad, 'SOMETHING ELSE ENTIRELY'));
   check(odd && odd.file === want, `${r.name}: the form follows the number, and a renamed object lost it`);
 }
-for (const [k, v] of Object.entries(counts)) check(JSON.stringify(CUBESAT_NORADS[k]) === JSON.stringify(rows.filter((r) => r.form + (r.wings ? '-wings' : '') === k).map((r) => r.norad).sort((a, b) => a - b)), `data/cubesats.js disagrees with the registry about ${k} (${v})`);
+for (const [k, v] of Object.entries(counts)) check(JSON.stringify(CUBESAT_NORADS[k]) === JSON.stringify(rows.filter((r) => keyOf(r) === k).map((r) => r.norad).sort((a, b) => a - b)), `data/cubesats.js disagrees with the registry about ${k} (${v})`);
 
 check(JSON.stringify(CUBESAT_DOUBT) === JSON.stringify(rows.filter((r) => r.doubt).map((r) => r.norad).sort((a, b) => a - b)), 'data/cubesats.js CUBESAT_DOUBT disagrees with the registry');
 check(JSON.stringify(CUBESAT_XL) === JSON.stringify(rows.filter((r) => r.xl).map((r) => r.norad).sort((a, b) => a - b)), 'data/cubesats.js CUBESAT_XL disagrees with the registry');
@@ -73,10 +77,11 @@ for (const [key, entry] of Object.entries(REAL_MODELS.cubeForm)) {
 }
 const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
 const dims = { '1u': [0.1, 0.1, 0.1135], '2u': [0.1, 0.1, 0.227], '3u': [0.1, 0.1, 0.3405], '6u': [0.2263, 0.1, 0.366], '12u': [0.2263, 0.2263, 0.366],
-  '0.5u': [0.1, 0.1, 0.05675], '1.5u': [0.1, 0.1, 0.17025], '4u': [0.1, 0.1, 0.454], '8u': [0.2263, 0.1, 0.454], '16u': [0.2263, 0.2263, 0.488] };
+  '0.5u': [0.1, 0.1, 0.05675], '1.5u': [0.1, 0.1, 0.17025], '4u': [0.1, 0.1, 0.454], '8u': [0.2263, 0.1, 0.454], '16u': [0.2263, 0.2263, 0.488],
+  '1p': [0.05, 0.05, 0.05], '1.5p': [0.05, 0.05, 0.082], '3p': [0.05, 0.05, 0.178] }; // smallsat-6: the PocketQube Standard's bodies without the backplate (1.5P extended on its 64 mm unit step)
 for (const key of Object.keys(REAL_MODELS.cubeForm)) {
   const row = new RegExp(`id: cubesat-${key.replace('.', '-')}, .*?body_x_m: ([\\d.]+), body_y_m: ([\\d.]+), body_z_m: ([\\d.]+)`).exec(yaml);
-  check(!!row && [1, 2, 3].every((i) => Math.abs(Number(row[i]) - dims[key.replace('-wings', '')][i - 1]) < 1e-9), `cubesat-${key}: the registry row's body is not the standard's size`);
+  check(!!row && [1, 2, 3].every((i) => Math.abs(Number(row[i]) - dims[key.replace('-wings', '').replace('-ant', '')][i - 1]) < 1e-9), `cubesat-${key}: the registry row's body is not the standard's size`);
 }
 
 if (problems.length) { console.error('cubesat forms FAILED:\n  ' + problems.slice(0, 40).join('\n  ')); process.exit(1); }

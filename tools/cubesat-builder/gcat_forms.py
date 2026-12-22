@@ -23,7 +23,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 REG = os.path.join(ROOT, "registry", "cubesats.yaml")
 FORMS = {"0.5U": "0.5u", "1U": "1u", "1.5U": "1.5u", "2U": "2u", "3U": "3u", "4U": "4u", "6U": "6u", "8U": "8u", "12U": "12u", "16U": "16u", "6UXL": "6u", "12UXL": "12u"}
-WINGED = {"3u", "6u", "8u", "12u", "16u"}
+WINGED = {"3u", "6u", "8u", "12u", "16u", "3p"}
+# smallsat-6 (2026-12-22): PocketQubes, drawn to the PocketQube Standard (issue 1, 2018). GCAT's `PocketQube 1P` / `1.5P` / `3P` name the form; its bare `PQ` names none, and is read as a
+# 1P only where GCAT's own row gives a 1P's 0.05 m length and 0.25 kg (the Standard's 1P mass). 'Box+2 ant' on a 1P wears the 1P form with its two tape antennas (`"ant": true`).
+PQ_FORMS = {"1P": "1p", "1.5P": "1.5p", "3P": "3p"}
+ANTENNAS = {"1p"}
 
 
 def read_gcat(paths):
@@ -52,6 +56,15 @@ def form_of(bus):
     return FORMS[m.group(1)], bool(m.group(2)), m.group(1).endswith("XL")
 
 
+def pq_form_of(d):
+    m = re.match(r"^PocketQube\s+(\d(?:\.\d)?P)$", d.get("Bus", ""))
+    if m:
+        return PQ_FORMS.get(m.group(1))
+    if d.get("Bus") == "PQ" and d.get("Length") == "0.050" and d.get("Mass") == "0.250":
+        return "1p"
+    return None
+
+
 def shape_of(shape):
     s = re.sub(r"\s+", "", shape)
     q = s.endswith("?")
@@ -60,6 +73,8 @@ def shape_of(shape):
         return False, q
     if re.fullmatch(r"Box\+2pan", s, re.I):
         return True, q
+    if re.fullmatch(r"Box\+2ant", s, re.I):
+        return "ant", q
     return None
 
 
@@ -87,15 +102,25 @@ def main():
         if not d or d.get("Type", "").strip()[:1] != "P":
             continue
         f = form_of(d.get("Bus", ""))
+        pq = pq_form_of(d)
+        if pq:
+            f = (pq, False, False)
         s = shape_of(d.get("Shape", ""))
         if not f or s is None:
             continue
         form, fdoubt, xl = f
         wings, sdoubt = s
+        ant = wings == "ant"
+        if ant:
+            wings = False
+            if form not in ANTENNAS:
+                continue
         if wings and form not in WINGED:
             continue
         row = {"norad": n, "name": o["OBJECT_NAME"], "jcat": d["JCAT"], "form": form, "wings": wings, "shape": d["Shape"]}
-        if d["Bus"] != "Cubesat " + form.upper():
+        if ant:
+            row["ant"] = True
+        if d["Bus"] != ("Cubesat " + form.upper() if not pq else "PocketQube " + form.upper()):
             row["bus"] = d["Bus"]
         if fdoubt or sdoubt:
             row["doubt"] = True
@@ -116,7 +141,7 @@ def main():
         head = text[: text.index("  - {")]
         open(REG, "w", encoding="utf-8").write(head + "\n".join(rows) + "\n")
     import collections
-    print(collections.Counter(r["form"] + ("-wings" if r["wings"] else "") + ("?" if r.get("doubt") else "") for r in add), file=sys.stderr)
+    print(collections.Counter(r["form"] + ("-wings" if r["wings"] else "") + ("-ant" if r.get("ant") else "") + ("?" if r.get("doubt") else "") for r in add), file=sys.stderr)
 
 
 if __name__ == "__main__":

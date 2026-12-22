@@ -16,6 +16,10 @@
 # 8U and 16U also with two panels; a 16U with a maker's suffix (M16P, MP16, EPIC, MP42) is a 16U (`bus` keeps GCAT's words). `"doubt": true` where GCAT writes its own `?` on the form
 # or the shape: the card says the form is uncertain. `"xl": true` for 6U XL and 12U XL, drawn as the 6U or 12U body: the extra volume depends on the dispenser and is not drawn,
 # and the card says so. The paragraph above still holds for everything else not drawn (one, three, four or eight panels, booms, sails, antennas; 0.25U and 0.3U).
+# SMALLSAT-6 (2026-12-22): POCKETQUBES, by the same rule. GCAT's `PocketQube 1P`, `1.5P` and `3P` name the form; its bare `PQ` names none and is read as a 1P only where GCAT's own row gives a
+# 1P's 0.05 m length and 0.25 kg. Drawn to the PocketQube Standard, issue 1 (TU Delft, Alba Orbital, GAUSS; 7 June 2018): a 50 mm square body (1P 50 mm long, 3P 178 mm) on a 1.6 mm sliding
+# backplate 58 mm wide; the 1.5P (82 mm) is not in the Standard and is extended on its 64 mm unit step. 'Box+2 ant' on a 1P wears the 1P form with its two tape antennas (`"ant": true`),
+# 'Box+2 pan' on a 3P its two deployed panels. A 3P with three panels (HUNITY) is not drawn.
 version: 1
 satellites:
   - {"norad": 27844, "name": "CUTE-1 (CO-55)", "jcat": "S27844", "form": "1u", "wings": false, "shape": "Box"}
@@ -205,6 +209,7 @@ satellites:
   - {"norad": 58336, "name": "LEMUR-2-JK0903EM1407", "jcat": "S58336", "form": "16u", "wings": false, "shape": "Box"}
   - {"norad": 58340, "name": "LEMUR-2-MJR092620", "jcat": "S58340", "form": "16u", "wings": false, "shape": "Box"}
   - {"norad": 58562, "name": "ALISIO-1", "jcat": "S58562", "form": "6u", "wings": false, "shape": "Box"}
+  - {"norad": 58727, "name": "UNICORN-2L", "jcat": "S58727", "form": "3p", "wings": true, "shape": "Box+2 pan"}
   - {"norad": 58755, "name": "NANOFF B", "jcat": "S58755", "form": "2u", "wings": false, "shape": "Box"}
   - {"norad": 58810, "name": "NANOFF A", "jcat": "S58810", "form": "2u", "wings": false, "shape": "Box"}
   - {"norad": 58848, "name": "AAC-HSI-SAT3", "jcat": "S58848", "form": "6u", "wings": true, "shape": "Box + 2 pan"}
@@ -499,6 +504,9 @@ satellites:
   - {"norad": 66659, "name": "JACK K", "jcat": "S66659", "form": "3u", "wings": false, "shape": "Box"}
   - {"norad": 66661, "name": "SNUGLITE-III", "jcat": "S66661", "form": "3u", "wings": false, "shape": "Box"}
   - {"norad": 66662, "name": "E3T-1 (E3TESTER-1)", "jcat": "S66662", "form": "12u", "wings": false, "shape": "Box"}
+  - {"norad": 66668, "name": "SARI-1", "jcat": "S66668", "form": "1p", "wings": false, "shape": "Box+2 ant", "ant": true}
+  - {"norad": 66669, "name": "SARI-2", "jcat": "S66669", "form": "1p", "wings": false, "shape": "Box+2 ant", "ant": true}
+  - {"norad": 66671, "name": "ANISCSAT-1", "jcat": "S66671", "form": "1p", "wings": false, "shape": "Box+2 ant", "ant": true}
   - {"norad": 66672, "name": "BRO-17", "jcat": "S66672", "form": "8u", "wings": false, "shape": "Box"}
   - {"norad": 66673, "name": "PHASMA-LAMARR", "jcat": "S66673", "form": "3u", "wings": false, "shape": "Box"}
   - {"norad": 66674, "name": "BRO-20", "jcat": "S66674", "form": "8u", "wings": false, "shape": "Box"}
@@ -642,6 +650,7 @@ satellites:
   - {"norad": 68434, "name": "VIREON-1", "jcat": "S68434", "form": "16u", "wings": false, "shape": "Box", "bus": "Cubesat 16U EPIC"}
   - {"norad": 68437, "name": "AIGLONSAT-1", "jcat": "S68437", "form": "1u", "wings": false, "shape": "Box"}
   - {"norad": 68444, "name": "SHARJAH-SAT-2", "jcat": "S68444", "form": "6u", "wings": false, "shape": "Box"}
+  - {"norad": 68446, "name": "HADES-SA (SPINNYONE)", "jcat": "S68446", "form": "1p", "wings": false, "shape": "Box+2 ant", "ant": true}
   - {"norad": 68454, "name": "AISSAT 4", "jcat": "S68454", "form": "6u", "wings": false, "shape": "Box"}
   - {"norad": 68456, "name": "PARUS-6U1", "jcat": "S68456", "form": "6u", "wings": false, "shape": "Box"}
   - {"norad": 68458, "name": "SAL-E", "jcat": "S68458", "form": "3u", "wings": false, "shape": "Box"}
@@ -651,7 +660,9 @@ satellites:
   - {"norad": 68470, "name": "LUNA-2", "jcat": "S68470", "form": "6u", "wings": false, "shape": "Box", "bus": "Cubesat 6U?", "doubt": true}
   - {"norad": 68471, "name": "LEMUR-2-DELOITTE-3", "jcat": "S68471", "form": "6u", "wings": false, "shape": "Box"}
   - {"norad": 68474, "name": "BLACK KITE-2", "jcat": "S68474", "form": "8u", "wings": false, "shape": "Box"}
+  - {"norad": 68475, "name": "UNICORN-2S", "jcat": "S68475", "form": "3p", "wings": true, "shape": "Box+2 pan"}
   - {"norad": 68476, "name": "LEMUR-2-JULIA-JOEL", "jcat": "S68476", "form": "3u", "wings": true, "shape": "Box+ 2 pan"}
+  - {"norad": 68477, "name": "UNICORN-2R", "jcat": "S68477", "form": "3p", "wings": true, "shape": "Box+2 pan"}
   - {"norad": 68478, "name": "FOSSASAT-2E25", "jcat": "S68478", "form": "3u", "wings": false, "shape": "Box"}
   - {"norad": 68479, "name": "LEMUR-2-PEGGY-2004", "jcat": "S68479", "form": "3u", "wings": true, "shape": "Box+ 2 pan"}
   - {"norad": 68480, "name": "LEMUR-2-IRINA", "jcat": "S68480", "form": "3u", "wings": true, "shape": "Box+ 2 pan"}
@@ -794,6 +805,15 @@ satellites:
   - {"norad": 101072, "name": "FLOCK 4J-2", "jcat": "S101072", "form": "3u", "wings": true, "shape": "Box+2 pan"}
   - {"norad": 101073, "name": "FLOCK 4J-3", "jcat": "S101073", "form": "3u", "wings": true, "shape": "Box+2 pan"}
   - {"norad": 101074, "name": "FLOCK 4J-4", "jcat": "S101074", "form": "3u", "wings": true, "shape": "Box+2 pan"}
+  - {"norad": 101092, "name": "SIDLOC PQ-03", "jcat": "S101092", "form": "1p", "wings": false, "shape": "Box", "bus": "PQ"}
+  - {"norad": 101093, "name": "NIS-PQ (QUBIK-5)", "jcat": "S101093", "form": "1p", "wings": false, "shape": "Box", "bus": "PQ"}
+  - {"norad": 101095, "name": "ERMINAZ-2V (AO-130)", "jcat": "S101095", "form": "1p", "wings": false, "shape": "Box", "bus": "PQ"}
+  - {"norad": 101096, "name": "SIDLOC PQ-06", "jcat": "S101096", "form": "1p", "wings": false, "shape": "Box", "bus": "PQ"}
+  - {"norad": 101097, "name": "SIDLOC PQ-04", "jcat": "S101097", "form": "1p", "wings": false, "shape": "Box", "bus": "PQ"}
+  - {"norad": 101098, "name": "ERMINAZ-2U (AO-129)", "jcat": "S101098", "form": "1p", "wings": false, "shape": "Box", "bus": "PQ"}
+  - {"norad": 101101, "name": "UNNE-1B (HADES-E2)", "jcat": "S101101", "form": "1.5p", "wings": false, "shape": "Box"}
+  - {"norad": 101102, "name": "HADES-L", "jcat": "S101102", "form": "1.5p", "wings": false, "shape": "Box"}
+  - {"norad": 101103, "name": "SIDLOC PQ-05", "jcat": "S101103", "form": "1p", "wings": false, "shape": "Box", "bus": "PQ"}
   - {"norad": 101104, "name": "FLOCK 4J-5", "jcat": "S101104", "form": "3u", "wings": true, "shape": "Box+2 pan"}
   - {"norad": 101105, "name": "FLOCK 4J-6", "jcat": "S101105", "form": "3u", "wings": true, "shape": "Box+2 pan"}
   - {"norad": 101106, "name": "FLOCK 4J-8", "jcat": "S101106", "form": "3u", "wings": true, "shape": "Box+2 pan"}

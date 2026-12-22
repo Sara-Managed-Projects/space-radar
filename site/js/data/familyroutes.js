@@ -666,4 +666,29 @@ export const STAGES = [
   ['smallsat-box4pan-m', "a box-shaped microsatellite with four solar panels", null, 1, 'tvb 4ce fud 1gg 1'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Cyl' and a larger of length and diameter 0.5 to 1.5 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
   ['smallsat-cyl-m', "a cylindrical microsatellite", null, 1, 'hcq 2bq 5qx 23s 2 69o et 1ht xl cr s5 2xp rj 2h2 1o8 4 2ib nm 12q 6s 1t8 1 1 1'],
+  // smallsat-6 (2026-12-22): more small-satellite families, built in tools/smallsat-builder; each number checked against its name in the catalogue copy of 2026-12-21 and GCAT
+  // NASA/SwRI PUNCH (2025-047), the three Wide Field Imager observatories; GCAT: maker SWRI, bus Punch, 64 kg, 1.0 m, 'Box+panel'; identical craft
+  ['punch-wfi', "PUNCH Wide Field Imager", 'dimensions', 0, '1cqz 1 1'],
+  // NASA/SwRI PUNCH (2025-047), the Narrow Field Imager observatory: the same bus as the WFIs with a coronagraph in place of the corral
+  ['punch-nfi', "PUNCH Narrow Field Imager", 'dimensions', 0, '1cqy'],
+  // GCAT: owner XONA, maker ASPLB (Aerospacelab), bus Pulsar, 149 kg for every one; Xona says four of its 2026 craft are built on the Pulsar-0 bus from Aerospacelab. Xona's in-house PTS-1 and PTS-2 (bus 'Pulsar T') are a different machine and are left out
+  ['xona-pulsar', "Xona Pulsar (Aerospacelab bus)", 'renders', 0, '1dst s7u 1 1 1'],
+  // GCAT: owner ORBSK, maker ADIG (Astro Digital), bus Corvus-XL, 85 kg for each; one design
+  ['orbital-sidekick-ghost', "Orbital Sidekick GHOSt", 'renders', 0, '17y6 1oc 3'],
+  // GCAT: maker VNIIEMI, bus Ionosfera-M, 430 kg, 'Box+antennae' for all four; one design in the photographs of both launch campaigns
+  ['ionosfera-m', "Ionosfera-M", 'dimensions', 0, '1bmv 1 2f8 1'],
+  // GCAT: owner BAEG/INSBAE, maker INSBAE (In-Space Missions), bus P10, 140 kg, 'Trunc pyramid' for each; the three RF craft of BAE's Azalea cluster (Transporter-15), identical in every render
+  ['bae-azalea', "BAE Systems Azalea", 'renders', 0, '1fgh 1j 1'],
+  // GCAT: owner ASAL, bus Myriade (AstroSat-100), 116-117 kg, 'Box + Pan'; one design with the NAOMI imager. ALSAT-1B (SSTL) and ALSAT-3A/3B (CAST) are different craft
+  ['alsat-2', "AlSat-2 (AstroSat-100)", 'dimensions', 0, 'se6 3uk'],
+  // GCAT: owner ASAL, maker SSTL, bus SSTL-100, 103 kg, 'Box + Ant'; built by SSTL with ASAL engineers
+  ['alsat-1b', "AlSat-1B", 'dimensions', 0, 'w8p'],
+  // UTIAS Space Flight Laboratory's formation-flying pair on its Generic Nanosatellite Bus; GCAT: 7 kg, 0.2 m, 'Box+antennae'; identical craft
+  ['canx-gnb', "CanX-4 and CanX-5 (SFL GNB)", 'dimensions', 0, 'uwn 1'],
+  // MIT Lincoln Laboratory's 1.1 m hollow aluminium radar calibration spheres (1965 and 1971, the second ejected from OV1-21); GCAT bus LCS, 'Sphere', 34-38 kg
+  ['lincoln-calibration-sphere', "Lincoln Calibration Sphere", 'dimensions', 0, '11t 345'],
+  // Polar Orbiting Passive Atmospheric Calibration Spheres, launched 2013 with CASSIOPE; GCAT bus POPACS, 'Sphere', 0.1 m; POPACS 1 has re-entered
+  ['popacs', "POPACS", 'dimensions', 0, 'uat 1'],
+  // Russia's laser-ranging sphere of 2003 (2003-042F) by IPIE: 60 corner cubes in a brass body; GCAT 'Sphere'
+  ['larets', "LARETS", 'dimensions', 0, 'lk8'],
 ];

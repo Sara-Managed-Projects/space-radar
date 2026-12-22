@@ -7,6 +7,23 @@ a 6U as 100 x 226.3 x 366 mm and a 12U as 226.3 x 226.3 x 366 mm, with rails at 
 a unit on each long face), the end plates' fittings and the antenna, and the deployed wings (three hinged panels a side, each 0.095 m out by the body's length along it, read off the
 public-domain NASA photograph of a Planet Dove with its wings open, ISS-49, `ISS-49 CubeSat deploying.jpg` on Wikimedia Commons, looked at only). Which craft wears the wings is read from
 McDowell's GCAT `Shape` column ('Box + 2 pan' against 'Box'), which registry/cubesats.yaml cites per catalogue number.
+
+POCKETQUBES (smallsat-6, 2026-12-22): generic forms 1p, 1p-ant, 1.5p, 2p, 3p and 3p-wings (files cubesat-<form>.glb), the forms GCAT's `Bus` names 1P to 3P, wearing its
+`Shape` 'Box', 'Box+2 ant' (1p-ant) or 'Box+2 pan' (3p-wings). SIZES FROM THE STANDARD: "The PocketQube Standard", Issue 1, 7 June 2018, by TU Delft (S. Radu, M.S. Uludag,
+S. Speretta, J. Bouwmeester), Alba Orbital (A. Dunn, T. Walkinshaw) and GAUSS Srl (P.L. Kaled Da Cas, C. Cappelletti), published on Alba Orbital's own site
+(https://static1.squarespace.com/static/53d7dcdce4b07a1cdbbc08a4/t/5b34c395352f5303fcec6f45/1530184648111/PocketQube+Standard+issue+1+-+Published.pdf, linked from
+albaorbital.com/pocketqube-standard; read 2026-12-22). Its Table 1 and PQ-Mech-02 to 07: the body without its backplate is 50 x 50 x 50 mm (1P), 50 x 50 x 114 mm (2P) and
+50 x 50 x 178 mm (3P), so one unit more is 64 mm more; the SLIDING BACKPLATE, the deployer's rail, is 58 x 64 x 1.6 mm (1P), 58 x 128 x 1.6 mm (2P), 58 x 192 x 1.6 mm (3P): 4 mm
+proud of the body each side across it and 7 mm beyond each end, and the craft is 51.6 mm across the plate (50 + 1.6); the deployer's rails clamp 2 mm of each long edge of the plate
+(PQ-Mech-07); components keep within 7 mm of the body (10 mm for deployables with a waiver, PQ-Mech-08); kill switches sit at the -Z end (PQ-Mech-14). Our axes are the Standard's:
+Z is the long axis, the backplate is the -Y face. 1.5P is NOT in the Standard: ours, on its 64 mm pitch (82 mm body, 96 mm plate). WHAT IS OURS: the cells (two columns of cells
+about 21 mm wide in rows about 24 mm long on +X, -X and +Y, a 1.2 mm plated gold rim round each side board, a black board), the end boards' fittings (four corner screw heads,
+a sun sensor on +Z, a kill-switch plunger on -Z), the backplate's anodised grey, the 1p-ant antennas (two tape whips 0.165 m long, a half-wave dipole for 435 MHz, out along +X and
+-X from a deployer box on the +Z end, as Libre Space Foundation's QUBIK photograph shows its two tapes leaving in opposite directions), and the 3p-wings panels (one 48 mm panel a
+side, the side board itself hinged along its +Y edge and swung out flat, cells to +Y, the bare board left on the +/-X faces). Looked at only, nothing traced: Libre Space
+Foundation's QUBIK photograph (libre.space/projects/qubik, CC BY-SA 4.0), TU Delft's Delfi-PQ renders (tudelft.nl/lr/delfi-space/delfi-pq), Alba Orbital's photograph of a 3P
+PocketQube in its clean room (albaorbital.com/pocketqube-standard) and Clara Marques's photograph of the Orbital Temple PocketQube (Wikimedia Commons, CC BY-SA 4.0): black boards
+with rows of small cells and gold-plated edges and pads, the backplate standing out under the body as a flange.
 """
 import math
 import os
@@ -129,7 +146,83 @@ def wings(m, x, y, z, panels=3, out=0.095):
         m.add("wing-root", "body", RAIL_D, lib.box((sgn * (x / 2 + 0.005), 0, 0), (0.005, 0.012, z * 0.92)))
 
 
+# ---- PocketQubes (smallsat-6) ------------------------------------------------------------------------------------------------------------------------------------
+PQ_BOARD = "#1E2126"     # the black side boards
+PQ_CELL = "#2A3570"
+PQ_PLATE = "#8E949C"     # the hard-anodised aluminium backplate
+PQ_TAPE = "#D9BC4E"      # the tape-measure antenna blades
+PQ_W = 0.05              # the Standard's 50 mm unit
+PQ_PLATE_W, PQ_PLATE_T, PQ_PLATE_END = 0.058, 0.0016, 0.007
+
+
+def pq_length(n):
+    """The body's length without the backplate: 50, 114, 178 mm for 1P, 2P, 3P (the Standard's Table 1), 64 mm a unit."""
+    return 0.064 * n - 0.014
+
+
+def pq_board(m, c, u, v, su, sv, cells=True):
+    """One flush board face: a gold plated rim, then the black board, cut into cells (two columns across the 50 mm side, rows about 24 mm along Z) or left bare."""
+    rim = 0.0012
+    inner, gold = lib.tiled_face(c, u, v, su, sv, (1, 1), 0.0, border=rim)
+    m.add("pq-rim", "body", GOLD, gold)
+    iu, iv = su - 2 * rim, sv - 2 * rim
+    if not cells:
+        m.add("pq-board", "body", PQ_BOARD, inner)
+        return
+    along_u = abs(np.dot(unit(u), V(0, 0, 1))) > 0.5
+    rows = max(2, int((iu if along_u else iv) // 0.024))
+    grid_ = (rows, 2) if along_u else (2, rows)
+    cm, bm = lib.tiled_face(c, u, v, iu, iv, grid_, 0.002, border=0.0025)
+    m.add("pq-board", "body", PQ_BOARD, bm)
+    m.add("pq-cells", "solar-panel", PQ_CELL, cm)
+
+
+def build_pq(n, ant=False, with_wings=False):
+    L = pq_length(n)
+    h, zt = PQ_W / 2, L / 2
+    m = Model("cubesat-%gp" % n + ("-ant" if ant else "") + ("-wings" if with_wings else ""))
+    # the long faces: +X, -X and +Y (the backplate is -Y); with wings the +/-X boards have swung out and the bare inner boards show
+    pq_board(m, (h, 0, 0), (0, 1, 0), (0, 0, 1), PQ_W, L, cells=not with_wings)
+    pq_board(m, (-h, 0, 0), (0, 0, 1), (0, 1, 0), L, PQ_W, cells=not with_wings)
+    pq_board(m, (0, h, 0), (0, 0, 1), (1, 0, 0), L, PQ_W)
+    # the end boards
+    pq_board(m, (0, 0, zt), (1, 0, 0), (0, 1, 0), PQ_W, PQ_W, cells=False)
+    pq_board(m, (0, 0, -zt), (0, 1, 0), (1, 0, 0), PQ_W, PQ_W, cells=False)
+    # the sliding backplate: 58 mm across, 14 mm longer than the body, 1.6 mm thick, under the -Y face
+    m.add("pq-backplate", "body", PQ_PLATE, lib.box((0, -h - PQ_PLATE_T / 2, 0), (PQ_PLATE_W, PQ_PLATE_T, L + 2 * PQ_PLATE_END)))
+    # the end fittings, all inside the Standard's 7 mm envelope (PQ-Mech-08): four screw heads a end (4 mm proud), a sun sensor on +Z, a kill-switch plunger on -Z
+    for ez in (-1, 1):
+        for ex in (-1, 1):
+            for ey in (-1, 1):
+                p = V(ex * 0.019, ey * 0.019, ez * zt)
+                m.add("pq-screw", "body", RAIL, lib.frustum(p, p + V(0, 0, ez * 0.004), 0.0022, 0.0018, 8))
+    m.add("pq-sun-sensor", "body", BLACK, lib.box((0.009, 0.011, zt + 0.0025), (0.008, 0.008, 0.005)))
+    m.add("pq-kill-switch", "body", GREY, lib.box((0.0, -0.013, -zt - 0.0015), (0.010, 0.006, 0.003)))
+    m.add("pq-plunger", "body", GREY, lib.frustum((0.0, -0.013, -zt - 0.003), (0.0, -0.013, -zt - 0.0065), 0.0018, 0.0018, 8))
+    if ant:
+        # a deployer box on +Z and two tape blades, a dipole, out along +X and -X from its ends
+        bw = 0.032
+        m.add("pq-ant-box", "body", GREY, lib.box((0, -0.004, zt + 0.003), (bw, 0.012, 0.006)))
+        for sx in (-1, 1):
+            a = V(sx * bw / 2, -0.004, zt + 0.0035)
+            b = a + V(sx * 0.165, 0, 0.012)  # a slight lift, the blade's set
+            d = unit(b - a)
+            R = np.column_stack([d, V(0, 1, 0), np.cross(d, V(0, 1, 0))])
+            m.add("pq-tape", "body", PQ_TAPE, lib.box((a + b) / 2, (0.165, 0.006, 0.0004), R))
+    if with_wings:
+        # one panel a side: the side board, hinged along its +Y edge and swung out flat, cells to +Y
+        for sx in (-1, 1):
+            xc = sx * (h + 0.0015 + 0.024)
+            for role, col, mesh in lib.cell_panel((xc, h + 0.0008, 0), (0, 0, 1), (1, 0, 0), L * 0.97, 0.048, (max(2, int(L * 0.97 // 0.024)), 2), 0.002, PQ_BOARD,
+                                                  cell_col=PQ_CELL, thick=0.0016, back_col=PQ_BOARD, border=0.0025, flush=True):
+                m.add("pq-wing", role, col, mesh)
+            m.add("pq-hinge", "body", GREY, lib.rod((sx * (h + 0.0008), h + 0.0008, -L * 0.45), (sx * (h + 0.0008), h + 0.0008, L * 0.45), 0.0012, 6))
+    return m
+
+
 def build(units="3u", with_wings=False):
+    if units.endswith("p") or units.endswith("p-ant"):
+        return build_pq(float(units.split("p")[0]), ant=units.endswith("-ant"), with_wings=with_wings)
     X, Y, Z = DIMS[units]
     m = Model("cubesat-" + units + ("-wings" if with_wings else ""))
     frame(m, X, Y, Z)

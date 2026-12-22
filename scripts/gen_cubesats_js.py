@@ -15,8 +15,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _genmirror import Mirror  # noqa: E402
 
-FORMS = ("0.5u", "1u", "1.5u", "2u", "3u", "4u", "6u", "8u", "12u", "16u")  # smallsat-1 (2026-12-21): 0.5U, 1.5U, 4U, 8U and 16U added
-WINGED = ("3u", "6u", "8u", "12u", "16u")
+FORMS = ("0.5u", "1u", "1.5u", "2u", "3u", "4u", "6u", "8u", "12u", "16u", "1p", "1.5p", "3p")  # smallsat-1 (2026-12-21): 0.5U, 1.5U, 4U, 8U and 16U added; smallsat-6: PocketQubes 1P, 1.5P, 3P
+WINGED = ("3u", "6u", "8u", "12u", "16u", "3p")
+ANTENNAS = ("1p",)  # smallsat-6: a 1P whose GCAT shape is 'Box+2 ant' wears the 1P form with its two tape antennas
 # smallsat-1: the forms GCAT names beyond the 1U-12U set, as [far-view build, card name]. Their entries are made here, off the boot graph
 # (BRIEF-3D-ALL, 21 Dec: the first visit has about 0.1 % of its byte budget left), and realmodels.js adds them when this file loads.
 EXTRA_FORMS = {
@@ -27,6 +28,11 @@ EXTRA_FORMS = {
     "8u-wings": ["cubesat-6u", "an 8U CubeSat form with two deployed panels"],
     "16u": ["cubesat-6u", "a 16U CubeSat form"],
     "16u-wings": ["cubesat-6u", "a 16U CubeSat form with two deployed panels"],
+    # smallsat-6 (2026-12-22): PocketQubes, to the PocketQube Standard (issue 1, 2018) sizes
+    "1p": ["cubesat-1u", "a 1P PocketQube form"],
+    "1p-ant": ["cubesat-1u", "a 1P PocketQube form with two antennas"],
+    "1.5p": ["cubesat-1u", "a 1.5P PocketQube form"],
+    "3p-wings": ["cubesat-1u", "a 3P PocketQube form with two deployed panels"],
 }
 NOTES = {"doubt": " (GCAT marks the form uncertain)", "xl": " (an XL craft: the extra volume is not drawn)"}
 
@@ -48,7 +54,9 @@ def render(doc: dict) -> list:
             raise SystemExit(f"registry/cubesats.yaml: {row.get('name')} ({n}) has no GCAT citation (jcat and shape): a form is never guessed")
         if row.get("wings") and form not in WINGED:
             raise SystemExit(f"registry/cubesats.yaml: {row.get('name')} is a {form} with wings, which has no file")
-        groups.setdefault(form + ("-wings" if row.get("wings") else ""), []).append(n)
+        if row.get("ant") and form not in ANTENNAS:
+            raise SystemExit(f"registry/cubesats.yaml: {row.get('name')} is a {form} with antennas, which has no file")
+        groups.setdefault(form + ("-wings" if row.get("wings") else "") + ("-ant" if row.get("ant") else ""), []).append(n)
         if row.get("doubt"):
             doubt.append(n)
         if row.get("xl"):
