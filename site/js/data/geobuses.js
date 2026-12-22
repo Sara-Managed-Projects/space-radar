@@ -38,7 +38,12 @@ export const GEO_BUS_NORADS = {
 "amos:gcat": [
 32794
 ],
+"arsat-3k": [
+40272,
+40941
+],
 "boeing-601": [
+26857,
 27718,
 27954,
 34941
@@ -197,6 +202,7 @@ export const GEO_BUS_NORADS = {
 42741,
 42967,
 43175,
+43488,
 44333,
 44800,
 45920,
@@ -254,7 +260,9 @@ export const GEO_BUS_NORADS = {
 40664,
 41552,
 44624,
-46114
+46114,
+54026,
+54027
 ],
 "geostar-3": [
 43174,
@@ -298,6 +306,7 @@ export const GEO_BUS_NORADS = {
 52903
 ],
 "i-4k": [
+62028,
 66311
 ],
 "i-6k": [
@@ -461,6 +470,18 @@ export const GEO_BUS_NORADS = {
 64290,
 68126,
 69728
+],
+"ssl-500": [
+58698
+],
+"star-1": [
+26720
+],
+"turksat-6": [
+60233
+],
+"yamal": [
+28089
 ]
 };
 
@@ -492,6 +513,11 @@ export const GEO_BUS_LABELS = {
 "amos-4000": "IAI AMOS-4000",
 "alphabus": "Alphabus",
 "navigator": "NPO Lavochkin Navigator",
+"arsat-3k": "INVAP ARSAT-3K",
+"turksat-6": "TUSAS Turksat 6",
+"yamal": "RKK Energia Yamal",
+"ssl-500": "Maxar (SSL) 500",
+"star-1": "Orbital Sciences STAR-1",
 "geostar-1": "GEOStar-1",
 "eurostar-other": "Airbus Eurostar 2000+",
 "ekspress-other": "ISS Reshetnev (Ekspress)",
@@ -587,6 +613,26 @@ export const GEO_BUS_DRAWN = {
 "navigator": {
 "file": "navigator-arktika-m.glb",
 "name": "an NPO Lavochkin Navigator satellite"
+},
+"arsat-3k": {
+"file": "bus-arsat-3k.glb",
+"name": "an INVAP ARSAT-3K satellite"
+},
+"turksat-6": {
+"file": "bus-turksat-6.glb",
+"name": "a Turksat 6 satellite"
+},
+"yamal": {
+"file": "bus-yamal-200.glb",
+"name": "an RKK Energia Yamal satellite"
+},
+"ssl-500": {
+"file": "bus-ssl-500.glb",
+"name": "a Maxar (SSL) 500 satellite"
+},
+"star-1": {
+"file": "bus-star-1.glb",
+"name": "an Orbital STAR-1 satellite"
 },
 "eurostar-other": {
 "file": "bus-eurostar-2000-plus.glb",
