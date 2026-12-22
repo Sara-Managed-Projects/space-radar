@@ -933,7 +933,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     check(got && got.file === file && !got.made && got.axes === 'app' && got.generic === true && /^a Guowang satellite of /.test(got.name), `${name} wears ${file} as the kind of thing: ${JSON.stringify(got)}`);
   }
   check(!(realModelFor({ ...sat(999990, 'HULIANWANG DIGUI-999'), meta: { noradId: 999990, intlDesignator: '2027-001A' } }) || {}).file, 'a Guowang launch whose maker is not in the list wears no file');
-  check(!(realModelFor(sat(57288, 'HULIANWANG JISHU SHIYAN 1A')) || {}).file, 'a Hulianwang test craft wears no Guowang file');
+  check(!/^guowang-/.test((realModelFor(sat(57288, 'HULIANWANG JISHU SHIYAN 1A')) || {}).file || ''), 'a Hulianwang test craft wears no Guowang file'); // big-1: it wears hlw-jss.glb, its own illustrative form
   // one object, one route: the name a person uses still titles it
   for (const [norad, name, title] of [[25544, 'ISS (ZARYA)', 'International Space Station'], [20580, 'HST', 'Hubble Space Telescope'], [39084, 'LANDSAT 8', 'Landsat 8']]) {
     check(displayName(sat(norad, name)) === title, `${name} is still titled "${title}" (got "${displayName(sat(norad, name))}")`);
@@ -1099,7 +1099,12 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   await (await import(pathToFileURL(join(ROOT, 'site/js/scene/sourcedtables.js')).href)).familyRoutesReady;
   const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
   const files = /^(persona|naprazheniye|lotos-subsat|mozhaets-6|ru-unk-a|ru-unk-b|usa-p11|usa-sldcom)\.glb$/;
-  for (const [norad, name, file] of [[39177, 'COSMOS 2486', 'persona.glb'], [40699, 'COSMOS 2506', 'persona.glb'], [42986, 'COSMOS 2523', 'naprazheniye.glb'],
+  // rumil-1: the two Persona craft wear the build to the Persona drawing, made 'dimensions', not the earlier form
+  for (const [norad, name] of [[39177, 'COSMOS 2486'], [40699, 'COSMOS 2506']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === 'persona.glb' && got.made === 'dimensions', `${name} (${norad}) wears persona.glb built to dimensions (${JSON.stringify(got)})`);
+  }
+  for (const [norad, name, file] of [[42986, 'COSMOS 2523', 'naprazheniye.glb'],
     [54383, 'COSMOS 2566', 'lotos-subsat.glb'], [58172, 'COSMOS 2571', 'lotos-subsat.glb'], [65589, 'COSMOS 2595 (MOZHAETS 6)', 'mozhaets-6.glb'],
     [67675, 'COSMOS 2601', 'ru-unk-a.glb'], [67682, 'COSMOS 2608', 'ru-unk-a.glb'], [68754, 'COSMOS 2609', 'ru-unk-b.glb'], [68764, 'COSMOS 2614', 'ru-unk-b.glb'],
     [21949, 'USA 81', 'usa-p11.glb'], [23893, 'USA 119', 'usa-sldcom.glb']]) {
