@@ -40,15 +40,12 @@ sentinel-5p
 cryosat-2
 smos
 alos-2
-alos-4
 glonass-m
 glonass-k
 fengyun-3
 himawari
 gcom-w
-gcom-c
 dampe
-cses
 proba-3-csc
 proba-3-osc
 proba-v
@@ -121,11 +118,8 @@ capella-acadia
 qps-sar
 hawkeye360-defiant
 defiant-bus
-grus-1
-grus-3
 orbcomm-og2
 geesat
-co3d
 dmc3
 blacksky-gen3
 orbcomm-og1
