@@ -812,6 +812,16 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     check(displayName(r) === name && labelName(r) === name, `${name} is titled by its own name on the card and the label (card "${displayName(r)}", label "${labelName(r)}")`);
     check(got && got.name === drawn, `${name}: the family's name is what is drawn ("${got && got.name}")`);
   }
+  // the families' third pass (forge #174): SuperView Neo, PIESAT master and auxiliary, Jilin-1 Gaofen-03, -02, Kuanfu-01, -02 by catalogue number
+  for (const [norad, name, file] of [[52320, 'SUPERVIEW NEO-1 01', 'superview-neo1.glb'], [68378, 'SUPERVIEW NEO-2 06', 'superview-neo2.glb'], [63208, 'SUPERVIEW NEO-3 02', 'superview-neo3.glb'],
+    [56153, 'PIESAT-1 A', 'piesat-1a.glb'], [100749, 'PIESAT-2 13', 'piesat-1a.glb'], [62335, 'PIESAT-2 11', 'piesat-1b.glb'], [54251, 'JILIN-1 GAOFEN 03D08', 'jilin1-gf03.glb'],
+    [49338, 'JILIN-1 GAOFEN 2F', 'jilin1-gf02.glb'], [45016, 'JILIN-1 KUANFU 01', 'jilin1-kuanfu01.glb'], [61194, 'JILIN-01 KUANFU 02B 6', 'jilin1-kuanfu02.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.axes === 'app', `${name} (${norad}) wears ${file} (${JSON.stringify(got && got.file)})`);
+  }
+  for (const [norad, name] of [[46458, 'JILIN-1 GAOFEN 3F'], [68691, 'JILIN GAOFEN OBJECT A'], [43099, 'SUPERVIEW-1 03']]) {
+    check(!(realModelFor(sat(norad, name)) || {}).file?.match(/^(jilin1-|superview-neo)/), `${name}, a generation not drawn, wears none of the third pass's files`);
+  }
   // the families' first pass (forge #174): each family's own file, by catalogue number; the HawkEye Pathfinder keeps its own, OG1 has none
   for (const [norad, name, file] of [[47505, 'HAWK-2A', 'hawkeye360-defiant.glb'], [101146, 'HAWK-16A', 'hawkeye360-defiant.glb'], [43765, 'HAWK-A', 'hawkeye360-block1.glb'],
     [43890, 'GRUS-1A', 'grus-1.glb'], [64579, 'GRUS-3ALPHA', 'grus-3.glb'], [69919, 'GRUS-3D', 'grus-3.glb'], [41189, 'ORBCOMM FM116', 'orbcomm-og2.glb'],
