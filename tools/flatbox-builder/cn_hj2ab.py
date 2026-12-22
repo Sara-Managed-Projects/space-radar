@@ -2,10 +2,10 @@
 
 Metres, the app's axes: the Earth face on +Z, the wings along X, the cells to +Y.
 
-PUBLISHED: eoPortal hj-2 and CGWIC: bus CAST2000, at least 1 kW at the start of life; CAST (cast.cn english channel 2021): a 16 m
+PUBLISHED: CAST (cast.cn english channel 2021): HJ-2A/B follow HJ-1A/B, the two with the same technical status; a 16 m
 multispectral camera, a hyperspectral camera, an infrared camera and an atmospheric correction instrument. GCAT (McDowell, CC BY
 4.0): DFHZ, CAST-2000, 'Box + 2 Pan' (its 510 kg and 1.4 / 1.0 / 4.0 m are HJ-1's figures carried over).
-READ OFF PICTURES, LOOKED AT ONLY: CAST's render (cast.cn userfiles 202301, also eoPortal hj-2 Fig. 2): a gold-film body, stepped
+READ OFF PICTURES, LOOKED AT ONLY: CAST's render (cast.cn english channel 2021, 'The diagram of the HJ-2A/B in orbit'): a gold-film body, stepped
 payload blocks on its Earth side with a white radiator window on one and a dark port low on the front; two wings of three square
 dark panels on angled yoke struts; small dishes at the lower corners.
 OURS (not published): every size: the body 1.6 x 1.3 x 1.1 m, the payload blocks, the panels' 0.95 m squares (an 8.5 m span against

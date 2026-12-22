@@ -1,18 +1,15 @@
-"""ZY-3 (Ziyuan-3), China's stereo mapping satellites: 01 (2012), 02 (2016), 03 (2020) and 04 (2025).
+"""An illustrative form: a ZY-3 (Ziyuan-3) stereo mapping satellite: 02 (2016), 03 (2020) and 04 (2025). NOT a picture of any of
+them: no picture of them from a source this project may use has been found.
 
 Metres, the app's axes: the Earth face on +Z, the wings along X, the cells to +Y, the flight direction along Y.
 
-PUBLISHED: eoPortal zy-3a: built by CAST on a modified ZY-2 platform, 2,636 kg (01); a service module below and a payload module above;
-the three-line array camera (nadir, forward, backward, each tilted 22 degrees fore and aft) on top of the payload module pointing to
-Earth, a multispectral camera, star sensors; two steerable X-band spot-beam antennas. Xinhua (16 Dec 2025): 04 carries the three-line
-camera, a multispectral camera and a laser altimeter. GCAT (McDowell, CC BY 4.0): CAST, ZY bus, 2,400-2,650 kg, 2.0 / 2.0 / 10.0 m,
-'Box + 2 Pan'.
-READ OFF PICTURES, LOOKED AT ONLY: the drawings on eoPortal zy-3a (the three-line camera on its integrated support frame, three tubes
-in one plane along the flight direction, the nadir one upright and the other two leaning fore and aft; the camera's support frame and
-the star sensor bracket); the integration photo there: a tall box in gold film with white radiator patches.
-OURS (not published): the body's 2.0 x 2.0 x 2.2 m split into the two modules, the tubes' sizes, the multispectral camera's box, the
-antennas' and star trackers' places, the panels' 1.15 x 1.4 m (three a side, a 10 m span as GCAT gives). The altimeter of 04 is not
-drawn. One file for all four.
+PUBLISHED: Xinhua (16 Dec 2025) and CGTN via CNSA (17 Dec 2025): ZY-3 04, by CAST, carries a three-line array camera (three cameras
+with different shooting angles, for stereo), a multispectral camera and a laser altimeter, and joins 02 and 03. GCAT (McDowell, CC BY
+4.0): CAST, ZY bus, 2,400-2,650 kg, 2.0 m long, 2.0 m across, 10.0 m over the panels, 'Box + 2 Pan'.
+DRAWN: a 2 m box in gold film with white radiators; on the Earth face the three cameras in a line along the flight direction, the
+middle one upright and the other two leaning fore and aft, and a multispectral camera beside them; two small dishes; two wings of
+three panels for GCAT's 10 m.
+OURS: every part, its size, its place and the cameras' lean. The altimeter is not drawn.
 """
 import math
 import flib
@@ -22,7 +19,7 @@ import cn_eoparts as e
 import cn_geokit as k
 import cn_clear  # noqa: E402
 
-FILE_ID = "zy-3"
+FILE_ID = "zy-3-form"
 BX, BY, BZ = 2.0, 2.0, 2.2
 
 
@@ -31,7 +28,6 @@ def build():
     e.body(m, BX, BY, BZ, faces="xXYz", seed=241, top=FOIL_SILVER)
     radiator(m, V(0, -BY / 2 - 0.012, 0.45), (0, -1, 0), (1, 0, 0), BX - 0.3, 0.8, nl=5)
     radiator(m, V(0, -BY / 2 - 0.012, -0.6), (0, -1, 0), (1, 0, 0), BX - 0.3, 0.6, nl=4)
-    m.add("module-seam", "body", GREY, box(V(0, 0, -0.1), (BX + 0.07, BY + 0.07, 0.03)))
     top = BZ / 2
     # the three-line camera on its frame: nadir upright, forward and backward leaning 22 degrees along Y
     fr = V(-0.2, 0.0, top + 0.06)

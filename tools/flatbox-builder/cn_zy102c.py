@@ -3,7 +3,7 @@
 Metres, the app's axes: the Earth face on +Z, the wings along X, the cells to +Y.
 
 PUBLISHED: CAST (cast.cn english channel 1992): about 2,100 kg, 1,250 W, a panchromatic / multispectral camera and two high-resolution
-cameras; eoPortal zy-1-02c: 2,100 kg, the P/MS camera 218 kg. GCAT (McDowell, CC BY 4.0): CAST, ZY bus, 1.8 / 2.0 / 9.0 m.
+cameras, launched 22 Dec 2011 into a 780 km Sun-synchronous orbit. GCAT (McDowell, CC BY 4.0): CAST, ZY bus, 1.8 / 2.0 / 9.0 m.
 READ OFF PICTURES, LOOKED AT ONLY: CAST's render (cast.cn userfiles 202209): a near-cubic box in gold film; a dark ring on the face away
 from the two small dishes, which sit under the Earth face's edge; a white radiator plate low on one side; two long wings of three
 panels each.

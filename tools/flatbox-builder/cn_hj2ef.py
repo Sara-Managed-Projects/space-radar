@@ -1,15 +1,16 @@
-"""HJ-2E and HJ-2F (Huanjing-2, the S-band radar pair, also S-SAR01 / 02), launched in 2022 and 2023.
+"""An illustrative form: an HJ-2E / HJ-2F (Huanjing-2, the S-band radar pair, also S-SAR01 / 02), launched in 2022 and 2023. NOT a
+picture of either: no picture of them from a source this project may use has been found.
 
 Metres, the app's axes: the Earth face on +Z, the wings along X, the cells to +Y.
 
-PUBLISHED: eoPortal hj-2: bus CAST-968B, about 500 kg, two solar arrays of 5.67 m2 together, 510 W at the end of life. Ni et al.,
-Spacecraft Engineering 2025, 34(3): 72-81: the S-band SAR payload is 252 kg; a deployable dual-focus reflector 9.40 x 3.75 m with 16
+PUBLISHED: CAST (cast.cn english channel 2026): HJ-2E is the successor of HJ-1-C, a 5 m S-band radar satellite in a ~500 km
+Sun-synchronous orbit. China Daily (10 Aug 2023): HJ-2F, by CAST, a 5 m synthetic aperture radar, works with HJ-2E. Ni et al.,
+Spacecraft Engineering 2025, 34(3): 72-81: the S-band SAR payload is 252 kg, a deployable dual-focus reflector 9.40 x 3.75 m with 16
 dual-polarised feeds in a line at its focus. GCAT (McDowell, CC BY 4.0): DFHZ, CAST-2000, 'Box + 2 Pan'.
-READ OFF PICTURES, LOOKED AT ONLY: CAST's renders on eoPortal hj-2 (Figs. 2 and 3): a gold body; two long wings of five dark panels;
-a long curved rectangular mesh reflector backed by a grey truss, held off the body on a long gold boom with an elbow; a silver feed
-box on a short arm from the body; a thin whip mast.
-OURS (not published): the body's 1.2 x 1.1 x 1.1 m, the panels' 0.75 x 0.75 m (5 a side, 5.6 m2 as published), the reflector's
-sag, the truss's bays, the boom's path and the feed box's size.
+DRAWN: the predecessor's look as CAST's own diagram of HJ-1-C in orbit shows it (on the same cast.cn page, looked at only: a gold
+box, a long curved mesh reflector with a truss behind it held off the body, two long wings), at the published reflector size.
+OURS: the body's 1.2 x 1.1 x 1.1 m, the panels (five 0.75 m squares a side), the reflector's sag, the truss's bays, the boom's path,
+the feed box, the whip.
 """
 import flib
 from flib import *  # noqa: F401,F403
@@ -18,7 +19,7 @@ import cn_eoparts as e
 import cn_geokit as k
 import cn_clear  # noqa: E402
 
-FILE_ID = "hj-2ef"
+FILE_ID = "hj-2-sar-form"
 BX, BY, BZ = 1.2, 1.1, 1.1
 
 
