@@ -11,6 +11,8 @@
 # specification), the uncertain forms (`3U?` 41, `6U?` 10, `12U?` 3, `1U?` 2) and the shapes with a sail, a boom, three or four panels or an antenna that are not drawn.
 # The wings are ours (three hinged panels a side, 0.095 m out by the body's length, read off a public-domain NASA photograph of a Planet Dove with its wings open, ISS-49,
 # looked at only): GCAT says the craft has two panels, not how big, and the registry row for the file says so.
+# models/layers-17 (2026-12-22): DUPLEX (66906, 6U) and KNACKSAT-2 (67683, 3U) are left out: each has a file of its own, built to its operator's
+# photographs (registry/models.yaml rows duplex and knacksat-2, routed from site/js/data/familyroutes.js).
 version: 1
 satellites:
   - {"norad": 27844, "name": "CUTE-1 (CO-55)", "jcat": "S27844", "form": "1u", "wings": false, "shape": "Box"}
@@ -463,7 +465,6 @@ satellites:
   - {"norad": 66784, "name": "LEMUR-2-TARTIFLETTE", "jcat": "S66784", "form": "3u", "wings": true, "shape": "Box+ 2 pan"}
   - {"norad": 66786, "name": "LEMUR-2-HOTSPUR-TOM", "jcat": "S66786", "form": "3u", "wings": true, "shape": "Box+ 2 pan"}
   - {"norad": 66788, "name": "FOSSASA-2E23", "jcat": "S66788", "form": "3u", "wings": true, "shape": "Box + 2 pan"}
-  - {"norad": 66906, "name": "DUPLEX", "jcat": "S66906", "form": "6u", "wings": false, "shape": "Box"}
   - {"norad": 67252, "name": "ZORKIY-2M-VPE", "jcat": "S67252", "form": "12u", "wings": false, "shape": "Box"}
   - {"norad": 67256, "name": "SITRO-AIS-57", "jcat": "S67256", "form": "3u", "wings": false, "shape": "Box"}
   - {"norad": 67257, "name": "SITRO-AIS-59", "jcat": "S67257", "form": "3u", "wings": false, "shape": "Box"}
@@ -501,7 +502,6 @@ satellites:
   - {"norad": 67400, "name": "CONNECTA IOT-13", "jcat": "S67400", "form": "6u", "wings": false, "shape": "Box"}
   - {"norad": 67401, "name": "CONNECTA IOT-14", "jcat": "S67401", "form": "6u", "wings": false, "shape": "Box"}
   - {"norad": 67402, "name": "CONNECTA IOT-15", "jcat": "S67402", "form": "6u", "wings": false, "shape": "Box"}
-  - {"norad": 67683, "name": "KNACKSAT-2", "jcat": "S67683", "form": "3u", "wings": false, "shape": "Box"}
   - {"norad": 67685, "name": "GXIBA-1", "jcat": "S67685", "form": "1u", "wings": false, "shape": "Box"}
   - {"norad": 67688, "name": "HMU-SAT2", "jcat": "S67688", "form": "1u", "wings": false, "shape": "Box"}
   - {"norad": 68261, "name": "TEN-KOH 2", "jcat": "S68261", "form": "6u", "wings": false, "shape": "Box"}

@@ -153,7 +153,8 @@ for (const [id, name, file] of [[16908, 'AJISAI (EGS)', 'ajisai.glb'], [8820, 'L
 { const o = modelFor('satellite', 'radar'); check(!o.userData.generic && tris(o) <= budgetOf('satellite-radar') && Math.abs(o.userData.realSizeM - 12.3) < 0.01, `radar builds inside budget at Sentinel-1's 12.3 m antenna (${tris(o)} tris)`); disposeModels(o); }
 {
   const e = realModelFor({ id: 'r-28931', name: 'ALOS (DAICHI)', klass: 'satellite', layer: 'active', meta: { noradId: 28931 } });
-  check(e?.build === 'radar' && e.generic === true, 'ALOS (DAICHI) is a radar imager, and says it is the kind of thing');
+  // ALOS (DAICHI) has a file of its own since models/layers-17 (2026-12-22): alos.glb, routed from data/familyroutes.js, as itself.
+  check(e?.file === 'alos.glb' && !e.generic && e.made === 'dimensions', `ALOS (DAICHI) wears alos.glb as itself: ${JSON.stringify(e)}`);
   // ALOS-4 has a file of its own since 2026-12-10 (alos-4.glb): the blade is only what is drawn while it loads, and it is no longer "the kind of thing".
   const a4 = realModelFor({ id: 'r-60182', name: 'ALOS-4 (DAICHI-4)', klass: 'satellite', layer: 'active', meta: { noradId: 60182 } });
   check(a4?.build === 'radar' && a4.file === 'alos-4.glb' && !a4.generic, 'ALOS-4 wears its own file, with the radar blade while it loads');
@@ -222,8 +223,10 @@ for (const n of ['CAPELLA-11 (ACADIA-1)', 'UMBRA-07', 'QPS-SAR-5 (TSUKUYOMI-I)',
 }
 { const o = modelFor('satellite', 'spacemobile'); check(!o.userData.generic && tris(o) <= budgetOf('satellite-spacemobile') && Math.abs(o.userData.realSizeM - 8.02) < 0.01, `spacemobile builds inside budget at 8.02 m (${tris(o)} tris)`); disposeModels(o); }
 // The nine live catalogue names as of 2026-09-12, and the two things that must NOT take the shape.
+// models/layers-17: a SPACEMOBILE- name the family table does not list by number wears the Block 2 file (data/familyroutes.js, the prefix: AST
+// launches only Block 2 now); the procedural BlueBird is what the name route draws before that table is in, and what BLUEWALKER-3 keeps.
 for (const n of ['SPACEMOBILE-001', 'SPACEMOBILE-006', 'SPACEMOBILE-010']) {
-  check(realModelFor({ id: `sm-${n}`, name: n, klass: 'satellite', layer: 'visual', meta: { noradId: 16 } })?.build === 'spacemobile', `${n} gets the BlueBird shape`);
+  check(realModelFor({ id: `sm-${n}`, name: n, klass: 'satellite', layer: 'visual', meta: { noradId: 16 } })?.file === 'bluebird-block2.glb', `${n} with a number the table does not list gets the Block 2 file`);
 }
 check(debrisShape(realModelFor({ id: 'smd', name: 'SPACEMOBILE-001 DEB', klass: 'debris', layer: 'active', meta: { noradId: 17 } })), 'SpaceMobile debris keeps the debris shape');
 check(realModelFor({ id: 'smr', name: 'FALCON 9 R/B', klass: 'rocket', layer: 'visual', meta: { noradId: 18 } })?.build === 'stage', 'the BlueBird launcher stage stays a rocket body');

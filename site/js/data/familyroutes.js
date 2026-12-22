@@ -688,6 +688,23 @@ export const FAMILIES = [
   // a copy of hysis.glb), as the kind of thing
   ['ims2-bus', "a satellite on ISRO's IMS-2 bus", 'renders', 1, 'y0e'],
   // models-families-20: end
+  // models/layers-17: begin -- the layers lead's leftovers on the stations and visual layers (registry/models.yaml rows of the same ids); each number
+  // checked against its name in CelesTrak's stations and visual files of 2026-12-22 and in GCAT
+  // AST SpaceMobile's Block 1 BlueBirds SPACEMOBILE-001 to -005 (2024-163; GCAT: 1 500 kg, the BlueWalker 3 design): the 693 sq ft array
+  ['bluebird-block1', 'BlueBird Block 1', 'dimensions', 0, '1b3p 1 1 1 1'],
+  // the Block 2 BlueBirds SPACEMOBILE-006 and -008 to -013 (GCAT 'BB Block-2', 5 850 kg), and by name any later SPACEMOBILE- craft: AST launches
+  // only Block 2 from BlueBird 6 on, and the five Block 1 numbers above keep their own row
+  ['bluebird-block2', 'BlueBird Block 2', 'renders', 0, '1fvk 1th 1 1 nnd 1 1', 'SPACEMOBILE-'],
+  // ALOS (DAICHI) (2006), JAXA's: its own file, off the radar blade it wore as the kind of thing (scene/realmodels.js no longer routes 28931)
+  ['alos', 'ALOS (DAICHI)', 'dimensions', 0, 'mbn'],
+  // KORONAS-FOTON (2009, VNIIEM's Meteor-M bus): GCAT's sizes, its look from an artist's render (CC0, the only picture with a known licence
+  // found), which the card's name says
+  ['koronas-foton', "Koronas-Foton (drawn to an artist's render)", 'dimensions', 0, 'puo'],
+  // the two CubeSats of the stations layer that the operators have photographed: DUPLEX (6U, NASA's photograph) and KNACKSAT-2 (3U, KMUTNB's),
+  // off the 6U and 3U forms they wore (data/cubesats.js keeps their rows; a FAMILIES number wins)
+  ['duplex', 'DUPLEX', 'dimensions', 0, '1fmi'],
+  ['knacksat-2', 'KNACKSAT-2', 'dimensions', 0, '1g83'],
+  // models/layers-17: end
 ];
 
 // collection D3 (models/layers-1, 21 Dec 2026): SPENT STAGES BY CATALOGUE NUMBER, the same form with a sixth field, 1: the route is a rocket

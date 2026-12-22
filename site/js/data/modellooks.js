@@ -5,6 +5,7 @@
 
 /** The look each file is drawn in, where its row states one (scene/pbr.js lookOf decides the rest). */
 export const MODEL_LOOKS = {
+  "alos.glb": "pbr",
   "altair-x258.glb": "pbr",
   "angara-12-launch.glb": "pbr",
   "angara-a5-launch.glb": "pbr",
@@ -28,6 +29,8 @@ export const MODEL_LOOKS = {
   "blackjack-aces.glb": "pbr",
   "blacksky-gen2.glb": "pbr",
   "blok-dm.glb": "pbr",
+  "bluebird-block1.glb": "pbr",
+  "bluebird-block2.glb": "pbr",
   "breezem-core.glb": "pbr",
   "bus-a2100a.glb": "pbr",
   "bus-a2100ax.glb": "pbr",
@@ -93,6 +96,7 @@ export const MODEL_LOOKS = {
   "dmsp-5d3.glb": "pbr",
   "dsx.glb": "pbr",
   "dummy-sat.glb": "pbr",
+  "duplex.glb": "pbr",
   "dx-1.glb": "pbr",
   "earthcare.glb": "pbr",
   "electron-kick.glb": "pbr",
@@ -150,7 +154,9 @@ export const MODEL_LOOKS = {
   "jwst.glb": "pbr",
   "kineis.glb": "pbr",
   "kinetica-1-launch.glb": "pbr",
+  "knacksat-2.glb": "pbr",
   "kondor-fka.glb": "pbr",
+  "koronas-foton.glb": "pbr",
   "kosmos3m-stage2.glb": "pbr",
   "kuaizhou-11-launch.glb": "pbr",
   "kuaizhou-1a-launch.glb": "pbr",
