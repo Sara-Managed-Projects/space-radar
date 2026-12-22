@@ -78,6 +78,7 @@ export const MODEL_LOOKS = {
   "centaur-t.glb": "pbr",
   "centaur-v.glb": "pbr",
   "ceres-1-launch.glb": "pbr",
+  "chase.glb": "pbr",
   "cn-geo-sast.glb": "pbr",
   "coriolis.glb": "pbr",
   "corvus-micro.glb": "pbr",

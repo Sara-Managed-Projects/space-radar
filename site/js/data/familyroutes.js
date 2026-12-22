@@ -423,9 +423,11 @@ export const FAMILIES = [
   ['korsat', 'a South Korean military reconnaissance satellite (KORSAT)', 'form', 1, '193z rh 299 yt 21z'],
   ['aerospacelab-vsp', 'a small satellite on the VSP bus (Aerospacelab)', 'form', 1, '19mc b 1 1 5vv'],
   ['jackal', 'a Jackal autonomous orbital vehicle (True Anomaly)', 'form', 1, '19mf 7 2i4 54a'],
-  ['apex-aries', 'a satellite on the Aries bus (Apex)', 'form', 1, '19mh 8am'],
+  ['apex-aries', 'a satellite on the Aries bus (Apex)', 'dimensions', 1, '19mh 8am'],
   ['astrosat-1000', 'an Astrosat-1000 imaging satellite', 'form', 1, 'x6l js 2ph'],
   ['aist-2t', 'a Russian AIST-2T stereo imaging satellite', 'form', 1, '1fw5 1'],
+  // big-2 (2026-12-22): CHASE to its overview paper's pictures (replaces the chase-form route)
+  ['chase', 'CHASE (Xihe)', 'dimensions', 0, '121w'],
   ['okean-o', 'Okean-O', 'dimensions', 0, 'jyc'],
   ['helios-1', 'Helios 1', 'dimensions', 0, 'k1l'],
   // models-families-10: begin -- forge #174, the families' tenth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22
@@ -622,7 +624,6 @@ export const FAMILIES = [
   // no picture from a usable source
   ['yinhe-1-form', 'a broadband test satellite', 'form', 1, 'yqo'],
   // no picture from a usable source
-  ['chase-form', 'a solar-observing satellite', 'form', 1, '121w'],
   // no picture from a usable source
   ['haishao-1-form', 'an ocean-observation satellite', 'form', 1, '1bzi'],
   // no picture from a usable source
