@@ -31,6 +31,12 @@ try {
   const label = document.createElement('div');
   Object.assign(label.style, { position: 'fixed', left: '8px', bottom: '8px', zIndex: 100000, color: '#cfd6e0', font: '14px system-ui, sans-serif' });
   document.body.append(img, label);
+  // THE FIRST FILE WORE THE TOON LOOK (forge #174, 2026-12-22): a part puts on the physically based look only
+  // once the app's tier is up (pbr.js wantPbr, set by scene/heroes.js each frame), and swaps on the frame AFTER
+  // that (pbr.js follow). The first file of a sheet run was drawn before either, so it read flat and smooth.
+  // Wait for the tier (up to 5 s), and draw every file once unseen before the frames that are kept.
+  const P = await import(urlOf('./js/scene/pbr.js'));
+  for (let t = 0; t < 50 && !P.wantPbr(); t++) await new Promise((r) => setTimeout(r, 100));
   for (const id of files) {
     const loaded = await RM.loadRealModel({ file: id + '.glb', colour: 'satellite', klass: ['satellite'] });
     if (!loaded) { out.problems.push(`${id}: did not load`); continue; }
@@ -51,6 +57,8 @@ try {
     renderer.setViewport(0, 0, canvas.width, canvas.height); renderer.setScissor(0, 0, canvas.width, canvas.height);
     renderer.setClearColor('#0b0e14'); renderer.clear();
     M.setPlanetShine(null, null, 0); M.setEarthLight(null, 0);
+    for (const c of cells.slice(0, 1)) { view(c.az, c.el, c.target, c.s); renderer.render(scene, cam); } // unseen: the looks settle
+    renderer.setViewport(0, 0, canvas.width, canvas.height); renderer.setScissor(0, 0, canvas.width, canvas.height); renderer.clear();
     for (const c of cells) {
       view(c.az, c.el, c.target, c.s);
       renderer.setViewport(c.x, 0, C, C);
