@@ -6,26 +6,25 @@
 
 /** Catalogue numbers by bus, one key a drawn bus and `bus:source` for a held one (registry/geo-buses.yaml). */
 export const GEO_BUS_NORADS = {
-"a2100:gcat": [
+"a2100": [
 25924,
 32767,
 37207,
 37776,
-38332,
-44034,
-44186,
-45245
+38332
 ],
 "a2100ax": [
 26554,
 26580,
 27632,
 28446,
+28935,
 29045,
 29055,
 29272,
 31306,
 32299,
+32708,
 35755,
 38331
 ],
@@ -37,14 +36,16 @@ export const GEO_BUS_NORADS = {
 39237,
 64784
 ],
+"boeing-601": [
+27718,
+27954,
+34941
+],
 "boeing-601:gcat": [
 22787,
 23467,
 25967,
-27718,
-27954,
-28117,
-34941
+28117
 ],
 "boeing-702": [
 27445,
@@ -113,15 +114,17 @@ export const GEO_BUS_NORADS = {
 "dfh-5:gcat": [
 44910
 ],
-"ds2000:gcat": [
+"ds2000": [
 33274,
 37606,
 39522,
 40984,
 43271,
 43700,
-47202,
 61733
+],
+"ds2000:gcat": [
+47202
 ],
 "ekspress-1000:gcat": [
 37951,
@@ -251,15 +254,17 @@ export const GEO_BUS_NORADS = {
 44624,
 46114
 ],
-"geostar-3:gcat": [
+"geostar-3": [
+43174,
 43272,
-44625,
-46113,
 55970,
-55971
+55971,
+60422,
+60423
 ],
-"geostar-3:gunter": [
-43174
+"geostar-3:gcat": [
+44625,
+46113
 ],
 "i-1k:gcat": [
 47256
@@ -296,6 +301,11 @@ export const GEO_BUS_NORADS = {
 "i-6k:gcat": [
 43824
 ],
+"lm2100": [
+44034,
+44186,
+45245
+],
 "smallgeo:gcat": [
 41942,
 44475,
@@ -304,6 +314,7 @@ export const GEO_BUS_NORADS = {
 "spacebus-4000:gcat": [
 28526,
 28924,
+29349,
 36101,
 37836,
 38107,
@@ -459,6 +470,7 @@ export const GEO_BUS_LABELS = {
 "geostar-2": "Northrop Grumman GEOStar-2",
 "dfh-4": "CAST DFH-4",
 "a2100": "Lockheed Martin A2100",
+"lm2100": "Lockheed Martin LM 2100",
 "ds2000": "Mitsubishi Electric DS2000",
 "i-3k": "ISRO I-3K",
 "i-2k": "ISRO I-2K",
@@ -518,6 +530,21 @@ export const GEO_BUS_DRAWN = {
 "name": "a CAST DFH-4 satellite",
 "made": "renders"
 },
+"a2100": {
+"file": "bus-a2100a.glb",
+"name": "a Lockheed Martin A2100 satellite",
+"made": "form"
+},
+"lm2100": {
+"file": "bus-lm2100.glb",
+"name": "a Lockheed Martin LM 2100 satellite",
+"made": "form"
+},
+"ds2000": {
+"file": "bus-ds2000.glb",
+"name": "a Mitsubishi DS2000 satellite",
+"made": "form"
+},
 "i-3k": {
 "file": "bus-i-3k.glb",
 "name": "an ISRO I-3K satellite",
@@ -527,5 +554,15 @@ export const GEO_BUS_DRAWN = {
 "file": "bus-i-2k.glb",
 "name": "an ISRO I-2K satellite",
 "made": "dimensions"
+},
+"boeing-601": {
+"file": "bus-boeing-601.glb",
+"name": "a Boeing 601 satellite",
+"made": "form"
+},
+"geostar-3": {
+"file": "bus-geostar-3.glb",
+"name": "a GEOStar-3 satellite",
+"made": "form"
 }
 };

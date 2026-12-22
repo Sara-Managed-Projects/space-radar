@@ -5116,6 +5116,21 @@ Seven of the nine have no free photograph of their deployed hardware, so their c
 No logo, lettering, flag or insignia is on any of them. Airbus, Boeing, Lockheed Martin, Thales Alenia Space, Northrop Grumman, CAST, CGWIC and ISRO do not endorse Space Radar, and none of them made or approved these shapes.
 <!-- b200-m4-buses: end -->
 
+<!-- models/highorbit: begin -->
+## 3c-highorbit. Five more geostationary bus families, as illustrative forms (2026-12-22)
+
+Built in code by this project (`tools/bus-builder/geofam.py`, models/highorbit) at the sizes McDowell's GCAT (CC BY 4.0) gives for the satellites mapped to each family. Each family's renders disagree, or no single satellite's picture was traced, so each file is an ILLUSTRATIVE FORM of the family and its card says so: built from public references, not any one satellite's look. No picture is in any file, and no logo or lettering is on the meshes.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `bus-ds2000.glb` (104 KB) | Mitsubishi Electric DS2000: a 2.8 x 3.0 x 4.6 m box in dark blanket with a gold aft band, white radiators, one 2.6 m and one 1.6 m reflector off each of the east and west walls, a deck tower and reflector, two wings of four panels, 30.0 m | GCAT (sizes); an illustrative form of the family, no picture traced | built by us; numbers are facts |
+| `bus-boeing-601.glb` (79 KB) | Boeing 601 / 601HP: a near-cubic 2.6 x 2.8 x 3.2 m gold-blanketed box, white radiators, one 2.4 m reflector off each of the east and west walls, deck horns and a 1.0 m reflector, two wings of four panels, 26.0 m | GCAT (sizes); an illustrative form of the family, no picture traced | built by us; numbers are facts |
+| `bus-a2100a.glb` (77 KB) | Lockheed Martin A2100 / A2100A: a narrow 1.9 x 1.9 x 3.4 m silver-blanketed box, silvered radiators, one 2.2 m reflector a side, a small deck tower and reflector, three-panel wings on stand-off struts, 19.0 m | GCAT (sizes); an illustrative form of the family, no picture traced | built by us; numbers are facts |
+| `bus-lm2100.glb` (104 KB) | Lockheed Martin LM 2100: a tall 2.5 x 2.8 x 5.0 m silver-blanketed box, silvered radiators, one 3.0 m and one 1.8 m reflector a side, a deck tower and reflector, broad four-panel wings on stand-off struts, 30.0 m | GCAT (sizes); an illustrative form of the family, no picture traced | built by us; numbers are facts |
+| `bus-geostar-3.glb` (80 KB) | Northrop Grumman GEOStar-3: a 2.2 x 2.5 x 3.8 m silver box taped in black, white radiators, one 2.5 m reflector swung up beside the deck off each of the east and west walls, a deck tower and reflector, three-panel wings, 23.0 m | GCAT (sizes); an illustrative form of the family, no picture traced | built by us; numbers are facts |
+<!-- models/highorbit: end -->
+
+
 <!-- b200-f4-cards: begin -->
 ## 3f-wiki. The cards' Wikipedia block — Wikipedia (CC BY-SA 4.0), Commons, Wikidata (CC0) (2026-11-07)
 
