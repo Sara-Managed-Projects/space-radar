@@ -28,6 +28,10 @@ WINGED = {"3u", "6u", "8u", "12u", "16u", "3p"}
 # 1P only where GCAT's own row gives a 1P's 0.05 m length and 0.25 kg (the Standard's 1P mass). 'Box+2 ant' on a 1P wears the 1P form with its two tape antennas (`"ant": true`).
 PQ_FORMS = {"1P": "1p", "1.5P": "1.5p", "3P": "3p"}
 ANTENNAS = {"1p"}
+# smallsat-7 (2026-12-22): more GCAT shape words, drawn as generic dress on the standard body (tools/cubesat-builder/cube.py build_variant): four panels in a cross
+# ('Box+4 pan'), three panels ('Box+3 pan'), one panel ('Box+pan', 'Box+1 pan', 'Box+panel'), a boom ('Box+boom') and a drag sail ('Box+sail'), each only on the forms drawn.
+# A 6U 'Box+sail' is not drawn: GCAT's only ones are PREFIRE 1 and 2, which carry no sail (their 12.7 m span is ACS3's).
+DRESSED = {"4pan": {"3u", "6u", "8u", "12u", "16u"}, "3pan": {"6u"}, "1pan": {"3u", "6u", "8u", "12u"}, "boom": {"2u", "3u", "4u"}, "sail": {"1u", "12u"}}
 
 
 def read_gcat(paths):
@@ -75,6 +79,9 @@ def shape_of(shape):
         return True, q
     if re.fullmatch(r"Box\+2ant", s, re.I):
         return "ant", q
+    for dress, pat in (("4pan", r"Box\+4pan"), ("3pan", r"Box\+3pan"), ("1pan", r"Box\+(1)?pan(el)?"), ("boom", r"Box\+boom"), ("sail", r"Box\+sail")):
+        if re.fullmatch(pat, s, re.I):
+            return "dress:" + dress, q
     return None
 
 
@@ -111,15 +118,20 @@ def main():
         form, fdoubt, xl = f
         wings, sdoubt = s
         ant = wings == "ant"
-        if ant:
+        dress = wings[6:] if isinstance(wings, str) and wings.startswith("dress:") else None
+        if ant or dress:
             wings = False
-            if form not in ANTENNAS:
+            if ant and form not in ANTENNAS:
+                continue
+            if dress and form not in DRESSED[dress]:
                 continue
         if wings and form not in WINGED:
             continue
         row = {"norad": n, "name": o["OBJECT_NAME"], "jcat": d["JCAT"], "form": form, "wings": wings, "shape": d["Shape"]}
         if ant:
             row["ant"] = True
+        if dress:
+            row["dress"] = dress
         if d["Bus"] != ("Cubesat " + form.upper() if not pq else "PocketQube " + form.upper()):
             row["bus"] = d["Bus"]
         if fdoubt or sdoubt:
@@ -131,7 +143,8 @@ def main():
     tmp = os.path.join(os.environ.get("TMPDIR", "/tmp"), "gcat_forms_in.json")
     json.dump([[r["norad"], r["name"], int(y) if y.isdigit() else None] for r, y in cand], open(tmp, "w"))
     routes = json.loads(subprocess.check_output(["node", os.path.join(HERE, "routeof.mjs"), ROOT, tmp]))
-    add = [r for r, _ in cand if not (routes.get(str(r["norad"])) or "").endswith(".glb") or str(routes.get(str(r["norad"]))).startswith("cubesat-")]
+    # a name route that draws a build of its own (ACS3's procedural solar sail) also wins over the table (smallsat-7)
+    add = [r for r, _ in cand if not routes.get(str(r["norad"])) or str(routes.get(str(r["norad"]))).startswith("cubesat-")]
     skipped = [(r["name"], routes.get(str(r["norad"]))) for r, _ in cand if r not in add]
     print(f"{len(cand)} candidates, {len(add)} added, {len(skipped)} already drawn by a name route: {skipped[:12]}", file=sys.stderr)
     if a.write and add:
@@ -141,7 +154,7 @@ def main():
         head = text[: text.index("  - {")]
         open(REG, "w", encoding="utf-8").write(head + "\n".join(rows) + "\n")
     import collections
-    print(collections.Counter(r["form"] + ("-wings" if r["wings"] else "") + ("-ant" if r.get("ant") else "") + ("?" if r.get("doubt") else "") for r in add), file=sys.stderr)
+    print(collections.Counter(r["form"] + ("-wings" if r["wings"] else "") + ("-ant" if r.get("ant") else "") + ("-" + r["dress"] if r.get("dress") else "") + ("?" if r.get("doubt") else "") for r in add), file=sys.stderr)
 
 
 if __name__ == "__main__":
