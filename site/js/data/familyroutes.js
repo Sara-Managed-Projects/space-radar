@@ -58,8 +58,6 @@ export const FAMILIES = [
   ['gonets-m', 'a Gonets-M', 'dimensions', 1, 'mb0 6d0 2 1gv 1 1 bs 1 1 7o 1 1 w5 1 1 26l 1 1 f2n 1 1 2l9 1 1'],
   // models-milcom-1: end
   // smallsat-2 (2026-12-22): small-satellite families, built in tools/smallsat-builder; each number checked against its name in the catalogue copy of 2026-12-21 and GCAT
-  // GCAT names all 63 'Geely Xingzuo', maker GWCG, bus GPS100, 130 kg, 'Box + 2 pan'; one design in the operator's flight photographs of 2022 and 2025
-  ['geesat', "GEESAT", 'dimensions', 0, '14q9 1 1 1 1 1 1 1 1 4ps 1 1 1 1 1 1 1 1 1 1 1m8 1 1 1 1 1 1 1 1 1 35v 1 1 1 1 1 1 1 1 1 1 bp 1 1 1 1 1 1 1 1 1 1 49 1 1 1 1 1 1 1 1 1 1'],
   // GCAT: maker ARGOT, bus HAWK, 'Box+2 pan', 65 kg for every IRIDE-MS2-HEO
   ['iride-hawk', "IRIDE HEO (Argotec HAWK)", 'dimensions', 0, '1cdl 1fz 1 2 5 6 3 2 3e2 1 1 1 1 1 1'],
   // GCAT: maker OHBI, bus Eaglet, 'Box+2 pan', 25 kg for every IRIDE-MS1-EAGLET
