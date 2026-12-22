@@ -21,6 +21,8 @@ get() { d=$R/$1; mkdir -p "$d"; [ -s "$d/$2" ] || curl -s -f -m 900 -o "$d/$2" "
 get phoebe phoebe_ver64q.tab.obj https://sbn.psi.edu/pds/shape-models/files/phoebe/phoebe_ver64q.tab.obj
 get pallas shape.obj https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/4395/shape.obj
 get phaethon shape.obj https://damit.cuni.cz/projects/damit/generated_files/open/AsteroidModel/4394/shape.obj
+# models/layers-11: Apophis, DAMIT tumbler 6 (its stored shape.txt: the generated OBJ of a tumbler was empty when read, 2026-12-22).
+get apophis shape.txt https://damit.cuni.cz/projects/damit/stored_files/open/130626/shape.txt
 for m in atlas calypso daphnis epimetheus helene hyperion janus pan pandora prometheus telesto; do
   get "$m" "${m}_30k_plt.tab.obj" "$U/${m}_30k_plt.tab.obj"
 done

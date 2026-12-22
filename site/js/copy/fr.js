@@ -8572,5 +8572,7 @@ COPY.stageKey = {
 COPY.objectSeenLater = {
   "phoebe": "la forme est construite à partir des images de Cassini lors de son survol de juin 2004 ; cette version, simplifiée ici, montre des reliefs de quelques kilomètres et rien de plus fin, et la partie que Cassini n’a pas vue vient de l’ajustement, pas d’une photo",
   "pallas": "la forme est construite à partir d’images prises depuis la Terre avec l’optique adaptative du Very Large Telescope et ajustée à ses variations d’éclat : ses grands cratères sont vus, ses détails plus fins ne le sont pas",
-  "convex": "la forme est ajustée à ses variations d’éclat pendant qu’il tourne, pas photographiée : c’est un ajustement convexe, donc aucun creux éventuel n’est dessiné, à l’échelle de sa taille mesurée"
+  "convex": "la forme est ajustée à ses variations d’éclat pendant qu’il tourne, pas photographiée : c’est un ajustement convexe, donc aucun creux éventuel n’est dessiné, à l’échelle de sa taille mesurée",
+  "apophis": "la forme est ajustée à ses variations d’éclat, pas photographiée : un ajustement convexe, donc aucun creux qu’il pourrait avoir n’est dessiné. Apophis culbute, avec deux périodes d’environ 27,4 et 262 heures ; il est dessiné immobile ici, dans les axes de son modèle",
+  "halley": "dessiné comme un noyau de comète — le genre d’objet, pas celui-ci exactement : ses proportions sont celles de Halley, environ 15 sur 8 sur 8 km, et sa forme est la nôtre. La forme propre de Halley, relevée sur les images de Giotto et des Vega en 1986, n’est pas dessinée ici"
 };
