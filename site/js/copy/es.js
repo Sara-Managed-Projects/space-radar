@@ -8344,5 +8344,7 @@ COPY.stageKey = {
 COPY.objectSeenLater = {
   "phoebe": "la forma se construyó a partir de las imágenes de Cassini de su sobrevuelo de junio de 2004; esta versión, simplificada aquí, muestra detalles de unos pocos kilómetros y nada más fino, y la parte que Cassini no vio es del ajuste, no fotografiada",
   "pallas": "la forma se construyó con imágenes tomadas desde la Tierra con la óptica adaptativa del Very Large Telescope y se ajustó a sus cambios de brillo: se ven sus grandes cráteres, no su detalle más fino",
-  "convex": "la forma se ajustó a sus cambios de brillo al girar, no se fotografió: es un ajuste convexo, así que no se dibuja ninguna hondonada que tenga, y está escalada a su tamaño medido"
+  "convex": "la forma se ajustó a sus cambios de brillo al girar, no se fotografió: es un ajuste convexo, así que no se dibuja ninguna hondonada que tenga, y está escalada a su tamaño medido",
+  "apophis": "la forma se ajustó a sus cambios de brillo, no se fotografió: es un ajuste convexo, así que no se dibuja ninguna hondonada que tenga. Apophis da tumbos, con dos periodos de unas 27,4 y 262 horas; aquí se dibuja quieto, en los ejes de su propio modelo",
+  "halley": "dibujado como un núcleo de cometa — el tipo de cosa, no este exactamente: sus proporciones son las del Halley, unos 15 por 8 por 8 km, y la forma es nuestra. La forma propia del Halley, trazada con las imágenes de Giotto y de las Vega de 1986, no se dibuja aquí"
 };

@@ -262,6 +262,7 @@ export const VISUAL_CLASSES = [
 "asteroid-1996hw1",
 "asteroid-pallas",
 "asteroid-phaethon",
+"asteroid-apophis",
 "smallbody-spinning-top",
 "smallbody-contact-binary",
 "smallbody-elongated",

@@ -2719,6 +2719,9 @@ Object.assign(COPY, {
     phoebe: 'the shape is built from Cassini’s pictures of its flyby in June 2004; this version of it, thinned here, shows features of a few kilometres and nothing finer, and any part Cassini did not see is the fit’s, not photographed',
     pallas: 'the shape is built from pictures taken from Earth by the Very Large Telescope’s adaptive optics and fitted to its changes in brightness: its big craters are seen, its finer detail is not',
     convex: 'the shape is fitted to its changes in brightness as it turns, not photographed: a convex fit, so any hollow it has is not drawn, scaled to its measured size',
+    // models/layers-11
+    apophis: 'the shape is fitted to its changes in brightness, not photographed: a convex fit, so any hollow it has is not drawn. Apophis tumbles, with two periods of about 27.4 and 262 hours; it is drawn still here, in its model’s own axes',
+    halley: 'drawn as a comet nucleus, the kind of thing, not this exact one: its proportions are Halley’s, about 15 by 8 by 8 km, and its shape is ours. Halley’s own shape, mapped from the Giotto and Vega pictures of 1986, is not drawn here',
   },
 });
 
