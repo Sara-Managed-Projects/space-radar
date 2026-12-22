@@ -577,7 +577,9 @@ export const VISUAL_CLASSES = [
 "haiyang-2a",
 "haiyang-2c",
 "haiyang-3a",
-"haiyang-4"
+"haiyang-4",
+"cbas",
+"espasat"
 ],
 "model_kinds": [
 "satellite-iridium",

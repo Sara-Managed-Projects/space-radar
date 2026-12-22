@@ -181,7 +181,8 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
       check((how === 'dimensions' || how === 'renders') === (row.kind === 'built-from-dimensions'), `${row.id}: made: '${how}' on a row of kind ${row.kind}`); // b200-m4-buses: `renders`, a bus built from sizes and the maker's renders
     }
   }
-  for (const r of routes) if (r.entry && r.entry.made) check(made.some((row) => row.file === r.entry.file), `${r.table}[${r.key}] says made: '${r.entry.made}' and ${r.entry.file} has no row of a made kind`);
+  // models-milcom-7: `form` is an illustrative row's word (data/familyroutes.js); test_family_routes.mjs holds it to a kind: illustrative row
+  for (const r of routes) if (r.entry && r.entry.made && r.entry.made !== 'form') check(made.some((row) => row.file === r.entry.file), `${r.table}[${r.key}] says made: '${r.entry.made}' and ${r.entry.file} has no row of a made kind`);
   // The Cygnus route itself: the ship gets the file, and the Swan's other namesakes do not.
   const ship = realModelFor({ id: 'sat-68689', name: 'CYGNUS NG-24', klass: 'satellite', layer: 'stations', meta: { noradId: 68689 } });
   check(ship && ship.file === 'cygnus.glb' && ship.build === 'cygnus' && ship.generic === true && ship.made === 'images', `CYGNUS NG-24 wears cygnus.glb over the procedural shape, as the kind of thing: ${JSON.stringify(ship)}`);
@@ -667,7 +668,9 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   // bake, as one piece, may say it too, and only when its registry row's `modified:` says so in these
   // words (SWOT, JPL's own model: the altimeter's dish put on +Z, the wings along X).
   const turnedHere = (file) => yaml.split('\n').some((line) => line.includes(`file: site/models/${file},`) && /turned as one piece so that the file's [-xyz, ]+ are the app's \+X, \+Y, \+Z/.test(line));
-  for (const r of routes) if (r.entry && r.entry.axes !== undefined) check(r.entry.axes === 'app' && (!!r.entry.made || turnedHere(r.entry.file)), `${r.table}[${r.key}] says axes: ${JSON.stringify(r.entry.axes)}; only a file made here (made:), or a published one whose row says it was turned to the app's axes, may say axes: 'app'`);
+  // models-megacon-3: a route that picks its file by `resolve` is checked by its answers (the routes pushed above); an illustrative shape of ours (`kind: illustrative, origin: built`) is made here too, and carries no `made:` (its card says 'the kind of thing')
+  const builtIllustrative = (file) => yaml.split('\n').some((line) => line.includes(`file: site/models/${file},`) && /kind: illustrative, origin: built/.test(line));
+  for (const r of routes) if (r.entry && r.entry.axes !== undefined && !(r.entry.file === undefined && typeof r.entry.resolve === 'function')) check(r.entry.axes === 'app' && (!!r.entry.made || turnedHere(r.entry.file) || builtIllustrative(r.entry.file)), `${r.table}[${r.key}] says axes: ${JSON.stringify(r.entry.axes)}; only a file made here (made:, or an illustrative shape of ours), or a published one whose row says it was turned to the app's axes, may say axes: 'app'`);
   check(!turnedHere('hubble.glb') && turnedHere('swot.glb'), 'the turned-here rule reads the registry: Hubble was not turned, SWOT was');
   if (typeof drawingLine === 'function') {
     // HITOMI IS DRAWN WHOLE AND IS A WRECK: its card must say so, after how the shape was made.
@@ -862,6 +865,19 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
   check(bw && bw.build === 'spacemobile' && bw.generic === true, `BlueWalker 3 wears the BlueBird sheet as a stand-in (${JSON.stringify(bw)})`);
   check(debrisShape(realModelFor(sat(70011, 'BLUEWALKER-3 DEB', 'debris'))), 'its debris keeps the debris shape');
 }
+
+// models-milcom-7: begin -- CBAS and ESPASat by catalogue number (data/familyroutes.js) as ILLUSTRATIVE forms: generic, made 'form', a name
+// that says a kind; a USA number not listed wears neither file.
+{
+  const sat = (norad, name) => ({ id: `sat-${norad}`, name, klass: 'satellite', layer: 'active', meta: { noradId: norad } });
+  for (const [norad, name, file] of [[43339, 'USA 283', 'cbas.glb'], [55263, 'USA 342', 'cbas.glb'], [43445, 'USA 285', 'espasat.glb'], [43446, 'USA 286', 'espasat.glb']]) {
+    const got = realModelFor(sat(norad, name));
+    check(got && got.file === file && got.generic === true && got.made === 'form' && got.axes === 'app' && /^an? /.test(got.name || ''), `${name} (${norad}) wears ${file} as an illustrative form (${JSON.stringify(got)})`);
+  }
+  const other = realModelFor(sat(43340, 'USA 284'));
+  check(!other || !/^(cbas|espasat)\.glb$/.test(other.file || ''), `USA 284 wears neither CBAS nor ESPASat (${JSON.stringify(other)})`);
+}
+// models-milcom-7: end
 
 if (problems.length) { console.error('real models FAILED:\n  ' + problems.slice(0, 40).join('\n  ') + (problems.length > 40 ? `\n  ... and ${problems.length - 40} more` : '')); process.exit(1); }
 console.log(`real models ok: ${rows.length} models on disc are binary glTF 2 with meshes (${triangles} triangles in all), each worn by a route (${rows.filter(waiting).map((r) => r.id).join(', ') || 'none'} waiting, and saying so) and each route's file a row; ${own} craft with a route of their own get it from realModelFor, none a generic shape (${generic} routes are a class's shape and say so)`);

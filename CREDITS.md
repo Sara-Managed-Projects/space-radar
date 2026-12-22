@@ -1867,6 +1867,15 @@ launch photographs and logos), which each row says.
 | `iridium-next.glb` (50 KB) | Iridium NEXT (Thales Alenia Space ELiTeBus-1000): a gold-foil trapezoidal bus, a copper L-band phased-array face, two Ka feeder dishes on booms, four crosslink horns, a cluster of white horns, two wings of two panels, 9.4 m across | Iridium Satellite Communications' render (eoPortal, read 2026-12-10, looked at only) and the published sizes (launch mass 860 kg, 3.1 x 2.4 x 1.5 m, 9.4 m span); built from public references by Space Radar in Blender (tools/blender/iridium_next.py) | the sizes are facts; the render is looked at only and is not in the file |
 | `o3b-mpower.glb` (64 KB) | O3b mPOWER: a tall box with a black phased-array Earth face, white radiator sides with brackets, two gold discs on an end, white radiators on the back, and two four-panel wings on pairs of struts, 27 m tip to tip | J. McDowell, General Catalog of Artificial Space Objects (GCAT), <https://planet4589.org/space/gcat/>, CC BY 4.0, satcat.tsv of 2026-10-26 (read 2026-10-27); Gunter's Space Page, O3b mPOWER (<https://space.skyrocket.de/doc_sdat/o3b-mpower1.htm>, read 2026-10-27 and 2026-11-17, its render looked at only); Wikipedia, O3b mPOWER; "O3b mPower Satellite Model" by Blervis (<https://commons.wikimedia.org/wiki/File:O3b_mPower_Satellite_Model.jpg>), a photograph of a desk model, CC0 (read 2026-10-27). The face's elements and the panels' width are ours | numbers are facts (GCAT is CC BY 4.0, credited here); the render is looked at only and is not in the file |
 
+<!-- models-milcom-7: begin -->
+CBAS and ESPASat (illustrative forms, models/milcom-7): built in code (`tools/flatbox-builder/`) from published facts and pictures that were LOOKED AT ONLY; no picture and no mesh of anyone else's is in a file. `registry/models.yaml` has a row for each with what is published, what was read off pictures and what is ours, and the card says which of "published dimensions and pictures", "the maker's renders" or "illustrative" it is.
+
+| File | What | What it was drawn from | Terms |
+|---|---|---|---|
+| `cbas.glb` (49 KB) | CBAS (illustrative): the Boeing 702SP family's form at CBAS's published size, a stand-in | Boeing's renders of other 702SP craft (looked at only); GCAT's sizes; built from public references by Space Radar in code (tools/flatbox-builder/cbas.py) | illustrative; the renders are looked at only |
+| `espasat.glb` (16 KB) | ESPASat (illustrative): a 0.7 m box with one small wing, a separation ring and a sensor head, a stand-in | GCAT's size and mass and the ESPA port's diameter; built from public references by Space Radar in code (tools/flatbox-builder/espasat.py) | illustrative |
+<!-- models-milcom-7: end -->
+
 **Credit lines:**
 `3D model: built by Space Radar from published dimensions (McDowell's GCAT, CC BY 4.0; no free picture of the craft)`;
 `3D model: built by Space Radar from published dimensions (McDowell's GCAT, CC BY 4.0; no free picture of the craft)`;
