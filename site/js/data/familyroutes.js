@@ -164,7 +164,7 @@ export const FAMILIES = [
   // Gunter tianhui-2.htm: two identical X-band InSAR satellites per group (2-01, 2-02); GCAT same maker/bus/mass for all four
   ['tianhui-2-form', 'a Tianhui-2 radar satellite', 'form', 1, 'y3z 2 3r2 1'],
   // GCAT bus CAST-2000 (Yaogan 4, 7) or CAST-2000? (Yaogan 2, 11, 24, 30-01, all Shijian 11, Tianhui 6A/6B, Tianhui 7); Gunter yaogan-2.htm: JB-6 series 'CAST2000 bus ?'
-  ['cast2000-form', 'a CAST2000 satellite', 'form', 1, 'oaq 1ic 21e m tb fp z 13x bq hp p o wb b2z 3 8ud'],
+  ['cast2000-form', 'a CAST2000 satellite', 'form', 1, 'oaq 1ic 21e m tb fp z 13x bq hp p o wb 155 g0 9hu 3 8ud 4u 4s'],
   // GCAT bus JB-5 maker SAST for both; Gunter yaogan-1.htm: Yaogan 1, 3, 10 = JB-5 1, 2, 3 (Yaogan 1 broke up in 2010, not in the catalogue)
   ['yaogan-jb5-form', 'a JB-5 radar satellite', 'form', 1, 'owx 3i9'],
   // GCAT bus JB-9 maker SAST; Gunter yaogan-8.htm: Yaogan 8, 15, 19, 22, 27 = JB-9 1 to 5, optical, 1,040 kg
@@ -416,6 +416,15 @@ export const FAMILIES = [
   ['otter-pup', 'a docking demonstrator (Starfish Space Otter Pup)', 'form', 1, '1dsp'],
   ['argonaut', 'a water-propelled transfer vehicle (Argo Space Argonaut)', 'form', 1, '1hxb'],
   ['disksat', 'DiskSat', 'dimensions', 0, '1fv7 1 1 1'],
+  // big-1 (2026-12-22): craft of 200 kg and more still generic; all forms
+  ['hlw-jss', 'a Chinese satellite-internet test satellite', 'form', 1, '187c 1 12y 1 1 3nk 1 1 1oq 1 1 1 2d7 40 1 1 1 di 1 1 1'],
+  ['gaofen-12-form', 'a Chinese radar imaging satellite (Gaofen-12)', 'form', 1, 'yfi 5h 2ik 7dz 30t'],
+  ['korsat', 'a South Korean military reconnaissance satellite (KORSAT)', 'form', 1, '193z rh 299 yt 21z'],
+  ['aerospacelab-vsp', 'a small satellite on the VSP bus (Aerospacelab)', 'form', 1, '19mc b 1 1 5vv'],
+  ['jackal', 'a Jackal autonomous orbital vehicle (True Anomaly)', 'form', 1, '19mf 7 2i4 54a'],
+  ['apex-aries', 'a satellite on the Aries bus (Apex)', 'form', 1, '19mh 8am'],
+  ['astrosat-1000', 'an Astrosat-1000 imaging satellite', 'form', 1, 'x6l js 2ph'],
+  ['aist-2t', 'a Russian AIST-2T stereo imaging satellite', 'form', 1, '1fw5 1'],
   ['okean-o', 'Okean-O', 'dimensions', 0, 'jyc'],
   ['helios-1', 'Helios 1', 'dimensions', 0, 'k1l'],
   // models-families-10: begin -- forge #174, the families' tenth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22

@@ -47,3 +47,44 @@ def port(m, c, n, r, label="port"):
     c, n = V(c), unit(V(n))
     m.add(label, "body", "#2A2C31", lib.disc(tuple(c + n * 0.006), tuple(n), r, 14))
     m.add(label + "-ring", "body", "#C3C9D0", lib.torus(tuple(c + n * 0.006), tuple(n), r + 0.012, 0.006, 14, 4))
+
+
+def prism(m, n, r, h, z0=0.0, col="#E9EBEE", seam="#7C838E", tile=0.4, mli=None, ends=("#8F97A3", "#8F97A3"), label="prism"):
+    """An n-sided prism along Z (flat-to-flat radius r, height h, centred on z0): a dark core, each wall in painted panels with panel
+    lines (or, where `mli` names a colour, quilted blanket) 6 mm off the core, and end decks."""
+    import numpy as np
+    side = 2 * r * math.tan(math.pi / n)
+    R = lib.rot("z", 180.0 / n)  # the frustum puts a vertex on +X; turn it so its flats face the walls
+    m.add(label + "-core", "body", BLACK, lib.xf(lib.frustum((0, 0, z0 - h / 2), (0, 0, z0 + h / 2), (r - 0.03) / math.cos(math.pi / n), (r - 0.03) / math.cos(math.pi / n), n), R=R))
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        nrm = np.array([math.cos(a), math.sin(a), 0.0])
+        t = np.array([-math.sin(a), math.cos(a), 0.0])
+        c = tuple(nrm * (r + 0.006) + np.array([0, 0, z0]))
+        nu, nv = max(1, round(side / tile)), max(1, round(h / tile))
+        if mli and k % 2:
+            el, st = flush_field(c, tuple(t), (0, 0, 1), side - 0.02, h - 0.02, nu, nv, margin=0.015, gap=0.02, crinkle=0.012, seed=k * 13, div=3)
+            m.add(label + "-mli", "foil", mli, el)
+            m.add(label + "-mli-seams", "foil", "#7A5E22", st)
+        else:
+            el, st = flush_field(c, tuple(t), (0, 0, 1), side - 0.02, h - 0.02, nu, nv, margin=0.01, gap=0.008)
+            m.add(label + "-panels", "body", col, el)
+            m.add(label + "-lines", "body", seam, st)
+    for s, cz in ((1, ends[0]), (-1, ends[1])):
+        m.add(label + "-deck", "body", cz, lib.xf(lib.disc((0, 0, z0 + s * (h / 2 + 0.004)), (0, 0, s), r / math.cos(math.pi / n) - 0.01, n), R=R))
+
+
+def star_wings(m, n, z, r0, pl, pw, cells=(4, 3), tilt=0.0, label="wing"):
+    """n panels fanned round the Z axis at height z, from radius r0 out, cells facing -Z (sunward when the Earth deck is +Z), framed backs."""
+    import numpy as np
+    for k in range(n):
+        a = 2 * math.pi * k / n + math.pi / 2
+        u = np.array([math.cos(a), math.sin(a), 0.0])
+        v = np.array([-math.sin(a), math.cos(a), 0.0])
+        c = u * (r0 + pl / 2) + np.array([0, 0, z])
+        m.add(label + "-back", "body", BLACK, lib.xf(lib.box((r0 + pl / 2, 0, z), (pl, pw, 0.025), faces="xXyYZ"), R=lib.rot("z", math.degrees(a))))
+        el, st = flush_field(tuple(c - np.array([0, 0, 0.0125])), tuple(v), tuple(u), pw, pl, cells[1], cells[0], margin=0.02, gap=0.015)
+        m.add(label + "-cells", "solar-panel", CELL, el)
+        m.add(label + "-cell-frame", "body", SILVER_D, st)
+        panel_back(m, tuple(c), (0, 0, -1), tuple(v), tuple(u), pw, pl, 0.025, 1, 2)
+        m.add(label + "-hinge", "body", "#9AA1AC", lib.rod(tuple(u * (r0 - 0.08) + np.array([0, 0, z])), tuple(u * r0 + np.array([0, 0, z])), 0.02, 6))

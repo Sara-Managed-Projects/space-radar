@@ -924,7 +924,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     check(got && got.file === file && !got.made && got.axes === 'app' && got.generic === true && /^a Guowang satellite of /.test(got.name), `${name} wears ${file} as the kind of thing: ${JSON.stringify(got)}`);
   }
   check(!(realModelFor({ ...sat(999990, 'HULIANWANG DIGUI-999'), meta: { noradId: 999990, intlDesignator: '2027-001A' } }) || {}).file, 'a Guowang launch whose maker is not in the list wears no file');
-  check(!(realModelFor(sat(57288, 'HULIANWANG JISHU SHIYAN 1A')) || {}).file, 'a Hulianwang test craft wears no Guowang file');
+  check(!/^guowang-/.test((realModelFor(sat(57288, 'HULIANWANG JISHU SHIYAN 1A')) || {}).file || ''), 'a Hulianwang test craft wears no Guowang file'); // big-1: it wears hlw-jss.glb, its own illustrative form
   // one object, one route: the name a person uses still titles it
   for (const [norad, name, title] of [[25544, 'ISS (ZARYA)', 'International Space Station'], [20580, 'HST', 'Hubble Space Telescope'], [39084, 'LANDSAT 8', 'Landsat 8']]) {
     check(displayName(sat(norad, name)) === title, `${name} is still titled "${title}" (got "${displayName(sat(norad, name))}")`);
