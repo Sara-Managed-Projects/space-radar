@@ -37,4 +37,15 @@ export const FAMILIES = [
   ['haiyang-3a', 'Haiyang-3A', 'renders', 0, '190t'],
   // Gunter 'HY 4A' with its render; GCAT CAST-968?; only one object
   ['haiyang-4', 'Haiyang-4', 'renders', 0, '1bsg'],
+  // models/highorbit (2026-12-22): the high-orbit long tail, each family checked by name against the catalogue copy of 2026-12-21 and by bus against GCAT
+  // (satcat.tsv of 2026-12-20). GCAT 'AS4000', INMARSAT III F-1/F-2/F-3/F-5: an illustrative form of the series
+  ['inmarsat-3', 'an Inmarsat-3 satellite', 'form', 1, 'ie7 d0 a7 db'],
+  // GCAT 'HS-601', UHF F/O F2, F4, F10, F11 (registry/geo-buses.yaml stand_in rows: the 601 file does not draw the UHF payload)
+  ['ufo', 'a UHF Follow-On (UFO) satellite', 'form', 1, 'hkz iw 1xg 1nq'],
+  // GCAT 'Geostar-3', MEV-1 and MEV-2: servicing vehicles, no communications payload (geo-buses.yaml stand_in rows)
+  ['mev', 'a Mission Extension Vehicle', 'form', 1, 'yfl 15c'],
+  // GCAT bus 'Meridian' (ISS Reshetnev), Meridian No. 17L to Meridian-M No. 21L, Molniya-type orbits
+  ['meridian', 'a Meridian communications satellite', 'form', 1, 'v3c 37h m9 5bf coa'],
+  // GCAT bus 'MicroGEO' (maker Astranis): Arcturus, UtilitySat, NuView Alpha and Bravo, Agila
+  ['astranis-microgeo', 'an Astranis MicroGEO satellite', 'form', 1, '17hv 4oz 1 1 1'],
 ];
