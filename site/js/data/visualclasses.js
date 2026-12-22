@@ -884,6 +884,8 @@ export const VISUAL_CLASSES = [
 "inta-nanosat",
 "technosat",
 "amsat-microsat",
+"espace-calistus",
+"nsl-thinsat",
 "cbas",
 "espasat",
 "sda-t1tl-york",

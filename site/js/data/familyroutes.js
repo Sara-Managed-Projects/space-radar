@@ -753,4 +753,9 @@ export const STAGES = [
   ['popacs', "POPACS", 'dimensions', 0, 'uat 1'],
   // Russia's laser-ranging sphere of 2003 (2003-042F) by IPIE: 60 corner cubes in a brass body; GCAT 'Sphere'
   ['larets', "LARETS", 'dimensions', 0, 'lk8'],
+  // smallsat-12 (2026-12-22): illustrative small-satellite forms, built in tools/smallsat-builder; each number checked against its name in the catalogue copy of 2026-12-21 and GCAT
+  // E-Space's five Calistus satellites (2025-185, Electron); GCAT: owner and maker ESPACE, bus Calistus, 30 kg, 0.6 x 0.4 m, span 2.0 m, 'Box+ pan'; no public picture of the craft, so the kind, not any one craft
+  ['espace-calistus', "an E-Space Calistus satellite", 'form', 1, '1edt 1 1 2 1'],
+  // NearSpace Launch's RAPSat-1A slice (2025-052), GCAT's payload for that launch piece: bus 'Thinsat', 3.2 kg, 0.03 x 0.3 m, 'Box'; no picture of it, so drawn as the kind from NSL's sister slices
+  ['nsl-thinsat', "a ThinSat slice", 'form', 1, '1csc'],
 ];
