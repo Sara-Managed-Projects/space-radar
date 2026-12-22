@@ -1298,6 +1298,19 @@ says "the kind of thing, not this exact one". No picture was used.
 **Credit line:**
 `Shapes are ours and illustrative: the kind of satellite each Guowang maker builds (built from public references); not these craft's look, which nobody has shown`
 
+### The families' seventh pass (2026-12-22, forge #174)
+
+One new file for a constellation that had no model, built in code (`tools/flatbox-builder/`) from published masses and the
+renditions Gunter's Space Page prints. No dimensions are published, so every size is ours; each row in `registry/models.yaml` says so.
+Every picture was LOOKED AT ONLY; no picture is in any file. It is routed by catalogue number from `site/js/data/familyroutes.js`.
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `geesat.glb` | GeeSAT (Geely), 63 craft: a gold-foil box, two wings of three blue panels, a pale round plate on the Earth face | Geespace's rendition as Gunter's Space Page prints it (<https://space.skyrocket.de/doc_sdat/geesat-1.htm>), looked at only; 130 kg | ours; facts quoted |
+
+**Credit line:**
+`3D model: built by Space Radar from public references (pictures as Gunter's Space Page prints them, looked at only; published masses)`
+
 ## 3b-9. Four more built from dimensions — MetOp, XMM-Newton, TerraSAR-X, StriX (2026-10-13)
 
 The seventh batch: two European craft that had no shape of their own, and two radar satellites
@@ -1948,6 +1961,20 @@ The military and government families' second COSMOS pass (models-milcom, 21 Dec 
 | `ru-14f166-ss.glb` (13 KB) | the 14F166A subsatellite (illustrative): a 0.5 m cell-clad box | published numbers only: no picture of it is public; built from public references by Space Radar in code (tools/flatbox-builder/ru_14f166_ss.py) | illustrative; sizes are facts |
 | `garpun.glb` (42 KB) | Garpun (illustrative): an Ekspress-2000-family box with two large steerable relay dishes and two wings | ISS Reshetnev's views of the same bus family (looked at only); published numbers; built from public references by Space Radar in code (tools/flatbox-builder/garpun.py) | illustrative; sizes are facts |
 <!-- models-milcom-3: end -->
+
+<!-- models-milcom-4: begin -->
+The Ekspress and EUTELSAT QUANTUM geostationary satellites (models-milcom, 21 Dec 2026): ISS Reshetnev's Ekspress-1000 in four looks, Ekspress-AM5 and -AM6 on the Ekspress-2000 bus, and EUTELSAT QUANTUM: built in code (`tools/flatbox-builder/`) from published facts and pictures that were LOOKED AT ONLY; no picture and no mesh of anyone else's is in a file. `registry/models.yaml` has a row for each with what is published, what was read off pictures and what is ours, and the card says which of "published dimensions and pictures", "the maker's renders" or "illustrative" it is.
+
+| File | What | What it was drawn from | Terms |
+|---|---|---|---|
+| `ekspress-1000n.glb` (60 KB) | Ekspress-1000N (Ekspress 80, AMU3, AMU7): a black-blanketed box, two dark reflectors one each side, two wings of three panels, 15 m | ISS Reshetnev's render and RSCC's drawings (via Gunter's Space Page) and the photographs on RussianSpaceWeb (looked at only); GCAT's and RussianSpaceWeb's figures; built from public references by Space Radar in code (tools/flatbox-builder/ekspress_1000n.py) | sizes are facts; the pictures are looked at only and are not in the file |
+| `ekspress-103.glb` (69 KB) | Ekspress 103: the Ekspress-1000N box with three dark reflectors (two on one side), two wings of three panels, 15 m | ISS Reshetnev's render (via Gunter's Space Page) and photographs on RussianSpaceWeb (looked at only); built from public references by Space Radar in code (tools/flatbox-builder/ekspress_103.py) | sizes are facts; the pictures are looked at only and are not in the file |
+| `ekspress-at.glb` (61 KB) | Ekspress-AT1 and -AT2: the Ekspress-1000 box with one large reflector and one small dish, two wings of three panels, 15 m | ISS Reshetnev's renders (via Gunter's Space Page) and Roskosmos's photographs on RussianSpaceWeb (looked at only); built from public references by Space Radar in code (tools/flatbox-builder/ekspress_at.py) | sizes are facts; the pictures are looked at only and are not in the file |
+| `ekspress-am8.glb` (70 KB) | Ekspress-AM8: the Ekspress-1000 box with three dark reflectors and a dish on a truss tower, two wings of three panels, 15 m | ISS Reshetnev's renders and photographs (via Gunter's Space Page and RussianSpaceWeb; looked at only); built from public references by Space Radar in code (tools/flatbox-builder/ekspress_am8.py) | sizes are facts; the pictures are looked at only and are not in the file |
+| `ekspress-2000.glb` (75 KB) | Ekspress-AM5 (Ekspress-2000): a long gold box, two large side reflectors, a crowded Earth deck, two wings of five panels in a cross, over 33 m | ISS Reshetnev's renders and Khrunichev's photographs (via Gunter's Space Page and RussianSpaceWeb; looked at only); RussianSpaceWeb's figures; built from public references by Space Radar in code (tools/flatbox-builder/ekspress_2000.py) | sizes are facts; the pictures are looked at only |
+| `ekspress-am6.glb` (76 KB) | Ekspress-AM6 (Ekspress-2000): Ekspress-AM5's shape with a second steerable Ku dish on the deck and longer panels | ISS Reshetnev's renders and Khrunichev's photographs (via RussianSpaceWeb; looked at only); RussianSpaceWeb's figures; built from public references by Space Radar in code (tools/flatbox-builder/ekspress_am6.py) | sizes are facts; the pictures are looked at only |
+| `eutelsat-quantum.glb` (70 KB) | EUTELSAT QUANTUM: a gold and silver box, the ELSA+ tile array, two horn clusters feeding two reflectors, two wings of three panels, 17 m | ESA's and Airbus's photographs (looked at only); ESA's figures and GCAT's sizes; built from public references by Space Radar in code (tools/flatbox-builder/eutelsat_quantum.py) | sizes are facts; the pictures are looked at only |
+<!-- models-milcom-4: end -->
 
 **Credit lines:**
 `3D model: built by Space Radar from published dimensions (McDowell's GCAT, CC BY 4.0; no free picture of the craft)`;
