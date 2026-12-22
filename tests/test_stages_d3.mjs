@@ -76,9 +76,11 @@ const NAMES = { 'ariane5-esca': /^ARIANE 5 R\/B$/, 'dcss-4m': /^DELTA 4 R\/B$/, 
   'blok-dm': /^BLOCK DM-SL R\/B$/, 'breezem-core': /^BREEZE-KM R\/B$/ };
 let listed = 0;
 // collection D4's own files (models/layers-5) are held by tests/test_stages_d4.mjs, collection D5's (models/layers-6, with the Delta K on
-// delta2-stage) by tests/test_stages_d5.mjs
+// delta2-stage) by tests/test_stages_d5.mjs, collection D6's (models/layers-8) by tests/test_stages_d6.mjs
 const D4 = new Set(['electron-kick', 'ariane5-eps', 'pegasus-stage3', 'cz6a-stage2', 'cz8a-stage2', 'thor-ablestar',
-  'star48b-pamd', 'delta-p-stage', 'delta2-stage', 'altair-x258', 'fw4d', 'star37e', 'cz12-stage2']);
+  'star48b-pamd', 'delta-p-stage', 'delta2-stage', 'altair-x258', 'fw4d', 'star37e', 'cz12-stage2',
+  // collection D6's (models/layers-8) by tests/test_stages_d6.mjs; its Blok 2BL row on molniya-blok-l stays here
+  'ariane4-h10', 'agena-d', 'titan4-stage2', 'centaur-t', 'gslv-cus', 'lvm3-c25', 'soyuz-blok-i', 'soyuz2-blok-i']);
 for (const [id, , made, generic, packed, stage] of STAGES.filter(([id]) => !D4.has(id))) {
   check(stage === 1 && made === 'dimensions' && !generic && NAMES[id], `${id}: a stage row [id, name, 'dimensions', 0, numbers, 1]`);
   for (const n of unpackNorads(packed)) {
