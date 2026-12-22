@@ -80,7 +80,7 @@ def hub(m):
     m.add("hub-frame", "body", DARK, lib.box(c, (BX - 0.05, hh - 0.04, BZ - 0.05)))
     for faces, seed in (("xX", 41), ("zZ", 43), ("Y", 47)):
         m.add("hub-foil", "foil", GOLD, lib.box(c, (BX - 0.004, hh, BZ - 0.004), crinkle=0.008, div=0.06, seed=seed, faces=faces))
-    zf = BZ / 2 + 0.006
+    zf = BZ / 2 + 0.012  # the frame's face 16 mm above the flat foil, 10 mm above its highest wrinkle (6 mm broke up on the runner's sheet)
     # the window: a black rectangle in a pale frame, toward the hub's +X side as in the photograph
     wc = V(0.06, YH + hh * 0.52, zf)
     m.add("window-frame", "body", ALU, lib.box(wc, (0.22, 0.29, 0.012)))

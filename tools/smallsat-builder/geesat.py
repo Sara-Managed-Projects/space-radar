@@ -114,9 +114,9 @@ def earth_face(m):
     stripes = []
     ca, sa = math.cos(math.radians(35)), math.sin(math.radians(35))
     for k, L in ((-2, 0.06), (-1, 0.12), (0, 0.16), (1, 0.12), (2, 0.06)):
-        # each stripe sunk 1 mm into the block and standing 3.5 mm proud of it (smallsat-2: 1.5 mm proud fought the block's faces)
-        stripes.append(lib.box((-sa * 0.034 * k, 0.02 + ca * 0.034 * k, zb + 0.12125), (L, 0.014, 0.0045), lib.rot("z", 35)))
-        stripes.append(lib.box((0.06625, 0.02 + 0.03 * k, zb + 0.06 + 0.012 * k), (0.0045, 0.014, 0.085 if abs(k) < 2 else 0.05), lib.rot("x", -35)))
+        # each stripe sunk 1 mm into the block and standing 7 mm proud of it (smallsat-2: 1.5 mm and then 3.5 mm proud still broke up on the runner's sheet)
+        stripes.append(lib.box((-sa * 0.034 * k, 0.02 + ca * 0.034 * k, zb + 0.123), (L, 0.014, 0.008), lib.rot("z", 35)))
+        stripes.append(lib.box((0.068, 0.02 + 0.03 * k, zb + 0.06 + 0.012 * k), (0.008, 0.014, 0.085 if abs(k) < 2 else 0.05), lib.rot("x", -35)))
     m.add("stripes", "body", GOLD, lib.merge(stripes))
     # the star-tracker baffle leaning out over the +Y edge, on an amber-wrapped foot
     p0 = V(0.0, BY / 2 - 0.05, TOP + 0.02)
