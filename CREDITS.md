@@ -2607,6 +2607,7 @@ traced, copied or shipped. Built from public references. Where nothing shows a c
 | `tee-01b-form.glb` | an illustrative form: a 0.9 x 0.9 x 1.0 m box in black film with body cells, a camera barrel and an X-band horn | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 31 KB |
 | `dtc-test-form.glb` | an illustrative form: a flat 3.0 x 1.6 x 0.3 m body with a large phased-array face and one long wing | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 35 KB |
 | `yt-pkm-form.glb` | an illustrative form: a 2.5 m wide stage: skirt, deck, four tanks, truss, avionics, engine bell and thrusters | an illustrative form from published facts; no picture of the craft: GCAT: General Catalog of Artificial Space Objects (satcat.tsv), J. McDowell | 25 KB |
+| `yaogan-military-form.glb` | an illustrative form: an assumed mid-size satellite, a 1.2 x 1.2 x 1.4 m box, a round aperture and a horn, two 3-panel wings | an illustrative form from published facts; no picture of the craft: Yaogan (Wikipedia list of Yaogan satellites) | 35 KB |
 
 **Credit lines:** `3D model: built by Space Radar from published dimensions and public references`, naming each row's sources in
 `registry/models.yaml`. None of the operators or makers endorses this work.

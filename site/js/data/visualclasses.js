@@ -817,6 +817,7 @@ export const VISUAL_CLASSES = [
 "tee-01b-form",
 "dtc-test-form",
 "yt-pkm-form",
+"yaogan-military-form",
 "cbas",
 "espasat",
 "sda-t1tl-york",
