@@ -66,9 +66,18 @@ def box_body(m):
         blanket(m, (x, 0, 0), u, v, su * 0.99, sv * 0.99, 15 + sgn)
         for cy, cz, wy, wz in ((0.0, 0.0, 1.0, 1.9), (0.0, 0.0, 1.75, 0.8)):
             m.add("radiator", "body", WHITE_OSR, lib.box((sgn * (hx + 0.03), cy, cz), (0.03, wy, wz)))
-            m.add("radiator-seam", "body", WHITE_OSR_SEAM, lib.seams_on_face((sgn * (hx + 0.047), cy, cz), (sgn, 0, 0), (0, 1, 0), wy, wz, 2, 3, width=0.012, lift=0.0))
-        for col, mesh in lib.patches_on_face((sgn * (hx + 0.05), 0, 0), (sgn, 0, 0), (0, 1, 0), SY, SZ, 4, 0.3, [GOLD_L, GOLD_D], 30 + sgn, lift=0.0, amp=0.02):
-            m.add("blanket-patch", "foil", col, mesh)
+            m.add("radiator-seam", "body", WHITE_OSR_SEAM, lib.seams_on_face((sgn * (hx + 0.048), cy, cz), (sgn, 0, 0), (0, 1, 0), wy, wz, 2, 3, width=0.012, lift=0.0))
+        # up to four blanket patches where the radiator cross leaves the blanket bare, none over another (patches over a radiator or over each
+        # other fought for depth)
+        taken = [(V(-wy / 2, -wz / 2), V(wy / 2, wz / 2)) for wy, wz in ((1.0, 1.9), (1.75, 0.8))]
+        kept = 0
+        for col, mesh in lib.patches_on_face((sgn * (hx + 0.05), 0, 0), (sgn, 0, 0), (0, 1, 0), SY, SZ, 60, 0.3, [GOLD_L, GOLD_D], 30 + sgn, lift=0.0, amp=0.02):
+            lo, hi = mesh[0][:, 1:].min(axis=0), mesh[0][:, 1:].max(axis=0)
+            if kept == 4 or any(lo[0] < b[0] + 0.01 and hi[0] > a[0] - 0.01 and lo[1] < b[1] + 0.01 and hi[1] > a[1] - 0.01 for a, b in taken):
+                continue
+            m.add("blanket-patch", "foil", (GOLD_L, GOLD_D)[kept % 2], mesh)
+            taken.append((lo, hi))
+            kept += 1
     for ex in (-1, 1):
         for ez in (-1, 1):
             m.add("rail", "body", SILVER_D, lib.box((ex * (hx + 0.01), 0, ez * (hz + 0.01)), (0.05, SY, 0.05)))
@@ -115,8 +124,8 @@ def moon_panel(m):
     zf = SZ / 2 + 0.02
     # DFSAR: 1.4 (X) x 1.1 (Y) flat microstrip array on short stand-offs, patches in a grid
     dc = (-0.35, 0.3)
-    m.add("dfsar-base", "body", STRUCT, lib.box((dc[0], dc[1], zf + 0.025), (DFSAR[0], DFSAR[1], 0.05)))
-    m.add("dfsar", "body", DFSAR_FACE, lib.grid((dc[0], dc[1], zf + 0.052), (1, 0, 0), (0, 1, 0), DFSAR[0], DFSAR[1], 1, 1))
+    m.add("dfsar-base", "body", STRUCT, lib.box((dc[0], dc[1], zf + 0.025), (DFSAR[0], DFSAR[1], 0.05), faces="xXyYz"))
+    m.add("dfsar", "body", DFSAR_FACE, lib.grid((dc[0], dc[1], zf + 0.05), (1, 0, 0), (0, 1, 0), DFSAR[0], DFSAR[1], 1, 1))
     pts = []
     nu, nv = 8, 6
     for i in range(nu):
@@ -128,7 +137,8 @@ def moon_panel(m):
     m.add("dfsar-frame", "body", SILVER_D, edge_frame(dc, DFSAR, zf + 0.04))
     # OHRC: a gold-wrapped telescope body and its baffle (300 mm mirror; the baffle is ours)
     o = (0.58, -0.45)
-    m.add("ohrc-body", "foil", GOLD_L, lib.box((o[0], o[1], zf + 0.18), (0.55, 0.55, 0.36), crinkle=0.012, seed=21, div=0.18))
+    m.add("ohrc-body", "foil", GOLD_L, lib.box((o[0], o[1], zf + 0.18), (0.55, 0.55, 0.36), crinkle=0.012, seed=21, div=0.18, faces="xXyYz"))
+    m.add("ohrc-body", "foil", GOLD_L, lib.box((o[0], o[1], zf + 0.18), (0.55, 0.55, 0.36), div=0.18, faces="Z"))
     m.add("ohrc-baffle", "foil", GOLD, lib.frustum((o[0], o[1], zf + 0.36), (o[0], o[1], zf + 0.78), 0.22, 0.22, 24, caps=False))
     m.add("ohrc-baffle-in", "body", BLACK, lib.frustum((o[0], o[1], zf + 0.78), (o[0], o[1], zf + 0.36), 0.205, 0.205, 24, caps=False))
     m.add("ohrc-mirror", "body", BLACK, lib.disc((o[0], o[1], zf + 0.37), (0, 0, 1), 0.2, 24))
@@ -139,19 +149,31 @@ def moon_panel(m):
     for k in (-1, 0, 1):
         d = unit(V(0, k * 0.45, 1))
         p = V(t[0], t[1] + k * 0.13, zf + 0.2)
-        m.add("tmc2-lens", "body", GREY, lib.frustum(p, p + d * 0.08, 0.045, 0.05, 10))
-        m.add("tmc2-glass", "body", BLACK, lib.disc(p + d * 0.081, d, 0.04, 10))
+        m.add("tmc2-lens", "body", GREY, lib.frustum(p, p + d * 0.08, 0.045, 0.05, 10, open_top=True))
+        m.add("tmc2-lens", "body", GREY, lib.disc(p + d * 0.08, d, 0.05, 10, r_in=0.04))
+        m.add("tmc2-glass", "body", BLACK, lib.disc(p + d * 0.08, d, 0.04, 10))
     # IIRS: a box with a square aperture and its baffle
     i = (-0.72, -0.55)
     m.add("iirs", "foil", GOLD_L, lib.box((i[0], i[1], zf + 0.15), (0.38, 0.34, 0.3), crinkle=0.01, seed=23))
     m.add("iirs-baffle", "body", BLACK, lib.box((i[0], i[1], zf + 0.36), (0.16, 0.16, 0.12)))
     # CLASS: a box under an aluminium door, swung open
     c = (-0.08, -0.6)
-    m.add("class", "body", ALU, lib.box((c[0], c[1], zf + 0.1), (0.32, 0.32, 0.2)))
-    m.add("class-window", "body", BLACK, lib.grid((c[0], c[1], zf + 0.202), (1, 0, 0), (0, 1, 0), 0.26, 0.26, 2, 2))
+    m.add("class", "body", ALU, lib.box((c[0], c[1], zf + 0.1), (0.32, 0.32, 0.2), faces="xXyYz"))
+    window, rim = window_face((c[0], c[1], zf + 0.2), (1, 0, 0), (0, 1, 0), 0.32, 0.32, 0.26, 0.26)
+    m.add("class", "body", ALU, rim)
+    m.add("class-window", "body", BLACK, window)
     R = lib.rot((1, 0, 0), -70)
     door = lib.box((0, 0.16, 0.0), (0.32, 0.32, 0.015))
     m.add("class-door", "body", ALU, lib.xf(door, R, t=(c[0], c[1] + 0.16, zf + 0.21)))
+
+
+def window_face(c, u, v, su, sv, wu, wv):
+    """A flat face su x sv (normal u x v) cut into a centred window wu x wv and the frame round it: two meshes of one plane that never overlap."""
+    c, u, v = V(c), unit(u), unit(v)
+    bu, bv = (su - wu) / 2, (sv - wv) / 2
+    rim = [lib.grid(c + v * (sv - bv) / 2, u, v, su, bv), lib.grid(c - v * (sv - bv) / 2, u, v, su, bv),
+           lib.grid(c + u * (su - bu) / 2, u, v, bu, wv), lib.grid(c - u * (su - bu) / 2, u, v, bu, wv)]
+    return lib.grid(c, u, v, wu, wv), lib.merge(rim)
 
 
 def edge_frame(c, size, z, w=0.03):
@@ -178,8 +200,9 @@ def anti_moon(m):
     # ChACE-2: a small cylinder looking along -X (ram, ours) on the -X panel
     x = -SX / 2 - 0.05
     m.add("chace2", "foil", GOLD_L, lib.box((x - 0.08, 0.55, 0.75), (0.16, 0.22, 0.22), crinkle=0.008, seed=32))
-    m.add("chace2-inlet", "body", GREY, lib.frustum((x - 0.16, 0.55, 0.75), (x - 0.3, 0.55, 0.75), 0.06, 0.05, 12))
-    m.add("chace2-mouth", "body", BLACK, lib.disc((x - 0.301, 0.55, 0.75), (-1, 0, 0), 0.045, 12))
+    m.add("chace2-inlet", "body", GREY, lib.frustum((x - 0.16, 0.55, 0.75), (x - 0.3, 0.55, 0.75), 0.06, 0.05, 12, open_top=True))
+    m.add("chace2-inlet", "body", GREY, lib.disc((x - 0.3, 0.55, 0.75), (-1, 0, 0), 0.05, 12, r_in=0.045))
+    m.add("chace2-mouth", "body", BLACK, lib.disc((x - 0.3, 0.55, 0.75), (-1, 0, 0), 0.045, 12))
 
 
 def solar_wing(m):
@@ -199,11 +222,11 @@ def solar_wing(m):
     for role, col, mesh in lib.cell_panel(c, u, (1, 0, 0), PANEL_W, PANEL_L, (10, 13), 0.012, CELL_BACK, cell_col=CELL, thick=0.03, back_col=CELL_BACK, border=0.03):
         m.add("panel", role, col, mesh)
     for k in (-1, 1):
-        m.add("panel-rail", "body", SILVER_D, lib.box(c + u * k * PANEL_W / 2, (PANEL_L, 0.045, 0.035), np.column_stack([V(1, 0, 0), np.cross(u, V(1, 0, 0)), u])))
+        m.add("panel-rail", "body", SILVER_D, lib.box(c + u * k * PANEL_W / 2, (PANEL_L + 0.012, 0.045, 0.035), np.column_stack([V(1, 0, 0), np.cross(u, V(1, 0, 0)), u])))
     nrm = np.cross(u, V(1, 0, 0))
     for k in (-0.25, 0.25):
-        R = np.column_stack([V(1, 0, 0), u, nrm])
-        m.add("panel-string", "body", "#9A3B2E", lib.box(c + u * k * PANEL_W + nrm * 0.022, (PANEL_L * 0.95, 0.022, 0.004), R))
+        R = np.column_stack([V(1, 0, 0), u, -nrm])   # right-handed: (X, u, nrm) turned the strip inside out, its underside facing the cells 1 mm above them
+        m.add("panel-string", "body", "#9A3B2E", lib.box(c + u * k * PANEL_W + nrm * 0.024, (PANEL_L * 0.95, 0.022, 0.004), R))
 
 
 def build(wings=True):

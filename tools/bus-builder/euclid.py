@@ -272,7 +272,7 @@ def payload(m):
         t = math.radians(ang)
         d = V(0, math.sin(t), math.cos(t))
         xt = B_TOP + B_AMP * math.cos(t) - 0.02
-        u = unit(np.cross(V(1, 0, 0), d))
+        u = unit(np.cross(d, V(1, 0, 0)))          # right-handed (X, u, d): a left-handed frame turned the box inside out, its foot facing +X in the cavity's lid
         R = np.column_stack([V(1, 0, 0), u, d])
         m.add("baffle-stringer", "body", WHITE, lib.box(V((PLM_X1 + xt) / 2, 0, BZ) + d * (BR + 0.02), (xt - PLM_X1, 0.08, 0.05), R))
     # inside: the floor, M1 (1.25 m), the spider and M2 (0.35 m) 1.756 m above it

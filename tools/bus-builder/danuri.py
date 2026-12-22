@@ -73,7 +73,7 @@ def bus(m):
     for s in (-1, 1):
         c = (s * (SX / 2 + 0.03), -0.42, 0.0)
         m.add("radiator", "body", SILVER_R, lib.box(c, (0.02, 0.5, 1.2)))
-        m.add("radiator-grid", "body", METAL, lib.seams_on_face((s * (SX / 2 + 0.041), -0.42, 0.0), (s, 0, 0), (0, 1, 0), 0.5, 1.2, 3, 6, width=0.01, lift=0.0))
+        m.add("radiator-grid", "body", METAL, lib.seams_on_face((s * (SX / 2 + 0.044), -0.42, 0.0), (s, 0, 0), (0, 1, 0), 0.5, 1.2, 3, 6, width=0.01, lift=0.0))
     # pale squares on the anti-Moon end
     for x, y, a, b in ((-0.45, -0.4, 0.4, 0.3), (0.1, -0.5, 0.3, 0.3), (-0.5, 0.15, 0.3, 0.25), (0.55, -0.2, 0.25, 0.4)):
         m.add("top-radiator", "body", PALE, lib.box((x, y, -H - 0.02), (a, b, 0.015)))
@@ -102,7 +102,7 @@ def bus(m):
 def wings(m):
     for s in (-1, 1):
         x0 = s * SX / 2
-        m.add("sada", "body", METAL, lib.frustum((x0, 0, 0), (x0 + s * SADA, 0, 0), 0.1, 0.1, 14))
+        m.add("sada", "body", METAL, lib.frustum((x0, 0, 0), (x0 + s * (SADA - 0.01), 0, 0), 0.1, 0.1, 14))
         m.add("sada-flange", "body", SILVER_R, lib.frustum((x0 + s * (SADA - 0.02), 0, 0), (x0 + s * SADA, 0, 0), 0.14, 0.14, 14))
         xa, xb = x0 + s * SADA, x0 + s * (SADA + YOKE)
         # the white yoke plate with two cut-outs: drawn as its frame
@@ -145,20 +145,24 @@ def payloads(m):
     # LUTI: two push-broom cameras beside ShadowCam's mouth
     for x in (-0.05, -0.32):
         p = V(x, 0.58, zf)
-        m.add("luti", "body", METAL, lib.frustum(p, p + V(0, 0, 0.26), 0.095, 0.085, 16))
+        # the lens is the barrel's end face itself: an open barrel, a metal ring and the dark lens in one plane
+        m.add("luti", "body", METAL, lib.frustum(p, p + V(0, 0, 0.26), 0.095, 0.085, 16, open_top=True))
+        m.add("luti", "body", METAL, lib.disc(p + V(0, 0, 0.26), (0, 0, 1), 0.085, 16, r_in=0.075))
         m.add("luti-hood", "foil", MLI, lib.frustum(p + V(0, 0, 0.26), p + V(0, 0, 0.34), 0.09, 0.1, 16, caps=False))
-        m.add("luti-lens", "body", DARK, lib.disc(p + V(0, 0, 0.262), (0, 0, 1), 0.075, 16))
+        m.add("luti-lens", "body", DARK, lib.disc(p + V(0, 0, 0.26), (0, 0, 1), 0.075, 16))
     # PolCam: two small cameras tilted +/-45 degrees along track (Y)
     for s in (-1, 1):
         p = V(0.6, 0.45 + s * 0.12, zf)
         d = unit(V(0, s, 1))
         m.add("polcam", "body", METAL, lib.box(p + V(0, 0, 0.06), (0.12, 0.12, 0.12)))
-        m.add("polcam-lens", "body", METAL, lib.frustum(p + V(0, 0, 0.08) + d * 0.04, p + V(0, 0, 0.08) + d * 0.13, 0.035, 0.045, 12))
-        m.add("polcam-eye", "body", DARK, lib.disc(p + V(0, 0, 0.08) + d * 0.131, d, 0.035, 12))
+        m.add("polcam-lens", "body", METAL, lib.frustum(p + V(0, 0, 0.08) + d * 0.04, p + V(0, 0, 0.08) + d * 0.13, 0.035, 0.045, 12, open_top=True))
+        m.add("polcam-lens", "body", METAL, lib.disc(p + V(0, 0, 0.08) + d * 0.13, d, 0.045, 12, r_in=0.035))
+        m.add("polcam-eye", "body", DARK, lib.disc(p + V(0, 0, 0.08) + d * 0.13, d, 0.035, 12))
     # KGRS: the gamma-ray spectrometer's cylinder
     p = V(-0.62, -0.35, zf)
-    m.add("kgrs", "body", METAL, lib.frustum(p, p + V(0, 0, 0.28), 0.12, 0.12, 18))
-    m.add("kgrs-cap", "body", DARK, lib.disc(p + V(0, 0, 0.282), (0, 0, 1), 0.11, 18))
+    m.add("kgrs", "body", METAL, lib.frustum(p, p + V(0, 0, 0.28), 0.12, 0.12, 18, open_top=True))
+    m.add("kgrs", "body", METAL, lib.disc(p + V(0, 0, 0.28), (0, 0, 1), 0.12, 18, r_in=0.11))
+    m.add("kgrs-cap", "body", DARK, lib.disc(p + V(0, 0, 0.28), (0, 0, 1), 0.11, 18))
     # DTNPL: a small electronics box on the anti-Moon end
     m.add("dtnpl", "foil", MLI_D, lib.box((-0.45, 0.55, -H - 0.07), (0.3, 0.22, 0.14)))
     # the black block on the +Y wall with its six pale radiator squares
@@ -200,7 +204,7 @@ def antennas(m):
     for p, d in ((V(-0.72, -0.72, -H), V(-0.4, -0.45, -0.8)), (V(0.72, 0.5, H), V(0.45, 0.35, 0.82))):
         d = unit(d)
         m.add("lga-post", "body", METAL, lib.rod(p, p + d * 0.32, 0.018, 6))
-        m.add("lga", "body", DARK, lib.frustum(p + d * 0.32, p + d * 0.42, 0.045, 0.045, 12))
+        m.add("lga", "body", DARK, lib.frustum(p + d * 0.32, p + d * 0.42, 0.045, 0.045, 12, open_top=True))
         m.add("lga-cap", "body", PALE, lib.disc(p + d * 0.42, d, 0.045, 12))
 
 

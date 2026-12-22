@@ -61,6 +61,15 @@ Y_DECK = 1.96                       # exploration deck
 RX, RZ0, RZ1 = 1.58, -0.80, 0.62     # return module box half width in X and its Z faces
 
 
+def window_face(c, u, v, su, sv, wu, wv):
+    """A flat face su x sv (normal u x v) cut into a centred window wu x wv and the frame round it: two meshes of one plane that never overlap."""
+    c, u, v = V(c), unit(u), unit(v)
+    bu, bv = (su - wu) / 2, (sv - wv) / 2
+    rim = [lib.grid(c + v * (sv - bv) / 2, u, v, su, bv), lib.grid(c - v * (sv - bv) / 2, u, v, su, bv),
+           lib.grid(c + u * (su - bu) / 2, u, v, bu, wv), lib.grid(c - u * (su - bu) / 2, u, v, bu, wv)]
+    return lib.grid(c, u, v, wu, wv), lib.merge(rim)
+
+
 def prop_module(m):
     yb = -2.03
     m.add("prop-core", "foil", SILVERF, lib.frustum((0, yb, 0), (0, 0.0, 0), 0.61, 0.61, 28))
@@ -95,13 +104,20 @@ def return_module(m):
     # two storeys of gold blanket: a box 3.16 x 1.45, a lower and an upper
     for y0, y1, seed in ((Y_RET0, 0.86, 3), (0.90, Y_RET1, 9)):
         h = y1 - y0
-        foil_box(m, "return-box", (0, (y0 + y1) / 2, (RZ0 + RZ1) / 2), (2 * RX, h, RZ1 - RZ0), "xXyYzZ", div=0.35, crinkle=0.035, seed=seed, colour=GOLD)
-        for col, mesh in lib.patches_on_face((0, (y0 + y1) / 2, RZ1 + 0.02), (0, 0, 1), (1, 0, 0), 2 * RX, h, 5, 0.4, [GOLD_L, GOLD], seed + 30, lift=0.0, amp=0.02):
-            m.add("return-patch", "foil", col, mesh)
+        foil_box(m, "return-box", (0, (y0 + y1) / 2, (RZ0 + RZ1) / 2), (2 * RX, h, RZ1 - RZ0), "xXyYz", div=0.35, crinkle=0.035, seed=seed, colour=GOLD)
+        # the +Z face as lib.box would draw it (same cuts, same rumple), a few of its own cells in the lighter gold: patches IN the blanket, not on it
+        nu, nv = max(1, round(2 * RX / 0.35)), max(1, round(h / 0.35))
+        Vv, F = lib.grid((0, (y0 + y1) / 2, RZ1), (1, 0, 0), (0, 1, 0), 2 * RX, h, nu, nv, 0.035, seed + 5)
+        cells = np.random.default_rng(seed + 30).choice(nu * nv, 4, replace=False)
+        patch = np.zeros(len(F), bool)
+        for k in cells:
+            patch[2 * k:2 * k + 2] = True
+        m.add("return-box", "foil", GOLD, (Vv, F[~patch]))
+        m.add("return-patch", "foil", GOLD_L, (Vv, F[patch]))
     m.add("storey-band", "body", GREY, lib.box((0, 0.88, (RZ0 + RZ1) / 2), (2 * RX + 0.04, 0.06, RZ1 - RZ0 + 0.04)))
     for sx in (-1, 1):
         for sz, z in ((-1, RZ0), (1, RZ1)):
-            m.add("corner-rail", "body", RAIL, lib.box((sx * RX, (Y_RET0 + Y_RET1) / 2, z), (0.05, Y_RET1 - Y_RET0, 0.05)))
+            m.add("corner-rail", "body", RAIL, lib.box((sx * RX, (Y_RET0 + Y_RET1) / 2, z), (0.05, Y_RET1 - Y_RET0 + 0.012, 0.05)))
     # -Z bay with the sample return capsule (0.59 m) looking out along -Z, its mount above (CMDM-S, SSTM)
     foil_box(m, "src-bay", (-0.05, 0.95, -1.35), (0.62, 1.9, 1.1), "xXyYz", div=0.3, crinkle=0.03, seed=21, colour=GOLD_L)
     m.add("src-ring", "body", RAIL, lib.torus((-0.05, 1.05, -1.87), (0, 0, 1), 0.31, 0.035, 24, 6))
@@ -169,7 +185,7 @@ def exploration_module(m):
     # octagonal deck: long faces on the diagonals, where the legs are
     oct_pts = [(0.4, -1.3), (-0.4, -1.3), (-1.3, -0.4), (-1.3, 0.3), (-0.35, 1.3), (0.35, 1.3), (1.4, 0.3), (1.4, -0.4)]
     m.add("deck", "foil", GOLD, lib.plate([(x, Y_DECK, z) for x, z in oct_pts], 0.08, n=(0, 1, 0)))
-    m.add("deck-top", "foil", GOLD_L, lib.grid((0.05, Y_DECK + 0.045, 0), (0, 0, 1), (1, 0, 0), 1.8, 1.8, 6, 6, crinkle=0.02, seed=35))
+    m.add("deck-top", "foil", GOLD_L, lib.grid((0.05, Y_DECK + 0.046, 0), (0, 0, 1), (1, 0, 0), 1.8, 1.8, 6, 6))
     m.add("deck-edge", "body", RAIL, lib.merge([lib.rod((oct_pts[i][0], Y_DECK + 0.04, oct_pts[i][1]), (oct_pts[(i + 1) % 8][0], Y_DECK + 0.04, oct_pts[(i + 1) % 8][1]), 0.025, 4) for i in range(8)]))
     y0 = Y_DECK + 0.04
     # instruments on the observation face (shapes ours, places and sizes from the kit)
@@ -178,8 +194,9 @@ def exploration_module(m):
     m.add("instr-eyes", "body", GREY, lib.merge([lib.frustum((0.14 + dx, y0 + 0.33, 0.4), (0.14 + dx, y0 + 0.4, 0.4), 0.06, 0.07, 10) for dx in (-0.1, 0.1)]))
     m.add("instr-orange", "body", ORANGE, lib.box((-0.5, y0 + 0.37, -0.45), (0.35, 0.18, 0.3)))
     for x, z in ((-0.49, 0.83), (0.57, 0.83), (0.75, -0.6)):
-        m.add("camera", "body", ORANGE, lib.frustum((x, y0, z), (x, y0 + 0.3, z), 0.12, 0.12, 12))
-        m.add("camera-lens", "body", BLACK, lib.disc((x, y0 + 0.302, z), (0, 1, 0), 0.08, 12))
+        m.add("camera", "body", ORANGE, lib.frustum((x, y0, z), (x, y0 + 0.3, z), 0.12, 0.12, 12, open_top=True))
+        m.add("camera", "body", ORANGE, lib.disc((x, y0 + 0.3, z), (0, 1, 0), 0.12, 12, r_in=0.08))
+        m.add("camera-lens", "body", BLACK, lib.disc((x, y0 + 0.3, z), (0, 1, 0), 0.08, 12))
     m.add("lidar", "body", WHITE, lib.box((0.9, y0 + 0.1, 0.1), (0.3, 0.2, 0.3)))
     # C-SMP coring sampler: a black two-link arm folded on the deck with its corer
     m.add("csmp-base", "body", BLACK, lib.frustum((0.55, y0, -0.15), (0.55, y0 + 0.2, -0.15), 0.12, 0.1, 10))
@@ -188,8 +205,10 @@ def exploration_module(m):
     m.add("csmp-corer", "body", GREY, lib.frustum((0.35, y0 + 0.5, 0.75), (0.35, y0 + 0.25, 0.75), 0.07, 0.06, 10))
     # IDEFIX rover (0.415 x 0.376 x 0.231 m) stowed on the -X wall, wheels folded against it
     rc = (-0.725 - 0.12, 1.74, 0.0)
-    m.add("idefix", "foil", SILVERF, lib.box(rc, (0.231, 0.376, 0.415), crinkle=0.01, seed=40))
-    m.add("idefix-panel", "solar-panel", FILM, lib.grid((rc[0] - 0.117, rc[1], rc[2]), (0, 0, 1), (0, 1, 0), 0.36, 0.3))
+    m.add("idefix", "foil", SILVERF, lib.box(rc, (0.231, 0.376, 0.415), faces="XyYzZ"))
+    cells, rim = window_face((rc[0] - 0.1155, rc[1], rc[2]), (0, 0, 1), (0, 1, 0), 0.415, 0.376, 0.36, 0.3)
+    m.add("idefix", "foil", SILVERF, rim)
+    m.add("idefix-panel", "solar-panel", FILM, cells)
     for dy in (-0.17, 0.17):
         for dz in (-0.22, 0.22):
             m.add("idefix-wheel", "body", BLACK, lib.frustum((rc[0], rc[1] + dy, rc[2] + dz), (rc[0], rc[1] + dy, rc[2] + dz + math.copysign(0.04, dz)), 0.08, 0.08, 10))
@@ -210,8 +229,9 @@ def legs(m):
                 m.add("leg-sub", "body", BLACK, lib.rod(V(a), fp - V(0, 0.08, 0) - unit(fp - V(a)) * 0.05, 0.055, 8))
                 m.add("leg-hinge", "body", GREY, lib.sphere(V(a), 0.07, 3, 6))
             m.add("leg-hinge", "body", GREY, lib.sphere(base, 0.09, 3, 6))
-            m.add("footpad", "body", RAIL, lib.frustum(fp - V(0, 0.08, 0), fp + V(0, 0.02, 0), 0.16, 0.23, 20))
-            m.add("footpad-face", "body", SILVERF, lib.disc(fp + V(0, 0.021, 0), (0, 1, 0), 0.22, 20))
+            m.add("footpad", "body", RAIL, lib.frustum(fp - V(0, 0.08, 0), fp + V(0, 0.02, 0), 0.16, 0.23, 20, open_top=True))
+            m.add("footpad", "body", RAIL, lib.disc(fp + V(0, 0.02, 0), (0, 1, 0), 0.23, 20, r_in=0.22))
+            m.add("footpad-face", "body", SILVERF, lib.disc(fp + V(0, 0.02, 0), (0, 1, 0), 0.22, 20))
             m.add("footpad-spokes", "body", GREY, lib.merge([lib.box(fp + V(0.11 * math.cos(t), 0.024, 0.11 * math.sin(t)), (0.2, 0.004, 0.015), lib.rot((0, 1, 0), -math.degrees(t))) for t in [k * math.pi / 4 for k in range(8)]]))
             if sx > 0 and sz > 0:
                 d = unit(V(sx, 0, sz))
