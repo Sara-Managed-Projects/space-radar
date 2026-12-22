@@ -8,9 +8,9 @@ WHAT IS PUBLISHED, AND USED AS THE SIZE: McDowell's GCAT (CC BY 4.0, satcat.tsv 
 WHAT IS READ OFF PICTURES, AND THESE ARE PHOTOGRAPHS: ISRO's own clean-room photographs on Wikimedia Commons (GODL-India; LOOKED AT ONLY): GSAT-19 in the clean room at SDSC SHAR and
 in the compact antenna test facility, GSAT-30 in the clean room with its reflector deployed and during the solar-array deployment test. They show: the box wrapped in crinkled GOLD
 kapton; WHITE radiators on the north and south faces; a large DARK carbon-fibre reflector swung out on the east or west wall, about the width of the box; three-panel wings with
-dark cells crossed by red-orange string lines, on a short yoke. ISRO's renders on Gunter's Space Page (GSAT-8, 10, 16, 17, 18, 24, 29; looked at only) agree and show a reflector on
-each wall and smaller dishes on the deck.
-WHAT IS OURS (ESTIMATED): the reflectors' 2.2 m and 1.2 m and their arms and tilts; three near-square panels of 2.2 x 2.5 m a wing (GSAT-30 photograph, GSAT-10 render); the yoke; the feeds and horns.
+dark cells crossed by red-orange string lines, on a short yoke. The layout follows them; a reflector on each wall and the deck's smaller dishes are ours. ISRO's GSAT-10 page: a '2.0 m X 1.77 m
+X 3.1 m cuboid'.
+WHAT IS OURS (ESTIMATED): the reflectors' 2.2 m and 1.2 m and their arms and tilts; three near-square panels of 2.2 x 2.5 m a wing (GSAT-30 photograph); the yoke; the feeds and horns.
 """
 import os
 import sys

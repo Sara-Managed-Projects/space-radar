@@ -2,9 +2,9 @@
 
 Metres, the app's axes: +Z the Earth face (the electronically steered phased array), +X the wing axis, +Y the side the cells face.
 
-PUBLISHED: McDowell's GCAT (CC BY 4.0): 'Length 1.2, Diameter 3.0, Span 27.0' m, 'Box + 2 pan', bus 702X, Boeing; Gunter's Space Page: BSS-702X, two
-deployable arrays, an all-electric propulsion system; Wikipedia: 'electronically steered phased array antennas ... up to 5000 spot beams per satellite'.
-READ OFF TWO PICTURES, LOOKED AT ONLY: a CC0 photograph of a desk model on Wikimedia Commons (Blervis) and the artist's render on Gunter's Space Page:
+PUBLISHED: McDowell's GCAT (CC BY 4.0): 'Length 1.2, Diameter 3.0, Span 27.0' m, 'Box + 2 pan', bus 702X, Boeing; Wikipedia (CC BY-SA 4.0): the BSS-702X
+bus 'with an all-electric propulsion system', 'electronically steered phased array antennas ... up to 5000 spot beams per satellite'.
+READ OFF A PICTURE, LOOKED AT ONLY: a CC0 photograph of a desk model on Wikimedia Commons (Blervis); the layout follows it:
 a long box (3.0 m the long edge) with a black face and white faces with aluminium brackets, TWO ROUND GOLD-FOIL DISCS on an end face, two wings of FOUR
 panels each standing off on a pair of struts that open to the panel's width (a V), blue-grey cell grids with red interconnect traces and a thin pale frame.
 OURS (not published): the box's 1.5 m width, the phased array's tile count and size, every strut, bracket, disc and sensor, the panels' width (3.0 m)

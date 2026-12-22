@@ -1,13 +1,13 @@
 """Inmarsat-3 (Lockheed Martin Astro Space AS-4000 bus, Matra Marconi payload): the four Inmarsat-3 satellites still in the catalogue (F1, F2, F3, F5),
-routed by catalogue number from site/js/data/familyroutes.js, drawn in models/highorbit (2026-12-22) TO THE MAKER'S PUBLISHED RENDER.
+routed by catalogue number from site/js/data/familyroutes.js, drawn in models/highorbit (2026-12-22) TO NASA'S DRAWING.
 
 Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y east-west (the side the cells face).
 
 WHAT IS PUBLISHED, AND USED AS THE SIZE: McDowell's GCAT (CC BY 4.0, satcat.tsv of 2026-12-20): 'Length' 7.6 m with the antennas, 'Diameter' 2.1 m, 'Span' 20.7 m,
-shape 'Box + 2 Pan', bus 'AS4000'. Gunter's Space Page (Inmarsat-3 F1-F5): 2 068 kg, 'AS-4000', a global beam and up to seven spot beams, L-band transponders
-and a C-band uplink, two deployable arrays.
-THE PICTURES, LOOKED AT ONLY (nothing of them is in the file): Lockheed Martin's render of Inmarsat-3 on Gunter's Space Page (space.skyrocket.de/doc_sdat/inmarsat-3.htm)
-and NASA's drawing of an Inmarsat-3 (Wikimedia Commons, File:Inmarsat-3 crop.jpg, public domain). They show: a gold-blanketed box that is nearly a cube, one LARGE
+shape 'Box + 2 Pan', bus 'AS4000'. Wikipedia 'Inmarsat' (CC BY-SA 4.0): one global beam and four to six spot beams, L-band
+services.
+THE PICTURE, LOOKED AT ONLY (nothing of it is in the file): NASA's drawing of an Inmarsat-3 (Wikimedia Commons, File:Inmarsat-3 crop.jpg, public
+domain). It shows: a gold-blanketed box that is nearly a cube, one LARGE
 WHITE REFLECTOR low on the west side with its feed cluster on the deck's edge, a SMALLER WHITE DISH raised on the deck's east corner, and two long wings of three
 panels each on a single long boom.
 WHAT IS OURS (ESTIMATED): the box's 2.0 x 2.1 x 2.0 m, the reflectors' 2.7 m and 1.5 m, the feed array's 3 x 4 cups, the 1.7 m panel width, the boom's 1.6 m.
