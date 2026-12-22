@@ -185,7 +185,8 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
       check((how === 'dimensions' || how === 'renders') === (row.kind === 'built-from-dimensions'), `${row.id}: made: '${how}' on a row of kind ${row.kind}`); // b200-m4-buses: `renders`, a bus built from sizes and the maker's renders
     }
   }
-  for (const r of routes) if (r.entry && r.entry.made) check(made.some((row) => row.file === r.entry.file), `${r.table}[${r.key}] says made: '${r.entry.made}' and ${r.entry.file} has no row of a made kind`);
+  // models-milcom-7: `form` is an illustrative row's word (data/familyroutes.js); test_family_routes.mjs holds it to a kind: illustrative row
+  for (const r of routes) if (r.entry && r.entry.made && r.entry.made !== 'form') check(made.some((row) => row.file === r.entry.file), `${r.table}[${r.key}] says made: '${r.entry.made}' and ${r.entry.file} has no row of a made kind`);
   // The Cygnus route itself: the ship gets the file, and the Swan's other namesakes do not.
   const ship = realModelFor({ id: 'sat-68689', name: 'CYGNUS NG-24', klass: 'satellite', layer: 'stations', meta: { noradId: 68689 } });
   check(ship && ship.file === 'cygnus.glb' && ship.build === 'cygnus' && ship.generic === true && ship.made === 'images', `CYGNUS NG-24 wears cygnus.glb over the procedural shape, as the kind of thing: ${JSON.stringify(ship)}`);
