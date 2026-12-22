@@ -430,7 +430,7 @@ classes:
     title: Launches and rockets
     # `ground` (public #1722): met low at its real size in daylight; LC-39A in the daylit hours of the day before its first
     # listed liftoff (Apollo 8, 21 December 1968 12:51 UTC), when its Saturn V stands on the pad.
-    album: [{id: saturn-v-lc-39a, name: "Launch Complex 39A the day before Apollo 8 launched: the Saturn V at its real 111 m. The pad and the ground are drawn, not photographed.", ground: {liftoff: true}}, {id: spacex-slc-40, name: "Space Launch Complex 40 at Cape Canaveral, with no rocket on it: a launch platform 49 m long over its flame trench. The platform is a general one, not this pad's own, and the ground is drawn.", ground: {}}]
+    album: [{id: saturn-v-lc-39a, name: "Launch Complex 39A the day before Apollo 8 launched: the Saturn V at its real 111 m. The pad and the ground are drawn, not photographed.", ground: {liftoff: true}}, {id: spacex-slc-40, name: "Space Launch Complex 40 at Cape Canaveral, with no rocket on it: the crew access tower, the transporter-erector lowered on its rails, the four lightning towers and the flame trench, built from the tower's published height and photographs (layers-9). The ground is drawn.", ground: {}}]
     renderer: [site/js/scene/models.js, site/js/propagate/ascent.js, site/js/scene/realmodels.js]
     honesty: illustrative
     fallback: The pad's glyph and the launch card; the ascent arc and the procedural rocket only when selected.

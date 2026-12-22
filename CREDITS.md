@@ -81,6 +81,9 @@ source, 3D model, texture, picture, tile set, sound or font that ships without i
 <!-- layers-4: begin -->
 | The shapes of Huygens on Titan, Luna 9 and 13, Luna 23 and 24, the Venera 7 and 13 landers, the VEGA landers and Beagle 2 | built by us in code from published dimensions | CC0, CC BY 4.0 or public domain where a picture was compared, share-alike pictures looked at only; ours | [3b-layers-4](#3b-layers-4-landers-and-probes-on-surfaces-built-from-dimensions--huygens-luna-9-13-23-and-24-venera-7-and-13-vega-beagle-2-2026-12-21) |
 <!-- layers-4: end -->
+<!-- layers-9: begin -->
+| The shapes of the Luna 17 and 21 landing stages, the Pioneer Venus Day Probe, Gagarin's Start and Space Launch Complex 40 | built by us in code from published dimensions | public domain or CC0 where a picture was compared, share-alike pictures looked at only; ours | [3b-layers-9](#3b-layers-9-ground-objects-built-from-dimensions--the-luna-17-and-21-landing-stages-the-pioneer-venus-day-probe-gagarins-start-slc-40-2026-12-22) |
+<!-- layers-9: end -->
 <!-- 0077 W3-a: begin -->
 | The shapes of IRIS, TIMED, TRACERS, SERT 2 on its Agena and ISIS 1, and Hubble rebuilt | built by us in code from published dimensions | public domain or CC0 where a picture was used, CC BY 4.0 for one paper's figures; ours | [3b-16](#3b-16-nasa-science-craft-built-from-dimensions--iris-timed-tracers-sert-2-isis-1-2026-10-20) |
 | The shapes of ten national Earth-observation craft (CBERS-4 and 4A, Amazonia-1, KOMPSAT-3, 3A and 5, Cartosat-2, Resourcesat-2, EOS-06, Kanopus-V, Resurs-P) | built by us in code from published dimensions | public domain, CC0, KOGL Type 1, GODL-India or INPE's attribution licence where a picture was used; ours | [3b-17](#3b-17-ten-national-earth-observation-craft-built-from-dimensions--cbers-4-and-4a-amazonia-1-kompsat-3-and-3a-kompsat-5-cartosat-2-resourcesat-2-and-2a-eos-06-kanopus-v-resurs-p-2026-10-27) | <!-- 0078 r14-m6 -->
@@ -1874,6 +1877,32 @@ from them. Each card says "shape built from published dimensions and pictures; d
 
 NASA, ESA, the museums and the pictures' authors do not endorse Space Radar, and none of them made or approved these shapes.
 <!-- layers-4: end -->
+<!-- layers-9: begin -->
+## 3b-layers-9. Ground objects built from dimensions — the Luna 17 and 21 landing stages, the Pioneer Venus Day Probe, Gagarin's Start, SLC-40 (2026-12-22)
+
+Batch layers-9: the ground objects that were still drawn generic or only as a mark. **No agency publishes a free model of any of
+them**: NASA's 3D Resources on GitHub (read 2026-12-22) has no Ye-8 craft and no Pioneer Venus probe, and no model of either pad was
+found from SpaceX, the Space Force or Roscosmos. Each file was built in code, part by part, from cited numbers and from pictures, and
+is drawn **as it stands now**: the Ye-8 landing stage of Luna 17 and Luna 21 with its rover gone and both pairs of ramps down (started
+from our own `luna-16.glb`; whether both pairs went down is not published, and the card says so); the Pioneer Venus Day Probe upright
+on its heat shield's nose (how it came to rest is not known, and the card says so); Gagarin's Start and SLC-40 with no rocket on
+them. Gagarin's Start's pit is 45 m deep; the map stands a ground model's lowest point on its ground, so the pit is drawn 4 m deep,
+and the card says so. No image-to-3D model was used and no picture is in a file. No logo and no lettering is on a mesh. Photographs
+under a share-alike licence were looked at only: nothing was traced from them. Each card says "shape built from published dimensions
+and pictures; details simplified".
+
+| File | What | What it was drawn from or compared with | Terms |
+|---|---|---|---|
+| `luna-17.glb` (131 KB) | The Ye-8 landing stage (KT) Lunokhod 1 and 2 drove off: Luna 16's descent stage without its drill arm, camera and whip antennas, the rover's empty platform, four ladder ramps down | our `luna-16.glb`; Wikipedia's "Lunokhod programme", "Luna 17" and Russian Wikipedia's "Луна-17"; the Soviet Post's 1971 stamp of Luna 17 with Lunokhod 1 (public domain); LROC's pictures of both sites (NASA/GSFC/Arizona State University, public domain) | this project's shape from facts; the pictures compared, credited in the row |
+| `pioneer-venus-small.glb` (15 KB) | The Pioneer Venus Day Probe: the 0.76 m heat shield, the striped aft cover, the antenna, the two windows, the temperature sensor | Wikipedia's "Pioneer Venus Multiprobe" for the 0.8 m, the 90 kg and the parts; NSSDCA for the shield's kind; NASA Ames's photograph of the Multiprobe, December 1976 (public domain) | the same |
+| `baikonur-site-1.glb` (107 KB) | Gagarin's Start with no rocket: the 250 m by 100 m pit (drawn 4 m deep), the platform, the launch ring and four support arms, the lowered service towers, the cable mast, four floodlight masts | the ICOMOS–IAU Thematic Study 2, case study 13 ("Baikonur") for the 250 x 100 m and 45 m; Wikipedia's "R-7 Semyorka"; NASA's photograph by Bill Ingalls, 2008 (public domain); two photographs by Nikolai Bulykin, 2026 (CC BY-SA 4.0, looked at only) | the same |
+| `slc-40.glb` (102 KB) | Space Launch Complex 40 with no rocket: the pad and flame trench, the mount, the transporter-erector lowered, the crew access tower (300 ft) and its arm, four lightning towers and their wires | the FAA's written re-evaluation for the tower's 300 ft; Wikipedia's "Cape Canaveral Space Launch Complex 40" and "Falcon 9"; NASA's photograph of the Crew-9 launch by Keegan Barber (public domain); SpaceX's aerial view of the pad (CC0) | the same |
+
+**Credit line:**
+`3D model: built by Space Radar from published dimensions and pictures` (each row of registry/models.yaml names its own pictures and their authors).
+
+NASA, the FAA, SpaceX, Roscosmos, ICOMOS, the IAU and the pictures' authors do not endorse Space Radar, and none of them made or approved these shapes.
+<!-- layers-9: end -->
 <!-- 0077 W3-a: begin -->
 ## 3b-16. NASA science craft built from dimensions — IRIS, TIMED, TRACERS, SERT 2, ISIS 1 (2026-10-20)
 

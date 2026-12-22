@@ -696,7 +696,7 @@ export const VISUAL_CLASSES = [
 },
 {
 "id": "spacex-slc-40",
-"name": "Space Launch Complex 40 at Cape Canaveral, with no rocket on it: a launch platform 49 m long over its flame trench. The platform is a general one, not this pad's own, and the ground is drawn.",
+"name": "Space Launch Complex 40 at Cape Canaveral, with no rocket on it: the crew access tower, the transporter-erector lowered on its rails, the four lightning towers and the flame trench, built from the tower's published height and photographs (layers-9). The ground is drawn.",
 "ground": {}
 }
 ],
@@ -1043,6 +1043,10 @@ export const VISUAL_CLASSES = [
 "venera-13",
 "vega",
 "beagle-2",
+"luna-17",
+"pioneer-venus-small",
+"baikonur-site-1",
+"slc-40",
 "phoenix",
 "pathfinder"
 ],
