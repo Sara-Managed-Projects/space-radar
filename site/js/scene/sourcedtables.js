@@ -34,6 +34,17 @@ Object.assign(REAL_MODELS.horizons, {
 import { SMALL_AXES } from '../data/smallaxes.js';
 for (const [key, entry] of Object.entries(SMALL_AXES)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.named, key)) REAL_MODELS.named[key] = entry;
 // models/layers-14: end
+// models/named-1: begin -- four numbers that wear a file another row owns, each with its own card name (data/familyroutes.js allows one row a file):
+// SZ-23's orbital module, left in orbit on 2026-11-29 like SZ-20 to SZ-22 (GCAT S101575, the same 'Shenzhou OM'); VNREDSat-1A on Airbus's
+// AstroSat-100 with the NAOMI imager, AlSat-2's design (GCAT S39160); Spacety's two C-band radar satellites Tianyi-51 and -52 (Caiyun SAR01,
+// Tianyuan YG01), drawn as Tianyi-42, Spacety's earlier C-band radar craft. A number realmodels.js already routes keeps its route.
+for (const [n, e] of Object.entries({
+  101575: { file: 'shenzhou-orbital.glb', colour: 'station', name: 'the orbital module of Shenzhou 23', catalogue: 'SZ-23 MODULE', made: 'dimensions' },
+  39160: { file: 'alsat-2.glb', colour: 'satellite', axes: 'app', name: 'an AstroSat-100 imaging microsatellite (AlSat-2, its sister)', made: 'dimensions', generic: true },
+  100741: { file: 'tianyi-42-shenqi.glb', colour: 'satellite', axes: 'app', name: "a Spacety C-band radar satellite (Tianyi-42, an earlier one)", made: 'dimensions', generic: true },
+  100742: { file: 'tianyi-42-shenqi.glb', colour: 'satellite', axes: 'app', name: "a Spacety C-band radar satellite (Tianyi-42, an earlier one)", made: 'dimensions', generic: true },
+})) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, n)) REAL_MODELS.norad[n] = e;
+// models/named-1: end
 // models/cn-gov: begin -- the families routed by number (data/familyroutes.js) are NOT filled here in a browser: this module comes with the
 // idle warm-up, and that table waits for the first close-up or card (scene/realmodels.js wantFamilyRoutes). A Node caller (a test, a tool
 // counting what is drawn) has no warm-up and no close-up: it awaits this promise (no top-level await: the minifier's target is es2020).
