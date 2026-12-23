@@ -951,7 +951,7 @@ export const REAL_MODELS = {
     51444: { build: 'radar', file: 'csg.glb', colour: 'satellite', name: 'CSG-2', catalogue: 'CSG-2', made: 'dimensions', axes: 'app' },
     67304: { build: 'radar', file: 'csg.glb', colour: 'satellite', name: 'CSG-3', catalogue: 'CSG-3', made: 'dimensions', axes: 'app' },
     // ALOS-2 HAS A FILE OF ITS OWN since batch nine (2026-10-14; public #977): alos-2.glb, built in
-    // code from JAXA's numbers as eoPortal gives them (registry/models.yaml row `alos-2`): PALSAR-2,
+    // code from JAXA's numbers (registry/models.yaml row `alos-2`): PALSAR-2,
     // 9.9 m by 2.9 m of five panels, UNDER a gold body, two solar paddles of three panels across the
     // track, 16.5 m tip to tip, laid out after a visitor's photograph (CC0) of JAXA's 1/50 model; no
     // JAXA picture was used. The `radar` build stays as what is drawn while the file is on its way.

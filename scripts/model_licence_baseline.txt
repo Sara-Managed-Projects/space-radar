@@ -5,34 +5,7 @@
 # The two counts are ceilings that only fall, the same way: lower them when cites are replaced.
 #   geo-buses.yaml "by": "gunter" cites: 140
 #   rockets.yaml non-open mentions: 1
-cryosat-2
-smos
-alos-2
-glonass-m
-glonass-k
-himawari
-gcom-w
-proba-3-csc
-proba-3-osc
 proba-v
-europa-clipper
-smap
-jason-3
-sorce
-psyche
-bepicolombo-mpo
-lucy
-gaia
-hayabusa2
-earthcare
-biomass
-swarm
-metop-sg-a
-change-3
-change-4
-yutu
-change-5
-iris
 molniya-blok-l
 wgs
 aehf
