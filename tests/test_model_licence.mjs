@@ -6,6 +6,8 @@
 //   node tests/test_model_licence.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { installDom } from './helpers/minidom.mjs';
 
 installDom();
@@ -60,7 +62,6 @@ const fakeScene = () => {
   return { objs, traverse(fn) { for (const o of objs) fn(o); } };
 };
 await ok('srMap.picture holds the export and hides a blocked model already on screen', async () => {
-  if (!S.SAFE.modelFiles.length) return; // nothing is blocked: nothing to hide
   const scene = fakeScene();
   let seen = null;
   const ctx = { scene, stage: { current: () => 'earth' } };
@@ -69,7 +70,7 @@ await ok('srMap.picture holds the export and hides a blocked model already on sc
   await assert.rejects(api.picture({ width: 100, height: 100 }));
   assert.ok(seen, 'the picture reached the renderer');
   assert.equal(seen.held, true, 'the export hold was on while the picture drew');
-  assert.deepEqual(seen.vis, [false, true], 'the blocked model was hidden, the cleared one not');
+  assert.deepEqual(seen.vis, [!S.SAFE.modelFiles.length, true], 'a blocked model (when there is one) was hidden, the cleared one not');
   assert.deepEqual(scene.objs.map((o) => o.visible), [true, true], 'both are back after');
   assert.equal(S.exportHeld(), false, 'the hold is released after');
 });
@@ -113,6 +114,20 @@ await ok('every language says the two lines, and English keeps them off the firs
     assert.match(src, /"?modelCredits"?: \{\n\s+"?line"?: "[^"]*\{credit\}[^"]*\{licence\}[^"]*",\n\s+"?sources"?: "/, `${lang} modelCredits`);
   }
   assert.match(readFileSync(new URL('site/js/ui/cards.js', ROOT), 'utf8'), /import\('\.\/modelcredits\.js'\)/, 'the card fetches the credits module on use');
+});
+
+// The lead's rule for redraws (22 Dec 2026): a news site's or a maker's picture, all rights reserved, may be LOOKED AT ONLY; it is
+// neither a non-open citation nor a reason to keep a file of ours out of paid use. Only Gunter's Space Page and ESA eoPortal are refused.
+await ok('a looked-at-only picture keeps an own build paid_ok and is not refused; Gunter and eoPortal are', () => {
+  const py = `import sys, json; sys.path.insert(0, 'scripts'); import model_licence as ml
+row = {'id': 'x', 'kind': 'built-from-dimensions', 'origin': 'built', 'credit': 'c',
+       'licence': "The numbers are facts (GCAT CC BY 4.0, credited); the shape is this project's, under this repository's licence.",
+       'references': [{'url': 'https://news.example.cn/pic.jpg', 'licence': 'all rights reserved, looked at only', 'credit': 'a news site', 'read': '2026-12-22', 'use': 'LOOKED AT ONLY for the layout'}]}
+bad = dict(row, references=row['references'] + [{'url': 'https://space.skyrocket.de/doc_sdat/x.htm', 'licence': 'x', 'credit': 'x', 'read': '2026-12-22', 'use': 'x'}])
+eo = dict(row, references=[{'url': 'https://www.eoportal.org/satellite-missions/x', 'licence': 'x', 'credit': 'x', 'read': '2026-12-22', 'use': 'x'}])
+print(json.dumps([ml.file_class(row), ml.paid_ok_of(row), bool(ml.non_open_citations(row)), bool(ml.non_open_citations(bad)), bool(ml.non_open_citations(eo))]))`;
+  const out = JSON.parse(execFileSync('python3', ['-c', py], { cwd: fileURLToPath(ROOT), encoding: 'utf8' }));
+  assert.deepEqual(out, ['own', true, false, true, true]);
 });
 
 if (failed) { console.log(`${failed} failed`); process.exit(1); }

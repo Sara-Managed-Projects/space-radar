@@ -70,8 +70,8 @@ Sputnik 1 to the first Falcon 9 landing.
 <td width="50%" valign="top">
 <img src="assets/screenshots/iss.webp" width="49%" alt="The International Space Station close up in sunlight, its solar arrays spread, the Earth's limb behind it"> <img src="assets/screenshots/tiangong.webp" width="49%" alt="China's Tiangong space station close up over Japan, its two pairs of solar arrays spread">
 <h3>3D models of real spacecraft</h3>
-1 125 spacecraft and shape models: 718 built by us from published dimensions and photographs, 282 more
-shapes of ours for a kind of object, and 125 files from NASA and other space agencies, used where an
+1 125 spacecraft and shape models: 718 built by us from published dimensions and photographs, 283 more
+shapes of ours for a kind of object, and 124 files from NASA and other space agencies, used where an
 agency has published one. Select the ISS, Tiangong, Hubble or a Starlink and it is drawn
 where it is now, lit by the Sun as it is now. The 718 we built are free to use at
 <a href="https://models.spaceradar.ai">models.spaceradar.ai</a>.

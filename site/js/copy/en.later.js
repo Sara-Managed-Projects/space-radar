@@ -2723,6 +2723,9 @@ Object.assign(COPY, {
 // the same kind of sentence as COPY.drawing.objectSeen in copy/en.js, kept here because only the card (ui/cards.js) reads it.
 Object.assign(COPY, {
   objectSeenLater: {
+    // the licence rule (22 Dec 2026): Lutetia from DAMIT's model (Carry et al. 2010), 67P as an illustrative form of ours
+    lutetiaAo: 'the shape is built from pictures taken from Earth with adaptive optics and fitted to its changes in brightness, before Rosetta flew past: its outline is measured, its finer detail is not',
+    form67p: 'drawn as a comet nucleus, the kind of thing, not this exact one: two lobes of the sizes ESA published, about 4.1 and 2.6 km long, joined by a neck; the shape is ours',
     phoebe: 'the shape is built from Cassini’s pictures of its flyby in June 2004; this version of it, thinned here, shows features of a few kilometres and nothing finer, and any part Cassini did not see is the fit’s, not photographed',
     pallas: 'the shape is built from pictures taken from Earth by the Very Large Telescope’s adaptive optics and fitted to its changes in brightness: its big craters are seen, its finer detail is not',
     convex: 'the shape is fitted to its changes in brightness as it turns, not photographed: a convex fit, so any hollow it has is not drawn, scaled to its measured size',

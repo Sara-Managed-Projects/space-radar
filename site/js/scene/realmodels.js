@@ -2044,12 +2044,15 @@ export const REAL_MODELS = {
     // ramp the mapped worlds use. `spin` is the pole and the prime meridian in the IAU's form (scene/moonshape.js); a radar
     // shape has none, because the printing files it comes from carry no stated axes, so it is not turned (`spinWords: 'still'`).
     // `seen` names the card's sentence on what of the surface was imaged.
-    lutetia: { file: 'asteroid-lutetia.glb', colour: 'asteroid', tint: '#7C7873', world: true, relief: true, name: '21 Lutetia', klass: ['asteroid'], spinWords: 'spin', seen: 'lutetia',
-      // Rosetta shape model's own pole (RA 51.8, Dec +10.8) and period (8.168270 h): the dataset RO-A-OSINAC/OSIWAC-5-LUTETIA-SHAPE-V1.0. Its phase is not in the file the model came in, so w0 is 0.
-      spin: { poleRaDeg: 51.8, poleDecDeg: 10.8, w0Deg: 0, wDegPerDay: 1057.7515189875 } },
-    steins: { file: 'asteroid-steins.glb', colour: 'asteroid', tint: '#9D9B98', world: true, name: '2867 Steins', klass: ['asteroid'], spinWords: 'spin', seen: 'steins',
-      // RO-A-OSINAC/OSIWAC-5-STEINS-SHAPE-V1.0: pole RA 91, Dec -62 (+-5), 6.04681 h; the prime meridian is the crater Spinel.
-      spin: { poleRaDeg: 91, poleDecDeg: -62, w0Deg: 0, wDegPerDay: 1428.8525685 } },
+    // The licence rule (22 Dec 2026): Lutetia and Steins no longer wear the Rosetta team's shape models (ESA archive data, no licence stated) but
+    // DAMIT's (CC BY 4.0), in DAMIT's body frame (+z the spin axis), each turned by its own DAMIT model's pole and period carried into the IAU's
+    // form; the phase is not in what is drawn, so w0 is 0 and which side faces the Sun is not a prediction.
+    lutetia: { file: 'asteroid-lutetia.glb', colour: 'asteroid', tint: '#7C7873', world: true, name: '21 Lutetia', klass: ['asteroid'], spinWords: 'spin', seen: 'lutetiaAo',
+      // DAMIT model 282 (Carry et al. 2010): pole ecliptic 52, -6 = RA 51.2, Dec +12.5; 8.168271 h.
+      spin: { poleRaDeg: 51.2, poleDecDeg: 12.5, w0Deg: 0, wDegPerDay: 1057.7513894923 } },
+    steins: { file: 'asteroid-steins.glb', colour: 'asteroid', tint: '#9D9B98', world: true, name: '2867 Steins', klass: ['asteroid'], spinWords: 'spin', seen: 'convex',
+      // DAMIT model 17481: pole ecliptic 289, -75 = RA 62.2, Dec -79.6; 6.04678 h. Stretched to Jorda et al. 2012's 6.83 x 5.70 x 4.42 km.
+      spin: { poleRaDeg: 62.2, poleDecDeg: -79.6, w0Deg: 0, wDegPerDay: 1428.8596575368 } },
     donaldjohanson: { file: 'asteroid-donaldjohanson.glb', colour: 'asteroid', tint: '#585653', world: true, relief: true, name: '52246 Donaldjohanson', klass: ['asteroid'], spinWords: 'spin', seen: 'donj',
       // Lucy's donaldjohanson_v12.tpc (BODY20052246_POLE_RA, _POLE_DEC, _PM): 10.5 days a turn.
       spin: { poleRaDeg: 324.66115, poleDecDeg: 50.95721, w0Deg: 293.17865, wDegPerDay: 34.409504086 } },
@@ -2064,9 +2067,10 @@ export const REAL_MODELS = {
     golevka: { file: 'asteroid-golevka.glb', colour: 'asteroid', tint: '#726A5D', world: true, name: '6489 Golevka', klass: ['asteroid'], spinWords: 'still', seen: 'radar' },
     '1996 hw1': { file: 'asteroid-1996hw1.glb', colour: 'asteroid', tint: '#716C64', world: true, name: '8567 (1996 HW1)', klass: ['asteroid'], spinWords: 'still', seen: 'radar' },
     // Comet 67P, matched by its surname (the comets layer's name is the whole designation); the tails the procedural comet
-    // carries are kept on the real nucleus (scene/heroes.js, `keepTails`).
-    churyumov: { file: 'comet-67p.glb', colour: 'asteroid', tint: '#49423B', world: true, relief: true, name: '67P/Churyumov-Gerasimenko', klass: ['comet'], spinWords: 'comet', seen: 'comet', keepTails: { x: 0.5, scale: 2.4 },
-      // The SHAP5 dataset RO-C-MULTI-5-67P-SHAPE-V2.0: pole RA 69.4, Dec +64.1 (+-0.2), 12.4041 h a turn before perihelion (the rate changed at every pass).
+    // carries are kept on the nucleus (scene/heroes.js, `keepTails`). The licence rule (22 Dec 2026): not the Rosetta team's shape model
+    // (ESA archive data, no licence stated) but an illustrative form of ours at ESA's published lobe sizes (scripts/comet_67p_form.py),
+    // so the card calls it the kind of thing (`generic`, as Halley). Turned about the pole ESA published, RA 69.4, Dec +64.1, at 12.4041 h.
+    churyumov: { file: 'comet-67p.glb', colour: 'asteroid', tint: '#49423B', world: true, generic: true, name: 'a comet nucleus', klass: ['comet'], spinWords: 'comet', seen: 'form67p', keepTails: { x: 0.5, scale: 2.4 },
       spin: { poleRaDeg: 69.4, poleDecDeg: 64.1, w0Deg: 0, wDegPerDay: 696.5438847 } },
     // The three comets other spacecraft flew past (internal #888 batch 3): Deep Impact and Stardust-NeXT at Tempel 1, EPOXI at Hartley 2, Stardust at
     // Wild 2, each from the plate model its imaging team published on the Planetary Data System (registry/models.yaml). Matched by surname and the

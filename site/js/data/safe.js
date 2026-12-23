@@ -3,8 +3,8 @@
 // WHY. Free and paid users may use what they record and save commercially (the creators page; the Ultra commercial
 // licence, www.spaceradar.ai/legal/commercial-licence/). A few things the map draws are not cleared for that: ESA's Gaia
 // data (CC BY-NC 3.0 IGO) under several deep-sky layers, catalogues that VizieR serves "for scientific use", the SDO
-// picture of the Sun (its page grants non-commercial use only), the Rosetta shape models (ESA archive data, no
-// commercial grant), the live clouds' Himawari third (JMA terms never recorded), and real astronauts' recorded voices
+// picture of the Sun (its page grants non-commercial use only), any model file not cleared for paid use (none since the
+// Rosetta shape models were replaced on 22 Dec 2026), the live clouds' Himawari third (JMA terms never recorded), and real astronauts' recorded voices
 // (a person's voice in promotion needs their permission). The view switches all of them off at once, so a recording,
 // a postcard or a render made with it on holds only what may be used commercially, with the credits its licences ask.
 // The evidence for every row: ~/space-radar-handoff/legal-2026-12-11/ultra-commercial-inventory.md §3, §4, §6.
@@ -34,8 +34,9 @@ export const SAFE = Object.freeze({
   catalogueParts: Object.freeze(['catalogue-oc']),
   // What to show (registry/layers.yaml): Launch Library 2 publishes no licence.
   layers: Object.freeze(['launches']),
-  // scene/realmodels.js files: the Rosetta shape models of 67P, Lutetia and Steins.
-  modelFiles: Object.freeze(['comet-67p.glb', 'asteroid-lutetia.glb', 'asteroid-steins.glb']),
+  // scene/realmodels.js files whose registry row says `paid_ok: false` (scripts/check_registry.py holds the two equal). Empty since
+  // 2026-12-22: the Rosetta shape models of 67P, Lutetia and Steins, the three there were, gave way to DAMIT's and a form of ours.
+  modelFiles: Object.freeze([]),
   // site/data/moments/*.json audio: real astronauts' voices.
   audio: Object.freeze(['audio/a11-landed.m4a', 'audio/a11-small-step.m4a', 'audio/a13-problem-1.m4a', 'audio/a13-problem-2.m4a']),
   // scene/sun.js: SDO's picture of the day. scene/liveclouds.js: the live clouds (the static map shows instead).
