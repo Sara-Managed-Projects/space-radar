@@ -2082,6 +2082,10 @@ export const COPY = {
     "short": "Dunkel: im Schatten von {planet} bis {time} Ortszeit.",
     "shortLong": "Dunkel: im Schatten von {planet}."
   },
+  "modelCredits": {
+    "line": "Modell: {credit} · {licence}",
+    "sources": "Offene Bilder und Seiten, nach denen es gezeichnet oder mit denen es verglichen wurde:",
+  },
   "frame": {
     "label": "Mitdrehen",
     "title": "Gedrückt dreht sich die Kamera mit dieser Welt, sodass derselbe Boden im Blick bleibt. Nicht gedrückt bleibt sie gegenüber den Sternen stehen."

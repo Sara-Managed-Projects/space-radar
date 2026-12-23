@@ -190,6 +190,13 @@ Object.assign(COPY, {
   },
 
   // The frame kept round a followed world (scene/frame.js, internal #668): pressed, the camera turns with the ground.
+  // The drawn model's credit and its open sources, under the card's "Sources for this record" (ui/modelcredits.js; the
+  // owner's licence rule of 22 Dec 2026). Here, not in copy/en.js, so a first visit does not carry them.
+  modelCredits: {
+    line: 'Model: {credit} · {licence}',
+    sources: 'Open pictures and pages it was drawn from or compared with:',
+  },
+
   frame: {
     label: 'Turn with it',
     title: 'Pressed, the camera turns with this world, so the same ground stays in view. Not pressed, the camera holds still against the stars.',

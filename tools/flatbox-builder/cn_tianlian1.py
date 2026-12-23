@@ -2,10 +2,10 @@
 
 Metres, the app's axes: +Z the Earth face with the big relay antenna, the wings along X, the cells to +Y.
 
-PUBLISHED: bus DFH-3, maker CAST, two deployable arrays (Gunter's Space Page tl-1, 'Configuration: DFH-3 Bus'); McDowell's GCAT (CC BY 4.0,
-S41869 and S49011): 2,500 kg, 6.0 m long (the stowed stack), 1.7 m across, 18.1 m over the wings, 'Box + 2 Pan + Dish'.
-READ OFF PICTURES, LOOKED AT ONLY: the two renders on Gunter's Space Page tl-1 (tl-1__1, tl-1__2, CCTV stills, copyright held by their
-owners): a near-cubic box in gold blanket with darker panels and seams; one large white dish on a short gimballed mast filling the Earth face,
+PUBLISHED: bus DFH-3, maker CAST (en.wikipedia.org Tianlian, CC BY-SA 4.0); McDowell's GCAT (CC BY 4.0,
+S41869 and S49011: maker CAST, bus DFH-3): 2,500 kg, 6.0 m long (the stowed stack), 1.7 m across, 18.1 m over the wings, 'Box + 2 Pan + Dish'.
+READ OFF PICTURES, LOOKED AT ONLY: CAST's render of Tianlian 1 in orbit (cast.cn/news/7442, 13 Jul 2022, all rights reserved; read
+2026-12-22): a near-cubic box in gold blanket with darker panels and seams; one large white dish on a short gimballed mast filling the Earth face,
 its feed on a tripod; small antennas and the Earth sensor on the deck beside it; a white launch-adapter cone on the far face; two long
 narrow wings of three panels each on thin two-tube yokes.
 OURS (not published): the box's 1.72 x 2.2 x 2.0 m (GCAT's 1.7 m across, the rest read off the renders' proportions), the dish's 2.3 m and its 0.3 m depth, the mast's 0.5 m, the panels' 1.7 m width (the length follows from the 18.1 m

@@ -1,24 +1,23 @@
-"""Gaofen 13 (China's geostationary Earth-observation satellites, GAOFEN-13 01 and 02): forge #174. On the shared gaofen_col.py.
+"""a Gaofen geostationary imager: the two Gaofen-13 geostationary imagers (GAOFEN-13 01 and 02); forge #174, REDRAWN 22 Dec 2026.
 
-Metres, the app's axes for a satellite: the column's open end to the Earth (+Z), the two wings along X, cells on +Y.
+Metres, the app's axes for a satellite: the payload to the Earth (+Z), wings along X with their cells on +Y.
 
-PUBLISHED (Gunter's Space Page, read 2026-12-21): 4 600 kg, geostationary at 117.9 degrees east, two deployable solar arrays; thought
-there to be an improved Gaofen 4 with a much larger optical system; CAST (marked uncertain); launched 11 October 2020 and 17 March 2023
-on CZ-3B from Xichang.
-READ OFF A PICTURE, LOOKED AT ONLY (the rendition as Gunter's Space Page prints it, a frame from a television broadcast; not free, in no
-file): a long octagonal column in orange-gold foil with dark facets toward its open end; a silver panel on one side near the top; a
-small white dish; two single dark-blue wings out of the upper part.
-OURS (not published): every size: the 1.2 m radius, the 5.0 m length, the 3.2 x 1.5 m wings.
+PUBLISHED (GCAT, J. McDowell, CC BY 4.0, read 2026-12-22): Gao Fen 13 and 13-02, CAST, bus given as 'DFH-4?', 4 600 kg, 5.0 m long, 2.5 m across, 30.0 m span, a box and two panels.
+NO PICTURE: no open picture of this craft was found, and none on reachable operator or maker pages; this is OUR OWN ILLUSTRATIVE
+FORM of a craft of that class (tools/flatbox-builder/cn_smallsat.py), and the card names it as a kind, not this exact craft.
+OURS: every part, size and colour inside the published figures.
 """
 import flib
-from gaofen_col import column
+import cn_smallsat
+from flib import *  # noqa: F401,F403
 
 FILE_ID = "gaofen-13"
-ORANGE = ("#D08A3A", "#BF7A30", "#DC9A4C")
 
 
 def build():
-    return column("gaofen-13", ORANGE, "#C27A34", "#34386E", 1.2, 5.0, (0.3, 1.5), (1, 3.2, 1.5), dish=True, side_panel="#C3C9D0", dark_end="#5A4A3C")
+    m = Model("gaofen-13")
+    cn_smallsat.eo_imager(m, 2.4, 2.3, 3.6, barrel_r=0.75, barrel_len=1.2, wings=4, plen=3.1, pw=2.3, foil=FOIL_SILVER, seed=113)
+    return m
 
 
 if __name__ == "__main__":

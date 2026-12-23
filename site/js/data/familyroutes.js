@@ -38,35 +38,35 @@ export const FAMILIES = [
   // the second pass: 22 ION Satellite Carrier
   ['ion-scv', 'ION Satellite Carrier', 'dimensions', 0, '10nk 2ox 1d4 1rm 9 vg l9 11b 4p 1mg 1l3 2 go 10j u 1mj m9 qg 141 ny9 2 6'],
   // the second pass: 5 CentiSpace-1 (test satellite)
-  ['centispace-1', 'CentiSpace-1 (test satellite)', 'dimensions', 0, 'xo4 7t5 1 7a 1'],
+  ['centispace-1', 'a CentiSpace navigation satellite', 'dimensions', 1, 'xo4 7t5 1 7a 1'],
   // the second pass: 28 CentiSpace
-  ['centispace-2', 'CentiSpace', 'dimensions', 0, '1ca8 1 1 1 1 1 1 1 1 1 4g5 1 1 1 1 1 1 1 1 1 xz 1 1 1 1 1 1 1c'],
-  // the second pass: 25 Tianqi (50 kg series)
-  ['tianqi', 'Tianqi (50 kg series)', 'dimensions', 0, '11d6 786 1 1 1 1mq 1 1 1 zn 1 1 1 wf 1 1 1 1ay 1 1 1 2mv 1 1 1'],
+  ['centispace-2', 'a CentiSpace navigation satellite', 'dimensions', 1, '1ca8 1 1 1 1 1 1 1 1 1 4g5 1 1 1 1 1 1 1 1 1 xz 1 1 1 1 1 1 1c'],
+  // the second pass: 25 Tianqi (50 kg series); redrawn 22 Dec 2026 as our own form from GCAT's figures (no open picture), so generic
+  ['tianqi', 'a Tianqi IoT satellite', 'dimensions', 1, '11d6 786 1 1 1 1mq 1 1 1 zn 1 1 1 wf 1 1 1 1ay 1 1 1 2mv 1 1 1'],
   // the second pass: 5 Jilin-1 Shipin; the twentieth adds LINGQIAO VIDEO A and B (2015), GCAT's Jilin-1 Shipin 1 and 2: JL-1 bus, 95 kg,
   // 1.5 m by 1.0 m, as Shipin 4
   ['jilin1-shipin', 'Jilin-1 Shipin', 'dimensions', 0, 'vlr 1 1la 1 1 3r 1'],
   // the third pass: 4 SuperView Neo-1
-  ['superview-neo1', 'SuperView Neo-1', 'dimensions', 0, '14dc 2 8c3 1'],
+  ['superview-neo1', 'a SuperView optical satellite', 'dimensions', 1, '14dc 2 8c3 1'],
   // the third pass: 6 SuperView Neo-2 (radar)
-  ['superview-neo2', 'SuperView Neo-2 (radar)', 'dimensions', 0, '14zs 2 6wl 1 4ux 1'],
+  ['superview-neo2', 'a SuperView radar satellite', 'dimensions', 1, '14zs 2 6wl 1 4ux 1'],
   // the third pass: 2 SuperView Neo-3
-  ['superview-neo3', 'SuperView Neo-3', 'dimensions', 0, '19x2 2uq'],
+  ['superview-neo3', 'a SuperView optical satellite', 'dimensions', 1, '19x2 2uq'],
   // the third pass: 4 PIESAT (master)
-  ['piesat-1a', 'PIESAT (master)', 'dimensions', 0, '17bt 4es cw tn4'],
+  ['piesat-1a', 'a PIESAT radar satellite', 'dimensions', 1, '17bt 4es cw tn4'],
   // the third pass: 12 PIESAT (auxiliary)
-  ['piesat-1b', 'PIESAT (auxiliary)', 'dimensions', 0, '17bu 1 1 4eq 1 1 cu 1 1 tn2 1 1'],
+  ['piesat-1b', 'a PIESAT radar satellite', 'dimensions', 1, '17bu 1 1 4eq 1 1 cu 1 1 tn2 1 1'],
   // the third pass: 9 Jilin-1 Gaofen-03
   ['jilin1-gf03', 'Jilin-1 Gaofen-03', 'dimensions', 0, 'y6w 1nm 60h 1 1 2 by 1 3 1 2 2 1'], // with Tianfu Dongpo 08/09/10 (models-families-10)
   // the third pass: 4 Jilin-1 Gaofen-02
   ['jilin1-gf02', 'Jilin-1 Gaofen-02', 'dimensions', 0, 'yjt 1n 3es 2a'],
   // the third pass: 3 Jilin-1 Kuanfu-01
-  ['jilin1-kuanfu01', 'Jilin-1 Kuanfu-01', 'dimensions', 0, 'yqg 32r 2nk'],
+  ['jilin1-kuanfu01', 'a Jilin-1 wide-swath imager', 'dimensions', 1, 'yqg 32r 2nk'],
   // the third pass: 7 Jilin-1 Kuanfu-02; and 2025-226A, which GCAT names Jixing Kuanfu-02B 07 (CGSTL, JL-1 bus)
   ['jilin1-kuanfu02', 'Jilin-1 Kuanfu-02', 'dimensions', 0, '18io 2p1 1 1 1 1 1 3ns'],
   // models-families-routes: end
   // models/cn-gov (familyroutes): begin -- Chinese government, science and experimental families (registry/models.yaml rows of the same ids)
-  // GCAT bus FY-4 (maker SISE/SAST) for all three; Gunter fy-4.htm: SAST-5000 bus. The TJS craft GCAT marks 'FY-4?' are not here: McDowell's own doubt
+  // GCAT bus FY-4 (maker SISE/SAST) for all three. The TJS craft GCAT marks 'FY-4?' are not here: McDowell's own doubt
   ['fengyun-4', 'Fengyun-4', 'dimensions', 0, 'wbe 5ce e86'],
   // GCAT S49008 FY-3 bus by SISE/SAST; NSMC and CMA show FY-3E with WindRAD's gabled radar and no MWRI reflector, so it looks different from 3F/3H and from 3A-3D
   ['fengyun-3e', 'Fengyun-3E', 'renders', 0, '11tc'],
@@ -86,9 +86,9 @@ export const FAMILIES = [
   ['haiyang-3a', 'Haiyang-3A', 'renders', 0, '190t'],
   // Gunter 'HY 4A' with its render; GCAT CAST-968?; only one object
   ['haiyang-4', 'Haiyang-4', 'renders', 0, '1bsg'],
-  // models-milcom-7: CBAS (Boeing 702SP; GCAT 3 200 kg, 7.0 m, span 35 m): USA 283 and USA 342. No picture of either is public, so the file is
-  // the 702SP family's form at GCAT's size (registry kind: illustrative, origin: built) and the card says so
-  ['cbas', 'a 702SP-family relay', 'form', 1, 'xfv 978'],
+  // models-milcom-7: CBAS (GCAT 3 200 kg, 7.0 m, span 35 m; maker and bus undisclosed): USA 283 and USA 342. No picture of either is public, so
+  // the file is a generic geostationary relay at GCAT's size (registry kind: illustrative, origin: built) and the card says so
+  ['cbas', 'a geostationary military relay', 'form', 1, 'xfv 978'],
   // models-milcom-7: ESPASat 1 and 2 (Orbital ATK, about 100 kg, 0.7 x 0.6 m; GCAT): USA 285 and USA 286, off the EAGLE ESPA ring of AFSPC-11.
   // No picture is public: a form factor at the published size (kind: illustrative, origin: built)
   ['espasat', 'an ESPA-class free-flyer', 'form', 1, 'xit 1'],
@@ -117,9 +117,9 @@ export const FAMILIES = [
   // models-families-7: begin -- forge #174. Every GEESAT-n nn of the catalogue of 2026-12-21: Gunter's Space Page gives one specification (Geespace, 130 kg, two arrays) for all six batches
   ['geesat', 'GeeSAT', 'dimensions', 0, '14q9 1 1 1 1 1 1 1 1 4ps 1 1 1 1 1 1 1 1 1 1 1m8 1 1 1 1 1 1 1 1 1 35v 1 1 1 1 1 1 1 1 1 1 bp 1 1 1 1 1 1 1 1 1 1 49 1 1 1 1 1 1 1 1 1 1'],
   // models-families-7: end
-  // Gunter tl-1 lists Tianlian-1 01 to 05 as one DFH-3 series (2016-072A, 2021-063A); GCAT S41869, S49011 CAST DFH-3, 'Box + 2 Pan + Dish'
+  // Wikipedia's Tianlian names every Tianlian I on the DFH-3 bus; GCAT S41869, S49011 CAST DFH-3, 'Box + 2 Pan + Dish'
   ['tianlian-1', 'Tianlian 1', 'renders', 0, 'wb1 5ie'],
-  // Gunter tl-2 lists Tianlian-2 01 to 06 as one DFH-4 series (2019-017A, 2021-124A, 2022-078A, 2025-062A, 2025-084A, 2026-169A); GCAT CAST DFH-4 for 01-05 (06 not yet in GCAT)
+  // Wikipedia's Tianlian names Tianlian II on the DFH-4 bus; GCAT CAST DFH-4 for 01-05 (06 not yet in GCAT)
   ['tianlian-2', 'Tianlian 2', 'renders', 0, 'y0c 4kp 2dz 7x1 8d s5a'],
   // Gunter sj-20 'Configuration: DFH-5 Bus'; GCAT S44910 CAST DFH-5
   ['shijian-20', 'Shijian-20 (DFH-5)', 'renders', 0, 'yni'],
@@ -131,7 +131,7 @@ export const FAMILIES = [
   ['tjs-sast-5000', 'TJS-2, 5, 6 and 13', 'renders', 0, 'wc7 2d7 217 b8v'],
   // its own Gunter page (sj-25, SAST, docking and refuelling), illustrated by SAST's exhibition model of the refuelling vehicle; GCAT S62485
   ['shijian-25', 'Shijian-25', 'renders', 0, '1c7p'],
-  // its own photograph in orbit (Gunter sj-26); GCAT S64199 HARB/DFH
+  // its own photograph in orbit (Maxar, 3 Jun 2025); GCAT S64199 HARB/DFH
   ['shijian-26', 'Shijian-26', 'dimensions', 0, '1djb'],
   // its own render on Gunter zx-9 (Spacebus-4000C2); GCAT S33051 THALES Spacebus 4000C1
   ['zhongxing-9', 'Zhongxing-9 (ChinaSat 9)', 'renders', 0, 'pi3'],
@@ -152,7 +152,7 @@ export const FAMILIES = [
   ['impulse-mira', 'Impulse Space Mira', 'dimensions', 0, '18zh 3dg'],
   // models-milcom-6: Impulse Space Mira, the upgraded form with deployable wings: 'LEO EXPRESS 3' and '4' (Impulse's upgrade page; Gunter lists 3 and 4 together)
   ['impulse-mira-2', 'Impulse Space Mira (upgraded)', 'renders', 0, '1fgf qkc'],
-  // GCAT maker SAST or SISE (TJS-3 CAST, but Gunter tjs-3 'Configuration: SAST-5000'), 3,000-6,000 kg, 5.0 x 2.5 m (4.0 m for TJS-22, SJ-31), 20-30 m span; no picture of any
+  // GCAT maker SAST or SISE (TJS-3 CAST), 3,000-6,000 kg, 5.0 x 2.5 m (4.0 m for TJS-22, SJ-31), 20-30 m span; no picture of any
   ['sast-geo-form', 'a SAST geostationary satellite (SAST-5000 class)', 'form', 1, 'xuq 41l 5z 6ui 3js 9t 6o 3j b4 2d6 8o 1hp 9b 2w'],
   // GCAT S55131 'CAST?' 'DFH-4E?' 5,000 kg; S66549 CAST 'SJ28' 4,000 kg; both 5.0 x 2.5 m, span 30 m; no picture
   ['cast-geo-form', 'a CAST geostationary satellite (DFH-4 size class)', 'form', 1, '16jf 8t6'],
@@ -164,7 +164,7 @@ export const FAMILIES = [
   ['tianhui-1', 'Tianhui-1', 'renders', 0, '11uh'],
   // Gunter tianhui-2.htm: two identical X-band InSAR satellites per group (2-01, 2-02); GCAT same maker/bus/mass for all four
   ['tianhui-2-form', 'a Tianhui-2 radar satellite', 'form', 1, 'y3z 2 3r2 1'],
-  // GCAT bus CAST-2000 (Yaogan 4, 7) or CAST-2000? (Yaogan 2, 11, 24, 30-01, all Shijian 11, Tianhui 6A/6B, Tianhui 7); Gunter yaogan-2.htm: JB-6 series 'CAST2000 bus ?'
+  // GCAT bus CAST-2000 (Yaogan 4, 7) or CAST-2000? (Yaogan 2, 11, 24, 30-01, all Shijian 11, Tianhui 6A/6B, Tianhui 7)
   ['cast2000-form', 'a CAST2000 satellite', 'form', 1, 'oaq 1ic 21e m tb fp z 13x bq hp p o wb 155 g0 9hu 3 8ud 4u 4s'],
   // GCAT bus JB-5 maker SAST for both; Gunter yaogan-1.htm: Yaogan 1, 3, 10 = JB-5 1, 2, 3 (Yaogan 1 broke up in 2010, not in the catalogue)
   ['yaogan-jb5-form', 'a JB-5 radar satellite', 'form', 1, 'owx 3i9'],
@@ -251,18 +251,18 @@ export const FAMILIES = [
   // ESA and Gunter 'EUTELSAT QUANTUM': SSTL GMP-T platform, Airbus ELSA+ payload; ESA/Airbus photographs
   ['eutelsat-quantum', 'EUTELSAT QUANTUM', 'dimensions', 0, '11uo'],
   // models-families-8: begin -- forge #174, the families' eighth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22
-  // Airbus's four CO3D stereo imagers, launched together on 2025-156 (Gunter co3d.htm: S250 bus, about 300 kg, two arrays)
+  // Airbus's four CO3D stereo imagers, launched together on 26 July 2025 (CNES: about 250 kg each)
   ['co3d', 'CO3D', 'dimensions', 0, '1e2s 1 1 1'],
-  // SSTL's three DMC3-FM1 to FM3, launched together on 2015-032 (Gunter uk-dmc-3.htm: SSTL-300 S1, 447 kg)
+  // SSTL's three DMC3-FM1 to FM3, launched together on 2015-032 (SSTL: SSTL-300S1, 440 kg)
   // and SSTL S1-4 (NORAD 43618, 2018), SSTL's own SSTL-300S1 imager on the same platform (SSTL's DMC3 page)
   ['dmc3', 'DMC3 (TripleSat)', 'dimensions', 0, 'vez 1 1 28l'],
-  // KARI's twins with the AEISS-C imager (Gunter cas500-1.htm: about 500 kg, four arrays); CAS500-3 and -4 carry other payloads and have files of their own
+  // KARI's twins with the AEISS-C imager (KARI's photographs, KOGL Type 1); CAS500-3 and -4 carry other payloads and have files of their own
   ['cas500-1', 'CAS500-1 and -2', 'dimensions', 0, '10zg g9l'],
-  // KARI's CAS500-3 on the same bus with a payload of its own (Gunter cas500-3.htm)
+  // KARI's CAS500-3 on the same bus with a payload of its own (science instruments)
   ['cas500-3', 'CAS500-3', 'dimensions', 0, '1ffj'],
-  // KARI's CAS500-4, the agricultural imager, on the same bus with a payload of its own (Gunter cas500-4.htm)
+  // KARI's CAS500-4, a wide-area imager, on the same bus with a payload of its own
   ['cas500-4', 'CAS500-4', 'dimensions', 0, '1hwt'],
-  // every GLOBAL-31 and later in the catalogue of 2026-12-22: BlackSky's third generation (Gunter blacksky-global-g3.htm: 138 kg, 35 cm); Gen-2 keeps blacksky-gen2
+  // every GLOBAL-31 and later in the catalogue of 2026-12-22: BlackSky's third generation (BlackSky: 35 cm, SWIR); Gen-2 keeps blacksky-gen2
   ['blacksky-gen3', 'BlackSky Gen-3', 'dimensions', 0, '1cmr xg 1sj 16w p54 ro'],
   // models-families-8: end
   // models-milcom-5: begin -- Eutelsat's Spacebus 4000C, Spacebus NEO and Eurostar Neo craft, each its own build from the makers' renders and
@@ -476,7 +476,7 @@ export const FAMILIES = [
   // Tianfu Dongpo 08/09/10 (CGSTL), GCAT's Jilin-1 GaoFen 03D-44/45/46 on the JL-1 bus, are in the jilin1-gf03 row above (models-families-10)
   // models-families-10: end
   // collection D5: end
-  // GCAT bus JB-8 (Yaogan 9-25, maker CAST) and JB-8B (Yaogan 31, maker DFHZ), all 500 kg; Gunter yaogan-9.htm lists Yaogan 9, 16, 17, 20, 25, 31 on one page
+  // GCAT bus JB-8 (Yaogan 9-25, maker CAST) and JB-8B (Yaogan 31, maker DFHZ), all 500 kg
   ['yaogan-jb8-form', 'a JB-8 ocean-surveillance satellite', 'form', 1, 's3h 1 1 204 1 1 6a 1 1 o4 1 1 6b 1 1 29j 1 1 3a7 1 3 4b 2 2 4f 2 1'],
   // GCAT maker SECM for all Yaogan 30-02..30-11 triplets (35 deg); Gunter yaogan-30-01.htm: one series 'CX 5', CAS small satellite centre (Gunter's 30-01..30-10 numbering = CelesTrak 30 02..30 11)
   ['yaogan-cx5-form', 'a CX-5 satellite', 'form', 1, 'x4x 1 1 29 1 1 1f 1 1 2f 1 1 zh 1 1 s1 1 1 11d 1 1 18u 1 1 c3 1 2 4j 2 1'],

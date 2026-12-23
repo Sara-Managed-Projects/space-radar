@@ -3,8 +3,8 @@
 Metres, the app's axes for a satellite: the long axis along Z with the telescope's end on +Z (the Earth), the black funnel on the
 sky end -Z; the craft has no wings, so the cells are on the body's four long faces.
 
-READ OFF PICTURES, LOOKED AT ONLY (Axelspace's product sheets and its photograph of the GRUS-3 craft in a clean room, as eoPortal
-prints it; not free, in no file): a bare aluminium box whose four long faces are covered in near-black cells in modules, each cell
+READ OFF PICTURES, LOOKED AT ONLY (Axelspace's own mission sheets, axelspace.com/assets/pdf/missions/, all rights reserved;
+nothing of them is in the file; redrawn 22 Dec 2026 with the cells cut flush and the citations to Axelspace's own pages only): a bare aluminium box whose four long faces are covered in near-black cells in modules, each cell
 edged in gold, in rows between aluminium strips; a band lower down where a second, shorter field of cells starts; a black funnel
 standing on the sky end; dark round apertures at the Earth end; thin whips at the corners of the sky end (GRUS-1).
 """
@@ -21,23 +21,32 @@ WHITE = "#E6E8E6"
 
 
 def cell_field(m, c, u, v, su, sv, nu, nv, rows_split=0):
-    """Cells on a face: a gold-lined back, near-black cells nu x nv, aluminium strips every `rows_split` rows."""
+    """Cells on a face, ONE PLANE (the coplanar rule of 21 Dec): modules of `rows_split` rows in two columns, each module's
+    near-black cells edged in gold (flib.flush_cells), aluminium strips between the modules and down the middle, none overlapping."""
     c, u, v = V(c), unit(u), unit(v)
-    n = np.cross(u, v)
-    R = np.column_stack([u, v, n])
-    m.add("cell-back", "body", GOLDLINE, box(c, (su, sv, 0.003), R, faces="Z"))
-    t = []
-    cu, cv = su / nu, sv / nv
-    for i in range(nu):
-        for j in range(nv):
-            t.append(grid(c + n * 0.002 + u * (-su / 2 + cu * (i + 0.5)) + v * (-sv / 2 + cv * (j + 0.5)), u, v, cu - 0.008, cv - 0.008))
-    m.add("solar-panel", "solar-panel", CELL, merge(t))
-    if rows_split:
-        s = []
-        for j in range(rows_split, nv, rows_split):
-            s.append(box(c + n * 0.005 + v * (-sv / 2 + cv * j), (su + 0.01, 0.016, 0.004), R, faces="Z"))
-        s.append(box(c + n * 0.005, (0.016, sv, 0.004), R, faces="Z"))
-        m.add("cell-strip", "body", ALU, merge(s))
+    st = 0.016
+    rows = rows_split or nv
+    groups = [rows] * (nv // rows) + ([nv % rows] if nv % rows else [])
+    ng = len(groups)
+    cw = (su - st) / 2
+    unit_h = (sv - (ng - 1) * st) / nv
+    cells, lines, strips = [], [], []
+    vb = -sv / 2
+    for k, g in enumerate(groups):
+        gh = g * unit_h
+        for side in (-1, 1):
+            cc = c + u * (side * (st / 2 + cw / 2)) + v * (vb + gh / 2)
+            cm, lm, bm = flush_cells(cc, u, v, cw, gh, (nu // 2, g), 0.006, 0.005)
+            cells.append(cm)
+            lines += [x for x in (lm, bm) if x is not None]
+        strips.append(grid(c + v * (vb + gh / 2), u, v, st, gh))
+        vb += gh
+        if k < ng - 1:
+            strips.append(grid(c + v * (vb + st / 2), u, v, su, st))
+            vb += st
+    m.add("solar-panel", "solar-panel", CELL, merge(cells))
+    m.add("cell-line", "body", GOLDLINE, merge(lines))
+    m.add("cell-strip", "body", ALU, merge(strips))
 
 
 def body(m, W, D, H, band, upper, lower, funnel_r, apertures, whips=False):

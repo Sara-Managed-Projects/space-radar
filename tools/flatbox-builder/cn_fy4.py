@@ -1,14 +1,14 @@
-"""Fengyun-4 (FY-4A, 4B, 4C), China's second-generation geostationary weather satellites on SAST's SAST-5000 bus.
+"""Fengyun-4 (FY-4A, 4B, 4C), China's second-generation geostationary weather satellites, built by SAST's SISE.
 
 Metres, the app's axes: the Earth face and its instruments on +Z, the one wing along +X, the magnetometer boom along -X, the
 cells to +Y.
 
-PUBLISHED: launch mass about 5,300 to 5,400 kg (Gunter's Space Page; NSMC); bus SAST-5000, three-axis stabilised (Gunter's Space
-Page; eoPortal); ONE solar array of three panels (Spaceflight101); GCAT (McDowell, CC BY 4.0): 4.2 m long, 3.3 m across, 10 m span.
+PUBLISHED: GCAT (McDowell, CC BY 4.0, S41882, S48808, S67246): maker SISE, bus 'FY-4', 5,380 kg, 4.2 m long, 3.3 m across, 10 m span,
+'Box + panel'; ONE solar array of three panels (Spaceflight101).
 Instruments: AGRI (the imager), GIIRS (the interferometric sounder), LMI (the lightning imager; FY-4B flies GHI in its place),
 SEP (space environment package).
-READ OFF PICTURES, LOOKED AT ONLY: NSMC's own render of FY-4A (nsmc.org.cn, the FY-4A introduction page) and the render on
-Gunter's Space Page credited to NSMC: a tall box wrapped in crinkled gold blanket, one side grey with a radiator grid; on the Earth
+READ OFF PICTURES, LOOKED AT ONLY: NSMC's own render of FY-4A (nsmc.org.cn, the FY-4A introduction page) and the same
+render on the China Meteorological Administration's page of 23 Sep 2019 (cma.gov.cn, credited to NSMC; all rights reserved): a tall box wrapped in crinkled gold blanket, one side grey with a radiator grid; on the Earth
 face two big instrument blocks, each with a black open sun shield (AGRI's round-mouthed cup at the back, GIIRS's square one at the
 front), grey cooler panels flanking the front one, quilted silver blanket on the instrument boxes, two tall gold barrels (LMI) at
 one corner, two small dishes on short posts, a thin rod antenna; one wing of three panels standing off the body on a long arm and

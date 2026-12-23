@@ -10,13 +10,15 @@ NPO PM's KAUR-1: RussianSpaceWeb says the civil Sich "closely resembles" Tselina
 look-alike of the bus and the petals, labelled so.
 
 PUBLISHED: J. McDowell's GCAT (planet4589.org): 1750 kg, 3.2 m long, 1.3 m across, span 13.1 m, shape "Cyl + Ant"; RussianSpaceWeb
-(russianspaceweb.com/tselina.html): 1750 kg with a 630 kg payload, KB Yuzhnoye the designer, TsNII-108 the payload, six months' life;
-Gunter's Space Page (space.skyrocket.de/doc_sdat/tselina-d.htm): two deployable solar arrays and batteries, Yuzhnoye prime contractor.
+(russianspaceweb.com/tselina.html): 1750 kg with a 630 kg payload, KB Yuzhnoye the designer, TsNII-108 the payload, six months' life,
+two deployable solar arrays.
 READ OFF PICTURES, LOOKED AT ONLY: BlackSky's photograph of COSMOS 1975 in orbit (on RussianSpaceWeb's Tselina page): a body with two
-broad near-square wings either side and four long arms in an X; Yuzhnoye's painting of Tselina-D (space.skyrocket.de/img_sat/
-tselina-d__1.jpg) and of Tselina-R (img_sat/tselina-r__1.jpg): a tapering gold cylinder, two wings of two violet-blue cell panels each
-set as an open book at mid-height, a flat skirt of four long gold petals at the Earth end with thin whips at their tips, a short neck and
-a long thin boom with a small end mass; Anatoly Zak's photographs of the Sich exhibit (the look-alike bus): gold blankets with white
+broad near-square wings either side and four long arms in an X; the renderings of Tselina-R and Tselina-2 on the same page (tselinar_rndr,
+tselina2): a tapering cylinder (gold on the Sich exhibit and the Tselina-2 rendering), wings of cell panels set as an open
+book at mid-height, a flat skirt of long gold petals at the Earth end
+with thin whips at their tips, a short neck and a long thin boom with a small end mass (REDRAWN 22 Dec 2026 under the licence rule: a
+painting on a source this repository no longer uses is no longer drawn from; the shape stands on the pictures on RussianSpaceWeb's
+page, unchanged); Anatoly Zak's photographs of the Sich exhibit (the look-alike bus): gold blankets with white
 bands, a dark window strip, an outside frame of tubes from the top ring to the petal ring, a dark ring under the petals, the petals
 blanketed in gold with grey frames, and a long whip beside the body.
 OURS (not published): the split of the body (cylinder, taper, neck), the 16 facets, the bands' places, the petals' size (2.9 m by

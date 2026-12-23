@@ -6,17 +6,23 @@ Metres, the app's axes: the stack's axis along Z, the ELINT platform and its cro
 along X, the cells toward +Y. The origin is the stack's middle.
 
 PUBLISHED: GCAT (J. McDowell, planet4589.org, satcat rows of the COSMOS above): 6000-6575 kg, 6.3 m long, 2.7 m across, span 6.3 m,
-shape "Cyl + 2 Pan"; Gunter's Space Page (space.skyrocket.de/doc_sdat/lotos-s.htm): TsSKB-Progress bus (Yantar), KB Arsenal
-payload, two deployable solar arrays, about 900 km at 67.15 deg; RussianSpaceWeb (russianspaceweb.com/liana.html): deployable
+shape "Cyl + 2 Pan"; the orbit, about 900 km at 67.15 deg (GCAT); the
+TsSKB-Progress bus of the Yantar family and KB Arsenal's payload (RussianSpaceWeb, liana.html); RussianSpaceWeb (russianspaceweb.com/liana.html): deployable
 panels carrying the ELINT sensors, a propulsion module, a fluid-loop thermal control system.
-READ OFF PICTURES, LOOKED AT ONLY (no licence for reuse; nothing of them is in the file): KB Arsenal's render of Lotos-S (Gunter's
-page, lotos-s__3.jpg; RussianSpaceWeb lotos-s_2.jpg): a stack of white drums, the widest on top with an orange-gold band and two
+READ OFF PICTURES, LOOKED AT ONLY (no licence for reuse; nothing of them is in the file): KB Arsenal's render of Lotos-S
+(RussianSpaceWeb lotos-s_2.jpg): a stack of white drums, the widest on top with an orange-gold band and two
 white domed housings on its far deck, a middle drum with radiators, a cone down to a narrower long lower drum, a strut adapter to a
 nadir platform, and from it a cross of four lattice beams with sensor boxes, a rail and small dishes at their ends, a whip; one wing
 of four panels a side from the top drum. The Roskosmos line drawing of the Liana sensor section (RussianSpaceWeb id_0001_1.jpg): a
 ring frame with a cluster of drum-shaped and conical receiving antennas and a spike under it. TsNIRTI's photograph of the deployable
 ELINT panels in test (lotos_payload_1.jpg): four long beams from a central hub, each with sensor blocks along it (red covers on the
 ground).
+OPEN PHOTOGRAPH, COMPARED WITH: KB Arsenal's model of Lotos-S at MAKS-2021 (Wikimedia Commons, '"Lotos-S" layout on MAKS-2021
+airshow.jpg', Kirill Borisenko, CC BY-SA 4.0): the stack of drums widest at the wings' end, the radiator panels round the middle, the
+cross of four white lattice arms with boxes at the far end, the two long wings of dark cells; the model is silver and white where the
+render shows white drums with an orange-gold band (the render's colours are kept).
+REDRAWN 22 Dec 2026 (the licence rule): checked against that photograph and the render on RussianSpaceWeb; no picture from a source this
+repository no longer uses is drawn from; the shape is unchanged.
 OURS (not published): every section's length and diameter below the 2.7 m top drum, the radiators', thrusters' and housings' sizes,
 the horn cluster's layout, the arms' cross-section and sensor blocks (we read GCAT's 6.3 m span as the deployed cross of arms tip to
 tip, 3.15 m from the axis), and the wings: four panels of 1.05 x 1.5 m a side, read off the render's proportions (GCAT gives no array

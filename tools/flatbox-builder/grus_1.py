@@ -1,7 +1,7 @@
 """GRUS-1 (Axelspace), the five craft GRUS-1A (2018) and GRUS-1B to 1E (2021): forge #174 (families).
 
-PUBLISHED: 600 x 600 x 800 mm without protrusions, 100 kg, 2.5 m ground resolution, two telescopes (Axelspace's GRUS-1 sheet; eoPortal:
-'The GRUS-1 imager has two telescopes').
+PUBLISHED: 600 x 600 x 800 mm without protrusions, 100 kg, 2.5 m ground resolution, 2.5 m ground resolution (Axelspace's GRUS-1 sheet). The two
+apertures are read off the sheet's photograph.
 READ OFF PICTURES: see grus.py; GRUS-1's own photograph on its sheet: cells over nearly all of each long face, a short lower field,
 the black funnel and two thin whips on the sky end.
 OURS (not published): the cell counts, the band's height, the funnel's and the apertures' sizes, the whips' length.

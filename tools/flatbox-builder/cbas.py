@@ -1,17 +1,18 @@
 """CBAS (Continuous Broadcast Augmenting SATCOM; Boeing): the US military geostationary relays USA 283 (CBAS-1, AFSPC-11, 2018) and
 USA 342 (CBAS-2, USSF-67, 2023).
-ILLUSTRATIVE (level 4): no picture of either craft is public. The BUS form follows Boeing's published 702SP renders and the 702SP
-family's layout; the payload (reflector count, sizes, places) is the family's common layout, not CBAS's, which is undisclosed.
+ILLUSTRATIVE (level 4): no picture of either craft is public, and its builder and bus are not disclosed (GCAT: maker and bus
+'Unknown'; the Air Force did not name the contractor). The file is a generic geostationary relay at GCAT's size, drawn in the form of
+an all-electric box bus (the 702SP's form, a common one, read off an open photograph); the payload is a common layout, not CBAS's.
 
 Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y east-west (the side the cells face). The origin is the
 body's centre.
 
-PUBLISHED: GCAT (J. McDowell): "CBAS SATCOM", 3200 kg, 7.0 m long, 2.5 m across, span 35 m; Gunter's Space Page
-(space.skyrocket.de/doc_sdat/cbas.htm): Boeing, the BSS-702SP bus, 2000 to 3000 kg, deployable arrays and batteries, geostationary;
-Air & Space Forces Magazine and spaceflight101 (AFSPC-11): a relay augmenting military satellite communications. The 702SP: all-electric,
-XIPS ion thrusters, no apogee engine (Boeing, quoted by Gunter's 702 bus page).
-READ OFF PICTURES, LOOKED AT ONLY (the 702SP family, not CBAS): Boeing's renders of ABS-2A, ABS-3A and Eutelsat 115 West B on Gunter's
-Space Page and SpaceX's CC0 separation photograph of ABS-3A, as read for this repo's tools/bus-builder/b702sp.py: a compact box in black
+PUBLISHED: GCAT (J. McDowell, CC BY 4.0): "CBAS-SATCOM" and "CBAS 2", maker and bus unknown, 3200 kg, 7.0 m long, 2.5 m across,
+span 35 m; the Space and Missile Systems Center (losangeles.spaceforce.mil, 2018) and Air & Space Forces Magazine: a geostationary
+relay augmenting military satellite communications, the forward payload of AFSPC-11.
+READ OFF PICTURES (the form only, not CBAS): SpaceX's CC0 separation photograph of ABS-3A, a 702SP, as read for this repo's
+tools/bus-builder/b702sp.py, OPEN. REDRAWN 22 Dec 2026 (the licence rule): the bus named by a source this repository no longer uses,
+and the renders there, are no longer drawn from; the shape is unchanged, and the card no longer names a bus. It shows: a compact box in black
 blanket with silver patches, ribbed silver radiators north and south, a single long mast to each wing of six panels with red harness
 and hinge lines, four reflectors in an X on splayed arms off the east and west walls, four XIPS thrusters on arms at the aft corners.
 OURS (not published): the body 2.5 x 2.3 x 4.6 m (7.0 m with deck antennas and thrusters), the 2.2 m reflectors and their arms, the

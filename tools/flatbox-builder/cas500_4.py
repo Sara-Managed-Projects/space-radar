@@ -1,12 +1,16 @@
-"""CAS500-4 (KARI, for the agriculture ministry; a wide-swath agricultural imager): forge #174 (families).
+"""CAS500-4 (KARI): forge #174 (families). A wide-area Earth-observation craft on the CAS500 standard bus.
 
-PUBLISHED: see cas500.py; the same standard bus as CAS500-1 and -2, a payload of its own.
-READ OFF A PICTURE, LOOKED AT ONLY (KARI's rendition of CAS500-4 as Gunter's Space Page prints it; not free, in no file): no long barrel;
-a black payload box on the Earth end with its aperture(s) and small fittings, the bus and its four white-backed panels as on CAS500-1.
-OURS (not published): the payload box's size (0.62, 0.5, 0.44) m and its aperture(s).
+REDRAWN 22 Dec 2026 (the owner's licence rule). THE BUS is read off KARI's own photographs of the CAS500-1 flight model (Korea Open
+Government Licence Type 1, Wikimedia Commons, Category:CAS500; credit: Korea Aerospace Research Institute): see cas500.py. It is the
+same standard bus (Wikipedia 'CAS500').
+PUBLISHED (Wikipedia 'CAS500', read 2026-12-22): a wide-area Earth-observation camera; launched on Falcon 9's Transporter-17 flight on
+7 July 2026.
+THE PAYLOAD IS OUR FORM: no open picture of CAS500-4's camera was found, so it is drawn as a shorter eight-sided module in the bus's
+copper blanket with one round aperture; the aperture's size and place and the module's height are ours.
 """
 import flib
 import cas500
+import cas500_1
 from cas500 import *  # noqa: F401,F403
 
 FILE_ID = "cas500-4"
@@ -15,16 +19,9 @@ FILE_ID = "cas500-4"
 def build():
     m = Model("cas500-4")
     cas500.bus(m, 54)
-    sx, sy, sz = (0.62, 0.5, 0.44)
-    z0 = cas500.H / 2 + 0.03 + sz / 2
-    m.add("payload", "body", "#1E2126", box((0.1, 0, z0), (sx, sy, sz)))
-    for x, y in ((0.0, 0.08),):
-        c = V(0.1 + x, y - 0.06, z0 + sz / 2)
-        m.add("lens-barrel", "body", "#3A3F48", frustum(c, c + V(0, 0, 0.08), 0.15, 0.15, 18, caps=False))
-        m.add("lens", "mirror", "#0E1116", disc(c + V(0, 0, 0.05), (0, 0, 1), 0.15 * 0.85, 18))
-        m.add("lens-lip", "body", SILVER, disc(c + V(0, 0, 0.08), (0, 0, 1), 0.15, 18, r_in=0.15 * 0.85))
-    m.add("payload-feet", "body", SILVER, merge([box((0.1 + px * (sx / 2 - 0.05), py * (sy / 2 - 0.05), cas500.H / 2 + 0.025), (0.06, 0.06, 0.05))
-                                                  for px in (-1, 1) for py in (-1, 1)]))
+    ztop = cas500.payload_module(m, 64, height=0.7)
+    cas500_1.aperture(m, ztop, r=0.22, x=0.12, y=-0.08)
+    cas500.payload_trackers(m, ztop)
     return cas500.finish_palette(m)
 
 

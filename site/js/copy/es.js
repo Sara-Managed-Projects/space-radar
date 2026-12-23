@@ -1934,6 +1934,10 @@ export const COPY = {
     short: "A oscuras: en la sombra de {planet} hasta las {time}, hora local.",
     shortLong: "A oscuras: en la sombra de {planet}.",
   },
+  "modelCredits": {
+    "line": "Modelo: {credit} · {licence}",
+    "sources": "Imágenes y páginas abiertas de las que se dibujó o con las que se comparó:",
+  },
   "frame": {
     "label": "Girar con él",
     "title": "Pulsado, la cámara gira con este mundo y el mismo suelo sigue a la vista. Sin pulsar, la cámara se queda quieta respecto a las estrellas."

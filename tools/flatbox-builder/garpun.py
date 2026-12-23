@@ -5,11 +5,11 @@ published bus family with large steerable relay dishes, not a photo-matched buil
 Metres, the app's axes for a satellite: +Z the Earth deck (the bus's long axis), +X the wing axis (the north and south radiator
 faces), +Y the side the cells face. The origin is the body's centre.
 
-PUBLISHED: Gunter's Space Page (space.skyrocket.de/doc_sdat/garpun.htm): ISS Reshetnev, about 2500 kg (uncertain), probably the
-Ekspress-2000 bus, two deployable solar arrays and batteries; a data relay for military satellites in low orbit (RussianSpaceWeb,
+PUBLISHED: GCAT (CC BY 4.0), Kosmos-2513: ISS Reshetnev, about 2500 kg (uncertain), the Ekspress-2000 bus (uncertain), 6.0 m
+long, 2.0 m across, 27 m span, 'Cyl + 2 Pan'; a data relay for military satellites in low orbit (RussianSpaceWeb,
 garpun.html), its appearance never shown.
-READ OFF PICTURES, LOOKED AT ONLY (the Ekspress-2000 family, not Garpun): ISS Reshetnev's views of Blagovest on the same bus as used in
-this repo's blagovest.py: a long box in gold blanket, framed silver radiators on the north and south faces, wings on long V yokes with
+THE FAMILY'S LOOK (not Garpun), from an OPEN photograph: the maker's scale model of Blagovest, on the same bus, at the Armiya
+2021 exhibition (Wikimedia Commons, Kirill Borisenko, CC BY-SA 4.0), as in this repo's blagovest.py: a long box in gold blanket, framed silver radiators on the north and south faces, wings on long V yokes with
 a cross of five panels; the steerable relay dishes on gimbal booms follow the Luch-5 relays' published layout in general terms.
 OURS (not published): the body 1.9 x 2.1 x 4.2 m, the two 2.4 m steerable dishes and their booms, the 1.0 m third dish, the deck's
 horns, sensors and trackers, panels of 2.6 x 2.2 m on a 2.4 m yoke (span about 23 m), the thruster blocks, every colour.

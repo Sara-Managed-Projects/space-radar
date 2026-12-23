@@ -1,9 +1,12 @@
-"""CAS500-3 (KARI; its payload a pair of small imagers and science instruments): forge #174 (families).
+"""CAS500-3 (KARI): forge #174 (families). A science craft on the CAS500 standard bus.
 
-PUBLISHED: see cas500.py; the same standard bus as CAS500-1 and -2, a payload of its own.
-READ OFF A PICTURE, LOOKED AT ONLY (KARI's rendition of CAS500-3 as Gunter's Space Page prints it; not free, in no file): no long barrel;
-a black payload box on the Earth end with its aperture(s) and small fittings, the bus and its four white-backed panels as on CAS500-1.
-OURS (not published): the payload box's size (0.52, 0.4, 0.34) m and its aperture(s).
+REDRAWN 22 Dec 2026 (the owner's licence rule). THE BUS is read off KARI's own photographs of the CAS500-1 flight model (Korea Open
+Government Licence Type 1, Wikimedia Commons, Category:CAS500; credit: Korea Aerospace Research Institute): see cas500.py. It is the
+same standard bus (Wikipedia 'CAS500').
+PUBLISHED (Wikipedia 'CAS500', read 2026-12-22): launched on Nuri on 26 November 2025; not an Earth-observation craft; three science
+instruments: a wide-field camera for auroras, a plasma and magnetic field instrument, and a 3D bioprinter (inside).
+THE PAYLOAD IS OUR FORM: no open picture of CAS500-3's payload was found, so its module is drawn as a low eight-sided box in the bus's
+copper blanket with a small camera barrel and a short boom with a sensor head; their sizes and places are ours.
 """
 import flib
 import cas500
@@ -15,16 +18,17 @@ FILE_ID = "cas500-3"
 def build():
     m = Model("cas500-3")
     cas500.bus(m, 53)
-    sx, sy, sz = (0.52, 0.4, 0.34)
-    z0 = cas500.H / 2 + 0.03 + sz / 2
-    m.add("payload", "body", "#1E2126", box((0.1, 0, z0), (sx, sy, sz)))
-    for x, y in ((-0.12, 0.1), (0.12, 0.1)):
-        c = V(0.1 + x, y - 0.06, z0 + sz / 2)
-        m.add("lens-barrel", "body", "#3A3F48", frustum(c, c + V(0, 0, 0.08), 0.07, 0.07, 18, caps=False))
-        m.add("lens", "mirror", "#0E1116", disc(c + V(0, 0, 0.05), (0, 0, 1), 0.07 * 0.85, 18))
-        m.add("lens-lip", "body", SILVER, disc(c + V(0, 0, 0.08), (0, 0, 1), 0.07, 18, r_in=0.07 * 0.85))
-    m.add("payload-feet", "body", SILVER, merge([box((0.1 + px * (sx / 2 - 0.05), py * (sy / 2 - 0.05), cas500.H / 2 + 0.025), (0.06, 0.06, 0.05))
-                                                  for px in (-1, 1) for py in (-1, 1)]))
+    ztop = cas500.payload_module(m, 63, height=0.55)
+    # the wide-field camera: a short black barrel with a bright lip
+    c = V(0.18, 0.12, ztop)
+    m.add("camera", "body", "#1E2126", frustum(c, c + V(0, 0, 0.2), 0.1, 0.1, 18, caps=False))
+    m.add("camera-lip", "body", SILVER, torus(c + V(0, 0, 0.2), (0, 0, 1), 0.1, 0.012, 18, 4))
+    m.add("camera-lens", "mirror", "#0B0E13", disc(c + V(0, 0, 0.17), (0, 0, 1), 0.095, 18))
+    # the plasma and field instrument: a box on the deck, a short boom with a sensor head
+    m.add("instrument", "body", "#D9D6CC", box((-0.22, -0.2, ztop + 0.08), (0.26, 0.2, 0.16)))
+    m.add("boom", "body", SILVER, rod((-0.3, -0.3, ztop + 0.08), (-0.75, -0.75, ztop + 0.25), 0.014, 6))
+    m.add("sensor-head", "body", "#2A2D33", box((-0.78, -0.78, ztop + 0.26), (0.08, 0.08, 0.08)))
+    cas500.payload_trackers(m, ztop)
     return cas500.finish_palette(m)
 
 
