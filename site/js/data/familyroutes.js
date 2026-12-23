@@ -238,17 +238,17 @@ export const FAMILIES = [
   // The ekspress-1000 and ekspress-2000 rows of registry/geo-buses.yaml stay held: the maker shows several layouts on each bus.
   // GCAT and Wikidata: Ekspress-1000N for Ekspress 80 (45986), Ekspress-1000 for AMU-3/AMU-7 (50002, 50001); ISS Reshetnev's render of 80 and RSCC's drawings of AMU3/AMU7 show the same two-reflector layout
   ['ekspress-1000n', 'Ekspress-1000N (Ekspress 80, AMU-3, AMU-7)', 'dimensions', 0, 'zhe 33j 1'],
-  // Gunter 'Ekspress 103' (Ekspress-1000N, 2 280 kg); its render shows three reflectors, against its twin Ekspress 80's two
+  // RussianSpaceWeb and Wikipedia 'Ekspress-103' (Ekspress-1000N, 2 280 kg): three reflectors, against its twin Ekspress 80's two
   ['ekspress-103', 'Ekspress 103', 'dimensions', 0, 'zhd'],
-  // Gunter 'Ekspress-AT1', RussianSpaceWeb: AT1 Ekspress-1000NTB, AT2 Ekspress-1000K; the maker's renders of both show one look
+  // Wikipedia 'Ekspress-AT1', RussianSpaceWeb: AT1 Ekspress-1000NTB, AT2 Ekspress-1000K; the maker's renders of both show one look
   ['ekspress-at', 'Ekspress-AT', 'dimensions', 0, 'ukc 1'],
-  // Gunter 'Ekspress-AM8' (Ekspress-1000NTB), its render and photographs: three reflectors and a dish on a truss tower
+  // RussianSpaceWeb and Wikipedia 'Ekspress-AM8' (Ekspress-1000NTB), and a Commons photograph: three reflectors and a dish on a truss tower
   ['ekspress-am8', 'Ekspress-AM8', 'dimensions', 0, 'vjz'],
-  // Gunter 'Ekspress-AM5' and RussianSpaceWeb: Ekspress-2000 with an MDA payload; the maker's renders
+  // Wikipedia 'Ekspress AM5' and RussianSpaceWeb: Ekspress-2000 with an MDA payload; Commons photographs
   ['ekspress-2000', 'Ekspress-AM5', 'dimensions', 0, 'ugv'],
   // RussianSpaceWeb 'Ekspress-AM6' (EUTELSAT 53A): AM5's bus with a second steerable Ku dish and 88 m2 of arrays
   ['ekspress-am6', 'Ekspress-AM6 (Eutelsat 53A)', 'dimensions', 0, 'v2t'],
-  // ESA and Gunter 'EUTELSAT QUANTUM': SSTL GMP-T platform, Airbus ELSA+ payload; ESA/Airbus photographs
+  // ESA 'EUTELSAT QUANTUM': SSTL GMP-T platform, Airbus ELSA+ payload; ESA/Airbus photographs
   ['eutelsat-quantum', 'EUTELSAT QUANTUM', 'dimensions', 0, '11uo'],
   // models-families-8: begin -- forge #174, the families' eighth pass; each number checked against its CelesTrak name in the catalogue of 2026-12-22
   // Airbus's four CO3D stereo imagers, launched together on 26 July 2025 (CNES: about 250 kg each)
@@ -744,13 +744,13 @@ export const FAMILIES = [
   ['iride-eaglet', "IRIDE Eaglet II", 'dimensions', 0, '1fgn 1 1 1 1 1 1 1 1ch 2 1 1 1 1 8 1 p1e 6 2 2 1 4 1 1'],
   // GCAT gives every one of these bus ARROW, 150 kg, 1.3 x 1.0 m, span 5.0 m, 'Trapezoid+2 pan'; drawn as the EarthDaily craft, eight of the ten (YAM-8 and -9 carry other payloads on the same bus)
   ['yam-arrow', "YAM (Airbus Arrow bus)", 'dimensions', 0, '1ct2 10u 1mq 1rt 1 1 4 6 5 oc'],
-  // GCAT: 87-91 kg, about 1 m, LeoStella's bus with Loft's hub, as Gunter's Space Page and the photograph of YAM-7 show; YAM-3 (48915) is left out because the sources disagree on its bus
+  // GCAT: 87-91 kg, about 1 m, LeoStella's bus with Loft's hub, as Hydrosat's and Loft Orbital's renders show; YAM-3 (48915) is left out because the sources disagree on its bus
   ['yam-leostella', "YAM (LeoStella bus)", 'dimensions', 0, '16hw 34i 12a'],
   // GCAT 2026-004, bus 'Kepler Gen2B', built by Kepler, 300 kg, 1.0 x 1.5 m, span 6.0 m; the ten of one design in Kepler's photographs
   ['kepler-aether', "Kepler AETHER (tranche 1)", 'dimensions', 0, '1fzi 1 1 1 1 1 1 1 1 1'],
   // GCAT: maker KEPLER/UTIAS SFL, bus Aether, 'Box + 2 pan', 125 kg, 0.5 m, span 2.0 m: an earlier, different craft from AETHER-3 to -12
   ['kepler-aether-2', "Kepler AETHER-2 (pathfinder)", 'dimensions', 0, '18zf'],
-  // SpaceQuest's 25 cm cubes; eoPortal and SpaceQuest show AprizeSat 3 to 10 as one design; GCAT 11-14 kg. AprizeSat 1 and 2 (2004) are left out: no picture of them
+  // SpaceQuest's 25 cm cubes; SpaceQuest and Wikipedia show AprizeSat 3 to 10 as one design; GCAT 11-14 kg. AprizeSat 1 and 2 (2004) are left out: no picture of them
   ['aprizesat', "AprizeSat", 'dimensions', 0, 'lau 6 ky 6 5n4 2 1mi 1 193 9 gh 1'],
   // the ten Lockheed Martin Tranche 0 Transport Layer satellites on Terran Orbital buses, launched together on 2 Sep 2023 (2023-133); GCAT 300 kg, 1.0 m
   ['sda-t0-lockheed', "SDA Tranche 0 Transport (Lockheed Martin)", 'renders', 0, '18kc 2 3 2 1 1 1 1 1 1'],

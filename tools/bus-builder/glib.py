@@ -7,7 +7,7 @@ width across). A bus here is a few dozen calls: `body`, `wing`, `reflector`, `ho
 which sizes and how many.
 
 WHAT IS PUBLISHED AND WHAT IS READ OFF PICTURES. Every bus module carries its own head note: the sizes it takes from McDowell's GCAT (CC BY 4.0),
-from the makers' and Wikipedia's pages, and the layout it reads off the maker's renders (Gunter's Space Page, looked at only: renders, not
+from the makers' and Wikipedia's pages, and the layout it reads off the maker's renders (all rights reserved, looked at only: renders, not
 photographs of flight hardware, which do not exist for craft that fly 36 000 km out). Nothing here is traced from a picture and no
 picture is in a file; where a size is not published it is ours and the head note says so.
 

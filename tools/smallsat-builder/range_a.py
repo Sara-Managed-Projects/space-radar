@@ -10,7 +10,7 @@ WHAT MAKES IT RANGE (written down before building, read off the operator's missi
 Pictures and facts, looked at only (nothing traced, nothing shipped): the RANGE mission illustration 'Courtesy of Georgia Institute of
 Technology' on the ILRS mission page (https://ilrs.gsfc.nasa.gov/missions/satellite_missions/future_missions/rng1_general.html, read
 2026-12-22: five retroreflectors a craft, four 'Nadir Canted Pyramid', one 'Nadir Canted on Flip-Out Mount'; GPS; 1550 nm intersatellite laser);
-B. Gunter and J. Griffiths, 'Precise orbit determination of the Ranging And Nanosatellite Guidance Experiment (RANGE)', abstract, 21st
+J. Griffiths et al., 'Precise orbit determination of the Ranging And Nanosatellite Guidance Experiment (RANGE)', abstract, 21st
 International Workshop on Laser Ranging, 2018 (https://ilrs.cddis.eosdis.nasa.gov/lw21/docs/2018/abstracts/03_abstract_Griffiths.pdf: 'twin 1.5U
 satellites', 'four retroreflectors on the nadir-facing panel, as well as a pop-out retroreflector').
 Sizes: 1.5U is 100 x 100 x 170.25 mm (CubeSat Design Specification rev. 14.1); GCAT (planet4589.org, read 2026-12-22): 2 kg, 'Cubesat 1.5U',

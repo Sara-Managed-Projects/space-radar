@@ -735,7 +735,7 @@ sources:
     outputs: [ocean-temperature.json]
     attribution: "Sea temperature: NOAA NCEI OISST v2.1, through NOAA CoastWatch West Coast ERDDAP"
     licence: "May be used and redistributed for free, not for legal use (the dataset's own licence attribute, read 2026-10-12); NCEI asks to be cited"
-    terms_url: https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc:C01606/html
+    terms_url: https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C01606
     terms_recorded: 2026-10-12
     publisher: NOAA CoastWatch
 

@@ -8,7 +8,7 @@ the middle of the 4.0 m length.
 PUBLISHED: GCAT (J. McDowell): 14F166A No.1, ISS Reshetnev with TsNIIKhM, 3200 kg, 4.0 m long, 2.0 m across, shape "Flared cyl",
 geostationary; the subsatellite 200 kg, a 0.5 m box. The Space Review (article 5138): launched into a highly elliptical orbit, the
 subsatellite (Object D) released on 26 June 2025 and registered as COSMOS 2590, circularising toward GEO; suspected a Nivelir
-inspector with counterspace capability. Gunter's Space Page has no picture.
+inspector with counterspace capability. No open or operator page has a picture.
 READ OFF PICTURES: none; no image of COSMOS 2589 or any 14F166 craft was found.
 OURS (everything about the look): a 1.6 m twelve-sided drum carrying body-mounted cells (GCAT lists no wings), flaring to the
 cited 2.0 m over the aft 1.0 m in gold blanket; the sensor end (optical head in a sunshade, a laser rangefinder, two small steerable

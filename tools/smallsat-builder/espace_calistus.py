@@ -14,7 +14,7 @@ Sizes (all GCAT, planet4589.org satcat.tsv, read 22 Dec 2026): mass 30 kg ('?' f
 0.4 m; span 2.0 m ('?' flag); shape 'Box+ pan'; bus 'Calistus', maker and owner ESPACE, state RW. The mission purpose (IoT
 technology demonstration) is the MBIE summary's title line as quoted in search results and the launch coverage (NASASpaceFlight forum,
 nextspaceflight.com, Space Launch Now / Launch Library 2).
-Sources NOT used, by rule: space.skyrocket.de, eoPortal.
+Sources NOT used, by rule: the closed sites scripts/model_licence.py lists.
 
 WHAT MAKES IT CALISTUS (as far as published numbers go):
   1. a small box, 0.6 m long and 0.4 m wide (GCAT), long axis toward the Earth;

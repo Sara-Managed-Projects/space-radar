@@ -9,7 +9,7 @@ Photographs, looked at only, all on Wikimedia Commons under CC BY-SA 4.0 (they a
 Earth end), 'Maquette satellite Kineis IAC 2022 01.jpg' (CLS's model, face-on) and '... 02.jpg' (Hemeria's model, from the other side), and 'Kinéis sat.jpg' (the flight units of one launch in a
 clean room, panels folded). Sizes: the body 450 x 260 x 240 mm without appendages is the external volume of the operator's orbital-debris assessment in its FCC filing (SAT-PDR-20191011-00113,
 a pre-launch figure); 1.6 m across the six panels is the operator's own press release of 18 March 2025 ('140 x 160', read as centimetres: it also says six panels in two wings and a 16U volume);
-the mass is 28 kg there and about 30 kg at CNES and Gunter's Space Page. WHAT IS OURS: the panel length (0.40 m, from the folded panels of the flight photograph, which cover 0.88 of the body;
+the mass is 28 kg there and about 30 kg at CNES. WHAT IS OURS: the panel length (0.40 m, from the folded panels of the flight photograph, which cover 0.88 of the body;
 the two models' panels are shorter, about 0.29 m), the cell count, the helix's length (0.66 m: its stowed drum is a quarter of that in the flight photograph, and the press release says the
 antenna is stowed at a quarter of its length) and radius, the rods' count (four long, two short, as the two model photographs show) and lengths, the ring's size and the foil's wrinkles.
 Metres, the app's axes for a satellite: the long axis is Z with the Earth end (helix, rods) on +Z, the panels come out of the +/-X faces, cells and the ring face +Y.
