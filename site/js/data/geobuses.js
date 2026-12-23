@@ -307,7 +307,7 @@ export const GEO_BUS_NORADS = {
 "i-2k:gcat": [
 40880
 ],
-"i-2k:gunter": [
+"i-2k:wikipedia": [
 100607
 ],
 "i-3k": [

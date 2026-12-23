@@ -4,7 +4,7 @@
 Release 2.0.0 (batch m2-buses; forge #117). realModelFor() (scene/realmodels.js) draws a geostationary satellite whose bus is the SSL-1300 as NASA's SSL-1300 model, and every
 other geostationary satellite as the SSL-1300 STAND-IN; a satellite whose row names another bus keeps the stand-in and its card says which bus it is and whose word that is
 ("Bus: Eurostar E3000 (GCAT). Drawn with a stand-in bus."). The browser never parses YAML, so this is the table it reads: `GEO_BUS_NORADS` = `{key: [catalogue numbers]}` where
-the key is a DRAWN bus's id (a family with a `file`) or `<bus id>:<source>` for a held one, the source being the best of the row's citations (gcat, then gunter, wikipedia, wikidata),
+the key is a DRAWN bus's id (a family with a `file`) or `<bus id>:<source>` for a held one, the source being the best of the row's citations (gcat, then wikipedia, wikidata, operator),
 and `GEO_BUS_LABELS` = `{bus id: the name a card prints}`. A satellite's name never decides: the key is its catalogue number.
 
 Run:  python3 scripts/gen_geo_buses_js.py           # write it
@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _genmirror import Mirror  # noqa: E402
 
-PREFERENCE = ("gcat", "gunter", "wikipedia", "wikidata")
+PREFERENCE = ("gcat", "wikipedia", "wikidata", "operator")
 
 
 def render(doc: dict) -> list:
