@@ -2,8 +2,8 @@
 
 Metres, the app's axes, kept from the first build: +Z the antenna face (the Earth), +X the wing axis, +Y the side the cells face.
 
-PUBLISHED (cited in the registry row, unchanged): the body 2.1 x 2.0 x 2.1 m and the span 11.4 m, the same for IIR and IIR-M (eoPortal's
-table); the UHF crosslink between craft (eoPortal); eight helices in a circle round four (Lockheed Martin's words for the legacy panel).
+PUBLISHED (cited in the registry row, unchanged): the AS-4000 bus (Wikipedia); the body 2.1 x 2.0 x 2.1 m and the span 11.4 m, the same for
+IIR and IIR-M, are ours, kept (their source is dropped); eight helices in a circle round four (Lockheed Martin's words for the legacy panel).
 READ OFF PICTURES, LOOKED AT ONLY (US Air Force paintings of IIR and IIR-M, public domain, on Wikimedia Commons: 'GPS-IIR', 'GPS-IIRM'):
 a box in rumpled copper blanket, its panels taped, with silver radiator windows on the two faces the wings do not stand on;
 the helices under the box, the outer ones fat and banded red and white; an apogee nozzle on the far side; two lattice antennas (a grid of

@@ -3,8 +3,8 @@
 Metres, the app's axes, kept from the first build: the antenna's face to +Z (the Earth), its length along X, the solar panels' cells
 to +Y.
 
-PUBLISHED (cited in the registry row, unchanged): the antenna 3.2 x 0.4 m in five elements, the middle one fixed to the body and two
-folding out to each side; the craft 85 kg and 70 x 60 cm in launch configuration (eoPortal, ESA).
+PUBLISHED (cited in the registry row, unchanged): the antenna 3.2 x 0.4 m; the craft 85 kg and 70 x 60 cm (ESA). Ours, kept (their source is
+dropped): the five elements, the middle one fixed to the body and two folding out to each side.
 READ OFF PICTURES, LOOKED AT ONLY (share-alike, in no file): two renders of the current craft published by the Netherlands' Ministry of
 Defence (Defensie Nederland, CC BY-SA 4.0, Wikimedia Commons): the antenna a long bare-aluminium slab of five panels with hinge seams,
 on its back a row of five dark solar panels of six cells each in thin frames, leaning back from the slab, the gold-wrapped bus behind

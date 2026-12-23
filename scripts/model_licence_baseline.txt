@@ -5,37 +5,6 @@
 # The two counts are ceilings that only fall, the same way: lower them when cites are replaced.
 #   geo-buses.yaml "by": "gunter" cites: 140
 #   rockets.yaml non-open mentions: 1
-nustar
-noaa21
-seasat
-lageos
-ajisai
-swot
-nisar
-ixpe
-pace
-starlink-v1
-umbra
-iceye
-gps-iir
-gps-iif
-gps-iii
-galileo-foc
-michibiki
-qzs-1r
-qzs-3
-irnss
-saocom
-strix
-terrasar-x
-xmm-newton
-metop
-envisat
-ers-1
-sentinel-1
-sentinel-2
-sentinel-3
-sentinel-5p
 cryosat-2
 smos
 alos-2
