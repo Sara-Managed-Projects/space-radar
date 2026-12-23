@@ -111,7 +111,7 @@ for (const n of [43161, 43872, 58507, 68690, 64093, 66411, 69102, 101554, 101691
   const got = rb(n, 'ANY NAME');
   check(got && got.file === 'kick-large-form.glb' && got.generic && got.made === 'form' && /form/.test(got.name || ''), `${n}, a Chinese solid launcher's upper stage, wears the large kick form as a form: ${JSON.stringify(got)}`);
 }
-for (const [f, n] of [['kick-small-form', 44], ['kick-large-form', 33]]) {
+for (const [f, n] of [['kick-small-form', 43], ['kick-large-form', 33]]) { // layers-20 moved the Waxwing (5581) to its own file
   const all = STAGES.filter(([id]) => id === f).flatMap(([, , , , packed]) => unpackNorads(packed));
   check(all.length === n, `${f}: ${n} numbers on its lists, found ${all.length}`);
   check((rowOf(`${f}.glb`) || '').includes(`a NORAD list of the ${n} in orbit`), `${f}: its row counts ${n}`);
