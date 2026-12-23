@@ -11,7 +11,7 @@ WHAT MAKES IT HEAD-1 (written down before building, and read off the operator's 
 Pictures, looked at only (HEAD Aerospace, all rights reserved; nothing traced, nothing shipped): the CAD view of the deployed craft on
 slide 10 and the booth photograph (IAC 2016, the 1:1 model) on slide 2 of 'HEAD-1 satellite providing in-orbit operational data for
 maritime services' (Kammy Brun, HEAD Aerospace, UN/South Africa Symposium, Stellenbosch, 12 Dec 2017, unoosa.org); the 'HEAD-1
-Powerful micro-satellite for AIS' render on slide 16 there; and the render on Gunter's Space Page (head-1__1.jpg, from HEAD).
+Powerful micro-satellite for AIS' render on slide 16 there.
 Sizes: 876 x 410 x 436 mm, 45 kg and 'two wings, 0.96 m2' are the operator's specification table on slide 10 (read 21 Dec 2026).
 WHAT IS OURS: which 876 mm face is which (we take 876 along Y, 410 between the wing faces along X, 436 toward the Earth along Z, as the
 CAD view reads), the panels' 0.47 x 0.51 m (0.96 m2 over four, near-square as the CAD shows) and so the 2.5 m span (GCAT's 2.0 m is a

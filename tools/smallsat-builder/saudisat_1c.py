@@ -8,8 +8,8 @@ WHAT MAKES IT SAUDISAT 1C / SO-50 (written down before building, read off the ph
   5. bright aluminium corner edges and a plain bottom with a separation interface.
 Photographs, looked at only (not shipped, nothing traced): 'SaudiSat1C-others-lab.jpg' (the flight unit beside UniSat-2, LatinSat and Rubin-2 on the Dnepr adapter, Dec 2002,
 qsl.net/eb3fym/fotos/SaudiSat1C-others-lab.jpg from the page www.qsl.net/eb3fym/so-50cast.htm, no licence stated); AMSAT's SO-50 drawing (www.amsat.org/so-50/, so-50.gif:
-a cube with cells and one whip, no licence stated); Gunter's Space Page photos of the sister craft SaudiSat 1A and 1B (space.skyrocket.de/doc_sdat/saudisat-1.htm).
-Sizes: 'Configuration: 23 cm cube', 10 kg (Gunter's Space Page, SaudiSat 1a, 1b, 1c, read 2026-12-21); GCAT (J. McDowell, 2026-12-20) gives 15 kg and about 0.2 m. The antennas:
+a cube with cells and one whip, no licence stated); both all rights reserved in effect, looked at only.
+Sizes: 'a cube with a side of 23 cm', 'Weight: 10 kg' (cq.sk, 'SO-50 is eleven years old', 2020, read 2026-12-23); 10 kg (Wikipedia, Saudi-OSCAR 50); GCAT (J. McDowell, 2026-12-20) gives 15 kg and about 0.2 m. The antennas:
 'a single element quarter wave whip on top of the spacecraft' (VHF) and 'a quarter wave antenna element on the bottom' (UHF) (KACST's letter to AMSAT-NA, Dec 2002, quoted at
 qsl.net/eb3fym/so-50cast.htm); 'mounted in the bottom corner ... canted at 45 degrees inward' (Wikipedia, Saudi-OSCAR 50). Quarter waves: 145.85 MHz -> 0.51 m, 436.8 MHz -> 0.17 m.
 WHAT IS OURS: the cell counts (12 x 5 per panel), the deck gear's sizes and places (read off one photograph from above), the mast's length (0.22 m), the corner whips' lean (25 degrees)

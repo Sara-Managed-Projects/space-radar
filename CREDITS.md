@@ -1451,7 +1451,7 @@ were only looked at are recorded in the registry and are not reproduced anywhere
 - `saturn-v.glb`: 3D model: NASA/Michael D. Carbajal; split into stages and finished by Space Radar (public domain)
 - `satvu-hotsat.glb`: 3D model: built by Space Radar from published dimensions and public references (pictures looked at only) (MIT or CC BY 4.0 (Space Radar))
 - `saudicomsat.glb`: 3D model: built by Space Radar from published dimensions and public references (pictures looked at only) (MIT or CC BY 4.0 (Space Radar))
-- `saudisat-1c.glb`: 3D model: built by Space Radar from published dimensions and public references (pictures looked at only) (MIT or CC BY 4.0 (Space Radar))
+- `saudisat-1c.glb`: 3D model: built by Space Radar from published dimensions and public references (pictures looked at only) (MIT or CC BY 4.0 (Space Radar)). Sources: Wikipedia contributors (CC BY-SA 4.0), https://en.wikipedia.org/wiki/Saudi-OSCAR_50
 - `saudisat-2.glb`: 3D model: built by Space Radar from published dimensions and public references (pictures looked at only) (MIT or CC BY 4.0 (Space Radar))
 - `saudisat-3.glb`: 3D model: built by Space Radar from published dimensions and public references (pictures looked at only) (MIT or CC BY 4.0 (Space Radar))
 - `saudisat-4.glb`: 3D model: built by Space Radar from published dimensions and public references (pictures looked at only) (MIT or CC BY 4.0 (Space Radar))

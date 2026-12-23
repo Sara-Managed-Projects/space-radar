@@ -1,7 +1,7 @@
 """GNOMES (PlanetiQ's GNSS radio-occultation weather microsatellites, first generation: GNOMES-1 to -5, 2020-2024, built by Blue Canyon
 Technologies on its XSat/XB microsat bus, 30 to 41 kg), on the part library of tools/stage-builder/lib.py.
 
-WHAT MAKES IT GNOMES (written down before building, read off the operator's render and its flight photograph):
+WHAT MAKES IT GNOMES (written down before building, read off the operator's flight photograph and video frame; re-cited 23 Dec 2026):
   1. a squat box of bare, polished aluminium, wider than it is tall, with an orange (Kapton-taped) top face carrying the grey ring of
      an 8-inch Lightband separation system;
   2. at the two narrow ends, two tall upright Pyxis radio-occultation antenna boards, parallel to the end faces, longer than the box is
@@ -11,16 +11,16 @@ WHAT MAKES IT GNOMES (written down before building, read off the operator's rend
      around a grey bare strip with two hold-down bolts;
   4. small parts on the front face: two red-wrapped sensor boxes, a round green GPS (orbit) patch, a dark 2 x 2 window, blue sun
      sensors; a pink box at the top of one end, a yellow cylinder under the panel's hinge, teal hinge knuckles.
-References, looked at only (nothing traced or shipped): PlanetiQ's artist's rendition of GNOMES-1 in orbit (eoPortal 'GNOMES' page,
-figure 2, credit PlanetiQ; the same render is on Gunter's Space Page, planetiq__3.jpg); PlanetiQ's photograph of a flight unit hanging
+References, looked at only (nothing traced or shipped): PlanetiQ's photograph of a flight unit hanging
 from its lifting fixture over the Lightband, panels stowed (planetiq.com/wp-content/uploads/2025/09/rsz_2planetiq_satellite.jpg); a
 PlanetiQ video frame of a GNOMES drifting away after deployment with its dark solar panel open (planetiq.com, poster-image.jpg).
 Sizes: no published dimensions. 30 kg and 'Box + 2 pan', 0.3 x 0.3 m, span 0.6 m (GCAT, McDowell); 40 kg at launch, an 8-inch
 Lightband and a single solar panel plus 'science antennas' that deploy (PlanetiQ's GNOMES-3 orbital-debris assessment at the FCC,
-read through a search summary only: fcc.report blocks direct fetches); 130 W array (Redwire contract, eoPortal). The box (0.44 x 0.30
+read through a search summary only: fcc.report blocks direct fetches); a 130-watt array (Redwire's contract release, rdw.com, 2021). The box (0.44 x 0.30
 x 0.28 m) and the antenna boards' length (0.42 m) are measured off the flight photograph against the Lightband taken as 0.28 m across.
-WHAT IS OURS: the box's depth (0.30, from the render's top face), the solar panel's size (0.70 x 0.62 m, about 0.43 m2 = 130 W at
-about 300 W/m2) and its 40 degree lean, the antenna boards' width (0.13 m, from the render's 2 x 8 patch grid) and which way each sits
+WHAT IS OURS: the box's depth (0.30 m, GCAT's 0.3 m), the solar panel's size (0.70 x 0.62 m, about 0.43 m2 = 130 W at
+about 300 W/m2) and its 40 degree lean, the antenna boards' width (0.13 m) and their 2 x 8 patch grid, the panel's bare strip and the small parts' colours (first read off
+an operator render this project no longer cites, and kept as ours: the flight photograph shows the boards edge-on) and which way each sits
 across the end, the cell count, every small part's size and place, and the Earth direction (the ring face taken as the zenith face).
 Metres, the app's axes: the box's long axis is X with the antenna boards on the +/-X ends (their patches face +/-X), the ring face on
 -Z (the zenith), the Earth face (X- and S-band patches) on +Z, the solar panel's cells face +Y, tilted 40 degrees toward -Z.

@@ -5,14 +5,3 @@
 # The two counts are ceilings that only fall, the same way: lower them when cites are replaced.
 #   geo-buses.yaml "by": "gunter" cites: 0
 #   rockets.yaml non-open mentions: 0
-cubesat-8u
-cubesat-8u-wings
-cubesat-8u-1pan
-cubesat-8u-4pan
-iride-eaglet
-yam-arrow
-yam-leostella
-saudicomsat
-saudisat-1c
-head-1
-gnomes
