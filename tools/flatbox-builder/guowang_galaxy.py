@@ -1,7 +1,8 @@
 """Guowang Type 3, built by Galaxy Space (Yinhe Hangtian, Beijing): AN ILLUSTRATIVE FORM-FACTOR MODEL (internal #173; see guowang.py).
 
-PUBLISHED: nothing of the craft. Gunter's Space Page (hwd-07.htm, read 2026-12-21): Type 3 is built by Galaxy Space; the first nine
-launched on 4 August 2025 on a Long March 12; by December 2026, 72 on eight Long March 12 launches.
+PUBLISHED: nothing of the craft. McDowell's GCAT (CC BY 4.0, read 2026-12-22): Galaxy Space (bus Xingwang Y) built the
+nine launched on 4 August 2025 on a Long March 12 and the nine of 19 January 2026; the route gives Type 3 eight Long March 12 launches
+to December 2026 (Wikipedia's Guowang lists them), not all of them in GCAT yet.
 THE FORM: Galaxy Space's own published kind of satellite. Its flat-panel design lets 'dozens of satellites be stacked on top of each
 other like tablet personal computers', and 'each stackable satellite can carry a flexible solar wing' (Xinhua, 2022-12-23); its
 Lingxi-03 (2023) was the first in China with a flexible wing, 'about 9 meters long and over 2.5 meters wide when working in orbit',

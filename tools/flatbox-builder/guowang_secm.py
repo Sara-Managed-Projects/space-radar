@@ -1,8 +1,9 @@
 """Guowang Type 2, built by SECM (the Shanghai Engineering Center for Microsatellites of the Innovation Academy for Microsatellites, CAS):
 AN ILLUSTRATIVE FORM-FACTOR MODEL (internal #173; see guowang.py).
 
-PUBLISHED: nothing of the craft. Gunter's Space Page (hwd-04.htm, read 2026-12-21): Type 2 is built by SECM; the first five launched on
-5 June 2025 on a Long March 6A; by April 2026, 51 on seven launches of Long March 6A, 8A and 12.
+PUBLISHED: nothing of the craft. McDowell's GCAT (CC BY 4.0, read 2026-12-22): Type 2 is built by SECM (bus Xingwang S);
+the first five launched in June 2025 on a Long March 6A; by April 2026, 51 on seven launches of Long March 6A, 8A and 12 (GCAT;
+Wikipedia's Guowang).
 THE FORM: SECM also builds Qianfan's flat-panel satellites, whose layout its animation shows (tools/flatbox-builder/qianfan.py: a long
 plate, units on its Earth face, dishes at one end, one wing at the other). This file is that flat-panel kind, larger (five to a
 Long March 6A against Qianfan's eighteen), with phased-array faces: the kind of satellite SECM builds, not this craft's look.

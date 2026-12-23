@@ -6,9 +6,9 @@ is NOT on; there are no wings, the cells are on the four sides.
 
 PUBLISHED: the experimental craft about 150 kg, 90 x 70 x 140 cm (RussianSpaceWeb's comparison table, russianspaceweb.com/emka.html,
 from a 2015 VNIIEM presentation); the optical module's carbon body by SKTB Plastik 1 276 x 405 x 721 mm with the camera's round
-hood at one end (same page); three-axis control on flywheels, OKB Fakel K50-10.5 hydrazine thrusters (same page); the camera by
-OAO Peleng, 0.9 m resolution (Gunter's Space Page, space.skyrocket.de/doc_sdat/emka.htm). The later EO-MKA / OO-MKA are listed at
-about 520 kg (Gunter, doc_sdat/oo-mka.htm; GCAT, with doubt), and no picture of them is published.
+hood at one end (same page); three-axis control on flywheels, OKB Fakel K50-10.5 hydrazine thrusters (same page); GCAT (J. McDowell,
+CC BY 4.0) lists VNIIEM's EMKA and OO-MKA craft at 500 to 520 kg and 3.0 x 1.3 m, with doubt; no picture of the later craft is
+published.
 READ OFF PICTURES, LOOKED AT ONLY (in no file): VNIIEM's small render of the craft ("a possible depiction of the Zvezda (EMKA)
 satellite", on RussianSpaceWeb): a box with dark-blue cells on its faces, yellow edges and yellow corner plates, a light window in
 one long face, a dark round camera end with teal antennas beside it, and cream star-tracker heads with small whips at the other end;

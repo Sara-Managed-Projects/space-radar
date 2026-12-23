@@ -1,10 +1,10 @@
 """Guowang (China SatNet's national constellation; the catalogue's HULIANWANG DIGUI): the parts the three makers' ILLUSTRATIVE forms share
 (internal #173).
 
-WHY ILLUSTRATIVE. Nobody has published a picture, a drawing or a size of any Guowang satellite. Gunter's Space Page sorts the launches
-by maker (read 2026-12-21): Type 1 built by CAST (hwd-01.htm), Type 2 by SECM of the Innovation Academy for Microsatellites of the
-Chinese Academy of Sciences (hwd-04.htm), Type 3 by Galaxy Space (Yinhe Hangtian; hwd-07.htm), and says 'Public sources do not provide
-details on how their respective designs differ.' So each file here is an honest FORM-FACTOR model of its maker's published kind of
+WHY ILLUSTRATIVE. Nobody has published a picture, a drawing or a size of any Guowang satellite. McDowell's GCAT (CC BY 4.0, read
+2026-12-22) names each listed launch's maker and bus: Type 1 built by CAST (Xingwang C or CL), Type 2 by SECM of the Innovation Academy
+for Microsatellites of the Chinese Academy of Sciences (Xingwang S), Type 3 by Galaxy Space (Yinhe Hangtian; Xingwang Y), with one
+placeholder size for all (3.0 x 1.0 m, 10 m span); Wikipedia's Guowang lists the launches and rockets. So each file here is an honest FORM-FACTOR model of its maker's published kind of
 broadband satellite, the registry row is `kind: illustrative`, the route is `generic` (the card: 'the kind of thing, not this exact
 one') and nothing in it is offered as the craft's look:
   guowang_cast.py    Type 1: a box bus with two wings (tracking sites' unsourced 'about 3 m by 1 m, 10 m across the arrays');

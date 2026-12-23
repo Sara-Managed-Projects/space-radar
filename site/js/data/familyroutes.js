@@ -142,7 +142,7 @@ export const FAMILIES = [
   ['milstar-2', 'Milstar Block II', 'dimensions', 0, 'km3 cl f3'],
   // models-milcom-6: GCAT DSCS III B13, B11, A3, B6 (one design, drawn alike: the flown craft all wear the white lens shields)
   ['dscs-3', 'DSCS III', 'dimensions', 0, 'jaz 178 v0 54'],
-  // models-milcom-6: GCAT and Gunter: GSSAP 4, 5, 6 (Orbital ATK / Northrop Grumman GEOStar-1); 41745 is USA 271, 51280/51281 USA 324/325
+  // models-milcom-6: GCAT: GSSAP 4, 5, 6 (Orbital ATK / Northrop Grumman GEOStar-1); 41745 is USA 271, 51280/51281 USA 324/325
   ['gssap', 'GSSAP', 'renders', 0, 'w7l 7cv 1'],
   // models-milcom-6: Telesat's Phase 1 LEO test satellite (SSTL-42), CelesTrak 'LEO 1 (LEO VANTAGE 1)'
   ['telesat-leo-vantage-1', 'Telesat LEO Vantage 1', 'dimensions', 0, 'x9l'],
@@ -150,7 +150,7 @@ export const FAMILIES = [
   ['telesat-leo-3', 'Telesat LEO 3', 'dimensions', 0, '18a8'],
   // models-milcom-6: Impulse Space Mira, the fixed-array form: CelesTrak 'LEO EXPRESS 1' and '2' (Impulse's mission pages)
   ['impulse-mira', 'Impulse Space Mira', 'dimensions', 0, '18zh 3dg'],
-  // models-milcom-6: Impulse Space Mira, the upgraded form with deployable wings: 'LEO EXPRESS 3' and '4' (Impulse's upgrade page; Gunter lists 3 and 4 together)
+  // models-milcom-6: Impulse Space Mira, the upgraded form with deployable wings: 'LEO EXPRESS 3' and '4' (Impulse's upgrade page)
   ['impulse-mira-2', 'Impulse Space Mira (upgraded)', 'renders', 0, '1fgf qkc'],
   // GCAT maker SAST or SISE (TJS-3 CAST), 3,000-6,000 kg, 5.0 x 2.5 m (4.0 m for TJS-22, SJ-31), 20-30 m span; no picture of any
   ['sast-geo-form', 'a SAST geostationary satellite (SAST-5000 class)', 'form', 1, 'xuq 41l 5z 6ui 3js 9t 6o 3j b4 2d6 8o 1hp 9b 2w'],

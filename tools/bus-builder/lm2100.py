@@ -1,11 +1,11 @@
 """Lockheed Martin LM 2100 (the A2100 modernised; 'A2100TR' in GCAT): the geostationary satellites of the catalogue whose bus the sources name as an LM 2100 or A2100TR
-(registry/geo-buses.yaml, bus `lm2100`: Arabsat-6A and JCSAT-17 by Gunter's Space Page, 'Configuration: LM-2100'; Hellas Sat 4 by GCAT, 'A2100TR'), drawn in
+(registry/geo-buses.yaml, bus `lm2100`: Arabsat-6A, JCSAT-17 and Hellas Sat 4; GCAT names Hellas Sat 4's bus 'A2100TR'), drawn in
 models/highorbit (2026-12-22) as an ILLUSTRATIVE FAMILY FORM (generic, no `made`).
 
 Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y east-west (the side the cells face).
 
 WHAT IS PUBLISHED, AND USED AS THE SIZE: McDowell's GCAT (CC BY 4.0, satcat.tsv of 2026-12-20): 'Length' 3.9 to 8.0 m, 'Diameter' 2.4 to 4.3 m, 'Span' 25.0 to 30.8 m,
-launch mass 5 860 to 6 500 kg: the LARGE member. Gunter's Space Page (Arabsat 6A): '2 deployable solar arrays'. Drawn: a box 2.5 x 2.8 x 5.0 m, 6.2 m with the deck tower;
+launch mass 5 860 to 6 500 kg: the LARGE member. GCAT's shape for Arabsat 6A: 'Box + 2 panels'. Drawn: a box 2.5 x 2.8 x 5.0 m, 6.2 m with the deck tower;
 30.0 m over the wings.
 WHAT IS A FORM, NOT A PICTURE: a tall box in silver blanket with silvered radiators north and south, one large and one smaller deployed reflector off each of the east and
 west walls, a deck tower with a reflector, and two broad wings of four panels on stand-off struts. No photograph of flight hardware under a free licence was found; the
