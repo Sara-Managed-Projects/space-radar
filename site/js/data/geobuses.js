@@ -571,7 +571,7 @@ export const GEO_BUS_DRAWN = {
 "a2100ax": {
 "file": "bus-a2100ax.glb",
 "name": "a Lockheed Martin A2100AX satellite",
-"made": "renders"
+"made": "dimensions"
 },
 "geostar-2": {
 "file": "bus-geostar-2.glb",
