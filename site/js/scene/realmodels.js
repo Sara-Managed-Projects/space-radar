@@ -249,8 +249,9 @@ export function fillFamilyRoutes(table) {
     for (const n of unpackNorads(packed)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, n)) REAL_MODELS.norad[n] = entry;
     if (!stage && prefix) familyByName.push([prefix, launches ? new Set(launches.split(' ')) : null, entry]);
   }
-  // layers-12: a Launch Library pad (layer ground-sites, id `pad-ll2-<its LL2 id>`) with a file of its own (data/familyroutes.js PADS)
-  for (const [f, n, displayName, name, spanM, spans] of table.PADS || []) REAL_MODELS.bySite['pad-ll2-' + n] = { file: f + '.glb', colour: 'site', displayName, name, made: 'dimensions', spanM, arrive: { elevationDeg: 18, fromDeg: 200, spans } };
+  // layers-12: a Launch Library pad (layer ground-sites, id `pad-ll2-<its LL2 id>`) with a file of its own (data/familyroutes.js PADS);
+  // layers-21: the row's seventh field says how it is made (`made`, and `generic` for a pad drawn as the kind of thing)
+  for (const [f, n, displayName, name, spanM, spans, o] of table.PADS || []) REAL_MODELS.bySite['pad-ll2-' + n] = { file: f + '.glb', colour: 'site', displayName, name, ...o, spanM, arrive: { elevationDeg: 18, fromDeg: 200, spans } };
   familyIn = true;
 }
 export function wantFamilyRoutes() {

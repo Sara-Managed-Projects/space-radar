@@ -24,7 +24,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | catalogues | 6 | 110 193 |
 | other_light | 4 | 4 |
 | sites | 63 | 63 |
-| real_models | 1134 | 1 134 |
+| real_models | 1152 | 1 152 |
 | model_kinds | 52 | 52 |
 | small_bodies | 22 | 22 |
 | probes | 52 | 52 |
@@ -33,7 +33,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | oddities | 8 | 8 |
 | weather | 23 | 23 |
 | layers | 40 | 40 |
-| **all** | **2101** | **112 288** |
+| **all** | **2119** | **112 306** |
 
 | class | records | renderer | honesty (default) | heroes |
 |---|---:|---|---|---|
@@ -52,7 +52,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 | [ARTIFICIAL_SATELLITE](#artificial_satellite) | 873 | `sgp4.js`, `glyphs.js`, `realmodels.js`, `models.js` | measured | - |
 | [LAUNCH_AND_ROCKET](#launch_and_rocket) | 272 | `models.js`, `ascent.js`, `realmodels.js` | illustrative | - |
 | [SPACE_PROBE](#space_probe) | 101 | `sampled.js`, `realmodels.js`, `models.js`, `glyphs.js` | measured | - |
-| [LANDING_SITE](#landing_site) | 94 | `models.js`, `realmodels.js`, `shadow.js` | measured | - |
+| [LANDING_SITE](#landing_site) | 112 | `models.js`, `realmodels.js`, `shadow.js` | measured | - |
 | [EXOPLANET](#exoplanet) | 185 | `systems.js`, `systemextras.js`, `exoface.js`, `exostage.js` | modelled | - |
 | [STAR](#star) | 66 | `stars3d.js`, `starfield.js`, `stardisc.js` | measured | - |
 | [BINARY_AND_MULTIPLE](#binary_and_multiple) | 2 | `systems.js` | modelled | - |
@@ -84,7 +84,7 @@ One row per record: `python3 scripts/coverage.py --csv`. The classes are the 38 
 
 **Unresolved records: 0.** Every record has one class.
 
-Honesty over the 2101 records: 425 measured, 987 modelled, 689 illustrative.
+Honesty over the 2119 records: 425 measured, 1003 modelled, 691 illustrative.
 
 ## The classes
 
@@ -345,9 +345,9 @@ Honesty over the 2101 records: 425 measured, 987 modelled, 689 illustrative.
 - **Measured, modelled or reconstructed:** Measured: the coordinates, each with its uncertainty in metres where stated. The lander or rover is a procedural stand-in ('the kind of thing, not this exact one'), except NASA's lunar module.
 - **Rights:** NASA, LROC and PDS works public domain; papers cited.
 - **What is missing is tracked in:** #868 (terrain height, the Apollo 15 and 17 traverses, W2-a)
-- **Records (94):**
+- **Records (112):**
   - sites (45): `apollo-11`, `apollo-14`, `apollo-16`, `apollo-17`, `change-4`, `beresheet`, `hakuto-r-1`, `luna-25`, `hakuto-r-2`, `surveyor-1`, `luna-13`, `surveyor-3`, `surveyor-5`, `surveyor-6`, `surveyor-7`, `apollo-12`, `luna-16`, `lunokhod-1`, `apollo-15`, `luna-20`, `lunokhod-2`, `luna-23`, `luna-24`, `change-3`, `yutu`, `change-5`, `chandrayaan-3`, `slim`, `im-1`, `im-2`, `change-6`, `blue-ghost-1`, `jezero`, `ingenuity`, `gale`, `elysium`, `utopia`, `viking-1`, `viking-2`, `mars-pathfinder`, `spirit`, `opportunity`, `phoenix`, `mars-3`, `huygens`
-  - real_models (46): `dsn70`, `lunar-module`, `apollo-csm`, `perseverance`, `pad`, `dsn34`, `mer`, `insight`, `viking-lander`, `ingenuity`, `curiosity`, `vikram`, `odysseus`, `blue-ghost`, `surveyor`, `surveyor-3`, `slim`, `zhurong`, `change-3`, `change-4`, `yutu`, `change-5`, `lunokhod-1`, `lunokhod-2`, `luna-16`, `mars-3`, `venera-9`, `huygens`, `luna-9`, `luna-13`, `luna-24`, `luna-23`, `venera-7`, `venera-13`, `vega`, `beagle-2`, `luna-17`, `pioneer-venus-small`, `baikonur-site-1`, `slc-40`, `lc-39a`, `slc-41`, `slc-4e`, `ela-4`, `phoenix`, `pathfinder`
+  - real_models (64): `dsn70`, `lunar-module`, `apollo-csm`, `perseverance`, `pad`, `dsn34`, `mer`, `insight`, `viking-lander`, `ingenuity`, `curiosity`, `vikram`, `odysseus`, `blue-ghost`, `surveyor`, `surveyor-3`, `slim`, `zhurong`, `change-3`, `change-4`, `yutu`, `change-5`, `lunokhod-1`, `lunokhod-2`, `luna-16`, `mars-3`, `venera-9`, `huygens`, `luna-9`, `luna-13`, `luna-24`, `luna-23`, `venera-7`, `venera-13`, `vega`, `beagle-2`, `luna-17`, `pioneer-venus-small`, `baikonur-site-1`, `slc-40`, `lc-39a`, `slc-41`, `slc-4e`, `ela-4`, `lc-39a-starship`, `slc-2w`, `lc-36`, `ela-1`, `mahia-lc-1b`, `xichang-lc-3`, `jiuquan-la-94`, `jiuquan-lm-12`, `haiyang-ship`, `wenchang-clc-2`, `tanegashima-lp-2`, `uchinoura-mu`, `kii`, `sdsc-flp`, `sdsc-slp`, `bowen-eris`, `cape-pad-form`, `wallops-pad-form`, `phoenix`, `pathfinder`
   - model_kinds (3): `site-surveyor`, `rover-generic`, `lander-generic`
 
 ### EXOPLANET
