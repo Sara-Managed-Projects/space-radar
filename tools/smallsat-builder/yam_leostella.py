@@ -1,7 +1,7 @@
 """Loft Orbital YAM, LeoStella generation (YAM-5, YAM-6, YAM-7 'VanZyl-1'): LeoStella's ESPA-class bus with Loft's payload hub on top, on the part
 library of tools/stage-builder/lib.py.
 
-WHAT MAKES IT A LEOSTELLA YAM (written down before building, read off the photograph of YAM-7 and Loft's render):
+WHAT MAKES IT A LEOSTELLA YAM (written down before building, read off Hydrosat's and Loft's renders; re-checked 23 Dec 2026):
   1. an upright box in two stacked parts: the bus below in bare, riveted aluminium, the payload hub above wrapped in crinkled gold Kapton;
   2. two tall fixed solar panels flanking the box on the +/-X sides, hinged near the bottom and leaning out at the top, white on the inside with
      copper-coloured edges, the -X panel held by a long diagonal strut;
@@ -10,15 +10,14 @@ WHAT MAKES IT A LEOSTELLA YAM (written down before building, read off the photog
   4. a white radiator strip up one side of the hub with a star tracker at its top corner;
   5. the separation ring underneath (-Y).
 References, looked at only (none is shipped, nothing is traced; copyright their owners, none under a free licence):
-  - photograph of YAM-7 (VanZyl-1) on a turntable, Gunter's Space Page 'YAM 7 / VanZyl 1' (space.skyrocket.de/img_sat/vanzyl-1__1.jpg, a small image,
-    photographer not named there): every feature above, the proportions;
-  - Loft Orbital's render of its LeoStella YAM (Hydrosat's VanZyl-1 announcement, satnews.com 19 Aug 2024, credit Hydrosat; and Gunter's 'YAM 3, 5, 6'
-    page): the canted side panel and its strut, the bus's side faces, the monopole;
+  - Loft Orbital's render of its LeoStella YAM (Hydrosat's VanZyl-1 announcement, satnews.com 19 Aug 2024, credit Hydrosat; the same render on
+    siliconluxembourg.lu): the upright box, the canted side panels and the strut, the pale crinkled radiator face, the gold blanket on the side,
+    the monopole;
   - Loft Orbital, 'YAM-6: the rise of the virtual mission' hero render (loftorbital.com, 2023): gold hub on a silver bus, panels at the sides.
 Sizes: GCAT (McDowell, satcat.tsv, read 2026-12-21): YAM-5 and YAM-6 87 kg, 1.0 x 1.0 x 1.0 m (two of the three marked uncertain); YAM-7 91 kg,
-length 0.9 m, diameter 0.7 m, span 0.9 m. Gunter's Space Page: 83 kg, fixed solar arrays, no propulsion.
+length 0.9 m, diameter 0.7 m, span 0.9 m.
 The body (0.60 x 0.88 x 0.62 m) takes GCAT's YAM-7 length and diameter; the panels' lean is set so the span comes to GCAT's 1.0 m.
-WHAT IS OURS: the split between bus and hub (0.46 / 0.42 m, read off the photograph), the panels' width and lean (12 degrees), the strut's ends, the
+WHAT IS OURS: the split between bus and hub (0.46 / 0.42 m, about half and half: the renders do not fix it), the panels' width and lean (12 degrees), the strut's ends, the
 sizes and places of the horns, patches and window, the monopole's length, the ring's size (an ESPA-class 15-inch ring), the back (-Z) face (not seen:
 plain aluminium with a radiator), and whether the +X panel also has a strut (not seen: given one).
 Metres, the app's axes for a satellite: Earth face on +Z, panels out of the +/-X faces (their cells face outward along +/-X: the panels are fixed to

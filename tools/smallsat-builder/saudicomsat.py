@@ -8,9 +8,9 @@ WHAT MAKES IT SAUDICOMSAT (written down before building, read off the photograph
   5. a plain bottom plate with a round separation interface (it sits on a silver dispenser drum, which is not the satellite).
 Photographs, looked at only (not shipped, nothing traced): the KACST talk 'Space Research at KACST' (A. Altwaijry, NOAA SWPC Space Weather Workshop 2010,
 www.swpc.noaa.gov/sites/default/files/images/u33/ALTWAIJRY%20SWW%202010.pdf): a clean-room photo of SaudiComsat 1 and 2 beside SaudiSat 2 (2004, blue cells, whips at the top corners)
-and a group photo of SaudiComsat 3-7 round SaudiSat 3 (2007, four with near-black cells and one with blue cells, top faces also carrying cells); Gunter's Space Page 'SaudiComsat 1 & 2'
-(credit University of Arizona). Sizes: 12 kg and a shape 'Box' of about 0.2 m from GCAT (J. McDowell, read 2026-12-20); the 0.2 m cube agrees with the photographs, where the cube is
-about a third of a person's shoulder width; Gunter gives 12 kg and 'based on the Saudisat 1 design'.
+and a group photo of SaudiComsat 3-7 round SaudiSat 3 (2007, four with near-black cells and one with blue cells, top faces also carrying cells); all rights reserved (KACST),
+looked at only. Sizes: 12 kg and a shape 'Box' of about 0.2 m from GCAT (J. McDowell, read 2026-12-20); the 0.2 m cube agrees with the photographs, where the cube is
+about a third of a person's shoulder width.
 WHAT IS OURS: the cell count (9 x 9: the 2004 photo shows 9-10 columns), the cell colour (a deep blue, the 2004 units and one 2007 unit; four 2007 units have near-black cells), the frame
 and rail sizes, the whips' length (0.45 m: they leave the top of the photographs) and which two corners carry them, and the bottom interface.
 Metres, the app's axes for a satellite: the whip end on +Z (which end faced Earth is not published), faces on +/-X and +/-Y.

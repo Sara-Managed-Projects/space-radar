@@ -11,7 +11,7 @@ WHAT MAKES IT EAGLET II (written down before building, and read off the pictures
   5. four long thin AIS rods standing out from the lower half of the body, and one dark flap opened sideways at the bottom.
 Pictures looked at only (none shipped, nothing traced): ESA's 'Italy's IRIDE programme prepares Eaglet II satellites' (photograph credit OHB, eight flight units stowed in their
 transport frames, 2025-09), ESA's cleanroom picture on 'Italy's IRIDE completes Eaglet II constellation' (eight units on their boxes, 2026-10), ESA's video poster 'Italy's IRIDE Eaglet II
-satellites with multispectral sensors' (OHB's render of the deployed craft over Earth, 2026-03) and the render on Gunter's Space Page (deployed, from above).
+satellites with multispectral sensors' (OHB's render of the deployed craft over Earth, 2026-03); all rights reserved (OHB / ESA), looked at only.
 Sizes: 25 kg, length 0.6 m, diameter 0.3 m, span 2.0 m are GCAT (McDowell, 2026-12-20, maker OHBI, bus Eaglet, shape 'Box+2 pan'); 25 kg and 'the size of a domestic microwave oven'
 are ESA's; the body 0.226 x 0.226 x 0.454 m is the 16U (2 x 2 x 4 U) volume of the class, which the photographs bear out (the long face is twice its width) and which with two
 panels of the body's length a side gives 2 x 0.908 + 0.226 = 2.04 m, GCAT's span. WHAT IS OURS: the cell count (5 x 9 per panel, from the stowed photographs), the traces' pattern,

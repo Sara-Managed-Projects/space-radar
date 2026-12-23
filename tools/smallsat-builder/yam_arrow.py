@@ -16,7 +16,7 @@ References, looked at only (none is shipped, nothing is traced; all copyright th
   - Loft Orbital: YAM-9 on its cart and YAM-8 in its shipping container (loftorbital.com newsroom, 2025): the same body, a grey mesh panel where EDC has gold;
   - Orbitworks / Loft Orbital: render of the Altair craft on the same Longbow bus (loftorbital.com newsroom, 2026): deployed wings and booms, the boom roots,
     the silver side faces, the payload cylinders and the antenna mast on the Earth end;
-  - EarthDaily Analytics: constellation render (spaceq.ca, 2025); Gunter's Space Page renders of YAM-8 and EarthDaily 1 (space.skyrocket.de): wing shape and span.
+  - EarthDaily Analytics: constellation render (spaceq.ca, 2025): wing shape; the span is GCAT's.
 Sizes: GCAT (McDowell, satcat.tsv, read 2026-12-21) for every ARROW YAM: 150 kg, length 1.3 m, diameter 1.0 m, span 5.0 m ('Trapezoid+2 pan').
 The body's proportions (height 0.98, wide end 1.04 x 0.84, narrow end 0.72) are read off the thermal-test photograph against GCAT's 1.0 m.
 WHAT IS OURS: the depth (0.84 m), the narrow end's width, the panel size (1.45 x 0.84 m) and boom length (from GCAT's span), the cell count, the number
