@@ -29,7 +29,7 @@ def build(wings=True):
     m.add("core", "body", BLACK, lib.box((0, 0, zc), (1.34, 1.14, 3.34)))
     quilt(m, S, "xXyY", YEL, YEL_SEAM, cushion=0.45, crinkle=0.014, seed=21, c=(0, 0, zc), label="mli")
     # the key-shaped white radiator on the -Y wall (a round head and a long stem), flush tiles 6 mm proud
-    yr = -0.6 - 0.006
+    yr = -0.6 - 0.025
     el, st = flush_field((0, yr, zc - 0.9), (1, 0, 0), (0, 0, 1), 0.7, 0.5, 2, 1, margin=0.02, gap=0.012)
     m.add("radiator", "body", WHITE, el)
     m.add("radiator-frame", "body", "#9AA1AC", st)
