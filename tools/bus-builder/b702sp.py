@@ -3,15 +3,12 @@ Eutelsat 115 West B, Eutelsat 117 West B, SES-15, SES-20, SES-21). Built in batc
 
 Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y east-west (the side the cells face).
 
-WHAT IS PUBLISHED, AND USED AS THE SIZE: Gunter's Space Page, bus page 'HS-702 / BSS-702' (read 2026-11-07), quoting Boeing: 'a van-sized spacecraft 15 ft. high and 7 ft.
-wide' (4.6 x 2.1 m) 'that weighs 4,000 lb. at launch'; all-electric, xenon ion (XIPS) thrusters for orbit raising and station-keeping, no apogee engine. McDowell's GCAT (CC BY 4.0,
+WHAT IS PUBLISHED, AND USED AS THE SIZE: Wikipedia 'Boeing 702' (CC BY-SA 4.0, read 2026-12-22): the 702SP all-electric, on XIPS. McDowell's GCAT (CC BY 4.0,
 satcat.tsv of 2026-11-07): ABS-2A, ABS-3A and Eutelsat 115 West B 4.6 x 2.1 m, span 40.0 m; Eutelsat 117 West B 4.8 x 2.1 m, 32.6 m; SES-15 6.0 x 2.0 m, 40 m; SES-20 and 21
 5.0 x 3.5 m, 30 m. Drawn: a body 2.1 x 2.1 x 3.6 m, 4.6 m with the deck antennas and the ion thrusters; 40.0 m over the wings.
 WHAT IS READ OFF PICTURES: SpaceX's public-domain (CC0) on-board photograph of ABS-3A and Eutelsat 115 West B separating (Wikimedia Commons 'ABS-EUTELSAT Separation
-(16788442562).jpg', looked at only: a compact box in silver blanket, the dual-launch adapter ring on its aft end); Boeing's renders on Gunter's Space Page (ABS-2A, ABS-3A,
-Eutelsat 115 West B, Eutelsat 117 West B; looked at only), which agree with one another: a small box, very long narrow wings of six panels with red hinge and harness lines,
-and FOUR REFLECTORS IN AN X on long splayed arms, two off the east wall and two off the west, well clear of the body.
-WHAT IS OURS (ESTIMATED): the reflectors' 2.2 m, their arms (2.0 m) and tilts; six panels of 2.2 x 2.65 m a wing; the 1.6 m mast; the four ion thrusters' places on the aft
+(16788442562).jpg', looked at only: a compact box in silver blanket, the dual-launch adapter ring on its aft end). The layout follows that photograph and the 702's (b702.py).
+WHAT IS OURS (ESTIMATED): the four reflectors in an X, their 2.2 m, their arms (2.0 m) and tilts; the wings' red hinge and harness lines; six panels of 2.2 x 2.65 m a wing; the 1.6 m mast; the four ion thrusters' places on the aft
 corners; the deck horns. SES-20 and SES-21 are wider (GCAT 3.5 m) and have a different payload: they wear the same file, which draws the family's common layout.
 """
 import os

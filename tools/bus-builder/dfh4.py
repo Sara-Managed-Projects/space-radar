@@ -7,8 +7,7 @@ Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y ea
 WHAT IS PUBLISHED, AND USED AS THE SIZE: McDowell's GCAT (CC BY 4.0, satcat.tsv of 2026-11-07): Zhongxing-10 and Paksat-MM1 3.6 x 2.4 m (the box), the others 5.0 x 2.5 m (with
 the stowed antennas), 'Span' 30 m for most (15.5 for two), launch mass 5 000 to 5 500 kg: a LARGE box for its span. Drawn: a box 2.4 (north-south) x 2.5 (east-west) x 3.6 m,
 5.0 m with the deck antennas; 30.0 m over the wings.
-WHAT IS READ OFF PICTURES: the render of Belintersat-1 on Wikimedia Commons ('Belintersat-1.jpg', CC BY-SA 4.0) and CAST's and CGWIC's renders on Gunter's Space Page (Alcomsat-1,
-APStar-6C, APStar-6D, APStar-9, Belintersat-1), all LOOKED AT ONLY, which agree with one another: a big box in gold blanket with white radiators north and south; TWO BIG WINGS of three
+WHAT IS READ OFF PICTURES: the render of Belintersat-1 on Wikimedia Commons ('Belintersat-1.jpg', CC BY-SA 4.0), LOOKED AT ONLY; the layout follows it: a big box in gold blanket with white radiators north and south; TWO BIG WINGS of three
 large panels each, each wing held off the box by crossing struts (an X between the drive and the first panel); one large reflector off each of the east and west walls and a smaller
 one on the Earth deck. No photograph of flight hardware under a free licence was found (Commons by every satellite's name; NASA's library), so the card says the shape is built from
 published sizes and the maker's renders.
