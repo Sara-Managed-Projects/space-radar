@@ -4,7 +4,7 @@ Metres, the app's axes, kept from the first build: the radar antenna on the Eart
 along Z, the wings along X, the cells to +Y.
 
 PUBLISHED (cited in the registry row, unchanged): 3.7 m high stowed and 9.1 m long deployed, 1315 kg (KARI's board beside the
-structural-thermal model); two wings of four panels on booms and drives, an active phased-array antenna (eoPortal).
+structural-thermal model); 1,400 kg, 2.6 m by 3.7 m (Wikipedia). The two wings of four panels are read off the pictures below.
 READ OFF PICTURES, LOOKED AT ONLY: the photograph of the structural-thermal model at the Naro Space Center (ImpMK, Wikimedia
 Commons, CC0), KARI's painting of the craft over the Earth (KOGL Type 1) and a photograph of the model in the Jeju Aerospace Museum
 (Hunini, CC BY-SA 3.0): a six-sided bus of two modules, the payload module wrapped in copper-amber blanket and the service module in

@@ -6,32 +6,9 @@
 #   geo-buses.yaml "by": "gunter" cites: 140
 #   rockets.yaml non-open mentions: 1
 proba-v
-molniya-blok-l
-wgs
-aehf
-meteosat-msg
-fengyun-2
-mtg-i
-mtg-s
-insat-3d
-gk2a
-gk2b
-meteor-m2
-midori-2
-resurs-dk1
 worldview-3
 blacksky-gen2
 hawkeye360-block1
-cbers-4
-cbers-4a
-amazonia-1
-kompsat-3
-kompsat-5
-cartosat-2
-resourcesat-2
-eos-06
-kanopus-v
-resurs-p
 spot-6-7
 beidou-3-meo
 cheops
