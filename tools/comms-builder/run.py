@@ -1,4 +1,4 @@
-"""python3 run.py <iridium|oneweb|...> [az,el ...] : build the model and write out/<id>.json and a picture out/<id>.png."""
+"""python3 run.py <oneweb|...> [az,el ...] : build the model and write out/<id>.json and a picture out/<id>.png."""
 import importlib
 import os
 import subprocess

@@ -106,15 +106,10 @@ skysat
 beidou-3-meo
 cheops
 einstein-probe
-radarsat-2
-rcm
-cosmo-skymed
-csg
 astrosat
 gosat
 microcarb
 gaofen-3
-qps-sar
 superview-neo1
 superview-neo2
 superview-neo3

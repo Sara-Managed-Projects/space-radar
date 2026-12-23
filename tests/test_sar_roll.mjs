@@ -33,11 +33,11 @@ const entries = Object.entries(R.REAL_MODELS.norad).filter(([, e]) => e.roll);
 const byName = Object.fromEntries(entries.map(([n, e]) => [e.name, e.roll]));
 check(byName['ALOS-2'] === 30, 'ALOS-2 is rolled 30 degrees (eoPortal: "pointing 30 degrees sideways when observing")');
 const csk = ['COSMO-SkyMed 1', 'COSMO-SkyMed 2', 'COSMO-SkyMed 3', 'COSMO-SkyMed 4'].map((n) => byName[n]);
-const look = Math.asin(6371 / (6371 + 619.6) * Math.sin(38 * Math.PI / 180)) * 180 / Math.PI;
-check(csk.every((x) => x === 34) && Math.round(look) === 34, `COSMO-SkyMed is rolled 34 degrees: asin(6371 / (6371 + 619.6) x sin 38) = ${look.toFixed(2)}`);
+const look = Math.asin(6371 / (6371 + 619) * Math.sin(38 * Math.PI / 180)) * 180 / Math.PI;
+check(csk.every((x) => x === 34) && Math.round(look) === 34, `COSMO-SkyMed is rolled 34 degrees: asin(6371 / (6371 + 619) x sin 38) = ${look.toFixed(2)}`);
 check(entries.every(([, e]) => e.roll > 0 && e.roll <= 40), 'no roll is over 40 degrees or negative');
 const src = readFileSync(join(ROOT, 'site/js/scene/realmodels.js'), 'utf8');
-check(/ROLL \(internal #78\): eoPortal's ALOS-2 page/.test(src) && /ROLL \(internal #78\): eoPortal's COSMO-SkyMed page/.test(src), 'each roll has its page and its wording beside it');
+check(/ROLL \(internal #78\): eoPortal's ALOS-2 page/.test(src) && /ROLL \(internal #78\): ESA's and ASI's COSMO-SkyMed pages/.test(src), 'each roll has its page and its wording beside it');
 const heroes = readFileSync(join(ROOT, 'site/js/scene/heroes.js'), 'utf8');
 check(/obj\.userData\.sarRoll = early\.roll/.test(heroes) && /clone\.userData\.sarRoll = real\.roll/.test(heroes) && /obj\.userData\.heading = /.test(heroes), 'heroes.js gives the craft its roll and its direction of travel');
 
