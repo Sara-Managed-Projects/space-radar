@@ -46,7 +46,6 @@ himawari
 gcom-w
 proba-3-csc
 proba-3-osc
-proba-v
 formosat-7
 europa-clipper
 smap
@@ -85,10 +84,7 @@ gk2b
 meteor-m2
 midori-2
 resurs-dk1
-worldview-3
-blacksky-gen2
 satellogic-newsat
-hawkeye360-block1
 gaofen-1
 cbers-4
 cbers-4a
@@ -101,7 +97,6 @@ eos-06
 kanopus-v
 resurs-p
 pleiades
-spot-6-7
 skysat
 beidou-3-meo
 cheops
