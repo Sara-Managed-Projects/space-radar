@@ -81,7 +81,7 @@ for (const [file, kind, made, len, dia, norads, cites] of WANT) {
   const m = row && /length_m: ([0-9.]+), diameter_m: ([0-9.]+),/.exec(row);
   check(!!row && row.includes(`kind: ${kind}`) && row.includes('origin: built') && row.includes('class: rocket') && row.includes('budget_tris: 20000') && row.includes('look: pbr') && m && Number(m[1]) === len && Number(m[2]) === dia,
     `${file}: a ${kind} rocket row, look pbr, cap 20000, ${len} m by ${dia} m`);
-  check(!!row && row.includes('OURS') && row.includes('No mirror pass was run') && row.includes('Clean under tools/stage-builder/coplanar.py') && row.includes(`a NORAD list of the ${norads.length} in orbit`) && row.includes('GCAT') && row.includes('stages_d10.py') && row.includes('(collection D10)') && row.endsWith('paid_ok: true}'),
+  check(!!row && row.includes('OURS') && row.includes('No mirror pass was run') && row.includes('Clean under tools/stage-builder/coplanar.py') && row.includes(`a NORAD list of the ${norads.length} in orbit`) && row.includes('GCAT') && row.includes('stages_d10.py') && row.includes('(collection D10)') && /paid_ok: true(, paid_why: [a-z-]+)?\}$/.test(row),
     `${file}: its row says what is OURS, the mirror pass, the coplanar check, GCAT, stages_d10.py, its ${norads.length} numbers and paid_ok`);
   check(!!row && cites.test(row), `${file}: its row cites its source (${cites})`);
   check(!!row && !/skyrocket|eoportal/i.test(row), `${file}: its row cites no closed source`);

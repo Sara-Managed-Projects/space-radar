@@ -24,11 +24,10 @@ const ROUTES = [
   ['bluebird-block1', 'BlueBird Block 1', 'dimensions', [[61045, 'SPACEMOBILE-003'], [61046, 'SPACEMOBILE-005'], [61047, 'SPACEMOBILE-001'], [61048, 'SPACEMOBILE-002'], [61049, 'SPACEMOBILE-004']]],
   ['bluebird-block2', 'BlueBird Block 2', 'renders', [[67232, 'SPACEMOBILE-006'], [69589, 'SPACEMOBILE-008'], [69590, 'SPACEMOBILE-009'], [69591, 'SPACEMOBILE-010'], [100240, 'SPACEMOBILE-013'], [100241, 'SPACEMOBILE-012'], [100242, 'SPACEMOBILE-011']]],
   ['alos', 'ALOS (DAICHI)', 'dimensions', [[28931, 'ALOS (DAICHI)']]],
-  ['koronas-foton', "Koronas-Foton (drawn to an artist's render)", 'dimensions', [[33504, 'KORONAS-FOTON']]],
   ['duplex', 'DUPLEX', 'dimensions', [[66906, 'DUPLEX']]],
   ['knacksat-2', 'KNACKSAT-2', 'dimensions', [[67683, 'KNACKSAT-2']]],
 ];
-const BUDGET = { 'bluebird-block1': 6000, 'bluebird-block2': 16000, alos: 10000, 'koronas-foton': 5000, duplex: 1000, 'knacksat-2': 1000 };
+const BUDGET = { 'bluebird-block1': 6000, 'bluebird-block2': 16000, alos: 10000, duplex: 1000, 'knacksat-2': 1000 };
 const yaml = readFileSync(join(ROOT, 'registry/models.yaml'), 'utf8');
 
 function glbStats(path) {
@@ -66,6 +65,12 @@ check(sat(999001, 'SPACEMOBILE-021')?.file === 'bluebird-block2.glb', 'a later S
 check(sat(61047, 'SPACEMOBILE-001')?.file === 'bluebird-block1.glb', 'SPACEMOBILE-001 lost its Block 1 file to the name prefix');
 check(sat(53807, 'BLUEWALKER-3')?.build === 'spacemobile' && !String(sat(53807, 'BLUEWALKER-3')?.file || '').startsWith('bluebird'), 'BLUEWALKER-3 took a BlueBird file');
 check(!String(sat(999002, 'SPACEMOBILE-001 DEB', 'debris')?.file || '').startsWith('bluebird'), 'SpaceMobile debris wears a BlueBird file');
+// Koronas-Foton: main's big-5 build to the Commons rendering kept the number when this branch's build met it (merge train batch 13: two
+// builds from dimensions, main's wins), so the check is that it wears that file as itself
+{
+  const e = sat(33504, 'KORONAS-FOTON');
+  check(e && e.file === 'koronas-foton.glb' && e.name === 'Koronas-Foton' && e.made === 'dimensions' && !e.generic, `KORONAS-FOTON (33504) wears koronas-foton.glb as itself: ${JSON.stringify(e)}`);
+}
 // ALOS-2 and ALOS-4 keep their own files
 check(sat(39766, 'ALOS-2')?.file === 'alos-2.glb' && sat(60182, 'ALOS-4 (DAICHI-4)')?.file === 'alos-4.glb', 'ALOS-2 or ALOS-4 lost its own file');
 // Kosmos 1833: GCAT's 'Tselina-2 GVM' (a mass-and-size mock-up); Wikipedia lists it with the Tselina-2s
