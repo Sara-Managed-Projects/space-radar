@@ -524,7 +524,7 @@ check(!tessComet || !tessComet.file || !/tess/i.test(tessComet.file), 'C/2019 M4
     const iov = ['qzs-1r.glb', 'qzs-3.glb', 'qzs-7.glb', 'galileo-iov.glb'];
     check(!got || !iov.includes(got.file), `${name} (${klass}) wears none of release 1.8.0's navigation files: ${JSON.stringify(got)}`);
   }
-  // RELEASE 1.8.0 (internal #753): PAZ (CelesTrak `PAZ`, NORAD 43215, 2018-020A) wears terrasar-x.glb by number, as TerraSAR-X and TanDEM-X do (eoPortal: PAZ is built on TerraSAR-X's platform).
+  // RELEASE 1.8.0 (internal #753): PAZ (CelesTrak `PAZ`, NORAD 43215, 2018-020A) wears terrasar-x.glb by number, as TerraSAR-X and TanDEM-X do (DLR's PAZ mission page: PAZ is based on the TerraSAR-X platform).
   {
     const got = sat(43215, 'PAZ');
     check(got && got.file === 'terrasar-x.glb' && got.colour === 'satellite' && got.name === 'PAZ' && got.catalogue === 'PAZ' && !got.generic && got.made === 'dimensions' && got.axes === 'app', `PAZ (43215) wears terrasar-x.glb as itself: ${JSON.stringify(got)}`);

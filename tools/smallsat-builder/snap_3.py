@@ -3,8 +3,8 @@ and JIMI, launched 8 Oct 2015 on an Atlas V (NROL-55) from Vandenberg (GCAT 2015
 tools/stage-builder/lib.py, with the face helpers of tools/smallsat-builder/canx_2.py and the rails of tools/cubesat-builder/cube.py.
 
 ILLUSTRATIVE: an SMDC SNaP-3 3U CubeSat drawn from its published description. No picture of the craft could be looked at: the only operator
-photograph found (army.mil, 'Nanosatellites delivered for launch', 2015-04-09) would not load for this client, and Gunter's Space Page and eoPortal
-are not used. So the layout below follows the words, not a picture.
+photograph found (army.mil, 'Nanosatellites delivered for launch', 2015-04-09) would not load for this client, and sites
+that are not open are not used (scripts/model_licence.py). So the layout below follows the words, not a picture.
 WHAT THE SOURCES SAY, AND WE DRAW:
   1. a 3U body (SMDC's earlier SNaP and SMDC-ONE craft had fixed body panels; SNaP-3 is 'the first ... with deployable solar arrays');
   2. FOUR deployable solar arrays on the zenith side, so that all four can face the Sun at once (army.mil); GCAT counts eight panels ('Box+ 8

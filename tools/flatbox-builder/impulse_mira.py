@@ -5,7 +5,7 @@ Metres, the app's axes: the fixed array's cells to +Y, its long side along X; th
 is the top. Mira is a transfer vehicle with no fixed Earth face; the origin is the middle of the box.
 
 PUBLISHED: eight Saiph bipropellant thrusters (nitrous oxide and ethane), 5 lbf each on this form; payloads up to 300 kg; 350 W
-(impulsespace.com/mira, impulsespace.com/updates/leo-express-1-mission-updates); 250-300 kg dry (Gunter's Space Page); the upgraded
+(impulsespace.com/mira, impulsespace.com/updates/leo-express-1-mission-updates); GCAT's 0.9 x 0.5 m box (McDowell, CC BY 4.0); the upgraded
 Mira "replaced fixed arrays with deployable arrays" (impulsespace.com/updates/introducing-the-upgraded-mira-bringing-in-space-mobility-
 to-geo-and-beyond); GCAT: 0.9 x 0.5 m, "Box".
 READ OFF PICTURES, LOOKED AT ONLY (Impulse's own photographs on the pages above): the team photograph with LEO Express 1 and the

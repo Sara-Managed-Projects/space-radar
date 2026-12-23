@@ -6,11 +6,11 @@ WHAT MAKES IT SAUDISAT 5 (written down before building, read off KACST's own art
   3. two long dark solar panels standing off the barrel's sides on silver ladder frames, held at the white section by copper-coloured hinge brackets and at the barrel's end by a copper clamp;
   4. two small dark solar panels on the deck's rim, tilted outward;
   5. the telescope's dark aperture at the Earth end (the render's flag and logo decals on the barrel are NOT drawn: no flag, logo or lettering).
-References, looked at only (not shipped, nothing traced): KACST's artwork of SaudiSat 5A with 5B behind it, over the Earth at night (Gunter's Space Page, Saudisat 5A, 5B,
-space.skyrocket.de/img_sat/saudisat-5__2.jpg, credit KACST, all rights reserved); the other picture on Gunter's page (saudisat-5__1.jpg, a CAD drawing of a different, square
-KACST bus, used only to rule it out); news of the launch (CGTN, Saudi Gazette, SatNews, NASASpaceflight, Dec 2018), which show the launch, not the craft.
+References, looked at only (not shipped, nothing traced): KACST's artwork of SaudiSat 5A with 5B behind it, over the Earth at night (credit KACST, all rights reserved, looked at only;
+re-checked 23 Dec 2026: no copy on an open or operator page was found, so the row stays an illustrative form, made 'form'); a KACST CAD drawing of a
+different, square bus, used only to rule it out; news of the launch (CGTN, Saudi Gazette, SatNews, NASASpaceflight, Dec 2018), which show the launch, not the craft.
 No photograph of the flight craft, no drawing and no published dimensions beyond GCAT's were found: this is matched to ONE operator render seen from one side.
-Sizes: 425 kg, shape 'Box', 2.0 x 1.0 x 2.0 m (GCAT, J. McDowell, read 2026-12-20); 425 kg also at Gunter's Space Page and Wikipedia (read 2026-12-21). We take 1.0 m as the octagon's
+Sizes: 425 kg, shape 'Box', 2.0 x 1.0 x 2.0 m (GCAT, J. McDowell, read 2026-12-20); 425 kg also at Wikipedia, 'SaudiSat 5A,5B' (read 2026-12-23). We take 1.0 m as the octagon's
 width across flats and 2.0 m as the craft's length, and read the other proportions off the render (barrel 0.76 of the deck's width, deck 0.25 m, white section 0.32 m).
 WHAT IS OURS: every proportion except the 2.0 m length and 1.0 m width; the octagon (the render shows chamfered corners); the number of long panels (two: one is seen face-on,
 the other only as its hinge brackets and an edge); the cell grid; the box inside the ring; the far side, which the render does not show; and the aperture at the Earth end.
