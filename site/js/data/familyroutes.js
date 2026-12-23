@@ -532,28 +532,28 @@ export const FAMILIES = [
   ['tianyi-35-nchu', 'Tianyi-35 (NCHU-1)', 'dimensions', 0, '1df6'],
   // GCAT 2025-103D = Nanchang hangkong 2 / Tianyi-42 (300 kg ?); Spacety: TY42 = Shenqi-2, the C-band SAR craft
   ['tianyi-42-shenqi', 'Tianyi-42 (Shenqi-2)', 'dimensions', 0, '1df7'],
-  // GCAT: the COSPAR 'A' craft of each SJ-6 pair (2004-035A, 2006-046A, 2008-053A, 2010-051A, 2021-122A) are SAST, bus 'FY-1?', 1000 kg, 1.4/1.4/8.6 m; Gunter sj-6.htm gives the 1000 kg craft the FY-1 bus (it labels them 'B', same COSPAR ids). SJ-12 (36596, 2010-027A) has the identical GCAT entry (SAST, FY-1?, 1000 kg, 1.4/1.4/8.6 m) and is routed on that entry only.
-  ['shijian-6-large', 'Shijian-6 (large craft of the pair)', 'renders', 0, 'lx9 uc 30f 2gk g7 9v2'],
-  // GCAT: 2004-035B, 2006-046B, 2008-053B, 2010-051B are DFH/DFHZ, bus CAST-968, 350 kg, 1.0/1.0/4.0 m; Gunter sj-6.htm: CAST968 platform for the 350 kg craft.
-  ['shijian-6-small', 'Shijian-6 (small CAST968 craft of the pair)', 'renders', 0, 'lxa uc 30f 2wr'],
-  // the one craft of the render; GCAT 2005-024A SAST FY-1? 1000 kg 1.4/1.4/8.6 m
-  ['shijian-7', 'Shijian-7', 'renders', 0, 'm69'],
+  // GCAT: the SAST craft of each SJ-6 pair, bus FY-1?, 1,000 kg; no picture followed: generic
+  ['shijian-6-large', 'a SAST space-environment satellite of about 1 t', 'dimensions', 1, 'lx9 uc 30f 2gk g7 9v2'],
+  // GCAT: the DFH craft of each SJ-6 pair, bus CAST-968, 350 kg; no picture followed: generic
+  ['shijian-6-small', 'a CAST968 space-environment microsatellite', 'dimensions', 1, 'lxa uc 30f 2wr'],
+  // GCAT 2005-024A SAST FY-1? 1,000 kg; no picture of the craft followed: generic
+  ['shijian-7', 'a SAST experimental satellite of about 1 t', 'dimensions', 1, 'm69'],
   // the one craft of the render; GCAT 2004-012A DFH/HARB bus SY 204 kg
   ['shiyan-1', 'Shiyan-1 (Tansuo-1)', 'renders', 0, 'lrw'],
   // Gunter sy-3.htm treats SY-3 and SY-4 as one design (2 fixed arrays, 204 kg); GCAT both HARB bus SY 200-237 kg 1.0/1.0/3.0 m
   ['shiyan-3', 'Shiyan-3 / Shiyan-4', 'renders', 0, 'psp 3gy'],
   // GCAT: all SECM bus 'CX', 88-100 kg, 0.5 m box; Gunter cx-1.htm and cx-3.htm describe CX-1 and CX-3 in the same words (CAS store-and-forward mini comsat)
   ['chuangxin-1', 'Chuangxin-1 (CX-1)', 'dimensions', 0, 'lne 45c 3gw zj ps'],
-  // the one craft; Gunter sj-9a.htm CAST-2000, ~790 kg; GCAT 2012-056A SAST CAST-2000 800 kg
-  ['shijian-9a', 'Shijian-9A', 'renders', 0, 'tzg'],
-  // the one craft; Gunter sj-9b.htm CAST-100 260 kg LWIR camera; GCAT 2012-056B DFHZ CAST-100
-  ['shijian-9b', 'Shijian-9B', 'renders', 0, 'tzh'],
-  // the one craft; Gunter sy-5.htm CAST1000 700 kg one array; GCAT 2013-068A 'CAST-3000?' 700 kg 'Box + 1 Pan'
+  // GCAT 2012-056A SAST CAST-2000 800 kg; no picture of the craft followed: generic
+  ['shijian-9a', 'a CAST2000 technology satellite', 'dimensions', 1, 'tzg'],
+  // GCAT 2012-056B DFHZ CAST-100 260 kg; no picture of the craft followed: generic
+  ['shijian-9b', 'a CAST-100 technology microsatellite', 'dimensions', 1, 'tzh'],
+  // the one craft; GCAT 2013-068A 'CAST-3000?' 700 kg; drawn after CASC's render (2013)
   ['shiyan-5', 'Shiyan-5 (Tansuo-5)', 'renders', 0, 'ufz'],
   // GCAT: both SISE bus SJ-16 2,000 kg; no picture of the craft followed: generic
   ['shijian-16', 'a SISE space-environment satellite', 'dimensions', 1, 'uda 1r8'],
-  // GCAT: all three DFHS (CAS Microsat) bus SW6; Gunter sy-6.htm one series page
-  ['shiyan-6', 'Shiyan-6', 'renders', 0, 'xq7 1no 1ru'],
+  // GCAT: all three DFHS bus SW6; no picture of the craft followed: generic
+  ['shiyan-6', 'a Shiyan-6 experimental satellite', 'dimensions', 1, 'xq7 1no 1ru'],
   // the one craft of the image
   ['shiyan-33', 'Shiyan-33', 'dimensions', 0, '1gs5'],
   // no picture of any; all LEO test craft of 300-1000 kg listed as box + 2 panels with 1.0-2.5 m bodies and 2.5-5 m spans (GCAT); makers SAST, CAST/DFH, CAS Microsat, SECM (GCAT)
