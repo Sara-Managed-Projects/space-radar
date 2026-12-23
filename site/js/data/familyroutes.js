@@ -767,7 +767,7 @@ export const FAMILIES = [
   // smallsat-5 (2026-12-22): illustrative forms (generic): four craft with no photograph to match (made 'form'), then nine generic forms by GCAT shape and size (no made: the kind of thing)
   // the nine York-built Tranche 0 Transport Layer satellites on the S-CLASS bus (2023-050 and 2023-133); GCAT 300 kg, 1.0 m; no deployed picture of the craft is public
   ['sda-t0-york', "an SDA Tranche 0 Transport satellite by York", 'form', 1, '17c2 1 1 1 1 1 1 1 189'],
-  // KACST's 425 kg Earth-observation pair of 2018 (2018-102); only one operator render from one side is public
+  // KACST's 425 kg Earth-observation pair of 2018 (2018-102); GCAT 425 kg, 2.0 x 1.0 m, span 2.0 m, 'Box'; our own form, drawn without any picture of the craft
   ['saudisat-5', "a SaudiSat 5", 'form', 1, 'xtj 2'],
   // PlanetiQ's second-generation radio-occultation craft on a Muon Space bus (October 2026); no sizes are published, so the scale is ours
   ['gnomes-v2', "a second-generation GNOMES", 'form', 1, '25ux 66'],

@@ -1,20 +1,22 @@
-"""SaudiSat 5A and 5B (smallsat batch, 21 Dec 2026): KACST's 425 kg Earth-observation pair (Long March 2D, Jiuquan, 7 Dec 2018), on the part library of tools/stage-builder/lib.py.
+"""SaudiSat 5A and 5B (smallsat batch; REDRAWN 23 Dec 2026 under the owner's licence rule): KACST's 425 kg Earth-observation pair (Long March 2D,
+Jiuquan, 7 Dec 2018; NORAD 43831 and 43833), as OUR OWN ILLUSTRATIVE FORM on the part library of tools/stage-builder/lib.py.
 
-WHAT MAKES IT SAUDISAT 5 (written down before building, read off KACST's own artwork):
-  1. a two-metre craft in three stacked parts: a black octagonal top deck, a white box section below it, and a long round telescope barrel wrapped in silver foil;
-  2. a gold launch-adapter ring on the black top deck (the end away from Earth) with a dark box inside it and short rods at the deck's edge;
-  3. two long dark solar panels standing off the barrel's sides on silver ladder frames, held at the white section by copper-coloured hinge brackets and at the barrel's end by a copper clamp;
-  4. two small dark solar panels on the deck's rim, tilted outward;
-  5. the telescope's dark aperture at the Earth end (the render's flag and logo decals on the barrel are NOT drawn: no flag, logo or lettering).
-References, looked at only (not shipped, nothing traced): KACST's artwork of SaudiSat 5A with 5B behind it, over the Earth at night (credit KACST, all rights reserved, looked at only;
-re-checked 23 Dec 2026: no copy on an open or operator page was found, so the row stays an illustrative form, made 'form'); a KACST CAD drawing of a
-different, square bus, used only to rule it out; news of the launch (CGTN, Saudi Gazette, SatNews, NASASpaceflight, Dec 2018), which show the launch, not the craft.
-No photograph of the flight craft, no drawing and no published dimensions beyond GCAT's were found: this is matched to ONE operator render seen from one side.
-Sizes: 425 kg, shape 'Box', 2.0 x 1.0 x 2.0 m (GCAT, J. McDowell, read 2026-12-20); 425 kg also at Wikipedia, 'SaudiSat 5A,5B' (read 2026-12-23). We take 1.0 m as the octagon's
-width across flats and 2.0 m as the craft's length, and read the other proportions off the render (barrel 0.76 of the deck's width, deck 0.25 m, white section 0.32 m).
-WHAT IS OURS: every proportion except the 2.0 m length and 1.0 m width; the octagon (the render shows chamfered corners); the number of long panels (two: one is seen face-on,
-the other only as its hinge brackets and an edge); the cell grid; the box inside the ring; the far side, which the render does not show; and the aperture at the Earth end.
-Metres, the app's axes for a satellite: the telescope's aperture on +Z (Earth), the adapter ring on -Z, the long panels out of the +/-X sides facing outward.
+SOURCES, open data only:
+  GCAT, J. McDowell's satellite catalogue (satcat.tsv, CC BY 4.0, credited; read 2026-12-23): Saudisat-5A and 5B, maker KACST, bus 'Saudisat',
+  425 kg, Length 2.0 m, Diameter 1.0 m, Span 2.0 m (all three flagged '?', uncertain), Shape 'Box', a 532 x 551 km sun-synchronous orbit at 97.6 deg.
+  Nothing else: no picture of the craft was used for this drawing, and no operator artwork, drawing or photograph is cited for its shape.
+The earlier builder of this file matched one all-rights-reserved operator render; that layout (its deck, barrel, panel frames and colours) is
+dropped, and none of it is drawn here.
+
+WHAT IS OURS (everything below GCAT's three sizes and its shape word): the reading of the sizes (2.0 m from the separation ring to the
+telescope's lip on the Earth axis, a 1.0 m box across, and 2.0 m from wing tip to wing tip, so the two fixed wings reach exactly GCAT's span);
+the split of the box into a 0.8 m service module and a 0.6 m payload module; the telescope barrel, its spider and baffle; the star trackers,
+the X-band horn, the S-band and GNSS patches, the magnetometer boom; the radiators, the foil and its colours; the cell grids and the wings'
+size. These are the house small-satellite layout of tools/smallsat-builder/microform.py (gold foil with a white radiator on -Y, cells to +Y,
+wings out of +/-X on short yokes, the instrument on the Earth face, the separation ring and the patches on the aft face), drawn at this
+craft's size. No logo, flag or lettering is on the mesh.
+Cells, radiators and patches are faces of their surface or stand at least 4 mm proud (tools/stage-builder/coplanar.py at 3 mm: clean).
+Metres, the app's axes for a satellite: the telescope's aperture on +Z (Earth), the separation ring on -Z, the wings out of +/-X, cells to +Y.
 """
 import math
 import os
@@ -26,123 +28,145 @@ import lib  # noqa: E402
 from lib import V, Model  # noqa: E402
 
 FILE = "saudisat-5"
-
-DECK = "#24262B"       # the black deck
-WHITE = "#E4E7EA"      # white radiator panels
-MLI = "#C8CDD4"        # the barrel's silver foil
-GOLD = "#B8963E"       # the adapter ring
-COPPER = "#B0662F"     # hinge brackets and clamps
-ALU = "#B9BEC6"        # ladder frames, rods
-CELL = "#3B2A1F"       # dark brown cells, as the render shows them
-BACK = "#2B2826"
-DARK = "#15171B"
-
-W = 1.0          # octagon across flats (GCAT 1.0 m)
-L = 2.0          # overall length (GCAT 2.0 m)
-ZD0, ZD1 = -1.0, -0.75     # the black deck
-ZW1 = -0.43                # the white section's lower edge
-RB = 0.38                  # the barrel's radius
-ZB1 = 0.97                 # the barrel's Earth end
 np = lib.np
 
+FOIL = "#C9A24A"       # the service module's gold blanket (house colour)
+FOIL_D = "#A8822F"     # its radiator border
+SILVER = "#C3C9D0"     # the payload module's silver blanket
+WHITE = "#E4E6E8"      # radiators, patches
+ALU = "#B9BEC6"        # decks, rails, yokes, ring
+DECK = "#3A3E46"       # the Earth deck around the telescope
+BARREL = "#2B2E35"     # the telescope barrel
+DARK = "#15171B"       # the aperture
+CELL = "#22346A"       # cells (house colour)
+SUB = "#454B55"        # the board between cells
+BACK = "#D8D2C4"       # the wings' backs
 
-def octa(z0, z1, across, col, name, role="body"):
-    return lib.prism((0, 0, z0), (0, 0, 1), 8, across, z1 - z0, start=(1, 0, 0))
-
-
-def body(m):
-    m.add("deck", "body", DECK, octa(ZD0, ZD1, W, DECK, "deck"))
-    # the white section: an octagon a little narrower, with white panels standing proud on its eight faces
-    m.add("white", "body", WHITE, octa(ZD1, ZW1, W * 0.97, WHITE, "white"))
-    seams = []
-    for k in range(8):
-        a = 2 * math.pi * k / 8
-        n = V(math.cos(a), math.sin(a), 0)
-        t = V(-math.sin(a), math.cos(a), 0)
-        c = n * (W * 0.97 / 2 + 0.002) + V(0, 0, (ZD1 + ZW1) / 2)
-        # the seam is a real rib standing 4 mm out of the white face (not a strip 2 mm over it, which fought it); its hidden inner face is not drawn
-        seams.append(lib.box(c, (0.006, ZW1 - ZD1 - 0.02, 0.004), np.column_stack([t, V(0, 0, 1), n]), faces="xXyYZ"))
-        # bolt rows along the panels' edges
-        for zz in (ZD1 + 0.03, ZW1 - 0.03):
-            for s in (-0.12, 0.0, 0.12):
-                p = c + t * s + V(0, 0, zz - (ZD1 + ZW1) / 2)
-                seams.append(lib.frustum(p, p + n * 0.004, 0.006, 0.006, 6))
-    m.add("white-seams", "body", ALU, lib.merge(seams))
-    # a step from the white section down to the barrel
-    m.add("shoulder", "body", WHITE, lib.frustum((0, 0, ZW1), (0, 0, ZW1 + 0.04), W * 0.5, RB + 0.01, 24))
-    # the barrel, in crinkled silver foil
-    m.add("barrel", "foil", MLI, lib.lathe(V(0, 0, ZW1 + 0.04), V(0, 0, 1),
-                                           [(0.0, RB), (0.3, RB + 0.004), (0.7, RB - 0.003), (1.1, RB + 0.003), (ZB1 - ZW1 - 0.04, RB)], seg=28))
-    # foil wrinkles: a few soft hoops
-    m.add("barrel-hoops", "foil", "#B4BAC3", lib.merge([lib.torus((0, 0, z), (0, 0, 1), RB + 0.003, 0.006, 28, 4) for z in (-0.05, 0.35, 0.75)]))
-    # the Earth end: a dark aperture inside a rim
-    m.add("aperture-rim", "body", ALU, lib.merge([lib.disc((0, 0, ZB1), (0, 0, 1), RB, 28, r_in=RB * 0.72),
-                                                  lib.frustum((0, 0, ZB1 - 0.005), (0, 0, ZB1 + 0.03), RB * 0.74, RB * 0.72, 28, caps=False)]))
-    m.add("aperture", "body", DARK, lib.disc((0, 0, ZB1 + 0.02), (0, 0, 1), RB * 0.72, 28))
-    # no decals: the render's flag and logo are not drawn (house rule: no flag, logo or lettering on a mesh)
+L = 2.0                    # GCAT length: ring to lip
+W = 1.0                    # GCAT diameter: the box across X
+SPAN = 2.0                 # GCAT span: wing tip to wing tip
+Z0 = -L / 2                # the bottom of the separation ring
+ZS0, ZS1 = Z0 + 0.05, -0.15   # the service module
+ZP1 = 0.45                 # the payload module's top, the Earth deck
+SX, SY = W, 0.9            # the service module's box
+PX, PY = 0.9, 0.8          # the payload module's box, a step in
+RT = 0.27                  # the telescope's radius
+ZT1 = L / 2 - 0.03         # the barrel's lip (+0.03 for the lip ring makes 2.0 m)
 
 
-def top(m):
-    """The black deck's top (-Z): the gold adapter ring, a box inside it, rods at the rim."""
-    z = ZD0
-    m.add("ring", "body", GOLD, lib.merge([lib.frustum((0, 0, z), (0, 0, z - 0.06), 0.33, 0.33, 32, caps=False),
-                                           lib.disc((0, 0, z - 0.06), (0, 0, -1), 0.345, 32, r_in=0.30),
-                                           lib.disc((0, 0, z - 0.035), (0, 0, -1), 0.34, 32, r_in=0.31)]))
-    m.add("ring-box", "body", "#4A4E57", lib.merge([lib.box((0.02, 0.03, z - 0.07), (0.3, 0.2, 0.14)),
-                                                    lib.box((-0.12, -0.08, z - 0.04), (0.12, 0.1, 0.08))]))
-    rods, tips = [], []
-    for k in (1, 3, 6):
-        a = 2 * math.pi * (k + 0.5) / 8
-        p = V(0.47 * math.cos(a), 0.47 * math.sin(a), z)
-        rods.append(lib.rod(p, p + V(0, 0, -0.12), 0.012, 8))
-        tips.append(lib.box(p + V(0, 0, -0.12), (0.04, 0.04, 0.03)))
-    m.add("deck-rods", "body", ALU, lib.merge(rods + tips))
+def service(m):
+    """The lower box: gold foil on -X and +X, a white radiator on -Y, a cell face on +Y, aluminium decks."""
+    zc, h = (ZS0 + ZS1) / 2, ZS1 - ZS0
+    m.add("sm-foil", "foil", FOIL, lib.box((0, 0, zc), (SX, SY, h), crinkle=0.006, seed=5, div=0.12, faces="xX"))
+    m.add("sm-decks", "body", ALU, lib.box((0, 0, zc), (SX, SY, h), faces="zZ"))
+    # -Y: a white radiator in a gold border, one plane (u x v = -Y)
+    rw, rh = SX * 0.72, h * 0.7
+    m.add("sm-radiator", "body", WHITE, lib.grid((0, -SY / 2, zc), (1, 0, 0), (0, 0, 1), rw, rh))
+    for (cx, cz, w, hh) in (((SX + rw) / 4, 0, (SX - rw) / 2, h), (-(SX + rw) / 4, 0, (SX - rw) / 2, h),
+                            (0, (h + rh) / 4, rw, (h - rh) / 2), (0, -(h + rh) / 4, rw, (h - rh) / 2)):
+        m.add("sm-radiator-edge", "foil", FOIL_D, lib.grid((cx, -SY / 2, zc + cz), (1, 0, 0), (0, 0, 1), w, hh))
+    # +Y: body-mounted cells, one plane (u = Z, v = +X: u x v = +Y)
+    cm, gm = lib.tiled_face(V(0, SY / 2, zc), V(0, 0, 1), V(1, 0, 0), h, SX, (6, 8), 0.008, 0.03)
+    m.add("sm-cells", "solar-panel", CELL, cm)
+    m.add("sm-board", "body", SUB, gm)
+    # corner rails 4 mm proud
+    t = 0.022
+    rails = [lib.box((sx * (SX / 2 - t / 2 + 0.004), sy * (SY / 2 - t / 2 + 0.004), zc), (t, t, h + 0.008)) for sx in (-1, 1) for sy in (-1, 1)]
+    m.add("sm-rails", "body", ALU, lib.merge(rails))
 
 
-def panels(m):
-    """Two long panels standing off the barrel on ladder frames (+/-X), and two small tilted panels on the deck's rim."""
-    PL, PWd = 1.36, 0.5
-    zc = (ZW1 + 0.02 + ZB1) / 2 + 0.02
-    frames, brackets = [], []
+def payload(m):
+    """The upper box, a step in: flat silver-taped panels, a white radiator on -Y, a dark Earth deck."""
+    zc, h = (ZS1 + ZP1) / 2, ZP1 - ZS1
+    m.add("pm-foil", "foil", SILVER, lib.box((0, 0, zc), (PX, PY, h), div=0.12, faces="xXY"))
+    m.add("pm-deck", "body", DECK, lib.box((0, 0, zc), (PX, PY, h), faces="Z"))
+    rw, rh = PX * 0.6, h * 0.62
+    m.add("pm-radiator", "body", WHITE, lib.grid((0, -PY / 2, zc), (1, 0, 0), (0, 0, 1), rw, rh))
+    for (cx, cz, w, hh) in (((PX + rw) / 4, 0, (PX - rw) / 2, h), (-(PX + rw) / 4, 0, (PX - rw) / 2, h),
+                            (0, (h + rh) / 4, rw, (h - rh) / 2), (0, -(h + rh) / 4, rw, (h - rh) / 2)):
+        m.add("pm-radiator-edge", "foil", SILVER, lib.grid((cx, -PY / 2, zc + cz), (1, 0, 0), (0, 0, 1), w, hh))
+    t = 0.018
+    rails = [lib.box((sx * (PX / 2 - t / 2 + 0.006), sy * (PY / 2 - t / 2 + 0.006), zc), (t, t, h + 0.008)) for sx in (-1, 1) for sy in (-1, 1)]
+    # a band round the module's foot, where it bolts to the service deck
+    band = [lib.box((0, sy * (PY / 2 + 0.005), ZS1 + 0.02), (PX + 0.012, 0.01, 0.04), faces="yYZ") for sy in (-1, 1)]
+    band += [lib.box((sx * (PX / 2 + 0.005), 0, ZS1 + 0.02), (0.01, PY, 0.04), faces="xXZ") for sx in (-1, 1)]
+    m.add("pm-rails", "body", ALU, lib.merge(rails + band))
+
+
+def telescope(m):
+    """The imager on the Earth deck: a mount ring, a dark barrel, a lip, a baffle, the secondary on a four-leg spider."""
+    z = ZP1
+    m.add("tel-mount", "body", ALU, lib.frustum((0, 0, z), (0, 0, z + 0.05), RT + 0.05, RT + 0.02, 28, caps=False))
+    m.add("tel-mount-top", "body", ALU, lib.disc((0, 0, z + 0.05), (0, 0, 1), RT + 0.02, 28, r_in=RT))
+    m.add("barrel", "body", BARREL, lib.frustum((0, 0, z + 0.05), (0, 0, ZT1), RT, RT, 28, caps=False))
+    m.add("barrel-bands", "body", ALU, lib.merge([lib.torus((0, 0, zz), (0, 0, 1), RT + 0.004, 0.008, 28, 4) for zz in (z + 0.2, z + 0.36)]))
+    m.add("lip", "body", ALU, lib.merge([lib.frustum((0, 0, ZT1), (0, 0, ZT1 + 0.03), RT + 0.01, RT + 0.01, 28, caps=False),
+                                         lib.disc((0, 0, ZT1 + 0.03), (0, 0, 1), RT + 0.01, 28, r_in=RT - 0.02)]))
+    # inside: a dark baffle tube and the primary's face deep in it
+    m.add("baffle", "body", DARK, lib.merge([lib.frustum((0, 0, ZT1 + 0.028), (0, 0, z + 0.12), RT - 0.02, RT - 0.04, 28, caps=False),
+                                             lib.disc((0, 0, z + 0.12), (0, 0, 1), RT - 0.04, 28)]))
+    legs = []
+    for k in range(4):
+        a = math.pi / 4 + k * math.pi / 2
+        legs.append(lib.rod(V(0.05 * math.cos(a), 0.05 * math.sin(a), ZT1 - 0.04), V((RT - 0.025) * math.cos(a), (RT - 0.025) * math.sin(a), ZT1 - 0.04), 0.006, 6))
+    legs.append(lib.frustum((0, 0, ZT1 - 0.09), (0, 0, ZT1 - 0.02), 0.06, 0.06, 16))
+    m.add("spider", "body", ALU, lib.merge(legs))
+
+
+def earth_deck(m):
+    """Around the barrel: two star trackers in baffles, an X-band horn on a post, an S-band patch."""
+    z = ZP1
+    boxes, baffles = [], []
+    for (x, y, dy) in ((-0.33, 0.27, 0.3), (-0.33, -0.27, -0.3)):
+        base = V(x, y, z)
+        d = lib.unit(V(-0.35, dy, 1.0))
+        boxes.append(lib.box(base + V(0, 0, 0.03), (0.09, 0.09, 0.06), faces="xXyYZ"))
+        baffles.append(lib.frustum(base + V(0, 0, 0.06), base + V(0, 0, 0.06) + d * 0.11, 0.035, 0.055, 14))
+    m.add("trackers", "body", DECK, lib.merge(boxes))
+    m.add("tracker-baffles", "body", BARREL, lib.merge(baffles))
+    m.add("xband-post", "body", ALU, lib.rod((0.36, -0.3, z), (0.36, -0.3, z + 0.12), 0.015, 8))
+    m.add("xband-horn", "body", WHITE, lib.frustum((0.36, -0.3, z + 0.12), (0.36, -0.3, z + 0.2), 0.022, 0.05, 14))
+    m.add("sband-earth", "body", WHITE, lib.box((0.34, 0.27, z + 0.008), (0.1, 0.1, 0.016), faces="xXyYZ"))
+
+
+def aft_deck(m):
+    """The sky face (-Z): the separation ring, a GNSS patch and an S-band patch, the magnetometer on a boom."""
+    z = ZS0
+    m.add("sep-ring", "body", ALU, lib.merge([lib.frustum((0, 0, z), (0, 0, Z0), 0.3, 0.3, 32, caps=False),
+                                              lib.disc((0, 0, Z0), (0, 0, -1), 0.31, 32, r_in=0.27)]))
+    m.add("sep-ring-inside", "body", DECK, lib.disc((0, 0, z - 0.004), (0, 0, -1), 0.27, 32))
+    m.add("aft-patches", "body", WHITE, lib.merge([lib.box((0.36, 0.3, z - 0.008), (0.1, 0.1, 0.016), faces="xXyYz"),
+                                                  lib.box((-0.36, 0.3, z - 0.008), (0.08, 0.08, 0.016), faces="xXyYz")]))
+    p0 = V(-0.42, -0.4, z)
+    p1 = p0 + V(-0.26, -0.2, -0.03)
+    m.add("mag-boom", "body", ALU, lib.rod(p0, p1, 0.008, 6))
+    m.add("mag-head", "body", WHITE, lib.frustum(p1, p1 + lib.unit(p1 - p0) * 0.06, 0.02, 0.02, 10))
+
+
+def wings(m):
+    """Two fixed wings on short yokes out of the +/-X faces of the service module, tip to tip GCAT's 2.0 m span, cells to +Y."""
+    zc = (ZS0 + ZS1) / 2
+    pw = (SPAN - SX) / 2 - 0.03     # out from the yoke
+    pl = 0.72                       # along Z
+    yokes = []
     for s in (-1, 1):
-        x = s * (RB + 0.13)
-        c = V(x, 0, zc)
-        # cells face outward (+/-X): u = Z, v = -/+Y so that u x v = +/-X
-        for role, col, mesh in lib.cell_panel(c, (0, 0, 1), (0, -s, 0), PL, PWd, (14, 5), 0.006, BACK, cell_col=CELL, thick=0.025, border=0.02, flush=True):
-            m.add("long-panel", role, col, mesh)
-        # the ladder frame: two rails between panel and barrel, with cross ribs
-        for yy in (-0.17, 0.17):
-            frames.append(lib.box((s * (RB + 0.06), yy, zc), (0.11, 0.03, PL - 0.06)))
-        for zz in np.linspace(zc - PL / 2 + 0.15, zc + PL / 2 - 0.15, 4):
-            frames.append(lib.box((s * (RB + 0.06), 0, zz), (0.025, 0.34, 0.03)))
-        # copper hinge brackets at the white section, a copper clamp at the barrel's end
-        for yy in (-0.15, 0.15):
-            brackets.append(lib.box((s * (W * 0.485 + 0.0), yy, ZW1 - 0.02), (0.05, 0.035, 0.16)))
-            brackets.append(lib.plate([(s * (W * 0.47), yy, ZW1 - 0.1), (s * (RB + 0.13), yy, ZW1 + 0.0), (s * (RB + 0.13), yy, ZW1 + 0.12)], 0.02, n=(0, 1, 0)))
-        brackets.append(lib.box((s * (RB + 0.13), 0, ZB1 + 0.01), (0.07, 0.12, 0.09)))
-    m.add("ladders", "body", ALU, lib.merge(frames))
-    m.add("brackets", "body", COPPER, lib.merge(brackets))
-    # the small panels: hinged at the deck's rim on the -Y side, tilted 30 degrees out of the deck plane
-    posts = []
-    for s in (-1, 1):
-        a = math.radians(30)
-        hinge = V(s * 0.42, -0.36, ZD0 + 0.02)
-        out = lib.unit(V(s * 0.55, -0.85, 0))
-        u = lib.unit(out * math.cos(a) + V(0, 0, -math.sin(a)))
-        t = lib.unit(np.cross(V(0, 0, 1), out))
-        c = hinge + u * 0.26
-        n = np.cross(u, t)
-        if n[2] > 0:
-            t = -t
-        for role, col, mesh in lib.cell_panel(c, u, t, 0.44, 0.3, (6, 4), 0.006, BACK, cell_col=CELL, thick=0.02, border=0.015, flush=True):
-            m.add("small-panel", role, col, mesh)
-        posts.append(lib.rod(hinge + V(0, 0, 0.03), hinge + u * 0.04, 0.012, 8))
-    m.add("small-panel-hinges", "body", ALU, lib.merge(posts))
+        x0 = s * (SX / 2 + 0.03)
+        for zz in (zc - 0.2, zc + 0.2):
+            yokes.append(lib.rod((s * (SX / 2 + 0.004), 0, zz), (x0, 0, zz), 0.012, 8))
+        yokes.append(lib.box((x0 - s * 0.006, 0, zc), (0.012, 0.03, 0.5)))
+        xc = x0 + s * pw / 2
+        for role, col, mesh in lib.cell_panel((xc, 0, zc), (0, 0, 1), (1, 0, 0), pl, pw, (7, 5), 0.008, SUB, cell_col=CELL,
+                                              thick=0.022, back_col=BACK, border=0.018, flush=True):
+            m.add("wing", role, col, mesh)
+    m.add("yokes", "body", ALU, lib.merge(yokes))
 
 
 def build():
     m = Model("saudisat_5")
-    body(m)
-    top(m)
-    panels(m)
+    service(m)
+    payload(m)
+    telescope(m)
+    earth_deck(m)
+    aft_deck(m)
+    wings(m)
     return m
