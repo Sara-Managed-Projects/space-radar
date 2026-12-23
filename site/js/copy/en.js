@@ -1900,8 +1900,6 @@ export const COPY = {
     // 0077 W3-d: end
     // 0079 B1: begin -- what of a small body was seen, said after its shape (ui/cards.js, realmodels.js `seen`), and the relief baked on it (`relief`)
     objectSeen: {
-      lutetia: 'Rosetta’s pictures covered more than half of its surface; the rest of the shape is fitted from its changes in brightness, not photographed',
-      steins: 'Rosetta’s pictures covered about 60 percent of its surface; the rest of the shape is fitted from its changes in brightness, not photographed',
       donj: 'the shape is built from Lucy’s pictures by stereo photogrammetry and by fitting its outline; the side Lucy did not see is the fit’s',
       arrokoth: 'New Horizons’ pictures cover the side it flew past; the other side is inferred, not photographed, and the colour is its albedo map in a red tint',
       radar: 'the shape is built from radar echoes, not pictures: its outline is measured and its finest detail is not',

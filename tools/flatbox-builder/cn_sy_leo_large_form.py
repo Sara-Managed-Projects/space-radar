@@ -3,10 +3,8 @@ Shiyan-20 and Shiyan-28B craft; NOT a picture of any of them.
 
 Metres, the app's axes: the Earth face on +Z, the two short wings along X, the cells to +Y.
 
-WHY A FORM: no photograph, render or drawing of these craft has been published (Gunter's Space Page's sy-20.htm and sy-28.htm carry
-no picture of them, read 2026-12-21).
-PUBLISHED: Gunter's Space Page: Shiyan-20 "a series of Chinese experimental satellites built by CAS Microsat", SY-20A and 20B about
-500 kg, SY-20C 1300 kg; Shiyan-28B 01 and 02 (2025) about 2000 kg, "reportedly for monitoring the space environment". GCAT
+WHY A FORM: no photograph, render or drawing of these craft has been published (searched, 2026-12-21).
+PUBLISHED: GCAT
 (McDowell, CC BY 4.0): SY-20C (2022-142A) CAS Microsat 1300 kg, SY-20A (2022-169A) CAST 500 kg, SY-20B (2022-169B) SAST 500 kg,
 SY-28B 01 and 02 (2025-145A, 2025-177A) CAS Microsat 2000 kg: all 2.5 m long, 2.5 m across, 5.0 m span, "Box + 2 Pan".
 DRAWN: a 2.3 x 2.2 x 2.4 m box (the published 2.5 m class) in silver and black film with radiator panels, an Earth deck with a

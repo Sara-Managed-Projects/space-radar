@@ -5,9 +5,9 @@ faces, their cells and the body's cells on +Y.
 
 PUBLISHED: every cluster after the Pathfinder is built on SFL's 30 kg DEFIANT microsatellite bus (SFL Missions' cluster pages);
 the DEFIANT data sheet gives a stowed size of 0.30 x 0.30 x 0.38 m for its light build up to 0.48 x 0.48 x 0.60 m for its heavy one
-and 20 to 50 kg wet (NASA's Rapid IV catalogue, SFL's sheet). The payload's antennas are quarter-wave dipoles, patches and wide-band
-button and horn antennas (eoPortal, for the Pathfinder's payload).
-READ OFF PICTURES, LOOKED AT ONLY (HawkEye 360's and SFL's renders as eoPortal and SFL Missions print them; not free, in no file):
+and 20 to 50 kg wet (NASA's Rapid IV catalogue, SFL's sheet).
+READ OFF A PICTURE, LOOKED AT ONLY (SFL's render of the HawkEye 360 constellation on SFL Missions; all rights reserved, in no file;
+re-cited 22 Dec 2026, dropping a copy on a site whose terms forbid reuse):
 a box with dark anodised edges and pale face plates, cells on two faces, two deployed solar panels of about one face each hinged at
 opposite edges, a big round patch antenna on one face, a long whip, small boxes and button antennas.
 OURS (not published): the 0.32 x 0.32 x 0.40 m box (inside the data sheet's envelope), the panels' size and angle, the cell counts,
@@ -27,18 +27,17 @@ WHITE = "#E6E8E6"
 GREY = "#8F97A3"
 
 
-def cells(m, label, c, u, v, su, sv, nu, nv):
-    """A field of solar cells on a face: a gold-lined back and dark cells, nu x nv."""
+def cells(m, label, c, u, v, su, sv, nu, nv, border=0.0, border_col=None):
+    """A field of solar cells on a face, ONE PLANE (flib.inlay): gold lines between dark cells, nu x nv, and an optional frame round them."""
     c, u, v = V(c), unit(u), unit(v)
-    n = np.cross(u, v)
-    R = np.column_stack([u, v, n])
-    m.add(label + "-back", "body", GOLDLINE, box(c, (su, sv, 0.003), R, faces="Z"))
-    t = []
-    cu, cv = su / nu, sv / nv
-    for i in range(nu):
-        for j in range(nv):
-            t.append(grid(c + n * 0.002 + u * (-su / 2 + cu * (i + 0.5)) + v * (-sv / 2 + cv * (j + 0.5)), u, v, cu - 0.006, cv - 0.006))
-    m.add("solar-panel", "solar-panel", CELL, merge(t))
+    a0, a1, b0, b1 = -su / 2 - border, su / 2 + border, -sv / 2 - border, sv / 2 + border
+    rects = cell_rects(-su / 2 + 0.003, su / 2 - 0.003, -sv / 2 + 0.003, sv / 2 - 0.003, nu, nv, 0.006)
+    groups = [rects, [(-su / 2, su / 2, -sv / 2, sv / 2)]]
+    base, gc, gl = inlay(c, u, v, a0, a1, b0, b1, groups)
+    add_some(m, "solar-panel", "solar-panel", CELL, gc)
+    add_some(m, label + "-lines", "body", GOLDLINE, gl)
+    if border:
+        add_some(m, label + "-frame", "body", border_col, base)
 
 
 def build():
@@ -65,19 +64,20 @@ def build():
     # THE EARTH FACE (+Z): a dark plate, the big round patch antenna on a low drum with its rings, two button antennas, a small horn
     m.add("earth-plate", "body", EDGE, box((0, 0, BZ / 2 + 0.003), (BX - 0.02, BY - 0.02, 0.006)))
     ac = V(-0.02, 0.0, BZ / 2 + 0.006)
-    m.add("patch-drum", "body", GREY, frustum(ac, ac + V(0, 0, 0.025), 0.125, 0.125, 28))
-    m.add("patch", "body", "#D8D2BE", disc(ac + V(0, 0, 0.026), (0, 0, 1), 0.12, 28))
-    m.add("patch-rings", "body", "#8A6A3A", merge([disc(ac + V(0, 0, 0.027), (0, 0, 1), r, 28, r_in=r - 0.006) for r in (0.04, 0.07, 0.1)]))
-    m.add("patch-feed", "body", GREY, frustum(ac + V(0, 0, 0.026), ac + V(0, 0, 0.04), 0.015, 0.008, 10))
+    top = ac + V(0, 0, 0.025)                      # the patch's face: the drum's rim, the patch and its rings cut from one plane
+    m.add("patch-drum", "body", GREY, merge([frustum(ac, top, 0.125, 0.125, 28, caps=False), disc(top, (0, 0, 1), 0.125, 28, r_in=0.12)]))
+    m.add("patch", "body", "#D8D2BE", merge([disc(top, (0, 0, 1), r1, 28, r_in=r0) for r0, r1 in ((0.0, 0.034), (0.04, 0.064), (0.07, 0.094), (0.1, 0.12))]))
+    m.add("patch-rings", "body", "#8A6A3A", merge([disc(top, (0, 0, 1), r, 28, r_in=r - 0.006) for r in (0.04, 0.07, 0.1)]))
+    m.add("patch-feed", "body", GREY, frustum(top - V(0, 0, 0.004), ac + V(0, 0, 0.04), 0.015, 0.008, 10))
     m.add("button", "body", WHITE, merge([frustum((x, y, BZ / 2 + 0.006), (x, y, BZ / 2 + 0.022), 0.018, 0.014, 10) for x, y in ((0.12, 0.12), (0.12, -0.12))]))
     m.add("horn", "body", GREY, frustum((0.12, 0.0, BZ / 2 + 0.006), (0.12, 0.0, BZ / 2 + 0.05), 0.012, 0.028, 4, caps=False))
     # THE WHIP: a long thin dipole from a corner of the Earth face, leaning out
-    m.add("whip-base", "body", EDGE, box((-0.15, -0.15, BZ / 2 + 0.01), (0.03, 0.03, 0.02)))
-    m.add("whip", "body", "#D9DBD6", rod((-0.15, -0.15, BZ / 2 + 0.02), (-0.45, -0.55, BZ / 2 + 0.85), 0.004, 4))
+    m.add("whip-base", "body", EDGE, box((-0.125, -0.125, BZ / 2 + 0.006), (0.03, 0.03, 0.03)))
+    m.add("whip", "body", "#D9DBD6", rod((-0.125, -0.125, BZ / 2 + 0.02), (-0.45, -0.55, BZ / 2 + 0.85), 0.004, 4))
     m.add("whip2", "body", "#D9DBD6", rod((0.15, -0.15, -BZ / 2 - 0.01), (0.35, -0.5, -BZ / 2 - 0.55), 0.004, 4))
     # small boxes on -Y: the star tracker with its baffle, a GNSS patch, the thruster's nozzle at the sky end
     tracker(m, (-0.07, -BY / 2 - 0.004, -0.08), (0, -1, -0.4), up=(0, 0, 1), r=0.022)
-    m.add("gnss", "body", WHITE, box((0.06, -BY / 2 - 0.008, 0.1), (0.06, 0.012, 0.06)))
+    m.add("gnss", "body", WHITE, box((0.06, -BY / 2 - 0.003, 0.1), (0.06, 0.03, 0.06)))
     m.add("nozzle", "body", GREY, frustum((0.08, 0.08, -BZ / 2 - 0.004), (0.08, 0.08, -BZ / 2 - 0.03), 0.008, 0.015, 8, caps=False))
     # THE TWO PANELS: one hinged at the +Y edge of each +/-X face, swung out to lie 20 degrees off the face's plane, cells on +Y; hinge blocks
     for s in (-1, 1):
@@ -92,9 +92,9 @@ def build():
         R = np.column_stack([ud, V(0, 0, 1), unit(np.cross(ud, V(0, 0, 1)))])
         if R[:, 2][1] < 0:
             R = np.column_stack([ud, V(0, 0, -1), unit(np.cross(ud, V(0, 0, -1)))])
-        m.add("panel-frame", "body", "#D8DADC", box(pc, (pl, ph, 0.012), R))
-        cells(m, "panel-cells", pc + R[:, 2] * 0.007, ud, R[:, 1], pl - 0.03, ph - 0.03, 4, 6)
-        m.add("panel-back", "body", "#3A3F48", box(pc - R[:, 2] * 0.007, (pl - 0.01, ph - 0.01, 0.002), R, faces="z"))
+        m.add("panel-frame", "body", "#D8DADC", box(pc, (pl, ph, 0.012), R, faces="xXyY"))
+        cells(m, "panel-cells", pc + R[:, 2] * 0.006, ud, R[:, 1], pl - 0.03, ph - 0.03, 4, 6, border=0.015, border_col="#D8DADC")
+        m.add("panel-back", "body", "#3A3F48", grid(pc - R[:, 2] * 0.006, R[:, 1], ud, pl, ph))
         m.add("hinge", "body", EDGE, merge([box(hinge + V(0, 0, z), (0.03, 0.02, 0.04)) for z in (-0.12, 0.12)]))
     return palette(m, {(None, "#1E2025"): EDGE, (None, "#2E3238"): EDGE, (None, "#9AA1AB"): GREY, (None, "#1A2230"): CELL, (None, "#D9DBD6"): WHITE,
                        (None, "#3A3F48"): EDGE})

@@ -3,11 +3,10 @@
 Metres, the app's axes: the Earth face and its payload on +Z, the two long wings along X, the cells to +Y.
 
 PUBLISHED: J. McDowell's GCAT (CC BY 4.0): Yaogan 45 maker SAST, bus "FY-4?" (McDowell's own doubt), about 5,000 kg; Yaogan 46
-maker CAST, a bus of its own (YG46), about 4,000 kg; both 5.0 m long, 2.5 m across, 30 m span, "Box + 2 Pan". Gunter's Space
-Page: both "likely a military earth observation or SIGINT satellite", deployable solar arrays, launched on CZ-7A from Wenchang
-on 9 Sep 2025 and 3 Nov 2025 (space.skyrocket.de/doc_sdat/yaogan-45.htm, yaogan-46.htm). Wikipedia's Yaogan list: both in
-orbits near 7,500 km at 20 degrees, roles unknown (en.wikipedia.org/wiki/Yaogan).
-NOTHING PUBLIC SHOWS THESE CRAFT: no photograph, render or patch was found (Gunter's pages show a stand-in of another craft).
+maker CAST, a bus of its own (YG46), about 4,000 kg; both 5.0 m long, 2.5 m across, 30 m span, "Box + 2 Pan". Wikipedia's Yaogan
+list: both launched on CZ-7A from Wenchang on 9 Sep 2025 and 3 Nov 2025, in orbits near 7,500 km at 20 degrees, roles unknown
+(en.wikipedia.org/wiki/Yaogan).
+NOTHING PUBLIC SHOWS THESE CRAFT: no photograph, render or patch was found.
 OURS (not published, a form of the published mass, size and span only): a 2.4 x 2.2 x 3.6 m box in gold blanket with grey
 radiator grids on +Y and -Y (a big three-axis bus of this class); on the Earth face a large payload block in silver quilt with a
 round aperture in a black shade and two dishes on posts (the role is not known: they stand for an Earth-facing payload and its

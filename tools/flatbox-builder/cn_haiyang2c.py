@@ -1,14 +1,13 @@
-"""Haiyang-2C, 2D and 2E (CAST / DFH Satellite for NSOAS, launched 2020, 2021 and 2026): the second batch of HY-2, 'modified versions of
-the earlier HY 2A and 2B spacecraft' that 'omit the microwave radiometer imager and feature two solar arrays' (Gunter's Space Page),
-with the dual-frequency altimeter, the scatterometer, the calibration radiometer, DORIS and the laser retroreflector.
+"""Haiyang-2C, 2D and 2E (CAST / DFH Satellite for NSOAS, launched 2020, 2021 and 2026): the second batch of HY-2, drawn as one design with
+two wings and no radiometer drum (from a CAST render of HY-2D; no open source says the radiometer is left out, and Wikipedia and
+Xinhua's HY-2E report list one), with the dual-frequency altimeter, the scatterometer, the calibration radiometer, DORIS and the laser retroreflector.
 
 Metres, the app's axes: +Z the Earth face (the altimeter's dish and the scatterometer), the wings along X, the cells to +Y.
 
-PUBLISHED: Gunter's Space Page 'HY 2C, ..., 2G' (the quote above; 1575 kg for 2C; HY-2E launched 2026-07-01 as part of the same
-batch); eoPortal 'HY-2A' (the CAST968 platform; the altimeter's antenna 1.4 m; HY-2E to 2H planned in the 99.3 degree Sun-synchronous
-orbit, which is why HY-2E flies at 99.3 degrees while 2C and 2D fly at 66); GCAT (J. McDowell, CC BY 4.0) S46469, S48621, S69737:
+PUBLISHED: en.wikipedia.org Haiyang (satellite) (CC BY-SA 4.0): the instruments, HY-2E launched 2026-07-01 into 99.3 degrees while
+2C and 2D fly at 66; Xinhua, 2 Jul 2026 (news.cn, facts only): HY-2E by CAST, four microwave payloads; GCAT (J. McDowell, CC BY 4.0) S46469, S48621, S69737:
 SISE, CAST-968?, 1500 kg.
-READ OFF PICTURES, LOOKED AT ONLY: CAST's render of HY-2D on Gunter's Space Page: the box in yellow-gold blanket with a stepped recess,
+READ OFF PICTURES, LOOKED AT ONLY: CAST's render of HY-2D (no longer cited: no open page carrying it was found, 2026-12-22): the box in yellow-gold blanket with a stepped recess,
 the scatterometer's round white dish high on a short pedestal, the white altimeter dish lower down, a small dish to the side, TWO
 wings of two grey panels with dark cell patches on short arms; the 1:3 model of the HY-2 craft (Wikimedia Commons) for the shared
 body, cylinder and dishes.

@@ -77,7 +77,7 @@ def esca():
 # ============================================================================================ Molniya fourth stage
 def blok_l():
     """Molniya fourth stage, Blok L and its successors Blok ML and 2BL (catalogue SL-6 R/B(2)): 2.6 m across, 2.8 m long, one
-    S1.5400 (11D33) (Astronautix 'Molniya 8K78', mirrored at fplib.org; skyrocket.de 'Blok ML'). Built on the Vostok third
+    S1.5400 (11D33) (Astronautix 'Molniya 8K78', mirrored at fplib.org). Built on the Vostok third
     stage, with two toroidal tanks of 600 mm section inside a cylindrical body (Astronautix). The jettisoned ullage unit (BOZ) is
     a catalogue object of its own (SL-6 PLAT) and is not drawn. Finish from the Blok L of the Memorial Museum of Cosmonautics
     (Commons 'Block L.jpg', CC BY-SA 4.0, looked at): a quilted pale blanket over the body, scorched brown at its seams, grey

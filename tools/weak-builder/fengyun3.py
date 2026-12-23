@@ -2,15 +2,13 @@
 
 Metres, the app's axes: +Z the Earth face (the imaging and sounding instruments), the body's 4.4 m along Y, +X the wing axis, the wing's cells to -Z (the sky).
 
-PUBLISHED (eoPortal, 'FY-3', read 2026-11-17; the page's own text): a hexahedron of 4.4 x 2.0 x 2.0 m stowed and 4.4 x 10 x 3.8 m deployed; ONE solar array on one side
-of the main body, 22.464 m2; the MWRI microwave imager 'an offset parabolic reflector with the dimensions of 977.4 mm x 897.0 mm' on a drum, and two quasi-optical reflectors
-(860 mm and 1300 mm) of the sounders; the instrument list of the FY-3A schematic (ERM, IRAS, VIRR, MWTS, MERSI, SBUS, TOU on the Earth side; MWRI, SEM, SIM).
-The array's split into FOUR panels of 2.0 x 2.808 m is the one that makes the cited 22.464 m2 AND the 10 m flight span with a 0.8 m yoke (4 x 2.0 x 2.808 = 22.464).
+PUBLISHED: McDowell's GCAT (CC BY 4.0, S32958, S37214, S39260, S43010): maker SISE, bus 'FY-3', 4.4 m long, 2.0 m across, a 10.0 m span, 'Box + 2 Pan';
+Wikipedia 'Fengyun' (CC BY-SA 4.0): built by SAST. NOT ON AN OPEN PAGE (kept as recorded, ours): the 22.464 m2 array, the 3.8 m flight height, the MWRI's
+0.977 m reflector, the 1.3 m dish, and the instruments' names on the faces.
 READ OFF PICTURES, LOOKED AT ONLY: the photograph of the Fengyun-3 mockup in the Shanghai science museum (CC BY 2.0, Commons): a silvered-and-blue blanketed long box, stepped
-silver housings with dark apertures and white cylinders on the Earth face, white rods with cone tips, a white dish on a boom, the wing on a truss from the upper edge; the
-eoPortal schematic of FY-3A (image credit CMA/NSMC): a silver body with a cream-and-gold sky end, the instruments labelled, four dark-blue panels with white strips between them;
+silver housings with dark apertures and white cylinders on the Earth face, white rods with cone tips, a white dish on a boom, the wing on a truss from the upper edge;
 and a CC BY 4.0 rendering by China News Service (Commons): gold foil on the sky face, two black-apertured cylinders, round white dish on a long mast, a long whip.
-OURS (not published): every instrument's size and place except the MWRI reflector, the blanket colours, the yoke's truss, the whip's length.
+OURS (not published): the wing's four panels, every instrument's size and place, the blanket colours, the yoke's truss, the whip's length.
 """
 import wlib
 from wlib import *  # noqa: F401,F403

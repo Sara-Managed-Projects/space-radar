@@ -2,16 +2,18 @@
 
 Metres, the app's axes: the docking face on +Y (the side the cells face), the wings along X, +Z the deck with the small sensor.
 
-PUBLISHED: maker SAST, application 'Technology, satellite servicing', 'docking mechanism, refueling system', about 5,000 kg (Gunter's Space
-Page sj-25); McDowell's GCAT (CC BY 4.0, S62485): maker SAST?, bus 'SJ21', 5,000 kg, 5.0 m long, 2.5 m across, 'Box + 2 Pan'.
-READ OFF PICTURES, LOOKED AT ONLY: the photograph on Gunter's Space Page sj-25 (sj-25__1, credited to SAST, copyright held by its owner) of
-SAST's 1:3 exhibition model of its refuelling service vehicle (the placard reads so), which Gunter's page shows for SJ-25: an eight-sided
-body in gold blanket; on its front face a large silver docking cone with the docking and refuelling mechanism inside; two yellow robotic
-arms, one rising from an upper corner with a white end tool, one folded down from a lower corner; a small sensor box and a dish on top;
-two wings of three tall dark panels.
-OURS (not published): the body's 2.6 m across the flats and 2.2 m depth, the cone's 2.0 m, the arms' segment lengths, the panels' 1.8 x 2.6 m
-read off the model's proportions -- so the span is 16 m, not the 30 m GCAT gives as its usual figure; the small parts and their places. Drawn
-from the maker's exhibition model of the vehicle type, not from a picture of the flown craft: the card must say so.
+PUBLISHED: McDowell's GCAT (CC BY 4.0, S62485): maker SAST?, bus 'SJ21', 5,000 kg, 5.0 m long, 2.5 m across, 'Box + 2 Pan'. Xinhua (Jan 2025):
+SAST built it to verify refuelling and life-extension servicing. SAST at Airshow China 2021 (Xinhua, Global Times): its refuelling service
+vehicle carries up to 1.3 t of propellant, finds its client with radar and cameras and docks to its refuelling port with a robotic arm.
+READ OFF PICTURES, LOOKED AT ONLY (all rights reserved; nothing of it is in any file): the Global Times photograph of 27 Sep 2021 of SAST's
+exhibition model of that refuelling service vehicle at the airshow, which is the vehicle type SJ-25 flew: an eight-sided body in crinkled
+gold film; on its front face a large silver dish with the docking and refuelling mechanism in its middle; two yellow arms of three
+segments, one rising from the upper right corner, one folded down from the lower left, each with a white end tool; small white sensor
+boxes and whips on the front face's rim; each wing TWO tall blue panels side by side on a dark V frame from the middle of the side face.
+OURS (not published): the body's 2.6 m across the flats and 2.2 m depth, the dish's 2.0 m, the arms' segment lengths, the panels' 1.25 x
+1.75 m and the 9.8 m span read off the model's proportions (GCAT's 30 m is its usual figure for the type, not a measurement); the small
+parts and their places. Drawn from the maker's exhibition model of the vehicle type, not from a picture of the flown craft: the card
+says so.
 """
 import math
 
@@ -62,8 +64,14 @@ def build():
     k.small_dish(m, "dish", (-0.6, -0.5, R8 * 0.92), (0, -0.3, 1), 0.25, post=0.2)
     m.add("engine", "body", k.GREY, k.frustum(V(0, -DY / 2, 0), V(0, -DY / 2 - 0.5, 0), 0.1, 0.32, 16, caps=False))
     k.gp.thrusters(m, [(V(sx * 0.8, -DY / 2, sz * 0.8), V(sx * 0.3, -1, sz * 0.3)) for sx in (-1, 1) for sz in (-1, 1)])
-    # the wings: three tall panels each, cells to +Y
-    k.wings(m, 2 * R8 * math.cos(math.radians(22.5)), 16.0, 3, 2.6, (5, 9), yoke=0.6, sada=0.35)
+    # the wings: two tall panels side by side on a V frame from the side face's middle, cells to +Y (the exhibition model)
+    sx = 2 * R8 * math.cos(math.radians(22.5))
+    for sgn in (-1, 1):
+        k.wing(m, sgn, sgn * (sx / 2 + 0.02), 2, 1.25, 1.75, (6, 9), yoke_len=0.75, sada_len=0.25, sada_r=0.12, gap=0.06)
+    # the white sensor boxes and whips on the front face's rim
+    y1 = DY / 2 + 0.05
+    m.add("rim-sensor", "body", k.WHITE, k.merge([k.box(V(1.05 * math.cos(t), y1 + 0.06, 1.05 * math.sin(t)), (0.16, 0.12, 0.16)) for t in (0.5, 2.0, 3.6, 5.2)]))
+    m.add("whip", "body", k.WHITE, k.merge([k.rod(V(x, y1, 1.2), V(x, y1 + 0.05, 1.55), 0.012, 4) for x in (-0.35, 0.35)]))
     return palette(m, {**FOLDS, (None, "#A9B0B9"): k.SILVER_D, (None, "#C7CCD2"): k.OSR})
 
 

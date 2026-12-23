@@ -1152,11 +1152,11 @@ function buildOneWeb() {
  * launch-date gate is the other half, which is below.
  *
  * WHAT IS PUBLISHED, AND BY WHOM
- *   v1.0 / v1.5   "a flat panel design with a single solar panel", about 260 kg (Gunter's Space
- *                 Page, Starlink Block v1.0). ONE array is the fact that matters.
+ *   v1.0 / v1.5   a flat box and a single solar array, 260 kg (McDowell's GCAT, CC BY 4.0, "Box + pan",
+ *                 Starlink V1.0). ONE array is the fact that matters.
  *   v2 Mini       a body "over 4.1 meters wide", TWO arrays unfurling to "about 100 feet (30
- *                 meters)", each 52.5 m^2, 800 kg (Spaceflight Now, 2023-02-26). Gunter's adds that
- *                 the bus is "twice the size of the Starlink Block v1.5 satellites".
+ *                 meters)", each 52.5 m^2, 800 kg (Spaceflight Now, 2023-02-26). McDowell's table of
+ *                 SpaceX's FCC filing gives the v1.5 bus as 2.8 x 1.3 m and the v2 Mini's as 4.1 x 2.7 m.
  *
  * THE ONE NUMBER HERE THAT NOBODY PUBLISHES is v1.5's span. SpaceX gives the v2 Mini's 30 m and not
  * its predecessor's. Nine metres is what this project draws it at, from the chassis plus the single
@@ -1639,7 +1639,7 @@ function buildRadarImager() {
  * built out of flat reflectors, which is exactly what these are, so the geometry is left
  * deliberately coarse and flat-shaded rather than smoothed.
  *
- * Sources: AJISAI 2.15 m and 318 mirrors from eoPortal's EGS page; the family's diameters from
+ * Sources: AJISAI 2.15 m and 318 mirrors from NASA's ILRS page and Wikipedia; the family's diameters from
  * their own mission pages. `realSizeM` is AJISAI's, the largest and the only one on `visual`.
  */
 function buildGeodeticSphere() {
@@ -1694,8 +1694,8 @@ function buildGeodeticSphere() {
  * 8.02 m on a side. The array is built from identical square modules, so a square is the right
  * idealisation -- but it is ours, and this sentence is where that is admitted.
  *
- * Sources: BlueBird Block 1 on Gunter's Space Page (space.skyrocket.de/doc_sdat/bluebird-1.htm)
- * for 64.38 m^2 and ~1500 kg; ast-science.com/bluebird-1-5 for the 148 Microns and the two faces;
+ * Sources: BlueBird Block 1: 64.38 m^2 is ours from the earlier record and no open page was re-read for it; ~1500 kg from
+ * McDowell's GCAT (CC BY 4.0, S61047); ast-science.com/bluebird-1-5 for the 148 Microns and the two faces;
  * ast-science.com/next-gen-bluebird for the Block 2 area.
  */
 const BLUEBIRD_SIDE_M = 8.02; // sqrt(64.38 m^2): the Block 1 array, as a square

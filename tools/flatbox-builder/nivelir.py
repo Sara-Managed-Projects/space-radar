@@ -3,8 +3,8 @@ ILLUSTRATIVE: no picture of the craft is public; this is a form-factor model of 
 
 Metres, the app's axes: the hexagonal body's axis along Z (+Z the end with the optics, toward the Earth), its faces wrapped in cells.
 
-PUBLISHED: GCAT: about 100 kg, 1.0 m long, 0.4 m across, shape "Hex Cyl + Ant" (a hexagonal cylinder with antennas). Gunter's Space
-Page (nivelir.htm): about 50 kg, solar cells and batteries, small chemical thrusters (observed manoeuvres); The Space Review (B.
+PUBLISHED: GCAT: about 100 kg, 1.0 m long, 0.4 m across, shape "Hex Cyl + Ant" (a hexagonal cylinder with antennas). The Space
+Review (B.
 Hendrickx, articles 4979 and 4982): a TsNIIKhM schematic giving 54 kg, an MVSK 84 hydrazine tank of about eight litres, an S-band
 transmitter near 2280 MHz, and an inspector vision system with laser rangefinders (Wikipedia, Nivelir).
 READ OFF PICTURES: none; no image of COSMOS 2504, 2538 or any Nivelir inspector was found.

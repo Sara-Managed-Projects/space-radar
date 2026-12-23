@@ -5,15 +5,14 @@ box's centre.
 
 PUBLISHED: Thales Alenia Space, 'EUTELSAT KONNECT VHTS communications satellite successfully launched' (2022-09) and 'New generation
 satellite EUTELSAT KONNECT VHTS ... heading to Kourou' (2022-07): the largest satellite the maker has built, about 9 m high, a span of
-more than 45 m, 6.4 t at launch, all-electric on the Spacebus NEO, a Ka-band payload of 500 Gbps with a digital processor. Gunter's
-Space Page (space.skyrocket.de/doc_sdat/eutelsat-konnect-vhts.htm): Spacebus-Neo-200, two deployable arrays, four PPS-5000 plasma
-thrusters. McDowell's GCAT (CC BY 4.0), 53765: 8.8 m long, 3.5 m across, 45 m span. Drawn: a box 3.0 (N-S) x 3.5 (E-W) x 7.8 m,
+more than 45 m, 6.4 t at launch, all-electric on the Spacebus NEO, a Ka-band payload of 500 Gbps with a digital processor. Wikipedia
+'Eutelsat Konnect VHTS' (CC BY-SA 4.0): SB NEO 200. McDowell's GCAT (CC BY 4.0), 53765: 8.8 m long, 3.5 m across, 45 m span. Drawn: a box 3.0 (N-S) x 3.5 (E-W) x 7.8 m,
 8.8 m with the deck's horns and the launch ring; 45 m over the wings.
 READ OFF PICTURES, LOOKED AT ONLY: ESA/Arianespace/CNES's photograph of the craft before encapsulation in Kourou
 ('EUTELSAT KONNECT VHTS sendo encapsulado.jpg', Wikimedia Commons, CC0): a tall box; on the east-west wall a stowed dark carbon
 reflector about as wide as the wall, its back framed by a white-silver blanketed rim, an inner ring and a cross; silver blanket and
-pale radiator panels above it toward the Earth end. The maker's renders ('konnect-vhts_vx-3344', 'KONNECT VHTS with Earth', and the
-render on Gunter's Space Page): four deployed reflectors, two off each of the east and west walls, one high and one low, each with a
+pale radiator panels above it toward the Earth end. The maker's renders on its own press page (thalesaleniaspace.com, read 2026-12-22, all
+rights reserved: 'konnect-vhts_vx-3344', 'Konnect VHTS_Artistic_view_Final'): four deployed reflectors, two off each of the east and west walls, one high and one low, each with a
 pale rim and a spoked backing frame; mirror-silver north and south faces; gold blanket low on the walls and round the aft end; wings
 of five panels of near-black, brown-cast cells, the third panel from the body carrying a panel each side across the wing (a cross).
 OURS (ESTIMATED): the central feed array's 1.3 m and 6 x 6 horns (added after the review of #1762, read off 'konnect-vhts_vx-3344'), the reflectors' 2.9 m, their arms, places and tilts (the six-spoke frame is the renders'; the photograph's cross is

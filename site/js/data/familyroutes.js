@@ -72,19 +72,19 @@ export const FAMILIES = [
   ['fengyun-3e', 'Fengyun-3E', 'renders', 0, '11tc'],
   // GCAT S57490, S65815 FY-3 bus by SISE/SAST; NSMC's FY-3F photograph and renders of FY-3F and FY-3H show the same gold layout with the MWRI-2 reflector above the top end
   ['fengyun-3fh', 'Fengyun-3F / 3H', 'renders', 0, '18cy 6f9'],
-  // GCAT S56232 SAST-3000 bus, 3850 kg, 5.2 m; Gunter 'Feng Yun 3G, 3I' a different craft from the FY-3 series (two arrays, rain radar)
+  // GCAT S56232 SAST-3000 bus, 3850 kg, 5.2 m; NSMC's FY-3G page lists the rain radar PMR and its pictures show two wings, a different craft from the FY-3 series
   ['fengyun-3g', 'Fengyun-3G', 'renders', 0, '17e0'],
-  // GCAT S31113 CAST-968; Gunter 'HY 1A, 1B' (CAST968 box with twin wings); HY-1C/1D are a different bus (CAST2000) and look different
+  // GCAT S31113 CAST-968; Wikipedia's Haiyang: HY-1A and 1B carry COCTS and CZI on the CAST968 bus, HY-1A with two solar arrays; HY-1C/1D look different
   ['haiyang-1b', 'Haiyang-1B', 'renders', 0, 'o09'],
-  // Gunter 'HY 1C, 1D' one design on the CAST-2000 bus (GCAT says CAST-968 for both); one render for both
+  // GCAT S43609 and S45721 give both DFHZ, CAST-968, 442 kg; Wikipedia's Haiyang gives both the same five instruments (and HY-1D the CAST2000 bus); one form for both
   ['haiyang-1c', 'Haiyang-1C / 1D', 'renders', 0, 'xnd 1mo'],
-  // Gunter 'HY 2A, 2B' one design with the microwave radiometer and ONE array; eoPortal CAST968 platform; GCAT CAST-968? for both
+  // Wikipedia's Haiyang gives HY-2A and 2B the same instruments, the microwave radiometer among them; GCAT CAST-968? and 1500 kg for both; ONE wing as the 1:3 model shows
   ['haiyang-2a', 'Haiyang-2A / 2B', 'dimensions', 0, 't5h 4j6'],
-  // Gunter 'HY 2C, ..., 2G' lists HY-2C, 2D and 2E (launched 2026-07-01) as one modified design without the radiometer and with two arrays; HY-2E's 99.3 deg orbit matches eoPortal's plan for 2E-2H
+  // GCAT S46469, S48621, S69737 (SISE, CAST-968?, 1500 kg); Wikipedia's Haiyang: 2C and 2D at 66 deg, 2E launched 1 Jul 2026 (UTC) into 99.3 deg; drawn as one design with two wings and no radiometer drum, which no open source supports: Wikipedia and Xinhua's HY-2E report list a microwave radiometer
   ['haiyang-2c', 'Haiyang-2C / 2D / 2E', 'renders', 0, 'zut 1ns gak'],
-  // Gunter 'HY 3A, 3B' (CAST2000 bus, W-SAR) with CAST's render; GCAT CAST-968?; only one object
+  // GCAT S58349 (DFHS, CAST-968?, 1500 kg); only one object; its bus is not published in an open source (Wikipedia's Haiyang lists SAR, the launch report names ocean-colour imagers)
   ['haiyang-3a', 'Haiyang-3A', 'renders', 0, '190t'],
-  // Gunter 'HY 4A' with its render; GCAT CAST-968?; only one object
+  // GCAT S61936 (CAST, CAST-968?, 1500 kg); Xinhua: a synthetic aperture radiometer and active/passive sensors; the shape from a render no longer cited (no open page with it was found); only one object
   ['haiyang-4', 'Haiyang-4', 'renders', 0, '1bsg'],
   // models-milcom-7: CBAS (GCAT 3 200 kg, 7.0 m, span 35 m; maker and bus undisclosed): USA 283 and USA 342. No picture of either is public, so
   // the file is a generic geostationary relay at GCAT's size (registry kind: illustrative, origin: built) and the card says so
@@ -114,27 +114,27 @@ export const FAMILIES = [
   // models-megacon-4 (internal #58): every Qianfan (Thousand Sails) craft, QIANFAN-n and the QIANFAN n OBJECT x records of the same launches; the 275
   // numbers of the catalogue of 2026-12-21 and, by the prefix, every QIANFAN-n launched after it (registry row qianfan)
   ['qianfan', 'a Qianfan (Thousand Sails) satellite', 'renders', 1, '1al7 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 w4 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 il 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 eq 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 9x 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 27d 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1zu 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 bo 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 e 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 5o 1 1k 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 am 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 v 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 ns9 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2 fd 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1', 'QIANFAN-'],
-  // models-families-7: begin -- forge #174. Every GEESAT-n nn of the catalogue of 2026-12-21: Gunter's Space Page gives one specification (Geespace, 130 kg, two arrays) for all six batches
+  // models-families-7: begin -- forge #174. Every GEESAT-n nn of the catalogue of 2026-12-21: one file for all six batches (Geespace; the later batches about 130 kg, CircleID)
   ['geesat', 'GeeSAT', 'dimensions', 0, '14q9 1 1 1 1 1 1 1 1 4ps 1 1 1 1 1 1 1 1 1 1 1m8 1 1 1 1 1 1 1 1 1 35v 1 1 1 1 1 1 1 1 1 1 bp 1 1 1 1 1 1 1 1 1 1 49 1 1 1 1 1 1 1 1 1 1'],
   // models-families-7: end
   // Wikipedia's Tianlian names every Tianlian I on the DFH-3 bus; GCAT S41869, S49011 CAST DFH-3, 'Box + 2 Pan + Dish'
   ['tianlian-1', 'Tianlian 1', 'renders', 0, 'wb1 5ie'],
   // Wikipedia's Tianlian names Tianlian II on the DFH-4 bus; GCAT CAST DFH-4 for 01-05 (06 not yet in GCAT)
   ['tianlian-2', 'Tianlian 2', 'renders', 0, 'y0c 4kp 2dz 7x1 8d s5a'],
-  // Gunter sj-20 'Configuration: DFH-5 Bus'; GCAT S44910 CAST DFH-5
+  // GCAT S44910 CAST DFH-5; CAST: the DFH-5 platform's first flight
   ['shijian-20', 'Shijian-20 (DFH-5)', 'renders', 0, 'yni'],
-  // its own render (Gunter sj-17, DFH-4S bus); GCAT S41838 CAST
-  ['shijian-17', 'Shijian-17', 'renders', 0, 'wa6'],
-  // Gunter tjs-1 lists TJS 1, 4, 9 as one CAST series; GCAT S40892, S44637, S50574 CAST 'DFH-4?' 4,000 kg 'Box+ 2 panels +dish'
-  ['tjs-qianshao-3', 'TJS-1, 4 and 9', 'renders', 0, 'vjw 2w1 4kx'],
-  // Gunter tjs-2 lists TJS 2, 5, 6, 13 as one SAST series ('SAST-5000 ?'); GCAT SISE for all (bus FY-4? for 2/5/6, TJS13 for 13)
-  ['tjs-sast-5000', 'TJS-2, 5, 6 and 13', 'renders', 0, 'wc7 2d7 217 b8v'],
-  // its own Gunter page (sj-25, SAST, docking and refuelling), illustrated by SAST's exhibition model of the refuelling vehicle; GCAT S62485
+  // GCAT S41838 CAST 'DFH-4?' 3,000 kg; no picture of the craft followed: generic
+  ['shijian-17', 'a CAST geostationary technology satellite', 'dimensions', 1, 'wa6'],
+  // GCAT S40892, S44637, S50574 CAST 'DFH-4?' 4,000 kg 'Box+ 2 panels +dish'; no picture: generic
+  ['tjs-qianshao-3', 'a CAST geostationary satellite with a large dish', 'dimensions', 1, 'vjw 2w1 4kx'],
+  // GCAT SISE 4,000 kg 'Box+ 2 panels' for TJS 2, 5, 6, 13; no picture: generic
+  ['tjs-sast-5000', 'a SAST geostationary test satellite', 'dimensions', 1, 'wc7 2d7 217 b8v'],
+  // GCAT S62485 (SAST?, bus SJ21); Xinhua: refuelling and life-extension servicing; drawn after SAST's exhibition model of its refuelling vehicle (Global Times, 2021)
   ['shijian-25', 'Shijian-25', 'renders', 0, '1c7p'],
   // its own photograph in orbit (Maxar, 3 Jun 2025); GCAT S64199 HARB/DFH
   ['shijian-26', 'Shijian-26', 'dimensions', 0, '1djb'],
-  // its own render on Gunter zx-9 (Spacebus-4000C2); GCAT S33051 THALES Spacebus 4000C1
-  ['zhongxing-9', 'Zhongxing-9 (ChinaSat 9)', 'renders', 0, 'pi3'],
+  // GCAT S33051 THALES Spacebus 4000C1; no picture of the craft followed: generic, on the bus family's layout
+  ['zhongxing-9', 'a Spacebus 4000 Ku broadcast satellite', 'dimensions', 1, 'pi3'],
   // models/cn-gov (familyroutes): end
   // models-milcom-6: GCAT and the Space Force fact sheet: Milstar Block I (Lockheed Martin); USA 115 is Milstar-1 2 (DFS-2), the only Block I left in the catalogue copy
   ['milstar-1', 'Milstar Block I', 'dimensions', 0, 'iao'],
@@ -142,7 +142,7 @@ export const FAMILIES = [
   ['milstar-2', 'Milstar Block II', 'dimensions', 0, 'km3 cl f3'],
   // models-milcom-6: GCAT DSCS III B13, B11, A3, B6 (one design, drawn alike: the flown craft all wear the white lens shields)
   ['dscs-3', 'DSCS III', 'dimensions', 0, 'jaz 178 v0 54'],
-  // models-milcom-6: GCAT and Gunter: GSSAP 4, 5, 6 (Orbital ATK / Northrop Grumman GEOStar-1); 41745 is USA 271, 51280/51281 USA 324/325
+  // models-milcom-6: GCAT: GSSAP 4, 5, 6 (Orbital ATK / Northrop Grumman GEOStar-1); 41745 is USA 271, 51280/51281 USA 324/325
   ['gssap', 'GSSAP', 'renders', 0, 'w7l 7cv 1'],
   // models-milcom-6: Telesat's Phase 1 LEO test satellite (SSTL-42), CelesTrak 'LEO 1 (LEO VANTAGE 1)'
   ['telesat-leo-vantage-1', 'Telesat LEO Vantage 1', 'dimensions', 0, 'x9l'],
@@ -150,27 +150,27 @@ export const FAMILIES = [
   ['telesat-leo-3', 'Telesat LEO 3', 'dimensions', 0, '18a8'],
   // models-milcom-6: Impulse Space Mira, the fixed-array form: CelesTrak 'LEO EXPRESS 1' and '2' (Impulse's mission pages)
   ['impulse-mira', 'Impulse Space Mira', 'dimensions', 0, '18zh 3dg'],
-  // models-milcom-6: Impulse Space Mira, the upgraded form with deployable wings: 'LEO EXPRESS 3' and '4' (Impulse's upgrade page; Gunter lists 3 and 4 together)
+  // models-milcom-6: Impulse Space Mira, the upgraded form with deployable wings: 'LEO EXPRESS 3' and '4' (Impulse's upgrade page)
   ['impulse-mira-2', 'Impulse Space Mira (upgraded)', 'renders', 0, '1fgf qkc'],
   // GCAT maker SAST or SISE (TJS-3 CAST), 3,000-6,000 kg, 5.0 x 2.5 m (4.0 m for TJS-22, SJ-31), 20-30 m span; no picture of any
   ['sast-geo-form', 'a SAST geostationary satellite (SAST-5000 class)', 'form', 1, 'xuq 41l 5z 6ui 3js 9t 6o 3j b4 2d6 8o 1hp 9b 2w'],
   // GCAT S55131 'CAST?' 'DFH-4E?' 5,000 kg; S66549 CAST 'SJ28' 4,000 kg; both 5.0 x 2.5 m, span 30 m; no picture
   ['cast-geo-form', 'a CAST geostationary satellite (DFH-4 size class)', 'form', 1, '16jf 8t6'],
-  // GCAT CAST, 10,000-12,000 kg, 7.0 x 4.0 m (TJS-11/20/23/25 bus 'TJS11'; Yaogan-41 'YG41'); Gunter tjs-11 one series; no picture
-  ['cast-heavy-form', 'a CAST geostationary satellite of 10-12 t', 'form', 1, '197a c6 5hu u4 1qg'],
+  // GCAT CAST, 10,000-12,000 kg, 7.0 x 4.0 m (TJS-11/20/23/25 bus 'TJS11'; Yaogan-41 'YG41'); body after the clean-room photo of Shijian-20
+  ['cast-heavy-form', 'a CAST heavy geostationary satellite', 'dimensions', 1, '197a c6 5hu u4 1qg'],
   // GCAT S67403 SECM 1,000 kg 1.0 x 1.5 m span 5 m; no picture
   ['secm-small-form', 'a small SECM satellite of about 1 t', 'form', 1, '1g0b'],
-  // GCAT bus CAST-2000? maker DFHZ; Gunter tianhui-1.htm lists Tianhui 1-01 to 1-04 as one design (only 1-04 is in this group)
-  ['tianhui-1', 'Tianhui-1', 'renders', 0, '11uh'],
-  // Gunter tianhui-2.htm: two identical X-band InSAR satellites per group (2-01, 2-02); GCAT same maker/bus/mass for all four
+  // GCAT bus CAST-2000? maker DFHZ; the series is one design (only 1-04 is in this group); no picture of the craft followed: generic, on the CAST2000 layout
+  ['tianhui-1', 'a Tianhui-1 mapping satellite', 'dimensions', 1, '11uh'],
+  // GCAT: maker SAST, bus CAST-2000?, 1,000 kg for both pairs
   ['tianhui-2-form', 'a Tianhui-2 radar satellite', 'form', 1, 'y3z 2 3r2 1'],
   // GCAT bus CAST-2000 (Yaogan 4, 7) or CAST-2000? (Yaogan 2, 11, 24, 30-01, all Shijian 11, Tianhui 6A/6B, Tianhui 7)
   ['cast2000-form', 'a CAST2000 satellite', 'form', 1, 'oaq 1ic 21e m tb fp z 13x bq hp p o wb 155 g0 9hu 3 8ud 4u 4s'],
-  // GCAT bus JB-5 maker SAST for both; Gunter yaogan-1.htm: Yaogan 1, 3, 10 = JB-5 1, 2, 3 (Yaogan 1 broke up in 2010, not in the catalogue)
+  // GCAT bus JB-5 maker SAST for both; Wikipedia: JB-5 radar
   ['yaogan-jb5-form', 'a JB-5 radar satellite', 'form', 1, 'owx 3i9'],
-  // GCAT bus JB-9 maker SAST; Gunter yaogan-8.htm: Yaogan 8, 15, 19, 22, 27 = JB-9 1 to 5, optical, 1,040 kg
+  // GCAT bus JB-9 maker SAST; Wikipedia: Yaogan 8, 15, 19 electro-optical
   ['yaogan-jb9-form', 'a JB-9 optical satellite', 'form', 1, 'rvd 1q1 tc o1 gr'],
-  // Gunter yaogan-29.htm: Yaogan 29, 33-01R, 33-02, 33-03, 33-04 one radar type by SAST, 1,040 kg, 'a different design' from JB-5; GCAT puts them under JB-9 with the optical Yaogan 8 series
+  // GCAT bus JB-9 maker SAST; Wikipedia: Yaogan 29 and 33 radar
   ['yaogan-29-form', 'a Yaogan-29-class radar satellite', 'form', 1, 'vny 4u0 4xo 35v 4h'],
   // models/cn-gov (familyroutes): end
   // models-milcom-1: begin -- the military and government families' first pass (registry/models.yaml rows of the same ids)
@@ -420,7 +420,7 @@ export const FAMILIES = [
   ['disksat', 'DiskSat', 'dimensions', 0, '1fv7 1 1 1'],
   // big-1 (2026-12-22): craft of 200 kg and more still generic; all forms
   ['hlw-jss', 'a Chinese satellite-internet test satellite', 'form', 1, '187c 1 12y 1 1 3nk 1 1 1oq 1 1 1 2d7 40 1 1 1 di 1 1 1'],
-  ['gaofen-12-form', 'a Chinese radar imaging satellite (Gaofen-12)', 'form', 1, 'yfi 5h 2ik 7dz 30t'],
+  ['gaofen-12-form', 'a Chinese radar imaging satellite (Gaofen-12)', 'form', 1, 'yfi 5h 2ik 3q9 3nq 30t'], // with GAOFEN-12 03 (52912; GCAT S52912 the same bus and size, models/named-1)
   ['korsat', 'a South Korean military reconnaissance satellite (KORSAT)', 'form', 1, '193z rh 299 yt 21z'],
   ['aerospacelab-vsp', 'a small satellite on the VSP bus (Aerospacelab)', 'form', 1, '19mc b 1 1 5vv'],
   ['jackal', 'a Jackal autonomous orbital vehicle (True Anomaly)', 'form', 1, '19mf 7 2i4 54a'],
@@ -445,6 +445,17 @@ export const FAMILIES = [
   ['eros-c3', 'EROS C3', 'renders', 0, '16cg'],
   ['asnaro-1', 'ASNARO', 'dimensions', 0, 'v3e'],
   ['naos', 'NAOS (LUXEOSys)', 'dimensions', 0, '1eed'],
+  // big-8 (2026-12-22): craft of 200 kg and more, built to their makers' renderings
+  ['amos-3', 'AMOS-3', 'dimensions', 0, 'pay'],
+  ['thuraya-4', 'Thuraya 4-NGS', 'dimensions', 0, '1c7n'],
+  // big-7 (2026-12-22): craft of 200 kg and more, built to launch-agency, operator and news pictures
+  ['ds-eo', 'DS-EO', 'dimensions', 0, '14uf'],
+  ['ds-sar', 'DS-SAR', 'dimensions', 0, '18cp'],
+  ['khayyam', 'Khayyam', 'dimensions', 0, '156i'],
+  ['arab-satellite-813', 'The Arab Satellite 813', 'dimensions', 0, '1foy'],
+  // big-7 (2026-12-22): craft of 200 kg and more with no picture this project may use; forms
+  ['gravitas', 'a large commercial demonstration satellite (Gravitas)', 'form', 1, '1gun'],
+  ['prsc-s1', 'a Pakistani radar satellite (PRSC-S1)', 'form', 1, '1e73'],
   ['astrosat-1000', 'an Astrosat-1000 imaging satellite', 'form', 1, 'x6l js 2ph'],
   ['aist-2t', 'a Russian AIST-2T stereo imaging satellite', 'form', 1, '1fw5 1'],
   // big-2 (2026-12-22): CHASE to its overview paper's pictures (replaces the chase-form route)
@@ -478,42 +489,41 @@ export const FAMILIES = [
   // collection D5: end
   // GCAT bus JB-8 (Yaogan 9-25, maker CAST) and JB-8B (Yaogan 31, maker DFHZ), all 500 kg
   ['yaogan-jb8-form', 'a JB-8 ocean-surveillance satellite', 'form', 1, 's3h 1 1 204 1 1 6a 1 1 o4 1 1 6b 1 1 29j 1 1 3a7 1 3 4b 2 2 4f 2 1'],
-  // GCAT maker SECM for all Yaogan 30-02..30-11 triplets (35 deg); Gunter yaogan-30-01.htm: one series 'CX 5', CAS small satellite centre (Gunter's 30-01..30-10 numbering = CelesTrak 30 02..30 11)
+  // GCAT maker SECM for all Yaogan 30-02..30-11 triplets (35 deg), GCAT's Chuangxin-5
   ['yaogan-cx5-form', 'a CX-5 satellite', 'form', 1, 'x4x 1 1 29 1 1 1f 1 1 2f 1 1 zh 1 1 s1 1 1 11d 1 1 18u 1 1 c3 1 2 4j 2 1'],
-  // Gunter: Yaogan 12, 21 (JB-10) and 14, 28 (JB-11) on the 'Phoenix-Eye-2 bus', CAST; GCAT JB-10/JB-11 maker CAST 2,700-3,000 kg; Yaogan 26 (GCAT JB-13?, Gunter JB-12, no bus named) a 3 t CAST optical craft of the same orbit class
+  // GCAT bus JB-10 / JB-11 maker CAST; Wikipedia: Yaogan 12, 14, 21 electro-optical
   ['yaogan-phoenix-eye-2-form', 'a Phoenix-Eye-2 optical satellite', 'form', 1, 't83 am 1ge 63 ig'],
   // Yaogan 35, 36 and 39 objects whose GCAT maker is DFHZ (CAST's DFH Satellite Co.), each about 300 kg, 'Box + 2 Pan'; Wikipedia lists these 35-degree triplets as ELINT, makers CAST/SAST
   ['yaogan-cast-trio-form', 'a CAST Yaogan triplet member of about 300 kg', 'form', 1, '123y 3 2pm bf 5o 2 2 6i 1 2 50 2r 1 95 2 ac 4 232 4 7j 4 4b 4 2o 4 47 4 bg 2'],
-  // Yaogan 35, 36 and 39 objects whose GCAT maker is SAST, and every Yaogan 43 (GCAT maker SAST for all), each about 300 kg, 'Box + 2 Pan'; Gunter gives Yaogan 43 about 300 kg
+  // Yaogan 35, 36 and 39 objects whose GCAT maker is SAST, and every Yaogan 43 (GCAT maker SAST for all), each about 300 kg, 'Box + 2 Pan'; Wikipedia lists the Yaogan 43 groups at 35 deg, makers CAST, SAST and others
   ['yaogan-sast-trio-form', 'a SAST Yaogan triplet or group member of about 300 kg', 'form', 1, '1554 hf 2q 97 ac 236 7m 4h 2r 4b bj 1gs 1 1 1 1 1 1 1 1 db 1 1 1 1 1 ij 1 1'],
-  // GCAT gives every Yaogan 32 (maker SECM?) and Yaogan 34 (DFHZ/SAST) the same 500 kg and 'Box + 2 Pan'; Gunter: Yaogan 34 optical, about 500 kg; 2023-048A: GCAT names it Yaogan 34-04, SAST, 500 kg, Box + 2 Pan, like the other Yaogan 34s
+  // GCAT gives every Yaogan 32 (maker SECM?) and Yaogan 34 (DFHZ/SAST) the same 500 kg and 'Box + 2 Pan'
   ['yaogan-500kg-form', 'a Yaogan satellite of about 500 kg', 'form', 1, 'xoa 1 3mh sz 1 230 1o5 1h0'],
-  // GCAT: maker DFHZ, bus YG40, 500 kg, 2.0 x 1.5 m, 4.0 m span for 40-01..40-03; Gunter lists 40-04 (24 Sep 2026, 2026-222) as the same series; 100823-100825 are named YAOGAN-40 04A-C by CelesTrak
+  // GCAT: maker DFHZ, bus YG40, 500 kg, 2.0 x 1.5 m, 4.0 m span for 40-01..40-03; Wikipedia's Yaogan lists 40-04 (24 Sep 2026, ELINT, CAST, CZ-6A) like the others; 100823-100825 are named YAOGAN-40 04A-C by CelesTrak
   ['yaogan-40-form', 'a Yaogan-40 group satellite', 'form', 1, '18me 2 1 4p1 1 1 195 1 1 r7w 1 1'],
-  // GCAT: Yaogan 47 1,500 kg, 3.0 x 2.0 m, 12 m span; Yaogan 50-01/02 1,500 kg, 4.0 x 2.0 m, 10 m span; Wikipedia 'SAR (presumed)' for both; 101149, 101520, 101715 named YAOGAN-50 03/04/05 by CelesTrak, Gunter lists 50-03 and 50-04 as the same series
+  // GCAT: Yaogan 47 1,500 kg, 3.0 x 2.0 m, 12 m span; Yaogan 50-01/02 1,500 kg, 4.0 x 2.0 m, 10 m span; Wikipedia 'SAR (presumed)' for both; 101149, 101520, 101715 named YAOGAN-50 03/04/05 by CelesTrak, Wikipedia lists 50-03 and 50-04 in 50-01's orbit
   ['yaogan-radar-1500kg-form', 'a Yaogan radar-class satellite of about 1,500 kg', 'form', 1, '1fos cd l7 pfd ab 5f'],
-  // GCAT: Yaogan 37 (DFHZ, 1,000 kg) and Yaogan 42-01/02 (SAST, 1,500 kg), all 2.5 x 2.5 m, 5 m span, 'Box + 2 Pan'; Gunter: 42 likely Earth observation, 37 unknown purpose
+  // GCAT: Yaogan 37 (DFHZ, 1,000 kg) and Yaogan 42-01/02 (SAST, 1,500 kg), all 2.5 x 2.5 m, 5 m span, 'Box + 2 Pan'; Wikipedia: roles unknown for both
   ['yaogan-1t-form', 'a Yaogan satellite of 1,000 to 1,500 kg', 'form', 1, '16mk 37b 4i'],
-  // GCAT: Yaogan 45 (SAST, bus FY-4?, 5,000 kg) and Yaogan 46 (CAST, YG46, 4,000 kg), both 5.0 x 2.5 m, 30 m span; Wikipedia/Gunter: both CZ-7A, ~7,500 km, 20 deg, role unknown
+  // GCAT: Yaogan 45 (SAST, bus FY-4?, 5,000 kg) and Yaogan 46 (CAST, YG46, 4,000 kg), both 5.0 x 2.5 m, 30 m span; Wikipedia: both CZ-7A from Wenchang, ~7,500 km, 20 deg, role unknown
   ['yaogan-meo-form', 'a Yaogan satellite of 4 to 5 tonnes in a 7,500 km orbit', 'form', 1, '1el7 ku'],
-  // GCAT bus Tianmu, maker TIANMU for all twenty; Gunter tianmu-1.htm lists 01-22 as one constellation by one contractor (Shenzhen Mofang); 2023-003C and 2023-003E: GCAT names them Tianmu-1 qixiang xingzou 01 and 02, maker TIANMU, the Tianmu bus
+  // GCAT bus Tianmu, maker TIANMU for all twenty; Shenzhen Daily: the constellation built by Shenzhen MagicCube; 2023-003C and 2023-003E: GCAT names them Tianmu-1 qixiang xingzou 01 and 02, maker TIANMU, the Tianmu bus
   ['tianmu-1-form', 'a GNSS radio-occultation smallsat of about 50 kg', 'form', 1, '16jj 2 n8 1 1 1 13j 1 1 1 yj 1 1 1 c 1 1 1 11 1 1 1'],
-  // GCAT bus YH-2 for all twelve; Gunter yunhai-2.htm: identical satellites, two clusters of six
-  ['yunhai-2', 'Yunhai-2', 'renders', 0, 'xvp 1 1 1 1 2 but 1 1 1 1 1'],
-  // GCAT bus NX-1 maker DFHZ for all ten; Gunter zhongzi.htm lists 1-01..1-05 and 2-01..2-05 as one series by DFH Satellite Co.
+  // GCAT bus YH-2 maker DFHS for all twelve; no picture of the craft followed: generic
+  ['yunhai-2', 'a GNSS radio-occultation smallsat of about 100 kg', 'dimensions', 1, 'xvp 1 1 1 1 2 but 1 1 1 1 1'],
+  // GCAT bus NX-1 maker DFHZ for all ten; drawn after Xinhua's stills of the craft (2019)
   ['ningxia-1', 'Ningxia-1 (Zhongzi)', 'dimensions', 0, 'yjv 1 1 1 1 39n 1 1 1 1'],
-  // GCAT bus YY-1 for all nine; Gunter yunyao-1-18.htm lists the whole Yunyao-1 series as one design. The twentieth pass adds 2024-105C
-  // and 2024-105E (GCAT's Zhangjiang Gaoke and Yunyao-1 26, both YY-1 bus, 50 kg, as the rest of the launch)
-  ['yunyao-1', 'Yunyao-1', 'dimensions', 0, '19c6 1 1 w7 2 2n3 1 1 1 1 1'],
+  // GCAT bus YY-1 maker CGSTL for all, including 2024-105E (GCAT's Zhangjiang Gaoke and Yunyao-1 26, both YY-1, 50 kg); no picture: generic
+  ['yunyao-1', 'a GNSS radio-occultation weather smallsat of about 50 kg', 'dimensions', 1, '19c6 1 1 w7 2 2n3 1 1 1 1 1'],
   // GCAT 2025-103E = Beiyou-2/Tianyi-45, 2025-103F = Beiyou-3/Tianyi-46; Spacety's note: twin craft with the same payloads, photographed side by side
   ['tianyi-45-bupt', 'Tianyi-45 / Tianyi-46 (BUPT-2, BUPT-3)', 'dimensions', 0, '1df8 1'],
-  // GCAT: 2B and 2C both made by Zhejiang University (ZJUNI), 30 kg, 0.3 m, same row values; 2A has another maker and size (held)
-  ['tianping-2-zju', 'Tianping-2B / Tianping-2C', 'renders', 0, '148r 1'],
+  // GCAT: 2B and 2C both ZJUNI, 30 kg, 0.3 m (2A has another maker and size, held); no picture: generic
+  ['tianping-2-zju', 'a 30 kg calibration microsatellite', 'dimensions', 1, '148r 1'],
   // GCAT 2025-103A = Dizhi-1 / Tianyi-29; one-off craft
   ['tianyi-29-dizhi', 'Tianyi-29 (Dizhi-1)', 'dimensions', 0, '1df4'],
   // GCAT 2025-103B = Nankeda-1 / Tianyi-34 (12 m span = the electric-field antenna); one-off craft
   ['tianyi-34-sustech', 'Tianyi-34 (SUSTech-1)', 'dimensions', 0, '1df5'],
-  // GCAT bus 'Yunhai-1' by SAST, 800 kg, 2.0 x 1.5 m for all four; Gunter lists 01-04 as one series; no picture of any of them found (Gunter's image is commented out on its page)
+  // GCAT bus 'Yunhai-1' by SAST, 800 kg, 2.0 x 1.5 m for all four; Xinhua (via CGTN): SAST-built, for the atmospheric, marine and space environment; no picture of any of them found
   ['yunhai-1-form', 'a SAST 800 kg environment satellite (Yunhai-1 form)', 'form', 1, 'wap 22q 776 38k'],
   // GCAT S54235 and S59343: SAST, SAST-3000, 1500 kg, 2.0 x 1.5 m; no picture found
   ['yunhai-3-form', 'a SAST-3000 satellite (Yunhai-3 form)', 'form', 1, '15uj 3xw'],
@@ -521,41 +531,41 @@ export const FAMILIES = [
   ['tianyi-35-nchu', 'Tianyi-35 (NCHU-1)', 'dimensions', 0, '1df6'],
   // GCAT 2025-103D = Nanchang hangkong 2 / Tianyi-42 (300 kg ?); Spacety: TY42 = Shenqi-2, the C-band SAR craft
   ['tianyi-42-shenqi', 'Tianyi-42 (Shenqi-2)', 'dimensions', 0, '1df7'],
-  // GCAT: the COSPAR 'A' craft of each SJ-6 pair (2004-035A, 2006-046A, 2008-053A, 2010-051A, 2021-122A) are SAST, bus 'FY-1?', 1000 kg, 1.4/1.4/8.6 m; Gunter sj-6.htm gives the 1000 kg craft the FY-1 bus (it labels them 'B', same COSPAR ids). SJ-12 (36596, 2010-027A) has the identical GCAT entry (SAST, FY-1?, 1000 kg, 1.4/1.4/8.6 m) and is routed on that entry only.
-  ['shijian-6-large', 'Shijian-6 (large craft of the pair)', 'renders', 0, 'lx9 uc 30f 2gk g7 9v2'],
-  // GCAT: 2004-035B, 2006-046B, 2008-053B, 2010-051B are DFH/DFHZ, bus CAST-968, 350 kg, 1.0/1.0/4.0 m; Gunter sj-6.htm: CAST968 platform for the 350 kg craft.
-  ['shijian-6-small', 'Shijian-6 (small CAST968 craft of the pair)', 'renders', 0, 'lxa uc 30f 2wr'],
-  // the one craft of the render; GCAT 2005-024A SAST FY-1? 1000 kg 1.4/1.4/8.6 m
-  ['shijian-7', 'Shijian-7', 'renders', 0, 'm69'],
+  // GCAT: the SAST craft of each SJ-6 pair, bus FY-1?, 1,000 kg; no picture followed: generic
+  ['shijian-6-large', 'a SAST space-environment satellite of about 1 t', 'dimensions', 1, 'lx9 uc 30f 2gk g7 9v2'],
+  // GCAT: the DFH craft of each SJ-6 pair, bus CAST-968, 350 kg; no picture followed: generic
+  ['shijian-6-small', 'a CAST968 space-environment microsatellite', 'dimensions', 1, 'lxa uc 30f 2wr'],
+  // GCAT 2005-024A SAST FY-1? 1,000 kg; no picture of the craft followed: generic
+  ['shijian-7', 'a SAST experimental satellite of about 1 t', 'dimensions', 1, 'm69'],
   // the one craft of the render; GCAT 2004-012A DFH/HARB bus SY 204 kg
   ['shiyan-1', 'Shiyan-1 (Tansuo-1)', 'renders', 0, 'lrw'],
-  // Gunter sy-3.htm treats SY-3 and SY-4 as one design (2 fixed arrays, 204 kg); GCAT both HARB bus SY 200-237 kg 1.0/1.0/3.0 m
-  ['shiyan-3', 'Shiyan-3 / Shiyan-4', 'renders', 0, 'psp 3gy'],
-  // GCAT: all SECM bus 'CX', 88-100 kg, 0.5 m box; Gunter cx-1.htm and cx-3.htm describe CX-1 and CX-3 in the same words (CAS store-and-forward mini comsat)
-  ['chuangxin-1', 'Chuangxin-1 (CX-1)', 'dimensions', 0, 'lne 45c 3gw zj ps'],
-  // the one craft; Gunter sj-9a.htm CAST-2000, ~790 kg; GCAT 2012-056A SAST CAST-2000 800 kg
-  ['shijian-9a', 'Shijian-9A', 'renders', 0, 'tzg'],
-  // the one craft; Gunter sj-9b.htm CAST-100 260 kg LWIR camera; GCAT 2012-056B DFHZ CAST-100
-  ['shijian-9b', 'Shijian-9B', 'renders', 0, 'tzh'],
-  // the one craft; Gunter sy-5.htm CAST1000 700 kg one array; GCAT 2013-068A 'CAST-3000?' 700 kg 'Box + 1 Pan'
+  // GCAT: SY-3 and SY-4 both HARB bus SY, 200-237 kg; no picture followed: generic
+  ['shiyan-3', 'a Harbin experimental imaging microsatellite', 'dimensions', 1, 'psp 3gy'],
+  // GCAT: all SECM bus 'CX', 88-100 kg, 0.5 m box; no picture of the craft followed: generic
+  ['chuangxin-1', 'a store-and-forward microsatellite', 'dimensions', 1, 'lne 45c 3gw zj ps'],
+  // GCAT 2012-056A SAST CAST-2000 800 kg; no picture of the craft followed: generic
+  ['shijian-9a', 'a CAST2000 technology satellite', 'dimensions', 1, 'tzg'],
+  // GCAT 2012-056B DFHZ CAST-100 260 kg; no picture of the craft followed: generic
+  ['shijian-9b', 'a CAST-100 technology microsatellite', 'dimensions', 1, 'tzh'],
+  // the one craft; GCAT 2013-068A 'CAST-3000?' 700 kg; drawn after CASC's render (2013)
   ['shiyan-5', 'Shiyan-5 (Tansuo-5)', 'renders', 0, 'ufz'],
-  // GCAT: both SISE bus SJ-16 2000 kg 4.0/2.0/10.0 m; Gunter sj-16.htm one page for 16-01 and 16-02
-  ['shijian-16', 'Shijian-16', 'renders', 0, 'uda 1r8'],
-  // GCAT: all three DFHS (CAS Microsat) bus SW6; Gunter sy-6.htm one series page
-  ['shiyan-6', 'Shiyan-6', 'renders', 0, 'xq7 1no 1ru'],
+  // GCAT: both SISE bus SJ-16 2,000 kg; no picture of the craft followed: generic
+  ['shijian-16', 'a SISE space-environment satellite', 'dimensions', 1, 'uda 1r8'],
+  // GCAT: all three DFHS bus SW6; no picture of the craft followed: generic
+  ['shiyan-6', 'a Shiyan-6 experimental satellite', 'dimensions', 1, 'xq7 1no 1ru'],
   // the one craft of the image
   ['shiyan-33', 'Shiyan-33', 'dimensions', 0, '1gs5'],
-  // no picture of any; all LEO test craft of 300-1000 kg listed as box + 2 panels with 1.0-2.5 m bodies and 2.5-5 m spans (GCAT); makers SAST, CAST/DFH, CAS Microsat (GCAT, Gunter)
+  // no picture of any; all LEO test craft of 300-1000 kg listed as box + 2 panels with 1.0-2.5 m bodies and 2.5-5 m spans (GCAT); makers SAST, CAST/DFH, CAS Microsat, SECM (GCAT)
   ['cn-leo-test-sat-form', 'a Chinese experimental satellite of 300 to 1,000 kg', 'form', 1, 'u94 2 8ao vo 5nf 1 1 26 xz 4q3 1 2l go 1 1 188 1 pob'],
   // no picture of any; GCAT gives all five 2.5 m long, 2.5 m across, 5.0 m span, 'Box + 2 Pan' (500-2000 kg)
   ['cn-leo-large-test-sat-form', 'a large Chinese experimental satellite', 'form', 1, '15ty dh 1 7r9 d5'],
-  // no picture of any; all large high-orbit (GEO / HEO) test craft listed as box + 2 panels, 1150-5000 kg (GCAT, Gunter)
+  // no picture of any; all large high-orbit (GEO / HEO) test craft listed as box + 2 panels, 1150-5000 kg (GCAT)
   ['cn-high-orbit-test-sat-form', 'a Chinese high-orbit experimental satellite', 'form', 1, '10x7 133 tj 1 3ik 86o'],
   // no picture of any; GCAT gives all ~100 kg, 1.0 m long, 0.5 m across, 2.0 m span
   ['cn-microsat-100kg-form', 'a Chinese experimental microsatellite of about 100 kg', 'form', 1, '15ci 82 oc ut wy'],
   // no picture of any; GCAT gives all 80 kg, 1.5/1.5 m, 8.0 m span, 'Box+panels'
   ['cn-smallsat-80kg-widewing-form', 'a Chinese experimental smallsat of about 80 kg', 'form', 1, '1996 1 1 5ym 1'],
-  // one launch of six identical-listed craft: GCAT CAST bus SW27 300 kg 0.3/3.0/10.0 m 'Box+pan'; Gunter sy-27.htm one page
+  // one launch of six identical-listed craft: GCAT CAST bus SW27 300 kg 0.3/3.0/10.0 m 'Box+pan'
   ['shiyan-27-form', 'a Shiyan-27 group satellite', 'form', 1, '1d2n 1 1 1 1 1'],
   // no picture of either from a usable source; the pair, same maker, bus and size (GCAT)
   ['hj-1-form', 'an HJ-1 environment satellite', 'form', 1, 'ppk 1'],
@@ -774,9 +784,9 @@ export const FAMILIES = [
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
   ['smallsat-box2pan-s', "a small box-shaped satellite with two solar panels", null, 1, '1eeh rhb'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box2pan-m', "a box-shaped microsatellite with two solar panels", null, 1, 'm8a 5kr 11k qe 13o 1 6r 4 vz 1ad nf 41h 3fr i5 3ar n5 2p9 1x 3 6 e9 11x cz 7c 1 2 2g0 9 e7 dp aw d 7 nx2 l 5 5h 3 c8'],
+  ['smallsat-box2pan-m', "a box-shaped microsatellite with two solar panels", null, 1, 'm8a 5kr 11k qe 13o 1 6r 4 vz 1ad nf 41h 3xw 3ar n5 2p9 1x 3 6 e9 11x kb 1 2 2g0 9 e7 dp aw d 7 nx2 l 5 5h 3 c8'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 2 pan' and a larger of length and diameter 1.2 to 3 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
-  ['smallsat-box2pan-l', "a box-shaped satellite with two solar panels", null, 1, 's8c g4d 8hy olb es 3 1 1'],
+  ['smallsat-box2pan-l', "a box-shaped satellite with two solar panels", null, 1, 's8c 1d7m es 3 1 1'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 3 pan' or 'Box + 4 pan' and a larger of length and diameter under 0.45 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
   ['smallsat-box4pan-s', "a small box-shaped satellite with four solar panels", null, 1, 'uvg'],
   // GCAT (satcat of 2026-12-20) gives each of these payloads the shape 'Box + 3 pan' or 'Box + 4 pan' and a larger of length and diameter 0.45 to 1.2 m; LEO (over 6 revs a day); no family model, CubeSat form or picture-built model reaches it
@@ -1039,6 +1049,37 @@ export const FAMILIES = [
   // a copy of hysis.glb), as the kind of thing
   ['ims2-bus', "a satellite on ISRO's IMS-2 bus", 'renders', 1, 'y0e'],
   // models-families-20: end
+  // models/layers-17: begin -- the layers lead's leftovers on the stations and visual layers (registry/models.yaml rows of the same ids); each number
+  // checked against its name in CelesTrak's stations and visual files of 2026-12-22 and in GCAT
+  // AST SpaceMobile's Block 1 BlueBirds SPACEMOBILE-001 to -005 (2024-163; GCAT: 1 500 kg, the BlueWalker 3 design): the 693 sq ft array
+  ['bluebird-block1', 'BlueBird Block 1', 'dimensions', 0, '1b3p 1 1 1 1'],
+  // the Block 2 BlueBirds SPACEMOBILE-006 and -008 to -013 (GCAT 'BB Block-2', 5 850 kg), and by name any later SPACEMOBILE- craft: AST launches
+  // only Block 2 from BlueBird 6 on, and the five Block 1 numbers above keep their own row
+  ['bluebird-block2', 'BlueBird Block 2', 'renders', 0, '1fvk 1th 1 1 nnd 1 1', 'SPACEMOBILE-'],
+  // ALOS (DAICHI) (2006), JAXA's: its own file, off the radar blade it wore as the kind of thing (scene/realmodels.js no longer routes 28931)
+  ['alos', 'ALOS (DAICHI)', 'dimensions', 0, 'mbn'],
+  // (KORONAS-FOTON's layers-17 row is dropped in merge train batch 13: main's big-5 build to the Commons rendering keeps the number.)
+  // the two CubeSats of the stations layer that the operators have photographed: DUPLEX (6U, NASA's photograph) and KNACKSAT-2 (3U, KMUTNB's),
+  // off the 6U and 3U forms they wore (data/cubesats.js keeps their rows; a FAMILIES number wins)
+  ['duplex', 'DUPLEX', 'dimensions', 0, '1fmi'],
+  ['knacksat-2', 'KNACKSAT-2', 'dimensions', 0, '1g83'],
+  // models/layers-17: end
+  // models/named-1: begin -- the last named satellites without a file of their own (the final gap pass of 2026-12-22); each row's registry entry cites its sources
+  // ISRO's Cartosat-3 (IRS-2 bus, 1 625 kg), to ISRO's own drawing of it deployed (URSC, GODL-India); not the Cartosat-2 craft, which look different
+  ['cartosat-3', 'Cartosat-3', 'dimensions', 0, 'ykk'],
+  // MDA's CHORUS-C (GCAT bus 'Radarsat', 2 200 kg), to MDA's renderings; CHORUS-X (ICEYE) is another craft and keeps its own route
+  ['chorus-c', 'CHORUS-C', 'renders', 0, '26dl'],
+  // Hongqing's Honghu-03 test satellite (GCAT bus 'HQ', 500 kg), to the rendering published with its launch report; Honghu-1 and -2 (50 kg) are other craft
+  ['honghu-3', 'Honghu-03', 'renders', 0, '25g2'],
+  // Zhiwei's Haidian-1, DEAR-6 and DEAR-11 joined (about 1 400 kg), to Zhiwei's photograph of the stack
+  ['haidian-1', 'Haidian-1 (DEAR-6 and DEAR-11)', 'dimensions', 0, '26d1'],
+  // OHB Sweden's GMS-T on its InnoSat platform (50 kg), to the picture in OHB Sweden's InnoSat data sheet
+  ['gms-t', 'GMS-T', 'renders', 0, '10j6'],
+  // Xiguang-4 01 (GCAT 200 kg, 3.0 m, 7.0 m span): no picture of the craft, so GCAT's size with an imaging smallsat's layout, the kind and not the craft
+  ['xiguang-4', 'a sub-metre imaging satellite with three cameras', 'dimensions', 1, '261i'],
+  // TJS-27A (CAST) and TJS-27B (SAST): GCAT gives both 4.0 m, 2.0 m and 10 m; nothing of either is public, so one form for both
+  ['tjs-27-form', 'a Chinese communications test satellite', 'form', 1, '25am 2'],
+  // models/named-1: end
 ];
 
 // collection D3 (models/layers-1, 21 Dec 2026): SPENT STAGES BY CATALOGUE NUMBER, the same form with a sixth field, 1: the route is a rocket
@@ -1231,21 +1272,16 @@ export const STAGES = [
   // the large solid motors GCAT names a TJS-19 apogee motor (64094), and ZK-1A R/B 66053, which this GCAT copy does not have yet (the Leasat
   // PKM, FG-46, KM-V, M-40, MAGE 1S, Start and the Chinese solid launchers' upper stages have rows of their own in collection D9): the kind of thing
   ['kick-large-form', 'a large solid kick motor or upper stage', '', 1, '1dge 1if', 1],
-  // the small solid motors GCAT names Star 13A, Waxwing, the Vanguard kick motor, the Qaem-100, Chollima-1 and Hyunmoo SLV upper stages and a
-  // CANYON apogee motor (the Star 24, 26B and 27 have their own files since collection D9, and the SVM, MAGE 1, FG-36, KM, Rubis and other
+  // the small solid motors GCAT names Star 13A, the Vanguard kick motor, the Qaem-100, Chollima-1 and Hyunmoo SLV upper stages and a
+  // CANYON apogee motor (the Waxwing has its own file since layers-20; the Star 24, 26B and 27 have their own files since collection D9, and the SVM, MAGE 1, FG-36, KM, Rubis and other
   // named motors have rows of their own there): the kind of thing
-  ['kick-small-form', 'a small solid kick motor', '', 1, 'c 4 1xt 9o 1xy 56 7ld x5v 2s 8t 1ql', 1],
-  // the large liquid stages GCAT names the SLS ICPS and Long March 10B Stage 2 (the Long March 5 and H3 second stages, the Centaur V and the
-  // Ariane 6 ULPM have their own files since collection D8): the kind of thing
-  ['liquid-large-form', 'a large liquid upper stage', '', 1, '15v6 c4k', 1],
+  ['kick-small-form', 'a small solid kick motor', '', 1, 'c 4 1xt 9o 1xy 7qj x5v 2s 8t 1ql', 1],
+  // the large liquid stages GCAT names (the SLS ICPS, the Long March 10B second stage) are on rows of their own in collection D10
   // CZ-12B R/B that GCAT names CZ-12B Stage 2
   ['liquid-medium-form', 'a Long March 12B second stage (form; its size is not published)', 'form', 1, '1hhr', 1],
-  // the medium liquid stages GCAT names H-I Stage 2 (LE-5), Zhuque-2E and Long March 6C Stage 2 (the Lijian-2 second stage has its own row
-  // in collection D8): the kind of thing
-  ['liquid-medium-form', 'a medium liquid upper stage', '', 1, 'ft7 11ue nvb ta', 1],
-  // the small liquid stages GCAT names Falcon 1 Stage 2, Long March 6 Stage 3 and Volga (the Electron and Firefly Alpha second stages, the KSLV-II
-  // third stage and the AVUM have their own files since collection D8): the kind of thing
-  ['liquid-small-form', 'a small liquid upper stage', '', 1, 'rgb 73p 39r 12 aok 4ij', 1],
+  // the medium liquid stages GCAT names (H-I Stage 2, Zhuque-2E and Long March 6C Stage 2) are on rows of their own in collection D10, the
+  // Lijian-2 second stage in collection D8
+  // the small liquid stages GCAT names (Falcon 1 Stage 2, Long March 6 Stage 3, Volga) are on rows of their own in collection D10
   // the bodies GCAT names a payload, subsatellite, attached experiment, piece of debris or a spurious or unidentified entry: the kind of thing
   ['small-piece-form', 'a small object catalogued as a rocket body', '', 1, 'bu 8d 1qc 196 5h 4sk lu 3y6 p20 7b2 204 1ff 96 26g', 1],
   // SL-12 R/B(AUX MOTOR) that GCAT names SOZ
@@ -1350,29 +1386,83 @@ export const STAGES = [
   // YINLI-1 R/B and GRAVITY-1 R/B that GCAT names YL-1 Yn Stage 3; only the vehicle's width is published
   ['kick-large-form', 'a Gravity-1 third stage (form; its length is not published)', 'form', 1, '259m fw', 1],
   // collection D9: end
+  // collection D10 (models/layers-19, 22 Dec 2026): begin -- the same form; the liquid upper stages that still wore the D7 size-class forms
+  // (liquid-small-form, liquid-medium-form, liquid-large-form): on files of their own where the stage's size is published in an open source
+  // (tools/stage-builder/stages_d10.py: the SLS ICPS and the H-I second stage built from dimensions; the Long March 6 third stage and the
+  // Volga as forms at their published size, no open picture of either being public), and on the form under a card that names the stage
+  // where its size is not published. Lists from CelesTrak's satellite catalogue of 20 Dec 2026, each number matched to its stage by GCAT
+  // (satcat.tsv of 2026-12-22). tests/test_stages_d10.mjs holds them, and no number is on two lists.
+  // SLS R/B 54258 that GCAT names ICPS 01 (bus ICPS, RL10B-2; in solar orbit by GCAT, CelesTrak still lists it), with its Orion stage adapter
+  ['icps', 'an SLS upper stage (ICPS) with its Orion stage adapter', 'dimensions', 0, '15v6', 1],
+  // H-1 R/B 20491 that GCAT names H-I-21F Stage 2 (LE-5; 10.3 m by 2.5 m)
+  ['h1-stage2', 'an H-I second stage', 'dimensions', 0, 'ft7', 1],
+  // CZ-6 R/B that GCAT names CZ-6 Yn Stage 3 (bus CZ-6 Stage 3): 0.786 m by 2.25 m published, no open picture
+  ['cz6-stage3-form', 'a Long March 6 third stage (form at its published size; no picture of it is public)', 'form', 1, 'yk0 39r 12', 1],
+  // VOLGA R/B that GCAT names Volga 14S46 No. 9 and No. 10 (bus Volga): 1.025 m by 2.72 m published, no open picture
+  ['volga-form', 'a Soyuz-2.1v Volga upper stage (form at its published size; no open picture of it)', 'form', 1, '1cjd 4ij', 1],
+  // CZ-10B R/B 69974 that GCAT names CZ-10B Stage 2 (GCAT's 20 m is flagged uncertain; only the 5 m width is published)
+  ['liquid-large-form', 'a Long March 10B second stage (form; its size is not published)', 'form', 1, '1hzq', 1],
+  // ZHUQUE-2E R/B 69537 that GCAT names Zhuque-2E Y6 Stage 2 (bus ZQ-2 St 2): built at GCAT's 12.0 m by 3.4 m (layers-20, 23 Dec 2026),
+  // laid out from the Commons rendering and LandSpace's photographs; the other Zhuque-2E second stages GCAT lists have re-entered
+  ['zq2e-stage2', "a Zhuque-2E second stage (built at GCAT's size; its own length is not published)", 'dimensions', 0, '1hnl', 1],
+  // CZ-6C R/B that GCAT names CZ-6C Yn Stage 2 (only its 2.9 m width is published; GCAT's 8.0 m is flagged uncertain)
+  ['liquid-medium-form', 'a Long March 6C second stage (form; its length is not published)', 'form', 1, '25iw ta', 1],
+  // FALCON 1 R/B 35579 that GCAT names Falcon 1 F005 Stage 2 (only the vehicle's 1.7 m width is published; GCAT's 4.5 m is flagged uncertain)
+  ['liquid-small-form', 'a Falcon 1 second stage (form; its length is not published)', 'form', 1, 'rgb', 1],
+  // BLACK ARROW R/B 5581 that GCAT names Waxwing R-3 (bus Waxwing), the third stage that put Prospero in orbit: 1.22 m by 0.69 m published
+  // (layers-20, 23 Dec 2026)
+  ['waxwing', 'a Waxwing motor, the Black Arrow third stage', 'dimensions', 0, '4b1', 1],
+  // collection D10: end
 ];
 
 // layers-12: begin -- LAUNCH LIBRARY'S PADS WITH A FILE OF THEIR OWN (layer ground-sites; data/parsers.js names each `pad-ll2-<LL2 id>`). They
 // were all the generic launch platform (scene/realmodels.js bySiteClass.pad). Here and not in realmodels.js for the first visit's bytes, as
 // the families are; scene/heroes.js holds a Launch Library pad's file until this table is in, so the platform never shows first and swaps.
 // [file (`${id}.glb`, as a family row names it), LL2 pad id, the pad's own title (realmodels.js routeTitle), the card's name (what the file is and how it differs), spanM (the file's
-// largest side, metres: scene/heroes.js draws it at that size), arrive spans]. Every file is built from published dimensions
-// (registry/models.yaml, kind built-from-dimensions; the card's `made: 'dimensions'` sentence). Each id is checked against its pad's name
+// largest side, metres: scene/heroes.js draws it at that size), arrive spans, how it is made (layers-21: `made`, and `generic` where a pad wears
+// another's file or a form as the kind of thing)]. A file built here from published dimensions is registry/models.yaml kind built-from-dimensions
+// (the card's `made: 'dimensions'` sentence); a form is kind illustrative (`made: 'form'`, always generic). Each id is checked against its pad's name
 // in Launch Library's upcoming list of 2026-12-22 (tests/test_pads_l12.mjs).
+const D = { made: 'dimensions' }, G = { made: 'dimensions', generic: true }, F = { made: 'form', generic: true };
 export const PADS = [
   // 'Launch Complex 39A', Kennedy Space Center (registry/models.yaml `lc-39a`)
-  ['lc-39a', 87, 'Launch Complex 39A, Kennedy Space Center', 'LC-39A as it stands today, no rocket on it, its crew access arm gone (removed in 2026), no erector, ramp or hangar drawn', 222, 1.6],
+  ['lc-39a', 87, 'Launch Complex 39A, Kennedy Space Center', 'LC-39A as it stands today, no rocket on it, its crew access arm gone (removed in 2026), no erector, ramp or hangar drawn', 222, 1.6, D],
   // 'Space Launch Complex 40', Cape Canaveral: the file layers-9 built for the hand-kept SLC-40 row (`spacex-slc-40`), the same pad
-  ['slc-40', 80, 'Space Launch Complex 40', 'SLC-40, no rocket on it, its erector lowered, no hangar drawn', 246, 1.6],
+  ['slc-40', 80, 'Space Launch Complex 40', 'SLC-40, no rocket on it, its erector lowered, no hangar drawn', 246, 1.6, D],
   // 'Space Launch Complex 41', Cape Canaveral (`slc-41`)
-  ['slc-41', 29, 'Space Launch Complex 41', 'SLC-41 between launches, no rocket or launch platform on it (they wait in the VIF), no tanks or water tower drawn', 252, 1.6],
+  ['slc-41', 29, 'Space Launch Complex 41', 'SLC-41 between launches, no rocket or launch platform on it (they wait in the VIF), no tanks or water tower drawn', 252, 1.6, D],
   // 'Space Launch Complex 4E', Vandenberg (`slc-4e`)
-  ['slc-4e', 16, 'Space Launch Complex 4E', 'SLC-4E, no rocket on it, its erector lowered, no hangar drawn', 132, 2],
+  ['slc-4e', 16, 'Space Launch Complex 4E', 'SLC-4E, no rocket on it, its erector lowered, no hangar drawn', 132, 2, D],
   // 'Ariane Launch Area 4', Kourou (`ela-4`)
-  ['ela-4', 67, 'Ariane Launch Area 4 (ELA-4)', 'ELA-4, no rocket on it, its mobile gantry rolled back, its flame trenches drawn shallow', 230, 1.6],
+  ['ela-4', 67, 'Ariane Launch Area 4 (ELA-4)', 'ELA-4, no rocket on it, its mobile gantry rolled back, its flame trenches drawn shallow', 230, 1.6, D],
   // '31/6', Baikonur: drawn with Gagarin's Start's file (`baikonur-site-1`). Site 31/6 was built in 1958 to 1960 as the R-7's second launch
   // complex, on 'the experience gained during the construction of Site 1/5', with 'The flame trench ... scaled down' (Wikipedia, 'Baikonur
   // Cosmodrome Site 31', read 2026-12-22): the same kind of R-7 launch system, not this pad's own pit and service platform. The name says so.
-  ['baikonur-site-1', 20, 'Baikonur Site 31/6', "Gagarin's Start (Site 1), the R-7 pad Site 31/6 was built after: its own smaller pit and service platform are not drawn", 288, 1.4],
+  ['baikonur-site-1', 20, 'Baikonur Site 31/6', "Gagarin's Start (Site 1), the R-7 pad Site 31/6 was built after: its own smaller pit and service platform are not drawn", 288, 1.4, D],
+  // layers-21 (2026-12-23): the other twenty pads Launch Library's upcoming list named on 2026-12-22, each checked against its name there
+  // (tests/test_pads_l21.mjs). Sixteen files of their own built from published dimensions and pictures (tools/pad-builder/, registry/models.yaml)
+  ['lc-39a-starship', 203, 'Launch Complex 39A Starship pad, Kennedy Space Center', "LC-39A's Starship pad, no rocket on it, its catch arms parked low; no catch tower, deluge pond or tank farms drawn beyond four tanks", 160, 1.6, D],
+  ['slc-2w', 39, 'Space Launch Complex 2W, Vandenberg', 'SLC-2W as Firefly uses it, no rocket on it, its erector lowered; no integration building drawn', 127, 1.8, D],
+  ['lc-36', 121, 'Launch Complex 36, Cape Canaveral', 'LC-36 as it stood after its May 2026 explosion, no rocket and no erector on it, one of its two lightning towers left; the rebuilt pad is not drawn', 322, 1.4, D],
+  ['ela-1', 34, 'Vega Launch Area (ELA-1), Kourou', 'ELA-1, no rocket on it, its mobile gantry rolled back; no water tower drawn', 129, 1.6, D],
+  ['mahia-lc-1b', 185, 'Rocket Lab Launch Complex 1, Pad B', 'Pad B of Launch Complex 1, no rocket on it, its strongback lowered; no hangar drawn', 44, 2, D],
+  ['xichang-lc-3', 66, 'Launch Complex 3, Xichang', 'Xichang LC-3, no rocket on it, its swing platforms folded back; no umbilical arms drawn', 100, 1.6, D],
+  ['jiuquan-la-94', 22, 'Launch Area 94 (SLS-2), Jiuquan', 'Jiuquan LA-94, no rocket on it, its swing platforms folded back; no umbilical arms drawn', 100, 1.6, D],
+  ['jiuquan-lm-12', 247, 'Long March 12 pad, Jiuquan', 'the Long March 12 pad at Jiuquan, no rocket or erector on it; no propellant shed or flare stack drawn', 130, 1.6, D],
+  ['haiyang-ship', 89, 'Haiyang sea launch: the ship Dong Fang Hang Tian Gang', 'the launch ship Dong Fang Hang Tian Gang above its waterline, no rocket on its deck; its deck shelter not drawn', 163, 1.6, D],
+  ['wenchang-clc-2', 219, 'Commercial Pad 2, Wenchang', 'Pad No. 2 of the Hainan commercial launch site, no rocket or erector on it; no pipe runs drawn', 150, 1.6, D],
+  ['tanegashima-lp-2', 209, 'Yoshinobu Launch Pad 2, Tanegashima', 'LP-2, no rocket on it, its mobile launcher back in the assembly building; no assembly building drawn', 103, 1.6, D],
+  ['uchinoura-mu', 47, 'Mu Center, Uchinoura', "the Mu Center, no rocket on it, its launcher swung in and the tower's doors shut; no control centre drawn", 137, 1.6, D],
+  ['kii', 220, 'Space One Launch Pad, Spaceport Kii', "Space One's pad, no rocket on it, its service tower over the stand; no motor store or command building drawn", 141, 1.6, D],
+  ['sdsc-flp', 50, 'First Launch Pad, Sriharikota', 'the First Launch Pad, no rocket on it, its service tower rolled back; no integration facility drawn', 180, 1.6, D],
+  ['sdsc-slp', 82, 'Second Launch Pad, Sriharikota', 'the Second Launch Pad, no rocket and no launch pedestal on it; no assembly buildings drawn', 171, 1.6, D],
+  ['bowen-eris', 238, 'Eris Pad, Bowen Orbital Spaceport', 'the Eris pad, no rocket on it, its transporter-erector back in the assembly building; no assembly building drawn', 81, 1.8, D],
+  // Launch Library's 'Unknown Pad' rows: the pad is not named, so each wears the kind of thing and says so (generic). Mahia's is Pad B's file (Pad A
+  // is 'basically a replica'); Plesetsk's Soyuz flights wear Gagarin's Start, an R-7 pad of the same kind; Cape Canaveral's (Falcon 9 flights) and
+  // Wallops's (a small rocket) are forms (tools/pad-builder/padform.py, registry kind illustrative)
+  ['mahia-lc-1b', 210, 'Rocket Lab Launch Complex 1, Mahia', 'Pad B of Launch Complex 1, no rocket on it, its strongback lowered (Launch Library does not say which pad; Pad A is its near copy)', 44, 2, G],
+  ['baikonur-site-1', 48, 'A Soyuz pad at Plesetsk', "Gagarin's Start at Baikonur, an R-7 pad of the kind Plesetsk's Soyuz pads are, no rocket on it (Launch Library does not say which pad; theirs are not drawn)", 288, 1.4, G],
+  ['cape-pad-form', 72, 'A Falcon 9 pad at Cape Canaveral', 'a Falcon 9 pad at Cape Canaveral, no rocket on it (Launch Library does not say which pad, so neither SLC-40 nor LC-39A is drawn)', 135, 1.6, F],
+  ['wallops-pad-form', 177, 'A small-rocket pad at Wallops', 'a small-rocket pad at Wallops, no rocket on it (Launch Library does not say which pad, so none is drawn)', 51, 1.8, F],
 ];
 // layers-12: end

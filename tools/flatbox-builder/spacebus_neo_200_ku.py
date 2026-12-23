@@ -6,8 +6,8 @@ box's centre.
 PUBLISHED: Thales Alenia Space, 'Thales Alenia Space to build EUTELSAT 10B ...' (2019-10) and 'Successful launch of EUTELSAT 10B'
 (2022-11): all-electric on the Spacebus NEO, two multibeam high-throughput Ku-band payloads (North Atlantic, Europe, the Mediterranean,
 the Middle East; and the Atlantic, Africa, the Indian Ocean) and two wide-beam payloads in C- and Ku-band, a digital processor, at
-least 15 years. Gunter's Space Page (space.skyrocket.de/doc_sdat/eutelsat-10b.htm): Spacebus-Neo-200, two deployable arrays, plasma
-thrusters. McDowell's GCAT (CC BY 4.0), 54259: 8.8 m long, 3.5 m across, 45 m span (the NEO-200 figures). Drawn: a box 3.0 (N-S) x
+least 15 years. McDowell's GCAT (CC BY 4.0), 54259: bus Spacebus NEO200, 'Box + 2 Pan' (two
+arrays), 8.8 m long, 3.5 m across, 45 m span (the NEO-200 figures). Drawn: a box 3.0 (N-S) x
 3.5 (E-W) x 7.8 m, 8.8 m with the deck's horns and the launch ring; 45 m over the wings.
 READ OFF PICTURES, LOOKED AT ONLY (no free licence): Thales Alenia Space's photographs of EUTELSAT 10B in Cannes ('eutelsat-10b_vibration_
 accoustic_tests_1100', 'eutelsat-10b_loaded-into-its-container_1100'): on the east-west wall, stowed one over the other, dark carbon

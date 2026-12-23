@@ -23,6 +23,8 @@
 # SMALLSAT-7 (2026-12-22): MORE SHAPE WORDS, drawn as generic dress on the standard body (`"dress"`): 'Box+4 pan' on 3U to 16U (four panels in a cross at the -Z end; on 16U two wings of two
 # panels, as Spire's Lemur 16U), 'Box+3 pan' on 6U, one panel ('Box+pan', 'Box+1 pan', 'Box+panel') on 3U to 12U, 'Box+boom' on 2U to 4U and 'Box+sail' on 1U and 12U. NOT DRAWN: a 6U
 # 'Box+sail' (GCAT's only ones are PREFIRE 1 and 2, which carry no sail), and ACS3, which keeps its own solar-sail build by name.
+# models/layers-17 (2026-12-22): DUPLEX (66906, 6U) and KNACKSAT-2 (67683, 3U) are left out: each has a file of its own, built to its operator's
+# photographs (registry/models.yaml rows duplex and knacksat-2, routed from site/js/data/familyroutes.js).
 version: 1
 satellites:
   - {"norad": 27844, "name": "CUTE-1 (CO-55)", "jcat": "S27844", "form": "1u", "wings": false, "shape": "Box"}
@@ -614,7 +616,6 @@ satellites:
   - {"norad": 66786, "name": "LEMUR-2-HOTSPUR-TOM", "jcat": "S66786", "form": "3u", "wings": true, "shape": "Box+ 2 pan"}
   - {"norad": 66787, "name": "LEMUR-2-MYRA", "jcat": "S66787", "form": "4u", "wings": false, "shape": "Box"}
   - {"norad": 66788, "name": "FOSSASA-2E23", "jcat": "S66788", "form": "3u", "wings": true, "shape": "Box + 2 pan"}
-  - {"norad": 66906, "name": "DUPLEX", "jcat": "S66906", "form": "6u", "wings": false, "shape": "Box"}
   - {"norad": 66993, "name": "SPNEX", "jcat": "S66993", "form": "6u", "wings": false, "shape": "Box + 4 pan", "dress": "4pan"}
   - {"norad": 67069, "name": "XIWANG-5 02", "jcat": "S67069", "form": "6u", "wings": true, "shape": "Box + 2 pan", "bus": "Cubesat 6U?", "doubt": true}
   - {"norad": 67252, "name": "ZORKIY-2M-VPE", "jcat": "S67252", "form": "12u", "wings": false, "shape": "Box"}
@@ -663,7 +664,6 @@ satellites:
   - {"norad": 67402, "name": "CONNECTA IOT-15", "jcat": "S67402", "form": "6u", "wings": false, "shape": "Box"}
   - {"norad": 67556, "name": "MR-2", "jcat": "S67556", "form": "12u", "wings": false, "shape": "Box", "bus": "Cubesat 12U?", "doubt": true}
   - {"norad": 67557, "name": "MR-1", "jcat": "S67557", "form": "12u", "wings": false, "shape": "Box", "bus": "Cubesat 12U?", "doubt": true}
-  - {"norad": 67683, "name": "KNACKSAT-2", "jcat": "S67683", "form": "3u", "wings": false, "shape": "Box"}
   - {"norad": 67685, "name": "GXIBA-1", "jcat": "S67685", "form": "1u", "wings": false, "shape": "Box"}
   - {"norad": 67688, "name": "HMU-SAT2", "jcat": "S67688", "form": "1u", "wings": false, "shape": "Box"}
   - {"norad": 68261, "name": "TEN-KOH 2", "jcat": "S68261", "form": "6u", "wings": false, "shape": "Box"}

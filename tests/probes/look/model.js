@@ -41,6 +41,10 @@ look.probe = 'model';
 const urlOf = (path) => new URL(path, document.baseURI).href;
 const wordIn = (name, word) => new RegExp('(^|[^a-z0-9])' + word + '([^a-z0-9]|$)', 'i').test(String(name || ''));
 const RM = await import(urlOf('./js/scene/realmodels.js'));
+// The sourced bus and CubeSat routes (scene/sourcedtables.js) are not in the boot graph: the app loads them with the first card or
+// hero shape. Without them the route read below for the FIRST subject was the plain SSL-1300 stand-in although the app then drew
+// the family's file (ZHONGXING-11 on 23 Dec 2026, its pictures showing the DFH-4): load them first, so `route` is what is drawn.
+await import(urlOf('./js/scene/sourcedtables.js'));
 
 // The stations layer and its records.
 try { if (!sr.isLayerOn('stations')) sr.setLayerOn('stations', true); } catch { /* an older ref: it is on by default */ }

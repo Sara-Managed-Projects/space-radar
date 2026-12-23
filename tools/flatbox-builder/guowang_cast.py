@@ -1,8 +1,7 @@
 """Guowang Type 1, built by CAST (the China Academy of Space Technology): AN ILLUSTRATIVE FORM-FACTOR MODEL (internal #173; see guowang.py).
 
-PUBLISHED: nothing of the craft. Gunter's Space Page (hwd-01.htm, read 2026-12-21): Type 1 is built by CAST, 'technical parameters such as
-mass, power, and dimensions have not been published', power 'Solar array, batteries'; launched ten to a Long March 5B with the YZ-2 upper
-stage, nine to a Long March 8A, five to a Long March 6A. KeepTrack's write-up (keeptrack.space, deep-dive/guowang-digui-05, read
+PUBLISHED: nothing of the craft. McDowell's GCAT (CC BY 4.0, read 2026-12-22): Type 1 is built by CAST (bus Xingwang C or CL);
+Wikipedia's Guowang: launched ten to a Long March 5B, nine to a Long March 8A, five to a Long March 6A. KeepTrack's write-up (keeptrack.space, deep-dive/guowang-digui-05, read
 2026-12-21), with no source given: 'a box-shaped body with two deployable solar panels', 'roughly 3 meters long by 1 meter wide with a
 10-meter wingspan when the arrays are deployed', built on CAST's 'Xingwang CL bus'.
 OURS: everything drawn. A 3.0 x 1.1 x 1.0 m box in white and gold film with phased-array faces to the Earth and two gateway dishes, two

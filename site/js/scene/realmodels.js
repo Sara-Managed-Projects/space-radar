@@ -174,14 +174,14 @@ const GEO_BUS = { file: 'bus-ssl1300.glb', colour: 'satellite', name: 'a geostat
 
 // b200-m2-buses: begin
 // WHICH BUS A GEOSTATIONARY SATELLITE FLIES (release 2.0.0; forge #117). GEO_BUS above is the stand-in for a geostationary satellite whose bus nobody has named. A satellite whose bus a source
-// names (registry/geo-buses.yaml cites each: Wikidata's `spacecraft bus`, the Wikipedia infobox, Gunter's Space Page, McDowell's GCAT; mirrored into data/geobuses.js by
+// names (registry/geo-buses.yaml cites each: Wikidata's `spacecraft bus`, the Wikipedia infobox, the operator's page, McDowell's GCAT; mirrored into data/geobuses.js by
 // scripts/gen_geo_buses_js.py) is routed by CATALOGUE NUMBER, never by name (INTELSAT, ASTRA, JCSAT and GALAXY each fly several makers' buses):
 //   - an SSL-1300 wears NASA's own SSL-1300 model, `generic` (a class's shape) and with no `made`: it is the right bus, not a stand-in;
 //   - every other sourced bus KEEPS THE STAND-IN, and the entry carries `sourcedBus: { name, by }` so that the card says which bus it is and whose word that is
 //     ("Bus: Eurostar E3000 (GCAT). Drawn with a stand-in bus."). Eight families were built in tools/bus-builder and HELD (registry/geo-buses.yaml `note`): side by side with the
 //     makers' renders they were one template recoloured, and a family needs clean-room drawings or flight photographs before it replaces the stand-in.
 const GEO_SSL1300 = { file: 'bus-ssl1300.glb', colour: 'satellite', name: 'an SSL-1300 satellite', generic: true };
-const GEO_SOURCE_NAMES = { gcat: 'GCAT', gunter: 'Gunter\u2019s Space Page', wikipedia: 'Wikipedia', wikidata: 'Wikidata' };
+const GEO_SOURCE_NAMES = { gcat: 'GCAT', wikipedia: 'Wikipedia', wikidata: 'Wikidata', operator: 'the operator' };
 const GEO_BUS_OF = new Map(); // filled by fillSourcedTables below
 // CUBESATS (forge #118): a catalogued CubeSat is drawn as the form factor McDowell's GCAT names for it (registry/cubesats.yaml, mirrored into data/cubesats.js by
 // scripts/gen_cubesats_js.py), at the CubeSat Design Specification's own size (tools/cubesat-builder/cube.py), with two deployed wings where GCAT's `Shape` says two panels.
@@ -249,8 +249,9 @@ export function fillFamilyRoutes(table) {
     for (const n of unpackNorads(packed)) if (!Object.prototype.hasOwnProperty.call(REAL_MODELS.norad, n)) REAL_MODELS.norad[n] = entry;
     if (!stage && prefix) familyByName.push([prefix, launches ? new Set(launches.split(' ')) : null, entry]);
   }
-  // layers-12: a Launch Library pad (layer ground-sites, id `pad-ll2-<its LL2 id>`) with a file of its own (data/familyroutes.js PADS)
-  for (const [f, n, displayName, name, spanM, spans] of table.PADS || []) REAL_MODELS.bySite['pad-ll2-' + n] = { file: f + '.glb', colour: 'site', displayName, name, made: 'dimensions', spanM, arrive: { elevationDeg: 18, fromDeg: 200, spans } };
+  // layers-12: a Launch Library pad (layer ground-sites, id `pad-ll2-<its LL2 id>`) with a file of its own (data/familyroutes.js PADS);
+  // layers-21: the row's seventh field says how it is made (`made`, and `generic` for a pad drawn as the kind of thing)
+  for (const [f, n, displayName, name, spanM, spans, o] of table.PADS || []) REAL_MODELS.bySite['pad-ll2-' + n] = { file: f + '.glb', colour: 'site', displayName, name, ...o, spanM, arrive: { elevationDeg: 18, fromDeg: 200, spans } };
   familyIn = true;
 }
 export function wantFamilyRoutes() {
@@ -301,7 +302,7 @@ const GF8 = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'di
 const GFDM = { colour: 'satellite', name: 'a Gaofen optical satellite', made: 'dimensions', axes: 'app', generic: true };
 // models-families-5: end
 // models-megacon-3: begin
-// Guowang's launches by maker (Gunter's Space Page, hwd-01/-04/-07.htm, read 2026-12-21: Type 1 CAST, Type 2 SECM, Type 3 Galaxy Space):
+// Guowang's launches by maker (Type 1 CAST, Type 2 SECM, Type 3 Galaxy Space; GCAT names the maker of the launches it lists, read 2026-12-22):
 // [COSPAR launch, first and last catalogue number of its HULIANWANG DIGUI craft on 2026-12-21, maker]. A launch not in this list wears
 // no file: which maker built it is not known here, and a guess would put one maker's shape on another's craft.
 const GUOWANG_LAUNCHES = [['2024-240', 62323, 62332, 'c'], ['2025-030', 62971, 62979, 'c'], ['2025-086', 63687, 63696, 'c'], ['2025-121', 64283, 64287, 's'], ['2025-159', 64956, 64960, 'c'], ['2025-162', 65043, 65051, 's'], ['2025-168', 65106, 65114, 'g'], ['2025-174', 65164, 65173, 'c'], ['2025-178', 65228, 65232, 'c'], ['2025-187', 65305, 65313, 's'], ['2025-220', 65817, 65821, 's'], ['2025-231', 65995, 66003, 'c'], ['2025-258', 66412, 66420, 's'], ['2025-285', 66915, 66923, 'c'], ['2025-287', 66953, 66957, 'c'], ['2025-295', 67059, 67067, 's'], ['2025-311', 67236, 67244, 'c'], ['2026-007', 67435, 67443, 'c'], ['2026-013', 67522, 67530, 'g'], ['2026-047', 68129, 68137, 'c'], ['2026-076', 68656, 68660, 's'], ['2026-137', 69572, 69580, 'g'], ['2026-176', 100203, 100211, 'c'], ['2026-187', 100356, 100364, 'g'], ['2026-213', 100714, 100722, 'g'], ['2026-221', 100791, 100799, 'c'], ['2026-230', 100973, 100981, 'g'], ['2026-243', 101185, 101193, 'c'], ['2026-253', 101320, 101328, 'g'], ['2026-260', 101416, 101424, 'c'], ['2026-284', 101668, 101676, 'g']];
@@ -653,7 +654,7 @@ export const REAL_MODELS = {
     //                  a day, which the app does not draw).
     //   fengyun-3.glb  FY-3A to 3D, the first batch: SAST's silver box of 4.4 x 2.0 x 2.0 m with ONE
     //                  wing of 22.464 m2 on a truss yoke, 10 m in flight, the microwave imager's
-    //                  reflector on the sky face (eoPortal), laid out after a visitor's CC BY 2.0
+    //                  reflector on the sky face (registry/models.yaml row `fengyun-3`), laid out after a visitor's CC BY 2.0
     //                  photograph of the mockup in Shanghai. They wore the shape of their class (two
     //                  wings and a dish). `axes: 'app'`: the instruments on +Z; the wing along X, FLAT,
     //                  its cells to the sky, as the cited flight size allows. NOT how the real wing
@@ -894,7 +895,7 @@ export const REAL_MODELS = {
     // thing you would recognise them by. Since batch eight (2026-10-14) each has a file of its own,
     // further down, and Sentinel-1 has one just below; the blade is what is drawn while it loads.
     // SENTINEL-1 HAS A FILE OF ITS OWN since batch eight (2026-10-14; public #948): sentinel-1.glb, built
-    // in code from the numbers eoPortal and ESA's facts page give (registry/models.yaml row
+    // in code from the numbers ESA's pages give (registry/models.yaml row
     // `sentinel-1`): the 3.4 x 1.3 x 1.3 m bus, the 12.3 m x 0.821 m antenna of fourteen tiles on its
     // Earth face, and two wings of five panels, each 10 m long. WHAT THE FILE CORRECTS: the `radar`
     // build took this craft's antenna and gave it a bus of 3.9 x 2.2 x 2.2 m and wings of 4.6 m;
@@ -907,8 +908,8 @@ export const REAL_MODELS = {
     // design and would wear the same file. ESA's facts page (read 2026-10-14) says Sentinel-1A
     // "ended in June 2026"; CelesTrak still lists it as active, and the route does not judge that.
     // `axes: 'app'`, AND THIS IS HOW THEY FLY: a dawn-dusk orbit, so the Sun is square to the
-    // track; the antenna along the track (the app's X), the wings along the craft's Y, which "is
-    // aligned with the Sun direction" (eoPortal). THE ROLL IS IN THE FILE: 29.45 degrees about X,
+    // track; the antenna along the track (the app's X), the wings along the craft's Y, which points
+    // at the Sun. THE ROLL IS IN THE FILE: 29.45 degrees about X,
     // the antenna's "mechanical ... off-nadir angle" (cited as 30.25 to 28.65 degrees), its face
     // down and away from the Sun, the cells up and toward it.
     39634: { build: 'radar', file: 'sentinel-1.glb', colour: 'satellite', name: 'Sentinel-1A', catalogue: 'SENTINEL-1A', made: 'dimensions', axes: 'app' },
@@ -921,28 +922,27 @@ export const REAL_MODELS = {
     23710: { file: 'radarsat1.glb', colour: 'satellite', name: 'RADARSAT-1', catalogue: 'RADARSAT-1' },
     32382: { build: 'radar', file: 'radarsat-2.glb', colour: 'satellite', name: 'RADARSAT-2', catalogue: 'RADARSAT-2', made: 'dimensions', axes: 'app' },
     // TERRASAR-X AND TANDEM-X HAVE A FILE OF THEIR OWN since batch seven (2026-10-13; public #979):
-    // terrasar-x.glb, built in code from DLR's numbers as eoPortal gives them (registry/models.yaml row
+    // terrasar-x.glb, built in code from DLR's numbers (registry/models.yaml row
     // `terrasar-x`). WHAT THE FILE CORRECTS: these two are not a blade under a bus with two wings. The
     // craft is a six-sided body 5 m long with NO wings: the 4.8 m antenna lies on one face, 33.8
     // degrees off the nadir, the solar array is fixed on the opposite face, and a 3.3 m boom carries
     // the downlink antenna toward the Earth. The `radar` build stays as what is drawn while the file
-    // is on its way. Not `generic` any more: the file is these two craft ("TanDEM-X is identical to
-    // its twin", eoPortal). PAZ is the same Airbus platform (release 1.8.0, internal #753): see the number route below.
+    // is on its way. Not `generic` any more: the file is these two craft (TanDEM-X is TerraSAR-X's
+    // twin; registry/models.yaml row `terrasar-x`). PAZ is the same Airbus platform (release 1.8.0, internal #753): see the number route below.
     // `axes: 'app'`, AND THIS IS HOW THEY FLY: a dawn-dusk orbit, so the Sun is square to the track;
     // the long axis along the track (the app's X, square to the Sun), the array up and toward the Sun,
     // the antenna down and to the side away from it.
     31698: { build: 'radar', file: 'terrasar-x.glb', colour: 'satellite', name: 'TerraSAR-X', catalogue: 'TERRASAR-X', made: 'dimensions', axes: 'app' },
     36605: { build: 'radar', file: 'terrasar-x.glb', colour: 'satellite', name: 'TanDEM-X', catalogue: 'TANDEM-X', made: 'dimensions', axes: 'app' },
-    // PAZ WEARS THE SAME FILE since release 1.8.0 (internal #753). eoPortal: "PAZ is an X-band SAR (Synthetic Aperture Radar) spacecraft based on the TerraSAR-X platform",
-    // "built on a Service Module (SM) platform based on that of TerraSAR-X and TanDEM-X": the same 5 m by 2.4 m body, the 3.3 m boom and a 4.8 m antenna (0.7 m wide where the file
+    // PAZ WEARS THE SAME FILE since release 1.8.0 (internal #753). PAZ is an X-band radar satellite on the TerraSAR-X platform (DLR and Hisdesat,
+    // registry/models.yaml row `terrasar-x`): the same 5 m by 2.4 m body, the 3.3 m boom and a 4.8 m antenna (0.7 m wide where the file
     // draws 0.8 m); DLR calls the three "almost identical". Airbus built it for Hisdesat and it flies in the TerraSAR-X orbit. By NUMBER (CelesTrak: `PAZ`, 2018-020A); a record with a
     // placeholder number still reaches the name key `paz` below and keeps the blade. Not `generic`: the file is this craft's own design (the registry row `terrasar-x` says so).
     43215: { build: 'radar', file: 'terrasar-x.glb', colour: 'satellite', name: 'PAZ', catalogue: 'PAZ', made: 'dimensions', axes: 'app' },
-    // ROLL (internal #78): eoPortal's COSMO-SkyMed page (read 2026-11-14) gives the nominal boresight as "incidence angle about 38 degrees to the right side of the spacecraft ground
-    // track", at "a nominal altitude of 619.6 km", the spacecraft steered to point it. The angle at the craft (the look angle from the nadir) follows from the incidence angle i and
-    // the orbit radius: asin(6371 / (6371 + 619.6) x sin 38) = 34.1 degrees (a spherical Earth of 6371 km), drawn as 34 to the right of the track (`roll`, scene/models.js
-    // rollAboutHeading). It also looks left "for limited periods"; the right is drawn. The other SAR craft below have only ranges of angle published where this was read
-    // (RADARSAT-2 20-49 degrees, CSG 20-60, SAOCOM 18-50) and stay level; Sentinel-1 and TerraSAR-X carry their cited angles in the file.
+    // ROLL (internal #78): ESA's and ASI's COSMO-SkyMed pages (re-cited 2026-12-23): ASI acquires right-looking; ESA's Earth Online gives 20-60 degrees of incidence; Wikipedia a
+    // nominal altitude of 619 km. The drawn look angle is OURS within that range: an incidence of 38 degrees, asin(6371 / (6371 + 619) x sin 38) = 34.1 degrees from the nadir
+    // (a spherical Earth of 6371 km), drawn as 34 to the right of the track (`roll`, scene/models.js rollAboutHeading). The other SAR craft below have
+    // only ranges of angle published and stay level; Sentinel-1 and TerraSAR-X carry their cited angles in the file.
     31598: { build: 'radar', file: 'cosmo-skymed.glb', colour: 'satellite', name: 'COSMO-SkyMed 1', catalogue: 'COSMO-SKYMED 1', made: 'dimensions', axes: 'app', roll: 34 },
     32376: { build: 'radar', file: 'cosmo-skymed.glb', colour: 'satellite', name: 'COSMO-SkyMed 2', catalogue: 'COSMO-SKYMED 2', made: 'dimensions', axes: 'app', roll: 34 },
     33412: { build: 'radar', file: 'cosmo-skymed.glb', colour: 'satellite', name: 'COSMO-SkyMed 3', catalogue: 'COSMO-SKYMED 3', made: 'dimensions', axes: 'app', roll: 34 },
@@ -950,9 +950,8 @@ export const REAL_MODELS = {
     44873: { build: 'radar', file: 'csg.glb', colour: 'satellite', name: 'CSG-1', catalogue: 'CSG-1', made: 'dimensions', axes: 'app' },
     51444: { build: 'radar', file: 'csg.glb', colour: 'satellite', name: 'CSG-2', catalogue: 'CSG-2', made: 'dimensions', axes: 'app' },
     67304: { build: 'radar', file: 'csg.glb', colour: 'satellite', name: 'CSG-3', catalogue: 'CSG-3', made: 'dimensions', axes: 'app' },
-    28931: { build: 'radar', colour: 'satellite', name: 'a radar-imaging satellite', catalogue: 'ALOS (DAICHI)', generic: true },
     // ALOS-2 HAS A FILE OF ITS OWN since batch nine (2026-10-14; public #977): alos-2.glb, built in
-    // code from JAXA's numbers as eoPortal gives them (registry/models.yaml row `alos-2`): PALSAR-2,
+    // code from JAXA's numbers (registry/models.yaml row `alos-2`): PALSAR-2,
     // 9.9 m by 2.9 m of five panels, UNDER a gold body, two solar paddles of three panels across the
     // track, 16.5 m tip to tip, laid out after a visitor's photograph (CC0) of JAXA's 1/50 model; no
     // JAXA picture was used. The `radar` build stays as what is drawn while the file is on its way.
@@ -963,14 +962,14 @@ export const REAL_MODELS = {
     // X; the paddles are held at 45 degrees where the real ones turn. THE FILE IS LEVEL: the craft
     // rolls up to 30 degrees left or right for a pass from a nominal Earth-pointing attitude (cited),
     // so no one angle is how it flies.
-    // ROLL (internal #78): eoPortal's ALOS-2 page (read 2026-11-14) says "ALOS-2 has a body pointing function of +-30 degrees in the roll axis" and "it is pointing 30 degrees
-    // sideways when observing". Drawn rolled 30 degrees to the right of the track (`roll`, scene/models.js rollAboutHeading); it flies either side, and the page names no nominal one.
     // ALOS-4 (DAICHI-4): alos-4.glb (tools/flatbox-builder/alos4.py, redrawn 2026-12-22 from JAXA's page and its numbers): PALSAR-3 under
     // the bus, face to the Earth, two four-panel wings. Same axes as ALOS-2. The `radar` build is drawn while the file loads.
+    // ROLL (internal #78): JAXA's DAICHI-2 brochure (global.jaxa.jp/projects/sat/alos2/pdf/daichi2_e.pdf, read 2026-12-23) labels its looking diagram "30deg" to each side
+    // and says "Dynamic movement of 30 degrees rotation in 120 seconds" (five high-torque reaction wheels). Drawn rolled 30 degrees to the right of the track (`roll`, scene/models.js rollAboutHeading); it flies either side, and the page names no nominal one.
     60182: { build: 'radar', file: 'alos-4.glb', colour: 'satellite', name: 'ALOS-4 (DAICHI-4)', catalogue: 'ALOS-4 (DAICHI-4)', made: 'dimensions', axes: 'app' },
     39766: { build: 'radar', file: 'alos-2.glb', colour: 'satellite', name: 'ALOS-2', catalogue: 'ALOS-2', made: 'dimensions', axes: 'app', roll: 30 },
     // SAOCOM 1A AND 1B HAVE A FILE OF THEIR OWN since batch six (2026-10-13; public #978): saocom.glb,
-    // built in code from CONAE's numbers as eoPortal gives them (a 10 m by 3.5 m antenna of seven
+    // built in code from CONAE's numbers (a 10 m by 3.5 m antenna of seven
     // panels, a 15 m2 solar wing, a body 4.4 m long) and laid out as CONAE's own render has it
     // (CC BY 4.0): the bus lying ACROSS the antenna's back, the wing standing beside it (registry/
     // models.yaml row `saocom`, kind `built-from-dimensions`). The shared `radar` build stays as what
@@ -981,7 +980,7 @@ export const REAL_MODELS = {
     43641: { build: 'radar', file: 'saocom.glb', colour: 'satellite', name: 'SAOCOM 1A', catalogue: 'SAOCOM 1A', made: 'dimensions', axes: 'app' },
     46265: { build: 'radar', file: 'saocom.glb', colour: 'satellite', name: 'SAOCOM 1B', catalogue: 'SAOCOM 1B', made: 'dimensions', axes: 'app' },
     // ERS-1 AND ENVISAT HAVE A FILE EACH since batch eight (2026-10-14; public #945, #944), built in
-    // code from the numbers on eoPortal's pages (registry/models.yaml rows `ers-1`, `envisat`). The
+    // code from the numbers on ESA's pages (registry/models.yaml rows `ers-1`, `envisat`). The
     // family comment above said they were "here because the blade is still the thing you would
     // recognise them by"; neither is a bus with a blade under it and two wings.
     //   ers-1.glb    a gold payload module (2 x 2 x 3 m) and a silver SPOT platform; the 10 m x 1 m
@@ -994,8 +993,8 @@ export const REAL_MODELS = {
     //                the Earth; one 14 m x 5 m wing beyond the service module, 26 m end to tip.
     // The `radar` build stays as what is drawn while a file is on its way. Not `generic` any more.
     // BOTH ARE DEAD, and the card must not let the drawing say otherwise. ERS-1's mission ended on
-    // 10 March 2000; contact with Envisat was lost on 8 April 2012 (eoPortal, both read
-    // 2026-10-14). Each file is the craft as it flew while it worked, whole and steady, and nobody
+    // 10 March 2000; contact with Envisat was lost on 8 April 2012 (ESA; both re-read
+    // 2026-12-22). Each file is the craft as it flew while it worked, whole and steady, and nobody
     // steers either now, so `was:` adds that as a sentence of its own after "drawn as"
     // (COPY.drawing.objectWas, as Hitomi's does). Envisat's place in the lists and its "dead since
     // 2012" are data/layers.js's and are not touched.
@@ -1075,7 +1074,7 @@ export const REAL_MODELS = {
     // is the whole of what these are. Both files were built in code, with no generator (registry
     // rows `ajisai` and `lageos`, kind `built-from-dimensions`). lageos.glb: a 60 cm ball with 426
     // cube corners, each ring at its published colatitude with its published count; LAGEOS 2 is
-    // "an identical S/C" (eoPortal), so the two wear one file. ajisai.glb: 2.15 m, 318 flat mirrors
+    // a copy of LAGEOS 1 (NASA ILRS), so the two wear one file. ajisai.glb: 2.15 m, 318 flat mirrors
     // and 120 reflector panels of 1 436 cubes; the counts are published and the placement is not,
     // and the row says so. Not `generic` any more. The other six balls keep the one shape: nobody
     // had built their surfaces then (batch three did, below). The build is what is drawn first.
@@ -1119,8 +1118,8 @@ export const REAL_MODELS = {
     // also Soviet ELINT would be exactly the confident lie this file exists to prevent, so they
     // are not here and keep the generic shape.
     //
-    // Membership is Gunter's Space Page's Tselina-2 launch table, joined to the catalogue on
-    // COSPAR id on 2026-09-12; every NORAD id below came back from CelesTrak with the name in its
+    // Membership: McDowell's GCAT (satcat, CC BY 4.0) names every id below a Tselina-2 (re-checked 2026-12-23; the
+    // list was first joined on COSPAR id on 2026-09-12); every NORAD id below came back from CelesTrak with the name in its
     // `catalogue:` field on that date, and scripts/check-model-ids.sh re-checks them live.
     // Kosmos 1714 (1985-121A) is in the family and is NOT here: its query could not be read that
     // day, and an id nobody has checked is the kind of id that shipped wrong twice before.
@@ -1128,7 +1127,7 @@ export const REAL_MODELS = {
     // No `generic:` flag: this is the spacecraft, not a family stand-in. Kosmos 1603 and 1656 are
     // the first two of the family and flew on Proton rather than Zenit-2, which changed how they
     // got up and not what they are.
-    17589: { file: 'tselina2.glb', colour: 'satellite', name: 'a Tselina-2 listening satellite', catalogue: 'COSMOS 1833', generic: true }, // models-milcom-1: the Tselina-2 mass-and-size mock-up of the first Zenit flight (GCAT 'Tselina-2 GVM')
+    17589: { file: 'tselina2.glb', colour: 'satellite', name: 'a Tselina-2 or its mass mock-up', catalogue: 'COSMOS 1833', generic: true }, // models-milcom-1, layers-17: GCAT 'Tselina-2 GVM', its mass-and-size mock-up on the first Zenit-2 to orbit; Wikipedia lists it with the Tselina-2s unmarked
     15333: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1603, a Tselina-2 listening satellite', catalogue: 'COSMOS 1603' },
     15755: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1656, a Tselina-2 listening satellite', catalogue: 'COSMOS 1656' },
     17973: { file: 'tselina2.glb', colour: 'satellite', name: 'Kosmos 1844, a Tselina-2 listening satellite', catalogue: 'COSMOS 1844' },
@@ -1274,7 +1273,7 @@ export const REAL_MODELS = {
     69018: R14_PEL,
     69019: R14_PEL,
     69871: R14_PEL,
-    // PLEIADES 1A AND 1B HAVE THEIR OWN SHAPE since release 1.7.8 (public #973): pleiades.glb was BUILT HERE, in code, from eoPortal's cited numbers (the three
+    // PLEIADES 1A AND 1B HAVE THEIR OWN SHAPE since release 1.7.8 (public #973): pleiades.glb was BUILT HERE, in code, from the row's cited numbers (the three
     // 2.3 m by 1.0 m arrays at 120 degrees on a hexagonal bus, the 65 cm Korsch telescope, three star trackers, the X-band horn) and read off CNES's pictures,
     // looked at only (registry/models.yaml row `pleiades`, kind `built-from-dimensions`): a gold-blanketed hexagonal bus with a taper, the white baffle and bore
     // of the telescope on the Earth face, white radiators, three fixed arrays. By NUMBER, so Pleiades Neo (48268, 49070, another bus) keeps the generic satellite.
@@ -1282,20 +1281,19 @@ export const REAL_MODELS = {
     // arrays spread along X seen at a grazing angle).
     38012: { file: 'pleiades.glb', colour: 'satellite', name: 'Pleiades 1A', catalogue: 'PLEIADES 1A', made: 'dimensions', axes: 'app' },
     39019: { file: 'pleiades.glb', colour: 'satellite', name: 'Pleiades 1B', catalogue: 'PLEIADES 1B', made: 'dimensions', axes: 'app' },
-    // SPOT 6 AND SPOT 7 HAVE THEIR OWN SHAPE since release 1.7.8 (public #974): spot67.glb was BUILT HERE, in code, from the cited metres (eoPortal and ESA:
-    // body 1.55 x 1.75 x 2.7 m, 5.4 m2 of panels, two 200 mm NAOMI telescopes) and read off EADS Astrium's, ISRO's and Airbus's pictures, looked at only
-    // (registry/models.yaml row `spot-6-7`, kind `built-from-dimensions`): a gold-blanketed box, the two telescope baffles on the Earth face, the Isoflux
-    // dish, the adapter cone, three flat panels standing off the body round its long axis. By NUMBER, so SPOT 1 to 5 and the Pleiades pair (other buses)
-    // keep what they had. `axes: 'app'`: +Z the Earth face (the baffles), the adapter at -Z, the +X panel's cells toward +Y.
+    // SPOT 6 AND SPOT 7 HAVE THEIR OWN SHAPE since release 1.7.8 (public #974), redrawn in code 2026-12-23: spot67.glb was BUILT HERE (tools/flatbox-builder/spot67.py)
+    // from ESA's Earth Online facts (body 1.55 x 1.75 x 2.7 m, 712 kg) and GCAT's (AstroSat-500L, three panels), and read off the SPOT 7 picture on ESA's Earth Online page,
+    // looked at only (registry/models.yaml row `spot-6-7`, kind `built-from-dimensions`): a gold-blanketed box, the two telescope baffles on the Earth face, the white
+    // dish, the gold dome, three flat panels spread from the sky end. By NUMBER, so SPOT 1 to 5 and the Pleiades pair (other buses) keep what they had.
+    // `axes: 'app'`: +Z the Earth face (the baffles), the launch ring at -Z, the panels' cells toward the sky.
     38755: R178_SPOT,
     40053: R178_SPOT,
-    // SKYSAT C SERIES HAS ITS OWN SHAPE since release 1.7.8 (public #975): skysat.glb was BUILT HERE, in code, from eoPortal's numbers (the C generation's 60 x 60 x 95 cm
+    // SKYSAT C SERIES HAS ITS OWN SHAPE since release 1.7.8 (public #975): skysat.glb was BUILT HERE, in code, from the row's numbers (the C generation's 60 x 60 x 95 cm
     // body, 110 kg, the 35 cm Cassegrain telescope behind the aperture ring on one end, body-mounted cells, the aperture cover that opens out as a flap carrying the dish
     // antenna) and read off Space Systems Loral's and Skybox's pictures, looked at only (registry/models.yaml row `skysat`, kind `built-from-dimensions`): a cuboid with cells
     // on all four side faces, the aperture ring and secondary on its Earth face, the cover flap with its dish and bipod, an aluminium band with a star-tracker baffle and four
     // thrusters, the launcher ring on the opposite end. By NUMBER, the twelve C-series craft CelesTrak lists as SKYSAT-C1 to -C12 (the lead to confirm each number and name against
-    // the live catalogue). NOT SkySat-A and -B (39418, 40072): the prototypes are 15 cm shorter, have no propulsion band and blue cells in three stacked panels a face (eoPortal,
-    // Figure 2 and Table 3); and not the six 2020 craft (SkySat-16 to -21, the same C bus), whose numbers were not in the issue and which the lead may add by the same constant.
+    // the live catalogue). NOT SkySat-A and -B (39418, 40072): the prototypes are 15 cm shorter, have no propulsion band and blue cells in three stacked panels a face (ours, read off the pictures); and not the six 2020 craft (SkySat-16 to -21, the same C bus), whose numbers were not in the issue and which the lead may add by the same constant.
     // Not Planet's Doves (Flock, the 3U cubesats), not the Pelican. `axes: 'app'`: the aperture face toward the Earth (+Z), the cover flap and the thruster band on +X, cells on all four sides.
     41601: { ...R178_SKY, catalogue: 'SKYSAT-C1' },
     41771: { ...R178_SKY, catalogue: 'SKYSAT-C4' },
@@ -1313,7 +1311,7 @@ export const REAL_MODELS = {
     // Navigation (2021) tabulates for CAST's craft (a 1.68 x 1.30 x 1.30 m box with a 1.00 x 1.30 x 0.85 m block on its Earth face, 20.44 m2 of cells: two wings of three 1.68 x 2.03 m
     // panels, 15.5 m tip to tip) and from CAST's render and mechanical drawing in ESA's IGS-workshop slides (looked at only): the round L-band array of cups on the Earth block, the laser
     // retroreflector, the inter-satellite-link array, the separation ring on the far deck, V yokes (registry/models.yaml row `beidou-3-meo`, kind `built-from-dimensions`).
-    // ONE FILE, TWO MAKERS: the file is CAST's type. The twelve craft Gunter's Space Page lists as CAST's (M1 to M6, M13, M14, M17, M18, M23, M24) wear it as themselves; the eight M7 to M12,
+    // ONE FILE, TWO MAKERS: the file is CAST's type. The twelve craft McDowell's GCAT (CC BY 4.0) gives to CAST (M1 to M6, M13, M14, M17, M18, M23, M24) wear it as themselves; the eight M7 to M12,
     // M15 and M16 are SECM's smaller type (about 2.8 x 0.92 x 1.35 m, 10.8 m2 of cells, many small elements on the Earth face) and the other eight (M19 to M22, M25 to M28) were not
     // confirmed either way: those wear it with `generic: true`, so the card says 'the kind of thing', as every navigation file does. By NUMBER, so BeiDou-2 and the G/IGSO craft keep
     // what they had. `axes: 'app'`: the Earth block at +Z, the wings along X, the cells toward +Y.
@@ -1415,7 +1413,7 @@ export const REAL_MODELS = {
     // 0078 r14-m6: end
     // b190-earthsci: begin (release 1.9.0)
     // ASTROSAT HAS ITS OWN SHAPE since release 1.9.0 (public #970): astrosat.glb was BUILT HERE, in code, from ISRO's cited metres (the cuboid bus 1.96 x 1.75 x 1.30 m, two wings of two
-    // 1.4 x 1.8 m panels) and eoPortal's instrument sizes, and read off ISRO's CAD view and clean-room photographs (GODL-India, looked at; registry/models.yaml row `astrosat`,
+    // 1.4 x 1.8 m panels) and the instrument sizes of the AstroSat Observatory paper (arXiv:2203.04610), and read off ISRO's CAD view and clean-room photographs (GODL-India, looked at; registry/models.yaml row `astrosat`,
     // kind `built-from-dimensions`): the gold bus, the stack of two UVIT tubes, the SXT, three LAXPC, the CZTI and the SSM plates, the side hardware, the adapter and four
     // panels. `axes: 'app'`: +X the array axis, the stack at -Z (the telescope rule: it looks away from the Earth), the cells toward +Y (the arrays turned 90 degrees about their
     // drive from ISRO's flat deployed pose, as the real drive turns them to the Sun). Not `generic`: it is this craft.
@@ -1425,7 +1423,7 @@ export const REAL_MODELS = {
     // TANSO-FTS hood and the CAI on the Earth face, two three-section paddles on A-frame trusses. By NUMBER, so GOSAT-2 (43672) and GOSAT-GW (64694), later craft on other buses,
     // keep what they had. `axes: 'app'`: +Z the Earth face, the 3.7 m along Y (the ring at -Y), +X the paddle axis, the cells toward +Y.
     33492: { file: 'gosat.glb', colour: 'satellite', name: 'GOSAT (Ibuki)', catalogue: 'GOSAT (IBUKI)', made: 'dimensions', axes: 'app' },
-    // MICROCARB HAS ITS OWN SHAPE since release 1.9.0 (public #961): microcarb.glb was BUILT HERE, in code, from eoPortal's cited metres (0.6 x 0.8 x 1.0 m, the payload 0.4 m) and read off
+    // MICROCARB HAS ITS OWN SHAPE since release 1.9.0 (public #961): microcarb.glb was BUILT HERE, in code, from the row's metres (0.6 x 0.8 x 1.0 m, the payload 0.4 m) and read off
     // CNES's CAD drawings of its four faces and its artwork (looked at; registry/models.yaml row `microcarb`, kind `built-from-dimensions`): a gold Myriade platform with its antennas and
     // ring, the silver optical housing with the oval baffle of the cryogenic radiator, the star tracker, a notched two-panel array (its size ESTIMATED: the page gives none).
     // `axes: 'app'`: +Z the Earth wall (X-band), +X the array axis, the cells and the payload deck toward +Y, the PAS610 ring at -Y.
@@ -1736,7 +1734,7 @@ export const REAL_MODELS = {
     'mtg-i2': { file: 'mtg-i.glb', colour: 'satellite', name: 'MTG-I2', klass: ['satellite'], made: 'dimensions', axes: 'app' },
     // 0078 r14-m4: end
     // STRIX HAS A FILE OF ITS OWN since batch seven (2026-10-13; public #984): strix.glb, built in code
-    // from Synspective's numbers as eoPortal tabulates them (registry/models.yaml row `strix`): a 5 m
+    // from the numbers in registry/models.yaml row `strix`: a 5 m
     // by 0.8 m antenna of seven panels with a 0.8 x 1.0 x 0.8 m bus behind the middle one, and solar
     // cells on the BACK of the antenna's wings. The shared `radar` build is Sentinel-1's 12 m blade on
     // a bus with two wings of its own, which a 100 kg StriX is not. BY NAME and klass-gated, as before:
@@ -1749,7 +1747,7 @@ export const REAL_MODELS = {
     strix: { build: 'radar', file: 'strix.glb', colour: 'satellite', name: 'a StriX radar satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' },
     paz: { build: 'radar', colour: 'satellite', name: 'a radar-imaging satellite', klass: ['satellite'], generic: true },
     novasar: { build: 'radar', colour: 'satellite', name: 'a radar-imaging satellite', klass: ['satellite'], generic: true },
-    'gaofen-3': { build: 'radar', file: 'gaofen-3.glb', colour: 'satellite', name: 'a Gaofen-3 radar satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' }, // 2026-12-10: Gaofen-3, -3 02 and -3 03 (one design, `generic` for the two later ones); from CAST's illustration on eoPortal
+    'gaofen-3': { build: 'radar', file: 'gaofen-3.glb', colour: 'satellite', name: 'a Gaofen-3 radar satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' }, // 2026-12-10: Gaofen-3, -3 02 and -3 03 (one design, `generic` for the two later ones); from CAST's illustration, looked at only (registry/models.yaml row `gaofen-3`)
     // THE OTHER 130 NAVIGATION SATELLITES, by name -- 54 BeiDou, 35 Galileo, 32 GPS, 7 IRNSS,
     // 5 QZSS -- all drawn until now as a communications satellite, whose whole silhouette is the
     // parabolic dish these spacecraft are defined by NOT having.
@@ -2045,12 +2043,15 @@ export const REAL_MODELS = {
     // ramp the mapped worlds use. `spin` is the pole and the prime meridian in the IAU's form (scene/moonshape.js); a radar
     // shape has none, because the printing files it comes from carry no stated axes, so it is not turned (`spinWords: 'still'`).
     // `seen` names the card's sentence on what of the surface was imaged.
-    lutetia: { file: 'asteroid-lutetia.glb', colour: 'asteroid', tint: '#7C7873', world: true, relief: true, name: '21 Lutetia', klass: ['asteroid'], spinWords: 'spin', seen: 'lutetia',
-      // Rosetta shape model's own pole (RA 51.8, Dec +10.8) and period (8.168270 h): the dataset RO-A-OSINAC/OSIWAC-5-LUTETIA-SHAPE-V1.0. Its phase is not in the file the model came in, so w0 is 0.
-      spin: { poleRaDeg: 51.8, poleDecDeg: 10.8, w0Deg: 0, wDegPerDay: 1057.7515189875 } },
-    steins: { file: 'asteroid-steins.glb', colour: 'asteroid', tint: '#9D9B98', world: true, name: '2867 Steins', klass: ['asteroid'], spinWords: 'spin', seen: 'steins',
-      // RO-A-OSINAC/OSIWAC-5-STEINS-SHAPE-V1.0: pole RA 91, Dec -62 (+-5), 6.04681 h; the prime meridian is the crater Spinel.
-      spin: { poleRaDeg: 91, poleDecDeg: -62, w0Deg: 0, wDegPerDay: 1428.8525685 } },
+    // The licence rule (22 Dec 2026): Lutetia and Steins no longer wear the Rosetta team's shape models (ESA archive data, no licence stated) but
+    // DAMIT's (CC BY 4.0), in DAMIT's body frame (+z the spin axis), each turned by its own DAMIT model's pole and period carried into the IAU's
+    // form; the phase is not in what is drawn, so w0 is 0 and which side faces the Sun is not a prediction.
+    lutetia: { file: 'asteroid-lutetia.glb', colour: 'asteroid', tint: '#7C7873', world: true, name: '21 Lutetia', klass: ['asteroid'], spinWords: 'spin', seen: 'lutetiaAo',
+      // DAMIT model 282 (Carry et al. 2010): pole ecliptic 52, -6 = RA 51.2, Dec +12.5; 8.168271 h.
+      spin: { poleRaDeg: 51.2, poleDecDeg: 12.5, w0Deg: 0, wDegPerDay: 1057.7513894923 } },
+    steins: { file: 'asteroid-steins.glb', colour: 'asteroid', tint: '#9D9B98', world: true, name: '2867 Steins', klass: ['asteroid'], spinWords: 'spin', seen: 'convex',
+      // DAMIT model 17481: pole ecliptic 289, -75 = RA 62.2, Dec -79.6; 6.04678 h. Stretched to Jorda et al. 2012's 6.83 x 5.70 x 4.42 km.
+      spin: { poleRaDeg: 62.2, poleDecDeg: -79.6, w0Deg: 0, wDegPerDay: 1428.8596575368 } },
     donaldjohanson: { file: 'asteroid-donaldjohanson.glb', colour: 'asteroid', tint: '#585653', world: true, relief: true, name: '52246 Donaldjohanson', klass: ['asteroid'], spinWords: 'spin', seen: 'donj',
       // Lucy's donaldjohanson_v12.tpc (BODY20052246_POLE_RA, _POLE_DEC, _PM): 10.5 days a turn.
       spin: { poleRaDeg: 324.66115, poleDecDeg: 50.95721, w0Deg: 293.17865, wDegPerDay: 34.409504086 } },
@@ -2065,9 +2066,10 @@ export const REAL_MODELS = {
     golevka: { file: 'asteroid-golevka.glb', colour: 'asteroid', tint: '#726A5D', world: true, name: '6489 Golevka', klass: ['asteroid'], spinWords: 'still', seen: 'radar' },
     '1996 hw1': { file: 'asteroid-1996hw1.glb', colour: 'asteroid', tint: '#716C64', world: true, name: '8567 (1996 HW1)', klass: ['asteroid'], spinWords: 'still', seen: 'radar' },
     // Comet 67P, matched by its surname (the comets layer's name is the whole designation); the tails the procedural comet
-    // carries are kept on the real nucleus (scene/heroes.js, `keepTails`).
-    churyumov: { file: 'comet-67p.glb', colour: 'asteroid', tint: '#49423B', world: true, relief: true, name: '67P/Churyumov-Gerasimenko', klass: ['comet'], spinWords: 'comet', seen: 'comet', keepTails: { x: 0.5, scale: 2.4 },
-      // The SHAP5 dataset RO-C-MULTI-5-67P-SHAPE-V2.0: pole RA 69.4, Dec +64.1 (+-0.2), 12.4041 h a turn before perihelion (the rate changed at every pass).
+    // carries are kept on the nucleus (scene/heroes.js, `keepTails`). The licence rule (22 Dec 2026): not the Rosetta team's shape model
+    // (ESA archive data, no licence stated) but an illustrative form of ours at ESA's published lobe sizes (scripts/comet_67p_form.py),
+    // so the card calls it the kind of thing (`generic`, as Halley). Turned about the pole ESA published, RA 69.4, Dec +64.1, at 12.4041 h.
+    churyumov: { file: 'comet-67p.glb', colour: 'asteroid', tint: '#49423B', world: true, generic: true, name: 'a comet nucleus', klass: ['comet'], spinWords: 'comet', seen: 'form67p', keepTails: { x: 0.5, scale: 2.4 },
       spin: { poleRaDeg: 69.4, poleDecDeg: 64.1, w0Deg: 0, wDegPerDay: 696.5438847 } },
     // The three comets other spacecraft flew past (internal #888 batch 3): Deep Impact and Stardust-NeXT at Tempel 1, EPOXI at Hartley 2, Stardust at
     // Wild 2, each from the plate model its imaging team published on the Planetary Data System (registry/models.yaml). Matched by surname and the
@@ -2417,12 +2419,13 @@ export function padVehicleShown(record, tMs) {
  * REVIEW OF 2026-11-16: 149 satellites in 17 families shared a title, because a family's route name replaced the catalogue's: six GOES were all "GOES weather
  * satellite", 25 Kinéis "Kinéis", LAGEOS 1 and 2 "LAGEOS", and every SL-8 stage "a Kosmos-3M second stage". So a name does not title when it is a class's
  * ("a ...", "an ..."), when the route is `generic`, or when two routes share it; `displayName` always does. Pure.
+ * layers-18: nor a lander's (`build: 'lander'`, a landing-sites row's meta.route too): its name is the drawing ("Luna 17's landing stage, Lunokhod 1 gone…"), the site keeps its own.
  */
 let sharedNames = null;
 export function routeTitle(entry) {
   if (!entry) return '';
   if (entry.displayName) return String(entry.displayName).trim();
-  const name = entry.generic || !entry.name ? '' : String(entry.name).trim();
+  const name = entry.generic || entry.build === 'lander' || !entry.name ? '' : String(entry.name).trim();
   if (!name || /^an? /i.test(name)) return '';
   if (!sharedNames) {
     const seen = new Set();
@@ -2453,7 +2456,7 @@ const LAUNCH_MADE = { 'falcon9-launch': 'dimensions', 'falcon-heavy-launch': 'di
   'gravity-2-launch': 'renders', 'kinetica-1-launch': 'dimensions', 'hyperbola-3-launch': 'renders', 'nebula-1-launch': 'dimensions', 'themis-launch': 'dimensions', 'hanbit-nano-launch': 'renders', 'orbex-prime-launch': 'dimensions', 'skyrora-xl-launch': 'renders',
   'rfa-one-launch': 'renders', 'latitude-zephyr-launch': 'renders', 'maia-launch': 'renders', 'miura-5-launch': 'dimensions', 'eris-block-1-launch': 'dimensions', 'zero-launch': 'renders', 'stoke-nova-launch': 'renders', 'long-march-10a-launch': 'dimensions',
   'astra-rocket-4-launch': 'renders', 'gaganyaan-tv-d1-launch': 'dimensions', 'callisto-launch': 'renders', 'hyimpulse-sl1-launch': 'renders',
-  'jielong-3-launch': 'dimensions', 'kairos-launch': 'renders', 'small-launcher-form-launch': 'form' };
+  'jielong-3-launch': 'dimensions', 'kairos-launch': 'renders', 'small-launcher-form-launch': 'g' }; // 'g': a class stand-in, the generic sentence ('the kind of thing'), no made
 export function launchModelFor(record) {
   const id = record && record.klass === 'rocket' && record.meta ? record.meta.modelVariant : null;
   let row = id ? ROCKET_BY_ID[id] : null;
@@ -2466,7 +2469,7 @@ export function launchModelFor(record) {
   else if (Array.isArray(row.model_names) && !row.model_names.some((n) => String(n).trim().toLowerCase() === String(record.meta.rocket || '').trim().toLowerCase())) return null;
   if (!row || !row.model) return null;
   const d = String(row.display || row.id).replace(/^(the|an?) /i, ''), made = LAUNCH_MADE[row.model];
-  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: (/^[AEIOU]|^[FHLMNRSX][A-Z0-9]{0,3}\b/.test(d) ? 'an ' : 'a ') + d + (/\b(rocket|launcher|booster|demonstrator)\b/i.test(d) ? '' : ' rocket'), klass: ['rocket'], keepAttitude: true, keepPlume: true, ...(made ? { made } : {}), ...(made === 'form' ? { generic: true } : {}), ...padStand(row) });
+  return launchEntries[row.id] || (launchEntries[row.id] = { file: `${row.model}.glb`, colour: 'rocket', name: (/^[AEIOU]|^[FHLMNRSX][A-Z0-9]{0,3}\b/.test(d) ? 'an ' : 'a ') + d + (/\b(rocket|launcher|booster|demonstrator)\b/i.test(d) ? '' : ' rocket'), klass: ['rocket'], keepAttitude: true, keepPlume: true, ...(made === 'g' ? { generic: true } : made ? { made } : {}), ...padStand(row) });
 }
 /**
  * A LAUNCH ON ITS PAD IS MET LOW, AT ITS REAL HEIGHT (the ground sites' way, public #1722 and #1726). Before liftoff the vehicle stands

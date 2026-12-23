@@ -1,12 +1,12 @@
 """Haiyang-1C and Haiyang-1D (DFH Satellite of CAST for the Ministry of Natural Resources, launched 2018 and 2020): China's ocean-colour
-pair on the CAST2000 bus, with COCTS, the 50 m coastal zone imager CZI, the ultraviolet imager UVI, the calibration spectrometer SCS
+pair (GCAT: the CAST-968 bus; Wikipedia: HY-1D on the CAST2000 bus), with COCTS, the 50 m coastal zone imager CZI, the ultraviolet imager UVI, the calibration spectrometer SCS
 and an AIS ship-tracking receiver.
 
 Metres, the app's axes: +Z the Earth face, the wings along X, the cells to +Y.
 
-PUBLISHED: Gunter's Space Page 'HY 1C, 1D' (CAST-2000 bus, two deployable solar arrays, 442 kg, the instruments); GCAT
+PUBLISHED: en.wikipedia.org Haiyang (satellite) (CC BY-SA 4.0): the five instruments of both, HY-1D on the CAST2000 bus; GCAT
 (J. McDowell, CC BY 4.0) S43609, S45721: DFHZ, CAST-968, 442 kg, 1.4 m long, 1.0 m across, 7.5 m span.
-READ OFF PICTURES, LOOKED AT ONLY: the render on Gunter's Space Page (credited to CAST): a box wrapped in bright yellow-gold blanket,
+READ OFF PICTURES, LOOKED AT ONLY: a render credited to CAST (no longer cited: no open page carrying it was found, 2026-12-22): a box wrapped in bright yellow-gold blanket,
 dark slot windows across the Earth face and a white square window, gold thruster bells on brackets at the lower corners, one wing of
 three dark panels with white bus lines out of one side and a second wing out of the other.
 OURS (not published): the body's 1.2 x 1.0 x 1.4 m (the GCAT 1.4 m as its height), the panels' 0.9 x 0.95 m (three a wing, to the

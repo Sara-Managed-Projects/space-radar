@@ -6,14 +6,14 @@ box's centre. The reflectors stand off the east and west (+/-Y) walls, as on eve
 
 PUBLISHED (EUTELSAT KONNECT): Thales Alenia Space press releases (thalesaleniaspace.com, 2019-03 'First Spacebus Neo all-electric
 platform ... passes key milestone', 2019-11 'Eutelsat's KONNECT satellite ready to ship', 2020-01 launch): the first Spacebus NEO,
-all-electric, Ka-band payload of 65 spot beams for Africa, 75 Gbps. Gunter's Space Page (space.skyrocket.de/doc_sdat/eutelsat-konnect.htm):
-Spacebus-Neo-100, 3619 kg, two deployable arrays, four PPS-5000 plasma thrusters. McDowell's GCAT (CC BY 4.0), 45027: 5.0 m long,
+all-electric, Ka-band payload of 65 spot beams for Africa, 75 Gbps. Wikipedia (Eutelsat Konnect): Spacebus NEO
+100, all-electric, 3619 kg. McDowell's GCAT (CC BY 4.0), 45027: bus Spacebus NEO100, 'Box + 2 Pan', 5.0 m long,
 2.5 m across, 30 m span. Drawn: a box 2.3 (N-S) x 2.5 (E-W) x 4.4 m, 5.0 m with the deck's feed horns and the launch ring; 30.0 m over
 the wings.
 READ OFF PICTURES, LOOKED AT ONLY (no free licence): Thales Alenia Space's clean-room photographs of KONNECT in Cannes (2019-02, the
 payload module lowered onto the platform, '190228Thales0050CS_1100.jpg'; 2019-11, a reflector deployment test, 'Konnect_deploiement
 reflecteurs_1100.jpg'); ESA's photograph of KONNECT in the acoustic chamber (resilience.esa.int, 2019-09); the maker's renders
-('EUTELSAT KONNECT_1100.jpg' 2020, 'KONNECT_..._Master_Image_Programmes.jpg', and the render on Gunter's Space Page). They agree on: north
+('EUTELSAT KONNECT_1100.jpg' 2020, 'KONNECT_..._Master_Image_Programmes.jpg'). They agree on: north
 and south faces of mirror-silver OSR radiator, edged in blue tape and patched with darker tiles; east and west walls in silver blanket,
 gold toward the aft end; two dark carbon reflectors off each of those walls, each backed by a gold-blanketed square frame round a ring;
 dense clusters of silver feed horns on the deck's east and west edges; a dark launch ring on the aft face with gold-wrapped

@@ -3,10 +3,10 @@ microwave radiometer and active and passive sensors to measure sea-surface salin
 
 Metres, the app's axes: +Z the Earth face (the radiometer's Y of arms), the wing along +X, the cells to +Y.
 
-PUBLISHED: Gunter's Space Page 'HY 4A' ('equipped with payloads such as a comprehensive aperture radiometer and active and passive
-detectors to measure global ocean salinity'; a deployable solar array; 1500 kg with a query; 633 x 644 km orbit); GCAT
+PUBLISHED: Xinhua, 14 Nov 2024 (news.cn, facts only): launched on a CZ-4B from Taiyuan, the satellite by CAST's Fifth Academy, a
+synthetic aperture radiometer and active/passive sensors; en.wikipedia.org Haiyang (satellite) (CC BY-SA 4.0); GCAT
 (J. McDowell, CC BY 4.0) S61936: CAST, CAST-968?, 1500 kg.
-READ OFF PICTURES, LOOKED AT ONLY: the render on Gunter's Space Page: a box in gold blanket, a large curved rectangular reflector
+READ OFF PICTURES, LOOKED AT ONLY: a render of the craft (no longer cited: no open page carrying it was found, 2026-12-22): a box in gold blanket, a large curved rectangular reflector
 (blue-grey with a yellow rim) held above one end on an arm, a Y of three light-blue lattice arms spreading from the box's Earth face,
 a grey plate on one side and ONE long wing of five blue panels with light frames on a strut.
 OURS (not published): the body's 1.8 x 1.6 x 1.5 m, the reflector's 3.2 x 2.0 m and its curve and tilt, the arms' 2.6 m, the

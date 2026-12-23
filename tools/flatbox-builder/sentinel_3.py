@@ -3,10 +3,10 @@
 Metres, the app's axes, kept from the first build: the body's length along Y (the altimeter's dish and the launch ring at -Y), the
 instruments on +Z (the Earth), the wing out of +X.
 
-PUBLISHED (cited in the registry row, unchanged): the bus 3.9 x 2.2 x 2.21 m; one wing of three panels, 10.5 m2, on a drive; the
-altimeter's 1.2 m reflector with its feed about 430 mm in front on three struts 120 degrees apart; the colour camera 1.24 x 0.83 x
-1.32 m with five cameras; the surface-temperature radiometer's two views, each through its own baffle; the microwave radiometer's
-single 60 cm offset reflector (eoPortal); passive cooling by radiators (eoPortal).
+PUBLISHED (cited in the registry row, unchanged): the bus 3.71 x 2.202 x 2.207 m stowed (SentiWiki; 3.9 m is built, ours); one wing
+of three panels on a drive; the altimeter's 1.2 m reflector with its feed about 430 mm in front; the colour camera's five cameras;
+the microwave radiometer's 60 cm reflector (ESA SP-1322/3). Ours, kept (their source is dropped): the wing's 10.5 m2, the colour
+camera's 1.24 x 0.83 x 1.32 m, the struts 120 degrees apart, the radiometer's two baffles, the reflector offset, passive cooling.
 READ OFF PICTURES, LOOKED AT ONLY (share-alike, in no file): photographs of the display models at EUMETSAT (Neq00) and at a show
 (Pline), and ESA's render (J. Huart, CC BY 2.0), all on Wikimedia Commons: a tall box in black blanket; the altimeter's big silver dish
 at the bottom of the Earth face, a flat spiral antenna and a small gold disc beside it; at the top the radiometer's black housing with

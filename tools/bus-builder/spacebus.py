@@ -7,8 +7,7 @@ Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y ea
 WHAT IS PUBLISHED, AND USED AS THE SIZE: Wikipedia 'Spacebus' (read 2026-11-07): 'The B series used the same basic structure as the 3000 series'; 'Spacebus 4000B3 satellites are 3.7
 metres (12 ft) in height'. McDowell's GCAT (CC BY 4.0, satcat.tsv of 2026-11-07), the B rows: 'Diameter' 1.8 for most (2.3 to 3.5 for a few), 'Length' 2.8 to 5.5 m, 'Span' 17 to 38 m
 (median 30). Drawn: a box 1.8 x 1.8 x 3.4 m, 4.4 m with the deck antennas; 30.0 m over the wings.
-WHAT IS READ OFF PICTURES: Thales Alenia Space's renders, LOOKED AT ONLY: Inmarsat GX5 on Wikimedia Commons ('Satellite Inmarsat GX5.jpg', CC BY-SA 4.0) and Athena-Fidus,
-Bangabandhu-1, Galaxy 17 and Merah Putih 2 on Gunter's Space Page, which agree with one another: a narrow box in gold and copper blanket; north and south faces of bright, blue-silver
+WHAT IS READ OFF PICTURES: Thales Alenia Space's renders, LOOKED AT ONLY: Inmarsat GX5 on Wikimedia Commons ('Satellite Inmarsat GX5.jpg', CC BY-SA 4.0); the layout follows it: a narrow box in gold and copper blanket; north and south faces of bright, blue-silver
 OSR radiators wider than the box; two reflectors off each of the east and west walls, one high and one low; straight wings of three or four panels on long V yokes. No photograph of a
 flown Spacebus 4000B under a free licence was found (Commons by every satellite's name; NASA's and ESA's libraries), so the card says the shape is built from published sizes and the
 maker's renders.

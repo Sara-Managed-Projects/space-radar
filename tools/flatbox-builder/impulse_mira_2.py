@@ -9,7 +9,7 @@ middle of the bus.
 PUBLISHED (impulsespace.com/updates/introducing-the-upgraded-mira-bringing-in-space-mobility-to-geo-and-beyond, impulsespace.com/mira):
 fixed arrays replaced by deployable, sun-tracking arrays with more than twice the power; eight Saiph thrusters of 6 lbf (nitrous oxide
 and ethane); four reaction wheels and four star trackers of Impulse's own; a single-bay form for SpaceX rideshare; payload volume over
-1 cubic metre, up to 300 kg; 250 kg (Gunter's Space Page, space.skyrocket.de/doc_sdat/mira-leo-express-3.htm).
+1 cubic metre, up to 300 kg; 250 kg (GCAT, J. McDowell, CC BY 4.0, S66687).
 READ OFF PICTURES, LOOKED AT ONLY (Impulse's renders on impulsespace.com/mira: front, angle, top, bottom, wingspan views; its factory
 photographs on the upgrade page; the LEO-2/LEO-3 flyby image): a bus whose side is a trapezoid, the wide payload deck on top and the
 ends sloped where the folded wings lie; bare ribbed aluminium sides with two large salmon-pink square patches and two round pink ports

@@ -3,15 +3,13 @@
 Metres, the app's axes: the Earth face and its instrument on +Z, the two wings along X, the cells to +Y.
 
 PUBLISHED: J. McDowell's GCAT (CC BY 4.0): Yaogan 37 maker DFHZ, about 1,000 kg; Yaogan 42-01 and 42-02 maker SAST, about 1,500 kg;
-all 2.5 m long, 2.5 m across, 5 m span, "Box + 2 Pan". Gunter's Space Page: Yaogan 37 a military satellite of unknown purpose
-(CZ-2D from Jiuquan, 13 Jan 2023, 43 degrees) (space.skyrocket.de/doc_sdat/yaogan-37.htm); Yaogan 42 "likely a military earth
-observation" satellite, deployable solar arrays, two launched in April 2024 on CZ-2D from Xichang into 35 degree orbits near
-500 km (space.skyrocket.de/doc_sdat/yaogan-42.htm). Wikipedia's Yaogan list gives SAST as maker for both, roles unknown
-(en.wikipedia.org/wiki/Yaogan).
-NOTHING PUBLIC SHOWS THESE CRAFT: no photograph, render or patch was found (Gunter's pages show stand-ins of other craft).
+all 2.5 m long, 2.5 m across, 5 m span, "Box + 2 Pan". Wikipedia's Yaogan list: Yaogan 37 on CZ-2D from Jiuquan,
+13 Jan 2023, 43 degrees; Yaogan 42-01 and 42-02 in April 2024 on CZ-2D from Xichang into 35 degree orbits near 500 km; SAST as
+maker for both, roles unknown (en.wikipedia.org/wiki/Yaogan).
+NOTHING PUBLIC SHOWS THESE CRAFT: no photograph, render or patch was found.
 OURS (not published, a form of the published mass and size only): a 1.6 x 1.6 x 2.0 m box in gold blanket with a black payload
 bay and white radiators; on the Earth face an instrument block with a round aperture in a black shade (an Earth-observation
-payload, as Gunter guesses for Yaogan 42; Yaogan 37's purpose is not known), two small gimballed downlink dishes; one 1.4 x 1.5 m
+payload, a guess: neither craft's purpose is published), two small gimballed downlink dishes; one 1.4 x 1.5 m
 panel a side (about 5 m span, the GCAT span); star trackers, thrusters, separation ring. None of it is a claim about the real craft.
 """
 import flib

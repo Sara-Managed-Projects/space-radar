@@ -7,8 +7,9 @@ here, so the laser heads look out over the limb and the dispenser fittings and L
 
 PUBLISHED: Northrop Grumman, "T1TL by the numbers" (northropgrumman.com/what-we-do/space/missions/proliferated-space-systems/
 t1tl-by-the-numbers): plane 1 is 21 craft, a launch mass of more than 9,000 kg (about 430 kg a craft at most, dispenser included),
-a stack 25.8 ft (7.9 m) tall, 1,000 km orbit; Northrop Grumman news of 2022 and 2026 and Gunter's Space Page (t1tl_ng): optical
-inter-satellite links (Mynaric CONDOR Mk3 terminals named in 2022), Link 16, Ka-band, solar arrays and batteries. No dimensions are
+a stack 25.8 ft (7.9 m) tall, 1,000 km orbit; Northrop Grumman news of 2022 and 2026: optical
+inter-satellite links (Mynaric CONDOR Mk3 terminals named in 2022); SDA's award notice (sda.mil): optical terminals for at least four
+links, Link 16 and Ka-band payloads. The solar arrays are read off the photographs. No dimensions are
 published.
 READ OFF PICTURES, LOOKED AT ONLY (Northrop Grumman's three clean-room photographs on the page above and in its 2026 news: the row of
 21 finished craft on their carts, the production floor with the payload box still bare, the team fitting a stowed array): a long box,

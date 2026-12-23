@@ -5,17 +5,17 @@ make() below.
 Metres, the app's axes: +Z the Earth (nadir) face, +X the wing axis (north-south), +Y along the body (east-west, the crosslinks' axis).
 
 PUBLISHED: about 4,540 kg (10,000 lb, US Air Force / Space Force Milstar fact sheet); 15.5 m long, a span of 35 m, "Truss + 2 Dish +
-2 Pan" for Block I and "Truss + Ant" for Block II (GCAT, J. McDowell); "a unique bus, consisting of three boxes, which are folded
-during launch and deploy in orbit", two deployable solar arrays, 2 x R-4D-12 (Gunter's Space Page); the antennas: LDR earth
+2 Pan" for Block I and "Truss + Ant" for Block II (GCAT, J. McDowell); solar panels of 8 kW, the LDR payload and
+Block II's medium data-rate payload (Wikipedia 'Milstar'); the antennas: LDR earth
 coverage, agile beams (5 uplink, 1 downlink), spot beams (2 narrow, 1 wide), V-band (60 GHz) crosslinks to the neighbours in the
-ring; for Block II the MDR payload's 2 nulling and 6 distributed user coverage antennas (Space Force fact sheet; Gunter's).
-READ OFF PICTURES, LOOKED AT ONLY (the US Air Force's painting of the flight craft, public domain, 060310-F-JZ507-913 on media.defense.gov,
-and its Block I and Block II versions on Gunter's Space Page credited USAF): a long body of three boxes in a row inside an open
+ring; for Block II the MDR payload's 2 nulling and 6 distributed user coverage antennas (Space Force fact sheet).
+READ OFF PICTURES, LOOKED AT ONLY (the US Air Force's painting of the flight craft, public domain, 060310-F-JZ507-913 on media.defense.gov):
+a long body of three boxes in a row inside an open
 gold-grey truss, the middle box taller and the wings' root; the boxes' faces partly dark mirror radiators ruled in a light grid,
 partly gold blanket; an open truss cube at each end with thruster clusters; under each end a lattice boom hanging a crosslink
 antenna, at one end a gold-blanketed many-sided drum, at the other a white dish with a feed on a tripod beside a dark box; under the
 middle white drums and dishes and a long helix hanging toward the Earth, over it a helix mast with a disc on top; two long wings.
-For Block II two gold dishes hang on gimbal legs under one box.
+For Block II the two nulling dishes' gimbal legs under one box are ours.
 OURS (not published): every size along the body (end trusses 1.5 m, boxes 4.2 / 3.0 / 5.2 m), the cross-sections (1.6 x 1.4 m,
 the middle 2.2 x 2.0 m), where the radiators and blanket go, the booms and both crosslink antennas' sizes (2.4 m dish, 1.8 m drum),
 the helices, the spot-beam dishes' sizes and places, the wings' width (3.0 m) and four panels each, the cells' colour.

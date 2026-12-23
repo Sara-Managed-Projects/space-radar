@@ -3,7 +3,7 @@
 Metres, the app's axes, kept from the first build: the antenna face on +Z (the Earth), the wings along X, the cells to +Y.
 
 PUBLISHED (cited in the registry row, unchanged): 1.58 x 1.50 x 1.50 m, 1425 kg, two solar panels of 2.15 x 1.8 m, a 440 N apogee
-motor, a C-band transponder, corner-cube retro-reflectors (ISRO, eoPortal, URSC); the dual helix array antenna 1.1 m across (URSC).
+motor, a C-band transponder, corner-cube retro-reflectors (ISRO, URSC); the dual helix array antenna 1.1 m across (URSC).
 READ OFF PICTURES, LOOKED AT ONLY: ISRO's drawing of the craft (GODL-India, Wikimedia Commons): the Earth face in yellow blanket with
 the round antenna plate, its helices in a ring round a middle cluster; two big red horns and a small one beside it; the six-sided
 plate of retro-reflectors at a corner; the two faces the wings come out of in grey radiator; a dome in a cage on one side face and

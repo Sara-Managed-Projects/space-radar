@@ -91,7 +91,8 @@ const padRec = (n) => ({ id: `pad-ll2-${n}`, name: 'x', klass: 'site', layer: 'g
 check(!RM.familyRoutesIn() && RM.realModelFor(padRec(87)).file === 'pad.glb', 'before the table is in, a pad is the generic platform (and scene/heroes.js holds it)');
 await (await mod('scene/sourcedtables.js')).familyRoutesReady;
 const { PADS } = await mod('data/familyroutes.js');
-check(PADS.length === Object.keys(WANT).length, `${PADS.length} pad rows, want ${Object.keys(WANT).length}`);
+// layers-21 added more rows (tests/test_pads_l21.mjs): these six are still in the table
+for (const n of Object.keys(WANT)) check(PADS.some((r) => r[1] === Number(n)), `pad ${n} has a row in PADS`);
 const fixture = parseLaunches(JSON.parse(readFileSync(join(ROOT, 'tests/fixtures/harvest/ll2_previous.json'), 'utf8')));
 const fixturePads = new Map(fixture.pads.map((p) => [p.meta.ll2Id, p]));
 for (const [n, [file, ll2Name]] of Object.entries(WANT)) {
@@ -113,7 +114,7 @@ check(RM.REAL_MODELS.bySite['pad-ll2-80'].name === slc40.name && RM.REAL_MODELS.
 check(/Site 31\/6 was built after/.test(RM.REAL_MODELS.bySite['pad-ll2-20'].name) && /not drawn/.test(RM.REAL_MODELS.bySite['pad-ll2-20'].name), '31/6 says it is drawn as the pad it was built after, and what of its own is not drawn');
 check(/crew access arm gone/.test(RM.REAL_MODELS.bySite['pad-ll2-87'].name), 'LC-39A says its crew access arm is gone');
 check(/drawn shallow/.test(RM.REAL_MODELS.bySite['pad-ll2-67'].name), 'ELA-4 says its trenches are drawn shallow');
-const other = RM.realModelFor(padRec(39));
+const other = RM.realModelFor(padRec(999)); // 39 (SLC-2W) has a file of its own since layers-21
 check(other && other.file === 'pad.glb' && other.generic, 'every other pad keeps the generic platform');
 // the hand-kept 39A keeps its Saturn V, and the two layers-9 pads keep their own names as titles
 check(RM.REAL_MODELS.bySite['saturn-v-lc-39a'].file === 'saturn-v.glb', 'the hand-kept LC-39A keeps its Saturn V');

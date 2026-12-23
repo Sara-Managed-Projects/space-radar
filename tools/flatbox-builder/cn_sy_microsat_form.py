@@ -3,11 +3,8 @@ Shiyan-25), NOT a picture of any of them.
 
 Metres, the app's axes: the Earth face on +Z, the two small wings along X, the cells to +Y.
 
-WHY A FORM: no photograph, render or drawing of these craft has been published (Gunter's Space Page's cx-16.htm, sy-19.htm,
-sy-21.htm and sy-25.htm carry none, read 2026-12-21).
-PUBLISHED: Gunter's Space Page: CX-16A and 16B (2022) CAS / SAST mini satellites about 100 kg, "Solar cells, batteries"; SY-19
-(2023, CZ-11) SAST, 100 kg; SY-21 (2022, known as SJ2013 before launch) SAST, 100 kg; SY-25 (2023) built by CAST DFH (Shenzhen),
-100 kg, for very-low-orbit Earth-observation tests. GCAT (McDowell, CC BY 4.0): all about 100 kg, 1.0 m long, 0.5 m across, 2.0 m
+WHY A FORM: no photograph, render or drawing of these craft has been published (searched, 2026-12-21).
+PUBLISHED: GCAT (McDowell, CC BY 4.0): all about 100 kg, 1.0 m long, 0.5 m across, 2.0 m
 span, "Box + 2 pan" / "Box+pan".
 DRAWN: the general look of a Chinese microsatellite of that class: a 0.55 x 0.5 x 0.8 m box in black and gold film with a dark
 radiator side, a small Earth-pointing camera port, an S-band patch, GNSS patch, whips, a star tracker, a separation ring under it,

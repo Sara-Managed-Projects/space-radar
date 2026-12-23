@@ -3,9 +3,9 @@
 Metres, the app's axes, kept from the first build: the body's length along Y (the launch ring at -Y, the instrument at +Y), the
 instrument's opening on +Z (the Earth), the wing out of +X.
 
-PUBLISHED (cited in the registry row, unchanged): the craft 3.4 m long, 1.8 m wide, 2.35 m high (ESA); the instrument's structure
-1.47 x 0.93 x 0.62 m, its pupil 150 mm, three star trackers on the camera structure; one wing of three panels, 7.1 m2, on a drive
-(eoPortal); X-band downlink, a laser terminal (eoPortal).
+PUBLISHED (cited in the registry row, unchanged): the craft 3.4 m long, 1.8 m wide, 2.35 m high (ESA); its pupil 150 mm, star
+trackers on the camera structure, one wing of three panels, a laser terminal (ESA, SentiWiki). Ours, kept (their source is dropped):
+the instrument's structure 1.47 x 0.93 x 0.62 m, the wing's 7.1 m2.
 READ OFF PICTURES, LOOKED AT ONLY (share-alike, in no file): a visitor's photograph of a display model (Rama, Wikimedia Commons,
 CC BY-SA 2.0 fr) and ESA's photographs of the flight craft at Kourou (CC BY-SA 2.0): the bus and the instrument above it each a box
 in crinkled gold blanket; the instrument a little deeper than the bus on the Earth side, a dark mouth in a raised frame on its Earth

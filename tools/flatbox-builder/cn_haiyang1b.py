@@ -3,10 +3,10 @@ carrying the ten-band ocean colour and temperature scanner COCTS and the four-ba
 
 Metres, the app's axes: +Z the Earth face (the two imagers' apertures), the wings along X, the cells to +Y.
 
-PUBLISHED: Gunter's Space Page 'HY 1A, 1B' (the CAST968 bus, a box-shaped three-axis-stabilised craft 'with the twin solar wings
-oriented to the sun', COCTS and CZI; an improved HY-1B in 2007); GCAT (J. McDowell, CC BY 4.0) S31113: SISE, CAST-968, 440 kg,
+PUBLISHED: en.wikipedia.org Haiyang (satellite) (CC BY-SA 4.0): the first HY-1 craft on the CAST968 bus, HY-1A with two solar
+arrays, HY-1A and 1B carrying COCTS and CZI; GCAT (J. McDowell, CC BY 4.0) S31113: SISE, CAST-968, 440 kg,
 1.0 m long, 1.0 m across, 4.0 m span.
-READ OFF PICTURES, LOOKED AT ONLY: the render on Gunter's Space Page (credited to CAST): a near-cubic box in silver-white blanket
+READ OFF PICTURES, LOOKED AT ONLY: a render credited to CAST (no longer cited: no open page carrying it was found, 2026-12-22): a near-cubic box in silver-white blanket
 with dark instrument windows and a small sensor block on the Earth face, two wings of three blue panels a side with light frames and
 hinges, held off the body on arms with red harness running to them.
 OURS (not published): the body's 1.1 x 1.0 x 1.0 m, the panels' 0.8 x 0.9 m (the render's proportions give a span of about 6.8 m;

@@ -4,9 +4,8 @@ phased arrays) on its Earth face, with the rain-mission microwave imager MWRI-RM
 
 Metres, the app's axes: +Z the Earth face (the radar's two flat arrays), the body's 5.2 m along Y, the wings along X, the cells to +Y.
 
-PUBLISHED: GCAT (J. McDowell, CC BY 4.0) S56232: SISE/SAST, 3850 kg, 5.2 m long, 2.9 m across, 13.7 m span, 'Box + 2 Pan'; Gunter's
-Space Page 'Feng Yun 3G, 3I': two deployable solar arrays, 3850 kg, the instrument list (PMR, GNOS-2, MERSI-RM, MWRI-RM, HARC,
-SIPMAI); NSMC's FY-3G page: the instrument list.
+PUBLISHED: GCAT (J. McDowell, CC BY 4.0) S56232: SISE/SAST, 3850 kg, 5.2 m long, 2.9 m across, 13.7 m span, 'Box + 2 Pan'; NSMC's
+FY-3G page: the instrument list (MERSI-RM, MWRI-RM, PMR, GNOS-II, PMAI, HAOC); TWO wings as NSMC's render shows.
 READ OFF PICTURES, LOOKED AT ONLY (copyright NSMC/CMA): NSMC's photograph of FY-3G in the anechoic test hall (a tall box in white
 blanket with blue patches, white radiator plates, a square white reflector-like plate on one long face, sensors and red covers down
 one edge), NSMC's render (a white and black box, a gold reflector on a tripod above the top end, two wings of four panels, a dark end

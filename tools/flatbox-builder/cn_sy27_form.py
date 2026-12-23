@@ -3,10 +3,8 @@ flat stackable craft from their published size; NOT a picture of them.
 
 Metres, the app's axes: the Earth face (the slab's broad face) on +Z, the one long wing along +X, its cells to +Y.
 
-WHY A FORM: no photograph, render or drawing of these craft has been published (Gunter's Space Page's sy-27.htm carries none, read
-2026-12-21).
-PUBLISHED: Gunter's Space Page (sy-27.htm): six technology demonstration satellites launched together on 18 April 2025, CAST, about
-300 kg, "solar arrays, batteries". GCAT (McDowell, CC BY 4.0), 2025-078A-F: CAST, bus "SW27", 300 kg, 0.3 m long, 3.0 m across,
+WHY A FORM: no photograph, render or drawing of these craft has been published (searched, 2026-12-21).
+PUBLISHED: GCAT (McDowell, CC BY 4.0), 2025-078A-F: CAST, bus "SW27", 300 kg, 0.3 m long, 3.0 m across,
 10.0 m span, "Box+pan": a slab 0.3 m thick and 3 m across, the build of craft stacked flat in a fairing.
 DRAWN: a 2.8 x 1.5 x 0.3 m slab (dark radiator top, black film edges, an Earth face of grey tiles with a few patch antennas and a
 small port), a star tracker and thrusters on its edges, and ONE long wing of five panels out of one end making the published

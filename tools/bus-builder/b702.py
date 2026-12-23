@@ -5,17 +5,14 @@ Metres, the app's axes: +Z the Earth deck, +X the wing axis (north-south), +Y ea
 
 WHAT IS PUBLISHED, AND USED AS THE SIZE: McDowell's GCAT (CC BY 4.0, satcat.tsv of 2026-11-07), the 702HP and 702MP satellites mapped here: 'Length' 6.0 to 9.0 m, median
 7.0; 'Diameter' 2.0 to 3.5, median 3.2; 'Span' 33.8 to 48.1 m, median 40 (Galaxy 3C 47.8, Anik F2 45.6, DirecTV 11 and 12 48.1, SES-9 44, Intelsat 35e and 37e 44, AMOS-17 and
-JCSAT-18 35, Inmarsat-5 33.8). Drawn: a body 3.0 (north-south) x 3.3 (east-west) x 5.6 m, 7.0 m with the Earth-deck antennas; 40.4 m over the wings. Gunter's Space Page, bus page
-'HS-702 / BSS-702' (read 2026-11-07): 'Deployable radiators use flexible heat pipes, which increase packageable radiator area'; the payload module 'mounts to the common bus module';
-the first 702s flew 'solar arrays with concentrators' and the later ones flat triple-junction arrays (the concentrator troughs are NOT drawn: of the satellites mapped here only
-Galaxy 3C flew them, and it is the oldest).
+JCSAT-18 35, Inmarsat-5 33.8). Drawn: a body 3.0 (north-south) x 3.3 (east-west) x 5.6 m, 7.0 m with the Earth-deck antennas; 40.4 m over the wings. Wikipedia 'Boeing 702'
+(CC BY-SA 4.0, read 2026-12-22): the first 702s flew concentrator arrays (the concentrator troughs are NOT drawn: of the satellites mapped here only Galaxy 3C flew
+them, and it is the oldest).
 WHAT IS READ OFF PICTURES: one PHOTOGRAPH of flight hardware, Morelos 3 (a 702HP) stowed in the clean room at Cape Canaveral beside its fairing (Wikimedia Commons, 'Satelite Morelos
 III.jpg', CC BY-SA 4.0, looked at only): the body wrapped in BLACK blanket, the stowed wing stack on the north face. The US Air Force's public-domain drawing of WGS, which is a 702HP
 (Commons 'MC-2941 Wideband Global SATCOM Satellite.png'): the wing carried on ONE long mast from its drive, not a yoke; the broad RIBBED radiator panels folded out beside the body
-at the Earth end of the north and south faces; the dark blanket. Boeing's renders on Gunter's Space Page (Anik F2, DirecTV-10, Galaxy 3C, Inmarsat-5, Intelsat 21, Horizons-3e,
-AMOS-17; looked at only): the very long narrow wings of five or six panels with red hinge lines; four large reflectors in an X about the body, two on the east face and two on the
-west, side by side, each on a deployment arm from the Earth end of its wall; smaller dishes and horns on the deck.
-WHAT IS OURS (ESTIMATED), because no page opened gives it: the reflectors' 2.7 m (from the renders, against the 3.3 m body), their arms and tilts; the deployed radiators' size
+at the Earth end of the north and south faces; the dark blanket. The layout follows these two pictures.
+WHAT IS OURS (ESTIMATED), because no open page or picture gives it: the four reflectors in an X, their 2.7 m, arms and tilts; the wings' red hinge lines; the deployed radiators' size
 (1.9 x 3.0 m each) and angle; the mast's 3.2 m; five panels of 2.5 x 3.1 m a wing; the deck antennas. A satellite's own payload differs from the next (Inmarsat-5's Ka-band
 steerable dishes, Morelos 3's 22 m L-band reflector): this file draws the family's common layout. Morelos 3 is routed to the stand-in for that reason (registry/geo-buses.yaml).
 """

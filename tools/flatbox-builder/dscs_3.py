@@ -6,19 +6,18 @@ Metres, the app's axes: +Z the Earth deck (the maker's +Z), +X the wing axis (th
 
 PUBLISHED: the body 2.1 x 1.9 x 2.0 m (JPL QuickLook, space.jpl.nasa.gov/msl/QuickLooks/dscs3QL.html; the Air Force fact sheet gives
 1.8 x 1.8 x 2.1 m) and the span 11.5 m, 38 ft (Air Force fact sheet, archived at webarchive.library.unt.edu ... factsheet.asp?fsID=95;
-GCAT's 9.5 m is not used); two wings, 1700 W at the start of life; the antennas: a steerable 61-beam receive lens, two steerable 19-beam
-transmit lenses, two earth-coverage receive and two transmit horns, a gimballed dish, the single-channel transponder's transmit and
-receive antennas, two S-band TT&C antennas, an Earth sensor (Gunter's Space Page; the USAF 'Diagram of the DSCS III satellite').
+GCAT's 9.5 m is not used); two wings, 1700 W at the start of life; three receive and five transmit antennas and a single-channel
+transponder (Wikipedia 'Defense Satellite Communications System', CC BY-SA 4.0); the antennas' kinds (lenses, horns, a gimballed dish,
+the single-channel antenna) follow the photograph below.
 READ OFF PICTURES, LOOKED AT ONLY (all US Air Force / NASA, public domain): the USAF photograph of a finished craft in the clean room
 (Wikimedia Commons 'DSCS-3 2.jpg', from AFD-060912-025): a box under gold blanket, the Earth deck crowded with the lenses as deep gold
 drums capped by flat white sunshields (the 61-beam one largest, low on the deck; the two 19-beam ones side by side above it), a white
 cup with a crossed dipole (the single-channel antenna), small white-capped horns at the deck's edge, the gimballed dish standing up at
-the deck's top edge; the north and south faces covered by a grid of dark mirror tiles (optical solar reflectors); the USAF diagram:
-each wing a long A-frame truss and two panels, a big adapter ring on the anti-Earth face; NASA's STS-51-J photograph of B4/B5 in the bay
+the deck's top edge; the north and south faces covered by a grid of dark mirror tiles (optical solar reflectors); NASA's STS-51-J photograph of B4/B5 in the bay
 (the same white-capped deck). An early USAF painting shows the lenses bare (gold waveguide stacks); all flown craft we see wear the
 white shields, so Block A and the B-SLEP craft are drawn the same.
 OURS (not published): every antenna's place and size on the deck, the drums' depth, the horns' count on the deck edge, the radiator
-grid, the truss's length (1.1 m), the panels' size (1.5 x 1.7 m), the adapter ring, the thruster clusters.
+grid, each wing's A-frame truss and its length (1.1 m), the panels' size (1.5 x 1.7 m), the adapter ring, the thruster clusters.
 """
 import flib
 from flib import *  # noqa: F401,F403

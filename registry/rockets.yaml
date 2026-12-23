@@ -906,8 +906,8 @@ rockets:
     class: measured
     model: nuri-launch    # internal #409, sixth batch: tools/launch-builder/asia_more.py
     model_names: ["KSLV-2 Nuri"]
-    source: "Wikipedia Nuri (47.2 m, four KRE-075 on stage 1); Gunter's Space Page KSLV-2 for the per-stage diameters -- both sources agree stages 2 and 3 are 2.6 m"
-    note: "the step from 3.5 m to 2.6 m is real whichever first-stage figure wins, which is why it is drawn. The two sources AGREE on the 47.2 m height and differ only on the first stage diameter (Wikipedia 3.5 m, Gunter's 3.3 m), so there is no `disputed_height:` here -- the card would have read that disagreement out as a height dispute. Section lengths are not published."
+    source: "Wikipedia Nuri (rocket), infobox, read 2026-12-23: 47.2 m, stage 1 3.5 m across with four KRE-075, stages 2 and 3 2.6 m across"
+    note: "the step from 3.5 m to 2.6 m is Wikipedia's per-stage diameters, which is why it is drawn. Only one source is cited, so there is no `disputed_height:` here. Section lengths are not published."
 
   - id: themis
     display: "the Themis demonstrator"
@@ -1550,7 +1550,7 @@ rockets:
     engines: {count: 1, pattern: unknown}
     livery: unknown
     class: inferred
-    model: small-launcher-form-launch    # layers-16: an illustrative form for the class (tools/launch-builder/l16_more.py), made: form
+    model: small-launcher-form-launch    # layers-16: an illustrative form for the class (tools/launch-builder/l16_more.py); the card gives the generic class sentence, no made
     source: "class-typical dimensions for a small commercial orbital launcher. NOT any one vehicle: SL1, ZERO and Eris Block 1 have rows of their own, which win before this one"
     note: "the card says this is a family shape, so a reader is told the drawing is a class and not the rocket. Providers whose vehicles are not small -- Stoke Space, i-Space, Orienspace, Relativity, MaiaSpace -- are deliberately absent and fall to the generic rocket, except for the vehicles that have a row of their own (Maia, Gravity-2)."
 

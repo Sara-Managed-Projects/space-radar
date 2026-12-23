@@ -4,16 +4,15 @@ MWHS-II, MWRI-2 and, on 3F, the ozone suite OMS; on 3H the GAS-2 and WAI-2).
 
 Metres, the app's axes: +Z the Earth face (the instrument deck), the body's 4.4 m along Y, the one wing along +X, the cells to +Y.
 
-PUBLISHED: eoPortal 'FY-3' (body 4.4 x 2.0 x 2.0 m, flight size 4.46 x 10 x 3.79 m, ONE solar array of 22.464 m2, the MWRI's offset
-reflector 0.977 x 0.897 m on a drum); GCAT (J. McDowell, CC BY 4.0) S57490 and S65815: SAST, bus FY-3, 2450 kg, 4.4 m long, 2.0 m
-across, 10 m span; NSMC's satellite pages for FY-3F and FY-3H: the instrument lists.
+PUBLISHED: GCAT (J. McDowell, CC BY 4.0) S57490 and S65815: SISE (SAST), bus FY-3, 2450 kg, 4.4 m long, 2.0 m across, 10 m span
+(the body drawn 4.4 x 2.0 x 2.0 m; ONE wing as NSMC's pictures show); NSMC's satellite pages for FY-3F and FY-3H: the instrument lists.
 READ OFF PICTURES, LOOKED AT ONLY (copyright NSMC/CMA): NSMC's photograph of FY-3F standing in the clean room (gold-wrapped upper
 payload module with boxes and white radiator plates stepped out of it, a white and silver lower module, the MWRI reflector on its
 tripod of dark struts set beside it), NSMC's render of FY-3F and of FY-3H (the long box upright, gold boxes stepping out of one long
 face and out to the side opposite the wing, the white MWRI reflector above the top end, the lower module white with round grey covers
 and cone thrusters at its corners, one wing of four panels on a triangular truss) and NSMC's render of FY-3D (the same layout).
-OURS (not published): every instrument's size and place, the lower module's 1.4 m, the drum's and tripod's sizes and the reflector's
-tilt, the truss, the blanket tones, thrusters, trackers, patch antennas.
+OURS (not published): every instrument's size and place, the lower module's 1.4 m, the drum's and tripod's sizes, the reflector's size
+(not published in an open source) and tilt, the panels' size, the truss, the blanket tones, thrusters, trackers, patch antennas.
 """
 import flib
 from flib import *  # noqa: F401,F403

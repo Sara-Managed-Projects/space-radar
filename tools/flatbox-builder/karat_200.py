@@ -5,9 +5,8 @@ payload end is ours.
 Metres, the app's axes: the bus's long axis along Z, the payload end toward +Z, the two wings along X with their cells toward +Y.
 The origin is the middle of the bus.
 
-PUBLISHED: GCAT (J. McDowell): "Nivelir-L", about 500 kg, 3.0 m long, 1.3 m across, "Cyl + 2 Pan"; Gunter's Space Page
-(space.skyrocket.de/doc_sdat/nivelir-l.htm): NPO Lavochkin (reportedly), 500 kg for COSMOS 2576 and 2588, a thermal catalytic
-hydrazine thruster on the earlier ones; the Karat-200 bus named for COSMOS 2576 (keeptrack.space bus page, typical mass 400 kg, maker
+PUBLISHED: GCAT (J. McDowell): "Nivelir-L", about 500 kg, 3.0 m long, 1.3 m across, "Cyl + 2 Pan"; GCAT also gives
+the maker NPO Lavochkin and the bus Karat-200 for COSMOS 2519 and 2576 (14F150 for 2542); the Karat-200 bus named for COSMOS 2576 (keeptrack.space bus page, typical mass 400 kg, maker
 NPO Lavochkin); RussianSpaceWeb (karat5_arka.html): Karat-200 chosen in 2016 for the Arka solar observatory.
 READ OFF PICTURES, LOOKED AT ONLY: Roskosmos/NPO Lavochkin renders of Arka on Karat-200 shown on RussianSpaceWeb (arka_2016_1.jpg,
 arka_2017_2.jpg): a short prism bus with cut corners in gold blanket, framed silver radiator panels on two faces, small boxes, sensors

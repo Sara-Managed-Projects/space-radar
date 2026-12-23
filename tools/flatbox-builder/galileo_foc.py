@@ -5,7 +5,7 @@ Metres, the app's axes, kept from the first build: +Z the navigation antenna (th
 
 PUBLISHED (cited in the registry row, unchanged): the box 2.53 x 1.2 x 1.1 m, the arrays 5.000 x 1.082 m each of two panels, 14.67 m tip
 to tip, the L-band antenna 1.4 m across, the -X end a black blanket and the clock end and the wing faces mostly radiators (EUSPA, 'Galileo
-Satellite Metadata'; eoPortal); ESA's caption: the hexagonal search-and-rescue antenna beside the navigation antenna, a pair of infrared
+Satellite Metadata'; ESA; OHB); ESA's words: the hexagonal search-and-rescue antenna beside the navigation antenna, a pair of infrared
 Earth sensors, the laser retroreflector.
 READ OFF A PICTURE, LOOKED AT ONLY: OHB's display model of the FOC craft at ILA 2018 (Wikimedia Commons 'ILA 2018, Schönefeld (1X7A5241).jpg'):
 a box in glossy black blanket; on its Earth face the navigation antenna as a broad plate of gold rings packed edge to edge; a grey

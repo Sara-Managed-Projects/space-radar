@@ -8,8 +8,8 @@ WHAT IS PUBLISHED, AND USED AS THE SIZE: Wikipedia 'INSAT Satellite bus' (read 2
 McDowell's GCAT (CC BY 4.0, satcat.tsv of 2026-11-07): 'Span' 9.0 to 12 m (median 9.5). Drawn: a box 1.65 (north-south) x 1.53 (east-west) x 3.0 m; 9.6 m over the wings.
 WHAT IS READ OFF PICTURES, AND THESE ARE PHOTOGRAPHS: ISRO's clean-room photographs of GSAT-31 on Wikimedia Commons (GODL-India; LOOKED AT ONLY): in the compact antenna test facility, at
 the reflector deployment test and at the north solar-array deployment test. They show the box in crinkled GOLD kapton, a WHITE radiator face, a large DARK carbon-fibre reflector off
-one wall, dark cells with red-orange strings. ISRO's renders on Gunter's Space Page (GSAT-7, 7A, 9, 14, 31, Hylas; looked at only) agree on the box, the dark reflectors and wings of
-two panels on GCAT's spans; GSAT-31's photographs show a longer wing than its GCAT span, and the file draws GCAT's.
+one wall, dark cells with red-orange strings. The layout follows them; the wings' two
+panels on GCAT's spans are ours (GSAT-31's photographs show a longer wing than its GCAT span, and the file draws GCAT's). ISRO's GSAT-9 page: 'ISRO's standard I-2K bus'.
 WHAT IS OURS (ESTIMATED): the reflectors' 2.0 m and 1.4 m and their arms and tilts; two panels of 1.5 x 1.55 m a wing; the yoke; the feeds and horns.
 """
 import os

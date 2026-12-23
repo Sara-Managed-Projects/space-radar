@@ -3,10 +3,8 @@ craft of milstar_1.py with the medium-data-rate payload's antennas added. See mi
 was read off pictures and what is ours; the part this file adds:
 
 PUBLISHED: the MDR antenna coverage subsystem, eight narrow spot beams: two nulling antennas and six distributed user coverage
-antennas (Gunter's Space Page; the Space Force fact sheet's "MDR: 2 Nulling, 6 Distributed User Coverage"); GCAT's "Truss + Ant".
-READ OFF PICTURES, LOOKED AT ONLY (the US Air Force's painting of Block II, credited USAF on Gunter's Space Page): two gold dishes
-hanging on gimbal legs under one of the end boxes.
-OURS: the nullers' size (1.1 m) and places, the six user-coverage dishes' size (0.44 m) and places.
+antennas (the Space Force fact sheet's "MDR: 2 Nulling, 6 Distributed User Coverage"); GCAT's "Truss + Ant".
+OURS: the two nullers hanging on gimbal legs under one of the end boxes, their size (1.1 m) and places, the six user-coverage dishes' size (0.44 m) and places.
 """
 import flib
 import milstar_1
