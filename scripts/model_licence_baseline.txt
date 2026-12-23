@@ -15,13 +15,6 @@ rcm
 cosmo-skymed
 csg
 qps-sar
-tianhui-2-form
-yaogan-jb5-form
-yaogan-jb9-form
-yaogan-29-form
-yaogan-cx5-form
-yaogan-phoenix-eye-2-form
-yaogan-500kg-form
 iride-eaglet
 yam-arrow
 yam-leostella
