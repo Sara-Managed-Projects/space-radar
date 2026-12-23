@@ -2,12 +2,12 @@
 
 Metres, the app's axes: the Earth face (the camera's ring) on +Z, the four fixed panels along X, their cells to +Y-ish.
 
-PUBLISHED: Gunter's Space Page (sy-1.htm): 204 kg, an experimental digital stereo-imaging satellite built with the Harbin Institute
-of Technology, "4 deployable fixed solar arrays". GCAT (McDowell, CC BY 4.0), 2004-012A: DFH / HARB, bus "SY", 204 kg, 1.0 m long,
-1.0 m across, 3.0 m span, "Box + 2 Pan".
-READ OFF PICTURES, LOOKED AT ONLY: the render on Gunter's Space Page (sy-1__1.jpg, credited HPU): a box in gold film, on its top a
-broad white ring with a cross-shaped mount inside it, four dark blue panels standing out from the top edges two to each side and
-tilted down, several thin white whips round the top, a round dark port and small nozzles on the sides.
+PUBLISHED: GCAT (McDowell, CC BY 4.0), 2004-012A: DFH / HARB, bus "SY", 204 kg, 1.0 m long, 1.0 m across, 3.0 m span, "Box + 2 Pan";
+GCAT's other name Tansuo 1. Wikipedia (CC BY-SA, Shiyan (satellite)): launched 18 Apr 2004.
+READ OFF PICTURES, LOOKED AT ONLY (non-free, a television screenshot of a render, as English Wikipedia hosts it under fair use for its
+Shiyan article; nothing of it is in any file): a box in gold film, on its top a broad white ring with a cross-shaped mount inside it,
+four dark blue panels standing out from the top edges two to each side and tilted down, several thin white whips round the top, a
+round dark port and small nozzles on the sides.
 OURS (not published): the body 1.0 x 1.0 x 0.8 m, the panels 0.95 x 0.48 m and their 15 degree droop, the ring's size, the whips.
 """
 import flib
