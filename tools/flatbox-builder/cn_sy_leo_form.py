@@ -3,14 +3,13 @@ craft of SAST, CAST's DFH and CAS Microsat), NOT a picture of any one of them.
 
 Metres, the app's axes: the Earth face on +Z, the two wings along X, the cells to +Y.
 
-WHY A FORM: no photograph, render or drawing of these craft has been published (searched: Gunter's Space Page's page for each,
-which carries no picture for any of them, 2026-12-21). What is published is their maker, mass, launch and a rough size, and all
+WHY A FORM: no photograph, render or drawing of these craft has been published (searched, 2026-12-21). What is published is their maker, mass, launch and a rough size, and all
 of them are listed as a box with two deployed panels:
 GCAT (McDowell, CC BY 4.0): SJ-15 (SAST, 500 kg, 1.0 / 1.0 / 3.0 m), SY-7 (DFHZ, 500 kg, 1.0 / 1.0 / 3.0 m, "+ boom"),
 SJ-6 05B (SAST, 350 kg, 1.0 / 1.0 / 4.0 m), SY-13 (CAS Microsat, 500 kg, 2.0 / 1.0 / 3.0 m), SY-30 01-04 (SAST, 500 kg,
 1.4 / 1.0 / 4.0 m), SY-31 (CAST, 1000 kg, 1.5 / 1.0 / 5.0 m), SJ-30A-C (SAST, 500 kg, 2.0 / 1.0 / 5.0 m), CX-20A-C and CX-19
-(SAST / SECM, 300 kg, 2.5 / 0.8 / 2.5 m), SY-23 (CAST, 1000 kg, 1.5 / 1.5 / 5.0 m) (length / diameter / span). Gunter's Space Page:
-the same makers and masses; SJ-24 (2026): CAST, about 1000 kg, no size.
+(SAST / SECM, 300 kg, 2.5 / 0.8 / 2.5 m), SY-23 (CAST, 1000 kg, 1.5 / 1.5 / 5.0 m) (length / diameter / span). SJ-24 (2026) is not
+yet in GCAT; its maker and mass are not published in an open source.
 DRAWN: the general look of a Chinese small LEO bus of that class (CAST2000 / SAST small buses as their makers' published pictures
 show them on other craft): a box in gold film with a dark radiator side, a silver Earth deck with a sensor port, an X-band horn,
 TT&C whips, star trackers and sun sensors, an adapter ring and thrusters under it, and two wings of two panels.

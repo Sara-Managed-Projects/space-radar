@@ -4,8 +4,8 @@ radar panels) in place of the microwave imager's reflector, and three Sun instru
 
 Metres, the app's axes: +Z the Earth face (the instrument deck), the body's 4.4 m along Y, the one wing along +X, the cells to +Y.
 
-PUBLISHED: eoPortal 'FY-3' (body 4.4 x 2.0 x 2.0 m, ONE solar array); GCAT (J. McDowell, CC BY 4.0) S49008: SAST, bus FY-3, 2450 kg,
-4.4 m long, 2.0 m across, 10 m span; NSMC's FY-3E page and the CMA presentations at ITSC-24 (2023) and IOVWST (2023): the instrument
+PUBLISHED: GCAT (J. McDowell, CC BY 4.0) S49008: SISE (SAST), bus FY-3, 2450 kg, 4.4 m long, 2.0 m across, 10 m span (the body
+drawn 4.4 x 2.0 x 2.0 m; ONE wing as NSMC's render shows); NSMC's FY-3E page and the CMA presentations at ITSC-24 (2023) and IOVWST (2023): the instrument
 list, WindRAD a dual-frequency (C and Ku) rotating fan-beam scatterometer with 360 degree conical scanning.
 READ OFF PICTURES, LOOKED AT ONLY (copyright NSMC/CMA): NSMC's render of FY-3E (the long box upright in gold, the radar's white
 slotted panels standing in a gable at the top of the Earth face, a small array of square patches above them, two big gold boxes
@@ -14,7 +14,8 @@ the CMA presentation's two labelled views (front: WindRAD at the top, HIRAS-II a
 ionospheric photometers between, GNOS-II low down; back: an open lattice truss over copper-gold blanket on the upper half, the Sun
 instruments on the side with a dark strip) and its photograph of WindRAD's gabled antenna in its gold blanket on a stand.
 OURS (not published): every instrument's size and place, the tent's 1.7 m and its slope, the lower module's 1.4 m, the truss, the
-blanket tones, thrusters, trackers.
+blanket tones, thrusters, trackers, the panels' 1.7 x 3.31 m (no open source gives the
+array's area).
 """
 import math
 

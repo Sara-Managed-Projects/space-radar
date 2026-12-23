@@ -4,8 +4,7 @@ Metres, the app's axes: the Earth face and its antennas on +Z, the two wings alo
 
 PUBLISHED: Yaogan 35, 36 and 39 fly three at a time (CZ-2D from Xichang) and Yaogan 43 in groups of nine, six and three (CZ-4B,
 CZ-2C from Xichang), all in 35 degree orbits near 500 km; Wikipedia's Yaogan list gives ELINT as the role of most groups and
-CAST/SAST as makers (en.wikipedia.org/wiki/Yaogan); Gunter's Space Page calls Yaogan 43 test satellites for a military
-low-orbit constellation, from several makers, about 300 kg each (space.skyrocket.de/doc_sdat/yaogan-43.htm). J. McDowell's
+CAST/SAST as makers (en.wikipedia.org/wiki/Yaogan), and CAST, SAST and others for the Yaogan 43 groups. J. McDowell's
 GCAT (CC BY 4.0) gives the maker SAST for every object drawn here, about 300 kg, and the shape "Box + 2 Pan".
 NOTHING PUBLIC SHOWS THESE CRAFT: no photograph, render or patch of the satellites was found.
 OURS (not published, a form of the published mass and shape only, kept apart from the CAST form because the maker differs):

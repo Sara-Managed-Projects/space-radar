@@ -5,7 +5,7 @@ Metres, the app's axes: +Z the Earth face, the wings along X, the cells to +Y.
 
 THIS DRAWS NO ONE CRAFT. It is a form of the published maker, mass and size; the payload is not published, so none is drawn.
 PUBLISHED: McDowell's GCAT (CC BY 4.0, S67403): maker SECM, bus 'SJ29', 1,000 kg, 1.0 m long, 1.5 m across, 5.0 m over the wings, 'Box + 2
-Pan'; Gunter's Space Page sj-29 ('1000 kg ?' for 29B).
+Pan'.
 OURS: everything else -- the box's 1.3 x 1.5 x 1.2 m, a blanket of black and gold film, the panels' 1.0 m width (the length from the 5.0 m
 span), the small antennas, the star tracker and the adapter ring.
 """

@@ -1,14 +1,13 @@
-"""Yunhai-1 01 to 04 (SAST, launched 2016, 2019, 2022 and 2023): Chinese satellites 'for observation of atmospheric, marine and space
-environment, disaster prevention and mitigation, and scientific experiments' (Gunter's Space Page). NO PICTURE OF THE CRAFT WAS
-FOUND (Gunter's page carries none; no operator or maker picture was found), so this is an ILLUSTRATIVE FORM: a SAST satellite of the
+"""Yunhai-1 01 to 04 (SAST, launched 2016, 2019, 2022 and 2023): Chinese satellites for detecting the atmospheric, marine and space
+environment, disaster control and scientific experiments (Xinhua, via CGTN, 26 Sep 2019). NO PICTURE OF THE CRAFT WAS
+FOUND (no operator or maker picture was found), so this is an ILLUSTRATIVE FORM: a SAST satellite of the
 published 800 kg and 2.0 x 1.5 m with two wings and the kind of sensors its published role implies. It does NOT claim to be the
 craft's own shape.
 
 Metres, the app's axes: +Z the Earth face, the wings along X, the cells to +Y.
 
 PUBLISHED: GCAT (J. McDowell, CC BY 4.0) S41857, S44547, S53877, S58073: maker SAST, bus 'Yunhai-1', 800 kg, 2.0 m long, 1.5 m
-across, 4.0 m span, 'Box + 2 Pan'; Gunter's Space Page 'Yunhai-1 01, 02, 03, 04' (SAST, 'CAST2000 bus ?', two deployable solar
-arrays, 800 kg with a query, 760 x 787 km at 98.5 degrees; the role quoted above).
+across, 4.0 m span, 'Box + 2 Pan'; CGTN (Xinhua): Yunhai-1 02 built by SAST, launched on a CZ-2D from Jiuquan, the role above.
 OURS (not published, a form): the box's 1.5 x 1.5 x 2.0 m in dark and gold blanket, the two single panels of 1.0 x 1.8 m (to the
 cited 4.0 m span), a wide-field imager block and a microwave sounder drum on the Earth face (atmosphere and ocean), GNSS
 occultation patch arrays looking fore and aft and a small particle-detector block (space environment), every size and place.
