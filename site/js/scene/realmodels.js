@@ -1285,11 +1285,11 @@ export const REAL_MODELS = {
     // arrays spread along X seen at a grazing angle).
     38012: { file: 'pleiades.glb', colour: 'satellite', name: 'Pleiades 1A', catalogue: 'PLEIADES 1A', made: 'dimensions', axes: 'app' },
     39019: { file: 'pleiades.glb', colour: 'satellite', name: 'Pleiades 1B', catalogue: 'PLEIADES 1B', made: 'dimensions', axes: 'app' },
-    // SPOT 6 AND SPOT 7 HAVE THEIR OWN SHAPE since release 1.7.8 (public #974): spot67.glb was BUILT HERE, in code, from the cited metres (eoPortal and ESA:
-    // body 1.55 x 1.75 x 2.7 m, 5.4 m2 of panels, two 200 mm NAOMI telescopes) and read off EADS Astrium's, ISRO's and Airbus's pictures, looked at only
-    // (registry/models.yaml row `spot-6-7`, kind `built-from-dimensions`): a gold-blanketed box, the two telescope baffles on the Earth face, the Isoflux
-    // dish, the adapter cone, three flat panels standing off the body round its long axis. By NUMBER, so SPOT 1 to 5 and the Pleiades pair (other buses)
-    // keep what they had. `axes: 'app'`: +Z the Earth face (the baffles), the adapter at -Z, the +X panel's cells toward +Y.
+    // SPOT 6 AND SPOT 7 HAVE THEIR OWN SHAPE since release 1.7.8 (public #974), redrawn in code 2026-12-23: spot67.glb was BUILT HERE (tools/flatbox-builder/spot67.py)
+    // from ESA's Earth Online facts (body 1.55 x 1.75 x 2.7 m, 712 kg) and GCAT's (AstroSat-500L, three panels), and read off the SPOT 7 picture on ESA's Earth Online page,
+    // looked at only (registry/models.yaml row `spot-6-7`, kind `built-from-dimensions`): a gold-blanketed box, the two telescope baffles on the Earth face, the white
+    // dish, the gold dome, three flat panels spread from the sky end. By NUMBER, so SPOT 1 to 5 and the Pleiades pair (other buses) keep what they had.
+    // `axes: 'app'`: +Z the Earth face (the baffles), the launch ring at -Z, the panels' cells toward the sky.
     38755: R178_SPOT,
     40053: R178_SPOT,
     // SKYSAT C SERIES HAS ITS OWN SHAPE since release 1.7.8 (public #975): skysat.glb was BUILT HERE, in code, from the row's numbers (the C generation's 60 x 60 x 95 cm
@@ -1751,7 +1751,7 @@ export const REAL_MODELS = {
     strix: { build: 'radar', file: 'strix.glb', colour: 'satellite', name: 'a StriX radar satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' },
     paz: { build: 'radar', colour: 'satellite', name: 'a radar-imaging satellite', klass: ['satellite'], generic: true },
     novasar: { build: 'radar', colour: 'satellite', name: 'a radar-imaging satellite', klass: ['satellite'], generic: true },
-    'gaofen-3': { build: 'radar', file: 'gaofen-3.glb', colour: 'satellite', name: 'a Gaofen-3 radar satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' }, // 2026-12-10: Gaofen-3, -3 02 and -3 03 (one design, `generic` for the two later ones); from CAST's illustration on eoPortal
+    'gaofen-3': { build: 'radar', file: 'gaofen-3.glb', colour: 'satellite', name: 'a Gaofen-3 radar satellite', klass: ['satellite'], generic: true, made: 'dimensions', axes: 'app' }, // 2026-12-10: Gaofen-3, -3 02 and -3 03 (one design, `generic` for the two later ones); from CAST's illustration, looked at only (registry/models.yaml row `gaofen-3`)
     // THE OTHER 130 NAVIGATION SATELLITES, by name -- 54 BeiDou, 35 Galileo, 32 GPS, 7 IRNSS,
     // 5 QZSS -- all drawn until now as a communications satellite, whose whole silhouette is the
     // parabolic dish these spacecraft are defined by NOT having.

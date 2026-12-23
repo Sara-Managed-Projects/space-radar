@@ -7,11 +7,6 @@
 #   rockets.yaml non-open mentions: 1
 #   geo-buses.yaml "by": "gunter" cites: 0
 #   rockets.yaml non-open mentions: 0
-proba-v
-worldview-3
-blacksky-gen2
-hawkeye360-block1
-spot-6-7
 iride-eaglet
 yam-arrow
 yam-leostella
