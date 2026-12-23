@@ -12,11 +12,6 @@ worldview-3
 blacksky-gen2
 hawkeye360-block1
 spot-6-7
-radarsat-2
-rcm
-cosmo-skymed
-csg
-qps-sar
 iride-eaglet
 yam-arrow
 yam-leostella

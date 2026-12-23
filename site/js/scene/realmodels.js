@@ -938,11 +938,10 @@ export const REAL_MODELS = {
     // draws 0.8 m); DLR calls the three "almost identical". Airbus built it for Hisdesat and it flies in the TerraSAR-X orbit. By NUMBER (CelesTrak: `PAZ`, 2018-020A); a record with a
     // placeholder number still reaches the name key `paz` below and keeps the blade. Not `generic`: the file is this craft's own design (the registry row `terrasar-x` says so).
     43215: { build: 'radar', file: 'terrasar-x.glb', colour: 'satellite', name: 'PAZ', catalogue: 'PAZ', made: 'dimensions', axes: 'app' },
-    // ROLL (internal #78): eoPortal's COSMO-SkyMed page (read 2026-11-14) gives the nominal boresight as "incidence angle about 38 degrees to the right side of the spacecraft ground
-    // track", at "a nominal altitude of 619.6 km", the spacecraft steered to point it. The angle at the craft (the look angle from the nadir) follows from the incidence angle i and
-    // the orbit radius: asin(6371 / (6371 + 619.6) x sin 38) = 34.1 degrees (a spherical Earth of 6371 km), drawn as 34 to the right of the track (`roll`, scene/models.js
-    // rollAboutHeading). It also looks left "for limited periods"; the right is drawn. The other SAR craft below have only ranges of angle published where this was read
-    // (RADARSAT-2 20-49 degrees, CSG 20-60, SAOCOM 18-50) and stay level; Sentinel-1 and TerraSAR-X carry their cited angles in the file.
+    // ROLL (internal #78): ESA's and ASI's COSMO-SkyMed pages (re-cited 2026-12-23): ASI acquires right-looking; ESA's Earth Online gives 20-60 degrees of incidence; Wikipedia a
+    // nominal altitude of 619 km. The drawn look angle is OURS within that range: an incidence of 38 degrees, asin(6371 / (6371 + 619) x sin 38) = 34.1 degrees from the nadir
+    // (a spherical Earth of 6371 km), drawn as 34 to the right of the track (`roll`, scene/models.js rollAboutHeading). The other SAR craft below have
+    // only ranges of angle published and stay level; Sentinel-1 and TerraSAR-X carry their cited angles in the file.
     31598: { build: 'radar', file: 'cosmo-skymed.glb', colour: 'satellite', name: 'COSMO-SkyMed 1', catalogue: 'COSMO-SKYMED 1', made: 'dimensions', axes: 'app', roll: 34 },
     32376: { build: 'radar', file: 'cosmo-skymed.glb', colour: 'satellite', name: 'COSMO-SkyMed 2', catalogue: 'COSMO-SKYMED 2', made: 'dimensions', axes: 'app', roll: 34 },
     33412: { build: 'radar', file: 'cosmo-skymed.glb', colour: 'satellite', name: 'COSMO-SkyMed 3', catalogue: 'COSMO-SKYMED 3', made: 'dimensions', axes: 'app', roll: 34 },
